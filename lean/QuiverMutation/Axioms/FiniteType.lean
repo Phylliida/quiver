@@ -1,31 +1,33 @@
 import QuiverMutation.Spectral
 
 /-!
-# Axiom: weights in the mutation classes of Dynkin and affine quivers
+# Axiom: quivers with indefinite Cartan form are wild
 
-**Literature.** Let `Q` be a connected acyclic quiver whose Coxeter transformation has no eigenvalue
-of modulus `> 1` (`¬ IsWild Q`).
+**Literature.** Let `Q` be a connected acyclic quiver whose symmetric generalized Cartan matrix
+`cartan Q` (`2` on the diagonal, `-|b_ij|` off it) is not positive semidefinite. By Kac's
+trichotomy (*Infinite dimensional Lie algebras*, 3rd ed., Thm 4.3: an indecomposable symmetric
+generalized Cartan matrix of finite type is positive definite, of affine type positive semidefinite),
+`cartan Q` is of indefinite type. For such matrices every Coxeter transformation has spectral
+radius `> 1`: Ringel, *The spectral radius of the Coxeter transformations for a generalized Cartan
+matrix*, Math. Ann. 300 (1994); Howlett, *Coxeter groups and M-matrices*, Bull. LMS 14 (1982);
+A'Campo, Invent. Math. 33 (1976) for bipartite orientations. Equivalently: a connected wild path
+algebra has `ρ(Φ) > 1` (Lenzing–de la Peña, arXiv:0805.1018, §1 (ii)).
 
-* By A'Campo (*Sur les valeurs propres de la transformation de Coxeter*, Invent. Math. 33 (1976))
-  and Howlett (*Coxeter groups and M-matrices*, Bull. LMS 14 (1982)), `Q` is then of Dynkin or
-  affine type: for a connected wild quiver the spectral radius of `Φ_Q` exceeds `1`.
-* Dynkin quivers are of finite cluster type (Fomin–Zelevinsky, *Cluster algebras II*, Invent. Math.
-  154 (2003)) and affine quivers are of finite mutation type (Buan–Reiten, *Acyclic quivers of
-  finite mutation type*, IMRN 2006; Felikson–Shapiro–Tumarkin, *Skew-symmetric cluster algebras of
-  finite mutation type*, JEMS 14 (2012)).
-* In a finite mutation class of a connected quiver with at least `3` vertices every weight is at
-  most `2` (FST, *loc. cit.*, §2; a weight `≥ 3` on a connected rank-3 subquiver generates
-  infinitely many weights). In rank `≤ 2`, mutation only changes signs, and a connected non-wild
-  rank-2 quiver has weight `≤ 2` (the Kronecker quiver is affine).
+Used only in `smallSeed_connected`, to send the non-positive-semidefinite case to the wild branch.
+The positive semidefinite case (Dynkin and affine) needs no axiom: weights stay `≤ 2`
+(`weights_le_two_of_psd`).
 
-Used only for the finite-type case of the small-seed bound (`SmallFinite.lean`).
+This replaces the former axiom `finiteType_weights` (weights `≤ 2` in finite-type and affine
+mutation classes), which is now the theorem `weights_le_two_of_psd`.
 -/
 
 namespace QuiverMutation
 
-/-- **Weights in finite-type and affine mutation classes are at most `2`.** -/
-axiom finiteType_weights {n : ℕ} (Q : Mat n) (hskew : IsSkew Q) (hup : UpperLabelled Q)
-    (hconn : IsConnected Q) (hnw : ¬ IsWild Q) (ks : List (Fin n)) (i j : Fin n) :
-    |mutateSeq ks Q i j| ≤ 2
+/-- Positive semidefiniteness of an integer symmetric form on `ℤⁿ`. -/
+def IsPSD {n : ℕ} (S : Mat n) : Prop := ∀ v : Vec n, 0 ≤ bil S v v
+
+/-- **Indefinite Cartan form implies wild** (Kac's trichotomy and Ringel / Howlett). -/
+axiom isWild_of_not_psd {n : ℕ} (Q : Mat n) (hskew : IsSkew Q) (hup : UpperLabelled Q)
+    (hconn : IsConnected Q) (hnot : ¬ IsPSD (cartan Q)) : IsWild Q
 
 end QuiverMutation

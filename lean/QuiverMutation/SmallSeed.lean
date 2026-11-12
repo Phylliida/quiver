@@ -39,8 +39,15 @@ theorem smallSeed_connected {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B)
       ∀ i j, (|(seedOf B0 ks).C i j| : ℝ) ≤ max (wR n β) ((3 ^ (5 ^ (n * n)) : ℕ) : ℝ) := by
   obtain ⟨Q0, ks, π, hQskew, hQup, hks, ks0, σ0, hmut⟩ := exists_acyclic_seed hB h
   have hQconn : IsConnected Q0 := isConnected_of_mutateSeq_eq hconn hmut
-  by_cases hw : IsWild Q0
-  · obtain ⟨sd0⟩ := spectralData_nonempty hQskew hQup hQconn hw
+  by_cases hpsd : IsPSD (cartan Q0)
+  · obtain ⟨ks', hQ2, hks', hC⟩ := smallSeed_finite hQskew hQup hpsd hks
+    refine ⟨Q0, ks', π, hQskew, hQup, fun i j => ?_, hks', fun i j => ?_⟩
+    · have := hQ2 i j
+      exact le_trans (by exact_mod_cast this) (le_max_right _ _)
+    · have := hC i j
+      exact le_trans (by exact_mod_cast this) (le_max_right _ _)
+  · have hw : IsWild Q0 := isWild_of_not_psd Q0 hQskew hQup hQconn hpsd
+    obtain ⟨sd0⟩ := spectralData_nonempty hQskew hQup hQconn hw
     obtain ⟨D⟩ := derivedModel_nonempty hQskew hQup hQconn hw
     obtain ⟨c, hc, hB0, hr⟩ := D.wild_small hQskew hQup hQconn hw hks sd0 hB hβ
     obtain ⟨ks', π', hks', hC⟩ := hc.exists_seed_C
@@ -49,12 +56,6 @@ theorem smallSeed_connected {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B)
       exact le_trans (by exact_mod_cast this) (le_max_left _ _)
     · obtain ⟨a, ha⟩ := hC i j
       rw [ha]; exact (hr a i).trans (le_max_left _ _)
-  · obtain ⟨ks', hQ2, hks', hC⟩ := smallSeed_finite hQskew hQup hQconn hw hks
-    refine ⟨Q0, ks', π, hQskew, hQup, fun i j => ?_, hks', fun i j => ?_⟩
-    · have := hQ2 i j
-      exact le_trans (by exact_mod_cast this) (le_max_right _ _)
-    · have := hC i j
-      exact le_trans (by exact_mod_cast this) (le_max_right _ _)
 
 /-! ### A computable bound -/
 

@@ -1,9 +1,14 @@
 import QuiverMutation.Boxes
 import QuiverMutation.Seeds
 import QuiverMutation.Axioms.FiniteType
+import QuiverMutation.SeedOrder
 
 /-!
 # Small seeds in the finite-type and affine case
+
+If the Cartan form of `Q₀` is positive semidefinite (Dynkin and affine type), every quiver in its
+mutation class has weights `≤ 2`: at a seed order `|b^t_xy| = |(c_x, c_y)|` for the `c`-vectors,
+which are real roots, and `(c_x ± c_y, c_x ± c_y) = 4 ± 2(c_x, c_y) ≥ 0`.
 
 If every quiver in the mutation class of `Q₀` has weights `≤ K`, a mutation sequence from `Q₀` can be
 shortened to length `≤ (2K+1)^{n²}` (a minimal sequence visits distinct matrices of the box), and
@@ -100,16 +105,77 @@ theorem seedOf_C_le (B0 : Mat n) {K : ℕ} (hbox : ∀ (l : List (Fin n)) i j, |
     push_cast at this ⊢
     linarith
 
+/-- **Weights in mutation classes with a positive semidefinite Cartan form are `≤ 2`.** -/
+theorem weights_le_two_of_psd {Q : Mat n} (hskew : IsSkew Q) (hup : UpperLabelled Q)
+    (hpsd : IsPSD (cartan Q)) (ks : List (Fin n)) (i j : Fin n) : |mutateSeq ks Q i j| ≤ 2 := by
+  have hS := isCartanLike_cartan hskew
+  obtain ⟨σ, hgram, -, -, -, hroot⟩ := seedOrder hskew hup ks
+  set t := seedOf Q ks
+  have htB : t.B = mutateSeq ks Q := seedOf_B Q ks
+  have hBt : IsSkew t.B := by rw [htB]; exact mutateSeq_isSkew ks hskew
+  rw [← htB]
+  by_cases hij : i = j
+  · subst hij; have := hBt i i; rw [show t.B i i = 0 by omega]; norm_num
+  set a := σ.symm i
+  set b := σ.symm j
+  have hab : a ≠ b := fun h => hij (σ.symm.injective h)
+  have hci : IsRealRoot (cartan Q) (t.cvec i) := by
+    have := hroot a; simpa [a] using this
+  have hcj : IsRealRoot (cartan Q) (t.cvec j) := by
+    have := hroot b; simpa [b] using this
+  -- `(c_i, c_j) = ±b_ij`
+  have hsym : ∀ x y : Vec n, bil (cartan Q) x y = bil (companion Q) x y + bil (companion Q) y x := by
+    intro x y
+    rw [cartan_eq_companion_add hskew hup]
+    simp only [bil, add_mulVec, dotProduct_add]
+    congr 1
+    rw [dotProduct_mulVec, ← mulVec_transpose, dotProduct_comm, transpose_transpose]
+  have hgab := hgram a b
+  have hgba := hgram b a
+  simp only [a, b, Equiv.apply_symm_apply] at hgab hgba
+  have hca : ∀ x y : Fin n, x ≠ y → companionAt t.B σ x y =
+      if x < y then -t.B (σ x) (σ y) else 0 := by
+    intro x y hxy
+    show (if x = y then 1 else if x < y then -(relabel σ t.B) x y else 0) = _
+    rw [if_neg hxy, relabel_apply]
+  have hpair : |bil (cartan Q) (t.cvec i) (t.cvec j)| = |t.B i j| := by
+    rw [hsym, hgab, hgba, hca a b hab, hca b a (Ne.symm hab)]
+    simp only [a, b, Equiv.apply_symm_apply]
+    rcases lt_or_gt_of_ne hab with h | h
+    · rw [if_pos h, if_neg (not_lt.2 h.le), add_zero, abs_neg]
+    · rw [if_neg (not_lt.2 h.le), if_pos h, zero_add, hBt i j, neg_neg]
+  rw [← hpair]
+  have hii := hci.bil_self hS
+  have hjj := hcj.bil_self hS
+  have hji : bil (cartan Q) (t.cvec j) (t.cvec i) = bil (cartan Q) (t.cvec i) (t.cvec j) :=
+    bil_comm hS _ _
+  set p := bil (cartan Q) (t.cvec i) (t.cvec j)
+  have e1 : bil (cartan Q) (t.cvec i + t.cvec j) (t.cvec i + t.cvec j) =
+      bil (cartan Q) (t.cvec i) (t.cvec i) + p + bil (cartan Q) (t.cvec j) (t.cvec i) +
+        bil (cartan Q) (t.cvec j) (t.cvec j) := by
+    simp only [p, bil, mulVec_add, dotProduct_add, add_dotProduct]; ring
+  have e2 : bil (cartan Q) (t.cvec i - t.cvec j) (t.cvec i - t.cvec j) =
+      bil (cartan Q) (t.cvec i) (t.cvec i) - p - bil (cartan Q) (t.cvec j) (t.cvec i) +
+        bil (cartan Q) (t.cvec j) (t.cvec j) := by
+    simp only [p, bil, mulVec_sub, dotProduct_sub, sub_dotProduct]; ring
+  have h1 := hpsd (t.cvec i + t.cvec j)
+  have h2 := hpsd (t.cvec i - t.cvec j)
+  rw [e1, hii, hjj, hji] at h1
+  rw [e2, hii, hjj, hji] at h2
+  rw [abs_le]; constructor <;> linarith
+
 /-- **Small seeds in the finite-type and affine case.** -/
 theorem smallSeed_finite {B Q0 : Mat n} (hskew : IsSkew Q0) (hup : UpperLabelled Q0)
-    (hconn : IsConnected Q0) (hnw : ¬ IsWild Q0) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
+    (hpsd : IsPSD (cartan Q0)) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
     (hks : mutateSeq ks Q0 = relabel π B) :
     ∃ ks' : List (Fin n), (∀ i j, |Q0 i j| ≤ 2) ∧ mutateSeq ks' Q0 = relabel π B ∧
       ∀ i j, |(seedOf Q0 ks').C i j| ≤ ((3 ^ (5 ^ (n * n)) : ℕ) : ℤ) := by
   have hbox : ∀ (l : List (Fin n)) i j, |mutateSeq l Q0 i j| ≤ ((2 : ℕ) : ℤ) := fun l i j => by
-    have := finiteType_weights Q0 hskew hup hconn hnw l i j; exact_mod_cast this
+    have := weights_le_two_of_psd hskew hup hpsd l i j; exact_mod_cast this
   obtain ⟨ks', hlen, hks'⟩ := short_path Q0 hbox ks
   refine ⟨ks', fun i j => by simpa using hbox [] i j, hks'.trans hks, fun i j => ?_⟩
   refine (seedOf_C_le Q0 hbox ks' i j).trans ?_
   norm_num at hlen ⊢
   exact_mod_cast Nat.pow_le_pow_right (by norm_num) hlen
+
+end QuiverMutation

@@ -21,7 +21,7 @@ with its source below.
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
+| `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes, `dlPT_plus`/`dlPT_minus`; **same caveat as `preinj_limit`**: the review of [dlPT90] states it for bipartite `Δ`, the general statement is in the Lenzing–de la Peña survey; used only for `p(R) < 0 < q(R)` on regular modules, `perron_regular`), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
 | `spectralData_nonempty` | (H5): `ρ > 1` is a simple root of the Coxeter polynomial of maximal modulus, with positive eigenvectors (Perron–Frobenius for the Coxeter transformation: de la Peña, Takane; Ringel) | all of §5 |
 
 ## Limits of preinjective classes (`Dominance.lean`)
@@ -30,28 +30,12 @@ with its source below.
 |---|---|---|
 | `preinj_limit` | for a connected wild hereditary `kQ₀` and an indecomposable injective `I_i` (class `U₀⁻¹ e_i`), `ρ^{-k} Φ^k [I_i] → c y⁺` with `c > 0`. **Support:** stated for every connected wild `k[Δ]` (preinjective and regular modules) by Lenzing–de la Peña, *Spectral analysis of finite dimensional algebras and singularities*, arXiv:0805.1018, §1 (ii)(e), who attribute it to Dlab–Ringel (Proc. AMS 83, 1981) and de la Peña–Takane (Arch. Math. 55, 1990). The zbMATH review of de la Peña–Takane (MaRDI Q1262929) states their theorem for a **bipartite** `Δ` (neither Dynkin nor Euclidean). So for quivers whose underlying graph is not bipartite we rely on the survey's general statement; Dlab–Ringel was not checked. | proof of `spectral_dominant` (the injective classes form a basis, so an eigenvalue `μ ≠ ρ` with `|μ| = ρ` would make `(μ/ρ)^k` converge) |
 
-## Finite and affine type (`Axioms/FiniteType.lean`)
+## Indefinite Cartan forms are wild (`Axioms/FiniteType.lean`)
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `finiteType_weights` | for a connected acyclic `Q` with no Coxeter eigenvalue of modulus `> 1`, every quiver in its mutation class has weights `≤ 2`: A'Campo (Invent. Math. 1976) and Howlett (Bull. LMS 1982), so `Q` is Dynkin or affine; Fomin–Zelevinsky (finite type), Buan–Reiten and Felikson–Shapiro–Tumarkin (affine classes are mutation-finite); FST §2 (weights `≤ 2` in finite mutation classes of rank `≥ 3`) | the finite-type case of `smallSeed` (`smallSeed_finite`) |
-
-Erratum E2 (`PROGRESS.md`): the writeup's (H4) mentions exceptional modules; only Kac's theorem is
-needed and modelled.
-
-The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` (writeup Theorem 2.2(b); [ST, Thm 7.2];
-Nakanishi–Zelevinsky) was an axiom at first. It is now the theorem `exchange_eq_cT_mul_mul_c` in
-`NZ.lean`, proved from these two axioms by the Nakanishi–Zelevinsky induction.
-
-How they were checked:
-* `speyerThomas`: the statement was compared word by word with the LaTeX source of [ST] §1.3. The
-  conventions were compared too: the category `S` (§2.1: `Ext¹(S_i,S_j)` of dimension `b⁰_ij` for
-  `i < j`), the mutation rule (§3; `[a]₋[b]₋ = [-a]₊[-b]₊`) and Example 3.1, which matches
-  `Seed.mutate`.
-* Both were tested numerically (`Tests/Sanity.lean`), together with the NZ formula: the `only if`
-  half of `speyerThomas` and sign-coherence of the `c`-vectors held on 1750 random seeds of 9 initial quivers of
-  ranks 2–5 (Dynkin, affine, wild). The array code in that test is cross-checked against the Lean
-  definitions (`crossCheck`).
+| `isWild_of_not_psd` | a connected acyclic quiver whose Cartan form `cartan Q` is not positive semidefinite has a Coxeter eigenvalue of modulus `> 1`: Kac's trichotomy (finite type ⇒ positive definite, affine ⇒ positive semidefinite) and Ringel, Math. Ann. 300 (1994) / Howlett, Bull. LMS 14 (1982) / A'Campo (1976, bipartite) | `smallSeed_connected` (sends the non-semidefinite case to the wild branch) |
+| ~~`finiteType_weights`~~ | FZ, BR, FST classification (weights `≤ 2` in finite-type and affine mutation classes) | **now the theorem `weights_le_two_of_psd`**: at a seed order `|b^t_xy| = |(c_x, c_y)|` with `c`-vectors real roots, and `(c_x ± c_y, c_x ± c_y) = 4 ± 2(c_x, c_y) ≥ 0` for a semidefinite form |
 
 ## Claims of the writeup
 
@@ -59,10 +43,10 @@ How they were checked:
 |---|---|---|
 | ~~`spectral_dominant`~~ | (H5) strict dominance of `ρ` | **now a theorem** (`Dominance.lean`, 2026-11-12) from the literature axiom `preinj_limit` below |
 | `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B (not by Theorem B′, checked by `#print axioms`) |
-| ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, axiom `finiteType_weights`), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
+| ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, via the theorem `weights_le_two_of_psd`; case split by the axiom `isWild_of_not_psd`), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff` now uses only literature axioms (with the caveat on `preinj_limit` above): `derivedModel_nonempty`, `finiteType_weights`,
-`igusaSchiffler`, `preinj_limit`, `spectralData_nonempty` and `speyerThomas`. The only remaining
+`decideMA_iff` now uses only literature axioms (with the caveat on `preinj_limit` above): `derivedModel_nonempty`,
+`igusaSchiffler`, `isWild_of_not_psd`, `preinj_limit`, `spectralData_nonempty` and `speyerThomas`. The only remaining
 claim of the writeup is `tauShift`, used only by Theorem B. Every soundness result
 (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example
 `B33_mutationAcyclic`) uses only `speyerThomas`.

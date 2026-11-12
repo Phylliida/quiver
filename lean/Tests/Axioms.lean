@@ -35,3 +35,4 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.theoremBp_reject
 #print axioms QuiverMutation.DerivedModel.anyclass
 #print axioms QuiverMutation.DerivedModel.depth_order
+#print axioms QuiverMutation.weights_le_two_of_psd

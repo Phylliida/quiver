@@ -1511,3 +1511,9 @@ Proof sketch (all steps checked once; needs careful write-up):
   gset, depth_bound: no axioms. Remaining gaps: alg:walk stopping rule, op counts (alg:bounded, thm:explicit, cor:6n4),
   later additions thm:P, cor:Lambda, cor:R2, prop:lowerbound. Caveat: preinj_limit general form only in LdlP survey
   (dlPT90 review: bipartite Delta).
+
+- USER (2026-11-12): "Nice ty!! Let's continue formalizing things". NOW: check writeup for new results not in PROGRESS; pick next targets.
+- NOW (a) document dlPT_plus/minus caveat (same source issue as preinj_limit); (b) replace axiom finiteType_weights by
+  smaller literature axiom isWild_of_not_psd (Ringel 1994 / Howlett 1982 + Kac trichotomy) and PROVE weights <= 2 for PSD
+  Cartan forms: at a seed order |b^t_xy| = |<c_x,c_y>|, c real roots, <c_x +- c_y, same> = 4 +- 2<c_x,c_y> >= 0.
+- DONE: finiteType_weights -> theorem weights_le_two_of_psd; new smaller axiom isWild_of_not_psd. dlPT caveat documented.

@@ -23,7 +23,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
-| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `igusaSchiffler`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `finiteType_weights` |
+| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `igusaSchiffler`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `isWild_of_not_psd` |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
@@ -35,7 +35,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | `preinj_limit` (no Dyer, no Kac) |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `tauShift` |
 | `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...); **not** `tauShift` |
-| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `igusaSchiffler`, `speyerThomas`; finite type: `finiteType_weights`) |
+| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `igusaSchiffler`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses `isWild_of_not_psd`) |
 | `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
 | `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |
 | `gset` | Lemma `gset` (which exponents certify) | none |

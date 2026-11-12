@@ -41,8 +41,10 @@ def IsSection (B : Mat n) (k : Fin n → ℤ) : Prop :=
 categories in the representation theory of finite-dimensional algebras*, LMS LN 119; [Ri84] C. M.
 Ringel, *Tame algebras and integral quadratic forms*, LNM 1099; [Bo89] A. Bondal,
 *Representations of associative algebras and coherent sheaves*; [CB93] W. Crawley-Boevey,
-*Exceptional sequences of representations of quivers*; [dlPT90]; [Ka80] V. Kac, *Infinite root
-systems, representations of graphs and invariant theory*. -/
+*Exceptional sequences of representations of quivers*; [dlPT90] (for `dlPT_plus`/`dlPT_minus`: the
+zbMATH review of [dlPT90] states the theorem for bipartite `Δ`; the general statement is in
+Lenzing–de la Peña, arXiv:0805.1018, §1 (ii)(d),(e)); [Ka80] V. Kac, *Infinite root systems,
+representations of graphs and invariant theory*. -/
 structure DerivedModel (B : Mat n) where
   /-- Isomorphism classes of indecomposable objects. -/
   Obj : Type
