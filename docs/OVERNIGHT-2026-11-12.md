@@ -75,9 +75,29 @@ It always returns YES or NO; the guarantees are in Remark `rem:auto`. The pipeli
 - Cross-check against the Rust answers on all 1755: 0 disagreements (`docs/moonshots/integration/fs7/`).
 - Rust has not yet been updated to mirror this: answers are the same, finite-search paths may differ.
 
+## Later results
+**Rust:**
+- The finite search now works up to isomorphism, mirroring Python.
+- The strict Rust/Python checks show 0 differences on all six sets.
+- The 1755 rank-7 set takes 6 s and 14 MB in total; single quivers previously took up to 104 s and 2.6 GB.
+- The static binary and the WASM build (copied to `phylliida.github.io/wasm`) are rebuilt.
+
+**MH moonshot (`docs/moonshots/mh/REPORT.md`):**
+- Conjecture G (geodesic monotonicity) implies MH.
+- PROVED: G holds for d ≤ 2, at forks, in rank 3, and in every class containing a key (Theorem K, any rank).
+- 0 counterexamples in about 80 M nodes of exact balls (rank 4/5) and in walks of rank 4–7.
+
+**Selection moonshot (`docs/moonshots/select/REPORT.md`):**
+- **Conjecture U is PROVED modulo Lemma D.** Lemma D says that the dual basis of the c-vectors consists of the classes of lifted cluster-tilting summands; it follows from NZ C = G^{−T} and Fu–Keller g-vector = index, but the sign convention has only been checked numerically.
+- **Perron rule:** the passing class is obtained from one eigenvector z at one class, by reversing the edges between vertices of opposite sign. This is polynomial selection.
+- The classes with G ≠ ∅ form a chain of at most n+1 nested cuts (this uses Theorem M).
+- A new NO rule (Perron failure).
+- On tails with n = 15 (12288 classes), selection takes 0.2 s against 175 s for G-pruning.
+- It would also replace the sketched τ-shift lemma, giving Theorem B modulo Theorem M and Lemma D.
+
 ## Still running when written
-- **MH moonshot:** trying to prove Conjecture MH.
-- **Selection moonshot (`docs/moonshots/select/`):** trying to prove uniqueness of the sign-passing class and polynomial-time selection.
+- **geo moonshot:** auditing Theorem K and trying to prove G / SK in general.
+- **audit2:** an independent audit of the selection proofs, Lemma D first.
 
 ## Open questions and next steps
 1. Prove MH. That would give a complete combinatorial algorithm with a much better bound.
