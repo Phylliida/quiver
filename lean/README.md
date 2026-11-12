@@ -35,6 +35,14 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | `preinj_limit` (no Dyer, no Kac) |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `tauShift` |
 | `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...); **not** `tauShift` |
+| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `igusaSchiffler`, `speyerThomas`; finite type: `finiteType_weights`) |
+| `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
+| `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |
+| `gset` | Lemma `gset` (which exponents certify) | none |
+| `seedOrder_swap` | Lemma `swap` | `speyerThomas`, `igusaSchiffler` (via `seedOrder`) |
+| `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
+| `DerivedModel.theoremBp_reject` | Lemma `reject` | literature |
+| `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
