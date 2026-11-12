@@ -321,8 +321,60 @@ lemma exists_front {m : ℕ} {B : Mat (m + 1)} (hB : IsSkew B) (o : Equiv.Perm (
 def OMove {m : ℕ} (B : Mat (m + 1)) (o o2 : Equiv.Perm (Fin (m + 1))) : Prop :=
   o2 = rotO o ∨ SwapStep B o o2
 
+lemma sum_pot_step {m : ℕ} (g : Fin (m + 1) → ℕ) {x : Fin (m + 1)} (hx : 1 ≤ g x) :
+    ∑ v, (if v = x then g v - 1 else g v) = (∑ v, g v) - 1 := by
+  have h1 := Finset.sum_eq_add_sum_diff_singleton_of_mem (Finset.mem_univ x) g
+  have h2 := Finset.sum_eq_add_sum_diff_singleton_of_mem (Finset.mem_univ x)
+    (fun v => if v = x then g v - 1 else g v)
+  have h3 : ∑ v ∈ Finset.univ \ {x}, (if v = x then g v - 1 else g v) =
+      ∑ v ∈ Finset.univ \ {x}, g v :=
+    Finset.sum_congr rfl fun v hv => if_neg (by simpa using hv)
+  rw [h3, if_pos rfl] at h2
+  omega
+
+/-- One reduction step: for a nonconstant potential, a vertex `x` of maximal potential that comes
+first in `o` among those precedes all its neighbours; it is brought to the front by exchanges and
+rotated, which lowers `g x` by one. -/
+lemma pot_step {m : ℕ} {B : Mat (m + 1)} (hB : IsSkew B) {o o' : Equiv.Perm (Fin (m + 1))}
+    {g : Fin (m + 1) → ℕ} (hg : ∀ v w, B v w ≠ 0 → eta B o' v w - eta B o v w = (g v : ℤ) - g w)
+    (hconst : ¬ ∀ v w, g v = g w) :
+    ∃ (x : Fin (m + 1)) (o1 : Equiv.Perm (Fin (m + 1))), 1 ≤ g x ∧ o1 0 = x ∧ SameOr B o o1 ∧
+      ∀ v w, B v w ≠ 0 → eta B o' v w - eta B (rotO o1) v w =
+        ((if v = x then g v - 1 else g v : ℕ) : ℤ) - ((if w = x then g w - 1 else g w : ℕ) : ℤ) := by
+  push Not at hconst
+  obtain ⟨v1, w1, hvw1⟩ := hconst
+  obtain ⟨y, -, hy⟩ := Finset.exists_max_image Finset.univ g ⟨v1, Finset.mem_univ _⟩
+  set M := g y
+  have hSne : (Finset.univ.filter fun v => g v = M).Nonempty := ⟨y, by simp [M]⟩
+  obtain ⟨x, hxS, hxmin⟩ := Finset.exists_min_image _ (opos o) hSne
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hxS hxmin
+  have hM : 1 ≤ M := by
+    have := hy v1 (Finset.mem_univ _); have := hy w1 (Finset.mem_univ _); omega
+  -- `x` precedes all its neighbours in `o`
+  have hsrc : ∀ u, B x u ≠ 0 → opos o x < opos o u := by
+    intro u hxu
+    have hne := ne_of_joined hB hxu
+    have h1 : opos o x ≠ opos o u := fun e => hne (opos_injective o e)
+    by_cases hu : g u = M
+    · have := hxmin u hu; omega
+    · have hlt : g u < M := lt_of_le_of_ne (hy u (Finset.mem_univ _)) hu
+      have := hg x u hxu
+      rw [hxS] at this
+      unfold eta at this
+      split_ifs at this <;> omega
+  obtain ⟨o1, ho1, hs1⟩ := exists_front hB o hsrc
+  have hg'v : ∀ v, (((if v = x then g v - 1 else g v : ℕ)) : ℤ) = g v - (if v = x then 1 else 0) := by
+    intro v
+    split_ifs with h
+    · subst h; rw [hxS]; push_cast [Nat.cast_sub hM]; ring
+    · simp
+  refine ⟨x, o1, hxS ▸ hM, ho1, hs1, fun v w hvw => ?_⟩
+  rw [eta_rotO hB o1 hvw, ← eta_congr_of_sameOr hB hs1, ho1, hg'v, hg'v]
+  have := hg v w hvw
+  linarith
+
 /-- If `η_{o'} - η_o` is the coboundary of a potential `g`, then `o'` is reached from `o` by
-moves; induction on `Σ g`, rotating a first vertex of maximal potential. -/
+moves; induction on `Σ g`, rotating a first vertex of maximal potential (`pot_step`). -/
 theorem moves_of_pot {m : ℕ} {B : Mat (m + 1)} (hB : IsSkew B) :
     ∀ (N : ℕ) (o o' : Equiv.Perm (Fin (m + 1))) (g : Fin (m + 1) → ℕ), ∑ v, g v = N →
       (∀ v w, B v w ≠ 0 → eta B o' v w - eta B o v w = (g v : ℤ) - g w) →
@@ -335,49 +387,13 @@ theorem moves_of_pot {m : ℕ} {B : Mat (m + 1)} (hB : IsSkew B) :
     · have hs : SameOr B o o' := sameOr_of_eta hB (fun v w hvw => by
         have := hg v w hvw; rw [hconst v w] at this; omega)
       exact (swaps_of_sameOr hB hs).mono fun _ _ h => Or.inr h
-    push Not at hconst
-    obtain ⟨v1, w1, hvw1⟩ := hconst
-    obtain ⟨y, -, hy⟩ := Finset.exists_max_image Finset.univ g ⟨v1, Finset.mem_univ _⟩
-    set M := g y
-    have hSne : (Finset.univ.filter fun v => g v = M).Nonempty := ⟨y, by simp [M]⟩
-    obtain ⟨x, hxS, hxmin⟩ := Finset.exists_min_image _ (opos o) hSne
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hxS hxmin
-    have hM : 1 ≤ M := by
-      have := hy v1 (Finset.mem_univ _); have := hy w1 (Finset.mem_univ _); omega
-    -- `x` precedes all its neighbours in `o`
-    have hsrc : ∀ u, B x u ≠ 0 → opos o x < opos o u := by
-      intro u hxu
-      have hne := ne_of_joined hB hxu
-      have h1 : opos o x ≠ opos o u := fun e => hne (opos_injective o e)
-      by_cases hu : g u = M
-      · have := hxmin u hu; omega
-      · have hlt : g u < M := lt_of_le_of_ne (hy u (Finset.mem_univ _)) hu
-        have := hg x u hxu
-        rw [hxS] at this
-        unfold eta at this
-        split_ifs at this <;> omega
-    obtain ⟨o1, ho1, hs1⟩ := exists_front hB o hsrc
-    set g' : Fin (m + 1) → ℕ := fun v => if v = x then g v - 1 else g v
-    have hg'v : ∀ v, (g' v : ℤ) = g v - (if v = x then 1 else 0) := by
-      intro v; simp only [g']
-      split_ifs with h
-      · subst h; rw [hxS]; push_cast [Nat.cast_sub hM]; ring
-      · simp
-    have hsum : ∑ v, g' v = N - 1 := by
-      have e : (∑ v, (g' v : ℤ)) = ∑ v, (g v : ℤ) - 1 := by
-        simp only [hg'v, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      have e2 : (∑ v, (g v : ℤ)) = N := by rw [← hN]; push_cast; rfl
-      have e3 : ((∑ v, g' v : ℕ) : ℤ) = N - 1 := by push_cast; rw [e, e2]
-      omega
-    have hg' : ∀ v w, B v w ≠ 0 → eta B o' v w - eta B (rotO o1) v w = (g' v : ℤ) - g' w := by
-      intro v w hvw
-      rw [eta_rotO hB o1 hvw, ← eta_congr_of_sameOr hB hs1, ho1, hg'v, hg'v]
-      have := hg v w hvw
-      linarith
+    obtain ⟨x, o1, hx1, ho1, hs1, hg'⟩ := pot_step hB hg hconst
+    have hsum := sum_pot_step g hx1
+    rw [hN] at hsum
     have hN1 : 1 ≤ N := by
-      rw [← hN]
-      exact le_trans hM (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ y))
-    have hrest := ih (N - 1) (by omega) (rotO o1) o' g' hsum hg'
+      rw [← hN]; exact le_trans hx1 (Finset.single_le_sum (fun _ _ => Nat.zero_le _)
+        (Finset.mem_univ x))
+    have hrest := ih (N - 1) (by omega) (rotO o1) o' _ hsum hg'
     exact ((swaps_of_sameOr hB hs1).mono fun _ _ h => Or.inr h).trans
       (Relation.ReflTransGen.head (Or.inl rfl) hrest)
 

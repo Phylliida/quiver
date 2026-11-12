@@ -48,3 +48,6 @@ open QuiverMutation
 #print axioms QuiverMutation.lowerbound
 #print axioms QuiverMutation.lowerbound_solver
 #print axioms QuiverMutation.fn_wiggle
+#print axioms QuiverMutation.IsPerronVec.rotO
+#print axioms QuiverMutation.perron_rule
+#print axioms QuiverMutation.perron_unique

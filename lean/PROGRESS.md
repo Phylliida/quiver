@@ -101,6 +101,21 @@ scope).
 | `prop:lorentz` | termination in the Lorentzian case | `lorentz` (+ `axis_timelike`, `lorentz_coercive`, `finite_norm2_le`); "Lorentzian" = `IsLorentzian` (negative vector exists, its orthogonal complement is positive definite; equivalent to signature `(n-1,1)` by Sylvester) | P (no axioms) |
 | `conj:P` | proper orders suffice | — | open (not a theorem) |
 
+## Selecting the class (writeup `sec:select`, added by another session, 2026-11-12)
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `lem:zflip` | Perron vectors under source-to-sink flips | `IsPerronVec.rotO` (`PerronFlip.lean`; `compV` = `X_O`, `IsPerronVec` = kernel of `X_O + μX_Oᵀ`); exchanges: `compV_congr`; along moves: `perronVec_of_pot` | P (no axioms) |
+| `lem:perronrule` | at most one one-signed class; the Perron rule | `perron_rule`, `perron_unique` (the kernel being a line is a hypothesis, as in the writeup's "up to a common scalar") | P (no axioms) |
+| `lem:dual` | Lemma D: dual basis of the `c`-vectors = minus classes of lifted cluster-tilting summands | — (cluster categories; from [FK §6] and [NZ]) | not formalized |
+| `lem:seedframe`, `lem:deepsign` | frames give seeds iff `StOk`; signs of deep frames | — | not formalized |
+| `thm:select`, `cor:perronNO` | exactly one class passes the `λ±` test; Perron rule; new NO rules | — (needs `lem:dual`) | not formalized |
+| `thm:chain` | certifying classes form a chain (sketch, assumes Theorem M) | — | not formalized |
+| `prop:windingorder` | one element of `Λ(B)` in polynomial time | — | not formalized |
+| `alg:select`, `thm:selectdecide`, `prop:selectpoly` | SELECT and its correctness; polynomial selection | — | not formalized (`prop:selectpoly` out of scope) |
+| `lem:R1` | obtuse ends are slice chambers | — | not formalized |
+| `sec:tauproof` | proof of Lemma `tau-shift` from `lem:dual` | the axiom `tauShift` remains (its proof needs `lem:dual`) | — |
+| `rem:STconv`, `rem:impl`, `rem:exactimpl`, `rem:auto`, `rem:select` | remarks on conventions and implementations | not mathematical statements | n/a |
+
 ## Former axioms now proved
 * `finiteType_weights` (FZ/BR/FST weights `≤ 2`): `weights_le_two_of_psd` (2026-11-12), by Cauchy–Schwarz on the `c`-vectors at a
   seed order; replaced by the smaller literature axiom `isWild_of_not_psd` (Kac's trichotomy + Ringel/Howlett).
