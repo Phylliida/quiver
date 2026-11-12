@@ -38,3 +38,7 @@ make 'auto' the default there, switch quiver3.html's JS fallback to 'auto', test
 - Headless Chromium (chromium 151, ports 9444/8876, servers stopped afterwards): jsport/cdp_quiver3_js.js, 21 checks
   ALL PASS (log in ref/cdp_quiver3_js.log). Note: for a 500-mutation certificate the page needs ~11 s after the solver's
   0.07 s (page-side plan/mutation-graph rendering; same for the WASM engine).
+- Larger inputs: tree-like n = 25 quiver: JS 7.0 s vs Python 11.9 s (same answer); 70% of JS time is bgcd (Euclid on
+  huge Fraction parts in Sturm sequences / qdivmod; Python's math.gcd is Lehmer). A Lehmer gcd would be the next
+  speed-up; not done (outputs would not change).
+- DONE. Site repo (phylliida.github.io) left uncommitted: js/mutationAcyclic.js, quiver3.html.
