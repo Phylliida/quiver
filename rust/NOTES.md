@@ -57,3 +57,6 @@
 - window: floating-interval path for Lk/Uk/steps_above (exact only when too close), cached abs values as raw dyadics
   + F enclosures, int_inverse shared by window/certify, certify i128 fast path, gelfand raw rationals (no gcds).
   r4b2 4.7 s (py 212, js 21), r4b3 2.1 s. 0 disagreements everywhere so far.
+- README.md written; dist/mutation-acyclic = static-pie musl build (1.1 MB), selftest OK from it.
+- r5/r5b native runs launched: scratchpad/rust/run_r5_rust.sh DIR rs|wasm TIMEOUT writes DIR/cN.rs.{out,time}
+  (NOTE: NixOS has no /bin/bash; run scripts with `bash script`). Do NOT rebuild target/release while it runs.

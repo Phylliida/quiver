@@ -572,8 +572,67 @@ pub fn det(a: &Mat) -> Z {
     sign * &m[n - 1][n - 1]
 }
 
+/// machine-word version of int_inverse: Some(result) when every intermediate fits (checked i128), None to fall back
+fn int_inverse_small(g: &Mat) -> Option<Option<Mat>> {
+    let n = g.len();
+    if n == 0 || n > 8 {
+        return None;
+    }
+    let mut c = vec![0i128; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            if g[i][j].bits() > 40 {
+                return None;
+            }
+            c[i * n + j] = i128::try_from(&g[i][j]).ok()?;
+        }
+    }
+    // Faddeev-LeVerrier with checked arithmetic
+    let mut b = vec![0i128; n * n];
+    for i in 0..n {
+        b[i * n + i] = 1;
+    }
+    let mut ak: i128 = 0;
+    for k in 1..=n {
+        let mut ab = vec![0i128; n * n];
+        for i in 0..n {
+            for j in 0..n {
+                let mut acc: i128 = 0;
+                for l in 0..n {
+                    acc = acc.checked_add(c[i * n + l].checked_mul(b[l * n + j])?)?;
+                }
+                ab[i * n + j] = acc;
+            }
+        }
+        let mut tr: i128 = 0;
+        for i in 0..n {
+            tr = tr.checked_add(ab[i * n + i])?;
+        }
+        if tr % (k as i128) != 0 {
+            return None;
+        }
+        ak = -(tr / k as i128);
+        if k < n {
+            for i in 0..n {
+                ab[i * n + i] = ab[i * n + i].checked_add(ak)?;
+            }
+            b = ab;
+        }
+    }
+    // det G = (-1)^n f(0) = (-1)^n a_n ; adj G = (-1)^(n-1) B_{n-1}
+    let d = if n % 2 == 0 { ak } else { -ak };
+    if d != 1 && d != -1 {
+        return Some(None);
+    }
+    let s: i128 = if (n - 1) % 2 == 0 { d } else { -d };
+    Some(Some((0..n).map(|i| (0..n).map(|j| Z::from(b[i * n + j] * s)).collect()).collect()))
+}
+
 /// the inverse of an integer matrix if it is an integer matrix (i.e. det = +-1), else None
 pub fn int_inverse(g: &Mat) -> Option<Mat> {
+    if let Some(r) = int_inverse_small(g) {
+        return r;
+    }
     let n = g.len();
     let (f, bs) = fl_adjugate(g);
     // f(0) = det(-G) = (-1)^n det G ; adj(-G) = B_{n-1} = (-1)^(n-1) adj(G)

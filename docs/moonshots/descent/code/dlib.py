@@ -159,3 +159,35 @@ def certify_small(od, G, mwin=4):
         if eps is None: continue
         if M.st_ok(od.U, eps) or M.st_ok(od.U, [-x for x in eps]): return m
     return None
+
+def set_precision(B, C=None):
+    n = len(B); beta = max(abs(x) for r in B for x in r)
+    mc = max(abs(x) for r in C for x in r) if C else 1
+    mp.mp.dps = 40 + n * len(str(beta)) + 2 * len(str(mc))
+    return mp.mp.dps
+
+def ht_profile(U, Phi, N_cap=10 ** 6):
+    """replay the descent, recording Sum_i ht_Pi(gamma_i) (heights in the FINAL basis) after each step, and per-step
+    data. Returns (st, profile, negs) where negs counts basis vectors with a negative coordinate in the final basis."""
+    st, Gf, H = descent_f(U, Phi, N_cap=N_cap, trace=True)
+    Gi = M.int_inverse(Gf)
+    n = len(U)
+    def coords(v): return [sum(v[a] * Gi[a][i] for a in range(n)) for i in range(n)]
+    # replay
+    S = M.sym(U); G = M.identity(n); sg = [1 if x >= 0 else -1 for x in Phi]
+    for i in range(n):
+        if sg[i] < 0: G[i] = [-x for x in G[i]]
+    prof = []; negs = 0
+    def tot():
+        nonlocal negs
+        s = 0
+        for g in G:
+            c = coords(g)
+            if min(c) < 0: negs += 1
+            s += sum(c)
+        return s
+    prof.append(tot())
+    for (i, j, al, e, hi, hv) in st['trace']:
+        v = [e * (G[i][k] - al * G[j][k]) for k in range(n)]; G[i] = v; prof.append(tot())
+    assert G == Gf
+    return st, prof, negs

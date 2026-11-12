@@ -392,7 +392,33 @@ fn cached_abs_lo(r: &mut Rho, cache: &mut AbsCache, key: (u8, i32, usize), p: &[
 }
 
 /// key -> (level at call, level after, (numerator, e) of the value numerator / 2^e, floating enclosure)
-type AbsCache = HashMap<(u8, i32, usize), (u64, u64, (Z, u64), crate::fast::Iv)>;
+pub struct AbsCache {
+    n: usize,
+    v: Vec<Option<(u64, u64, (Z, u64), crate::fast::Iv)>>,
+}
+
+impl AbsCache {
+    fn new(n: usize) -> AbsCache {
+        AbsCache { n, v: (0..10 * n.max(1)).map(|_| None).collect() }
+    }
+    fn idx(&self, key: &(u8, i32, usize)) -> usize {
+        key.0 as usize * 2 * self.n + if key.1 > 0 { 0 } else { self.n } + key.2
+    }
+    fn get(&self, key: &(u8, i32, usize)) -> Option<&(u64, u64, (Z, u64), crate::fast::Iv)> {
+        self.v[self.idx(key)].as_ref()
+    }
+    fn insert(&mut self, key: (u8, i32, usize), val: (u64, u64, (Z, u64), crate::fast::Iv)) {
+        let i = self.idx(&key);
+        self.v[i] = Some(val);
+    }
+}
+
+impl std::ops::Index<&(u8, i32, usize)> for AbsCache {
+    type Output = (u64, u64, (Z, u64), crate::fast::Iv);
+    fn index(&self, key: &(u8, i32, usize)) -> &Self::Output {
+        self.get(key).unwrap()
+    }
+}
 
 fn dy(v: &(Z, u64)) -> Q {
     Q::new(v.0.clone(), Z::one() << v.1)
@@ -440,7 +466,7 @@ impl ExactOrder {
             ym: vec![],
             pow,
             gel: HashMap::new(),
-            abs_cache: HashMap::new(),
+            abs_cache: AbsCache::new(n),
         };
         let g = strip_cyclotomic(&f);
         if g.len() <= 1 {

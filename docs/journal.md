@@ -1381,3 +1381,18 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE (1): bdsw_generate removed (cvec_generate, cvec_mutate_mem in SeedOrder.lean). igusaSchiffler kept (see PROGRESS).
 - NEXT (2): smallSeed. Plan to scope: the derivation needs (i) finite type (FST) case, (ii) disconnected case,
   (iii) wild case explicit bound. Look for a cheaper route to SOME explicit computable bound.
+- PLAN (2) smallSeed (multi-step):
+  A. liouville_eigen: nonzero eigenvalue xi of integer matrix N => |xi| X^{n-1} >= 1, X >= max(1, row sums of |N|).
+     (sep: rho^2 - lam lam-bar is an eigenvalue of c^2 (x) I (x) I - I (x) c (x) c, size n^3.)
+  B. adjugate eigenvectors (columns of adj(M - rho I)) as algebraic-integer-valued polynomials in rho.
+  C. effective bounds for Perron functionals on bounded integer vectors (Liouville via A).
+  D. h* (simple-root heights) via heights (first part) + slice-quiver coordinates (weights bounded by trace bound,
+     since slice quivers share the Coxeter polynomial) + C.
+  E. descent output bound (card_wpos_le/descentbound) + walk crossings within one period (<= n, Cartan entries
+     bounded) => R1.
+  F. window via u-values in slice-quiver frame: row sign changes once (T) or never (regular); level bounded by
+     log-ratios of u-values (normalization-free) => effective m* (no sep/Cauchy needed).
+  G. assemble wild case -> certificate -> seed (Theorem A) with bounded entries.
+  H. finite/affine type: new literature axiom FST (finite mutation class, |b| <= 2) + path-length bound.
+  I. acyclic case (topological relabel). J. disconnected case (blocks). K. define certBound as derived bound.
+- NOW: A (Liouville for eigenvalues) in Liouville.lean / Sizes.lean.
