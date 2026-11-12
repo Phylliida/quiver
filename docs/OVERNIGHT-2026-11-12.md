@@ -72,7 +72,7 @@ It always returns YES or NO; the guarantees are in Remark `rem:auto`. The pipeli
 ## Finite-type search, later the same night
 - The Python `finite_search` now works up to isomorphism, using canonical forms (colour refinement plus individualization).
 - All 1755 rank-7 |b| ≤ 1 inputs from the big random scans take 34 s in total, at most 6 s each. The Rust labelled search took up to 104 s and 2.6 GB.
-- The cross-check against Rust answers is in `docs/moonshots/integration/fs7/`.
+- Cross-check against the Rust answers on all 1755: 0 disagreements (`docs/moonshots/integration/fs7/`).
 - Rust has not yet been updated to mirror this: answers are the same, finite-search paths may differ.
 
 ## Still running when written
