@@ -43,8 +43,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer, Kac) |
 | `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
 | `lem:certexists` | certificates at sign-passing orders | `certexists_plus`, `certexists_minus` | P |
-| `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | — | A (planned) |
-| `prop:signstable` | sign-stable seed order | — | — |
+| `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
+| `prop:signstable` | sign-stable seed order | `DerivedModel.signstable` | P (τ-shift) |
 | `thm:completeness` | Theorem B | — | — |
 | `alg:walk`, `thm:walk` | axis walk, Theorem B′ | — | — |
 

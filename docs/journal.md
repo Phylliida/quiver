@@ -1286,3 +1286,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   NEXT (in order): tau-shift axiom (flag: sketched in writeup) + Prop signstable; genericity (transport c: rho^{2k} not rational);
   mutation preserves connectivity; Theorem B assembly (E3 form, negation lemma DStep psi <-> DStep (-psi) (-Gamma));
   Cor intermediate; axis walk + Theorem B'; §6 lemmas + derive smallSeed (explicit bounds); Prop lorentz; Cor class (CK2 axiom).
+- RESUMED (usage limit reset). DONE: Axioms/TauShift.lean (tauShift, flagged sketched claim), SignStable.lean
+  (ev_qF_ne_zero, signstable).
+- NOW: Genericity.lean: rho, rho^-1 integral over Z (eigenvalues of integer matrix); rho^{2k} not rational (k != 0);
+  pigeonhole over n+1 rationals => some s with phi_{u(s)} generic.
