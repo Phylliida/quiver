@@ -11,9 +11,6 @@ use mutation_acyclic::quiver::*;
 use mutation_acyclic::*;
 use std::io::{BufRead, Write};
 
-#[cfg(all(target_os = "linux", target_env = "musl"))]
-#[global_allocator]
-static ALLOC: dlmalloc::GlobalDlmalloc = dlmalloc::GlobalDlmalloc;
 
 const USAGE: &str = "usage: mutation-acyclic [MATRIX] [--upper=B12,B13,...] [--orders all|proper] [--json] [--selftest]
                         [--batch FILE] [--no-verify]

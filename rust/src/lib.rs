@@ -12,6 +12,12 @@
 //!   type. Every YES also carries an explicit mutation sequence from the input to an acyclic quiver.
 //! * NO answers rest on Theorem D of the write-up.
 
+#[cfg(any(all(target_os = "linux", target_env = "musl"), target_arch = "wasm32"))]
+mod alloc_cache;
+#[cfg(any(all(target_os = "linux", target_env = "musl"), target_arch = "wasm32"))]
+#[global_allocator]
+static ALLOC: alloc_cache::Cache = alloc_cache::Cache;
+
 pub mod arith;
 pub mod fast;
 pub mod json;

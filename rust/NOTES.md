@@ -76,3 +76,14 @@
 - MA_CHECK stress runs (fast engine vs canonical every sign, sign+level): slow1 (15x20000-step checkpoints),
   [-1,-1,0,-2,0,0,2,2,-2,2] (22 checkpoints, k up to 10802): 0 mismatches (both ended by 900 s timeout).
 - rank-6 sanity (rust/r6.jsonl, 4 cases): Rust == JS (0.64 s vs 4.7 s). --orders proper agrees with py on 8 cases.
+- src/alloc_cache.rs: size-class free lists over dlmalloc, global allocator for musl + wasm32. musl static binary now
+  as fast as or faster than glibc (r4b3 1.7 s vs 1.9 s; dlmalloc-only was 2.3 s); wasm ~12% faster. dist + site wasm
+  updated. NEXT: final verification of dist binary on all sets (tag msl), wasm small sets + cdp, report.
+- Final: dist binary + final wasm verified on selftest/disc/r4b2/r4b3 (0 disagreements, 0 path diffs); cdp ALL PASS;
+  in-page wasm: [2,0,0,1,1,-1,-2,-2,1,0] 11.6 s, [-2,1,0,-1,1,2,-1,2,1,1] 4.7 s (py/js > 900 s). README has
+  performance table. Rank-5 runs of final artifacts: tags msl (dist) and wasm3 in scratchpad r5/, r5b/.
+  Long JS finished c9 (394 s), c14 (532 s), c7 (1575 s) — all agree with Rust.
+- DONE (final). Final rank-5 runs of shipped artifacts (msl = dist static binary, wasm3 = site wasm): all 36 finish,
+  0 disagreements (worst 51 s native, 103 s wasm). Long JS finished 4/11 (394-1608 s), all agree; 7 still running
+  with 2 h timeout at report time (results in scratchpad r5*/cN.jsl.*; check with tests/compare_all.py).
+  Test data + scripts copied to tests/ and tests/data/. Chromium + http server stopped. Nothing committed.

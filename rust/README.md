@@ -4,7 +4,8 @@ Exact decision procedure for mutation-acyclicity of quivers: a Rust port of `../
 (the bounded axis walk of `writeup/acyclicity.tex`, Section 6, Algorithm 4' and Remark rem:exactimpl).
 One crate builds a static command-line program and a WebAssembly module for `quiver3.html`.
 
-* Exact: big integers and rationals only, no floating point in any decision; every answer is YES or NO.
+* Exact: big integers, rationals and rigorous dyadic intervals with integer mantissas only; no floating point in any
+  decision (f64 is used only to print elapsed time); every answer is YES or NO.
 * Same answers, mutation paths, certificates and acyclic quivers as the Python reference and the JS port
   (the isolating interval of rho is refined in exactly the same sequence, so grid values, windows and
   certificates agree).
@@ -34,10 +35,12 @@ Rust 1.93 with the `x86_64-unknown-linux-musl` and `wasm32-unknown-unknown` targ
     cargo build --release --target x86_64-unknown-linux-musl
     cp target/x86_64-unknown-linux-musl/release/mutation-acyclic dist/
 
-`cargo build --release` gives a (glibc, dynamically linked) binary in `target/release/`, about 20% faster than the
-musl one. The musl build uses the pure-Rust `dlmalloc` allocator, because musl's own malloc made this
-allocation-heavy code 1.8x slower. The release profile (LTO, one codegen unit, `panic = "abort"`, stripped) is
-about 13% faster than a plain release build.
+`cargo build --release` gives a (glibc, dynamically linked) binary in `target/release/`. The musl build and the
+WebAssembly module use `src/alloc_cache.rs` as global allocator (the pure-Rust `dlmalloc` with size-class free lists
+in front): musl's own malloc made this allocation-heavy code 1.8x slower, plain dlmalloc 1.2-1.3x slower; with the
+cache the static binary is as fast as the glibc build or slightly faster (r4b3: 1.7 s vs 1.9 s). The release profile
+(LTO, one codegen unit, `panic = "abort"`, stripped) is about 13% faster than a plain release build
+(`--profile plain`).
 
 ## WebAssembly
 
@@ -59,7 +62,8 @@ error, file://, a panic inside the module) the worker uses the JS solver, and th
 ## Where the speed comes from
 
 * Long height descents (the cases where Python and JS need more than 15 minutes) go through `fast.rs`:
-  the signs of the heights are decided from rigorous floating intervals (62-bit mantissas, directed rounding) and
+  the signs of the heights are decided from rigorous software dyadic intervals (integer 62-bit mantissa and integer
+  exponent, directed rounding; no hardware floating point) and
   exact linear "midpoint sums" S_i = sum_j c_ij M_j, and the reference's refinement level is reproduced exactly:
   for p(rho) != 0 the reference stops at the first level k where its enclosure decides, i.e. where
   |p(rho)| > E with E = sum_{c_j>0} c_j (rho^j - x_L^j) + sum_{c_j<0} |c_j| (x_H^j - rho^j) (or the mirror
@@ -72,6 +76,27 @@ error, file://, a panic inside the module) the worker uses the JS solver, and th
 * `refine()` takes the midpoint's side from the high-precision enclosure when it is fine enough.
 * Window and Gelfand constants: floating enclosures with exact fallback, unnormalized rationals, cached
   level-dependent values; certificate search with checked i128 arithmetic.
+
+## Performance
+
+Seconds per quiver (median / worst) as measured by the test drivers (decide() only, no process start-up), on a
+shared machine (load 20-35). Python and JS rank-5 numbers come from the earlier runs (900 s / 600 s timeouts);
+everything else was measured in this session. All engines give identical answers, paths and certificates wherever
+both finished.
+
+| set | cases | Python | JS (Node) | Rust (dist, static) | WASM (Node) |
+|---|---|---|---|---|---|
+| selftest | 49 | 0.005 / 1.38 | 0.001 / 0.24 | 0.000 / 0.04 | 0.001 / 0.13 |
+| r4b2 (all rank 4, abs(b) <= 2) | 266 | 0.47 / 2.55 | 0.059 / 0.33 | 0.011 / 0.05 | 0.020 / 0.09 |
+| r4b3 (random rank 4, abs(b) = 3) | 100 | 0.56 / 2.73 | 0.071 / 0.34 | 0.018 / 0.05 | 0.031 / 0.10 |
+| r5 | 20 | 6.5 / >900 | 1.4 / >900 | 0.12 / 51 | 0.30 / 103 |
+| r5b | 16 | 5.3 / >600 | 1.3 / >600 | 0.11 / 41 | 0.23 / 89 |
+
+Totals: r4b2 Python 161 s, JS 20.4 s, Rust 3.7 s, WASM 6.9 s. Rank 5: 11 of the 36 cases did not finish in Python
+or JS within 600-900 s; Rust finishes all 36 (worst 51 s native, 103 s WASM). Unbounded JS runs of 4 of those 11
+took 394-1608 s and agree with Rust. In the browser (Chromium, quiver3.html) the rank-5 case
+`[2,0,0,1,1,-1,-2,-2,1,0]` (py, js > 900 s) takes 11.6 s, and the Fomin-Neville quiver 0.11 s with WASM vs 0.21 s
+with the JS engine.
 
 ## Tests
 

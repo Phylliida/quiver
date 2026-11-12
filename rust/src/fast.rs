@@ -23,7 +23,8 @@ use num_traits::{Signed, Zero};
 use std::cmp::Ordering;
 
 // =====================================================================================================================
-// floating intervals with directed rounding: value m 2^e, |m| in [2^61, 2^62] (or m = 0)
+// software "floating" intervals with directed rounding: value m 2^e with integers m, e, |m| in [2^61, 2^62] (or m = 0).
+// No hardware floating point is involved; every operation rounds outward, so enclosures are rigorous.
 // =====================================================================================================================
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
