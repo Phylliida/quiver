@@ -1290,3 +1290,9 @@ Proof sketch (all steps checked once; needs careful write-up):
   (ev_qF_ne_zero, signstable).
 - NOW: Genericity.lean: rho, rho^-1 integral over Z (eigenvalues of integer matrix); rho^{2k} not rational (k != 0);
   pigeonhole over n+1 rationals => some s with phi_{u(s)} generic.
+- DONE: Genericity.lean (isIntegral_of_eigvec, rho_isIntegral, rho_inv_isIntegral, int_of_isIntegral_rat, rho_zpow_ne_rat,
+  exists_generic_s), ConnMut.lean (mutation/relabel preserve connectivity).
+- NOW: strengthen prop_descent output (mutation equivalence of Q_Gamma with B0), DStep negation lemma, spectral radius
+  uniqueness for equal coxPoly, TheoremB.lean assembly (statement: exists order sigma; charpoly(c_U)=coxPoly; forall normalized
+  lambda+-: lambda- no zero entry & StOk(U, g sgn lambda-); forall S (n+1 pos rationals) exists s in S: descent terminates and every
+  terminal output has triangular Gram, connected Q_Gamma, and Certify data (theoremA hypotheses)).

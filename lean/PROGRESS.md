@@ -31,7 +31,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `prop:seedorder` | seed orders | `seedOrder`, `transport_coxeter`, `coxeter_conj_of_gram` | P (ST, Igusa–Schiffler, BDSW) |
 | `lem:axis` | the Coxeter axis | `ev_phiU_tobj`, `ev_phiU_regular`, `phiU_generic`, `posSys_phiU`, `invSet_phiU_finite`, `ev_phiU_shift` | P |
-| `lem:transport` | transport of the axis | (a) `DerivedModel.transport`, (b) `transport_axis`; (c) genericity count — | P (a),(b) |
+| `lem:transport` | transport of the axis | (a) `DerivedModel.transport`, (b) `transport_axis`, (c) `DerivedModel.exists_generic_s` (+ `rho_zpow_ne_rat`) | P |
 | `lem:levels` | levels | `DerivedModel.levels` | P |
 | `lem:homclosure` | Hom-closure | `DerivedModel.homclosure` | P |
 | `lem:kronecker` | Kronecker lemma | `DerivedModel.kronecker_lemma` | P |
@@ -78,6 +78,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 * `DerivedModel.realRoot_cases`: every real root is `±[X]`, `X` transjective or regular (Kac).
 * `DerivedModel.T_degrees`: maps between objects of `T` live in degrees 0 and 1.
 * `dominant_limit`: powers of a matrix with a simple strictly dominant eigenvalue.
+* `isConnected_mutate`, `isConnected_of_mutateSeq_eq`: mutation preserves connectedness.
 
 ## Errata found by the formalization
 * **E1** (`lem:tits`): "`Π_φ` consists of the indecomposable elements of `P_φ`" is false for real

@@ -29,6 +29,8 @@ import QuiverMutation.DescentSeed
 import QuiverMutation.Certexists
 import QuiverMutation.Axioms.TauShift
 import QuiverMutation.SignStable
+import QuiverMutation.Genericity
+import QuiverMutation.ConnMut
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide
