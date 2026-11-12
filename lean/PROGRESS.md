@@ -59,7 +59,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:gstar` | `g_* > 0` | — | — |
 | `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
-| `lem:window` | certificate window | — | — |
+| `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (Kac, dominance) |
 | `alg:bounded` | BoundedDecide | — | — |
 | `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le` (for `U(B,id)`; apply to `relabel σ B`); (b)–(d) — | P (a) / — |
 | `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |

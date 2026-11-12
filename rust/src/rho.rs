@@ -17,6 +17,7 @@ use num_traits::{One, Zero};
 const TRY: usize = 48;
 const FIRST_SNAP: u64 = 24;
 
+#[derive(Clone)]
 struct Pows {
     k: u64,
     /// lp[i] = L^i * 2^(k (d-1-i)), hp[i] = H^i * 2^(k (d-1-i)), i < d: numerators over the common denominator
@@ -89,6 +90,7 @@ pub struct RhoStats {
     pub zero_tests: u64,
 }
 
+#[derive(Clone)]
 pub struct Rho {
     pub h: Poly,
     pub d: usize,
@@ -100,6 +102,46 @@ pub struct Rho {
     snaps: Vec<Pows>,
     next_snap: u64,
     pub stats: RhoStats,
+    /// independent high-precision enclosure of rho: rho in (hp_a / 2^hp_p, hp_b / 2^hp_p) (never affects the level k)
+    hp_p: u64,
+    hp_a: Z,
+    hp_b: Z,
+    hp_pows: Option<(u64, Vec<(Z, Z)>)>,
+}
+
+/// sign of p(x / 2^s)
+pub fn sgn_scaled(p: &[Z], x: &Z, s: u64) -> i32 {
+    if p.is_empty() {
+        return 0;
+    }
+    let e = p.len() - 1;
+    // Horner: acc = p_e; acc = acc X + p_i 2^(s (e - i))
+    let mut acc = p[e].clone();
+    for i in (0..e).rev() {
+        acc *= x;
+        if !p[i].is_zero() {
+            acc += &p[i] << (s * (e - i) as u64);
+        }
+    }
+    sgn(&acc)
+}
+
+/// one Newton step for the root of h at scale s: x - h(x)/h'(x) (x = X / 2^s); None if h'(x) = 0
+fn newton_step(h: &[Z], x: &Z, s: u64) -> Option<Z> {
+    let e = h.len() - 1;
+    // numerators: hn over 2^(s e), dn over 2^(s (e-1))
+    let mut hn = h[e].clone();
+    let mut dn = Z::zero();
+    for i in (0..e).rev() {
+        // simultaneous Horner: d = d x + b_old (both over 2^(s (e-1-i))), b = b x + h_i 2^(s (e-i))
+        dn = &dn * x + &hn;
+        hn = &hn * x + (&h[i] << (s * (e - i) as u64));
+    }
+    if dn.is_zero() {
+        return None;
+    }
+    // h / h' = hn / (dn 2^s); in units of 2^-s: hn / dn
+    Some(x - hn / dn)
 }
 
 impl Drop for Rho {
@@ -126,7 +168,23 @@ impl Rho {
         while next_snap <= k {
             next_snap *= 2;
         }
-        let mut r = Rho { h, d, k, l, hh, s_l: 0, cur: None, snaps: vec![], next_snap, stats: RhoStats::default() };
+        let (hp_a, hp_b) = (l.clone(), hh.clone());
+        let mut r = Rho {
+            h,
+            d,
+            k,
+            l,
+            hh,
+            s_l: 0,
+            cur: None,
+            snaps: vec![],
+            next_snap,
+            stats: RhoStats::default(),
+            hp_p: k,
+            hp_a,
+            hp_b,
+            hp_pows: None,
+        };
         r.s_l = r.sgn_at_h(&r.l.clone());
         assert!(r.s_l != 0 && r.sgn_at_h(&r.hh.clone()) == -r.s_l, "Rho: not an isolating interval");
         r
@@ -134,24 +192,107 @@ impl Rho {
 
     /// sign of p(X/2^k) (numerator over 2^(k deg p))
     pub fn sgn_at(&self, p: &[Z], x: &Z) -> i32 {
-        if p.is_empty() {
-            return 0;
-        }
-        let e = p.len() - 1;
-        // Horner: acc = p_e; acc = acc X + p_i 2^(k (e - i))
-        let mut acc = p[e].clone();
-        for i in (0..e).rev() {
-            acc *= x;
-            if !p[i].is_zero() {
-                acc += &p[i] << (self.k * (e - i) as u64);
-            }
-        }
-        sgn(&acc)
+        sgn_scaled(p, x, self.k)
     }
 
     fn sgn_at_h(&self, x: &Z) -> i32 {
-        let h = self.h.clone();
-        self.sgn_at(&h, x)
+        sgn_scaled(&self.h, x, self.k)
+    }
+
+    /// exact decision of the canonical enclosure at the current level: +1 / -1 if it decides the sign of p(rho),
+    /// 0 otherwise (p reduced, nonempty)
+    pub fn decide_current(&mut self, p: &[Z]) -> i32 {
+        self.cur().decide(p)
+    }
+
+    pub fn s_l(&self) -> i32 {
+        self.s_l
+    }
+
+    fn hp_ok(&self, prec: u64) -> bool {
+        ((&self.hp_b - &self.hp_a) << prec) <= (Z::one() << self.hp_p)
+    }
+
+    /// make the high-precision enclosure of rho at least `prec` bits accurate (width <= 2^-prec), by Newton steps
+    /// verified exactly (sign change of h inside the previous enclosure), with bisection as the fallback
+    pub fn hp_ensure(&mut self, prec: u64) {
+        if self.hp_ok(prec) {
+            return;
+        }
+        let target = prec + prec / 4 + 256;
+        while !self.hp_ok(target) {
+            let p = self.hp_p;
+            let wbits = (&self.hp_b - &self.hp_a).bits();
+            let acc = p.saturating_sub(wbits);
+            let q = p.max((2 * acc + 64).min(target + 64));
+            let sh = q - p;
+            let mut ok = false;
+            if acc >= 16 {
+                let x0 = (&self.hp_a + &self.hp_b) << sh >> 1u32;
+                if let Some(x1) = newton_step(&self.h, &x0, q) {
+                    if let Some(x2) = newton_step(&self.h, &x1, q) {
+                        let eb = (q as i64 - 2 * acc as i64 + 24).max(8) as u64;
+                        if eb + 4 < q - acc {
+                            let eps = Z::one() << eb;
+                            let a2 = &x2 - &eps;
+                            let b2 = &x2 + &eps;
+                            let (pa, pb) = (&self.hp_a << sh, &self.hp_b << sh);
+                            if a2 > pa
+                                && b2 < pb
+                                && sgn_scaled(&self.h, &a2, q) == self.s_l
+                                && sgn_scaled(&self.h, &b2, q) == -self.s_l
+                            {
+                                self.hp_a = a2;
+                                self.hp_b = b2;
+                                self.hp_p = q;
+                                ok = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if !ok {
+                // 16 exact bisection steps
+                for _ in 0..16 {
+                    let m = &self.hp_a + &self.hp_b;
+                    self.hp_p += 1;
+                    self.hp_a <<= 1u32;
+                    self.hp_b <<= 1u32;
+                    let sm = sgn_scaled(&self.h, &m, self.hp_p);
+                    assert!(sm != 0, "hp bisection hit a root");
+                    if sm == self.s_l {
+                        self.hp_a = m;
+                    } else {
+                        self.hp_b = m;
+                    }
+                }
+            }
+        }
+        self.hp_pows = None;
+    }
+
+    /// (scale P, [(lo_j, hi_j)] for j < d) with rho^j in [lo_j, hi_j] / 2^P, from the high-precision enclosure
+    pub fn hp_pows(&mut self) -> (u64, &Vec<(Z, Z)>) {
+        let p = self.hp_p;
+        if self.hp_pows.as_ref().map(|x| x.0) != Some(p) {
+            let mut v = Vec::with_capacity(self.d);
+            let mut al = Z::one() << p;
+            let mut bl = Z::one() << p;
+            for j in 0..self.d {
+                if j == 0 {
+                    v.push((al.clone(), bl.clone()));
+                } else {
+                    // (a/2^p)^j: multiply previous (scale p) by a, floor/ceil back to scale p
+                    al = (&al * &self.hp_a) >> p;
+                    let t = &bl * &self.hp_b;
+                    bl = -((-t) >> p);
+                    v.push((al.clone(), bl.clone()));
+                }
+            }
+            self.hp_pows = Some((p, v));
+        }
+        let hp = self.hp_pows.as_ref().unwrap();
+        (hp.0, &hp.1)
     }
 
     pub fn refine(&mut self) {

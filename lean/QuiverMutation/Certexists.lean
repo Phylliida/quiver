@@ -52,8 +52,9 @@ lemma sgnZ_mul {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) : sgnZ (a * b) = sgnZ a
 lemma toReal_pow' {n : ℕ} (M : Mat n) (k : ℕ) : toReal (M ^ k) = toReal M ^ k :=
   map_pow (RingHom.mapMatrix (Int.castRingHom ℝ)) M k
 
-/-- **Lemma `certexists`** (case `λ = λ₊`). -/
-theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
+/-- **Lemma `window`** (case `m → +∞`). For `m ≥ m₀` the `Γ`-coordinates of `c^m e_k` are
+strictly sign-coherent, with the sign `s₀ sgn λ(e_k)`, independent of `m`. -/
+theorem window_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
     (π : Equiv.Perm (Fin n)) {G : Mat n}
     (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G)
     (hG1 : IsUnitri G) (hG2 : ∀ a b, a < b → G a b ≤ 0)
@@ -62,13 +63,10 @@ theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Ve
     {lam : Fin n → ℝ}
     (hlam : ∀ x, lam ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
       sdQ.ρ * (lam ⬝ᵥ x))
-    (hnz : ∀ k, lam k ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
-    (hst : StOk (companionAt B σ) (fun k => g * sgnZ (lam k))) :
-    ∃ (m : ℤ) (g' : ℤ) (r : Fin n → Vec n), (g' = 1 ∨ g' = -1) ∧
-      (∀ k, colMat (Γ ∘ π) *ᵥ r k =
-        g' • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) ∧
-      (∀ k, r k ≠ 0) ∧ (∀ k, Nonneg (r k) ∨ Nonpos (r k)) ∧
-      StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1) := by
+    (hnz : ∀ k, lam k ≠ 0) :
+    ∃ (m0 : ℕ) (s0 : ℤ), (s0 = 1 ∨ s0 = -1) ∧ ∀ m : ℕ, m0 ≤ m → ∀ k i,
+      0 < (s0 * sgnZ (lam k)) * ((colMat (Γ ∘ π))⁻¹ *ᵥ
+        (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) i := by
   set U := companionAt B σ
   have hU : IsUnitri U := companion_isUnitri (relabel σ B)
   set P := colMat (Γ ∘ π)
@@ -140,16 +138,6 @@ theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Ve
     exact ((continuous_const.mul continuous_id).tendsto _ |>.comp hti).eventually
       (lt_mem_nhds hpos)
   obtain ⟨m0, hm0⟩ := eventually_atTop.1 hev
-  have hm := hm0 m0 le_rfl
-  -- the coordinates `Pin c^m e_k = Φ_Q^m Pin e_k`
-  set r0 : Fin n → Vec n := fun k => Pin *ᵥ (cU ^ m0 *ᵥ simple k)
-  have hr0R : ∀ k, vR (r0 k) = (toReal (coxeter (quiverOfGram G))) ^ m0 *ᵥ x k := by
-    intro k
-    simp only [r0, x]
-    rw [mulVec_mulVec, hpow, vR_mulVec, toReal_mul, toReal_pow', ← mulVec_mulVec]
-    congr 2
-    ext i; simp [vR, simple, Pi.single_apply]
-  have hρm : 0 < (sdQ.ρ ^ m0)⁻¹ := inv_pos.2 (pow_pos (by linarith [sdQ.one_lt]) m0)
   -- the global sign
   set s0 : ℤ := sgnZ (κ⁻¹ / (ellP sdQ ⬝ᵥ sdQ.yp))
   have hcsign : ∀ k, sgnZ (c k) = s0 * sgnZ (lam k) := by
@@ -157,31 +145,75 @@ theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Ve
     have : c k = (κ⁻¹ / (ellP sdQ ⬝ᵥ sdQ.yp)) * lam k := by simp only [c]; ring
     rw [this, sgnZ_mul (div_ne_zero (inv_ne_zero hκ0) hyy) (hnz k)]
   have hs0 : s0 = 1 ∨ s0 = -1 := by simp only [s0, sgnZ]; split_ifs <;> simp
+  refine ⟨m0, s0, hs0, fun m hmm k i => ?_⟩
+  have hm := hm0 m hmm
+  set r0 : Fin n → Vec n := fun k => Pin *ᵥ (cU ^ m *ᵥ simple k)
+  have hr0R : ∀ k, vR (r0 k) = (toReal (coxeter (quiverOfGram G))) ^ m *ᵥ x k := by
+    intro k
+    simp only [r0, x]
+    rw [mulVec_mulVec, hpow, vR_mulVec, toReal_mul, toReal_pow', ← mulVec_mulVec]
+    congr 2
+    ext i; simp [vR, simple, Pi.single_apply]
+  have hρm : 0 < (sdQ.ρ ^ m)⁻¹ := inv_pos.2 (pow_pos (by linarith [sdQ.one_lt]) m)
+  have hcox : coxPow (companion_isUnitri (relabel σ B)) (m : ℤ) = cU ^ m := by
+    rw [coxPow, zpow_natCast, Units.val_pow_eq_pow_val]; rfl
+  rw [hcox, ← hcsign]
+  have h1 : 0 < c k * ((sdQ.ρ ^ m)⁻¹ * (r0 k i : ℝ)) := by
+    have := hm k i; rw [Pi.smul_apply, ← hr0R] at this; simpa [vR] using this
+  have h2 : 0 < c k * (r0 k i : ℝ) := by
+    have : c k * ((sdQ.ρ ^ m)⁻¹ * (r0 k i : ℝ)) = (sdQ.ρ ^ m)⁻¹ * (c k * r0 k i) := by ring
+    rw [this] at h1; exact pos_of_mul_pos_right h1 hρm.le
+  show 0 < sgnZ (c k) * r0 k i
+  rcases lt_or_gt_of_ne (hc0 k) with hck | hck
+  · have hs : sgnZ (c k) = -1 := by simp [sgnZ, not_lt.2 hck.le]
+    rw [hs]
+    have : (r0 k i : ℝ) < 0 := by nlinarith
+    have : r0 k i < 0 := by exact_mod_cast this
+    omega
+  · have hs : sgnZ (c k) = 1 := by simp [sgnZ, hck]
+    rw [hs]
+    have : (0 : ℝ) < r0 k i := by nlinarith
+    have : 0 < r0 k i := by exact_mod_cast this
+    omega
+
+/-- **Lemma `certexists`** (case `λ = λ₊`). -/
+theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
+    (π : Equiv.Perm (Fin n)) {G : Mat n}
+    (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G)
+    (hG1 : IsUnitri G) (hG2 : ∀ a b, a < b → G a b ≤ 0)
+    (hconnQ : IsConnected (quiverOfGram G)) (hwildQ : IsWild (quiverOfGram G))
+    (sdQ : SpectralData (quiverOfGram G))
+    {lam : Fin n → ℝ}
+    (hlam : ∀ x, lam ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      sdQ.ρ * (lam ⬝ᵥ x))
+    (hnz : ∀ k, lam k ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
+    (hst : StOk (companionAt B σ) (fun k => g * sgnZ (lam k))) :
+    ∃ (m : ℤ) (g' : ℤ) (r : Fin n → Vec n), (g' = 1 ∨ g' = -1) ∧
+      (∀ k, colMat (Γ ∘ π) *ᵥ r k =
+        g' • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) ∧
+      (∀ k, r k ≠ 0) ∧ (∀ k, Nonneg (r k) ∨ Nonpos (r k)) ∧
+      StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1) := by
+  set U := companionAt B σ
+  have hU : IsUnitri U := companion_isUnitri (relabel σ B)
+  set P := colMat (Γ ∘ π)
+  have hdetP : IsUnit P.det := by
+    have h1 : G.det = 1 := det_eq_one_of_unitri hG1
+    rw [← hGdef, det_mul, det_mul, det_transpose, det_eq_one_of_unitri hU, mul_one] at h1
+    exact IsUnit.of_mul_eq_one _ h1
+  have hPPi : P * P⁻¹ = 1 := mul_nonsing_inv P hdetP
+  obtain ⟨m0, s0, hs0, hwin⟩ := window_plus σ π hGdef hG1 hG2 hconnQ hwildQ sdQ hlam hnz
   have hn : 0 < n := pos_of_spectralData sdQ
-  -- `r0 k` has the strict sign `sgnZ (c k)`
-  have hsc : ∀ k i, 0 < (sgnZ (c k) : ℝ) * (r0 k i : ℝ) := by
-    intro k i
-    have h1 : 0 < c k * ((sdQ.ρ ^ m0)⁻¹ * (r0 k i : ℝ)) := by
-      have := hm k i; rw [Pi.smul_apply, ← hr0R] at this; simpa [vR] using this
-    have h2 : 0 < c k * (r0 k i : ℝ) := by
-      have : c k * ((sdQ.ρ ^ m0)⁻¹ * (r0 k i : ℝ)) = (sdQ.ρ ^ m0)⁻¹ * (c k * r0 k i) := by ring
-      rw [this] at h1; exact pos_of_mul_pos_right h1 hρm.le
-    rcases lt_or_gt_of_ne (hc0 k) with hck | hck
-    · have hs : sgnZ (c k) = -1 := by simp [sgnZ, not_lt.2 hck.le]
-      rw [hs]; push_cast; nlinarith
-    · have hs : sgnZ (c k) = 1 := by simp [sgnZ, hck]
-      rw [hs]; push_cast; nlinarith
+  set r0 : Fin n → Vec n := fun k => P⁻¹ *ᵥ (coxPow hU (m0 : ℤ) *ᵥ simple k)
   have hss : s0 * s0 = 1 := by rcases hs0 with h | h <;> simp [h]
   have hfin : ∀ k i, 0 < (g * sgnZ (lam k)) * (((g * s0) • r0 k) i) := by
     intro k i
-    have h1 := hsc k i
-    rw [hcsign] at h1
+    have h1 := hwin m0 le_rfl k i
     have : ((g * sgnZ (lam k)) * ((g * s0) • r0 k) i : ℤ) =
         (g * g) * (s0 * sgnZ (lam k)) * r0 k i := by
       simp only [Pi.smul_apply, smul_eq_mul]; ring
     have hgg : g * g = 1 := by rcases hg with rfl | rfl <;> norm_num
     rw [this, hgg, one_mul]
-    exact_mod_cast h1
+    exact h1
   have hepm : ∀ k, g * sgnZ (lam k) = 1 ∨ g * sgnZ (lam k) = -1 := by
     intro k; rcases hg with rfl | rfl <;> rcases sgnZ_pm (lam k) with h | h <;> simp [h]
   refine ⟨m0, g * s0, fun k => (g * s0) • r0 k, ?_, fun k => ?_, fun k => ?_, fun k => ?_, ?_⟩
@@ -189,7 +221,7 @@ theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Ve
   · rw [mulVec_smul]
     congr 1
     simp only [r0]
-    rw [mulVec_mulVec, hPPi, one_mulVec, coxPow, zpow_natCast, Units.val_pow_eq_pow_val]
+    rw [mulVec_mulVec, hPPi, one_mulVec]
     rfl
   · exact (sign_facts hn (hepm k) (hfin k)).1
   · exact (sign_facts hn (hepm k) (hfin k)).2.1
@@ -197,8 +229,9 @@ theorem certexists_plus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Ve
         fun k => g * sgnZ (lam k) := funext fun k => (sign_facts hn (hepm k) (hfin k)).2.2
     rw [this]; exact hst
 
-/-- **Lemma `certexists`** (case `λ = λ₋`, with `m → -∞`). -/
-theorem certexists_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
+/-- **Lemma `window`** (case `m → -∞`). For `m ≥ m₀` the `Γ`-coordinates of `c^{-m} e_k` are
+strictly sign-coherent, with the sign `s₀ sgn λ(e_k)`, independent of `m`. -/
+theorem window_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
     (π : Equiv.Perm (Fin n)) {G : Mat n}
     (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G)
     (hG1 : IsUnitri G) (hG2 : ∀ a b, a < b → G a b ≤ 0)
@@ -207,13 +240,10 @@ theorem certexists_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → V
     {lam : Fin n → ℝ}
     (hlam : ∀ x, lam ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
       sdQ.ρ⁻¹ * (lam ⬝ᵥ x))
-    (hnz : ∀ k, lam k ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
-    (hst : StOk (companionAt B σ) (fun k => g * sgnZ (lam k))) :
-    ∃ (m : ℤ) (g' : ℤ) (r : Fin n → Vec n), (g' = 1 ∨ g' = -1) ∧
-      (∀ k, colMat (Γ ∘ π) *ᵥ r k =
-        g' • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) ∧
-      (∀ k, r k ≠ 0) ∧ (∀ k, Nonneg (r k) ∨ Nonpos (r k)) ∧
-      StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1) := by
+    (hnz : ∀ k, lam k ≠ 0) :
+    ∃ (m0 : ℕ) (s0 : ℤ), (s0 = 1 ∨ s0 = -1) ∧ ∀ m : ℕ, m0 ≤ m → ∀ k i,
+      0 < (s0 * sgnZ (lam k)) * ((colMat (Γ ∘ π))⁻¹ *ᵥ
+        (coxPow (companion_isUnitri (relabel σ B)) (-(m : ℤ)) *ᵥ simple k)) i := by
   set U := companionAt B σ
   have hU : IsUnitri U := companion_isUnitri (relabel σ B)
   set P := colMat (Γ ∘ π)
@@ -295,17 +325,6 @@ theorem certexists_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → V
     exact ((continuous_const.mul continuous_id).tendsto _ |>.comp hti).eventually
       (lt_mem_nhds hpos)
   obtain ⟨m0, hm0⟩ := eventually_atTop.1 hev
-  have hm := hm0 m0 le_rfl
-  -- the coordinates `Pin c^m e_k = Φ_Q^m Pin e_k`
-  set r0 : Fin n → Vec n := fun k => Pin *ᵥ (cUi ^ m0 *ᵥ simple k)
-  have hr0R : ∀ k, vR (r0 k) = (coxInvR (quiverOfGram G)) ^ m0 *ᵥ x k := by
-    intro k
-    simp only [r0, x]
-    rw [mulVec_mulVec, hpow, vR_mulVec, toReal_mul, toReal_pow', ← mulVec_mulVec]
-    rw [show toReal ΨQ = coxInvR (quiverOfGram G) from rfl]
-    congr 2
-    ext i; simp [vR, simple, Pi.single_apply]
-  have hρm : 0 < (sdQ.ρ ^ m0)⁻¹ := inv_pos.2 (pow_pos (by linarith [sdQ.one_lt]) m0)
   -- the global sign
   set s0 : ℤ := sgnZ (κ⁻¹ / (ellM sdQ ⬝ᵥ sdQ.ym))
   have hcsign : ∀ k, sgnZ (c k) = s0 * sgnZ (lam k) := by
@@ -313,31 +332,75 @@ theorem certexists_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → V
     have : c k = (κ⁻¹ / (ellM sdQ ⬝ᵥ sdQ.ym)) * lam k := by simp only [c]; ring
     rw [this, sgnZ_mul (div_ne_zero (inv_ne_zero hκ0) hyy) (hnz k)]
   have hs0 : s0 = 1 ∨ s0 = -1 := by simp only [s0, sgnZ]; split_ifs <;> simp
+  refine ⟨m0, s0, hs0, fun m hmm k i => ?_⟩
+  have hm := hm0 m hmm
+  set r0 : Fin n → Vec n := fun k => Pin *ᵥ (cUi ^ m *ᵥ simple k)
+  have hr0R : ∀ k, vR (r0 k) = (coxInvR (quiverOfGram G)) ^ m *ᵥ x k := by
+    intro k
+    simp only [r0, x]
+    rw [mulVec_mulVec, hpow, vR_mulVec, toReal_mul, toReal_pow', ← mulVec_mulVec]
+    rw [show toReal ΨQ = coxInvR (quiverOfGram G) from rfl]
+    congr 2
+    ext i; simp [vR, simple, Pi.single_apply]
+  have hρm : 0 < (sdQ.ρ ^ m)⁻¹ := inv_pos.2 (pow_pos (by linarith [sdQ.one_lt]) m)
+  have hcox : coxPow (companion_isUnitri (relabel σ B)) (-(m : ℤ)) = cUi ^ m := by
+    rw [coxPow, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]; rfl
+  rw [hcox, ← hcsign]
+  have h1 : 0 < c k * ((sdQ.ρ ^ m)⁻¹ * (r0 k i : ℝ)) := by
+    have := hm k i; rw [Pi.smul_apply, ← hr0R] at this; simpa [vR] using this
+  have h2 : 0 < c k * (r0 k i : ℝ) := by
+    have : c k * ((sdQ.ρ ^ m)⁻¹ * (r0 k i : ℝ)) = (sdQ.ρ ^ m)⁻¹ * (c k * r0 k i) := by ring
+    rw [this] at h1; exact pos_of_mul_pos_right h1 hρm.le
+  show 0 < sgnZ (c k) * r0 k i
+  rcases lt_or_gt_of_ne (hc0 k) with hck | hck
+  · have hs : sgnZ (c k) = -1 := by simp [sgnZ, not_lt.2 hck.le]
+    rw [hs]
+    have : (r0 k i : ℝ) < 0 := by nlinarith
+    have : r0 k i < 0 := by exact_mod_cast this
+    omega
+  · have hs : sgnZ (c k) = 1 := by simp [sgnZ, hck]
+    rw [hs]
+    have : (0 : ℝ) < r0 k i := by nlinarith
+    have : 0 < r0 k i := by exact_mod_cast this
+    omega
+
+/-- **Lemma `certexists`** (case `λ = λ₋`, with `m → -∞`). -/
+theorem certexists_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
+    (π : Equiv.Perm (Fin n)) {G : Mat n}
+    (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G)
+    (hG1 : IsUnitri G) (hG2 : ∀ a b, a < b → G a b ≤ 0)
+    (hconnQ : IsConnected (quiverOfGram G)) (hwildQ : IsWild (quiverOfGram G))
+    (sdQ : SpectralData (quiverOfGram G))
+    {lam : Fin n → ℝ}
+    (hlam : ∀ x, lam ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      sdQ.ρ⁻¹ * (lam ⬝ᵥ x))
+    (hnz : ∀ k, lam k ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
+    (hst : StOk (companionAt B σ) (fun k => g * sgnZ (lam k))) :
+    ∃ (m : ℤ) (g' : ℤ) (r : Fin n → Vec n), (g' = 1 ∨ g' = -1) ∧
+      (∀ k, colMat (Γ ∘ π) *ᵥ r k =
+        g' • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) ∧
+      (∀ k, r k ≠ 0) ∧ (∀ k, Nonneg (r k) ∨ Nonpos (r k)) ∧
+      StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1) := by
+  set U := companionAt B σ
+  have hU : IsUnitri U := companion_isUnitri (relabel σ B)
+  set P := colMat (Γ ∘ π)
+  have hdetP : IsUnit P.det := by
+    have h1 : G.det = 1 := det_eq_one_of_unitri hG1
+    rw [← hGdef, det_mul, det_mul, det_transpose, det_eq_one_of_unitri hU, mul_one] at h1
+    exact IsUnit.of_mul_eq_one _ h1
+  have hPPi : P * P⁻¹ = 1 := mul_nonsing_inv P hdetP
+  obtain ⟨m0, s0, hs0, hwin⟩ := window_minus σ π hGdef hG1 hG2 hconnQ hwildQ sdQ hlam hnz
   have hn : 0 < n := pos_of_spectralData sdQ
-  -- `r0 k` has the strict sign `sgnZ (c k)`
-  have hsc : ∀ k i, 0 < (sgnZ (c k) : ℝ) * (r0 k i : ℝ) := by
-    intro k i
-    have h1 : 0 < c k * ((sdQ.ρ ^ m0)⁻¹ * (r0 k i : ℝ)) := by
-      have := hm k i; rw [Pi.smul_apply, ← hr0R] at this; simpa [vR] using this
-    have h2 : 0 < c k * (r0 k i : ℝ) := by
-      have : c k * ((sdQ.ρ ^ m0)⁻¹ * (r0 k i : ℝ)) = (sdQ.ρ ^ m0)⁻¹ * (c k * r0 k i) := by ring
-      rw [this] at h1; exact pos_of_mul_pos_right h1 hρm.le
-    rcases lt_or_gt_of_ne (hc0 k) with hck | hck
-    · have hs : sgnZ (c k) = -1 := by simp [sgnZ, not_lt.2 hck.le]
-      rw [hs]; push_cast; nlinarith
-    · have hs : sgnZ (c k) = 1 := by simp [sgnZ, hck]
-      rw [hs]; push_cast; nlinarith
-  have hss : s0 * s0 = 1 := by rcases hs0 with h | h <;> simp [h]
+  set r0 : Fin n → Vec n := fun k => P⁻¹ *ᵥ (coxPow hU (-(m0 : ℤ)) *ᵥ simple k)
   have hfin : ∀ k i, 0 < (g * sgnZ (lam k)) * (((g * s0) • r0 k) i) := by
     intro k i
-    have h1 := hsc k i
-    rw [hcsign] at h1
+    have h1 := hwin m0 le_rfl k i
     have : ((g * sgnZ (lam k)) * ((g * s0) • r0 k) i : ℤ) =
         (g * g) * (s0 * sgnZ (lam k)) * r0 k i := by
       simp only [Pi.smul_apply, smul_eq_mul]; ring
     have hgg : g * g = 1 := by rcases hg with rfl | rfl <;> norm_num
     rw [this, hgg, one_mul]
-    exact_mod_cast h1
+    exact h1
   have hepm : ∀ k, g * sgnZ (lam k) = 1 ∨ g * sgnZ (lam k) = -1 := by
     intro k; rcases hg with rfl | rfl <;> rcases sgnZ_pm (lam k) with h | h <;> simp [h]
   refine ⟨-(m0 : ℤ), g * s0, fun k => (g * s0) • r0 k, ?_, fun k => ?_, fun k => ?_, fun k => ?_, ?_⟩
@@ -345,14 +408,12 @@ theorem certexists_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → V
   · rw [mulVec_smul]
     congr 1
     simp only [r0]
-    rw [mulVec_mulVec, hPPi, one_mulVec, coxPow, zpow_neg, zpow_natCast, ← inv_pow,
-      Units.val_pow_eq_pow_val]
+    rw [mulVec_mulVec, hPPi, one_mulVec]
     rfl
   · exact (sign_facts hn (hepm k) (hfin k)).1
   · exact (sign_facts hn (hepm k) (hfin k)).2.1
   · have : (fun k => if Nonneg ((g * s0) • r0 k) then (1 : ℤ) else -1) =
         fun k => g * sgnZ (lam k) := funext fun k => (sign_facts hn (hepm k) (hfin k)).2.2
     rw [this]; exact hst
-
 
 end QuiverMutation

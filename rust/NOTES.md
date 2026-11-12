@@ -22,3 +22,15 @@
   --batch FILE mode writes run_js.js-format lines. Results in scratchpad/rust/rs_*.jsonl:
   selftest/disc/r4b2/r4b3: 0 disagreements and 0 path/cert diffs vs py AND js. But speed only ~1.2-1.5x JS on r4 sets
   (r4b2 17.2 s vs js 21.1 s). NEXT: profile (perf?) and optimize.
+- 22:45: fixed Q::new gcd slowness for dyadic denominators (num-bigint binary gcd is O(bits) passes there).
+  Profiling slow rank-5 case [0,1,-1,1,2,-2,2,-1,-2,-1]: ONE descent runs >20000 steps, alternating (i,j,al)=(4,1,2),(4,2,2)
+  in a degenerate (all-2 Gram) triple; heights ~2^-3000, coefficients ~5000 bits, rho level k ~6000. Each sign
+  call ~120us (canonical interval eval at level k). Subtractive-Euclid-like: #steps ~ ratio of heights.
+  PLAN (in progress): src/fast.rs = fast exact sign engine for the descent:
+   tier1 floating intervals (62-bit mantissa, directed rounding) of h_i(rho); tier2 fixed-point BigInt intervals at
+   scale 2^f (f ~ k+96), updated incrementally; tier3 exact. Canonical-level decidability: lo_k = p(rho) - E_L with
+   E_L = sum_{c>0} c (rho^j - xL^j) + sum_{c<0} |c| (xH^j - rho^j) (E_H symmetric); decided iff |p| > E. E from
+   deltas computed with a high-precision rho (Newton + exact sign verification, Rho::hp_ensure). Ambiguous -> exact
+   canonical eval; value interval containing 0 -> exact sign_reduced (handles zero / 48-refine quirk).
+   State-exact because for nonzero values the final level = first level >= k where canonical enclosure decides.
+   Debug: MA_CHECK=1 compares every fast sign with canonical on a cloned Rho (sign + level).

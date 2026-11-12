@@ -1,0 +1,524 @@
+//! Fast exact sign engine for the height descent.
+//!
+//! The descent asks for the signs of small integer combinations of the heights h_i = H_i(rho), where the H_i are
+//! integer polynomials whose coefficients can have thousands of bits. The reference decides each sign by interval
+//! evaluation of the polynomial at the current isolating interval of rho, refining the interval until the enclosure
+//! decides; the level reached matters later, so it must be reproduced exactly.
+//!
+//! For a polynomial p with p(rho) != 0, the canonical sign computation starting at level k ends at the first level
+//! k' >= k at which the canonical enclosure [lo, hi] decides (the enclosure shrinks monotonically). With
+//! x_L, x_H the interval ends at that level,
+//!     lo = p(rho) - E_L,  E_L = sum_{c_j>0} c_j (rho^j - x_L^j) + sum_{c_j<0} |c_j| (x_H^j - rho^j) >= 0,
+//!     hi = p(rho) + E_H,  E_H = sum_{c_j>0} c_j (x_H^j - rho^j) + sum_{c_j<0} |c_j| (rho^j - x_L^j) >= 0,
+//! so for p(rho) > 0 the enclosure decides iff p(rho) > E_L, and for p(rho) < 0 iff |p(rho)| > E_H.
+//! This module decides these comparisons with rigorous approximations (floating intervals with directed rounding,
+//! then fixed-point big-integer intervals), and falls back to the exact canonical evaluation whenever a comparison is
+//! too close to call, and to the reference `sign_reduced` whenever the sign of p(rho) itself cannot be separated from
+//! zero (this also covers p(rho) = 0 exactly). Therefore every sign and every refinement is exactly the reference's.
+
+use crate::arith::*;
+use crate::rho::Rho;
+use num_traits::{Signed, Zero};
+use std::cmp::Ordering;
+
+// =====================================================================================================================
+// floating intervals with directed rounding: value m 2^e, |m| in [2^61, 2^62] (or m = 0)
+// =====================================================================================================================
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct F {
+    pub m: i64,
+    pub e: i64,
+}
+
+const FZERO: F = F { m: 0, e: 0 };
+
+fn fnorm(m: i128, e: i64, up: bool) -> F {
+    if m == 0 {
+        return FZERO;
+    }
+    let bits = 128 - m.unsigned_abs().leading_zeros() as i64;
+    if bits > 62 {
+        let s = (bits - 62) as u32;
+        let mm = if up { -((-m) >> s) } else { m >> s };
+        F { m: mm as i64, e: e + s as i64 }
+    } else {
+        let s = (62 - bits) as u32;
+        F { m: (m << s) as i64, e: e - s as i64 }
+    }
+}
+
+impl F {
+    /// z 2^sc rounded down (up = false) or up
+    pub fn from_z(z: &Z, sc: i64, up: bool) -> F {
+        if z.is_zero() {
+            return FZERO;
+        }
+        let b = z.bits();
+        if b <= 120 {
+            let m: i128 = i128::try_from(z).unwrap();
+            return fnorm(m, sc, up);
+        }
+        let s = b - 120;
+        let mag: u128 = u128::try_from(z.magnitude() >> s).unwrap();
+        let m: i128 = if is_pos(z) {
+            if up {
+                mag as i128 + 1
+            } else {
+                mag as i128
+            }
+        } else if up {
+            -(mag as i128)
+        } else {
+            -(mag as i128) - 1
+        };
+        fnorm(m, sc + s as i64, up)
+    }
+    pub fn neg(self) -> F {
+        F { m: -self.m, e: self.e }
+    }
+    pub fn sign(self) -> i32 {
+        self.m.signum() as i32
+    }
+    pub fn add(a: F, b: F, up: bool) -> F {
+        if a.m == 0 {
+            return b;
+        }
+        if b.m == 0 {
+            return a;
+        }
+        let (x, y) = if a.e >= b.e { (a, b) } else { (b, a) };
+        let d = x.e - y.e;
+        if d <= 62 {
+            fnorm(((x.m as i128) << d) + y.m as i128, y.e, up)
+        } else if up {
+            if y.m > 0 {
+                fnorm(x.m as i128 + 1, x.e, true)
+            } else {
+                x
+            }
+        } else if y.m < 0 {
+            fnorm(x.m as i128 - 1, x.e, false)
+        } else {
+            x
+        }
+    }
+    pub fn mul(a: F, b: F, up: bool) -> F {
+        fnorm(a.m as i128 * b.m as i128, a.e + b.e, up)
+    }
+    pub fn cmp(a: F, b: F) -> Ordering {
+        let (sa, sb) = (a.m.signum(), b.m.signum());
+        if sa != sb {
+            return sa.cmp(&sb);
+        }
+        if sa == 0 {
+            return Ordering::Equal;
+        }
+        // same nonzero sign; normalized mantissas
+        let (x, y, flip) = if a.e >= b.e { (a, b, false) } else { (b, a, true) };
+        let d = x.e - y.e;
+        let o = if d > 62 {
+            // |x| >= 2^61 2^x.e > 2^62 2^y.e >= |y|
+            if x.m > 0 {
+                Ordering::Greater
+            } else {
+                Ordering::Less
+            }
+        } else {
+            (((x.m as i128) << d)).cmp(&(y.m as i128))
+        };
+        if flip {
+            o.reverse()
+        } else {
+            o
+        }
+    }
+    pub fn max(a: F, b: F) -> F {
+        if F::cmp(a, b) == Ordering::Less {
+            b
+        } else {
+            a
+        }
+    }
+    pub fn gt(a: F, b: F) -> bool {
+        F::cmp(a, b) == Ordering::Greater
+    }
+    pub fn le(a: F, b: F) -> bool {
+        F::cmp(a, b) != Ordering::Greater
+    }
+}
+
+/// closed interval [lo, hi]
+#[derive(Clone, Copy, Debug)]
+pub struct Iv {
+    pub lo: F,
+    pub hi: F,
+}
+
+impl Iv {
+    pub fn zero() -> Iv {
+        Iv { lo: FZERO, hi: FZERO }
+    }
+    /// [lo, hi] / 2^f for integers lo <= hi
+    pub fn from_fx(lo: &Z, hi: &Z, f: u64) -> Iv {
+        Iv { lo: F::from_z(lo, -(f as i64), false), hi: F::from_z(hi, -(f as i64), true) }
+    }
+    pub fn from_z(z: &Z) -> Iv {
+        Iv { lo: F::from_z(z, 0, false), hi: F::from_z(z, 0, true) }
+    }
+    pub fn add(a: Iv, b: Iv) -> Iv {
+        Iv { lo: F::add(a.lo, b.lo, false), hi: F::add(a.hi, b.hi, true) }
+    }
+    pub fn mul(a: Iv, b: Iv) -> Iv {
+        let c = [(a.lo, b.lo), (a.lo, b.hi), (a.hi, b.lo), (a.hi, b.hi)];
+        let mut lo = F::mul(c[0].0, c[0].1, false);
+        let mut hi = F::mul(c[0].0, c[0].1, true);
+        for &(x, y) in &c[1..] {
+            let l = F::mul(x, y, false);
+            let h = F::mul(x, y, true);
+            if F::cmp(l, lo) == Ordering::Less {
+                lo = l;
+            }
+            if F::cmp(h, hi) == Ordering::Greater {
+                hi = h;
+            }
+        }
+        Iv { lo, hi }
+    }
+    /// +1 / -1 if the interval excludes 0, else 0
+    pub fn sign(self) -> i32 {
+        if self.lo.m > 0 {
+            1
+        } else if self.hi.m < 0 {
+            -1
+        } else {
+            0
+        }
+    }
+    /// interval of |v| (assumes the sign is known: s != 0)
+    pub fn abs_with(self, s: i32) -> Iv {
+        if s > 0 {
+            self
+        } else {
+            Iv { lo: self.hi.neg(), hi: self.lo.neg() }
+        }
+    }
+}
+
+// =====================================================================================================================
+// the engine
+// =====================================================================================================================
+
+/// deltas at one level k: rho^j - x_L^j and x_H^j - rho^j (j < d) as intervals, and upper bounds of their max
+struct Deltas {
+    k: u64,
+    dl: Vec<Iv>,
+    dh: Vec<Iv>,
+    dmax: Vec<F>,
+}
+
+pub struct Engine {
+    n: usize,
+    d: usize,
+    /// fixed-point scale and enclosures h_i in [fl[i], fh[i]] / 2^f
+    f: u64,
+    fl: Vec<Z>,
+    fh: Vec<Z>,
+    /// floating enclosures of h_i
+    fv: Vec<Iv>,
+    /// upper bounds of |coefficient j of H_i|
+    cm: Vec<Vec<F>>,
+    deltas: Option<Deltas>,
+    check: bool,
+    pub stats: [u64; 8],
+}
+
+/// a term list: sum alpha_t h_{i_t}
+pub type Terms = Vec<(Z, usize)>;
+
+fn exact_poly(terms: &Terms, hs: &[Poly]) -> Poly {
+    let mut r: Vec<Z> = vec![];
+    for (a, i) in terms {
+        let p = &hs[*i];
+        if r.len() < p.len() {
+            r.resize(p.len(), Z::zero());
+        }
+        for (j, c) in p.iter().enumerate() {
+            r[j] += a * c;
+        }
+    }
+    ptrim(r)
+}
+
+impl Engine {
+    pub fn new(r: &mut Rho, hs: &[Poly]) -> Engine {
+        let n = hs.len();
+        let mut e = Engine {
+            n,
+            d: r.d,
+            f: 0,
+            fl: vec![Z::zero(); n],
+            fh: vec![Z::zero(); n],
+            fv: vec![Iv::zero(); n],
+            cm: vec![vec![]; n],
+            deltas: None,
+            check: std::env::var("MA_CHECK").map(|v| v == "1").unwrap_or(false),
+            stats: [0; 8],
+        };
+        e.f = r.k + 96;
+        for i in 0..n {
+            e.refresh(r, hs, i);
+        }
+        e
+    }
+
+    fn set_cm(&mut self, hs: &[Poly], i: usize) {
+        self.cm[i] = (0..self.d).map(|j| hs[i].get(j).map_or(FZERO, |c| F::from_z(&c.abs(), 0, true))).collect();
+    }
+
+    /// recompute the enclosure of h_i at scale f from the exact polynomial
+    fn refresh(&mut self, r: &mut Rho, hs: &[Poly], i: usize) {
+        self.stats[0] += 1;
+        let cb = max_abs_bits(&hs[i]);
+        r.hp_ensure(self.f + cb + 8);
+        let (p, pw) = r.hp_pows();
+        let mut lo = Z::zero();
+        let mut hi = Z::zero();
+        for (j, c) in hs[i].iter().enumerate() {
+            if is_pos(c) {
+                lo += c * &pw[j].0;
+                hi += c * &pw[j].1;
+            } else if is_neg(c) {
+                lo += c * &pw[j].1;
+                hi += c * &pw[j].0;
+            }
+        }
+        let sh = p - self.f;
+        self.fl[i] = lo >> sh; // floor
+        self.fh[i] = -((-hi) >> sh); // ceil
+        self.fv[i] = Iv::from_fx(&self.fl[i], &self.fh[i], self.f);
+        self.set_cm(hs, i);
+    }
+
+    fn refresh_all(&mut self, r: &mut Rho, hs: &[Poly]) {
+        for i in 0..self.n {
+            self.refresh(r, hs, i);
+        }
+    }
+
+    /// after the descent step H_i <- e (H_i - al H_j) (al > 0), with hs already updated
+    pub fn update(&mut self, r: &mut Rho, hs: &[Poly], i: usize, j: usize, al: &Z, e: i64) {
+        let lo = &self.fl[i] - al * &self.fh[j];
+        let hi = &self.fh[i] - al * &self.fl[j];
+        let (lo, hi) = if e < 0 { (-hi, -lo) } else { (lo, hi) };
+        let w = &hi - &lo;
+        self.fl[i] = lo;
+        self.fh[i] = hi;
+        if w.bits() > 24 {
+            self.refresh(r, hs, i);
+        } else {
+            self.fv[i] = Iv::from_fx(&self.fl[i], &self.fh[i], self.f);
+            self.set_cm(hs, i);
+        }
+    }
+
+    fn deltas(&mut self, r: &mut Rho) -> &Deltas {
+        let k = r.k;
+        if self.deltas.as_ref().map(|d| d.k) != Some(k) {
+            self.stats[1] += 1;
+            r.hp_ensure(k + 160);
+            let d = self.d;
+            let (l, h) = (r.l.clone(), r.hh.clone());
+            let (p, pw) = r.hp_pows();
+            let mut dl = Vec::with_capacity(d);
+            let mut dh = Vec::with_capacity(d);
+            let mut dmax = Vec::with_capacity(d);
+            let mut lj = Z::from(1);
+            let mut hj = Z::from(1);
+            for j in 0..d {
+                if j == 0 {
+                    dl.push(Iv::zero());
+                    dh.push(Iv::zero());
+                    dmax.push(FZERO);
+                    continue;
+                }
+                lj *= &l;
+                hj *= &h;
+                // x^j = X^j / 2^(k j) at scale p (floor / ceil)
+                let kj = k * j as u64;
+                let (xl_lo, xl_hi, xh_lo, xh_hi) = if p >= kj {
+                    let a = &lj << (p - kj);
+                    let b = &hj << (p - kj);
+                    (a.clone(), a, b.clone(), b)
+                } else {
+                    let s = kj - p;
+                    (&lj >> s, -((-&lj) >> s), &hj >> s, -((-&hj) >> s))
+                };
+                let (rlo, rhi) = &pw[j];
+                let zero = Z::zero();
+                let clamp = |x: Z| if is_neg(&x) { zero.clone() } else { x };
+                let dl_lo = clamp(rlo - &xl_hi);
+                let dl_hi = clamp(rhi - &xl_lo);
+                let dh_lo = clamp(&xh_lo - rhi);
+                let dh_hi = clamp(&xh_hi - rlo);
+                let ivl = Iv::from_fx(&dl_lo, &dl_hi, p);
+                let ivh = Iv::from_fx(&dh_lo, &dh_hi, p);
+                dmax.push(F::max(ivl.hi, ivh.hi));
+                dl.push(ivl);
+                dh.push(ivh);
+            }
+            self.deltas = Some(Deltas { k, dl, dh, dmax });
+        }
+        self.deltas.as_ref().unwrap()
+    }
+
+    fn value_float(&self, terms: &Terms) -> Iv {
+        let mut v = Iv::zero();
+        for (a, i) in terms {
+            v = Iv::add(v, Iv::mul(Iv::from_z(a), self.fv[*i]));
+        }
+        v
+    }
+
+    fn value_fixed(&self, terms: &Terms) -> Iv {
+        let mut lo = Z::zero();
+        let mut hi = Z::zero();
+        for (a, i) in terms {
+            if is_pos(a) {
+                lo += a * &self.fl[*i];
+                hi += a * &self.fh[*i];
+            } else {
+                lo += a * &self.fh[*i];
+                hi += a * &self.fl[*i];
+            }
+        }
+        Iv::from_fx(&lo, &hi, self.f)
+    }
+
+    fn widths_grown(&self, terms: &Terms) -> bool {
+        terms.iter().any(|(_, i)| (&self.fh[*i] - &self.fl[*i]).bits() > 4)
+    }
+
+    /// the exact sign of sum_t alpha_t H_{i_t}(rho), with exactly the reference's effect on the level of r
+    pub fn sign(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
+        if self.check {
+            let p = exact_poly(terms, hs);
+            let mut rc = r.clone();
+            let want = rc.sign_reduced(&p);
+            let got = self.sign_inner(r, terms, hs);
+            assert!(want == got && rc.k == r.k, "fast sign mismatch: want {} got {} (k {} vs {})", want, got, rc.k, r.k);
+            return got;
+        }
+        self.sign_inner(r, terms, hs)
+    }
+
+    fn sign_inner(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
+        r.stats.sign_calls += 1;
+        let mut exact: Option<Poly> = None;
+        // 1. sign of the value
+        let mut tier = 1;
+        let mut v = self.value_float(terms);
+        if v.sign() == 0 {
+            tier = 2;
+            v = self.value_fixed(terms);
+            if v.sign() == 0 {
+                // fresh enclosures at a finer scale, then give up to the reference
+                let fmin = r.k + 96;
+                if self.f < fmin || self.widths_grown(terms) {
+                    self.f = self.f.max(fmin);
+                    self.refresh_all(r, hs);
+                    v = self.value_fixed(terms);
+                }
+                if v.sign() == 0 {
+                    self.stats[2] += 1;
+                    let p = exact_poly(terms, hs);
+                    return r.sign_reduced(&p);
+                }
+            }
+        }
+        let s = v.sign();
+        // 2. level loop: decided at the current level, or refine
+        loop {
+            let av = v.abs_with(s);
+            // quick upper bound of E from coefficient magnitudes
+            let eup = {
+                let dl = self.deltas(r);
+                let dmax = dl.dmax.clone();
+                let mut e = FZERO;
+                for j in 1..self.d {
+                    let mut cj = FZERO;
+                    for (a, i) in terms {
+                        let am = F::from_z(&a.abs(), 0, true);
+                        cj = F::add(cj, F::mul(am, self.cm[*i][j], true), true);
+                    }
+                    e = F::add(e, F::mul(cj, dmax[j], true), true);
+                }
+                e
+            };
+            if F::gt(av.lo, eup) {
+                self.stats[3] += 1;
+                return s;
+            }
+            if exact.is_none() {
+                exact = Some(exact_poly(terms, hs));
+            }
+            let p = exact.as_ref().unwrap();
+            let (elo, ehi) = {
+                let dl = self.deltas(r);
+                let mut elo = FZERO;
+                let mut ehi = FZERO;
+                for (j, c) in p.iter().enumerate() {
+                    if j == 0 || c.is_zero() {
+                        continue;
+                    }
+                    // E_L uses dl for c > 0 and dh for c < 0; E_H the other way round
+                    let use_l = (is_pos(c)) == (s > 0);
+                    let dj = if use_l { dl.dl[j] } else { dl.dh[j] };
+                    let ca = c.abs();
+                    let clo = F::from_z(&ca, 0, false);
+                    let chi = F::from_z(&ca, 0, true);
+                    elo = F::add(elo, F::mul(clo, dj.lo, false), false);
+                    ehi = F::add(ehi, F::mul(chi, dj.hi, true), true);
+                }
+                (elo, ehi)
+            };
+            if F::gt(av.lo, ehi) {
+                self.stats[4] += 1;
+                return s;
+            }
+            if F::le(av.hi, elo) {
+                // not decided at this level: the reference refines
+                self.stats[5] += 1;
+                r.refine();
+                continue;
+            }
+            // too close to call with these enclosures
+            if tier == 1 {
+                tier = 2;
+                v = self.value_fixed(terms);
+                continue;
+            }
+            let fmin = r.k + 96;
+            if tier == 2 && (self.f < fmin || self.widths_grown(terms)) {
+                tier = 3;
+                self.f = self.f.max(fmin);
+                self.refresh_all(r, hs);
+                v = self.value_fixed(terms);
+                if v.sign() != s {
+                    // cannot happen (enclosures are rigorous); be safe
+                    let p = exact_poly(terms, hs);
+                    return r.sign_reduced(&p);
+                }
+                continue;
+            }
+            // exact canonical decision at this level
+            self.stats[6] += 1;
+            let dec = r.decide_current(p);
+            if dec != 0 {
+                assert!(dec == s, "fast sign: enclosure disagrees with the exact sign");
+                return s;
+            }
+            r.refine();
+        }
+    }
+}

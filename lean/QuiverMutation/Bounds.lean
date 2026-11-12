@@ -246,6 +246,104 @@ theorem descent_steps_le {S : Mat n} {φ : Fin n → ℝ} (F : Finset (Vec n)) {
   have := this N le_rfl
   omega
 
+/-! ### Lemma `window` -/
+
+/-- `Certify` succeeds at the exponent `m`. -/
+def CertifyAt (B : Mat n) (σ π : Equiv.Perm (Fin n)) (Γ : Fin n → Vec n) (m : ℤ) : Prop :=
+  ∃ (g' : ℤ) (r : Fin n → Vec n), (g' = 1 ∨ g' = -1) ∧
+    (∀ k, colMat (Γ ∘ π) *ᵥ r k = g' • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) ∧
+    (∀ k, r k ≠ 0) ∧ (∀ k, Nonneg (r k) ∨ Nonpos (r k)) ∧
+    StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1)
+
+/-- If the coordinates `P⁻¹ c^m e_k` are strictly signed by `ε_k` at two exponents, `Certify`
+succeeds at one iff at the other. -/
+lemma certifyAt_transfer {B : Mat n} {σ π : Equiv.Perm (Fin n)} {Γ : Fin n → Vec n} {G : Mat n}
+    (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G) (hG1 : IsUnitri G)
+    (hn : 0 < n) {ε : Fin n → ℤ} (hε : ∀ k, ε k = 1 ∨ ε k = -1) {m m' : ℤ}
+    (hm : ∀ k i, 0 < ε k * ((colMat (Γ ∘ π))⁻¹ *ᵥ
+      (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) i)
+    (hm' : ∀ k i, 0 < ε k * ((colMat (Γ ∘ π))⁻¹ *ᵥ
+      (coxPow (companion_isUnitri (relabel σ B)) m' *ᵥ simple k)) i)
+    (h : CertifyAt B σ π Γ m) : CertifyAt B σ π Γ m' := by
+  obtain ⟨g', r, hg', hr, -, -, hst⟩ := h
+  set P := colMat (Γ ∘ π)
+  have hUu : IsUnitri (companionAt B σ) := companion_isUnitri _
+  have hdetP : IsUnit P.det := by
+    have h1 : G.det = 1 := det_eq_one_of_unitri hG1
+    rw [← hGdef, det_mul, det_mul, det_transpose, det_eq_one_of_unitri hUu, mul_one] at h1
+    exact IsUnit.of_mul_eq_one _ h1
+  have hPPi : P * P⁻¹ = 1 := mul_nonsing_inv P hdetP
+  have hPiP : P⁻¹ * P = 1 := nonsing_inv_mul P hdetP
+  have hgg : g' * g' = 1 := by rcases hg' with rfl | rfl <;> norm_num
+  have hrk : ∀ k, r k = g' • (P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k)) := by
+    intro k
+    have := congrArg (P⁻¹ *ᵥ ·) (hr k)
+    simp only [mulVec_mulVec, hPiP, one_mulVec, mulVec_smul] at this
+    rw [mulVec_mulVec]; exact this
+  have hpm : ∀ k, g' * ε k = 1 ∨ g' * ε k = -1 := by
+    intro k; rcases hg' with rfl | rfl <;> rcases hε k with h | h <;> simp [h]
+  set r' : Fin n → Vec n := fun k =>
+    g' • (P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) m' *ᵥ simple k))
+  have hsign : ∀ (v : Fin n → Vec n) (mm : ℤ),
+      (∀ k i, 0 < ε k * (P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) mm *ᵥ simple k)) i) →
+      (∀ k, v k = g' • (P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) mm *ᵥ simple k))) →
+      ∀ k i, 0 < (g' * ε k) * v k i := by
+    intro v mm hmm hv k i
+    rw [hv k, Pi.smul_apply, smul_eq_mul]
+    have : g' * ε k * (g' * (P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) mm *ᵥ simple k)) i) =
+        (g' * g') * (ε k * (P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) mm *ᵥ simple k)) i) := by
+      ring
+    rw [this, hgg, one_mul]; exact hmm k i
+  have h1 := hsign r m hm hrk
+  have h2 := hsign r' m' hm' (fun k => rfl)
+  refine ⟨g', r', hg', fun k => ?_, fun k => (sign_facts hn (hpm k) (h2 k)).1,
+    fun k => (sign_facts hn (hpm k) (h2 k)).2.1, ?_⟩
+  · show P *ᵥ r' k = _
+    simp only [r', mulVec_smul, mulVec_mulVec, ← Matrix.mul_assoc, hPPi, Matrix.one_mul]
+  · have e1 : (fun k => if Nonneg (r k) then (1 : ℤ) else -1) = fun k => g' * ε k :=
+      funext fun k => (sign_facts hn (hpm k) (h1 k)).2.2
+    have e2 : (fun k => if Nonneg (r' k) then (1 : ℤ) else -1) = fun k => g' * ε k :=
+      funext fun k => (sign_facts hn (hpm k) (h2 k)).2.2
+    rw [e2, ← e1]; exact hst
+
+/-- **Lemma `window`.** Let `Γ` (in the order `π`) have triangular Euler Gram matrix with connected
+wild quiver, and let `λ±(e_k) ≠ 0`. There is `m₀` such that, if `Certify` succeeds at some `m`, it
+succeeds at some `m'` with `|m'| ≤ m₀`. -/
+theorem window {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
+    (π : Equiv.Perm (Fin n)) {G : Mat n}
+    (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G)
+    (hG1 : IsUnitri G) (hG2 : ∀ a b, a < b → G a b ≤ 0)
+    (hconnQ : IsConnected (quiverOfGram G)) (hwildQ : IsWild (quiverOfGram G))
+    (sdQ : SpectralData (quiverOfGram G)) {lp lm : Fin n → ℝ}
+    (hlp : ∀ x, lp ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      sdQ.ρ * (lp ⬝ᵥ x))
+    (hlm : ∀ x, lm ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      sdQ.ρ⁻¹ * (lm ⬝ᵥ x))
+    (hnzp : ∀ k, lp k ≠ 0) (hnzm : ∀ k, lm k ≠ 0) :
+    ∃ m0 : ℕ, ∀ m : ℤ, CertifyAt B σ π Γ m → ∃ m' : ℤ, |m'| ≤ m0 ∧ CertifyAt B σ π Γ m' := by
+  have hn : 0 < n := pos_of_spectralData sdQ
+  obtain ⟨mp, sp, hsp, hwp⟩ := window_plus σ π hGdef hG1 hG2 hconnQ hwildQ sdQ hlp hnzp
+  obtain ⟨mm, sm, hsm, hwm⟩ := window_minus σ π hGdef hG1 hG2 hconnQ hwildQ sdQ hlm hnzm
+  have hεp : ∀ k, sp * sgnZ (lp k) = 1 ∨ sp * sgnZ (lp k) = -1 := by
+    intro k; rcases hsp with rfl | rfl <;> rcases sgnZ_pm (lp k) with h | h <;> simp [h]
+  have hεm : ∀ k, sm * sgnZ (lm k) = 1 ∨ sm * sgnZ (lm k) = -1 := by
+    intro k; rcases hsm with rfl | rfl <;> rcases sgnZ_pm (lm k) with h | h <;> simp [h]
+  refine ⟨max mp mm, fun m hm => ?_⟩
+  by_cases hsmall : |m| ≤ (max mp mm : ℕ)
+  · exact ⟨m, hsmall, hm⟩
+  push Not at hsmall
+  rcases le_or_gt 0 m with h0 | h0
+  · -- `m ≥ m₊`: move to `m₊`
+    obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = k := ⟨m.toNat, by omega⟩
+    have hk : mp ≤ k := by rw [abs_of_nonneg h0] at hsmall; push_cast at hsmall; omega
+    refine ⟨mp, by simp, ?_⟩
+    exact certifyAt_transfer hGdef hG1 hn hεp (hwp k hk) (hwp mp le_rfl) hm
+  · -- `m ≤ -m₋`: move to `-m₋`
+    obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = -(k : ℤ) := ⟨(-m).toNat, by omega⟩
+    have hk : mm ≤ k := by rw [abs_neg, abs_of_nonneg (by omega)] at hsmall; push_cast at hsmall; omega
+    refine ⟨-(mm : ℤ), by simp, ?_⟩
+    exact certifyAt_transfer hGdef hG1 hn hεm (hwm k hk) (hwm mm le_rfl) hm
+
 namespace DerivedModel
 
 variable {B : Mat n} (D : DerivedModel B)
