@@ -1275,3 +1275,10 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: DescentSeed.lean: dstep_lift, exists_perm_of_simple, DerivedModel.prop_descent (termination + triangular Gram of every
   terminal output at a seed order). No sorry.
 - NEXT: certexists (needs H5 for Q_Gamma + perron d in Gamma coords), tau-shift axiom, signstable, Thm B (E3 form).
+- DONE: Certexists.lean: sgnZ, sign_facts, sgnZ_pm, sgnZ_mul, toReal_pow', certexists_plus (output = exactly theoremA's
+  hypotheses: m, g', r with colMat r = g' c^m e_k, nonzero, sign-coherent, StOk). LESSON: never name a local `Pi` (clashes
+  with namespace Pi); avoid `set` on expressions appearing in types of data hypotheses (SpectralData) — take them as
+  parameters with defining equations instead. NOTE: StOk is NOT invariant under global sign flip (second clause).
+- STATE (2026-11-11 late): build clean, no sorry. Remaining: certexists_minus; tau-shift axiom; signstable; genericity (transport c:
+  rho^{2k} not rational); Thm B assembly (E3 form); intermediate; walk + B'; §6 (candidate, scale, gstar, goods, descentbound,
+  window, sizes, liouville, lower, heights, caps, explicit) + derive smallSeed; lorentz; Cor class (CK2 axiom).

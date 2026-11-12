@@ -42,7 +42,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `cor:intermediate` | chambers between coinciding walls | — | — |
 | `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer, Kac) |
 | `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
-| `lem:certexists` | certificates at sign-passing orders | — | — |
+| `lem:certexists` | certificates at sign-passing orders | `certexists_plus` (λ₊ case); λ₋ case — | P (λ₊) |
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | — | A (planned) |
 | `prop:signstable` | sign-stable seed order | — | — |
 | `thm:completeness` | Theorem B | — | — |
