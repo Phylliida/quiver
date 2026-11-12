@@ -1354,3 +1354,12 @@ Proof sketch (all steps checked once; needs careful write-up):
   lower (a), heights (first part), scale. Not formalized: gstar, sizes (b)-(d), lower (b)-(d), heights (second), caps,
   Algorithm 4 / explicit runtime; smallSeed stays as the claim axiom standing in for them.
 - NEXT: axioms phase. Candidate: realRoot_nonneg_or_nonpos (Kac / Humphreys 5.4) via Coxeter-group length argument.
+- AXIOMS PHASE START. Target: replace axiom realRoot_nonneg_or_nonpos by a theorem (Kac.lean, imported by Literature.lean).
+  Plan (Humphreys 5.4 on the matrix group): S CartanLike with S_ij <= 0 off-diagonal; r_i = reflMat S e_i; words = lists;
+  len w = sInf {k | exists word of length k}; parity via det r_i = -1 => len(w r_i) = len w +- 1. Main: strong induction
+  on len w: len(w r_s) > len w => w e_s >= 0. Parabolic factorization w = v vI (vI an {s,t}-word, lengths add, len v
+  minimal); IH on v for s,t; dihedral lemma: lenI(vI r_s) > lenI(vI) => vI e_s = a e_s + b e_t, a,b >= 0, via
+  alternating words alt_t(K) and Chebyshev d_{k+1} = c d_k - d_{k-1} (c = -S_st); c=1 needs K<=2 (braid relation
+  r_t r_s r_t = r_s r_t r_s), c=0 needs K<=1 (commutation). Then real root = w e_i is >=0 or <=0.
+- DONE: Kac.lean proves Kac's theorem (real roots sign-coherent) — axiom realRoot_nonneg_or_nonpos is now a theorem.
+  theoremA depends only on speyerThomas; check_complete and tits on no axioms. Docs updated.

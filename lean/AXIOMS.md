@@ -14,7 +14,7 @@ with its source below.
 | `bdsw_generate` | Baumeister–Dyer–Stump–Wegener, Thm 1.3 (Hurwitz transitivity): such reflections generate `W` | seed orders (generation) |
 | `dyer_rank2`, `dyer_simple_system` (`Axioms/Dyer.lean`) | Deodhar 1989; Dyer, *Reflection subgroups of Coxeter systems*, Thms 3.3, 4.4: canonical simple systems | `nostuck`, descent |
 | `calderoKeller` (`ReflClass.lean`) | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | `cor_class` |
-| `realRoot_nonneg_or_nonpos` | Kac, *Infinite dimensional Lie algebras*, §1.3, §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4 | sign-coherence of `c`-vectors (hence `B^t = C_tᵀB⁰C_t`), completeness of the root test |
+| ~~`realRoot_nonneg_or_nonpos`~~ | Kac; Humphreys §5.4 | **now a theorem** (`Kac.lean`, Humphreys's length argument in the matrix group) |
 
 ## Derived category and spectral data (`Derived.lean`, `Spectral.lean`)
 

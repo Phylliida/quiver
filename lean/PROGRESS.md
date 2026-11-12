@@ -15,7 +15,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
 | (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (**claim**, unsourced for cycles) | A / C |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
-| `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P (Kac) |
+| `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P  |
 | `thm:dyer` | Deodhar–Dyer | `dyer_rank2`, `dyer_simple_system` | A |
 
 ## §3–4 Algorithm and soundness
@@ -23,7 +23,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `alg:decide`, `alg:sub` | Decide, Spectral, StOk, SignPatterns, Descent, Certify | `DStep`/`normPos` (Descent), `StOk` (TheoremA); others — | partial |
 | `thm:soundness` | Theorem A (direct form) | `Certificate.Valid.mutationAcyclic` | P |
-| `thm:soundness` | Theorem A (algorithmic form) | `theoremA` | P (ST, Kac) |
+| `thm:soundness` | Theorem A (algorithmic form) | `theoremA` | P (ST) |
 | `cor:class` | uniqueness of the acyclic class | `cor_class` (+ `MutEquiv`, `ReflEquiv`) | P (Caldero–Keller) |
 
 ## §5 Completeness
@@ -40,7 +40,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `prop:slice` | slice hearts | `DerivedModel.slice` (field) | A |
 | `cor:slicechamber` | axis chambers are slice chambers | `DerivedModel.slicechamber` | P |
 | `cor:intermediate` | chambers between coinciding walls | (a) `homAll_eqU`, `bil_cartan_eqU`, `reflMat_comm_eqU` (via `euler_T`); (b) `intermediate_section` (via `exists_section_of_tail`, `slice_pset`); (c) `intermediate_cross` (via `simple_of_flip`, `wPos_mul_simple`, `pset_flip`), `intermediate_ends` | P |
-| `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer, Kac) |
+| `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer) |
 | `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
 | `lem:certexists` | certificates at sign-passing orders | `certexists_plus`, `certexists_minus` | P |
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
@@ -59,7 +59,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:gstar` | `g_* > 0` | — (positivity reduces, via `heights`, to `inf |p q| > 0` over simple roots of axis chambers; not formalized) | — |
 | `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
-| `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (Kac, dominance) |
+| `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (dominance) |
 | `alg:bounded` | BoundedDecide | not formalized as an algorithm (exact algebraic arithmetic); `decideMA` is the formal decision procedure | out of scope |
 | `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le` (for `U(B,id)`; apply to `relabel σ B`); (b)–(d) — | P (a) / — |
 | `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |
@@ -74,9 +74,14 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `prop:lorentz` | termination in the Lorentzian case | `lorentz` (+ `axis_timelike`, `lorentz_coercive`, `finite_norm2_le`); "Lorentzian" = `IsLorentzian` (negative vector exists, its orthogonal complement is positive definite; equivalent to signature `(n-1,1)` by Sylvester) | P (no axioms) |
 | `conj:P` | proper orders suffice | — | open (not a theorem) |
 
+## Former axioms now proved
+* `realRoot_nonneg_or_nonpos` (Kac): `Kac.realRoot_sign` in `Kac.lean` — word length in the matrix group, parity via
+  `det r_i = -1`, minimal factorization `w = v v_I` through a rank-two subgroup, and the rank-two computation with
+  `d_{k+1} = c d_k - d_{k-1}` (braid relation for `c = 1`, commutation for `c = 0`).
+
 ## Supporting results (not numbered in the writeup)
 * `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.
-* `DerivedModel.realRoot_cases`: every real root is `±[X]`, `X` transjective or regular (Kac).
+* `DerivedModel.realRoot_cases`: every real root is `±[X]`, `X` transjective or regular .
 * `DerivedModel.T_degrees`: maps between objects of `T` live in degrees 0 and 1.
 * `DerivedModel.euler_T`: `χ₀([X],[Y]) = hom(X,Y) - hom(X,Y[1])` on `T`.
 * `simple_of_flip`, `wPos_mul_simple`: positive systems differing in one root; crossing a simple wall.

@@ -1,5 +1,6 @@
 import QuiverMutation.Seeds
 import QuiverMutation.Roots
+import QuiverMutation.Kac
 
 /-!
 # Axioms: results from the literature
@@ -46,15 +47,18 @@ axiom speyerThomas {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabell
         reflProd (cartan B0) (v ∘ τ) = coxeter B0))
 
 /-- **Real roots are positive or negative** (Kac, *Infinite dimensional Lie algebras*, 3rd ed.,
-§1.3 and §5.1: real roots are roots of the Kac–Moody algebra, and every root is positive or
-negative. Alternatively Humphreys, *Reflection groups and Coxeter groups*, §5.4, whose proof works
-verbatim when `B(e_i, e_j) = -|b_ij|/2 ≤ -1` for `|b_ij| ≥ 2`).
+§1.3 and §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4).
 
 Every element of `W · {e_i}` for a symmetric generalized Cartan matrix has all coordinates `≥ 0`
 or all `≤ 0`. Used for sign-coherence of `c`-vectors (`NZ.lean`) and for the completeness of the
-root test (`Checker.lean`). -/
-axiom realRoot_nonneg_or_nonpos {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) {v : Vec n}
-    (hv : IsRealRoot (cartan B0) v) : Nonneg v ∨ Nonpos v
+root test (`Checker.lean`).
+
+**No longer an axiom**: proved in `Kac.lean` (`Kac.realRoot_sign`) by Humphreys's length argument,
+carried out in the matrix group. -/
+theorem realRoot_nonneg_or_nonpos {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) {v : Vec n}
+    (hv : IsRealRoot (cartan B0) v) : Nonneg v ∨ Nonpos v :=
+  Kac.realRoot_sign (isCartanLike_cartan hskew)
+    (fun i j hij => by simp only [cartan, if_neg hij]; exact neg_nonpos.2 (abs_nonneg _)) hv
 
 
 /-- **Igusa–Schiffler** (K. Igusa, R. Schiffler, *Exceptional sequences and clusters*, J. Algebra

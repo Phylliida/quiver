@@ -34,3 +34,6 @@
    canonical eval; value interval containing 0 -> exact sign_reduced (handles zero / 48-refine quirk).
    State-exact because for nonzero values the final level = first level >= k where canonical enclosure decides.
    Debug: MA_CHECK=1 compares every fast sign with canonical on a cloned Rho (sign + level).
+- 23:20: fast.rs engine WORKS: MA_CHECK=1 (fast vs canonical on cloned Rho, sign+level) passes selftest + 60 r4b2.
+  Slow case [0,1,-1,1,2,-2,2,-1,-2,-1] now finishes: NO in 113 s (py/js > 900 s). Also refine() uses the hp enclosure
+  for the midpoint sign (exact), deltas via (x-y)*sum x^a y^b in floating intervals. Next: profile more, window cache.

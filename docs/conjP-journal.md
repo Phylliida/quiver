@@ -61,3 +61,13 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   SV_1[1] keeps noncrossing but leaves S u S[-1] unless V_1 = P[-1]; tau V_1 stays in range but noncrossing needs
   Ext^1, Ext^2(V_1, V_b) = 0. Not closed in general -> need experiment.
 - E1: single-class test on YES instances (scratchpad/pp_single.py).
+- E1 (pp_single.py, 195 YES rank 3/4 test quivers): all classes certify in 110 only => strong P'' FALSE; rotation-orbit
+  property (P') holds in all 195.
+- E2 (pp_reflect.py): seed orientations over acyclic initial seeds reachable by sink/source mutations (keyed by C, depth
+  4n): S(B) subset Lambda/~ always; = all of it only sometimes; certifying classes subset S(B) (n=3,4 all; n=5 44/51,
+  depth-limited).
+- Structure: orientation of ANY seed order = O(B,G_t): same-colour edges along B arrows, cross edges green->red (StOk).
+  Reflecting the initial seed at a source v toggles only the vertex x with c_x = +-e_v; if c_x = e_v and v source then
+  b_xy = sum_{j!=v} b'_vj m_j(c_y): green nbrs are out-nbrs, red nbrs in-nbrs => toggle = source->sink flip at x.
+- Practical value of P' is small: |Lambda/~| is 4-6 (n=4), 5-7 on hard rank-5 cases, vs n.
+- E3: stress test P' on random rank 5/6 YES seeds with many classes (pp_stress.py).

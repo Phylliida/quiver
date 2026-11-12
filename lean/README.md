@@ -18,19 +18,20 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 
 | Lean | Writeup | Axioms used |
 |---|---|---|
-| `exchange_eq_cT_mul_mul_c`, `cvec_signCoherent` | Theorem 2.2(b) (`B^t = C_tᵀB⁰C_t`), sign-coherence | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
-| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
-| `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | `check_sound`: none; `check_complete`: `realRoot_nonneg_or_nonpos` |
+| `exchange_eq_cT_mul_mul_c`, `cvec_signCoherent` | Theorem 2.2(b) (`B^t = C_tᵀB⁰C_t`), sign-coherence | `speyerThomas` |
+| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | `speyerThomas` |
+| `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
-| `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
+| `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
 | `decideMA`, `decideMA_iff` | Theorem D (decidability) | the above and the claim `smallSeed` |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
-| `theoremA` | Theorem A, algorithmic form | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
+| `Kac.realRoot_sign`, `realRoot_nonneg_or_nonpos` | Kac's theorem: real roots are positive or negative (was an axiom) | none |
+| `theoremA` | Theorem A, algorithmic form | `speyerThomas` |
 | `cor_class` | Corollary `class` | `calderoKeller` |
 | `DerivedModel.theoremM` | Theorem M | model fields, `spectral_dominant` |
-| `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields, `spectral_dominant`, Kac |
+| `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields, `spectral_dominant` |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | + Dyer |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `spectral_dominant`, `tauShift` |
 | `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature, `spectral_dominant`, `derivedModel_nonempty`; **not** `tauShift` |

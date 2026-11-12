@@ -18,6 +18,7 @@
 
 use crate::arith::*;
 use crate::rho::Rho;
+use num_integer::Integer;
 use num_traits::{Signed, Zero};
 use std::cmp::Ordering;
 
@@ -73,6 +74,18 @@ impl F {
             -(mag as i128) - 1
         };
         fnorm(m, sc + s as i64, up)
+    }
+    /// n / d (d > 0) rounded down or up
+    pub fn from_q(n: &Z, d: &Z, up: bool) -> F {
+        if n.is_zero() {
+            return FZERO;
+        }
+        // q = floor or ceil of n 2^s / d with about 120 bits
+        let s: i64 = 121 + d.bits() as i64 - n.bits() as i64;
+        let (num, den) = if s >= 0 { (n << (s as u64), d.clone()) } else { (n.clone(), d << ((-s) as u64)) };
+        let q = num.div_floor(&den);
+        let q = if up && !(&q * &den == num) { q + 1 } else { q };
+        F::from_z(&q, -s, up)
     }
     pub fn neg(self) -> F {
         F { m: -self.m, e: self.e }
@@ -166,6 +179,10 @@ impl Iv {
     pub fn from_z(z: &Z) -> Iv {
         Iv { lo: F::from_z(z, 0, false), hi: F::from_z(z, 0, true) }
     }
+    /// n / d, d > 0
+    pub fn from_q(n: &Z, d: &Z) -> Iv {
+        Iv { lo: F::from_q(n, d, false), hi: F::from_q(n, d, true) }
+    }
     pub fn add(a: Iv, b: Iv) -> Iv {
         Iv { lo: F::add(a.lo, b.lo, false), hi: F::add(a.hi, b.hi, true) }
     }
@@ -229,8 +246,17 @@ pub struct Engine {
     /// upper bounds of |coefficient j of H_i|
     cm: Vec<Vec<F>>,
     deltas: Option<Deltas>,
+    /// extra fixed-point bits beyond what the decisions at the current level need (absorbs growth in updates)
+    slack: u64,
+    upd_since: u64,
+    upd_refreshes: u64,
     check: bool,
-    pub stats: [u64; 8],
+    pub stats: [u64; 14],
+}
+
+/// absolute precision (bits) the decisions at level k need from the enclosures
+fn need(k: u64) -> u64 {
+    k + 64
 }
 
 /// a term list: sum alpha_t h_{i_t}
@@ -262,10 +288,13 @@ impl Engine {
             fv: vec![Iv::zero(); n],
             cm: vec![vec![]; n],
             deltas: None,
+            slack: 1024,
+            upd_since: 0,
+            upd_refreshes: 0,
             check: std::env::var("MA_CHECK").map(|v| v == "1").unwrap_or(false),
-            stats: [0; 8],
+            stats: [0; 14],
         };
-        e.f = r.k + 96;
+        e.f = need(r.k) + e.slack;
         for i in 0..n {
             e.refresh(r, hs, i);
         }
@@ -277,8 +306,32 @@ impl Engine {
     }
 
     /// recompute the enclosure of h_i at scale f from the exact polynomial
+    /// make the scale large enough for the current level (rescaling the other enclosures exactly)
+    fn ensure_scale(&mut self, k: u64) {
+        if self.f < need(k) + self.slack / 2 {
+            let nf = need(k) + self.slack;
+            let sh = nf - self.f;
+            for i in 0..self.n {
+                self.fl[i] <<= sh;
+                self.fh[i] <<= sh;
+            }
+            self.f = nf;
+        }
+    }
+
+    /// width of the enclosure of h_i allowed at level k, in bits of the scale
+    fn tol(&self, k: u64) -> u64 {
+        self.f.saturating_sub(need(k) + 8)
+    }
+
+    fn stale(&self, k: u64, terms: &Terms) -> bool {
+        let t = self.tol(k);
+        t == 0 || terms.iter().any(|(_, i)| (&self.fh[*i] - &self.fl[*i]).bits() > t)
+    }
+
     fn refresh(&mut self, r: &mut Rho, hs: &[Poly], i: usize) {
         self.stats[0] += 1;
+        self.ensure_scale(r.k);
         let cb = max_abs_bits(&hs[i]);
         r.hp_ensure(self.f + cb + 8);
         let (p, pw) = r.hp_pows();
@@ -301,6 +354,7 @@ impl Engine {
     }
 
     fn refresh_all(&mut self, r: &mut Rho, hs: &[Poly]) {
+        self.stats[11] += 1;
         for i in 0..self.n {
             self.refresh(r, hs, i);
         }
@@ -308,13 +362,33 @@ impl Engine {
 
     /// after the descent step H_i <- e (H_i - al H_j) (al > 0), with hs already updated
     pub fn update(&mut self, r: &mut Rho, hs: &[Poly], i: usize, j: usize, al: &Z, e: i64) {
+        // a wide enclosure of h_j would make every update with it wide: refresh it first
+        if (&self.fh[j] - &self.fl[j]).bits() + al.bits() + 2 > self.tol(r.k) {
+            self.refresh(r, hs, j);
+        }
         let lo = &self.fl[i] - al * &self.fh[j];
         let hi = &self.fh[i] - al * &self.fl[j];
         let (lo, hi) = if e < 0 { (-hi, -lo) } else { (lo, hi) };
         let w = &hi - &lo;
         self.fl[i] = lo;
         self.fh[i] = hi;
-        if w.bits() > 24 {
+        self.upd_since += 1;
+        self.stats[12] = self.slack;
+        self.stats[13] = self.stats[13].max(al.bits());
+        if w.bits() > self.tol(r.k) {
+            if std::env::var("MA_TRACE3").is_ok() && self.stats[10] % 500 == 0 {
+                eprintln!("refresh i {} j {} al {} wbits {} tol {} f {} k {} wj {} wi_old?", i, j, al.bits(), w.bits(), self.tol(r.k), self.f, r.k, (&self.fh[j] - &self.fl[j]).bits());
+            }
+            self.stats[10] += 1;
+            self.upd_refreshes += 1;
+            if self.upd_since >= 64 {
+                // adapt the slack: refreshes after more than a quarter of the updates -> double it
+                if self.upd_refreshes * 4 > self.upd_since && self.slack < 65536 {
+                    self.slack *= 2;
+                }
+                self.upd_since = 0;
+                self.upd_refreshes = 0;
+            }
             self.refresh(r, hs, i);
         } else {
             self.fv[i] = Iv::from_fx(&self.fl[i], &self.fh[i], self.f);
@@ -328,13 +402,30 @@ impl Engine {
             self.stats[1] += 1;
             r.hp_ensure(k + 160);
             let d = self.d;
-            let (l, h) = (r.l.clone(), r.hh.clone());
-            let (p, pw) = r.hp_pows();
+            let (p, ha, hb) = r.hp();
+            // t_L = rho - x_L, t_H = x_H - rho at scale p (x_L = L / 2^k), clamped at 0 (both are > 0)
+            let xl = &r.l << (p - k);
+            let xh = &r.hh << (p - k);
+            let zero = Z::zero();
+            let clamp = |x: Z| if is_neg(&x) { zero.clone() } else { x };
+            let tl = Iv::from_fx(&clamp(ha - &xl), &clamp(hb - &xl), p);
+            let th = Iv::from_fx(&clamp(&xh - hb), &clamp(&xh - ha), p);
+            let rho = Iv::from_fx(ha, hb, p);
+            let xlv = Iv::from_fx(&r.l, &r.l, k);
+            let xhv = Iv::from_fx(&r.hh, &r.hh, k);
+            // x^j - y^j = (x - y) sum_{a < j} x^a y^(j-1-a)
+            let pows = |x: Iv| -> Vec<Iv> {
+                let mut v = vec![Iv::from_z(&Z::from(1))];
+                for _ in 1..d {
+                    let last = *v.last().unwrap();
+                    v.push(Iv::mul(last, x));
+                }
+                v
+            };
+            let (pr, pl, ph) = (pows(rho), pows(xlv), pows(xhv));
             let mut dl = Vec::with_capacity(d);
             let mut dh = Vec::with_capacity(d);
             let mut dmax = Vec::with_capacity(d);
-            let mut lj = Z::from(1);
-            let mut hj = Z::from(1);
             for j in 0..d {
                 if j == 0 {
                     dl.push(Iv::zero());
@@ -342,27 +433,20 @@ impl Engine {
                     dmax.push(FZERO);
                     continue;
                 }
-                lj *= &l;
-                hj *= &h;
-                // x^j = X^j / 2^(k j) at scale p (floor / ceil)
-                let kj = k * j as u64;
-                let (xl_lo, xl_hi, xh_lo, xh_hi) = if p >= kj {
-                    let a = &lj << (p - kj);
-                    let b = &hj << (p - kj);
-                    (a.clone(), a, b.clone(), b)
-                } else {
-                    let s = kj - p;
-                    (&lj >> s, -((-&lj) >> s), &hj >> s, -((-&hj) >> s))
-                };
-                let (rlo, rhi) = &pw[j];
-                let zero = Z::zero();
-                let clamp = |x: Z| if is_neg(&x) { zero.clone() } else { x };
-                let dl_lo = clamp(rlo - &xl_hi);
-                let dl_hi = clamp(rhi - &xl_lo);
-                let dh_lo = clamp(&xh_lo - rhi);
-                let dh_hi = clamp(&xh_hi - rlo);
-                let ivl = Iv::from_fx(&dl_lo, &dl_hi, p);
-                let ivh = Iv::from_fx(&dh_lo, &dh_hi, p);
+                let mut sl = Iv::zero();
+                let mut sh = Iv::zero();
+                for a in 0..j {
+                    sl = Iv::add(sl, Iv::mul(pr[a], pl[j - 1 - a]));
+                    sh = Iv::add(sh, Iv::mul(ph[a], pr[j - 1 - a]));
+                }
+                let mut ivl = Iv::mul(tl, sl);
+                let mut ivh = Iv::mul(th, sh);
+                if ivl.lo.m < 0 {
+                    ivl.lo = FZERO;
+                }
+                if ivh.lo.m < 0 {
+                    ivh.lo = FZERO;
+                }
                 dmax.push(F::max(ivl.hi, ivh.hi));
                 dl.push(ivl);
                 dh.push(ivh);
@@ -380,7 +464,8 @@ impl Engine {
         v
     }
 
-    fn value_fixed(&self, terms: &Terms) -> Iv {
+    fn value_fixed(&mut self, terms: &Terms) -> Iv {
+        self.stats[7] += 1;
         let mut lo = Z::zero();
         let mut hi = Z::zero();
         for (a, i) in terms {
@@ -395,9 +480,6 @@ impl Engine {
         Iv::from_fx(&lo, &hi, self.f)
     }
 
-    fn widths_grown(&self, terms: &Terms) -> bool {
-        terms.iter().any(|(_, i)| (&self.fh[*i] - &self.fl[*i]).bits() > 4)
-    }
 
     /// the exact sign of sum_t alpha_t H_{i_t}(rho), with exactly the reference's effect on the level of r
     pub fn sign(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
@@ -423,9 +505,7 @@ impl Engine {
             v = self.value_fixed(terms);
             if v.sign() == 0 {
                 // fresh enclosures at a finer scale, then give up to the reference
-                let fmin = r.k + 96;
-                if self.f < fmin || self.widths_grown(terms) {
-                    self.f = self.f.max(fmin);
+                if self.stale(r.k, terms) {
                     self.refresh_all(r, hs);
                     v = self.value_fixed(terms);
                 }
@@ -444,12 +524,12 @@ impl Engine {
             let eup = {
                 let dl = self.deltas(r);
                 let dmax = dl.dmax.clone();
+                let am: Vec<F> = terms.iter().map(|(a, _)| F::from_z(a, 0, is_pos(a))).map(|x| if x.m < 0 { x.neg() } else { x }).collect();
                 let mut e = FZERO;
                 for j in 1..self.d {
                     let mut cj = FZERO;
-                    for (a, i) in terms {
-                        let am = F::from_z(&a.abs(), 0, true);
-                        cj = F::add(cj, F::mul(am, self.cm[*i][j], true), true);
+                    for (t, (_, i)) in terms.iter().enumerate() {
+                        cj = F::add(cj, F::mul(am[t], self.cm[*i][j], true), true);
                     }
                     e = F::add(e, F::mul(cj, dmax[j], true), true);
                 }
@@ -460,6 +540,8 @@ impl Engine {
                 return s;
             }
             if exact.is_none() {
+                self.stats[8] += 1;
+                self.stats[9] += terms.iter().map(|(a, _)| a.bits()).max().unwrap_or(0);
                 exact = Some(exact_poly(terms, hs));
             }
             let p = exact.as_ref().unwrap();
@@ -498,10 +580,8 @@ impl Engine {
                 v = self.value_fixed(terms);
                 continue;
             }
-            let fmin = r.k + 96;
-            if tier == 2 && (self.f < fmin || self.widths_grown(terms)) {
+            if tier == 2 && self.stale(r.k, terms) {
                 tier = 3;
-                self.f = self.f.max(fmin);
                 self.refresh_all(r, hs);
                 v = self.value_fixed(terms);
                 if v.sign() != s {

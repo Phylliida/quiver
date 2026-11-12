@@ -148,7 +148,7 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
         if std::env::var("MA_TRACE").is_ok() && steps % 20000 == 0 {
             let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
             let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
-            eprintln!("fast descent step {} k {} Gbits {} Hbits {} signs {} eng {:?}", steps, r.k, gb, hb, r.stats.sign_calls, eng.stats);
+            eprintln!("fast descent step {} k {} Gbits {} Hbits {} signs {} eng {:?} al {}", steps, r.k, gb, hb, r.stats.sign_calls, eng.stats, al.bits());
         }
         if over {
             return (DescentKind::Cap, g);

@@ -235,6 +235,37 @@ fn ru_scaled(x: &Q, p: u64) -> Z {
 /// the least m >= 0 with L ratio^m > U (L, U > 0, ratio > 1): the number of passes of
 /// `while val <= U: val *= ratio` starting from val = L. Exact (integer cross products).
 pub fn steps_above(l: &Q, u: &Q, ratio: &Q) -> usize {
+    use crate::fast::{Iv, F};
+    use std::cmp::Ordering;
+    if !(is_pos(&l.n) && is_pos(&u.n) && ratio.n > ratio.d) {
+        return steps_above_exact(l, u, ratio);
+    }
+    // walk m = 0, 1, 2, ... with rigorous floating enclosures of L ratio^m; exact test only when too close to call
+    let lv = Iv::from_q(&l.n, &l.d);
+    let uv = Iv::from_q(&u.n, &u.d);
+    let rv = Iv::from_q(&ratio.n, &ratio.d);
+    let a = &u.n * &l.d;
+    let bv = &l.n * &u.d;
+    let mut val = lv;
+    for m in 0..20000usize {
+        if F::cmp(val.lo, uv.hi) == Ordering::Greater {
+            return m;
+        }
+        if F::cmp(val.hi, uv.lo) != Ordering::Greater {
+            val = Iv::mul(val, rv);
+            continue;
+        }
+        // too close: exact test at this m
+        if &bv * num_traits::pow(ratio.n.clone(), m) > &a * num_traits::pow(ratio.d.clone(), m) {
+            return m;
+        }
+        val = Iv::mul(val, rv);
+    }
+    steps_above_exact(l, u, ratio)
+}
+
+/// exact version: exponential then binary search on integer cross products
+pub fn steps_above_exact(l: &Q, u: &Q, ratio: &Q) -> usize {
     if !(is_pos(&l.n) && is_pos(&u.n) && ratio.n > ratio.d) {
         let mut m = 0;
         let mut val = l.clone();
@@ -297,6 +328,40 @@ pub struct ExactOrder {
     pub ym: Vec<Poly>,
     pow: HashMap<i64, Mat>,
     gel: HashMap<i32, std::rc::Rc<Gel>>,
+    /// window quantities that depend only on the order and the level: key -> (level at call, level after, value)
+    abs_cache: HashMap<(u8, i32, usize), (u64, u64, Q)>,
+}
+
+/// abs_lo with a cache keyed by the level: abs_lo(p) at level k returns the bound at level max(k, k_tight(p)) and
+/// leaves the state there (tightness is monotone under refinement), so a cached call is replayed exactly
+fn cached_abs_lo(r: &mut Rho, cache: &mut HashMap<(u8, i32, usize), (u64, u64, Q)>, key: (u8, i32, usize), p: &[Z]) -> Q {
+    let k = r.k;
+    if let Some((kc, ke, v)) = cache.get(&key) {
+        if k == *kc || (*kc < *ke && k <= *ke) {
+            let ke = *ke;
+            let v = v.clone();
+            while r.k < ke {
+                r.refine();
+            }
+            return v;
+        }
+    }
+    let v = r.abs_lo(p);
+    cache.insert(key, (k, r.k, v.clone()));
+    v
+}
+
+/// abs_hi (no side effects) cached by level
+fn cached_abs_hi(r: &mut Rho, cache: &mut HashMap<(u8, i32, usize), (u64, u64, Q)>, key: (u8, i32, usize), p: &[Z]) -> Q {
+    let k = r.k;
+    if let Some((kc, _, v)) = cache.get(&key) {
+        if *kc == k {
+            return v.clone();
+        }
+    }
+    let v = r.abs_hi(p);
+    cache.insert(key, (k, k, v.clone()));
+    v
 }
 
 impl ExactOrder {
@@ -323,6 +388,7 @@ impl ExactOrder {
             ym: vec![],
             pow,
             gel: HashMap::new(),
+            abs_cache: HashMap::new(),
         };
         let g = strip_cyclotomic(&f);
         if g.len() <= 1 {
@@ -585,13 +651,14 @@ impl ExactOrder {
             }
             let gel = self.gelfand(direction);
             let r = self.r.as_mut().unwrap();
+            let cache = &mut self.abs_cache;
             let mut den: Poly = vec![];
             for k in 0..n {
                 den = padd(&den, &pmul(&lam[k], &y[k]));
             }
             let _t3 = crate::prof::timer("window_abs");
-            let den_lo = r.abs_lo(&den);
-            let den_hi = r.abs_hi(&den);
+            let den_lo = cached_abs_lo(r, cache, (3, direction, 0), &den);
+            let den_hi = cached_abs_hi(r, cache, (4, direction, 0), &den);
             let mut wmin: Option<Q> = None;
             for wi in &w {
                 let v = r.abs_lo(wi);
@@ -607,15 +674,15 @@ impl ExactOrder {
             let pre = norm_git.rmul(&gel.kb).rmul(&gel.c);
             for k in 0..n {
                 // alo, ahi, Lk, rk, Uk only enter comparisons, so they are kept unnormalized
-                let alo = r.abs_lo(&lam[k]).rdiv(&den_hi);
-                let ahi = r.abs_hi(&lam[k]).rdiv(&den_lo);
+                let alo = cached_abs_lo(r, cache, (0, direction, k), &lam[k]).rdiv(&den_hi);
+                let ahi = cached_abs_hi(r, cache, (1, direction, k), &lam[k]).rdiv(&den_lo);
                 let lk = alo.rmul(&wmin);
                 let mut rk: Option<Q> = None;
                 for i in 0..n {
                     if i == gel.t {
                         continue;
                     }
-                    let v = Q::from_i((i == k) as i64).radd(&ahi.rmul(&r.abs_hi(&y[i])));
+                    let v = Q::from_i((i == k) as i64).radd(&ahi.rmul(&cached_abs_hi(r, cache, (2, direction, i), &y[i])));
                     if rk.as_ref().map_or(true, |b| v > *b) {
                         rk = Some(v);
                     }

@@ -209,6 +209,11 @@ impl Rho {
         self.s_l
     }
 
+    /// the high-precision enclosure (scale, a, b): rho in (a / 2^scale, b / 2^scale)
+    pub fn hp(&self) -> (u64, &Z, &Z) {
+        (self.hp_p, &self.hp_a, &self.hp_b)
+    }
+
     fn hp_ok(&self, prec: u64) -> bool {
         ((&self.hp_b - &self.hp_a) << prec) <= (Z::one() << self.hp_p)
     }
@@ -302,7 +307,20 @@ impl Rho {
         self.hh <<= 1u32;
         self.cur = None;
         self.stats.refines += 1;
-        let s = self.sgn_at_h(&m);
+        // sign of h at the midpoint m / 2^k: s_l iff m < rho (h changes sign only at rho in the isolating interval);
+        // decided by the high-precision enclosure of rho when it is fine enough, else by exact evaluation
+        let mut s = 0;
+        if self.hp_p >= self.k {
+            let ms = &m << (self.hp_p - self.k);
+            if ms <= self.hp_a {
+                s = self.s_l;
+            } else if ms >= self.hp_b {
+                s = -self.s_l;
+            }
+        }
+        if s == 0 {
+            s = self.sgn_at_h(&m);
+        }
         assert!(s != 0, "Rho.refine hit a root");
         if s == self.s_l {
             self.l = m;
