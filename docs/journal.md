@@ -1468,3 +1468,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE PsiBound.lean. NOW: StdChamber.lean (a0,b0, width bound, sign at u_mid, heights at u_mid).
 - DONE StdChamber.lean (std_width: Liouville width etaW; std_chamber: good u_mid with delta >= etaW/(2(1+etaW)); std_sign; std_height). NEXT: coxPow facts for ellP/ellM, coordinate bound, then the assembly SmallWild.lean.
 - DONE theoremA_core (TheoremA.lean): explicit certificate given hroots (no Reachable). NOW: SmallWild.lean helpers (coxPow_conj, abs_coord_le, coxPow_mulVec_le, quiverOfGram_companion, weights_le, window_real, wild_coords).
+- DONE helpers. NOW: wild_coords (Q-frame: shift k, coordinate bound, sign formula).
+- DONE wild_coords. NOW: wild_small main theorem (setup copied from theoremBp; K bounds in B'-frame; window M via Bernoulli; theoremA_core).
+- DONE wild_small (SmallWild.lean): wild case of small certificates, B0 entries <= wT n beta = n + n(1+beta)^n, rows <= wR n beta. Uses theoremBp setup (axioms: speyerThomas, igusaSchiffler, derivedModel_nonempty, spectralData_nonempty, spectral_dominant via standard_axis? check). NEXT: remaining cases for exists_small_certificate: n<=2/acyclic, finite type (FST axiom + path bound + c-vector growth), disconnected (certificate combination); then natural-number certBound.

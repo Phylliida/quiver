@@ -239,6 +239,89 @@ lemma etaW_delta_le (n β : ℕ) (hn : 0 < n) : etaW n β / (2 * (1 + etaW n β)
   have := etaW_pos n β hn
   rw [div_le_iff₀ (by positivity)]; nlinarith
 
+
+lemma colMat_cols (P : Mat n) : colMat (fun a => P *ᵥ simple a) = P := by
+  ext i a; simp [colMat, mulVec, dotProduct, simple, Pi.single_apply]
+
+/-- An eigenvalue is bounded by the maximal absolute row sum. -/
+lemma abs_eig_le {M : Mat n} {Λ : ℝ} (hM : ∀ i, ∑ j, (|M i j| : ℝ) ≤ Λ) {ρ : ℝ}
+    {y : Fin n → ℝ} (hy : toReal M *ᵥ y = ρ • y) (hy0 : y ≠ 0) : |ρ| ≤ Λ := by
+  have hn : 0 < n := by
+    rcases Nat.eq_zero_or_pos n with h | h
+    · subst h; exact absurd (_root_.funext fun i : Fin 0 => i.elim0) hy0
+    · exact h
+  obtain ⟨i, -, hi⟩ := Finset.exists_max_image Finset.univ (fun i => |y i|) ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+  have hyi : 0 < |y i| := by
+    by_contra h; push Not at h
+    apply hy0; funext j
+    have := hi j (Finset.mem_univ _)
+    have : |y j| = 0 := le_antisymm (this.trans h) (abs_nonneg _)
+    simpa using this
+  have h1 : |ρ| * |y i| ≤ Λ * |y i| := by
+    have e := congrFun hy i
+    simp only [Pi.smul_apply, smul_eq_mul, mulVec, dotProduct, toReal, Matrix.map_apply] at e
+    rw [← abs_mul, ← e]
+    calc |∑ j, ((Int.castRingHom ℝ) (M i j)) * y j| ≤ ∑ j, |((Int.castRingHom ℝ) (M i j)) * y j| :=
+          Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ j, (|M i j| : ℝ) * |y i| := by
+          refine Finset.sum_le_sum fun j _ => ?_
+          rw [abs_mul]; simp only [eq_intCast]
+          exact mul_le_mul_of_nonneg_left (hi j (Finset.mem_univ _)) (abs_nonneg _)
+      _ = (∑ j, (|M i j| : ℝ)) * |y i| := by rw [Finset.sum_mul]
+      _ ≤ Λ * |y i| := mul_le_mul_of_nonneg_right (hM i) hyi.le
+  exact le_of_mul_le_mul_right h1 hyi
+
+/-- Weight bound for the slice quiver. -/
+def wT (n β : ℕ) : ℕ := n + n * (1 + β) ^ n
+
+/-- Coordinate bound for the shifted `c`-vectors. -/
+noncomputable def wR1 (n β : ℕ) : ℝ :=
+  (n * (1 + β) ^ n + 1) / (etaW n (wT n β) / (2 * (1 + etaW n (wT n β)))) *
+    Real.sqrt (Kc n β / nuLow n (wT n β))
+
+/-- The window. -/
+noncomputable def wM (n β : ℕ) : ℕ :=
+  ⌈Kc n β / Kg n β * ((n * (1 + β) ^ n : ℝ) + 1) ^ (n - 1)⌉₊ + 1
+
+/-- Bound for the rows of the certificate. -/
+noncomputable def wR (n β : ℕ) : ℝ := ((n : ℝ) ^ 2 * (1 + wT n β) ^ n) ^ wM n β * wR1 n β
+
+lemma wR1_nonneg (n β : ℕ) (hn : 0 < n) : 0 ≤ wR1 n β := by
+  unfold wR1
+  have hd := etaW_delta_pos n (wT n β) hn
+  positivity
+
+lemma wLam1_ge_one (n β : ℕ) (hn : 0 < n) : 1 ≤ (n : ℝ) ^ 2 * (1 + wT n β) ^ n := by
+  have h1 : (1 : ℝ) ≤ (n : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    nlinarith
+  have h2 : (1 : ℝ) ≤ (1 + wT n β) ^ n := one_le_pow₀ (by
+    have : (0 : ℝ) ≤ wT n β := by positivity
+    linarith)
+  nlinarith
+
+lemma rowsum_coxPow_one_le {Q : Mat n} (hskew : IsSkew Q) (hup : UpperLabelled Q) {T : ℕ}
+    (hT : ∀ i j, |Q i j| ≤ T) (i : Fin n) :
+    ∑ j, (|coxPow (companion_isUnitri Q) 1 i j| : ℝ) ≤ (n : ℝ) ^ 2 * (1 + T) ^ n := by
+  have hn : 1 ≤ n := Fin.pos i
+  rw [coxPow_one']
+  have := cox_rowsum_le hT i
+  calc (∑ j, (|reflProd (companion Q + (companion Q)ᵀ) simple i j| : ℝ)) ≤ n * (1 + T) ^ n := by
+        exact_mod_cast this
+    _ ≤ (n : ℝ) ^ 2 * (1 + T) ^ n := by
+        have : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
+          have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+          nlinarith
+        exact mul_le_mul_of_nonneg_right this (by positivity)
+
+lemma rowsum_coxPow_neg_one_le {Q : Mat n} {T : ℕ} (hT : ∀ i j, |Q i j| ≤ T) (i : Fin n) :
+    ∑ j, (|coxPow (companion_isUnitri Q) (-1) i j| : ℝ) ≤ (n : ℝ) ^ 2 * (1 + T) ^ n := by
+  calc (∑ j, (|coxPow (companion_isUnitri Q) (-1) i j| : ℝ)) ≤
+        ∑ _j : Fin n, ((n : ℝ) * (1 + T) ^ n) := by
+        refine Finset.sum_le_sum fun j _ => ?_
+        have := coxInv_abs_le hT i j; exact_mod_cast this
+    _ = (n : ℝ) ^ 2 * (1 + T) ^ n := by simp; ring
+
 namespace DerivedModel
 
 variable {B : Mat n} (D : DerivedModel B)
@@ -392,6 +475,318 @@ theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
       rw [e1, e2]; simp only [A]; ring
     rw [hev]
     exact mul_pos_iff_of_pos_left (zpow_pos hρ0 _)
+
+include D in
+/-- **Small certificates in the wild case.** -/
+theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
+    (hconn0 : IsConnected B) (hwild0 : IsWild B) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
+    (hks : mutateSeq ks B = relabel π B') (sd0 : SpectralData B) (hskew' : IsSkew B') {β : ℕ}
+    (hβ : ∀ i j, |B' i j| ≤ β) :
+    ∃ c : Certificate n, c.Valid B' ∧ (∀ i j, |c.B0 i j| ≤ (wT n β : ℤ)) ∧
+      ∀ a i, (|c.r a i| : ℝ) ≤ wR n β := by
+  obtain ⟨i0⟩ : Nonempty (Fin n) := ⟨⟨0, pos_of_spectralData sd0⟩⟩
+  have hn : 0 < n := pos_of_spectralData sd0
+  -- a generic `u*` for `Q₀`
+  set S0 : Finset ℚ := (Finset.range (n + 1)).image (fun k : ℕ => ((k : ℚ) + 1))
+  have hS0card : S0.card = n + 1 := by
+    rw [Finset.card_image_of_injective _ (fun a b h => by simpa using h)]; simp
+  have hS0pos : ∀ s ∈ S0, 0 < s := by
+    intro s hs; simp only [S0, Finset.mem_image] at hs; obtain ⟨k, -, rfl⟩ := hs; positivity
+  obtain ⟨s0, hs0S, hs0gen⟩ := D.exists_generic_s hskew0 hup0 sd0 one_pos S0 hS0card hS0pos
+  have hs0pos : (0 : ℝ) < s0 := by exact_mod_cast hS0pos s0 hs0S
+  have hustar : (0 : ℝ) < 1 / (s0 : ℝ) ^ 2 := by positivity
+  -- the slice chamber at `u*` and its quiver `Q₁`
+  obtain ⟨k, -, -, w, σs, hw, hPos, hG1, hG2, ksQ, πQ, hmut⟩ :=
+    D.slicechamber hskew0 hup0 hconn0 hwild0 sd0 hustar i0 hs0gen
+  set G := (colMat fun a => w *ᵥ simple (σs a))ᵀ * companion B *
+    colMat fun a => w *ᵥ simple (σs a) with hGdef
+  have hQskew := quiverOfGram_isSkew G
+  have hQup := quiverOfGram_upper hG2
+  have hQconn := isConnected_of_mutateSeq_eq hconn0 hmut
+  have hcompQ := companion_quiverOfGram hG1
+  have hcox01 : coxeter B * (colMat fun a => w *ᵥ simple (σs a)) =
+      (colMat fun a => w *ᵥ simple (σs a)) * coxeter (quiverOfGram G) := by
+    have := coxeter_conj_of_gram (companion_isUnitri B) hG1 rfl
+    show reflProd (cartan B) simple * _ = _ * reflProd (cartan (quiverOfGram G)) simple
+    rwa [cartan_eq_companion_add hskew0 hup0, cartan_eq_companion_add hQskew hQup, hcompQ]
+  have hdetP := det_isUnit_of_gram (companion_isUnitri B) hG1 rfl
+  have hcp01 := charpoly_eq_of_conj hdetP hcox01
+  have hpoly01 := coxPoly_eq_of_charpoly hcp01 ℂ
+  have hQwild := isWild_of_coxPoly_eq hpoly01 hwild0
+  obtain ⟨sd1⟩ := spectralData_nonempty hQskew hQup hQconn hQwild
+  obtain ⟨D1⟩ := derivedModel_nonempty hQskew hQup hQconn hQwild
+  have hρ01 : sd0.ρ = sd1.ρ := rho_eq_of_coxPoly_eq hpoly01 sd0 sd1
+  obtain ⟨u1, hu1, hu1std⟩ := standard_axis hskew0 hup0 sd0 hw hustar hPos
+    (fun a => colMat_mulVec_simple _ a) rfl hG1 hG2 D1 sd1
+  -- `B'` is in the mutation class of `Q₁`
+  obtain ⟨ks1, π1, hks1⟩ := (MutEquiv.symm ⟨_, _, hmut⟩).trans (⟨ks, π, hks⟩ : MutEquiv B B')
+  -- the seed order of a seed of `Q₁` with exchange matrix `B'`
+  have htB : (seedOf (quiverOfGram G) ks1).B = relabel π1 B' := by rw [seedOf_B, hks1]
+  obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hQskew hQup ks1
+  set σ := σ0.trans π1
+  have hU : companionAt (seedOf (quiverOfGram G) ks1).B σ0 = companionAt B' σ := by
+    rw [htB]; simp only [companionAt, relabel_relabel]; rfl
+  set U := companionAt B' σ
+  set wv : Fin n → Vec n := fun a => (seedOf (quiverOfGram G) ks1).cvec (σ0 a)
+  set L := colMat wv
+  have hUunit : IsUnitri U := companion_isUnitri _
+  have hgram : Lᵀ * companion (quiverOfGram G) * L = U := by
+    ext a b; rw [transpose_colMat_mul_mul_apply, ← hU]; exact hgram0 a b
+  have hcox : coxeter (quiverOfGram G) * L = L * reflProd (U + Uᵀ) simple := by
+    have := transport_coxeter hQskew hQup hgram0; rwa [hU] at this
+  have hdetL := det_isUnit_of_gram (companion_isUnitri _) hUunit hgram
+  have hcharp : (reflProd (U + Uᵀ) simple).charpoly = (coxeter (quiverOfGram G)).charpoly :=
+    (charpoly_eq_of_conj hdetL hcox).symm
+  set B'' := relabel σ B'
+  have hβ'' : ∀ i j, |B'' i j| ≤ β := fun i j => hβ _ _
+  set c := reflProd (U + Uᵀ) simple with hcdef
+  -- the weights of `(quiverOfGram G)`
+  have htr : trace c ≤ n * (1 + β) ^ n := by
+    simp only [Matrix.trace, Matrix.diag]
+    calc ∑ i, c i i ≤ ∑ i, |c i i| := Finset.sum_le_sum fun i _ => le_abs_self _
+      _ ≤ ∑ _i : Fin n, ((1 + β) ^ n : ℤ) := Finset.sum_le_sum fun i _ => cox_abs_le hβ'' i i
+      _ = n * (1 + β) ^ n := by simp
+  have hsum := sum_sq_le_trace hQskew hQup
+  rw [← trace_eq_of_charpoly_eq hcharp] at hsum
+  have hT : ∀ i j, |(quiverOfGram G) i j| ≤ (wT n β : ℤ) :=
+    weights_le hQskew (by unfold wT; push_cast; linarith)
+  -- the `c`-vectors and their Perron values
+  set x : Fin n → Vec n := wv
+  have hx : ∀ a, IsRealRoot (cartan (quiverOfGram G)) (x a) := hroot0
+  have hLx : ∀ a, L *ᵥ simple a = x a := fun a => colMat_mulVec_simple wv a
+  set pA : Fin n → ℝ := fun a => ev (ellP sd1) (x a)
+  set mA : Fin n → ℝ := fun a => ev (ellM sd1) (x a)
+  have hpA0 : ∀ a, pA a ≠ 0 := by
+    intro a h
+    have := D1.ev_pF_ne_zero hQskew hQup hQconn hQwild sd1 i0 (hx a)
+    rw [pF, ev_neg_fun] at this
+    exact this (by rw [show ev (ellP sd1) (x a) = pA a from rfl, h, neg_zero])
+  have hmA0 : ∀ a, mA a ≠ 0 := by
+    intro a h
+    have := D1.ev_qF_ne_zero hQskew hQup hQconn hQwild sd1 i0 (hx a)
+    rw [qF, ev_neg_fun] at this
+    exact this (by rw [show ev (ellM sd1) (x a) = mA a from rfl, h, neg_zero])
+  obtain ⟨as, -, has⟩ := Finset.exists_max_image Finset.univ (fun a => |pA a|)
+    ⟨i0, Finset.mem_univ _⟩
+  obtain ⟨bs, -, hbs⟩ := Finset.exists_max_image Finset.univ (fun a => |mA a|)
+    ⟨i0, Finset.mem_univ _⟩
+  set Mp := |pA as|
+  set Mm := |mA bs|
+  have hMp : 0 < Mp := abs_pos.2 (hpA0 as)
+  have hMm : 0 < Mm := abs_pos.2 (hmA0 bs)
+  -- eigen-data in the order frame
+  have hdetLR : IsUnit (toReal L).det := by
+    rw [toReal, ← RingHom.mapMatrix_apply, ← RingHom.map_det]; exact hdetL.map _
+  set Li := (toReal L)⁻¹
+  have hLLi : toReal L * Li = 1 := mul_nonsing_inv _ hdetLR
+  have hLiL : Li * toReal L = 1 := nonsing_inv_mul _ hdetLR
+  have hLc : toReal L * toReal c = toReal (coxeter (quiverOfGram G)) * toReal L := by
+    rw [← toReal_mul, ← toReal_mul, hcox]
+  set ℓ := ellP sd1 ᵥ* toReal L
+  set y := Li *ᵥ sd1.yp
+  have hℓv : ∀ v, ℓ ⬝ᵥ v = ellP sd1 ⬝ᵥ (toReal L *ᵥ v) := fun v => (dotProduct_mulVec _ _ _).symm
+  have hLy : toReal L *ᵥ y = sd1.yp := by rw [mulVec_mulVec, hLLi, one_mulVec]
+  have hy : toReal c *ᵥ y = sd1.ρ • y := by
+    have e : toReal c = Li * toReal (coxeter (quiverOfGram G)) * toReal L := by
+      calc toReal c = Li * (toReal L * toReal c) := by rw [← Matrix.mul_assoc, hLiL, Matrix.one_mul]
+        _ = _ := by rw [hLc, Matrix.mul_assoc]
+    rw [e, ← mulVec_mulVec, ← mulVec_mulVec, hLy, sd1.yp_eig, mulVec_smul]
+  have hℓ : (toReal c)ᵀ *ᵥ ℓ = sd1.ρ • ℓ := by
+    apply transpose_mulVec_eq_of_left
+    intro v
+    rw [hℓv, hℓv, mulVec_mulVec, hLc, ← mulVec_mulVec, ellP_coxeter hQskew hQup sd1]
+  have hℓy : ℓ ⬝ᵥ y = ellP sd1 ⬝ᵥ sd1.yp := by rw [hℓv, hLy]
+  have hℓy0 : ℓ ⬝ᵥ y ≠ 0 := by rw [hℓy]; exact ellP_yp_ne_zero hQskew hQup hQconn hQwild sd1
+  have hy0 : y ≠ 0 := fun h => hℓy0 (by rw [h, dotProduct_zero])
+  have hℓ0 : ℓ ≠ 0 := fun h => hℓy0 (by rw [h, zero_dotProduct])
+  have hsimple : (toReal c).charpoly.rootMultiplicity sd1.ρ = 1 := by
+    rw [show toReal c = c.map (Int.castRingHom ℝ) from rfl, Matrix.charpoly_map, hcharp,
+      ← Matrix.charpoly_map]
+    change (toReal (coxeter (quiverOfGram G))).charpoly.rootMultiplicity _ = 1
+    rw [charpoly_toReal_coxeter]; exact sd1.simple
+  have hvRs : ∀ a, vR (simple a : Vec n) = Pi.single a 1 := by
+    intro a; ext i; simp [vR, simple, Pi.single_apply]
+  have hℓa : ∀ a, ℓ a = pA a := by
+    intro a
+    have h1 : ℓ a = ℓ ⬝ᵥ Pi.single a 1 := by rw [dotProduct_single, mul_one]
+    rw [h1, hℓv, ← hvRs, ← vR_mulVec, hLx]
+    simp only [pA]; rw [ev_eq_dotProduct]
+  have hyU : ∀ b, (y ᵥ* toReal U) b = mA b := by
+    intro b
+    have hUe : toReal U = (toReal L)ᵀ * toReal (companion (quiverOfGram G)) * toReal L := by
+      rw [← hgram, toReal_mul, toReal_mul, toReal_transpose]
+    have h1 : (y ᵥ* toReal U) b = (y ᵥ* toReal U) ⬝ᵥ Pi.single b 1 := by
+      rw [dotProduct_single, mul_one]
+    rw [h1, ← dotProduct_mulVec, hUe, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec,
+      vecMul_transpose, hLy, ← hvRs, ← vR_mulVec, hLx, dotProduct_mulVec]
+    simp only [mA]; rw [ev_eq_dotProduct]; rfl
+  -- the scale bounds
+  have hKle := K_le hβ'' hsimple hy hy0 hℓ hℓ0 hℓy0 as bs
+  rw [show companion B'' = U from rfl, hℓa, hyU, hℓy, abs_mul] at hKle
+  have hKge : ∀ a b, Kg n β ≤ |pA a| * |mA b| / |ellP sd1 ⬝ᵥ sd1.yp| := by
+    intro a b
+    have := K_ge hβ'' hsimple hy hy0 hℓ hℓ0 hℓy0 a b
+      (by rw [show companion B'' = U from rfl, hℓa, hyU]; exact mul_ne_zero (hpA0 a) (hmA0 b))
+    rwa [show companion B'' = U from rfl, hℓa, hyU, hℓy, abs_mul] at this
+  set E := |ellP sd1 ⬝ᵥ sd1.yp|
+  have hE : 0 < E := abs_pos.2 (ellP_yp_ne_zero hQskew hQup hQconn hQwild sd1)
+  have hp : ∀ a, |pA a| ≤ Mp := fun a => has a (Finset.mem_univ _)
+  have hm : ∀ a, |mA a| ≤ Mm := fun a => hbs a (Finset.mem_univ _)
+  have hKc0 : 0 < Kc n β := lt_of_lt_of_le (div_pos (mul_pos hMp hMm) hE) hKle
+  have hKg0 : 0 < Kg n β := Kg_pos n β hn
+  set κ := Kg n β / Kc n β
+  have hκ0 : 0 < κ := div_pos hKg0 hKc0
+  have hκp : ∀ a, κ * Mp ≤ |pA a| := by
+    intro a
+    have h1 := hKge a bs
+    rw [le_div_iff₀ hE] at h1
+    rw [div_le_iff₀ hE] at hKle
+    rw [show κ * Mp = Kg n β * Mp / Kc n β by simp only [κ]; ring, div_le_iff₀ hKc0]
+    nlinarith [abs_nonneg (pA a)]
+  have hκm : ∀ a, κ * Mm ≤ |mA a| := by
+    intro a
+    have h1 := hKge as a
+    rw [le_div_iff₀ hE] at h1
+    rw [div_le_iff₀ hE] at hKle
+    rw [show κ * Mm = Kg n β * Mm / Kc n β by simp only [κ]; ring, div_le_iff₀ hKc0]
+    nlinarith [abs_nonneg (mA a)]
+  -- the shifted chamber
+  obtain ⟨k, A, hA1, hA2, hcoord, hsign⟩ := D1.wild_coords hQskew hQup hQconn hQwild sd1 i0 hT
+    hu1std x hx hMp hMm hp hm hKle
+  -- `ρ` and the window
+  have hρ1 := sd1.one_lt
+  have hρle : sd1.ρ ≤ n * (1 + β) ^ n := by
+    have hrow : ∀ i, ∑ j, (|c i j| : ℝ) ≤ n * (1 + β) ^ n := by
+      intro i; have := cox_rowsum_le hβ'' i; exact_mod_cast this
+    exact (le_abs_self _).trans (abs_eig_le hrow hy hy0)
+  have hroot : (c.charpoly.map (algebraMap ℤ ℝ)).IsRoot sd1.ρ := by
+    have hr : (toReal c).charpoly.IsRoot sd1.ρ := by
+      by_contra h; rw [rootMultiplicity_eq_zero h] at hsimple; exact zero_ne_one hsimple
+    rw [show toReal c = c.map (Int.castRingHom ℝ) from rfl, Matrix.charpoly_map] at hr
+    rwa [algebraMap_int_eq]
+  have hε := rho_sub_one_ge hβ'' hρ1 hroot
+  set M := wM n β
+  set Λ := (n * (1 + β) ^ n : ℝ)
+  have hM : sd1.ρ ^ 2 < κ * sd1.ρ ^ (2 * M) := by
+    set X := Kc n β / Kg n β * (Λ + 1) ^ (n - 1)
+    have hX : X ≤ (⌈X⌉₊ : ℝ) := Nat.le_ceil X
+    have hM' : M = ⌈X⌉₊ + 1 := rfl
+    have hpow : 1 + ((2 * ⌈X⌉₊ : ℕ) : ℝ) * (sd1.ρ - 1) ≤ sd1.ρ ^ (2 * ⌈X⌉₊) := by
+      have := one_add_mul_le_pow (show (-2 : ℝ) ≤ sd1.ρ - 1 by linarith) (2 * ⌈X⌉₊)
+      simpa using this
+    have hXe : κ * (X * (sd1.ρ - 1)) ≥ 1 := by
+      have : κ * X = (Λ + 1) ^ (n - 1) := by
+        simp only [κ, X]; field_simp
+      calc κ * (X * (sd1.ρ - 1)) = (sd1.ρ - 1) * (Λ + 1) ^ (n - 1) := by rw [← mul_assoc, this]; ring
+        _ ≥ 1 := hε
+    have hρm : 0 ≤ sd1.ρ - 1 := by linarith
+    have h2 : 1 < κ * sd1.ρ ^ (2 * ⌈X⌉₊) := by
+      push_cast at hpow
+      have : κ * (2 * ⌈X⌉₊ * (sd1.ρ - 1)) ≥ 2 := by
+        have h3 : X * (sd1.ρ - 1) ≤ ⌈X⌉₊ * (sd1.ρ - 1) := mul_le_mul_of_nonneg_right hX hρm
+        nlinarith
+      nlinarith
+    rw [hM', show 2 * (⌈X⌉₊ + 1) = 2 * ⌈X⌉₊ + 2 by ring, pow_add]
+    have hρ2 : 0 < sd1.ρ ^ 2 := by positivity
+    nlinarith
+  have hwin : ∀ a, (∀ m : ℤ, (M : ℤ) ≤ m →
+      (0 < sd1.ρ ^ (2 * m) * pA a - A * mA a ↔ 0 < pA a)) ∧
+      (∀ m : ℤ, m ≤ -(M : ℤ) → (0 < sd1.ρ ^ (2 * m) * pA a - A * mA a ↔ mA a < 0)) :=
+    fun a => window_real hρ1 hκ0 hMp hMm (hp a) (hκp a) (hm a) (hκm a) hA1 hA2 hM
+  -- the exponent
+  set m : ℤ := if |k| ≤ M then k else if 0 < k then (M : ℤ) else -(M : ℤ)
+  have hmM : |m| ≤ M := by
+    simp only [m]; split_ifs with h1 h2
+    · exact h1
+    · simp
+    · simp
+  have hpat : ∀ a, Nonneg (coxPow (companion_isUnitri (quiverOfGram G)) (m - k) *ᵥ x a) ↔ Nonneg (x a) := by
+    intro a
+    have hk0 : Nonneg (x a) ↔ Nonneg (coxPow (companion_isUnitri (quiverOfGram G)) (k - k) *ᵥ x a) := by
+      rw [sub_self]; simp [coxPow]
+    rw [hk0, hsign a m, hsign a k]
+    simp only [m]; split_ifs with h1 h2
+    · exact Iff.rfl
+    · have hkM : (M : ℤ) ≤ k := by
+        rw [abs_of_pos h2] at h1; push Not at h1; exact h1.le
+      rw [(hwin a).1 _ le_rfl, (hwin a).1 k hkM]
+    · have hkM : k ≤ -(M : ℤ) := by
+        push Not at h2
+        rw [abs_of_nonpos h2] at h1; push Not at h1; omega
+      rw [(hwin a).2 _ le_rfl, (hwin a).2 k hkM]
+  -- the certificate
+  have hV := companion_isUnitri (quiverOfGram G)
+  have hLi_int : L * L⁻¹ = 1 := mul_nonsing_inv L hdetL
+  have hLi_int' : L⁻¹ * L = 1 := nonsing_inv_mul L hdetL
+  set P := L⁻¹ * coxPow hV k with hPdef
+  set γ : Fin n → Vec n := fun a => P *ᵥ simple a
+  have hcolP : colMat (γ ∘ (Equiv.refl (Fin n))) = P := colMat_cols P
+  have hGram : Pᵀ * U * P = companion (quiverOfGram G) := by
+    have h1 : (L⁻¹)ᵀ * U * L⁻¹ = companion (quiverOfGram G) := by
+      rw [← hgram]
+      calc (L⁻¹)ᵀ * (Lᵀ * companion (quiverOfGram G) * L) * L⁻¹ = (L * L⁻¹)ᵀ * companion (quiverOfGram G) * (L * L⁻¹) := by
+            rw [transpose_mul]; simp only [Matrix.mul_assoc]
+        _ = companion (quiverOfGram G) := by rw [hLi_int]; simp
+    calc Pᵀ * U * P = (coxPow hV k)ᵀ * ((L⁻¹)ᵀ * U * L⁻¹) * coxPow hV k := by
+          simp only [P, transpose_mul, Matrix.mul_assoc]
+      _ = companion (quiverOfGram G) := by rw [h1, coxPow_preserves]
+  have hGram' : (colMat (γ ∘ (Equiv.refl (Fin n))))ᵀ * companionAt B' σ *
+      colMat (γ ∘ (Equiv.refl (Fin n))) = companion (quiverOfGram G) := by rw [hcolP]; exact hGram
+  have hQ0 : quiverOfGram ((colMat (γ ∘ (Equiv.refl (Fin n))))ᵀ * companionAt B' σ *
+      colMat (γ ∘ (Equiv.refl (Fin n)))) = (quiverOfGram G) := by rw [hGram', quiverOfGram_companion hQskew]
+  set r : Fin n → Vec n := fun a => coxPow hV (m - k) *ᵥ x a
+  have hcart : cartan (quiverOfGram G) = companion (quiverOfGram G) + (companion (quiverOfGram G))ᵀ := cartan_eq_companion_add hQskew hQup
+  have hrr : ∀ a, IsRealRoot (cartan (quiverOfGram G)) (r a) := by
+    intro a
+    have := isW_coxPow hV (m - k)
+    rw [← hcart] at this
+    exact this.isRealRoot (hx a)
+  have hconj := coxPow_conj (companion_isUnitri B'') hV (L := L) (by
+    rw [coxPow_one', coxPow_one_eq hQskew hQup]; exact hcox.symm) m
+  have hPe : P * (coxPow hV (m - k) * L) = coxPow (companion_isUnitri (relabel σ B')) m := by
+    rw [hPdef, Matrix.mul_assoc, ← Matrix.mul_assoc (coxPow hV k), ← coxPow_add,
+      show k + (m - k) = m by ring, ← hconj, ← Matrix.mul_assoc, hLi_int', Matrix.one_mul]
+  have hr : ∀ a, colMat (γ ∘ (Equiv.refl (Fin n))) *ᵥ r a =
+      (1 : ℤ) • (coxPow (companion_isUnitri (relabel σ B')) m *ᵥ simple a) := by
+    intro a
+    rw [hcolP, one_smul]
+    show P *ᵥ (coxPow hV (m - k) *ᵥ x a) = _
+    rw [← hLx, mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc, hPe]
+  have hst : StOk (companionAt B' σ) (fun a => if Nonneg (r a) then 1 else -1) := by
+    have e : (fun a => if Nonneg (r a) then (1 : ℤ) else -1) =
+        fun a => if Nonneg (wv a) then 1 else -1 := by
+      funext a; simp only [r]; rw [if_congr (hpat a) rfl rfl]
+    rw [e]; have := hst0; rw [hU] at this; exact this
+  obtain ⟨τ, hvalid⟩ := theoremA_core hskew' σ (Equiv.refl (Fin n))
+    (by rw [hGram']; exact hV) (by rw [hGram', hcompQ]; exact hG2) m 1 (Or.inl rfl) r hr
+    (fun a => realRoot_ne_zero hQskew (hrr a))
+    (fun a => realRoot_nonneg_or_nonpos _ hQskew (hrr a)) hst (by rw [hQ0]; exact hrr)
+  refine ⟨_, hvalid, fun i j => ?_, fun a i => ?_⟩
+  · show |quiverOfGram _ i j| ≤ _
+    rw [hQ0]; exact hT i j
+  · -- the rows
+    show (|r (τ a) i| : ℝ) ≤ wR n β
+    set ya := coxPow hV (-k) *ᵥ x (τ a)
+    have hra : r (τ a) = coxPow hV m *ᵥ ya := by
+      show coxPow hV (m - k) *ᵥ x (τ a) = coxPow hV m *ᵥ (coxPow hV (-k) *ᵥ x (τ a))
+      rw [mulVec_mulVec, ← coxPow_add, show m + -k = m - k by ring]
+    have hR1 : ∀ v, (|ya v| : ℝ) ≤ wR1 n β := by
+      intro v
+      refine (hcoord (τ a) v).trans ?_
+      unfold wR1
+      have hd := etaW_delta_pos n (wT n β) hn
+      have hs := Real.sqrt_nonneg (Kc n β / nuLow n (wT n β))
+      exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (by linarith [hρle]) hd.le) hs
+    have hrow1 := rowsum_coxPow_one_le hQskew hQup hT
+    have hrow2 := rowsum_coxPow_neg_one_le hT
+    have hΛ1 := wLam1_ge_one n β hn
+    have hY : 0 ≤ wR1 n β := wR1_nonneg n β hn
+    have hb := coxPow_mulVec_le hV (le_trans zero_le_one hΛ1) hrow1 hrow2 hY hR1 m i
+    rw [hra]
+    refine hb.trans ?_
+    unfold wR
+    refine mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hΛ1 ?_) hY
+    have := hmM; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this
 
 end DerivedModel
 
