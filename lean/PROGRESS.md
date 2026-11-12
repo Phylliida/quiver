@@ -30,15 +30,15 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | Label | Statement | Lean | Status |
 |---|---|---|---|
 | `prop:seedorder` | seed orders | — | — |
-| `lem:axis` | the Coxeter axis | — | — |
+| `lem:axis` | the Coxeter axis | `ev_phiU_tobj`, `ev_phiU_regular`, `phiU_generic`, `posSys_phiU`, `invSet_phiU_finite`, `ev_phiU_shift` | P |
 | `lem:transport` | transport of the axis | — | — |
 | `lem:levels` | levels | `DerivedModel.levels` | P |
 | `lem:homclosure` | Hom-closure | `DerivedModel.homclosure` | P |
 | `lem:kronecker` | Kronecker lemma | `DerivedModel.kronecker_lemma` | P |
 | `thm:M` | Theorem M | `DerivedModel.theoremM` | P (model + dominance claim) |
-| `lem:section` | successor-closed sets are `T_{≥Σ}` | — | — |
-| `prop:slice` | slice hearts | — | A (planned, Ha88/Ri84) |
-| `cor:slicechamber` | axis chambers are slice chambers | — | — |
+| `lem:section` | successor-closed sets are `T_{≥Σ}` | `isSection_of_succClosed` | P |
+| `prop:slice` | slice hearts | `DerivedModel.slice` (field) | A |
+| `cor:slicechamber` | axis chambers are slice chambers | `DerivedModel.slicechamber` | P |
 | `cor:intermediate` | chambers between coinciding walls | — | — |
 | `lem:nostuck` | no stuck pairs | — | — |
 | `prop:descent` | descent at a seed order | — | — |
@@ -72,6 +72,12 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `prop:lorentz` | termination in the Lorentzian case | — | — |
 | `conj:P` | proper orders suffice | — | open (not a theorem) |
+
+## Supporting results (not numbered in the writeup)
+* `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.
+* `DerivedModel.realRoot_cases`: every real root is `±[X]`, `X` transjective or regular (Kac).
+* `DerivedModel.T_degrees`: maps between objects of `T` live in degrees 0 and 1.
+* `dominant_limit`: powers of a matrix with a simple strictly dominant eigenvalue.
 
 ## Errata found by the formalization
 * **E1** (`lem:tits`): "`Π_φ` consists of the indecomposable elements of `P_φ`" is false for real

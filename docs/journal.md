@@ -1237,3 +1237,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   Cor slicechamber (k_u from u(m,i) = rho^{2m} u0 monotone; Thm M => succ-closed; slice field).
 - DONE: ProjRoots.lean: projVec, projVec_spec, projClass_eq_projVec ([P_i] = s_{n-1}..s_{i+1} e_i), projClass_isRealRoot,
   tclass_isRealRoot.
+- DONE: Slices.lean: isSection_of_succClosed (Lemma section), phiU, module_trichotomy, realRoot_cases, cls_tobj_isRealRoot,
+  Lemma axis (ev_phiU_tobj, ev_phiU_regular, phiU_generic, posSys_phiU, invSet_phiU_finite, ev_phiU_shift), slicechamber.
+- NEXT: Cor intermediate; Dyer axiom + Lemma nostuck; Descent (relation) + Prop seedorder (ST Thm 1.1 axiom) + transport +
+  Prop descent; certexists; tau-shift axiom; signstable; Thm B; walk + B'; §6; lorentz.
