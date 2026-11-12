@@ -61,9 +61,9 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
 | `lem:window` | certificate window | — | — |
 | `alg:bounded` | BoundedDecide | — | — |
-| `lem:sizes` | sizes | — | — |
-| `lem:liouville` | Liouville | — | — |
-| `lem:lower` | lower bounds | — | — |
+| `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le` (for `U(B,id)`; apply to `relabel σ B`); (b)–(d) — | P (a) / — |
+| `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |
+| `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b)–(d) — | P (a) / — |
 | `lem:heights` | heights of simple roots | — | — |
 | `lem:caps` | uniform caps | — | — |
 | `thm:explicit` | explicit runtime | — | — |

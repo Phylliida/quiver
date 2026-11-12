@@ -54,7 +54,7 @@ class Halt(Narrated):
                 pts.add(Dot(pos, radius=0.045, color=GOLD if h <= 4.2 else MUTED))
         hl = DashedLine(O + 4.2 * p1 + 0.0 * p2 + np.array([0.3, -0.1, 0]), O + 0 * p1 + 3.23 * p2 + np.array([-0.3, 0.1, 0]),
                         color=GOLD, stroke_width=2)
-        hll = T('start height', 18, GOLD).move_to(hl.get_center() + np.array([-0.55, 0.32, 0]))
+        hll = T('start height', 18, GOLD).next_to(hl.get_end(), LEFT, buff=0.1)
         self.play(FadeIn(pts), Create(hl), FadeIn(hll), run_time=1.2)
         self.wait(7.5)
         r5 = row('walk along axis', VGroup(T('≤ n+1 chambers', 24), T('(n walls per period)', 22, MUTED)).arrange(RIGHT, buff=0.25), -1.6)
@@ -64,12 +64,21 @@ class Halt(Narrated):
         self.play(FadeIn(r6, shift=0.15 * RIGHT), run_time=0.7)
         self.until(end)
 
-        end = self.say('halt4')
+        end = self.say('halt4q')
         allrows = VGroup(r1, r2, r3, r4, r5, r6, pts, hl, hll)
         self.play(FadeOut(allrows), run_time=0.5)
-        left = VGroup(T('at the seed order', 28, GOLD), T('limits proved big enough', 24), T('⇒ receipt found', 24, GOLD)).arrange(DOWN, buff=0.15)
-        right = VGroup(T('at any other order', 28, MUTED), T('a limit is hit ⇒ give up there', 24),
-                       T('harmless: a YES never uses the limits', 24, MUTED)).arrange(DOWN, buff=0.15)
+        k4 = VGroup(T('limits proved big enough only at the seed order', 28),
+                    T('So why is giving up elsewhere safe?', 30, GOLD)).arrange(DOWN, buff=0.3).move_to(UP * 0.8)
+        self.play(FadeIn(k4[0]), run_time=0.7)
+        self.wait(3.5)
+        self.play(FadeIn(k4[1]), run_time=0.7)
+        self.until(end)
+        self.pause_card(self.beats['halt4q']['pause'], where=[0, -1.4, 0])
+        self.play(FadeOut(k4), run_time=0.4)
+
+        end = self.say('halt4')
+        left = VGroup(T('a YES never uses the limits', 28, GOLD), T('receipts are checked exactly,', 24), T('however they were found', 24)).arrange(DOWN, buff=0.15)
+        right = VGroup(T('at the seed order', 28, GOLD), T('the limits are big enough', 24), T('⇒ the receipt is found', 24, GOLD)).arrange(DOWN, buff=0.15)
         boxes = VGroup()
         for g, col in ((left, GOLD), (right, WALL)):
             boxes.add(SurroundingRectangle(g, buff=0.3, corner_radius=0.15, color=col))

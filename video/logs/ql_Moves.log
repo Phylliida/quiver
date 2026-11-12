@@ -1,197 +1,222 @@
 Manim Community v0.22.1
 
-Animation 0: FadeIn(Text('Allowed moves: reflections')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                              [11/11/26 19:21:04] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/11/26 22:15:30] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(Text('Allowed moves: reflections')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                  INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/c565                         
-                             90f68ffab144f531f02ff619f6                         
-                             7d9697188126cf802c05b7c009                         
-                             294c7d47.mp4'                                      
-Animation 1: Write(MathTex('(x,y) = x^{\\mathsf T}(U+U^{\\mathsf T})\\,y')):   0%|          | 0/21 [00:00<?, ?it/s]Animation 1: Write(MathTex('(x,y) = x^{\\mathsf T}(U+U^{\\mathsf T})\\,y')):  90%|█████████ | 19/21 [00:00<00:00, 189.23it/s]                                                                                                                                                 INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00000.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: Write(MathTex('(x,y) = x^{\\mathsf T}(U+U^{\\mathsf T})\\,y')):   0%|          | 0/21 [00:00<?, ?it/s]                                                                                                                                       INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/4cc1                         
-                             fcbc64354f9360f42266eafb41                         
-                             39b4681ae4c4eba930d6534d1e                         
-                             8ec23b50.mp4'                                      
-Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 2: FadeIn(VGroup of 2 submobjects):  93%|█████████▎| 14/15 [00:00<00:00, 131.68it/s]                                                                                              [11/11/26 19:21:05] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00001.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                        INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/86a8                         
-                             fcea69ac755f36b6315629f202                         
-                             31eae72ad35adaf3ef8f4a4c2f                         
-                             0609cd45.mp4'                                      
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}s_v(x) = x                         
-                             -                                                  
-                             (v,x)\,v\special{dvisvgm:ra                        
-                             w </g>} to                                         
-                             ../mediadirs/Moves/Tex/b695                        
-                             340e1a12fe62.tex                                   
-Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                    [11/11/26 19:21:06] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00002.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]                                                                                    [11/11/26 22:15:31] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/d6ae                         
-                             aff807bc781fe5d3d85b454b6e                         
-                             14b1b6dfd37c7c4ae1d30870cb                         
-                             258c438b.mp4'                                      
+                             ial_movie_files/Moves/unca                         
+                             ched_00003.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
 Animation 4: FadeIn(Text('keeps the lattice and the pairing')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                         INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/d70f                         
-                             b02d04527cbe1e1e3164336f4b                         
-                             c6417009edf49be4c7d157c56d                         
-                             a382f5d1.mp4'                                      
-[11/11/26 19:21:07] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00004.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/bba5                         
-                             e53c932d619c3ee4807fe5e6cb                         
-                             1bcef4c44103e622f9a721e23c                         
-                             b5283ace.mp4'                                      
+                             ial_movie_files/Moves/unca                         
+                             ched_00005.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 6: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 6: FadeIn(VGroup of 2 submobjects):  80%|████████  | 12/15 [00:00<00:00, 119.29it/s]                                                                                                                  INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00006.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:32] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00007.mp4'                                    
                     INFO     Writing                     tex_file_writing.py:110
                              \special{dvisvgm:raw <g                            
-                             id='unique000'>}\gamma_i                           
-                             \leftarrow                                         
-                             s_{\gamma_j}(\gamma_i) =                           
-                             \gamma_i -                                         
-                             (\gamma_j,\gamma_i)\,\gamma                        
-                             _j\special{dvisvgm:raw                             
-                             </g>} to                                           
-                             ../mediadirs/Moves/Tex/3d86                        
-                             a8fb8780469f.tex                                   
-Animation 6: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 6: FadeIn(VGroup of 2 submobjects): 100%|██████████| 15/15 [00:00<00:00, 149.61it/s]                                                                                              [11/11/26 19:21:08] INFO     Animation 6 : Partial      scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Mo                         
-                             ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/0b75                         
-                             fb3f8b3669feca9935565dcdfe                         
-                             4174f8a9ae2f3e92e3e5d56d11                         
-                             d8f46476.mp4'                                      
-Animation 7: FadeIn(MathTex('\\text{e.g. } \\gamma_3 \\leftarrow \\gamma_3 - 10\\,\\gamma_2:\\quad (0,0,1) \\mapsto (0,10,1)')):   0%|          | 0/15 [00:00<?, ?it/s]Animation 7: FadeIn(MathTex('\\text{e.g. } \\gamma_3 \\leftarrow \\gamma_3 - 10\\,\\gamma_2:\\quad (0,0,1) \\mapsto (0,10,1)')):  93%|█████████▎| 14/15 [00:00<00:00, 134.01it/s]                                                                                                                                                                                                     INFO     Animation 7 : Partial      scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Mo                         
-                             ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/e5c0                         
-                             a954c870dd45ccaf8770368332                         
-                             3cf27726a21c7353a0806c1aa5                         
-                             2cc01c70.mp4'                                      
-[11/11/26 19:21:09] INFO     Animation 8 : Partial      scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Mo                         
-                             ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/47d3                         
-                             8d8d4e2f48e10b682eae79a965                         
-                             e37626bbfc211d5b1898d8426c                         
-                             c1f11dee.mp4'                                      
-Animation 9: FadeOut(MathTex('\\text{e.g. } \\gamma_3 \\leftarrow \\gamma_3 - 10\\,\\gamma_2:\\quad (0,0,1) \\mapsto (0,10,1)')):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                                                                                       [11/11/26 19:21:10] INFO     Animation 9 : Partial      scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Mo                         
-                             ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/46f4                         
-                             4aea3dbec8b0d77f3a46e9a199                         
-                             5688e118da3d641298d943d404                         
-                             fb779bc2.mp4'                                      
+                             id='unique000'>}\gamma_2 =                         
+                             (0,-1,0)\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             ../mediadirs/Moves/Tex/c5e9                        
+                             a12dad8df261.tex                                   
                     INFO     Writing                     tex_file_writing.py:110
                              \special{dvisvgm:raw <g                            
-                             id='unique000'>}c = s_{e_1}                        
-                             s_{e_2} s_{e_3} =                                  
-                             -\,U^{-1}U^{\mathsf                                
-                             T}\special{dvisvgm:raw                             
+                             id='unique000'>}\gamma_3 =                         
+                             (0,0,1)\special{dvisvgm:raw                        
                              </g>} to                                           
-                             ../mediadirs/Moves/Tex/3c58                        
-                             3e19b353357f.tex                                   
-Animation 10: Write(MathTex('c = s_{e_1} s_{e_2} s_{e_3} = -\\,U^{-1}U^{\\mathsf T}')):   0%|          | 0/24 [00:00<?, ?it/s]Animation 10: Write(MathTex('c = s_{e_1} s_{e_2} s_{e_3} = -\\,U^{-1}U^{\\mathsf T}')):  71%|███████   | 17/24 [00:00<00:00, 163.55it/s]                                                                                                                                        [11/11/26 19:21:11] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             ../mediadirs/Moves/Tex/d16d                        
+                             e6d94c7e0c00.tex                                   
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}(\gamma_2,\                        
+                             gamma_3) = -(U+U^{\mathsf                          
+                             T})_{23} =                                         
+                             10\special{dvisvgm:raw                             
+                             </g>} to                                           
+                             ../mediadirs/Moves/Tex/7150                        
+                             d42d80ff34bb.tex                                   
+[11/11/26 22:15:33] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_3 -                         
+                             10\,\gamma_2 =                                     
+                             (0,10,1)\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             ../mediadirs/Moves/Tex/f0e1                        
+                             8514c52d14d5.tex                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 8: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                       INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/0e72                         
-                             43898f8a065db9e45e5b47f093                         
-                             d29b7efa41fb50f58113cb4c8d                         
-                             93f55e38.mp4'                                      
-Animation 11: FadeIn(Text('the Coxeter matrix')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                           INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00008.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/a7ab                         
-                             98e70563ea5b94a100d6b55589                         
-                             d94a01292963c5db663a63adce                         
-                             2250bee5.mp4'                                      
-[11/11/26 19:21:12] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00009.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 10: FadeIn(MathTex('(\\gamma_2,\\gamma_3) = -(U+U^{\\mathsf T})_{23} = 10')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 10: FadeIn(MathTex('(\\gamma_2,\\gamma_3) = -(U+U^{\\mathsf T})_{23} = 10')), etc.:  33%|███▎      | 5/15 [00:00<00:00, 44.21it/s]Animation 10: FadeIn(MathTex('(\\gamma_2,\\gamma_3) = -(U+U^{\\mathsf T})_{23} = 10')), etc.:  67%|██████▋   | 10/15 [00:00<00:00, 45.23it/s]                                                                                                                                             [11/11/26 22:15:34] INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/5512                         
-                             57e7f33dcb39e464dbfcdcd74e                         
-                             a6aed4c7309399e1ec7926cf8a                         
-                             2d907f81.mp4'                                      
-Animation 13: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                    [11/11/26 19:21:13] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00010.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/108b                         
-                             aeca608c5cd3ea91a0bf5dcffa                         
-                             a172be50aa72b47f9d6deb00a1                         
-                             968cbb7c.mp4'                                      
-                    INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00011.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 12: FadeIn(MathTex('\\gamma_3 - 10\\,\\gamma_2 = (0,10,1)')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                                                  INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/1067                         
-                             25160d37ae7945bd6cd6216170                         
-                             ad6f854c986c57e9a3fd4ed5d4                         
-                             13073f58.mp4'                                      
-Animation 15: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 2 submobjects), etc.:  92%|█████████▏| 11/12 [00:00<00:00, 107.57it/s]                                                                                                     [11/11/26 19:21:14] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00012.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:35] INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/ac54                         
-                             2b729dd917f5b4052bc33918be                         
-                             185e1290783ca1846d76c75ae6                         
-                             7de5fd57.mp4'                                      
-[11/11/26 19:21:15] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00013.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 14: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                         INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/8c59                         
-                             eddd02756938902b92a3d769da                         
-                             07c791c7fc8b083da33ca468a8                         
-                             f6780683.mp4'                                      
-Animation 17: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 17: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 21.05it/s]Animation 17: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 20.77it/s]Animation 17: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 20.89it/s]                                                                           [11/11/26 19:21:17] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Moves/unca                         
+                             ched_00014.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 15: Write(MathTex('c = s_{e_1} s_{e_2} s_{e_3} = -\\,U^{-1}U^{\\mathsf T}')):   0%|          | 0/24 [00:00<?, ?it/s]Animation 15: Write(MathTex('c = s_{e_1} s_{e_2} s_{e_3} = -\\,U^{-1}U^{\\mathsf T}')):  67%|██████▋   | 16/24 [00:00<00:00, 154.20it/s]                                                                                                                                                            INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mo                         
                              ves/videos/ch3/480p15/part                         
-                             ial_movie_files/Moves/55a3                         
-                             0a728b7f3771adc2f90c15b2cc                         
-                             8fd5b54066103ecee83c111ae5                         
-                             9710cb9e.mp4'                                      
+                             ial_movie_files/Moves/unca                         
+                             ched_00015.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 16: FadeIn(Text('the Coxeter matrix')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                           INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00016.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:36] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00017.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 18: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00018.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00019.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 20: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                               INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00020.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:37] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00021.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 22: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 22: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 25.44it/s]Animation 22: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 25.06it/s]Animation 22: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 25.13it/s]                                                                           [11/11/26 22:15:38] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Mo                         
+                             ves/videos/ch3/480p15/part                         
+                             ial_movie_files/Moves/unca                         
+                             ched_00022.mp4'                                    
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:21:19] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 22:15:40] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
@@ -204,5 +229,5 @@ Manim Community v0.22.1
                              s.mp4'                                             
                                                                                 
                     INFO     Rendered Moves                       manager.py:226
-                             Played 18 animations                               
+                             Played 23 animations                               
 EXIT 0

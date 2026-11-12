@@ -39,10 +39,10 @@ class Miss(Narrated):
 
         end = self.say('miss1b')
         self.play(FadeOut(items), run_time=0.4)
-        mp = VGroup(M(r'L:\ e_a \mapsto w_a \ (\text{the c-vectors})', 34, GOLD),
-                    M(r'x^{\mathsf T}U y \;\mapsto\; \chi_{Q_0}', 32),
-                    M(r'\text{reflections} \;\mapsto\; \text{reflections}', 32),
-                    M(r'c \;\mapsto\; \Phi \ (\text{Coxeter transformation of } Q_0)', 32),
+        mp = VGroup(M(r'L:\ e_a \mapsto w_a, \qquad e_1 \mapsto (12,6,1)', 34, GOLD),
+                    M(r'x^{\mathsf T}U y \;=\; \chi_{Q_0}(Lx,\,Ly)', 32),
+                    M(r'L\, s_v\, L^{-1} = s_{Lv}', 32),
+                    M(r'L\, c\, L^{-1} = \Phi \ (\text{Coxeter transformation of } Q_0)', 32),
                     M(r"\lambda_\pm \;\mapsto\; \text{eigenvectors of } Q_0 \ \Rightarrow\ \varphi_s \mapsto \varphi_{u(s)}", 32)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.2).next_to(arr, DOWN, buff=0.75)
         for m_, w_ in zip(mp, [3.5, 4.5, 1.5, 3.0, 1.0]):
@@ -177,7 +177,15 @@ class Strip(Narrated):
         self.wait(3.0)
         self.play(FadeIn(f3), run_time=0.8)
         self.until(end)
-        ex = VGroup(f1, f2, f3); sl = VGroup()
+
+        end = self.say('cut2q')
+        self.play(FadeOut(VGroup(f1, f2, f3)), run_time=0.4)
+        cross0 = [a for a in arrows if pos[a[0]][0] < -0.9 < pos[a[1]][0]]
+        qq = T('Which property makes the lit region an acyclic quiver?', 26, GOLD).move_to(DOWN * 1.3)
+        self.play(FadeIn(qq), *[Indicate(a[2], color=INK) for a in cross0], run_time=1.0)
+        self.until(end)
+        self.pause_card(self.beats['cut2q']['pause'], where=[0, -2.6, 0])
+        ex = VGroup(qq); sl = VGroup()
 
         end = self.say('cut2')
         self.play(FadeOut(VGroup(ex, sl)), run_time=0.4)
@@ -288,16 +296,37 @@ class Toolkit(Narrated):
         end = self.say('tool2')
         self.play(FadeOut(VGroup(items, tri, ars, tl, vec)), run_time=0.5)
         sd = VGroup(T('Serre duality:', 26, GOLD), M(r'\mathrm{Hom}(X, Y[1]) \;\cong\; D\,\mathrm{Hom}(Y, \tau X)', 38)).arrange(RIGHT, buff=0.35)
-        sd.move_to([0, 1.6, 0])
+        sd.move_to([0, 2.4, 0])
         self.play(FadeIn(sd), run_time=0.9)
-        self.wait(3.5)
-        dr = VGroup(T('directed:', 26, GOLD), T('maps in the strip only go forward; no cycles', 26)).arrange(RIGHT, buff=0.35)
-        dg = VGroup(T('degrees:', 26, GOLD), T('between strip objects, maps only in degrees 0 and 1', 26)).arrange(RIGHT, buff=0.35)
-        VGroup(dr, dg).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.0, 0])
-        self.play(FadeIn(dr), run_time=0.7)
-        self.wait(2.0)
+        # picture: tau X one step left of X; a degree-1 map X -> Y[1] corresponds to Y -> tau X
+        y0 = 0.45
+        pX, pY, ptX = np.array([2.6, y0, 0]), np.array([0.0, y0 + 1.0, 0]), np.array([-2.6, y0, 0])
+        dX = VGroup(Dot(pX, color=VCOL[0], radius=0.1), M('X', 34, VCOL[0]).next_to(pX, DOWN, buff=0.12))
+        dtX = VGroup(Dot(ptX, color=VCOL[0], radius=0.1), M(r'\tau X', 34, VCOL[0]).next_to(ptX, DOWN, buff=0.12))
+        dY = VGroup(Dot(pY, color=VCOL[2], radius=0.1), M('Y', 34, VCOL[2]).next_to(pY, UP, buff=0.12))
+        tau_ar = CurvedArrow(pX + DOWN * 0.55, ptX + DOWN * 0.55, angle=-0.35, color=GOLD, stroke_width=2.5)
+        taul = M(r'\tau', 30, GOLD).next_to(tau_ar, DOWN, buff=0.05)
+        a0 = DashedLine(pX, pY, color=MUTED, stroke_width=3).add_tip(tip_length=0.18)
+        l0 = T('X → Y[1]  (degree 1)', 24, MUTED).next_to(a0.get_center(), UR, buff=0.12)
+        a1 = Arrow(pY, ptX, buff=0.14, color=INK, stroke_width=3.5)
+        lbl = T('Y → τX', 24).next_to(a1.get_center(), UL, buff=0.12)
+        self.play(FadeIn(dX), FadeIn(dY), run_time=0.6)
+        self.play(Create(a0), FadeIn(l0), run_time=0.7)
+        self.play(Create(tau_ar), FadeIn(taul), FadeIn(dtX), run_time=0.8)
+        self.play(GrowArrow(a1), FadeIn(lbl), run_time=0.7)
+        self.wait(0.8)
+        dr = VGroup(T('directed:', 26, GOLD), T('maps only go forward; no cycles', 26)).arrange(RIGHT, buff=0.35)
+        dg = VGroup(T('degrees:', 26, GOLD), T('only 0 and 1 between strip objects', 26)).arrange(RIGHT, buff=0.35)
+        VGroup(dr, dg).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, -1.6, 0])
+        fw = VGroup(*[Arrow([-3 + 1.5 * k, -2.9, 0], [-1.6 + 1.5 * k, -2.9, 0], buff=0.05, color=WALL, stroke_width=3) for k in range(4)])
+        back = CurvedArrow(np.array([2.9, -3.1, 0]), np.array([-3.0, -3.1, 0]), angle=-0.45, color=NEG, stroke_width=3)
+        bx = T('✗ no cycles', 26, NEG).move_to([0, -3.75, 0])
+        self.play(FadeIn(dr), Create(fw), run_time=0.8)
+        self.play(Create(back), FadeIn(bx), run_time=0.7)
+        self.wait(1.0)
         self.play(FadeIn(dg), run_time=0.7)
         self.until(end)
+        sd = VGroup(sd, dX, dY, dtX, tau_ar, taul, a0, l0, a1, lbl, fw, back, bx)
 
         end = self.say('tool3')
         self.play(FadeOut(VGroup(sd, dr, dg)), run_time=0.5)
@@ -368,6 +397,20 @@ class ProofM(Narrated):
         one = Line(MB + UP * 0.6 + LEFT * 0.45, MB + UP * 0.6 + RIGHT * 0.45, color=INK, stroke_width=2)
         onel = M('1', 26).next_to(one, LEFT, buff=0.1)
         A = (1.0, 1.3); Bp = (3.4, 1.6); B = (2.0, 1.9)
+        trk = VGroup()
+        for k_, nm in enumerate(('1  exceptional', '2  triangle', '3  shift')):
+            box = RoundedRectangle(width=1.75, height=0.48, corner_radius=0.1, stroke_color=WALL, stroke_width=2,
+                                   fill_color=GOLD, fill_opacity=0.0)
+            trk.add(VGroup(box, T(nm, 20, MUTED).move_to(box)))
+        trk.arrange(RIGHT, buff=0.12).move_to([-3.95, 3.55, 0])
+
+        def step_on(k_):
+            anims = []
+            for i_, t_ in enumerate(trk):
+                on = (i_ == k_)
+                anims += [t_[0].animate.set_fill(GOLD, opacity=0.85 if on else 0.0),
+                          t_[1].animate.set_color(BG if on else (INK if i_ < k_ else MUTED))]
+            return anims
 
         def pt(xy, c_, name, side=UP):
             dd = Dot(P(*xy), radius=0.09, color=c_)
@@ -375,7 +418,7 @@ class ProofM(Narrated):
 
         # ---------- pf1
         end = self.say('pf1')
-        self.play(Create(axes), FadeIn(axl), FadeIn(shade), FadeIn(quad), run_time=1.4)
+        self.play(Create(axes), FadeIn(axl), FadeIn(shade), FadeIn(quad), FadeIn(trk), run_time=1.4)
         a = pt(A, POS, 'A', LEFT); b = pt(B, PCOL, 'B', UP)
         self.play(FadeIn(a), FadeIn(b), run_time=0.7)
         mp = Arrow(a[0].get_center(), b[0].get_center(), buff=0.12, color=INK, stroke_width=3)
@@ -433,9 +476,18 @@ class ProofM(Narrated):
                     T('⇒ exceptional pair, degree 0 only', 24, GOLD)], below=vdef)
         bp = pt(Bp, PCOL, "B'", RIGHT)
         path = ArcBetweenPoints(b[0].get_center(), bp[0].get_center(), angle=-0.5, color=PCOL, stroke_width=2)
-        self.play(FadeIn(s1[0]), run_time=0.6)
-        self.wait(6.5)
-        self.play(FadeIn(s1[1]), Create(path), FadeIn(bp), FadeOut(mp), run_time=1.2)
+        self.play(*step_on(0), FadeIn(s1[0]), run_time=0.6)
+        mid = Dot(P(2.7, 1.75), radius=0.07, color=PCOL)
+        self.play(FadeIn(mid), Transform(mp, Arrow(a[0].get_center(), mid.get_center(), buff=0.12, color=INK, stroke_width=3)), run_time=0.8)
+        self.wait(0.4)
+        self.play(FadeIn(bp), Transform(mp, Arrow(a[0].get_center(), bp[0].get_center(), buff=0.12, color=INK, stroke_width=3)), run_time=0.8)
+        ghost = Dot(P(4.1, 1.45), radius=0.07, color=MUTED)
+        gl_ = Arrow(a[0].get_center(), ghost.get_center(), buff=0.12, color=NEG, stroke_width=2)
+        gx_ = T('✗ no map', 20, NEG).next_to(ghost, UP, buff=0.08)
+        self.play(FadeIn(ghost), GrowArrow(gl_), FadeIn(gx_), run_time=0.8)
+        self.wait(2.0)
+        self.play(FadeOut(VGroup(ghost, gl_, gx_, mid)), run_time=0.4)
+        self.play(FadeIn(s1[1]), Create(path), FadeOut(mp), run_time=1.0)
         mp2 = Arrow(a[0].get_center(), bp[0].get_center(), buff=0.12, color=INK, stroke_width=3)
         self.play(GrowArrow(mp2), lvl.animate.set_value(2.0), run_time=0.8)
         self.wait(3.5)
@@ -457,21 +509,37 @@ class ProofM(Narrated):
                     T('shifted: by Serre, u → ∞ going left', 22, MUTED),
                     T('both impossible  ⇒  m = 1', 24, GOLD)], below=vdef, buff=0.1)
         kl = DashedLine(P(*Bp), P(Bp[0] - 2.3 * A[0], Bp[1] - 2.3 * A[1]), color=NEG, stroke_width=3)
+        tj = [0, 1 / 2, 2 / 3, 3 / 4, 4 / 5]
+        kpts = VGroup(*[Dot(P(Bp[0] - t * A[0], Bp[1] - t * A[1]), radius=0.06, color=NEG) for t in tj])
+        krays = VGroup(*[DashedLine(P(0, 0), P((Bp[0] - t * A[0]) * 1.25, (Bp[1] - t * A[1]) * 1.25), color=NEG,
+                                    stroke_width=1.2, stroke_opacity=0.7) for t in tj])
+        klab = M(r'E_1, E_2, \dots', 26, NEG).next_to(kpts[0], UP, buff=0.12)
         waits = [2.5, 3.5, 9.0, 4.5, 6.0, 3.5, 6.0, 5.5, 0.5]
         for k, l_ in enumerate(kr):
             anims = [FadeIn(l_, shift=0.1 * RIGHT)]
             if k == 3:
-                anims += [Create(kl)]
+                anims += [Create(kl), LaggedStart(*[FadeIn(d) for d in kpts], lag_ratio=0.2), Create(krays), FadeIn(klab)]
             if k == 4:
                 anims += [shade.animate.set_fill(NEG, opacity=0.25)]
             self.play(*anims, run_time=0.7)
             self.wait(waits[k])
-        self.play(FadeOut(kl), shade.animate.set_fill(MUTED, opacity=0.18), run_time=0.6)
+        self.play(FadeOut(VGroup(kl, kpts, krays, klab)), shade.animate.set_fill(MUTED, opacity=0.18), run_time=0.6)
         self.until(end)
+
+        # ---------- pf5q: step 2, the question
+        end = self.say('pf5q')
+        self.play(FadeOut(kr), FadeOut(path), FadeOut(b), *step_on(1), run_time=0.5)
+        q5 = col(VGroup(T('Step 2: a triangle', 24, GOLD), M(r"A \to B' \to Z \to A[1]", 30), M(r"[Z] = [B'] - [A]", 30),
+                        T('Where can Z live?', 28, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.15), below=vdef, buff=0.3)
+        for x_ in q5:
+            self.play(FadeIn(x_), run_time=0.5)
+            self.wait(1.2)
+        self.until(end)
+        self.pause_card(self.beats['pf5q']['pause'], where=[2.2, -2.9, 0])
+        self.play(FadeOut(q5), run_time=0.3)
 
         # ---------- pf5: step 2
         end = self.say('pf5')
-        self.play(FadeOut(kr), FadeOut(path), FadeOut(b), run_time=0.4)
         s2 = block([T('Step 2: a triangle', 24, GOLD),
                     VGroup(M(r"A \to B' \to Z \to A[1]", 28), M(r"[Z] = [B'] - [A]", 28)).arrange(RIGHT, buff=0.35),
                     T('B′ → Z ≠ 0 ⇒ Z: strip, regular, shifted', 24),
@@ -480,10 +548,8 @@ class ProofM(Narrated):
                     T('middle = sum ⇒ its u lies between', 24),
                     T('⇒ outer ratio ≥ v', 24, GOLD)], below=vdef)
         Zv = (Bp[0] - A[0], Bp[1] - A[1])
-        self.play(FadeIn(s2[0]), FadeIn(s2[1]), run_time=0.8)
-        self.wait(3.5)
-        self.play(FadeIn(s2[2]), run_time=0.6)
-        self.wait(9.0)
+        self.play(FadeIn(s2[0]), FadeIn(s2[1]), FadeIn(s2[2]), run_time=0.8)
+        self.wait(5.5)
         ghost = pt((-1.3, 1.2), NEG, 'Z?', LEFT)
         gx = T('✗', 34, NEG).next_to(ghost, DOWN, buff=0.05)
         self.play(FadeIn(s2[3]), FadeIn(ghost), FadeIn(gx), run_time=0.8)
@@ -502,7 +568,7 @@ class ProofM(Narrated):
 
         # ---------- pf6: step 3
         end = self.say('pf6')
-        self.play(FadeOut(s2), run_time=0.4)
+        self.play(FadeOut(s2), *step_on(2), run_time=0.4)
         s3 = block([T('Step 3: call them Z₁ → Z₂ → Z₃', 24, GOLD),
                     T('Z₃ → Z₁[1] ≠ 0 (Z₂ indecomposable)', 24),
                     M(r'\text{Serre: } \mathrm{Hom}(\tau^{-1}Z_1, Z_3) \ne 0', 30),
@@ -551,8 +617,15 @@ class Stuck(Narrated):
         a2b = T('infinitely many roots of one height: impossible', 22, NEG)
         g_a2 = VGroup(a2, a2b).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
         panel(g_a2, below=st, buff=0.4)
-        self.play(FadeIn(g_a2), run_time=0.8)
-        self.wait(11.0)
+        hl2 = DashedLine([-6.6, -3.2, 0], [-0.4, -3.2, 0], color=GOLD, stroke_width=2)
+        hl2l = T('height h', 20, GOLD).next_to(hl2, UP, buff=0.08).align_to(hl2, LEFT)
+        row2 = VGroup(*[Dot([-6.0 + 1.3 * k_, -3.2, 0], radius=0.07, color=VCOL[0] if k_ == 0 else GOLD) for k_ in range(5)])
+        row2l = VGroup(M(r'\gamma', 26, VCOL[0]).next_to(row2[0], DOWN, buff=0.1),
+                       *[M(r'\gamma{+}%dv' % (2 * k_), 24, GOLD).next_to(row2[k_], DOWN, buff=0.1) for k_ in range(1, 5)])
+        self.play(FadeIn(g_a2), Create(hl2), FadeIn(hl2l), run_time=0.8)
+        self.play(LaggedStart(*[FadeIn(d) for d in row2], lag_ratio=0.25), FadeIn(row2l), run_time=1.6)
+        self.wait(8.5)
+        self.play(FadeOut(VGroup(hl2, hl2l, row2, row2l)), run_time=0.4)
         asym = VGroup(Line(O + np.array([-0.5, -0.5 * k, 0]), O + np.array([5.0, 5.0 * k, 0]), color=MUTED, stroke_width=2),
                       Line(O + np.array([-0.5, 0.5 * k, 0]), O + np.array([5.0, -5.0 * k, 0]), color=MUTED, stroke_width=2))
         cone = Polygon(O, O + np.array([5.0, 5.0 * k, 0]), O + np.array([5.0, -5.0 * k, 0]), stroke_width=0,
@@ -619,18 +692,16 @@ class Walk(Narrated):
 
         end = self.say('walk1b')
         self.play(FadeOut(VGroup(per, found, aw)), run_time=0.4)
-        why = panel(VGroup(T('why it must appear:', 26, GOLD),
-                           T('Theorem M: an acyclic Q₁ in the class', 24),
-                           T('(sink/source reflections of Q₀)', 22, MUTED),
-                           T('whose simple roots form an axis chamber', 24),
-                           T('there: coordinates of eₐ =', 24, POS),
-                           T("the seed's c-vectors for Q₁ (± sign)", 24, POS),
-                           T('one period: every axis chamber', 24),
-                           T('up to powers of c  →  the cᵐ', 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
+        why = panel(VGroup(T('why it must appear:', 28, GOLD),
+                           T('Q₁: acyclic, in the class,', 26),
+                           T('its simple roots on the axis', 26),
+                           T("there: coordinates = c-vectors", 26, POS),
+                           T('one period covers all chambers', 26),
+                           T('up to powers of c  →  cᵐ', 26)).arrange(DOWN, aligned_edge=LEFT, buff=0.14),
                     below=sub, buff=0.4)
         for k_, l_ in enumerate(why):
             self.play(FadeIn(l_, shift=0.1 * RIGHT), run_time=0.5)
-            self.wait([1.5, 2.5, 2.5, 4.5, 3.0, 5.5, 2.5, 4.0][k_])
+            self.wait([1.5, 4.0, 5.0, 8.0, 5.0, 4.5][k_])
         self.until(end)
         aw = why
 

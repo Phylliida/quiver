@@ -125,6 +125,11 @@ pub fn descent(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind
             }
         }
         steps += 1;
+        if std::env::var("MA_TRACE2").is_ok() && steps >= 20000 && steps < 20040 {
+            // diagnostics only (floating point never enters a decision)
+            let hv: Vec<String> = (0..n).map(|q| { let (lo, _) = r.bounds(&hs[q]); let x = lo.n.bits() as i64 - lo.d.bits() as i64; format!("{}", x) }).collect();
+            eprintln!("step {} i {} j {} al {} e {} log2h {:?} gs {:?}", steps, i, j, al, e, hv, gs.iter().map(|row| row.iter().map(|x| x.bits()).collect::<Vec<_>>()).collect::<Vec<_>>());
+        }
         if std::env::var("MA_TRACE").is_ok() && steps % 2000 == 0 {
             let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
             let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();

@@ -1,389 +1,551 @@
 Manim Community v0.22.1
 
-[11/11/26 21:48:35] INFO     Animation 0 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             776a1d07bdbf96daf4597b45d90f7                      
-                             d869b16645c8964a785c389db5df7                      
-                             ffa44e)                                            
-Animation 0: FadeIn(Text('the transjective component')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                  INFO     Animation 1 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             a1eebcca2759473be6ee7e42f94b5                      
-                             040a12de79d8152194f387379b12e                      
-                             e680e3)                                            
-Animation 1: LaggedStart(Group):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                          INFO     Animation 2 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             6e505555ea902b49eeab82f30b4c9                      
-                             8641a19a536c1b5952c83c2173f4f                      
-                             1ec29b)                                            
-Animation 2: FadeIn(VGroup of 3 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                       INFO     Animation 3 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             f0d6e9858bbec23b4d7c145e8605d                      
-                             379b59d7b783c813ab777f0622439                      
-                             1fb96a)                                            
-Animation 3: FadeIn(VGroup of 6 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                   [11/11/26 21:48:36] INFO     Animation 4 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             df1bebb58a8d50235c1678b03a383                      
-                             5e905e4aef7ed9b9cfd81503fd35a                      
-                             f8fcd7)                                            
-                    INFO     Animation 5 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             5a0bbe66025e404d0354538f1818d                      
-                             0ce510a2764cc0924f6dad53437b9                      
-                             da2cda)                                            
-Animation 5: Create(CurvedArrow), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                 INFO     Animation 6 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             23f08cf26dca01df05515859f850c                      
-                             640db3184cdcc894b6f3318682ae3                      
-                             2f4bff)                                            
-                    INFO     Animation 7 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             371f1b770ebbfc200c00557282d29                      
-                             b51a16147561487d941c1397d5ca1                      
-                             62b32e)                                            
-Animation 7: LaggedStart(Group):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                          INFO     Animation 8 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             2b686a55cdef5a0fbe0dd8f4c45ee                      
-                             e4421c282293eaa1ccf8b010e48ef                      
-                             c78d64)                                            
-Animation 8: FadeIn(Text('arrow = a nonzero map')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                             INFO     Animation 9 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             3a9ebae98bbf02bc60f10d2eb8691                      
-                             8f7abaef3642de21c3fb1813eb16f                      
-                             f26d18)                                            
-                    INFO     Animation 10 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             ff488639b695b6860fa85c05c455e                      
-                             99394df393bc92e9340988afcc3cd                      
-                             daec99)                                            
-Animation 10: FadeOut(VGroup of 3 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:37] INFO     Animation 11 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             b332bd4e1b968b7b9ddd6f6cc0161                      
-                             31d46ec4b2ff3642d349c00586787                      
-                             6a9121)                                            
-Animation 11: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                              INFO     Animation 12 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             b68b51b3a6b12e31999b048bb32b7                      
-                             f7bf1ab95771edd51b7f652b46005                      
-                             1b5e42)                                            
-Animation 12: FadeIn(Text('both > 0 on the strip')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                              INFO     Animation 13 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             24a3b6605ed6d95f2b853b683652b                      
-                             b4fc1949af84f9ce25c6a754a554e                      
-                             10dd4d)                                            
-Animation 13: Create(VGroup of 6 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                          [11/11/26 21:48:38] INFO     Animation 14 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             e7fdc4306696e2d21b242ad102f3c                      
-                             cd3ea01d83cea0bfa5142f0a6c0f1                      
-                             4775f8)                                            
-Animation 14: FadeIn(MathTex('p(\\tau X) = \\rho\\, p(X)')), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                            INFO     Animation 15 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             368c6ea6aac293d64ef35f5ca48c2                      
-                             ef0d8015dbcf5247e02026e2009eb                      
-                             2afb64)                                            
-                    INFO     Animation 16 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             0ffd513ce9328f886705de91afb45                      
-                             39100fa21d7f0330d642dc4277e41                      
-                             79198f)                                            
-Animation 16: FadeIn(MathTex('u = p/q:\\quad u(\\tau X) = \\rho^2\\, u(X)')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                   [11/11/26 21:48:39] INFO     Animation 17 : Partial     scene_file_writer.py:173
+[11/11/26 22:15:30] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(Text('the transjective component')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                  INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/7350                         
-                             ae9c58003e8de077899afdeeb5                         
-                             e61f6c06a44b10fa369319694e                         
-                             2ce01d6a.mp4'                                      
-                    INFO     Animation 18 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             d2d7e021c171c576c7193d5220c78                      
-                             ce0dd4e902c1b6d285cdcff379d0c                      
-                             17f3d4)                                            
-Animation 18: FadeOut(VGroup of 6 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:40] INFO     Animation 19 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             afac9135ec848fe2e9c2cbc50d7c0                      
-                             e26acfc327d2b699fea2bc53d8066                      
-                             ffaa28)                                            
-Animation 19: Create(VGroup of 6 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                        INFO     Animation 20 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             9f335e07e369ee5645091b9e9c9d0                      
-                             e783650d13a69c69581d0e8d703d1                      
-                             3f495f)                                            
-Animation 20: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                              INFO     Animation 21 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             f070db349f7a6996517450053bb54                      
-                             922636ce8300fac15b135e0161db2                      
-                             e896d6)                                            
-[11/11/26 21:48:41] INFO     Animation 22 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             aa6d6cb5adbc59a1af65715b8e834                      
-                             6dd42d6216215a8d2acb40970d347                      
-                             b998ce)                                            
-Animation 22: FadeOut(VGroup of 8 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                         INFO     Animation 23 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             e75788c7900b1256b2bbdee06f769                      
-                             e2bef52369ddaf141bdd285dddc37                      
-                             f9b231)                                            
-Animation 23: FadeOut(VGroup of 6 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                           [11/11/26 21:48:42] INFO     Animation 24 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             9f1c5afdfaa189d5ff05fcb6b8cf3                      
-                             b21fa21c540a0ce1e3b509163fa51                      
-                             367c59)                                            
-Animation 24: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                        INFO     Animation 25 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             1bd8a2dbd3d87924df2325b41dd6c                      
-                             4a177d44ad8f2f38212ca39e1d899                      
-                             741878)                                            
-                    INFO     Animation 26 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             1edb4498b188b0c1c68377a09baa9                      
-                             e32e165b73c572f0d1f76d85c641a                      
-                             9fdc55)                                            
-Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                  [11/11/26 21:48:43] INFO     Animation 27 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             782d76dc6d4bf7a68672b39e20f73                      
-                             20c6f597908154de621c1351d33bc                      
-                             20cb5c)                                            
-Animation 27: _MethodAnimation(ValueTracker):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                       INFO     Animation 28 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             b95dac01dfc4eef442c3a0988c592                      
-                             17a77cbd7fec9f5caafac9699b5e3                      
-                             35e80c)                                            
-Animation 28: _MethodAnimation(ValueTracker):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                       INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00000.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]                                                                                           INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/ebc5                         
-                             19aade00a60d18d50c815293fe                         
-                             d0297cf3d31f4cdc658e2492d8                         
-                             e0725958.mp4'                                      
-                    INFO     Animation 30 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             15148244162aaab6e9ce8cb5b19ab                      
-                             be418595a95f5bfb5425c5e621732                      
-                             fb4427)                                            
-Animation 30: FadeOut(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:44] INFO     Animation 31 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             c3c67baa79093a715412aa97637a5                      
-                             0630894f35ff6a8f64dab21bad6d2                      
-                             4fab12)                                            
-Animation 31: Write(MathTex('\\varphi_u(X) = u\\,q(X) - p(X) = q(X)\\,\\big(u - u(X)\\big)')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                                        INFO     Animation 32 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             4c7cfe875d8eb3a6733fd79fbbef8                      
-                             96d1cc14e6a17e935efbf670eec3a                      
-                             92e428)                                            
-[11/11/26 21:48:45] INFO     Animation 33 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             584fb2ab68722ab79fc5d8e51c56f                      
-                             304fd420ba9063213bf4cb701f802                      
-                             54978c)                                            
-Animation 33: FadeIn(Text('q > 0 on the strip  ⇒  positive exactly when u(X) < u')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                              INFO     Animation 34 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             d0f0c665704811e89916faedf55f7                      
-                             e68391b766c6676a94a14e790eab6                      
-                             338f28)                                            
-                    INFO     Animation 35 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             105eda905c73d5906b744b55ef370                      
-                             321d94bd7162db71ffff5cb9d5ecd                      
-                             7cc3de)                                            
-Animation 35: FadeIn(MathTex('\\text{regular } R:\\ p(R) < 0 < q(R) \\ \\Rightarrow\\ \\varphi_u(R) > 0 \\text{ for every } u')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                                                       [11/11/26 21:48:46] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00001.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 2: FadeIn(VGroup of 3 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                       INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/a56b                         
-                             44a7cf08323928f804fc7e484c                         
-                             f4c43381b0adf9c91bd70f6dcb                         
-                             cb26a654.mp4'                                      
-                    INFO     Animation 37 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             a8dec27797176352e85f22728753d                      
-                             3e11feb3f49f66320e6d712e9f429                      
-                             bf61ae)                                            
-Animation 37: FadeOut(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:47] INFO     Animation 38 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             a56279c1cf0e6ac52242dedc97716                      
-                             e276ebb3fc2fd17bbbaaff7505239                      
-                             51debb)                                            
-Animation 38: _MethodAnimation(Arrow), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                      INFO     Animation 39 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             89d77ba1362371341695643532683                      
-                             2e142fc21fc8823a9129d58829121                      
-                             c9d92f)                                            
-Animation 39: FadeIn(Text('every arrow across the cutoff points INTO the lit side')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                               INFO     Animation 40 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             c8fd9c5ebfb2ce65317b89cb64298                      
-                             03be2229aad7fe4d8011678964429                      
-                             fcd6c3)                                            
-Animation 40: GrowArrow(Arrow), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                           [11/11/26 21:48:48] INFO     Animation 41 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             477c81672fd9ed615b93e81e7c220                      
-                             31efd290708c8386ad3d56b3675f8                      
-                             6de2c9)                                            
-Animation 41: FadeIn(Text('an arrow leaving the lit side would break it')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                     INFO     Animation 42 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             879937b1f7b23270d62cbea378e64                      
-                             0b61694da15ca60d92184d27bd032                      
-                             ca8212)                                            
-                    INFO     Animation 43 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             588670b68b5a4c7f1c062cdf86102                      
-                             05825ae710df732ddfd9ec0c1b9ca                      
-                             887322)                                            
-Animation 43: FadeOut(VGroup of 3 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                         INFO     Animation 44 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             edb8ff15d6078168f50226752b9cf                      
-                             b06073a4c78cf00bfc772c116c601                      
-                             627561)                                            
-Animation 44: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                          [11/11/26 21:48:49] INFO     Animation 45 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             b852e7f2e9907901be5225ed98311                      
-                             5022d2f0c565580ca3d318f60d7cf                      
-                             097968)                                            
-Animation 45: FadeIn(VGroup of 3 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 21:48:50] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00002.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeIn(VGroup of 6 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                    [11/11/26 22:15:31] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/ad9b                         
-                             384a3d22466f8b2bd4a6801f37                         
-                             81d42308ee1f8346e86e461af2                         
-                             9614fbfc.mp4'                                      
-                    INFO     Animation 47 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             9b171f3334daf0c319139cf4e50cd                      
-                             76e47fdc93a0c5c074987a724c4dd                      
-                             76e204)                                            
-Animation 47: FadeOut(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:51] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00003.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/1a4a                         
-                             7dafaa1e3fd500d15b5b8dee5f                         
-                             2de7545f9ebd73261d92be8e4e                         
-                             5989bd96.mp4'                                      
-Animation 49: FadeIn(Text('section Σ')):   0%|          | 0/8 [00:00<?, ?it/s]Animation 49: FadeIn(Text('section Σ')):  75%|███████▌  | 6/8 [00:00<00:00, 55.55it/s]                                                                                      [11/11/26 21:48:52] INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00004.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 5: Create(CurvedArrow), etc.:   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                  INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/3edf                         
-                             820c60f58995bd612ec02962ba                         
-                             f135a8ca42761b301777972734                         
-                             ab5188ac.mp4'                                      
-                    INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00005.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/318d                         
-                             94d0e94cd612ea26dac232066a                         
-                             4af3dd016391dbb22cdd3097ca                         
-                             9079fa13.mp4'                                      
-Animation 51: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 51: GrowArrow(Arrow), etc.:  67%|██████▋   | 6/9 [00:00<00:00, 53.26it/s]                                                                                                       INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00006.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 7: LaggedStart(Group):   0%|          | 0/33 [00:00<?, ?it/s]Animation 7: LaggedStart(Group):  67%|██████▋   | 22/33 [00:00<00:00, 219.62it/s]                                                                                                     INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/0678                         
-                             5b3fbebefb995b9808de7e34a0                         
-                             c3c543005dfd245dbfbfe4ceab                         
-                             757e2fc7.mp4'                                      
-[11/11/26 21:48:53] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00007.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 8: FadeIn(Text('arrow = a nonzero map')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                             INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/dbb4                         
-                             84b1c06402a6f5572e063eb5d3                         
-                             a74775a92f8f77ec56b583651b                         
-                             bd281868.mp4'                                      
-Animation 53: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 53: GrowArrow(Arrow), etc.:  56%|█████▌    | 5/9 [00:00<00:00, 47.98it/s]                                                                                                       INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00008.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:32] INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/2f4a                         
-                             2fe66caeb306f722c3b42fcb7b                         
-                             ffcbc3a0753cb16b5fa353d086                         
-                             57a5527b.mp4'                                      
-[11/11/26 21:48:54] INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00009.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 10: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                         INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/6cca                         
-                             c1684ac48b5a18a42a178610ab                         
-                             21b0d1d12c65e42bbc172fca29                         
-                             0e0d9f5b.mp4'                                      
-Animation 55: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 55: GrowArrow(Arrow), etc.:  56%|█████▌    | 5/9 [00:00<00:00, 42.04it/s]                                                                                                       INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00010.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 11: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                               INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/e3aa                         
-                             ae35b84adb3ab69779e22967cc                         
-                             b86c3dd5cd08b134d0ae8e6ef1                         
-                             5059823f.mp4'                                      
-[11/11/26 21:48:55] INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00011.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 12: FadeIn(Text('both > 0 on the strip')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                              INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/5f36                         
-                             c7f1564c85a1fa58b26ab122e2                         
-                             87aa59c1afc9ff6a13ab6491f0                         
-                             86a2deac.mp4'                                      
-Animation 57: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 57: GrowArrow(Arrow), etc.:  44%|████▍     | 4/9 [00:00<00:00, 39.51it/s]Animation 57: GrowArrow(Arrow), etc.:  89%|████████▉ | 8/9 [00:00<00:00, 38.32it/s]                                                                                                       INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00012.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 13: Create(VGroup of 6 submobjects), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  25%|██▌       | 6/24 [00:00<00:00, 59.36it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  50%|█████     | 12/24 [00:00<00:00, 58.34it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  75%|███████▌  | 18/24 [00:00<00:00, 58.94it/s]Animation 13: Create(VGroup of 6 submobjects), etc.: 100%|██████████| 24/24 [00:00<00:00, 55.96it/s]                                                                                                    [11/11/26 22:15:33] INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/b34a                         
-                             c4316b5a646760d052b67032ed                         
-                             752eaab4b4542456513fea26d3                         
-                             efaa5d7a.mp4'                                      
-[11/11/26 21:48:56] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00013.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 14: FadeIn(MathTex('p(\\tau X) = \\rho\\, p(X)')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                                             INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/1c04                         
-                             4f57370eda42041112f7375d8d                         
-                             b3d42ea187c2ef8cafa199dc6f                         
-                             d3478ecb.mp4'                                      
-Animation 59: FadeIn(Text('Q_Σ: acyclic, obtained from Q₀ by reflections at sinks and sources')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 59: FadeIn(Text('Q_Σ: acyclic, obtained from Q₀ by reflections at sinks and sources')):  33%|███▎      | 3/9 [00:00<00:00, 27.35it/s]Animation 59: FadeIn(Text('Q_Σ: acyclic, obtained from Q₀ by reflections at sinks and sources')):  78%|███████▊  | 7/9 [00:00<00:00, 29.99it/s]                                                                                                                                                                   INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00014.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:34] INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/3ac0                         
-                             a59f5203186074e9cd29b9a9af                         
-                             e9fbc0d932438312ca0f735997                         
-                             015d4b7b.mp4'                                      
-[11/11/26 21:48:57] INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00015.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 16: FadeIn(MathTex('u = p/q:\\quad u(\\tau X) = \\rho^2\\, u(X)')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                                                        INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/80e0                         
-                             f72ee80ddffdb7aa6601e8c81e                         
-                             30775b41f2e264d91e7a295206                         
-                             dc35b0bc.mp4'                                      
-Animation 61: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 61: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 17.78it/s]Animation 61: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 17.65it/s]Animation 61: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 17.97it/s]Animation 61: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 18.02it/s]                                                                           [11/11/26 21:48:59] INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Strip/unca                         
+                             ched_00016.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              rip/videos/ch4/480p15/part                         
-                             ial_movie_files/Strip/cf63                         
-                             9a188d3e766244536cb736358a                         
-                             a0fb9d9b1af9e59c919f4a3055                         
-                             f0bfe61e.mp4'                                      
+                             ial_movie_files/Strip/unca                         
+                             ched_00017.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 18: FadeOut(VGroup of 6 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 18: FadeOut(VGroup of 6 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 30.40it/s]                                                                                             [11/11/26 22:15:35] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00018.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 19: Create(VGroup of 6 submobjects):   0%|          | 0/18 [00:00<?, ?it/s]Animation 19: Create(VGroup of 6 submobjects):  44%|████▍     | 8/18 [00:00<00:00, 76.18it/s]Animation 19: Create(VGroup of 6 submobjects):  89%|████████▉ | 16/18 [00:00<00:00, 72.82it/s]                                                                                                                  INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00019.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 20: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: FadeIn(VGroup of 2 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 113.51it/s]                                                                                                                         INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00020.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:36] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00021.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 22: FadeOut(VGroup of 8 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]Animation 22: FadeOut(VGroup of 8 submobjects):  33%|███▎      | 3/9 [00:00<00:00, 27.99it/s]Animation 22: FadeOut(VGroup of 8 submobjects):  67%|██████▋   | 6/9 [00:00<00:00, 27.80it/s]Animation 22: FadeOut(VGroup of 8 submobjects): 100%|██████████| 9/9 [00:00<00:00, 28.67it/s]                                                                                             [11/11/26 22:15:37] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00022.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 23: FadeOut(VGroup of 6 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 23: FadeOut(VGroup of 6 submobjects), etc.:  42%|████▏     | 5/12 [00:00<00:00, 47.85it/s]Animation 23: FadeOut(VGroup of 6 submobjects), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 48.40it/s]                                                                                                                         INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00023.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 24: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  42%|████▏     | 5/12 [00:00<00:00, 48.14it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 47.93it/s]                                                                                              [11/11/26 22:15:38] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00024.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00025.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):  44%|████▍     | 4/9 [00:00<00:00, 39.88it/s]Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):  89%|████████▉ | 8/9 [00:00<00:00, 38.03it/s]                                                                                                                                              INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00026.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 27: _MethodAnimation(ValueTracker):   0%|          | 0/60 [00:00<?, ?it/s]Animation 27: _MethodAnimation(ValueTracker):   7%|▋         | 4/60 [00:00<00:01, 39.50it/s]Animation 27: _MethodAnimation(ValueTracker):  13%|█▎        | 8/60 [00:00<00:01, 38.94it/s]Animation 27: _MethodAnimation(ValueTracker):  22%|██▏       | 13/60 [00:00<00:01, 40.60it/s]Animation 27: _MethodAnimation(ValueTracker):  30%|███       | 18/60 [00:00<00:00, 42.00it/s]Animation 27: _MethodAnimation(ValueTracker):  38%|███▊      | 23/60 [00:00<00:00, 42.01it/s]Animation 27: _MethodAnimation(ValueTracker):  47%|████▋     | 28/60 [00:00<00:00, 41.86it/s]Animation 27: _MethodAnimation(ValueTracker):  55%|█████▌    | 33/60 [00:00<00:00, 41.16it/s]Animation 27: _MethodAnimation(ValueTracker):  63%|██████▎   | 38/60 [00:00<00:00, 41.98it/s]Animation 27: _MethodAnimation(ValueTracker):  72%|███████▏  | 43/60 [00:01<00:00, 42.60it/s]Animation 27: _MethodAnimation(ValueTracker):  80%|████████  | 48/60 [00:01<00:00, 41.21it/s]Animation 27: _MethodAnimation(ValueTracker):  88%|████████▊ | 53/60 [00:01<00:00, 41.07it/s]Animation 27: _MethodAnimation(ValueTracker):  97%|█████████▋| 58/60 [00:01<00:00, 41.53it/s]                                                                                             [11/11/26 22:15:40] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00027.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 28: _MethodAnimation(ValueTracker):   0%|          | 0/15 [00:00<?, ?it/s]Animation 28: _MethodAnimation(ValueTracker):  27%|██▋       | 4/15 [00:00<00:00, 36.56it/s]Animation 28: _MethodAnimation(ValueTracker):  60%|██████    | 9/15 [00:00<00:00, 38.84it/s]Animation 28: _MethodAnimation(ValueTracker):  87%|████████▋ | 13/15 [00:00<00:00, 38.41it/s]                                                                                                                 INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00028.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:41] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00029.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 30: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 30: FadeOut(VGroup of 2 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 36.21it/s]                                                                                                                 INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00030.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 31: Write(MathTex('\\varphi_u(X) = u\\,q(X) - p(X) = q(X)\\,\\big(u - u(X)\\big)')):   0%|          | 0/23 [00:00<?, ?it/s]Animation 31: Write(MathTex('\\varphi_u(X) = u\\,q(X) - p(X) = q(X)\\,\\big(u - u(X)\\big)')):  22%|██▏       | 5/23 [00:00<00:00, 45.19it/s]Animation 31: Write(MathTex('\\varphi_u(X) = u\\,q(X) - p(X) = q(X)\\,\\big(u - u(X)\\big)')):  48%|████▊     | 11/23 [00:00<00:00, 49.39it/s]Animation 31: Write(MathTex('\\varphi_u(X) = u\\,q(X) - p(X) = q(X)\\,\\big(u - u(X)\\big)')):  70%|██████▉   | 16/23 [00:00<00:00, 48.96it/s]Animation 31: Write(MathTex('\\varphi_u(X) = u\\,q(X) - p(X) = q(X)\\,\\big(u - u(X)\\big)')):  96%|█████████▌| 22/23 [00:00<00:00, 49.81it/s]                                                                                                                                              [11/11/26 22:15:42] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00031.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00032.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 33: FadeIn(Text('q > 0 on the strip  ⇒  positive exactly when u(X) < u')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 33: FadeIn(Text('q > 0 on the strip  ⇒  positive exactly when u(X) < u')):  56%|█████▌    | 5/9 [00:00<00:00, 41.47it/s]                                                                                                                                                      INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00033.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:43] INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00034.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 35: FadeIn(MathTex('\\text{regular } R:\\ p(R) < 0 < q(R) \\ \\Rightarrow\\ \\varphi_u(R) > 0 \\text{ for every } u')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 35: FadeIn(MathTex('\\text{regular } R:\\ p(R) < 0 < q(R) \\ \\Rightarrow\\ \\varphi_u(R) > 0 \\text{ for every } u')):  33%|███▎      | 4/12 [00:00<00:00, 36.42it/s]Animation 35: FadeIn(MathTex('\\text{regular } R:\\ p(R) < 0 < q(R) \\ \\Rightarrow\\ \\varphi_u(R) > 0 \\text{ for every } u')):  67%|██████▋   | 8/12 [00:00<00:00, 36.04it/s]Animation 35: FadeIn(MathTex('\\text{regular } R:\\ p(R) < 0 < q(R) \\ \\Rightarrow\\ \\varphi_u(R) > 0 \\text{ for every } u')): 100%|██████████| 12/12 [00:00<00:00, 35.76it/s]                                                                                                                                                                                                     INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00035.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:44] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00036.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 37: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 37: FadeOut(VGroup of 3 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 33.39it/s]                                                                                                                 INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00037.mp4'                                    
+[11/11/26 22:15:45] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 38: FadeIn(Text('Which property makes the lit region an acyclic quiver?')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 38: FadeIn(Text('Which property makes the lit region an acyclic quiver?')), etc.:  33%|███▎      | 5/15 [00:00<00:00, 42.51it/s]Animation 38: FadeIn(Text('Which property makes the lit region an acyclic quiver?')), etc.:  67%|██████▋   | 10/15 [00:00<00:00, 45.32it/s]Animation 38: FadeIn(Text('Which property makes the lit region an acyclic quiver?')), etc.: 100%|██████████| 15/15 [00:00<00:00, 45.99it/s]                                                                                                                                                               INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00038.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00039.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 40: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 40: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 47.69it/s]                                                                                            [11/11/26 22:15:46] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00040.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00041.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 42: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 42: FadeOut(VGroup of 2 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 48.05it/s]                                                                                                                 INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00042.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 43: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 43: FadeOut(VGroup of 2 submobjects): 100%|██████████| 6/6 [00:00<00:00, 50.59it/s]                                                                                                                 INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00043.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 44: _MethodAnimation(Arrow), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 44: _MethodAnimation(Arrow), etc.:  67%|██████▋   | 8/12 [00:00<00:00, 71.87it/s]                                                                                                               INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00044.mp4'                                    
+[11/11/26 22:15:47] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 45: FadeIn(Text('every arrow across the cutoff points INTO the lit side')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 45: FadeIn(Text('every arrow across the cutoff points INTO the lit side')):  56%|█████▌    | 5/9 [00:00<00:00, 49.87it/s]                                                                                                                                                       INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00045.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 46: GrowArrow(Arrow), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 46: GrowArrow(Arrow), etc.:  50%|█████     | 6/12 [00:00<00:00, 50.79it/s]Animation 46: GrowArrow(Arrow), etc.: 100%|██████████| 12/12 [00:00<00:00, 50.05it/s]                                                                                                         INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00046.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 47: FadeIn(Text('an arrow leaving the lit side would break it')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 47: FadeIn(Text('an arrow leaving the lit side would break it')):  56%|█████▌    | 5/9 [00:00<00:00, 41.00it/s]                                                                                                                         [11/11/26 22:15:48] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00047.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00048.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 49: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 49: FadeOut(VGroup of 3 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 43.62it/s]                                                                                                                 INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00049.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 50: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 50: Create(VGroup of 3 submobjects), etc.:  50%|█████     | 6/12 [00:00<00:00, 54.36it/s]Animation 50: Create(VGroup of 3 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 52.39it/s]                                                                                                                        INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00050.mp4'                                    
+[11/11/26 22:15:49] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 51: FadeIn(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 51: FadeIn(VGroup of 3 submobjects):  27%|██▋       | 4/15 [00:00<00:00, 32.50it/s]Animation 51: FadeIn(VGroup of 3 submobjects):  53%|█████▎    | 8/15 [00:00<00:00, 32.22it/s]Animation 51: FadeIn(VGroup of 3 submobjects):  80%|████████  | 12/15 [00:00<00:00, 31.78it/s]                                                                                                                  INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00051.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:50] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00052.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 53: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 53: FadeOut(VGroup of 2 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 31.73it/s]                                                                                                                 INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00053.mp4'                                    
+[11/11/26 22:15:51] INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00054.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 55: FadeIn(Text('section Σ')):   0%|          | 0/8 [00:00<?, ?it/s]Animation 55: FadeIn(Text('section Σ')):  88%|████████▊ | 7/8 [00:00<00:00, 66.98it/s]                                                                                                          INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00055.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00056.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 57: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 57: GrowArrow(Arrow), etc.:  67%|██████▋   | 6/9 [00:00<00:00, 55.25it/s]                                                                                                       INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00057.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:52] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00058.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 59: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 59: GrowArrow(Arrow), etc.:  56%|█████▌    | 5/9 [00:00<00:00, 49.93it/s]                                                                                                       INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00059.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00060.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 61: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 61: GrowArrow(Arrow), etc.:  56%|█████▌    | 5/9 [00:00<00:00, 44.51it/s]                                                                                   [11/11/26 22:15:53] INFO     Animation 61 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00061.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 62 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00062.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 63: GrowArrow(Arrow), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 63: GrowArrow(Arrow), etc.:  44%|████▍     | 4/9 [00:00<00:00, 39.18it/s]Animation 63: GrowArrow(Arrow), etc.: 100%|██████████| 9/9 [00:00<00:00, 40.21it/s]                                                                                                       INFO     Animation 63 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00063.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 64 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00064.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 65: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]Animation 65: FadeIn(VGroup of 2 submobjects):  44%|████▍     | 4/9 [00:00<00:00, 32.60it/s]Animation 65: FadeIn(VGroup of 2 submobjects):  89%|████████▉ | 8/9 [00:00<00:00, 33.40it/s]                                                                                            [11/11/26 22:15:54] INFO     Animation 65 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00065.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 66 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00066.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 67: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 67: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 19.69it/s]Animation 67: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 19.77it/s]Animation 67: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 19.76it/s]Animation 67: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 19.71it/s]                                                                           [11/11/26 22:15:55] INFO     Animation 67 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/unca                         
+                             ched_00067.mp4'                                    
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 21:49:01] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 22:15:59] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
@@ -396,9 +558,9 @@ Manim Community v0.22.1
                              p.mp4'                                             
                                                                                 
                     INFO     The segment cache exceeded 100 files; caching.py:61
-                             removed 18 least recently used                     
+                             removed 68 least recently used                     
                              segment(s). Change max_files_cached                
                              to adjust this limit.                              
                     INFO     Rendered Strip                       manager.py:226
-                             Played 62 animations                               
+                             Played 68 animations                               
 EXIT 0

@@ -55,3 +55,4 @@
 ## Iteration 3 (user: grade each section vs guidelines and iterate)
 - Wrote video/grades.md (rubric M C S K H P A, 0-2 each, /14; round-1 grades + planned fixes).
 - Script: st2-4 now reference example c-vectors; move1 example; miss1b numbers; new pause beats cut2q, pf5q, halt4q.
+- Iteration 3 scene changes reviewed at 480p; final renders launched for Title, Chap2-6, CVectors, SpeyerThomas, Moves, Soundness, Miss, Strip, Toolkit, ProofM, Stuck, Walk, Halt. Chap1 card removed from ORDER.

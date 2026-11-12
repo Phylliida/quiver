@@ -1,32 +1,37 @@
 Manim Community v0.22.1
 
-Animation 0: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                          [11/11/26 19:18:42] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/11/26 22:15:30] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                              INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ch                         
                              ap4/videos/cards/480p15/pa                         
-                             rtial_movie_files/Chap4/96                         
-                             f4be084845af4a1573c214d12e                         
-                             a3ed9b7ed857cdfe26e157aa1d                         
-                             15fd5646bf.mp4'                                    
-                    INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             rtial_movie_files/Chap4/un                         
+                             cached_00000.mp4'                                  
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: FadeIn(Text('Why can we trust a NO?')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                              INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ch                         
                              ap4/videos/cards/480p15/pa                         
-                             rtial_movie_files/Chap4/8d                         
-                             f663aa4962da8483a97f1e1fe5                         
-                             ed383c16fec1db934f27c8f608                         
-                             346e0113f5.mp4'                                    
-Animation 2: FadeOut(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             rtial_movie_files/Chap4/un                         
+                             cached_00001.mp4'                                  
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ch                         
                              ap4/videos/cards/480p15/pa                         
-                             rtial_movie_files/Chap4/09                         
-                             4fc92e48f6611d8e52ebce3ec7                         
-                             05f8969b076e06a0695fa9f545                         
-                             9c0bc22f69.mp4'                                    
+                             rtial_movie_files/Chap4/un                         
+                             cached_00002.mp4'                                  
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeOut(VGroup of 3 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ch                         
+                             ap4/videos/cards/480p15/pa                         
+                             rtial_movie_files/Chap4/un                         
+                             cached_00003.mp4'                                  
                     INFO     Combining to Movie file.   scene_file_writer.py:877
                     INFO                                scene_file_writer.py:999
                              File ready at                                      
@@ -36,5 +41,5 @@ Manim Community v0.22.1
                              ap4.mp4'                                           
                                                                                 
                     INFO     Rendered Chap4                       manager.py:226
-                             Played 3 animations                                
+                             Played 4 animations                                
 EXIT 0

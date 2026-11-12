@@ -1,132 +1,290 @@
 Manim Community v0.22.1
 
-[11/11/26 19:16:34] INFO     Animation 0 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             9ff39bae75465ca4d3acec040340e                      
-                             b602c8c46522df5cccb9e2150f19a                      
-                             bcda38)                                            
-Animation 0: FadeIn(Text('Speyer–Thomas: which vectors are c-vectors?')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                               [11/11/26 19:16:35] INFO     Animation 1 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             ed31e9f29dd4cff0ec79dda2ca9c0                      
-                             9d7569a0cb8ca60f8d020335e5709                      
-                             d1d062)                                            
-Animation 1: FadeIn(Text('three conditions, all checkable with integers')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                     INFO     Animation 2 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             afa91a4c6e9ee17ceff68a2b730ee                      
-                             c4fa1cb61fdccf3f71e92ab3c043c                      
-                             3b84c4)                                            
-Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 2 submobjects):  58%|█████▊    | 7/12 [00:00<00:00, 60.29it/s]                                                                                            [11/11/26 19:16:36] INFO     Animation 3 : Partial      scene_file_writer.py:173
+[11/11/26 22:15:30] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(Text('Speyer–Thomas: which vectors are c-vectors?')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                                                    INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/de003c179bc155aa                         
-                             fd78b542a6759bce2d69648f0f                         
-                             f12d2bbcb7936dd84911d5.mp4                         
-                             '                                                  
-[11/11/26 19:16:37] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             yerThomas/uncached_00000.m                         
+                             p4'                                                
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}c_1 =                              
+                             (-1,0,0)\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/d2ac16a16ea16012.tex                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}c_2 =                              
+                             (0,-1,0)\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/e0f66f750a9de464.tex                            
+[11/11/26 22:15:31] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}c_3 =                              
+                             (6,2,1)\special{dvisvgm:raw                        
+                             </g>} to                                           
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/bd2a2a963c17a727.tex                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 1: FadeIn(VGroup of 2 submobjects):  58%|█████▊    | 7/12 [00:00<00:00, 69.17it/s]                                                                                                                INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/49adb75f5f2a8839                         
-                             e6bb1959b61d5ad73e50f28e8c                         
-                             6ff9b125edfddbc3345931.mp4                         
-                             '                                                  
-Animation 5: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                    [11/11/26 19:16:38] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             yerThomas/uncached_00001.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:32] INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/3605ed88afea47f6                         
-                             9b06d44061b0d8eaefb4ea724a                         
-                             471ff0fe050c4bba1443e1.mp4                         
-                             '                                                  
-[11/11/26 19:16:39] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             yerThomas/uncached_00002.m                         
+                             p4'                                                
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}e_i                                
+                             \xrightarrow{\text{reflecti                        
+                             ons}} v\special{dvisvgm:raw                        
+                             </g>} to                                           
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/4316a7dfda08ba66.tex                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}s_{v_1}\cdo                        
+                             ts s_{v_n} = s_1 s_2 \cdots                        
+                             s_n\special{dvisvgm:raw                            
+                             </g>} to                                           
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/32c8a3bb068ad950.tex                            
+[11/11/26 22:15:33] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 115.78it/s]                                                                                                                  INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/90fe00c19f67672c                         
-                             3ccec7ff420e476002b4a75e38                         
-                             6d4c97730791edce314f37.mp4                         
-                             '                                                  
-Animation 7: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 7: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 53.38it/s]Animation 7: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 53.74it/s]                                                                                             [11/11/26 19:16:40] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             yerThomas/uncached_00003.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/91e53738905f7cfd                         
-                             85ad993d5309c86932d6010c0c                         
-                             7b7b94809110dba7bb3de7.mp4                         
-                             '                                                  
-[11/11/26 19:16:42] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             yerThomas/uncached_00004.m                         
+                             p4'                                                
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}e_3\special                        
+                             {dvisvgm:raw </g>} to                              
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/e0c511e0a27b5110.tex                            
+[11/11/26 22:15:34] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\xrightarro                        
+                             w{s_2}\special{dvisvgm:raw                         
+                             </g>} to                                           
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/05615e40f4da6e47.tex                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}(0,2,1)\spe                        
+                             cial{dvisvgm:raw </g>} to                          
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/6f54bdb0853c43f5.tex                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\xrightarro                        
+                             w{s_1}\special{dvisvgm:raw                         
+                             </g>} to                                           
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/7ad9744103730ad8.tex                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}(6,2,1)\spe                        
+                             cial{dvisvgm:raw </g>} to                          
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/2007604b9e71b99f.tex                            
+[11/11/26 22:15:35] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 5: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]Animation 5: LaggedStart(Group):  83%|████████▎ | 20/24 [00:00<00:00, 195.00it/s]                                                                                                     INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/b8d6affb373d05b7                         
-                             70fe5ce178094fa4a205fd49ca                         
-                             410e85f165c7f7a00c33f3.mp4                         
-                             '                                                  
-Animation 9: FadeIn(Text('Nakanishi–Zelevinsky:')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                         [11/11/26 19:16:43] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             yerThomas/uncached_00005.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/7016d31abcdf52bd                         
-                             7a8e7cef36e13137e4c0c7f492                         
-                             57bbf8053656eef217676a.mp4                         
-                             '                                                  
-Animation 10: Write(MathTex('B_t \\;=\\; C^{\\mathsf T}\\, B_0\\, C')):   0%|          | 0/24 [00:00<?, ?it/s]Animation 10: Write(MathTex('B_t \\;=\\; C^{\\mathsf T}\\, B_0\\, C')):  75%|███████▌  | 18/24 [00:00<00:00, 166.67it/s]                                                                                                                                            INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             yerThomas/uncached_00006.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 7: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                    [11/11/26 22:15:36] INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/3380ddc9b0a62f24                         
-                             53c5993ec1426a5f57355717dc                         
-                             2891b31f24a1935d8cc76c.mp4                         
-                             '                                                  
-Animation 11: FadeIn(Text('columns of C = the c-vectors')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                 [11/11/26 19:16:44] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             yerThomas/uncached_00007.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/c8986428d6242b1d                         
-                             e62c5631d112807e7a5531d983                         
-                             fcf84d5d2d6b924ee84b70.mp4                         
-                             '                                                  
-[11/11/26 19:16:46] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             yerThomas/uncached_00008.m                         
+                             p4'                                                
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}(c_1, c_2)                         
+                             = -2 \le 0\                                        
+                             \checkmark\special{dvisvgm:                        
+                             raw </g>} to                                       
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/f1b0926ce1ea594c.tex                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 9: FadeIn(MathTex('(c_1, c_2) = -2 \\le 0\\ \\checkmark')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                                                INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/91315735b28672d0                         
-                             83c71db05ffa9284f690e0fdf5                         
-                             15e962e3661329bb82361c.mp4                         
-                             '                                                  
-Animation 13: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 13: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 16.52it/s]Animation 13: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 16.08it/s]Animation 13: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 16.80it/s]Animation 13: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 17.01it/s]                                                                           [11/11/26 19:16:48] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             yerThomas/uncached_00009.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:37] INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/958c53a9ee0269b9                         
-                             53bb73fdf10b8c3f4dffd9311e                         
-                             fe7b0fb36d66c32c5bc8ca.mp4                         
-                             '                                                  
+                             yerThomas/uncached_00010.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 11: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 99.01it/s]                                                                                                                  INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00011.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 12: FadeIn(Text('(the Coxeter element)')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                              INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00012.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:38] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00013.m                         
+                             p4'                                                
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}s_{c_3}\,                          
+                             s_{c_1}\, s_{c_2} = s_1 s_2                        
+                             s_3\                                               
+                             \checkmark\special{dvisvgm:                        
+                             raw </g>} to                                       
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/1bb92cc29c4fb3ea.tex                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 14: FadeIn(MathTex('s_{c_3}\\, s_{c_1}\\, s_{c_2} = s_1 s_2 s_3\\ \\checkmark')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                                                                      INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00014.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:15:39] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00015.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 16: FadeOut(VGroup of 4 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                         INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00016.m                         
+                             p4'                                                
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}B_t =                              
+                             C^{\mathsf T} B_0\,                                
+                             C\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/SpeyerThomas/T                        
+                             ex/deb7bb6e9c9510b5.tex                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 17: FadeIn(Text('Nakanishi–Zelevinsky:')), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 17: FadeIn(Text('Nakanishi–Zelevinsky:')), etc.:  67%|██████▋   | 16/24 [00:00<00:00, 149.96it/s]                                                                                                           [11/11/26 22:15:40] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00017.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 18: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00018.m                         
+                             p4'                                                
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00019.m                         
+                             p4'                                                
+[11/11/26 22:15:41] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 20: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 20: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 20.87it/s]Animation 20: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 21.11it/s]Animation 20: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 21.28it/s]                                                                           [11/11/26 22:15:42] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Sp                         
+                             eyerThomas/videos/ch2/480p                         
+                             15/partial_movie_files/Spe                         
+                             yerThomas/uncached_00020.m                         
+                             p4'                                                
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:16:50] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 22:15:43] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
@@ -139,5 +297,5 @@ Manim Community v0.22.1
                              15/SpeyerThomas.mp4'                               
                                                                                 
                     INFO     Rendered SpeyerThomas                manager.py:226
-                             Played 14 animations                               
+                             Played 21 animations                               
 EXIT 0
