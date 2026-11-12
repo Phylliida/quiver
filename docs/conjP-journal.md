@@ -43,3 +43,11 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   tau. Provable reduction: candidates = all linear orders lambda with <lambda> having the prescribed winding numbers,
   one per acyclic orientation O(lambda) (= class under adjacent unjoined swaps; algorithm invariant by Lemma swap).
   "n rotations suffice" = new conjecture P' (all 419 rank-4 tests + rank-5 so far agree). Measuring candidate-set sizes.
+- WRITTEN: writeup Sec 7 "Proper cyclic orders suffice": Thm P (thm:P), Remark former Conj P, Lemma swap (lem:swap),
+  Cor cor:Lambda (one order per class of Lambda(B); Lambda empty => NO), Remark computing Lambda, Conjecture P' (conj:Pp,
+  n rotations). Intro Theorem P, status table, Alg 1 comment, Remark impl, final remarks updated. Builds (29+ pages).
+- Numerics: 990 seeds n=3..6 all checks pass (conjP_check.py); naive single-order properness fails 3-18% but wiggle class
+  always contains one. Rotations prototype (cmp_tp.py): 419 rank-4/selftest 0 disagreements, 40-65x faster; rank-5 36 cases:
+  34 in <= 0.7 s (9 of 11 previously undecided), 0 disagreements; c4, c9 still > 900 s. c4 proved NO by Coxeter-polynomial
+  candidate filter (no acyclic Q with sum b^2 <= 26 and f = x^5-21x^4+24x^3+24x^2-21x+1). c9 has 100 candidates: open.
+- Lambda(B) classes: rank-4 test sets 4-6 classes (vs 24 orders) or empty (66/366 -> instant NO).
