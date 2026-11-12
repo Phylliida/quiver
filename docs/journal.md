@@ -1460,3 +1460,6 @@ Proof sketch (all steps checked once; needs careful write-up):
     [u0,u1); make quantitative (<= n when u1/u0 < rho^2); coordinate growth per step via Cartan entries of slice
     quivers (trace bound, charpoly = charpoly c_U).
   NEXT: K_ge in KBound.lean; nonstrict certifyAt_transfer; quantitative walk count; then assemble.
+
+- RESUME (user away until noon next day; keep going). NOW: K_ge in KBound.lean (Liouville lower bound mirror of K_le).
+- DONE K_ge (KBound.lean: Kg, Kg_pos, K_ge). NOW: nonstrict certifyAt_transfer (Bounds.lean).
