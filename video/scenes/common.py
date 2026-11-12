@@ -31,6 +31,28 @@ def M(s, size=36, color=INK, **kw):
     return MathTex(s, font_size=size, color=color, **kw)
 
 
+PANEL_X = 1.45      # left edge of the right-hand text panel
+PANEL_W = 5.4       # its maximum width
+
+
+def panel(mob, y=None, below=None, buff=0.35):
+    """left-align mob in the right panel, at height y or below another mobject; shrink if too wide."""
+    if mob.width > PANEL_W:
+        mob.scale_to_fit_width(PANEL_W)
+    if below is not None:
+        mob.next_to(below, DOWN, buff=buff)
+    elif y is not None:
+        mob.move_to([0, y, 0])
+    mob.shift((PANEL_X - mob.get_left()[0]) * RIGHT)
+    return mob
+
+
+def badge(text, color, size=24):
+    t = T(text, size, color)
+    box = SurroundingRectangle(t, buff=0.18, corner_radius=0.15, color=color, stroke_width=2)
+    return VGroup(box, t)
+
+
 class Narrated(Scene):
     """Scene with narration beats: say(id) starts the audio and returns its end time."""
     beats = None

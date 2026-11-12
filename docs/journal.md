@@ -1115,3 +1115,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - IDEA (next): prove exchange_eq_cT_mul_mul_c from speyerThomas + Kac: sign-coherence of c-vectors (ST => roots, Kac => sign) and
   NZ induction: if column k of C_t is eps-signed, C' = C F_eps, F_eps = J_k + row k [eps b_kj]_+ (j != k), and mu_k(B) = F^T B F
   for skew B. Then literature axioms = ST + Kac only.
+- DONE: NZ.lean: rowE, mutate_eq_transpose_mul_mul (mu_k B = F^T B F, F = 1 + rowE), mutate_C_eq_mul, cvec_signCoherent,
+  exchange_eq_cT_mul_mul_c now a THEOREM (from ST + Kac); axiom removed. Literature axioms = speyerThomas + realRoot_nonneg_or_nonpos.
+  Docs updated (AXIOMS/README/ROADMAP; ROADMAP uses LaTeX labels not numbers).
+- Next: Lemma coxeter (Coxeter.lean), Theorem A algorithmic (TheoremA.lean), trace bound (Trace.lean).

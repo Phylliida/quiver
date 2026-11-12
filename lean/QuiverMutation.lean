@@ -3,6 +3,7 @@ import QuiverMutation.Seeds
 import QuiverMutation.Roots
 import QuiverMutation.Axioms.Literature
 import QuiverMutation.Axioms.Claims
+import QuiverMutation.NZ
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

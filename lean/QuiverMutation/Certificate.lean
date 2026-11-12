@@ -1,4 +1,4 @@
-import QuiverMutation.Axioms.Literature
+import QuiverMutation.NZ
 
 /-!
 # Certificates of mutation-acyclicity
@@ -6,8 +6,8 @@ import QuiverMutation.Axioms.Literature
 Writeup §4 (Theorem A), in a direct form. A certificate for `B` consists of an upper labelled
 acyclic quiver `B⁰`, `n` vectors `r a`, listed positives first, and a labelling `σ`. It is valid if
 the `r a` satisfy the three conditions of Speyer–Thomas for `B⁰`, and if the exchange matrix that
-the `c`-vector formula predicts is `B`, relabelled by `σ`. Validity implies, using only the axioms
-`speyerThomas` and `exchange_eq_cT_mul_mul_c`, that `B` is mutation equivalent to `B⁰`.
+the `c`-vector formula predicts is `B`, relabelled by `σ`. Validity implies that `B` is mutation
+equivalent to `B⁰`, using `speyerThomas` and the formula `B^t = C_tᵀ B⁰ C_t` (`NZ.lean`).
 
 The algorithmic Theorem A (a basis obtained by descent moves, a triangular Gram matrix and the
 coordinates of `c^m e_k`) produces such a certificate: see `TheoremA.lean`.

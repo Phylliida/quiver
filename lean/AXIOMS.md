@@ -9,17 +9,20 @@ with its source below.
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), completeness (`only if` half) |
-| `exchange_eq_cT_mul_mul_c` | `B^t = C_tᵀ B⁰ C_t`: [ST, Thm 7.2] for acyclic `B⁰` (writeup Thm 2.2(b)); Nakanishi–Zelevinsky + sign-coherence in general | soundness, completeness |
-| `realRoot_nonneg_or_nonpos` | Kac, *Infinite dimensional Lie algebras*, §1.3, §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4 | completeness of the root test only |
+| `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), sign-coherence and completeness (`only if` half) |
+| `realRoot_nonneg_or_nonpos` | Kac, *Infinite dimensional Lie algebras*, §1.3, §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4 | sign-coherence of `c`-vectors (hence `B^t = C_tᵀB⁰C_t`), completeness of the root test |
+
+The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` (writeup Theorem 2.2(b); [ST, Thm 7.2];
+Nakanishi–Zelevinsky) was an axiom at first. It is now the theorem `exchange_eq_cT_mul_mul_c` in
+`NZ.lean`, proved from these two axioms by the Nakanishi–Zelevinsky induction.
 
 How they were checked:
 * `speyerThomas`: the statement was compared word by word with the LaTeX source of [ST] §1.3. The
   conventions were compared too: the category `S` (§2.1: `Ext¹(S_i,S_j)` of dimension `b⁰_ij` for
   `i < j`), the mutation rule (§3; `[a]₋[b]₋ = [-a]₊[-b]₊`) and Example 3.1, which matches
   `Seed.mutate`.
-* All three were tested numerically (`Tests/Sanity.lean`): the NZ formula, the `only if` half of
-  `speyerThomas`, and sign-coherence of real roots held on 1750 random seeds of 9 initial quivers of
+* Both were tested numerically (`Tests/Sanity.lean`), together with the NZ formula: the `only if`
+  half of `speyerThomas` and sign-coherence of the `c`-vectors held on 1750 random seeds of 9 initial quivers of
   ranks 2–5 (Dynkin, affine, wild). The array code in that test is cross-checked against the Lean
   definitions (`crossCheck`).
 

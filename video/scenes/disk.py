@@ -53,15 +53,15 @@ class DiskScene(Narrated):
             return disk.geodesic(e0, e1, stroke_color=WALL, stroke_width=0.5 + 2.4 * s / math.pi,
                                  stroke_opacity=op * min(1.0, 0.35 + s))
         wall_group = VGroup(*[wall_mob(w) for w in vis])
-        root_lbl = T('each root  =  a wall', 28, INK).to_edge(RIGHT, buff=0.8).shift(UP * 2.5)
+        root_lbl = panel(T('each root  =  a wall', 28, INK), y=2.6)
         self.play(FadeIn(root_lbl), run_time=0.5)
         self.play(LaggedStart(*[Create(m) for m in wall_group], lag_ratio=0.002), run_time=5.5)
 
         fund = [c for c in chambers if c['depth'] == 0][0]
         tri = disk.ideal_triangle(fund['verts'], stroke_width=0, fill_color=INK, fill_opacity=0.16)
         corners = VGroup(*[Dot(disk.pt(v), radius=0.07, color=INK) for v in fund['verts']])
-        ch_lbl = T('chambers: ideal triangles', 28, INK).next_to(root_lbl, DOWN, buff=0.35, aligned_edge=LEFT)
-        inf_lbl = T('corners at infinity', 24, MUTED).next_to(ch_lbl, DOWN, buff=0.2, aligned_edge=LEFT)
+        ch_lbl = panel(T('chambers: ideal triangles', 28, INK), below=root_lbl)
+        inf_lbl = panel(T('corners at infinity', 24, MUTED), below=ch_lbl, buff=0.18)
         self.play(FadeIn(tri), FadeIn(ch_lbl), run_time=1.0)
         self.play(LaggedStart(*[GrowFromCenter(c) for c in corners], lag_ratio=0.3), FadeIn(inf_lbl), run_time=1.2)
         self.until(end)
@@ -77,20 +77,19 @@ class DiskScene(Narrated):
             glabels.add(M(r'\gamma_%d' % (i + 1), 34, VCOL[i]).move_to(disk.pt(mid * 0.82)))
         self.play(Create(fw), run_time=1.2)
         self.play(FadeIn(glabels), run_time=0.6)
-        basis_lbl = M(r'\{\gamma_1,\gamma_2,\gamma_3\}\ \text{is a basis}', 34).next_to(inf_lbl, DOWN, buff=0.6,
-                                                                                       aligned_edge=LEFT)
+        basis_lbl = panel(M(r'\{\gamma_1,\gamma_2,\gamma_3\}\ \text{is a basis}', 34), below=inf_lbl, buff=0.6)
         self.play(Write(basis_lbl), run_time=1.4)
-        q_lbl = T('Which chamber?', 34, GOLD).next_to(basis_lbl, DOWN, buff=0.5, aligned_edge=LEFT)
+        q_lbl = panel(T('Which chamber?', 34, GOLD), below=basis_lbl, buff=0.5)
         self.play(FadeIn(q_lbl, shift=0.2 * UP), run_time=0.8)
         self.until(end)
 
         # ---------------- beat tempt1: test chambers one by one
         end = self.say('tempt1')
-        self.play(FadeOut(VGroup(root_lbl, ch_lbl, inf_lbl, basis_lbl, q_lbl, glabels, fw)), run_time=0.6)
+        self.play(FadeOut(VGroup(root_lbl, ch_lbl, inf_lbl, basis_lbl, q_lbl, glabels, fw, tri, corners)), run_time=0.6)
         test_hdr = VGroup(T('Test each triangle:', 28),
                           T('is U on its 3 roots an', 24, MUTED),
                           T('acyclic Euler matrix?', 24, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        test_hdr.to_edge(RIGHT, buff=0.6).shift(UP * 2.6)
+        panel(test_hdr, y=2.6)
         self.play(FadeIn(test_hdr), run_time=0.8)
         patch = [c for c in chambers if c['depth'] <= PATCH_DEPTH]
         n_patch = len(patch); n_gold = sum(c['acyclic'] for c in patch)
@@ -98,7 +97,7 @@ class DiskScene(Narrated):
         off = [c for c in patch if not c['acyclic'] and 1 <= c['depth'] <= 3]
         samples = [fund] + random.sample(off, 4)
         counter = VGroup(T('tested:', 26, MUTED), Integer(0, font_size=34, color=INK)).arrange(RIGHT)
-        counter.to_edge(RIGHT, buff=1.4).shift(DOWN * 2.9)
+        panel(counter, y=-2.9)
         self.play(FadeIn(counter), run_time=0.4)
         prev = None
         for k, c in enumerate(samples):
@@ -111,8 +110,8 @@ class DiskScene(Narrated):
                 for j in range(3):
                     if i < j and Gs[i][j] > 0:
                         mat.get_entries()[3 * i + j].set_color(NEG)
-            verdict = T('acyclic' if ok else 'not acyclic', 28, GOLD if ok else NEG)
-            grp = VGroup(mat, verdict).arrange(DOWN, buff=0.3).to_edge(RIGHT, buff=1.0).shift(UP * 0.2)
+            verdict = T('acyclic' if ok else 'no ordering makes it acyclic', 26, GOLD if ok else NEG)
+            grp = panel(VGroup(mat, verdict).arrange(DOWN, buff=0.3, aligned_edge=LEFT), y=0.2)
             hl = disk.ideal_triangle(c['verts'], stroke_color=GOLD if ok else NEG, stroke_width=3,
                                      fill_color=GOLD if ok else NEG, fill_opacity=0.35)
             anims = [FadeIn(hl), FadeIn(grp), counter[1].animate.set_value(k + 1)]
@@ -124,7 +123,8 @@ class DiskScene(Narrated):
         self.play(FadeOut(prev[0]), FadeOut(prev[1]), run_time=0.5)
         guess = VGroup(T('in this patch:', 26, MUTED),
                        T('%d triangles' % n_patch, 34, INK),
-                       T('How many pass?', 34, GOLD)).arrange(DOWN, buff=0.2).to_edge(RIGHT, buff=1.0).shift(UP * 0.3)
+                       T('How many pass?', 34, GOLD)).arrange(DOWN, buff=0.2, aligned_edge=LEFT)
+        panel(guess, y=0.3)
         self.play(FadeIn(guess), counter[1].animate.set_value(n_patch), run_time=1.0)
         self.until(end)
         self.pause_card(self.beats['tempt1']['pause'])
@@ -133,16 +133,17 @@ class DiskScene(Narrated):
         end = self.say('tempt2')
         gold = sorted([c for c in chambers if c['acyclic']], key=lambda c: sum(v.real for v in c['verts']))
         gold_patch = [c for c in gold if c['depth'] <= PATCH_DEPTH]
-        gold_mobs = VGroup(*[disk.ideal_triangle(c['verts'], stroke_color=GOLD, stroke_width=1.5, fill_color=GOLD,
-                                                 fill_opacity=0.55) for c in gold])
-        ans = VGroup(T('%d pass' % len(gold_patch), 44, GOLD), T('out of %d' % n_patch, 28, MUTED)).arrange(DOWN, buff=0.15)
-        ans.move_to(guess)
+        gold_mobs = VGroup(*[disk.ideal_triangle(c['verts'], stroke_color=BG, stroke_width=3, fill_color=GOLD,
+                                                 fill_opacity=0.62) for c in gold])
+        ans = VGroup(T('%d pass' % len(gold_patch), 44, GOLD), T('out of %d' % n_patch, 28, MUTED)).arrange(
+            DOWN, buff=0.15, aligned_edge=LEFT)
+        panel(ans, y=0.6)
         self.play(wall_group.animate.set_stroke(opacity=0.35), FadeOut(tri), FadeOut(corners),
                   ReplacementTransform(guess, ans), run_time=1.0)
         self.play(LaggedStart(*[FadeIn(g) for g in gold_mobs], lag_ratio=0.12), run_time=3.0)
         lesson = VGroup(T('reflections preserve the pairing,', 24, INK),
                         T('not the arrow directions', 24, NEG)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        lesson.next_to(ans, DOWN, buff=0.7)
+        panel(lesson, below=ans, buff=0.7)
         self.play(FadeIn(lesson), run_time=0.8)
         self.until(end)
 
@@ -153,15 +154,19 @@ class DiskScene(Narrated):
         ep_dot = Dot(disk.pt(1), radius=0.1, color=GOLD); em_dot = Dot(disk.pt(-1), radius=0.1, color=GOLD)
         ep_l = M(r'\rho', 40, GOLD).next_to(ep_dot, RIGHT, buff=0.15)
         em_l = M(r'1/\rho', 40, GOLD).next_to(em_dot, LEFT, buff=0.15)
-        ax_lbl = T('the Coxeter axis', 30, GOLD).to_edge(RIGHT, buff=0.8).shift(UP * 2.6)
+        ax_lbl = panel(T('the Coxeter axis', 30, GOLD), y=2.6)
         self.play(Create(axis), FadeIn(ax_lbl), run_time=1.6)
-        rho_lbl = M(r'\rho = 9+4\sqrt5 \approx %.2f' % rho, 36, GOLD).next_to(ax_lbl, DOWN, buff=0.5, aligned_edge=LEFT)
+        rho_lbl = panel(M(r'\rho = 9+4\sqrt5 \approx %.2f' % rho, 36, GOLD), below=ax_lbl, buff=0.5)
         self.play(Write(rho_lbl), run_time=1.6)
         self.play(GrowFromCenter(ep_dot), GrowFromCenter(em_dot), FadeIn(ep_l), FadeIn(em_l), run_time=1.0)
         self.wait(2.5)
 
         # glide: translate by log(rho) along the axis, then reflect across it
-        marker_c = gold[[i for i, c in enumerate(gold) if c['depth'] == 0][0]]
+        # marker: the gold chamber that the glide carries onto the central (fundamental) chamber
+        kk = math.tanh(math.log(rho) / 2)
+        glide = lambda z: ((z + kk) / (1 + kk * z)).conjugate()
+        fkey = sorted(round(cmath.phase(v), 4) for v in fund['verts'])
+        marker_c = [c for c in gold if sorted(round(cmath.phase(glide(v)), 4) for v in c['verts']) == fkey][0]
         tr = ValueTracker(0.0); fl = ValueTracker(0.0)
 
         def G(z):
@@ -172,8 +177,8 @@ class DiskScene(Narrated):
 
         def moving():
             ws = VGroup(*[wall_mob(w, G, 0.35) for w in vis if arc_size(G(w['ends'][0]), G(w['ends'][1])) > 0.02])
-            gs = VGroup(*[disk.ideal_triangle([G(v) for v in c['verts']], stroke_color=GOLD, stroke_width=1.5,
-                                              fill_color=GOLD, fill_opacity=0.55) for c in gold])
+            gs = VGroup(*[disk.ideal_triangle([G(v) for v in c['verts']], stroke_color=BG, stroke_width=3,
+                                              fill_color=GOLD, fill_opacity=0.62) for c in gold])
             mk = disk.ideal_triangle([G(v) for v in marker_c['verts']], stroke_color=INK, stroke_width=4,
                                      fill_color=INK, fill_opacity=0.45)
             return VGroup(ws, gs, mk)
@@ -181,12 +186,12 @@ class DiskScene(Narrated):
         self.remove(wall_group, gold_mobs); self.add(mov)
         self.bring_to_front(axis, ep_dot, em_dot)
         c_lbl = VGroup(M(r'c\ =\ \text{slide} + \text{flip}', 36), T('(a glide reflection)', 24, MUTED))
-        c_lbl.arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(rho_lbl, DOWN, buff=0.6, aligned_edge=LEFT)
+        c_lbl.arrange(DOWN, aligned_edge=LEFT, buff=0.15); panel(c_lbl, below=rho_lbl, buff=0.6)
         self.play(FadeIn(c_lbl), run_time=0.6)
         self.play(tr.animate.set_value(math.log(rho)), run_time=3.5, rate_func=smooth)
         self.play(fl.animate.set_value(1.0), run_time=1.6, rate_func=smooth)
-        steps = T('the marked chamber moved 3 steps along the chain', 22, MUTED).next_to(c_lbl, DOWN, buff=0.3,
-                                                                                      aligned_edge=LEFT)
+        steps = panel(VGroup(T('the marked chamber moved', 24, MUTED), T('3 steps along the chain', 24, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.1), below=c_lbl, buff=0.35)
         self.play(FadeIn(steps), run_time=0.6)
         self.until(end)
 
@@ -196,15 +201,13 @@ class DiskScene(Narrated):
         self.play(FadeOut(steps), FadeOut(c_lbl), run_time=0.5)
         s_tr = ValueTracker(-0.55)
         tgt = always_redraw(lambda: Dot(disk.pt(complex(s_tr.get_value(), 0)), radius=0.11, color=WHITE))
-        fml = M(r'\varphi_s \;=\; s\,\lambda_+ \;+\; s^{-1}\lambda_-', 40).next_to(rho_lbl, DOWN, buff=0.7, aligned_edge=LEFT)
+        fml = panel(M(r'\varphi_s \;=\; s\,\lambda_+ \;+\; s^{-1}\lambda_-', 40), below=rho_lbl, buff=0.7)
         sub = VGroup(M(r'\lambda_\pm:\ \text{eigenvectors of } c', 30, MUTED),
                      M(r'\text{for } \rho \text{ and } 1/\rho', 30, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        sub.next_to(fml, DOWN, buff=0.3, aligned_edge=LEFT)
+        panel(sub, below=fml, buff=0.3)
         self.play(FadeIn(tgt), Write(fml), run_time=1.5)
         self.play(FadeIn(sub), run_time=0.8)
         self.play(s_tr.animate.set_value(0.55), run_time=4.0, rate_func=there_and_back_with_pause)
-        badge = VGroup(RoundedRectangle(width=5.6, height=0.8, corner_radius=0.2, stroke_color=POS, fill_opacity=0),
-                       T('computed from B and the order alone', 24, POS))
-        badge[1].move_to(badge[0]); badge.next_to(sub, DOWN, buff=0.6, aligned_edge=LEFT)
-        self.play(FadeIn(badge), run_time=0.6)
+        bdg = panel(badge('computed from B and the order alone', POS), below=sub, buff=0.6)
+        self.play(FadeIn(bdg), run_time=0.6)
         self.until(end, extra=0.8)

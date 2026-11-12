@@ -12,8 +12,11 @@ integer matrices and can be compared with the source line by line. See `AXIOMS.m
 The conventions were checked in two ways:
 * against the LaTeX source of [ST] (arXiv:1203.0277, §1.3 "The combinatorial characterization of
   c-vectors", §2.1 "Definition of the category S", §3 mutation rule and Example 3.1);
-* numerically: `Tests/Sanity.lean` checks the NZ formula and the "only if" half of [ST, Thm 1.4]
-  (including `realRoot_nonneg_or_nonpos`) on 1750 random seeds of 9 quivers of ranks 2–5.
+* numerically: `Tests/Sanity.lean` checks the "only if" half of [ST, Thm 1.4] (and
+  `realRoot_nonneg_or_nonpos` on the `c`-vectors) on 1750 random seeds of 9 quivers of ranks 2–5.
+
+The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` ([ST, Thm 7.2]; Nakanishi–Zelevinsky) is not an
+axiom: it is derived in `NZ.lean` from the two axioms below.
 -/
 
 namespace QuiverMutation
@@ -42,24 +45,14 @@ axiom speyerThomas {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabell
         (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
         reflProd (cartan B0) (v ∘ τ) = coxeter B0))
 
-/-- **Exchange matrices from `c`-vectors**: `B^t = C_tᵀ B⁰ C_t`.
-
-For acyclic `B⁰` this is [ST, Thm 7.2] (`GoodStuffRepThry`), rewritten with the Euler form as in
-the proof of writeup Theorem 2.2(b). For any skew-symmetric `B⁰` it is Nakanishi–Zelevinsky
-[*On tropical dualities in cluster algebras*, Contemp. Math. 565 (2012), with `D = I`], given
-sign-coherence of `c`-vectors (Derksen–Weyman–Zelevinsky, JAMS 23 (2010)). We only assume it for
-upper labelled `B⁰`. -/
-axiom exchange_eq_cT_mul_mul_c {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (ks : List (Fin n)) :
-    (seedOf B0 ks).B = (seedOf B0 ks).Cᵀ * B0 * (seedOf B0 ks).C
-
 /-- **Real roots are positive or negative** (Kac, *Infinite dimensional Lie algebras*, 3rd ed.,
 §1.3 and §5.1: real roots are roots of the Kac–Moody algebra, and every root is positive or
 negative. Alternatively Humphreys, *Reflection groups and Coxeter groups*, §5.4, whose proof works
 verbatim when `B(e_i, e_j) = -|b_ij|/2 ≤ -1` for `|b_ij| ≥ 2`).
 
 Every element of `W · {e_i}` for a symmetric generalized Cartan matrix has all coordinates `≥ 0`
-or all `≤ 0`. Used only for the completeness half of the decision procedure (`Decide.lean`). -/
+or all `≤ 0`. Used for sign-coherence of `c`-vectors (`NZ.lean`) and for the completeness of the
+root test (`Checker.lean`). -/
 axiom realRoot_nonneg_or_nonpos {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) {v : Vec n}
     (hv : IsRealRoot (cartan B0) v) : Nonneg v ∨ Nonpos v
 

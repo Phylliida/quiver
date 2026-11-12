@@ -18,10 +18,12 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 
 | Lean | Writeup | Axioms used |
 |---|---|---|
-| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | `speyerThomas`, `exchange_eq_cT_mul_mul_c` |
-| `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | `check_complete`: `realRoot_nonneg_or_nonpos` |
-| `cert33_check`, `B33_mutationAcyclic` | Example §3.3, kernel-checked | `speyerThomas`, `exchange_eq_cT_mul_mul_c` |
-| `decideMA`, `decideMA_iff` | Theorem D (decidability) | all, including the claim `smallSeed` |
+| `exchange_eq_cT_mul_mul_c`, `cvec_signCoherent` | Theorem 2.2(b) (`B^t = C_tᵀB⁰C_t`), sign-coherence | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
+| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
+| `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | `check_sound`: none; `check_complete`: `realRoot_nonneg_or_nonpos` |
+| `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
+| `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
+| `decideMA`, `decideMA_iff` | Theorem D (decidability) | the above and the claim `smallSeed` |
 
 ## Files
 
@@ -29,6 +31,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Seeds.lean`: extended exchange matrices `(B; C)`, `seedOf B⁰ ks`, `c`-vectors.
 * `Roots.lean`: companions `U(B, σ)`, `cartan`, reflections, real roots (`IsRealRoot`), `coxeter`.
 * `Axioms/Literature.lean`, `Axioms/Claims.lean`: the axioms.
+* `NZ.lean`: sign-coherence and `B^t = C_tᵀ B⁰ C_t` (Nakanishi–Zelevinsky induction).
 * `Certificate.lean`: certificates and Theorem A (direct form).
 * `Checker.lean`: the Boolean checker, root descent, soundness and completeness.
 * `Decide.lean`: the decision procedure (bounded certificate search) and Theorem D.
