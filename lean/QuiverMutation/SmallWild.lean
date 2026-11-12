@@ -1,0 +1,227 @@
+import QuiverMutation.StdChamber
+import QuiverMutation.KBound
+import QuiverMutation.TheoremBp
+
+/-!
+# Small certificates in the wild case
+
+Let `B'` be mutation equivalent to a connected wild acyclic quiver. We produce a valid certificate
+for `B'` whose entries are bounded in terms of `n` and `β = max |b'_ij|` only.
+
+The certificate is found in the frame of a slice quiver `Q₁` (as in Theorem B′): with `t` the seed
+of `Q₁` with exchange matrix `B'` and `x_a` its `c`-vectors, the certificate has quiver `Q₁` and
+rows `Φ^{m-k} x_a`, for a shift `k` chosen so that the axis point `u` of the standard chamber
+(which is wide, `StdChamber.lean`) sits at the scale of the `c`-vectors, and `|m| ≤ M` (window).
+The coordinate bound comes from the heights at `u` and the scale bound `K_le`; the window from the
+Liouville bound `K_ge`. Neither the descent nor the walk is needed for the bound.
+-/
+
+namespace QuiverMutation
+
+open Matrix Polynomial
+
+variable {n : ℕ}
+
+/-! ### Helpers -/
+
+lemma coxPow_one_val {U : Mat n} (hU : IsUnitri U) : coxPow hU 1 = (coxUnit hU).val := by
+  simp [coxPow]
+
+/-- Conjugation of all powers. -/
+lemma coxPow_conj {U V L : Mat n} (hU : IsUnitri U) (hV : IsUnitri V)
+    (h : L * coxPow hU 1 = coxPow hV 1 * L) (m : ℤ) : L * coxPow hU m = coxPow hV m * L := by
+  set a := coxUnit hU
+  set b := coxUnit hV
+  rw [coxPow_one_val, coxPow_one_val] at h
+  have hinv : L * (a⁻¹ : (Mat n)ˣ).val = (b⁻¹ : (Mat n)ˣ).val * L := by
+    calc L * (a⁻¹ : (Mat n)ˣ).val = (b⁻¹ : (Mat n)ˣ).val * (b.val * L) * (a⁻¹ : (Mat n)ˣ).val := by
+          rw [← Matrix.mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul]
+      _ = (b⁻¹ : (Mat n)ˣ).val * (L * a.val) * (a⁻¹ : (Mat n)ˣ).val := by rw [h]
+      _ = (b⁻¹ : (Mat n)ˣ).val * L := by
+          rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one,
+            Matrix.mul_one]
+  unfold coxPow
+  induction m using Int.induction_on with
+  | zero => simp
+  | succ k ih =>
+    rw [_root_.zpow_add_one, _root_.zpow_add_one, Units.val_mul, Units.val_mul, ← Matrix.mul_assoc, ih,
+      Matrix.mul_assoc, h, ← Matrix.mul_assoc]
+  | pred k ih =>
+    rw [_root_.zpow_sub_one, _root_.zpow_sub_one, Units.val_mul, Units.val_mul, ← Matrix.mul_assoc, ih,
+      Matrix.mul_assoc, hinv, ← Matrix.mul_assoc]
+
+lemma coxPow_add {U : Mat n} (hU : IsUnitri U) (a b : ℤ) :
+    coxPow hU (a + b) = coxPow hU a * coxPow hU b := by
+  simp only [coxPow, _root_.zpow_add, Units.val_mul]
+
+/-- Coordinates of a sign-coherent vector are bounded by its height over the minimal height of a
+simple root. -/
+lemma abs_coord_le {φ : Fin n → ℝ} {h : ℝ} (hh : 0 < h) (hφ : ∀ v, h ≤ φ v) {z : Vec n}
+    (hz : Nonneg z ∨ Nonpos z) (v : Fin n) : (|z v| : ℝ) ≤ |ev φ z| / h := by
+  rw [le_div_iff₀ hh]
+  rcases hz with hz | hz
+  · have hterm : ∀ i ∈ Finset.univ, 0 ≤ φ i * (z i : ℝ) := fun i _ =>
+      mul_nonneg (hh.le.trans (hφ i)) (by exact_mod_cast hz i)
+    have h1 : φ v * (z v : ℝ) ≤ ev φ z := Finset.single_le_sum hterm (Finset.mem_univ v)
+    have hzv : (0 : ℝ) ≤ z v := by exact_mod_cast hz v
+    have hs : 0 ≤ ev φ z := Finset.sum_nonneg hterm
+    rw [abs_of_nonneg hzv, abs_of_nonneg hs]
+    nlinarith [hφ v]
+  · have hterm : ∀ i ∈ Finset.univ, 0 ≤ φ i * (-(z i : ℝ)) := by
+      intro i _
+      have h1 : (z i : ℝ) ≤ 0 := by exact_mod_cast hz i
+      exact mul_nonneg (hh.le.trans (hφ i)) (by linarith)
+    have h1 : φ v * (-(z v : ℝ)) ≤ -ev φ z := by
+      have := Finset.single_le_sum hterm (Finset.mem_univ v)
+      simp only [ev] at this ⊢
+      rw [← Finset.sum_neg_distrib]
+      simpa [mul_neg] using this
+    have hzv : (z v : ℝ) ≤ 0 := by exact_mod_cast hz v
+    have hs : ev φ z ≤ 0 := by
+      have := Finset.sum_nonneg hterm
+      simp only [ev] at this ⊢
+      simp only [mul_neg, Finset.sum_neg_distrib] at this
+      linarith
+    rw [abs_of_nonpos hzv, abs_of_nonpos hs]
+    nlinarith [hφ v]
+
+lemma abs_mulVec_le (M : Mat n) {Λ Y : ℝ} (hM : ∀ i, ∑ j, (|M i j| : ℝ) ≤ Λ) (hY : 0 ≤ Y)
+    {y : Vec n} (hy : ∀ j, (|y j| : ℝ) ≤ Y) (i : Fin n) : (|(M *ᵥ y) i| : ℝ) ≤ Λ * Y := by
+  simp only [mulVec, dotProduct]
+  push_cast
+  calc |∑ j, (M i j : ℝ) * y j| ≤ ∑ j, |(M i j : ℝ) * y j| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j, (|M i j| : ℝ) * Y := by
+        refine Finset.sum_le_sum fun j _ => ?_
+        rw [abs_mul]; push_cast; exact mul_le_mul_of_nonneg_left (hy j) (abs_nonneg _)
+    _ = (∑ j, (|M i j| : ℝ)) * Y := by rw [Finset.sum_mul]
+    _ ≤ Λ * Y := mul_le_mul_of_nonneg_right (by push_cast at hM ⊢; exact hM i) hY
+
+/-- Entries of `c^m y` grow at most like `Λ^|m|`. -/
+lemma coxPow_mulVec_le {U : Mat n} (hU : IsUnitri U) {Λ Y : ℝ} (hΛ : 0 ≤ Λ)
+    (h1 : ∀ i, ∑ j, (|coxPow hU 1 i j| : ℝ) ≤ Λ) (h2 : ∀ i, ∑ j, (|coxPow hU (-1) i j| : ℝ) ≤ Λ)
+    (hY : 0 ≤ Y) {y : Vec n} (hy : ∀ j, (|y j| : ℝ) ≤ Y) (m : ℤ) (i : Fin n) :
+    (|(coxPow hU m *ᵥ y) i| : ℝ) ≤ Λ ^ m.natAbs * Y := by
+  have key : ∀ (e : ℤ), (e = 1 ∨ e = -1) → ∀ k : ℕ, ∀ i,
+      (|(coxPow hU (e * k) *ᵥ y) i| : ℝ) ≤ Λ ^ k * Y := by
+    intro e he k
+    induction k with
+    | zero => intro i; simp [coxPow, hy i]
+    | succ k ih =>
+      intro i
+      have hsplit : coxPow hU (e * ((k + 1 : ℕ) : ℤ)) = coxPow hU e * coxPow hU (e * k) := by
+        rw [← coxPow_add]; congr 1; push_cast; ring
+      rw [hsplit, ← mulVec_mulVec, pow_succ, mul_comm (Λ ^ k) Λ, mul_assoc]
+      refine abs_mulVec_le _ ?_ (by positivity) ih i
+      rcases he with rfl | rfl
+      · exact h1
+      · exact h2
+  rcases Int.natAbs_eq m with hm | hm
+  · have := key 1 (Or.inl rfl) m.natAbs i; rw [one_mul, ← hm] at this; exact this
+  · have := key (-1) (Or.inr rfl) m.natAbs i
+    rw [neg_one_mul, ← hm] at this; exact this
+
+lemma quiverOfGram_companion {Q : Mat n} (hskew : IsSkew Q) : quiverOfGram (companion Q) = Q := by
+  ext a b
+  unfold quiverOfGram companion
+  rcases lt_trichotomy a b with h | rfl | h
+  · simp [h, ne_of_lt h]
+  · simp; have := hskew a a; omega
+  · simp [h, not_lt_of_gt h, ne_of_gt h, (ne_of_lt h).symm]; have := hskew a b; omega
+
+/-- Weights from the trace bound. -/
+lemma weights_le {Q : Mat n} (hskew : IsSkew Q) {T : ℕ}
+    (hsum : ∑ i, ∑ j, (if i < j then Q i j ^ 2 else 0) ≤ (T : ℤ)) (i j : Fin n) :
+    |Q i j| ≤ T := by
+  have hnn : ∀ i j : Fin n, 0 ≤ (if i < j then Q i j ^ 2 else 0) := by
+    intro i j; split_ifs <;> positivity
+  have hone : ∀ i j : Fin n, i < j → Q i j ^ 2 ≤ T := by
+    intro i j hij
+    have h1 : (if i < j then Q i j ^ 2 else 0) ≤ ∑ j', (if i < j' then Q i j' ^ 2 else 0) :=
+      Finset.single_le_sum (fun j' _ => hnn i j') (Finset.mem_univ j)
+    have h2 : (∑ j', (if i < j' then Q i j' ^ 2 else 0)) ≤
+        ∑ i', ∑ j', (if i' < j' then Q i' j' ^ 2 else 0) :=
+      Finset.single_le_sum (f := fun i' => ∑ j', (if i' < j' then Q i' j' ^ 2 else 0))
+        (fun i' _ => Finset.sum_nonneg fun j' _ => hnn i' j') (Finset.mem_univ i)
+    rw [if_pos hij] at h1
+    linarith
+  have habs : ∀ x : ℤ, |x| ≤ x ^ 2 := by
+    intro x; rcases abs_cases x with ⟨h, -⟩ | ⟨h, -⟩ <;> nlinarith [abs_nonneg x]
+  rcases lt_trichotomy i j with h | rfl | h
+  · exact (habs _).trans (hone i j h)
+  · have := hskew i i; have : Q i i = 0 := by omega
+    rw [this]; simp
+  · have hs := hskew i j
+    rw [show Q i j = -Q j i by omega, abs_neg]
+    exact (habs _).trans (hone j i h)
+
+/-- **The window, in real numbers.** If `ρ^{2M} κ > ρ²`, then `ρ^{2m} p - A q` has the sign of
+`p` for `m ≥ M` and the sign of `-q` for `m ≤ -M`. -/
+lemma window_real {ρ κ p q Mp Mm A : ℝ} (hρ : 1 < ρ) (hκ : 0 < κ) (hMp : 0 < Mp) (hMm : 0 < Mm)
+    (hp1 : |p| ≤ Mp) (hp2 : κ * Mp ≤ |p|) (hq1 : |q| ≤ Mm) (hq2 : κ * Mm ≤ |q|)
+    (hA1 : Mp / Mm ≤ A) (hA2 : A < ρ ^ 2 * (Mp / Mm)) {M : ℕ} (hM : ρ ^ 2 < κ * ρ ^ (2 * M)) :
+    (∀ m : ℤ, (M : ℤ) ≤ m → (0 < ρ ^ (2 * m) * p - A * q ↔ 0 < p)) ∧
+    (∀ m : ℤ, m ≤ -(M : ℤ) → (0 < ρ ^ (2 * m) * p - A * q ↔ q < 0)) := by
+  have hρ0 : 0 < ρ := by linarith
+  have hA0 : 0 < A := lt_of_lt_of_le (div_pos hMp hMm) hA1
+  have hAq : A * |q| < ρ ^ 2 * Mp := by
+    calc A * |q| ≤ A * Mm := mul_le_mul_of_nonneg_left hq1 hA0.le
+      _ < ρ ^ 2 * (Mp / Mm) * Mm := mul_lt_mul_of_pos_right hA2 hMm
+      _ = ρ ^ 2 * Mp := by field_simp
+  have hAq' : κ * Mp ≤ A * |q| := by
+    calc κ * Mp = Mp / Mm * (κ * Mm) := by field_simp
+      _ ≤ A * |q| := mul_le_mul hA1 hq2 (by positivity) hA0.le
+  have hpow : ∀ m : ℤ, (M : ℤ) ≤ m → ρ ^ (2 * (M : ℤ)) ≤ ρ ^ (2 * m) := fun m hm =>
+    zpow_le_zpow_right₀ hρ.le (by omega)
+  have hM' : ρ ^ 2 < κ * ρ ^ (2 * (M : ℤ)) := by
+    rw [show (2 * (M : ℤ)) = ((2 * M : ℕ) : ℤ) by push_cast; ring, zpow_natCast]; exact hM
+  constructor
+  · intro m hm
+    have hbig : A * |q| < ρ ^ (2 * m) * |p| := by
+      calc A * |q| < ρ ^ 2 * Mp := hAq
+        _ < κ * ρ ^ (2 * (M : ℤ)) * Mp := mul_lt_mul_of_pos_right hM' hMp
+        _ = ρ ^ (2 * (M : ℤ)) * (κ * Mp) := by ring
+        _ ≤ ρ ^ (2 * m) * |p| :=
+            mul_le_mul (hpow m hm) hp2 (by positivity) (zpow_pos hρ0 _).le
+    have hp0 : p ≠ 0 := by
+      intro h; rw [h, abs_zero] at hp2; nlinarith
+    have hz := zpow_pos hρ0 (2 * m)
+    constructor
+    · intro h
+      by_contra hp; push Not at hp
+      have : p < 0 := lt_of_le_of_ne hp hp0
+      rw [abs_of_neg this] at hbig
+      have : -(A * q) ≤ A * |q| := by
+        rw [← mul_neg]; exact mul_le_mul_of_nonneg_left (neg_le_abs q) hA0.le
+      nlinarith
+    · intro hp
+      rw [abs_of_pos hp] at hbig
+      have : A * q ≤ A * |q| := mul_le_mul_of_nonneg_left (le_abs_self q) hA0.le
+      linarith
+  · intro m hm
+    have hsmall : ρ ^ (2 * m) * |p| < A * |q| := by
+      have h1 : ρ ^ (2 * m) ≤ ρ ^ (-(2 * (M : ℤ))) := zpow_le_zpow_right₀ hρ.le (by omega)
+      have h2 : ρ ^ (-(2 * (M : ℤ))) * Mp < κ * Mp := by
+        rw [_root_.zpow_neg]
+        have hpos : 0 < ρ ^ (2 * (M : ℤ)) := zpow_pos hρ0 _
+        have h3 : 1 < κ * ρ ^ (2 * (M : ℤ)) := by nlinarith
+        rw [inv_mul_lt_iff₀ hpos]; nlinarith
+      calc ρ ^ (2 * m) * |p| ≤ ρ ^ (-(2 * (M : ℤ))) * Mp :=
+            mul_le_mul h1 hp1 (abs_nonneg _) (zpow_pos hρ0 _).le
+        _ < κ * Mp := h2
+        _ ≤ A * |q| := hAq'
+    have hq0 : q ≠ 0 := by
+      intro h; rw [h, abs_zero] at hq2; nlinarith
+    have hz := zpow_pos hρ0 (2 * m)
+    constructor
+    · intro h
+      by_contra hq; push Not at hq
+      have : 0 < q := lt_of_le_of_ne hq (Ne.symm hq0)
+      rw [abs_of_pos this] at hsmall
+      have : ρ ^ (2 * m) * p ≤ ρ ^ (2 * m) * |p| := mul_le_mul_of_nonneg_left (le_abs_self p) hz.le
+      linarith
+    · intro hq
+      rw [abs_of_neg hq] at hsmall
+      have : ρ ^ (2 * m) * (-|p|) ≤ ρ ^ (2 * m) * p := mul_le_mul_of_nonneg_left (neg_abs_le p) hz.le
+      linarith
+
+end QuiverMutation

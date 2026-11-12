@@ -153,19 +153,21 @@ lemma det_eq_one_of_unitri {V : Mat n} (hV : IsUnitri V) : V.det = 1 := by
   rw [det_of_upperTriangular (fun i j hij => hV.lower i j hij)]
   simp [hV.diag]
 
-/-- **Theorem A (algorithmic form).** -/
-theorem theoremA {B : Mat n} (hB : IsSkew B) (σ : Equiv.Perm (Fin n)) {γ : Fin n → Vec n}
-    (hγ : Reachable (companionAt B σ + (companionAt B σ)ᵀ) γ) (π : Equiv.Perm (Fin n))
+/-- **Theorem A**, core: the explicit certificate, given that the `r k` are real roots. -/
+theorem theoremA_core {B : Mat n} (hB : IsSkew B) (σ : Equiv.Perm (Fin n)) {γ : Fin n → Vec n}
+    (π : Equiv.Perm (Fin n))
     (hG1 : IsUnitri ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π)))
     (hG2 : ∀ a b, a < b → ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π)) a b ≤ 0)
     (m g : ℤ) (hg : g = 1 ∨ g = -1) (r : Fin n → Vec n)
     (hr : ∀ k, colMat (γ ∘ π) *ᵥ r k =
       g • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k))
     (hne : ∀ k, r k ≠ 0) (hsc : ∀ k, Nonneg (r k) ∨ Nonpos (r k))
-    (hst : StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1)) :
-    ∃ (ks : List (Fin n)) (π' : Equiv.Perm (Fin n)),
-      mutateSeq ks (quiverOfGram ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π))) =
-        relabel π' B := by
+    (hst : StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1))
+    (hroots : ∀ k, IsRealRoot
+      (cartan (quiverOfGram ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π)))) (r k)) :
+    ∃ τ : Equiv.Perm (Fin n), (Certificate.mk
+      (quiverOfGram ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π))) (r ∘ τ)
+      (τ.trans σ)).Valid B := by
   -- notation
   set U := companionAt B σ with hUdef
   have hU : IsUnitri U := companion_isUnitri (relabel σ B)
@@ -206,37 +208,6 @@ theorem theoremA {B : Mat n} (hB : IsSkew B) (σ : Equiv.Perm (Fin n)) {γ : Fin
     simp only at this
     rw [show Pinv *ᵥ (P *ᵥ r k) = r k by rw [mulVec_mulVec, hPinvP, one_mulVec], mulVec_smul] at this
     exact this
-  -- (1) the `r k` are real roots of `B0`
-  have hinv := hγ.moveInv hS
-  have htransW : ∀ N, IsWgen S γ N → IsW (cartan B0) (Pinv * N * P) := by
-    intro N hN
-    refine hN.induction_mem (P := fun N => IsW (cartan B0) (Pinv * N * P)) ?_ ?_ ?_
-    · show IsW (cartan B0) (Pinv * 1 * P); rw [Matrix.mul_one, hPinvP]; exact .one
-    · intro X Y hX hY
-      simp only at hX hY ⊢
-      have : Pinv * (X * Y) * P = (Pinv * X * P) * (Pinv * Y * P) := by
-        simp only [Matrix.mul_assoc]; rw [← Matrix.mul_assoc P Pinv, hPP, Matrix.one_mul]
-      rw [this]; exact hX.comp hY
-    · intro l
-      show IsW (cartan B0) (Pinv * reflMat S (γ l) * P)
-      have hl : γ l = P *ᵥ simple (π.symm l) := by rw [hPe]; simp
-      rw [hl, reflMat_transport hiso hPP]
-      exact isW_simple _
-  have hroot_transport : ∀ v, IsRealRoot S v → IsRealRoot (cartan B0) (Pinv *ᵥ v) := by
-    intro v hv
-    obtain ⟨M, i, hM, rfl⟩ := isRealRoot_iff_exists.1 hv
-    obtain ⟨M', l, ε, hM', hε, hk⟩ := hinv.simple_eq i
-    have hN : IsWgen S γ (M * M') := (hγ.isWgen_iff hS).2 (hM.comp (hinv.gen_isW M' hM'))
-    have hl : γ l = P *ᵥ simple (π.symm l) := by rw [hPe]; simp
-    have : Pinv *ᵥ (M *ᵥ simple i) =
-        ε • ((Pinv * (M * M') * P) *ᵥ simple (π.symm l)) := by
-      rw [hk, hl, mulVec_smul, mulVec_smul, mulVec_mulVec, mulVec_mulVec, mulVec_mulVec]
-      simp only [Matrix.mul_assoc]
-    rw [this]
-    exact smul_pm_isRealRoot hS0' hε ((htransW _ hN).isRealRoot (.simple _))
-  have hroots : ∀ k, IsRealRoot (cartan B0) (r k) := by
-    intro k; rw [hrk k]
-    exact smul_pm_isRealRoot hS0' hg (hroot_transport _ (hcm.isRealRoot (.simple k)))
   -- the bilinear forms
   have hbilS0 : ∀ a b, bil (cartan B0) (r a) (r b) = U a b + U b a := by
     intro a b
@@ -368,6 +339,93 @@ theorem theoremA {B : Mat n} (hB : IsSkew B) (σ : Equiv.Perm (Fin n)) {γ : Fin
     · change ((List.finRange n).map ((fun k => reflMat (cartan B0) (r k)) ∘ τ)).prod = _
       rw [hτprod _ hcomm]; exact hcox
     · intro a b; exact hexch (τ a) (τ b)
-  exact hvalid.exists_seed
+  exact ⟨τ, hvalid⟩
+
+/-- **Theorem A (algorithmic form).** -/
+theorem theoremA {B : Mat n} (hB : IsSkew B) (σ : Equiv.Perm (Fin n)) {γ : Fin n → Vec n}
+    (hγ : Reachable (companionAt B σ + (companionAt B σ)ᵀ) γ) (π : Equiv.Perm (Fin n))
+    (hG1 : IsUnitri ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π)))
+    (hG2 : ∀ a b, a < b → ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π)) a b ≤ 0)
+    (m g : ℤ) (hg : g = 1 ∨ g = -1) (r : Fin n → Vec n)
+    (hr : ∀ k, colMat (γ ∘ π) *ᵥ r k =
+      g • (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k))
+    (hne : ∀ k, r k ≠ 0) (hsc : ∀ k, Nonneg (r k) ∨ Nonpos (r k))
+    (hst : StOk (companionAt B σ) (fun k => if Nonneg (r k) then 1 else -1)) :
+    ∃ (ks : List (Fin n)) (π' : Equiv.Perm (Fin n)),
+      mutateSeq ks (quiverOfGram ((colMat (γ ∘ π))ᵀ * companionAt B σ * colMat (γ ∘ π))) =
+        relabel π' B := by
+  -- notation
+  set U := companionAt B σ with hUdef
+  have hU : IsUnitri U := companion_isUnitri (relabel σ B)
+  set S := U + Uᵀ
+  have hS : IsCartanLike S := isCartanLike_symm_of_unitri hU
+  set P := colMat (γ ∘ π)
+  set G := Pᵀ * U * P
+  set B0 := quiverOfGram G
+  have hB0skew : IsSkew B0 := quiverOfGram_isSkew G
+  have hB0up : UpperLabelled B0 := quiverOfGram_upper hG2
+  have hcompB0 : companion B0 = G := companion_quiverOfGram hG1
+  have hS0 : cartan B0 = G + Gᵀ := by rw [cartan_eq_companion_add hB0skew hB0up, hcompB0]
+  have hS0' : IsCartanLike (cartan B0) := isCartanLike_cartan hB0skew
+  have hiso : Pᵀ * S * P = cartan B0 := by
+    rw [hS0]; simp only [S, Matrix.mul_add, Matrix.add_mul, G, transpose_mul, transpose_transpose,
+      Matrix.mul_assoc]
+  -- `P` is invertible
+  have hdetP : IsUnit P.det := by
+    have h1 : G.det = 1 := det_eq_one_of_unitri hG1
+    have h2 : U.det = 1 := det_eq_one_of_unitri hU
+    simp only [G, det_mul, det_transpose, h2, mul_one] at h1
+    exact IsUnit.of_mul_eq_one _ h1
+  set Pinv := P⁻¹
+  have hPP : P * Pinv = 1 := mul_nonsing_inv P hdetP
+  have hPinvP : Pinv * P = 1 := nonsing_inv_mul P hdetP
+  have hPe : ∀ a, P *ᵥ simple a = γ (π a) := fun a => colMat_mulVec_simple _ a
+  -- `c^m`
+  set c := reflProd S simple
+  set cm := coxPow hU m
+  set cmi := coxPow hU (-m)
+  have hcm : IsW S cm := isW_coxPow hU m
+  obtain ⟨hcmi_cm, hcm_cmi⟩ := coxPow_inv hU m
+  set w : Fin n → Vec n := fun k => cm *ᵥ simple k
+  have hr' : ∀ k, P *ᵥ r k = g • (cm *ᵥ simple k) := hr
+  have hrk : ∀ k, r k = g • (Pinv *ᵥ w k) := by
+    intro k
+    have := congrArg (Pinv *ᵥ ·) (hr' k)
+    simp only at this
+    rw [show Pinv *ᵥ (P *ᵥ r k) = r k by rw [mulVec_mulVec, hPinvP, one_mulVec], mulVec_smul] at this
+    exact this
+  -- (1) the `r k` are real roots of `B0`
+  have hinv := hγ.moveInv hS
+  have htransW : ∀ N, IsWgen S γ N → IsW (cartan B0) (Pinv * N * P) := by
+    intro N hN
+    refine hN.induction_mem (P := fun N => IsW (cartan B0) (Pinv * N * P)) ?_ ?_ ?_
+    · show IsW (cartan B0) (Pinv * 1 * P); rw [Matrix.mul_one, hPinvP]; exact .one
+    · intro X Y hX hY
+      simp only at hX hY ⊢
+      have : Pinv * (X * Y) * P = (Pinv * X * P) * (Pinv * Y * P) := by
+        simp only [Matrix.mul_assoc]; rw [← Matrix.mul_assoc P Pinv, hPP, Matrix.one_mul]
+      rw [this]; exact hX.comp hY
+    · intro l
+      show IsW (cartan B0) (Pinv * reflMat S (γ l) * P)
+      have hl : γ l = P *ᵥ simple (π.symm l) := by rw [hPe]; simp
+      rw [hl, reflMat_transport hiso hPP]
+      exact isW_simple _
+  have hroot_transport : ∀ v, IsRealRoot S v → IsRealRoot (cartan B0) (Pinv *ᵥ v) := by
+    intro v hv
+    obtain ⟨M, i, hM, rfl⟩ := isRealRoot_iff_exists.1 hv
+    obtain ⟨M', l, ε, hM', hε, hk⟩ := hinv.simple_eq i
+    have hN : IsWgen S γ (M * M') := (hγ.isWgen_iff hS).2 (hM.comp (hinv.gen_isW M' hM'))
+    have hl : γ l = P *ᵥ simple (π.symm l) := by rw [hPe]; simp
+    have : Pinv *ᵥ (M *ᵥ simple i) =
+        ε • ((Pinv * (M * M') * P) *ᵥ simple (π.symm l)) := by
+      rw [hk, hl, mulVec_smul, mulVec_smul, mulVec_mulVec, mulVec_mulVec, mulVec_mulVec]
+      simp only [Matrix.mul_assoc]
+    rw [this]
+    exact smul_pm_isRealRoot hS0' hε ((htransW _ hN).isRealRoot (.simple _))
+  have hroots : ∀ k, IsRealRoot (cartan B0) (r k) := by
+    intro k; rw [hrk k]
+    exact smul_pm_isRealRoot hS0' hg (hroot_transport _ (hcm.isRealRoot (.simple k)))
+  obtain ⟨τ, hv⟩ := theoremA_core hB σ π hG1 hG2 m g hg r hr hne hsc hst hroots
+  exact hv.exists_seed
 
 end QuiverMutation
