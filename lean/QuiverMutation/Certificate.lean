@@ -66,6 +66,27 @@ theorem Certificate.Valid.exists_seed {c : Certificate n} {B : Mat n} (h : c.Val
   rw [h.exchange, ← hi, ← hj]
   rfl
 
+/-- `exists_seed`, recording that the `C`-matrix of the seed consists of the rows of the
+certificate. -/
+theorem Certificate.Valid.exists_seed_C {c : Certificate n} {B : Mat n} (h : c.Valid B) :
+    ∃ (ks : List (Fin n)) (π : Equiv.Perm (Fin n)), mutateSeq ks c.B0 = relabel π B ∧
+      ∀ i j, ∃ a, (seedOf c.B0 ks).C i j = c.r a i := by
+  obtain ⟨ks, ℓ, hℓ⟩ := (speyerThomas c.B0 h.skew h.upper c.r).2
+    ⟨h.roots, h.obtuse, 1, by simpa using h.posFirst, by simpa using h.coxeter⟩
+  have hNZ := exchange_eq_cT_mul_mul_c c.B0 h.skew h.upper ks
+  refine ⟨ks, ℓ.symm.trans c.σ, ?_, fun i j => ⟨ℓ.symm j, ?_⟩⟩
+  · ext i j
+    have hi := hℓ (ℓ.symm i)
+    have hj := hℓ (ℓ.symm j)
+    simp only [Equiv.apply_symm_apply] at hi hj
+    rw [← seedOf_B, hNZ, transpose_mul_mul_apply, relabel_apply]
+    simp only [Equiv.trans_apply]
+    rw [h.exchange, ← hi, ← hj]
+    rfl
+  · have := hℓ (ℓ.symm j)
+    simp only [Equiv.apply_symm_apply] at this
+    rw [← this]; rfl
+
 /-- **Theorem A (direct form), corollary.** A quiver with a valid certificate is
 mutation-acyclic. -/
 theorem Certificate.Valid.mutationAcyclic {c : Certificate n} {B : Mat n} (h : c.Valid B) :
