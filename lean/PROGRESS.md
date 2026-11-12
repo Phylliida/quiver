@@ -9,9 +9,10 @@ operation counts (`alg:bounded`, `thm:explicit`, which need a cost model) and th
 axis walk (`alg:walk`; the walk itself and Theorem B′ are formalized). The only remaining claim
 axiom is `tauShift`, used by Theorem B alone; Theorem B′, Theorem D (`decideMA_iff`) and Theorem M
 use literature axioms only (`AXIOMS.md`). Of the results added later by other sessions, `gset`,
-`swap`, `fold`, `rays`, `depth`, `reject`, Theorem P, `cor:Lambda` (1)–(2), `anyclass` and `cor:R2` are
-formalized (§7 from two Fomin–Neville/Neville literature axioms, `ProperOrders.lean`); `cor:6n4` and
-`prop:lowerbound` are not.
+`swap`, `fold`, `rays`, `depth`, `reject`, Theorem P, `cor:Lambda` (1)–(2), `anyclass`, `cor:R2` and
+`prop:lowerbound` (without the seed-order claim; no axioms) are formalized (§7 from two
+Fomin–Neville/Neville literature axioms, `ProperOrders.lean`); `cor:6n4` is an operation count (out of
+scope).
 
 ## §2 Background
 | Label | Statement | Lean | Status |
@@ -84,7 +85,8 @@ formalized (§7 from two Fomin–Neville/Neville literature axioms, `ProperOrder
 | `lem:fold` | depth increases under folding | `Depth.fold` (standard positive system; depth `dp` = least length of a word sending a root out of `Δ⁺`) | P (no axioms) |
 | `lem:rays` | depth along rays | `Depth.rays` — proved **without Dyer's canonical roots**: root sequence `e₀ = x'`, `e₁ = y`, `e_{k+2} = αe_{k+1} - e_k`, sign lemmas for the recurrence (`rec_pos`, `rec_neg`) and finiteness of inversion sets (`invW_finite`) | P (no axioms) |
 | `thm:depth` | depth bound for the greedy descent | `Depth.depth_step` (each greedy step `GStep` lowers `D = Σ dp_P(γ_i)`), `depth_bound` (at most `D(Γ₀) - n` steps), `dp_le_ht`; order-frame form `DerivedModel.depth_order` (greedy steps transported by `gstep_transport`): at a seed order, at most `Σ_a dp_P(L(±e_a)) - n` greedy steps | P (frame of `Q₀`: no axioms; order frame: literature) |
-| `cor:6n4`, `prop:lowerbound` | improved runtime exponent; lower bound on a family | — | not formalized |
+| `cor:6n4` | improved runtime exponent `T(B) ≤ (n(1+β))^{6n⁴}` | an operation count, like `thm:explicit` (no cost model); its mathematical ingredient, at most `Σ_a ht(w_a) - n` descent steps, is `DerivedModel.depth_order` with `dp_le_ht` | out of scope |
+| `prop:lowerbound` | the descent on the triangle `(k+2, 2, k)` takes `≥ k/2` steps | `LowerBound.lean`: `triK`, `triK_mutationAcyclic` (even `k`; one mutation lowers `k` by two, `mutate_triK`); `triK_descent_long` (combinatorial core: with `x_j = e₁ - jδ`, while `2(t+1) ≤ k` the only admissible move is `x_t ↦ x_{t+2}`); `lowerbound` (eigenfunctionals `λ±` for `ρ = 3+2√2` with the algorithm's relative sign, `s² \|λ₊(e₀)\| > \|λ₋(e₀)\|`: every run that stops after `t` steps has `k ≤ 2t+1`; the eigenvectors are explicit in `ℚ(√2)`, `triK_eigen_form`); `lowerbound_solver` (with the solver's normalization by adjugate rows, `\|λ₊(e₀)\| = \|λ₋(e₀)\| = (ρ-1)²`, so the condition is the writeup's `s > 1`). Not formalized: that `σ = (0,1,2)` is a seed order | P (no axioms) / partial |
 | `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
 | `thm:P` | Theorem P, corollary form: every order making `C_tᵀU₀C_t` unitriangular (in particular every seed order) lies in `Λ(B^t)` | `thmP` (+ `IsChordlessCycle`, `wind`, `InLambda`; `wind_congr`: winding numbers depend only on the relative order of joined vertices; `opos_lt_iff_companion` and `wind_eq_of_companion` = the proof of [Ne, Lemma 4.7]: for joined `v, w`, `v` precedes `w` iff `u_vw ≠ 0`). Total properness itself is not defined; the statement `σ ∈ Λ(B^t)` is what the algorithm uses | P (axiom `neville_fn`) |
 | `cor:Lambda` (1), (2) | `Λ(B) ≠ ∅` for mutation-acyclic `B`; exchanging adjacent unjoined vertices preserves `Λ(B)` | `lambda_nonempty`, `InLambda.swap` (+ `InLambda.of_relabel`) | P (`swap`: no axioms) |

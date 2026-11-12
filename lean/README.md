@@ -48,6 +48,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `neville_fn`, `speyerThomas`, `igusaSchiffler` (`swap`: none) |
 | `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature (incl. `fn_wiggle`) |
 | `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature (incl. `fn_wiggle`) |
+| `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -64,6 +65,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Examples.lean`: the §3.3 certificate.
 * `Coxeter.lean`: Lemma `coxeter`.
 * `Trace.lean`: Lemma `trace`.
+* `LowerBound.lean`: Proposition `lowerbound` (explicit eigenvectors in `ℚ(√2)`, combinatorial descent analysis).
 * `ProperOrders.lean`: §7 — chordless cycles, winding numbers, `Λ(B)`; the axioms `neville_fn` and `fn_wiggle`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
 
 ## Representation

@@ -43,3 +43,7 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.anyclass_lambda
 #print axioms QuiverMutation.isTransport_of_inLambda'
 #print axioms QuiverMutation.corR2
+#print axioms QuiverMutation.triK_mutationAcyclic
+#print axioms QuiverMutation.triK_descent_long
+#print axioms QuiverMutation.lowerbound
+#print axioms QuiverMutation.lowerbound_solver

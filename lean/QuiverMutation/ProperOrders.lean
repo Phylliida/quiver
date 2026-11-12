@@ -225,7 +225,7 @@ lemma colMat_neg_comp {n : ℕ} (Γ : Fin n → Vec n) (σ : Equiv.Perm (Fin n))
   ext r c; simp [colMat]
 
 lemma gram_neg {n : ℕ} (U C : Mat n) : (-C)ᵀ * U * (-C) = Cᵀ * U * C := by
-  simp [Matrix.transpose_neg, Matrix.neg_mul, Matrix.mul_neg]
+  simp [Matrix.transpose_neg]
 
 namespace DerivedModel
 
