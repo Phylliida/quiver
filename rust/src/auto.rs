@@ -1206,21 +1206,30 @@ impl Task {
     }
 }
 
-/// test knob (native only): MA_AUTO_SKIP=vortex,sub3,comb skips the named early filters, so that tests reach the
-/// scheduler, the c-vector certificates and the late filters (tests/run_py_auto.py monkeypatches the same steps)
-fn skip(name: &str) -> bool {
-    thread_local! {
-        static SKIP: String = std::env::var("MA_AUTO_SKIP").unwrap_or_default();
-    }
-    SKIP.with(|s| s.split(',').any(|x| x == name))
+thread_local! {
+    /// test knobs: (MA_AUTO_SKIP, MA_AUTO_LATE) from the environment (native), or set by `set_test_knobs` (WASM tests)
+    static KNOBS: std::cell::RefCell<(String, u64)> = std::cell::RefCell::new((
+        std::env::var("MA_AUTO_SKIP").unwrap_or_default(),
+        std::env::var("MA_AUTO_LATE").ok().and_then(|v| v.parse().ok()).unwrap_or(4000),
+    ));
 }
 
-/// test knob (native only): MA_AUTO_LATE=N runs the late filters after N instead of 4000 descent steps
+/// set the test knobs (for the WebAssembly tests, which have no environment): `skip` as in MA_AUTO_SKIP, `late` as in
+/// MA_AUTO_LATE (None: 4000)
+pub fn set_test_knobs(skip: &str, late: Option<u64>) {
+    KNOBS.with(|k| *k.borrow_mut() = (skip.to_string(), late.unwrap_or(4000)));
+}
+
+/// test knob: MA_AUTO_SKIP=vortex,sub3,comb skips the named early filters, so that tests reach SELECT, the c-vector
+/// certificates and the late filters; adding `select` skips SELECT, so the class search runs (tests/run_py_auto.py
+/// monkeypatches the same steps)
+fn skip(name: &str) -> bool {
+    KNOBS.with(|k| k.borrow().0.split(',').any(|x| x == name))
+}
+
+/// test knob: MA_AUTO_LATE=N runs the late filters after N instead of 4000 descent steps
 fn late_filters_after() -> u64 {
-    thread_local! {
-        static LATE: u64 = std::env::var("MA_AUTO_LATE").ok().and_then(|v| v.parse().ok()).unwrap_or(4000);
-    }
-    LATE.with(|l| *l)
+    KNOBS.with(|k| k.borrow().1)
 }
 
 const CHUNK: u64 = 32;

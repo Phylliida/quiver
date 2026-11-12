@@ -83,3 +83,13 @@
   n up to 24): 0 mismatches.
 - Coordinator: Python 19f15b0 (dominance=False requires f'(rho) != 0). Ported in Ctx::spectral; regenerating ALL refs
   (Python md5 2a5e3b11...).
+- 19f15b0 refs: 12 skip / 14 late cases changed s (extra sign refines rho), answers same; Rust 0 diffs on 9 sets
+  (added tails). Committed f7adb07. NEXT: extra random n=11..16 skip-comb set (scratch), MA_CHECK/MA_SLOW_DESCENT,
+  musl + WASM builds, node/CDP tests, timings.
+- extra set (scratch extra/cases_big.jsonl, 297 random n=8..16, MA_AUTO_SKIP=comb): Rust == Python (0 diffs).
+  dist rebuilt (musl static-pie, md5 27b2bee6...), selftest 49/49 auto/all/proper, check_auto 9/9 sets 0 diffs;
+  MA_CHECK=1 / MA_SLOW_DESCENT=1 on skip/late/tails 0 diffs. NEXT: WASM.
+- WASM: added set_test_knobs (auto.rs KNOBS thread_local, wasm.rs export, run_wasm.js passes MA_AUTO_SKIP/LATE and
+  prints stats). Node (MA_JS = phylliida HEAD copy of mutationAcyclic.js, since another agent edits the live file):
+  0 diffs incl. stats on all 9 sets. Site wasm copied (bg.wasm a5f550ee..., js 4f4c3c51...). dist 188b1a4d...,
+  selftest 49/49 x3, check_auto 9/9 0 diffs. NEXT: CDP quiver3 test, timings.

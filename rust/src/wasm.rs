@@ -62,6 +62,13 @@ pub fn selftest_ok() -> bool {
     selftest(false, &Orders::Auto)
 }
 
+/// Test knobs (tests/run_wasm.js): `skip` as the native MA_AUTO_SKIP (e.g. "vortex,sub3,comb"), `late` as
+/// MA_AUTO_LATE (negative: the default 4000). Not used by the page.
+#[wasm_bindgen]
+pub fn set_test_knobs(skip: &str, late: i32) {
+    crate::auto::set_test_knobs(skip, if late < 0 { None } else { Some(late as u64) });
+}
+
 #[wasm_bindgen]
 pub fn engine_version() -> String {
     format!("mutation-acyclic {} (Rust/WebAssembly)", env!("CARGO_PKG_VERSION"))
