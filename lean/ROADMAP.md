@@ -9,7 +9,7 @@ LaTeX labels in `../writeup/acyclicity.tex`.
 * Theorem A in direct form (certificate ⇒ mutation-acyclic).
 * A Boolean checker, proved sound (no extra axioms) and complete (Kac positivity).
 * The §3.3 example, kernel-checked.
-* Theorem D in the form "bounded certificate search decides mutation-acyclicity" (from the literature axioms and `spectral_dominant`).
+* Theorem D in the form "bounded certificate search decides mutation-acyclicity" (from literature axioms only).
 * Lemma `coxeter` (standard-basis form `V (s_1⋯s_n) = -Vᵀ`, and preservation of `χ_V`), and
   `Φ = -U₀⁻¹U₀ᵀ` for the Speyer–Thomas Coxeter element.
 * Lemma `trace`.
@@ -24,8 +24,8 @@ LaTeX labels in `../writeup/acyclicity.tex`.
 5. Kac positivity (`realRoot_nonneg_or_nonpos`) via Humphreys §5.4 (dihedral subgroups).
 
 ## Replacing `smallSeed` by finer axioms — done (2026-11-12)
-`smallSeed` is now the theorem in `SmallSeed.lean` (see `PROGRESS.md`). Remaining claim axioms:
-`spectral_dominant` (strict dominance of `ρ` for quivers with cycles) and `tauShift` (only used by
+`smallSeed` is now the theorem in `SmallSeed.lean` and `spectral_dominant` the theorem in
+`Dominance.lean` (see `PROGRESS.md`). The only remaining claim axiom is `tauShift` (only used by
 Theorem B, not by Theorem B′ or Theorem D).
 
 ## Long term

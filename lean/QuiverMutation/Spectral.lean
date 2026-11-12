@@ -110,13 +110,6 @@ there are eigenvectors `y^±` with positive coordinates for `ρ^{±1}`. -/
 axiom spectralData_nonempty {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
     (hconn : IsConnected B) (hwild : IsWild B) : Nonempty (SpectralData B)
 
-/-- **(H5), strict dominance** (writeup §2.3: A'Campo, Invent. Math. 33 (1976), for bipartite
-orientations of trees, hence for all trees; **for quivers with cycles we found no reference** —
-this is a claim, checked numerically on all test quivers). -/
-axiom spectral_dominant {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (μ : ℂ)
-    (hμ : (coxPoly ℂ B).IsRoot μ) (hne : μ ≠ (sd.ρ : ℂ)) : ‖μ‖ < sd.ρ
-
 /-! ### Classes of projectives and of the transjective component -/
 
 /-- `[P_i]`: the vector with `χ₀([P_i], x) = x_i`, i.e. `U₀ᵀ [P_i] = e_i`. -/

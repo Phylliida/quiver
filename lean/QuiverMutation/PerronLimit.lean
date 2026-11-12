@@ -1,5 +1,6 @@
 import QuiverMutation.Spectral
 import QuiverMutation.DominantLimit
+import QuiverMutation.Dominance
 
 /-!
 # Lemma `perron`(d): the dominant term of `Φ^k`

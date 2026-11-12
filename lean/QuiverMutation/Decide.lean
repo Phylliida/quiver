@@ -11,7 +11,7 @@ checker on each. It is hopelessly slow, but it is a decision procedure:
 
 * a `true` answer is correct by Theorem A (axioms `speyerThomas`, `exchange_eq_cT_mul_mul_c`);
 * a mutation-acyclic quiver gets the answer `true` by `smallSeed` (writeup Theorem D, proved in
-  `SmallSeed.lean` from the literature axioms and the claim `spectral_dominant`)
+  `SmallSeed.lean` from literature axioms only)
   together with the "only if" half of `speyerThomas`, `exchange_eq_cT_mul_mul_c` and
   `realRoot_nonneg_or_nonpos` (completeness of the checker).
 

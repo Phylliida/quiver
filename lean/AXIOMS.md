@@ -24,6 +24,12 @@ with its source below.
 | `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
 | `spectralData_nonempty` | (H5): `ρ > 1` is a simple root of the Coxeter polynomial of maximal modulus, with positive eigenvectors (Perron–Frobenius for the Coxeter transformation: de la Peña, Takane; Ringel) | all of §5 |
 
+## Limits of preinjective classes (`Dominance.lean`)
+
+| Axiom | Source | Used by |
+|---|---|---|
+| `preinj_limit` | for a connected wild hereditary `kQ₀` and an indecomposable injective `I_i` (class `U₀⁻¹ e_i`), `ρ^{-k} Φ^k [I_i] → c y⁺` with `c > 0`. Stated (for preinjective and regular modules) in Lenzing–de la Peña, *Spectral analysis of finite dimensional algebras and singularities*, arXiv:0805.1018, §1 (ii)(e), attributed to Dlab–Ringel (Proc. AMS 83, 1981) and de la Peña–Takane (Arch. Math. 55, 1990). **We have not checked the primary sources.** | proof of `spectral_dominant` (the injective classes form a basis, so an eigenvalue `μ ≠ ρ` with `|μ| = ρ` would make `(μ/ρ)^k` converge) |
+
 ## Finite and affine type (`Axioms/FiniteType.lean`)
 
 | Axiom | Source | Used by |
@@ -51,11 +57,12 @@ How they were checked:
 
 | Axiom | Source | Status |
 |---|---|---|
-| `spectral_dominant` (`Spectral.lean`) | (H5) strict dominance of `ρ`: A'Campo for trees | **no reference for quivers with cycles**; checked numerically |
+| ~~`spectral_dominant`~~ | (H5) strict dominance of `ρ` | **now a theorem** (`Dominance.lean`, 2026-11-12) from the literature axiom `preinj_limit` below |
 | `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B (not by Theorem B′, checked by `#print axioms`) |
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, axiom `finiteType_weights`), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff` now uses `derivedModel_nonempty`, `finiteType_weights`, `igusaSchiffler`,
-`spectralData_nonempty`, `spectral_dominant` and `speyerThomas`. Every soundness result
+`decideMA_iff` now uses only literature axioms: `derivedModel_nonempty`, `finiteType_weights`,
+`igusaSchiffler`, `preinj_limit`, `spectralData_nonempty` and `speyerThomas`. The only remaining
+claim of the writeup is `tauShift`, used only by Theorem B. Every soundness result
 (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example
 `B33_mutationAcyclic`) uses only `speyerThomas`.

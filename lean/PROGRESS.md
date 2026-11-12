@@ -13,7 +13,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `thm:STrep` (a) | noncrossing exceptional sequence of a seed | — | A (planned) |
 | `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
 | (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
-| (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (**claim**, unsourced for cycles) | A / C |
+| (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (theorem, `Dominance.lean`, from the literature axiom `preinj_limit`) | A |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P  |
 | `thm:dyer` | Deodhar–Dyer | `dyer_simple_system` (P, for bases, via `dyer_simple_aux`); the rank-two case is no longer used | P |
@@ -52,7 +52,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 ## §6 Decidability
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`) | P (literature, `finiteType_weights`, dominance) |
+| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`) | P (literature only) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
@@ -75,6 +75,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `conj:P` | proper orders suffice | — | open (not a theorem) |
 
 ## Former axioms now proved
+* `spectral_dominant` (our claim (H5) for quivers with cycles): `Dominance.lean` (2026-11-12), from the literature axiom
+  `preinj_limit` (limits of preinjective classes; Lenzing–de la Peña survey, citing Dlab–Ringel and de la Peña–Takane).
 * `smallSeed` (our claim from Theorem D): `SmallSeed.lean` (2026-11-12). Wild case `wild_small`, finite/affine case
   `smallSeed_finite` (new literature axiom `finiteType_weights`), disconnected case by gluing (`Glue.lean`).
 * `realRoot_nonneg_or_nonpos` (Kac): `Kac.realRoot_sign` in `Kac.lean` — word length in the matrix group, parity via

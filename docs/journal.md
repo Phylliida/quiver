@@ -1481,3 +1481,5 @@ Proof sketch (all steps checked once; needs careful write-up):
   Key new files: PsiBound, StdChamber, SmallWild (wild_coords, window_real, wild_small), SmallFinite, Glue, SmallSeed, Boxes,
   Axioms/FiniteType. Route differs from writeup: no descent/walk/sep/Cauchy; standard chamber width by Liouville.
   NEXT (3): tauShift / spectral_dominant.
+- (3a) spectral_dominant: Lenzing-de la Peña survey (arXiv:0805.1018 §1(ii)(d),(e), citing Dlab-Ringel 1981 PAMS, de la Peña-Takane 1990) states lim rho^-n [tau^n X] = lambda y+ for preinjective X. NOW: Dominance.lean: literature axiom preinj_limit (injective classes U^-1 e_i), prove spectral_dominant (no other eigenvalue on |z|=rho).
+- DONE (3a): spectral_dominant is a theorem (Dominance.lean) from literature axiom preinj_limit. decideMA_iff, theoremBp, theoremM: literature only. Remaining claim: tauShift (Theorem B only). Docs updated.
