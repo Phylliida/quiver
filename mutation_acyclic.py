@@ -1338,7 +1338,7 @@ def _select(B, done, stats, N_cap, E_cap, chunk, late_filters_after):
     lam0 = winding_order(B)
     if lam0 is None: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne, FN])')
     O0 = orientation(B, lam0)
-    od0 = ExactOrder(B, linear_extension(n, O0), dominance=False); stats['select_type'] = od0.type
+    od0 = ExactOrder(B, linear_extension(n, O0), dominance=False)
     if od0.type == 'none': return done('NO', 'the Coxeter matrix of Lambda(B) has no suitable real eigenvalue > 1 (H5)')
     if od0.type == 'unit':
         if beta > 2: return done('NO', 'the Coxeter polynomial of Lambda(B) is cyclotomic but some |b_ij| > 2 (finite mutation type)')
@@ -1355,7 +1355,7 @@ def _select(B, done, stats, N_cap, E_cap, chunk, late_filters_after):
         od = ExactOrder(B, linear_extension(n, O), dominance=False)
         if not sign_test(od, lamsel(od)): return done('NO', 'Perron rule %s: the selected class fails its sign test (Theorem 1)' % tag)
         sel[tag] = od
-    od = sel['+']; stats['select_order'] = list(od.order)
+    od = sel['+']
     tasks = [(s, descent_gen(od, s, N_cap, E_cap, chunk)) for s in od.grid()]; stuckzero = 0; late_done = False
     while tasks:
         nxt = []

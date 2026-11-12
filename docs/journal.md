@@ -1521,3 +1521,8 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE DecideEquiv.lean (decideME_iff: Theorem D equivalence part). Lesson: Finset.range binder in decide gave metavariable instance answer; use Fin (N+1).
 - NOW: certify_stable (Gset.lean): beyond all thresholds the C_m sign pattern and the Certify verdict are constant (justifies the walk's stopping rule).
 - DONE certify_stable_big/small (Gset.lean).
+- NOW: ProperOrders.lean. Defs: IsChordlessCycle (Fin l -> Fin n, finRotate successor), wind, InLambda.
+  Axioms: neville_fn (Ne Lemma 5.8 + proof of Thm 1.1 + FN Cor 14.10: some order making U_t unitriangular is in Lambda(B^t));
+  fn_wiggle (FN Thm 2.14 + H1 spanned by chordless cycles: equal chordless winding numbers => OrderMove-connected).
+  Proofs: wind depends only on comparisons of joined pairs; same vertex-indexed companion => same winding numbers;
+  thmP (seed orders in Lambda); corLambda1 (MA => Lambda nonempty), corLambda2 (unjoined swap); anyclass_full.
