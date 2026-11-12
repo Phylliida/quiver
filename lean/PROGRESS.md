@@ -24,7 +24,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `alg:decide`, `alg:sub` | Decide, Spectral, StOk, SignPatterns, Descent, Certify | `DStep`/`normPos` (Descent), `StOk` (TheoremA); others — | partial |
 | `thm:soundness` | Theorem A (direct form) | `Certificate.Valid.mutationAcyclic` | P |
 | `thm:soundness` | Theorem A (algorithmic form) | `theoremA` | P (ST, Kac) |
-| `cor:class` | uniqueness of the acyclic class | — | — (needs CK2 axiom) |
+| `cor:class` | uniqueness of the acyclic class | `cor_class` (+ `MutEquiv`, `ReflEquiv`) | P (Caldero–Keller) |
 
 ## §5 Completeness
 | Label | Statement | Lean | Status |

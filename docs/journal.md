@@ -1301,3 +1301,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   DerivedModel.theoremB (E3 form). prop_descent now also exports mutation equivalence of Q_Gamma with B0.
   Axioms of theoremB: bdsw, dyer x2, IS, Kac, H5 (spectralData_nonempty), spectral_dominant, ST, tauShift (+ model D param).
 - NEXT: Cor intermediate; axis walk + Theorem B'; §6; lorentz; Cor class.
+- DONE: ReflClass.lean (IsSinkOrSource, ReflStep, ReflEquiv, MutEquiv (+symm, trans), axiom calderoKeller, cor_class).
+- NOW: Intermediate.lean: euler_T (chi0 on T objects = hom - hom[1], via T_degrees r in {-1,2}); (a) equal-u objects:
+  Hom^. = 0, orthogonal classes; (b) S'_J = S'_{u-} u J is T>=Sigma_J (Lemma section) -> slice positive system;
+  (c) simple-root lemma: positive systems differing by one sign => the root is simple; crossing gives P_{J\{j}}.
