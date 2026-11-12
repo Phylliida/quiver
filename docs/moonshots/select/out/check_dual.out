@@ -1,0 +1,5 @@
+3 {'seeds': 249, 'ok_conv1': 79, 'ok_conv2': 249, 'bad': 0, 'zratio_ok': 390, 'zratio_bad': 0, 'wild': 195}
+4 {'seeds': 262, 'ok_conv1': 45, 'ok_conv2': 262, 'bad': 0, 'zratio_ok': 524, 'zratio_bad': 0, 'wild': 262}
+5 {'seeds': 279, 'ok_conv1': 49, 'ok_conv2': 279, 'bad': 0, 'zratio_ok': 558, 'zratio_bad': 0, 'wild': 279}
+6 {'seeds': 269, 'ok_conv1': 42, 'ok_conv2': 269, 'bad': 0, 'zratio_ok': 538, 'zratio_bad': 0, 'wild': 269}
+7 {'seeds': 272, 'ok_conv1': 32, 'ok_conv2': 272, 'bad': 0, 'zratio_ok': 544, 'zratio_bad': 0, 'wild': 272}
