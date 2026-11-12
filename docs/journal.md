@@ -1538,3 +1538,11 @@ Proof sketch (all steps checked once; needs careful write-up):
 - lowerbound BUILT, axiom-free (triK_mutationAcyclic, triK_descent_long, lowerbound). Hypothesis s^2|lp0|>|lm0| instead of 's>1'; checking which normalization the writeup/solver use.
 - Solver normalization (row 0 of adj(rho I-c), rho^2 row 0 of adj(rho^-1 I - c)) gives |lm0|=|lp0|=(rho-1)^2 for all k, so condition == s>1 as in writeup. Adding corollary lowerbound_solver.
 - lowerbound_solver BUILT (axiom-free). Docs updated (PROGRESS cor:6n4 out of scope, prop:lowerbound P/partial; README). Committing.
+- Committed 112543e (lowerbound). NEXT: assess tauShift (last claim axiom): how Theorem B uses it; can a weaker form suffice or be proved (re-rooting / ST iff)?
+- tauShift assessment: needs cluster category (CT objects <-> seeds, Lemma D, tau action); only route = new literature axioms package. Deferred.
+- NEXT TARGET: prove fn_wiggle (FN Thm 2.14) combinatorially, new file Wiggle.lean. Plan:
+  eta_o(v,w) cochain (wrap indicators); wind = sum eta. Step 1 (cohomology): equal winds on chordless cycles => eta_o' - eta_o = d g (g(v)-g(w)) via cycle-splitting induction + path integration. Step 2: rotation of first vertex x adds d(1_x); choose x = o-first element of argmax g (all nbrs after it) -> move to front by swaps (same orientation), rotate, sum g decreases. Lemma A: same orientation on joined pairs => swaps (inversion count induction).
+- Wiggle step 2 basics compile (eta, eta_anti, SameOr, rotO/eta_rotO, swapO, invCount, eq_of_invCount_zero) in scratch w/W1.lean. Next: adjacent inversion + Lemma A, exists_front (cycleRange), moves_of_pot.
+- Wiggle step 2 COMPLETE in scratch (swaps_of_sameOr, exists_front, moves_of_pot). Next: step 1 (closed walks via lists: wsum, splitting at repeats/chords, list->Fin cycle conversion) then g via component roots + paths.
+- Wiggle step 1a COMPLETE in scratch w/W2.lean (wsum, cyc_sum, chord_decomp, chordless_of_list, dup_decomp, closed_walk_zero). Next: exists_potential (roots via min', paths via exists_isChain_cons_of_relationReflTransGen), then assemble Wiggle.lean (move defs from ProperOrders), replace axiom fn_wiggle by theorem.
+- fn_wiggle PROVED (Wiggle.lean, axiom-free; ~700 lines): defs moved from ProperOrders; ProperOrders now only axiom neville_fn. Full build OK, no warnings in new files. Docs updated. Committing.

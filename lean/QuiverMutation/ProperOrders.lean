@@ -1,27 +1,21 @@
-import QuiverMutation.AnyClass
+import QuiverMutation.Wiggle
 import QuiverMutation.SmallSeed
 
 /-!
 # Proper cyclic orders (writeup §7: Theorem P, Corollary `Lambda`, Proposition `anyclass`)
 
-Chordless cycles, winding numbers of linear orders [FN, Def 2.10], [Ne, (wind formula)], and
-`Λ(B)`: the orders in which every chordless cycle has winding number `1` if it is forward
-oriented, `-1` if backward oriented, `0` otherwise.
+The definitions (chordless cycles, winding numbers, `Λ(B)`) and the theorem `fn_wiggle`
+([FN, Thm 2.14], proved there) are in `Wiggle.lean`.
 
-Two literature axioms:
-* `neville_fn`: for a seed `t` of an acyclic `Q₀`, some linear order in which Neville's
-  `U_t = (A_t - B_t)/2 = C_tᵀ U₀ C_t` is unitriangular lies in `Λ(B^t)` ([Ne, Lemma 5.8 and the
-  proof of Thm 1.1]: the closure of such an order is totally proper; [FN, Cor 14.10]: chordless
-  cycles of totally proper COQs have winding numbers `±1`/`0`);
-* `fn_wiggle`: orders with equal winding numbers on all chordless cycles are related by rotations
-  and exchanges of adjacent unjoined vertices ([FN, Thm 2.14], wiggle classes are determined by
-  winding numbers, together with the fact that chordless cycles span `H₁`, as in [FN, proof of
-  Thm 14.3]).
+One literature axiom, `neville_fn`: for a seed `t` of an acyclic `Q₀`, some linear order in which
+Neville's `U_t = (A_t - B_t)/2 = C_tᵀ U₀ C_t` is unitriangular lies in `Λ(B^t)` ([Ne, Lemma 5.8
+and the proof of Thm 1.1]: the closure of such an order is totally proper; [FN, Cor 14.10]:
+chordless cycles of totally proper COQs have winding numbers `±1`/`0`).
 
-Proved from them: **Theorem P** (corollary form: every order making `U_t` unitriangular, in
+Proved from it: **Theorem P** (corollary form: every order making `U_t` unitriangular, in
 particular every seed order, lies in `Λ(B^t)`), using that equal vertex-indexed companions give equal
-winding numbers ([Ne, Lemma 4.7], proof); **Corollary `Lambda`**(1) and (2); and **Proposition
-`anyclass`** for every order of `Λ(B)`.
+winding numbers ([Ne, Lemma 4.7], proof); **Corollary `Lambda`**(1) and (2); **Proposition
+`anyclass`** for every order of `Λ(B)` (with `fn_wiggle`); and **Corollary `R2`**.
 
 [FN] S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604.
 [Ne] S. Neville, *Mutation-acyclic quivers are totally proper*, arXiv:2409.17832.
@@ -33,51 +27,12 @@ open Matrix
 
 variable {n : ℕ}
 
-/-- A chordless cycle `w 0 - w 1 - ⋯ - w (ℓ-1) - w 0` (length `ℓ ≥ 3`) of the underlying graph. -/
-structure IsChordlessCycle (B : Mat n) {ℓ : ℕ} (w : Fin ℓ → Fin n) : Prop where
-  three : 3 ≤ ℓ
-  inj : Function.Injective w
-  adj : ∀ i, B (w i) (w (finRotate ℓ i)) ≠ 0
-  chordless : ∀ i j, i ≠ j → j ≠ finRotate ℓ i → i ≠ finRotate ℓ j → B (w i) (w j) = 0
-
-/-- Forward oriented: all arrows `w i → w (i+1)`. -/
-def IsFwd (B : Mat n) {ℓ : ℕ} (w : Fin ℓ → Fin n) : Prop := ∀ i, 0 < B (w i) (w (finRotate ℓ i))
-
-/-- Backward oriented: all arrows `w (i+1) → w i`. -/
-def IsBwd (B : Mat n) {ℓ : ℕ} (w : Fin ℓ → Fin n) : Prop := ∀ i, B (w i) (w (finRotate ℓ i)) < 0
-
-instance (B : Mat n) {ℓ : ℕ} (w : Fin ℓ → Fin n) : Decidable (IsFwd B w) := by
-  unfold IsFwd; infer_instance
-
-instance (B : Mat n) {ℓ : ℕ} (w : Fin ℓ → Fin n) : Decidable (IsBwd B w) := by
-  unfold IsBwd; infer_instance
-
-/-- The position of a vertex in the linear order `o` (position `a` holds vertex `o a`). -/
-def opos (o : Equiv.Perm (Fin n)) (v : Fin n) : ℕ := (o.symm v).val
-
-/-- The winding number of a cycle in a linear order [Ne, (eq:wind formula)]. -/
-def wind (B : Mat n) (o : Equiv.Perm (Fin n)) {ℓ : ℕ} (w : Fin ℓ → Fin n) : ℤ :=
-  ∑ i, ((if 0 < B (w i) (w (finRotate ℓ i)) ∧ opos o (w (finRotate ℓ i)) < opos o (w i) then 1 else 0) -
-    (if B (w i) (w (finRotate ℓ i)) < 0 ∧ opos o (w i) < opos o (w (finRotate ℓ i)) then 1 else 0))
-
-/-- `o ∈ Λ(B)`. -/
-def InLambda (B : Mat n) (o : Equiv.Perm (Fin n)) : Prop :=
-  ∀ (ℓ : ℕ) (w : Fin ℓ → Fin n), IsChordlessCycle B w →
-    wind B o w = if IsFwd B w then 1 else if IsBwd B w then -1 else 0
-
 /-- **Neville + Fomin–Neville** ([Ne, Lemma 5.8, proof of Thm 1.1], [FN, Cor 14.10]): for a seed
 of an acyclic quiver, some order making `U_t = C_tᵀ U₀ C_t` unitriangular lies in `Λ(B^t)`. -/
 axiom neville_fn {n : ℕ} (Q0 : Mat n) (hskew : IsSkew Q0) (hup : UpperLabelled Q0)
     (ks : List (Fin n)) : ∃ o : Equiv.Perm (Fin n),
       (∀ a b, bil (companion Q0) ((seedOf Q0 ks).cvec (o a)) ((seedOf Q0 ks).cvec (o b)) =
         companionAt (seedOf Q0 ks).B o a b) ∧ InLambda (seedOf Q0 ks).B o
-
-/-- **Fomin–Neville** ([FN, Thm 2.14] and `H₁` spanned by chordless cycles): linear orders with
-equal winding numbers on all chordless cycles are related by rotations and exchanges of adjacent
-unjoined vertices. -/
-axiom fn_wiggle {m : ℕ} (B : Mat (m + 1)) (hB : IsSkew B) (o o' : Equiv.Perm (Fin (m + 1)))
-    (h : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B w → wind B o w = wind B o' w) :
-    Relation.ReflTransGen OrderMove (relabel o B) (relabel o' B)
 
 /-- Winding numbers depend only on the relative order of joined vertices. -/
 lemma wind_congr {B : Mat n} (hB : IsSkew B) {o o' : Equiv.Perm (Fin n)}

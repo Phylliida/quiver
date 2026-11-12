@@ -47,3 +47,4 @@ open QuiverMutation
 #print axioms QuiverMutation.triK_descent_long
 #print axioms QuiverMutation.lowerbound
 #print axioms QuiverMutation.lowerbound_solver
+#print axioms QuiverMutation.fn_wiggle

@@ -46,8 +46,8 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
 | `thmP` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`) | `neville_fn` |
 | `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `neville_fn`, `speyerThomas`, `igusaSchiffler` (`swap`: none) |
-| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature (incl. `fn_wiggle`) |
-| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature (incl. `fn_wiggle`) |
+| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature (incl. `neville_fn`) |
+| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature (incl. `neville_fn`) |
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
@@ -66,7 +66,8 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Coxeter.lean`: Lemma `coxeter`.
 * `Trace.lean`: Lemma `trace`.
 * `LowerBound.lean`: Proposition `lowerbound` (explicit eigenvectors in `ℚ(√2)`, combinatorial descent analysis).
-* `ProperOrders.lean`: §7 — chordless cycles, winding numbers, `Λ(B)`; the axioms `neville_fn` and `fn_wiggle`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
+* `Wiggle.lean`: chordless cycles, winding numbers, `Λ(B)`; [FN, Thm 2.14] (`fn_wiggle`: equal winding numbers ⇒ related by rotations and unjoined exchanges), proved.
+* `ProperOrders.lean`: §7 — the axiom `neville_fn`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
 
 ## Representation
 

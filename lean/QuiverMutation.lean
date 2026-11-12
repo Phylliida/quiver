@@ -70,5 +70,6 @@ import QuiverMutation.DepthDescent
 import QuiverMutation.AnyClass
 import QuiverMutation.DepthOrder
 import QuiverMutation.DecideEquiv
+import QuiverMutation.Wiggle
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound
