@@ -213,6 +213,21 @@ impl Iv {
         Iv { lo: F::add(a.lo, b.lo, false), hi: F::add(a.hi, b.hi, true) }
     }
     pub fn mul(a: Iv, b: Iv) -> Iv {
+        // sign-definite cases need only two products
+        let (ap, an) = (a.lo.m >= 0, a.hi.m <= 0);
+        let (bp, bn) = (b.lo.m >= 0, b.hi.m <= 0);
+        if ap && bp {
+            return Iv { lo: F::mul(a.lo, b.lo, false), hi: F::mul(a.hi, b.hi, true) };
+        }
+        if an && bn {
+            return Iv { lo: F::mul(a.hi, b.hi, false), hi: F::mul(a.lo, b.lo, true) };
+        }
+        if ap && bn {
+            return Iv { lo: F::mul(a.hi, b.lo, false), hi: F::mul(a.lo, b.hi, true) };
+        }
+        if an && bp {
+            return Iv { lo: F::mul(a.lo, b.hi, false), hi: F::mul(a.hi, b.lo, true) };
+        }
         let c = [(a.lo, b.lo), (a.lo, b.hi), (a.hi, b.lo), (a.hi, b.hi)];
         let mut lo = F::mul(c[0].0, c[0].1, false);
         let mut hi = F::mul(c[0].0, c[0].1, true);
@@ -287,6 +302,9 @@ pub struct Engine {
     cm: Vec<Vec<F>>,
     cf: Vec<Vec<Iv>>,
     deltas: Option<Deltas>,
+    /// per H_i: upper bound of sum_j |c_ij| max(delta_L_j, delta_H_j) at level eup_k
+    eup: Vec<F>,
+    eup_k: u64,
     check: bool,
     pub stats: [u64; 14],
 }
@@ -364,6 +382,8 @@ impl Engine {
             cm: vec![vec![]; n],
             cf: vec![vec![]; n],
             deltas: None,
+            eup: vec![FZERO; n],
+            eup_k: u64::MAX,
             check: std::env::var("MA_CHECK").map(|v| v == "1").unwrap_or(false),
             stats: [0; 14],
         };
@@ -442,11 +462,25 @@ impl Engine {
     }
 
     /// after the descent step H_i <- e (H_i - al H_j) (al > 0), with hs already updated
+    fn eup_one(&self, i: usize) -> F {
+        let dl = self.deltas.as_ref().unwrap();
+        let mut e = FZERO;
+        for j in 1..self.d {
+            e = F::add(e, F::mul(self.cm[i][j], dl.dmax[j], true), true);
+        }
+        e
+    }
+
     pub fn update(&mut self, r: &mut Rho, hs: &[Poly], i: usize, j: usize, al: &Z, e: i64) {
         let _t = crate::prof::timer("eng_update");
         let v = &self.s[i] - al * &self.s[j];
         self.s[i] = if e < 0 { -v } else { v };
         self.set_cm(hs, i);
+        if self.eup_k == r.k && self.deltas.as_ref().map(|d| d.k) == Some(r.k) {
+            self.eup[i] = self.eup_one(i);
+        } else {
+            self.eup_k = u64::MAX;
+        }
         self.set_rad(i);
         if F::gt(self.rad[i], pow2neg(need(r.k) + 32)) {
             self.rescale(r, hs);
@@ -613,14 +647,15 @@ impl Engine {
             // quick upper bound of E from coefficient magnitudes
             let eup = {
                 self.deltas(r);
-                let dl = self.deltas.as_ref().unwrap();
-                let mut e = FZERO;
-                for j in 1..self.d {
-                    let mut cj = FZERO;
-                    for (t, tm) in terms.iter().enumerate() {
-                        cj = F::add(cj, F::mul(am[t], self.cm[tm.i][j], true), true);
+                if self.eup_k != r.k {
+                    for i in 0..self.n {
+                        self.eup[i] = self.eup_one(i);
                     }
-                    e = F::add(e, F::mul(cj, dl.dmax[j], true), true);
+                    self.eup_k = r.k;
+                }
+                let mut e = FZERO;
+                for (t, tm) in terms.iter().enumerate() {
+                    e = F::add(e, F::mul(am[t], self.eup[tm.i], true), true);
                 }
                 e
             };

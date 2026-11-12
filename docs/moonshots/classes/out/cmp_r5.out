@@ -16,3 +16,4 @@
 {"name": "r5", "u": [2, 0, 0, 1, 1, -1, -2, -2, 1, 0], "n": 5, "ref": null, "one": "NO", "t_one": 0.056, "tp": "NO", "t_tp": 0.355, "classes": [8], "descents": [11], "chambers": [0], "why": ["no obtuse descent certifies"]}
 {"name": "r5", "u": [1, 0, 1, -1, -1, 1, 1, 2, -1, 3], "n": 5, "ref": null, "one": "YES", "t_one": 0.027, "tp": "YES", "t_tp": 0.461, "classes": [6], "descents": [1], "chambers": [1], "why": ["certificate at class order (1, 3, 4, 0, 2), chamber 0, m = 0"]}
 {"name": "r5", "u": [0, -2, 7, 5, 0, 0, -1, -5, -2, -7], "n": 5, "ref": null, "one": "YES", "t_one": 0.056, "tp": "YES", "t_tp": 0.699, "classes": [8], "descents": [1], "chambers": [1], "why": ["certificate at class order (4, 1, 3, 2, 0), chamber 0, m = 0"]}
+{"name": "r5", "u": [-2, 1, 0, -1, 1, 2, -1, 2, 1, 1], "n": 5, "ref": null, "one": "NO", "t_one": 0.075, "tp": "TIMEOUT", "t_tp": 300.0, "classes": [5], "descents": [11], "chambers": [0], "why": ["no obtuse descent certifies"]}

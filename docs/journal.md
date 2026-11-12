@@ -1407,3 +1407,10 @@ Proof sketch (all steps checked once; needs careful write-up):
   log-ratio of normalization-free u-values; regular: sign fixed by p<0<q). K8 r entries <= (rowsum c^{±1})^{|m|} n R1.
   K9 Gram entries <= w*. Reachability: DStep/WalkStep are moves. Certificate at m = -k (c-vectors of t) -> window.
 - TOOLS NEXT: liouville_poly (spectral mapping: roots of charpoly(f(M)) = f(roots of charpoly M)), adjugate entry bounds.
+- DONE: LiouvillePoly.lean (map_aeval_int, roots_aeval_subset, liouville_poly, norm_adjugate_le). Committed.
+- KEY SIMPLIFICATION: adj(rho I - M) = (charpoly'(rho)/(l.y)) y l^T (derivative of (XI-M)adj = charpoly I, then
+  sandwich with l, y). So nu(Q,v) = |(U^T adj(rho I - Phi))_{vv}| / |charpoly'(rho)| (normalization-free), u-ratios =
+  ratios of (adj x)_r values, xi via divX trick (rho^{-1} = -a0 divX(rho)). Phi^{-1} ~ Phi^T so same charpoly.
+- NOW: AdjEigen.lean: charmatrix adjugate eval identity; derivative identity; rank-one form at simple eigenvalue.
+- DONE: AdjEigen.lean (matDeriv, adjugate_add_mul_eq, adjugate_simple_eig: adj(rho I - M) = (chi'(rho)/(l.y)) y l^T).
+- NEXT: Coxeter applications (nu identity, u-ratio identities), then explicit Liouville lower bounds.

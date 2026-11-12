@@ -46,3 +46,4 @@ import QuiverMutation.Bounds
 import QuiverMutation.Sizes
 import QuiverMutation.LiouvilleEigen
 import QuiverMutation.LiouvillePoly
+import QuiverMutation.AdjEigen

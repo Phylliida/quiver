@@ -65,3 +65,5 @@
   `python3 rust/compare_all.py r5` (scratchpad). JS case [1,5,4,-3,-3,-3,1,2,-1,-1]: js 383 s, rust 0.53 s, same.
 - dev build (CARGO_TARGET_DIR=target-dev) has int_inverse i128 path + Vec abs cache (r4b2 4.3 s); release binary in
   target/release is the earlier one used for r5 runs. Rebuild release + musl + wasm at the end.
+- dev build: allocation-free F::from_z, term struct T (no Vec/BigInt clones per query), sign-specialized Iv::mul,
+  per-H_i cached quick E bound -> slow case [0,1,-1,1,2,-2,2,-1,-2,-1] 18.9 s (was 32.5). MA_CHECK ok on selftest+60.

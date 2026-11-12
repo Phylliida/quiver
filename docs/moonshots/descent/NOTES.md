@@ -22,3 +22,5 @@
   Case 2 (alpha>=2): dihedral rays; N(psi) cap R^+ is an initial segment of one ray (Cassini: u_{k+1}^2-u_k u_{k+2}=1)
   => dp strictly increasing along rays; phi increasing along rays => depth drops. Case 2 alpha=1: never chosen.
   Theorem M NOT needed for this bound (only Prop descent framework: transport, Dyer, Lemma tits).
+- code/acc.py: accelerated descent (periodic-run extrapolation, (E-I)^2=0 translations). Affine families: iterations
+  constant (6-14) for k up to 640, same end basis as greedy, certifies.
