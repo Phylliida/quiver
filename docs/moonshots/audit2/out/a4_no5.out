@@ -1,0 +1,121 @@
+{"u": [1, -2, 0, 1, 3, 0, 0, 2, 2, -1], "ans": "NO", "t": 0.006, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.039, "agree": true}
+{"u": [-2, 2, 0, 0, 0, 0, -1, 2, 2, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.006, "agree": true}
+{"u": [0, -2, 1, 0, -3, 0, -3, -3, 1, -2], "ans": "NO", "t": 0.004, "why": "Perron rule -: fail", "ref": "NO", "t_ref": 0.013, "agree": true}
+{"u": [3, 1, -2, 0, 3, 3, -3, -3, -1, -2], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [0, 1, -2, -1, -3, 0, 2, -2, -1, -3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.002, "agree": true}
+{"u": [0, 0, 0, -2, -3, 2, 0, -1, -2, -1], "ans": "NO", "t": 0.003, "why": "Perron rule +: notinclass", "ref": "NO", "t_ref": 0.036, "agree": true}
+{"u": [-1, 0, 0, 2, 0, -3, 0, 3, 2, -1], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.015, "agree": true}
+{"u": [-3, -2, 0, 0, 0, 1, -1, -3, 2, -1], "ans": "NO", "t": 0.0, "why": "Lambda empty (cycle basis)", "ref": "NO", "t_ref": 0.005, "agree": true}
+{"u": [1, -2, -2, 0, -1, 0, 3, 2, 0, -3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.001, "agree": true}
+{"u": [1, 0, 0, -3, 2, 1, 0, -2, 1, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [0, 3, 0, 0, -3, 0, 3, -3, 3, -1], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (0, 2, 1, 4, 3), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-2, -3, 0, 2, 0, -2, 0, -1, 0, -1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [-3, 3, 3, 0, -2, 1, 0, 0, -2, 2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [3, 0, 0, 0, -2, 1, 0, -3, -2, 1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.022, "agree": true}
+{"u": [-1, 0, -1, 3, 0, 1, -2, 2, 0, -3], "ans": "NO", "t": 0.003, "why": "Perron rule -: notinclass", "ref": "NO", "t_ref": 0.044, "agree": true}
+{"u": [0, 0, -2, -2, -2, 3, -2, -3, -3, 0], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-3, 1, 2, -1, 0, 1, 2, 1, 1, -1], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [0, -2, 2, 3, -3, 0, -1, -2, 3, -2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [1, 0, -3, -2, 0, 1, -2, -2, -3, 1], "ans": "NO", "t": 0.005, "why": "R1' (obtuse, not a connected slice chamber)", "ref": "NO", "t_ref": 0.027, "agree": true}
+{"u": [1, 0, 2, -2, -3, 0, 1, 0, 0, 3], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.058, "agree": true}
+{"u": [1, 0, 0, -3, 0, 1, 0, -2, 0, 3], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (3, 2, 4, 0, 1), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, -3, 0, 0, -2, 0, 3, 2, -2, -2], "ans": "NO", "t": 0.004, "why": "Perron rule -: fail", "ref": "NO", "t_ref": 0.018, "agree": true}
+{"u": [0, 0, -2, 1, -2, 0, 0, 0, -1, -2], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (4, 2, 1, 3, 0), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, -1, 2, -3, -3, 0, 0, -3, 0, 1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.006, "agree": true}
+{"u": [0, 0, 3, -2, 2, 0, 2, 0, 3, 2], "ans": "NO", "t": 0.005, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.014, "agree": true}
+{"u": [-3, -2, 0, 1, 0, -1, -3, 0, -2, -1], "ans": "YES", "t": 0.007, "why": "certificate at O^+ = (4, 2, 3, 1, 0), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-3, 2, -3, 3, 2, 0, -1, 0, 0, 1], "ans": "NO", "t": 0.012, "why": "R2 at O^+", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [-1, 0, 3, -2, -3, -1, 1, 3, 3, 2], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.018, "agree": true}
+{"u": [0, 3, 1, 1, 3, 0, -2, 2, 0, 3], "ans": "NO", "t": 0.0, "why": "Lambda empty (cycle basis)", "ref": "NO", "t_ref": 0.001, "agree": true}
+{"u": [-2, 2, 3, -1, -2, -3, -2, 0, 2, -1], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [1, 2, -2, -2, 0, 2, -1, 0, -1, 0], "ans": "NO", "t": 0.005, "why": "Perron rule -: fail", "ref": "NO", "t_ref": 0.017, "agree": true}
+{"u": [0, -2, 2, -3, 0, -1, 2, 3, 2, -3], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (2, 4, 0, 3, 1), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-1, -2, 3, 3, 2, 1, 2, -1, 0, 0], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [2, 2, -2, 0, 0, 2, -2, 0, 3, 0], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [1, -3, 1, 3, 3, -1, 0, 1, 0, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [3, 0, 0, 0, 2, -2, 1, -2, 0, -2], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (0, 3, 1, 2, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, 3, 3, -2, 3, -3, 0, 3, -3, 0], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-3, 3, 2, -1, 0, -2, -2, -1, -2, -2], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-3, 0, 0, 0, -2, -2, 1, 0, -1, 3], "ans": "NO", "t": 0.011, "why": "R2 at O^+", "ref": "NO", "t_ref": 0.017, "agree": true}
+{"u": [-3, 0, -1, 0, 1, 0, -3, 2, -3, 2], "ans": "NO", "t": 0.0, "why": "Lambda empty (cycle basis)", "ref": "NO", "t_ref": 0.011, "agree": true}
+{"u": [2, 0, -2, 0, -1, -1, 3, -3, -2, -1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [-1, 2, 0, 2, -2, 1, 1, -2, 0, 3], "ans": "NO", "t": 0.003, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.017, "agree": true}
+{"u": [3, -2, 2, 1, 0, 1, 0, -2, 0, 0], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [0, -3, 1, -1, 0, 3, -3, -3, 0, -1], "ans": "NO", "t": 0.003, "why": "Perron rule +: notinclass", "ref": "NO", "t_ref": 0.017, "agree": true}
+{"u": [0, -3, 0, 1, -3, -1, 0, 0, -1, -2], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.033, "agree": true}
+{"u": [2, -3, 0, 0, 0, 0, 2, 3, -2, -3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [0, 1, 1, 0, 3, -2, 0, 0, 2, -3], "ans": "NO", "t": 0.0, "why": "Lambda empty (cycle basis)", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [3, 0, -1, 2, 0, 1, 1, 2, 1, 0], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.012, "agree": true}
+{"u": [-3, -2, 0, 3, 0, 3, -1, 0, -1, 0], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (1, 0, 3, 4, 2), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [2, -2, -1, 0, 0, 1, -3, 1, 1, 0], "ans": "NO", "t": 0.003, "why": "Perron rule +: notinclass", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [-3, 0, -2, -1, -1, 0, 3, -3, -2, 0], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.001, "agree": true}
+{"u": [0, 1, 0, 3, 0, 1, -3, 3, 1, 2], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.015, "agree": true}
+{"u": [0, -2, 2, -3, 0, -3, 3, 1, -3, 2], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.002, "agree": true}
+{"u": [3, -1, -1, 2, 3, 0, 3, -1, 2, 0], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [1, -2, 0, 0, 0, 0, 3, 1, -1, 3], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.048, "agree": true}
+{"u": [-3, 2, -1, -3, -3, -3, 0, 0, -2, -2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-2, 0, 2, 0, -2, -1, 0, 2, -2, -3], "ans": "NO", "t": 0.005, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.018, "agree": true}
+{"u": [0, -1, 0, -1, 0, 2, -1, 2, 0, 3], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (2, 3, 4, 0, 1), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, 0, -1, 0, 2, 1, 0, 2, -2, 1], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (1, 2, 3, 0, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-2, 1, 3, -2, -3, -2, -2, 1, 0, 1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [-3, 3, -3, -3, 2, -1, 0, 0, 1, 2], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.001, "agree": true}
+{"u": [2, 0, 1, 3, -1, 0, 3, 0, -1, 3], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (0, 1, 3, 4, 2), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [3, -3, 0, 3, 0, 0, 0, -1, 0, -3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.004, "agree": true}
+{"u": [0, -3, 0, 0, 1, -2, -3, 0, 1, -1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.007, "agree": true}
+{"u": [1, -2, 0, 3, 2, 1, 0, 3, 1, 2], "ans": "NO", "t": 0.0, "why": "Lambda empty (cycle basis)", "ref": "NO", "t_ref": 0.001, "agree": true}
+{"u": [0, -1, 3, 0, 1, -3, -3, 0, 3, 3], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (0, 3, 4, 1, 2), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [3, -2, 0, 3, 0, -3, -1, 0, -2, -1], "ans": "NO", "t": 0.004, "why": "Perron rule -: fail", "ref": "NO", "t_ref": 0.03, "agree": true}
+{"u": [0, 3, 0, 0, -3, 2, 1, 0, -1, 1], "ans": "YES", "t": 0.007, "why": "certificate at O^+ = (0, 2, 1, 3, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-1, 0, -2, -2, -3, -3, 1, 0, -2, -1], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-1, 0, 0, -1, 2, -2, 2, -3, 1, -1], "ans": "NO", "t": 0.003, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.042, "agree": true}
+{"u": [-3, -1, -1, 0, -3, 2, 3, 0, -3, 2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-2, -3, -1, 1, -1, 0, 3, 0, -3, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [0, 3, 1, -2, -2, 0, 3, 0, 0, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [0, 3, 3, -1, -2, -1, 0, -3, 3, 1], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (0, 3, 2, 1, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, -3, -1, 2, 0, -3, -2, -3, -3, -2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-2, 0, 1, -1, 1, -1, -3, 0, -1, 0], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (4, 1, 0, 2, 3), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [3, 0, 3, 0, -1, -2, -3, -3, 1, -3], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-2, -2, 2, 2, 0, -3, 0, 0, 1, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.004, "agree": true}
+{"u": [-1, 1, -2, 2, -1, 0, 0, 2, 1, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.022, "agree": true}
+{"u": [-1, 0, 2, -3, 0, -2, 0, 2, 0, -1], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (2, 4, 0, 3, 1), m = 1", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, -3, -3, 1, 0, 1, 0, 0, 0, -1], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (1, 2, 3, 0, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, 0, 3, -2, 0, -2, 3, 0, 1, -2], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [0, 2, -3, 2, 2, 3, 0, 1, -1, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [-3, 0, 3, 0, 3, -1, 2, -1, 0, 1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.004, "agree": true}
+{"u": [-1, 1, -1, 2, 2, 0, 0, 1, 1, 0], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (1, 0, 2, 3, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [1, -1, 2, -1, 2, 0, 2, 1, -2, 0], "ans": "NO", "t": 0.003, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.021, "agree": true}
+{"u": [-2, 0, 0, 3, 0, 0, -1, 1, 1, 1], "ans": "YES", "t": 0.004, "why": "certificate at O^+ = (0, 2, 3, 4, 1), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-1, 0, 2, -1, 0, 2, 2, 3, 0, 2], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [0, 1, 0, 3, -1, 2, -2, 0, 0, 1], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (0, 2, 4, 1, 3), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [3, 0, -1, 0, 1, -2, 2, 0, 0, -1], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (3, 0, 1, 2, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, -1, 0, 3, -3, -3, -2, 1, -2, 0], "ans": "NO", "t": 0.004, "why": "Perron rule -: fail", "ref": "NO", "t_ref": 0.02, "agree": true}
+{"u": [-3, -1, 3, 3, 3, 0, 0, 0, -3, 2], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [1, 0, 0, 0, 0, 0, -3, 3, -3, 2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [3, 2, -3, 0, 3, 3, -2, 3, -3, 0], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [1, 1, 0, -1, 0, 0, 1, -3, -2, 0], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (3, 4, 0, 1, 2), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-3, 3, 1, 0, -2, -3, -3, 0, 2, 1], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [1, -1, 3, -3, 0, 0, 3, 0, 0, 0], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (2, 4, 0, 1, 3), m = 1", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [1, 0, 0, 0, -3, -1, -3, 3, -1, 3], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [0, 1, 2, 0, -2, -3, 3, -3, -1, 0], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.016, "agree": true}
+{"u": [0, 0, 2, -3, -2, 1, 3, 0, 2, 1], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [-3, 0, 0, 3, -1, 0, 1, -1, -3, 1], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.006, "agree": true}
+{"u": [1, -3, 3, 0, 0, 3, -1, -2, 0, 1], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-2, 0, 0, -3, -1, 3, -3, -3, 0, 3], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-1, 3, -2, -1, -3, 0, 0, 1, 0, 3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.024, "agree": true}
+{"u": [-1, 3, 3, 0, -2, 0, 0, 2, -1, 0], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (0, 4, 2, 1, 3), m = 1", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, 1, 0, -2, 2, 0, 2, 1, -3, 1], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (1, 4, 0, 2, 3), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-2, -2, 2, 1, 3, 1, -2, 0, -2, 0], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (1, 2, 0, 3, 4), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [0, 3, -1, 0, -2, -1, 1, 0, -3, -1], "ans": "YES", "t": 0.005, "why": "certificate at O^+ = (4, 3, 0, 2, 1), m = 0", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [-1, 3, 0, 0, -2, -3, 1, -1, 3, 0], "ans": "NO", "t": 0.004, "why": "Perron rule +: fail", "ref": "NO", "t_ref": 0.017, "agree": true}
+{"u": [-2, 0, 3, 3, -2, -3, 0, 0, 1, 2], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [2, 0, -2, 0, 0, 0, 1, 1, 3, -2], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.003, "agree": true}
+{"u": [0, 2, -3, 3, 2, 0, 0, 0, 0, -3], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-2, -2, 0, -3, 0, 0, 0, -2, 3, -1], "ans": "YES", "t": 0.006, "why": "certificate at O^+ = (1, 2, 4, 0, 3), m = 1", "ref": "YES", "t_ref": 0.0, "agree": true}
+{"u": [1, -3, 2, 0, 0, 1, 2, 0, -1, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.025, "agree": true}
+{"u": [3, 3, 2, -3, 0, -2, -2, 1, 0, 2], "ans": "NO", "t": 0.0, "why": "vortex", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-1, 0, 0, 0, 2, -1, -1, -1, 3, -3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.004, "agree": true}
+{"u": [-2, -1, -3, 0, 1, 0, -2, 3, -3, 3], "ans": "NO", "t": 0.0, "why": "subquiver3", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [-1, 0, 0, 3, -2, -1, 0, -1, -2, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.025, "agree": true}
+{"u": [-2, 1, 3, -3, 0, 1, 2, -3, 2, 0], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.0, "agree": true}
+{"u": [3, 0, 0, 0, 1, -2, 1, 1, 1, -3], "ans": "NO", "t": 0.001, "why": "spectral type none", "ref": "NO", "t_ref": 0.009, "agree": true}
+AGG {"NOwhy=Lambda empty (cycle basis": 5, "NOwhy=Perron rule +: fail": 18, "NOwhy=Perron rule +: notinclass": 3, "NOwhy=Perron rule -: fail": 5, "NOwhy=Perron rule -: notinclass": 1, "NOwhy=R1' (obtuse, not a connec": 1, "NOwhy=R2 at O^+": 2, "NOwhy=spectral type none": 30, "NOwhy=subquiver3": 17, "NOwhy=vortex": 11, "agree=True": 120, "ans=NO": 93, "ans=YES": 27, "ref=NO": 93, "ref=YES": 27}

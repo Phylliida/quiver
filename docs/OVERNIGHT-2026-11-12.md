@@ -105,12 +105,22 @@ It always returns YES or NO; the guarantees are in Remark `rem:auto`. The pipeli
 
 **Interruption:** both agents were cut off once by the weekly usage limit (it reset at 11:00) and were resumed from their notes.
 
-## Still running when written (11:30)
-- **audit2:** an independent audit of the selection proofs, Lemma D first. No new agents were started after it, to save usage.
+**Audit of the selection proofs (`docs/moonshots/audit2/AUDIT.md`), finished about 12:00:**
+- No false claims and no serious gaps.
+- **Lemma D is TRUE, with ε = −1, and has a complete proof**: Fu–Keller §6 (Prop 6.2, Thm 6.3) in right-module conventions, the anti-equivalence Ψ = τ⁻¹D, and NZ C = G^{−T}. The original proof had a convention slip: read literally it gives ε = +1, which the A₂ example refutes.
+- Theorem 1 (unique passing class; Perron rule): CORRECT. Theorem 2 (chain of at most n+1 certifying classes, using Theorem M): correct, with minor gaps.
+- SELECT is polynomial after two fixes: use ℤ-basis cycles for the FN linear program, and skip the Schur–Cohn test, whose bit size grows exponentially and which SELECT does not need.
+- The new NO rules are sound.
+- **Consequence: Lemma tau-shift is now proved (via Lemma D), so Theorem B holds modulo Theorem M alone.**
+- Eight concrete fixes are listed.
+- Independent tests: 11,700 + 10,800 Lemma D checks and 696 Theorem 1/2 instances, 0 failures.
+
+No agents are running.
 
 ## Open questions and next steps
 1. Prove MH. That would give a complete combinatorial algorithm with a much better bound.
 2. A polynomial bound for the accelerated descent, or a poly(n, β) bound for D₀.
 3. Polynomial-time class selection (the complexity of SIGNPASS).
-4. Port m = 0 certification and one-descent-at-one-class into the solver. Both are proved, modulo the usual hypotheses.
+4. Port SELECT (Perron rule) into the solver, with the audit fixes. It is polynomial selection and replaces the n! / class enumeration. Also port m = 0 certification and one descent at one class.
+6. Write Theorem P′-selection (Theorems 1 and 2), Lemma D and the τ-shift upgrade into the write-up, with the audit2 fixes.
 5. The golf version and the JS fallback still run the old all-orders algorithm.

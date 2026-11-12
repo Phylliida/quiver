@@ -1,0 +1,201 @@
+{"n": 3, "B0": [3, 1, 0], "s": [2, 0, 2, 0, 0, 1], "B": [0, -1, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 3, 1], "s": [2, 1, 1, 0, 1, 2], "B": [0, -3, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 3, 2], "s": [2, 0, 0, 0, 1, 2], "B": [-102, 13, -8], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 2, 3], "s": [0, 2, 2, 1, 1, 2, 1], "B": [7, -19, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 0], "s": [0, 2, 0, 2, 0], "B": [0, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 1], "s": [1, 1, 2, 2, 0, 0], "B": [2, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 0], "s": [2, 0, 1, 0, 1, 1, 2, 0, 2], "B": [1, 0, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 0], "s": [2, 1, 1, 0, 1, 1, 0, 0], "B": [-1, 3, -3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 3, "r_prop_u": true, "chain_ok": true, "groups": 3, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 0, 1], "s": [0, 0, 0, 0, 0, 2, 0, 2, 0], "B": [-2, 0, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 0], "s": [1, 0, 1, 1], "B": [3, -1, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 3, "r_prop_u": true, "chain_ok": true, "groups": 3, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 2, 1, 0, 2, 1, 1, 2, 0, 1], "B": [-2, 1, -1], "skip": "not wild"}
+{"n": 3, "B0": [2, 1, 1], "s": [0, 0, 1, 0, 0, 0, 0, 1], "B": [2, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 0, 2], "s": [2, 2, 2, 2, 0, 0, 2, 0, 2, 1], "B": [1, 0, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 1], "s": [2, 1, 0, 0, 0, 1, 1, 0], "B": [-3, -3, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 2], "s": [1, 2, 1, 2, 1, 1, 1, 2, 2], "B": [-15, 18, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 2, 0, 1, 1, 0, 1], "B": [2, -1, 1], "skip": "not wild"}
+{"n": 3, "B0": [2, 3, 3], "s": [0, 2, 1, 1, 0, 2], "B": [-79, 3, -30], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 2, 0], "s": [0, 1, 2, 1, 1, 1, 2, 2], "B": [-1, 2, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 2, 2], "s": [2, 2, 0, 1, 0, 1, 1, 1], "B": [0, 2, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 2, 1], "s": [2, 1], "B": [-3, -2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 1], "s": [0, 1, 0, 2, 0, 2, 1, 1, 1], "B": [1, -3, 2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 0], "s": [0, 0, 0, 0, 1, 1], "B": [3, 1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 0], "s": [0, 2, 0, 0, 1, 1, 2, 0, 2, 0], "B": [-1, 1, -1], "skip": "not wild"}
+{"n": 3, "B0": [1, 0, 2], "s": [2, 2, 0, 0, 0, 0], "B": [1, 0, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 1], "s": [2, 2, 1, 1, 1, 2, 2, 2, 0, 0], "B": [1, -1, 1], "skip": "not wild"}
+{"n": 3, "B0": [2, 0, 2], "s": [0, 0, 1, 2, 1], "B": [-6, 8, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 0], "s": [0, 0, 1, 2, 2], "B": [-1, 3, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 2], "s": [1, 0, 1, 0, 2, 1, 1, 0], "B": [-3, 2, -5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 0, 3], "s": [0, 0, 0], "B": [-3, 0, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 1, 2, 0, 2, 1, 2, 1], "B": [-3, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 3], "s": [1, 2], "B": [11, -4, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 0, 3], "s": [0, 0, 1], "B": [-2, 6, -3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 0, 3], "s": [2, 0, 0, 0, 0, 1, 0, 0, 2], "B": [-2, 0, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 0], "s": [1, 1, 0, 1, 1, 1, 2, 2, 0, 1], "B": [3, -24, 9], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 1, 1], "s": [0, 0, 1, 0], "B": [2, -3, 5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 1, 2], "s": [0, 1, 1, 1, 0, 1, 1, 2], "B": [2, -1, 2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 3, "r_prop_u": true, "chain_ok": true, "groups": 3, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 3, 1], "s": [1, 0, 1, 2, 0, 2, 1, 2], "B": [42403949267, -28535645, 1486], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 1, 2], "s": [1, 2, 0], "B": [-2, 1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 2, 0], "s": [1, 2, 0], "B": [2, 2, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 3], "s": [1, 1], "B": [1, 1, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [2, 2, 1, 0, 1], "B": [-1, -1, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 0], "s": [0, 1, 2, 2, 0, 2, 2, 0, 1], "B": [-3, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 1], "s": [1, 1, 0, 1, 0, 2, 2, 2, 2, 2], "B": [1, -1, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 0, 1], "s": [0, 2, 1, 0, 1, 1, 0, 1], "B": [-2, 0, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 0], "s": [1, 2, 2, 1, 1, 0, 0], "B": [-3, 3, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [2, 1], "B": [-1, -3, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 3], "s": [2, 1, 1, 0, 1, 1, 1, 2, 0], "B": [24, -9, 213], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 1], "s": [0, 2, 1, 1, 2, 1], "B": [3, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 1, 1, 1, 2, 2, 2], "B": [1, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 2, 1], "s": [2, 2, 2, 2], "B": [0, 2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 1], "s": [1, 1, 1, 1, 0, 2, 1, 2, 2], "B": [1, 0, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 2, 1], "s": [2, 1, 0, 0, 0, 1, 0, 1, 0, 0], "B": [0, -2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 1], "s": [1, 0, 2, 1, 2, 1, 2], "B": [-6818, 1423, -5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 2, 1, 1, 2], "B": [-1, -1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 1], "s": [2, 0, 2, 2], "B": [-1, 2, -3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 1], "B": [1, -3, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 0], "s": [2, 0, 2], "B": [0, -1, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 0, 2], "s": [2, 0, 0, 2], "B": [1, 0, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 0], "s": [2, 0, 0, 0, 2], "B": [0, -1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [1, 2, 1, 0, 1, 2], "B": [-3, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 2], "s": [1, 0, 0, 1, 0, 1, 0, 2, 2, 2], "B": [-3, 0, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 2], "s": [0, 1], "B": [3, -3, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 2], "s": [2, 0, 2, 1, 2, 0, 0, 0, 1], "B": [13, -801, 62], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 1], "s": [0, 1, 0, 0, 2, 2, 0, 0, 2, 1], "B": [-1, 1, -1], "skip": "not wild"}
+{"n": 3, "B0": [2, 1, 1], "s": [0, 1, 2, 1, 0, 0, 0], "B": [2, -3, 5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 1], "s": [0, 1, 0, 2, 2, 1, 1, 1, 0], "B": [-1, 1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 3], "s": [2, 0, 2, 2, 2, 1, 0, 0, 0, 2], "B": [-165, 8, -21], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 2, 2], "s": [0, 2, 1, 2, 1, 0, 1], "B": [14, -3482, 250], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 2], "s": [2, 2, 1, 1, 0, 0], "B": [1, 1, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 1, 0, 0], "B": [1, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 2], "s": [2, 2, 1, 0, 1, 2, 1, 0, 0, 1], "B": [-1, 2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [1, 0, 0], "B": [-1, 2, -1], "skip": "not wild"}
+{"n": 3, "B0": [0, 1, 3], "s": [0, 0, 0, 0, 0, 0, 0], "B": [0, -1, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [2, 1, 2, 0, 0, 2, 1], "B": [1, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 0, 3], "s": [2, 0, 0, 2, 1, 2], "B": [16, -6, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 2, 3], "s": [0, 2, 0, 1, 2, 1, 0, 2, 2, 1], "B": [-1986, 116972961325, -58898787], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 1], "s": [1, 1, 2, 0, 0, 0], "B": [-3, 3, -10], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 0, 3], "s": [2, 0, 1], "B": [2, -6, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 2], "s": [0, 0, 2, 0], "B": [-1, 0, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 0, 3], "s": [0, 1, 1, 2, 0], "B": [2, 0, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 3], "s": [1, 2, 2, 1], "B": [3, 3, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 2], "B": [-4, 3, -1], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 1, 0, 1, 1, 2, 1], "B": [-1, 1, -2], "skip": "not wild"}
+{"n": 3, "B0": [1, 2, 2], "s": [0, 0, 1, 2, 0], "B": [-7, 4, -26], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 0], "s": [2, 2, 2, 2, 2, 1], "B": [-3, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 0], "s": [0, 1, 0, 0, 0, 0, 2, 2, 1], "B": [-1, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 0, 2], "s": [2, 1, 2, 2, 0], "B": [1, 0, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 3, 3], "s": [1, 2, 2, 1, 0, 1, 1, 0, 1, 0], "B": [0, -3, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 0, 3], "s": [1, 1, 0, 0], "B": [2, 0, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 3], "s": [2, 1, 1, 1, 1], "B": [1, -1, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 0, 0, 1, 0], "B": [-1, 3, -4], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 2, 1], "s": [2, 0, 0, 0, 0, 1, 0, 2], "B": [2, -2, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 3], "s": [1, 2], "B": [11, -4, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 1], "s": [0, 0, 1, 1, 0, 2, 2, 2, 0, 1], "B": [-6, 99, -17], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 0, 1], "s": [2, 2, 0, 1, 2, 2, 1, 1], "B": [3, 0, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 0], "s": [1, 2, 0, 1, 0, 2, 0, 2, 2], "B": [0, -1, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 3, 1], "s": [0, 2, 1, 2, 2, 1, 2], "B": [-2, -3, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 1], "s": [2, 0, 1, 1, 0, 1, 2, 1, 0], "B": [-3, 1, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 3], "s": [2, 1, 0, 1, 1], "B": [1, 3, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 0], "s": [0, 0, 1, 0], "B": [3, -3, 9], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 1], "s": [1, 0, 2], "B": [1, 1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 3, 2], "s": [2, 2, 1, 2, 1, 2, 0, 0, 1], "B": [-12, 15, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [2, 0, 1, 1], "B": [-1, 1, -2], "skip": "not wild"}
+{"n": 3, "B0": [2, 1, 2], "s": [0, 2, 1, 2, 0, 1, 0, 1, 2], "B": [439338904, -65947, 6662], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 2, 3], "s": [0, 0, 1, 2, 1, 1, 0, 2], "B": [1362, -8, 173], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 2, 1], "s": [0, 0, 1, 2, 1, 2, 2], "B": [-2, -3, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 2], "s": [2, 0, 1, 2, 2, 0, 2], "B": [-1, -2, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 0], "s": [1, 0, 0, 1, 0, 2, 1, 2, 1], "B": [-3, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 1], "s": [1, 1], "B": [3, 0, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 0], "s": [2, 0, 1, 2, 2, 2], "B": [1, 0, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 1, 2, 2, 1, 1, 2, 0, 1, 1], "B": [-1, -1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 2, 1], "s": [1, 2, 1, 2, 0, 2, 1, 0], "B": [2, 0, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 0], "s": [2, 1, 2, 0, 2, 0, 1, 0, 2, 2], "B": [0, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 2], "s": [0, 0, 0, 1, 1, 0, 0, 2, 0], "B": [5, -2, 8], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 3], "s": [2, 1, 1, 1, 0, 2, 0, 2, 1], "B": [-3, 17, -6], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 0], "s": [2, 0, 0, 1, 0, 0, 2], "B": [-1, 1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 0], "s": [1, 2, 0, 2, 0, 1, 0], "B": [-1, 0, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [1, 2, 1, 2, 0, 0], "B": [-1, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 3], "s": [1, 2], "B": [27, -10, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 1], "s": [2, 2, 2, 0], "B": [-3, 3, -10], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 2, 2], "s": [1, 2, 1, 1, 0], "B": [-4, 2, -6], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 3], "s": [2, 0], "B": [-3, 3, -12], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 2, 2], "s": [2, 1, 2], "B": [-5, 2, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 1], "s": [1, 0, 1, 0, 2, 0, 1], "B": [-5307, 1266764934, -238697], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 2], "s": [2, 1, 2, 2, 1, 1, 2, 1], "B": [7, -11, 2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 2], "B": [-4, 3, -1], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 2, 1], "s": [1, 0, 2, 0, 2], "B": [-34, 3, -13], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 2, 1], "s": [2, 2, 0], "B": [-1, -2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [1, 1, 0, 0, 2, 2, 0, 0, 1, 1], "B": [1, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 0], "s": [0, 0, 0, 0, 2, 1, 2, 0, 2], "B": [-24, 3, -9], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 2, 0], "s": [1, 1, 0, 0, 2, 0], "B": [-1, 2, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 3, "r_prop_u": true, "chain_ok": true, "groups": 3, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 3, 2], "s": [0, 2], "B": [-6, 3, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 1, 0], "s": [0, 0, 2, 2, 1, 1, 2], "B": [2, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 0], "s": [2, 0, 2, 2, 2], "B": [8, -3, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 1], "s": [1, 2, 2, 0, 1, 2, 1], "B": [-316, 3447, -11], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 1], "s": [1, 0, 0, 0], "B": [1, -4, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 2, 3], "s": [2, 1, 0, 1], "B": [0, 2, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 1], "s": [2, 2, 2, 0, 2, 0, 2, 2], "B": [-27, 3, -71], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 2, 1], "s": [0, 2, 1, 0], "B": [-2, 0, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 1], "s": [0, 1], "B": [1, -2, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 1], "s": [2, 1, 1, 2, 0, 2, 1, 1], "B": [-3, 2, -1], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 3, 1], "s": [1, 1], "B": [0, 3, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 3], "s": [0, 2, 1, 1, 1, 1, 0], "B": [3, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 2], "s": [2, 0, 2, 1, 0, 1], "B": [-2, 17, -13], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 1], "s": [0, 1, 2, 1, 2, 0, 0, 2], "B": [-1, 1, -1], "skip": "not wild"}
+{"n": 3, "B0": [1, 2, 2], "s": [0, 0, 0, 0, 1], "B": [-1, 4, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 2, 0, 2, 0, 0], "B": [1, 1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 3], "s": [1, 0, 1], "B": [-1, -3, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 2, 1], "s": [2, 2, 2, 0, 0, 1, 0], "B": [3, 2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 2], "s": [1, 0], "B": [0, -1, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [1, 0, 1, 0, 1, 2, 0, 0, 2], "B": [-1, 1, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 2, 0], "s": [2, 0, 1, 2, 1, 0, 0, 0, 1, 0], "B": [-22, 39518, -867596], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 1], "s": [2, 0, 0, 0, 0, 0], "B": [-3, 3, -10], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 0, 1, 0, 1], "B": [-1, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 0], "B": [1, 3, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 3], "s": [1, 1, 1, 2, 1, 2], "B": [76, -29, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 2], "s": [1, 0, 2, 0, 0, 0, 1, 1], "B": [14, -5, 67], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 0, 2], "s": [2, 0], "B": [-2, 0, -2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 0], "s": [0, 1, 1, 1, 2, 1, 1], "B": [1, 3, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 1], "s": [1, 0, 1, 1, 2, 1], "B": [13, -62, 5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 0], "s": [1, 2, 0, 2, 0, 2, 0, 0, 2, 0], "B": [3, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 0, 3], "s": [2, 0, 0, 1, 0, 1, 2, 2, 2, 1], "B": [-8, 21, -3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 2], "s": [0, 0, 1, 1, 0, 2], "B": [-3, 1, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 2, 1], "s": [1, 2, 1, 0, 0, 2, 2], "B": [-2, -2, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 3], "s": [2, 1, 0, 0, 0, 0, 2, 1], "B": [3, -9, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 3, 3], "s": [1, 2, 0, 0, 0, 1, 2, 1], "B": [1230077, -273071553, 222], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 1, 2], "s": [2, 2, 0, 1, 2, 1, 2, 0], "B": [-2, 1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 3], "s": [1, 0, 0, 1, 2, 1, 2], "B": [-3, 0, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 2, 1], "s": [0, 2, 2, 2, 0], "B": [5, -2, 9], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 1, 2], "s": [0, 2, 1, 2, 2], "B": [4, -7, 2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 3], "s": [2, 1, 0, 2, 2, 0, 1, 2, 0], "B": [-1, 0, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 3, 1], "s": [1, 0, 2, 2, 1, 2, 0], "B": [-762, 45, -34273], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 0, 2], "s": [1, 0, 1, 1, 0], "B": [-3, 6, -2], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 0], "s": [1, 1, 1, 0, 0, 2, 2, 2], "B": [-3, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 3], "s": [1, 2], "B": [3, -1, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 3, "r_prop_u": true, "chain_ok": true, "groups": 3, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 1, 1], "s": [2, 0, 0], "B": [3, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 3], "s": [0, 1, 1, 1], "B": [1, -1, -3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 3], "s": [1, 1, 1, 2, 2, 2], "B": [17, -6, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 3], "s": [2, 0, 1, 1, 1, 0, 0, 2, 0, 2], "B": [-118, 3, -45], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 0, 2], "s": [1, 1, 2, 2], "B": [1, 0, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 2], "s": [2, 0, 1, 1, 2], "B": [14, -3, 5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 1, 3], "s": [1, 2], "B": [3, -1, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 3, "r_prop_u": true, "chain_ok": true, "groups": 3, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 3], "s": [1, 0, 2, 2, 0, 0], "B": [1, -4, 1], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 3, 3], "s": [2, 2, 2, 1, 0], "B": [3, 3, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [0, 1, 3], "s": [0, 2, 1], "B": [3, -8, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [3, 2, 0], "s": [2, 1, 2, 1, 2, 1, 2], "B": [-3, 2, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 3], "s": [2, 1], "B": [-1, -3, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [1, 0, 1, 1, 1, 0, 2], "B": [4, -1, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 3, 1], "s": [0, 0, 1, 0], "B": [1, -4, 3], "classes": 3, "npass+": 1, "npass-": 1, "nG": 3, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 2, "r_prop_u": true, "chain_ok": true, "groups": 2, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [2, 2, 1], "s": [0, 1, 0, 1, 1, 1, 1, 2, 1], "B": [-8, 38, -5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [0, 2, 1], "s": [0, 0, 1, 1, 2, 0, 0, 1, 2, 2], "B": [0, -2, 1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 1, 1], "s": [2, 2, 2], "B": [1, -1, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 2, 2], "s": [2, 0, 0, 2, 0], "B": [-1, -2, 2], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 0, 3], "s": [0, 0, 2, 1], "B": [-3, 0, 3], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [1, 3, 1], "s": [1, 1, 0, 1], "B": [1, -3, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 0], "s": [0, 2, 1, 2, 1, 1, 1, 2, 2], "B": [-2, -1, 0], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [3, 1, 1], "s": [1, 2, 1, 1, 0, 2, 0, 2, 2], "B": [-11, 4, -41], "classes": 3, "npass+": 1, "npass-": 1, "nG": 1, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 0, "r_prop_u": true, "chain_ok": true, "groups": 0, "count_ok": true, "Ominus_cut": true}
+{"n": 3, "B0": [1, 1, 1], "s": [0, 2, 2, 2, 1, 0, 1, 0, 0, 1], "B": [-2, 1, -1], "skip": "not wild"}
+{"n": 3, "B0": [2, 0, 1], "s": [0, 1], "B": [2, 0, -1], "skip": "acyclic/disconnected"}
+{"n": 3, "B0": [2, 1, 1], "s": [1, 0, 1], "B": [-2, 7, -5], "classes": 3, "npass+": 1, "npass-": 1, "nG": 2, "rule_ok+": true, "rule_ok-": true, "exist_ok+": true, "exist_ok-": true, "lifts_p_negative": true, "Vtr_match": true, "Vtr": 1, "r_prop_u": true, "chain_ok": true, "groups": 1, "count_ok": true, "Ominus_cut": true}
+AGG {"Ominus_cut=True": 83, "Vtr_match=True": 83, "chain_ok=True": 83, "count_ok=True": 83, "exist_ok+=True": 83, "exist_ok-=True": 83, "lifts_p_negative=True": 83, "npass+=1": 83, "npass-=1": 83, "r_prop_u=True": 83, "rule_ok+=True": 83, "rule_ok-=True": 83, "skip=acyclic/disconnected": 107, "skip=not wild": 10} t=5.9
