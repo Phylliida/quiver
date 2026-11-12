@@ -1502,3 +1502,4 @@ Proof sketch (all steps checked once; needs careful write-up):
   NEXT (optional): prop:anyclass relative to a seed order (rotation identity T_x^T X T_x [FN Prop 4.4] + swaps).
 - NOW: AnyClass.lean: IsTransport, rot_gram (FN Prop 4.4 identity), transport under rotation and unjoined swap, ReflTransGen of order moves => transport data => prop_descent applies (prop:anyclass relative to a seed order).
 - DONE AnyClass.lean (prop:anyclass relative to a seed order; rot_gram = FN Prop 4.4).
+- FIX: AnyClass built only under lake env lean (autoImplicit differs); fixed, full lake build green. Lesson: always check with lake build before committing.
