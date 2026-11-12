@@ -1367,3 +1367,8 @@ Proof sketch (all steps checked once; needs careful write-up):
   Remaining axioms: speyerThomas, igusaSchiffler, bdsw_generate, dyer_rank2, calderoKeller, derivedModel_nonempty,
   spectralData_nonempty (literature); spectral_dominant, tauShift, smallSeed (claims).
 - NEXT: dyer_rank2 via rank-two descent with integer heights (w = 1 WLOG), using Kac machinery.
+- PLAN dyer_rank2 removal: in nostuck (alpha >= 3), replace the Dyer argument by: beta_k = d_{2k+1} g - d_{2k} g'
+  (d = Kac.cheb alpha) are positive roots (= (s_g s_g')^k g) with s_g' beta_k negative (stuck inequalities + alpha d_j <
+  2 d_{j+1}), infinitely many, contradicting finiteness of inversion sets of W elements (new lemmas invW_finite,
+  posSys_inv_finite). Then delete axiom dyer_rank2.
+- DONE: dyer_rank2 removed (nostuck alpha>=3 via inversion-set finiteness). Dyer.lean has no axioms.

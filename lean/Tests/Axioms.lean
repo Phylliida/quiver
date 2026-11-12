@@ -23,3 +23,5 @@ open QuiverMutation
 #print axioms QuiverMutation.standard_axis
 #print axioms QuiverMutation.DerivedModel.theoremBp
 #print axioms QuiverMutation.lorentz
+#print axioms QuiverMutation.nostuck
+#print axioms QuiverMutation.DerivedModel.prop_descent

@@ -237,20 +237,19 @@ struct Deltas {
 pub struct Engine {
     n: usize,
     d: usize,
-    /// fixed-point scale and enclosures h_i in [fl[i], fh[i]] / 2^f
-    f: u64,
-    fl: Vec<Z>,
-    fh: Vec<Z>,
+    /// scale p, midpoints M_j and radii r_j of rho^j (|rho^j 2^p - M_j| <= r_j, r_j given as absolute F bounds)
+    p: u64,
+    mj: Vec<Z>,
+    rj: Vec<F>,
+    /// exact centers S_i = sum_j c_ij M_j (so h_i 2^p is within sum_j |c_ij| r_j 2^p of S_i), absolute radii
+    s: Vec<Z>,
+    rad: Vec<F>,
     /// floating enclosures of h_i
     fv: Vec<Iv>,
-    /// upper bounds of |coefficient j of H_i|
+    /// upper bounds of |coefficient j of H_i|, and enclosures of the coefficients
     cm: Vec<Vec<F>>,
+    cf: Vec<Vec<Iv>>,
     deltas: Option<Deltas>,
-    /// extra fixed-point bits beyond what the decisions at the current level need (absorbs growth in updates)
-    slack: u64,
-    slack_max: u64,
-    upd_since: u64,
-    upd_refreshes: u64,
     check: bool,
     pub stats: [u64; 14],
 }
@@ -258,6 +257,11 @@ pub struct Engine {
 /// absolute precision (bits) the decisions at level k need from the enclosures
 fn need(k: u64) -> u64 {
     k + 64
+}
+
+/// 2^-e as an F value
+fn pow2neg(e: u64) -> F {
+    F { m: 1 << 61, e: -(e as i64) - 61 }
 }
 
 /// a term list: sum alpha_t h_{i_t}
@@ -283,118 +287,101 @@ impl Engine {
         let mut e = Engine {
             n,
             d: r.d,
-            f: 0,
-            fl: vec![Z::zero(); n],
-            fh: vec![Z::zero(); n],
+            p: 0,
+            mj: vec![],
+            rj: vec![],
+            s: vec![Z::zero(); n],
+            rad: vec![FZERO; n],
             fv: vec![Iv::zero(); n],
             cm: vec![vec![]; n],
+            cf: vec![vec![]; n],
             deltas: None,
-            slack: std::env::var("MA_SLACK").ok().and_then(|v| v.parse().ok()).unwrap_or(2048),
-            slack_max: std::env::var("MA_SLACK_MAX").ok().and_then(|v| v.parse().ok()).unwrap_or(4096),
-            upd_since: 0,
-            upd_refreshes: 0,
             check: std::env::var("MA_CHECK").map(|v| v == "1").unwrap_or(false),
             stats: [0; 14],
         };
-        e.f = need(r.k) + e.slack;
         for i in 0..n {
-            e.refresh(r, hs, i);
+            e.set_cm(hs, i);
         }
+        e.rescale(r, hs);
         e
     }
 
     fn set_cm(&mut self, hs: &[Poly], i: usize) {
-        self.cm[i] = (0..self.d).map(|j| hs[i].get(j).map_or(FZERO, |c| F::from_z(&c.abs(), 0, true))).collect();
+        self.cf[i] = (0..self.d).map(|j| hs[i].get(j).map_or(Iv::zero(), |c| Iv::from_z(c))).collect();
+        self.cm[i] = self.cf[i].iter().map(|v| F::max(v.hi, v.lo.neg())).collect();
     }
 
-    /// recompute the enclosure of h_i at scale f from the exact polynomial
-    /// make the scale large enough for the current level (rescaling the other enclosures exactly)
-    fn ensure_scale(&mut self, k: u64) {
-        if self.f < need(k) + self.slack / 2 {
-            let nf = need(k) + self.slack;
-            let sh = nf - self.f;
-            for i in 0..self.n {
-                self.fl[i] <<= sh;
-                self.fh[i] <<= sh;
-            }
-            self.f = nf;
+    fn set_rad(&mut self, i: usize) {
+        let mut r = FZERO;
+        for j in 0..self.d {
+            r = F::add(r, F::mul(self.cm[i][j], self.rj[j], true), true);
         }
+        self.rad[i] = r;
+        let p = -(self.p as i64);
+        self.fv[i] = Iv {
+            lo: F::add(F::from_z(&self.s[i], p, false), r.neg(), false),
+            hi: F::add(F::from_z(&self.s[i], p, true), r, true),
+        };
     }
 
-    /// width of the enclosure of h_i allowed at level k, in bits of the scale
-    fn tol(&self, k: u64) -> u64 {
-        self.f.saturating_sub(need(k) + 8)
-    }
-
-    fn stale(&self, k: u64, terms: &Terms) -> bool {
-        let t = self.tol(k);
-        t == 0 || terms.iter().any(|(_, i)| (&self.fh[*i] - &self.fl[*i]).bits() > t)
-    }
-
-    fn refresh(&mut self, r: &mut Rho, hs: &[Poly], i: usize) {
-        let _t = crate::prof::timer("eng_refresh");
+    /// choose the scale from the current level and coefficient sizes; recompute M_j, r_j and all centers
+    fn rescale(&mut self, r: &mut Rho, hs: &[Poly]) {
+        let _t = crate::prof::timer("eng_rescale");
         self.stats[0] += 1;
-        self.ensure_scale(r.k);
-        let cb = max_abs_bits(&hs[i]);
-        r.hp_ensure(self.f + cb + 8);
-        let (p, pw) = r.hp_pows();
-        let mut lo = Z::zero();
-        let mut hi = Z::zero();
-        for (j, c) in hs[i].iter().enumerate() {
-            if is_pos(c) {
-                lo += c * &pw[j].0;
-                hi += c * &pw[j].1;
-            } else if is_neg(c) {
-                lo += c * &pw[j].1;
-                hi += c * &pw[j].0;
-            }
+        let cb = hs.iter().map(|h| max_abs_bits(h)).max().unwrap_or(0);
+        let base = cb + need(r.k) + 64;
+        let p = base + base / 4 + 512;
+        r.hp_ensure(p + 8);
+        let (hp, pw) = r.hp_pows();
+        let sh = hp - p;
+        let mut mj = Vec::with_capacity(self.d);
+        let mut rj = Vec::with_capacity(self.d);
+        for j in 0..self.d {
+            let lo = &pw[j].0 >> sh;
+            let hi = -((-&pw[j].1) >> sh);
+            let m = (&lo + &hi) >> 1u32;
+            let rr = {
+                let a = &m - &lo;
+                let b = &hi - &m;
+                if a >= b {
+                    a
+                } else {
+                    b
+                }
+            };
+            rj.push(F::from_z(&rr, -(p as i64), true));
+            mj.push(m);
         }
-        let sh = p - self.f;
-        self.fl[i] = lo >> sh; // floor
-        self.fh[i] = -((-hi) >> sh); // ceil
-        self.fv[i] = Iv::from_fx(&self.fl[i], &self.fh[i], self.f);
-        self.set_cm(hs, i);
+        self.p = p;
+        self.mj = mj;
+        self.rj = rj;
+        for i in 0..self.n {
+            let mut acc = Z::zero();
+            for (j, c) in hs[i].iter().enumerate() {
+                if !c.is_zero() {
+                    acc += c * &self.mj[j];
+                }
+            }
+            self.s[i] = acc;
+            self.set_rad(i);
+        }
     }
 
-    fn refresh_all(&mut self, r: &mut Rho, hs: &[Poly]) {
-        self.stats[11] += 1;
-        for i in 0..self.n {
-            self.refresh(r, hs, i);
-        }
+    /// true when an enclosure is too wide for decisions at level k
+    fn stale(&self, k: u64, terms: &Terms) -> bool {
+        let lim = pow2neg(need(k) + 16);
+        terms.iter().any(|(_, i)| F::gt(self.rad[*i], lim))
     }
 
     /// after the descent step H_i <- e (H_i - al H_j) (al > 0), with hs already updated
     pub fn update(&mut self, r: &mut Rho, hs: &[Poly], i: usize, j: usize, al: &Z, e: i64) {
         let _t = crate::prof::timer("eng_update");
-        // a wide enclosure of h_j would make every update with it wide: refresh it first
-        if (&self.fh[j] - &self.fl[j]).bits() + al.bits() + 2 > self.tol(r.k) {
-            self.upd_refreshes += 1;
-            self.refresh(r, hs, j);
-        }
-        let lo = &self.fl[i] - al * &self.fh[j];
-        let hi = &self.fh[i] - al * &self.fl[j];
-        let (lo, hi) = if e < 0 { (-hi, -lo) } else { (lo, hi) };
-        let w = &hi - &lo;
-        self.fl[i] = lo;
-        self.fh[i] = hi;
-        self.upd_since += 1;
-        self.stats[12] = self.slack;
-        self.stats[13] = self.stats[13].max(al.bits());
-        if self.upd_since >= 64 {
-            // adapt the slack: refreshes in more than an eighth of the updates -> double it
-            if self.upd_refreshes * 8 > self.upd_since && self.slack < self.slack_max {
-                self.slack *= 2;
-            }
-            self.upd_since = 0;
-            self.upd_refreshes = 0;
-        }
-        if w.bits() > self.tol(r.k) {
-            self.stats[10] += 1;
-            self.upd_refreshes += 1;
-            self.refresh(r, hs, i);
-        } else {
-            self.fv[i] = Iv::from_fx(&self.fl[i], &self.fh[i], self.f);
-            self.set_cm(hs, i);
+        let v = &self.s[i] - al * &self.s[j];
+        self.s[i] = if e < 0 { -v } else { v };
+        self.set_cm(hs, i);
+        self.set_rad(i);
+        if F::gt(self.rad[i], pow2neg(need(r.k) + 32)) {
+            self.rescale(r, hs);
         }
     }
 
@@ -459,32 +446,52 @@ impl Engine {
         self.deltas.as_ref().unwrap()
     }
 
-    fn value_float(&self, terms: &Terms) -> Iv {
+    fn value_float(&self, terms: &Terms, af: &[Iv]) -> Iv {
         let mut v = Iv::zero();
-        for (a, i) in terms {
-            v = Iv::add(v, Iv::mul(Iv::from_z(a), self.fv[*i]));
+        for (t, (_, i)) in terms.iter().enumerate() {
+            v = Iv::add(v, Iv::mul(af[t], self.fv[*i]));
         }
         v
     }
 
-    fn value_fixed(&mut self, terms: &Terms) -> Iv {
-        self.stats[7] += 1;
-        let mut lo = Z::zero();
-        let mut hi = Z::zero();
-        for (a, i) in terms {
-            if is_pos(a) {
-                lo += a * &self.fl[*i];
-                hi += a * &self.fh[*i];
-            } else {
-                lo += a * &self.fh[*i];
-                hi += a * &self.fl[*i];
+    /// E_L (s > 0) or E_H (s < 0) at the current level from coefficient enclosures cj (an enclosure containing 0
+    /// contributes [0, max |c_j| max(delta_L, delta_H)])
+    fn e_from_coefs(dl: &Deltas, cj: &[Iv], s: i32) -> (F, F) {
+        let mut elo = FZERO;
+        let mut ehi = FZERO;
+        for j in 1..cj.len() {
+            let c = cj[j];
+            let sg = c.sign();
+            if sg == 0 {
+                let cmax = F::max(c.hi, c.lo.neg());
+                if cmax.m != 0 {
+                    ehi = F::add(ehi, F::mul(cmax, dl.dmax[j], true), true);
+                }
+                continue;
             }
+            let ca = c.abs_with(sg);
+            let dj = if (sg > 0) == (s > 0) { dl.dl[j] } else { dl.dh[j] };
+            elo = F::add(elo, F::mul(ca.lo, dj.lo, false), false);
+            ehi = F::add(ehi, F::mul(ca.hi, dj.hi, true), true);
         }
-        Iv::from_fx(&lo, &hi, self.f)
+        (elo, ehi)
     }
 
+    /// enclosure from the exact center sum_t alpha_t S_t and the radius sum_t |alpha_t| rad_t
+    fn value_fixed(&mut self, terms: &Terms) -> Iv {
+        self.stats[7] += 1;
+        let mut c = Z::zero();
+        let mut rad = FZERO;
+        for (a, i) in terms {
+            c += a * &self.s[*i];
+            let am = F::from_z(a, 0, is_pos(a));
+            let am = if am.m < 0 { am.neg() } else { am };
+            rad = F::add(rad, F::mul(am, self.rad[*i], true), true);
+        }
+        let p = -(self.p as i64);
+        Iv { lo: F::add(F::from_z(&c, p, false), rad.neg(), false), hi: F::add(F::from_z(&c, p, true), rad, true) }
+    }
 
-    /// the exact sign of sum_t alpha_t H_{i_t}(rho), with exactly the reference's effect on the level of r
     pub fn sign(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
         let _t = crate::prof::timer("eng_sign");
         if self.check {
@@ -501,16 +508,19 @@ impl Engine {
     fn sign_inner(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
         r.stats.sign_calls += 1;
         let mut exact: Option<Poly> = None;
+        let af: Vec<Iv> = terms.iter().map(|(a, _)| Iv::from_z(a)).collect();
+        let am: Vec<F> = af.iter().map(|v| F::max(v.hi, v.lo.neg())).collect();
+        let mut cj_float: Option<Vec<Iv>> = None;
         // 1. sign of the value
         let mut tier = 1;
-        let mut v = self.value_float(terms);
+        let mut v = self.value_float(terms, &af);
         if v.sign() == 0 {
             tier = 2;
             v = self.value_fixed(terms);
             if v.sign() == 0 {
                 // fresh enclosures at a finer scale, then give up to the reference
                 if self.stale(r.k, terms) {
-                    self.refresh_all(r, hs);
+                    self.rescale(r, hs);
                     v = self.value_fixed(terms);
                 }
                 if v.sign() == 0 {
@@ -526,22 +536,45 @@ impl Engine {
             let av = v.abs_with(s);
             // quick upper bound of E from coefficient magnitudes
             let eup = {
-                let dl = self.deltas(r);
-                let dmax = dl.dmax.clone();
-                let am: Vec<F> = terms.iter().map(|(a, _)| F::from_z(a, 0, is_pos(a))).map(|x| if x.m < 0 { x.neg() } else { x }).collect();
+                self.deltas(r);
+                let dl = self.deltas.as_ref().unwrap();
                 let mut e = FZERO;
                 for j in 1..self.d {
                     let mut cj = FZERO;
                     for (t, (_, i)) in terms.iter().enumerate() {
                         cj = F::add(cj, F::mul(am[t], self.cm[*i][j], true), true);
                     }
-                    e = F::add(e, F::mul(cj, dmax[j], true), true);
+                    e = F::add(e, F::mul(cj, dl.dmax[j], true), true);
                 }
                 e
             };
             if F::gt(av.lo, eup) {
                 self.stats[3] += 1;
                 return s;
+            }
+            if exact.is_none() {
+                // coefficient enclosures from floating arithmetic (exact quality unless coefficients cancel)
+                if cj_float.is_none() {
+                    let mut cj = vec![Iv::zero(); self.d];
+                    for j in 1..self.d {
+                        let mut c = Iv::zero();
+                        for (t, (_, i)) in terms.iter().enumerate() {
+                            c = Iv::add(c, Iv::mul(af[t], self.cf[*i][j]));
+                        }
+                        cj[j] = c;
+                    }
+                    cj_float = Some(cj);
+                }
+                let (elo, ehi) = Engine::e_from_coefs(self.deltas.as_ref().unwrap(), cj_float.as_ref().unwrap(), s);
+                if F::gt(av.lo, ehi) {
+                    self.stats[11] += 1;
+                    return s;
+                }
+                if F::le(av.hi, elo) {
+                    self.stats[5] += 1;
+                    r.refine();
+                    continue;
+                }
             }
             if exact.is_none() {
                 self.stats[8] += 1;
@@ -587,7 +620,7 @@ impl Engine {
             }
             if tier == 2 && self.stale(r.k, terms) {
                 tier = 3;
-                self.refresh_all(r, hs);
+                self.rescale(r, hs);
                 v = self.value_fixed(terms);
                 if v.sign() != s {
                     // cannot happen (enclosures are rigorous); be safe

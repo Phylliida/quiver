@@ -37,3 +37,12 @@
 - 23:20: fast.rs engine WORKS: MA_CHECK=1 (fast vs canonical on cloned Rho, sign+level) passes selftest + 60 r4b2.
   Slow case [0,1,-1,1,2,-2,2,-1,-2,-1] now finishes: NO in 113 s (py/js > 900 s). Also refine() uses the hp enclosure
   for the midpoint sign (exact), deltas via (x-y)*sum x^a y^b in floating intervals. Next: profile more, window cache.
+- 23:50: slow case 77-85 s. Profile: refresh (recompute enclosure from exact poly) 14 s of 38 s, update 16 s,
+  exact_poly 5 s. NEXT: replace fl/fh enclosures by exact midpoint sums S_i = sum_j c_ij M_j (M_j = midpoint of
+  rho^j at scale p): linear in the coefficients so updates are exact (S_i <- e(S_i - al S_j)), radius
+  sum_j |c_ij| r_j from coefficient magnitudes -> no refresh at all; rescale only when p too small.
+  WASM: pkg builds (wasm-pack --target no-modules); cached wasm-opt v117 needs --enable-bulk-memory etc flags.
+- 00:10: midpoint-sum engine + floating coefficient enclosures: slow case [0,1,-1,1,2,-2,2,-1,-2,-1] NO in 32.5 s
+  (py/js >900 s). MA_CHECK passes selftest + 60 r4b2. Long MA_CHECK stress run on slow case started in background
+  (scratchpad/rust/check_slow1.err, 900 s timeout).
+  NEXT: full test sets + timings; r5/r5b with timeouts; WASM integration in quiver3.html.

@@ -377,6 +377,47 @@ lemma bil_comb2 {S : Mat n} (hS : IsCartanLike S) (γ γ' : Vec n) (a b a' b' : 
 
 /-! ### Lemma `nostuck` -/
 
+/-- Inversion sets of elements of `W` are finite: `{u ∈ Δ⁺ : M u ≱ 0}` is finite. -/
+lemma invW_finite {B : Mat n} (hB : IsSkew B) {M : Mat n} (hM : IsW (cartan B) M) :
+    {u : Vec n | PosRoot B u ∧ ¬ Nonneg (M *ᵥ u)}.Finite := by
+  have hS := isCartanLike_cartan hB
+  induction hM with
+  | one =>
+    convert Set.finite_empty
+    ext u; simp only [Set.mem_setOf_eq, one_mulVec, Set.mem_empty_iff_false, iff_false, not_and,
+      not_not]
+    exact fun h => h.2
+  | @mul i M hM ih =>
+    obtain ⟨N, -, hNM, -⟩ := hM.exists_inv hS
+    refine (ih.union (Set.finite_singleton (N *ᵥ simple i))).subset ?_
+    rintro u ⟨hu, hneg⟩
+    rw [← mulVec_mulVec] at hneg
+    by_cases hMu : Nonneg (M *ᵥ u)
+    · right
+      have hroot : IsRealRoot (cartan B) (M *ᵥ u) := hM.isRealRoot hu.1
+      have : M *ᵥ u = simple i := by
+        by_contra hne
+        exact hneg (reflSimple_nonneg_of_ne hB hroot hMu hne)
+      show u = N *ᵥ simple i
+      rw [← this, mulVec_mulVec, hNM, one_mulVec]
+    · left; exact ⟨hu, hMu⟩
+
+/-- For a positive system `P_φ = w₀Δ⁺` and `g ∈ W`, only finitely many `β ∈ P_φ` have
+`g β ∉ P_φ`. -/
+lemma posSys_inv_finite {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} {w0 : Mat n}
+    (hw0 : IsW (cartan B) w0) (hP : PosSys B φ = WPos B w0) {g : Mat n} (hg : IsW (cartan B) g) :
+    {β : Vec n | β ∈ PosSys B φ ∧ g *ᵥ β ∉ PosSys B φ}.Finite := by
+  have hS := isCartanLike_cartan hB
+  obtain ⟨N0, hN0, hN0w, hwN0⟩ := hw0.exists_inv hS
+  have hh : IsW (cartan B) (N0 * g * w0) := (hN0.comp hg).comp hw0
+  refine ((invW_finite hB hh).image (w0 *ᵥ ·)).subset ?_
+  rintro β ⟨hβ, hgβ⟩
+  rw [hP] at hβ hgβ
+  obtain ⟨u, hu, rfl⟩ := hβ
+  refine ⟨u, ⟨hu, fun hnn => hgβ ?_⟩, rfl⟩
+  refine ⟨(N0 * g * w0) *ᵥ u, ⟨hh.isRealRoot hu.1, hnn⟩, ?_⟩
+  simp only [mulVec_mulVec, ← Matrix.mul_assoc, hwN0, Matrix.one_mul]
+
 /-- **Lemma `nostuck`.** -/
 theorem nostuck {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ)
     (hfin : (InvSet B φ).Finite) {γ γ' : Vec n} (hγ : γ ∈ PosSys B φ) (hγ' : γ' ∈ PosSys B φ)
@@ -464,52 +505,111 @@ theorem nostuck {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic
       rw [hev]; exact hh
     · show ev φ (γ + ((2 * k : ℕ) : ℤ) • v) ≤ h
       rw [hev]
-  · -- `α ≥ 3`: the canonical simple system of `⟨s_γ, s_{γ'}⟩` cannot be obtuse
+  · -- `α ≥ 3`: `s_{γ'}` would have infinitely many inversions. The roots
+    -- `β_k = d_{2k+1} γ - d_{2k} γ' = (s_γ s_{γ'})^k γ` are positive and `s_{γ'} β_k` is negative.
     have hα3' : 3 ≤ α := by omega
-    obtain ⟨k, χ, hχ, hobt, hgγ, hgγ'⟩ := dyer_rank2 hB hw γ γ' hγroot hγ'root
-    have hreflne : ∀ v : Vec n, bil S v v = 2 → reflMat S v ≠ 1 := by
-      intro v hv e
-      have := reflMat_mulVec_self hv
-      rw [e, one_mulVec] at this
-      have hv0 : v = 0 := by
-        ext i; have := congrFun this i; simp only [Pi.neg_apply] at this; simp; omega
-      rw [hv0] at hv; simp [bil] at hv
-    -- at least two canonical simple roots
-    have hk2 : 2 ≤ k := by
-      by_contra hk; push Not at hk
-      interval_cases k
-      · exact hreflne γ hγ2 (isWgenI_fin_zero hgγ)
-      · have hχ0 : bil S (χ 0) (χ 0) = 2 := (hχ 0).1.bil_self hS
-        rcases isWgenI_fin_one hχ0 hgγ with e | e
-        · exact hreflne γ hγ2 e
-        rcases isWgenI_fin_one hχ0 hgγ' with e' | e'
-        · exact hreflne γ' hγ'2 e'
-        rcases eq_or_eq_neg_of_reflMat_eq hS hγ2 hγ'2 (e.trans e'.symm) with h3 | h3
-        · exact hne h3
-        · have : α = -2 := by
-            have e : bil S (-γ') γ' = -bil S γ' γ' := by simp [bil, neg_dotProduct]
-            rw [show α = bil S γ γ' from rfl, h3, e, hγ'2]
-          omega
-    -- the two first canonical simple roots pair positively
-    set i0 : Fin k := ⟨0, by omega⟩
-    set i1 : Fin k := ⟨1, by omega⟩
-    have hi01 : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]
-    have hdec : ∀ i : Fin k, ∃ a b : ℤ, χ i = a • γ + b • γ' ∧ a ^ 2 + α * a * b + b ^ 2 = 1 ∧
-        0 < a * h + b * h' := by
-      intro i
-      obtain ⟨hr, hpos, hW'⟩ := hχ i
-      obtain ⟨a, b, hab, hQ⟩ := refl_mem_dihedral hS hγ2 hγ'2 (hγroot.reflMat_isW hS)
-        (hγ'root.reflMat_isW hS) (hr.bil_self hS) hW'
-      refine ⟨a, b, hab, hQ, ?_⟩
-      have : χ i ∈ PosSys B φ := by rw [hP]; exact hpos
-      have h3 := this.2
-      rw [hab, ev_add, ev_smul, ev_smul] at h3
-      exact h3
-    obtain ⟨a, b, hab, hQ, hp⟩ := hdec i0
-    obtain ⟨a', b', hab', hQ', hp'⟩ := hdec i1
-    have hpair := branch_pairing_pos hα3' hh hh' h1 h2 hQ hQ' hp hp'
-    have := hobt i0 i1 hi01
-    rw [hab, hab', bil_comb2 hS, hγ2, hγ'2] at this
-    nlinarith
+    set d := Kac.cheb α
+    have hd : ∀ j, 0 ≤ d j ∧ d j ≤ d (j + 1) := Kac.cheb_nonneg (by omega)
+    have hdrec : ∀ j, d (j + 2) = α * d (j + 1) - d j := fun j => rfl
+    have hdA : ∀ j, α * d j < 2 * d (j + 1) := by
+      intro j
+      induction j with
+      | zero => simp [d, Kac.cheb]
+      | succ j ih =>
+        rw [hdrec]
+        have h1 := (hd (j + 1)).1
+        have hα0 : (0 : ℤ) < α := by omega
+        have h3 : 0 ≤ (α * α - 4) * d (j + 1) := mul_nonneg (by nlinarith) h1
+        have e : α * (α * d (j + 1) - 2 * d j) =
+            (α * α - 4) * d (j + 1) + 2 * (2 * d (j + 1) - α * d j) := by ring
+        have h4 : 0 < α * (α * d (j + 1) - 2 * d j) := by rw [e]; linarith
+        have h5 := pos_of_mul_pos_right h4 hα0.le
+        linarith
+    have hdstrict : ∀ j, d j < d (j + 1) := by
+      intro j
+      induction j with
+      | zero => simp [d, Kac.cheb]
+      | succ j ih => rw [hdrec]; nlinarith [(hd j).1, (hd (j + 1)).1]
+    have hdmono : StrictMono d := strictMono_nat_of_lt_succ hdstrict
+    have hc : bil S γ' γ = α := by rw [bil_comm hS]
+    set β : ℕ → Vec n := fun k => d (2 * k + 1) • γ - d (2 * k) • γ'
+    have hstep1 : ∀ k, reflMat S γ' *ᵥ β k = d (2 * k + 1) • γ - d (2 * k + 2) • γ' := by
+      intro k
+      have e : bil S γ' (β k) = d (2 * k + 1) * α - d (2 * k) * 2 := by
+        simp only [β, bil, mulVec_sub, mulVec_smul, dotProduct_sub,
+          dotProduct_smul, smul_eq_mul]
+        simp only [bil] at hc hγ'2; rw [hc, hγ'2]
+      rw [reflMat_mulVec, e, hdrec]
+      ext i; simp only [β, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+    have hstep2 : ∀ k, reflMat S γ *ᵥ (reflMat S γ' *ᵥ β k) = β (k + 1) := by
+      intro k
+      rw [hstep1]
+      have e : bil S γ (d (2 * k + 1) • γ - d (2 * k + 2) • γ') =
+          d (2 * k + 1) * 2 - d (2 * k + 2) * α := by
+        simp only [bil, mulVec_sub, mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul]
+        simp only [bil] at hγ2; rw [hγ2]; rfl
+      rw [reflMat_mulVec, e]
+      have e3 : d (2 * k + 2 + 1) = α * d (2 * k + 2) - d (2 * k + 1) := hdrec (2 * k + 1)
+      ext i; simp only [β, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      rw [show 2 * (k + 1) = 2 * k + 2 by ring, e3]; ring
+    have hβroot : ∀ k, IsRealRoot S (β k) := by
+      intro k
+      induction k with
+      | zero =>
+        have : β 0 = γ := by ext i; simp [β, d, Kac.cheb]
+        rw [this]; exact hγroot
+      | succ k ih =>
+        rw [← hstep2]
+        exact (hγroot.reflMat_isW hS).isRealRoot ((hγ'root.reflMat_isW hS).isRealRoot ih)
+    have hevβ : ∀ k, ev φ (β k) = d (2 * k + 1) * h - d (2 * k) * h' := by
+      intro k; simp only [β, sub_eq_add_neg, ev_add, ev_neg, ev_smul]; ring
+    have hevβ' : ∀ k, ev φ (reflMat S γ' *ᵥ β k) = d (2 * k + 1) * h - d (2 * k + 2) * h' := by
+      intro k; rw [hstep1]; simp only [sub_eq_add_neg, ev_add, ev_neg, ev_smul]; ring
+    have hαR' : (0 : ℝ) < α := by exact_mod_cast (show (0 : ℤ) < α by omega)
+    have hpos : ∀ k, β k ∈ PosSys B φ := by
+      intro k
+      refine ⟨hβroot k, ?_⟩
+      rw [hevβ]
+      have hA : (α : ℝ) * d (2 * k) < 2 * d (2 * k + 1) := by exact_mod_cast hdA (2 * k)
+      have hd0 : (0 : ℝ) ≤ d (2 * k) := by exact_mod_cast (hd (2 * k)).1
+      have p1 := mul_le_mul_of_nonneg_left h2 hd0
+      have p2 := mul_lt_mul_of_pos_right hA hh
+      nlinarith
+    have hneg : ∀ k, reflMat S γ' *ᵥ β k ∉ PosSys B φ := by
+      intro k hk
+      have h3 := hk.2
+      rw [hevβ'] at h3
+      have hA : (α : ℝ) * d (2 * k + 1) < 2 * d (2 * k + 2) := by exact_mod_cast hdA (2 * k + 1)
+      have hd0 : (0 : ℝ) ≤ d (2 * k + 1) := by exact_mod_cast (hd (2 * k + 1)).1
+      have p1 := mul_le_mul_of_nonneg_left h1 hd0
+      have p2 := mul_lt_mul_of_pos_right hA hh'
+      nlinarith
+    -- `γ`, `γ'` are linearly independent, so `k ↦ β k` is injective
+    have hindep : ∀ a b : ℤ, a • γ = b • γ' → a = 0 := by
+      intro a b hab
+      have e1 : a * bil S γ γ = b * bil S γ γ' := by
+        have := congrArg (bil S γ) hab
+        simpa only [bil, mulVec_smul, dotProduct_smul, smul_eq_mul] using this
+      have e2 : a * bil S γ' γ = b * bil S γ' γ' := by
+        have := congrArg (bil S γ') hab
+        simpa only [bil, mulVec_smul, dotProduct_smul, smul_eq_mul] using this
+      rw [hγ2] at e1
+      rw [hc, hγ'2] at e2
+      have e3 : (α * α - 4) * a = 0 := by linear_combination α * e2 - 2 * e1
+      rcases mul_eq_zero.1 e3 with h0 | h0
+      · nlinarith
+      · exact h0
+    have hinj : Function.Injective β := by
+      intro k m hkm
+      have : (d (2 * k + 1) - d (2 * m + 1)) • γ = (d (2 * k) - d (2 * m)) • γ' := by
+        ext i
+        have e := congrFun hkm i
+        simp only [β, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at e ⊢
+        linear_combination e
+      have h0 := hindep _ _ this
+      have := hdmono.injective (show d (2 * k + 1) = d (2 * m + 1) by omega)
+      omega
+    exact Set.infinite_range_of_injective hinj ((posSys_inv_finite hB hw hP
+      (hγ'root.reflMat_isW hS)).subset (by rintro _ ⟨k, rfl⟩; exact ⟨hpos k, hneg k⟩))
 
 end QuiverMutation

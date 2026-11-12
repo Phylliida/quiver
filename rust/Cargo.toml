@@ -18,6 +18,10 @@ num-bigint = "0.4"
 num-integer = "0.1"
 num-traits = "0.2"
 
+# musl's allocator is slow for this allocation-heavy big-integer code; dlmalloc (pure Rust) is used instead
+[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
+dlmalloc = { version = "0.2", features = ["global"] }
+
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
 js-sys = "0.3"
@@ -35,4 +39,12 @@ wasm-opt = ["-O3"]
 [profile.profiling]
 inherits = "release"
 debug = true
+strip = false
+
+# for comparison only: release without LTO / single codegen unit / abort-on-panic / strip
+[profile.plain]
+inherits = "release"
+lto = false
+codegen-units = 16
+panic = "unwind"
 strip = false

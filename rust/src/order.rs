@@ -244,8 +244,7 @@ pub fn steps_above(l: &Q, u: &Q, ratio: &Q) -> usize {
     let lv = Iv::from_q(&l.n, &l.d);
     let uv = Iv::from_q(&u.n, &u.d);
     let rv = Iv::from_q(&ratio.n, &ratio.d);
-    let a = &u.n * &l.d;
-    let bv = &l.n * &u.d;
+    let mut cross: Option<(Z, Z)> = None;
     let mut val = lv;
     for m in 0..20000usize {
         if F::cmp(val.lo, uv.hi) == Ordering::Greater {
@@ -256,7 +255,11 @@ pub fn steps_above(l: &Q, u: &Q, ratio: &Q) -> usize {
             continue;
         }
         // too close: exact test at this m
-        if &bv * num_traits::pow(ratio.n.clone(), m) > &a * num_traits::pow(ratio.d.clone(), m) {
+        if cross.is_none() {
+            cross = Some((&u.n * &l.d, &l.n * &u.d));
+        }
+        let (a, bv) = cross.as_ref().unwrap();
+        if bv * num_traits::pow(ratio.n.clone(), m) > a * num_traits::pow(ratio.d.clone(), m) {
             return m;
         }
         val = Iv::mul(val, rv);

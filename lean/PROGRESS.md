@@ -16,7 +16,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (**claim**, unsourced for cycles) | A / C |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P  |
-| `thm:dyer` | Deodhar–Dyer | `dyer_rank2` (A); `dyer_simple_system` (P, for bases, via `dyer_simple_aux`) | A / P |
+| `thm:dyer` | Deodhar–Dyer | `dyer_simple_system` (P, for bases, via `dyer_simple_aux`); the rank-two case is no longer used | P |
 
 ## §3–4 Algorithm and soundness
 | Label | Statement | Lean | Status |
@@ -40,7 +40,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `prop:slice` | slice hearts | `DerivedModel.slice` (field) | A |
 | `cor:slicechamber` | axis chambers are slice chambers | `DerivedModel.slicechamber` | P |
 | `cor:intermediate` | chambers between coinciding walls | (a) `homAll_eqU`, `bil_cartan_eqU`, `reflMat_comm_eqU` (via `euler_T`); (b) `intermediate_section` (via `exists_section_of_tail`, `slice_pset`); (c) `intermediate_cross` (via `simple_of_flip`, `wPos_mul_simple`, `pset_flip`), `intermediate_ends` | P |
-| `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer) |
+| `lem:nostuck` | no stuck pairs | `nostuck` (case `α = 2`: bounded heights; case `α ≥ 3`: `posSys_inv_finite`, `invW_finite`) | P (no axioms) |
 | `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
 | `lem:certexists` | certificates at sign-passing orders | `certexists_plus`, `certexists_minus` | P |
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
@@ -82,6 +82,10 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 * `dyer_simple_system` (Dyer, case `W' = W`, for bases): `dyer_simple_aux` in `Axioms/Dyer.lean` — with
   `P = (Γ_i)` and `S' = PᵀSP`, `s_{Γ_i}P = P s'_i`; Kac's theorem for `S'` and `Kac.eq_one_of_nonneg` show every
   `e_j` is some `Γ_i`.
+
+* `dyer_rank2`: removed. In `nostuck` (case `α = (γ,γ') ≥ 3`) the roots `β_k = d_{2k+1}γ - d_{2k}γ' = (s_γ s_{γ'})^k γ`
+  (`d = Kac.cheb α`) are positive and `s_{γ'}β_k` negative under the "stuck" inequalities, contradicting
+  `posSys_inv_finite` (inversion sets of elements of `W` are finite).
 
 ## Supporting results (not numbered in the writeup)
 * `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.
