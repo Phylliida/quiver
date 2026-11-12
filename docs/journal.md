@@ -1305,3 +1305,13 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NOW: Intermediate.lean: euler_T (chi0 on T objects = hom - hom[1], via T_degrees r in {-1,2}); (a) equal-u objects:
   Hom^. = 0, orthogonal classes; (b) S'_J = S'_{u-} u J is T>=Sigma_J (Lemma section) -> slice positive system;
   (c) simple-root lemma: positive systems differing by one sign => the root is simple; crossing gives P_{J\{j}}.
+- DONE (Intermediate.lean, part c core): wPos_mul_simple (w s_i Delta+ = flip of w e_i), simple_of_flip.
+- NOW: Intermediate.lean rest: euler_T (4 cases via tobj_isMod / sh_tobj_isMod, T_degrees, hom_vanish), (a) homAll_eqU,
+  bil_cartan_eqU, reflMat_comm_of_bil_zero; generic exists_section_of_tail (succ-closed + down-closed + bounded + nonempty);
+  SJ := {uT < u-} u J, PSet S' (positive system description), (b) intermediate_section (+ D.slice), (c) pset_flip via
+  wPos antisymmetry, intermediate_cross; posSys_phiU = PSet {uT < u} for generic u (u+ and u- ends).
+- DONE: Intermediate.lean complete ((a) homAll_eqU/bil_cartan_eqU/reflMat_comm_eqU, euler_T; (b) intermediate_section;
+  (c) intermediate_cross + intermediate_ends). Full build OK. Committing.
+- NEXT: axis walk + Theorem B'. Plan: formalize the walk abstractly: chambers along the axis as a sequence of Weyl elements
+  w_0, w_1, ... with w_{t+1} = w_t s_{i_t}, each WPos = PSet(S'_t) for a tail set; show reachability of the target chamber
+  (S' of the slice Q1 in the transported model). Need to study writeup proof more closely.

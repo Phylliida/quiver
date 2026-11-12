@@ -37,3 +37,4 @@ import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide
 import QuiverMutation.Examples
+import QuiverMutation.Intermediate

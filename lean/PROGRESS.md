@@ -39,7 +39,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:section` | successor-closed sets are `T_{≥Σ}` | `isSection_of_succClosed` | P |
 | `prop:slice` | slice hearts | `DerivedModel.slice` (field) | A |
 | `cor:slicechamber` | axis chambers are slice chambers | `DerivedModel.slicechamber` | P |
-| `cor:intermediate` | chambers between coinciding walls | — | — |
+| `cor:intermediate` | chambers between coinciding walls | (a) `homAll_eqU`, `bil_cartan_eqU`, `reflMat_comm_eqU` (via `euler_T`); (b) `intermediate_section` (via `exists_section_of_tail`, `slice_pset`); (c) `intermediate_cross` (via `simple_of_flip`, `wPos_mul_simple`, `pset_flip`), `intermediate_ends` | P |
 | `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer, Kac) |
 | `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
 | `lem:certexists` | certificates at sign-passing orders | `certexists_plus`, `certexists_minus` | P |
@@ -77,6 +77,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 * `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.
 * `DerivedModel.realRoot_cases`: every real root is `±[X]`, `X` transjective or regular (Kac).
 * `DerivedModel.T_degrees`: maps between objects of `T` live in degrees 0 and 1.
+* `DerivedModel.euler_T`: `χ₀([X],[Y]) = hom(X,Y) - hom(X,Y[1])` on `T`.
+* `simple_of_flip`, `wPos_mul_simple`: positive systems differing in one root; crossing a simple wall.
 * `dominant_limit`: powers of a matrix with a simple strictly dominant eigenvalue.
 * `isConnected_mutate`, `isConnected_of_mutateSeq_eq`: mutation preserves connectedness.
 
