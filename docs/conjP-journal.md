@@ -51,3 +51,13 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   34 in <= 0.7 s (9 of 11 previously undecided), 0 disagreements; c4, c9 still > 900 s. c4 proved NO by Coxeter-polynomial
   candidate filter (no acyclic Q with sum b^2 <= 26 and f = x^5-21x^4+24x^3+24x^2-21x+1). c9 has 100 candidates: open.
 - Lambda(B) classes: rank-4 test sets 4-6 classes (vs 24 orders) or empty (66/366 -> instant NO).
+
+## Conjecture P' attempt (2026-11-11, user asked)
+- Reformulation: Lambda(B)/~ = acyclic orientations O of K_B with circ_O(C) = circ_B(C) - 2 wind_target(C) (wind_O(C) =
+  (circ_B(C) - circ_O(C))/2). By Pretzel (1986) this set is ONE class under source->sink flips. Rotation = flip of the
+  first vertex. Seed orientations S(B) subset of it. If S(B) closed under flips => S(B) = whole class => every lambda in
+  Lambda(B) is ~ a seed order (strong P'', no rotation needed).
+- Theory attempt: Serre rotation (V_2..V_n, S V_1) of the noncrossing exceptional sequence: odd shifts keep B (b' = b),
+  SV_1[1] keeps noncrossing but leaves S u S[-1] unless V_1 = P[-1]; tau V_1 stays in range but noncrossing needs
+  Ext^1, Ext^2(V_1, V_b) = 0. Not closed in general -> need experiment.
+- E1: single-class test on YES instances (scratchpad/pp_single.py).

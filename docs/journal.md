@@ -1350,3 +1350,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: Bounds.lean: candidate, goods, card_wpos_le, descent_steps_le, DerivedModel.descentbound. Committing.
 - NEXT: sizes (a)-(c) (U^{-1} entry bound, |c_ij| <= A^n, adjugate via det_le, candidate weights), Liouville (general monic g),
   lower (a) (eigenvalue bound via row sums), window (extract from certexists), heights (first part, sinh inequality).
+- DONE §6 (elementary part): candidate, goods, descentbound, window (refactor of certexists), sizes (a), Liouville,
+  lower (a), heights (first part), scale. Not formalized: gstar, sizes (b)-(d), lower (b)-(d), heights (second), caps,
+  Algorithm 4 / explicit runtime; smallSeed stays as the claim axiom standing in for them.
+- NEXT: axioms phase. Candidate: realRoot_nonneg_or_nonpos (Kac / Humphreys 5.4) via Coxeter-group length argument.

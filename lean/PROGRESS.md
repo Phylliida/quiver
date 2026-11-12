@@ -55,18 +55,18 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) | P mod `smallSeed` (C) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS, BDSW) |
-| `lem:scale` | scale of the axis | — | — |
-| `lem:gstar` | `g_* > 0` | — | — |
+| `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
+| `lem:gstar` | `g_* > 0` | — (positivity reduces, via `heights`, to `inf |p q| > 0` over simple roots of axis chambers; not formalized) | — |
 | `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
 | `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (Kac, dominance) |
-| `alg:bounded` | BoundedDecide | — | — |
+| `alg:bounded` | BoundedDecide | not formalized as an algorithm (exact algebraic arithmetic); `decideMA` is the formal decision procedure | out of scope |
 | `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le` (for `U(B,id)`; apply to `relabel σ B`); (b)–(d) — | P (a) / — |
 | `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |
 | `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b)–(d) — | P (a) / — |
 | `lem:heights` | heights of simple roots | first part: `DerivedModel.heights` (for every positive root of the chamber, via `log_sub_le_div_sqrt` = `t ≤ 2 sinh(t/2)`); second part (`h_*` via `ν_*`) — | P (first part) / — |
-| `lem:caps` | uniform caps | — | — |
-| `thm:explicit` | explicit runtime | — | — |
+| `lem:caps` | uniform caps | — (needs `lower`(b)–(d), Cauchy estimate for `c^m(I - pr_ρ)`) | — |
+| `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; the certificate-size consequence is the axiom `smallSeed` | out of scope / C |
 
 ## §8 Final remarks
 | Label | Statement | Lean | Status |

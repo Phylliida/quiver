@@ -469,6 +469,58 @@ theorem heights (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected 
     have := D.ev_phiU_regular hskew hup hconn hwild sd hu i0 hR
     rw [ev_neg] at hpos; linarith
 
+include D in
+/-- **Lemma `scale`.** At a seed order (transport map `L`, `Lᵀ U₀ L = U`), let `z±` be the vectors
+with `χ_U(z±, -) = λ±`. Then `χ_U(z₊, z₋) = κ₊κ₋ χ₀(y⁻, y⁺)`, and the axis functional
+`sλ₊ + s⁻¹λ₋ = η (φ_{u(s)} ∘ L)` has `|η| = √(|κ₊κ₋| / u(s))`. -/
+theorem scale (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
+    (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
+    (hcox : coxeter B * L = L * reflProd (U + Uᵀ) simple) {lp lm : Fin n → ℝ}
+    (hp : ∀ x, lp ⬝ᵥ (toReal (reflProd (U + Uᵀ) simple) *ᵥ x) = sd.ρ * (lp ⬝ᵥ x))
+    (hm : ∀ x, lm ⬝ᵥ (toReal (reflProd (U + Uᵀ) simple) *ᵥ x) = sd.ρ⁻¹ * (lm ⬝ᵥ x))
+    {x0 : Fin n → ℝ} (hx0 : ∀ z, (lp + lm) ⬝ᵥ z = chiR U x0 z) (hpos : 0 < chiR U x0 x0)
+    {zp zm : Fin n → ℝ} (hzp : ∀ v, chiR U zp v = lp ⬝ᵥ v) (hzm : ∀ v, chiR U zm v = lm ⬝ᵥ v) :
+    ∃ κp κm : ℝ, κp * κm < 0 ∧ (∀ z, lp ⬝ᵥ z = κp * (ellP sd ⬝ᵥ (toReal L *ᵥ z))) ∧
+      (∀ z, lm ⬝ᵥ z = κm * (ellM sd ⬝ᵥ (toReal L *ᵥ z))) ∧
+      chiR U zp zm = κp * κm * chiR (companion B) sd.ym sd.yp ∧
+      ∀ s : ℝ, 0 < s → |s * κp| = Real.sqrt (|κp * κm| / (-κm / (κp * s ^ 2))) := by
+  obtain ⟨κp, κm, hκ, hlp, hlm⟩ :=
+    D.transport hskew hup hconn hwild sd i0 hgram hU hcox hp hm hx0 hpos
+  refine ⟨κp, κm, hκ, hlp, hlm, ?_, fun s hs => ?_⟩
+  · have hdetL := det_isUnit_of_gram (companion_isUnitri B) hU hgram
+    have hLLi : L * L⁻¹ = 1 := mul_nonsing_inv L hdetL
+    have hR : ∀ (M N : Mat n) (z : Fin n → ℝ), toReal M *ᵥ (toReal N *ᵥ z) =
+        toReal (M * N) *ᵥ z := by
+      intro M N z; rw [mulVec_mulVec, toReal_mul]
+    have hiso : ∀ a b, chiR U a b = chiR (companion B) (toReal L *ᵥ a) (toReal L *ᵥ b) := by
+      intro a b
+      simp only [chiR]
+      rw [← hgram, toReal_mul, toReal_mul, toReal_transpose, ← mulVec_mulVec, ← mulVec_mulVec]
+      conv_lhs => rw [dotProduct_mulVec, vecMul_transpose]
+    -- `L z₊ = κ₊ y⁻` and `L z₋ = κ₋ y⁺`
+    have hLz : ∀ (z : Fin n → ℝ) (l : Fin n → ℝ) (y : Fin n → ℝ) (κ : ℝ),
+        (∀ v, chiR U z v = l ⬝ᵥ v) → (∀ v, l ⬝ᵥ v = κ * chiR (companion B) y (toReal L *ᵥ v)) →
+        toReal L *ᵥ z = κ • y := by
+      intro z l y κ hz hl
+      have : toReal L *ᵥ z - κ • y = 0 := by
+        apply eq_zero_of_chiR_forall
+        intro y'
+        have h1 := hz (toReal L⁻¹ *ᵥ y')
+        rw [hiso, hl, hR, hLLi, toReal_one, one_mulVec] at h1
+        simp only [chiR, sub_dotProduct, smul_dotProduct, smul_eq_mul] at h1 ⊢
+        linarith
+      exact sub_eq_zero.1 this
+    have h1 := hLz zp lp sd.ym κp hzp fun v => by rw [hlp, ellP_dot]
+    have h2 := hLz zm lm sd.yp κm hzm fun v => by rw [hlm, ellM_dot]
+    rw [hiso, h1, h2]
+    simp only [chiR, smul_dotProduct, mulVec_smul, dotProduct_smul, smul_eq_mul]; ring
+  · have hκp : κp ≠ 0 := fun h => by rw [h, zero_mul] at hκ; exact lt_irrefl _ hκ
+    have hκm : κm ≠ 0 := fun h => by rw [h, mul_zero] at hκ; exact lt_irrefl _ hκ
+    have : |κp * κm| / (-κm / (κp * s ^ 2)) = (s * κp) ^ 2 := by
+      rw [abs_of_neg hκ]; field_simp
+    rw [this, Real.sqrt_sq_eq_abs]
+
 /-- **Lemma `descentbound`.** In the setting of Proposition `descent` (a seed order, the
 functional `ψ = η (φ_u ∘ L)`), if the simple roots of the chamber of `φ_u` have `φ_u`-height at
 least `h > 0` and the initial heights `|ψ(e_a)|` are at most `H₀`, then every run of the descent
