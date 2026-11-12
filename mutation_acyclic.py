@@ -10,7 +10,10 @@ Every loop has an explicit bound, so decide() always terminates and answers 'YES
 Every YES answer also comes with an explicit mutation sequence from the input to an acyclic quiver.
   * YES answers carry a certificate that verify_certificate() re-checks independently: c-vectors satisfying the
     Speyer-Thomas conditions (arXiv:1203.0277, Thms 1.4 and 7.2), or an explicit mutation sequence in finite type.
-  * NO answers rest on Theorem D of the write-up, whose proof uses Theorem M and the spectral facts (H5).
+  * NO answers rest on Theorem D of the write-up, whose proof uses Theorem M and the spectral facts (H5), and in the
+    default mode on the selection theorem (Theorem 1 of docs/moonshots/select, with Lemma D; writeup Section 7).
+The default mode selects the one relevant class of orders in polynomial time (SELECT: one order of Lambda(B) from a
+linear system and Bellman-Ford, then the Perron rule) and runs the descents at that class only.
 
 Command line:
     python3 mutation_acyclic.py '[[0,1,-2],[-1,0,1],[2,-1,0]]'
@@ -491,12 +494,12 @@ class ExactOrder:
     eigenvalue rho > 1 (type 'wild'), the eigen-functionals lam_+, lam_- and eigenvectors y_+, y_- as integer
     polynomials in rho. Other types: 'unit' (cyclotomic characteristic polynomial) and 'none'."""
 
-    def __init__(self, B, order):
+    def __init__(self, B, order, dominance=True):
         self.order = tuple(order); n = len(B); self.n = n
         self.U = companion(B, order); self.c = coxeter(self.U); self.ci = coxeter_inverse(self.U)
         f, Bs = fl_adjugate(self.c); self.f = f
         self._pow = {0: identity(n)}; self._gel = {}
-        spec = ExactOrder._spectral(f)          # depends only on f (shared by orders with congruent companions)
+        spec = ExactOrder._spectral(f, dominance)   # depends only on f (shared by orders with congruent companions)
         if spec in ('unit', 'none'): self.type = spec; return
         R = spec; self.R = R
         # adj(rho I - c)_{ij} = sum_d (B_{n-1-d})_{ij} rho^d ;  rho^{n-1} adj(rho^{-1} I - c)_{ij} = sum_d (B_d)_{ij} rho^d
@@ -519,9 +522,12 @@ class ExactOrder:
     _spec_cache = {}; _grid_cache = {}
 
     @staticmethod
-    def _spectral(f):
-        """'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by f."""
-        key = tuple(f)
+    def _spectral(f, dominance=True):
+        """'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by f. With
+        dominance=False the largest real root rho > 1 is returned without the Schur-Cohn test, whose bit sizes grow
+        exponentially with n (audit2 fix 6). SELECT uses this: at a mutation-acyclic input rho is strictly dominant
+        anyway (H5), and orders built this way are never given to gelfand() or window(), which need the gap."""
+        key = (tuple(f), dominance)
         if key not in ExactOrder._spec_cache:
             g = strip_cyclotomic(f)
             if len(g) <= 1: res = 'unit'
@@ -529,7 +535,7 @@ class ExactOrder:
                 h = squarefree_part(g); iv = largest_root_above_one(h)
                 if iv is None: res = 'none'
                 else:
-                    R = Rho(h, *iv); res = R if strictly_dominant(f, R) else 'none'
+                    R = Rho(h, *iv); res = R if (not dominance or strictly_dominant(f, R)) else 'none'
             if len(ExactOrder._spec_cache) > 10000: ExactOrder._spec_cache.clear(); ExactOrder._grid_cache.clear()
             ExactOrder._spec_cache[key] = res
         return ExactOrder._spec_cache[key]
@@ -1149,11 +1155,241 @@ def _order_task(od, s, N_cap, E_cap, chunk):
     cert = walk(od, G, s)
     return ('cert', cert) if cert else ('bad', 'walk')
 
-def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
-    """Corollary 7.4 version: orders = one per class of Lambda(B), interleaved descents, the n+1 rejection rule,
-    and rigorous NO filters. Always terminates; YES is certified, NO rests on Theorems D and P."""
+# ======================================================================================================================
+# polynomial-time selection of the class (SELECT; writeup Section 7, Theorems 7.x; docs/moonshots/select, audit2)
+# ======================================================================================================================
+
+def chordless_cycle_basis(B):
+    """a basis of the cycle space over GF(2) consisting of chordless cycles (B connected): the fundamental cycles of a
+    BFS tree, each repeatedly replaced by a strictly shorter chordless half that keeps the family independent."""
+    n = len(B); par = {0: None}; order = [0]; q = deque([0])
+    while q:
+        x = q.popleft()
+        for y in range(n):
+            if B[x][y] and y not in par: par[y] = x; q.append(y); order.append(y)
+    depth = {0: 0}
+    for v in order[1:]: depth[v] = depth[par[v]] + 1
+    def tree_path(a, b):
+        pa, pb = [a], [b]
+        while pa[-1] != pb[-1]:
+            if depth[pa[-1]] >= depth[pb[-1]]: pa.append(par[pa[-1]])
+            else: pb.append(par[pb[-1]])
+        return pa + pb[-2::-1]
+    tree = {frozenset((v, par[v])) for v in par if par[v] is not None}
+    edges = [frozenset((a, b)) for a in range(n) for b in range(a + 1, n) if B[a][b]]
+    eidx = {e: i for i, e in enumerate(edges)}
+    def vec(cyc):
+        v = 0
+        for i in range(len(cyc)): v ^= 1 << eidx[frozenset((cyc[i], cyc[(i + 1) % len(cyc)]))]
+        return v
+    def independent(vs):
+        piv = {}
+        for r in vs:
+            for p in sorted(piv, reverse=True):
+                if r >> p & 1: r ^= piv[p]
+            if r == 0: return False
+            piv[r.bit_length() - 1] = r
+        return True
+    fam = [tree_path(*sorted(e)) for e in edges if e not in tree]; vecs = [vec(c) for c in fam]
+    for idx in range(len(fam)):
+        while True:
+            cyc = fam[idx]; k = len(cyc); chord = None
+            for i in range(k):
+                for j in range(i + 2, k):
+                    if (i, j) != (0, k - 1) and B[cyc[i]][cyc[j]]: chord = (i, j); break
+                if chord: break
+            if not chord: break
+            i, j = chord; h1 = cyc[i:j + 1]; h2 = cyc[j:] + cyc[:i + 1]
+            v1 = vecs[:idx] + [vec(h1)] + vecs[idx + 1:]
+            if independent(v1): fam[idx] = h1; vecs = v1
+            else: fam[idx] = h2; vecs[idx] = vec(h2)
+    return fam
+
+def winding_order(B):
+    """a linear order whose closure has winding number 1 on every oriented and 0 on every non-oriented chordless cycle,
+    found in polynomial time (audit2 fix 5; the linear program of [FN, Thm 2.16] as difference constraints), B connected.
+    -> order, or None, which proves Lambda(B) empty. If Lambda(B) is not empty, the order lies in Lambda(B).
+    Method: winding numbers are additive on H_1 [FN, Obs. 2.13], and the wrap cochain delta(u->v) = [u after v] of an
+    order is determined up to coboundaries by them. Solve over Q for an integer cochain k (zero on a BFS tree) with
+    the target windings on a chordless GF(2)-basis (its matrix in fundamental-cycle coordinates has odd determinant);
+    a non-integral k means Lambda(B) is empty. Then find integers Y with 1 <= Y_v - Y_u + N k_e <= N - 1 for every
+    arrow e = u->v (N = n + 1) by Bellman-Ford, and sort the vertices by Y mod N."""
+    n = len(B); par = {0: None}; q = deque([0])
+    while q:
+        x = q.popleft()
+        for y in range(n):
+            if B[x][y] and y not in par: par[y] = x; q.append(y)
+    arrows = [(u, v) for u in range(n) for v in range(n) if B[u][v] > 0]
+    col = {}
+    for u, v in arrows:
+        if par.get(v) != u and par.get(u) != v: col[(u, v)] = len(col)
+    m = len(col); rows = []
+    for cyc in chordless_cycle_basis(B):
+        k = len(cyc); r = [Fraction(0)] * (m + 1)
+        steps = [(cyc[i], cyc[(i + 1) % k]) for i in range(k)]
+        for a, b in steps:
+            if B[a][b] > 0 and (a, b) in col: r[col[(a, b)]] += 1
+            elif B[a][b] < 0 and (b, a) in col: r[col[(b, a)]] -= 1
+        r[m] = Fraction(1 if all(B[a][b] > 0 for a, b in steps) else -1 if all(B[a][b] < 0 for a, b in steps) else 0)
+        rows.append(r)
+    for c in range(m):                                      # Gauss-Jordan over Q (the matrix is invertible)
+        p = next(i for i in range(c, m) if rows[i][c] != 0)
+        rows[c], rows[p] = rows[p], rows[c]; piv = rows[c][c]; rows[c] = [x / piv for x in rows[c]]
+        for i in range(m):
+            if i != c and rows[i][c] != 0: f = rows[i][c]; rows[i] = [x - f * y for x, y in zip(rows[i], rows[c])]
+    kc = [rows[c][m] for c in range(m)]
+    if any(x.denominator != 1 for x in kc): return None
+    N = n + 1; cons = []                                    # (u, v, w): Y_v <= Y_u + w
+    for u, v in arrows:
+        ke = int(kc[col[(u, v)]]) if (u, v) in col else 0
+        cons.append((u, v, N * (1 - ke) - 1)); cons.append((v, u, N * ke - 1))
+    Y = [0] * n
+    for it in range(n + 1):
+        changed = False
+        for u, v, w in cons:
+            if Y[u] + w < Y[v]: Y[v] = Y[u] + w; changed = True
+        if not changed: break
+        if it == n: return None                             # a negative cycle: no order has these windings
+    return tuple(sorted(range(n), key=lambda v: (Y[v] % N, v)))
+
+def orientation(B, order):
+    """the acyclic orientation (set of arrows x -> y of the underlying graph) induced by a linear order."""
+    n = len(B); pos = {v: i for i, v in enumerate(order)}
+    return frozenset((x, y) for x in range(n) for y in range(n) if B[x][y] and pos[x] < pos[y])
+
+def linear_extension(n, O):
+    """the lexicographically smallest linear order inducing the acyclic orientation O, or None if O has a cycle."""
+    import heapq
+    indeg = [0] * n; out = [[] for _ in range(n)]
+    for a, b in O: indeg[b] += 1; out[a].append(b)
+    h = [v for v in range(n) if indeg[v] == 0]; heapq.heapify(h); res = []
+    while h:
+        v = heapq.heappop(h); res.append(v)
+        for b in out[v]:
+            indeg[b] -= 1
+            if indeg[b] == 0: heapq.heappush(h, b)
+    return tuple(res) if len(res) == n else None
+
+def flip_potential(B, O0, O):
+    """k with k(x) - k(y) in {0, 1} on the arrows x -> y of O0 and O = O0 with the arrows where it is 1 reversed,
+    i.e. O is in the source-to-sink flip class of O0 (B connected); None if there is no such k."""
+    n = len(B); k = {0: 0}; st = [0]
+    while st:
+        x = st.pop()
+        for y in range(n):
+            if not B[x][y]: continue
+            if (x, y) in O0: ky = k[x] - (0 if (x, y) in O else 1)
+            else: ky = k[x] + (0 if (y, x) in O else 1)
+            if y in k:
+                if k[y] != ky: return None
+            else: k[y] = ky; st.append(y)
+    return tuple(k[x] for x in range(n)) if len(k) == n else None
+
+def perron_vectors(od):
+    """exact z^+ and z^- in vertex coordinates (polynomials in rho): z^{+-} = X^{-T} lam_{+-}, where X is the companion
+    of the orientation of od in vertex labels; z^{+-} spans ker(X + rho^{+-1} X^T)."""
+    n = od.n; UiT = transpose(inv_unitri(od.U)); out = []
+    for lam in (od.lp, od.lm):
+        z = [None] * n
+        for a in range(n): z[od.order[a]] = od.R.reduce(lin(UiT[a], lam))
+        out.append(z)
+    return out
+
+def sign_test(od, lam):
+    """the lam sign test at od: StOk(U, +-sgn lam(e_k)), sgn lam without zeros."""
+    sg = [od.R.sign(p) for p in lam]
+    return 0 not in sg and (st_ok(od.U, sg) or st_ok(od.U, [-x for x in sg]))
+
+def certify_tail(od, G, m_max=400):
+    """certify at od in the obtuse slice chamber G with the least m >= 0 that works. By Lemma gset, Certify succeeds at
+    m iff theta rho^(2m) lies in G(sigma), whose tail lies in G(sigma) at the selected class (Lemma certexists); the
+    m needed is at most a few periods. -> (m, C, eps) or None."""
+    Gi = int_inverse(G)
+    if Gi is None: return None
+    for m in range(m_max + 1):
+        C = mat_mul(transpose(od.power(m)), Gi); eps = []
+        for r in C:
+            if all(x >= 0 for x in r) and any(r): eps.append(1)
+            elif all(x <= 0 for x in r) and any(r): eps.append(-1)
+            else: eps = None; break
+        if eps is None: continue
+        if st_ok(od.U, eps): return m, C, eps
+        neg = [-x for x in eps]
+        if st_ok(od.U, neg): return m, [[-x for x in r] for r in C], neg
+    return None
+
+def late_filters(B, f):
+    """the expensive NO filters, run once a decision takes long: mutation-cyclic 4-vertex full subquivers (n >= 5)
+    and Coxeter-polynomial candidates (n <= 5). -> reason or None."""
+    n = len(B)
+    if n >= 5:
+        sub = subquiver_filter(B, (4,))
+        if sub: return 'full subquiver on %s is not mutation-acyclic (%s; [BMR])' % (list(sub[0]), sub[1])
+    if n <= 5 and coxeter_candidates(f) == []:
+        return 'no connected acyclic quiver has the Coxeter polynomial of Lambda(B) (Lemma candidate)'
+    return None
+
+def _select(B, done, stats, N_cap, E_cap, chunk, late_filters_after):
+    """SELECT: one order of Lambda(B) in polynomial time, the Perron rule for the classes O^+ and O^- (Theorem 1),
+    then descents at O^+ only. -> Result, or None if inconclusive (a certificate search that should never fail, or the
+    caps); the caller then falls back to the class search. NO answers rest on Corollary cor:Lambda, Theorem 1 (with
+    Lemma D), (H5), Corollary R2, and R1' (classes Thm 3(ii); uses Theorem M); YES answers are certified."""
     n = len(B); beta = max(abs(x) for r in B for x in r)
-    stats = dict(classes=0, unit=0, none=0, wild=0, G_empty=0, tasks=0, rejected_orders=0, steps=0)
+    lam0 = winding_order(B)
+    if lam0 is None: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne, FN])')
+    O0 = orientation(B, lam0)
+    od0 = ExactOrder(B, linear_extension(n, O0), dominance=False); stats['select_type'] = od0.type
+    if od0.type == 'none': return done('NO', 'the Coxeter matrix of Lambda(B) has no suitable real eigenvalue > 1 (H5)')
+    if od0.type == 'unit':
+        if beta > 2: return done('NO', 'the Coxeter polynomial of Lambda(B) is cyclotomic but some |b_ij| > 2 (finite mutation type)')
+        fs = finite_search(B)
+        if fs:
+            return done('YES', 'finite mutation class with an acyclic quiver', dict(kind='mutation-path', path=fs[0], acyclic=fs[1]))
+        return done('NO', 'the Coxeter polynomial of Lambda(B) is cyclotomic and the finite mutation class has no acyclic quiver')
+    sel = {}
+    for tag, z, lamsel in (('+', 0, lambda od: od.lp), ('-', 1, lambda od: od.lm)):
+        s = [od0.R.sign(p) for p in perron_vectors(od0)[z]]
+        if 0 in s: return done('NO', 'Perron rule %s: z has a zero coordinate (Theorem 1)' % tag)
+        O = frozenset(((x, y) if s[x] == s[y] else (y, x)) for (x, y) in O0)
+        if flip_potential(B, O0, O) is None: return done('NO', 'Perron rule %s: the orientation is not in the flip class (Theorem 1)' % tag)
+        od = ExactOrder(B, linear_extension(n, O), dominance=False)
+        if not sign_test(od, lamsel(od)): return done('NO', 'Perron rule %s: the selected class fails its sign test (Theorem 1)' % tag)
+        sel[tag] = od
+    od = sel['+']; stats['select_order'] = list(od.order)
+    tasks = [(s, descent_gen(od, s, N_cap, E_cap, chunk)) for s in od.grid()]; stuckzero = 0; late_done = False
+    while tasks:
+        nxt = []
+        for s, g in tasks:
+            try:
+                next(g); stats['steps'] += chunk; nxt.append((s, g))
+            except StopIteration as e:
+                kind, G = e.value; stats['tasks'] += 1
+                if kind in ('stuck', 'zero'):
+                    stuckzero += 1
+                    if stuckzero == n + 1: return done('NO', 'n+1 values of s end stuck or at a zero height at the selected order %s (Corollary R2)' % (od.order,))
+                elif kind == 'obtuse':
+                    aq = acyclic_from_gamma(od.U, G)
+                    if aq is None or not is_connected(aq[0]):
+                        return done('NO', "an obtuse chamber at the selected order %s is not a connected slice chamber (R1')" % (od.order,))
+                    ce = certify_tail(od, G)
+                    if ce is None: return None                   # never happens (Lemma certexists); fall back
+                    cert = package(od, G, aq[0], aq[1], ce, s)
+                    cert['path'], cert['path_end'] = mutation_path(B, cert)
+                    return done('YES', 'certificate at the selected order %s, s = %s, m = %d' % (od.order, s, ce[0]), cert)
+        tasks = nxt
+        if tasks and not late_done and stats['steps'] >= late_filters_after:
+            late_done = True; why = late_filters(B, od.f)
+            if why: return done('NO', why)
+    return None                                             # only if every descent hit the caps
+
+
+def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
+    """filters, the combinatorial YES path, then SELECT (one class, polynomial selection). If SELECT is inconclusive
+    (never observed), the Corollary 7.4 class search: one order per class of Lambda(B), interleaved descents, the n+1
+    rejection rule, and rigorous NO filters. Always terminates; YES is certified, NO rests on Theorems D and P and,
+    for SELECT, Theorem 1."""
+    n = len(B); beta = max(abs(x) for r in B for x in r)
+    stats = dict(select=1, tasks=0, steps=0)
     def done(ans, why, cert=None):
         return Result(ans, why, cert, stats=stats, seconds=time.time() - t0)
     v = vortex_filter(B)
@@ -1164,9 +1400,12 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
     if fy:
         return done('YES', 'mutation sequence to an acyclic quiver (unforking + plateau search)',
                     dict(kind='mutation-path', path=fy[0], acyclic=fy[1]))
+    N_cap, E_cap = uniform_caps(n, beta)
+    r = _select(B, done, stats, N_cap, E_cap, chunk, late_filters_after)
+    if r is not None: return r
+    stats.clear(); stats.update(select=0, classes=0, unit=0, none=0, wild=0, G_empty=0, tasks=0, rejected_orders=0, steps=0)
     cls = lambda_classes(B); stats['classes'] = len(cls)
     if not cls: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])')
-    N_cap, E_cap = uniform_caps(n, beta)
     unit = False; tasks = []; bad = {}; stuckzero = {}
     for o in cls:
         od = ExactOrder(B, o); stats[od.type] += 1
@@ -1196,14 +1435,8 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
                             return done('NO', 'n+1 values of s end stuck or at a zero height at order %s (Corollary R2)' % (od.order,))
         tasks = [t for t in nxt if bad.get(t[0], 0) <= n]
         if tasks and not late_done and stats['steps'] >= late_filters_after:
-            late_done = True
-            if n >= 5:
-                sub = subquiver_filter(B, (4,))
-                if sub: return done('NO', 'full subquiver on %s is not mutation-acyclic (%s; [BMR])' % (list(sub[0]), sub[1]))
-            if n <= 5:
-                cands = coxeter_candidates(ExactOrder(B, cls[0]).f)
-                if cands == []:
-                    return done('NO', 'no connected acyclic quiver has the Coxeter polynomial of Lambda(B) (Lemma candidate)')
+            late_done = True; why = late_filters(B, fl_adjugate(coxeter(companion(B, cls[0])))[0])
+            if why: return done('NO', why)
     if unit and beta <= 2:
         fs = finite_search(B)
         if fs:
@@ -1271,9 +1504,11 @@ def _decide_connected(B, orders):
 def decide(B, orders='auto', verify=True):
     """Decide mutation-acyclicity of the quiver B (skew-symmetric integer matrix) exactly; always 'YES' or 'NO'.
 
-    orders='auto' (default) gives the guaranteed decision fastest: one order per class of Lambda(B) (writeup
-    Theorem P, Corollary 7.4), interleaved descents with the n+1 rejection rule, and rigorous NO filters (Lambda(B)
-    empty; mutation-cyclic full subquivers [BBH, BMR]; Coxeter-polynomial candidates). orders='all' tries all n!
+    orders='auto' (default) gives the guaranteed decision fastest: rigorous NO filters (vortex [Ne]; mutation-cyclic
+    full subquivers [BBH, BMR]), a combinatorial YES path, then SELECT: one order of Lambda(B) in polynomial time, the
+    Perron rule for the single sign-passing class O^+ (writeup Theorem P, Corollary 7.4, selection theorem), and
+    descents at O^+ only (NO by Corollary R2 or R1'). If SELECT were ever inconclusive, it falls back to one order per
+    class of Lambda(B) with interleaved descents and the n+1 rejection rule. orders='all' tries all n!
     orders (guaranteed, slower). orders='proper' (rotations of cyclic orders in which every vertex is proper at once)
     is a heuristic: its NO answers are not proved.
     """

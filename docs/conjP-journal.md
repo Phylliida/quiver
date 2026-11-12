@@ -115,3 +115,11 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - geo and audit2 agents killed by weekly rate limit (reset); relaunching from their NOTES.md.
 - Geo agent DONE (REPORT.md): Theorem K, D1, WF audited CORRECT (4 small fixes); Lemma D2 + Theorem G3 PROVED (G for d<=3, G'' and SK(1) for d<=2); Lemma T1 (unused vertices span acyclic subquiver, cluster category); Shortcut lemma; Conjecture H (=> G'' => G => MH), D3 := H for |w|=3 gives G at d<=4; SFV, CV conjectures; C(n) >= (n-3)/8 in d <= C(n)(M+1). 0 counterexamples to H on exact rank-4 balls d=3,4 and ~1M random geodesic words.
 - audit2 DONE (AUDIT.md): no false claims/serious gaps. Lemma D TRUE with eps=-1, complete proof (FK Sec 6 Prop 6.2/Thm 6.3 in right modules, Psi = tau^{-1}D anti-equivalence, NZ C = G^{-T}); select's written proof had a convention slip (literal reading gives eps=+1, refuted by A2). Thm 1 correct (weak Lemma D suffices for =>), Thm 2 correct with minor gaps (mod Thm M), SELECT polynomial with fixes (Z-basis cycles for FN LP; skip Schur-Cohn), NO rules sound. Prop signstable => Lemma tau-shift proved modulo Lemma D => Theorem B modulo Thm M (+ Lemma D, now proved in audit). 8 fixes listed.
+## 2026-11-12 noon: user: put poly-time selection (SELECT) into py, rust, js; then write into writeup. Starting with Python port of decide_select + audit2 fixes.
+
+## 2026-11-12 afternoon: SELECT integration (after compaction)
+- Plan: `_decide_auto` = filters, combinatorial_yes, then SELECT (new `_winding_order` = polynomial lam0 via
+  winding targets on a chordless GF(2) basis solved over Q in fundamental-cycle coordinates + difference constraints /
+  Bellman-Ford, i.e. audit2 fix 5; ExactOrder(dominance=False) per fix 6; Perron rule; descents at O+ only with R2,
+  R1', certify_tail); if inconclusive, fall back to the old G-pruned class search unchanged.
+- Gelfand/window are never called on dominance=False orders (they need the spectral gap).

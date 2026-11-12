@@ -1,8 +1,14 @@
 """decide() (auto) vs the forks agent's combinatorial answers (YES certified / NO proved) and Rust answers for NO*."""
 import sys, json, time, signal, glob
 sys.path.insert(0, '/home/bepis/math/quiver-mutation')
-import mutation_acyclic as M
+import mutation_acyclic as M, os
 from multiprocessing import Pool
+_skip = os.environ.get('MA_AUTO_SKIP', '').split(',')     # same test knobs as rust/tests/run_py_auto.py
+if 'comb' in _skip: M.combinatorial_yes = lambda B, budget=400: None
+if 'vortex' in _skip: M.vortex_filter = lambda B: None
+if 'sub3' in _skip:
+    _sqf = M.subquiver_filter
+    M.subquiver_filter = lambda B, sizes=(3,): None if tuple(sizes) == (3,) else _sqf(B, sizes)
 F = '/home/bepis/math/quiver-mutation/docs/moonshots/forks/out/'
 def load(path):
     try: return [json.loads(l) for l in open(path)]
@@ -23,7 +29,10 @@ def refs(main, extra):
 def _h(*a): raise TimeoutError()
 def work(item):
     u, ref = item; signal.signal(signal.SIGALRM, _h); signal.alarm(120); t = time.time()
-    try: a = M.decide(M.from_upper(u)).answer
+    try:
+        r = M.decide(M.from_upper(u)); a = r.answer
+        if any(x.stats.get('select') == 0 for x in ([y for _, y in r.components] if r.components else [r])):
+            print('FALLBACK', list(u), a, r.reason, flush=True)
     except TimeoutError: a = 'TIMEOUT'
     finally: signal.alarm(0)
     return u, ref, a, time.time() - t
