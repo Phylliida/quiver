@@ -2,7 +2,6 @@ import QuiverMutation.Basic
 import QuiverMutation.Seeds
 import QuiverMutation.Roots
 import QuiverMutation.Axioms.Literature
-import QuiverMutation.Axioms.Claims
 import QuiverMutation.NZ
 import QuiverMutation.Coxeter
 import QuiverMutation.Trace
@@ -56,3 +55,8 @@ import QuiverMutation.NuTransport
 import QuiverMutation.PsiBound
 import QuiverMutation.StdChamber
 import QuiverMutation.SmallWild
+import QuiverMutation.SmallSeed
+import QuiverMutation.SmallFinite
+import QuiverMutation.Glue
+import QuiverMutation.Boxes
+import QuiverMutation.Axioms.FiniteType

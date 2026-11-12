@@ -25,3 +25,6 @@ open QuiverMutation
 #print axioms QuiverMutation.lorentz
 #print axioms QuiverMutation.nostuck
 #print axioms QuiverMutation.DerivedModel.prop_descent
+#print axioms QuiverMutation.DerivedModel.wild_small
+#print axioms QuiverMutation.smallSeed
+#print axioms QuiverMutation.smallSeed_finite

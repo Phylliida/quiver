@@ -24,6 +24,12 @@ with its source below.
 | `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
 | `spectralData_nonempty` | (H5): `ρ > 1` is a simple root of the Coxeter polynomial of maximal modulus, with positive eigenvectors (Perron–Frobenius for the Coxeter transformation: de la Peña, Takane; Ringel) | all of §5 |
 
+## Finite and affine type (`Axioms/FiniteType.lean`)
+
+| Axiom | Source | Used by |
+|---|---|---|
+| `finiteType_weights` | for a connected acyclic `Q` with no Coxeter eigenvalue of modulus `> 1`, every quiver in its mutation class has weights `≤ 2`: A'Campo (Invent. Math. 1976) and Howlett (Bull. LMS 1982), so `Q` is Dynkin or affine; Fomin–Zelevinsky (finite type), Buan–Reiten and Felikson–Shapiro–Tumarkin (affine classes are mutation-finite); FST §2 (weights `≤ 2` in finite mutation classes of rank `≥ 3`) | the finite-type case of `smallSeed` (`smallSeed_finite`) |
+
 Erratum E2 (`PROGRESS.md`): the writeup's (H4) mentions exceptional modules; only Kac's theorem is
 needed and modelled.
 
@@ -47,8 +53,9 @@ How they were checked:
 |---|---|---|
 | `spectral_dominant` (`Spectral.lean`) | (H5) strict dominance of `ρ`: A'Campo for trees | **no reference for quivers with cycles**; checked numerically |
 | `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B (not by Theorem B′, checked by `#print axioms`) |
-| `smallSeed` (`Axioms/Claims.lean`) | writeup Theorem D + Lemma `caps` + Theorem A (derivation in the file's docstring) | **ours, unrefereed**; to be replaced by the formalized §6 |
+| ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, axiom `finiteType_weights`), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`smallSeed` is only used for the completeness of the decision procedure (`decideMA_iff`, `⇐`).
-Every soundness result (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the
-example `B33_mutationAcyclic`) is independent of it.
+`decideMA_iff` now uses `derivedModel_nonempty`, `finiteType_weights`, `igusaSchiffler`,
+`spectralData_nonempty`, `spectral_dominant` and `speyerThomas`. Every soundness result
+(`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example
+`B33_mutationAcyclic`) uses only `speyerThomas`.

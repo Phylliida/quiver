@@ -1,6 +1,6 @@
 import QuiverMutation.Checker
 import QuiverMutation.Boxes
-import QuiverMutation.Axioms.Claims
+import QuiverMutation.SmallSeed
 
 /-!
 # Mutation-acyclicity is decidable
@@ -10,7 +10,8 @@ searches all certificates whose entries are bounded by `certBound n (maxAbs B)` 
 checker on each. It is hopelessly slow, but it is a decision procedure:
 
 * a `true` answer is correct by Theorem A (axioms `speyerThomas`, `exchange_eq_cT_mul_mul_c`);
-* a mutation-acyclic quiver gets the answer `true` by the claim `smallSeed` (writeup Theorem D)
+* a mutation-acyclic quiver gets the answer `true` by `smallSeed` (writeup Theorem D, proved in
+  `SmallSeed.lean` from the literature axioms and the claim `spectral_dominant`)
   together with the "only if" half of `speyerThomas`, `exchange_eq_cT_mul_mul_c` and
   `realRoot_nonneg_or_nonpos` (completeness of the checker).
 
@@ -47,7 +48,7 @@ theorem mutationAcyclic_of_decideMA {B : Mat n} (h : decideMA B = true) : Mutati
 theorem exists_small_certificate {B : Mat n} (hB : IsSkew B) (h : MutationAcyclic B) :
     ∃ c : Certificate n, c.Valid B ∧ c.B0 ∈ matBox n (certBound n (maxAbs B)) ∧
       c.r ∈ matBox n (certBound n (maxAbs B)) := by
-  obtain ⟨B0, ks, π, hskew, hup, hB0, hks, hC⟩ := smallSeed B hB h
+  obtain ⟨B0, ks, π, hskew, hup, hB0, hks, hC⟩ := smallSeed n B hB h (maxAbs B) (abs_le_maxAbs B)
   set t := seedOf B0 ks
   obtain ⟨hroots, hob, τ, hpos, hcox⟩ :=
     (speyerThomas B0 hskew hup t.cvec).1 ⟨ks, 1, fun a => rfl⟩

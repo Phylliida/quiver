@@ -52,7 +52,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 ## §6 Decidability
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) | P mod `smallSeed` (C) |
+| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`) | P (literature, `finiteType_weights`, dominance) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
@@ -61,12 +61,12 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
 | `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (dominance) |
 | `alg:bounded` | BoundedDecide | not formalized as an algorithm (exact algebraic arithmetic); `decideMA` is the formal decision procedure | out of scope |
-| `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le` (for `U(B,id)`; apply to `relabel σ B`); (b)–(d) — | P (a) / — |
+| `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le`, `coxInv_abs_le`; (b) `norm_adjugate_le`, `norm_adjVal_le`; (c) weights of slice quivers via `sum_sq_le_trace` in `wild_small`; (d) not needed | P |
 | `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |
-| `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b)–(d) — | P (a) / — |
-| `lem:heights` | heights of simple roots | first part: `DerivedModel.heights` (for every positive root of the chamber, via `log_sub_le_div_sqrt` = `t ≤ 2 sinh(t/2)`); second part (`h_*` via `ν_*`) — | P (first part) / — |
-| `lem:caps` | uniform caps | — (needs `lower`(b)–(d), Cauchy estimate for `c^m(I - pr_ρ)`) | — |
-| `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; the certificate-size consequence is the axiom `smallSeed` | out of scope / C |
+| `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b) not needed (window via Perron functionals, see `caps`); (c) replaced by `K_le`/`K_ge` (scale bound `K_ab` in the order frame); (d) `nu_lower` (normalization-free via the rank-one adjugate, `adjVal_lower`), invariance under slices `nuF_transport` | P |
+| `lem:heights` | heights of simple roots | first part: `DerivedModel.heights`; second part at the midpoint of the standard chamber: `std_height` (with `nu_lower`) | P |
+| `lem:caps` | uniform caps | **different route** (no descent, walk, `sep` or Cauchy estimate): `wild_small` (`SmallWild.lean`). The standard chamber of the slice quiver is wide (`std_width`, Liouville for `Ψ(W₁-W₂)/Ψ(W₂)`), coordinates of the shifted `c`-vectors are bounded by heights at its midpoint and `K_le` (`wild_coords`), and the window is `M` with `ρ^{2M}κ > ρ²`, `κ = Kg/Kc` (`window_real`, `K_ge`, Bernoulli) | P (literature, dominance) |
+| `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; the certificate-size consequence is the theorem `smallSeed` with the explicit computable bound `certBound` (much larger than the writeup's) | out of scope / P |
 
 ## §8 Final remarks
 | Label | Statement | Lean | Status |
@@ -75,6 +75,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `conj:P` | proper orders suffice | — | open (not a theorem) |
 
 ## Former axioms now proved
+* `smallSeed` (our claim from Theorem D): `SmallSeed.lean` (2026-11-12). Wild case `wild_small`, finite/affine case
+  `smallSeed_finite` (new literature axiom `finiteType_weights`), disconnected case by gluing (`Glue.lean`).
 * `realRoot_nonneg_or_nonpos` (Kac): `Kac.realRoot_sign` in `Kac.lean` — word length in the matrix group, parity via
   `det r_i = -1`, minimal factorization `w = v v_I` through a rank-two subgroup, and the rank-two computation with
   `d_{k+1} = c d_k - d_{k-1}` (braid relation for `c = 1`, commutation for `c = 0`).

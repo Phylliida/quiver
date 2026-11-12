@@ -23,7 +23,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
-| `decideMA`, `decideMA_iff` | Theorem D (decidability) | the above and the claim `smallSeed` |
+| `decideMA`, `decideMA_iff` | Theorem D (decidability) | `speyerThomas`, `igusaSchiffler`, `derivedModel_nonempty`, `spectralData_nonempty`, `finiteType_weights`, and the claim `spectral_dominant` |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
@@ -43,7 +43,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Basic.lean`: exchange matrices, mutation (an involution), relabelling, acyclic, mutation-acyclic.
 * `Seeds.lean`: extended exchange matrices `(B; C)`, `seedOf B⁰ ks`, `c`-vectors.
 * `Roots.lean`: companions `U(B, σ)`, `cartan`, reflections, real roots (`IsRealRoot`), `coxeter`.
-* `Axioms/Literature.lean`, `Axioms/Claims.lean`: the axioms.
+* `Axioms/Literature.lean`, `Axioms/FiniteType.lean`, `Axioms/TauShift.lean`, `Derived.lean`, `Spectral.lean`: the axioms (see `AXIOMS.md`).
 * `NZ.lean`: sign-coherence and `B^t = C_tᵀ B⁰ C_t` (Nakanishi–Zelevinsky induction).
 * `Certificate.lean`: certificates and Theorem A (direct form).
 * `Checker.lean`: the Boolean checker, root descent, soundness and completeness.

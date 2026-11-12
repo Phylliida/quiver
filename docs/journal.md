@@ -1471,3 +1471,13 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE helpers. NOW: wild_coords (Q-frame: shift k, coordinate bound, sign formula).
 - DONE wild_coords. NOW: wild_small main theorem (setup copied from theoremBp; K bounds in B'-frame; window M via Bernoulli; theoremA_core).
 - DONE wild_small (SmallWild.lean): wild case of small certificates, B0 entries <= wT n beta = n + n(1+beta)^n, rows <= wR n beta. Uses theoremBp setup (axioms: speyerThomas, igusaSchiffler, derivedModel_nonempty, spectralData_nonempty, spectral_dominant via standard_axis? check). NEXT: remaining cases for exists_small_certificate: n<=2/acyclic, finite type (FST axiom + path bound + c-vector growth), disconnected (certificate combination); then natural-number certBound.
+- PLAN smallSeed remainder: (1) finite type: axiom finiteType_weights (FST/A'Campo) + short path (pigeonhole on matBox n 2) + C growth x3; (2) wild_small -> seed with C bound via speyerThomas.2; (3) disconnected: glue seeds (Fin (k+m), castAdd/natAdd), decomposition, strong induction on n; (4) computable certBound (ℕ formula dominating real bounds); (5) delete axiom smallSeed. NOW (1): Boxes.lean (intBox/matBox moved from Decide + card), SmallFinite.lean.
+- DONE (1) SmallFinite.lean + Axioms/FiniteType.lean (finiteType_weights) + Boxes.lean. NOW (2): Certificate.Valid.exists_seed_C.
+- DONE (2) smallSeed_connected (SmallSeed.lean) + exists_seed_C. NOW (3): Glue.lean (block gluing on Fin (k+m): glue, mutate_glue_left/right, seed gluing, relabel gluing, upper/skew), decomposition of disconnected quivers, restriction of mutation-acyclicity.
+- DONE Glue.lean. NOW: disconnected_split (relabel to two blocks), eq_glue_of_split.
+- smallSeed PROVED (SmallSeed.lean); Claims.lean deleted; Decide uses theorem. Running full build.
+- DONE (2026-11-12): axiom smallSeed REMOVED. decideMA_iff axioms: derivedModel_nonempty, finiteType_weights (new, literature),
+  igusaSchiffler, spectralData_nonempty, spectral_dominant (claim), speyerThomas. Docs updated (AXIOMS/PROGRESS/README/ROADMAP).
+  Key new files: PsiBound, StdChamber, SmallWild (wild_coords, window_real, wild_small), SmallFinite, Glue, SmallSeed, Boxes,
+  Axioms/FiniteType. Route differs from writeup: no descent/walk/sep/Cauchy; standard chamber width by Liouville.
+  NEXT (3): tauShift / spectral_dominant.
