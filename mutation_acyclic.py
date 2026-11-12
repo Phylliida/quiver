@@ -793,15 +793,18 @@ def mutation_path(B, cert):
         for i in range(n): C[i][sigma[a]] = V[a][i]
     key = lambda X, Y: (tuple(map(tuple, X)), tuple(map(tuple, Y)))
     norm = lambda Y: sum(abs(x) for r in Y for x in r)
-    heap = [(norm(C), 0, 0, B, C, [])]; seen = {key(B, C)}; cnt = 0
+    heap = [(norm(C), 0, 0, B, C, None)]; seen = {key(B, C)}; cnt = 0   # paths as linked lists (k, parent)
     while heap:
-        f, d, _, Bc, Cc, path = heapq.heappop(heap)
-        if is_acyclic(Bc): return path, Bc
+        f, d, _, Bc, Cc, node = heapq.heappop(heap)
+        if is_acyclic(Bc):
+            path = []
+            while node: path.append(node[0]); node = node[1]
+            return path[::-1], Bc
         for k in range(n):
             B2, C2 = extended_mutate(Bc, Cc, k); kk = key(B2, C2)
             if kk in seen: continue
             seen.add(kk); cnt += 1
-            heapq.heappush(heap, (norm(C2), d + 1, cnt, B2, C2, path + [k]))
+            heapq.heappush(heap, (norm(C2), d + 1, cnt, B2, C2, (k, node)))
     raise RuntimeError('no acyclic quiver reached; the certificate is not valid')
 
 
