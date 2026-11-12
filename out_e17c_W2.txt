@@ -1,0 +1,1 @@
+pairs 9  congruent 0  not congruent 9  unhandled 0

@@ -1,0 +1,18 @@
+# Lean build output and the copied Mathlib package cache (~7 GB)
+lean/.lake/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Compiled binaries (built from src/*.cpp)
+/braidflood
+/flood4
+/flood_n4
+/flood_n5
+
+# LaTeX intermediates (the PDF is kept)
+writeup/*.aux
+writeup/*.log
+writeup/*.out
+writeup/*.toc

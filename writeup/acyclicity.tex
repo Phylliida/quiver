@@ -1,0 +1,1153 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{booktabs,enumitem,array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{tikz}
+\emergencystretch=3em
+\let\oldtextsc\textsc
+\renewcommand{\textsc}[1]{\textup{\oldtextsc{#1}}}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A (soundness)}
+\newtheorem*{theoremB}{Theorem B (completeness)}
+\newtheorem*{theoremBp}{Theorem B$'$ (completeness of the axis walk)}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{theoremM}{Theorem M (monotonicity on the transjective component)}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Rg}{\mathcal{R}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\A}{\mathcal{A}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\modu}{mod}
+\newcommand{\vphi}{\varphi}
+\newcommand{\Dl}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{(#1,#2)}
+\newcommand{\YES}{\textup{\textsc{yes}}}
+\newcommand{\NO}{\textup{\textsc{no}}}
+\newcommand{\UNK}{\textup{\textsc{unknown}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\title[Deciding mutation-acyclicity]{Deciding mutation-acyclicity of quivers\\ via the Coxeter axis}
+\author{Research notes (draft of 11 November 2026)}
+\thanks{Written with the assistance of Claude (Anthropic). The completeness proof, in particular Theorem~M, has not been checked by an expert. Code: \code{mutation\_acyclic.py}, \code{src/e19\_decide.py}; journal: \code{docs/journal.md}.}
+
+\begin{document}
+
+\begin{abstract}
+A quiver is \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. We give an algorithm that decides this. On a positive answer it returns an acyclic quiver in the mutation class and an exact certificate. The certificate is an integer matrix which, by the Speyer--Thomas characterization of $c$-vectors, is the $c$-vector matrix of a seed whose exchange matrix is the input. For each ordering of the vertices, the algorithm runs a height descent towards functionals built from the two dominant eigenvectors of the Coxeter matrix of the unipotent companion. Positive answers are always correct. Completeness rests on a new monotonicity theorem for the transjective component of a wild hereditary algebra (Theorem~M), which we prove. A bounded variant halts after at most $(n(1+\beta))^{8n^5}$ operations, where $\beta$ is the largest entry. So mutation-acyclicity is decidable, assuming the proof of Theorem~M, which has not been refereed. The implementation agrees with rigorous ground truth on every quiver we tested in ranks $3$ to $5$.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Quiver mutation is easy to define and hard to understand globally. The best-understood mutation classes are those that contain an acyclic quiver. By Caldero--Keller~\cite{CK2}, two acyclic quivers are mutation equivalent exactly when they are related by reflections at sinks and sources. So, given a quiver, it is natural to ask whether some sequence of mutations makes it acyclic. Rank~$3$ is settled by Beineke--Br\"ustle--Hille~\cite{BBH}. In general, known necessary conditions include total properness~\cite{Ne} and the invariants of cyclically ordered quivers~\cite{FN}. This note describes an algorithm that answers the question, and proves that it is correct, modulo one new theorem whose proof has not yet been checked by others.
+
+Throughout, a quiver on $n$ vertices is a skew-symmetric integer matrix $B$, with $b_{ij}$ arrows $i\to j$ when $b_{ij}>0$. A procedure that decides mutation-acyclicity and returns the acyclic class also decides mutation equivalence of two quivers, provided at least one of them is mutation-acyclic.
+
+\subsection*{Main results}
+The algorithm (Algorithm~\ref{alg:decide}) takes only $B$ as input. When it answers \YES, it returns an order $\sigma$ of the vertices, a basis $\Gamma$ of $\Z^n$, an integer $m$ and an integer matrix $C$, the \emph{certificate}.
+
+\begin{theoremA}[Theorem~\ref{thm:soundness}]
+If the algorithm answers \YES{} for $B$, then $B$ is mutation equivalent to the acyclic quiver $Q_\Gamma$ that it returns. The certificate is checked in exact integer arithmetic. Its validity rests only on the Speyer--Thomas theorem~\cite[Thm.~1.4]{ST} and on the formula for exchange matrices in terms of $c$-vectors~\cite{ST,NZ}.
+\end{theoremA}
+
+\begin{theoremB}[Theorem~\ref{thm:completeness}]
+Let $B$ be connected and mutation-acyclic. Then the idealized algorithm (exact arithmetic, no step bounds) answers \YES. The proof uses Theorem~M below and Lemma~\ref{lem:tau-shift}, of which we only give a sketch.
+\end{theoremB}
+
+\begin{theoremBp}[Theorem~\ref{thm:walk}]
+A variant, the \emph{axis walk} (Algorithm~\ref{alg:walk}), is complete. The proof uses Theorem~M but neither Lemma~\ref{lem:tau-shift} nor the sign test.
+\end{theoremBp}
+
+\begin{theorem*}[Theorem D: decidability; Theorem~\ref{thm:decidable}]
+A bounded version of the axis walk (Algorithm~\ref{alg:bounded}) halts on every input after at most $T(B)\le(n(1+\beta))^{8n^5}$ operations, where $\beta=\max|b_{ij}|$, and answers correctly (Theorem~\ref{thm:explicit}). Hence mutation-acyclicity is decidable. So is mutation equivalence when one of the two quivers is mutation-acyclic. The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift}.
+\end{theorem*}
+
+The main new ingredient is a monotonicity property of the transjective component.
+
+\begin{theoremM}[Theorem~\ref{thm:M}]
+Let $Q_0$ be a connected wild acyclic quiver, $\T$ the transjective component of $D^b(\modu kQ_0)$, and $u=p/q$ the ratio of the two Perron functionals (Section~\ref{sec:hered}). If $X\not\cong Y$ in $\T$ and $\Hom(X,Y)\neq0$, then $u(X)>u(Y)$.
+\end{theoremM}
+
+\subsection*{The idea}
+Let $t$ be a seed of the cluster algebra of an acyclic quiver $Q_0$. Its $c$-vectors are real roots, and by Speyer--Thomas they are the classes of a complete exceptional sequence. So, for a suitable order $\sigma$, the Euler form of $Q_0$ restricted to the $c$-vectors has Gram matrix $U(B^t,\sigma)$, the unipotent companion (Proposition~\ref{prop:seedorder}).
+
+The algorithm runs this backwards. Given $B$ and $\sigma$, it looks for a basis $\Gamma$ of $\Z^n$ in which the bilinear form $x^TU(B,\sigma)y$ becomes the Euler form of an acyclic quiver $Q_\Gamma$. The coordinates of $c^me_1,\dots,c^me_n$ in this basis are then candidate $c$-vectors, and the Speyer--Thomas criterion checks them exactly.
+
+To find $\Gamma$, we use the two dominant eigen-functionals $p,q$ of the Coxeter transformation. In the wild case its spectral radius is $\rho>1$. The functionals $\vphi_u=uq-p$ ($u>0$) form the \emph{Coxeter axis}. The axis lies in the Tits cone, and Theorem~M implies that every chamber it meets is the chamber of a slice of the transjective component. A greedy height descent towards $\vphi_u$ therefore ends at the simple roots of a slice, whose Euler Gram matrix is triangular.
+
+\subsection*{Status of each claim}
+\begin{center}
+\small
+\begin{tabular}{p{0.46\textwidth}p{0.46\textwidth}}
+\toprule
+Statement & Status \\
+\midrule
+Theorem~A (soundness of \YES) & Proved here, assuming \cite[Thm.~1.4]{ST} and \cite{NZ} (or \cite[Thm.~7.2]{ST}). \\
+Proposition~\ref{prop:seedorder} (seed orders) & Proved here from \cite{ST}. \\
+Theorem~M & New. A full proof is given here, but it has not been refereed. An independent automated audit (a separate AI agent, \code{docs/audit-theorem-M.md}) found no error and four minor gaps, which are fixed in this version. \\
+Strict dominance of $\rho$ for quivers with cycles, in (H5) & Used. We have not located a precise reference; it holds in all our tests. \\
+Lemmas~\ref{lem:tits}, \ref{lem:nostuck}, Proposition~\ref{prop:descent} (descent) & Proved here, using Dyer's theory of reflection subgroups~\cite{Dy90,De89}. \\
+Lemma~\ref{lem:tau-shift} ($\tau$-shift of seeds) & Proof \emph{sketched} via the cluster category. The conventions still need to be checked. \\
+Theorem~B & Proved modulo Lemma~\ref{lem:tau-shift} and Theorem~M. \\
+Theorem~B$'$ (axis walk) & Proved modulo Theorem~M. The axis walk is \emph{not implemented}. \\
+Correctness of \NO{} & Follows from Theorem~B (resp.\ B$'$, D) for exact arithmetic. The implementation uses $120$-digit floating point. \\
+Theorem~D (decidability, computable runtime bound) & Proved here modulo Theorem~M, with $T(B)\le(n(1+\beta))^{8n^5}$ operations (Theorem~\ref{thm:explicit}). Algorithm~\ref{alg:bounded} is \emph{not implemented}. \\
+Termination of the practical Algorithms~\ref{alg:decide}, \ref{alg:walk} & Proved at Lorentzian orders (Proposition~\ref{prop:lorentz}). Elsewhere, termination is guaranteed only for the bounded variant of Theorem~D. \\
+Conjecture~\ref{conj:P} (only proper cyclic orders) & Open. Holds on all tested instances. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Outline}
+Section~\ref{sec:background} fixes conventions and recalls background. Section~\ref{sec:algorithm} gives the algorithm in pseudocode, with a worked example. Section~\ref{sec:soundness} proves Theorem~A. Section~\ref{sec:completeness} proves Theorems~M, B and~B$'$. Section~\ref{sec:decidable} proves Theorem~D and makes its runtime bound explicit. Section~\ref{sec:validation} reports the computational checks, and Section~\ref{sec:open} collects remarks on termination, complexity and open questions.
+
+%======================================================================
+\section{Conventions and background}\label{sec:background}
+%======================================================================
+
+\subsection{Quivers, orders and companions}\label{sec:companions}
+Matrix mutation at $k$ is
+\[
+\mu_k(B)_{ij}=\begin{cases}-b_{ij}& k\in\{i,j\},\\ b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+ & \text{otherwise.}\end{cases}
+\]
+A \emph{linear order} is a permutation $\sigma=(\sigma_1,\dots,\sigma_n)$ of $\{1,\dots,n\}$, where $\sigma_a$ is the vertex in position $a$. The \emph{(unipotent) companion} of $B$ for $\sigma$ is the upper unitriangular matrix
+\[
+U=U(B,\sigma),\qquad U_{aa}=1,\quad U_{ab}=-b_{\sigma_a\sigma_b}\ (a<b),\quad U_{ab}=0\ (a>b).
+\]
+Put $B_\sigma:=(b_{\sigma_a\sigma_b})_{a,b}$. Then $B_\sigma=U^T-U$. For an upper unitriangular integer matrix $U$ we write
+\[
+\chi_U(x,y)=x^TUy,\qquad \ip{x}{y}_U=\chi_U(x,y)+\chi_U(y,x),\qquad c_U=-U^{-1}U^T,
+\]
+and, for $v$ with $\chi_U(v,v)=1$, $s_v(x)=x-\ip{v}{x}_U\,v$ (a reflection, with $s_{-v}=s_v$). We write $e_1,\dots,e_n$ for the standard basis.
+
+\begin{lemma}[Coxeter matrix]\label{lem:coxeter}
+Let $U$ be upper unitriangular.
+\begin{enumerate}[label=(\alph*)]
+\item $c_U$ is the unique linear map with $\chi_U(x,y)=-\chi_U(y,c_Ux)$ for all $x,y$. It preserves $\chi_U$ and $\ip{\,}{}_U$.
+\item Let $w_1,\dots,w_n$ be a basis whose Gram matrix $V=(\chi_U(w_a,w_b))_{a,b}$ is upper unitriangular. Then $s_{w_1}s_{w_2}\cdots s_{w_n}=c_U$, and the matrix of $c_U$ in the basis $(w_a)$ is $-V^{-1}V^T$. In particular $c_U=s_{e_1}\cdots s_{e_n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\chi_U(y,c_Ux)=-y^TUU^{-1}U^Tx=-x^TUy$. Uniqueness holds because $\chi_U$ is nondegenerate ($\det U=1$). Then $\chi_U(c_Ux,c_Uy)=-\chi_U(y,c_Ux)=\chi_U(x,y)$.
+
+(b) Work in the coordinates of the basis $(w_a)$, so that the Gram matrix is $V$. Let $x$ be given, put $x^{(n)}=x$, $x^{(k-1)}=s_{w_k}x^{(k)}$ and $y=x^{(0)}=s_{w_1}\cdots s_{w_n}x$. The reflection $s_{w_k}$ changes only coordinate $k$, replacing $z_k$ by $-z_k-\sum_{j\neq k}(V_{kj}+V_{jk})z_j$. When it is applied, the coordinates $j>k$ already have their final values $y_j$, and the coordinates $j<k$ still have their initial values $x_j$. Since $V_{kj}=0$ for $j<k$ and $V_{jk}=0$ for $j>k$,
+\[
+y_k+\textstyle\sum_{j>k}V_{kj}y_j=-x_k-\sum_{j<k}V_{jk}x_j,\qquad\text{that is}\qquad Vy=-V^Tx.
+\]
+So $s_{w_1}\cdots s_{w_n}$ has matrix $-V^{-1}V^T$, which satisfies the defining identity in (a) for the Gram matrix $V$. By uniqueness it is $c_U$.
+\end{proof}
+
+\begin{remark}
+If $B$ is acyclic and $\sigma$ is a topological order (arrows go from smaller to larger positions), then $U(B,\sigma)$ has nonpositive entries above the diagonal, and it is the Euler matrix of $kQ$ in the basis of simple modules (Section~\ref{sec:hered}).
+\end{remark}
+
+\subsection{\texorpdfstring{$c$}{c}-vectors and the Speyer--Thomas theorem}\label{sec:ST}
+Let $B^0$ be acyclic, labelled so that $b^0_{ij}\geq0$ for $i<j$. Seeds are attached to the vertices of the $n$-regular tree, starting from the extended matrix $\binom{B^0}{I}$ and using matrix mutation. The $c$-vectors $c^t_1,\dots,c^t_n$ of a seed $t$ are the columns of the bottom half, and $C_t$ is the matrix with these columns. Put $U_0=U(B^0,\mathrm{id})$, $\chi_0=\chi_{U_0}$, $\ip{\,}{}_0=\ip{\,}{}_{U_0}$, $s_i=s_{e_i}$, $W=\langle s_1,\dots,s_n\rangle$. The real roots are $\Dl=W\cdot\{e_1,\dots,e_n\}$ and $\Dl^+=\Dl\cap\N^n$. Every real root is either in $\Dl^+$ (positive) or in $-\Dl^+$ (negative). By Lemma~\ref{lem:coxeter}, $s_1\cdots s_n=c_{U_0}=:\Phi$.
+
+\begin{theorem}[{Speyer--Thomas \cite[Thm.~1.4]{ST}}]\label{thm:ST}
+A collection of $n$ vectors $v_1,\dots,v_n\in\Z^n$ is the set of $c$-vectors of some seed if and only if
+\begin{enumerate}[label=(\arabic*)]
+\item each $v_i$ lies in $\Dl$;
+\item if $v_i,v_j$ are both positive or both negative, then $\ip{v_i}{v_j}_0\leq0$;
+\item the $v_i$ can be ordered so that the positive ones precede the negative ones and the product of the corresponding reflections, in this order, equals $s_1s_2\cdots s_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Conventions]\label{rem:STconv}
+In \cite[\S2.1]{ST} the hereditary category $\cS$ has simples $S_i$ with $\dim\Ext^1(S_i,S_j)=b^0_{ij}$ for $i<j$ and $\Ext^1(S_i,S_j)=0$ for $i\geq j$. So $\cS=\modu kQ_0$, where $Q_0$ has $b^0_{ij}$ arrows $i\to j$ (the convention of \S\ref{sec:companions}). The Euler form $\sum_r(-1)^r\dim\Ext^r(-,-)$ of $\cS$ has Gram matrix $U_0$ in the basis of simples, and the symmetric form of \cite[\S1.2]{ST} is $\ip{\,}{}_0$. The simples form the exceptional sequence $(S_1,\dots,S_n)$, so the Coxeter element $s_1\cdots s_n$ of \cite{ST} is $\Phi$. The mutation rule of \cite[\S3]{ST} is the one above. We checked these conventions against the source of \cite{ST}. Theorem numbers refer to arXiv:1203.0277.
+\end{remark}
+
+\begin{theorem}[{\cite[Thms.~1.1 and 7.2]{ST}; \cite{NZ}}]\label{thm:STrep}
+Let $t$ be a seed.
+\begin{enumerate}[label=(\alph*)]
+\item There is a complete exceptional sequence $(V_1,\dots,V_n)$ in $D^b(\cS)$ with every $V_a\in\cS\cup\cS[-1]$ and $\Hom(V_a,V_b)=0=\Hom(V_a,V_b[-1])$ for $a\neq b$ (\emph{noncrossing}), whose classes $[V_1],\dots,[V_n]$ are the $c$-vectors of $t$. The sign of $[V_a]$ is $+$ if and only if $V_a\in\cS$.
+\item Let $\ell(a)$ be the label of the $c$-vector $[V_a]$. For all $a,b$,
+\[
+b^t_{\ell(a)\ell(b)}=\chi_0([V_b],[V_a])-\chi_0([V_a],[V_b]).
+\]
+Equivalently $B^t=C_t^TB^0C_t$, which is Nakanishi--Zelevinsky's formula~\cite{NZ} for sign-coherent $C$-matrices.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Derivation of (b) from {\cite[Thm.~7.2]{ST}}]
+\cite{ST} state that, after reordering rows and columns to match $(V_a)$,
+\begin{align*}
+b^t_{jk}&=\dim\Ext^1(V_j,V_k)-\dim\Ext^2(V_j,V_k) && (j<k),\\
+b^t_{jk}&=-\dim\Ext^1(V_k,V_j)+\dim\Ext^2(V_k,V_j) && (k<j).
+\end{align*} For $j<k$, exceptionality gives $\chi_0(V_k,V_j)=0$. Since $V_j,V_k\in\cS\cup\cS[-1]$, $\Ext^r(V_j,V_k)$ vanishes outside $r\in\{-1,0,1,2\}$, and noncrossing kills $r\in\{-1,0\}$. Hence $\chi_0(V_j,V_k)=-\dim\Ext^1+\dim\Ext^2$, and $b^t_{jk}=\chi_0(V_k,V_j)-\chi_0(V_j,V_k)$. The case $k<j$ is symmetric. Finally $(C^TB^0C)_{jk}=c_j^T(U_0^T-U_0)c_k=\chi_0(c_k,c_j)-\chi_0(c_j,c_k)$.
+\end{proof}
+
+\subsection{Hereditary algebras and the Perron functionals}\label{sec:hered}
+Let $k$ be algebraically closed, $Q_0$ connected acyclic with vertices numbered topologically, $H=kQ_0$, $\D=D^b(\modu H)$, and $K_0(\D)=\Z^n$ via the classes of the simples. The Euler form is $\chi_0$, and $\Phi=c_{U_0}$ is the Coxeter transformation. The Auslander--Reiten translation $\tau$ is an autoequivalence of $\D$ with $[\tau X]=\Phi[X]$, and Serre duality reads $\Hom(X,Y[1])\cong D\Hom(Y,\tau X)$ (see \cite{Ha88}). We use the following standard facts~\cite{Ha88,Ri84,Ka80,CB93}.
+\begin{enumerate}[label=(H\arabic*)]
+\item Every indecomposable object of $\D$ is $M[i]$ for an indecomposable module $M$, and $\Hom_\D(M[i],N[j])=\Ext^{j-i}(M,N)$.
+\item The \emph{transjective component} is $\T=\{\tau^mP_i: m\in\Z,\ 1\le i\le n\}$. For $m\le0$, $\tau^mP_i$ is a preprojective module. For $m\ge1$, $\tau^mP_i=(\tau^{m-1}I_i)[-1]$ is a shifted preinjective module. Let $\Rg$ be the set of regular indecomposable modules. If $Q_0$ is not Dynkin, every indecomposable object of $\D$ lies in exactly one of $\T[i]$, $\Rg[i]$ ($i\in\Z$).
+\item The Auslander--Reiten quiver of $\T$ is $\Z Q_0^{\mathrm{op}}$. $\T$ is directed: if $X,Y\in\T$ and $\Hom(X,Y)\neq0$, there is a path $X\rightsquigarrow Y$. In particular there are no cycles of nonzero non-isomorphisms. Objects of $\T$ are exceptional. Distinct objects of $\T$ have distinct classes, since preprojective and preinjective modules are determined by their dimension vectors. For every $X\in\T$ there is a path $\tau X\rightsquigarrow X$ (if $n\geq2$). There are no nonzero maps from preinjective to preprojective modules, from regular to preprojective modules, or from preinjective to regular modules. See \cite[I.5]{Ha88} and \cite{Ri84}.
+\item The positive real roots are exactly the classes of exceptional modules. Hence $\Dl=\pm[\T]\cup\pm[\Rg^{\mathrm{exc}}]$, where $\Rg^{\mathrm{exc}}$ is the set of exceptional regular modules.
+\item (Spectral facts.) If $Q_0$ is wild, $\Phi$ has a simple real eigenvalue $\rho>1$, and there are eigenvectors $y^+,y^-$ with all coordinates positive and $\Phi y^+=\rho y^+$, $\Phi y^-=\rho^{-1}y^-$ \cite{dlPT90,Ri94}. We also use that $\rho$ is \emph{strictly dominant}: $|\lambda|<\rho$ for every other eigenvalue $\lambda$. For trees, all orientations give conjugate Coxeter transformations, and strict dominance is A'Campo's theorem for bipartite orientations~\cite{AC76}. For quivers with cycles we have not located a precise reference. Strict dominance held for every quiver we tested (Section~\ref{sec:validation}), and the algorithm checks it at every order. Since the characteristic polynomial is reciprocal, the same holds for $\rho^{-1}$ and $\Phi^{-1}$. The number $\rho$ is an algebraic unit and is irrational, so $\rho^{2k}\notin\Q$ for $k\neq0$.
+\end{enumerate}
+
+\begin{lemma}[Perron functionals]\label{lem:perron}
+Let $Q_0$ be connected and wild. Put $\ell^+=\chi_0(y^-,-)$, $\ell^-=\chi_0(y^+,-)$, $p=-\ell^+$, $q=-\ell^-$.
+\begin{enumerate}[label=(\alph*)]
+\item $\ell^+\circ\Phi=\rho\,\ell^+$ and $\ell^-\circ\Phi=\rho^{-1}\ell^-$. Thus $p(\tau X)=\rho\,p(X)$ and $q(\tau X)=\rho^{-1}q(X)$.
+\item $p([P_i])=\rho^{-1}y^-_i>0$ and $q([P_i])=\rho\,y^+_i>0$. Hence $p,q>0$ on $[\T]$ and $p,q<0$ on $[\T[1]]$.
+\item $\ell^+(y^+)=\chi_0(y^-,y^+)>0$ and $\ell^-(y^-)=\chi_0(y^+,y^-)=-\rho\,\chi_0(y^-,y^+)<0$.
+\item For $x\in\R^n$, as $k\to+\infty$: $\rho^{-k}\Phi^kx\to\frac{\ell^+(x)}{\ell^+(y^+)}\,y^+$ and $\rho^{-k}\Phi^{-k}x\to\frac{\ell^-(x)}{\ell^-(y^-)}\,y^-$.
+\item $p([R])<0<q([R])$ for every $R\in\Rg$. Consequently $p$ and $q$ do not vanish on $\Dl$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\chi_0(y^-,\Phi x)=\chi_0(\Phi^{-1}y^-,x)=\rho\,\chi_0(y^-,x)$, and similarly for $\ell^-$.
+(b) By Lemma~\ref{lem:coxeter}(a), $\chi_0(y^-,P_i)=-\chi_0(P_i,\Phi y^-)=-\rho^{-1}\chi_0(P_i,y^-)=-\rho^{-1}y^-_i$, since $\chi_0([P_i],x)=x_i$. The computation for $q$ is the same. Then use (a) and $\T=\{\tau^mP_i\}$.
+(d) $\R^n=\R y^+\oplus V'$, where $V'$ is the $\Phi$-stable sum of the other generalized eigenspaces, on which the spectral radius is $<\rho$. The left eigenvector $\ell^+$ vanishes on $V'$. The second statement is the same argument for $\Phi^{-1}$.
+(c) $\ell^+(y^+)\neq0$ because left and right eigenvectors of a simple eigenvalue pair nontrivially. For $k\geq1$, $\Phi^k[P_i]=[\tau^kP_i]=-[\tau^{k-1}I_i]\in-\N^n$. Dividing by $\rho^k$ and letting $k\to\infty$ gives $\frac{\ell^+(P_i)}{\ell^+(y^+)}y^+\in-\R^n_{\ge0}$. Since $y^+>0$ and $\ell^+(P_i)=-p(P_i)<0$, we get $\ell^+(y^+)>0$. Finally $\chi_0(y^+,y^-)=-\chi_0(y^-,\Phi y^+)=-\rho\,\chi_0(y^-,y^+)$.
+(e) The weak inequalities follow from (d), because $\Phi^{\pm k}[R]=[\tau^{\pm k}R]\in\N^n$. For strictness, the main theorem of~\cite{dlPT90} states that $\rho^{-m}\dim\tau^mX\to\lambda^+_Xy^+$ with $\lambda^+_X>0$ for every regular indecomposable $X$. By (d), $\lambda^+_R=\ell^+(R)/\ell^+(y^+)$, so $\ell^+(R)>0$, that is, $p(R)<0$. For $q$, apply the same theorem to $kQ_0^{\mathrm{op}}$ through the duality $D=\Hom_k(-,k)$. We have $D\tau^{-1}\cong\tau_{\mathrm{op}}D$ and $\dim DX=\dim X$, and the Coxeter matrix of $Q_0^{\mathrm{op}}$ is $-U_0^{-T}U_0=\Phi^{-1}$, whose $\rho$-eigenvector is $y^-$. Hence $\rho^{-m}\dim\tau^{-m}R\to\lambda y^-$ with $\lambda>0$. By (d) this means $\ell^-(R)/\ell^-(y^-)>0$, and $\ell^-(y^-)<0$ by (c), so $q(R)=-\ell^-(R)>0$. Only exceptional regular modules are used later. Every real root is $\pm[X]$ with $X$ an exceptional module, which is preprojective (in $\T$), preinjective ($[X]=-[X[-1]]$ with $X[-1]\in\T$) or regular.
+\end{proof}
+
+On $\T$ put $u:=p/q>0$. By (a), $u(\tau X)=\rho^2u(X)$, so $u(\tau^{-m}P_i)=\rho^{-2m}u(P_i)$.
+
+\subsection{Chambers and Dyer's theorem}\label{sec:dyer}
+$W$ acts on $V=\R^n$ and contragrediently on $V^*$. A functional $\vphi\in V^*$ is \emph{generic} if $\vphi(\beta)\neq0$ for all $\beta\in\Dl$. Put $P_\vphi=\{\beta\in\Dl:\vphi(\beta)>0\}$ and $\operatorname{Inv}(\vphi)=\{\beta\in\Dl^+:\vphi(\beta)<0\}$.
+
+\begin{lemma}[Tits cone]\label{lem:tits}
+Let $\vphi$ be generic with $\operatorname{Inv}(\vphi)$ finite. Then there is $w\in W$ with $P_\vphi=w\Dl^+$ and $\vphi(we_i)>0$ for all $i$. The set $\Pi_\vphi:=\{we_1,\dots,we_n\}$ (the simple system of $\vphi$) consists of the indecomposable elements of $P_\vphi$. Every element of $P_\vphi$ is a nonnegative integer combination of $\Pi_\vphi$, and $\{\beta\in P_\vphi:\vphi(\beta)\le C\}$ is finite for every $C$.
+\end{lemma}
+
+\begin{proof}
+Induct on $|\operatorname{Inv}(\vphi)|$. If $\operatorname{Inv}(\vphi)=\emptyset$, take $w=1$. The formula $\vphi(\beta)=\sum_i\beta_i\vphi(e_i)$ for $\beta\in\Dl^+$ gives the finiteness. Otherwise some $e_i\in \operatorname{Inv}(\vphi)$, since $\vphi(e_i)>0$ for all $i$ would force $\vphi>0$ on $\Dl^+$. As $s_i$ permutes $\Dl^+\setminus\{e_i\}$, $\vphi'=\vphi\circ s_i$ has $\operatorname{Inv}(\vphi')=s_i(\operatorname{Inv}(\vphi)\setminus\{e_i\})$ and $P_{\vphi'}=s_iP_\vphi$. Apply induction.
+\end{proof}
+
+\begin{theorem}[{Deodhar \cite{De89}, Dyer \cite{Dy90}}]\label{thm:dyer}
+Let $P=w\Dl^+$ be a positive system, $W'\subseteq W$ a subgroup generated by reflections, and $\Dl(W')=\{\beta\in\Dl:s_\beta\in W'\}$. There is a subset $\chi\subseteq\Dl(W')\cap P$ (the canonical simple system) such that $(W',\{s_\beta\}_{\beta\in\chi})$ is a Coxeter system, $\ip{\beta}{\beta'}_0\le0$ for distinct $\beta,\beta'\in\chi$, and $\Dl(W')\cap P\subseteq\sum_{\beta\in\chi}\R_{\ge0}\beta$. Moreover, let $\Gamma\subseteq P$ be finite with $\ip{\gamma}{\gamma'}_0\in\{0,-1\}\cup(-\infty,-2]$ for distinct $\gamma,\gamma'\in\Gamma$. In our integral setting this just means $\ip{\gamma}{\gamma'}_0\le0$. Then $\Gamma$ is the canonical simple system of $\langle s_\gamma:\gamma\in\Gamma\rangle$. In particular, if the $s_\gamma$ generate $W$, then $\Gamma=w\{e_1,\dots,e_n\}$.
+\end{theorem}
+
+The last sentence can also be deduced from Vinberg's theory of linear reflection groups~\cite{Vi71}: the cone $\{\vphi:\vphi(\gamma)>0\ \forall\gamma\in\Gamma\}$ is then a chamber of $W$.
+
+%======================================================================
+\section{The algorithm}\label{sec:algorithm}
+%======================================================================
+
+\subsection{Overview}
+Fix $B$ connected of rank $n\ge3$ (rank $\le2$ quivers are acyclic, and a disconnected $B$ is treated componentwise). For each linear order $\sigma$, put $U=U(B,\sigma)$ and $c=c_U$. If the spectral radius of $c$ is a simple, strictly dominant, real eigenvalue $\rho>1$, let $\lambda_+$ and $\lambda_-$ be left eigenvectors of $c$ for $\rho$ and $\rho^{-1}$. Their sign patterns are the candidate \emph{asymptotic sign patterns} of $c$-vectors (\emph{sign test}). An order at which some candidate pattern passes this test is called \emph{sign-passing}. The functionals $\vphi_s=s\lambda_++s^{-1}\lambda_-$ ($s>0$, with the relative sign fixed by a quadratic condition) form the \emph{Coxeter axis}. A greedy descent replaces basis vectors by reflections of each other until the basis is obtuse and positive for $\vphi_s$. If the Euler Gram matrix of the result is triangular, it defines an acyclic quiver $Q_\Gamma$, and $\Gamma$-coordinates of $c^me_k$ are candidate $c$-vectors. These are checked exactly with Theorem~\ref{thm:ST}.
+
+\subsection{Pseudocode}
+Throughout, $S=\{s_0,\dots,s_n\}$ is a fixed set of $n+1$ positive rationals with pairwise distinct squares. $N_{\max}$ bounds the number of descent steps and $m_{\max}$ the certificate search. In the idealized algorithm $N_{\max}=m_{\max}=\infty$.
+
+\begin{algorithm}[htbp]
+\caption{\textsc{Decide}$(B)$: mutation-acyclicity of a connected quiver, $n\ge3$}\label{alg:decide}
+\begin{algorithmic}[1]
+\Require skew-symmetric connected $B\in\Z^{n\times n}$, $n\ge3$
+\Ensure $(\YES,Q_\Gamma,\sigma,\Gamma,m,C)$, or \NO, or \UNK
+\State $\mathit{unit}\gets\textbf{false}$; $\mathit{undecided}\gets\textbf{false}$
+\ForAll{linear orders $\sigma$} \Comment{all $n!$; or rotations of proper cyclic orders (Conj.~\ref{conj:P})}
+  \State $U\gets U(B,\sigma)$
+  \State $\mathit{type}\gets\textsc{Spectral}(U)$
+  \If{$\mathit{type}=\textsc{unit}$} $\mathit{unit}\gets\textbf{true}$; \textbf{continue} \EndIf
+  \If{$\mathit{type}=\textsc{other}$} \textbf{continue} \EndIf
+  \State $(\rho,\lambda_+,\lambda_-)\gets\mathit{type}$ \Comment{\textsc{wild}}
+  \If{$\textsc{SignPatterns}(U,\lambda_+,\lambda_-)=\emptyset$} \textbf{continue} \EndIf
+  \ForAll{$s\in S$}
+    \State $(\mathit{out},\Gamma)\gets\textsc{Descent}(U,\ s\lambda_++s^{-1}\lambda_-,\ N_{\max})$
+    \If{$\mathit{out}=\textsc{timeout}$} $\mathit{undecided}\gets\textbf{true}$; \textbf{continue} \EndIf
+    \If{$\mathit{out}=\textsc{obtuse}$ \textbf{and} $\exists\pi$: $G=(\chi_U(\gamma_{\pi_a},\gamma_{\pi_b}))_{a,b}$ is upper unitriangular}
+      \State $Q_\Gamma\gets$ quiver with $-G_{ab}$ arrows $\pi_a\to\pi_b$ ($a<b$) \Comment{acyclic}
+      \If{$Q_\Gamma$ is connected}
+        \State $r\gets\textsc{Certify}(U,\Gamma,m_{\max})$
+        \If{$r=(m,C)\neq\bot$} \Return $(\YES,Q_\Gamma,\sigma,\Gamma,m,C)$ \EndIf
+      \EndIf
+    \EndIf
+  \EndFor
+\EndFor
+\If{$\mathit{unit}$} \State $r\gets\textsc{FiniteSearch}(B)$; \textbf{if} $r=\YES$ \textbf{then return} \YES \EndIf
+\If{$\mathit{undecided}$} \Return \UNK \Else{} \Return \NO \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{Spectral data, sign patterns, descent, certificate}\label{alg:sub}
+\begin{algorithmic}[1]
+\Function{Spectral}{$U$}
+  \State $c\gets-U^{-1}U^T$; $\ f\gets\det(x-c)\in\Z[x]$; $\ f'\gets f$ with all cyclotomic factors removed
+  \If{$\deg f'=0$} \Return \textsc{unit} \EndIf
+  \State $\rho\gets$ a root of $f'$ of maximal modulus
+  \If{$\rho\notin\R_{>1}$ \textbf{or} $\rho$ is a multiple root \textbf{or} $f'$ has another root of modulus $\rho$} \Return \textsc{other} \EndIf
+  \State $\ell_\pm\gets$ nonzero row vectors with $\ell_+c=\rho\,\ell_+$, $\ell_-c=\rho^{-1}\ell_-$; \ $\lambda_+\gets\ell_+/\|\ell_+\|_\infty$, $\lambda_-\gets\ell_-/\|\ell_-\|_\infty$
+  \State $x\gets U^{-T}(\lambda_++\lambda_-)^T$ \Comment{so that $\lambda_++\lambda_-=\chi_U(x,-)$}
+  \If{$\chi_U(x,x)<0$} $\lambda_-\gets-\lambda_-$ \EndIf \Comment{if $\chi_U(x,x)=0$: \Return \textsc{other}}
+  \State \Return \textsc{wild}$(\rho,\lambda_+,\lambda_-)$
+\EndFunction
+\Statex
+\Function{StOk}{$U,\eps$} \Comment{$\eps\in\{\pm1\}^n$}
+  \ForAll{$a<b$}
+    \If{$\eps_a=\eps_b$ \textbf{and} $U_{ab}>0$} \Return \textbf{false} \EndIf
+    \If{$\eps_a=-1,\ \eps_b=+1$ \textbf{and} $U_{ab}\neq0$} \Return \textbf{false} \EndIf
+  \EndFor
+  \State \Return \textbf{true}
+\EndFunction
+\Statex
+\Function{SignPatterns}{$U,\lambda_+,\lambda_-$}
+  \State $E\gets\emptyset$
+  \ForAll{$\lambda\in\{\lambda_+,\lambda_-\}$ with no zero entry, \textbf{and} $g\in\{\pm1\}$}
+    \If{\textsc{StOk}$(U,g\,\sgn\lambda)$} $E\gets E\cup\{g\,\sgn\lambda\}$ \EndIf
+  \EndFor
+  \State \Return $E$
+\EndFunction
+\Statex
+\Function{Descent}{$U,\vphi,N_{\max}$}
+  \State $\Gamma=(\gamma_1,\dots,\gamma_n)\gets(e_1,\dots,e_n)$; replace $\gamma_i$ by $-\gamma_i$ whenever $\vphi(\gamma_i)<0$
+  \For{$\mathit{step}=1,\dots,N_{\max}$}
+    \State choose $i\neq j$ with $\alpha_{ij}:=\ip{\gamma_i}{\gamma_j}_U>0$ and $|\vphi(\gamma_i)-\alpha_{ij}\vphi(\gamma_j)|<\vphi(\gamma_i)$, maximizing the decrease
+    \If{there is no such pair}
+      \State \Return $(\textsc{obtuse},\Gamma)$ if $\ip{\gamma_i}{\gamma_j}_U\le0$ for all $i\neq j$, else $(\textsc{stuck},\Gamma)$
+    \EndIf
+    \State $\gamma_i\gets\gamma_i-\alpha_{ij}\gamma_j$ \Comment{$=s_{\gamma_j}(\gamma_i)$}
+    \State \textbf{if} $\vphi(\gamma_i)<0$ \textbf{then} $\gamma_i\gets-\gamma_i$
+  \EndFor
+  \State \Return $(\textsc{timeout},\Gamma)$
+\EndFunction
+\Statex
+\Function{Certify}{$U,\Gamma,m_{\max}$}
+  \State $G\gets$ the matrix with rows $\gamma_1,\dots,\gamma_n$ \Comment{unimodular; $G^{-1}$ computed exactly}
+  \For{$m=0,1,-1,2,-2,\dots,\pm m_{\max}$}
+    \State $C\gets(c^m)^TG^{-1}$ \Comment{row $k$ = coordinates of $c^me_k$ in the basis $\Gamma$; $c^{-1}=-U^{-T}U$}
+    \If{every row of $C$ is nonzero and has all entries $\ge0$ or all $\le0$}
+      \State $\eps_k\gets$ sign of row $k$
+      \ForAll{$g\in\{+1,-1\}$}
+        \If{\textsc{StOk}$(U,g\eps)$} \Return $(m,gC)$ \EndIf
+      \EndFor
+    \EndIf
+  \EndFor
+  \State \Return $\bot$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\textsc{FiniteSearch}$(B)$ enumerates the mutation class of $B$ up to relabelling by breadth-first search. It stops with \NO{} as soon as an entry $|b_{ij}|>2$ appears, because for $n\ge3$ mutation-finite classes have all $|b_{ij}|\le2$~\cite{FST}. It returns \YES{} if it meets an acyclic quiver, and \NO{} if the class is exhausted without one. Its only role is the finite-type case (Dynkin or affine acyclic class), where every \YES{} it returns is witnessed by an explicit mutation sequence.
+
+\begin{remark}[The implementation]\label{rem:impl}
+\code{src/e19\_decide.py} implements Algorithms~\ref{alg:decide}--\ref{alg:sub} with the following deviations.
+\begin{enumerate}[label=(\roman*)]
+\item The eigen-data and heights are computed with \code{mpmath} at $120$ digits. All lattice operations, Gram matrices, triangularity tests and certificates are exact integers.
+\item $S=(1.37,0.613,2.91)$, and all three values are always tried, and an order is accepted if any of them certifies. The $15$ further values $1,\dots,8,\frac12,\dots,\frac18$ are tried only if none of the three gives a decisive outcome (\textsc{obtuse} or \textsc{stuck}).
+\item So an order is rejected without the further values as soon as one of the first three gives \textsc{stuck} or an obtuse non-triangular basis and none certifies. This is justified when that $s$ is generic, by Lemma~\ref{lem:nostuck} and Corollary~\ref{cor:slicechamber}: these outcomes never occur at a seed order.
+\item $N_{\max}=5000$ descent steps, and a coefficient cap of $10^{45}$ (outcome \textsc{diverged}, treated as \textsc{timeout}). The certificate window is $|m|\le40$, and \textsc{FiniteSearch} stops at $5000$ classes.
+\item The connectivity test on $Q_\Gamma$ is not performed.
+\end{enumerate}
+The standalone file \code{mutation\_acyclic.py} now implements the bounded algorithm exactly instead (Remark~\ref{rem:exactimpl}). The floating-point version of Algorithms~\ref{alg:decide} and~\ref{alg:walk} is kept as \code{mutation\_acyclic\_float.py}. \code{decide\_proper} restricts the orders to rotations of proper cyclic orders, and reports \NO{} at once if $B$ has no proper cyclic order (Neville's theorem~\cite{Ne}). \code{decide\_any} handles disconnected quivers, and \code{equivalent}$(B_1,B_2)$ compares the acyclic classes when one of the quivers is mutation-acyclic.
+\end{remark}
+
+\subsection{Example}\label{sec:example}
+Take the acyclic quiver $B_0$ with $(b_{12},b_{13},b_{14},b_{23},b_{24},b_{34})=(2,1,0,3,1,2)$. Apply $\mu_2,\mu_4,\mu_1,\mu_3,\mu_2$ in this order to get
+\[
+B:\ (b_{12},b_{13},b_{14},b_{23},b_{24},b_{34})=(0,\,7,\,-110,\,-5,\,79,\,-379).
+\]
+\textsc{Decide} answers \YES{} in $0.4$\,s, at the order $\sigma=(1,3,2,4)$ with
+\[
+U=\begin{pmatrix}1&-7&0&110\\0&1&-5&379\\0&0&1&-79\\0&0&0&1\end{pmatrix},\quad
+\Gamma=\begin{pmatrix}3&31&153&2\\0&1&5&0\\-2&-19&-94&-1\\2&14&70&1\end{pmatrix}\ (\text{rows}),\quad
+C=\begin{pmatrix}1&7&2&0\\0&24&5&5\\0&-5&-1&-1\\-2&0&-4&-1\end{pmatrix},
+\]
+with $m=0$ and sign pattern $(+,+,-,-)$. The quiver $Q_\Gamma$ has arrows $2\to1$, $1\xrightarrow{2}3$, $2\xrightarrow{3}3$, $2\xrightarrow{2}4$, $4\to3$. It is acyclic and reflection equivalent to $B_0$. One checks exactly that $C\,G\,U\,G^T\,C^T=U$, where $G$ is the matrix of $\Gamma$, that the rows of $C$ are sign-coherent, and that \textsc{StOk}$(U,(+,+,-,-))$ holds. By Theorem~A this proves $B\sim Q_\Gamma$.
+
+For the Fomin--Neville pair~\cite[Example on proper COQs]{FN}, $Q=(1,2,-2,0,-2,2)$ gives \NO{} and $Q'=(-1,2,0,0,-2,-2)$ gives \YES{} at a topological order with $C=I$. Here $Q$ has a proper cyclic order whose companion lies in the braid orbit of a companion of $Q'$, although $Q$ is not mutation-acyclic.
+
+%======================================================================
+\section{Soundness}\label{sec:soundness}
+%======================================================================
+
+\begin{theorem}[Theorem~A]\label{thm:soundness}
+Let $\sigma$ be a linear order and $U=U(B,\sigma)$. Let $\Gamma=(\gamma_1,\dots,\gamma_n)$ be obtained from $(e_1,\dots,e_n)$ by a finite sequence of moves $\gamma_i\mapsto\pm s_{\gamma_j}(\gamma_i)$ ($j\neq i$). Every output of \textsc{Descent} is of this form. Assume that for some order $\pi$ the Gram matrix $G_\Gamma=(\chi_U(\gamma_{\pi_a},\gamma_{\pi_b}))_{a,b}$ is upper unitriangular with nonpositive off-diagonal entries, and let $Q_\Gamma$ be the corresponding acyclic quiver. If \textsc{Certify}$(U,\Gamma,m_{\max})$ returns $(m,C)$, then $B$ is mutation equivalent to $Q_\Gamma$.
+\end{theorem}
+
+\begin{proof}
+Let $\theta:\R^n\to\R^n$ send a vector to its coordinates in the basis $(\gamma_{\pi_1},\dots,\gamma_{\pi_n})$. Relabel $Q_\Gamma$ by $\pi$ to get $B^0$ with $b^0_{ab}=-\chi_U(\gamma_{\pi_a},\gamma_{\pi_b})\ge0$ for $a<b$, so that $U_0:=U(B^0,\mathrm{id})=G_\Gamma$. Then $\chi_U(x,y)=\chi_0(\theta x,\theta y)$ and $\ip{x}{y}_U=\ip{\theta x}{\theta y}_0$, hence $\theta s_v\theta^{-1}=s_{\theta v}$. By Lemma~\ref{lem:coxeter}(a), applied to both forms, $\theta c_U\theta^{-1}=c_{U_0}=s_1\cdots s_n$. Up to the relabelling by $\pi$, the rows $r_1,\dots,r_n$ of $C$ are the vectors $r_k=g\,\theta(c_U^me_k)$ with $g=\pm1$. We verify the three conditions of Theorem~\ref{thm:ST} for the cluster pattern of $B^0$.
+
+(1) A move $\gamma_i\mapsto\gamma_i'=\pm s_{\gamma_j}(\gamma_i)$ satisfies $s_{\gamma_i'}=s_{\gamma_j}s_{\gamma_i}s_{\gamma_j}$ and $\gamma_i=\pm s_{\gamma_j}(\gamma_i')$. By induction along the moves, $W_U:=\langle s_{e_1},\dots,s_{e_n}\rangle=\langle s_{\gamma_1},\dots,s_{\gamma_n}\rangle$, and every $e_k$ lies in $W_U\cdot\{\pm\gamma_1,\dots,\pm\gamma_n\}$. Moreover $c_U\in W_U$ by Lemma~\ref{lem:coxeter}(b). Applying $\theta$, which conjugates $W_U$ onto $W=\langle s_1,\dots,s_n\rangle$ and sends the $\gamma_{\pi_a}$ to $e_a$, gives $r_k\in W\cdot\{\pm e_a\}=\Dl$.
+
+(2) If $r_a,r_b$ have the same sign and $a<b$, then, since $c_U$ preserves $\ip{\,}{}_U$, $\ip{r_a}{r_b}_0=\ip{e_a}{e_b}_U=U_{ab}+U_{ba}=U_{ab}\le0$ by \textsc{StOk}.
+
+(3) We have $s_{r_1}\cdots s_{r_n}=\theta\,c_U^m(s_{e_1}\cdots s_{e_n})c_U^{-m}\,\theta^{-1}=\theta c_U\theta^{-1}=s_1\cdots s_n$, using $s_{c^mv}=c^ms_vc^{-m}$ and $s_{-v}=s_v$. Reorder the $r_k$ by listing first the positive ones and then the negative ones, each in increasing order of $k$. This is achieved by adjacent transpositions that move a negative $r_a$ past a positive $r_b$ with $a<b$. By \textsc{StOk}, $U_{ab}=0$ for such pairs, so $\ip{r_a}{r_b}_0=U_{ab}+U_{ba}=0$ and $s_{r_a}s_{r_b}=s_{r_b}s_{r_a}$. The product is unchanged.
+
+By Theorem~\ref{thm:ST} there is a seed $t$ whose set of $c$-vectors is $\{r_1,\dots,r_n\}$. These are distinct, since $C$ is invertible. Let $\ell(a)$ be the label of $r_a$. By Theorem~\ref{thm:STrep}(b),
+\[
+b^t_{\ell(a)\ell(b)}=\chi_0(r_b,r_a)-\chi_0(r_a,r_b)=\chi_U(e_b,e_a)-\chi_U(e_a,e_b)=U_{ba}-U_{ab}=b_{\sigma_a\sigma_b}.
+\]
+So $B^t$ is $B$ up to relabelling. Since $B^t$ is obtained from $B^0$ by matrix mutations, $B$ is mutation equivalent to $B^0\cong Q_\Gamma$.
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+Every \YES{} answer of Algorithm~\ref{alg:decide} is correct, and the returned acyclic quiver $Q_\Gamma$ represents the unique reflection class of acyclic quivers in the mutation class of $B$~\cite{CK2}. A \YES{} returned by \textsc{FiniteSearch} is witnessed by an explicit mutation sequence.
+\end{corollary}
+
+\begin{remark}
+Theorem~\ref{thm:soundness} does not use the sign test, the spectral computation, the choice of $\vphi$, or any of Section~\ref{sec:completeness}. These only serve to \emph{find} a certificate. The check itself is exact integer arithmetic plus Theorems~\ref{thm:ST} and~\ref{thm:STrep}.
+\end{remark}
+
+%======================================================================
+\section{Completeness}\label{sec:completeness}
+%======================================================================
+
+Throughout this section $B$ is connected, $n\ge3$, and $B$ is mutation equivalent to an acyclic quiver $Q_0$, which is then connected. We fix the cluster pattern with initial exchange matrix $B^0=B(Q_0)$ (topologically labelled) and use the notation of Section~\ref{sec:background}.
+
+\subsection{Seed orders}
+
+\begin{proposition}\label{prop:seedorder}
+Let $t$ be a seed, $(V_1,\dots,V_n)$ its noncrossing exceptional sequence (Theorem~\ref{thm:STrep}), $w_a=[V_a]$, and $\sigma=(\ell(1),\dots,\ell(n))$ the order of the labels. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $(\chi_0(w_a,w_b))_{a,b}=U(B^t,\sigma)$;
+\item \textsc{StOk}$(U(B^t,\sigma),\eps)$ holds, where $\eps_a$ is the sign of $w_a$;
+\item the reflections $s_{w_1},\dots,s_{w_n}$ generate $W$.
+\end{enumerate}
+We call such $\sigma$ a \emph{seed order} of $B^t$, and $L:e_a\mapsto w_a$ its \emph{transport map}.
+\end{proposition}
+
+\begin{proof}
+(a) The diagonal entries are $\chi_0(V_a,V_a)=1$. For $a>b$, $\chi_0(V_a,V_b)=0$ by exceptionality. For $a<b$, Theorem~\ref{thm:STrep}(b) gives $b^t_{\ell(a)\ell(b)}=-\chi_0(w_a,w_b)$, which is the $(a,b)$ entry of $U(B^t,\sigma)$ with the sign reversed.
+
+(b) Same sign, $a<b$: by \cite[proof of Thm.~1.4]{ST}, $\ip{w_a}{w_b}_0\le0$, and $\ip{w_a}{w_b}_0=\chi_0(w_a,w_b)$ by (a). Negative before positive, $a<b$: $V_a=M[-1]$ and $V_b=N$ with $M,N\in\cS$. Then $\Ext^r(V_a,V_b)=\Ext^{r+1}(M,N)$ vanishes for $r\neq-1,0$ (hereditary). For $r=-1$ and $r=0$ these groups are $\Hom(V_a,V_b[-1])$ and $\Hom(V_a,V_b)$, which vanish by noncrossing. So $\chi_0(w_a,w_b)=0$.
+
+(c) The braid group acts transitively on complete exceptional sequences up to shifts~\cite{CB93,Ri94b}. A mutation replaces one class by its image under a reflection in the sequence, so it does not change the group generated by the reflections. For $(S_1,\dots,S_n)$ that group is $W$.
+\end{proof}
+
+For a seed order $\sigma$ of $B$ with transport map $L$, Lemma~\ref{lem:coxeter} gives $\chi_0(Lx,Ly)=\chi_{U}(x,y)$, $\ip{Lx}{Ly}_0=\ip{x}{y}_U$ and $Lc_UL^{-1}=\Phi$, where $U=U(B,\sigma)$. In particular $c_U$ has the characteristic polynomial of $\Phi$.
+
+\subsection{The Coxeter axis}\label{sec:axis}
+Assume $Q_0$ is wild. For $u>0$ put $\vphi_u:=u\,q-p\in V^*$ (Lemma~\ref{lem:perron}).
+
+\begin{lemma}\label{lem:axis}
+\begin{enumerate}[label=(\alph*)]
+\item $\vphi_u(\pm[X])=\pm q(X)\,(u-u(X))$ for $X\in\T$, and $\vphi_u([R])>0$ for $R\in\Rg$.
+\item $\vphi_u$ is generic if and only if $u\notin u(\T)$. In that case $N(\vphi_u)$ is finite and
+\[
+P_{\vphi_u}=\{[R]:R\in\Rg^{\mathrm{exc}}\}\cup\{[X]:X\in\T,\ u(X)<u\}\cup\{-[X]:X\in\T,\ u(X)>u\}.
+\]
+\item $\vphi_{\rho^{-2}u}=\rho^{-1}\,\vphi_u\circ\Phi$, and hence $P_{\vphi_{\rho^{-2}u}}=\Phi^{-1}P_{\vphi_u}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\vphi_u(X)=q(X)u-p(X)=q(X)(u-u(X))$. For regular $R$ use Lemma~\ref{lem:perron}(e). (b) follows from (a) and (H4). $N(\vphi_u)$ consists of the classes of preprojective modules $X$ with $u(X)>u$, together with the classes of preinjective modules $I$ with $u(I[-1])<u$. Both sets are finite because $u(\tau^{-m}P_i)=\rho^{-2m}u(P_i)$. (c) $\vphi_u(\Phi x)=u\rho^{-1}q(x)-\rho p(x)$.
+\end{proof}
+
+\begin{lemma}[Transport of the axis]\label{lem:transport}
+Let $\sigma$ be a seed order of $B$ with transport map $L$, and let \textsc{Spectral}$(U)$ return $(\rho,\lambda_+,\lambda_-)$.
+\begin{enumerate}[label=(\alph*)]
+\item $\lambda_\pm\circ L^{-1}=\kappa_\pm\,\ell^\pm$ for real numbers $\kappa_\pm$, and $\kappa_+\kappa_-<0$.
+\item For $s>0$, $(s\lambda_++s^{-1}\lambda_-)\circ L^{-1}=\eta\,\vphi_{u(s)}$ with $\eta=\sgn(\kappa_+)\,s|\kappa_+|$ and $u(s)=|\kappa_-|/(|\kappa_+|s^2)$.
+\item At most $n$ values of $s^2\in\Q$ make $\vphi_{u(s)}$ non-generic. In particular some $s\in S$ is generic.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\lambda_+L^{-1}$ is a left $\rho$-eigenvector of $Lc_UL^{-1}=\Phi$, and that eigenspace is spanned by $\ell^+$. The same holds for $\lambda_-$. Write $\lambda_++\lambda_-=\chi_U(x,-)$. Then $\chi_0(Lx,-)=\kappa_+\chi_0(y^-,-)+\kappa_-\chi_0(y^+,-)$, so $Lx=\kappa_+y^-+\kappa_-y^+$. Since $\chi_0(y^\pm,y^\pm)=0$ (because $\chi_0(y,y)=\chi_0(\Phi y,\Phi y)=\rho^{\pm2}\chi_0(y,y)$) and by Lemma~\ref{lem:perron}(c),
+\[
+\chi_U(x,x)=\kappa_+\kappa_-\big(\chi_0(y^-,y^+)+\chi_0(y^+,y^-)\big)=\kappa_+\kappa_-(1-\rho)\,\chi_0(y^-,y^+).
+\]
+\textsc{Spectral} makes this positive, so $\kappa_+\kappa_-<0$.
+(b) $s\kappa_+\ell^++s^{-1}\kappa_-\ell^-=-s\kappa_+p-s^{-1}\kappa_-q$, and $\kappa_+,\kappa_-$ have opposite signs.
+(c) $\vphi_{u(s)}$ is non-generic iff $u(s)=u(\tau^{-m}P_i)=\rho^{-2m}u(P_i)$ for some $i,m$. For fixed $i$, two rational values of $s^2$ arising from $m\neq m'$ would have ratio $\rho^{2(m-m')}\in\Q$, which contradicts (H5).
+\end{proof}
+
+A global sign of the functional only negates the output of \textsc{Descent}, and Gram matrices and the certificate test are invariant under this (\textsc{Certify} tries both signs $g$). So we may and do ignore $\eta$'s sign.
+
+\subsection{Theorem M}\label{sec:M}
+
+\begin{lemma}\label{lem:levels}
+Let $X=\tau^{-s}P_i$ and $Y=\tau^{-t}P_j$ in $\T$ with $\Hom(X,Y)\neq0$. Then $t\ge s$, and so $u(Y)/u(X)\le \Omega:=\max_{i,j}u(P_j)/u(P_i)$.
+\end{lemma}
+
+\begin{proof}
+$\Hom(X,Y)=\Hom(P_i,\tau^{s-t}P_j)$. If $s-t\ge1$ then $\tau^{s-t}P_j=M[-1]$ for a module $M$ (H2), and $\Hom(P_i,M[-1])=0$. Also $u(Y)/u(X)=\rho^{-2(t-s)}u(P_j)/u(P_i)$.
+\end{proof}
+
+\begin{lemma}\label{lem:homclosure}
+If $X\in\T$, $Z$ is indecomposable and $\Hom(X,Z)\neq0$, then $Z\in\T\cup\Rg\cup\T[1]$.
+\end{lemma}
+
+\begin{proof}
+Write $Z=Y[i]$ with $Y$ an indecomposable module. If $X=M$ is a preprojective module, then $\Ext^i(M,Y)\ne0$ forces $i\in\{0,1\}$. For $i=0$, $Y$ is preprojective (in $\T$), regular, or preinjective (and $Y=(Y[-1])[1]\in\T[1]$). For $i=1$, $D\Hom(Y,\tau M)\ne0$ forces $Y$ preprojective, so $Z\in\T[1]$. If $X=N[-1]$ with $N$ preinjective, then $\Ext^{i+1}(N,Y)\neq0$ forces $i\in\{-1,0\}$. For $i=-1$, $\Hom(N,Y)\neq0$ forces $Y$ preinjective and $Z=Y[-1]\in\T$. For $i=0$, argue as before.
+\end{proof}
+
+Put $\psi(Z)=(p(Z),q(Z))\in\R^2$. By Lemma~\ref{lem:perron}, $\psi$ maps $\T$ into the open first quadrant $\mathcal{O}_1$, $\Rg$ into $\mathcal{O}_2=\{p<0<q\}$, and $\T[1]$ into $\mathcal{O}_3$. In particular no object of $\T\cup\Rg\cup\T[1]$ is mapped into the closed fourth quadrant $\overline{\mathcal{O}}_4=\{p\ge0\ge q\}$ (Figure~\ref{fig:quadrants}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[gray!18] (0,0) rectangle (2.5,-2.4);
+  \draw[->] (-2.5,0) -- (2.7,0) node[right] {$p$};
+  \draw[->] (0,-2.4) -- (0,2.3) node[above] {$q$};
+  \node at (2.2,1.95) {$\psi(\T)$};
+  \node at (-1.4,1.85) {$\psi(\Rg)$};
+  \node at (-1.4,-1.5) {$\psi(\T[1])$};
+  \node[font=\footnotesize,align=center] at (1.6,-1.75) {$\overline{\mathcal{O}}_4$:\\ no objects};
+  \draw[thick,->] (1.9,0.9) -- (-0.18,-2.22);
+  \fill (1.9,0.9) circle (1.6pt) node[right] {$v_1$};
+  \fill (0.8,1.2) circle (1.6pt) node[left] {$v_0$};
+  \draw[dashed] (0,0) -- (0.8,1.2); \draw[dashed] (0,0) -- (1.9,0.9);
+\end{tikzpicture}
+\caption{The map $\psi=(p,q)$ sends $\T$, $\Rg$ and $\T[1]$ into three open quadrants and nothing into the closed fourth quadrant. If $u(E)\le u(F)$, the ray $v_1-tv_0$ ($t\ge0$) misses $\psi(\Rg)$ and crosses $\overline{\mathcal{O}}_4$. This is the key observation in Lemma~\ref{lem:kronecker}.}\label{fig:quadrants}
+\end{figure}
+
+\begin{lemma}[Kronecker lemma]\label{lem:kronecker}
+Let $E,F\in\T$ form an exceptional pair ($\Hom^\bullet(F,E)=0$) with $\Hom^\bullet(E,F)=\Hom(E,F)$ of dimension $m\ge2$. Then $u(E)>u(F)$.
+\end{lemma}
+
+\begin{proof}
+The thick subcategory generated by $E,F$ is equivalent to $D^b(\modu K_m)$, $K_m$ the $m$-Kronecker algebra, by an equivalence taking $E$ to the simple projective $P'$ (at the sink of $K_m$) and $F$ to the other indecomposable projective $P$, with $\dim\Hom(P',P)=m$ (the endomorphism algebra of the tilting object $E\oplus F$ is $K_m$, see \cite{Bo89}). Let $E_0=E$, $E_1=F$, and let $E_2,E_3,\dots$ be the images of the remaining preprojective $K_m$-modules, so that $[E_{j+1}]=m[E_j]-[E_{j-1}]$. The $E_j$ are pairwise non-isomorphic exceptional objects of $\D$. Moreover $\Hom(E,E_j)\neq0$ for all $j$, since every preprojective $K_m$-module has nonzero component at the vertex of $P'$. By Lemma~\ref{lem:homclosure}, $E_j\in\T\cup\Rg\cup\T[1]$.
+
+Let $v_0=\psi(E)$ and $v_1=\psi(F)$, both in $\mathcal{O}_1$. With $a_{-1}=-1$, $a_0=0$, $a_1=1$, $a_{j+1}=ma_j-a_{j-1}$, we have $\psi(E_j)=a_j\,(v_1-t_jv_0)$ for $j\ge1$, where $t_j=a_{j-1}/a_j\in[0,1)$. Suppose, for contradiction, that $u(E)\le u(F)$. Write $v_0=(\alpha_0,\beta_0)$ and $v_1=(\alpha_1,\beta_1)$. The point $v_1-tv_0$ ($t\ge0$) lies in $\mathcal{O}_1$ for $t<\beta_1/\beta_0$, in $\overline{\mathcal{O}}_4$ for $\beta_1/\beta_0\le t\le\alpha_1/\alpha_0$ (this interval is nonempty because $u(E)\le u(F)$), and in $\mathcal{O}_3$ for $t>\alpha_1/\alpha_0$. It never lies in $\mathcal{O}_2$. Hence every $E_j$ lies in $\T$ or in $\T[1]$.
+
+\emph{Infinitely many $E_j\in\T$.} On $[0,\beta_1/\beta_0)$ the function $t\mapsto u(v_1-tv_0)=\frac{\alpha_1-t\alpha_0}{\beta_1-t\beta_0}$ is nondecreasing (its derivative has the sign of $\alpha_1\beta_0-\alpha_0\beta_1\ge0$). So $u(E_j)\ge u(F)>0$. On the other hand, the $E_j$ are infinitely many distinct objects of $\T$ with $\Hom(E,E_j)\neq0$, so by Lemma~\ref{lem:levels} their levels are unbounded and $u(E_j)\to0$ along a subsequence. Contradiction.
+
+\emph{Infinitely many $E_j=D_j[1]$ with $D_j\in\T$.} Then $u(D_j)=\frac{t_j\alpha_0-\alpha_1}{t_j\beta_0-\beta_1}\le u(E)$, since this function of $t>\alpha_1/\alpha_0$ is nondecreasing with limit $u(E)$. By Serre duality $\Hom(D_j,\tau E)\cong D\Hom(E,D_j[1])\neq0$. By Lemma~\ref{lem:levels} the levels of the distinct objects $D_j$ tend to $-\infty$, so $u(D_j)\to\infty$. Contradiction.
+\end{proof}
+
+\begin{theorem}[Theorem M]\label{thm:M}
+Let $Q_0$ be connected and wild. If $X,Y\in\T$, $X\not\cong Y$ and $\Hom(X,Y)\neq0$, then $u(X)>u(Y)$. In particular $u$ strictly decreases along every arrow of the Auslander--Reiten quiver of $\T$, and $\rho^{-2}u(X)<u(Y)<u(X)$ for every arrow $X\to Y$.
+\end{theorem}
+
+\begin{proof}
+Call $(A,B)$ a \emph{violation} if $A\not\cong B$ in $\T$, $\Hom(A,B)\neq0$ and $v(A,B):=u(B)/u(A)\ge1$. By Lemma~\ref{lem:levels}, $v\le\Omega$ for every violation. We show that from a violation $(A,B)$ one can construct another with $v\ge\rho^2v(A,B)$. Iterating gives violations with $v$ unbounded, which is a contradiction.
+
+\emph{Step 1 (making the pair exceptional).} Let $k\ge0$ be maximal with $\Hom(A,\tau^kB)\neq0$. It exists by Lemma~\ref{lem:levels}. Put $B'=\tau^kB$, so $v(A,B')=\rho^{2k}v(A,B)\ge v(A,B)$. If $A\cong B'$ then $u(A)=\rho^{2k}u(B)\ge u(B)\ge u(A)$, which forces $k=0$ and $A\cong B$, which is excluded. Directedness (H3) gives $\Hom(B',A)=0$. Serre duality gives $\Hom(B',A[1])\cong D\Hom(A,\tau B')=0$ by maximality of $k$. Morphisms between objects of $\T$ live in degrees $0$ and $1$ only. Indeed, by (H1) the only other candidates are $\Ext^1(M,N)\cong D\Hom(N,\tau M)$, between $M$ and $N[-1]$ in degree $2$, and $\Hom(N,M)$, between $N[-1]$ and $M$ in degree $-1$, where $M$ is preprojective and $N$ is preinjective. Both vanish by (H3). So $\Hom^\bullet(B',A)=0$. Likewise, a nonzero element of $\Hom(A,B'[1])\cong D\Hom(B',\tau A)$ would give a path $A\rightsquigarrow B'\rightsquigarrow\tau A\rightsquigarrow A$, a cycle in $\T$. Hence $(A,B')$ is an exceptional pair with $\Hom^\bullet(A,B')=\Hom(A,B')$, of dimension $m\ge1$. Lemma~\ref{lem:kronecker} and $u(B')\ge u(A)$ force $m=1$.
+
+\emph{Step 2 (the cone).} Let $A\xrightarrow{f}B'\to Z\to A[1]$ be a triangle with $f\neq0$. The object $Z$ is exceptional, since it is a shift of a mutation of the pair. $[Z]=[B']-[A]\neq0$ because distinct objects of $\T$ have distinct classes. The map $B'\to Z$ is nonzero, since otherwise $f$ would be a split epimorphism between non-isomorphic indecomposables. By Lemma~\ref{lem:homclosure}, $Z\in\T\cup\Rg\cup\T[1]$. If $Z\in\Rg$, then $\psi(B')-\psi(A)\in\mathcal{O}_2$, so $p(B')<p(A)$ and $q(B')>q(A)$, giving $u(B')<u(A)$: contradiction. Otherwise we get a triangle $Z_1\to Z_2\to Z_3\to Z_1[1]$ with all $Z_i\in\T$ and $[Z_2]=[Z_1]+[Z_3]$, namely
+\[
+(Z_1,Z_2,Z_3)=(A,B',Z)\ \text{if }Z\in\T,\qquad (Z_1,Z_2,Z_3)=(D,A,B')\ \text{if }Z=D[1],\ D\in\T,
+\]
+the latter by rotating. Since $\psi(Z_2)=\psi(Z_1)+\psi(Z_3)$ in $\mathcal{O}_1$, $u(Z_2)$ lies between $u(Z_1)$ and $u(Z_3)$. Together with $u(B')\ge u(A)$ this gives $u(Z_1)\le u(Z_2)\le u(Z_3)$ and $u(Z_3)/u(Z_1)\ge u(B')/u(A)\ge v(A,B)$.
+
+\emph{Step 3 (shifting).} The connecting morphism $Z_3\to Z_1[1]$ is nonzero, because $Z_2$ is indecomposable. So $\Hom(Z_1,\tau Z_3)\cong D\Hom(Z_3,Z_1[1])\neq0$, that is, $\Hom(\tau^{-1}Z_1,Z_3)\neq0$. Hence $(\tau^{-1}Z_1,Z_3)$ is a violation with $v=\rho^2u(Z_3)/u(Z_1)\ge\rho^2v(A,B)>1$. In particular the two objects are non-isomorphic.
+
+For the last statement: irreducible maps are nonzero, and an arrow $X\to Y$ is followed by an arrow $Y\to\tau^{-1}X$ in the mesh.
+\end{proof}
+
+\subsection{Slices and slice chambers}\label{sec:slices}
+A \emph{section} of $\T$ is a set $\Sigma=\{x_1,\dots,x_n\}$ with $x_i$ in the $\tau$-orbit of $P_i$ such that $x_i,x_j$ are joined by an arrow whenever $i,j$ are adjacent in $Q_0$. Put $\T_{\ge\Sigma}=\{\tau^{-r}x_i:r\ge0\}$ and $\T_{<\Sigma}=\T\setminus\T_{\ge\Sigma}$.
+
+\begin{lemma}\label{lem:section}
+Let $\cS'\subseteq\T$ be closed under successors (arrows of the AR quiver), and suppose that every $\tau$-orbit meets $\cS'$ in a nonempty proper tail $\{\tau^{-m}P_i:m\ge m_i\}$. Then $\Sigma=\{\tau^{-m_i}P_i\}$ is a section and $\cS'=\T_{\ge\Sigma}$.
+\end{lemma}
+
+\begin{proof}
+Let $i,j$ be adjacent in $Q_0$. In $\Z Q_0^{\mathrm{op}}$, $x_i=\tau^{-m_i}P_i$ has exactly two neighbours in the orbit of $j$, namely $y\to x_i\to\tau^{-1}y$. Since $\tau^{-1}y\in\cS'$, the tail of $j$ starts at or before $\tau^{-1}y$. If it started at $\tau^ry$ with $r\ge1$, then the successor $\tau^rx_i$ of $\tau^ry$ would lie in $\cS'$, contradicting the definition of $m_i$. So $x_j\in\{y,\tau^{-1}y\}$ is adjacent to $x_i$. The equality $\cS'=\T_{\ge\Sigma}$ holds because $\cS'$ is a union of tails starting on $\Sigma$, and $\T_{\ge\Sigma}\subseteq\cS'$ by successor-closedness.
+\end{proof}
+
+\begin{proposition}[Slice hearts; {\cite{Ha88,Ri84}}]\label{prop:slice}
+For a section $\Sigma$, $T_\Sigma=\bigoplus_{x\in\Sigma}x$ is a tilting object of $\D$ with hereditary endomorphism algebra. The heart $\A_\Sigma=\{X:\Hom(T_\Sigma,X[i])=0\ \forall i\ne0\}\cong\modu kQ_\Sigma$, where $Q_\Sigma$ is obtained from $Q_0$ by reflections at sinks and sources (in particular it is connected and mutation equivalent to $Q_0$). Its indecomposable objects are $\T_{\ge\Sigma}\cup\Rg\cup\T_{<\Sigma}[1]$. The classes $\Gamma_\Sigma$ of its simple objects form a basis whose $\chi_0$-Gram matrix, in a topological order of $Q_\Sigma$, is the Euler matrix $U(B(Q_\Sigma),\mathrm{topological})$, which is upper unitriangular with nonpositive off-diagonal entries. Moreover $\Gamma_\Sigma=w\{e_i\}$ for some $w\in W$, and
+\[
+\Dl^+_\Sigma:=\Dl\cap\N\Gamma_\Sigma=\{[X]:X\in\T_{\ge\Sigma}\}\cup\{[R]:R\in\Rg^{\mathrm{exc}}\}\cup\{-[Y]:Y\in\T_{<\Sigma}\}.
+\]
+\end{proposition}
+
+\begin{proof}[Comments]
+\emph{Reachability.} Write $x_i=\tau^{-m_i}P_i$. The section condition says that $m_j-m_i\in\{0,1\}$ for every arrow $i\to j$ of $Q_0$ (where $i<j$). Here $m_j=m_i$ gives an arrow $x_j\to x_i$, and $m_j=m_i+1$ an arrow $x_i\to x_j$. Replacing $x_i$ by $\tau x_i$ preserves the condition exactly when $x_i$ is a sink of $\Sigma$, and replacing it by $\tau^{-1}x_i$ exactly when $x_i$ is a source. Suppose $d=\max_im_i>0$, and let $J=\{i:m_i=d\}$. An edge between $i\in J$ and $j\notin J$ must be an arrow $j\to i$ of $Q_0$ with $m_j=d-1$, so it gives an arrow $x_j\to x_i$ into $J$. Hence a sink of the full subquiver of $\Sigma$ on $J$ is a sink of $\Sigma$, and moving it to $\tau x_i$ lowers $\sum_i\max(m_i,0)$. Negative values of $m_i$ are handled symmetrically, with sources. So $\Sigma$ is obtained from $\{P_i\}$ by finitely many moves $x\mapsto\tau^{\pm1}x$ at sinks or sources (APR tilts). Each move preserves tilting objects with hereditary endomorphism algebra and changes the simple system by a simple reflection, which gives $\Gamma_\Sigma=w\{e_i\}$.
+
+\emph{Regular modules.} For $x\in\Sigma$, $\Hom(x,R[i])\neq0$ forces $i=0$, by (H1) and (H3). Since $T_\Sigma$ is a tilting object, $\Hom^\bullet(T_\Sigma,R)\neq0$, so $\Hom(T_\Sigma,R)\neq0$. Hence $R\in\A_\Sigma$ and $R[i]\notin\A_\Sigma$ for $i\neq0$. The description of $\Dl^+_\Sigma$ is (H4) for $kQ_\Sigma$, transported.
+\end{proof}
+
+\begin{corollary}[Every axis chamber is a slice chamber]\label{cor:slicechamber}
+Let $u\notin u(\T)$ and $\cS'_u=\{X\in\T:u(X)<u\}$. Then $\cS'_u=\T_{\ge\Sigma_u}$ for a section $\Sigma_u$, $P_{\vphi_u}=\Dl^+_{\Sigma_u}$, and $\Pi_{\vphi_u}=\Gamma_{\Sigma_u}$. The $\chi_0$-Gram matrix of $\Pi_{\vphi_u}$ is triangular in a suitable order, and it is the Euler matrix of the connected acyclic quiver $Q_{\Sigma_u}$, which is reflection equivalent to $Q_0$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:M}, $\cS'_u$ is closed under successors. Its intersection with the orbit of $P_i$ is a nonempty proper tail because $u(\tau^{-m}P_i)=\rho^{-2m}u(P_i)$. Apply Lemma~\ref{lem:section}, Lemma~\ref{lem:axis}(b) and Proposition~\ref{prop:slice}. A positive system determines its simple system (namely its indecomposable elements, Lemma~\ref{lem:tits}).
+\end{proof}
+The axis can meet several walls at the same parameter $u$; for trees this happens in every period. The walks of Algorithms~\ref{alg:walk} and~\ref{alg:bounded} cross such walls one at a time, so they also visit chambers that the axis does not meet. These chambers are slice chambers too.
+
+\begin{corollary}[Chambers between coinciding walls]\label{cor:intermediate}
+Let $u^*>0$, and let $X_1,\dots,X_k$ be the objects of $\T$ with $u(X_j)=u^*$. Choose $\rho^{-2}u^*<u_-<u^*<u_+$ such that no object of $\T$ has $u$-value in $[u_-,u^*)\cup(u^*,u_+]$.
+\begin{enumerate}[label=(\alph*)]
+\item For $i\neq j$, $\Hom^\bullet(X_i,X_j)=0$. In particular $\ip{[X_i]}{[X_j]}_0=0$, and the reflections in the $[X_j]$ commute.
+\item For every $J\subseteq\{1,\dots,k\}$, the set $\cS'_J=\cS'_{u_-}\cup\{X_j:j\in J\}$ equals $\T_{\ge\Sigma_J}$ for a section $\Sigma_J$. So
+\[
+P_J=\{[R]:R\in\Rg^{\mathrm{exc}}\}\cup\{[X]:X\in\cS'_J\}\cup\{-[X]:X\in\T\setminus\cS'_J\}
+\]
+is the positive system $\Dl^+_{\Sigma_J}$ of a slice chamber.
+\item Starting from the chamber of $\vphi_{u_+}$ (positive system $P_{\{1,\dots,k\}}$) and crossing the walls $[X_1],\dots,[X_k]$ one at a time, in any order, one meets only the chambers with positive systems $P_J$, and ends at the chamber of $\vphi_{u_-}$ (positive system $P_\emptyset$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Let $i\neq j$. If $\Hom(X_i,X_j)\neq0$, Theorem~\ref{thm:M} would give $u(X_i)>u(X_j)$; so $\Hom(X_i,X_j)=0$. By Serre duality $\Hom(X_i,X_j[1])\cong D\Hom(X_j,\tau X_i)$, and a nonzero map $X_j\to\tau X_i$ would give $u^*=u(X_j)>u(\tau X_i)=\rho^2u^*$; so this vanishes too. Morphisms between objects of $\T$ live only in degrees $0$ and $1$ (proof of Theorem~\ref{thm:M}). Hence $\Hom^\bullet(X_i,X_j)=0$, both Euler pairings vanish, and $\ip{[X_i]}{[X_j]}_0=0$.
+
+(b) $\cS'_{u_-}$ is closed under successors by Theorem~\ref{thm:M}. A successor $Y$ of some $X_j$ has $u(Y)<u^*$, hence $u(Y)<u_-$, so $Y\in\cS'_{u_-}$. Thus $\cS'_J$ is closed under successors. Two objects in one $\tau$-orbit have different $u$-values, so each orbit contains at most one $X_j$. Moreover $u(\tau^{-1}X_j)=\rho^{-2}u^*<u_-$, so $X_j$ immediately precedes the tail of its orbit in $\cS'_{u_-}$. Hence every orbit meets $\cS'_J$ in a nonempty proper tail. Lemma~\ref{lem:section} and Proposition~\ref{prop:slice} give the claim.
+
+(c) By Lemma~\ref{lem:axis}(b) the chambers of $\vphi_{u_+}$ and $\vphi_{u_-}$ have positive systems $P_{\{1,\dots,k\}}$ and $P_\emptyset$. For $j\in J$, the positive systems $P_J$ and $P_{J\setminus\{j\}}$ differ only in the sign of $[X_j]$. So $[X_j]$ is a simple root of $P_J$, and crossing its wall leads to the chamber of $P_{J\setminus\{j\}}$, since $s_\beta(P)=(P\setminus\{\beta\})\cup\{-\beta\}$ for a simple root $\beta$ of $P$. Induction on $|J|$ gives the claim.
+\end{proof}
+
+In Algorithms~\ref{alg:walk} and~\ref{alg:bounded} the exit wall is the one with the smallest exit parameter, with ties broken arbitrarily. At a multiple wall this crosses the coinciding walls one at a time, which is covered by Corollary~\ref{cor:intermediate}(c).
+
+\subsection{The descent at a seed order}\label{sec:descent}
+
+\begin{lemma}[No stuck pairs]\label{lem:nostuck}
+Let $\vphi$ be generic with $\operatorname{Inv}(\vphi)$ finite. Let $\gamma,\gamma'\in P_\vphi$ with $\alpha:=\ip{\gamma}{\gamma'}_0>0$, and put $h=\vphi(\gamma)$, $h'=\vphi(\gamma')$. Then $|h-\alpha h'|<h$ or $|h'-\alpha h|<h'$. In words, \textsc{Descent} cannot stop with outcome \textsc{stuck}.
+\end{lemma}
+
+\begin{proof}
+Suppose both inequalities fail. Since the heights are positive, $\alpha h'\ge2h$ and $\alpha h\ge2h'$. Hence $\alpha\ge2$ and $r:=h'/h\in[2/\alpha,\alpha/2]$. Let $V_{\gamma\gamma'}$ be the plane spanned by $\gamma$ and $\gamma'$, let $W'=\langle s_\gamma,s_{\gamma'}\rangle$, and let $\omega=s_\gamma s_{\gamma'}$. A reflection determines its root up to sign, so $\Dl(W')=W'\cdot\{\pm\gamma,\pm\gamma'\}\subseteq V_{\gamma\gamma'}$, and all these vectors have norm $\ip{x}{x}_0=2$.
+
+\emph{Case $\alpha=2$.} The vector $v=\gamma-\gamma'$ is isotropic, $\omega\gamma=\gamma+2v$ and $\omega v=v$, so $\omega^k\gamma=\gamma+2kv$. Moreover $r=1$, so $\vphi(v)=0$ and $\vphi(\omega^k\gamma)=h$ for all $k$. This gives infinitely many distinct roots in $P_\vphi$ of height $h$, contradicting Lemma~\ref{lem:tits}.
+
+\emph{Case $\alpha\ge3$.} Let $\mu_\pm=\frac{\alpha\pm\sqrt{\alpha^2-4}}{2}$. Then $\mu_+\mu_-=1$ and $[2/\alpha,\alpha/2]\subseteq[\mu_-,\mu_+]$. The vectors $v_\pm=\gamma-\mu_\pm\gamma'$ are isotropic, $\ip{v_+}{v_-}_0=4-\alpha^2<0$, and they are eigenvectors of $\omega$ on $V_{\gamma\gamma'}$, with eigenvalues $\mu_+^2$ and $\mu_+^{-2}$ in some order. Write $x=x_+v_++x_-v_-$. Then $\ip{x}{x}_0=2x_+x_-(4-\alpha^2)$, so every element of $\Dl(W')$ lies in $\mathcal{C}=\{x_+<0<x_-\}$ or in $-\mathcal{C}$. Any two elements $x,x'$ of $\mathcal{C}\cap\Dl(W')$ satisfy $\ip{x}{x'}_0=(x_+x'_-+x'_+x_-)(4-\alpha^2)>0$.
+
+The bounds on $r$ give $\vphi(v_+)=h(1-\mu_+r)\le0\le h(1-\mu_-r)=\vphi(v_-)$. Neither value is zero. Indeed, suppose $\vphi(v_+)=0$ and write $\gamma=a_+v_++a_-v_-$. Then $\vphi(\omega^k\gamma)=a_-\mu^k\vphi(v_-)$, where $\mu\in\{\mu_+^2,\mu_+^{-2}\}$ is the eigenvalue of $v_-$, and this tends to $0$ as $k\to+\infty$ or as $k\to-\infty$. The roots $\pm\omega^k\gamma$ that lie in $P_\vphi$ would then be infinitely many, with heights in $(0,1]$, contradicting Lemma~\ref{lem:tits}. The case $\vphi(v_-)=0$ is symmetric, and the two values cannot both vanish because $\vphi(\gamma)>0$. Hence $\vphi>0$ on $\overline{\mathcal{C}}\setminus\{0\}$ and $\vphi<0$ on $-\overline{\mathcal{C}}\setminus\{0\}$, so $\Dl(W')\cap P_\vphi\subseteq\mathcal{C}$.
+
+Now apply Theorem~\ref{thm:dyer} to $W'$ and the positive system $P_\vphi=w\Dl^+$ (Lemma~\ref{lem:tits}). The canonical simple system $\chi\subseteq\Dl(W')\cap P_\vphi$ has at least two elements, since $W'$ is infinite, and any two of them have nonpositive pairing. But they lie in $\mathcal{C}$, so their pairing is positive. This is a contradiction.
+\end{proof}
+
+\begin{proposition}[Descent at a seed order]\label{prop:descent}
+Let $Q_0$ be wild, $\sigma$ a seed order of $B$ with transport map $L$, and $s>0$ such that $\vphi:=\vphi_{u(s)}$ is generic (Lemma~\ref{lem:transport}). Then \textsc{Descent}$(U,s\lambda_++s^{-1}\lambda_-,\infty)$ terminates with outcome \textsc{obtuse}, and $L\Gamma=\pm\Gamma_{\Sigma_{u(s)}}$. Consequently the Gram matrix of $\Gamma$ is triangular in a suitable order and $Q_\Gamma\cong Q_{\Sigma_{u(s)}}$ is connected and reflection equivalent to $Q_0$.
+\end{proposition}
+
+\begin{proof}
+Replace the functional by $\vphi$ (Lemma~\ref{lem:transport}(b); a global sign only negates $\Gamma$) and transport everything by $L$. Initially $L\gamma_a=\pm w_a\in\Dl$. Each move replaces $\gamma_i$ by $\pm s_{\gamma_j}\gamma_i$, so all vectors stay in $\Dl$, and after the sign normalization they lie in $P_\vphi$. The generated reflection group stays equal to $W$ (Proposition~\ref{prop:seedorder}(c)). Every step strictly lowers one height and keeps the others, all heights lie in $\{\vphi(\beta):\beta\in P_\vphi\}$, and this set has finitely many elements below any bound (Lemma~\ref{lem:tits}, Lemma~\ref{lem:axis}). Hence only finitely many states are possible and the descent terminates. By Lemma~\ref{lem:nostuck} the outcome is \textsc{obtuse}. By Theorem~\ref{thm:dyer}, $L\Gamma=\Pi_\vphi$, which is $\Gamma_{\Sigma_{u(s)}}$ by Corollary~\ref{cor:slicechamber}.
+\end{proof}
+
+\subsection{Certificates exist at sign-passing orders}
+
+\begin{lemma}\label{lem:certexists}
+Let $\sigma$ be any order of type \textsc{wild}. Suppose $g\,\sgn\lambda\in\textsc{SignPatterns}(U,\lambda_+,\lambda_-)$ for some $\lambda\in\{\lambda_+,\lambda_-\}$, and suppose \textsc{Descent} returned an obtuse basis $\Gamma$ with triangular Gram matrix and $Q_\Gamma$ connected. Then \textsc{Certify}$(U,\Gamma,m_{\max})$ succeeds for $m_{\max}$ large enough.
+\end{lemma}
+
+\begin{proof}
+In $\Gamma$-coordinates, $c=c_U$ is the Coxeter matrix of $Q_\Gamma$ (Lemma~\ref{lem:coxeter}). Its characteristic polynomial has the simple, strictly dominant root $\rho>1$ (cyclotomic roots have modulus $1$), so the connected quiver $Q_\Gamma$ is wild. By (H5) for $Q_\Gamma$, the eigenvectors $y^\pm_\Gamma$ of $c$ have all $\Gamma$-coordinates of one strict sign. Take $\lambda=\lambda_+$. By Lemma~\ref{lem:perron}(d) for $Q_\Gamma$, the $\Gamma$-coordinates of $\rho^{-m}c^me_k$ tend to $\frac{\lambda_+(e_k)}{\lambda_+(y^+_\Gamma)}y^+_\Gamma$ as $m\to+\infty$. This limit is nonzero because $\lambda_+$ has no zero entry. So for $m$ large every row of $C$ is strictly sign-coherent, with sign pattern $\pm\sgn\lambda_+$. \textsc{StOk} depends only on the sign pattern, and \textsc{Certify} tries both global signs, so it succeeds. The case $\lambda=\lambda_-$ is the same with $m\to-\infty$.
+\end{proof}
+
+\subsection{Sign-stable seeds}
+
+\begin{lemma}[$\tau$-shift; proof sketched]\label{lem:tau-shift}
+Let $Q_0$ be wild and $t$ a seed. There are a seed $t'$ with $B^{t'}=B^t$ up to relabelling and seeds $t'_k$ ($k\ge0$, $t'_0=t'$) with $C_{t'_k}=\Phi^{-k}C_{t'}$ and $B^{t'_k}=B^{t'}$ (same labels).
+\end{lemma}
+
+\begin{proof}[Sketch]
+\begin{enumerate}[label=(\arabic*)]
+\item Seeds correspond to cluster-tilting objects of the cluster category $\mathcal{C}=\D/\tau^{-1}[1]$~\cite{BMRRT,CK2}, and \cite[Thm.~9.1]{ST} gives the correspondence explicitly from noncrossing sequences. The exchange matrix is read off from the quiver of the endomorphism algebra~\cite{BMR}. Since $\tau_{\mathcal{C}}$ is an autoequivalence, the seed of $\tau_{\mathcal{C}}^{-1}T_t$ has the same exchange matrix, with labels transported.
+\item In the fundamental domain $\modu H\vee H[1]$, $\tau_{\mathcal{C}}^{-1}$ moves transjective objects towards the preprojective end and preserves the regular objects. Let $t'$ be the seed of $\tau_{\mathcal{C}}^{-j}T_t$ for $j$ large. Then every summand of $T_{t'}$ is a preprojective or regular module, and the same holds for all $\tau^{-k}T_{t'}$, whose lifts are $\tau_\D^{-k}$ of the lift of $T_{t'}$.
+\item Consider seeds whose cluster-tilting object $\bigoplus T_i$ is a module. For these the $g$-vector of $T_i$ is $A[T_i]$ for a fixed $A\in GL_n(\Z)$: up to the sign convention for the initial cluster, $A=\pm U_0^T$, i.e.\ coordinates in the basis of classes of projectives~\cite{CK2,DK08,FK}. By \cite[Thm.~1.2]{NZ}, $C_t=(G_t^T)^{-1}$. Hence $C_{\tau^{-1}t}=(A\Phi^{-1}A^{-1})^{-T}C_t$, and for $A=\pm U_0^T$ this is $U_0^{-1}\Phi^TU_0\,C_t=\Phi^{-1}C_t$, because $\Phi^T=-U_0U_0^{-T}$.
+\item $B^{t'_k}=B^{t'}$ also follows directly from Theorem~\ref{thm:STrep}(b), since $\Phi$ preserves $\chi_0$.
+\end{enumerate}
+We have not written out step (3) carefully. The identification of $g$-vectors with classes involves conventions (initial cluster $H$ or $H[1]$, index versus coindex) that have to be matched with those of \cite{ST}. This is the one step we only sketch. Section~\ref{sec:walk} avoids the lemma altogether.
+\end{proof}
+
+\begin{proposition}[Sign-stable seed order]\label{prop:signstable}
+Assume Lemma~\ref{lem:tau-shift}. There is a seed order $\sigma^*$ of $B$ with $c$-vectors $w_a$ (in $\sigma^*$-order) such that the sign of $w_a$ is $\eps_a=\sgn q(w_a)$ for all $a$, and \textsc{StOk}$(U(B,\sigma^*),\eps)$ holds. Consequently \textsc{SignPatterns}$(U(B,\sigma^*),\lambda_+,\lambda_-)\neq\emptyset$.
+\end{proposition}
+
+\begin{proof}
+Start from a seed $t$ with $B^t\cong B$, and take $t'$, $t'_k$ as in Lemma~\ref{lem:tau-shift}. The $c$-vectors of $t'_k$ are $\Phi^{-k}c'_a$. By Lemma~\ref{lem:perron}(c),(d) and $q(c'_a)\neq0$ (Lemma~\ref{lem:perron}(e)), $\Phi^{-k}c'_a$ has the sign of $-\ell^-(c'_a)=q(c'_a)$ for all $k\ge k_0$. Let $t^*=t'_{k_0}$, and let $\sigma^*$ be its noncrossing order. Proposition~\ref{prop:seedorder}(b) gives \textsc{StOk} for the actual signs of $w_a$, which are $\sgn q(w_a)$ because $q(\Phi^{-1}x)=\rho\,q(x)$. Finally $\lambda_-(e_a)=\kappa_-\ell^-(w_a)=-\kappa_-q(w_a)$ (Lemma~\ref{lem:transport}), so $\eps=\pm\sgn\lambda_-$, and the pattern with the right global sign $g$ passes.
+\end{proof}
+
+\begin{remark}
+The symmetric argument with $\tau_{\mathcal{C}}^{+j}$ (all summands preinjective or regular) produces a seed order whose sign pattern is $\pm\sgn\lambda_+$. In the experiments the certifying orders typically pass with the $\lambda_+$ pattern.
+\end{remark}
+
+\subsection{Proof of Theorem~B}
+
+\begin{theorem}[Theorem~B]\label{thm:completeness}
+Let $B$ be connected, $n\ge3$, and mutation-acyclic. Assume Lemma~\ref{lem:tau-shift}. Then the idealized Algorithm~\ref{alg:decide} ($N_{\max}=m_{\max}=\infty$, exact arithmetic) returns \YES.
+\end{theorem}
+
+\begin{proof}
+Let $Q_0$ be an acyclic quiver in the class.
+
+\emph{Finite type.} If $Q_0$ is Dynkin or affine, the eigenvalues of $\Phi$ are roots of unity. At any seed order $c_U$ is conjugate to $\Phi$ (Proposition~\ref{prop:seedorder}), so \textsc{Spectral} returns \textsc{unit} there. The class is finite, and all its members have entries $|b_{ij}|\le2$~\cite{FST}, so \textsc{FiniteSearch} terminates and returns \YES.
+
+\emph{Wild type.} Let $\sigma^*$ be as in Proposition~\ref{prop:signstable}. Since $c_U\sim\Phi$, \textsc{Spectral} returns \textsc{wild} by (H5), and the sign test passes. By Lemma~\ref{lem:transport}(c), some $s\in S$ is generic. For it, \textsc{Descent} terminates with an obtuse basis $\Gamma$ with triangular Gram matrix and $Q_\Gamma$ connected (Proposition~\ref{prop:descent}). By Lemma~\ref{lem:certexists}, \textsc{Certify} succeeds. If the algorithm did not already return \YES{} at an earlier order or value of $s$, it returns \YES{} here.
+\end{proof}
+
+\begin{corollary}
+Assume Lemma~\ref{lem:tau-shift}. Every \NO{} answer of the idealized Algorithm~\ref{alg:decide} is correct.
+\end{corollary}
+
+\subsection{A variant whose completeness avoids Lemma~\ref{lem:tau-shift}: the axis walk}\label{sec:walk}
+
+At a seed order the axis meets $n$ walls per period $u\in[u_0,\rho^2u_0)$, counted with multiplicity, one for each $\tau$-orbit (Lemma~\ref{lem:axis}). Coinciding walls are crossed one at a time (Corollary~\ref{cor:intermediate}). By Lemma~\ref{lem:axis}(c) the chamber at $\rho^{-2}u$ is $\Phi^{-1}$ of the chamber at $u$. The variant walks along the axis from chamber to chamber, testing $m=0$ in each chamber.
+
+\begin{algorithm}[htbp]
+\caption{\textsc{AxisWalk}$(B)$ (variant; not implemented)}\label{alg:walk}
+\begin{algorithmic}[1]
+\ForAll{linear orders $\sigma$ of type \textsc{wild}}
+  \State choose $s\in S$; $(\mathit{out},\Gamma)\gets\textsc{Descent}(U,s\lambda_++s^{-1}\lambda_-,N_{\max})$; require \textsc{obtuse}
+  \Repeat \Comment{in both directions along $\theta\mapsto\theta\lambda_++\lambda_-$, $\theta>0$}
+    \If{the Gram matrix of $\Gamma$ is not triangular in any order} reject $\sigma$ \EndIf
+    \If{the matrix $C_0$ of $\Gamma$-coordinates of $e_1,\dots,e_n$ (up to a global sign) is sign-coherent and \textsc{StOk} holds} \Return \YES \EndIf
+    \State cross the next wall $\gamma_i$ of the chamber of $\Gamma$ met by the axis: $\Gamma\gets s_{\gamma_i}\Gamma$ (so $\gamma_i\mapsto-\gamma_i$, $\gamma_j\mapsto s_{\gamma_i}\gamma_j$)
+  \Until{the sign patterns of $C_0$ have stabilized in both directions (Lemma~\ref{lem:perron}(d)), or more than $n$ walls were met in one period}
+\EndFor
+\State \Return \NO{} (or \UNK{} on timeouts)
+\end{algorithmic}
+\end{algorithm}
+
+Walking the chamber $\Phi^{j}\Gamma$ with $m=0$ is the same as testing $C_{-j}$ in the chamber $\Gamma$. Once the signs of $C_{\pm j}$ have stabilized to the asymptotic patterns, the \textsc{StOk} verdict no longer changes. So the walk is finite, and no certificate is missed by stopping.
+
+\begin{theorem}[Theorem~B$'$]\label{thm:walk}
+Let $B$ be connected, $n\ge3$, and mutation equivalent to a wild acyclic quiver. Then \textsc{AxisWalk} returns \YES{} (exact arithmetic, no step bounds). The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift} or the sign test.
+\end{theorem}
+
+\begin{proof}
+Let $Q_0$ be acyclic in the class, fix a generic $u$, and put $Q_1=Q_{\Sigma_u}$ (Corollary~\ref{cor:slicechamber}). Then $Q_1$ is obtained from $Q_0$ by reflections at sinks and sources, which are mutations, so $B\sim Q_1$. The derived equivalence $D^b(\modu kQ_1)\simeq\D$ of Proposition~\ref{prop:slice} sends the simple $kQ_1$-modules to $\Gamma_{\Sigma_u}$. It preserves $\chi$, $\Phi$ and $\T$. It also preserves the Perron functionals up to positive scalars. They are determined by $(K_0,\chi)$ and $\Phi$ up to a scalar, and the scalar is positive because the functionals of $Q_1$ and of $Q_0$ are both positive on the classes of the projective $kQ_1$-modules, which the equivalence sends into $\T$. Thus the initial chamber of $Q_1$ is an axis chamber.
+
+Now use the cluster pattern with initial seed $Q_1$. Let $t$ be a seed with $B^t\cong B$, $\sigma=\sigma_t$ its seed order, and $L$ the transport map into $K_0(D^b(kQ_1))$. By Proposition~\ref{prop:descent} the initial descent at $\sigma$ ends in an axis chamber. Every chamber the walk meets is a slice chamber with triangular Gram matrix: axis chambers by Corollary~\ref{cor:slicechamber}, and chambers between coinciding walls by Corollary~\ref{cor:intermediate}. So $\sigma$ is never rejected. Crossing walls one at a time, the walk reaches the chamber with simple system $\pm L^{-1}(\text{simples of }Q_1)$. In that chamber the $\Gamma$-coordinates of $e_a$ are, up to a global sign, the coordinates of $w_a=Le_a$ in the basis of simples of $Q_1$, i.e.\ the $c$-vectors of $t$. They are sign-coherent, and \textsc{StOk} holds by Proposition~\ref{prop:seedorder}(b). So the walk answers \YES. Wall crossing is valid because the whole axis lies in the open Tits cone (Lemma~\ref{lem:axis}(b)), where adjacent chambers have simple systems related by $s_{\gamma_i}$.
+\end{proof}
+
+The finite-type case is handled by \textsc{FiniteSearch} as before. Soundness of \textsc{AxisWalk} is Theorem~\ref{thm:soundness} with $m=0$. The basis $\Gamma$ is still obtained from $(e_a)$ by moves, because $s_{\gamma_i}\gamma_j=\gamma_j-\ip{\gamma_i}{\gamma_j}\gamma_i$ and $\gamma_i\mapsto-\gamma_i$ are moves.
+
+\begin{remark}
+Algorithm~\ref{alg:decide} can be read as a cheap approximation of the axis walk. At a sign-passing seed order, every axis chamber yields a certificate for $|m|$ large (Lemma~\ref{lem:certexists}), so a few values of $s$ suffice. At a general seed order, only the $\tau$-translates of one particular chamber work.
+\end{remark}
+
+%======================================================================
+\section{Decidability with computable runtime bounds}\label{sec:decidable}
+%======================================================================
+
+The algorithms of Section~\ref{sec:algorithm} use practical step bounds. Without them, they are guaranteed to halt only on \YES{} instances and at Lorentzian orders (Proposition~\ref{prop:lorentz}). Here we give a variant in which every loop has an a priori computable bound, so it halts on every input. Its bounds are far too large to be practical. Its purpose is the following theorem.
+
+\begin{theorem}[Theorem D]\label{thm:decidable}
+There are an algorithm (Algorithm~\ref{alg:bounded}) and a computable function $T$ such that, for every skew-symmetric $B\in\Z^{n\times n}$, the algorithm halts after at most $T(B)$ elementary operations on integers and algebraic numbers, and answers correctly whether $B$ is mutation-acyclic. When it answers \YES, it returns an acyclic quiver in the mutation class of $B$ together with an exact certificate. In particular, mutation-acyclicity is decidable. So is mutation equivalence of two quivers at least one of which is mutation-acyclic.
+\end{theorem}
+
+The proof uses Theorem~M and Sections~\ref{sec:soundness}--\ref{sec:completeness}, but neither Lemma~\ref{lem:tau-shift} nor the sign test. Real algebraic numbers are represented exactly (for instance by a minimal polynomial and an isolating interval), so every sign decision below is decidable. We may assume that $B$ is connected, not acyclic, and $n\ge3$: rank $\le2$ quivers are acyclic, and disconnected quivers are decided componentwise.
+
+\subsection{A finite list of candidate acyclic quivers}
+
+\begin{lemma}[Trace bound]\label{lem:trace}
+Let $Q$ be an acyclic quiver with $b_{ij}\ge0$ for $i<j$, and let $x^n+a_1x^{n-1}+\dots+a_n$ be the characteristic polynomial of $\Phi_Q$. Then $\sum_{i<j}b_{ij}^2\le n+\operatorname{tr}\Phi_Q=n-a_1$.
+\end{lemma}
+
+\begin{proof}
+Write $U=I-N$ with $N\ge0$ strictly upper triangular. Then $U^{-1}=\sum_{k\ge0}N^k$ is entrywise nonnegative with $(U^{-1})_{ij}\ge b_{ij}$ for $i<j$. Hence $\operatorname{tr}(U^{-1}U^T)=\sum_{i,j}(U^{-1})_{ij}U_{ij}=n-\sum_{i<j}(U^{-1})_{ij}b_{ij}\le n-\sum_{i<j}b_{ij}^2$. Since $\Phi_Q=-U^{-1}U^T$, this gives $\operatorname{tr}\Phi_Q\ge\sum b_{ij}^2-n$.
+\end{proof}
+
+For a linear order $\sigma$ let $f_\sigma=x^n+a_1(\sigma)x^{n-1}+\cdots$ be the characteristic polynomial of $c_{U(B,\sigma)}$. The \emph{candidate set} $\mathcal{Q}(B)$ consists of the pairs $(Q,\sigma)$, where $\sigma$ is a linear order and $Q$ is a connected acyclic quiver on $n$ vertices (topologically labelled, up to relabelling) with $\sum_{i<j}b_{ij}(Q)^2\le n-a_1(\sigma)$ and Coxeter polynomial $f_\sigma$. It is finite and computable.
+
+\begin{lemma}\label{lem:candidate}
+If $\sigma$ is a seed order of $B$ for the cluster pattern of an acyclic quiver $Q$, then $(Q,\sigma)\in\mathcal{Q}(B)$.
+\end{lemma}
+
+\begin{proof}
+$c_{U(B,\sigma)}=L^{-1}\Phi_QL$ (Section~\ref{sec:completeness}), so $f_\sigma$ is the Coxeter polynomial of $Q$. Then apply Lemma~\ref{lem:trace}.
+\end{proof}
+
+\subsection{The scale of the axis at a seed order}
+Fix $(Q,\sigma)\in\mathcal{Q}(B)$ with $Q$ wild. Normalize $y^\pm$ in the coordinates of $Q$ (say $\|y^\pm\|_\infty=1$), which fixes $\ell^\pm,p,q,u$ for $Q$. Let $U=U(B,\sigma)$, let $\lambda_\pm$ be as computed by \textsc{Spectral}$(U)$, let $z_\pm=U^{-T}\lambda_\pm^T$ (so $\chi_U(z_\pm,-)=\lambda_\pm$), and put
+\[
+\kappa(Q,\sigma)=\chi_U(z_+,z_-)\,/\,\chi_0(y^-,y^+).
+\]
+
+\begin{lemma}\label{lem:scale}
+Suppose $\sigma$ is a seed order of $B$ for the cluster pattern of $Q$, with transport map $L$ and constants $\kappa_\pm$ as in Lemma~\ref{lem:transport}. Then $\kappa_+\kappa_-=\kappa(Q,\sigma)$, and for every $s>0$
+\[
+(s\lambda_++s^{-1}\lambda_-)\circ L^{-1}=\pm\sqrt{|\kappa(Q,\sigma)|/u(s)}\;\vphi_{u(s)}.
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:transport}(a), $Lz_+=\kappa_+y^-$ and $Lz_-=\kappa_-y^+$. Hence $\chi_U(z_+,z_-)=\chi_0(Lz_+,Lz_-)=\kappa_+\kappa_-\chi_0(y^-,y^+)$. By Lemma~\ref{lem:transport}(b) the functional is $\eta\vphi_{u(s)}$ with $|\eta|=s|\kappa_+|$ and $u(s)=|\kappa_-|/(|\kappa_+|s^2)$. So $|\eta|=s\sqrt{|\kappa_+\kappa_-|/(u(s)s^2)}=\sqrt{|\kappa|/u(s)}$.
+\end{proof}
+
+For generic $u$ let $h(u)=\min\{\vphi_u(\pi):\pi\in\Pi_{\vphi_u}\}$ be the smallest height of a simple root of the chamber of $\vphi_u$. By Lemma~\ref{lem:axis}(c), $\Pi_{\vphi_{\rho^{-2}u}}=\Phi^{-1}\Pi_{\vphi_u}$ and $\vphi_{\rho^{-2}u}(\Phi^{-1}\pi)=\rho^{-1}\vphi_u(\pi)$. So $h(\rho^{-2}u)=\rho^{-1}h(u)$, and $g(u):=h(u)/\sqrt u$ is invariant under $u\mapsto\rho^2u$.
+
+Put $\ell=2\log\rho$ and $\delta=\ell/(4(2n+1))$. Call $u>0$ \emph{$\delta$-good} if $|\log u-\log u(X)|\ge\delta$ for all $X\in\T$. A $\delta$-good $u$ is generic (Lemma~\ref{lem:axis}(b)).
+
+\begin{lemma}\label{lem:gstar}
+$g_*(Q):=\inf\{g(u):u\ \delta\text{-good}\}$ is positive and computable from $Q$.
+\end{lemma}
+
+\begin{proof}
+By periodicity it suffices to consider $u$ in one period $[u_0,\rho^2u_0)$. The walls in that period are the $n$ numbers $\rho^{-2m}u(P_i)$ lying in it, counted with multiplicity, where $u(P_i)=\rho^{-2}y^-_i/y^+_i$ (Lemma~\ref{lem:perron}(b)). Take a closed interval $I$ of $\delta$-good values between consecutive walls. On $I$ the chamber is constant, with simple system $\Gamma_\Sigma$ for the section $\Sigma$ with $\T_{\ge\Sigma}=\{X:u(X)<u\}$ (Corollary~\ref{cor:slicechamber}, which uses Theorem~M). This simple system is computable from the simple roots by finitely many reflections at sinks and sources. So $\min_{u\in I}\min_{\pi\in\Gamma_\Sigma}(u\,q(\pi)-p(\pi))/\sqrt u$ is a minimum of finitely many explicit functions, each positive and continuous on the compact interval $I$.
+\end{proof}
+
+\begin{lemma}[Good values of $s$]\label{lem:goods}
+Let $s^{(j)}=\rho^{j/(2n+1)}$ for $j=0,\dots,2n$. For every $r>0$, at least $n+1$ of the numbers $u_j=r/(s^{(j)})^2$ are $\delta$-good.
+\end{lemma}
+
+\begin{proof}
+The points $\log u_j=\log r-j\ell/(2n+1)$ are spaced $\ell/(2n+1)=4\delta$ apart modulo $\ell$. The walls form at most $n$ residues modulo $\ell$, one for each $\tau$-orbit. Each residue lies within $\delta$ of at most one of the points.
+\end{proof}
+
+\subsection{Bounds for the descent and for the certificate search}
+
+\begin{lemma}[Descent bound]\label{lem:descentbound}
+Let $\sigma$ be a seed order of $B$ for the cluster pattern of $Q$, and let $s=s^{(j)}$ with $u(s)$ $\delta$-good. Put $H_0=\max_a|(s\lambda_++s^{-1}\lambda_-)(e_a)|$ and
+\[
+N(Q,\sigma,s)=n\Big(1+\frac{H_0}{\sqrt{|\kappa(Q,\sigma)|}\;g_*(Q)}\Big)^{n}.
+\]
+Then \textsc{Descent}$(U,s\lambda_++s^{-1}\lambda_-,\cdot)$ terminates with outcome \textsc{obtuse} within $N(Q,\sigma,s)$ steps.
+\end{lemma}
+
+\begin{proof}
+Transport by $L$, so that the functional becomes $\vphi=\pm\sqrt{|\kappa|/u}\,\vphi_u$ with $u=u(s)$ (Lemma~\ref{lem:scale}), ignoring the global sign. By Proposition~\ref{prop:descent} the descent terminates with outcome \textsc{obtuse}, and every vector it produces lies in $P_\vphi$ with height at most $H_0$. By Lemma~\ref{lem:tits}, every $\beta\in P_\vphi$ is $\sum k_i\pi_i$ with $k_i\in\N$ and $\pi_i\in\Pi_\vphi$. Moreover $\vphi(\pi_i)\ge\sqrt{|\kappa|/u}\,h(u)=\sqrt{|\kappa|}\,g(u)\ge\sqrt{|\kappa|}\,g_*$. Hence the set $\{\beta\in P_\vphi:\vphi(\beta)\le H_0\}$ has at most $M=(1+H_0/(\sqrt{|\kappa|}g_*))^n$ elements. The successive values of a fixed $\gamma_i$ have strictly decreasing heights, so they are distinct elements of this set, and $\gamma_i$ changes at most $M-1$ times.
+\end{proof}
+
+\begin{lemma}[Certificate window]\label{lem:window}
+Let $\Gamma$ be a basis with triangular Gram matrix whose quiver $Q_\Gamma$ is connected and wild, and assume $\lambda_+(e_k)\neq0\neq\lambda_-(e_k)$ for all $k$. There is a computable $m_0=m_0(U,\Gamma)$ with the following property. For $|m|\ge m_0$, all rows of $C_m$ (the $\Gamma$-coordinates of $c^me_k$) are strictly sign-coherent, with a sign pattern $\eps_+$ for $m>0$ and $\eps_-$ for $m<0$ that does not depend on $m$. Consequently, if \textsc{Certify}$(U,\Gamma,\infty)$ succeeds at some $m$, then it succeeds at some $m$ with $|m|\le m_0$.
+\end{lemma}
+
+\begin{proof}
+In $\Gamma$-coordinates $c=\Phi_{Q_\Gamma}$ (Lemma~\ref{lem:coxeter}). Write the $\Gamma$-coordinates of $e_k$ as $x_k=\alpha_ky^+_\Gamma+\beta_ky^-_\Gamma+r_k$, where $r_k$ lies in the sum $V''$ of the remaining generalized eigenspaces, and $\alpha_k,\beta_k$ are nonzero multiples of $\lambda_+(e_k)$ and $\lambda_-(e_k)$. The eigenvalues on $V''$ have modulus $<\rho$, and they are closed under $\lambda\mapsto\lambda^{-1}$. Choose a rational $\mu'$ strictly between their maximal modulus and $\rho$, and compute $K$ with $\|c^m|_{V''}\|\le K\mu'^{|m|}$ for all $m\in\Z$ (for instance from a Jordan decomposition over $\overline{\Q}$). The vectors $y^\pm_\Gamma$ have strictly positive coordinates (H5). So we may take for $m_0$ the least $m\ge0$ such that, for all $k$ and all $m'\ge m$,
+\[
+|\alpha_k|\rho^{m'}\min_iy^+_{\Gamma,i}>|\beta_k|\rho^{-m'}\|y^-_\Gamma\|_\infty+K\mu'^{m'}\|r_k\|_\infty,
+\]
+together with the symmetric inequality for negative $m'$ (with the roles of $y^+_\Gamma$ and $y^-_\Gamma$ exchanged). Both sides are explicit. The ratio of the left side to the right side is increasing in $m'$, because $\rho^{-2m'}$ and $(\mu'/\rho)^{m'}$ decrease. So the inequality holds for all $m'\ge m$ as soon as it holds at $m$, and the least such $m$ can be found by testing $m=0,1,2,\dots$. It exists because $\alpha_k\neq0$. For $|m|\ge m_0$ the sign pattern is constant, and \textsc{StOk} depends only on the pattern. So if some $C_m$ with $|m|>m_0$ passes, so does $C_{\pm m_0}$.
+\end{proof}
+
+\subsection{The bounded algorithm}
+
+\begin{algorithm}[htbp]
+\caption{\textsc{BoundedDecide}$(B)$: a decision procedure with computable runtime ($B$ connected, not acyclic, $n\ge3$)}\label{alg:bounded}
+\begin{algorithmic}[1]
+\If{some $f_\sigma$ is a product of cyclotomic polynomials}
+  \State breadth-first search over the mutation class of $B$, restricted to quivers with all $|b_{ij}|\le2$ (a finite set)
+  \State \textbf{if} an acyclic quiver is reached \textbf{then return} \YES{} (with the mutation sequence)
+\EndIf
+\ForAll{$(Q,\sigma)\in\mathcal{Q}(B)$ with $Q$ wild}
+  \State $U\gets U(B,\sigma)$; \textbf{if} \textsc{Spectral}$(U)\neq\textsc{wild}$ \textbf{or} some $\lambda_\pm(e_k)=0$ \textbf{then continue}
+  \State compute $\rho$, $y^\pm$ for $Q$, $\kappa(Q,\sigma)$ and $g_*(Q)$ \Comment{exact algebraic numbers}
+  \For{$j=0,\dots,2n$}
+    \State $s\gets\rho^{j/(2n+1)}$; $(\mathit{out},\Gamma)\gets\textsc{Descent}(U,\,s\lambda_++s^{-1}\lambda_-,\,N(Q,\sigma,s))$
+    \If{$\mathit{out}\neq\textsc{obtuse}$} \textbf{continue} \EndIf
+    \For{$t=0,\dots,n$} \Comment{walk through one period of the axis}
+      \If{Gram$(\Gamma)$ not triangular \textbf{or} $Q_\Gamma$ not connected wild} \textbf{break} \EndIf
+      \State $r\gets\textsc{Certify}(U,\Gamma,m_0(U,\Gamma))$; \textbf{if} $r\neq\bot$ \textbf{then return} $(\YES,Q_\Gamma,\sigma,\Gamma,r)$
+      \State $\theta_{\mathrm{hi}}\gets\min\{-\lambda_-(\gamma_i)/\lambda_+(\gamma_i):\lambda_+(\gamma_i)<0\}$, attained at $i$ \Comment{exit wall}
+      \If{no such $i$ \textbf{or} $\theta_{\mathrm{hi}}\ge\rho^2s^2$} \textbf{break} \EndIf
+      \State $\Gamma\gets s_{\gamma_i}\Gamma$
+    \EndFor
+  \EndFor
+\EndFor
+\State \Return \NO
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decidable}]
+\emph{Halting.} $\mathcal{Q}(B)$ is finite and computable. The restricted search in lines 1--3 runs over at most $5^{n(n-1)/2}$ labelled matrices. Every other loop is bounded by a computable quantity: $2n+1$ values of $s$, $N(Q,\sigma,s)$ descent steps, $n+1$ chambers, and the window $m_0(U,\Gamma)$. The arithmetic takes place in number fields generated by $\rho$ and $\rho^{1/(2n+1)}$, of computable degree. So the total number of operations is bounded by a computable function $T(B)$.
+
+\emph{Soundness.} A \YES{} from line~3 is witnessed by an explicit mutation sequence. Otherwise the basis $\Gamma$ is obtained from $(e_a)$ by descent moves and wall crossings, which are moves in the sense of Theorem~\ref{thm:soundness}, and \textsc{Certify} succeeded. By Theorem~\ref{thm:soundness}, $B$ is mutation equivalent to $Q_\Gamma$.
+
+\emph{Completeness.} Suppose $B$ is mutation equivalent to an acyclic quiver $Q_0$.
+If $Q_0$ is Dynkin or affine, a seed order has $f_\sigma=\operatorname{Cox}(Q_0)$, which is a product of cyclotomic polynomials. The mutation class is finite and lies in $\{|b_{ij}|\le2\}$~\cite{FST}, so lines 1--3 reach an acyclic quiver.
+
+If $Q_0$ is wild, fix a generic $u_1$ and put $Q_1=Q_{\Sigma_{u_1}}$ (Corollary~\ref{cor:slicechamber}). It is obtained from $Q_0$ by reflections at sinks and sources, which are mutations. Under the derived equivalence of Proposition~\ref{prop:slice}, the chamber of the simple roots of $Q_1$ is the axis chamber containing $\vphi_{u_1}$, because the equivalence preserves $\T$ and the chambers, and preserves the axis up to positive scalars (proof of Theorem~\ref{thm:walk}). Let $t$ be a seed of the cluster pattern of $Q_1$ with $B^t\cong B$, let $\sigma$ be its seed order and $L$ its transport map. Then:
+\begin{itemize}
+\item $(Q_1,\sigma)\in\mathcal{Q}(B)$ by Lemma~\ref{lem:candidate};
+\item \textsc{Spectral}$(U)$ returns \textsc{wild}, since $c_U\sim\Phi_{Q_1}$;
+\item $\lambda_\pm(e_k)\neq0$ by Lemma~\ref{lem:transport}(a) and Lemma~\ref{lem:perron}(e);
+\item by Lemma~\ref{lem:goods} some $j$ has $u(s^{(j)})$ $\delta$-good, and for this $j$ the descent returns an obtuse basis $\Gamma$ with $L\Gamma=\pm\Pi_{\vphi_{u(s^{(j)})}}$ within $N(Q_1,\sigma,s^{(j)})$ steps (Lemma~\ref{lem:descentbound} and Proposition~\ref{prop:descent}).
+\end{itemize}
+As in the proof of Theorem~\ref{thm:walk}, every chamber met by the walk is a slice chamber, with triangular Gram matrix and connected wild quiver (Corollaries~\ref{cor:slicechamber} and~\ref{cor:intermediate}). There are $n$ walls in a period, counted with multiplicity, so within $n+1$ iterations the walk meets a representative of every $\Phi$-orbit of axis chambers.
+
+In particular the walk meets a chamber $\Gamma=c^k\Gamma^*$ for some $k\in\Z$, where $\Gamma^*=\pm L^{-1}(\text{simple roots of }Q_1)$. The $\Gamma$-coordinates of $c^ke_a$ are the $\Gamma^*$-coordinates of $e_a$, i.e.\ the $c$-vectors of $t$ up to a global sign (proof of Theorem~\ref{thm:walk}). So $C_k$ passes \textsc{Certify}, and by Lemma~\ref{lem:window} \textsc{Certify}$(U,\Gamma,m_0)$ succeeds.
+
+If $B$ is not mutation-acyclic, no certificate exists (Theorem~\ref{thm:soundness}) and line~3 never fires, so the answer is \NO.
+
+\emph{Equivalence.} If $B_1$ is mutation-acyclic, decide $B_2$. If it is also mutation-acyclic, compare the reflection classes of the two acyclic quivers returned. These classes are finite and computable, and \cite{CK2} applies.
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=(\roman*)]
+\item The function $T$ is made explicit in Section~\ref{sec:explicit}: $T(B)\le(n(1+\beta))^{8n^5}$, where $\beta=\max|b_{ij}|$ (Theorem~\ref{thm:explicit}).
+\item Algorithm~\ref{alg:bounded} is not implemented. Algorithms~\ref{alg:decide} and~\ref{alg:walk} (\code{mutation\_acyclic.py}) should be read as practical accelerations of it: they replace the computable bounds by small caps and the $2n+1$ algebraic values of $s$ by a few rationals. On all test sets of Section~\ref{sec:validation} they halted without \UNK{} answers.
+\item Theorem~M enters through Lemma~\ref{lem:gstar}, where the chambers on the axis must be slice chambers, and through the walk. Lemma~\ref{lem:tau-shift} and the sign test are not used.
+\item A by-product of the proof: every mutation class containing a wild acyclic quiver contains an acyclic quiver $Q_1$ whose own fundamental chamber meets its own Coxeter axis.
+\end{enumerate}
+\end{remark}
+
+\subsection{An explicit bound}\label{sec:explicit}
+In this subsection $\beta=\max|b_{ij}|\ge1$ ($B$ is not acyclic), $A=1+\beta$, $\Lambda=nA^n$ and $L=\log(nA)$. In Algorithm~\ref{alg:bounded} we now normalize $\lambda_+$ and $\lambda_-$ as nonzero rows of $\operatorname{adj}(c-\rho I)$ and $\operatorname{adj}(c-\rho^{-1}I)$, with the relative sign fixed as in \textsc{Spectral}. At a \textsc{wild} order, $\rho^{\pm1}$ are simple eigenvalues, so these adjugates have rank one and their rows are left eigenvectors. Lemmas~\ref{lem:scale}--\ref{lem:window} do not depend on the normalization, as long as $\kappa$ and $H_0$ are computed with the same $\lambda_\pm$.
+
+\begin{lemma}[Sizes]\label{lem:sizes}
+\begin{enumerate}[label=(\alph*)]
+\item $\|c\|_\infty\le\Lambda$ and $\|c^{-1}\|_\infty\le\Lambda$. Hence every eigenvalue $\lambda$ of $c$ satisfies $\Lambda^{-1}\le|\lambda|\le\Lambda$.
+\item If $|\zeta|\le\Lambda$, every entry of $\operatorname{adj}(c-\zeta I)$ has modulus at most $X_1:=(n-1)!\,(2\Lambda)^{n-1}$.
+\item If $(Q,\sigma)\in\mathcal{Q}(B)$, every weight of $Q$ is at most $\sqrt{2\Lambda}$, so $A_Q:=1+\max b_{ij}(Q)\le2\sqrt\Lambda$. Put $\Lambda_Q=nA_Q^n$ and $X_2:=(n-1)!\,(2\Lambda_Q)^{n-1}$. The entries of $\Phi_Q^{\pm1}$ have modulus at most $A_Q^n$, and if $|\zeta|\le\Lambda$, every entry of $\operatorname{adj}(\Phi_Q-\zeta I)$ has modulus at most $X_2$. The same holds for every quiver obtained from $Q$ by reflections at sinks and sources.
+\item $|\mathcal{Q}(B)|\le n!\,(2\sqrt\Lambda)^{n^2/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $U=I-N$. Then $|(U^{-1})_{ij}|\le\beta A^{j-i-1}$ for $i<j$: the entry is a sum over increasing chains, of which there are $\binom{j-i-1}{k-1}$ of length $k$. So the absolute row sums of $U^{-1}$ are at most $A^{n-1}$, every entry of $c=-U^{-1}U^T$ has modulus at most $\beta A^{n-1}\le A^n$, and $\|c\|_\infty\le\Lambda$. The same argument applies to $c^{-1}=-U^{-T}U$.
+(b) An $(n-1)$-minor of a matrix whose entries have modulus at most $A^n+\Lambda\le2\Lambda$ is at most $(n-1)!(2\Lambda)^{n-1}$.
+(c) $n-a_1(\sigma)=n+\operatorname{tr}c\le n+\Lambda\le2\Lambda$, so Lemma~\ref{lem:trace} applies. Also $1+\sqrt{2\Lambda}\le2\sqrt\Lambda$ because $\Lambda\ge24$. The entry bound is (a) for $Q$. The eigenvalues of $\Phi_Q$ are those of $c$, so $|\zeta|\le\Lambda$ covers all conjugates of $\rho^{\pm1}$, and $A_Q^n+\Lambda\le2\Lambda_Q$. Reflections at sinks and sources preserve the weights.
+(d) Count the weight vectors $(b_{ij})_{i<j}$ with entries in $[0,\sqrt{2\Lambda}]$, and the $n!$ orders.
+\end{proof}
+
+\begin{lemma}[Liouville]\label{lem:liouville}
+Let $\xi\neq0$ be an algebraic integer of degree $d$, all of whose conjugates have modulus at most $X\ge1$. Then $|\xi|\ge X^{1-d}$.
+\end{lemma}
+
+\begin{proof}
+The norm of $\xi$ is a nonzero integer, and it equals $\xi$ times the product of the other $d-1$ conjugates.
+\end{proof}
+
+\begin{lemma}[Lower bounds]\label{lem:lower}
+Let $\sigma$ be a \textsc{wild} order and $(Q,\sigma)\in\mathcal{Q}(B)$.
+\begin{enumerate}[label=(\alph*)]
+\item $\rho-1\ge(\Lambda+1)^{1-n}$. Hence $\delta\ge\delta_*:=(\Lambda+1)^{-n}/(2(2n+1))$.
+\item $\rho-\mu\ge \mathrm{sep}:=(2\Lambda^2)^{-n^3}$, where $\mu$ is the largest modulus of an eigenvalue of $c$ other than $\rho$.
+\item If $\xi:=\chi_U(z_+,z_-)=\lambda_+U^{-T}\lambda_-^T$ is nonzero, then $|\xi|\ge\xi_*:=(n^2A^{n-1}X_1^2)^{1-n}$.
+\item Let $Q'$ be obtained from $Q$ by reflections at sinks and sources, $y'^\pm$ positive eigenvectors of $\Phi_{Q'}$ for $\rho^{\pm1}$, and $v$ a vertex. Then
+\[
+\nu(Q',v):=\frac{|\chi'(y'^-,e_v)\,\chi'(y'^+,e_v)|}{\chi'(y'^-,y'^+)}\ \ge\ \nu_*:=\frac{X_3^{-2(n-1)}}{X_4},\qquad X_3:=nA_QX_2,\quad X_4:=n^2A_QX_2^2.
+\]
+The quantity $\nu(Q',v)$ does not depend on the normalization of $y'^\pm$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\rho-1$ is a nonzero algebraic integer of degree at most $n$, with conjugates of modulus at most $\Lambda+1$. Lemma~\ref{lem:liouville} gives the bound. Then $\log\rho\ge(\rho-1)/\rho\ge(\Lambda+1)^{-n}$, and $\delta=2\log\rho/(4(2n+1))$.
+
+(b) Let $\lambda$ attain $\mu$. Then $\eta=\rho^2-\lambda\bar\lambda=\rho^2-\mu^2>0$ is an algebraic integer in $\Q(\rho,\lambda,\bar\lambda)$, a field of degree at most $n(n-1)^2<n^3$. Its conjugates $\tau(\rho)^2-\tau(\lambda)\tau(\bar\lambda)$ have modulus at most $2\Lambda^2$. By Lemma~\ref{lem:liouville}, $\eta\ge(2\Lambda^2)^{1-n^3}$, so $\rho-\mu=\eta/(\rho+\mu)\ge\eta/(2\Lambda)\ge \mathrm{sep}$.
+
+(c) The entries of $\lambda_+$ lie in $\Z[\rho]$, and those of $\lambda_-$ in $\Z[\rho^{-1}]$. Since $\rho$ is a unit, $\xi$ is an algebraic integer in $\Q(\rho)$, of degree at most $n$. A conjugate replaces $\rho$ by an eigenvalue $\rho'$ with $|\rho'|,|\rho'|^{-1}\le\Lambda$. By Lemma~\ref{lem:sizes}(a),(b) its modulus is at most $n^2A^{n-1}X_1^2$, since the entries of $U^{-T}$ are at most $A^{n-1}$.
+
+(d) Both numerator and denominator are homogeneous of degree one in $y'^-$ and in $y'^+$, which gives normalization independence. Take for $y'^+$ (resp.\ $y'^-$) a nonzero column of $\operatorname{adj}(\Phi_{Q'}-\rho I)$ (resp.\ $\operatorname{adj}(\Phi_{Q'}-\rho^{-1}I)$), made positive. Each factor $\chi'(y'^\mp,e_v)$ is a nonzero algebraic integer of degree at most $n$: it is nonzero by Lemma~\ref{lem:perron}(e), since $e_v$ is a real root. Its conjugates have modulus at most $nA_QX_2$. The denominator is positive (Lemma~\ref{lem:perron}(c)) and at most $n^2A_QX_2^2$.
+\end{proof}
+
+\begin{lemma}[Heights of simple roots]\label{lem:heights}
+Let $u$ be $\delta$-good. For every $\pi\in\Pi_{\vphi_u}$,
+\[
+\vphi_u(\pi)/\sqrt u\ \ge\ \min(\delta,2)\sqrt{|p(\pi)\,q(\pi)|}.
+\]
+Consequently, let $\sigma$ be a seed order of $B$ for the cluster pattern of a candidate $Q$, and let $u=u(s)$ be $\delta$-good. Then every simple root of the chamber of $\vphi:=(s\lambda_++s^{-1}\lambda_-)\circ L^{-1}$ has $\vphi$-height at least $h_*:=\delta_*\sqrt{\xi_*\nu_*}$.
+\end{lemma}
+
+\begin{proof}
+If $\pi=\pm[X]$ with $X\in\T$, then $p(X)q(X)>0$. With $r=u/u(X)$,
+\[
+\vphi_u(\pi)/\sqrt u=\sqrt{p(X)q(X)}\,|r-1|/\sqrt r=2\sqrt{p(X)q(X)}\,|\sinh(\tfrac12\log r)|\ge\delta\sqrt{p(X)q(X)},
+\]
+because $|\log r|\ge\delta$. If $\pi=[R]$ with $R$ regular, then $\vphi_u(\pi)/\sqrt u=\sqrt u\,q(R)+|p(R)|/\sqrt u\ge2\sqrt{q(R)|p(R)|}$.
+
+For the second statement: by Lemma~\ref{lem:scale}, the $\vphi$-height of $\pi$ is
+\[
+\sqrt{|\kappa|/u}\;\vphi_u(\pi)\ \ge\ \min(\delta,2)\sqrt{|\kappa|\,|p(\pi)q(\pi)|}\ =\ \min(\delta,2)\sqrt{|\xi|\cdot|\ell^+(\pi)\ell^-(\pi)|/\chi_0(y^-,y^+)}.
+\]
+By Corollary~\ref{cor:slicechamber}, $\pi$ is the class of a simple object $S_v$ of the heart $\A_\Sigma\cong\modu kQ_\Sigma$ of an axis slice. The derived equivalence of Proposition~\ref{prop:slice} preserves $\chi$, $\Phi$ and the eigenlines. So the last fraction equals $\nu(Q_\Sigma,v)$ computed in the coordinates of $Q_\Sigma$. Here $Q_\Sigma$ is obtained from $Q$ by reflections. Now apply Lemma~\ref{lem:lower}(a),(c),(d), noting $\min(\delta,2)\ge\delta_*$.
+\end{proof}
+
+\begin{lemma}[Uniform caps]\label{lem:caps}
+Define, depending only on $n$ and $\beta$:
+\begin{gather*}
+H^*:=2\Lambda X_1,\quad R_*:=H^*/h_*,\quad N_*:=n(1+R_*)^n,\quad E_*:=n!\,R_*^n,\quad R_1:=(2n\sqrt\Lambda)^nR_*,\\
+\Lambda_Q^*:=n(2\sqrt\Lambda)^n,\quad X_2^*:=(n-1)!(2\Lambda_Q^*)^{n-1},\quad Y_*:=n!\,(2\Lambda_Q^*)^{n-1}(2/\mathrm{sep})^n,\\
+D_*:=(nR_1X_2^*)^{1-n}(X_2^*)^{1-n}/(n(X_2^*)^2),\qquad m_*:=1+\big\lceil(2\Lambda/\mathrm{sep})\log(\Lambda Y_*R_1/D_*)\big\rceil,
+\end{gather*}
+where $X_2,X_3,X_4,\nu_*,h_*$ are computed with $A_Q$ replaced by $2\sqrt\Lambda$. Let $\sigma$ be a seed order of $B$ for the cluster pattern of a candidate $Q$, and let $s=s^{(j)}$ with $u(s)$ $\delta$-good. Then:
+\begin{enumerate}[label=(\alph*)]
+\item \textsc{Descent} terminates with outcome \textsc{obtuse} within $N_*$ steps, and every vector it produces has entries of absolute value at most $E_*$;
+\item in every chamber $\Gamma$ met by the walk, the $\Gamma$-coordinates of $e_1,\dots,e_n$ have absolute value at most $R_1$;
+\item for every such $\Gamma$, the sign patterns of $C_m$ are constant for $m\ge m_*$ and for $m\le-m_*$. Hence \textsc{Certify}$(U,\Gamma,m_*)$ succeeds whenever \textsc{Certify}$(U,\Gamma,\infty)$ does.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $H_0\le(s+s^{-1})\max|\lambda_\pm(e_a)|\le2\rho X_1\le H^*$. Argue as in Lemma~\ref{lem:descentbound}, with $h_*$ (Lemma~\ref{lem:heights}) in place of $\sqrt{|\kappa|}g_*$. Every root of $P_\vphi$ of height at most $H_0$ is $\sum k_i\pi_i$ with $0\le k_i\le R_*$, so there are at most $(1+R_*)^n$ of them, and there are at most $N_*$ steps. For the entries: let $G$ be the matrix of the final basis and $C$ the matrix of $\Gamma$-coordinates of the $e_a$. The entries of $C$ are at most $R_*$ in absolute value (because $|\vphi(e_a)|\le H_0$), and $\det C=\pm1$, so the entries of $G=C^{-T}$ are at most $(n-1)!R_*^{n-1}$. Every vector produced is $\sum k_i\gamma_i$ with $0\le k_i\le R_*$.
+
+(b) Crossing the wall $\gamma_i$ changes coordinates by $x'_j=x_j$ ($j\ne i$) and $x'_i=-x_i-\sum_{j\ne i}\ip{\gamma_i}{\gamma_j}x_j$. Here $|\ip{\gamma_i}{\gamma_j}|\le A_Q\le2\sqrt\Lambda$ (entries of the Cartan matrix of a slice quiver, see Corollaries~\ref{cor:slicechamber} and~\ref{cor:intermediate}), and there are at most $n$ crossings.
+
+(c) In $\Gamma$-coordinates $c=\Phi_{Q_\Gamma}$, and $Q_\Gamma$ is obtained from $Q$ by reflections. Let $y^+_\Gamma$ and $\ell^+_\Gamma$ be a column and a row of $\operatorname{adj}(c-\rho I)$, with $y^+_\Gamma$ positive, and put $\mathrm{pr}_\rho=y^+_\Gamma\ell^+_\Gamma/\ell^+_\Gamma(y^+_\Gamma)$. For $x=x_k$ we have $c^mx=\alpha\rho^my^+_\Gamma+c^m(I-\mathrm{pr}_\rho)x$ with $\alpha=\ell^+_\Gamma(x)/\ell^+_\Gamma(y^+_\Gamma)$.
+
+The element $\ell^+_\Gamma(x)\in\Z[\rho]$ is nonzero, since $x$ is a real root in these coordinates. Its conjugates are at most $nR_1X_2$, the $y^+_{\Gamma,i}$ are nonzero algebraic integers with conjugates at most $X_2$, and $|\ell^+_\Gamma(y^+_\Gamma)|\le nX_2^2$. Lemma~\ref{lem:liouville} gives $|\alpha|\min_iy^+_{\Gamma,i}\ge D_*$.
+
+Put $\mu''=\rho-\mathrm{sep}/2$. Every eigenvalue other than $\rho$ lies at distance at least $\mathrm{sep}/2$ from the circle $|z|=\mu''$, and $\rho$ lies outside it. Cauchy's formula $c^m(I-\mathrm{pr}_\rho)=\frac1{2\pi i}\oint_{|z|=\mu''}z^m(zI-c)^{-1}dz$ and $\|(zI-c)^{-1}\|_\infty\le n!(2\Lambda_Q)^{n-1}(2/\mathrm{sep})^n$ give $\|c^m(I-\mathrm{pr}_\rho)\|_\infty\le\mu''^{m+1}Y_*$ for $m\ge0$.
+
+Hence row $k$ is strictly sign-coherent, with sign pattern $\sgn\alpha\cdot(+,\dots,+)$, once $\rho^mD_*>\mu''^{m+1}Y_*R_1$. Since $\mu''\le\Lambda$ and $\log(\rho/\mu'')\ge \mathrm{sep}/(2\rho)\ge \mathrm{sep}/(2\Lambda)$, this holds for $m\ge m_*$. The case $m\le-m_*$ is the same with $c^{-1}$, which has the same spectrum, and $y^-_\Gamma$. The last claim follows as in Lemma~\ref{lem:window}.
+\end{proof}
+
+\begin{theorem}[Explicit runtime]\label{thm:explicit}
+Let Algorithm~4$'$ be Algorithm~\ref{alg:bounded} with these changes: $\lambda_\pm$ normalized as above; $N(Q,\sigma,s)$ replaced by $N_*$; every descent aborted as soon as an entry exceeds $E_*$; and $m_0(U,\Gamma)$ replaced by $m_*$. Then Theorem~\ref{thm:decidable} holds for Algorithm~4$'$. For every connected, non-acyclic $B$ with $n\ge3$ and $\beta=\max|b_{ij}|$, it performs at most
+\[
+T(B)\ \le\ \big(n(1+\beta)\big)^{8n^5}
+\]
+arithmetic operations and comparisons on integers and on elements of $\Q(\rho^{1/(2n+1)})$.
+\end{theorem}
+
+\begin{proof}
+\emph{Correctness.} The proof of Theorem~\ref{thm:decidable} goes through. The caps are only ever reached at the seed order $\sigma$ and the $\delta$-good value $s^{(j)}$ used in the completeness argument, and there Lemma~\ref{lem:caps} shows they are never exceeded. Aborting elsewhere is harmless, because soundness does not depend on the caps.
+
+\emph{Counting.} Write every quantity as $e^{(\cdot)L}$. Using $\log\Lambda\le nL$, $L\ge\log6$ and $n\ge3$, the definitions give the following upper bounds for the logarithms:
+\begin{center}
+\small
+\begin{tabular}{llll}
+$\log X_1\le2n^2L$ & $\log A_Q\le nL$ & $\log\Lambda_Q\le n^2L$ & $\log X_2\le2n^3L$\\
+$\log X_3\le3n^3L$ & $\log X_4\le5n^3L$ & $\log(1/\nu_*)\le6n^4L$ & $\log(1/\xi_*)\le5n^3L$\\
+$\log(1/\delta_*)\le2n^2L$ & $\log H^*\le3n^2L$ & $\log R_*\le5n^4L$ & $\log N_*\le6n^5L$\\
+$\log E_*\le6n^5L$ & $\log R_1\le6n^4L$ & $\log(1/\mathrm{sep})\le3n^4L$ & $\log Y_*\le4n^5L$\\
+$\log(1/D_*)\le8n^5L$ & $\log m_*\le4n^4L$ & $\log|\mathcal{Q}(B)|\le n^3L$ &
+\end{tabular}
+\end{center}
+For example, $\log R_*\le\log H^*+\log(1/\delta_*)+\frac12\log(1/\xi_*)+\frac12\log(1/\nu_*)\le(3n^4+2.5n^3+5n^2)L\le5n^4L$.
+
+For each pair $(Q,\sigma)\in\mathcal{Q}(B)$ and each of the $2n+1$ values of $s$, the algorithm does the following:
+\begin{itemize}
+\item at most $N_*$ descent steps, each costing at most $10n^2$ operations (with an incrementally updated Gram matrix);
+\item a walk through at most $n+1$ chambers;
+\item in each chamber, a triangularity test and at most $2m_*+1$ certificate tests, each costing at most $10n^3$ operations.
+\end{itemize}
+Computing $\mathcal{Q}(B)$ (characteristic polynomials of the $n!$ companions and of at most $(2\sqrt\Lambda)^{n^2/2}$ candidates), the spectral data and the finite-type search (at most $5^{n(n-1)/2}$ quivers) costs at most $e^{2n^3L}$ operations. So
+\begin{align*}
+\log T(B)&\le\log|\mathcal{Q}(B)|+\log(2n+1)+\log\big(10n^2N_*+10(n+1)n^3(2m_*+1)\big)+1\\
+&\le n^3L+6n^5L+O(\log n)\ \le\ 8n^5L.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}[label=(\roman*)]
+\item To give a sense of scale: $T(B)\le10^{1513}$ for $n=3$, $\beta=1$; $10^{7398}$ for $n=4$, $\beta=1$; $10^{9864}$ for $n=4$, $\beta=3$; and $10^{29402}$ for $n=5$, $\beta=2$. The bound is uniform: it depends only on $n$ and $\beta$.
+\item The leading term $n^5$ comes from two places. First, $\nu_*$: Lemma~\ref{lem:liouville} in degree $n$ applied to quantities of size $e^{O(n^3L)}$. Second, $N_*=(1+R_*)^n$. We have made no attempt to optimize. Better height estimates (for instance Mahler measures instead of crude conjugate bounds) should lower the exponent.
+\item The bit complexity is $(n(1+\beta))^{O(n^5)}$. The largest integers are the entries of $c^{\pm m_*}$, which have at most $m_*\log\Lambda\le e^{5n^4L}$ bits, and descent vectors have at most $\log E_*\le6n^5L$ bits.
+\item The bound inherits the dependencies of Theorem~\ref{thm:decidable}, in particular Theorem~M (through Corollary~\ref{cor:slicechamber} in Lemma~\ref{lem:heights}).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[The exact implementation]\label{rem:exactimpl}
+\code{mutation\_acyclic.py} implements Algorithm~4$'$ in exact arithmetic. It makes three changes, none of which affects the proof of Theorem~\ref{thm:decidable}.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{No candidate filter.} It loops over all orders whose Coxeter matrix has a real eigenvalue $\rho>1$ that is strictly dominant. Strict dominance is checked exactly by the Schur--Cohn test applied to $f(\rho x)/(x-1)$. The filter by $\mathcal{Q}(B)$ only prunes, and seed orders pass the dominance test by (H5).
+\item \emph{Rational grid.} Instead of $s^{(j)}=\rho^{j/(2n+1)}$ it uses rationals $s^{(j)}$ with $(s^{(j)})^{8(2n+1)}\in[\rho^{8j-1},\rho^{8j+1}]$. Then $|\log(s^{(j)})^2-j\ell/(2n+1)|\le\delta/2$, so the points $\log u(s^{(j)})$ are pairwise at least $3\delta>2\delta$ apart modulo $\ell$, and the proof of Lemma~\ref{lem:goods} goes through unchanged. All heights then lie in $\Q(\rho)$.
+\item \emph{Window computed for each instance.} Instead of the uniform $m_*$, the certificate window of a chamber comes from a rigorous bound $\|c^m|_{\ker\lambda_+}\|_\infty\le C\theta^m$ with $\theta<\rho$, and the same for $c^{-1}$ on $\ker\lambda_-$. The bound is obtained from Gelfand's formula, using matrix powers with outward-rounded dyadic interval entries. Beyond the window the sign patterns of $C_m$ are constant, so Lemma~\ref{lem:window} applies. Strict dominance guarantees that the computation terminates.
+\end{enumerate}
+Numbers in $\Q(\rho)$ are integer polynomials in $\rho$, and $\rho$ is isolated by Sturm sequences. Signs are decided by interval evaluation with dyadic endpoints, and zero is tested exactly by a gcd with the defining polynomial of $\rho$. The vectors $\lambda_\pm$ and $y^\pm$ are rows and columns of the adjugate, computed by Faddeev--LeVerrier. The caps $N_*$ and $E_*$ are computed as exact integers. There is no floating point, and the program always answers \YES{} or \NO.
+
+On all rank-$4$ quivers with $\max|b_{ij}|\le3$ (2277) and all rank-$5$ quivers with $\max|b_{ij}|=1$ (268), the exact implementation gives the same answers and acyclic classes as the floating-point one, and no cap is ever reached. It takes at most $6$\,s per quiver in rank~$4$ and at most $50$\,s in rank~$5$.
+\end{remark}
+
+%======================================================================
+\section{Computational validation}\label{sec:validation}
+%======================================================================
+
+The ground truth is rigorous and independent of the algorithm. A quiver is mutation-acyclic (\YES) if a search finds an acyclic quiver in its class. It is not mutation-acyclic (\NO) in any of the following cases:
+\begin{itemize}
+\item the class contains a quiver with a mutation-cyclic full subquiver on three vertices~\cite{BBH} (full subquivers of mutation-acyclic quivers are mutation-acyclic~\cite{BMR});
+\item the class contains a quiver with no proper cyclic ordering~\cite{Ne};
+\item the class is finite and has no acyclic member (Warkentin's forkless-part search).
+\end{itemize} For the remaining cases we use Fomin--Neville's invariance of the companion under proper mutations~\cite{FN}. For every proper cyclic ordering, the characteristic polynomial must be the Coxeter polynomial of a connected acyclic quiver, and the trace bound (Lemma~\ref{lem:trace}) leaves finitely many candidates. Where the polynomial does match, we test integral congruence of the companion with every candidate in PARI/GP.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.44\textwidth}rp{0.38\textwidth}}
+\toprule
+Test set & Quivers & Result \\
+\midrule
+Rank 3: all cyclic $(x,y,z)$ with entries $\le8$, both orientations, against \cite{BBH} & 240 & 240 correct (116 \YES, 124 \NO) \\
+Rank 4: all connected non-acyclic quivers with $\max|b_{ij}|\le2$, up to relabelling & 266 & 266 correct (133 \YES: 123 certified, 10 finite; 133 \NO). 19 \NO{} cases needed the spectral/Alexander argument \\
+Rank 4: same with $\max|b_{ij}|=3$ & 2011 & 2011 correct (612 \YES, all certified with correct class; 1399 \NO). 19 \NO{} cases settled by 31 PARI congruence tests, none congruent \\
+Rank 5: all with $\max|b_{ij}|=1$ & 268 & 268 correct (169 \YES: 126 certified, 43 finite; 99 \NO) \\
+Rank 5: random sample with $\max|b_{ij}|\le2$ & 1000 & 1000 correct (193 \YES, 807 \NO) \\
+\YES{} instances from random mutation sequences (rank 4 / rank 5) & 60 / 48 & all certified, correct acyclic class, $m\in\{-1,0,1\}$ \\
+Theorem~M, numerically: $\Hom(P_i,\tau^{-m}P_j)\neq0\Rightarrow u$ decreases ($n=3..7$, weights $\le6$, $m\le6$) & 132 & 23{,}292 pairs, no violation, minimal ratio $1.42$ \\
+Theorem~M, independent audit code: all pairs in $\T$ for each quiver (random $n\le7$, trees near Lehmer's number up to $n=13$, Kronecker, complete and star quivers, weights up to $25$) & 632 & 44{,}280 pairs, no violation, minimal ratio exactly $\rho$; Corollary~\ref{cor:slicechamber} exact on 3{,}792 samples; sign facts on about $4.1$ million roots \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rank-5 rows are the reruns after a bug fix (a \code{TypeError} in the cofactor kernel computation, \code{out\_e19\_T6\_n5\_*\_v2.txt}). They contain no \UNK{} answers and no errors. The earlier run had $58$ \UNK{} and $28$ errors, caused by the bug and by too few values of $s$. In rank $4$, \code{decide\_proper} agreed with \code{decide} on all $2277$ quivers.
+
+%======================================================================
+\section{Final remarks}\label{sec:open}
+%======================================================================
+
+The remarks are ordered roughly by importance.
+
+\subsection{Termination of the practical algorithms}
+At seed orders the descent always terminates (Proposition~\ref{prop:descent}). At other orders it terminates when the symmetrized companion is Lorentzian:
+
+\begin{proposition}[Termination in the Lorentzian case]\label{prop:lorentz}
+Let $\sigma$ be an order of type \textsc{wild}. If $\ip{\,}{}_U$ is nondegenerate with exactly one negative eigenvalue, then \textsc{Descent}$(U,\vphi_s,\infty)$ terminates for every $s>0$.
+\end{proposition}
+
+\begin{proof}
+Let $y^\pm$ be eigenvectors of $c_U$ for $\rho^{\pm1}$. As in Lemma~\ref{lem:transport}, $\lambda_+=\kappa_+\chi_U(y^-,-)$ and $\lambda_-=\kappa_-\chi_U(y^+,-)$. From $\chi_U(z,y)=-\chi_U(y,c_Uz)$ one gets $\ip{y^-}{z}_U=(1-\rho)\chi_U(y^-,z)$ and $\ip{y^+}{z}_U=(1-\rho^{-1})\chi_U(y^+,z)$. Hence $\vphi_s=\ip{x'}{-}_U$ with $x'=\frac{s\kappa_+}{1-\rho}y^-+\frac{\kappa_-}{s(1-\rho^{-1})}y^+$, and
+\[
+\ip{x'}{x'}_U=\frac{2\kappa_+\kappa_-\,\chi_U(y^-,y^+)}{1-\rho^{-1}}<0,
+\]
+by the sign rule of \textsc{Spectral} (which gives $\kappa_+\kappa_-(1-\rho)\chi_U(y^-,y^+)>0$). So $x'$ is timelike, $x'^{\perp}$ is positive definite, and the set $\{v\in\Z^n:\ip{v}{v}_U=2,\ |\ip{x'}{v}_U|\le h\}$ is finite for each $h$. All vectors in the descent have norm $2$, and the heights only decrease, so the descent terminates.
+\end{proof}
+
+When the symmetrized companion has two or more negative directions, the uncapped descent of Algorithm~\ref{alg:decide} need not terminate at orders that are not seed orders. Decidability is nevertheless guaranteed by the bounded variant (Theorem~\ref{thm:decidable}), whose caps are proved sufficient. The practical caps are not. The implementation reports \UNK{} when a cap is hit. In the final test runs (Section~\ref{sec:validation}) this never happened.
+
+\subsection{Proper cyclic orders}
+Call an order \emph{certifying} if \textsc{Certify} succeeds there. All $n!$ orders are tried, but in practice far fewer seem to be needed.
+
+\begin{conjecture}[Proper orders suffice]\label{conj:P}
+If $B$ is mutation-acyclic, then some linearization (rotation) of a proper cyclic ordering of $B$ in the sense of Fomin--Neville~\cite{FN} is a certifying order for Algorithm~\ref{alg:decide}. More precisely, for every seed $t$, the Speyer--Thomas order of its $c$-vectors (positives first) is, up to swapping adjacent orthogonal vectors, a rotation of a proper cyclic ordering of $B^t$.
+\end{conjecture}
+
+By Neville's theorem~\cite{Ne}, mutation-acyclic quivers are totally proper. So a quiver without a proper cyclic ordering is rigorously not mutation-acyclic, and \code{decide\_proper} uses this. Conjecture~\ref{conj:P} would reduce the $n!$ orders to $n$ times the number of proper cyclic orderings. The totally proper ordering is unique up to wiggles~\cite{FN}, and \cite{FN} give an efficient algorithm for a candidate, but we have not used it. In all rank-$4$ tests, \code{decide\_proper} and \code{decide} gave identical answers.
+
+\subsection{Floating point}
+\NO{} answers of the implementation use $120$-digit floating point for eigenvectors and height comparisons. A rigorous version would use interval arithmetic or exact real algebraic numbers; $\rho$ is algebraic of degree at most $n$. \YES{} answers are always certified exactly.
+
+\subsection{Complexity}
+Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. In practice the cost is dominated by the $n!$ orders. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
+
+\subsection{Braid orbits}
+Separately, \code{docs/note-braid-orbit-acyclic.md} contains a proof sketch that two acyclic quivers whose companions lie in one $B_n^{\pm}$-orbit are reflection equivalent. Hence the braid orbit of the totally proper companion would be a complete invariant among mutation-acyclic quivers. This is not used here.
+
+\subsection{Two mutation-cyclic quivers}
+The algorithm says nothing about mutation equivalence of two quivers that are both mutation-cyclic, and we do not address that problem here.
+
+\begin{thebibliography}{BMRRT}
+\bibitem[AC76]{AC76} N.~A'Campo, \emph{Sur les valeurs propres de la transformation de Coxeter}, Invent.\ Math.\ \textbf{33} (1976), 61--67.
+\bibitem[BBH]{BBH} A.~Beineke, T.~Br\"ustle, L.~Hille, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, Algebr.\ Represent.\ Theory \textbf{14} (2011); arXiv:math/0612213.
+\bibitem[BDSW]{BDSW} B.~Baumeister, M.~Dyer, C.~Stump, P.~Wegener, \emph{A note on the transitive Hurwitz action on decompositions of parabolic Coxeter elements}, Proc.\ AMS Ser.\ B \textbf{1} (2014); arXiv:1402.2500.
+\bibitem[BMR]{BMR} A.~B.~Buan, R.~Marsh, I.~Reiten, \emph{Cluster mutation via quiver representations}, Comment.\ Math.\ Helv.\ \textbf{83} (2008).
+\bibitem[BMRRT]{BMRRT} A.~B.~Buan, R.~Marsh, M.~Reineke, I.~Reiten, G.~Todorov, \emph{Tilting theory and cluster combinatorics}, Adv.\ Math.\ \textbf{204} (2006); arXiv:math/0402054.
+\bibitem[Bo89]{Bo89} A.~Bondal, \emph{Representations of associative algebras and coherent sheaves}, Math.\ USSR Izv.\ \textbf{34} (1990).
+\bibitem[CB93]{CB93} W.~Crawley-Boevey, \emph{Exceptional sequences of representations of quivers}, CMS Conf.\ Proc.\ \textbf{14} (1993).
+\bibitem[CK2]{CK2} P.~Caldero, B.~Keller, \emph{From triangulated categories to cluster algebras II}, Ann.\ Sci.\ ENS \textbf{39} (2006); arXiv:math/0510251.
+\bibitem[De89]{De89} V.~Deodhar, \emph{A note on subgroups generated by reflections in Coxeter groups}, Arch.\ Math.\ \textbf{53} (1989).
+\bibitem[DK08]{DK08} R.~Dehy, B.~Keller, \emph{On the combinatorics of rigid objects in 2-Calabi--Yau categories}, IMRN (2008).
+\bibitem[dlPT90]{dlPT90} J.~A.~de la Pe\~na, M.~Takane, \emph{Spectral properties of Coxeter transformations and applications}, Arch.\ Math.\ \textbf{55} (1990).
+\bibitem[DWZ]{DWZ} H.~Derksen, J.~Weyman, A.~Zelevinsky, \emph{Quivers with potentials and their representations II}, JAMS \textbf{23} (2010); arXiv:0904.0676.
+\bibitem[Dy90]{Dy90} M.~Dyer, \emph{Reflection subgroups of Coxeter systems}, J.\ Algebra \textbf{135} (1990).
+\bibitem[FK]{FK} C.~Fu, B.~Keller, \emph{On cluster algebras with coefficients and 2-Calabi--Yau categories}, Trans.\ AMS \textbf{362} (2010).
+\bibitem[FN]{FN} S.~Fomin, S.~Neville, \emph{Cyclically ordered quivers}, arXiv:2406.03604.
+\bibitem[FST]{FST} A.~Felikson, M.~Shapiro, P.~Tumarkin, \emph{Skew-symmetric cluster algebras of finite mutation type}, JEMS \textbf{14} (2012); arXiv:0811.1703.
+\bibitem[Ha88]{Ha88} D.~Happel, \emph{Triangulated categories in the representation theory of finite-dimensional algebras}, LMS Lecture Notes \textbf{119}, 1988.
+\bibitem[IS]{IS} K.~Igusa, R.~Schiffler, \emph{Exceptional sequences and clusters}, J.\ Algebra \textbf{323} (2010); arXiv:0901.2590.
+\bibitem[Ka80]{Ka80} V.~Kac, \emph{Infinite root systems, representations of graphs and invariant theory}, Invent.\ Math.\ \textbf{56} (1980).
+\bibitem[Ne]{Ne} S.~Neville, \emph{Mutation-acyclic quivers are totally proper}, arXiv:2409.17832.
+\bibitem[NZ]{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ \textbf{565} (2012); arXiv:1101.3736.
+\bibitem[Ri84]{Ri84} C.~M.~Ringel, \emph{Tame algebras and integral quadratic forms}, LNM \textbf{1099}, 1984.
+\bibitem[Ri94]{Ri94} C.~M.~Ringel, \emph{The spectral radius of the Coxeter transformations for a generalized Cartan matrix}, Math.\ Ann.\ \textbf{300} (1994).
+\bibitem[Ri94b]{Ri94b} C.~M.~Ringel, \emph{The braid group action on the set of exceptional sequences of a hereditary Artin algebra}, Contemp.\ Math.\ \textbf{171} (1994).
+\bibitem[ST]{ST} D.~Speyer, H.~Thomas, \emph{Acyclic cluster algebras revisited}, in: Algebras, Quivers and Representations, Abel Symp.\ \textbf{8} (2013); arXiv:1203.0277.
+\bibitem[Vi71]{Vi71} E.~B.~Vinberg, \emph{Discrete linear groups generated by reflections}, Math.\ USSR Izv.\ \textbf{5} (1971).
+\end{thebibliography}
+
+\end{document}

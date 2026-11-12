@@ -1,0 +1,14 @@
+R 4 cap 100 seeds 17283 classes-run 5830 truncated 0
+pass histogram: 4:5490 5:59 6:49 7:38 8:30 9:25 10:27 11:20 12:15 13:23 14:15 15:8 16:6 17:13 18:4 19:2 20:1 21:2 22:1 24:1 28:1
+pass 28 seed (-4,-4,4,-3,2,-4) wit (-4,-3,4,4,-4,-2) nodes 106 nlow 2
+pass 24 seed (-4,-3,4,-2,2,-4) wit (-4,-2,2,-4,3,-4) nodes 424 nlow 2
+pass 22 seed (-4,-3,4,2,-4,2) wit (-4,-2,4,3,-4,-2) nodes 436 nlow 2
+pass 21 seed (-4,-3,3,-4,-2,-4) wit (-4,-3,4,-4,2,-3) nodes 358 nlow 2
+pass 21 seed (-4,2,3,-3,-3,-3) wit (-4,3,3,-3,-2,-3) nodes 164 nlow 2
+pass 20 seed (-4,-4,2,-4,4,-3) wit (-4,-4,3,-4,-4,-2) nodes 146 nlow 2
+pass 19 seed (-4,-2,4,-3,1,-3) wit (-4,-1,3,-4,2,-3) nodes 378 nlow 2
+pass 19 seed (-4,-2,2,-3,1,-4) wit (-4,-1,3,-2,2,-4) nodes 780 nlow 2
+
+real	0m0.164s
+user	0m3.379s
+sys	0m0.308s

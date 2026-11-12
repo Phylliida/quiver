@@ -1,0 +1,7 @@
+FLAG ((3, -9, 0, 24, 0, -3), 2, 8, 7, 0, 4, 1, 4, 3, 3)
+FLAG ((0, -2, 1, -1, 0, -1), 2, 8, 8, 1, 5, 1, 5, 4, 4)
+FLAG ((0, -2, -1, 2, 0, 2), 1, 4, 9, 1, 2, 0, 1, 1, 1)
+FLAG ((3, -17, 12, 0, 0, -2), 2, 8, 7, 0, 4, 1, 4, 3, 3)
+FLAG ((0, -9, 3, -2, 0, -3), 2, 8, 9, 0, 5, 1, 5, 4, 4)
+FLAG ((0, -1, 0, 1, -1, 2), 2, 8, 8, 1, 5, 1, 5, 4, 4)
+SUMMARY n 4 N 60 ncert 268 cert_sorted_not_proper 3 npat 173 pat_sorted_not_proper 5 instances with a good order in rot 60 with good sorted in rot 60 of 60

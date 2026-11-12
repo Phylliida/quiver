@@ -1,0 +1,1 @@
+pairs 47  congruent 0  not congruent 47  unhandled 0

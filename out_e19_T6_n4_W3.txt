@@ -1,0 +1,11 @@
+acyclic Coxeter polynomials (sum w^2 <= 80): 3678 2.8 s
+n 4 W 3 cyclic connected canonical quivers with max |b| = W: 2011
+FLAG (-3, -1, 2, -1, -2, 0) truth N-alex decide N None proper N True {'wild': 20, 'unit': 4, 'other': 0, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0, 'fallback': 'N'} 1.18
+FLAG (-3, 1, 2, 1, -2, 0) truth N-alex decide N None proper N True {'wild': 20, 'unit': 4, 'other': 0, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0, 'fallback': 'N'} 1.1
+SUMMARY n 4 W 3 tmax 9.18 total time 44
+   ('?', 'N', None, 'N', True) 19
+   ('N-alex', 'N', None, 'N', True) 208
+   ('N-noproper', 'N', None, 'N', True) 596
+   ('N-tri', 'N', None, 'N', True) 576
+   ('Y', 'Y', True, 'Y', True) 612
+UNKNOWN-TRUTH 19 [((-3, -3, 0, -2, 2, -3), 'N'), ((-3, -3, 0, -3, 2, -2), 'N'), ((-3, -3, 0, -2, 3, -2), 'N'), ((-3, -3, 2, -3, -2, 0), 'N'), ((-3, -3, 2, -1, -2, 0), 'N'), ((-3, -3, 2, -2, -2, 0), 'N'), ((-3, -3, 2, -2, 3, -2), 'N'), ((-3, -3, 2, 0, -2, 2), 'N'), ((-3, -3, 2, 0, -2, 3), 'N'), ((-3, -2, 0, -3, 2, -2), 'N'), ((-3, -2, 0, -2, 3, -2), 'N'), ((-3, -2, 0, 2, -3, 2), 'N'), ((-3, -2, 0, 3, -2, 2), 'N'), ((-3, -2, 2, -3, -2, 0), 'N'), ((-3, -2, 2, 0, 3, -3), 'N'), ((-3, -2, 3, 0, 1, -2), 'N'), ((-3, -2, 3, 2, 0, -2), 'N'), ((-3, -1, 0, -3, 2, -2), 'N'), ((-3, -1, 0, 3, -2, 2), 'N')]

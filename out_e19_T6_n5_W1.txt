@@ -1,0 +1,15 @@
+acyclic Coxeter polynomials (sum w^2 <= 40): 24915 239.8 s
+n 5 W 1 cyclic connected canonical quivers with max |b| = W: 268
+FLAG (-1, -1, 0, 0, 0, -1, 1, 1, -1, -1) truth N-noproper decide ERR TypeError("'>=' not supported between instances of 'NoneType' and 'int'") proper None None {} 0
+FLAG (-1, -1, 0, 1, -1, -1, 0, 0, -1, 1) truth N-noproper decide ERR TypeError("'>=' not supported between instances of 'NoneType' and 'int'") proper None None {} 0
+FLAG (-1, -1, 0, 1, 0, -1, -1, 1, -1, 0) truth Y decide ERR TypeError("'>=' not supported between instances of 'NoneType' and 'int'") proper None None {} 0
+SUMMARY n 5 W 1 tmax 12.75 total time 276
+   ('N-alex', 'N', None, 'N', True) 1
+   ('N-finite', 'N', None, 'N', True) 2
+   ('N-noproper', 'ERR', 'TypeError("\'>=\' not supported between instances of \'NoneType\' and \'int\'")', None, None) 2
+   ('N-noproper', 'N', None, 'N', True) 93
+   ('N-tri', 'N', None, 'N', True) 1
+   ('Y', 'ERR', 'TypeError("\'>=\' not supported between instances of \'NoneType\' and \'int\'")', None, None) 1
+   ('Y', 'Y', 'fallback', 'Y', True) 43
+   ('Y', 'Y', True, 'Y', True) 125
+UNKNOWN-TRUTH 0 []

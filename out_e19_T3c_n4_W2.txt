@@ -1,0 +1,2 @@
+n 4 W 2 cyclic connected canonical quivers 266
+SUMMARY n 4 W 2 tmax 4.37 [(('?', 'N', None), 132), (('N', 'N', None), 1), (('Y', 'Y', 'fallback'), 10), (('Y', 'Y', True), 123)]

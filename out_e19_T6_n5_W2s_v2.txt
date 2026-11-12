@@ -1,0 +1,71 @@
+acyclic Coxeter polynomials (sum w^2 <= 40): 24915 0.0 s
+n 5 W 2 cyclic connected canonical quivers with max |b| = W: 1000
+FLAG (-2, -2, -2, 0, -2, 1, 1, -1, 2, -1) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 6.02
+FLAG (-2, -2, -2, -1, -2, 1, 2, -2, 2, 0) truth N-noproper decide N None proper N True {'wild': 100, 'unit': 0, 'other': 20, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 6.13
+FLAG (-2, -2, -2, 1, -2, -1, -2, 1, 2, 1) truth N-noproper decide N None proper N True {'wild': 100, 'unit': 0, 'other': 20, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 6.74
+FLAG (-2, -2, -2, 0, -2, -1, 1, 2, -2, 1) truth Y decide Y True proper Y True {'wild': 85, 'unit': 0, 'other': 35, 'fail': 0, 'sign': 4, 'both': 3, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.51
+FLAG (-2, -2, -2, -1, -2, 1, 1, -2, -2, 1) truth N-noproper decide N None proper N True {'wild': 105, 'unit': 0, 'other': 15, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 8.12
+FLAG (-2, -2, -2, 1, -2, -1, 1, 2, -2, 2) truth N-tri decide N None proper N True {'wild': 80, 'unit': 0, 'other': 40, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 4.65
+FLAG (-2, -2, -2, 2, -2, -2, 0, -1, 1, -2) truth N-tri decide N None proper N True {'wild': 60, 'unit': 0, 'other': 60, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 3.86
+FLAG (-2, -2, -2, 0, -2, 0, 2, 1, -2, 1) truth N-tri decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 4, 'both': 0, 'unknown': 0, 'mixed': 4, 'nocert': 0, 'certnosign': 0} 12.13
+FLAG (-2, -2, -2, 1, -2, 1, -2, 1, 2, -2) truth N-noproper decide N None proper N True {'wild': 95, 'unit': 0, 'other': 25, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.53
+FLAG (-2, -2, -2, 2, -2, -2, -2, -2, 1, -1) truth N-tri decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.15
+FLAG (-2, -2, -2, 2, -2, 1, -2, -2, 1, 1) truth N-tri decide N None proper N True {'wild': 100, 'unit': 0, 'other': 20, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 4.82
+FLAG (-2, -2, -2, 2, -2, 0, -1, 0, 0, 1) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 6.43
+FLAG (-2, -2, -2, 2, -2, 1, -1, -2, 1, 1) truth N-noproper decide N None proper N True {'wild': 105, 'unit': 0, 'other': 15, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 5.24
+FLAG (-2, -2, -2, 2, -2, 1, -1, -1, -1, 0) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 5.14
+FLAG (-2, -2, -2, 2, -2, 0, 1, -2, -1, 2) truth N-noproper decide N None proper N True {'wild': 105, 'unit': 0, 'other': 15, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 8.05
+FLAG (-2, -2, -2, 2, -2, 0, -1, -1, 0, 1) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 8.86
+FLAG (-2, -2, -2, 2, -1, 0, -2, 1, 0, -1) truth N-tri decide N None proper N True {'wild': 95, 'unit': 0, 'other': 25, 'fail': 0, 'sign': 4, 'both': 0, 'unknown': 0, 'mixed': 4, 'nocert': 0, 'certnosign': 0} 8.25
+FLAG (-2, -2, -2, 2, -2, -1, 1, 2, 0, -2) truth N-tri decide N None proper N True {'wild': 55, 'unit': 5, 'other': 60, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0, 'fallback': 'N'} 14.45
+FLAG (-2, -2, -1, 0, -2, -2, 0, 2, -2, 2) truth N-tri decide N None proper N True {'wild': 100, 'unit': 0, 'other': 20, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 5.7
+FLAG (-2, -2, -1, -1, -2, 0, 2, -2, -1, 0) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 5, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 8.59
+FLAG (-2, -2, -1, 0, -2, 0, 2, 0, -2, -1) truth N-tri decide N None proper N True {'wild': 110, 'unit': 0, 'other': 10, 'fail': 0, 'sign': 6, 'both': 0, 'unknown': 0, 'mixed': 6, 'nocert': 0, 'certnosign': 0} 5.9
+FLAG (-2, -2, -1, 0, -2, 0, 2, 0, -1, -2) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 7.92
+FLAG (-2, -2, -1, 0, -2, 0, 2, 0, -2, 1) truth N-tri decide N None proper N True {'wild': 110, 'unit': 0, 'other': 10, 'fail': 0, 'sign': 6, 'both': 0, 'unknown': 0, 'mixed': 6, 'nocert': 0, 'certnosign': 0} 9.71
+FLAG (-2, -2, -1, 1, -2, -2, -1, 2, -2, 2) truth N-tri decide N None proper N True {'wild': 95, 'unit': 0, 'other': 25, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 4.71
+FLAG (-2, -2, -1, 1, -2, -2, 0, 2, -2, 1) truth Y decide Y True proper Y True {'wild': 80, 'unit': 0, 'other': 40, 'fail': 0, 'sign': 3, 'both': 2, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 4.9
+FLAG (-2, -2, -1, 0, -2, -2, 2, 0, -2, 0) truth N-tri decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 7, 'both': 0, 'unknown': 0, 'mixed': 7, 'nocert': 0, 'certnosign': 0} 14.53
+FLAG (-2, -2, -1, 0, -1, 1, 0, 2, -2, 2) truth N-tri decide N None proper N True {'wild': 75, 'unit': 0, 'other': 45, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 8.42
+FLAG (-2, -2, -1, 1, -2, -2, 1, -2, -2, 0) truth Y decide Y True proper Y True {'wild': 70, 'unit': 0, 'other': 50, 'fail': 0, 'sign': 4, 'both': 3, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 5.98
+FLAG (-2, -2, -1, 1, -2, 0, -2, -1, 2, 0) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 8.42
+FLAG (-2, -2, -1, 1, -2, -1, -2, -1, 2, 1) truth N-noproper decide N None proper N True {'wild': 110, 'unit': 0, 'other': 10, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 9.83
+FLAG (-2, -2, -1, 1, -2, -2, 0, 0, 0, -2) truth N-noproper decide N None proper N True {'wild': 60, 'unit': 15, 'other': 45, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0, 'fallback': 'N'} 11.51
+FLAG (-2, -2, -1, 1, -1, -2, -2, 0, -2, 2) truth N-noproper decide N None proper N True {'wild': 100, 'unit': 0, 'other': 20, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 7.73
+FLAG (-2, -2, -1, 1, 0, -2, -2, 0, 1, 2) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 8.35
+FLAG (-2, -2, -1, 2, -2, -2, 2, 1, 0, -2) truth N-tri decide N None proper N True {'wild': 60, 'unit': 0, 'other': 60, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 4.62
+FLAG (-2, -2, -1, 2, -1, 1, -2, 1, 0, 0) truth N-tri decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 5.14
+FLAG (-2, -2, -1, 2, -2, -2, -1, -2, 0, 2) truth N-noproper decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 14.87
+FLAG (-2, -2, -1, 2, -1, 2, 2, -1, 0, 0) truth N-noproper decide N None proper N True {'wild': 85, 'unit': 0, 'other': 35, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 6.81
+FLAG (-2, -2, 0, 0, -2, 1, 1, -2, -1, 1) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 5.55
+FLAG (-2, -2, 0, 0, -2, 0, 2, -2, -1, 0) truth Y decide Y True proper Y True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 7, 'both': 4, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 6.01
+FLAG (-2, -2, 0, 1, -2, -2, 1, 0, -1, 2) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 5.47
+FLAG (-2, -2, 0, 0, -2, -1, 1, 2, -2, 2) truth N-tri decide N None proper N True {'wild': 75, 'unit': 20, 'other': 25, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0, 'fallback': 'N'} 10.05
+FLAG (-2, -2, 0, 0, 0, -2, -1, 1, -1, 2) truth N-noproper decide N None proper N True {'wild': 85, 'unit': 0, 'other': 35, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.16
+FLAG (-2, -2, 0, 1, -2, 1, -2, -1, 2, 0) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 5.26
+FLAG (-2, -2, 0, 1, -2, -2, 2, 2, 1, -1) truth N-noproper decide N None proper N True {'wild': 105, 'unit': 0, 'other': 15, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.73
+FLAG (-2, -2, 0, 1, -2, 2, 0, -2, 2, 0) truth N-tri decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 5.18
+FLAG (-2, -2, 0, 1, -2, -1, 0, 0, 2, -2) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 9.48
+FLAG (-2, -2, 0, 2, -1, -1, 2, 2, -2, -1) truth N-tri decide N None proper N True {'wild': 85, 'unit': 0, 'other': 35, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.02
+FLAG (-2, -2, 0, 2, -1, 0, -1, 1, 2, -2) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 5, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 8.81
+FLAG (-2, -2, 0, 2, 0, -1, -2, 2, 1, -1) truth N-tri decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 9.02
+FLAG (-2, -2, 1, 1, -1, -2, 0, 0, -1, 1) truth N-noproper decide N None proper N True {'wild': 110, 'unit': 0, 'other': 10, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 7.62
+FLAG (-2, -2, 1, 1, -1, -2, 0, -2, 1, 1) truth N-noproper decide N None proper N True {'wild': 80, 'unit': 0, 'other': 40, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 8.53
+FLAG (-2, -2, 1, 2, -2, 2, -2, 1, 0, 0) truth N-tri decide N None proper N True {'wild': 95, 'unit': 0, 'other': 25, 'fail': 0, 'sign': 4, 'both': 0, 'unknown': 0, 'mixed': 4, 'nocert': 0, 'certnosign': 0} 7.77
+FLAG (-2, -2, 2, 2, 0, -2, 0, 1, 0, 0) truth N-tri decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 7, 'both': 0, 'unknown': 0, 'mixed': 7, 'nocert': 0, 'certnosign': 0} 8.0
+FLAG (-2, -1, -1, 0, 0, 2, -2, -1, 1, 0) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 5.33
+FLAG (-2, -1, -1, 0, 1, 2, -2, 0, 0, 2) truth N-tri decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 5, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 5.71
+FLAG (-2, -1, -1, 0, 0, 2, -2, 1, 0, 2) truth N-tri decide N None proper N True {'wild': 105, 'unit': 0, 'other': 15, 'fail': 0, 'sign': 4, 'both': 0, 'unknown': 0, 'mixed': 4, 'nocert': 0, 'certnosign': 0} 8.72
+FLAG (-2, -1, -1, 1, -1, -1, -2, -1, 0, 2) truth N-noproper decide N None proper N True {'wild': 120, 'unit': 0, 'other': 0, 'fail': 0, 'sign': 1, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 8.25
+FLAG (-2, -1, -1, 2, 0, 0, -2, -1, 0, 1) truth N-tri decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 7.63
+FLAG (-2, -1, 0, 0, -1, -2, 2, -2, -1, -1) truth N-noproper decide N None proper N True {'wild': 85, 'unit': 0, 'other': 35, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 6.02
+FLAG (-2, -1, 0, 0, 1, -2, 2, 2, -2, 1) truth N-noproper decide N None proper N True {'wild': 60, 'unit': 0, 'other': 60, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 6.29
+FLAG (-2, -1, 0, 1, 0, -2, -1, -1, 1, -1) truth N-noproper decide N None proper N True {'wild': 110, 'unit': 0, 'other': 10, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 2, 'nocert': 0, 'certnosign': 0} 7.9
+FLAG (-2, -1, 0, 1, 0, 1, -2, -2, 1, 0) truth N-noproper decide N None proper N True {'wild': 115, 'unit': 0, 'other': 5, 'fail': 0, 'sign': 2, 'both': 0, 'unknown': 0, 'mixed': 1, 'nocert': 0, 'certnosign': 0} 5.67
+FLAG (-2, 0, 0, 2, 1, 1, -2, -1, -1, 0) truth N-tri decide N None proper N True {'wild': 90, 'unit': 0, 'other': 30, 'fail': 0, 'sign': 3, 'both': 0, 'unknown': 0, 'mixed': 3, 'nocert': 0, 'certnosign': 0} 5.39
+SUMMARY n 5 W 2 tmax 22.2 total time 150
+   ('N-alex', 'N', None, 'N', True) 11
+   ('N-noproper', 'N', None, 'N', True) 575
+   ('N-tri', 'N', None, 'N', True) 221
+   ('Y', 'Y', True, 'Y', True) 193
+UNKNOWN-TRUTH 0 []

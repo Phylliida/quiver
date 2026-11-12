@@ -1,0 +1,1 @@
+pairs 189  congruent 0  not congruent 189  unhandled 0

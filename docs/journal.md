@@ -1,0 +1,1079 @@
+# Quiver mutation equivalence — research journal
+
+Goal (user = Scott Neville, 2026-11-10): decide whether two quivers (skew-symmetric integer
+matrices) are mutation equivalent; find an efficient algorithm for the general case, or get as
+far as possible. Work in main session (no subagents), keep tool output small.
+
+## Current state
+- (2026-11-10) Project started. Nothing computed yet.
+
+## Standing facts / conventions
+- B skew-symmetric n x n, b_ij > 0 = b_ij arrows i -> j.
+- mu_k: b'_ij = -b_ij if k in {i,j}; else b_ij + [b_ik]_+[b_kj]_+ - [-b_ik]_+[-b_kj]_+.
+- B_t = C_t^T B_0 C_t (C-matrix, sign-coherent columns).
+- Unlabeled problem is GI-hard: bipartite sink/source-oriented graphs are acyclic quivers;
+  by Caldero–Keller two such are mutation equivalent iff underlying graphs isomorphic.
+  So "efficient" for unlabeled can at best mean GI-time; labelled version is the clean target.
+- Fork (Warkentin): abundant (all |b_ij|>=2), point of return r, for i->r->j: b_ji > b_ir, b_ji > b_rj,
+  Q^-(r), Q^+(r) acyclic (and r not source/sink — to verify). mu_k (k != r) of fork = fork with
+  p.o.r. k and strictly more arrows. Hence Gamma (mutation graph) = forkless part + pendant trees.
+
+## Ideas so far (before any computation)
+1. Gamma = E / (cluster modular group), E = exchange graph of seeds. Trees hang off a "core"
+   (union of cycles). Fork-less part can be infinite while core is finite (e.g. Markov + 1 vertex:
+   S-orbit = Farey tree / parabolic = one loop + trees).
+2. Core can be infinite: rank 4, b_12>=2, vertex 3 attached to 1,2, vertex 4 attached only to 3:
+   mu_4 commutes with mu_1, mu_2 => ladder (line x K_2).
+3. Height h = sum |b_ij|. Sublevel sets {h <= c} are finite. "No mountain pass" (sublevel sets
+   connected) is FALSE: D_4, oriented 4-cycle (h=4) is strict local min; tree has h=3; pass h=5.
+   Pentagon example (A_2 subquiver + 2 outside rows v=(1,-1-t), w=(-st,s)): two valleys
+   h ~ st separated by passes ~2st, ~3st. Ratio bounded (~2) in examples.
+4. "Bounded pass" conjecture: equivalent quivers of height <= h are joined by a path of height
+   <= F(h) (F linear? quadratic?). Would give decidability by finite search. Measure empirically.
+5. Mutation-acyclic case: C-matrices = signed exceptional sequences (Speyer–Thomas); class sits in
+   braid-group orbit of Euler matrix U_0 (Fomin–Neville COQ / unipotent companions).
+6. Efficiency in bit-length needs acceleration of parabolic "Kronecker rotations" (like Euclid).
+
+## Plan
+- P0: environment check, mutation code, canonical forms, BFS within height bound.
+- P1: experiments rank 4/5: forkless part vs core, merge tree of sublevel sets (pass ratios).
+- P2: formulate + test a decision procedure; P3: proofs where possible.
+
+## Log
+- 2026-11-10: created journal; next: check tools (python3, g++), write core code.
+- Env: python3.12 (numpy broken, sympy+networkx ok), g++, rustc, 64 cores, ~1TB RAM.
+  Found user's ~/math/testquiver.py (2026-11-09): BFS for "vortex" (apex source/sink over a cyclic
+  triangle) in Markov+1 quivers M(a1,a2,a3). Same mutation convention as mine.
+- Next: src/qm.py (mutate, canon under S_n, fork test, minimax-pass Dijkstra). Experiment E1:
+  for rank-4 seeds, pass(X) = min over paths from root of max height; excess = pass(X)-h(X).
+- qm.py written. Fork lemma verified on 1889 random forks (n=3,4,5): def = abundant, r not
+  source/sink, b_ji > b_ir, b_rj for i->r->j, Q^-(r), Q^+(r) acyclic; p.o.r. unique in all tests.
+- (User's "." messages are just resume points; ignore.)
+- Next: E1 script src/e1_pass.py — rank 4, seeds entries in [-2,2], minimax from min-height root,
+  report max pass ratio p(X)/h(X) per class.
+- E1 (n=4, entries [-2,2], cap 40): 147 classes; 101 have NO pass excess; worst ratio 1.29 and in
+  the listed worst cases additive excess p(X)-h(X) is only 1 or 2 (even at h=22). Suggests
+  additive-bounded passes rather than multiplicative. Next: test my pentagon family
+  (v=(1,-1-t), w=(-st,s)) directly — maybe another route avoids the big pass; and tabulate
+  additive excess with bigger caps/seeds.
+- Pentagon family (rank 4, a=(1,-1,st,1+t,-s,0), b=(1,1,-(st+s),-t,s,0)): labelled pass ~2st
+  (ratio->2); unlabeled pass excess up to (t-1)s (s=3,t=10: h=48, pass 75). So no additive bound;
+  multiplicative constant >= ~2.
+- IDEA "cell-convexity": passes come from finite-type cells (generalized associahedra in the
+  cluster complex: mutations inside a subset I with Q|_I finite type; the I-orbit of Q is finite).
+  Gamma' = quivers, adjacent if in a common finite-type cell. Conjecture: sublevel sets of
+  h = sum|b_ij| are connected in Gamma'. (D_4 4-cycle and pentagon examples are consistent.)
+  If true: decision procedure = explore the Gamma'-sublevel component (finite).
+  Next: src/e2_cells.py to test (n=4,5): Gamma'-minimax excess should be 0 everywhere.
+- E2 (n=4, R=2, cap 40, 145 mutation-infinite classes, 12826 quivers): 103 plain-excess quivers;
+  with finite-type-cell adjacency ALL resolved except ONE class: root (-2,-2,2,-1,1,-2) (h=10) vs
+  (-2,-1,1,-2,2,-2) (h=10), pass 11 via mu_1,mu_2,mu_3 — inside an AFFINE A~_2 flat on {1,2,3}
+  (acyclic single-edge triangle) with vertex 0 outside. So finite-type cells are not enough;
+  tame (mutation-finite) flats also create (small) passes.
+- Next: quick literature check (Fomin–Neville long cycles; Ervin pre-forks; rank-4 status) so I
+  build on the known structure; then think about structure theorem "Gamma is tree-graded with
+  mutation-finite flats as pieces".
+- Lit: Fomin–Neville long cycles (2304.11505): arbitrarily long cycles, any n>=4, C(n,2) params,
+  not paved by short cycles; uniqueness conj proved n=4. Li–Zhu 2609.23018 (Sep 2026): every
+  "nucleus-extension quiver" has a UNIQUE simple cycle in its labelled mutation graph (all n>=4).
+  => Gamma = core (cycles) + pendant trees is the experts' picture too. Burcroff–Neville
+  2605.12865 eventual sign coherence. Ervin: finite (pre-)forkless part is hereditary.
+  No source found for decidability in rank 4.
+- Next: E3 = 2-core (union of cycles) of truncated unlabeled mutation graph for rank-4 classes at
+  growing caps, to see which classes have infinite cores and what they look like.
+- E3 (n=4,R=2, caps 30/60/120): 132/145 classes have 2-core growing ~linearly with cap (e.g.
+  149 -> 337 -> 691). So rank-4 small-weight classes typically have INFINITE cores of linear
+  growth (1-parameter families: Kronecker lines x squares/pentagons, affine strips).
+- Found: quadratic passes inside pentagon: rows v=(L,-2L), w=(-L,L), b_vw=0 (A_2 on {1,2}, 1->2):
+  positions 0 and 2 have h=5L, position 1 has h=L^2+4L, positions 3,4 ~2L^2. So any global pass
+  bound F must be >= ~h^2/25 unless routes through mu_v, mu_w exist.
+- Framework thoughts: (a) non-equivalence certificate = finite set K + symbolic regions closed
+  under mutation; (b) recursion on rank: passes should come from proper sub-orbits (S-orbits,
+  S subset of vertices, rest frozen) — "TopConv_n" conjecture; (c) framed problem P(n,m) =
+  P(n,0) + orbit problem of monodromy pi_1(Gamma(S)) on frozen data; (d) rank-2 lines exactly
+  solvable (PL dynamics, convex heights, acceleration).
+- Next: look at an explicit infinite core in rank 4 (print core quivers by height) to see families.
+- E3b reading of an infinite core (class of acyclic triangle+pendant, seed (-1,-1,-1,-1,0,0)):
+  the linear families are (i) affine A~_2 flat on 3 vertices (acyclic triangle 1,1,1 or cyclic
+  (2,1,1)) with the 4th vertex attached by a row growing linearly under the affine twist,
+  (ii) ladders = Kronecker line x commuting square. So infinite cores here = tame flats with a
+  frozen row. Picture: Gamma "relatively hyperbolic", peripheral pieces = orbits of
+  mutation-finite subquivers (finite cells, Kronecker lines, A~_2 strips, Markov trees).
+- IDEA (Whitehead-style peak reduction): rewriting Q -> mu_k Q when potential drops; class
+  decided if peaks (two descents k,l from Q) can always be lowered. Critical pairs: b_kl=0
+  (square), |b_kl|=1 (pentagon), |b_kl|>=2 (infinite line: would need "valley" lemma L2).
+- L2 (h unimodal on rank-2 lines) is FALSE for h=sum|b|: HUMP example (hand computation, to
+  verify): k->l (m), v->k (1), k->w (B), w->v (c), v->l (B), l->w (1), B>m, c huge. Then
+  Delta_k = Delta_l = m-B < 0; mu_k Q and mu_l Q are strict local minima (c large), Q=Q^op-symm.
+  Along the line |b_vw| = c - B|t| - ... keeps dropping: h has several local minima on one line.
+  => h is a bad potential (scale-blind). Candidates: M = max|b_ij|, or sorted-lex of |entries|.
+  But hump line also has two symmetric M-minima at t = +-t* separated by peak c at t=0, unless
+  joined elsewhere. TEST NOW: profile along line, and minimax pass between the two minima
+  under h and under M (labelled + unlabeled), q=(2,-1,3,-3,1,-c) with (k,l,v,w)=(0,1,2,3).
+- Analogy to keep in mind: Gauss reduction of indefinite binary forms (cycles of reduced forms =
+  our cores; no known poly-time equivalence test there) -> possible hardness source.
+- E4 hump (B=3,m=2,c=30): line profile h: ...56,42,39,40,39,42,56...; M: 22,22,27,30,27,22,22
+  (z freezes at -22 after |t|=2; forks from |t|>=3). BUT pass between t=+2 and t=-2 is 42 (h)
+  and 22 (M): there is another route around the peak. Next: print that route (path with
+  parents) and the pass between t=+1 and t=-1.
+- E4b: route around the hump at constant M=22: t=1 ->mu_1 t=2 ->mu_3 (source/sink flip) ->mu_1
+  (h=36, lower than both "minima") ->mu_0 ->mu_2 -> t=-2 -> t=-1. So h-local minima 39 are
+  spurious; under M = max|b_ij| no pass here. NEW CONJECTURE to test (M-convexity): for every
+  c the set {Q' in class : max|b'_ij| <= c} is connected under single mutations (maybe needs
+  finite cells). Next: src/e5_maxconv.py — rank 4, seeds [-2,2], box cap 24, report M-excess.
+- E5 (n=4, R=2, box cap 16, unlabeled, plain mutations): only 2 of 147 classes have M-excess:
+  root (-2,-2,2,-1,1,-2) vs (-2,-1,1,-2,2,-2) (M=2, pass 4; the A~_2-flat case from E2) and
+  root (-2,-1,2,-1,-2,-1) vs (-2,-1,2,1,-2,-1) (M=2, pass 3). Next: scale (R=3, cap 40).
+- E5 R=3 cap 40: 1181 classes, 80 with M-excess; worst root (-3,-2,3,-2,1,-3) vs
+  (-3,-1,2,-3,2,-3) (both M=3) pass 12. So plain M-convexity FAILS; next: print routes for
+  the worst cases to see which cells/flats (if any) explain them (src/route.py, unlabeled).
+- KEY OBSERVATION (route for worst E5 case, M: 3 -> 12 -> 3, 29 steps): path = travel along
+  Kronecker lines on pair {2,3} (b_23=+-2), with switches mu_0 / mu_1 exactly at the "bottom"
+  (turning point) of row 0 / row 1 of that line. Rows are arithmetic progressions with
+  differences d_0, d_1 (= intersection number with the core curve of the annulus). A switch at
+  the bottom of row 0 changes d_1 -> |d_1 -+ z d_0| (z=b_01): fibers (lines) are arranged along
+  a rank-2 line of type z for the "fat vertex" kappa={2,3}: 2-level structure
+  "line of lines" = rank-3 quiver (0,1,kappa) with weights (z,d_0,d_1), kappa unmutable.
+  Ports on a fiber are only at row bottoms (elsewhere mu_v creates b_23 = 2 +- |xy| -> forks).
+  Port distance on next fiber ~ (row size at port)/d'. => genuine passes NOT explained by
+  mutation-finite flats (Gamma'' convexity fails too). Probably = Fomin–Neville long cycles.
+  So: no convexity for h or M even modulo tame flats. Need hierarchical ("fat vertex")
+  picture. Next: measure scaling of M-pass (R=4 seeds) to see if pass/M is bounded.
+- THEORY NOTE (port sizes): Pfaffian Pf = b01 b23 - b02 b13 + b03 b12 is mutation invariant (up
+  to sign). At a port of a Kronecker fiber {2,3} (row a at bottom, d_a), the other row has size
+  X ~ |Pf -+ 2z|/d_a. So passes via fibers are bounded by ~|Pf|+2|z| <= O(M^2): quadratic.
+  Pentagon passes are quadratic too. CONJECTURE (polynomial pass): equivalent quivers with
+  max entry <= c are joined inside the box max entry <= F_n(c), F_4 ~ C c^2 (levels of the
+  fat-vertex hierarchy might square again in higher rank). Would give decidability by search.
+- Possible connection: braid action on unipotent U (mutation-acyclic case) = MCG-type action on
+  character-variety-like spaces (Dubrovin, Bondal, Chekhov–Mazzocco); "nonlinear descent"
+  (Whang) proves finiteness of orbits of integral points there. Keep in mind.
+- E5 R=4 (cap 80, seeds with M=4): 5458 classes, 732 with M-excess; worst: root
+  (-4,-4,4,-3,2,-4) vs (-4,-3,4,4,-4,-2), pass 28 at M=4. Worst pass by R: 2->4, 3->12, 4->28
+  (fits 4R^2-12R+12 and 2^(R+1)-4 equally!). Need R=5 (52 vs 60) + mechanism of the R=4 route.
+- R=4 worst route (pass 28): root -> mu_1 mu_3 mu_1 (Kronecker pair {1,3}, row of 0 has d=8=2R,
+  row of 2 has d=1 and bottom 3 steps away) -> mu_2 at port (row (1,0)) -> back down the new
+  fiber. Pass ~ slope(2R) x port distance(~R) ~ 2R^2: quadratic mechanism (conjugate w mu w^-1).
+- GENERAL PRINCIPLE (to use): for I subset of vertices, row r_v of outside v is a tropical point
+  of the cluster variety of Q|_I; v is a source/sink relative to I at an I-seed iff r_v lies in
+  that seed's chamber of the g-fan. Only there mu_v keeps Q|_I ("port"); then r_w -> r_w + z r_v.
+  => 2-level structure: fibers = I-orbits, switches at ports.
+- Next: E6 = mine shapes of large non-forks (entries >8 -> 'L') over R=2 classes to see whether
+  rank-4 forkless parts consist of a handful of asymptotic families (classification feasible?).
+- E6 (R=2 classes, cap 100, non-forks with M>=50, T=8): dominant large non-forks are
+  (1) Markov triangle (2,2,2 cyclic) + 4th vertex with large row [quadratic count],
+  (2) A~_2 triangle + 4th vertex with large row [linear],
+  (3) Kronecker pair + two outside vertices with PARALLEL rows and z in {0,+-1} (whole line is
+  non-fork). Rerun with T=2 for coarse shapes, then R=3.
+- E6b (T=2): 127 coarse shapes. Top: Markov+1 (2x24577, 15 classes); Kronecker pair + parallel
+  rows with z=-1 (4938, 77 classes) or z=0 (2692, 48 classes); "one small edge (0,+-1), rest
+  large" (~2800 total, ~100 classes; = mu-neighbours of the parallel-row lines, e.g.
+  (-58,-10,10,6,-6,0) -mu_3-> Kronecker pair {0,1}); A~_2+row; Markov with one small row entry.
+  Printing the full list next.
+- E6b full list: large non-forks always carry a small subquiver (edges |b|<=2): one small edge
+  (0/+-1/2), two, or a small triangle (Markov, A~_2, ...) with the rest large. A full rank-4
+  classification = web of flats of mutation-finite rank-2/3 subquivers with frozen rows:
+  long case analysis. Postpone; first settle the SCALING of M-passes (quadratic vs worse).
+- Pfaffian law bounds z and the other row at a (1,0)-port by O(R^2) => single fiber travel
+  gives at most quadratic pass. "Towers" (iterated levels) would be needed for worse.
+- Next: fast C++ engine src/flood4.cpp (rank 4, unlabeled, flood by increasing M-level, OpenMP)
+  to get worst pass P(R) for all seeds with M=R, R=2..7, cap ~ 8R^2.
+- flood4 (C++) built; R=3 cap 60 reproduces worst pass 12 (0.06 s). Histogram R=3: 3:1309 4:22 5:16
+  6:10 7:10 8:3 9:1 10:3 12:1. Running R=4 (cap 100), R=5 (cap 160), R=6 (cap 220) next -> out_flood_R*.txt
+- flood4 R=4 cap 100: worst 28, then 24, 22, 21, 21, 20 (0.2 s; classes are tiny: ~100-800 nodes at cap 100).
+  Running R=5..8 with caps 200, 300, 400, 520.
+- flood4 worst M-pass P_4(R): R=2:4, 3:12, 4:28, 5:45, 6:66, 7:79, 8:101  (caps 16..520; ratios P/R^2:
+  1, 1.33, 1.75, 1.8, 1.83, 1.61, 1.58). => QUADRATIC, not exponential (subject to cap check: passes
+  above the cap would be invisible; must compare #classes at cap C vs 4C).
+- Useful identity: if b_23 = 2 (Kronecker pair I={2,3}) then Pf = 2z - det[r_0; r_1], so
+  z = b_01 = (Pf + r_0 ^ r_1)/2 is DETERMINED by the two rows. A Kronecker flat is a "strip":
+  fibers = lines (t in Z), each fiber has <= 2 ports (bottom of row 0, bottom of row 1), so the
+  fibers form a line; fiber sequence alternates switches at 0 and 1.
+- Idea (hierarchical descent): potential should be lexicographic: fiber invariants (d_0,d_1) first,
+  position on fiber second. Web of flats may still have cycles -> need structure of exits.
+- Grunewald-Segal remark: integral congruence of unipotent companions U,U' is decidable (arithmetic
+  group orbit problem); gap to mutation equivalence = thinness of the C-matrix/braid image.
+- Plan now: (1) flood.cpp for general n (compile -DN=5) + deterministic class count for cap check;
+  (2) rank-5 pass data P_5(R), R=1,2,(3); (3) strip experiments (fiber sequences, z at ports).
+- Cap robustness (rank 4): #distinct classes of seeds with M=R is the same for caps 60/240/1000 (R=3: 1117),
+  100/400/2000 (R=4: 5458; 41 truncated at cap 2000), 200/800 (R=5: 18748). So P_4(3)=12, P_4(4)=28,
+  P_4(5)=45 are true values at least up to those caps. flood.cpp (general N) works.
+- Now rank 5: ./flood_n5 R cap, R=1,2.
+- rank 5, R=1: 68 classes, pass 1 for all (caps 12/40/120). Running R=2 caps 30, 80.
+- rank 5, R=2, cap 30: 16131 classes; pass hist 2:15058 3:688 4:335 5:16 6:16 7:7 8:6 9:1 10:2 13:1 14:1 (worst 14 vs 4 in rank 4). Running caps 80, 200.
+- rank 5: P_5(2) = 14 (class count 16131 stable for caps 30 and 80). Launching R=3 cap 60 in background -> out_flood5_R3_c60.txt
+- looking at the rank-5 R=2 pass-14 route (src/route.py generalised to n via len of tuple)
+- rank-5 pass-14 route (R=2): w mu_0 w^-1, w = mu4 mu1 mu3 mu4 mu3 along Kronecker pair {3,4}; vertex 2
+  never mutated. Same first-level mechanism (fiber travel + port).
+- Observation: the R=4 pass-28 route mutates only at {1,2,3} (vertex 0 frozen) => passes already occur in
+  "rank 3 + one frozen row" (cover of Gamma(rank 3) by row monodromy).
+- CORRECTION of "strip" picture: a row's bottom is a plateau of up to 3 quivers (e.g. rows (-1,-3),(-1,3),(1,3))
+  with TWO ports (v sink rel I, v source rel I). So each Kronecker fiber has up to 2 a-rungs + 2 b-rungs:
+  the I-flat is a TREE of fibers (generated by Coxeter translations tau_a of Q|{a,2,3}, tau_b of Q|{b,2,3}),
+  not a line. Rung height ~ |z| at the port, other row at port X = |Pf -+ 2z|/d_a.
+- Lemma (single fiber, heuristic proof): if a fiber contains a quiver with M <= R then all its ports have
+  M = O(R^2) (port of b is within R/d_b+1 steps; r_a grows by d_a <= 2R per step; z = (Pf + r_a^r_b)/2).
+  Passes > quadratic would need a "hump at the fat level": route through intermediate fibers w/o low quivers.
+- Structural conjecture (rank 4): Core(Gamma) (= Gamma minus pendant trees) = finite K + finitely many
+  ladder ends (affine rank-3 flats: A~_2 or Kronecker x A1 with linearly growing row); pendant trees are
+  fork trees, Markov flats (Farey trees), trees of Kronecker fibers. Decision needs: low quivers in pendant
+  trees are reachable at level O(R^2).
+- Next: exhaustive P_4(R) for R = 10, 12 (cap 3R^2) to check the ratio P/R^2 stays < 2.
+- P_4(10) = 167, P_4(12) = 249. Worst family for R=8,10,12: seed (-R,-R,R-1,-2,R-2,-R) <-> (-R,-(R-2),2,-(R-1),R,-R),
+  pass = 2R^2 - 3R - 3 exactly (101,167,249). So P_4(R) >= 2R^2 - 3R - 3; data R<=12 consistent with P_4(R) <= 2R^2.
+- Fork-tree descent with a frozen row: row can GROW while principal part descends (R=4 route: A sits 2 steps
+  up a fork tree of Q|{1,2,3}; row of 0 grows 4 -> 20 on the way down to the acyclic belt, 28 after belt move).
+  Heuristic: depth ~ loglog R for generic forks (entries square), growth <= product of entries ~ R^2;
+  Kronecker chains: depth <= R/d, linear growth => R^2 again.
+- Printing route of the worst family at R=8.
+- R=8 worst route (pass 101, 37 steps), Kronecker pair {1,2}, outside rows 0 and 3:
+  F_0 (d_0,d_3)=(16,2), A at 0's plateau, z=7 in between-region; inner port of 3 after 3 steps (M=56);
+  switch -> F_1 (d_0,d_3)=(2,2), arrive at OUTER port of 3, z_out=-7; next step z jumps to z_btw=101 and
+  stays for 27 steps (between the two plateaus); z back to -7 at 0's outer port; switch -> F_2 (2,16); B.
+- KEY FORMULAS (b_23=+-2): Pf = 2z - eps*(r_0 ^ r_1). Each fiber has z_out (outside both plateaus, both
+  sides) and z_btw (between plateaus) with |z_btw -+ z_out| ~ d_0 d_1 Delta (Delta = plateau offset) and
+  z_out + z_btw ~ +-Pf (up to O(d_0 d_1)). A rung (port switch) carries z -> -z and swaps inner<->outer.
+  => traversing the between-region of a fiber with small z_out costs ~ |Pf| + |z_out| - d_0 d_1.
+  Worst family: Pf = 2R^2-4R+2, z_out = R-1, d_0 d_1 = 4: 2R^2-3R-3 EXACTLY the observed pass. 
+  A low quiver containing a Kronecker pair has |Pf| <= 2R^2 + 2R => explains coefficient 2.
+- To do: exact formulas for fibers (plateaus, ports, z), tree of fibers; theorem attempt: pass inside a
+  Kronecker flat <= |Pf| + O(R). Check rank-5 R=3 background job.
+- rank 5 R=3 cap 60: 694001 classes, worst pass 45 (twice), 42, 40, 35 (P_4(3)=12). Need cap 150 rerun for robustness.
+- launched rank-5 R=3 cap 160 in background -> out_flood5_R3_c160.txt (cap 60 took 2.5 min)
+- printing rank-5 R=3 pass-45 route
+- rank-5 pass-45 route (200 steps): long periodic stretch [mu4 mu3 mu2 mu0 mu3 mu2]^k: the rank-4 subquiver on
+  {0,2,3,4} (Kronecker pair {2,3}, rows 0 and 4 with adjacent plateaus) returns to itself after 6 steps
+  (a 6-cycle in rank-4 Gamma = cluster modular loop), row of vertex 1 grows LINEARLY (+2 per period) to 45.
+  => rank-5 mechanism = unwrapping cycles of rank-4 cores by a frozen row. Suggests P_n(R) ~ R^(n-2)
+  (P_5: 14, >=45 ~ 1.7 R^3).
+- Memory note saved (quiver-mutation-project.md).
+- Idea: CERTIFIED decision per instance: explore to cap C, then certify every boundary edge by proven
+  "no-return lemmas" (fork lemma, Kronecker outward ray, ...). Unconditional NO-answers when all boundary
+  edges are covered. Need: catalogue of boundary types in rank 4. Test first: do all large non-forks have an
+  entry |b| <= 2 (Lemma B)? and are m=3 fibers between plateaus forks?
+- E7: R=3 classes, cap 120: ALL non-forks with M>=60 have an entry |b|<=2 (hist of min|entry|: 0:23290 1:48584 2:100120). Next: largest M of a non-fork with all |b|>=3, per R.
+- E7b: in classes of seeds with M=R (R=3 all; R=4 sample), every non-fork with all |b|>=3 has M=R exactly
+  (R=3: just 4 quivers, all-3 entries). Conjecture (Lemma A'): "3-abundant non-forks sit at the bottom".
+  Testing a hand-made candidate counterexample: i->k 3, k->j' 3, j'->i 7, k->j 3, i->j 3, j-j' 3.
+- Result of candidate test: (3,3,-7,3,3,+-3) is a 3-abundant NON-fork with M=7, but its class minimum M is 7
+  (it IS a bottom). Its neighbours mu_1, mu_2 are non-forks with a 2 and M=12. So Lemma A' survives:
+  "a 3-abundant non-fork is an M-minimum of its class (bottom)"; all other non-forks contain a small pair.
+- PLAN (2026-11-10, after compaction):
+  (1) read rank-5 R=3 cap-160 result; (2) test sharper conjecture pass <= |Pf| + O(R) in rank 4
+  (print all classes with pass>R + Pf); (3) census of local types of large non-forks (sign pattern, which
+  entries small, non-fork degree) toward a finite list of "generalized fork" families whose closure lemmas
+  can be proven (by hand / SMT) => structure theorem => decidability in rank 4.
+  Whitehead-style view: need "peak reduction above level f(invariants)"; true peaks exist below ~|Pf|.
+- RANK 5, R=3, cap 160 (11.7 min): distinct classes 694000 (one merge vs cap 60), worst pass **70**
+  (seed (-3,-2,-1,2,-3,-2,2,-2,-2,-3) <-> (-3,-2,2,2,-3,-2,2,-2,1,-3)), then 45,45,42,40,35,32,30.
+  So P_5 = 1, 14, >=70 for R=1,2,3: ratio 5 from R=2 to 3 -- cubic (3.4x) or quartic (5.06x)? Unknown.
+  Next: look at the pass-70 route to find the mechanism and build a family in R.
+- Pass-70 route (rank 5, R=3) has 412 steps: several long periodic stages (period-12 words like
+  (mu1 mu3)^3 mu2 (mu1 mu3)^3 mu4 shifting b_01 by -10 per period, b_12 by -+6), i.e. NESTED unwinding:
+  a row grown linearly in one stage sets the number of periods of the next stage. Exponent in rank 5 is
+  unknown (R^3 or R^4). Efficient algorithm must accelerate periodic affine stages (Euclid-style jumps).
+- Now: census of large non-forks in rank 4 (src/e8_census.py): signature = small-pair graph + non-fork degree,
+  and signature transitions along non-fork edges at large M.
+- E8 census (R=3, cap 100, non-forks with M>=40: 242k non-forks total): MANY small-pair patterns occur:
+  most common = Markov triangle (2,2,2 cyclic) + large row (68k; Farey-tree flats), then (1 & 2 disjoint),
+  single 1, (0 & 2 disjoint), single 2, single 0, ... So large non-fork = SMALL CORE I (rank 2 or 3, entries <=2)
+  + LARGE ROWS of outside vertices. Structure near such Q = mutation class of core with frozen rows + port moves.
+  => hierarchy: rank-n infinity looks like lower rank cores with frozen rows.
+- IDEAS recorded:
+  * Peak lemma: pass <= T iff (roughly) no flat component above T with >=2 descending exits that is not
+    reducible; true peaks exist at all scales (Kronecker traversal, z_btw ~ |Pf|) so bounds must be relative.
+  * Fat-vertex contraction: Kronecker pair I -> single vertex; (d_a, d_b, z) behaves like a rank-3 quiver under
+    port moves (d = x+y = #arrows between a and I at a port; |p+q| = d off-plateau). In the R=8 route
+    d-heights are F_0:(16,2) -> F_1:(2,2) -> F_2:(2,16): F_1 is a VALLEY in d-potential although its M is high
+    (offset Delta large). So fibre tree is rooted by d-potential (Euclid/Markov-like), and pass = traversal cost
+    of root fibres ~ |Pf| + |z_out| - d_a d_b. Suggests sharp law: pass <= |Pf| + O(R).
+  * Frozen-row equivalence contains orbit problems of cluster modular groups on tropical points; general-rank
+    decidability may be genuinely hard (cf. Mikhailova: membership in subgroups of F2xF2 undecidable) -- speculative.
+- Next: test pass vs |Pf| law on flood data (print pass-|Pf| stats).
+
+## STOP POINT 2026-11-10 (usage limit reached)
+State: nothing running in background; no code half-edited (flood.cpp untouched since last build).
+Done this segment: E7b journaled; rank-5 R=3 cap-160 result (worst pass 70, 694000 classes);
+pass-70 route inspected (412 steps, nested periodic unwinding); E8 census of large non-forks (src/e8_census.py).
+NOT done / next steps, in order:
+ 1. Pass vs |Pf| test in rank 4: add a dump of all classes with pass > R to src/flood.cpp (after line 87:
+    print pass + seed for every distinct rep), compute Pf = b01*b23 - b02*b13 + b03*b12 in Python, look at
+    max and histogram of pass - |Pf| per R (conjecture: pass <= |Pf| + O(R); Pf=0 classes => linear pass?).
+ 2. Exact theory of Kronecker fibres: (d_a, d_b, z_out, z_btw, Delta); check that the fibre tree is rooted by
+    the d-potential (unique descending port per non-root fibre) on flood data.
+ 3. Rank 5: extract the family behind the pass-70 class and measure growth in R (cubic vs quartic).
+ 4. Final honest report (proven / computed / conjectured).
+
+## Resumed 2026-11-10 (later)
+- Doing step 1: patch flood.cpp with env FLOOD_DUMP=1 -> print "D pass seed wit" for every distinct class with
+  pass > R; then Pf statistics in Python (src/e9_pf.py).
+- E9 (pass vs Pf, R=3..6): conjecture "pass <= |Pf| + O(R)" is FALSE. R=6: worst pass 66 has |Pf|=6; a Pf=0
+  class has pass 51. R=5: worst 45 has Pf=5. So for R<=7 the worst classes use a DIFFERENT mechanism (small Pf),
+  quadratic too (coefficient ~1.8); the Kronecker/Pf family 2R^2-3R-3 only wins from R=8.
+  Next: look at the R=6 pass-66 route and the Pf=0 pass-51 route to identify the second mechanism.
+- R=6 pass-66 route (12 steps): Kronecker pair {1,3}; A=(-6,-6,5,-6,-2,-6) -> 5 steps along the fibre to the
+  port of vertex 0 (row slope d_0=1: (-6,5)->(4,-5)->...->(0,-1)), mu_0 at the port (peak M=66), mirror back to
+  -A = A^op. Row of vertex 2 has slope d_2=12=2R: 6,6,18,30,42,54,66. So pass = 2R^2-R for R=4,5,6 (28,45,66 OK).
+  This is the SINGLE-FIBRE PORT height (port at distance ~R/d_0, other row slope 2R). Question: why does the
+  family A_R=(-R,-R,R-1,-R,-2,-R) not give 2R^2-R=91 at R=7 (flood max 79)? Checking A_R -> -A_R passes.
+- A_R -> -A_R only works for R=3 (pass 3) and R=6 (pass 66) in the family (-R,-R,R-1,-R,-2,-R); the 2R^2-R port
+  mechanism needs arithmetic coincidences; R=4,5 worst seeds are other arrangements. Both mechanisms cap at 2R^2.
+- CORRECTION to "Lemma A'": 3-abundant non-forks are NOT always M-minimal in general: e.g. triangle (2000,501,10^6+5)
+  (rank-3 fork) + 4th vertex attached acyclically with weights 3 is a 3-abundant non-fork far above anything.
+  Phi contains chains where a rank-3 sub-triangle descends Euclid-style while the 4th vertex's row grows
+  ("core large, row small" as well as "core small, row large"). The hierarchy is: Q_I moves in its own
+  rank-|I| graph, rows follow. Experiments with R<=4 seeds did not see this (it needs unbalanced classes).
+- NOTE (rigour): flood over the finite sublevel set {M<=L} is a PROOF for fixed pairs: pass(A,B) exact. So the
+  listed P_4(R) values are rigorous LOWER bounds (computer-assisted); equality is conjectural (cap).
+- Goal (P1): theorem "pass >= 2R^2-3R-3 for the family A_R=(-R,-R,R-1,-2,R-2,-R), B_R=(-R,-(R-2),2,-(R-1),R,-R)"
+  for all R>=7: first check single-class floods for R=7..24, and size of the sublevel component.
+- E10: pass(A_R,B_R) = 2R^2-3R-3 EXACTLY for every R=7..16 (rigorous per R by sublevel flood). Component of A_R
+  in {M<L}: 29..135 quivers (unlabeled), only 7-14 NON-forks (even R: 7,8,9,10,11 for R=8..16; odd: 10..14).
+  => symbolic proof for all R>=7 feasible: list the ~R/2+c non-forks below L as polynomial families in (R,t),
+  check each neighbour is in the list, a fork, or has M>=L. Would give THEOREM: P_4(R) >= 2R^2-3R-3 (R>=7).
+- Before investing: quick literature check (Ervin pre-forks/keys; any rank-4 algorithm known?).
+- Literature check (web): rank-4 mutation equivalence is open; Ervin: no upper bound on pre-forkless part for n=4;
+  Armstrong-Williams–Hirst–Jackson–Lee (2411.04209): mutation-acyclicity decidable for n=4 with weights <=2
+  (computer-assisted) and "no practical algorithms for n>3"; Soukup (2306.03232) NP-hardness for some variants.
+- **NEW DIRECTION (arithmetic / frames)**, written down before any computation:
+  (a) For acyclic B_0: B_t = C_t^T B_0 C_t; c-vectors (Speyer–Thomas) = signed real Schur roots forming an
+      exceptional sequence (+ Hom-orthogonality/sign conditions). So in the Euler lattice L=(Z^n, U_0) (U_0 unitriangular,
+      B_0 = antisymmetrisation) a seed with quiver B' gives a basis whose Gram matrix is the unitriangular U'(B',pi)
+      (entries -b' in the exceptional order pi). All bases with a given Gram matrix form a TORSOR under Aut(L)
+      = integral isometries of the non-symmetric form, which commute with the Coxeter transformation
+      c = -U^{-1}U^T => Aut(L) is tiny (units u of Z[c] with u*ubar=1; virtually <c> when c has eigenvalues
+      lambda, 1/lambda, e^{+-i theta}, e.g. rank 4 Lorentzian). c = tau preserves quivers.
+      => B' in Mut(B_0) iff one of FINITELY many (mod c) isometries has columns = real roots with S–T sign
+      conditions (Igusa–Schiffler: unitriangular basis of real roots <=> exceptional sequence). Decidable
+      (Grunewald–Segal for the isometry problem / lattice-point enumeration in a fundamental domain of c).
+      Candidate acyclic B_0 for a mutation-acyclicity test: finitely many by the Alexander/Markov-type invariant.
+  (b) For totally proper classes (Fomin–Neville COQs): mutation of a proper COQ at v = braid-type move in a FIXED
+      bilinear lattice L=(Z^n,U): cut cyclic order at v: (v, B.., A..) [out-nbrs B before in-nbrs A];
+      e_b' = e_b - chi(e_v,e_b) e_v, new order (B', v, A). Rotation (last -> first) = left mutation through e_n.
+      So seeds <-> unitriangular bases ("frames") of L; seeds with quiver B' sit inside a torsor of Aut(L).
+      => cluster modular group embeds in Aut(L) x finite (virtually abelian, small rank).
+  (c) ANCHORED DESCENT idea: the arithmetic gives finitely many candidate target frames g (mod c); then decide
+      realisability of g by descending the size of the relative frame g_t^{-1} g (Euclid-like, anchored — unlike
+      M(B_t) it does not suffer from humps). Conjecture D': for seeds t != t' some mutation at t decreases
+      |g_t^{-1} g_t'| (true for surfaces (Mosher), rank 2). If true: efficient algorithm (poly in log entries
+      with acceleration on linear stages).
+  Plan: E11 = implement proper cyclic orders, U, Alexander polynomial; check total properness and invariance on
+  R=3 flood classes; count collisions of invariants between distinct classes. E12 = frames + descent test.
+- E11 result (R=2 cap 30; R=3 cap 40), with MY naive properness test (every 2-path a->v->b clockwise):
+  R=3: 1117 classes; 238 contain a quiver with no proper order; 582 mutation-acyclic (none of those has a non-proper quiver: consistent
+  with Neville's theorem); BUT 93 quivers have several "proper" orders with different Alexander polys and 116 fully-proper classes
+  have >1 Alexander value => my definition is too weak or "has a proper order" != "totally proper" (order must be transported by mutation).
+  Among classes with one Alexander value: 763 classes, 412 distinct polys (collisions up to size 10; Q vs Q^op is one source).
+- User says arXiv .tex sources can be downloaded. PLAN: fetch 2406.03604 (COQ), 2409.17832 (totally proper), 1203.0277 (Speyer–Thomas)
+  into scratchpad dirs; read exact definitions (proper vertex, wiggle, COQ mutation, what is conjectured about congruence of U).
+- THEORY NOTES (thinking, unverified):
+  * product of reflections in a basis with unitriangular Gram U' is automatically c = -U^{-1}U^T (in right convention), so
+    g in X(U') = {g: g^T U_0 g = U'} has columns forming an exceptional sequence iff columns are real roots (Igusa–Schiffler, Hubery–Krause).
+  * tau acts on windows by c => realisable set is c-stable; cluster automorphism group of wild acyclic = tau^Z x Aut(Q) (ASS)
+    => realisable g = finitely many c-orbits.
+  * If the symmetrised form is LORENTZIAN (signature (n-1,1)): c is loxodromic, centraliser in the discrete group O(L) is virtually <c>
+    => X(U')/<c> FINITE and effectively enumerable (normalise g y'^+ = a y^+ with 1<=|a|<lambda; rest compact).
+    ==> membership in Mut(B_0) decidable for acyclic B_0 with Lorentzian Tits form (any rank), and mutation-acyclicity decidable when the
+    form of U' is Lorentzian (candidate acyclic B_0 have bounded entries: n - tr(U^{-1}U^T) = sum P_ij A_ij >= sum a_ij^2).
+    Non-Lorentzian (e.g. path with weights >=4 in rank 4: signature (2,2)): Aut(U_0) can have rank 2; need extra finiteness argument.
+  * Complexity: finding g = similarity of integer matrices + relative norm equation (principal ideal problem flavour) -> decidable, not efficient.
+    Efficient route would be "anchored descent" (size of relative frame decreases) once the frame is known.
+  * TESTS to run (E12): BFS seeds of acyclic B_0 with C-matrices; check C^T U_0 C unitriangular for the proper order; for seeds with equal
+    labelled quiver check C_t' C_t^{-1} in <c> x Aut; test descent: every non-initial seed has a neighbour with smaller |C|_1 (or |G|_1).
+- Read COQ paper source (2406.03604, scratchpad/ax_coq/COQ-9.tex). Facts:
+  * proper COQ = every vertex proper in SOME wiggle-equivalent ordering (not one ordering for all) -> my proper_orders is right only
+    for complete quivers; totally proper = whole proper-mutation class proper (ordering transported), unique if it exists.
+  * They state: "not aware of algorithms for detecting integral congruence"; OPEN Problem: is the integral congruence class of the
+    unipotent companion a complete invariant for totally proper COQs?  OPEN Problem: can a signed-braid orbit contain >1 mutation
+    class of totally proper quivers?  n=3: braid orbit <=> mutation equivalence (their Thm).
+  * Their rank-4 "collision": Q1 = [0,-2,-18,21; 2,0,-13,-9; 18,13,0,-6; -21,9,6,0], Q2 = [0,-2,-9,23; 2,0,-15,-10; 9,15,0,-6; -23,10,6,0]
+    mutation-inequivalent, both totally proper, cosquares U^{-T}U conjugate in GL_4(Z) (Magma; conjugator has thousands of digits).
+    Whether U_Q1 ~ U_Q2 (integral congruence) is not decided there.
+- IDEA (E13): decide integral congruence for that pair by number theory:
+  K = Q[x]/(charpoly of cosquare C), sigma: x -> 1/x, F = fixed field. Z^4 with C_i  <->  fractional ideal I_i; form chi_i(a,b) = Tr(kappa_i sigma(a) b).
+  U_1 ~ U_2 over Z  <=>  exists alpha: alpha I_2 = I_1 and alpha sigma(alpha) = kappa_2/kappa_1.
+  Given one alpha_0 (conjugacy), need s = kappa_2/(kappa_1 N(alpha_0)) in N_{K/F}(units of multiplier ring).  Finite test in unit groups
+  (PARI/GP: bnfinit, bnfisprincipal, units; logs for huge elements).  If congruent -> counterexample to their Problem; if not -> the
+  first rigorous non-congruence + a practical congruence algorithm (regular semisimple case).
+  Next: get PARI via nix; verify cosquare convention against their displayed matrices.
+- E13 first run (PARI 2.17.3 via nix: /nix/store/qxdqx3jxxnq687hcs9x7kxfhhshhg7jx-pari-2.17.3/bin/gp; script src/e13_congruence.gp):
+  cosquares reproduce the paper's matrices (convention U = I + strict upper of displayed B).
+  f = x^4 - 3701x^3 + 186329x^2 - 3701x + 1 irreducible, K TOTALLY REAL (signature (4,0)) => unit rank 3 (my script assumed 2: lattice
+  test was malformed), class group [2,2], index [O_K:Z[x]] = 423 but both lattices are O_K-ideals; I1/I2 principal; alpha_0 has ~450 digits;
+  s = kappa_2/(kappa_1 N(alpha_0)) has unit exponents [0,2,0,0] = those of N(fu2) => s = N(fu2) => CONGRUENT (if script right).
+  !! Potential answer (negative) to the Fomin–Neville Problem "is integral congruence class of U a complete invariant for totally proper COQs".
+  MUST VERIFY by explicit certificate: g = alpha(C1) Kr1 Kr2^{-1} with alpha = alpha_0 * fu2; check g integral, det ±1, g^T U1 g = U2
+  (independently in Python big ints). Also re-verify Q1 !~ Q2 (finite forkless parts) and total properness with my own code.
+- E13 RESULT (2026-11-10): fixed script (general unit rank, explicit certificate). For the Fomin–Neville 4-vertex pair:
+  unit rank 3, s = N(fu_2); alpha = alpha_0*fu_2; g = alpha(C1) Kr1 Kr2^{-1} is INTEGRAL, det 1, g^T U1 g = U2 (checked in gp);
+  entries up to 433 digits. Certificate saved: out_e13_FN_certificate.txt.
+  => U1, U2 integrally congruent although Q1 !~ Q2 (paper) and both totally proper (paper) => NEGATIVE answer to their Problem
+  (rem:conj-class-for-tp-determines-mut-class), modulo independent verification.
+  PLAN now: (1) independent Python big-int check of the certificate; (2) own-code check Q1 !~ Q2 (forkless part finite; tree argument)
+  and total properness on the forkless part (transport proper order, all vertices proper); (3) search for a SMALL counterexample among
+  mutation-acyclic classes (acyclic quivers up to reflections; Euler forms isometric but not reflection-equivalent);
+  (4) braid-orbit question for the pair; (5) final report + memory update.
+- certificate independently verified in Python (src/e13_verify.py): det g = 1, g^T U1 g == U2 True. Next: re-read paper lines 6945-7030 for exact claims; own-code inequivalence check.
+- plan: grep paper for the fork/vortex-free total properness statements; then write src/e13_forkless.py (non-fork BFS for Q1,Q2; canonical comparison; transport proper orders).
+- writing src/e13_forkless.py: labelled non-fork BFS from Q1 and Q2 (fork test = qm.fork_points), check complete + vortex-free + proper order + transport of order under proper mutation; compare canonical forms.
+- OWN-CODE CHECK (src/e13_forkless.py): Q1 and Q2 each have a 4-element forkless part (path of 4 non-forks, 10 fork neighbours each whose
+  point of return = mutated vertex), all complete, abundant, vortex-free, unique proper cyclic order, proper mutation transports the order;
+  forkless parts disjoint (also up to opposite) => Q1 !~ Q2 (Warkentin tree argument), totally proper by FN Thm th:completeVF.
+  ==> VERIFIED: U_{Q1} ~ U_{Q2} integrally congruent, Q1, Q2 totally proper and mutation-inequivalent. Negative answer to FN Problem
+  rem:conj-class-for-tp-determines-mut-class.
+- NOTE: explicit g cannot be small: Aut(U1) = norm-one units, rank 2, regulator of K ~1.4e8 => logs of generators in the thousands.
+  (could minimise over the coset by a 2-dim CVP in log space; to do if cheap.)
+- NEXT (E14): second FN Problem (problem:braid-orbit-totally-proper): is U2 in the B_4^± orbit of U1? Flood the braid orbit of U1 by
+  max-entry level (C++; state = 6 upper entries mod 8 sign patterns; moves sigma_i^{±1}); targets = companions of the 4 non-forks of Q2's
+  class with all 4 cuts. Braid move: (e_i,e_{i+1}) -> (e_{i+1} - u e_i, e_i), u = U_{i,i+1}; inverse (e_{i+1}, e_i - u e_{i+1}).
+  Path, if any, must be long (frame entries ~10^400): flood by level does not care about length, only about the cap.
+- THEN (E15): census of acyclic rank-4 quivers up to reflections with equal Coxeter polynomial -> congruence tests -> small counterexample?
+- braidflood sanity: orbit of U1 under cap 300 has only 162 nodes (sparse!) -> rewrite with priority queue + int64/__int128 so caps up to 1e15 are possible.
+- braidflood v2 sanity OK (all 16 companions of Q1's class reached by level 123; orbit size ~0.84*L). Now run U1 -> targets of Q2 class, cap 1e7 then higher.
+- E14 result so far: braid orbit of U1 flooded to cap 1e7 (8.3M nodes, count ~0.83*L): NO companion of Q2's class found.
+  Evidence that U2 is congruent to U1 but NOT in its B_4^± orbit (so this pair does not settle FN's second Problem; braid orbit strictly
+  finer than congruence here).
+- IDEA (E14b, rigorous non-membership test): frames mod m. Orbit of I under B_4^± acting on X_m = {g in GL_4(Z/m): g^T U1 g unitriangular}
+  (g -> g*E_i(u), u = (g^T U1 g)_{i,i+1}; sign flips) is finite (|X_m| ~ m^6). If U2 in orbit over Z then some frame a*g0, a in Aut(U1),
+  lies in the orbit, hence its reduction is in Orb_m. Aut(U1) = <-1, C1, A3 = fu_3(C1)> (norm-one units: N(fu_1)=N(fu_3)=1, fu_1 = x^-1).
+  If Orb_m ∩ (Aut(U1) g0 mod m) is empty for some m => PROOF that U2 is not in the braid orbit. Export C1, A3, g0 from gp; BFS in Python.
+- gp export done (out_e14_aut.txt): Aut(U1) = <-1, C1, A3>, A3 = fu_3(C1) has entries with up to 9995 digits (!), C1 4 digits.
+  Now src/e14b_modm.py: BFS orbit of I mod m (states = frames mod column signs), compare with coset {C1^k A3^l g0}.
+- E14b result: mod m = 2,3,4,5,7,8,9: mod-m braid orbit of the standard frame CONTAINS the whole coset Aut(U1) g0 -> no congruence
+  obstruction; non-membership of U2 in the braid orbit of U1 stays "computational evidence up to cap 1e7" only.
+- THEORY NOTES (thinking, 2026-11-10):
+  * C-matrix realisability = 2-term simple-minded collection: columns = -[Y_j] (first, in exceptional order) then +[X_i]; conditions:
+    real Schur roots, unitriangular Gram (=> product of reflections = c => exceptional by Hubery–Krause/Igusa–Schiffler),
+    U' entries within the Y-block and within the X-block <= 0 (Hom-orthogonality), signs of columns. Along a c-orbit a transjective column
+    changes sign exactly once, a regular one never => realisable k form an interval.
+  * Lorentzian case: Aut(U_0) = centraliser-type group, virtually <c> (c loxodromic, discrete group) => finitely many c-orbits to test.
+  * (2,2) case: Aut(U_0) has rank 2; positivity of columns confines a = c^k b^l to the two sectors where the Perron eigenvectors y^± dominate
+    (other eigenvectors of c have mixed signs since killed by the positive left eigenvector) but those sectors are infinite: need the
+    real-root condition to cut down -> no effective bound yet.  Recursion idea: after a tau-shift a cluster-tilting object with a
+    transjective summand contains P_i[1] => reduces to rank n-1 with one frozen vertex; purely regular tilting objects (Baer) remain.
+  * NEW QUESTION (cheap, maybe striking): Q^op has Euler matrix U^T. For acyclic Q not reflection-equivalent to Q^op (rank 3 with
+    distinct weights!) is U integrally congruent to U^T? If yes: a RANK-3 (tiny) counterexample to the FN Problem. Over fields A ~ A^T always.
+    Test by brute force (E15a) before the rank-4 census (E15).
+- E15a result (brute force, box 25): rank 3 acyclic (x,y,z): E ~ E^T found only when Q ~ Q^op anyway ((1,2,0),(1,2,1),(1,1,2));
+  for distinct weights ((1,2,3),(2,3,4),(2,3,5),(3,4,5), all rotations) no frame in the box. No rank-3 counterexample (not a proof).
+- E15 plan: rank-4 acyclic census, weights <= W. (a) braid-orbit flood from each reflection class, dump acyclic-type states
+  (some sign pattern makes all strict-upper entries <= 0), map to reflection classes: two classes in one B_4^± orbit would answer
+  FN's SECOND problem (mutation-acyclic => totally proper). (b) congruence tests inside Coxeter-polynomial buckets (gp when irreducible).
+- E15(a) W=2 cap 30: 100 reflection classes, no capped braid orbit meets 2 classes. Running W=2 cap 150, W=3 cap 80 (background-safe timeouts).
+- E15(a) results: W=2 (100 classes) cap 3000, W=3 (631 classes) cap 400: NO capped B_4^± orbit meets two reflection classes
+  (max orbit 584k nodes). Supports "braid orbit separates mutation-acyclic classes" (FN second Problem: no counterexample here).
+- E15(b) now: bucket classes by Coxeter polynomial, run number-theoretic congruence test on pairs (irreducible case), generalise gp
+  code: congrU(U1,U2), arbitrary cyclic vector, iferr wrappers. Q vs Q^op (U vs U^T) pairs are included automatically.
+- E15(b) W=2 gp run in background (task bx7xv4en1; output out_e15b_W2.txt); slow (>10 min?) - check which bucket is slow.
+- USER (2026-11-10 evening): 'please continue to work on this throughout the night' -> keep going autonomously; journal as I go.
+- STOPPED HERE (usage limit reached, 2026-11-10). State:
+  * DONE+VERIFIED: FN 4-vertex pair has integrally congruent unipotent companions (certificate out_e13_FN_certificate.txt, checked in
+    gp and src/e13_verify.py); own-code check of inequivalence + total properness (src/e13_forkless.py).
+  * E14: U2 not found in B_4^± orbit of U1 up to cap 1e7; no mod-m obstruction for m<=9 (evidence only).
+  * E15(a): acyclic rank-4 census W<=2 (cap 3000), W<=3 (cap 400): no braid orbit meets two reflection classes.
+  * E15(b) W=2 UNFINISHED/UNRELIABLE: out_e15b_W2.txt has 2 'unhandled(-2)' pairs (an error inside congrU, cause not diagnosed) and
+    the final summary line must be re-read; the run was very slow (a bnfisprincipal blew the stack to 4GB) -> needs debugging.
+  * TODO: debug E15(b); W=3 buckets; E12 frame checks; write-up of Lorentzian decidability sketch; final report; memory update done.
+
+## 2026-11-11 — resumed
+- Plan: (1) debug E15(b) (errors inside congrU on 2 pairs; slowness); (2) W=3 buckets; (3) E12 frame checks; (4) Lorentzian
+  decidability: test implementation; (5) final report.
+- E15(b) bug found: "s not a unit" for [0,0,2,1,1,1] vs [1,0,1,1,1,1]. Cause: my check "lattice is an O_K-ideal" was vacuous
+  (idealhnf on a square matrix ASSUMES a Z-basis of an ideal). Here index[O_K:Z[x]]=8 and the lattice has non-maximal multiplier ring.
+- FIX (congrU v3, general multiplier ring, f irreducible): It_i = O_K*Lambda_i; alpha_0 with alpha_0 It_2 = It_1 (else not congruent);
+  candidates alpha = alpha_0*u, u in O_K^×. BFS the (finite) orbit of Lambda_2 under O_K^× (generators fu_j^{±1}, zeta), transversal +
+  Schreier generators of H = Stab(Lambda_2) = O^×. Need T = alpha_0^{-1} Lambda_1 in the orbit (via u_0), then h in H with
+  N(h) = s0 = kappa_2/(kappa_1 N(alpha_0 u_0)) (s0 is a unit of O by unimodularity) -> integer lattice membership. Certificate verified at the end.
+- congrU v3 works: FN pair still congruent (certificate), the two W=2 pairs now decided NOT congruent. Rerunning W=2, then W=3 buckets.
+- E15(b) RESULTS: W=2: 100 classes, 28 buckets, 32 pairs: 23 NOT congruent, 9 unhandled (reducible f), 0 congruent.
+  W=3: 631 classes, 199 buckets (180 irreducible), 457 pairs: 410 NOT congruent, 47 unhandled, 0 congruent.
+  => for small acyclic rank-4 quivers the congruence class of the Euler form separates reflection classes in every decided case
+  (in particular U !~ U^T when Q !~ Q^op). The FN counterexample lives in the non-mutation-acyclic, totally real (2,2) world.
+- Running W=4, W=5 in background (out_e15b_W4.txt, out_e15b_W5.txt). Then: local (mod m) tests + box search for the reducible pairs.
+- (resume) checking W=4/W=5 background census outputs; next: reducible-f pairs via local/box tests.
+- !!! W=4 census: "classes 2625 buckets 854 (797 irreducible) pairs 2600 congruent 10 not congruent 2401 unhandled 189".
+  10 CONGRUENT pairs of acyclic rank-4 quivers in different reflection classes -> inspect, verify independently.
+- Analysis of first W=4 congruent pair a=[0,1,3,4,1,1], b=[0,1,4,3,1,1]: same underlying weighted graph (relabel 0<->1, 2<->3),
+  orientations differ; by hand: relabelled Q_a -> flip sink 2, flip sink 3 -> exactly Q_b^op. So Q_a ~ Q_b^op and the congruence says
+  U_b ~ U_b^T over Z while Q_b !~ Q_b^op (Pretzel flow invariants (+1,+1) vs (-1,-1), trivial weighted-graph automorphism group).
+  TYPE (B) counterexample: acyclic Q with Euler form integrally congruent to its transpose but Q not mutation equivalent to Q^op.
+  g tiny (entries <= 7): human-checkable. TODO: check all 10 (and the 66 at W=5) are of type "Q vs Q^op"; check what FN say about Q^op.
+- reading COQ-9.tex sec:opposite (lines 5316-5530) to see what FN say about Q vs Q^opp and transposes
+- FN paper sec:opposite: they know rank-3 cyclic {4,5,7} has cosquare ~ transpose with Q !~ Q^opp; Remark: no acyclic 3-vertex example known. So type (B) = known caveat ('up to opposites'), my acyclic rank-4 examples are new instances; must check whether ALL W<=5 congruent pairs are of opposite type (script e16_opptype.py).
+- !!!! W=5 census (still running): besides 72 opposite-type pairs there are 11 GENUINE pairs (not same class, not opposite), e.g.
+  a=(0,0,3,5,0,5) [tree: 1-5->2-5->3<-3-0] vs b=(0,0,3,5,1,3) [triangle 1,2,3 weights 5,1,3 + pendant 0->3 x3]: different underlying graphs,
+  certificates verified in Python (e16_opptype.py). Acyclic => totally proper (to check in FN) and CK2 => not mutation equivalent.
+  MUST double check sign convention of the unipotent companion (I - N(a) vs I + N(a) are not congruent by signs unless bipartite):
+  look at coq.py unip + paper definition.
+- reading COQ-9.tex def of unipotent companion (1680-1760) and coq.py
+- checking paper's sign convention for b_ij and 'proper' (grep exchange matrix def, proper vertex def)
+- reading lines 222-236, 625-680, 2200-2215 of COQ-9.tex for conventions
+- conventions confirmed: b_ij>0 <=> i->j, U_ij=-b_ij (i<j), proper = every i->j->k clockwise; acyclic+topological order => U = I - N(a) (Euler form). Now grep 'acyclic' + 'totally proper' statements.
+- FN line 8746 cites "Mutation-acyclic quivers are totally proper" (Neville). So acyclic census pairs are totally proper COQs. 
+  GENUINE collisions at W=5 are therefore small counterexamples to the congruence Problem (even up to opposites), human-checkable.
+- NEXT: (1) are these pairs in one B_4^± orbit? (braidflood with targets) -> would answer FN's SECOND problem positively.
+  (2) wait for W=5 census to finish; list all genuine pairs with g; find the smallest; write note.
+- running braidflood from U_a (a=(0,0,3,5,0,5)) with targets b=(0,0,3,5,1,3),(0,0,3,5,3,1), cap 1e5
+- braidflood: U_b NOT in B_4^± orbit of U_a up to cap 1e5 (3344 nodes). Re-reading FN eg:9-vertex-trees + collision remark to state novelty accurately.
+- FN Example eg:9-vertex-trees: three pairs of 9-vertex tree quivers have GL-conjugate cosquares; "We do not know whether these quivers are
+  distinguished ... by the integral congruence classes of their unipotent companions". => second target: decide congruence for those
+  three pairs (f reducible/cyclotomic factors, maybe non-semisimple => need extension of the method). Reading the figure source now.
+- PLAN E17 (general congruence test, semisimple reducible case). V = (+) V_p over irreducible factors p of charpoly(C), chi-orthogonal.
+  * p = x-1: V_1 = ker B, chi symmetric there; if definite: qfisom/qfauto (finite). (trees: chi(v,v)=|v|^2 on ker Adj => definite)
+  * p self-reciprocal deg>=2 mult 1: number field component (Lambda_j in K_j, kappa_j), isometries = alpha_j* . Aut_j,
+    Aut_j = {h in Stab(Lambda_j) : h sigma(h) = 1} (kernel of norm on Schreier generators' exponent lattice).
+  * glue: L_(+) = (+) (L cap V_p) subset L, index N. Gamma = prod Aut_j x Aut(G) acts on subgroups of (1/N)L_(+)/L_(+) = (Z/N)^n;
+    BFS orbit of L^(2) (mod N), look for phi_0^{-1} L^(1). Found => certificate g = phi_0*gamma (verified exactly). Not found => not congruent
+    (rigorous modulo bnf GRH unless bnfcertify).
+  Targets: FN's three 9-vertex tree pairs (open question in their Example eg:9-vertex-trees), and the reducible census pairs.
+- viewing rest of e13_congruence.gp (lines 60-110) to reuse in e17
+- wrote src/e17_congr_general.gp (congrG). Testing: FN pair, a W5 genuine pair, and reducible census pairs.
+- congrG tests OK: FN pair congruent (433 digits), W5 genuine pair congruent (same g), reducible examples decided (T3: symmetric parts differ;
+  T4: glue orbit excludes), self-test finds isometry.
+- E17a: FN's three 9-vertex tree pairs (Figure 9-vertex-trees-3). Encoding (path vertices 1..k, extra after):
+  pair1: L = star centre c with 3 leaves + arm of length 5;  R = path of 6 with pendants at positions 2,4,5.
+  pair2: L = path of 6, at vertex 2: a pendant and a 2-branch;  R = path of 6 with pendants at 3,4,5.
+  pair3: L = path of 5, at vertex 2: a pendant and a 3-branch;  R = path 1-2-3-4-5-6 with pendant at 2 and a 2-branch at 3.
+- E17a results: pair1 NOT congruent (definite ternary lattices ker B differ) ; pair2 NOT congruent (norm equation in degree-8 component,
+  bnfcertify on); pair3: my encoding of the right tree has a different Alexander polynomial than the paper states -> find which 9-vertex
+  tree is cospectral to the left one (script e17b_trees9.py: enumerate 47 trees, group by Coxeter/Alexander polynomial).
+- e17b_trees9.py: 47 trees, 5 collision pairs (matches FN). Pair 3's right tree in the TeX figure (as I parse it) is not the tree cospectral
+  to the left one; the unique cospectral partner is B = centre with branches (v+2 leaves),(v+2 leaves),(path of 2). Using B.
+  Rerunning pair 3 with B, plus the two other collision pairs (FN: cosquares not conjugate) as sanity checks.
+- E17a/b RESULT: all five 9-vertex tree collision pairs are NOT integrally congruent (bnfcertify on):
+  FN pair A (t-1)^3*sextic: definite ternary lattice (ker B, chi) differs; FN pair B (octic): unit norm equation unsolvable;
+  FN pair C ((t^4+2t^3+2t+1)(t^2+1)(t-1)^3): definite ternary lattice differs. => answers the question in FN Example eg:9-vertex-trees:
+  YES, these tree quivers are distinguished by the integral congruence class of U.
+- Observation: U unimodular "Seifert matrix"; cosquare = monodromy, Alexander module; congruence class = isometric structure / Blanchfield form
+  (Levine, Trotter, Stoltzfus, Bayer-Fluckiger). Levine-Tristram signatures sign((1-w)U+(1-conj w)U^T) are real congruence invariants.
+- Now: independent cross-checks of the negative answers: (i) Gram matrices of ker Adj lattices for pairs A, C; (ii) Levine-Tristram
+  signature functions for pair B (if they differ: elementary proof over R).
+- cross-checks: pair A kernel lattices [[2,1,1],[1,2,1],[1,1,4]] vs [[2,0,1],[0,2,0],[1,0,3]] (norm-2 pairs 3 vs 2) ; pair C
+  [[2,1,1],[1,3,1],[1,1,3]] vs [[2,0,-1],[0,2,-1],[-1,-1,4]] (norm-2 pairs 1 vs 2) => elementary proofs. Pair B: kernel lattices both <2>,
+  Levine-Tristram signatures equal => obstruction is arithmetic (unit norm equation in the degree-8 field). Looking at it in detail
+  (is s a norm of a unit of O_K? of an element? local obstruction?) for an independent check.
+- pair B field: disc -2^18*7*17^2, Z[x] maximal, h=1, signature (2,3), units: N(fu_1)=1, N(fu_j)=fu_j^2 (j=2,3,4), s = -fu_2^2*fu_4 (exps [0,2,0,1,1]).
+  Both lattices principal O_K-ideals => invariant is class of kappa in O_{K+}^x / N(O_K^x). Checking local norm conditions (nfhilbert of s vs y^2-4
+  over K+ at primes above 2, 7) to see whether there is a p-adic (elementary) obstruction or a same-genus phenomenon.
+- pair B: s = -fu_4^{-1} (mod norms), totally positive, but NOT a norm from K even as an element: Hilbert symbol (s, y^2-4) = -1 at the prime
+  over 2 and at one prime over 7. => U_L, U_R of pair B are not congruent even over Q_7 / Q_2 (hence not over Q).
+  Independent elementary check to try: Hasse invariants of the symmetric parts U+U^T (= 2I - Adj for trees) at p=2,7.
+- pair B: Tits forms U+U^T (det -28, sign (8,1)) have Hasse invariants at (2,3,7,17): [1,1,1,1] vs [-1,1,-1,1] => not rationally equivalent
+  => elementary proof that pair B is not congruent (independent of the number field code). TODO python cross-check (e17_verify_trees.py).
+- reading FN Remark rem:congruence-AB to see what they say about congruence classes of A=U+U^T and B.
+- FN Remark rem:congruence-AB: they say congruence classes of A_Q, B_Q retain much less info than U_Q. (Note: for tree pair B the Tits form A=U+U^T alone already separates over Q.)
+- now: check W=5 census status (gp pid 198363), rerun e16_opptype on out_e15b_W5.txt.
+- W=5 census FINISHED: classes 8345, buckets>=2: 2595 (irreducible f: 2480), pairs 11356, congruent 93 (82 opp-type, 11 GENUINE, all certs re-verified in python), not congruent 10710, unhandled 553.
+  genuine families (up to opposite): {(0,0,3,5,0,5),(0,0,3,5,1,3)}, {(0,0,4,5,0,5),(0,0,4,5,1,3)}, {(0,1,4,5,5,0),(0,1,4,4,1,3)}, {(0,3,4,5,1,1),(0,1,5,4,3,1),(1,0,3,5,0,2)}, {(0,2,5,5,4,0),(1,2,4,4,0,1)}
+- next: decide the unhandled pairs with congrG (script e17c_unhandled.py -> gp). First look at return codes -1/-2 and the output line format.
+- reading e15b_gen.py to write the congrG variant
+- writing src/e17c_gen.py: reruns 'unhandled' census pairs with congrG (iferr -> -2); output out_e17c_W<k>.txt
+- e17c W2: 9/9 not congruent; W3: 47/47 not congruent (congrG; fast - spot check verbose). running W4, W5.
+- e17c W4: 189/189 not congruent. W5: 1 congruent, 532 not, 20 unhandled -> inspect.
+- W5 e17c: new CONGRUENT [0,2,4,5,1,1]~[0,1,5,4,2,1] f=(x^2+4x+1)(x^2+52x+1), small g (2 digits) -> classify opp/genuine with e16.
+  unhandled(-1): 11 pairs with f=(x+1)^2*(quadratic): non-semisimple Jordan block J_2(-1). Plan: add case to congrG:
+     V=ker(C+1)^2 rank 2, form M = S + A, S sym rank 1, A skew nondeg; adapted basis (k,k') with k = ker S: M' = [[0,a],[-a,c]];
+     invariants (|a|, c); isometry group = <-1, [[1,1],[0,1]]> (in adapted basis).
+  unhandled(-2): 10 pairs irreducible f, error inside congrU/congrG -> find the error.
+- new congruent W5 pair is opp-type. t18 error was stack (no parisizemax in test); rerun with parisizemax to see the real -2 error
+- bnfisprincipal overflows instantly even at 8GB for f=x^4+237x^3-251x^2+237x+1: suspect huge regulator; check bnf.reg/no and compact-representation flag
+- field has h=924, reg 60, small units; so overflow is elsewhere (non-maximal order? bad idealhnf input?) -> read compiso
+- debug: call bnfisprincipal(bnf,J,0) first (class only) then generator; test on failing pair
+- cause of -2: bnfisprincipal(bnf,J,3) overflows when J is NOT principal with big class group (h=924; class of J = 836 mod 924). Fix: test class with flag 0 first. Patch compiso in e17 (and congrU in e13 for consistency).
+- patch e13 too (variable r); then rerun e17c W5 and add J_2(-1) case
+- adding J_2(-1) case to congrG (function j2neg(U,C) returns [B', a, c])
+- W5 unhandled now fully decided by congrG: 3 congruent / 550 not / 0 unhandled. classify the 3.
+- COMPLETE W<=5 acyclic rank-4 census (after congrG): 8345 reflection classes; 11356 pairs with equal Alexander polynomial; 96 congruent (85 opposite-type, 11 genuine), 11260 not congruent, 0 undecided.
+  (bugfix: bnfisprincipal flag 3 overflowed on non-principal J with h=924 -> test class first. new case J_2(-1) in congrG.)
+- IDEA (E18) "Theorem A": for ACYCLIC Q_a, Q_b: U_b in B_n^± orbit of U_a  ==>  Q_a, Q_b reflection-equivalent (so mutation equivalent).
+  Proof sketch: (1) transitivity of braid group on complete exceptional sequences of kQ_a (Crawley-Boevey, Ringel) => U_b = Gram matrix of a complete
+  exceptional sequence F in D^b(kQ_a) with chi(F_i,F_j) = -b_ij <= 0 (i<j).  (2) hereditary => Hom^*(F_i,F_j) in ONE degree d_ij, odd if b_ij != 0.
+  (3) parity => A_inf Ext-algebra E of +F_i is formal with rad^2=0 (every m_r lands in even degree, E_ij is in odd degree).
+  (4) Koszul dual = graded path algebra Lambda of Q_b with arrows in even degrees, zero differential; D^b(kQ_a) = perf(Lambda).
+  (5) if the degree cocycle on the graph of Q_b is nontrivial: after source/sink reflection moves (preserve everything) a chordless cycle has unique
+      source s / sink t and two directed paths s->t of different degree => exceptional pair of projectives with Hom^* in two degrees: impossible in hereditary.
+      so cocycle trivial => Lambda = kQ_b ungraded => D^b(kQ_a) = D^b(kQ_b)  (6) Happel => reflections.
+  Consequences: (a) congruent-but-inequivalent acyclic pairs are NOT in one braid orbit (braid orbit strictly finer than congruence class);
+  (b) a B_n^± orbit contains at most one mutation class of mutation-acyclic quivers (partial NO to FN Problem 2), given FN's thm that proper mutations stay in orbit.
+  Also noted: braid-orbit invariant = reflection group W=<s_{e_i}> in GL_n(Z); for genuine pair W_a right-angled, W_b has order-3 element => quick proof not same orbit.
+  TODO: check FN's definition of the B_n^± action and what they already say about exceptional sequences/acyclic case.
+- reading FN sec:bondal (lines 7422-7500) and sec:bondal-to-proper-mut (7849-8070) for the definition of the B_n^± action and Problem 2 context
+- FN def:Bn-action: sigma_k(U) = G U G^T, G = s_k(I - u_{k,k+1}E_{k+1,k}) = Gram of (.., e_{k+1}-u e_k, e_k, ..) = K_0 shadow of left mutation. OK. Now read B^± def and Problem 2 context.
+- reading FN: def of B_n^± (rho_i), Prop pr:B-orbit-of-COQ, Cor cor:braid-orbit-via-mut
+- FN framework checked: B_n^± = B_n x| {±1}^n, sigma_k = lattice mutation; Problem 2 as stated; Cor: B^± orbit = proper mutations+reversals+wiggles. Theorem A applies verbatim.
+  refined proof notes: Step 1 needs only existence of mutations (induct on braid word; signs via rho_i). Step 4 w/o Koszul duality: E = R+V trivial A_inf (parity),
+  Lambda = graded path algebra with arrow degrees 1-d_ij (even), its simples have the same A_inf Ext-algebra => D^b(kQ_a) = perf(Lambda), F_i <-> S_i.
+  Step 5: cocycle class [d-1] in H^1(graph) is invariant under source-reflection move (F_1 -> end, others L_{F_1}); nontrivial => chordless cycle Z with nonzero sum;
+  inside thick(F_Z) = D^b(H_Z) flip to unique source/sink => projectives P_s,P_t of Lambda_Z: Hom^* in two degrees, contradiction (exceptional pairs in hereditary: one degree).
+- SANITY TEST plan (E18a): braidflood from small acyclic U_a (rank 4, non-tree), dump all 'obtuse' orbit elements (exists sign vector making all u_ij <= 0),
+  check each is the Euler matrix of a reflection of Q_a (same weighted graph + flip-equivalent). Look at braidflood.cpp first.
+- E18a: braidflood has DUMP_ACYC mode already. writing src/e18a_orbit_acyc.py: for each test quiver run flood (cap, limit), collect obtuse orbit elements, compare refl_class with seed's.
+- E18a sanity test (cap 300, 16 seeds incl. non-tree, opp/genuine pair members): all obtuse orbit elements are reflections of the seed. consistent with Thm A.
+- check FN: uniqueness of totally proper cyclic ordering (up to wiggles)?
+- plan now: (1) write docs/note-braid-orbit-acyclic.md (Thm A full proof via directed A_inf cat / twisted complexes, + Lorentzian Coxeter cross-proof idea), (2) fix e17a, (3) memory, (4) counterexample note, (5) report. New cross-check idea: in Lorentzian case W acts discretely on H^{n-1}; obtuse root basis generating W = chamber walls => conjugate to simple system => Eriksson-Eriksson (conjugate Coxeter elts <=> reflection-equivalent orientations) gives Thm A independently.
+- grep FN labels for citing (acyclic totally proper; braid orbit cor; problem 2)
+- reading FN lines ~7084 (Seven acyclic), 7855 (braid vs COQ mut), 7990-8080 (orbit cor + Problem)
+- grep FN: mutation-acyclic totally proper statement
+- reading FN rem:atp + bib entry for 'Mutation-acyclic quivers are totally proper'
+- Thm A proof cleaned (in head, to be written to docs/note-braid-orbit-acyclic.md):
+  * cycle step w/o computing in Tw by hand: perf(Lambda), Lambda = graded path algebra of Q_Z with arrow degrees 1-d (even), d=0.
+    Simples of Lambda = full exc. collection with single odd degrees d => by the SAME parity argument its A_inf cat is the trivial one
+    A(Q_Z,d) => thick(F_Z) ~ perf(Lambda) with F_v <-> S_v (Bondal-Kapranov/Keller). Then (e_t Lambda, e_s Lambda) is an exc. pair with
+    Hom^* = span of paths s~>t, in 2 degrees if the two sides of the cycle have different degree sums => contradiction with
+    single-degree lemma in D^b(H) (exc objects = shifted exc modules).  No need for C-B/Ringel perpendicular category.
+  * class [delta] = -[indicator of Hom-type edges] : purely module-theoretic meaning (Hom-type edges fwd = bwd on every cycle).
+  * last step: Happel (derived equivalent hereditary => reflections) via sections of ZQ in the transjective component.
+- next: quick web search for Happel citation + novelty check (2-3 searches max).
+- web: Happel thm confirmed as standardly cited (kQ, kQ' derived equiv <=> finite seq of reflections; e.g. cited in arXiv 1102.4108, 1101.3675). Novelty search #1: nothing found on braid-orbit => mutation class for acyclic; FN problem still listed open. One more search for follow-ups 2025-26.
+- web #2: no follow-up found on FN Problem 2 (2409.17832 revised Oct 2025: mutation-acyclic => totally proper + Markov-type invariant). Reading FN example eg:proper-COQs-congr-but-mut-inequiv to see if orbit contains an acyclic quiver.
+- re-reading journal entries on Lorentzian decidability / (2,2) finiteness before writing notes
+- reading journal lines 336-352, 370-380, 445-455, 486-492
+- Decided plan: A. write docs/note-braid-orbit-acyclic.md now. B. E19 = prototype of the arithmetic decision procedure in the
+  Lorentzian rank-4 irreducible case: for each linear order pi of Q': g0 = congr(U_0, U'(pi)); Aut(U_0) = norm-one units of the
+  multiplier order (generator eta, C = +-eta^m); candidates +-eta^j g0 (0<=j<m); test: columns real roots (descent), then exists k with
+  Phi^k g satisfying 2-term simple-minded sign conditions: same-sign pairs i<j: u_ij<=0; (+ before -): u_ij = 0.  YES certified by
+  C-matrix; NO relies on completeness (Aut exact, all pi) + PARI bnf.  C. counterexample note, memory, report.
+- FN example eg:proper-COQs-congr-but-mut-inequiv: proper (not totally proper) COQ in the braid orbit of an ACYCLIC quiver but not
+  mutation equivalent => "Theorem B" (totally proper COQ in orbit of acyclic U_0 => in Mut(Q_0)) needs total properness; open/conjecture.
+- checking FN conjecture text just before rem:atp (which ordering of an acyclic quiver is totally proper)
+- wrote docs/note-braid-orbit-acyclic.md (Thm A, Cor 1-2, Lemmas 1-3, cross-checks, caveats). fixing wording in 5(a). Next: E19 prototype; first look at congrG interface + what Aut data it exposes.
+- E19 design: Aut(U_0) (irreducible f, Lorentzian) = {+-eta^i}; all congruences U_0 -> U'(pi) are +-eta^i*phi_0; realizable = C-matrix of a
+  cluster = 2-term simple-minded collection: columns real roots; same-sign pairs i<j: u_ij<=0; (+ before -): u_ij=0. NOT tau-stable in
+  general (2-term window) but sign patterns of Phi^k g change only finitely often -> scan i in a window.
+  GP side: autgen(U_0) via compdata+compiso(U_0 vs itself) -> eta, m (C = +-eta^m); congrG(U_0,U'(pi)) -> phi_0.  Python side: tests.
+- E19a first: convention check in pure python: random mutation sequences from acyclic Q_0 with principal coefficients; check
+  B_t = C^T B_0 C, and G' = C^T U_0 C (or with U_0^T) is unitriangular in some order with the sign conditions (b),(c).
+- E19a RESULT (convention fixed): for acyclic Q_0 (topological labelling, U_0 = 1 - upper(B_0)): G = C^T U_0^T C is unitriangular in an
+  order pi, with (same-sign i<j: G_ij<=0; + before -: G_ij=0) in 100% of 9x2400 samples. Equivalently C^T U_0 C = U'(sigma), sigma = pi^rev,
+  with: same-sign a<b: u_ab<=0;  NEGATIVE before POSITIVE: u_ab=0.  (= Speyer-Thomas Thm 1.4 form: positives can be moved first.)
+  Converse (conditions => C-matrix) is Speyer-Thomas; will sanity-test by brute force on small g.
+- next: read congrG again to write congrAll (g0 + isometry generators of U2) for irreducible f.
+
+## 2026-11-11 (later) — NEW PLAN E19': geometric (Coxeter-axis) decision procedure, no number theory
+Ideas formed while planning E19 (write-up before coding):
+1. (Prop C, sketch) For Q_0 acyclic connected wild and any unitriangular U': the set of "exceptional bases" {g : g^T U_0 g = U', columns
+   real roots} is empty or ONE orbit of A_Delta := image of Aut(D^b(kQ_0)) in Aut(U_0) = finite extension of <+-Phi>.
+   Proof idea: g, g' valid, h = g' g^-1 in Aut(U_0); reflections of an exceptional sequence generate W => h W h^-1 = W => h permutes
+   reflections => h(real roots) = +-real roots => h e_i is an obtuse exceptional basis with Gram U_0 => (Thm A' + Lemma 2) h is induced
+   by an autoequivalence => (Miyachi-Yekutieli) h in +-Phi^k * (reflection-automorphisms). Also all of Aut(U_0) commutes with Phi.
+   Matches Assem-Schiffler-Shramchenko: seeds with quiver Q' = one orbit of cluster automorphisms = Aut(transjective comp).
+2. Every cluster (any seed) gives a valid 2-term C-matrix w.r.t. the FIXED simple system; seeds tau^k Sigma give infinitely many valid
+   elements inside finitely many Phi-orbits => in a YES instance the ASYMPTOTIC sign pattern (k->+inf or -inf) of Phi^k g must satisfy
+   the Speyer-Thomas sign conditions. Asymptotic sign of column beta_i = sign of l^+-(e_i) where l^+- = left eigenvectors of
+   c' = -U'^-1 U'^T for rho^{+-1} (rho = spectral radius), l^+ = (y^-)^T U'.  => CRITERION E: given U'(sigma) in the braid orbit of an
+   acyclic U_0: Q' in Mut(Q_0) via order sigma  <=>  one of +-sign(l^+), +-sign(l^-) satisfies [same sign a<b: u_ab<=0; neg before pos: u_ab=0].
+   (purely intrinsic to U'(sigma); h in A_Delta acts on eigenlines by +-1 so cosets don't matter.)
+3. ALGORITHM BO (braid-orbit membership / finding the acyclic representative): W(U') = group generated by reflections s_{e_i} w.r.t.
+   U'+U'^T. If U' in orbit of acyclic, W(U') is the Coxeter group; functional phi_s = s*l^+ + l^-/s (correct relative sign) lies in the
+   Tits cone (negative on finitely many positive roots: transjective ones). Height descent: while some pair has (g_i,g_j)=a>0 replace
+   g_i by +-(g_i - a g_j) if it lowers the height (always possible: rank-2 argument) -> obtuse basis Gamma = simple system of the
+   chamber containing phi_s (Dyer's criterion). If Gamma^T U' Gamma is triangular in some order => acyclic companion found, and (BDSW
+   Hurwitz transitivity for Coxeter elements) U' is braid-equivalent to it. Lorentzian case: any timelike p works and descent always
+   terminates (heights discrete) => W(U') always Coxeter; question = is c' a Coxeter element.
+   Open point: does the c-axis pass only through "standard" chambers (D on axis <=> max t(p_i)/min t(p_i) < rho^2)? test numerically.
+4. => decision procedure for MUTATION-ACYCLICITY of Q' (and equivalence when one side is mutation-acyclic): for each order sigma:
+   sign test (cheap) + BO descent; YES certificate = Gamma + asymptotic pattern; uses S-T Thm 1.4, BDSW, Thm A/Prop C.
+Plan: src/e19_axis.py (mpmath): T1 axis test on random acyclic; T2 YES instances from random mutation sequences; T3 NO instances
+(FN proper-COQ example in orbit of acyclic; mutation-cyclic quivers).
+- writing src/e19_axis.py (lib: companion, coxeter, eigen-functionals, sign test, descent, refl class) + T1 axis test
+- T1 result: fundamental chamber D is on the axis in ~90% of random acyclic quivers but NOT always (off-axis e.g. (1,0,3), (2,0,2),
+  (0,2,0,2,0,2): linear-ish orientations). Refined claim to test: CLAIM M: t(X) < t(Y) for every irreducible map X -> Y in the
+  transjective component (t = l^-/|l^+|; t(tau^-1 X) = rho^2 t(X)); i.e. for each arrow i->j of Q: t(p_j) < t(p_i) < rho^2 t(p_j).
+  If M holds: windows [theta, theta+1) of x = log t / (2 log rho) cut out slices => every chamber on the axis is a slice chamber
+  (standard: c = product of its simple reflections), and exits are through sink/source walls.
+- T1b RESULT: Claim M holds in 388/388 random acyclic quivers (n=3..6, weights up to 9), worst margin 0.386. Reformulation:
+  t(p_i) = kappa * y^+_i / y^-_i (y^+- = positive eigenvectors of Phi for rho^{+-1}); M <=> for each arrow i->j:
+  y^+_j/y^-_j < y^+_i/y^-_i < rho^2 y^+_j/y^-_j.  (proof not found yet; mesh identity: a-weighted mean of r over the middle terms
+  of a mesh equals the a-weighted mean of r(X), r(tau^-1 X).)  Algorithm does not need M for YES certificates, only for completeness.
+- next: T2 = YES instances (random mutation sequences): sign test on the S-T order sigma, BO descent, class comparison; also all
+  other orders.
+- T2 first run (n=4, 51 YES instances): BO descent found the acyclic class of Q_0 from U'(S-T order) in 51/51 (<=11 steps).
+  Sign test on the particular S-T order fails in 7/51: expected — pigeonhole gives SOME order sigma* (orders of tau^k Sigma vary,
+  e.g. rotations). Correct criterion: EXISTS order sigma with (sign test passes AND BO gives acyclic Q_Gamma) => Q' in Mut(Q_Gamma).
+  Many other orders are BO-positive with a DIFFERENT acyclic class (432/729) — like FN's proper-COQ example; soundness check needed:
+  sign-pass & BO-pass must imply class == class(Q_0). Refining test with per-instance stats.
+- Completeness argument improved (no Prop C / pigeonhole needed): for k >= k0, tau^k T is a tilting MODULE without preprojective
+  summands, T_{k+1} = tau T_k, and the derived equivalences F_k = -(x)_B T_k satisfy F_{k+1} = tau F_k => smc X^(k+1) = tau X^(k):
+  C(tau^{k+1} Sigma) = Phi C(tau^k Sigma) for k >= k0, all valid 2-term with the same S-T order sigma*  => asymptotic (+inf) pattern of
+  U'(sigma*) is S-T valid. Soundness: Gamma triangular + Igusa-Schiffler/BDSW + Ringel positivity of y^+ + S-T Thm 1.4.
+  Only the completeness of the DESCENT (some axis chamber is standard) needs Claim M.
+- Claim M <=> omega(X,Y) > 0 for arrows X->Y of ZQ, omega = l^+ ^ l^- (Phi-invariant skew form);
+  omega(X,Y) ~ lim rho^-k [hom(tau^k X, Y) - hom(tau^k Y, X)].  proof still open.
+- T2b running in background (slow: mp.dps=120, all orders).
+- T2b RESULT: decide() (exists order: sign test + BO) returns exactly {class(Q_0)} on all YES instances: n=4 51/51, n=3 28/28, n=5 23/23.
+  No wrong class, none missed. Next: NO instances: (1) FN proper-COQ example, (2) rank 3 vs BBH classification (complete check),
+  (3) rank 4 small quivers vs forkless-part ground truth.
+- reading FN example text (lines 8110-8150) for exact claims
+- T3a: FN example Q=(1,2,-2,0,-2,2) [contains Markov; not mutation-acyclic], Q'=(-1,2,0,0,-2,-2) acyclic: run decide + per-order BO classes
+- (waiting on T3a background run btt9wqer8; checking interim output)
+- checking running procs (T3a slow? descent step cap 200000 at dps=120 likely the cost on NO instances)
+- T3a too slow (>4 min): suspect rel=+1 (spacelike phi, heights not discrete) descents run to the 200000 cap on NO instances.
+  Analysis: l^+ ∝ -S'(y^-,.), l^- ∝ +S'(y^+,.); on transjective comp l^+<0<l^-, so slice chambers contain -s l^+ + l^-/s, i.e. rel=-1 (up to global sign).
+  In Lorentzian case exactly one rel is timelike => only that one has guaranteed termination. PLAN: kill run (PID 1025421), make bo use rel=-1 first/only,
+  add timelike check, lower cap, record which rel succeeded in YES tests.
+- reading bo() to add rels/maxsteps params
+- patch bo(): params rels, maxsteps, log per-try outcome; rerun T3a with maxsteps 3000 and rel diagnostics
+- T3a RESULT (FN example, maxsteps 3000): FN Q (not mut-acyclic): NO order passes sign+BO (2 orders pass sign but BO fails; 12 orders BO-positive
+  [classes (-2,-2,-2,-2,1,0) and (-2,-2,0,0,-2,1)] but sign fails) => correct NO. FN Q' (acyclic): order (3,1,0,2) passes both, class (-2,-2,0,0,-2,1). 
+  Failures are 'stuck' (pair with S=a>=3, both moves raise height) or timeout, not obtuse-nontri.
+- THEORY NOTES: (1) 'stuck' pair => phi outside ±Tits cone of dihedral subgroup => outside ±Tits cone of W: rigorous NO-certificate for that order (given Claim M:
+  in YES instances the open axis cone is covered by slice chambers = W-translates of fundamental chamber [APR tilt = simple reflection of the simple-minded collection]).
+  (2) chamber of slice T = {chi(x,.) : x in open cone of classes [T_i]}; simple system = classes of simples of tilted heart (dual basis). axis = {chi(-s y^- + t y^+, .)}.
+  (3) canonical rel: choose sign with q(x)=2 phi.(U'^{-T} phi) < 0 (kernel-vector signs arbitrary) -- in YES case S(y^-,y^+)=(1-rho)chi(y^-,y^+)>0 for Ringel-positive y^±.
+  (4) if phi in int Tits cone & descent ends obtuse => Gamma = w.Pi (Dyer canonical simple system), so outcome is canonical per chamber.
+  (5) rank 3: charpoly c' = (mu+1)(mu^2-(C-2)mu+1), C = Markov-type constant of U entries; rho>1 real positive iff C>4; C<0 => negative dominant eigenvalue => NO; 0<=C<=4 nonwild fallback.
+- NEXT: clean implementation src/e19_decide.py (canonical rel, per-s outcomes, consistency across s), then T3 b (rank 3 vs BBH), c (rank 4 vs forkless ground truth).
+- reading fork_points def in e13_forkless.py to reuse for rank-4 ground truth
+
+## 2026-11-11 02:40 — STOP POINT (usage limit). State + exact next steps
+- DONE: E19' prototype (src/e19_axis.py, decide() in src/e19_T2b.py); YES tests 102/102 (n=3,4,5); FN example T3a correct (Q -> NO, Q' -> YES);
+  bo() now takes rels=, maxsteps= and logs per-try outcomes.
+- NOT DONE (next, in order):
+  1. src/e19_decide.py: clean decide with canonical rel (pick sign with phi.(U'^{-T}phi) < 0), per-s outcomes tri/obt/stuck/timeout,
+     consistency across s (direct test of Claim M), cap on coefficient size.
+  2. T3b rank 3 complete check vs BBH (cyclic (x,y,z): mutation-cyclic iff all >=2 and x^2+y^2+z^2-xyz <= 4); nonwild (0<=C<=4) needs fallback.
+  3. T3c rank 4 NO instances vs forkless ground truth (e13_forkless.py is a script, not a library: copy fork_points/forkless from src/qm.py + it).
+  4. Proof of Claim M; check Speyer-Thomas Thm 1.4 statement against arXiv 1203.0277; n! orders is exponential -> find order without enumeration.
+  5. Notes: docs/note-mutation-acyclicity-algorithm.md, docs/note-congruence-counterexamples.md; fix T3R in src/e17a_trees.gp.
+
+## 2026-11-11 (resume) — step 1: writing src/e19_decide.py (canonical rel, per-s outcomes, consistency)
+- reading fork_points in src/qm.py for ground truth
+- writing src/e19_decide.py: spectral classification (wild+/unit/other), canonical rel, descent2 with incremental Gram, truth() via forkless BFS, T3b (rank 3 vs BBH)
+- BUG?: clean decide says N on acyclic FN Q' -> canonical rel sign probably wrong; debugging order (3,1,0,2): both rels, q sign, outcomes
+- FIX: canonical rel sign was inverted. phi = chi(x,.) = S'(p,.) with p = S'^{-1}U'^T x; for eigen-combos q(p) and q(x) have OPPOSITE signs.
+  Correct: transjective classes range from direction -y^+ (preinjective end) to +y^- (preprojective end), x = s y^- - t y^+, chi(y^-,y^+) > 0,
+  S(y^-,y^+) = (1-rho) chi(y^-,y^+) < 0, q(x) = -2st S(y^-,y^+) > 0  => choose rel with q(x) > 0 (p timelike in Lorentzian case). Numerics on FN Q' agree.
+- T3a (clean): FN Q -> N (2.3 s), FN Q' -> Y class (-2,-2,0,0,-2,1) (0.7 s), mixed=0. Running T3b rank3 R=7 vs BBH
+- T3b rank3 R=7 (168 cyclic quivers): 164 correct; 4 '?' = C=0 cases (3,3,3),(3,3,6): charpoly (mu+1)^3, polyroots fails -> need exact cyclotomic test for 'unit'.
+  Note: reversed orders of a 3-cycle give U' sign-equivalent to the ACYCLIC triangle (x,y,z) (C_U = x^2+y^2+z^2+xyz): BO-positive, wrong class; sign test must reject.
+  'MIXED' flags on ~16 quivers (one order each with outcomes differing across s) -> inspect (2,-3,2).
+- dbg (2,-3,2) [cyclic (2,2,3), C=5, mut-acyclic]: rotations (1,2,0),(2,0,1) pass sign + tri (class path 2,1) for all s; order (0,1,2): no sign pattern, tri for s != 1,
+  'stuck' at s=1 with 0 steps = TIE artifact (non-generic phi) -> use generic s values. Reversed orders: tri with acyclic triangle (2,2,3) class, sign fails (correct).
+- patching: exact 'unit' test (strip cyclotomic factors, Kronecker), rho from stripped polynomial, own eigenvector computation, generic tries (1.37, 0.613, 2.91).
+- T3b RESULT (after patch): rank 3, all cyclic (x,y,z) <= 8, both orientations: 240/240 agree with BBH (124 N incl. 20 via finite/unit fallback, 116 Y); no mixed flags; 6.7 s total.
+- NEXT T3c: rank 4, all canonical connected quivers with |b| <= 2 (then sample of <= 3..5), truth via forkless BFS, multiprocessing pool, background, out_e19_T3c_W*.txt
+- CONSISTENCY QUESTION: FN say (Q,tau) [order 0123, U=[1,-1,-2,2;0,1,0,2;0,0,1,-2;0,0,0,1]] is in the B_4^± orbit of acyclic (Q',tau'). Then c' is a Coxeter element of W(Q')
+  and (Claim M) the axis should be covered by slice chambers => BO should give 'tri' for this U. Old run showed stuck/timeouts for order 0123. Checking directly
+  (both FN matrices U and U', spectral data + descent outcomes for many s).
+- IDEA (order enumeration): by Neville's thm mutation-acyclic => totally proper, so only PROPER cyclic orderings of Q' need testing (coq.proper_orders); n! -> few.
+- RESOLVED: FN's (Q',tau') uses a NON-topological proper order tau' on acyclic Q' (charpoly (mu^2-7mu+1)(mu-1)^2, rho=6.854, S' degenerate), so U(Q,tau)~U(Q',tau')
+  is NOT the acyclic class of Q' (whose topological companion has rho=17.06). BO 'stuck' on both: consistent. No contradiction with Claim M.
+- T3c n=4 W=2 (266 cyclic connected canonical quivers): no mismatches/mixed. (Y,Y,class ok) 123; (Y,Y via finite fallback) 10; (N,N) 1; (truth ?, decide N) 132.
+  Need stronger ground truth for the 132: hereditary test (full subquivers of mutation-acyclic quivers are mutation-acyclic [BMR/Warkentin]):
+  if any quiver met in BFS contains a mutation-cyclic triangle (BBH: all >=2 and C<=4) => rigorous N. Patching truth2.
+- T3c n=4 W=2 with hereditary truth: (Y,Y,class ok) 123, (Y,Y fallback) 10, (N,N) 47 [42 bad triangle at start, 4 in BFS, 1 finite], (truth ?, decide N) 86. No mismatch.
+  The 86 unknowns (e.g. (-1,-1,-1,-1,1,-1) = 3-cycle + sink; (-2,1,1,-1,0,1)): infinite forkless part, no acyclic quiver or bad triangle within 4000 canonical quivers.
+  Need more NO-criteria for truth: (iii) Neville: mutation-acyclic => totally proper => every quiver in class has a proper cyclic ordering; (ii) Seven: admissible
+  quasi-Cartan companion. Plan: deeper BFS with proper-order existence check (coq.proper_orders).
+- T3d: deep truth (BFS limit 60000; acyclic / bad triangle / no proper cyclic order [Neville thm]) for n=4 W=2 quivers left unknown
+- T3d n=4 W=2 limit 20000: Y 133, N 114 (46 bad triangle, 67 no-proper-order [Neville], 1 finite), unknown 19. decide agrees on all 247 resolved (N on the 19 unknown).
+  Rerun with limit 500000 for the 19.
+- (rerun T3d limit 500000 with output to out_e19_T3d_n4_W2.txt)
+- T3d limit 500000: still 19 unknown (no acyclic, no bad triangle, proper cyclic order exists everywhere explored). decide says N on all 19. These are the interesting
+  cases (candidates: totally-proper-looking but not mutation-acyclic, no bad subquiver). Inspecting: proper orders, spectral types/charpolys per linear order, BO outcomes.
+- IDEA: rigorous necessary condition independent of BO: mutation-acyclic => exists order sigma with charpoly(c'(sigma)) = Coxeter polynomial of an acyclic quiver
+  (finitely many candidates by trace positivity) and U'(sigma) congruent to U_0. 
+- dbg4 (19 unknown, proper cyclic orders, rotations): 11 have c' of spectral radius 1 (charpolys (mu-1)^4, (mu^2+1)^2, (mu^2±mu+1)^2, (mu+1)^4) with INFINITE class
+  => not mutation-acyclic (affine/Dynkin classes are finite); 6 have 'other' (double dominant root e.g. (mu^2-5mu+1)^2, (mu^2-4mu+1)^2, or complex);
+  2 [(-2,-2,0,-1,2,-2), (-2,-2,1,0,-2,2)] are 'wild' with charpoly mu^4-13mu^3+36mu^2-13mu+1, BO stuck on all rotations.
+- RIGOROUS spectral ground truth: mut-acyclic => exists order sigma & connected acyclic Q_0 with charpoly(c'(sigma)) = coxpoly(Q_0); tr(Phi_0) = -n + sum w^2 + (nonneg)
+  => sum w^2 <= n - c1: finite table. Implementing 'N-spec' check for the 19 (all 24 orders).
+
+## 2026-11-11 (later 2) — spectral ground truth; PROOF OF CLAIM M (Theorem M) found
+
+- e19_spec.py (acyclic Coxeter-polynomial table, sum w^2 <= n - c1): the 19 unknown n=4,W=2 quivers all have SOME (non-proper) order whose charpoly matches an acyclic
+  quiver => spectral condition alone does not settle them. They stay "predicted N" (decide says N: unit-type with infinite class, 'other', or wild+stuck).
+
+### Corrected sign conventions (theory, y^± = Ringel's POSITIVE eigenvectors, Phi y^+ = rho y^+, Phi y^- = rho^{-1} y^-; Phi = tau on classes)
+- l^+ := chi(y^-,.) is the LEFT eigenvector for rho (extracts y^+-coefficient), l^- := chi(y^+,.) left eigenvector for rho^{-1}.
+- a := -l^+, b := -l^-.  On indecomposables of the transjective component T (classes of tau^m P_i, m in Z): a > 0, b > 0.
+  Regular modules: a < 0 < b. Preinjective modules (= T[1]): a<0, b<0.  (de la Pena-Takane sign theorem; limits of hom-dimensions.)
+  a(tau X) = rho a(X), b(tau X) = b(X)/rho;  u := a/b on T, u(tau X) = rho^2 u(X).  a(P_i) = y^-_i/rho, b(P_i) = rho y^+_i.
+  chi(y^-,y^+) > 0, chi(y^+,y^-) = -rho chi(y^-,y^+).
+- Axis: x_u = y^- - u' y^+ (u'>0), phi = chi(x,.) = l^+ - u' l^-;  q(x) = -2u' S(y^-,y^+) = 2u'(rho-1)chi(y^-,y^+) > 0  (=> code's canonical rel: q(x) > 0. OK)
+- The axis crosses the wall H_gamma  <=>  gamma is (±) a TRANSJECTIVE root, exactly once, at u' = l^+(g)/l^-(g) = u(X). Regular roots: never crossed.
+- Positive system at x_u:  Phi^+_u = {regular module classes} ∪ {[X] : X in T, u(X) < u} ∪ {-[X] : X in T, u(X) > u}.
+  Positive system of slice chamber D_T (heart of slice T): {regular} ∪ {[X] : X in T_{>=T}} ∪ {-[X] : X in T_{<T}}.
+  => chamber at x_u is a slice chamber  <=>  {u < const} is successor-closed in ZQ  <=>  (for all u) u decreasing along arrows of ZQ  (= Claim M).
+
+### THEOREM M': for indecomposable A, B in T, A != B, Hom(A,B) != 0  =>  u(A) > u(B).   (=> Claim M: arrows X->Y and Y->tau^{-1}X give rho^{-2}u(X) < u(Y) < u(X).)
+Proof sketch (all steps checked once; needs careful write-up):
+ (F2) Hom(A,B) != 0, A = tau^{-s}P_i, B = tau^{-t}P_j => t >= s => u(B)/u(A) <= K := max_{i,j} u_j/u_i.
+ (F3, Kronecker lemma) exceptional pair (E_1,E_2) in T with Hom^•(E_1,E_2) = k^m in degree 0, m >= 2 => u(E_1) > u(E_2).
+     Pf: thick subcat = D^b(K_m); E_{j+1} = right mutations (images of preprojective K_m-modules), pairwise non-iso exceptional objects of D^b(kQ),
+     [E_{j+1}] = m[E_j] - [E_{j-1}], Hom(E_1,E_j) != 0 => E_j in T ∪ Reg ∪ T[1], so pi(E_j) = (a,b) in QI ∪ QII ∪ QIII, never in closed QIV.
+     pi(E_{1+j}) ∝ v_2 - t_j v_1, t_j increasing in [0,1). If u(E_1) <= u(E_2): the line v_2 - t v_1 goes QI -> QIV -> QIII, never QII.
+     Infinitely many E_j in T: u(E_j) >= u(E_2) > 0 but distinct successors of E_1 in T have u -> 0. Contradiction.
+     Else infinitely many E_j = D_j[1], D_j in T distinct, u(D_j) <= u(E_1), Hom(D_j, tau E_1) != 0 => D_j go to -infinity in T => u(D_j) -> infinity. Contradiction.
+ (Main loop) Suppose (A,B) violates (Hom != 0, u(B) >= u(A)), ratio v = u(B)/u(A) >= 1. Let k >= 0 maximal with Hom(A,tau^k B) != 0, B' = tau^k B.
+     (A,B') is an exceptional pair (directedness of T + Serre duality + maximality of k), still violating with ratio >= v. By F3 its multiplicity m = 1.
+     C = cone(A -> B') exceptional, in T ∪ Reg ∪ T[1]. C regular => pi(C) in QII => u(B') < u(A), contradiction.
+     C in T: triangle (Z1,Z2,Z3) = (A,B',C);  C = D[1] in T[1]: triangle (Z1,Z2,Z3) = (D,A,B'). In both cases all Z_i in T, [Z2] = [Z1]+[Z3],
+     see-saw => u(Z1) <= u(Z2) <= u(Z3) and u(Z3)/u(Z1) >= v. Connecting map Z3 -> Z1[1] nonzero (Z2 indecomposable) => Hom(tau^{-1}Z1, Z3) != 0.
+     New violating pair (tau^{-1}Z1, Z3) with ratio rho^2 u(Z3)/u(Z1) >= rho^2 v. Iterate: ratio >= rho^{2N} > K. Contradiction with F2.  QED
+- Also: exact formula  r_x/r_y = adj_{yx}/adj_{xy},  adj = adjugate of M_rho = (1+rho) - rho N - N^T (y^+ right, y^- left Perron vectors of rho N + N^T);
+  path expansion: r_x/r_y = sum_P rho^{f(P)} D_P / sum_P rho^{b(P)} D_P over self-avoiding paths y ~> x; BRIDGE edge => r_x/r_y = rho exactly.
+- CONSEQUENCES: every chamber on the Coxeter axis is a slice chamber; completeness of sign test + BO (for the S-T order, generic u) is now PROVEN modulo:
+  standard facts (Happel; de la Pena-Takane signs; Ringel positivity; Dyer canonical simple systems; exceptional pairs -> Kronecker subcategories),
+  Speyer-Thomas Thm 1.4 (statement to be re-checked against source), genericity of u, and descent termination (proved in valid case: heights discrete on Phi^+_u;
+  never stuck by dihedral argument). NO-side termination of descent in non-Lorentzian signature for invalid orders is NOT guaranteed (=> semi-decision there).
+- TODO next: (1) check S-T Thm 1.4 in source; (2) numeric check of M' on non-arrow pairs + sign facts; (3) test whether passing orders are always proper cyclic
+  orders (then only proper orders need testing, by Neville's theorem); (4) more tests (n=4 W=3, n=5); (5) write note.
+- (resume) Step 1: fetch arXiv 1203.0277 (Speyer-Thomas) source into scratchpad/ax_st2 to check Thm 1.4 conventions vs my E19a convention.
+- S-T source check (ax_st/main.tex, Thm "characterize" = Thm 1.4): c-vector sets = n roots with (2) same-sign pairs have (v_i,v_j) <= 0, (3) orderable with
+  positives before negatives s.t. product of reflections = s_1...s_n (b^0_ij > 0 for i<j). Matches E19a use (neg-before-pos pairs must commute, same-sign u_ab <= 0). OK.
+- PLAN now: (a) re-read e19_decide.py; add EXACT certificate check on YES (C = Gamma^{-1} integer, sign-coherent, S-T (2),(3), C^T U_Gamma C = U') so YES answers are
+  unconditional given S-T; (b) numeric check of Thm M' via Hom(P_i, tau^{-m}P_j) = (c^{-m}p_j)_i; (c) passing orders vs proper cyclic orders; (d) bigger tests; (e) note.
+- NOTE (exact YES certificate): linear coords of e_k w.r.t. Gamma of an arbitrary slice need NOT satisfy S-T (initial-seed change is piecewise linear), but w.r.t.
+  Phi^{-m}Gamma_0 (tau-orbit of the true initial heart) they do, and for |m| large signs = asymptotic patterns. So: YES certificate = exact integer C_m
+  (rows = coords of c'^m e_k in Gamma basis) for some m with exact sign-coherence + st_ok. => rigorous YES given S-T Thm 1.4 + NZ (B_t = C^T B_0 C). To implement: certify().
+- Writing src/e19_M.py: numeric check of Thm M' : (Phi^{-m} p_j)_i > 0 (i.e. Hom(P_i, tau^{-m}P_j) != 0), (i,0) != (j,0)  =>  y^-_i/y^+_i > rho^{-2m} y^-_j/y^+_j.
+- e19_M.py bug: p_j = row j of U^{-1} (not column). fixing, rerun.
+- e19_M.py RESULT: Thm M' numerically OK: 132 random wild acyclic quivers (n=3..7, W<=6), 23292 pairs (i,j,m<=6) with Hom(P_i,tau^{-m}P_j) != 0: 0 violations,
+  min ratio u(A)/u(B) = 1.42.
+- Next: add certify() (exact C_m certificate) to e19_decide.py; compare passing orders with proper cyclic orders (coq.proper_orders).
+- implementing certify() + stats in e19_decide.py (python patch script in scratchpad)
+- IMPORTANT correction to the theory of the sign test (found via 'certnosign' orders on FN Q'):
+  * C-matrix of tau^j t w.r.t. H_0 is NOT Phi^j C in general (lift of cluster-tilting object to fundamental domain H_0 ∪ kQ[1] shifts summands by different powers of F).
+  * Correct statement: G-matrix = classes of summands of silting lift (linear), C = dual basis. For t' = tau^{-j}t, j >> 0 (all transjective summands preprojective
+    modules; regular summands stay): C_{tau^{-k}t'} = Phi^{-k} C_{t'} for all k >= 0. Hence for the order sigma' of t': the far-LEFT asymptotic pattern
+    eps_k = sign of e_k as +-[X_k], X_k in T ∪ Reg  (= sign(b_can(e_k)), b_can = -chi(y^+,.) > 0 on T ∪ Reg) satisfies S-T. => Criterion E (b-pattern version) holds
+    for SOME order (that of t'), not for every valid order. The a-pattern is not guaranteed (regular summands).
+  * Linear coords of e w.r.t. a slice Gamma_T are a genuine C-matrix iff S-T sign conditions hold (S-T Thm 1.4) => exact cert: find m with C_m (coords of c'^m e_k
+    in basis Gamma) S-T-valid; exists for |m| large in the b-direction for the order of t'.  YES is now certified exactly; implemented certify() in e19_decide.py.
+  * FN run after patch: Q -> N; Q' -> Y with cert m=0, C = identity (order (3,1,0,2)); certnosign=2 orders (valid at an intermediate m only).
+- Next: src/e19_T4.py: YES instances n=4,5: decide w/ cert; stats of cert m, patterns; compare set of cert-orders with rotations of proper cyclic orders.
+- T4 n=4 first run (60 YES instances, out_e19_T4_n4.txt): with cert requirement only 36/60 Y (24 '?': sign+tri but NO cert within |m|<=40). On certified orders the
+  passing asymptotic pattern is always ('+',g=1) [a-pattern], sometimes also ('-',1); so the guaranteed direction is the a-side (mirror of my derivation; S-T's E is
+  reversed). cert_not_rot 4, rot_not_cert 60 -> need to look. Debugging failing case (1,3,-2,0,1,2): print per-order patterns, tri, C_m signs.
+- dbg5 on (1,3,-2,0,1,2): the passing pattern was -sign(a) while C_m realises +sign(a). Resolution: GLOBAL SIGN. (K_0, chi) has the isometry -1; Gamma from the
+  descent is only determined up to overall sign (phi vs -phi), so both C_m and -C_m are legitimate candidates (S-T (1),(3) are sign-invariant; (2)/(3)-order flips).
+  => certify must test g*C_m for g = +-1. Patching; also record ALL orders with a cert (stats['certorders']) for the proper-order comparison.
+- T4 n=4 after sign fix: 60/60 Y, class ok, cert m in {-1,0,1}, nocert 0. But cert_not_rot 15, rot_not_cert 53 instances: examining (0,0,1,-2,-1,0) cert orders vs rotations of proper cyclic orders.
+- dbg6 (0,0,1,-2,-1,0): cert orders not in rot are commutation-variants: e.g. order (0,1,2,3) with C = diag(-1,1,-1,-1) (genuine: mu_0 mu_3 mu_2 of Q_Gamma);
+  S-T SORTED order (positives first, then negatives; only commuting swaps) = (1,0,2,3) IS a rotation of a proper cyclic order.
+  CONJECTURE P: for every S-T-valid (sigma, eps), the sorted order sigma^ST is a linearisation of a proper cyclic order (FN). If so, only rotations of proper
+  cyclic orders need to be tested (n * #wiggle variants instead of n!).  Testing in T4b: for all orders with cert (signs eps from the cert) and for all
+  sign-passing orders (asymptotic eps): is sorted order in rot?  Also: does some sign+tri+cert order lie in rot itself?
+- T4b n=4: cert_sorted_not_proper 3/268, pat_sorted_not_proper 5/173; all 60 instances have a good order in rot. Checking exceptions modulo linear commutation classes (adjacent commuting swaps).
+- dbg7: all exceptions are commutation-equivalent (adjacent commuting swaps) to rotations of proper cyclic orders. Conjecture P holds mod commutation on T4b n=4
+  (268 cert orders, 173 patterns). In 60/60 instances a good order (sign+tri+cert) lies in rot itself.
+  => decide_proper: orders = rotations of proper cyclic orders; no proper order => N (Neville's theorem). Launch T4/T4b n=5 in background; then re-run NO-side
+  tests (n=4, W=2, 266 quivers) with cert-based decide AND with proper-order restriction, compare.
+- adding proper_rotations/decide_proper/components/decide_any/equivalent to e19_decide.py; new harness src/e19_T5.py (truth deep2 w/ witness; full vs proper decide).
+- T5 n=4 W=2 (all 266, cert-based decide + decide_proper, out_e19_T5_n4_W2.txt): 0 flags. Y 133 (123 exact cert + correct class, 10 fallback), N 114 match truth,
+  19 truth-unknown (decide N). decide_proper == decide on all 266.
+- RIGOROUS route for the 19 via published theory (FN: proper mutations preserve the B_n^± orbit of U, Alexander polynomial invariant; Neville: mutation-acyclic =>
+  totally proper): for mutation-acyclic Q with proper cyclic order sigma, U(Q,sigma) is integrally congruent (mod signs) to U_0 of a connected acyclic Q_0.
+  => 11 'unit' ones: Q_0 Dynkin/affine => finite class; but class infinite => N.  6 'other': charpoly not a connected wild Coxeter polynomial (Ringel) => N.
+  2 'wild' (mu^4-13mu^3+36mu^2-13mu+1): candidates (-4,-2,0,0,-2,1), (-2,-2,-1,0,-2,2) (trace bound sum w^2 <= 17): test integral congruence with congrG.
+- running congrG on the 2 wild unknowns (proper-order U) vs the 2 candidate acyclic classes (topological U_0). scripts: scratchpad/c19.py -> c19.gp
+- candidates above had a different charpoly (they matched non-proper orders). Looking up Coxeter polynomial [1,-13,36,-13,1] in acyclic_table(4, 20).
+- RESULT: no connected acyclic rank-4 quiver has Coxeter polynomial mu^4-13mu^3+36mu^2-13mu+1 (trace bound sum w^2 <= n - c1 = 17; table bound 20).
+  => all 19 "unknown" n=4,W<=2 quivers are rigorously NOT mutation-acyclic by published theory (FN Alexander-polynomial invariance for proper COQs + Neville
+  total properness + Ringel + finite-type): 11 unit/infinite class, 6 'other', 2 wild with no acyclic match. So decide() is correct on ALL 266 quivers n=4,W<=2.
+- New ground-truth criterion "N-alex" (cheap, rigorous): proper order sigma exists; charpoly(sigma) must be (a) cyclotomic => class finite, or (b) wild-type & in
+  the acyclic Coxeter table (sum w^2 <= n - c1). Adding to harness (T6) for bigger runs: n=4 W=3 full, n=5 samples.
+
+## 2026-11-11 (later 3) — FN source check; next: T6 harness
+- FN source (COQ-9.tex l.362, th:totally-proper-unique l.5973): totally proper cyclic ordering unique up to wiggles; Algorithm alg:sigma-Q (l.6177) computes a candidate efficiently. => N-alex criterion needs only: SOME proper order sigma is tested; if Q mutation-acyclic then (Neville) Q has a totally proper order, which is among the proper ones -> so "for ALL proper orders charpoly is not an acyclic Coxeter poly" => N. (Must be all proper orders, since only the totally proper one is guaranteed.)
+- Now: reading alg:sigma-Q (to replace (n-1)! enumeration), checking out_e19_T4_n5.txt.
+- T4 n=5 (48 inst, seed 21): 48/48 Y, class ok 48, nocert 0, cert m in {-1,0,1}. Now reading e19_T5.py + e19_spec.py to write T6 (N-alex truth).
+- reading finite_fallback/spectral/truth in e19_decide.py for T6 design
+- writing src/e19_T6.py: T5 + alex_truth (poly table cached in out_polys_n{n}_b{b}.pkl), then run n=4 W=3 full in background
+- T6 n=4 W=3 launched (pid 1034568) -> out_e19_T6_n4_W3.txt; meanwhile thinking about Conjecture P proof
+- T6 n=4 W=3 done in 44s; reading summary
+- **T6 n=4, W=3 (all 2011 canonical connected cyclic quivers with max|b|=3), limit 3000, bmax 80: 0 mismatches.** Y 612 (all exact cert + correct class; decide_proper identical), N 1380 matching rigorous truth (576 N-tri, 596 N-noproper, 208 N-alex), 19 truth-unknown (decide N). tmax 9 s, total 44 s on 48 procs.
+- Next: for the 19 unknown: list proper orders / charpoly / acyclic candidates with the same Coxeter polynomial; test integral congruence with congrG (scratchpad c20.py).
+- 19 unknown (W=3): each has exactly one proper order, wild, charpoly matches 1-3 acyclic classes; running 31 congrG tests (c20.gp)
+- **All 31 congrG tests: NOT congruent** => the 19 truth-unknown W=3 quivers are rigorously not mutation-acyclic (FN congruence invariance on the unique proper order + Neville + trace-bound table; PARI bnf). So decide() correct on all 2011 rank-4 quivers with max|b|=3 (and all 266 with W<=2). Script saved as src/e19_unk_congr.py (usage: python3 src/e19_unk_congr.py <T6 output> <gp file>; then gp -q < file).
+- Next: T6 n=5: W=1 full, W=2 sample 1000 (bmax 40), background.
+- re-reading journal defs of 'slice chamber' / Claim M / Theorem M' to write the completeness proof carefully (worry: phi_lambda is spacelike, not in Tits cone; standard chamber not on axis?)
+- (status check) reading out_e19_T6_n5_W1.txt / out_e19_T6_n5_W2s.txt
+
+## 2026-11-11 (later 4) — USER REQUEST: careful writeup (.tex -> pdf), Lean verification, JS/HTML video explainer
+- Plan: writeup/ dir: (1) writeup/acyclicity.tex (defs, background thms cited, algorithm, soundness proof, completeness proof incl. full Theorem M' proof,
+  termination discussion [Lorentzian: proven; general: open], Conjecture P, validation results, open problems); (2) writeup/lean/ (mutation, involution,
+  extended (B,C)-mutation + NZ congruence B_t = C^T B_0 C from sign-coherence [real theorem], Coxeter conjugation lemma, certificate checker sound
+  relative to explicit hypotheses (Speyer-Thomas Thm 1.4, sign-coherence), concrete certificates by decide); (3) writeup/explainer.html (animated, narrated).
+- Key proof facts re-derived for writeup: axis functional phi_u = u b - a = q(x',.) with x' = -(y^- + rho u y^+)/(rho-1) timelike (q(y^-,y^+) = (1-rho)chi(y^-,y^+) < 0);
+  sign test pass + tri => cert exists (asymptotics, strict dominance, y^- constant sign in Gamma coords, st_ok depends only on signs) => certify never fails (nocert=0 explained).
+- Checking tool availability: latex (pdflatex/tectonic), lean/lake/mathlib.
+- no pdflatex/lean in PATH; searching nix store / GI project
+- found texlive full (pajfym...) and ~/.elan; GI project mathlib on lean v4.30.0-rc2
+- reading e19_decide.py core (patterns, descent2, analyse_order, decide) + e19_axis st_ok/companion for exact algorithm description
+- reading st_ok/companion/gram/tri_order/refl_class in e19_axis.py
+- verifying bibliography arXiv ids via export.arxiv.org API (titles only)
+- Refs verified via arXiv API: Igusa-Schiffler 0901.2590; NZ 1101.3736; DWZ 0904.0676; BDSW 1402.2500; BMRRT math/0402054; CK II math/0510251; BBH math/0612213; FST 0811.1703.
+- Writeup proof decisions: (1) product-of-reflections lemma: w_a = s_1..s_{a-1}e_a = U^{-1}e_a (clean induction-free proof); (2) genericity: s in {1..n+1} suffices
+  (each tau-orbit progression u_i rho^{2m} has <=1 rational value since rho^2 irrational unit); descent ending obtuse with positive heights => phi in open chamber
+  automatically; (3) stuck interval [2/a,a/2] subset [mu_-,mu_+] => phi outside open Tits cone; (4) completeness order sigma* by pigeonhole over tau^{-k}t',
+  k>=k0; (5) Prop: seed => C^T U_0 C = U(sigma) via S-T necessity + Igusa-Schiffler (triangularity) + NZ (uniqueness of unitriangular X with X-X^T = -B).
+- checking n=5 T6 runs, then writing writeup/acyclicity.tex
+- USER (mid-turn): nix-shell OK; agents welcome (as a fork I am barred from spawning agents -> doing work directly). n=5 runs finished; reading summaries
+- n=5: W=1: 268 quivers, 0 wrong, 3 ERR (TypeError None>=int); W=2 sample 1000: 0 wrong answers, 22 ERR, 58 '?' (truth N). Investigating '?' stats + ERR
+- dbg8.py: for '?' quivers, per sign-passing order: signature of q=U+U^T, descent outcomes; + traceback of TypeError
+- '?' cases = sig (3,2) orders: diverged for some s, stuck for another. stuck (pos heights) is a rigorous per-order rejection for ANY s>0 (N(phi_s) finite for all s at sigma*), likewise obt-nontri. Patch decide accordingly. ERR from mpmath LU in kernel_vec; inspecting
+- patch4: kernel_vec safe det (TypeError->0); analyse_order: extra s values (1..8, 1/2..1/8) when no decisive outcome; decide: order rejected if any s gives stuck/obt-nontri (rigorous); rerun n=5
+- (user interrupted; checking n=5 T6 runs for a status report)
+- T6 n=5 results: W=1 full (268): 0 wrong answers; 3 ERR (TypeError '>=' None vs int, a code bug, to fix). W=2 sample 1000: 0 wrong answers (no Y/N contradicting truth);
+  25 ERR (same bug), 58 '?' (decide inconclusive on N instances; decide_proper says N on 32 of them). All truth known (N-alex helped: 12).
+  NEXT: fix TypeError; analyse the '?' cases (which stat: unknown/fail/nocert?).
+
+## 2026-11-11 (later 5) — USER REQUEST (main session): .tex writeup with pseudocode + correctness proof (mutation-acyclicity)
+- Plan: writeup/acyclicity.tex (+ compile to PDF with nix texlive if available). Contents: setup/conventions, background theorems (cited), algorithm
+  pseudocode (algorithmic env) matching src/e19_decide.py, soundness proof (exact certificate + S-T Thm 1.4 + NZ), completeness proof (Theorem M' full,
+  slice chambers, pigeonhole order sigma*, genericity, descent termination), status table (proven/conditional/conjectural), validation, open problems.
+- Step 1: re-reading e19_decide.py, e19_axis.py, note-braid-orbit-acyclic.md for exact algorithm/defs.
+- Found (not previously journaled): T6 n=5 reruns AFTER patch4 (out_e19_T6_n5_W1_v2.txt, out_e19_T6_n5_W2s_v2.txt): W=1 268/268 correct, W=2 sample
+  1000/1000 correct (Y 193, N 807), 0 '?', 0 ERR; 63 FLAG lines are 'mixed' only (decide = truth, decide_proper identical). So rank 5: 1268/1268.
+- Writeup proof decisions (2026-11-11 later 5): ST conventions checked again (ax_st/main.tex l.340: Ext^1(S_i,S_j)=b_ij for i<j, so Euler Gram = U(B,id);
+  Thm 1.4 (2) uses SYMMETRIC form; (3) product = s_1...s_n = -U0^{-1}U0^T). Soundness: cert => ST(1)-(3) directly; B^t via ST GoodStuffRepThry
+  b_jk = chi(c_k,c_j) - chi(c_j,c_k) (= NZ C^T B0 C). Completeness: (i) noncrossing order of any seed gives Gram U(B,sigma) + st_ok;
+  (ii) tau-shift lemma via g-vectors (G = +-U0^T [lift], C = G^{-T}) => C_{tau^{-k} t'} = Phi^{-k} C_{t'} for far-right seeds (both directions exist);
+  (iii) M' proof made self-contained (directedness replaces Lemma 1); (iv) Vinberg/Dyer for descent output; (v) no-stuck lemma via isotropic
+  rays of dihedral subgroups; (vi) cert exists at sign-passing TRI orders for |m| large (connected wild Q_Gamma).
+- Step 2: locating pdflatex; then writing writeup/acyclicity.tex.
+- Writeup structure fixed: idealized DECIDE (n+1 values of s with distinct rational squares; order accepted iff some s gives TRI+cert;
+  UNKNOWN only on timeouts); Thm soundness (rigorous via ST 1.4 + ST GoodStuffRepThry/NZ); completeness = Prop seed orders (ST) +
+  Lemma tau-shift (SKETCH, categorical: g = A[M], C = G^{-T}) + Thm M' (full proof) + Lemma Tits cone (finite N(phi) => P_phi = wPhi^+)
+  + Lemma no-stuck (Dyer canonical simple systems; spacelike sectors argument; alpha=2 via unipotent orbit) + Dyer/Vinberg + slice lemma
+  + cert lemma (sign-passing TRI order, connected wild Q_Gamma => cert for |m| large). NEW: axis-scan variant (wall-crossing through one
+  period, n walls per period, initial acyclic seed Q_1 := Q_{Sigma_u} chosen ON the axis) => completeness WITHOUT tau-shift lemma. Not implemented.
+- Step 3: scratchpad/cert_example.py: concrete certificate for the writeup (mutated acyclic quiver, verify C U_G C^T = U exactly).
+- Step 4: writing writeup/acyclicity.tex (cert example: B=(0,7,-110,-5,79,-379) = mu-sequence (2,4,1,3,2) [1-idx] of (2,1,0,3,1,2); order (1,3,2,4), m=0,
+  signs (+,+,-,-), Gamma rows (3,31,153,2),(0,1,5,0),(-2,-19,-94,-1),(2,14,70,1), C=[[1,7,2,0],[0,24,5,5],[0,-5,-1,-1],[-2,0,-4,-1]], verified C G U G^T C^T = U).
+- DONE (2026-11-11): writeup/acyclicity.tex -> acyclicity.pdf (18 pp, clean pdflatex build with nix texlive-combined-full; no warnings).
+  Contents: conventions (ST numbering of arXiv 1203.0277: Thm 1.1 repdesc, 1.4 characterize, 7.2 GoodStuffRepThry, 9.1 link), pseudocode
+  (Decide, Spectral/StOk/SignPatterns/Descent/Certify, AxisWalk variant), Thm A soundness (full), Thm M (full), descent lemmas, cert lemma,
+  tau-shift lemma (sketch), Thm B (modulo tau-shift + M), Thm B' axis walk (modulo M; not implemented), Lorentzian termination, Conj P, validation.
+- NEXT candidates: implement AxisWalk (removes tau-shift dependence); rigorous NO via interval arithmetic; check tau-shift conventions in detail.
+
+## 2026-11-11 (later 6) — USER REQUEST: standalone .py implementing the algorithm (B -> YES/NO), parameter for axis walk
+- Plan: mutation_acyclic.py (project root), self-contained (mpmath + fractions): spectral, sign test, descent, certify, finite fallback with
+  explicit mutation path, method='sign'|'walk', orders='all'|'proper' (FN proper cyclic orders, Neville => NO if none), disconnected B,
+  independent verify_certificate (Kac real-root reduction + ST (2),(3) + exchange-matrix formula), CLI + selftest.
+- Axis walk design: axis phi_theta = theta*lam+ + lam- (theta = s^2); chamber of Gamma = {theta: theta*A_i + B_i > 0}; cross the upper wall
+  Gamma <- s_{gamma_i}Gamma; one period = factor rho^2 in theta (chamber at rho^2 theta = c^{-1}Gamma); test every chamber of one period with
+  certify over m-window (C_m at Gamma = C_0 at c^{-m}Gamma); reject order if non-triangular chamber or > n walls per period; no sign test.
+- Step 1: reading src/coq.py (proper orders) and src/e19_T6.py (test generation) to reuse.
+- Step 2: wrote mutation_acyclic.py (standalone). Patched: finite_search UNKNOWN -> overall UNKNOWN. Now: CLI smoke test + selftest (bg).
+- Step 3 (running): selftest -> scratchpad/selftest.out; comparison new (sign/walk/proper) vs old e19 decide on n=4 W<=2 (266 quivers)
+  -> scratchpad/cmp_n4W2.out (script scratchpad/cmp_new_old.py tag n W sample procs). Next: n=4 W=3 sample, n=5 W=1.
+- selftest: 168/168 ok. cmp n4W2 (266): sign-all, walk-all, sign-proper all == old decide, classes correct (18 s). Next: n4 W<=3 (2277), n5 W=1 (268).
+- cmp n4 W<=3 (2277) and n5 W=1 (268): 0 DIFF for sign-all, walk-all, sign-proper vs old decide (which matches rigorous truth); classes correct.
+  Timing: walk ~ sign; proper ~ 3-15x faster. DONE: mutation_acyclic.py delivered (tests in scratchpad/cmp_new_old.py, --selftest).
+
+## 2026-11-11 (later 7) — USER REQUEST: runtime bounds so that YES and NO are computable (decidability)
+- KEY ARGUMENT (Theorem D, bounded variant of axis walk; uses Thm M, not tau-shift/sign test):
+  (1) trace bound: acyclic Q, sum b_ij^2 <= n + tr Phi_Q = n - a_1 (U^{-1} = sum N^k >= N). At a seed order f_sigma = Cox(Q) => finite
+      candidate set Qcal(B) = {(Q,sigma): Cox(Q) = f_sigma, sum w^2 <= n - a_1(sigma)}.
+  (2) scale invariant: z_pm = U^{-T} lam_pm; P(Q,sigma) = chi_U(z+,z-)/chi_0(y^-,y^+) = kappa+ kappa-; transported functional
+      = +-sqrt(|P|/u) phi_u.
+  (3) h(u) = min height of simple system of chamber of phi_u; h(rho^{-2}u) = rho^{-1}h(u) => g(u) = h(u)/sqrt(u) periodic;
+      g_* = inf over delta-good u (log-distance >= delta = l/(4(2n+1)), l = 2 log rho) > 0 computable (n slices per period, Thm M).
+  (4) s_j = rho^{j/(2n+1)}, j=0..2n: pigeonhole => >= n+1 delta-good for any unknown ratio r.
+  (5) descent steps <= n (1 + H_0/(sqrt|P| g_*))^n at seed orders (count of P_phi roots below H_0 via simple-root coordinates).
+  (6) cert window m_0 computable (stabilization of sign patterns; needs lam_pm(e_k) != 0, Q_Gamma connected wild).
+  (7) walk <= n crossings per period; finite type: BFS within |b|<=2 (finite set).
+  => Algorithm BOUNDED-DECIDE halts within computable T(B); completeness via Q_1 = Q_{Sigma_u} (initial chamber on axis), seed order sigma_t.
+- Step 1: add Section "Decidability with computable runtime bounds" to writeup + update abstract/intro/status table/open points.
+- DONE: writeup Section 6 "Decidability with computable runtime bounds" (Theorem D, Lemmas trace/candidate/scale/gstar/goods/descentbound/window,
+  Algorithm 4 BoundedDecide, proof), abstract/intro/status table/open-points updated; 22 pp, clean build. Not implemented (bounds astronomical).
+  Caveat: rests on Theorem M (unrefereed); Lemma window uses Jordan decomposition over Qbar for K.
+
+## 2026-11-11 (later 8) — USER QUESTION: could we formalize this in Lean?
+- Step 1: checking Lean toolchain / Mathlib availability (GI project) and Mathlib coverage (Coxeter, root systems, derived/triangulated cats,
+  quiver reps, cluster algebras) to scope a feasible formalization.
+- Lean scoping result: toolchain v4.30.0-rc2 + Mathlib in ~/math/GraphIsomorphismLog2/.lake/packages/mathlib. Mathlib has CoxeterSystem
+  (length/inversions), finite RootPairing, triangulated/derived categories + t-structures, Ext, charpoly trace lemma; NO quiver representation
+  theory / AR theory, NO infinite-Coxeter root systems / Tits cone / Dyer, NO cluster algebras.
+  Feasible plan: Phase 1 (axiom-free): mutation, Lemma 2.1, trace bound, NZ formula B_t = C^T B0 C from sign-coherence (mu_k(B) = F^T B F,
+  C' = C F with F = J_k + [eps B]_+^{k.}), certificate checker + soundness modulo 2 axioms (ST Thm 1.4 sufficiency, sign-coherence),
+  kernel-checked instances. Phase 2: Sections 5-6 glue with Theorem M / Dyer / spectral facts as axioms. Theorem M itself: out of reach now.
+  Awaiting user's choice of scope.
+
+## 2026-11-11 (later 9) — USER REQUEST: separate agent to audit Theorem M
+- User explicitly asked for a subagent (overrides the earlier no-subagent preference for this task). Launching a fresh general-purpose agent
+  (independent eyes, no inherited context). Deliverable: docs/audit-theorem-M.md (per-step verdicts, gaps, fixes, numerical checks).
+  Agent must not edit writeup/acyclicity.tex.
+
+## 2026-11-11 (later 10) — USER REQUEST: explicit T(B) in the writeup (audit agent running in parallel; it only reads the tex)
+- Derivation (beta = max|b|, A = 1+beta, Lam = n A^n, L = log(nA)): ||c||, ||c^-1|| <= Lam; adj entries X1 = (n-1)!(2Lam)^{n-1};
+  candidates: weights <= sqrt(2Lam), A_Q <= 2 sqrt(Lam), Lam_Q = n A_Q^n, X2 = (n-1)!(2Lam_Q)^{n-1}; |Qcal| <= n!(2sqrt Lam)^{n^2/2}.
+  Liouville: nonzero alg. integer, degree d, conjugates <= X => |xi| >= X^{1-d}.
+  KEY SIMPLIFICATION (replaces window-based g_*): for delta-good u and simple root pi: phi_u(pi)/sqrt(u) >= min(delta,2) sqrt|p q|(pi)
+  (transjective: sqrt(pq)|t-1|/sqrt t >= delta; regular: AM-GM), and sqrt(|P| |pq|) = sqrt(|xi| nu(Q_Sigma,v)) with
+  nu = |chi(y-,e_v)chi(y+,e_v)|/chi(y-,y+) normalization-free, computed in slice-quiver coordinates => h_* = delta_* sqrt(xi_* nu_*).
+  delta_* = (Lam+1)^{-n}/(2(2n+1)); gap rho - mu >= g0 = (2Lam^2)^{-n^3} (eta = rho^2 - lam lambar, degree < n^3);
+  xi_* = (n^2 A^{n-1} X1^2)^{1-n}; nu_* = X3^{-2(n-1)}/X4, X3 = n A_Q X2, X4 = n^2 A_Q X2^2.
+  R_* = 2 Lam X1 / h_*, N_* = n(1+R_*)^n, E_* = n! R_*^n, R1 = (2n sqrt Lam)^n R_*, window via Cauchy contour radius rho - g0/2.
+  log bounds: log R_* <= 5n^4 L, log N_* <= 6 n^5 L, log M_* <= 4 n^4 L, log|Qcal| <= n^3 L  =>  T(B) <= (n(1+beta))^{8 n^5}.
+- Step: add subsection "An explicit bound" to Section 6 + intro/status/remark updates.
+- DONE: writeup §6.5 "An explicit bound" (Lemmas sizes/Liouville/lower/heights/caps, Theorem explicit runtime T(B) <= (n(1+beta))^{8n^5},
+  log table, remark with magnitudes 10^1513 (3,1), 10^7398 (4,1), 10^9864 (4,3), 10^29402 (5,2)); intro, status table, Remark (i), open points
+  updated. 25 pp, clean build. Backup of pre-edit tex: scratchpad/acyclicity.before_explicit.tex. Audit agent still running.
+
+## 2026-11-11 (later 11) — USER REQUEST: read writing tips, make the writeup cleaner
+- Step 1: look for local writing-tips files; else use standard math-writing guides (Halmos, Knuth et al., Tao, Serre/Kleiman...).
+  Keep all \label names intact (audit agent is reading the tex).
+- Sources read: Pak "How to write a clear math paper" (pdftotext of saved PDF, scratchpad/writing_dl/pak.txt), Tao advice list (blog),
+  Halmos (scanned; used known headings). Checklist: short title; abstract 8-12 lines; no ToC; first theorem p.1-2; engaging first sentence;
+  outline last in intro; final remarks section; one meaning per symbol; consistent terms; short sentences, few semicolons; no "clearly".
+- Step 2: notation audit (grep) before editing. Labels must stay.
+- Stage 1 done: new title/abstract (~10 lines)/intro (engaging opening, results first, idea, status, outline); ToC removed. Backup:
+  scratchpad/acyclicity.before_style.tex. Stage 2: notation renames (P(Q,s)->kappa(Q,s), P_rho->pr_rho, N(phi)->Inv(phi), quadrants->O_i,
+  s_j grid->s^{(j)}, g_0->sep, pi(Z)->psi(Z), no-stuck delta->gamma', g->omega, t->r, levels K->Omega, caps S->Y_*, M,M'->N_max,m_max, M_*->m_*).
+- Stage 2 done: renames applied (nostuck lemma rewritten; Kronecker p_j -> a_j; closed O_4 named; TikZ quadrant figure added).
+- Stage 3 next: sentence-level pass (semicolons, long sentences) + final-remarks restructure (validation before final remarks).
+- Stage 3 done (42 sentence edits; AxisWalk M -> N_max fixed; validation criteria as itemize). Stage 4: final remarks restructure.
+- DONE (style pass): stages 1-4 + defined "sign-passing"/"certifying"; final remarks restructured (validation now before final remarks);
+  25 pp, clean build, no unresolved refs. All \label names unchanged. Backup before style pass: scratchpad/acyclicity.before_style.tex.
+- AUDIT RESULT (agent, 2026-11-11): Theorem M proof correct as written; minor gaps G1 (strict signs p<0<q on regular R: q-part needs
+  duality via kQ^op; only exceptional regular used), G2 (justify "T morphisms in degrees 0,1" via Hom(preinj,preproj)=0; sections reachable
+  from {P_i} by sink/source moves), G3 (coinciding walls on the axis: walk passes chambers the axis does not meet; they are still slice
+  chambers; "n walls per period" = with multiplicity; affects proofs of thm:walk / thm:decidable wording), G4 (citations for H5, A'Campo
+  bipartite only). Numerics: 632 wild quivers, 44,280 pairs, 0 violations; cor:slicechamber exact on 3,792 samples. Report: docs/audit-theorem-M.md.
+- USER: integrate audit fixes G1-G4 into writeup. Step 1: read docs/audit-theorem-M.md in full.
+- Step 2: edits planned: perron(e)+proof (dlPT main thm for p, duality kQ^op for q; only exceptional used); (H3) refs; (H5) honest
+  strict-dominance sourcing; Thm M Step 1 degrees-0/1 justification; prop:slice reachability + R[i] not in heart; Kronecker: E -> simple
+  projective; NEW cor:intermediate (coinciding walls orthogonal; chambers between them are slice chambers); "n walls with multiplicity";
+  thm:walk/thm:decidable wording + positivity of transport scalars; status + validation tables.
+- DONE: audit fixes integrated (G1 perron(e) proof via dlPT + duality; G2 degrees-0/1 + reachability + R[i] not in heart; G3 new
+  cor:intermediate + multiplicity wording + positivity of transport scalars in thm:walk/thm:decidable; G4 (H3) refs, (H5) honest
+  strict-dominance note, Kronecker E -> simple projective). Status table + validation table updated. 27 pp, clean build.
+  Backup before fixes: scratchpad/acyclicity.before_audit_fixes.tex.
+
+## 2026-11-11 (later 12) — USER REQUEST: Lean-formalize the writeup; gnarly bits as axioms, expand over time
+- Plan: (1) read writeup/acyclicity.tex in full; (2) set up Lean project lean/ (toolchain v4.30.0-rc2, reuse Mathlib build from
+  ~/math/GraphIsomorphismLog2/.lake/packages/mathlib to avoid re-download); (3) concrete definitions (exchange matrices, mutation,
+  mutation-acyclic, Coxeter/companion, c-vectors, certificate checker); (4) axioms file with literature + unproved-by-us results, each
+  stated concretely (no opaque types) so they are faithful/true; AXIOMS.md tracking; (5) main theorem statements (soundness, completeness,
+  decidability) proved from axioms; (6) axiom-free lemmas proved outright (mutation involutive, Lemma 2.1, trace bound, ...).
+
+## 2026-11-11 (later 12) — USER REQUEST: .py should run the guaranteed-terminating algorithm, exact bigint arithmetic (no floats)
+- Plan: new mutation_acyclic.py (old float version kept as mutation_acyclic_float.py). Exact Q(rho): integer polys in rho, rho isolated
+  (largest real root of squarefree non-cyclotomic part, Sturm), dyadic intervals, zero test via gcd with h; strict dominance via exact
+  Schur-Cohn on f(rho x)/(x-1); lam_pm, y_pm from Faddeev-LeVerrier adjugate (int polys in rho; rho^{-1} side scaled by rho^{n-1});
+  rational grid s_j with s^{8(2n+1)} in [rho^{8j-1}, rho^{8j+1}] (=> log-spacing >= 3 delta > 2 delta, pigeonhole ok);
+  uniform caps N_bar, E_bar (Lemma caps, exact ints); descent greedy with exact comparisons; walk <= n+1 chambers, exact exit walls;
+  certificate window per chamber via rigorous Gelfand bound for c on ker lam_+ (and c^{-1} on ker lam_-) with outward-rounded dyadic
+  interval matrices; restricted BFS (|b|<=2) for finite type; no UNKNOWN. No candidate filter / sign test (pruning only).
+- Writeup: add remark "implemented variant" in 6.5 after this is tested.
+- Step 2: wrote exact mutation_acyclic.py (Rho class with dyadic isolating interval + gcd zero test, Sturm isolation, Schur-Cohn,
+  adjugate eigenvectors, rational grid, exact greedy descent, exact walk, Gelfand window with outward-rounded interval matrices,
+  uniform caps, restricted finite search). Now smoke tests.
+- Lean setup: project at lean/ (toolchain v4.30.0-rc2 binaries in ~/.elan/toolchains/.../bin run directly), mathlib rev 2f9133a; real copy
+  (cp -a) of GI .lake/packages (7.1G) to avoid rebuild; disk 172G free.
+- DESIGN (decided): all objects concrete (Matrix (Fin n) (Fin n) Int, mutation, seeds = mutation of (B,C) from (B0,1), real roots as
+  inductive closure under simple reflections w.r.t. cartan B0 = 2 / -|b_ij|). Literature axioms: (ST) Speyer-Thomas Thm 1.4 as iff;
+  (NZ) B_t = C_t^T B0 C_t for upper-labelled acyclic B0; (Kac) real roots are >=0 or <=0. Our claim (axiom, unrefereed):
+  small_seed: mutation-acyclic skew B has an acyclic B0 and seed t with B^t = relabel B and |entries of B0, C_t| <= certBound n beta,
+  certBound = 2^((n(1+beta))^(8n^5)) (from Thm D + Lemma caps: entries <= n Lam^{m*} R1; finite type via FST path bound).
+  Direct certificate (B0, r, sigma), r listed positives-first: V0 B0 skew+upper; V1 roots; V2 same-sign obtuse; V3 no neg before pos
+  and s_{r0}..s_{r(n-1)} = coxeter B0; V4 B(sigma a)(sigma b) = r_a^T B0 r_b. Soundness: ST<= + NZ. Bool checker with root descent
+  (fuel = height). Decision procedure = search over certs with entries <= certBound (computable Lean def); correct modulo axioms.
+  Then: Theorem A (algorithmic form, via Lemma coxeter (b)), Lemma trace, Lemma coxeter; roadmap doc for decomposing small_seed.
+- Exact version: selftest 49/49; cmp vs float on n4 W<=2 (266): all agree, classes match, tmax 2.6 s, 0 cap hits. Next n4W3 (2277), n5W1 (268).
+- Exact vs float: n4 W<=3 (2277) all agree, tmax 5.5 s; n5 W=1 (268) all agree, tmax 49 s; 0 cap hits. Next: n5 W2 sample 200 + YES stress.
+- Writeup: added Remark rem:exactimpl (6.5) + pointer in Remark impl (Section 3). Waiting: n5W2 sample (200) + YES stress (50) — bg task.

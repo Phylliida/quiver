@@ -1,0 +1,13 @@
+classes 5458 quivers 1054719 classes with M-excess 732 time 186
+  nexcess 9 worst (24, (-4, -3, 4, 4, -4, -2)) M 4 root (-4, -4, 4, -3, 2, -4) size 84
+  nexcess 16 worst (21, (-5, -2, 4, -2, -2, -4)) M 5 root (-4, -2, 3, -4, 2, -4) size 171
+  nexcess 16 worst (21, (-5, 2, 2, -4, 2, -4)) M 5 root (-4, -2, 4, -4, -2, -3) size 171
+  nexcess 38 worst (20, (-4, -2, 2, -4, 3, -4)) M 4 root (-4, -3, 4, -2, 2, -4) size 326
+  nexcess 34 worst (18, (-4, -2, 4, 3, -4, -2)) M 4 root (-4, -3, 4, 2, -4, 2) size 338
+  nexcess 13 worst (18, (-5, 2, 3, -4, -4, -2)) M 5 root (-4, -2, 4, -3, -3, -3) size 123
+  nexcess 13 worst (18, (-5, 4, 4, -3, -2, -2)) M 5 root (-4, 2, 4, -3, -3, -3) size 123
+  nexcess 13 worst (17, (-5, -2, 2, 2, -4, 4)) M 5 root (-4, -4, 2, -2, 3, -4) size 187
+  nexcess 12 worst (17, (-6, -2, 2, 3, -5, 3)) M 6 root (-4, -4, 3, -2, 3, -4) size 131
+  nexcess 13 worst (17, (-7, 0, 2, 4, -6, 4)) M 7 root (-4, -4, 4, -2, 3, -4) size 107
+  nexcess 13 worst (17, (-7, -4, 6, 0, -2, -4)) M 7 root (-4, -3, 2, -4, 4, -4) size 107
+  nexcess 12 worst (17, (-6, -3, 5, 2, -2, -3)) M 6 root (-4, -3, 2, -3, 4, -4) size 131

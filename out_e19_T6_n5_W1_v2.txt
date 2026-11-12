@@ -1,0 +1,10 @@
+acyclic Coxeter polynomials (sum w^2 <= 40): 24915 0.0 s
+n 5 W 1 cyclic connected canonical quivers with max |b| = W: 268
+SUMMARY n 5 W 1 tmax 12.95 total time 36
+   ('N-alex', 'N', None, 'N', True) 1
+   ('N-finite', 'N', None, 'N', True) 2
+   ('N-noproper', 'N', None, 'N', True) 95
+   ('N-tri', 'N', None, 'N', True) 1
+   ('Y', 'Y', 'fallback', 'Y', True) 43
+   ('Y', 'Y', True, 'Y', True) 126
+UNKNOWN-TRUTH 0 []
