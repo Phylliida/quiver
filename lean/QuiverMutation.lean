@@ -10,6 +10,7 @@ import QuiverMutation.Weyl
 import QuiverMutation.Moves
 import QuiverMutation.CoxeterPow
 import QuiverMutation.TheoremA
+import QuiverMutation.Functional
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

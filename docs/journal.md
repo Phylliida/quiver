@@ -1183,3 +1183,14 @@ Proof sketch (all steps checked once; needs careful write-up):
   i->j); arrows => hom != 0; hom X X >= 1; Kronecker (Bondal) sequence; exceptional-pair cone (Z: cls = cls B - cls A,
   hom B Z != 0, hom Z (sh A) != 0); dlPT limits for regular modules (both directions); Kac (positive real roots = cls of
   modules); classes of T are real roots; Prop slice (sections -> positive systems w Delta+, triangular Gram, Q_Sigma).
+- STRATEGY: blueprint-first for the remaining big layers (state everything, sorry for laborious own results, fill later; track
+  sorries in PROGRESS.md). Order: Functional/tits -> Spectral (H5 axioms split: literature part + dominance claim) -> Derived model
+  -> Transjective (levels, homclosure, kronecker, Thm M) -> Slices -> Axis/transport -> SeedOrder -> Descent (Dyer, nostuck) ->
+  Completeness (B) -> Walk (B') -> Decidability (§6) -> Lorentz. Perron (d) provable via Gelfand formula
+  (Mathlib Analysis/Normed/Algebra/GelfandFormula: pow_norm_pow_one_div_tendsto_nhds_spectralRadius) on N = Phi/rho - E.
+- NOW: Functional.lean: ev, precomp, Generic, PosSys, Inv, Lemma tits (induction on ncard Inv), simple systems unique (heights).
+- DONE: Functional.lean: ev, precomp, Generic, PosSys, InvSet, WPos, tits (Lemma tits main part), finite_posSys_le,
+  simple_system_unique (heights argument; corrected form of the "indecomposable" claim, erratum E1).
+- NOW: Spectral.lean: toReal, IsConnected, IsWild (charpoly root over C of modulus > 1), SpectralData (rho, simple, maximal,
+  y+- positive eigenvectors), axiom H5a (dlPT90/Ri94) Nonempty SpectralData; axiom H5b (dominance; A'Campo trees; UNSOURCED);
+  projClass i = companionInv^T e_i; tclass m i = coxPow m projClass; pF, qF functionals; perron (a),(b).

@@ -15,7 +15,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | (H1)–(H4) | derived category facts | — | A (planned, model) |
 | (H5) | spectral facts | — | A (planned) |
 | `lem:perron` (a)–(e) | Perron functionals | — | — |
-| `lem:tits` | Tits cone lemma | — | — |
+| `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P (Kac) |
 | `thm:dyer` | Deodhar–Dyer | — | A (planned) |
 
 ## §3–4 Algorithm and soundness
