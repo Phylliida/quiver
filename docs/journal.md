@@ -1259,3 +1259,8 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NOW: Descent.lean: normPos, DStep, invariant (PosSys, det colMat unit, generation), step preserves invariant, termination
   (finite states + strictly decreasing potential), terminal => obtuse (nostuck) => = simple system (Dyer). Then transport to
   U-side and Lemma transport.
+- DONE: Descent.lean: normPos, DStep (relation, any pair), DInv (PosSys, unimodular colMat, generation), DStep.inv, ev_le, sum_lt,
+  descent_terminates, terminal_obtuse, descent_terminal, dstep_transport.
+- ASSESSMENT: remaining §5: transport (needs model: kappa+ kappa- < 0 via perron c), descent assembly at seed orders, certexists,
+  tau-shift axiom, signstable, Thm B, intermediate, walk + B'. §6: candidate (easy), scale, gstar, goods, descentbound, window,
+  sizes, liouville, lower, heights, caps, explicit (analytic number theory heavy). Plan: finish §5 first, then §6 / derive smallSeed.

@@ -23,6 +23,7 @@ import QuiverMutation.Slices
 import QuiverMutation.SeedOrder
 import QuiverMutation.Axioms.Dyer
 import QuiverMutation.NoStuck
+import QuiverMutation.Descent
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide
