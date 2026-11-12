@@ -58,3 +58,39 @@ Cross-cutting problems: on-screen prose duplicates narration in most proof scene
 10. **Proof of Theorem M:** a Step 1/2/3 tracker; prose cut to formulas; B slides by τ step by step until the map dies; the Kronecker points drawn marching along the line.
 11. **Stuck:** the α = 2 case drawn as a row of roots at one height.
 12. **Walk and halting:** shorter, larger text.
+
+## Round 2 (after the fixes; 27.4-minute cut)
+
+| Section | M | C | S | K | H | P | A | Total | Round 1 → 2 | What changed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Opening + hook | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 13 | A− → A | hook question at 3 s instead of 7 s |
+| Fomin–Neville pair | 2 | 2 | 2 | 2 | 1 | 2 | 2 | 13 | A → A | — |
+| Roadmap | 2 | 1 | 2 | 2 | 1 | 2 | 0 | 10 | B → B | — |
+| c-vectors | 1 | 2 | 2 | 2 | 2 | 2 | 0 | 11 | B− → B+ | column tallied arrow by arrow, sign rule shown |
+| Speyer–Thomas conditions | 1 | 2 | 2 | 2 | 1 | 2 | 0 | 10 | C− → B | each condition checked live on (−1,0,0), (0,−1,0), (6,2,1) |
+| Receipt | 2 | 2 | 2 | 2 | 1 | 2 | 0 | 11 | B+ → B+ | — |
+| Companion | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 14 | A → A | — |
+| Key fact + why | 2 | 2 | 2 | 2 | 1 | 1 | 0 | 10 | B → B | — |
+| Moves | 1 | 2 | 2 | 2 | 1 | 2 | 0 | 10 | C → B | pairing 10 read off the highlighted matrix entry, result computed |
+| Hyperbolic picture | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 14 | A → A | — |
+| Descent | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 12 | A− → A− | — |
+| Soundness | 1 | 2 | 2 | 2 | 1 | 1 | 0 | 9 | C− → B− | one formula + one example check per condition, prose removed |
+| Algorithm | 2 | 1 | 2 | 2 | 1 | 2 | 0 | 10 | B → B | — |
+| Seed order and transport | 2 | 1 | 1 | 1 | 1 | 2 | 0 | 8 | C → C+ | e₁ ↦ (12,6,1) and the four transport identities as formulas |
+| Strip, cutoffs, slices | 2 | 2 | 2 | 2 | 1 | 1 | 2 | 12 | B− → A− | pause: "which property makes the lit region acyclic?" |
+| Theorem M statement | 2 | 1 | 2 | 2 | 2 | 2 | 0 | 11 | B+ → B+ | — |
+| Toolkit | 1 | 1 | 2 | 2 | 1 | 1 | 0 | 8 | C− → C+ | Serre duality and directedness drawn in strip positions |
+| Proof of Theorem M | 2 | 2 | 2 | 2 | 1 | 1 | 2 | 12 | C → A− | step tracker; B slides by τ until the map dies; Kronecker rays drawn; pause at "where can Z live?" |
+| Descent cannot get stuck | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 7 | C− → C | α = 2 drawn as roots at one height |
+| Axis walk | 1 | 1 | 2 | 2 | 2 | 2 | 0 | 10 | C → B | text cut to six short lines |
+| Halting | 2 | 1 | 1 | 1 | 1 | 2 | 2 | 10 | C+ → B | pause: "why is giving up elsewhere safe?" |
+| Status | 1 | 1 | 2 | 2 | 1 | 2 | 0 | 9 | B− → B− | — |
+| Recap | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 12 | A− → A− | — |
+
+Chapter cards now carry their guiding question. Pause points: 3 → 6. Average section score: 9.6 → 10.8 out of 14.
+
+## Still weakest, next candidates
+
+- **Descent cannot get stuck (C):** the α ≥ 3 argument rests on a text statement of Dyer's theorem; a picture of a canonical simple system in the rank-2 cone would carry it.
+- **Toolkit and transport (C+):** both still introduce several facts at once; each could be split around one worked object from the strip.
+- **Soundness (B−):** condition 1 has no example; showing (12,6,1) reduced to a simple root by reflections would complete it.
