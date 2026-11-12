@@ -79,7 +79,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
 | `thm:P`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — (needs cyclic orderings of Fomin–Neville and [Ne, Lemma 4.7]) | not formalized |
 | `lem:reject` | at most `n` bad values of `s` at a seed order | `DerivedModel.theoremBp_reject` (+ `BpGood`, `card_nongeneric_le`): for every finite set of positive rationals, at most `n` are bad (descent not terminating, or a terminal basis not walking to a certificate) | P (literature) |
-| `prop:anyclass`, `cor:R2` | any class of `Λ(B)` behaves like a seed order; one-class NO rule | — (needs Theorem P and [FN, Thm 2.14, Prop 4.4]) | not formalized |
+| `prop:anyclass` | any class of `Λ(B)` behaves like a seed order | `DerivedModel.anyclass` **relative to a seed order**: every order reached from a seed order by rotations and unjoined adjacent exchanges (`OrderMove`) has transport data (`IsTransport`, via `rot_gram` = [FN, Prop 4.4], `IsTransport.rotate`, `IsTransport.swap`, `isTransport_seedOrder`), so the descent there terminates for generic `u`. Identifying these orders with the class in `Λ(B)` needs Theorem P and [FN, Thm 2.14] (not formalized) | P (literature) / partial |
+| `cor:R2` | one-class NO rule | — (needs the identification above) | not formalized |
 
 ## §8 Final remarks
 | Label | Statement | Lean | Status |

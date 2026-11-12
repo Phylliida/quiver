@@ -33,3 +33,4 @@ open QuiverMutation
 #print axioms QuiverMutation.Depth.depth_bound
 #print axioms QuiverMutation.Depth.rays
 #print axioms QuiverMutation.DerivedModel.theoremBp_reject
+#print axioms QuiverMutation.DerivedModel.anyclass

@@ -67,3 +67,4 @@ import QuiverMutation.Swap
 import QuiverMutation.Depth
 import QuiverMutation.Rays
 import QuiverMutation.DepthDescent
+import QuiverMutation.AnyClass
