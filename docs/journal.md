@@ -1077,3 +1077,23 @@ Proof sketch (all steps checked once; needs careful write-up):
 - Exact version: selftest 49/49; cmp vs float on n4 W<=2 (266): all agree, classes match, tmax 2.6 s, 0 cap hits. Next n4W3 (2277), n5W1 (268).
 - Exact vs float: n4 W<=3 (2277) all agree, tmax 5.5 s; n5 W=1 (268) all agree, tmax 49 s; 0 cap hits. Next: n5 W2 sample 200 + YES stress.
 - Writeup: added Remark rem:exactimpl (6.5) + pointer in Remark impl (Section 3). Waiting: n5W2 sample (200) + YES stress (50) — bg task.
+- Git repo initialized (user request, 2026-11-11), initial commit 7463ac4. Commit at milestones.
+- Sanity test (Tests/Sanity.lean): mutated §3.3 example matches writeup. Full test was exponentially slow (lazy function matrices
+  recompute entries along mutation sequences) -> memoize via Array tabulation in test code.
+- BUG found (termination audit): ExactOrder.power(m) was recursive -> RecursionError for windows > ~1000. Fix: iterative.
+
+## 2026-11-11 (later 13) — USER: does it output the mutation sequence to an acyclic quiver?
+- Only in finite type (BFS path). Plan: from c-vector cert build extended matrix [B; C] (column sigma_a of C = V[a]); best-first search on
+  sum|C| with extended mutation until B acyclic. Terminates: C determines seed (g-vectors, NZ/DWZ), finitely many C with sum|C| <= F,
+  initial seed (C = I, B acyclic) reachable. Attach path to every YES; verify_certificate checks path when present.
+
+## 2026-11-11 (later 14) — USER: in phylliida.github.io make quiver3.html = quiver.html + "extras" after Principal Framing running the
+   mutation-acyclicity test (port of exact mutation_acyclic.py to JS/BigInt) and showing the mutation graph with the path. quiver.html unchanged.
+   Delegate to a fresh agent (user suggested; context budget).
+- Launched porting agent (general-purpose, fresh context): quiver3.html (copy of quiver.html + EXTRAS button after PRINCIPAL FRAMING),
+  JS/BigInt port of mutation_acyclic.py in a Web Worker, d3 mutation-path graph, Node-based comparison vs Python. No commits; quiver.html untouched.
+- Sanity tests PASS (Tests/Sanity.lean, array-based; crossCheck = array code agrees with seedOf/cartan/coxeter on all sequences of
+  length <= 2): 1750 random seeds, 9 initial quivers (ranks 2-5, Dynkin/affine/wild): NZ formula, c-vectors sign-coherent real roots,
+  same-sign obtuse, positives-first order with product = coxeter. Lesson: Lean compiler eta-expands defs returning functions ->
+  Mat-valued code can't be memoized; use Arrays for bulk computation.
+- Next: Axioms.lean (ST 1.4 iff, NZ, Kac positivity), Certificate.lean (direct certificate soundness).

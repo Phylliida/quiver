@@ -7,6 +7,7 @@ where rho is given by an integer polynomial and an isolating interval with dyadi
 interval evaluation, with an exact zero test (gcd with the defining polynomial). There is no floating point.
 
 Every loop has an explicit bound, so decide() always terminates and answers 'YES' or 'NO'.
+Every YES answer also comes with an explicit mutation sequence from the input to an acyclic quiver.
   * YES answers carry a certificate that verify_certificate() re-checks independently: c-vectors satisfying the
     Speyer-Thomas conditions (arXiv:1203.0277, Thms 1.4 and 7.2), or an explicit mutation sequence in finite type.
   * NO answers rest on Theorem D of the write-up, whose proof uses Theorem M and the spectral facts (H5).
@@ -518,11 +519,12 @@ class ExactOrder:
         self.type = 'wild'
 
     def power(self, m):
-        """c^m as an exact integer matrix (m may be negative)."""
+        """c^m as an exact integer matrix (m may be negative); computed iteratively and cached."""
         if m not in self._pow:
-            step = 1 if m > 0 else -1
-            prev = self.power(m - step)
-            self._pow[m] = mat_mul(self.c if m > 0 else self.ci, prev)
+            step = 1 if m > 0 else -1; M = self.c if m > 0 else self.ci
+            j = m
+            while j - step not in self._pow: j -= step
+            for i in range(j, m + step, step): self._pow[i] = mat_mul(M, self._pow[i - step])
         return self._pow[m]
 
     def grid(self):
@@ -729,6 +731,43 @@ def walk(od, G, s):
     return None
 
 
+def extended_mutate(B, C, k):
+    """mutation at k of the extended exchange matrix [B; C] (principal coefficients; C has the c-vectors as columns)."""
+    n = len(B); C2 = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            if j == k: C2[i][j] = -C[i][j]
+            else:
+                a, b = C[i][k], B[k][j]
+                C2[i][j] = C[i][j] + (a * b if (a > 0 and b > 0) else (-a * b if (a < 0 and b < 0) else 0))
+    return mutate(B, k), C2
+
+def mutation_path(B, cert):
+    """a mutation sequence taking B to an acyclic quiver, recovered from a c-vector certificate.
+
+    The certificate gives the extended exchange matrix [B; C] of a seed of the cluster algebra of the acyclic quiver
+    cert['acyclic'] (column sigma_a of C is the c-vector V[a]). Best-first search on sum |C_ij| through genuine seeds
+    terminates: a C-matrix determines its seed, so only finitely many seeds have sum |C_ij| below any bound, and the
+    initial seed (C = I, acyclic quiver) is reachable. -> (path, acyclic quiver reached)."""
+    import heapq
+    n = len(B); sigma = cert['order']; V = cert['c_vectors']
+    C = [[0] * n for _ in range(n)]
+    for a in range(n):
+        for i in range(n): C[i][sigma[a]] = V[a][i]
+    key = lambda X, Y: (tuple(map(tuple, X)), tuple(map(tuple, Y)))
+    norm = lambda Y: sum(abs(x) for r in Y for x in r)
+    heap = [(norm(C), 0, 0, B, C, [])]; seen = {key(B, C)}; cnt = 0
+    while heap:
+        f, d, _, Bc, Cc, path = heapq.heappop(heap)
+        if is_acyclic(Bc): return path, Bc
+        for k in range(n):
+            B2, C2 = extended_mutate(Bc, Cc, k); kk = key(B2, C2)
+            if kk in seen: continue
+            seen.add(kk); cnt += 1
+            heapq.heappush(heap, (norm(C2), d + 1, cnt, B2, C2, path + [k]))
+    raise RuntimeError('no acyclic quiver reached; the certificate is not valid')
+
+
 # ======================================================================================================================
 # independent certificate check
 # ======================================================================================================================
@@ -791,6 +830,10 @@ def verify_certificate(B, cert):
     for a in range(n):
         for b in range(n):
             if chi(V[b], V[a]) - chi(V[a], V[b]) != B[sigma[a]][sigma[b]]: return (False, 'exchange matrix mismatch')
+    if 'path' in cert:
+        X = [list(r) for r in B]
+        for k in cert['path']: X = mutate(X, k)
+        if not (is_acyclic(X) and X == cert['path_end']): return (False, 'mutation sequence check FAILED')
     return (True, 'c-vectors of a seed of the acyclic quiver with exchange matrix B (Speyer-Thomas Thm 1.4 + Thm 7.2)')
 
 
@@ -868,6 +911,7 @@ def _decide_connected(B, orders):
             if kind != 'obtuse': continue
             cert = walk(od, G, s)
             if cert:
+                cert['path'], cert['path_end'] = mutation_path(B, cert)
                 return Result('YES', 'certificate at order %s, s = %s' % (od.order, s), cert, stats=stats,
                               seconds=time.time() - t0)
     if unit and beta <= 2:
@@ -942,6 +986,9 @@ def report(B, r):
             lines.append('order sigma (0-based; row a <-> vertex sigma[a]): %s,  m = %d,  s = %s' % (c['order'], c['m'], c['s']))
             lines.append('c-vectors (rows, in simple-root coordinates of the acyclic quiver):')
             lines.append(_fmt(c['c_vectors']))
+            if 'path' in c:
+                lines.append('mutation sequence to an acyclic quiver (0-based vertices, left to right): %s' % (c['path'],))
+                lines.append('acyclic quiver reached, upper tuple %s' % (upper(c['path_end']),))
         elif c['kind'] == 'mutation-path':
             lines.append('mutation sequence (0-based vertices, applied left to right): %s' % (c['path'],))
         ok, msg = verify_certificate(B, c)

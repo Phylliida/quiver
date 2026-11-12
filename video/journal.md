@@ -1,0 +1,24 @@
+# Explainer video: deciding mutation-acyclicity — journal
+
+## Current state (2026-11-11)
+- Request: explainer video of the mutation-acyclicity algorithm + detailed proof description; audience knows quiver mutation, little else; "have fun"; follow lit-review guidelines (~/math/math-explainer-litreview/what-makes-a-good-math-explainer-video.md).
+- Tools available via nix: manim 0.22.1, piper-tts 1.8.0, texliveMedium, ffmpeg (system).
+- Step 1: read writeup/acyclicity.tex + docs/audit-theorem-M.md + mutation_acyclic.py to understand algorithm/proof.
+
+## Plan
+1. Understand math (writeup) -> notes here.
+2. Script (concrete first, misconception, pauses, honest about what's proven) -> video/script.md
+3. Storyboard -> scenes list
+4. Manim scenes (video/scenes.py), TTS narration (piper), captions (srt), assemble with ffmpeg.
+5. Review frames, fix, final render.
+
+## Log
+- Read writeup lines 1-400: setup (companion U(B,σ) upper unitriangular, U_ab=-b_{σa σb}; Coxeter c=-U^{-1}U^T; Speyer–Thomas c-vector criterion (roots, ≤0 pairing same sign, product of reflections = Coxeter elt); Perron functionals p,q from Coxeter eigenvectors; u=p/q, u(τX)=ρ²u(X); Algorithm: for each order σ: spectral (ρ>1 simple dominant), sign test, descent toward φ_s = sλ+ + s^{-1}λ- (greedy reflections γi -> γi - (γi,γj)γj), if obtuse & triangular Gram -> acyclic Q_Γ, certify via c^m e_k sign-coherent + StOk. Example rank 4 B=(0,7,-110,-5,79,-379) YES at σ=(1,3,2,4). FN pair Q=(1,2,-2,0,-2,2) NO, Q'=(-1,2,0,0,-2,-2) YES.
+- Read writeup 400-780: soundness proof (ST criterion 3 conditions + NZ formula gives B back); completeness: seed orders & transport L; axis φ_u=uq-p; Theorem M proof = violation amplification (v<=Ω bounded, each step v -> ≥ρ²v) using Kronecker lemma (quadrant picture ψ=(p,q)) + cone triangle + τ shift; slices/sections; Cor: every axis chamber is a slice chamber; no-stuck lemma (rank-2 dihedral cone + Dyer); descent at seed order lands at slice simple roots; τ-shift lemma sketched; axis walk avoids it.
+- IDEA: rank-3 hyperbolic picture: chambers = triangles in hyperbolic disk, Coxeter element = translation along axis geodesic through y+,y- (isotropic eigenvectors on boundary). Use for visuals. Key subtlety: W preserves symmetric form only; χ (orientation) preserved only by c; axis chambers special (Thm M).
+- Draft structure: hook (rank-4 example + FN pair) / misconception (search can't say NO; invariants (congruence) fail on FN pair) / companion U / reflections & Coxeter element / axis & descent / certificate (soundness) / completeness (seed order, strip, u, Thm M amplification, no-stuck, Dyer) / decidability bound / status honesty.
+- Plan: checkpoint with user = script + one sample rendered scene (promised script approval).
+- Rank-3 example (video/tools/trace3.py): Q0=(2,2,2) acyclic, mu2,mu1,mu3,mu2 -> B=(b12,b13,b23)=(58,-574,10) (cycle 1->2->3->1 weights 58,10,574; Markov const 20>4). decide: YES at order (1,2,3), s=1.37, rho=9+4sqrt5≈17.944, 4 descent steps:
+  start (-e1,-e2,e3); step (γ3 -= 10γ2) ; (γ1 -= 6γ3); (γ2 -= 2γ1); (γ3 -= 2γ2) -> Γ rows [-1,-60,-6],[2,119,12],[-4,-228,-23], sym Gram = (2,2,2) pattern -> acyclic (2,2,2). certificate C=[[12,6,1],[1,0,2],[-12,-1,-20]], m=0, signs (+,+,-).
+- VISUAL IDEA: (2,2,2) Coxeter group = ideal triangle reflection group = Farey tessellation of H^2. Coxeter element = hyperbolic translation along axis geodesic between boundary points y+,y-. Draw in Poincaré disk. Color chambers by whether χ-Gram triangular (check off-axis ones fail).
+- Setup: nix shell nixpkgs#manim nixpkgs#texliveMedium nixpkgs#piper-tts; voice model from huggingface rhasspy/piper-voices.
