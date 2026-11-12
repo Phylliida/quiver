@@ -28,7 +28,7 @@ with its source below.
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `preinj_limit` | for a connected wild hereditary `kQ₀` and an indecomposable injective `I_i` (class `U₀⁻¹ e_i`), `ρ^{-k} Φ^k [I_i] → c y⁺` with `c > 0`. Stated (for preinjective and regular modules) in Lenzing–de la Peña, *Spectral analysis of finite dimensional algebras and singularities*, arXiv:0805.1018, §1 (ii)(e), attributed to Dlab–Ringel (Proc. AMS 83, 1981) and de la Peña–Takane (Arch. Math. 55, 1990). **We have not checked the primary sources.** | proof of `spectral_dominant` (the injective classes form a basis, so an eigenvalue `μ ≠ ρ` with `|μ| = ρ` would make `(μ/ρ)^k` converge) |
+| `preinj_limit` | for a connected wild hereditary `kQ₀` and an indecomposable injective `I_i` (class `U₀⁻¹ e_i`), `ρ^{-k} Φ^k [I_i] → c y⁺` with `c > 0`. **Support:** stated for every connected wild `k[Δ]` (preinjective and regular modules) by Lenzing–de la Peña, *Spectral analysis of finite dimensional algebras and singularities*, arXiv:0805.1018, §1 (ii)(e), who attribute it to Dlab–Ringel (Proc. AMS 83, 1981) and de la Peña–Takane (Arch. Math. 55, 1990). The zbMATH review of de la Peña–Takane (MaRDI Q1262929) states their theorem for a **bipartite** `Δ` (neither Dynkin nor Euclidean). So for quivers whose underlying graph is not bipartite we rely on the survey's general statement; Dlab–Ringel was not checked. | proof of `spectral_dominant` (the injective classes form a basis, so an eigenvalue `μ ≠ ρ` with `|μ| = ρ` would make `(μ/ρ)^k` converge) |
 
 ## Finite and affine type (`Axioms/FiniteType.lean`)
 
@@ -61,7 +61,7 @@ How they were checked:
 | `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B (not by Theorem B′, checked by `#print axioms`) |
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, axiom `finiteType_weights`), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff` now uses only literature axioms: `derivedModel_nonempty`, `finiteType_weights`,
+`decideMA_iff` now uses only literature axioms (with the caveat on `preinj_limit` above): `derivedModel_nonempty`, `finiteType_weights`,
 `igusaSchiffler`, `preinj_limit`, `spectralData_nonempty` and `speyerThomas`. The only remaining
 claim of the writeup is `tauShift`, used only by Theorem B. Every soundness result
 (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example

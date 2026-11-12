@@ -10,8 +10,10 @@ spectral radius `ρ` and positive eigenvector `y⁺`, every preinjective (or reg
 *Spectral analysis of finite dimensional algebras and singularities* (arXiv:0805.1018, §1 (ii)(e)),
 who attribute it to Dlab–Ringel (*Eigenvalues of Coxeter transformations and the Gelfand–Kirillov
 dimension of the preprojective algebras*, Proc. AMS 83 (1981)) and de la Peña–Takane (*Spectral
-properties of Coxeter transformations and applications*, Arch. Math. 55 (1990)). We use it for the
-indecomposable injectives `I_i`, whose classes `U₀⁻¹ e_i` form a basis.
+properties of Coxeter transformations and applications*, Arch. Math. 55 (1990)). The zbMATH review of
+the latter states the theorem for a bipartite `Δ`; for non-bipartite underlying graphs we rely on the
+survey's general statement (Dlab–Ringel not checked). We use it for the indecomposable injectives
+`I_i`, whose classes `U₀⁻¹ e_i` form a basis.
 
 Since the classes of the injectives form a basis, `ρ^{-k} Φ^k x` converges for every `x`. An
 eigenvalue `μ ≠ ρ` with `|μ| = ρ` would make `(μ/ρ)^k` converge, which forces `μ = ρ`. So the
