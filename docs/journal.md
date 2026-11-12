@@ -1463,3 +1463,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 
 - RESUME (user away until noon next day; keep going). NOW: K_ge in KBound.lean (Liouville lower bound mirror of K_le).
 - DONE K_ge (KBound.lean: Kg, Kg_pos, K_ge). NOW: nonstrict certifyAt_transfer (Bounds.lean).
+- DONE certifyAt_transfer' + sign_facts' (Bounds.lean). NOW: design the wild-case assembly; check CertifyOK -> Certificate conversion.

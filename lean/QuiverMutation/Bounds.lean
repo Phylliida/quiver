@@ -307,6 +307,73 @@ lemma certifyAt_transfer {B : Mat n} {σ π : Equiv.Perm (Fin n)} {Γ : Fin n �
       funext fun k => (sign_facts hn (hpm k) (h2 k)).2.2
     rw [e2, ← e1]; exact hst
 
+lemma sign_facts' {v : Vec n} {e : ℤ} (he : e = 1 ∨ e = -1) (hv : v ≠ 0) (h : Nonneg (e • v)) :
+    (Nonneg v ∨ Nonpos v) ∧ (if Nonneg v then (1 : ℤ) else -1) = e := by
+  rcases he with rfl | rfl
+  · have hnn : Nonneg v := fun i => by simpa using h i
+    exact ⟨Or.inl hnn, by simp [hnn]⟩
+  · have hnp : Nonpos v := fun i => by have := h i; simp at this; omega
+    have hnn : ¬ Nonneg v := fun h' => hv (funext fun i => le_antisymm (hnp i) (h' i))
+    exact ⟨Or.inr hnp, by simp [hnn]⟩
+
+/-- `certifyAt_transfer` with weak signs: it suffices that `ε_k P⁻¹ c^m e_k` is nonnegative and
+nonzero at both exponents. -/
+lemma certifyAt_transfer' {B : Mat n} {σ π : Equiv.Perm (Fin n)} {Γ : Fin n → Vec n} {G : Mat n}
+    (hGdef : (colMat (Γ ∘ π))ᵀ * companionAt B σ * colMat (Γ ∘ π) = G) (hG1 : IsUnitri G)
+    {ε : Fin n → ℤ} (hε : ∀ k, ε k = 1 ∨ ε k = -1) {m m' : ℤ}
+    (hm : ∀ k, Nonneg (ε k • ((colMat (Γ ∘ π))⁻¹ *ᵥ
+      (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k))) ∧ (colMat (Γ ∘ π))⁻¹ *ᵥ
+      (coxPow (companion_isUnitri (relabel σ B)) m *ᵥ simple k) ≠ 0)
+    (hm' : ∀ k, Nonneg (ε k • ((colMat (Γ ∘ π))⁻¹ *ᵥ
+      (coxPow (companion_isUnitri (relabel σ B)) m' *ᵥ simple k))) ∧ (colMat (Γ ∘ π))⁻¹ *ᵥ
+      (coxPow (companion_isUnitri (relabel σ B)) m' *ᵥ simple k) ≠ 0)
+    (h : CertifyAt B σ π Γ m) : CertifyAt B σ π Γ m' := by
+  obtain ⟨g', r, hg', hr, -, -, hst⟩ := h
+  set P := colMat (Γ ∘ π)
+  have hUu : IsUnitri (companionAt B σ) := companion_isUnitri _
+  have hdetP : IsUnit P.det := by
+    have h1 : G.det = 1 := det_eq_one_of_unitri hG1
+    rw [← hGdef, det_mul, det_mul, det_transpose, det_eq_one_of_unitri hUu, mul_one] at h1
+    exact IsUnit.of_mul_eq_one _ h1
+  have hPPi : P * P⁻¹ = 1 := mul_nonsing_inv P hdetP
+  have hPiP : P⁻¹ * P = 1 := nonsing_inv_mul P hdetP
+  have hgg : g' * g' = 1 := by rcases hg' with rfl | rfl <;> norm_num
+  set X : ℤ → Fin n → Vec n := fun mm k =>
+    P⁻¹ *ᵥ (coxPow (companion_isUnitri (relabel σ B)) mm *ᵥ simple k)
+  have hrk : ∀ k, r k = g' • X m k := by
+    intro k
+    have := congrArg (P⁻¹ *ᵥ ·) (hr k)
+    simp only [mulVec_mulVec, hPiP, one_mulVec, mulVec_smul] at this
+    simp only [X]; rw [mulVec_mulVec]; exact this
+  have hpm : ∀ k, g' * ε k = 1 ∨ g' * ε k = -1 := by
+    intro k; rcases hg' with rfl | rfl <;> rcases hε k with h | h <;> simp [h]
+  have hsign : ∀ (v : Fin n → Vec n) (mm : ℤ),
+      (∀ k, Nonneg (ε k • X mm k) ∧ X mm k ≠ 0) → (∀ k, v k = g' • X mm k) →
+      ∀ k, (Nonneg (v k) ∨ Nonpos (v k)) ∧ (if Nonneg (v k) then (1 : ℤ) else -1) = g' * ε k ∧
+        v k ≠ 0 := by
+    intro v mm hmm hv k
+    have hv0 : v k ≠ 0 := by
+      rw [hv k]; intro h0; apply (hmm k).2
+      have := congrArg (g' • ·) h0
+      simp only [smul_smul, hgg, one_smul, smul_zero] at this
+      exact this
+    have hnn : Nonneg ((g' * ε k) • v k) := by
+      rw [hv k, smul_smul, show g' * ε k * g' = ε k by
+        rw [mul_comm g' (ε k), mul_assoc, hgg, mul_one]]
+      exact (hmm k).1
+    exact ⟨(sign_facts' (hpm k) hv0 hnn).1, (sign_facts' (hpm k) hv0 hnn).2, hv0⟩
+  have h1 := hsign r m hm hrk
+  set r' : Fin n → Vec n := fun k => g' • X m' k
+  have h2 := hsign r' m' hm' (fun k => rfl)
+  refine ⟨g', r', hg', fun k => ?_, fun k => (h2 k).2.2, fun k => (h2 k).1, ?_⟩
+  · show P *ᵥ r' k = _
+    simp only [r', X, mulVec_smul, mulVec_mulVec, ← Matrix.mul_assoc, hPPi, Matrix.one_mul]
+  · have e1 : (fun k => if Nonneg (r k) then (1 : ℤ) else -1) = fun k => g' * ε k :=
+      funext fun k => (h1 k).2.1
+    have e2 : (fun k => if Nonneg (r' k) then (1 : ℤ) else -1) = fun k => g' * ε k :=
+      funext fun k => (h2 k).2.1
+    rw [e2, ← e1]; exact hst
+
 /-- **Lemma `window`.** Let `Γ` (in the order `π`) have triangular Euler Gram matrix with connected
 wild quiver, and let `λ±(e_k) ≠ 0`. There is `m₀` such that, if `Certify` succeeds at some `m`, it
 succeeds at some `m'` with `|m'| ≤ m₀`. -/
