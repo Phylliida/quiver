@@ -105,3 +105,4 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - Solver: vortex filter [Ne Thm 4.4], combinatorial YES fast path (unfork + plateau best-first, budget 400), cache scoped per top-level decide (refined Rho slowed long-running workers). validate_cached: 619 quivers 0 disagreements, tsum 5.8 s, tmax 3.8 s. Writeup rem:auto rewritten.
 - Writeup: new subsection 6.6 depth bound (Lemmas fold, rays; Thm depth; Cor 6n4: T <= (n(1+beta))^{6n^4}; Prop lowerbound); intro + status table updated.
 - Writeup: Prop prop:anyclass (every class of Lambda transports like a seed order; from classes Thm 3(i)(ii), audited) + Cor cor:R2 (n+1 stuck/zero at one class => NO, no Thm M). Solver: R2 in scheduler; validate_cached 619/619 0 disagreements, R2 fired 10x. Rust agent told about R2.
+- validate_big: auto vs forks comb decider (+Rust for NO*): rank-4 |b|<=5 all 38025 and rank-5 |b|<=2 sample 5304: 0 disagreements, 34 s / 26 s. Writeup rem:auto updated.

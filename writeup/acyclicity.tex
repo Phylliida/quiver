@@ -1228,6 +1228,7 @@ There were no disagreements. The full search ran past $600$ seconds on two of th
 \item exhausting the classes of $\Lambda(B)$: $116$ \NO;
 \item the rest were acyclic or disconnected inputs.
 \end{itemize}
+We also compared \code{'auto'} with the combinatorial decider of the forks moonshot. That decider gives certified \YES{} and proved \NO{} answers; its remaining answers were checked with the Rust search. The comparison covered all $38025$ rank-$4$ quivers with $|b_{ij}|\le5$ (up to symmetry) and $5304$ random rank-$5$ quivers with $|b_{ij}|\le2$. There were no disagreements; the two sets took $34$ and $26$ seconds in total. In random samples of $3000$ from each set, about $15\%$ and $18\%$ of the decisions were \NO{} by exhausting the classes of $\Lambda(B)$ or by Corollary~\ref{cor:R2}. So the spectral part is exercised, not bypassed.
 On cyclic triangles with a pendant path of length $7$ or $9$ ($384$ and $1536$ classes), skipping the classes with $G(\sigma)=\emptyset$ reduces the running time from $375$ seconds to $2$ and $12$ seconds.
 \end{remark}
 
