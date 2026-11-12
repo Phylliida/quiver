@@ -73,7 +73,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `lem:gset` | which exponents certify | `gset` (+ `reachable_isRealRoot`, `dot_coxPow`, `pattern_smul`): for a basis reached by moves with triangular Gram matrix and `θλ₊+λ₋ > 0` on it, the rows of `C_m` have the sign of `θρ^{2m}λ₊(e_k)+λ₋(e_k)` and `Certify` succeeds at `m` iff `StOk` holds for that pattern up to sign. (The interval structure of `G(σ)` is not stated.) | P (`speyerThomas`-free; Kac) |
 | `lem:fold`, `lem:rays`, `thm:depth`, `cor:6n4`, `prop:lowerbound` | depth bound for the descent | — | not formalized |
-| `thm:P`, `lem:swap`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — | not formalized |
+| `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
+| `thm:P`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — (needs cyclic orderings of Fomin–Neville and [Ne, Lemma 4.7]) | not formalized |
 | `lem:reject`, `prop:anyclass`, `cor:R2` | rejection rule, any class of `Λ(B)` | — | not formalized |
 
 ## §8 Final remarks

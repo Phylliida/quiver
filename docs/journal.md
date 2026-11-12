@@ -1487,3 +1487,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE Gstar.lean (lem:gstar explicit). Full build OK.
 - (extra) NOW: Gset.lean: lem:gset (which exponents certify) + reachable_isRealRoot (extracted from theoremA).
 - DONE Gset.lean (lem:gset, no axioms). PROGRESS lists later writeup additions (depth, Theorem P, reject/anyclass) as not formalized. NOW: lem:swap.
+- DONE Swap.lean (lem:swap).
