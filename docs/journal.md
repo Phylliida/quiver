@@ -1493,3 +1493,10 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE stage 2 (Rays.lean: lem:rays). Stage 3: DepthDescent.lean: GStep (greedy), dpP via w0^-1, depth_step (D drops), chain bound.
 - DONE stage 3 (DepthDescent.lean: GStep, depth_step, depth_bound, dp_le_ht). All axiom-free.
 - DONE lem:reject (theoremBp_reject, card_nongeneric_le).
+- STATUS CHECKPOINT (2026-11-12 ~03:40): axioms: speyerThomas, igusaSchiffler, calderoKeller, derivedModel_nonempty,
+  spectralData_nonempty, preinj_limit (new, survey-cited), finiteType_weights (new, literature); claim: tauShift only.
+  New Lean today: NuTransport, KBound(K_ge), PsiBound, StdChamber, SmallWild, SmallFinite, Glue, SmallSeed, Boxes,
+  Dominance, Gstar, Gset, Swap, Depth, Rays, DepthDescent, theoremA_core, theoremBp_reject.
+  Later writeup additions done: gset, swap, fold, rays, depth, reject. Not done: thm:P, cor:Lambda (Neville/FN framework),
+  prop:anyclass, cor:R2, cor:6n4 (runtime), prop:lowerbound (symbolic sketch).
+  NEXT (optional): prop:anyclass relative to a seed order (rotation identity T_x^T X T_x [FN Prop 4.4] + swaps).
