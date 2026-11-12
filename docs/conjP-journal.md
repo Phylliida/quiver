@@ -79,3 +79,6 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - Provable all-classes version (cmp_cls.py): r4b2 5.1 s (vs 212), r4b3 1.6 s (vs 77.6), 0 disagreements. Rank 5 rerun:
   cls_r5.out (300 s timeout).
 - Cut-form refinement (provable): seed orientations are O_G (B arrows, R->G arrows reversed); rank-4: 4-5 cut-form classes.
+- Writeup updated: Conjecture P' replaced by Example ex:rotations (counterexample) + Remark (cut form); prototype numbers now for
+  the provable all-classes version (40-50x on rank 4; rank 5: 34/36 in <= 0.6 s, 9 of 11 previously undecided). Status
+  table row "rotations only: False".
