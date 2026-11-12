@@ -86,6 +86,27 @@ lemma reflMat_transport {S S0 P Pinv : Mat n} (hiso : Pᵀ * S * P = S0) (hPP : 
     mulVec_sub, mulVec_smul]
   simp [mulVec_mulVec, hPinvP]
 
+/-- **Lemma `coxeter`(b), general basis**: if the columns `w_a = P e_a` have Gram matrix
+`Pᵀ S P = S₀`, then `s_{w_1} ⋯ s_{w_n} = P (s_1 ⋯ s_n)_{S₀} P⁻¹`; with `S₀ = U + Uᵀ` the right side
+is `P c_U P⁻¹`, i.e. `c_U` in the coordinates of `(w_a)`. -/
+lemma reflProd_gram {S S0 P Pinv : Mat n} (hiso : Pᵀ * S * P = S0) (hPP : P * Pinv = 1) :
+    reflProd S (fun a => P *ᵥ simple a) = P * reflProd S0 simple * Pinv := by
+  have hPinvP : Pinv * P = 1 := mul_eq_one_comm.1 hPP
+  have hr : ∀ a, reflMat S (P *ᵥ simple a) = P * reflMat S0 (simple a) * Pinv := by
+    intro a
+    rw [← reflMat_transport hiso hPP (simple a)]
+    simp only [Matrix.mul_assoc]
+    rw [hPP, Matrix.mul_one, ← Matrix.mul_assoc, hPP, Matrix.one_mul]
+  unfold reflProd
+  simp only [hr]
+  generalize List.finRange n = l
+  induction l with
+  | nil => simp [hPP]
+  | cons a l ih =>
+    simp only [List.map_cons, List.prod_cons, ih]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Pinv P, hPinvP, Matrix.one_mul]
+
 /-! ### Reordering: positive vectors first -/
 
 lemma prod_map_filter {α : Type*} {M : Type*} [Monoid M] (p : α → Prop) [DecidablePred p]

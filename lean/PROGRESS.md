@@ -5,7 +5,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 `../writeup/acyclicity.tex`.
 
 **Summary (2026-11-12).** Every numbered result of the original writeup is formalized except the
-operation counts (`alg:bounded`, `thm:explicit`, which need a cost model). The only remaining claim
+operation counts (`alg:bounded`, `thm:explicit`, which need a cost model) and the stopping rule of the
+axis walk (`alg:walk`; the walk itself and Theorem B′ are formalized). The only remaining claim
 axiom is `tauShift`, used by Theorem B alone; Theorem B′, Theorem D (`decideMA_iff`) and Theorem M
 use literature axioms only (`AXIOMS.md`). Of the results added later by other sessions, `gset`,
 `swap`, `fold`, `rays`, `depth`, `reject` and (relative to a seed order) `anyclass` are formalized;
@@ -15,9 +16,9 @@ Theorem P, `cor:Lambda`, `cor:R2`, `cor:6n4` and `prop:lowerbound` are not.
 | Label | Statement | Lean | Status |
 |---|---|---|---|
 | `lem:coxeter` (a) | `c_U` preserves `χ_U` | `coxeter_preserves` | P |
-| `lem:coxeter` (b) | `s_{w_1}⋯s_{w_n} = c_U` | `mul_reflProd_simple` (standard basis); general basis — | P / — |
+| `lem:coxeter` (b) | `s_{w_1}⋯s_{w_n} = c_U` | `mul_reflProd_simple` (standard basis), `reflProd_gram` (general basis) | P |
 | `thm:ST` | Speyer–Thomas Thm 1.4 | `speyerThomas` | A |
-| `thm:STrep` (a) | noncrossing exceptional sequence of a seed | — | A (planned) |
+| `thm:STrep` (a) | noncrossing exceptional sequence of a seed | not needed: Proposition `seedorder` is proved from `speyerThomas` and `igusaSchiffler` | — (not needed) |
 | `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
 | (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
 | (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (theorem, `Dominance.lean`, from the literature axiom `preinj_limit`) | A |
