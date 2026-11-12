@@ -365,7 +365,7 @@ class Toolkit(Narrated):
         dpt = T('(de la Peña–Takane)', 18, MUTED).next_to(lg[1], DOWN, buff=0.08)
         self.play(FadeIn(lg[1]), FadeIn(dpt), run_time=0.6); self.wait(1.5)
         mech = panel(VGroup(T('why: regulars stay representations', 22, MUTED), T('under every power of τ  ⇒  p ≤ 0 ≤ q;', 22, MUTED),
-                            T('strict: de la Peña–Takane', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.06), y=2.75)
+                            T('strict: de la Peña–Takane', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.06), y=-1.6)
         self.play(FadeIn(mech), run_time=0.7); self.wait(8.0)
         self.play(FadeIn(lg[2]), run_time=0.6); self.wait(0.5)
         pp = [(r'P_3', (1.25, 1.95)), (r'P_2', (0.75, 2.35)), (r'P_1', (0.38, 2.7))]

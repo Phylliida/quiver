@@ -61,3 +61,4 @@
 
 ## Iteration 5 (user: "anything we just say is an axiom that we could explain?")
 - Added short proofs/mechanisms: sign-coherence via ST (c-vector = ±dim vector), reflections keep lattice/pairing, why c = product (one coordinate at a time, Uy=-U^T x), c^T U c = U, finite-type case (alg1b, FST), p,q>0 on strip via P_i and tau scaling, regular signs mechanism (weak via eigen-growth, strict dlPT), slice reachability by sink/source moves, finitely many roots below a height (nonneg integer combos), n walls per period (one per row), trace inequality proof, Liouville reason (norm is nonzero integer), stat2 "taken on trust" list.
+- Iteration 5 done: 85 beats audible; reassembled (see duration in git log message).

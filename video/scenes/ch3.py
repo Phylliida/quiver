@@ -174,8 +174,10 @@ class Moves(Narrated):
         self.play(Write(cx[0]), run_time=1.6)
         self.play(FadeIn(cx[1]), run_time=0.5)
         self.wait(1.0)
-        why = VGroup(T('apply s_e3, then s_e2, then s_e1: each changes one coordinate', 24, MUTED),
-                     M(r'\Rightarrow\quad U\,y = -U^{\mathsf T} x \quad\Longleftrightarrow\quad y = c\,x', 34)).arrange(DOWN, buff=0.15).move_to([0, -0.9, 0])
+        why = VGroup(VGroup(T('reflect in e₃, then e₂, then e₁:', 24, MUTED), T('each changes one coordinate', 24, MUTED)).arrange(
+                         DOWN, aligned_edge=LEFT, buff=0.06),
+                     M(r'\Rightarrow\ U\,y = -U^{\mathsf T} x,\ \text{ i.e. } y = c\,x', 32)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+        why.move_to([0, -0.85, 0]).align_to([-6.4, 0, 0], LEFT)
         self.play(FadeIn(why[0]), run_time=0.6)
         self.wait(3.5)
         self.play(FadeIn(why[1]), run_time=0.8)
