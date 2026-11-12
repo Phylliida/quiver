@@ -524,8 +524,8 @@ class ExactOrder:
     @staticmethod
     def _spectral(f, dominance=True):
         """'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by f. With
-        dominance=False the largest real root rho > 1 is returned without the Schur-Cohn test, whose bit sizes grow
-        exponentially with n (audit2 fix 6). SELECT uses this: at a mutation-acyclic input rho is strictly dominant
+        dominance=False the largest real root rho > 1 is returned if it is a simple root of f, without the Schur-Cohn
+        test, whose bit sizes grow exponentially with n (audit2 fix 6). SELECT uses this: at a mutation-acyclic input rho is strictly dominant
         anyway (H5), and orders built this way are never given to gelfand() or window(), which need the gap."""
         key = (tuple(f), dominance)
         if key not in ExactOrder._spec_cache:
@@ -535,7 +535,9 @@ class ExactOrder:
                 h = squarefree_part(g); iv = largest_root_above_one(h)
                 if iv is None: res = 'none'
                 else:
-                    R = Rho(h, *iv); res = R if (not dominance or strictly_dominant(f, R)) else 'none'
+                    R = Rho(h, *iv)
+                    if dominance: res = R if strictly_dominant(f, R) else 'none'
+                    else: res = R if R.sign(R.reduce(pderiv(f))) != 0 else 'none'   # rho simple (H5)
             if len(ExactOrder._spec_cache) > 10000: ExactOrder._spec_cache.clear(); ExactOrder._grid_cache.clear()
             ExactOrder._spec_cache[key] = res
         return ExactOrder._spec_cache[key]
