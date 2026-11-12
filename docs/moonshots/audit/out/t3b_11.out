@@ -1,0 +1,2 @@
+{"inst": 26, "classes": 120, "desc": 1590, "bad_outcome": 2, "Wa_tests": 11116, "Wa_fail": 0, "Gtheta": 204, "Gtheta_fail": 2, "seed_not_in_Lambda": 0, "seedG_empty": 0, "Gne_nocert": 0, "minmargin": 9.762277782927887e-102, "nonwild_class": 0}
+bad: [('outcome', 'zero', (-2, 1, 0), (1, 2, 0), 1.0), ('outcome', 'zero', (-2, 1, 0), (1, 2, 0), 1.0), ('Gtheta', (-2, 1, 0), (1, 2, 0), 1.0), ('Gtheta', (-2, 1, 0), (1, 2, 0), 1.0)]

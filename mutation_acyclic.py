@@ -495,12 +495,9 @@ class ExactOrder:
         self.U = companion(B, order); self.c = coxeter(self.U); self.ci = coxeter_inverse(self.U)
         f, Bs = fl_adjugate(self.c); self.f = f
         self._pow = {0: identity(n)}; self._gel = {}
-        g = strip_cyclotomic(f)
-        if len(g) <= 1: self.type = 'unit'; return
-        h = squarefree_part(g); iv = largest_root_above_one(h)
-        if iv is None: self.type = 'none'; return
-        R = Rho(h, *iv); self.R = R
-        if not strictly_dominant(f, R): self.type = 'none'; return
+        spec = ExactOrder._spectral(f)          # depends only on f (shared by orders with congruent companions)
+        if spec in ('unit', 'none'): self.type = spec; return
+        R = spec; self.R = R
         # adj(rho I - c)_{ij} = sum_d (B_{n-1-d})_{ij} rho^d ;  rho^{n-1} adj(rho^{-1} I - c)_{ij} = sum_d (B_d)_{ij} rho^d
         Pp = [[R.reduce(ptrim([Bs[n - 1 - d][i][j] for d in range(n)])) for j in range(n)] for i in range(n)]
         Pm = [[R.reduce(ptrim([Bs[d][i][j] for d in range(n)])) for j in range(n)] for i in range(n)]
@@ -518,6 +515,24 @@ class ExactOrder:
         if sq < 0: self.lm = [pscale(p, -1) for p in self.lm]
         self.type = 'wild'
 
+    _spec_cache = {}; _grid_cache = {}
+
+    @staticmethod
+    def _spectral(f):
+        """'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by f."""
+        key = tuple(f)
+        if key not in ExactOrder._spec_cache:
+            g = strip_cyclotomic(f)
+            if len(g) <= 1: res = 'unit'
+            else:
+                h = squarefree_part(g); iv = largest_root_above_one(h)
+                if iv is None: res = 'none'
+                else:
+                    R = Rho(h, *iv); res = R if strictly_dominant(f, R) else 'none'
+            if len(ExactOrder._spec_cache) > 10000: ExactOrder._spec_cache.clear(); ExactOrder._grid_cache.clear()
+            ExactOrder._spec_cache[key] = res
+        return ExactOrder._spec_cache[key]
+
     def power(self, m):
         """c^m as an exact integer matrix (m may be negative); computed iteratively and cached."""
         if m not in self._pow:
@@ -528,7 +543,12 @@ class ExactOrder:
         return self._pow[m]
 
     def grid(self):
-        """2n+1 rational values s_j with s_j^(8(2n+1)) in [rho^(8j-1), rho^(8j+1)], j = 0..2n."""
+        """2n+1 rational values s_j with s_j^(8(2n+1)) in [rho^(8j-1), rho^(8j+1)], j = 0..2n (cached by f)."""
+        key = (tuple(self.f), self.n)
+        if key not in ExactOrder._grid_cache: ExactOrder._grid_cache[key] = self._grid()
+        return list(ExactOrder._grid_cache[key])
+
+    def _grid(self):
         n = self.n; K = 8 * (2 * n + 1); R = self.R; out = [Fraction(1)]
         for j in range(1, 2 * n + 1):
             while True:

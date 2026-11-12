@@ -1,0 +1,14 @@
+4 (2, 1, 0, 2, 1, 1) M 17 cands 10 agree 0.01s/1.43s
+4 (1, 1, 2, 1, 1, 0) M 11 cands 15 agree 0.01s/0.50s
+5 (1, 0, 1, 0, 1, 0, 0, 1, 1, 1) M 8 cands 22 agree 0.05s/5.88s
+4 (1, 1, 0, 0, 2, 0) M 6 cands 8 agree 0.01s/0.10s
+4 (2, 2, 3, 0, 1, 2) M 40 cands 16 agree 0.01s/14.13s
+3 (3, 2, 3) M 40 cands 16 agree 0.00s/0.08s
+3 (1, 1, 2) M 8 cands 6 agree 0.00s/0.01s
+4 (1, 2, 2, 3, 0, 1) M 35 cands 9 agree 0.01s/9.96s
+4 (1, 0, 3, 2, 0, 0) M 14 cands 8 agree 0.01s/0.91s
+4 (0, 1, 1, 0, 1, 0) M 3 cands 4 agree 0.00s/0.02s
+4 (3, 2, 2, 2, 0, 2) M 69 cands 47 agree 0.05s/60.14s
+5 (0, 1, 0, 1, 1, 1, 1, 1, 1, 0) M 10 cands 8 agree 0.05s/12.89s
+5 (1, 0, 1, 0, 0, 1, 0, 1, 1, 1) M 8 cands 6 agree 0.02s/5.79s
+3 (0, 1, 1) M 2 cands 3 agree 0.00s/0.00s
