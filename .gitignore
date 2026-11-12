@@ -24,3 +24,5 @@ video/scenes/__pycache__/
 video/audio/
 video/data/
 video/review/
+video/*.mp4
+video/*.wav

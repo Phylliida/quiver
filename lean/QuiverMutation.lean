@@ -4,6 +4,7 @@ import QuiverMutation.Roots
 import QuiverMutation.Axioms.Literature
 import QuiverMutation.Axioms.Claims
 import QuiverMutation.NZ
+import QuiverMutation.Coxeter
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

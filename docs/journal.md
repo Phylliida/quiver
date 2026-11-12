@@ -1119,3 +1119,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   exchange_eq_cT_mul_mul_c now a THEOREM (from ST + Kac); axiom removed. Literature axioms = speyerThomas + realRoot_nonneg_or_nonpos.
   Docs updated (AXIOMS/README/ROADMAP; ROADMAP uses LaTeX labels not numbers).
 - Next: Lemma coxeter (Coxeter.lean), Theorem A algorithmic (TheoremA.lean), trace bound (Trace.lean).
+- DONE: Coxeter.lean: IsUnitri, partialProd, mul_reflProd_simple (V (s_1..s_n) = -V^T, writeup Lemma coxeter(b), row-by-row
+  invariant as in the writeup), coxeter_preserves (a), cartan_eq_companion_add, companion_mul_coxeter (U0 Phi = -U0^T).
+- Next: Trace.lean: X = sum_{k<n} N^k (N = 1 - U >= 0 strictly upper, N^n = 0), X U = 1 (geom_sum_mul_neg), Phi = -X U^T,
+  termwise X_ij U_ij <= [i=j] - [i<j] b_ij^2 => sum_{i<j} b^2 <= n + tr Phi.
