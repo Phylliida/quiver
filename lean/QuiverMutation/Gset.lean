@@ -256,3 +256,125 @@ theorem gset {B : Mat n} (σ : Equiv.Perm (Fin n)) {γ : Fin n → Vec n}
       rw [hpat]; exact hst
 
 end QuiverMutation
+
+namespace QuiverMutation
+
+open Matrix
+
+variable {n : ℕ}
+
+lemma pos_iff_of_big {t p q : ℝ} (hbig : |q| < t * |p|) :
+    (0 < t * p + q ↔ 0 < p) := by
+  have ht : 0 < t * |p| := lt_of_le_of_lt (abs_nonneg q) hbig
+  have hp : p ≠ 0 := by intro h; rw [h, abs_zero, mul_zero] at ht; exact lt_irrefl _ ht
+  have htp : 0 < t := by
+    by_contra h; push Not at h; nlinarith [abs_nonneg p]
+  constructor
+  · intro h; by_contra hp'; push Not at hp'
+    have := lt_of_le_of_ne hp' hp
+    rw [abs_of_neg this] at hbig
+    have := le_abs_self q; nlinarith
+  · intro h; rw [abs_of_pos h] at hbig
+    have := neg_abs_le q; linarith
+
+lemma pos_iff_of_small {t p q : ℝ} (ht : 0 ≤ t) (hsmall : t * |p| < |q|) :
+    (0 < t * p + q ↔ 0 < q) := by
+  have hq : q ≠ 0 := by
+    intro h; rw [h, abs_zero] at hsmall; nlinarith [abs_nonneg p]
+  have h1 : -(t * |p|) ≤ t * p := by
+    rw [← mul_neg]; exact mul_le_mul_of_nonneg_left (neg_abs_le p) ht
+  have h2 : t * p ≤ t * |p| := mul_le_mul_of_nonneg_left (le_abs_self p) ht
+  constructor
+  · intro h; by_contra hq'; push Not at hq'
+    have := lt_of_le_of_ne hq' hq
+    rw [abs_of_neg this] at hsmall; linarith
+  · intro h; rw [abs_of_pos h] at hsmall; linarith
+
+/-- **Stability of the certificate test** (justifies the stopping rule of the axis walk): for two
+bases reached by moves, at axis parameters `θ ρ^{2m}` beyond all thresholds `|λ₋(e_k)/λ₊(e_k)|`,
+`Certify` gives the same verdict (the sign pattern is `sgn λ₊`). -/
+theorem certify_stable_big {B : Mat n} (σ : Equiv.Perm (Fin n)) {ρ : ℝ} (hρ : 0 < ρ)
+    {lp lm : Fin n → ℝ}
+    (hlp : ∀ x, lp ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      ρ * (lp ⬝ᵥ x))
+    (hlm : ∀ x, lm ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      ρ⁻¹ * (lm ⬝ᵥ x))
+    {γ1 γ2 : Fin n → Vec n} {π1 π2 : Equiv.Perm (Fin n)}
+    (hγ1 : Reachable (companionAt B σ + (companionAt B σ)ᵀ) γ1)
+    (hγ2 : Reachable (companionAt B σ + (companionAt B σ)ᵀ) γ2)
+    (hG11 : IsUnitri ((colMat (γ1 ∘ π1))ᵀ * companionAt B σ * colMat (γ1 ∘ π1)))
+    (hG12 : ∀ a b, a < b → ((colMat (γ1 ∘ π1))ᵀ * companionAt B σ * colMat (γ1 ∘ π1)) a b ≤ 0)
+    (hG21 : IsUnitri ((colMat (γ2 ∘ π2))ᵀ * companionAt B σ * colMat (γ2 ∘ π2)))
+    (hG22 : ∀ a b, a < b → ((colMat (γ2 ∘ π2))ᵀ * companionAt B σ * colMat (γ2 ∘ π2)) a b ≤ 0)
+    {θ1 θ2 : ℝ} (hpos1 : ∀ i, 0 < θ1 * (lp ⬝ᵥ vR (γ1 i)) + lm ⬝ᵥ vR (γ1 i))
+    (hpos2 : ∀ i, 0 < θ2 * (lp ⬝ᵥ vR (γ2 i)) + lm ⬝ᵥ vR (γ2 i)) {m1 m2 : ℤ}
+    (hbig1 : ∀ k, |lm k| < θ1 * ρ ^ (2 * m1) * |lp k|)
+    (hbig2 : ∀ k, |lm k| < θ2 * ρ ^ (2 * m2) * |lp k|) :
+    CertifyAt B σ π1 γ1 m1 ↔ CertifyAt B σ π2 γ2 m2 := by
+  rw [(gset σ hγ1 π1 hG11 hG12 hρ hlp hlm hpos1 m1).2, (gset σ hγ2 π2 hG21 hG22 hρ hlp hlm hpos2 m2).2]
+  have e : ∀ (t : ℝ), (∀ k, |lm k| < t * |lp k|) →
+      (fun k => if 0 < t * lp k + lm k then (1 : ℤ) else -1) = fun k => if 0 < lp k then 1 else -1 := by
+    intro t ht; funext k
+    by_cases h : 0 < lp k
+    · rw [if_pos ((pos_iff_of_big (ht k)).2 h), if_pos h]
+    · rw [if_neg (fun h' => h ((pos_iff_of_big (ht k)).1 h')), if_neg h]
+  have e1 := e _ hbig1
+  have e2 := e _ hbig2
+  constructor
+  · rintro ⟨g, hg, hst⟩
+    refine ⟨g, hg, ?_⟩
+    have : (fun k => g * if 0 < θ2 * ρ ^ (2 * m2) * lp k + lm k then (1 : ℤ) else -1) =
+        fun k => g * if 0 < θ1 * ρ ^ (2 * m1) * lp k + lm k then 1 else -1 := by
+      funext k; rw [congrFun e1 k, congrFun e2 k]
+    rw [this]; exact hst
+  · rintro ⟨g, hg, hst⟩
+    refine ⟨g, hg, ?_⟩
+    have : (fun k => g * if 0 < θ1 * ρ ^ (2 * m1) * lp k + lm k then (1 : ℤ) else -1) =
+        fun k => g * if 0 < θ2 * ρ ^ (2 * m2) * lp k + lm k then 1 else -1 := by
+      funext k; rw [congrFun e1 k, congrFun e2 k]
+    rw [this]; exact hst
+
+/-- The other end of the axis: below all thresholds the sign pattern is `sgn λ₋`. -/
+theorem certify_stable_small {B : Mat n} (σ : Equiv.Perm (Fin n)) {ρ : ℝ} (hρ : 0 < ρ)
+    {lp lm : Fin n → ℝ}
+    (hlp : ∀ x, lp ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      ρ * (lp ⬝ᵥ x))
+    (hlm : ∀ x, lm ⬝ᵥ (toReal (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple) *ᵥ x) =
+      ρ⁻¹ * (lm ⬝ᵥ x))
+    {γ1 γ2 : Fin n → Vec n} {π1 π2 : Equiv.Perm (Fin n)}
+    (hγ1 : Reachable (companionAt B σ + (companionAt B σ)ᵀ) γ1)
+    (hγ2 : Reachable (companionAt B σ + (companionAt B σ)ᵀ) γ2)
+    (hG11 : IsUnitri ((colMat (γ1 ∘ π1))ᵀ * companionAt B σ * colMat (γ1 ∘ π1)))
+    (hG12 : ∀ a b, a < b → ((colMat (γ1 ∘ π1))ᵀ * companionAt B σ * colMat (γ1 ∘ π1)) a b ≤ 0)
+    (hG21 : IsUnitri ((colMat (γ2 ∘ π2))ᵀ * companionAt B σ * colMat (γ2 ∘ π2)))
+    (hG22 : ∀ a b, a < b → ((colMat (γ2 ∘ π2))ᵀ * companionAt B σ * colMat (γ2 ∘ π2)) a b ≤ 0)
+    {θ1 θ2 : ℝ} (hpos1 : ∀ i, 0 < θ1 * (lp ⬝ᵥ vR (γ1 i)) + lm ⬝ᵥ vR (γ1 i))
+    (hpos2 : ∀ i, 0 < θ2 * (lp ⬝ᵥ vR (γ2 i)) + lm ⬝ᵥ vR (γ2 i)) {m1 m2 : ℤ}
+    (h01 : 0 ≤ θ1 * ρ ^ (2 * m1)) (h02 : 0 ≤ θ2 * ρ ^ (2 * m2))
+    (hbig1 : ∀ k, θ1 * ρ ^ (2 * m1) * |lp k| < |lm k|)
+    (hbig2 : ∀ k, θ2 * ρ ^ (2 * m2) * |lp k| < |lm k|) :
+    CertifyAt B σ π1 γ1 m1 ↔ CertifyAt B σ π2 γ2 m2 := by
+  rw [(gset σ hγ1 π1 hG11 hG12 hρ hlp hlm hpos1 m1).2, (gset σ hγ2 π2 hG21 hG22 hρ hlp hlm hpos2 m2).2]
+  have e : ∀ (t : ℝ), 0 ≤ t → (∀ k, t * |lp k| < |lm k|) →
+      (fun k => if 0 < t * lp k + lm k then (1 : ℤ) else -1) = fun k => if 0 < lm k then 1 else -1 := by
+    intro t ht0 ht; funext k
+    by_cases h : 0 < lm k
+    · rw [if_pos ((pos_iff_of_small ht0 (ht k)).2 h), if_pos h]
+    · rw [if_neg (fun h' => h ((pos_iff_of_small ht0 (ht k)).1 h')), if_neg h]
+  have e1 := e _ h01 hbig1
+  have e2 := e _ h02 hbig2
+  constructor
+  · rintro ⟨g, hg, hst⟩
+    refine ⟨g, hg, ?_⟩
+    have : (fun k => g * if 0 < θ2 * ρ ^ (2 * m2) * lp k + lm k then (1 : ℤ) else -1) =
+        fun k => g * if 0 < θ1 * ρ ^ (2 * m1) * lp k + lm k then 1 else -1 := by
+      funext k; rw [congrFun e1 k, congrFun e2 k]
+    rw [this]; exact hst
+  · rintro ⟨g, hg, hst⟩
+    refine ⟨g, hg, ?_⟩
+    have : (fun k => g * if 0 < θ1 * ρ ^ (2 * m1) * lp k + lm k then (1 : ℤ) else -1) =
+        fun k => g * if 0 < θ2 * ρ ^ (2 * m2) * lp k + lm k then 1 else -1 := by
+      funext k; rw [congrFun e1 k, congrFun e2 k]
+    rw [this]; exact hst
+
+end QuiverMutation

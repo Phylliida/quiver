@@ -1519,3 +1519,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: finiteType_weights -> theorem weights_le_two_of_psd; new smaller axiom isWild_of_not_psd. dlPT caveat documented.
 - NOW: DecideEquiv.lean — Theorem D's last claim: mutation equivalence decidable when one quiver is mutation-acyclic (bounded certificate search + bounded reflection-path search; CK axiom).
 - DONE DecideEquiv.lean (decideME_iff: Theorem D equivalence part). Lesson: Finset.range binder in decide gave metavariable instance answer; use Fin (N+1).
+- NOW: certify_stable (Gset.lean): beyond all thresholds the C_m sign pattern and the Certify verdict are constant (justifies the walk's stopping rule).
+- DONE certify_stable_big/small (Gset.lean).

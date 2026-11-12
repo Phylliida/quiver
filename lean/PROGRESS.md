@@ -54,7 +54,7 @@ Theorem P, `cor:Lambda`, `cor:R2`, `cor:6n4` and `prop:lowerbound` are not.
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
 | `prop:signstable` | sign-stable seed order | `DerivedModel.signstable` | P (τ-shift) |
 | `thm:completeness` | Theorem B (wild case; E3 form: some order succeeds) | `DerivedModel.theoremB` | P (τ-shift, literature, dominance) |
-| `alg:walk` | the axis walk | `WalkStep` (+ `walkStep_map/lift/neg`), `WalkOK`, `WalkReaches`, `CertifyOK0` (stopping rule not formalized) | defined |
+| `alg:walk` | the axis walk | `WalkStep` (+ `walkStep_map/lift/neg`), `WalkOK`, `WalkReaches`, `CertifyOK0`; the justification of the stopping rule (beyond the thresholds the verdict is constant) is `certify_stable_big`/`certify_stable_small`; the loop itself is not formalized as a computation | defined / P |
 | `thm:walk` | Theorem B′ | `DerivedModel.theoremBp` (via `walk_conclusion`, `walk_inc_step`/`walk_dec_step`, `walk_inc_reaches`/`walk_dec_reaches`, `standard_axis`, `prop_descent_terminal`) | P (literature, dominance; no τ-shift) |
 
 ## §6 Decidability
