@@ -1217,3 +1217,9 @@ Proof sketch (all steps checked once; needs careful write-up):
   tobj_eq_sh_pow, T_degrees, levels, cls_tobj, homclosure. (perm_apply_inv/perm_inv_apply helpers.)
 - NOW: PerronLimit.lean (ellP_yp_ne_zero, perron_limit_plus/minus: SORRY placeholders, to prove via Gelfand), Perron.lean (model:
   ev pF/qF on coxPow powers, T values, perron (c) ellP_yp_pos, ellM_ym identity, perron (e) regular), then TheoremM.lean.
+- DONE: PerronLimit.lean (coxInvR, ellM_ym_eq proved; ellP_yp_ne_zero, perron_limit_plus/minus = SORRY), Perron.lean (uval,
+  ev_pF/qF_coxeter, ev_pF/qF_coxPow, pF/qF_tclass (+pos), uval_tclass, model: tclass_nonpos, ellP_yp_pos (perron c),
+  perron_regular (perron e)).
+- NOW: TheoremM.lean. Plan: pv/qv/uT on objects; kseq (Chebyshev a_j) with a_{j+1} >= a_j + 1; closed form of Kronecker classes;
+  kronecker_lemma (contradiction via quadrant + levels + finite levels sets, Set.Finite.of_finite_image); step lemma (max k via
+  Nat.findGreatest, cone, homclosure, mediant) ; theoremM by iterating ratio >= rho^{2k} vs bound Omega.
