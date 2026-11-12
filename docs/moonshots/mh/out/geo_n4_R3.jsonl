@@ -1,0 +1,391 @@
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 9, 3], "u": [-3, -3, 0, -3, 1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 6, 3], "u": [-3, -3, 0, -3, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 3, 3], "u": [-3, -3, 0, -3, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 3, 3], "u": [-3, -3, 0, -3, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 3, 3], "u": [-3, -3, 0, -3, 3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 6, 3], "u": [-3, -3, 0, -2, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 3], "u": [-3, -3, 0, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 3], "u": [-3, -3, 0, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 7, 3], "u": [-3, -3, 1, -2, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 5, 3], "u": [-3, -3, 1, -2, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 3], "u": [-3, -3, 1, -2, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 8, 3], "u": [-3, -3, 1, -2, -2, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 9, 6, 2], "u": [-3, -3, 1, -2, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 9, 4, 2], "u": [-3, -3, 1, -2, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 3], "u": [-3, -3, 1, -2, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 8, 3], "u": [-3, -3, 1, -2, -1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [5, 9, 3, 3], "u": [-3, -3, 1, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 8, 3], "u": [-3, -3, 1, -1, -3, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 5, 3], "u": [-3, -3, 1, -1, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 4, 3], "u": [-3, -3, 1, -1, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -3, 1, -1, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 8, 3], "u": [-3, -3, 1, -1, -2, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 5, 2], "u": [-3, -3, 1, -1, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 2], "u": [-3, -3, 1, -1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 7, 3], "u": [-3, -3, 1, -3, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 4, 3], "u": [-3, -3, 1, -3, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 9, 3], "u": [-3, -3, 1, -3, 0, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 6, 3], "u": [-3, -3, 1, -3, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 3, 3], "u": [-3, -3, 1, -3, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 12, 8, 3], "u": [-3, -3, 1, -3, 1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 12, 5, 3], "u": [-3, -3, 1, -3, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 9, 9, 3], "u": [-3, -3, 1, -2, -3, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 3], "u": [-3, -3, 0, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 12, 12, 3], "u": [-3, -3, 1, -3, -3, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 9, 3], "u": [-3, -3, 1, -3, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 6, 3], "u": [-3, -3, 1, -3, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 11, 3], "u": [-3, -3, 1, -3, -2, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 8, 3], "u": [-3, -3, 1, -3, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 5, 3], "u": [-3, -3, 1, -3, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 12, 10, 3], "u": [-3, -3, 1, -3, -1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 9, 5, 2], "u": [-3, -3, 1, -2, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 2], "u": [-3, -3, 1, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 3], "u": [-3, -3, 1, -2, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 8, 3], "u": [-3, -3, 1, -2, 0, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 5, 3], "u": [-3, -3, 1, -2, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 9, 3, 3], "u": [-3, -3, 1, -2, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 9, 5, 3], "u": [-3, -3, 1, -2, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 9, 3, 3], "u": [-3, -3, 1, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 3], "u": [-3, -3, 1, -1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 8, 3], "u": [-3, -3, 1, -1, -1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 5, 2], "u": [-3, -3, 1, -1, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 2], "u": [-3, -3, 1, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 3], "u": [-3, -3, 1, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 8, 3], "u": [-3, -3, 1, -1, 0, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 5, 3], "u": [-3, -3, 1, -1, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 3], "u": [-3, -3, 1, -1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 6, 3, 3], "u": [-3, -3, 1, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, -3, 1, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 3], "u": [-3, -3, 1, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 8, 3], "u": [-3, -3, 1, 0, -3, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 5, 3], "u": [-3, -3, 1, 0, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -3, 1, 0, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -3, 1, 0, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 5, 2], "u": [-3, -3, 1, 0, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -3, 1, 0, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 3], "u": [-3, -3, 1, 0, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 9, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [5, 12, 7, 3], "u": [-3, -3, 2, -3, -1, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 8, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 12, 6, 3], "u": [-3, -3, 2, -3, 0, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 9, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 9, 5, 2], "u": [-3, -3, 2, -2, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 9, 3, 2], "u": [-3, -3, 2, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 9, 3, 3], "u": [-3, -3, 2, -2, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 8, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 9, 4, 3], "u": [-3, -3, 2, -2, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 9, 3, 3], "u": [-3, -3, 2, -2, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 9, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [7, 9, 4, 3], "u": [-3, -3, 2, -2, 1, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 13, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 6, 4, 2], "u": [-3, -3, 2, -1, -2, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 6, 4, 2], "u": [-3, -3, 2, -1, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 6, 3, 2], "u": [-3, -3, 2, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 6, 3, 3], "u": [-3, -3, 2, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [7, 9, 3, 3], "u": [-3, -3, 2, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 9, 3, 3], "u": [-3, -3, 2, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [9, 9, 3, 3], "u": [-3, -3, 3, -2, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 3, 3, 3], "u": [-3, -3, 2, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 6, 3, 3], "u": [-3, -3, 3, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [9, 9, 3, 3], "u": [-3, -3, 3, -2, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [10, 9, 3, 3], "u": [-3, -3, 3, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [11, 9, 3, 3], "u": [-3, -3, 3, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [9, 6, 3, 3], "u": [-3, -3, 3, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [9, 6, 3, 3], "u": [-3, -3, 3, -1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [10, 6, 3, 3], "u": [-3, -3, 3, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [11, 6, 3, 3], "u": [-3, -3, 3, -1, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 3, 3, 3], "u": [-3, -3, 3, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [1, 3], "ent": true, "nbM": [9, 3, 3, 3], "u": [-3, -3, 3, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [1], "ent": true, "nbM": [10, 3, 3, 3], "u": [-3, -3, 3, 0, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [1], "ent": true, "nbM": [11, 3, 3, 3], "u": [-3, -3, 3, 0, -1, 2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 8, 3], "u": [-3, -2, 0, -3, 1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 5, 3], "u": [-3, -2, 0, -3, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 3, 3], "u": [-3, -2, 0, -3, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 3, 3], "u": [-3, -2, 0, -3, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 4, 3], "u": [-3, -2, 0, -2, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 0, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 0, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 3], "u": [-3, -2, 0, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 3], "u": [-3, -2, 0, 1, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 6, 7, 3], "u": [-3, -2, 0, 2, -2, 1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 9, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 8, 3], "u": [-3, -2, 1, -2, -2, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 8, 6, 2], "u": [-3, -2, 1, -2, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 8, 4, 2], "u": [-3, -2, 1, -2, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 2], "u": [-3, -2, 1, -2, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 11, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 7, 3], "u": [-3, -2, 1, -2, -1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 8, 5, 2], "u": [-3, -2, 1, -2, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 2], "u": [-3, -2, 1, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [5, 8, 3, 3], "u": [-3, -2, 1, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 5, 3], "u": [-3, -2, 1, -1, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 4, 3], "u": [-3, -2, 1, -1, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 1, -1, -3, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 13, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 5, 5, 3], "u": [-3, -2, 1, -1, -2, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 4, 2], "u": [-3, -2, 1, -1, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, -1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, -1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 2], "u": [-3, -2, 1, -2, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 14, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 6, 4, 3], "u": [-3, -3, 2, -1, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 6, 3, 3], "u": [-3, -3, 2, -1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [7, 6, 3, 3], "u": [-3, -3, 2, -1, 1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 12, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 4, 2], "u": [-3, -3, 2, 0, -2, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 4, 3, 2], "u": [-3, -3, 2, 0, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 4, 3, 3], "u": [-3, -3, 2, 0, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 3, 2], "u": [-3, -3, 2, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 9, 3, 3], "u": [-3, -3, 3, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 7, 3], "u": [-3, -2, 0, 2, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 7, 3], "u": [-3, -2, 0, 2, -1, 2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 9, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 11, 11, 3], "u": [-3, -2, 1, -3, -2, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 8, 3], "u": [-3, -2, 1, -3, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 5, 3], "u": [-3, -2, 1, -3, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 11, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 11, 10, 3], "u": [-3, -2, 1, -3, -1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 7, 3], "u": [-3, -2, 1, -3, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 4, 3], "u": [-3, -2, 1, -3, -1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 11, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 11, 9, 3], "u": [-3, -2, 1, -3, 0, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 6, 3], "u": [-3, -2, 1, -3, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 11, 3, 3], "u": [-3, -2, 1, -3, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 11, 5, 3], "u": [-3, -2, 1, -3, 1, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 12, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [5, 11, 4, 3], "u": [-3, -2, 1, -3, 2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 7, 3], "u": [-3, -2, 1, -2, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 5, 3], "u": [-3, -2, 1, -2, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 1, -2, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 4, 3], "u": [-3, -2, 1, -2, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 1, -2, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 8, 3, 3], "u": [-3, -2, 1, -2, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 8, 3, 3], "u": [-3, -2, 1, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 1, 0, -3, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 1, 0, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -2, 1, 0, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, 0, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, 0, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, 0, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, -2, 1, 0, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, -2, 1, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, -2, 1, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 3], "u": [-3, -2, 1, 0, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 3], "u": [-3, -2, 1, 0, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, -1, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 2], "u": [-3, -2, 1, 1, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 3], "u": [-3, -2, 1, 1, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 3], "u": [-3, -2, 1, 1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 7, 3], "u": [-3, -2, 1, 2, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 7, 3], "u": [-3, -2, 1, 2, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 7, 2], "u": [-3, -2, 1, 2, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 7, 2], "u": [-3, -2, 1, 2, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 7, 2], "u": [-3, -2, 1, 2, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 7, 2], "u": [-3, -2, 1, 2, -2, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 4, 7, 2], "u": [-3, -2, 1, 2, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 7, 2], "u": [-3, -2, 1, 2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 7, 2], "u": [-3, -2, 1, 2, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 12, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 8, 4, 2], "u": [-3, -2, 2, -2, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 8, 3, 2], "u": [-3, -2, 2, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 8, 3, 2], "u": [-3, -2, 2, -2, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 8, 3, 3], "u": [-3, -2, 2, -2, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -2, 1, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 3], "u": [-3, -2, 1, -1, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 3], "u": [-3, -2, 1, -1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 5, 3, 3], "u": [-3, -2, 1, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 2], "u": [-3, -2, 1, 1, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 2], "u": [-3, -2, 1, 1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 5, 2], "u": [-3, -2, 1, 1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [7, 8, 3, 3], "u": [-3, -2, 2, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [8, 8, 3, 3], "u": [-3, -2, 2, -2, 2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 5, 3], "u": [-3, -2, 1, 1, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 5, 3], "u": [-3, -2, 1, 1, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 5, 2], "u": [-3, -2, 1, 1, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 5, 2], "u": [-3, -2, 1, 1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 5, 2], "u": [-3, -2, 1, 1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 5, 3, 3], "u": [-3, -2, 2, -1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [1, 3], "ent": true, "nbM": [8, 3, 5, 3], "u": [-3, -2, 3, 1, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 10, 8, 3], "u": [-3, -1, 0, -3, 1, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 10, 5, 3], "u": [-3, -1, 0, -3, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 10, 3, 3], "u": [-3, -1, 0, -3, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 7, 3, 3], "u": [-3, -1, 0, -2, 1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 7, 3, 3], "u": [-3, -1, 0, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 4, 3, 3], "u": [-3, -1, 0, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 3, 4, 3], "u": [-3, -1, 0, 1, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [7, 5, 3, 3], "u": [-3, -2, 2, -1, 1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 17, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 5, 3, 2], "u": [-3, -2, 2, -1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 5, 3, 2], "u": [-3, -2, 2, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 5, 3, 2], "u": [-3, -2, 2, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [6, 3, 3, 3], "u": [-3, -2, 2, 0, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [7, 3, 3, 3], "u": [-3, -2, 2, 0, 1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 3, 2], "u": [-3, -2, 2, 0, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 3, 2], "u": [-3, -2, 2, 0, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [10, 5, 3, 3], "u": [-3, -2, 3, -1, 1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 3, 3, 3], "u": [-3, -2, 3, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [1, 3], "ent": true, "nbM": [8, 3, 3, 3], "u": [-3, -2, 3, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [1], "ent": true, "nbM": [8, 3, 3, 3], "u": [-3, -2, 3, 0, -1, 1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [9, 3, 3, 4], "u": [-3, -2, 3, 0, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [9, 3, 3, 3], "u": [-3, -2, 3, 0, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [10, 3, 3, 3], "u": [-3, -2, 3, 0, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 3, 5, 3], "u": [-3, -2, 3, 1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 3, 2], "u": [-3, -2, 2, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 3, 2], "u": [-3, -2, 2, 0, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 9, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 5, 7, 2], "u": [-3, -2, 2, 2, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 8, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 7, 2], "u": [-3, -2, 2, 2, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 5, 2], "u": [-3, -2, 2, 1, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 14, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 5, 2], "u": [-3, -2, 2, 1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 5, 2], "u": [-3, -2, 2, 1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 5, 2], "u": [-3, -2, 2, 1, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 10, 7, 3], "u": [-3, -1, 1, -3, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 10, 4, 3], "u": [-3, -1, 1, -3, -1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 10, 6, 3], "u": [-3, -1, 1, -3, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 10, 3, 3], "u": [-3, -1, 1, -3, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 13, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": true, "nbM": [3, 7, 6, 2], "u": [-3, -1, 1, -2, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 7, 4, 2], "u": [-3, -1, 1, -2, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 7, 3, 2], "u": [-3, -1, 1, -2, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": true, "nbM": [3, 7, 5, 2], "u": [-3, -1, 1, -2, -1, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 7, 3, 2], "u": [-3, -1, 1, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 7, 3, 2], "u": [-3, -1, 1, -2, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 7, 3, 3], "u": [-3, -1, 1, -2, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [4, 7, 3, 3], "u": [-3, -1, 1, -2, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 4, 3], "u": [-3, -1, 1, -1, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -1, 1, -1, -3, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": true, "nbM": [3, 5, 4, 2], "u": [-3, -1, 1, -1, -2, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -1, 1, -1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -1, 1, -1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 4, 3, 2], "u": [-3, -1, 1, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 4, 3, 2], "u": [-3, -1, 1, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 4, 3, 3], "u": [-3, -1, 1, -1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [4, 4, 3, 3], "u": [-3, -1, 1, -1, 1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [3, 3, 3, 3], "u": [-3, -1, 1, 0, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 4, 3], "u": [-3, -1, 1, 1, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 4, 2], "u": [-3, -1, 1, 1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 5, 2], "u": [-3, -2, 2, 1, -1, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [6, 3, 5, 3], "u": [-3, -2, 2, 1, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 8, 3, 3], "u": [-3, -2, 3, -2, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 11, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [9, 8, 3, 3], "u": [-3, -2, 3, -2, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 13, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [10, 8, 3, 3], "u": [-3, -2, 3, -2, 1, -1], "M": 3}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 47, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 5, 3, 3], "u": [-3, -2, 3, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 5, 3, 3], "u": [-3, -2, 3, -1, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [9, 5, 3, 3], "u": [-3, -2, 3, -1, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 17, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 4, 3, 2], "u": [-3, -1, 2, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 4, 3, 2], "u": [-3, -1, 2, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [0, 3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -1, 1, 0, -3, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, -1, 1, 0, -3, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -1, 1, 0, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, -1, 1, 0, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, -1, 1, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, -1, 1, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [9, 3, 3, 5], "u": [-3, -1, 3, 0, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [9, 3, 3, 3], "u": [-3, -1, 3, 0, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 3, "goodM": [3, 3, 3], "goodk": [0, 2, 3], "ent": false, "nbM": [3, 9, 3, 3], "u": [-3, 0, 1, -3, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 11, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": true, "nbM": [3, 6, 6, 2], "u": [-3, 0, 1, -2, -2, -2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": true, "nbM": [3, 6, 4, 2], "u": [-3, 0, 1, -2, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 2], "u": [-3, 0, 1, -2, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": false, "nbM": [3, 6, 3, 2], "u": [-3, 0, 1, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 2], "u": [-3, 0, 1, -2, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 3, 2], "u": [-2, -2, 1, -1, -2, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 2, 2], "u": [-2, -2, 1, -1, -2, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 3, 2], "u": [-2, -2, 1, -1, -1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 4, 2, 1], "u": [-2, -2, 1, -1, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 2, 2], "u": [-2, -2, 1, -1, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 3, 2], "u": [-2, -2, 1, -1, 0, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 2, 2], "u": [-2, -2, 1, -1, 0, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 4, 2, 2], "u": [-2, -2, 1, -1, 1, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": false, "nbM": [3, 6, 3, 3], "u": [-3, 0, 1, -2, 0, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [0], "ent": true, "nbM": [3, 8, 3, 3], "u": [-3, 0, 1, 0, -3, 1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [0], "ent": true, "nbM": [3, 8, 3, 6], "u": [-3, 0, 1, 0, -3, 2], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": false, "nbM": [3, 5, 3, 2], "u": [-3, 0, 1, 0, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": false, "nbM": [3, 5, 3, 2], "u": [-3, 0, 1, 0, -2, 1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": false, "nbM": [3, 3, 3, 2], "u": [-3, 0, 1, 0, -1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 6, 3, 2], "u": [-3, 0, 2, -2, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 6, 3, 2], "u": [-3, 0, 2, -2, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 3, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 6, 6, 2], "u": [-2, -2, 1, -2, -2, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 4, 2], "u": [-2, -2, 1, -2, -2, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 5, 2], "u": [-2, -2, 1, -2, -1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 3, 2], "u": [-2, -2, 1, -2, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 4, 2], "u": [-2, -2, 1, -2, 0, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 2, 2], "u": [-2, -2, 1, -2, 0, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 6, 3, 2], "u": [-2, -2, 1, -2, 1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 4, 4, 2], "u": [-2, -2, 1, -1, -2, -2], "M": 2}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 43, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": false, "nbM": [6, 6, 3, 3], "u": [-3, 0, 2, -2, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 3, 2], "u": [-3, 0, 2, -1, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 2], "goodk": [0, 3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, 0, 1, -1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 3, 2], "u": [-3, 0, 1, -1, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [2], "goodk": [3], "ent": false, "nbM": [3, 3, 3, 2], "u": [-3, 0, 1, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 3, 2], "u": [-3, 0, 1, -1, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": false, "nbM": [3, 3, 3, 3], "u": [-3, 0, 1, -1, 0, -1], "M": 3}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 42, "ngood": 3, "goodM": [3, 2, 2], "goodk": [0, 2, 3], "ent": true, "nbM": [3, 5, 2, 2], "u": [-3, 1, 1, -2, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 3, 3, 2], "u": [-2, -2, 1, 0, -2, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -2, 1, 0, -2, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -2, 1, 0, -2, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 2, 2, 1], "u": [-2, -2, 1, 0, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 2, 2, 2], "u": [-2, -2, 1, 0, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 4, 2, 2], "u": [-2, -2, 2, -1, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 2, 2], "u": [-2, -2, 2, -1, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 2, 2], "u": [-2, -2, 2, -1, 0, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": false, "nbM": [9, 4, 3, 3], "u": [-3, -1, 3, -1, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [6, 4, 3, 3], "u": [-3, -1, 2, -1, 0, -1], "M": 3}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 46, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 3, 2], "u": [-3, -1, 2, 0, -2, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 3, 2], "u": [-3, -1, 2, 0, -2, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 3, 2], "u": [-3, -1, 2, 0, -1, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [3], "goodk": [3], "ent": false, "nbM": [8, 3, 3, 3], "u": [-3, -1, 3, 0, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [3, 3], "goodk": [1, 3], "ent": true, "nbM": [8, 3, 3, 3], "u": [-3, -1, 3, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [9, 3, 3, 8], "u": [-3, -1, 3, 0, 0, -3], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": true, "nbM": [5, 4, 2, 2], "u": [-2, -2, 2, -1, 1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 2, 2, 2], "u": [-2, -2, 2, 0, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [1, 3], "ent": true, "nbM": [4, 2, 2, 2], "u": [-2, -2, 2, 0, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [1], "ent": true, "nbM": [5, 2, 2, 2], "u": [-2, -2, 2, 0, -1, 1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 5, 3, 2], "u": [-2, -1, 0, -2, 1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 5, 2, 2], "u": [-2, -1, 0, -2, 1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -1, 0, -1, 1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 2, 3, 2], "u": [-2, -1, 0, 1, -1, 1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -1, 1, 0, -2, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -1, 1, 0, -2, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 2, 2, 1], "u": [-2, -1, 1, 0, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 2, 2, 1], "u": [-2, -1, 1, 0, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 2, 2], "u": [-2, -1, 2, -1, -1, 0], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": true, "nbM": [4, 3, 2, 2], "u": [-2, -1, 2, -1, 0, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 2, 2, 2], "u": [-2, -1, 2, 0, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [1, 3], "ent": true, "nbM": [3, 2, 2, 2], "u": [-2, -1, 2, 0, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 5, 4, 2], "u": [-3, -1, 1, 1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 4, 2], "u": [-3, -1, 1, 1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 4, 2], "u": [-3, -1, 1, 1, -1, 0], "M": 3}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 53, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 7, 3, 2], "u": [-3, -1, 2, -2, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 7, 3, 2], "u": [-3, -1, 2, -2, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [6, 7, 3, 3], "u": [-3, -1, 2, -2, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 17, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": true, "nbM": [7, 7, 3, 3], "u": [-3, -1, 2, -2, 1, -1], "M": 3}
+{"D": 4, "S2": true, "S1p": true, "S1": true, "nodes": 142, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 3, 2], "u": [-3, -1, 2, -1, -2, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 1], "u": [-2, -1, 1, -1, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": true, "nbM": [2, 2, 2, 2], "u": [-2, -1, 1, 0, 0, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 3, 2], "u": [-2, -1, 1, 1, -2, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 2, 3, 1], "u": [-2, -1, 1, 1, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 2, 3, 1], "u": [-2, -1, 1, 1, -1, 0], "M": 2}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 51, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [3, 3, 2, 2], "u": [-2, -1, 2, -1, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -1, 1, -1, 0, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": true, "nbM": [3, 3, 2, 2], "u": [-2, -1, 1, -1, 1, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 17, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 5, 5, 2], "u": [-2, -1, 1, -2, -1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 5, 3, 2], "u": [-2, -1, 1, -2, -1, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 5, 4, 2], "u": [-2, -1, 1, -2, 0, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 5, 2, 2], "u": [-2, -1, 1, -2, 0, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 3, 3, 2], "u": [-2, -1, 1, -1, -2, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, -1, 1, -1, -2, 0], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 17, "ngood": 2, "goodM": [2, 2], "goodk": [0, 3], "ent": true, "nbM": [2, 3, 3, 2], "u": [-2, -1, 1, -1, -1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 3, 2, 1], "u": [-2, -1, 1, -1, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [2], "ent": true, "nbM": [4, 2, 2, 3], "u": [-2, -1, 2, 0, 0, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [2], "ent": true, "nbM": [4, 2, 2, 2], "u": [-2, -1, 2, 0, 0, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 3, "goodM": [2, 2, 2], "goodk": [0, 2, 3], "ent": false, "nbM": [2, 4, 2, 2], "u": [-2, 0, 1, -2, 0, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [2, 1], "goodk": [0, 3], "ent": true, "nbM": [2, 2, 2, 1], "u": [-2, 0, 1, -1, -1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [2, 2, 2, 1], "u": [-2, 0, 1, -1, -1, 0], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 15, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": false, "nbM": [2, 2, 2, 2], "u": [-2, 0, 1, -1, 0, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [0], "ent": true, "nbM": [2, 3, 2, 2], "u": [-2, 0, 1, 0, -2, 1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 10, "ngood": 1, "goodM": [1], "goodk": [3], "ent": false, "nbM": [2, 2, 2, 1], "u": [-2, 0, 1, 0, -1, -1], "M": 2}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 11, "ngood": 2, "goodM": [1, 1], "goodk": [2, 3], "ent": true, "nbM": [2, 2, 1, 1], "u": [-2, 1, 1, -1, -1, 0], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [1, 2, 1, 1], "u": [-1, -1, 0, -1, 1, -1], "M": 1}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [1, 1], "goodk": [0, 3], "ent": true, "nbM": [1, 2, 2, 1], "u": [-1, -1, 1, -1, -1, -1], "M": 1}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [1], "goodk": [3], "ent": true, "nbM": [1, 2, 1, 1], "u": [-1, -1, 1, -1, 0, -1], "M": 1}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [1, 1], "goodk": [0, 3], "ent": true, "nbM": [1, 1, 1, 1], "u": [-1, -1, 1, 0, -1, -1], "M": 1}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 2, "goodM": [1, 1], "goodk": [1, 3], "ent": true, "nbM": [1, 1, 1, 1], "u": [-1, -1, 1, 0, -1, 0], "M": 1}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 14, "ngood": 4, "goodM": [1, 1, 1, 1], "goodk": [0, 1, 2, 3], "ent": false, "nbM": [1, 1, 1, 1], "u": [-1, 0, 1, -1, 0, -1], "M": 1}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": true, "nbM": [3, 5, 2, 2], "u": [-3, 1, 1, -2, -1, 0], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 2, "goodM": [2, 2], "goodk": [2, 3], "ent": true, "nbM": [3, 3, 2, 2], "u": [-3, 1, 1, -1, -1, 0], "M": 3}
+{"D": 4, "S2": true, "S1p": true, "S1": true, "nodes": 138, "ngood": 2, "goodM": [3, 2], "goodk": [2, 3], "ent": false, "nbM": [5, 3, 3, 2], "u": [-3, 0, 2, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 3, 2], "u": [-3, 0, 2, -1, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 4, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 4, 2], "u": [-2, -2, 0, -2, 1, -2], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 2, 2], "u": [-2, -2, 0, -2, 1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 6, 2, 2], "u": [-2, -2, 0, -2, 2, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [2, 4, 2, 2], "u": [-2, -2, 0, -1, 1, -1], "M": 2}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [5, 3, 3, 2], "u": [-3, -1, 2, 0, -1, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [6, 3, 3, 3], "u": [-3, -1, 2, 0, 0, -2], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [2], "ent": true, "nbM": [6, 3, 3, 3], "u": [-3, -1, 2, 0, 0, -1], "M": 3}
+{"D": 2, "S2": true, "S1p": true, "S1": true, "nodes": 16, "ngood": 1, "goodM": [2], "goodk": [3], "ent": true, "nbM": [4, 4, 4, 2], "u": [-3, -1, 2, 1, -2, 0], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 7, 3, 3], "u": [-3, -1, 3, -2, -1, 0], "M": 3}
+{"D": 3, "S2": true, "S1p": true, "S1": true, "nodes": 43, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": false, "nbM": [9, 7, 3, 3], "u": [-3, -1, 3, -2, 0, -1], "M": 3}
+{"D": 5, "S2": true, "S1p": true, "S1": true, "nodes": 368, "ngood": 2, "goodM": [3, 3], "goodk": [2, 3], "ent": false, "nbM": [8, 4, 3, 3], "u": [-3, -1, 3, -1, -1, -1], "M": 3}
+{"D": 1, "S2": true, "S1p": true, "S1": true, "nodes": 5, "ngood": 1, "goodM": [3], "goodk": [3], "ent": true, "nbM": [8, 4, 3, 3], "u": [-3, -1, 3, -1, -1, 0], "M": 3}

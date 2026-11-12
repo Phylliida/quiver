@@ -1,0 +1,6 @@
+seed -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 0 | nacyc 1200 nodes 3326400 rounds 4 Rdone 2 checked 14760 viol 0 s2fail 0 ovfd 1000
+seed -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 1 1 | nacyc 2520 nodes 12045600 rounds 4 Rdone 2 checked 42120 viol 0 s2fail 0 ovfd 1000
+seed -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1 0 0 0 | nacyc 2520 nodes 8344800 rounds 4 Rdone 2 checked 39240 viol 0 s2fail 0 ovfd 1000
+seed -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 1 1 0 | nacyc 1200 nodes 3326400 rounds 4 Rdone 2 checked 14760 viol 0 s2fail 0 ovfd 1000
+seed -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 1 0 | nacyc 4320 nodes 4374720 rounds 4 Rdone 2 checked 76320 viol 0 s2fail 0 ovfd 1000
+seed -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 0 -1 -1 -1 | nacyc 4320 nodes 4413600 rounds 4 Rdone 2 checked 76320 viol 0 s2fail 0 ovfd 1000

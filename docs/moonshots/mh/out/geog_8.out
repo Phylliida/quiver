@@ -1,0 +1,29 @@
+progress done 50 capped 4 goodnodes 320 viol 0 maxD 7
+progress done 100 capped 10 goodnodes 586 viol 0 maxD 7
+progress done 150 capped 14 goodnodes 877 viol 0 maxD 7
+progress done 200 capped 22 goodnodes 1128 viol 0 maxD 7
+progress done 250 capped 29 goodnodes 1572 viol 0 maxD 8
+progress done 300 capped 33 goodnodes 1855 viol 0 maxD 8
+progress done 350 capped 36 goodnodes 2143 viol 0 maxD 8
+progress done 400 capped 39 goodnodes 2560 viol 0 maxD 8
+progress done 450 capped 42 goodnodes 2904 viol 0 maxD 8
+progress done 500 capped 46 goodnodes 3175 viol 0 maxD 8
+progress done 550 capped 52 goodnodes 3407 viol 0 maxD 8
+progress done 600 capped 63 goodnodes 3730 viol 0 maxD 8
+progress done 650 capped 70 goodnodes 4042 viol 0 maxD 8
+progress done 700 capped 74 goodnodes 4334 viol 0 maxD 8
+progress done 750 capped 78 goodnodes 4633 viol 0 maxD 8
+progress done 800 capped 84 goodnodes 4919 viol 0 maxD 8
+progress done 850 capped 89 goodnodes 5238 viol 0 maxD 8
+progress done 900 capped 94 goodnodes 5466 viol 0 maxD 8
+progress done 950 capped 102 goodnodes 5761 viol 0 maxD 8
+progress done 1000 capped 108 goodnodes 6104 viol 0 maxD 8
+progress done 1050 capped 119 goodnodes 6401 viol 0 maxD 8
+progress done 1100 capped 124 goodnodes 6712 viol 0 maxD 8
+progress done 1150 capped 129 goodnodes 6980 viol 0 maxD 8
+progress done 1200 capped 133 goodnodes 7390 viol 0 maxD 8
+progress done 1250 capped 139 goodnodes 7657 viol 0 maxD 8
+progress done 1300 capped 143 goodnodes 7927 viol 0 maxD 8
+progress done 1350 capped 149 goodnodes 8342 viol 0 maxD 8
+n 7 R 1 pz 0.30 L 5-12 done 1351 capped 149 ovfskip 0 goodnodes 8354 viol 0
+Dhist 1:260 2:299 3:276 4:210 5:154 6:103 7:48 8:1
