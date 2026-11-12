@@ -138,8 +138,8 @@ class DiskScene(Narrated):
         ans = VGroup(T('%d pass' % len(gold_patch), 44, GOLD), T('out of %d' % n_patch, 28, MUTED)).arrange(
             DOWN, buff=0.15, aligned_edge=LEFT)
         panel(ans, y=0.6)
-        self.play(wall_group.animate.set_stroke(opacity=0.35), FadeOut(tri), FadeOut(corners),
-                  ReplacementTransform(guess, ans), run_time=1.0)
+        self.play(wall_group.animate.set_stroke(opacity=0.35), FadeOut(guess), run_time=0.6)
+        self.play(FadeIn(ans, shift=0.2 * UP), run_time=0.6)
         self.play(LaggedStart(*[FadeIn(g) for g in gold_mobs], lag_ratio=0.12), run_time=3.0)
         lesson = VGroup(T('reflections preserve the pairing,', 24, INK),
                         T('not the arrow directions', 24, NEG)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)

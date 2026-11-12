@@ -9,3 +9,6 @@ open QuiverMutation
 #print axioms B33_mutationAcyclic'
 #print axioms mutationAcyclic_of_decideMA
 #print axioms decideMA_iff
+#print axioms mul_reflProd_simple
+#print axioms companion_mul_coxeter
+#print axioms sum_sq_le_trace

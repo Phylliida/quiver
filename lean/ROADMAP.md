@@ -10,14 +10,18 @@ LaTeX labels in `../writeup/acyclicity.tex`.
 * A Boolean checker, proved sound (no extra axioms) and complete (Kac positivity).
 * The §3.3 example, kernel-checked.
 * Theorem D in the form "bounded certificate search decides mutation-acyclicity", modulo `smallSeed`.
+* Lemma `coxeter` (standard-basis form `V (s_1⋯s_n) = -Vᵀ`, and preservation of `χ_V`), and
+  `Φ = -U₀⁻¹U₀ᵀ` for the Speyer–Thomas Coxeter element.
+* Lemma `trace`.
 
 ## Next (elementary, axiom-free)
-1. Lemma 2.1 (Coxeter matrix): `c_U = -U⁻¹Uᵀ` is the unique map with `χ_U(x,y) = -χ_U(y, c_U x)`;
-   `s_{w_1} ⋯ s_{w_n} = c_U` for a basis with unitriangular Gram matrix.
+1. Lemma `coxeter`(b) for a general basis `w_1, …, w_n` with unitriangular Gram matrix
+   (conjugate the proved standard-basis case by the basis matrix).
 2. Theorem A in algorithmic form: descent moves + triangular Gram matrix + `Certify` output ⇒ a
-   valid certificate (uses 1).
-3. The trace bound (Lemma `trace`), Lemma `sizes`, Lemma `liouville` of §6.
-4. Kac positivity (`realRoot_nonneg_or_nonpos`) via Humphreys §5.4 (dihedral subgroups).
+   valid certificate (uses 1). Moves preserve the reflection group and the orbit of the `e_k`.
+3. Lemma `sizes`, Lemma `liouville` of §6.
+4. The candidate set of §6.1 (Lemma `candidate`), using `sum_sq_le_trace`.
+5. Kac positivity (`realRoot_nonneg_or_nonpos`) via Humphreys §5.4 (dihedral subgroups).
 
 ## Replacing `smallSeed` by finer axioms
 Plan: state, as concrete axioms about root systems and real eigenvectors,

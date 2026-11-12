@@ -1123,3 +1123,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   invariant as in the writeup), coxeter_preserves (a), cartan_eq_companion_add, companion_mul_coxeter (U0 Phi = -U0^T).
 - Next: Trace.lean: X = sum_{k<n} N^k (N = 1 - U >= 0 strictly upper, N^n = 0), X U = 1 (geom_sum_mul_neg), Phi = -X U^T,
   termwise X_ij U_ij <= [i=j] - [i<j] b_ij^2 => sum_{i<j} b^2 <= n + tr Phi.
+- DONE: Trace.lean: strictUpper, companionInv = sum_{k<n} N^k (nonneg, diag 1, >= b_ij), companionInv_mul, sum_sq_le_trace
+  (writeup Lemma trace), axiom-free. README/ROADMAP updated. Lean total ~1190 lines, no sorry.
+- STOP POINT (Lean, 2026-11-11): build clean; axioms: speyerThomas, realRoot_nonneg_or_nonpos (literature), smallSeed (ours).
+  Next per ROADMAP: general-basis Lemma coxeter(b), Theorem A algorithmic form, Lemma sizes/liouville, candidate set, Kac positivity.

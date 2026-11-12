@@ -24,6 +24,9 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
 | `decideMA`, `decideMA_iff` | Theorem D (decidability) | the above and the claim `smallSeed` |
+| `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
+| `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
+| `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
 
 ## Files
 
@@ -36,6 +39,8 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Checker.lean`: the Boolean checker, root descent, soundness and completeness.
 * `Decide.lean`: the decision procedure (bounded certificate search) and Theorem D.
 * `Examples.lean`: the §3.3 certificate.
+* `Coxeter.lean`: Lemma `coxeter`.
+* `Trace.lean`: Lemma `trace`.
 
 ## Representation
 
