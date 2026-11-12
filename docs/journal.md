@@ -1483,3 +1483,5 @@ Proof sketch (all steps checked once; needs careful write-up):
   NEXT (3): tauShift / spectral_dominant.
 - (3a) spectral_dominant: Lenzing-de la Peña survey (arXiv:0805.1018 §1(ii)(d),(e), citing Dlab-Ringel 1981 PAMS, de la Peña-Takane 1990) states lim rho^-n [tau^n X] = lambda y+ for preinjective X. NOW: Dominance.lean: literature axiom preinj_limit (injective classes U^-1 e_i), prove spectral_dominant (no other eigenvalue on |z|=rho).
 - DONE (3a): spectral_dominant is a theorem (Dominance.lean) from literature axiom preinj_limit. decideMA_iff, theoremBp, theoremM: literature only. Remaining claim: tauShift (Theorem B only). Docs updated.
+- (extra) NOW: Gstar.lean (lem:gstar with explicit bound: heights of simple roots of every delta-good axis chamber >= sqrt u min(delta,2) sqrt(nuLow n (wT n beta) |ellP.yp|)).
+- DONE Gstar.lean (lem:gstar explicit). Full build OK.

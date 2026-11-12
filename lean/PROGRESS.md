@@ -56,7 +56,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
-| `lem:gstar` | `g_* > 0` | — (positivity reduces, via `heights`, to `inf |p q| > 0` over simple roots of axis chambers; not formalized) | — |
+| `lem:gstar` | `g_* > 0` | `DerivedModel.gstar`: for `δ`-good `u` every simple root of the axis chamber has `φ_u`-height `≥ √u min(δ,2) √(νlow(n,T) |ℓ⁺·y⁺|)`, `T = n + n(1+β)ⁿ` (via `heights`, `nuF_transport`, `nu_lower` for the slice quiver, trace bound) | P (literature) |
 | `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
 | `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (dominance) |

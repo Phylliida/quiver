@@ -61,3 +61,4 @@ import QuiverMutation.Glue
 import QuiverMutation.Boxes
 import QuiverMutation.Axioms.FiniteType
 import QuiverMutation.Dominance
+import QuiverMutation.Gstar
