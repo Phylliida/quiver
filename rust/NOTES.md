@@ -46,3 +46,14 @@
   (py/js >900 s). MA_CHECK passes selftest + 60 r4b2. Long MA_CHECK stress run on slow case started in background
   (scratchpad/rust/check_slow1.err, 900 s timeout).
   NEXT: full test sets + timings; r5/r5b with timeouts; WASM integration in quiver3.html.
+- (approx 23:10 local; earlier timestamps in this file are off) WASM integrated in quiver3.html (maLoadWasm: fetch glue
+  text + compile module once; worker source = JS solver + glue + maWorkerBoot; module posted to worker; fallback JS
+  with engine note; ?maengine=js / window.MA_FORCE_JS forces JS). wasm files in phylliida.github.io/wasm/.
+  tests/cdp_quiver3.js headless Chromium: ALL PASS (wasm engine, progress+cancel, forced JS, fetch blocked, glue broken,
+  same path both engines). tests/run_wasm.js: wasm under node, 0 disagreements on selftest/disc/r4b2/r4b3.
+  musl static binary works (dlmalloc global allocator: musl malloc was 1.8x slower; now ~1.2x of glibc).
+  release profile (lto, cgu1, abort, strip) is 13% faster than plain.
+  NEXT: descent starts in reference mode, engine after 64 steps (most descents ~4 steps; engine setup ~40% overhead).
+- window: floating-interval path for Lk/Uk/steps_above (exact only when too close), cached abs values as raw dyadics
+  + F enclosures, int_inverse shared by window/certify, certify i128 fast path, gelfand raw rationals (no gcds).
+  r4b2 4.7 s (py 212, js 21), r4b3 2.1 s. 0 disagreements everywhere so far.

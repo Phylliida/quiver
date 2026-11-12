@@ -209,7 +209,8 @@ fn ivmat_norm_scaled(x: &IvMat) -> Z {
 
 fn iv_div(a: &(Q, Q), b: &(Q, Q)) -> (Q, Q) {
     assert!(b.0.sign() > 0 || b.1.sign() < 0, "iv_div by an interval containing 0");
-    let qs = [a.0.div(&b.0), a.0.div(&b.1), a.1.div(&b.0), a.1.div(&b.1)];
+    // unnormalized quotients (same values; no gcds)
+    let qs = [a.0.rdiv(&b.0), a.0.rdiv(&b.1), a.1.rdiv(&b.0), a.1.rdiv(&b.1)];
     let mut mn = qs[0].clone();
     let mut mx = qs[0].clone();
     for q in &qs[1..] {
@@ -267,6 +268,39 @@ pub fn steps_above(l: &Q, u: &Q, ratio: &Q) -> usize {
     steps_above_exact(l, u, ratio)
 }
 
+/// least m >= 0 with L ratio^m > U, from rigorous floating enclosures of L, U, ratio (all > 0, ratio > 1); the exact
+/// values (from `exact`) are used only at an m where the enclosures cannot decide
+pub fn steps_above_iv(lf: crate::fast::Iv, uf: crate::fast::Iv, rf: crate::fast::Iv, ratio: &Q, exact: impl Fn() -> (Q, Q)) -> usize {
+    use crate::fast::{Iv, F};
+    use std::cmp::Ordering;
+    if !(lf.lo.m > 0 && uf.lo.m > 0 && F::cmp(rf.lo, crate::fast::F::one()) == Ordering::Greater) {
+        let (l, u) = exact();
+        return steps_above(&l, &u, ratio);
+    }
+    let mut ex: Option<(Z, Z)> = None;
+    let mut val = lf;
+    for m in 0..20000usize {
+        if F::cmp(val.lo, uf.hi) == Ordering::Greater {
+            return m;
+        }
+        if F::cmp(val.hi, uf.lo) != Ordering::Greater {
+            val = Iv::mul(val, rf);
+            continue;
+        }
+        if ex.is_none() {
+            let (l, u) = exact();
+            ex = Some((&u.n * &l.d, &l.n * &u.d));
+        }
+        let (a, bv) = ex.as_ref().unwrap();
+        if bv * num_traits::pow(ratio.n.clone(), m) > a * num_traits::pow(ratio.d.clone(), m) {
+            return m;
+        }
+        val = Iv::mul(val, rf);
+    }
+    let (l, u) = exact();
+    steps_above_exact(&l, &u, ratio)
+}
+
 /// exact version: exponential then binary search on integer cross products
 pub fn steps_above_exact(l: &Q, u: &Q, ratio: &Q) -> usize {
     if !(is_pos(&l.n) && is_pos(&u.n) && ratio.n > ratio.d) {
@@ -314,6 +348,8 @@ pub struct Gel {
     pub c: Q,
     pub t: usize,
     pub kb: Q,
+    /// floating enclosure of Kb C
+    pub kbc_f: crate::fast::Iv,
 }
 
 pub struct ExactOrder {
@@ -332,39 +368,52 @@ pub struct ExactOrder {
     pow: HashMap<i64, Mat>,
     gel: HashMap<i32, std::rc::Rc<Gel>>,
     /// window quantities that depend only on the order and the level: key -> (level at call, level after, value)
-    abs_cache: HashMap<(u8, i32, usize), (u64, u64, Q)>,
+    abs_cache: AbsCache,
 }
 
 /// abs_lo with a cache keyed by the level: abs_lo(p) at level k returns the bound at level max(k, k_tight(p)) and
 /// leaves the state there (tightness is monotone under refinement), so a cached call is replayed exactly
-fn cached_abs_lo(r: &mut Rho, cache: &mut HashMap<(u8, i32, usize), (u64, u64, Q)>, key: (u8, i32, usize), p: &[Z]) -> Q {
+fn cached_abs_lo(r: &mut Rho, cache: &mut AbsCache, key: (u8, i32, usize), p: &[Z]) -> crate::fast::Iv {
     let k = r.k;
-    if let Some((kc, ke, v)) = cache.get(&key) {
+    if let Some((kc, ke, _, f)) = cache.get(&key) {
         if k == *kc || (*kc < *ke && k <= *ke) {
             let ke = *ke;
-            let v = v.clone();
+            let f = *f;
             while r.k < ke {
                 r.refine();
             }
-            return v;
+            return f;
         }
     }
-    let v = r.abs_lo(p);
-    cache.insert(key, (k, r.k, v.clone()));
-    v
+    let v = r.abs_lo_raw(p);
+    let f = dy_iv(&v);
+    cache.insert(key, (k, r.k, v, f));
+    f
+}
+
+/// key -> (level at call, level after, (numerator, e) of the value numerator / 2^e, floating enclosure)
+type AbsCache = HashMap<(u8, i32, usize), (u64, u64, (Z, u64), crate::fast::Iv)>;
+
+fn dy(v: &(Z, u64)) -> Q {
+    Q::new(v.0.clone(), Z::one() << v.1)
+}
+
+fn dy_iv(v: &(Z, u64)) -> crate::fast::Iv {
+    crate::fast::Iv::from_fx(&v.0, &v.0, v.1)
 }
 
 /// abs_hi (no side effects) cached by level
-fn cached_abs_hi(r: &mut Rho, cache: &mut HashMap<(u8, i32, usize), (u64, u64, Q)>, key: (u8, i32, usize), p: &[Z]) -> Q {
+fn cached_abs_hi(r: &mut Rho, cache: &mut AbsCache, key: (u8, i32, usize), p: &[Z]) -> crate::fast::Iv {
     let k = r.k;
-    if let Some((kc, _, v)) = cache.get(&key) {
+    if let Some((kc, _, _, f)) = cache.get(&key) {
         if *kc == k {
-            return v.clone();
+            return *f;
         }
     }
-    let v = r.abs_hi(p);
-    cache.insert(key, (k, k, v.clone()));
-    v
+    let v = r.abs_hi_raw(p);
+    let f = dy_iv(&v);
+    cache.insert(key, (k, k, v, f));
+    f
 }
 
 impl ExactOrder {
@@ -556,6 +605,7 @@ impl ExactOrder {
         }
         let idx: Vec<usize> = (0..n).filter(|&i| i != t).collect();
         let mut p: u64 = 64;
+        let _ts = crate::prof::timer("gel_setup");
         loop {
             r.refine_to(p + 16);
             let lt = r.bounds(&lam[t]);
@@ -571,18 +621,18 @@ impl ExactOrder {
                         .map(|&i| {
                             let mji = Q::int(mm[j][i].clone());
                             let mjt = Q::int(mm[j][t].clone());
-                            let x0 = ratio[&i].0.mul(&mjt);
-                            let x1 = ratio[&i].1.mul(&mjt);
+                            let x0 = ratio[&i].0.rmul(&mjt);
+                            let x1 = ratio[&i].1.rmul(&mjt);
                             let mx = Q::max_of(x0.clone(), x1.clone());
                             let mn = Q::min_of(x0, x1);
-                            (rd_scaled(&mji.sub(&mx), p), ru_scaled(&mji.sub(&mn), p))
+                            (rd_scaled(&mji.radd(&mx.neg()), p), ru_scaled(&mji.radd(&mn.neg()), p))
                         })
                         .collect()
                 })
                 .collect();
             let mut kb = Q::one();
             for &i in &idx {
-                kb = kb.add(&Q::max_of(ratio[&i].0.abs(), ratio[&i].1.abs()));
+                kb = kb.radd(&Q::max_of(ratio[&i].0.abs(), ratio[&i].1.abs()));
             }
             let rlo = r.lo();
             let mut s = a.clone();
@@ -590,25 +640,36 @@ impl ExactOrder {
             let one = Z::one() << p;
             let floor_theta = Q::raw(Z::one(), one.clone());
             for _q in 1..(6 + p / 32) {
+                let _tm = crate::prof::timer("gel_sq");
                 s = ivmat_mul_scaled(&s, &s, p);
+                drop(_tm);
                 pw *= 2;
                 let nnum = ivmat_norm_scaled(&s); // N = nnum / 2^P; ceil(N 2^(P pw)) = nnum 2^(P (pw - 1))
+                let _ti = crate::prof::timer("gel_iroot");
                 let theta = Q::max_of(
                     Q::new(iroot_ceil(&(&nnum << (p * (pw as u64 - 1))), pw), one.clone()),
                     floor_theta.clone(),
                 );
+                drop(_ti);
                 if theta < rlo {
+                    let _tc = crate::prof::timer("gel_C");
                     let mut cc = Q::one();
                     let m = idx.len();
                     let mut ab: IvMat = (0..m)
                         .map(|i| (0..m).map(|j| if i == j { (one.clone(), one.clone()) } else { (Z::zero(), Z::zero()) }).collect())
                         .collect();
-                    for e in 1..pw {
+                    // C = max(1, max_e ||A^e|| / theta^e), kept as unnormalized rationals (same values, no gcds)
+                    let (mut tn, mut td) = (Z::one(), Z::one());
+                    for _e in 1..pw {
                         ab = ivmat_mul_scaled(&ab, &a, p);
-                        let v = Q::new(ivmat_norm_scaled(&ab), one.clone()).div(&theta.pow(e));
+                        tn *= &theta.n;
+                        td *= &theta.d;
+                        let v = Q::raw(ivmat_norm_scaled(&ab) * &td, &one * &tn);
                         cc = Q::max_of(cc, v);
                     }
-                    let g = std::rc::Rc::new(Gel { theta, c: cc, t, kb });
+                    let kbc = kb.rmul(&cc);
+                    let kbc_f = crate::fast::Iv::from_q(&kbc.n, &kbc.d);
+                    let g = std::rc::Rc::new(Gel { theta, c: cc, t, kb, kbc_f });
                     self.gel.insert(direction, g.clone());
                     return g;
                 }
@@ -619,11 +680,10 @@ impl ExactOrder {
 
     /// (m_plus, m_minus) such that the sign patterns of C_m are constant for m >= m_plus and for m <= -m_minus;
     /// None if some needed quantity vanishes (this never happens at a seed order)
-    pub fn window(&mut self, g: &Mat) -> Option<(usize, usize)> {
+    pub fn window(&mut self, gi: &Mat) -> Option<(usize, usize)> {
         let n = self.n;
         let _t = crate::prof::timer("window");
-        let gi = { let _t4 = crate::prof::timer("int_inverse"); int_inverse(g)? };
-        let git = transpose(&gi);
+        let git = transpose(gi);
         let mut norm_git: Option<Z> = None;
         for row in &git {
             let mut s = Z::zero();
@@ -638,6 +698,7 @@ impl ExactOrder {
         let mut out = [0usize; 2];
         for (di, &direction) in [1i32, -1].iter().enumerate() {
             let (lam, y) = if direction > 0 { (self.lp.clone(), self.yp.clone()) } else { (self.lm.clone(), self.ym.clone()) };
+            let _tw = crate::prof::timer("win_w_signs");
             let w: Vec<Poly> = (0..n).map(|i| lin(&git[i], &y)).collect();
             {
                 let r = self.r.as_mut().unwrap();
@@ -652,6 +713,7 @@ impl ExactOrder {
                     }
                 }
             }
+            drop(_tw);
             let gel = self.gelfand(direction);
             let r = self.r.as_mut().unwrap();
             let cache = &mut self.abs_cache;
@@ -660,39 +722,77 @@ impl ExactOrder {
                 den = padd(&den, &pmul(&lam[k], &y[k]));
             }
             let _t3 = crate::prof::timer("window_abs");
-            let den_lo = cached_abs_lo(r, cache, (3, direction, 0), &den);
-            let den_hi = cached_abs_hi(r, cache, (4, direction, 0), &den);
-            let mut wmin: Option<Q> = None;
+            let den_lo_f = cached_abs_lo(r, cache, (3, direction, 0), &den);
+            let den_hi_f = cached_abs_hi(r, cache, (4, direction, 0), &den);
+            let den_lo = dy(&cache[&(3, direction, 0)].2);
+            let den_hi = dy(&cache[&(4, direction, 0)].2);
+            let mut wmin_raw: Option<(Z, u64)> = None;
             for wi in &w {
-                let v = r.abs_lo(wi);
-                if wmin.as_ref().map_or(true, |b| v < *b) {
-                    wmin = Some(v);
+                let v = r.abs_lo_raw(wi);
+                // compare v.0 / 2^v.1 < m.0 / 2^m.1 exactly
+                let less = match &wmin_raw {
+                    None => true,
+                    Some(m) => {
+                        let e = v.1.max(m.1);
+                        (&v.0 << (e - v.1)) < (&m.0 << (e - m.1))
+                    }
+                };
+                if less {
+                    wmin_raw = Some(v);
                 }
             }
-            let wmin = wmin.unwrap();
+            let wmin_raw = wmin_raw.unwrap();
+            let wmin = dy(&wmin_raw);
             drop(_t3);
             let _t5 = crate::prof::timer("window_kloop");
             let ratio = r.lo().div(&gel.theta);
             let mut mdir = 0usize;
-            let pre = norm_git.rmul(&gel.kb).rmul(&gel.c);
+            // floating enclosures first (exact rationals only when a comparison is too close to call)
+            use crate::fast::Iv;
+            let ratio_f = Iv::from_q(&ratio.n, &ratio.d);
+            let pre_f = Iv::mul(Iv::from_z(&norm_git.n), gel.kbc_f);
+            let wmin_f = dy_iv(&wmin_raw);
             for k in 0..n {
-                // alo, ahi, Lk, rk, Uk only enter comparisons, so they are kept unnormalized
-                let alo = cached_abs_lo(r, cache, (0, direction, k), &lam[k]).rdiv(&den_hi);
-                let ahi = cached_abs_hi(r, cache, (1, direction, k), &lam[k]).rdiv(&den_lo);
-                let lk = alo.rmul(&wmin);
-                let mut rk: Option<Q> = None;
+                // same calls, same order as the reference (abs_lo may refine)
+                let alo_f = cached_abs_lo(r, cache, (0, direction, k), &lam[k]);
+                let ahi_f = cached_abs_hi(r, cache, (1, direction, k), &lam[k]);
+                let mut yh: Vec<(usize, Iv)> = Vec::with_capacity(n);
                 for i in 0..n {
                     if i == gel.t {
                         continue;
                     }
-                    let v = Q::from_i((i == k) as i64).radd(&ahi.rmul(&cached_abs_hi(r, cache, (2, direction, i), &y[i])));
-                    if rk.as_ref().map_or(true, |b| v > *b) {
-                        rk = Some(v);
-                    }
+                    yh.push((i, cached_abs_hi(r, cache, (2, direction, i), &y[i])));
                 }
-                let uk = { let _t6 = crate::prof::timer("uk"); pre.rmul(&rk.unwrap()) };
+                let lk_f = Iv::mul(Iv::div_pos(alo_f, den_hi_f), wmin_f);
+                let ahi_d = Iv::div_pos(ahi_f, den_lo_f);
+                let mut rk_f: Option<Iv> = None;
+                for (i, yf) in &yh {
+                    let v = Iv::add(Iv::from_z(&Z::from((*i == k) as i64)), Iv::mul(ahi_d, *yf));
+                    rk_f = Some(match rk_f {
+                        None => v,
+                        Some(m) => Iv::max(m, v),
+                    });
+                }
+                let uk_f = Iv::mul(pre_f, rk_f.unwrap());
+                let cache_ro: &AbsCache = &*cache;
+                let exact = || {
+                    // alo, ahi, Lk, rk, Uk exactly as in the reference (unnormalized rationals)
+                    let alo = dy(&cache_ro[&(0, direction, k)].2).rdiv(&den_hi);
+                    let ahi = dy(&cache_ro[&(1, direction, k)].2).rdiv(&den_lo);
+                    let lk = alo.rmul(&wmin);
+                    let mut rk: Option<Q> = None;
+                    for (i, _) in &yh {
+                        let yq = dy(&cache_ro[&(2, direction, *i)].2);
+                        let v = Q::from_i((*i == k) as i64).radd(&ahi.rmul(&yq));
+                        if rk.as_ref().map_or(true, |b| v > *b) {
+                            rk = Some(v);
+                        }
+                    }
+                    let uk = norm_git.rmul(&gel.kb).rmul(&gel.c).rmul(&rk.unwrap());
+                    (lk, uk)
+                };
                 let _t2 = crate::prof::timer("steps_above");
-                mdir = mdir.max(steps_above(&lk, &uk, &ratio));
+                mdir = mdir.max(steps_above_iv(lk_f, uk_f, ratio_f, &ratio, exact));
             }
             out[di] = mdir;
         }

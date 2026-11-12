@@ -29,7 +29,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 ## §5 Completeness
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `prop:seedorder` | seed orders | `seedOrder`, `transport_coxeter`, `coxeter_conj_of_gram` | P (ST, Igusa–Schiffler, BDSW) |
+| `prop:seedorder` | seed orders | `seedOrder`, `transport_coxeter`, `coxeter_conj_of_gram`; (c) via `cvec_generate`, `cvec_mutate_mem` | P (ST, Igusa–Schiffler) |
 | `lem:axis` | the Coxeter axis | `ev_phiU_tobj`, `ev_phiU_regular`, `phiU_generic`, `posSys_phiU`, `invSet_phiU_finite`, `ev_phiU_shift` | P |
 | `lem:transport` | transport of the axis | (a) `DerivedModel.transport`, (b) `transport_axis`, (c) `DerivedModel.exists_generic_s` (+ `rho_zpow_ne_rat`) | P |
 | `lem:levels` | levels | `DerivedModel.levels` | P |
@@ -86,6 +86,13 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 * `dyer_rank2`: removed. In `nostuck` (case `α = (γ,γ') ≥ 3`) the roots `β_k = d_{2k+1}γ - d_{2k}γ' = (s_γ s_{γ'})^k γ`
   (`d = Kac.cheb α`) are positive and `s_{γ'}β_k` negative under the "stuck" inequalities, contradicting
   `posSys_inv_finite` (inversion sets of elements of `W` are finite).
+
+* `bdsw_generate`: removed. `cvec_generate` (`SeedOrder.lean`): along a mutation at `k`, each `c`-vector `c_j`
+  (`j ≠ k`) becomes `c_j` or `s_{c_k}(c_j)` (`cvec_mutate_mem`, from the Speyer–Thomas order, Igusa–Schiffler and
+  `B^t = C_tᵀB⁰C_t`), so the generated reflection group is unchanged.
+* `igusaSchiffler` stays an axiom. For a factorization by a *basis* of real roots and a *nondegenerate* Cartan
+  form, `χ(v_b, v_a) = 0` follows from the identity `s_{v_1}⋯s_{v_n} = I - V N⁻¹ Vᵀ S`; for corank `≥ 2` the
+  linear algebra admits nonzero antisymmetric solutions, so the general case needs the representation theory.
 
 ## Supporting results (not numbered in the writeup)
 * `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.

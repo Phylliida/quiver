@@ -82,3 +82,5 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - Writeup updated: Conjecture P' replaced by Example ex:rotations (counterexample) + Remark (cut form); prototype numbers now for
   the provable all-classes version (40-50x on rank 4; rank 5: 34/36 in <= 0.6 s, 9 of 11 previously undecided). Status
   table row "rotations only: False".
+- Moonshots (user asked): 4 background research agents, folders docs/moonshots/{classes,descent,window,forks}, shared tools in docs/moonshots/tools.
+- User: at most TWO subagents at a time, run the rest serially. Running: classes, descent. Queued (stopped right after launch; resume from their NOTES.md if any): window, forks.

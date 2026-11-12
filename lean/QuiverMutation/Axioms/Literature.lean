@@ -71,14 +71,8 @@ axiom igusaSchiffler {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabe
     (hprod : reflProd (cartan B0) v = coxeter B0) :
     ∀ a b, a < b → bil (companion B0) (v b) (v a) = 0
 
-/-- **Baumeister–Dyer–Stump–Wegener** (*A note on the transitive Hurwitz action on decompositions
-of parabolic Coxeter elements*, Proc. AMS Ser. B 1 (2014), Thm 1.3; arXiv:1402.2500): the Hurwitz
-action on reflection factorizations of a Coxeter element is transitive. Hurwitz moves preserve the
-generated group, and the standard factorization generates `W`. So the reflections of any
-factorization `s_{v_1} ⋯ s_{v_n} = s_1 ⋯ s_n` generate `W`. -/
-axiom bdsw_generate {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (v : Fin n → Vec n) (hroot : ∀ a, IsRealRoot (cartan B0) (v a))
-    (hprod : reflProd (cartan B0) v = coxeter B0) (i : Fin n) :
-    ∃ L : List (Fin n), reflMat (cartan B0) (simple i) = (L.map fun a => reflMat (cartan B0) (v a)).prod
+/- **Baumeister–Dyer–Stump–Wegener** (Hurwitz transitivity) was an axiom here. Only its consequence
+for `c`-vectors is used (the reflections in the `c`-vectors of a seed generate `W`), and that is now
+the theorem `cvec_generate` (`SeedOrder.lean`), proved by induction along mutations. -/
 
 end QuiverMutation

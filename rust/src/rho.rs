@@ -434,27 +434,39 @@ impl Rho {
 
     /// a positive lower bound for |p(rho)| (p(rho) must be nonzero), tight within a factor 9/8
     pub fn abs_lo(&mut self, p: &[Z]) -> Q {
+        let (num, de) = self.abs_lo_raw(p);
+        Q::new(num, Z::one() << de)
+    }
+
+    /// abs_lo as (numerator, e): the value is numerator / 2^e
+    pub fn abs_lo_raw(&mut self, p: &[Z]) -> (Z, u64) {
         let p = self.reduce(p);
         assert!(self.sign_reduced(&p) != 0, "abs_lo of zero");
         loop {
             let (lo, hi, de) = self.bounds_raw(&p);
             let w8 = (&hi - &lo) * 8u32;
             if is_pos(&lo) && w8 <= lo {
-                return Q::new(lo, Z::one() << de);
+                return (lo, de);
             }
             if is_neg(&hi) && w8 <= -&hi {
-                return Q::new(-hi, Z::one() << de);
+                return (-hi, de);
             }
             self.refine();
         }
     }
 
     pub fn abs_hi(&mut self, p: &[Z]) -> Q {
+        let (num, de) = self.abs_hi_raw(p);
+        Q::new(num, Z::one() << de)
+    }
+
+    /// abs_hi as (numerator, e)
+    pub fn abs_hi_raw(&mut self, p: &[Z]) -> (Z, u64) {
         let p = self.reduce(p);
         let (lo, hi, de) = self.bounds_raw(&p);
         use num_traits::Signed;
         let a = lo.abs();
         let b = hi.abs();
-        Q::new(if a >= b { a } else { b }, Z::one() << de)
+        (if a >= b { a } else { b }, de)
     }
 }

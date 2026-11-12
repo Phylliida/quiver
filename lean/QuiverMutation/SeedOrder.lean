@@ -38,6 +38,175 @@ lemma bil_cartan_eq (hskew : ∀ {B : Mat n}, IsSkew B → UpperLabelled B →
   congr 1
   rw [dotProduct_mulVec, ← mulVec_transpose, transpose_transpose, dotProduct_comm]
 
+/-- `c`-vectors under mutation: `c'_k = -c_k`, and `c'_j = c_j + [ε b_kj]₊ c_k` for `j ≠ k`,
+where `ε` is the sign of `c_k`. -/
+lemma cvec_mutate_ne {t : Seed n} {k j : Fin n} (hjk : j ≠ k) :
+    (Nonneg (t.cvec k) → (t.mutate k).cvec j = t.cvec j + pos (t.B k j) • t.cvec k) ∧
+    (Nonpos (t.cvec k) → (t.mutate k).cvec j = t.cvec j + pos (-t.B k j) • t.cvec k) := by
+  constructor
+  · intro h; ext i
+    have hi := h i
+    simp only [Seed.cvec, Seed.mutate, if_neg hjk, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Seed.cvec] at hi
+    rw [show pos (t.C i k) = t.C i k from max_eq_left hi,
+      show pos (-t.C i k) = 0 from max_eq_right (by linarith)]
+    ring
+  · intro h; ext i
+    have hi := h i
+    simp only [Seed.cvec, Seed.mutate, if_neg hjk, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Seed.cvec] at hi
+    rw [show pos (t.C i k) = 0 from max_eq_right hi,
+      show pos (-t.C i k) = -t.C i k from max_eq_left (by linarith)]
+    ring
+
+lemma cvec_mutate_self {t : Seed n} {k : Fin n} : (t.mutate k).cvec k = -t.cvec k := by
+  ext i; simp [Seed.cvec, Seed.mutate]
+
+/-- Along a mutation at `k`, every `c`-vector `c_j` (`j ≠ k`) is either unchanged or replaced by
+`s_{c_k}(c_j)` (from the Speyer–Thomas order, Igusa–Schiffler and `B^t = C_tᵀB⁰C_t`). -/
+lemma cvec_mutate_mem {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (ks : List (Fin n)) {k j : Fin n} (hjk : j ≠ k) :
+    ((seedOf B0 ks).mutate k).cvec j = (seedOf B0 ks).cvec j ∨
+      ((seedOf B0 ks).mutate k).cvec j =
+        reflMat (cartan B0) ((seedOf B0 ks).cvec k) *ᵥ (seedOf B0 ks).cvec j := by
+  set t := seedOf B0 ks
+  have hS := isCartanLike_cartan hskew
+  obtain ⟨hroots, hob, τ, hpos, hcox⟩ :=
+    (speyerThomas B0 hskew hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩
+  have hIS := igusaSchiffler B0 hskew hup (fun a => t.cvec (τ a)) (fun a => hroots (τ a)) hcox
+  have hbc := bil_cartan_eq (fun h1 h2 => cartan_eq_companion_add h1 h2) hskew hup
+  -- `b_kj = χ(c_j, c_k) - χ(c_k, c_j)`
+  have hNZ := exchange_eq_cT_mul_mul_c B0 hskew hup ks
+  have hB0 := skew_eq_companion hskew
+  have hb : t.B k j = bil (companion B0) (t.cvec j) (t.cvec k) -
+      bil (companion B0) (t.cvec k) (t.cvec j) := by
+    rw [hNZ, transpose_mul_mul_apply]
+    change t.cvec k ⬝ᵥ (B0 *ᵥ t.cvec j) = _
+    calc t.cvec k ⬝ᵥ (B0 *ᵥ t.cvec j)
+        = t.cvec k ⬝ᵥ ((companion B0)ᵀ *ᵥ t.cvec j) -
+          t.cvec k ⬝ᵥ (companion B0 *ᵥ t.cvec j) := by
+          conv_lhs => rw [hB0]
+          rw [sub_mulVec, dotProduct_sub]
+      _ = _ := by
+          simp only [bil]
+          rw [dotProduct_mulVec, vecMul_transpose, dotProduct_comm]
+  -- positions in the Speyer–Thomas order
+  set p := τ.symm k
+  set q := τ.symm j
+  have hτp : τ p = k := Equiv.apply_symm_apply τ k
+  have hτq : τ q = j := Equiv.apply_symm_apply τ j
+  have hpq : p ≠ q := fun h => hjk (by rw [← hτq, ← hτp, h])
+  have hISkj : q < p → bil (companion B0) (t.cvec k) (t.cvec j) = 0 := fun h => by
+    have := hIS q p h; simp only [hτp, hτq] at this; exact this
+  have hISjk : p < q → bil (companion B0) (t.cvec j) (t.cvec k) = 0 := fun h => by
+    have := hIS p q h; simp only [hτp, hτq] at this; exact this
+  have hxor := fun a => realRoot_nonneg_xor hskew (hroots a)
+  have hrefl : reflMat (cartan B0) (t.cvec k) *ᵥ t.cvec j =
+      t.cvec j - bil (cartan B0) (t.cvec k) (t.cvec j) • t.cvec k := reflMat_mulVec _ _ _
+  have hcomm : bil (cartan B0) (t.cvec j) (t.cvec k) = bil (cartan B0) (t.cvec k) (t.cvec j) :=
+    bil_comm hS _ _
+  rcases (hxor k).1 with hk | hk
+  · have hc := (cvec_mutate_ne hjk).1 hk
+    rcases lt_or_gt_of_ne hpq with hlt | hlt
+    · -- `c_k` before `c_j`
+      have h0 := hISjk hlt
+      by_cases hbpos : 0 < t.B k j
+      · right
+        rw [hc, hrefl, show pos (t.B k j) = t.B k j from max_eq_left hbpos.le, hb, h0, hbc]
+        ext i; simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, h0]; ring
+      · left
+        rw [hc, show pos (t.B k j) = 0 from max_eq_right (not_lt.1 hbpos), zero_smul, add_zero]
+    · -- `c_j` before `c_k`: both positive, and `b_kj = (c_j, c_k) ≤ 0`
+      left
+      have h0 := hISkj hlt
+      have hj : Nonneg (t.cvec j) := by
+        have := hpos q p hlt
+        rw [hτp, hτq] at this
+        rcases (hxor j).1 with h | h
+        · exact h
+        · exact absurd ⟨h, hk⟩ this
+      have hle : bil (cartan B0) (t.cvec j) (t.cvec k) ≤ 0 := hob j k hjk (Or.inl ⟨hj, hk⟩)
+      have hbk : t.B k j ≤ 0 := by rw [hb, h0, sub_zero]; rw [hbc, h0] at hle; linarith
+      rw [hc, show pos (t.B k j) = 0 from max_eq_right hbk, zero_smul, add_zero]
+  · have hc := (cvec_mutate_ne hjk).2 hk
+    rcases lt_or_gt_of_ne hpq with hlt | hlt
+    · -- `c_k` before `c_j`: both negative, and `b_kj = -(c_k, c_j) ≥ 0`
+      left
+      have h0 := hISjk hlt
+      have hj : Nonpos (t.cvec j) := by
+        have := hpos p q hlt
+        rw [hτp, hτq] at this
+        rcases (hxor j).1 with h | h
+        · exact absurd ⟨hk, h⟩ this
+        · exact h
+      have hle : bil (cartan B0) (t.cvec k) (t.cvec j) ≤ 0 := hob k j (Ne.symm hjk) (Or.inr ⟨hk, hj⟩)
+      have hbk : 0 ≤ t.B k j := by rw [hb, h0]; rw [hbc, h0] at hle; linarith
+      rw [hc, show pos (-t.B k j) = 0 from max_eq_right (by linarith), zero_smul, add_zero]
+    · -- `c_j` before `c_k`
+      have h0 := hISkj hlt
+      by_cases hbneg : t.B k j < 0
+      · right
+        rw [hc, hrefl, show pos (-t.B k j) = -t.B k j from max_eq_left (by linarith), hb, h0,
+          ← hcomm, hbc, h0]
+        ext i; simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
+      · left
+        rw [hc, show pos (-t.B k j) = 0 from max_eq_right (by linarith), zero_smul, add_zero]
+
+lemma IsWgen.mono {S : Mat n} {gs gs' : Fin n → Vec n} {M : Mat n} (h : IsWgen S gs M)
+    (hsub : ∀ a, IsWgen S gs' (reflMat S (gs a))) : IsWgen S gs' M := by
+  induction h with
+  | one => exact .one
+  | mul a _ ih => exact (hsub a).comp ih
+
+lemma IsWgen.exists_list {S : Mat n} {gs : Fin n → Vec n} {M : Mat n} (h : IsWgen S gs M)
+    (τ : Equiv.Perm (Fin n)) : ∃ L : List (Fin n), M = (L.map fun a => reflMat S (gs (τ a))).prod := by
+  induction h with
+  | one => exact ⟨[], by simp⟩
+  | @mul a M _ ih =>
+    obtain ⟨L, hL⟩ := ih
+    refine ⟨τ.symm a :: L, ?_⟩
+    rw [List.map_cons, List.prod_cons, ← hL, Equiv.apply_symm_apply]
+
+/-- **The reflections in the `c`-vectors of any seed generate `W`** (the consequence of
+Baumeister–Dyer–Stump–Wegener that is used; proved by induction along mutations). -/
+theorem cvec_generate {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (ks : List (Fin n)) (i : Fin n) :
+    IsWgen (cartan B0) (seedOf B0 ks).cvec (reflMat (cartan B0) (simple i)) := by
+  have hS := isCartanLike_cartan hskew
+  induction ks using List.reverseRecOn generalizing i with
+  | nil =>
+    have : (seedOf B0 []).cvec = simple := by
+      funext a; ext j; simp [Seed.cvec, simple, Pi.single_apply, one_apply, eq_comm]
+    rw [this]; exact IsWgen.gen i
+  | append_singleton ks k ih =>
+    rw [seedOf_append_singleton]
+    set t := seedOf B0 ks
+    have hroots : ∀ a, IsRealRoot (cartan B0) (t.cvec a) :=
+      ((speyerThomas B0 hskew hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩).1
+    -- every `s_{c_a}` lies in the group generated by the new reflections
+    have hsub : ∀ a, IsWgen (cartan B0) (t.mutate k).cvec (reflMat (cartan B0) (t.cvec a)) := by
+      intro a
+      have hk' : reflMat (cartan B0) ((t.mutate k).cvec k) = reflMat (cartan B0) (t.cvec k) := by
+        rw [cvec_mutate_self, reflMat_neg]
+      by_cases hak : a = k
+      · subst hak; rw [← hk']; exact IsWgen.gen a
+      · rcases cvec_mutate_mem hskew hup ks hak with h | h
+        · rw [← h]; exact IsWgen.gen a
+        · -- `s_{c_a} = s_{c_k} s_{c'_a} s_{c_k}`
+          have hkk := (hroots k).bil_self hS
+          have hW := (hroots k).reflMat_isW hS
+          have hss := reflMat_mul_self hkk
+          have hconj := reflMat_mulVec_conj hS hW hss hss (t.cvec a)
+          rw [← h] at hconj
+          have : reflMat (cartan B0) (t.cvec a) = reflMat (cartan B0) (t.cvec k) *
+              reflMat (cartan B0) ((t.mutate k).cvec a) * reflMat (cartan B0) (t.cvec k) := by
+            rw [hconj]
+            simp only [← Matrix.mul_assoc]
+            rw [hss, Matrix.one_mul, Matrix.mul_assoc, hss, Matrix.mul_one]
+          rw [this, ← hk']
+          exact ((IsWgen.gen k).comp (IsWgen.gen a)).comp (IsWgen.gen k)
+    exact (ih i).mono hsub
+
 /-- **Proposition `seedorder`.** -/
 theorem seedOrder {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) (ks : List (Fin n)) :
     ∃ σ : Equiv.Perm (Fin n),
@@ -110,7 +279,7 @@ theorem seedOrder {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) (ks 
       by_contra h; simp only [if_neg h] at hb; norm_num at hb
     exact hpos a b hab ⟨(hsgn a).resolve_left hna, hpb⟩
   · -- (c)
-    exact bdsw_generate B0 hskew hup (fun a => t.cvec (τ a)) hwroot hcox i
+    exact (cvec_generate hskew hup ks i).exists_list τ
 
 /-- If `Pᵀ V P = W` for upper unitriangular `V, W` (and hence `P` is invertible), then the Coxeter
 matrices satisfy `c_V P = P c_W`. -/

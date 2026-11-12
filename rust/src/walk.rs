@@ -81,7 +81,16 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
     let e_cap_bits = e_cap.bits();
     let mut steps: u64 = 0;
     let two = z(2);
-    let mut eng = Engine::new(r, &hs);
+    // short descents (the common case) use the reference sign directly; the engine (with its setup cost) takes over
+    // after ENGINE_AFTER steps. Both give identical signs and levels.
+    const ENGINE_AFTER: u64 = 48;
+    let mut eng: Option<Engine> = None;
+    let mut sign = |eng: &mut Option<Engine>, r: &mut crate::rho::Rho, t: &Terms, hs: &[Poly]| -> i32 {
+        match eng {
+            Some(e) => e.sign(r, t, hs),
+            None => r.sign_reduced(&crate::fast::exact_poly(t, hs)),
+        }
+    };
     let neg_terms = |t: &Terms| -> Terms { t.iter().map(|(a, i)| (-a, *i)).collect() };
     loop {
         if let Some(nc) = n_cap_u64 {
@@ -98,10 +107,10 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
                 let al = gs[i][j].clone();
                 // y = 2 H_i - al H_j > 0 ?
                 let ty: Terms = vec![(two.clone(), i), (-&al, j)];
-                if eng.sign(r, &ty, &hs) > 0 {
+                if sign(&mut eng, r, &ty, &hs) > 0 {
                     // y - x = 2 H_i - 2 al H_j >= 0 ?  key = x = al H_j, else key = y
                     let tyx: Terms = vec![(two.clone(), i), (-(&al * 2u32), j)];
-                    let key: Terms = if eng.sign(r, &tyx, &hs) >= 0 { vec![(al.clone(), j)] } else { ty };
+                    let key: Terms = if sign(&mut eng, r, &tyx, &hs) >= 0 { vec![(al.clone(), j)] } else { ty };
                     cands.push((i, j, al, key));
                 }
             }
@@ -114,7 +123,7 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
         for ci in 1..cands.len() {
             let mut t = cands[ci].3.clone();
             t.extend(neg_terms(&cands[bi].3));
-            if eng.sign(r, &t, &hs) > 0 {
+            if sign(&mut eng, r, &t, &hs) > 0 {
                 bi = ci;
             }
         }
@@ -123,7 +132,7 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
         let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
         let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
         drop(_tstep);
-        let sv = eng.sign(r, &vec![(Z::from(1), i), (-&al, j)], &hs);
+        let sv = sign(&mut eng, r, &vec![(Z::from(1), i), (-&al, j)], &hs);
         if sv == 0 {
             return (DescentKind::Zero, g);
         }
@@ -137,7 +146,9 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
         let over = vbits > e_cap_bits || (vbits == e_cap_bits && abs_max(&v) > *e_cap);
         g[i] = v;
         hs[i] = hv;
-        eng.update(r, &hs, i, j, &al, e);
+        if let Some(en) = eng.as_mut() {
+            en.update(r, &hs, i, j, &al, e);
+        }
         for k in 0..n {
             if k != i {
                 let nv = &gs[i][k] - &al * &gs[j][k];
@@ -147,10 +158,13 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
             }
         }
         steps += 1;
-        if std::env::var("MA_TRACE").is_ok() && steps % 20000 == 0 {
+        if eng.is_none() && steps >= ENGINE_AFTER {
+            eng = Some(Engine::new(r, &hs));
+        }
+        if steps % 20000 == 0 && std::env::var("MA_TRACE").is_ok() {
             let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
             let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
-            eprintln!("fast descent step {} k {} Gbits {} Hbits {} signs {} eng {:?} al {}", steps, r.k, gb, hb, r.stats.sign_calls, eng.stats, al.bits());
+            eprintln!("fast descent step {} k {} Gbits {} Hbits {} signs {} eng {:?} al {}", steps, r.k, gb, hb, r.stats.sign_calls, eng.as_ref().map(|e| e.stats), al.bits());
         }
         if over {
             return (DescentKind::Cap, g);
@@ -250,12 +264,12 @@ pub fn descent_ref(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descent
             }
         }
         steps += 1;
-        if std::env::var("MA_TRACE2").is_ok() && steps >= 20000 && steps < 20040 {
+        if steps >= 20000 && steps < 20040 && std::env::var("MA_TRACE2").is_ok() {
             // diagnostics only (floating point never enters a decision)
             let hv: Vec<String> = (0..n).map(|q| { let (lo, _) = r.bounds(&hs[q]); let x = lo.n.bits() as i64 - lo.d.bits() as i64; format!("{}", x) }).collect();
             eprintln!("step {} i {} j {} al {} e {} log2h {:?} gs {:?}", steps, i, j, al, e, hv, gs.iter().map(|row| row.iter().map(|x| x.bits()).collect::<Vec<_>>()).collect::<Vec<_>>());
         }
-        if std::env::var("MA_TRACE").is_ok() && steps % 2000 == 0 {
+        if steps % 2000 == 0 && std::env::var("MA_TRACE").is_ok() {
             let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
             let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
             eprintln!("descent step {} k {} Gbits {} Hbits {} signs {} snaphits {}", steps, r.k, gb, hb, r.stats.sign_calls, r.stats.snap_hits);
@@ -329,10 +343,8 @@ pub fn reflect_basis(u: &Mat, g: &Mat, i: usize) -> Mat {
 
 /// search m in [-m_minus, m_plus] with C_m = (Gamma-coordinates of c^m e_k)_k sign-coherent and satisfying st_ok
 /// (up to a global sign) -> (m, C, eps)
-pub fn certify(od: &mut ExactOrder, g: &Mat, win: (usize, usize)) -> Option<(i64, Mat, Vec<i32>)> {
+pub fn certify(od: &mut ExactOrder, gi: &Mat, win: (usize, usize)) -> Option<(i64, Mat, Vec<i32>)> {
     let _t = crate::prof::timer("certify");
-    crate::prof::count("certify_m", (win.0 + win.1 + 1) as u64);
-    let gi = int_inverse(g)?;
     let (mp, mm) = win;
     let mut ms: Vec<i64> = vec![0];
     for m in 1..=mp.max(mm) {
@@ -344,45 +356,88 @@ pub fn certify(od: &mut ExactOrder, g: &Mat, win: (usize, usize)) -> Option<(i64
         }
     }
     let n = od.n;
+    // machine-word copy of Gi when it fits (checked: |entries| < 2^62, so n <= 6 products sum below 2^127)
+    let small = |m: &Mat| -> Option<Vec<i64>> {
+        let mut v = Vec::with_capacity(n * n);
+        for r in m {
+            for x in r {
+                if x.bits() > 62 {
+                    return None;
+                }
+                v.push(i64::try_from(x).unwrap());
+            }
+        }
+        Some(v)
+    };
+    let gis = if n <= 6 { small(gi) } else { None };
     for m in ms {
         let pm = od.power(m);
         // row r of C = (column r of c^m)^T Gi ; stop at the first row that is not sign-coherent
-        let mut c: Mat = Vec::with_capacity(n);
         let mut eps: Vec<i32> = Vec::with_capacity(n);
         let mut ok = true;
-        for r in 0..n {
-            let mut row = vec![Z::zero(); n];
-            for k in 0..n {
-                let x = &pm[k][r];
-                if x.is_zero() {
-                    continue;
-                }
+        let pms = match &gis {
+            Some(_) => small(pm),
+            None => None,
+        };
+        if let (Some(g), Some(p)) = (&gis, &pms) {
+            for r in 0..n {
+                let (mut pos, mut neg) = (false, false);
                 for j in 0..n {
-                    if !gi[k][j].is_zero() {
-                        row[j] += x * &gi[k][j];
+                    let mut acc: i128 = 0;
+                    for k in 0..n {
+                        acc += p[k * n + r] as i128 * g[k * n + j] as i128;
+                    }
+                    if acc > 0 {
+                        pos = true;
+                    } else if acc < 0 {
+                        neg = true;
                     }
                 }
+                if pos && !neg {
+                    eps.push(1);
+                } else if neg && !pos {
+                    eps.push(-1);
+                } else {
+                    ok = false;
+                    break;
+                }
             }
-            let anynz = row.iter().any(|x| !x.is_zero());
-            if anynz && row.iter().all(|x| !is_neg(x)) {
-                eps.push(1);
-            } else if anynz && row.iter().all(|x| !is_pos(x)) {
-                eps.push(-1);
-            } else {
-                ok = false;
-                break;
+        } else {
+            for r in 0..n {
+                let mut row = vec![Z::zero(); n];
+                for k in 0..n {
+                    let x = &pm[k][r];
+                    if x.is_zero() {
+                        continue;
+                    }
+                    for j in 0..n {
+                        if !gi[k][j].is_zero() {
+                            row[j] += x * &gi[k][j];
+                        }
+                    }
+                }
+                let anynz = row.iter().any(|x| !x.is_zero());
+                if anynz && row.iter().all(|x| !is_neg(x)) {
+                    eps.push(1);
+                } else if anynz && row.iter().all(|x| !is_pos(x)) {
+                    eps.push(-1);
+                } else {
+                    ok = false;
+                    break;
+                }
             }
-            c.push(row);
         }
         if !ok {
             continue;
         }
-        if st_ok(&od.u, &eps) {
-            return Some((m, c, eps));
-        }
+        let st = st_ok(&od.u, &eps);
         let neg: Vec<i32> = eps.iter().map(|x| -x).collect();
-        if st_ok(&od.u, &neg) {
-            return Some((m, neg_mat(&c), neg));
+        let st_neg = !st && st_ok(&od.u, &neg);
+        if st || st_neg {
+            // the certificate matrix C = (c^m)^T Gi, exactly
+            let pm = od.power(m).clone();
+            let c = mat_mul(&transpose(&pm), gi);
+            return if st { Some((m, c, eps)) } else { Some((m, neg_mat(&c), neg)) };
         }
     }
     None
@@ -413,8 +468,12 @@ pub fn walk(od: &mut ExactOrder, g0: &Mat, s: &Q) -> Option<CVecCert> {
         if !is_connected(&b0) {
             return None;
         }
-        let win = od.window(&g)?;
-        if let Some((m, c, eps)) = certify(od, &g, win) {
+        let gi = {
+            let _t = crate::prof::timer("int_inverse");
+            int_inverse(&g)?
+        };
+        let win = od.window(&gi)?;
+        if let Some((m, c, eps)) = certify(od, &gi, win) {
             let v: Mat = (0..n).map(|k| (0..n).map(|x| c[k][pi[x]].clone()).collect()).collect();
             return Some(CVecCert {
                 order: od.order.clone(),

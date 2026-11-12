@@ -1372,3 +1372,12 @@ Proof sketch (all steps checked once; needs careful write-up):
   2 d_{j+1}), infinitely many, contradicting finiteness of inversion sets of W elements (new lemmas invW_finite,
   posSys_inv_finite). Then delete axiom dyer_rank2.
 - DONE: dyer_rank2 removed (nostuck alpha>=3 via inversion-set finiteness). Dyer.lean has no axioms.
+- USER (2026-11-11): approved order: (1) bdsw_generate for c-vectors (maybe with igusaSchiffler), (2) smallSeed, (3) tauShift/spectral_dominant.
+- NOW (1): read igusaSchiffler / bdsw_generate statements and seedOrder usage; plan induction along mutations.
+- ANALYSIS (1): bdsw_generate for c-vectors provable by induction on mutation (c'_j ∈ {c_j, s_{c_k} c_j}, c'_k = -c_k)
+  using ST order (positives first, obtuse same-sign), NZ, and IS property. IS itself NOT provable this way: linear
+  algebra handles nondegenerate S only (corank>=2 has antisymmetric counter-solutions); mutation-induction needs ST's
+  reordering (stay-before-pass orthogonality). Plan: remove bdsw_generate, keep igusaSchiffler.
+- DONE (1): bdsw_generate removed (cvec_generate, cvec_mutate_mem in SeedOrder.lean). igusaSchiffler kept (see PROGRESS).
+- NEXT (2): smallSeed. Plan to scope: the derivation needs (i) finite type (FST) case, (ii) disconnected case,
+  (iii) wild case explicit bound. Look for a cheaper route to SOME explicit computable bound.

@@ -87,6 +87,21 @@ impl F {
         let q = if up && !(&q * &den == num) { q + 1 } else { q };
         F::from_z(&q, -s, up)
     }
+    pub fn one() -> F {
+        F { m: 1 << 61, e: -61 }
+    }
+    /// a / b for b > 0, rounded down or up
+    pub fn div(a: F, b: F, up: bool) -> F {
+        assert!(b.m > 0);
+        if a.m == 0 {
+            return FZERO;
+        }
+        let num = (a.m as i128) << 64;
+        let den = b.m as i128;
+        let q = num.div_euclid(den);
+        let q = if up && q * den != num { q + 1 } else { q };
+        fnorm(q, a.e - b.e - 64, up)
+    }
     pub fn neg(self) -> F {
         F { m: -self.m, e: self.e }
     }
@@ -202,6 +217,17 @@ impl Iv {
         }
         Iv { lo, hi }
     }
+    /// a / b for intervals with b > 0
+    pub fn div_pos(a: Iv, b: Iv) -> Iv {
+        assert!(b.lo.m > 0);
+        let lo = if a.lo.m >= 0 { F::div(a.lo, b.hi, false) } else { F::div(a.lo, b.lo, false) };
+        let hi = if a.hi.m >= 0 { F::div(a.hi, b.lo, true) } else { F::div(a.hi, b.hi, true) };
+        Iv { lo, hi }
+    }
+    /// enclosure of max(x, y) for x in a, y in b
+    pub fn max(a: Iv, b: Iv) -> Iv {
+        Iv { lo: F::max(a.lo, b.lo), hi: F::max(a.hi, b.hi) }
+    }
     /// +1 / -1 if the interval excludes 0, else 0
     pub fn sign(self) -> i32 {
         if self.lo.m > 0 {
@@ -267,7 +293,7 @@ fn pow2neg(e: u64) -> F {
 /// a term list: sum alpha_t h_{i_t}
 pub type Terms = Vec<(Z, usize)>;
 
-fn exact_poly(terms: &Terms, hs: &[Poly]) -> Poly {
+pub fn exact_poly(terms: &Terms, hs: &[Poly]) -> Poly {
     let mut r: Vec<Z> = vec![];
     for (a, i) in terms {
         let p = &hs[*i];
