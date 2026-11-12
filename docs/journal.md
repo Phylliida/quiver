@@ -1363,3 +1363,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   r_t r_s r_t = r_s r_t r_s), c=0 needs K<=1 (commutation). Then real root = w e_i is >=0 or <=0.
 - DONE: Kac.lean proves Kac's theorem (real roots sign-coherent) — axiom realRoot_nonneg_or_nonpos is now a theorem.
   theoremA depends only on speyerThomas; check_complete and tits on no axioms. Docs updated.
+- DONE: dyer_simple_system is a theorem (extra hypothesis: Γ a basis, supplied by DInv.unimod in descent_terminal).
+  Remaining axioms: speyerThomas, igusaSchiffler, bdsw_generate, dyer_rank2, calderoKeller, derivedModel_nonempty,
+  spectralData_nonempty (literature); spectral_dominant, tauShift, smallSeed (claims).
+- NEXT: dyer_rank2 via rank-two descent with integer heights (w = 1 WLOG), using Kac machinery.

@@ -59,12 +59,6 @@ mod imp {
     pub struct Timer;
     pub fn timer(_name: &'static str) -> Timer { Timer }
     pub fn count(_name: &'static str, _k: u64) {}
-    pub fn dump_tag(tag: &str) {
-        if ON.with(|o| *o) && std::env::var("MA_PROF_ORDERS").is_ok() {
-            eprintln!("prof --- {}", tag);
-            dump();
-        }
-    }
     pub fn dump() {}
     pub fn dump_tag(_tag: &str) {}
 }

@@ -199,7 +199,7 @@ theorem descent_terminal {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen 
       ∀ i, Γ i = w *ᵥ simple (π i) := by
   obtain ⟨w, hw, -, hP⟩ := tits hB _ φ hgen hfin rfl
   obtain ⟨π, hπ⟩ := dyer_simple_system hB hw Γ (fun i => (hinv.pos i).1)
-    (fun i => hP ▸ hinv.pos i) (terminal_obtuse hB hgen hfin hinv hterm) hinv.gen
+    (fun i => hP ▸ hinv.pos i) (terminal_obtuse hB hgen hfin hinv hterm) hinv.gen hinv.unimod
   exact ⟨w, π, hw, hP, hπ⟩
 
 /-! ### Transport along an isometry -/

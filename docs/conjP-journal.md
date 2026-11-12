@@ -71,3 +71,11 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   b_xy = sum_{j!=v} b'_vj m_j(c_y): green nbrs are out-nbrs, red nbrs in-nbrs => toggle = source->sink flip at x.
 - Practical value of P' is small: |Lambda/~| is 4-6 (n=4), 5-7 on hard rank-5 cases, vs n.
 - E3: stress test P' on random rank 5/6 YES seeds with many classes (pp_stress.py).
+- old background tests (path_test, stress_yes, cmpx_n5W2s) found dead at 22:45 with no results (cause unknown). P' stress test restarted with 20 s per-order timeout: scratchpad/pp_stress.out
+- P' FALSE (algorithmic form): B = [[0,1,-2,0,0],[-1,0,2,0,0],[2,-2,0,-1,0],[0,0,1,0,-1],[0,0,0,1,0]] (cyclic triangle
+  0->1, 1=>2, 2=>0 with tail 3->2, 4->3), mutation-acyclic (mu_1 gives acyclic), lambda=(0,1,2,3,4) in Lambda(B), all 5
+  rotations: exact decide NO (descents obtuse, no certificate). Certifying order (0,1,4,3,2). pp_tail.py: same for
+  triangles (1,2,2),(1,3,3),(2,2,1) with tails of length 2,3 (12/24 classes, 5-8 certify).
+- Provable all-classes version (cmp_cls.py): r4b2 5.1 s (vs 212), r4b3 1.6 s (vs 77.6), 0 disagreements. Rank 5 rerun:
+  cls_r5.out (300 s timeout).
+- Cut-form refinement (provable): seed orientations are O_G (B arrows, R->G arrows reversed); rank-4: 4-5 cut-form classes.

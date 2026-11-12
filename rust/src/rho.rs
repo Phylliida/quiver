@@ -224,6 +224,7 @@ impl Rho {
         if self.hp_ok(prec) {
             return;
         }
+        let _t = crate::prof::timer("hp_ensure");
         let target = prec + prec / 4 + 256;
         while !self.hp_ok(target) {
             let p = self.hp_p;
@@ -301,6 +302,7 @@ impl Rho {
     }
 
     pub fn refine(&mut self) {
+        let _t = crate::prof::timer("refine");
         let m = &self.l + &self.hh;
         self.k += 1;
         self.l <<= 1u32;

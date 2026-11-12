@@ -1,0 +1,64 @@
+//! WebAssembly API (wasm-bindgen). All results are returned as JSON text in the same shape as the JavaScript solver
+//! (js/mutationAcyclic.js) gives to the page: `result` is MutationAcyclic.toPlain(decide(B)) and `paths` is
+//! MutationAcyclic.toPlain(MutationAcyclic.pathsOf(result, n)); big integers are decimal strings.
+
+use crate::json::{parse_int_tree, tree_to_mat, J};
+use crate::*;
+use wasm_bindgen::prelude::*;
+
+/// Decide mutation-acyclicity of B, given as JSON text (rows of integers or decimal strings).
+/// `orders`: "all" (default) or "proper". `progress`: optional JS function (component, components, order, orders),
+/// called before each linear order is tried.
+/// Returns JSON text: {"result": ..., "paths": ..., "engine": "wasm"} or {"error": message}.
+#[wasm_bindgen]
+pub fn decide_json(b_json: &str, orders: &str, progress: Option<js_sys::Function>) -> String {
+    let b = match parse_int_tree(b_json).and_then(|t| tree_to_mat(&t)) {
+        Ok(b) => b,
+        Err(e) => return J::obj(vec![("error", J::s(&format!("bad matrix: {}", e)))]).dump(None),
+    };
+    let ord = match orders {
+        "" | "all" => Orders::All,
+        "proper" => Orders::Proper,
+        _ => return J::obj(vec![("error", J::s("orders must be 'all' or 'proper'"))]).dump(None),
+    };
+    let mut cb = |ci: usize, nc: usize, oi: usize, no: usize| {
+        if let Some(f) = &progress {
+            let _ = f.call4(
+                &JsValue::NULL,
+                &JsValue::from(ci as u32),
+                &JsValue::from(nc as u32),
+                &JsValue::from(oi as u32),
+                &JsValue::from(no as u32),
+            );
+        }
+    };
+    let n = b.len();
+    match decide(&b, &ord, true, Some(&mut cb)) {
+        Ok(r) => J::obj(vec![("result", r.to_json(true)), ("paths", r.paths_json(n, true)), ("engine", J::s("wasm"))])
+            .dump(None),
+        Err(e) => J::obj(vec![("error", J::s(&e))]).dump(None),
+    }
+}
+
+/// Human-readable report (same layout as the command line) for B given as JSON text.
+#[wasm_bindgen]
+pub fn report_text(b_json: &str) -> String {
+    match parse_int_tree(b_json).and_then(|t| tree_to_mat(&t)) {
+        Ok(b) => match decide(&b, &Orders::All, true, None) {
+            Ok(r) => report(&b, &r),
+            Err(e) => format!("error: {}", e),
+        },
+        Err(e) => format!("bad matrix: {}", e),
+    }
+}
+
+/// Run the self-test (output goes nowhere; returns true when all checks pass).
+#[wasm_bindgen]
+pub fn selftest_ok() -> bool {
+    selftest(false)
+}
+
+#[wasm_bindgen]
+pub fn engine_version() -> String {
+    format!("mutation-acyclic {} (Rust/WebAssembly)", env!("CARGO_PKG_VERSION"))
+}

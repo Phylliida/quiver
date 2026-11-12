@@ -1,6 +1,6 @@
 Manim Community v0.22.1
 
-[11/11/26 22:15:30] INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 22:43:11] INFO     Caching disabled.              cairo_renderer.py:89
 Animation 0: FadeIn(Text('Suppose B really is mutation-acyclic.')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                                              INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
@@ -9,7 +9,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00000.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 1 : Partial      scene_file_writer.py:173
+[11/11/26 22:43:12] INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -17,7 +17,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00001.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 2: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 110.48it/s]                                                                                                                  INFO     Animation 2 : Partial      scene_file_writer.py:173
+Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                        INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -25,7 +25,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00002.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 22:15:31] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                    INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -33,7 +33,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00003.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 4: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 4: FadeIn(VGroup of 2 submobjects), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 94.51it/s]                                                                                                                       INFO     Animation 4 : Partial      scene_file_writer.py:173
+Animation 4: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 4: FadeIn(VGroup of 2 submobjects), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 93.04it/s]                                                                                                   [11/11/26 22:43:13] INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -41,7 +41,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00004.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 5: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]Animation 5: LaggedStart(Group):  54%|█████▍    | 13/24 [00:00<00:00, 120.08it/s]                                                                                 [11/11/26 22:15:32] INFO     Animation 5 : Partial      scene_file_writer.py:173
+Animation 5: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]Animation 5: LaggedStart(Group):  62%|██████▎   | 15/24 [00:00<00:00, 147.23it/s]                                                                                                     INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -49,7 +49,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00005.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 6 : Partial      scene_file_writer.py:173
+[11/11/26 22:43:14] INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -57,7 +57,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00006.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 7: FadeOut(VGroup of 4 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                    [11/11/26 22:15:33] INFO     Animation 7 : Partial      scene_file_writer.py:173
+Animation 7: FadeOut(VGroup of 4 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                        INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -66,41 +66,37 @@ Manim Community v0.22.1
                              ed_00007.mp4'                                      
                     INFO     Writing                     tex_file_writing.py:110
                              \special{dvisvgm:raw <g                            
-                             id='unique000'>}L:\ e_a                            
-                             \mapsto w_a, \qquad e_1                            
+                             id='unique000'>}L:\ e_1                            
+                             \mapsto (12,6,1),\ \ e_2                           
+                             \mapsto (1,0,2),\ \ e_3                            
                              \mapsto                                            
-                             (12,6,1)\special{dvisvgm:ra                        
-                             w </g>} to                                         
-                             ../mediadirs/Miss/Tex/ccbca                        
-                             585d6d1b96c.tex                                    
+                             (-12,-1,-20)\special{dvisvg                        
+                             m:raw </g>} to                                     
+                             ../mediadirs/Miss/Tex/80010                        
+                             8432f1d4831.tex                                    
                     INFO     Writing                     tex_file_writing.py:110
                              \special{dvisvgm:raw <g                            
                              id='unique000'>}x^{\mathsf                         
-                             T}U y \;=\;                                        
-                             \chi_{Q_0}(Lx,\,Ly)\special                        
-                             {dvisvgm:raw </g>} to                              
-                             ../mediadirs/Miss/Tex/a8acb                        
-                             8f936a6e04f.tex                                    
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}L\, s_v\,                          
-                             L^{-1} =                                           
-                             s_{Lv}\special{dvisvgm:raw                         
+                             T}U y =                                            
+                             \chi_{Q_0}(Lx,\,Ly):\qquad                         
+                             U_{12} = -58 =                                     
+                             \chi_{Q_0}(w_1,                                    
+                             w_2)\special{dvisvgm:raw                           
                              </g>} to                                           
-                             ../mediadirs/Miss/Tex/88cc6                        
-                             a8acb1e6435.tex                                    
-                    INFO     Writing                     tex_file_writing.py:110
+                             ../mediadirs/Miss/Tex/27c2b                        
+                             cf2aaa6f973.tex                                    
+[11/11/26 22:43:15] INFO     Writing                     tex_file_writing.py:110
                              \special{dvisvgm:raw <g                            
                              id='unique000'>}L\, c\,                            
-                             L^{-1} = \Phi \                                    
-                             (\text{Coxeter                                     
-                             transformation of }                                
-                             Q_0)\special{dvisvgm:raw                           
-                             </g>} to                                           
-                             ../mediadirs/Miss/Tex/d697a                        
-                             14c23ad4d44.tex                                    
-[11/11/26 22:15:34] INFO     Caching disabled.              cairo_renderer.py:89
-Animation 8: FadeIn(MathTex('L:\\ e_a \\mapsto w_a, \\qquad e_1 \\mapsto (12,6,1)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                               INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             L^{-1} = \Phi:\qquad                               
+                             \text{both have char. poly.                        
+                             } x^3 - 17x^2 - 17x +                              
+                             1\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/Miss/Tex/d8aab                        
+                             14979f3629b.tex                                    
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 8: FadeIn(MathTex('L:\\ e_1 \\mapsto (12,6,1),\\ \\ e_2 \\mapsto (1,0,2),\\ \\ e_3 \\mapsto (-12,-1,-20)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                                                INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -108,7 +104,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00008.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 22:15:35] INFO     Animation 9 : Partial      scene_file_writer.py:173
+[11/11/26 22:43:16] INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -116,7 +112,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00009.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 10: FadeIn(MathTex('x^{\\mathsf T}U y \\;=\\; \\chi_{Q_0}(Lx,\\,Ly)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                           INFO     Animation 10 : Partial     scene_file_writer.py:173
+Animation 10: FadeIn(MathTex('x^{\\mathsf T}U y = \\chi_{Q_0}(Lx,\\,Ly):\\qquad U_{12} = -58 = \\chi_{Q_0}(w_1, w_2)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                                                  INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -140,7 +136,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00012.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 13 : Partial     scene_file_writer.py:173
+[11/11/26 22:43:17] INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -148,7 +144,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00013.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 14: FadeIn(MathTex('L\\, c\\, L^{-1} = \\Phi \\ (\\text{Coxeter transformation of } Q_0)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                            [11/11/26 22:15:36] INFO     Animation 14 : Partial     scene_file_writer.py:173
+Animation 14: FadeIn(MathTex('L\\, c\\, L^{-1} = \\Phi:\\qquad \\text{both have char. poly. } x^3 - 17x^2 - 17x + 1')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                                                 INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -172,7 +168,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00016.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 17 : Partial     scene_file_writer.py:173
+[11/11/26 22:43:18] INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -180,7 +176,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00017.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 22:15:37] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                    INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -188,7 +184,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00018.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 19: FadeOut(VGroup of 5 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 19: FadeOut(VGroup of 5 submobjects):  50%|█████     | 4/8 [00:00<00:00, 35.25it/s]Animation 19: FadeOut(VGroup of 5 submobjects): 100%|██████████| 8/8 [00:00<00:00, 35.47it/s]                                                                                             [11/11/26 22:15:38] INFO     Animation 19 : Partial     scene_file_writer.py:173
+Animation 19: FadeOut(VGroup of 5 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 19: FadeOut(VGroup of 5 submobjects):  50%|█████     | 4/8 [00:00<00:00, 31.75it/s]Animation 19: FadeOut(VGroup of 5 submobjects): 100%|██████████| 8/8 [00:00<00:00, 31.40it/s]                                                                                             [11/11/26 22:43:19] INFO     Animation 19 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -196,7 +192,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00019.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 20: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 20 : Partial     scene_file_writer.py:173
+Animation 20: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                    [11/11/26 22:43:20] INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -228,7 +224,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00023.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 24: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                    [11/11/26 22:15:39] INFO     Animation 24 : Partial     scene_file_writer.py:173
+Animation 24: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 24 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -244,7 +240,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00025.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 26: FadeIn(Text('← the heart')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                           INFO     Animation 26 : Partial     scene_file_writer.py:173
+Animation 26: FadeIn(Text('← the heart')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                       [11/11/26 22:43:21] INFO     Animation 26 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -260,7 +256,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00027.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 28: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 28: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 39.25it/s]Animation 28: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 36.81it/s]                                                                           [11/11/26 22:15:40] INFO     Animation 28 : Partial     scene_file_writer.py:173
+Animation 28: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 28: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00, 40.27it/s]                                                                           [11/11/26 22:43:22] INFO     Animation 28 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Mi                         
@@ -268,7 +264,7 @@ Manim Community v0.22.1
                              al_movie_files/Miss/uncach                         
                              ed_00028.mp4'                                      
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 22:15:42] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 22:43:24] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             

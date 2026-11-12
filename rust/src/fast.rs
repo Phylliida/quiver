@@ -248,6 +248,7 @@ pub struct Engine {
     deltas: Option<Deltas>,
     /// extra fixed-point bits beyond what the decisions at the current level need (absorbs growth in updates)
     slack: u64,
+    slack_max: u64,
     upd_since: u64,
     upd_refreshes: u64,
     check: bool,
@@ -288,7 +289,8 @@ impl Engine {
             fv: vec![Iv::zero(); n],
             cm: vec![vec![]; n],
             deltas: None,
-            slack: 1024,
+            slack: std::env::var("MA_SLACK").ok().and_then(|v| v.parse().ok()).unwrap_or(2048),
+            slack_max: std::env::var("MA_SLACK_MAX").ok().and_then(|v| v.parse().ok()).unwrap_or(4096),
             upd_since: 0,
             upd_refreshes: 0,
             check: std::env::var("MA_CHECK").map(|v| v == "1").unwrap_or(false),
@@ -330,6 +332,7 @@ impl Engine {
     }
 
     fn refresh(&mut self, r: &mut Rho, hs: &[Poly], i: usize) {
+        let _t = crate::prof::timer("eng_refresh");
         self.stats[0] += 1;
         self.ensure_scale(r.k);
         let cb = max_abs_bits(&hs[i]);
@@ -362,8 +365,10 @@ impl Engine {
 
     /// after the descent step H_i <- e (H_i - al H_j) (al > 0), with hs already updated
     pub fn update(&mut self, r: &mut Rho, hs: &[Poly], i: usize, j: usize, al: &Z, e: i64) {
+        let _t = crate::prof::timer("eng_update");
         // a wide enclosure of h_j would make every update with it wide: refresh it first
         if (&self.fh[j] - &self.fl[j]).bits() + al.bits() + 2 > self.tol(r.k) {
+            self.upd_refreshes += 1;
             self.refresh(r, hs, j);
         }
         let lo = &self.fl[i] - al * &self.fh[j];
@@ -375,20 +380,17 @@ impl Engine {
         self.upd_since += 1;
         self.stats[12] = self.slack;
         self.stats[13] = self.stats[13].max(al.bits());
-        if w.bits() > self.tol(r.k) {
-            if std::env::var("MA_TRACE3").is_ok() && self.stats[10] % 500 == 0 {
-                eprintln!("refresh i {} j {} al {} wbits {} tol {} f {} k {} wj {} wi_old?", i, j, al.bits(), w.bits(), self.tol(r.k), self.f, r.k, (&self.fh[j] - &self.fl[j]).bits());
+        if self.upd_since >= 64 {
+            // adapt the slack: refreshes in more than an eighth of the updates -> double it
+            if self.upd_refreshes * 8 > self.upd_since && self.slack < self.slack_max {
+                self.slack *= 2;
             }
+            self.upd_since = 0;
+            self.upd_refreshes = 0;
+        }
+        if w.bits() > self.tol(r.k) {
             self.stats[10] += 1;
             self.upd_refreshes += 1;
-            if self.upd_since >= 64 {
-                // adapt the slack: refreshes after more than a quarter of the updates -> double it
-                if self.upd_refreshes * 4 > self.upd_since && self.slack < 65536 {
-                    self.slack *= 2;
-                }
-                self.upd_since = 0;
-                self.upd_refreshes = 0;
-            }
             self.refresh(r, hs, i);
         } else {
             self.fv[i] = Iv::from_fx(&self.fl[i], &self.fh[i], self.f);
@@ -399,6 +401,7 @@ impl Engine {
     fn deltas(&mut self, r: &mut Rho) -> &Deltas {
         let k = r.k;
         if self.deltas.as_ref().map(|d| d.k) != Some(k) {
+            let _t = crate::prof::timer("eng_deltas");
             self.stats[1] += 1;
             r.hp_ensure(k + 160);
             let d = self.d;
@@ -483,6 +486,7 @@ impl Engine {
 
     /// the exact sign of sum_t alpha_t H_{i_t}(rho), with exactly the reference's effect on the level of r
     pub fn sign(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
+        let _t = crate::prof::timer("eng_sign");
         if self.check {
             let p = exact_poly(terms, hs);
             let mut rc = r.clone();
@@ -542,6 +546,7 @@ impl Engine {
             if exact.is_none() {
                 self.stats[8] += 1;
                 self.stats[9] += terms.iter().map(|(a, _)| a.bits()).max().unwrap_or(0);
+                let _t = crate::prof::timer("eng_exact_poly");
                 exact = Some(exact_poly(terms, hs));
             }
             let p = exact.as_ref().unwrap();

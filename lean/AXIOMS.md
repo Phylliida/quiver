@@ -12,7 +12,8 @@ with its source below.
 | `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), sign-coherence and completeness (`only if` half) |
 | `igusaSchiffler` | Igusa–Schiffler, *Exceptional sequences and clusters*, Thm 4.1: reflection factorizations of the Coxeter element come from exceptional sequences | seed orders (triangular Gram) |
 | `bdsw_generate` | Baumeister–Dyer–Stump–Wegener, Thm 1.3 (Hurwitz transitivity): such reflections generate `W` | seed orders (generation) |
-| `dyer_rank2`, `dyer_simple_system` (`Axioms/Dyer.lean`) | Deodhar 1989; Dyer, *Reflection subgroups of Coxeter systems*, Thms 3.3, 4.4: canonical simple systems | `nostuck`, descent |
+| `dyer_rank2` (`Axioms/Dyer.lean`) | Deodhar 1989; Dyer, *Reflection subgroups of Coxeter systems*, Thms 3.3, 4.4: canonical simple systems (rank-two reflection subgroups) | `nostuck` |
+| ~~`dyer_simple_system`~~ | Dyer Thm 4.4 (case `W' = W`) | **now a theorem** (for bases, which is the case used): Kac's theorem applied to the Gram matrix `PᵀSP` of `Γ` |
 | `calderoKeller` (`ReflClass.lean`) | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | `cor_class` |
 | ~~`realRoot_nonneg_or_nonpos`~~ | Kac; Humphreys §5.4 | **now a theorem** (`Kac.lean`, Humphreys's length argument in the matrix group) |
 

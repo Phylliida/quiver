@@ -622,6 +622,56 @@ theorem realRoot_sign (hneg : ∀ i j, i ≠ j → S i j ≤ 0) {v : Vec n} (hv 
     rw [this, mulVec_neg]
     intro j; simp only [Pi.neg_apply]; linarith [hpos j]
 
+omit hS in
+lemma prod_isRealRoot (l : List (Fin n)) (i : Fin n) : IsRealRoot S (prod S l *ᵥ simple i) := by
+  induction l with
+  | nil => simpa [prod] using IsRealRoot.simple i
+  | cons a l ih => rw [prod_cons, ← mulVec_mulVec]; exact ih.reflect a
+
+/-- An element of `W` sending every simple root to a nonnegative vector is the identity. -/
+theorem eq_one_of_nonneg (hneg : ∀ i j, i ≠ j → S i j ≤ 0) (l : List (Fin n))
+    (h : ∀ i, Nonneg (prod S l *ᵥ simple i)) : prod S l = 1 := by
+  by_contra hne
+  have hrep : Rep (S := S) Set.univ (prod S l) l.length := rep_word (S := S) (by simp)
+  obtain ⟨lm, -, hlm, hlmeq⟩ := exists_rep_len hrep
+  have hpos : lm ≠ [] := by
+    rintro rfl
+    exact hne (by rw [← hlmeq]; rfl)
+  obtain ⟨l0, i, rfl⟩ : ∃ l0 i, lm = l0 ++ [i] := ⟨_, _, (List.dropLast_append_getLast hpos).symm⟩
+  set g := prod S l
+  have hgi : g * r S i = prod S l0 := by
+    rw [← hlmeq, prod_concat, Matrix.mul_assoc, r_mul_r hS, Matrix.mul_one]
+  have hl0rep : Rep (S := S) Set.univ (prod S l0) l0.length := rep_word (S := S) (by simp)
+  simp only [List.length_append, List.length_singleton] at hlm
+  set h' := g * r S i
+  have hh'rep : Rep (S := S) Set.univ h' (len (S := S) Set.univ h') :=
+    exists_rep_len (by rw [hgi]; exact hl0rep)
+  have hlenh : len (S := S) Set.univ h' < len (S := S) Set.univ (h' * r S i) := by
+    have e : h' * r S i = g := by simp only [h']; rw [Matrix.mul_assoc, r_mul_r hS, Matrix.mul_one]
+    rw [e]
+    have := len_le hl0rep
+    rw [← hgi] at this
+    omega
+  have hnn := nonneg_of_len_lt hS hneg _ h' hh'rep rfl i hlenh
+  have hgei : g *ᵥ simple i = -(h' *ᵥ simple i) := by
+    have e : g = h' * r S i := by simp only [h']; rw [Matrix.mul_assoc, r_mul_r hS, Matrix.mul_one]
+    rw [e, ← mulVec_mulVec]
+    have : r S i *ᵥ simple i = -simple i := by
+      rw [r_mulVec]
+      have : (S *ᵥ simple i) i = 2 := by
+        simp [mulVec, dotProduct, simple, Pi.single_apply, hS.diag]
+      rw [this]; ext; simp; ring
+    rw [this, mulVec_neg]
+  have h0 : g *ᵥ simple i = 0 := by
+    ext j
+    have h1 := h i j
+    have h2 := hnn j
+    rw [hgei] at h1
+    simp only [Pi.neg_apply, Pi.zero_apply] at h1 ⊢
+    rw [hgei]; simp only [Pi.neg_apply]; omega
+  have := (prod_isRealRoot (S := S) l i).bil_self hS
+  rw [h0] at this; simp [bil] at this
+
 end Kac
 
 end QuiverMutation

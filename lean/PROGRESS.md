@@ -16,7 +16,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (**claim**, unsourced for cycles) | A / C |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P  |
-| `thm:dyer` | Deodhar–Dyer | `dyer_rank2`, `dyer_simple_system` | A |
+| `thm:dyer` | Deodhar–Dyer | `dyer_rank2` (A); `dyer_simple_system` (P, for bases, via `dyer_simple_aux`) | A / P |
 
 ## §3–4 Algorithm and soundness
 | Label | Statement | Lean | Status |
@@ -78,6 +78,10 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 * `realRoot_nonneg_or_nonpos` (Kac): `Kac.realRoot_sign` in `Kac.lean` — word length in the matrix group, parity via
   `det r_i = -1`, minimal factorization `w = v v_I` through a rank-two subgroup, and the rank-two computation with
   `d_{k+1} = c d_k - d_{k-1}` (braid relation for `c = 1`, commutation for `c = 0`).
+
+* `dyer_simple_system` (Dyer, case `W' = W`, for bases): `dyer_simple_aux` in `Axioms/Dyer.lean` — with
+  `P = (Γ_i)` and `S' = PᵀSP`, `s_{Γ_i}P = P s'_i`; Kac's theorem for `S'` and `Kac.eq_one_of_nonneg` show every
+  `e_j` is some `Γ_i`.
 
 ## Supporting results (not numbered in the writeup)
 * `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.

@@ -119,8 +119,10 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
             }
         }
         let (i, j, al, _) = cands.swap_remove(bi);
+        let _tstep = crate::prof::timer("step_exact");
         let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
         let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
+        drop(_tstep);
         let sv = eng.sign(r, &vec![(Z::from(1), i), (-&al, j)], &hs);
         if sv == 0 {
             return (DescentKind::Zero, g);

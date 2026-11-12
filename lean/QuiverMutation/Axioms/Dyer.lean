@@ -1,5 +1,6 @@
 import QuiverMutation.Functional
 import QuiverMutation.Moves
+import QuiverMutation.TheoremA
 
 /-!
 # Axioms: canonical simple systems of reflection subgroups (Deodhar, Dyer)
@@ -34,13 +35,146 @@ axiom dyer_rank2 {B : Mat n} (hskew : IsSkew B) {w : Mat n} (hw : IsW (cartan B)
       (∀ a b, a ≠ b → bil (cartan B) (χ a) (χ b) ≤ 0) ∧
       IsWgenI (cartan B) χ (reflMat (cartan B) γ) ∧ IsWgenI (cartan B) χ (reflMat (cartan B) γ')
 
-/-- **Deodhar–Dyer**, the case `W' = W` ([Dy90, Thm 4.4]; also Vinberg's theory of linear
-reflection groups): `n` real roots in `P = wΔ⁺` that are pairwise obtuse and whose reflections
-generate `W` form the simple system `w e_1, …, w e_n` of `P`. -/
-axiom dyer_simple_system {B : Mat n} (hskew : IsSkew B) {w : Mat n} (hw : IsW (cartan B) w)
+/-- The case `w = 1` of `dyer_simple_system`: every simple root occurs among the `Γ i`. Proof:
+with `P = (Γ_i)` and the Gram matrix `S' = Pᵀ S P` (again a symmetric generalized Cartan matrix),
+`s_{Γ_i} P = P s'_i`; if `e_j` were not among the `Γ_i`, `s_j = g` (a product of the `s_{Γ_i}`)
+would send every `Γ_i` to a nonnegative root, so the corresponding `g' ∈ W(S')` sends every simple
+root of `S'` to a positive root (Kac's theorem for `S'`), hence `g' = 1` and `s_j = 1`. -/
+theorem dyer_simple_aux {B : Mat n} (hskew : IsSkew B) (Γ : Fin n → Vec n)
+    (hroot : ∀ i, IsRealRoot (cartan B) (Γ i)) (hnn : ∀ i, Nonneg (Γ i))
+    (hobt : ∀ i j, i ≠ j → bil (cartan B) (Γ i) (Γ j) ≤ 0)
+    (hgen : ∀ i, IsWgen (cartan B) Γ (reflMat (cartan B) (simple i)))
+    (hdet : IsUnit (colMat Γ).det) (j : Fin n) : ∃ i, Γ i = simple j := by
+  by_contra hcon
+  push Not at hcon
+  have hS := isCartanLike_cartan hskew
+  set S := cartan B
+  set P := colMat Γ
+  set S' := Pᵀ * S * P
+  have hS'ik : ∀ i k, S' i k = bil S (Γ i) (Γ k) := fun i k => transpose_colMat_mul_mul_apply S Γ i k
+  have hS' : IsCartanLike S' :=
+    ⟨fun i k => by rw [hS'ik, hS'ik, bil_comm hS], fun i => by rw [hS'ik]; exact (hroot i).bil_self hS⟩
+  have hneg' : ∀ i k, i ≠ k → S' i k ≤ 0 := fun i k h => by rw [hS'ik]; exact hobt i k h
+  -- `s_{Γ_i} P = P s'_i`
+  have hinter : ∀ i, reflMat S (Γ i) * P = P * Kac.r S' i := by
+    intro i
+    rw [ext_iff_mulVec]; intro x
+    rw [← mulVec_mulVec, ← mulVec_mulVec, Kac.r_mulVec, reflMat_mulVec, mulVec_sub, mulVec_smul,
+      colMat_mulVec_simple]
+    have hb : bil S (Γ i) (P *ᵥ x) = (S' *ᵥ x) i := by
+      rw [← colMat_mulVec_simple Γ i, bil_mulVec_mulVec, bil_simple_left]
+    rw [hb]
+  have hword : ∀ M, IsWgen S Γ M → ∃ l, M * P = P * Kac.prod S' l := by
+    intro M hM
+    induction hM with
+    | one => exact ⟨[], by simp [Kac.prod]⟩
+    | @mul i M _ ih =>
+      obtain ⟨l, hl⟩ := ih
+      exact ⟨i :: l, by rw [Kac.prod_cons, Matrix.mul_assoc, hl, ← Matrix.mul_assoc, hinter,
+        Matrix.mul_assoc]⟩
+  obtain ⟨l, hl⟩ := hword _ (hgen j)
+  have hPinv : P⁻¹ * P = 1 := nonsing_inv_mul P hdet
+  have hPnn : ∀ k m, 0 ≤ P k m := fun k m => by
+    simp only [P, colMat, Matrix.of_apply]; exact hnn m k
+  -- every simple root of `S'` is sent to a nonnegative vector
+  have hall : ∀ i, Nonneg (Kac.prod S' l *ᵥ simple i) := by
+    intro i
+    have e : reflMat S (simple j) *ᵥ Γ i = P *ᵥ (Kac.prod S' l *ᵥ simple i) := by
+      rw [← colMat_mulVec_simple Γ i, mulVec_mulVec, hl, ← mulVec_mulVec]
+    have hL : Nonneg (reflMat S (simple j) *ᵥ Γ i) :=
+      reflSimple_nonneg_of_ne hskew (hroot i) (hnn i) (hcon i)
+    rcases Kac.realRoot_sign hS' hneg' (Kac.prod_isRealRoot l i) with h | h
+    · exact h
+    · exfalso
+      set v := Kac.prod S' l *ᵥ simple i
+      have hPv : P *ᵥ v = 0 := by
+        ext k
+        have h1 := hL k
+        rw [e] at h1
+        have h2 : (P *ᵥ v) k ≤ 0 := by
+          simp only [mulVec, dotProduct]
+          exact Finset.sum_nonpos fun m _ => mul_nonpos_of_nonneg_of_nonpos (hPnn k m) (h m)
+        simp only [Pi.zero_apply]; exact le_antisymm h2 h1
+      have hv0 : v = 0 := by
+        have := congrArg (P⁻¹ *ᵥ ·) hPv
+        simpa only [mulVec_mulVec, hPinv, one_mulVec, mulVec_zero] using this
+      have := (Kac.prod_isRealRoot (S := S') l i).bil_self hS'
+      rw [show Kac.prod S' l *ᵥ simple i = v from rfl, hv0] at this; simp [bil] at this
+  have h1 := Kac.eq_one_of_nonneg hS' hneg' l hall
+  rw [h1, Matrix.mul_one] at hl
+  have : reflMat S (simple j) = 1 := by
+    calc reflMat S (simple j) = reflMat S (simple j) * (P * P⁻¹) := by
+          rw [mul_nonsing_inv P hdet, Matrix.mul_one]
+      _ = P * P⁻¹ := by rw [← Matrix.mul_assoc, hl]
+      _ = 1 := mul_nonsing_inv P hdet
+  exact Kac.r_ne_one hS j this
+
+/-- **Deodhar–Dyer**, the case `W' = W` ([Dy90, Thm 4.4]), for bases: `n` real roots in
+`P = wΔ⁺` that form a basis of `ℤⁿ`, are pairwise obtuse and whose reflections generate `W` form
+the simple system `w e_1, …, w e_n` of `P`. **No longer an axiom** (proved from Kac's theorem, see
+`dyer_simple_aux`); the basis hypothesis holds where it is used (the descent invariant). -/
+theorem dyer_simple_system {B : Mat n} (hskew : IsSkew B) {w : Mat n} (hw : IsW (cartan B) w)
     (Γ : Fin n → Vec n) (hroot : ∀ i, IsRealRoot (cartan B) (Γ i)) (hpos : ∀ i, Γ i ∈ WPos B w)
     (hobt : ∀ i j, i ≠ j → bil (cartan B) (Γ i) (Γ j) ≤ 0)
-    (hgen : ∀ i, IsWgen (cartan B) Γ (reflMat (cartan B) (simple i))) :
-    ∃ π : Equiv.Perm (Fin n), ∀ i, Γ i = w *ᵥ simple (π i)
+    (hgen : ∀ i, IsWgen (cartan B) Γ (reflMat (cartan B) (simple i)))
+    (hdet : IsUnit (colMat Γ).det) :
+    ∃ π : Equiv.Perm (Fin n), ∀ i, Γ i = w *ᵥ simple (π i) := by
+  have hS := isCartanLike_cartan hskew
+  obtain ⟨N, hN, hNw, hwN⟩ := hw.exists_inv hS
+  set Γ' : Fin n → Vec n := fun i => N *ᵥ Γ i
+  have hΓ'nn : ∀ i, Nonneg (Γ' i) := by
+    intro i
+    obtain ⟨u, ⟨-, hu⟩, hΓu⟩ := hpos i
+    simp only [Γ', hΓu, mulVec_mulVec, hNw, one_mulVec]; exact hu
+  have hΓ'root : ∀ i, IsRealRoot (cartan B) (Γ' i) := fun i => hN.isRealRoot (hroot i)
+  have hΓ'obt : ∀ i j, i ≠ j → bil (cartan B) (Γ' i) (Γ' j) ≤ 0 := by
+    intro i j hij; simp only [Γ']; rw [hN.bil_mulVec hS]; exact hobt i j hij
+  -- every element of `W` is a product of the `s_{Γ_i}`
+  have hWgen : ∀ M, IsW (cartan B) M → IsWgen (cartan B) Γ M := by
+    intro M hM
+    induction hM with
+    | one => exact .one
+    | mul k _ ih => exact (hgen k).comp ih
+  -- conjugating by `N`
+  have hconj : ∀ M, IsWgen (cartan B) Γ M → IsWgen (cartan B) Γ' (N * M * w) := by
+    intro M hM
+    induction hM with
+    | one => rw [Matrix.mul_one, hNw]; exact .one
+    | @mul i M _ ih =>
+      have e : N * (reflMat (cartan B) (Γ i) * M) * w =
+          reflMat (cartan B) (Γ' i) * (N * M * w) := by
+        rw [show Γ' i = N *ᵥ Γ i from rfl, reflMat_mulVec_conj hS hN hwN hNw]
+        simp only [Matrix.mul_assoc]
+        rw [← Matrix.mul_assoc w N, hwN, Matrix.one_mul]
+      rw [e]; exact .mul i ih
+  have hΓ'gen : ∀ i, IsWgen (cartan B) Γ' (reflMat (cartan B) (simple i)) := by
+    intro i
+    have h1 := hconj _ (hWgen _ ((hw.comp (isW_simple i)).comp hN))
+    have e : N * (w * reflMat (cartan B) (simple i) * N) * w = reflMat (cartan B) (simple i) := by
+      simp only [Matrix.mul_assoc]
+      rw [hNw, Matrix.mul_one, ← Matrix.mul_assoc, hNw, Matrix.one_mul]
+    rwa [e] at h1
+  have hΓ'det : IsUnit (colMat Γ').det := by
+    have : colMat Γ' = N * colMat Γ := by
+      ext r c; simp [Γ', colMat, mulVec, dotProduct, mul_apply]
+    rw [this, det_mul]
+    have hNdet : IsUnit N.det := by
+      have := congrArg det hNw; rw [det_mul, det_one] at this
+      exact IsUnit.of_mul_eq_one _ this
+    exact hNdet.mul hdet
+  have hex := dyer_simple_aux hskew Γ' hΓ'root hΓ'nn hΓ'obt hΓ'gen hΓ'det
+  choose f hf using hex
+  have hinj : Function.Injective f := by
+    intro j j' h
+    have := (hf j).symm.trans ((congrArg Γ' h).trans (hf j'))
+    by_contra hne
+    have := congrFun this j
+    simp [simple, Pi.single_apply, hne] at this
+  set σ := Equiv.ofBijective f hinj.bijective_of_finite
+  refine ⟨σ.symm, fun i => ?_⟩
+  have h1 : Γ' (σ (σ.symm i)) = simple (σ.symm i) := hf _
+  rw [Equiv.apply_symm_apply] at h1
+  calc Γ i = w *ᵥ (N *ᵥ Γ i) := by rw [mulVec_mulVec, hwN, one_mulVec]
+    _ = w *ᵥ simple (σ.symm i) := by rw [← h1]
 
 end QuiverMutation
