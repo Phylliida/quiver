@@ -116,42 +116,44 @@ class KeyFact(Narrated):
 class Moves(Narrated):
     def construct(self):
         end = self.say('move1')
-        hdr = T('Allowed moves: reflections', 34).to_edge(UP, buff=0.5)
+        hdr = T('Allowed moves: reflections', 34).to_edge(UP, buff=0.45)
         self.play(FadeIn(hdr), run_time=0.6)
         S = [[U3[i][j] + U3[j][i] for j in range(3)] for i in range(3)]
-        pair = VGroup(M(r'(x,y) = x^{\mathsf T}(U+U^{\mathsf T})\,y', 38),
-                      M(r'U + U^{\mathsf T} =', 34)).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
-        Sm = mat(S, 30, h=1.3).next_to(pair[1], RIGHT, buff=0.2)
-        g1 = VGroup(pair, Sm).move_to(LEFT * 3.2 + UP * 1.2)
-        self.play(Write(pair[0]), run_time=1.4)
-        self.play(FadeIn(pair[1]), FadeIn(Sm), run_time=1.0)
-        refl = VGroup(M(r'(v,v) = 2:', 36, MUTED), M(r's_v(x) \;=\; x - (v,x)\,v', 42, GOLD)).arrange(RIGHT, buff=0.3)
-        refl.move_to(RIGHT * 3.3 + UP * 1.6)
+        pf = M(r'(x,y) = x^{\mathsf T}(U+U^{\mathsf T})\,y', 36).move_to([-3.4, 2.5, 0])
+        self.play(Write(pf), run_time=1.4)
+        Sm = mat(S, 28, h=1.2, v=0.55)
+        sl = M(r'U + U^{\mathsf T} =', 32)
+        sg = VGroup(sl, Sm).arrange(RIGHT, buff=0.2).move_to([-3.4, 0.9, 0])
+        self.play(FadeIn(sg), run_time=1.0)
+        refl = VGroup(M(r'(v,v) = 2:', 34, MUTED), M(r's_v(x) = x - (v,x)\,v', 40, GOLD)).arrange(RIGHT, buff=0.3)
+        panel(refl, y=2.5)
         self.play(FadeIn(refl), run_time=1.0)
-        keep = T('keeps the lattice and the pairing', 24, MUTED).next_to(refl, DOWN, buff=0.3)
+        keep = panel(T('keeps the lattice and the pairing', 24, MUTED), below=refl, buff=0.25)
         self.play(FadeIn(keep), run_time=0.6)
         self.wait(2.0)
-        mv = VGroup(T('basic move:', 26, MUTED), M(r'\gamma_i \;\leftarrow\; s_{\gamma_j}(\gamma_i) = \gamma_i - (\gamma_j,\gamma_i)\,\gamma_j', 38)).arrange(
-            RIGHT, buff=0.3).move_to(DOWN * 0.9)
+        mv = VGroup(T('basic move:', 26, MUTED),
+                    M(r'\gamma_i \leftarrow s_{\gamma_j}(\gamma_i) = \gamma_i - (\gamma_j,\gamma_i)\,\gamma_j', 36)).arrange(
+            RIGHT, buff=0.3).move_to([0, -1.0, 0])
         self.play(FadeIn(mv), run_time=1.0)
-        ex = M(r'\text{e.g. } \gamma_3 \leftarrow \gamma_3 - 10\,\gamma_2:\quad (0,0,1) \mapsto (0,10,1)', 34, INK).next_to(mv, DOWN, buff=0.4)
+        ex = M(r'\text{e.g. } \gamma_3 \leftarrow \gamma_3 - 10\,\gamma_2:\quad (0,0,1) \mapsto (0,10,1)', 32).next_to(mv, DOWN, buff=0.35)
         self.play(FadeIn(ex), run_time=1.0)
         self.until(end)
 
         end = self.say('move2')
-        self.play(FadeOut(VGroup(ex, keep)), run_time=0.4)
-        cx = VGroup(M(r'c \;=\; s_{e_1} s_{e_2} s_{e_3} \;=\; -\,U^{-1}U^{\mathsf T}', 44, GOLD),
-                    T('the Coxeter matrix', 24, MUTED)).arrange(DOWN, buff=0.2).move_to(DOWN * 2.5)
+        self.play(FadeOut(ex), run_time=0.4)
+        cx = VGroup(M(r'c = s_{e_1} s_{e_2} s_{e_3} = -\,U^{-1}U^{\mathsf T}', 42, GOLD),
+                    T('the Coxeter matrix', 24, MUTED)).arrange(DOWN, buff=0.15).move_to([0, -2.4, 0])
         self.play(Write(cx[0]), run_time=1.6)
         self.play(FadeIn(cx[1]), run_time=0.5)
         self.wait(2.0)
         tbl = VGroup(
-            VGroup(T('reflections preserve', 24, MUTED), M(r'(x,y)', 32)).arrange(RIGHT, buff=0.2),
-            VGroup(T('c also preserves', 24, MUTED), M(r'x^{\mathsf T} U y', 32, GOLD), T('(arrow directions)', 22, GOLD)).arrange(RIGHT, buff=0.2),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(refl, DOWN, buff=0.4).align_to(refl, LEFT)
+            VGroup(T('reflections preserve', 24, MUTED), M(r'(x,y)', 30)).arrange(RIGHT, buff=0.2),
+            VGroup(T('c also preserves', 24, MUTED), M(r'x^{\mathsf T} U y', 30, GOLD)).arrange(RIGHT, buff=0.2),
+            T('(the arrow directions)', 22, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+        panel(tbl, below=keep, buff=0.45)
         self.play(FadeIn(tbl[0]), run_time=0.6)
         self.wait(1.5)
-        self.play(FadeIn(tbl[1]), run_time=0.8)
+        self.play(FadeIn(tbl[1]), FadeIn(tbl[2]), run_time=0.8)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
 

@@ -26,3 +26,10 @@ video/data/
 video/review/
 video/*.mp4
 video/*.wav
+video/mediadirs/
+video/media*/
+video/norm/
+video/logs/
+video/timing/
+video/concat.txt
+video/*.srt

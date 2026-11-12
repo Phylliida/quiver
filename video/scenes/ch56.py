@@ -43,10 +43,10 @@ class Halt(Narrated):
             DOWN, aligned_edge=LEFT, buff=0.08), -0.65)
         self.play(FadeIn(r4, shift=0.15 * RIGHT), run_time=0.7)
         # small lattice picture: roots k1*pi1 + k2*pi2 below a height line
-        O = np.array([4.3, -3.6, 0]); p1 = np.array([0.36, 0.07, 0]); p2 = np.array([0.06, 0.33, 0])
+        O = np.array([4.95, -3.8, 0]); p1 = np.array([0.3, 0.06, 0]); p2 = np.array([0.05, 0.28, 0])
         pts = VGroup()
-        for k1 in range(0, 7):
-            for k2 in range(0, 7):
+        for k1 in range(0, 6):
+            for k2 in range(0, 6):
                 if k1 + k2 == 0:
                     continue
                 pos = O + k1 * p1 + k2 * p2
@@ -54,7 +54,7 @@ class Halt(Narrated):
                 pts.add(Dot(pos, radius=0.045, color=GOLD if h <= 4.2 else MUTED))
         hl = DashedLine(O + 4.2 * p1 + 0.0 * p2 + np.array([0.3, -0.1, 0]), O + 0 * p1 + 3.23 * p2 + np.array([-0.3, 0.1, 0]),
                         color=GOLD, stroke_width=2)
-        hll = T('start height', 18, GOLD).next_to(hl.get_end(), UP, buff=0.1)
+        hll = T('start height', 18, GOLD).next_to(hl.get_start(), RIGHT, buff=0.1).shift(UP * 0.15)
         self.play(FadeIn(pts), Create(hl), FadeIn(hll), run_time=1.2)
         self.wait(7.5)
         r5 = row('walk along axis', VGroup(T('≤ n+1 chambers', 24), T('(n walls per period)', 22, MUTED)).arrange(RIGHT, buff=0.25), -1.6)

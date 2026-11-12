@@ -218,16 +218,26 @@ class TheoremM(Narrated):
 
 class ProofM(Narrated):
     def construct(self):
-        O = np.array([-3.2, -0.5, 0]); S = 1.15
+        O = np.array([-5.0, -1.3, 0]); S = 0.92
+        TX = -0.4      # left edge of the text column
+        def col(m_, y=None, below=None, buff=0.22):
+            if m_.width > 5.3:
+                m_.scale_to_fit_width(5.3)
+            if below is not None:
+                m_.next_to(below, DOWN, buff=buff)
+            elif y is not None:
+                m_.move_to([0, y, 0])
+            m_.shift((TX - m_.get_left()[0]) * RIGHT)
+            return m_
         P = lambda x, y: O + S * np.array([x, y, 0])
-        shade = Polygon(P(0, 0), P(4.4, 0), P(4.4, -2.6), P(0, -2.6), stroke_width=0, fill_color=MUTED, fill_opacity=0.18)
-        axes = VGroup(Arrow(P(-3.0, 0), P(4.6, 0), buff=0, color=PCOL, stroke_width=3, tip_length=0.2),
-                      Arrow(P(0, -2.7), P(0, 3.3), buff=0, color=QCOL, stroke_width=3, tip_length=0.2))
+        shade = Polygon(P(0, 0), P(4.4, 0), P(4.4, -2.4), P(0, -2.4), stroke_width=0, fill_color=MUTED, fill_opacity=0.18)
+        axes = VGroup(Arrow(P(-1.9, 0), P(4.6, 0), buff=0, color=PCOL, stroke_width=3, tip_length=0.2),
+                      Arrow(P(0, -2.5), P(0, 3.4), buff=0, color=QCOL, stroke_width=3, tip_length=0.2))
         axl = VGroup(M('p', 32, PCOL).next_to(axes[0], RIGHT, buff=0.08), M('q', 32, QCOL).next_to(axes[1], UP, buff=0.05))
-        quad = VGroup(T('strip', 22, INK).move_to(P(3.2, 2.9)), T('off-strip', 22, MUTED).move_to(P(-2.0, 2.9)),
-                      T('shifted strip', 22, MUTED).move_to(P(-2.0, -2.2)), T('nothing here', 22, MUTED).move_to(P(2.4, -2.2)))
+        quad = VGroup(T('strip', 22, INK).move_to(P(3.6, 3.0)), T('off-strip', 20, MUTED).move_to(P(-1.0, 3.0)),
+                      T('shifted', 20, MUTED).move_to(P(-1.0, -1.6)), T('nothing here', 22, MUTED).move_to(P(2.4, -1.9)))
         # meter
-        MB = np.array([5.6, -3.2, 0]); MH = 5.6
+        MB = np.array([6.3, -3.3, 0]); MH = 5.8
         frame = Rectangle(width=0.7, height=MH, stroke_color=INK, stroke_width=2).move_to(MB + UP * MH / 2)
         lvl = ValueTracker(0.0)
         fill = always_redraw(lambda: Rectangle(width=0.62, height=max(lvl.get_value(), 0.01), stroke_width=0,
@@ -250,12 +260,12 @@ class ProofM(Narrated):
         self.play(FadeIn(a), FadeIn(b), run_time=0.7)
         mp = Arrow(a[0].get_center(), b[0].get_center(), buff=0.12, color=INK, stroke_width=3)
         self.play(GrowArrow(mp), run_time=0.6)
-        viol = VGroup(T('violation:', 26, NEG), M(r'A\to B,\ \ u(B)\ge u(A)', 34)).arrange(RIGHT, buff=0.2).to_edge(UP, buff=0.35)
+        viol = col(VGroup(T('violation:', 26, NEG), M(r'A\to B,\ \ u(B)\ge u(A)', 32)).arrange(RIGHT, buff=0.2), y=3.35)
         self.play(FadeIn(viol), run_time=0.7)
         rays = VGroup(DashedLine(P(0, 0), P(A[0] * 2.4, A[1] * 2.4), color=POS, stroke_width=1.5),
                       DashedLine(P(0, 0), P(B[0] * 1.6, B[1] * 1.6), color=PCOL, stroke_width=1.5))
         self.play(Create(rays), run_time=0.8)
-        vdef = M(r'v = u(B)/u(A) \ \ge 1', 34, GOLD).next_to(viol, DOWN, buff=0.2)
+        vdef = col(M(r'v = u(B)/u(A) \ \ge 1', 32, GOLD), below=viol)
         self.play(FadeIn(vdef), Create(frame), FadeIn(ml), Create(one), FadeIn(onel), FadeIn(fill), run_time=1.0)
         self.add(fill)
         self.play(lvl.animate.set_value(1.2), run_time=0.8)
@@ -263,53 +273,55 @@ class ProofM(Narrated):
 
         end = self.say('pf2')
         self.play(Create(ceil), FadeIn(ceill), run_time=0.8)
-        why = T('maps never point to an earlier column  ⇒  v ≤ Ω', 24, NEG).next_to(vdef, DOWN, buff=0.2)
+        why = col(VGroup(T('maps never point to an earlier', 24, NEG), T('column  ⇒  v ≤ Ω', 24, NEG)).arrange(DOWN, aligned_edge=LEFT, buff=0.08), below=vdef, buff=0.35)
         self.play(FadeIn(why), run_time=0.8)
         self.until(end)
 
         end = self.say('pf3')
-        eng = badge('violation  ⇒  a violation at least ρ² times bigger', GOLD, 26).next_to(why, DOWN, buff=0.25)
+        eng = col(VGroup(T('the engine:', 24, GOLD), badge('violation ⇒ one ≥ ρ² times bigger', GOLD, 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.12), below=why, buff=0.35)
         self.play(FadeIn(eng), run_time=0.8)
         self.wait(1.5)
         self.play(lvl.animate.set_value(2.4), run_time=0.6)
         self.play(lvl.animate.set_value(3.6), run_time=0.6)
         self.play(lvl.animate.set_value(5.2), run_time=0.6)
-        boom = T('contradiction', 28, NEG).next_to(frame, LEFT, buff=0.6).shift(UP * 2.3)
+        boom = T('contradiction', 26, NEG).move_to([4.3, -0.9, 0])
         self.play(FadeIn(boom, scale=1.3), Flash(ceil.get_center(), color=NEG), run_time=0.8)
         self.play(lvl.animate.set_value(1.2), FadeOut(boom), run_time=0.6)
         self.until(end)
 
         end = self.say('pf4')
         self.play(FadeOut(VGroup(why, eng)), run_time=0.4)
-        s1 = T('Step 1: slide B left with τ', 26, GOLD).next_to(vdef, DOWN, buff=0.25)
+        s1 = col(T('Step 1: slide B left with τ', 26, GOLD), below=vdef, buff=0.35)
         self.play(FadeIn(s1), run_time=0.6)
         bp = pt(Bp, PCOL, "B'", RIGHT)
         path = ArcBetweenPoints(b[0].get_center(), bp[0].get_center(), angle=-0.5, color=PCOL, stroke_width=2)
         self.play(Create(path), FadeIn(bp), FadeOut(mp), run_time=1.2)
         mp2 = Arrow(a[0].get_center(), bp[0].get_center(), buff=0.12, color=INK, stroke_width=3)
         self.play(GrowArrow(mp2), lvl.animate.set_value(2.0), run_time=0.8)
-        exc = T("exceptional pair: no maps back", 22, MUTED).next_to(s1, DOWN, buff=0.12)
+        exc = col(T("exceptional pair: no maps back", 22, MUTED), below=s1, buff=0.12)
         self.play(FadeIn(exc), run_time=0.6)
         self.wait(1.5)
         # Kronecker line v1 - t v0
         kl = DashedLine(P(*Bp), P(Bp[0] - 2.3 * A[0], Bp[1] - 2.3 * A[1]), color=NEG, stroke_width=3)
-        kr = T('dim Hom ≥ 2 ⇒ a Kronecker family along this line,', 22, NEG).next_to(exc, DOWN, buff=0.15)
-        kr2 = T('forced into the empty quadrant: impossible', 22, NEG).next_to(kr, DOWN, buff=0.08)
-        self.play(Create(kl), FadeIn(kr), FadeIn(kr2), shade.animate.set_fill(NEG, opacity=0.22), run_time=1.4)
+        kr = col(T('dim Hom ≥ 2 ⇒ a Kronecker family', 22, NEG), below=exc, buff=0.25)
+        kr2 = col(T('along this line, forced through the', 22, NEG), below=kr, buff=0.06)
+        kr3 = col(T('empty quadrant: impossible', 22, NEG), below=kr2, buff=0.06)
+        self.play(Create(kl), FadeIn(kr), FadeIn(kr2), FadeIn(kr3), shade.animate.set_fill(NEG, opacity=0.22), run_time=1.4)
         self.wait(2.0)
-        uni = T('so dim Hom(A, B′) = 1', 24, GOLD).next_to(kr2, DOWN, buff=0.15)
+        uni = col(T('so dim Hom(A, B′) = 1', 24, GOLD), below=kr3, buff=0.2)
         self.play(FadeIn(uni), FadeOut(kl), shade.animate.set_fill(MUTED, opacity=0.18), run_time=0.8)
         self.until(end)
 
         end = self.say('pf5')
-        self.play(FadeOut(VGroup(s1, exc, kr, kr2, uni, path, b)), run_time=0.5)
-        s2 = VGroup(T('Step 2: triangle', 26, GOLD), M(r"A \to B' \to Z", 32), M(r"[Z] = [B'] - [A]", 32)).arrange(
-            RIGHT, buff=0.3).next_to(vdef, DOWN, buff=0.25)
+        self.play(FadeOut(VGroup(s1, exc, kr, kr2, kr3, uni, path, b)), run_time=0.5)
+        s2 = col(VGroup(T('Step 2: a triangle', 26, GOLD),
+                        VGroup(M(r"A \to B' \to Z", 30), M(r"[Z] = [B'] - [A]", 30)).arrange(RIGHT, buff=0.35)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.12), below=vdef, buff=0.35)
         self.play(FadeIn(s2), run_time=0.8)
         Zv = (Bp[0] - A[0], Bp[1] - A[1])
         ghost = pt((-1.3, 1.2), NEG, 'Z?', LEFT)
         gx = T('✗', 34, NEG).next_to(ghost, DOWN, buff=0.05)
-        gtxt = T('here: u(B′) < u(A)', 22, NEG).next_to(gx, DOWN, buff=0.05)
+        gtxt = T('here: u(B′) < u(A)', 22, NEG).next_to(gx, DOWN, buff=0.05).align_to(ghost, LEFT)
         self.play(FadeIn(ghost), FadeIn(gx), FadeIn(gtxt), run_time=0.9)
         self.wait(1.5)
         self.play(FadeOut(VGroup(ghost, gx, gtxt)), run_time=0.4)
@@ -319,25 +331,26 @@ class ProofM(Narrated):
                       DashedLine(P(*Zv), P(*Bp), color=MUTED, stroke_width=1.5),
                       DashedLine(P(0, 0), P(*A), color=MUTED, stroke_width=1.5))
         self.play(Create(para), FadeIn(z), run_time=1.2)
-        mid = VGroup(M(r"[B'] = [A] + [Z]", 32), T('so u(B′) lies between u(A) and u(Z)', 22, MUTED)).arrange(DOWN, buff=0.1)
-        mid.next_to(s2, DOWN, buff=0.2)
+        mid = col(VGroup(M(r"[B'] = [A] + [Z]", 30), T('so u(B′) lies between u(A) and u(Z)', 22, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.1), below=s2, buff=0.25)
         self.play(FadeIn(mid), run_time=0.8)
         self.play(lvl.animate.set_value(2.6), run_time=0.6)
         self.until(end)
 
         end = self.say('pf6')
         self.play(FadeOut(mid), run_time=0.4)
-        s3 = VGroup(T('Step 3: shift by τ', 26, GOLD), M(r'\tau^{-1}Z_1 \to Z_3', 32),
-                    M(r'v_{\text{new}} \ge \rho^2 v', 34, GOLD)).arrange(RIGHT, buff=0.3).next_to(s2, DOWN, buff=0.25)
+        s3 = col(VGroup(T('Step 3: shift by τ', 26, GOLD),
+                        VGroup(M(r'\tau^{-1}Z_1 \to Z_3', 30), M(r'v_{\text{new}} \ge \rho^2 v', 32, GOLD)).arrange(RIGHT, buff=0.4)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.12), below=s2, buff=0.35)
         self.play(FadeIn(s3), run_time=0.8)
         self.play(lvl.animate.set_value(3.5), run_time=0.7)
         self.wait(0.4)
         self.play(lvl.animate.set_value(4.3), run_time=0.7)
         self.wait(0.4)
         self.play(lvl.animate.set_value(5.4), run_time=0.7)
-        boom = T('through the ceiling!', 28, NEG).next_to(frame, LEFT, buff=0.5).shift(UP * 2.4)
+        boom = T('through the ceiling!', 26, NEG).move_to([4.0, -0.9, 0])
         self.play(FadeIn(boom, scale=1.3), Flash(ceil.get_center(), color=NEG, flash_radius=0.8), run_time=0.8)
-        qed = badge('no violations: Theorem M holds', GOLD, 28).move_to(DOWN * 3.4 + LEFT * 1.5)
+        qed = col(badge('no violations: Theorem M holds', GOLD, 26), y=-2.9)
         self.play(FadeIn(qed), run_time=0.8)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
@@ -348,7 +361,7 @@ class Stuck(Narrated):
         end = self.say('stuck1')
         hdr = T('Why the descent cannot get stuck', 32).to_edge(UP, buff=0.4)
         self.play(FadeIn(hdr), run_time=0.6)
-        O = np.array([-3.0, -0.6, 0]); k = math.tan(math.radians(32))
+        O = np.array([-5.2, -0.6, 0]); k = math.tan(math.radians(32))
         asym = VGroup(Line(O + np.array([-0.5, -0.5 * k, 0]), O + np.array([5.0, 5.0 * k, 0]), color=MUTED, stroke_width=2),
                       Line(O + np.array([-0.5, 0.5 * k, 0]), O + np.array([5.0, -5.0 * k, 0]), color=MUTED, stroke_width=2))
         cone = Polygon(O, O + np.array([5.0, 5.0 * k, 0]), O + np.array([5.0, -5.0 * k, 0]), stroke_width=0,
@@ -363,20 +376,22 @@ class Stuck(Narrated):
         l1 = M(r'\gamma', 32, VCOL[0]).next_to(g1, LEFT, buff=0.1); l2 = M(r"\gamma'", 32, VCOL[1]).next_to(g2, UP, buff=0.1)
         self.play(FadeIn(g1), FadeIn(g2), FadeIn(l1), FadeIn(l2), run_time=0.8)
         st = VGroup(T('stuck:', 26, NEG), M(r"(\gamma,\gamma') \ge 2", 34), T('and neither reflection', 24),
-                    T('lowers the height', 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to(RIGHT * 3.6 + UP * 1.6)
+                    T('lowers the height', 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        panel(st, y=2.2)
         self.play(FadeIn(st), run_time=1.0)
         self.wait(1.5)
         fam = VGroup(*[Dot(O + np.array([a * math.cosh(t), b * math.sinh(t), 0]), color=GOLD, radius=0.06)
                        for t in (-1.65, -1.1, -0.55, 1.1, 1.65)])
         self.play(LaggedStart(*[FadeIn(f, scale=1.5) for f in fam], lag_ratio=0.2), run_time=1.6)
-        fl = T('infinitely many roots, all in one cone:', 24, GOLD).next_to(st, DOWN, buff=0.4).align_to(st, LEFT)
-        fl2 = T('every pairing between them > 0', 24, GOLD).next_to(fl, DOWN, buff=0.1).align_to(st, LEFT)
+        fl = panel(T('infinitely many roots, in one cone:', 24, GOLD), below=st, buff=0.4)
+        fl2 = panel(T('every pairing between them > 0', 24, GOLD), below=fl, buff=0.1)
         self.play(FadeIn(fl), FadeIn(fl2), run_time=0.8)
         self.wait(1.5)
         dy = VGroup(T('Dyer–Deodhar: such a family always has', 24), T('simple roots with pairing ≤ 0', 24)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1).next_to(fl2, DOWN, buff=0.4).align_to(st, LEFT)
+            DOWN, aligned_edge=LEFT, buff=0.1)
+        panel(dy, below=fl2, buff=0.4)
         self.play(FadeIn(dy), run_time=0.8)
-        x = T('contradiction ✗', 28, NEG).next_to(dy, DOWN, buff=0.3).align_to(st, LEFT)
+        x = panel(T('contradiction ✗', 28, NEG), below=dy, buff=0.3)
         self.play(FadeIn(x, scale=1.2), run_time=0.6)
         self.until(end)
 
