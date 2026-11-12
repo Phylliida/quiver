@@ -150,3 +150,74 @@ if __name__ == '__main__':
     import ast
     B = ast.literal_eval(sys.argv[1])
     t = time.time(); print(decide_onedesc(B), round(time.time() - t, 2))
+
+
+# ======================================================================================================================
+# v2: dovetailed descents over all classes, with the NO rules of REPORT.md (Theorem 'one descent'):
+#   (R1) some descent (any class, any s) ends obtuse -> walk one period, test all classes: certificate -> YES,
+#        none (or non-triangular / disconnected chamber) -> NO;
+#   (R2) at one class, >= n+1 of the 2n+1 grid values end stuck or zero -> NO.
+# Descents are run with step caps 200, 800, 3200, ... (restarted from scratch), up to the uniform cap.
+# ======================================================================================================================
+from transport import inv as _inv, mm as _mm
+
+def decide_connected_v2(B, verify=True, cap0=200):
+    n = len(B); t0 = time.time()
+    stats = dict(classes=0, descents=0, steps_cap=0, chambers=0, tests=0, mtests=0, win_none=0, walk_nontri=0,
+                 walk_disconn=0, rule=None, cls_used=0)
+    if M.is_acyclic(B): return 'YES', 'acyclic', None, stats
+    lam0 = find_lambda(B)
+    if lam0 is None: stats['rule'] = 'Lambda empty'; return 'NO', 'Lambda(B) empty', None, stats
+    cls = flip_class(B, lam0); stats['classes'] = len(cls)
+    for c in cls: c['U'] = M.companion(B, c['lam'])
+    beta = max(abs(x) for r in B for x in r)
+    od0 = M.ExactOrder(B, cls[0]['lam'])
+    if od0.type == 'unit':
+        if beta <= 2:
+            fs = M.finite_search(B)
+            if fs: return 'YES', 'finite search', dict(kind='mutation-path', path=fs[0], acyclic=fs[1]), stats
+        stats['rule'] = 'unit'; return 'NO', 'unit type, finite search fails', None, stats
+    if od0.type != 'wild': stats['rule'] = 'none'; return 'NO', 'spectral type none (all classes)', None, stats
+    N_cap, E_cap = M.uniform_caps(n, beta)
+    ods = {0: od0}; grids = {}; status = {}   # status[(ci, j)] = 'stuck'/'zero'/None(open)
+    cap = cap0
+    while True:
+        for ci in range(len(cls)):
+            if ci not in ods: ods[ci] = M.ExactOrder(B, cls[ci]['lam'])
+            od = ods[ci]; stats['cls_used'] = max(stats['cls_used'], ci + 1)
+            if ci not in grids: grids[ci] = od.grid()
+            for j, s in enumerate(grids[ci]):
+                if (ci, j) in status: continue
+                kind, G = M.descent(od, s, min(cap, N_cap), E_cap); stats['descents'] += 1
+                if kind in ('stuck', 'zero'):
+                    status[(ci, j)] = kind
+                    if sum(1 for (cj, _), v in status.items() if cj == ci) >= n + 1:
+                        stats['rule'] = 'R2'; stats['t'] = time.time() - t0
+                        return 'NO', 'R2: %d grid values stuck/zero at class %s' % (n + 1, cls[ci]['lam']), None, stats
+                    continue
+                if kind == 'cap':
+                    if cap >= N_cap: status[(ci, j)] = 'cap'
+                    stats['steps_cap'] += 1; continue
+                # obtuse: re-root transports at class ci, walk, test all classes
+                Ti = _inv(cls[ci]['T']); lam_i = cls[ci]['lam']
+                for c in cls: c['P'] = pos_transport(_mm(Ti, c['T']), lam_i, c['lam'])
+                cert = walk_all(od, G, s, cls, B, stats)
+                stats['t'] = time.time() - t0
+                if cert:
+                    cert['path'], cert['path_end'] = M.mutation_path(B, cert)
+                    if verify:
+                        ok, msg = M.verify_certificate(B, cert); assert ok, msg
+                    stats['rule'] = 'R1-YES'
+                    return 'YES', 'descent at class %s; certificate at class %s, chamber %d, m = %d' % (lam_i, cert['order'], cert['chamber'], cert['m']), cert, stats
+                stats['rule'] = 'R1-NO'
+                return 'NO', 'R1: obtuse descent at class %s, period walk certifies no class' % (lam_i,), None, stats
+        if cap >= N_cap: stats['rule'] = 'exhausted'; return 'NO', 'all descents hit the uniform cap', None, stats
+        cap *= 4
+
+def decide_onedesc_v2(B):
+    res = []; st_all = []
+    for comp in M.components(B):
+        Bc = [[B[i][j] for j in comp] for i in comp]
+        a, why, cert, st = decide_connected_v2(Bc)
+        res.append(a); st_all.append((why, st))
+    return ('NO' if 'NO' in res else 'YES'), st_all

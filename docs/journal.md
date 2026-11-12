@@ -1417,3 +1417,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: SpectralAdj.lean (adj_coxeter, adj_coxInv, nu_eq, eval_derivative_ne_zero_of_simple). Committed.
 - NEXT: AdjBounds.lean: adjVal M W z = sum W_ij adj(zI - M)_ij; integer polynomial; norm bound; Liouville lower bound.
   Note chi'(rho) = trace adj(rho I - Phi) = adjVal M 1 rho.
+- DONE: AdjBounds.lean (adjPoly, adjVal, eval_adjPoly, adjVal_ofReal, norm_adjVal_le, adjVal_lower). Committed.
+- NEXT: NuBound.lean: nu(Q,v) >= nu*(n, beta_Q) via nu_eq: numerator adjVal(Phi, W_v) (W_v = column v of U),
+  denominator adjVal(Phi, 1) = chi'(rho) (trace of rank-one adjugate).

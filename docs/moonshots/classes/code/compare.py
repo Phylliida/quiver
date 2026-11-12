@@ -8,7 +8,7 @@ sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/moonshots/tools')
 sys.path.insert(0, '/home/bepis/math/quiver-mutation')
 import mutation_acyclic as M
 from cmp_cls import decide_tp
-from onedesc import decide_onedesc
+from onedesc import decide_onedesc, decide_onedesc_v2
 from multiprocessing import Pool
 D = '/home/bepis/math/quiver-mutation/docs/moonshots/tools/data/'
 
@@ -43,7 +43,7 @@ def rand_yes(n, W, L, seed):
 
 def work(args):
     name, B, ref, tmax, skip_tp = args
-    a1, t1 = timed(lambda X: decide_onedesc(X), B, tmax)
+    a1, t1 = timed(lambda X: decide_onedesc_v2(X), B, tmax)
     st = None
     if a1 != 'TIMEOUT': a1, st = a1
     if skip_tp: a2, t2 = None, None
@@ -53,6 +53,7 @@ def work(args):
                 classes=[s['classes'] for s in stc] if stc else None,
                 descents=[s['descents'] for s in stc] if stc else None,
                 chambers=[s['chambers'] for s in stc] if stc else None,
+                rule=[s.get('rule') for s in stc] if stc else None,
                 why=[w for w, _ in st] if st else None)
 
 if __name__ == '__main__':

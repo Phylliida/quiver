@@ -27,3 +27,16 @@ Started 2026-11-11 (late). Folder: docs/moonshots/classes; code in code/.
   n=3: 42/90 classes, n=4: 31/140. => hypothesis FALSE in general (need rigorous small example for report).
 - Next: onedesc.py prototype (descent+walk at one order, transported certificate tests for all classes with
   windows computed from od0's Gelfand constants for transported vectors).
+- [COMPUTED] onedesc v1 (descent at lam0 only): selftest/disc/r4b2/r4b3: 0 disagreements; r4b2 1.6 s vs 6.2 s (Cor 7.4),
+  r4b3 0.6 vs 1.5 s.  r5 (cases_r5): all agree; c9 (-2,1,0,-1,1,2,-1,2,1,1) -> NO in 0.07 s (Cor 7.4 version: timeout).
+- [PROVED, see REPORT] eigenvector transport: kernel z of X_O + rho X_O^T (lam_+ = X_O^T z) satisfies z -> diag((-rho)^k) z
+  under flips; lam_+^O(e_y) = z_y - sum_{x->_O y} b_xy z_x  (local!).  Same with rho^{-1} for lam_-.
+- [PROVED] YES <=> (i) some class passes the sign test (SIGNPASS) and (ii) one descent ends obtuse+triangular+connected
+  ("<=" unconditional via Lemma certexists + Thm A; "=>" needs Prop signstable, i.e. sketched Lemma tau-shift).
+- [PROVED] NO rules valid at ANY class lambda in Lambda(B): (R1) obtuse descent + period walk certifies no class;
+  (R2) >= n+1 of the 2n+1 grid values end stuck/zero.  (R2 does not need Theorem M.)
+- [COMPUTED] phase_quick: every YES instance sampled has EXACTLY ONE lam_+-sign-passing class and exactly one lam_- class
+  (up to 48 classes). Conjecture U (uniqueness). Phase-cut idea (sort by log|z|/log rho mod 1) FAILS - discard.
+- onedesc v2 = dovetailed descents over classes with R1/R2: c9 NO in 0.02 s (R2 at first class), c4 NO in 0.19 s.
+- Next: rerun compare with v2 on all sets + tails + rand5/6; run select_exp & phase_exp full (uniqueness stats);
+  write REPORT.md.

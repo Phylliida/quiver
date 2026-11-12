@@ -73,3 +73,6 @@
   (in-browser: FN Q wasm 106 ms vs js 207 ms; rank-5 NO 0.93 s vs 2.0 s).
   Running: wasm2 r5/r5b; MA_CHECK stress 2 (check_slow2.err); long JS. Then: fresh py/js small-set timings,
   timing_table.py (expects rust/rsF_*, rust/wasmF_*, rN/cN.{py,js,rs2,wasm2}), README numbers, final report.
+- MA_CHECK stress runs (fast engine vs canonical every sign, sign+level): slow1 (15x20000-step checkpoints),
+  [-1,-1,0,-2,0,0,2,2,-2,2] (22 checkpoints, k up to 10802): 0 mismatches (both ended by 900 s timeout).
+- rank-6 sanity (rust/r6.jsonl, 4 cases): Rust == JS (0.64 s vs 4.7 s). --orders proper agrees with py on 8 cases.
