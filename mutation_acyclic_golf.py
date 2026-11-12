@@ -149,7 +149,7 @@ class Order:  # one linear order: U, c = -U^-1 U^T, and if rho is strictly domin
             if not all(map(R.sign, w)): return None
             th, C = o.gelfand(key, M, lam, y); m = 0
             v = min(R.ab([[x]])[0] for x in lam) / R.ab([[zs(map(R.mul, lam, y))]])[1] * min(R.ab([[x]])[0] for x in w)
-            while v <= nG * C: v, m = v * R.lo() / th, m + 1
+            while v * (R.lo() / th) ** m <= nG * C: m = 2 * m + 1  # doubling search: m need not be the least
             ms.append(m)
         X = {0: Gi}
         for m in sorted(range(-ms[1], ms[0] + 1), key=abs):  # C_m = c^T C_(m-1) = c^-T C_(m+1)

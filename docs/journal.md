@@ -1194,3 +1194,12 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NOW: Spectral.lean: toReal, IsConnected, IsWild (charpoly root over C of modulus > 1), SpectralData (rho, simple, maximal,
   y+- positive eigenvectors), axiom H5a (dlPT90/Ri94) Nonempty SpectralData; axiom H5b (dominance; A'Campo trees; UNSOURCED);
   projClass i = companionInv^T e_i; tclass m i = coxPow m projClass; pF, qF functionals; perron (a),(b).
+- DONE: Spectral.lean: toReal, vR, chiR, chiR_mulVec_coxeter, chiR_coxeter_coxeter, Adj/IsConnected, coxPoly, IsWild, SpectralData,
+  axioms spectralData_nonempty (dlPT/Ringel) + spectral_dominant (CLAIM), projClass (+ bil_projClass), tclass, ellP/ellM/pF/qF,
+  perron (a) ellP_coxeter/ellM_coxeter, perron (b) pF_projClass/qF_projClass. No sorry.
+- MODEL PROOF CHECK (done in head, all OK): homclosure from H1+hereditary+serre+vanishing; T_degrees (Hom between T objects only
+  in degrees 0,1) from same; Kronecker lemma via sequence axiom + homclosure + quadrant algebra + levels (finitely many objects per
+  level); Thm M via max k (levels), no-cycles (combinatorial ZQ0^op potential (m,i) lex-decreasing), cone axiom, mediant.
+  Arrow convention: tobj (m,i) = tau^m P_i; arrows (m,j)->(m,i) and (m,i)->(m-1,j) for each arrow i->j (B i j > 0, so i<j).
+  perron(e) needs dlPT limit field + perron(d) (Gelfand, to prove) + perron(c).
+- NOW: Derived.lean (DerivedModel structure + axiom derivedModel_nonempty), then Transjective.lean.
