@@ -4,6 +4,13 @@ Status: **P** proved (from the axioms listed), **A** axiom (literature), **C** a
 removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 `../writeup/acyclicity.tex`.
 
+**Summary (2026-11-12).** Every numbered result of the original writeup is formalized except the
+operation counts (`alg:bounded`, `thm:explicit`, which need a cost model). The only remaining claim
+axiom is `tauShift`, used by Theorem B alone; Theorem B′, Theorem D (`decideMA_iff`) and Theorem M
+use literature axioms only (`AXIOMS.md`). Of the results added later by other sessions, `gset`,
+`swap`, `fold`, `rays`, `depth`, `reject` and (relative to a seed order) `anyclass` are formalized;
+Theorem P, `cor:Lambda`, `cor:R2`, `cor:6n4` and `prop:lowerbound` are not.
+
 ## §2 Background
 | Label | Statement | Lean | Status |
 |---|---|---|---|
