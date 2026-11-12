@@ -39,13 +39,15 @@ class Miss(Narrated):
 
         end = self.say('miss1b')
         self.play(FadeOut(items), run_time=0.4)
-        mp = VGroup(M(r'L:\ e_a \mapsto w_a, \qquad e_1 \mapsto (12,6,1)', 34, GOLD),
-                    M(r'x^{\mathsf T}U y \;=\; \chi_{Q_0}(Lx,\,Ly)', 32),
-                    M(r'L\, s_v\, L^{-1} = s_{Lv}', 32),
-                    M(r'L\, c\, L^{-1} = \Phi \ (\text{Coxeter transformation of } Q_0)', 32),
+        mp = VGroup(M(r'L:\ e_1 \mapsto (12,6,1),\ \ e_2 \mapsto (1,0,2),\ \ e_3 \mapsto (-12,-1,-20)', 30, GOLD),
+                    M(r'x^{\mathsf T}U y = \chi_{Q_0}(Lx,\,Ly):\qquad U_{12} = -58 = \chi_{Q_0}(w_1, w_2)', 30),
+                    M(r'L\, s_v\, L^{-1} = s_{Lv}', 30),
+                    M(r'L\, c\, L^{-1} = \Phi:\qquad \text{both have char. poly. } x^3 - 17x^2 - 17x + 1', 30),
                     M(r"\lambda_\pm \;\mapsto\; \text{eigenvectors of } Q_0 \ \Rightarrow\ \varphi_s \mapsto \varphi_{u(s)}", 32)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.2).next_to(arr, DOWN, buff=0.75)
-        for m_, w_ in zip(mp, [3.5, 4.5, 1.5, 3.0, 1.0]):
+            DOWN, aligned_edge=LEFT, buff=0.22).next_to(arr, DOWN, buff=0.75)
+        if mp.width > 12.8:
+            mp.scale_to_fit_width(12.8)
+        for m_, w_ in zip(mp, [4.5, 5.0, 1.8, 6.0, 1.5]):
             self.play(FadeIn(m_, shift=0.1 * RIGHT), run_time=0.6)
             self.wait(w_)
         self.until(end)
@@ -291,10 +293,15 @@ class Toolkit(Narrated):
         self.play(FadeIn(tl), FadeIn(tri), Create(ars), run_time=1.2)
         vec = M(r'[Z] = [Y] - [X]', 38, GOLD).next_to(tri, DOWN, buff=0.4)
         self.play(Write(vec), run_time=1.0)
+        self.wait(2.0)
+        exz = VGroup(T('example in our strip:', 24, MUTED),
+                     M(r'P_3 \to P_2:\quad [Z] = (0,1,2) - (0,0,1) = (0,1,1)', 34, VCOL[2])).arrange(DOWN, buff=0.15)
+        exz.next_to(vec, DOWN, buff=0.5)
+        self.play(FadeIn(exz), run_time=0.8)
         self.until(end)
 
         end = self.say('tool2')
-        self.play(FadeOut(VGroup(items, tri, ars, tl, vec)), run_time=0.5)
+        self.play(FadeOut(VGroup(items, tri, ars, tl, vec, exz)), run_time=0.5)
         sd = VGroup(T('Serre duality:', 26, GOLD), M(r'\mathrm{Hom}(X, Y[1]) \;\cong\; D\,\mathrm{Hom}(Y, \tau X)', 38)).arrange(RIGHT, buff=0.35)
         sd.move_to([0, 2.4, 0])
         self.play(FadeIn(sd), run_time=0.9)
@@ -346,7 +353,15 @@ class Toolkit(Narrated):
         self.play(FadeIn(lg[0]), run_time=0.6); self.wait(1.5)
         dpt = T('(de la Peña–Takane)', 18, MUTED).next_to(lg[1], DOWN, buff=0.08)
         self.play(FadeIn(lg[1]), FadeIn(dpt), run_time=0.6); self.wait(3.5)
-        self.play(FadeIn(lg[2]), run_time=0.6); self.wait(1.0)
+        self.play(FadeIn(lg[2]), run_time=0.6); self.wait(0.5)
+        pp = [(r'P_3', (1.25, 1.95)), (r'P_2', (0.75, 2.35)), (r'P_1', (0.38, 2.7))]
+        sdots = VGroup(*[VGroup(Dot(P(*xy), radius=0.07, color=VCOL[2 - k_]), M(nm, 24, VCOL[2 - k_]).next_to(P(*xy), RIGHT, buff=0.1))
+                         for k_, (nm, xy) in enumerate(pp)])
+        zd = VGroup(Dot(P(-0.75, 2.0), radius=0.08, color=VCOL[2]), M(r'Z = (0,1,1)', 24, VCOL[2]).next_to(P(-0.75, 2.0), LEFT, buff=0.1))
+        self.play(FadeIn(sdots), run_time=0.6)
+        self.wait(0.6)
+        self.play(FadeIn(zd, scale=1.3), run_time=0.7)
+        self.wait(2.5)
         hc = VGroup(T('anything receiving a nonzero map', 24), T('from a strip object lies in', 24), T('one of these three places', 24)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08)
         panel(hc, y=1.2)
@@ -637,7 +652,11 @@ class Stuck(Narrated):
         panel(a3, below=g_a2, buff=0.35)
         self.play(Create(asym), FadeIn(cone), LaggedStart(*[FadeIn(f, scale=1.5) for f in fam], lag_ratio=0.2), FadeIn(a3), run_time=1.6)
         self.wait(8.0)
-        dy = panel(VGroup(T('Dyer–Deodhar: such a family has simple', 22), T('roots with pairing ≤ 0  ⇒  contradiction ✗', 22, NEG)).arrange(
+        pa, pb = fam[1], fam[3]
+        link = ArcBetweenPoints(pa.get_center(), pb.get_center(), angle=-0.6, color=POS, stroke_width=3)
+        ll = M(r'(x, x\prime) > 0', 26, POS).next_to(link, RIGHT, buff=0.1)
+        self.play(Create(link), FadeIn(ll), Indicate(pa, color=POS), Indicate(pb, color=POS), run_time=1.0)
+        dy = panel(VGroup(T('Dyer–Deodhar: two simple roots', 24), T('with pairing ≤ 0 must exist', 24), T('but every pair here is > 0  ✗', 24, NEG)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08), below=a3, buff=0.3)
         self.play(FadeIn(dy), run_time=0.8)
         self.until(end)

@@ -160,7 +160,7 @@ V: The three receipt rows for the example, the companion U, and the three condit
 
 N[snd1]: Why does a receipt found this way always pass? This is the soundness theorem, and the proof is short. Call the rows of the receipt r one through r n: the coordinates, in the new basis, of c to the m applied to e one through e n. We check the three Speyer-Thomas conditions in turn.
 
-N[snd2]: Condition one. The new basis came from the standard one by reflections, so each e k is a reflection of one of the new basis vectors, up to sign. Applying c, itself a product of reflections, keeps it a root. And in the new coordinates the new basis vectors are the simple roots, so each row is a real root of the acyclic quiver.
+N[snd2]: Condition one. The new basis came from the standard one by reflections, so each e k is a reflection of one of the new basis vectors, up to sign. Applying c, itself a product of reflections, keeps it a root. And in the new coordinates the new basis vectors are the simple roots, so each row is a real root of the acyclic quiver. For instance, twelve, six, one reduces to e three in three reflections.
 
 N[snd3]: Condition two. c preserves the pairing, so the pairing of two rows equals the pairing of e a and e b, which is just the companion entry U a b. The sign test only accepts sign patterns where U a b is at most zero for every same-sign pair. In our example, the two positive rows pair to minus fifty eight.
 
@@ -184,7 +184,7 @@ N[alg2]: For this to be a real decision procedure, three things must hold. A yes
 
 N[miss1]: Suppose your quiver really is mutation-acyclic. We need at least one ordering that produces a receipt. The natural candidate is the Speyer-Thomas ordering of its c-vectors; call it a seed order. At a seed order, the companion is Q zero's Euler form in disguise. So we can translate everything back into Q zero's world: the lattice, the reflections, the Coxeter element, and the axis.
 
-N[miss1b]: Concretely, send each standard basis vector e a to the c-vector w a; in our example, e one goes to twelve, six, one. Because U is the Euler form on the c-vectors, this map turns U into Q zero's Euler matrix, reflections into reflections, and our c into Q zero's Coxeter transformation. The eigenvectors computed from B go to Q zero's eigenvectors, so our axis becomes Q zero's own axis, with the parameter rescaled.
+N[miss1b]: Concretely, send each standard basis vector e a to the c-vector w a; in our example, e one goes to twelve, six, one. Because U is the Euler form on the c-vectors, this map turns U into Q zero's Euler matrix, reflections into reflections, and our c into Q zero's Coxeter transformation; both have characteristic polynomial x cubed minus 17 x squared minus 17 x plus 1. The eigenvectors computed from B go to Q zero's eigenvectors, so our axis becomes Q zero's own axis, with the parameter rescaled.
 
 N[miss2]: Three things must go right there. The descent must not get stuck. It must stop. And the chamber where it stops must be one of the special golden ones. The third is the heart of the matter.
 
@@ -228,11 +228,11 @@ N[thm2]: In the disk, Theorem M is the reason only the axis triangles glow, and 
 
 V: Four cards: objects and shifts, triangles, Serre duality and directedness, and the four quadrants of the (p, q) plane.
 
-N[tool1]: The proof lives in the derived category of Q zero's representations, so here is the toolkit, in plain terms. Objects are representations, possibly shifted by a degree; X shifted by one is written X bracket one. Maps between objects are what the arrows in the strip record. And every nonzero map from X to Y fits into a triangle, X to Y to Z to X shifted, where on the level of vectors, Z equals Y minus X.
+N[tool1]: The proof lives in the derived category of Q zero's representations, so here is the toolkit, in plain terms. Objects are representations, possibly shifted by a degree; X shifted by one is written X bracket one. Maps between objects are what the arrows in the strip record. And every nonzero map from X to Y fits into a triangle, X to Y to Z to X shifted, where on the level of vectors, Z equals Y minus X. For example, a map from P three to P two in our strip has a cone with vector zero, one, one.
 
 N[tool2]: Two more facts. First, Serre duality: a map from X to Y shifted by one corresponds to a map from Y to tau X. Second, the strip is directed: maps only go forward, never around a cycle, and between strip objects there are maps only in degrees zero and one.
 
-N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive, a theorem of de la Peña and Takane. On the shifted strip, both are negative. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
+N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive, a theorem of de la Peña and Takane. On the shifted strip, both are negative. That cone from before, zero one one, has p negative and q positive: it is a regular representation. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
 
 **4.6 Proof of Theorem M**
 

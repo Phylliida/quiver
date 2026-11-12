@@ -56,3 +56,5 @@
 - Wrote video/grades.md (rubric M C S K H P A, 0-2 each, /14; round-1 grades + planned fixes).
 - Script: st2-4 now reference example c-vectors; move1 example; miss1b numbers; new pause beats cut2q, pf5q, halt4q.
 - Iteration 3 scene changes reviewed at 480p; final renders launched for Title, Chap2-6, CVectors, SpeyerThomas, Moves, Soundness, Miss, Strip, Toolkit, ProofM, Stuck, Walk, Halt. Chap1 card removed from ORDER.
+- Iteration 4 (round 3 of grading, user said "sure"): concrete examples: tool1/tool3 cone of P3->P2 = (0,1,1) lands in regular quadrant (p=-0.036<0<q=3.92); miss1b charpoly c = Phi = x^3-17x^2-17x+1; snd2 (12,6,1) ->s1 (2,6,1) ->s2 (2,0,1) ->s1 e3; Stuck: Dyer contradiction drawn.
+- Round 3 done: video 27:47, 83 beats audible; grades.md round 3 appended; averages corrected (9.0 -> 10.7 -> 10.9).

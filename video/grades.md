@@ -87,10 +87,23 @@ Cross-cutting problems: on-screen prose duplicates narration in most proof scene
 | Status | 1 | 1 | 2 | 2 | 1 | 2 | 0 | 9 | B− → B− | — |
 | Recap | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 12 | A− → A− | — |
 
-Chapter cards now carry their guiding question. Pause points: 3 → 6. Average section score: 9.6 → 10.8 out of 14.
+Chapter cards now carry their guiding question. Pause points: 3 → 6. Average section score: 9.0 → 10.7 out of 14 (corrected; an earlier version of this file said 9.6 → 10.8, an arithmetic slip).
 
 ## Still weakest, next candidates
 
 - **Descent cannot get stuck (C):** the α ≥ 3 argument rests on a text statement of Dyer's theorem; a picture of a canonical simple system in the rank-2 cone would carry it.
 - **Toolkit and transport (C+):** both still introduce several facts at once; each could be split around one worked object from the strip.
 - **Soundness (B−):** condition 1 has no example; showing (12,6,1) reduced to a simple root by reflections would complete it.
+
+## Round 3 (27.8-minute cut)
+
+| Section | M | C | S | K | H | P | A | Total | Round 2 → 3 | What changed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Seed order and transport | 2 | 2 | 1 | 2 | 1 | 2 | 0 | 10 | C+ → B | every transport identity now has a check on the example: e₁ ↦ (12,6,1); U₁₂ = −58 = χ(w₁, w₂); c and Φ share x³ − 17x² − 17x + 1 |
+| Toolkit | 1 | 2 | 2 | 2 | 1 | 1 | 0 | 9 | C+ → B− | worked object: the cone of P₃ → P₂ has class (0,1,1), plotted with P₁, P₂, P₃; it lands in the regular quadrant (p < 0 < q) |
+| Descent cannot get stuck | 1 | 2 | 2 | 2 | 1 | 1 | 0 | 9 | C → B− | the Dyer contradiction is drawn: two family roots linked with pairing > 0 against "simple roots must pair ≤ 0" |
+| Soundness | 1 | 2 | 2 | 2 | 1 | 1 | 0 | 9 | B− → B− | condition 1 example added: (12,6,1) → s₁ → (2,6,1) → s₂ → (2,0,1) → s₁ → e₃. Round 2 had already credited C, so the score holds; density and no question still cost points |
+
+All other sections unchanged from round 2. No section is below B− now. Average: 10.7 → 10.9 out of 14.
+
+What still costs points across the video: on-screen text in the proof scenes still restates much of the narration (H = 1 in eleven sections), and sections without a question or pause score 0 on A.

@@ -307,15 +307,19 @@ class Soundness(Narrated):
             return g
 
         end = self.say('snd2')
-        c1 = cond('1', 'real roots', M(r'e_k = \pm\,(\text{reflections})(\gamma_j),\quad c \in W', 32), 2.2)
+        c1 = cond('1', 'real roots', M(r'e_k = \pm\,(\text{reflections})(\gamma_j),\quad c \in W', 32), 2.3)
         self.play(FadeIn(c1, shift=0.1 * RIGHT), run_time=0.8)
         self.wait(9.0)
         k1 = T('new basis = simple roots  ⇒  rows are real roots', 24).next_to(c1, DOWN, buff=0.12).align_to(c1[1], LEFT)
         self.play(FadeIn(k1), run_time=0.6)
+        self.wait(2.5)
+        ch1 = M(r'(12,6,1) \xrightarrow{s_1} (2,6,1) \xrightarrow{s_2} (2,0,1) \xrightarrow{s_1} e_3\ \checkmark', 30, POS)
+        ch1.next_to(k1, DOWN, buff=0.12).align_to(k1, LEFT)
+        self.play(FadeIn(ch1), run_time=0.8)
         self.until(end)
 
         end = self.say('snd3')
-        c2 = cond('2', 'same sign  ⇒  pairing ≤ 0', M(r'(r_a, r_b) = (e_a, e_b)_U = U_{ab}', 32), 0.4)
+        c2 = cond('2', 'same sign  ⇒  pairing ≤ 0', M(r'(r_a, r_b) = (e_a, e_b)_U = U_{ab}', 32), 0.05)
         self.play(FadeIn(c2, shift=0.1 * RIGHT), run_time=0.8)
         self.wait(6.5)
         st_ = VGroup(T('sign test:', 24, MUTED), M(r'U_{ab} \le 0', 30)).arrange(RIGHT, buff=0.2).next_to(c2, DOWN, buff=0.12).align_to(c2[1], LEFT)
@@ -326,7 +330,7 @@ class Soundness(Narrated):
         self.until(end)
 
         end = self.say('snd4')
-        c3 = cond('3', 'product = Coxeter element', M(r's_{r_1}\cdots s_{r_n} = \theta\, c\, \theta^{-1} = s_1\cdots s_n', 32), -1.5)
+        c3 = cond('3', 'product = Coxeter element', M(r's_{r_1}\cdots s_{r_n} = \theta\, c\, \theta^{-1} = s_1\cdots s_n', 32), -1.8)
         self.play(FadeIn(c3, shift=0.1 * RIGHT), run_time=0.8)
         self.wait(7.0)
         sw = VGroup(T('negative before positive:', 24, MUTED), M(r'U_{ab} = 0 \Rightarrow \text{commute}', 30)).arrange(
@@ -338,7 +342,7 @@ class Soundness(Narrated):
         self.until(end)
 
         end = self.say('snd5')
-        self.play(FadeOut(VGroup(c1, k1, c2, st_, ex, c3, sw, ex3)), run_time=0.5)
+        self.play(FadeOut(VGroup(c1, k1, ch1, c2, st_, ex, c3, sw, ex3)), run_time=0.5)
         fin = VGroup(T('Speyer–Thomas  ⇒  a seed with c-vectors r₁, …, rₙ', 28),
                      VGroup(T('Nakanishi–Zelevinsky:', 26, MUTED),
                             M(r'b^t_{ab} = \chi(r_b, r_a) - \chi(r_a, r_b)', 36),
