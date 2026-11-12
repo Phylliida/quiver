@@ -87,3 +87,16 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - Descent agent DONE (report saved by parent to docs/moonshots/descent/REPORT.md): Thm H' depth potential (steps <= total depth of c-vectors rel. axis chamber), T(B) <= (n(1+beta))^{6n^4}, Thm L lower bound (beta-2)/2 for plain descent on (2,k,k+2), accelerated descent (periodic runs), n+1 rejection rule decides c9, c4 NO. Window agent launched (2nd slot; classes still running). Queue: forks.
 - Classes agent DONE (REPORT.md extracted from NOTES.md): one descent at any class + one period walk decides (proved, same inputs as B'); R2 (n+1 stuck/zero grid values at ONE class) => NO without Thm M; transport = symplectic transvections T_x = I + e_x b_x; helix hypothesis FALSE (n>=3); local formula for lambda_+ under flips; selection = fixed-point 'cut form of own sign vector' (SIGNPASS, in NP, poly for bounded treewidth; uniqueness + iteration conjectured, 328/328); polydecide prototype ~flat in #classes (n=13, 3072 classes: 3.6 s). Forks agent launched (2nd slot with window).
 - Window agent DONE (REPORT.md extracted): Thm W: G(sigma) from lambda_+- alone; certify at m=0 for theta in G (drops Gelfand window + spectral gap, mod Thm M/H5); Neville-M branch-and-bound candidates; caps rule rejects all test NO inputs; filter coverage table. Forks agent STOPPED (usage limit) - resume from docs/moonshots/forks/NOTES.md.
+
+## 2026-11-12 overnight plan (user back at noon)
+- Slot 1: forks agent (resume from docs/moonshots/forks/NOTES.md). Slot 2: proof-audit agent for descent/classes/window
+  reports (writes docs/moonshots/audit/AUDIT.md). Max 2 agents at a time.
+- Me: integrate proved pieces into mutation_acyclic.py, keeping "always YES/NO":
+  (a) orders = one per class of Lambda(B) (Cor 7.4), Lambda empty => NO;
+  (b) 3-vertex BBH filter + 4-vertex subquiver filter (BMR);
+  (c) Coxeter-polynomial candidate filter (window agent's Neville-M branch-and-bound), n <= 5 by default;
+  (d) round-robin descents over (class, s) with doubling budgets + n+1 rejection rule per order.
+  Validate vs stored results + rank-5 hard cases; then Rust integration (agent) once Python reference is final.
+- mutation_acyclic.py: new default orders='auto' (_decide_auto): Lambda classes, BBH 3-subquiver filter, interleaved descents + n+1 rule, late 4-subquiver + Coxeter-candidate filters. Selftest 49/49; c4, c9, [0,1,-1,1,2,-2,2,-1,-2,-1] NO in <0.2 s. Validation: docs/moonshots/integration/validate_auto.out
+- Citation check by compiling sources: Neville Def 2.24, 5.1, Lemma 4.7, 5.8, 5.11, Thm 1.1, Prop 3.21 (Markov formula; window agent said 3.23 - wrong), Cor 6.6-6.8 OK; FN Thm 2.14, 2.16, Def 5.2, 14.1, Thm 14.3, Cor 14.10, Alg 14.12 OK.
+- validate_auto: 619 quivers (419 stored + 20 hard r5 + 180 random n=5..7 vs Rust full search), 0 real disagreements (2 Rust timeouts decided by auto: NO Lambda empty, YES certified); auto tsum 34 s, tmax 3.8 s. Writeup Lemma lem:reject + Remark rem:auto filled.

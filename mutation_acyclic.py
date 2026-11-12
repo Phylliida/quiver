@@ -615,6 +615,13 @@ def st_ok(U, eps):
 
 def descent(od, s, N_cap, E_cap):
     """exact greedy height descent towards s lam_+ + lam_-/s. -> (kind, Gamma rows), kind in obtuse, stuck, zero, cap."""
+    g = descent_gen(od, s, N_cap, E_cap, None)
+    while True:
+        try: next(g)
+        except StopIteration as e: return e.value
+
+def descent_gen(od, s, N_cap, E_cap, chunk):
+    """generator form of descent(): yields after every `chunk` steps (never if chunk is None) and returns (kind, G)."""
     R = od.R; n = od.n; S = sym(od.U); a, b = s.numerator, s.denominator
     Phi = [R.reduce(padd(pscale(od.lp[k], a * a), pscale(od.lm[k], b * b))) for k in range(n)]
     G = identity(n); Hs = [Phi[i] for i in range(n)]; sg = [1] * n
@@ -648,6 +655,7 @@ def descent(od, s, N_cap, E_cap):
             if k != i: Gs[i][k] = e * (Gs[i][k] - al * Gs[j][k]); Gs[k][i] = Gs[i][k]
         steps += 1
         if max(abs(x) for x in v) > E_cap: return 'cap', G
+        if chunk and steps % chunk == 0: yield steps
     return 'cap', G
 
 def gram(U, G):
@@ -867,6 +875,208 @@ def uniform_caps(n, beta):
     return n * (1 + R) ** n, factorial(n) * R ** n
 
 
+# ======================================================================================================================
+# Theorem P orders and rigorous NO filters (writeup Section 7, Corollary 7.4)
+# ======================================================================================================================
+
+def chordless_cycles(B):
+    """chordless cycles (length >= 3) of the underlying simple graph, each as a vertex list in traversal order."""
+    n = len(B); out = []
+    for k in range(3, n + 1):
+        for S in itertools.combinations(range(n), k):
+            if any(sum(1 for b in S if b != a and B[a][b]) != 2 for a in S): continue
+            cyc = [S[0]]; prev = None
+            while len(cyc) < k:
+                nxt = [b for b in S if B[cyc[-1]][b] and b != prev and b not in cyc]
+                if not nxt: break
+                prev = cyc[-1]; cyc.append(nxt[0])
+            if len(cyc) == k and B[cyc[-1]][cyc[0]]: out.append(cyc)
+    return out
+
+def in_lambda(B, order, cycles=None):
+    """order in Lambda(B): every chordless cycle has winding number 1 (oriented, traversed along its arrows) or 0."""
+    pos = {v: i for i, v in enumerate(order)}
+    for cyc in (chordless_cycles(B) if cycles is None else cycles):
+        k = len(cyc); edges = [(cyc[i], cyc[(i + 1) % k]) for i in range(k)]
+        w = sum(1 for a, b in edges if B[a][b] > 0 and pos[a] > pos[b]) - sum(1 for a, b in edges if B[a][b] < 0 and pos[a] < pos[b])
+        fwd = all(B[a][b] > 0 for a, b in edges); bwd = all(B[a][b] < 0 for a, b in edges)
+        if w != (1 if fwd else -1 if bwd else 0): return False
+    return True
+
+def _orientation_key(B, lam):
+    n = len(B); pos = {v: i for i, v in enumerate(lam)}
+    return tuple(sorted((v, w) for v in range(n) for w in range(n) if B[v][w] and pos[v] < pos[w]))
+
+def _lambda_element(B, cycles):
+    """one order in Lambda(B), or None: insert vertices one at a time into a cyclic order, pruning as soon as a
+    chordless cycle with all its vertices placed has the wrong winding number (it depends only on their cyclic order)."""
+    n = len(B); order = []; seen = set(); queue = [0]
+    while len(order) < n:                                   # BFS order, so that cycles close early
+        if not queue: queue = [min(v for v in range(n) if v not in seen)]
+        v = queue.pop(0)
+        if v in seen: continue
+        seen.add(v); order.append(v); queue += [w for w in range(n) if B[v][w] and w not in seen]
+    closes = {k: [c for c in cycles if order[k] in c and all(order.index(x) <= k for x in c)] for k in range(n)}
+    def rec(k, cyc):
+        if k == n: return cyc
+        v = order[k]
+        for pos in range(1, len(cyc) + 1):
+            c2 = cyc[:pos] + [v] + cyc[pos:]
+            if all(in_lambda(B, [x for x in c2 if x in c], [c]) for c in closes[k]):
+                r = rec(k + 1, c2)
+                if r: return r
+        return None
+    return rec(1, [order[0]])
+
+def lambda_classes(B, brute_force_max=8):
+    """one linear order from each class of Lambda(B) under exchanges of adjacent vertices not joined by an arrow
+    (a class = the acyclic orientation the order induces). Empty iff B has no totally proper cyclic ordering.
+    n <= brute_force_max: enumerate all (n-1)! cyclic orders. Larger n: find one element by pruned insertion, then
+    generate the rest by source-to-sink flips; this is complete because acyclic orientations with the same
+    circulation around every cycle are connected by such flips (Pretzel 1986), and the winding numbers fix the
+    circulations."""
+    n = len(B); cycles = chordless_cycles(B)
+    if n <= brute_force_max:
+        seen = {}
+        for rest in itertools.permutations(range(1, n)):
+            o = (0,) + rest
+            if not in_lambda(B, o, cycles): continue
+            for r in range(n):
+                lam = o[r:] + o[:r]; seen.setdefault(_orientation_key(B, lam), lam)
+        return sorted(seen.values())
+    lam0 = _lambda_element(B, cycles)
+    if lam0 is None: return []
+    lam0 = tuple(lam0); seen = {_orientation_key(B, lam0): lam0}; stack = [lam0]
+    while stack:
+        lam = stack.pop(); pos = {v: i for i, v in enumerate(lam)}
+        for x in lam:                                       # x a source of the orientation: no neighbour before it
+            if all(pos[w] > pos[x] for w in range(n) if B[x][w]):
+                rest = [v for v in lam if v != x]; new = tuple(rest + [x]); key = _orientation_key(B, new)
+                if key not in seen: seen[key] = new; stack.append(new)
+    return sorted(seen.values())
+
+def bbh_mutation_cyclic(B3):
+    """3-vertex quiver mutation-cyclic? (Beineke-Bruestle-Hille: cyclic, all weights >= 2, Markov constant <= 4)."""
+    x, y, z = B3[0][1], B3[1][2], B3[2][0]
+    if not ((x > 0 and y > 0 and z > 0) or (x < 0 and y < 0 and z < 0)): return False
+    x, y, z = abs(x), abs(y), abs(z)
+    return min(x, y, z) >= 2 and x * x + y * y + z * z - x * y * z <= 4
+
+def subquiver_filter(B, sizes=(3,)):
+    """a full subquiver that is not mutation-acyclic (then neither is B, by [BMR]); -> (vertices, how) or None.
+    Size 3 uses the Beineke-Bruestle-Hille criterion; larger sizes use decide() recursively."""
+    n = len(B)
+    for k in sizes:
+        if k >= n: continue
+        for S in itertools.combinations(range(n), k):
+            Bs = [[B[i][j] for j in S] for i in S]
+            if k == 3:
+                if bbh_mutation_cyclic(Bs): return S, 'Markov triangle (BBH)'
+            elif is_connected(Bs) and not is_acyclic(Bs):
+                if decide(Bs, orders='auto', verify=False).answer == 'NO': return S, 'decided NO'
+    return None
+
+def _det_int(A):
+    A = [r[:] for r in A]; n = len(A); sgn = 1; prev = 1
+    for k in range(n - 1):
+        if A[k][k] == 0:
+            for i in range(k + 1, n):
+                if A[i][k]: A[k], A[i] = A[i], A[k]; sgn = -sgn; break
+            else: return 0
+        for i in range(k + 1, n):
+            for j in range(k + 1, n): A[i][j] = (A[i][j] * A[k][k] - A[i][k] * A[k][j]) // prev
+        prev = A[k][k]
+    return sgn * A[n - 1][n - 1]
+
+def coxeter_candidates(f, node_budget=300000):
+    """connected acyclic quivers with Coxeter polynomial f (Lemma candidate), by branch and bound on Neville's
+    formula M_Q = n - a_1 = sum_{i<j} b_ij P_ij (P = (I - N)^-1, topological labels). -> list, or None if the
+    node budget runs out (then the filter is inconclusive)."""
+    n = len(f) - 1; Mval = n - f[n - 1]; pts = [1, -1, 2, -2, 3]
+    vals = [sum(c * x ** i for i, c in enumerate(f)) for x in pts]
+    pairs = [(i, j) for j in range(1, n) for i in range(j - 1, -1, -1)]
+    b = [[0] * n for _ in range(n)]; P = [[int(i == j) for j in range(n)] for i in range(n)]; out = []; nodes = [0]
+    def test():
+        Bq = [[(b[i][j] if i < j else -b[j][i]) if i != j else 0 for j in range(n)] for i in range(n)]
+        if not is_connected(Bq): return False
+        U = companion(Bq, list(range(n)))
+        if any(_det_int([[x * U[i][j] + U[j][i] for j in range(n)] for i in range(n)]) != v for x, v in zip(pts, vals)): return False
+        return fl_adjugate(coxeter(U))[0] == list(f)
+    def rec(idx, msum):
+        nodes[0] += 1
+        if nodes[0] > node_budget: raise OverflowError
+        if idx == len(pairs):
+            if msum == Mval and test(): out.append(tuple(b[i][j] for i in range(n) for j in range(i + 1, n)))
+            return
+        i, j = pairs[idx]; base = sum(P[i][k] * b[k][j] for k in range(i + 1, j)); w = 0
+        while msum + w * (w + base) <= Mval:
+            b[i][j] = w; P[i][j] = w + base; rec(idx + 1, msum + w * (w + base)); w += 1
+        b[i][j] = 0; P[i][j] = 0
+    try: rec(0, 0)
+    except OverflowError: return None
+    return out
+
+def _order_task(od, s, N_cap, E_cap, chunk):
+    """descent at (order, s) in chunks, then the axis walk. Returns ('cert', cert) | ('bad', why) | ('cap', None).
+    'bad' outcomes cannot occur at a seed order for generic s (Lemma nostuck, Prop descent, Cor slicechamber, proofs
+    of Theorems B' and D), and at most n values of s^2 are non-generic (Lemma transport(c))."""
+    kind, G = yield from descent_gen(od, s, N_cap, E_cap, chunk)
+    if kind == 'cap': return 'cap', None
+    if kind != 'obtuse': return 'bad', kind
+    cert = walk(od, G, s)
+    return ('cert', cert) if cert else ('bad', 'walk')
+
+def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
+    """Corollary 7.4 version: orders = one per class of Lambda(B), interleaved descents, the n+1 rejection rule,
+    and rigorous NO filters. Always terminates; YES is certified, NO rests on Theorems D and P."""
+    n = len(B); beta = max(abs(x) for r in B for x in r)
+    stats = dict(classes=0, unit=0, none=0, wild=0, tasks=0, rejected_orders=0, steps=0)
+    def done(ans, why, cert=None):
+        return Result(ans, why, cert, stats=stats, seconds=time.time() - t0)
+    cls = lambda_classes(B); stats['classes'] = len(cls)
+    if not cls: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])')
+    sub = subquiver_filter(B, (3,))
+    if sub: return done('NO', 'full subquiver on %s is not mutation-acyclic (%s; [BMR])' % (list(sub[0]), sub[1]))
+    N_cap, E_cap = uniform_caps(n, beta)
+    unit = False; tasks = []; bad = {}
+    for o in cls:
+        od = ExactOrder(B, o); stats[od.type] += 1
+        if od.type == 'unit': unit = True
+        if od.type != 'wild': continue
+        for s in od.grid():
+            tasks.append((o, od, s, _order_task(od, s, N_cap, E_cap, chunk))); stats['tasks'] += 1
+    late_done = False
+    while tasks:
+        nxt = []
+        for o, od, s, g in tasks:
+            if bad.get(o, 0) > n: continue                       # order already rejected (n+1 rule)
+            try:
+                next(g); stats['steps'] += chunk; nxt.append((o, od, s, g))
+            except StopIteration as e:
+                res, val = e.value
+                if res == 'cert':
+                    val['path'], val['path_end'] = mutation_path(B, val)
+                    return done('YES', 'certificate at order %s, s = %s' % (od.order, s), val)
+                if res == 'bad':
+                    bad[o] = bad.get(o, 0) + 1
+                    if bad[o] == n + 1: stats['rejected_orders'] += 1
+        tasks = [t for t in nxt if bad.get(t[0], 0) <= n]
+        if tasks and not late_done and stats['steps'] >= late_filters_after:
+            late_done = True
+            if n >= 5:
+                sub = subquiver_filter(B, (4,))
+                if sub: return done('NO', 'full subquiver on %s is not mutation-acyclic (%s; [BMR])' % (list(sub[0]), sub[1]))
+            if n <= 5:
+                cands = coxeter_candidates(ExactOrder(B, cls[0]).f)
+                if cands == []:
+                    return done('NO', 'no connected acyclic quiver has the Coxeter polynomial of Lambda(B) (Lemma candidate)')
+    if unit and beta <= 2:
+        fs = finite_search(B)
+        if fs:
+            return done('YES', 'finite mutation class with an acyclic quiver', dict(kind='mutation-path', path=fs[0], acyclic=fs[1]))
+    return done('NO', 'no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)')
+
+
 class Result:
     def __init__(self, answer, reason, certificate=None, components=None, stats=None, seconds=None):
         self.answer, self.reason, self.certificate = answer, reason, certificate
@@ -891,6 +1101,7 @@ def _decide_connected(B, orders):
     if is_acyclic(B):
         return Result('YES', 'the quiver is acyclic', dict(kind='acyclic-input', acyclic=[list(r) for r in B]),
                       seconds=time.time() - t0)
+    if orders == 'auto': return _decide_auto(B, t0)
     beta = max(abs(x) for r in B for x in r)
     N_cap, E_cap = uniform_caps(n, beta)
     if orders == 'all': ords = itertools.permutations(range(n))
@@ -923,11 +1134,15 @@ def _decide_connected(B, orders):
     return Result('NO', why, stats=stats, seconds=time.time() - t0)
 
 
-def decide(B, orders='all', verify=True):
+def decide(B, orders='auto', verify=True):
     """Decide mutation-acyclicity of the quiver B (skew-symmetric integer matrix) exactly; always 'YES' or 'NO'.
 
-    orders='all' (default) gives the guaranteed decision. orders='proper' (rotations of proper cyclic orderings) is
-    faster, but its NO answers rely on Conjecture P of the write-up."""
+    orders='auto' (default) gives the guaranteed decision fastest: one order per class of Lambda(B) (writeup
+    Theorem P, Corollary 7.4), interleaved descents with the n+1 rejection rule, and rigorous NO filters (Lambda(B)
+    empty; mutation-cyclic full subquivers [BBH, BMR]; Coxeter-polynomial candidates). orders='all' tries all n!
+    orders (guaranteed, slower). orders='proper' (rotations of cyclic orders in which every vertex is proper at once)
+    is a heuristic: its NO answers are not proved.
+    """
     B = [list(map(int, r)) for r in B]; check_skew(B); t0 = time.time()
     comps = components(B)
     if len(comps) == 1:
@@ -935,7 +1150,7 @@ def decide(B, orders='all', verify=True):
         if verify and r.answer == 'YES':
             ok, msg = verify_certificate(B, r.certificate); assert ok, msg
         return r
-    if orders not in ('all', 'proper'): raise ValueError('explicit orders are only supported for connected quivers')
+    if orders not in ('all', 'proper', 'auto'): raise ValueError('explicit orders are only supported for connected quivers')
     results = []
     for comp in comps:
         Bc = [[B[i][j] for j in comp] for i in comp]
@@ -1042,8 +1257,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Decide whether a quiver is mutation-acyclic (exact, always terminates).')
     ap.add_argument('matrix', nargs='?', help='skew-symmetric matrix, e.g. "[[0,1,-2],[-1,0,1],[2,-1,0]]"')
     ap.add_argument('--upper', help='upper-triangle entries b_12,b_13,...,b_{n-1,n} (comma separated)')
-    ap.add_argument('--orders', choices=('all', 'proper'), default='all',
-                    help="'all' (default, guaranteed) or 'proper' (faster; NO answers rely on Conjecture P)")
+    ap.add_argument('--orders', choices=('auto', 'all', 'proper'), default='auto',
+                    help="'auto' (default; guaranteed, Theorem P classes + filters), 'all' (guaranteed, all n! orders) or 'proper' (heuristic)")
     ap.add_argument('--json', action='store_true', help='print the result as JSON')
     ap.add_argument('--selftest', action='store_true', help='run the self-test')
     a = ap.parse_args(argv)
