@@ -16,3 +16,8 @@ writeup/*.aux
 writeup/*.log
 writeup/*.out
 writeup/*.toc
+video/voices/
+video/media/
+video/audio/test/
+video/*.log
+video/scenes/__pycache__/

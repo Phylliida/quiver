@@ -1,0 +1,34 @@
+# Axioms
+
+`#print axioms` on any theorem lists the axioms it uses (see `Tests/Axioms.lean`). Besides Lean's
+three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) the project has the following.
+All of them are statements about concrete integer matrices (no opaque types). Each one is compared
+with its source below.
+
+## Literature (`QuiverMutation/Axioms/Literature.lean`)
+
+| Axiom | Source | Used by |
+|---|---|---|
+| `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), completeness (`only if` half) |
+| `exchange_eq_cT_mul_mul_c` | `B^t = C_tᵀ B⁰ C_t`: [ST, Thm 7.2] for acyclic `B⁰` (writeup Thm 2.2(b)); Nakanishi–Zelevinsky + sign-coherence in general | soundness, completeness |
+| `realRoot_nonneg_or_nonpos` | Kac, *Infinite dimensional Lie algebras*, §1.3, §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4 | completeness of the root test only |
+
+How they were checked:
+* `speyerThomas`: the statement was compared word by word with the LaTeX source of [ST] §1.3. The
+  conventions were compared too: the category `S` (§2.1: `Ext¹(S_i,S_j)` of dimension `b⁰_ij` for
+  `i < j`), the mutation rule (§3; `[a]₋[b]₋ = [-a]₊[-b]₊`) and Example 3.1, which matches
+  `Seed.mutate`.
+* All three were tested numerically (`Tests/Sanity.lean`): the NZ formula, the `only if` half of
+  `speyerThomas`, and sign-coherence of real roots held on 1750 random seeds of 9 initial quivers of
+  ranks 2–5 (Dynkin, affine, wild). The array code in that test is cross-checked against the Lean
+  definitions (`crossCheck`).
+
+## Claims of the writeup (`QuiverMutation/Axioms/Claims.lean`)
+
+| Axiom | Source | Status |
+|---|---|---|
+| `smallSeed` | writeup Theorem D + Lemma `caps` + Theorem A (derivation in the file's docstring) | **ours, unrefereed**; depends on Theorem M |
+
+`smallSeed` is only used for the completeness of the decision procedure (`decideMA_iff`, `⇐`).
+Every soundness result (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the
+example `B33_mutationAcyclic`) is independent of it.

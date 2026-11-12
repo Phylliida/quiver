@@ -1109,3 +1109,9 @@ Proof sketch (all steps checked once; needs careful write-up):
   sigma = swap 1 2) kernel-checked by `decide +kernel` in seconds; axioms: cert33_check none beyond std; B33_mutationAcyclic uses ST+NZ;
   B33_mutationAcyclic' axiom-free via known sequence [1,2,0,3,1]. Tests/Axioms.lean prints axiom deps.
 - Next: Axioms/Claims.lean (smallSeed, our claim from Thm D + caps), Decide.lean (decideMA over cert box, correctness).
+- DONE: Axioms/Claims.lean (smallSeed + derivation note; maxAbs, certBound), Decide.lean (intBox/matBox computable, certSearch K B,
+  decideMA = certSearch certBound, mutationAcyclic_of_decideMA, exists_small_certificate, decideMA_iff). Tests/Decide.lean: certSearch 1
+  runs on rank-2 examples (true/true/false). Root module QuiverMutation.lean; full lake build clean; no sorry/native_decide.
+- IDEA (next): prove exchange_eq_cT_mul_mul_c from speyerThomas + Kac: sign-coherence of c-vectors (ST => roots, Kac => sign) and
+  NZ induction: if column k of C_t is eps-signed, C' = C F_eps, F_eps = J_k + row k [eps b_kj]_+ (j != k), and mu_k(B) = F^T B F
+  for skew B. Then literature axioms = ST + Kac only.

@@ -49,7 +49,7 @@ print('rho', rho, 'y+', yp, 'y-', ym, 'S(y+,y+)', sf(yp, yp))
 # BFS chambers from the fundamental simple system
 start = (tuple((1,0,0)), tuple((0,1,0)), tuple((0,0,1)))
 seen = {frozenset(start): start}; frontier = [start]; depth = {frozenset(start): 0}
-MAXD = 9
+MAXD = 12
 while frontier:
     nf = []
     for P in frontier:
@@ -85,7 +85,7 @@ axis_pts = [axis_point(u) for u in us]
 chambers = []
 for k, P in seen.items():
     verts = [ideal_vertex(P[0], P[1]), ideal_vertex(P[1], P[2]), ideal_vertex(P[0], P[2])]
-    on_axis = any(chamber_contains(P, x) for x in axis_pts)
+    on_axis = False
     chambers.append(dict(simple=[list(p) for p in P], verts=verts, acyclic=tri_ok(P), on_axis=on_axis, depth=depth[k]))
 print('acyclic chambers', sum(c['acyclic'] for c in chambers), 'on axis', sum(c['on_axis'] for c in chambers),
       'on-axis & not acyclic', sum(c['on_axis'] and not c['acyclic'] for c in chambers))

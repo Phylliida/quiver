@@ -1,0 +1,50 @@
+# Lean formalization of "Deciding mutation-acyclicity of quivers via the Coxeter axis"
+
+Formalization of `../writeup/acyclicity.tex`. The gnarly parts are axioms for now (`AXIOMS.md`),
+and the plan is to replace them by proofs over time (`ROADMAP.md`).
+
+## Build
+
+```
+export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin:$PATH
+lake build                          # the library
+lake env lean Tests/Axioms.lean     # axioms used by the main theorems
+lake env lean Tests/Sanity.lean     # numerical checks of the conventions behind the axioms
+```
+Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
+`~/math/GraphIsomorphismLog2` so that Mathlib does not need to be rebuilt.
+
+## Main results
+
+| Lean | Writeup | Axioms used |
+|---|---|---|
+| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | `speyerThomas`, `exchange_eq_cT_mul_mul_c` |
+| `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | `check_complete`: `realRoot_nonneg_or_nonpos` |
+| `cert33_check`, `B33_mutationAcyclic` | Example §3.3, kernel-checked | `speyerThomas`, `exchange_eq_cT_mul_mul_c` |
+| `decideMA`, `decideMA_iff` | Theorem D (decidability) | all, including the claim `smallSeed` |
+
+## Files
+
+* `Basic.lean`: exchange matrices, mutation (an involution), relabelling, acyclic, mutation-acyclic.
+* `Seeds.lean`: extended exchange matrices `(B; C)`, `seedOf B⁰ ks`, `c`-vectors.
+* `Roots.lean`: companions `U(B, σ)`, `cartan`, reflections, real roots (`IsRealRoot`), `coxeter`.
+* `Axioms/Literature.lean`, `Axioms/Claims.lean`: the axioms.
+* `Certificate.lean`: certificates and Theorem A (direct form).
+* `Checker.lean`: the Boolean checker, root descent, soundness and completeness.
+* `Decide.lean`: the decision procedure (bounded certificate search) and Theorem D.
+* `Examples.lean`: the §3.3 certificate.
+
+## Representation
+
+Everything is concrete: `Mat n = Matrix (Fin n) (Fin n) ℤ`. A quiver is a skew-symmetric `B` with
+`B i j > 0` arrows `i → j`. The positive part is `pos x = max x 0`. A seed is the pair `(B, C)`
+reached from `(B⁰, I)` by mutating the extended matrix. Real roots of `B⁰` form the smallest set
+that contains the `e_i` and is closed under the simple reflections `s_i(x) = x - (e_i, x) e_i` of
+`cartan B⁰` (`2` on the diagonal, `-|b_ij|` off it).
+
+A *certificate* for `B` is `(B⁰, r, σ)`: an upper labelled acyclic `B⁰` and vectors `r 0, …, r (n-1)`,
+listed positives first, with `r a` attached to vertex `σ a` of `B`. It is valid if the `r a`
+satisfy the Speyer–Thomas conditions for `B⁰` and `B(σ a, σ b) = r aᵀ B⁰ r b`. The writeup's
+`(σ, Γ, m, C)` converts to this form: `B⁰` is `Q_Γ` relabelled topologically, and the `r a` are the
+rows of `C` in that labelling, with the global sign chosen so that positive rows come first (see
+`Examples.lean`).
