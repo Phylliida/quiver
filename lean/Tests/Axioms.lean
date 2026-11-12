@@ -30,3 +30,5 @@ open QuiverMutation
 #print axioms QuiverMutation.smallSeed_finite
 #print axioms QuiverMutation.DerivedModel.gstar
 #print axioms QuiverMutation.gset
+#print axioms QuiverMutation.Depth.depth_bound
+#print axioms QuiverMutation.Depth.rays

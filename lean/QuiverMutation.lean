@@ -64,3 +64,6 @@ import QuiverMutation.Dominance
 import QuiverMutation.Gstar
 import QuiverMutation.Gset
 import QuiverMutation.Swap
+import QuiverMutation.Depth
+import QuiverMutation.Rays
+import QuiverMutation.DepthDescent

@@ -72,7 +72,10 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | Label | Statement | Lean | Status |
 |---|---|---|---|
 | `lem:gset` | which exponents certify | `gset` (+ `reachable_isRealRoot`, `dot_coxPow`, `pattern_smul`): for a basis reached by moves with triangular Gram matrix and `θλ₊+λ₋ > 0` on it, the rows of `C_m` have the sign of `θρ^{2m}λ₊(e_k)+λ₋(e_k)` and `Certify` succeeds at `m` iff `StOk` holds for that pattern up to sign. (The interval structure of `G(σ)` is not stated.) | P (`speyerThomas`-free; Kac) |
-| `lem:fold`, `lem:rays`, `thm:depth`, `cor:6n4`, `prop:lowerbound` | depth bound for the descent | — | not formalized |
+| `lem:fold` | depth increases under folding | `Depth.fold` (standard positive system; depth `dp` = least length of a word sending a root out of `Δ⁺`) | P (no axioms) |
+| `lem:rays` | depth along rays | `Depth.rays` — proved **without Dyer's canonical roots**: root sequence `e₀ = x'`, `e₁ = y`, `e_{k+2} = αe_{k+1} - e_k`, sign lemmas for the recurrence (`rec_pos`, `rec_neg`) and finiteness of inversion sets (`invW_finite`) | P (no axioms) |
+| `thm:depth` | depth bound for the greedy descent | `Depth.depth_step` (each greedy step `GStep` lowers `D = Σ dp_P(γ_i)`), `depth_bound` (at most `D(Γ₀) - n` steps), `dp_le_ht`; stated in the frame of the acyclic quiver with `P = WPos B w₀` (transport of the greedy rule from the order frame not stated) | P (no axioms) |
+| `cor:6n4`, `prop:lowerbound` | improved runtime exponent; lower bound on a family | — | not formalized |
 | `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
 | `thm:P`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — (needs cyclic orderings of Fomin–Neville and [Ne, Lemma 4.7]) | not formalized |
 | `lem:reject`, `prop:anyclass`, `cor:R2` | rejection rule, any class of `Λ(B)` | — | not formalized |

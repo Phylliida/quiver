@@ -1488,3 +1488,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - (extra) NOW: Gset.lean: lem:gset (which exponents certify) + reachable_isRealRoot (extracted from theoremA).
 - DONE Gset.lean (lem:gset, no axioms). PROGRESS lists later writeup additions (depth, Theorem P, reject/anyclass) as not formalized. NOW: lem:swap.
 - DONE Swap.lean (lem:swap).
+- (extra, 03:30) NOW: depth bound (lem:fold, lem:rays, thm:depth). Stage 1: Depth.lean standard frame: dp via Nat.find, r_i permutes Delta+ minus e_i, lem:fold.
+- DONE stage 1 (Depth.lean: dp, r_nonneg_of_ne, fold). Stage 2 plan (rays without Dyer): sequence e0=x', e1=y, e_{k+2}=alpha e_{k+1}-e_k (real roots, e2=x); recurrence sign lemmas A (phi increasing from k>=1) and B (+ at 0, - at 2 => - for all k>=2); finiteness of inversion sets => contradiction; last-letter argument.
+- DONE stage 2 (Rays.lean: lem:rays). Stage 3: DepthDescent.lean: GStep (greedy), dpP via w0^-1, depth_step (D drops), chain bound.
+- DONE stage 3 (DepthDescent.lean: GStep, depth_step, depth_bound, dp_le_ht). All axiom-free.
