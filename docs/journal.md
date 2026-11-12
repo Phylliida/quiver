@@ -1504,3 +1504,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE AnyClass.lean (prop:anyclass relative to a seed order; rot_gram = FN Prop 4.4).
 - FIX: AnyClass built only under lake env lean (autoImplicit differs); fixed, full lake build green. Lesson: always check with lake build before committing.
 - DONE DepthOrder.lean (depth_order, gstep_transport).
+- CAVEAT (03:55): zbMATH review of dlPT90 (MaRDI Q1262929): theorem for BIPARTITE Delta. General k[Delta] statement only in LdlP survey (citing DR81 unchecked + dlPT90). Docs/writeup updated accordingly.
