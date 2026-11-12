@@ -1438,3 +1438,6 @@ Proof sketch (all steps checked once; needs careful write-up):
   |l+.y+| >= 1/K_max, K_max <= adjVal upper / Liouville lower bound of chi'_c(rho) = adjVal(c, 1). Then
   psi_s(pi) >= min(delta,2) sqrt(|l+(pi) l-(pi)|) = min(delta,2) sqrt(N(pi) |l+.y+|), N(pi) = nu1(L pi) >= nu*.
   Coordinates of e_a in descent basis <= (s + 1/s) / (min(delta,2) sqrt(nu*/K_max)). No product Liouville needed.
+- DONE W-B': KBound.lean (trace_adj_simple, weighted_adj_simple, Kc, K_le). Committed.
+- NOW W-F2: nu transport through slice P: if P^T U1 P = G (companion of Q_Sigma), then
+  ellP1∘P = c_p ellP_S, ellM1∘P = c_m ellM_S, yp1 = c_m P yp_S, so nu1(P e_v) = nu_S(e_v).

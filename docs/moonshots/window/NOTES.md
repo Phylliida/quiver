@@ -24,3 +24,9 @@ ends at a slice chamber => certificate with m = 0.
    input-specific caps from candidate Q's axis geometry; compare with observed descents.
 
 ## Log
+- [COMPUTED] T1 (code/t1_check.py; out/t1_*.out): exact check of "Certify(U,Gamma,m) <=> s^2 rho^2m in G(sigma)" at all 24
+  orders, all grid s, |m|<=6, on YES records of selftest/r4b2/r4b3: 23608 + 263497 + 55094 tests, 0 disagreements,
+  0 non-sign-coherent rows (as the proof predicts). Sibling example (-1,0,0,-1,2,-1), sigma=(2,1,0,3): G = (-inf,-0.158)
+  in units x = log(theta)/log(rho^2); s_8 has x = 0.890, so min |m| = 2 exactly as observed.
+- [COMPUTED] candidates.py (B&B on Neville's exact Markov formula M = sum b_ij P_ij): c9: 20 candidates (2 reflection
+  classes) in 0.30 s; c4: 0 candidates in 0.34 s (writeup: brute force ~60 s). TODO cross-check vs brute force.
