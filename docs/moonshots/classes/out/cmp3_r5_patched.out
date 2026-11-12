@@ -17,3 +17,5 @@
 {"name": "r5", "u": [-2, -2, -1, 1, 0, 0, -4, 1, -4, -2], "n": 5, "ref": null, "poly": "YES", "t_poly": 0.019, "path": ["signpass"], "v2": "YES", "t_v2": 0.016, "classes": [7], "rule": ["R1-YES"]}
 {"name": "r5", "u": [2, -2, -2, -1, -1, 1, 1, -1, -2, 0], "n": 5, "ref": null, "poly": "YES", "t_poly": 0.019, "path": ["signpass"], "v2": "YES", "t_v2": 0.015, "classes": [6], "rule": ["R1-YES"]}
 {"name": "r5", "u": [1, 8, 4, -5, 4, 1, -2, -2, 2, 0], "n": 5, "ref": null, "poly": "YES", "t_poly": 0.019, "path": ["signpass"], "v2": "YES", "t_v2": 0.021, "classes": [5], "rule": ["R1-YES"]}
+{"name": "r5", "u": [-1, -1, 0, -2, 0, 0, 2, 2, -2, 2], "n": 5, "ref": null, "poly": "NO", "t_poly": 1.76, "path": ["v2(undecided at O*)"], "v2": "NO", "t_v2": 0.178, "classes": [7], "rule": ["R2"]}
+SUMMARY r5 cases 20 disagreements 0 | poly: sum t 2.1 max t 1.76 timeouts 0 | v2: sum t 0.4 max t 0.18 timeouts 0 | poly paths {'[None]': 5, "['signpass']": 12, "['R2']": 2, "['v2(undecided at O*)']": 1}
