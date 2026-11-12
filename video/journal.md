@@ -34,3 +34,6 @@
 - Wrote scenes/common.py (palette, Narrated.say/until/pause_card, Disk geometry) and scenes/disk.py (DiskScene: beats disk1, disk2, tempt1(+pause), tempt2, axis1 (glide), axis2). Rendering -ql in background -> video/media, log video/media_disk_ql.log.
 - DiskScene reviewed at 480p (review/sheet3.png): layout fixed (panel() helper), gold chain separated, glide marker = c^{-1}(fundamental) slides into centre. Pause card moved. User note: Lean proof in progress — don't mention it.
 - Rendering DiskScene at 720p30 (-qm) for the checkpoint sample.
+- CHECKPOINT (2026-11-11 ~19:00): sample video/sample_hyperbolic_axis.mp4 (720p, 94 s, beats disk1..axis2) + script.md sent to user for approval. Voice samples video/voice_sample_{lessac,ryan,alan}.wav.
+- Git: concurrent Lean session commits with add -A swept video/voices (~300MB onnx) into history (commit 8ba154c etc.); I untracked video/{voices,audio,data,review} going forward; .git now 307MB; did NOT rewrite history (concurrent session) — told user.
+- NEXT after approval: TTS all beats; scenes for ch1 (hook, twins, roadmap), ch2 (c-vectors, ST, receipt), ch3 (companion, key fact, moves, [disk done], descent in disk), ch4 (strip, pq-plane, cutoff, Thm M proof, stuck, walk), ch5 halt, ch6 status/recap; concat + srt.
