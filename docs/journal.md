@@ -1264,3 +1264,11 @@ Proof sketch (all steps checked once; needs careful write-up):
 - ASSESSMENT: remaining §5: transport (needs model: kappa+ kappa- < 0 via perron c), descent assembly at seed orders, certexists,
   tau-shift axiom, signstable, Thm B, intermediate, walk + B'. §6: candidate (easy), scale, gstar, goods, descentbound, window,
   sizes, liouville, lower, heights, caps, explicit (analytic number theory heavy). Plan: finish §5 first, then §6 / derive smallSeed.
+- ERRATA added: E3 (Theorem B: idealized Alg 1 may not terminate at earlier non-seed orders; formalize as existence of a
+  succeeding order/s), E4 (nostuck needs gamma != gamma').
+- NOW: Transport.lean (model namespace): left-eigenvector uniqueness for Phi^T and Psi^T, transport (a) kappas, kappa+ kappa- < 0
+  via L x = kappa+ y- + kappa- y+ and isotropy, (b) psi_s o L^-1 = eta phi_{u(s)}.
+- DONE: Transport.lean: transpose_mulVec_eq_of_left, left_eig_eq_smul_ellP/ellM, ellM_coxInv, chiR_self_eig_zero,
+  eq_zero_of_chiR_forall, DerivedModel.transport (kappa+ kappa- < 0), transport_axis (psi_s = eta phi_{u(s)} o L).
+- NOW: DescentSeed.lean: prop_descent (U-side): termination via dstep_transport; terminal lifts (reverse transport);
+  L o Gamma = simple system; slicechamber + simple_system_unique => permutation => triangular Gram.

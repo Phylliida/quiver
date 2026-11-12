@@ -24,6 +24,7 @@ import QuiverMutation.SeedOrder
 import QuiverMutation.Axioms.Dyer
 import QuiverMutation.NoStuck
 import QuiverMutation.Descent
+import QuiverMutation.Transport
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

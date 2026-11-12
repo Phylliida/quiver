@@ -31,7 +31,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `prop:seedorder` | seed orders | `seedOrder`, `transport_coxeter`, `coxeter_conj_of_gram` | P (ST, Igusa–Schiffler, BDSW) |
 | `lem:axis` | the Coxeter axis | `ev_phiU_tobj`, `ev_phiU_regular`, `phiU_generic`, `posSys_phiU`, `invSet_phiU_finite`, `ev_phiU_shift` | P |
-| `lem:transport` | transport of the axis | — | — |
+| `lem:transport` | transport of the axis | (a) `DerivedModel.transport`, (b) `transport_axis`; (c) genericity count — | P (a),(b) |
 | `lem:levels` | levels | `DerivedModel.levels` | P |
 | `lem:homclosure` | Hom-closure | `DerivedModel.homclosure` | P |
 | `lem:kronecker` | Kronecker lemma | `DerivedModel.kronecker_lemma` | P |
@@ -89,3 +89,10 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
   theorem (every positive real root is the class of an indecomposable module) and Lemma
   `perron`(e) for all regular modules, so `Rg^exc` can be replaced by "regular indecomposables whose
   class is a real root".
+* **E3** (`thm:completeness`): the idealized Algorithm 1 has no step bounds, and the uncapped
+  descent need not terminate at orders that are not seed orders (writeup §8). So it may loop at an
+  earlier order and never reach the certifying one. The proof shows the right statement: some order
+  `σ` and value `s` exist at which every descent terminates and `Certify` succeeds (equivalently,
+  run the orders in parallel).
+* **E4** (`lem:nostuck`): the lemma needs `γ ≠ γ'` (for `γ = γ'`, `α = 2`, neither inequality
+  holds). This is automatic for distinct vectors of a basis, which is how it is used.
