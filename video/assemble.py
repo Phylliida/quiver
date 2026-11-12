@@ -5,8 +5,8 @@ ROOT = '/home/bepis/math/quiver-mutation/video'
 ORDER = [('ch1', 'Title'), ('cards', 'Chap1'), ('ch1', 'Hook'), ('ch1', 'Twins'), ('ch1', 'Roadmap'),
          ('cards', 'Chap2'), ('ch2', 'CVectors'), ('ch2', 'SpeyerThomas'), ('ch2', 'Receipt'),
          ('cards', 'Chap3'), ('ch3', 'Companion'), ('ch3', 'KeyFact'), ('ch3', 'Moves'), ('disk', 'DiskScene'),
-         ('ch3', 'Descent'), ('ch3', 'Algorithm'),
-         ('cards', 'Chap4'), ('ch4', 'Miss'), ('ch4', 'Strip'), ('ch4', 'TheoremM'), ('ch4', 'ProofM'), ('ch4', 'Stuck'),
+         ('ch3', 'Descent'), ('ch3', 'Soundness'), ('ch3', 'Algorithm'),
+         ('cards', 'Chap4'), ('ch4', 'Miss'), ('ch4', 'Strip'), ('ch4', 'TheoremM'), ('ch4', 'Toolkit'), ('ch4', 'ProofM'), ('ch4', 'Stuck'),
          ('ch4', 'Walk'),
          ('cards', 'Chap5'), ('ch56', 'Halt'),
          ('cards', 'Chap6'), ('ch56', 'Status'), ('ch56', 'Recap'), ('ch56', 'EndCard')]

@@ -91,6 +91,24 @@ class KeyFact(Narrated):
         self.play(FadeIn(euler_note), run_time=0.6)
         self.until(end)
 
+        end = self.say('key1b')
+        self.play(FadeOut(euler_note), FadeOut(eq), run_time=0.4)
+        why = T('why: the c-vectors form an exceptional sequence', 26, GOLD).move_to(DOWN * 1.2)
+        self.play(FadeIn(why), run_time=0.7)
+        self.wait(8.5)
+        regs = [([(0, 0), (1, 1), (2, 2)], GOLD, 'diagonal = 1: each one is exceptional'),
+                ([(1, 0), (2, 0), (2, 1)], QCOL, 'below = 0: nothing maps backwards, in any degree'),
+                ([(0, 1), (0, 2), (1, 2)], PCOL, 'above = −b: the Speyer–Thomas / NZ formula')]
+        expl = VGroup()
+        for k, (cells, col, txt) in enumerate(regs):
+            boxes = VGroup(*[SurroundingRectangle(ents[3 * i + j], buff=0.1, color=col, stroke_width=3) for i, j in cells])
+            line = VGroup(Square(0.22, color=col, fill_color=col, fill_opacity=0.8), T(txt, 24)).arrange(RIGHT, buff=0.25)
+            expl.add(line)
+            line.move_to(DOWN * (1.9 + 0.55 * k)).align_to([-5.6, 0, 0], LEFT)
+            self.play(Create(boxes), FadeIn(line, shift=0.1 * RIGHT), run_time=0.8)
+            self.wait([5.5, 6.5, 5.0][k])
+        self.until(end)
+
         end = self.say('key2')
         self.play(FadeOut(VGroup(hdr, vl, vecs, glab, grid, eq, euler_note)), run_time=0.6)
         left = VGroup(M(r'U(B)', 48), T('from B alone', 24, MUTED)).arrange(DOWN, buff=0.15).move_to(LEFT * 4.2 + UP * 1.5)
@@ -249,6 +267,79 @@ class Descent(Narrated):
         self.play(FadeIn(rl), LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.5), run_time=3.0)
         ck = panel(T('receipt: conditions 1, 2, 3  ✓', 26, GOLD), y=-3.1)
         self.play(FadeIn(ck, scale=1.1), run_time=0.8)
+        self.until(end, extra=0.3)
+        self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
+
+
+class Soundness(Narrated):
+    def construct(self):
+        R = CV; U = U3; sg = [1, 1, -1]
+        end = self.say('snd1')
+        hdr = T('Why the receipt always passes (soundness)', 34, GOLD).to_edge(UP, buff=0.4)
+        self.play(FadeIn(hdr), run_time=0.7)
+        defn = M(r'r_k \;=\; \text{coordinates of } c^m e_k \text{ in the new basis}', 32).next_to(hdr, DOWN, buff=0.35)
+        self.play(FadeIn(defn), run_time=0.8)
+        rows = VGroup(*[M(r'r_%d = (%d,\ %d,\ %d)' % ((k + 1,) + tuple(R[k])), 32, POS if sg[k] > 0 else NEG) for k in range(3)])
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([-4.6, 0.9, 0])
+        Um = mat(U, 28, h=1.15, v=0.55, colors={(0, 2): NEG})
+        ug = VGroup(M('U =', 32), Um).arrange(RIGHT, buff=0.2).move_to([-4.3, -1.6, 0])
+        self.play(FadeIn(rows), FadeIn(ug), run_time=1.0)
+        note = T('(here m = 0)', 22, MUTED).next_to(rows, DOWN, buff=0.15).align_to(rows, LEFT)
+        self.play(FadeIn(note), run_time=0.5)
+        self.until(end)
+
+        X0 = -1.3
+
+        def card(num, lines, y):
+            g = VGroup(*lines).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+            n_ = T(num, 32, GOLD)
+            inner = VGroup(n_, g).arrange(RIGHT, buff=0.35, aligned_edge=UP)
+            if inner.width > 7.9:
+                inner.scale_to_fit_width(7.9)
+            inner.move_to([0, y, 0]).align_to([X0, 0, 0], LEFT)
+            return inner
+
+        end = self.say('snd2')
+        c1 = card('1', [T('real roots', 26, GOLD),
+                        T('e_k = ± (reflections)·(new basis vector)', 22),
+                        T('c is a product of reflections', 22),
+                        T('new basis vectors = simple roots in new coordinates', 22)], 1.55)
+        self.play(FadeIn(c1, shift=0.1 * RIGHT), run_time=0.8)
+        self.until(end)
+
+        end = self.say('snd3')
+        c2 = card('2', [T('same sign  ⇒  pairing ≤ 0', 26, GOLD),
+                        M(r'(r_a, r_b) = (e_a, e_b)_U = U_{ab} \quad (a<b)', 30),
+                        T('the sign test requires U_ab ≤ 0 for same-sign pairs', 22)], -0.2)
+        self.play(FadeIn(c2, shift=0.1 * RIGHT), run_time=0.8)
+        self.wait(6.0)
+        ex = M(r'(r_1, r_2) = U_{12} = -58 \le 0 \ \checkmark', 30, POS).next_to(c2, DOWN, buff=0.15).align_to(c2[1], LEFT)
+        self.play(FadeIn(ex), Indicate(Um.get_entries()[1], color=GOLD, scale_factor=1.5), run_time=1.0)
+        self.until(end)
+
+        end = self.say('snd4')
+        self.play(FadeOut(ex), run_time=0.3)
+        c3 = card('3', [T('product of reflections = Coxeter element', 26, GOLD),
+                        M(r's_{r_1}\cdots s_{r_n} = \theta\, c^m c\, c^{-m}\theta^{-1} = \theta c\, \theta^{-1} = s_1\cdots s_n', 30),
+                        T('negative before positive: sign test forces U_ab = 0', 22),
+                        T('⇒ those reflections commute; reordering is free', 22),
+                        T('(here the negative row is already last)', 20, MUTED)], -2.4)
+        self.play(FadeIn(c3, shift=0.1 * RIGHT), run_time=0.8)
+        self.until(end)
+
+        end = self.say('snd5')
+        self.play(FadeOut(VGroup(c1, c2, c3)), run_time=0.5)
+        fin = VGroup(T('Speyer–Thomas  ⇒  a seed with c-vectors r₁, …, rₙ', 28),
+                     M(r'\text{Nakanishi–Zelevinsky: } b^t_{ab} = \chi(r_b, r_a) - \chi(r_a, r_b) = U_{ba} - U_{ab} = b_{\sigma_a \sigma_b}', 30),
+                     T('⇒  B is mutation-equivalent to the acyclic quiver', 30, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
+        if fin.width > 8.0:
+            fin.scale_to_fit_width(8.0)
+        fin.move_to([0, 0.6, 0]).align_to([X0, 0, 0], LEFT)
+        for f in fin:
+            self.play(FadeIn(f, shift=0.1 * RIGHT), run_time=0.7)
+            self.wait(2.2)
+        b = badge('only integer arithmetic + two published theorems', INK, 26).next_to(fin, DOWN, buff=0.6).align_to(fin, LEFT)
+        self.play(FadeIn(b), run_time=0.7)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
 

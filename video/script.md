@@ -104,6 +104,10 @@ V: The c-vectors of a seed are drawn as arrows. A grid shows Q zero's Euler form
 
 N[key1]: Now the key fact. Take any seed reachable from Q zero, with exchange matrix B. Put its c-vectors in the Speyer-Thomas order. Evaluate Q zero's Euler form on every pair of them. The matrix you get is exactly the companion of B, in that order.
 
+V: The grid is split into three regions: the diagonal (all 1), below the diagonal (all 0), above the diagonal (minus the arrow counts), each labelled with its reason.
+
+N[key1b]: Why is that true? Speyer and Thomas show that the c-vectors are the classes of an exceptional sequence of representations, listed in their order. Three things follow. On the diagonal, each class pairs with itself to give one, because each representation is exceptional. Below the diagonal, every entry is zero, because in an exceptional sequence nothing maps backwards, not even in higher degrees. And above the diagonal, their formula for the exchange matrix says the entry is minus b. That is exactly the companion.
+
 N[key2]: Read that backwards. The companion, which you can write down from B alone, is the Euler form of an acyclic quiver written in an unfamiliar basis. So there must be a change of basis that turns U into an honest acyclic Euler matrix. And in that new basis, the coordinates of your old standard basis vectors are the c-vectors. Finding the basis is the same as finding the receipt.
 
 V: On screen: "find a basis Γ in which U looks acyclic ⇒ receipt = Γ-coordinates of e₁, …, eₙ".
@@ -150,6 +154,20 @@ N[desc2]: For our quiver, it takes four steps. Ten copies of vector two come off
 
 N[desc3]: Read off U on the new basis. It is triangular, with minus two in every slot above the diagonal: an acyclic quiver with two arrows between each pair of vertices. And the coordinates of e one, e two, e three in this basis are twelve, six, one; one, zero, two; and minus twelve, minus one, minus twenty. Check the receipt. All three conditions hold.
 
+**3.7b Why the receipt always passes (soundness)**
+
+V: The three receipt rows for the example, the companion U, and the three conditions checked one by one with the reason beside each.
+
+N[snd1]: Why does a receipt found this way always pass? This is the soundness theorem, and the proof is short. Call the rows of the receipt r one through r n: the coordinates, in the new basis, of c to the m applied to e one through e n. We check the three Speyer-Thomas conditions in turn.
+
+N[snd2]: Condition one. The new basis came from the standard one by reflections, so each e k is a reflection of one of the new basis vectors, up to sign. Applying c, itself a product of reflections, keeps it a root. And in the new coordinates the new basis vectors are the simple roots, so each row is a real root of the acyclic quiver.
+
+N[snd3]: Condition two. c preserves the pairing, so the pairing of two rows equals the pairing of e a and e b, which is just the companion entry U a b. The sign test only accepts sign patterns where U a b is at most zero for every same-sign pair. In our example, the two positive rows pair to minus fifty eight.
+
+N[snd4]: Condition three. Because c to the m commutes with c, the product of the reflections in the rows is c written in the new coordinates, and that is exactly the Coxeter element of the acyclic quiver. To put the positive rows first, we only ever move a negative row past a later positive one, and the sign test demands U a b equals zero there. So those two reflections commute, and the product does not change.
+
+N[snd5]: All three hold, so by Speyer and Thomas some seed has exactly these c-vectors. Its exchange matrix, from the Nakanishi-Zelevinsky formula, has entries U b a minus U a b, which are exactly the entries of B. So B is in the mutation class of the acyclic quiver. Nothing about the search was used: only integer arithmetic and two published theorems.
+
 **3.8 The whole algorithm**
 
 V: A short pseudocode box.
@@ -165,6 +183,8 @@ N[alg2]: For this to be a real decision procedure, three things must hold. A yes
 **4.1 What must be shown**
 
 N[miss1]: Suppose your quiver really is mutation-acyclic. We need at least one ordering that produces a receipt. The natural candidate is the Speyer-Thomas ordering of its c-vectors; call it a seed order. At a seed order, the companion is Q zero's Euler form in disguise. So we can translate everything back into Q zero's world: the lattice, the reflections, the Coxeter element, and the axis.
+
+N[miss1b]: Concretely, send each standard basis vector e a to the c-vector w a. Because U is the Euler form on the c-vectors, this map turns U into Q zero's Euler form, reflections into reflections, and our c into Q zero's Coxeter transformation. The eigenvectors computed from B go to Q zero's eigenvectors, so our axis becomes Q zero's own axis, with the parameter rescaled.
 
 N[miss2]: Three things must go right there. The descent must not get stuck. It must stop. And the chamber where it stops must be one of the special golden ones. The third is the heart of the matter.
 
@@ -188,7 +208,11 @@ V: A vertical cutoff sweeps through the strip. The roots with u below the cutoff
 
 N[cut1]: Here is the translation. The axis function at parameter u is positive on exactly the strip roots whose u-value is below u, together with all the roots that live off the strip. So walking along the axis is the same as sliding a cutoff through the strip.
 
+N[cut1b]: Here is why. On a strip root X, the axis function at u equals q of X times u minus u of X. Since q is positive on the strip, that is positive exactly when u of X is below u. And every regular root off the strip has p negative and q positive, so the axis function is positive there for every u.
+
 N[cut2]: The chamber at that point gives an acyclic quiver exactly when the lit region is closed under arrows: no arrow leaves it. A region like that is called a slice. A slice is a copy of an acyclic quiver, obtained from Q zero by reflecting at sinks and sources.
+
+N[cut2b]: Why does a slice give an acyclic quiver? The first lit root in each row forms a section of the strip, and the representations in a section add up to a tilting object. Its endomorphism algebra is the path algebra of an acyclic quiver, obtained from Q zero by reflections at sinks and sources. The simple roots of the chamber are the classes of that algebra's simple modules, so their Euler matrix is triangular, which is exactly what the descent checks.
 
 **4.5 Theorem M**
 
@@ -198,27 +222,41 @@ N[thm1]: So everything hinges on one statement, Theorem M. If there is a nonzero
 
 N[thm2]: In the disk, Theorem M is the reason only the axis triangles glow, and the reason all of them do.
 
+**4.5b The toolkit**
+
+V: Four cards: objects and shifts, triangles, Serre duality and directedness, and the four quadrants of the (p, q) plane.
+
+N[tool1]: The proof lives in the derived category of Q zero's representations, so here is the toolkit, in plain terms. Objects are representations, possibly shifted by a degree; X shifted by one is written X bracket one. Maps between objects are what the arrows in the strip record. And every nonzero map from X to Y fits into a triangle, X to Y to Z to X shifted, where on the level of vectors, Z equals Y minus X.
+
+N[tool2]: Two more facts. First, Serre duality: a map from X to Y shifted by one corresponds to a map from Y to tau X. Second, the strip is directed: maps only go forward, never around a cycle, and between strip objects there are maps only in degrees zero and one.
+
+N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive, a theorem of de la Peña and Takane. On the shifted strip, both are negative. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
+
 **4.6 Proof of Theorem M**
 
 V: The (p, q) plane with its four quadrants labelled: strip in the first, off-strip roots in the second, shifted strip in the third, and the fourth empty and shaded. A violation pair A → B is drawn. A meter for the ratio v rises, with a ceiling labelled Ω.
 
 N[pf1]: The proof is a beautiful argument. Suppose there is a violation: a map from A to B with u of B at least u of A. Measure it by the ratio v, u of B over u of A, which is at least one.
 
-N[pf2]: First, violations cannot be too big. Maps in the strip never point backward, to an earlier column. So v is at most a fixed ceiling, omega, that depends only on Q zero.
+N[pf2]: First, violations cannot be too big. Write A as tau to the minus s of P i, and B as tau to the minus t of P j. A map from A to B is a map from P i to tau to the s minus t of P j. If s were bigger than t, that target would be a shifted module, which receives no maps from a projective. So t is at least s: maps never point to an earlier column. Then v is rho to the minus two times t minus s, times u of P j over u of P i, which is at most a fixed ceiling, omega.
 
 N[pf3]: Now the engine. From any violation, we will build a new one at least rho squared times bigger. Repeat, and the violations grow without limit, right through the ceiling. That is a contradiction, so there are no violations.
 
-N[pf4]: Step one. Slide B to the left with tau as far as it can go while a map from A survives. That only increases the ratio, and it makes the pair exceptional: no maps backward, and nothing in higher degrees. If the maps from A to B formed a space of dimension two or more, the pair would generate a Kronecker quiver, whose representations march along a straight line in the p q plane. A short argument shows that line is impossible here. So the map from A to B is unique up to scaling.
+N[pf4]: Step one. Let k be the largest number such that a map from A to tau to the k of B survives; it exists because maps never point backward. Replace B by B prime, tau to the k of B. Its u-value is rho to the 2k times bigger, so the ratio only grows. Now there are no maps back from B prime to A, because the strip is directed. There is no map from B prime to A shifted, because by Serre duality that would be a map from A to tau B prime, contradicting the choice of k. And there is no map from A to B prime shifted, because by Serre duality it would close a cycle, A to B prime to tau A to A. So the pair is exceptional, with maps only in degree zero.
 
-N[pf5]: Step two. Complete the map from A to B to a triangle, A to B to Z. On the level of vectors, Z is B minus A. Where can Z live? Not in the second quadrant, because that would make u of B smaller than u of A. So Z lies in the first or the third quadrant. Either way, we get three strip objects where the middle one is the sum of the outer two, so its u-value lies between theirs.
+N[pf4b]: Could the maps from A to B prime form a space of dimension m, at least two? Then A and B prime generate a copy of the derived category of the m-Kronecker quiver. Its preprojective representations give infinitely many objects E j, all receiving maps from A, whose vectors follow the recursion: E j plus one equals m times E j, minus E j minus one. In the p q plane they lie on rays through the line B prime minus t times A. When u of B prime is at least u of A, that line misses the second quadrant and crosses the empty one, so every E j is in the strip or in the shifted strip. Infinitely many in the strip would keep u above u of B prime, yet they march to the right, where u goes to zero. Infinitely many in the shifted strip would, by Serre duality, march left, where u goes to infinity. Both are impossible, so m equals one.
 
-N[pf6]: Step three. The third map of the triangle, shifted once by tau, gives a new map. Its ratio is at least rho squared times the old one. A bigger violation. The meter jumps, again and again, until it breaks the ceiling.
+N[pf5]: Step two. Complete the single map from A to B prime to a triangle, A to B prime to Z. Then Z is exceptional, its vector is B prime minus A, and B prime maps to it nontrivially, so by the toolkit Z lies on the strip, among the regular representations, or on the shifted strip. Regular would put B prime minus A in the second quadrant: p dropped and q grew, so u of B prime would be less than u of A. Not allowed. So either Z is in the strip, or Z is D shifted with D in the strip, and rotating the triangle gives D to A to B prime. Either way we get three strip objects in a triangle. The middle vector is the sum of the outer two, so its u-value lies between theirs, and the ratio between the outer two is at least v.
+
+N[pf6]: Step three. Call the three objects Z one, Z two, Z three. The map from Z three to Z one shifted is nonzero, because the middle object is indecomposable. By Serre duality that is a nonzero map from Z one to tau Z three, which is the same as a map from tau inverse Z one to Z three. That is a new violation, and since tau inverse divides u by rho squared, its ratio is at least rho squared times v. The meter jumps, again and again, until it breaks the ceiling. So there are no violations, and Theorem M holds.
 
 **4.7 The descent cannot get stuck, and it stops in the right place**
 
 V: Two roots with pairing at least two generate an infinite fan of roots, all inside one cone.
 
-N[stuck1]: The other two pieces are older ideas. The descent cannot get stuck. Being stuck means two roots with pairing at least two, where neither reflection lowers the height. Those two roots generate an infinite family of roots squeezed into a cone where every pairing is positive. But a theorem of Dyer and Deodhar says such a family always has simple roots with non-positive pairings. Contradiction.
+N[stuck1]: The other two pieces are older ideas. First, the descent cannot get stuck. Stuck would mean two basis vectors with positive pairing alpha, and heights h and h prime, where neither move lowers a height. Working it out, that forces alpha h prime to be at least 2h, and alpha h at least 2 h prime, so alpha is at least two.
+
+N[stuck1b]: If alpha is two, gamma minus gamma prime has self-pairing zero, and reflecting back and forth produces the roots gamma plus 2k times that vector, all with the same height. Infinitely many roots of one height cannot fit in one chamber's positive cone. If alpha is three or more, the two reflections generate an infinite family of roots squeezed into a cone where every pairing is positive. But a theorem of Dyer and Deodhar says such a family always has simple roots with non-positive pairings. Contradiction either way.
 
 N[stuck2]: The descent stops, because heights are positive and only finitely many roots lie below any given height. When it stops, the basis is obtuse and generates the whole reflection group, so by Dyer again it is exactly the set of simple roots of the chamber containing the target. That chamber is on the axis, so by Theorem M it is a slice. Triangular. Acyclic.
 
@@ -227,6 +265,8 @@ N[stuck2]: The descent stops, because heights are positive and only finitely man
 V: The walk crosses from chamber to chamber along the axis, one wall at a time. One chamber flashes: its coordinates reproduce the seed's c-vectors.
 
 N[walk1]: Last, the receipt. Walk along the axis, crossing one wall at a time; each period of c has n walls. Somewhere on that walk, shifted by a power of c, is a chamber in which the coordinates of e one through e n are exactly the c-vectors of the seed. That is a valid receipt by construction. This version of the search, the axis walk, is complete once Theorem M holds.
+
+N[walk1b]: Why must that chamber appear? Theorem M also shows that the class of Q zero contains an acyclic quiver, Q one, reached by reflections at sinks and sources, whose own simple roots form a chamber on the axis. Measure c-vectors relative to Q one. In that chamber, the coordinates of e a are, up to a global sign, the c-vectors of our seed. The walk crosses one wall at a time, n per period of c, and one period represents every chamber on the axis up to powers of c. So it meets that chamber, or a power of c applied to it, which shows up as the power c to the m in the receipt.
 
 N[walk2]: The faster version in the code looks instead at powers of c applied to the basis vectors, whose signs settle into the sign pattern of an eigenvector. Its completeness also uses a lemma whose proof is so far only sketched.
 
@@ -240,9 +280,9 @@ V: A checklist of loops, each getting a finite bound: orderings, candidate quive
 
 N[halt1]: Now the last guarantee: the algorithm always stops, with a yes or a no. There is a real worry here. At orderings that are not seed orders, nothing we have said so far stops the descent from running forever. So the notes give a bounded version, in which every loop has a limit you can compute in advance from B.
 
-N[halt2]: There are n factorial orderings, so that loop is finite. The acyclic quiver we are looking for is limited too: by a trace inequality, the sum of its squared arrow counts is at most n plus the trace of c. So there are only finitely many candidates. And instead of one target point on the axis, the bounded version tries two n plus one points, spread out so that at least n plus one of them stay a safe distance from every wall.
+N[halt2]: There are n factorial orderings, so that loop is finite. The acyclic quiver we are looking for is limited too: by a trace inequality, the sum of its squared arrow counts is at most n plus the trace of c. So there are only finitely many candidates. And instead of one target point on the axis, the bounded version tries two n plus one points, spread out so that at least n plus one of them stay a safe distance from every wall, at least delta away on a logarithmic scale.
 
-N[halt3]: Next, the descent. At a safe target point, every simple root of the target chamber has height at least some explicit positive number. Every root met on the way is a non-negative combination of those simple roots, with height below the starting height. Only finitely many roots fit, so the descent has a step limit. The walk along the axis needs at most n plus one chambers, because each period has n walls. And far out along the powers of c, the signs of the candidate c-vectors stop changing, so only a bounded window of powers needs checking.
+N[halt3]: Next, the descent. At a safe target point, every simple root of the target chamber has height at least some explicit positive number. That number comes from a Liouville-type inequality: a nonzero algebraic integer whose conjugates are all bounded cannot be too close to zero. Every root met on the way is a non-negative combination of those simple roots, with height below the starting height. Only finitely many roots fit, so the descent has a step limit. The walk along the axis needs at most n plus one chambers, because each period has n walls. And far out along the powers of c, the signs of the candidate c-vectors stop changing, so only a bounded window of powers needs checking.
 
 N[halt4]: Here is the key point. These limits are proved to be large enough at the seed order, the one place where the proof needs the search to succeed. Anywhere else, hitting a limit and giving up does no harm, because a yes never depends on the limits. So the program never needs to answer unknown. If some ordering produces a receipt, it says yes. If none does, then no receipt exists, and it says no.
 

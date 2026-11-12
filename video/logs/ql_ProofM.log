@@ -1,428 +1,965 @@
+unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
 Manim Community v0.22.1
 
-[11/11/26 19:21:45] INFO     Animation 0 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             637db2419f45ad56148b7831186f1                      
-                             75fd9e69cb9fff2b3bc483d078512                      
-                             c28db4)                                            
-Animation 0: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                             INFO     Animation 1 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             221945b758303be05597f2b70c9ce                      
-                             96af7b55217bae6819d4260faee26                      
-                             4e3a0b)                                            
-Animation 1: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                             INFO     Animation 2 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             99d5a62fefb6ed6e118e5119c4d74                      
-                             af6a4672a41ac1ab0c36ec4a76a4c                      
-                             91dd87)                                            
-Animation 2: GrowArrow(Arrow):   0%|          | 0/1 [00:00<?, ?it/s]                                                                    [11/11/26 19:21:46] INFO     Animation 3 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             d98e29c68d949930df1f79110a878                      
-                             3109cd5c15ecec95c4fade70eed81                      
-                             95969d)                                            
-Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                       INFO     Animation 4 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             ea6873b5c3cfaef75fe74e9b19b16                      
-                             b62fd67f53ad5d76e9cc6758d0ffb                      
-                             1face2)                                            
-Animation 4: Create(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                   Animation 5: FadeIn(MathTex('v = u(B)/u(A) \\ \\ge 1')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                                         INFO     Animation 5 : Partial      scene_file_writer.py:173
+Animation 0: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/21 [00:00<?, ?it/s]Animation 0: Create(VGroup of 2 submobjects), etc.:  90%|█████████ | 19/21 [00:00<00:00, 183.29it/s]                                                                                                    [11/11/26 21:45:47] INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/5b                         
-                             df7763bc95e975544234651a07                         
-                             289df6a6184b61d634c175e57d                         
-                             9520448852.mp4'                                    
-Animation 6: _MethodAnimation(ValueTracker):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                   [11/11/26 19:21:47] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             tial_movie_files/ProofM/69                         
+                             4d9f579323d7db838fd5e61993                         
+                             b2719178745ab60a1ed71f7738                         
+                             298bee498d.mp4'                                    
+Animation 1: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                              INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/3d                         
-                             c809b530f73a2e980aa09835e2                         
-                             9b5a0a2e81876db3c02d47f801                         
-                             f9b84d4c29.mp4'                                    
-                    INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             tial_movie_files/ProofM/6d                         
+                             39be2f62577dd230e4e6e5b4f7                         
+                             27929a4ce48dff9ceb795862f1                         
+                             7972e164d6.mp4'                                    
+Animation 2: GrowArrow(Arrow):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                        INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/23                         
-                             db8879e6c9d75c0f290aa2ff7e                         
-                             bc421455089c5c99e89232c855                         
-                             d8c4deb589.mp4'                                    
-Animation 8: Create(DashedLine), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                 INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             tial_movie_files/ProofM/b5                         
+                             3c6314ff415d632b6e5c1359cd                         
+                             e54743e4320d670aec326479ff                         
+                             0743e86f17.mp4'                                    
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                    [11/11/26 21:45:48] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/49                         
-                             586fdf179ce52a583c0ed18cd9                         
-                             269bec416ccb3d4ed741ce919d                         
-                             7d65bceb55.mp4'                                    
-Animation 9: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 9: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 97.19it/s]                                                                                             [11/11/26 19:21:48] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             tial_movie_files/ProofM/2c                         
+                             a69ae68564f3672ad19fcfff8f                         
+                             7ad7830b7dbf3d51c0d6f970b7                         
+                             b7ba34f067.mp4'                                    
+Animation 4: Create(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                        INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/ab                         
-                             e57d763600fabfe68aa586a85b                         
-                             4b6c44835011d9d66857e2ee4b                         
-                             f84dd9762e.mp4'                                    
-[11/11/26 19:21:49] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/60                         
+                             c93fa3c3ad5010bf286263dd87                         
+                             0e0ff52958b753ae96d3804f7c                         
+                             6892fcc911.mp4'                                    
+Animation 5: FadeIn(MathTex('v = u(B)/u(A) \\ \\ge 1')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]                                                                                                                         INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/af                         
-                             8e9d632ef855fd120deaab319d                         
-                             7b759a6cb04599959635b8eac2                         
-                             72cda4811c.mp4'                                    
-Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 11: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 57.65it/s]                                                                                             [11/11/26 19:21:50] INFO     Animation 11 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/ae                         
-                             993567d15572dd8098e1deda66                         
-                             57bbbbfefe227d0262e5cf96f8                         
-                             c795473619.mp4'                                    
-                    INFO     Animation 12 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/c9                         
-                             17ed38e1912c3f3f45cb7f78f7                         
-                             4ce5907e72c4567da1df4aa7e9                         
-                             37fa9dd693.mp4'                                    
-Animation 13: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]Animation 13: _MethodAnimation(ValueTracker):  89%|████████▉ | 8/9 [00:00<00:00, 73.27it/s]                                                                                                               INFO     Animation 13 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/5d                         
-                             db7920eed5db57464f37f95a3b                         
-                             2c95695b4bb6c50336cca3015c                         
-                             f27bae6ed2.mp4'                                    
-Animation 14: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]Animation 14: _MethodAnimation(ValueTracker):  89%|████████▉ | 8/9 [00:00<00:00, 72.95it/s]                                                                                           [11/11/26 19:21:51] INFO     Animation 14 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/f5                         
-                             e9780df7403cb05e7a85c6bd9d                         
-                             265ca036569108776655b7998e                         
-                             9eed90e8d7.mp4'                                    
-Animation 15: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]Animation 15: _MethodAnimation(ValueTracker):  89%|████████▉ | 8/9 [00:00<00:00, 74.17it/s]                                                                                                               INFO     Animation 15 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/2f                         
-                             749934f8c9b78156cd60ced73f                         
-                             990318dd95e68efff7ed7965fb                         
-                             606e0b161c.mp4'                                    
-Animation 16: FadeIn(Text('contradiction')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 16: FadeIn(Text('contradiction')), etc.:  50%|█████     | 6/12 [00:00<00:00, 59.03it/s]Animation 16: FadeIn(Text('contradiction')), etc.: 100%|██████████| 12/12 [00:00<00:00, 58.93it/s]                                                                                                  [11/11/26 19:21:52] INFO     Animation 16 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/0b                         
-                             3070f8b0bde20c36e36a173b29                         
-                             e6e21c30ac9060c2b536daea84                         
-                             20097ad639.mp4'                                    
-Animation 17: _MethodAnimation(ValueTracker), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 17: _MethodAnimation(ValueTracker), etc.:  78%|███████▊  | 7/9 [00:00<00:00, 62.34it/s]                                                                                                                     INFO     Animation 17 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/0e                         
-                             a9e759dbc40766d009ef9127e5                         
-                             bdb57089248896bbc4444d9a9a                         
-                             79bfca5e6f.mp4'                                    
-[11/11/26 19:21:53] INFO     Animation 18 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/bf                         
-                             0f7e7ea89812b6207d140c203d                         
-                             f1fa6d1f1e8b8dcb1f5869829e                         
-                             4d05c5cb81.mp4'                                    
-Animation 19: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 19: FadeOut(VGroup of 2 submobjects): 100%|██████████| 6/6 [00:00<00:00, 57.60it/s]                                                                                             [11/11/26 19:21:54] INFO     Animation 19 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/32                         
-                             d340cd51a5a7d06a6115a1e866                         
-                             8fa3ae1898a118100312f0465f                         
-                             dc1144a2d5.mp4'                                    
-Animation 20: FadeIn(Text('Step 1: slide B left with τ')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 20 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/30                         
-                             04613463e3afa688f3b0077ed5                         
-                             6593d9f0f6a1ba553573b53111                         
-                             ed044cef70.mp4'                                    
-Animation 21: Create(ArcBetweenPoints), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 21: Create(ArcBetweenPoints), etc.:  33%|███▎      | 6/18 [00:00<00:00, 58.28it/s]Animation 21: Create(ArcBetweenPoints), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 57.62it/s]Animation 21: Create(ArcBetweenPoints), etc.: 100%|██████████| 18/18 [00:00<00:00, 57.74it/s]                                                                                             [11/11/26 19:21:55] INFO     Animation 21 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/c1                         
-                             454c77048ab6410d5a8fa43a02                         
-                             a4d5d55869f6ea20ff72a34b93                         
-                             a59556caaa.mp4'                                    
-Animation 22: GrowArrow(Arrow), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                INFO     Animation 22 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/e3                         
-                             dd94f3e7cb0531c784a4ecaaf9                         
-                             f8480c64a92a0f5fcb812006d3                         
-                             092a509868.mp4'                                    
-Animation 23: FadeIn(Text('exceptional pair: no maps back')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 23: FadeIn(Text('exceptional pair: no maps back')):  89%|████████▉ | 8/9 [00:00<00:00, 71.75it/s]                                                                                                           [11/11/26 19:21:56] INFO     Animation 23 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/0f                         
-                             bf577b3d156eed48a88b056553                         
-                             12387da831cd66a36805dd64d8                         
-                             9ffbf976b4.mp4'                                    
-                    INFO     Animation 24 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/51                         
-                             b249b13d86e6c023da10dd5180                         
-                             afaa519a957cf587087acc5bdd                         
-                             f39ec3402f.mp4'                                    
-Animation 25: Create(DashedLine), etc.:   0%|          | 0/21 [00:00<?, ?it/s]Animation 25: Create(DashedLine), etc.:  14%|█▍        | 3/21 [00:00<00:00, 24.33it/s]Animation 25: Create(DashedLine), etc.:  29%|██▊       | 6/21 [00:00<00:00, 24.27it/s]Animation 25: Create(DashedLine), etc.:  43%|████▎     | 9/21 [00:00<00:00, 24.18it/s]Animation 25: Create(DashedLine), etc.:  57%|█████▋    | 12/21 [00:00<00:00, 24.12it/s]Animation 25: Create(DashedLine), etc.:  71%|███████▏  | 15/21 [00:00<00:00, 24.07it/s]Animation 25: Create(DashedLine), etc.:  86%|████████▌ | 18/21 [00:00<00:00, 24.07it/s]Animation 25: Create(DashedLine), etc.: 100%|██████████| 21/21 [00:00<00:00, 24.04it/s]                                                                                       [11/11/26 19:21:58] INFO     Animation 25 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/31                         
-                             d1a04fa0e8d54d2093aa26cf53                         
-                             861dd815163014cda66e078fe7                         
-                             bd0f475f0c.mp4'                                    
-[11/11/26 19:21:59] INFO     Animation 26 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/4b                         
-                             61b4fd46e74b751c0416657064                         
-                             36bdfd4e4aa68214ec5dd43cfa                         
-                             366306ffb7.mp4'                                    
-Animation 27: FadeIn(Text('so dim Hom(A, B′) = 1')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 27: FadeIn(Text('so dim Hom(A, B′) = 1')), etc.:  25%|██▌       | 3/12 [00:00<00:00, 24.58it/s]Animation 27: FadeIn(Text('so dim Hom(A, B′) = 1')), etc.:  50%|█████     | 6/12 [00:00<00:00, 24.65it/s]Animation 27: FadeIn(Text('so dim Hom(A, B′) = 1')), etc.:  75%|███████▌  | 9/12 [00:00<00:00, 24.71it/s]Animation 27: FadeIn(Text('so dim Hom(A, B′) = 1')), etc.: 100%|██████████| 12/12 [00:00<00:00, 24.59it/s]                                                                                                          [11/11/26 19:22:00] INFO     Animation 27 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/72                         
-                             2623eaef32a5c84d7500026d8c                         
-                             50936d230e281f07935710a9cb                         
-                             535256cfa5.mp4'                                    
-[11/11/26 19:22:01] INFO     Animation 28 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/b6                         
-                             b6cc2af8878b4a3d137237f10d                         
-                             1b2b0f696b7789c2c334a3961e                         
-                             15b0671d87.mp4'                                    
-Animation 29: FadeOut(VGroup of 8 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 29: FadeOut(VGroup of 8 submobjects):  50%|█████     | 4/8 [00:00<00:00, 31.47it/s]Animation 29: FadeOut(VGroup of 8 submobjects): 100%|██████████| 8/8 [00:00<00:00, 31.11it/s]                                                                                             [11/11/26 19:22:02] INFO     Animation 29 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/46                         
-                             14691e47736c2a4a5805f8276b                         
-                             4b7b38f4312b77e267442a45cb                         
-                             d6a8168c3d.mp4'                                    
-Animation 30: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 30: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 9/12 [00:00<00:00, 84.19it/s]                                                                                             [11/11/26 19:22:03] INFO     Animation 30 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/fd                         
-                             4564ccc7689cee24656301d43b                         
-                             ac53b04029e93521d9555e9525                         
-                             0715f5f121.mp4'                                    
-Animation 31: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]Animation 31: FadeIn(VGroup of 2 submobjects), etc.:  57%|█████▋    | 8/14 [00:00<00:00, 73.50it/s]                                                                                                   [11/11/26 19:22:04] INFO     Animation 31 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/2a                         
-                             2c95fbb70b959f5839b94a9359                         
-                             5b953d45ab48cd90e7768bc5f6                         
-                             2040ac8293.mp4'                                    
-                    INFO     Animation 32 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/74                         
-                             ab7f3190a582273c1535f9a122                         
-                             7a6203bbc1425ba75732fcb316                         
-                             c6e2b6da94.mp4'                                    
-Animation 33: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                     [11/11/26 19:22:05] INFO     Animation 33 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/ba                         
-                             ba4355a4ace4b2b24d3d9f702d                         
-                             5feb18b560a7dd8fcb89cdbb13                         
-                             fbce9271c7.mp4'                                    
-Animation 34: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 34: Create(VGroup of 3 submobjects), etc.:  50%|█████     | 9/18 [00:00<00:00, 81.16it/s]Animation 34: Create(VGroup of 3 submobjects), etc.: 100%|██████████| 18/18 [00:00<00:00, 80.52it/s]                                                                                                                        INFO     Animation 34 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/3e                         
-                             af733ed9dd9a5eef70143de7bb                         
-                             060c8b244d3735687b40b5aff6                         
-                             caa55d1064.mp4'                                    
-Animation 35: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 35: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 54.61it/s]Animation 35: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 53.76it/s]                                                                                              [11/11/26 19:22:06] INFO     Animation 35 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Pr                         
-                             oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/03                         
-                             9fe460429b024dc5622735653d                         
-                             9c9ae57214f07a9a21c4409f9b                         
-                             1e9a369931.mp4'                                    
-Animation 36: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]Animation 36: _MethodAnimation(ValueTracker):  67%|██████▋   | 6/9 [00:00<00:00, 59.67it/s]                                                                                                               INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/18                         
+                             dc6eff6ddf8aebfbb70e850e10                         
+                             9b7c14c390172e3fb9a77bbb4c                         
+                             2057931ddf.mp4'                                    
+Animation 6: _MethodAnimation(ValueTracker):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                       INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
                              tial_movie_files/ProofM/fa                         
-                             3cae0c621c60e1bfdc9b519130                         
-                             6c3b8ca0dcd27282cee3007e88                         
-                             fa2ce2e896.mp4'                                    
-[11/11/26 19:22:07] INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             e930af61a5346835a1053f1f8f                         
+                             4ef31012761a94468b7433f76d                         
+                             73648fdebf.mp4'                                    
+[11/11/26 21:45:49] INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/c9                         
-                             cfb18fa778e530df3fce09195b                         
-                             1862e73de3dcb1445184a3757f                         
-                             f0de5b207e.mp4'                                    
-Animation 38: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 38: FadeOut(VGroup of 2 submobjects): 100%|██████████| 6/6 [00:00<00:00, 52.04it/s]                                                                                             [11/11/26 19:22:08] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/d4                         
+                             71e2a313cdd0eae92690d62237                         
+                             554f05b1810f4f969952693dc1                         
+                             92c372d7e2.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}A =                                
+                             \tau^{-s}P_i,\qquad B =                            
+                             \tau^{-t}P_j\special{dvisvg                        
+                             m:raw </g>} to                                     
+                             ../mediadirs/ProofM/Tex/854                        
+                             d0789713f8938.tex                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\mathrm{Hom                        
+                             }(A,B) = \mathrm{Hom}(P_i,\                        
+                             \tau^{s-t}P_j)\special{dvis                        
+                             vgm:raw </g>} to                                   
+                             ../mediadirs/ProofM/Tex/af8                        
+                             82d49cd720b3f.tex                                  
+[11/11/26 21:45:50] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}v =                                
+                             \rho^{-2(t-s)}\,\frac{u(P_j                        
+                             )}{u(P_i)} \;\le\; \Omega =                        
+                             \max_{i,j}\frac{u(P_j)}{u(P                        
+                             _i)}\special{dvisvgm:raw                           
+                             </g>} to                                           
+                             ../mediadirs/ProofM/Tex/d68                        
+                             cd1fab6210fff.tex                                  
+Animation 8: FadeIn(MathTex('A = \\tau^{-s}P_i,\\qquad B = \\tau^{-t}P_j')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                      INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/24                         
+                             6f028e6b8a17702a27d365095c                         
+                             9df015987c9516cf14170888c2                         
+                             81e84d2def.mp4'                                    
+[11/11/26 21:45:51] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/27                         
+                             01f85c5430497d45d74eeaadf2                         
+                             97463dea24d0a4381a2bd10f36                         
+                             835a11a9af.mp4'                                    
+Animation 10: FadeIn(MathTex('\\mathrm{Hom}(A,B) = \\mathrm{Hom}(P_i,\\ \\tau^{s-t}P_j)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                     INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/55                         
+                             2a98a3bc82b16a626e703a5249                         
+                             8500b9b61257f6a153c15575b3                         
+                             d31398da30.mp4'                                    
+                    INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/bf                         
+                             d60faad3e667f00cea03d556fd                         
+                             39fa2aeb4dd948627030102753                         
+                             32867b992a.mp4'                                    
+Animation 12: FadeIn(Text('s > t  ⇒  τ^(s−t) P_j is a shifted module  ⇒  no maps')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 12: FadeIn(Text('s > t  ⇒  τ^(s−t) P_j is a shifted module  ⇒  no maps')):  89%|████████▉ | 8/9 [00:00<00:00, 76.60it/s]                                                                                                                                  [11/11/26 21:45:52] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/92                         
+                             083f8e29372391d433afb202f7                         
+                             356e8154f545a11de6875aa4a2                         
+                             0ae899bc16.mp4'                                    
+                    INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/72                         
+                             981c9b46d99da3f2f79bf6cbdf                         
+                             b1f69731283e21e837558e4feb                         
+                             2719d67499.mp4'                                    
+Animation 14: FadeIn(Text('so t ≥ s: maps never point to an earlier column')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 14: FadeIn(Text('so t ≥ s: maps never point to an earlier column')):  78%|███████▊  | 7/9 [00:00<00:00, 63.45it/s]                                                                                                                            [11/11/26 21:45:53] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/fd                         
+                             36de0170be52967c3bbd95a08c                         
+                             583e8b712c46907749db03e6ef                         
+                             9f2e248f9f.mp4'                                    
+                    INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
                              tial_movie_files/ProofM/b2                         
-                             22e75e64cbaa7ba9069d322628                         
-                             35c6920526bf46d5301334ff54                         
-                             7161c1ff5c.mp4'                                    
-Animation 39: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 39: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 55.11it/s]Animation 39: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 54.77it/s]                                                                                              [11/11/26 19:22:09] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             3de03825275306693e8da4603c                         
+                             a5770e35119d7ca6e2ba970dc9                         
+                             10f2d45023.mp4'                                    
+Animation 16: FadeIn(MathTex('v = \\rho^{-2(t-s)}\\,\\frac{u(P_j)}{u(P_i)} \\;\\le\\; \\Omega = \\max_{i,j}\\frac{u(P_j)}{u(P_i)}')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 16: FadeIn(MathTex('v = \\rho^{-2(t-s)}\\,\\frac{u(P_j)}{u(P_i)} \\;\\le\\; \\Omega = \\max_{i,j}\\frac{u(P_j)}{u(P_i)}')):  67%|██████▋   | 6/9 [00:00<00:00, 50.27it/s]                                                                                                                                                                                   [11/11/26 21:45:54] INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/28                         
-                             8304b17c87840a59bb9d907c30                         
-                             950c879eb55360900db3cc52d7                         
-                             95091edd47.mp4'                                    
-Animation 40: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]Animation 40: _MethodAnimation(ValueTracker):  55%|█████▍    | 6/11 [00:00<00:00, 59.67it/s]                                                                                                                INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/b2                         
+                             d1f63d3e6fa0c24aab6b55f29e                         
+                             f497b546e7b4fb566647fe7c9a                         
+                             6ad5e6d94a.mp4'                                    
+                    INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/e7                         
+                             28f7e1326f59b0466af64de562                         
+                             df97805a4cbb923efcbcb775cc                         
+                             ee8ac9f1ad.mp4'                                    
+Animation 18: Create(DashedLine), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 18: Create(DashedLine), etc.:  42%|████▏     | 5/12 [00:00<00:00, 48.34it/s]Animation 18: Create(DashedLine), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 48.46it/s]                                                                                       [11/11/26 21:45:55] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/5b                         
+                             5c284496420fdfe1d929796f71                         
+                             20fc2576d06284619e8169821c                         
+                             0b7583b95c.mp4'                                    
+[11/11/26 21:45:56] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/3b                         
+                             7c10037b8a380b20a121c01bc5                         
+                             e7844eea329894bb2119894e7b                         
+                             1e882b8f9e.mp4'                                    
+Animation 20: FadeOut(VGroup of 5 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 20: FadeOut(VGroup of 5 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 41.69it/s]                                                                                             [11/11/26 21:45:57] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/5b                         
+                             d389355a45d901e94e37749ba1                         
+                             46edf2ffc5793d0d3812043560                         
+                             5ed0da8ac0.mp4'                                    
+Animation 21: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 21: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 99.28it/s]                                                                                              [11/11/26 21:45:58] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/fc                         
+                             049c5916e94949964425a7e5ef                         
+                             7c148facf98b16ca74558aa3e1                         
+                             ef90a79eff.mp4'                                    
+                    INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/91                         
+                             00949056128fd09748a0e9b748                         
+                             15227aac92e2c2a04dac54f170                         
+                             daaf147e8c.mp4'                                    
+Animation 23: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                       INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/15                         
+                             63959c1c84170264537e0c6044                         
+                             82c01b4c0961e7e66b73d06e75                         
+                             682d78dee4.mp4'                                    
+Animation 24: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   [11/11/26 21:45:59] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/ef                         
+                             73e6fefac1b6ef687ce632b01f                         
+                             74f1a4fd78664cce30cd09c6f7                         
+                             8aeb0b4130.mp4'                                    
+Animation 25: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                       INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/8f                         
+                             416e17b986ef21a573805df51c                         
+                             4bb0f70ae4e419dbe451ee07dc                         
+                             7a597ddfb1.mp4'                                    
+Animation 26: FadeIn(Text('contradiction')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 26: FadeIn(Text('contradiction')), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 96.84it/s]                                                                                                                      INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/37                         
+                             0027528b85d206ff9e33731ebe                         
+                             746cee3fdc9432067c3d2bd4a7                         
+                             7a9195f0f1.mp4'                                    
+Animation 27: _MethodAnimation(ValueTracker), etc.:   0%|          | 0/9 [00:00<?, ?it/s]                                                                                         [11/11/26 21:46:00] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/31                         
+                             2ef78105efff1273cb30e4e913                         
+                             7cd25e0a0668df72fd7ccfd53a                         
+                             823fb9edbc.mp4'                                    
+                    INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/48                         
+                             8d8bcfaf8a0b0c00c87c1b39fb                         
+                             f093eb79fe30e5881e3c91c51a                         
+                             378b1b03ca.mp4'                                    
+Animation 29: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                     [11/11/26 21:46:01] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/cb                         
+                             6ad36b4fe26c8eee1f3e674bac                         
+                             9986d5c19c24ea8804fb5c2c4d                         
+                             b8d5dddc1e.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\mathrm{Hom                        
+                             }(B',A)=0 \quad                                    
+                             (\text{directed})\special{d                        
+                             visvgm:raw </g>} to                                
+                             ../mediadirs/ProofM/Tex/f74                        
+                             c9cac7763caef.tex                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\mathrm{Hom                        
+                             }(B',A[1]) \cong                                   
+                             D\,\mathrm{Hom}(A,\tau B')                         
+                             = 0 \quad (\max                                    
+                             k)\special{dvisvgm:raw                             
+                             </g>} to                                           
+                             ../mediadirs/ProofM/Tex/c0b                        
+                             f408ab6810873.tex                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\mathrm{Hom                        
+                             }(A,B'[1]) \cong                                   
+                             D\,\mathrm{Hom}(B',\tau A)                         
+                             = 0 \quad (\text{no                                
+                             cycles})\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             ../mediadirs/ProofM/Tex/bc3                        
+                             0963d97747487.tex                                  
+Animation 30: FadeIn(Text('Step 1:  k maximal with Hom(A, τᵏB) ≠ 0')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                            [11/11/26 21:46:02] INFO     Animation 30 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
                              tial_movie_files/ProofM/f9                         
-                             a8fd6c07cfaec2e1e9884cd687                         
-                             a0b9a35db03e9becd5d9bea8b7                         
-                             63af5b73ef.mp4'                                    
-[11/11/26 19:22:10] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             008ce280f8429c81274ac69a9e                         
+                             b66cda74ccf5a15cf5d35ec495                         
+                             1122af1793.mp4'                                    
+[11/11/26 21:46:03] INFO     Animation 31 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/a8                         
-                             1a28dbcca5e34de256530485cc                         
-                             a1dc4b66a89e45d23835169117                         
-                             475c18fd84.mp4'                                    
-Animation 42: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]Animation 42: _MethodAnimation(ValueTracker):  64%|██████▎   | 7/11 [00:00<00:00, 60.73it/s]                                                                                                                INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/21                         
+                             5018d94bde47a29b0cb48525f9                         
+                             44ab21cd04c79d208ef56f514c                         
+                             ba8b1a5b57.mp4'                                    
+Animation 32: FadeIn(Text('B′ = τᵏB:  u grows by ρ^(2k), so v only grows')), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 32: FadeIn(Text('B′ = τᵏB:  u grows by ρ^(2k), so v only grows')), etc.:  33%|███▎      | 6/18 [00:00<00:00, 49.86it/s]Animation 32: FadeIn(Text('B′ = τᵏB:  u grows by ρ^(2k), so v only grows')), etc.:  61%|██████    | 11/18 [00:00<00:00, 47.17it/s]Animation 32: FadeIn(Text('B′ = τᵏB:  u grows by ρ^(2k), so v only grows')), etc.:  89%|████████▉ | 16/18 [00:00<00:00, 45.74it/s]                                                                                                                                                      INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/56                         
+                             4dfaf5732361388ecf9a6114e3                         
+                             f7db7daff7fa00dadfb1e80195                         
+                             8d736bb7c3.mp4'                                    
+Animation 33: GrowArrow(Arrow), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 33: GrowArrow(Arrow), etc.:  75%|███████▌  | 9/12 [00:00<00:00, 87.99it/s]                                                                                    [11/11/26 21:46:04] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/b0                         
+                             504902f4b93ebd1ce7b03d383a                         
+                             e14724ecb1c81853fccc633d49                         
+                             25e693599a.mp4'                                    
+                    INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/b9                         
+                             617fef7c753876fed8784593f1                         
+                             355db45c62728ec9c52f07d2ed                         
+                             50854fe5a6.mp4'                                    
+Animation 35: FadeIn(MathTex("\\mathrm{Hom}(B',A)=0 \\quad (\\text{directed})")):   0%|          | 0/9 [00:00<?, ?it/s]Animation 35: FadeIn(MathTex("\\mathrm{Hom}(B',A)=0 \\quad (\\text{directed})")):  89%|████████▉ | 8/9 [00:00<00:00, 71.42it/s]                                                                                                                               [11/11/26 21:46:05] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/38                         
+                             543050fcd34bf71ecaebab7267                         
+                             2685f6095f92ad31b676a5b600                         
+                             8a3d5d2526.mp4'                                    
+                    INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/94                         
+                             e54fa853a630059934715af4c9                         
+                             16a8ddbeabf087823f1991312e                         
+                             8bf3b79183.mp4'                                    
+Animation 37: FadeIn(MathTex("\\mathrm{Hom}(B',A[1]) \\cong D\\,\\mathrm{Hom}(A,\\tau B') = 0 \\quad (\\max k)")):   0%|          | 0/9 [00:00<?, ?it/s]Animation 37: FadeIn(MathTex("\\mathrm{Hom}(B',A[1]) \\cong D\\,\\mathrm{Hom}(A,\\tau B') = 0 \\quad (\\max k)")):  78%|███████▊  | 7/9 [00:00<00:00, 59.66it/s]                                                                                                                                                                                    INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/67                         
+                             8bf7d81890222d67aa3fb61c30                         
+                             79e26fd5af0d7b5ba0d17f9867                         
+                             8a34810c44.mp4'                                    
+[11/11/26 21:46:06] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/4d                         
+                             334454b149c061361f81a080e9                         
+                             1aaaa281bac920bd3ce3230169                         
+                             9d702b2beb.mp4'                                    
+Animation 39: FadeIn(MathTex("\\mathrm{Hom}(A,B'[1]) \\cong D\\,\\mathrm{Hom}(B',\\tau A) = 0 \\quad (\\text{no cycles})")):   0%|          | 0/9 [00:00<?, ?it/s]Animation 39: FadeIn(MathTex("\\mathrm{Hom}(A,B'[1]) \\cong D\\,\\mathrm{Hom}(B',\\tau A) = 0 \\quad (\\text{no cycles})")):  56%|█████▌    | 5/9 [00:00<00:00, 48.70it/s]                                                                                                                                                                          [11/11/26 21:46:07] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/b4                         
+                             71a9ece294ad1298ec00e42fad                         
+                             6aee85ad3ecb8862e2de456667                         
+                             1511e7ad9c.mp4'                                    
+                    INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/c2                         
+                             5379ff9b3522dca78a317cd960                         
+                             4e665ad7419c7691adc787ddec                         
+                             f31325c736.mp4'                                    
+Animation 41: FadeIn(Text('⇒ exceptional pair, maps only in degree 0')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 41: FadeIn(Text('⇒ exceptional pair, maps only in degree 0')):  44%|████▍     | 4/9 [00:00<00:00, 39.01it/s]Animation 41: FadeIn(Text('⇒ exceptional pair, maps only in degree 0')):  89%|████████▉ | 8/9 [00:00<00:00, 38.88it/s]                                                                                                                      [11/11/26 21:46:08] INFO     Animation 41 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/64                         
+                             520d1ff7d2ff8148212221854a                         
+                             b7aa4a4287947bbdb3ffd2981e                         
+                             c4530fba94.mp4'                                    
+                    INFO     Animation 42 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/db                         
+                             7a4c3e2a34923240c7e6190960                         
+                             444da861bef33d0f182fab1477                         
+                             222a0126cb.mp4'                                    
+[11/11/26 21:46:10] INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/31                         
+                             dcc7d230019bfa43705a9ef706                         
+                             382d5bb8e65b70af0b116760f9                         
+                             6476c1bc62.mp4'                                    
+Animation 44: FadeOut(VGroup of 6 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 44: FadeOut(VGroup of 6 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 34.05it/s]                                                                                             [11/11/26 21:46:11] INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/21                         
+                             69a49859c15bad01c3b2fa7e0a                         
+                             8b755ddbe7050b33c4ab16804f                         
+                             4217898db3.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}[E_{j+1}] =                        
+                             m[E_j] - [E_{j-1}],\quad A                         
+                             \to E_j \ne                                        
+                             0\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/ProofM/Tex/8f5                        
+                             6f8d369e303d0.tex                                  
+Animation 45: FadeIn(Text('if dim Hom(A, B′) = m ≥ 2: a copy of the m-Kronecker')):   0%|          | 0/11 [00:00<?, ?it/s]Animation 45: FadeIn(Text('if dim Hom(A, B′) = m ≥ 2: a copy of the m-Kronecker')): 100%|██████████| 11/11 [00:00<00:00, 106.70it/s]                                                                                                                                    [11/11/26 21:46:12] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/9d                         
+                             58f5fceadab389701b880bfed5                         
+                             fc883e6324c3600822ba9ec551                         
+                             f971921176.mp4'                                    
+                    INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/24                         
+                             5ce3b820ac5457e3616c3319e4                         
+                             a5e7fd250a745496e6eba169d4                         
+                             6086001220.mp4'                                    
+Animation 47: FadeIn(MathTex('[E_{j+1}] = m[E_j] - [E_{j-1}],\\quad A \\to E_j \\ne 0')):   0%|          | 0/11 [00:00<?, ?it/s]Animation 47: FadeIn(MathTex('[E_{j+1}] = m[E_j] - [E_{j-1}],\\quad A \\to E_j \\ne 0')):  73%|███████▎  | 8/11 [00:00<00:00, 77.98it/s]                                                                                                                                        [11/11/26 21:46:13] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/73                         
+                             ab7322b653a3ef71c96f2e31df                         
+                             3f65f62c036ab9748512fdd5bc                         
+                             acd2f44708.mp4'                                    
+                    INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/b7                         
+                             11a540847bbcc24e7254a97d6b                         
+                             5b9024bd660db2681ae4eea6e3                         
+                             994afc8f4f.mp4'                                    
+Animation 49: FadeIn(Text('ψ(E_j) lies on rays through B′ − tA (0 ≤ t < 1)')), etc.:   0%|          | 0/11 [00:00<?, ?it/s]Animation 49: FadeIn(Text('ψ(E_j) lies on rays through B′ − tA (0 ≤ t < 1)')), etc.:  64%|██████▎   | 7/11 [00:00<00:00, 60.52it/s]                                                                                                                                   [11/11/26 21:46:14] INFO     Animation 49 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/97                         
+                             5967cbd14b320b4fe0aa2a7060                         
+                             fc184df9b8e81261d858493b8b                         
+                             57c4e82af4.mp4'                                    
+                    INFO     Animation 50 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/0b                         
+                             627cb99413155275f7e389070c                         
+                             88f048ca3debc32e951c0704e4                         
+                             ab56da5a96.mp4'                                    
+Animation 51: FadeIn(Text('u(B′) ≥ u(A): that line misses "regular", crosses "empty"')), etc.:   0%|          | 0/11 [00:00<?, ?it/s]Animation 51: FadeIn(Text('u(B′) ≥ u(A): that line misses "regular", crosses "empty"')), etc.:  36%|███▋      | 4/11 [00:00<00:00, 30.60it/s]Animation 51: FadeIn(Text('u(B′) ≥ u(A): that line misses "regular", crosses "empty"')), etc.:  73%|███████▎  | 8/11 [00:00<00:00, 30.87it/s]                                                                                                                                             [11/11/26 21:46:15] INFO     Animation 51 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/e3                         
+                             a781e266df2155350e84295c5e                         
+                             651a85f28fa6834b22ecd74658                         
+                             c8aaa4c3fe.mp4'                                    
+[11/11/26 21:46:16] INFO     Animation 52 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/20                         
+                             7c2de082a8ed5f5709402d0b3e                         
+                             89ebc87757b9321c38f2bdbb99                         
+                             ef79258553.mp4'                                    
+Animation 53: FadeIn(Text('⇒ every E_j is in the strip or the shifted strip')):   0%|          | 0/11 [00:00<?, ?it/s]Animation 53: FadeIn(Text('⇒ every E_j is in the strip or the shifted strip')):  45%|████▌     | 5/11 [00:00<00:00, 39.95it/s]Animation 53: FadeIn(Text('⇒ every E_j is in the strip or the shifted strip')):  82%|████████▏ | 9/11 [00:00<00:00, 39.69it/s]                                                                                                                              [11/11/26 21:46:17] INFO     Animation 53 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/57                         
+                             f58c6b1ee25c4ec844deb150a6                         
+                             6bf76518a05aaf2b9a11f05320                         
+                             27e7b49df8.mp4'                                    
+                    INFO     Animation 54 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/03                         
+                             7531626eafbd723e79c4d078ab                         
+                             eaec77ff1b753ee3a777f4b64f                         
+                             0d3f2017e7.mp4'                                    
+Animation 55: FadeIn(Text('strip: u stays ≥ u(B′), but E_j march right, u → 0')):   0%|          | 0/11 [00:00<?, ?it/s]Animation 55: FadeIn(Text('strip: u stays ≥ u(B′), but E_j march right, u → 0')):  36%|███▋      | 4/11 [00:00<00:00, 34.66it/s]Animation 55: FadeIn(Text('strip: u stays ≥ u(B′), but E_j march right, u → 0')):  73%|███████▎  | 8/11 [00:00<00:00, 34.96it/s]                                                                                                                                [11/11/26 21:46:18] INFO     Animation 55 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/71                         
+                             d948c92e2d9a2bd9c3ce3fc8b9                         
+                             3ac5bfc0cf97662fd0a3357d69                         
+                             28a70e6937.mp4'                                    
+[11/11/26 21:46:19] INFO     Animation 56 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/8c                         
+                             0e4136995a50e68d7aaa065358                         
+                             b27e05733ab9a2501621808b8b                         
+                             b5aad027ef.mp4'                                    
+Animation 57: FadeIn(Text('shifted: Serre duality sends them left, u → ∞')):   0%|          | 0/11 [00:00<?, ?it/s]Animation 57: FadeIn(Text('shifted: Serre duality sends them left, u → ∞')):  36%|███▋      | 4/11 [00:00<00:00, 31.22it/s]Animation 57: FadeIn(Text('shifted: Serre duality sends them left, u → ∞')):  73%|███████▎  | 8/11 [00:00<00:00, 31.08it/s]                                                                                                                                               INFO     Animation 57 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/a1                         
+                             72783ef606d9b7db9e4563ce91                         
+                             13874c029c49132af3bffa2215                         
+                             49124b54f8.mp4'                                    
+[11/11/26 21:46:20] INFO     Animation 58 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/96                         
+                             66e9f48257058857769dbc00c3                         
+                             560a086a46e2fdf05adde62de6                         
+                             56dd8491d6.mp4'                                    
+Animation 59: FadeIn(Text('both impossible  ⇒  m = 1')):   0%|          | 0/11 [00:00<?, ?it/s]Animation 59: FadeIn(Text('both impossible  ⇒  m = 1')):  27%|██▋       | 3/11 [00:00<00:00, 29.54it/s]Animation 59: FadeIn(Text('both impossible  ⇒  m = 1')):  55%|█████▍    | 6/11 [00:00<00:00, 29.12it/s]Animation 59: FadeIn(Text('both impossible  ⇒  m = 1')):  82%|████████▏ | 9/11 [00:00<00:00, 28.96it/s]                                                                                                       [11/11/26 21:46:21] INFO     Animation 59 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/b7                         
+                             0f82708030bf73e77e254400b7                         
+                             9876320ef3ba15776c3e798172                         
+                             94b80b5520.mp4'                                    
+[11/11/26 21:46:22] INFO     Animation 60 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/7f                         
+                             14c71d1bde344e6298fc385ce8                         
+                             121215badb38374b35ad2508e0                         
+                             01faf9fcdb.mp4'                                    
+Animation 61: FadeOut(DashedLine), etc.:   0%|          | 0/9 [00:00<?, ?it/s]Animation 61: FadeOut(DashedLine), etc.:  33%|███▎      | 3/9 [00:00<00:00, 23.16it/s]Animation 61: FadeOut(DashedLine), etc.:  67%|██████▋   | 6/9 [00:00<00:00, 23.02it/s]Animation 61: FadeOut(DashedLine), etc.: 100%|██████████| 9/9 [00:00<00:00, 23.10it/s]                                                                                                          INFO     Animation 61 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
                              tial_movie_files/ProofM/e2                         
-                             aa839a9f53114f93472b44b481                         
-                             fd4318f85c2269e4294f950019                         
-                             2a91a4e5c4.mp4'                                    
-[11/11/26 19:22:11] INFO     Animation 43 : Partial     scene_file_writer.py:173
+                             e7c42de4507114cdce8045c5b4                         
+                             c828a0c23a6996dd0a47737d4c                         
+                             4cc3b6bda0.mp4'                                    
+[11/11/26 21:46:24] INFO     Animation 62 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/fb                         
-                             456570ec9bf035e837ede743cb                         
-                             5e73f9bd68a04b4b7b40b76459                         
-                             54045063d6.mp4'                                    
-Animation 44: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]Animation 44: _MethodAnimation(ValueTracker):  64%|██████▎   | 7/11 [00:00<00:00, 61.07it/s]                                                                                                                INFO     Animation 44 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/0d                         
+                             bd74aa9ea79d7b1dfe5aa318a9                         
+                             7049fcfe1b0bf0ac6da71d5e80                         
+                             0612a5fa7b.mp4'                                    
+Animation 63: FadeOut(VGroup of 8 submobjects), etc.:   0%|          | 0/6 [00:00<?, ?it/s]Animation 63: FadeOut(VGroup of 8 submobjects), etc.:  50%|█████     | 3/6 [00:00<00:00, 20.15it/s]Animation 63: FadeOut(VGroup of 8 submobjects), etc.: 100%|██████████| 6/6 [00:00<00:00, 20.06it/s]                                                                                                   [11/11/26 21:46:26] INFO     Animation 63 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/4e                         
-                             d1478bb7048591326649236815                         
-                             dee72daa51c95e3d55eb045fea                         
-                             1f1dc75163.mp4'                                    
-Animation 45: FadeIn(Text('through the ceiling!')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 45: FadeIn(Text('through the ceiling!')), etc.:  42%|████▏     | 5/12 [00:00<00:00, 47.77it/s]Animation 45: FadeIn(Text('through the ceiling!')), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 48.24it/s]                                                                                                         [11/11/26 19:22:12] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/3b                         
+                             fc7b8bbce562126f931b3c2cfe                         
+                             5e68f7d4b3bfe47ef66d19b771                         
+                             c9e719a84f.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}A \to B'                           
+                             \to Z \to A[1],\qquad [Z] =                        
+                             [B'] -                                             
+                             [A]\special{dvisvgm:raw                            
+                             </g>} to                                           
+                             ../mediadirs/ProofM/Tex/229                        
+                             18020a9a75cd9.tex                                  
+Animation 64: FadeIn(Text('Step 2:  triangle')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 64: FadeIn(Text('Step 2:  triangle')), etc.:  92%|█████████▏| 11/12 [00:00<00:00, 103.72it/s]                                                                                                       [11/11/26 21:46:27] INFO     Animation 64 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/3e                         
-                             4a123a63e17d40bce36bb17b36                         
-                             7d4b3cc0da87d31431922d1dd0                         
-                             2b2edcacb4.mp4'                                    
-Animation 46: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 46: FadeIn(VGroup of 2 submobjects):  42%|████▏     | 5/12 [00:00<00:00, 42.41it/s]Animation 46: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 42.65it/s]                                                                                              [11/11/26 19:22:13] INFO     Animation 46 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/51                         
+                             480e9b209cf4ad0537b32ffe13                         
+                             9d2e2d5712de46323e687f91e0                         
+                             b8eae4aa25.mp4'                                    
+                    INFO     Animation 65 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/f7                         
-                             f4ce033dc1e437cba1737dbbeb                         
-                             fc4f95a1f0da50263052fe156d                         
-                             036bdf283c.mp4'                                    
-[11/11/26 19:22:14] INFO     Animation 47 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/a9                         
+                             8352d9235c379623dc3c386dde                         
+                             5ddb6333c818b49c5f1e93a493                         
+                             7cd80e4d3b.mp4'                                    
+Animation 66: FadeIn(Text('B′ → Z ≠ 0  ⇒  Z: strip, regular, or shifted strip')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 66: FadeIn(Text('B′ → Z ≠ 0  ⇒  Z: strip, regular, or shifted strip')):  89%|████████▉ | 8/9 [00:00<00:00, 79.38it/s]                                                                                                                               [11/11/26 21:46:28] INFO     Animation 66 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/7a                         
-                             95415c26904da06f7c98f67fb7                         
-                             93b0e22fa8bea24babc6dd9494                         
-                             08035f92c2.mp4'                                    
-Animation 48: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 48: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 18.07it/s]Animation 48: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 17.99it/s]Animation 48: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 17.94it/s]Animation 48: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 17.77it/s]                                                                           [11/11/26 19:22:15] INFO     Animation 48 : Partial     scene_file_writer.py:173
+                             tial_movie_files/ProofM/c9                         
+                             ca752066d64714a8dcfc15e81b                         
+                             a495643c0c4630577ec0b1958e                         
+                             5da859d24e.mp4'                                    
+                    INFO     Animation 67 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Pr                         
                              oofM/videos/ch4/480p15/par                         
-                             tial_movie_files/ProofM/14                         
-                             3b7c8a3ba8e1acf334b51943cd                         
-                             f0d46f3b16f715bdebadd2ba25                         
-                             e1d5e98820.mp4'                                    
-                    INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:22:20] WARNING  Some options were not      scene_file_writer.py:944
+                             tial_movie_files/ProofM/ef                         
+                             b1c9074f67f5c3714aeb291db4                         
+                             4d4f769890944a0bbabb5741c7                         
+                             89bd4944e9.mp4'                                    
+Animation 68: FadeIn(Text('regular ⇒ ψ(Z) in "regular" ⇒ u(B′) < u(A)  ✗')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 68: FadeIn(Text('regular ⇒ ψ(Z) in "regular" ⇒ u(B′) < u(A)  ✗')), etc.:  58%|█████▊    | 7/12 [00:00<00:00, 60.95it/s]                                                                                                                                 [11/11/26 21:46:29] INFO     Animation 68 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/86                         
+                             e52ca81041df736221556e75a8                         
+                             a86e64ba8af25e586c52a5563e                         
+                             2a10e50e2c.mp4'                                    
+                    INFO     Animation 69 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/73                         
+                             166f46ba0c6530bf3551fda7e3                         
+                             5ad63f2e592d98ff5174a4fe3d                         
+                             31e628a77a.mp4'                                    
+Animation 70: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                     [11/11/26 21:46:30] INFO     Animation 70 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/f4                         
+                             db47f8f095136382b4c7e84ecf                         
+                             6e81d77ad36596552d73d60ad3                         
+                             01811e09a2.mp4'                                    
+Animation 71: FadeIn(Text('Z in strip: (A, B′, Z);   Z = D[1]: rotate to (D, A, B′)')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 71: FadeIn(Text('Z in strip: (A, B′, Z);   Z = D[1]: rotate to (D, A, B′)')), etc.:  33%|███▎      | 5/15 [00:00<00:00, 46.87it/s]Animation 71: FadeIn(Text('Z in strip: (A, B′, Z);   Z = D[1]: rotate to (D, A, B′)')), etc.:  67%|██████▋   | 10/15 [00:00<00:00, 45.12it/s]Animation 71: FadeIn(Text('Z in strip: (A, B′, Z);   Z = D[1]: rotate to (D, A, B′)')), etc.: 100%|██████████| 15/15 [00:00<00:00, 44.92it/s]                                                                                                                                                                 INFO     Animation 71 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/ec                         
+                             d961ba6030734d23ef9d5da6d7                         
+                             c9e0a8ae07b4c74e9e8998c3a2                         
+                             2a5d373589.mp4'                                    
+[11/11/26 21:46:31] INFO     Animation 72 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/8f                         
+                             cdf53cb48a1503de64fcbb4c50                         
+                             33a7297c6909e80968a1701449                         
+                             9f694a5021.mp4'                                    
+Animation 73: FadeIn(Text('middle = sum of outer ⇒ its u lies between')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 73: FadeIn(Text('middle = sum of outer ⇒ its u lies between')):  56%|█████▌    | 5/9 [00:00<00:00, 40.88it/s]                                                                                                                                           INFO     Animation 73 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/f2                         
+                             feaeba43e7d4eb059cec8aa967                         
+                             9d074ed94921a86cc2211df7e1                         
+                             8e54e525fa.mp4'                                    
+[11/11/26 21:46:32] INFO     Animation 74 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/8a                         
+                             520ac3d834286c432b55f336c1                         
+                             60bcb1186c059a903b88160006                         
+                             3424e93b86.mp4'                                    
+Animation 75: FadeIn(Text('⇒ outer ratio ≥ v')), etc.:   0%|          | 0/11 [00:00<?, ?it/s]Animation 75: FadeIn(Text('⇒ outer ratio ≥ v')), etc.:  36%|███▋      | 4/11 [00:00<00:00, 39.31it/s]Animation 75: FadeIn(Text('⇒ outer ratio ≥ v')), etc.:  82%|████████▏ | 9/11 [00:00<00:00, 39.94it/s]                                                                                                     [11/11/26 21:46:33] INFO     Animation 75 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/cd                         
+                             6981a7ffb250d91722820262aa                         
+                             ac76bb27a66ede2db43955df37                         
+                             f895910af0.mp4'                                    
+[11/11/26 21:46:34] INFO     Animation 76 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/91                         
+                             afc36770281174b94a1f128f2c                         
+                             4f22d41ede272ef0bdad2b9a93                         
+                             5951884b04.mp4'                                    
+Animation 77: FadeOut(VGroup of 7 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 77: FadeOut(VGroup of 7 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 32.31it/s]                                                                                             [11/11/26 21:46:35] INFO     Animation 77 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/0a                         
+                             873e44d6f9b4059325ae5f9770                         
+                             c2edb3def9909ca7f1f7396060                         
+                             526a1e36f6.mp4'                                    
+[11/11/26 21:46:36] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\text{Serre                        
+                             : } \mathrm{Hom}(Z_1, \tau                         
+                             Z_3) \ne 0 \iff                                    
+                             \mathrm{Hom}(\tau^{-1}Z_1,                         
+                             Z_3) \ne                                           
+                             0\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/ProofM/Tex/e97                        
+                             13bf051da73e9.tex                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}u(\tau^{-1}                        
+                             Z_1) = u(Z_1)/\rho^2 \                             
+                             \Rightarrow\ v_{\text{new}}                        
+                             \ge \rho^2                                         
+                             v\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/ProofM/Tex/58c                        
+                             12fc6f1250c94.tex                                  
+Animation 78: FadeIn(Text('Step 3:  call them Z₁ → Z₂ → Z₃')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                    [11/11/26 21:46:37] INFO     Animation 78 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/b2                         
+                             2e04166ae9ad8a35239f53a56a                         
+                             47ce28241322491061b393ce2c                         
+                             b5ce76261f.mp4'                                    
+                    INFO     Animation 79 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/d8                         
+                             6b8fc4c5c1574f7bc8fcebd7a0                         
+                             83f7f12e6259ff1221f7c2d1e6                         
+                             8c5fa01f88.mp4'                                    
+Animation 80: FadeIn(Text('Z₃ → Z₁[1] ≠ 0, since Z₂ is indecomposable')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 80: FadeIn(Text('Z₃ → Z₁[1] ≠ 0, since Z₂ is indecomposable')):  89%|████████▉ | 8/9 [00:00<00:00, 77.36it/s]                                                                                                                                           INFO     Animation 80 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/80                         
+                             c878bcf53ba5034162cc0df2cc                         
+                             9c4245153482e5b53e3f229c47                         
+                             dd2fe0f6ec.mp4'                                    
+[11/11/26 21:46:38] INFO     Animation 81 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/0c                         
+                             af67118898f908f2c8079fb2bb                         
+                             c70f81e33d8e53e738fd3700bc                         
+                             dc74d13485.mp4'                                    
+Animation 82: FadeIn(MathTex('\\text{Serre: } \\mathrm{Hom}(Z_1, \\tau Z_3) \\ne 0 \\iff \\mathrm{Hom}(\\tau^{-1}Z_1, Z_3) \\ne 0')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 82: FadeIn(MathTex('\\text{Serre: } \\mathrm{Hom}(Z_1, \\tau Z_3) \\ne 0 \\iff \\mathrm{Hom}(\\tau^{-1}Z_1, Z_3) \\ne 0')):  78%|███████▊  | 7/9 [00:00<00:00, 60.84it/s]                                                                                                                                                                                                       INFO     Animation 82 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/9c                         
+                             e92d8dacd4609b0eef77cae67e                         
+                             94d8f65660a30d3bb20c2209c5                         
+                             1d14ca7859.mp4'                                    
+[11/11/26 21:46:39] INFO     Animation 83 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/03                         
+                             741dd0040270fbdcf2737209af                         
+                             cb94c2d7e44baf259075b805bd                         
+                             4b74e351c4.mp4'                                    
+Animation 84: FadeIn(MathTex('u(\\tau^{-1}Z_1) = u(Z_1)/\\rho^2 \\ \\Rightarrow\\ v_{\\text{new}} \\ge \\rho^2 v')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 84: FadeIn(MathTex('u(\\tau^{-1}Z_1) = u(Z_1)/\\rho^2 \\ \\Rightarrow\\ v_{\\text{new}} \\ge \\rho^2 v')):  67%|██████▋   | 6/9 [00:00<00:00, 52.73it/s]                                                                                                                                                                                      INFO     Animation 84 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/79                         
+                             51d6db7cc0e88143e437347091                         
+                             dc5c2698809bcd9defde0a2c5e                         
+                             c2b897b76e.mp4'                                    
+[11/11/26 21:46:40] INFO     Animation 85 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/51                         
+                             f1b75aa1d3281ec49516833d1b                         
+                             4a917a8d6d99effd4c621ab360                         
+                             b59bf296a7.mp4'                                    
+Animation 86: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]Animation 86: _MethodAnimation(ValueTracker):  55%|█████▍    | 6/11 [00:00<00:00, 54.12it/s]                                                                                                                INFO     Animation 86 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/12                         
+                             f7f64a63a432dac2c3da0b0863                         
+                             afe2721373818527f01449becd                         
+                             a43356e59a.mp4'                                    
+                    INFO     Animation 87 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/a5                         
+                             c7539f6e3d8dc906b64e6be151                         
+                             81d2e93f10dcc23bdb95fd421e                         
+                             067d0a079c.mp4'                                    
+Animation 88: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]Animation 88: _MethodAnimation(ValueTracker):  55%|█████▍    | 6/11 [00:00<00:00, 54.77it/s]                                                                                            [11/11/26 21:46:41] INFO     Animation 88 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/61                         
+                             998ee9f11541c46b94a7ca266c                         
+                             1b610827102dac0583c05e9455                         
+                             f4705fc32c.mp4'                                    
+                    INFO     Animation 89 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/8f                         
+                             f654df35ab9f483b82087d66fb                         
+                             cb98b1bed3faa61a7bc112c734                         
+                             cdb0b52c7c.mp4'                                    
+Animation 90: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]Animation 90: _MethodAnimation(ValueTracker):  55%|█████▍    | 6/11 [00:00<00:00, 53.00it/s]                                                                                            [11/11/26 21:46:42] INFO     Animation 90 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/af                         
+                             a3991ebb12dc3abf24bb4d1c99                         
+                             f59e51dc93e21bf5c8134dd1b5                         
+                             9552c09bc1.mp4'                                    
+                    INFO     Animation 91 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/73                         
+                             6cf7116e8c8f19820c2b7b9ff6                         
+                             a605567eb12f14cf4f0fd8d1af                         
+                             7d76f692fe.mp4'                                    
+Animation 92: FadeIn(Text('through the ceiling!')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 92: FadeIn(Text('through the ceiling!')), etc.:  42%|████▏     | 5/12 [00:00<00:00, 45.08it/s]Animation 92: FadeIn(Text('through the ceiling!')), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 45.11it/s]                                                                                                         [11/11/26 21:46:43] INFO     Animation 92 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/cc                         
+                             6bc57bbb6e0adbaef5f4ffd356                         
+                             1aed107cd35b6d2fe6c59681ba                         
+                             bb99466d48.mp4'                                    
+Animation 93: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 93: FadeIn(VGroup of 2 submobjects):  42%|████▏     | 5/12 [00:00<00:00, 42.61it/s]Animation 93: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 42.75it/s]                                                                                              [11/11/26 21:46:44] INFO     Animation 93 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/d1                         
+                             c7ec62943384c055d835ff4235                         
+                             ebb6766dada56829c135b7317e                         
+                             a0e862e135.mp4'                                    
+[11/11/26 21:46:45] INFO     Animation 94 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/99                         
+                             a74c3487f2ed5962d5ca2ddce0                         
+                             03b2ce3c6fe61936ea7b8fe8b6                         
+                             99919db235.mp4'                                    
+Animation 95: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 95: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 20.07it/s]Animation 95: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 20.00it/s]Animation 95: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 20.03it/s]                                                                           [11/11/26 21:46:46] INFO     Animation 95 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Pr                         
+                             oofM/videos/ch4/480p15/par                         
+                             tial_movie_files/ProofM/f1                         
+                             dd78cdee0e51877fb13613bf23                         
+                             2d914df44c93d8f9d96d3cbf2b                         
+                             ff7ac6ea73.mp4'                                    
+[11/11/26 21:46:47] INFO     Combining to Movie file.   scene_file_writer.py:877
+[11/11/26 21:46:53] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
@@ -435,9 +972,9 @@ Manim Community v0.22.1
                              ofM.mp4'                                           
                                                                                 
                     INFO     The segment cache exceeded 100 files; caching.py:61
-                             removed 44 least recently used                     
+                             removed 96 least recently used                     
                              segment(s). Change max_files_cached                
                              to adjust this limit.                              
                     INFO     Rendered ProofM                      manager.py:226
-                             Played 49 animations                               
+                             Played 96 animations                               
 EXIT 0

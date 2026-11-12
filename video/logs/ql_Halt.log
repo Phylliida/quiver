@@ -1,45 +1,50 @@
+unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
 Manim Community v0.22.1
 
-[11/11/26 19:18:41] INFO     Animation 0 : Using cached    cairo_renderer.py:105
+[11/11/26 21:45:47] INFO     Animation 0 : Using cached    cairo_renderer.py:105
                              data (hash :                                       
                              faaecfbbcb060a0a06b05dafa1b3b                      
                              7b1c48217a3e3d5f7314e939b6eee                      
                              0e6d4f)                                            
-Animation 0: FadeIn(Text('It always halts, with YES or NO')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                   [11/11/26 19:18:42] INFO     Animation 1 : Using cached    cairo_renderer.py:105
+Animation 0: FadeIn(Text('It always halts, with YES or NO')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                       INFO     Animation 1 : Using cached    cairo_renderer.py:105
                              data (hash :                                       
                              0a173dfa32141d287c80316a24c15                      
                              45c03146e61f63ea657a539875cfb                      
                              d472a0)                                            
-Animation 1: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                             INFO     Animation 2 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             8c9f45ee3dc14fd89304cd3857e97                      
-                             67ac32191db5ef51bd893d32e948c                      
-                             75e534)                                            
-Animation 2: Rotate(Arc):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                   INFO     Animation 3 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             2e3dd6fed519c0708efeb0a3fa153                      
-                             11cd5f90039ec58426faa6346b861                      
-                             4fc27a)                                            
-[11/11/26 19:18:43] INFO     Animation 4 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             24536babd606066b136f4470b33ca                      
-                             e9687242220f42af7bb13ddfff6a0                      
-                             999dfa)                                            
-Animation 4: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                             INFO     Animation 5 : Partial      scene_file_writer.py:173
+Animation 1: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                         Animation 2: Rotate(Arc):   0%|          | 0/30 [00:00<?, ?it/s]                                                                                    INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/8faf4                         
-                             733b48fa6f415facb95b16d2d7                         
-                             fc09a7e6fc7dc6ad23cd600ba2                         
-                             3cabca1.mp4'                                       
-[11/11/26 19:18:44] INFO     Animation 6 : Using cached    cairo_renderer.py:105
+                             ial_movie_files/Halt/72f91                         
+                             aa9d85363a07ba8e410ffa333c                         
+                             1663a79652e5549f06b7f96451                         
+                             695c5b8.mp4'                                       
+                    INFO     Animation 3 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             2e3dd6fed519c0708efeb0a3fa153                      
+                             11cd5f90039ec58426faa6346b861                      
+                             4fc27a)                                            
+[11/11/26 21:45:48] INFO     Animation 4 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             24536babd606066b136f4470b33ca                      
+                             e9687242220f42af7bb13ddfff6a0                      
+                             999dfa)                                            
+Animation 4: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                         [11/11/26 21:45:49] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ha                         
+                             lt/videos/ch56/480p15/part                         
+                             ial_movie_files/Halt/0bc9f                         
+                             e58b0c351dd6c05fc5eb56295f                         
+                             b0a0613457201238c6c59f13b2                         
+                             68cf332.mp4'                                       
+                    INFO     Animation 6 : Using cached    cairo_renderer.py:105
                              data (hash :                                       
                              d805a752e4e77ca253703afa99741                      
                              5b6f63f22240cc96379289bb9b8ca                      
                              467b29)                                            
-Animation 6: FadeOut(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 19:18:45] INFO     Animation 7 : Using cached    cairo_renderer.py:105
+Animation 6: FadeOut(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                        INFO     Animation 7 : Using cached    cairo_renderer.py:105
                              data (hash :                                       
                              3a72a52566c783a3d4990bcef9f36                      
                              d02ff96019c8239fc40bf47d1092d                      
@@ -54,111 +59,99 @@ Manim Community v0.22.1
                              cd788ae7f75dededa1f866f4da653                      
                              011ae354c84b2d71efa4912f78c45                      
                              e72899)                                            
-Animation 9: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                       INFO     Animation 10 : Using cached   cairo_renderer.py:105
+Animation 9: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                   [11/11/26 21:45:50] INFO     Animation 10 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              98f51c68d3696d5baa71e01b9a256                      
                              9cc92aee920e66c75405aab396399                      
                              7a3a7b)                                            
-Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 11: FadeIn(VGroup of 2 submobjects): 100%|██████████| 11/11 [00:00<00:00, 107.27it/s]                                                                                                                   INFO     Animation 11 : Partial     scene_file_writer.py:173
+                    INFO     Animation 11 : Using cached   cairo_renderer.py:105
+                             data (hash :                                       
+                             4365140181d37d27e8af94bb388a8                      
+                             a8cf866a6a390ccd7fe75ae7987a4                      
+                             830bc0)                                            
+Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                        INFO     Animation 12 : Using cached   cairo_renderer.py:105
+                             data (hash :                                       
+                             4fdc3cdab6dbbad77037fbbda2dc2                      
+                             cceb339e93c3511a109c48dd9820a                      
+                             16d279)                                            
+[11/11/26 21:45:51] INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/43651                         
-                             40181d37d27e8af94bb388a8a8                         
-                             cf866a6a390ccd7fe75ae7987a                         
-                             4830bc0.mp4'                                       
-[11/11/26 19:18:46] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/99dbe                         
+                             57fe1e3571ad03044aeb3a5974                         
+                             eb74d3b9e9c9c42a092cdc9e67                         
+                             dd4e636.mp4'                                       
+                    INFO     Animation 14 : Using cached   cairo_renderer.py:105
+                             data (hash :                                       
+                             cdbd446aaf0c9cbe51d0bdfae880d                      
+                             91315bc0a60b5c44acca0dde5e34a                      
+                             a3613e)                                            
+Animation 14: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    Animation 15: FadeIn(VGroup of 35 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 35 submobjects), etc.:  61%|██████    | 11/18 [00:00<00:00, 109.68it/s]                                                                                                      [11/11/26 21:45:52] INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/4fdc3                         
-                             cdab6dbbad77037fbbda2dc2cc                         
-                             eb339e93c3511a109c48dd9820                         
-                             a16d279.mp4'                                       
-[11/11/26 19:18:47] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/cb537                         
+                             b14bf560eec40b9843c7a88777                         
+                             ccb809d69e2824d7ac84245e80                         
+                             98cf7b1.mp4'                                       
+[11/11/26 21:45:53] INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/1fc74                         
-                             47a412a18ca47a1169436adac6                         
-                             019895f8debaf5279b5b441a75                         
-                             7a55873.mp4'                                       
-Animation 14: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 14: FadeIn(VGroup of 2 submobjects):  73%|███████▎  | 8/11 [00:00<00:00, 75.15it/s]                                                                                             [11/11/26 19:18:48] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/548cb                         
+                             3674a5940d10aaf5ad97484833                         
+                             601d329bc775886c014290428e                         
+                             3524f2f.mp4'                                       
+Animation 17: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                         INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/cdbd4                         
-                             46aaf0c9cbe51d0bdfae880d91                         
-                             315bc0a60b5c44acca0dde5e34                         
-                             aa3613e.mp4'                                       
-Animation 15: FadeIn(VGroup of 48 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 48 submobjects), etc.:  44%|████▍     | 8/18 [00:00<00:00, 78.34it/s]Animation 15: FadeIn(VGroup of 48 submobjects), etc.:  89%|████████▉ | 16/18 [00:00<00:00, 78.53it/s]                                                                                                                         INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/62e63                         
+                             23fba6504a9980d99b96765d5f                         
+                             36830bcbbe3bc9962a9001ec52                         
+                             02ce21c.mp4'                                       
+[11/11/26 21:45:54] INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/bfe45                         
-                             1f118247f7a7dcaf9c130fc632                         
-                             6c21391de59db157bf89cb0cd3                         
-                             8daa254.mp4'                                       
-[11/11/26 19:18:49] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/8e099                         
+                             da5a7c1898e922618165815114                         
+                             a714d8d302d72838d87ce380ba                         
+                             f4f7d30.mp4'                                       
+Animation 19: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                     [11/11/26 21:45:55] INFO     Animation 19 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/94143                         
-                             da8b85cc276b781ef72453a4fd                         
-                             662ffeecd8230f36dafcd3db4f                         
-                             6308dab.mp4'                                       
-Animation 17: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 17: FadeIn(VGroup of 2 submobjects): 100%|██████████| 11/11 [00:00<00:00, 103.94it/s]                                                                                               [11/11/26 19:18:50] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/447f5                         
+                             f5c3a257bcecba0459ec7e2dc4                         
+                             f59a5a28e435b5e01f749703b5                         
+                             e79a127.mp4'                                       
+[11/11/26 21:45:56] INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/168ee                         
-                             f855a64f0b489972960ca75611                         
-                             774002a871b9b7c8e25b6bd016                         
-                             31a6d69.mp4'                                       
-[11/11/26 19:18:51] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Halt/041de                         
+                             b957a9c62f066dba3e7a0d55db                         
+                             dd114c1084f886a7d491d5f40e                         
+                             1457efe.mp4'                                       
+Animation 21: FadeOut(VGroup of 9 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 21: FadeOut(VGroup of 9 submobjects):  38%|███▊      | 3/8 [00:00<00:00, 23.50it/s]Animation 21: FadeOut(VGroup of 9 submobjects):  75%|███████▌  | 6/8 [00:00<00:00, 21.85it/s]                                                                                             [11/11/26 21:45:58] INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/53fdf                         
-                             ec6aeed5bcb8081c2ac610d53b                         
-                             d5d9e59f30997f2a2f615807e4                         
-                             7102799.mp4'                                       
-Animation 19: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 19: FadeIn(VGroup of 2 submobjects): 100%|██████████| 11/11 [00:00<00:00, 109.04it/s]                                                                                               [11/11/26 19:18:52] INFO     Animation 19 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Ha                         
-                             lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/d8bc8                         
-                             4e7d7e83ff45be2ef1e7d89456                         
-                             534820a2fc77a1b8a1815accdb                         
-                             693f2eb.mp4'                                       
-[11/11/26 19:18:53] INFO     Animation 20 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Ha                         
-                             lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/409be                         
-                             ea8278e8ae920d07779f1f8093                         
-                             c5902fe779674754d24ea9d74a                         
-                             4f3279b.mp4'                                       
-Animation 21: FadeOut(VGroup of 9 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 21: FadeOut(VGroup of 9 submobjects):  25%|██▌       | 2/8 [00:00<00:00, 16.88it/s]Animation 21: FadeOut(VGroup of 9 submobjects):  50%|█████     | 4/8 [00:00<00:00, 16.55it/s]Animation 21: FadeOut(VGroup of 9 submobjects):  75%|███████▌  | 6/8 [00:00<00:00, 16.43it/s]Animation 21: FadeOut(VGroup of 9 submobjects): 100%|██████████| 8/8 [00:00<00:00, 16.40it/s]                                                                                             [11/11/26 19:18:55] INFO     Animation 21 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Ha                         
-                             lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/056ed                         
-                             c709b3288974b6dbfbbb1f0114                         
-                             dc422f53147655c851d4a6074c                         
-                             fd79189.mp4'                                       
-[11/11/26 19:18:56] INFO     Animation 22 : Using cached   cairo_renderer.py:105
+                             ial_movie_files/Halt/91812                         
+                             43ad7846d0fd4a5197019b6c43                         
+                             2bc1e7b3f20ff0bd5bab2e42cd                         
+                             8f6a8b6.mp4'                                       
+                    INFO     Animation 22 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              57d8f16b4fdfec5185fa96dc3fcbf                      
                              d02a4ed2e12fcf3538166cb9b34d2                      
@@ -168,12 +161,12 @@ Manim Community v0.22.1
                              b56270433d7802faea8d82b89d821                      
                              f3e75cb2adb8bf2ddf868dc0c08a0                      
                              f91c3b)                                            
-                    INFO     Animation 24 : Using cached   cairo_renderer.py:105
+[11/11/26 21:45:59] INFO     Animation 24 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              974e35a796e9c398aefcbf438d588                      
                              acc5e6585a44bc788f9e70f2b0abe                      
                              6771ed)                                            
-Animation 24: Create(SurroundingRectangle), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                       [11/11/26 19:18:57] INFO     Animation 25 : Using cached   cairo_renderer.py:105
+Animation 24: Create(SurroundingRectangle), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                           INFO     Animation 25 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              e32cec4ebd03548d944bcb96c97bc                      
                              507c4fb57ecdd9dc9a98f2e849418                      
@@ -183,7 +176,7 @@ Manim Community v0.22.1
                              1bb87b6d27c3aba8ccda89257ca57                      
                              bdc2634342cee0ec2bfd4270d95c7                      
                              a68714)                                            
-Animation 26: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 19:18:58] INFO     Animation 27 : Using cached   cairo_renderer.py:105
+Animation 26: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 21:46:00] INFO     Animation 27 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              434f979fa8269afbd91e8914c8394                      
                              0e2c0f2a8264979bb9c5f5c763a6e                      
@@ -193,12 +186,12 @@ Manim Community v0.22.1
                              508d2f6df3f3ebd2c5a376766bf6e                      
                              f3f7ab114236e7bdaf8fd86c579bb                      
                              d0ea33)                                            
-Animation 28: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 19:18:59] INFO     Animation 29 : Using cached   cairo_renderer.py:105
+Animation 28: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                        INFO     Animation 29 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              2e014723cc95bd4d45f34c189129e                      
                              cfead5dd0cf4d7a8a7e04dea58c85                      
                              4d003a)                                            
-                    INFO     Animation 30 : Using cached   cairo_renderer.py:105
+[11/11/26 21:46:01] INFO     Animation 30 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              2c84b99924674e9c31d3d5a47a5bb                      
                              a1477d6184ab14d6e3b8c8991b701                      
@@ -208,21 +201,17 @@ Manim Community v0.22.1
                              14755795363a29dce6dce2f9e0d0a                      
                              6b1343f9fb9bd4f43e941b4df32bd                      
                              b97047)                                            
-[11/11/26 19:19:00] INFO     Animation 32 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Ha                         
-                             lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/6512d                         
-                             d81769ca034edde23a748a8532                         
-                             cfde30ad68e085388c5a41b5bb                         
-                             73d8a79.mp4'                                       
-[11/11/26 19:19:01] INFO     Animation 33 : Using cached   cairo_renderer.py:105
+                    INFO     Animation 32 : Using cached   cairo_renderer.py:105
+                             data (hash :                                       
+                             6512dd81769ca034edde23a748a85                      
+                             32cfde30ad68e085388c5a41b5bb7                      
+                             3d8a79)                                            
+                    INFO     Animation 33 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              ca4322172e5d0d6a29748a34a624d                      
                              2c204adee50c4b8f3cc6d687fbdcc                      
                              761159)                                            
-Animation 33: FadeOut(VGroup of 4 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 19:19:02] INFO     Animation 34 : Using cached   cairo_renderer.py:105
+Animation 33: FadeOut(VGroup of 4 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                     [11/11/26 21:46:02] INFO     Animation 34 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              cea32ee5df9eac7da1ed67c8569a1                      
                              2333c95b6f036dca0ccdd88623b68                      
@@ -237,7 +226,7 @@ Manim Community v0.22.1
                              d3ee5a58badd67e8319c1b62dec41                      
                              0f0ae01fd072c5b467ffcc01dc23c                      
                              990b21)                                            
-                    INFO     Animation 37 : Using cached   cairo_renderer.py:105
+[11/11/26 21:46:03] INFO     Animation 37 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              c08c63198fe3e8828e6a2b2f28de3                      
                              0c2521587366bdfe7dc272afa1689                      
@@ -247,7 +236,7 @@ Manim Community v0.22.1
                              aaeac2282ce243b8d99a13760cb04                      
                              bfaca8cf7eae48bda854ce8b18bb6                      
                              cfe973)                                            
-[11/11/26 19:19:03] INFO     Animation 39 : Using cached   cairo_renderer.py:105
+                    INFO     Animation 39 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              8ad8a21d215a511fb4a4478cffac3                      
                              dcb3bf1c027c7e5158e8baa69fcf1                      
@@ -257,27 +246,27 @@ Manim Community v0.22.1
                              95f932d0cb1d691f89335d054b47d                      
                              59c1f91fd60689b4dca5d3461e92a                      
                              6df8d7)                                            
-                    INFO     Animation 41 : Using cached   cairo_renderer.py:105
+[11/11/26 21:46:04] INFO     Animation 41 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              1ea1475dea2154c84fe3ff9fbaa4d                      
                              4ef865243d1d5205db359895c73fd                      
                              595c1c)                                            
-Animation 41: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 19:19:04] INFO     Animation 42 : Partial     scene_file_writer.py:173
+Animation 41: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 21:46:05] INFO     Animation 42 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ha                         
                              lt/videos/ch56/480p15/part                         
-                             ial_movie_files/Halt/0300a                         
-                             7a62bf7fd42177ceed75cfe1f6                         
-                             361fe15fa4286ec10f051bfa29                         
-                             b044306.mp4'                                       
+                             ial_movie_files/Halt/72bd2                         
+                             0f6c66d4c488fee794e66fa43a                         
+                             3ce66390b12fd7cd834e586908                         
+                             28e7fde.mp4'                                       
                     INFO     Animation 43 : Using cached   cairo_renderer.py:105
                              data (hash :                                       
                              bc44e54705b4f030a133e22af1dd9                      
                              7399458e12f93d30fabe7aa23b6d2                      
                              62881c)                                            
-Animation 43: FadeOut(Group):   0%|          | 0/1 [00:00<?, ?it/s]                                                                   [11/11/26 19:19:05] INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:19:10] WARNING  Some options were not      scene_file_writer.py:944
+Animation 43: FadeOut(Group):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                       INFO     Combining to Movie file.   scene_file_writer.py:877
+[11/11/26 21:46:08] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             

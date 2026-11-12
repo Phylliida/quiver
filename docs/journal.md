@@ -1315,3 +1315,24 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NEXT: axis walk + Theorem B'. Plan: formalize the walk abstractly: chambers along the axis as a sequence of Weyl elements
   w_0, w_1, ... with w_{t+1} = w_t s_{i_t}, each WPos = PSet(S'_t) for a tail set; show reachability of the target chamber
   (S' of the slice Q1 in the transported model). Need to study writeup proof more closely.
+- PLAN Theorem B' (no new axioms needed):
+  * Walk.lean: WalkStep S a b Γ Γ' (exit wall i: ev b (Γ i) < 0, minimal exit param ev a/(-ev b), Γ' = s_{Γ i} Γ);
+    walkStep_neg, walkStep transport by L (positive scalars). Q-frame (model D): IsLevel S' := {uT<u*} ∪ J (J ⊆ E(u*));
+    State Γ S' := Γ = w e∘τ, WPos w = PSet S', IsLevel S'. Increasing u (a=ellP, b=qF): step adds min-uT y ∉ S'
+    (exit walls = -[y], y ∉ S', param uT y; -[y*] simple via pset_flip'). Decreasing (a=qF, b=ellP): removes max-uT y ∈ S'.
+    level sets are sections (no gap hyp needed) -> slice chamber -> triangular gram. Measure: ncard between u0 and u1.
+    pset_standard: PSet {x.1 <= 0} = WPos 1.
+  * Q1Axis.lean: Q1 = quiverOfGram(slice gram at generic u); P = colMat(w e∘σ) maps Q1 real roots to Q0 real roots, Q1
+    positive roots into PosSys0(phi_u). ellP0∘P = cp ellP1, ellM0∘P = cm ellM1 (left eigvecs). Positivity of phi_u∘P on
+    Q1 preprojectives (x.1<=0) and preinjectives (-cls, x.1>=1) + u-values -> 0 / -> inf forces cp, cm > 0 and
+    {uT1 < u cm/cp} = {x.1 <= 0}: standard chamber of Q1 is an axis chamber.
+  * TheoremBp.lean: Q1-pattern seed t with B^t ~ B, seed order, descent terminal = axis chamber (need prop_descent variant
+    exporting L Γ = w e∘τ), walk both directions triangular, the right direction reaches {uT<u1} -> CertifyOK with m=0.
+    Stopping rule of Alg 3 ("until sign patterns stabilized / >n walls per period") NOT formalized; walk unbounded.
+- 2026-11-11: user asked for Rust (WASM for quiver3.html + standalone CLI). Toolchain present (rustc 1.93, wasm32 target,
+  ~/.cargo/bin/wasm-pack). Launched background agent: crate ~/math/quiver-mutation/rust/, wasm into phylliida.github.io
+  wasm/ (or js/), quiver3.html uses WASM with JS fallback, tests vs py_/js_*.jsonl, no commits, quiver.html untouched,
+  agent notes in rust/NOTES.md. Report its results when it finishes.
+- DONE: Walk.lean (WalkStep, transport/neg lemmas, pset_flip', pset_standard, IsLevel/WState, level_slice, wstate_slice,
+  walk_inc_step/walk_dec_step, exits, reach, walk_inc_reaches/walk_dec_reaches (measure = ncard), wstate_standard).
+- NOW: Q1Axis.lean (standard chamber of slice quiver Q1 is an axis chamber).
