@@ -114,3 +114,61 @@ fn select_building_blocks_match_python() {
     assert!(failures.is_empty(), "{} mismatches", failures.len());
     assert_eq!(counts.len(), 4, "all building blocks covered");
 }
+
+/// the lazily computed caps: the log2 lower bounds used by the descents hold (and are reasonably tight)
+#[test]
+fn caps_log2_lower_bounds_hold() {
+    use mutation_acyclic::arith::z;
+    for n in 2..=16usize {
+        for beta in [1i64, 2, 3, 5, 40] {
+            let (ln, le) = mutation_acyclic::caps_log2_lower(n, &z(beta));
+            let (nc, ec) = mutation_acyclic::uniform_caps(n, &z(beta));
+            assert!(ln <= nc.bits() - 1 && le <= ec.bits() - 1, "n {} beta {}: {} {} vs {} {}", n, beta, ln, le, nc.bits(), ec.bits());
+            // tightness only decides how early the exact caps get computed (never, in practice)
+            assert!(2 * le >= ec.bits() - 1, "loose bound n {} beta {}: {} vs {}", n, beta, le, ec.bits());
+        }
+    }
+}
+
+/// the integer (primitive pseudo-remainder) Sturm sequence and squarefree part give the same isolating intervals and
+/// polynomials as the reference's rational ones, on the Coxeter polynomials of the quivers of select_units.jsonl (several orders each)
+#[test]
+fn integer_sturm_matches_rational() {
+    use mutation_acyclic::arith::*;
+    use mutation_acyclic::order::*;
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/select_units.jsonl");
+    let text = std::fs::read_to_string(path).unwrap();
+    let (mut tested, mut seen) = (0, std::collections::HashSet::new());
+    for line in text.lines().filter(|l| l.contains("\"fn\": \"basis\"")) {
+        let u = tree_to_vec(&parse_int_tree(field(line, "u").unwrap()).unwrap()).unwrap();
+        let b = from_upper(&u).unwrap();
+        let n = b.len();
+        if n > 14 {
+            continue;
+        }
+        for rot in 0..3usize {
+            let order: Vec<usize> = (0..n).map(|i| (i * (rot + 1) + rot) % n).collect();
+            let mut o2 = order.clone();
+            o2.sort();
+            o2.dedup();
+            if o2.len() != n {
+                continue;
+            }
+            let f = fl_adjugate(&coxeter(&companion(&b, &order))).0;
+            let g = strip_cyclotomic(&f);
+            if g.len() <= 1 || !seen.insert(g.clone()) {
+                continue;
+            }
+            let h = squarefree_part(&g);
+            assert_eq!(h, squarefree_part_q(&g), "squarefree part of {:?}", g);
+            let gg = pmul(&g, &pmul(&g, &h));
+            assert_eq!(squarefree_part(&gg), squarefree_part_q(&gg), "squarefree part of {:?}", gg);
+            let (a, c) = (largest_root_above_one(&h), largest_root_above_one_q(&h));
+            assert_eq!(format!("{:?}", a.map(|x| (x.0.to_string_py(), x.1.to_string_py()))),
+                       format!("{:?}", c.map(|x| (x.0.to_string_py(), x.1.to_string_py()))), "h = {:?}", h);
+            tested += 1;
+        }
+    }
+    println!("integer Sturm: {} polynomials", tested);
+    assert!(tested > 300);
+}

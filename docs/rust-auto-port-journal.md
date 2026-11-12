@@ -93,3 +93,18 @@
   prints stats). Node (MA_JS = phylliida HEAD copy of mutationAcyclic.js, since another agent edits the live file):
   0 diffs incl. stats on all 9 sets. Site wasm copied (bg.wasm a5f550ee..., js 4f4c3c51...). dist 188b1a4d...,
   selftest 49/49 x3, check_auto 9/9 0 diffs. NEXT: CDP quiver3 test, timings.
+- CDP: chromium must be started via the nix wrapper (/nix/store/91whh0...-chromium-151.../bin/chromium); the unwrapped
+  binary dies (illegal instruction). cdp_quiver3.js updated for the SELECT era (rank-7 now R1'; progress from a rank-5
+  late-filter case with 4032 SELECT steps; wasm cancel with MA_ORDERS='all'; JS engine now 'auto' in quiver3.html, so
+  JS expectations / n! warning only with 'all'): ALL PASS (21 checks). Chromium + http server (9333/8765) stopped.
+- Coordinator FYI: Python mutation_path now uses linked-list paths (output-neutral). NEXT: same in walk.rs (optional),
+  timings, README table.
+- Rust mutation_path already uses parent pointers (no change needed for the Python linked-list commit).
+- Output-neutral speedups (profile of tails n=18 and random n=13..16): strip_cyclotomic skips building cyclotomics
+  with phi(d) > n (0.29 s -> 0 at n=18); lazily computed caps (lib.rs Caps: exact uniform_caps only when an entry
+  reaches 2^e_lg, rigorous log2 lower bounds; uniform_caps was 0.1 s at n=18, 2M-bit numbers); Sturm sequence and
+  squarefree part from primitive integer pseudo-remainders (same counts / same monic quotient; 1.8 s -> 0.02 s on
+  123 quivers). Tests: select_units.rs caps bounds n=2..16, integer vs rational Sturm/squarefree on 525 polys.
+- Rebuilt: dist md5 61842afb... (static-pie, selftest 49/49 x3; all/proper outputs == previous binary on r4b2, r4b3,
+  disc, selftest); site wasm b8c7f440... (js glue unchanged 4f4c3c51...); WASM node 9/9 sets 0 diffs incl. stats;
+  check_auto 9/9 0 diffs; cargo test all pass. NEXT: commit, timings (fixed env splitting), CDP rerun, README table.

@@ -28,7 +28,7 @@ use crate::order::{Ctx, ExactOrder, OrderType};
 use crate::quiver::*;
 use crate::rho::Rho;
 use crate::walk::{acyclic_from_gamma, certify_at, mutation_path, st_ok, walk, CVecCert, Descent, DescentKind};
-use crate::{now_secs, py_tuple, uniform_caps, Certificate, DecideResult};
+use crate::{now_secs, py_tuple, Caps, Certificate, DecideResult};
 use num_integer::Integer;
 use num_traits::{One, Signed, Zero};
 use std::cmp::Reverse;
@@ -1013,7 +1013,7 @@ type Decision = (&'static str, String, Option<Certificate>);
 /// SELECT (the reference's _select): one order of Lambda(B) in polynomial time, the Perron rule for the classes O^+
 /// and O^- (Theorem 1), then descents at O^+ only. -> a decision, or None if inconclusive (a certificate search that
 /// should never fail, or the caps); the caller then falls back to the class search. `st` = (tasks, steps).
-fn select(b: &Mat, ctx: &mut Ctx, st: &mut [u64; 2], n_cap: &Z, e_cap: &Z, progress: &mut AutoProgress) -> Option<Decision> {
+fn select(b: &Mat, ctx: &mut Ctx, st: &mut [u64; 2], caps: &std::rc::Rc<Caps>, progress: &mut AutoProgress) -> Option<Decision> {
     let n = b.len();
     let beta = max_abs_entry(b);
     let no = |why: String| -> Option<Decision> { Some(("NO", why, None)) };
@@ -1084,7 +1084,7 @@ fn select(b: &Mat, ctx: &mut Ctx, st: &mut [u64; 2], n_cap: &Z, e_cap: &Z, progr
         od.grid(ctx)
     };
     let total = grid.len();
-    let mut tasks: Vec<(Q, Descent)> = grid.into_iter().map(|s| (s.clone(), Descent::new(&s, n_cap, e_cap))).collect();
+    let mut tasks: Vec<(Q, Descent)> = grid.into_iter().map(|s| (s.clone(), Descent::new(&s, caps))).collect();
     let mut stuckzero = 0usize;
     let mut late_done = false;
     let order_str = py_tuple(&od.order);
@@ -1261,7 +1261,15 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
         let why = format!("the in- or out-neighbourhood of vertex {} has an oriented cycle ([Ne, Thm 4.4])", v);
         return done("NO", why, None, sel_stats(&sst));
     }
-    if let Some((s, how)) = if skip("sub3") { None } else { subquiver_filter(b, 3, ctx) } {
+    let sub3 = {
+        let _t = crate::prof::timer("filters");
+        if skip("sub3") {
+            None
+        } else {
+            subquiver_filter(b, 3, ctx)
+        }
+    };
+    if let Some((s, how)) = sub3 {
         let why = format!("full subquiver on {} is not mutation-acyclic ({}; [BMR])", fmt_list(&s), how);
         return done("NO", why, None, sel_stats(&sst));
     }
@@ -1277,10 +1285,10 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
         let why = "mutation sequence to an acyclic quiver (unforking + plateau search)".to_string();
         return done("YES", why, Some(Certificate::MutationPath { path, acyclic }), sel_stats(&sst));
     }
-    let (n_cap, e_cap) = uniform_caps(n, &beta);
+    let caps = std::rc::Rc::new(Caps::new(n, &beta));
     // test knob MA_AUTO_SKIP=select: straight to the fallback (run_py_auto.py monkeypatches _select the same way)
     if !skip("select") {
-        if let Some((ans, why, cert)) = select(b, ctx, &mut sst, &n_cap, &e_cap, &mut progress) {
+        if let Some((ans, why, cert)) = select(b, ctx, &mut sst, &caps, &mut progress) {
             return done(ans, why, cert, sel_stats(&sst));
         }
     }
@@ -1326,7 +1334,7 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
             od.grid(ctx)
         };
         for s in grid {
-            tasks.push(Task { cls: ci, od: ods.len(), descent: Descent::new(&s, &n_cap, &e_cap), s });
+            tasks.push(Task { cls: ci, od: ods.len(), descent: Descent::new(&s, &caps), s });
             st[6] += 1;
         }
         ods.push(od);

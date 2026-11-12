@@ -32,11 +32,34 @@ pub fn cyclotomic(d: usize) -> Poly {
     p
 }
 
-/// remove all cyclotomic factors; phi(d) >= sqrt(d/2), so d <= 2 n^2 suffices
+/// Euler's totient (the degree of the d-th cyclotomic polynomial)
+fn totient(mut d: usize) -> usize {
+    let mut r = d;
+    let mut p = 2;
+    while p * p <= d {
+        if d % p == 0 {
+            while d % p == 0 {
+                d /= p;
+            }
+            r -= r / p;
+        }
+        p += 1;
+    }
+    if d > 1 {
+        r -= r / d;
+    }
+    r
+}
+
+/// remove all cyclotomic factors; phi(d) >= sqrt(d/2), so d <= 2 n^2 suffices. Same divisions in the same order as
+/// the reference; the cyclotomic polynomials of degree phi(d) > n (which the reference builds and skips) are not built.
 pub fn strip_cyclotomic(f: &[Z]) -> Poly {
     let mut g = f.to_vec();
     let n = f.len() - 1;
     for d in 1..(2 * n * n + 3) {
+        if totient(d) > n {
+            continue;
+        }
         let c = cyclotomic(d);
         if c.len() - 1 > n {
             continue;
@@ -52,8 +75,50 @@ pub fn strip_cyclotomic(f: &[Z]) -> Poly {
     g
 }
 
-/// g / gcd(g, g') for a monic integer polynomial g; the result is monic with integer coefficients
+/// g / gcd(g, g') for a monic integer polynomial g; the result is monic with integer coefficients. The gcd is the
+/// primitive one from integer pseudo-remainders (Gauss's lemma: it divides g in Z[x], with leading coefficient 1 since
+/// g is monic), so the quotient is the reference's (rational gcd) exactly.
 pub fn squarefree_part(g: &[Z]) -> Poly {
+    let mut a = primitive(g.to_vec());
+    let mut b = primitive(pderiv(g));
+    while !b.is_empty() {
+        let r = prem(&a, &b).0;
+        a = b;
+        b = primitive(r);
+    }
+    if is_neg(a.last().unwrap()) {
+        a = pneg(&a);
+    }
+    if a.len() <= 1 {
+        return g.to_vec();
+    }
+    assert!(a.last().unwrap().is_one(), "squarefree_part: the primitive gcd of a monic g is monic");
+    let (q, r) = pdivmod_monic(g, &a);
+    assert!(r.is_empty(), "squarefree_part: gcd does not divide");
+    q
+}
+
+/// the pseudo-remainder: (r, s) with r = lc(b)^s a mod b (b nonzero), s the number of reduction steps
+fn prem(a: &[Z], b: &[Z]) -> (Poly, u64) {
+    let lcb = b.last().unwrap().clone();
+    let mut r = a.to_vec();
+    let mut steps = 0u64;
+    while !r.is_empty() && r.len() >= b.len() {
+        let d = r.len() - b.len();
+        let lcr = r.last().unwrap().clone();
+        // r <- lc(b) r - lc(r) x^d b (the leading coefficient cancels)
+        let mut t: Poly = r.iter().map(|c| c * &lcb).collect();
+        for (i, c) in b.iter().enumerate() {
+            t[i + d] -= &lcr * c;
+        }
+        r = ptrim(t);
+        steps += 1;
+    }
+    (r, steps)
+}
+
+/// the reference's squarefree part with rational gcds (slower; kept for the tests)
+pub fn squarefree_part_q(g: &[Z]) -> Poly {
     let d = qgcd(&to_q(g), &to_q(&pderiv(g)));
     if d.len() <= 1 {
         return g.to_vec();
@@ -85,9 +150,76 @@ fn sign_changes(seq: &[QPoly], x: &Q) -> i64 {
     vals.windows(2).filter(|w| (w[0] > 0) != (w[1] > 0)).count() as i64
 }
 
-/// isolating interval (lo, hi) with dyadic endpoints for the largest real root of h, if that root is > 1
+/// p divided by the gcd of its coefficients (a positive number)
+fn primitive(p: Poly) -> Poly {
+    use num_integer::Integer;
+    let mut g = Z::zero();
+    for c in &p {
+        g = g.gcd(c);
+        if g.is_one() {
+            return p;
+        }
+    }
+    if g.is_zero() {
+        p
+    } else {
+        p.iter().map(|c| c / &g).collect()
+    }
+}
+
+/// the reference's Sturm sequence (h, h', -rem, ...) with every member scaled by a positive rational to a primitive
+/// integer polynomial: the pseudo-remainder lc(b)^s rem(a, b) times sgn(lc(b))^s is a positive multiple of rem(a, b).
+/// Positive factors change no sign at any point, so the sign variations (and every root count) are the reference's.
+pub fn sturm_sequence_int(h: &[Z]) -> Vec<Poly> {
+    let mut seq: Vec<Poly> = vec![primitive(h.to_vec()), primitive(pderiv(h))];
+    while seq.last().unwrap().len() > 1 {
+        let (a, b) = (&seq[seq.len() - 2], &seq[seq.len() - 1]);
+        let lcb = b.last().unwrap().clone();
+        let (r, steps) = prem(a, b);
+        if r.is_empty() {
+            break;
+        }
+        // r = lc(b)^steps rem(a, b); the next member is -rem(a, b)
+        let flip = is_neg(&lcb) && steps % 2 == 1;
+        let next = if flip { r } else { pneg(&r) };
+        seq.push(primitive(next));
+    }
+    seq
+}
+
+/// sign of p(x) for an integer polynomial p and a rational x = a / b (b > 0): sign of sum_i c_i a^i b^(d-i)
+fn zsign_at(p: &[Z], x: &Q) -> i32 {
+    if p.is_empty() {
+        return 0;
+    }
+    let mut r = p.last().unwrap().clone();
+    let mut bp = Z::one();
+    for c in p.iter().rev().skip(1) {
+        bp *= &x.d;
+        r = r * &x.n + c * &bp;
+    }
+    sgn(&r)
+}
+
+fn sign_changes_int(seq: &[Poly], x: &Q) -> i64 {
+    let vals: Vec<i32> = seq.iter().map(|p| zsign_at(p, x)).filter(|&s| s != 0).collect();
+    vals.windows(2).filter(|w| (w[0] > 0) != (w[1] > 0)).count() as i64
+}
+
+/// isolating interval (lo, hi) with dyadic endpoints for the largest real root of h, if that root is > 1 (the
+/// reference's bisection; the Sturm counts come from the integer sequence and are the same)
 pub fn largest_root_above_one(h: &[Z]) -> Option<(Q, Q)> {
+    let seq = sturm_sequence_int(h);
+    largest_root_with(h, |x| sign_changes_int(&seq, x))
+}
+
+/// the same with the reference's rational Sturm sequence (slower; kept for the tests)
+pub fn largest_root_above_one_q(h: &[Z]) -> Option<(Q, Q)> {
     let seq = sturm_sequence(h);
+    largest_root_with(h, |x| sign_changes(&seq, x))
+}
+
+fn largest_root_with(h: &[Z], var: impl Fn(&Q) -> i64) -> Option<(Q, Q)> {
     let mut mx = Z::zero();
     for c in &h[..h.len() - 1] {
         if c.abs() > mx {
@@ -95,7 +227,7 @@ pub fn largest_root_above_one(h: &[Z]) -> Option<(Q, Q)> {
         }
     }
     let b = Q::int(Z::one() + mx);
-    let count = |a: &Q, b: &Q| sign_changes(&seq, a) - sign_changes(&seq, b);
+    let count = |a: &Q, b: &Q| var(a) - var(b);
     if count(&Q::one(), &b) == 0 {
         return None;
     }
@@ -484,12 +616,22 @@ impl Ctx {
             return s.clone();
         }
         let _t = crate::prof::timer("spectral");
-        let g = strip_cyclotomic(f);
+        let g = {
+            let _t = crate::prof::timer("strip_cyclotomic");
+            strip_cyclotomic(f)
+        };
         let res = if g.len() <= 1 {
             Spec::Unit
         } else {
-            let h = squarefree_part(&g);
-            match largest_root_above_one(&h) {
+            let h = {
+                let _t = crate::prof::timer("squarefree_part");
+                squarefree_part(&g)
+            };
+            let iv = {
+                let _t = crate::prof::timer("largest_root");
+                largest_root_above_one(&h)
+            };
+            match iv {
                 None => Spec::None,
                 Some(iv) => {
                     let mut r = Rho::new(h, &iv.0, &iv.1);

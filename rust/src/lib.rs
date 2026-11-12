@@ -417,6 +417,57 @@ pub fn uniform_caps(n: usize, beta: &Z) -> (Z, Z) {
     (&nz * pw(&(Z::one() + &r), n), factorial(n) * pw(&r, n))
 }
 
+/// the uniform caps (N_*, E_*) of `uniform_caps`, computed exactly only when a comparison needs them: for n >= 15
+/// they have millions of bits (computing them took most of the time of SELECT there), while the descents compare
+/// against them only through rigorous lower bounds on log2 (from the same formulas with bit lengths) unless a value
+/// comes close
+pub struct Caps {
+    n: usize,
+    beta: Z,
+    exact: std::cell::OnceCell<(Z, Z)>,
+    /// integers with N_* >= 2^n_lg and E_* >= 2^e_lg
+    pub n_lg: u64,
+    pub e_lg: u64,
+}
+
+impl Caps {
+    pub fn new(n: usize, beta: &Z) -> Caps {
+        let (n_lg, e_lg) = caps_log2_lower(n, beta);
+        Caps { n, beta: beta.clone(), exact: std::cell::OnceCell::new(), n_lg, e_lg }
+    }
+    /// (N_*, E_*) exactly
+    pub fn exact(&self) -> &(Z, Z) {
+        self.exact.get_or_init(|| {
+            let _t = prof::timer("uniform_caps");
+            uniform_caps(self.n, &self.beta)
+        })
+    }
+}
+
+/// rigorous integer lower bounds (l_N, l_E) on log2 N_* and log2 E_* (n >= 2, beta >= 1): the formulas of
+/// `uniform_caps` with lg(x) = bits(x) - 1 <= log2 x, log2(ab) = log2 a + log2 b, log2(a^k) = k log2 a,
+/// isqrt(x) + 1 >= sqrt(x), (x + 1)^k >= x^k
+pub fn caps_log2_lower(n: usize, beta: &Z) -> (u64, u64) {
+    let lg = |x: &Z| x.bits() - 1;
+    let n64 = n as u64;
+    let la = lg(&(Z::one() + beta));
+    let ln = lg(&Z::from(n64));
+    let lf1 = lg(&factorial(n - 1));
+    let llam = ln + n64 * la;
+    let lx1 = lf1 + (n64 - 1) * (1 + llam);
+    let laq = 1 + llam / 2;
+    let llamq = ln + n64 * laq;
+    let lx2 = lf1 + (n64 - 1) * (1 + llamq);
+    let lx3 = ln + laq + lx2;
+    let lx4 = 2 * ln + laq + 2 * lx2;
+    let linv_xi = (n64 - 1) * (2 * ln + (n64 - 1) * la + 2 * lx1);
+    let linv_nu = 2 * (n64 - 1) * lx3 + lx4;
+    let linv_delta = 1 + lg(&Z::from(2 * n64 + 1)) + n64 * llam;
+    let lh = 1 + llam + lx1;
+    let lr = lh + linv_delta + (linv_xi + linv_nu) / 2;
+    (ln + n64 * lr, lg(&factorial(n)) + n64 * lr)
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Orders {
     /// the default: one order per class of Lambda(B), filters, interleaved descents (auto.rs)
@@ -464,7 +515,7 @@ fn decide_connected(
         };
     }
     let beta = max_abs_entry(b);
-    let (n_cap, e_cap) = uniform_caps(n, &beta);
+    let caps = std::rc::Rc::new(Caps::new(n, &beta));
     let (ords, total): (Box<dyn Iterator<Item = Vec<usize>>>, usize) = match orders {
         Orders::All => {
             let t = (1..=n).product::<usize>();
@@ -517,7 +568,7 @@ fn decide_connected(
         for s in grid {
             let (kind, g) = {
                 let _t = prof::timer("descent");
-                descent(&mut od, &s, &n_cap, &e_cap)
+                descent(&mut od, &s, &caps)
             };
             st[4] += 1;
             st[match kind {

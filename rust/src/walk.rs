@@ -7,6 +7,8 @@ use crate::rho::Rho;
 use num_traits::{One, Signed, Zero};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
+use std::rc::Rc;
+use crate::Caps;
 
 /// Speyer-Thomas conditions in companion form: same sign a<b: U_ab <= 0; negative before positive: U_ab = 0
 pub fn st_ok(u: &Mat, eps: &[i32]) -> bool {
@@ -43,8 +45,8 @@ fn use_slow_descent() -> bool {
 }
 
 /// exact greedy height descent towards s lam_+ + lam_-/s -> (kind, Gamma rows)
-pub fn descent(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
-    Descent::new(s, n_cap, e_cap).run(od, None).expect("descent without chunks always finishes")
+pub fn descent(od: &mut ExactOrder, s: &Q, caps: &Rc<Caps>) -> (DescentKind, Mat) {
+    Descent::new(s, caps).run(od, None).expect("descent without chunks always finishes")
 }
 
 /// sign of sum_t c_t H_{i_t} through the fast engine when it is running, else through the reference sign
@@ -63,8 +65,8 @@ fn dsign(eng: &mut Option<crate::fast::Engine>, r: &mut Rho, t: &crate::fast::Te
 pub struct Descent {
     s: Q,
     n_cap_u64: Option<u64>,
-    e_cap: Z,
-    e_cap_bits: u64,
+    /// the caps (exact values computed only if an entry reaches 2^e_lg)
+    caps: Rc<Caps>,
     started: bool,
     g: Mat,
     hs: Vec<Poly>,
@@ -75,13 +77,21 @@ pub struct Descent {
 }
 
 impl Descent {
-    pub fn new(s: &Q, n_cap: &Z, e_cap: &Z) -> Descent {
+    pub fn new(s: &Q, caps: &Rc<Caps>) -> Descent {
         Descent {
             s: s.clone(),
-            // caps are astronomically large; compare by bit length first
-            n_cap_u64: if n_cap.bits() < 63 { Some(u64::try_from(n_cap).unwrap()) } else { None },
-            e_cap: e_cap.clone(),
-            e_cap_bits: e_cap.bits(),
+            // caps are astronomically large; N_* >= 2^62 means steps never reach it
+            n_cap_u64: if caps.n_lg >= 62 {
+                None
+            } else {
+                let nc = &caps.exact().0;
+                if nc.bits() < 63 {
+                    Some(u64::try_from(nc).unwrap())
+                } else {
+                    None
+                }
+            },
+            caps: caps.clone(),
             started: false,
             g: vec![],
             hs: vec![],
@@ -191,7 +201,12 @@ impl Descent {
                 e = -1;
             }
             let vbits = max_abs_bits(&v);
-            let over = vbits > self.e_cap_bits || (vbits == self.e_cap_bits && abs_max(&v) > self.e_cap);
+            // |v| < 2^vbits <= 2^e_lg <= E_* unless vbits > e_lg; only then the exact cap is needed
+            let over = vbits > self.caps.e_lg && {
+                let ec = &self.caps.exact().1;
+                let eb = ec.bits();
+                vbits > eb || (vbits == eb && abs_max(&v) > *ec)
+            };
             g[i] = v;
             hs[i] = hv;
             if let Some(en) = eng.as_mut() {
