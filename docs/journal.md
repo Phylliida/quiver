@@ -1097,3 +1097,11 @@ Proof sketch (all steps checked once; needs careful write-up):
   same-sign obtuse, positives-first order with product = coxeter. Lesson: Lean compiler eta-expands defs returning functions ->
   Mat-valued code can't be memoized; use Arrays for bulk computation.
 - Next: Axioms.lean (ST 1.4 iff, NZ, Kac positivity), Certificate.lean (direct certificate soundness).
+- ST source (arXiv e-print 1203.0277, scratchpad/st_src/main.tex) read: Thm "characterize" (= Thm 1.4) matches our axiom verbatim
+  (roots; same-sign => (v_i,v_j) <= 0; positives-first order with product of reflections = s_1...s_n); mutation rule matches
+  ([a]_-[b]_- = [-a]_+[-b]_+); 2x2 example matches Seed.mutate. Thm 7.2 (GoodStuffRepThry) gives b^v via Ext of noncrossing V_i;
+  NZ form C^T B0 C derived in writeup Thm 2.2(b) proof; also NZ + DWZ sign-coherence. Writing Axioms/Literature.lean now.
+- DONE: Axioms/Literature.lean (speyerThomas iff, exchange_eq_cT_mul_mul_c, realRoot_nonneg_or_nonpos); Certificate.lean
+  (Certificate, Valid, Valid.exists_seed / Valid.mutationAcyclic: Theorem A direct form, from ST + NZ); Checker.lean (rootDescent,
+  isRealRootB, Certificate.check, check_sound [no Kac], check_complete [Kac]). All compile.
+- Next: Examples.lean — kernel-check §3.3 certificate with decide (watch kernel cost of lazy vectors).

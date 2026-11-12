@@ -22,3 +22,9 @@
   start (-e1,-e2,e3); step (γ3 -= 10γ2) ; (γ1 -= 6γ3); (γ2 -= 2γ1); (γ3 -= 2γ2) -> Γ rows [-1,-60,-6],[2,119,12],[-4,-228,-23], sym Gram = (2,2,2) pattern -> acyclic (2,2,2). certificate C=[[12,6,1],[1,0,2],[-12,-1,-20]], m=0, signs (+,+,-).
 - VISUAL IDEA: (2,2,2) Coxeter group = ideal triangle reflection group = Farey tessellation of H^2. Coxeter element = hyperbolic translation along axis geodesic between boundary points y+,y-. Draw in Poincaré disk. Color chambers by whether χ-Gram triangular (check off-axis ones fail).
 - Setup: nix shell nixpkgs#manim nixpkgs#texliveMedium nixpkgs#piper-tts; voice model from huggingface rhasspy/piper-voices.
+- Facts verified (tools/facts.py): reverse path from B: mu2,mu3,mu1,mu4,mu2 -> (0,7,-110,5,-79,16),(0,-7,2,-5,1,-16),(0,7,-2,-5,1,-2),(-2,7,2,-3,-1,2),(2,1,0,3,1,2) acyclic. decide(B) YES order (1,3,2,4) 0.08s, Q_Γ=(1,2,3,0,2,1), C=[[7,1,0,2],[24,0,5,5],[-5,0,-1,-1],[0,-2,-1,-4]] signs ++--, m=0.
+  FN: Q=(1,2,-2,0,-2,2) NO (24 orders: 22 fail sign test, 2 rejected); Q'=(-1,2,0,0,-2,-2) is itself ACYCLIC.
+- hyper3: 1534 chambers (BFS depth 9), only 19 have triangular chi-Gram; they form the chain along the axis (on_axis False for depth>=6 is just axis sampling range).
+- Next: write video/script.md (beats N[id]), then sample scene + TTS, then checkpoint with user.
+- Wrote video/script.md (6 chapters, beats N[id]). Voices downloaded (video/voices: lessac-high, ryan-high, alan-medium). Piper needs `env -u LD_LIBRARY_PATH`. Manim 0.22.1 OK in nix shell.
+- Next: sample scene (hyperbolic disk: tessellation, golden axis chambers, axis, conveyor) with TTS for beats disk1/disk2/tempt1/tempt2/axis1; then checkpoint with user.
