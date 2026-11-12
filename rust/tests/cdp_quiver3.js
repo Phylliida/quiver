@@ -1,4 +1,5 @@
-// Headless-Chromium test of quiver3.html's MUTATION-ACYCLIC? button with the WebAssembly engine and the JS fallback.
+// Headless-Chromium test of quiver3.html's MUTATION-ACYCLIC? button with the WebAssembly engine (orders 'auto') and the
+// JS fallback (all orders): verdicts, explanations, mutation paths, progress, cancel, fallbacks.
 // Needs: python3 -m http.server 8765 in the site root, chromium --headless --remote-debugging-port=9333.
 //   node tests/cdp_quiver3.js [outdir]
 'use strict';
@@ -40,33 +41,66 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       for (var i = 0; i < n; i++) nodes.push({id: String(i), color: 'white', x: 300 * Math.cos(2 * Math.PI * i / n), y: 300 * Math.sin(2 * Math.PI * i / n), label: 'v' + i});
       for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (B[i][j] > 0n) links.push({source: String(i), target: String(j), color: 'white', label: '' + B[i][j]});
       closeMutationAcyclicPanel(); svg.selectAll('*').remove(); ForceGraph({nodes: nodes, links: links}); resetMutationGraph(); return true; })()`;
-  // 1. WebAssembly engine
+  const pathOk = (r, want) => { const ok = r.steps === JSON.stringify(want); results.push(ok);
+    console.log((ok ? 'PASS' : 'FAIL') + ' [mutation path ' + JSON.stringify(want) + '] got ' + r.steps); };
+  // 1. WebAssembly engine (orders 'auto')
   await run('default quiver, wasm', ['engine: WebAssembly']);
   await ev(load([0, 7, -110, -5, 79, -379])); await sleep(300);
-  const w1 = await run('worked example, wasm', ['YES', 'engine: WebAssembly', 're-checked in the page']);
+  const w1 = await run('worked example, wasm: mutation-path certificate (unforking)', ['YES', 'engine: WebAssembly', 'Unforking', 're-checked in the page', 'ACYCLIC QUIVER REACHED']);
+  pathOk(w1, ['v1', 'v2', 'v0', 'v3', 'v1']);
   await send('Page.captureScreenshot', { format: 'png' }).then(r => fs.writeFileSync(out + '/wasm_yes.png', Buffer.from(r.result.data, 'base64')));
   await ev(load([1, 2, -2, 0, -2, 2])); await sleep(300);
-  const w2 = await run('Fomin-Neville Q, wasm', ['NO', 'engine: WebAssembly']);
+  const w2 = await run('Fomin-Neville Q, wasm', ['NO', 'engine: WebAssembly', 'Markov triangle']);
   await ev(load([0, 1, 2, -2, 0, -2, 2, 2, 0, 0])); await sleep(300);
-  const w3 = await run('rank 5 NO (py 48 s, js 8.5 s), wasm', ['NO', 'engine: WebAssembly']);
-  // 2. progress + cancel on a long rank-5 case
+  const w3 = await run('rank 5 NO (py 48 s, js 8.5 s with all orders), wasm', ['NO', 'engine: WebAssembly']);
+  await ev(load([0, 0, -1, -1, 0, 1, 0, 0, 1, 1, -1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0])); await sleep(300);
+  await run('rank 7 NO after 105 descent tasks, wasm', ['NO', 'engine: WebAssembly', 'Theorem D']);
+  const prog = await ev('JSON.stringify(maState.progress)');
+  const progOk = /"unit":"descent task"/.test(prog || ''); results.push(progOk);
+  console.log((progOk ? 'PASS' : 'FAIL') + ' [auto progress messages] last: ' + prog);
+  await ev(load([-1, 2, 0, 0, -2, -2])); await sleep(300);
+  await run("Fomin-Neville Q', wasm: acyclic input", ['YES', 'already acyclic', 'engine: WebAssembly']);
+  // disconnected: Markov triangle + an oriented 3-cycle (A3): NO with the per-component reasons
+  await ev(load([2, -2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, -1, 1])); await sleep(300);
+  await run('disconnected (Markov + A3 cycle), wasm', ['NO', '1 of the 2 connected components', 'engine: WebAssembly', 'component {v3, v4, v5}: YES']);
+  // 2. cancel during a long WebAssembly run (rank 7, finite search over about a million quivers)
+  await ev(load([-1, -1, 0, 1, -1, 1, -1, 1, 1, 0, -1, 1, 1, -1, 0, 1, -1, 1, 1, 1, -1])); await sleep(300);
+  await ev('document.getElementById("mutationAcyclicButton").click(); true'); await sleep(3000);
+  let during = await ev('document.getElementById("maStatus").innerText.replace(/\\s+/g, " ") + " | cancel visible: " + (document.getElementById("maCancelButton").style.display !== "none")');
+  await ev('document.getElementById("maCancelButton").click(); true'); await sleep(200);
+  let after = await ev('document.getElementById("maStatus").innerText + " | worker: " + maState.worker + " | running: " + maState.running');
+  let cancelOk = /running/.test(during) && /cancel visible: true/.test(during) && /cancelled/.test(after) && /worker: null/.test(after);
+  results.push(cancelOk);
+  console.log((cancelOk ? 'PASS' : 'FAIL') + ' [wasm cancel] during: ' + during + ' || after: ' + after);
+  // 3. JS fallback, requested (all-orders algorithm): progress + cancel, c-vector certificate, NO
+  await ev('window.MA_FORCE_JS = true; true');
   await ev(load([0, 1, -1, 1, 2, -2, 2, -1, -2, -1])); await sleep(300);
   await ev('document.getElementById("mutationAcyclicButton").click(); true'); await sleep(3000);
-  const during = await ev('document.getElementById("maStatus").innerText.replace(/\\s+/g, " ") + " | cancel visible: " + (document.getElementById("maCancelButton").style.display !== "none")');
+  during = await ev('document.getElementById("maStatus").innerText.replace(/\\s+/g, " ") + " | cancel visible: " + (document.getElementById("maCancelButton").style.display !== "none") + " | " + document.getElementById("maBody").innerText.replace(/\\s+/g, " ").slice(0, 100)');
   await ev('document.getElementById("maCancelButton").click(); true'); await sleep(200);
-  const after = await ev('document.getElementById("maStatus").innerText + " | worker: " + maState.worker + " | running: " + maState.running');
-  const cancelOk = /linear order \d+\/120/.test(during) && /cancelled/.test(after) && /worker: null/.test(after);
+  after = await ev('document.getElementById("maStatus").innerText + " | worker: " + maState.worker + " | running: " + maState.running');
+  cancelOk = /linear order \d+\/120/.test(during) && /cancelled/.test(after) && /worker: null/.test(after);
   results.push(cancelOk);
-  console.log((cancelOk ? 'PASS' : 'FAIL') + ' [progress + cancel] during: ' + during + ' || after: ' + after);
-  // 3. JS fallback, requested
-  await ev('window.MA_FORCE_JS = true; true');
+  console.log((cancelOk ? 'PASS' : 'FAIL') + ' [JS progress + cancel] during: ' + during + ' || after: ' + after);
   await ev(load([0, 7, -110, -5, 79, -379])); await sleep(300);
-  const j1 = await run('worked example, forced JS', ['YES', 'engine: JavaScript', 'requested']);
+  const j1 = await run('worked example, forced JS: c-vector certificate', ['YES', 'engine: JavaScript', 'requested', 'c-vector certificate', 're-checked in the page']);
   await ev(load([1, 2, -2, 0, -2, 2])); await sleep(300);
-  const j2 = await run('Fomin-Neville Q, forced JS', ['NO', 'engine: JavaScript']);
+  const j2 = await run('Fomin-Neville Q, forced JS', ['NO', 'engine: JavaScript', 'no linear order of the vertices gives a certificate']);
   await ev(load([0, 1, 2, -2, 0, -2, 2, 2, 0, 0])); await sleep(300);
   const j3 = await run('rank 5 NO, forced JS', ['NO', 'engine: JavaScript']);
+  // the n! warning (JS engine only), read right after the click, before the result replaces the panel body
+  const bodyAfterClick = 'new Promise(function (res) { document.getElementById("mutationAcyclicButton").click(); setTimeout(function () { res(document.getElementById("maBody").innerText.replace(/\\s+/g, " ")); }, 0); })';
+  await ev(load([2, -2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0, 1])); await sleep(300);
+  const jsWarnBody = await ev(bodyAfterClick);
+  await ev('if (maState.running) document.getElementById("maCancelButton").click(); true'); await sleep(200);
+  const jsWarn = /with the JavaScript engine a NO answer has to try all 720 linear orders/.test(jsWarnBody); results.push(jsWarn);
+  console.log((jsWarn ? 'PASS' : 'FAIL') + ' [n! warning with the JS engine, rank 6] ' + jsWarnBody.slice(0, 160));
   await ev('window.MA_FORCE_JS = false; true');
+  await ev(load([2, -2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0, 1])); await sleep(300);
+  const wasmWarnBody = await ev(bodyAfterClick);
+  await waitFor('!maState.running');
+  const noWarn = !/720 linear orders/.test(wasmWarnBody); results.push(noWarn);
+  console.log((noWarn ? 'PASS' : 'FAIL') + ' [no n! warning with the WebAssembly engine, rank 6] ' + wasmWarnBody.slice(0, 120));
   // 4. JS fallback because the WebAssembly files cannot be fetched
   await ev('maWasm = { promise: null, glue: null, module: null, error: null }; window.__realFetch = window.fetch; window.fetch = function (u) { return /\\/wasm\\//.test(String(u)) ? Promise.reject(new Error("blocked by the test")) : window.__realFetch.apply(this, arguments); }; maState.workerUrls = {}; true');
   await ev(load([0, 7, -110, -5, 79, -379])); await sleep(300);
@@ -76,9 +110,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await ev('window.fetch = window.__realFetch; maWasm = { promise: null, glue: null, module: null, error: null }; maState.workerUrls = {}; maLoadWasm().then(function () { maWasm.glue = "/* broken */"; return true; })');
   await ev(load([1, 2, -2, 0, -2, 2])); await sleep(300);
   await run('FN Q, glue missing in worker', ['NO', 'engine: JavaScript', 'glue missing']);
-  const same = JSON.stringify(w1.steps) === JSON.stringify(j1.steps) && JSON.stringify(j1.steps) === JSON.stringify(f1.steps);
+  const same = JSON.stringify(j1.steps) === JSON.stringify(f1.steps);
   results.push(same);
-  console.log((same ? 'PASS' : 'FAIL') + ' [same mutation path from both engines] ' + w1.steps);
+  console.log((same ? 'PASS' : 'FAIL') + ' [same mutation path from the JS engine, requested or as fallback] ' + j1.steps + ' (wasm auto: ' + w1.steps + ')');
   console.log('timings (button to verdict, ms): FN Q wasm ' + w2.ms + ' js ' + j2.ms + '; rank-5 NO wasm ' + w3.ms + ' js ' + j3.ms);
   console.log('page errors/warnings:', logs.length ? '\n' + logs.join('\n') : 'none');
   console.log(results.every(x => x) ? 'ALL PASS' : 'SOME FAILED');

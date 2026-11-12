@@ -1,7 +1,69 @@
 # Rust port of mutation_acyclic — progress notes
 
-## Current state
-- 2026-11-11: started. Reading mutation_acyclic.py / mutationAcyclic.js.
+## Current state (2026-11-12)
+- The default mode is now `orders = auto` (`src/auto.rs`), a port of the reference's `decide(B, orders='auto')`
+  (`_decide_auto` and helpers, including the one-class NO rule Corollary cor:R2 added on 2026-11-12). `all` and
+  `proper` still work. CLI default `--orders auto`; WASM `decide_json(B, "auto" | "" | "all" | "proper", progress)`.
+- State-exact port: the order of every sign evaluation follows the reference, including the per-call caches of spectral
+  data (shared `Rho` per Coxeter polynomial, `Rc<RefCell<Rho>>` in `order::Ctx`) and grids, the round-robin scheduler in
+  chunks of 32 steps (`walk::Descent` is resumable) and CPython 3.12's sort comparison sequence in `g_set_nonempty`.
+  Result: identical answers, reasons, certificates, mutation paths and scheduler stats on every case compared
+  (about 6500 quivers, see the table below), in all three modes.
+- dist/ (static musl) and phylliida.github.io/wasm/ rebuilt; quiver3.html uses the auto WASM engine and still falls back
+  to the JS all-orders solver. Detailed journal of this port: `../docs/rust-auto-port-journal.md`.
+
+## Port of orders='auto' (2026-11-12)
+What was added or changed:
+- `src/auto.rs`: vortex filter, BBH 3-subquiver filter, fork points + combinatorial YES (budget 400), chordless cycles,
+  Lambda(B) classes (brute force n <= 8; pruned insertion + source-to-sink flips for n >= 9), G(sigma) test, Coxeter
+  candidates (checked i128 branch and bound, node budget 300000; BigInt leaf test), the scheduler with the n+1 rule,
+  Corollary R2 and the late filters (4-subquivers decided recursively with the same caches for n >= 5; candidates
+  for n <= 5, after 4000 steps). Test knobs (native only): `MA_AUTO_SKIP=vortex,sub3,comb`, `MA_AUTO_LATE=N`.
+- `order.rs`: `Ctx` (spectral + grid cache per top-level decide, cleared like the reference's, including its
+  10000-entry reset); `ExactOrder::new(b, order, ctx)`; the order's `Rho` is shared.
+- `walk.rs`: `Descent` (resumable descent; `run(od, Some(chunk))` returns None where the Python generator yields);
+  `descent()` wraps it. The old `descent_fast` / `descent_ref` are gone (`MA_SLOW_DESCENT=1` = never start the engine).
+- `lib.rs`: `Orders::Auto` (default), progress callback `(component, components, done, total, unit)`,
+  `finite_search` with packed base-5 u128 states and parent pointers (same BFS, same keys and paths as the reference;
+  n <= 11), the old big-integer version kept for other inputs.
+- `main.rs`: `--orders auto|all|proper`; `--batch` lines now carry `stats`; `cls` skipped for n > 8 (brute-force
+  canonical forms over n! permutations made the test driver, not decide(), hang at n = 9, 10).
+- `wasm.rs`: orders default "auto", 5-argument progress, `report_text` / `selftest_ok` use auto.
+- quiver3.html (CRLF file; quiver.html untouched): WASM worker calls `decide_json(..., "auto", progress)`; the JS fallback
+  gets "all" (the JS solver has no auto mode and would throw on it); progress shows the unit ("descent task" for auto);
+  the explanation uses the solver's reason (unforking vs finite-type search for mutation-path certificates, the NO
+  reason for auto); the n! warning only appears when the JS engine runs.
+- Tests: `tests/auto_units.rs` + `tests/gen_auto_units.py` (building blocks vs Python, 4498 reference lines),
+  `tests/run_py_auto.py` (reference driver with the same test knobs), `tests/cmp_full.py` (strict comparison incl.
+  stats), `tests/check_auto.sh` (all stored references), `tests/run_wasm.js --orders`, `tests/cdp_quiver3.js` (updated).
+
+Results (see README for the timing table):
+- Rust auto vs Python auto, strict (answer, reason, kind, path, end, acyclic, m, s, stats): v619 (the 619 validation
+  quivers) 0 differences; rand 2160 (n = 3..10) 0; r5b 16 0; skip mode (early filters skipped, exercises 280 c-vector
+  certificates, 18 finite searches, 23 R2) 635 0; late mode (MA_AUTO_LATE=0 + skip) 3035 0; mutated Dynkin quivers
+  n = 7..9 in skip mode (labelled finite search, 49 YES paths) 84 0; building blocks 0/4498. WASM (Node): v619, r5b,
+  rand 0 differences. All stored references: `bash tests/check_auto.sh`.
+- Answers vs validate_auto_results.jsonl: 0 disagreements with ref (2 TIMEOUT rows skipped) and with auto; vs the stored
+  old Python / JS answers in tests/data (selftest, disc, r4b2, r4b3; js_r4b2): 0 disagreements.
+- The 7 rank-5 cases whose only answer came from the old Rust search: auto answers NO for all 7 (vortex filter 5,
+  BBH 1, Theorem D 1), each in at most 7 ms; Python auto agrees on all 7 (and 3 of them were since confirmed by long JS runs).
+- `all` == current Python `all` on r4b2 (0 path differences). Versus the OLD stored py_r4b2.jsonl, 9 YES cases have a
+  different grid value s / certificate (same order and reflection class): the reference itself changed (shared Rho per
+  Coxeter polynomial). `proper` == current Python `proper` on r4b3 (100 cases, incl. stats).
+- MA_CHECK=1 (fast engine vs reference sign and level) passes on v619 and on the late-filter case.
+- Python bugs found: none.
+
+Open issues:
+- `finite_search` for n >= 7 (labelled search; reached when some Lambda class is unit and beta <= 2) can visit millions
+  of quivers: three random rank-7 |b| <= 1 quivers took 21 s, 102 s and 104 s natively, up to 2.6 GB (the first version, with
+  big-integer matrices as keys, reached 44 GB and was killed). The reference behaves the same (slower). A canonical form for n >= 7 would change
+  paths but not answers.
+- In default mode almost every YES comes from the combinatorial search (0 c-vector certificates in random
+  quivers, ranks 3-10, about 91,000 default-mode runs); c-vector certificates, finite search and the late filters are
+  exercised through the test knobs. Two random rank-5 quivers reached the late filters, both only with the early filters
+  skipped ([-2,2,0,2,4,-3,-2,-1,0,0], [2,-2,-5,4,2,-2,2,1,0,5]: 4-subquiver filter after 4480 / 4320 steps).
+
+## History: the all-orders port (2026-11-11)
 
 ## Plan
 1. Read Python reference + JS port; understand algorithm & output shapes.

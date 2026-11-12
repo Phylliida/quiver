@@ -7,8 +7,10 @@ use crate::*;
 use wasm_bindgen::prelude::*;
 
 /// Decide mutation-acyclicity of B, given as JSON text (rows of integers or decimal strings).
-/// `orders`: "all" (default) or "proper". `progress`: optional JS function (component, components, order, orders),
-/// called before each linear order is tried.
+/// `orders`: "auto" (default; also for ""), "all" or "proper". `progress`: optional JS function
+/// (component, components, done, total, unit): with "all"/"proper" called before each linear order is tried
+/// (unit "linear order"); with "auto" after each round of the descent scheduler (done = tasks finished or dropped,
+/// unit "descent task").
 /// Returns JSON text: {"result": ..., "paths": ..., "engine": "wasm"} or {"error": message}.
 #[wasm_bindgen]
 pub fn decide_json(b_json: &str, orders: &str, progress: Option<js_sys::Function>) -> String {
@@ -17,19 +19,21 @@ pub fn decide_json(b_json: &str, orders: &str, progress: Option<js_sys::Function
         Err(e) => return J::obj(vec![("error", J::s(&format!("bad matrix: {}", e)))]).dump(None),
     };
     let ord = match orders {
-        "" | "all" => Orders::All,
+        "" | "auto" => Orders::Auto,
+        "all" => Orders::All,
         "proper" => Orders::Proper,
-        _ => return J::obj(vec![("error", J::s("orders must be 'all' or 'proper'"))]).dump(None),
+        _ => return J::obj(vec![("error", J::s("orders must be 'auto', 'all' or 'proper'"))]).dump(None),
     };
-    let mut cb = |ci: usize, nc: usize, oi: usize, no: usize| {
+    let mut cb = |ci: usize, nc: usize, oi: usize, no: usize, unit: &str| {
         if let Some(f) = &progress {
-            let _ = f.call4(
-                &JsValue::NULL,
+            let args = js_sys::Array::of5(
                 &JsValue::from(ci as u32),
                 &JsValue::from(nc as u32),
                 &JsValue::from(oi as u32),
                 &JsValue::from(no as u32),
+                &JsValue::from_str(unit),
             );
+            let _ = f.apply(&JsValue::NULL, &args);
         }
     };
     let n = b.len();
@@ -44,7 +48,7 @@ pub fn decide_json(b_json: &str, orders: &str, progress: Option<js_sys::Function
 #[wasm_bindgen]
 pub fn report_text(b_json: &str) -> String {
     match parse_int_tree(b_json).and_then(|t| tree_to_mat(&t)) {
-        Ok(b) => match decide(&b, &Orders::All, true, None) {
+        Ok(b) => match decide(&b, &Orders::Auto, true, None) {
             Ok(r) => report(&b, &r),
             Err(e) => format!("error: {}", e),
         },
@@ -52,10 +56,10 @@ pub fn report_text(b_json: &str) -> String {
     }
 }
 
-/// Run the self-test (output goes nowhere; returns true when all checks pass).
+/// Run the self-test with the default mode 'auto' (output goes nowhere; returns true when all checks pass).
 #[wasm_bindgen]
 pub fn selftest_ok() -> bool {
-    selftest(false)
+    selftest(false, &Orders::Auto)
 }
 
 #[wasm_bindgen]

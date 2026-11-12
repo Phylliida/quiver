@@ -2,6 +2,7 @@
 //!
 //!   mutation-acyclic '[[0,1,-2],[-1,0,1],[2,-1,0]]'
 //!   mutation-acyclic --upper=1,2,-2,0,-2,2          (b_12, b_13, ..., b_1n, b_23, ..., b_{n-1,n})
+//!   mutation-acyclic --orders all ...                 (default auto; all; proper)
 //!   mutation-acyclic --selftest
 //!   mutation-acyclic --batch cases.jsonl            (one upper tuple per line; JSON lines out, for testing)
 
@@ -12,15 +13,17 @@ use mutation_acyclic::*;
 use std::io::{BufRead, Write};
 
 
-const USAGE: &str = "usage: mutation-acyclic [MATRIX] [--upper=B12,B13,...] [--orders all|proper] [--json] [--selftest]
+const USAGE: &str = "usage: mutation-acyclic [MATRIX] [--upper=B12,B13,...] [--orders auto|all|proper] [--json] [--selftest]
                         [--batch FILE] [--no-verify]
 
 Decide whether a quiver is mutation-acyclic (exact arithmetic, always terminates, answer YES or NO).
 
   MATRIX            skew-symmetric integer matrix, e.g. '[[0,1,-2],[-1,0,1],[2,-1,0]]'
   --upper=LIST      upper-triangle entries b_12,b_13,...,b_1n,b_23,...,b_{n-1,n} (comma separated)
-  --orders all      (default) all linear orders: the guaranteed decision
-  --orders proper   rotations of proper cyclic orders only: faster; NO answers rely on Conjecture P
+  --orders auto     (default) the guaranteed decision, fastest: one linear order per class of Lambda(B)
+                    (Theorem P), rigorous NO filters, interleaved descents (write-up Section 7)
+  --orders all      all n! linear orders: the guaranteed decision of Section 6 (slower)
+  --orders proper   rotations of proper cyclic orders only: a heuristic, its NO answers are not proved
   --json            print the result as JSON
   --selftest        run the self-test (same cases as the Python reference)
   --batch FILE      decide every upper tuple in FILE (JSON lines); print one JSON line per case
@@ -36,7 +39,7 @@ fn main() {
 fn run(args: Vec<String>) -> i32 {
     let mut matrix: Option<String> = None;
     let mut upper_s: Option<String> = None;
-    let mut orders = Orders::All;
+    let mut orders = Orders::Auto;
     let mut json = false;
     let mut selftest_f = false;
     let mut batch: Option<String> = None;
@@ -67,9 +70,10 @@ fn run(args: Vec<String>) -> i32 {
             } else if a == "--orders" || a.starts_with("--orders=") {
                 let v = take(&mut i, "--orders", &args)?;
                 orders = match v.as_str() {
+                    "auto" => Orders::Auto,
                     "all" => Orders::All,
                     "proper" => Orders::Proper,
-                    _ => return Err("--orders must be 'all' or 'proper'".into()),
+                    _ => return Err("--orders must be 'auto', 'all' or 'proper'".into()),
                 };
             } else if a == "--batch" || a.starts_with("--batch=") {
                 batch = Some(take(&mut i, "--batch", &args)?);
@@ -89,7 +93,7 @@ fn run(args: Vec<String>) -> i32 {
         i += 1;
     }
     if selftest_f {
-        return if selftest(true) { 0 } else { 1 };
+        return if selftest(true, &orders) { 0 } else { 1 };
     }
     if let Some(f) = batch {
         return run_batch(&f, &orders, verify);
@@ -161,6 +165,7 @@ fn run_batch(file: &str, orders: &Orders, verify: bool) -> i32 {
             .map(|(comp, rc)| {
                 let mut d: Vec<(&str, J)> =
                     vec![("vertices", J::uvec(comp)), ("answer", J::s(rc.answer)), ("reason", J::s(&rc.reason))];
+                d.push(("stats", J::Obj(rc.stats.iter().map(|(k, x)| (k.to_string(), J::Num(x.to_string()))).collect())));
                 if let Some(c) = &rc.certificate {
                     d.push(("kind", J::s(c.kind())));
                     if let Certificate::CVectors(cv) = c {
@@ -178,7 +183,8 @@ fn run_batch(file: &str, orders: &Orders, verify: bool) -> i32 {
                     let applied_ok = is_acyclic(&x) && upper(&x) == upper(end);
                     d.push(("path", J::uvec(&path)));
                     d.push(("end", J::zvec(&upper(end), false)));
-                    d.push(("cls", J::zvec(&reflection_class(end), false)));
+                    // reflection class: brute-force canonical forms, skipped for n > 8 (test-driver cost only)
+                    d.push(("cls", if end.len() <= 8 { J::zvec(&reflection_class(end), false) } else { J::Null }));
                     d.push(("applied_ok", J::Bool(applied_ok)));
                 }
                 J::obj(d)

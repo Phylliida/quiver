@@ -19,6 +19,7 @@ mod alloc_cache;
 static ALLOC: alloc_cache::Cache = alloc_cache::Cache;
 
 pub mod arith;
+pub mod auto;
 pub mod fast;
 pub mod json;
 pub mod order;
@@ -32,8 +33,8 @@ pub mod wasm;
 
 use arith::*;
 use json::J;
-use num_traits::{One, Signed, Zero};
-use order::{ExactOrder, OrderType};
+use num_traits::{One, Signed};
+use order::{Ctx, ExactOrder, OrderType};
 use quiver::*;
 use std::collections::{HashSet, VecDeque};
 use walk::{descent, mutation_path, walk, CVecCert, DescentKind};
@@ -208,7 +209,138 @@ impl DecideResult {
 
 /// breadth-first search over the quivers with all |b_ij| <= 2 that are mutation equivalent to B through such quivers
 /// (a finite set) -> (path, acyclic quiver). Complete for finite mutation type (FST).
+///
+/// Same search as the reference (same keys: the canonical form for n <= 6, the labelled matrix for n >= 7; same
+/// breadth-first order, so the same path), with compact states: the upper triangle packed in base 5 into a u128
+/// (n <= 11) and parent pointers instead of stored paths. For n >= 7 the labelled search can still visit millions of
+/// quivers (as in the reference).
 pub fn finite_search(b: &Mat) -> Option<(Vec<usize>, Mat)> {
+    let n = b.len();
+    let two = z(2);
+    if n > 11 || b.iter().flatten().any(|v| v.abs() > two) {
+        return finite_search_big(b);
+    }
+    let pairs: Vec<(usize, usize)> = (0..n).flat_map(|i| (i + 1..n).map(move |j| (i, j))).collect();
+    let pack = |m: &[i8]| -> u128 {
+        let mut x: u128 = 0;
+        for &(i, j) in pairs.iter().rev() {
+            x = x * 5 + (m[i * n + j] + 2) as u128;
+        }
+        x
+    };
+    let unpack = |mut x: u128| -> Vec<i8> {
+        let mut m = vec![0i8; n * n];
+        for &(i, j) in pairs.iter() {
+            let v = (x % 5) as i8 - 2;
+            x /= 5;
+            m[i * n + j] = v;
+            m[j * n + i] = -v;
+        }
+        m
+    };
+    // the reference's canonical(): lexicographically least upper tuple over all relabellings
+    let perms: Vec<Vec<usize>> = if n <= 6 { Perms::new(n).collect() } else { vec![] };
+    let canon = |m: &[i8]| -> u128 {
+        let mut best: Option<Vec<i8>> = None;
+        let mut t: Vec<i8> = Vec::with_capacity(pairs.len());
+        for p in &perms {
+            t.clear();
+            let mut state = std::cmp::Ordering::Equal; // t vs best prefix
+            let mut worse = false;
+            for &(i, j) in &pairs {
+                let x = m[p[i] * n + p[j]];
+                if let (Some(bv), std::cmp::Ordering::Equal) = (&best, state) {
+                    let y = bv[t.len()];
+                    if x > y {
+                        worse = true;
+                        break;
+                    }
+                    if x < y {
+                        state = std::cmp::Ordering::Less;
+                    }
+                }
+                t.push(x);
+            }
+            if !worse && (best.is_none() || state == std::cmp::Ordering::Less) {
+                best = Some(t.clone());
+            }
+        }
+        let bv = best.unwrap();
+        let mut x: u128 = 0;
+        for &v in bv.iter().rev() {
+            x = x * 5 + (v + 2) as u128;
+        }
+        x
+    };
+    let key = |m: &[i8]| -> u128 {
+        if n <= 6 {
+            canon(m)
+        } else {
+            pack(m)
+        }
+    };
+    let acyclic = |m: &[i8]| -> bool {
+        let mut rem = vec![true; n];
+        for _ in 0..n {
+            match (0..n).find(|&v| rem[v] && (0..n).all(|w| !rem[w] || m[w * n + v] <= 0)) {
+                None => return false,
+                Some(v) => rem[v] = false,
+            }
+        }
+        true
+    };
+    let m0: Vec<i8> = b.iter().flatten().map(|v| i8::try_from(v).unwrap()).collect();
+    let mut seen: HashSet<u128> = HashSet::new();
+    seen.insert(key(&m0));
+    // breadth-first: nodes are appended in queue order; (packed quiver, parent, move)
+    let mut nodes: Vec<(u128, u32, u8)> = vec![(pack(&m0), u32::MAX, 0)];
+    let mut head = 0usize;
+    let mut y = vec![0i8; n * n];
+    while head < nodes.len() {
+        let x = unpack(nodes[head].0);
+        if acyclic(&x) {
+            let mut path = vec![];
+            let mut i = head;
+            while nodes[i].1 != u32::MAX {
+                path.push(nodes[i].2 as usize);
+                i = nodes[i].1 as usize;
+            }
+            path.reverse();
+            let bm: Mat = (0..n).map(|i| (0..n).map(|j| Z::from(x[i * n + j])).collect()).collect();
+            return Some((path, bm));
+        }
+        for k in 0..n {
+            // mutation at k; skip if some |entry| > 2
+            let mut ok = true;
+            for i in 0..n {
+                for j in 0..n {
+                    let v = if i == k || j == k {
+                        -x[i * n + j]
+                    } else {
+                        let (a, c) = (x[i * n + k], x[k * n + j]);
+                        x[i * n + j] + if a > 0 && c > 0 { a * c } else if a < 0 && c < 0 { -a * c } else { 0 }
+                    };
+                    if v.abs() > 2 {
+                        ok = false;
+                    }
+                    y[i * n + j] = v;
+                }
+            }
+            if !ok {
+                continue;
+            }
+            if seen.insert(key(&y)) {
+                assert!(nodes.len() < u32::MAX as usize, "finite_search: too many quivers");
+                nodes.push((pack(&y), head as u32, k as u8));
+            }
+        }
+        head += 1;
+    }
+    None
+}
+
+/// the reference's finite_search on big-integer matrices (inputs with an entry > 2, or n > 11)
+fn finite_search_big(b: &Mat) -> Option<(Vec<usize>, Mat)> {
     let n = b.len();
     let key = |x: &Mat| -> Vec<Z> {
         if n <= 6 {
@@ -265,22 +397,30 @@ pub fn uniform_caps(n: usize, beta: &Z) -> (Z, Z) {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Orders {
+    /// the default: one order per class of Lambda(B), filters, interleaved descents (auto.rs)
+    Auto,
     All,
     Proper,
     Explicit(Vec<Vec<usize>>),
 }
 
-/// progress callback: (component, number of components, order index (1-based), number of orders)
-pub type Progress<'a> = &'a mut dyn FnMut(usize, usize, usize, usize);
+/// progress callback: (component, number of components, done, total, unit), where unit is "linear order"
+/// (orders all / proper: index of the order being tried) or "descent task" (auto: tasks finished or dropped)
+pub type Progress<'a> = &'a mut dyn FnMut(usize, usize, usize, usize, &str);
 
-fn py_tuple(v: &[usize]) -> String {
+pub(crate) fn py_tuple(v: &[usize]) -> String {
     match v.len() {
         1 => format!("({},)", v[0]),
         _ => format!("({})", v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(", ")),
     }
 }
 
-fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMut(usize, usize)>) -> DecideResult {
+fn decide_connected(
+    b: &Mat,
+    orders: &Orders,
+    mut progress: Option<&mut dyn FnMut(usize, usize, &str)>,
+    ctx: &mut Ctx,
+) -> DecideResult {
     let n = b.len();
     let t0 = now_secs();
     let mk = |answer: &'static str, reason: String, cert: Option<Certificate>, stats: Vec<(&'static str, u64)>| DecideResult {
@@ -294,6 +434,12 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
     };
     if is_acyclic(b) {
         return mk("YES", "the quiver is acyclic".into(), Some(Certificate::AcyclicInput { acyclic: b.clone() }), vec![]);
+    }
+    if *orders == Orders::Auto {
+        return match progress {
+            Some(p) => auto::decide_auto(b, ctx, Some(&mut |d, t| p(d, t, "descent task"))),
+            None => auto::decide_auto(b, ctx, None),
+        };
     }
     let beta = max_abs_entry(b);
     let (n_cap, e_cap) = uniform_caps(n, &beta);
@@ -311,6 +457,7 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
             (Box::new(o.into_iter()), t)
         }
         Orders::Explicit(o) => (Box::new(o.clone().into_iter()), o.len()),
+        Orders::Auto => unreachable!(),
     };
     // stats: orders, unit, none, wild, descents, obtuse, stuck, zero, cap
     let mut st = [0u64; 9];
@@ -320,14 +467,14 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
     for o in ords {
         st[0] += 1;
         if let Some(p) = progress.as_mut() {
-            p(st[0] as usize, total);
+            p(st[0] as usize, total, "linear order");
         }
         if st[0] > 1 {
             prof::dump_tag(&format!("before order #{} {:?}", st[0], o));
         }
         let mut od = {
             let _t = prof::timer("order_new");
-            ExactOrder::new(b, &o)
+            ExactOrder::new(b, &o, ctx)
         };
         match od.typ {
             OrderType::Unit => {
@@ -343,7 +490,7 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
         }
         let grid = {
             let _t = prof::timer("grid");
-            od.grid()
+            od.grid(ctx)
         };
         for s in grid {
             let (kind, g) = {
@@ -364,10 +511,6 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
                 let _t = prof::timer("walk");
                 walk(&mut od, &g, &s)
             };
-            if let Some(od_r) = od.r.as_ref() {
-                prof::count("sign_calls", 0);
-                let _ = od_r;
-            }
             if let Some(mut cert) = wr {
                 let _t = prof::timer("mutation_path");
                 match mutation_path(b, &cert.order, &cert.c_vectors) {
@@ -405,12 +548,16 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
 }
 
 /// Decide mutation-acyclicity of the quiver B (skew-symmetric integer matrix) exactly; always "YES" or "NO".
-/// orders = All gives the guaranteed decision; Proper (rotations of proper cyclic orderings) is faster, but its NO
-/// answers rely on Conjecture P of the write-up. With `verify`, every YES certificate is re-checked independently
-/// (an error is returned if a check fails, which would be a bug).
+/// orders = Auto (default) gives the guaranteed decision fastest: one order per class of Lambda(B) (write-up Theorem P,
+/// Corollary cor:Lambda), interleaved descents with the n+1 rejection rule and Corollary R2, and rigorous NO filters.
+/// All tries all n! orders (guaranteed, slower). Proper (rotations of proper cyclic orderings) is a heuristic: its NO
+/// answers are not proved. With `verify`, every YES certificate is re-checked independently (an error is returned
+/// if a check fails, which would be a bug). Spectral data and grids are cached by Coxeter polynomial for the duration
+/// of the call (the reference's per-call caches).
 pub fn decide(b: &Mat, orders: &Orders, verify: bool, mut progress: Option<Progress>) -> Result<DecideResult, String> {
     check_skew(b)?;
     let t0 = now_secs();
+    let mut ctx = Ctx::new();
     let comps = components(b);
     let check = |bc: &Mat, r: &mut DecideResult| -> Result<(), String> {
         if verify && r.yes() {
@@ -425,8 +572,8 @@ pub fn decide(b: &Mat, orders: &Orders, verify: bool, mut progress: Option<Progr
     };
     if comps.len() == 1 {
         let mut r = match progress.as_mut() {
-            Some(p) => decide_connected(b, orders, Some(&mut |i, t| p(0, 1, i, t))),
-            None => decide_connected(b, orders, None),
+            Some(p) => decide_connected(b, orders, Some(&mut |i, t, u| p(0, 1, i, t, u)), &mut ctx),
+            None => decide_connected(b, orders, None, &mut ctx),
         };
         check(b, &mut r)?;
         return Ok(r);
@@ -439,8 +586,8 @@ pub fn decide(b: &Mat, orders: &Orders, verify: bool, mut progress: Option<Progr
     for (ci, comp) in comps.into_iter().enumerate() {
         let bc: Mat = comp.iter().map(|&i| comp.iter().map(|&j| b[i][j].clone()).collect()).collect();
         let mut r = match progress.as_mut() {
-            Some(p) => decide_connected(&bc, orders, Some(&mut |i, t| p(ci, nc, i, t))),
-            None => decide_connected(&bc, orders, None),
+            Some(p) => decide_connected(&bc, orders, Some(&mut |i, t, u| p(ci, nc, i, t, u)), &mut ctx),
+            None => decide_connected(&bc, orders, None, &mut ctx),
         };
         check(&bc, &mut r)?;
         results.push((comp, r));
@@ -541,13 +688,13 @@ fn zs(v: &[i64]) -> Vec<Z> {
 
 /// the self-test of the Python reference (same cases; the random rank-4 cases are the ones Python's random.Random(7)
 /// generates, listed explicitly)
-pub fn selftest(verbose: bool) -> bool {
+pub fn selftest(verbose: bool, orders: &Orders) -> bool {
     let mut fails = 0;
     let mut total = 0;
     let mut check = |name: &str, b: &Mat, expect: &str, cls: Option<Vec<Z>>, show: bool| {
         total += 1;
         let t = now_secs();
-        let r = decide(b, &Orders::All, true, None);
+        let r = decide(b, orders, true, None);
         let (got, ok) = match &r {
             Ok(r) => {
                 let mut ok = r.answer == expect;

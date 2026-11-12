@@ -3,6 +3,7 @@
 use crate::arith::*;
 use crate::order::ExactOrder;
 use crate::quiver::*;
+use crate::rho::Rho;
 use num_traits::{One, Signed, Zero};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
@@ -43,255 +44,196 @@ fn use_slow_descent() -> bool {
 
 /// exact greedy height descent towards s lam_+ + lam_-/s -> (kind, Gamma rows)
 pub fn descent(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
-    if use_slow_descent() {
-        descent_ref(od, s, n_cap, e_cap)
-    } else {
-        descent_fast(od, s, n_cap, e_cap)
+    Descent::new(s, n_cap, e_cap).run(od, None).expect("descent without chunks always finishes")
+}
+
+/// sign of sum_t c_t H_{i_t} through the fast engine when it is running, else through the reference sign
+/// (identical signs and refinement levels either way)
+fn dsign(eng: &mut Option<crate::fast::Engine>, r: &mut Rho, t: &crate::fast::Terms, hs: &[Poly]) -> i32 {
+    match eng {
+        Some(e) => e.sign(r, t, hs),
+        None => r.sign_reduced(&crate::fast::exact_poly(t, hs)),
     }
 }
 
-/// the same descent with every sign through the fast engine (fast.rs); identical results and levels
-pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
-    use crate::fast::{Engine, Iv, Terms, T};
-    let n = od.n;
-    let sm = sym(&od.u);
-    let a2 = &s.n * &s.n;
-    let b2 = &s.d * &s.d;
-    let phi: Vec<Poly> = {
-        let r = od.r.as_ref().unwrap();
-        (0..n).map(|k| r.reduce(&padd(&pscale(&od.lp[k], &a2), &pscale(&od.lm[k], &b2)))).collect()
-    };
-    let r = od.r.as_mut().unwrap();
-    let mut g = identity(n);
-    let mut hs = phi;
-    let mut sg = vec![1i64; n];
-    for i in 0..n {
-        let si = r.sign_reduced(&hs[i]);
-        if si == 0 {
-            return (DescentKind::Zero, g);
-        }
-        if si < 0 {
-            g[i] = pneg(&g[i]);
-            hs[i] = pneg(&hs[i]);
-            sg[i] = -1;
-        }
-    }
-    let mut gs: Mat = (0..n).map(|i| (0..n).map(|j| &sm[i][j] * (sg[i] * sg[j])).collect()).collect();
-    let n_cap_u64: Option<u64> = if n_cap.bits() < 63 { Some(u64::try_from(n_cap).unwrap()) } else { None };
-    let e_cap_bits = e_cap.bits();
-    let mut steps: u64 = 0;
-    let two = z(2);
-    // short descents (the common case) use the reference sign directly; the engine (with its setup cost) takes over
-    // after ENGINE_AFTER steps. Both give identical signs and levels.
-    const ENGINE_AFTER: u64 = 48;
-    let mut eng: Option<Engine> = None;
-    let mut sign = |eng: &mut Option<Engine>, r: &mut crate::rho::Rho, t: &Terms, hs: &[Poly]| -> i32 {
-        match eng {
-            Some(e) => e.sign(r, t, hs),
-            None => r.sign_reduced(&crate::fast::exact_poly(t, hs)),
-        }
-    };
-    loop {
-        if let Some(nc) = n_cap_u64 {
-            if steps >= nc {
-                break;
-            }
-        }
-        // candidates (i, j, al, enclosure of al, key is x = al H_j (true) or y = 2 H_i - al H_j (false))
-        let mut cands: Vec<(usize, usize, Z, Iv, bool)> = vec![];
-        for i in 0..n {
-            for j in 0..n {
-                if i == j || !is_pos(&gs[i][j]) {
-                    continue;
-                }
-                let al = &gs[i][j];
-                let alf = Iv::from_z(al);
-                // y = 2 H_i - al H_j > 0 ?
-                let ty = [T::int(2, i), T::big(-1, al, alf, j)];
-                if sign(&mut eng, r, &ty, &hs) > 0 {
-                    // y - x = 2 H_i - 2 al H_j >= 0 ?  key = x = al H_j, else key = y
-                    let tyx = [T::int(2, i), T::big(-2, al, alf, j)];
-                    let kx = sign(&mut eng, r, &tyx, &hs) >= 0;
-                    cands.push((i, j, al.clone(), alf, kx));
-                }
-            }
-        }
-        if cands.is_empty() {
-            let acute = (0..n).any(|i| (i + 1..n).any(|j| is_pos(&gs[i][j])));
-            return (if acute { DescentKind::Stuck } else { DescentKind::Obtuse }, g);
-        }
-        fn key_terms<'a>(c: &'a (usize, usize, Z, Iv, bool), out: &mut Vec<T<'a>>, neg: bool) {
-            let sg = if neg { -1 } else { 1 };
-            if c.4 {
-                out.push(T { c: sg, z: Some(&c.2), zf: c.3, i: c.1 });
-            } else {
-                out.push(T::int(2 * sg, c.0));
-                out.push(T { c: -sg, z: Some(&c.2), zf: c.3, i: c.1 });
-            }
-        }
-        let mut bi = 0;
-        let mut tbuf: Vec<T<'_>> = Vec::with_capacity(4);
-        for ci in 1..cands.len() {
-            tbuf.clear();
-            key_terms(&cands[ci], &mut tbuf, false);
-            key_terms(&cands[bi], &mut tbuf, true);
-            if sign(&mut eng, r, &tbuf, &hs) > 0 {
-                bi = ci;
-            }
-        }
-        drop(tbuf);
-        let (i, j, al, alf, _) = cands.swap_remove(bi);
-        let _tstep = crate::prof::timer("step_exact");
-        let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
-        let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
-        drop(_tstep);
-        let sv = sign(&mut eng, r, &[T::int(1, i), T::big(-1, &al, alf, j)], &hs);
-        if sv == 0 {
-            return (DescentKind::Zero, g);
-        }
-        let mut e = 1i64;
-        if sv < 0 {
-            v = pneg(&v);
-            hv = pneg(&hv);
-            e = -1;
-        }
-        let vbits = max_abs_bits(&v);
-        let over = vbits > e_cap_bits || (vbits == e_cap_bits && abs_max(&v) > *e_cap);
-        g[i] = v;
-        hs[i] = hv;
-        if let Some(en) = eng.as_mut() {
-            en.update(r, &hs, i, j, &al, e);
-        }
-        for k in 0..n {
-            if k != i {
-                let nv = &gs[i][k] - &al * &gs[j][k];
-                let nv = if e < 0 { -nv } else { nv };
-                gs[k][i] = nv.clone();
-                gs[i][k] = nv;
-            }
-        }
-        steps += 1;
-        if eng.is_none() && steps >= ENGINE_AFTER {
-            eng = Some(Engine::new(r, &hs));
-        }
-        if steps % 20000 == 0 && std::env::var("MA_TRACE").is_ok() {
-            let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
-            let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
-            eprintln!("fast descent step {} k {} Gbits {} Hbits {} signs {} eng {:?} al {}", steps, r.k, gb, hb, r.stats.sign_calls, eng.as_ref().map(|e| e.stats), al.bits());
-        }
-        if over {
-            return (DescentKind::Cap, g);
-        }
-    }
-    (DescentKind::Cap, g)
+/// the height descent of the reference's descent_gen() as a resumable computation: `run(od, Some(chunk))` returns
+/// None after every `chunk` steps (where the reference generator yields) and Some((kind, Gamma)) when the descent ends.
+/// Signs go through the fast engine (fast.rs) once a descent is long (identical signs and levels; MA_SLOW_DESCENT=1
+/// keeps every sign on the reference path).
+pub struct Descent {
+    s: Q,
+    n_cap_u64: Option<u64>,
+    e_cap: Z,
+    e_cap_bits: u64,
+    started: bool,
+    g: Mat,
+    hs: Vec<Poly>,
+    gs: Mat,
+    pub steps: u64,
+    eng: Option<crate::fast::Engine>,
+    use_engine: bool,
 }
 
-/// the reference descent (every sign through Rho::sign_reduced)
-pub fn descent_ref(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
-    let n = od.n;
-    let sm = sym(&od.u);
-    let a2 = &s.n * &s.n;
-    let b2 = &s.d * &s.d;
-    let phi: Vec<Poly> = {
-        let r = od.r.as_ref().unwrap();
-        (0..n).map(|k| r.reduce(&padd(&pscale(&od.lp[k], &a2), &pscale(&od.lm[k], &b2)))).collect()
-    };
-    let r = od.r.as_mut().unwrap();
-    let mut g = identity(n);
-    let mut hs = phi;
-    let mut sg = vec![1i64; n];
-    for i in 0..n {
-        let si = r.sign_reduced(&hs[i]);
-        if si == 0 {
-            return (DescentKind::Zero, g);
-        }
-        if si < 0 {
-            g[i] = pneg(&g[i]);
-            hs[i] = pneg(&hs[i]);
-            sg[i] = -1;
+impl Descent {
+    pub fn new(s: &Q, n_cap: &Z, e_cap: &Z) -> Descent {
+        Descent {
+            s: s.clone(),
+            // caps are astronomically large; compare by bit length first
+            n_cap_u64: if n_cap.bits() < 63 { Some(u64::try_from(n_cap).unwrap()) } else { None },
+            e_cap: e_cap.clone(),
+            e_cap_bits: e_cap.bits(),
+            started: false,
+            g: vec![],
+            hs: vec![],
+            gs: vec![],
+            steps: 0,
+            eng: None,
+            use_engine: !use_slow_descent(),
         }
     }
-    let mut gs: Mat = (0..n).map(|i| (0..n).map(|j| &sm[i][j] * (sg[i] * sg[j])).collect()).collect();
-    // caps are astronomically large; compare by bit length first
-    let n_cap_u64: Option<u64> = if n_cap.bits() < 63 { Some(u64::try_from(n_cap).unwrap()) } else { None };
-    let e_cap_bits = e_cap.bits();
-    let mut steps: u64 = 0;
-    let two = z(2);
-    loop {
-        if let Some(nc) = n_cap_u64 {
-            if steps >= nc {
-                break;
-            }
-        }
-        // candidates (i, j, al, key): all candidate tests first, then the comparisons (same order of sign calls as
-        // the reference; the order matters for the level reached only when some value is exactly zero)
-        let mut cands: Vec<(usize, usize, Z, Poly)> = vec![];
-        for i in 0..n {
-            for j in 0..n {
-                if i == j || !is_pos(&gs[i][j]) {
-                    continue;
+
+    pub fn run(&mut self, od: &mut ExactOrder, chunk: Option<u64>) -> Option<(DescentKind, Mat)> {
+        use crate::fast::{Engine, Iv, T};
+        let n = od.n;
+        let rc = od.rho_rc();
+        let mut rg = rc.borrow_mut();
+        let r: &mut Rho = &mut rg;
+        if !self.started {
+            self.started = true;
+            let sm = sym(&od.u);
+            let a2 = &self.s.n * &self.s.n;
+            let b2 = &self.s.d * &self.s.d;
+            let mut hs: Vec<Poly> =
+                (0..n).map(|k| r.reduce(&padd(&pscale(&od.lp[k], &a2), &pscale(&od.lm[k], &b2)))).collect();
+            let mut g = identity(n);
+            let mut sg = vec![1i64; n];
+            for i in 0..n {
+                let si = r.sign_reduced(&hs[i]);
+                if si == 0 {
+                    return Some((DescentKind::Zero, g));
                 }
-                let al = gs[i][j].clone();
-                let x = pscale(&hs[j], &al);
-                let y = psub(&pscale(&hs[i], &two), &x);
-                if r.sign_reduced(&y) > 0 {
-                    let key = if r.sign_reduced(&psub(&y, &x)) >= 0 { x } else { y };
-                    cands.push((i, j, al, key));
+                if si < 0 {
+                    g[i] = pneg(&g[i]);
+                    hs[i] = pneg(&hs[i]);
+                    sg[i] = -1;
+                }
+            }
+            self.gs = (0..n).map(|i| (0..n).map(|j| &sm[i][j] * (sg[i] * sg[j])).collect()).collect();
+            self.g = g;
+            self.hs = hs;
+        }
+        // short descents (the common case) use the reference sign directly; the engine (with its setup cost) takes over
+        // after ENGINE_AFTER steps. Both give identical signs and levels.
+        const ENGINE_AFTER: u64 = 48;
+        let Descent { g, hs, gs, eng, steps, .. } = self;
+        loop {
+            if let Some(nc) = self.n_cap_u64 {
+                if *steps >= nc {
+                    break;
+                }
+            }
+            // candidates (i, j, al, enclosure of al, key is x = al H_j (true) or y = 2 H_i - al H_j (false)); all
+            // candidate tests first, then the comparisons (the reference's order of sign calls)
+            let mut cands: Vec<(usize, usize, Z, Iv, bool)> = vec![];
+            for i in 0..n {
+                for j in 0..n {
+                    if i == j || !is_pos(&gs[i][j]) {
+                        continue;
+                    }
+                    let al = &gs[i][j];
+                    let alf = Iv::from_z(al);
+                    // y = 2 H_i - al H_j > 0 ?
+                    let ty = [T::int(2, i), T::big(-1, al, alf, j)];
+                    if dsign(eng, r, &ty, hs) > 0 {
+                        // y - x = 2 H_i - 2 al H_j >= 0 ?  key = x = al H_j, else key = y
+                        let tyx = [T::int(2, i), T::big(-2, al, alf, j)];
+                        let kx = dsign(eng, r, &tyx, hs) >= 0;
+                        cands.push((i, j, al.clone(), alf, kx));
+                    }
+                }
+            }
+            if cands.is_empty() {
+                let acute = (0..n).any(|i| (i + 1..n).any(|j| is_pos(&gs[i][j])));
+                let kind = if acute { DescentKind::Stuck } else { DescentKind::Obtuse };
+                return Some((kind, std::mem::take(g)));
+            }
+            fn key_terms<'a>(c: &'a (usize, usize, Z, Iv, bool), out: &mut Vec<T<'a>>, neg: bool) {
+                let sg = if neg { -1 } else { 1 };
+                if c.4 {
+                    out.push(T { c: sg, z: Some(&c.2), zf: c.3, i: c.1 });
+                } else {
+                    out.push(T::int(2 * sg, c.0));
+                    out.push(T { c: -sg, z: Some(&c.2), zf: c.3, i: c.1 });
+                }
+            }
+            let mut bi = 0;
+            let mut tbuf: Vec<T<'_>> = Vec::with_capacity(4);
+            for ci in 1..cands.len() {
+                tbuf.clear();
+                key_terms(&cands[ci], &mut tbuf, false);
+                key_terms(&cands[bi], &mut tbuf, true);
+                if dsign(eng, r, &tbuf, hs) > 0 {
+                    bi = ci;
+                }
+            }
+            drop(tbuf);
+            let (i, j, al, alf, _) = cands.swap_remove(bi);
+            let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
+            let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
+            let sv = dsign(eng, r, &[T::int(1, i), T::big(-1, &al, alf, j)], hs);
+            if sv == 0 {
+                return Some((DescentKind::Zero, std::mem::take(g)));
+            }
+            let mut e = 1i64;
+            if sv < 0 {
+                v = pneg(&v);
+                hv = pneg(&hv);
+                e = -1;
+            }
+            let vbits = max_abs_bits(&v);
+            let over = vbits > self.e_cap_bits || (vbits == self.e_cap_bits && abs_max(&v) > self.e_cap);
+            g[i] = v;
+            hs[i] = hv;
+            if let Some(en) = eng.as_mut() {
+                en.update(r, hs, i, j, &al, e);
+            }
+            for k in 0..n {
+                if k != i {
+                    let nv = &gs[i][k] - &al * &gs[j][k];
+                    let nv = if e < 0 { -nv } else { nv };
+                    gs[k][i] = nv.clone();
+                    gs[i][k] = nv;
+                }
+            }
+            *steps += 1;
+            if eng.is_none() && self.use_engine && *steps >= ENGINE_AFTER {
+                *eng = Some(Engine::new(r, hs));
+            }
+            if *steps % 20000 == 0 && std::env::var("MA_TRACE").is_ok() {
+                let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
+                let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
+                eprintln!(
+                    "descent step {} k {} Gbits {} Hbits {} signs {} eng {:?} al {}",
+                    steps,
+                    r.k,
+                    gb,
+                    hb,
+                    r.stats.sign_calls,
+                    eng.as_ref().map(|e| e.stats),
+                    al.bits()
+                );
+            }
+            if over {
+                return Some((DescentKind::Cap, std::mem::take(g)));
+            }
+            if let Some(c) = chunk {
+                if *steps % c == 0 {
+                    return None;
                 }
             }
         }
-        if cands.is_empty() {
-            let acute = (0..n).any(|i| (i + 1..n).any(|j| is_pos(&gs[i][j])));
-            return (if acute { DescentKind::Stuck } else { DescentKind::Obtuse }, g);
-        }
-        let mut bi = 0;
-        for ci in 1..cands.len() {
-            if r.sign_reduced(&psub(&cands[ci].3, &cands[bi].3)) > 0 {
-                bi = ci;
-            }
-        }
-        let best = Some(cands.swap_remove(bi));
-        let (i, j, al, _) = best.unwrap();
-        let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
-        let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
-        let sv = r.sign_reduced(&hv);
-        if sv == 0 {
-            return (DescentKind::Zero, g);
-        }
-        let mut e = 1i64;
-        if sv < 0 {
-            v = pneg(&v);
-            hv = pneg(&hv);
-            e = -1;
-        }
-        let vbits = max_abs_bits(&v);
-        let over = vbits > e_cap_bits || (vbits == e_cap_bits && abs_max(&v) > *e_cap);
-        g[i] = v;
-        hs[i] = hv;
-        for k in 0..n {
-            if k != i {
-                let nv = &gs[i][k] - &al * &gs[j][k];
-                let nv = if e < 0 { -nv } else { nv };
-                gs[k][i] = nv.clone();
-                gs[i][k] = nv;
-            }
-        }
-        steps += 1;
-        if steps >= 20000 && steps < 20040 && std::env::var("MA_TRACE2").is_ok() {
-            // diagnostics only (floating point never enters a decision)
-            let hv: Vec<String> = (0..n).map(|q| { let (lo, _) = r.bounds(&hs[q]); let x = lo.n.bits() as i64 - lo.d.bits() as i64; format!("{}", x) }).collect();
-            eprintln!("step {} i {} j {} al {} e {} log2h {:?} gs {:?}", steps, i, j, al, e, hv, gs.iter().map(|row| row.iter().map(|x| x.bits()).collect::<Vec<_>>()).collect::<Vec<_>>());
-        }
-        if steps % 2000 == 0 && std::env::var("MA_TRACE").is_ok() {
-            let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
-            let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
-            eprintln!("descent step {} k {} Gbits {} Hbits {} signs {} snaphits {}", steps, r.k, gb, hb, r.stats.sign_calls, r.stats.snap_hits);
-        }
-        if over {
-            return (DescentKind::Cap, g);
-        }
+        Some((DescentKind::Cap, std::mem::take(g)))
     }
-    (DescentKind::Cap, g)
 }
 
 pub fn gram(u: &Mat, g: &Mat) -> Mat {
@@ -503,7 +445,9 @@ pub fn walk(od: &mut ExactOrder, g0: &Mat, s: &Q) -> Option<CVecCert> {
         }
         let av: Vec<Poly> = g.iter().map(|gr| lin(gr, &od.lp)).collect();
         let bv: Vec<Poly> = g.iter().map(|gr| lin(gr, &od.lm)).collect();
-        let r = od.r.as_mut().unwrap();
+        let rc = od.rho_rc();
+        let mut rg = rc.borrow_mut();
+        let r: &mut Rho = &mut rg;
         let mut best: Option<usize> = None;
         for i in 0..n {
             if r.sign(&av[i]) < 0 {

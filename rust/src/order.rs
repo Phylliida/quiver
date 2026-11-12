@@ -8,6 +8,7 @@ use crate::rho::Rho;
 use num_traits::{One, Signed, Zero};
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::rc::Rc;
 
 thread_local! {
     static CYC: RefCell<HashMap<usize, Poly>> = RefCell::new(HashMap::new());
@@ -360,7 +361,9 @@ pub struct ExactOrder {
     pub ci: Mat,
     pub f: Poly,
     pub typ: OrderType,
-    pub r: Option<Rho>,
+    /// the dominant eigenvalue, shared by all orders with the same Coxeter polynomial within one top-level decide
+    /// call (as in the reference's ExactOrder._spectral cache): refinements made for one order are seen by the others
+    pub r: Option<Rc<RefCell<Rho>>>,
     pub lp: Vec<Poly>,
     pub lm: Vec<Poly>,
     pub yp: Vec<Poly>,
@@ -442,8 +445,69 @@ fn cached_abs_hi(r: &mut Rho, cache: &mut AbsCache, key: (u8, i32, usize), p: &[
     f
 }
 
+/// spectral data of a Coxeter polynomial f: cyclotomic ('unit'), no strictly dominant real root > 1 ('none'), or the
+/// exact dominant root rho
+#[derive(Clone)]
+pub enum Spec {
+    Unit,
+    None,
+    Wild(Rc<RefCell<Rho>>),
+}
+
+/// caches shared within one top-level decide call (the reference's ExactOrder._spec_cache and _grid_cache, cleared at
+/// the start of every top-level decide()): spectral data and the rational grid, keyed by the Coxeter polynomial
+pub struct Ctx {
+    spec: HashMap<Vec<Z>, Spec>,
+    grid: HashMap<Vec<Z>, Vec<Q>>,
+    /// recursion depth of decide (the 4-vertex subquiver filter decides subquivers with the same caches)
+    pub depth: usize,
+}
+
+impl Default for Ctx {
+    fn default() -> Self {
+        Ctx::new()
+    }
+}
+
+impl Ctx {
+    pub fn new() -> Ctx {
+        Ctx { spec: HashMap::new(), grid: HashMap::new(), depth: 0 }
+    }
+
+    /// 'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by f
+    pub fn spectral(&mut self, f: &[Z]) -> Spec {
+        if let Some(s) = self.spec.get(f) {
+            return s.clone();
+        }
+        let _t = crate::prof::timer("spectral");
+        let g = strip_cyclotomic(f);
+        let res = if g.len() <= 1 {
+            Spec::Unit
+        } else {
+            let h = squarefree_part(&g);
+            match largest_root_above_one(&h) {
+                None => Spec::None,
+                Some(iv) => {
+                    let mut r = Rho::new(h, &iv.0, &iv.1);
+                    if strictly_dominant(f, &mut r) {
+                        Spec::Wild(Rc::new(RefCell::new(r)))
+                    } else {
+                        Spec::None
+                    }
+                }
+            }
+        };
+        if self.spec.len() > 10000 {
+            self.spec.clear();
+            self.grid.clear();
+        }
+        self.spec.insert(f.to_vec(), res.clone());
+        res
+    }
+}
+
 impl ExactOrder {
-    pub fn new(b: &Mat, order: &[usize]) -> ExactOrder {
+    pub fn new(b: &Mat, order: &[usize], ctx: &mut Ctx) -> ExactOrder {
         let n = b.len();
         let u = companion(b, order);
         let c = coxeter(&u);
@@ -468,25 +532,19 @@ impl ExactOrder {
             gel: HashMap::new(),
             abs_cache: AbsCache::new(n),
         };
-        let g = strip_cyclotomic(&f);
-        if g.len() <= 1 {
-            od.typ = OrderType::Unit;
-            return od;
-        }
-        let h = squarefree_part(&g);
-        let iv = match largest_root_above_one(&h) {
-            None => {
+        let rc = match ctx.spectral(&f) {
+            Spec::Unit => {
+                od.typ = OrderType::Unit;
+                return od;
+            }
+            Spec::None => {
                 od.typ = OrderType::None;
                 return od;
             }
-            Some(iv) => iv,
+            Spec::Wild(rc) => rc,
         };
-        let mut r = Rho::new(h, &iv.0, &iv.1);
-        if !strictly_dominant(&f, &mut r) {
-            od.typ = OrderType::None;
-            od.r = Some(r);
-            return od;
-        }
+        let mut rg = rc.borrow_mut();
+        let r: &mut Rho = &mut rg;
         // adj(rho I - c)_{ij} = sum_d (B_{n-1-d})_{ij} rho^d ;  rho^{n-1} adj(rho^{-1} I - c)_{ij} = sum_d (B_d)_{ij} rho^d
         let pp: Vec<Vec<Poly>> = (0..n)
             .map(|i| (0..n).map(|j| r.reduce(&ptrim((0..n).map(|d| bs[n - 1 - d][i][j].clone()).collect()))).collect())
@@ -516,10 +574,10 @@ impl ExactOrder {
             }
             panic!("StopIteration: no nonzero column");
         }
-        od.lp = nonzero_row(&pp, &mut r);
-        od.yp = nonzero_col(&pp, &mut r);
-        od.lm = nonzero_row(&pm, &mut r);
-        od.ym = nonzero_col(&pm, &mut r);
+        od.lp = nonzero_row(&pp, r);
+        od.yp = nonzero_col(&pp, r);
+        od.lm = nonzero_row(&pm, r);
+        od.ym = nonzero_col(&pm, r);
         // relative sign: chi_U(x, x) > 0 for lam_+ + lam_- = chi_U(x, -)
         let ui = inv_unitri(&od.u);
         let ph: Vec<Poly> = (0..n).map(|i| padd(&od.lp[i], &od.lm[i])).collect();
@@ -532,21 +590,22 @@ impl ExactOrder {
             }
         }
         let sq = r.sign(&q);
+        drop(rg);
         if sq == 0 {
             od.typ = OrderType::None;
-            od.r = Some(r);
             return od;
         }
         if sq < 0 {
             od.lm = od.lm.iter().map(|p| pneg(p)).collect();
         }
         od.typ = OrderType::Wild;
-        od.r = Some(r);
+        od.r = Some(rc);
         od
     }
 
-    pub fn rho(&mut self) -> &mut Rho {
-        self.r.as_mut().unwrap()
+    /// the shared dominant eigenvalue (wild orders only)
+    pub fn rho_rc(&self) -> Rc<RefCell<Rho>> {
+        self.r.clone().expect("not a wild order")
     }
 
     /// c^m as an exact integer matrix (m may be negative); computed iteratively and cached
@@ -573,11 +632,22 @@ impl ExactOrder {
         &self.pow[&m]
     }
 
-    /// 2n+1 rational values s_j with s_j^(8(2n+1)) in [rho^(8j-1), rho^(8j+1)], j = 0..2n
-    pub fn grid(&mut self) -> Vec<Q> {
+    /// 2n+1 rational values s_j with s_j^(8(2n+1)) in [rho^(8j-1), rho^(8j+1)], j = 0..2n (cached by f in ctx)
+    pub fn grid(&mut self, ctx: &mut Ctx) -> Vec<Q> {
+        if let Some(g) = ctx.grid.get(&self.f) {
+            return g.clone();
+        }
+        let g = self.compute_grid();
+        ctx.grid.insert(self.f.clone(), g.clone());
+        g
+    }
+
+    fn compute_grid(&mut self) -> Vec<Q> {
         let n = self.n;
         let kk = (8 * (2 * n + 1)) as u32;
-        let r = self.r.as_mut().unwrap();
+        let rc = self.rho_rc();
+        let mut rg = rc.borrow_mut();
+        let r: &mut Rho = &mut rg;
         let mut out = vec![Q::one()];
         for j in 1..=(2 * n) {
             let j = j as u32;
@@ -617,7 +687,9 @@ impl ExactOrder {
         let _t = crate::prof::timer("gelfand");
         let n = self.n;
         let (mm, lam) = if direction > 0 { (&self.c, &self.lp) } else { (&self.ci, &self.lm) };
-        let r = self.r.as_mut().unwrap();
+        let rc = self.r.clone().unwrap();
+        let mut rg = rc.borrow_mut();
+        let r: &mut Rho = &mut rg;
         let nz: Vec<usize> = (0..n).filter(|&i| r.sign(&lam[i]) != 0).collect();
         // Python max(nz, key=...): keys evaluated in order, first maximum
         let mut t = usize::MAX;
@@ -727,7 +799,9 @@ impl ExactOrder {
             let _tw = crate::prof::timer("win_w_signs");
             let w: Vec<Poly> = (0..n).map(|i| lin(&git[i], &y)).collect();
             {
-                let r = self.r.as_mut().unwrap();
+                let rc = self.rho_rc();
+                let mut rg = rc.borrow_mut();
+                let r: &mut Rho = &mut rg;
                 for wi in &w {
                     if r.sign(wi) == 0 {
                         return None;
@@ -741,7 +815,9 @@ impl ExactOrder {
             }
             drop(_tw);
             let gel = self.gelfand(direction);
-            let r = self.r.as_mut().unwrap();
+            let rc = self.rho_rc();
+            let mut rg = rc.borrow_mut();
+            let r: &mut Rho = &mut rg;
             let cache = &mut self.abs_cache;
             let mut den: Poly = vec![];
             for k in 0..n {
