@@ -127,6 +127,21 @@ theorem exists_generic_s (hskew : IsSkew B) (hup : UpperLabelled B) (sd : Spectr
     exact Subtype.ext this.symm
   · exact rho_zpow_ne_rat sd hm _ hratio
 
+/-- **Lemma `transport`(c), counting form.** At most `n` positive rationals `s` have `A/s²` in
+`u(T)`. -/
+theorem card_nongeneric_le (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData B)
+    {A : ℝ} (hA : 0 < A) (S : Finset ℚ) (hSpos : ∀ s ∈ S, 0 < s) [DecidablePred fun s : ℚ =>
+      ∃ x : ℤ × Fin n, D.uT sd x = A / ((s : ℝ) ^ 2)] :
+    (S.filter fun s : ℚ => ∃ x : ℤ × Fin n, D.uT sd x = A / ((s : ℝ) ^ 2)).card ≤ n := by
+  by_contra h
+  push Not at h
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq (show n + 1 ≤
+    (S.filter fun s : ℚ => ∃ x : ℤ × Fin n, D.uT sd x = A / ((s : ℝ) ^ 2)).card by omega)
+  obtain ⟨s, hsT, hgen⟩ := D.exists_generic_s hskew hup sd hA T hTcard
+    (fun s hs => hSpos s (Finset.mem_filter.1 (hTsub hs)).1)
+  obtain ⟨x, hx⟩ := (Finset.mem_filter.1 (hTsub hsT)).2
+  exact hgen x hx
+
 end DerivedModel
 
 end QuiverMutation

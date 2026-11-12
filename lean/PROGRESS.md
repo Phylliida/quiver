@@ -78,7 +78,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `cor:6n4`, `prop:lowerbound` | improved runtime exponent; lower bound on a family | — | not formalized |
 | `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
 | `thm:P`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — (needs cyclic orderings of Fomin–Neville and [Ne, Lemma 4.7]) | not formalized |
-| `lem:reject`, `prop:anyclass`, `cor:R2` | rejection rule, any class of `Λ(B)` | — | not formalized |
+| `lem:reject` | at most `n` bad values of `s` at a seed order | `DerivedModel.theoremBp_reject` (+ `BpGood`, `card_nongeneric_le`): for every finite set of positive rationals, at most `n` are bad (descent not terminating, or a terminal basis not walking to a certificate) | P (literature) |
+| `prop:anyclass`, `cor:R2` | any class of `Λ(B)` behaves like a seed order; one-class NO rule | — (needs Theorem P and [FN, Thm 2.14, Prop 4.4]) | not formalized |
 
 ## §8 Final remarks
 | Label | Statement | Lean | Status |

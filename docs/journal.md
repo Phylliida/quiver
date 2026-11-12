@@ -1492,3 +1492,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE stage 1 (Depth.lean: dp, r_nonneg_of_ne, fold). Stage 2 plan (rays without Dyer): sequence e0=x', e1=y, e_{k+2}=alpha e_{k+1}-e_k (real roots, e2=x); recurrence sign lemmas A (phi increasing from k>=1) and B (+ at 0, - at 2 => - for all k>=2); finiteness of inversion sets => contradiction; last-letter argument.
 - DONE stage 2 (Rays.lean: lem:rays). Stage 3: DepthDescent.lean: GStep (greedy), dpP via w0^-1, depth_step (D drops), chain bound.
 - DONE stage 3 (DepthDescent.lean: GStep, depth_step, depth_bound, dp_le_ht). All axiom-free.
+- DONE lem:reject (theoremBp_reject, card_nongeneric_le).

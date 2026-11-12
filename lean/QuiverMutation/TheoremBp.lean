@@ -375,6 +375,222 @@ theorem theoremBp {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
     exact D1.walk_conclusion hQskew hQup hQconn hQwild sd1 i0 hiso hgram hcert hu hu1 hu1std h0
       hposκ hκm hevp hevm
 
+
+/-- The outcome of Theorem B′ at the value `s`: the descent terminates, and every terminal basis
+walks to a certificate. -/
+def BpGood (B' : Mat n) (σ : Equiv.Perm (Fin n)) (lp lm : Fin n → ℝ) (s : ℚ) : Prop :=
+  (∀ chain : ℕ → (Fin n → Vec n),
+    chain 0 = (fun a => normPos ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm) (simple a)) →
+    ¬ ∀ k, DStep (companionAt B' σ + (companionAt B' σ)ᵀ) ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm)
+      (chain k) (chain (k + 1))) ∧
+  ∀ Γ0, Relation.ReflTransGen
+      (DStep (companionAt B' σ + (companionAt B' σ)ᵀ) ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm))
+      (fun a => normPos ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm) (simple a)) Γ0 →
+    (∀ Γ', ¬ DStep (companionAt B' σ + (companionAt B' σ)ᵀ)
+      ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm) Γ0 Γ') →
+    WalkOK (companionAt B' σ) lp lm Γ0 ∧ WalkOK (companionAt B' σ) lm lp Γ0 ∧
+      (WalkReaches B' σ lp lm Γ0 ∨ WalkReaches B' σ lm lp Γ0)
+
+open Classical in
+include D in
+/-- **Lemma `reject`**: at a seed order of a slice-quiver seed, at most `n` positive rationals `s`
+are bad (the descent does not terminate, or a terminal basis does not walk to a certificate). -/
+theorem theoremBp_reject {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
+    (hconn0 : IsConnected B) (hwild0 : IsWild B) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
+    (hks : mutateSeq ks B = relabel π B') (sd0 : SpectralData B) :
+    ∃ σ : Equiv.Perm (Fin n),
+      (reflProd (companionAt B' σ + (companionAt B' σ)ᵀ) simple).charpoly = (coxeter B).charpoly ∧
+      ∀ (lp lm x0 : Fin n → ℝ),
+        (∀ x, lp ⬝ᵥ (toReal (reflProd (companionAt B' σ + (companionAt B' σ)ᵀ) simple) *ᵥ x) =
+          sd0.ρ * (lp ⬝ᵥ x)) →
+        (∀ x, lm ⬝ᵥ (toReal (reflProd (companionAt B' σ + (companionAt B' σ)ᵀ) simple) *ᵥ x) =
+          sd0.ρ⁻¹ * (lm ⬝ᵥ x)) →
+        (∀ z, (lp + lm) ⬝ᵥ z = chiR (companionAt B' σ) x0 z) → 0 < chiR (companionAt B' σ) x0 x0 →
+        ∀ S : Finset ℚ, (∀ s ∈ S, 0 < s) →
+          (S.filter fun s => ¬ BpGood B' σ lp lm s).card ≤ n := by
+  obtain ⟨i0⟩ : Nonempty (Fin n) := ⟨⟨0, pos_of_spectralData sd0⟩⟩
+  -- a generic `u*` for `Q₀`
+  set S0 : Finset ℚ := (Finset.range (n + 1)).image (fun k : ℕ => ((k : ℚ) + 1))
+  have hS0card : S0.card = n + 1 := by
+    rw [Finset.card_image_of_injective _ (fun a b h => by simpa using h)]; simp
+  have hS0pos : ∀ s ∈ S0, 0 < s := by
+    intro s hs; simp only [S0, Finset.mem_image] at hs; obtain ⟨k, -, rfl⟩ := hs; positivity
+  obtain ⟨s0, hs0S, hs0gen⟩ := D.exists_generic_s hskew0 hup0 sd0 one_pos S0 hS0card hS0pos
+  have hs0pos : (0 : ℝ) < s0 := by exact_mod_cast hS0pos s0 hs0S
+  have hustar : (0 : ℝ) < 1 / (s0 : ℝ) ^ 2 := by positivity
+  -- the slice chamber at `u*` and its quiver `Q₁`
+  obtain ⟨k, -, -, w, σs, hw, hPos, hG1, hG2, ksQ, πQ, hmut⟩ :=
+    D.slicechamber hskew0 hup0 hconn0 hwild0 sd0 hustar i0 hs0gen
+  set G := (colMat fun a => w *ᵥ simple (σs a))ᵀ * companion B *
+    colMat fun a => w *ᵥ simple (σs a) with hGdef
+  have hQskew := quiverOfGram_isSkew G
+  have hQup := quiverOfGram_upper hG2
+  have hQconn := isConnected_of_mutateSeq_eq hconn0 hmut
+  have hcompQ := companion_quiverOfGram hG1
+  have hcox01 : coxeter B * (colMat fun a => w *ᵥ simple (σs a)) =
+      (colMat fun a => w *ᵥ simple (σs a)) * coxeter (quiverOfGram G) := by
+    have := coxeter_conj_of_gram (companion_isUnitri B) hG1 rfl
+    show reflProd (cartan B) simple * _ = _ * reflProd (cartan (quiverOfGram G)) simple
+    rwa [cartan_eq_companion_add hskew0 hup0, cartan_eq_companion_add hQskew hQup, hcompQ]
+  have hdetP := det_isUnit_of_gram (companion_isUnitri B) hG1 rfl
+  have hcp01 := charpoly_eq_of_conj hdetP hcox01
+  have hpoly01 := coxPoly_eq_of_charpoly hcp01 ℂ
+  have hQwild := isWild_of_coxPoly_eq hpoly01 hwild0
+  obtain ⟨sd1⟩ := spectralData_nonempty hQskew hQup hQconn hQwild
+  obtain ⟨D1⟩ := derivedModel_nonempty hQskew hQup hQconn hQwild
+  have hρ01 : sd0.ρ = sd1.ρ := rho_eq_of_coxPoly_eq hpoly01 sd0 sd1
+  obtain ⟨u1, hu1, hu1std⟩ := standard_axis hskew0 hup0 sd0 hw hustar hPos
+    (fun a => colMat_mulVec_simple _ a) rfl hG1 hG2 D1 sd1
+  -- `B'` is in the mutation class of `Q₁`
+  obtain ⟨ks1, π1, hks1⟩ := (MutEquiv.symm ⟨_, _, hmut⟩).trans (⟨ks, π, hks⟩ : MutEquiv B B')
+  -- the seed order of a seed of `Q₁` with exchange matrix `B'`
+  have htB : (seedOf (quiverOfGram G) ks1).B = relabel π1 B' := by rw [seedOf_B, hks1]
+  obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hQskew hQup ks1
+  set σ := σ0.trans π1
+  have hU : companionAt (seedOf (quiverOfGram G) ks1).B σ0 = companionAt B' σ := by
+    rw [htB]; simp only [companionAt, relabel_relabel]; rfl
+  set U := companionAt B' σ
+  set wv : Fin n → Vec n := fun a => (seedOf (quiverOfGram G) ks1).cvec (σ0 a)
+  set L := colMat wv
+  have hUunit : IsUnitri U := companion_isUnitri _
+  have hgram : Lᵀ * companion (quiverOfGram G) * L = U := by
+    ext a b; rw [transpose_colMat_mul_mul_apply, ← hU]; exact hgram0 a b
+  have hcox : coxeter (quiverOfGram G) * L = L * reflProd (U + Uᵀ) simple := by
+    have := transport_coxeter hQskew hQup hgram0; rwa [hU] at this
+  have hdetL := det_isUnit_of_gram (companion_isUnitri _) hUunit hgram
+  have hcharp : (reflProd (U + Uᵀ) simple).charpoly = (coxeter B).charpoly := by
+    rw [hcp01]; exact (charpoly_eq_of_conj hdetL hcox).symm
+  refine ⟨σ, hcharp, fun lp lm x0 hlp hlm hx0 hpos S hSpos => ?_⟩
+  rw [hρ01] at hlp hlm
+  obtain ⟨κp, κm, hκ, hlp', hlm'⟩ :=
+    D1.transport hQskew hQup hQconn hQwild sd1 i0 hgram hUunit hcox hlp hlm hx0 hpos
+  have hκp : κp ≠ 0 := fun h => by rw [h, zero_mul] at hκ; exact lt_irrefl _ hκ
+  -- a generic value of `s` for `Q₁`
+  set A := -κm / κp
+  have hA : 0 < A := by
+    simp only [A]; rw [div_pos_iff]
+    rcases lt_or_gt_of_ne hκp with h | h
+    · right; exact ⟨by nlinarith, h⟩
+    · left; exact ⟨by nlinarith, h⟩
+  have hgood : ∀ s ∈ S, (∀ x : ℤ × Fin n, D1.uT sd1 x ≠ A / ((s : ℝ) ^ 2)) →
+      BpGood B' σ lp lm s := by
+    intro s hsS hsgen
+    have hs0 : (0 : ℝ) < s := by exact_mod_cast hSpos s hsS
+    obtain ⟨hu, hψ⟩ := transport_axis sd1 hκ hlp' hlm' hs0
+    have huA : -κm / (κp * (s : ℝ) ^ 2) = A / (s : ℝ) ^ 2 := by
+      simp only [A]; field_simp
+    rw [huA] at hu hψ
+    unfold BpGood
+    set ψ := (s : ℝ) • lp + (s : ℝ)⁻¹ • lm
+    set u0 := A / (s : ℝ) ^ 2
+    have hψv : ∀ v : Vec n, ev ψ v = ((s : ℝ) * κp) * ev (phiU sd1 u0) (L *ᵥ v) := by
+      intro v; rw [ev_eq_dotProduct, ev_eq_dotProduct, hψ, toReal_mulVec]
+    have hroots : ∀ a, IsRealRoot (cartan (quiverOfGram G)) (L *ᵥ simple a) := fun a => by
+      rw [colMat_mulVec_simple]; exact hroot0 a
+    have hgenL : ∀ k, IsWgen (cartan (quiverOfGram G)) (fun a => L *ᵥ simple a)
+        (reflMat (cartan (quiverOfGram G)) (simple k)) := by
+      intro k
+      obtain ⟨l, hl⟩ := hgen0 k
+      rw [hl]
+      have : (fun a => L *ᵥ simple a) = fun a => (seedOf (quiverOfGram G) ks1).cvec (σ0 a) := by
+        funext a; exact colMat_mulVec_simple wv a
+      rw [this]; exact isWgen_of_list l
+    have hiso : Lᵀ * cartan (quiverOfGram G) * L = U + Uᵀ := by
+      rw [cartan_eq_companion_add hQskew hQup, Matrix.mul_add, Matrix.add_mul, hgram]
+      congr 1; rw [← hgram]; simp [transpose_mul, Matrix.mul_assoc]
+    -- the certificate at the standard chamber
+    have hcert : ∀ (π' : Equiv.Perm (Fin n)) (Γ : Fin n → Vec n),
+        (∀ a, L *ᵥ Γ (π' a) = simple a) → CertifyOK0 B' σ π' Γ := by
+      intro π' Γ hΓ
+      have hLC : L * colMat (Γ ∘ π') = 1 := by
+        have hc : L * colMat (Γ ∘ π') = colMat fun a => L *ᵥ Γ (π' a) := by
+          ext r c; simp [colMat, mulVec, dotProduct, mul_apply]
+        rw [hc]
+        ext r c; simp only [hΓ, colMat, simple, Matrix.of_apply, Pi.single_apply, one_apply]
+      have hCL : colMat (Γ ∘ π') * L = 1 := mul_eq_one_comm.1 hLC
+      refine ⟨1, wv, Or.inl rfl, fun k => ?_, fun k => realRoot_ne_zero hQskew (hroot0 k),
+        fun k => realRoot_nonneg_or_nonpos _ hQskew (hroot0 k), ?_⟩
+      · rw [one_smul, ← colMat_mulVec_simple wv k, mulVec_mulVec, hCL, one_mulVec]
+      · have := hst0; rw [hU] at this; exact this
+    -- the Perron functionals of `Q₁` along `L`
+    have hevp : ∀ v, ev lp v = κp * ev (ellP sd1) (L *ᵥ v) := by
+      intro v; rw [ev_eq_dotProduct, hlp', toReal_mulVec, ev_eq_dotProduct]
+    have hevm : ∀ v, ev lm v = (-κm) * ev (qF sd1) (L *ᵥ v) := by
+      intro v
+      rw [ev_eq_dotProduct, hlm', toReal_mulVec, ev_eq_dotProduct, qF, neg_dotProduct]; ring
+    have hgen' : ∀ x, D1.uT sd1 x ≠ u0 := hsgen
+    -- the start of the walk is the axis chamber at `u₀`
+    have hstart : ∀ Γ1 : Fin n → Vec n, (∃ (w0 : Mat n) (τ0 : Equiv.Perm (Fin n)),
+        IsW (cartan (quiverOfGram G)) w0 ∧ PosSys (quiverOfGram G) (phiU sd1 u0) = WPos (quiverOfGram G) w0 ∧
+          ∀ i, L *ᵥ Γ1 i = w0 *ᵥ simple (τ0 i)) →
+        D1.WState sd1 (fun i => L *ᵥ Γ1 i) {x | D1.uT sd1 x < u0} := by
+      rintro Γ1 ⟨w0, τ0, hw0, hP0, hLΓ⟩
+      refine ⟨⟨u0, hu, ∅, by simp, by ext x; simp [SJ]⟩, w0, τ0, hw0, ?_, hLΓ⟩
+      rw [← hP0, D1.posSys_phiU_pset sd1 hQskew hQup hQconn hQwild hu i0 hgen']
+    rcases lt_or_gt_of_ne hκp with hneg | hposκ
+    · -- `κ₊ < 0`: run the descent for `-ψ` and negate
+      have hψ' : ∀ v : Vec n, ev (-ψ) v = (-((s : ℝ) * κp)) * ev (phiU sd1 u0) (L *ᵥ v) := by
+        intro v; rw [ev_neg_fun, hψv]; ring
+      have hη : 0 < -((s : ℝ) * κp) := by nlinarith
+      obtain ⟨hterm, -⟩ := D1.prop_descent hQskew hQup hQconn hQwild sd1 i0 hgram hUunit hroots
+        hgenL hη hu hgen' hψ'
+      have hψe : ∀ a, ev ψ (simple a) ≠ 0 := by
+        intro a; rw [hψv]
+        exact mul_ne_zero (mul_ne_zero hs0.ne' hκp)
+          (D1.phiU_generic hQskew hQup hQconn hQwild sd1 hu i0 hgen' _ (hroots a))
+      have hΓ0 : (fun a => -normPos ψ (simple a)) = fun a => normPos (-ψ) (simple a) := by
+        funext a
+        unfold normPos
+        rw [ev_neg_fun]
+        rcases lt_or_gt_of_ne (hψe a) with h | h
+        · rw [if_pos h, if_neg (by linarith), neg_neg]
+        · rw [if_neg (by linarith), if_pos (by linarith)]
+      refine ⟨fun chain h0 hchain => ?_, fun Γ hreach hΓterm => ?_⟩
+      · refine hterm (fun k i => -chain k i) ?_ (fun k => dstep_neg (hchain k))
+        rw [← hΓ0]; funext a; simp [h0]
+      · have hreach' : Relation.ReflTransGen (DStep (U + Uᵀ) (-ψ))
+            (fun a => normPos (-ψ) (simple a)) (fun i => -Γ i) := by
+          rw [← hΓ0]
+          clear hΓterm
+          induction hreach with
+          | refl => exact .refl
+          | tail _ hstep ih => exact ih.tail (dstep_neg hstep)
+        have hterm' : ∀ Γ', ¬ DStep (U + Uᵀ) (-ψ) (fun i => -Γ i) Γ' := by
+          intro Γ' h
+          have := dstep_neg h
+          simp only [neg_neg] at this
+          exact hΓterm _ this
+        have h0 := hstart _ (D1.prop_descent_terminal hQskew hQup hQconn hQwild sd1 i0 hgram hUunit
+          hroots hgenL hη hu hgen' hψ' hreach' hterm')
+        have hevp' : ∀ v, ev (-lp) v = (-κp) * ev (ellP sd1) (L *ᵥ v) := by
+          intro v; rw [ev_neg_fun, hevp]; ring
+        have hevm' : ∀ v, ev (-lm) v = κm * ev (qF sd1) (L *ᵥ v) := by
+          intro v; rw [ev_neg_fun, hevm]; ring
+        have hκm : 0 < κm := by nlinarith
+        obtain ⟨h1, h2, h3⟩ := D1.walk_conclusion hQskew hQup hQconn hQwild sd1 i0 hiso hgram hcert
+          hu hu1 hu1std h0 (by linarith : 0 < -κp) hκm hevp' hevm'
+        refine ⟨h1.of_neg, h2.of_neg, ?_⟩
+        rcases h3 with h | h
+        · exact Or.inl h.of_neg
+        · exact Or.inr h.of_neg
+    · have hη : 0 < (s : ℝ) * κp := mul_pos hs0 hposκ
+      obtain ⟨hterm, -⟩ := D1.prop_descent hQskew hQup hQconn hQwild sd1 i0 hgram hUunit hroots
+        hgenL hη hu hgen' hψv
+      refine ⟨hterm, fun Γ hreach hΓterm => ?_⟩
+      have h0 := hstart _ (D1.prop_descent_terminal hQskew hQup hQconn hQwild sd1 i0 hgram hUunit
+        hroots hgenL hη hu hgen' hψv hreach hΓterm)
+      have hκm : 0 < -κm := by nlinarith
+      exact D1.walk_conclusion hQskew hQup hQconn hQwild sd1 i0 hiso hgram hcert hu hu1 hu1std h0
+        hposκ hκm hevp hevm
+  classical
+  refine le_trans (Finset.card_le_card ?_) (D1.card_nongeneric_le hQskew hQup sd1 hA S hSpos)
+  intro s hs
+  simp only [Finset.mem_filter] at hs ⊢
+  refine ⟨hs.1, ?_⟩
+  by_contra hng
+  push Not at hng
+  exact hs.2 (hgood s hs.1 hng)
+
 end DerivedModel
 
 end QuiverMutation
