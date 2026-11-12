@@ -1,0 +1,16 @@
+{"u": [-2, -2, 0, -1, 2, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0318}
+{"u": [-2, -2, 1, -1, 2, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0104}
+{"u": [-2, -2, 1, 0, -2, 1], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0140}
+{"u": [-2, -1, 0, 1, -2, 2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0141}
+{"u": [-2, -1, 1, -1, 1, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0129}
+{"u": [-2, -1, 1, 0, -2, 1], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0281}
+{"u": [-2, -1, 1, 0, 0, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0273}
+{"u": [-2, -1, 1, 1, -2, 2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0188}
+{"u": [-2, -1, 2, -2, -1, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0357}
+{"u": [-2, -1, 2, -2, 0, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0259}
+{"u": [-2, -1, 2, -1, -1, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0498}
+{"u": [-2, -1, 2, -1, 0, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0474}
+{"u": [-2, -1, 2, 0, -1, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0326}
+{"u": [-2, 0, 1, -1, 0, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0258}
+{"u": [-2, 0, 2, -2, 0, -2], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0253}
+{"u": [-2, 1, 1, -1, -1, -1], "answer": "NO", "comps": [{"vertices": [0, 1, 2, 3], "answer": "NO", "reason": "no order gives a certificate"}], "seconds": 0.0367}

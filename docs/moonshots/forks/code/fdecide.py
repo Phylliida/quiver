@@ -77,6 +77,54 @@ def has_proper_order(q, n, A=None):
     return None
 
 
+def _norm(cyc):
+    i = cyc.index(0)
+    return tuple(cyc[i:] + cyc[:i])
+
+
+def _wiggle_class(A, order, n):
+    start = _norm(list(order)); seen = {start}; st = [start]
+    while st:
+        o = st.pop()
+        for i in range(n):
+            a, b = o[i], o[(i + 1) % n]
+            if A[a][b] == 0:
+                l = list(o); l[i], l[(i + 1) % n] = b, a; t = _norm(l)
+                if t not in seen:
+                    seen.add(t); st.append(t)
+    return seen
+
+
+def _vertex_proper(A, o, v, n):
+    pos = [0] * n
+    for i, x in enumerate(o):
+        pos[x] = i
+    for u in range(n):
+        if A[u][v] > 0:
+            for w in range(n):
+                if A[v][w] > 0 and not ((pos[v] - pos[u]) % n < (pos[w] - pos[u]) % n):
+                    return False
+    return True
+
+
+def has_fn_proper_order(q, n, A=None):
+    """FN COQ Def. 'proper COQ' (def:wiggle class proper): exists a cyclic ordering whose wiggle class makes EVERY vertex proper
+    (each vertex in some wiggle-equivalent ordering).  None => Q is not totally proper => not mutation-acyclic (Neville ATP).
+    (The naive test has_proper_order, one ordering for all vertices, is STRONGER and must not be used as a NO filter.)"""
+    if A is None:
+        A = mat(q, n)
+    done = set()
+    for rest in itertools.permutations(range(1, n)):
+        o = (0,) + rest
+        if o in done:
+            continue
+        cls = _wiggle_class(A, o, n)
+        done |= cls
+        if all(any(_vertex_proper(A, oo, v, n) for oo in cls) for v in range(n)):
+            return o
+    return None
+
+
 def no_test(q, n, proper=True):
     A = mat(q, n)
     bt = bad_triangle(q, n, A)
@@ -85,7 +133,7 @@ def no_test(q, n, proper=True):
     v = vortex_nbhd(q, n, A)
     if v is not None:
         return 'cyclic In/Out at %d' % v
-    if proper and has_proper_order(q, n, A) is None:
+    if proper and has_proper_order(q, n, A) is None and has_fn_proper_order(q, n, A) is None:
         return 'no proper cyclic order'
     return None
 
@@ -111,7 +159,23 @@ def restrict(A, vs):
     return from_mat([[A[i][j] for j in vs] for i in vs])
 
 
-def decide_comb(q, n, slack=0, limit=2 * 10 ** 6, timeout=None):
+def cyc_score(q, n):
+    """heuristic distance-to-acyclic: (#vertices in non-trivial strongly connected components, #arcs inside them, W)"""
+    A = mat(q, n)
+    # Tarjan-free: reachability closure (n small)
+    R = [[A[i][j] > 0 for j in range(n)] for i in range(n)]
+    for k in range(n):
+        for i in range(n):
+            if R[i][k]:
+                for j in range(n):
+                    if R[k][j]:
+                        R[i][j] = True
+    onc = [R[i][i] for i in range(n)]
+    arcs = sum(1 for i in range(n) for j in range(n) if A[i][j] > 0 and R[j][i])
+    return (sum(onc), arcs, W(q))
+
+
+def decide_comb(q, n, slack=0, limit=2 * 10 ** 6, timeout=None, closure_limit=20000, order='bfs'):
     """returns dict(answer in {'YES','NO','NO*','UNKNOWN'}, reason, path (for YES), stats)"""
     t0 = time.time()
     if n <= 2:
@@ -131,9 +195,20 @@ def decide_comb(q, n, slack=0, limit=2 * 10 ** 6, timeout=None):
     if is_acyclic(root, n):
         return dict(answer='YES', reason='root acyclic', path=chain, visited=1, depth=len(chain), m=m)
     par = {root: None}
-    dq = deque([root])
+    if order == 'best':
+        import heapq
+        cntr = [0]
+        dq = [(cyc_score(root, n), 0, root)]
+        pop = lambda: heapq.heappop(dq)[2]
+        def push(y):
+            cntr[0] += 1
+            heapq.heappush(dq, (cyc_score(y, n), cntr[0], y))
+    else:
+        dq = deque([root])
+        pop = dq.popleft
+        push = dq.append
     while dq:
-        x = dq.popleft()
+        x = pop()
         for k in range(n):
             y = mutate(x, k, n)
             if y in par or M(y) > m:
@@ -153,10 +228,67 @@ def decide_comb(q, n, slack=0, limit=2 * 10 ** 6, timeout=None):
             nt = no_test(y, n, proper=(n <= 6 and len(par) <= 2000))
             if nt:
                 return dict(answer='NO', reason='in class: ' + nt, visited=len(par), depth=len(chain), m=m)
-            dq.append(y)
+            push(y)
             if len(par) >= limit or (timeout and time.time() - t0 > timeout):
                 return dict(answer='UNKNOWN', reason='limit', visited=len(par), depth=len(chain), m=m)
+    # Prop C: if the WHOLE forkless part (no M cap) is finite and has no acyclic quiver, the answer is NO unconditionally
+    # (forkless part is connected and convex: Warkentin Cor 4.5, Tree Lemma 2.8).
+    # Beyond the sublevel set (no M cap): search the forkless part for (a) an acyclic quiver [YES; would refute MH],
+    # (b) a quiver of the class (non-fork, or fork neighbour) failing a proved filter [NO], (c) exhaustion [NO by Prop C].
+    if closure_limit:
+        res = beyond(root, n, closure_limit)
+        if res is not None:
+            kind, info, size = res
+            if kind == 'YES':
+                return dict(answer='YES', reason='acyclic ABOVE the sublevel set (MH violated!)', path=chain + info,
+                            visited=len(par) + size, depth=len(chain), m=m)
+            return dict(answer='NO', reason='beyond sublevel: ' + info, visited=len(par) + size, depth=len(chain), m=m)
     return dict(answer='NO*', reason='sublevel component exhausted', visited=len(par), depth=len(chain), m=m)
+
+
+def beyond(root, n, limit):
+    par = {root: None}
+    dq = deque([root])
+    while dq:
+        x = dq.popleft()
+        for k in range(n):
+            y = mutate(x, k, n)
+            if y in par:
+                continue
+            par[y] = (x, k)
+            nt = no_test(y, n, proper=(n <= 6 and len(par) <= 3000))
+            if nt:
+                return ('NO', ('fork nbr: ' if is_fork(y, n) else '') + nt + ' (M=%d)' % M(y), len(par))
+            if is_fork(y, n):
+                continue
+            if is_acyclic(y, n):
+                p = []; z = y
+                while par[z] is not None:
+                    z, kk = par[z]; p.append(kk)
+                return ('YES', p[::-1], len(par))
+            dq.append(y)
+            if len(par) >= limit:
+                return None
+    return ('NO', 'finite forkless part (%d) without acyclic quiver' % len(par), len(par))
+
+
+def forkless_closure(root, n, limit):
+    """BFS over ALL non-forks reachable from the non-fork root through non-forks. Returns (exhausted, acyclic_found, size)."""
+    seen = {root}
+    dq = deque([root])
+    while dq:
+        x = dq.popleft()
+        for k in range(n):
+            y = mutate(x, k, n)
+            if y in seen or is_fork(y, n):
+                continue
+            if is_acyclic(y, n):
+                return False, True, len(seen)
+            seen.add(y)
+            dq.append(y)
+            if len(seen) >= limit:
+                return False, False, len(seen)
+    return True, False, len(seen)
 
 
 def decide(q, n, **kw):

@@ -1,0 +1,300 @@
+{"q": [-2, 0, 2, 0, 2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0004, "rust": "YES", "rust_sec": 0.0021, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, -2, 1, 1, -2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0104, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-3, -3, -1, 1, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 3, 3, -2, -2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0071, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-3, 0, 2, 3, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -3, -1, 1, 0, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 3, -2, 3, 0, 3], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0298, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [3, -3, -3, 3, -3, 0], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0215, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [-2, 1, 2, -1, 0, 0], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0062, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [-2, -2, 2, -3, 0, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 2, -1, -3, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0399, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [2, 3, 2, 3, 3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -3, -3, 1, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0027, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, 0, -2, -1, -2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -1, -1, 0, 1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 0, 0, -1, -3, 3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -2, -3, 3, -2, -2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0235, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [0, -3, 1, 1, 2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 1, 1, -1, 1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0091, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [-3, -2, 2, 2, 0, -3], "truth": null, "comb": "NO*", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0249, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [-3, -2, 2, -2, 2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.008, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, -1, -1, 3, 1, -1], "truth": null, "comb": "NO", "comb_sec": 0.0008, "rust": "NO", "rust_sec": 0.0361, "visited": 9, "reasons": ["in class: cyclic In/Out at 0"]}
+{"q": [-2, -3, -2, -3, 3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.033, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [2, 1, 2, -2, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 1, -3, -1, 0, 1], "truth": null, "comb": "NO", "comb_sec": 0.0005, "rust": "NO", "rust_sec": 0.0178, "visited": 6, "reasons": ["in class: cyclic In/Out at 0"]}
+{"q": [3, 0, -1, -2, 2, -3], "truth": null, "comb": "NO*", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0238, "visited": 3, "reasons": ["sublevel component exhausted"]}
+{"q": [-3, 0, 3, 0, 3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -3, 3, -1, -3, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 2, -2, -2, -2, 1], "truth": null, "comb": "NO*", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0317, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [-1, 2, -1, -3, 0, -2], "truth": null, "comb": "NO", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0377, "visited": 4, "reasons": ["in class: cyclic In/Out at 2"]}
+{"q": [-2, 0, -3, 3, -1, 2], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0251, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [-1, -2, 2, 1, 2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -2, 2, 2, 0, -3], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0307, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [-1, 1, 3, 0, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -2, 3, -1, 3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0181, "visited": 2, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [3, 0, -1, -2, 1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0005, "rust": "NO", "rust_sec": 0.021, "visited": 5, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [2, -2, 2, -3, -1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 2, -2, 3, 1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 2, 0, 3, 3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -2, -3, 0, -3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 2, 0, 3, -2, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -2, 3, 2, -3, 0], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0298, "visited": 1, "reasons": ["sublevel component exhausted"]}
+{"q": [1, -1, 0, 0, -2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -2, -2, 3, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 2, 1, 3, -3, 1], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0194, "visited": 0, "reasons": ["cyclic In/Out at 0"]}
+{"q": [3, -3, 2, -1, -2, -1], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0245, "visited": 0, "reasons": ["cyclic In/Out at 1"]}
+{"q": [2, 1, 3, 2, 3, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 3, 1, -2, 3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -1, 2, 1, -1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0069, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-3, -2, 0, -2, -1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 3, 1, 3, 1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, -3, 1, 1, -3, 1], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0149, "visited": 4, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [1, 2, -1, 1, -1, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 1, 1, 3, 1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -3, 0, 0, 3, -3], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0291, "visited": 1, "reasons": ["sublevel component exhausted"]}
+{"q": [-3, -1, 2, 0, -3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0201, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [-3, 1, 3, -1, -2, -1], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0336, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [3, 0, 1, 1, -3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0111, "visited": 4, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, 2, 0, 0, 1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 0, -3, -2, -3, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, -3, -2, -1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -2, 0, 0, -1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 2, -3, 2, 3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.03, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [-2, 0, -1, 2, 1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 0, 2, 2, 3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 2, 3, 1, 2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -1, -2, 0, 0, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 1, 0, 3, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -2, -1, -2, -1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 2, 2, -3, -3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0082, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [1, -1, 1, 0, 2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -3, -2, 2, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -2, -3, 1, -2, -3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0204, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [-2, -1, -3, -3, -1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 3, -2, 2, 1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 1, 2, -1, 2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.002, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, -1, -1, 2, 1, 2], "truth": null, "comb": "NO", "comb_sec": 0.0005, "rust": "NO", "rust_sec": 0.0373, "visited": 11, "reasons": ["in class: cyclic In/Out at 0"]}
+{"q": [0, 1, -1, -3, -2, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -1, 3, 2, 3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -3, -3, 1, 1, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 1, 0, 2, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 2, -1, 2, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0331, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [0, -1, -3, -1, -2, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 3, 3, 0, 1, 3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -1, -2, 0, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 1, -2, -3, -1, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0157, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [-2, -2, 1, 3, 3, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 0, 3, -3, 2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -3, 0, 3, 2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -2, -2, -3, 0, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 1, 1, 1, 0, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 3, 2, -1, -2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -1, -1, -1, 2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 3, -3, 2, -3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -1, -3, -2, -3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -1, 2, 3, 2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -3, -3, -2, -1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 0, -2, 2, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0301, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [1, -3, 2, 3, -2, -1], "truth": null, "comb": "NO*", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0383, "visited": 1, "reasons": ["sublevel component exhausted"]}
+{"q": [1, 0, -3, -1, 3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0006, "rust": "YES", "rust_sec": 0.0091, "visited": 8, "reasons": ["acyclic in sublevel set"]}
+{"q": [1, 2, 2, 2, -2, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -1, 0, 0, -2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 0, 3, -3, -1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -2, 2, 3, 2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 1, -3, -1, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 2, 3, -1, -3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 1, -3, 2, -1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.018, "visited": 2, "reasons": ["in class: cyclic In/Out at 0"]}
+{"q": [0, 2, 2, -2, -2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 0, -2, -2, 1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0235, "visited": 5, "reasons": ["in class: cyclic In/Out at 3"]}
+{"q": [-1, 3, 0, 2, 3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -2, 0, 1, -2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 1, -1, 1, -3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0374, "visited": 2, "reasons": ["in class: bad triangle (1, 2, 3)"]}
+{"q": [-2, -3, 0, 1, 3, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 2, -2, 2, -3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 1, -1, 1, -1, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -2, 2, 0, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 2, 3, 3, -1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0156, "visited": 0, "reasons": ["cyclic In/Out at 0"]}
+{"q": [-2, -1, -2, 0, 3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 0, 0, -1, -3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 3, 0, 3, -2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0117, "visited": 5, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 1, 0, 3, -1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0117, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [-2, 2, -2, -2, 0, -2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0153, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [0, -3, -3, 3, 2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, -1, 1, 3, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0045, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, 0, -2, -3, 3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0353, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [0, -2, 3, 2, 1, 3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 0, 2, -3, -3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -2, 0, -1, 0, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 1, 2, 0, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 2, -1, 2, 3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -3, 3, -1, 3, -3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.015, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [3, -3, 2, -1, -2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0006, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -3, -2, 1, 3, -1], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0354, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [-2, -2, 3, 3, -1, -3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0215, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [-2, -2, 0, 3, 2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 1, -1, 2, -2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0017, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-2, -3, 2, -1, 2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -3, -2, 3, -2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 3, 1, 2, 1, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -1, 2, 3, 0, -3], "truth": null, "comb": "NO*", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0223, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [1, 1, 1, -1, 0, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -2, 1, 2, 0, 0], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0283, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [3, 0, 2, 2, 0, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 2, -1, -2, -1, 0], "truth": null, "comb": "NO*", "comb_sec": 0.0013, "rust": "NO", "rust_sec": 0.0348, "visited": 36, "reasons": ["sublevel component exhausted"]}
+{"q": [-3, 3, 2, 0, 3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 1, 1, 2, -3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 1, -2, 0, 3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0373, "visited": 4, "reasons": ["in class: cyclic In/Out at 3"]}
+{"q": [0, -2, -2, -3, 3, -1], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0167, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [0, -2, -2, -2, -3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 2, -1, -1, -2, -3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.011, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [-2, 1, 2, -3, 2, 0], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0176, "visited": 4, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [-2, 3, -2, -2, 1, -3], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0303, "visited": 2, "reasons": ["in class: cyclic In/Out at 3"]}
+{"q": [-3, 3, -3, -2, 2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0141, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [-2, 1, 1, -3, -2, -2], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0155, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [0, 1, 3, 3, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 3, -3, 0, -1, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 2, -1, 3, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 0, -3, 0, 3, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0019, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-2, 1, -3, -3, 3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0238, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [3, -1, 3, 0, 2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.004, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [1, 3, -2, -1, -1, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, 2, -1, 0, 3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -3, -3, -1, 1, -3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0107, "visited": 0, "reasons": ["cyclic In/Out at 0"]}
+{"q": [1, 0, -2, -3, 2, -3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0324, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [2, -2, -1, -1, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 2, 2, 0, -2, -3], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0038, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 2, 3, 3, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -3, 2, 0, -2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -1, 3, 3, -2, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0329, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [-1, 1, -1, 0, -2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0005, "rust": "YES", "rust_sec": 0.0133, "visited": 5, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 2, -2, -3, 0, 2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0302, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [-2, -2, -2, 3, -1, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 3, -2, 3, 2, 0], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0132, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [-2, 2, -1, 1, 3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 0, 1, -2, -2, -3], "truth": null, "comb": "NO", "comb_sec": 0.0005, "rust": "NO", "rust_sec": 0.0242, "visited": 8, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [2, -1, 0, -2, -1, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -1, 2, 1, 3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0216, "visited": 0, "reasons": ["cyclic In/Out at 1"]}
+{"q": [3, 2, 2, 2, -3, -3], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 2, -2, -1, 2, 3], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0183, "visited": 1, "reasons": ["sublevel component exhausted"]}
+{"q": [3, 3, -2, 2, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 2, -1, -1, 1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0073, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, 1, -1, -1, -2, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0223, "visited": 0, "reasons": ["cyclic In/Out at 1"]}
+{"q": [1, 3, 2, -2, 3, -3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0213, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [0, 2, 2, 2, 1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 2, 0, 0, 2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -3, -2, 3, 0, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0165, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [2, -3, 3, -3, -2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -2, 1, 0, -3, -2], "truth": null, "comb": "NO*", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0169, "visited": 4, "reasons": ["sublevel component exhausted"]}
+{"q": [-1, -3, -2, 1, 1, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, 3, 2, -1, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 0, 2, 1, -3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -3, 2, 0, 3, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 3, 0, -3, -3, 2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0202, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [3, -1, -2, 1, -1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0022, "visited": 4, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 0, 2, -1, 2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.013, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [-3, -1, 3, 3, -2, -3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.015, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [2, -1, -2, 2, -2, 3], "truth": null, "comb": "NO*", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0193, "visited": 2, "reasons": ["sublevel component exhausted"]}
+{"q": [-1, -3, -2, 3, -1, 2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0168, "visited": 0, "reasons": ["cyclic In/Out at 0"]}
+{"q": [-2, 1, -3, -3, 3, -3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0202, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [3, -2, 3, -1, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -1, 1, 2, 1, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0145, "visited": 0, "reasons": ["cyclic In/Out at 1"]}
+{"q": [2, -1, 0, -1, -1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, 0, 3, 3, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 2, 2, -3, -2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0124, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, -2, -1, 3, 0, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -2, -3, 1, 0, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0014, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, 2, 3, -2, -2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 0, -3, 0, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 1, 0, -2, 3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 1, 3, -3, 2, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0136, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [-3, -1, 1, -2, 2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 2, -3, 3, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, 1, 3, -2, -3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0447, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [1, 0, -1, 1, 3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0014, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, 0, 0, 2, -1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, -2, -2, 0, 2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, -1, 3, -1, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, -1, 2, 3, -2, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0174, "visited": 4, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, -3, -1, 1, 1, -3], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0333, "visited": 5, "reasons": ["in class: cyclic In/Out at 2"]}
+{"q": [-3, 2, -2, -2, 0, -1], "truth": null, "comb": "NO*", "comb_sec": 0.0006, "rust": "NO", "rust_sec": 0.029, "visited": 5, "reasons": ["sublevel component exhausted"]}
+{"q": [0, -1, 1, 3, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0581, "visited": 2, "reasons": ["in class: bad triangle (1, 2, 3)"]}
+{"q": [1, -1, -1, 1, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0016, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [0, 1, 0, 3, -2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0022, "visited": 5, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, -1, -2, 2, -2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0015, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [1, 0, -1, 3, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0543, "visited": 2, "reasons": ["in class: bad triangle (1, 2, 3)"]}
+{"q": [3, 3, 0, 0, 1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, -2, -3, 2, -2, -1], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0194, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [-1, -2, 1, -1, -3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0184, "visited": 0, "reasons": ["cyclic In/Out at 2"]}
+{"q": [1, 2, 3, 2, -3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0183, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [-1, 1, -3, -2, 1, -2], "truth": null, "comb": "NO", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0178, "visited": 6, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [3, 3, 2, -2, 2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, 2, 3, 2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -3, 1, 3, 1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0094, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [-3, 2, -1, 0, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 2, -1, 2, 2, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0015, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, 0, 0, -1, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 1, 2, -2, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0168, "visited": 4, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 1, 0, 1, -3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -3, 2, -1, -1, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0112, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 2, 3, -2, -2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0064, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [1, -2, -1, 1, 1, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0015, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, -2, -2, 3, -2, -3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0167, "visited": 0, "reasons": ["cyclic In/Out at 3"]}
+{"q": [2, 0, 3, 3, 1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -2, 0, 0, 3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 3, -3, -2, -2, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 0, 2, 2, 0, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, 3, 0, -1, -3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 1, -3, -3, -3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0217, "visited": 0, "reasons": ["cyclic In/Out at 1"]}
+{"q": [-3, -3, -1, -3, -3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -2, 2, 1, 3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0244, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [2, 0, -1, -3, 3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0056, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [0, -3, 3, 3, 1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -2, -1, 1, 0, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 3, -3, 0, 0, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, 3, 0, 3, -1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 2, -1, 1, 0, 3], "truth": null, "comb": "NO*", "comb_sec": 0.0154, "rust": "NO", "rust_sec": 0.0253, "visited": 216, "reasons": ["sublevel component exhausted"]}
+{"q": [-3, 3, 3, 2, 2, 1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, -2, 0, -1, -1, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 1, 0, -2, 3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 0, 0, -1, 3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0058, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [1, 3, -3, 0, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0339, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [-1, -1, 3, 3, -1, 3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0064, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-3, -1, -3, 2, -3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -1, 2, 0, -3, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-1, 0, -2, 1, -1, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0007, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, -1, 3, 3, 0], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0025, "visited": 2, "reasons": ["acyclic in sublevel set"]}
+{"q": [-3, -2, -1, 2, 0, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 1, 0, 0, -3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -2, -3, 3, 1, 0], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0293, "visited": 0, "reasons": ["bad triangle (0, 1, 2)"]}
+{"q": [2, 0, -2, 0, 3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0021, "visited": 4, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, 3, -2, -2, 1, 2], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0354, "visited": 2, "reasons": ["in class: cyclic In/Out at 1"]}
+{"q": [2, 2, -2, -3, -1, 1], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0147, "visited": 0, "reasons": ["cyclic In/Out at 1"]}
+{"q": [0, 1, 2, 2, -2, 1], "truth": null, "comb": "NO*", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0153, "visited": 4, "reasons": ["sublevel component exhausted"]}
+{"q": [-2, -1, 3, -2, -3, -2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.032, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [1, -1, 3, -3, 2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 0, -1, 3, -3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0336, "visited": 0, "reasons": ["bad triangle (1, 2, 3)"]}
+{"q": [3, 3, -2, 0, 3, 0], "truth": null, "comb": "NO", "comb_sec": 0.0, "rust": "NO", "rust_sec": 0.0318, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [0, -1, -3, -1, 0, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-3, 0, 1, 1, 0, -1], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 0, 2, 3, -3, 1], "truth": null, "comb": "YES", "comb_sec": 0.0003, "rust": "YES", "rust_sec": 0.0049, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [3, -1, 3, 2, 2, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0029, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [2, -1, -3, -3, 1, -2], "truth": null, "comb": "NO", "comb_sec": 0.0002, "rust": "NO", "rust_sec": 0.0186, "visited": 2, "reasons": ["in class: cyclic In/Out at 0"]}
+{"q": [-3, -2, 1, -2, 1, -3], "truth": null, "comb": "NO*", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0171, "visited": 3, "reasons": ["sublevel component exhausted"]}
+{"q": [-1, 2, -1, -1, -2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0007, "rust": "NO", "rust_sec": 0.0368, "visited": 12, "reasons": ["in class: cyclic In/Out at 0"]}
+{"q": [3, -1, 1, 3, -2, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0122, "visited": 3, "reasons": ["acyclic in sublevel set"]}
+{"q": [-1, 0, 2, 2, 3, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [1, 1, -2, 3, -3, -3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, 1, -1, 0, 0, 0], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0012, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -1, -3, 0, 2, 2], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.033, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}
+{"q": [-2, -3, -2, 3, 0, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 2, 2, 0, 1, -2], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.001, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [3, -1, -2, 1, 2, -1], "truth": null, "comb": "NO*", "comb_sec": 0.0004, "rust": "NO", "rust_sec": 0.0352, "visited": 6, "reasons": ["sublevel component exhausted"]}
+{"q": [-3, 1, -3, 0, -1, -3], "truth": null, "comb": "YES", "comb_sec": 0.0001, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 2, 1, -2, 0, 2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0011, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [-2, -2, -1, 3, -3, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0013, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [0, -1, -3, 3, -2, -2], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0009, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, 3, -2, -2, -1, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.022, "visited": 0, "reasons": ["bad triangle (0, 2, 3)"]}
+{"q": [-1, -1, 0, -1, -2, 3], "truth": null, "comb": "YES", "comb_sec": 0.0002, "rust": "YES", "rust_sec": 0.0008, "visited": 1, "reasons": ["root acyclic"]}
+{"q": [2, -1, -1, 0, 2, -1], "truth": null, "comb": "NO", "comb_sec": 0.0003, "rust": "NO", "rust_sec": 0.0336, "visited": 3, "reasons": ["in class: bad triangle (0, 1, 3)"]}
+{"q": [3, 1, -2, 3, 3, 3], "truth": null, "comb": "NO", "comb_sec": 0.0001, "rust": "NO", "rust_sec": 0.0195, "visited": 0, "reasons": ["bad triangle (0, 1, 3)"]}

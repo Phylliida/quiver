@@ -18,6 +18,7 @@ Command line:
     python3 mutation_acyclic.py --selftest
 """
 import sys, itertools, json, ast, random, time, argparse
+from functools import cmp_to_key
 from fractions import Fraction
 from collections import deque
 from math import factorial, isqrt, floor, ceil
@@ -1036,6 +1037,29 @@ def coxeter_candidates(f, node_budget=300000):
     except OverflowError: return None
     return out
 
+def g_set_nonempty(od):
+    """G(sigma) != empty set, where G(sigma) = {theta > 0 : eps(theta) has no zero and StOk(U, +-eps(theta))} and
+    eps_k(theta) = sgn(theta lam_+(e_k) + lam_-(e_k)). By Theorem W(a) of docs/moonshots/window (audited in
+    docs/moonshots/audit), Certify succeeds in a chamber reached by moves, obtuse and triangular, with axis value
+    theta, at exponent m iff theta rho^(2m) is in G(sigma). So an order with G(sigma) empty never certifies."""
+    R, n, U, lp, lm = od.R, od.n, od.U, od.lp, od.lm
+    sp = [R.sign(x) for x in lp]; sm = [R.sign(x) for x in lm]
+    if 0 in sp or 0 in sm: return False
+    pos = [k for k in range(n) if sp[k] != sm[k]]          # breakpoints theta_k = -lam_-(e_k)/lam_+(e_k) > 0
+    def cmp(a, b):                                          # sign(theta_a - theta_b)
+        return R.sign(R.reduce(psub(pmul(lm[b], lp[a]), pmul(lm[a], lp[b])))) * sp[a] * sp[b]
+    pos.sort(key=cmp_to_key(cmp))
+    groups = []
+    for k in pos:
+        if groups and cmp(groups[-1][0], k) == 0: groups[-1].append(k)
+        else: groups.append([k])
+    below = set()                                           # breakpoints below theta
+    for i in range(len(groups) + 1):
+        if i: below.update(groups[i - 1])
+        eps = [sp[k] if (k not in pos or k in below) else -sp[k] for k in range(n)]
+        if st_ok(U, eps) or st_ok(U, [-e for e in eps]): return True
+    return False
+
 def _order_task(od, s, N_cap, E_cap, chunk):
     """descent at (order, s) in chunks, then the axis walk. Returns ('cert', cert) | ('bad', why) | ('cap', None).
     'bad' outcomes cannot occur at a seed order for generic s (Lemma nostuck, Prop descent, Cor slicechamber, proofs
@@ -1050,7 +1074,7 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
     """Corollary 7.4 version: orders = one per class of Lambda(B), interleaved descents, the n+1 rejection rule,
     and rigorous NO filters. Always terminates; YES is certified, NO rests on Theorems D and P."""
     n = len(B); beta = max(abs(x) for r in B for x in r)
-    stats = dict(classes=0, unit=0, none=0, wild=0, tasks=0, rejected_orders=0, steps=0)
+    stats = dict(classes=0, unit=0, none=0, wild=0, G_empty=0, tasks=0, rejected_orders=0, steps=0)
     def done(ans, why, cert=None):
         return Result(ans, why, cert, stats=stats, seconds=time.time() - t0)
     cls = lambda_classes(B); stats['classes'] = len(cls)
@@ -1063,6 +1087,7 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
         od = ExactOrder(B, o); stats[od.type] += 1
         if od.type == 'unit': unit = True
         if od.type != 'wild': continue
+        if not g_set_nonempty(od): stats['G_empty'] += 1; continue      # never certifies (Theorem W(a))
         for s in od.grid():
             tasks.append((o, od, s, _order_task(od, s, N_cap, E_cap, chunk))); stats['tasks'] += 1
     late_done = False
