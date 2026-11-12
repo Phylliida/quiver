@@ -49,3 +49,14 @@ Started 2026-11-11 (late). Folder: docs/moonshots/classes; code in code/.
   Fallback v2.  tails 2..8 (n up to 11): YES in <= 0.25 s.
 - Running: out/run_cmp2.sh (v2 vs Cor 7.4), then out/run_cmp3.sh (poly vs v2; tails, bigtails n<=13, rand5-7,
   selectF full stats).  Then write REPORT.md.
+- Writing REPORT.md via the Write tool was BLOCKED by the harness ("subagents return findings as text"); the report
+  text goes into the final message to the parent instead (parent can save it as REPORT.md).
+- cmp2 (v2 vs Cor 7.4): selftest/disc/r4b2/r4b3/r5: 0 disagreements; r5 v2 sum 0.5 s, tp 2 timeouts (c4, c9).
+  tails n=5..8: 0 disagreements; v2 max 6 s, tp up to 177 s at n=8.
+- cmp2 final: tails 90 cases 0 disagreements (v2 sum 560 s, of which ~520 s are 3 Markov+tail 'unit' cases spent in
+  finite_search - same in both; Cor 7.4 sum 2120 s, max 227 s); rand5 40: v2 0.8 s vs 9.3 s; rand6 30: 1.0 s vs 14.1 s.
+- Coordinator: descent agent (docs/moonshots/descent/REPORT.md) also got c9 = NO, by rejecting each of the 5 classes
+  separately (>= 6 stuck grid values per class, per-order rule via Lemma 5.3(c)). Our R2 needs ONE class only (transport
+  theorem: all classes are seed orders up to isometry if any is). Use Lemma 5.3(c) (any n+1 distinct rational s^2)
+  instead of Lemma 6.6 in the R2 proof. Window agent covers windows / NO-side caps: do not duplicate.
+- Started out/run_cmp3.sh (polydecide vs v2 on selftest r4b2 r4b3 r5 tails rand5 rand6 rand7 bigtails; selectF stats).

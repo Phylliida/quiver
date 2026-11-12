@@ -23,7 +23,7 @@ def exact_signpass(B, od_star):
         if M.st_ok(U, sg) or M.st_ok(U, [-x for x in sg]): return name
     return None
 
-def decide_connected_poly(B, cap0=200):
+def decide_connected_poly(B, cap0=200, cap_max=800):
     n = len(B); t0 = time.time(); st = dict(path=None)
     if M.is_acyclic(B): return 'YES', 'acyclic', st
     lam0 = find_lambda(B)
@@ -67,6 +67,8 @@ def decide_connected_poly(B, cap0=200):
             raise RuntimeError('Lemma certexists violated?! %s' % (M.upper(B),))
         if cap >= N_cap: return 'NO', 'caps exhausted', st
         cap *= 4
+        if cap > cap_max:   # undecided at O*: fall back to the dovetailed all-class search (R1/R2 at any class)
+            a, why, cert, s2 = decide_connected_v2(B); st['path'] = 'v2(undecided at O*)'; return a, why, st
 
 def decide_poly(B):
     res = []; sts = []

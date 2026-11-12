@@ -1,0 +1,106 @@
+{"name": "tail1", "u": [1, -2, 0, 2, 0, 1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.019, "path": ["signpass"], "v2": "YES", "t_v2": 0.009, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -2, 0, 0, 2, 0, 0, 1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.02, "path": ["signpass"], "v2": "YES", "t_v2": 0.02, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [1, -2, 0, 2, 0, -1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.027, "path": ["signpass"], "v2": "YES", "t_v2": 0.02, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -2, 0, 0, 2, 0, 0, -1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.02, "path": ["signpass"], "v2": "YES", "t_v2": 0.029, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -2, 0, 0, 2, 0, 0, 1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.034, "path": ["signpass"], "v2": "YES", "t_v2": 0.021, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -2, 0, 0, 2, 0, 0, -1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.035, "path": ["signpass"], "v2": "YES", "t_v2": 0.053, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.033, "path": ["signpass"], "v2": "YES", "t_v2": 0.033, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -2, 0, 0, 0, 2, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.051, "path": ["signpass"], "v2": "YES", "t_v2": 0.086, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.049, "path": ["signpass"], "v2": "YES", "t_v2": 0.053, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [1, -3, 0, 3, 0, -1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.012, "path": ["signpass"], "v2": "YES", "t_v2": 0.013, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [1, -3, 0, 3, 0, 1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.012, "path": ["signpass"], "v2": "YES", "t_v2": 0.009, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 3, 0, 0, -1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.031, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 3, 0, 0, -1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.028, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -2, 0, 0, 0, 2, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.063, "path": ["signpass"], "v2": "YES", "t_v2": 0.169, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 3, 0, 0, 1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.019, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 3, 0, 0, 1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.017, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.071, "path": ["signpass"], "v2": "YES", "t_v2": 0.088, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -2, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.05, "path": ["signpass"], "v2": "YES", "t_v2": 0.194, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -3, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.03, "path": ["signpass"], "v2": "YES", "t_v2": 0.032, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.03, "path": ["signpass"], "v2": "YES", "t_v2": 0.08, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.031, "path": ["signpass"], "v2": "YES", "t_v2": 0.109, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.044, "path": ["signpass"], "v2": "YES", "t_v2": 0.051, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -2, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.058, "path": ["signpass"], "v2": "YES", "t_v2": 0.357, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [2, -1, 0, 2, 0, -1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.012, "path": ["signpass"], "v2": "YES", "t_v2": 0.017, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [2, -1, 0, 2, 0, 1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.012, "path": ["signpass"], "v2": "YES", "t_v2": 0.01, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.043, "path": ["signpass"], "v2": "YES", "t_v2": 0.175, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.068, "path": ["signpass"], "v2": "YES", "t_v2": 0.084, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [2, -1, 0, 0, 2, 0, 0, -1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.019, "path": ["signpass"], "v2": "YES", "t_v2": 0.043, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [2, -1, 0, 0, 2, 0, 0, -1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.021, "path": ["signpass"], "v2": "YES", "t_v2": 0.048, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [2, -1, 0, 0, 2, 0, 0, 1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.02, "path": ["signpass"], "v2": "YES", "t_v2": 0.028, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [2, -1, 0, 0, 2, 0, 0, 1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.019, "path": ["signpass"], "v2": "YES", "t_v2": 0.016, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.045, "path": ["signpass"], "v2": "YES", "t_v2": 0.321, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [2, -1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.032, "path": ["signpass"], "v2": "YES", "t_v2": 0.03, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [2, -1, 0, 0, 0, 2, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.033, "path": ["signpass"], "v2": "YES", "t_v2": 0.128, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.115, "path": ["signpass"], "v2": "YES", "t_v2": 0.571, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [2, -1, 0, 0, 0, 2, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.033, "path": ["signpass"], "v2": "YES", "t_v2": 0.188, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [2, -1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.048, "path": ["signpass"], "v2": "YES", "t_v2": 0.049, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.071, "path": ["signpass"], "v2": "YES", "t_v2": 0.509, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [1, -3, 0, 2, 0, -1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.012, "path": ["signpass"], "v2": "YES", "t_v2": 0.013, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [1, -3, 0, 2, 0, 1], "n": 4, "ref": "YES", "poly": "YES", "t_poly": 0.012, "path": ["signpass"], "v2": "YES", "t_v2": 0.009, "classes": [6], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [2, -1, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.05, "path": ["signpass"], "v2": "YES", "t_v2": 0.303, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [2, -1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.073, "path": ["signpass"], "v2": "YES", "t_v2": 0.083, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 2, 0, 0, -1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.017, "path": ["signpass"], "v2": "YES", "t_v2": 0.031, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 2, 0, 0, 1, 0, -1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.02, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 2, 0, 0, -1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.028, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail2", "u": [1, -3, 0, 0, 2, 0, 0, 1, 0, 1], "n": 5, "ref": "YES", "poly": "YES", "t_poly": 0.016, "path": ["signpass"], "v2": "YES", "t_v2": 0.018, "classes": [12], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.074, "path": ["signpass"], "v2": "YES", "t_v2": 0.97, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.03, "path": ["signpass"], "v2": "YES", "t_v2": 0.033, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -3, 0, 0, 0, 2, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.03, "path": ["signpass"], "v2": "YES", "t_v2": 0.084, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail3", "u": [1, -3, 0, 0, 0, 2, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 6, "ref": "YES", "poly": "YES", "t_poly": 0.032, "path": ["signpass"], "v2": "YES", "t_v2": 0.116, "classes": [24], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [2, -1, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.05, "path": ["signpass"], "v2": "YES", "t_v2": 0.583, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.043, "path": ["signpass"], "v2": "YES", "t_v2": 0.053, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.075, "path": ["signpass"], "v2": "YES", "t_v2": 0.855, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail1", "u": [2, -3, 0, 3, 0, -1], "n": 4, "ref": "YES", "poly": "NO", "t_poly": 0.001, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.0, "classes": [6], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 3, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 3, 0, -1)
+{"name": "tail1", "u": [2, -3, 0, 3, 0, 1], "n": 4, "ref": "YES", "poly": "NO", "t_poly": 0.001, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.0, "classes": [6], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 3, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 3, 0, 1)
+{"name": "tail2", "u": [2, -3, 0, 0, 3, 0, 0, -1, 0, -1], "n": 5, "ref": "YES", "poly": "NO", "t_poly": 0.001, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.001, "classes": [12], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 3, 0, 0, -1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 3, 0, 0, -1, 0, -1)
+{"name": "tail2", "u": [2, -3, 0, 0, 3, 0, 0, -1, 0, 1], "n": 5, "ref": "YES", "poly": "NO", "t_poly": 0.001, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.001, "classes": [12], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 3, 0, 0, -1, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 3, 0, 0, -1, 0, 1)
+{"name": "tail2", "u": [2, -3, 0, 0, 3, 0, 0, 1, 0, -1], "n": 5, "ref": "YES", "poly": "NO", "t_poly": 0.001, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.001, "classes": [12], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 3, 0, 0, 1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 3, 0, 0, 1, 0, -1)
+{"name": "tail2", "u": [2, -3, 0, 0, 3, 0, 0, 1, 0, 1], "n": 5, "ref": "YES", "poly": "NO", "t_poly": 0.001, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.001, "classes": [12], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 3, 0, 0, 1, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 3, 0, 0, 1, 0, 1)
+{"name": "tail3", "u": [2, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 6, "ref": "YES", "poly": "NO", "t_poly": 0.003, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.002, "classes": [24], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, -1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, -1, 0, -1)
+{"name": "tail3", "u": [2, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 6, "ref": "YES", "poly": "NO", "t_poly": 0.003, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.002, "classes": [24], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, 1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 3, 0, 0, 0, -1, 0, 0, 1, 0, -1)
+{"name": "tail3", "u": [2, -3, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 6, "ref": "YES", "poly": "NO", "t_poly": 0.003, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.002, "classes": [24], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 1, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 1, 0, 1)
+{"name": "tail4", "u": [2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 7, "ref": "YES", "poly": "NO", "t_poly": 0.007, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.006, "classes": [48], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1)
+{"name": "tail4", "u": [2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1], "n": 7, "ref": "YES", "poly": "NO", "t_poly": 0.007, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.006, "classes": [48], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1)
+{"name": "tail4", "u": [2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 7, "ref": "YES", "poly": "NO", "t_poly": 0.007, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.006, "classes": [48], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1)
+{"name": "tail4", "u": [1, -3, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.042, "path": ["signpass"], "v2": "YES", "t_v2": 0.185, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 8, "ref": "YES", "poly": "NO", "t_poly": 0.015, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.014, "classes": [96], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1)
+{"name": "tail5", "u": [2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 8, "ref": "YES", "poly": "NO", "t_poly": 0.016, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.014, "classes": [96], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1)
+{"name": "tail5", "u": [2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 8, "ref": "YES", "poly": "NO", "t_poly": 0.015, "path": ["v2(non-wild)"], "v2": "NO", "t_v2": 0.014, "classes": [96], "rule": ["unit"]}
+DISAGREE poly vs ref (2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1)
+DISAGREE v2 vs ref (2, -3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1)
+{"name": "tail5", "u": [1, -3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.068, "path": ["signpass"], "v2": "YES", "t_v2": 0.085, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail4", "u": [1, -3, 0, 0, 0, 0, 2, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 7, "ref": "YES", "poly": "YES", "t_poly": 0.047, "path": ["signpass"], "v2": "YES", "t_v2": 0.345, "classes": [48], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.062, "path": ["signpass"], "v2": "YES", "t_v2": 0.534, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [2, -1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.095, "path": ["signpass"], "v2": "YES", "t_v2": 1.006, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [1, -3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.067, "path": ["signpass"], "v2": "YES", "t_v2": 0.941, "classes": [96], "rule": ["R1-YES"]}
+{"name": "tail5", "u": [2, -1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1], "n": 8, "ref": "YES", "poly": "YES", "t_poly": 0.074, "path": ["signpass"], "v2": "YES", "t_v2": 1.794, "classes": [96], "rule": ["R1-YES"]}
+SUMMARY tails cases 75 disagreements 30 | poly: sum t 2.4 max t 0.12 timeouts 0 | v2: sum t 11.9 max t 1.79 timeouts 0 | poly paths {"['signpass']": 60, "['v2(non-wild)']": 15}

@@ -1,223 +1,264 @@
+unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
 Manim Community v0.22.1
 
-Animation 0: Create(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                [11/11/26 19:16:35] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/11/26 23:39:06] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: Create(SurroundingRectangle):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                    INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/6d162661bdb2cf2e569218                         
-                             5e7e9ffc0946214f53cd224e0b                         
-                             b14969c51676f7f8.mp4'                              
-Animation 1: FadeIn(Text('for each ordering σ of the vertices:')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                            INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             thm/uncached_00000.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: FadeIn(Text('for each ordering σ of the vertices:')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                        [11/11/26 23:39:07] INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/236012bb51e70ad00a28ec                         
-                             92f9c7f082bdf778890cf2699d                         
-                             ca07633a8c21ff10.mp4'                              
+                             thm/uncached_00001.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/d92010c64f3283785e707f                         
-                             e6ad254847bf171fddc5a1cc85                         
-                             c90b731a12d8832d.mp4'                              
-Animation 3: FadeIn(Text('    U ← companion of B for σ')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                [11/11/26 19:16:36] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             thm/uncached_00002.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeIn(Text('    U ← companion of B for σ')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/d68d659e0d6788032df189                         
-                             0aaf57f1ad24a91717dd159fa0                         
-                             d09371cfd62974bc.mp4'                              
+                             thm/uncached_00003.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/e5468d616972d8d8fa5b29                         
-                             d11bf57ed7f6bc0a060a712a59                         
-                             8f0d79e2ce04da06.mp4'                              
+                             thm/uncached_00004.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
 Animation 5: FadeIn(Text('    c ← −U⁻¹Uᵀ ;  ρ, λ₊, λ₋ ← dominant eigen-data')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                                         INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/b6d1bb3c81a906d759c871                         
-                             2aaeacb95c315aaaa1114e035c                         
-                             90a2b514cd26ac2c.mp4'                              
+                             thm/uncached_00005.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/18b5e101351e1307cbd0a8                         
-                             f9df9643472511aa280998825d                         
-                             42a048dcb13651d0.mp4'                              
-Animation 7: FadeIn(Text('    Γ ← descent toward the axis  sλ₊ + s⁻¹λ₋')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                [11/11/26 19:16:37] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             thm/uncached_00006.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 7: FadeIn(Text('    Γ ← descent toward the axis  sλ₊ + s⁻¹λ₋')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                                    INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/ec6d8485e982dfe29be9c4                         
-                             ce8efbedc722ccb671ce10eced                         
-                             614bfe091a9b69a9.mp4'                              
-[11/11/26 19:16:38] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             thm/uncached_00007.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/850f6e639616e3c7a6b53e                         
-                             622256a8fd45132354711c677e                         
-                             baff38025c438833.mp4'                              
-Animation 9: FadeIn(Text('    if U on Γ is triangular:')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                    INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             thm/uncached_00008.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 9: FadeIn(Text('    if U on Γ is triangular:')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                [11/11/26 23:39:08] INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/babf24cad64010c26d7ca9                         
-                             69cd6c44151a7fcf7120aaccb1                         
-                             cb9a9ab46a8f15fd.mp4'                              
+                             thm/uncached_00009.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/653b4412f60dd53080bafb                         
-                             2078c91ce3365c42a65308c027                         
-                             67026c2d0bae0ddc.mp4'                              
-Animation 11: FadeIn(Text('        test the receipt   →  YES')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                      [11/11/26 19:16:39] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             thm/uncached_00010.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 11: FadeIn(Text('        test the receipt   →  YES')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                          INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/d77a1a22bde4e67757d9a5                         
-                             f99922700e8f9a6f8df4c38b5f                         
-                             566d9745e42b6293.mp4'                              
+                             thm/uncached_00011.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/93b15de81a99522888e645                         
-                             995452fafd931f91b9f038ea2c                         
-                             744f0659d1e1f8b9.mp4'                              
-Animation 13: FadeIn(Text('no ordering gave a receipt   →  NO')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                       [11/11/26 19:16:40] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             thm/uncached_00012.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 13: FadeIn(Text('no ordering gave a receipt   →  NO')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                           INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/0913436440df80281b7785                         
-                             368b85fae5dd8d9e7ac85bfe0b                         
-                             af705515409835cc.mp4'                              
+                             thm/uncached_00013.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/9c475605bde605ea7908fc                         
-                             3ce25cd66ac2918e217de5b321                         
-                             9aacece480171ee7.mp4'                              
-[11/11/26 19:16:42] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             thm/uncached_00014.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 23:39:09] INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/341d3e05d28883f9866a3c                         
-                             5647b8f6e2b6707af4ff94366b                         
-                             15d9f13ed9e75c69.mp4'                              
-Animation 16: FadeIn(VGroup of 3 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 16: FadeIn(VGroup of 3 submobjects):  82%|████████▏ | 9/11 [00:00<00:00, 82.90it/s]                                                                                             [11/11/26 19:16:43] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             thm/uncached_00015.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 16: FadeIn(Text('special case: all eigenvalues of c on the unit circle')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                              INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/0e57a46944c70965974162                         
-                             a35229128435652ad1ea57ad56                         
-                             685631755b2d9afd.mp4'                              
-[11/11/26 19:16:44] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             thm/uncached_00016.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 23:39:10] INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/b50bca5c19f95ea7fa3fa7                         
-                             320faf9a6d6d008428d74909b9                         
-                             5dd6ad9b6f96a525.mp4'                              
-Animation 18: FadeIn(VGroup of 4 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 18: FadeIn(VGroup of 4 submobjects):  55%|█████▍    | 6/11 [00:00<00:00, 53.03it/s]                                                                                             [11/11/26 19:16:45] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             thm/uncached_00017.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 18: FadeIn(Text('⇒ Dynkin or affine type ⇒ finite mutation class, all |bᵢⱼ| ≤ 2')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                       INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/6eacbccbf83d49e2b903b5                         
-                             3d44b7975219f6d5638294a21c                         
-                             f54749ced20cc7ad.mp4'                              
-[11/11/26 19:16:46] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             thm/uncached_00018.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 19 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/f3ddaf4885e8507ddd8dee                         
-                             e1a3a156b97db48ad8fa9eaa32                         
-                             1d0e9e20ba324268.mp4'                              
-Animation 20: FadeIn(VGroup of 4 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 20: FadeIn(VGroup of 4 submobjects):  82%|████████▏ | 9/11 [00:00<00:00, 85.31it/s]                                                                                             [11/11/26 19:16:47] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             thm/uncached_00019.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 20: FadeIn(Text('(Felikson–Shapiro–Tumarkin)  ⇒  search the whole class')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                               INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/a540d897a2d175bcd25493                         
-                             1a8abb5ece1982f1d4c75772a0                         
-                             b6a48e61fb727f24.mp4'                              
-[11/11/26 19:16:48] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             thm/uncached_00020.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 23:39:11] INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/62fbb66282dd01a141bd06                         
-                             41fe9375a7d7264b129df39d1f                         
-                             99f6b87b455e4aa9.mp4'                              
-[11/11/26 19:16:49] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             thm/uncached_00021.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 22 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/c3e178e233c682550a9325                         
-                             7204be4789b3db871f9de5f8af                         
-                             bea324e37790e89a.mp4'                              
-Animation 23: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 23: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 16.76it/s]Animation 23: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 16.75it/s]Animation 23: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 16.68it/s]Animation 23: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 16.27it/s]                                                                           [11/11/26 19:16:52] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             thm/uncached_00022.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 23: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 23: FadeOut(VGroup of 3 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 33.50it/s]                                                                                             [11/11/26 23:39:12] INFO     Animation 23 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Al                         
                              gorithm/videos/ch3/480p15/                         
                              partial_movie_files/Algori                         
-                             thm/223206f55d5682e6e7ed73                         
-                             4825c68caad6f9a00fba9f2ac7                         
-                             c6709c30e2bb4025.mp4'                              
+                             thm/uncached_00023.mp4'                            
+[11/11/26 23:39:13] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 24: FadeIn(VGroup of 3 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 24: FadeIn(VGroup of 3 submobjects): 100%|██████████| 11/11 [00:00<00:00, 104.76it/s]                                                                                                                   INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00024.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00025.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 26: FadeIn(VGroup of 4 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 26: FadeIn(VGroup of 4 submobjects):  82%|████████▏ | 9/11 [00:00<00:00, 78.32it/s]                                                                                                                 INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00026.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 23:39:14] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00027.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 28: FadeIn(VGroup of 4 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                         INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00028.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00029.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/11/26 23:39:15] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00030.mp4'                            
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 31: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 31: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 16.03it/s]Animation 31: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 16.17it/s]Animation 31: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 16.14it/s]Animation 31: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 16.92it/s]                                                                           [11/11/26 23:39:16] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Al                         
+                             gorithm/videos/ch3/480p15/                         
+                             partial_movie_files/Algori                         
+                             thm/uncached_00031.mp4'                            
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:16:53] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 23:39:18] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
@@ -230,5 +271,5 @@ Manim Community v0.22.1
                              Algorithm.mp4'                                     
                                                                                 
                     INFO     Rendered Algorithm                   manager.py:226
-                             Played 24 animations                               
+                             Played 32 animations                               
 EXIT 0

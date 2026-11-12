@@ -1429,3 +1429,12 @@ Proof sketch (all steps checked once; needs careful write-up):
   (needs nu transport invariance through slice P, as in standard_axis); W-G walk to target (<= n steps, weights <= T
   via trace bound with charpoly = charpoly(c_U)); W-H window via u-ratio Liouville bounds in slice frame;
   W-I assemble theoremA data -> valid Certificate with entries <= K. Then H (FST axiom), I (acyclic), J (disconnected).
+- USER: "very nice" (no redirect) -> continue (2) per approved order.
+- NOW W-A: charpoly(c^{-1}) = charpoly(c) for any unitriangular U (c^T = U c^{-1} U^{-1}); entry bound for
+  coxPow(-1) = -U^{-T} U in terms of beta (mirror cox_abs_le using companionInv bounds).
+- DONE W-A: CoxInv.lean (coxInv_eq_neg, charpoly_coxInv', coxInv_abs_le <= n(1+b)^n). Committed.
+- SIMPLIFICATION (replaces W-B/xi): max-normalize l± in the B-frame (max_a |l±(e_a)| = 1), couple y+ by l- = y+^T U.
+  K_ab := |l+(e_a) l-(e_b)|/|l+.y+| = |(U^T adj(rho I - c))_{ba}|/|chi'_c(rho)| (rank-one formula for c), so
+  |l+.y+| >= 1/K_max, K_max <= adjVal upper / Liouville lower bound of chi'_c(rho) = adjVal(c, 1). Then
+  psi_s(pi) >= min(delta,2) sqrt(|l+(pi) l-(pi)|) = min(delta,2) sqrt(N(pi) |l+.y+|), N(pi) = nu1(L pi) >= nu*.
+  Coordinates of e_a in descent basis <= (s + 1/s) / (min(delta,2) sqrt(nu*/K_max)). No product Liouville needed.
