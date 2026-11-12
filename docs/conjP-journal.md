@@ -131,3 +131,8 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - DONE (dc6a079): write-up Section 8 (Lemma D, Thm 8.7 selection, Cor 8.8, Thm 8.9 chain sketch, Prop 8.10,
   Alg SELECT, Lemma 8.11, Thm 8.12, Prop 8.13, Sec 8.6 tau-shift proof). 40 pages.
 - RUNNING: Rust/WASM port agent, JS port agent (both launched ~13:30).
+- DONE: JS port (jsport/, commits 111d746 2a7208d 9724940; 0 mismatches on all sets incl. fallback sets; quiver3.html
+  JS fallback now 'auto'; site repo NOT committed). Rust/WASM port (f7adb07 8fac1b0 f704db5 921179c; check_auto 0 diffs
+  on 9 sets native + WASM; static binary + WASM rebuilt and copied; Chromium 21/21).
+- Python fixes during the ports: 19f15b0 (rho simple when dominance skipped), 801ca37 (linked-list mutation_path).
+- Open nit: _select assumes O+/O- have type 'wild' (true: flip-class companions are congruent, same Coxeter polynomial).
