@@ -1272,3 +1272,6 @@ Proof sketch (all steps checked once; needs careful write-up):
   eq_zero_of_chiR_forall, DerivedModel.transport (kappa+ kappa- < 0), transport_axis (psi_s = eta phi_{u(s)} o L).
 - NOW: DescentSeed.lean: prop_descent (U-side): termination via dstep_transport; terminal lifts (reverse transport);
   L o Gamma = simple system; slicechamber + simple_system_unique => permutation => triangular Gram.
+- DONE: DescentSeed.lean: dstep_lift, exists_perm_of_simple, DerivedModel.prop_descent (termination + triangular Gram of every
+  terminal output at a seed order). No sorry.
+- NEXT: certexists (needs H5 for Q_Gamma + perron d in Gamma coords), tau-shift axiom, signstable, Thm B (E3 form).

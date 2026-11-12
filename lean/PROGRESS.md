@@ -41,7 +41,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `cor:slicechamber` | axis chambers are slice chambers | `DerivedModel.slicechamber` | P |
 | `cor:intermediate` | chambers between coinciding walls | — | — |
 | `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer, Kac) |
-| `prop:descent` | descent at a seed order | `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport` (abstract form); assembly at seed orders — | P (abstract) |
+| `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
 | `lem:certexists` | certificates at sign-passing orders | — | — |
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | — | A (planned) |
 | `prop:signstable` | sign-stable seed order | — | — |
