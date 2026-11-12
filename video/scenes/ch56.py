@@ -54,7 +54,7 @@ class Halt(Narrated):
                 pts.add(Dot(pos, radius=0.045, color=GOLD if h <= 4.2 else MUTED))
         hl = DashedLine(O + 4.2 * p1 + 0.0 * p2 + np.array([0.3, -0.1, 0]), O + 0 * p1 + 3.23 * p2 + np.array([-0.3, 0.1, 0]),
                         color=GOLD, stroke_width=2)
-        hll = T('start height', 18, GOLD).next_to(hl.get_start(), RIGHT, buff=0.1).shift(UP * 0.15)
+        hll = T('start height', 18, GOLD).move_to(hl.get_center() + np.array([-0.55, 0.32, 0]))
         self.play(FadeIn(pts), Create(hl), FadeIn(hll), run_time=1.2)
         self.wait(7.5)
         r5 = row('walk along axis', VGroup(T('≤ n+1 chambers', 24), T('(n walls per period)', 22, MUTED)).arrange(RIGHT, buff=0.25), -1.6)

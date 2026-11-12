@@ -1203,3 +1203,6 @@ Proof sketch (all steps checked once; needs careful write-up):
   Arrow convention: tobj (m,i) = tau^m P_i; arrows (m,j)->(m,i) and (m,i)->(m-1,j) for each arrow i->j (B i j > 0, so i<j).
   perron(e) needs dlPT limit field + perron(d) (Gelfand, to prove) + perron(c).
 - NOW: Derived.lean (DerivedModel structure + axiom derivedModel_nonempty), then Transjective.lean.
+- DONE: Derived.lean: TArrow/TPath (ZQ0^op), IsSection, structure DerivedModel (fields with sources), axiom derivedModel_nonempty.
+- NOW: Transjective.lean: arrow_lt, TArrow.lex, TPath lex-monotone/antisymm, tau_path, arrow_mesh; model: tobj, cls_tobj, hom_shpow,
+  InT/Preproj/Preinj/Regular, homclosure, T_degrees, levels. Then PerronLimit.lean (perron (d) sorry, (c),(e)), TheoremM.lean.
