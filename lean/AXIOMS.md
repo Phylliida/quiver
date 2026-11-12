@@ -37,6 +37,19 @@ with its source below.
 | `isWild_of_not_psd` | a connected acyclic quiver whose Cartan form `cartan Q` is not positive semidefinite has a Coxeter eigenvalue of modulus `> 1`: Kac's trichotomy (finite type ⇒ positive definite, affine ⇒ positive semidefinite) and Ringel, Math. Ann. 300 (1994) / Howlett, Bull. LMS 14 (1982) / A'Campo (1976, bipartite) | `smallSeed_connected` (sends the non-semidefinite case to the wild branch) |
 | ~~`finiteType_weights`~~ | FZ, BR, FST classification (weights `≤ 2` in finite-type and affine mutation classes) | **now the theorem `weights_le_two_of_psd`**: at a seed order `|b^t_xy| = |(c_x, c_y)|` with `c`-vectors real roots, and `(c_x ± c_y, c_x ± c_y) = 4 ± 2(c_x, c_y) ≥ 0` for a semidefinite form |
 
+## Proper cyclic orders (`ProperOrders.lean`)
+
+Both axioms are stated with the project's own definitions: `IsChordlessCycle` (a cycle `w : Fin ℓ → Fin n`,
+`ℓ ≥ 3`, injective, consecutive vertices joined, no other pair joined), `wind` (winding number of the
+closure of a linear order, `#{forward arrows going down} - #{backward arrows going up}`, as in
+writeup §7 and [FN, §2]) and `InLambda` (every chordless cycle winds `1` if oriented along its
+traversal, `-1` if oriented against it, `0` otherwise).
+
+| Axiom | Source | Used by |
+|---|---|---|
+| `neville_fn` | for a seed `t` of an upper labelled acyclic `Q₀`, some linear order `o` makes `(χ₀(c^t_{o(a)}, c^t_{o(b)}))_{a,b}` unitriangular (= `U(B^t, o)`) and lies in `Λ(B^t)`. **Source:** Neville, *Mutation-acyclic quivers are totally proper*, arXiv:2409.17832: his `U_t = (A_t - B_t)/2` with `A_t = C_tᵀ(U₀+U₀ᵀ)C_t` (Def 2.24, Def 5.1) equals `C_tᵀU₀C_t` (writeup, proof of Theorem P, using `exchange_eq_cT_mul_mul_c`); Lemma 5.8 gives an order in which it is unitriangular, and the proof of Thm 1.1 (with Lemma 5.11) shows its closure is totally proper; Fomin–Neville, *Cyclically ordered quivers*, arXiv:2406.03604, Cor 14.10: chordless cycles of a totally proper cyclic ordering wind `1` (oriented, traversed along its arrows) or `0` (not oriented). The `-1` for backward traversal is the same statement for the reversed traversal | `thmP` and everything in §7 |
+| `fn_wiggle` | two linear orders with equal winding numbers on all chordless cycles are related by rotations and exchanges of adjacent unjoined vertices (`ReflTransGen OrderMove`). **Source:** [FN, Thm 2.14] (cyclic orderings are wiggle equivalent iff they have the same winding numbers on all cycles), plus two elementary facts not formalized here: winding numbers are additive on the cycle space and chordless cycles generate it over `ℤ` (a chord splits a cycle into two shorter ones), and a wiggle of a closure is a rotation followed by an exchange of adjacent unjoined vertices of a linear order | `isTransport_of_inLambda`, `anyclass_lambda`, `corR2` (not `thmP`, `lambda_nonempty` or `InLambda.swap`) |
+
 ## Claims of the writeup
 
 | Axiom | Source | Status |

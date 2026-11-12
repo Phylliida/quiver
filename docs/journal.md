@@ -1526,3 +1526,8 @@ Proof sketch (all steps checked once; needs careful write-up):
   fn_wiggle (FN Thm 2.14 + H1 spanned by chordless cycles: equal chordless winding numbers => OrderMove-connected).
   Proofs: wind depends only on comparisons of joined pairs; same vertex-indexed companion => same winding numbers;
   thmP (seed orders in Lambda); corLambda1 (MA => Lambda nonempty), corLambda2 (unjoined swap); anyclass_full.
+- ProperOrders: full draft written (wind_congr, opos_lt_iff_companion, thmP, relabel, lambda_nonempty, InLambda.swap, anyclass_lambda); fixing build errors (wind_congr pos case: simp rewrote finRotate to i+1).
+- ProperOrders BUILT (no sorry): thmP [neville_fn], lambda_nonempty, InLambda.swap [no axioms], anyclass_lambda [+fn_wiggle, preinj_limit]. NEXT: cor:R2 (one-class NO rule) mimicking theoremBp_reject.
+- cor:R2 plan: DescOK U psi (no infinite chain + terminal obtuse); isTransport_of_inLambda (D-free, refactor of anyclass_lambda); corR2: charpoly eq + card{s | not DescOK} <= m+1, proof like theoremBp_reject without the walk. In ProperOrders.lean.
+- corR2 + isTransport_of_inLambda' BUILT (full lake build OK). Axioms corR2: derivedModel_nonempty, fn_wiggle, igusaSchiffler, neville_fn, preinj_limit, speyerThomas. NEXT: docs (PROGRESS/AXIOMS/README), commit.
+- Docs updated (PROGRESS rows thm:P, cor:Lambda (1)(2)(3), prop:anyclass, cor:R2; AXIOMS section 'Proper cyclic orders'; README). Committing.

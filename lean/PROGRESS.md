@@ -9,8 +9,9 @@ operation counts (`alg:bounded`, `thm:explicit`, which need a cost model) and th
 axis walk (`alg:walk`; the walk itself and Theorem B′ are formalized). The only remaining claim
 axiom is `tauShift`, used by Theorem B alone; Theorem B′, Theorem D (`decideMA_iff`) and Theorem M
 use literature axioms only (`AXIOMS.md`). Of the results added later by other sessions, `gset`,
-`swap`, `fold`, `rays`, `depth`, `reject` and (relative to a seed order) `anyclass` are formalized;
-Theorem P, `cor:Lambda`, `cor:R2`, `cor:6n4` and `prop:lowerbound` are not.
+`swap`, `fold`, `rays`, `depth`, `reject`, Theorem P, `cor:Lambda` (1)–(2), `anyclass` and `cor:R2` are
+formalized (§7 from two Fomin–Neville/Neville literature axioms, `ProperOrders.lean`); `cor:6n4` and
+`prop:lowerbound` are not.
 
 ## §2 Background
 | Label | Statement | Lean | Status |
@@ -85,10 +86,12 @@ Theorem P, `cor:Lambda`, `cor:R2`, `cor:6n4` and `prop:lowerbound` are not.
 | `thm:depth` | depth bound for the greedy descent | `Depth.depth_step` (each greedy step `GStep` lowers `D = Σ dp_P(γ_i)`), `depth_bound` (at most `D(Γ₀) - n` steps), `dp_le_ht`; order-frame form `DerivedModel.depth_order` (greedy steps transported by `gstep_transport`): at a seed order, at most `Σ_a dp_P(L(±e_a)) - n` greedy steps | P (frame of `Q₀`: no axioms; order frame: literature) |
 | `cor:6n4`, `prop:lowerbound` | improved runtime exponent; lower bound on a family | — | not formalized |
 | `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
-| `thm:P`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — (needs cyclic orderings of Fomin–Neville and [Ne, Lemma 4.7]) | not formalized |
+| `thm:P` | Theorem P, corollary form: every order making `C_tᵀU₀C_t` unitriangular (in particular every seed order) lies in `Λ(B^t)` | `thmP` (+ `IsChordlessCycle`, `wind`, `InLambda`; `wind_congr`: winding numbers depend only on the relative order of joined vertices; `opos_lt_iff_companion` and `wind_eq_of_companion` = the proof of [Ne, Lemma 4.7]: for joined `v, w`, `v` precedes `w` iff `u_vw ≠ 0`). Total properness itself is not defined; the statement `σ ∈ Λ(B^t)` is what the algorithm uses | P (axiom `neville_fn`) |
+| `cor:Lambda` (1), (2) | `Λ(B) ≠ ∅` for mutation-acyclic `B`; exchanging adjacent unjoined vertices preserves `Λ(B)` | `lambda_nonempty`, `InLambda.swap` (+ `InLambda.of_relabel`) | P (`swap`: no axioms) |
+| `cor:Lambda` (3) | the algorithms may try one order per class | not restated (the algorithms over orders are not formalized as computations); its content is (1), (2), `seedOrder_swap` and, more strongly, `prop:anyclass` below | — |
 | `lem:reject` | at most `n` bad values of `s` at a seed order | `DerivedModel.theoremBp_reject` (+ `BpGood`, `card_nongeneric_le`): for every finite set of positive rationals, at most `n` are bad (descent not terminating, or a terminal basis not walking to a certificate) | P (literature) |
-| `prop:anyclass` | any class of `Λ(B)` behaves like a seed order | `DerivedModel.anyclass` **relative to a seed order**: every order reached from a seed order by rotations and unjoined adjacent exchanges (`OrderMove`) has transport data (`IsTransport`, via `rot_gram` = [FN, Prop 4.4], `IsTransport.rotate`, `IsTransport.swap`, `isTransport_seedOrder`), so the descent there terminates for generic `u`. Identifying these orders with the class in `Λ(B)` needs Theorem P and [FN, Thm 2.14] (not formalized) | P (literature) / partial |
-| `cor:R2` | one-class NO rule | — (needs the identification above) | not formalized |
+| `prop:anyclass` | every order of `Λ(B)` behaves like a seed order | `isTransport_of_inLambda` / `isTransport_of_inLambda'`: every `o ∈ Λ(B')` (`B'` in the mutation class of an acyclic `B`) has transport data `IsTransport B (U(B', o)) L` (via `thmP`, the axiom `fn_wiggle`, and `transport_of_moves`: rotations act by `rot_gram` = [FN, Prop 4.4], exchanges by `IsTransport.swap`); `DerivedModel.anyclass_lambda`: the descent never runs forever for generic `u`; `descOK_of_transport`: it ends obtuse (`DescOK`). The earlier `DerivedModel.anyclass` (orders reached from a seed order by `OrderMove`) is the axiom-light core | P (literature) |
+| `cor:R2` | one-class NO rule | `corR2`: for `o ∈ Λ(B')`, the Coxeter matrix of `U(B', o)` has the characteristic polynomial of `Φ_B`, and for normalized eigenfunctionals `λ±` at most `n` values in any finite set of positive rationals `s` have `¬ DescOK` at `sλ₊ + s⁻¹λ₋`. No Theorem M | P (literature) |
 
 ## §8 Final remarks
 | Label | Statement | Lean | Status |

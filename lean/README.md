@@ -44,6 +44,10 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
 | `DerivedModel.theoremBp_reject` | Lemma `reject` | literature |
 | `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
+| `thmP` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`) | `neville_fn` |
+| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `neville_fn`, `speyerThomas`, `igusaSchiffler` (`swap`: none) |
+| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature (incl. `fn_wiggle`) |
+| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature (incl. `fn_wiggle`) |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -60,6 +64,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Examples.lean`: the §3.3 certificate.
 * `Coxeter.lean`: Lemma `coxeter`.
 * `Trace.lean`: Lemma `trace`.
+* `ProperOrders.lean`: §7 — chordless cycles, winding numbers, `Λ(B)`; the axioms `neville_fn` and `fn_wiggle`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
 
 ## Representation
 

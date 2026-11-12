@@ -37,3 +37,9 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.depth_order
 #print axioms QuiverMutation.weights_le_two_of_psd
 #print axioms QuiverMutation.decideME_iff
+#print axioms QuiverMutation.thmP
+#print axioms QuiverMutation.lambda_nonempty
+#print axioms QuiverMutation.InLambda.swap
+#print axioms QuiverMutation.DerivedModel.anyclass_lambda
+#print axioms QuiverMutation.isTransport_of_inLambda'
+#print axioms QuiverMutation.corR2
