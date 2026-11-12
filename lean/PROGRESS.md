@@ -12,9 +12,9 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `thm:ST` | Speyer–Thomas Thm 1.4 | `speyerThomas` | A |
 | `thm:STrep` (a) | noncrossing exceptional sequence of a seed | — | A (planned) |
 | `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
-| (H1)–(H4) | derived category facts | — | A (planned, model) |
-| (H5) | spectral facts | — | A (planned) |
-| `lem:perron` (a)–(e) | Perron functionals | — | — |
+| (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
+| (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (**claim**, unsourced for cycles) | A / C |
+| `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (**sorry**), (e) `perron_regular` | P mod (d) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P (Kac) |
 | `thm:dyer` | Deodhar–Dyer | — | A (planned) |
 
@@ -32,10 +32,10 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `prop:seedorder` | seed orders | — | — |
 | `lem:axis` | the Coxeter axis | — | — |
 | `lem:transport` | transport of the axis | — | — |
-| `lem:levels` | levels | — | — |
-| `lem:homclosure` | Hom-closure | — | — |
-| `lem:kronecker` | Kronecker lemma | — | — |
-| `thm:M` | Theorem M | — | — |
+| `lem:levels` | levels | `DerivedModel.levels` | P |
+| `lem:homclosure` | Hom-closure | `DerivedModel.homclosure` | P |
+| `lem:kronecker` | Kronecker lemma | `DerivedModel.kronecker_lemma` | P mod (d) |
+| `thm:M` | Theorem M | `DerivedModel.theoremM` | P mod (d) |
 | `lem:section` | successor-closed sets are `T_{≥Σ}` | — | — |
 | `prop:slice` | slice hearts | — | A (planned, Ha88/Ri84) |
 | `cor:slicechamber` | axis chambers are slice chambers | — | — |

@@ -1223,3 +1223,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NOW: TheoremM.lean. Plan: pv/qv/uT on objects; kseq (Chebyshev a_j) with a_{j+1} >= a_j + 1; closed form of Kronecker classes;
   kronecker_lemma (contradiction via quadrant + levels + finite levels sets, Set.Finite.of_finite_image); step lemma (max k via
   Nat.findGreatest, cone, homclosure, mediant) ; theoremM by iterating ratio >= rho^{2k} vs bound Omega.
+- DONE (big): TheoremM.lean: mediant_ge/le, kseq (+mono), pv/qv/uT, uT_eq/uT_shift, exists_level_lt/gt, kronecker_lemma,
+  Viol, viol_step, ratio_bound, theoremM. Axioms of theoremM: only sorryAx (from perron (d) sorries); model D is a parameter.
+- NEXT: prove perron (d) (PerronLimit.lean sorries: ellP_yp_ne_zero, perron_limit_plus/minus) via Gelfand formula; then concrete
+  Theorem M corollary; Lemma section, slicechamber, intermediate, axis.

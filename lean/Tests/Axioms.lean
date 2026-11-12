@@ -13,3 +13,6 @@ open QuiverMutation
 #print axioms companion_mul_coxeter
 #print axioms sum_sq_le_trace
 #print axioms theoremA
+#print axioms QuiverMutation.DerivedModel.theoremM
+#print axioms QuiverMutation.DerivedModel.kronecker_lemma
+#print axioms QuiverMutation.tits
