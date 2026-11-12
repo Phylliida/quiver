@@ -1282,3 +1282,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - STATE (2026-11-11 late): build clean, no sorry. Remaining: certexists_minus; tau-shift axiom; signstable; genericity (transport c:
   rho^{2k} not rational); Thm B assembly (E3 form); intermediate; walk + B'; §6 (candidate, scale, gstar, goods, descentbound,
   window, sizes, liouville, lower, heights, caps, explicit) + derive smallSeed; lorentz; Cor class (CK2 axiom).
+- DONE: certexists_minus. STOP POINT (usage limit, 2026-11-11): build clean, no sorry.
+  NEXT (in order): tau-shift axiom (flag: sketched in writeup) + Prop signstable; genericity (transport c: rho^{2k} not rational);
+  mutation preserves connectivity; Theorem B assembly (E3 form, negation lemma DStep psi <-> DStep (-psi) (-Gamma));
+  Cor intermediate; axis walk + Theorem B'; §6 lemmas + derive smallSeed (explicit bounds); Prop lorentz; Cor class (CK2 axiom).
