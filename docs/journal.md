@@ -1443,3 +1443,20 @@ Proof sketch (all steps checked once; needs careful write-up):
   ellP1∘P = c_p ellP_S, ellM1∘P = c_m ellM_S, yp1 = c_m P yp_S, so nu1(P e_v) = nu_S(e_v).
 
 - W-F2 DONE: NuTransport.lean `nuF_transport` (nuF sd (P x) = nuF sd' x under P^T U P = G unitriangular, G_ab<=0 above diag). Next: W-F3 = nuF on simple roots of a slice-chamber frame bounded below by nuLow n T (need T bound on Q_Sigma entries via trace/companion size), then W-C (B-frame normalization).
+
+- STOP POINT (2026-11-12, usage limit). Revised wild-case plan after rereading TheoremBp/Certexists/Walk:
+  * Existence needs no descent: the chamber of psi_s exists (slicechamber, transported by L^-1); coords of e_a in it
+    are <= |psi_s(e_a)| / min psi_s(gamma_i) (e_a real root => coords sign-coherent).
+  * Normalize lp := ellP1∘L / Mp, lm := -ellM1∘L / Mm (Mp, Mm = max_a |.|(L e_a)), so kp > 0 > km, eta = s kp > 0.
+    Then psi_s(gamma) >= min(delta,2) sqrt(|lp(gamma) lm(gamma)|) (heights, B'-frame form), and
+    |lp(gamma) lm(gamma)| = nuF sd1 (L gamma) / K_ab >= nuLow n T / Kc n beta (nuF_transport + nu_lower + K_le).
+  * Window WITHOUT sep/Cauchy (B'-frame): for an axis chamber Gamma containing psi_s, sign of Gamma-coords of c^m e_a
+    = sign psi_s(c^m e_a) = sign(s rho^m lp(e_a) + s^-1 rho^-m lm(e_a)). Constant for |m| >= m* once
+    min_a |lp(e_a)|, min_a |lm(e_a)| are bounded below: needs "K_ge" (Liouville lower bound via adjVal_lower, mirror of
+    K_le) and a NONSTRICT variant of certifyAt_transfer (Nonneg/Nonpos + nonzero instead of strict signs).
+  * Target chamber: Gamma = c^-k Gamma_std (Gamma_std = standard chamber of Q1, passes CertifyOK0 at m=0, so Gamma
+    passes CertifyAt at m=-k); choose k so its s-interval meets [1, rho).
+  * Walk from the delta-good chamber to Gamma: walk_inc_reaches/dec_reaches already use N = #T-objects with u in
+    [u0,u1); make quantitative (<= n when u1/u0 < rho^2); coordinate growth per step via Cartan entries of slice
+    quivers (trace bound, charpoly = charpoly c_U).
+  NEXT: K_ge in KBound.lean; nonstrict certifyAt_transfer; quantitative walk count; then assemble.
