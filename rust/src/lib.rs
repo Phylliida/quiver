@@ -13,6 +13,7 @@
 //! * NO answers rest on Theorem D of the write-up.
 
 pub mod arith;
+pub mod fast;
 pub mod json;
 pub mod order;
 pub mod prof;

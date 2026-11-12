@@ -64,7 +64,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le` (for `U(B,id)`; apply to `relabel σ B`); (b)–(d) — | P (a) / — |
 | `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |
 | `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b)–(d) — | P (a) / — |
-| `lem:heights` | heights of simple roots | — | — |
+| `lem:heights` | heights of simple roots | first part: `DerivedModel.heights` (for every positive root of the chamber, via `log_sub_le_div_sqrt` = `t ≤ 2 sinh(t/2)`); second part (`h_*` via `ν_*`) — | P (first part) / — |
 | `lem:caps` | uniform caps | — | — |
 | `thm:explicit` | explicit runtime | — | — |
 

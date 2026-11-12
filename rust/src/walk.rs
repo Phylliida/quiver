@@ -34,8 +34,131 @@ pub enum DescentKind {
     Cap,
 }
 
+fn use_slow_descent() -> bool {
+    thread_local! {
+        static SLOW: bool = std::env::var("MA_SLOW_DESCENT").map(|v| v == "1").unwrap_or(false);
+    }
+    SLOW.with(|s| *s)
+}
+
 /// exact greedy height descent towards s lam_+ + lam_-/s -> (kind, Gamma rows)
 pub fn descent(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
+    if use_slow_descent() {
+        descent_ref(od, s, n_cap, e_cap)
+    } else {
+        descent_fast(od, s, n_cap, e_cap)
+    }
+}
+
+/// the same descent with every sign through the fast engine (fast.rs); identical results and levels
+pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
+    use crate::fast::{Engine, Terms};
+    let n = od.n;
+    let sm = sym(&od.u);
+    let a2 = &s.n * &s.n;
+    let b2 = &s.d * &s.d;
+    let phi: Vec<Poly> = {
+        let r = od.r.as_ref().unwrap();
+        (0..n).map(|k| r.reduce(&padd(&pscale(&od.lp[k], &a2), &pscale(&od.lm[k], &b2)))).collect()
+    };
+    let r = od.r.as_mut().unwrap();
+    let mut g = identity(n);
+    let mut hs = phi;
+    let mut sg = vec![1i64; n];
+    for i in 0..n {
+        let si = r.sign_reduced(&hs[i]);
+        if si == 0 {
+            return (DescentKind::Zero, g);
+        }
+        if si < 0 {
+            g[i] = pneg(&g[i]);
+            hs[i] = pneg(&hs[i]);
+            sg[i] = -1;
+        }
+    }
+    let mut gs: Mat = (0..n).map(|i| (0..n).map(|j| &sm[i][j] * (sg[i] * sg[j])).collect()).collect();
+    let n_cap_u64: Option<u64> = if n_cap.bits() < 63 { Some(u64::try_from(n_cap).unwrap()) } else { None };
+    let e_cap_bits = e_cap.bits();
+    let mut steps: u64 = 0;
+    let two = z(2);
+    let mut eng = Engine::new(r, &hs);
+    let neg_terms = |t: &Terms| -> Terms { t.iter().map(|(a, i)| (-a, *i)).collect() };
+    loop {
+        if let Some(nc) = n_cap_u64 {
+            if steps >= nc {
+                break;
+            }
+        }
+        let mut cands: Vec<(usize, usize, Z, Terms)> = vec![];
+        for i in 0..n {
+            for j in 0..n {
+                if i == j || !is_pos(&gs[i][j]) {
+                    continue;
+                }
+                let al = gs[i][j].clone();
+                // y = 2 H_i - al H_j > 0 ?
+                let ty: Terms = vec![(two.clone(), i), (-&al, j)];
+                if eng.sign(r, &ty, &hs) > 0 {
+                    // y - x = 2 H_i - 2 al H_j >= 0 ?  key = x = al H_j, else key = y
+                    let tyx: Terms = vec![(two.clone(), i), (-(&al * 2u32), j)];
+                    let key: Terms = if eng.sign(r, &tyx, &hs) >= 0 { vec![(al.clone(), j)] } else { ty };
+                    cands.push((i, j, al, key));
+                }
+            }
+        }
+        if cands.is_empty() {
+            let acute = (0..n).any(|i| (i + 1..n).any(|j| is_pos(&gs[i][j])));
+            return (if acute { DescentKind::Stuck } else { DescentKind::Obtuse }, g);
+        }
+        let mut bi = 0;
+        for ci in 1..cands.len() {
+            let mut t = cands[ci].3.clone();
+            t.extend(neg_terms(&cands[bi].3));
+            if eng.sign(r, &t, &hs) > 0 {
+                bi = ci;
+            }
+        }
+        let (i, j, al, _) = cands.swap_remove(bi);
+        let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
+        let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
+        let sv = eng.sign(r, &vec![(Z::from(1), i), (-&al, j)], &hs);
+        if sv == 0 {
+            return (DescentKind::Zero, g);
+        }
+        let mut e = 1i64;
+        if sv < 0 {
+            v = pneg(&v);
+            hv = pneg(&hv);
+            e = -1;
+        }
+        let vbits = max_abs_bits(&v);
+        let over = vbits > e_cap_bits || (vbits == e_cap_bits && abs_max(&v) > *e_cap);
+        g[i] = v;
+        hs[i] = hv;
+        eng.update(r, &hs, i, j, &al, e);
+        for k in 0..n {
+            if k != i {
+                let nv = &gs[i][k] - &al * &gs[j][k];
+                let nv = if e < 0 { -nv } else { nv };
+                gs[k][i] = nv.clone();
+                gs[i][k] = nv;
+            }
+        }
+        steps += 1;
+        if std::env::var("MA_TRACE").is_ok() && steps % 20000 == 0 {
+            let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
+            let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
+            eprintln!("fast descent step {} k {} Gbits {} Hbits {} signs {} eng {:?}", steps, r.k, gb, hb, r.stats.sign_calls, eng.stats);
+        }
+        if over {
+            return (DescentKind::Cap, g);
+        }
+    }
+    (DescentKind::Cap, g)
+}
+
+/// the reference descent (every sign through Rho::sign_reduced)
+pub fn descent_ref(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
     let n = od.n;
     let sm = sym(&od.u);
     let a2 = &s.n * &s.n;

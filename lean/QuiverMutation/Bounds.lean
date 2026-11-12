@@ -1,5 +1,6 @@
 import QuiverMutation.TheoremB
 import QuiverMutation.Lorentz
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Decidability with bounds (writeup §6): elementary lemmas
@@ -344,9 +345,129 @@ theorem window {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n}
     refine ⟨-(mm : ℤ), by simp, ?_⟩
     exact certifyAt_transfer hGdef hG1 hn hεm (hwm k hk) (hwm mm le_rfl) hm
 
+/-! ### Lemma `heights` (first part) -/
+
+/-- `log w - log v ≤ (w - v)/√(wv)` for `0 < v ≤ w` (that is, `t ≤ 2 sinh(t/2)`). -/
+lemma log_sub_le_div_sqrt {v w : ℝ} (hv : 0 < v) (hvw : v ≤ w) :
+    Real.log w - Real.log v ≤ (w - v) / (Real.sqrt w * Real.sqrt v) := by
+  have hw : 0 < w := lt_of_lt_of_le hv hvw
+  set a := Real.sqrt w
+  set b := Real.sqrt v
+  have ha : 0 < a := Real.sqrt_pos.2 hw
+  have hb : 0 < b := Real.sqrt_pos.2 hv
+  have hab : b ≤ a := Real.sqrt_le_sqrt hvw
+  have hwa : w = a ^ 2 := (Real.sq_sqrt hw.le).symm
+  have hvb : v = b ^ 2 := (Real.sq_sqrt hv.le).symm
+  have hlog : Real.log w - Real.log v = 2 * Real.log (a / b) := by
+    rw [hwa, hvb, Real.log_pow, Real.log_pow, Real.log_div ha.ne' hb.ne']; push_cast; ring
+  have ht : 0 ≤ Real.log (a / b) := Real.log_nonneg (by rw [le_div_iff₀ hb]; linarith)
+  have hsinh := Real.self_le_sinh_iff.2 ht
+  rw [Real.sinh_log (div_pos ha hb)] at hsinh
+  rw [hlog, hwa, hvb]
+  have : (a ^ 2 - b ^ 2) / (a * b) = a / b - (a / b)⁻¹ := by field_simp
+  rw [this]; linarith
+
 namespace DerivedModel
 
 variable {B : Mat n} (D : DerivedModel B)
+
+/-- **Lemma `heights`** (first part). If `u` is `δ`-good (`|log u - log u(X)| ≥ δ` for all
+`X ∈ T`), every positive root `β` of the chamber of `φ_u` (in particular every simple root) has
+`φ_u(β)/√u ≥ min(δ, 2) √|p(β) q(β)|`. -/
+theorem heights (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {u δ : ℝ} (hu : 0 < u)
+    (hgood : ∀ x, δ ≤ |Real.log u - Real.log (D.uT sd x)|) {β : Vec n}
+    (hβ : β ∈ PosSys B (phiU sd u)) :
+    min δ 2 * Real.sqrt |ev (pF sd) β * ev (qF sd) β| ≤ ev (phiU sd u) β / Real.sqrt u := by
+  obtain ⟨hr, hpos⟩ := hβ
+  have hsu : 0 < Real.sqrt u := Real.sqrt_pos.2 hu
+  -- on `±[X]`, `X ∈ T`: `√|pq| = q √u(X)`
+  have hT : ∀ x, Real.sqrt |ev (pF sd) (D.cls (D.tobj x)) * ev (qF sd) (D.cls (D.tobj x))| =
+      ev (qF sd) (D.cls (D.tobj x)) * Real.sqrt (D.uT sd x) := by
+    intro x
+    have hq : 0 < ev (qF sd) (D.cls (D.tobj x)) := D.qv_tobj_pos sd hskew hup x
+    have hpu : ev (pF sd) (D.cls (D.tobj x)) = D.uT sd x * ev (qF sd) (D.cls (D.tobj x)) := by
+      simp only [uT, pv, qv]; field_simp
+    rw [hpu, show D.uT sd x * ev (qF sd) (D.cls (D.tobj x)) * ev (qF sd) (D.cls (D.tobj x)) =
+      D.uT sd x * ev (qF sd) (D.cls (D.tobj x)) ^ 2 by ring,
+      abs_of_nonneg (by have := D.uT_pos sd hskew hup x; positivity),
+      Real.sqrt_mul (D.uT_pos sd hskew hup x).le, Real.sqrt_sq hq.le, mul_comm]
+  rcases D.realRoot_cases hskew hup hr with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
+  · -- `β = [X]` with `u(X) < u`
+    have hq : 0 < ev (qF sd) (D.cls (D.tobj x)) := D.qv_tobj_pos sd hskew hup x
+    have hφ := D.ev_phiU_tobj hskew hup sd u x
+    simp only [qv] at hφ
+    rw [hφ] at hpos ⊢
+    have hux : D.uT sd x < u := by nlinarith
+    have hux0 := D.uT_pos sd hskew hup x
+    have hlog : δ ≤ Real.log u - Real.log (D.uT sd x) := by
+      have := hgood x
+      rwa [abs_of_nonneg (by linarith [Real.log_lt_log hux0 hux])] at this
+    have key := le_trans hlog (log_sub_le_div_sqrt hux0 hux.le)
+    rw [hT x]
+    have hsx := Real.sqrt_pos.2 hux0
+    have h1 : δ * Real.sqrt (D.uT sd x) ≤ (u - D.uT sd x) / Real.sqrt u := by
+      rw [le_div_iff₀ (mul_pos hsu hsx)] at key
+      rw [le_div_iff₀ hsu]; nlinarith
+    calc min δ 2 * (ev (qF sd) (D.cls (D.tobj x)) * Real.sqrt (D.uT sd x))
+        ≤ δ * (ev (qF sd) (D.cls (D.tobj x)) * Real.sqrt (D.uT sd x)) :=
+          mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
+      _ = ev (qF sd) (D.cls (D.tobj x)) * (δ * Real.sqrt (D.uT sd x)) := by ring
+      _ ≤ ev (qF sd) (D.cls (D.tobj x)) * ((u - D.uT sd x) / Real.sqrt u) :=
+          mul_le_mul_of_nonneg_left h1 hq.le
+      _ = ev (qF sd) (D.cls (D.tobj x)) * (u - D.uT sd x) / Real.sqrt u := by ring
+  · -- `β = -[X]` with `u(X) > u`
+    have hq : 0 < ev (qF sd) (D.cls (D.tobj x)) := D.qv_tobj_pos sd hskew hup x
+    have hφ := D.ev_phiU_tobj hskew hup sd u x
+    simp only [qv] at hφ
+    rw [ev_neg, hφ] at hpos
+    simp only [ev_neg]
+    rw [hφ, neg_mul_neg]
+    have hux : u < D.uT sd x := by nlinarith
+    have hux0 := D.uT_pos sd hskew hup x
+    have hlog : δ ≤ Real.log (D.uT sd x) - Real.log u := by
+      have := hgood x
+      rwa [abs_of_nonpos (by linarith [Real.log_lt_log hu hux]), neg_sub] at this
+    have key := le_trans hlog (log_sub_le_div_sqrt hu hux.le)
+    rw [hT x]
+    have hsx := Real.sqrt_pos.2 hux0
+    have h1 : δ * Real.sqrt (D.uT sd x) ≤ (D.uT sd x - u) / Real.sqrt u := by
+      rw [le_div_iff₀ (mul_pos hsx hsu)] at key
+      rw [le_div_iff₀ hsu]
+      have hsq : Real.sqrt (D.uT sd x) * Real.sqrt (D.uT sd x) = D.uT sd x :=
+        Real.mul_self_sqrt hux0.le
+      nlinarith
+    calc min δ 2 * (ev (qF sd) (D.cls (D.tobj x)) * Real.sqrt (D.uT sd x))
+        ≤ δ * (ev (qF sd) (D.cls (D.tobj x)) * Real.sqrt (D.uT sd x)) :=
+          mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
+      _ = ev (qF sd) (D.cls (D.tobj x)) * (δ * Real.sqrt (D.uT sd x)) := by ring
+      _ ≤ ev (qF sd) (D.cls (D.tobj x)) * ((D.uT sd x - u) / Real.sqrt u) :=
+          mul_le_mul_of_nonneg_left h1 hq.le
+      _ = -(ev (qF sd) (D.cls (D.tobj x)) * (u - D.uT sd x)) / Real.sqrt u := by ring
+  · -- `β = [R]`, `R` regular: AM-GM
+    obtain ⟨hp, hq⟩ := D.perron_regular hskew hup hconn hwild sd i0 hR
+    rw [ev_phiU]
+    set P := ev (pF sd) (D.cls R)
+    set Q := ev (qF sd) (D.cls R)
+    have habs : |P * Q| = (Real.sqrt u * Q) * (-P / Real.sqrt u) := by
+      rw [abs_of_neg (mul_neg_of_neg_of_pos hp hq)]; field_simp
+    have hx : 0 ≤ Real.sqrt u * Q := by positivity
+    have hy : 0 ≤ -P / Real.sqrt u := div_nonneg (by linarith) hsu.le
+    have hamgm : 2 * Real.sqrt |P * Q| ≤ Real.sqrt u * Q + -P / Real.sqrt u := by
+      rw [habs, Real.sqrt_mul hx]
+      nlinarith [sq_nonneg (Real.sqrt (Real.sqrt u * Q) - Real.sqrt (-P / Real.sqrt u)),
+        Real.sq_sqrt hx, Real.sq_sqrt hy]
+    have he : (u * Q - P) / Real.sqrt u = Real.sqrt u * Q + -P / Real.sqrt u := by
+      have hsq : Real.sqrt u * Real.sqrt u = u := Real.mul_self_sqrt hu.le
+      field_simp; nlinarith [hsq]
+    rw [he]
+    calc min δ 2 * Real.sqrt |P * Q| ≤ 2 * Real.sqrt |P * Q| :=
+          mul_le_mul_of_nonneg_right (min_le_right _ _) (Real.sqrt_nonneg _)
+      _ ≤ _ := hamgm
+  · -- `β = -[R]` is not positive
+    exfalso
+    have := D.ev_phiU_regular hskew hup hconn hwild sd hu i0 hR
+    rw [ev_neg] at hpos; linarith
 
 /-- **Lemma `descentbound`.** In the setting of Proposition `descent` (a seed order, the
 functional `ψ = η (φ_u ∘ L)`), if the simple roots of the chamber of `φ_u` have `φ_u`-height at
