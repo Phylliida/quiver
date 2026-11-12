@@ -102,6 +102,16 @@ pub struct Rho {
     pub stats: RhoStats,
 }
 
+impl Drop for Rho {
+    fn drop(&mut self) {
+        crate::prof::count("rho_sign_calls", self.stats.sign_calls);
+        crate::prof::count("rho_snap_hits", self.stats.snap_hits);
+        crate::prof::count("rho_refines", self.stats.refines);
+        crate::prof::count("rho_zero_tests", self.stats.zero_tests);
+        crate::prof::count("rho_final_k_sum", self.k);
+    }
+}
+
 impl Rho {
     /// lo, hi: dyadic rationals (normalized) with h(lo) h(hi) < 0
     pub fn new(h: Poly, lo: &Q, hi: &Q) -> Rho {

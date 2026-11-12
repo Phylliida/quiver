@@ -14,10 +14,9 @@ class Title(Narrated):
         t = T('Is This Quiver Secretly Acyclic?', 54, INK)
         sub = T('deciding mutation-acyclicity, with proof', 30, MUTED).next_to(t, DOWN, buff=0.35)
         line = Line(LEFT * 4, RIGHT * 4, color=GOLD, stroke_width=3).next_to(sub, DOWN, buff=0.4)
-        self.play(FadeIn(t, shift=0.3 * UP), run_time=1.2)
-        self.play(FadeIn(sub), Create(line), run_time=1.0)
-        self.wait(1.6)
-        self.play(FadeOut(VGroup(t, sub, line)), run_time=0.7)
+        self.play(FadeIn(t, shift=0.3 * UP), FadeIn(sub), Create(line), run_time=0.9)
+        self.wait(1.4)
+        self.play(FadeOut(VGroup(t, sub, line)), run_time=0.5)
 
 
 class Hook(Narrated):

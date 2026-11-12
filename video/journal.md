@@ -51,3 +51,7 @@
 - Iteration 2 scenes written & reviewed at 480p; launched final 1080p renders of KeyFact Soundness Miss Strip Toolkit ProofM Stuck Walk Halt. assemble.py ORDER now includes Soundness (after Descent) and Toolkit (after TheoremM).
 - BUG found: Manim (manager.add_sound) drops sounds while skip_animations is set, which happens after a CACHED animation -> random missing narration beats (cut1 in Strip, pq1 in a ql render). Fix: render.sh now passes --disable_caching. Re-rendering ALL scenes final.
 - ~22:10 Iteration 2 DONE: video/quiver_acyclicity_explainer.mp4 now 26:30 (1080p30, soft subs, 477 cues). All 80 beats verified audible (tools/check_audio.py). Silences >3.2 s: title, comp2 pause (3.2 s), end card only.
+
+## Iteration 3 (user: grade each section vs guidelines and iterate)
+- Wrote video/grades.md (rubric M C S K H P A, 0-2 each, /14; round-1 grades + planned fixes).
+- Script: st2-4 now reference example c-vectors; move1 example; miss1b numbers; new pause beats cut2q, pf5q, halt4q.

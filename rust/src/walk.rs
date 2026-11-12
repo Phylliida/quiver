@@ -125,6 +125,11 @@ pub fn descent(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind
             }
         }
         steps += 1;
+        if std::env::var("MA_TRACE").is_ok() && steps % 2000 == 0 {
+            let gb = g.iter().map(|r| max_abs_bits(r)).max().unwrap();
+            let hb = hs.iter().map(|p| max_abs_bits(p)).max().unwrap();
+            eprintln!("descent step {} k {} Gbits {} Hbits {} signs {} snaphits {}", steps, r.k, gb, hb, r.stats.sign_calls, r.stats.snap_hits);
+        }
         if over {
             return (DescentKind::Cap, g);
         }
@@ -195,6 +200,8 @@ pub fn reflect_basis(u: &Mat, g: &Mat, i: usize) -> Mat {
 /// search m in [-m_minus, m_plus] with C_m = (Gamma-coordinates of c^m e_k)_k sign-coherent and satisfying st_ok
 /// (up to a global sign) -> (m, C, eps)
 pub fn certify(od: &mut ExactOrder, g: &Mat, win: (usize, usize)) -> Option<(i64, Mat, Vec<i32>)> {
+    let _t = crate::prof::timer("certify");
+    crate::prof::count("certify_m", (win.0 + win.1 + 1) as u64);
     let gi = int_inverse(g)?;
     let (mp, mm) = win;
     let mut ms: Vec<i64> = vec![0];

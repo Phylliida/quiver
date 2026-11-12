@@ -54,11 +54,11 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) | P mod `smallSeed` (C) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
-| `lem:candidate` | candidate set | — | — |
+| `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS, BDSW) |
 | `lem:scale` | scale of the axis | — | — |
 | `lem:gstar` | `g_* > 0` | — | — |
-| `lem:goods` | good values of `s` | — | — |
-| `lem:descentbound` | descent bound | — | — |
+| `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
+| `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
 | `lem:window` | certificate window | — | — |
 | `alg:bounded` | BoundedDecide | — | — |
 | `lem:sizes` | sizes | — | — |

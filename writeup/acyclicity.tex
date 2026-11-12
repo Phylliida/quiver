@@ -92,6 +92,10 @@ A variant, the \emph{axis walk} (Algorithm~\ref{alg:walk}), is complete. The pro
 A bounded version of the axis walk (Algorithm~\ref{alg:bounded}) halts on every input after at most $T(B)\le(n(1+\beta))^{8n^5}$ operations, where $\beta=\max|b_{ij}|$, and answers correctly (Theorem~\ref{thm:explicit}). Hence mutation-acyclicity is decidable. So is mutation equivalence when one of the two quivers is mutation-acyclic. The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift}.
 \end{theorem*}
 
+\begin{theorem*}[Theorem P: proper orders suffice; Theorem~\ref{thm:P}]
+The closure of every seed order of a mutation-acyclic quiver is its totally proper cyclic ordering in the sense of Fomin--Neville~\cite{FN}. Hence the $n!$ orders of the algorithms can be replaced by the few linear orders whose closure gives every chordless cycle winding number $1$ (oriented) or $0$ (not oriented), and $B$ is not mutation-acyclic if there is no such order (Corollary~\ref{cor:Lambda}). The proof combines Proposition~\ref{prop:seedorder} with Neville's proof of total properness~\cite{Ne}.
+\end{theorem*}
+
 The main new ingredient is a monotonicity property of the transjective component.
 
 \begin{theoremM}[Theorem~\ref{thm:M}]
@@ -123,7 +127,8 @@ Theorem~B$'$ (axis walk) & Proved modulo Theorem~M. The axis walk is \emph{not i
 Correctness of \NO{} & Follows from Theorem~B (resp.\ B$'$, D) for exact arithmetic. The implementation uses $120$-digit floating point. \\
 Theorem~D (decidability, computable runtime bound) & Proved here modulo Theorem~M, with $T(B)\le(n(1+\beta))^{8n^5}$ operations (Theorem~\ref{thm:explicit}). Algorithm~\ref{alg:bounded} is \emph{not implemented}. \\
 Termination of the practical Algorithms~\ref{alg:decide}, \ref{alg:walk} & Proved at Lorentzian orders (Proposition~\ref{prop:lorentz}). Elsewhere, termination is guaranteed only for the bounded variant of Theorem~D. \\
-Conjecture~\ref{conj:P} (only proper cyclic orders) & Open. Holds on all tested instances. \\
+Theorem~P and Corollary~\ref{cor:Lambda} (proper orders suffice) & Proved here from \cite{Ne,FN} and Proposition~\ref{prop:seedorder}. Tested in a prototype; not yet in \code{mutation\_acyclic.py}. \\
+Conjecture~\ref{conj:Pp} ($n$ rotations of one order suffice) & Open. Holds on all tested instances. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -272,7 +277,7 @@ Throughout, $S=\{s_0,\dots,s_n\}$ is a fixed set of $n+1$ positive rationals wit
 \Require skew-symmetric connected $B\in\Z^{n\times n}$, $n\ge3$
 \Ensure $(\YES,Q_\Gamma,\sigma,\Gamma,m,C)$, or \NO, or \UNK
 \State $\mathit{unit}\gets\textbf{false}$; $\mathit{undecided}\gets\textbf{false}$
-\ForAll{linear orders $\sigma$} \Comment{all $n!$; or rotations of proper cyclic orders (Conj.~\ref{conj:P})}
+\ForAll{linear orders $\sigma$} \Comment{all $n!$; or one order per class of $\Lambda(B)$ (Cor.~\ref{cor:Lambda})}
   \State $U\gets U(B,\sigma)$
   \State $\mathit{type}\gets\textsc{Spectral}(U)$
   \If{$\mathit{type}=\textsc{unit}$} $\mathit{unit}\gets\textbf{true}$; \textbf{continue} \EndIf
@@ -366,7 +371,7 @@ Throughout, $S=\{s_0,\dots,s_n\}$ is a fixed set of $n+1$ positive rationals wit
 \item $N_{\max}=5000$ descent steps, and a coefficient cap of $10^{45}$ (outcome \textsc{diverged}, treated as \textsc{timeout}). The certificate window is $|m|\le40$, and \textsc{FiniteSearch} stops at $5000$ classes.
 \item The connectivity test on $Q_\Gamma$ is not performed.
 \end{enumerate}
-The standalone file \code{mutation\_acyclic.py} now implements the bounded algorithm exactly instead (Remark~\ref{rem:exactimpl}). The floating-point version of Algorithms~\ref{alg:decide} and~\ref{alg:walk} is kept as \code{mutation\_acyclic\_float.py}. \code{decide\_proper} restricts the orders to rotations of proper cyclic orders, and reports \NO{} at once if $B$ has no proper cyclic order (Neville's theorem~\cite{Ne}). \code{decide\_any} handles disconnected quivers, and \code{equivalent}$(B_1,B_2)$ compares the acyclic classes when one of the quivers is mutation-acyclic.
+The standalone file \code{mutation\_acyclic.py} now implements the bounded algorithm exactly instead (Remark~\ref{rem:exactimpl}). The floating-point version of Algorithms~\ref{alg:decide} and~\ref{alg:walk} is kept as \code{mutation\_acyclic\_float.py}. \code{decide\_proper} restricts the orders to rotations of cyclic orders in which every vertex is proper at once, and reports \NO{} at once if there is none (Neville's theorem~\cite{Ne}). Corollary~\ref{cor:Lambda} gives a proved version of this restriction. \code{decide\_any} handles disconnected quivers, and \code{equivalent}$(B_1,B_2)$ compares the acyclic classes when one of the quivers is mutation-acyclic.
 \end{remark}
 
 \subsection{Example}\label{sec:example}
@@ -1046,6 +1051,67 @@ Numbers in $\Q(\rho)$ are integer polynomials in $\rho$, and $\rho$ is isolated 
 On all rank-$4$ quivers with $\max|b_{ij}|\le3$ (2277) and all rank-$5$ quivers with $\max|b_{ij}|=1$ (268), the exact implementation gives the same answers and acyclic classes as the floating-point one, and no cap is ever reached. It takes at most $6$\,s per quiver in rank~$4$ and at most $50$\,s in rank~$5$.
 \end{remark}
 
+\section{Proper cyclic orders suffice}\label{sec:proper}
+%======================================================================
+
+We recall the language of cyclically ordered quivers~\cite{FN}. Closing up a linear order $\sigma=(\sigma(1),\dots,\sigma(n))$ of the vertices of a quiver $B$ gives a cyclic ordering $\langle\sigma\rangle$. A \emph{wiggle} transposes two vertices that are adjacent in the cyclic ordering and not joined by an arrow. A vertex $v$ is \emph{proper} for a cyclic ordering if every oriented path $u\to v\to w$ has $u,v,w$ in cyclic order. A wiggle class is \emph{proper} if every vertex is proper for some member of the class~\cite[Def.~5.2]{FN}, and \emph{totally proper} if every member of its proper mutation class is proper~\cite[Def.~14.1]{FN}. For a cycle $(w_0-w_1-\dots-w_k=w_0)$ of the underlying simple graph and a linear order $<$, the \emph{winding number} is
+\[
+\#\{i:\ w_i\to w_{i+1},\ w_i>w_{i+1}\}-\#\{i:\ w_i\leftarrow w_{i+1},\ w_i<w_{i+1}\}.
+\]
+It depends only on the closure of $<$, and it does not change under wiggles, which do not change the relative order of joined vertices. By~\cite[Cor.~14.10]{FN}, in a totally proper cyclic ordering every chordless cycle has winding number $1$ if it is oriented and traversed along its arrows, and $0$ if it is not oriented. Neville proved that every mutation-acyclic quiver has a totally proper cyclic ordering~\cite[Thm.~1.1]{Ne}, and it is unique up to wiggles~\cite[Thm.~14.3]{FN}.
+
+Let $\Lambda(B)$ be the set of linear orders $\lambda$ of the vertices of $B$ such that, for $\langle\lambda\rangle$, every chordless cycle of $B$ has winding number $1$ if it is oriented (traversed along its arrows) and $0$ otherwise.
+
+\begin{theorem}[Theorem P]\label{thm:P}
+Let $B^0$ be acyclic and $t$ a seed of its cluster pattern. Let $\sigma$ be a linear order of the labels such that the matrix $\big(\chi_0(c^t_{\sigma(a)},c^t_{\sigma(b)})\big)_{a,b}$ is upper unitriangular. Every seed order qualifies, by Proposition~\ref{prop:seedorder}(a). Then $\langle\sigma\rangle$ is a totally proper cyclic ordering of $B^t$. In particular $\sigma\in\Lambda(B^t)$.
+\end{theorem}
+
+\begin{proof}
+Let $U_t=C_t^TU_0C_t$, with rows and columns indexed by the labels, so $(U_t)_{vw}=\chi_0(c^t_v,c^t_w)$. Since $B^0=U_0^T-U_0$, Theorem~\ref{thm:STrep}(b) gives $U_t^T-U_t=C_t^TB^0C_t=B^t$. By hypothesis $U_t$, written in the order $\sigma$, is unipotent upper triangular. So, entry by entry, it is the unipotent companion of the linearly ordered quiver $(B^t,\sigma)$ in the sense of~\cite{FN}.
+
+Neville works with the same matrix. He puts $A_{t_0}=U_0+U_0^T$ (the matrix with $2$ on the diagonal and $-|b^0_{vw}|$ off it), $A_t=C_t^TA_{t_0}C_t$~\cite[Def.~2.24]{Ne}, and $U^{\mathrm{Ne}}_t=(A_t-B_t)/2$~\cite[Def.~5.1]{Ne}. His $B_t$ and $C_t$ are ours: principal coefficients, with $b_{vw}>0$ for arrows $v\to w$. Hence
+\[
+U^{\mathrm{Ne}}_t=\tfrac12\,C_t^T\big((U_0+U_0^T)-(U_0^T-U_0)\big)C_t=U_t.
+\]
+By~\cite[Lemma~5.8]{Ne}, $U_t$ is also unipotent upper triangular in a second linear order $<'$. In the proof of~\cite[Thm.~1.1]{Ne}, the closure $\sigma_t$ of $<'$ is shown to be totally proper: $(B^t,\sigma_t)$ is proper~\cite[Lemma~5.11]{Ne}, and proper mutation at any vertex takes it, up to wiggles, to $(B^{t'},\sigma_{t'})$ for the neighbouring seed $t'$.
+
+So $(B^t,\sigma)$ and $(B^t,<')$ have the same unipotent companion, entry by entry. By~\cite[Lemma~4.7]{Ne}, $\langle\sigma\rangle$ and $\sigma_t$ are wiggle equivalent. Total properness is a property of wiggle classes, so $\langle\sigma\rangle$ is totally proper. The last claim is~\cite[Cor.~14.10]{FN}.
+\end{proof}
+
+\begin{remark}[The former Conjecture~P]
+An earlier version of this note conjectured that the Speyer--Thomas order of the $c$-vectors (positives first) is, up to swapping adjacent orthogonal vectors, a rotation of a proper cyclic ordering of $B^t$. Theorem~\ref{thm:P} proves this, and no swaps are needed when properness is understood for wiggle classes as in~\cite{FN}. The positives-first orders of Theorem~\ref{thm:ST}(3) are covered. Their products of reflections equal $\Phi$, so by~\cite{IS} the vectors are, up to sign, the classes of a complete exceptional sequence, and the Gram matrix is upper unitriangular.
+
+We checked numerically, on $990$ random seeds with $n=3,\dots,6$, that the Gram matrix is upper unitriangular in all $1692$ positives-first orders, and that the closure of every seed order is proper (by enumerating its wiggle class) with the winding numbers of Theorem~\ref{thm:P}. A seed order need not close up to a cyclic ordering in which every vertex is proper at once: depending on $n$, between $3\%$ and $18\%$ of the sampled seed orders failed this stronger test. Each of their wiggle classes did contain such an ordering. Neville mentions an independent proof of~\cite[Thm.~1.1]{Ne} by H.~Thomas, using categorification, which we have not seen.
+\end{remark}
+
+\begin{lemma}\label{lem:swap}
+Let $\sigma$ be a seed order of $t$, and let $\sigma'$ be obtained by exchanging two adjacent labels $\sigma(a),\sigma(a+1)$ that are not joined by an arrow of $B^t$. Then $\sigma'$ satisfies (a)--(c) of Proposition~\ref{prop:seedorder}, with $w'_b=c^t_{\sigma'(b)}$.
+\end{lemma}
+
+\begin{proof}
+By (a) for $\sigma$, $\chi_0(w_a,w_{a+1})=U(B^t,\sigma)_{a,a+1}=-b^t_{\sigma(a)\sigma(a+1)}=0$, and $\chi_0(w_{a+1},w_a)=0$. So the Gram matrix in the order $\sigma'$ is obtained from the one in the order $\sigma$ by exchanging rows and columns $a$ and $a+1$. It is again unipotent upper triangular, and it equals $U(B^t,\sigma')$, which is (a). For (b), all other pairs keep their relative order, and for the exchanged pair the relevant entry of the companion is $0$, which \textsc{StOk} allows in every case. Property (c) does not depend on the order.
+\end{proof}
+
+From now on we call every order with properties (a)--(c) a seed order of $t$, with transport map $e_a\mapsto w_a$. The proofs of Theorems~B$'$ and~D, and of the results they use, use a seed order only through (a)--(c), its transport map, and the fact that the $w_a$ are the $c$-vectors of $t$.
+
+\begin{corollary}\label{cor:Lambda}
+Let $B$ be connected and not acyclic, with $n\ge3$. If $\Lambda(B)=\emptyset$, then $B$ is not mutation-acyclic. Exchanging adjacent vertices that are not joined by an arrow maps $\Lambda(B)$ to itself. Theorems~B$'$, D and~\ref{thm:explicit} remain true when Algorithms~\ref{alg:walk} and~\ref{alg:bounded} try only one order from each class of $\Lambda(B)$ under such exchanges, instead of all $n!$ orders.
+\end{corollary}
+
+\begin{proof}
+Such an exchange is a wiggle of the closure, so it preserves winding numbers and maps $\Lambda(B)$ to itself. Suppose $B$ is mutation-acyclic. The completeness proofs of Theorems~B$'$ and~D use a seed $t$ of the cluster pattern of an acyclic quiver with $B^t\cong B$, and a seed order $\sigma$ of $t$. After relabelling, $B^t=B$. By Theorem~\ref{thm:P}, $\sigma\in\Lambda(B)$. The representative $\lambda$ of its class is obtained from $\sigma$ by exchanges as in Lemma~\ref{lem:swap}, so $\lambda$ is a seed order of $t$ too, and the completeness proofs apply verbatim at $\lambda$. Soundness does not depend on the orders tried, and the runtime bound only decreases. If $\Lambda(B)=\emptyset$, there is no seed order, so $B$ is not mutation-acyclic.
+\end{proof}
+
+\begin{remark}[Computing $\Lambda(B)$]
+An element of $\Lambda(B)$ can be constructed efficiently from a spanning set of chordless cycles~\cite[Thm.~2.16, Alg.~14.12]{FN}. For small $n$ it is simpler to enumerate the $(n-1)!$ cyclic orderings and test the winding numbers of all chordless cycles, which costs nothing next to one descent. On our rank-$4$ test sets (Section~\ref{sec:validation}), $\Lambda(B)$ has $4$, $5$ or $6$ classes instead of $24$ orders, and it is empty for $66$ of the $366$ non-acyclic connected quivers, which are therefore not mutation-acyclic without any descent.
+\end{remark}
+
+\begin{conjecture}[$n$ rotations suffice]\label{conj:Pp}
+If $B$ is mutation-acyclic and $\lambda\in\Lambda(B)$, then some rotation of $\lambda$ lies in the class of a seed order.
+\end{conjecture}
+
+A rotation of $\lambda$ has the same closure, so it lies in $\Lambda(B)$. Rotations of one order need not meet every class of $\Lambda(B)$. For the path $a\to b\to c$, the rotations of $(a,b,c)$ miss the class of $(c,b,a)$. So Conjecture~\ref{conj:Pp} does not follow formally from Theorem~\ref{thm:P}. A prototype that runs \code{mutation\_acyclic.py} only at the $n$ rotations of the first element of $\Lambda(B)$ agrees with the full search on all $419$ quivers of the self-test and rank-$4$ sets of Section~\ref{sec:validation}. It is $40$ to $65$ times faster there. RANK5PLACEHOLDER
+
 %======================================================================
 \section{Computational validation}\label{sec:validation}
 %======================================================================
@@ -1101,19 +1167,13 @@ by the sign rule of \textsc{Spectral} (which gives $\kappa_+\kappa_-(1-\rho)\chi
 When the symmetrized companion has two or more negative directions, the uncapped descent of Algorithm~\ref{alg:decide} need not terminate at orders that are not seed orders. Decidability is nevertheless guaranteed by the bounded variant (Theorem~\ref{thm:decidable}), whose caps are proved sufficient. The practical caps are not. The implementation reports \UNK{} when a cap is hit. In the final test runs (Section~\ref{sec:validation}) this never happened.
 
 \subsection{Proper cyclic orders}
-Call an order \emph{certifying} if \textsc{Certify} succeeds there. All $n!$ orders are tried, but in practice far fewer seem to be needed.
-
-\begin{conjecture}[Proper orders suffice]\label{conj:P}
-If $B$ is mutation-acyclic, then some linearization (rotation) of a proper cyclic ordering of $B$ in the sense of Fomin--Neville~\cite{FN} is a certifying order for Algorithm~\ref{alg:decide}. More precisely, for every seed $t$, the Speyer--Thomas order of its $c$-vectors (positives first) is, up to swapping adjacent orthogonal vectors, a rotation of a proper cyclic ordering of $B^t$.
-\end{conjecture}
-
-By Neville's theorem~\cite{Ne}, mutation-acyclic quivers are totally proper. So a quiver without a proper cyclic ordering is rigorously not mutation-acyclic, and \code{decide\_proper} uses this. Conjecture~\ref{conj:P} would reduce the $n!$ orders to $n$ times the number of proper cyclic orderings. The totally proper ordering is unique up to wiggles~\cite{FN}, and \cite{FN} give an efficient algorithm for a candidate, but we have not used it. In all rank-$4$ tests, \code{decide\_proper} and \code{decide} gave identical answers.
+Theorem~\ref{thm:P} and Corollary~\ref{cor:Lambda} (Section~\ref{sec:proper}) replace the $n!$ orders by one order from each class of $\Lambda(B)$. Conjecture~\ref{conj:Pp} would reduce this further, to $n$ orders.
 
 \subsection{Floating point}
 \NO{} answers of the implementation use $120$-digit floating point for eigenvectors and height comparisons. A rigorous version would use interval arithmetic or exact real algebraic numbers; $\rho$ is algebraic of degree at most $n$. \YES{} answers are always certified exactly.
 
 \subsection{Complexity}
-Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. In practice the cost is dominated by the $n!$ orders. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
+Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. In practice the cost is dominated by the $n!$ orders, which Corollary~\ref{cor:Lambda} reduces to the classes of $\Lambda(B)$. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
 
 \subsection{Braid orbits}
 Separately, \code{docs/note-braid-orbit-acyclic.md} contains a proof sketch that two acyclic quivers whose companions lie in one $B_n^{\pm}$-orbit are reflection equivalent. Hence the braid orbit of the totally proper companion would be a complete invariant among mutation-acyclic quivers. This is not used here.

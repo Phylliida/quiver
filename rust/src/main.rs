@@ -27,7 +27,9 @@ Decide whether a quiver is mutation-acyclic (exact arithmetic, always terminates
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    std::process::exit(run(args));
+    let rc = run(args);
+    mutation_acyclic::prof::dump();
+    std::process::exit(rc);
 }
 
 fn run(args: Vec<String>) -> i32 {

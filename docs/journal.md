@@ -1347,3 +1347,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: Lorentz.lean (Prop lorentz, no axioms beyond Lean's). Committing.
 - NEXT: §6 elementary lemmas: candidate (trace bound at seed orders), goods (pigeonhole mod ell), descentbound (counting),
   window (existence of m0 via Perron limits), sizes (a)-(d), Liouville. Explicit runtime theorem = out of scope (cost model).
+- DONE: Bounds.lean: candidate, goods, card_wpos_le, descent_steps_le, DerivedModel.descentbound. Committing.
+- NEXT: sizes (a)-(c) (U^{-1} entry bound, |c_ij| <= A^n, adjugate via det_le, candidate weights), Liouville (general monic g),
+  lower (a) (eigenvalue bound via row sums), window (extract from certexists), heights (first part, sinh inequality).

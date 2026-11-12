@@ -38,3 +38,8 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   cycles; brute force over (n-1)! cyclic orders is negligible vs descents. None => NO.
 - Numerics script: scratchpad/conjP_check.py (seed order from X = C^T U0 C, FN-properness via wiggle-class BFS, winding,
   positives-first ST orders unitriangular?).
+- CORRECTION: "n rotations of one tau" is NOT implied by wiggle equivalence: path a-b-c, tau=(a,b,c): rotations give 3 of the
+  4 acyclic orientations; (c,b,a) has closure wiggle-equivalent to <tau> but is not ~ (adjacent unjoined swaps) a rotation of
+  tau. Provable reduction: candidates = all linear orders lambda with <lambda> having the prescribed winding numbers,
+  one per acyclic orientation O(lambda) (= class under adjacent unjoined swaps; algorithm invariant by Lemma swap).
+  "n rotations suffice" = new conjecture P' (all 419 rank-4 tests + rank-5 so far agree). Measuring candidate-set sizes.

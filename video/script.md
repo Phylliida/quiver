@@ -66,11 +66,11 @@ V: Three condition cards appear one at a time.
 
 N[st1]: Speyer and Thomas went further. They found exactly which lists of vectors are the c-vectors of a seed reachable from Q zero. There are three conditions, and each can be checked with integer arithmetic.
 
-N[st2]: One. Each vector is a real root of Q zero. Concretely, you can reach it from a standard basis vector by a chain of reflections, which we will define in a moment.
+N[st2]: One. Each vector is a real root of Q zero. Concretely, you can reach it from a standard basis vector by a chain of reflections, which we will define in a moment. In our example, six, two, one comes from e three by two reflections.
 
-N[st3]: Two. Any two vectors of the same sign have non-positive pairing.
+N[st3]: Two. Any two vectors of the same sign have non-positive pairing. Our two negative vectors pair to minus two.
 
-N[st4]: Three. List the positive vectors first and the negative ones after. Then the product of their reflections, in that order, equals one fixed element, called the Coxeter element.
+N[st4]: Three. List the positive vectors first and the negative ones after. Then the product of their reflections, in that order, equals one fixed element, called the Coxeter element. Here, six, two, one first, then minus e one, then minus e two, works.
 
 N[st5]: And once you have the c-vectors, a formula of Nakanishi and Zelevinsky recovers the exchange matrix: B of the seed equals C transpose, times B zero, times C.
 
@@ -116,7 +116,7 @@ V: On screen: "find a basis Γ in which U looks acyclic ⇒ receipt = Γ-coordin
 
 V: The symmetric matrix U + Uᵀ. A root v and the reflection formula. One basis vector is replaced by its reflection in another.
 
-N[move1]: Which changes of basis are allowed? Reflections. Add U to its transpose to get a symmetric pairing. For any vector v whose pairing with itself is two, reflecting in v sends x to x minus the pairing of v and x, times v. Reflections keep the integer lattice and the pairing. Our basic move replaces one basis vector by its reflection in another.
+N[move1]: Which changes of basis are allowed? Reflections. Add U to its transpose to get a symmetric pairing. For any vector v whose pairing with itself is two, reflecting in v sends x to x minus the pairing of v and x, times v. Reflections keep the integer lattice and the pairing. Our basic move replaces one basis vector by its reflection in another. For example, gamma two and gamma three pair to ten, so reflecting gamma three in gamma two subtracts ten copies of gamma two.
 
 N[move2]: There is one more character. Multiply the reflections in the standard basis vectors, in order. The product is the Coxeter matrix, c equals minus U inverse times U transpose. Single reflections preserve only the symmetric pairing. The Coxeter element also preserves U itself, the part that remembers which way the arrows point.
 
@@ -184,7 +184,7 @@ N[alg2]: For this to be a real decision procedure, three things must hold. A yes
 
 N[miss1]: Suppose your quiver really is mutation-acyclic. We need at least one ordering that produces a receipt. The natural candidate is the Speyer-Thomas ordering of its c-vectors; call it a seed order. At a seed order, the companion is Q zero's Euler form in disguise. So we can translate everything back into Q zero's world: the lattice, the reflections, the Coxeter element, and the axis.
 
-N[miss1b]: Concretely, send each standard basis vector e a to the c-vector w a. Because U is the Euler form on the c-vectors, this map turns U into Q zero's Euler form, reflections into reflections, and our c into Q zero's Coxeter transformation. The eigenvectors computed from B go to Q zero's eigenvectors, so our axis becomes Q zero's own axis, with the parameter rescaled.
+N[miss1b]: Concretely, send each standard basis vector e a to the c-vector w a; in our example, e one goes to twelve, six, one. Because U is the Euler form on the c-vectors, this map turns U into Q zero's Euler matrix, reflections into reflections, and our c into Q zero's Coxeter transformation. The eigenvectors computed from B go to Q zero's eigenvectors, so our axis becomes Q zero's own axis, with the parameter rescaled.
 
 N[miss2]: Three things must go right there. The descent must not get stuck. It must stop. And the chamber where it stops must be one of the special golden ones. The third is the heart of the matter.
 
@@ -209,6 +209,8 @@ V: A vertical cutoff sweeps through the strip. The roots with u below the cutoff
 N[cut1]: Here is the translation. The axis function at parameter u is positive on exactly the strip roots whose u-value is below u, together with all the roots that live off the strip. So walking along the axis is the same as sliding a cutoff through the strip.
 
 N[cut1b]: Here is why. On a strip root X, the axis function at u equals q of X times u minus u of X. Since q is positive on the strip, that is positive exactly when u of X is below u. And every regular root off the strip has p negative and q positive, so the axis function is positive there for every u.
+
+N[cut2q]: So when does the chamber at a point of the axis give an acyclic quiver? Look at the arrows that cross the cutoff, and make a guess. [PAUSE 3]
 
 N[cut2]: The chamber at that point gives an acyclic quiver exactly when the lit region is closed under arrows: no arrow leaves it. A region like that is called a slice. A slice is a copy of an acyclic quiver, obtained from Q zero by reflecting at sinks and sources.
 
@@ -246,7 +248,9 @@ N[pf4]: Step one. Let k be the largest number such that a map from A to tau to t
 
 N[pf4b]: Could the maps from A to B prime form a space of dimension m, at least two? Then A and B prime generate a copy of the derived category of the m-Kronecker quiver. Its preprojective representations give infinitely many objects E j, all receiving maps from A, whose vectors follow the recursion: E j plus one equals m times E j, minus E j minus one. In the p q plane they lie on rays through the line B prime minus t times A. When u of B prime is at least u of A, that line misses the second quadrant and crosses the empty one, so every E j is in the strip or in the shifted strip. Infinitely many in the strip would keep u above u of B prime, yet they march to the right, where u goes to zero. Infinitely many in the shifted strip would, by Serre duality, march left, where u goes to infinity. Both are impossible, so m equals one.
 
-N[pf5]: Step two. Complete the single map from A to B prime to a triangle, A to B prime to Z. Then Z is exceptional, its vector is B prime minus A, and B prime maps to it nontrivially, so by the toolkit Z lies on the strip, among the regular representations, or on the shifted strip. Regular would put B prime minus A in the second quadrant: p dropped and q grew, so u of B prime would be less than u of A. Not allowed. So either Z is in the strip, or Z is D shifted with D in the strip, and rotating the triangle gives D to A to B prime. Either way we get three strip objects in a triangle. The middle vector is the sum of the outer two, so its u-value lies between theirs, and the ratio between the outer two is at least v.
+N[pf5q]: Step two. Complete the single map from A to B prime to a triangle, A to B prime to Z. Its vector is B prime minus A. Where in the p q plane can Z live? [PAUSE 3]
+
+N[pf5]: Z is exceptional, and B prime maps to it nontrivially, so by the toolkit Z lies on the strip, among the regular representations, or on the shifted strip. Regular would put B prime minus A in the second quadrant: p dropped and q grew, so u of B prime would be less than u of A. Not allowed. So either Z is in the strip, or Z is D shifted with D in the strip, and rotating the triangle gives D to A to B prime. Either way we get three strip objects in a triangle. The middle vector is the sum of the outer two, so its u-value lies between theirs, and the ratio between the outer two is at least v.
 
 N[pf6]: Step three. Call the three objects Z one, Z two, Z three. The map from Z three to Z one shifted is nonzero, because the middle object is indecomposable. By Serre duality that is a nonzero map from Z one to tau Z three, which is the same as a map from tau inverse Z one to Z three. That is a new violation, and since tau inverse divides u by rho squared, its ratio is at least rho squared times v. The meter jumps, again and again, until it breaks the ceiling. So there are no violations, and Theorem M holds.
 
@@ -284,7 +288,9 @@ N[halt2]: There are n factorial orderings, so that loop is finite. The acyclic q
 
 N[halt3]: Next, the descent. At a safe target point, every simple root of the target chamber has height at least some explicit positive number. That number comes from a Liouville-type inequality: a nonzero algebraic integer whose conjugates are all bounded cannot be too close to zero. Every root met on the way is a non-negative combination of those simple roots, with height below the starting height. Only finitely many roots fit, so the descent has a step limit. The walk along the axis needs at most n plus one chambers, because each period has n walls. And far out along the powers of c, the signs of the candidate c-vectors stop changing, so only a bounded window of powers needs checking.
 
-N[halt4]: Here is the key point. These limits are proved to be large enough at the seed order, the one place where the proof needs the search to succeed. Anywhere else, hitting a limit and giving up does no harm, because a yes never depends on the limits. So the program never needs to answer unknown. If some ordering produces a receipt, it says yes. If none does, then no receipt exists, and it says no.
+N[halt4q]: Here is the key point. These limits are proved to be large enough only at the seed order. So why is it safe to give up whenever a limit is hit somewhere else? [PAUSE 3]
+
+N[halt4]: Because a yes never depends on the limits: a receipt is checked exactly, however it was found. And at the seed order, the one place where the proof needs the search to succeed, the limits are big enough. So the program never needs to answer unknown. If some ordering produces a receipt, it says yes. If none does, then no receipt exists, and it says no.
 
 N[halt5]: Multiplying the limits gives an explicit bound: n times one plus beta, raised to the power eight n to the fifth, where beta is the largest arrow count. For three vertices with single arrows, that is about ten to the fifteen hundred steps. Astronomical, but finite, and finite is all that decidability needs. The program runs this bounded version in exact arithmetic, with no floating point, and in practice it is quick: our four-vertex quiver takes about a second.
 

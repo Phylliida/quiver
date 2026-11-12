@@ -77,6 +77,20 @@ impl Q {
     pub fn new(n: Z, d: Z) -> Q {
         assert!(!d.is_zero(), "division by zero");
         let (n, d) = if is_neg(&d) { (-n, -d) } else { (n, d) };
+        if n.is_zero() {
+            return Q { n, d: Z::one() };
+        }
+        // fast path: a power of two on either side (num-bigint's binary gcd takes O(bits) passes there)
+        let tzd = d.trailing_zeros().unwrap_or(0);
+        if d.bits() == tzd + 1 {
+            let s = tzd.min(n.trailing_zeros().unwrap_or(0));
+            return if s == 0 { Q { n, d } } else { Q { n: n >> s, d: d >> s } };
+        }
+        let tzn = n.trailing_zeros().unwrap_or(0);
+        if n.bits() == tzn + 1 {
+            let s = tzn.min(tzd);
+            return if s == 0 { Q { n, d } } else { Q { n: n >> s, d: d >> s } };
+        }
         let g = n.gcd(&d);
         if g.is_one() {
             Q { n, d }

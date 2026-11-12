@@ -42,3 +42,4 @@ import QuiverMutation.Walk
 import QuiverMutation.Q1Axis
 import QuiverMutation.TheoremBp
 import QuiverMutation.Lorentz
+import QuiverMutation.Bounds

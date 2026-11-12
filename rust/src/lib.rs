@@ -15,6 +15,7 @@
 pub mod arith;
 pub mod json;
 pub mod order;
+pub mod prof;
 pub mod quiver;
 pub mod rho;
 pub mod verify;
@@ -314,7 +315,13 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
         if let Some(p) = progress.as_mut() {
             p(st[0] as usize, total);
         }
-        let mut od = ExactOrder::new(b, &o);
+        if st[0] > 1 {
+            prof::dump_tag(&format!("before order #{} {:?}", st[0], o));
+        }
+        let mut od = {
+            let _t = prof::timer("order_new");
+            ExactOrder::new(b, &o)
+        };
         match od.typ {
             OrderType::Unit => {
                 st[1] += 1;
@@ -327,8 +334,15 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
             }
             OrderType::Wild => st[3] += 1,
         }
-        for s in od.grid() {
-            let (kind, g) = descent(&mut od, &s, &n_cap, &e_cap);
+        let grid = {
+            let _t = prof::timer("grid");
+            od.grid()
+        };
+        for s in grid {
+            let (kind, g) = {
+                let _t = prof::timer("descent");
+                descent(&mut od, &s, &n_cap, &e_cap)
+            };
             st[4] += 1;
             st[match kind {
                 DescentKind::Obtuse => 5,
@@ -339,7 +353,16 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
             if kind != DescentKind::Obtuse {
                 continue;
             }
-            if let Some(mut cert) = walk(&mut od, &g, &s) {
+            let wr = {
+                let _t = prof::timer("walk");
+                walk(&mut od, &g, &s)
+            };
+            if let Some(od_r) = od.r.as_ref() {
+                prof::count("sign_calls", 0);
+                let _ = od_r;
+            }
+            if let Some(mut cert) = wr {
+                let _t = prof::timer("mutation_path");
                 match mutation_path(b, &cert.order, &cert.c_vectors) {
                     Ok((path, end)) => {
                         cert.path = path;
@@ -353,7 +376,11 @@ fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMu
         }
     }
     if unit && beta <= z(2) {
-        if let Some((path, acyclic)) = finite_search(b) {
+        let fs = {
+            let _t = prof::timer("finite_search");
+            finite_search(b)
+        };
+        if let Some((path, acyclic)) = fs {
             return mk(
                 "YES",
                 "finite mutation class with an acyclic quiver".into(),
@@ -380,6 +407,7 @@ pub fn decide(b: &Mat, orders: &Orders, verify: bool, mut progress: Option<Progr
     let comps = components(b);
     let check = |bc: &Mat, r: &mut DecideResult| -> Result<(), String> {
         if verify && r.yes() {
+            let _t = prof::timer("verify");
             let (ok, msg) = verify::verify_certificate(bc, r.certificate.as_ref().unwrap());
             if !ok {
                 return Err(format!("certificate check failed: {}", msg));

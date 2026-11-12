@@ -470,6 +470,7 @@ impl ExactOrder {
         if let Some(g) = self.gel.get(&direction) {
             return g.clone();
         }
+        let _t = crate::prof::timer("gelfand");
         let n = self.n;
         let (mm, lam) = if direction > 0 { (&self.c, &self.lp) } else { (&self.ci, &self.lm) };
         let r = self.r.as_mut().unwrap();
@@ -551,7 +552,8 @@ impl ExactOrder {
     /// None if some needed quantity vanishes (this never happens at a seed order)
     pub fn window(&mut self, g: &Mat) -> Option<(usize, usize)> {
         let n = self.n;
-        let gi = int_inverse(g)?;
+        let _t = crate::prof::timer("window");
+        let gi = { let _t4 = crate::prof::timer("int_inverse"); int_inverse(g)? };
         let git = transpose(&gi);
         let mut norm_git: Option<Z> = None;
         for row in &git {
@@ -587,6 +589,7 @@ impl ExactOrder {
             for k in 0..n {
                 den = padd(&den, &pmul(&lam[k], &y[k]));
             }
+            let _t3 = crate::prof::timer("window_abs");
             let den_lo = r.abs_lo(&den);
             let den_hi = r.abs_hi(&den);
             let mut wmin: Option<Q> = None;
@@ -597,6 +600,8 @@ impl ExactOrder {
                 }
             }
             let wmin = wmin.unwrap();
+            drop(_t3);
+            let _t5 = crate::prof::timer("window_kloop");
             let ratio = r.lo().div(&gel.theta);
             let mut mdir = 0usize;
             let pre = norm_git.rmul(&gel.kb).rmul(&gel.c);
@@ -615,7 +620,8 @@ impl ExactOrder {
                         rk = Some(v);
                     }
                 }
-                let uk = pre.rmul(&rk.unwrap());
+                let uk = { let _t6 = crate::prof::timer("uk"); pre.rmul(&rk.unwrap()) };
+                let _t2 = crate::prof::timer("steps_above");
                 mdir = mdir.max(steps_above(&lk, &uk, &ratio));
             }
             out[di] = mdir;

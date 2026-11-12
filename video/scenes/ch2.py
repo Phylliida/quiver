@@ -70,12 +70,23 @@ class CVectors(Narrated):
         panel(m, below=hist, buff=0.8)
         for k in range(3):
             hdr[k].next_to(m.get_columns()[k], UP, buff=0.25)
-        # highlight the frozen arrows of one vertex
+        # tally vertex 3's arrows to the frozen copies, one entry at a time
         k0 = 2
-        frz = [cur.edges[(k0, j)] for j in (3, 4, 5) if (k0, j) in cur.edges]
-        self.play(*[Indicate(a, color=VCOL[k0]) for a in frz], run_time=1.2)
-        self.play(FadeIn(hdr), Write(m), run_time=1.6)
-        self.wait(2.0)
+        self.play(FadeIn(hdr), FadeIn(m.get_brackets()), run_time=0.6)
+        ents = m.get_entries()
+        for i in range(3):
+            key = (k0, 3 + i)
+            anims = [FadeIn(ents[i * 3 + k0], scale=1.4)]
+            if key in cur.edges:
+                anims += [Indicate(cur.edges[key], color=VCOL[k0], scale_factor=1.05),
+                          Indicate(cur.weights[key], color=VCOL[k0], scale_factor=1.6)]
+            self.play(*anims, run_time=0.9)
+            self.wait(0.4)
+        sgn = panel(T("arrow from i' into k counts +, out of k counts −", 22, MUTED), below=m, buff=0.25)
+        self.play(FadeIn(sgn), run_time=0.5)
+        self.play(*[FadeIn(ents[i * 3 + k]) for i in range(3) for k in range(3) if k != k0], run_time=0.8)
+        self.wait(0.8)
+        self.play(FadeOut(sgn), run_time=0.3)
         sc = panel(VGroup(T('sign-coherent:', 26), T('all ≥ 0', 26, POS), T('or all ≤ 0', 26, NEG)).arrange(
             RIGHT, buff=0.2), below=m, buff=0.5)
         self.play(FadeIn(sc), run_time=0.8)
@@ -88,39 +99,59 @@ class CVectors(Narrated):
 class SpeyerThomas(Narrated):
     def construct(self):
         end = self.say('st1')
-        hdr = T('Speyer–Thomas: which vectors are c-vectors?', 34, INK).to_edge(UP, buff=0.5)
+        hdr = T('Speyer–Thomas: which vectors are c-vectors?', 34, INK).to_edge(UP, buff=0.45)
         self.play(FadeIn(hdr), run_time=0.8)
-        sub = T('three conditions, all checkable with integers', 26, MUTED).next_to(hdr, DOWN, buff=0.2)
-        self.play(FadeIn(sub), run_time=0.6)
+        ex_t = T('our example (from the last scene):', 22, MUTED)
+        cvs = VGroup(M(r'c_1 = (-1,0,0)', 32, NEG), M(r'c_2 = (0,-1,0)', 32, NEG), M(r'c_3 = (6,2,1)', 32, POS)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.15)
+        exg = VGroup(ex_t, cvs).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        panel(exg, y=2.0)
+        self.play(FadeIn(exg), run_time=0.8)
         self.until(end)
 
-        def card(num, body, w=12.4):
+        def card(num, title, formula, y):
             n_ = T(num, 34, GOLD)
-            inner = VGroup(n_, body).arrange(RIGHT, buff=0.45)
-            box = RoundedRectangle(width=w, height=inner.height + 0.45, corner_radius=0.18, stroke_color=WALL,
-                                   fill_opacity=0)
-            inner.move_to(box).align_to(box, LEFT).shift(RIGHT * 0.35)
-            return VGroup(box, inner)
-        c1 = card('1', VGroup(T('each vector is a real root of Q₀:', 28),
-                              M(r'e_i \xrightarrow{\ \text{reflections}\ } v', 34)).arrange(RIGHT, buff=0.35))
-        c2 = card('2', VGroup(T('same sign  ⇒', 28), M(r'(v_i, v_j) \le 0', 36)).arrange(RIGHT, buff=0.3))
-        c3 = card('3', VGroup(T('positives first, then negatives:', 28),
-                              VGroup(M(r's_{v_1} s_{v_2}\cdots s_{v_n} = s_1 s_2\cdots s_n', 34),
-                                     T('(the Coxeter element)', 22, MUTED)).arrange(RIGHT, buff=0.3)).arrange(
-                                         DOWN, aligned_edge=LEFT, buff=0.15))
-        cards = VGroup(c1, c2, c3).arrange(DOWN, buff=0.3).next_to(sub, DOWN, buff=0.45)
-        for bid, c in zip(['st2', 'st3', 'st4'], cards):
-            end = self.say(bid)
-            self.play(FadeIn(c, shift=0.2 * RIGHT), run_time=0.8)
-            self.until(end)
+            body = VGroup(T(title, 28), formula).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+            g = VGroup(n_, body).arrange(RIGHT, buff=0.4, aligned_edge=UP)
+            g.move_to([0, y, 0]).align_to([-6.6, 0, 0], LEFT)
+            return g
+        c1 = card('1', 'each vector is a real root of Q₀', M(r'e_i \xrightarrow{\text{reflections}} v', 34), 1.6)
+        c2 = card('2', 'same sign  ⇒  pairing ≤ 0', M(r'(v_i, v_j) \le 0', 34), -0.1)
+        c3 = card('3', 'positives first, then negatives:', M(r's_{v_1}\cdots s_{v_n} = s_1 s_2 \cdots s_n', 34), -1.8)
+
+        end = self.say('st2')
+        self.play(FadeIn(c1, shift=0.1 * RIGHT), run_time=0.8)
+        self.wait(5.5)
+        chain = VGroup(M('e_3', 32), M(r'\xrightarrow{s_2}', 32), M('(0,2,1)', 32), M(r'\xrightarrow{s_1}', 32),
+                       M('(6,2,1)', 32, POS)).arrange(RIGHT, buff=0.15)
+        panel(chain, below=exg, buff=0.5)
+        self.play(LaggedStart(*[FadeIn(x) for x in chain], lag_ratio=0.3), run_time=1.6)
+        self.until(end)
+
+        end = self.say('st3')
+        self.play(FadeIn(c2, shift=0.1 * RIGHT), run_time=0.8)
+        self.wait(2.5)
+        pr = panel(M(r'(c_1, c_2) = -2 \le 0\ \checkmark', 32, NEG), below=chain, buff=0.35)
+        self.play(FadeIn(pr), run_time=0.7)
+        self.until(end)
+
+        end = self.say('st4')
+        self.play(FadeIn(c3, shift=0.1 * RIGHT), run_time=0.8)
+        cox = T('(the Coxeter element)', 22, MUTED).next_to(c3, DOWN, buff=0.1).align_to(c3[1], LEFT)
+        self.play(FadeIn(cox), run_time=0.5)
+        self.wait(6.0)
+        od = panel(M(r's_{c_3}\, s_{c_1}\, s_{c_2} = s_1 s_2 s_3\ \checkmark', 32, POS), below=pr, buff=0.35)
+        self.play(FadeIn(od), run_time=0.7)
+        self.until(end)
 
         end = self.say('st5')
-        nz = VGroup(T('Nakanishi–Zelevinsky:', 28, MUTED), M(r'B_t \;=\; C^{\mathsf T}\, B_0\, C', 44, GOLD)).arrange(
-            RIGHT, buff=0.4).next_to(cards, DOWN, buff=0.45)
-        self.play(FadeIn(nz[0]), run_time=0.6)
-        self.play(Write(nz[1]), run_time=1.6)
-        cap = T('columns of C = the c-vectors', 22, MUTED).next_to(nz, DOWN, buff=0.15)
-        self.play(FadeIn(cap), run_time=0.5)
+        self.play(FadeOut(VGroup(chain, pr, od, cox)), run_time=0.4)
+        nz = VGroup(T('Nakanishi–Zelevinsky:', 28, MUTED), M(r'B_t = C^{\mathsf T} B_0\, C', 44, GOLD)).arrange(RIGHT, buff=0.4)
+        nz.move_to(DOWN * 3.1)
+        self.play(FadeIn(nz[0]), Write(nz[1]), run_time=1.6)
+        cap = panel(VGroup(T('columns of C = the c-vectors', 24, MUTED), T('⇒ the exchange matrix of that seed', 24, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.1), below=exg, buff=0.6)
+        self.play(FadeIn(cap), run_time=0.6)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
 
