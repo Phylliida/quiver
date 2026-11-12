@@ -299,7 +299,6 @@ pub fn reflect_basis(u: &Mat, g: &Mat, i: usize) -> Mat {
 /// search m in [-m_minus, m_plus] with C_m = (Gamma-coordinates of c^m e_k)_k sign-coherent and satisfying st_ok
 /// (up to a global sign) -> (m, C, eps)
 pub fn certify(od: &mut ExactOrder, gi: &Mat, win: (usize, usize)) -> Option<(i64, Mat, Vec<i32>)> {
-    let _t = crate::prof::timer("certify");
     let (mp, mm) = win;
     let mut ms: Vec<i64> = vec![0];
     for m in 1..=mp.max(mm) {
@@ -310,6 +309,12 @@ pub fn certify(od: &mut ExactOrder, gi: &Mat, win: (usize, usize)) -> Option<(i6
             ms.push(-(m as i64));
         }
     }
+    certify_at(od, gi, &ms)
+}
+
+/// the first m in `ms` with C_m = (c^m)^T Gi sign-coherent and satisfying st_ok up to a global sign -> (m, C, eps)
+pub fn certify_at(od: &mut ExactOrder, gi: &Mat, ms: &[i64]) -> Option<(i64, Mat, Vec<i32>)> {
+    let _t = crate::prof::timer("certify");
     let n = od.n;
     // machine-word copy of Gi when it fits (checked: |entries| < 2^62, so n <= 6 products sum below 2^127)
     let small = |m: &Mat| -> Option<Vec<i64>> {
@@ -325,7 +330,7 @@ pub fn certify(od: &mut ExactOrder, gi: &Mat, win: (usize, usize)) -> Option<(i6
         Some(v)
     };
     let gis = if n <= 6 { small(gi) } else { None };
-    for m in ms {
+    for &m in ms {
         let pm = od.power(m);
         // row r of C = (column r of c^m)^T Gi ; stop at the first row that is not sign-coherent
         let mut eps: Vec<i32> = Vec::with_capacity(n);

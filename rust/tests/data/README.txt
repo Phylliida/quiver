@@ -12,5 +12,11 @@ format plus scheduler stats; compare with ../cmp_full.py, or run all of them wit
     cases_skip   v619 + r5b with MA_AUTO_SKIP=vortex,sub3,comb (reaches c-vector certificates, finite search, R2)
     cases_late   3035 quivers with MA_AUTO_LATE=0 MA_AUTO_SKIP=vortex,sub3,comb (late filters after one round)
     cases_fsdyn  84 mutated Dynkin quivers, n = 7..9, with MA_AUTO_SKIP=vortex,sub3,comb (labelled finite search)
+    cases_tails  27 triangles (1,2,2) with a pendant path at vertex 2 (3 orientations), n = 10..18, MA_AUTO_SKIP=comb
+    py_auto_skipfb / py_auto_latefb: cases_skip / cases_late with ...,select added to MA_AUTO_SKIP (SELECT skipped:
+                 the class-search fallback)
+Since 2026-11-12 (Python aa48fdd, 613f9c2, 19f15b0) 'auto' runs SELECT after the filters; all py_auto_* were
+regenerated then.
 auto_units.jsonl: building blocks of 'auto' (../gen_auto_units.py), checked by ../auto_units.rs (cargo test).
+select_units.jsonl: building blocks of SELECT (../gen_select_units.py), checked by ../select_units.rs (cargo test).
 The reflection class `cls` is omitted by the drivers for large n (Python, JS: n > 7; Rust: n > 8).

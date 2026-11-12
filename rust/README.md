@@ -4,7 +4,8 @@ Exact decision procedure for mutation-acyclicity of quivers: a Rust port of `../
 One crate builds a static command-line program and a WebAssembly module for `quiver3.html`.
 
 * Default mode `auto`: the reference's `decide(B, orders='auto')` (write-up `writeup/acyclicity.tex` Section 7:
-  Theorem P, Corollary cor:Lambda, Lemmas lem:swap, lem:reject, lem:gset, Corollary cor:R2, Remark rem:auto).
+  Theorem P, Corollary cor:Lambda, Lemmas lem:swap, lem:reject, lem:gset, Corollary cor:R2, Remark rem:auto; and the
+  polynomial-time class selection SELECT of Section 8 / docs/moonshots/select, with the class search as fallback).
   Also `all` (all n! linear orders: the bounded axis walk of Section 6, Algorithm 4') and `proper` (a heuristic).
 * Exact: big integers, rationals and rigorous dyadic intervals with integer mantissas only; no floating point in any
   decision (f64 is used only to print elapsed time); every answer is YES or NO.
@@ -21,15 +22,29 @@ One crate builds a static command-line program and a WebAssembly module for `qui
    3-vertex full subquiver (Beineke-Bruestle-Hille criterion, [BMR]).
 2. YES fast path: unfork at Warkentin's points of return, then a best-first plateau search (budget 400); a YES here is
    a `mutation-path` certificate.
-3. One linear order per class of Lambda(B): all (n-1)! cyclic orders for n <= 8, otherwise one element by pruned
-   insertion plus source-to-sink flips. Lambda(B) empty => NO.
-4. Per class: `ExactOrder` with spectral data and grid cached by Coxeter polynomial (`order::Ctx`, one per top-level
-   call). Classes that are not wild, or whose G(sigma) is empty, are skipped.
+3. SELECT (polynomial time; stats `select = 1, tasks, steps`):
+   * `winding_order`: one order of Lambda(B) from the target windings on a chordless GF(2) cycle basis
+     (`chordless_cycle_basis`), solved exactly over Q in fundamental-cycle coordinates, then difference constraints by
+     Bellman-Ford (audit2 fix 5). None => NO (Lambda(B) empty).
+   * `ExactOrder::new_dom(.., false)` at the lexicographically smallest linear extension of its orientation: no
+     Schur-Cohn test, only rho simple (f'(rho) != 0; audit2 fix 6). Type none => NO; unit => finite search if
+     max |b_ij| <= 2, else NO.
+   * Perron rule (Theorem 1): z^{+-} = X^{-T} lam_{+-} (`perron_vectors`); a zero entry, an orientation outside the
+     flip class (`flip_potential`) or a failed sign test (`sign_test`) at O^+ or O^- => NO.
+   * Descents at O^+ only, over the 2n+1 grid values, 32 steps at a time: n+1 stuck/zero outcomes => NO (Corollary
+     R2); an obtuse chamber that is not a connected slice chamber => NO (R1'); otherwise `certify_tail` (least m >= 0,
+     Lemma gset) gives the certificate. Late filters (step 6) after 4000 steps.
+   * Inconclusive (all descents capped, or `certify_tail` failing, which never happens) => fallback, steps 4-7.
+4. Fallback (stats `select = 0` followed by the class-search counters): one linear order per class of Lambda(B): all
+   (n-1)! cyclic orders for n <= 8, otherwise one element by pruned insertion plus source-to-sink flips. Lambda(B)
+   empty => NO. Per class: `ExactOrder` with spectral data and grid cached by Coxeter polynomial (`order::Ctx`, one
+   per top-level call; spectral data keyed by (f, dominance)). Classes that are not wild, or whose G(sigma) is empty,
+   are skipped.
 5. Round-robin over the (class, grid value s) tasks, 32 descent steps at a time (`walk::Descent` is resumable).
    Stuck, zero and walk-without-certificate outcomes are bad: an order with n+1 bad outcomes is dropped; an order with
    n+1 stuck/zero outcomes answers NO (Corollary R2).
-6. After 4000 steps: 4-vertex full subquivers decided recursively (n >= 5, same caches) and, for n <= 5, the
-   Coxeter-polynomial candidates (branch and bound on Neville's M formula, node budget 300000; empty => NO).
+6. Late filters after 4000 steps: 4-vertex full subquivers decided recursively (n >= 5, same caches) and, for n <= 5,
+   the Coxeter-polynomial candidates (branch and bound on Neville's M formula, node budget 300000; empty => NO).
 7. Finite search if some class is unit and max |b_ij| <= 2; otherwise NO (Theorem D, Corollary 7.4).
 
 ## Command line
@@ -134,8 +149,9 @@ Fomin-Neville quiver takes 53 ms with the WebAssembly engine vs 208 ms with the 
 ## Tests
 
     dist/mutation-acyclic --selftest
-    bash tests/check_auto.sh                          # auto vs stored Python references (5 sets, strict)
+    bash tests/check_auto.sh                          # auto vs stored Python references (9 sets, strict)
     cargo test --release --test auto_units            # building blocks vs Python (tests/data/auto_units.jsonl)
+    cargo test --release --test select_units          # SELECT building blocks (tests/data/select_units.jsonl)
     target/release/mutation-acyclic --orders all --batch tests/data/cases_r4b2.jsonl > rs.jsonl
     python3 tests/data/compare.py tests/data/py_r4b2.jsonl rs.jsonl                  # old all-orders references
     node tests/run_wasm.js [--orders all] cases.jsonl > wasm.jsonl                    # WebAssembly under Node
@@ -143,13 +159,14 @@ Fomin-Neville quiver takes 53 ms with the WebAssembly engine vs 208 ms with the 
 
 New references: `python3 tests/run_py_auto.py CASES [auto|all|proper] [timeout] > py.jsonl` (same format as
 `--batch`, with the scheduler statistics), compared strictly by `python3 tests/cmp_full.py py.jsonl rs.jsonl`;
-`python3 tests/gen_auto_units.py > tests/data/auto_units.jsonl`. `tests/data/py_*.jsonl` without `auto` come from
+`python3 tests/gen_auto_units.py > tests/data/auto_units.jsonl`,
+`python3 tests/gen_select_units.py > tests/data/select_units.jsonl`. `tests/data/py_*.jsonl` without `auto` come from
 the earlier all-orders reference (answers unchanged; 9 r4b2 certificates differ since the reference now shares rho
 between orders with the same Coxeter polynomial).
 
 Knobs (native only): `MA_CHECK=1`, `MA_SLOW_DESCENT=1` (reference signs only), `MA_PROF=1` (phase timers),
 `MA_TRACE=1`; for tests of `auto`: `MA_AUTO_SKIP=vortex,sub3,comb` (skip these early steps, so that the scheduler,
-c-vector certificates and the finite search are reached) and `MA_AUTO_LATE=N` (late filters after N instead of
+c-vector certificates and the finite search are reached; adding `select` skips SELECT and runs the fallback) and `MA_AUTO_LATE=N` (late filters after N instead of
 4000 steps). `tests/run_py_auto.py` applies the same knobs to the reference by monkeypatching.
 
 ## Known limitations

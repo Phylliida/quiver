@@ -1,7 +1,8 @@
 # Reference runs of mutation_acyclic.py in the test-driver format of run_py.py / `mutation-acyclic --batch`, plus the
 # scheduler stats and a per-case timeout:   python3 run_py_auto.py CASES [ORDERS=auto] [TIMEOUT_PER_CASE]
-# Test knobs (same as the Rust binary's): MA_AUTO_SKIP=vortex,sub3,comb skips those early steps of orders='auto';
-# MA_AUTO_LATE=N runs the late filters after N instead of 4000 descent steps. (Monkeypatching only; the reference
+# Test knobs (same as the Rust binary's): MA_AUTO_SKIP=vortex,sub3,comb skips those early steps of orders='auto'
+# (adding 'select' skips SELECT, so the class search runs); MA_AUTO_LATE=N runs the late filters after N instead of
+# 4000 descent steps. (Monkeypatching only; the reference
 # file is not modified.) Compare with:  python3 cmp_full.py py.jsonl rs.jsonl
 import sys, json, time, signal
 sys.path.insert(0, '/home/bepis/math/quiver-mutation')
@@ -10,6 +11,7 @@ import os, mutation_acyclic as _M
 _skip = os.environ.get('MA_AUTO_SKIP', '').split(',')
 if 'comb' in _skip: _M.combinatorial_yes = lambda B, budget=400: None
 if 'vortex' in _skip: _M.vortex_filter = lambda B: None
+if 'select' in _skip: _M._select = lambda *a, **k: None
 if os.environ.get('MA_AUTO_LATE'): _M._decide_auto.__defaults__ = (32, int(os.environ['MA_AUTO_LATE']))
 if 'sub3' in _skip:
     _sqf = _M.subquiver_filter

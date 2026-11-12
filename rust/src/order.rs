@@ -457,7 +457,8 @@ pub enum Spec {
 /// caches shared within one top-level decide call (the reference's ExactOrder._spec_cache and _grid_cache, cleared at
 /// the start of every top-level decide()): spectral data and the rational grid, keyed by the Coxeter polynomial
 pub struct Ctx {
-    spec: HashMap<Vec<Z>, Spec>,
+    /// keyed by (f, dominance): orders built with dominance = false (SELECT) get their own Rho, as in the reference
+    spec: HashMap<(Vec<Z>, bool), Spec>,
     grid: HashMap<Vec<Z>, Vec<Q>>,
     /// recursion depth of decide (the 4-vertex subquiver filter decides subquivers with the same caches)
     pub depth: usize,
@@ -474,9 +475,12 @@ impl Ctx {
         Ctx { spec: HashMap::new(), grid: HashMap::new(), depth: 0 }
     }
 
-    /// 'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by f
-    pub fn spectral(&mut self, f: &[Z]) -> Spec {
-        if let Some(s) = self.spec.get(f) {
+    /// 'unit', 'none', or the Rho of a strictly dominant real root rho > 1 of f; cached by (f, dominance). With
+    /// dominance = false the largest real root rho > 1 is returned if it is a simple root of f, without the Schur-Cohn
+    /// test (audit2 fix 6; SELECT uses this; such orders are never given to gelfand() or window(), which need the gap)
+    pub fn spectral(&mut self, f: &[Z], dominance: bool) -> Spec {
+        let key = (f.to_vec(), dominance);
+        if let Some(s) = self.spec.get(&key) {
             return s.clone();
         }
         let _t = crate::prof::timer("spectral");
@@ -489,7 +493,9 @@ impl Ctx {
                 None => Spec::None,
                 Some(iv) => {
                     let mut r = Rho::new(h, &iv.0, &iv.1);
-                    if strictly_dominant(f, &mut r) {
+                    // dominance: Schur-Cohn; without it, rho must still be a simple root of f (H5): f'(rho) != 0
+                    let ok = if dominance { strictly_dominant(f, &mut r) } else { r.sign(&pderiv(f)) != 0 };
+                    if ok {
                         Spec::Wild(Rc::new(RefCell::new(r)))
                     } else {
                         Spec::None
@@ -501,13 +507,18 @@ impl Ctx {
             self.spec.clear();
             self.grid.clear();
         }
-        self.spec.insert(f.to_vec(), res.clone());
+        self.spec.insert(key, res.clone());
         res
     }
 }
 
 impl ExactOrder {
     pub fn new(b: &Mat, order: &[usize], ctx: &mut Ctx) -> ExactOrder {
+        ExactOrder::new_dom(b, order, ctx, true)
+    }
+
+    /// the reference's ExactOrder(B, order, dominance); dominance = false skips the Schur-Cohn test (SELECT)
+    pub fn new_dom(b: &Mat, order: &[usize], ctx: &mut Ctx, dominance: bool) -> ExactOrder {
         let n = b.len();
         let u = companion(b, order);
         let c = coxeter(&u);
@@ -532,7 +543,7 @@ impl ExactOrder {
             gel: HashMap::new(),
             abs_cache: AbsCache::new(n),
         };
-        let rc = match ctx.spectral(&f) {
+        let rc = match ctx.spectral(&f, dominance) {
             Spec::Unit => {
                 od.typ = OrderType::Unit;
                 return od;
@@ -591,6 +602,9 @@ impl ExactOrder {
         }
         let sq = r.sign(&q);
         drop(rg);
+        // the reference sets self.R (and lam, y) before this test, so a 'none' order of this kind still has them
+        // (SELECT uses its orders without checking the type)
+        od.r = Some(rc);
         if sq == 0 {
             od.typ = OrderType::None;
             return od;
@@ -599,7 +613,6 @@ impl ExactOrder {
             od.lm = od.lm.iter().map(|p| pneg(p)).collect();
         }
         od.typ = OrderType::Wild;
-        od.r = Some(rc);
         od
     }
 

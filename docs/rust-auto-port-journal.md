@@ -72,3 +72,14 @@
   ran: 31422 checked signs on the late case). MA_SLOW_DESCENT=1 on late: 0 diffs. cargo test: ok.
 - dist md5 5aee417f... (static-pie, ldd: statically linked, selftest 49/49 in auto/all/proper). Site wasm e28238ea...
 - DONE except final report. Python md5 unchanged (d0c93dfb..., includes R2).
+
+## 2026-11-12 (afternoon): port of SELECT (Python aa48fdd + 613f9c2) to Rust
+- Python md5 at start 23ba9002... Scratch: scratchpad/rust_select/. Python refs regenerating into
+  scratchpad/rust_select/py/ (run_refs.sh, same knobs as check_auto.sh).
+- SELECT ported (auto.rs: bfs_tree, chordless_cycle_basis, winding_order, orientation, linear_extension,
+  flip_potential, perron_vectors, sign_test, certify_tail, late_filters, select; order.rs: Ctx spec key (f, dominance),
+  ExactOrder::new_dom, R kept for sq == 0; walk.rs: certify_at). First run: 0 diffs on all 6 sets + 2 new fallback sets
+  (skipfb, latefb: MA_AUTO_SKIP=...,select; run_py_auto.py monkeypatches _select). tests/select_units.rs (1739 units,
+  n up to 24): 0 mismatches.
+- Coordinator: Python 19f15b0 (dominance=False requires f'(rho) != 0). Ported in Ctx::spectral; regenerating ALL refs
+  (Python md5 2a5e3b11...).

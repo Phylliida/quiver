@@ -1,16 +1,23 @@
 //! The default decision mode `auto` (the reference's `decide(B, orders='auto')`, `_decide_auto`; write-up Section 7:
-//! Theorem P, Corollary cor:Lambda, Lemmas lem:swap, lem:reject, lem:gset, Corollary cor:R2, Remark rem:auto).
+//! Theorem P, Corollary cor:Lambda, Lemmas lem:swap, lem:reject, lem:gset, Corollary cor:R2, Remark rem:auto; the
+//! selection theorem of docs/moonshots/select with Lemma D of docs/moonshots/audit2).
 //!
 //! Pipeline, in order:
 //! 1. NO filters: a vertex whose in- or out-neighbourhood has an oriented cycle ([Ne, Thm 4.4]); a mutation-cyclic
 //!    3-vertex full subquiver (Beineke-Bruestle-Hille, [BMR]).
 //! 2. YES fast path: unforking at Warkentin's points of return, then a best-first plateau search (mutation-path
 //!    certificate).
-//! 3. One linear order per class of Lambda(B); Lambda(B) empty => NO.
-//! 4. Per class: wild orders with G(sigma) nonempty give 2n+1 descent tasks (one per grid value s).
-//! 5. Interleaved round-robin over the tasks in chunks of 32 descent steps; an order is dropped after n+1 bad outcomes
+//! 3. SELECT (polynomial-time class selection): one order of Lambda(B) from a linear system over Q on a chordless
+//!    cycle basis plus Bellman-Ford (none => NO); its Coxeter type (none => NO; unit => finite search); the Perron rule
+//!    for the classes O^+ and O^- (a zero of z, an orientation outside the flip class, or a failed sign test => NO,
+//!    Theorem 1); descents at O^+ only over the 2n+1 grid values: n+1 stuck/zero outcomes => NO (Corollary R2), an
+//!    obtuse chamber that is not a connected slice chamber => NO (R1'), else a certificate with the least m >= 0
+//!    (Lemma gset); the late filters (step 6) after 4000 steps. Spectral data without the Schur-Cohn test.
+//! 4. Only if SELECT is inconclusive (never observed): one linear order per class of Lambda(B); Lambda(B) empty => NO.
+//! 5. Per class: wild orders with G(sigma) nonempty give 2n+1 descent tasks (one per grid value s).
+//! 6. Interleaved round-robin over the tasks in chunks of 32 descent steps; an order is dropped after n+1 bad outcomes
 //!    (stuck, zero, walk without certificate); n+1 stuck/zero outcomes at one order => NO (Corollary R2).
-//! 6. After 4000 steps: 4-vertex full subquivers decided recursively (n >= 5); Coxeter-polynomial candidates (n <= 5).
+//!    After 4000 steps: 4-vertex full subquivers decided recursively (n >= 5); Coxeter-polynomial candidates (n <= 5).
 //! 7. Finite search if some order is unit and beta <= 2; otherwise NO (Theorem D, Corollary 7.4).
 //!
 //! The order of all sign evaluations (and hence of all refinements of the shared isolating intervals) follows the
@@ -20,11 +27,12 @@ use crate::arith::*;
 use crate::order::{Ctx, ExactOrder, OrderType};
 use crate::quiver::*;
 use crate::rho::Rho;
-use crate::walk::{mutation_path, st_ok, walk, CVecCert, Descent, DescentKind};
+use crate::walk::{acyclic_from_gamma, certify_at, mutation_path, st_ok, walk, CVecCert, Descent, DescentKind};
 use crate::{now_secs, py_tuple, uniform_caps, Certificate, DecideResult};
-use num_traits::{Signed, Zero};
+use num_integer::Integer;
+use num_traits::{One, Signed, Zero};
 use std::cmp::Reverse;
-use std::collections::{BinaryHeap, HashMap, HashSet};
+use std::collections::{BinaryHeap, HashMap, HashSet, VecDeque};
 
 // =====================================================================================================================
 // small combinatorial helpers
@@ -642,6 +650,529 @@ pub fn coxeter_candidates(f: &[Z], node_budget: usize) -> Option<Vec<Vec<Z>>> {
 }
 
 // =====================================================================================================================
+// SELECT: polynomial-time selection of the class (write-up Section 7; docs/moonshots/select, audit2)
+// =====================================================================================================================
+
+/// BFS tree of the underlying graph from vertex 0 -> (parent, vertices in BFS order)
+fn bfs_tree(b: &Mat) -> (Vec<Option<usize>>, Vec<usize>) {
+    let n = b.len();
+    let mut par: Vec<Option<usize>> = vec![None; n];
+    let mut seen = vec![false; n];
+    seen[0] = true;
+    let mut order = vec![0usize];
+    let mut q: VecDeque<usize> = [0usize].into_iter().collect();
+    while let Some(x) = q.pop_front() {
+        for y in 0..n {
+            if !b[x][y].is_zero() && !seen[y] {
+                seen[y] = true;
+                par[y] = Some(x);
+                q.push_back(y);
+                order.push(y);
+            }
+        }
+    }
+    (par, order)
+}
+
+/// vectors over GF(2) as bitsets
+type Bits = Vec<u64>;
+
+fn bits_top(v: &Bits) -> Option<usize> {
+    (0..v.len()).rev().find(|&w| v[w] != 0).map(|w| 64 * w + 63 - v[w].leading_zeros() as usize)
+}
+
+/// the family is linearly independent over GF(2) (Gaussian elimination on the leading bit)
+fn gf2_independent(vs: &[Bits]) -> bool {
+    let mut piv: HashMap<usize, Bits> = HashMap::new();
+    for v in vs {
+        let mut r = v.clone();
+        loop {
+            match bits_top(&r) {
+                None => return false,
+                Some(t) => match piv.get(&t) {
+                    Some(p) => {
+                        for (x, y) in r.iter_mut().zip(p.iter()) {
+                            *x ^= *y;
+                        }
+                    }
+                    None => {
+                        piv.insert(t, r);
+                        break;
+                    }
+                },
+            }
+        }
+    }
+    true
+}
+
+/// a basis of the cycle space over GF(2) consisting of chordless cycles (B connected): the fundamental cycles of a
+/// BFS tree, each repeatedly replaced by a strictly shorter chordless half that keeps the family independent
+pub fn chordless_cycle_basis(b: &Mat) -> Vec<Vec<usize>> {
+    let n = b.len();
+    let (par, order) = bfs_tree(b);
+    let mut depth = vec![0usize; n];
+    for &v in &order[1..] {
+        depth[v] = depth[par[v].unwrap()] + 1;
+    }
+    let tree_path = |a: usize, c: usize| -> Vec<usize> {
+        let (mut pa, mut pb) = (vec![a], vec![c]);
+        while pa.last() != pb.last() {
+            let (la, lb) = (*pa.last().unwrap(), *pb.last().unwrap());
+            if depth[la] >= depth[lb] {
+                pa.push(par[la].unwrap());
+            } else {
+                pb.push(par[lb].unwrap());
+            }
+        }
+        pb.pop();
+        pa.extend(pb.into_iter().rev());
+        pa
+    };
+    let mut eidx = vec![vec![usize::MAX; n]; n];
+    let mut edges: Vec<(usize, usize)> = vec![];
+    for a in 0..n {
+        for c in a + 1..n {
+            if !b[a][c].is_zero() {
+                eidx[a][c] = edges.len();
+                eidx[c][a] = edges.len();
+                edges.push((a, c));
+            }
+        }
+    }
+    let words = (edges.len() + 63) / 64;
+    let vec_of = |cyc: &[usize]| -> Bits {
+        let mut v = vec![0u64; words];
+        let k = cyc.len();
+        for i in 0..k {
+            let e = eidx[cyc[i]][cyc[(i + 1) % k]];
+            v[e / 64] ^= 1 << (e % 64);
+        }
+        v
+    };
+    let mut fam: Vec<Vec<usize>> =
+        edges.iter().filter(|&&(a, c)| par[c] != Some(a) && par[a] != Some(c)).map(|&(a, c)| tree_path(a, c)).collect();
+    let mut vecs: Vec<Bits> = fam.iter().map(|c| vec_of(c)).collect();
+    for idx in 0..fam.len() {
+        loop {
+            let cyc = fam[idx].clone();
+            let k = cyc.len();
+            let mut chord: Option<(usize, usize)> = None;
+            'find: for i in 0..k {
+                for j in i + 2..k {
+                    if (i, j) != (0, k - 1) && !b[cyc[i]][cyc[j]].is_zero() {
+                        chord = Some((i, j));
+                        break 'find;
+                    }
+                }
+            }
+            let (i, j) = match chord {
+                None => break,
+                Some(c) => c,
+            };
+            let h1: Vec<usize> = cyc[i..=j].to_vec();
+            let mut h2: Vec<usize> = cyc[j..].to_vec();
+            h2.extend_from_slice(&cyc[..=i]);
+            vecs[idx] = vec_of(&h1);
+            if gf2_independent(&vecs) {
+                fam[idx] = h1;
+            } else {
+                vecs[idx] = vec_of(&h2);
+                fam[idx] = h2;
+            }
+        }
+    }
+    fam
+}
+
+/// a linear order whose closure has winding number 1 on every oriented and 0 on every non-oriented chordless cycle,
+/// found in polynomial time (audit2 fix 5; [FN, Thm 2.16] as difference constraints), B connected -> order, or None,
+/// which proves Lambda(B) empty. Integer cochain k (zero on a BFS tree) with the target windings on a chordless
+/// GF(2)-basis, solved exactly over Q (non-integral => None); then integers Y with 1 <= Y_v - Y_u + N k_e <= N - 1 on
+/// every arrow e = u -> v (N = n + 1) by Bellman-Ford (same constraint order as the reference), sorted by (Y mod N, v).
+pub fn winding_order(b: &Mat) -> Option<Vec<usize>> {
+    let n = b.len();
+    let (par, _) = bfs_tree(b);
+    let arrows: Vec<(usize, usize)> =
+        (0..n).flat_map(|u| (0..n).map(move |v| (u, v))).filter(|&(u, v)| is_pos(&b[u][v])).collect();
+    let mut col = vec![vec![usize::MAX; n]; n];
+    let mut m = 0usize;
+    for &(u, v) in &arrows {
+        if par[v] != Some(u) && par[u] != Some(v) {
+            col[u][v] = m;
+            m += 1;
+        }
+    }
+    // rows of the integer system (entries, right-hand side last)
+    let mut rows: Vec<Vec<Z>> = vec![];
+    for cyc in chordless_cycle_basis(b) {
+        let k = cyc.len();
+        let mut r = vec![Z::zero(); m + 1];
+        let (mut fwd, mut bwd) = (true, true);
+        for i in 0..k {
+            let (a, c) = (cyc[i], cyc[(i + 1) % k]);
+            if is_pos(&b[a][c]) && col[a][c] != usize::MAX {
+                r[col[a][c]] += 1;
+            } else if is_neg(&b[a][c]) && col[c][a] != usize::MAX {
+                r[col[c][a]] -= 1;
+            }
+            fwd &= is_pos(&b[a][c]);
+            bwd &= is_neg(&b[a][c]);
+        }
+        r[m] = z(if fwd {
+            1
+        } else if bwd {
+            -1
+        } else {
+            0
+        });
+        rows.push(r);
+    }
+    // exact Gauss-Jordan (the matrix is invertible over Q, so the solution is unique): fraction-free row operations,
+    // each row divided by the gcd of its entries
+    for c in 0..m {
+        let p = (c..m).find(|&i| !rows[i][c].is_zero()).expect("winding_order: singular system (StopIteration)");
+        rows.swap(c, p);
+        let pr = rows[c].clone();
+        for i in 0..m {
+            if i != c && !rows[i][c].is_zero() {
+                let f = rows[i][c].clone();
+                let mut g = Z::zero();
+                for (x, y) in rows[i].iter_mut().zip(pr.iter()) {
+                    *x = &*x * &pr[c] - &f * y;
+                    g = g.gcd(x);
+                }
+                if !g.is_zero() && !g.is_one() {
+                    for x in rows[i].iter_mut() {
+                        *x = &*x / &g;
+                    }
+                }
+            }
+        }
+    }
+    let mut kc: Vec<Z> = Vec::with_capacity(m);
+    for c in 0..m {
+        let (q, r) = rows[c][m].div_rem(&rows[c][c]);
+        if !r.is_zero() {
+            return None;
+        }
+        kc.push(q);
+    }
+    let nn = Z::from(n as u64 + 1);
+    let mut cons: Vec<(usize, usize, Z)> = vec![]; // Y_v <= Y_u + w
+    for &(u, v) in &arrows {
+        let ke = if col[u][v] != usize::MAX { kc[col[u][v]].clone() } else { Z::zero() };
+        cons.push((u, v, &nn * (Z::one() - &ke) - 1));
+        cons.push((v, u, &nn * &ke - 1));
+    }
+    let mut y = vec![Z::zero(); n];
+    for it in 0..=n {
+        let mut changed = false;
+        for (u, v, w) in &cons {
+            let t = &y[*u] + w;
+            if t < y[*v] {
+                y[*v] = t;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+        if it == n {
+            return None; // a negative cycle: no order has these windings
+        }
+    }
+    let mut out: Vec<usize> = (0..n).collect();
+    out.sort_by_key(|&v| (y[v].mod_floor(&nn), v));
+    Some(out)
+}
+
+/// the acyclic orientation induced by a linear order: o[x][y] iff x - y is an edge and x comes before y
+pub fn orientation(b: &Mat, order: &[usize]) -> Vec<Vec<bool>> {
+    let n = b.len();
+    let mut pos = vec![0usize; n];
+    for (i, &v) in order.iter().enumerate() {
+        pos[v] = i;
+    }
+    (0..n).map(|x| (0..n).map(|y| !b[x][y].is_zero() && pos[x] < pos[y]).collect()).collect()
+}
+
+/// the lexicographically smallest linear order inducing the acyclic orientation o, or None if o has a cycle
+pub fn linear_extension(o: &[Vec<bool>]) -> Option<Vec<usize>> {
+    let n = o.len();
+    let mut indeg: Vec<usize> = (0..n).map(|y| (0..n).filter(|&x| o[x][y]).count()).collect();
+    let mut h: BinaryHeap<Reverse<usize>> = (0..n).filter(|&v| indeg[v] == 0).map(Reverse).collect();
+    let mut res = vec![];
+    while let Some(Reverse(v)) = h.pop() {
+        res.push(v);
+        for c in 0..n {
+            if o[v][c] {
+                indeg[c] -= 1;
+                if indeg[c] == 0 {
+                    h.push(Reverse(c));
+                }
+            }
+        }
+    }
+    if res.len() == n {
+        Some(res)
+    } else {
+        None
+    }
+}
+
+/// k with k(x) - k(y) in {0, 1} on the arrows x -> y of O0 and O = O0 with the arrows where it is 1 reversed, i.e. O
+/// is in the source-to-sink flip class of O0 (B connected); None if there is no such k
+pub fn flip_potential(b: &Mat, o0: &[Vec<bool>], o: &[Vec<bool>]) -> Option<Vec<i64>> {
+    let n = b.len();
+    let mut k: Vec<Option<i64>> = vec![None; n];
+    k[0] = Some(0);
+    let mut st = vec![0usize];
+    while let Some(x) = st.pop() {
+        let kx = k[x].unwrap();
+        for y in 0..n {
+            if b[x][y].is_zero() {
+                continue;
+            }
+            let ky = if o0[x][y] { kx - if o[x][y] { 0 } else { 1 } } else { kx + if o[y][x] { 0 } else { 1 } };
+            match k[y] {
+                Some(v) => {
+                    if v != ky {
+                        return None;
+                    }
+                }
+                None => {
+                    k[y] = Some(ky);
+                    st.push(y);
+                }
+            }
+        }
+    }
+    k.into_iter().collect()
+}
+
+/// exact z^+ and z^- in vertex coordinates (polynomials in rho, reduced): z^{+-} = X^{-T} lam_{+-}, X the companion
+/// of the orientation of od in vertex labels; z^{+-} spans ker(X + rho^{+-1} X^T)
+pub fn perron_vectors(od: &ExactOrder) -> [Vec<Poly>; 2] {
+    let n = od.n;
+    let uit = transpose(&inv_unitri(&od.u));
+    let rc = od.rho_rc();
+    let r = rc.borrow();
+    let mk = |lam: &[Poly]| -> Vec<Poly> {
+        let mut zv: Vec<Poly> = vec![vec![]; n];
+        for a in 0..n {
+            zv[od.order[a]] = r.reduce(&lin(&uit[a], lam));
+        }
+        zv
+    };
+    [mk(&od.lp), mk(&od.lm)]
+}
+
+/// the lam sign test at od: StOk(U, +-sgn lam(e_k)), sgn lam without zeros
+pub fn sign_test(od: &ExactOrder, lam: &[Poly]) -> bool {
+    let rc = od.rho_rc();
+    let mut r = rc.borrow_mut();
+    let sg: Vec<i32> = lam.iter().map(|p| r.sign(p)).collect();
+    drop(r);
+    let neg: Vec<i32> = sg.iter().map(|x| -x).collect();
+    !sg.contains(&0) && (st_ok(&od.u, &sg) || st_ok(&od.u, &neg))
+}
+
+/// certify at od in the obtuse slice chamber G with the least m >= 0 that works (m <= m_max; Lemma gset: Certify
+/// succeeds at m iff theta rho^(2m) lies in G(sigma)) -> (m, C, eps) or None
+pub fn certify_tail(od: &mut ExactOrder, g: &Mat, m_max: i64) -> Option<(i64, Mat, Vec<i32>)> {
+    let gi = int_inverse(g)?;
+    let ms: Vec<i64> = (0..=m_max).collect();
+    certify_at(od, &gi, &ms)
+}
+
+/// the expensive NO filters, run once a decision takes long: mutation-cyclic 4-vertex full subquivers (n >= 5) and
+/// Coxeter-polynomial candidates (n <= 5) -> reason or None
+fn late_filters(b: &Mat, f: &[Z], ctx: &mut Ctx) -> Option<String> {
+    let n = b.len();
+    if n >= 5 {
+        let _t = crate::prof::timer("subquiver4");
+        if let Some((s, how)) = subquiver_filter(b, 4, ctx) {
+            return Some(format!("full subquiver on {} is not mutation-acyclic ({}; [BMR])", crate::fmt_list(&s), how));
+        }
+    }
+    if n <= 5 {
+        let _t = crate::prof::timer("coxeter_candidates");
+        if let Some(c) = coxeter_candidates(f, 300000) {
+            if c.is_empty() {
+                return Some("no connected acyclic quiver has the Coxeter polynomial of Lambda(B) (Lemma candidate)".into());
+            }
+        }
+    }
+    None
+}
+
+/// decision of SELECT: (answer, reason, certificate)
+type Decision = (&'static str, String, Option<Certificate>);
+
+/// SELECT (the reference's _select): one order of Lambda(B) in polynomial time, the Perron rule for the classes O^+
+/// and O^- (Theorem 1), then descents at O^+ only. -> a decision, or None if inconclusive (a certificate search that
+/// should never fail, or the caps); the caller then falls back to the class search. `st` = (tasks, steps).
+fn select(b: &Mat, ctx: &mut Ctx, st: &mut [u64; 2], n_cap: &Z, e_cap: &Z, progress: &mut AutoProgress) -> Option<Decision> {
+    let n = b.len();
+    let beta = max_abs_entry(b);
+    let no = |why: String| -> Option<Decision> { Some(("NO", why, None)) };
+    let lam0 = {
+        let _t = crate::prof::timer("winding_order");
+        winding_order(b)
+    };
+    let lam0 = match lam0 {
+        None => return no("Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne, FN])".into()),
+        Some(l) => l,
+    };
+    let o0 = orientation(b, &lam0);
+    let od0 = {
+        let _t = crate::prof::timer("order_new");
+        ExactOrder::new_dom(b, &linear_extension(&o0).expect("acyclic orientation"), ctx, false)
+    };
+    match od0.typ {
+        OrderType::None => return no("the Coxeter matrix of Lambda(B) has no suitable real eigenvalue > 1 (H5)".into()),
+        OrderType::Unit => {
+            if beta > z(2) {
+                return no("the Coxeter polynomial of Lambda(B) is cyclotomic but some |b_ij| > 2 (finite mutation type)".into());
+            }
+            let fs = {
+                let _t = crate::prof::timer("finite_search");
+                crate::finite_search(b)
+            };
+            if let Some((path, acyclic)) = fs {
+                let why = "finite mutation class with an acyclic quiver".to_string();
+                return Some(("YES", why, Some(Certificate::MutationPath { path, acyclic })));
+            }
+            return no("the Coxeter polynomial of Lambda(B) is cyclotomic and the finite mutation class has no acyclic quiver".into());
+        }
+        OrderType::Wild => {}
+    }
+    let mut sel: Vec<ExactOrder> = vec![];
+    for (tag, zi) in [("+", 0usize), ("-", 1usize)] {
+        let zv = perron_vectors(&od0);
+        let s: Vec<i32> = {
+            let rc = od0.rho_rc();
+            let mut r = rc.borrow_mut();
+            zv[zi].iter().map(|p| r.sign(p)).collect()
+        };
+        if s.contains(&0) {
+            return no(format!("Perron rule {}: z has a zero coordinate (Theorem 1)", tag));
+        }
+        let o: Vec<Vec<bool>> =
+            (0..n).map(|x| (0..n).map(|y| (o0[x][y] && s[x] == s[y]) || (o0[y][x] && s[x] != s[y])).collect()).collect();
+        if flip_potential(b, &o0, &o).is_none() {
+            return no(format!("Perron rule {}: the orientation is not in the flip class (Theorem 1)", tag));
+        }
+        let od = {
+            let _t = crate::prof::timer("order_new");
+            ExactOrder::new_dom(b, &linear_extension(&o).expect("flip class orientations are acyclic"), ctx, false)
+        };
+        // the reference reads od.lp / od.lm without checking the type (an AttributeError if the spectral type of the
+        // selected order were 'unit' or 'none'; it has the Coxeter polynomial of od0, so this does not happen)
+        assert!(od.r.is_some(), "SELECT: the selected order has no lam (reference: AttributeError)");
+        let ok = if zi == 0 { sign_test(&od, &od.lp) } else { sign_test(&od, &od.lm) };
+        if !ok {
+            return no(format!("Perron rule {}: the selected class fails its sign test (Theorem 1)", tag));
+        }
+        sel.push(od);
+    }
+    sel.truncate(1);
+    let mut od = sel.pop().unwrap();
+    let grid = {
+        let _t = crate::prof::timer("grid");
+        od.grid(ctx)
+    };
+    let total = grid.len();
+    let mut tasks: Vec<(Q, Descent)> = grid.into_iter().map(|s| (s.clone(), Descent::new(&s, n_cap, e_cap))).collect();
+    let mut stuckzero = 0usize;
+    let mut late_done = false;
+    let order_str = py_tuple(&od.order);
+    while !tasks.is_empty() {
+        let mut nxt: Vec<(Q, Descent)> = Vec::with_capacity(tasks.len());
+        for (s, mut d) in tasks.into_iter() {
+            let end = {
+                let _t = crate::prof::timer("task");
+                d.run(&mut od, Some(CHUNK))
+            };
+            let (kind, g) = match end {
+                None => {
+                    st[1] += CHUNK;
+                    nxt.push((s, d));
+                    continue;
+                }
+                Some(e) => e,
+            };
+            st[0] += 1;
+            match kind {
+                DescentKind::Stuck | DescentKind::Zero => {
+                    stuckzero += 1;
+                    if stuckzero == n + 1 {
+                        return no(format!(
+                            "n+1 values of s end stuck or at a zero height at the selected order {} (Corollary R2)",
+                            order_str
+                        ));
+                    }
+                }
+                DescentKind::Obtuse => {
+                    let aq = acyclic_from_gamma(&od.u, &g);
+                    let (b0, pi) = match aq {
+                        Some((b0, pi)) if is_connected(&b0) => (b0, pi),
+                        _ => {
+                            return no(format!(
+                                "an obtuse chamber at the selected order {} is not a connected slice chamber (R1')",
+                                order_str
+                            ))
+                        }
+                    };
+                    let ce = {
+                        let _t = crate::prof::timer("certify_tail");
+                        certify_tail(&mut od, &g, 400)
+                    };
+                    let (m, c, eps) = ce?; // never happens (Lemma certexists); fall back
+                    let v: Mat = (0..n).map(|k| (0..n).map(|x| c[k][pi[x]].clone()).collect()).collect();
+                    let mut cert = CVecCert {
+                        order: od.order.clone(),
+                        acyclic: b0,
+                        c_vectors: v,
+                        m,
+                        signs: eps,
+                        gamma: g,
+                        pi,
+                        s: s.to_string_py(),
+                        path: vec![],
+                        path_end: vec![],
+                    };
+                    let _t = crate::prof::timer("mutation_path");
+                    match mutation_path(b, &cert.order, &cert.c_vectors) {
+                        Ok((path, end)) => {
+                            cert.path = path;
+                            cert.path_end = end;
+                        }
+                        Err(e) => panic!("{}", e),
+                    }
+                    let why = format!("certificate at the selected order {}, s = {}, m = {}", order_str, s.to_string_py(), m);
+                    return Some(("YES", why, Some(Certificate::CVectors(cert))));
+                }
+                DescentKind::Cap => {}
+            }
+        }
+        tasks = nxt;
+        if let Some(p) = progress.as_mut() {
+            p(st[0] as usize, total);
+        }
+        if !tasks.is_empty() && !late_done && st[1] >= late_filters_after() {
+            late_done = true;
+            let f = od.f.clone();
+            if let Some(why) = late_filters(b, &f, ctx) {
+                return no(why);
+            }
+        }
+    }
+    None // only if every descent hit the caps
+}
+
+// =====================================================================================================================
 // the scheduler
 // =====================================================================================================================
 
@@ -693,34 +1224,37 @@ fn late_filters_after() -> u64 {
 }
 
 const CHUNK: u64 = 32;
-const STAT_NAMES: [&str; 8] = ["classes", "unit", "none", "wild", "G_empty", "tasks", "rejected_orders", "steps"];
+const STAT_NAMES: [&str; 9] = ["select", "classes", "unit", "none", "wild", "G_empty", "tasks", "rejected_orders", "steps"];
 
 /// progress callback for auto: (finished or dropped tasks, total tasks)
 pub type AutoProgress<'a> = Option<&'a mut dyn FnMut(usize, usize)>;
 
-/// `_decide_auto` of the reference for a connected, non-acyclic quiver B
+/// `_decide_auto` of the reference for a connected, non-acyclic quiver B: filters, the combinatorial YES path, then
+/// SELECT; if SELECT is inconclusive (never observed), the class search (one order per class of Lambda(B))
 pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> DecideResult {
     let t0 = now_secs();
     let n = b.len();
     let beta = max_abs_entry(b);
-    let mut st = [0u64; 8];
-    let done = |ans: &'static str, why: String, cert: Option<Certificate>, st: &[u64; 8]| DecideResult {
+    let done = |ans: &'static str, why: String, cert: Option<Certificate>, stats: Vec<(&'static str, u64)>| DecideResult {
         answer: ans,
         reason: why,
         certificate: cert,
         components: None,
-        stats: STAT_NAMES.iter().zip(st.iter()).map(|(k, v)| (*k, *v)).collect(),
+        stats,
         seconds: now_secs() - t0,
         verified: None,
     };
+    // SELECT path stats: select = 1, tasks (finished descents), steps
+    let sel_stats = |t: &[u64; 2]| vec![("select", 1u64), ("tasks", t[0]), ("steps", t[1])];
+    let mut sst = [0u64; 2];
     let fmt_list = |v: &[usize]| crate::fmt_list(v);
     if let Some(v) = if skip("vortex") { None } else { vortex_filter(b) } {
         let why = format!("the in- or out-neighbourhood of vertex {} has an oriented cycle ([Ne, Thm 4.4])", v);
-        return done("NO", why, None, &st);
+        return done("NO", why, None, sel_stats(&sst));
     }
     if let Some((s, how)) = if skip("sub3") { None } else { subquiver_filter(b, 3, ctx) } {
         let why = format!("full subquiver on {} is not mutation-acyclic ({}; [BMR])", fmt_list(&s), how);
-        return done("NO", why, None, &st);
+        return done("NO", why, None, sel_stats(&sst));
     }
     let fy = {
         let _t = crate::prof::timer("combinatorial_yes");
@@ -732,17 +1266,26 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
     };
     if let Some((path, acyclic)) = fy {
         let why = "mutation sequence to an acyclic quiver (unforking + plateau search)".to_string();
-        return done("YES", why, Some(Certificate::MutationPath { path, acyclic }), &st);
+        return done("YES", why, Some(Certificate::MutationPath { path, acyclic }), sel_stats(&sst));
     }
+    let (n_cap, e_cap) = uniform_caps(n, &beta);
+    // test knob MA_AUTO_SKIP=select: straight to the fallback (run_py_auto.py monkeypatches _select the same way)
+    if !skip("select") {
+        if let Some((ans, why, cert)) = select(b, ctx, &mut sst, &n_cap, &e_cap, &mut progress) {
+            return done(ans, why, cert, sel_stats(&sst));
+        }
+    }
+    // fallback: the class search (stats: select = 0, then the class-search counters)
+    let mut st = [0u64; 9];
+    let stats_of = |st: &[u64; 9]| STAT_NAMES.iter().zip(st.iter()).map(|(k, v)| (*k, *v)).collect::<Vec<_>>();
     let cls = {
         let _t = crate::prof::timer("lambda_classes");
         lambda_classes(b)
     };
-    st[0] = cls.len() as u64;
+    st[1] = cls.len() as u64;
     if cls.is_empty() {
-        return done("NO", "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])".into(), None, &st);
+        return done("NO", "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])".into(), None, stats_of(&st));
     }
-    let (n_cap, e_cap) = uniform_caps(n, &beta);
     let mut unit = false;
     let mut ods: Vec<ExactOrder> = vec![];
     let mut tasks: Vec<Task> = vec![];
@@ -755,18 +1298,18 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
         };
         match od.typ {
             OrderType::Unit => {
-                st[1] += 1;
+                st[2] += 1;
                 unit = true;
                 continue;
             }
             OrderType::None => {
-                st[2] += 1;
+                st[3] += 1;
                 continue;
             }
-            OrderType::Wild => st[3] += 1,
+            OrderType::Wild => st[4] += 1,
         }
         if !g_set_nonempty(&od) {
-            st[4] += 1; // never certifies (Theorem W(a))
+            st[5] += 1; // never certifies (Theorem W(a))
             continue;
         }
         let grid = {
@@ -775,7 +1318,7 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
         };
         for s in grid {
             tasks.push(Task { cls: ci, od: ods.len(), descent: Descent::new(&s, &n_cap, &e_cap), s });
-            st[5] += 1;
+            st[6] += 1;
         }
         ods.push(od);
     }
@@ -793,7 +1336,7 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
             };
             match end {
                 None => {
-                    st[7] += CHUNK;
+                    st[8] += CHUNK;
                     nxt.push(t);
                 }
                 Some(TaskEnd::Cert(mut cert)) => {
@@ -806,12 +1349,12 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
                         Err(e) => panic!("{}", e),
                     }
                     let why = format!("certificate at order {}, s = {}", py_tuple(&ods[t.od].order), t.s.to_string_py());
-                    return done("YES", why, Some(Certificate::CVectors(cert)), &st);
+                    return done("YES", why, Some(Certificate::CVectors(cert)), stats_of(&st));
                 }
                 Some(TaskEnd::Bad(why)) => {
                     bad[t.cls] += 1;
                     if bad[t.cls] == n + 1 {
-                        st[6] += 1;
+                        st[7] += 1;
                     }
                     if why == "stuck" || why == "zero" {
                         // one-class NO rule (write-up Corollary cor:R2)
@@ -821,7 +1364,7 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
                                 "n+1 values of s end stuck or at a zero height at order {} (Corollary R2)",
                                 py_tuple(&ods[t.od].order)
                             );
-                            return done("NO", why, None, &st);
+                            return done("NO", why, None, stats_of(&st));
                         }
                     }
                 }
@@ -832,24 +1375,11 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
         if let Some(p) = progress.as_mut() {
             p(total - tasks.len(), total);
         }
-        if !tasks.is_empty() && !late_done && st[7] >= late_filters_after() {
+        if !tasks.is_empty() && !late_done && st[8] >= late_filters_after() {
             late_done = true;
-            if n >= 5 {
-                let _t = crate::prof::timer("subquiver4");
-                if let Some((s, how)) = subquiver_filter(b, 4, ctx) {
-                    let why = format!("full subquiver on {} is not mutation-acyclic ({}; [BMR])", fmt_list(&s), how);
-                    return done("NO", why, None, &st);
-                }
-            }
-            if n <= 5 {
-                let _t = crate::prof::timer("coxeter_candidates");
-                let f = ExactOrder::new(b, &cls[0], ctx).f;
-                if let Some(c) = coxeter_candidates(&f, 300000) {
-                    if c.is_empty() {
-                        let why = "no connected acyclic quiver has the Coxeter polynomial of Lambda(B) (Lemma candidate)";
-                        return done("NO", why.into(), None, &st);
-                    }
-                }
+            let f = fl_adjugate(&coxeter(&companion(b, &cls[0]))).0;
+            if let Some(why) = late_filters(b, &f, ctx) {
+                return done("NO", why, None, stats_of(&st));
             }
         }
     }
@@ -860,8 +1390,8 @@ pub fn decide_auto(b: &Mat, ctx: &mut Ctx, mut progress: AutoProgress) -> Decide
         };
         if let Some((path, acyclic)) = fs {
             let why = "finite mutation class with an acyclic quiver".to_string();
-            return done("YES", why, Some(Certificate::MutationPath { path, acyclic }), &st);
+            return done("YES", why, Some(Certificate::MutationPath { path, acyclic }), stats_of(&st));
         }
     }
-    done("NO", "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)".into(), None, &st)
+    done("NO", "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)".into(), None, stats_of(&st))
 }
