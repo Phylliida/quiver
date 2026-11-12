@@ -14,6 +14,7 @@ import QuiverMutation.Functional
 import QuiverMutation.Spectral
 import QuiverMutation.Derived
 import QuiverMutation.Transjective
+import QuiverMutation.DominantLimit
 import QuiverMutation.PerronLimit
 import QuiverMutation.Perron
 import QuiverMutation.TheoremM

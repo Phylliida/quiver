@@ -22,10 +22,6 @@ noncomputable def uval (sd : SpectralData B) (v : Vec n) : ℝ := ev (pF sd) v /
 lemma vR_mulVec (M : Mat n) (v : Vec n) : vR (M *ᵥ v) = toReal M *ᵥ vR v :=
   (toReal_mulVec M v).symm
 
-lemma coxPow_one_eq (hskew : IsSkew B) (hup : UpperLabelled B) :
-    coxPow (companion_isUnitri B) 1 = coxeter B := by
-  simp [coxPow, coxUnit, coxeter, cartan_eq_companion_add hskew hup]
-
 lemma ev_pF_coxeter (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData B) (v : Vec n) :
     ev (pF sd) (coxeter B *ᵥ v) = sd.ρ * ev (pF sd) v := by
   rw [ev_eq_dotProduct, ev_eq_dotProduct, vR_mulVec, pF, neg_dotProduct, neg_dotProduct,

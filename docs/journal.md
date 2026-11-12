@@ -1227,3 +1227,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   Viol, viol_step, ratio_bound, theoremM. Axioms of theoremM: only sorryAx (from perron (d) sorries); model D is a parameter.
 - NEXT: prove perron (d) (PerronLimit.lean sorries: ellP_yp_ne_zero, perron_limit_plus/minus) via Gelfand formula; then concrete
   Theorem M corollary; Lemma section, slicechamber, intermediate, axis.
+- DONE: DominantLimit.lean (maxGenEigenspace_eq_span, eq_smul_of_eigvec, dot_left_right_ne_zero, tendsto_pow_entry_zero via
+  Gelfand + linfty op norm, toC/vC, dominant_limit), PerronLimit.lean sorries discharged (charpoly_coxInv: Psi = U^-T Phi^T U^T,
+  charpoly_mul_comm). Theorem M axioms now: propext, Classical.choice, Quot.sound, spectral_dominant. NO sorry anywhere.
+- NEXT: concrete corollaries + Lemma section (combinatorial), Cor slicechamber/intermediate, Lemma axis, transport.
