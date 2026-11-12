@@ -89,7 +89,7 @@ A variant, the \emph{axis walk} (Algorithm~\ref{alg:walk}), is complete. The pro
 \end{theoremBp}
 
 \begin{theorem*}[Theorem D: decidability; Theorem~\ref{thm:decidable}]
-A bounded version of the axis walk (Algorithm~\ref{alg:bounded}) halts on every input after at most $T(B)\le(n(1+\beta))^{8n^5}$ operations, where $\beta=\max|b_{ij}|$, and answers correctly (Theorem~\ref{thm:explicit}). Hence mutation-acyclicity is decidable. So is mutation equivalence when one of the two quivers is mutation-acyclic. The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift}.
+A bounded version of the axis walk (Algorithm~\ref{alg:bounded}) halts on every input after at most $T(B)\le(n(1+\beta))^{8n^5}$ operations, where $\beta=\max|b_{ij}|$, and answers correctly (Theorem~\ref{thm:explicit}). A depth potential improves this to $(n(1+\beta))^{6n^4}$ (Corollary~\ref{cor:6n4}). Hence mutation-acyclicity is decidable. So is mutation equivalence when one of the two quivers is mutation-acyclic. The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift}.
 \end{theorem*}
 
 \begin{theorem*}[Theorem P: proper orders suffice; Theorem~\ref{thm:P}]
@@ -129,6 +129,8 @@ Theorem~D (decidability, computable runtime bound) & Proved here modulo Theorem~
 Termination of the practical Algorithms~\ref{alg:decide}, \ref{alg:walk} & Proved at Lorentzian orders (Proposition~\ref{prop:lorentz}). Elsewhere, termination is guaranteed only for the bounded variant of Theorem~D. \\
 Theorem~P and Corollary~\ref{cor:Lambda} (proper orders suffice) & Proved here from \cite{Ne,FN} and Proposition~\ref{prop:seedorder}. Tested in a prototype; not yet in \code{mutation\_acyclic.py}. \\
 Restriction to the $n$ rotations of one order of $\Lambda(B)$ & False (Example~\ref{ex:rotations}). \\
+Lemmas~\ref{lem:reject} ($n+1$ rejection) and~\ref{lem:gset} (which exponents certify) & Proved here; Lemma~\ref{lem:gset} is from a moonshot report, checked by an independent audit (\code{docs/moonshots/audit}). \\
+Theorem~\ref{thm:depth} (depth bound), Corollary~\ref{cor:6n4} ($T(B)\le(n(1+\beta))^{6n^4}$), Proposition~\ref{prop:lowerbound} & Proved here, from a moonshot report checked by the audit; the proposition's identities were verified symbolically. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1051,6 +1053,61 @@ Numbers in $\Q(\rho)$ are integer polynomials in $\rho$, and $\rho$ is isolated 
 On all rank-$4$ quivers with $\max|b_{ij}|\le3$ (2277) and all rank-$5$ quivers with $\max|b_{ij}|=1$ (268), the exact implementation gives the same answers and acyclic classes as the floating-point one, and no cap is ever reached. It takes at most $6$\,s per quiver in rank~$4$ and at most $50$\,s in rank~$5$.
 \end{remark}
 
+\subsection{A depth bound for the descent}\label{sec:depth}
+The step bound $N_*$ of Lemma~\ref{lem:caps} counts roots of bounded height, which is wasteful. A potential that the greedy descent strictly lowers gives a much smaller bound. The results of this subsection come from the descent moonshot (\code{docs/moonshots/descent}) and were checked in \code{docs/moonshots/audit}.
+
+Let $\vphi$ be generic with $N(\vphi)$ finite, so that $P=P_\vphi$ is a positive system with simple system $\Pi=\Pi_\vphi$ (Lemma~\ref{lem:tits}), and $(W,\{s_\pi\}_{\pi\in\Pi})$ is a Coxeter system with length function $\ell$. The \emph{depth} of $\beta\in P$ is $\mathrm{dp}(\beta)=\min\{\ell(w):w(\beta)\notin P\}$. So $\mathrm{dp}(\pi)=1$ for $\pi\in\Pi$, and $\mathrm{dp}(\beta)\le\mathrm{ht}_\Pi(\beta)$. We use the standard fact that $s_\pi$ permutes $P\setminus\{\pi\}$.
+
+\begin{lemma}\label{lem:fold}
+If $x,y\in P$ and $\ip{x}{y}_0<0$, then $\mathrm{dp}(x)<\mathrm{dp}(s_yx)$.
+\end{lemma}
+
+\begin{proof}
+Put $z=s_yx=x+|\ip{x}{y}_0|\,y\in P$ and $m=\mathrm{dp}(z)$, and take $w$ with $\ell(w)=m$ and $w(z)\notin P$. Then $w(x)\notin P$ or $w(y)\notin P$.
+
+\emph{Case $w(x)\notin P$.} Write $w=s_\pi w''$ with $\ell(w'')=m-1$. Minimality gives $w''(z)\in P$, hence $w''(z)=\pi$. If $w''(x)$ were in $P$, the same argument would give $w''(x)=\pi$, so $x=z$, which is impossible. So $\mathrm{dp}(x)\le m-1$.
+
+\emph{Case $w(y)\notin P$.} Write $w=s_{\pi_1}\cdots s_{\pi_m}$, and let $t$ be maximal with $s_{\pi_t}\cdots s_{\pi_m}(y)\notin P$. Then $v(y)=\pi_t$ for $v=s_{\pi_{t+1}}\cdots s_{\pi_m}$, so $s_{\pi_t}=vs_yv^{-1}$, and $ws_y$ is $w$ with the letter $s_{\pi_t}$ deleted. Since $(ws_y)(x)=w(z)\notin P$, we get $\mathrm{dp}(x)\le m-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:rays}
+Let $x,y\in P$ with $\alpha=\ip{x}{y}_0\ge2$, and suppose that $x'=\alpha y-x$ lies in $P$ with $\vphi(x')<\vphi(x)$. Then $\mathrm{dp}(x')<\mathrm{dp}(x)$.
+\end{lemma}
+
+\begin{proof}
+$W'=\langle s_x,s_y\rangle$ is infinite dihedral, since $s_xs_y$ has trace $\alpha^2-2\ge2$ on the span of $x,y$ and is not the identity. By Theorem~\ref{thm:dyer} it has canonical roots $\beta_1,\beta_2\in P$ with $c'=-\ip{\beta_1}{\beta_2}_0\ge2$. Let $u_0=0$, $u_1=1$ and $u_{k+1}=c'u_k-u_{k-1}$. This sequence is increasing, and $u_{k+1}/u_k$ is decreasing by Cassini's identity $u_{k+1}^2-u_ku_{k+2}=1$. The roots of $W'$ in $P$ are the two rays $a_k=u_{k+1}\beta_1+u_k\beta_2$ and $b_k=u_k\beta_1+u_{k+1}\beta_2$, and $\ip{a_k}{b_l}_0<0$. So roots with positive pairing lie on one ray, and $x,y,x'$ lie on one ray, with $x'$ before $x$ because $\vphi$ increases along each ray. For any $w\in W$, the set of roots on a ray that $w$ sends out of $P$ is an initial segment, because $\vphi\circ w$ is monotone in sign along the ray and $N(\vphi\circ w)$ is finite. Hence $\mathrm{dp}$ is strictly increasing along each ray, by the last-letter argument in the proof of Lemma~\ref{lem:fold}.
+\end{proof}
+
+\begin{theorem}\label{thm:depth}
+Let $\sigma$ be a seed order of $B$ with transport map $L$, and let $s$ be such that $\vphi=\vphi_{u(s)}$ is generic (Lemma~\ref{lem:transport}). Each step of \textsc{Descent}$(U,s\lambda_++s^{-1}\lambda_-,\infty)$ lowers $D(\Gamma)=\sum_i\mathrm{dp}(L\gamma_i)$ by at least one. Hence the number of steps is at most $\sum_a\mathrm{dp}(w_a)-n\le\sum_a\mathrm{ht}_\Pi(w_a)-n$, where the $w_a=\pm Le_a\in P$ are the $c$-vectors made $\vphi$-positive.
+\end{theorem}
+
+\begin{proof}
+A step replaces $\gamma_i$ by $\eps(\gamma_i-\alpha\gamma_j)$, with $\alpha=\ip{\gamma_i}{\gamma_j}>0$, which lowers the height $h_i$. If $\eps=1$, then $\gamma_i=s_{\gamma_j}(\gamma_i')$ for the new vector $\gamma_i'$, and $\ip{\gamma_i'}{\gamma_j}=-\alpha<0$, so Lemma~\ref{lem:fold} applies. If $\eps=-1$ and $\alpha\ge2$, Lemma~\ref{lem:rays} applies. If $\eps=-1$ and $\alpha=1$, then $h_i<h_j<2h_i$, and the step lowers $h_i$ by $2h_i-h_j$. The reverse move $(j,i)$ is admissible and lowers $h_j$ by $h_i$, which is more. So \textsc{Descent}, which maximises the decrease, never makes this step. At the end $L\Gamma=\Pi$ (Proposition~\ref{prop:descent}), where $D=n$.
+\end{proof}
+
+The choice of the move with maximal decrease matters here. In type $A_2$ another admissible move keeps $D$ constant.
+
+\begin{corollary}\label{cor:6n4}
+In Theorem~\ref{thm:explicit}, the descent cap $N_*$ may be replaced by $N'_*=nR_*$, and then $T(B)\le(n(1+\beta))^{6n^4}$.
+\end{corollary}
+
+\begin{proof}
+In the situation of Lemma~\ref{lem:caps}(a), $\mathrm{ht}_\Pi(w_a)\le\vphi(w_a)/h_*\le H_0/h_*\le R_*$. So Theorem~\ref{thm:depth} bounds the number of steps by $nR_*$. In the count of Theorem~\ref{thm:explicit} this gives $\log T(B)\le n^3L+5n^4L+O(\log n)\le6n^4L$ for $n\ge3$.
+\end{proof}
+
+The descent itself cannot be polynomial in $\log\beta$.
+
+\begin{proposition}\label{prop:lowerbound}
+Let $k\ge2$ be even, and let $B$ be the cyclic triangle with $b_{01}=k+2$, $b_{12}=2$ and $b_{20}=k$, so that $\beta=k+2$. The order $\sigma=(0,1,2)$ is a seed order. For every generic $s>1$, which includes the grid values $s^{(1)},\dots,s^{(2n)}$, \textsc{Descent} at $\sigma$ takes at least $k/2=(\beta-2)/2$ steps.
+\end{proposition}
+
+\begin{proof}[Sketch]
+Here $c_U$ has characteristic polynomial $(x+1)(x^2-6x+1)$, so $\rho=3+2\sqrt2$. Put $\delta=e_1+e_2$. This vector is isotropic and orthogonal to $e_1$ and $e_2$, and $\ip{e_0}{e_1}=-(k+2)$, $\ip{e_0}{\delta}=-2$. Exact computation in $\Q(\sqrt2)$ gives $\vphi_s(e_1)/\vphi_s(\delta)\in[k/2+0.58,\,k/2+3.42]$ for all $s>0$. For $s>1$ the basis before step $t$ is $(e_0,x_{t-1},x_t)$ with $x_j=e_1-j\delta$. The only admissible move is $x_{t-1}\mapsto x_{t+1}$, and this phase lasts at least $k/2$ steps. That $\sigma$ is a seed order follows from Theorem~\ref{thm:soundness}, with an explicit certificate. The identities were checked symbolically in $k$, and the step counts $k/2+1$ and $k/2+3$ were reproduced for $k\le640$ (\code{docs/moonshots/descent}; independently in \code{docs/moonshots/audit}). The other two classes of $\Lambda(B)$ also need at least $k/2$ steps.
+\end{proof}
+
+The mutation distance from this $B$ to an acyclic quiver is exactly $k/2$, so the descent length matches it. An accelerated descent, which applies whole periodic runs at once, avoids this linear growth in experiments (\code{docs/moonshots/descent/code/acc.py}). It needs $6$ to $20$ iterations on all affine families tried. A polynomial bound in $(n,\log\beta)$ for it is open.
+
 \section{Proper cyclic orders suffice}\label{sec:proper}
 %======================================================================
 
@@ -1124,7 +1181,7 @@ This lemma is due to the moonshot report \code{docs/moonshots/window}. It was ch
 The default mode \code{orders='auto'} of \code{mutation\_acyclic.py} implements Corollary~\ref{cor:Lambda}, Lemma~\ref{lem:reject} and Lemma~\ref{lem:gset} exactly. In order, it does the following.
 \begin{enumerate}[label=(\arabic*)]
 \item It answers \NO{} if the in- or out-neighbourhood of some vertex contains an oriented cycle~\cite[Thm.~4.4]{Ne}, or if some full subquiver on three vertices is mutation-cyclic by~\cite{BBH}. The second test is valid because full subquivers of mutation-acyclic quivers are mutation-acyclic~\cite{BMR}.
-\item It tries a cheap combinatorial search for \YES, from the forks moonshot (\code{docs/moonshots/forks}). It unforks by mutating at points of return in Warkentin's sense, then runs a short best-first search that never exceeds the current maximal weight. A success is an explicit mutation sequence, so this step cannot cause a wrong answer.
+\item It tries a cheap combinatorial search for \YES, from the forks moonshot (\code{docs/\allowbreak moonshots/\allowbreak forks}). It unforks by mutating at points of return in Warkentin's sense, then runs a short best-first search that never exceeds the current maximal weight. A success is an explicit mutation sequence, so this step cannot cause a wrong answer.
 \item It answers \NO{} if $\Lambda(B)=\emptyset$.
 \item It skips the classes of $\Lambda(B)$ with $G(\sigma)=\emptyset$, which never certify (Lemma~\ref{lem:gset}).
 \item It runs the descents for the remaining pairs (class, grid value $s$) interleaved, a few steps at a time, and drops an order as soon as it has $n+1$ bad values (Lemma~\ref{lem:reject}).
