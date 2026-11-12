@@ -1,0 +1,625 @@
+//! Data for one linear order: companion, Coxeter matrix, characteristic polynomial, the dominant eigenvalue rho
+//! (exact, see rho.rs), eigen-functionals and eigenvectors in Q(rho), the rational grid, Gelfand bounds and the
+//! certificate window.
+
+use crate::arith::*;
+use crate::quiver::*;
+use crate::rho::Rho;
+use num_traits::{One, Signed, Zero};
+use std::cell::RefCell;
+use std::collections::HashMap;
+
+thread_local! {
+    static CYC: RefCell<HashMap<usize, Poly>> = RefCell::new(HashMap::new());
+}
+
+pub fn cyclotomic(d: usize) -> Poly {
+    if let Some(p) = CYC.with(|c| c.borrow().get(&d).cloned()) {
+        return p;
+    }
+    let mut p = vec![Z::zero(); d + 1];
+    p[0] = z(-1);
+    p[d] = Z::one();
+    for e in 1..d {
+        if d % e == 0 {
+            let (q, r) = pdivmod_monic(&p, &cyclotomic(e));
+            assert!(r.is_empty(), "cyclotomic division");
+            p = q;
+        }
+    }
+    CYC.with(|c| c.borrow_mut().insert(d, p.clone()));
+    p
+}
+
+/// remove all cyclotomic factors; phi(d) >= sqrt(d/2), so d <= 2 n^2 suffices
+pub fn strip_cyclotomic(f: &[Z]) -> Poly {
+    let mut g = f.to_vec();
+    let n = f.len() - 1;
+    for d in 1..(2 * n * n + 3) {
+        let c = cyclotomic(d);
+        if c.len() - 1 > n {
+            continue;
+        }
+        while g.len() >= c.len() {
+            let (q, r) = pdivmod_monic(&g, &c);
+            if !r.is_empty() {
+                break;
+            }
+            g = q;
+        }
+    }
+    g
+}
+
+/// g / gcd(g, g') for a monic integer polynomial g; the result is monic with integer coefficients
+pub fn squarefree_part(g: &[Z]) -> Poly {
+    let d = qgcd(&to_q(g), &to_q(&pderiv(g)));
+    if d.len() <= 1 {
+        return g.to_vec();
+    }
+    let (q, r) = qdivmod(&to_q(g), &d);
+    assert!(r.is_empty());
+    q.iter()
+        .map(|x| {
+            assert!(x.d.is_one(), "squarefree_part: non-integral");
+            x.n.clone()
+        })
+        .collect()
+}
+
+pub fn sturm_sequence(h: &[Z]) -> Vec<QPoly> {
+    let mut seq = vec![to_q(h), to_q(&pderiv(h))];
+    while seq.last().unwrap().len() > 1 {
+        let r = qdivmod(&seq[seq.len() - 2], &seq[seq.len() - 1]).1;
+        if r.is_empty() {
+            break;
+        }
+        seq.push(r.iter().map(|x| x.neg()).collect());
+    }
+    seq
+}
+
+fn sign_changes(seq: &[QPoly], x: &Q) -> i64 {
+    let vals: Vec<i32> = seq.iter().map(|p| qsign_at(p, x)).filter(|&s| s != 0).collect();
+    vals.windows(2).filter(|w| (w[0] > 0) != (w[1] > 0)).count() as i64
+}
+
+/// isolating interval (lo, hi) with dyadic endpoints for the largest real root of h, if that root is > 1
+pub fn largest_root_above_one(h: &[Z]) -> Option<(Q, Q)> {
+    let seq = sturm_sequence(h);
+    let mut mx = Z::zero();
+    for c in &h[..h.len() - 1] {
+        if c.abs() > mx {
+            mx = c.abs();
+        }
+    }
+    let b = Q::int(Z::one() + mx);
+    let count = |a: &Q, b: &Q| sign_changes(&seq, a) - sign_changes(&seq, b);
+    if count(&Q::one(), &b) == 0 {
+        return None;
+    }
+    let (mut lo, mut hi) = (Q::one(), b);
+    let two = Q::from_i(2);
+    while count(&lo, &hi) > 1 {
+        let mid = lo.add(&hi).div(&two);
+        if count(&mid, &hi) >= 1 {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    Some((lo, hi))
+}
+
+/// exact Schur-Cohn test: all roots of f(rho x)/(x - 1) lie in the open unit disk, i.e. rho is a simple root of f and
+/// every other root has modulus < rho
+pub fn strictly_dominant(f: &[Z], r: &mut Rho) -> bool {
+    let n = f.len() - 1;
+    let ff: Vec<Poly> = (0..=n)
+        .map(|i| {
+            if f[i].is_zero() {
+                vec![]
+            } else {
+                let mut p = vec![Z::zero(); i + 1];
+                p[i] = f[i].clone();
+                p
+            }
+        })
+        .collect();
+    let mut qs: Vec<Poly> = vec![vec![]; n];
+    qs[n - 1] = ff[n].clone();
+    for i in (1..n).rev() {
+        qs[i - 1] = padd(&ff[i], &qs[i]);
+    }
+    if r.sign(&padd(&ff[0], &qs[0])) != 0 {
+        return false;
+    }
+    let mut a: Vec<Poly> = qs.iter().map(|q| r.reduce(q)).collect();
+    while a.len() > 1 {
+        let d = a.len() - 1;
+        let a0 = a[0].clone();
+        let ad = a[d].clone();
+        if r.sign(&pmul(&psub(&ad, &a0), &padd(&ad, &a0))) <= 0 {
+            return false;
+        }
+        a = (0..d).map(|i| r.reduce(&psub(&pmul(&ad, &a[i + 1]), &pmul(&a0, &a[d - 1 - i])))).collect();
+    }
+    true
+}
+
+// =====================================================================================================================
+// outward-rounded dyadic interval matrices: entries [lo, hi] are integer numerators over the fixed denominator 2^P
+// (the same arithmetic as the Python reference, which rounds to multiples of 2^-P after every product and sum)
+// =====================================================================================================================
+
+type IvMat = Vec<Vec<(Z, Z)>>;
+
+fn ivmat_mul_scaled(x: &IvMat, y: &IvMat, p: u64) -> IvMat {
+    let n = x.len();
+    let m = y[0].len();
+    let l = y.len();
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        let mut row = Vec::with_capacity(m);
+        for j in 0..m {
+            let mut lo = Z::zero();
+            let mut hi = Z::zero();
+            for k in 0..l {
+                let a = &x[i][k];
+                let b = &y[k][j];
+                let p0 = &a.0 * &b.0;
+                let p1 = &a.0 * &b.1;
+                let p2 = &a.1 * &b.0;
+                let p3 = &a.1 * &b.1;
+                let mut mn = &p0;
+                let mut mx = &p0;
+                for q in [&p1, &p2, &p3] {
+                    if q < mn {
+                        mn = q;
+                    }
+                    if q > mx {
+                        mx = q;
+                    }
+                }
+                lo += mn >> p; // floor(mn / 2^P)
+                hi += -((-mx) >> p); // ceil(mx / 2^P)
+            }
+            row.push((lo, hi));
+        }
+        out.push(row);
+    }
+    out
+}
+
+fn ivmat_norm_scaled(x: &IvMat) -> Z {
+    let mut best: Option<Z> = None;
+    for row in x {
+        let mut s = Z::zero();
+        for e in row {
+            let a = e.0.abs();
+            let b = e.1.abs();
+            s += if a >= b { a } else { b };
+        }
+        if best.as_ref().map_or(true, |b| s > *b) {
+            best = Some(s);
+        }
+    }
+    best.unwrap_or_default()
+}
+
+fn iv_div(a: &(Q, Q), b: &(Q, Q)) -> (Q, Q) {
+    assert!(b.0.sign() > 0 || b.1.sign() < 0, "iv_div by an interval containing 0");
+    let qs = [a.0.div(&b.0), a.0.div(&b.1), a.1.div(&b.0), a.1.div(&b.1)];
+    let mut mn = qs[0].clone();
+    let mut mx = qs[0].clone();
+    for q in &qs[1..] {
+        if *q < mn {
+            mn = q.clone();
+        }
+        if *q > mx {
+            mx = q.clone();
+        }
+    }
+    (mn, mx)
+}
+
+/// floor(x 2^P)
+fn rd_scaled(x: &Q, p: u64) -> Z {
+    Q::raw(&x.n << p, x.d.clone()).floor()
+}
+/// ceil(x 2^P)
+fn ru_scaled(x: &Q, p: u64) -> Z {
+    Q::raw(&x.n << p, x.d.clone()).ceil()
+}
+
+/// the least m >= 0 with L ratio^m > U (L, U > 0, ratio > 1): the number of passes of
+/// `while val <= U: val *= ratio` starting from val = L. Exact (integer cross products).
+pub fn steps_above(l: &Q, u: &Q, ratio: &Q) -> usize {
+    if !(is_pos(&l.n) && is_pos(&u.n) && ratio.n > ratio.d) {
+        let mut m = 0;
+        let mut val = l.clone();
+        while val <= *u {
+            val = val.mul(ratio);
+            m += 1;
+        }
+        return m;
+    }
+    let a = &u.n * &l.d;
+    let bv = &l.n * &u.d;
+    let above = |m: usize| -> bool {
+        &bv * num_traits::pow(ratio.n.clone(), m) > &a * num_traits::pow(ratio.d.clone(), m)
+    };
+    if above(0) {
+        return 0;
+    }
+    let (mut lo, mut hi) = (0usize, 1usize);
+    while !above(hi) {
+        lo = hi;
+        hi *= 2;
+    }
+    while hi - lo > 1 {
+        let mid = lo + (hi - lo) / 2;
+        if above(mid) {
+            hi = mid;
+        } else {
+            lo = mid;
+        }
+    }
+    hi
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum OrderType {
+    Unit,
+    None,
+    Wild,
+}
+
+pub struct Gel {
+    pub theta: Q,
+    pub c: Q,
+    pub t: usize,
+    pub kb: Q,
+}
+
+pub struct ExactOrder {
+    pub order: Vec<usize>,
+    pub n: usize,
+    pub u: Mat,
+    pub c: Mat,
+    pub ci: Mat,
+    pub f: Poly,
+    pub typ: OrderType,
+    pub r: Option<Rho>,
+    pub lp: Vec<Poly>,
+    pub lm: Vec<Poly>,
+    pub yp: Vec<Poly>,
+    pub ym: Vec<Poly>,
+    pow: HashMap<i64, Mat>,
+    gel: HashMap<i32, std::rc::Rc<Gel>>,
+}
+
+impl ExactOrder {
+    pub fn new(b: &Mat, order: &[usize]) -> ExactOrder {
+        let n = b.len();
+        let u = companion(b, order);
+        let c = coxeter(&u);
+        let ci = coxeter_inverse(&u);
+        let (f, bs) = fl_adjugate(&c);
+        let mut pow = HashMap::new();
+        pow.insert(0i64, identity(n));
+        let mut od = ExactOrder {
+            order: order.to_vec(),
+            n,
+            u,
+            c,
+            ci,
+            f: f.clone(),
+            typ: OrderType::None,
+            r: None,
+            lp: vec![],
+            lm: vec![],
+            yp: vec![],
+            ym: vec![],
+            pow,
+            gel: HashMap::new(),
+        };
+        let g = strip_cyclotomic(&f);
+        if g.len() <= 1 {
+            od.typ = OrderType::Unit;
+            return od;
+        }
+        let h = squarefree_part(&g);
+        let iv = match largest_root_above_one(&h) {
+            None => {
+                od.typ = OrderType::None;
+                return od;
+            }
+            Some(iv) => iv,
+        };
+        let mut r = Rho::new(h, &iv.0, &iv.1);
+        if !strictly_dominant(&f, &mut r) {
+            od.typ = OrderType::None;
+            od.r = Some(r);
+            return od;
+        }
+        // adj(rho I - c)_{ij} = sum_d (B_{n-1-d})_{ij} rho^d ;  rho^{n-1} adj(rho^{-1} I - c)_{ij} = sum_d (B_d)_{ij} rho^d
+        let pp: Vec<Vec<Poly>> = (0..n)
+            .map(|i| (0..n).map(|j| r.reduce(&ptrim((0..n).map(|d| bs[n - 1 - d][i][j].clone()).collect()))).collect())
+            .collect();
+        let pm: Vec<Vec<Poly>> = (0..n)
+            .map(|i| (0..n).map(|j| r.reduce(&ptrim((0..n).map(|d| bs[d][i][j].clone()).collect()))).collect())
+            .collect();
+        fn nonzero_row(p: &[Vec<Poly>], r: &mut Rho) -> Vec<Poly> {
+            for row in p {
+                // any(R.sign(e) for e in row): short-circuit at the first nonzero
+                for e in row {
+                    if r.sign(e) != 0 {
+                        return row.clone();
+                    }
+                }
+            }
+            panic!("StopIteration: no nonzero row");
+        }
+        fn nonzero_col(p: &[Vec<Poly>], r: &mut Rho) -> Vec<Poly> {
+            let n = p.len();
+            for j in 0..n {
+                for i in 0..n {
+                    if r.sign(&p[i][j]) != 0 {
+                        return (0..n).map(|i| p[i][j].clone()).collect();
+                    }
+                }
+            }
+            panic!("StopIteration: no nonzero column");
+        }
+        od.lp = nonzero_row(&pp, &mut r);
+        od.yp = nonzero_col(&pp, &mut r);
+        od.lm = nonzero_row(&pm, &mut r);
+        od.ym = nonzero_col(&pm, &mut r);
+        // relative sign: chi_U(x, x) > 0 for lam_+ + lam_- = chi_U(x, -)
+        let ui = inv_unitri(&od.u);
+        let ph: Vec<Poly> = (0..n).map(|i| padd(&od.lp[i], &od.lm[i])).collect();
+        let mut q: Poly = vec![];
+        for j in 0..n {
+            for k in 0..n {
+                if !ui[j][k].is_zero() {
+                    q = padd(&q, &pscale(&pmul(&ph[j], &ph[k]), &ui[j][k]));
+                }
+            }
+        }
+        let sq = r.sign(&q);
+        if sq == 0 {
+            od.typ = OrderType::None;
+            od.r = Some(r);
+            return od;
+        }
+        if sq < 0 {
+            od.lm = od.lm.iter().map(|p| pneg(p)).collect();
+        }
+        od.typ = OrderType::Wild;
+        od.r = Some(r);
+        od
+    }
+
+    pub fn rho(&mut self) -> &mut Rho {
+        self.r.as_mut().unwrap()
+    }
+
+    /// c^m as an exact integer matrix (m may be negative); computed iteratively and cached
+    pub fn power(&mut self, m: i64) -> &Mat {
+        if !self.pow.contains_key(&m) {
+            let step: i64 = if m > 0 { 1 } else { -1 };
+            let mut j = m;
+            while !self.pow.contains_key(&(j - step)) {
+                j -= step;
+            }
+            let mut i = j;
+            loop {
+                let next = {
+                    let mm = if m > 0 { &self.c } else { &self.ci };
+                    mat_mul(mm, &self.pow[&(i - step)])
+                };
+                self.pow.insert(i, next);
+                if i == m {
+                    break;
+                }
+                i += step;
+            }
+        }
+        &self.pow[&m]
+    }
+
+    /// 2n+1 rational values s_j with s_j^(8(2n+1)) in [rho^(8j-1), rho^(8j+1)], j = 0..2n
+    pub fn grid(&mut self) -> Vec<Q> {
+        let n = self.n;
+        let kk = (8 * (2 * n + 1)) as u32;
+        let r = self.r.as_mut().unwrap();
+        let mut out = vec![Q::one()];
+        for j in 1..=(2 * n) {
+            let j = j as u32;
+            let (tlo, thi) = loop {
+                let tlo = r.hi().pow(8 * j - 1);
+                let thi = r.lo().pow(8 * j + 1);
+                if tlo < thi {
+                    break (tlo, thi);
+                }
+                r.refine();
+            };
+            let mut a = Q::one();
+            let mut b = r.hi();
+            let two = Q::from_i(2);
+            loop {
+                let m = a.add(&b).div(&two);
+                let v = m.pow(kk);
+                if v < tlo {
+                    a = m;
+                } else if v > thi {
+                    b = m;
+                } else {
+                    out.push(m);
+                    break;
+                }
+            }
+        }
+        out
+    }
+
+    /// constants (theta, C, t, Kb) with theta < rho such that ||M^m v||_inf <= Kb C theta^m ||v without coord t||_inf
+    /// for all m >= 0 and all v with lam(v) = 0, where (M, lam) = (c, lam_+) or (c^{-1}, lam_-)
+    pub fn gelfand(&mut self, direction: i32) -> std::rc::Rc<Gel> {
+        if let Some(g) = self.gel.get(&direction) {
+            return g.clone();
+        }
+        let n = self.n;
+        let (mm, lam) = if direction > 0 { (&self.c, &self.lp) } else { (&self.ci, &self.lm) };
+        let r = self.r.as_mut().unwrap();
+        let nz: Vec<usize> = (0..n).filter(|&i| r.sign(&lam[i]) != 0).collect();
+        // Python max(nz, key=...): keys evaluated in order, first maximum
+        let mut t = usize::MAX;
+        let mut tkey: Option<Q> = None;
+        for &i in &nz {
+            let kv = r.abs_lo(&lam[i]);
+            if tkey.as_ref().map_or(true, |tk| kv > *tk) {
+                t = i;
+                tkey = Some(kv);
+            }
+        }
+        let idx: Vec<usize> = (0..n).filter(|&i| i != t).collect();
+        let mut p: u64 = 64;
+        loop {
+            r.refine_to(p + 16);
+            let lt = r.bounds(&lam[t]);
+            let mut ratio: HashMap<usize, (Q, Q)> = HashMap::new();
+            for &i in &idx {
+                let bi = r.bounds(&lam[i]);
+                ratio.insert(i, iv_div(&bi, &lt));
+            }
+            let a: IvMat = idx
+                .iter()
+                .map(|&j| {
+                    idx.iter()
+                        .map(|&i| {
+                            let mji = Q::int(mm[j][i].clone());
+                            let mjt = Q::int(mm[j][t].clone());
+                            let x0 = ratio[&i].0.mul(&mjt);
+                            let x1 = ratio[&i].1.mul(&mjt);
+                            let mx = Q::max_of(x0.clone(), x1.clone());
+                            let mn = Q::min_of(x0, x1);
+                            (rd_scaled(&mji.sub(&mx), p), ru_scaled(&mji.sub(&mn), p))
+                        })
+                        .collect()
+                })
+                .collect();
+            let mut kb = Q::one();
+            for &i in &idx {
+                kb = kb.add(&Q::max_of(ratio[&i].0.abs(), ratio[&i].1.abs()));
+            }
+            let rlo = r.lo();
+            let mut s = a.clone();
+            let mut pw: u32 = 1;
+            let one = Z::one() << p;
+            let floor_theta = Q::raw(Z::one(), one.clone());
+            for _q in 1..(6 + p / 32) {
+                s = ivmat_mul_scaled(&s, &s, p);
+                pw *= 2;
+                let nnum = ivmat_norm_scaled(&s); // N = nnum / 2^P; ceil(N 2^(P pw)) = nnum 2^(P (pw - 1))
+                let theta = Q::max_of(
+                    Q::new(iroot_ceil(&(&nnum << (p * (pw as u64 - 1))), pw), one.clone()),
+                    floor_theta.clone(),
+                );
+                if theta < rlo {
+                    let mut cc = Q::one();
+                    let m = idx.len();
+                    let mut ab: IvMat = (0..m)
+                        .map(|i| (0..m).map(|j| if i == j { (one.clone(), one.clone()) } else { (Z::zero(), Z::zero()) }).collect())
+                        .collect();
+                    for e in 1..pw {
+                        ab = ivmat_mul_scaled(&ab, &a, p);
+                        let v = Q::new(ivmat_norm_scaled(&ab), one.clone()).div(&theta.pow(e));
+                        cc = Q::max_of(cc, v);
+                    }
+                    let g = std::rc::Rc::new(Gel { theta, c: cc, t, kb });
+                    self.gel.insert(direction, g.clone());
+                    return g;
+                }
+            }
+            p *= 2;
+        }
+    }
+
+    /// (m_plus, m_minus) such that the sign patterns of C_m are constant for m >= m_plus and for m <= -m_minus;
+    /// None if some needed quantity vanishes (this never happens at a seed order)
+    pub fn window(&mut self, g: &Mat) -> Option<(usize, usize)> {
+        let n = self.n;
+        let gi = int_inverse(g)?;
+        let git = transpose(&gi);
+        let mut norm_git: Option<Z> = None;
+        for row in &git {
+            let mut s = Z::zero();
+            for x in row {
+                s += x.abs();
+            }
+            if norm_git.as_ref().map_or(true, |b| s > *b) {
+                norm_git = Some(s);
+            }
+        }
+        let norm_git = Q::int(norm_git.unwrap());
+        let mut out = [0usize; 2];
+        for (di, &direction) in [1i32, -1].iter().enumerate() {
+            let (lam, y) = if direction > 0 { (self.lp.clone(), self.yp.clone()) } else { (self.lm.clone(), self.ym.clone()) };
+            let w: Vec<Poly> = (0..n).map(|i| lin(&git[i], &y)).collect();
+            {
+                let r = self.r.as_mut().unwrap();
+                for wi in &w {
+                    if r.sign(wi) == 0 {
+                        return None;
+                    }
+                }
+                for k in 0..n {
+                    if r.sign(&lam[k]) == 0 {
+                        return None;
+                    }
+                }
+            }
+            let gel = self.gelfand(direction);
+            let r = self.r.as_mut().unwrap();
+            let mut den: Poly = vec![];
+            for k in 0..n {
+                den = padd(&den, &pmul(&lam[k], &y[k]));
+            }
+            let den_lo = r.abs_lo(&den);
+            let den_hi = r.abs_hi(&den);
+            let mut wmin: Option<Q> = None;
+            for wi in &w {
+                let v = r.abs_lo(wi);
+                if wmin.as_ref().map_or(true, |b| v < *b) {
+                    wmin = Some(v);
+                }
+            }
+            let wmin = wmin.unwrap();
+            let ratio = r.lo().div(&gel.theta);
+            let mut mdir = 0usize;
+            let pre = norm_git.rmul(&gel.kb).rmul(&gel.c);
+            for k in 0..n {
+                // alo, ahi, Lk, rk, Uk only enter comparisons, so they are kept unnormalized
+                let alo = r.abs_lo(&lam[k]).rdiv(&den_hi);
+                let ahi = r.abs_hi(&lam[k]).rdiv(&den_lo);
+                let lk = alo.rmul(&wmin);
+                let mut rk: Option<Q> = None;
+                for i in 0..n {
+                    if i == gel.t {
+                        continue;
+                    }
+                    let v = Q::from_i((i == k) as i64).radd(&ahi.rmul(&r.abs_hi(&y[i])));
+                    if rk.as_ref().map_or(true, |b| v > *b) {
+                        rk = Some(v);
+                    }
+                }
+                let uk = pre.rmul(&rk.unwrap());
+                mdir = mdir.max(steps_above(&lk, &uk, &ratio));
+            }
+            out[di] = mdir;
+        }
+        Some((out[0], out[1]))
+    }
+}

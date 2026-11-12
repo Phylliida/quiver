@@ -16,6 +16,16 @@ with its source below.
 | `calderoKeller` (`ReflClass.lean`) | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | `cor_class` |
 | `realRoot_nonneg_or_nonpos` | Kac, *Infinite dimensional Lie algebras*, §1.3, §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4 | sign-coherence of `c`-vectors (hence `B^t = C_tᵀB⁰C_t`), completeness of the root test |
 
+## Derived category and spectral data (`Derived.lean`, `Spectral.lean`)
+
+| Axiom | Source | Used by |
+|---|---|---|
+| `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
+| `spectralData_nonempty` | (H5): `ρ > 1` is a simple root of the Coxeter polynomial of maximal modulus, with positive eigenvectors (Perron–Frobenius for the Coxeter transformation: de la Peña, Takane; Ringel) | all of §5 |
+
+Erratum E2 (`PROGRESS.md`): the writeup's (H4) mentions exceptional modules; only Kac's theorem is
+needed and modelled.
+
 The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` (writeup Theorem 2.2(b); [ST, Thm 7.2];
 Nakanishi–Zelevinsky) was an axiom at first. It is now the theorem `exchange_eq_cT_mul_mul_c` in
 `NZ.lean`, proved from these two axioms by the Nakanishi–Zelevinsky induction.
@@ -35,7 +45,7 @@ How they were checked:
 | Axiom | Source | Status |
 |---|---|---|
 | `spectral_dominant` (`Spectral.lean`) | (H5) strict dominance of `ρ`: A'Campo for trees | **no reference for quivers with cycles**; checked numerically |
-| `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B |
+| `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B (not by Theorem B′, checked by `#print axioms`) |
 | `smallSeed` (`Axioms/Claims.lean`) | writeup Theorem D + Lemma `caps` + Theorem A (derivation in the file's docstring) | **ours, unrefereed**; to be replaced by the formalized §6 |
 
 `smallSeed` is only used for the completeness of the decision procedure (`decideMA_iff`, `⇐`).

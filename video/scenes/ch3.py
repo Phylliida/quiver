@@ -87,7 +87,7 @@ class KeyFact(Narrated):
         eq = VGroup(M(r'=\ U(B)', 44, GOLD), T('exactly the companion!', 26, GOLD)).arrange(DOWN, buff=0.15)
         eq.next_to(grid, DOWN, buff=0.5)
         self.play(FadeIn(eq, scale=1.1), run_time=0.8)
-        euler_note = T('χ_Q₀ = Euler form of Q₀ (its acyclic matrix)', 22, MUTED).to_edge(DOWN, buff=0.4)
+        euler_note = VGroup(M(r'\chi_{Q_0}', 26, MUTED), T('= Euler form of Q₀ (its acyclic matrix)', 22, MUTED)).arrange(RIGHT, buff=0.15).to_edge(DOWN, buff=0.4)
         self.play(FadeIn(euler_note), run_time=0.6)
         self.until(end)
 
@@ -301,7 +301,7 @@ class Soundness(Narrated):
 
         end = self.say('snd2')
         c1 = card('1', [T('real roots', 26, GOLD),
-                        T('e_k = ± (reflections)·(new basis vector)', 22),
+                        T('eₖ = ± (reflections)·(new basis vector)', 22),
                         T('c is a product of reflections', 22),
                         T('new basis vectors = simple roots in new coordinates', 22)], 1.55)
         self.play(FadeIn(c1, shift=0.1 * RIGHT), run_time=0.8)
@@ -310,7 +310,7 @@ class Soundness(Narrated):
         end = self.say('snd3')
         c2 = card('2', [T('same sign  ⇒  pairing ≤ 0', 26, GOLD),
                         M(r'(r_a, r_b) = (e_a, e_b)_U = U_{ab} \quad (a<b)', 30),
-                        T('the sign test requires U_ab ≤ 0 for same-sign pairs', 22)], -0.2)
+                        VGroup(T('the sign test requires', 22), M(r'U_{ab} \le 0', 26), T('for same-sign pairs', 22)).arrange(RIGHT, buff=0.15)], -0.2)
         self.play(FadeIn(c2, shift=0.1 * RIGHT), run_time=0.8)
         self.wait(6.0)
         ex = M(r'(r_1, r_2) = U_{12} = -58 \le 0 \ \checkmark', 30, POS).next_to(c2, DOWN, buff=0.15).align_to(c2[1], LEFT)
@@ -321,7 +321,7 @@ class Soundness(Narrated):
         self.play(FadeOut(ex), run_time=0.3)
         c3 = card('3', [T('product of reflections = Coxeter element', 26, GOLD),
                         M(r's_{r_1}\cdots s_{r_n} = \theta\, c^m c\, c^{-m}\theta^{-1} = \theta c\, \theta^{-1} = s_1\cdots s_n', 30),
-                        T('negative before positive: sign test forces U_ab = 0', 22),
+                        VGroup(T('negative before positive: sign test forces', 22), M(r'U_{ab} = 0', 26)).arrange(RIGHT, buff=0.15),
                         T('⇒ those reflections commute; reordering is free', 22),
                         T('(here the negative row is already last)', 20, MUTED)], -2.4)
         self.play(FadeIn(c3, shift=0.1 * RIGHT), run_time=0.8)

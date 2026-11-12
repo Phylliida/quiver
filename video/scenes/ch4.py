@@ -209,7 +209,7 @@ class Strip(Narrated):
 
         end = self.say('cut2b')
         self.play(FadeOut(VGroup(ok, slc)), run_time=0.4)
-        chain = [T('section Σ', 24, GOLD), T('tilting object T_Σ', 24), T('End(T_Σ) = path algebra of Q_Σ', 24),
+        chain = [T('section Σ', 24, GOLD), M(r'\text{tilting object } T_\Sigma', 30), M(r'\mathrm{End}(T_\Sigma) = \text{path algebra of } Q_\Sigma', 30),
                  T('simple roots = simple modules', 24), T('triangular Euler matrix', 24, GOLD)]
         row1 = VGroup(chain[0], chain[1], chain[2]).arrange(RIGHT, buff=0.9).move_to(DOWN * 1.3)
         chain[3].next_to(chain[2], DOWN, buff=0.75).align_to(chain[2], RIGHT)
@@ -218,7 +218,7 @@ class Strip(Narrated):
                       Arrow(chain[1].get_right(), chain[2].get_left(), buff=0.12, color=WALL, stroke_width=3),
                       Arrow(chain[2].get_bottom(), chain[2].get_bottom() + DOWN * 0.75, buff=0.08, color=WALL, stroke_width=3),
                       Arrow(chain[3].get_left(), chain[4].get_right(), buff=0.12, color=WALL, stroke_width=3))
-        sub = T('Q_Σ: acyclic, obtained from Q₀ by reflections at sinks and sources', 22, MUTED).move_to(DOWN * 3.3)
+        sub = VGroup(M(r'Q_\Sigma', 26, MUTED), T(': acyclic, obtained from Q₀ by reflections at sinks and sources', 22, MUTED)).arrange(RIGHT, buff=0.08).move_to(DOWN * 3.3)
         self.wait(2.0)
         self.play(FadeIn(chain[0]), run_time=0.5)
         self.wait(2.0)
@@ -396,7 +396,7 @@ class ProofM(Narrated):
         lv = block([M(r'A = \tau^{-s}P_i,\qquad B = \tau^{-t}P_j', 30),
                     M(r'\mathrm{Hom}(A,B) = \mathrm{Hom}(P_i,\ \tau^{s-t}P_j)', 30),
                     T('s > t: target is a shifted module,', 24, MUTED),
-                    T('which gets no maps from P_i', 24, MUTED),
+                    T('which gets no maps from Pᵢ', 24, MUTED),
                     T('so t ≥ s: never an earlier column', 24),
                     M(r'v = \rho^{-2(t-s)}\,\frac{u(P_j)}{u(P_i)} \le \Omega', 32, NEG)], below=vdef)
         self.wait(2.0)
@@ -450,9 +450,9 @@ class ProofM(Narrated):
         kr = block([T('if dim Hom(A, B′) = m ≥ 2:', 24, NEG),
                     T('a copy of the m-Kronecker category', 24, NEG),
                     VGroup(M(r'[E_{j+1}] = m[E_j] - [E_{j-1}]', 28), M(r'A \to E_j \ne 0', 28)).arrange(RIGHT, buff=0.35),
-                    T("ψ(E_j) on rays through B′ − tA", 24),
+                    T("ψ(Eⱼ) on rays through B′ − tA", 24),
                     T('misses "regular", crosses "empty"', 24),
-                    T('⇒ each E_j: strip or shifted strip', 24),
+                    T('⇒ each Eⱼ: strip or shifted strip', 24),
                     T('strip: u ≥ u(B′), yet u → 0 going right', 22, MUTED),
                     T('shifted: by Serre, u → ∞ going left', 22, MUTED),
                     T('both impossible  ⇒  m = 1', 24, GOLD)], below=vdef, buff=0.1)

@@ -27,6 +27,15 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
+| `theoremA` | Theorem A, algorithmic form | `speyerThomas`, `realRoot_nonneg_or_nonpos` |
+| `cor_class` | Corollary `class` | `calderoKeller` |
+| `DerivedModel.theoremM` | Theorem M | model fields, `spectral_dominant` |
+| `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields, `spectral_dominant`, Kac |
+| `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | + Dyer |
+| `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `spectral_dominant`, `tauShift` |
+| `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature, `spectral_dominant`, `derivedModel_nonempty`; **not** `tauShift` |
+
+`PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
 ## Files
 

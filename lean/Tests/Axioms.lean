@@ -17,3 +17,8 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.kronecker_lemma
 #print axioms QuiverMutation.tits
 #print axioms QuiverMutation.DerivedModel.theoremB
+#print axioms QuiverMutation.cor_class
+#print axioms QuiverMutation.DerivedModel.intermediate_section
+#print axioms QuiverMutation.DerivedModel.intermediate_cross
+#print axioms QuiverMutation.standard_axis
+#print axioms QuiverMutation.DerivedModel.theoremBp

@@ -1339,3 +1339,8 @@ Proof sketch (all steps checked once; needs careful write-up):
 - User: standalone Rust app must be a single self-contained Linux exe (no runtime deps). Relayed: static musl build, verify with file/ldd, binary at rust/dist/mutation-acyclic.
 - DONE: Q1Axis.lean: isRealRoot_transport, standard_axis (no derived equivalence needed; only PosSys(phi_u) = WPos w).
 - NOW: TheoremBp.lean. Need prop_descent variant exporting L Γ = w e∘τ with WPos w = PosSys(phi_u) (WState start).
+- DONE: DescentSeed refactor (descent_start_inv, prop_descent_terminal); TheoremBp.lean helpers (CertifyOK0, GramOK,
+  WalkOK, WalkReaches, neg lemmas, frame_reach, gramOK_of_slice, walk_conclusion). NOW: theoremBp assembly.
+- DONE: TheoremBp.lean: theoremBp (Theorem B'), axioms: literature + spectral_dominant + derivedModel_nonempty, NOT tauShift.
+  standard_axis needs no derived equivalence. Docs updated (README table, AXIOMS derived/spectral section, PROGRESS).
+- NEXT: §6 (bounds) and Prop lorentz. Then axioms.

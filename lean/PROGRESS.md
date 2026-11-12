@@ -46,7 +46,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
 | `prop:signstable` | sign-stable seed order | `DerivedModel.signstable` | P (τ-shift) |
 | `thm:completeness` | Theorem B (wild case; E3 form: some order succeeds) | `DerivedModel.theoremB` | P (τ-shift, literature, dominance) |
-| `alg:walk`, `thm:walk` | axis walk, Theorem B′ | — | — |
+| `alg:walk` | the axis walk | `WalkStep` (+ `walkStep_map/lift/neg`), `WalkOK`, `WalkReaches`, `CertifyOK0` (stopping rule not formalized) | defined |
+| `thm:walk` | Theorem B′ | `DerivedModel.theoremBp` (via `walk_conclusion`, `walk_inc_step`/`walk_dec_step`, `walk_inc_reaches`/`walk_dec_reaches`, `standard_axis`, `prop_descent_terminal`) | P (literature, dominance; no τ-shift) |
 
 ## §6 Decidability
 | Label | Statement | Lean | Status |
@@ -79,6 +80,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 * `DerivedModel.T_degrees`: maps between objects of `T` live in degrees 0 and 1.
 * `DerivedModel.euler_T`: `χ₀([X],[Y]) = hom(X,Y) - hom(X,Y[1])` on `T`.
 * `simple_of_flip`, `wPos_mul_simple`: positive systems differing in one root; crossing a simple wall.
+* `standard_axis` (`Q1Axis.lean`): the standard chamber of a slice quiver is an axis chamber. The writeup uses the derived equivalence; the Lean proof only uses `P(Δ⁺_{Q₁}) ⊆ Δ⁺(φ_u)` and the signs of `φ_u ∘ P` on the preprojectives and preinjectives of `Q₁`.
+* `IsLevel`, `WState`, `level_slice`, `pset_standard` (`Walk.lean`): the chambers met by the axis walk.
 * `dominant_limit`: powers of a matrix with a simple strictly dominant eigenvalue.
 * `isConnected_mutate`, `isConnected_of_mutateSeq_eq`: mutation preserves connectedness.
 

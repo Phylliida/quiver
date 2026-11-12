@@ -57,6 +57,62 @@ namespace DerivedModel
 
 variable {B : Mat n} (D : DerivedModel B)
 
+/-- The start of the descent satisfies the invariant on the side of `B⁰`. -/
+theorem descent_start_inv (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
+    (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
+    (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
+    (hgen : ∀ k, IsWgen (cartan B) (fun a => L *ᵥ simple a) (reflMat (cartan B) (simple k)))
+    {ψ : Fin n → ℝ} {η u : ℝ} (hη : 0 < η) (hu : 0 < u) (hugen : ∀ x, D.uT sd x ≠ u)
+    (hψ : ∀ v : Vec n, ev ψ v = η * ev (phiU sd u) (L *ᵥ v)) :
+    DInv B (phiU sd u) (fun a => L *ᵥ normPos ψ (simple a)) := by
+  have hS := isCartanLike_cartan hskew
+  have hφgen := D.phiU_generic hskew hup hconn hwild sd hu i0 hugen
+  set Γ0 : Fin n → Vec n := fun a => normPos ψ (simple a)
+  -- `L ∘ Γ₀ = (normalized columns of L)`
+  have hLnorm : ∀ v, L *ᵥ normPos ψ v = normPos (phiU sd u) (L *ᵥ v) := by
+    intro v; unfold normPos
+    have : ev ψ v < 0 ↔ ev (phiU sd u) (L *ᵥ v) < 0 := by
+      rw [hψ]; constructor
+      · intro h'; by_contra h''; push Not at h''; nlinarith
+      · intro h'; nlinarith
+    by_cases h1 : ev (phiU sd u) (L *ᵥ v) < 0
+    · rw [if_pos (this.2 h1), if_pos h1, mulVec_neg]
+    · rw [if_neg (fun h2 => h1 (this.1 h2)), if_neg h1]
+  show DInv B (phiU sd u) (fun a => L *ᵥ Γ0 a)
+  refine ⟨fun a => ?_, ?_, fun k => ?_⟩
+  · simp only [Γ0, hLnorm]
+    obtain ⟨ε, hε, he⟩ := normPos_eq (phiU sd u) (L *ᵥ simple a)
+    refine ⟨by rw [he]; exact smul_pm_isRealRoot hS hε (hroots a), ?_⟩
+    rw [ev_normPos]; exact abs_pos.2 (hφgen _ (hroots a))
+  · have hdetL : IsUnit L.det := by
+      have h1 : U.det = 1 := det_eq_one_of_unitri hU
+      rw [← hgram, det_mul, det_mul, det_transpose, det_eq_one_of_unitri (companion_isUnitri B),
+        mul_one] at h1
+      exact IsUnit.of_mul_eq_one _ h1
+    have hcol : colMat (fun a => L *ᵥ Γ0 a) = L * colMat Γ0 := by
+      ext r c; simp [colMat, mulVec, dotProduct, mul_apply]
+    have hdiag : colMat Γ0 = diagonal fun a => (if ev ψ (simple a) < 0 then -1 else 1 : ℤ) := by
+      ext r c
+      by_cases h : r = c
+      · subst h; simp only [colMat, Γ0, normPos, diagonal_apply_eq, Matrix.of_apply]
+        split_ifs <;> simp [simple]
+      · rw [diagonal_apply_ne _ h]
+        simp only [colMat, Γ0, normPos, Matrix.of_apply]
+        split_ifs <;> simp [simple, Pi.single_apply, h]
+    rw [hcol, det_mul, hdiag, det_diagonal]
+    refine hdetL.mul (isUnit_iff_exists_inv.2 ⟨∏ a, (if ev ψ (simple a) < 0 then -1 else 1 : ℤ), ?_⟩)
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_eq_one fun a _ => by split_ifs <;> norm_num
+  · refine (hgen k).induction_mem .one (fun _ _ h1 h2 => h1.comp h2) fun a => ?_
+    have : reflMat (cartan B) (L *ᵥ simple a) = reflMat (cartan B) (L *ᵥ Γ0 a) := by
+      simp only [Γ0, hLnorm]
+      obtain ⟨ε, hε, he⟩ := normPos_eq (phiU sd u) (L *ᵥ simple a)
+      rw [he]; rcases hε with rfl | rfl
+      · rw [one_smul]
+      · rw [neg_one_smul, reflMat_neg]
+    rw [this]; exact IsWgen.gen a
+
 /-- **Proposition `descent`.** -/
 theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
@@ -81,49 +137,8 @@ theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
   have hφgen := D.phiU_generic hskew hup hconn hwild sd hu i0 hugen
   have hφfin := D.invSet_phiU_finite hskew hup hconn hwild sd hu i0
   set Γ0 : Fin n → Vec n := fun a => normPos ψ (simple a)
-  -- `L ∘ Γ₀ = (normalized columns of L)`
-  have hLnorm : ∀ v, L *ᵥ normPos ψ v = normPos (phiU sd u) (L *ᵥ v) := by
-    intro v; unfold normPos
-    have : ev ψ v < 0 ↔ ev (phiU sd u) (L *ᵥ v) < 0 := by
-      rw [hψ]; constructor
-      · intro h'; by_contra h''; push Not at h''; nlinarith
-      · intro h'; nlinarith
-    by_cases h1 : ev (phiU sd u) (L *ᵥ v) < 0
-    · rw [if_pos (this.2 h1), if_pos h1, mulVec_neg]
-    · rw [if_neg (fun h2 => h1 (this.1 h2)), if_neg h1]
-  have hinv0 : DInv B (phiU sd u) (fun a => L *ᵥ Γ0 a) := by
-    refine ⟨fun a => ?_, ?_, fun k => ?_⟩
-    · simp only [Γ0, hLnorm]
-      obtain ⟨ε, hε, he⟩ := normPos_eq (phiU sd u) (L *ᵥ simple a)
-      refine ⟨by rw [he]; exact smul_pm_isRealRoot hS hε (hroots a), ?_⟩
-      rw [ev_normPos]; exact abs_pos.2 (hφgen _ (hroots a))
-    · have hdetL : IsUnit L.det := by
-        have h1 : U.det = 1 := det_eq_one_of_unitri hU
-        rw [← hgram, det_mul, det_mul, det_transpose, det_eq_one_of_unitri (companion_isUnitri B),
-          mul_one] at h1
-        exact IsUnit.of_mul_eq_one _ h1
-      have hcol : colMat (fun a => L *ᵥ Γ0 a) = L * colMat Γ0 := by
-        ext r c; simp [colMat, mulVec, dotProduct, mul_apply]
-      have hdiag : colMat Γ0 = diagonal fun a => (if ev ψ (simple a) < 0 then -1 else 1 : ℤ) := by
-        ext r c
-        by_cases h : r = c
-        · subst h; simp only [colMat, Γ0, normPos, diagonal_apply_eq, Matrix.of_apply]
-          split_ifs <;> simp [simple]
-        · rw [diagonal_apply_ne _ h]
-          simp only [colMat, Γ0, normPos, Matrix.of_apply]
-          split_ifs <;> simp [simple, Pi.single_apply, h]
-      rw [hcol, det_mul, hdiag, det_diagonal]
-      refine hdetL.mul (isUnit_iff_exists_inv.2 ⟨∏ a, (if ev ψ (simple a) < 0 then -1 else 1 : ℤ), ?_⟩)
-      rw [← Finset.prod_mul_distrib]
-      exact Finset.prod_eq_one fun a _ => by split_ifs <;> norm_num
-    · refine (hgen k).induction_mem .one (fun _ _ h1 h2 => h1.comp h2) fun a => ?_
-      have : reflMat (cartan B) (L *ᵥ simple a) = reflMat (cartan B) (L *ᵥ Γ0 a) := by
-        simp only [Γ0, hLnorm]
-        obtain ⟨ε, hε, he⟩ := normPos_eq (phiU sd u) (L *ᵥ simple a)
-        rw [he]; rcases hε with rfl | rfl
-        · rw [one_smul]
-        · rw [neg_one_smul, reflMat_neg]
-      rw [this]; exact IsWgen.gen a
+  have hinv0 : DInv B (phiU sd u) (fun a => L *ᵥ Γ0 a) :=
+    D.descent_start_inv hskew hup hconn hwild sd i0 hgram hU hroots hgen hη hu hugen hψ
   refine ⟨fun chain h0 hchain => ?_, fun Γ hreach hterm => ?_⟩
   · -- termination
     exact descent_terminates hskew hφgen hφfin (fun k i => L *ᵥ chain k i)
@@ -160,6 +175,37 @@ theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
         ← bil_mulVec_mulVec]
       simp only [Function.comp_apply, hLΓ]
     exact ⟨π', hGram ▸ hG1, fun a b hab => hGram ▸ hG2 a b hab, hGram ▸ hmut⟩
+
+/-- **Proposition `descent`, terminal form**: a terminal basis `Γ` of the descent is mapped by `L`
+to the simple system (in some order) of the chamber of `φ_u`. -/
+theorem prop_descent_terminal (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
+    (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
+    (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
+    (hgen : ∀ k, IsWgen (cartan B) (fun a => L *ᵥ simple a) (reflMat (cartan B) (simple k)))
+    {ψ : Fin n → ℝ} {η u : ℝ} (hη : 0 < η) (hu : 0 < u) (hugen : ∀ x, D.uT sd x ≠ u)
+    (hψ : ∀ v : Vec n, ev ψ v = η * ev (phiU sd u) (L *ᵥ v)) {Γ : Fin n → Vec n}
+    (hreach : Relation.ReflTransGen (DStep (U + Uᵀ) ψ) (fun a => normPos ψ (simple a)) Γ)
+    (hterm : ∀ Γ', ¬ DStep (U + Uᵀ) ψ Γ Γ') :
+    ∃ (w : Mat n) (π : Equiv.Perm (Fin n)), IsW (cartan B) w ∧ PosSys B (phiU sd u) = WPos B w ∧
+      ∀ i, L *ᵥ Γ i = w *ᵥ simple (π i) := by
+  have hiso : Lᵀ * cartan B * L = U + Uᵀ := by
+    rw [cartan_eq_companion_add hskew hup, Matrix.mul_add, Matrix.add_mul, hgram]
+    congr 1; rw [← hgram]; simp [transpose_mul, Matrix.mul_assoc]
+  have hφgen := D.phiU_generic hskew hup hconn hwild sd hu i0 hugen
+  have hφfin := D.invSet_phiU_finite hskew hup hconn hwild sd hu i0
+  have hinv0 := D.descent_start_inv hskew hup hconn hwild sd i0 hgram hU hroots hgen hη hu hugen hψ
+  have hreachInv : ∀ Γ1, Relation.ReflTransGen (DStep (U + Uᵀ) ψ)
+      (fun a => normPos ψ (simple a)) Γ1 → DInv B (phiU sd u) (fun a => L *ᵥ Γ1 a) := by
+    intro Γ1 h1
+    induction h1 with
+    | refl => exact hinv0
+    | tail _ hstep ih => exact (dstep_transport hiso hη hψ hstep).inv hskew hφgen ih
+  have htermB : ∀ Γ'', ¬ DStep (cartan B) (phiU sd u) (fun a => L *ᵥ Γ a) Γ'' := by
+    intro Γ'' h
+    obtain ⟨Γ', h'⟩ := dstep_lift hiso hη hψ h
+    exact hterm Γ' h'
+  exact descent_terminal hskew hφgen hφfin (hreachInv Γ hreach) htermB
 
 end DerivedModel
 
