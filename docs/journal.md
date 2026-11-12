@@ -1336,3 +1336,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: Walk.lean (WalkStep, transport/neg lemmas, pset_flip', pset_standard, IsLevel/WState, level_slice, wstate_slice,
   walk_inc_step/walk_dec_step, exits, reach, walk_inc_reaches/walk_dec_reaches (measure = ncard), wstate_standard).
 - NOW: Q1Axis.lean (standard chamber of slice quiver Q1 is an axis chamber).
+- User: standalone Rust app must be a single self-contained Linux exe (no runtime deps). Relayed: static musl build, verify with file/ldd, binary at rust/dist/mutation-acyclic.
+- DONE: Q1Axis.lean: isRealRoot_transport, standard_axis (no derived equivalence needed; only PosSys(phi_u) = WPos w).
+- NOW: TheoremBp.lean. Need prop_descent variant exporting L Γ = w e∘τ with WPos w = PosSys(phi_u) (WState start).

@@ -1,267 +1,318 @@
-unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
 Manim Community v0.22.1
 
-[11/11/26 21:45:46] INFO     Animation 0 : Using cached    cairo_renderer.py:105
+[11/11/26 21:48:35] INFO     Animation 0 : Using cached    cairo_renderer.py:105
                              data (hash :                                       
                              276a4511fbaf1d522154c6154ceed                      
                              78cab0c691dca5e71aaa4225aff3e                      
                              b7e59f)                                            
-Animation 0: FadeIn(Text('Take a seed with exchange matrix B')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                      [11/11/26 21:45:47] INFO     Animation 1 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             ccabfb0ddfc632cd7b82a21360e4e                      
-                             a9a7ef0935c0c242d7848aa0d03a1                      
-                             487ea5)                                            
-Animation 1: FadeIn(Text('its c-vectors, Speyer–Thomas order')), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                INFO     Animation 2 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             31731d64c4ed1d78a43bfb81784eb                      
-                             632dce66960c5a683d265662b6dc8                      
-                             76813d)                                            
-Animation 2: FadeIn(MathTex('\\big(\\chi_{Q_0}(w_a, w_b)\\big)_{a,b} =')), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                          INFO     Animation 3 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             9668dc479770756a6e97a17b1a457                      
-                             f675cb529088888888ff7a0159a8a                      
-                             30eb00)                                            
-Animation 3: FadeIn(MathTex('1')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                            INFO     Animation 4 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             27dfe03b1d9d27c993e44c6100af2                      
-                             8a975fc934ec8cbf121229ea20835                      
-                             0f81f3)                                            
-Animation 4: FadeIn(MathTex('-58')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                          [11/11/26 21:45:48] INFO     Animation 5 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             46d52ea3f1eced7c9d830fd1859e6                      
-                             5fbce6e0d4aa7c0e17d12438890f3                      
-                             8cd771)                                            
-Animation 5: FadeIn(MathTex('574')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                              INFO     Animation 6 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             4fe91faeaafb3da334f683c3bdae6                      
-                             23733925da8aeda18e91be0c508cb                      
-                             3f658b)                                            
-Animation 6: FadeIn(MathTex('0')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                            INFO     Animation 7 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             8468698b67b2b3bb8ba682aa7c132                      
-                             28e176785ca865261d4e514420923                      
-                             0ca5b8)                                            
-Animation 7: FadeIn(MathTex('1')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                            INFO     Animation 8 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             74bf03f2fc7034d31152263bc25e5                      
-                             1c04996b9007f53752afe13cb2804                      
-                             714dcd)                                            
-Animation 8: FadeIn(MathTex('-10')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                              INFO     Animation 9 : Using cached    cairo_renderer.py:105
-                             data (hash :                                       
-                             e96a3e37d88eb6f18fb4f501d5cbb                      
-                             9129b8e4712614d018f1f1c4c1dbd                      
-                             afa426)                                            
-Animation 9: FadeIn(MathTex('0')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                        [11/11/26 21:45:49] INFO     Animation 10 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             1760fd2a29cf93a74f4d5d9697c69                      
-                             7ceacb4eb6a6477d7eff0f5e675f4                      
-                             1d4a62)                                            
-Animation 10: FadeIn(MathTex('0')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                             INFO     Animation 11 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             9e2ee48b83b90a0060a6da53f87b5                      
-                             ad88b9b972f1559df040736e89484                      
-                             893729)                                            
-Animation 11: FadeIn(MathTex('1')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                             INFO     Animation 12 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             152f18f11bd57875c830f6485189c                      
-                             bc36d2bf3bc9040045c820ca8f29c                      
-                             ccb3fb)                                            
-Animation 12: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                    [11/11/26 21:45:50] INFO     Animation 13 : Using cached   cairo_renderer.py:105
-                             data (hash :                                       
-                             b05c7362858bd572d5027f72c2ddb                      
-                             9933df2f83deee00fb4267a96c9d2                      
-                             2b98f2)                                            
-Animation 13: FadeIn(Text('χ_Q₀ = Euler form of Q₀ (its acyclic matrix)')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                     INFO     Animation 14 : Partial     scene_file_writer.py:173
+Animation 0: FadeIn(Text('Take a seed with exchange matrix B')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                      Animation 1: FadeIn(Text('its c-vectors, Speyer–Thomas order')), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 1: FadeIn(Text('its c-vectors, Speyer–Thomas order')), etc.:  42%|████▏     | 10/24 [00:00<00:00, 96.64it/s]Animation 1: FadeIn(Text('its c-vectors, Speyer–Thomas order')), etc.:  88%|████████▊ | 21/24 [00:00<00:00, 99.18it/s]                                                                                                                      [11/11/26 21:48:36] INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             e86246c0d04249a9a89f80a776                         
-                             ff13316f50f8f49e26b969d7b9                         
-                             d2180af778fc.mp4'                                  
-Animation 15: FadeOut(Text('χ_Q₀ = Euler form of Q₀ (its acyclic matrix)')), etc.:   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                                        [11/11/26 21:45:51] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             375f15f422baa366376a945e5f                         
+                             d3f6b1ee5ae988deb38ce275ca                         
+                             654820304760.mp4'                                  
+Animation 2: FadeIn(MathTex('\\big(\\chi_{Q_0}(w_a, w_b)\\big)_{a,b} =')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                                                           INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             06d8b9c90be2a4f515239fa45e                         
-                             f583f506b22353a8ca0ba4c77b                         
-                             20e10e968340.mp4'                                  
-Animation 16: FadeIn(Text('why: the c-vectors form an exceptional sequence')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                                     [11/11/26 21:45:52] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             b3bf780cc2e4dc2e2b7d593842                         
+                             4b4c8e6c28f49571c0c3d30a7e                         
+                             e066b80c2d1b.mp4'                                  
+Animation 3: FadeIn(MathTex('1')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                            INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             0172820074fead162c6c668a4b                         
-                             451fab27f86dfd86ae9d3c8e9b                         
-                             a08190770a7c.mp4'                                  
-                    INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             99cc8c2dfa4cca4a3b2eee5eef                         
+                             76ab621238a3b74cd9d1670edd                         
+                             9b20b765c5c4.mp4'                                  
+Animation 4: FadeIn(MathTex('-58')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                          [11/11/26 21:48:37] INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             1280013ba7ea942e82e83d1636                         
-                             6b0c2d305c6112ec2f5449d5f1                         
-                             cd9d3b768095.mp4'                                  
-Animation 18: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                           [11/11/26 21:45:53] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             3365620367da7436671f51dd72                         
+                             72c63bf53c43dced554a12a2ef                         
+                             cb05841f66f8.mp4'                                  
+Animation 5: FadeIn(MathTex('574')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                              INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             192b064b2da35ba77777821bcc                         
-                             e65a4cc4790a7e4199d229e9cb                         
-                             e55effd4f008.mp4'                                  
-                    INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             63fde7be5e78e45112e0a85427                         
+                             03a5aec3c3b951b4db310f0b06                         
+                             5f4b7f28c757.mp4'                                  
+Animation 6: FadeIn(MathTex('0')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                            INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             2b100d6552d320eef8452b1852                         
-                             b5e49031f8a495c7e4b4b2aa39                         
-                             6b819bbb093f.mp4'                                  
-Animation 20: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: Create(VGroup of 3 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 119.29it/s]                                                                                                     [11/11/26 21:45:54] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             ce66920acfd6117f74cece3686                         
+                             dbf15c4ba8e5c4227d2d64ddf3                         
+                             347f6705a2c5.mp4'                                  
+Animation 7: FadeIn(MathTex('1')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                            INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             2f5ec9b9f48e1b709b7addd4be                         
-                             d4c4013758982b95b0d5ae3018                         
-                             b55661a926b9.mp4'                                  
+                             09624e50baaf4cdf90007fb205                         
+                             fbe4e272ecaac2ae8bba6884cf                         
+                             45a7e1574b31.mp4'                                  
+Animation 8: FadeIn(MathTex('-10')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                              INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             7b6241f4a2796e22e2d1c931d6                         
+                             680ef971fcf478c5aefed09d28                         
+                             b33e58733492.mp4'                                  
+Animation 9: FadeIn(MathTex('0')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                        [11/11/26 21:48:38] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             6ae5a5b7cadfa07eb017c5330b                         
+                             f4d27b3a9d06acfe51a18b9a9b                         
+                             c1135822cc68.mp4'                                  
+Animation 10: FadeIn(MathTex('0')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                             INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             1df0e8f815126823c248d9aabf                         
+                             546259d3c137000418947593e2                         
+                             e6481be3727d.mp4'                                  
+Animation 11: FadeIn(MathTex('1')):   0%|          | 0/5 [00:00<?, ?it/s]                                                                                             INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             52cbec558e70f43ab5785527fa                         
+                             f82a9f354c25031c4a13185ae8                         
+                             fb14609b4d06.mp4'                                  
+Animation 12: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:39] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             db8a07841a2a1f96fb938c645a                         
+                             f05eaf6dc6cdeedd97494623e5                         
+                             106c4ec040b9.mp4'                                  
+Animation 13: FadeIn(Text('χ_Q₀ = Euler form of Q₀ (its acyclic matrix)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                     INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             524a4ba6cac995634f5339605b                         
+                             3948ee86b9ee21a6ab0c6b982e                         
+                             5f5e5b47281f.mp4'                                  
+[11/11/26 21:48:40] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             757b91a457188005beefc721d4                         
+                             a9ab4cbf1e72771f52d1f28333                         
+                             beae5f16bd7b.mp4'                                  
+Animation 15: FadeOut(Text('χ_Q₀ = Euler form of Q₀ (its acyclic matrix)')), etc.:   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                                                            INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             0b268916c771a735f020f3f3d5                         
+                             dba962b9928371a5971e714b06                         
+                             cbc1bb6c7876.mp4'                                  
+Animation 16: FadeIn(Text('why: the c-vectors form an exceptional sequence')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                                     [11/11/26 21:48:41] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             9c7dc938526572a5d0c052ae51                         
+                             180d7fc807aed789629c7d8506                         
+                             75169577de4c.mp4'                                  
+[11/11/26 21:48:42] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             dfdd7e89bac4f62a845017e810                         
+                             cde460899af6f3d1b288cdb0d4                         
+                             6572838a4204.mp4'                                  
+Animation 18: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                               INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             739c5e0e83dd5466a4e45c5fb8                         
+                             4cbc47e42969b80ce77c62ccfb                         
+                             c07f5ce29096.mp4'                                  
+[11/11/26 21:48:43] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             c3161e90a6853dcd2454af844c                         
+                             876b6426da061da2b57182239f                         
+                             b438b5771a3b.mp4'                                  
+Animation 20: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: Create(VGroup of 3 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 117.16it/s]                                                                                                     [11/11/26 21:48:44] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ke                         
+                             yFact/videos/ch3/480p15/pa                         
+                             rtial_movie_files/KeyFact/                         
+                             1347f4a3631659c9c8d2daff52                         
+                             99dbcc7859bf265bdda9e552fa                         
+                             eb2d54e7b47f.mp4'                                  
                     INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             5eaada3054d56722d496ad7ec7                         
-                             b75bdbb7b956ba5462cae2ba7e                         
-                             b467f6b24403.mp4'                                  
-Animation 22: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                           [11/11/26 21:45:55] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             47a626b537f052ec9eecd66bdb                         
+                             0813a63b9503d3e8efe5c40056                         
+                             8deb5122701f.mp4'                                  
+Animation 22: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                           [11/11/26 21:48:45] INFO     Animation 22 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             8619173f11e4b60d3954127d9c                         
-                             b76f00548459b84d5f8191b896                         
-                             e85bf4dcc904.mp4'                                  
-[11/11/26 21:45:56] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             abc50070e1d2e72628959222d2                         
+                             024b0a205c4201b6ff636a7c35                         
+                             e12b8e25caca.mp4'                                  
+[11/11/26 21:48:46] INFO     Animation 23 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             8178ec552aa39bee1ea6dae8e8                         
-                             512ce7922e79642fcc743467bc                         
-                             a445917de972.mp4'                                  
-[11/11/26 21:45:57] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             f9badfc4e4944163b23d2aac82                         
+                             32b8bb54202918c34f1038176a                         
+                             87b7c496e7a6.mp4'                                  
+[11/11/26 21:48:47] INFO     Animation 24 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             f21ac0b7f7d216ca895f806e85                         
-                             4419135a05627983187c39c1f8                         
-                             7c92e25dcee3.mp4'                                  
-Animation 25: FadeOut(VGroup of 7 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]Animation 25: FadeOut(VGroup of 7 submobjects):  44%|████▍     | 4/9 [00:00<00:00, 33.54it/s]Animation 25: FadeOut(VGroup of 7 submobjects):  89%|████████▉ | 8/9 [00:00<00:00, 33.14it/s]                                                                                             [11/11/26 21:45:58] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             29453206ed391f1e0ca024d6df                         
+                             d77b4f07ac10634715feea3fe6                         
+                             cbc09b05c322.mp4'                                  
+Animation 25: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 25: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 21.27it/s]Animation 25: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 21.74it/s]Animation 25: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 21.81it/s]                                                                           [11/11/26 21:48:48] INFO     Animation 25 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             95b1204ef32d60fb0dab7a0dcd                         
-                             fffe2c40303debbb5410ca8553                         
-                             2200ed2ab713.mp4'                                  
-Animation 26: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                     [11/11/26 21:45:59] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             9b43276b4ea7feaccbe1d0362c                         
+                             2b1d20b048de47ea3744040109                         
+                             7a3553ddfac2.mp4'                                  
+Animation 26: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                         INFO     Animation 26 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             437aa572b3e845feca02e5f908                         
-                             1ad3332e2ceb38682e9839e083                         
-                             4991fee4fbf9.mp4'                                  
-                    INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             62b84e4e0795b81a07b13d2425                         
+                             10192fe81f31ee9ea1bc70221d                         
+                             378e6cfe49f7.mp4'                                  
+[11/11/26 21:48:49] INFO     Animation 27 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             5ce7c1cb948e1aa5661aa0914c                         
-                             8635fba825dbb7da13548eb644                         
-                             599b8bea75d5.mp4'                                  
-Animation 28: GrowArrow(Arrow), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 28: GrowArrow(Arrow), etc.:  61%|██████    | 11/18 [00:00<00:00, 108.45it/s]                                                                                      [11/11/26 21:46:00] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             0909952f27454b46a4fba82ecb                         
+                             3e0c0620c041cea09031bd9256                         
+                             6bb744c9d93c.mp4'                                  
+Animation 28: GrowArrow(Arrow), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 28: GrowArrow(Arrow), etc.:  61%|██████    | 11/18 [00:00<00:00, 106.75it/s]                                                                                                          INFO     Animation 28 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             abef5c6b9d01947f52d0177737                         
-                             2518adbe71a575934897de98cb                         
-                             9c819af13a1a.mp4'                                  
+                             3382990d560de4153c6354107a                         
+                             2a61519cb62b46754d085ca349                         
+                             374edfd2a5a7.mp4'                                  
                     INFO     Animation 29 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             ef73d0ef5d1815d8d6a1a18d4c                         
-                             64064774232b516325eac167c1                         
-                             9ccf3b98c31b.mp4'                                  
-Animation 30: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 30: FadeIn(VGroup of 2 submobjects):  73%|███████▎  | 11/15 [00:00<00:00, 105.89it/s]                                                                                               [11/11/26 21:46:01] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             e0daa005a64ffe0f7db751c9b7                         
+                             e751a1951ca0405cd2c153ebdb                         
+                             a863de8ee655.mp4'                                  
+Animation 30: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 30: FadeIn(VGroup of 2 submobjects):  80%|████████  | 12/15 [00:00<00:00, 111.68it/s]                                                                                               [11/11/26 21:48:50] INFO     Animation 30 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             421f442922c9571c3e4fbd3938                         
-                             e753b3945534901fe99e81f5ee                         
-                             634076f9135f.mp4'                                  
-[11/11/26 21:46:02] INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             a9aee566c8fb0cf61c135adde7                         
+                             b9873a34bded750f82a6269898                         
+                             ed0259df3a20.mp4'                                  
+                    INFO     Animation 31 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             c329db7d8f85a2718f8f1fe146                         
-                             97508fda9699b7a6f93bf37266                         
-                             66f3f0ce2a6d.mp4'                                  
-Animation 32: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                         INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             4de9dc8502e525b61569766d9f                         
+                             1d844ae114d626d8c387b987ee                         
+                             1dbda4841f70.mp4'                                  
+Animation 32: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                     [11/11/26 21:48:51] INFO     Animation 32 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             28f8b539dc07dacfe29044613b                         
-                             fcf9a7270eb4f8b7afed856127                         
-                             8768e67cae42.mp4'                                  
-[11/11/26 21:46:03] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             d8254147bfb628155222c0dfbf                         
+                             8f1f433d9fa44bd2e5ed2b6ed9                         
+                             6c0ec0dd0f7f.mp4'                                  
+[11/11/26 21:48:52] INFO     Animation 33 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             e27828f6007d373b27ef87817b                         
-                             7cc43fb12dbe6aab399b025235                         
-                             9c27dcd3d5be.mp4'                                  
-Animation 34: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 34: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 22.38it/s]Animation 34: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 22.68it/s]Animation 34: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 22.61it/s]                                                                           [11/11/26 21:46:05] INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             23f06d3b205c453186862f6926                         
+                             aa36aef41171ce760f4eb5e6db                         
+                             2fcc7b357951.mp4'                                  
+Animation 34: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 34: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 38.43it/s]Animation 34: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 37.27it/s]                                                                           [11/11/26 21:48:53] INFO     Animation 34 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ke                         
                              yFact/videos/ch3/480p15/pa                         
                              rtial_movie_files/KeyFact/                         
-                             c19871e7d6bd1e7c619a982310                         
-                             849ac8334958a84689107f63fd                         
-                             70534c75d8ae.mp4'                                  
+                             ec705f7527cc584e8210396017                         
+                             c487719cde10344087eaa7fece                         
+                             52416551f1ac.mp4'                                  
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 21:46:07] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 21:48:55] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             

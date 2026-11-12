@@ -27,8 +27,8 @@ class Miss(Narrated):
         so.next_to(sup, DOWN, buff=0.5)
         self.play(FadeIn(so), run_time=0.8)
         self.wait(2.5)
-        l = VGroup(M(r'U(B,\sigma^*)', 40), T('companion world', 22, MUTED)).arrange(DOWN, buff=0.12).move_to(LEFT * 3.8 + DOWN * 0.6)
-        r = VGroup(M(r'\chi_{Q_0}', 44, GOLD), T("Q₀'s world", 22, MUTED)).arrange(DOWN, buff=0.12).move_to(RIGHT * 3.8 + DOWN * 0.6)
+        l = VGroup(M(r'U(B,\sigma^*)', 40), T('companion world', 22, MUTED)).arrange(DOWN, buff=0.12).move_to(LEFT * 3.8 + UP * 0.9)
+        r = VGroup(M(r'\chi_{Q_0}', 44, GOLD), T("Q₀'s world", 22, MUTED)).arrange(DOWN, buff=0.12).move_to(RIGHT * 3.8 + UP * 0.9)
         arr = DoubleArrow(l.get_right(), r.get_left(), buff=0.3, color=GOLD, stroke_width=4)
         al = T('same form, different basis', 24, GOLD).next_to(arr, UP, buff=0.12)
         self.play(FadeIn(l), FadeIn(r), GrowFromCenter(arr), FadeIn(al), run_time=1.2)
@@ -44,7 +44,7 @@ class Miss(Narrated):
                     M(r'\text{reflections} \;\mapsto\; \text{reflections}', 32),
                     M(r'c \;\mapsto\; \Phi \ (\text{Coxeter transformation of } Q_0)', 32),
                     M(r"\lambda_\pm \;\mapsto\; \text{eigenvectors of } Q_0 \ \Rightarrow\ \varphi_s \mapsto \varphi_{u(s)}", 32)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.22).next_to(arr, DOWN, buff=0.6)
+            DOWN, aligned_edge=LEFT, buff=0.2).next_to(arr, DOWN, buff=0.75)
         for m_, w_ in zip(mp, [3.5, 4.5, 1.5, 3.0, 1.0]):
             self.play(FadeIn(m_, shift=0.1 * RIGHT), run_time=0.6)
             self.wait(w_)
@@ -59,7 +59,7 @@ class Miss(Narrated):
         for c in checks:
             self.play(FadeIn(c, shift=0.2 * RIGHT), run_time=0.6)
             self.wait(1.2)
-        heart = T('← the heart of the matter', 26, GOLD).next_to(checks[2], RIGHT, buff=0.3)
+        heart = T('← the heart', 26, GOLD).next_to(checks[2], RIGHT, buff=0.3)
         self.play(FadeIn(heart), checks[2][1].animate.set_color(GOLD), run_time=0.8)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
@@ -211,14 +211,13 @@ class Strip(Narrated):
         self.play(FadeOut(VGroup(ok, slc)), run_time=0.4)
         chain = [T('section Σ', 24, GOLD), T('tilting object T_Σ', 24), T('End(T_Σ) = path algebra of Q_Σ', 24),
                  T('simple roots = simple modules', 24), T('triangular Euler matrix', 24, GOLD)]
-        row1 = VGroup(chain[0], chain[1], chain[2]); row2 = VGroup(chain[3], chain[4])
-        for r_ in (row1, row2):
-            r_.arrange(RIGHT, buff=0.9)
-        row1.move_to(DOWN * 1.3); row2.move_to(DOWN * 2.5)
+        row1 = VGroup(chain[0], chain[1], chain[2]).arrange(RIGHT, buff=0.9).move_to(DOWN * 1.3)
+        chain[3].next_to(chain[2], DOWN, buff=0.75).align_to(chain[2], RIGHT)
+        chain[4].next_to(chain[3], LEFT, buff=0.9)
         arrs = VGroup(Arrow(chain[0].get_right(), chain[1].get_left(), buff=0.12, color=WALL, stroke_width=3),
                       Arrow(chain[1].get_right(), chain[2].get_left(), buff=0.12, color=WALL, stroke_width=3),
-                      Arrow(chain[2].get_bottom(), chain[3].get_top(), buff=0.12, color=WALL, stroke_width=3),
-                      Arrow(chain[3].get_right(), chain[4].get_left(), buff=0.12, color=WALL, stroke_width=3))
+                      Arrow(chain[2].get_bottom(), chain[2].get_bottom() + DOWN * 0.75, buff=0.08, color=WALL, stroke_width=3),
+                      Arrow(chain[3].get_left(), chain[4].get_right(), buff=0.12, color=WALL, stroke_width=3))
         sub = T('Q_Σ: acyclic, obtained from Q₀ by reflections at sinks and sources', 22, MUTED).move_to(DOWN * 3.3)
         self.wait(2.0)
         self.play(FadeIn(chain[0]), run_time=0.5)
@@ -396,13 +395,14 @@ class ProofM(Narrated):
         end = self.say('pf2')
         lv = block([M(r'A = \tau^{-s}P_i,\qquad B = \tau^{-t}P_j', 30),
                     M(r'\mathrm{Hom}(A,B) = \mathrm{Hom}(P_i,\ \tau^{s-t}P_j)', 30),
-                    T('s > t  ⇒  τ^(s−t) P_j is a shifted module  ⇒  no maps', 22, MUTED),
-                    T('so t ≥ s: maps never point to an earlier column', 22),
-                    M(r'v = \rho^{-2(t-s)}\,\frac{u(P_j)}{u(P_i)} \;\le\; \Omega = \max_{i,j}\frac{u(P_j)}{u(P_i)}', 30, NEG)], below=vdef)
+                    T('s > t: target is a shifted module,', 24, MUTED),
+                    T('which gets no maps from P_i', 24, MUTED),
+                    T('so t ≥ s: never an earlier column', 24),
+                    M(r'v = \rho^{-2(t-s)}\,\frac{u(P_j)}{u(P_i)} \le \Omega', 32, NEG)], below=vdef)
         self.wait(2.0)
         for k, l_ in enumerate(lv):
             self.play(FadeIn(l_, shift=0.1 * RIGHT), run_time=0.6)
-            self.wait([4.5, 4.5, 5.5, 3.5, 1.0][k])
+            self.wait([4.5, 4.5, 2.5, 2.5, 3.5, 1.0][k])
         self.play(Create(ceil), FadeIn(ceill), run_time=0.8)
         self.until(end)
 
@@ -423,12 +423,14 @@ class ProofM(Narrated):
         # ---------- pf4: step 1
         end = self.say('pf4')
         self.play(FadeOut(eng), run_time=0.4)
-        s1 = block([T('Step 1:  k maximal with Hom(A, τᵏB) ≠ 0', 24, GOLD),
-                    T("B′ = τᵏB:  u grows by ρ^(2k), so v only grows", 22),
-                    M(r"\mathrm{Hom}(B',A)=0 \quad (\text{directed})", 28),
-                    M(r"\mathrm{Hom}(B',A[1]) \cong D\,\mathrm{Hom}(A,\tau B') = 0 \quad (\max k)", 28),
-                    M(r"\mathrm{Hom}(A,B'[1]) \cong D\,\mathrm{Hom}(B',\tau A) = 0 \quad (\text{no cycles})", 28),
-                    T('⇒ exceptional pair, maps only in degree 0', 22, GOLD)], below=vdef)
+        s1 = block([T('Step 1: k maximal, Hom(A, τᵏB) ≠ 0', 24, GOLD),
+                    T("B′ = τᵏB: u up by ρ²ᵏ, v only grows", 24),
+                    VGroup(M(r"\mathrm{Hom}(B',A)=0", 28), T('directed', 20, MUTED)).arrange(RIGHT, buff=0.25),
+                    M(r"\mathrm{Hom}(B',A[1]) \cong D\,\mathrm{Hom}(A,\tau B')", 28),
+                    T('    = 0 by the maximality of k', 22, MUTED),
+                    M(r"\mathrm{Hom}(A,B'[1]) \cong D\,\mathrm{Hom}(B',\tau A)", 28),
+                    T('    = 0, else a cycle A → B′ → τA → A', 22, MUTED),
+                    T('⇒ exceptional pair, degree 0 only', 24, GOLD)], below=vdef)
         bp = pt(Bp, PCOL, "B'", RIGHT)
         path = ArcBetweenPoints(b[0].get_center(), bp[0].get_center(), angle=-0.5, color=PCOL, stroke_width=2)
         self.play(FadeIn(s1[0]), run_time=0.6)
@@ -437,7 +439,7 @@ class ProofM(Narrated):
         mp2 = Arrow(a[0].get_center(), bp[0].get_center(), buff=0.12, color=INK, stroke_width=3)
         self.play(GrowArrow(mp2), lvl.animate.set_value(2.0), run_time=0.8)
         self.wait(3.5)
-        for l_, w_ in zip(s1[2:], [4.5, 7.0, 7.0, 1.0]):
+        for l_, w_ in zip(s1[2:], [4.5, 3.5, 3.5, 3.5, 3.5, 1.0]):
             self.play(FadeIn(l_, shift=0.1 * RIGHT), run_time=0.6)
             self.wait(w_)
         self.until(end)
@@ -445,21 +447,22 @@ class ProofM(Narrated):
         # ---------- pf4b: Kronecker
         end = self.say('pf4b')
         self.play(FadeOut(s1), run_time=0.4)
-        kr = block([T('if dim Hom(A, B′) = m ≥ 2: a copy of the m-Kronecker', 24, NEG),
-                    M(r'[E_{j+1}] = m[E_j] - [E_{j-1}],\quad A \to E_j \ne 0', 28),
-                    T("ψ(E_j) lies on rays through B′ − tA (0 ≤ t < 1)", 22),
-                    T('u(B′) ≥ u(A): that line misses "regular", crosses "empty"', 22),
-                    T('⇒ every E_j is in the strip or the shifted strip', 22),
-                    T('strip: u stays ≥ u(B′), but E_j march right, u → 0', 22, MUTED),
-                    T('shifted: Serre duality sends them left, u → ∞', 22, MUTED),
-                    T('both impossible  ⇒  m = 1', 24, GOLD)], below=vdef)
+        kr = block([T('if dim Hom(A, B′) = m ≥ 2:', 24, NEG),
+                    T('a copy of the m-Kronecker category', 24, NEG),
+                    VGroup(M(r'[E_{j+1}] = m[E_j] - [E_{j-1}]', 28), M(r'A \to E_j \ne 0', 28)).arrange(RIGHT, buff=0.35),
+                    T("ψ(E_j) on rays through B′ − tA", 24),
+                    T('misses "regular", crosses "empty"', 24),
+                    T('⇒ each E_j: strip or shifted strip', 24),
+                    T('strip: u ≥ u(B′), yet u → 0 going right', 22, MUTED),
+                    T('shifted: by Serre, u → ∞ going left', 22, MUTED),
+                    T('both impossible  ⇒  m = 1', 24, GOLD)], below=vdef, buff=0.1)
         kl = DashedLine(P(*Bp), P(Bp[0] - 2.3 * A[0], Bp[1] - 2.3 * A[1]), color=NEG, stroke_width=3)
-        waits = [6.5, 9.0, 4.5, 6.0, 3.5, 6.0, 5.5, 0.5]
+        waits = [2.5, 3.5, 9.0, 4.5, 6.0, 3.5, 6.0, 5.5, 0.5]
         for k, l_ in enumerate(kr):
             anims = [FadeIn(l_, shift=0.1 * RIGHT)]
-            if k == 2:
-                anims += [Create(kl)]
             if k == 3:
+                anims += [Create(kl)]
+            if k == 4:
                 anims += [shade.animate.set_fill(NEG, opacity=0.25)]
             self.play(*anims, run_time=0.7)
             self.wait(waits[k])
@@ -469,13 +472,13 @@ class ProofM(Narrated):
         # ---------- pf5: step 2
         end = self.say('pf5')
         self.play(FadeOut(kr), FadeOut(path), FadeOut(b), run_time=0.4)
-        s2 = block([T('Step 2:  triangle', 24, GOLD),
-                    M(r"A \to B' \to Z \to A[1],\qquad [Z] = [B'] - [A]", 28),
-                    T('B′ → Z ≠ 0  ⇒  Z: strip, regular, or shifted strip', 22),
-                    T('regular ⇒ ψ(Z) in "regular" ⇒ u(B′) < u(A)  ✗', 22, NEG),
-                    T('Z in strip: (A, B′, Z);   Z = D[1]: rotate to (D, A, B′)', 22),
-                    T('middle = sum of outer ⇒ its u lies between', 22),
-                    T('⇒ outer ratio ≥ v', 22, GOLD)], below=vdef)
+        s2 = block([T('Step 2: a triangle', 24, GOLD),
+                    VGroup(M(r"A \to B' \to Z \to A[1]", 28), M(r"[Z] = [B'] - [A]", 28)).arrange(RIGHT, buff=0.35),
+                    T('B′ → Z ≠ 0 ⇒ Z: strip, regular, shifted', 24),
+                    T('regular ⇒ u(B′) < u(A)   ✗', 24, NEG),
+                    T('strip: (A, B′, Z); else Z = D[1]: (D, A, B′)', 22),
+                    T('middle = sum ⇒ its u lies between', 24),
+                    T('⇒ outer ratio ≥ v', 24, GOLD)], below=vdef)
         Zv = (Bp[0] - A[0], Bp[1] - A[1])
         self.play(FadeIn(s2[0]), FadeIn(s2[1]), run_time=0.8)
         self.wait(3.5)
@@ -500,13 +503,14 @@ class ProofM(Narrated):
         # ---------- pf6: step 3
         end = self.say('pf6')
         self.play(FadeOut(s2), run_time=0.4)
-        s3 = block([T('Step 3:  call them Z₁ → Z₂ → Z₃', 24, GOLD),
-                    T('Z₃ → Z₁[1] ≠ 0, since Z₂ is indecomposable', 22),
-                    M(r'\text{Serre: } \mathrm{Hom}(Z_1, \tau Z_3) \ne 0 \iff \mathrm{Hom}(\tau^{-1}Z_1, Z_3) \ne 0', 28),
-                    M(r'u(\tau^{-1}Z_1) = u(Z_1)/\rho^2 \ \Rightarrow\ v_{\text{new}} \ge \rho^2 v', 30, GOLD)], below=vdef)
+        s3 = block([T('Step 3: call them Z₁ → Z₂ → Z₃', 24, GOLD),
+                    T('Z₃ → Z₁[1] ≠ 0 (Z₂ indecomposable)', 24),
+                    M(r'\text{Serre: } \mathrm{Hom}(\tau^{-1}Z_1, Z_3) \ne 0', 30),
+                    M(r'u(\tau^{-1}Z_1) = u(Z_1)/\rho^2', 30),
+                    M(r'\Rightarrow\ v_{\text{new}} \ge \rho^2 v', 32, GOLD)], below=vdef)
         for k, l_ in enumerate(s3):
             self.play(FadeIn(l_, shift=0.1 * RIGHT), run_time=0.6)
-            self.wait([2.5, 4.5, 6.5, 5.5][k])
+            self.wait([2.5, 4.5, 6.5, 2.5, 3.0][k])
         for v_ in (3.5, 4.3, 5.4):
             self.play(lvl.animate.set_value(v_), run_time=0.7)
             self.wait(0.3)
@@ -616,14 +620,14 @@ class Walk(Narrated):
         end = self.say('walk1b')
         self.play(FadeOut(VGroup(per, found, aw)), run_time=0.4)
         why = panel(VGroup(T('why it must appear:', 26, GOLD),
-                           T('Theorem M gives an acyclic Q₁ in the class', 22),
-                           T('(reflections at sinks and sources) whose', 22),
-                           T('own simple roots form an axis chamber', 22),
-                           T('there: coordinates of eₐ = c-vectors of our', 22, POS),
-                           T('seed relative to Q₁ (up to a global sign)', 22, POS),
-                           T('one period of walls = every axis chamber', 22),
-                           T('up to powers of c  →  the cᵐ in the receipt', 22)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-                    below=sub, buff=0.45)
+                           T('Theorem M: an acyclic Q₁ in the class', 24),
+                           T('(sink/source reflections of Q₀)', 22, MUTED),
+                           T('whose simple roots form an axis chamber', 24),
+                           T('there: coordinates of eₐ =', 24, POS),
+                           T("the seed's c-vectors for Q₁ (± sign)", 24, POS),
+                           T('one period: every axis chamber', 24),
+                           T('up to powers of c  →  the cᵐ', 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
+                    below=sub, buff=0.4)
         for k_, l_ in enumerate(why):
             self.play(FadeIn(l_, shift=0.1 * RIGHT), run_time=0.5)
             self.wait([1.5, 2.5, 2.5, 4.5, 3.0, 5.5, 2.5, 4.0][k_])
@@ -632,9 +636,10 @@ class Walk(Narrated):
 
         end = self.say('walk2')
         self.play(FadeOut(why), run_time=0.3)
-        fast = panel(VGroup(T('the faster code: look at cᵐ eₖ for large m;', 22),
-                            T('signs settle into an eigenvector\'s pattern', 22),
-                            T('(its completeness uses a lemma still only sketched)', 20, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
+        fast = panel(VGroup(T('the faster code: cᵐ eₖ for large m;', 24),
+                            T("signs settle to an eigenvector's pattern", 24),
+                            T('(its completeness uses a lemma', 22, MUTED),
+                            T('that is only sketched so far)', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
                      below=sub, buff=0.6)
         self.play(FadeIn(fast), run_time=0.8)
         self.until(end)

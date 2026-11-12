@@ -72,7 +72,7 @@ class KeyFact(Narrated):
             col = POS if all(x >= 0 for x in v) else NEG
             vecs.add(VGroup(M(r'w_%d =' % (a + 1), 34, col), M(r'(%d,\ %d,\ %d)' % tuple(v), 34, col)).arrange(RIGHT, buff=0.2))
         vecs.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(LEFT * 4.9 + UP * 0.6)
-        vl = T('its c-vectors, Speyer–Thomas order', 22, MUTED).next_to(vecs, UP, buff=0.3)
+        vl = T('its c-vectors, Speyer–Thomas order', 22, MUTED).next_to(vecs, UP, buff=0.3).align_to(vecs, LEFT)
         self.play(FadeIn(vl), LaggedStart(*[FadeIn(v, shift=0.2 * RIGHT) for v in vecs], lag_ratio=0.3), run_time=1.6)
         U0 = np.array([[1, -2, -2], [0, 1, -2], [0, 0, 1]])
         G = [[int(np.array(CV[a]) @ U0 @ np.array(CV[b])) for b in range(3)] for a in range(3)]
@@ -110,7 +110,7 @@ class KeyFact(Narrated):
         self.until(end)
 
         end = self.say('key2')
-        self.play(FadeOut(VGroup(hdr, vl, vecs, glab, grid, eq, euler_note)), run_time=0.6)
+        self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
         left = VGroup(M(r'U(B)', 48), T('from B alone', 24, MUTED)).arrange(DOWN, buff=0.15).move_to(LEFT * 4.2 + UP * 1.5)
         right = VGroup(M(r'\text{Euler matrix of } Q_0', 40, GOLD), T('acyclic shape', 24, MUTED)).arrange(
             DOWN, buff=0.15).move_to(RIGHT * 3.4 + UP * 1.5)
@@ -330,7 +330,9 @@ class Soundness(Narrated):
         end = self.say('snd5')
         self.play(FadeOut(VGroup(c1, c2, c3)), run_time=0.5)
         fin = VGroup(T('Speyer–Thomas  ⇒  a seed with c-vectors r₁, …, rₙ', 28),
-                     M(r'\text{Nakanishi–Zelevinsky: } b^t_{ab} = \chi(r_b, r_a) - \chi(r_a, r_b) = U_{ba} - U_{ab} = b_{\sigma_a \sigma_b}', 30),
+                     VGroup(T('Nakanishi–Zelevinsky:', 26, MUTED),
+                            M(r'b^t_{ab} = \chi(r_b, r_a) - \chi(r_a, r_b)', 34),
+                            M(r'= U_{ba} - U_{ab} = b_{\sigma_a \sigma_b}', 34)).arrange(DOWN, aligned_edge=LEFT, buff=0.12),
                      T('⇒  B is mutation-equivalent to the acyclic quiver', 30, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
         if fin.width > 8.0:
             fin.scale_to_fit_width(8.0)
@@ -338,7 +340,9 @@ class Soundness(Narrated):
         for f in fin:
             self.play(FadeIn(f, shift=0.1 * RIGHT), run_time=0.7)
             self.wait(2.2)
-        b = badge('only integer arithmetic + two published theorems', INK, 26).next_to(fin, DOWN, buff=0.6).align_to(fin, LEFT)
+        b = badge('only integer arithmetic + two published theorems', INK, 24).next_to(fin, DOWN, buff=0.6).align_to(fin, LEFT)
+        if b.get_right()[0] > 6.9:
+            b.scale_to_fit_width(6.9 - b.get_left()[0])
         self.play(FadeIn(b), run_time=0.7)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
