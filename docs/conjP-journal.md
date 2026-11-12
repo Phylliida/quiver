@@ -1,0 +1,40 @@
+# Conjecture P journal (started 2026-11-11)
+
+Goal (user): prove Conjecture P of writeup/acyclicity.tex: for every seed t of an acyclic cluster pattern, the
+Speyer-Thomas order of its c-vectors (positives first, product of reflections = c) is, up to swapping adjacent
+orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville sense).
+
+## Setup / first reduction (thinking, to verify)
+- ST order = complete exceptional sequence E_1..E_n in D^b(kQ): positives are modules M, negatives N[1]
+  (Igusa-Schiffler / Hubery-Krause: product of reflections = c). For positions a<b: b^t_{sa,sb} = -chi(E_a,E_b).
+- Same block (P or N): b^t_{sa,sb} = ext >= 0, arrows go forward (Happel-Ringel + hom-orthogonality from ST (2)).
+- a in P, b in N: b^t_{sa,sb} = chi(M_a,N_b) = hom - ext (at most one nonzero). Hom(N,M) = 0 = Ext(N,M).
+- Naive properness (every 2-path i->k->j cyclically ordered): only bad 2-paths are
+  (1) i,j in P, k in N, i->k->j, i before j  [Hom(M_i,N_k) != 0, Ext(M_j,N_k) != 0]
+  (2) i,j in N, k in P, i->k->j, i before j  [Ext(M_k,N_i) != 0, Hom(M_k,N_j) != 0]
+  Fix = choose linear extensions inside P and N with j before i for each such path.
+- CAVEAT (journal 2026-11-10): FN "proper" is subtler than the naive 2-path test: proper COQ = every vertex proper in
+  SOME wiggle-equivalent ordering. Need exact FN definitions. Fetch 2406.03604, 2409.17832 sources.
+- Neville ATP.tex Def A_t: A_t = C_t^T A_{t0} C_t, A_{t0} = Cartan (2, -|b|) = our S_0 = U_0 + U_0^T. Seven Thm: A_t admissible
+  quasi-Cartan companion of Q_t; for arrow u->v, a_uv > 0 iff u red, v green. Neville's U = (A_t - B_t)/2.
+  With B_t = C^T (U_0^T - U_0) C: U_t = C_t^T U_0 C_t = Euler-form Gram of c-vectors (vertex-indexed). KEY.
+- Proof idea: ST order makes C^T U_0 C upper unitriangular (exceptional sequence); Neville shows U_t unipotent companion
+  for a tearing of canonical proper sigma_t. Same matrix unitriangular in both linear orders => both are linear
+  extensions of the same DAG (v->w iff X_vw != 0) => related by adjacent swaps of unconnected (orthogonal) vertices
+  = wiggles. Properness is wiggle-invariant (FN def) => closure of ST order is a proper COQ. TODO: read Neville Sec 5.
+- PROOF FOUND (to verify + write): Prop seedorder(a): U(B^t,sigma) = (chi_0(w_a,w_b)) i.e. vertex-indexed U_t = C_t^T U_0 C_t is
+  upper unitriangular in the seed order sigma. Neville Def U_t = (A_t - B_t)/2 = C_t^T U_0 C_t (A_t0 = U_0+U_0^T, Thm STrep(b)).
+  Neville Lemma U unipotent: U_t upper triangular in a linear extension of L_v(Q_t) -> cyclic sigma_t; Neville Lemma
+  (wiggle equiv if both upper triangular): same vertex-indexed companion => wiggle equivalent COQs. Neville Thm: sigma_t
+  totally proper. FN Thm 14.3: totally proper ordering unique up to wiggles. => cl(sigma) is THE totally proper ordering.
+- Algorithmic: algorithm invariant under adjacent swaps of unconnected vertices (U permuted; swapped order still satisfies
+  Prop seedorder (a)-(c)); set {rotations of linearizations} closed under wiggles mod such swaps => run only the n rotations
+  of one linearization of FN's candidate sigma_B (Algorithm 14.12). Candidate not proper => NO (Neville).
+- TODO: read FN Sec 14 (Thm 14.3, Alg 14.12); numerics: seed orders closed-up are FN-proper & equal FN candidate.
+- FN Sec 14: Thm 14.3 uniqueness via winding numbers: totally proper => every chordless cycle has wind 1 (oriented,
+  traversed along arrows) or 0 (non-oriented) (Cor totally-proper-wind); Thm 2.14: wiggle class <=> winding numbers on
+  all cycles (chordless span H_1). Alg 14.12 = construct sigma with those winding numbers on a spanning set.
+  => cheap candidate for the algorithm: ANY linear order tau whose closure has these winding numbers on all chordless
+  cycles; brute force over (n-1)! cyclic orders is negligible vs descents. None => NO.
+- Numerics script: scratchpad/conjP_check.py (seed order from X = C^T U0 C, FN-properness via wiggle-class BFS, winding,
+  positives-first ST orders unitriangular?).

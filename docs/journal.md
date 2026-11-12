@@ -1344,3 +1344,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: TheoremBp.lean: theoremBp (Theorem B'), axioms: literature + spectral_dominant + derivedModel_nonempty, NOT tauShift.
   standard_axis needs no derived equivalence. Docs updated (README table, AXIOMS derived/spectral section, PROGRESS).
 - NEXT: §6 (bounds) and Prop lorentz. Then axioms.
+- DONE: Lorentz.lean (Prop lorentz, no axioms beyond Lean's). Committing.
+- NEXT: §6 elementary lemmas: candidate (trace bound at seed orders), goods (pigeonhole mod ell), descentbound (counting),
+  window (existence of m0 via Perron limits), sizes (a)-(d), Liouville. Explicit runtime theorem = out of scope (cost model).

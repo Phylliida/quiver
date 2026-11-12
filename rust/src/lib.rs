@@ -1,0 +1,609 @@
+//! Decide whether a quiver is mutation-acyclic: exact arithmetic, guaranteed termination.
+//!
+//! A port of `quiver-mutation/mutation_acyclic.py` (the bounded axis walk of the write-up, Section 6: Algorithm 4'
+//! and Remark rem:exactimpl). Every number in the decision logic is a big integer or a rational built from big
+//! integers; there is no floating point. Real algebraic numbers rho are integer polynomials with a dyadic isolating
+//! interval; signs are decided by interval evaluation with an exact zero test (gcd with the defining polynomial).
+//! The sequence of refinements of every isolating interval is the same as in the Python reference, so the answers,
+//! certificates and mutation paths are identical.
+//!
+//! * YES answers carry a certificate that `verify::verify_certificate` re-checks independently: c-vectors satisfying
+//!   the Speyer-Thomas conditions (arXiv:1203.0277, Thms 1.4 and 7.2), or an explicit mutation sequence in finite
+//!   type. Every YES also carries an explicit mutation sequence from the input to an acyclic quiver.
+//! * NO answers rest on Theorem D of the write-up.
+
+pub mod arith;
+pub mod json;
+pub mod order;
+pub mod quiver;
+pub mod rho;
+pub mod verify;
+pub mod walk;
+#[cfg(target_arch = "wasm32")]
+pub mod wasm;
+
+use arith::*;
+use json::J;
+use num_traits::{One, Signed, Zero};
+use order::{ExactOrder, OrderType};
+use quiver::*;
+use std::collections::{HashSet, VecDeque};
+use walk::{descent, mutation_path, walk, CVecCert, DescentKind};
+
+// =====================================================================================================================
+// time (display only)
+// =====================================================================================================================
+
+#[cfg(not(target_arch = "wasm32"))]
+pub fn now_secs() -> f64 {
+    use std::sync::OnceLock;
+    use std::time::Instant;
+    static T0: OnceLock<Instant> = OnceLock::new();
+    T0.get_or_init(Instant::now).elapsed().as_secs_f64()
+}
+
+#[cfg(target_arch = "wasm32")]
+pub fn now_secs() -> f64 {
+    js_sys::Date::now() / 1000.0
+}
+
+// =====================================================================================================================
+// results
+// =====================================================================================================================
+
+#[derive(Clone, Debug)]
+pub enum Certificate {
+    AcyclicInput { acyclic: Mat },
+    MutationPath { path: Vec<usize>, acyclic: Mat },
+    CVectors(CVecCert),
+}
+
+impl Certificate {
+    pub fn kind(&self) -> &'static str {
+        match self {
+            Certificate::AcyclicInput { .. } => "acyclic-input",
+            Certificate::MutationPath { .. } => "mutation-path",
+            Certificate::CVectors(_) => "c-vectors",
+        }
+    }
+    /// the acyclic quiver of the certificate
+    pub fn acyclic(&self) -> &Mat {
+        match self {
+            Certificate::AcyclicInput { acyclic } => acyclic,
+            Certificate::MutationPath { acyclic, .. } => acyclic,
+            Certificate::CVectors(c) => &c.acyclic,
+        }
+    }
+    /// (mutation path from the input, acyclic quiver it reaches)
+    pub fn path_and_end(&self) -> (Vec<usize>, &Mat) {
+        match self {
+            Certificate::AcyclicInput { acyclic } => (vec![], acyclic),
+            Certificate::MutationPath { path, acyclic } => (path.clone(), acyclic),
+            Certificate::CVectors(c) => (c.path.clone(), &c.path_end),
+        }
+    }
+
+    pub fn to_json(&self, plain: bool) -> J {
+        match self {
+            Certificate::AcyclicInput { acyclic } => {
+                J::obj(vec![("kind", J::s("acyclic-input")), ("acyclic", J::zmat(acyclic, plain))])
+            }
+            Certificate::MutationPath { path, acyclic } => J::obj(vec![
+                ("kind", J::s("mutation-path")),
+                ("path", J::uvec(path)),
+                ("acyclic", J::zmat(acyclic, plain)),
+            ]),
+            Certificate::CVectors(c) => J::obj(vec![
+                ("kind", J::s("c-vectors")),
+                ("order", J::uvec(&c.order)),
+                ("acyclic", J::zmat(&c.acyclic, plain)),
+                ("c_vectors", J::zmat(&c.c_vectors, plain)),
+                ("m", J::i(c.m)),
+                ("signs", J::Arr(c.signs.iter().map(|&x| J::i(x as i64)).collect())),
+                ("gamma", J::zmat(&c.gamma, plain)),
+                ("pi", J::uvec(&c.pi)),
+                ("s", J::s(&c.s)),
+                ("path", J::uvec(&c.path)),
+                ("path_end", J::zmat(&c.path_end, plain)),
+            ]),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct DecideResult {
+    pub answer: &'static str,
+    pub reason: String,
+    pub certificate: Option<Certificate>,
+    pub components: Option<Vec<(Vec<usize>, DecideResult)>>,
+    pub stats: Vec<(&'static str, u64)>,
+    pub seconds: f64,
+    pub verified: Option<String>,
+}
+
+impl DecideResult {
+    pub fn yes(&self) -> bool {
+        self.answer == "YES"
+    }
+
+    /// Python's Result.to_dict (plain = false: big integers as JSON numbers) or the page's toPlain(result)
+    /// (plain = true: big integers as decimal strings, components as [vertices, result] pairs, plus `verified`).
+    pub fn to_json(&self, plain: bool) -> J {
+        let mut v: Vec<(&str, J)> = vec![
+            ("answer", J::s(self.answer)),
+            ("reason", J::s(&self.reason)),
+            ("seconds", J::f(self.seconds)),
+            ("stats", J::Obj(self.stats.iter().map(|(k, x)| (k.to_string(), J::Num(x.to_string()))).collect())),
+        ];
+        if let Some(c) = &self.certificate {
+            v.push(("certificate", c.to_json(plain)));
+        }
+        if let Some(cs) = &self.components {
+            v.push((
+                "components",
+                J::Arr(
+                    cs.iter()
+                        .map(|(vs, r)| {
+                            if plain {
+                                J::Arr(vec![J::uvec(vs), r.to_json(plain)])
+                            } else {
+                                J::obj(vec![("vertices", J::uvec(vs)), ("result", r.to_json(plain))])
+                            }
+                        })
+                        .collect(),
+                ),
+            ));
+        }
+        if plain {
+            if let Some(m) = &self.verified {
+                v.push(("verified", J::s(m)));
+            }
+        }
+        J::obj(v)
+    }
+
+    /// per component: vertices, answer, reason, kind, the mutation path (component-local indices) and the acyclic
+    /// quiver it reaches (the page's MutationAcyclic.pathsOf)
+    pub fn paths_json(&self, n: usize, plain: bool) -> J {
+        let parts: Vec<(Vec<usize>, &DecideResult)> = match &self.components {
+            Some(cs) => cs.iter().map(|(v, r)| (v.clone(), r)).collect(),
+            None => vec![((0..n).collect(), self)],
+        };
+        J::Arr(
+            parts
+                .iter()
+                .map(|(comp, r)| {
+                    let (kind, path, end) = match &r.certificate {
+                        Some(c) => {
+                            let (p, e) = c.path_and_end();
+                            (J::s(c.kind()), J::uvec(&p), J::zmat(e, plain))
+                        }
+                        None => (J::Null, J::Null, J::Null),
+                    };
+                    J::obj(vec![
+                        ("vertices", J::uvec(comp)),
+                        ("answer", J::s(r.answer)),
+                        ("reason", J::s(&r.reason)),
+                        ("kind", kind),
+                        ("path", path),
+                        ("end", end),
+                    ])
+                })
+                .collect(),
+        )
+    }
+}
+
+// =====================================================================================================================
+// finite type, caps, main entry points
+// =====================================================================================================================
+
+/// breadth-first search over the quivers with all |b_ij| <= 2 that are mutation equivalent to B through such quivers
+/// (a finite set) -> (path, acyclic quiver). Complete for finite mutation type (FST).
+pub fn finite_search(b: &Mat) -> Option<(Vec<usize>, Mat)> {
+    let n = b.len();
+    let key = |x: &Mat| -> Vec<Z> {
+        if n <= 6 {
+            canonical(x)
+        } else {
+            x.iter().flatten().cloned().collect()
+        }
+    };
+    let two = z(2);
+    let mut seen: HashSet<Vec<Z>> = HashSet::new();
+    seen.insert(key(b));
+    let mut dq: VecDeque<(Mat, Vec<usize>)> = VecDeque::new();
+    dq.push_back((b.clone(), vec![]));
+    while let Some((x, path)) = dq.pop_front() {
+        if is_acyclic(&x) {
+            return Some((path, x));
+        }
+        for k in 0..n {
+            let y = mutate(&x, k);
+            if y.iter().flatten().any(|v| v.abs() > two) {
+                continue;
+            }
+            let ky = key(&y);
+            if !seen.contains(&ky) {
+                seen.insert(ky);
+                let mut p2 = path.clone();
+                p2.push(k);
+                dq.push_back((y, p2));
+            }
+        }
+    }
+    None
+}
+
+/// integer upper bounds for N_* and E_* (write-up, Lemma 'Uniform caps')
+pub fn uniform_caps(n: usize, beta: &Z) -> (Z, Z) {
+    let nz = Z::from(n as u64);
+    let pw = |x: &Z, e: usize| num_traits::pow(x.clone(), e);
+    let a = Z::one() + beta;
+    let lam = &nz * pw(&a, n);
+    let x1 = factorial(n - 1) * pw(&(z(2) * &lam), n - 1);
+    let aq = z(2) * (isqrt(&lam) + 1);
+    let lamq = &nz * pw(&aq, n);
+    let x2 = factorial(n - 1) * pw(&(z(2) * &lamq), n - 1);
+    let x3 = &nz * &aq * &x2;
+    let x4 = &nz * &nz * &aq * pw(&x2, 2);
+    let inv_xi = pw(&(&nz * &nz * pw(&a, n - 1) * pw(&x1, 2)), n - 1);
+    let inv_nu = pw(&x3, 2 * (n - 1)) * &x4;
+    let inv_delta = z(2) * z(2 * n as i64 + 1) * pw(&(&lam + 1), n);
+    let h = z(2) * &lam * &x1;
+    let r = h * inv_delta * (isqrt(&(inv_xi * inv_nu)) + 1);
+    (&nz * pw(&(Z::one() + &r), n), factorial(n) * pw(&r, n))
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Orders {
+    All,
+    Proper,
+    Explicit(Vec<Vec<usize>>),
+}
+
+/// progress callback: (component, number of components, order index (1-based), number of orders)
+pub type Progress<'a> = &'a mut dyn FnMut(usize, usize, usize, usize);
+
+fn py_tuple(v: &[usize]) -> String {
+    match v.len() {
+        1 => format!("({},)", v[0]),
+        _ => format!("({})", v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(", ")),
+    }
+}
+
+fn decide_connected(b: &Mat, orders: &Orders, mut progress: Option<&mut dyn FnMut(usize, usize)>) -> DecideResult {
+    let n = b.len();
+    let t0 = now_secs();
+    let mk = |answer: &'static str, reason: String, cert: Option<Certificate>, stats: Vec<(&'static str, u64)>| DecideResult {
+        answer,
+        reason,
+        certificate: cert,
+        components: None,
+        stats,
+        seconds: now_secs() - t0,
+        verified: None,
+    };
+    if is_acyclic(b) {
+        return mk("YES", "the quiver is acyclic".into(), Some(Certificate::AcyclicInput { acyclic: b.clone() }), vec![]);
+    }
+    let beta = max_abs_entry(b);
+    let (n_cap, e_cap) = uniform_caps(n, &beta);
+    let (ords, total): (Box<dyn Iterator<Item = Vec<usize>>>, usize) = match orders {
+        Orders::All => {
+            let t = (1..=n).product::<usize>();
+            (Box::new(Perms::new(n)), t)
+        }
+        Orders::Proper => {
+            let o = proper_rotations(b);
+            if o.is_empty() {
+                return mk("NO", "no proper cyclic ordering (Neville)".into(), None, vec![("proper_orders", 0)]);
+            }
+            let t = o.len();
+            (Box::new(o.into_iter()), t)
+        }
+        Orders::Explicit(o) => (Box::new(o.clone().into_iter()), o.len()),
+    };
+    // stats: orders, unit, none, wild, descents, obtuse, stuck, zero, cap
+    let mut st = [0u64; 9];
+    let names = ["orders", "unit", "none", "wild", "descents", "obtuse", "stuck", "zero", "cap"];
+    let stats_of = |st: &[u64; 9]| names.iter().zip(st.iter()).map(|(k, v)| (*k, *v)).collect::<Vec<_>>();
+    let mut unit = false;
+    for o in ords {
+        st[0] += 1;
+        if let Some(p) = progress.as_mut() {
+            p(st[0] as usize, total);
+        }
+        let mut od = ExactOrder::new(b, &o);
+        match od.typ {
+            OrderType::Unit => {
+                st[1] += 1;
+                unit = true;
+                continue;
+            }
+            OrderType::None => {
+                st[2] += 1;
+                continue;
+            }
+            OrderType::Wild => st[3] += 1,
+        }
+        for s in od.grid() {
+            let (kind, g) = descent(&mut od, &s, &n_cap, &e_cap);
+            st[4] += 1;
+            st[match kind {
+                DescentKind::Obtuse => 5,
+                DescentKind::Stuck => 6,
+                DescentKind::Zero => 7,
+                DescentKind::Cap => 8,
+            }] += 1;
+            if kind != DescentKind::Obtuse {
+                continue;
+            }
+            if let Some(mut cert) = walk(&mut od, &g, &s) {
+                match mutation_path(b, &cert.order, &cert.c_vectors) {
+                    Ok((path, end)) => {
+                        cert.path = path;
+                        cert.path_end = end;
+                    }
+                    Err(e) => panic!("{}", e),
+                }
+                let reason = format!("certificate at order {}, s = {}", py_tuple(&od.order), cert.s);
+                return mk("YES", reason, Some(Certificate::CVectors(cert)), stats_of(&st));
+            }
+        }
+    }
+    if unit && beta <= z(2) {
+        if let Some((path, acyclic)) = finite_search(b) {
+            return mk(
+                "YES",
+                "finite mutation class with an acyclic quiver".into(),
+                Some(Certificate::MutationPath { path, acyclic }),
+                stats_of(&st),
+            );
+        }
+    }
+    let why = if *orders == Orders::All {
+        "no order gives a certificate"
+    } else {
+        "no certificate at the given orders (not a proof of NO)"
+    };
+    mk("NO", why.into(), None, stats_of(&st))
+}
+
+/// Decide mutation-acyclicity of the quiver B (skew-symmetric integer matrix) exactly; always "YES" or "NO".
+/// orders = All gives the guaranteed decision; Proper (rotations of proper cyclic orderings) is faster, but its NO
+/// answers rely on Conjecture P of the write-up. With `verify`, every YES certificate is re-checked independently
+/// (an error is returned if a check fails, which would be a bug).
+pub fn decide(b: &Mat, orders: &Orders, verify: bool, mut progress: Option<Progress>) -> Result<DecideResult, String> {
+    check_skew(b)?;
+    let t0 = now_secs();
+    let comps = components(b);
+    let check = |bc: &Mat, r: &mut DecideResult| -> Result<(), String> {
+        if verify && r.yes() {
+            let (ok, msg) = verify::verify_certificate(bc, r.certificate.as_ref().unwrap());
+            if !ok {
+                return Err(format!("certificate check failed: {}", msg));
+            }
+            r.verified = Some(msg);
+        }
+        Ok(())
+    };
+    if comps.len() == 1 {
+        let mut r = match progress.as_mut() {
+            Some(p) => decide_connected(b, orders, Some(&mut |i, t| p(0, 1, i, t))),
+            None => decide_connected(b, orders, None),
+        };
+        check(b, &mut r)?;
+        return Ok(r);
+    }
+    if let Orders::Explicit(_) = orders {
+        return Err("explicit orders are only supported for connected quivers".into());
+    }
+    let nc = comps.len();
+    let mut results = vec![];
+    for (ci, comp) in comps.into_iter().enumerate() {
+        let bc: Mat = comp.iter().map(|&i| comp.iter().map(|&j| b[i][j].clone()).collect()).collect();
+        let mut r = match progress.as_mut() {
+            Some(p) => decide_connected(&bc, orders, Some(&mut |i, t| p(ci, nc, i, t))),
+            None => decide_connected(&bc, orders, None),
+        };
+        check(&bc, &mut r)?;
+        results.push((comp, r));
+    }
+    let ans = if results.iter().any(|(_, r)| !r.yes()) { "NO" } else { "YES" };
+    Ok(DecideResult {
+        answer: ans,
+        reason: "disconnected: decided componentwise".into(),
+        certificate: None,
+        components: Some(results),
+        stats: vec![],
+        seconds: now_secs() - t0,
+        verified: None,
+    })
+}
+
+/// sorted reflection classes of the acyclic quivers reached (one per component)
+pub fn acyclic_classes(r: &DecideResult) -> Vec<Vec<Z>> {
+    let mut out: Vec<Vec<Z>> = match &r.components {
+        Some(cs) => cs.iter().map(|(_, rc)| reflection_class(rc.certificate.as_ref().unwrap().acyclic())).collect(),
+        None => vec![reflection_class(r.certificate.as_ref().unwrap().acyclic())],
+    };
+    out.sort();
+    out
+}
+
+// =====================================================================================================================
+// reporting and self-test
+// =====================================================================================================================
+
+pub fn fmt_tuple(v: &[Z]) -> String {
+    match v.len() {
+        1 => format!("({},)", v[0]),
+        _ => format!("({})", v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(", ")),
+    }
+}
+
+pub fn fmt_list<T: std::fmt::Display>(v: &[T]) -> String {
+    format!("[{}]", v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(", "))
+}
+
+fn fmt_mat(m: &Mat) -> String {
+    m.iter().map(|r| format!("    {}", fmt_list(r))).collect::<Vec<_>>().join("\n")
+}
+
+/// the human-readable report (same layout as the Python reference)
+pub fn report(b: &Mat, r: &DecideResult) -> String {
+    let mut lines = vec![format!("answer : {}", r.answer), format!("reason : {}", r.reason)];
+    lines.push(format!("time   : {:.2} s", r.seconds));
+    if let Some(cs) = &r.components {
+        for (comp, rc) in cs {
+            lines.push(format!("component {}:", fmt_list(comp)));
+            let bc: Mat = comp.iter().map(|&i| comp.iter().map(|&j| b[i][j].clone()).collect()).collect();
+            for l in report(&bc, rc).split('\n') {
+                lines.push(format!("  {}", l));
+            }
+        }
+        return lines.join("\n");
+    }
+    if let Some(c) = &r.certificate {
+        let a = c.acyclic();
+        let n = a.len();
+        lines.push(format!("acyclic quiver (topologically labelled), upper tuple {}:", fmt_tuple(&upper(a))));
+        lines.push(fmt_mat(a));
+        if n <= 6 {
+            lines.push(format!("reflection class representative: {}", fmt_tuple(&reflection_class(a))));
+        }
+        match c {
+            Certificate::CVectors(cv) => {
+                lines.push(format!(
+                    "order sigma (0-based; row a <-> vertex sigma[a]): {},  m = {},  s = {}",
+                    py_tuple(&cv.order),
+                    cv.m,
+                    cv.s
+                ));
+                lines.push("c-vectors (rows, in simple-root coordinates of the acyclic quiver):".into());
+                lines.push(fmt_mat(&cv.c_vectors));
+                lines.push(format!(
+                    "mutation sequence to an acyclic quiver (0-based vertices, left to right): {}",
+                    fmt_list(&cv.path)
+                ));
+                lines.push(format!("acyclic quiver reached, upper tuple {}", fmt_tuple(&upper(&cv.path_end))));
+            }
+            Certificate::MutationPath { path, .. } => {
+                lines.push(format!("mutation sequence (0-based vertices, applied left to right): {}", fmt_list(path)));
+            }
+            _ => {}
+        }
+        let (ok, msg) = verify::verify_certificate(b, c);
+        lines.push(format!("independent check: {} ({})", if ok { "OK" } else { "FAILED" }, msg));
+    }
+    lines.join("\n")
+}
+
+fn zs(v: &[i64]) -> Vec<Z> {
+    v.iter().map(|&x| z(x)).collect()
+}
+
+/// the self-test of the Python reference (same cases; the random rank-4 cases are the ones Python's random.Random(7)
+/// generates, listed explicitly)
+pub fn selftest(verbose: bool) -> bool {
+    let mut fails = 0;
+    let mut total = 0;
+    let mut check = |name: &str, b: &Mat, expect: &str, cls: Option<Vec<Z>>, show: bool| {
+        total += 1;
+        let t = now_secs();
+        let r = decide(b, &Orders::All, true, None);
+        let (got, ok) = match &r {
+            Ok(r) => {
+                let mut ok = r.answer == expect;
+                if ok {
+                    if let Some(c) = &cls {
+                        ok = acyclic_classes(r) == vec![c.clone()];
+                    }
+                }
+                (r.answer.to_string(), ok)
+            }
+            Err(e) => (format!("ERROR {}", e), false),
+        };
+        if !ok {
+            fails += 1;
+        }
+        if verbose && (show || !ok) {
+            println!(
+                "  {:<4} {:<30} expect {:<3} got {:<3} {:6.2}s",
+                if ok { "ok" } else { "FAIL" },
+                name,
+                expect,
+                got,
+                now_secs() - t
+            );
+        }
+        ok
+    };
+    let fu = |v: &[i64]| from_upper(&zs(v)).unwrap();
+    if verbose {
+        println!("Fomin-Neville pair, Markov quiver, worked example:");
+    }
+    check("FN Q (1,2,-2,0,-2,2)", &fu(&[1, 2, -2, 0, -2, 2]), "NO", None, true);
+    check("FN Q' (-1,2,0,0,-2,-2)", &fu(&[-1, 2, 0, 0, -2, -2]), "YES", None, true);
+    check("Markov (2,-2,2)", &fu(&[2, -2, 2]), "NO", None, true);
+    let b0 = fu(&[2, 1, 0, 3, 1, 2]);
+    let mut bm = b0.clone();
+    for k in [1, 3, 0, 2, 1] {
+        bm = mutate(&bm, k);
+    }
+    check("mutated (0,7,-110,-5,79,-379)", &bm, "YES", Some(reflection_class(&b0)), true);
+    if verbose {
+        println!("rank 3: cyclic triangles (x,y,z), 1 <= x <= y <= z <= 4, vs BBH:");
+    }
+    let (mut c3, mut f3) = (0, 0);
+    for x in 1..5i64 {
+        for y in x..5 {
+            for zz in y..5 {
+                for q in [[x, -zz, y], [x, -y, zz]] {
+                    let expect = if x >= 2 && x * x + y * y + zz * zz - x * y * zz <= 4 { "NO" } else { "YES" };
+                    c3 += 1;
+                    if !check(&format!("{:?}", q), &fu(&q), expect, None, false) {
+                        f3 += 1;
+                    }
+                }
+            }
+        }
+    }
+    if verbose {
+        println!("  {} checks, {} failures", c3, f3);
+        println!("random mutation sequences of acyclic quivers (n = 4):");
+    }
+    // (trial, B0 upper, mutation sequence) from Python's random.Random(7); trial 4 ends acyclic and is skipped
+    let rnd: [(usize, [i64; 6], [usize; 5]); 6] = [
+        (0, [2, 1, 3, 0, 0, 0], [2, 0, 1, 0, 0]),
+        (1, [3, 3, 0, 1, 0, 3], [0, 0, 1, 0, 3]),
+        (2, [0, 1, 0, 1, 2, 3], [1, 0, 2, 1, 0]),
+        (3, [1, 2, 0, 0, 0, 1], [3, 3, 2, 3, 3]),
+        (4, [2, 2, 1, 1, 1, 0], [2, 3, 2, 3, 2]),
+        (5, [0, 0, 3, 1, 2, 1], [3, 3, 0, 0, 2]),
+    ];
+    let (mut cr, mut fr) = (0, 0);
+    for (trial, up, seq) in rnd.iter() {
+        let b0 = fu(up);
+        let mut bm = b0.clone();
+        for &k in seq {
+            bm = mutate(&bm, k);
+        }
+        if is_acyclic(&bm) {
+            continue;
+        }
+        cr += 1;
+        if !check(&format!("random {}", trial), &bm, "YES", Some(reflection_class(&b0)), true) {
+            fr += 1;
+        }
+    }
+    if verbose {
+        println!("  {} checks, {} failures", cr, fr);
+    }
+    drop(check);
+    if verbose {
+        println!("SELFTEST: {} checks, {} failures", total, fails);
+    }
+    fails == 0
+}

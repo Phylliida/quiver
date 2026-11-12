@@ -71,7 +71,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 ## §8 Final remarks
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `prop:lorentz` | termination in the Lorentzian case | — | — |
+| `prop:lorentz` | termination in the Lorentzian case | `lorentz` (+ `axis_timelike`, `lorentz_coercive`, `finite_norm2_le`); "Lorentzian" = `IsLorentzian` (negative vector exists, its orthogonal complement is positive definite; equivalent to signature `(n-1,1)` by Sylvester) | P (no axioms) |
 | `conj:P` | proper orders suffice | — | open (not a theorem) |
 
 ## Supporting results (not numbered in the writeup)

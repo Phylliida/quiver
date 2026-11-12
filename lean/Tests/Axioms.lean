@@ -22,3 +22,4 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.intermediate_cross
 #print axioms QuiverMutation.standard_axis
 #print axioms QuiverMutation.DerivedModel.theoremBp
+#print axioms QuiverMutation.lorentz

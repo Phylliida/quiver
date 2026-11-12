@@ -18,3 +18,7 @@
   order, max-key first-max) because grid/gelfand/window values depend on it. Sign at coarse snapshot level that decides
   => current level decides (enclosure monotone), so multi-level sign evaluation is state-exact.
 - Prior results: r5/ and r5b/ dirs hold per-case py/js outputs; 12 rank-5 cases time out (900/600 s) in both.
+- 22:20: faithful port compiles (src/{arith,rho,quiver,order,walk,verify,json,lib,main}.rs). --selftest 49/49 (0.38 s vs py 5.2 s).
+  --batch FILE mode writes run_js.js-format lines. Results in scratchpad/rust/rs_*.jsonl:
+  selftest/disc/r4b2/r4b3: 0 disagreements and 0 path/cert diffs vs py AND js. But speed only ~1.2-1.5x JS on r4 sets
+  (r4b2 17.2 s vs js 21.1 s). NEXT: profile (perf?) and optimize.
