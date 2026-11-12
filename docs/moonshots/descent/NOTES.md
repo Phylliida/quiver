@@ -32,3 +32,7 @@
   does not help at diverging non-seed orders.
 - Lemma F + ray monotonicity sanity check (code/lemmaF_check.py): 11526 + 37 random tests, 0 failures.
 - Corollary for Thm D: N_* -> N'_* = n^2 R_* - n; log T <= n^3 L + 5n^4 L + O(log n) <= 6 n^4 L.
+- THEOREM L (proved, sympy-assisted): B'_k (b01=k+2, b02=-k, b12=2), sigma=(0,1,2): lambda_+ ~ l^+, lambda_- ~ -l^-,
+  phi_s(e0) ~ s - 1/s; ratio phi(e1)/phi(e1+e2) in [k/2+2-sqrt2, k/2+2+sqrt2] for all s; pair phase forced (pairings
+  with e0 <= 0 while t <= k/2+1) => steps >= k/2 for all generic s>1 (whole solver grid). G(K), K=k/2+1, certificate
+  m=0 verified symbolically (Gram [[1,-2,0],[0,1,0],[0,-2,1]], C0 = G^-1 sign-coherent, StOk).

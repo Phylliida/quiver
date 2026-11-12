@@ -1,0 +1,7 @@
+B [-2, 1, 0, -1, 1, 2, -1, 2, 1, 1] classes 5
+(0, 2, 3, 4, 1) rejected ['zero', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck'] 0.1s
+(2, 3, 4, 1, 0) rejected ['zero', 'stuck', 'stuck', 'stuck', 'cap', 'stuck', 'stuck', 'stuck'] 0.7s
+(3, 4, 1, 0, 2) rejected ['zero', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck'] 0.1s
+(4, 1, 0, 2, 3) rejected ['stuck', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck'] 0.1s
+(1, 0, 2, 3, 4) rejected ['zero', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck'] 0.1s
+ALL CLASSES REJECTED (=> not mutation-acyclic, modulo Theorem M)

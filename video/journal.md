@@ -58,3 +58,6 @@
 - Iteration 3 scene changes reviewed at 480p; final renders launched for Title, Chap2-6, CVectors, SpeyerThomas, Moves, Soundness, Miss, Strip, Toolkit, ProofM, Stuck, Walk, Halt. Chap1 card removed from ORDER.
 - Iteration 4 (round 3 of grading, user said "sure"): concrete examples: tool1/tool3 cone of P3->P2 = (0,1,1) lands in regular quadrant (p=-0.036<0<q=3.92); miss1b charpoly c = Phi = x^3-17x^2-17x+1; snd2 (12,6,1) ->s1 (2,6,1) ->s2 (2,0,1) ->s1 e3; Stuck: Dyer contradiction drawn.
 - Round 3 done: video 27:47, 83 beats audible; grades.md round 3 appended; averages corrected (9.0 -> 10.7 -> 10.9).
+
+## Iteration 5 (user: "anything we just say is an axiom that we could explain?")
+- Added short proofs/mechanisms: sign-coherence via ST (c-vector = ±dim vector), reflections keep lattice/pairing, why c = product (one coordinate at a time, Uy=-U^T x), c^T U c = U, finite-type case (alg1b, FST), p,q>0 on strip via P_i and tau scaling, regular signs mechanism (weak via eigen-growth, strict dlPT), slice reachability by sink/source moves, finitely many roots below a height (nonneg integer combos), n walls per period (one per row), trace inequality proof, Liouville reason (norm is nonzero integer), stat2 "taken on trust" list.

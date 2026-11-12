@@ -40,3 +40,12 @@ Started 2026-11-11 (late). Folder: docs/moonshots/classes; code in code/.
 - onedesc v2 = dovetailed descents over classes with R1/R2: c9 NO in 0.02 s (R2 at first class), c4 NO in 0.19 s.
 - Next: rerun compare with v2 on all sets + tails + rand5/6; run select_exp & phase_exp full (uniqueness stats);
   write REPORT.md.
+- [COMPUTED] c9 and c4: R2 fires at the first class (6 stuck/zero of 11 grid values) -> NO in 0.02 s / 0.19 s.
+- [COMPUTED] signpass.py on 3 quivers: unique lam_+ and lam_- passing class; sometimes the same class, sometimes not.
+  Greedy descent on #violations: many local minima (FAILS).  Height-spread rules: FAIL.
+- [COMPUTED, small sample] selectF.py: iteration O -> O_{G(eps(O))} (cut form of own sign vector), potentials by BFS
+  (no enumeration): reaches the sign-passing class from EVERY class in <= 6 steps (Ex 7.7, tail5, ...).
+- polydecide.py: lam0 -> selectF -> exact sign check -> descents at O* -> certify O* (Lemma certexists) / R2.
+  Fallback v2.  tails 2..8 (n up to 11): YES in <= 0.25 s.
+- Running: out/run_cmp2.sh (v2 vs Cor 7.4), then out/run_cmp3.sh (poly vs v2; tails, bigtails n<=13, rand5-7,
+  selectF full stats).  Then write REPORT.md.

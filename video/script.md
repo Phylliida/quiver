@@ -58,7 +58,7 @@ V: The acyclic quiver with double arrows 1→2, 1→3 and 2→3. A frozen square
 
 N[cvec1]: Start with an acyclic quiver, Q zero. Attach a frozen copy of each vertex, with one arrow from the copy to the vertex. Now mutate as usual, but only at the original vertices. The arrows to the frozen copies keep a record of where you have been.
 
-N[cvec2]: For each vertex k, count the arrows between k and each frozen copy, with a sign for direction. That list of numbers is the c-vector of k. A famous theorem says every c-vector is sign-coherent: its entries are all non-negative or all non-positive.
+N[cvec2]: For each vertex k, count the arrows between k and each frozen copy, with a sign for direction. That list of numbers is the c-vector of k. A famous theorem says every c-vector is sign-coherent: its entries are all non-negative or all non-positive. For acyclic quivers there is a clean reason: Speyer and Thomas show that each c-vector is the dimension vector of a representation, or minus one, and dimension vectors have no negative entries.
 
 **2.2 Speyer and Thomas**
 
@@ -116,9 +116,9 @@ V: On screen: "find a basis Γ in which U looks acyclic ⇒ receipt = Γ-coordin
 
 V: The symmetric matrix U + Uᵀ. A root v and the reflection formula. One basis vector is replaced by its reflection in another.
 
-N[move1]: Which changes of basis are allowed? Reflections. Add U to its transpose to get a symmetric pairing. For any vector v whose pairing with itself is two, reflecting in v sends x to x minus the pairing of v and x, times v. Reflections keep the integer lattice and the pairing. Our basic move replaces one basis vector by its reflection in another. For example, gamma two and gamma three pair to ten, so reflecting gamma three in gamma two subtracts ten copies of gamma two.
+N[move1]: Which changes of basis are allowed? Reflections. Add U to its transpose to get a symmetric pairing. For any vector v whose pairing with itself is two, reflecting in v sends x to x minus the pairing of v and x, times v. Reflections keep the integer lattice, because every pairing is an integer, and they keep the pairing, because v pairs with itself to two. Our basic move replaces one basis vector by its reflection in another. For example, gamma two and gamma three pair to ten, so reflecting gamma three in gamma two subtracts ten copies of gamma two.
 
-N[move2]: There is one more character. Multiply the reflections in the standard basis vectors, in order. The product is the Coxeter matrix, c equals minus U inverse times U transpose. Single reflections preserve only the symmetric pairing. The Coxeter element also preserves U itself, the part that remembers which way the arrows point.
+N[move2]: There is one more character. Multiply the reflections in the standard basis vectors, in order. The product is the Coxeter matrix, c equals minus U inverse times U transpose. Why that formula? Apply the reflections starting from the last one. Each changes only its own coordinate, and at that moment the later coordinates are already final while the earlier ones are untouched. Writing that down gives U times the output equals minus U transpose times the input. Single reflections preserve only the symmetric pairing, but c also preserves U itself, the part that remembers which way the arrows point: c transpose times U times c equals U, a two-line check.
 
 **3.4 The picture in rank three**
 
@@ -174,6 +174,8 @@ V: A short pseudocode box.
 
 N[alg1]: That is the whole algorithm. For each ordering of the vertices: build the companion, compute the Coxeter matrix and its largest eigenvalue, descend toward the axis, and if the final basis is triangular, test the receipt. If some ordering gives a valid receipt, the answer is yes. If none does, the answer is no.
 
+N[alg1b]: One special case. If every eigenvalue of c lies on the unit circle, the acyclic quiver would be of Dynkin or affine type. Then the mutation class is finite, with every arrow count at most two, by a theorem of Felikson, Shapiro and Tumarkin, so a direct search through it decides the question.
+
 N[alg2]: For this to be a real decision procedure, three things must hold. A yes must always be right; that is soundness, and the receipt gives it to us. Every mutation-acyclic quiver must get a yes; that is completeness, and it is what makes a no trustworthy. And the search must always stop. The next two chapters prove the last two.
 
 ---
@@ -198,7 +200,7 @@ N[strip1]: Q zero comes with a rich world of representations, but we need only o
 
 V: Each dot is sent to a point (p, q) in the plane. The strip lands in the first quadrant. Rays from the origin show the ratio u = p/q. Applying tau stretches p and shrinks q.
 
-N[pq1]: The two eigenvectors of c give two linear functions on roots, p and q. On the strip, both are positive. Applying tau multiplies p by rho and divides q by rho. So the ratio u, p over q, gets multiplied by rho squared with every step to the left.
+N[pq1]: The two eigenvectors of c give two linear functions on roots, p and q. Applying tau multiplies p by rho and divides q by rho, because tau acts on vectors by c. At the projective P i, p and q are positive multiples of the entries of the two eigenvectors, which are positive. So p and q are positive on the whole strip, and the ratio u, p over q, gets multiplied by rho squared with every step to the left.
 
 N[pq2]: So plot each root as the point p comma q. The strip lives in the first quadrant, and u tells you which way each point leans.
 
@@ -214,7 +216,7 @@ N[cut2q]: So when does the chamber at a point of the axis give an acyclic quiver
 
 N[cut2]: The chamber at that point gives an acyclic quiver exactly when the lit region is closed under arrows: no arrow leaves it. A region like that is called a slice. A slice is a copy of an acyclic quiver, obtained from Q zero by reflecting at sinks and sources.
 
-N[cut2b]: Why does a slice give an acyclic quiver? The first lit root in each row forms a section of the strip, and the representations in a section add up to a tilting object. Its endomorphism algebra is the path algebra of an acyclic quiver, obtained from Q zero by reflections at sinks and sources. The simple roots of the chamber are the classes of that algebra's simple modules, so their Euler matrix is triangular, which is exactly what the descent checks.
+N[cut2b]: Why does a slice give an acyclic quiver? The first lit root in each row forms a section of the strip. Starting from the projectives, you can reach any section by moving one sink or source at a time, and each move reflects the quiver at that vertex, so it stays acyclic. In representation terms, the representations in a section add up to a tilting object. Its endomorphism algebra is the path algebra of an acyclic quiver, obtained from Q zero by reflections at sinks and sources. The simple roots of the chamber are the classes of that algebra's simple modules, so their Euler matrix is triangular, which is exactly what the descent checks.
 
 **4.5 Theorem M**
 
@@ -232,7 +234,7 @@ N[tool1]: The proof lives in the derived category of Q zero's representations, s
 
 N[tool2]: Two more facts. First, Serre duality: a map from X to Y shifted by one corresponds to a map from Y to tau X. Second, the strip is directed: maps only go forward, never around a cycle, and between strip objects there are maps only in degrees zero and one.
 
-N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive, a theorem of de la Peña and Takane. On the shifted strip, both are negative. That cone from before, zero one one, has p negative and q positive: it is a regular representation. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
+N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive. Here is why: regular representations stay representations under every power of tau, so their vectors stay non-negative, and comparing with the growth along the two eigenvectors forces p at most zero and q at least zero. De la Peña and Takane proved the inequalities are strict. On the shifted strip, both are negative. That cone from before, zero one one, has p negative and q positive: it is a regular representation. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
 
 **4.6 Proof of Theorem M**
 
@@ -262,13 +264,13 @@ N[stuck1]: The other two pieces are older ideas. First, the descent cannot get s
 
 N[stuck1b]: If alpha is two, gamma minus gamma prime has self-pairing zero, and reflecting back and forth produces the roots gamma plus 2k times that vector, all with the same height. Infinitely many roots of one height cannot fit in one chamber's positive cone. If alpha is three or more, the two reflections generate an infinite family of roots squeezed into a cone where every pairing is positive. But a theorem of Dyer and Deodhar says such a family always has simple roots with non-positive pairings. Contradiction either way.
 
-N[stuck2]: The descent stops, because heights are positive and only finitely many roots lie below any given height. When it stops, the basis is obtuse and generates the whole reflection group, so by Dyer again it is exactly the set of simple roots of the chamber containing the target. That chamber is on the axis, so by Theorem M it is a slice. Triangular. Acyclic.
+N[stuck2]: The descent stops, because every positive root is a non-negative integer combination of the simple roots, each of positive height, so only finitely many roots lie below any given height. When it stops, the basis is obtuse and generates the whole reflection group, so by Dyer again it is exactly the set of simple roots of the chamber containing the target. That chamber is on the axis, so by Theorem M it is a slice. Triangular. Acyclic.
 
 **4.8 The receipt appears**
 
 V: The walk crosses from chamber to chamber along the axis, one wall at a time. One chamber flashes: its coordinates reproduce the seed's c-vectors.
 
-N[walk1]: Last, the receipt. Walk along the axis, crossing one wall at a time; each period of c has n walls. Somewhere on that walk, shifted by a power of c, is a chamber in which the coordinates of e one through e n are exactly the c-vectors of the seed. That is a valid receipt by construction. This version of the search, the axis walk, is complete once Theorem M holds.
+N[walk1]: Last, the receipt. Walk along the axis, crossing one wall at a time; each period of c has n walls, one for each row of the strip, because tau multiplies u by exactly rho squared. Somewhere on that walk, shifted by a power of c, is a chamber in which the coordinates of e one through e n are exactly the c-vectors of the seed. That is a valid receipt by construction. This version of the search, the axis walk, is complete once Theorem M holds.
 
 N[walk1b]: Why must that chamber appear? Theorem M also shows that the class of Q zero contains an acyclic quiver, Q one, reached by reflections at sinks and sources, whose own simple roots form a chamber on the axis. Measure c-vectors relative to Q one. In that chamber, the coordinates of e a are, up to a global sign, the c-vectors of our seed. The walk crosses one wall at a time, n per period of c, and one period represents every chamber on the axis up to powers of c. So it meets that chamber, or a power of c applied to it, which shows up as the power c to the m in the receipt.
 
@@ -284,9 +286,9 @@ V: A checklist of loops, each getting a finite bound: orderings, candidate quive
 
 N[halt1]: Now the last guarantee: the algorithm always stops, with a yes or a no. There is a real worry here. At orderings that are not seed orders, nothing we have said so far stops the descent from running forever. So the notes give a bounded version, in which every loop has a limit you can compute in advance from B.
 
-N[halt2]: There are n factorial orderings, so that loop is finite. The acyclic quiver we are looking for is limited too: by a trace inequality, the sum of its squared arrow counts is at most n plus the trace of c. So there are only finitely many candidates. And instead of one target point on the axis, the bounded version tries two n plus one points, spread out so that at least n plus one of them stay a safe distance from every wall, at least delta away on a logarithmic scale.
+N[halt2]: There are n factorial orderings, so that loop is finite. The acyclic quiver we are looking for is limited too: by a trace inequality, the sum of its squared arrow counts is at most n plus the trace of c. Here is why: write the Euler matrix as the identity minus N. Its inverse is the sum of the powers of N, which has no negative entries and at least b i j above the diagonal, and multiplying out gives the bound. Since the trace of c is computed from B, there are only finitely many candidates. And instead of one target point on the axis, the bounded version tries two n plus one points, spread out so that at least n plus one of them stay a safe distance from every wall, at least delta away on a logarithmic scale.
 
-N[halt3]: Next, the descent. At a safe target point, every simple root of the target chamber has height at least some explicit positive number. That number comes from a Liouville-type inequality: a nonzero algebraic integer whose conjugates are all bounded cannot be too close to zero. Every root met on the way is a non-negative combination of those simple roots, with height below the starting height. Only finitely many roots fit, so the descent has a step limit. The walk along the axis needs at most n plus one chambers, because each period has n walls. And far out along the powers of c, the signs of the candidate c-vectors stop changing, so only a bounded window of powers needs checking.
+N[halt3]: Next, the descent. At a safe target point, every simple root of the target chamber has height at least some explicit positive number. That number comes from a Liouville-type inequality: a nonzero algebraic integer whose conjugates are all bounded cannot be too close to zero, because its product with all its conjugates is a nonzero integer. Every root met on the way is a non-negative combination of those simple roots, with height below the starting height. Only finitely many roots fit, so the descent has a step limit. The walk along the axis needs at most n plus one chambers, because each period has n walls. And far out along the powers of c, the signs of the candidate c-vectors stop changing, so only a bounded window of powers needs checking.
 
 N[halt4q]: Here is the key point. These limits are proved to be large enough only at the seed order. So why is it safe to give up whenever a limit is hit somewhere else? [PAUSE 3]
 
@@ -310,6 +312,8 @@ V: A status table with colored tags.
 | Tests | Agrees with independently known answers on thousands of quivers in ranks 3 to 5 |
 
 N[stat1]: Before wrapping up, an honest status report, because these are fresh research notes. A yes is always correct: that rests only on published theorems of Speyer and Thomas, and of Nakanishi and Zelevinsky. Theorem M is new. A full proof is written, and an independent automated audit found no errors, but it has not been refereed. One spectral fact, that rho strictly dominates the other eigenvalues for quivers with cycles, still needs a reference. The lemma behind the fast variant is sketched. Decidability, with the explicit bound, holds given Theorem M. And on thousands of quivers in ranks three to five, the program agrees with independently known answers every time.
+
+N[stat2]: And for completeness, the outside ingredients we took on trust: Speyer and Thomas's description of c-vectors, the Nakanishi-Zelevinsky formula, Kac's theorem that exceptional representations have real-root classes, the standard structure of the derived category, Serre duality and the Auslander-Reiten strip, the spectral facts about Coxeter transformations, de la Peña and Takane, Dyer and Deodhar, and Felikson, Shapiro and Tumarkin. The new ingredients, above all Theorem M, are proved in the notes, with the caveats in the table.
 
 N[recap1]: To recap. The companion matrix of a quiver is an acyclic Euler form in disguise. The Coxeter element points the way, along its axis. Descending toward the axis lands in a slice, because of Theorem M. The slice hands you a receipt that anyone can check, so every yes is right. At the seed order the search always finds that receipt, so every no is right. And every loop has a computable limit, so the search always ends with one or the other.
 

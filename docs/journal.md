@@ -1420,3 +1420,12 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: AdjBounds.lean (adjPoly, adjVal, eval_adjPoly, adjVal_ofReal, norm_adjVal_le, adjVal_lower). Committed.
 - NEXT: NuBound.lean: nu(Q,v) >= nu*(n, beta_Q) via nu_eq: numerator adjVal(Phi, W_v) (W_v = column v of U),
   denominator adjVal(Phi, 1) = chi'(rho) (trace of rank-one adjugate).
+- DONE: NuBound.lean (ev_pF_ne_zero, nu_lower: nu(Q,v) >= nuLow n beta). Full build OK. Committed.
+- REMAINING FOR smallSeed (wild case W), in order:
+  W-A entry/eigenvalue bounds for c_U^{-1} (charpoly(c^{-1}) = charpoly(c^T) = charpoly(c) for any unitriangular U);
+  W-B xi lower bound (product of two adjugate polynomials; liouville_poly with explicit f);
+  W-C normalized lambda± (adjugate rows, sign rule) + transport kappas; W-D delta-good s via goods;
+  W-E coordinate bound |k| <= |psi(e_a)|/min psi(Gamma0_i); W-F min psi(Gamma0_i) >= min(delta,2) sqrt(|xi| nu*)
+  (needs nu transport invariance through slice P, as in standard_axis); W-G walk to target (<= n steps, weights <= T
+  via trace bound with charpoly = charpoly(c_U)); W-H window via u-ratio Liouville bounds in slice frame;
+  W-I assemble theoremA data -> valid Certificate with entries <= K. Then H (FST axiom), I (acyclic), J (disconnected).

@@ -28,19 +28,28 @@ class Halt(Narrated):
             a.move_to([-4.3, y, 0]).align_to([-6.3, 0, 0], LEFT)
             b.next_to(a, RIGHT, buff=0.4).align_to([-2.4, 0, 0], LEFT)
             return VGroup(a, b)
-        r1 = row('orderings', M(r'n!', 36), 2.2)
+        r1 = row('orderings', M(r'n!', 36), 2.45)
         r2 = row('candidate quivers', VGroup(M(r'\textstyle\sum b_{ij}^2 \;\le\; n + \operatorname{tr} c', 34),
-                                             T('⇒ finitely many', 24, MUTED)).arrange(RIGHT, buff=0.3), 1.3)
+                                             T('⇒ finitely many', 24, MUTED)).arrange(RIGHT, buff=0.3), 1.7)
+        der = M(r'U = I - N,\quad U^{-1} = \textstyle\sum_k N^k \ge 0,\quad (U^{-1})_{ij} \ge b_{ij}', 28, MUTED)
+        der.move_to([0, 1.1, 0]).align_to([-2.4, 0, 0], LEFT)
         r3 = row('target points', VGroup(M(r'2n+1', 34), T('n+1 of them safely off the walls', 24, MUTED)).arrange(
             RIGHT, buff=0.3), 0.4)
-        for r, w in zip((r1, r2, r3), (2.5, 6.0, 4.0)):
-            self.play(FadeIn(r, shift=0.15 * RIGHT), run_time=0.7)
-            self.wait(w)
+        self.play(FadeIn(r1, shift=0.15 * RIGHT), run_time=0.7)
+        self.wait(2.5)
+        self.play(FadeIn(r2, shift=0.15 * RIGHT), run_time=0.7)
+        self.wait(5.0)
+        self.play(FadeIn(der), run_time=0.8)
+        self.wait(9.0)
+        self.play(FadeIn(r3, shift=0.15 * RIGHT), run_time=0.7)
         self.until(end)
 
         end = self.say('halt3')
-        r4 = row('descent steps', VGroup(T('simple-root heights ≥ h* > 0', 24), T('⇒ finitely many roots below the start', 24, MUTED)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08), -0.65)
+        r4 = row('descent steps', VGroup(T('simple-root heights ≥ h* > 0', 24),
+                                          T('(Liouville: a nonzero algebraic integer times its', 20, MUTED),
+                                          T(' conjugates is a nonzero integer)', 20, MUTED),
+                                          T('⇒ finitely many roots below the start', 24, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.06), -0.75)
         self.play(FadeIn(r4, shift=0.15 * RIGHT), run_time=0.7)
         # small lattice picture: roots k1*pi1 + k2*pi2 below a height line
         O = np.array([4.95, -3.8, 0]); p1 = np.array([0.3, 0.06, 0]); p2 = np.array([0.05, 0.28, 0])
@@ -57,15 +66,15 @@ class Halt(Narrated):
         hll = T('start height', 18, GOLD).next_to(hl.get_end(), LEFT, buff=0.1)
         self.play(FadeIn(pts), Create(hl), FadeIn(hll), run_time=1.2)
         self.wait(7.5)
-        r5 = row('walk along axis', VGroup(T('≤ n+1 chambers', 24), T('(n walls per period)', 22, MUTED)).arrange(RIGHT, buff=0.25), -1.6)
+        r5 = row('walk along axis', VGroup(T('≤ n+1 chambers', 24), T('(n walls per period)', 22, MUTED)).arrange(RIGHT, buff=0.25), -1.85)
         self.play(FadeIn(r5, shift=0.15 * RIGHT), run_time=0.7)
         self.wait(4.0)
-        r6 = row('powers of c', VGroup(T('signs freeze beyond m*', 24), T('⇒ |m| ≤ m*', 24, MUTED)).arrange(RIGHT, buff=0.25), -2.4)
+        r6 = row('powers of c', VGroup(T('signs freeze beyond m*', 24), T('⇒ |m| ≤ m*', 24, MUTED)).arrange(RIGHT, buff=0.25), -2.6)
         self.play(FadeIn(r6, shift=0.15 * RIGHT), run_time=0.7)
         self.until(end)
 
         end = self.say('halt4q')
-        allrows = VGroup(r1, r2, r3, r4, r5, r6, pts, hl, hll)
+        allrows = VGroup(r1, r2, der, r3, r4, r5, r6, pts, hl, hll)
         self.play(FadeOut(allrows), run_time=0.5)
         k4 = VGroup(T('limits proved big enough only at the seed order', 28),
                     T('So why is giving up elsewhere safe?', 30, GOLD)).arrange(DOWN, buff=0.3).move_to(UP * 0.8)
@@ -143,6 +152,20 @@ class Status(Narrated):
         for r, (_, _, _, w) in zip(rows, data):
             self.play(FadeIn(r, shift=0.1 * RIGHT), run_time=0.6)
             self.wait(w)
+        self.until(end, extra=0.3)
+
+        end = self.say('stat2')
+        self.play(FadeOut(VGroup(rows, lines)), run_time=0.5)
+        sub = T('Outside ingredients, taken on trust', 30, GOLD).next_to(ttl, DOWN, buff=0.45)
+        names = ['Speyer–Thomas: c-vectors', 'Nakanishi–Zelevinsky formula', 'Kac: exceptional ⇒ real root',
+                 'derived category (Happel)', 'Serre duality, AR strip', 'Coxeter spectral facts',
+                 'de la Peña–Takane', 'Dyer–Deodhar', 'Felikson–Shapiro–Tumarkin']
+        grid = VGroup(*[T('• ' + n_, 24) for n_ in names]).arrange_in_grid(rows=5, cols=2, col_alignments='ll', buff=(0.9, 0.28))
+        grid.next_to(sub, DOWN, buff=0.45)
+        self.play(FadeIn(sub), run_time=0.6)
+        self.play(LaggedStart(*[FadeIn(g) for g in grid], lag_ratio=0.25), run_time=10.0)
+        newi = T('new ingredients (Theorem M, …): proved in the notes, with the caveats above', 24, PCOL).to_edge(DOWN, buff=0.6)
+        self.play(FadeIn(newi), run_time=0.7)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
 

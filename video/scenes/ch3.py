@@ -146,7 +146,8 @@ class Moves(Narrated):
         refl = VGroup(M(r'(v,v) = 2:', 34, MUTED), M(r's_v(x) = x - (v,x)\,v', 40, GOLD)).arrange(RIGHT, buff=0.3)
         panel(refl, y=2.5)
         self.play(FadeIn(refl), run_time=1.0)
-        keep = panel(T('keeps the lattice and the pairing', 24, MUTED), below=refl, buff=0.25)
+        keep = panel(VGroup(T('integer pairings  ⇒  lattice kept', 24, MUTED), T('(v,v) = 2  ⇒  pairing kept', 24, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.08), below=refl, buff=0.25)
         self.play(FadeIn(keep), run_time=0.6)
         self.wait(2.0)
         mv = VGroup(T('basic move:', 26, MUTED),
@@ -167,12 +168,18 @@ class Moves(Narrated):
         self.until(end)
 
         end = self.say('move2')
-        self.play(FadeOut(ex), run_time=0.4)
+        self.play(FadeOut(ex), FadeOut(mv), run_time=0.4)
         cx = VGroup(M(r'c = s_{e_1} s_{e_2} s_{e_3} = -\,U^{-1}U^{\mathsf T}', 42, GOLD),
                     T('the Coxeter matrix', 24, MUTED)).arrange(DOWN, buff=0.15).move_to([0, -2.4, 0])
         self.play(Write(cx[0]), run_time=1.6)
         self.play(FadeIn(cx[1]), run_time=0.5)
-        self.wait(2.0)
+        self.wait(1.0)
+        why = VGroup(T('apply s_e3, then s_e2, then s_e1: each changes one coordinate', 24, MUTED),
+                     M(r'\Rightarrow\quad U\,y = -U^{\mathsf T} x \quad\Longleftrightarrow\quad y = c\,x', 34)).arrange(DOWN, buff=0.15).move_to([0, -0.9, 0])
+        self.play(FadeIn(why[0]), run_time=0.6)
+        self.wait(3.5)
+        self.play(FadeIn(why[1]), run_time=0.8)
+        self.wait(2.5)
         tbl = VGroup(
             VGroup(T('reflections preserve', 24, MUTED), M(r'(x,y)', 30)).arrange(RIGHT, buff=0.2),
             VGroup(T('c also preserves', 24, MUTED), M(r'x^{\mathsf T} U y', 30, GOLD)).arrange(RIGHT, buff=0.2),
@@ -181,6 +188,9 @@ class Moves(Narrated):
         self.play(FadeIn(tbl[0]), run_time=0.6)
         self.wait(1.5)
         self.play(FadeIn(tbl[1]), FadeIn(tbl[2]), run_time=0.8)
+        self.wait(2.5)
+        chk = panel(M(r'c^{\mathsf T}\, U\, c = U', 36, GOLD), below=tbl, buff=0.3)
+        self.play(FadeIn(chk), run_time=0.7)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
 
@@ -382,6 +392,16 @@ class Algorithm(Narrated):
             self.play(FadeIn(l, shift=0.1 * RIGHT), run_time=0.5)
             self.wait(1.0 if i < 5 else 0.6)
         self.until(end)
+
+        end = self.say('alg1b')
+        fin = VGroup(T('special case: all eigenvalues of c on the unit circle', 26, GOLD),
+                     T('⇒ Dynkin or affine type ⇒ finite mutation class, all |bᵢⱼ| ≤ 2', 24),
+                     T('(Felikson–Shapiro–Tumarkin)  ⇒  search the whole class', 24, MUTED)).arrange(DOWN, buff=0.15).move_to(DOWN * 2.3)
+        for f in fin:
+            self.play(FadeIn(f, shift=0.1 * UP), run_time=0.6)
+            self.wait(3.0)
+        self.until(end)
+        self.play(FadeOut(fin), run_time=0.4)
 
         end = self.say('alg2')
         req = VGroup(

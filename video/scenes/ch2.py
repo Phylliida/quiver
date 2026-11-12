@@ -92,6 +92,10 @@ class CVectors(Narrated):
         self.play(FadeIn(sc), run_time=0.8)
         for k in range(3):
             self.play(Indicate(m.get_columns()[k], color=POS if all(x >= 0 for x in cols[k]) else NEG), run_time=0.7)
+        self.wait(1.5)
+        why = panel(VGroup(T('acyclic case (Speyer–Thomas):', 22, MUTED),
+                           T('c-vector = ± a dimension vector', 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.08), below=sc, buff=0.4)
+        self.play(FadeIn(why), run_time=0.7)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
 

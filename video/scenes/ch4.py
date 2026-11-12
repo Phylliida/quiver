@@ -131,9 +131,12 @@ class Strip(Narrated):
         self.play(Create(links), FadeIn(pdots), run_time=1.6)
         rule = VGroup(M(r'p(\tau X) = \rho\, p(X)', 34, PCOL), M(r'q(\tau X) = q(X)/\rho', 34, QCOL),
                       M(r'u = p/q:\quad u(\tau X) = \rho^2\, u(X)', 34, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        rule.move_to([3.3, -2.3, 0])
+        rule.move_to([3.3, -1.85, 0])
         self.play(FadeIn(rule[0]), FadeIn(rule[1]), run_time=1.0)
-        self.wait(2.5)
+        self.wait(3.0)
+        pos_l = M(r'p(P_i) = y^-_i/\rho > 0,\qquad q(P_i) = \rho\, y^+_i > 0', 28).next_to(rule, DOWN, buff=0.25).align_to(rule, LEFT)
+        self.play(FadeIn(pos_l), run_time=0.8)
+        self.wait(3.5)
         self.play(FadeIn(rule[2]), run_time=0.8)
         self.until(end)
 
@@ -147,7 +150,7 @@ class Strip(Narrated):
         lean.next_to(O, RIGHT, buff=3.4).shift(UP * 2.2)
         self.play(FadeIn(lean), FadeIn(sch), run_time=0.8)
         self.until(end, extra=0.2)
-        self.play(FadeOut(VGroup(ax, axl, fq, pdots, rays, rule, lean, sch)), run_time=0.6)
+        self.play(FadeOut(VGroup(ax, axl, fq, pdots, rays, rule, pos_l, lean, sch)), run_time=0.6)
 
         # ---------- cutoffs
         end = self.say('cut1')
@@ -221,14 +224,21 @@ class Strip(Narrated):
         self.play(FadeOut(VGroup(ok, slc)), run_time=0.4)
         chain = [T('section Σ', 24, GOLD), M(r'\text{tilting object } T_\Sigma', 30), M(r'\mathrm{End}(T_\Sigma) = \text{path algebra of } Q_\Sigma', 30),
                  T('simple roots = simple modules', 24), T('triangular Euler matrix', 24, GOLD)]
-        row1 = VGroup(chain[0], chain[1], chain[2]).arrange(RIGHT, buff=0.9).move_to(DOWN * 1.3)
-        chain[3].next_to(chain[2], DOWN, buff=0.75).align_to(chain[2], RIGHT)
+        reach = VGroup(T('reach Σ from the projectives one sink or source at a time:', 24),
+                       T('each move reflects the quiver, so it stays acyclic', 24, GOLD)).arrange(DOWN, buff=0.1).move_to(DOWN * 0.85)
+        self.wait(1.5)
+        self.play(FadeIn(reach[0]), run_time=0.6)
+        self.wait(3.0)
+        self.play(FadeIn(reach[1]), run_time=0.6)
+        self.wait(3.0)
+        row1 = VGroup(chain[0], chain[1], chain[2]).arrange(RIGHT, buff=0.9).move_to(DOWN * 1.85)
+        chain[3].next_to(chain[2], DOWN, buff=0.6).align_to(chain[2], RIGHT)
         chain[4].next_to(chain[3], LEFT, buff=0.9)
         arrs = VGroup(Arrow(chain[0].get_right(), chain[1].get_left(), buff=0.12, color=WALL, stroke_width=3),
                       Arrow(chain[1].get_right(), chain[2].get_left(), buff=0.12, color=WALL, stroke_width=3),
-                      Arrow(chain[2].get_bottom(), chain[2].get_bottom() + DOWN * 0.75, buff=0.08, color=WALL, stroke_width=3),
+                      Arrow(chain[2].get_bottom(), chain[2].get_bottom() + DOWN * 0.6, buff=0.08, color=WALL, stroke_width=3),
                       Arrow(chain[3].get_left(), chain[4].get_right(), buff=0.12, color=WALL, stroke_width=3))
-        sub = VGroup(M(r'Q_\Sigma', 26, MUTED), T(': acyclic, obtained from Q₀ by reflections at sinks and sources', 22, MUTED)).arrange(RIGHT, buff=0.08).move_to(DOWN * 3.3)
+        sub = VGroup(M(r'Q_\Sigma', 26, MUTED), T(': acyclic, obtained from Q₀ by reflections at sinks and sources', 22, MUTED)).arrange(RIGHT, buff=0.08).move_to(DOWN * 3.55)
         self.wait(2.0)
         self.play(FadeIn(chain[0]), run_time=0.5)
         self.wait(2.0)
@@ -237,6 +247,7 @@ class Strip(Narrated):
             self.wait([3.5, 3.0, 5.5, 3.0][k])
         self.play(FadeIn(sub), run_time=0.6)
         self.until(end, extra=0.3)
+        self.remove(reach)
         for d in dots.values():
             d.clear_updaters()
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
@@ -352,7 +363,10 @@ class Toolkit(Narrated):
             lg.add(g)
         self.play(FadeIn(lg[0]), run_time=0.6); self.wait(1.5)
         dpt = T('(de la Peña–Takane)', 18, MUTED).next_to(lg[1], DOWN, buff=0.08)
-        self.play(FadeIn(lg[1]), FadeIn(dpt), run_time=0.6); self.wait(3.5)
+        self.play(FadeIn(lg[1]), FadeIn(dpt), run_time=0.6); self.wait(1.5)
+        mech = panel(VGroup(T('why: regulars stay representations', 22, MUTED), T('under every power of τ  ⇒  p ≤ 0 ≤ q;', 22, MUTED),
+                            T('strict: de la Peña–Takane', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.06), y=2.75)
+        self.play(FadeIn(mech), run_time=0.7); self.wait(8.0)
         self.play(FadeIn(lg[2]), run_time=0.6); self.wait(0.5)
         pp = [(r'P_3', (1.25, 1.95)), (r'P_2', (0.75, 2.35)), (r'P_1', (0.38, 2.7))]
         sdots = VGroup(*[VGroup(Dot(P(*xy), radius=0.07, color=VCOL[2 - k_]), M(nm, 24, VCOL[2 - k_]).next_to(P(*xy), RIGHT, buff=0.1))
@@ -664,13 +678,14 @@ class Stuck(Narrated):
         end = self.say('stuck2')
         self.play(FadeOut(Group(*[m_ for m_ in self.mobjects if m_ is not hdr])), run_time=0.6)
         chain = VGroup(
-            T('heights are positive; finitely many roots below any height', 26),
+            T('positive roots = non-negative integer sums of simple roots,', 26),
+            T('each of positive height  ⇒  finitely many below any height', 26),
             T('⇒  the descent stops', 28, GOLD),
             T('obtuse basis generating the whole reflection group', 26),
             T('⇒  (Dyer) the simple roots of the chamber containing the target', 26, GOLD),
             T('target on the axis  ⇒  (Theorem M) a slice', 26),
             T('⇒  triangular  ⇒  acyclic', 30, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(DOWN * 0.3)
-        waits = [1.8, 1.6, 2.5, 3.5, 3.0, 1.0]
+        waits = [2.5, 3.0, 1.6, 2.5, 3.5, 3.0, 1.0]
         for c, w in zip(chain, waits):
             self.play(FadeIn(c, shift=0.15 * RIGHT), run_time=0.6)
             self.wait(w)
@@ -694,7 +709,7 @@ class Walk(Narrated):
         mid.sort(key=lambda c: sum(v.real for v in c['verts']))
         cur = disk.ideal_triangle(mid[0]['verts'], stroke_color=WHITE, stroke_width=5, fill_color=WHITE, fill_opacity=0.35)
         self.play(FadeIn(cur), run_time=0.5)
-        per = panel(T('each period of c: n walls', 26), below=sub, buff=0.5)
+        per = panel(VGroup(T('each period of c: n walls', 26), T('(one per row: τ multiplies u by ρ²)', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.08), below=sub, buff=0.5)
         self.play(FadeIn(per), run_time=0.5)
         for c in mid[1:]:
             nxt = disk.ideal_triangle(c['verts'], stroke_color=WHITE, stroke_width=5, fill_color=WHITE, fill_opacity=0.35)

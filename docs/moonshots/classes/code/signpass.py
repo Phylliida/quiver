@@ -78,6 +78,18 @@ def analyse(B, greedy_starts=200):
         # distance (flip-graph BFS) between the sign-passing classes of + and -
         out[tag] = dict(signpass=len(sp), sp_ids=sp, greedy_success=succ, greedy_starts=len(starts),
                         max_steps=max(steps) if steps else None, local_minima=sum(1 for i in range(len(cls)) if viol[i] > 0 and all(viol[j] >= viol[i] for j in nbrs[i])))
+    # intrinsic candidates: spreads of the heights H+ = log|z+|/log rho, H- = log|z-|/log rho over the class
+    lr = mp.log(1 / Z['-'][1])
+    hp = [mp.log(abs(v)) / lr for v in Z['+'][0]]; hm = [mp.log(abs(v)) / lr for v in Z['-'][0]]
+    spr = []
+    for c in cls:
+        Hp = [hp[x] + c['k'][x] for x in range(n)]; Hm = [hm[x] - c['k'][x] for x in range(n)]
+        spr.append((float(max(Hp) - min(Hp)), float(max(Hm) - min(Hm))))
+    for tag in '+-':
+        if out[tag]['signpass'] == 1:
+            i0 = out[tag]['sp_ids'][0]
+            for name, f in (('sp+', lambda t: t[0]), ('sp-', lambda t: t[1]), ('sum', lambda t: t[0] + t[1]), ('max', lambda t: max(t))):
+                out[tag]['rank_' + name] = sum(1 for t in spr if f(t) < f(spr[i0]) - 1e-12)
     if out['+']['signpass'] == 1 and out['-']['signpass'] == 1:
         a, b = out['+']['sp_ids'][0], out['-']['sp_ids'][0]
         dist = {a: 0}; q = [a]
@@ -129,4 +141,7 @@ if __name__ == '__main__':
             a['none_plus'] += r['+']['signpass'] == 0; a['none_minus'] += r['-']['signpass'] == 0
             a['greedy_all'] += all(r[t]['greedy_success'] == r[t]['greedy_starts'] for t in '+-')
             a['max_classes'] = max(a['max_classes'], r['classes'])
+            a['same_pm'] = a.get('same_pm', 0) + (r.get('dist_plus_minus') == 0)
+            for nm in ('sp+', 'sp-', 'sum', 'max'):
+                a['r0_' + nm] = a.get('r0_' + nm, 0) + (r['+'].get('rank_' + nm) == 0)
     for k, a in sorted(agg.items()): print('AGG', k, a, flush=True)
