@@ -224,4 +224,175 @@ lemma window_real {ρ κ p q Mp Mm A : ℝ} (hρ : 1 < ρ) (hκ : 0 < κ) (hMp :
       have : ρ ^ (2 * m) * (-|p|) ≤ ρ ^ (2 * m) * p := mul_le_mul_of_nonneg_left (neg_abs_le p) hz.le
       linarith
 
+lemma nuLow_pos (n β : ℕ) (hn : 0 < n) : 0 < nuLow n β := by
+  unfold nuLow
+  have := one_le_cBound n β
+  have h1 : (0 : ℝ) < max 1 (n * (1 + β) * (n.factorial * cBound n β ^ n)) :=
+    lt_of_lt_of_le one_pos (le_max_left _ _)
+  have : (0 : ℝ) < n := by exact_mod_cast hn
+  positivity
+
+lemma etaW_delta_pos (n β : ℕ) (hn : 0 < n) : 0 < etaW n β / (2 * (1 + etaW n β)) := by
+  have := etaW_pos n β hn; positivity
+
+lemma etaW_delta_le (n β : ℕ) (hn : 0 < n) : etaW n β / (2 * (1 + etaW n β)) ≤ 2 := by
+  have := etaW_pos n β hn
+  rw [div_le_iff₀ (by positivity)]; nlinarith
+
+namespace DerivedModel
+
+variable {B : Mat n} (D : DerivedModel B)
+
+/-- **The shifted standard chamber at the scale of the `c`-vectors.** In the frame of `B` (a slice
+quiver, weights `≤ T`) whose standard chamber is an axis chamber, let `x_a` be real roots with
+`|ℓ⁺(x_a)| ≤ M₊`, `|ℓ⁻(x_a)| ≤ M₋` and `M₊ M₋ / |ℓ⁺·y⁺| ≤ K`. Then for a suitable shift `k` the
+coordinates of `Φ^{-k} x_a` are bounded, and the sign of `Φ^{m-k} x_a` is that of
+`ρ^{2m} ℓ⁺(x_a) - A ℓ⁻(x_a)` with `M₊/M₋ ≤ A < ρ² M₊/M₋`. -/
+theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {T : ℕ} (hT : ∀ i j, |B i j| ≤ T)
+    {u1 : ℝ} (hstd : ∀ x, D.uT sd x < u1 ↔ x.1 ≤ 0)
+    (x : Fin n → Vec n) (hx : ∀ a, IsRealRoot (cartan B) (x a)) {Mp Mm K : ℝ}
+    (hMp : 0 < Mp) (hMm : 0 < Mm) (hp : ∀ a, |ev (ellP sd) (x a)| ≤ Mp)
+    (hm : ∀ a, |ev (ellM sd) (x a)| ≤ Mm) (hK : Mp * Mm / |ellP sd ⬝ᵥ sd.yp| ≤ K) :
+    ∃ (k : ℤ) (A : ℝ), Mp / Mm ≤ A ∧ A < sd.ρ ^ 2 * (Mp / Mm) ∧
+      (∀ a v, (|(coxPow (companion_isUnitri B) (-k) *ᵥ x a) v| : ℝ) ≤
+        (sd.ρ + 1) / (etaW n T / (2 * (1 + etaW n T))) * Real.sqrt (K / nuLow n T)) ∧
+      (∀ a (m : ℤ), Nonneg (coxPow (companion_isUnitri B) (m - k) *ᵥ x a) ↔
+        0 < sd.ρ ^ (2 * m) * ev (ellP sd) (x a) - A * ev (ellM sd) (x a)) := by
+  have hn := pos_of_spectralData sd
+  have hρ1 := sd.one_lt
+  have hρ0 : 0 < sd.ρ := by linarith
+  obtain ⟨u, δ, hu, hδ, hgood, hlev⟩ := D.std_chamber hskew hup hconn hwild sd hT hstd
+  set δl := etaW n T / (2 * (1 + etaW n T))
+  have hδl0 : 0 < δl := etaW_delta_pos n T hn
+  have hδl2 : δl ≤ 2 := etaW_delta_le n T hn
+  have hδ0 : 0 < δ := lt_of_lt_of_le hδl0 hδ
+  have hgen : ∀ x, D.uT sd x ≠ u := by
+    intro x h
+    have := hgood x
+    rw [h, sub_self, abs_zero] at this; linarith
+  have hmin : δl ≤ min δ 2 := le_min hδ hδl2
+  set E := |ellP sd ⬝ᵥ sd.yp|
+  have hE : 0 < E := abs_pos.2 (ellP_yp_ne_zero hskew hup hconn hwild sd)
+  have hnu0 := nuLow_pos n T hn
+  set φ := phiU sd u
+  set su := Real.sqrt u
+  set sp := Real.sqrt Mp
+  set sm := Real.sqrt Mm
+  have hsu : 0 < su := Real.sqrt_pos.2 hu
+  have hsp : 0 < sp := Real.sqrt_pos.2 hMp
+  have hsm : 0 < sm := Real.sqrt_pos.2 hMm
+  have hsu2 : su ^ 2 = u := Real.sq_sqrt hu.le
+  have hsp2 : sp ^ 2 = Mp := Real.sq_sqrt hMp.le
+  have hsm2 : sm ^ 2 = Mm := Real.sq_sqrt hMm.le
+  set h := su * δl * Real.sqrt (nuLow n T * E)
+  have hS : 0 < Real.sqrt (nuLow n T * E) := Real.sqrt_pos.2 (mul_pos hnu0 hE)
+  have hh : 0 < h := by positivity
+  have hφe : ∀ v, h ≤ φ v := by
+    intro v
+    have h1 := D.std_height hskew hup hconn hwild sd i0 hT hu hδ0 hgood hlev v
+    rw [ev_simple, le_div_iff₀ hsu] at h1
+    calc h = su * (δl * Real.sqrt (nuLow n T * E)) := by ring
+      _ ≤ su * (min δ 2 * Real.sqrt (nuLow n T * E)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hmin hS.le) hsu.le
+      _ = min δ 2 * Real.sqrt (nuLow n T * E) * su := by ring
+      _ ≤ φ v := h1
+  -- the shift
+  set s0 := su * sm / sp
+  have hs0 : 0 < s0 := by positivity
+  obtain ⟨N, hN1, hN2⟩ := exists_mem_Ico_zpow hs0 hρ1
+  set k : ℤ := -N
+  set t := sd.ρ ^ k * s0
+  have hρk : 0 < sd.ρ ^ k := zpow_pos hρ0 k
+  have ht1 : 1 ≤ t := by
+    have : sd.ρ ^ k * sd.ρ ^ N = 1 := by
+      rw [← zpow_add₀ hρ0.ne']; simp [k]
+    calc (1 : ℝ) = sd.ρ ^ k * sd.ρ ^ N := this.symm
+      _ ≤ t := mul_le_mul_of_nonneg_left hN1 hρk.le
+  have htρ : t < sd.ρ := by
+    have : sd.ρ ^ k * sd.ρ ^ (N + 1) = sd.ρ := by
+      rw [← zpow_add₀ hρ0.ne']; simp [k]
+    calc t < sd.ρ ^ k * sd.ρ ^ (N + 1) := mul_lt_mul_of_pos_left hN2 hρk
+      _ = sd.ρ := this
+  have ht0 : 0 < t := lt_of_lt_of_le one_pos ht1
+  set A := u * sd.ρ ^ (2 * k)
+  have hρ2k : sd.ρ ^ (2 * k) = (sd.ρ ^ k) ^ 2 := by
+    rw [mul_comm, _root_.zpow_mul]; norm_cast
+  have hA : A = t ^ 2 * (Mp / Mm) := by
+    simp only [A, t, s0]; rw [hρ2k]
+    field_simp
+    rw [← hsu2, ← hsp2, ← hsm2]; ring
+  refine ⟨k, A, ?_, ?_, ?_, ?_⟩
+  · rw [hA]; exact le_mul_of_one_le_left (div_pos hMp hMm).le (by nlinarith)
+  · rw [hA]; exact mul_lt_mul_of_pos_right (by nlinarith) (div_pos hMp hMm)
+  · intro a v
+    set z := coxPow (companion_isUnitri B) (-k) *ᵥ x a
+    have hcart : cartan B = companion B + (companion B)ᵀ := cartan_eq_companion_add hskew hup
+    have hz : IsRealRoot (cartan B) z := by
+      have := isW_coxPow (companion_isUnitri B) (-k)
+      rw [← hcart] at this
+      exact this.isRealRoot (hx a)
+    have hc := abs_coord_le hh hφe (realRoot_nonneg_or_nonpos _ hskew hz) v
+    have hev : ev φ z = u * (sd.ρ ^ k * -ev (ellM sd) (x a)) - sd.ρ ^ (-k) * -ev (ellP sd) (x a) := by
+      rw [ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup, neg_neg, qF, pF, ev_neg_fun,
+        ev_neg_fun]
+    have hρnk : sd.ρ ^ (-k) = (sd.ρ ^ k)⁻¹ := zpow_neg _ _
+    have hevle : |ev φ z| ≤ u * sd.ρ ^ k * Mm + (sd.ρ ^ k)⁻¹ * Mp := by
+      rw [hev, hρnk]
+      have h1 := hm a; have h2 := hp a
+      have hi : 0 < (sd.ρ ^ k)⁻¹ := inv_pos.2 hρk
+      calc |u * (sd.ρ ^ k * -ev (ellM sd) (x a)) - (sd.ρ ^ k)⁻¹ * -ev (ellP sd) (x a)|
+          ≤ |u * (sd.ρ ^ k * -ev (ellM sd) (x a))| + |(sd.ρ ^ k)⁻¹ * -ev (ellP sd) (x a)| :=
+            abs_sub _ _
+        _ = u * sd.ρ ^ k * |ev (ellM sd) (x a)| + (sd.ρ ^ k)⁻¹ * |ev (ellP sd) (x a)| := by
+            rw [abs_mul, abs_mul, abs_mul, abs_neg, abs_neg, abs_of_pos hu, abs_of_pos hρk,
+              abs_of_pos hi]; ring
+        _ ≤ u * sd.ρ ^ k * Mm + (sd.ρ ^ k)⁻¹ * Mp := by gcongr
+    set P := su * sp * sm
+    have he1 : u * sd.ρ ^ k * Mm = t * P := by
+      simp only [t, s0, P]; rw [← hsu2, ← hsm2]; field_simp
+    have he2 : (sd.ρ ^ k)⁻¹ * Mp = P / t := by
+      simp only [t, s0, P]; rw [← hsp2]; field_simp
+    have htt : t + 1 / t ≤ sd.ρ + 1 := by
+      have : 1 / t ≤ 1 := by rw [div_le_one ht0]; exact ht1
+      linarith
+    have hfin : |ev φ z| / h ≤ (sd.ρ + 1) * P / h := by
+      apply div_le_div_of_nonneg_right _ hh.le
+      calc |ev φ z| ≤ t * P + P / t := by rw [← he1, ← he2]; exact hevle
+        _ = (t + 1 / t) * P := by field_simp
+        _ ≤ (sd.ρ + 1) * P := mul_le_mul_of_nonneg_right htt (by positivity)
+    have hP : (sd.ρ + 1) * P / h = (sd.ρ + 1) / δl * (sp * sm / Real.sqrt (nuLow n T * E)) := by
+      simp only [P, h]; field_simp
+    have hsq : sp * sm / Real.sqrt (nuLow n T * E) ≤ Real.sqrt (K / nuLow n T) := by
+      rw [← Real.sqrt_mul hMp.le, ← Real.sqrt_div' _ (mul_pos hnu0 hE).le]
+      apply Real.sqrt_le_sqrt
+      rw [div_le_div_iff₀ (mul_pos hnu0 hE) hnu0]
+      have h1 := mul_le_mul_of_nonneg_right ((div_le_iff₀ hE).1 hK) hnu0.le
+      linarith
+    calc (|z v| : ℝ) ≤ |ev φ z| / h := hc
+      _ ≤ (sd.ρ + 1) * P / h := hfin
+      _ = (sd.ρ + 1) / δl * (sp * sm / Real.sqrt (nuLow n T * E)) := hP
+      _ ≤ (sd.ρ + 1) / δl * Real.sqrt (K / nuLow n T) :=
+          mul_le_mul_of_nonneg_left hsq (by positivity)
+  · intro a m
+    set r := coxPow (companion_isUnitri B) (m - k) *ᵥ x a
+    have hcart : cartan B = companion B + (companion B)ᵀ := cartan_eq_companion_add hskew hup
+    have hr : IsRealRoot (cartan B) r := by
+      have := isW_coxPow (companion_isUnitri B) (m - k)
+      rw [← hcart] at this
+      exact this.isRealRoot (hx a)
+    rw [← (D.std_sign hskew hup hconn hwild sd i0 hu hgen hlev hr).2]
+    have hev : ev φ r = sd.ρ ^ (-m - k) *
+        (sd.ρ ^ (2 * m) * ev (ellP sd) (x a) - A * ev (ellM sd) (x a)) := by
+      rw [ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup, qF, pF, ev_neg_fun, ev_neg_fun]
+      have e1 : sd.ρ ^ (m - k) = sd.ρ ^ (-m - k) * sd.ρ ^ (2 * m) := by
+        rw [← zpow_add₀ hρ0.ne']; ring_nf
+      have e2 : sd.ρ ^ (-(m - k)) = sd.ρ ^ (-m - k) * sd.ρ ^ (2 * k) := by
+        rw [← zpow_add₀ hρ0.ne']; ring_nf
+      rw [e1, e2]; simp only [A]; ring
+    rw [hev]
+    exact mul_pos_iff_of_pos_left (zpow_pos hρ0 _)
+
+end DerivedModel
+
 end QuiverMutation
