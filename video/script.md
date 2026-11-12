@@ -134,9 +134,9 @@ N[tempt2]: Nineteen. And they line up along a single curve. Reflections preserve
 
 **3.6 The Coxeter axis**
 
-V: Two gold points appear on the boundary circle. The geodesic between them is drawn. The Coxeter element slides the tessellation along it, carrying each gold chamber to the next.
+V: Two gold points appear on the boundary circle. The geodesic between them is drawn. The Coxeter element acts as a glide reflection: it slides the tessellation along the axis and flips it across, carrying each gold chamber three steps along the chain.
 
-N[axis1]: That curve is the axis of the Coxeter element. For a wild quiver, c has a real eigenvalue rho bigger than one. Here, rho is about eighteen. Its eigenvectors for rho and for one over rho sit on the boundary circle. And c slides the whole plane along the geodesic between them, like a conveyor belt.
+N[axis1]: That curve is the axis of the Coxeter element. For a wild quiver, c has a real eigenvalue rho bigger than one. Here, rho is about eighteen. Its eigenvectors for rho and for one over rho sit on the boundary circle. And c moves the whole plane along the geodesic between them, flipping it across that line at each step, like footprints along a path.
 
 N[axis2]: From the two eigenvectors we build a family of target functions, one for each point of the axis. This is the Coxeter axis. Everything so far is computed from B and the chosen order alone.
 

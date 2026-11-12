@@ -1105,3 +1105,7 @@ Proof sketch (all steps checked once; needs careful write-up):
   (Certificate, Valid, Valid.exists_seed / Valid.mutationAcyclic: Theorem A direct form, from ST + NZ); Checker.lean (rootDescent,
   isRealRootB, Certificate.check, check_sound [no Kac], check_complete [Kac]). All compile.
 - Next: Examples.lean — kernel-check §3.3 certificate with decide (watch kernel cost of lazy vectors).
+- DONE: Examples.lean: §3.3 certificate (direct form: B0 = Q_Gamma relabelled by pi=(1,0,3,2), r = rows of C with g=-1,
+  sigma = swap 1 2) kernel-checked by `decide +kernel` in seconds; axioms: cert33_check none beyond std; B33_mutationAcyclic uses ST+NZ;
+  B33_mutationAcyclic' axiom-free via known sequence [1,2,0,3,1]. Tests/Axioms.lean prints axiom deps.
+- Next: Axioms/Claims.lean (smallSeed, our claim from Thm D + caps), Decide.lean (decideMA over cert box, correctness).

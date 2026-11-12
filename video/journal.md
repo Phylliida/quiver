@@ -28,3 +28,5 @@
 - Next: write video/script.md (beats N[id]), then sample scene + TTS, then checkpoint with user.
 - Wrote video/script.md (6 chapters, beats N[id]). Voices downloaded (video/voices: lessac-high, ryan-high, alan-medium). Piper needs `env -u LD_LIBRARY_PATH`. Manim 0.22.1 OK in nix shell.
 - Next: sample scene (hyperbolic disk: tessellation, golden axis chambers, axis, conveyor) with TTS for beats disk1/disk2/tempt1/tempt2/axis1; then checkpoint with user.
+- c acts on disk as GLIDE reflection (det c = -1): translation by log rho + reflection across axis (verified: tools/disk_norm.py, 16/19 gold images found, rest outside patch). Script axis1 updated ("footprints").
+- data/disk_norm.json: Mobius normalization a, rot (axis -> real diameter, y- -> -1, y+ -> +1).
