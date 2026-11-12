@@ -1,0 +1,5 @@
+geodesic words 23324 
+nodes 18446 
+nonkeep moves 18432 
+nonkeep nd=-1 18244 
+nonkeep nd=0 188 

@@ -1,0 +1,7 @@
+away moves d<=2 167802 
+case (a) 88928 
+case (b) 18916 
+closer pairs d=3 92626 
+decomps 107844 
+nodes d<=2 75812 
+nodes d=3 87478 
