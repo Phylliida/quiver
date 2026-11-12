@@ -156,7 +156,7 @@ V: A short pseudocode box.
 
 N[alg1]: That is the whole algorithm. For each ordering of the vertices: build the companion, compute the Coxeter matrix and its largest eigenvalue, descend toward the axis, and if the final basis is triangular, test the receipt. If some ordering gives a valid receipt, the answer is yes. If none does, the answer is no.
 
-N[alg2]: We already know a yes is always right. The real question is the no. Why should a failed search mean anything?
+N[alg2]: For this to be a real decision procedure, three things must hold. A yes must always be right; that is soundness, and the receipt gives it to us. Every mutation-acyclic quiver must get a yes; that is completeness, and it is what makes a no trustworthy. And the search must always stop. The next two chapters prove the last two.
 
 ---
 
@@ -234,13 +234,19 @@ N[walk3]: Put it together. If the quiver is mutation-acyclic, its seed order pro
 
 ---
 
-## Chapter 5: It always halts (about 1:15)
+## Chapter 5: It always halts, with a yes or a no (about 2:45)
 
-V: Three bounds stack up: candidate quivers, descent steps, and the axis window. Then the final formula.
+V: A checklist of loops, each getting a finite bound: orderings, candidate quivers, target points, descent steps, chambers on the walk, powers of c. Then the logic diagram for why hitting a limit is harmless, and the final formula.
 
-N[halt1]: One worry remains. At orderings that are not seed orders, could the descent run forever? The practical code just caps the number of steps. To prove decidability, the notes bound everything. The possible acyclic quivers are limited by a trace inequality: the sum of the squared arrow counts is at most n plus the trace of c. The number of descent steps is bounded, and so is how far to look along the axis.
+N[halt1]: Now the last guarantee: the algorithm always stops, with a yes or a no. There is a real worry here. At orderings that are not seed orders, nothing we have said so far stops the descent from running forever. So the notes give a bounded version, in which every loop has a limit you can compute in advance from B.
 
-N[halt2]: The result is an explicit runtime bound: n times one plus beta, raised to the power eight n to the fifth, where beta is the largest arrow count. For three vertices with single arrows, that is about ten to the fifteen hundred. Astronomical, but finite, and finite is all decidability needs. In practice, our four-vertex quiver takes about a tenth of a second.
+N[halt2]: There are n factorial orderings, so that loop is finite. The acyclic quiver we are looking for is limited too: by a trace inequality, the sum of its squared arrow counts is at most n plus the trace of c. So there are only finitely many candidates. And instead of one target point on the axis, the bounded version tries two n plus one points, spread out so that at least n plus one of them stay a safe distance from every wall.
+
+N[halt3]: Next, the descent. At a safe target point, every simple root of the target chamber has height at least some explicit positive number. Every root met on the way is a non-negative combination of those simple roots, with height below the starting height. Only finitely many roots fit, so the descent has a step limit. The walk along the axis needs at most n plus one chambers, because each period has n walls. And far out along the powers of c, the signs of the candidate c-vectors stop changing, so only a bounded window of powers needs checking.
+
+N[halt4]: Here is the key point. These limits are proved to be large enough at the seed order, the one place where the proof needs the search to succeed. Anywhere else, hitting a limit and giving up does no harm, because a yes never depends on the limits. So the program never needs to answer unknown. If some ordering produces a receipt, it says yes. If none does, then no receipt exists, and it says no.
+
+N[halt5]: Multiplying the limits gives an explicit bound: n times one plus beta, raised to the power eight n to the fifth, where beta is the largest arrow count. For three vertices with single arrows, that is about ten to the fifteen hundred steps. Astronomical, but finite, and finite is all that decidability needs. The program runs this bounded version in exact arithmetic, with no floating point, and in practice it is quick: our four-vertex quiver takes about a second.
 
 ---
 
@@ -259,7 +265,7 @@ V: A status table with colored tags.
 
 N[stat1]: Before wrapping up, an honest status report, because these are fresh research notes. A yes is always correct: that rests only on published theorems of Speyer and Thomas, and of Nakanishi and Zelevinsky. Theorem M is new. A full proof is written, and an independent automated audit found no errors, but it has not been refereed. One spectral fact, that rho strictly dominates the other eigenvalues for quivers with cycles, still needs a reference. The lemma behind the fast variant is sketched. Decidability, with the explicit bound, holds given Theorem M. And on thousands of quivers in ranks three to five, the program agrees with independently known answers every time.
 
-N[recap1]: To recap. The companion matrix of a quiver is an acyclic Euler form in disguise. The Coxeter element points the way, along its axis. Descending toward the axis lands in a slice, because of Theorem M. The slice hands you a receipt that anyone can check. And when no ordering yields a receipt, none exists.
+N[recap1]: To recap. The companion matrix of a quiver is an acyclic Euler form in disguise. The Coxeter element points the way, along its axis. Descending toward the axis lands in a slice, because of Theorem M. The slice hands you a receipt that anyone can check, so every yes is right. At the seed order the search always finds that receipt, so every no is right. And every loop has a computable limit, so the search always ends with one or the other.
 
 V: The Fomin–Neville pair returns. Q prime shows YES. Q shows 24 orderings, each with a red cross.
 

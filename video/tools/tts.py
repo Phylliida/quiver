@@ -25,7 +25,7 @@ def synth(bid, text):
     wav = os.path.join(ROOT, 'audio', f'{bid}.wav'); stamp = wav + '.hash'
     if os.path.exists(wav) and os.path.exists(stamp) and open(stamp).read() == h: return wav
     txt = os.path.join(ROOT, 'audio', f'{bid}.txt'); open(txt, 'w').write(spoken + '\n')
-    cmd = ['nix', 'shell', 'nixpkgs#piper-tts', '-c', 'env', '-u', 'LD_LIBRARY_PATH', 'piper', '-m',
+    cmd = ['env', '-u', 'LD_LIBRARY_PATH', '/nix/store/7c1q0i9p2zv0cmdgrdd8aziy56mpjbna-piper-tts-1.8.0/bin/piper', '-m',
            os.path.join(ROOT, 'voices', VOICE + '.onnx'), '-f', wav, '-i', txt, '--sentence-silence', '0.3',
            '--length-scale', LENGTH]
     subprocess.run(cmd, check=True, capture_output=True)

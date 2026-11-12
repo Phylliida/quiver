@@ -1127,3 +1127,40 @@ Proof sketch (all steps checked once; needs careful write-up):
   (writeup Lemma trace), axiom-free. README/ROADMAP updated. Lean total ~1190 lines, no sorry.
 - STOP POINT (Lean, 2026-11-11): build clean; axioms: speyerThomas, realRoot_nonneg_or_nonpos (literature), smallSeed (ours).
   Next per ROADMAP: general-basis Lemma coxeter(b), Theorem A algorithmic form, Lemma sizes/liouville, candidate set, Kac positivity.
+
+## 2026-11-11 golfed implementation
+- Task (user): golfed .py of the exact guaranteed-terminating algorithm, 100-200 lines, still provably always YES/NO.
+- Plan: read mutation_acyclic.py, identify minimal pieces (exact rho arithmetic, orders, grid/window, descent, walk, certify,
+  finite fallback), write mutation_acyclic_golf.py, cross-check vs mutation_acyclic.py on test sets.
+
+## 2026-11-11 (later 13) — USER REQUEST: prove ALL results of the writeup in Lean, then the axioms
+- Rule: literature facts = axioms (concrete or via an abstract derived-category model with literature axioms); every result of
+  OUR writeup (levels, homclosure, kronecker, Thm M, section, slicechamber, intermediate, axis, transport, nostuck, descent,
+  certexists, signstable, B, walk, D lemmas, explicit, lorentz, perron (a)(d) + our parts of (b)(c)(e), tits, Theorem A alg.) proved.
+- Tracker: lean/PROGRESS.md (every writeup label -> Lean name -> status). Commit after each file.
+- DESIGN NOTES (decided):
+  * Layer R (concrete root system): IsW (group gen. by simple reflections), real roots, s_v for roots, s_{wv} = w s_v w^-1,
+    s_i permutes Delta+ \ {e_i} (Kac). Functionals phi : Fin n -> R, generic, P_phi, Inv, Lemma tits.
+  * Layer S (spectral): "wild" := Phi has eigenvalue of modulus > 1 (concrete). (H5) axiom: rho > 1 simple strictly dominant
+    real eigenvalue with positive eigenvectors y+- (dlPT90/Ri94/AC76; strict dominance for cyclic quivers UNSOURCED -> flagged).
+  * Layer D (derived category model): structure with Obj, cls, shift, tau, hom dims; axioms H1-H4, Serre, Euler, projectives,
+    transjective T indexed by Z x Fin n (tobj (m,i) = tau^m P_i), ZQ0^op arrows concrete, directedness, irreducible => nonzero,
+    Kronecker (Bondal), exceptional-pair cone, dlPT asymptotics for regular R, Kac theorem, slices (Prop slice, Ha88/Ri84).
+    Key derived fact: on T, Hom(X,Y) != 0 <=> chi0(X,Y) > 0 (X != Y), so Theorem M has a concrete statement.
+- ERRATA found while planning (to report / fix in tex at the end):
+  E1. Lemma tits: "Pi_phi consists of the indecomposable elements of P_phi" is FALSE for real roots: Kronecker (b12=2),
+      (2,1) is a positive real root not a sum of two positive real roots, yet not simple. Uniqueness of the simple system of a
+      positive system still holds (heights argument: u Delta+ = Delta+ => u permutes simples). Fix wording + Cor slicechamber proof.
+  E2. (H4) "positive real roots = classes of exceptional modules" is doubtful for wild quivers (real non-Schur roots); the proofs
+      only need Kac's theorem (every positive real root is the class of an indecomposable module) and perron(e) for ALL regular R.
+      Replace R^exc by "regular indecomposables with real-root class". (Check literature before asserting falsity.)
+- DONE: Reflections.lean (moved generic lemmas from Checker), Weyl.lean (IsW, comp, exists_inv, bil_mulVec, isRealRoot_iff_exists,
+  reflMat_mulVec_conj, reflMat_neg, reflMat_mul_self, IsRealRoot.reflMat_isW, reflSimple_nonneg_of_ne [Kac], realRoot_nonneg_xor).
+- NOW: Moves.lean (IsWgen, Reachable, invariant: W_gamma = W and e_k = eps M gamma_l), then TheoremA.lean (algorithmic):
+  P = matrix with columns gamma(pi a); G = P^T U P unitriangular nonpos => B0 := quiver of G (companion B0 = G);
+  hr: P r_k = g c^m e_k; proof: (a) roots via W_gamma = W_U and P^-1 conjugation; (b) product: c P = P Phi0 from Lemma coxeter
+  twice (P^T U (cP - P Phi0) = 0); (c) obtuse via isometry + StOk; (d) exchange via chi_U(c x, c y) = chi_U(x,y);
+  (e) positives-first via stable-partition lemma for list products (neg-before-pos pairs commute since U_ab = 0).
+- DONE: Moves.lean (IsWgen, Reachable, MoveInv, Reachable.moveInv, Reachable.isWgen_iff), CoxeterPow.lean (coxInv, coxUnit, coxPow
+  m : Z, isW_coxPow, coxPow_preserves, coxPow_inv, coxPow_commute).
+- NOW: TheoremA.lean (quiverOfGram, StOk, colMat, transport lemmas, posFirst permutation + stable partition, theoremA).

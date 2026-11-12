@@ -1,0 +1,22 @@
+answer : YES
+reason : certificate at order (0, 2, 1, 3), s = 1
+time   : 0.46 s
+acyclic quiver (topologically labelled), upper tuple (1, 2, 0, 3, 2, 1):
+    [0, 1, 2, 0]
+    [-1, 0, 3, 2]
+    [-2, -3, 0, 1]
+    [0, -2, -1, 0]
+reflection class representative: (-3, -2, -1, -1, -2, 0)
+order sigma (0-based; row a <-> vertex sigma[a]): (0, 2, 1, 3),  m = 0,  s = 1
+c-vectors (rows, in simple-root coordinates of the acyclic quiver):
+    [0, 2, 0, 3]
+    [5, 5, 1, 11]
+    [-1, -1, 0, -2]
+    [-1, -4, -16, -22]
+mutation sequence to an acyclic quiver (0-based vertices, left to right): [1, 2, 0, 3, 1]
+acyclic quiver reached, upper tuple (2, 1, 0, 3, 1, 2)
+independent check: OK (c-vectors of a seed of the acyclic quiver with exchange matrix B (Speyer-Thomas Thm 1.4 + Thm 7.2))
+
+real	0m0.778s
+user	0m0.274s
+sys	0m0.034s

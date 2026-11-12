@@ -1,0 +1,85 @@
+# Progress: every result of the writeup
+
+Status: **P** proved (from the axioms listed), **A** axiom (literature), **C** axiom (our claim, to be
+removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
+`../writeup/acyclicity.tex`.
+
+## §2 Background
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `lem:coxeter` (a) | `c_U` preserves `χ_U` | `coxeter_preserves` | P |
+| `lem:coxeter` (b) | `s_{w_1}⋯s_{w_n} = c_U` | `mul_reflProd_simple` (standard basis); general basis — | P / — |
+| `thm:ST` | Speyer–Thomas Thm 1.4 | `speyerThomas` | A |
+| `thm:STrep` (a) | noncrossing exceptional sequence of a seed | — | A (planned) |
+| `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
+| (H1)–(H4) | derived category facts | — | A (planned, model) |
+| (H5) | spectral facts | — | A (planned) |
+| `lem:perron` (a)–(e) | Perron functionals | — | — |
+| `lem:tits` | Tits cone lemma | — | — |
+| `thm:dyer` | Deodhar–Dyer | — | A (planned) |
+
+## §3–4 Algorithm and soundness
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `alg:decide`, `alg:sub` | Decide, Spectral, StOk, SignPatterns, Descent, Certify | — | — |
+| `thm:soundness` | Theorem A (direct form) | `Certificate.Valid.mutationAcyclic` | P |
+| `thm:soundness` | Theorem A (algorithmic form) | — | — |
+| `cor:class` | uniqueness of the acyclic class | — | — (needs CK2 axiom) |
+
+## §5 Completeness
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `prop:seedorder` | seed orders | — | — |
+| `lem:axis` | the Coxeter axis | — | — |
+| `lem:transport` | transport of the axis | — | — |
+| `lem:levels` | levels | — | — |
+| `lem:homclosure` | Hom-closure | — | — |
+| `lem:kronecker` | Kronecker lemma | — | — |
+| `thm:M` | Theorem M | — | — |
+| `lem:section` | successor-closed sets are `T_{≥Σ}` | — | — |
+| `prop:slice` | slice hearts | — | A (planned, Ha88/Ri84) |
+| `cor:slicechamber` | axis chambers are slice chambers | — | — |
+| `cor:intermediate` | chambers between coinciding walls | — | — |
+| `lem:nostuck` | no stuck pairs | — | — |
+| `prop:descent` | descent at a seed order | — | — |
+| `lem:certexists` | certificates at sign-passing orders | — | — |
+| `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | — | A (planned) |
+| `prop:signstable` | sign-stable seed order | — | — |
+| `thm:completeness` | Theorem B | — | — |
+| `alg:walk`, `thm:walk` | axis walk, Theorem B′ | — | — |
+
+## §6 Decidability
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) | P mod `smallSeed` (C) |
+| `lem:trace` | trace bound | `sum_sq_le_trace` | P |
+| `lem:candidate` | candidate set | — | — |
+| `lem:scale` | scale of the axis | — | — |
+| `lem:gstar` | `g_* > 0` | — | — |
+| `lem:goods` | good values of `s` | — | — |
+| `lem:descentbound` | descent bound | — | — |
+| `lem:window` | certificate window | — | — |
+| `alg:bounded` | BoundedDecide | — | — |
+| `lem:sizes` | sizes | — | — |
+| `lem:liouville` | Liouville | — | — |
+| `lem:lower` | lower bounds | — | — |
+| `lem:heights` | heights of simple roots | — | — |
+| `lem:caps` | uniform caps | — | — |
+| `thm:explicit` | explicit runtime | — | — |
+
+## §8 Final remarks
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `prop:lorentz` | termination in the Lorentzian case | — | — |
+| `conj:P` | proper orders suffice | — | open (not a theorem) |
+
+## Errata found by the formalization
+* **E1** (`lem:tits`): "`Π_φ` consists of the indecomposable elements of `P_φ`" is false for real
+  roots. Kronecker quiver (`b₁₂ = 2`): `(2,1)` is a positive real root, not simple, and not a sum of
+  two positive real roots. What is true and suffices: `P_φ` determines `Π_φ` (if `uΔ⁺ = Δ⁺` then `u`
+  permutes the simple roots, by heights).
+* **E2** ((H4)): "the positive real roots are exactly the classes of exceptional modules" needs
+  checking for wild quivers (real roots that are not Schur roots). The proofs only use Kac's
+  theorem (every positive real root is the class of an indecomposable module) and Lemma
+  `perron`(e) for all regular modules, so `Rg^exc` can be replaced by "regular indecomposables whose
+  class is a real root".

@@ -59,7 +59,20 @@ class Narrated(Scene):
 
     def setup(self):
         if Narrated.beats is None:
-            Narrated.beats = json.load(open(os.path.join(AUDIO, 'beats.json')))
+            import re, wave
+            beats = {}
+            for line in open(os.path.join(ROOT, 'script.md')):
+                m = re.match(r'^N\[([a-z0-9]+)\]: (.*)$', line.strip())
+                if not m:
+                    continue
+                pm = re.search(r'\[PAUSE (\d+(?:\.\d+)?)\]', m.group(2))
+                wav = os.path.join(AUDIO, m.group(1) + '.wav')
+                dur = 0.0
+                if os.path.exists(wav):
+                    with wave.open(wav) as w:
+                        dur = w.getnframes() / w.getframerate()
+                beats[m.group(1)] = dict(duration=dur, pause=float(pm.group(1)) if pm else 0.0)
+            Narrated.beats = beats
 
     def now(self):
         return self.renderer.time
@@ -161,3 +174,130 @@ def load_hyper():
 def arc_size(e0, e1):
     """angle subtended by the geodesic's endpoints (0 .. pi)."""
     return abs(cmath.phase(e0 * e1.conjugate()))
+
+
+# ---------------------------------------------------------------- Q0 = (2,2,2) world: roots -> disk
+S0 = np.array([[2, -2, -2], [-2, 2, -2], [-2, -2, 2]], dtype=float)
+_f0 = np.ones(3) / math.sqrt(6); _f1 = np.array([1, -1, 0]) / math.sqrt(8); _f2 = np.array([1, 1, -2]) / math.sqrt(24)
+_nm = json.load(open(os.path.join(DATA, 'disk_norm.json')))
+_A = complex(*_nm['a']); _ROT = complex(*_nm['rot'])
+
+
+def normalize(z):
+    return _ROT * (z - _A) / (1 - _A.conjugate() * z)
+
+
+def _sf(x, y):
+    return np.asarray(x, float) @ S0 @ np.asarray(y, float)
+
+
+def root_ends(beta):
+    """ideal endpoints (normalized Poincare disk) of the wall of the root beta (Q0 coordinates)."""
+    a, b, c = _sf(_f1, beta), _sf(_f2, beta), _sf(_f0, beta)
+    r2 = a * a + b * b; px, py = -c * a / r2, -c * b / r2; d2 = px * px + py * py
+    t = math.sqrt(max(1 - d2, 0) / r2)
+    e0 = complex(px - b * t, py + a * t); e1 = complex(px + b * t, py - a * t)
+    return normalize(e0 / abs(e0)), normalize(e1 / abs(e1))
+
+
+def vec_point(x):
+    """normalized Poincare point of a timelike vector x (functional S0(x, -))."""
+    T_ = -_sf(x, _f0); X = _sf(x, _f1) / T_; Y = _sf(x, _f2) / T_
+    r2 = X * X + Y * Y; s = 1 + math.sqrt(max(1 - r2, 0))
+    return normalize(complex(X / s, Y / s))
+
+
+def tessellation(disk, walls, chambers, wall_op=1.0, min_size=0.025, gold_op=0.62):
+    vis = [w for w in walls if arc_size(*w['ends']) > min_size]
+    vis.sort(key=lambda w: -arc_size(*w['ends']))
+    wg = VGroup()
+    for w in vis:
+        s = arc_size(*w['ends'])
+        wg.add(disk.geodesic(*w['ends'], stroke_color=WALL, stroke_width=0.5 + 2.4 * s / math.pi,
+                             stroke_opacity=wall_op * min(1.0, 0.35 + s)))
+    gold = sorted([c for c in chambers if c['acyclic']], key=lambda c: sum(v.real for v in c['verts']))
+    gg = VGroup(*[disk.ideal_triangle(c['verts'], stroke_color=BG, stroke_width=3, fill_color=GOLD,
+                                      fill_opacity=gold_op) for c in gold])
+    return wg, gg, gold
+
+
+# ---------------------------------------------------------------- quivers
+
+def quiver_mob(B, pos, vcolors=None, r=0.3, wsize=26, sw=3.5, label_t=None, frozen=(), labels=None):
+    """VGroup(verts, edges, weights) for a skew-symmetric B at screen positions pos. edges/weights are dicts."""
+    n = len(B); vcolors = vcolors or VCOL
+    verts = VGroup()
+    for i in range(n):
+        col = MUTED if i in frozen else vcolors[i % len(vcolors)]
+        if i in frozen:
+            c = Square(side_length=2 * r, color=col, stroke_width=3, fill_color=BG, fill_opacity=1)
+        else:
+            c = Circle(radius=r, color=col, stroke_width=3, fill_color=BG, fill_opacity=1)
+        txt = labels[i] if labels else str(i + 1)
+        c.move_to(pos[i]); lab = T(txt, int(wsize * 0.95), col).move_to(pos[i])
+        verts.add(VGroup(c, lab))
+    edges, weights = {}, {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            b = B[i][j]
+            if b == 0:
+                continue
+            s, e = (i, j) if b > 0 else (j, i)
+            P, Q = np.array(pos[s], float), np.array(pos[e], float)
+            arr = Arrow(P, Q, buff=r + 0.06, stroke_width=sw, tip_length=0.22, color=INK,
+                        max_tip_length_to_length_ratio=0.12, max_stroke_width_to_length_ratio=20)
+            edges[(i, j)] = arr
+            t = 0.5 if label_t is None else label_t.get((i, j), 0.5)
+            A_, B_ = np.array(pos[i], float), np.array(pos[j], float)
+            mid = A_ + t * (B_ - A_); d = B_ - A_; nrm = np.array([-d[1], d[0], 0]) / (np.linalg.norm(d) + 1e-9)
+            lab = T(str(abs(b)), wsize, INK)
+            lab.move_to(mid + 0.26 * nrm)
+            weights[(i, j)] = lab
+    g = VGroup(VGroup(*edges.values()), VGroup(*weights.values()), verts)
+    g.edges, g.weights, g.verts, g.B = edges, weights, verts, [list(r_) for r_ in B]
+    return g
+
+
+def mutate(B, k):
+    n = len(B); C = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            if i == k or j == k:
+                C[i][j] = -B[i][j]
+            else:
+                C[i][j] = B[i][j] + max(B[i][k], 0) * max(B[k][j], 0) - max(-B[i][k], 0) * max(-B[k][j], 0)
+    return C
+
+
+def from_upper(u, n):
+    B = [[0] * n for _ in range(n)]; it = iter(u)
+    for i in range(n):
+        for j in range(i + 1, n):
+            v = next(it); B[i][j] = v; B[j][i] = -v
+    return B
+
+
+def quiver_transition(old, new, k=None):
+    """animations morphing quiver_mob old into new (same positions)."""
+    anims = []
+    keys = set(old.edges) | set(new.edges)
+    for key in keys:
+        if key in old.edges and key in new.edges:
+            same_dir = (old.B[key[0]][key[1]] > 0) == (new.B[key[0]][key[1]] > 0)
+            if same_dir:
+                anims.append(Transform(old.edges[key], new.edges[key]))
+            else:
+                anims += [FadeOut(old.edges[key]), FadeIn(new.edges[key])]
+            anims += [FadeOut(old.weights[key]), FadeIn(new.weights[key])]
+        elif key in old.edges:
+            anims += [FadeOut(old.edges[key]), FadeOut(old.weights[key])]
+        else:
+            anims += [GrowArrow(new.edges[key]), FadeIn(new.weights[key])]
+    if k is not None:
+        anims.append(Flash(old.verts[k].get_center(), color=GOLD, flash_radius=0.45, line_length=0.18))
+    return anims
+
+
+def caption_box(lines, color=INK, size=28):
+    g = VGroup(*[T(s, size, color) for s in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+    return g

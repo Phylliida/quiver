@@ -1,0 +1,472 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('the transjective component')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                              [11/11/26 19:10:26] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/776a                         
+                             1d07bdbf96daf4597b45d90f7d                         
+                             869b16645c8964a785c389db5d                         
+                             f7ffa44e.mp4'                                      
+Animation 1: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]Animation 1: LaggedStart(Group):  71%|███████   | 17/24 [00:00<00:00, 165.04it/s]                                                                                                     INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/07bd                         
+                             7b83bf29403e12cd7c71ca8170                         
+                             00a9e4732f541ebe31d1951d94                         
+                             e5580f41.mp4'                                      
+Animation 2: FadeIn(VGroup of 3 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                   [11/11/26 19:10:27] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/7ff0                         
+                             6c877da86160bd86cafd754d35                         
+                             f0b24a0dca77163a2e793c441b                         
+                             ca31ca2b.mp4'                                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}P_1\special                        
+                             {dvisvgm:raw </g>} to                              
+                             ../mediadirs/Strip/Tex/c661                        
+                             b1dd33466525.tex                                   
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}P_2\special                        
+                             {dvisvgm:raw </g>} to                              
+                             ../mediadirs/Strip/Tex/2e76                        
+                             13b3415a8a8b.tex                                   
+[11/11/26 19:10:28] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\tau^{-1}P_                        
+                             2\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/Strip/Tex/6bae                        
+                             7ec305bd08cb.tex                                   
+[11/11/26 19:10:29] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}P_3\special                        
+                             {dvisvgm:raw </g>} to                              
+                             ../mediadirs/Strip/Tex/6e92                        
+                             7ae686d0a431.tex                                   
+[11/11/26 19:10:30] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\tau^{-1}P_                        
+                             3\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/Strip/Tex/287a                        
+                             670da5871d42.tex                                   
+Animation 3: FadeIn(VGroup of 5 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 5 submobjects):  58%|█████▊    | 7/12 [00:00<00:00, 64.63it/s]                                                                                            [11/11/26 19:10:31] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/d0f4                         
+                             1ba0c790988b9ed47e6b2c7a4a                         
+                             6b43c239ac346442afa421c0ea                         
+                             067f1ced.mp4'                                      
+[11/11/26 19:10:32] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/10c5                         
+                             4d0fb7313e52c71b6454a3410d                         
+                             e80ae8620c4198a1266205224a                         
+                             c1d29e77.mp4'                                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\tau                               
+                             \;(\text{apply }                                   
+                             c)\special{dvisvgm:raw                             
+                             </g>} to                                           
+                             ../mediadirs/Strip/Tex/c09f                        
+                             2db3997cc00c.tex                                   
+Animation 5: Create(CurvedArrow), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 5: Create(CurvedArrow), etc.:  44%|████▍     | 8/18 [00:00<00:00, 79.36it/s]Animation 5: Create(CurvedArrow), etc.:  94%|█████████▍| 17/18 [00:00<00:00, 76.63it/s]                                                                                       [11/11/26 19:10:34] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/dfd1                         
+                             fddb75e2e54ac3255cc583634d                         
+                             202dda0bfb91c0b4fc02ccf316                         
+                             0cdef118.mp4'                                      
+[11/11/26 19:10:35] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/c0d8                         
+                             b4137483a4b5516d6b0eaee079                         
+                             9ca78181b00cf592f7dc911e69                         
+                             e77a3e9a.mp4'                                      
+Animation 7: LaggedStart(Group):   0%|          | 0/33 [00:00<?, ?it/s]Animation 7: LaggedStart(Group):  27%|██▋       | 9/33 [00:00<00:00, 83.38it/s]Animation 7: LaggedStart(Group):  55%|█████▍    | 18/33 [00:00<00:00, 66.58it/s]Animation 7: LaggedStart(Group):  79%|███████▉  | 26/33 [00:00<00:00, 70.00it/s]                                                                                [11/11/26 19:10:37] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/f411                         
+                             fad737c46acdc4bf54860fc3ba                         
+                             1f1aff51ff5945cde55aca682c                         
+                             9bde25f2.mp4'                                      
+Animation 8: FadeIn(Text('arrow = a nonzero map')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 8: FadeIn(Text('arrow = a nonzero map')):  89%|████████▉ | 8/9 [00:00<00:00, 69.23it/s]                                                                                                 [11/11/26 19:10:38] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/f4a9                         
+                             c3806cb33eeecd85e7cb5eea08                         
+                             5cd60ab680a7cebfbcf3ca977b                         
+                             72af6399.mp4'                                      
+[11/11/26 19:10:39] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/8dfc                         
+                             cf0991e4d7e07a2a040cb7a77d                         
+                             909fdf854ffdee0c56bbcc68c3                         
+                             3b66bf1b.mp4'                                      
+Animation 10: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                     [11/11/26 19:10:40] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/3be1                         
+                             4d187ca77c886b5f214281d4ea                         
+                             a43d0a3add6033d1a241118843                         
+                             2bf39444.mp4'                                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}p\special{d                        
+                             visvgm:raw </g>} to                                
+                             ../mediadirs/Strip/Tex/1435                        
+                             c62f87c55433.tex                                   
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}q\special{d                        
+                             visvgm:raw </g>} to                                
+                             ../mediadirs/Strip/Tex/3448                        
+                             f8ddac744e60.tex                                   
+Animation 11: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]                                                                                           [11/11/26 19:10:41] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/01f3                         
+                             1b262e1f398c7f22d081a852c0                         
+                             369998c92b545e6c164d30c223                         
+                             0d64799a.mp4'                                      
+Animation 12: FadeIn(Text('both > 0 on the strip')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                          [11/11/26 19:10:42] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/c3f5                         
+                             b85ef55cfb7e3d9b939a7ace08                         
+                             1e61f5ebb696ac51af72e313d2                         
+                             8b59ea93.mp4'                                      
+Animation 13: Create(VGroup of 6 submobjects), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:   8%|▊         | 2/24 [00:00<00:01, 12.81it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  17%|█▋        | 4/24 [00:00<00:01, 13.38it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  25%|██▌       | 6/24 [00:00<00:01, 13.89it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  38%|███▊      | 9/24 [00:00<00:00, 17.52it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  46%|████▌     | 11/24 [00:00<00:00, 17.98it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  54%|█████▍    | 13/24 [00:00<00:00, 18.19it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  67%|██████▋   | 16/24 [00:00<00:00, 19.46it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  75%|███████▌  | 18/24 [00:01<00:00, 16.02it/s]Animation 13: Create(VGroup of 6 submobjects), etc.:  83%|████████▎ | 20/24 [00:01<00:00, 16.60it/s]Animation 13: Create(VGroup of 6 submobjects), etc.: 100%|██████████| 24/24 [00:01<00:00, 19.72it/s]                                                                                                    [11/11/26 19:10:44] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/a14b                         
+                             26a22f655ded59fe6609b39deb                         
+                             4deb886492c661b43db6fc5bb0                         
+                             0b20fb2e.mp4'                                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}p(\tau X) =                        
+                             \rho\,                                             
+                             p(X)\special{dvisvgm:raw                           
+                             </g>} to                                           
+                             ../mediadirs/Strip/Tex/0266                        
+                             40a8b9e44b76.tex                                   
+[11/11/26 19:10:45] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}q(\tau X) =                        
+                             q(X)/\rho\special{dvisvgm:r                        
+                             aw </g>} to                                        
+                             ../mediadirs/Strip/Tex/f801                        
+                             77ac0173598d.tex                                   
+[11/11/26 19:10:46] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}u =                                
+                             p/q:\quad u(\tau X) =                              
+                             \rho^2\,                                           
+                             u(X)\special{dvisvgm:raw                           
+                             </g>} to                                           
+                             ../mediadirs/Strip/Tex/483e                        
+                             1d0a65bf437c.tex                                   
+Animation 14: FadeIn(MathTex('p(\\tau X) = \\rho\\, p(X)')), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 14: FadeIn(MathTex('p(\\tau X) = \\rho\\, p(X)')), etc.:  40%|████      | 6/15 [00:00<00:00, 49.01it/s]Animation 14: FadeIn(MathTex('p(\\tau X) = \\rho\\, p(X)')), etc.:  87%|████████▋ | 13/15 [00:00<00:00, 57.11it/s]                                                                                                                  [11/11/26 19:10:48] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/8ae2                         
+                             e031056a15442afc05f55a0397                         
+                             f6d1157bf63c8bb2ce5d9e302e                         
+                             b4c9af10.mp4'                                      
+[11/11/26 19:10:50] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/6330                         
+                             b7db6f8c3ce9910aae3112b97e                         
+                             229596a1de9d2820e87f4d4425                         
+                             fd199dd3.mp4'                                      
+Animation 16: FadeIn(MathTex('u = p/q:\\quad u(\\tau X) = \\rho^2\\, u(X)')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 16: FadeIn(MathTex('u = p/q:\\quad u(\\tau X) = \\rho^2\\, u(X)')):  75%|███████▌  | 9/12 [00:00<00:00, 77.27it/s]                                                                                                                            [11/11/26 19:10:51] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/71ee                         
+                             2f5a86dd00edba6bcf3955c663                         
+                             ccf785714a7c70a7566aa24146                         
+                             8f82731e.mp4'                                      
+[11/11/26 19:10:54] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/ac9c                         
+                             5e6489eb6aa81897559f442bfa                         
+                             26de66a3e3e2090b266b2a2a14                         
+                             e7d71c7b.mp4'                                      
+Animation 18: FadeOut(VGroup of 6 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 18: FadeOut(VGroup of 6 submobjects):  17%|█▋        | 1/6 [00:00<00:00,  9.95it/s]Animation 18: FadeOut(VGroup of 6 submobjects):  33%|███▎      | 2/6 [00:00<00:00,  9.58it/s]Animation 18: FadeOut(VGroup of 6 submobjects):  50%|█████     | 3/6 [00:00<00:00,  9.66it/s]Animation 18: FadeOut(VGroup of 6 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 10.50it/s]                                                                                             [11/11/26 19:10:55] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/8906                         
+                             1b9deb45b2dc79e8be34a3bb5c                         
+                             bb9b0e82cdd3e0026afd1275b2                         
+                             4b29ffba.mp4'                                      
+Animation 19: Create(VGroup of 6 submobjects):   0%|          | 0/18 [00:00<?, ?it/s]Animation 19: Create(VGroup of 6 submobjects):  22%|██▏       | 4/18 [00:00<00:00, 31.81it/s]Animation 19: Create(VGroup of 6 submobjects):  44%|████▍     | 8/18 [00:00<00:00, 33.59it/s]Animation 19: Create(VGroup of 6 submobjects):  67%|██████▋   | 12/18 [00:00<00:00, 35.22it/s]Animation 19: Create(VGroup of 6 submobjects):  89%|████████▉ | 16/18 [00:00<00:00, 33.96it/s]                                                                                              [11/11/26 19:10:57] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/d669                         
+                             ab7e190c9df8bdde417daee592                         
+                             6d1cc37896ce04a184540929bc                         
+                             006f0e59.mp4'                                      
+Animation 20: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: FadeIn(VGroup of 2 submobjects), etc.:  42%|████▏     | 5/12 [00:00<00:00, 42.66it/s]Animation 20: FadeIn(VGroup of 2 submobjects), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 42.85it/s]                                                                                                    [11/11/26 19:10:59] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/71b7                         
+                             c6043a804eada4d59f6c927e1b                         
+                             57ad65cde36d7ce53c313318d3                         
+                             10e7298a.mp4'                                      
+[11/11/26 19:11:01] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/ba7f                         
+                             a88489af1feace9a0ea5ac253e                         
+                             d7f5716a23956002a6f42ae751                         
+                             b5201469.mp4'                                      
+Animation 22: FadeOut(VGroup of 8 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]Animation 22: FadeOut(VGroup of 8 submobjects):  22%|██▏       | 2/9 [00:00<00:00, 19.57it/s]Animation 22: FadeOut(VGroup of 8 submobjects):  44%|████▍     | 4/9 [00:00<00:00, 19.34it/s]Animation 22: FadeOut(VGroup of 8 submobjects):  67%|██████▋   | 6/9 [00:00<00:00, 19.56it/s]Animation 22: FadeOut(VGroup of 8 submobjects):  89%|████████▉ | 8/9 [00:00<00:00, 19.51it/s]                                                                                             [11/11/26 19:11:03] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/5ea3                         
+                             6333b18a19f226dd0761d66b7e                         
+                             0e41d779823b3189206657f167                         
+                             78ee0540.mp4'                                      
+Animation 23: FadeOut(VGroup of 5 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 23: FadeOut(VGroup of 5 submobjects), etc.:  33%|███▎      | 4/12 [00:00<00:00, 35.19it/s]Animation 23: FadeOut(VGroup of 5 submobjects), etc.:  67%|██████▋   | 8/12 [00:00<00:00, 30.55it/s]Animation 23: FadeOut(VGroup of 5 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 30.93it/s]                                                                                                                         INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/1279                         
+                             21827671c9d010e030eded4280                         
+                             d7e96314ccdc8e0b314b069eab                         
+                             8d2e806b.mp4'                                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\varphi_u >                        
+                             0 \ \text{ exactly on }\                           
+                             \{X : u(X) <                                       
+                             u\}\special{dvisvgm:raw                            
+                             </g>} to                                           
+                             ../mediadirs/Strip/Tex/3ddf                        
+                             bf0d2268f62c.tex                                   
+Animation 24: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  17%|█▋        | 2/12 [00:00<00:00, 13.12it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  33%|███▎      | 4/12 [00:00<00:00, 12.55it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 12.68it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 8/12 [00:00<00:00, 11.78it/s]Animation 24: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 11.77it/s]Animation 24: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 11.93it/s]                                                                                              [11/11/26 19:11:06] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/e4ba                         
+                             a5391ea14e88c5544781cf5498                         
+                             7fff2abbc6eb430ec86e19809d                         
+                             ad8307e7.mp4'                                      
+[11/11/26 19:11:07] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/c433                         
+                             93156c3bc7f859e7f09e9d84f5                         
+                             2e19de94fd1a2e8c7ed643dfd9                         
+                             49b522ff.mp4'                                      
+Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):  33%|███▎      | 3/9 [00:00<00:00, 22.11it/s]Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):  67%|██████▋   | 6/9 [00:00<00:00, 17.70it/s]Animation 26: FadeIn(Text('walking along the axis  =  sliding the cutoff')):  89%|████████▉ | 8/9 [00:00<00:00, 16.92it/s]                                                                                                                          [11/11/26 19:11:09] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/741f                         
+                             9967733fc2d1c2261ca0396f68                         
+                             78505a1bb951280ad063106b04                         
+                             1e5c3b6f.mp4'                                      
+Animation 27: _MethodAnimation(ValueTracker):   0%|          | 0/60 [00:00<?, ?it/s]Animation 27: _MethodAnimation(ValueTracker):   3%|▎         | 2/60 [00:00<00:03, 15.95it/s]Animation 27: _MethodAnimation(ValueTracker):   7%|▋         | 4/60 [00:00<00:03, 14.29it/s]Animation 27: _MethodAnimation(ValueTracker):  10%|█         | 6/60 [00:00<00:04, 13.49it/s]Animation 27: _MethodAnimation(ValueTracker):  13%|█▎        | 8/60 [00:00<00:04, 12.52it/s]Animation 27: _MethodAnimation(ValueTracker):  17%|█▋        | 10/60 [00:00<00:03, 13.01it/s]Animation 27: _MethodAnimation(ValueTracker):  20%|██        | 12/60 [00:00<00:03, 12.63it/s]Animation 27: _MethodAnimation(ValueTracker):  23%|██▎       | 14/60 [00:01<00:03, 14.15it/s]Animation 27: _MethodAnimation(ValueTracker):  27%|██▋       | 16/60 [00:01<00:03, 14.27it/s]Animation 27: _MethodAnimation(ValueTracker):  30%|███       | 18/60 [00:01<00:02, 14.26it/s]Animation 27: _MethodAnimation(ValueTracker):  33%|███▎      | 20/60 [00:01<00:02, 14.68it/s]Animation 27: _MethodAnimation(ValueTracker):  37%|███▋      | 22/60 [00:01<00:02, 14.65it/s]Animation 27: _MethodAnimation(ValueTracker):  40%|████      | 24/60 [00:01<00:02, 15.19it/s]Animation 27: _MethodAnimation(ValueTracker):  43%|████▎     | 26/60 [00:01<00:02, 15.74it/s]Animation 27: _MethodAnimation(ValueTracker):  47%|████▋     | 28/60 [00:01<00:01, 16.26it/s]Animation 27: _MethodAnimation(ValueTracker):  50%|█████     | 30/60 [00:02<00:02, 14.84it/s]Animation 27: _MethodAnimation(ValueTracker):  53%|█████▎    | 32/60 [00:02<00:01, 15.71it/s]Animation 27: _MethodAnimation(ValueTracker):  57%|█████▋    | 34/60 [00:02<00:01, 15.96it/s]Animation 27: _MethodAnimation(ValueTracker):  60%|██████    | 36/60 [00:02<00:01, 16.29it/s]Animation 27: _MethodAnimation(ValueTracker):  63%|██████▎   | 38/60 [00:02<00:01, 14.61it/s]Animation 27: _MethodAnimation(ValueTracker):  67%|██████▋   | 40/60 [00:02<00:01, 15.12it/s]Animation 27: _MethodAnimation(ValueTracker):  70%|███████   | 42/60 [00:02<00:01, 15.37it/s]Animation 27: _MethodAnimation(ValueTracker):  73%|███████▎  | 44/60 [00:03<00:01, 14.49it/s]Animation 27: _MethodAnimation(ValueTracker):  77%|███████▋  | 46/60 [00:03<00:00, 15.59it/s]Animation 27: _MethodAnimation(ValueTracker):  80%|████████  | 48/60 [00:03<00:00, 16.43it/s]Animation 27: _MethodAnimation(ValueTracker):  83%|████████▎ | 50/60 [00:03<00:00, 16.90it/s]Animation 27: _MethodAnimation(ValueTracker):  87%|████████▋ | 52/60 [00:03<00:00, 17.33it/s]Animation 27: _MethodAnimation(ValueTracker):  90%|█████████ | 54/60 [00:03<00:00, 17.39it/s]Animation 27: _MethodAnimation(ValueTracker):  93%|█████████▎| 56/60 [00:03<00:00, 17.56it/s]Animation 27: _MethodAnimation(ValueTracker):  98%|█████████▊| 59/60 [00:03<00:00, 18.59it/s]                                                                                             [11/11/26 19:11:13] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/a085                         
+                             5a9096a474254f9d71ddf17c9d                         
+                             092ce5536816a49da651223a35                         
+                             44ea0d84.mp4'                                      
+Animation 28: _MethodAnimation(ValueTracker):   0%|          | 0/15 [00:00<?, ?it/s]Animation 28: _MethodAnimation(ValueTracker):  13%|█▎        | 2/15 [00:00<00:01, 12.35it/s]Animation 28: _MethodAnimation(ValueTracker):  27%|██▋       | 4/15 [00:00<00:00, 14.10it/s]Animation 28: _MethodAnimation(ValueTracker):  47%|████▋     | 7/15 [00:00<00:00, 17.82it/s]Animation 28: _MethodAnimation(ValueTracker):  67%|██████▋   | 10/15 [00:00<00:00, 20.17it/s]Animation 28: _MethodAnimation(ValueTracker):  87%|████████▋ | 13/15 [00:00<00:00, 20.98it/s]                                                                                             [11/11/26 19:11:15] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/64c9                         
+                             9953d516c161741bcf39e9ac66                         
+                             b881e700ef9111f6b4f69f40ac                         
+                             c9e83b65.mp4'                                      
+[11/11/26 19:11:16] INFO     Animation 29 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/7507                         
+                             38bccdfcdef81c2ed20cfc9bcc                         
+                             0a0571314f3078de8d5e2cf9c5                         
+                             26092c3e.mp4'                                      
+Animation 30: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 30: FadeOut(VGroup of 2 submobjects):  50%|█████     | 3/6 [00:00<00:00, 28.47it/s]Animation 30: FadeOut(VGroup of 2 submobjects): 100%|██████████| 6/6 [00:00<00:00, 27.98it/s]                                                                                             [11/11/26 19:11:17] INFO     Animation 30 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/78e2                         
+                             f199bc860b5d5b82eb689a6e2a                         
+                             d89ccf718f5887f70704d55a31                         
+                             020d1ad6.mp4'                                      
+Animation 31: _MethodAnimation(Arrow), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 31: _MethodAnimation(Arrow), etc.:  50%|█████     | 6/12 [00:00<00:00, 51.01it/s]Animation 31: _MethodAnimation(Arrow), etc.: 100%|██████████| 12/12 [00:00<00:00, 48.74it/s]                                                                                                                INFO     Animation 31 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/79f9                         
+                             be55fec86fde86fde1fab5d440                         
+                             0dbdc07ef78807273ba14792c1                         
+                             e3c49914.mp4'                                      
+Animation 32: FadeIn(Text('every arrow across the cutoff points INTO the lit side')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 32: FadeIn(Text('every arrow across the cutoff points INTO the lit side')):  44%|████▍     | 4/9 [00:00<00:00, 39.36it/s]Animation 32: FadeIn(Text('every arrow across the cutoff points INTO the lit side')):  89%|████████▉ | 8/9 [00:00<00:00, 34.68it/s]                                                                                                                                   [11/11/26 19:11:18] INFO     Animation 32 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/cf7d                         
+                             6eb2a935b21f5ae73765f64cd4                         
+                             a1015b7c994a3380f4490fa831                         
+                             6deffdb8.mp4'                                      
+Animation 33: GrowArrow(Arrow), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 33: GrowArrow(Arrow), etc.:  42%|████▏     | 5/12 [00:00<00:00, 40.93it/s]Animation 33: GrowArrow(Arrow), etc.:  83%|████████▎ | 10/12 [00:00<00:00, 33.97it/s]                                                                                     [11/11/26 19:11:19] INFO     Animation 33 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/c595                         
+                             cf1b8386850b6b0a663d475952                         
+                             385a720f78f50a4955cdf095c1                         
+                             ac1a28c1.mp4'                                      
+Animation 34: FadeIn(Text('an arrow leaving the lit side would break it')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 34: FadeIn(Text('an arrow leaving the lit side would break it')):  22%|██▏       | 2/9 [00:00<00:00, 12.71it/s]Animation 34: FadeIn(Text('an arrow leaving the lit side would break it')):  44%|████▍     | 4/9 [00:00<00:00, 14.87it/s]Animation 34: FadeIn(Text('an arrow leaving the lit side would break it')):  67%|██████▋   | 6/9 [00:00<00:00, 16.32it/s]Animation 34: FadeIn(Text('an arrow leaving the lit side would break it')):  89%|████████▉ | 8/9 [00:00<00:00, 16.19it/s]                                                                                                                         [11/11/26 19:11:21] INFO     Animation 34 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/45c3                         
+                             15c0d6cfcdad5daef3f14ceb79                         
+                             653d888b0f4fbede763d3220af                         
+                             d6aaec6e.mp4'                                      
+[11/11/26 19:11:22] INFO     Animation 35 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/58da                         
+                             cae18655097f8d32873186cc7c                         
+                             6037bf8d803ab1551faee5f4ef                         
+                             507d96b5.mp4'                                      
+Animation 36: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 36: FadeOut(VGroup of 3 submobjects):  33%|███▎      | 2/6 [00:00<00:00, 15.65it/s]Animation 36: FadeOut(VGroup of 3 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 19.26it/s]                                                                                             [11/11/26 19:11:23] INFO     Animation 36 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/fa61                         
+                             7254e9cd1ce635ef357fb85d92                         
+                             4fc86ac9f70b1f121128d894c6                         
+                             7c3b50bf.mp4'                                      
+Animation 37: Create(VGroup of 3 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 37: Create(VGroup of 3 submobjects):  17%|█▋        | 2/12 [00:00<00:00, 15.52it/s]Animation 37: Create(VGroup of 3 submobjects):  33%|███▎      | 4/12 [00:00<00:00, 15.16it/s]Animation 37: Create(VGroup of 3 submobjects):  50%|█████     | 6/12 [00:00<00:00, 15.42it/s]Animation 37: Create(VGroup of 3 submobjects):  67%|██████▋   | 8/12 [00:00<00:00, 15.28it/s]Animation 37: Create(VGroup of 3 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 16.51it/s]Animation 37: Create(VGroup of 3 submobjects): 100%|██████████| 12/12 [00:00<00:00, 17.28it/s]                                                                                              [11/11/26 19:11:24] INFO     Animation 37 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/7077                         
+                             214572a2b6c2610bb39264f128                         
+                             6828ba4c0d09fe6d473be18f33                         
+                             4c4cf1ba.mp4'                                      
+Animation 38: FadeIn(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 38: FadeIn(VGroup of 3 submobjects):  20%|██        | 3/15 [00:00<00:00, 23.42it/s]Animation 38: FadeIn(VGroup of 3 submobjects):  40%|████      | 6/15 [00:00<00:00, 22.78it/s]Animation 38: FadeIn(VGroup of 3 submobjects):  60%|██████    | 9/15 [00:00<00:00, 22.29it/s]Animation 38: FadeIn(VGroup of 3 submobjects):  80%|████████  | 12/15 [00:00<00:00, 20.60it/s]Animation 38: FadeIn(VGroup of 3 submobjects): 100%|██████████| 15/15 [00:00<00:00, 20.73it/s]                                                                                              [11/11/26 19:11:27] INFO     Animation 38 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/f310                         
+                             23be98d13555ce623401858188                         
+                             b76ec220128516f70214af806d                         
+                             a962032e.mp4'                                      
+[11/11/26 19:11:28] INFO     Animation 39 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/07f9                         
+                             259c0579789c334f285d71fd06                         
+                             5f77e4747a3261ea5739b79193                         
+                             daf06afe.mp4'                                      
+Animation 40: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 40: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 15.45it/s]Animation 40: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 14.89it/s]Animation 40: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 15.04it/s]Animation 40: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 15.06it/s]                                                                           [11/11/26 19:11:30] INFO     Animation 40 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/part                         
+                             ial_movie_files/Strip/8555                         
+                             e1ad721c6e56d68384b06751da                         
+                             b569eff8a5a616e6764f5cf934                         
+                             021d97df.mp4'                                      
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+[11/11/26 19:11:33] WARNING  Some options were not      scene_file_writer.py:944
+                             used: {'shortest': '1',                            
+                             'metadata':                                        
+                             'comment=Rendered with                             
+                             Manim Community v0.22.1'}                          
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/St                         
+                             rip/videos/ch4/480p15/Stri                         
+                             p.mp4'                                             
+                                                                                
+                    INFO     Rendered Strip                       manager.py:226
+                             Played 41 animations                               
+EXIT 0
