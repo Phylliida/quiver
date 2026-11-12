@@ -1,4 +1,6 @@
-Traceback (most recent call last):
-  File "/home/bepis/math/quiver-mutation/docs/moonshots/window/code/t3_cand_check.py", line 4, in <module>
-    import mutation_acyclic as M
-ModuleNotFoundError: No module named 'mutation_acyclic'
+(0, 2, 2, 0, 0, 1, 1, 1, 1, 1) M 19 bb 28 0.19 brute 28 1.65 OK
+(1, 0, 1, 1, 1, 0, 2, 2, 1, 1) M 30 bb 32 0.59 brute 32 10.39 OK
+(0, 0, 0, 1, 2, 0, 2, 2, 2, 2) M 53 bb 96 2.25 brute 96 115.68 OK
+(2, 0, 1, 0, 0, 2, 1, 2, 0, 2) M 26 bb 50 0.42 brute 50 5.83 OK
+(1, 2, 1, 2, 1, 0, 2, 0, 0, 1) M 24 bb 36 0.34 brute 36 4.34 OK
+(1, 1, 2, 0, 2, 0, 1, 0, 1, 2) M 20 bb 66 0.23 brute 66 2.11 OK

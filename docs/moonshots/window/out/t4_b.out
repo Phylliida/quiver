@@ -1,0 +1,9 @@
+trials 4923
+n=3 L in [0,10): count 721  median 0.000  p99 2.000  max 2.000
+n=3 L in [10,20): count 787  median 0.000  p99 1.000  max 2.000
+n=3 L in [20,30): count 479  median 0.000  p99 1.000  max 2.000
+n=4 L in [0,10): count 1074  median 0.000  p99 1.196  max 3.000
+n=4 L in [10,20): count 1178  median 0.000  p99 1.190  max 3.000
+n=4 L in [20,30): count 684  median 0.000  p99 0.750  max 2.000
+worst n=3 (2.0, (0, 2, 1), [2, 1, 2, 0], 0, 3)
+worst n=4 (3.0, (1, 0, 2, 1, 0, 0), [0, 3, 1, 2, 1, 2, 3, 2, 1, 0, 3, 1], 1, 3)

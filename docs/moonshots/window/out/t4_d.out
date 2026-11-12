@@ -1,0 +1,13 @@
+progress 0 {3: -0.619}
+Traceback (most recent call last):
+  File "/home/bepis/math/quiver-mutation/docs/moonshots/window/code/t4_uspread.py", line 51, in <module>
+    B0 = dlib.rand_acyclic(n, W, rng); P = perron(B0)
+                                           ^^^^^^^^^^
+  File "/home/bepis/math/quiver-mutation/docs/moonshots/window/code/t4_uspread.py", line 13, in perron
+    A = mp.matrix(c); E, ER = mp.eig(A)
+                              ^^^^^^^^^
+  File "/home/bepis/.venv/lib/python3.12/site-packages/mpmath/matrices/eigen.py", line 762, in eig
+    hessenberg_qr(ctx, A, Q)
+  File "/home/bepis/.venv/lib/python3.12/site-packages/mpmath/matrices/eigen.py", line 488, in hessenberg_qr
+    raise RuntimeError("qr: failed to converge after %d steps" % its)
+RuntimeError: qr: failed to converge after 121 steps

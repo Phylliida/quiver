@@ -24,7 +24,7 @@ def targets(fg):
     """one target x per good interval: midpoint (bounded) or extreme breakpoint +- 0.5 (tails)."""
     out = []
     for lo, hi in fg.intervals:
-        if lo == -mp.inf and hi == mp.inf: out.append(mp.mpf(0))
+        if lo == -mp.inf and hi == mp.inf: out.append(mp.mpf('0.37'))
         elif lo == -mp.inf: out.append(hi - mp.mpf(0.5))
         elif hi == mp.inf: out.append(lo + mp.mpf(0.5))
         else: out.append((lo + hi) / 2)
@@ -68,9 +68,9 @@ def task_file(u):
     return dict(u=u, n=len(B), recs=analyze(B), sec=round(time.time() - t, 2))
 
 def task_rand(args):
-    n, W, L, seed = args
+    n, W, L, seed = args[:4]; pe = args[4] if len(args) > 4 else 0.8
     rng = random.Random(seed)
-    B0 = dlib.rand_acyclic(n, W, rng); B, C, path = dlib.random_seed(B0, L, rng)
+    B0 = dlib.rand_acyclic(n, W, rng, p=pe); B, C, path = dlib.random_seed(B0, L, rng)
     if not M.is_connected(B) or M.is_acyclic(B): return dict(seed=seed, skip=True)
     if len(str(max(abs(x) for r in B for x in r))) > 15: return dict(seed=seed, skip=True)
     dlib.set_precision(B, C); mp.mp.dps = max(mp.mp.dps, 60)
@@ -92,12 +92,18 @@ if __name__ == '__main__':
             if len(M.components(B)) > 1 or M.is_acyclic(B): continue
             us.append(rec['u'])
         tasks, fn = us, task_file
+    elif sys.argv[2] == 'rands':
+        seed0, nt = int(sys.argv[3]), int(sys.argv[4]); rng = random.Random(seed0); tasks = []
+        for t in range(nt):
+            n = rng.choice([5, 6, 7]); W = rng.choice([1, 2]); L = rng.choice([4, 6, 8, 10, 12])
+            tasks.append((n, W, L, seed0 * 100000 + t, 0.35))
+        fn = task_rand
     else:
         seed0, nt = int(sys.argv[3]), int(sys.argv[4]); rng = random.Random(seed0); tasks = []
         for t in range(nt):
             n = rng.choice([3, 4, 4, 5, 5, 6]); W = rng.choice([1, 2, 3]); L = rng.choice([2, 4, 6, 8, 10, 12, 15])
             tasks.append((n, W, L, seed0 * 100000 + t))
         fn = task_rand
-    with Pool(6) as pool, open(out, 'w') as f:
+    with Pool(int(__import__('os').environ.get('NPROC', '6'))) as pool, open(out, 'w') as f:
         for rec in pool.imap_unordered(fn, tasks, chunksize=1):
             f.write(json.dumps(rec) + '\n'); f.flush()

@@ -1,6 +1,6 @@
 """T3: cross-check candidates.py (B&B on exact Markov formula) against brute force over sum b^2 <= M."""
 import sys, time, random
-sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/moonshots/window/code')
+sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/moonshots/window/code'); sys.path.insert(0, '/home/bepis/math/quiver-mutation')
 import mutation_acyclic as M
 from candidates import candidates, det_int, fval, coxpoly
 

@@ -1,0 +1,294 @@
+{"seed": [-6, -6, -6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -6, -6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -6, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -6, -5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -6, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -6, -3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -6, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -6, -4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -6, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -6, -2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, -5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, -6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, -6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, -3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, -2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -6, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, -6, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, -5, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 11, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -11, 1], "worstM": 11, "byM": [[6, 0], [11, 1]]}
+{"seed": [-6, -5, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, 6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, 6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -5, -4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, -6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, -6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, -4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, -3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, -5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -5, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 11, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-11, 5, -1], "worstM": 11, "byM": [[6, 0], [11, 1]]}
+{"seed": [-6, -4, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, -2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, -4, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -4, 6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-10, 4, -1], "worstM": 10, "byM": [[6, 0], [10, 1]]}
+{"seed": [-6, -3, -6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, -6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, -5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -6, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 12, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -12, 1], "worstM": 12, "byM": [[6, 0], [12, 1]]}
+{"seed": [-6, -3, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, -3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -4, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -10, 1], "worstM": 10, "byM": [[6, 0], [10, 1]]}
+{"seed": [-6, -3, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, -4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, -2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, -3, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, -6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, -6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, 6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, 6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -3, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-9, 3, -1], "worstM": 9, "byM": [[6, 0], [9, 1]]}
+{"seed": [-6, -3, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -9, 1], "worstM": 9, "byM": [[6, 0], [9, 1]]}
+{"seed": [-6, -3, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -3, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, -5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, -4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, -3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, -2, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, -2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, 6], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, -2, 6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -2, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -8, 1], "worstM": 8, "byM": [[6, 0], [8, 1]]}
+{"seed": [-6, -2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-8, 2, -1], "worstM": 8, "byM": [[6, 0], [8, 1]]}
+{"seed": [-6, -1, -3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [9, -1, 3], "worstM": 9, "byM": [[6, 0], [9, 1]]}
+{"seed": [-6, -1, -2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [8, -1, 2], "worstM": 8, "byM": [[6, 0], [8, 1]]}
+{"seed": [-6, -1, -4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [10, -1, 4], "worstM": 10, "byM": [[6, 0], [10, 1]]}
+{"seed": [-6, -1, -5], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 11, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [11, -1, 5], "worstM": 11, "byM": [[6, 0], [11, 1]]}
+{"seed": [-6, -1, -6], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 12, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [12, -1, 6], "worstM": 12, "byM": [[6, 0], [12, 1]]}
+{"seed": [-6, -1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-8, 1, -2], "worstM": 8, "byM": [[6, 0], [8, 1]]}
+{"seed": [-6, -1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-6, 1, -6], "worstM": 6, "byM": [[6, 1]]}
+{"seed": [-6, -1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-9, 1, -3], "worstM": 9, "byM": [[6, 0], [9, 1]]}
+{"seed": [-6, 0, -6], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, -6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -1, 4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-10, 1, -4], "worstM": 10, "byM": [[6, 0], [10, 1]]}
+{"seed": [-6, 0, -4], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, -4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 0, -5], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, -5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -1, 5], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 11, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-11, 1, -5], "worstM": 11, "byM": [[6, 0], [11, 1]]}
+{"seed": [-6, 0, -3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, -3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 0, -2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, -2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -1, 6], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 12, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-12, 1, -6], "worstM": 12, "byM": [[6, 0], [12, 1]]}
+{"seed": [-6, 0, 3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 0, 4], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 0, 2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 0, -1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -6, 1], "worstM": 6, "byM": [[6, 1]]}
+{"seed": [-6, -1, -1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 7, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [6, -7, 1], "worstM": 7, "byM": [[6, 0], [7, 1]]}
+{"seed": [-6, 0, 6], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, 6], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 0, 5], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 0, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, -1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 7, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [-7, 1, -1], "worstM": 7, "byM": [[6, 0], [7, 1]]}
+{"seed": [-6, 0, 1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-6, 6, -1], "worstM": 6, "byM": [[6, 1]]}
+{"seed": [-6, 1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 6], "worstM": 6, "byM": [[6, 1]]}
+{"seed": [-6, 1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 8], "worstM": 8, "byM": [[6, 0], [8, 1]]}
+{"seed": [-6, 2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 2, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 2, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 1, 4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 10], "worstM": 10, "byM": [[6, 0], [10, 1]]}
+{"seed": [-6, 1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 9], "worstM": 9, "byM": [[6, 0], [9, 1]]}
+{"seed": [-6, 2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 2, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 2, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 2, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 2, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 2, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 3, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 3, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 3, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 1, 5], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 11, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 11], "worstM": 11, "byM": [[6, 0], [11, 1]]}
+{"seed": [-6, 3, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 3, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 3, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 3, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 3, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 3, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [8, -2, 1], "worstM": 8, "byM": [[6, 0], [8, 1]]}
+{"seed": [-6, 4, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 4, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 4, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 4, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 4, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 4, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 3, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [9, -3, 1], "worstM": 9, "byM": [[6, 0], [9, 1]]}
+{"seed": [-6, 4, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 4, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 5, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 6, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-6, 5, 0], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 5, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 5, 2], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 4, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 4, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 5, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 5, 3], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 5, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 5, 4], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-6, 5, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 6, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-6, 5, 5], "worstM": 6, "byM": [[6, 0]]}
+{"seed": [-5, -5, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -5, -5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-6, 4, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [10, -4, 1], "worstM": 10, "byM": [[6, 0], [10, 1]]}
+{"seed": [-5, -5, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -5, -3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -5, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -5, -2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -5, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -5, -4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-6, 5, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 11, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [11, -5, 1], "worstM": 11, "byM": [[6, 0], [11, 1]]}
+{"seed": [-6, 1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 7, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [6, -1, 7], "worstM": 7, "byM": [[6, 0], [7, 1]]}
+{"seed": [-5, -5, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, -5, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, -4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, -3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -5, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -10, 1], "worstM": 10, "byM": [[5, 0], [10, 1]]}
+{"seed": [-5, -4, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, -5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, -4, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, -2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, -5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, -4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -4, 5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, -2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, -3, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, -3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -4, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-9, 4, -1], "worstM": 9, "byM": [[5, 0], [9, 1]]}
+{"seed": [-5, -4, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -9, 1], "worstM": 9, "byM": [[5, 0], [9, 1]]}
+{"seed": [-5, -3, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -8, 1], "worstM": 8, "byM": [[5, 0], [8, 1]]}
+{"seed": [-5, -3, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, -4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, -5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, -5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, -2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -3, 5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, -3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -3, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-8, 3, -1], "worstM": 8, "byM": [[5, 0], [8, 1]]}
+{"seed": [-5, -2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, -2, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, 5], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, 5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-7, 2, -1], "worstM": 7, "byM": [[5, 0], [7, 1]]}
+{"seed": [-5, -2, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -7, 1], "worstM": 7, "byM": [[5, 0], [7, 1]]}
+{"seed": [-5, -2, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, -2, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -1, -5], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [10, -1, 5], "worstM": 10, "byM": [[5, 0], [10, 1]]}
+{"seed": [-5, -1, -4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [9, -1, 4], "worstM": 9, "byM": [[5, 0], [9, 1]]}
+{"seed": [-5, -1, -3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [8, -1, 3], "worstM": 8, "byM": [[5, 0], [8, 1]]}
+{"seed": [-5, -1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-5, 1, -5], "worstM": 5, "byM": [[5, 1]]}
+{"seed": [-5, -1, -2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [7, -1, 2], "worstM": 7, "byM": [[5, 0], [7, 1]]}
+{"seed": [-5, 0, -5], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, -5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-8, 1, -3], "worstM": 8, "byM": [[5, 0], [8, 1]]}
+{"seed": [-5, -1, 4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-9, 1, -4], "worstM": 9, "byM": [[5, 0], [9, 1]]}
+{"seed": [-5, 0, -3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, -3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 0, -2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, -2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -1, 5], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 10, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-10, 1, -5], "worstM": 10, "byM": [[5, 0], [10, 1]]}
+{"seed": [-5, 0, -4], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, -4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-7, 1, -2], "worstM": 7, "byM": [[5, 0], [7, 1]]}
+{"seed": [-5, 0, 2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 0, 3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 0, -1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -5, 1], "worstM": 5, "byM": [[5, 1]]}
+{"seed": [-5, 0, 1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-5, 5, -1], "worstM": 5, "byM": [[5, 1]]}
+{"seed": [-5, 0, 4], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 0, 5], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 0, 5], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -1, -1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 6, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [5, -6, 1], "worstM": 6, "byM": [[5, 0], [6, 1]]}
+{"seed": [-5, 1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -1, 5], "worstM": 5, "byM": [[5, 1]]}
+{"seed": [-5, 1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -1, 7], "worstM": 7, "byM": [[5, 0], [7, 1]]}
+{"seed": [-5, 2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 2, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -1, 8], "worstM": 8, "byM": [[5, 0], [8, 1]]}
+{"seed": [-5, 2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 2, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [7, -2, 1], "worstM": 7, "byM": [[5, 0], [7, 1]]}
+{"seed": [-5, 2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 2, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 1, 4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -1, 9], "worstM": 9, "byM": [[5, 0], [9, 1]]}
+{"seed": [-5, 3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 3, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 2, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 2, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 3, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 3, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 3, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 3, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 4, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 5, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-5, 4, 0], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, -1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 6, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [-6, 1, -1], "worstM": 6, "byM": [[5, 0], [6, 1]]}
+{"seed": [-5, 4, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 4, 2], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 4, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 4, 3], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 3, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 3, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 4, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 5, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-5, 4, 4], "worstM": 5, "byM": [[5, 0]]}
+{"seed": [-5, 4, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 9, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [9, -4, 1], "worstM": 9, "byM": [[5, 0], [9, 1]]}
+{"seed": [-5, 3, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [8, -3, 1], "worstM": 8, "byM": [[5, 0], [8, 1]]}
+{"seed": [-4, -4, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -4, -3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-5, 1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 6, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [5, -1, 6], "worstM": 6, "byM": [[5, 0], [6, 1]]}
+{"seed": [-4, -4, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -4, -2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -4, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, -4, 0], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -4, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -4, -4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -3, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -3, -4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -3, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -3, -2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, -3, 0], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -3, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -3, -3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -3, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -3, 3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -3, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -3, 4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, -4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -2, -4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -4, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -8, 1], "worstM": 8, "byM": [[4, 0], [8, 1]]}
+{"seed": [-4, -3, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-7, 3, -1], "worstM": 7, "byM": [[4, 0], [7, 1]]}
+{"seed": [-4, -3, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -7, 1], "worstM": 7, "byM": [[4, 0], [7, 1]]}
+{"seed": [-4, -2, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -2, -2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -2, -3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, -2, 0], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -2, 2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -2, 3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, 4], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -2, 4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -2, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -6, 1], "worstM": 6, "byM": [[4, 0], [6, 1]]}
+{"seed": [-4, -1, -3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [7, -1, 3], "worstM": 7, "byM": [[4, 0], [7, 1]]}
+{"seed": [-4, -2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-6, 2, -1], "worstM": 6, "byM": [[4, 0], [6, 1]]}
+{"seed": [-4, -1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-4, 1, -4], "worstM": 4, "byM": [[4, 1]]}
+{"seed": [-4, -3, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, -3, 2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -1, -2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 2], "worstM": 6, "byM": [[4, 0], [6, 1]]}
+{"seed": [-4, -1, -4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [8, -1, 4], "worstM": 8, "byM": [[4, 0], [8, 1]]}
+{"seed": [-4, -1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-6, 1, -2], "worstM": 6, "byM": [[4, 0], [6, 1]]}
+{"seed": [-4, 0, -3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 0, -3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 0, -4], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 0, -4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -1, 4], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 8, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-8, 1, -4], "worstM": 8, "byM": [[4, 0], [8, 1]]}
+{"seed": [-4, 0, -2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 0, -2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, -1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-7, 1, -3], "worstM": 7, "byM": [[4, 0], [7, 1]]}
+{"seed": [-4, 0, 3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 0, 3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 0, -1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -4, 1], "worstM": 4, "byM": [[4, 1]]}
+{"seed": [-4, 0, 2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 0, 2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 0, 4], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 0, 4], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 0, 1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-4, 4, -1], "worstM": 4, "byM": [[4, 1]]}
+{"seed": [-4, -1, -1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 5, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [4, -5, 1], "worstM": 5, "byM": [[4, 0], [5, 1]]}
+{"seed": [-4, 1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -1, 4], "worstM": 4, "byM": [[4, 1]]}
+{"seed": [-4, -1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 5, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [-5, 1, -1], "worstM": 5, "byM": [[4, 0], [5, 1]]}
+{"seed": [-4, 2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, 2, 2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 2, 0], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, 2, 3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -2, 1], "worstM": 6, "byM": [[4, 0], [6, 1]]}
+{"seed": [-4, 3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 4, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-4, 3, 0], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -1, 6], "worstM": 6, "byM": [[4, 0], [6, 1]]}
+{"seed": [-4, 3, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, 3, 3], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-4, 3, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 4, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-4, 3, 2], "worstM": 4, "byM": [[4, 0]]}
+{"seed": [-3, -3, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, -3, -3], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-4, 3, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [7, -3, 1], "worstM": 7, "byM": [[4, 0], [7, 1]]}
+{"seed": [-3, -3, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, -3, 0], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, -3, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, -3, -2], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, -2, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, -2, -2], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, -2, -3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, -2, -3], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, -2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, -2, 0], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, -2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, -2, 2], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-4, 1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 5, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [4, -1, 5], "worstM": 5, "byM": [[4, 0], [5, 1]]}
+{"seed": [-3, -2, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [3, -5, 1], "worstM": 5, "byM": [[3, 0], [5, 1]]}
+{"seed": [-4, 1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 7, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -1, 7], "worstM": 7, "byM": [[4, 0], [7, 1]]}
+{"seed": [-3, -3, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [3, -6, 1], "worstM": 6, "byM": [[3, 0], [6, 1]]}
+{"seed": [-3, -2, 3], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, -2, 3], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, -2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-5, 2, -1], "worstM": 5, "byM": [[3, 0], [5, 1]]}
+{"seed": [-3, -1, -3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [6, -1, 3], "worstM": 6, "byM": [[3, 0], [6, 1]]}
+{"seed": [-3, -1, -2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -1, 2], "worstM": 5, "byM": [[3, 0], [5, 1]]}
+{"seed": [-3, -1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 3, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-3, 1, -3], "worstM": 3, "byM": [[3, 1]]}
+{"seed": [-3, 0, -2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, 0, -2], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, 0, -3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, 0, -3], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, 0, 2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, 0, 2], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, 0, 1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 3, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-3, 3, -1], "worstM": 3, "byM": [[3, 1]]}
+{"seed": [-3, 0, 3], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, 0, 3], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, 0, -1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 3, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [3, -3, 1], "worstM": 3, "byM": [[3, 1]]}
+{"seed": [-3, -1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-5, 1, -2], "worstM": 5, "byM": [[3, 0], [5, 1]]}
+{"seed": [-3, -1, 3], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 6, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-6, 1, -3], "worstM": 6, "byM": [[3, 0], [6, 1]]}
+{"seed": [-3, 1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 3, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [3, -1, 3], "worstM": 3, "byM": [[3, 1]]}
+{"seed": [-3, -1, -1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 4, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [3, -4, 1], "worstM": 4, "byM": [[3, 0], [4, 1]]}
+{"seed": [-3, 2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 3, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-3, 2, 0], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-3, 1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [3, -1, 5], "worstM": 5, "byM": [[3, 0], [5, 1]]}
+{"seed": [-2, -2, 0], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 2, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-2, -2, 0], "worstM": 2, "byM": [[2, 0]]}
+{"seed": [-3, 2, 2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 3, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-3, 2, 2], "worstM": 3, "byM": [[3, 0]]}
+{"seed": [-2, -2, -2], "finite": true, "size": 3, "n_acyclic": 3, "maxM": 2, "maxdist": 0, "cnt": [3, 3, 3], "cap": 180, "worst": [-2, -2, -2], "worstM": 2, "byM": [[2, 0]]}
+{"seed": [-2, -2, -1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [2, -4, 1], "worstM": 4, "byM": [[2, 0], [4, 1]]}
+{"seed": [-3, 2, 1], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 5, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [5, -2, 1], "worstM": 5, "byM": [[3, 0], [5, 1]]}
+{"seed": [-2, -1, -2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [4, -1, 2], "worstM": 4, "byM": [[2, 0], [4, 1]]}
+{"seed": [-3, -1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 4, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [-4, 1, -1], "worstM": 4, "byM": [[3, 0], [4, 1]]}
+{"seed": [-2, -1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 2, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-2, 1, -2], "worstM": 2, "byM": [[2, 1]]}
+{"seed": [-3, 1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 4, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [3, -1, 4], "worstM": 4, "byM": [[3, 0], [4, 1]]}
+{"seed": [-2, 0, -2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 2, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-2, 0, -2], "worstM": 2, "byM": [[2, 0]]}
+{"seed": [-2, -1, 2], "finite": true, "size": 10, "n_acyclic": 6, "maxM": 4, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-4, 1, -2], "worstM": 4, "byM": [[2, 0], [4, 1]]}
+{"seed": [-2, 0, -1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 2, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [2, -2, 1], "worstM": 2, "byM": [[2, 1]]}
+{"seed": [-2, 0, 2], "finite": true, "size": 4, "n_acyclic": 4, "maxM": 2, "maxdist": 0, "cnt": [4, 4, 4], "cap": 180, "worst": [-2, 0, 2], "worstM": 2, "byM": [[2, 0]]}
+{"seed": [-2, 1, 0], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 2, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [2, -1, 2], "worstM": 2, "byM": [[2, 1]]}
+{"seed": [-2, 0, 1], "finite": true, "size": 10, "n_acyclic": 8, "maxM": 2, "maxdist": 1, "cnt": [10, 10, 10], "cap": 180, "worst": [-2, 2, -1], "worstM": 2, "byM": [[2, 1]]}
+{"seed": [-1, -1, -1], "finite": true, "size": 12, "n_acyclic": 6, "maxM": 2, "maxdist": 1, "cnt": [12, 12, 12], "cap": 180, "worst": [1, -2, 1], "worstM": 2, "byM": [[1, 0], [2, 1]]}
+{"seed": [-2, -1, -1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 3, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [2, -3, 1], "worstM": 3, "byM": [[2, 0], [3, 1]]}
+{"seed": [-1, -1, 0], "finite": true, "size": 14, "n_acyclic": 12, "maxM": 1, "maxdist": 1, "cnt": [14, 14, 14], "cap": 180, "worst": [-1, 1, -1], "worstM": 1, "byM": [[1, 1]]}
+{"seed": [-2, -1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 3, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [-3, 1, -1], "worstM": 3, "byM": [[2, 0], [3, 1]]}
+{"seed": [-1, 0, 1], "finite": true, "size": 14, "n_acyclic": 12, "maxM": 1, "maxdist": 1, "cnt": [14, 14, 14], "cap": 180, "worst": [-1, 1, -1], "worstM": 1, "byM": [[1, 1]]}
+{"seed": [-1, 0, -1], "finite": true, "size": 14, "n_acyclic": 12, "maxM": 1, "maxdist": 1, "cnt": [14, 14, 14], "cap": 180, "worst": [1, -1, 1], "worstM": 1, "byM": [[1, 1]]}
+{"seed": [-2, 1, 1], "finite": true, "size": 36, "n_acyclic": 18, "maxM": 3, "maxdist": 1, "cnt": [36, 36, 36], "cap": 180, "worst": [2, -1, 3], "worstM": 3, "byM": [[2, 0], [3, 1]]}
