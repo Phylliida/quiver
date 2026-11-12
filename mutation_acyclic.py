@@ -870,18 +870,45 @@ def verify_certificate(B, cert):
 # finite type, caps, main entry points
 # ======================================================================================================================
 
+def canonical_form(B):
+    """a canonical form of the quiver B under relabelling: colour refinement (by colours and arrow weights of the
+    neighbours) plus individualization of the first non-singleton cell, minimised over the branches (a small
+    version of the method of nauty). Equal for isomorphic quivers, distinct otherwise."""
+    n = len(B)
+    def refine(col):
+        while True:
+            sig = [(col[v], tuple(sorted((col[w], B[v][w]) for w in range(n) if B[v][w]))) for v in range(n)]
+            rank = {x: i for i, x in enumerate(sorted(set(sig)))}
+            new = [rank[x] for x in sig]
+            if len(set(new)) == len(set(col)): return new
+            col = new
+    best = [None]
+    def search(col):
+        col = refine(col)
+        if len(set(col)) == n:
+            order = sorted(range(n), key=lambda v: col[v])
+            t = tuple(B[order[i]][order[j]] for i in range(n) for j in range(i + 1, n))
+            if best[0] is None or t < best[0]: best[0] = t
+            return
+        c = min(x for x in set(col) if col.count(x) > 1)
+        for v in [v for v in range(n) if col[v] == c]:
+            search([2 * x + (1 if (x > c or (x == c and w != v)) else 0) for w, x in enumerate(col)])
+    search([0] * n)
+    return best[0]
+
 def finite_search(B):
-    """breadth-first search over the quivers with all |b_ij| <= 2 that are mutation equivalent to B through such
-    quivers (a finite set). -> (path, acyclic quiver) or None. Complete for finite mutation type (FST)."""
-    n = len(B); key = canonical if n <= 6 else (lambda X: tuple(map(tuple, X)))
-    seen = {key(B)}; dq = deque([(B, [])])
+    """breadth-first search, up to isomorphism, over the quivers with all |b_ij| <= 2 that are mutation equivalent
+    to B through such quivers (a finite set). -> (path, acyclic quiver) or None. Complete for finite mutation type
+    (FST): acyclicity is invariant under relabelling, and mutations of isomorphic quivers are isomorphic."""
+    n = len(B)
+    seen = {canonical_form(B)}; dq = deque([(B, [])])
     while dq:
         X, path = dq.popleft()
         if is_acyclic(X): return path, X
         for k in range(n):
             Y = mutate(X, k)
             if max(abs(x) for r in Y for x in r) > 2: continue
-            ky = key(Y)
+            ky = canonical_form(Y)
             if ky not in seen: seen.add(ky); dq.append((Y, path + [k]))
     return None
 
