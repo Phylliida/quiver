@@ -95,9 +95,18 @@ It always returns YES or NO; the guarantees are in Remark `rem:auto`. The pipeli
 - On tails with n = 15 (12288 classes), selection takes 0.2 s against 175 s for G-pruning.
 - It would also replace the sketched τ-shift lemma, giving Theorem B modulo Theorem M and Lemma D.
 
-## Still running when written
-- **geo moonshot:** auditing Theorem K and trying to prove G / SK in general.
-- **audit2:** an independent audit of the selection proofs, Lemma D first.
+**Geo moonshot (`docs/moonshots/geo/REPORT.md`):**
+- Theorem K, Lemma D1 and Lemma WF were independently audited: CORRECT, with 4 small fixes.
+- **PROVED: Conjecture G holds for every quiver within distance 3 of an acyclic quiver** (Lemma D2 / Theorem G3); G″ and SK(1) hold for d ≤ 2.
+- Lemma T1 (cluster category): the vertices never used by a geodesic span an acyclic subquiver.
+- Conjecture H implies G″, which implies G, which implies MH. "D3" (H for words of length 3) would give G at d ≤ 4.
+- 0 counterexamples to H on exact rank-4 balls (d = 3, 4) and about 1 M random geodesic words.
+- In the bound d ≤ C(n)(M+1), the constant C(n) must grow with n.
+
+**Interruption:** both agents were cut off once by the weekly usage limit (it reset at 11:00) and were resumed from their notes.
+
+## Still running when written (11:30)
+- **audit2:** an independent audit of the selection proofs, Lemma D first. No new agents were started after it, to save usage.
 
 ## Open questions and next steps
 1. Prove MH. That would give a complete combinatorial algorithm with a much better bound.
