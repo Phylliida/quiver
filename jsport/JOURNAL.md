@@ -33,3 +33,8 @@ make 'auto' the default there, switch quiver3.html's JS fallback to 'auto', test
   Python's path + [k]). JS now keeps parent-linked paths (identical output); k=30000 tail 3: 5 s, 400 MB.
 - quiver3.html: JS fallback runs 'auto'; maOrders() (?maorders=all|proper, window.MA_ORDERS) for 'all'; slow warning
   only with 'all'; progress line shows descent steps. CRLF line endings preserved (file is CRLF!).
+- big set (triangle (2,k,k+2)+path, k=1e3..1e4, late filters reached; rank-8 NO with heavy zero tests): exact; Python
+  63.5 s vs JS 7.6 s. all_* sets (orders 'all', JS ExactOrder now shares the spectral cache like Python): exact.
+- Headless Chromium (chromium 151, ports 9444/8876, servers stopped afterwards): jsport/cdp_quiver3_js.js, 21 checks
+  ALL PASS (log in ref/cdp_quiver3_js.log). Note: for a 500-mutation certificate the page needs ~11 s after the solver's
+  0.07 s (page-side plan/mutation-graph rendering; same for the WASM engine).
