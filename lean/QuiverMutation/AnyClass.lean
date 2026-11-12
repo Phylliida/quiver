@@ -104,7 +104,7 @@ theorem rot_gram {m : ℕ} {C : Mat (m + 1)} (hC : IsSkew C) :
     rw [hUpq]; ring
 
 /-- Transport data survive a rotation of the order. -/
-theorem IsTransport.rotate {B : Mat (m + 1)} (hskew : IsSkew B) (hup : UpperLabelled B)
+theorem IsTransport.rotate {m : ℕ} {B : Mat (m + 1)} (hskew : IsSkew B) (hup : UpperLabelled B)
     {C L : Mat (m + 1)} (hC : IsSkew C) (h : IsTransport B (companion C) L) :
     IsTransport B (companion (relabel (finRotate (m + 1)) C))
       (L * colMat fun a => simple (finRotate (m + 1) a) + C 0 (finRotate (m + 1) a) • simple 0) := by
@@ -125,6 +125,7 @@ theorem IsTransport.rotate {B : Mat (m + 1)} (hskew : IsSkew B) (hup : UpperLabe
     rw [bil_mulVec_mulVec, hiso]
     simp [bil, simple, mulVec, dotProduct, Pi.single_apply, companion, transpose_apply, hp,
       Ne.symm hp, Fin.pos_of_ne_zero hp, not_lt.2 (Fin.zero_le p)]
+    all_goals rw [if_neg (Ne.symm hp), if_pos (Fin.pos_of_ne_zero hp)]
   have hrefl : ∀ p, p ≠ 0 → L *ᵥ simple p + C 0 p • x = reflMat (cartan B) x *ᵥ (L *ᵥ simple p) := by
     intro p hp
     rw [reflMat_mulVec, hbil p hp]; ext; simp
