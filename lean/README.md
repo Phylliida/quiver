@@ -32,7 +32,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `cor_class` | Corollary `class` | `calderoKeller` |
 | `DerivedModel.theoremM` | Theorem M | model fields, `spectral_dominant` |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields, `spectral_dominant` |
-| `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | + Dyer |
+| `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | `spectral_dominant` (no Dyer, no Kac) |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `spectral_dominant`, `tauShift` |
 | `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature, `spectral_dominant`, `derivedModel_nonempty`; **not** `tauShift` |
 
