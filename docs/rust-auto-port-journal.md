@@ -108,3 +108,10 @@
 - Rebuilt: dist md5 61842afb... (static-pie, selftest 49/49 x3; all/proper outputs == previous binary on r4b2, r4b3,
   disc, selftest); site wasm b8c7f440... (js glue unchanged 4f4c3c51...); WASM node 9/9 sets 0 diffs incl. stats;
   check_auto 9/9 0 diffs; cargo test all pass. NEXT: commit, timings (fixed env splitting), CDP rerun, README table.
+- CDP rerun with final WASM (b8c7f440...): ALL PASS (21); chromium/http server stopped.
+- Timings (scratch tm/run_tm.sh, tm/table.py; fresh Python runs == stored refs): Python/Rust totals 7-25x on the
+  check sets, 16x on random n=8..16; tails n=18: Python 0.40-0.64 s, Rust 13-16 ms, WASM 20-24 ms (40x). README
+  Performance section has the new table (old table kept as "before SELECT").
+- Potential Python issue noted (not changed): _select reads od.lp / od.lm of the selected orders without checking
+  od.type (AttributeError if their spectral type were 'unit'/'none'; cannot happen when the flip class keeps f).
+  Rust asserts the same condition. DONE except final report.
