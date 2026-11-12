@@ -29,3 +29,4 @@ open QuiverMutation
 #print axioms QuiverMutation.smallSeed
 #print axioms QuiverMutation.smallSeed_finite
 #print axioms QuiverMutation.DerivedModel.gstar
+#print axioms QuiverMutation.gset

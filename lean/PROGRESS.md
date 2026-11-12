@@ -68,6 +68,14 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:caps` | uniform caps | **different route** (no descent, walk, `sep` or Cauchy estimate): `wild_small` (`SmallWild.lean`). The standard chamber of the slice quiver is wide (`std_width`, Liouville for `Ψ(W₁-W₂)/Ψ(W₂)`), coordinates of the shifted `c`-vectors are bounded by heights at its midpoint and `K_le` (`wild_coords`), and the window is `M` with `ρ^{2M}κ > ρ²`, `κ = Kg/Kc` (`window_real`, `K_ge`, Bernoulli) | P (literature, dominance) |
 | `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; the certificate-size consequence is the theorem `smallSeed` with the explicit computable bound `certBound` (much larger than the writeup's) | out of scope / P |
 
+## Later additions to the writeup (by other sessions)
+| Label | Statement | Lean | Status |
+|---|---|---|---|
+| `lem:gset` | which exponents certify | `gset` (+ `reachable_isRealRoot`, `dot_coxPow`, `pattern_smul`): for a basis reached by moves with triangular Gram matrix and `θλ₊+λ₋ > 0` on it, the rows of `C_m` have the sign of `θρ^{2m}λ₊(e_k)+λ₋(e_k)` and `Certify` succeeds at `m` iff `StOk` holds for that pattern up to sign. (The interval structure of `G(σ)` is not stated.) | P (`speyerThomas`-free; Kac) |
+| `lem:fold`, `lem:rays`, `thm:depth`, `cor:6n4`, `prop:lowerbound` | depth bound for the descent | — | not formalized |
+| `thm:P`, `lem:swap`, `cor:Lambda` | Theorem P (closures of seed orders are totally proper) | — | not formalized |
+| `lem:reject`, `prop:anyclass`, `cor:R2` | rejection rule, any class of `Λ(B)` | — | not formalized |
+
 ## §8 Final remarks
 | Label | Statement | Lean | Status |
 |---|---|---|---|

@@ -1485,3 +1485,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE (3a): spectral_dominant is a theorem (Dominance.lean) from literature axiom preinj_limit. decideMA_iff, theoremBp, theoremM: literature only. Remaining claim: tauShift (Theorem B only). Docs updated.
 - (extra) NOW: Gstar.lean (lem:gstar with explicit bound: heights of simple roots of every delta-good axis chamber >= sqrt u min(delta,2) sqrt(nuLow n (wT n beta) |ellP.yp|)).
 - DONE Gstar.lean (lem:gstar explicit). Full build OK.
+- (extra) NOW: Gset.lean: lem:gset (which exponents certify) + reachable_isRealRoot (extracted from theoremA).
+- DONE Gset.lean (lem:gset, no axioms). PROGRESS lists later writeup additions (depth, Theorem P, reject/anyclass) as not formalized. NOW: lem:swap.
