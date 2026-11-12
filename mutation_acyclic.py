@@ -1140,7 +1140,7 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
     cls = lambda_classes(B); stats['classes'] = len(cls)
     if not cls: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])')
     N_cap, E_cap = uniform_caps(n, beta)
-    unit = False; tasks = []; bad = {}
+    unit = False; tasks = []; bad = {}; stuckzero = {}
     for o in cls:
         od = ExactOrder(B, o); stats[od.type] += 1
         if od.type == 'unit': unit = True
@@ -1163,6 +1163,10 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
                 if res == 'bad':
                     bad[o] = bad.get(o, 0) + 1
                     if bad[o] == n + 1: stats['rejected_orders'] += 1
+                    if val in ('stuck', 'zero'):                 # one-class NO rule (writeup Corollary cor:R2)
+                        stuckzero[o] = stuckzero.get(o, 0) + 1
+                        if stuckzero[o] == n + 1:
+                            return done('NO', 'n+1 values of s end stuck or at a zero height at order %s (Corollary R2)' % (od.order,))
         tasks = [t for t in nxt if bad.get(t[0], 0) <= n]
         if tasks and not late_done and stats['steps'] >= late_filters_after:
             late_done = True

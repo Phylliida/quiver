@@ -1167,6 +1167,26 @@ Let $B$ be connected and mutation equivalent to a wild acyclic quiver. Let $t$ b
 At most $n$ values of $s^2$ make $\vphi_{u(s)}$ non-generic (Lemma~\ref{lem:transport}(c)). For generic $s$, the descent ends obtuse at an axis chamber (Proposition~\ref{prop:descent}). The walk then meets a chamber $c^k\Gamma^*$, in which every chamber has a triangular Gram matrix, a connected wild quiver and nonvanishing window data, and the certificate test succeeds, as in the proof of Theorem~\ref{thm:decidable}. A descent that hits the cap is not counted as bad. The completeness proofs of Theorems~B$'$ and~D use exactly such a seed order (Corollary~\ref{cor:Lambda} keeps it, up to the exchanges of Lemma~\ref{lem:swap}), so they are not affected.
 \end{proof}
 
+\begin{proposition}[Every class behaves like a seed order]\label{prop:anyclass}
+Let $B$ be connected and mutation equivalent to a wild acyclic quiver, let $Q_1$ and $t$ be as in Lemma~\ref{lem:reject}, and let $\lambda\in\Lambda(B)$ be arbitrary. Then there is an isometry $L:(\Z^n,\chi_{U(B,\lambda)})\to(K_0(\modu kQ_1),\chi_0)$ with $Lc_UL^{-1}=\Phi$, $Le_a\in\Dl$ for all $a$, and the reflections $s_{Le_a}$ generating $W$. Consequently, for every $s$ with $\vphi_{u(s)}$ generic, \textsc{Descent} at $\lambda$ ends obtuse: never stuck, and never with a zero height.
+\end{proposition}
+
+\begin{proof}
+Let $\sigma$ be a seed order of $t$, so that $\sigma\in\Lambda(B)$ (Theorem~\ref{thm:P}). The closures of $\sigma$ and $\lambda$ have the same winding numbers, so they are wiggle equivalent~\cite[Thm.~2.14]{FN}. Hence $\lambda$ is obtained from $\sigma$ by exchanges of adjacent vertices that are not joined, which permute the basis, and by rotations. Moving the first vertex $x$ of an order to the end replaces the companion $X$, indexed by vertices, by $T_x^TXT_x$ with $T_x=I+e_xb_x$, where $b_x$ is row $x$ of $B$~\cite[Prop.~4.4]{FN}. On the basis, $T_x$ acts by $e_u\mapsto s_{e_x}(e_u)$, which is a move.
+
+So there is a basis $(v_a)$ of $\Z^n$, obtained from $(e_a)$ by moves, whose Gram matrix for $\chi_{U(B,\sigma)}$ is $U(B,\lambda)$. Then $v_a\in W\cdot\{\pm e_b\}$, and the $s_{v_a}$ generate the same group as the $s_{e_b}$. Put $L=L_\sigma\circ(e_a\mapsto v_a)$, where $L_\sigma$ is the transport map of $\sigma$; Proposition~\ref{prop:seedorder} gives its properties. Lemma~\ref{lem:transport} and the termination part of Proposition~\ref{prop:descent} use a seed order only through these properties of $L$. Lemma~\ref{lem:nostuck} excludes the outcome \textsc{stuck}, and genericity excludes a zero height.
+
+The transport formula and its action as moves come from the classes moonshot report. They were verified entry by entry and numerically in \code{docs/moonshots/audit}.
+\end{proof}
+
+\begin{corollary}[A one-class \NO{} rule]\label{cor:R2}
+Let $B$ be connected, not acyclic, with $n\ge3$. If at some \textsc{wild} class of $\Lambda(B)$ at least $n+1$ values of $s$ with distinct squares make \textsc{Descent} end stuck or with a zero height, then $B$ is not mutation-acyclic. This does not use Theorem~M.
+\end{corollary}
+
+\begin{proof}
+Suppose $B$ is mutation-acyclic. A \textsc{wild} class has a Coxeter matrix conjugate to $\Phi$ of the acyclic quivers in the class, so these are wild. Then Proposition~\ref{prop:anyclass} applies. By Lemma~\ref{lem:transport}(c), at most $n$ values of $s^2$ are non-generic.
+\end{proof}
+
 \begin{lemma}[Which exponents certify]\label{lem:gset}
 Let $\sigma$ be a \textsc{wild} order with $\lambda_\pm(e_k)\neq0$ for all $k$. For $\theta>0$ put $\eps_k(\theta)=\sgn(\theta\lambda_+(e_k)+\lambda_-(e_k))$. Let $G(\sigma)$ be the set of $\theta>0$ such that $\eps(\theta)\in\{\pm1\}^n$ and \textsc{StOk}$(U,\pm\eps(\theta))$ holds for one of the two signs. Let $\Gamma$ be a basis obtained from $(e_a)$ by moves, with Gram matrix unitriangular in some order, and let $\theta>0$ satisfy $\theta\lambda_+(\gamma_i)+\lambda_-(\gamma_i)>0$ for all $i$. Then, for every $m\in\Z$, every row of $C_m$ is sign-coherent with sign $\eps(\theta\rho^{2m})$, and \textsc{Certify}$(U,\Gamma,m)$ succeeds if and only if $\theta\rho^{2m}\in G(\sigma)$. In particular, if $G(\sigma)=\emptyset$, no chamber met by the descent and the walk at $\sigma$ certifies. $G(\sigma)$ is a union of intervals with endpoints among the numbers $-\lambda_-(e_k)/\lambda_+(e_k)$, so it can be computed from $\lambda_\pm$ by sorting at most $n$ elements of $\Q(\rho)$.
 \end{lemma}
@@ -1184,7 +1204,7 @@ The default mode \code{orders='auto'} of \code{mutation\_acyclic.py} implements 
 \item It tries a cheap combinatorial search for \YES, from the forks moonshot (\code{docs/\allowbreak moonshots/\allowbreak forks}). It unforks by mutating at points of return in Warkentin's sense, then runs a short best-first search that never exceeds the current maximal weight. A success is an explicit mutation sequence, so this step cannot cause a wrong answer.
 \item It answers \NO{} if $\Lambda(B)=\emptyset$.
 \item It skips the classes of $\Lambda(B)$ with $G(\sigma)=\emptyset$, which never certify (Lemma~\ref{lem:gset}).
-\item It runs the descents for the remaining pairs (class, grid value $s$) interleaved, a few steps at a time, and drops an order as soon as it has $n+1$ bad values (Lemma~\ref{lem:reject}).
+\item It runs the descents for the remaining pairs (class, grid value $s$) interleaved, a few steps at a time, and drops an order as soon as it has $n+1$ bad values (Lemma~\ref{lem:reject}). It answers \NO{} as soon as one order has $n+1$ values ending stuck or with a zero height (Corollary~\ref{cor:R2}).
 \item If there is still no answer after a few thousand steps, it tries two further rigorous \NO{} tests:
 \begin{itemize}
 \item full subquivers on four vertices, decided recursively;
