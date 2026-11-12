@@ -127,7 +127,7 @@ class DiskScene(Narrated):
         panel(guess, y=0.3)
         self.play(FadeIn(guess), counter[1].animate.set_value(n_patch), run_time=1.0)
         self.until(end)
-        self.pause_card(self.beats['tempt1']['pause'])
+        self.pause_card(self.beats['tempt1']['pause'], where=[PANEL_X + 2.1, -1.7, 0])
 
         # ---------------- beat tempt2: only the axis chain passes
         end = self.say('tempt2')

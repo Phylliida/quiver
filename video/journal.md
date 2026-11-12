@@ -32,3 +32,5 @@
 - data/disk_norm.json: Mobius normalization a, rot (axis -> real diameter, y- -> -1, y+ -> +1).
 - Data regenerated at BFS depth 12 (12286 chambers, 25 gold, 24573 walls); narration counts use depth<=9 patch (1534 / 19).
 - Wrote scenes/common.py (palette, Narrated.say/until/pause_card, Disk geometry) and scenes/disk.py (DiskScene: beats disk1, disk2, tempt1(+pause), tempt2, axis1 (glide), axis2). Rendering -ql in background -> video/media, log video/media_disk_ql.log.
+- DiskScene reviewed at 480p (review/sheet3.png): layout fixed (panel() helper), gold chain separated, glide marker = c^{-1}(fundamental) slides into centre. Pause card moved. User note: Lean proof in progress — don't mention it.
+- Rendering DiskScene at 720p30 (-qm) for the checkpoint sample.

@@ -74,11 +74,15 @@ class Narrated(Scene):
         if dt > 1 / 30:
             self.wait(dt)
 
-    def pause_card(self, seconds):
+    def pause_card(self, seconds, where=None):
         card = VGroup(RoundedRectangle(width=4.2, height=0.9, corner_radius=0.2, stroke_color=GOLD,
                                        fill_color=BG, fill_opacity=0.9),
-                      T('Pause and think', 30, GOLD)).to_corner(UR, buff=0.4)
+                      T('Pause and think', 30, GOLD))
         card[1].move_to(card[0])
+        if where is None:
+            card.to_corner(UR, buff=0.4)
+        else:
+            card.move_to(where)
         self.play(FadeIn(card, shift=0.2 * DOWN), run_time=0.4)
         self.wait(max(seconds - 0.8, 0.1))
         self.play(FadeOut(card), run_time=0.4)
