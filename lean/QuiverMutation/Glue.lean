@@ -1,5 +1,6 @@
 import QuiverMutation.Seeds
 import Mathlib.Data.Fin.Tuple.Sort
+import QuiverMutation.Spectral
 
 /-!
 # Block-diagonal gluing
@@ -262,5 +263,69 @@ lemma mutationAcyclic_glue {M1 : Mat k} {M2 : Mat m} (h1 : IsSkew M1) (h2 : IsSk
   rw [mutateSeq_glue] at hl
   exact ⟨⟨_, isAcyclic_glue_left (mutateSeq_isSkew _ h1) (mutateSeq_isSkew _ h2) hl⟩,
     ⟨_, isAcyclic_glue_right (mutateSeq_isSkew _ h1) (mutateSeq_isSkew _ h2) hl⟩⟩
+
+end QuiverMutation
+
+namespace QuiverMutation
+
+open Matrix
+
+/-! ### Splitting a disconnected quiver -/
+
+/-- A disconnected quiver is, after relabelling, split into an initial and a final block. -/
+theorem disconnected_split {n : ℕ} {B : Mat n} (hc : ¬ IsConnected B) :
+    ∃ (k m : ℕ) (_ : k + m = n), 0 < k ∧ 0 < m ∧ ∃ π : Equiv.Perm (Fin n),
+      ∀ i j : Fin n, i.val < k → k ≤ j.val → relabel π B i j = 0 := by
+  classical
+  unfold IsConnected at hc
+  push Not at hc
+  obtain ⟨i, j, hij⟩ := hc
+  set S : Finset (Fin n) := Finset.univ.filter fun v => Relation.ReflTransGen (Adj B) i v
+  have hiS : i ∈ S := by simp [S, Relation.ReflTransGen.refl]
+  have hjS : j ∉ S := by simpa [S] using hij
+  have hzero : ∀ s ∈ S, ∀ t ∉ S, B s t = 0 := by
+    intro s hs t ht
+    by_contra h
+    apply ht
+    simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hs ⊢
+    exact hs.tail h
+  have hkm : S.card + Sᶜ.card = n := by rw [Finset.card_add_card_compl, Fintype.card_fin]
+  refine ⟨S.card, Sᶜ.card, hkm, Finset.card_pos.2 ⟨i, hiS⟩,
+    Finset.card_pos.2 ⟨j, Finset.mem_compl.2 hjS⟩, ?_⟩
+  set e2 : Fin Sᶜ.card ≃ {a // a ∉ S} :=
+    Sᶜ.equivFin.symm.trans (Equiv.subtypeEquivRight fun a => Finset.mem_compl)
+  set π : Equiv.Perm (Fin n) := (finCongr hkm.symm).trans (finSumFinEquiv.symm.trans
+    ((Equiv.sumCongr S.equivFin.symm e2).trans (Equiv.sumCompl (· ∈ S))))
+  have hπL : ∀ a : Fin n, a.val < S.card → π a ∈ S := by
+    intro a ha
+    have h1 : finCongr hkm.symm a = Fin.castAdd Sᶜ.card ⟨a.val, ha⟩ := by ext; simp
+    simp only [π, Equiv.trans_apply, h1, finSumFinEquiv_symm_apply_castAdd, Equiv.sumCongr_apply,
+      Sum.map_inl, Equiv.sumCompl_apply_inl]
+    exact (S.equivFin.symm _).2
+  have hπR : ∀ a : Fin n, S.card ≤ a.val → π a ∉ S := by
+    intro a ha
+    have hlt : a.val - S.card < Sᶜ.card := by have := a.2; omega
+    have h1 : finCongr hkm.symm a = Fin.natAdd S.card ⟨a.val - S.card, hlt⟩ := by
+      ext; simp; omega
+    simp only [π, Equiv.trans_apply, h1, finSumFinEquiv_symm_apply_natAdd, Equiv.sumCongr_apply,
+      Sum.map_inr, Equiv.sumCompl_apply_inr]
+    exact (e2 _).2
+  exact ⟨π, fun a b ha hb => hzero _ (hπL a ha) _ (hπR b hb)⟩
+
+/-- A split skew matrix is a gluing. -/
+lemma eq_glue_of_split {k m : ℕ} {M : Mat (k + m)} (hM : IsSkew M)
+    (h : ∀ i j : Fin (k + m), i.val < k → k ≤ j.val → M i j = 0) :
+    M = glue (fun a b => M (Fin.castAdd m a) (Fin.castAdd m b))
+      (fun a b => M (Fin.natAdd k a) (Fin.natAdd k b)) := by
+  ext i j
+  induction i using Fin.addCases with
+  | left i => induction j using Fin.addCases with
+    | left j => simp
+    | right j => simp only [glue_lr]; exact h _ _ (by simp) (by simp)
+  | right i => induction j using Fin.addCases with
+    | left j =>
+      simp only [glue_rl]
+      rw [hM, h _ _ (by simp) (by simp), neg_zero]
+    | right j => simp
 
 end QuiverMutation
