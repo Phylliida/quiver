@@ -207,13 +207,71 @@ impl DecideResult {
 // finite type, caps, main entry points
 // =====================================================================================================================
 
+
+/// canonical form of a quiver under relabelling (same algorithm and output as the reference's canonical_form):
+/// colour refinement by (colour, sorted multiset of (neighbour colour, arrow weight)), then individualization of the
+/// first non-singleton cell, minimised over the branches. Returns the upper triangle of the canonically ordered matrix.
+pub fn canon_upper(m: &[i64], n: usize) -> Vec<i64> {
+    fn refine(m: &[i64], n: usize, mut col: Vec<usize>) -> Vec<usize> {
+        loop {
+            let sig: Vec<(usize, Vec<(usize, i64)>)> = (0..n)
+                .map(|v| {
+                    let mut nb: Vec<(usize, i64)> =
+                        (0..n).filter(|&w| m[v * n + w] != 0).map(|w| (col[w], m[v * n + w])).collect();
+                    nb.sort();
+                    (col[v], nb)
+                })
+                .collect();
+            let mut uniq = sig.clone();
+            uniq.sort();
+            uniq.dedup();
+            let new: Vec<usize> = sig.iter().map(|x| uniq.binary_search(x).unwrap()).collect();
+            let distinct = |c: &Vec<usize>| {
+                let mut u = c.clone();
+                u.sort();
+                u.dedup();
+                u.len()
+            };
+            if distinct(&new) == distinct(&col) {
+                return new;
+            }
+            col = new;
+        }
+    }
+    fn search(m: &[i64], n: usize, col: Vec<usize>, best: &mut Option<Vec<i64>>) {
+        let col = refine(m, n, col);
+        let mut sorted = col.clone();
+        sorted.sort();
+        sorted.dedup();
+        if sorted.len() == n {
+            let mut order: Vec<usize> = (0..n).collect();
+            order.sort_by_key(|&v| col[v]);
+            let t: Vec<i64> =
+                (0..n).flat_map(|i| (i + 1..n).map(move |j| (i, j))).map(|(i, j)| m[order[i] * n + order[j]]).collect();
+            if best.as_ref().map_or(true, |b| t < *b) {
+                *best = Some(t);
+            }
+            return;
+        }
+        let c = *sorted.iter().find(|&&x| col.iter().filter(|&&y| y == x).count() > 1).unwrap();
+        let cell: Vec<usize> = (0..n).filter(|&v| col[v] == c).collect();
+        for &v in &cell {
+            let nc: Vec<usize> =
+                col.iter().enumerate().map(|(w, &x)| 2 * x + if x > c || (x == c && w != v) { 1 } else { 0 }).collect();
+            search(m, n, nc, best);
+        }
+    }
+    let mut best = None;
+    search(m, n, vec![0; n], &mut best);
+    best.unwrap_or_default()
+}
+
 /// breadth-first search over the quivers with all |b_ij| <= 2 that are mutation equivalent to B through such quivers
 /// (a finite set) -> (path, acyclic quiver). Complete for finite mutation type (FST).
 ///
-/// Same search as the reference (same keys: the canonical form for n <= 6, the labelled matrix for n >= 7; same
-/// breadth-first order, so the same path), with compact states: the upper triangle packed in base 5 into a u128
-/// (n <= 11) and parent pointers instead of stored paths. For n >= 7 the labelled search can still visit millions of
-/// quivers (as in the reference).
+/// Same search as the reference (keys: canon_upper, i.e. up to isomorphism; same breadth-first order, so the same
+/// path), with compact states: the upper triangle packed in base 5 into a u128 (n <= 11) and parent pointers instead
+/// of stored paths.
 pub fn finite_search(b: &Mat) -> Option<(Vec<usize>, Mat)> {
     let n = b.len();
     let two = z(2);
@@ -238,46 +296,13 @@ pub fn finite_search(b: &Mat) -> Option<(Vec<usize>, Mat)> {
         }
         m
     };
-    // the reference's canonical(): lexicographically least upper tuple over all relabellings
-    let perms: Vec<Vec<usize>> = if n <= 6 { Perms::new(n).collect() } else { vec![] };
-    let canon = |m: &[i8]| -> u128 {
-        let mut best: Option<Vec<i8>> = None;
-        let mut t: Vec<i8> = Vec::with_capacity(pairs.len());
-        for p in &perms {
-            t.clear();
-            let mut state = std::cmp::Ordering::Equal; // t vs best prefix
-            let mut worse = false;
-            for &(i, j) in &pairs {
-                let x = m[p[i] * n + p[j]];
-                if let (Some(bv), std::cmp::Ordering::Equal) = (&best, state) {
-                    let y = bv[t.len()];
-                    if x > y {
-                        worse = true;
-                        break;
-                    }
-                    if x < y {
-                        state = std::cmp::Ordering::Less;
-                    }
-                }
-                t.push(x);
-            }
-            if !worse && (best.is_none() || state == std::cmp::Ordering::Less) {
-                best = Some(t.clone());
-            }
-        }
-        let bv = best.unwrap();
+    let key = |m: &[i8]| -> u128 {
+        let mi: Vec<i64> = m.iter().map(|&v| v as i64).collect();
         let mut x: u128 = 0;
-        for &v in bv.iter().rev() {
+        for &v in canon_upper(&mi, n).iter().rev() {
             x = x * 5 + (v + 2) as u128;
         }
         x
-    };
-    let key = |m: &[i8]| -> u128 {
-        if n <= 6 {
-            canon(m)
-        } else {
-            pack(m)
-        }
     };
     let acyclic = |m: &[i8]| -> bool {
         let mut rem = vec![true; n];
@@ -342,15 +367,12 @@ pub fn finite_search(b: &Mat) -> Option<(Vec<usize>, Mat)> {
 /// the reference's finite_search on big-integer matrices (inputs with an entry > 2, or n > 11)
 fn finite_search_big(b: &Mat) -> Option<(Vec<usize>, Mat)> {
     let n = b.len();
-    let key = |x: &Mat| -> Vec<Z> {
-        if n <= 6 {
-            canonical(x)
-        } else {
-            x.iter().flatten().cloned().collect()
-        }
+    let key = |x: &Mat| -> Vec<i64> {
+        let mi: Vec<i64> = x.iter().flatten().map(|v| i64::try_from(v).unwrap()).collect();
+        canon_upper(&mi, n)
     };
     let two = z(2);
-    let mut seen: HashSet<Vec<Z>> = HashSet::new();
+    let mut seen: HashSet<Vec<i64>> = HashSet::new();
     seen.insert(key(b));
     let mut dq: VecDeque<(Mat, Vec<usize>)> = VecDeque::new();
     dq.push_back((b.clone(), vec![]));
