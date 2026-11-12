@@ -39,7 +39,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
 | `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |
 | `gset` | Lemma `gset` (which exponents certify) | none |
-| `seedOrder_swap` | Lemma `swap` | `speyerThomas`, `igusaSchiffler` (via `seedOrder`) |
+| `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`, `igusaSchiffler`) |
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
 | `DerivedModel.theoremBp_reject` | Lemma `reject` | literature |
 | `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
