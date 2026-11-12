@@ -31,6 +31,7 @@ import QuiverMutation.Axioms.TauShift
 import QuiverMutation.SignStable
 import QuiverMutation.Genericity
 import QuiverMutation.ConnMut
+import QuiverMutation.TheoremB
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

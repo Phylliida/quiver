@@ -45,7 +45,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `lem:certexists` | certificates at sign-passing orders | `certexists_plus`, `certexists_minus` | P |
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
 | `prop:signstable` | sign-stable seed order | `DerivedModel.signstable` | P (τ-shift) |
-| `thm:completeness` | Theorem B | — | — |
+| `thm:completeness` | Theorem B (wild case; E3 form: some order succeeds) | `DerivedModel.theoremB` | P (τ-shift, literature, dominance) |
 | `alg:walk`, `thm:walk` | axis walk, Theorem B′ | — | — |
 
 ## §6 Decidability

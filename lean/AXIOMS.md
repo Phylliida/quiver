@@ -29,11 +29,13 @@ How they were checked:
   ranks 2–5 (Dynkin, affine, wild). The array code in that test is cross-checked against the Lean
   definitions (`crossCheck`).
 
-## Claims of the writeup (`QuiverMutation/Axioms/Claims.lean`)
+## Claims of the writeup
 
 | Axiom | Source | Status |
 |---|---|---|
-| `smallSeed` | writeup Theorem D + Lemma `caps` + Theorem A (derivation in the file's docstring) | **ours, unrefereed**; depends on Theorem M |
+| `spectral_dominant` (`Spectral.lean`) | (H5) strict dominance of `ρ`: A'Campo for trees | **no reference for quivers with cycles**; checked numerically |
+| `tauShift` (`Axioms/TauShift.lean`) | writeup Lemma `tau-shift` | **only sketched in the writeup**; used only by Theorem B |
+| `smallSeed` (`Axioms/Claims.lean`) | writeup Theorem D + Lemma `caps` + Theorem A (derivation in the file's docstring) | **ours, unrefereed**; to be replaced by the formalized §6 |
 
 `smallSeed` is only used for the completeness of the decision procedure (`decideMA_iff`, `⇐`).
 Every soundness result (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the

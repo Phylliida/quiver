@@ -1296,3 +1296,8 @@ Proof sketch (all steps checked once; needs careful write-up):
   uniqueness for equal coxPoly, TheoremB.lean assembly (statement: exists order sigma; charpoly(c_U)=coxPoly; forall normalized
   lambda+-: lambda- no zero entry & StOk(U, g sgn lambda-); forall S (n+1 pos rationals) exists s in S: descent terminates and every
   terminal output has triangular Gram, connected Q_Gamma, and Certify data (theoremA hypotheses)).
+- DONE: TheoremB.lean: ev_neg_fun, normPos_neg_fun, dstep_neg, rho_le/eq_of_coxPoly_eq, charpoly_eq_of_conj,
+  coxPoly_eq_of_charpoly, isWild_of_coxPoly_eq, det_isUnit_of_gram, gramOf, CertifyOK, isWgen_of_list, gramOf_neg,
+  DerivedModel.theoremB (E3 form). prop_descent now also exports mutation equivalence of Q_Gamma with B0.
+  Axioms of theoremB: bdsw, dyer x2, IS, Kac, H5 (spectralData_nonempty), spectral_dominant, ST, tauShift (+ model D param).
+- NEXT: Cor intermediate; axis walk + Theorem B'; §6; lorentz; Cor class.

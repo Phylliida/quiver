@@ -8,8 +8,8 @@ Let `L` be the transport map of a seed order (`Lᵀ U₀ L = U`, columns are rea
 and let the algorithm's functional be `ψ = η (φ_u ∘ L)` with `η > 0` and `u ∉ u(T)` (Lemma
 `transport`). Then every run of `Descent(U, ψ)` from the sign-normalized standard basis terminates,
 and every terminal basis `Γ` has, in a suitable order, an upper unitriangular Euler Gram matrix
-with nonpositive off-diagonal entries: `LΓ` is the simple system of the slice chamber of `φ_u`
-(Corollary `slicechamber`).
+with nonpositive off-diagonal entries, whose quiver `Q_Γ` is mutation equivalent to `Q₀`: `LΓ` is
+the simple system of the slice chamber of `φ_u` (Corollary `slicechamber`).
 -/
 
 namespace QuiverMutation
@@ -71,7 +71,9 @@ theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
       (∀ Γ', ¬ DStep (U + Uᵀ) ψ Γ Γ') →
       ∃ π : Equiv.Perm (Fin n),
         IsUnitri ((colMat (Γ ∘ π))ᵀ * U * colMat (Γ ∘ π)) ∧
-        (∀ a b, a < b → ((colMat (Γ ∘ π))ᵀ * U * colMat (Γ ∘ π)) a b ≤ 0) := by
+        (∀ a b, a < b → ((colMat (Γ ∘ π))ᵀ * U * colMat (Γ ∘ π)) a b ≤ 0) ∧
+        ∃ (ks : List (Fin n)) (π0 : Equiv.Perm (Fin n)),
+          mutateSeq ks B = relabel π0 (quiverOfGram ((colMat (Γ ∘ π))ᵀ * U * colMat (Γ ∘ π))) := by
   have hS := isCartanLike_cartan hskew
   have hiso : Lᵀ * cartan B * L = U + Uᵀ := by
     rw [cartan_eq_companion_add hskew hup, Matrix.mul_add, Matrix.add_mul, hgram]
@@ -140,7 +142,7 @@ theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
       obtain ⟨Γ', h'⟩ := dstep_lift hiso hη hψ h
       exact hterm Γ' h'
     obtain ⟨w, π, hw, hP, hπ⟩ := descent_terminal hskew hφgen hφfin hinvΓ htermB
-    obtain ⟨k, -, -, w', σ', hw', hP', hG1, hG2, -⟩ :=
+    obtain ⟨k, -, -, w', σ', hw', hP', hG1, hG2, hmut⟩ :=
       D.slicechamber hskew hup hconn hwild sd hu i0 hugen
     obtain ⟨τ, hτ⟩ := exists_perm_of_simple hskew hw
       (simple_system_unique hskew hw hw' (hP.symm.trans hP'))
@@ -157,7 +159,7 @@ theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
       rw [transpose_colMat_mul_mul_apply, transpose_colMat_mul_mul_apply, ← hgram,
         ← bil_mulVec_mulVec]
       simp only [Function.comp_apply, hLΓ]
-    exact ⟨π', hGram ▸ hG1, fun a b hab => hGram ▸ hG2 a b hab⟩
+    exact ⟨π', hGram ▸ hG1, fun a b hab => hGram ▸ hG2 a b hab, hGram ▸ hmut⟩
 
 end DerivedModel
 

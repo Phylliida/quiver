@@ -16,3 +16,4 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.theoremM
 #print axioms QuiverMutation.DerivedModel.kronecker_lemma
 #print axioms QuiverMutation.tits
+#print axioms QuiverMutation.DerivedModel.theoremB
