@@ -64,9 +64,20 @@ It always returns YES or NO; the guarantees are in Remark `rem:auto`. The pipeli
 | **forks** | Unforking is provably polynomial in β and monotone in mutation-acyclic classes. Rank 3 complete. **Conjecture MH**: every quiver reaches an acyclic quiver without exceeding its own max\|b\|; verified exhaustively for rank 4 with \|b\| ≤ 5. Under MH, an algorithm in poly(n)·(2β+1)^{n(n−1)/2}. |
 | **audit** | Everything the algorithm relies on holds. Two claims are false: the descent agent's n+1 rule as worded, and the window agent's θ normalisation. Neither changes any decision. |
 
+## Rust and WASM: done
+- The auto pipeline, including R2, is ported to `rust/src/auto.rs`. It is the default in the static binary `rust/dist/mutation-acyclic` (1.2 MB, self-test 49/49) and in the WASM build used by `quiver3.html`; the JS fallback runs `all`.
+- Rust and Python auto give identical answers, reasons, paths and statistics on the 619 validation quivers, 2160 random quivers (rank 3–10) and many targeted sets.
+- Timings: Rust auto takes 0.16 s for all 619 (Python 5.45 s, now 1.7 s). The old all-orders runs took hours, with timeouts.
+
+## Finite-type search, later the same night
+- The Python `finite_search` now works up to isomorphism, using canonical forms (colour refinement plus individualization).
+- All 1755 rank-7 |b| ≤ 1 inputs from the big random scans take 34 s in total, at most 6 s each. The Rust labelled search took up to 104 s and 2.6 GB.
+- The cross-check against Rust answers is in `docs/moonshots/integration/fs7/`.
+- Rust has not yet been updated to mirror this: answers are the same, finite-search paths may differ.
+
 ## Still running when written
 - **MH moonshot:** trying to prove Conjecture MH.
-- **Rust/WASM agent:** porting the auto pipeline, including R2, into `rust/` and `phylliida.github.io/wasm`.
+- **Selection moonshot (`docs/moonshots/select/`):** trying to prove uniqueness of the sign-passing class and polynomial-time selection.
 
 ## Open questions and next steps
 1. Prove MH. That would give a complete combinatorial algorithm with a much better bound.
