@@ -12,3 +12,4 @@ open QuiverMutation
 #print axioms mul_reflProd_simple
 #print axioms companion_mul_coxeter
 #print axioms sum_sq_le_trace
+#print axioms theoremA

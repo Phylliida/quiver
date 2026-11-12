@@ -25,8 +25,8 @@ class Companion(Narrated):
         order = VGroup(T('order:', 26, MUTED), T('1, 2, 3', 30)).arrange(RIGHT, buff=0.2).next_to(q, DOWN, buff=0.5)
         self.play(FadeIn(order), run_time=0.6)
         blank = [['', '', ''] for _ in range(3)]
-        U = mat(U3, 34, h=1.3, colors={(0, 2): NEG})
-        U.move_to(RIGHT * 2.6 + UP * 0.6)
+        U = mat(U3, 32, h=1.3, v=0.6, colors={(0, 2): NEG})
+        U.move_to(RIGHT * 2.6 + UP * 1.9)
         Ul = M('U =', 40).next_to(U, LEFT, buff=0.25)
         self.play(FadeIn(Ul), FadeIn(U.get_brackets()), run_time=0.6)
         ent = U.get_entries()
@@ -36,12 +36,12 @@ class Companion(Narrated):
             self.play(Indicate(q.edges[e], color=GOLD), FadeIn(ent[3 * i + j], scale=1.3), run_time=1.0)
             self.wait(0.6)
         self.play(*[FadeIn(ent[3 * i + j]) for i in range(3) for j in range(3) if i > j], run_time=0.6)
-        nm = T('the unipotent companion', 26, MUTED).next_to(U, DOWN, buff=0.4)
+        nm = T('the unipotent companion', 26, MUTED).next_to(U, DOWN, buff=0.25)
         self.play(FadeIn(nm), run_time=0.6)
         self.until(end)
 
         end = self.say('comp2')
-        qq = T('acyclic quiver, order along its arrows:', 26).next_to(nm, DOWN, buff=0.6)
+        qq = T('acyclic quiver, order along its arrows:', 26).next_to(nm, DOWN, buff=0.45)
         qq2 = T('what sign is above the diagonal?', 26, GOLD).next_to(qq, DOWN, buff=0.15)
         self.play(FadeIn(qq), FadeIn(qq2), run_time=0.8)
         self.until(end)
@@ -49,11 +49,11 @@ class Companion(Narrated):
 
         end = self.say('comp3')
         self.play(FadeOut(VGroup(qq, qq2)), run_time=0.4)
-        U0 = mat([[1, -2, -2], [0, 1, -2], [0, 0, 1]], 30, h=1.0, colors={(0, 1): POS, (0, 2): POS, (1, 2): POS})
+        U0 = mat([[1, -2, -2], [0, 1, -2], [0, 0, 1]], 28, h=1.0, v=0.55, colors={(0, 1): GOLD, (0, 2): GOLD, (1, 2): GOLD})
         lab0 = T('acyclic (2,2,2):', 24, MUTED)
-        g0 = VGroup(lab0, U0).arrange(RIGHT, buff=0.3).next_to(nm, DOWN, buff=0.5)
+        g0 = VGroup(lab0, U0).arrange(RIGHT, buff=0.3).next_to(nm, DOWN, buff=0.35)
         self.play(FadeIn(g0), run_time=0.8)
-        eul = T('all ≤ 0: the Euler matrix of an acyclic quiver', 24, POS).next_to(g0, DOWN, buff=0.3)
+        eul = T('all ≤ 0: the Euler matrix of an acyclic quiver', 24, GOLD).next_to(g0, DOWN, buff=0.25)
         self.play(FadeIn(eul), run_time=0.8)
         self.wait(2.5)
         cyc = T('with cycles: some entry > 0, in every order', 24, NEG).next_to(eul, DOWN, buff=0.2)
@@ -71,13 +71,13 @@ class KeyFact(Narrated):
         for a, v in enumerate(CV):
             col = POS if all(x >= 0 for x in v) else NEG
             vecs.add(VGroup(M(r'w_%d =' % (a + 1), 34, col), M(r'(%d,\ %d,\ %d)' % tuple(v), 34, col)).arrange(RIGHT, buff=0.2))
-        vecs.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(LEFT * 4.0 + UP * 0.6)
+        vecs.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(LEFT * 4.9 + UP * 0.6)
         vl = T('its c-vectors, Speyer–Thomas order', 22, MUTED).next_to(vecs, UP, buff=0.3)
         self.play(FadeIn(vl), LaggedStart(*[FadeIn(v, shift=0.2 * RIGHT) for v in vecs], lag_ratio=0.3), run_time=1.6)
         U0 = np.array([[1, -2, -2], [0, 1, -2], [0, 0, 1]])
         G = [[int(np.array(CV[a]) @ U0 @ np.array(CV[b])) for b in range(3)] for a in range(3)]
         assert G == U3
-        grid = mat(G, 34, h=1.3, colors={(0, 2): NEG}).move_to(RIGHT * 2.3 + UP * 0.6)
+        grid = mat(G, 32, h=1.3, colors={(0, 2): NEG}).move_to(RIGHT * 4.4 + UP * 0.6)
         glab = M(r'\big(\chi_{Q_0}(w_a, w_b)\big)_{a,b} =', 34).next_to(grid, LEFT, buff=0.25)
         self.play(FadeIn(glab), FadeIn(grid.get_brackets()), run_time=0.8)
         ents = grid.get_entries()
@@ -94,7 +94,7 @@ class KeyFact(Narrated):
         end = self.say('key2')
         self.play(FadeOut(VGroup(hdr, vl, vecs, glab, grid, eq, euler_note)), run_time=0.6)
         left = VGroup(M(r'U(B)', 48), T('from B alone', 24, MUTED)).arrange(DOWN, buff=0.15).move_to(LEFT * 4.2 + UP * 1.5)
-        right = VGroup(M(r'\text{Euler matrix of } Q_0', 40, POS), T('acyclic shape', 24, MUTED)).arrange(
+        right = VGroup(M(r'\text{Euler matrix of } Q_0', 40, GOLD), T('acyclic shape', 24, MUTED)).arrange(
             DOWN, buff=0.15).move_to(RIGHT * 3.4 + UP * 1.5)
         arr = Arrow(left.get_right(), right.get_left(), color=GOLD, buff=0.3, stroke_width=4)
         al = T('change of basis Γ', 26, GOLD).next_to(arr, UP, buff=0.15)
@@ -103,7 +103,7 @@ class KeyFact(Narrated):
         self.play(GrowArrow(arr), FadeIn(al), FadeIn(right), run_time=1.2)
         self.wait(3.0)
         box = VGroup(T('In the new basis Γ:', 28),
-                     M(r'\text{coordinates of } e_1,\dots,e_n \;=\; \text{the c-vectors}', 36, POS)).arrange(DOWN, buff=0.25)
+                     M(r'\text{coordinates of } e_1,\dots,e_n \;=\; \text{the c-vectors}', 36, GOLD)).arrange(DOWN, buff=0.25)
         box.move_to(DOWN * 0.8)
         self.play(FadeIn(box), run_time=1.0)
         self.wait(2.5)
@@ -218,7 +218,7 @@ class Descent(Narrated):
             self.play(*anims, run_time=1.6)
             mvl = lbl
             self.wait(0.9)
-        ob = panel(VGroup(T('no move helps:', 26), T('all pairings ≤ 0  (obtuse)', 26, POS)).arrange(
+        ob = panel(VGroup(T('no move helps:', 26), T('all pairings ≤ 0  (obtuse)', 26, GOLD)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1), y=-1.5)
         self.play(FadeIn(ob), run_time=0.7)
         fund = [c for c in chambers if c['depth'] == 0][0]
@@ -228,13 +228,13 @@ class Descent(Narrated):
 
         end = self.say('desc3')
         self.play(FadeOut(VGroup(br, mvl, ob, hl)), run_time=0.5)
-        G = mat([[1, -2, -2], [0, 1, -2], [0, 0, 1]], 30, h=1.0, colors={(0, 1): POS, (0, 2): POS, (1, 2): POS})
+        G = mat([[1, -2, -2], [0, 1, -2], [0, 0, 1]], 30, h=1.0, colors={(0, 1): GOLD, (0, 2): GOLD, (1, 2): GOLD})
         gl = M(r'\text{U on new basis} =', 32)
         gg_ = panel(VGroup(gl, G).arrange(RIGHT, buff=0.25), y=2.6)
         self.play(FadeIn(gg_), run_time=0.8)
         qpos = [np.array(p) * 0.5 + np.array([PANEL_X + 1.5, 0.75, 0]) for p in ([-1.6, -1.0, 0], [0, 1.2, 0], [1.6, -1.0, 0])]
         qa = quiver_mob(from_upper([2, 2, 2], 3), qpos, r=0.2, wsize=18, sw=2.5)
-        qal = T('acyclic!', 26, POS).next_to(qa, RIGHT, buff=0.4)
+        qal = T('acyclic!', 26, GOLD).next_to(qa, RIGHT, buff=0.4)
         self.play(FadeIn(qa), FadeIn(qal), run_time=0.8)
         self.wait(2.0)
         rows = VGroup()
@@ -274,7 +274,7 @@ class Algorithm(Narrated):
 
         end = self.say('alg2')
         req = VGroup(
-            VGroup(T('Soundness', 28, GOLD), T('every YES is right', 24), T('the receipt  ✓', 22, POS)).arrange(DOWN, buff=0.12),
+            VGroup(T('Soundness', 28, GOLD), T('every YES is right', 24), T('the receipt  ✓', 22, GOLD)).arrange(DOWN, buff=0.12),
             VGroup(T('Completeness', 28, GOLD), T('every mutation-acyclic', 24), T('quiver gets a YES', 24), T('chapter 4', 22, MUTED)).arrange(DOWN, buff=0.12),
             VGroup(T('Halting', 28, GOLD), T('always stops with', 24), T('YES or NO', 24), T('chapter 5', 22, MUTED)).arrange(DOWN, buff=0.12),
         ).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to(DOWN * 2.3)

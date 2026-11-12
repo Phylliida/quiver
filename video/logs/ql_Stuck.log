@@ -1,261 +1,225 @@
 Manim Community v0.22.1
 
-Animation 0: FadeIn(Text('Why the descent cannot get stuck')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Why the descent cannot get stuck')):  89%|████████▉ | 8/9 [00:00<00:00, 75.95it/s]                                                                                                            [11/11/26 19:10:26] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:34] INFO     Animation 0 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             b378575279dc42f51a87ef6fcce95                      
+                             6511c771ccb4086ab3fa2adf70d82                      
+                             1fd91c)                                            
+Animation 0: FadeIn(Text('Why the descent cannot get stuck')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                        INFO     Animation 1 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             cec7d576d51d89d62f874cfed0b66                      
+                             1e38baeb9dc5319a3c615c281fba5                      
+                             08a586)                                            
+Animation 1: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                                         Animation 2: FadeIn(Dot), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                          INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/b378                         
-                             575279dc42f51a87ef6fcce956                         
-                             511c771ccb4086ab3fa2adf70d                         
-                             821fd91c.mp4'                                      
-Animation 1: Create(VGroup of 2 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]                                                                                                              INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/a6e0                         
+                             c1668e8118cad2763d4fd07ba9                         
+                             cdb136198b6541e9714a715b92                         
+                             c9e07624.mp4'                                      
+Animation 3: FadeIn(VGroup of 4 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 4 submobjects):  47%|████▋     | 7/15 [00:00<00:00, 69.00it/s]Animation 3: FadeIn(VGroup of 4 submobjects):  93%|█████████▎| 14/15 [00:00<00:00, 64.27it/s]                                                                                             [11/11/26 19:16:35] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/cec7                         
-                             d576d51d89d62f874cfed0b661                         
-                             e38baeb9dc5319a3c615c281fb                         
-                             a508a586.mp4'                                      
-[11/11/26 19:10:27] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}\gamma\spec                        
-                             ial{dvisvgm:raw </g>} to                           
-                             ../mediadirs/Stuck/Tex/0958                        
-                             9d42a187742f.tex                                   
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}\gamma'\spe                        
-                             cial{dvisvgm:raw </g>} to                          
-                             ../mediadirs/Stuck/Tex/35d9                        
-                             387a12dc218c.tex                                   
-Animation 2: FadeIn(Dot), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                      [11/11/26 19:10:28] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/e00e                         
+                             ed2a6cb45828376db0b74f90d7                         
+                             58c14bfae0ddf54c473fa082a4                         
+                             4d42ec10.mp4'                                      
+[11/11/26 19:16:36] INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/869e                         
-                             7fe3e97662fa8ef36efec0e9f8                         
-                             cc14f812b6a232dd0b4ffa9245                         
-                             69893eae.mp4'                                      
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}(\gamma,\ga                        
-                             mma') \ge                                          
-                             2\special{dvisvgm:raw </g>}                        
-                             to                                                 
-                             ../mediadirs/Stuck/Tex/e206                        
-                             dff9a3842d26.tex                                   
-Animation 3: FadeIn(VGroup of 4 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 4 submobjects):  33%|███▎      | 5/15 [00:00<00:00, 45.88it/s]Animation 3: FadeIn(VGroup of 4 submobjects):  67%|██████▋   | 10/15 [00:00<00:00, 33.92it/s]Animation 3: FadeIn(VGroup of 4 submobjects): 100%|██████████| 15/15 [00:00<00:00, 36.09it/s]                                                                                             [11/11/26 19:10:30] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/4f7b                         
+                             2844729fe0ae09735304d16e29                         
+                             73a4bfa826b09d9671f93a7797                         
+                             33c4c4dd.mp4'                                      
+Animation 5: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]                                                                                           INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/bd79                         
-                             a51128af048e48799849c601dc                         
-                             c2c5c84d5097ff3ca5bf219aac                         
-                             50d6591b.mp4'                                      
-[11/11/26 19:10:31] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/3c24                         
+                             967692b470058f0b8a07c10072                         
+                             21918b38a069b84433335f67b2                         
+                             c8e98a8b.mp4'                                      
+Animation 6: FadeIn(Text('infinitely many roots, all in one cone:')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 6: FadeIn(Text('infinitely many roots, all in one cone:')), etc.:  58%|█████▊    | 7/12 [00:00<00:00, 63.23it/s]                                                                                                                          [11/11/26 19:16:37] INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/88ea                         
-                             c2d64b4fbf98145e58c366bc68                         
-                             c630d5fd3d8119da9bbadc400b                         
-                             cc936725.mp4'                                      
-Animation 5: LaggedStart(Group):   0%|          | 0/24 [00:00<?, ?it/s]Animation 5: LaggedStart(Group):  62%|██████▎   | 15/24 [00:00<00:00, 148.62it/s]                                                                                 [11/11/26 19:10:32] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/a980                         
+                             ee0981e66658de08136e670740                         
+                             e55632f7e28fe14626348f314a                         
+                             bdfef325.mp4'                                      
+                    INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/6fcb                         
-                             136e0b57d9584a038995b318db                         
-                             7126fc3ca4f3627dd73352152d                         
-                             fe10ceba.mp4'                                      
-Animation 6: FadeIn(Text('infinitely many roots, all in one cone:')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 6: FadeIn(Text('infinitely many roots, all in one cone:')), etc.:  42%|████▏     | 5/12 [00:00<00:00, 39.77it/s]Animation 6: FadeIn(Text('infinitely many roots, all in one cone:')), etc.:  75%|███████▌  | 9/12 [00:00<00:00, 39.47it/s]                                                                                                                          [11/11/26 19:10:34] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/bdfd                         
+                             9c8e0be572f852ec07fccf9a94                         
+                             be880ecff51cb95d2d40ec6ab5                         
+                             d8ef9ec5.mp4'                                      
+Animation 8: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 8: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 55.92it/s]Animation 8: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 52.32it/s]                                                                                             [11/11/26 19:16:39] INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/c1b8                         
-                             0813165d481bcfc117c9eb2d42                         
-                             8fe1a3f5c0504fb03c120735b7                         
-                             527509e8.mp4'                                      
-[11/11/26 19:10:35] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/19ee                         
+                             f26764be6d4e47dc20e3f4fd10                         
+                             8312650621f565408db0f3a5ad                         
+                             aacbeb42.mp4'                                      
+Animation 9: FadeIn(Text('contradiction ✗')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                       INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/8d17                         
-                             5b828c1acafdf073abce880119                         
-                             42308eae7e639967764b9dd637                         
-                             fa8c8700.mp4'                                      
-Animation 8: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 8: FadeIn(VGroup of 2 submobjects):  33%|███▎      | 4/12 [00:00<00:00, 39.25it/s]Animation 8: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 8/12 [00:00<00:00, 35.44it/s]Animation 8: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 35.51it/s]                                                                                             [11/11/26 19:10:37] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/7479                         
+                             3f912cccfda6b614c7c4c8239c                         
+                             fdc6e4eedc740ca91225325f4d                         
+                             d7d16c8c.mp4'                                      
+[11/11/26 19:16:41] INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/3b14                         
-                             5a11d1665cc9919f3e10dc7521                         
-                             6f71e981572ca47050460abb2c                         
-                             db23ea4b.mp4'                                      
-Animation 9: FadeIn(Text('contradiction ✗')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   [11/11/26 19:10:38] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             ial_movie_files/Stuck/562d                         
+                             898769ec6e74633944d461f355                         
+                             dd832cf3f5da4454248e06e602                         
+                             aeb38889.mp4'                                      
+Animation 11: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 11: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 19.52it/s]Animation 11: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00, 19.49it/s]Animation 11: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00, 19.26it/s]Animation 11: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 19.01it/s]                                                                           [11/11/26 19:16:43] INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/9005                         
-                             b4a92996cad0b75504172a9425                         
-                             9f38b9334455d189c6ef71eb51                         
-                             1a3fde97.mp4'                                      
-[11/11/26 19:10:40] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/b445                         
+                             6277c6209b10e984ba464b0dc2                         
+                             a4eab89710748ec27273eb1597                         
+                             2e64de1e.mp4'                                      
+[11/11/26 19:16:44] INFO     Animation 12 : Using cached   cairo_renderer.py:105
+                             data (hash :                                       
+                             3312a1954a0b1146dac23a0a28715                      
+                             5c718cc353248660f6bce7699acc3                      
+                             850ec0)                                            
+Animation 12: FadeIn(Text('heights are positive; finitely many roots below any height')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                               [11/11/26 19:16:45] INFO     Animation 13 : Using cached   cairo_renderer.py:105
+                             data (hash :                                       
+                             e7406e6fd6a26fc50c7ecb2dcf88a                      
+                             cb9c3161f0e7dfa078c142299f1d7                      
+                             7c84c6)                                            
+Animation 14: FadeIn(Text('⇒  the descent stops')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                             INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/f534                         
-                             58a08e8e4991c1d5e4e26a2cca                         
-                             de6fcfefe001900181d8a87dbb                         
-                             7ce32457.mp4'                                      
-Animation 11: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 11: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 24.56it/s]Animation 11: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 24.25it/s]Animation 11: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 23.98it/s]                                                                           [11/11/26 19:10:42] INFO     Animation 11 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/St                         
-                             uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/f1e3                         
-                             1d7c933f263d195084c50d70f9                         
-                             fdbc0fffef132f35f340a6a18d                         
-                             b7b70359.mp4'                                      
-Animation 12: FadeIn(Text('heights are positive; finitely many roots below any height')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 12: FadeIn(Text('heights are positive; finitely many roots below any height')):  56%|█████▌    | 5/9 [00:00<00:00, 46.24it/s]                                                                                                                                       [11/11/26 19:10:44] INFO     Animation 12 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/St                         
-                             uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/3312                         
-                             a1954a0b1146dac23a0a287155                         
-                             c718cc353248660f6bce7699ac                         
-                             c3850ec0.mp4'                                      
-[11/11/26 19:10:45] INFO     Animation 13 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/St                         
-                             uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/e740                         
-                             6e6fd6a26fc50c7ecb2dcf88ac                         
-                             b9c3161f0e7dfa078c142299f1                         
-                             d77c84c6.mp4'                                      
-Animation 14: FadeIn(Text('⇒  the descent stops')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                         [11/11/26 19:10:46] INFO     Animation 14 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/St                         
-                             uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/09d5                         
-                             0a63cd75704ea5c60479b580e1                         
-                             65188c68e134d0d9fc42fd2524                         
-                             6fe95af1.mp4'                                      
+                             ial_movie_files/Stuck/e748                         
+                             2752dc5b5eafad23890ae4d1dc                         
+                             798ad2b26a4eee861baf51763e                         
+                             f0b2e51a.mp4'                                      
                     INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/09c2                         
-                             94eae067209f9cd837145b4958                         
-                             59760d7e2da8c97ba4f178c249                         
-                             7df0fa9b.mp4'                                      
-Animation 16: FadeIn(Text('obtuse basis generating the whole reflection group')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 16: FadeIn(Text('obtuse basis generating the whole reflection group')):  89%|████████▉ | 8/9 [00:00<00:00, 75.88it/s]                                                                                                                               [11/11/26 19:10:47] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/f224                         
+                             960dc9a3e11177b4115fa533a6                         
+                             3db1ac5f6f3ac9a88a91da5d6c                         
+                             6afa986c.mp4'                                      
+Animation 16: FadeIn(Text('obtuse basis generating the whole reflection group')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 16: FadeIn(Text('obtuse basis generating the whole reflection group')): 100%|██████████| 9/9 [00:00<00:00, 82.68it/s]                                                                                                                               [11/11/26 19:16:46] INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/bf17                         
-                             1fe0e4c20ca80161d61d1ed49b                         
-                             e66a3c1578bad87b3f2efe9430                         
-                             567baf21.mp4'                                      
-[11/11/26 19:10:49] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/f7b7                         
+                             2ab90a9fe68b07868e7b9a7678                         
+                             9efa8210da5b6b4dd4245f9d76                         
+                             7197d62e.mp4'                                      
+[11/11/26 19:16:47] INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/960a                         
-                             375ad90cf652cf10ec4e9de46e                         
-                             dd1c9a6133aaaf92687df988ab                         
-                             46283100.mp4'                                      
-Animation 18: FadeIn(Text('⇒  (Dyer) the simple roots of the chamber containing the target')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 18: FadeIn(Text('⇒  (Dyer) the simple roots of the chamber containing the target')):  44%|████▍     | 4/9 [00:00<00:00, 32.26it/s]Animation 18: FadeIn(Text('⇒  (Dyer) the simple roots of the chamber containing the target')):  89%|████████▉ | 8/9 [00:00<00:00, 36.05it/s]                                                                                                                                            [11/11/26 19:10:50] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/b7ad                         
+                             6c3b34c5c9092be24cb3e262ca                         
+                             bfb79af845e8f8e7a832cd897d                         
+                             309a7843.mp4'                                      
+Animation 18: FadeIn(Text('⇒  (Dyer) the simple roots of the chamber containing the target')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 18: FadeIn(Text('⇒  (Dyer) the simple roots of the chamber containing the target')):  89%|████████▉ | 8/9 [00:00<00:00, 73.23it/s]                                                                                                                                                                INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/691c                         
-                             962ff4f9487b184493eb55acd6                         
-                             d20aec6ae4babe73280b89fafc                         
-                             3c93b608.mp4'                                      
-[11/11/26 19:10:52] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/c9c6                         
+                             2a223997691da44caf5422dc20                         
+                             cbaa2eef7b1aa4d98abc0c7cff                         
+                             47244c13.mp4'                                      
+[11/11/26 19:16:48] INFO     Animation 19 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/0ebe                         
-                             de5a926b192a7af20c3d2e2f42                         
-                             12eb50cddd744b769cec49daa1                         
-                             2bbae70b.mp4'                                      
-Animation 20: FadeIn(Text('target on the axis  ⇒  (Theorem M) a slice')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 20: FadeIn(Text('target on the axis  ⇒  (Theorem M) a slice')):  67%|██████▋   | 6/9 [00:00<00:00, 57.66it/s]                                                                                                                       [11/11/26 19:10:53] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/619d                         
+                             010592ae7a86a9d7536cfe7219                         
+                             9c00d527867885e31fd4992513                         
+                             e0e64328.mp4'                                      
+Animation 20: FadeIn(Text('target on the axis  ⇒  (Theorem M) a slice')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                               [11/11/26 19:16:49] INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/257b                         
-                             917d750a6c76a19355ecfe0bf9                         
-                             86d8ab2e329d013d02559978ad                         
-                             ef9ecc03.mp4'                                      
-[11/11/26 19:10:54] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/3112                         
+                             8159a70a1972abdaa8fe795b09                         
+                             a7e8cf7126845487100cbb07b7                         
+                             108c7780.mp4'                                      
+[11/11/26 19:16:50] INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/8642                         
-                             d332b6221331c2db7b19887d20                         
-                             6e1e2cfd78311eccdab094a685                         
-                             35224ff4.mp4'                                      
-Animation 22: FadeIn(Text('⇒  triangular  ⇒  acyclic')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 22: FadeIn(Text('⇒  triangular  ⇒  acyclic')): 100%|██████████| 9/9 [00:00<00:00, 85.67it/s]                                                                                                      [11/11/26 19:10:56] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/5ba8                         
+                             293ceebae00bb030a2fc93c03d                         
+                             f15113abf0ff3fe653be9d028c                         
+                             2133821d.mp4'                                      
+Animation 22: FadeIn(Text('⇒  triangular  ⇒  acyclic')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                  INFO     Animation 22 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/b9cc                         
-                             7a84ed06607304db9d16889b03                         
-                             92cc1c9172cc567e37c4048739                         
-                             b0d01b67.mp4'                                      
-[11/11/26 19:10:57] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/eddf                         
+                             eeeafb674a6908ecbcd68aabf8                         
+                             73fae9c41cc9a1482990144ada                         
+                             3be4f51a.mp4'                                      
+[11/11/26 19:16:51] INFO     Animation 23 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/a828                         
-                             7213d60e4d051f1f3cbfe3e77f                         
-                             40a294c75f469cf9ae89a2ace2                         
-                             2bd783d0.mp4'                                      
-[11/11/26 19:10:59] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/13c5                         
+                             8c24b4461712fe4b1d419e114e                         
+                             20d33543b032cb8b1ed4dec67e                         
+                             588a6cc8.mp4'                                      
+[11/11/26 19:16:52] INFO     Animation 24 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/ef29                         
-                             ab76b5e0d4279e334267b702b1                         
-                             cdfc7e8008fe013a3dbcd09029                         
-                             fde92014.mp4'                                      
-Animation 25: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 25: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 19.87it/s]Animation 25: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00, 19.76it/s]Animation 25: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00, 19.73it/s]Animation 25: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 19.19it/s]                                                                           [11/11/26 19:11:02] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             ial_movie_files/Stuck/5282                         
+                             3f65e314e85645f0a79aa63d68                         
+                             cbe84a9b05451ebbef71038aff                         
+                             31f005ab.mp4'                                      
+Animation 25: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 25: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 19.89it/s]Animation 25: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00, 19.42it/s]Animation 25: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00, 19.07it/s]Animation 25: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 18.82it/s]                                                                           [11/11/26 19:16:54] INFO     Animation 25 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/St                         
                              uck/videos/ch4/480p15/part                         
-                             ial_movie_files/Stuck/6a3b                         
-                             189b7370e8594810f76c2024ed                         
-                             0464b6d4ff8760fee6ccbe9b15                         
-                             5bb8f54e.mp4'                                      
+                             ial_movie_files/Stuck/10ba                         
+                             887162b4314b4b99ac35ed272b                         
+                             be67c94a4ff21ea36ae119a58d                         
+                             c460f728.mp4'                                      
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:11:04] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 19:16:55] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             

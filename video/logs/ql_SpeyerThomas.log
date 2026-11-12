@@ -1,185 +1,137 @@
 Manim Community v0.22.1
 
-Animation 0: FadeIn(Text('Speyer–Thomas: which vectors are c-vectors?')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Speyer–Thomas: which vectors are c-vectors?')):  50%|█████     | 6/12 [00:00<00:00, 59.56it/s]                                                                                                                        [11/11/26 19:10:25] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:34] INFO     Animation 0 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             9ff39bae75465ca4d3acec040340e                      
+                             b602c8c46522df5cccb9e2150f19a                      
+                             bcda38)                                            
+Animation 0: FadeIn(Text('Speyer–Thomas: which vectors are c-vectors?')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                               [11/11/26 19:16:35] INFO     Animation 1 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             ed31e9f29dd4cff0ec79dda2ca9c0                      
+                             9d7569a0cb8ca60f8d020335e5709                      
+                             d1d062)                                            
+Animation 1: FadeIn(Text('three conditions, all checkable with integers')):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                                                     INFO     Animation 2 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             afa91a4c6e9ee17ceff68a2b730ee                      
+                             c4fa1cb61fdccf3f71e92ab3c043c                      
+                             3b84c4)                                            
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 2 submobjects):  58%|█████▊    | 7/12 [00:00<00:00, 60.29it/s]                                                                                            [11/11/26 19:16:36] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/9ff39bae75465ca4                         
-                             d3acec040340eb602c8c46522d                         
-                             f5cccb9e2150f19abcda38.mp4                         
+                             yerThomas/de003c179bc155aa                         
+                             fd78b542a6759bce2d69648f0f                         
+                             f12d2bbcb7936dd84911d5.mp4                         
                              '                                                  
-Animation 1: FadeIn(Text('three conditions, all checkable with integers')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 1: FadeIn(Text('three conditions, all checkable with integers')):  89%|████████▉ | 8/9 [00:00<00:00, 79.73it/s]                                                                                                                         [11/11/26 19:10:26] INFO     Animation 1 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:37] INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/ed31e9f29dd4cff0                         
-                             ec79dda2ca9c09d7569a0cb8ca                         
-                             60f8d020335e5709d1d062.mp4                         
+                             yerThomas/49adb75f5f2a8839                         
+                             e6bb1959b61d5ad73e50f28e8c                         
+                             6ff9b125edfddbc3345931.mp4                         
                              '                                                  
-[11/11/26 19:10:28] INFO     Animation 2 : Partial      scene_file_writer.py:173
+Animation 5: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                    [11/11/26 19:16:38] INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/afa91a4c6e9ee17c                         
-                             eff68a2b730eec4fa1cb61fdcc                         
-                             f3f71e92ab3c043c3b84c4.mp4                         
+                             yerThomas/3605ed88afea47f6                         
+                             9b06d44061b0d8eaefb4ea724a                         
+                             471ff0fe050c4bba1443e1.mp4                         
                              '                                                  
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}e_i                                
-                             \xrightarrow{\                                     
-                             \text{reflections}\ }                              
-                             v\special{dvisvgm:raw </g>}                        
-                             to                                                 
-                             ../mediadirs/SpeyerThomas/T                        
-                             ex/c6b4f7579d043a07.tex                            
-[11/11/26 19:10:29] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}(v_i, v_j)                         
-                             \le 0\special{dvisvgm:raw                          
-                             </g>} to                                           
-                             ../mediadirs/SpeyerThomas/T                        
-                             ex/b60bcb785b6c2cdc.tex                            
-[11/11/26 19:10:30] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}s_{v_1}                            
-                             s_{v_2}\cdots s_{v_n} = s_1                        
-                             s_2\cdots                                          
-                             s_n\special{dvisvgm:raw                            
-                             </g>} to                                           
-                             ../mediadirs/SpeyerThomas/T                        
-                             ex/cd706fbefc3a690c.tex                            
-Animation 3: FadeIn(VGroup of 3 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 3 submobjects):  42%|████▏     | 5/12 [00:00<00:00, 41.20it/s]Animation 3: FadeIn(VGroup of 3 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 40.61it/s]                                                                                             [11/11/26 19:10:33] INFO     Animation 3 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:39] INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/c78a029eff53f5cf                         
-                             bf4018c2c4c4119a3d21668be3                         
-                             fbbda607965ae6a844eca3.mp4                         
+                             yerThomas/90fe00c19f67672c                         
+                             3ccec7ff420e476002b4a75e38                         
+                             6d4c97730791edce314f37.mp4                         
                              '                                                  
-[11/11/26 19:10:36] INFO     Animation 4 : Partial      scene_file_writer.py:173
+Animation 7: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 7: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 53.38it/s]Animation 7: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 53.74it/s]                                                                                             [11/11/26 19:16:40] INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/6d68860f9a23aab2                         
-                             de2d120f4c02b28fc709982607                         
-                             41edce5b2ac4c881059802.mp4                         
+                             yerThomas/91e53738905f7cfd                         
+                             85ad993d5309c86932d6010c0c                         
+                             7b7b94809110dba7bb3de7.mp4                         
                              '                                                  
-Animation 5: FadeIn(VGroup of 3 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 5: FadeIn(VGroup of 3 submobjects):  75%|███████▌  | 9/12 [00:00<00:00, 81.77it/s]                                                                                            [11/11/26 19:10:37] INFO     Animation 5 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:42] INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/afb199eb751a4859                         
-                             694036de248dd21c3464be049c                         
-                             b6b51c029fb8a07eb50995.mp4                         
+                             yerThomas/b8d6affb373d05b7                         
+                             70fe5ce178094fa4a205fd49ca                         
+                             410e85f165c7f7a00c33f3.mp4                         
                              '                                                  
-[11/11/26 19:10:38] INFO     Animation 6 : Partial      scene_file_writer.py:173
+Animation 9: FadeIn(Text('Nakanishi–Zelevinsky:')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                         [11/11/26 19:16:43] INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/fc1f6f4b650a702c                         
-                             b489a5c873e3a837982a472802                         
-                             96b9c2c7468d7b37bc0cf9.mp4                         
+                             yerThomas/7016d31abcdf52bd                         
+                             7a8e7cef36e13137e4c0c7f492                         
+                             57bbf8053656eef217676a.mp4                         
                              '                                                  
-Animation 7: FadeIn(VGroup of 3 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 7: FadeIn(VGroup of 3 submobjects):  50%|█████     | 6/12 [00:00<00:00, 56.38it/s]Animation 7: FadeIn(VGroup of 3 submobjects): 100%|██████████| 12/12 [00:00<00:00, 54.86it/s]                                                                                             [11/11/26 19:10:39] INFO     Animation 7 : Partial      scene_file_writer.py:173
+Animation 10: Write(MathTex('B_t \\;=\\; C^{\\mathsf T}\\, B_0\\, C')):   0%|          | 0/24 [00:00<?, ?it/s]Animation 10: Write(MathTex('B_t \\;=\\; C^{\\mathsf T}\\, B_0\\, C')):  75%|███████▌  | 18/24 [00:00<00:00, 166.67it/s]                                                                                                                                            INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/1d2f222239b78925                         
-                             eac85617360cd96c48779e090f                         
-                             50723a44f5c694c2f16d58.mp4                         
+                             yerThomas/3380ddc9b0a62f24                         
+                             53c5993ec1426a5f57355717dc                         
+                             2891b31f24a1935d8cc76c.mp4                         
                              '                                                  
-[11/11/26 19:10:41] INFO     Animation 8 : Partial      scene_file_writer.py:173
+Animation 11: FadeIn(Text('columns of C = the c-vectors')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                 [11/11/26 19:16:44] INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/db4135f824786a76                         
-                             c9b0ddce2d4f718fdd1192bcc2                         
-                             3ff0576b46ca8030c580c7.mp4                         
+                             yerThomas/c8986428d6242b1d                         
+                             e62c5631d112807e7a5531d983                         
+                             fcf84d5d2d6b924ee84b70.mp4                         
                              '                                                  
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}B_t \;=\;                          
-                             C^{\mathsf T}\, B_0\,                              
-                             C\special{dvisvgm:raw </g>}                        
-                             to                                                 
-                             ../mediadirs/SpeyerThomas/T                        
-                             ex/70b8f5343413c0fe.tex                            
-Animation 9: FadeIn(Text('Nakanishi–Zelevinsky:')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 9: FadeIn(Text('Nakanishi–Zelevinsky:')):  56%|█████▌    | 5/9 [00:00<00:00, 46.49it/s]                                                                                                 [11/11/26 19:10:44] INFO     Animation 9 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:46] INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/faeae49d6bcde327                         
-                             4b2147a24b2c9c396c100caf64                         
-                             221621c28e131162c0c8d4.mp4                         
+                             yerThomas/91315735b28672d0                         
+                             83c71db05ffa9284f690e0fdf5                         
+                             15e962e3661329bb82361c.mp4                         
                              '                                                  
-Animation 10: Write(MathTex('B_t \\;=\\; C^{\\mathsf T}\\, B_0\\, C')):   0%|          | 0/24 [00:00<?, ?it/s]Animation 10: Write(MathTex('B_t \\;=\\; C^{\\mathsf T}\\, B_0\\, C')):  62%|██████▎   | 15/24 [00:00<00:00, 134.75it/s]                                                                                                                        [11/11/26 19:10:46] INFO     Animation 10 : Partial     scene_file_writer.py:173
+Animation 13: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 13: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 16.52it/s]Animation 13: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 16.08it/s]Animation 13: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 16.80it/s]Animation 13: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 17.01it/s]                                                                           [11/11/26 19:16:48] INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         
                              eyerThomas/videos/ch2/480p                         
                              15/partial_movie_files/Spe                         
-                             yerThomas/09468d7bf4762291                         
-                             935a78164d3d7e6acb13a084a2                         
-                             256e4c8338727abec6a235.mp4                         
-                             '                                                  
-Animation 11: FadeIn(Text('columns of C = the c-vectors')):   0%|          | 0/8 [00:00<?, ?it/s]Animation 11: FadeIn(Text('columns of C = the c-vectors')):  88%|████████▊ | 7/8 [00:00<00:00, 65.68it/s]                                                                                                         [11/11/26 19:10:47] INFO     Animation 11 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Sp                         
-                             eyerThomas/videos/ch2/480p                         
-                             15/partial_movie_files/Spe                         
-                             yerThomas/a272bfbb778dca72                         
-                             cab50e065b5c30a29969db54c1                         
-                             9b2b216ba4fe6703072451.mp4                         
-                             '                                                  
-[11/11/26 19:10:50] INFO     Animation 12 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Sp                         
-                             eyerThomas/videos/ch2/480p                         
-                             15/partial_movie_files/Spe                         
-                             yerThomas/fbef8c9b5c6dc337                         
-                             adeabb3f93a575fc864b24b102                         
-                             f2ac6d963e14598c4b8426.mp4                         
-                             '                                                  
-Animation 13: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 13: FadeOut(Group):  11%|█         | 1/9 [00:00<00:01,  6.77it/s]Animation 13: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00,  7.30it/s]Animation 13: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 10.21it/s]Animation 13: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 10.09it/s]Animation 13: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 11.44it/s]                                                                           [11/11/26 19:10:54] INFO     Animation 13 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Sp                         
-                             eyerThomas/videos/ch2/480p                         
-                             15/partial_movie_files/Spe                         
-                             yerThomas/5f6178244fcff307                         
-                             d364f9f08040e61c3012243352                         
-                             7092152a7b0ef9bea494ff.mp4                         
+                             yerThomas/958c53a9ee0269b9                         
+                             53bb73fdf10b8c3f4dffd9311e                         
+                             fe7b0fb36d66c32c5bc8ca.mp4                         
                              '                                                  
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:10:59] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 19:16:50] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
                              Manim Community v0.22.1'}                          
-[11/11/26 19:11:00] INFO                                scene_file_writer.py:999
+                    INFO                                scene_file_writer.py:999
                              File ready at                                      
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Sp                         

@@ -1164,3 +1164,22 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: Moves.lean (IsWgen, Reachable, MoveInv, Reachable.moveInv, Reachable.isWgen_iff), CoxeterPow.lean (coxInv, coxUnit, coxPow
   m : Z, isW_coxPow, coxPow_preserves, coxPow_inv, coxPow_commute).
 - NOW: TheoremA.lean (quiverOfGram, StOk, colMat, transport lemmas, posFirst permutation + stable partition, theoremA).
+- Design (golf): Z[rho] as fixed-length int lists mod h; Rho = dyadic isolating interval + gcd zero test; Graeffe test
+  for cyclotomic f (replaces strip_cyclotomic); descent cap = T(B) = (n(1+beta))^(8n^5) >= N_* (Thm explicit); no E cap;
+  grid j=0..n (n+1 points suffice by the pigeonhole of Lemma goods); Gelfand on E_e = M^e - rho^e y lam/(lam y) exactly
+  in Z[rho] (no interval matrices; window: |alpha_k| min|w_i| (rho/th)^m > ||G^-T|| C); path via best-first on sum|C|.
+- golf v1 (276 lines) works: selftest 49, disc 4, r4b2 266 -> 0 disagreements with exact (answers, paths acyclic,
+  reflection classes); golf tsum 124 s vs exact 212 s. Copy at scratchpad/golf_v1.py; r4b3 running (cmpg_v1_r4b3.out).
+  Next: compress to <= 200 lines.
+- Porting agent finished quiver3.html (js/mutationAcyclic.js; 0 disagreements JS vs Python; 11 rank-5 cases time out
+  600-900 s in both). Report to user.
+- DONE: TheoremA.lean: quiverOfGram, StOk, colMat, bil_mulVec_mulVec, reflMat_transport, prod_map_filter (stable partition),
+  exists_perm_filter_first, det_eq_one_of_unitri, theoremA (algorithmic Theorem A) — axioms: ST + Kac. Full build OK.
+- NEXT: spectral layer + derived-category model design (see plan below), Lemma tits.
+  Model fields planned: Obj, cls, sh, tau, hom : Obj->Obj->N, P i; cls_sh, cls_tau (Phi), U0^T cls(P i) = e_i; hom_sh, hom_tau,
+  sh_tau, serre (hom X (sh Y) = hom Y (tau X)); IsMod, mod_or/mod_unique (H1), hereditary vanishing, euler_mod; tobj (m,i) =
+  tau^m P i, IsMod for m<=0, IsMod (sh tobj) for m>=1 (H2); tobj injective, cls injective on T, T disjoint sh T (non-Dynkin);
+  vanishing preinj->preproj, reg->preproj, preinj->reg (H3); path-directedness (ZQ0^op arrows (m,j)->(m,i), (m,i)->(m-1,j) for
+  i->j); arrows => hom != 0; hom X X >= 1; Kronecker (Bondal) sequence; exceptional-pair cone (Z: cls = cls B - cls A,
+  hom B Z != 0, hom Z (sh A) != 0); dlPT limits for regular modules (both directions); Kac (positive real roots = cls of
+  modules); classes of T are real roots; Prop slice (sections -> positive systems w Delta+, triangular Gram, Q_Sigma).

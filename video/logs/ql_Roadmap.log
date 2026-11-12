@@ -1,0 +1,162 @@
+Manim Community v0.22.1
+
+[11/11/26 19:16:34] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             b7633ac6c697180ce1e626628d                         
+                             3f42360e21361b251d96e0385a                         
+                             32b81fcdbda6.mp4'                                  
+Animation 1: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   [11/11/26 19:16:35] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             dc4d6c646bd5ddba527526fbc0                         
+                             dacc6e0176059158df26f67535                         
+                             30bb316d98cc.mp4'                                  
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             0b44fc7583dc66e4f304cecbfc                         
+                             fb3d8953aea604f0aedaa9591e                         
+                             3e6e94b782da.mp4'                                  
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   [11/11/26 19:16:36] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             cb57489bcc241df1217f50d7b6                         
+                             71d6f85eb10cb91d1278fd7a29                         
+                             6e99d51ee3ee.mp4'                                  
+                    INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             ab225ad190dac04a078c1949ad                         
+                             f94aee0d92e78a6075f5510c68                         
+                             4e2e6eb3ba7d.mp4'                                  
+Animation 5: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   [11/11/26 19:16:37] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             4cb82b29b02f66f6d2ef2e49e8                         
+                             6753393f8a03e400b3be50936e                         
+                             c27e1b3724ad.mp4'                                  
+                    INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             88712429a00ed854586c5a7bce                         
+                             49fb3c75baf9b5accb9960e2c5                         
+                             388b4b38d826.mp4'                                  
+Animation 7: FadeIn(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   [11/11/26 19:16:38] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             db77d729ff8ce73ef07fc1f646                         
+                             3b015842b4f7fa4ab6d375c4de                         
+                             115e18f17e0f.mp4'                                  
+[11/11/26 19:16:39] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             bff441d6f9de78ed3fcba64ee3                         
+                             cb665a41c7f4b376fc56826bfa                         
+                             973c0080f0b8.mp4'                                  
+Animation 9: FadeIn(Text('Rank 3: a closed-form answer exists')), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 9: FadeIn(Text('Rank 3: a closed-form answer exists')), etc.:  58%|█████▊    | 7/12 [00:00<00:00, 60.91it/s]                                                                                                                      [11/11/26 19:16:40] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             6bd2312f21d1e3b2ff5b521d5d                         
+                             6610c8a1264e2d92e5773b225a                         
+                             b943eb503171.mp4'                                  
+[11/11/26 19:16:41] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             75dedd48f80f5ad824b269e7a0                         
+                             635b9483dca00aef054ff36c97                         
+                             f204f2db5d81.mp4'                                  
+Animation 11: FadeIn(Text('We use rank 3 to see the geometry.')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                                            INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             667dc2bd143eab70f4955a163e                         
+                             4218dec71431bc81c60633f519                         
+                             69cb42133761.mp4'                                  
+[11/11/26 19:16:42] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             7bbe276e9526025e9ce924448e                         
+                             f8d22bb1b9461f90a9a906dde3                         
+                             f80299e2a284.mp4'                                  
+Animation 13: FadeIn(Text('The algorithm works in every rank.')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                        [11/11/26 19:16:43] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             ba69b9008fe5b8be27541d46eb                         
+                             6091b9a4f8c10f226cee7929af                         
+                             187269713359.mp4'                                  
+[11/11/26 19:16:44] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             68b33bc3cd0c1cb86d063ed5fc                         
+                             4d17370a1bae4b3fa45119d52d                         
+                             4d4caa88db9c.mp4'                                  
+Animation 15: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 15: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 19.52it/s]Animation 15: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00, 20.48it/s]Animation 15: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 21.78it/s]                                                                           [11/11/26 19:16:46] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/pa                         
+                             rtial_movie_files/Roadmap/                         
+                             4c6e30e1cd548f591e2e9b8125                         
+                             41cf6553e2e85b52536fdcdb63                         
+                             e0c1a2923737.mp4'                                  
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+[11/11/26 19:16:48] WARNING  Some options were not      scene_file_writer.py:944
+                             used: {'shortest': '1',                            
+                             'metadata':                                        
+                             'comment=Rendered with                             
+                             Manim Community v0.22.1'}                          
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ro                         
+                             admap/videos/ch1/480p15/Ro                         
+                             admap.mp4'                                         
+                                                                                
+                    INFO     Rendered Roadmap                     manager.py:226
+                             Played 16 animations                               
+EXIT 0

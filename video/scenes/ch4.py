@@ -28,7 +28,7 @@ class Miss(Narrated):
         self.play(FadeIn(so), run_time=0.8)
         self.wait(2.5)
         l = VGroup(M(r'U(B,\sigma^*)', 40), T('companion world', 22, MUTED)).arrange(DOWN, buff=0.12).move_to(LEFT * 3.8 + DOWN * 0.6)
-        r = VGroup(M(r'\chi_{Q_0}', 44, POS), T("Q₀'s world", 22, MUTED)).arrange(DOWN, buff=0.12).move_to(RIGHT * 3.8 + DOWN * 0.6)
+        r = VGroup(M(r'\chi_{Q_0}', 44, GOLD), T("Q₀'s world", 22, MUTED)).arrange(DOWN, buff=0.12).move_to(RIGHT * 3.8 + DOWN * 0.6)
         arr = DoubleArrow(l.get_right(), r.get_left(), buff=0.3, color=GOLD, stroke_width=4)
         al = T('same form, different basis', 24, GOLD).next_to(arr, UP, buff=0.12)
         self.play(FadeIn(l), FadeIn(r), GrowFromCenter(arr), FadeIn(al), run_time=1.2)
@@ -56,10 +56,10 @@ class Strip(Narrated):
     """the transjective component as a strip; (p, q); cutoffs and slices."""
     def construct(self):
         nodes = strip_nodes()
-        SC = 1.05; Y0 = 1.3; ROWY = {2: 0.8, 1: 0.0, 0: -0.8}
+        SC = 0.78; Y0 = 1.3; ROWY = {2: 0.8, 1: 0.0, 0: -0.8}
         pos = {}
         for (m, i, x) in nodes:
-            if abs(x * SC) < 6.9:
+            if -5.6 < x * SC < 6.6:
                 pos[(m, i)] = np.array([x * SC, Y0 + ROWY[i], 0])
         order = [k for k in sorted(pos, key=lambda k: pos[k][0])]
         dots = {k: Dot(pos[k], radius=0.1, color=VCOL[k[1]]) for k in order}
@@ -73,7 +73,7 @@ class Strip(Narrated):
         ttl = T('the transjective component', 30, INK).to_edge(UP, buff=0.35)
         self.play(FadeIn(ttl), run_time=0.6)
         self.play(LaggedStart(*[GrowFromCenter(d) for d in dots.values()], lag_ratio=0.04), run_time=1.6)
-        rows = VGroup(*[T('vertex %d' % (i + 1), 20, VCOL[i]).move_to([-6.6, Y0 + ROWY[i], 0]) for i in range(3)])
+        rows = VGroup(*[T('vertex %d' % (i + 1), 20, VCOL[i]).move_to([-6.45, Y0 + ROWY[i], 0]) for i in range(3)])
         self.play(FadeIn(rows), run_time=0.5)
         labs = VGroup()
         for i in range(3):
@@ -106,8 +106,8 @@ class Strip(Narrated):
             sel = [(-1, 0)] + sel
 
         def angle(k):
-            x = pos[k][0] / SC
-            return math.radians(45 + 13 * x)
+            idx = pos[k][0] / SC / 1.925          # node index along the strip (P2 = 0)
+            return math.radians(45 + 11 * idx)
         pts = {}
         for k in sel:
             th = angle(k); pts[k] = O + R * np.array([math.cos(th), math.sin(th), 0])
@@ -160,7 +160,7 @@ class Strip(Narrated):
         ok = T('every arrow across the cutoff points INTO the lit side', 26, POS).move_to(DOWN * 1.2)
         self.play(FadeIn(ok), run_time=0.6)
         bad_from = [k for k in order if pos[k][0] > -0.9][1]
-        bad_to = [k for k in order if pos[k][0] < -0.9][-2]
+        bad_to = [k for k in order if pos[k][0] < -0.9][-1]
         bad = Arrow(pos[bad_from] + DOWN * 0.05, pos[bad_to] + DOWN * 0.05, buff=0.14, color=NEG, stroke_width=4)
         badx = T('✗', 34, NEG).next_to(bad, DOWN, buff=0.05)
         self.play(GrowArrow(bad), FadeIn(badx), run_time=0.8)
@@ -173,7 +173,8 @@ class Strip(Narrated):
             lit = [k for k in order if k[1] == i and pos[k][0] > -0.9]
             first.append(lit[0])
         ring = VGroup(*[Circle(radius=0.2, color=INK, stroke_width=3).move_to(pos[k]) for k in first])
-        self.play(Create(ring), run_time=0.8)
+        sl_arrows = [a[2] for a in arrows if a[0] in first and a[1] in first]
+        self.play(Create(ring), *[a.animate.set_color(GOLD).set_stroke(width=5) for a in sl_arrows], run_time=0.8)
         slc = VGroup(T('slice = closed under arrows', 28, GOLD),
                      T('a copy of an acyclic quiver, obtained from Q₀', 24),
                      T('by reflecting at sinks and sources', 24)).arrange(DOWN, buff=0.12).move_to(DOWN * 2.7)
@@ -296,7 +297,7 @@ class ProofM(Narrated):
         kr2 = T('forced into the empty quadrant: impossible', 22, NEG).next_to(kr, DOWN, buff=0.08)
         self.play(Create(kl), FadeIn(kr), FadeIn(kr2), shade.animate.set_fill(NEG, opacity=0.22), run_time=1.4)
         self.wait(2.0)
-        uni = T('so dim Hom(A, B′) = 1', 24, POS).next_to(kr2, DOWN, buff=0.15)
+        uni = T('so dim Hom(A, B′) = 1', 24, GOLD).next_to(kr2, DOWN, buff=0.15)
         self.play(FadeIn(uni), FadeOut(kl), shade.animate.set_fill(MUTED, opacity=0.18), run_time=0.8)
         self.until(end)
 
@@ -336,7 +337,7 @@ class ProofM(Narrated):
         self.play(lvl.animate.set_value(5.4), run_time=0.7)
         boom = T('through the ceiling!', 28, NEG).next_to(frame, LEFT, buff=0.5).shift(UP * 2.4)
         self.play(FadeIn(boom, scale=1.3), Flash(ceil.get_center(), color=NEG, flash_radius=0.8), run_time=0.8)
-        qed = badge('no violations: Theorem M holds', POS, 28).move_to(DOWN * 3.4 + LEFT * 1.5)
+        qed = badge('no violations: Theorem M holds', GOLD, 28).move_to(DOWN * 3.4 + LEFT * 1.5)
         self.play(FadeIn(qed), run_time=0.8)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
@@ -383,9 +384,9 @@ class Stuck(Narrated):
         self.play(FadeOut(Group(*[m for m in self.mobjects if m is not hdr])), run_time=0.6)
         chain = VGroup(
             T('heights are positive; finitely many roots below any height', 26),
-            T('⇒  the descent stops', 28, POS),
+            T('⇒  the descent stops', 28, GOLD),
             T('obtuse basis generating the whole reflection group', 26),
-            T('⇒  (Dyer) the simple roots of the chamber containing the target', 26, POS),
+            T('⇒  (Dyer) the simple roots of the chamber containing the target', 26, GOLD),
             T('target on the axis  ⇒  (Theorem M) a slice', 26),
             T('⇒  triangular  ⇒  acyclic', 30, GOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(DOWN * 0.3)
         waits = [1.8, 1.6, 2.5, 3.5, 3.0, 1.0]
@@ -437,7 +438,7 @@ class Walk(Narrated):
 
         end = self.say('walk3')
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
-        logic = VGroup(T('mutation-acyclic', 30), T('⇒  its seed order produces a receipt', 30, POS),
+        logic = VGroup(T('mutation-acyclic', 30), T('⇒  its seed order produces a receipt', 30, GOLD),
                        T('so:  no receipt at any ordering', 30), T('⇒  not mutation-acyclic', 30, NEG)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         logic.move_to(UP * 0.6)
         for i, l in enumerate(logic):

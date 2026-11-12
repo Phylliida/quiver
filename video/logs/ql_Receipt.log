@@ -1,304 +1,215 @@
 Manim Community v0.22.1
 
-[11/11/26 19:10:25] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}7\special{d                        
-                             visvgm:raw </g>} to                                
-                             ../mediadirs/Receipt/Tex/9b                        
-                             abf744f1d8badf.tex                                 
-[11/11/26 19:10:26] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}1\special{d                        
-                             visvgm:raw </g>} to                                
-                             ../mediadirs/Receipt/Tex/e6                        
-                             a566ad7d876b8c.tex                                 
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}0\special{d                        
-                             visvgm:raw </g>} to                                
-                             ../mediadirs/Receipt/Tex/ab                        
-                             0de9a363d86c5f.tex                                 
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}2\special{d                        
-                             visvgm:raw </g>} to                                
-                             ../mediadirs/Receipt/Tex/92                        
-                             c26d21f4d400ae.tex                                 
-[11/11/26 19:10:27] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}24\special{                        
-                             dvisvgm:raw </g>} to                               
-                             ../mediadirs/Receipt/Tex/36                        
-                             543ba25b9f4972.tex                                 
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}5\special{d                        
-                             visvgm:raw </g>} to                                
-                             ../mediadirs/Receipt/Tex/80                        
-                             535c2a91306081.tex                                 
-[11/11/26 19:10:28] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}-5\special{                        
-                             dvisvgm:raw </g>} to                               
-                             ../mediadirs/Receipt/Tex/ef                        
-                             f8c05b32c0e4cb.tex                                 
-                    INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}-1\special{                        
-                             dvisvgm:raw </g>} to                               
-                             ../mediadirs/Receipt/Tex/c2                        
-                             3ddb62c6b962a3.tex                                 
-[11/11/26 19:10:29] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}-2\special{                        
-                             dvisvgm:raw </g>} to                               
-                             ../mediadirs/Receipt/Tex/a3                        
-                             17ef29d8354306.tex                                 
-[11/11/26 19:10:30] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}-4\special{                        
-                             dvisvgm:raw </g>} to                               
-                             ../mediadirs/Receipt/Tex/32                        
-                             4f47f6eae5e3af.tex                                 
-[11/11/26 19:10:31] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}\left[\begi                        
-                             n{array}{c}\quad \\\quad                           
-                             \\\quad \\\quad                                    
-                             \\\end{array}\right.\specia                        
-                             l{dvisvgm:raw </g>} to                             
-                             ../mediadirs/Receipt/Tex/e1                        
-                             cd2a6f00dc4e3e.tex                                 
-[11/11/26 19:10:32] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}\left.\begi                        
-                             n{array}{c}\quad \\\quad                           
-                             \\\quad \\\quad                                    
-                             \\\end{array}\right]\specia                        
-                             l{dvisvgm:raw </g>} to                             
-                             ../mediadirs/Receipt/Tex/76                        
-                             215a6065fc5237.tex                                 
-[11/11/26 19:10:33] INFO     Writing                     tex_file_writing.py:110
-                             \special{dvisvgm:raw <g                            
-                             id='unique000'>}C^{\mathsf                         
-                             T} =\special{dvisvgm:raw                           
-                             </g>} to                                           
-                             ../mediadirs/Receipt/Tex/4c                        
-                             603b7f756f1193.tex                                 
-Animation 0: FadeIn(Polygon), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 0: FadeIn(Polygon), etc.:  40%|████      | 6/15 [00:00<00:00, 50.14it/s]Animation 0: FadeIn(Polygon), etc.:  80%|████████  | 12/15 [00:00<00:00, 45.55it/s]                                                                                   [11/11/26 19:10:36] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/11/26 19:16:34] INFO     Animation 0 : Using cached    cairo_renderer.py:105
+                             data (hash :                                       
+                             757587271300979e617bd3acdbe2b                      
+                             a5c273902019e0a5e9fbc6112d0d5                      
+                             576625)                                            
+Animation 0: FadeIn(Polygon), etc.:   0%|          | 0/1 [00:00<?, ?it/s]                                                                         Animation 1: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 1: FadeIn(VGroup of 3 submobjects), etc.:  92%|█████████▏| 11/12 [00:00<00:00, 109.10it/s]                                                                                                    [11/11/26 19:16:35] INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             757587271300979e617bd3acdb                         
-                             e2ba5c273902019e0a5e9fbc61                         
-                             12d0d5576625.mp4'                                  
-Animation 1: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 1: FadeIn(VGroup of 3 submobjects), etc.:  33%|███▎      | 4/12 [00:00<00:00, 38.50it/s]Animation 1: FadeIn(VGroup of 3 submobjects), etc.:  92%|█████████▏| 11/12 [00:00<00:00, 52.50it/s]                                                                                                                       INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             a9aa21e30b17ddc7f61c5dc47f                         
+                             949ec5e2fba29642ca34ce63d3                         
+                             84523f05e358.mp4'                                  
+Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 2: FadeIn(VGroup of 2 submobjects):  92%|█████████▏| 11/12 [00:00<00:00, 106.56it/s]                                                                                                                  INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             1ab47c522781a13b248e032f98                         
-                             55f518fe97f2c026379f4498bd                         
-                             5633d5c89f5c.mp4'                                  
-Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 2: FadeIn(VGroup of 2 submobjects):  42%|████▏     | 5/12 [00:00<00:00, 49.47it/s]Animation 2: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 47.78it/s]                                                                                             [11/11/26 19:10:37] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             8c2baad7ea1c7930ef2ea252d0                         
+                             c9bbe41e1856f209a02b698055                         
+                             8c4fe9de2f75.mp4'                                  
+Animation 3: FadeIn(VGroup of 4 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 4 submobjects):  67%|██████▋   | 6/9 [00:00<00:00, 50.56it/s]                                                                                           [11/11/26 19:16:36] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             6f5be50d2f29c03118341c97c5                         
-                             bf2e294a3ff2687581659de384                         
-                             798c3788210b.mp4'                                  
-Animation 3: FadeIn(VGroup of 4 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 4 submobjects):  67%|██████▋   | 6/9 [00:00<00:00, 54.76it/s]                                                                                           [11/11/26 19:10:38] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             cab6e4d7ec46f2a8e48f40a1fd                         
+                             ee27d5c2aedb88886ac8d9f0aa                         
+                             122163f67d72.mp4'                                  
+Animation 4: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 4: FadeIn(VGroup of 3 submobjects), etc.:  67%|██████▋   | 8/12 [00:00<00:00, 73.27it/s]                                                                                                  [11/11/26 19:16:37] INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             346e3573c24d01270813414c67                         
-                             c8888c633ccb2cedf964a28f6c                         
-                             2f8384a7143a.mp4'                                  
-Animation 4: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 4: FadeIn(VGroup of 3 submobjects), etc.:  67%|██████▋   | 8/12 [00:00<00:00, 75.68it/s]                                                                                                  [11/11/26 19:10:39] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             dda34a01989786f222a8f32be1                         
+                             4a14140413c04fc8d30af89903                         
+                             1ec49996ec87.mp4'                                  
+Animation 5: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                     [11/11/26 19:16:38] INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             49cc6af0af4a07e05de8ea092f                         
-                             a91828b76e27f2405ca997869a                         
-                             f993e4cd4d93.mp4'                                  
-Animation 5: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                     [11/11/26 19:10:40] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             37e224bc3e0c44d8a58cb404aa                         
+                             bdb38c087dcc36af7095b494e9                         
+                             87026ee64f75.mp4'                                  
+                    INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             24fef0adf200f18fcce4d598ab                         
-                             78764f61eb6818d38c2c102e82                         
-                             ae61d94774de.mp4'                                  
-[11/11/26 19:10:41] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             dc1e54ae34813c10f24ce4ff50                         
+                             fb8908b437f38aaeb690d82e94                         
+                             1e8889d748a1.mp4'                                  
+Animation 7: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                     [11/11/26 19:16:39] INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             0bcdadd6c6d57e288882f40ed3                         
-                             ed88392414f80f79c222dfc78b                         
-                             261c80581c71.mp4'                                  
-Animation 7: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                         INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             c2ba8447d1267f245542eaf771                         
+                             b97cd76002a5da39f56f938d94                         
+                             b1b0b4693049.mp4'                                  
+                    INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             28d8e79423b7866c21fc3f5abe                         
-                             29cb32b26f85da00388dc4229a                         
-                             4b9947fc17ee.mp4'                                  
-[11/11/26 19:10:42] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             398b7406c521b7507434f94f43                         
+                             a9408c014eaf78a06788612640                         
+                             818c2ee09948.mp4'                                  
+Animation 9: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                     [11/11/26 19:16:40] INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             a2efef896807d4349e6c2d7d20                         
-                             521043b689f6aabe6db2fed112                         
-                             3f779598a1d3.mp4'                                  
-Animation 9: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                     [11/11/26 19:10:43] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             841255efa8aac551aab4669eba                         
+                             9e33ee5a09f1cc95c493dca25c                         
+                             b0ff0acf5d19.mp4'                                  
+                    INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             e88dba46ceb2061629fab67903                         
-                             3a56bfe4cea7f2d1933532d923                         
-                             014a3a013893.mp4'                                  
-[11/11/26 19:10:44] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             ab4d12b2894ccbb884bc306dfe                         
+                             e2bd40270e344bfd73326367ed                         
+                             1ccdff6dfcd9.mp4'                                  
+Animation 11: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                      [11/11/26 19:16:41] INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             a27fc926f1a2cd800923e43991                         
-                             4b985b318fd376cf0f53b9583b                         
-                             02df164db2be.mp4'                                  
-Animation 11: FadeIn(Text('✓')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                      [11/11/26 19:10:45] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             b4be3c4eb46efa110a61a1636b                         
+                             f55956e4fe758caa269d62f546                         
+                             83ce0cccd71f.mp4'                                  
+                    INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             46a5730e3d5614c250baadd60c                         
-                             7f27cf48515c22082ca1077223                         
-                             eb54ff20924f.mp4'                                  
-[11/11/26 19:10:46] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             233b6f8dcdbbc12ea10c873924                         
+                             bd04ab807c445fd718cdba2e9f                         
+                             3d4259e49a9e.mp4'                                  
+Animation 13: FadeIn(Text('⇒  B is mutation-equivalent to Q₀')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 13: FadeIn(Text('⇒  B is mutation-equivalent to Q₀')):  75%|███████▌  | 9/12 [00:00<00:00, 87.42it/s]                                                                                                               [11/11/26 19:16:42] INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             1dcc755e64ba7411f70ae07e50                         
-                             5cdc318ec7bd7f49f45ec497c6                         
-                             4bb4a59ad555.mp4'                                  
-Animation 13: FadeIn(Text('⇒  B is mutation-equivalent to Q₀')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 13: FadeIn(Text('⇒  B is mutation-equivalent to Q₀')):  42%|████▏     | 5/12 [00:00<00:00, 41.18it/s]Animation 13: FadeIn(Text('⇒  B is mutation-equivalent to Q₀')):  83%|████████▎ | 10/12 [00:00<00:00, 40.89it/s]                                                                                                                [11/11/26 19:10:48] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             8220caffe2af34e1bf68e8bb33                         
+                             7890b5ad90c57792e1c3b06c25                         
+                             4b928301db62.mp4'                                  
+[11/11/26 19:16:43] INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             e74a34c258a697d4be0ca5016c                         
-                             20362d41348e61c175cbb8da48                         
-                             259fad4b8d89.mp4'                                  
-[11/11/26 19:10:51] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             1d593ee323fc358f2e517791ad                         
+                             14d78701a9ab2cc35845f7c12f                         
+                             5d2a1b064691.mp4'                                  
+Animation 15: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 9/12 [00:00<00:00, 82.24it/s]                                                                                             [11/11/26 19:16:44] INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             e281f13c64028886e3078171ea                         
-                             85de9ed62b8416c9f2b34fb73e                         
-                             1b88b32a0549.mp4'                                  
-Animation 15: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 2 submobjects):  42%|████▏     | 5/12 [00:00<00:00, 48.15it/s]Animation 15: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 10/12 [00:00<00:00, 46.58it/s]                                                                                              [11/11/26 19:10:53] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             3dc3689f3fd2feb6ea3ea89338                         
+                             84d37c87266ad9aabf946ea088                         
+                             982f886ed576.mp4'                                  
+[11/11/26 19:16:46] INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             a0928bd2584c4be5cd4ac2a3d6                         
-                             2c98c47293c613b8568a4d1e2e                         
-                             78e486333f02.mp4'                                  
-[11/11/26 19:10:55] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             26d967f33025311c00559adc23                         
+                             d03b85c7f693d22cb23c92944b                         
+                             71a032d8bbf6.mp4'                                  
+Animation 17: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 17: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 116.84it/s]                                                                                                                   INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             2108c5a98d86e00ba592dc2082                         
-                             86b4a8908ed31c5988b5fab5e5                         
-                             ce0990c69a12.mp4'                                  
-Animation 17: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 17: FadeIn(VGroup of 2 submobjects):  58%|█████▊    | 7/12 [00:00<00:00, 60.24it/s]                                                                                             [11/11/26 19:10:57] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             bdabf162ef7b7b2f0fc2bf68df                         
+                             3397e77fb97c6e3a330e9c5d28                         
+                             f34b0b5c0553.mp4'                                  
+[11/11/26 19:16:48] INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             58b73c31a0b48facdfbde156b1                         
-                             946f323c1d8dc6600f33a626e3                         
-                             dbfc2bab09f7.mp4'                                  
-[11/11/26 19:11:00] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             e8ec017f4938906a55b486dc34                         
+                             323becfb8a936042141105708b                         
+                             377acc5e3d5d.mp4'                                  
+Animation 19: FadeOut(VGroup of 2 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 19: FadeOut(VGroup of 2 submobjects):  75%|███████▌  | 6/8 [00:00<00:00, 57.63it/s]                                                                                             [11/11/26 19:16:49] INFO     Animation 19 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             4a0ad1e3cf702e8d32a89cee36                         
-                             0ae0c629f99124e739363a2212                         
-                             5789ec5af322.mp4'                                  
-Animation 19: FadeOut(VGroup of 2 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 19: FadeOut(VGroup of 2 submobjects):  75%|███████▌  | 6/8 [00:00<00:00, 52.83it/s]                                                                                             [11/11/26 19:11:02] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             bb5d461ec0a9b5ef40b35650ca                         
+                             0a095bce9016fce73b0f31f55d                         
+                             50425662f9c9.mp4'                                  
+Animation 20: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 8/12 [00:00<00:00, 79.25it/s]                                                                                             [11/11/26 19:16:50] INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             2ad1f3583e31637c90f00da834                         
-                             c0686bceaea5038d8024e14db0                         
-                             da395928266c.mp4'                                  
-Animation 20: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 56.81it/s]Animation 20: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 54.98it/s]                                                                                              [11/11/26 19:11:03] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             482da1ea51f242117e7b5c0edd                         
+                             620cb9a19443e6df4f423a61eb                         
+                             ed1bb5d645b6.mp4'                                  
+[11/11/26 19:16:51] INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             877d0558de802594e3b05f0fc3                         
-                             d2e7bc917847c519d8632040f6                         
-                             0b019dbeed95.mp4'                                  
-[11/11/26 19:11:04] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             210c2303e786d9fa35a35717b3                         
+                             e1e2b0eee000b513d44fd282b6                         
+                             6ae889332184.mp4'                                  
+Animation 22: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 22: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00, 16.68it/s]Animation 22: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00, 14.80it/s]Animation 22: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 15.27it/s]Animation 22: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00, 15.58it/s]                                                                           [11/11/26 19:16:53] INFO     Animation 22 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              ceipt/videos/ch2/480p15/pa                         
                              rtial_movie_files/Receipt/                         
-                             fc82139291f9b72275346fce45                         
-                             7764f8a3ea643935f78dbc941c                         
-                             289ebc2261a5.mp4'                                  
-Animation 22: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 22: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00,  8.20it/s]Animation 22: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00,  8.57it/s]Animation 22: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00,  8.91it/s]Animation 22: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00,  8.41it/s]Animation 22: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00,  8.30it/s]Animation 22: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00,  8.20it/s]Animation 22: FadeOut(Group): 100%|██████████| 9/9 [00:01<00:00,  8.13it/s]                                                                           [11/11/26 19:11:09] INFO     Animation 22 : Partial     scene_file_writer.py:173
-                             movie file written in                              
-                             '/home/bepis/math/quiver-m                         
-                             utation/video/mediadirs/Re                         
-                             ceipt/videos/ch2/480p15/pa                         
-                             rtial_movie_files/Receipt/                         
-                             13b662c5f46ee9c5b8a01d9471                         
-                             3d22e530e5a800907dba13f374                         
-                             8dcd815d686f.mp4'                                  
+                             0cbefa7c95241a0cfa450fcef1                         
+                             2f80cbe0fb8f8ee434aa12498c                         
+                             3685ad1ecb70.mp4'                                  
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:11:12] WARNING  Some options were not      scene_file_writer.py:944
+[11/11/26 19:16:55] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
                              Manim Community v0.22.1'}                          
-[11/11/26 19:11:13] INFO                                scene_file_writer.py:999
+                    INFO                                scene_file_writer.py:999
                              File ready at                                      
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         

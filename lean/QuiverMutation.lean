@@ -6,6 +6,10 @@ import QuiverMutation.Axioms.Claims
 import QuiverMutation.NZ
 import QuiverMutation.Coxeter
 import QuiverMutation.Trace
+import QuiverMutation.Weyl
+import QuiverMutation.Moves
+import QuiverMutation.CoxeterPow
+import QuiverMutation.TheoremA
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

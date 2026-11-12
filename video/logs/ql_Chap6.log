@@ -1,0 +1,40 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                          [11/11/26 19:18:42] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ch                         
+                             ap6/videos/cards/480p15/pa                         
+                             rtial_movie_files/Chap6/4a                         
+                             f7d73b4e398549939345624e91                         
+                             0e421fdbe1c725cd707ec3db23                         
+                             b698cc6dc5.mp4'                                    
+                    INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ch                         
+                             ap6/videos/cards/480p15/pa                         
+                             rtial_movie_files/Chap6/35                         
+                             e96e0971458e7ef32cc35313c9                         
+                             26cf74d6ea9184b0e05a7d0095                         
+                             b90ecf1872.mp4'                                    
+Animation 2: FadeOut(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ch                         
+                             ap6/videos/cards/480p15/pa                         
+                             rtial_movie_files/Chap6/dd                         
+                             a99787cd8dd69feafc9cb3645b                         
+                             0ff9c4fc2d1b961582b72dd544                         
+                             2ede726387.mp4'                                    
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ch                         
+                             ap6/videos/cards/480p15/Ch                         
+                             ap6.mp4'                                           
+                                                                                
+                    INFO     Rendered Chap6                       manager.py:226
+                             Played 3 animations                                
+EXIT 0

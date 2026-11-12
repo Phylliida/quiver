@@ -1,0 +1,228 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 0: FadeIn(VGroup of 3 submobjects), etc.:  50%|█████     | 9/18 [00:00<00:00, 86.81it/s]Animation 0: FadeIn(VGroup of 3 submobjects), etc.: 100%|██████████| 18/18 [00:00<00:00, 79.68it/s]                                                                                                   [11/11/26 19:16:35] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/92bc                         
+                             0601a221d795379ada7b851a41                         
+                             da9a4005c4d02328aed273b0f5                         
+                             85e3bd3b.mp4'                                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}Q\special{d                        
+                             visvgm:raw </g>} to                                
+                             ../mediadirs/Twins/Tex/09b3                        
+                             b09a98eaa910.tex                                   
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}Q'\special{                        
+                             dvisvgm:raw </g>} to                               
+                             ../mediadirs/Twins/Tex/a80e                        
+                             5608b460cd15.tex                                   
+Animation 1: FadeIn(MathTex('Q')), etc.:   0%|          | 0/11 [00:00<?, ?it/s]                                                                               [11/11/26 19:16:36] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/060e                         
+                             bd43d80d60ee6bbacf8657c578                         
+                             d801110ce305703ed99a5b488a                         
+                             cf411331.mp4'                                      
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/8f9f                         
+                             6b42e8f8556c57492ab8aeb0a7                         
+                             dee2ecd616a63838de876eff5b                         
+                             ce2e0cfe.mp4'                                      
+Animation 3: FadeIn(Text('already acyclic')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                    [11/11/26 19:16:37] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/b310                         
+                             661ffac273b2e3121c9979f75c                         
+                             692d882f23bd259e2b0aee7142                         
+                             9eb35c38.mp4'                                      
+                    INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/079f                         
+                             44db65639450f43b5e7992f057                         
+                             e531c263f1f9397cc04218c163                         
+                             a37eb63a.mp4'                                      
+Animation 5: FadeIn(Text('never acyclic')):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                                      INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/126e                         
+                             79bb29a3e5c4b52772f9ac26b4                         
+                             1503074304fa42f5f6825b5583                         
+                             3a6b1500.mp4'                                      
+[11/11/26 19:16:38] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/cff9                         
+                             5a94453c5dc0174e3e4fece183                         
+                             1668aa4a88d930441abd6a4f48                         
+                             39eb46d2.mp4'                                      
+[11/11/26 19:16:39] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/caf0                         
+                             5de6da119c194596109c367765                         
+                             2e0180b741395294275144c610                         
+                             004c926f.mp4'                                      
+Animation 8: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                       INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/a10e                         
+                             8af4c182569fc0e2580c06d816                         
+                             d1bcd2a68ca308d2eaaa2ccc06                         
+                             2310798e.mp4'                                      
+[11/11/26 19:16:40] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/b52c                         
+                             b88d31ab9f3790e77397a2d51e                         
+                             d06137ff63cb0bbdb1fafaf218                         
+                             5e690703.mp4'                                      
+Animation 10: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                                         INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/dcfa                         
+                             280b51e178b24c9ed971ac3514                         
+                             229b288a4f078438d4b5e22dcc                         
+                             2fb302ab.mp4'                                      
+Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 11: FadeIn(VGroup of 2 submobjects):  92%|█████████▏| 11/12 [00:00<00:00, 107.93it/s]                                                                                               [11/11/26 19:16:41] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/98f6                         
+                             8bd82c8d6af2a13f87ad81a532                         
+                             cc267a6e26f7d0576561d1afd6                         
+                             91406457.mp4'                                      
+                    INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/52f9                         
+                             1175c3f6819ea0d093c6e07253                         
+                             5d81835218d1e512bacf74fc85                         
+                             309a1164.mp4'                                      
+Animation 13: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 13: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 9/12 [00:00<00:00, 89.37it/s]                                                                                             [11/11/26 19:16:42] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/faf4                         
+                             dcb8c013490887657447c8d7dc                         
+                             de5862bbabf4fc2461391ec471                         
+                             55a39a9e.mp4'                                      
+Animation 14: GrowFromCenter(DoubleArrow), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 14: GrowFromCenter(DoubleArrow), etc.:  73%|███████▎  | 11/15 [00:00<00:00, 102.77it/s]                                                                                                 [11/11/26 19:16:43] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/aee2                         
+                             2e93b37f538ff45cafe0e73ee2                         
+                             4ef637451b669425296a0d270c                         
+                             065a4608.mp4'                                      
+[11/11/26 19:16:45] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/9c2e                         
+                             d2b4179c62fd9acb4620040502                         
+                             6f58a3b9954d4c625fce01926d                         
+                             78928c97.mp4'                                      
+Animation 16: FadeOut(VGroup of 2 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 16: FadeOut(VGroup of 2 submobjects):  62%|██████▎   | 5/8 [00:00<00:00, 47.94it/s]                                                                                             [11/11/26 19:16:46] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/3590                         
+                             a2f292d4cdb485b99a47288486                         
+                             979c65e3ea7dc51610a13209e7                         
+                             7c2fac11.mp4'                                      
+Animation 17: FadeIn(Text('Goal: a search that knows when to stop')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 17: FadeIn(Text('Goal: a search that knows when to stop')):  92%|█████████▏| 11/12 [00:00<00:00, 102.10it/s]                                                                                                                                          INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/3633                         
+                             4feaabd475dcc195b011807688                         
+                             82fa81d3ebbc79322e08de6ff8                         
+                             badf5984.mp4'                                      
+[11/11/26 19:16:47] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/c231                         
+                             e736ef130bd0f36539f5d030d9                         
+                             fe736e52e6bb15a826a07f9fa8                         
+                             9ffaf414.mp4'                                      
+Animation 19: FadeIn(Text('and proves its YES with a certificate')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 19: FadeIn(Text('and proves its YES with a certificate')):  92%|█████████▏| 11/12 [00:00<00:00, 103.84it/s]                                                                                                                     [11/11/26 19:16:48] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/378e                         
+                             f95a26df6e029a090c59d405fc                         
+                             b6cc3cda464f2608d76ca4161e                         
+                             7b98a48f.mp4'                                      
+[11/11/26 19:16:49] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/f8e6                         
+                             424173ae31b558d0e544dcb294                         
+                             6aff33fc99dcadb6a8b07cf4dd                         
+                             f429a8f4.mp4'                                      
+Animation 21: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 21: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00, 27.33it/s]Animation 21: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 25.50it/s]Animation 21: FadeOut(Group): 100%|██████████| 9/9 [00:00<00:00, 25.79it/s]                                                                           [11/11/26 19:16:50] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/part                         
+                             ial_movie_files/Twins/bedf                         
+                             521a2db3dcff9fc02e9da5376b                         
+                             eb3848ee32643e740e328f8447                         
+                             bdd59bdb.mp4'                                      
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+[11/11/26 19:16:52] WARNING  Some options were not      scene_file_writer.py:944
+                             used: {'shortest': '1',                            
+                             'metadata':                                        
+                             'comment=Rendered with                             
+                             Manim Community v0.22.1'}                          
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Tw                         
+                             ins/videos/ch1/480p15/Twin                         
+                             s.mp4'                                             
+                                                                                
+                    INFO     Rendered Twins                       manager.py:226
+                             Played 22 animations                               
+EXIT 0

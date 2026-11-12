@@ -28,7 +28,7 @@ def T(s, size=30, color=INK, **kw):
 
 
 def M(s, size=36, color=INK, **kw):
-    return MathTex(s, font_size=size, color=color, **kw)
+    return MathTex(s, font_size=size * 1.2, color=color, **kw)
 
 
 PANEL_X = 1.45      # left edge of the right-hand text panel
@@ -80,7 +80,14 @@ class Narrated(Scene):
     def say(self, bid):
         b = self.beats[bid]
         self.add_sound(os.path.join(AUDIO, bid + '.wav'))
+        if not hasattr(self, '_beatlog'):
+            self._beatlog = []
+        self._beatlog.append((bid, self.now()))
         return self.now() + b['duration']
+
+    def tear_down(self):
+        os.makedirs(os.path.join(ROOT, 'timing'), exist_ok=True)
+        json.dump(getattr(self, '_beatlog', []), open(os.path.join(ROOT, 'timing', type(self).__name__ + '.json'), 'w'))
 
     def until(self, t, extra=0.0):
         dt = t + extra - self.now()

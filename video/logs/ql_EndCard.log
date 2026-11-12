@@ -1,0 +1,58 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Text('Is this quiver secretly acyclic?')):   0%|          | 0/15 [00:00<?, ?it/s]Animation 0: FadeIn(Text('Is this quiver secretly acyclic?')):  80%|████████  | 12/15 [00:00<00:00, 117.99it/s]                                                                                                               [11/11/26 19:16:34] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/En                         
+                             dCard/videos/ch56/480p15/p                         
+                             artial_movie_files/EndCard                         
+                             /788e50023dd60764431f84dae                         
+                             4f46e6f954d2582c59785b5ab0                         
+                             84d8c4826ee09.mp4'                                 
+Animation 1: FadeIn(Text('Now you can find out.')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                          [11/11/26 19:16:35] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/En                         
+                             dCard/videos/ch56/480p15/p                         
+                             artial_movie_files/EndCard                         
+                             /2652989920295ec7d49a5822b                         
+                             310ed42b75c0601fe7605bdc0e                         
+                             14ce6bcbe283c.mp4'                                 
+Animation 2: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 2: FadeIn(VGroup of 2 submobjects):  50%|█████     | 6/12 [00:00<00:00, 54.92it/s]Animation 2: FadeIn(VGroup of 2 submobjects): 100%|██████████| 12/12 [00:00<00:00, 56.65it/s]                                                                                             [11/11/26 19:16:36] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/En                         
+                             dCard/videos/ch56/480p15/p                         
+                             artial_movie_files/EndCard                         
+                             /5f4e6771b6b176ee83c435e9a                         
+                             0f89cea7965d0996ae11f79698                         
+                             c2fb49d6d77ce.mp4'                                 
+[11/11/26 19:16:37] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/En                         
+                             dCard/videos/ch56/480p15/p                         
+                             artial_movie_files/EndCard                         
+                             /55da7c2301a1c4856ac8d1c7c                         
+                             976ba6af702f65684d90fc7beb                         
+                             013066f36bded.mp4'                                 
+Animation 4: FadeOut(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]Animation 4: FadeOut(VGroup of 3 submobjects):  27%|██▋       | 4/15 [00:00<00:00, 33.17it/s]Animation 4: FadeOut(VGroup of 3 submobjects):  53%|█████▎    | 8/15 [00:00<00:00, 32.73it/s]Animation 4: FadeOut(VGroup of 3 submobjects):  80%|████████  | 12/15 [00:00<00:00, 31.86it/s]                                                                                              [11/11/26 19:16:38] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/En                         
+                             dCard/videos/ch56/480p15/p                         
+                             artial_movie_files/EndCard                         
+                             /57197641dbd63eb4957f2e441                         
+                             05fb20409bdcbf5598f59aabb3                         
+                             cb20324211253.mp4'                                 
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/En                         
+                             dCard/videos/ch56/480p15/E                         
+                             ndCard.mp4'                                        
+                                                                                
+                    INFO     Rendered EndCard                     manager.py:226
+                             Played 5 animations                                
+EXIT 0

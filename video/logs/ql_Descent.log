@@ -1,0 +1,388 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(Circle), etc.:   0%|          | 0/23 [00:00<?, ?it/s]Animation 0: FadeIn(Circle), etc.:   9%|▊         | 2/23 [00:00<00:02,  9.48it/s]Animation 0: FadeIn(Circle), etc.:  13%|█▎        | 3/23 [00:00<00:02,  9.63it/s]Animation 0: FadeIn(Circle), etc.:  17%|█▋        | 4/23 [00:00<00:02,  9.00it/s]Animation 0: FadeIn(Circle), etc.:  22%|██▏       | 5/23 [00:00<00:02,  8.76it/s]Animation 0: FadeIn(Circle), etc.:  26%|██▌       | 6/23 [00:00<00:02,  8.45it/s]Animation 0: FadeIn(Circle), etc.:  30%|███       | 7/23 [00:00<00:01,  8.21it/s]Animation 0: FadeIn(Circle), etc.:  35%|███▍      | 8/23 [00:00<00:01,  7.73it/s]Animation 0: FadeIn(Circle), etc.:  39%|███▉      | 9/23 [00:01<00:01,  7.78it/s]Animation 0: FadeIn(Circle), etc.:  43%|████▎     | 10/23 [00:01<00:01,  6.79it/s]Animation 0: FadeIn(Circle), etc.:  48%|████▊     | 11/23 [00:01<00:01,  6.94it/s]Animation 0: FadeIn(Circle), etc.:  52%|█████▏    | 12/23 [00:01<00:01,  7.19it/s]Animation 0: FadeIn(Circle), etc.:  57%|█████▋    | 13/23 [00:01<00:01,  7.26it/s]Animation 0: FadeIn(Circle), etc.:  61%|██████    | 14/23 [00:01<00:01,  7.01it/s]Animation 0: FadeIn(Circle), etc.:  65%|██████▌   | 15/23 [00:01<00:01,  6.73it/s]Animation 0: FadeIn(Circle), etc.:  70%|██████▉   | 16/23 [00:02<00:01,  6.99it/s]Animation 0: FadeIn(Circle), etc.:  74%|███████▍  | 17/23 [00:02<00:00,  7.20it/s]Animation 0: FadeIn(Circle), etc.:  78%|███████▊  | 18/23 [00:02<00:00,  7.34it/s]Animation 0: FadeIn(Circle), etc.:  83%|████████▎ | 19/23 [00:02<00:00,  7.48it/s]Animation 0: FadeIn(Circle), etc.:  87%|████████▋ | 20/23 [00:02<00:00,  7.54it/s]Animation 0: FadeIn(Circle), etc.:  91%|█████████▏| 21/23 [00:02<00:00,  7.65it/s]Animation 0: FadeIn(Circle), etc.:  96%|█████████▌| 22/23 [00:02<00:00,  7.73it/s]Animation 0: FadeIn(Circle), etc.: 100%|██████████| 23/23 [00:03<00:00,  7.75it/s]                                                                                  [11/11/26 19:16:38] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             a98794410197e3728308164963                         
+                             0dbd63a65704687870eaed16a4                         
+                             f4ad45b00de5.mp4'                                  
+Animation 1: GrowFromCenter(Dot):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                           INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             5bc03bff96ac33b5997fd372f9                         
+                             1f82defd02b58933000fd5ef0a                         
+                             991e4cba0750.mp4'                                  
+Animation 2: FadeIn(Text('target')):   0%|          | 0/6 [00:00<?, ?it/s]                                                                          [11/11/26 19:16:39] INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             4c4d1a80f5814ca8795cc31522                         
+                             4b54eb5fed734dc7a32e388bce                         
+                             0029a4adb62c.mp4'                                  
+Animation 3: FadeIn(Text('height of v  =  φ(v)')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                            INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             d362566361033a06a6a1cabb5b                         
+                             52c7a4ea98bda99c3607ee19a7                         
+                             721c3fa0b7ee.mp4'                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_1\sp                        
+                             ecial{dvisvgm:raw </g>} to                         
+                             ../mediadirs/Descent/Tex/ad                        
+                             b352800b25ad5d.tex                                 
+[11/11/26 19:16:40] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_2\sp                        
+                             ecial{dvisvgm:raw </g>} to                         
+                             ../mediadirs/Descent/Tex/fd                        
+                             d81167965b9597.tex                                 
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_3\sp                        
+                             ecial{dvisvgm:raw </g>} to                         
+                             ../mediadirs/Descent/Tex/f7                        
+                             0be438a907c1cb.tex                                 
+Animation 4: Create(VGroup of 3 submobjects), etc.:   0%|          | 0/23 [00:00<?, ?it/s]Animation 4: Create(VGroup of 3 submobjects), etc.:  30%|███       | 7/23 [00:00<00:00, 65.73it/s]Animation 4: Create(VGroup of 3 submobjects), etc.:  65%|██████▌   | 15/23 [00:00<00:00, 69.08it/s]Animation 4: Create(VGroup of 3 submobjects), etc.:  96%|█████████▌| 22/23 [00:00<00:00, 61.90it/s]                                                                                                   [11/11/26 19:16:42] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             9aaa9ec53ca79d9d9c786fe239                         
+                             3b42663f11d555ea7c2ae4c038                         
+                             1f1324ce5385.mp4'                                  
+Animation 5: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 5: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 8/12 [00:00<00:00, 72.81it/s]                                                                                            [11/11/26 19:16:43] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             d9c97029a54ad5bd445565651c                         
+                             57c3e6c80fb8d1175e6492fb4f                         
+                             9cf4955edb60.mp4'                                  
+Animation 6: FadeIn(Text("Euclid's algorithm, in a lattice")):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                        INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             09dfdf97f11519042a7f5d36e8                         
+                             70c415c02c0ec6a8ddca1da62a                         
+                             6f58d421f3e1.mp4'                                  
+[11/11/26 19:16:45] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             6d738d1844820df6a2383d0dbf                         
+                             5a6fce03ae025267225d244798                         
+                             b33ee8673eea.mp4'                                  
+Animation 8: FadeOut(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 8: FadeOut(VGroup of 2 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 45.04it/s]                                                                                            [11/11/26 19:16:47] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             85ddffa3da4823668d4b9e2b56                         
+                             ac56066e73bd63b0a6f0abe5b7                         
+                             5075bb98f8e9.mp4'                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_3                           
+                             \leftarrow \gamma_3 -                              
+                             10\,\gamma_2\special{dvisvg                        
+                             m:raw </g>} to                                     
+                             ../mediadirs/Descent/Tex/64                        
+                             b754b72fa56c57.tex                                 
+Animation 9: Transform(VMobject), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 9: Transform(VMobject), etc.:  29%|██▉       | 7/24 [00:00<00:00, 67.76it/s]Animation 9: Transform(VMobject), etc.:  62%|██████▎   | 15/24 [00:00<00:00, 73.62it/s]Animation 9: Transform(VMobject), etc.:  96%|█████████▌| 23/24 [00:00<00:00, 69.88it/s]                                                                                       [11/11/26 19:16:48] INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             7eee46b8c1f900e60f31469c56                         
+                             a83f19ae846b21dae746054820                         
+                             e2a39a7691cb.mp4'                                  
+                    INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             44bd8429875e0785d290795ba7                         
+                             e33c37c113857afcdf0c554833                         
+                             73ec272edc8b.mp4'                                  
+[11/11/26 19:16:49] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_1                           
+                             \leftarrow \gamma_1 -                              
+                             6\,\gamma_3\special{dvisvgm                        
+                             :raw </g>} to                                      
+                             ../mediadirs/Descent/Tex/c9                        
+                             d3bd18d2013290.tex                                 
+Animation 11: Transform(VMobject), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 11: Transform(VMobject), etc.:  38%|███▊      | 9/24 [00:00<00:00, 87.42it/s]Animation 11: Transform(VMobject), etc.:  75%|███████▌  | 18/24 [00:00<00:00, 86.79it/s]                                                                                        [11/11/26 19:16:50] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             795925e0168092ad8f99c4f402                         
+                             0f3d6207c715b957ebcbfc2a49                         
+                             9698ae126f36.mp4'                                  
+                    INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             322088ccb2aa61bd33636fb4e7                         
+                             34732305c17dfd3236c015d341                         
+                             d826005bca20.mp4'                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_2                           
+                             \leftarrow \gamma_2 -                              
+                             2\,\gamma_1\special{dvisvgm                        
+                             :raw </g>} to                                      
+                             ../mediadirs/Descent/Tex/85                        
+                             72f100313f9a58.tex                                 
+Animation 13: Transform(VMobject), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 13: Transform(VMobject), etc.:  33%|███▎      | 8/24 [00:00<00:00, 77.57it/s]Animation 13: Transform(VMobject), etc.:  71%|███████   | 17/24 [00:00<00:00, 82.47it/s]                                                                                        [11/11/26 19:16:52] INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             7734e561884bf37d236a7dae21                         
+                             3e6146f59532f78379926ea075                         
+                             00f524439b7d.mp4'                                  
+                    INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             7ba442e69863284316487cb7d0                         
+                             12caf5d2b1ca04f8e7098297a1                         
+                             fdbd1f12fa4b.mp4'                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\gamma_3                           
+                             \leftarrow \gamma_3 -                              
+                             2\,\gamma_2\special{dvisvgm                        
+                             :raw </g>} to                                      
+                             ../mediadirs/Descent/Tex/f8                        
+                             81515e2290920c.tex                                 
+Animation 15: Transform(VMobject), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 15: Transform(VMobject), etc.:  33%|███▎      | 8/24 [00:00<00:00, 70.85it/s]Animation 15: Transform(VMobject), etc.:  67%|██████▋   | 16/24 [00:00<00:00, 74.16it/s]Animation 15: Transform(VMobject), etc.: 100%|██████████| 24/24 [00:00<00:00, 75.80it/s]                                                                                        [11/11/26 19:16:53] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             a36d73e564cc60f315ba0ce16e                         
+                             d4ee4ed525f32e4864350075e5                         
+                             686b42d16298.mp4'                                  
+[11/11/26 19:16:54] INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             1fd48c08d5d2a29f56c37d9ddd                         
+                             3143293ca41efee10a9403e796                         
+                             41bef4ec82b9.mp4'                                  
+Animation 17: FadeIn(VGroup of 2 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]Animation 17: FadeIn(VGroup of 2 submobjects): 100%|██████████| 11/11 [00:00<00:00, 108.36it/s]                                                                                                                   INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             af637863037d85c2a72045ce0c                         
+                             029c9bc3ef1c2d0b7893d29e39                         
+                             d5b97b5d5eeb.mp4'                                  
+Animation 18: FadeIn(VMobject), etc.:   0%|          | 0/15 [00:00<?, ?it/s]                                                                            [11/11/26 19:16:55] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             9133541358b540003e7693479d                         
+                             e51504989c3d7c999bc75a38cb                         
+                             a805be7ae60a.mp4'                                  
+[11/11/26 19:16:56] INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             83b753cc412c0f3dc29193b82c                         
+                             7844821c86e76ac872ad14d8fd                         
+                             fc5b01461b5c.mp4'                                  
+Animation 20: FadeOut(VGroup of 4 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 20: FadeOut(VGroup of 4 submobjects):  75%|███████▌  | 6/8 [00:00<00:00, 59.78it/s]                                                                                                                 INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             9f83791cca807a1fc6edc8346f                         
+                             5399bfc77a4bf1e23163c95a89                         
+                             ca0789ac7c02.mp4'                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}1\special{d                        
+                             visvgm:raw </g>} to                                
+                             ../mediadirs/Descent/Tex/e6                        
+                             a566ad7d876b8c.tex                                 
+[11/11/26 19:16:57] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}-2\special{                        
+                             dvisvgm:raw </g>} to                               
+                             ../mediadirs/Descent/Tex/a3                        
+                             17ef29d8354306.tex                                 
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}0\special{d                        
+                             visvgm:raw </g>} to                                
+                             ../mediadirs/Descent/Tex/ab                        
+                             0de9a363d86c5f.tex                                 
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\left[\begi                        
+                             n{array}{c}\quad \\\quad                           
+                             \\\quad                                            
+                             \\\end{array}\right.\specia                        
+                             l{dvisvgm:raw </g>} to                             
+                             ../mediadirs/Descent/Tex/28                        
+                             18a5e3c349c670.tex                                 
+[11/11/26 19:16:58] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\left.\begi                        
+                             n{array}{c}\quad \\\quad                           
+                             \\\quad                                            
+                             \\\end{array}\right]\specia                        
+                             l{dvisvgm:raw </g>} to                             
+                             ../mediadirs/Descent/Tex/29                        
+                             620262ed20826c.tex                                 
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\text{U on                         
+                             new basis}                                         
+                             =\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             ../mediadirs/Descent/Tex/b9                        
+                             6aa86e496aafe6.tex                                 
+Animation 21: FadeIn(VGroup of 2 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                     [11/11/26 19:16:59] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             13cd31f8b462b594de13780eda                         
+                             3cb5f6fbb1883e22d53bcdd3d5                         
+                             48230f8c7c84.mp4'                                  
+Animation 22: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                               INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             686388d63748ce987b955c682e                         
+                             ea11da38fe4a2b13c7ed68d224                         
+                             f5d027804b0d.mp4'                                  
+[11/11/26 19:17:00] INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             59bf0fcb7362c49cb9cd265ede                         
+                             2e0e013d8c92fd59cf9184a19d                         
+                             cb790ff2d421.mp4'                                  
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}e_1 \mapsto                        
+                             (12,\ 6,\                                          
+                             1)\special{dvisvgm:raw                             
+                             </g>} to                                           
+                             ../mediadirs/Descent/Tex/1c                        
+                             3aea44f6e9607b.tex                                 
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}e_2 \mapsto                        
+                             (1,\ 0,\                                           
+                             2)\special{dvisvgm:raw                             
+                             </g>} to                                           
+                             ../mediadirs/Descent/Tex/3b                        
+                             eec1d31dd1bbc7.tex                                 
+[11/11/26 19:17:01] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}e_3 \mapsto                        
+                             (-12,\ -1,\                                        
+                             -20)\special{dvisvgm:raw                           
+                             </g>} to                                           
+                             ../mediadirs/Descent/Tex/83                        
+                             5c6f445104ca34.tex                                 
+Animation 24: FadeIn(Text('coordinates in the new basis:')), etc.:   0%|          | 0/45 [00:00<?, ?it/s]Animation 24: FadeIn(Text('coordinates in the new basis:')), etc.:  20%|██        | 9/45 [00:00<00:00, 82.25it/s]Animation 24: FadeIn(Text('coordinates in the new basis:')), etc.:  40%|████      | 18/45 [00:00<00:00, 80.95it/s]Animation 24: FadeIn(Text('coordinates in the new basis:')), etc.:  60%|██████    | 27/45 [00:00<00:00, 78.68it/s]Animation 24: FadeIn(Text('coordinates in the new basis:')), etc.:  78%|███████▊  | 35/45 [00:00<00:00, 71.34it/s]Animation 24: FadeIn(Text('coordinates in the new basis:')), etc.:  96%|█████████▌| 43/45 [00:00<00:00, 72.09it/s]                                                                                                                  [11/11/26 19:17:02] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             842b7a9777bc8f67ad9a427755                         
+                             ce2cdc031e062ab16176c55471                         
+                             3f9e30b66be6.mp4'                                  
+Animation 25: FadeIn(Text('receipt: conditions 1, 2, 3  ✓')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                    [11/11/26 19:17:03] INFO     Animation 25 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             e6588a55440d78fe46976519be                         
+                             d3d1f04989ffa1907668e2e825                         
+                             b32842b3a316.mp4'                                  
+[11/11/26 19:17:04] INFO     Animation 26 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             baf58b099e27e670454b808c3c                         
+                             28e7802c5617fa9204004a31d3                         
+                             0cb5b8af1107.mp4'                                  
+Animation 27: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 27: FadeOut(Group):  11%|█         | 1/9 [00:00<00:01,  7.59it/s]Animation 27: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00,  7.65it/s]Animation 27: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00,  7.42it/s]Animation 27: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00,  7.66it/s]Animation 27: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00,  7.67it/s]Animation 27: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00,  7.27it/s]Animation 27: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00,  7.49it/s]Animation 27: FadeOut(Group):  89%|████████▉ | 8/9 [00:01<00:00,  7.50it/s]Animation 27: FadeOut(Group): 100%|██████████| 9/9 [00:01<00:00,  7.77it/s]                                                                           [11/11/26 19:17:06] INFO     Animation 27 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/pa                         
+                             rtial_movie_files/Descent/                         
+                             63010fddd87a4855e10450b4fd                         
+                             539bf353c717d1f0d0a4863870                         
+                             879f228c517c.mp4'                                  
+[11/11/26 19:17:07] INFO     Combining to Movie file.   scene_file_writer.py:877
+[11/11/26 19:17:09] WARNING  Some options were not      scene_file_writer.py:944
+                             used: {'shortest': '1',                            
+                             'metadata':                                        
+                             'comment=Rendered with                             
+                             Manim Community v0.22.1'}                          
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/De                         
+                             scent/videos/ch3/480p15/De                         
+                             scent.mp4'                                         
+                                                                                
+                    INFO     Rendered Descent                     manager.py:226
+                             Played 28 animations                               
+EXIT 0

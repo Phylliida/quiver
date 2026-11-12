@@ -208,6 +208,6 @@ class DiskScene(Narrated):
         self.play(FadeIn(tgt), Write(fml), run_time=1.5)
         self.play(FadeIn(sub), run_time=0.8)
         self.play(s_tr.animate.set_value(0.55), run_time=4.0, rate_func=there_and_back_with_pause)
-        bdg = panel(badge('computed from B and the order alone', POS), below=sub, buff=0.6)
+        bdg = panel(badge('computed from B and the order alone', INK), below=sub, buff=0.6)
         self.play(FadeIn(bdg), run_time=0.6)
         self.until(end, extra=0.8)
