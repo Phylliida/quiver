@@ -35,6 +35,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | `preinj_limit` (no Dyer, no Kac) |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `tauShift` |
 | `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...); **not** `tauShift` |
+| `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic | the axioms of `decideMA_iff` and `calderoKeller` |
 | `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `igusaSchiffler`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses `isWild_of_not_psd`) |
 | `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
 | `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |

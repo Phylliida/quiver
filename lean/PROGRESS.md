@@ -60,7 +60,7 @@ Theorem P, `cor:Lambda`, `cor:R2`, `cor:6n4` and `prop:lowerbound` are not.
 ## §6 Decidability
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`) | P (literature only) |
+| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`); equivalence part: `decideME_iff` (`DecideEquiv.lean`: bounded certificate search for both quivers + bounded search over reflection paths, shortened by pigeonhole; uses `calderoKeller`) | P (literature only) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |

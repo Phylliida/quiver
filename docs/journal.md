@@ -1517,3 +1517,5 @@ Proof sketch (all steps checked once; needs careful write-up):
   smaller literature axiom isWild_of_not_psd (Ringel 1994 / Howlett 1982 + Kac trichotomy) and PROVE weights <= 2 for PSD
   Cartan forms: at a seed order |b^t_xy| = |<c_x,c_y>|, c real roots, <c_x +- c_y, same> = 4 +- 2<c_x,c_y> >= 0.
 - DONE: finiteType_weights -> theorem weights_le_two_of_psd; new smaller axiom isWild_of_not_psd. dlPT caveat documented.
+- NOW: DecideEquiv.lean — Theorem D's last claim: mutation equivalence decidable when one quiver is mutation-acyclic (bounded certificate search + bounded reflection-path search; CK axiom).
+- DONE DecideEquiv.lean (decideME_iff: Theorem D equivalence part). Lesson: Finset.range binder in decide gave metavariable instance answer; use Fin (N+1).
