@@ -1,0 +1,5 @@
+{"name": "disc", "u": [2, -2, 0, 0, 2, 0, 0, 0, 0, 1], "n": 5, "ref": "NO", "one": "NO", "t_one": 0.001, "tp": "NO", "t_tp": 0.001, "classes": [3, 0], "descents": [0, 0], "chambers": [0, 0], "why": ["unit type, no acyclic quiver in finite search", "acyclic"]}
+{"name": "disc", "u": [1, -1, 0, 0, 1, 0, 0, 0, 0, 2], "n": 5, "ref": "YES", "one": "YES", "t_one": 0.001, "tp": "YES", "t_tp": 0.001, "classes": [3, 0], "descents": [0, 0], "chambers": [0, 0], "why": ["finite search", "acyclic"]}
+{"name": "disc", "u": [1, -1, 0, 1, 0, 0], "n": 4, "ref": "YES", "one": "YES", "t_one": 0.001, "tp": "YES", "t_tp": 0.001, "classes": [3, 0], "descents": [0, 0], "chambers": [0, 0], "why": ["finite search", "acyclic"]}
+{"name": "disc", "u": [2, -3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, -1, 1], "n": 6, "ref": "YES", "one": "YES", "t_one": 0.009, "tp": "YES", "t_tp": 0.008, "classes": [3, 3], "descents": [1, 0], "chambers": [1, 0], "why": ["certificate at class order (0, 1, 2), chamber 0, m = -1", "finite search"]}
+SUMMARY disc cases 4 disagreements 0 onedesc: sum t 0.0 max t 0.009 timeouts 0 | tp: sum t 0.0 max t 0.008 timeouts 0

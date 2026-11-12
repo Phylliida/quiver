@@ -52,7 +52,7 @@ pub fn descent(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind
 
 /// the same descent with every sign through the fast engine (fast.rs); identical results and levels
 pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (DescentKind, Mat) {
-    use crate::fast::{Engine, Terms};
+    use crate::fast::{Engine, Iv, Terms, T};
     let n = od.n;
     let sm = sym(&od.u);
     let a2 = &s.n * &s.n;
@@ -91,27 +91,28 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
             None => r.sign_reduced(&crate::fast::exact_poly(t, hs)),
         }
     };
-    let neg_terms = |t: &Terms| -> Terms { t.iter().map(|(a, i)| (-a, *i)).collect() };
     loop {
         if let Some(nc) = n_cap_u64 {
             if steps >= nc {
                 break;
             }
         }
-        let mut cands: Vec<(usize, usize, Z, Terms)> = vec![];
+        // candidates (i, j, al, enclosure of al, key is x = al H_j (true) or y = 2 H_i - al H_j (false))
+        let mut cands: Vec<(usize, usize, Z, Iv, bool)> = vec![];
         for i in 0..n {
             for j in 0..n {
                 if i == j || !is_pos(&gs[i][j]) {
                     continue;
                 }
-                let al = gs[i][j].clone();
+                let al = &gs[i][j];
+                let alf = Iv::from_z(al);
                 // y = 2 H_i - al H_j > 0 ?
-                let ty: Terms = vec![(two.clone(), i), (-&al, j)];
+                let ty = [T::int(2, i), T::big(-1, al, alf, j)];
                 if sign(&mut eng, r, &ty, &hs) > 0 {
                     // y - x = 2 H_i - 2 al H_j >= 0 ?  key = x = al H_j, else key = y
-                    let tyx: Terms = vec![(two.clone(), i), (-(&al * 2u32), j)];
-                    let key: Terms = if sign(&mut eng, r, &tyx, &hs) >= 0 { vec![(al.clone(), j)] } else { ty };
-                    cands.push((i, j, al, key));
+                    let tyx = [T::int(2, i), T::big(-2, al, alf, j)];
+                    let kx = sign(&mut eng, r, &tyx, &hs) >= 0;
+                    cands.push((i, j, al.clone(), alf, kx));
                 }
             }
         }
@@ -119,20 +120,32 @@ pub fn descent_fast(od: &mut ExactOrder, s: &Q, n_cap: &Z, e_cap: &Z) -> (Descen
             let acute = (0..n).any(|i| (i + 1..n).any(|j| is_pos(&gs[i][j])));
             return (if acute { DescentKind::Stuck } else { DescentKind::Obtuse }, g);
         }
+        fn key_terms<'a>(c: &'a (usize, usize, Z, Iv, bool), out: &mut Vec<T<'a>>, neg: bool) {
+            let sg = if neg { -1 } else { 1 };
+            if c.4 {
+                out.push(T { c: sg, z: Some(&c.2), zf: c.3, i: c.1 });
+            } else {
+                out.push(T::int(2 * sg, c.0));
+                out.push(T { c: -sg, z: Some(&c.2), zf: c.3, i: c.1 });
+            }
+        }
         let mut bi = 0;
+        let mut tbuf: Vec<T<'_>> = Vec::with_capacity(4);
         for ci in 1..cands.len() {
-            let mut t = cands[ci].3.clone();
-            t.extend(neg_terms(&cands[bi].3));
-            if sign(&mut eng, r, &t, &hs) > 0 {
+            tbuf.clear();
+            key_terms(&cands[ci], &mut tbuf, false);
+            key_terms(&cands[bi], &mut tbuf, true);
+            if sign(&mut eng, r, &tbuf, &hs) > 0 {
                 bi = ci;
             }
         }
-        let (i, j, al, _) = cands.swap_remove(bi);
+        drop(tbuf);
+        let (i, j, al, alf, _) = cands.swap_remove(bi);
         let _tstep = crate::prof::timer("step_exact");
         let mut v: Vec<Z> = (0..n).map(|k| &g[i][k] - &al * &g[j][k]).collect();
         let mut hv = psub(&hs[i], &pscale(&hs[j], &al));
         drop(_tstep);
-        let sv = sign(&mut eng, r, &vec![(Z::from(1), i), (-&al, j)], &hs);
+        let sv = sign(&mut eng, r, &[T::int(1, i), T::big(-1, &al, alf, j)], &hs);
         if sv == 0 {
             return (DescentKind::Zero, g);
         }

@@ -19,3 +19,11 @@ Started 2026-11-11 (late). Folder: docs/moonshots/classes; code in code/.
 - In an obtuse chamber Gamma (any order!), every real root W.e is sign-coherent in Gamma coords (Kac-Moody), so
   Certify reduces to: StOk(O_mu, eps) where eps = signs of roots c^m T_mu e_x; StOk(O,eps) <=> O = O_G (cut form,
   G = {eps=+}).
+
+## Results log
+- [COMPUTED] code/test_transport.py: Lambda(B)/~ = Pretzel flip class of find_lambda(B) (BFS by source/sink flips)
+  in all 115 tested quivers (n=3..6 random, Ex 7.7, triangle+tails); T^T X_O0 T = X_O; T = g D; c = -prod T_x.
+  Helix hypothesis (basis (+-c^{i_x} e_x) with Gram X_O, |i|<=3, <=2 for n=6): for n>=5 only the base class;
+  n=3: 42/90 classes, n=4: 31/140. => hypothesis FALSE in general (need rigorous small example for report).
+- Next: onedesc.py prototype (descent+walk at one order, transported certificate tests for all classes with
+  windows computed from od0's Gelfand constants for transported vectors).

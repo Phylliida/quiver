@@ -60,18 +60,25 @@ impl F {
             let m: i128 = i128::try_from(z).unwrap();
             return fnorm(m, sc, up);
         }
-        let s = b - 120;
-        let mag: u128 = u128::try_from(z.magnitude() >> s).unwrap();
+        // top two 64-bit digits (allocation free): |z| = x 2^s + rest, 0 <= rest < 2^s
+        let nd = z.iter_u64_digits().len();
+        let mut it = z.iter_u64_digits().rev();
+        let hi = it.next().unwrap() as u128;
+        let lo = it.next().unwrap() as u128;
+        let mag: u128 = (hi << 64) | lo;
+        let s = 64 * (nd as u64 - 2);
+        let mag = (mag >> 1) as i128; // keep below 2^127
+        let s = s + 1;
         let m: i128 = if is_pos(z) {
             if up {
-                mag as i128 + 1
+                mag + 1
             } else {
-                mag as i128
+                mag
             }
         } else if up {
-            -(mag as i128)
+            -mag
         } else {
-            -(mag as i128) - 1
+            -mag - 1
         };
         fnorm(m, sc + s as i64, up)
     }
@@ -194,6 +201,10 @@ impl Iv {
     pub fn from_z(z: &Z) -> Iv {
         Iv { lo: F::from_z(z, 0, false), hi: F::from_z(z, 0, true) }
     }
+    pub fn from_i(c: i64) -> Iv {
+        let f = fnorm(c as i128, 0, false);
+        Iv { lo: f, hi: f }
+    }
     /// n / d, d > 0
     pub fn from_q(n: &Z, d: &Z) -> Iv {
         Iv { lo: F::from_q(n, d, false), hi: F::from_q(n, d, true) }
@@ -291,17 +302,48 @@ fn pow2neg(e: u64) -> F {
 }
 
 /// a term list: sum alpha_t h_{i_t}
-pub type Terms = Vec<(Z, usize)>;
+/// one term c z h_i (z = None means 1) with zf an enclosure of z (or of 1)
+#[derive(Clone, Copy)]
+pub struct T<'a> {
+    pub c: i64,
+    pub z: Option<&'a Z>,
+    pub zf: Iv,
+    pub i: usize,
+}
+
+impl<'a> T<'a> {
+    pub fn int(c: i64, i: usize) -> T<'a> {
+        T { c, z: None, zf: Iv::from_i(1), i }
+    }
+    pub fn big(c: i64, z: &'a Z, zf: Iv, i: usize) -> T<'a> {
+        T { c, z: Some(z), zf, i }
+    }
+    pub fn coef(&self) -> Z {
+        match self.z {
+            None => Z::from(self.c),
+            Some(z) => z * self.c,
+        }
+    }
+    fn coef_iv(&self) -> Iv {
+        Iv::mul(self.zf, Iv::from_i(self.c))
+    }
+    pub fn neg(&self) -> T<'a> {
+        T { c: -self.c, ..*self }
+    }
+}
+
+pub type Terms<'a> = [T<'a>];
 
 pub fn exact_poly(terms: &Terms, hs: &[Poly]) -> Poly {
     let mut r: Vec<Z> = vec![];
-    for (a, i) in terms {
-        let p = &hs[*i];
+    for t in terms {
+        let a = t.coef();
+        let p = &hs[t.i];
         if r.len() < p.len() {
             r.resize(p.len(), Z::zero());
         }
         for (j, c) in p.iter().enumerate() {
-            r[j] += a * c;
+            r[j] += &a * c;
         }
     }
     ptrim(r)
@@ -396,7 +438,7 @@ impl Engine {
     /// true when an enclosure is too wide for decisions at level k
     fn stale(&self, k: u64, terms: &Terms) -> bool {
         let lim = pow2neg(need(k) + 16);
-        terms.iter().any(|(_, i)| F::gt(self.rad[*i], lim))
+        terms.iter().any(|t| F::gt(self.rad[t.i], lim))
     }
 
     /// after the descent step H_i <- e (H_i - al H_j) (al > 0), with hs already updated
@@ -474,8 +516,8 @@ impl Engine {
 
     fn value_float(&self, terms: &Terms, af: &[Iv]) -> Iv {
         let mut v = Iv::zero();
-        for (t, (_, i)) in terms.iter().enumerate() {
-            v = Iv::add(v, Iv::mul(af[t], self.fv[*i]));
+        for (t, tm) in terms.iter().enumerate() {
+            v = Iv::add(v, Iv::mul(af[t], self.fv[tm.i]));
         }
         v
     }
@@ -508,11 +550,12 @@ impl Engine {
         self.stats[7] += 1;
         let mut c = Z::zero();
         let mut rad = FZERO;
-        for (a, i) in terms {
-            c += a * &self.s[*i];
-            let am = F::from_z(a, 0, is_pos(a));
-            let am = if am.m < 0 { am.neg() } else { am };
-            rad = F::add(rad, F::mul(am, self.rad[*i], true), true);
+        for t in terms {
+            let a = t.coef();
+            c += &a * &self.s[t.i];
+            let af = t.coef_iv();
+            let am = F::max(af.hi, af.lo.neg());
+            rad = F::add(rad, F::mul(am, self.rad[t.i], true), true);
         }
         let p = -(self.p as i64);
         Iv { lo: F::add(F::from_z(&c, p, false), rad.neg(), false), hi: F::add(F::from_z(&c, p, true), rad, true) }
@@ -534,12 +577,19 @@ impl Engine {
     fn sign_inner(&mut self, r: &mut Rho, terms: &Terms, hs: &[Poly]) -> i32 {
         r.stats.sign_calls += 1;
         let mut exact: Option<Poly> = None;
-        let af: Vec<Iv> = terms.iter().map(|(a, _)| Iv::from_z(a)).collect();
-        let am: Vec<F> = af.iter().map(|v| F::max(v.hi, v.lo.neg())).collect();
+        let nt = terms.len();
+        assert!(nt <= 8);
+        let mut af = [Iv::zero(); 8];
+        let mut am = [FZERO; 8];
+        for (t, tm) in terms.iter().enumerate() {
+            af[t] = tm.coef_iv();
+            am[t] = F::max(af[t].hi, af[t].lo.neg());
+        }
+        let af = &af[..nt];
         let mut cj_float: Option<Vec<Iv>> = None;
         // 1. sign of the value
         let mut tier = 1;
-        let mut v = self.value_float(terms, &af);
+        let mut v = self.value_float(terms, af);
         if v.sign() == 0 {
             tier = 2;
             v = self.value_fixed(terms);
@@ -567,8 +617,8 @@ impl Engine {
                 let mut e = FZERO;
                 for j in 1..self.d {
                     let mut cj = FZERO;
-                    for (t, (_, i)) in terms.iter().enumerate() {
-                        cj = F::add(cj, F::mul(am[t], self.cm[*i][j], true), true);
+                    for (t, tm) in terms.iter().enumerate() {
+                        cj = F::add(cj, F::mul(am[t], self.cm[tm.i][j], true), true);
                     }
                     e = F::add(e, F::mul(cj, dl.dmax[j], true), true);
                 }
@@ -584,8 +634,8 @@ impl Engine {
                     let mut cj = vec![Iv::zero(); self.d];
                     for j in 1..self.d {
                         let mut c = Iv::zero();
-                        for (t, (_, i)) in terms.iter().enumerate() {
-                            c = Iv::add(c, Iv::mul(af[t], self.cf[*i][j]));
+                        for (t, tm) in terms.iter().enumerate() {
+                            c = Iv::add(c, Iv::mul(af[t], self.cf[tm.i][j]));
                         }
                         cj[j] = c;
                     }
@@ -604,7 +654,7 @@ impl Engine {
             }
             if exact.is_none() {
                 self.stats[8] += 1;
-                self.stats[9] += terms.iter().map(|(a, _)| a.bits()).max().unwrap_or(0);
+                self.stats[9] += terms.iter().map(|t| t.z.map_or(0, |z| z.bits())).max().unwrap_or(0);
                 let _t = crate::prof::timer("eng_exact_poly");
                 exact = Some(exact_poly(terms, hs));
             }

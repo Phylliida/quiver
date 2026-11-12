@@ -60,3 +60,8 @@
 - README.md written; dist/mutation-acyclic = static-pie musl build (1.1 MB), selftest OK from it.
 - r5/r5b native runs launched: scratchpad/rust/run_r5_rust.sh DIR rs|wasm TIMEOUT writes DIR/cN.rs.{out,time}
   (NOTE: NixOS has no /bin/bash; run scripts with `bash script`). Do NOT rebuild target/release while it runs.
+- r5+r5b native: ALL 36 finish (max 83 s); 0 disagreements where py/js finished. 11 cases timed out in py AND js
+  earlier; launched long JS runs (2 h timeout, tag jsl) for those + wasm runs (P=4). Compare with
+  `python3 rust/compare_all.py r5` (scratchpad). JS case [1,5,4,-3,-3,-3,1,2,-1,-1]: js 383 s, rust 0.53 s, same.
+- dev build (CARGO_TARGET_DIR=target-dev) has int_inverse i128 path + Vec abs cache (r4b2 4.3 s); release binary in
+  target/release is the earlier one used for r5 runs. Rebuild release + musl + wasm at the end.

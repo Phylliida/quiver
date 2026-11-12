@@ -191,3 +191,34 @@ def ht_profile(U, Phi, N_cap=10 ** 6):
         v = [e * (G[i][k] - al * G[j][k]) for k in range(n)]; G[i] = v; prof.append(tot())
     assert G == Gf
     return st, prof, negs
+
+def depth(x, S):
+    """Brink-Howlett depth (with dp(simple) = 1) of a positive root x given in simple-root coordinates, S = symmetrised
+    Gram matrix of the simple system: reduce by any simple reflection with positive pairing."""
+    n = len(x); x = list(x); d = 1
+    while sum(x) > 1:
+        for k in range(n):
+            p = sum(S[k][j] * x[j] for j in range(n))
+            if p > 0:
+                x[k] -= p; d += 1; break
+        else:
+            raise ValueError('not a positive real root')
+        if min(x) < 0: raise ValueError('negative coordinate')
+    return d
+
+def dp_profile(U, Phi, N_cap=10 ** 6):
+    """replay the descent: Sum_i ht and Sum_i depth of gamma_i in the FINAL basis after each step."""
+    st, Gf, H = descent_f(U, Phi, N_cap=N_cap, trace=True)
+    n = len(U); Gi = M.int_inverse(Gf)
+    Sf = M.mat_mul(M.mat_mul(Gf, M.sym(U)), M.transpose(Gf))  # symmetrised Gram of the final basis
+    def coords(v): return [sum(v[a] * Gi[a][i] for a in range(n)) for i in range(n)]
+    G = M.identity(n); sg = [1 if x >= 0 else -1 for x in Phi]
+    for i in range(n):
+        if sg[i] < 0: G[i] = [-x for x in G[i]]
+    def tot():
+        cs = [coords(g) for g in G]
+        return sum(sum(c) for c in cs), sum(depth(c, Sf) for c in cs), [depth(c, Sf) for c in cs]
+    prof = [tot()]
+    for (i, j, al, e, hi, hv) in st['trace']:
+        G[i] = [e * (G[i][k] - al * G[j][k]) for k in range(n)]; prof.append(tot())
+    return st, prof

@@ -14,3 +14,11 @@
   Proof idea (works): case1 drops by alpha*ht(gamma_j); case2 only with alpha>=2 (alpha=1 case2 never chosen by greedy,
   reverse case-1 move has larger decrease) and then gamma_i, new lie on one ray of the infinite dihedral subsystem,
   coordinates increase along rays => ht drops. => THEOREM H: steps <= ||G_final^{-1}||_1 - n.
+- STRONGER EMPIRICAL: Sum_i depth_Pi(gamma_i) (Brink-Howlett depth w.r.t. final chamber) strictly decreases at every
+  step (17217 steps); steps <= Sum_a dp(w_a) - n, ratio max 1.0 (tight), mean 0.75. (ht ratio mean 0.27)
+- PROOF of depth version found: Lemma F (folding): x,y in P, (x,y)<0 => dp(x) < dp(s_y x) [minimal w for s_y x: either
+  w(x) notin P (last-letter argument) or w(y) notin P (fold the reduced word at the place where y becomes simple)].
+  Case 1 move: gamma_i = s_{gamma_j}(gamma_i') with (gamma_i',gamma_j) = -alpha < 0 => depth drops (no greedy needed).
+  Case 2 (alpha>=2): dihedral rays; N(psi) cap R^+ is an initial segment of one ray (Cassini: u_{k+1}^2-u_k u_{k+2}=1)
+  => dp strictly increasing along rays; phi increasing along rays => depth drops. Case 2 alpha=1: never chosen.
+  Theorem M NOT needed for this bound (only Prop descent framework: transport, Dyer, Lemma tits).

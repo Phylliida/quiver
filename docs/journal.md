@@ -1396,3 +1396,14 @@ Proof sketch (all steps checked once; needs careful write-up):
   H. finite/affine type: new literature axiom FST (finite mutation class, |b| <= 2) + path-length bound.
   I. acyclic case (topological relabel). J. disconnected case (blocks). K. define certBound as derived bound.
 - NOW: A (Liouville for eigenvalues) in Liouville.lean / Sizes.lean.
+- DONE: LiouvilleEigen.lean (eigenvalue_norm_le, liouville_eigen, liouville_eigen_real). Committed.
+- WILD-CASE CONSTANT CHAIN (existence proof in Q1-frame, B-frame normalization intrinsic):
+  K1 |lambda±(e_a)| <= X1 (lambda± = adjugate rows of c_U - rho^{±1}); K2 |xi| >= xi* (xi = chi_U(z+,z-), Liouville);
+  K3 nu(Q',v) >= nu* for slice quivers Q' (adjugate normalization; nu = |p q(e_v)|/|chi(y-,y+)| is invariant under
+  slice transport P since y-1 = c_p P y-', y+1 = c_m P y+'); K4 delta >= delta* (lower(a)); K5 s delta-good (goods);
+  => descent output coords R* = (s+1/s) X1 / (min(delta,2) sqrt(xi* nu*)) (|kappa| |pq| = |xi| nu, |eta| = sqrt(|kappa|/u)).
+  K6 walk <= n steps to target chamber rep u1' in [u0, rho^2 u0): Cartan entries of slice quivers <= 2 w* (trace bound:
+  slice quivers share Coxeter charpoly) => R1. K7 window via u-values in Q_{Gamma'} frame (T-class level a bounded by
+  log-ratio of normalization-free u-values; regular: sign fixed by p<0<q). K8 r entries <= (rowsum c^{±1})^{|m|} n R1.
+  K9 Gram entries <= w*. Reachability: DStep/WalkStep are moves. Certificate at m = -k (c-vectors of t) -> window.
+- TOOLS NEXT: liouville_poly (spectral mapping: roots of charpoly(f(M)) = f(roots of charpoly M)), adjugate entry bounds.
