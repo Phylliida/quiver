@@ -5,3 +5,5 @@ B [-1, -1, 0, -2, 0, 0, 2, 2, -2, 2] classes 7
 (4, 2, 0, 1, 3) rejected ['zero', 'stuck', 'cap', 'cap', 'stuck', 'stuck', 'stuck', 'stuck', 'stuck'] 0.6s
 (2, 0, 1, 3, 4) rejected ['zero', 'cap', 'stuck', 'cap', 'cap', 'stuck', 'stuck', 'cap', 'stuck', 'stuck', 'stuck'] 1.3s
 (0, 1, 4, 2, 3) rejected ['zero', 'stuck', 'cap', 'cap', 'cap', 'stuck', 'cap', 'stuck', 'stuck', 'stuck', 'stuck'] 2.0s
+(1, 4, 2, 3, 0) NOT rejected ['zero', 'stuck', 'cap', 'cap', 'cap', 'stuck', 'cap', 'stuck', 'stuck', 'cap', 'cap'] 3.6s
+some class not rejected

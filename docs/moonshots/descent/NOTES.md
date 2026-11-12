@@ -36,3 +36,21 @@
   phi_s(e0) ~ s - 1/s; ratio phi(e1)/phi(e1+e2) in [k/2+2-sqrt2, k/2+2+sqrt2] for all s; pair phase forced (pairings
   with e0 <= 0 while t <= k/2+1) => steps >= k/2 for all generic s>1 (whole solver grid). G(K), K=k/2+1, certificate
   m=0 verified symbolically (Gram [[1,-2,0],[0,1,0],[0,-2,1]], C0 = G^-1 sign-coherent, StOk).
+- E7 (code/e7_acc.py, e7_a.jsonl): mixed families (affine translation k times + random mutations): greedy up to 1286
+  steps (k=320), accelerated <= 20 iterations for all k; random: acc = greedy (same end basis), acc iterations mean
+  8 -> 21 as log10(beta) 0 -> 50 (18 greedy 'cap' = my E_cap 1e60 artefact).
+- E9 (code/e9_theta.py): s^2 = geometric mean of the c-vector wall positions -lam_-(e_a)/lam_+(e_a) gives steps ~ grid
+  minimum (n=6: 6.2 vs grid min 5.9, mean 12.9, max 20.1).
+- E10 (code/e10_exact_hard.py, e10b.py; e10_c9.out, e10_c4.out): exact descents; rule "n+1 impossible outcomes at
+  distinct s^2 => not a seed order" (<= n non-generic s^2 by Lemma transport(c)). c9 = (-2,1,0,-1,1,2,-1,2,1,1): all 5
+  Lambda classes rejected (>= 6 stuck each, < 1 s) => NOT mutation-acyclic (uses Lemma nostuck + Cor 7.4, not Thm M).
+  c4: 5/7 classes by grid, remaining 2 by 12 extra rational s (>= 6 stuck) => NO (agrees with writeup).
+- NEXT: n=7,8 scaling run (e11), then REPORT.md.
+- E11 (code/e11_bign.py, e11.jsonl): n=7 max 32 mean 11.6; n=8 max 44 mean 15.6 (greedy = acc).
+- (2,k,k+2): BFS distance = k/2 for k<=14. K2+1: BFS dist 2k-2 (= min steps); A2t+1: dist 3,5,7,8 (k=2..5), steps ~3k.
+- Side: m=-2 is the minimal certifying |m| in the descent chamber for B=(-1,0,0,-1,2,-1), sigma=(2,1,0,3), s_8
+  (decide still returns m=0 at another order).
+- 2026-11-11 end: REPORT.md write was refused by the harness (subagent may not write report files); full report text
+  returned in the final message to the caller instead. Status: Thm H' (depth potential) PROVED; Cor N'_* = n^2 R_*,
+  T <= (n(1+beta))^{6n^4}; Thm L lower bound (beta-2)/2 PROVED; acc descent correct, iterations <= D0-n, O(1) on affine
+  families (COMPUTED), poly(n, log beta) CONJECTURED; c9 decided NO by n+1-stuck rule.

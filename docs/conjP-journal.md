@@ -84,3 +84,4 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   table row "rotations only: False".
 - Moonshots (user asked): 4 background research agents, folders docs/moonshots/{classes,descent,window,forks}, shared tools in docs/moonshots/tools.
 - User: at most TWO subagents at a time, run the rest serially. Running: classes, descent. Queued (stopped right after launch; resume from their NOTES.md if any): window, forks.
+- Descent agent DONE (report saved by parent to docs/moonshots/descent/REPORT.md): Thm H' depth potential (steps <= total depth of c-vectors rel. axis chamber), T(B) <= (n(1+beta))^{6n^4}, Thm L lower bound (beta-2)/2 for plain descent on (2,k,k+2), accelerated descent (periodic runs), n+1 rejection rule decides c9, c4 NO. Window agent launched (2nd slot; classes still running). Queue: forks.
