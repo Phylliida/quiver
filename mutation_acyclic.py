@@ -997,6 +997,58 @@ def subquiver_filter(B, sizes=(3,)):
                 if decide(Bs, orders='auto', verify=False).answer == 'NO': return S, 'decided NO'
     return None
 
+def _acyclic_on(B, verts):
+    verts = list(verts); rem = set(verts)
+    while rem:
+        src = [v for v in rem if all(B[w][v] <= 0 for w in rem)]
+        if not src: return False
+        rem.discard(src[0])
+    return True
+
+def vortex_filter(B):
+    """a vertex v whose in- or out-neighbourhood induces a quiver with an oriented cycle, or None. Such B is not
+    mutation-acyclic [Ne, Thm 4.4] (cf. Warkentin's thesis, Rem 2.2)."""
+    n = len(B)
+    for v in range(n):
+        ins = [a for a in range(n) if B[a][v] > 0]; outs = [b for b in range(n) if B[v][b] > 0]
+        if not _acyclic_on(B, ins) or not _acyclic_on(B, outs): return v
+    return None
+
+def fork_point(B):
+    """the point of return r if B is a fork in Warkentin's sense (Def 2.1 of his thesis), else None."""
+    n = len(B)
+    if any(abs(B[i][j]) < 2 for i in range(n) for j in range(n) if i != j): return None
+    for r in range(n):
+        ins = [i for i in range(n) if B[i][r] > 0]; outs = [j for j in range(n) if B[r][j] > 0]
+        if ins and outs and all(B[j][i] > B[i][r] and B[j][i] > B[r][j] for i in ins for j in outs) \
+                and _acyclic_on(B, ins) and _acyclic_on(B, outs):
+            return r
+    return None
+
+def combinatorial_yes(B, budget=400):
+    """YES fast path (docs/moonshots/forks): unfork by mutating at points of return, then a best-first search through
+    non-forks with max|b| at most that of the unforked quiver. -> (path, acyclic quiver) or None (inconclusive).
+    Any path found is an explicit certificate, so this never affects correctness."""
+    import heapq
+    path = []; X = B; cap = sum(abs(x) for r in B for x in r) + 10
+    while len(path) < cap:
+        r = fork_point(X)
+        if r is None: break
+        X2 = mutate(X, r)
+        if fork_point(X2) == r: return None                  # a centre: every quiver in the class is a fork
+        X = X2; path.append(r)
+    m = max(abs(x) for r in X for x in r); n = len(B)
+    key = lambda Y: tuple(map(tuple, Y)); seen = {key(X)}
+    heap = [(sum(abs(x) for r in X for x in r), 0, X, [])]; cnt = 0
+    while heap and cnt < budget:
+        _, _, Y, p = heapq.heappop(heap); cnt += 1
+        if is_acyclic(Y): return path + p, Y
+        for k in range(n):
+            Z = mutate(Y, k)
+            if key(Z) in seen or max(abs(x) for r in Z for x in r) > m or fork_point(Z) is not None: continue
+            seen.add(key(Z)); heapq.heappush(heap, (sum(abs(x) for r in Z for x in r), cnt * n + k + 1, Z, p + [k]))
+    return None
+
 def _det_int(A):
     A = [r[:] for r in A]; n = len(A); sgn = 1; prev = 1
     for k in range(n - 1):
@@ -1077,10 +1129,16 @@ def _decide_auto(B, t0, chunk=32, late_filters_after=4000):
     stats = dict(classes=0, unit=0, none=0, wild=0, G_empty=0, tasks=0, rejected_orders=0, steps=0)
     def done(ans, why, cert=None):
         return Result(ans, why, cert, stats=stats, seconds=time.time() - t0)
-    cls = lambda_classes(B); stats['classes'] = len(cls)
-    if not cls: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])')
+    v = vortex_filter(B)
+    if v is not None: return done('NO', 'the in- or out-neighbourhood of vertex %d has an oriented cycle ([Ne, Thm 4.4])' % v)
     sub = subquiver_filter(B, (3,))
     if sub: return done('NO', 'full subquiver on %s is not mutation-acyclic (%s; [BMR])' % (list(sub[0]), sub[1]))
+    fy = combinatorial_yes(B)
+    if fy:
+        return done('YES', 'mutation sequence to an acyclic quiver (unforking + plateau search)',
+                    dict(kind='mutation-path', path=fy[0], acyclic=fy[1]))
+    cls = lambda_classes(B); stats['classes'] = len(cls)
+    if not cls: return done('NO', 'Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])')
     N_cap, E_cap = uniform_caps(n, beta)
     unit = False; tasks = []; bad = {}
     for o in cls:
@@ -1188,6 +1246,16 @@ def decide(B, orders='auto', verify=True):
     orders (guaranteed, slower). orders='proper' (rotations of cyclic orders in which every vertex is proper at once)
     is a heuristic: its NO answers are not proved.
     """
+    global _DECIDE_DEPTH
+    if _DECIDE_DEPTH == 0:                                   # caches are shared within one top-level call only:
+        ExactOrder._spec_cache.clear(); ExactOrder._grid_cache.clear()   # refined intervals would slow later calls
+    _DECIDE_DEPTH += 1
+    try: return _decide(B, orders, verify)
+    finally: _DECIDE_DEPTH -= 1
+
+_DECIDE_DEPTH = 0
+
+def _decide(B, orders, verify):
     B = [list(map(int, r)) for r in B]; check_skew(B); t0 = time.time()
     comps = components(B)
     if len(comps) == 1:

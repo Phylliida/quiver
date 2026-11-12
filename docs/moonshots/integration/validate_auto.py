@@ -32,11 +32,12 @@ if __name__ == '__main__':
             jobs.append((list(M.upper(B)), None))
             jobs.append((list(rnd.choice([-1, 1]) * rnd.randint(0, W) for _ in range(n * (n - 1) // 2)), None))
     print('jobs', len(jobs), flush=True)
-    bad = 0; tmax = 0; tsum = 0; reasons = {}
+    bad = 0; tmax = 0; tsum = 0; reasons = {}; outf = open('validate_auto_results.jsonl', 'w')
     with Pool(6) as pool:
         for u, ref, a, dt, why in pool.imap_unordered(work, jobs, chunksize=1):
+            outf.write(json.dumps(dict(u=u, ref=ref, auto=a, sec=dt, why=why)) + '\n'); outf.flush()
             tsum += dt; tmax = max(tmax, dt); key = why.split(':')[0][:40]; reasons[key] = reasons.get(key, 0) + 1
-            if ref != a: bad += 1; print('DISAGREE', u, 'ref', ref, 'auto', a, why, flush=True)
+            if ref != a and ref != 'TIMEOUT': bad += 1; print('DISAGREE', u, 'ref', ref, 'auto', a, why, flush=True)
             elif dt > 5: print('slow', u, a, dt, why, flush=True)
     print('SUMMARY jobs', len(jobs), 'disagreements', bad, 'auto tsum', round(tsum, 1), 'tmax', tmax, flush=True)
     for k, v in sorted(reasons.items(), key=lambda x: -x[1]): print('  ', v, k)

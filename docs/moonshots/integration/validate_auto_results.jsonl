@@ -1,0 +1,619 @@
+{"u": [-1, 2, 0, 0, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 2, -2, 0, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "finite mutation class with an acyclic quiver"}
+{"u": [1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "finite mutation class with an acyclic quiver"}
+{"u": [1, -1, 2], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "finite mutation class with an acyclic quiver"}
+{"u": [1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [1, -1, 3], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 1"}
+{"u": [1, -3, 1], "ref": "YES", "auto": "YES", "sec": 0.006, "why": "certificate at order (0, 1, 2), s = 41/32"}
+{"u": [1, -4, 1], "ref": "YES", "auto": "YES", "sec": 0.006, "why": "certificate at order (0, 1, 2), s = 91/64"}
+{"u": [1, -1, 4], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 1, 2), s = 1"}
+{"u": [1, -2, 2], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 1, 2), s = 587/512"}
+{"u": [1, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.004, "why": "certificate at order (0, 1, 2), s = 41/32"}
+{"u": [1, -2, 2], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 587/512"}
+{"u": [1, -2, 3], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 1"}
+{"u": [1, -3, 3], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 43/32"}
+{"u": [1, -4, 3], "ref": "YES", "auto": "YES", "sec": 0.004, "why": "certificate at order (0, 1, 2), s = 91/64"}
+{"u": [1, -3, 3], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 43/32"}
+{"u": [1, -2, 4], "ref": "YES", "auto": "YES", "sec": 0.007, "why": "certificate at order (0, 1, 2), s = 1"}
+{"u": [1, -4, 2], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 1, 2), s = 183/128"}
+{"u": [2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, -3, 4], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 1"}
+{"u": [1, -4, 4], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 47/32"}
+{"u": [1, -4, 4], "ref": "YES", "auto": "YES", "sec": 0.006, "why": "certificate at order (0, 1, 2), s = 47/32"}
+{"u": [2, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.004, "why": "certificate at order (0, 1, 2), s = 587/512"}
+{"u": [2, -3, 3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -4, 2], "ref": "YES", "auto": "YES", "sec": 0.004, "why": "certificate at order (0, 1, 2), s = 41/32"}
+{"u": [2, -4, 4], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -4, 4], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -2, 4], "ref": "YES", "auto": "YES", "sec": 0.004, "why": "certificate at order (0, 1, 2), s = 41/32"}
+{"u": [2, -2, 3], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 1, 2), s = 587/512"}
+{"u": [3, -3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -4, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -3, 4], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -4, 4], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -4, 4], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [4, -4, 4], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [4, -4, 4], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -3, 4], "ref": "YES", "auto": "YES", "sec": 0.005, "why": "certificate at order (0, 1, 2), s = 1"}
+{"u": [0, 7, -110, -5, 79, -379], "ref": "YES", "auto": "YES", "sec": 0.03, "why": "certificate at order (0, 2, 1, 3), s = 1"}
+{"u": [2, -4, 3], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 1, 2), s = 587/512"}
+{"u": [2, -2, 0, 0, 2, 0, 0, 0, 0, 1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "components"}
+{"u": [1, -1, 0, 0, 1, 0, 0, 0, 0, 2], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "components"}
+{"u": [1, -1, 0, 1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "components"}
+{"u": [2, -3, -3, 2, 0, 3], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 1, 2, 3), s = 85/64"}
+{"u": [-2, -2, -2, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -2, -2, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -2, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -2, -1, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -2, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -2, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -1, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -1, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, -1, -1, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, -1, 0, -1, 2, -5], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 1, 3, 2), s = 91/64"}
+{"u": [3, -6, 0, 17, 0, -3], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (2, 3, 0, 1), s = 97/64"}
+{"u": [-2, -2, 0, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [1, -2, 2, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.013, "why": "certificate at order (0, 1, 3, 2), s = 2393/2048"}
+{"u": [2, -3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "components"}
+{"u": [0, 0, 3, -1, 3, -1], "ref": "YES", "auto": "YES", "sec": 0.018, "why": "certificate at order (0, 1, 3, 2), s = 683/512"}
+{"u": [-2, -2, 0, -2, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 179/128"}
+{"u": [-2, -2, 0, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 173/128"}
+{"u": [-2, -2, 0, -2, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 341/256"}
+{"u": [-2, -2, 0, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.013, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 0, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.013, "why": "certificate at order (1, 3, 0, 2), s = 163/128"}
+{"u": [-2, -2, 1, -2, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 1, -2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 0, -1, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 1, -2, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 91/64"}
+{"u": [-2, -2, 1, -2, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 91/64"}
+{"u": [-2, -2, 1, -2, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 1, -2, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 0, -1, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.014, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 1, -2, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 85/64"}
+{"u": [-2, -2, 1, -2, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 179/128"}
+{"u": [-2, -2, 1, -2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 173/128"}
+{"u": [-2, -2, 1, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 1, -2, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 173/128"}
+{"u": [-2, -2, 1, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 85/64"}
+{"u": [-2, -2, 1, -2, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 21/16"}
+{"u": [-2, -2, 1, -2, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 5/4"}
+{"u": [-2, -2, 1, -1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 1, -1, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 1, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 11/8"}
+{"u": [-2, -2, 1, -2, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 173/128"}
+{"u": [-2, -2, 1, -1, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 1381/1024"}
+{"u": [-2, -2, 1, -1, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 1, -1, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 1, -1, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 333/256"}
+{"u": [-2, -2, 1, -1, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 163/128"}
+{"u": [-2, -2, 1, -1, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 331/256"}
+{"u": [-2, -2, 1, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 2633/2048"}
+{"u": [-2, -2, 1, -1, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 1, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 333/256"}
+{"u": [-2, -2, 1, -1, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 319/256"}
+{"u": [-2, -2, 1, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 2633/2048"}
+{"u": [-2, -2, 1, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.012, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 1, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 333/256"}
+{"u": [-2, -2, 1, 0, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 1, -1, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 1, 0, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 319/256"}
+{"u": [-2, -2, 1, 0, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 155/128"}
+{"u": [-2, -2, 1, 0, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 2393/2048"}
+{"u": [-2, -2, 2, -2, -2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -2, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -2, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -2, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 2, -2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 2, -2, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 1, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 153/128"}
+{"u": [-2, -2, 1, 0, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.012, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 2, -2, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 2, -2, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 1, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 1213/1024"}
+{"u": [-2, -2, 2, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 1, 0, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 2, -1, -2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -1, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 2, -1, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 1, 0, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -2, 2, -2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 341/256"}
+{"u": [-2, -2, 2, -1, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 2, -2, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 5/4"}
+{"u": [-2, -2, 2, -1, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 85/64"}
+{"u": [-2, -2, 2, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 167/128"}
+{"u": [-2, -2, 2, 0, -2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, 0, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, 0, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, 0, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 1213/1024"}
+{"u": [-2, -2, 2, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 163/128"}
+{"u": [-2, -1, -1, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -2, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -2, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -1, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -1, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, -1, -1, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -2, 2, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 5/4"}
+{"u": [-2, -2, 2, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 5455/4096"}
+{"u": [-2, -1, 0, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -2, 2, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 587/512"}
+{"u": [-2, -2, 2, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 2, 3, 1), s = 155/128"}
+{"u": [-2, -2, 2, 0, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 163/128"}
+{"u": [-2, -1, 0, -1, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 0, -2, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 21/16"}
+{"u": [-2, -1, 0, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 333/256"}
+{"u": [-2, -1, 0, 1, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 0, -2, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 21/16"}
+{"u": [-2, -1, 0, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 0, 2), s = 153/128"}
+{"u": [-2, -1, 0, -1, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.009, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 0, 2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 0, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.018, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 0, 1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 0, 1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 2, 3, 0), s = 153/128"}
+{"u": [-2, -1, 0, 1, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.013, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 0, 2, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (1, 2, 3, 0), s = 163/128"}
+{"u": [-2, -1, 1, -2, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, -2, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 0, 2, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (1, 2, 3, 0), s = 333/256"}
+{"u": [-2, -1, 0, 2, -1, 2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 2, 3, 0), s = 21/16"}
+{"u": [-2, -1, 1, -2, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 2633/2048"}
+{"u": [-2, -1, 1, -2, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 1"}
+{"u": [-2, -1, 1, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 1, -2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 333/256"}
+{"u": [-2, -1, 1, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 5/4"}
+{"u": [-2, -1, 1, -2, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 1231/1024"}
+{"u": [-2, -1, 1, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 2633/2048"}
+{"u": [-2, -1, 1, -1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, -1, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, -2, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 1339/1024"}
+{"u": [-2, -1, 1, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.015, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, -1, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 1"}
+{"u": [-2, -1, 1, -1, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, -1, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, -1, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 2, 3, 1), s = 153/128"}
+{"u": [-2, -1, 1, -1, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 5031/4096"}
+{"u": [-2, -1, 1, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 153/128"}
+{"u": [-2, -1, 1, -1, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 1231/1024"}
+{"u": [-2, -1, 1, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 1213/1024"}
+{"u": [-2, -1, 1, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 617/512"}
+{"u": [-2, -1, 1, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 155/128"}
+{"u": [-2, -1, 1, -1, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 333/256"}
+{"u": [-2, -1, 1, 0, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, -1, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.018, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, -1, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.013, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 1213/1024"}
+{"u": [-2, -1, 1, 0, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 587/512"}
+{"u": [-2, -1, 1, 0, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 143/128"}
+{"u": [-2, -1, 1, 0, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 35/32"}
+{"u": [-2, -1, 1, 0, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 35/32"}
+{"u": [-2, -1, 1, 0, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.013, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, -1, 2], "ref": "NO", "auto": "NO", "sec": 0.014, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 1, 3, 2), s = 143/128"}
+{"u": [-2, -1, 1, 0, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.009, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 153/128"}
+{"u": [-2, -1, 1, 0, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.012, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 0, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 21/16"}
+{"u": [-2, -1, 1, 1, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 1, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 5031/4096"}
+{"u": [-2, -1, 1, 1, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 333/256"}
+{"u": [-2, -1, 1, 1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.008, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 1, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 617/512"}
+{"u": [-2, -1, 1, 1, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, 1, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, 1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 1213/1024"}
+{"u": [-2, -1, 1, 1, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 1, 1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 1231/1024"}
+{"u": [-2, -1, 1, 1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 153/128"}
+{"u": [-2, -1, 1, 2, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 2, -2, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 2, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 5/4"}
+{"u": [-2, -1, 1, 1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 3, 2), s = 153/128"}
+{"u": [-2, -1, 2, -2, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 2, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 1213/1024"}
+{"u": [-2, -1, 1, 2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 2633/2048"}
+{"u": [-2, -1, 2, -1, -2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, -1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, -1, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, -1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -1, 1, 2, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 331/256"}
+{"u": [-2, -1, 2, -1, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 2, -1, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 2, -2, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 2, 0, -2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, 0, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, 0, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, 0, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 2, -2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 2, 3, 1), s = 21/16"}
+{"u": [-2, -1, 2, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 1213/1024"}
+{"u": [-2, -1, 2, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 2, 3, 1), s = 153/128"}
+{"u": [-2, -1, 2, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 3, 2, 1), s = 153/128"}
+{"u": [-2, -1, 2, 1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, 1, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 35/32"}
+{"u": [-2, -1, 2, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 35/32"}
+{"u": [-2, -1, 2, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 2393/2048"}
+{"u": [-2, -1, 2, 2, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, 0, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 3, 2), s = 301/256"}
+{"u": [-2, -1, 2, 1, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.009, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 2, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 1, 3, 2), s = 1231/1024"}
+{"u": [-2, 0, 0, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, -1, 2, 1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 617/512"}
+{"u": [-2, 0, 0, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 2, 2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 3, 1, 2), s = 319/256"}
+{"u": [-2, -1, 2, 1, 0, -1], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 0, -2, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 2, 0), s = 301/256"}
+{"u": [-2, 0, 0, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (1, 3, 2, 0), s = 1213/1024"}
+{"u": [-2, 0, 0, -2, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (1, 3, 2, 0), s = 155/128"}
+{"u": [-2, 0, 1, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 1, -2, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 0, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (1, 3, 2, 0), s = 143/128"}
+{"u": [-2, 0, 0, -1, 2, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (1, 3, 2, 0), s = 1213/1024"}
+{"u": [-2, 0, 0, -1, 2, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (1, 3, 2, 0), s = 301/256"}
+{"u": [-2, 0, 1, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 587/512"}
+{"u": [-2, 0, 1, -1, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 1, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 153/128"}
+{"u": [-2, 0, 1, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 35/32"}
+{"u": [-2, 0, 1, -1, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.007, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 1, -1, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.013, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 1, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-2, 0, 1, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 35/32"}
+{"u": [-2, 0, 1, 0, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-2, 0, 1, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 35/32"}
+{"u": [-2, 0, 1, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 617/512"}
+{"u": [-2, 0, 1, 0, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 143/128"}
+{"u": [-2, 0, 1, 0, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 2, 3, 1), s = 573/512"}
+{"u": [-2, 0, 1, 1, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 35/32"}
+{"u": [-2, 0, 1, 1, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 1, 1, -2, -1], "ref": "YES", "auto": "YES", "sec": 0.014, "why": "certificate at order (0, 2, 3, 1), s = 1"}
+{"u": [-2, 0, 1, 1, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.013, "why": "certificate at order (0, 2, 3, 1), s = 2393/2048"}
+{"u": [-2, 0, 2, -2, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 2, 0, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, 0, 2, -1, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 2, 1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, 0, 1, 1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 35/32"}
+{"u": [-2, 0, 2, 1, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 1, 2, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 2, 3, 1), s = 587/512"}
+{"u": [-2, 1, 1, -2, 1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 0, 1, 1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.014, "why": "certificate at order (0, 2, 3, 1), s = 35/32"}
+{"u": [-2, 0, 1, 2, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 2, 3, 1), s = 153/128"}
+{"u": [-2, 1, 1, -1, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 1, 1, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-2, 0, 2, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 143/128"}
+{"u": [-2, 1, 1, -2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 35/32"}
+{"u": [-2, 1, 1, -2, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 153/128"}
+{"u": [-2, 1, 1, -1, 1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 1, 2, 1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, -1, -1, -1, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 1, 1, -1, 0, 1], "ref": "NO", "auto": "NO", "sec": 0.007, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, -1, 0, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-1, -1, 1, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-1, -1, 1, -1, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 1, 1, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 35/32"}
+{"u": [-2, 1, 1, -1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 1, 3), s = 35/32"}
+{"u": [-1, -1, 1, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-1, -1, 1, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-2, 1, 1, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.008, "why": "certificate at order (0, 3, 2, 1), s = 153/128"}
+{"u": [1, 3, 2, 2, -3, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, -1, 1, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-3, -3, -2, -2, 1, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, 0, 1, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.001, "why": "finite mutation class with an acyclic quiver"}
+{"u": [-1, 0, 0, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.002, "why": "finite mutation class with an acyclic quiver"}
+{"u": [2, -2, 3, 2, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 2] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, 0, 3, 0, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, 1, 3, -3, 0, -3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -3, 1, -1, -1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, 1, 3, -3, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, 0, -1, 0, 1, 3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 3, 0, -2, 2, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, -3, -3, -3, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [3, -2, 0, 2, 0, -3], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 1, 1, -1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 155/128"}
+{"u": [2, 1, 1, -2, 1, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-3, 1, 2, -3, 0, -3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, -1, 1, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 2, 1), s = 35/32"}
+{"u": [-3, 2, 0, -3, 3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 2] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-1, -1, 1, 1, -2, -3], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 1, 2), s = 1"}
+{"u": [-1, -2, 3, 1, -2, 2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 3, 1, 2), s = 1339/1024"}
+{"u": [3, 1, -3, 1, 3, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, -1, 1, -3, 0, -3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, 1, -1, 2, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 1, 2, 3), s = 35/32"}
+{"u": [3, 1, 0, -1, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.015, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -3, -1, 3, -2, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, 3, -3, 3, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.013, "why": "certificate at order (0, 1, 2, 3), s = 2685/2048"}
+{"u": [-3, 1, -3, -3, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 103/64"}
+{"u": [-2, 2, -3, 0, 3, 1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 2, 3), s = 757/512"}
+{"u": [-2, -2, 2, -3, -3, -1], "ref": "NO", "auto": "NO", "sec": 0.022, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -1, -2, 3, -2, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [2, -2, -2, 3, 0, -1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, -1, 2, 0, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 1, 3, 2), s = 659/512"}
+{"u": [3, -2, 0, 3, 3, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 2] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, 3, -3, -1, 3, 1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 1, 3), s = 5531/4096"}
+{"u": [-3, 2, 2, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 1429/1024"}
+{"u": [-3, -2, 3, 3, -3, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, 2, -3, 0, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 2, 3, 1), s = 85/64"}
+{"u": [1, 3, -1, -1, 2, 3], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 1, 3), s = 1"}
+{"u": [2, -2, 1, 1, 3, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [1, -2, -1, 3, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, 2, 3, 1, -3, 2], "ref": "NO", "auto": "NO", "sec": 0.016, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-3, -1, 1, -3, -3, 0], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 22709/16384"}
+{"u": [-2, 2, 3, -3, -3, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [3, -3, -2, 1, -1, 2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 2, 3), s = 373/256"}
+{"u": [1, 1, -1, 3, 2, 1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 1, 2, 3), s = 91/64"}
+{"u": [-2, 2, 2, 3, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [1, 1, -2, 1, -2, 3], "ref": "NO", "auto": "NO", "sec": 0.009, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-3, 1, -3, 1, 0, 1], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, 2, 3, -2, 3, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -3, -2, -2, 3, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 2, -3, 3, 0, 1], "ref": "NO", "auto": "NO", "sec": 0.024, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-3, 3, -2, -2, 0, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 2] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [3, 1, -3, 0, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 2, 3), s = 403/256"}
+{"u": [2, -1, -2, 1, 0, -3], "ref": "NO", "auto": "NO", "sec": 0.013, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, 1, -1, -2, -2, 3], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 3, 1), s = 1"}
+{"u": [0, 3, -2, 0, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 1, 2, -1, 3, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 2923/2048"}
+{"u": [-2, 1, -1, -3, 2, 2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 2, 1, 3), s = 1"}
+{"u": [2, 0, 1, -2, 1, -3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, 3, 3, -1, -1, -3], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 3173/2048"}
+{"u": [1, 3, -3, 2, 0, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [2, -3, 1, 1, 2, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, -3, 1, 3, -3, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 1, 2), s = 1"}
+{"u": [2, -1, -3, -3, 3, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [0, 1, -3, 3, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-3, 1, 2, -1, -3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-3, 1, -1, 3, 1, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [3, -1, -1, -1, 1, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [2, 0, -3, -1, 2, 0], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -2, 2, -3, 2, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-1, 3, -2, -2, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -1, 1, 2, -1, 3], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 0, 2, -1, 1, -3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, -1, 0, 2, -2, 3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 2, 1, -3, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, -3, 3, -1, -1, 0], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, -2, -3, -1, 3, -1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 3, -3, -1, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 1, 3), s = 47/32"}
+{"u": [-2, 0, 2, 0, -1, 3], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 2, 3, 1), s = 1269/1024"}
+{"u": [3, -3, 2, -2, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 3, 2), s = 341/256"}
+{"u": [-1, 3, 3, -3, -3, -1], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 3, 2, 1), s = 368377/262144"}
+{"u": [-1, 2, -3, -1, -3, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [2, 2, -2, -3, 2, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [1, 2, -1, 0, 1, 3], "ref": "YES", "auto": "YES", "sec": 0.011, "why": "certificate at order (0, 1, 2, 3), s = 1"}
+{"u": [2, 1, -3, 0, 3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [1, -1, 2, -3, 3, -3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-2, 3, -2, -3, 3, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [0, 1, 2] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [3, -1, 2, 1, 3, 1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [3, -2, 2, 1, -1, 3], "ref": "NO", "auto": "NO", "sec": 0.01, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-2, 3, -1, -2, -1, 3], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, -1, 3, -1, 2, -2], "ref": "YES", "auto": "YES", "sec": 0.009, "why": "certificate at order (0, 3, 2, 1), s = 331/256"}
+{"u": [-1, 3, -3, -2, 1, -3], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 2, 1, 3), s = 93/64"}
+{"u": [3, -2, -3, -2, 3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 3, -2, -3, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, 3, 1, -3, -1, -3], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 3, 2, 1), s = 734429/524288"}
+{"u": [0, 1, -2, 3, 1, 1], "ref": "NO", "auto": "NO", "sec": 0.017, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [3, 0, -1, 0, 3, -2], "ref": "YES", "auto": "YES", "sec": 0.012, "why": "certificate at order (0, 1, 2, 3), s = 1"}
+{"u": [1, -3, 0, 3, -3, 3], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [1, 2, 3] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [3, 3, 2, -2, 1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 3, -1, -1, -1, 0], "ref": "NO", "auto": "NO", "sec": 0.007, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, 1, 1, -3, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.01, "why": "certificate at order (0, 2, 3, 1), s = 1"}
+{"u": [3, 1, -2, 2, 2, 1], "ref": "NO", "auto": "NO", "sec": 0.015, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-3, 1, -1, 0, 2, 2], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, -1, -3, 3, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.017, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, 2, -1, -1, -1, 1, 0, -2, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.018, "why": "certificate at order (0, 2, 1, 3, 4), s = 163/128"}
+{"u": [2, 0, 0, 2, -2, 1, -1, -2, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, -1, 2, -1, 1, -2, -1, 1, 0, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 1, 0, -1, 1, 2, -1, 2, 1, 1], "ref": "NO", "auto": "NO", "sec": 0.108, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, 1, 0, 0, 1, 1, -1, -2, 1, 2], "ref": "YES", "auto": "YES", "sec": 0.02, "why": "certificate at order (0, 1, 3, 2, 4), s = 633/512"}
+{"u": [0, -2, 7, 5, 0, 0, -1, -5, -2, -7], "ref": "YES", "auto": "YES", "sec": 0.021, "why": "certificate at order (2, 0, 4, 1, 3), s = 1"}
+{"u": [2, -2, -2, 10, -1, -1, 7, 2, -4, 7], "ref": "YES", "auto": "YES", "sec": 0.019, "why": "certificate at order (0, 1, 4, 2, 3), s = 1479/1024"}
+{"u": [-1, 3, 3, -1, -2, -1, 1, 0, -4, -2], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 2, 3, 1, 4), s = 341/256"}
+{"u": [-2, 2, 0, 9, -1, 1, -4, -1, 2, 2], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (0, 2, 4, 1, 3), s = 687/512"}
+{"u": [2, 2, -1, -1, 0, 0, 2, 1, 3, 0], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (1, 2, 3, 4, 0), s = 39/32"}
+{"u": [1, 0, 1, -1, -1, 1, 1, 2, -1, 3], "ref": "YES", "auto": "YES", "sec": 0.033, "why": "certificate at order (1, 3, 4, 2, 0), s = 1219/1024"}
+{"u": [1, 5, 4, -3, -3, -3, 1, 2, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 2, 3, 1, 4), s = 361/256"}
+{"u": [-2, -2, -1, 1, 0, 0, -4, 1, -4, -2], "ref": "YES", "auto": "YES", "sec": 0.031, "why": "certificate at order (0, 4, 1, 2, 3), s = 1"}
+{"u": [1, 8, 4, -5, 4, 1, -2, -2, 2, 0], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 1, 3, 2, 4), s = 2699/2048"}
+{"u": [2, -2, -2, -1, -1, 1, 1, -1, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (0, 1, 3, 4, 2), s = 629/512"}
+{"u": [0, 1, 10, -6, 2, 0, 0, 10, -6, 2], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 1, 2, 3, 4), s = 2843/2048"}
+{"u": [0, -2, 0, 0, 0, 2, 0, 1, 1, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-22, 4, -8, 6, -85, -2, -133, 30, 1, -51], "ref": "YES", "auto": "YES", "sec": 0.021, "why": "certificate at order (1, 0, 2, 4, 3), s = 1"}
+{"u": [1, 1, -1, 0, 2, 1, 1, 2, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.019, "why": "certificate at order (0, 1, 4, 2, 3), s = 1"}
+{"u": [0, -2, -2, -2, 0, -2, -2, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, 2, 2, 1, 0, 1, 0, -2, 2, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -1, 3, 3, -1, 3, 3, -1, -2, 2], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (0, 1, 3, 4, 2), s = 1475/1024"}
+{"u": [2, 0, 0, 1, 1, -1, -2, -2, 1, 0], "ref": "NO", "auto": "NO", "sec": 0.064, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [4, 0, -1, -6, -2, 0, 2, 0, -4, 0], "ref": "YES", "auto": "YES", "sec": 0.023, "why": "certificate at order (0, 1, 3, 4, 2), s = 2489/2048"}
+{"u": [1, -1, 1, -1, 0, 1, 0, -2, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.031, "why": "certificate at order (1, 3, 2, 4, 0), s = 1107/1024"}
+{"u": [0, 2, 0, -1, 0, 0, -1, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 2, -2, 1, -2, -1, 2, -1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-4, -2, -6, 6, 4, 11, -2, 0, 5, 14], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 4, 1, 2, 3), s = 2813/2048"}
+{"u": [-2, -1, 1, 0, 1, -1, -1, 1, 1, 0], "ref": "NO", "auto": "NO", "sec": 0.02, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, 2, 1, 1, 0, 2, 2, 1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, 1, 0, 0, 2, 0, 2, -2, 2, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -2, -2, 1, 0, 3, -2, 0, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (0, 4, 1, 2, 3), s = 1"}
+{"u": [1, -1, 0, 1, 0, 1, 0, 0, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [8, -326, -342, 46, 7, 7, -1, 2, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.039, "why": "certificate at order (0, 4, 1, 2, 3), s = 1"}
+{"u": [1, -2, 2, 1, 1, -2, 0, 2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 4, 3, 1, 2), s = 673/512"}
+{"u": [-1, 3, 3, 0, -2, -1, 0, 2, 0, 2], "ref": "YES", "auto": "YES", "sec": 0.022, "why": "certificate at order (0, 2, 3, 1, 4), s = 687/512"}
+{"u": [0, 0, 2, 0, 2, -1, 1, 0, 2, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -2, 0, -2, -2, -2, -2, 2, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 1, 0, -1, 1, -2, -2, 0, -2], "ref": "NO", "auto": "NO", "sec": 0.034, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, 0, 2, 2, 0, -2, -1, 2, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, 2, 2, 0, -2, 0, 0, 2, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "components"}
+{"u": [-1, 2, -6, -4, -1, 0, -2, 10, 8, 0], "ref": "YES", "auto": "YES", "sec": 0.042, "why": "certificate at order (1, 0, 2, 3, 4), s = 1"}
+{"u": [1, -2, 0, -2, 1, 1, -2, 0, 1, 1], "ref": "NO", "auto": "NO", "sec": 0.028, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-4, 1, 0, 2, 8, 2, -2, 2, 5, 1], "ref": "YES", "auto": "YES", "sec": 0.028, "why": "certificate at order (0, 2, 3, 4, 1), s = 687/512"}
+{"u": [0, 2, 0, 0, -1, -1, 0, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 0, -2, 0, 1, 1, 2, 1, 2, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 2, 0, 0, 1, 2, 0, 1, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 2, -1, 0, 8, -5, 5, -3, 2], "ref": "YES", "auto": "YES", "sec": 0.033, "why": "certificate at order (0, 1, 2, 3, 4), s = 85/64"}
+{"u": [-1, 1, -1, 1, 0, 0, 0, -1, 2, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, -3, 9, 7, -1, 2, 1, -3, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (0, 4, 3, 2, 1), s = 1385/1024"}
+{"u": [0, 2, 0, 2, 0, 2, 1, 1, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-3, 13, 11, 0, -34, -31, -1, 8, 5, 2], "ref": "YES", "auto": "YES", "sec": 0.031, "why": "certificate at order (1, 0, 2, 3, 4), s = 1"}
+{"u": [0, 0, 0, -2, 0, 2, 0, -1, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, -2, 0, 5, -4, 2, 7, -1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.019, "why": "certificate at order (0, 1, 4, 3, 2), s = 715/512"}
+{"u": [-1, 1, 1, -2, 0, -2, 1, 0, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.019, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -2, -2, 6, -2, -2, 5, -1, 2, -2], "ref": "YES", "auto": "YES", "sec": 0.029, "why": "certificate at order (0, 1, 4, 3, 2), s = 3029/2048"}
+{"u": [1, 0, -1, 2, -2, 0, 0, -1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.001, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [2, 1, 0, -2, 2, 1, -1, 2, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-2, 0, -2, -1, 0, -1, 0, 0, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-2, -2, -1, 2, 2, 1, -8, 0, -3, -2], "ref": "YES", "auto": "YES", "sec": 0.044, "why": "certificate at order (1, 2, 3, 0, 4), s = 2751/2048"}
+{"u": [-1, -2, -1, 0, -1, 1, 0, 0, 2, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 0, 0, 2, -1, 0, -2, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -2, 0, -1, 0, 0, 0, 0, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "components"}
+{"u": [2, -1, -1, 0, -1, -2, -1, 1, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 1, -2, 1, -1, 1, -1, 0, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -3, 2, 0, 5, 2, 2, -9, -4, 1], "ref": "YES", "auto": "YES", "sec": 0.025, "why": "certificate at order (0, 1, 3, 4, 2), s = 1"}
+{"u": [-1, 0, 0, -2, -2, -2, 2, -1, 0, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 2, 2, -1, 0, -2, 1, 1, 0, -3], "ref": "YES", "auto": "YES", "sec": 0.021, "why": "certificate at order (0, 2, 3, 1, 4), s = 41/32"}
+{"u": [0, -2, 2, 1, -1, -1, -2, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, -1, -2, -2, 2, 2, 1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, 0, -1, 0, 0, -1, -2, 1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1921, 18, 252, -8, -69, -2, 244, 10, 2, 32], "ref": "YES", "auto": "YES", "sec": 0.047, "why": "certificate at order (1, 4, 0, 2, 3), s = 1"}
+{"u": [0, -2, 2, 2, 2, 0, -1, -6, -6, 0], "ref": "YES", "auto": "YES", "sec": 0.022, "why": "certificate at order (0, 3, 4, 1, 2), s = 1"}
+{"u": [-2, 2, 2, 2, -4, -5, -4, 2, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.031, "why": "certificate at order (0, 2, 3, 4, 1), s = 1"}
+{"u": [-2, 0, 0, -2, -1, 0, 2, -1, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.031, "why": "certificate at order (1, 4, 3, 2, 0), s = 10361/8192"}
+{"u": [39, -1950, -8964, -5924, 50, 230, 152, -7, -6, 0], "ref": "YES", "auto": "YES", "sec": 0.05, "why": "certificate at order (0, 1, 3, 4, 2), s = 1"}
+{"u": [-1, 2, -1, 0, 0, -2, 1, 2, -1, 0], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -2, 6, 6, -2, 4, 5, -2, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.02, "why": "certificate at order (0, 1, 3, 4, 2), s = 1469/1024"}
+{"u": [-1, -2, 2, 2, 2, 0, -2, 0, -1, -1], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, 1, -1, 1, 2, -2, 2, -1, -2, -1], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-2, 2, 0, 0, 0, 0, -2, 0, 1, -1], "ref": "NO", "auto": "NO", "sec": 0.005, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, 2, 1, 2, -1, 0, -2, 2, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 2, 0, 2, 2, 1, 0, -2, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, 2, -2, 0, 1, -1, 2, -1, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, -2, 2, 1, -2, 2, 1, 2, 0, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, -1, -2, -1, 0, 2, 2, 1, 1, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, -1, 1, 2, 1, 2, 1, 1, 0, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, -2, -2, -2, 0, 1, 0, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, -1, 0, 0, 1, 0, -1, 0, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.024, "why": "certificate at order (0, 1, 2, 3, 4), s = 587/512"}
+{"u": [1, 0, 0, 0, 2, -1, 2, 0, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.03, "why": "certificate at order (0, 1, 2, 4, 3), s = 2543/2048"}
+{"u": [1, 0, 0, 2, -1, -1, -1, 0, -2, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, -2, 4, 1, 0, 1, -2, 4, -2], "ref": "YES", "auto": "YES", "sec": 0.026, "why": "certificate at order (0, 1, 2, 4, 3), s = 83/64"}
+{"u": [0, -1, 1, -1, -1, -2, 0, 0, 0, 2], "ref": "NO", "auto": "NO", "sec": 0.046, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, -1, 0, -2, 3, 0, 4, -1, 0, 2], "ref": "YES", "auto": "YES", "sec": 0.032, "why": "certificate at order (1, 3, 2, 4, 0), s = 321/256"}
+{"u": [2, 2, 2, 2, -1, 2, 2, 2, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -2, 1, -2, 2, 1, 2, 0, 0, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 0, -1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "components"}
+{"u": [1, 0, 0, 1, -1, 0, 1, 0, -1, 0, 0, 1, 1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, -1, 0, 2, -1, -1, 0, 2, -1, 0, -1, 0, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.039, "why": "certificate at order (0, 1, 4, 2, 3, 5), s = 307/256"}
+{"u": [0, 1, 0, 0, 0, 0, 1, -1, 0, -1, -1, 0, 1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.083, "why": "certificate at order (1, 2, 5, 3, 4, 0), s = 1"}
+{"u": [0, 1, -2, 3, 1, 0, 0, 1, 0, 1, -1, -1, -1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.044, "why": "certificate at order (0, 1, 4, 5, 2, 3), s = 1171/1024"}
+{"u": [-2, 5, 4, 1, -2, -2, 0, 1, 2, 0], "ref": "YES", "auto": "YES", "sec": 0.02, "why": "certificate at order (0, 2, 3, 1, 4), s = 2741/2048"}
+{"u": [-1, -1, 0, 0, 0, -1, 0, 0, 0, 0, 1, -1, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.027, "why": "components"}
+{"u": [0, 0, 0, 1, -1, -1, 1, 0, 0, 1, -1, 1, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.06, "why": "certificate at order (0, 3, 4, 2, 1, 5), s = 9/8"}
+{"u": [-1, 0, -1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 2, -1, -1, -1, -1, 1, 2, 0, -1, -3, 1, 1, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.054, "why": "certificate at order (0, 2, 1, 3, 5, 4), s = 1249/1024"}
+{"u": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "components"}
+{"u": [0, 1, -1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, 0, 0, 0, 0, -1, -1, -1, 0, -1, 0, 1, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, -1, -1, -2, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.055, "why": "certificate at order (0, 1, 2, 3, 4, 5), s = 75/64"}
+{"u": [0, 1, -1, 0, 0, 0, -1, 0, -1, -1, 0, 0, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, 0, -1, 1, -1, 0, 0, 0, 0, 0, 1, 0, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.049, "why": "certificate at order (0, 2, 1, 3, 5, 4), s = 277/256"}
+{"u": [-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -1, 1, 0, 0, -1, 0, -1, -1, -1, 0, 1, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.049, "why": "certificate at order (0, 1, 3, 2, 4, 5), s = 291/256"}
+{"u": [0, 0, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "components"}
+{"u": [1, 1, 0, 1, 1, 1, -1, 1, 1, 0, 1, 1, -1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.051, "why": "certificate at order (0, 1, 2, 4, 3, 5), s = 1259/1024"}
+{"u": [-1, 1, -1, 1, 0, -2, 0, -2, -1, 0, 1, 1, -1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.048, "why": "certificate at order (1, 3, 0, 2, 4, 5), s = 77/64"}
+{"u": [-2, 0, -1, 1, 0, 1, 1, -2, -1, -2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, 2, 1, 0, 2, -1, -1, 2, -1, 0, -3, 0, -1, 0, 2], "ref": "YES", "auto": "YES", "sec": 0.058, "why": "certificate at order (0, 2, 3, 5, 1, 4), s = 4871/4096"}
+{"u": [1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 0, -1, 0, 0, -1, 0, -1, 0, 1, 1, -1, -1, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.065, "why": "certificate at order (2, 4, 3, 5, 0, 1), s = 4621/4096"}
+{"u": [0, 1, 0, -1, 1, 0, 1, -1, 2, 1, -1, 4, 0, 1, -2], "ref": "YES", "auto": "YES", "sec": 0.035, "why": "certificate at order (1, 2, 3, 5, 4, 0), s = 307/256"}
+{"u": [0, -1, 1, -1, 0, 0, 0, 1, -1, 0, 0, 1, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, -1, 2, -1, 0, -1, 1, -1, -1, -1, 0, 0, 0, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.062, "why": "certificate at order (0, 1, 3, 2, 4, 5), s = 2453/2048"}
+{"u": [0, 0, 1, 0, 0, -1, 0, 1, 0, 1, 0, 1, 1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 1, 1, 1, -1, 0, 1, 0, -1, 1, 1, 0, 1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 1, 0, 1, -1, 0, 0, 0, 0, 0, -1, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 0, 1, 1, 0, 1, 0, 0, -1, 0, -1, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -1, 1, -1, -1, -1, 1, 0, 0, -1, 1, 1, -2, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.036, "why": "certificate at order (0, 3, 2, 1, 4, 5), s = 4989/4096"}
+{"u": [-1, 1, 0, 1, 1, -1, -1, 1, 0, 0, 0, 1, -1, 0, 1], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, 1, -1, 0, -1, -1, 1, -1, 1, -1, 0, 0, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.069, "why": "certificate at order (2, 4, 1, 5, 3, 0), s = 1"}
+{"u": [-2, -3, 1, 1, -1, 0, 0, -1, 3, 1, -2, 4, 1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.049, "why": "certificate at order (0, 3, 4, 1, 2, 5), s = 321/256"}
+{"u": [0, 0, 0, 1, 0, 0, 0, -1, -1, 0, 1, 1, 0, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 0, -1, 1, -1, 0, -2, 1, 0, 0, 0, 1, -1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.068, "why": "certificate at order (0, 1, 2, 4, 3, 5), s = 289/256"}
+{"u": [-2, -1, -2, -2, 1, 1, 1, 0, -1, 1, 1, -1, 1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.034, "why": "certificate at order (0, 5, 1, 2, 3, 4), s = 667/512"}
+{"u": [-1, 0, -1, -1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, 1, -1, 0, 0, 0, 0, 1, 1, 1, 0, -1, 0, 0], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "components"}
+{"u": [0, 0, 2, 1, -2, -1, 2, 0, -1, 2, 0, -1, 2, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.045, "why": "certificate at order (0, 1, 3, 4, 5, 2), s = 2609/2048"}
+{"u": [0, -1, 0, 0, -1, 0, -1, 0, 0, 1, 0, 0, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 0, 0, 0, -1, -1, 0, 1, 1, 1, -1, -1, -1, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.108, "why": "certificate at order (1, 3, 4, 5, 2, 0), s = 17569/16384"}
+{"u": [1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, -1, 1, 0, 0, -1, 1, 0, -1, -1, 1, 1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.037, "why": "certificate at order (0, 1, 4, 2, 5, 3), s = 301/256"}
+{"u": [1, -2, 0, 2, 6, 0, 1, 1, 2, 0, -1, -2, 1, 2, 0], "ref": "YES", "auto": "YES", "sec": 0.05, "why": "certificate at order (0, 1, 3, 4, 5, 2), s = 2723/2048"}
+{"u": [-1, 2, -2, -1, -2, 0, 2, 0, 2, 1], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [2, 2, 0, 2, 2, 0, 1, 0, 1, 1, 1, 0, 0, 1, 2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 0, -1, 0, 0, 0, 1, 1, 0, 1, 0, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.027, "why": "finite mutation class with an acyclic quiver"}
+{"u": [1, -3, -5, -6, 2, -2, -7, -8, 3, 0, 0, -1, 0, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.039, "why": "certificate at order (0, 1, 5, 2, 3, 4), s = 89/64"}
+{"u": [-1, 0, 1, 1, 0, 1, -1, 0, -1, 0, -1, 1, -1, 0, 0], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, 0, 0, -1, 0, 0, 2, 1, 0, -1, -1, 0, 2, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 1, 0, -1, -1, 0, 1, 1, -1, -1, 1, 0, -1, -1], "ref": "NO", "auto": "NO", "sec": 3.778, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, -1, 0, -2, 0, 0, 2, 2, -2, 2], "ref": "NO", "auto": "NO", "sec": 0.0, "why": "full subquiver on [2, 3, 4] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [0, 0, 0, 0, 1, -1, -1, -2, -1, 0, 2, -2, 1, -2, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 0, -1, -2, 0, 0, 0, 1, 0, 1, 1, 2, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, -2, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-2, 0, 1, -1, 0, 2, -2, 3, 4, 0, 0, 2, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.056, "why": "certificate at order (0, 3, 1, 2, 4, 5), s = 21/16"}
+{"u": [-2, -1, 0, -1, 0, 0, 0, -2, -2, 1, 0, 0, 1, -2, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, -2, 1, 2, -3, 1, -3, -3, 1, 1, 1, 2, 1, -6, -6], "ref": "YES", "auto": "YES", "sec": 0.067, "why": "certificate at order (0, 3, 4, 1, 2, 5), s = 163/128"}
+{"u": [0, 0, 2, 2, 0, 0, 2, -2, -1, -1, 0, -2, 0, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 3, 2, 0, 2, -1, 0, 0, -1, 0, 0, 0, -1, 3, -2], "ref": "YES", "auto": "YES", "sec": 0.06, "why": "certificate at order (0, 2, 3, 5, 1, 4), s = 325/256"}
+{"u": [-2, -2, 14, 3, -1, 1, -4, -1, 2, 2, 1, 2, 2, -14, -4], "ref": "YES", "auto": "YES", "sec": 0.035, "why": "certificate at order (0, 3, 4, 1, 2, 5), s = 24553/16384"}
+{"u": [0, 0, -1, -2, 1, 0, 2, 6, -2, -2, -3, 1, 1, -2, -3], "ref": "YES", "auto": "YES", "sec": 0.045, "why": "certificate at order (0, 2, 5, 1, 3, 4), s = 1"}
+{"u": [1, -2, 0, 0, -1, 0, 1, -2, 2, -1, 0, -1, 0, 2, 1], "ref": "NO", "auto": "NO", "sec": 0.021, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [1, 2, 2, -2, 4, 2, 0, -1, 4, 0, -1, 4, 0, 0, -2], "ref": "YES", "auto": "YES", "sec": 0.073, "why": "certificate at order (0, 1, 2, 3, 5, 4), s = 707/512"}
+{"u": [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2, 1, -1, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 2, 2, 0, 0, 0, 0, 0, 2, 1, -1, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [2, 1, 0, -1, 2, 0, 1, -2, 2, -1, -1, 1, -1, -2, 1], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-8, 2, -4, 2, 0, -2, -4, 4, 20, 2, -1, -6, 1, 10, 0], "ref": "YES", "auto": "YES", "sec": 0.069, "why": "certificate at order (1, 5, 0, 4, 2, 3), s = 687/512"}
+{"u": [2, 1, -1, 1, -2, 0, 0, 0, -1, 0, 2, 0, 1, 1, 2], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [1, 0, 2, 1, 1, 1, 1, 2, 0, 2, 0, 0, 2, 0, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [-1, 0, 1, -2, -1, 0, 2, 2, -1, -2, -1, -1, 0, 2, -1], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [1, -2, -1, -2, -2, 0, 2, -2, -2, -1, 0, 1, 2, 0, 0], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "full subquiver on [1, 3, 4] is not mutation-acyclic (Markov triangle (BBH); [BMR])"}
+{"u": [-1, -2, 0, 1, 1, 0, 0, -1, -3, -2, -2, -4, 2, 1, 1], "ref": "YES", "auto": "YES", "sec": 0.05, "why": "certificate at order (0, 3, 4, 5, 1, 2), s = 1"}
+{"u": [-2, -1, -1, 0, -1, -1, -1, 0, 2, 2, 2, -1, 0, -2, 0], "ref": "NO", "auto": "NO", "sec": 0.002, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [1, 0, -1, -1, 0, -1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.042, "why": "components"}
+{"u": [3, -3, -2, -3, -1, -1, -1, 0, -1, 1, 0, 0, 1, -2, -1, 0, -1, 0, -2, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.088, "why": "certificate at order (0, 1, 5, 3, 6, 2, 4), s = 635/512"}
+{"u": [1, -1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, -1, 0, 1, 1, 1, 1, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.064, "why": "certificate at order (0, 1, 3, 4, 5, 2, 6), s = 2453/2048"}
+{"u": [-2, 1, 0, 0, -2, 1, 0, 0, -1, 2, -2, 1, 0, 1, 0], "ref": "NO", "auto": "NO", "sec": 0.011, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, -1, 0, -1, -1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, -1, 1, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [0, 1, 1, 1, 1, -2, 0, 1, 2, 0, -2, 1, 1, 0, -2, 0, -1, 1, -1, 1, -1], "ref": "YES", "auto": "YES", "sec": 0.106, "why": "certificate at order (0, 1, 2, 5, 3, 4, 6), s = 295/256"}
+{"u": [0, 1, 0, -1, 0, 2, -1, -1, 1, -1, 0, 0, 0, -1, 0, -1, 0, 1, 1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.071, "why": "certificate at order (1, 4, 5, 0, 2, 3, 6), s = 1"}
+{"u": [1, 0, 2, -1, 3, -1, 0, -3, 1, -2, 1, 1, -1, 2, 0, -1, 1, 0, -1, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.063, "why": "certificate at order (0, 3, 5, 1, 4, 2, 6), s = 2477/2048"}
+{"u": [0, -1, -1, -1, 0, 0, 0, -1, -1, 0, 1, 0, -1, 0, 0, 1, 1, 0, -1, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.065, "why": "certificate at order (0, 1, 3, 5, 6, 4, 2), s = 1219/1024"}
+{"u": [1, 1, -2, 2, 2, 0, 0, -1, -1, -1, 1, 0, 2, -1, 0], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, -1, -1, 1, 0, 0, 0, 0, 1, 1, -1, 0, 1, -1, 0, 0, -1, 0, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.101, "why": "certificate at order (1, 5, 2, 3, 6, 0, 4), s = 4747/4096"}
+{"u": [-1, -2, 1, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1], "ref": "YES", "auto": "YES", "sec": 0.121, "why": "certificate at order (1, 2, 4, 5, 6, 0, 3), s = 71/64"}
+{"u": [1, 0, -1, 0, 1, -1, 1, 0, -1, 0, 1, 0, -1, 1, 1, 1, 0, 1, -1, 0, -1], "ref": "NO", "auto": "NO", "sec": 0.008, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, -1, 1, 0, 1, 0, 1, 0, -1, 0, 0, -1], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 0, 0, 0, 0, 0, -1, 1, 1, 0, -1, 1, 0, -1, 0, -1, 1, 1, -1, -1], "ref": "YES", "auto": "YES", "sec": 0.088, "why": "certificate at order (1, 2, 4, 5, 3, 6, 0), s = 4663/4096"}
+{"u": [0, -1, 1, -1, 3, 2, -1, 1, 0, 1, 2, 0, 0, -1, -1, -1, 1, 2, -1, -1, 1], "ref": "YES", "auto": "YES", "sec": 0.062, "why": "certificate at order (0, 1, 3, 5, 6, 2, 4), s = 157/128"}
+{"u": [1, 1, 1, 0, 1, 0, 0, -1, -1, -1, 1, 1, 0, 0, 0, 0, -1, 0, 0, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 0, 0, 0, 0, -1, 0, -1, 1, 0, 0, -1, 2, 0, -1, 1, -1, 0, 2, -1, 0], "ref": "YES", "auto": "YES", "sec": 0.085, "why": "certificate at order (0, 1, 2, 4, 5, 3, 6), s = 589/512"}
+{"u": [-1, 0, 1, -1, 0, 1, 1, 0, 1, 0, 0, 0, -1, 0, 0, 0, 1, -1, 0, 1, 0], "ref": "YES", "auto": "YES", "sec": 0.0, "why": "the quiver is acyclic"}
+{"u": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, -1, -1, -1, 0, 1, 0, 1, -1, -1, 1, 0], "ref": "NO", "auto": "NO", "sec": 0.434, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [0, 1, 0, 0, -1, -1, 1, 0, 1, 0, 0, -1, -1, 1, 0, 0, 1, 0, 1, 0, 1], "ref": "NO", "auto": "NO", "sec": 0.137, "why": "no class of Lambda(B) gives a certificate (Theorem D, Corollary 7.4)"}
+{"u": [-1, -1, 0, 0, 2, 2, 2, 2, 2, 2, -1, 1, 0, 0, -1], "ref": "NO", "auto": "NO", "sec": 0.003, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [2, -1, -2, 1, -1, 1, -2, 1, -1, -1, -2, -1, 1, 0, -2], "ref": "TIMEOUT", "auto": "NO", "sec": 0.001, "why": "Lambda(B) is empty: no totally proper cyclic ordering (Theorem P, [Ne])"}
+{"u": [-1, 2, 0, 0, 1, 2, 0, 0, -1, -1, -1, -1, 1, 1, 2, 0, 0, 0, 0, -2, 1], "ref": "TIMEOUT", "auto": "YES", "sec": 0.067, "why": "certificate at order (2, 3, 5, 6, 4, 1, 0), s = 1249/1024"}

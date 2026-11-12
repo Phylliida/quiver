@@ -1121,23 +1121,37 @@ As in the proof of Theorem~\ref{thm:soundness}, the coordinate map of $\Gamma$ i
 This lemma is due to the moonshot report \code{docs/moonshots/window}. It was checked independently, together with the other moonshot results, in \code{docs/moonshots/audit}.
 
 \begin{remark}[Implementation]\label{rem:auto}
-The default mode \code{orders='auto'} of \code{mutation\_acyclic.py} implements Corollary~\ref{cor:Lambda} and Lemma~\ref{lem:reject} exactly. It answers \NO{} at once in either of two cases:
-\begin{itemize}
-\item $\Lambda(B)=\emptyset$;
-\item some full subquiver on three vertices is mutation-cyclic by~\cite{BBH}, since full subquivers of mutation-acyclic quivers are mutation-acyclic~\cite{BMR}.
-\end{itemize}
-Otherwise it skips the classes with $G(\sigma)=\emptyset$, which never certify (Lemma~\ref{lem:gset}). It then runs the descents for all remaining pairs (class, grid value $s$) interleaved, a few steps at a time, and drops an order as soon as it has $n+1$ bad values. If no answer has appeared after a few thousand steps, it tries two further rigorous \NO{} tests:
+The default mode \code{orders='auto'} of \code{mutation\_acyclic.py} implements Corollary~\ref{cor:Lambda}, Lemma~\ref{lem:reject} and Lemma~\ref{lem:gset} exactly. In order, it does the following.
+\begin{enumerate}[label=(\arabic*)]
+\item It answers \NO{} if the in- or out-neighbourhood of some vertex contains an oriented cycle~\cite[Thm.~4.4]{Ne}, or if some full subquiver on three vertices is mutation-cyclic by~\cite{BBH}. The second test is valid because full subquivers of mutation-acyclic quivers are mutation-acyclic~\cite{BMR}.
+\item It tries a cheap combinatorial search for \YES, from the forks moonshot (\code{docs/moonshots/forks}). It unforks by mutating at points of return in Warkentin's sense, then runs a short best-first search that never exceeds the current maximal weight. A success is an explicit mutation sequence, so this step cannot cause a wrong answer.
+\item It answers \NO{} if $\Lambda(B)=\emptyset$.
+\item It skips the classes of $\Lambda(B)$ with $G(\sigma)=\emptyset$, which never certify (Lemma~\ref{lem:gset}).
+\item It runs the descents for the remaining pairs (class, grid value $s$) interleaved, a few steps at a time, and drops an order as soon as it has $n+1$ bad values (Lemma~\ref{lem:reject}).
+\item If there is still no answer after a few thousand steps, it tries two further rigorous \NO{} tests:
 \begin{itemize}
 \item full subquivers on four vertices, decided recursively;
 \item for $n\le5$, the Coxeter-polynomial test. All orders in $\Lambda(B)$ share one Coxeter polynomial, because their companions are congruent~\cite[Props.~4.4,~4.5]{FN}, and Lemma~\ref{lem:candidate} requires a connected acyclic quiver with that polynomial. Such quivers are enumerated by branch and bound on Neville's formula $n-a_1=\sum_{i<j}b_{ij}P_{ij}$, where $P=(I-N)^{-1}$~\cite[Prop.~3.21]{Ne}.
 \end{itemize}
-Every loop is still bounded by the caps of Section~\ref{sec:decidable}. So the program always halts with \YES{} or \NO, and its \NO{} answers rest on Theorems~D and~\ref{thm:P}. We validated it on $619$ quivers:
+\end{enumerate}
+Every loop is still bounded by the caps of Section~\ref{sec:decidable}. So the program always halts with \YES{} or \NO, and its \NO{} answers rest on Theorems~D and~\ref{thm:P}.
+
+We validated it on $619$ quivers:
 \begin{itemize}
 \item the stored exact results of Section~\ref{sec:validation} ($419$ quivers);
-\item $20$ of the hard rank-$5$ cases, against the Rust port of the full search;
-\item $180$ random quivers with $n=5,6,7$, also against the Rust full search.
+\item $20$ of the hard rank-$5$ cases;
+\item $180$ random quivers with $n=5,6,7$, against the Rust port of the full search.
 \end{itemize}
-There were no disagreements. The full search ran past $600$ seconds on two of the random quivers, which \code{'auto'} decides: one is \NO{} because $\Lambda(B)=\emptyset$, and the other is \YES{} with a verified certificate. The $619$ decisions took $34$ seconds in total, at most $3.8$ seconds each. The \NO{} answers came from $\Lambda(B)=\emptyset$ ($85$), from subquivers ($56$), and from exhausting the classes of $\Lambda(B)$ ($116$).
+There were no disagreements. The full search ran past $600$ seconds on two of the random quivers, which \code{'auto'} decides: one is \NO{} because $\Lambda(B)=\emptyset$, and the other is \YES{} with a mutation sequence. The $619$ decisions take $6$ seconds in total, at most $3.8$ seconds each. The answers came from:
+\begin{itemize}
+\item the combinatorial search: $285$ \YES;
+\item the neighbourhood test: $78$ \NO;
+\item subquivers: $56$ \NO;
+\item $\Lambda(B)=\emptyset$: $7$ \NO;
+\item exhausting the classes of $\Lambda(B)$: $116$ \NO;
+\item the rest were acyclic or disconnected inputs.
+\end{itemize}
+On cyclic triangles with a pendant path of length $7$ or $9$ ($384$ and $1536$ classes), skipping the classes with $G(\sigma)=\emptyset$ reduces the running time from $375$ seconds to $2$ and $12$ seconds.
 \end{remark}
 
 \begin{remark}[Computing $\Lambda(B)$]
