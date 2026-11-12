@@ -1206,3 +1206,14 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE: Derived.lean: TArrow/TPath (ZQ0^op), IsSection, structure DerivedModel (fields with sources), axiom derivedModel_nonempty.
 - NOW: Transjective.lean: arrow_lt, TArrow.lex, TPath lex-monotone/antisymm, tau_path, arrow_mesh; model: tobj, cls_tobj, hom_shpow,
   InT/Preproj/Preinj/Regular, homclosure, T_degrees, levels. Then PerronLimit.lean (perron (d) sorry, (c),(e)), TheoremM.lean.
+- golf v5 = mutation_acyclic_golf.py, 200 lines, max line 125. Changes vs v1: inverse via Faddeev-LeVerrier, comps by
+  label propagation, one search() for path + finite type, window m by doubling search, Gelfand accepts only e >= 4
+  (e = 1, 2 gave poor theta, windows 30x the exact ones). Rank 4: r4b2 266 + r4b3 100 + selftest 49 + disc 4: 0 bad,
+  golf tmax 1.5 s (exact 4.2 s), tsum about half the exact. Rank 5 |b|=1 (268) golf vs float running: cmpg_n5W1.out.
+- Rank 5 |b|=1 (268): golf vs float 0 disagreements (169 YES / 99 NO, same as exact's earlier run), paths acyclic,
+  classes match; golf tmax 29.9 s, tsum 1344 s (exact earlier: tmax 49 s, tsum 2984 s; machine heavily loaded now).
+- DONE: Transjective.lean: lt_of_arrow, LexLE, TArrow.lex, TPath.lexLE/le_fst/antisymm, TArrow.mesh, exists_neighbour, tau_path;
+  DerivedModel: tobj, InT, IsPreinj, IsRegular, sh_zpow_add, hom_sh_zpow, hom_tau_zpow, sh_tau_zpow, tobj_tau(_inv), tobj_injective,
+  tobj_eq_sh_pow, T_degrees, levels, cls_tobj, homclosure. (perm_apply_inv/perm_inv_apply helpers.)
+- NOW: PerronLimit.lean (ellP_yp_ne_zero, perron_limit_plus/minus: SORRY placeholders, to prove via Gelfand), Perron.lean (model:
+  ev pF/qF on coxPow powers, T values, perron (c) ellP_yp_pos, ellM_ym identity, perron (e) regular), then TheoremM.lean.

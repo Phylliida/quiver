@@ -49,8 +49,12 @@ for sc, f in files:
         subprocess.run(cmd, check=True)
     norm.append((sc, g))
 open(lst, 'w').write(''.join("file '%s'\n" % g for _, g in norm))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy',
-                '-movflags', '+faststart', out], check=True)
+raw = out.replace('.mp4', '.raw.mp4')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', raw], check=True)
+# loudness-normalize the narration (-16 LUFS, peaks below -1.5 dBTP); video stream copied
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+                '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
+os.remove(raw)
 # captions
 texts = beats_text(); srt = []; t0 = 0.0; idx = 1
 def ts(x):
@@ -67,12 +71,13 @@ for sc, g in norm:
             sents = re.split(r'(?<=[.?!])\s+', text)
             chunks = []
             for s_ in sents:
-                chunks += textwrap.wrap(s_, 84) if len(s_) > 84 else [s_]
+                k = -(-len(s_) // 80)                       # number of chunks, balanced lengths
+                chunks += textwrap.wrap(s_, -(-len(s_) // k) + 10) if k > 1 else [s_]
             total = sum(len(c) for c in chunks); cur = t0 + st
             for c in chunks:
                 dd = d * len(c) / total
                 srt.append('%d\n%s --> %s\n%s\n' % (idx, ts(cur).replace('.', ','), ts(cur + dd).replace('.', ','),
-                                                   '\n'.join(textwrap.wrap(c, 46))))
+                                                   '\n'.join(textwrap.wrap(c, 46 if len(c) <= 46 else -(-len(c) // 2) + 6))))
                 idx += 1; cur += dd
     t0 += dur(g)
 open(out.replace('.mp4', '.srt'), 'w').write('\n'.join(srt))

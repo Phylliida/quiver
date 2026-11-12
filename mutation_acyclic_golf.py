@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Is a quiver mutation-acyclic?  Short exact version of mutation_acyclic.py (Algorithm 4' of writeup/acyclicity.tex,
 changes of Remark rem:exactimpl).  decide(B) -> ('YES', mutation sequence to an acyclic quiver) or ('NO', None).  Exact
-arithmetic: integers, and Z[rho] as integer lists mod the polynomial h of rho.  Every loop is bounded (descent: T(B) of
-Theorem explicit; walk: n+1 chambers; window: Lemma window, by a Gelfand bound that halts as rho is strictly dominant),
+arithmetic: integers, and Z[rho] as integer lists mod the polynomial h of rho.  Every loop provably ends (descent: T(B)
+of Theorem explicit; walk: n+1 chambers; window: Lemma window, by a Gelfand bound that ends as rho is strictly dominant),
 so decide() always halts.  YES comes with a mutation sequence; NO rests on Theorem D.   Usage:
 python3 mutation_acyclic_golf.py '[[0,1,-2],[-1,0,1],[2,-1,0]]'
 """
@@ -136,7 +136,7 @@ class Order:  # one linear order: U, c = -U^-1 U^T, and if rho is strictly domin
                 E = [[add(sc(X[i][j], den), R.mul(r, R.mul(y[i], lam[j])), -1) for j in range(n)] for i in range(n)]
                 Ns.append(R.ab(E)[1] / dl)
                 X, r = mm(M, X), R.mul(r, [0, 1])
-                if e & (e - 1) == 0 < e:  # e = 2^q, and t / 2^64 >= Ns[e]^(1/e)
+                if e & (e - 1) == 0 and e >= 4:  # e = 2^q, and t / 2^64 >= Ns[e]^(1/e)
                     t = -((-Ns[e].numerator << 64 * e) // Ns[e].denominator)
                     for _ in range(e.bit_length() - 1): t = isqrt(t - 1) + 1
                     if R.sign(R.red([-t, 1 << 64])) > 0:

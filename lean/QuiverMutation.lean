@@ -13,6 +13,7 @@ import QuiverMutation.TheoremA
 import QuiverMutation.Functional
 import QuiverMutation.Spectral
 import QuiverMutation.Derived
+import QuiverMutation.Transjective
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide
