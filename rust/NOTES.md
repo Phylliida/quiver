@@ -67,3 +67,9 @@
   target/release is the earlier one used for r5 runs. Rebuild release + musl + wasm at the end.
 - dev build: allocation-free F::from_z, term struct T (no Vec/BigInt clones per query), sign-specialized Iv::mul,
   per-H_i cached quick E bound -> slow case [0,1,-1,1,2,-2,2,-1,-2,-1] 18.9 s (was 32.5). MA_CHECK ok on selftest+60.
+- FINAL BUILD (release, dist musl, wasm copied to site) = dev changes. rs2 (final native) on r5/r5b: all 36 finish,
+  max 51 s, 0 disagreements; small sets rsF/wasmF: 0 disagreements, 0 path diffs (scratchpad/rust/rsF_*, wasmF_*).
+  Long JS (jsl) finished 2 of 11 py/js-timeout cases (394 s, 532 s), agreeing. cdp_quiver3.js ALL PASS with final wasm
+  (in-browser: FN Q wasm 106 ms vs js 207 ms; rank-5 NO 0.93 s vs 2.0 s).
+  Running: wasm2 r5/r5b; MA_CHECK stress 2 (check_slow2.err); long JS. Then: fresh py/js small-set timings,
+  timing_table.py (expects rust/rsF_*, rust/wasmF_*, rN/cN.{py,js,rs2,wasm2}), README numbers, final report.

@@ -47,3 +47,4 @@ import QuiverMutation.Sizes
 import QuiverMutation.LiouvilleEigen
 import QuiverMutation.LiouvillePoly
 import QuiverMutation.AdjEigen
+import QuiverMutation.SpectralAdj

@@ -1414,3 +1414,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NOW: AdjEigen.lean: charmatrix adjugate eval identity; derivative identity; rank-one form at simple eigenvalue.
 - DONE: AdjEigen.lean (matDeriv, adjugate_add_mul_eq, adjugate_simple_eig: adj(rho I - M) = (chi'(rho)/(l.y)) y l^T).
 - NEXT: Coxeter applications (nu identity, u-ratio identities), then explicit Liouville lower bounds.
+- DONE: SpectralAdj.lean (adj_coxeter, adj_coxInv, nu_eq, eval_derivative_ne_zero_of_simple). Committed.
+- NEXT: AdjBounds.lean: adjVal M W z = sum W_ij adj(zI - M)_ij; integer polynomial; norm bound; Liouville lower bound.
+  Note chi'(rho) = trace adj(rho I - Phi) = adjVal M 1 rho.

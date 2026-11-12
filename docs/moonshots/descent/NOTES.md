@@ -24,3 +24,11 @@
   Theorem M NOT needed for this bound (only Prop descent framework: transport, Dyer, Lemma tits).
 - code/acc.py: accelerated descent (periodic-run extrapolation, (E-I)^2=0 translations). Affine families: iterations
   constant (6-14) for k up to 640, same end basis as greedy, certifies.
+- E6 (code/e6_nonseed.py, e6_a.jsonl): 135 YES inst n=4,5, all orders (n=4) / Lambda classes (n=5): certifying orders
+  max 22 steps; non-certifying wild orders max 118 steps, no caps at 3000; 32 stuck (all non-Lorentzian, 2 neg eigs).
+- E8 (code/e8_hard.py, e8_hard.out): hard rank-5: c4 non-Lorentzian classes diverge (entries > 1e40 after ~300-800
+  steps) at some s, but EVERY class has a 'stuck' run at one of s_1..s_3 => rejected by Lemma nostuck (exact check
+  needed). c9 (undecided in writeup) all classes stuck at s_1..s_3 quickly => NO if confirmed exactly. Acc. descent
+  does not help at diverging non-seed orders.
+- Lemma F + ray monotonicity sanity check (code/lemmaF_check.py): 11526 + 37 random tests, 0 failures.
+- Corollary for Thm D: N_* -> N'_* = n^2 R_* - n; log T <= n^3 L + 5n^4 L + O(log n) <= 6 n^4 L.

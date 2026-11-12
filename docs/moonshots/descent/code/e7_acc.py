@@ -23,9 +23,10 @@ def task(args):
         for _ in range(L):
             v = rng.choice([x for x in range(n) if x != prev]); prev = v; path.append(v)
         B, C = dlib.run_path(B0, path)
-    rec = dict(kind=kind, seed=seed, n=n, L=L, k=k, B=M.upper(B), beta=max(abs(x) for r in B for x in r),
-               maxC=max(abs(x) for r in C for x in r))
-    if len(str(rec['beta'])) > 60 or len(str(rec['maxC'])) > 60 or not M.is_connected(B): rec['skip'] = 1; return rec
+    beta = max(abs(x) for r in B for x in r); maxC = max(abs(x) for r in C for x in r)
+    rec = dict(kind=kind, seed=seed, n=n, L=L, k=k, logbeta=beta.bit_length() * 0.30103, logC=maxC.bit_length() * 0.30103)
+    if beta.bit_length() > 200 or maxC.bit_length() > 200 or not M.is_connected(B): rec['skip'] = 1; return rec
+    rec['B'] = M.upper(B); rec['beta'] = beta
     dlib.set_precision(B, C)
     sig = dlib.seed_order(B0, B, C); sp = dlib.Spec(B, sig)
     if sp.type != 'wild': rec['skip'] = 2; return rec
