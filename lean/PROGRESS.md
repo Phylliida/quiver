@@ -29,7 +29,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 ## §5 Completeness
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `prop:seedorder` | seed orders | — | — |
+| `prop:seedorder` | seed orders | `seedOrder`, `transport_coxeter`, `coxeter_conj_of_gram` | P (ST, Igusa–Schiffler, BDSW) |
 | `lem:axis` | the Coxeter axis | `ev_phiU_tobj`, `ev_phiU_regular`, `phiU_generic`, `posSys_phiU`, `invSet_phiU_finite`, `ev_phiU_shift` | P |
 | `lem:transport` | transport of the axis | — | — |
 | `lem:levels` | levels | `DerivedModel.levels` | P |

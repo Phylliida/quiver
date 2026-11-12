@@ -20,6 +20,7 @@ import QuiverMutation.Perron
 import QuiverMutation.TheoremM
 import QuiverMutation.ProjRoots
 import QuiverMutation.Slices
+import QuiverMutation.SeedOrder
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

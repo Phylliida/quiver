@@ -56,4 +56,25 @@ root test (`Checker.lean`). -/
 axiom realRoot_nonneg_or_nonpos {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) {v : Vec n}
     (hv : IsRealRoot (cartan B0) v) : Nonneg v ∨ Nonpos v
 
+
+/-- **Igusa–Schiffler** (K. Igusa, R. Schiffler, *Exceptional sequences and clusters*, J. Algebra
+323 (2010), Thm 4.1; arXiv:0901.2590): a factorization `s_{v_1} ⋯ s_{v_n} = s_1 ⋯ s_n` of the
+Coxeter element into reflections in real roots comes from an exceptional sequence `(E_1, …, E_n)`
+with `[E_a] = ±v_a`. In particular `χ₀(v_b, v_a) = 0` for `a < b` (`Hom^•(E_b, E_a) = 0`).
+Checked numerically on 660 seeds (`Tests/Sanity.lean`, `runIS`). -/
+axiom igusaSchiffler {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (v : Fin n → Vec n) (hroot : ∀ a, IsRealRoot (cartan B0) (v a))
+    (hprod : reflProd (cartan B0) v = coxeter B0) :
+    ∀ a b, a < b → bil (companion B0) (v b) (v a) = 0
+
+/-- **Baumeister–Dyer–Stump–Wegener** (*A note on the transitive Hurwitz action on decompositions
+of parabolic Coxeter elements*, Proc. AMS Ser. B 1 (2014), Thm 1.3; arXiv:1402.2500): the Hurwitz
+action on reflection factorizations of a Coxeter element is transitive. Hurwitz moves preserve the
+generated group, and the standard factorization generates `W`. So the reflections of any
+factorization `s_{v_1} ⋯ s_{v_n} = s_1 ⋯ s_n` generate `W`. -/
+axiom bdsw_generate {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (v : Fin n → Vec n) (hroot : ∀ a, IsRealRoot (cartan B0) (v a))
+    (hprod : reflProd (cartan B0) v = coxeter B0) (i : Fin n) :
+    ∃ L : List (Fin n), reflMat (cartan B0) (simple i) = (L.map fun a => reflMat (cartan B0) (v a)).prod
+
 end QuiverMutation

@@ -1241,3 +1241,14 @@ Proof sketch (all steps checked once; needs careful write-up):
   Lemma axis (ev_phiU_tobj, ev_phiU_regular, phiU_generic, posSys_phiU, invSet_phiU_finite, ev_phiU_shift), slicechamber.
 - NEXT: Cor intermediate; Dyer axiom + Lemma nostuck; Descent (relation) + Prop seedorder (ST Thm 1.1 axiom) + transport +
   Prop descent; certexists; tau-shift axiom; signstable; Thm B; walk + B'; §6; lorentz.
+- PLAN seedorder: axioms igusaSchiffler (reflection factorization of Phi by real roots => chi0(v_b, v_a) = 0 for a<b) and
+  bdsw (such reflections generate W). Prop seedorder from ST 1.4 (positives-first order tau) + IS + NZ + ST(2); neg-before-pos
+  vacuous. Testing IS numerically first (Tests/Sanity.lean extension).
+- PLAN later: Dyer axiom concrete (two forms: rank-2 canonical simple system; obtuse generating subset of P = simple system);
+  Descent as relation; nostuck; Prop descent; transport; certexists; tau-shift axiom; signstable; B; walk; B'; §6; lorentz.
+- DONE: axioms igusaSchiffler (tested: runIS, 660 seeds, all product-Phi orders) + bdsw_generate; SeedOrder.lean: skew_eq_companion,
+  bil_cartan_eq, seedOrder (Prop seedorder a,b,c + positives-first + roots), coxeter_conj_of_gram, transport_coxeter.
+- NEXT: Descent.lean: IsWgenI (general index), Dyer axioms (rank-2 canonical simple system; obtuse generating subset of wDelta+
+  = simple system), dihedral normal form (M in <s_g, s_g'> is omega^k or omega^k s_g), nostuck, descent relation, termination,
+  Prop descent. NOTE: writeup's nostuck "Delta(W') = W'{+-g,+-g'}" is right via dihedral normal form (det); avoid orthogonal-
+  complement argument (form may be degenerate).

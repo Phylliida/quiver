@@ -10,6 +10,8 @@ with its source below.
 | Axiom | Source | Used by |
 |---|---|---|
 | `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), sign-coherence and completeness (`only if` half) |
+| `igusaSchiffler` | Igusa–Schiffler, *Exceptional sequences and clusters*, Thm 4.1: reflection factorizations of the Coxeter element come from exceptional sequences | seed orders (triangular Gram) |
+| `bdsw_generate` | Baumeister–Dyer–Stump–Wegener, Thm 1.3 (Hurwitz transitivity): such reflections generate `W` | seed orders (generation) |
 | `realRoot_nonneg_or_nonpos` | Kac, *Infinite dimensional Lie algebras*, §1.3, §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4 | sign-coherence of `c`-vectors (hence `B^t = C_tᵀB⁰C_t`), completeness of the root test |
 
 The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` (writeup Theorem 2.2(b); [ST, Thm 7.2];

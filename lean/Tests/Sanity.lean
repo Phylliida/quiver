@@ -78,6 +78,21 @@ def checkSeedA (n : ℕ) (B0 : AM) (ks : List ℕ) : ℕ :=
     posFirst && aprod n S vs == cox
   if !ok then 4 else 0
 
+/-- Igusa–Schiffler check: for every positives-first order with product Φ, the Euler Gram matrix
+is lower-triangular-zero (χ₀(v_b, v_a) = 0 for a < b). Returns 0 if ok. -/
+def checkIS (n : ℕ) (B0 : AM) (ks : List ℕ) : ℕ :=
+  let (_, C) := aseed n B0 ks
+  let S := acartan n B0
+  let U := mkAM n fun a b => if a = b then 1 else if a < b then -B0.get a b else 0
+  let v : ℕ → AV := acol n C
+  let cox := aprod n S ((List.range n).map (asimple n))
+  let bad := (List.range n).permutations.any fun τ =>
+    let vs := τ.map v
+    aprod n S vs == cox &&
+      !((List.range n).all fun a => (List.range n).all fun b =>
+        !(decide (a < b)) || abil n U (vs.getD b #[]) (vs.getD a #[]) == 0)
+  if bad then 1 else 0
+
 def lcg (s : ℕ) : ℕ := (s * 1103515245 + 12345) % 2147483648
 
 def randSeq (n len seed : ℕ) : List ℕ :=
@@ -121,3 +136,17 @@ def crossCheck (n : ℕ) (w : List ℤ) : Bool :=
 #eval runTests 4 [2,0,1,0,3,1] 200 8
 #eval runTests 5 [1,0,0,1,1,0,1,1,0,2] 100 7
 #eval runTests 2 [3] 50 8
+
+def runIS (n : ℕ) (w : List ℤ) (trials len : ℕ) : ℕ × List (List ℕ) :=
+  let B0 := mkUpperA n w
+  (trials, (List.range trials).filterMap fun s =>
+    let ks := randSeq n (1 + s % len) (s * 7919 + 13)
+    if checkIS n B0 ks = 0 then none else some ks)
+
+-- Igusa–Schiffler: every product-Φ ordering of c-vectors has triangular Euler Gram matrix
+#eval runIS 4 [2,1,0,3,1,2] 120 7
+#eval runIS 3 [2,2,2] 120 8
+#eval runIS 3 [3,0,1] 120 8
+#eval runIS 4 [1,0,0,1,0,1] 120 8
+#eval runIS 4 [2,0,1,0,3,1] 120 7
+#eval runIS 5 [1,0,0,1,1,0,1,1,0,2] 60 6
