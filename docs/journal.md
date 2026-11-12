@@ -1441,3 +1441,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - DONE W-B': KBound.lean (trace_adj_simple, weighted_adj_simple, Kc, K_le). Committed.
 - NOW W-F2: nu transport through slice P: if P^T U1 P = G (companion of Q_Sigma), then
   ellP1∘P = c_p ellP_S, ellM1∘P = c_m ellM_S, yp1 = c_m P yp_S, so nu1(P e_v) = nu_S(e_v).
+
+- W-F2 DONE: NuTransport.lean `nuF_transport` (nuF sd (P x) = nuF sd' x under P^T U P = G unitriangular, G_ab<=0 above diag). Next: W-F3 = nuF on simple roots of a slice-chamber frame bounded below by nuLow n T (need T bound on Q_Sigma entries via trace/companion size), then W-C (B-frame normalization).
