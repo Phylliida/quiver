@@ -54,7 +54,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 |---|---|---|---|
 | `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) | P mod `smallSeed` (C) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
-| `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS, BDSW) |
+| `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
 | `lem:gstar` | `g_* > 0` | — (positivity reduces, via `heights`, to `inf |p q| > 0` over simple roots of axis chambers; not formalized) | — |
 | `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
