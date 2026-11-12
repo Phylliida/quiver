@@ -81,7 +81,7 @@ If the algorithm answers \YES{} for $B$, then $B$ is mutation equivalent to the 
 \end{theoremA}
 
 \begin{theoremB}[Theorem~\ref{thm:completeness}]
-Let $B$ be connected and mutation-acyclic. Then the idealized algorithm (exact arithmetic, no step bounds) answers \YES. The proof uses Theorem~M below and Lemma~\ref{lem:tau-shift}, of which we only give a sketch.
+Let $B$ be connected and mutation-acyclic. Then the idealized algorithm (exact arithmetic, no step bounds) answers \YES. The proof uses Theorem~M below and Lemma~\ref{lem:tau-shift}, which is now proved via Lemma~\ref{lem:dual} (Section~\ref{sec:tauproof}).
 \end{theoremB}
 
 \begin{theoremBp}[Theorem~\ref{thm:walk}]
@@ -94,6 +94,10 @@ A bounded version of the axis walk (Algorithm~\ref{alg:bounded}) halts on every 
 
 \begin{theorem*}[Theorem P: proper orders suffice; Theorem~\ref{thm:P}]
 The closure of every seed order of a mutation-acyclic quiver is its totally proper cyclic ordering in the sense of Fomin--Neville~\cite{FN}. Hence the $n!$ orders of the algorithms can be replaced by the few linear orders whose closure gives every chordless cycle winding number $1$ (oriented) or $0$ (not oriented), and $B$ is not mutation-acyclic if there is no such order (Corollary~\ref{cor:Lambda}). The proof combines Proposition~\ref{prop:seedorder} with Neville's proof of total properness~\cite{Ne}.
+\end{theorem*}
+
+\begin{theorem*}[Selection; Theorems~\ref{thm:select} and~\ref{thm:selectdecide}]
+If $B$ is mutation equivalent to a connected wild acyclic quiver, exactly one class $O^+$ of $\Lambda(B)$ passes the $\lambda_+$ sign test. It is obtained from any class $O_0$ by reversing the arrows between the vertices where one eigenvector $z^{O_0,+}$ has opposite signs. So the class can be selected in time polynomial in $n$ and $\log\beta$, and failures of this rule are new \NO{} certificates that do not use Theorem~M. Descents at $O^+$ alone then decide mutation-acyclicity (using Theorem~M). The proof rests on Lemma~\ref{lem:dual}, which identifies the dual basis of the $c$-vectors with cluster-tilting objects~\cite{FK,NZ}.
 \end{theorem*}
 
 The main new ingredient is a monotonicity property of the transjective component.
@@ -121,22 +125,26 @@ Proposition~\ref{prop:seedorder} (seed orders) & Proved here from \cite{ST}. \\
 Theorem~M & New. A full proof is given here, but it has not been refereed. An independent automated audit (a separate AI agent, \code{docs/audit-theorem-M.md}) found no error and four minor gaps, which are fixed in this version. \\
 Strict dominance of $\rho$ for quivers with cycles, in (H5) & Follows from the limits $\rho^{-k}[\tau^kX]\to\lambda_Xy^+$ for preinjective $X$, stated for all connected wild $k[\Delta]$ in \cite[\S1(ii)(e)]{LdlP} (attributed there to \cite{DR81,dlPT90}); the review of \cite{dlPT90} states their theorem for bipartite $\Delta$, and we have not checked \cite{DR81}. Derived in the Lean formalization (\code{Dominance.lean}). \\
 Lemmas~\ref{lem:tits}, \ref{lem:nostuck}, Proposition~\ref{prop:descent} (descent) & Proved here, using Dyer's theory of reflection subgroups~\cite{Dy90,De89}. \\
-Lemma~\ref{lem:tau-shift} ($\tau$-shift of seeds) & Proof \emph{sketched} via the cluster category. The conventions still need to be checked. \\
-Theorem~B & Proved modulo Lemma~\ref{lem:tau-shift} and Theorem~M. \\
+Lemma~\ref{lem:tau-shift} ($\tau$-shift of seeds) & Proved in Section~\ref{sec:tauproof} from Lemma~\ref{lem:dual}. (The original cluster-category sketch is kept for comparison.) \\
+Lemma~\ref{lem:dual} (dual basis of $c$-vectors) & Proved here from \cite[\S6]{FK} and \cite{NZ}; sign fixed by the audit \code{docs/moonshots/audit2}. \\
+Theorem~B & Proved modulo Theorem~M. \\
 Theorem~B$'$ (axis walk) & Proved modulo Theorem~M. The axis walk is \emph{not implemented}. \\
-Correctness of \NO{} & Follows from Theorem~B (resp.\ B$'$, D) for exact arithmetic. The implementation uses $120$-digit floating point. \\
+Correctness of \NO{} & Follows from Theorem~B (resp.\ B$'$, D) for exact arithmetic, which \code{mutation\_acyclic.py} uses. \\
 Theorem~D (decidability, computable runtime bound) & Proved here modulo Theorem~M, with $T(B)\le(n(1+\beta))^{8n^5}$ operations (Theorem~\ref{thm:explicit}). Algorithm~\ref{alg:bounded} is \emph{not implemented}. \\
 Termination of the practical Algorithms~\ref{alg:decide}, \ref{alg:walk} & Proved at Lorentzian orders (Proposition~\ref{prop:lorentz}). Elsewhere, termination is guaranteed only for the bounded variant of Theorem~D. \\
-Theorem~P and Corollary~\ref{cor:Lambda} (proper orders suffice) & Proved here from \cite{Ne,FN} and Proposition~\ref{prop:seedorder}. Tested in a prototype; not yet in \code{mutation\_acyclic.py}. \\
+Theorem~P and Corollary~\ref{cor:Lambda} (proper orders suffice) & Proved here from \cite{Ne,FN} and Proposition~\ref{prop:seedorder}. Implemented in \code{mutation\_acyclic.py}. \\
 Restriction to the $n$ rotations of one order of $\Lambda(B)$ & False (Example~\ref{ex:rotations}). \\
 Lemmas~\ref{lem:reject} ($n+1$ rejection) and~\ref{lem:gset} (which exponents certify) & Proved here; Lemma~\ref{lem:gset} is from a moonshot report, checked by an independent audit (\code{docs/moonshots/audit}). \\
 Theorem~\ref{thm:depth} (depth bound), Corollary~\ref{cor:6n4} ($T(B)\le(n(1+\beta))^{6n^4}$), Proposition~\ref{prop:lowerbound} & Proved here, from a moonshot report checked by the audit; the proposition's identities were verified symbolically. \\
+Theorem~\ref{thm:select} (one passing class, Perron rule) and Corollary~\ref{cor:perronNO} (new \NO{} rules) & Proved here modulo Lemma~\ref{lem:dual}, without Theorem~M; from a moonshot report checked by an independent audit (\code{docs/moonshots/audit2}). \\
+Theorem~\ref{thm:chain} (the certifying classes form a chain) & Proof sketched, modulo Theorem~M. Not used by the algorithm. \\
+Algorithm~\ref{alg:select} (\textsc{Select}) and Theorem~\ref{thm:selectdecide} & Selection is polynomial (Proposition~\ref{prop:selectpoly}); the decision is correct modulo Theorem~M. Implemented as the default of \code{mutation\_acyclic.py}; the descent at $O^+$ is not polynomial. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection*{Outline}
-Section~\ref{sec:background} fixes conventions and recalls background. Section~\ref{sec:algorithm} gives the algorithm in pseudocode, with a worked example. Section~\ref{sec:soundness} proves Theorem~A. Section~\ref{sec:completeness} proves Theorems~M, B and~B$'$. Section~\ref{sec:decidable} proves Theorem~D and makes its runtime bound explicit. Section~\ref{sec:validation} reports the computational checks, and Section~\ref{sec:open} collects remarks on termination, complexity and open questions.
+Section~\ref{sec:background} fixes conventions and recalls background. Section~\ref{sec:algorithm} gives the algorithm in pseudocode, with a worked example. Section~\ref{sec:soundness} proves Theorem~A. Section~\ref{sec:completeness} proves Theorems~M, B and~B$'$. Section~\ref{sec:decidable} proves Theorem~D and makes its runtime bound explicit. Section~\ref{sec:proper} proves Theorem~P, and Section~\ref{sec:select} selects the single relevant class in polynomial time and proves Lemma~\ref{lem:tau-shift}. Section~\ref{sec:validation} reports the computational checks, and Section~\ref{sec:open} collects remarks on termination, complexity and open questions.
 
 %======================================================================
 \section{Conventions and background}\label{sec:background}
@@ -1198,7 +1206,7 @@ As in the proof of Theorem~\ref{thm:soundness}, the coordinate map of $\Gamma$ i
 This lemma is due to the moonshot report \code{docs/moonshots/window}. It was checked independently, together with the other moonshot results, in \code{docs/moonshots/audit}.
 
 \begin{remark}[Implementation]\label{rem:auto}
-The default mode \code{orders='auto'} of \code{mutation\_acyclic.py} implements Corollary~\ref{cor:Lambda}, Lemma~\ref{lem:reject} and Lemma~\ref{lem:gset} exactly. In order, it does the following.
+This remark describes the default mode before Section~\ref{sec:select}. Steps (3)--(5) are now replaced by Algorithm~\ref{alg:select} and kept only as a fallback (Remark~\ref{rem:select}). The mode \code{orders='auto'} of \code{mutation\_acyclic.py} implements Corollary~\ref{cor:Lambda}, Lemma~\ref{lem:reject} and Lemma~\ref{lem:gset} exactly. In order, it does the following.
 \begin{enumerate}[label=(\arabic*)]
 \item It answers \NO{} if the in- or out-neighbourhood of some vertex contains an oriented cycle~\cite[Thm.~4.4]{Ne}, or if some full subquiver on three vertices is mutation-cyclic by~\cite{BBH}. The second test is valid because full subquivers of mutation-acyclic quivers are mutation-acyclic~\cite{BMR}.
 \item It tries a cheap combinatorial search for \YES, from the forks moonshot (\code{docs/\allowbreak moonshots/\allowbreak forks}). It unforks by mutating at points of return in Warkentin's sense, then runs a short best-first search that never exceeds the current maximal weight. A success is an explicit mutation sequence, so this step cannot cause a wrong answer.
@@ -1233,7 +1241,7 @@ On cyclic triangles with a pendant path of length $7$ or $9$ ($384$ and $1536$ c
 \end{remark}
 
 \begin{remark}[Computing $\Lambda(B)$]
-An element of $\Lambda(B)$ can be constructed efficiently from a spanning set of chordless cycles~\cite[Thm.~2.16, Alg.~14.12]{FN}. For small $n$ it is simpler to enumerate the $(n-1)!$ cyclic orderings and test the winding numbers of all chordless cycles, which costs nothing next to one descent. On our rank-$4$ test sets (Section~\ref{sec:validation}), $\Lambda(B)$ has $4$, $5$ or $6$ classes instead of $24$ orders, and it is empty for $66$ of the $366$ non-acyclic connected quivers, which are therefore not mutation-acyclic without any descent.
+An element of $\Lambda(B)$ can be constructed efficiently from a spanning set of chordless cycles~\cite[Thm.~2.16, Alg.~14.12]{FN}; Proposition~\ref{prop:windingorder} gives a variant that only needs a $\mathrm{GF}(2)$-basis. For small $n$ it is simpler to enumerate the $(n-1)!$ cyclic orderings and test the winding numbers of all chordless cycles, which costs nothing next to one descent. On our rank-$4$ test sets (Section~\ref{sec:validation}), $\Lambda(B)$ has $4$, $5$ or $6$ classes instead of $24$ orders, and it is empty for $66$ of the $366$ non-acyclic connected quivers, which are therefore not mutation-acyclic without any descent.
 \end{remark}
 
 A prototype runs \code{mutation\_acyclic.py} only at one order from each class of $\Lambda(B)$. It agrees with the full search on all $419$ quivers of the self-test and rank-$4$ sets of Section~\ref{sec:validation}, as Corollary~\ref{cor:Lambda} predicts, and it is $40$ to $50$ times faster there. We also ran it on the $36$ rank-$5$ cases used to test the JavaScript port. For $11$ of them, the full search had run past $900$ seconds in both the Python and the JavaScript versions. The prototype decided $34$ of the $36$ cases within $0.6$ seconds each, including $9$ of the $11$, and agreed with all $25$ known answers. The other two still ran past $300$ seconds, because the descents at some candidate orders are very long. One of them, $(-1,-1,0,-2,0,0,2,2,-2,2)$, is nevertheless not mutation-acyclic. All orders in $\Lambda(B)$ have integrally congruent companions~\cite[Props.~4.4,~4.5]{FN}, hence the same Coxeter polynomial $x^5-21x^4+24x^3+24x^2-21x+1$. No connected acyclic quiver with $\sum_{i<j}b_{ij}^2\le26$ has this Coxeter polynomial, which contradicts Lemma~\ref{lem:candidate} at a seed order. The other, $(-2,1,0,-1,1,2,-1,2,1,1)$, remains undecided in practice.
@@ -1245,6 +1253,227 @@ Corollary~\ref{cor:Lambda} can be sharpened a little. In a seed order, joined ve
 \begin{example}[$n$ rotations do not suffice]\label{ex:rotations}
 One might hope that the $n$ rotations of a single element of $\Lambda(B)$ always contain a certifying order, which would reduce the work to $n$ orders. This is false. Let $B$ be the quiver with arrows $0\to1$, $1\stackrel{2}{\to}2$, $2\stackrel{2}{\to}0$, $3\to2$ and $4\to3$. It is mutation-acyclic, since $\mu_1(B)$ is acyclic, and the full search certifies it at the order $(0,1,4,3,2)$. Its only chordless cycle is the oriented triangle $0,1,2$, so $\lambda=(0,1,2,3,4)\in\Lambda(B)$. But the exact algorithm answers \NO{} at each of the five rotations of $\lambda$: all descents end obtuse, and no certificate appears. The same happens for the cyclic triangles $(1,2,2)$, $(1,3,3)$ and $(2,2,1)$ with pendant paths of length $2$ or $3$, where $\Lambda(B)$ has $12$ or $24$ classes, of which $5$ to $8$ certify. A shortcut using only rotations happened to give the right answer on the test sets above, but it is not a valid method.
 \end{example}
+
+%======================================================================
+\section{Selecting the class in polynomial time}\label{sec:select}
+%======================================================================
+
+Corollary~\ref{cor:Lambda} still leaves one descent per class of $\Lambda(B)$, and the number of classes can grow exponentially with $n$. For a cyclic triangle with a pendant path of length $t$ there are $3\cdot2^t$ classes. In this section we show that, at a mutation-acyclic input of wild type, exactly one class passes the $\lambda_+$ sign test, and that this class can be read off in polynomial time from one eigenvector at an arbitrary class (Theorem~\ref{thm:select}). The descents are then run at that single class. The results come from the selection moonshot (\code{docs/moonshots/select}). They were audited independently in \code{docs/moonshots/audit2}, which also supplied the proof of Lemma~\ref{lem:dual} with the correct sign. As a by-product, Lemma~\ref{lem:tau-shift} is now proved (Section~\ref{sec:tauproof}).
+
+Throughout this section $B$ is connected, $n\ge3$, and $\Lambda(B)\ne\emptyset$. We write $V$ for the vertex set.
+
+\subsection{Classes as orientations, and the Perron vectors}
+Two orders in $\Lambda(B)$ are \emph{equivalent} if they induce the same orientation of the underlying simple graph of $B$, that is, if they differ by exchanges of adjacent vertices that are not joined. So a class is an acyclic orientation $O$, and we write $x\to_Oy$. Let $F$ be the set of classes. It is one source-to-sink flip class: the closures of any two orders in $\Lambda(B)$ have the same winding numbers, hence are wiggle equivalent~\cite[Thm.~2.14]{FN}. Fix $O_0\in F$. The orientations in the flip class of $O_0$ are exactly the orientations $O_k$, where $k:V\to\Z$ satisfies $k(x)-k(y)\in\{0,1\}$ on every arrow $x\to_{O_0}y$, and $O_k$ reverses exactly the arrows with $k(x)-k(y)=1$. Here $k$ is unique up to an additive constant ($B$ is connected), and it can be found by breadth-first search. We call it the \emph{flip potential}.
+
+For $O\in F$ let $X_O$ be the companion indexed by vertices: $(X_O)_{xx}=1$, $(X_O)_{xy}=-b_{xy}$ if $x\to_Oy$, and $(X_O)_{xy}=0$ otherwise. For $\lambda\in O$, $U(B,\lambda)$ is $X_O$ with rows and columns listed in the order $\lambda$. Hence $c_{X_O}$, its spectral type and its eigen-functionals depend only on $O$. We write $\lambda^O_\pm$ for the functionals of \textsc{Spectral}, indexed by vertices. Since $\chi_{X_O}$ is nondegenerate, there are unique vectors $z^{O,\pm}$ with $\lambda^O_\pm=\chi_{X_O}(z^{O,\pm},-)$, that is, $z^{O,\pm}=X_O^{-T}\lambda^O_\pm$. From $\lambda_+^O\circ c=\rho\lambda_+^O$ and $c=-X_O^{-1}X_O^T$ one gets
+\[
+(X_O+\rho^{\pm1}X_O^T)\,z^{O,\pm}=0,
+\]
+and $\ker(X_O+\rho^{\pm1}X_O^T)$ is a line because $\rho^{\pm1}$ is a simple eigenvalue. We call $z^{O,\pm}$ the \emph{Perron vectors} of $O$. The \emph{$\lambda_\pm$ test} at $O$ asks that $\lambda^O_\pm$ have no zero entry and that \textsc{StOk}$(U(B,\lambda),g\,\sgn\lambda^O_\pm)$ hold for some $g\in\{\pm1\}$. By the proof of Lemma~\ref{lem:swap}, this does not depend on the choice of $\lambda\in O$.
+
+\begin{lemma}[Perron vectors under flips]\label{lem:zflip}
+Let $x$ be a source of $O\in F$, and let $O'$ be obtained by reversing the arrows at $x$, so $x$ becomes a sink. Up to a common scalar factor, $z^{O',\pm}_y=z^{O,\pm}_y$ for $y\ne x$ and $z^{O',\pm}_x=-\rho^{\pm1}z^{O,\pm}_x$. Consequently, for every $O_k\in F$, $z^{O_k,\pm}_x$ is proportional to $(-\rho^{\pm1})^{k(x)}z^{O_0,\pm}_x$, with one factor for all $x$. In particular the zero entries of $z^{O,\pm}$ are the same for all $O\in F$.
+\end{lemma}
+
+\begin{proof}
+Choose $\lambda\in O$ starting with $x$. Moving $x$ to the end gives an order in $O'$, and $X_{O'}=T_x^TX_OT_x$ with $T_x=I+e_xb_x$, where $b_x$ is row $x$ of $B$~\cite[Prop.~4.4]{FN}. Then $c_{X_{O'}}=T_x^{-1}c_{X_O}T_x$. So $\lambda^{O'}_\pm$ is proportional to $\lambda^O_\pm T_x$, and $z^{O',\pm}$ is proportional to $T_x^{-1}z^{O,\pm}=z^{O,\pm}-e_x\,(b_x\cdot z^{O,\pm})$. Since $x$ is a source of $O$, column $x$ of $X_O$ is $e_x$ and row $x$ is $e_x^T-\sum_{y}b_{xy}e_y^T$. Row $x$ of $(X_O+\rho^{\pm1}X_O^T)z=0$ therefore reads $(1+\rho^{\pm1})z_x=b_x\cdot z$, which gives $z'_x=z_x-(1+\rho^{\pm1})z_x=-\rho^{\pm1}z_x$. The second statement follows by induction along flips, and by the inverse formula for sink-to-source flips.
+\end{proof}
+
+\begin{lemma}[Uniqueness and the Perron rule]\label{lem:perronrule}
+At most one $O\in F$ has $z^{O,+}$ with no zero entry and all entries of one sign. If $O$ is such a class, then $O$ is obtained from $O_0$ by reversing every arrow that joins two vertices where $z^{O_0,+}$ has opposite signs. The same holds for $z^{O,-}$.
+\end{lemma}
+
+\begin{proof}
+Let $O_k$ and $O_{k'}$ both be one-signed. By Lemma~\ref{lem:zflip}, $(-1)^{k(x)}\sgn z^{O_0,+}_x$ and $(-1)^{k'(x)}\sgn z^{O_0,+}_x$ are both constant in $x$, so $k-k'$ is constant modulo $2$. On every arrow of $O_0$, $k(x)-k(y)$ and $k'(x)-k'(y)$ lie in $\{0,1\}$ and are congruent modulo $2$, so they are equal. Hence $O_k=O_{k'}$. In $O_k$, the arrow $x\to_{O_0}y$ is reversed iff $k(x)-k(y)=1$, iff $(-1)^{k(x)}\ne(-1)^{k(y)}$, iff $z^{O_0,+}_x$ and $z^{O_0,+}_y$ have opposite signs.
+\end{proof}
+
+\subsection{The dual basis of the \texorpdfstring{$c$}{c}-vectors}
+For a section $\Sigma$ of $\T$, the heart $\A_\Sigma\cong\modu kQ_\Sigma$ has the objects of $\Sigma$ as its indecomposable projectives (Proposition~\ref{prop:slice}). So the cluster pattern of $Q_\Sigma$ can be realized with the cluster category of $\A_\Sigma$, rooted at the cluster-tilting object $\Sigma[1]$. Its $c$-vectors are classes in $K_0(\D)$, and its fundamental domain is $\A_\Sigma\vee\Sigma[1]$.
+
+\begin{lemma}[Lemma D]\label{lem:dual}
+Let $Q$ be acyclic, $H=kQ$, $t$ a seed of the cluster pattern of $Q$, and $T_t=\bigoplus_kT_{t,k}$ the cluster-tilting object that the Caldero--Chapoton (BMRRT) bijection, rooted at $H[1]$, attaches to $t$. Let $(d^t_k)$ be the right $\chi_0$-dual basis of the $c$-vectors, $\chi_0(d^t_k,c^t_j)=\delta_{kj}$. Then
+\[
+d^t_k=-[\ell_{t,k}],
+\]
+where $\ell_{t,k}$ is the lift of $T_{t,k}$ to $\modu H\vee H[1]$. By Proposition~\ref{prop:slice} the same holds for the pattern of $Q_\Sigma$, rooted at $\Sigma[1]$, with lifts to $\A_\Sigma\vee\Sigma[1]$.
+\end{lemma}
+
+\begin{proof}
+Write $U=U_0$ for the Euler matrix of $Q$. Then $D_t^TUC_t=I$ for the matrix $D_t$ with columns $d^t_k$. Nakanishi--Zelevinsky give $C_t=G_t^{-T}$~\cite[Thm.~1.2]{NZ}, so $D_t=U^{-T}G_t$, that is, $d^t_k=U^{-T}g^t_k$.
+
+Fu and Keller realize the principal-coefficient pattern of an acyclic matrix in a triangulated 2-Calabi--Yau category~\cite[\S6, Prop.~6.2, Thm.~6.3(a),(b)]{FK}. Their \S6.6 applies this to the cluster category of $kQ$ \emph{as right modules}, that is, of $H'=kQ^{\mathrm{op}}$. This gives a mutation-compatible bijection $t\mapsto M_t$ onto the reachable cluster-tilting objects of $\mathcal{C}_{H'}$, with $M_{t_0}=H'$ and $g^t_k=\operatorname{ind}_{H'}(M_{t,k})$. On the fundamental domain $\modu H'\vee H'[1]$, the index of $M$ is its class in the basis of the projectives $[P'_i]=U^{-1}e_i$, because the Euler matrix of $Q^{\mathrm{op}}$ is $U^T$. So $g^t_k=U[M_{t,k}]$ and
+\[
+d^t_k=U^{-T}U[M_{t,k}]=-\Phi^{-1}[M_{t,k}]=-[\tau^{-1}DM_{t,k}],
+\]
+where $D$ is $k$-duality, which preserves dimension vectors. Now $\Psi=\tau^{-1}D$ is an anti-equivalence $\mathcal{C}_{H'}\to\mathcal{C}_H$. It maps $\modu H'\vee H'[1]$ onto $\modu H\vee H[1]$ and $H'$ to $\bigoplus_iP_i[1]=H[1]$. Anti-equivalences preserve cluster-tilting objects and mutation, so $\Psi(M_t)=T_t$, the cluster-tilting object attached to $t$ by the bijection rooted at $H[1]$. Hence $d^t_k=-[\ell_{t,k}]$.
+\end{proof}
+
+\begin{remark}
+The sign can be checked without conventions. At the initial seed, $d_k=U^{-T}e_k=[P_k]=-[P_k[1]]$. After one mutation at a source $1$, the dual-basis rule gives $d'_1=-[P_1]+[\operatorname{rad}P_1]=-[S_1]$, and $S_1=I_1$ is the new summand. For $A_2$ with $b_{12}=1$, $g_1=(-1,1)$ and $U^{-T}g_1=(-1,0)$. An earlier version of the argument read Fu--Keller's index in left-module conventions, which gives the opposite sign; that version is refuted by this example. The audit checked the statement exactly on $11{,}700$ pairs (seed, root) with $n=3,\dots,8$, and the moonshot checked $528{,}338$ seeds within depth $6$ or $7$ of all small acyclic quivers of ranks $3$ and $4$.
+\end{remark}
+
+\subsection{Exactly one class passes}
+Let $Q_0$ be an acyclic quiver in the mutation class of $B$, and suppose it is wild. By Proposition~\ref{prop:anyclass}, applied with $Q_1=Q_0$ (its proof uses $Q_1$ only through a seed order $\sigma$ of a seed $t$ of the $Q_1$-pattern with $B^t=B$, so Theorem~M is not needed), every $O\in F$ has a \emph{frame}: an isometry $L:(\Z^V,\chi_{X_O})\to(K_0(\D),\chi_0)$ with $Lc_{X_O}L^{-1}=\Phi$, $w_x:=Le_x\in\Dl$, and the $s_{w_x}$ generating $W$. Let $(d_x)$ be the right $\chi_0$-dual basis of $(w_x)$. By Lemma~\ref{lem:transport}(a), whose proof uses only these properties, $\lambda^O_\pm\circ L^{-1}=\kappa_\pm\ell^\pm$ with $\kappa_+\kappa_-<0$. Hence $Lz^{O,+}=\kappa_+y^-$ and $Lz^{O,-}=\kappa_-y^+$, and by Lemma~\ref{lem:coxeter}(a) and Lemma~\ref{lem:perron}(a),
+\begin{equation}\label{eq:zp}
+z^{O,+}_x=\chi_0(d_x,Lz^{O,+})=\kappa_+\chi_0(d_x,y^-)=-\kappa_+\chi_0(y^-,\Phi d_x)=\kappa_+\rho\,p(d_x),\qquad z^{O,-}_x=\kappa_-\rho^{-1}q(d_x).
+\end{equation}
+
+\begin{lemma}\label{lem:seedframe}
+Let $\Sigma$ be a section and $O\in F$ with frame $w$. For $g\in\{\pm1\}$, $(gw_x)_x$ is the family of $c$-vectors of a seed $t$ of the $Q_\Sigma$-pattern with $B^t=B$ (labels $x\in V$) if and only if \textsc{StOk}$(X_O,\pm\eps)$ holds, where $\eps_x$ is the sign of $w_x$ with respect to the simple system $\Gamma_\Sigma$.
+\end{lemma}
+
+\begin{proof}
+In $\Gamma_\Sigma$-coordinates, $\chi_0$ is the Euler form of $Q_\Sigma$ and $\Phi$ its Coxeter transformation. ($\Leftarrow$) For $\lambda\in O$ the Gram matrix of $(w_{\lambda_a})_a$ is $U(B,\lambda)$, so $\prod_as_{w_{\lambda_a}}=\Phi$ by Lemma~\ref{lem:coxeter}(b). \textsc{StOk} says that same-sign pairs have $\ip{w_x}{w_y}_0\le0$, and that a negative vector before a positive one is orthogonal to it, so that the positives can be moved first without changing the product. By Theorem~\ref{thm:ST}, $\pm w$ are the $c$-vectors of a seed $t$, and Theorem~\ref{thm:STrep}(b) gives $B^t=B$. ($\Rightarrow$) Let $\sigma$ be the seed order of $t$. Its Gram matrix is unitriangular, and for a joined pair exactly one of $\chi_0(w_x,w_y)$, $\chi_0(w_y,w_x)$ is nonzero, which fixes their relative position. So $\sigma\in O$, and Proposition~\ref{prop:seedorder}(b) gives \textsc{StOk}.
+\end{proof}
+
+\begin{lemma}\label{lem:deepsign}
+Let $O\in F$ with frame $w$, and let $\Sigma$ be a section.
+\begin{enumerate}[label=(\alph*)]
+\item If no $\pm w_x$ is the class of an object of $\T_{\ge\Sigma}$, then the sign of $w_x$ in $\Gamma_\Sigma$ is $\sgn(-p(w_x))$ for every $x$, so $\sgn\lambda^O_+=\sgn\kappa_+\cdot\eps$ in the notation of Lemma~\ref{lem:seedframe}.
+\item If no $\pm w_x$ is the class of an object of $\T_{<\Sigma}$, then the sign of $w_x$ in $\Gamma_\Sigma$ is $\sgn q(w_x)$, so $\sgn\lambda^O_-=-\sgn\kappa_-\cdot\eps$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The positive roots for $\Gamma_\Sigma$ are the classes of the indecomposable objects of $\A_\Sigma$ that are exceptional, namely $\T_{\ge\Sigma}$, $\Rg^{\mathrm{exc}}$ and $\T_{<\Sigma}[1]$ (Proposition~\ref{prop:slice} and (H4)). On these, $p<0$ except on $\T_{\ge\Sigma}$, and $q>0$ except on $\T_{<\Sigma}[1]$ (Lemma~\ref{lem:perron}(b),(e)). Finally $\lambda^O_+(e_x)=\kappa_+\ell^+(w_x)=-\kappa_+p(w_x)$ and $\lambda^O_-(e_x)=-\kappa_-q(w_x)$.
+\end{proof}
+
+\begin{theorem}[Selection]\label{thm:select}
+Let $B$ be connected, $n\ge3$, and mutation equivalent to a connected wild acyclic quiver. Then:
+\begin{enumerate}[label=(\alph*)]
+\item exactly one class $O^+\in F$ passes the $\lambda_+$ test, and exactly one class $O^-\in F$ passes the $\lambda_-$ test;
+\item $O\in F$ passes the $\lambda_\pm$ test if and only if $z^{O,\pm}$ has no zero entry and all its entries have the same sign;
+\item (Perron rule) for every $O_0\in F$, $z^{O_0,\pm}$ has no zero entry, and $O^\pm$ is obtained from $O_0$ by reversing every arrow between two vertices where $z^{O_0,\pm}$ has opposite signs.
+\end{enumerate}
+The proof uses Lemma~\ref{lem:dual} and not Theorem~M.
+\end{theorem}
+
+\begin{proof}
+We treat $\lambda_+$; the case of $\lambda_-$ is the same with $q$, $y^+$, part (b) of Lemma~\ref{lem:deepsign}, and the sections $\tau^m\Sigma_0$ for $m\to+\infty$, excluding $\T_{<\Sigma}\cup\Sigma$ in place of $\T_{\ge\Sigma}$. Let $\Sigma_0=\{P_i\}$ and $\Sigma_m=\tau^{-m}\Sigma_0$. A vector is $\pm$ the class of at most finitely many objects of $\T$ (H3), and $\T_{\ge\Sigma_m}$ decreases to $\emptyset$. So for each finite set of vectors there is $m_0$ such that none of them is $\pm$ the class of an object of $\T_{\ge\Sigma_m}$ for $m\ge m_0$.
+
+\emph{Passing implies one-signed.} Suppose $O$ passes, with frame $w$ and dual basis $d$. Choose $m$ so large that no $\pm w_x$ and no $\pm d_x$ is the class of an object of $\T_{\ge\Sigma_m}$. By Lemma~\ref{lem:deepsign}(a) the passing sign pattern is $\pm\eps$, so by Lemma~\ref{lem:seedframe} $gw=c(t)$ for a seed $t$ of the $Q_{\Sigma_m}$-pattern and some $g$. The dual basis of $gw$ is $gd$. By Lemma~\ref{lem:dual}, $gd_x=-[\ell_x]$ with $\ell_x$ indecomposable in $\A_{\Sigma_m}\vee\Sigma_m[1]$. By the choice of $m$, $\ell_x\notin\T_{\ge\Sigma_m}$, so $\ell_x\in\Rg\cup\T[1]$, where $p<0$. Hence $g\,p(d_x)>0$ for all $x$, and by~\eqref{eq:zp} $z^{O,+}$ is one-signed with no zero entry. (Only a weak form of Lemma~\ref{lem:dual} is used here: each $gd_x$ is minus the class of some indecomposable of $\A_\Sigma\vee\Sigma[1]$.)
+
+\emph{Some class passes.} Since $B$ is mutation-acyclic, there is a seed $t$ of the $Q_0$-pattern with $B^t=B$; let $T$ be its cluster-tilting object. Three facts are needed.
+\begin{enumerate}[label=(\roman*)]
+\item The $Q_{\Sigma_m}$-pattern is the $Q_0$-pattern re-rooted at the vertex $r_m=(\mu_1\cdots\mu_n)^mr_0$ of the exchange tree. These are mutations at sinks, that is, APR tilts $P_j\mapsto\tau^{-1}P_j$. So $B^{r_m}=B^0$ with the same labels, and $r_m$ corresponds to $\Sigma_m[1]$.
+\item $B^t$ does not depend on the root, so $B^t=B$ in every one of these patterns.
+\item The bijection between seeds and cluster-tilting objects rooted at $r_m\leftrightarrow\Sigma_m[1]$ equals the one rooted at $r_0$, because two labelled, mutation-compatible bijections that agree at one seed agree everywhere.
+\end{enumerate}
+By (iii), the seed $t$ corresponds to the same $T$ for every root $r_m$. For $m$ large, every transjective summand $Y$ of $T$ lies in $\T_{<\Sigma_m}$, and its lift to $\A_{\Sigma_m}\vee\Sigma_m[1]$ is $(\tau^{-1}Y)[1]$, which does not depend on $m$. Regular summands lift to themselves. By Lemma~\ref{lem:dual}, the dual basis of the $c$-vectors of $t$ relative to $r_m$, and hence these $c$-vectors themselves (as classes in $K_0(\D)$), do not depend on $m$ for $m\ge m_0$. Call them $w$. By Proposition~\ref{prop:seedorder} and Theorem~\ref{thm:P}, applied in the $Q_{\Sigma_m}$-pattern, $w$ is the frame of the class $O\in F$ of the seed order of $t$, which is the same for all $m\ge m_0$ (the proof of Lemma~\ref{lem:seedframe} shows that $w$ determines $O$). For $m$ larger still, Lemma~\ref{lem:deepsign}(a) and Proposition~\ref{prop:seedorder}(b) give \textsc{StOk}$(X_O,\pm\sgn\lambda^O_+)$. So $O$ passes.
+
+\emph{Conclusion.} A passing class exists, every passing class is one-signed, and by Lemma~\ref{lem:perronrule} at most one class is one-signed. This proves (a), and (b) in the direction ``passes $\Rightarrow$ one-signed''. Conversely, a one-signed class is the unique one-signed class, which is $O^+$. For (c), $z^{O^+,+}$ has no zero entry, so neither has $z^{O_0,+}$ (Lemma~\ref{lem:zflip}), and Lemma~\ref{lem:perronrule} identifies $O^+$.
+\end{proof}
+
+\begin{corollary}[New \NO{} rules]\label{cor:perronNO}
+Let $B$ be connected, not acyclic, $n\ge3$, and let $O_0\in F$ be of type \textsc{wild}. If $z^{O_0,+}$ (or $z^{O_0,-}$) has a zero entry, or the orientation given by the Perron rule is not in the flip class of $O_0$, or it fails its $\lambda_+$ (resp.\ $\lambda_-$) test, then $B$ is not mutation-acyclic. This uses Lemma~\ref{lem:dual} and (H5), but not Theorem~M.
+\end{corollary}
+
+\begin{proof}
+If $B$ were mutation-acyclic, the Coxeter matrix at $O_0$ would be conjugate to $\Phi$ of an acyclic quiver $Q_0$ in the class (Proposition~\ref{prop:anyclass}, or~\cite[Props.~4.4,~4.5]{FN} together with Theorem~\ref{thm:P}). Since $O_0$ is \textsc{wild}, $Q_0$ is wild, and Theorem~\ref{thm:select} applies.
+\end{proof}
+
+At the class $O^+$, every class of Lemma~\ref{lem:gset} can be described too. Put $V_{\mathrm{tr}}=\{x:z^{O,+}_xz^{O,-}_x<0\}$, which does not depend on $O\in F$ (with the relative normalization of \textsc{Spectral}), and order it by $r_x=|z^{O^+,+}_x/z^{O^+,-}_x|$. For $J\subseteq V$ let $O\oplus\operatorname{cut}(J)$ be $O$ with the arrows between $J$ and $V\setminus J$ reversed.
+
+\begin{theorem}[The certifying classes form a chain]\label{thm:chain}
+Under the hypotheses of Theorem~\ref{thm:select}, and assuming Theorem~M, the classes $O\in F$ with $G(O)\ne\emptyset$ are exactly the classes $O^+\oplus\operatorname{cut}(J)$ for the initial segments $J$ of $(V_{\mathrm{tr}},r)$, where elements with equal $r_x$ are kept together. In particular there are at most $n+1$ of them, and $O^-=O^+\oplus\operatorname{cut}(V_{\mathrm{tr}})$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Let $T$ be the cluster-tilting object of a seed with $B^t=B$, and take its frame relative to a section deep enough that the frame belongs to $O^+$. By~\eqref{eq:zp} and Lemma~\ref{lem:dual}, $z^+_x=-\kappa_+\rho\,p(\ell_x)$ and $z^-_x=-\kappa_-\rho^{-1}q(\ell_x)$, with $\ell_x=(\tau^{-1}T_x)[1]$ if $T_x$ is transjective (then $p,q<0$) and $\ell_x=T_x$ if $T_x$ is regular (then $p<0<q$). Since $\kappa_+\kappa_-<0$, $V_{\mathrm{tr}}$ is the set of transjective summands, and $r_x=|\kappa_+/\kappa_-|\,u(T_x)$. Lemma~\ref{lem:zflip} shows that the signs of $z^+_xz^-_x$ do not depend on the class.
+
+($\subseteq$) Let $\theta\in G(O)$ be generic and $u$ the corresponding axis parameter. The axis chamber at $u$ is $\Gamma_{\Sigma_u}$ (Corollary~\ref{cor:slicechamber}, which uses Theorem~M). So, by Lemma~\ref{lem:seedframe}, the frame of $O$ is $\pm c(t')$ for a seed $t'$ of the $Q_{\Sigma_u}$-pattern, with its own cluster-tilting object $T'$. By~\eqref{eq:zp} and Lemma~\ref{lem:dual}, applied to $T'$, $z^{O,+}$ has the sign of $p(\ell'_x)$, which is $+$ exactly on $J=\{x:T'_x\in\T_{\ge\Sigma_u}\}$. Lemma~\ref{lem:perronrule} then gives $O=O^+\oplus\operatorname{cut}(J)$, and $J=\{x\in V_{\mathrm{tr}}:r_x<C_{T'}u\}$ is an initial segment for the intrinsic order $r$, with ties on one side because $u$ is generic.
+
+($\supseteq$) For an initial segment $J$, choose a generic $u$ realizing it. The seed of $T$ relative to $\Sigma_u$ has class $O^+\oplus\operatorname{cut}(J)$, its frame satisfies \textsc{StOk} in $\Gamma_{\Sigma_u}$ (Proposition~\ref{prop:seedorder}(b)), and so the corresponding $\theta$ lies in $G$. This uses Lemma~\ref{lem:dual} and facts (i)--(iii) of the proof of Theorem~\ref{thm:select}. The count holds because, for connected $B$, $\operatorname{cut}(J)=\operatorname{cut}(J')$ iff $J'\in\{J,V\setminus J\}$.
+\end{proof}
+
+Theorem~\ref{thm:chain} is not used by the algorithm. It explains why the $G$-pruning of Remark~\ref{rem:auto} kept between $4$ and $n$ classes out of up to $12{,}288$ on the triangle-with-tail quivers.
+
+\subsection{One element of \texorpdfstring{$\Lambda(B)$}{Lambda(B)} in polynomial time}
+For a linear order $\lambda$ let $\delta_\lambda$ be the integer cochain on the arrows with $\delta_\lambda(u\to v)=1$ if $v$ comes before $u$ in $\lambda$ and $0$ otherwise. The winding number of a cycle is the signed sum of $\delta_\lambda$ along it (arrows traversed backwards count with a minus sign). So it depends only on the class of $\delta_\lambda$ modulo coboundaries, and it is additive on $H_1$ of the underlying graph~\cite[Obs.~2.13]{FN}.
+
+\begin{proposition}\label{prop:windingorder}
+There is an algorithm, polynomial in $n$, that either proves $\Lambda(B)=\emptyset$ or returns a linear order $\lambda_0$ with the following property: if $\Lambda(B)\ne\emptyset$, then $\lambda_0\in\Lambda(B)$.
+\begin{enumerate}[label=(\arabic*)]
+\item Take a breadth-first spanning tree. Replace each fundamental cycle by a chordless half as long as this keeps the family independent over $\mathrm{GF}(2)$. This gives a basis $Z_1,\dots,Z_r$ of the cycle space over $\mathrm{GF}(2)$ that consists of chordless cycles ($r$ is the number of non-tree edges).
+\item Solve over $\Q$ the $r\times r$ system $\sum_{e}Z_i(e)\,k_e=t_i$ for the values $k_e$ on the non-tree arrows. Here $Z_i(e)=\pm1$ according to the direction in which $Z_i$ traverses $e$, $k_e=0$ on tree arrows, and $t_i=1$ if $Z_i$ is oriented (traversed along its arrows) and $0$ otherwise. If some $k_e\notin\Z$, then $\Lambda(B)=\emptyset$.
+\item With $N=n+1$, find integers $Y_v$ with $1\le Y_v-Y_u+Nk_e\le N-1$ for every arrow $e=(u\to v)$, by Bellman--Ford on the difference constraints. If there is none, then $\Lambda(B)=\emptyset$. Otherwise return the vertices sorted by $Y_v\bmod N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Chordless halves exist while a cycle has a chord, and one of the two halves keeps the family independent, so (1) terminates after polynomially many steps. The matrix of (2) is the matrix of the basis in fundamental-cycle coordinates. It is invertible over $\mathrm{GF}(2)$, so its determinant is odd and the system has a unique rational solution. Suppose $\lambda\in\Lambda(B)$. Then $\delta_\lambda$ has periods $t_i$ on the $Z_i$, so $\delta_\lambda-k$ has zero periods on a $\Q$-basis of $H_1$, hence on all of $H_1(\,\cdot\,;\Z)$. So $k$ is integral and $\delta_\lambda=k+\partial g$ for an integer function $g$ on the vertices. If $\pi(v)\in\{0,\dots,n-1\}$ is the position of $v$ in $\lambda$, then $Y_v=\pi(v)+1+Ng(v)$ satisfies the constraints of (3), since $\pi(v)-\pi(u)+N\delta_\lambda(u\to v)\in[1,N-1]$. Conversely, let $Y$ satisfy (3), put $x_v=Y_v\bmod N$ and $Y_v=x_v+Ng'(v)$. For an arrow $u\to v$, $x_v-x_u+N(k_e+g'(v)-g'(u))\in[1,N-1]$, which forces $x_u\ne x_v$ and $k_e+g'(v)-g'(u)=[x_v<x_u]$. So the order $\lambda_0$ by $x$ has $\delta_{\lambda_0}=k+\partial g'$, hence the same winding numbers as $\lambda$ on every cycle, and $\lambda_0\in\Lambda(B)$. Bellman--Ford takes $O(n\cdot|E|)$ steps, and the rational elimination has polynomial bit size.
+\end{proof}
+
+This is an elementary variant of the linear program of~\cite[Thm.~2.16]{FN}, which assumes cycles that span $H_1$ over $\Z$; a $\mathrm{GF}(2)$-basis of chordless cycles need not do so, which is why step (2) solves over $\Q$. If $\Lambda(B)$ is empty, the returned order can still be wrong on a chordless cycle outside the basis. This does no harm: every \NO{} rule below assumes only that $\lambda_0\in\Lambda(B)$ whenever $B$ is mutation-acyclic, and every \YES{} is certified. On $4000$ random quivers with $n\le8$, the returned order was in $\Lambda(B)$ in all $2656$ cases with $\Lambda(B)\ne\emptyset$. Of the $1344$ cases with $\Lambda(B)=\emptyset$, step (2) or (3) detected $463$ directly.
+
+\subsection{The algorithm SELECT}
+
+\begin{algorithm}[ht]
+\caption{\textsc{Select}$(B)$ and the decision at one class ($B$ connected, not acyclic, $n\ge3$)}\label{alg:select}
+\begin{algorithmic}[1]
+\State $\lambda_0\gets$ the order of Proposition~\ref{prop:windingorder}; \textbf{if} none \textbf{then return} \NO \Comment{Corollary~\ref{cor:Lambda}}
+\State $O_0\gets$ orientation of $\lambda_0$; $(\textit{type},\rho,\lambda_\pm)\gets$ \textsc{Spectral} at $O_0$, without the dominance test
+\If{\textit{type} $=$ \textsc{none}} \Return \NO \Comment{(H5)}\EndIf
+\If{\textit{type} $=$ \textsc{unit}} \Return \YES{} if $\beta\le2$ and \textsc{FiniteSearch} succeeds, else \NO \Comment{\cite{FST}}\EndIf
+\For{$\pm$}
+  \State $z\gets X_{O_0}^{-T}\lambda_\pm$; \textbf{if} $z$ has a zero entry \textbf{then return} \NO \Comment{Corollary~\ref{cor:perronNO}}
+  \State $O^\pm\gets O_0$ with the arrows between opposite signs of $z$ reversed
+  \If{$O^\pm$ has no flip potential relative to $O_0$, or fails its $\lambda_\pm$ test} \Return \NO \EndIf
+\EndFor
+\ForAll{$s\in S$ (interleaved, a few steps at a time)}
+  \State $(\textit{kind},\Gamma)\gets$ \textsc{Descent}$(X_{O^+},s\lambda_++s^{-1}\lambda_-)$
+  \If{$n+1$ values of $s$ ended \textsc{stuck} or with a zero height} \Return \NO \Comment{Corollary~\ref{cor:R2}}\EndIf
+  \If{\textit{kind} $=$ \textsc{obtuse}}
+    \If{$\Gamma$ is not triangular with $Q_\Gamma$ connected} \Return \NO \Comment{Lemma~\ref{lem:R1}}\EndIf
+    \If{some $m\ge0$ has $s^2\rho^{2m}\in G(O^+)$} \Comment{decidable by Lemma~\ref{lem:gset}}
+      \State \Return \YES{} with the certificate of \textsc{Certify}$(X_{O^+},\Gamma,m)$ for the least such $m$
+    \EndIf
+    \State \Return \NO \Comment{Lemma~\ref{lem:certexists}}
+  \EndIf
+\EndFor
+\State \Return \NO \Comment{every descent hit the caps}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{lemma}[Obtuse ends are slice chambers]\label{lem:R1}
+Let $B$ be mutation equivalent to a connected wild acyclic quiver, $O\in F$, and $s>0$ arbitrary. If \textsc{Descent} at $O$ towards $s\lambda_++s^{-1}\lambda_-$ ends obtuse with basis $\Gamma$, then $L\Gamma=\pm\Pi_\vphi$ for a generic axis functional $\vphi$, where $L$ is the frame. Assuming Theorem~M, the Gram matrix of $\Gamma$ is therefore triangular in a suitable order and $Q_\Gamma$ is connected.
+\end{lemma}
+
+\begin{proof}
+The basis $L\Gamma$ is obtained from $(e_a)$ by moves: the $c$-vectors of a seed come from the simple roots by mutations of exceptional sequences (proof of Proposition~\ref{prop:seedorder}(c)), the frame of $O$ comes from them by the moves of Proposition~\ref{prop:anyclass}, and $\Gamma$ comes from the frame by the moves of \textsc{Descent}. Moves are invertible, so every $e_a$, and hence every real root, lies in $\pm W\cdot L\Gamma$, and the $s_\gamma$ ($\gamma\in L\Gamma$) generate $W$. The Gram matrix of $L\Gamma$ is a symmetric generalized Cartan matrix, because the end is obtuse. So $W\cdot L\Gamma$ is the set of real roots of the corresponding Kac--Moody root system with simple roots $L\Gamma$, and it lies in $\pm\N L\Gamma$~\cite{Ka80}. This audit correction (\code{docs/moonshots/audit}, gap 1) is what makes the converse direction work for every $s$. The functional is positive on $L\Gamma$, so it is nonzero on every real root: it is generic. By Lemma~\ref{lem:axis}(b) its inversion set is finite, and Theorem~\ref{thm:dyer} gives $L\Gamma=\Pi_\vphi$. Corollary~\ref{cor:slicechamber} identifies $\Pi_\vphi$ with $\Gamma_{\Sigma_u}$.
+\end{proof}
+
+\begin{theorem}[Decision at the selected class]\label{thm:selectdecide}
+Let $B$ be connected, not acyclic, $n\ge3$, and run the descents of Algorithm~\ref{alg:select} with the caps of Lemma~\ref{lem:caps}. Then the algorithm halts, and it returns \YES{} if and only if $B$ is mutation-acyclic. Its \YES{} answers are certified (Theorem~\ref{thm:soundness}). Its \NO{} answers rest on Corollary~\ref{cor:Lambda}, (H5), \cite{FST}, Corollary~\ref{cor:perronNO} (hence Lemma~\ref{lem:dual}), Corollary~\ref{cor:R2}, Lemma~\ref{lem:R1} and Lemma~\ref{lem:certexists} (hence Theorem~M), and the caps.
+\end{theorem}
+
+\begin{proof}
+Suppose $B$ is mutation-acyclic, and let $Q_0$ be an acyclic quiver in the class. By Proposition~\ref{prop:windingorder}, $\lambda_0\in\Lambda(B)$. If $Q_0$ is Dynkin or affine, the Coxeter polynomial at $O_0$ is that of $\Phi$, which is cyclotomic, the class is finite, and every quiver in it has $|b_{ij}|\le2$~\cite{FST}. So \textsc{FiniteSearch} answers \YES. If $Q_0$ is wild, the largest real eigenvalue greater than $1$ is $\rho$, which is strictly dominant (H5), so no step before the descents answers \NO{} (Theorem~\ref{thm:select}). At a generic $s$ the descent at $O^+$ ends obtuse within the caps (Proposition~\ref{prop:anyclass}; the caps of Lemma~\ref{lem:caps} use the transport only through the frame), and by Lemma~\ref{lem:transport}(c) at most $n$ of the $2n+1$ grid values are non-generic. So Corollary~\ref{cor:R2} never fires, and some descent ends obtuse. Every obtuse end is a slice chamber (Lemma~\ref{lem:R1}). Since $O^+$ passes the $\lambda_+$ test, Lemma~\ref{lem:certexists} shows that \textsc{Certify} succeeds for all large $m>0$, and by Lemma~\ref{lem:gset} (with $\theta=s^2$, which is positive on the chamber) these are the $m$ with $s^2\rho^{2m}\in G(O^+)$. So the algorithm answers \YES. The converse is soundness. Halting: whether some $m\ge0$ has $s^2\rho^{2m}\in G(O^+)$, and the least such $m$, are computable, because $G(O^+)$ is a finite union of intervals with computable endpoints (Lemma~\ref{lem:gset}).
+\end{proof}
+
+\begin{proposition}[SELECT is polynomial]\label{prop:selectpoly}
+The steps of Algorithm~\ref{alg:select} before the loop over $s$ take time polynomial in $n$ and $\log\beta$.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:windingorder} is polynomial in $n$. The characteristic polynomial of $c$ (Faddeev--LeVerrier), the removal of cyclotomic factors (only $\Phi_d$ with $\varphi(d)\le n$ can divide it), the square-free part, the isolation of $\rho$ by Sturm sequences, and the adjugate rows $\lambda_\pm\in\Z[\rho]$ all use polynomially many operations on integers of bit length polynomial in $n$ and $\log\beta$. The Perron rule needs the signs of $O(n)$ elements of $\Q(\rho)$, which take polynomial time by the separation bounds of Lemmas~\ref{lem:liouville} and~\ref{lem:lower}, together with a breadth-first search for the flip potential and two \textsc{StOk} tests. The strict-dominance test of \textsc{Spectral} is omitted. In the implementation it is a Schur--Cohn recursion without division, whose bit length doubles at each step (from $6$ to $110{,}234$ bits for triangle-with-tail quivers with $n$ from $8$ to $14$). It is not needed here: at a mutation-acyclic input strict dominance holds by (H5), \NO{} answers rest on Theorem~\ref{thm:select}, and \YES{} answers are certified.
+\end{proof}
+
+The descent at $O^+$ is still not polynomial in $\log\beta$: Proposition~\ref{prop:lowerbound} bounds it below at every class. Its length is bounded by Theorem~\ref{thm:depth}. Selection is no longer the bottleneck.
+
+\subsection{Proof of Lemma~\ref{lem:tau-shift}}\label{sec:tauproof}
+The existence part of Theorem~\ref{thm:select} proves Lemma~\ref{lem:tau-shift}, using Lemma~\ref{lem:dual} in place of the sketched step~(3). Run it on the $\lambda_-$ side. Let $\Sigma'_m=\tau^m\Sigma_0$, and let $r'_m$ be the corresponding re-rooting of the exchange tree (mutations at sources), so that again $B^{r'_m}=B^0$ with the same labels. Given any seed $t$, the argument shows that the classes $W'=\Phi^mC^{t;r'_m}$ are constant for $m\ge m_0$. Here $C^{t;r'_m}$ is the $C$-matrix of $t$ relative to the root $r'_m$, in the coordinates of the simple system $\Gamma_{\Sigma'_m}=\Phi^m\Gamma_{\Sigma_0}$. The label-preserving automorphism of the exchange tree with $r_0\mapsto r'_m$ preserves the initial matrix $B^0$, so it gives seeds $t^*_m$ of the $Q_0$-pattern with $B^{t^*_m}=B^t$ (same labels) and $C_{t^*_m}=C^{t;r'_m}=\Phi^{-m}W'$. Taking $t'=t^*_{m_0}$ and $t'_k=t^*_{m_0+k}$ gives exactly the statement of Lemma~\ref{lem:tau-shift}. Hence Proposition~\ref{prop:signstable} and Theorem~B hold modulo Theorem~M alone.
+
+\begin{remark}[Implementation and tests]\label{rem:select}
+Since 12 November 2026, the default mode of \code{mutation\_acyclic.py} runs Algorithm~\ref{alg:select} after steps (1) and (2) of Remark~\ref{rem:auto}. The late filters of step (6) also run after a few thousand descent steps at $O^+$. If SELECT were ever inconclusive (a certificate search that by Lemma~\ref{lem:certexists} cannot fail, or the caps), the program would fall back to the class search of Remark~\ref{rem:auto}. This never happened in our tests. Rust and JavaScript ports follow the same steps. All runs had $0$ disagreements and $0$ fallbacks:
+\begin{itemize}
+\item the $620$ validation quivers of Remark~\ref{rem:auto}, also with steps (1) and (2) switched off, so that every \YES{} is certified at $O^+$;
+\item all $38{,}025$ rank-$4$ quivers with $|b_{ij}|\le5$ and the $5304$ random rank-$5$ quivers;
+\item the $1755$ rank-$7$ quivers with $|b_{ij}|\le1$;
+\item $300$ random quivers with $n=6,\dots,10$, against the class search.
+\end{itemize}
+On triangle-with-tail quivers with the combinatorial step switched off, the decision takes at most $0.21$ seconds at $n=11$ (the class search takes $5.4$ seconds) and $2.5$ seconds at $n=18$, where $\Lambda(B)$ has $3\cdot2^{15}$ classes. Theorems~\ref{thm:select} and~\ref{thm:chain} were also checked exactly on $485$ wild \YES{} inputs with $n=3,\dots,12$ (moonshot) and on $696$ further instances (audit).
+\end{remark}
 
 %======================================================================
 \section{Computational validation}\label{sec:validation}
@@ -1301,13 +1530,13 @@ by the sign rule of \textsc{Spectral} (which gives $\kappa_+\kappa_-(1-\rho)\chi
 When the symmetrized companion has two or more negative directions, the uncapped descent of Algorithm~\ref{alg:decide} need not terminate at orders that are not seed orders. Decidability is nevertheless guaranteed by the bounded variant (Theorem~\ref{thm:decidable}), whose caps are proved sufficient. The practical caps are not. The implementation reports \UNK{} when a cap is hit. In the final test runs (Section~\ref{sec:validation}) this never happened.
 
 \subsection{Proper cyclic orders}
-Theorem~\ref{thm:P} and Corollary~\ref{cor:Lambda} (Section~\ref{sec:proper}) replace the $n!$ orders by one order from each class of $\Lambda(B)$. The $n$ rotations of a single order do not suffice (Example~\ref{ex:rotations}).
+Theorem~\ref{thm:P} and Corollary~\ref{cor:Lambda} (Section~\ref{sec:proper}) replace the $n!$ orders by one order from each class of $\Lambda(B)$, and Theorem~\ref{thm:select} replaces those by the single class $O^+$, found in polynomial time. The $n$ rotations of a single order do not suffice (Example~\ref{ex:rotations}).
 
 \subsection{Floating point}
-\NO{} answers of the implementation use $120$-digit floating point for eigenvectors and height comparisons. A rigorous version would use interval arithmetic or exact real algebraic numbers; $\rho$ is algebraic of degree at most $n$. \YES{} answers are always certified exactly.
+The research code \code{src/e19\_decide.py} uses $120$-digit floating point for eigenvectors and height comparisons. The standalone \code{mutation\_acyclic.py} and its Rust and JavaScript ports use exact arithmetic in $\Q(\rho)$ instead (Remark~\ref{rem:exactimpl}). \YES{} answers are always certified exactly.
 
 \subsection{Complexity}
-Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. In practice the cost is dominated by the $n!$ orders, which Corollary~\ref{cor:Lambda} reduces to the classes of $\Lambda(B)$. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
+Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. The $n!$ orders are no longer a factor: Algorithm~\ref{alg:select} selects one class in polynomial time (Proposition~\ref{prop:selectpoly}). What remains is the descent at that class, which needs at least about $\beta/2$ steps on some inputs (Proposition~\ref{prop:lowerbound}), so a bound polynomial in $\log\beta$ would need an accelerated descent. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
 
 \subsection{Braid orbits}
 Separately, \code{docs/note-braid-orbit-acyclic.md} contains a proof sketch that two acyclic quivers whose companions lie in one $B_n^{\pm}$-orbit are reflection equivalent. Hence the braid orbit of the totally proper companion would be a complete invariant among mutation-acyclic quivers. This is not used here.
