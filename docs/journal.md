@@ -1505,3 +1505,9 @@ Proof sketch (all steps checked once; needs careful write-up):
 - FIX: AnyClass built only under lake env lean (autoImplicit differs); fixed, full lake build green. Lesson: always check with lake build before committing.
 - DONE DepthOrder.lean (depth_order, gstep_transport).
 - CAVEAT (03:55): zbMATH review of dlPT90 (MaRDI Q1262929): theorem for BIPARTITE Delta. General k[Delta] statement only in LdlP survey (citing DR81 unchecked + dlPT90). Docs/writeup updated accordingly.
+- STOP POINT (2026-11-12 ~04:00). Full lake build green, no sorry. Axioms by theorem:
+  decideMA_iff: derivedModel_nonempty, finiteType_weights, igusaSchiffler, preinj_limit, spectralData_nonempty, speyerThomas.
+  theoremBp/wild_small/reject: same minus finiteType_weights. theoremM: preinj_limit. theoremB: + tauShift (only claim left).
+  gset, depth_bound: no axioms. Remaining gaps: alg:walk stopping rule, op counts (alg:bounded, thm:explicit, cor:6n4),
+  later additions thm:P, cor:Lambda, cor:R2, prop:lowerbound. Caveat: preinj_limit general form only in LdlP survey
+  (dlPT90 review: bipartite Delta).
