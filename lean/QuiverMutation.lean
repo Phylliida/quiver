@@ -18,6 +18,7 @@ import QuiverMutation.DominantLimit
 import QuiverMutation.PerronLimit
 import QuiverMutation.Perron
 import QuiverMutation.TheoremM
+import QuiverMutation.ProjRoots
 import QuiverMutation.Certificate
 import QuiverMutation.Checker
 import QuiverMutation.Decide

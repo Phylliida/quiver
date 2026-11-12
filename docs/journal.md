@@ -1231,3 +1231,9 @@ Proof sketch (all steps checked once; needs careful write-up):
   Gelfand + linfty op norm, toC/vC, dominant_limit), PerronLimit.lean sorries discharged (charpoly_coxInv: Psi = U^-T Phi^T U^T,
   charpoly_mul_comm). Theorem M axioms now: propext, Classical.choice, Quot.sound, spectral_dominant. NO sorry anywhere.
 - NEXT: concrete corollaries + Lemma section (combinatorial), Cor slicechamber/intermediate, Lemma axis, transport.
+- NOW: Slices.lean. Part A: projClass = s_n...s_{i+1} e_i (induction: x^(k) supported on {i..k}, chi0(x^(k), e_j) = delta_ij for
+  j <= k), hence T classes are real roots. Part B: Lemma section (succ-closed + tails => k_i - k_j in {0,1}: (k_i,i)->(k_i-1,j),
+  (k_j,j)->(k_j,i)). Part C (model): module trichotomy, real roots = +-cls T, +-cls R; phiU = u q - p; Lemma axis (a)(b)(c);
+  Cor slicechamber (k_u from u(m,i) = rho^{2m} u0 monotone; Thm M => succ-closed; slice field).
+- DONE: ProjRoots.lean: projVec, projVec_spec, projClass_eq_projVec ([P_i] = s_{n-1}..s_{i+1} e_i), projClass_isRealRoot,
+  tclass_isRealRoot.
