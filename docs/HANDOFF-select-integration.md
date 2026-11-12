@@ -3,6 +3,14 @@
 The user (Scott Neville) asked: "let's put the poly time algorithm into the js and py and rust code, then write those
 into the writeup". We wrote this file before compacting the session.
 
+## Status update (2026-11-12 afternoon, after compaction)
+- Python SELECT integrated and validated: commits aa48fdd, 613f9c2 (details in docs/conjP-journal.md). New helpers in
+  mutation_acyclic.py: chordless_cycle_basis, winding_order (polynomial; audit2 fix 5 via rational solve +
+  Bellman-Ford), orientation, linear_extension, flip_potential, perron_vectors, sign_test, certify_tail, late_filters,
+  _select; ExactOrder(dominance=False). Validation scripts: docs/moonshots/integration/select/.
+- Write-up Section 8 committed (dc6a079).
+- Rust/WASM and JS ports delegated to two agents (journals: docs/rust-auto-port-journal.md, jsport/JOURNAL.md).
+
 ## Background (all committed)
 - Overnight summary: `docs/OVERNIGHT-2026-11-12.md`. Running journal: `docs/conjP-journal.md`.
 - Selection moonshot: `docs/moonshots/select/REPORT.md`, with code in `select/code/` (`select_lib.py`,

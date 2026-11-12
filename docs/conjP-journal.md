@@ -123,3 +123,11 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   Bellman-Ford, i.e. audit2 fix 5; ExactOrder(dominance=False) per fix 6; Perron rule; descents at O+ only with R2,
   R1', certify_tail); if inconclusive, fall back to the old G-pruned class search unchanged.
 - Gelfand/window are never called on dominance=False orders (they need the spectral gap).
+- DONE (commits aa48fdd, 613f9c2): SELECT in `_decide_auto` with fallback. Validation 0 disagreements, 0 fallbacks:
+  620 cached (default 0.9 s total; with comb/vortex/sub3 skipped 1.8 s, 270 YES certified at O+), 38025 rank 4
+  + 5304 rank 5 (default 19+13 s; skipped 33+11 s), fs7 1755 (29 s), random n=6..10 300 vs class search (SELECT
+  4-7x faster), tails n=6..18 (comb skipped: 0.21 s at n=11 vs 5.4 s old; 2.5 s at n=18).
+  winding_order vs brute force Lambda: 2656/2656 in Lambda when nonempty; 463/1344 empty detected directly.
+- DONE (dc6a079): write-up Section 8 (Lemma D, Thm 8.7 selection, Cor 8.8, Thm 8.9 chain sketch, Prop 8.10,
+  Alg SELECT, Lemma 8.11, Thm 8.12, Prop 8.13, Sec 8.6 tau-shift proof). 40 pages.
+- RUNNING: Rust/WASM port agent, JS port agent (both launched ~13:30).
