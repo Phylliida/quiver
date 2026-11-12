@@ -1,4 +1,5 @@
 import QuiverMutation.Checker
+import QuiverMutation.Boxes
 import QuiverMutation.Axioms.Claims
 
 /-!
@@ -22,22 +23,6 @@ namespace QuiverMutation
 open Matrix
 
 variable {n : ℕ}
-
-/-- The integers in `[-K, K]` (computably). -/
-def intBox (K : ℕ) : Finset ℤ := ((List.range (2 * K + 1)).map fun i : ℕ => (i : ℤ) - K).toFinset
-
-lemma mem_intBox {K : ℕ} {x : ℤ} : x ∈ intBox K ↔ |x| ≤ K := by
-  simp only [intBox, List.mem_toFinset, List.mem_map, List.mem_range, abs_le]
-  constructor
-  · rintro ⟨i, hi, rfl⟩; omega
-  · intro h; exact ⟨(x + K).toNat, by omega, by omega⟩
-
-/-- Integer matrices with entries in `[-K, K]`. -/
-def matBox (n K : ℕ) : Finset (Fin n → Fin n → ℤ) :=
-  Fintype.piFinset fun _ => Fintype.piFinset fun _ => intBox K
-
-lemma mem_matBox {K : ℕ} {M : Fin n → Fin n → ℤ} : M ∈ matBox n K ↔ ∀ i j, |M i j| ≤ K := by
-  simp [matBox, Fintype.mem_piFinset, mem_intBox]
 
 /-- Is there a certificate for `B` with entries in `[-K, K]`? -/
 def certSearch (K : ℕ) (B : Mat n) : Bool :=
