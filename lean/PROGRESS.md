@@ -16,7 +16,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (**claim**, unsourced for cycles) | A / C |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P (Kac) |
-| `thm:dyer` | Deodhar–Dyer | — | A (planned) |
+| `thm:dyer` | Deodhar–Dyer | `dyer_rank2`, `dyer_simple_system` | A |
 
 ## §3–4 Algorithm and soundness
 | Label | Statement | Lean | Status |
@@ -40,7 +40,7 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 | `prop:slice` | slice hearts | `DerivedModel.slice` (field) | A |
 | `cor:slicechamber` | axis chambers are slice chambers | `DerivedModel.slicechamber` | P |
 | `cor:intermediate` | chambers between coinciding walls | — | — |
-| `lem:nostuck` | no stuck pairs | — | — |
+| `lem:nostuck` | no stuck pairs | `nostuck` (+ `dihedral_normal_form`, `refl_mem_dihedral`, `branch_pairing_pos`) | P (Dyer, Kac) |
 | `prop:descent` | descent at a seed order | — | — |
 | `lem:certexists` | certificates at sign-passing orders | — | — |
 | `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | — | A (planned) |

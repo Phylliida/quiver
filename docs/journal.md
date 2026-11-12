@@ -1252,3 +1252,10 @@ Proof sketch (all steps checked once; needs careful write-up):
   = simple system), dihedral normal form (M in <s_g, s_g'> is omega^k or omega^k s_g), nostuck, descent relation, termination,
   Prop descent. NOTE: writeup's nostuck "Delta(W') = W'{+-g,+-g'}" is right via dihedral normal form (det); avoid orthogonal-
   complement argument (form may be degenerate).
+- DONE: Axioms/Dyer.lean (IsWgenI, dyer_rank2, dyer_simple_system); NoStuck.lean (det_reflMat, eq_or_eq_neg_of_reflMat_eq,
+  reflUnit, refl_conj_zpow, dihedral_normal_form, isW_zpow_of, det_units_zpow_eq_one, InSpan2, bil_comb, refl_mem_dihedral,
+  branch_pos, branch_pairing_pos, isWgenI_fin_zero/one, bil_comb2, nostuck). NOTE: nostuck needs hypothesis gamma != gamma'
+  (writeup implicit: basis vectors distinct).
+- NOW: Descent.lean: normPos, DStep, invariant (PosSys, det colMat unit, generation), step preserves invariant, termination
+  (finite states + strictly decreasing potential), terminal => obtuse (nostuck) => = simple system (Dyer). Then transport to
+  U-side and Lemma transport.
