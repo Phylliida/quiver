@@ -296,8 +296,8 @@ affine blocks reaches a T-position or the dominant end within
 **4. Higher signatures (>= 2 negative eigenvalues): CONJECTURED (no proof).** Only Lemma A(d), Lemma B, Lemma C
 and products (components' counts add) are available; the pairwise-|pairing| <= 2 property fails (cosh-shaped
 dihedral values), and no hyperbolic geometry. COMPUTED evidence (exact integer SLP): E1 (4000 random games, rank
-4..8), E2 (480 adversarial searches), E4 (400 adversarial searches with affine blocks of sizes up to 5), E6 (236
-adversarial searches on GCMs with 2-3 negative eigenvalues, X up to 640; 240 at completion): never more than 6 macro-steps with first
+4..8), E2 (480 adversarial searches), E4 (400 adversarial searches with affine blocks of sizes up to 5), E6 (240
+adversarial searches on GCMs with 2-3 negative eigenvalues, X up to 640): never more than 6 macro-steps with first
 value in one dyadic range, macros <= 1.04 (X+1) overall, <= 0.79 (X+1) in E6.
 
 **5. What occurs at frames (COMPUTED, float ACCEL-R at O+, E5: n = 4..9, 977 instances, 86609 top reductions).**
