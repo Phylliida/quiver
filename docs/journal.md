@@ -1680,3 +1680,9 @@ Proof sketch (all steps checked once; needs careful write-up):
 - RingelCone.lean part1 written (psiM, psi_rec knitting recursion, Reach, Grip structure). Building.
 - RingelCone part2 BUILT (basic sums, psi_simple_nonneg, Grip/IsG/w/InK/Prec, structural lemmas). Writing part3: inK_psi_simple (Lemma 2), inK_psi_w (Lemma 3 InK) by strong induction.
 - RingelCone: Lemma 2 (inK_psi_simple) + Lemma 3 InK (inK_psi_w) BUILT, no sorry. Next: decomposition c = sum_{v∉G} c_v e_v + sum_r lam_r w_r => Prop 2 (psi preserves K); then Prec facts C1-C5, assembly.
+- Ringel non-main (β) refined: use S = {v ∉ G : Reach x1 v ∧ Reach v x} and w'' = w 0 + Σ_{v∈S} e_v + w t; (1) w'' ≼ Ψ e_y (y third out-nbr of g0, y ∉ {g1,x1}); (2) m ≼ Ψ w''. Out-nbr on path may be grip (w 0 covers all grip). Link: Prec e_x (Ψ w0), revQ along Reach x1 x, Prec e_y (Ψ e_{x1}).
+- Prop 2 (psi_inK, psi_prec, psi_pow_prec, decomp) BUILT.
+- PRIMITIVITY DESIGN (verified on paper): lamV = λ-coords (gidx via Nat.find), bV, Pm/Lm (Lm*Pm=1 via lamV linear), M=Lm Ψ Pm, (M^k)_{a u}=lamV(Ψ^k bV u) a. Prec c d ⟺ ∀v lamV c v ≤ lamV d v. Facts: lamV_psi_ge (λ_a(Ψx) ≥ -x_a+Σ_out B x); revQ (Prec bV a ≼ Ψ bV a' for a→a'); Lemma4 c=Ψ1: c≥1 everywhere, ≥2 at non-sinks ⇒ 1+w_t ≼ Ψ1; main: 1 ≼ Ψ w0; non-main (3c): S={v∉G: Reach x1 v ∧ Reach v gt}, w''=w0+wt+1_S; s=x1 if B(g0,x1)≥2 else 3rd out-nbr y; (a) w'' ≼ Ψ e_s, (b) 1 ≼ Ψ w''; link0 bV x ≼ Ψ w0, link1 bV y ≼ Ψ e_x1. Assembly: N0=Σ_v K_v, persistence via Lemma4, prec_tail: 1+Σ_{i<t} w(t-i) ≼ Ψ^t 1.
+- Writing part A (gidx, lamV, bV, Pm, Lm, linearity). Building.
+- Part A (coords/matrices) BUILT. Writing part B (facts + primitive).
+- RingelCone COMPLETE: primitive (M=Lm Ψ Pm, M^N>0) + nonneg_M, axiom-free. Committing. Next: spectral transfer (charpoly M = coxPoly, eigvecs), flips/relabel conjugacy, grip existence (Prop 1), tree case.

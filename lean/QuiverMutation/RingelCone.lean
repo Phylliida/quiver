@@ -555,4 +555,912 @@ end Grip
 
 end Cone
 
+namespace Grip
+
+variable (G : Grip B)
+
+lemma inK_sum {ι : Type*} (s : Finset ι) (f : ι → Vec n) (h : ∀ i ∈ s, G.InK (f i)) :
+    G.InK (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using G.inK_zero
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact G.inK_add (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+/-- The `b`-coordinate of a grip vertex. -/
+def lamG (c : Vec n) (r : ℕ) : ℤ := if r = 0 then c (G.g 0) else c (G.g r) - c (G.g (r - 1))
+
+lemma sum_lamG (c : Vec n) (s : ℕ) : ∑ r ∈ Finset.range (s + 1), G.lamG c r = c (G.g s) := by
+  induction s with
+  | zero => simp [lamG]
+  | succ s ih => rw [Finset.sum_range_succ, ih]; simp [lamG]
+
+open Classical in
+/-- **Coordinates in the basis `b`.** -/
+lemma decomp (c : Vec n) :
+    c = (∑ u ∈ Finset.univ.filter (fun u => ¬ G.IsG u), c u • simple u) +
+      ∑ r ∈ Finset.range (G.t + 1), G.lamG c r • G.w r := by
+  funext u
+  simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  by_cases hu : G.IsG u
+  · obtain ⟨s, hs, rfl⟩ := hu
+    have h1 : ∑ v ∈ Finset.univ.filter (fun u => ¬ G.IsG u), c v * simple v (G.g s) = 0 := by
+      refine Finset.sum_eq_zero fun v hv => ?_
+      simp only [Finset.mem_filter] at hv
+      have : simple v (G.g s) = 0 := by
+        simp only [simple, Pi.single_apply]
+        rw [if_neg]; intro h; exact hv.2 (h ▸ G.isG_g hs)
+      rw [this, mul_zero]
+    have h2 : ∑ r ∈ Finset.range (G.t + 1), G.lamG c r * G.w r (G.g s) = c (G.g s) := by
+      simp only [G.w_g _ hs, mul_ite, mul_one, mul_zero]
+      rw [← Finset.sum_filter, ← G.sum_lamG c s]
+      congr 1
+      ext r; simp only [Finset.mem_filter, Finset.mem_range]; omega
+    rw [h1, h2, zero_add]
+  · have h1 : ∑ v ∈ Finset.univ.filter (fun u => ¬ G.IsG u), c v * simple v u = c u := by
+      rw [Finset.sum_eq_single u]
+      · simp [simple]
+      · intro v _ hvu; simp [simple, Pi.single_apply, Ne.symm hvu]
+      · intro h; simp [hu] at h
+    have h2 : ∑ r ∈ Finset.range (G.t + 1), G.lamG c r * G.w r u = 0 :=
+      Finset.sum_eq_zero fun r _ => by rw [G.w_off r hu, mul_zero]
+    rw [h1, h2, add_zero]
+
+section Prop2
+
+variable (hskew : IsSkew B) (hup : UpperLabelled B)
+include hskew hup
+
+open Classical in
+/-- **Proposition 2**: `Ψ K ⊆ K`. -/
+theorem psi_inK {c : Vec n} (hc : G.InK c) : G.InK (psiM B *ᵥ c) := by
+  rw [G.decomp c, mulVec_add, mulVec_sum, mulVec_sum]
+  refine G.inK_add (G.inK_sum _ _ fun u hu => ?_) (G.inK_sum _ _ fun r hr => ?_)
+  · simp only [Finset.mem_filter] at hu
+    rw [mulVec_smul]
+    exact G.inK_smul (G.inK_psi_simple hskew hup hu.2) (hc.1 u hu.2)
+  · rw [mulVec_smul]
+    have hr' : r ≤ G.t := by simp only [Finset.mem_range] at hr; omega
+    refine G.inK_smul (G.inK_psi_w hskew hup hr') ?_
+    simp only [lamG]
+    split_ifs with h0
+    · exact hc.2.1
+    · have := hc.2.2 (r - 1) (by omega)
+      rw [show r - 1 + 1 = r by omega] at this; linarith
+
+lemma psi_prec {c d : Vec n} (h : G.Prec c d) : G.Prec (psiM B *ᵥ c) (psiM B *ᵥ d) := by
+  have := G.psi_inK hskew hup h
+  simp only [Prec, mulVec_sub] at this ⊢; exact this
+
+lemma psi_pow_prec {c d : Vec n} (h : G.Prec c d) (k : ℕ) :
+    G.Prec (psiM B ^ k *ᵥ c) (psiM B ^ k *ᵥ d) := by
+  induction k with
+  | zero => simpa using h
+  | succ k ih =>
+    rw [pow_succ', ← mulVec_mulVec, ← mulVec_mulVec]; exact G.psi_prec hskew hup ih
+
+end Prop2
+
+end Grip
+
+/-! ### Coordinates in the basis `b` -/
+
+namespace Grip
+
+variable (G : Grip B)
+
+open Classical in
+/-- The position of a grip vertex. -/
+noncomputable def gidx (v : Fin n) : ℕ :=
+  if h : ∃ r, r ≤ G.t ∧ G.g r = v then Nat.find h else 0
+
+lemma gidx_spec {v : Fin n} (hv : G.IsG v) : G.gidx v ≤ G.t ∧ G.g (G.gidx v) = v := by
+  have hv' : ∃ r, r ≤ G.t ∧ G.g r = v := hv
+  rw [gidx, dif_pos hv']
+  exact Nat.find_spec hv'
+
+lemma gidx_g {r : ℕ} (hr : r ≤ G.t) : G.gidx (G.g r) = r :=
+  G.inj _ _ (G.gidx_spec (G.isG_g hr)).1 hr (G.gidx_spec (G.isG_g hr)).2
+
+lemma g_eq_iff {r s : ℕ} (hr : r ≤ G.t) (hs : s ≤ G.t) : G.g r = G.g s ↔ r = s :=
+  ⟨G.inj r s hr hs, fun h => h ▸ rfl⟩
+
+open Classical in
+/-- The coordinates `λ` in the basis `b`. -/
+noncomputable def lamV (c : Vec n) (v : Fin n) : ℤ :=
+  if G.IsG v then G.lamG c (G.gidx v) else c v
+
+lemma lamV_g (c : Vec n) {r : ℕ} (hr : r ≤ G.t) : G.lamV c (G.g r) = G.lamG c r := by
+  rw [lamV, if_pos (G.isG_g hr), G.gidx_g hr]
+
+lemma lamV_off (c : Vec n) {u : Fin n} (hu : ¬ G.IsG u) : G.lamV c u = c u := by
+  rw [lamV, if_neg hu]
+
+lemma lamV_add (c d : Vec n) (v : Fin n) : G.lamV (c + d) v = G.lamV c v + G.lamV d v := by
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    simp only [G.lamV_g _ hr, lamG, Pi.add_apply]; split_ifs <;> ring
+  · simp only [G.lamV_off _ hv, Pi.add_apply]
+
+lemma lamV_sub (c d : Vec n) (v : Fin n) : G.lamV (c - d) v = G.lamV c v - G.lamV d v := by
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    simp only [G.lamV_g _ hr, lamG, Pi.sub_apply]; split_ifs <;> ring
+  · simp only [G.lamV_off _ hv, Pi.sub_apply]
+
+lemma lamV_smul (a : ℤ) (c : Vec n) (v : Fin n) : G.lamV (a • c) v = a * G.lamV c v := by
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    simp only [G.lamV_g _ hr, lamG, Pi.smul_apply, smul_eq_mul]; split_ifs <;> ring
+  · simp only [G.lamV_off _ hv, Pi.smul_apply, smul_eq_mul]
+
+lemma lamV_zero (v : Fin n) : G.lamV 0 v = 0 := by
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    simp only [G.lamV_g _ hr, lamG, Pi.zero_apply]; split_ifs <;> ring
+  · simp only [G.lamV_off _ hv, Pi.zero_apply]
+
+lemma lamV_sum {ι : Type*} (s : Finset ι) (f : ι → Vec n) (v : Fin n) :
+    G.lamV (∑ i ∈ s, f i) v = ∑ i ∈ s, G.lamV (f i) v := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [G.lamV_zero]
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, G.lamV_add, ih]
+
+lemma lamV_eq_sum (c : Vec n) (v : Fin n) : G.lamV c v = ∑ i, c i * G.lamV (simple i) v := by
+  have hc : c = ∑ i, c i • simple i := by
+    funext k; simp [simple, Pi.single_apply, Finset.sum_apply]
+  conv_lhs => rw [hc]
+  rw [G.lamV_sum]
+  exact Finset.sum_congr rfl fun i _ => G.lamV_smul _ _ _
+
+lemma inK_iff_lamV (c : Vec n) : G.InK c ↔ ∀ v, 0 ≤ G.lamV c v := by
+  constructor
+  · intro h v
+    by_cases hv : G.IsG v
+    · obtain ⟨r, hr, rfl⟩ := hv
+      rw [G.lamV_g c hr, lamG]
+      split_ifs with h0
+      · subst h0; exact h.2.1
+      · have := h.2.2 (r - 1) (by omega)
+        rw [show r - 1 + 1 = r by omega] at this; linarith
+    · rw [G.lamV_off c hv]; exact h.1 v hv
+  · intro h
+    refine ⟨fun u hu => ?_, ?_, fun r hr => ?_⟩
+    · have := h u; rwa [G.lamV_off c hu] at this
+    · have := h (G.g 0); rwa [G.lamV_g c (Nat.zero_le _), lamG, if_pos rfl] at this
+    · have := h (G.g (r + 1))
+      rw [G.lamV_g c (by omega), lamG, if_neg (by omega), Nat.add_sub_cancel] at this
+      linarith
+
+lemma prec_iff_lamV (c d : Vec n) : G.Prec c d ↔ ∀ v, G.lamV c v ≤ G.lamV d v := by
+  rw [Prec, inK_iff_lamV]
+  simp only [G.lamV_sub, sub_nonneg]
+
+lemma lamV_w {i : ℕ} (hi : i ≤ G.t) (v : Fin n) :
+    G.lamV (G.w i) v = if v = G.g i then 1 else 0 := by
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    rw [G.lamV_g _ hr, lamG, if_congr (G.g_eq_iff hr hi) rfl rfl, G.w_g i hr]
+    rcases Nat.eq_zero_or_pos r with rfl | h0
+    · rw [if_pos rfl, G.w_g i (Nat.zero_le _)]
+      by_cases hi0 : i = 0
+      · simp [hi0]
+      · simp [hi0, show ¬ (0 = i) from fun h => hi0 h.symm]
+    · rw [if_neg (by omega), G.w_g i (show r - 1 ≤ G.t by omega)]
+      by_cases hir : r = i
+      · rw [if_pos (by omega), if_neg (by omega), if_pos hir]; ring
+      · by_cases hir' : i ≤ r - 1
+        · rw [if_pos (by omega), if_pos hir', if_neg hir]; ring
+        · rw [if_neg (by omega), if_neg hir', if_neg hir]; ring
+  · rw [G.lamV_off _ hv, G.w_off i hv, if_neg]
+    rintro rfl; exact hv (G.isG_g hi)
+
+lemma lamV_w_g {i r : ℕ} (hi : i ≤ G.t) (hr : r ≤ G.t) :
+    G.lamV (G.w i) (G.g r) = if r = i then 1 else 0 := by
+  rw [G.lamV_w hi, if_congr (G.g_eq_iff hr hi) rfl rfl]
+
+lemma lamV_simple {u : Fin n} (hu : ¬ G.IsG u) (v : Fin n) :
+    G.lamV (simple u) v = if v = u then 1 else 0 := by
+  have h0 : ∀ s, s ≤ G.t → simple u (G.g s) = 0 := fun s hs => by
+    simp only [simple, Pi.single_apply]; rw [if_neg]; rintro rfl; exact hu (G.isG_g hs)
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    rw [G.lamV_g _ hr, lamG, if_neg (fun (h : G.g r = u) => hu (h ▸ G.isG_g hr))]
+    split_ifs
+    · exact h0 0 (Nat.zero_le _)
+    · rw [h0 r hr, h0 (r - 1) (by omega)]; ring
+  · rw [G.lamV_off _ hv]; simp [simple, Pi.single_apply]
+
+lemma lamV_one_g {r : ℕ} (hr : r ≤ G.t) : G.lamV 1 (G.g r) = if r = 0 then 1 else 0 := by
+  rw [G.lamV_g _ hr, lamG]; split_ifs <;> simp
+
+lemma lamV_one_off {u : Fin n} (hu : ¬ G.IsG u) : G.lamV 1 u = 1 := by
+  rw [G.lamV_off _ hu]; rfl
+
+open Classical in
+/-- The basis vectors `b(v)`. -/
+noncomputable def bV (v : Fin n) : Vec n := if G.IsG v then G.w (G.gidx v) else simple v
+
+lemma bV_g {r : ℕ} (hr : r ≤ G.t) : G.bV (G.g r) = G.w r := by
+  rw [bV, if_pos (G.isG_g hr), G.gidx_g hr]
+
+lemma bV_off {u : Fin n} (hu : ¬ G.IsG u) : G.bV u = simple u := by rw [bV, if_neg hu]
+
+lemma lamV_bV (u v : Fin n) : G.lamV (G.bV u) v = if v = u then 1 else 0 := by
+  by_cases hu : G.IsG u
+  · obtain ⟨r, hr, rfl⟩ := hu; rw [G.bV_g hr, G.lamV_w hr]
+  · rw [G.bV_off hu, G.lamV_simple hu]
+
+lemma inK_bV (u : Fin n) : G.InK (G.bV u) := by
+  rw [inK_iff_lamV]; intro v; rw [lamV_bV]; split_ifs <;> norm_num
+
+lemma bV_nonneg (u v : Fin n) : 0 ≤ G.bV u v := InK.nonneg G (G.inK_bV u) v
+
+lemma bV_self (u : Fin n) : G.bV u u = 1 := by
+  by_cases hu : G.IsG u
+  · obtain ⟨r, hr, rfl⟩ := hu; rw [G.bV_g hr, G.w_g r hr, if_pos le_rfl]
+  · rw [G.bV_off hu]; simp [simple]
+
+lemma inK_w (i : ℕ) : G.InK (G.w i) :=
+  ⟨fun u _ => G.w_nonneg i u, G.w_nonneg i _, fun r hr => by
+    rw [G.w_g i (by omega), G.w_g i (by omega)]; split_ifs <;> omega⟩
+
+lemma inK_one : G.InK 1 := ⟨fun _ _ => by simp, by simp, fun _ _ => le_rfl⟩
+
+lemma InK.ge_g0 {c : Vec n} (h : G.InK c) {r : ℕ} (hr : r ≤ G.t) : c (G.g 0) ≤ c (G.g r) := by
+  induction r with
+  | zero => exact le_rfl
+  | succ r ih => exact (ih (by omega)).trans (h.2.2 r (by omega))
+
+lemma prec_add {a b c d : Vec n} (h1 : G.Prec a b) (h2 : G.Prec c d) : G.Prec (a + c) (b + d) := by
+  have := G.inK_add h1 h2
+  simp only [Prec] at *
+  convert this using 1; abel
+
+lemma prec_sum {ι : Type*} (s : Finset ι) {f1 f2 : ι → Vec n}
+    (h : ∀ i ∈ s, G.Prec (f1 i) (f2 i)) : G.Prec (∑ i ∈ s, f1 i) (∑ i ∈ s, f2 i) := by
+  simp only [Prec, ← Finset.sum_sub_distrib]
+  exact G.inK_sum s _ h
+
+/-! #### The matrix of `Ψ` in the basis `b` -/
+
+/-- The matrix with columns `b(v)`. -/
+noncomputable def Pm : Mat n := Matrix.of fun i u => G.bV u i
+
+/-- Its inverse: the coordinates `λ`. -/
+noncomputable def Lm : Mat n := Matrix.of fun v i => G.lamV (simple i) v
+
+lemma Lm_mul_Pm : G.Lm * G.Pm = 1 := by
+  ext v u
+  rw [mul_apply]
+  simp only [Lm, Pm, of_apply]
+  rw [show ∑ i, G.lamV (simple i) v * G.bV u i = G.lamV (G.bV u) v by
+    rw [G.lamV_eq_sum]; exact Finset.sum_congr rfl fun i _ => mul_comm _ _]
+  rw [lamV_bV, one_apply]
+
+lemma Pm_mul_Lm : G.Pm * G.Lm = 1 := mul_eq_one_comm.1 G.Lm_mul_Pm
+
+lemma Lm_mul_mul_Pm_apply (X : Mat n) (v u : Fin n) :
+    (G.Lm * X * G.Pm) v u = G.lamV (X *ᵥ G.bV u) v := by
+  rw [Matrix.mul_assoc, mul_apply, G.lamV_eq_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [Lm, Pm, of_apply, mul_apply, mulVec, dotProduct]
+  ring
+
+lemma Lm_psi_pow (X : Mat n) (k : ℕ) : (G.Lm * X * G.Pm) ^ k = G.Lm * X ^ k * G.Pm := by
+  induction k with
+  | zero => simp [G.Lm_mul_Pm]
+  | succ k ih =>
+    rw [pow_succ, ih, pow_succ]
+    calc G.Lm * X ^ k * G.Pm * (G.Lm * X * G.Pm)
+        = G.Lm * X ^ k * (G.Pm * G.Lm) * X * G.Pm := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [G.Pm_mul_Lm, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+
+end Grip
+
+/-! ### Primitivity -/
+
+namespace Grip
+
+variable (G : Grip B)
+
+lemma w0_g {s : ℕ} (hs : s ≤ G.t) : G.w 0 (G.g s) = 1 := by
+  rw [G.w_g 0 hs, if_pos (Nat.zero_le _)]
+
+lemma lamV_g0 (c : Vec n) : G.lamV c (G.g 0) = c (G.g 0) := by
+  rw [G.lamV_g c (Nat.zero_le _), lamG, if_pos rfl]
+
+lemma lamV_gpos (c : Vec n) {r : ℕ} (h0 : 0 < r) (hr : r ≤ G.t) :
+    G.lamV c (G.g r) = c (G.g r) - c (G.g (r - 1)) := by
+  rw [G.lamV_g c hr, lamG, if_neg (by omega)]
+
+lemma lamV_w_off {i : ℕ} {u : Fin n} (hu : ¬ G.IsG u) : G.lamV (G.w i) u = 0 := by
+  rw [G.lamV_off _ hu, G.w_off i hu]
+
+open Classical in
+/-- The indicator of the vertices off the grip on paths `x1 ⇝ g t`. -/
+noncomputable def sInd (x1 : Fin n) : Vec n :=
+  fun u => if ¬ G.IsG u ∧ Reach B x1 u ∧ Reach B u (G.g G.t) then 1 else 0
+
+lemma sInd_nonneg (x1 u : Fin n) : 0 ≤ G.sInd x1 u := by
+  unfold sInd; split_ifs <;> norm_num
+
+lemma sInd_g (x1 : Fin n) {r : ℕ} (hr : r ≤ G.t) : G.sInd x1 (G.g r) = 0 := by
+  unfold sInd; rw [if_neg]; rintro ⟨h, -⟩; exact h (G.isG_g hr)
+
+lemma sInd_of {x1 u : Fin n} (hu : ¬ G.IsG u) (h1 : Reach B x1 u) (h2 : Reach B u (G.g G.t)) :
+    G.sInd x1 u = 1 := by
+  unfold sInd; rw [if_pos ⟨hu, h1, h2⟩]
+
+lemma sInd_cases (x1 u : Fin n) : G.sInd x1 u = 0 ∨
+    (G.sInd x1 u = 1 ∧ ¬ G.IsG u ∧ Reach B x1 u ∧ Reach B u (G.g G.t)) := by
+  unfold sInd; split_ifs with h
+  · exact Or.inr ⟨rfl, h⟩
+  · exact Or.inl rfl
+
+lemma inK_sInd (x1 : Fin n) : G.InK (G.sInd x1) :=
+  ⟨fun u _ => G.sInd_nonneg x1 u, G.sInd_nonneg x1 _, fun r hr => by
+    rw [G.sInd_g x1 (by omega), G.sInd_g x1 (by omega)]⟩
+
+lemma lamV_sInd_g (x1 : Fin n) {r : ℕ} (hr : r ≤ G.t) : G.lamV (G.sInd x1) (G.g r) = 0 := by
+  rw [G.lamV_g _ hr, lamG]; split_ifs
+  · exact G.sInd_g x1 (Nat.zero_le _)
+  · rw [G.sInd_g x1 hr, G.sInd_g x1 (by omega)]; ring
+
+lemma prec_one_of {c : Vec n} (hK : G.InK c) (h0 : 1 ≤ c (G.g 0))
+    (hoff : ∀ u, ¬ G.IsG u → 1 ≤ c u) : G.Prec 1 c := by
+  rw [prec_iff_lamV]; intro v
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    rw [G.lamV_one_g hr]
+    split_ifs with h
+    · subst h; rw [G.lamV_g0]; exact h0
+    · exact (G.inK_iff_lamV c).1 hK _
+  · rw [G.lamV_one_off hv, G.lamV_off _ hv]; exact hoff v hv
+
+section Facts
+
+variable (hskew : IsSkew B) (hup : UpperLabelled B)
+include hskew hup
+
+lemma bV_lt {a u : Fin n} (h : a < u) : G.bV u a = 0 := by
+  by_cases hu : G.IsG u
+  · obtain ⟨r, hr, rfl⟩ := hu
+    rw [G.bV_g hr]
+    by_cases ha : G.IsG a
+    · obtain ⟨s, hs, rfl⟩ := ha
+      rw [G.w_g r hs, if_neg]
+      intro hrs
+      rcases hrs.lt_or_eq with h' | h'
+      · exact absurd h (not_lt.2 (G.g_lt hskew hup h' hs).le)
+      · subst h'; exact lt_irrefl _ h
+    · exact G.w_off r ha
+  · rw [G.bV_off hu]; simp [simple, Pi.single_apply, ne_of_lt h]
+
+lemma reach_g0 (v : Fin n) : Reach B (G.g 0) v := by
+  refine WellFoundedLT.induction (motive := fun v => Reach B (G.g 0) v) v (fun v ih => ?_)
+  rcases eq_or_ne v (G.g 0) with rfl | hv
+  · exact Relation.ReflTransGen.refl
+  · obtain ⟨j, hj⟩ := G.src v hv
+    exact Relation.ReflTransGen.tail (ih j (lt_of_pos hskew hup hj)) hj
+
+/-- `λ_a(Ψ x) ≥ -x_a + Σ_{a → j} b_aj x_j`. -/
+lemma lamV_psi_ge {x : Vec n} (hx : ∀ u, 0 ≤ x u) (hc : G.InK (psiM B *ᵥ x)) (a : Fin n) :
+    -x a + ∑ j ∈ Finset.univ.filter (a < ·), B a j * x j ≤ G.lamV (psiM B *ᵥ x) a := by
+  have hnn := InK.nonneg G hc
+  have hin := sum_in_nonneg hskew hup a hnn
+  by_cases ha : G.IsG a
+  · obtain ⟨r, hr, rfl⟩ := ha
+    rcases Nat.eq_zero_or_pos r with rfl | h0
+    · rw [G.lamV_g0, psi_rec]; linarith
+    · rw [G.lamV_gpos _ h0 hr]
+      have hprev := single_le_sum_in hskew hup (G.g_lt hskew hup (show r - 1 < r by omega) hr) hnn
+      have hB := G.arrow (r - 1) (by omega)
+      rw [show r - 1 + 1 = r by omega] at hB
+      have h0' := hnn (G.g (r - 1))
+      rw [psi_rec B x (G.g r)]; nlinarith
+  · rw [G.lamV_off _ ha, psi_rec]; linarith
+
+lemma psi_ge_in {x : Vec n} (hx : ∀ u, 0 ≤ x u) (hK : G.InK (psiM B *ᵥ x)) {j u : Fin n}
+    (hju : 0 < B j u) : -x u + (psiM B *ᵥ x) j ≤ (psiM B *ᵥ x) u := by
+  have hnn := InK.nonneg G hK
+  have h1 := single_le_sum_in hskew hup (lt_of_pos hskew hup hju) hnn
+  have h2 := sum_out_nonneg hskew hup u hx
+  have h3 := hnn j
+  rw [psi_rec B x u]; nlinarith
+
+lemma psi_ge_in_out {x : Vec n} (hx : ∀ u, 0 ≤ x u) (hK : G.InK (psiM B *ᵥ x)) {j u i : Fin n}
+    (hju : 0 < B j u) (hui : 0 < B u i) : -x u + (psiM B *ᵥ x) j + x i ≤ (psiM B *ᵥ x) u := by
+  have hnn := InK.nonneg G hK
+  have h1 := single_le_sum_in hskew hup (lt_of_pos hskew hup hju) hnn
+  have h2 := single_le_sum_out hskew hup (lt_of_pos hskew hup hui) hx
+  have h3 := hnn j
+  have h4 := hx i
+  rw [psi_rec B x u]; nlinarith
+
+/-- `b(a) ≼ Ψ z` when `z_a = 0` and `z_j ≥ 1` for an out-neighbour `j` of `a`. -/
+lemma prec_bV_psi {z : Vec n} (hz : ∀ u, 0 ≤ z u) (hc : G.InK (psiM B *ᵥ z)) {a j : Fin n}
+    (hza : z a = 0) (haj : 0 < B a j) (hzj : 1 ≤ z j) : G.Prec (G.bV a) (psiM B *ᵥ z) := by
+  rw [prec_iff_lamV]
+  intro v
+  rw [lamV_bV]
+  split_ifs with hv
+  · subst hv
+    have h1 := G.lamV_psi_ge hskew hup hz hc v
+    have h2 := single_le_sum_out hskew hup (lt_of_pos hskew hup haj) hz
+    rw [hza] at h1; nlinarith
+  · exact (G.inK_iff_lamV _).1 hc v
+
+/-- **`Ψ` reverses arrows**: `b(a) ≼ Ψ b(a')` for `a → a'`. -/
+theorem revQ {a a' : Fin n} (h : 0 < B a a') : G.Prec (G.bV a) (psiM B *ᵥ G.bV a') :=
+  G.prec_bV_psi hskew hup (G.bV_nonneg a') (G.psi_inK hskew hup (G.inK_bV a'))
+    (G.bV_lt hskew hup (lt_of_pos hskew hup h)) h (by rw [G.bV_self])
+
+lemma prec_comp {u z d : Vec n} {i j : ℕ} (h1 : G.Prec u (psiM B ^ i *ᵥ z))
+    (h2 : G.Prec d (psiM B ^ j *ᵥ u)) : G.Prec d (psiM B ^ (j + i) *ᵥ z) := by
+  have := G.psi_pow_prec hskew hup h1 j
+  rw [mulVec_mulVec, ← pow_add] at this
+  exact G.prec_trans h2 this
+
+lemma revQ_reach {a a' : Fin n} (h : Reach B a a') :
+    ∃ k, G.Prec (G.bV a) (psiM B ^ k *ᵥ G.bV a') := by
+  induction h with
+  | refl => exact ⟨0, by simpa using G.prec_refl _⟩
+  | tail _ hbc ih =>
+    obtain ⟨k, hk⟩ := ih
+    refine ⟨k + 1, G.prec_comp hskew hup (i := 1) ?_ hk⟩
+    rw [pow_one]; exact G.revQ hskew hup hbc
+
+lemma deg_out : ∑ x, B (G.g 0) x = ∑ j ∈ Finset.univ.filter (G.g 0 < ·), B (G.g 0) j := by
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (G.g 0 < ·)]
+  have : ∑ j ∈ Finset.univ.filter (fun j => ¬ G.g 0 < j), B (G.g 0) j = 0 := by
+    refine Finset.sum_eq_zero fun j hj => ?_
+    simp only [Finset.mem_filter, not_lt] at hj
+    rcases hj.2.lt_or_eq with h | h
+    · rw [hskew]
+      rcases (hup j (G.g 0) h).lt_or_eq with h' | h'
+      · exact absurd h' (G.no_in j)
+      · rw [← h', neg_zero]
+    · rw [h]; have := hskew (G.g 0) (G.g 0); omega
+  rw [this, add_zero]
+
+/-- **Lemma 4**: `m + b(g t) ≼ Ψ m` for the all-ones vector `m`. -/
+theorem lemma4 : G.Prec (1 + G.w G.t) (psiM B *ᵥ 1) := by
+  set c := psiM B *ᵥ (1 : Vec n) with hc
+  have hK : G.InK c := G.psi_inK hskew hup G.inK_one
+  have hnn := InK.nonneg G hK
+  have hrec : ∀ k, c k = -1 + ∑ j ∈ Finset.univ.filter (· < k), B j k * c j +
+      ∑ j ∈ Finset.univ.filter (k < ·), B k j := fun k => by
+    have := psi_rec B 1 k
+    simp only [Pi.one_apply, mul_one] at this
+    exact this
+  have hone : ∀ u, (0 : ℤ) ≤ (1 : Vec n) u := fun u => by simp
+  have hout0 : ∀ k, 0 ≤ ∑ j ∈ Finset.univ.filter (k < ·), B k j := fun k =>
+    Finset.sum_nonneg fun j hj => hup k j (Finset.mem_filter.1 hj).2
+  have key : ∀ k, 1 ≤ c k ∧ ∀ i, 0 < B k i → 2 ≤ c k := by
+    intro k
+    refine WellFoundedLT.induction (motive := fun k => 1 ≤ c k ∧ ∀ i, 0 < B k i → 2 ≤ c k) k
+      (fun k ih => ?_)
+    simp only at ih ⊢
+    have hin0 := sum_in_nonneg hskew hup k hnn
+    rcases eq_or_ne k (G.g 0) with rfl | hk
+    · have hdeg := G.deg
+      rw [G.deg_out hskew hup] at hdeg
+      have h := hrec (G.g 0)
+      exact ⟨by linarith, fun _ _ => by linarith⟩
+    · obtain ⟨j, hj⟩ := G.src k hk
+      have hjk := lt_of_pos hskew hup hj
+      have hcj := (ih j hjk).2 k hj
+      have h1 := single_le_sum_in hskew hup hjk hnn
+      have h := hrec k
+      have hB : 1 ≤ B j k := hj
+      have hprod : 2 ≤ B j k * c j := by nlinarith
+      have := hout0 k
+      refine ⟨by linarith, fun i hi => ?_⟩
+      have h2 := single_le_sum_out hskew hup (lt_of_pos hskew hup hi) hone
+      simp only [Pi.one_apply, mul_one] at h2
+      linarith
+  rw [prec_iff_lamV]; intro v
+  rw [G.lamV_add]
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    rw [G.lamV_one_g hr, G.lamV_w_g le_rfl hr]
+    by_cases h0 : r = 0
+    · subst h0
+      rw [if_pos rfl, if_neg (show ¬ (0 = G.t) by have := G.ht; omega), G.lamV_g0]
+      linarith [(key (G.g 0)).1]
+    · rw [G.lamV_gpos _ (by omega) hr, if_neg h0]
+      by_cases hrt : r = G.t
+      · rw [if_pos hrt, hrt]
+        have hBt : 0 < B (G.g (G.t - 1)) (G.g G.t) := by
+          have := G.arrow (G.t - 1) (by omega); rwa [show G.t - 1 + 1 = G.t by omega] at this
+        have hct1 := (key (G.g (G.t - 1))).2 _ hBt
+        have h := hrec (G.g G.t)
+        have := hout0 (G.g G.t)
+        have hlt : ∀ u, u < G.g G.t → 0 ≤ c u := fun u _ => hnn u
+        have hglt := G.g_lt hskew hup (show G.t - 1 < G.t by omega) le_rfl
+        rcases G.extra with ⟨_, h2⟩ | ⟨ht2, h0t⟩ | ⟨x1, x, hx1, -, hreach, hx, hxne⟩
+        · have hin := single_le_sum_in hskew hup hglt hnn
+          nlinarith
+        · have hne : G.g (G.t - 1) ≠ G.g 0 := fun e => by
+            have := G.inj _ _ (by omega) (Nat.zero_le _) e; omega
+          have hin := pair_le_sum_in hskew hup hglt (G.g_lt hskew hup (by omega) le_rfl) hne hlt
+          have hc0 := (key (G.g 0)).2 _ h0t
+          have hB0 : 1 ≤ B (G.g 0) (G.g G.t) := h0t
+          nlinarith
+        · have hxG := G.extra_not_isG hskew hup hx1 hreach hx hxne
+          have hne : G.g (G.t - 1) ≠ x := fun e => hxG (by rw [← e]; exact G.isG_g (by omega))
+          have hin := pair_le_sum_in hskew hup hglt (lt_of_pos hskew hup hx) hne hlt
+          have hcx := (key x).2 _ hx
+          have hBx : 1 ≤ B x (G.g G.t) := hx
+          nlinarith
+      · rw [if_neg hrt]
+        have := hK.2.2 (r - 1) (by omega); rw [show r - 1 + 1 = r by omega] at this; linarith
+  · rw [G.lamV_one_off hv, G.lamV_w_off hv, G.lamV_off _ hv]
+    linarith [(key v).1]
+
+/-- **Main case**: `m ≼ Ψ b(g 0)`. -/
+theorem main_case (hmain : 2 ≤ B (G.g 0) (G.g 1) ∨ (2 ≤ G.t ∧ 0 < B (G.g 0) (G.g G.t))) :
+    G.Prec 1 (psiM B *ᵥ G.w 0) := by
+  have hK : G.InK (psiM B *ᵥ G.w 0) := G.psi_inK hskew hup (G.inK_w 0)
+  have hnn := InK.nonneg G hK
+  have hw := G.w_nonneg 0
+  have hc0 : 1 ≤ (psiM B *ᵥ G.w 0) (G.g 0) := by
+    have hin := sum_in_nonneg hskew hup (G.g 0) hnn
+    rw [psi_rec, G.w0_g (Nat.zero_le _)]
+    rcases hmain with h | ⟨ht2, h0t⟩
+    · have h2 := single_le_sum_out hskew hup (G.g_lt hskew hup (show 0 < 1 by omega) G.ht) hw
+      rw [G.w0_g G.ht] at h2; linarith
+    · have hne : G.g 1 ≠ G.g G.t := fun e => by have := G.inj _ _ G.ht le_rfl e; omega
+      have h2 := pair_le_sum_out hskew hup (G.g_lt hskew hup (show 0 < 1 by omega) G.ht)
+        (G.g_lt hskew hup (show 0 < G.t by omega) le_rfl) hne hw
+      rw [G.w0_g G.ht, G.w0_g le_rfl] at h2
+      have hB1 : 0 < B (G.g 0) (G.g 1) := G.arrow 0 G.ht
+      linarith
+  have hoff : ∀ u, ¬ G.IsG u → 1 ≤ (psiM B *ᵥ G.w 0) u := by
+    intro u
+    refine WellFoundedLT.induction (motive := fun u => ¬ G.IsG u → 1 ≤ (psiM B *ᵥ G.w 0) u) u
+      (fun u ih => ?_)
+    simp only at ih ⊢
+    intro hu
+    obtain ⟨j, hj⟩ := G.src u (G.ne_g0_of_not_isG hu)
+    have hcj : 1 ≤ (psiM B *ᵥ G.w 0) j := by
+      by_cases hjG : G.IsG j
+      · obtain ⟨r, hr, rfl⟩ := hjG; exact hc0.trans (InK.ge_g0 G hK hr)
+      · exact ih j (lt_of_pos hskew hup hj) hjG
+    have := G.psi_ge_in hskew hup hw hK hj
+    rw [G.w_off 0 hu] at this; linarith
+  exact G.prec_one_of hK hc0 hoff
+
+lemma out_g0_off (hnm : ¬ (2 ≤ G.t ∧ 0 < B (G.g 0) (G.g G.t))) {z : Fin n}
+    (hz : 0 < B (G.g 0) z) (hz1 : z ≠ G.g 1) : ¬ G.IsG z := by
+  rintro ⟨s, hs, rfl⟩
+  rcases G.out_zero hskew hup hs hz with h | h
+  · exact hz1 (by rw [h])
+  · by_cases ht : 2 ≤ G.t
+    · exact hnm ⟨ht, by rw [← h]; exact hz⟩
+    · have h1 : G.t = 1 := by have := G.ht; omega
+      exact hz1 (by rw [h, h1])
+
+lemma link0 {x : Fin n} (hxG : ¬ G.IsG x) (hx : 0 < B x (G.g G.t)) :
+    G.Prec (G.bV x) (psiM B *ᵥ G.bV (G.g 0)) := by
+  rw [G.bV_g (Nat.zero_le _)]
+  exact G.prec_bV_psi hskew hup (G.w_nonneg 0) (G.psi_inK hskew hup (G.inK_w 0))
+    (G.w_off 0 hxG) hx (G.w0_g le_rfl).ge
+
+omit hskew hup in
+lemma simpleV_nonneg (s u : Fin n) : 0 ≤ simple s u := by
+  simp only [simple, Pi.single_apply]; split_ifs <;> norm_num
+
+lemma link1 {x1 y : Fin n} (hx1G : ¬ G.IsG x1) (hyG : ¬ G.IsG y) (hyx : y ≠ x1)
+    (hx1 : 0 < B (G.g 0) x1) (hy : 0 < B (G.g 0) y) :
+    G.Prec (G.bV y) (psiM B *ᵥ G.bV x1) := by
+  rw [G.bV_off hx1G]
+  have hK := G.inK_psi_simple hskew hup hx1G
+  have hnn := InK.nonneg G hK
+  have hs := simpleV_nonneg x1
+  have hc0 : 1 ≤ (psiM B *ᵥ simple x1) (G.g 0) := by
+    have hin := sum_in_nonneg hskew hup (G.g 0) hnn
+    have h2 := single_le_sum_out hskew hup (lt_of_pos hskew hup hx1) hs
+    have e1 : simple x1 x1 = 1 := by simp [simple]
+    have e2 : simple x1 (G.g 0) = 0 := by
+      simp [simple, Pi.single_apply, (G.ne_g0_of_not_isG hx1G).symm]
+    rw [e1] at h2
+    rw [psi_rec, e2]; linarith
+  have hcy := G.psi_ge_in hskew hup hs hK hy
+  have e3 : simple x1 y = 0 := by simp [simple, Pi.single_apply, hyx]
+  rw [e3] at hcy
+  rw [prec_iff_lamV]; intro v
+  rw [lamV_bV]
+  split_ifs with hv
+  · subst hv; rw [G.lamV_off _ hyG]; linarith
+  · exact (G.inK_iff_lamV _).1 hK v
+
+/-- **Non-main case (a)**: `b(g 0) + Σ_S e_v + b(g t) ≼ Ψ e_s`. -/
+theorem nonmain_a {x1 x s : Fin n} (hx1 : 0 < B (G.g 0) x1) (hreach : Reach B x1 x)
+    (hx : 0 < B x (G.g G.t)) (hxne : x ≠ G.g (G.t - 1)) (hsG : ¬ G.IsG s)
+    (hs : 0 < B (G.g 0) s) (hs1 : s = x1 → 2 ≤ B (G.g 0) x1) :
+    G.Prec (G.w 0 + G.w G.t + G.sInd x1) (psiM B *ᵥ simple s) := by
+  set c := psiM B *ᵥ simple s with hcdef
+  have hK : G.InK c := G.inK_psi_simple hskew hup hsG
+  have hnn := InK.nonneg G hK
+  have hx0 := simpleV_nonneg s
+  have hss : simple s s = 1 := by simp [simple]
+  have hsu : ∀ u, u ≠ s → simple s u = 0 := fun u hu => by simp [simple, Pi.single_apply, hu]
+  have hrec : ∀ k, c k = -simple s k + ∑ j ∈ Finset.univ.filter (· < k), B j k * c j +
+      ∑ j ∈ Finset.univ.filter (k < ·), B k j * simple s j := fun k => psi_rec B (simple s) k
+  have hs0 : s ≠ G.g 0 := G.ne_g0_of_not_isG hsG
+  have hc0 : B (G.g 0) s ≤ c (G.g 0) := by
+    have hin := sum_in_nonneg hskew hup (G.g 0) hnn
+    have h2 := single_le_sum_out hskew hup (lt_of_pos hskew hup hs) hx0
+    rw [hss] at h2
+    rw [hrec, hsu _ hs0.symm]; linarith
+  have hB0 : 1 ≤ B (G.g 0) s := hs
+  have hlt0 : ∀ v, Reach B x1 v → G.g 0 < v := fun v hv =>
+    (lt_of_pos hskew hup hx1).trans_le (reach_le hskew hup hv)
+  have hA : s = x1 → 1 ≤ c s := fun e => by
+    have hB := hs1 e
+    rw [← e] at hB
+    have hin := single_le_sum_in hskew hup (lt_of_pos hskew hup hs) hnn
+    have hout := sum_out_nonneg hskew hup s hx0
+    have hc2 : 2 ≤ c (G.g 0) := hB.trans hc0
+    have hprod : 4 ≤ B (G.g 0) s * c (G.g 0) := by nlinarith
+    rw [hrec, hss]; nlinarith
+  have hB' : ∀ j, G.g 0 ≠ j → 0 < B j s → 1 ≤ c j → 1 ≤ c s := fun j hne hjs hcj => by
+    have hin := pair_le_sum_in hskew hup (lt_of_pos hskew hup hs) (lt_of_pos hskew hup hjs) hne
+      (fun u _ => hnn u)
+    have hout := sum_out_nonneg hskew hup s hx0
+    have hBj : 1 ≤ B j s := hjs
+    have hp1 : 1 ≤ B (G.g 0) s * c (G.g 0) := by nlinarith
+    have hp2 : 1 ≤ B j s * c j := by nlinarith
+    rw [hrec, hss]; nlinarith
+  have hS : ∀ v, ¬ G.IsG v → Reach B x1 v → Reach B v (G.g G.t) → 1 ≤ c v := by
+    intro v
+    refine WellFoundedLT.induction (motive := fun v => ¬ G.IsG v → Reach B x1 v →
+      Reach B v (G.g G.t) → 1 ≤ c v) v (fun v ih => ?_)
+    simp only at ih ⊢
+    intro hvG h1 h2
+    have hpred : v ≠ x1 → ∃ j, Reach B x1 j ∧ 0 < B j v ∧ 1 ≤ c j := fun hne => by
+      obtain ⟨j, hj1, hjv⟩ : ∃ j, Reach B x1 j ∧ 0 < B j v := by
+        rcases Relation.ReflTransGen.cases_tail h1 with h | h
+        · exact absurd h hne
+        · exact h
+      refine ⟨j, hj1, hjv, ?_⟩
+      by_cases hjG : G.IsG j
+      · obtain ⟨r, hr, rfl⟩ := hjG
+        exact hB0.trans (hc0.trans (InK.ge_g0 G hK hr))
+      · exact ih j (lt_of_pos hskew hup hjv) hjG hj1 (Relation.ReflTransGen.head hjv h2)
+    by_cases hvs : v = s
+    · rw [hvs]
+      by_cases hsx1 : s = x1
+      · exact hA hsx1
+      · obtain ⟨j, hj1, hjv, hcj⟩ := hpred (hvs ▸ hsx1)
+        exact hB' j (ne_of_lt (hlt0 j hj1)) (by rw [← hvs]; exact hjv) hcj
+    · by_cases hvx1 : v = x1
+      · rw [hvx1]
+        have := G.psi_ge_in hskew hup hx0 hK hx1
+        rw [hsu x1 (fun e => hvs (hvx1.trans e))] at this; linarith
+      · obtain ⟨j, -, hjv, hcj⟩ := hpred hvx1
+        have := G.psi_ge_in hskew hup hx0 hK hjv
+        rw [hsu v hvs] at this; linarith
+  have hxG := G.extra_not_isG hskew hup hx1 hreach hx hxne
+  have hcx : 1 ≤ c x := hS x hxG hreach (Relation.ReflTransGen.single hx)
+  rw [prec_iff_lamV]; intro v
+  rw [G.lamV_add, G.lamV_add]
+  by_cases hv : G.IsG v
+  · obtain ⟨r, hr, rfl⟩ := hv
+    rw [G.lamV_sInd_g x1 hr, G.lamV_w_g (Nat.zero_le _) hr, G.lamV_w_g le_rfl hr]
+    by_cases h0 : r = 0
+    · subst h0
+      rw [if_pos rfl, if_neg (show ¬ (0 = G.t) by have := G.ht; omega), G.lamV_g0]
+      linarith
+    · rw [if_neg h0, G.lamV_gpos _ (by omega) hr]
+      by_cases hrt : r = G.t
+      · rw [if_pos hrt, hrt]
+        have hglt := G.g_lt hskew hup (show G.t - 1 < G.t by omega) le_rfl
+        have hne : G.g (G.t - 1) ≠ x := fun e => hxG (by rw [← e]; exact G.isG_g (by omega))
+        have hin := pair_le_sum_in hskew hup hglt (lt_of_pos hskew hup hx) hne (fun u _ => hnn u)
+        have hout := sum_out_nonneg hskew hup (G.g G.t) hx0
+        have hBt : 1 ≤ B (G.g (G.t - 1)) (G.g G.t) := by
+          have := G.arrow (G.t - 1) (by omega); rwa [show G.t - 1 + 1 = G.t by omega] at this
+        have hBx : 1 ≤ B x (G.g G.t) := hx
+        have h0' := hnn (G.g (G.t - 1))
+        have hsg : simple s (G.g G.t) = 0 :=
+          hsu _ (fun e => hsG (by rw [← e]; exact G.isG_g le_rfl))
+        rw [hrec (G.g G.t), hsg]; nlinarith
+      · rw [if_neg hrt]
+        have := hK.2.2 (r - 1) (by omega); rw [show r - 1 + 1 = r by omega] at this; linarith
+  · rw [G.lamV_w_off hv, G.lamV_w_off hv, G.lamV_off _ hv, G.lamV_off _ hv]
+    rcases G.sInd_cases x1 v with h | ⟨h, -, h1, h2⟩
+    · rw [h]; linarith [hnn v]
+    · rw [h]; linarith [hS v hv h1 h2]
+
+/-- **Non-main case (b)**: `m ≼ Ψ (b(g 0) + Σ_S e_v + b(g t))`. -/
+theorem nonmain_b {x1 x : Fin n} (hx1 : 0 < B (G.g 0) x1) (hx1G : ¬ G.IsG x1)
+    (hreach : Reach B x1 x) (hx : 0 < B x (G.g G.t)) :
+    G.Prec 1 (psiM B *ᵥ (G.w 0 + G.w G.t + G.sInd x1)) := by
+  set z := G.w 0 + G.w G.t + G.sInd x1 with hz
+  have hzK : G.InK z := G.inK_add (G.inK_add (G.inK_w 0) (G.inK_w G.t)) (G.inK_sInd x1)
+  have hz0 := InK.nonneg G hzK
+  have hK : G.InK (psiM B *ᵥ z) := G.psi_inK hskew hup hzK
+  have hnn := InK.nonneg G hK
+  have hzG : ∀ r, r ≤ G.t → 1 ≤ z (G.g r) := fun r hr => by
+    simp only [hz, Pi.add_apply, G.w0_g hr, G.sInd_g x1 hr]; linarith [G.w_nonneg G.t (G.g r)]
+  have hzoff : ∀ u, ¬ G.IsG u → z u = G.sInd x1 u := fun u hu => by
+    simp only [hz, Pi.add_apply, G.w_off 0 hu, G.w_off G.t hu]; ring
+  have hx1S : G.sInd x1 x1 = 1 := G.sInd_of hx1G Relation.ReflTransGen.refl (hreach.tail hx)
+  have hc0 : 1 ≤ (psiM B *ᵥ z) (G.g 0) := by
+    have hzg0 : z (G.g 0) = 1 := by
+      simp only [hz, Pi.add_apply, G.w0_g (Nat.zero_le _), G.w_g G.t (Nat.zero_le _),
+        G.sInd_g x1 (Nat.zero_le _)]
+      rw [if_neg (show ¬ (G.t ≤ 0) by have := G.ht; omega)]; ring
+    have hne : G.g 1 ≠ x1 := fun e => hx1G (by rw [← e]; exact G.isG_g G.ht)
+    have hin := sum_in_nonneg hskew hup (G.g 0) hnn
+    have h2 := pair_le_sum_out hskew hup (G.g_lt hskew hup (show 0 < 1 by omega) G.ht)
+      (lt_of_pos hskew hup hx1) hne hz0
+    have hB1 : 1 ≤ B (G.g 0) (G.g 1) := G.arrow 0 G.ht
+    have hBx : 1 ≤ B (G.g 0) x1 := hx1
+    have hz1 := hzG 1 G.ht
+    have hzx1 : z x1 = 1 := by rw [hzoff x1 hx1G, hx1S]
+    rw [hzx1] at h2
+    have hp : 1 ≤ B (G.g 0) (G.g 1) * z (G.g 1) := by nlinarith
+    rw [psi_rec, hzg0]; nlinarith
+  have hoff : ∀ u, ¬ G.IsG u → 1 ≤ (psiM B *ᵥ z) u := by
+    intro u
+    refine WellFoundedLT.induction (motive := fun u => ¬ G.IsG u → 1 ≤ (psiM B *ᵥ z) u) u
+      (fun u ih => ?_)
+    simp only at ih ⊢
+    intro hu
+    obtain ⟨j, hj⟩ := G.src u (G.ne_g0_of_not_isG hu)
+    have hcj : 1 ≤ (psiM B *ᵥ z) j := by
+      by_cases hjG : G.IsG j
+      · obtain ⟨r, hr, rfl⟩ := hjG; exact hc0.trans (InK.ge_g0 G hK hr)
+      · exact ih j (lt_of_pos hskew hup hj) hjG
+    rcases G.sInd_cases x1 u with h | ⟨h, -, h1, h2⟩
+    · have := G.psi_ge_in hskew hup hz0 hK hj
+      rw [hzoff u hu, h] at this; linarith
+    · obtain ⟨y, hy, hyt⟩ : ∃ y, 0 < B u y ∧ Reach B y (G.g G.t) := by
+        rcases Relation.ReflTransGen.cases_head h2 with e | e
+        · exact (hu (by rw [e]; exact G.isG_g le_rfl)).elim
+        · exact e
+      have hzy : 1 ≤ z y := by
+        by_cases hyG : G.IsG y
+        · obtain ⟨r, hr, rfl⟩ := hyG; exact hzG r hr
+        · rw [hzoff y hyG, G.sInd_of hyG (h1.tail hy) hyt]
+      have := G.psi_ge_in_out hskew hup hz0 hK hj hy
+      rw [hzoff u hu, h] at this; linarith
+  exact G.prec_one_of hK hc0 hoff
+
+/-- A vertex `s` with `m ≼ Ψ^j b(s)` that is reached from `g 0`. -/
+theorem exists_special : ∃ s : Fin n, ∃ j k : ℕ, G.Prec 1 (psiM B ^ j *ᵥ G.bV s) ∧
+    G.Prec (G.bV s) (psiM B ^ k *ᵥ G.bV (G.g 0)) := by
+  by_cases hmain : 2 ≤ B (G.g 0) (G.g 1) ∨ (2 ≤ G.t ∧ 0 < B (G.g 0) (G.g G.t))
+  · refine ⟨G.g 0, 1, 0, ?_, ?_⟩
+    · rw [pow_one, G.bV_g (Nat.zero_le _)]; exact G.main_case hskew hup hmain
+    · rw [pow_zero, one_mulVec]; exact G.prec_refl _
+  rw [not_or] at hmain
+  obtain ⟨hB1, hnm⟩ := hmain
+  obtain ⟨x1, x, hx1, hx1ne, hreach, hx, hxne⟩ : ∃ x1 x, 0 < B (G.g 0) x1 ∧ x1 ≠ G.g 1 ∧
+      Reach B x1 x ∧ 0 < B x (G.g G.t) ∧ x ≠ G.g (G.t - 1) := by
+    rcases G.extra with h | h | h
+    · exact absurd h.1 hB1
+    · exact absurd h hnm
+    · exact h
+  have hx1G := G.out_g0_off hskew hup hnm hx1 hx1ne
+  have hxG := G.extra_not_isG hskew hup hx1 hreach hx hxne
+  obtain ⟨k1, hk1⟩ := G.revQ_reach hskew hup hreach
+  have hl0 : G.Prec (G.bV x) (psiM B ^ 1 *ᵥ G.bV (G.g 0)) := by
+    rw [pow_one]; exact G.link0 hskew hup hxG hx
+  have hpath : G.Prec (G.bV x1) (psiM B ^ (k1 + 1) *ᵥ G.bV (G.g 0)) :=
+    G.prec_comp hskew hup hl0 hk1
+  have hfin : ∀ s, ¬ G.IsG s → 0 < B (G.g 0) s → (s = x1 → 2 ≤ B (G.g 0) x1) →
+      G.Prec 1 (psiM B ^ (1 + 1) *ᵥ G.bV s) := by
+    intro s hsG hs hs1
+    rw [G.bV_off hsG]
+    have ha : G.Prec (G.w 0 + G.w G.t + G.sInd x1) (psiM B ^ 1 *ᵥ simple s) := by
+      rw [pow_one]; exact G.nonmain_a hskew hup hx1 hreach hx hxne hsG hs hs1
+    have hb : G.Prec 1 (psiM B ^ 1 *ᵥ (G.w 0 + G.w G.t + G.sInd x1)) := by
+      rw [pow_one]; exact G.nonmain_b hskew hup hx1 hx1G hreach hx
+    exact G.prec_comp hskew hup ha hb
+  by_cases h2 : 2 ≤ B (G.g 0) x1
+  · exact ⟨x1, 1 + 1, k1 + 1, hfin x1 hx1G hx1 (fun _ => h2), hpath⟩
+  · obtain ⟨y, hy1, hyx, hy⟩ : ∃ y, y ≠ G.g 1 ∧ y ≠ x1 ∧ 0 < B (G.g 0) y := by
+      by_contra hc
+      push_neg at hc
+      have hdeg := G.deg
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (G.g 1)),
+        ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hx1ne, Finset.mem_univ x1⟩)] at hdeg
+      have hrest : ∑ y ∈ (Finset.univ.erase (G.g 1)).erase x1, B (G.g 0) y ≤ 0 :=
+        Finset.sum_nonpos fun y hy => by
+          simp only [Finset.mem_erase] at hy
+          exact hc y hy.2.1 hy.1
+      omega
+    have hyG := G.out_g0_off hskew hup hnm hy hy1
+    have hl1 : G.Prec (G.bV y) (psiM B ^ 1 *ᵥ G.bV x1) := by
+      rw [pow_one]; exact G.link1 hskew hup hx1G hyG hyx hx1 hy
+    exact ⟨y, 1 + 1, 1 + (k1 + 1), hfin y hyG hy (fun h => absurd h hyx),
+      G.prec_comp hskew hup hpath hl1⟩
+
+lemma persist {z : Vec n} {a : ℕ} (h : G.Prec 1 (psiM B ^ a *ᵥ z)) (b : ℕ) :
+    G.Prec 1 (psiM B ^ (b + a) *ᵥ z) := by
+  have h1 : G.Prec 1 (psiM B ^ 1 *ᵥ 1) := by
+    rw [pow_one]
+    refine G.prec_trans ?_ (G.lemma4 hskew hup)
+    simpa [Prec] using G.inK_w G.t
+  induction b with
+  | zero => simpa using h
+  | succ b ih =>
+    have := G.prec_comp hskew hup ih h1
+    rwa [show 1 + (b + a) = b + 1 + a by ring] at this
+
+lemma prec_tail (j : ℕ) (hj : j ≤ G.t) :
+    G.Prec (1 + ∑ i ∈ Finset.range j, G.w (G.t - i)) (psiM B ^ j *ᵥ 1) := by
+  induction j with
+  | zero => simpa using G.prec_refl 1
+  | succ j ih =>
+    have h1 := G.psi_prec hskew hup (ih (by omega))
+    rw [mulVec_mulVec, ← pow_succ'] at h1
+    refine G.prec_trans ?_ h1
+    rw [mulVec_add, mulVec_sum, Finset.sum_range_succ', Nat.sub_zero]
+    have h3 : G.Prec (∑ i ∈ Finset.range j, G.w (G.t - (i + 1)))
+        (∑ i ∈ Finset.range j, psiM B *ᵥ G.w (G.t - i)) := G.prec_sum _ fun i hi => by
+      have hi' := Finset.mem_range.1 hi
+      have := G.revQ hskew hup (G.arrow (G.t - (i + 1)) (by omega))
+      have e : G.t - (i + 1) + 1 = G.t - i := by omega
+      rwa [e, G.bV_g (r := G.t - (i + 1)) (by omega), G.bV_g (r := G.t - i) (by omega)] at this
+    rw [show (1 : Vec n) + (∑ i ∈ Finset.range j, G.w (G.t - (i + 1)) + G.w G.t) =
+      (1 + G.w G.t) + ∑ i ∈ Finset.range j, G.w (G.t - (i + 1)) by abel]
+    exact G.prec_add (G.lemma4 hskew hup) h3
+
+omit hskew hup in
+lemma lamV_top_ge (a : Fin n) : 1 ≤ G.lamV (1 + ∑ i ∈ Finset.range G.t, G.w (G.t - i)) a := by
+  rw [G.lamV_add, G.lamV_sum]
+  have hnn : ∀ i ∈ Finset.range G.t, 0 ≤ G.lamV (G.w (G.t - i)) a := fun i _ => by
+    rw [G.lamV_w (by omega)]; split_ifs <;> norm_num
+  by_cases ha : G.IsG a
+  · obtain ⟨r, hr, rfl⟩ := ha
+    rcases Nat.eq_zero_or_pos r with rfl | h0
+    · rw [G.lamV_one_g (Nat.zero_le _), if_pos rfl]; linarith [Finset.sum_nonneg hnn]
+    · have h1 : G.lamV (G.w (G.t - (G.t - r))) (G.g r) = 1 := by
+        rw [show G.t - (G.t - r) = r by omega, G.lamV_w_g hr hr, if_pos rfl]
+      have h2 := Finset.single_le_sum (f := fun i => G.lamV (G.w (G.t - i)) (G.g r)) hnn
+        (Finset.mem_range.2 (show G.t - r < G.t by omega))
+      have h3 : G.lamV 1 (G.g r) = 0 := by rw [G.lamV_one_g hr, if_neg (by omega)]
+      simp only at h2
+      linarith
+  · rw [G.lamV_one_off ha]; linarith [Finset.sum_nonneg hnn]
+
+theorem prec_all : ∃ N, 1 ≤ N ∧ ∀ u a, 1 ≤ G.lamV (psiM B ^ N *ᵥ G.bV u) a := by
+  obtain ⟨s, j, k, hs1, hs2⟩ := G.exists_special hskew hup
+  have hv : ∀ u, ∃ K, G.Prec 1 (psiM B ^ K *ᵥ G.bV u) := fun u => by
+    obtain ⟨ku, hku⟩ := G.revQ_reach hskew hup (G.reach_g0 hskew hup u)
+    exact ⟨j + (k + ku), G.prec_comp hskew hup (G.prec_comp hskew hup hku hs2) hs1⟩
+  choose K hK using hv
+  have hN0 : ∀ u, G.Prec 1 (psiM B ^ (∑ v, K v) *ᵥ G.bV u) := fun u => by
+    have hle : K u ≤ ∑ v, K v :=
+      Finset.single_le_sum (f := K) (fun _ _ => Nat.zero_le _) (Finset.mem_univ u)
+    have := G.persist hskew hup (hK u) ((∑ v, K v) - K u)
+    rwa [Nat.sub_add_cancel hle] at this
+  refine ⟨G.t + ∑ v, K v, by have := G.ht; omega, fun u a => ?_⟩
+  have h := G.prec_comp hskew hup (hN0 u) (G.prec_tail hskew hup G.t le_rfl)
+  exact (G.lamV_top_ge a).trans ((G.prec_iff_lamV _ _).1 h a)
+
+/-- **Proposition 3**: the matrix of `Ψ` in the basis `b` is primitive. -/
+theorem primitive : ∃ N, 1 ≤ N ∧ ∀ a u, 0 < ((G.Lm * psiM B * G.Pm) ^ N) a u := by
+  obtain ⟨N, hN, h⟩ := G.prec_all hskew hup
+  refine ⟨N, hN, fun a u => ?_⟩
+  rw [G.Lm_psi_pow, G.Lm_mul_mul_Pm_apply]
+  linarith [h u a]
+
+/-- **Proposition 2** (matrix form): the matrix of `Ψ` in the basis `b` is nonnegative. -/
+theorem nonneg_M (a u : Fin n) : 0 ≤ (G.Lm * psiM B * G.Pm) a u := by
+  rw [G.Lm_mul_mul_Pm_apply]
+  exact (G.inK_iff_lamV _).1 (G.psi_inK hskew hup (G.inK_bV u)) a
+
+end Facts
+
+end Grip
+
 end QuiverMutation
