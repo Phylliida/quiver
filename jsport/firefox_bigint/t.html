@@ -1,0 +1,11 @@
+<!doctype html><html><body style="font:20px monospace;background:#fff"><pre id="o"></pre>
+<script src="mutationAcyclic.js"></script>
+<script>
+const out = []; const T = (name, f) => { try { const r = f(); out.push(name + ': ok (' + r + ')'); } catch (e) { out.push(name + ': ' + e.constructor.name + ': ' + e.message); } };
+T('2n**1000000n', () => (2n ** 1000000n).toString(2).length + ' bits');
+T('2n**1100000n', () => (2n ** 1100000n).toString(2).length + ' bits');
+T('2n**2000000n', () => (2n ** 2000000n).toString(2).length + ' bits');
+const MA = window.MutationAcyclic;
+for (const n of [12, 14, 15, 16, 20]) T('uniformCaps(' + n + ', 2)', () => MA.uniformCaps(n, 2n)[0].toString(2).length + ' bits');
+document.getElementById('o').textContent = out.join('\n');
+</script></body></html>

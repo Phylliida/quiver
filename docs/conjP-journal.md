@@ -139,3 +139,10 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - LAUNCHED (user request): moonshot "accel" agent — prove a poly(n, log beta) accelerated descent (thick-thin, rank-2
   acceleration, rank 3 first via BBH, bit sizes, NO-input consequence). Works in docs/moonshots/accel/ (NOTES.md,
   report under '## REPORT'); no solver/writeup changes.
+- FIXED (user report: "number too big for BigInt" on the web with big quivers): Firefox caps BigInt at 2^20 bits
+  ("RangeError: BigInt is too large to allocate"; V8 allows ~2^30). The JS computed the uniform caps eagerly
+  (837k bits at n = 15, > 2^20 from n = 16), so every JS decision that reached the descents failed at n >= 16 in
+  Firefox. Fix (phylliida repo, uncommitted): lazy `Caps` class mirroring Rust (rigorous log2 lower bounds, exact
+  caps only on demand). Parity with Python unchanged on 11 sets; Firefox: n = 16..24 now YES in 0.1-0.4 s.
+  Remaining Firefox exposure only off the SELECT path ('all' mode, fallback): Schur-Cohn (~2^n bits) and gelfand
+  (2^(P pw) shifts). Test: jsport/firefox_bigint/run_firefox.sh.
