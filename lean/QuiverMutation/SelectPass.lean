@@ -1,5 +1,6 @@
 import QuiverMutation.FuKeller
 import QuiverMutation.AnyClass
+import QuiverMutation.PerronFlip
 
 /-!
 # Theorem `select`: a passing class has a one-signed Perron vector (writeup `sec:select`)
@@ -499,5 +500,92 @@ theorem select_pass (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConn
     nlinarith [mul_pos hk hρ]
 
 end DerivedModel
+
+lemma compV_eq_companionAt (B : Mat n) (o : Equiv.Perm (Fin n)) (x y : Fin n) :
+    compV B o x y = companionAt B o (o.symm x) (o.symm y) := by
+  simp only [compV, companionAt, companion, relabel_apply, Equiv.apply_symm_apply, opos]
+  by_cases hxy : x = y
+  · subst hxy; simp
+  · rw [if_neg hxy, if_neg (fun h => hxy (o.symm.injective h))]
+    by_cases hlt : (o.symm x : ℕ) < o.symm y
+    · rw [if_pos hlt, if_pos (Fin.lt_def.2 hlt)]
+    · rw [if_neg hlt, if_neg (fun h => hlt (Fin.lt_def.1 h))]
+
+/-- The Perron vector of the algorithm (`χ_U(z, -) = λ₊`, positions) is a Perron vector of the
+class for `μ = ρ` in the sense of `PerronFlip.lean` (vertices). -/
+theorem isPerronVec_of_chi {B' : Mat n} {o : Equiv.Perm (Fin n)} {μ : ℝ} {lp z : Fin n → ℝ}
+    (heig : ∀ v : Fin n → ℝ, lp ⬝ᵥ (toReal (reflProd (companionAt B' o + (companionAt B' o)ᵀ)
+      simple) *ᵥ v) = μ * (lp ⬝ᵥ v))
+    (hz : ∀ v : Fin n → ℝ, chiR (companionAt B' o) z v = lp ⬝ᵥ v) :
+    IsPerronVec B' o μ (fun x => z (o.symm x)) := by
+  set U := companionAt B' o
+  have hU : IsUnitri U := companion_isUnitri _
+  set c := reflProd (U + Uᵀ) simple
+  have hUc : toReal U * toReal c = -(toReal U)ᵀ := by
+    rw [← toReal_mul, mul_reflProd_simple hU, toReal_neg, toReal_transpose]
+  -- `(U + μ Uᵀ) z = 0`
+  have hker : ∀ a, ∑ b, ((U a b : ℝ) + μ * U b a) * z b = 0 := by
+    intro a
+    have h1 := heig (Pi.single a 1)
+    rw [← hz, ← hz] at h1
+    simp only [chiR] at h1
+    rw [mulVec_mulVec, hUc] at h1
+    simp only [mulVec, dotProduct, neg_apply, transpose_apply, Pi.single_apply, mul_ite, mul_one,
+      mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h1
+    have h2 : ∑ b, ((U a b : ℝ) + μ * U b a) * z b =
+        ∑ b, z b * (U a b : ℝ) + μ * ∑ b, z b * (U b a : ℝ) := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun b _ => by ring
+    rw [h2]
+    simp only [toReal, map_apply, Int.coe_castRingHom] at h1
+    have h3 : ∑ x, z x * -((U a x : ℤ) : ℝ) = -∑ x, z x * ((U a x : ℤ) : ℝ) := by
+      rw [← Finset.sum_neg_distrib]; exact Finset.sum_congr rfl fun x _ => by ring
+    rw [h3] at h1
+    linarith
+  intro x
+  rw [show (∑ y, ((compV B' o x y : ℝ) + μ * compV B' o y x) * z (o.symm y)) =
+      ∑ b, ((U (o.symm x) b : ℝ) + μ * U b (o.symm x)) * z b from by
+    rw [← Equiv.sum_comp o]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    simp only [compV_eq_companionAt, Equiv.symm_apply_apply, U]]
+  exact hker _
+
+/-- **Theorem `select`**(a), uniqueness: two orders with the same winding numbers (e.g. two orders
+of `Λ(B')`) that both pass the `λ₊` test induce the same orientation (are in the same class),
+provided the Perron vectors of one of them form a line (`ρ` is a simple eigenvalue). -/
+theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (hskew : IsSkew B0)
+    (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
+    (i0 : Fin (m + 1)) (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))}
+    (hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w → wind B' o1 w = wind B' o2 w)
+    {L1 L2 : Mat (m + 1)} (hL1 : IsTransport B0 (companionAt B' o1) L1)
+    (hL2 : IsTransport B0 (companionAt B' o2) L2) {κ1 κ2 : ℝ} (hκ1 : κ1 ≠ 0) (hκ2 : κ2 ≠ 0)
+    {lp1 lp2 z1 z2 : Fin (m + 1) → ℝ}
+    (hlp1 : ∀ v : Fin (m + 1) → ℝ, lp1 ⬝ᵥ v = κ1 * (ellP sd ⬝ᵥ (toReal L1 *ᵥ v)))
+    (hlp2 : ∀ v : Fin (m + 1) → ℝ, lp2 ⬝ᵥ v = κ2 * (ellP sd ⬝ᵥ (toReal L2 *ᵥ v)))
+    (heig1 : ∀ v : Fin (m + 1) → ℝ, lp1 ⬝ᵥ (toReal (reflProd (companionAt B' o1 +
+      (companionAt B' o1)ᵀ) simple) *ᵥ v) = sd.ρ * (lp1 ⬝ᵥ v))
+    (heig2 : ∀ v : Fin (m + 1) → ℝ, lp2 ⬝ᵥ (toReal (reflProd (companionAt B' o2 +
+      (companionAt B' o2)ᵀ) simple) *ᵥ v) = sd.ρ * (lp2 ⬝ᵥ v))
+    (hne1 : ∀ a, lp1 a ≠ 0) (hne2 : ∀ a, lp2 a ≠ 0) {g1 g2 : ℤ} (hg1 : g1 = 1 ∨ g1 = -1)
+    (hg2 : g2 = 1 ∨ g2 = -1)
+    (hst1 : StOk (companionAt B' o1) (fun a => g1 * (if 0 < lp1 a then 1 else -1)))
+    (hst2 : StOk (companionAt B' o2) (fun a => g2 * (if 0 < lp2 a then 1 else -1)))
+    (hz1 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o1) z1 v = lp1 ⬝ᵥ v)
+    (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v)
+    (hline : ∀ y, IsPerronVec B' o2 sd.ρ y → ∃ c : ℝ, y = c • fun x => z2 (o2.symm x)) :
+    SameOr B' o1 o2 := by
+  have p1 := D.select_pass hskew hup hconn hwild sd i0 hL1 hκ1 hlp1 hne1 hg1 hst1 hz1
+  have p2 := D.select_pass hskew hup hconn hwild sd i0 hL2 hκ2 hlp2 hne2 hg2 hst2 hz2
+  have hP1 := (isPerronVec_of_chi heig1 hz1).smul (g1 : ℝ)
+  have hP2 := (isPerronVec_of_chi heig2 hz2).smul (g2 : ℝ)
+  have hgg2 : (g2 : ℝ) * g2 = 1 := by rcases hg2 with h | h <;> rw [h] <;> norm_num
+  refine perron_unique (z' := (g2 : ℝ) • fun x => z2 (o2.symm x)) hB' hw
+    (by linarith [sd.one_lt]) hP1 (fun x => by simpa using p1 (o1.symm x))
+    (fun y hy => ?_) (fun x => by simpa using p2 (o2.symm x))
+  obtain ⟨c, hc⟩ := hline y hy
+  refine ⟨c * g2, ?_⟩
+  rw [hc]; funext x; simp only [Pi.smul_apply, smul_eq_mul]
+  rw [show c * (g2 : ℝ) * ((g2 : ℝ) * z2 (o2.symm x)) = c * ((g2 : ℝ) * g2) * z2 (o2.symm x) by
+    ring, hgg2, mul_one]
 
 end QuiverMutation

@@ -1577,3 +1577,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - SelectPass helpers compile (coxPow_natCast_eq, ellP_coxPow_neg, tobj_mod_le, pF_cls_neg, cls_tau_symm). Writing select_pass skeleton (conclusion: ∀ a, 0 < g * z a).
 - select_pass: hdual/hduniq/hVsign filled. Filling deep m, hdseed, hpd, hzd.
 - select_pass PROVED (SelectPass.lean; axioms fuKeller, preinj_limit, speyerThomas). Committing. Next: bridge position-indexed z to vertex-indexed IsPerronVec; corollary: at most one class passes.
+- isPerronVec_of_chi (bridge) + select_unique (at most one class passes λ+; axioms fuKeller, preinj_limit, speyerThomas) BUILT. Committing.
