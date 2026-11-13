@@ -1,4 +1,4 @@
-import QuiverMutation.FuKeller
+import QuiverMutation.ClusterCat
 import QuiverMutation.AnyClass
 import QuiverMutation.PerronFlip
 
@@ -214,10 +214,10 @@ lemma cls_tau_symm (hskew : IsSkew B0) (hup : UpperLabelled B0) (X : D.Obj) :
 include D in
 /-- **Theorem `select`**, passing implies one-signed. If the class of `o` passes the `λ₊` test
 with sign `g` (`λ₊` has no zero entry and `StOk(U, g·sgn λ₊)`), then its Perron vector `z`
-(`χ_U(z, -) = λ₊`) satisfies `g z_a > 0` for all `a`. Uses the weak form of Lemma D (axiom
-`fuKeller`) and not Theorem M. -/
-theorem select_pass (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
-    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
+(`χ_U(z, -) = λ₊`) satisfies `g z_a > 0` for all `a`. Uses Lemma D (`ClusterModel.lemmaD`) and not
+Theorem M. -/
+theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
     {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L) {κ : ℝ}
     (hκ : κ ≠ 0) {lp : Fin n → ℝ} (hlp : ∀ v : Fin n → ℝ, lp ⬝ᵥ v = κ * (ellP sd ⬝ᵥ (toReal L *ᵥ v)))
     (hne : ∀ a, lp a ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
@@ -433,31 +433,31 @@ theorem select_pass (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConn
         sd.ρ ^ k * ev (pF sd) (coxPow (companion_isUnitri B0) (-(k : ℤ)) *ᵥ y) := by
       intro k y; simp only [pF, ev_neg_fun]; rw [ellP_coxPow_neg hskew hup sd k y]; ring
     have hpos : 0 < ev (pF sd) (dvec B0 ks (ℓ a)) := by
-      rcases lemmaD_weak hskew hup D ks (ℓ a) with ⟨i, hi⟩ | ⟨N, hN, hrig, hX⟩
+      set T := (ctOf C.complement ks).1 (ℓ a) with hTdef
+      have hfd : D.IsFD T := ctOf_fd C ks (ℓ a)
+      rw [C.lemmaD, ev_neg, neg_pos]
+      by_cases hT : ∃ x, T = D.tobj x
       · exfalso
-        have hda : d a = -(g' • D.cls (D.tobj (-(m : ℤ), i))) := by
-          rw [hdseed a, hi, D.cls_P, D.cls_tobj hskew hup]
-          simp only [tclass, mulVec_neg, smul_neg, hΨdef]
-        obtain ⟨h1, h2⟩ := hmdepth a (-(m : ℤ), i) le_rfl
+        obtain ⟨x, hx⟩ := hT
+        have hmod : D.IsMod T := by
+          rcases hfd with h | ⟨i, hi⟩
+          · exact h
+          · exfalso; rw [hx] at hi
+            exact D.tobj_ne_sh_tobj x (0, i) (by rw [hi]; simp [tobj])
+        have hx1 := D.tobj_mod_le (hx ▸ hmod)
+        have hda : d a = -(g' • D.cls (D.tobj (-(m : ℤ) + x.1, x.2))) := by
+          rw [hdseed a, C.lemmaD, ← hTdef, hx, D.cls_tobj hskew hup, D.cls_tobj hskew hup,
+            mulVec_neg, coxPow_mulVec_tclass, smul_neg]
+        obtain ⟨h1, h2⟩ := hmdepth a (-(m : ℤ) + x.1, x.2) (by simp only; omega)
         rcases hg' with h | h <;> rw [h] at hda <;> simp only [one_smul, neg_smul, neg_neg] at hda
         · exact h2 hda
         · exact h1 hda
-      · have hnt : ∀ x, N ≠ D.tobj x := by
-          intro x hx
-          have hx1 := D.tobj_mod_le (hx ▸ hN)
-          have hda : d a = -(g' • D.cls (D.tobj (-(m : ℤ) + (-1 + x.1), x.2))) := by
-            rw [hdseed a, hX, D.cls_tau_symm hskew hup, hx, D.cls_tobj hskew hup,
-              D.cls_tobj hskew hup, coxPow_mulVec_tclass, mulVec_neg, coxPow_mulVec_tclass,
-              smul_neg]
-          obtain ⟨h1, h2⟩ := hmdepth a (-(m : ℤ) + (-1 + x.1), x.2) (by simp only; omega)
-          rcases hg' with h | h <;> rw [h] at hda <;> simp only [one_smul, neg_smul, neg_neg] at hda
-          · exact h2 hda
-          · exact h1 hda
-        have hp := D.pF_cls_neg hskew hup hconn hwild sd i0 hN hnt
-        have e3 := e2 1 (D.cls N)
-        rw [hX, ev_neg, D.cls_tau_symm hskew hup]
-        simp only [Nat.cast_one, pow_one] at e3
-        nlinarith
+      · push Not at hT
+        rcases hfd with hmod | ⟨i, hi⟩
+        · exact D.pF_cls_neg hskew hup hconn hwild sd i0 hmod hT
+        · rw [← hTdef, hi, D.cls_sh, ev_neg, neg_lt_zero]
+          have := D.pv_tobj_pos sd hskew hup (0, i)
+          simpa [pv, tobj] using this
     rw [e1]
     have := e2 m (dvec B0 ks (ℓ a))
     nlinarith
@@ -553,7 +553,8 @@ theorem isPerronVec_of_chi {B' : Mat n} {o : Equiv.Perm (Fin n)} {μ : ℝ} {lp 
 /-- **Theorem `select`**(a), uniqueness: two orders with the same winding numbers (e.g. two orders
 of `Λ(B')`) that both pass the `λ₊` test induce the same orientation (are in the same class),
 provided the Perron vectors of one of them form a line (`ρ` is a simple eigenvalue). -/
-theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (hskew : IsSkew B0)
+theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
+    (hskew : IsSkew B0)
     (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
     (i0 : Fin (m + 1)) (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))}
     (hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w → wind B' o1 w = wind B' o2 w)
@@ -574,8 +575,8 @@ theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (hsk
     (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v)
     (hline : ∀ y, IsPerronVec B' o2 sd.ρ y → ∃ c : ℝ, y = c • fun x => z2 (o2.symm x)) :
     SameOr B' o1 o2 := by
-  have p1 := D.select_pass hskew hup hconn hwild sd i0 hL1 hκ1 hlp1 hne1 hg1 hst1 hz1
-  have p2 := D.select_pass hskew hup hconn hwild sd i0 hL2 hκ2 hlp2 hne2 hg2 hst2 hz2
+  have p1 := D.select_pass C hskew hup hconn hwild sd i0 hL1 hκ1 hlp1 hne1 hg1 hst1 hz1
+  have p2 := D.select_pass C hskew hup hconn hwild sd i0 hL2 hκ2 hlp2 hne2 hg2 hst2 hz2
   have hP1 := (isPerronVec_of_chi heig1 hz1).smul (g1 : ℝ)
   have hP2 := (isPerronVec_of_chi heig2 hz2).smul (g2 : ℝ)
   have hgg2 : (g2 : ℝ) * g2 = 1 := by rcases hg2 with h | h <;> rw [h] <;> norm_num

@@ -53,8 +53,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
 | `DerivedModel.lemR1` | Lemma `R1` (obtuse ends are slice chambers) | literature |
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
-| `lemmaD_weak` | Lemma D, weak form (`d^t_k = -[P_i]` or `-[τ⁻¹N]`) | `fuKeller` |
-| `DerivedModel.select_pass`, `select_unique` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | literature (incl. `fuKeller`), no Theorem M |
+| `DerivedModel.select_pass`, `select_unique` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | literature, with a `ClusterModel` hypothesis (Lemma D), no Theorem M |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -73,7 +72,8 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Trace.lean`: Lemma `trace`.
 * `LowerBound.lean`: Proposition `lowerbound` (explicit eigenvectors in `ℚ(√2)`, combinatorial descent analysis).
 * `GMat.lean`: `G`-matrices (NZ recursion), [NZ, Thm 1.2], the dual basis of the `c`-vectors.
-* `FuKeller.lean`: the axiom `fuKeller` and Lemma D (weak form).
+* `FuKeller.lean`: `g`-vectors and the dual basis of the `c`-vectors.
+* `ClusterCat.lean`: the cluster category (lifts, `Ext¹_C`, cluster-tilting objects, mutation), the structure `ClusterModel` (incl. Lemma D) and the axiom `clusterModel_exists`.
 * `SelectPass.lean`: Lemma `seedframe` (⇐), Theorem `select` (passing ⇒ one-signed, uniqueness).
 * `PerronFlip.lean`: Lemmas `zflip` and `perronrule` (Perron vectors under flips, the Perron rule).
 * `WindingOrder.lean`: Proposition `windingorder`, step (3).

@@ -76,6 +76,7 @@ import QuiverMutation.WindingOrder
 import QuiverMutation.R1
 import QuiverMutation.GMat
 import QuiverMutation.FuKeller
+import QuiverMutation.ClusterCat
 import QuiverMutation.SelectPass
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound
