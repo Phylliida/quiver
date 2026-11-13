@@ -1578,3 +1578,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - select_pass: hdual/hduniq/hVsign filled. Filling deep m, hdseed, hpd, hzd.
 - select_pass PROVED (SelectPass.lean; axioms fuKeller, preinj_limit, speyerThomas). Committing. Next: bridge position-indexed z to vertex-indexed IsPerronVec; corollary: at most one class passes.
 - isPerronVec_of_chi (bridge) + select_unique (at most one class passes λ+; axioms fuKeller, preinj_limit, speyerThomas) BUILT. Committing.
+- STOP POINT: report to user. Open design question: strong Lemma D axiom package (CT objects T_ks with d = -[T], mutation compatibility, re-rooting by sink/source rounds = tau-shift of CT objects with lifts to the fundamental domain) for existence half of thm:select, perronNO, tau-shift. Alternative: NZ Prop 1.4 (left-end/change-of-root formula) is provable combinatorially but stabilization still needs categorical input.
