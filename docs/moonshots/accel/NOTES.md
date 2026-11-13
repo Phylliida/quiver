@@ -41,3 +41,47 @@ General n needs "uniform growth" (UG) of the one-vector reduction modulo the ref
 - E4 on E2 deep cusps (out/e4_e2.jsonl, 94460 descents, n=3..10): all ends = acc ends; ALGn max iterations by n:
   11/16/25/33/50/64/87/124 (acc 17/25/33/45/64/75/102/137); thick <= Psi0/log2 (max ratio 0.50);
   max thin-run length 27 (n=10); deep cusps absorbed by affine pair reductions (division).
+
+## Draft: Theorem R3 (rank 3) — statement and proof (written 2026-11-12, to be polished into the REPORT)
+
+Setting S. phi generic with Inv(phi) finite, P = P_phi, Pi = Pi_phi, h = phi. h_min = min_{pi in Pi} h(pi).
+(F1) every beta in P is an N-combination of Pi, so h(beta) >= h_min (Lemma tits). A state is a Z-basis Gamma of
+the root lattice with all gamma_i in P, obtained from the initial basis by moves; an obtuse state equals Pi
+(proof of Lemma R1: Kac + Dyer). In the transported frame setting (prop:anyclass) the initial basis is the frame.
+
+Lemma 1 (pairs). x, y in a state, alpha = (x,y) > 0. W' = <s_x, s_y>, chi = {beta1, beta2} its canonical simple
+system w.r.t. P. (a) Zx+Zy = Z beta1 + Z beta2 and -(beta1,beta2) = alpha [Gram determinants agree].
+(b) alpha >= 2: with u_0=0, u_1=1, u_{m+1} = alpha u_m - u_{m-1}, a_m = u_{m+1} beta1 + u_m beta2, after renaming,
+{x,y} = {a_k, a_{k+1}} [same ray by (a_k,b_l) < 0; |det| = u_{l-k} = 1]. h strictly increases along the ray, so
+the bigger of the two is a_{k+1}. (c) alpha = 1: {x,y} = {beta_i, beta1+beta2}. (d) for the bigger y and smaller x:
+y - alpha x = -a_{k-1} (alpha >= 2, k >= 1) or beta2 (k = 0 or alpha = 1). In particular h(x) != h(y).
+Lemma 2 (ratios), h1 = h(beta1), h2 = h(beta2): (a) alpha >= 3, k >= 1: h(a_{k-1}) <= h(y)/4 (u_{m+1} >= 2u_m).
+(b) alpha = 2, k >= 1: h(x)h(y) >= (7 + 4 sqrt 3) h1 h2 > 13 h1 h2. (c) k = 0 or alpha = 1: h(y - alpha x) =
+h(y) - alpha h(x).
+Macro-move of a positive pair (x smaller, y bigger): if alpha = 2 and h(y) < 2h(x) (<=> k >= 1): replace (x,y)
+by (beta1, beta2), beta1 = x - k delta, delta = y - x, k = floor(h(x)/h(delta)), beta2 = delta - beta1 (division);
+else replace y by y* = +-(y - alpha x). Gain = product of old heights / product of new heights. Thick: gain >= 2.
+Lemma 3 (thin configurations). If no macro-move is thick, every positive pair has alpha h(x) < h(y)/2, the move is
+y* = y - alpha x (case 1), h(y*) > h(y)/2 > h(x), (y*, x) = -alpha.
+ACCEL3: while some positive pair: THICK if a thick macro-move exists (do one); else THIN: y = least-height bigger
+element of a positive pair, x a partner; if the two other vectors sigma, m have (sigma,m) = -2 and both are below y:
+JUMP (reduce y alternately by sigma, m in closed form: the pairings A_j = A_0 + j(y, sigma+m) form an arithmetic
+progression, heights are quadratic in j; go to the last index before a pairing <= 0 or a height <= 0); else move.
+Theorem R3. n = 3. ACCEL3 ends at Pi after at most 6X^2 + 17X + 4 macro-steps, X = log2(H_0/h_min),
+H_0 = max initial height.
+Proof. Psi = sum log2(h_i/h_min) >= 0, non-increasing, drops >= 1 per THICK; Psi_0 <= 3X => #THICK <= 3X.
+Thin runs (maximal runs of THIN steps) number <= #THICK + 1. In a thin run: (i) the minimal vector sigma never moves
+and all heights stay >= h(sigma) (moved vectors stay above their partner); (ii) the middle vector m moves at most
+once (by sigma; then (m,sigma) < 0 forever in the run); (iii) the top vector t is reflected alternately in sigma and
+m (fixed, (sigma,m) = -c'' <= 0); (iv) if t drops below m (only possible on a move by sigma) the run ends (no thin
+move remains: t* > h(m)/2 cannot be a thin partner of m, (t*,sigma) < 0, m cannot move); (v) the alternating
+reduction has <= 2 moves (c''=0), <= 3 (c''=1), <= 3 + 2 log2(H_0/(2h_min)) (c''>=3: integer pairings A_j >= 1
+with A_{j+1} = c''A_j - A_{j-1} satisfy max(A_0, A_{l-1}) >= 2^{(l-3)/2}, and A_j < H_0/(2h_min) by thinness),
+and one JUMP (c''=2: afterwards t is dominant for <s_sigma, s_m> -> obtuse, or the next move is case 2 -> thick).
+So a run has <= 4 + 2X steps; total <= 3X + (3X+1)(4+2X).  QED
+- xalgn.py: exact ACCEL (Q(rho) arithmetic; dihedral JUMP = maximal initial segment of thin alternating moves via
+  exact first_fail on quadratics). (2,k,k+2) at the seed order, k up to 4e5: 1-2 macro-steps, same end as the
+  exact greedy descent for k <= 400.
+- E5 (exact, rank 3, O+, all 6 grid values; out/e5.jsonl): 2215 instances (random paths, nested/deep Kronecker,
+  log2 beta up to 2550), 13290 descents: all obtuse, triangular, certified by certify_tail (= YES confirmed);
+  max 22 macro-steps (thick <= 22, thin <= 3, jumps <= 1); 0 violations of the Theorem R3 bound 6X^2+17X+4.
