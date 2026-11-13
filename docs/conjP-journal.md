@@ -172,3 +172,10 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   directly-followed episodes halve the top), Corollary G4 (n=4), Theorem P4 (rank 4 polynomial modulo UG3 + usual
   deps), exact ACCEL-R with SLP (A~1 runs, A~2 jump), u7b reproduced exactly (commit 0b90ca5). ugr had: general-rank
   SLP code, experiments E1-E3 (ff95354). Both resumed via SendMessage.
+- DONE: ugr moonshot (docs/moonshots/ugr/REPORT.md). PROVED: Theorem L (Lorentzian rank r, all SLP crossings inside
+  H^{r-1}: <= 5^r(3.42 log2 B + 4) steps; 5^r ceil(log2 B) if z_U not spacelike), Lemmas A (dihedral rays), B
+  (pairing +-2 => cusp), C (stars convex), F (closed-form affine blocks for all A~k, D~k, E~6-8; exact, checked).
+  FALSE: rank-3 "outside crossings stay at one ultra-ideal point" in rank 4 (exact counterexample). CONJECTURED:
+  Lemma O' (bounded number of outside phases) => UG for all Lorentzian A; >= 2 negative directions open (evidence
+  <= 6 per dyadic range). At frames: n >= 5 has episodes with >= 2 negative eigenvalues, so needed in practice.
+  Write-up update deferred until thmg reports.
