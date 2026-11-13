@@ -56,6 +56,9 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
 | `DerivedModel.select_pass`, `select_unique` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | literature, with a `ClusterModel` hypothesis (Lemma D), no Theorem M |
 | `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`, `neville_fn`), no Theorem M |
+| `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`, `neville_fn`), Theorem M |
+| `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | literature (models), Theorem M |
+| `leftEnd`, `DerivedModel.lemmaD_prefix` | [NZ, Prop 1.4] at a source (`C`-matrices under a change of initial seed); Lemma D at the partial-round roots `srcPrefix j` | none; `speyerThomas` (+ `ClusterModel`) |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -84,6 +87,14 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `R1.lean`: Lemma `R1` (obtuse ends force genericity and are slice chambers).
 * `Wiggle.lean`: chordless cycles, winding numbers, `Λ(B)`; [FN, Thm 2.14] (`fn_wiggle`: equal winding numbers ⇒ related by rotations and unjoined exchanges), proved.
 * `ProperOrders.lean`: §7 — the axiom `neville_fn`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
+* `SelectMinus.lean`: Theorem `select` and Corollary `perronNO` for `λ₋`.
+* `WildPSD.lean`: an indefinite Cartan form gives a Coxeter eigenvalue `> 1` (`isWild_of_not_psd`).
+* `LeftEnd.lean`: [NZ, Prop 1.4] at a source: `C^{μ_k B}_{ks} = (J_k + [−εB]_+^{k•}) C^B_{k::ks}`.
+* `PrefixRoot.lean`: Lemma D at the partial-round roots `srcPrefix j` (`lemmaD_prefix`).
+* `PrefixFrame.lean`: Gram matrices, frames and chambers of the prefix slices.
+* `ChainCore.lean`: Theorem `chain` relative to a slope reference (`chain_sub`, `chain_sup`, `deep_ratio`, `chain_minus`, `initSeg_card_le`).
+* `SlopeRef.lean`: slope references exist (`slopeRef_exists`).
+* `ChainFull.lean`: intrinsic `G(o) ≠ ∅` and Theorem `chain` (`chain`).
 
 ## Representation
 

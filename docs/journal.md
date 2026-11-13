@@ -1653,3 +1653,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - SlopeRef BUILT (slopeRef_exists). Next: ChainFull: GNonI, StOk class invariance, gnon frame lemma, final theorem.
 - ChainFull.lean written (lamV, GNonI, stOk_congr, gnonI_congr, gnonI_iff_frame, gnon_iff_gnonI, exists_normPair, chain, exists_normPair'). Building.
 - ChainFull BUILT. Adding imports + #print axioms, full build.
+- Docs updated (PROGRESS thm:chain P, README). Committing. NEXT: neville_fn — check whether Seven's A-matrix facts follow from speyerThomas/Lemma D.
