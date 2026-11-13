@@ -1612,3 +1612,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - WildPSD core BUILT; adding eval_coxPoly_eq_det + isWild_of_bil_neg wrapper.
 - isWild_of_not_psd now a THEOREM (FiniteType.lean imports WildPSD). Full build.
 - Docs updated for isWild theorem; committing. Remaining literature axioms: 8.
+- isWild DONE (94ba681). spectralData_nonempty: maximality |μ|≤ρ not reachable by M-matrix comparison (|μ+1| ≤ |μ|+1 wrong way) -> skip. Checking thm:chain prerequisites (Theorem M status).
+- thm:chain needs Lemma D rooted at arbitrary slices Σ_u (beyond τ-shift re-rooting) -> large. Reading Neville §4-5 to size neville_fn.
+- ASSESSMENT: neville_fn = Neville Thm 1.1 (totally proper; uses Seven's A-matrix theorems: red/green arrow rule, no-vortex acyclicity) + FN Cor 14.10 (totally proper => chordless winding) -> formalizing swaps 1 axiom for Seven's unless those are proved too; very large. thm:chain needs Lemma D rooted at arbitrary slices Σ_u (Q_Σu ≠ Q0, needs APR/derived equivalence layer) -> large. STOP POINT: ask user which to pursue.
