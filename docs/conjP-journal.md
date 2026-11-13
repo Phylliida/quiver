@@ -163,3 +163,8 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   (episodes separated by thick steps) FALSE as stated (float ACCEL-R: up to 3 consecutive episodes, E_l <= T+1
   fails in 45/15108 descents); repair conjectured ((n-1)^{l+1}(T+1)). So rank 4 polynomiality NOT yet established.
   Write-up Remark 8.15 / status table / final remarks corrected.
+- LAUNCHED (user: "let's continue to try to prove the poly time"), two agents in parallel:
+  * thmg (docs/moonshots/thmg/): repair Theorem G's episode count; state repaired Theorem G matched to UG3's
+    T-positions; Theorem (rank 4 polynomial); exact ACCEL-R n=4 with SLP top reductions; reproduce u7b exactly.
+  * ugr (docs/moonshots/ugr/): UG for general rank: Lorentzian rank r in H^{r-1}, higher signatures (and what
+    occurs at frames), closed-form affine jumps (A~2, A~k, D~k, E~k), counterexamples/repairs.
