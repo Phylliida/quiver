@@ -1554,3 +1554,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - Wiggle refactor: pot_step + sum_pot_step extracted (builds). Writing PerronFlip.lean (compV, IsPerronVec, zflip, perronVec_of_pot, perron_rule).
 - PerronFlip: zflip (IsPerronVec.rotO) BUILT. Next perronVec_of_pot, eta_diff_le, eta_eq_iff, exists_nat_potential, perron_rule, perron_unique.
 - PerronFlip.lean BUILT, axiom-free: zflip, perronVec_of_pot, perron_rule, perron_unique. Committed. STOP POINT (usage limit). Next: lem:R1, prop:windingorder core; Lemma-D items not formalized; tauShift remains.
+- RESUMED after usage reset. NEXT: lem:R1 (obtuse end => generic u => slice chamber) — look for existing coordinate/Kac lemmas; then prop:windingorder core.
+- lem:R1 assessment: needs invariant "every e_j in ±W'(Γ)·Γ" through seeds (cvec_generate), transport moves, descent steps; then Kac for Gram(Γ') gives genericity. ~300 lines; deferred.
+- NOW: WindingOrder.lean = prop:windingorder core: (sound) Y with 1<=Y_v-Y_u+N k_uv<=N-1 on arrows + k-periods = targets => Tuple.sort by (Y mod N, v) in Lambda; (complete) lambda in Lambda + k periods = targets => Y exists (N=n+1) via exists_potential. Step (2) (k from GF(2) basis) not formalized.
+- WindingOrder.lean BUILT, axiom-free (windingorder_sound/complete). Committing.

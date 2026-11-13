@@ -110,7 +110,7 @@ scope).
 | `lem:seedframe`, `lem:deepsign` | frames give seeds iff `StOk`; signs of deep frames | — | not formalized |
 | `thm:select`, `cor:perronNO` | exactly one class passes the `λ±` test; Perron rule; new NO rules | — (needs `lem:dual`) | not formalized |
 | `thm:chain` | certifying classes form a chain (sketch, assumes Theorem M) | — | not formalized |
-| `prop:windingorder` | one element of `Λ(B)` in polynomial time | — | not formalized |
+| `prop:windingorder` | one element of `Λ(B)` in polynomial time | `WindingOrder.lean`: step (3) — `windingorder_sound` (difference constraints on arrows + periods of `κ` equal to the targets on all chordless cycles ⇒ sorting by `Y mod N` gives an order of `Λ(B)`) and `windingorder_complete` (if `Λ(B) ≠ ∅`, such `Y` exist for `N = n+1`). Not formalized: step (2) (that `κ`, solved from a `GF(2)`-basis of chordless cycles, has the right periods on all chordless cycles) and the running time | P (no axioms) / partial |
 | `alg:select`, `thm:selectdecide`, `prop:selectpoly` | SELECT and its correctness; polynomial selection | — | not formalized (`prop:selectpoly` out of scope) |
 | `lem:R1` | obtuse ends are slice chambers | — | not formalized |
 | `sec:tauproof` | proof of Lemma `tau-shift` from `lem:dual` | the axiom `tauShift` remains (its proof needs `lem:dual`) | — |

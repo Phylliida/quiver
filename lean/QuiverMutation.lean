@@ -72,5 +72,6 @@ import QuiverMutation.DepthOrder
 import QuiverMutation.DecideEquiv
 import QuiverMutation.Wiggle
 import QuiverMutation.PerronFlip
+import QuiverMutation.WindingOrder
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound

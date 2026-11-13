@@ -51,3 +51,5 @@ open QuiverMutation
 #print axioms QuiverMutation.IsPerronVec.rotO
 #print axioms QuiverMutation.perron_rule
 #print axioms QuiverMutation.perron_unique
+#print axioms QuiverMutation.windingorder_sound
+#print axioms QuiverMutation.windingorder_complete
