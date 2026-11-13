@@ -6,8 +6,8 @@ removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 
 **Summary (2026-11-12).** Every numbered result of the original writeup is formalized except the
 operation counts (`alg:bounded`, `thm:explicit`, which need a cost model) and the stopping rule of the
-axis walk (`alg:walk`; the walk itself and Theorem B′ are formalized). The only remaining claim
-axiom is `tauShift`, used by Theorem B alone; Theorem B′, Theorem D (`decideMA_iff`) and Theorem M
+axis walk (`alg:walk`; the walk itself and Theorem B′ are formalized). No claim of the writeup
+remains an axiom (`tauShift` is a theorem since the cluster-category layer, `TauShift.lean`); Theorems B, B′, D (`decideMA_iff`) and M
 use literature axioms only (`AXIOMS.md`). Of the results added later by other sessions, `gset`,
 `swap`, `fold`, `rays`, `depth`, `reject`, Theorem P, `cor:Lambda` (1)–(2), `anyclass`, `cor:R2` and
 `prop:lowerbound` (without the seed-order claim; no axioms) are formalized (§7 from one
@@ -53,9 +53,9 @@ scope).
 | `lem:nostuck` | no stuck pairs | `nostuck` (case `α = 2`: bounded heights; case `α ≥ 3`: `posSys_inv_finite`, `invW_finite`) | P (no axioms) |
 | `prop:descent` | descent at a seed order | `DerivedModel.prop_descent` (+ `descent_terminates`, `terminal_obtuse`, `descent_terminal`, `dstep_transport`, `dstep_lift`) | P |
 | `lem:certexists` | certificates at sign-passing orders | `certexists_plus`, `certexists_minus` | P |
-| `lem:tau-shift` | τ-shift of seeds (sketched in writeup) | `tauShift` (`Axioms/TauShift.lean`) | C (sketched claim) |
+| `lem:tau-shift` | τ-shift of seeds | `tauShift` (`TauShift.lean`): theorem, via `DerivedModel.tauShift_of_cluster` | P (literature: `clusterModel_exists`) |
 | `prop:signstable` | sign-stable seed order | `DerivedModel.signstable` | P (τ-shift) |
-| `thm:completeness` | Theorem B (wild case; E3 form: some order succeeds) | `DerivedModel.theoremB` | P (τ-shift, literature, dominance) |
+| `thm:completeness` | Theorem B (wild case; E3 form: some order succeeds) | `DerivedModel.theoremB` | P (literature) |
 | `alg:walk` | the axis walk | `WalkStep` (+ `walkStep_map/lift/neg`), `WalkOK`, `WalkReaches`, `CertifyOK0`; the justification of the stopping rule (beyond the thresholds the verdict is constant) is `certify_stable_big`/`certify_stable_small`; the loop itself is not formalized as a computation | defined / P |
 | `thm:walk` | Theorem B′ | `DerivedModel.theoremBp` (via `walk_conclusion`, `walk_inc_step`/`walk_dec_step`, `walk_inc_reaches`/`walk_dec_reaches`, `standard_axis`, `prop_descent_terminal`) | P (literature, dominance; no τ-shift) |
 
@@ -113,7 +113,7 @@ scope).
 | `prop:windingorder` | one element of `Λ(B)` in polynomial time | `WindingOrder.lean`: step (3) — `windingorder_sound` (difference constraints on arrows + periods of `κ` equal to the targets on all chordless cycles ⇒ sorting by `Y mod N` gives an order of `Λ(B)`) and `windingorder_complete` (if `Λ(B) ≠ ∅`, such `Y` exist for `N = n+1`). Not formalized: step (2) (that `κ`, solved from a `GF(2)`-basis of chordless cycles, has the right periods on all chordless cycles) and the running time | P (no axioms) / partial |
 | `alg:select`, `thm:selectdecide`, `prop:selectpoly` | SELECT and its correctness; polynomial selection | — | not formalized (`prop:selectpoly` out of scope) |
 | `lem:R1` | obtuse ends are slice chambers | `R1.lean`: `DerivedModel.generic_of_obtuse` (an obtuse end with positive heights forces `u` generic, for every `u > 0`: a nearby generic `u'` keeps the heights positive (`exists_generic_near`), Tits + Dyer at `u'` make `LΓ` a simple system `w e`, so every real root is `±ℕ LΓ` and `φ_u` vanishes on none); `DerivedModel.lemR1` (then Proposition `descent` gives the triangular Gram matrix and the mutation class, through Theorem M) | P (literature) |
-| `sec:tauproof` | proof of Lemma `tau-shift` from `lem:dual` | the axiom `tauShift` remains (its proof needs `lem:dual`) | — |
+| `sec:tauproof` | proof of Lemma `tau-shift` from `lem:dual` | formalized: `ClusterMut.lean` (mutation of cluster-tilting objects, involutive, commutes with `τ_C`), `ClusterRound.lean` (source round = APR: `ctOf_srcRound`; `m` rounds act as `τ_C^m`: `ctOf_srcRep_append`), `ClusterStab.lean` (transjective lifts `cT`, classification `fd_cases`, `stable_dvec`, `stable_C`, `tauShift_of_cluster`) | P (literature: `clusterModel_exists`) |
 | `rem:STconv`, `rem:impl`, `rem:exactimpl`, `rem:auto`, `rem:select` | remarks on conventions and implementations | not mathematical statements | n/a |
 
 ## Former axioms now proved

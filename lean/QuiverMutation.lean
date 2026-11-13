@@ -26,7 +26,7 @@ import QuiverMutation.Descent
 import QuiverMutation.Transport
 import QuiverMutation.DescentSeed
 import QuiverMutation.Certexists
-import QuiverMutation.Axioms.TauShift
+import QuiverMutation.TauShift
 import QuiverMutation.SignStable
 import QuiverMutation.Genericity
 import QuiverMutation.ConnMut
@@ -79,6 +79,7 @@ import QuiverMutation.FuKeller
 import QuiverMutation.ClusterCat
 import QuiverMutation.ClusterMut
 import QuiverMutation.ClusterRound
+import QuiverMutation.ClusterStab
 import QuiverMutation.SelectPass
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound

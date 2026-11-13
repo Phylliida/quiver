@@ -33,8 +33,9 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.theoremM` | Theorem M | model fields, `preinj_limit` |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields, `preinj_limit` |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | `preinj_limit` (no Dyer, no Kac) |
-| `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature, `tauShift` |
-| `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...); **not** `tauShift` |
+| `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature (incl. `clusterModel_exists`, through `tauShift`) |
+| `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...) |
+| `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists`, `speyerThomas` |
 | `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic | the axioms of `decideMA_iff` and `calderoKeller` |
 | `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `igusaSchiffler`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses `isWild_of_not_psd`) |
 | `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
@@ -62,7 +63,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Basic.lean`: exchange matrices, mutation (an involution), relabelling, acyclic, mutation-acyclic.
 * `Seeds.lean`: extended exchange matrices `(B; C)`, `seedOf B⁰ ks`, `c`-vectors.
 * `Roots.lean`: companions `U(B, σ)`, `cartan`, reflections, real roots (`IsRealRoot`), `coxeter`.
-* `Axioms/Literature.lean`, `Axioms/FiniteType.lean`, `Axioms/TauShift.lean`, `Derived.lean`, `Spectral.lean`, `Dominance.lean`: the axioms (see `AXIOMS.md`).
+* `Axioms/Literature.lean`, `Axioms/FiniteType.lean`, `Derived.lean`, `Spectral.lean`, `Dominance.lean`, `ProperOrders.lean`, `ClusterCat.lean`, `ReflClass.lean`: the axioms (see `AXIOMS.md`; all are literature results).
 * `NZ.lean`: sign-coherence and `B^t = C_tᵀ B⁰ C_t` (Nakanishi–Zelevinsky induction).
 * `Certificate.lean`: certificates and Theorem A (direct form).
 * `Checker.lean`: the Boolean checker, root descent, soundness and completeness.
@@ -73,6 +74,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `LowerBound.lean`: Proposition `lowerbound` (explicit eigenvectors in `ℚ(√2)`, combinatorial descent analysis).
 * `GMat.lean`: `G`-matrices (NZ recursion), [NZ, Thm 1.2], the dual basis of the `c`-vectors.
 * `FuKeller.lean`: `g`-vectors and the dual basis of the `c`-vectors.
+* `ClusterMut.lean`, `ClusterRound.lean`, `ClusterStab.lean`, `TauShift.lean`: mutation of cluster-tilting objects, the source round (APR), stabilization of `Φ^m C`, Lemma `tau-shift`.
 * `ClusterCat.lean`: the cluster category (lifts, `Ext¹_C`, cluster-tilting objects, mutation), the structure `ClusterModel` (incl. Lemma D) and the axiom `clusterModel_exists`.
 * `SelectPass.lean`: Lemma `seedframe` (⇐), Theorem `select` (passing ⇒ one-signed, uniqueness).
 * `PerronFlip.lean`: Lemmas `zflip` and `perronrule` (Perron vectors under flips, the Perron rule).

@@ -128,21 +128,6 @@ theorem frame_pow {B0 U L : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) 
         ← pow_succ, ← pow_succ']
     rw [hPc, Matrix.mul_assoc, hPP, Matrix.mul_one]
 
-lemma coxPow_natCast_eq {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) (m : ℕ) :
-    coxPow (companion_isUnitri B0) (m : ℤ) = coxeter B0 ^ m := by
-  have hcox : coxeter B0 = (coxUnit (companion_isUnitri B0)).val := by
-    simp [coxUnit, coxeter, cartan_eq_companion_add hskew hup]
-  unfold coxPow; rw [zpow_natCast, Units.val_pow_eq_pow_val, ← hcox]
-
-lemma coxPow_mul_coxPow (B0 : Mat n) (a b : ℤ) :
-    coxPow (companion_isUnitri B0) a * coxPow (companion_isUnitri B0) b =
-      coxPow (companion_isUnitri B0) (a + b) := by
-  unfold coxPow; rw [← Units.val_mul, ← zpow_add]
-
-lemma coxPow_mulVec_tclass (B0 : Mat n) (a b : ℤ) (i : Fin n) :
-    coxPow (companion_isUnitri B0) a *ᵥ tclass B0 b i = tclass B0 (a + b) i := by
-  unfold tclass; rw [mulVec_mulVec, coxPow_mul_coxPow]
-
 lemma ev_ellP_coxeter {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (sd : SpectralData B0) (v : Vec n) :
     ev (ellP sd) (coxeter B0 *ᵥ v) = sd.ρ * ev (ellP sd) v := by

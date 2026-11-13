@@ -1,10 +1,10 @@
-import QuiverMutation.Axioms.TauShift
+import QuiverMutation.TauShift
 import QuiverMutation.Slices
 
 /-!
 # Proposition `signstable` (writeup §5.7)
 
-Assuming Lemma `tau-shift`, every seed `t` has, up to relabelling, a *sign-stable* version `t*`:
+By Lemma `tau-shift` (`TauShift.lean`, a theorem), every seed `t` has, up to relabelling, a *sign-stable* version `t*`:
 every `c`-vector `w` of `t*` is positive exactly when `q(w) > 0`. Indeed the `c`-vectors of `t'_k`
 are `Φ^{-k} c'_a`, and `ρ^{-k} Φ^{-k} x → (ℓ⁻(x)/ℓ⁻(y⁻)) y⁻` with `y⁻ > 0`, `ℓ⁻(y⁻) < 0`, and
 `q = -ℓ⁻` does not vanish on real roots (Lemma `perron`).
@@ -32,7 +32,7 @@ lemma ev_qF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
   · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
 
 include D in
-/-- **Proposition `signstable`** (assuming Lemma `tau-shift`). -/
+/-- **Proposition `signstable`**. -/
 theorem signstable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
