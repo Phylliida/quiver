@@ -60,3 +60,5 @@ open QuiverMutation
 #print axioms QuiverMutation.gmat_transpose_mul_cmat
 #print axioms QuiverMutation.dualBasis_spec
 #print axioms QuiverMutation.lemmaD_weak
+#print axioms QuiverMutation.seed_of_frame
+#print axioms QuiverMutation.DerivedModel.select_pass
