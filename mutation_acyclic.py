@@ -1357,8 +1357,8 @@ def _select(B, done, stats, N_cap, E_cap, chunk, late_filters_after):
         if 0 in s: return done('NO', 'Perron rule %s: z has a zero coordinate (Theorem 1)' % tag)
         O = frozenset(((x, y) if s[x] == s[y] else (y, x)) for (x, y) in O0)
         if flip_potential(B, O0, O) is None: return done('NO', 'Perron rule %s: the orientation is not in the flip class (Theorem 1)' % tag)
-        od = ExactOrder(B, linear_extension(n, O), dominance=False)
-        if not sign_test(od, lamsel(od)): return done('NO', 'Perron rule %s: the selected class fails its sign test (Theorem 1)' % tag)
+        od = ExactOrder(B, linear_extension(n, O), dominance=False)   # 'wild' like od0: O is in the flip class, so
+        if not sign_test(od, lamsel(od)):                             # the companions are congruent [FN, Props 4.4-4.5] return done('NO', 'Perron rule %s: the selected class fails its sign test (Theorem 1)' % tag)
         sel[tag] = od
     od = sel['+']
     tasks = [(s, descent_gen(od, s, N_cap, E_cap, chunk)) for s in od.grid()]; stuckzero = 0; late_done = False
