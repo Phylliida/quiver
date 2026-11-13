@@ -64,3 +64,16 @@ T4 (per-range counting, sketch -> to be written): walls of N(z) crossed by a geo
   (P) (b,b') = +-2 => b -+ b' isotropic, orthogonal to both: the common endpoint. A wall has exactly 2 isotropic
       lines in b^perp (sig (1,1)); pairwise-asymptotic families of size >= 4 share one endpoint (EKR for 2-sets).
 - NEXT: closed-form A~1 run inside the SLP (code/slp_fast.py), exact check vs naive SLP; then write the rank-3 proof.
+- u5 (code/slp_fast.py, code/u5_fastcheck.py -> out/u5_fastcheck.jsonl): closed-form A~1 runs inside the SLP agree
+  EXACTLY with the naive SLP on 6000/6000 instances (same end p, H, kind, #firings; same macro counts). With budgets
+  2^50..2^400: macro-steps <= 0.772 (X+1), max 290 macros, up to 2^193 firings compressed.
+- u6 (code/u6_episodes.py -> out/u6_episodes.jsonl): rank-3 episodes of float ACCEL-R at O+ (n = 4, 5; 1147
+  instances, 10227 episodes): Gram type finite 2549 / affine-or-degenerate 1491 / Lorentzian 6187; z future 3028,
+  spacelike 1695, lightlike 1464 (mostly z = 0?), past 0. Lorentzian with an entry >= 3 and z not future: 2472 ->
+  the case not covered by the H^2 proof DOES occur in practice.
+- u7 (code/u7_thmG_gap.py -> out/u7_thmG_gap.jsonl, u7b_example.py -> out/u7b_example.txt): AUDIT OF THEOREM G.
+  Fact (d) ('two episodes of one call are separated by a thick step') is FALSE as stated: an episode can end with
+  the top y BELOW all its positive partners sigma (then the case-2 stop is not covered by fact (b), which needs y to
+  be the bigger vector of the pair), and the next step is another episode. 15108 float descents (n = 3..10): calls
+  with >= 2 consecutive episodes in 2105 descents (none for n = 3), max 3 consecutive; the bound E_l <= T + 1 used
+  for Theorem G is violated in 45 descents; max sum_l E_l / (T+1) = 12. Example (n = 4): out/u7b_example.txt.
