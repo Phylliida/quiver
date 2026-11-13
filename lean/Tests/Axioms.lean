@@ -57,3 +57,5 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.lemR1
 #print axioms QuiverMutation.triK_inLambda
 #print axioms QuiverMutation.triK_transport
+#print axioms QuiverMutation.gmat_transpose_mul_cmat
+#print axioms QuiverMutation.dualBasis_spec

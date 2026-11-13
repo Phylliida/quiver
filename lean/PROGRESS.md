@@ -106,7 +106,7 @@ scope).
 |---|---|---|---|
 | `lem:zflip` | Perron vectors under source-to-sink flips | `IsPerronVec.rotO` (`PerronFlip.lean`; `compV` = `X_O`, `IsPerronVec` = kernel of `X_O + μX_Oᵀ`); exchanges: `compV_congr`; along moves: `perronVec_of_pot` | P (no axioms) |
 | `lem:perronrule` | at most one one-signed class; the Perron rule | `perron_rule`, `perron_unique` (the kernel being a line is a hypothesis, as in the writeup's "up to a common scalar") | P (no axioms) |
-| `lem:dual` | Lemma D: dual basis of the `c`-vectors = minus classes of lifted cluster-tilting summands | — (cluster categories; from [FK §6] and [NZ]) | not formalized |
+| `lem:dual` | Lemma D: dual basis of the `c`-vectors = minus classes of lifted cluster-tilting summands | first step done (`GMat.lean`): `G`-matrices by the recursion of [NZ, Prop 1.3], **[NZ, Thm 1.2]** `G_tᵀC_t = I` proved (`gmat_transpose_mul_cmat`), dual basis `D = U₀^{-T}G` with `DᵀU₀C = I` (`dualBasis_spec`). Remaining: the Fu–Keller axiom (g-vector = index in the cluster category of `kQ^op`) and the duality step | partial |
 | `lem:seedframe`, `lem:deepsign` | frames give seeds iff `StOk`; signs of deep frames | — | not formalized |
 | `thm:select`, `cor:perronNO` | exactly one class passes the `λ±` test; Perron rule; new NO rules | — (needs `lem:dual`) | not formalized |
 | `thm:chain` | certifying classes form a chain (sketch, assumes Theorem M) | — | not formalized |

@@ -1564,3 +1564,8 @@ Proof sketch (all steps checked once; needs careful write-up):
 - Committed bd25ca9 (R1). NEXT: lowerbound order (0,1,2) in Lambda(triK k) (3-vertex chordless cycles) + transport data via isTransport_of_inLambda' (frame triK 0). Remaining §8 core (thm:select etc.) needs Lemma D -> ask user about modelling.
 - triK_inLambda (axiom-free), triK_mutation, triK_transport BUILT. Committing.
 - Memory updated. STOP POINT: report to user; open question = Lemma D modelling.
+- USER CHOSE OPTION 2: axiomatize at literature level (Fu–Keller g-vector = index; NZ C = G^{-T}) and formalize the convention translation to Lemma D, then thm:select / perronNO / tau-shift.
+- Step 0: gather exact FK §6 (Prop 6.2, Thm 6.3, §6.6) and NZ Thm 1.2 statements + conventions (audit2 fetched FK).
+- Sources read (scratchpad/papers/{fk,nz}). NZ Prop 1.3: C' = C(J_l + [eps_l(C) B_t]_+^{l•}), G' = G(J_l + [-eps_l(C) B_t]_+^{•l}); Thm 1.2 (skew): G_t^T = C_t^{-1}. FK Thm 6.3(b)+Prop 6.2 (§6.6 acyclic, C_Q, T = kQ RIGHT modules): g-vector of X'_M = [ind_T M : T_i]; bijection reachable CT objects <-> clusters, mutation compatible.
+- PLAN option 2: Stage A (no axioms): define G by NZ recursion (= FZ g-vectors by NZ Prop 1.3), prove G^T C = I (induction: (J+X)^2 = I for X = [eps B]_+^{l•}), dual basis D = U^{-T} G with D^T U C = I. Stage B: FK axiom (model C_{H'} via DerivedModel of opposite quiver + k-duality), derive Lemma D. Stage C: thm:select, tau-shift.
+- Stage A DONE: GMat.lean (seedGOf, gmat, NZ Thm 1.2 proved, dualBasis_spec). Committing. Next: Stage B design (FK axiom).
