@@ -168,3 +168,7 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
     T-positions; Theorem (rank 4 polynomial); exact ACCEL-R n=4 with SLP top reductions; reproduce u7b exactly.
   * ugr (docs/moonshots/ugr/): UG for general rank: Lorentzian rank r in H^{r-1}, higher signatures (and what
     occurs at frames), closed-form affine jumps (A~2, A~k, D~k, E~k), counterexamples/repairs.
+- 2026-11-13: both thmg and ugr hit the session limit (reset 2am). thmg had: Theorem G' (repaired, Lemma D':
+  directly-followed episodes halve the top), Corollary G4 (n=4), Theorem P4 (rank 4 polynomial modulo UG3 + usual
+  deps), exact ACCEL-R with SLP (A~1 runs, A~2 jump), u7b reproduced exactly (commit 0b90ca5). ugr had: general-rank
+  SLP code, experiments E1-E3 (ff95354). Both resumed via SendMessage.
