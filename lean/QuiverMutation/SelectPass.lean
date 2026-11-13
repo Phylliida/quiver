@@ -535,9 +535,73 @@ theorem isPerronVec_of_chi {B' : Mat n} {o : Equiv.Perm (Fin n)} {μ : ℝ} {lp 
     simp only [compV_eq_companionAt, Equiv.symm_apply_apply, U]]
   exact hker _
 
+/-- A Perron vector in positions: `(U + μ Uᵀ) z = 0` for `U = U(B', o)` and `z = y ∘ o`. -/
+lemma perronVec_pos {B' : Mat n} {o : Equiv.Perm (Fin n)} {μ : ℝ} {y : Fin n → ℝ}
+    (hy : IsPerronVec B' o μ y) :
+    (toReal (companionAt B' o) + μ • (toReal (companionAt B' o))ᵀ) *ᵥ (fun a => y (o a)) = 0 := by
+  funext a
+  have h := hy (o a)
+  rw [← Equiv.sum_comp o] at h
+  simp only [compV_eq_companionAt, Equiv.symm_apply_apply] at h
+  refine Eq.trans ?_ h
+  simp only [mulVec, dotProduct, add_apply, smul_apply, transpose_apply, toReal, map_apply,
+    Int.coe_castRingHom, smul_eq_mul]
+
+/-- **The Perron vectors at an order form a line.** If the order `o` has a transport from `B⁰`
+(e.g. any `o ∈ Λ(B')`, by `isTransport_of_inLambda`), the kernel of `X_O + ρ X_Oᵀ` is at most a
+line: `(U + ρ Uᵀ) z = 0` makes `Uᵀ z` an eigenvector of `c_Uᵀ` for `ρ`, `c_U` is conjugate to `Φ`
+by `L`, and `ρ` is a simple root of the Coxeter polynomial. -/
+theorem perron_line {B0 B' : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (sd : SpectralData B0) {o : Equiv.Perm (Fin n)} {L : Mat n}
+    (hL : IsTransport B0 (companionAt B' o) L) {y y' : Fin n → ℝ}
+    (hy : IsPerronVec B' o sd.ρ y) (hy' : IsPerronVec B' o sd.ρ y') (hy'0 : y' ≠ 0) :
+    ∃ c : ℝ, y = c • y' := by
+  set U := companionAt B' o
+  have hU : IsUnitri U := companion_isUnitri _
+  set c := reflProd (U + Uᵀ) simple
+  -- `ρ` is a simple root of the characteristic polynomial of `c_Uᵀ`
+  have hcox : coxeter B0 * L = L * c := by
+    have := coxeter_conj_of_gram (companion_isUnitri B0) hU hL.1
+    show reflProd (cartan B0) simple * _ = _
+    rwa [cartan_eq_companion_add hskew hup]
+  have hsimple : ((toReal c)ᵀ).charpoly.rootMultiplicity sd.ρ = 1 := by
+    rw [charpoly_transpose, show toReal c = c.map (Int.castRingHom ℝ) from rfl, charpoly_map,
+      ← charpoly_eq_of_conj (det_isUnit_of_gram (companion_isUnitri _) hU hL.1) hcox]
+    exact sd.simple
+  -- `(U + ρ Uᵀ) z = 0` gives `c_Uᵀ (Uᵀ z) = ρ Uᵀ z`
+  have hUc : (toReal c)ᵀ * (toReal U)ᵀ = -toReal U := by
+    rw [← transpose_mul, ← toReal_mul, mul_reflProd_simple hU, toReal_neg, toReal_transpose,
+      transpose_neg, transpose_transpose]
+  have heig : ∀ w : Fin n → ℝ, IsPerronVec B' o sd.ρ w →
+      (toReal c)ᵀ *ᵥ ((toReal U)ᵀ *ᵥ fun a => w (o a)) =
+        sd.ρ • ((toReal U)ᵀ *ᵥ fun a => w (o a)) := by
+    intro w hw
+    have h := perronVec_pos hw
+    rw [add_mulVec, smul_mulVec, add_eq_zero_iff_eq_neg] at h
+    rw [mulVec_mulVec, hUc, neg_mulVec, h, neg_neg]
+  -- `Uᵀ` is invertible
+  have hdet : IsUnit ((toReal U)ᵀ).det := by
+    rw [det_transpose, show (toReal U).det = ((U.det : ℤ) : ℝ) from (RingHom.map_det _ _).symm,
+      det_eq_one_of_unitri hU]; simp
+  have hinj : ∀ v w : Fin n → ℝ, (toReal U)ᵀ *ᵥ v = (toReal U)ᵀ *ᵥ w → v = w := by
+    intro v w h
+    have := congrArg (fun x => ((toReal U)ᵀ)⁻¹ *ᵥ x) h
+    simpa only [mulVec_mulVec, nonsing_inv_mul _ hdet, one_mulVec] using this
+  have hne : (toReal U)ᵀ *ᵥ (fun a => y' (o a)) ≠ 0 := by
+    intro h0
+    apply hy'0
+    have h1 := hinj _ 0 (by rw [h0, mulVec_zero])
+    funext x
+    simpa using congrFun h1 (o.symm x)
+  obtain ⟨t, ht⟩ := eq_smul_of_eigvec hsimple (heig y' hy') hne (heig y hy)
+  refine ⟨t, ?_⟩
+  have h1 := hinj _ (t • fun a => y' (o a)) (by rw [ht, mulVec_smul])
+  funext x
+  simpa using congrFun h1 (o.symm x)
+
 /-- **Theorem `select`**(a), uniqueness: two orders with the same winding numbers (e.g. two orders
-of `Λ(B')`) that both pass the `λ₊` test induce the same orientation (are in the same class),
-provided the Perron vectors of one of them form a line (`ρ` is a simple eigenvalue). -/
+of `Λ(B')`) that both pass the `λ₊` test induce the same orientation (are in the same class). The
+Perron vectors at an order form a line by `perron_line`. -/
 theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
     (hskew : IsSkew B0)
     (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
@@ -557,8 +621,7 @@ theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C :
     (hst1 : StOk (companionAt B' o1) (fun a => g1 * (if 0 < lp1 a then 1 else -1)))
     (hst2 : StOk (companionAt B' o2) (fun a => g2 * (if 0 < lp2 a then 1 else -1)))
     (hz1 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o1) z1 v = lp1 ⬝ᵥ v)
-    (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v)
-    (hline : ∀ y, IsPerronVec B' o2 sd.ρ y → ∃ c : ℝ, y = c • fun x => z2 (o2.symm x)) :
+    (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v) :
     SameOr B' o1 o2 := by
   have p1 := D.select_pass C hskew hup hconn hwild sd i0 hL1 hκ1 hlp1 hne1 hg1 hst1 hz1
   have p2 := D.select_pass C hskew hup hconn hwild sd i0 hL2 hκ2 hlp2 hne2 hg2 hst2 hz2
@@ -568,7 +631,10 @@ theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C :
   refine perron_unique (z' := (g2 : ℝ) • fun x => z2 (o2.symm x)) hB' hw
     (by linarith [sd.one_lt]) hP1 (fun x => by simpa using p1 (o1.symm x))
     (fun y hy => ?_) (fun x => by simpa using p2 (o2.symm x))
-  obtain ⟨c, hc⟩ := hline y hy
+  have hz2ne : (fun x => z2 (o2.symm x)) ≠ 0 := fun h => by
+    have h0 : z2 (o2.symm 0) = 0 := by simpa using congrFun h 0
+    have := p2 (o2.symm 0); rw [h0, mul_zero] at this; exact lt_irrefl _ this
+  obtain ⟨c, hc⟩ := perron_line hskew hup sd hL2 hy (isPerronVec_of_chi heig2 hz2) hz2ne
   refine ⟨c * g2, ?_⟩
   rw [hc]; funext x; simp only [Pi.smul_apply, smul_eq_mul]
   rw [show c * (g2 : ℝ) * ((g2 : ℝ) * z2 (o2.symm x)) = c * ((g2 : ℝ) * g2) * z2 (o2.symm x) by

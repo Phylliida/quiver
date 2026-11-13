@@ -250,8 +250,7 @@ theorem select_exists_lambda (C : D.ClusterModel) (hskew : IsSkew B0) (hup : Upp
 end DerivedModel
 
 /-- **Corollary `perronNO`** (soundness of the new NO rules). Let `B'` be in the mutation class of a
-connected wild acyclic `B⁰`, `o₀ ∈ Λ(B')`, and `z₀ ≠ 0` a Perron vector of `o₀` for `ρ`. Assume that
-at every order the Perron vectors for `ρ` form a line (`ρ` is a simple eigenvalue). Then `z₀` has no
+connected wild acyclic `B⁰`, `o₀ ∈ Λ(B')`, and `z₀ ≠ 0` a Perron vector of `o₀` for `ρ`. Then `z₀` has no
 zero entry, and some order `o ∈ Λ(B')` passes the `λ₊` test and is obtained from `o₀` by reversing
 exactly the arrows between vertices where `z₀` has opposite signs (the Perron rule). So if `z₀` has a
 zero entry, or the Perron-rule orientation does not pass, `B'` is not mutation-acyclic. Theorem M is
@@ -261,9 +260,7 @@ theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.Cl
     (sd : SpectralData B0) (i0 : Fin (m + 1)) (hB' : IsSkew B') {ks : List (Fin (m + 1))}
     {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks B0 = relabel π B')
     {o0 : Equiv.Perm (Fin (m + 1))} (ho0 : InLambda B' o0) {z0 : Fin (m + 1) → ℝ}
-    (hz0 : IsPerronVec B' o0 sd.ρ z0) (hz0ne : z0 ≠ 0)
-    (hline : ∀ (o : Equiv.Perm (Fin (m + 1))) (y y' : Fin (m + 1) → ℝ), IsPerronVec B' o sd.ρ y →
-      IsPerronVec B' o sd.ρ y' → y' ≠ 0 → ∃ c : ℝ, y = c • y') :
+    (hz0 : IsPerronVec B' o0 sd.ρ z0) (hz0ne : z0 ≠ 0) :
     (∀ x, z0 x ≠ 0) ∧ ∃ (o : Equiv.Perm (Fin (m + 1))) (L : Mat (m + 1)), InLambda B' o ∧
       IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
       StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) ∧
@@ -310,7 +307,7 @@ theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.Cl
   have hzvpos : ∀ x, 0 < zv x := fun x => by simpa using hpass (o.symm x)
   have hzvne : zv ≠ 0 := fun h => by have := hzvpos i0; rw [h] at this; simp at this
   have hline' : ∀ y, IsPerronVec B' o sd.ρ y → ∃ c : ℝ, y = c • zv := fun y hy =>
-    hline o y zv hy hzv hzvne
+    perron_line hskew hup sd hL hy hzv hzvne
   have hρ : 0 < sd.ρ := by linarith [sd.one_lt]
   -- no zero entry
   have hnz : ∀ x, z0 x ≠ 0 := by
@@ -355,14 +352,12 @@ theorem perronNO' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup : Upp
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
     (hB' : IsSkew B') {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))}
     (hks : mutateSeq ks B0 = relabel π B') {o0 : Equiv.Perm (Fin (m + 1))} (ho0 : InLambda B' o0)
-    {z0 : Fin (m + 1) → ℝ} (hz0 : IsPerronVec B' o0 sd.ρ z0) (hz0ne : z0 ≠ 0)
-    (hline : ∀ (o : Equiv.Perm (Fin (m + 1))) (y y' : Fin (m + 1) → ℝ), IsPerronVec B' o sd.ρ y →
-      IsPerronVec B' o sd.ρ y' → y' ≠ 0 → ∃ c : ℝ, y = c • y') :
+    {z0 : Fin (m + 1) → ℝ} (hz0 : IsPerronVec B' o0 sd.ρ z0) (hz0ne : z0 ≠ 0) :
     (∀ x, z0 x ≠ 0) ∧ ∃ (o : Equiv.Perm (Fin (m + 1))) (L : Mat (m + 1)), InLambda B' o ∧
       IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
       StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) ∧
       ∀ v w, B' v w ≠ 0 → ((opos o0 v < opos o0 w ↔ opos o v < opos o w) ↔ 0 < z0 v * z0 w) := by
   obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact perronNO D C hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne hline
+  exact perronNO D C hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne
 
 end QuiverMutation

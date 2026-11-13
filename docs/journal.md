@@ -1595,3 +1595,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - select_exists BUILT (axioms igusaSchiffler, preinj_limit, speyerThomas + ClusterModel hyp). Next: select_exists_lambda (+ InLambda via thmP), perronNO (soundness of Perron-rule NO rules; kernel-line hypothesis).
 - Phase 7 DONE: SelectExists.lean (stable_C_of_dvec, stable_C_plus, ellP_ne_zero_of_realRoot, eventual_sign, signstable_plus, select_exists(_lambda), perronNO, unconditional select_exists', perronNO'). Committing.
 - STOP POINT: report to user. Open: thm:chain (sketch, Thm M), λ- side of select not separately formalized, kernel-line hypothesis (ρ simple ⇒ 1-dim eigenspace) not discharged.
+- USER: go on kernel-line hypothesis. PLAN: perron_line: IsTransport B0 U L => Perron vecs at o form a line. (U+ρUᵀ)z=0 ⇒ Φ_Uᵀ(Uᵀz)=ρ Uᵀz; charpoly Φ_U = charpoly cox B0 (conj by L); sd.simple ⇒ eigenspace 1-dim (DominantLimit.eq_smul_of_eigvec). Then drop hline from perronNO/select_unique.
+- perron_line BUILT (SelectPass); hline removed from select_unique, perronNO, perronNO'. Full build + axioms check.
+- Docs+memory updated. Committing perron_line.
