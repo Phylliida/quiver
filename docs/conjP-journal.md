@@ -179,3 +179,10 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   Lemma O' (bounded number of outside phases) => UG for all Lorentzian A; >= 2 negative directions open (evidence
   <= 6 per dyadic range). At frames: n >= 5 has episodes with >= 2 negative eigenvalues, so needed in practice.
   Write-up update deferred until thmg reports.
+- DONE: thmg moonshot (docs/moonshots/thmg/REPORT.md). PROVED: Lemma D' (an episode directly followed by another
+  halves the top), Theorem G' (original bound nX + (nX+1) sum U_r(X) holds; T + D <= nX), Theorem P4 (n = 4:
+  <= 592X^2 + 860X + 177 macro-steps; decision polynomial in log beta modulo UG3 (unaudited) + Thm M, Lemma D, H5).
+  Gaps noted: UG3 needs timelike f' (spacelike start, conjectured +2 log2 B + 1); solver's certify_tail loop not
+  polynomial (least-m rule is). Exact ACCEL-R n=4: 33,048 descents, <= 1.62(X+1) macro-steps, X up to 2567.
+- Write-up: Remark 8.15 (G', r=3, ugr general-r items, evidence), new Section 8.7 "The descent in rank four"
+  (Lemma 8.16, Theorem 8.17, Theorem 8.18), status table, final remarks. 44 pages.
