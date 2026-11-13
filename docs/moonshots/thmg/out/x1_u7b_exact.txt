@@ -1,0 +1,43 @@
+B = [[0, -1060207693, 423346, 12], [1060207693, 0, 14548659371, -5833465], [-423346, -14548659371, 0, 2494], [-12, 5833465, -2494, 0]] ; selected order (0, 2, 3, 1) ok
+grid values: ['153/128', '1479/1024', '14037/8192', '129/64', '4973/2048', '47259/16384', '6923/2048', '4149/1024']
+u7b s is a grid value: False
+s = u7b  rule = minh  end = plain descent end: True  T=[7, 0, 0, 0] E=[3, 2, 1, 0] D=[1, 0, 0, 0] macros=21 maxrun=2
+   directly-followed episode at level 0: h_end < h_start/2 exactly: True (ratio 0.0422), finer check: True
+      ('thick', 0, 'move', 1, 2, [2.0570110067955774e+219, 3.3880042923070205e+218, 1.1309097468192312e+217, 7.924646743709925e+221])
+      ('thick', 0, 'move', 3, 1, [2.0570110067955774e+219, 3.3880042923070205e+218, 1.1309097468192312e+217, 1.0470400380461553e+217])
+      ('thick', 0, 'move', 0, 3, [3.6223733366497644e+217, 3.3880042923070205e+218, 1.1309097468192312e+217, 1.0470400380461553e+217])
+      ('thick', 0, 'move', 2, 3, [3.6223733366497644e+217, 3.3880042923070205e+218, 8.38697087730758e+215, 1.0470400380461553e+217])
+      ('episode', 0, 1, 'T-thick', 0, 1.0)
+      ('thick', 0, 'move', 1, 0, [2.5953304005424655e+217, 1.2613632017663799e+216, 8.32072737248315e+215, 1.0387655119710032e+217])
+      ('thick', 0, 'move', 0, 1, [9.555582382461717e+216, 1.2613632017663799e+216, 8.32072737248315e+215, 1.0387655119710032e+217])
+      ('thick', 0, 'move', 3, 0, [9.555582382461717e+216, 1.2613632017663799e+216, 8.32072737248315e+215, 8.32072737248315e+215])
+      ('episode', 0, 0, 'T-below', 11, 0.042152)
+      ('episode', 0, 1, 'dominant', 1, 0.659661)
+s = u7b  rule = slp  end = plain descent end: True  T=[7, 0, 0, 0] E=[3, 2, 1, 0] D=[1, 0, 0, 0] macros=11 maxrun=2
+   directly-followed episode at level 0: h_end < h_start/2 exactly: True (ratio 0.0422), finer check: True
+      ('thick', 0, 'move', 1, 2, [2.0407556149564407e+219, 3.3613158886875414e+218, 1.1219727856958347e+217, 7.862221740191356e+221])
+      ('thick', 0, 'move', 3, 1, [2.0407556149564407e+219, 3.3613158886875414e+218, 1.1219727856958347e+217, 1.0387655119710032e+217])
+      ('thick', 0, 'move', 0, 3, [3.5938176852404436e+217, 3.3613158886875414e+218, 1.1219727856958347e+217, 1.0387655119710032e+217])
+      ('thick', 0, 'move', 2, 3, [3.5938176852404436e+217, 3.3613158886875414e+218, 8.32072737248315e+215, 1.0387655119710032e+217])
+      ('episode', 0, 1, 'T-thick', 0, 1.0)
+      ('thick', 0, 'move', 1, 0, [2.5953304005424655e+217, 1.2613632017663799e+216, 8.32072737248315e+215, 1.0387655119710032e+217])
+      ('thick', 0, 'move', 0, 1, [9.555582382461717e+216, 1.2613632017663799e+216, 8.32072737248315e+215, 1.0387655119710032e+217])
+      ('thick', 0, 'move', 3, 0, [9.555582382461717e+216, 1.2613632017663799e+216, 8.32072737248315e+215, 8.32072737248315e+215])
+      ('episode', 0, 0, 'T-below', 11, 0.042152)
+      ('episode', 0, 1, 'dominant', 1, 0.659661)
+s = 153/128  rule = minh  end = plain descent end: True  T=[8, 0, 0, 0] E=[3, 1, 0, 0] D=[0, 0, 0, 0] macros=21 maxrun=1
+s = 153/128  rule = slp  end = plain descent end: True  T=[8, 0, 0, 0] E=[3, 1, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 1479/1024  rule = minh  end = plain descent end: True  T=[8, 0, 0, 0] E=[3, 1, 0, 0] D=[0, 0, 0, 0] macros=21 maxrun=1
+s = 1479/1024  rule = slp  end = plain descent end: True  T=[8, 0, 0, 0] E=[3, 1, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 14037/8192  rule = minh  end = plain descent end: True  T=[7, 0, 0, 0] E=[3, 1, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 14037/8192  rule = slp  end = plain descent end: True  T=[7, 0, 0, 0] E=[3, 1, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 129/64  rule = minh  end = plain descent end: True  T=[6, 0, 0, 0] E=[3, 2, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 129/64  rule = slp  end = plain descent end: True  T=[6, 0, 0, 0] E=[3, 2, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 4973/2048  rule = minh  end = plain descent end: True  T=[6, 0, 0, 0] E=[3, 2, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 4973/2048  rule = slp  end = plain descent end: True  T=[6, 0, 0, 0] E=[3, 2, 0, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 47259/16384  rule = minh  end = plain descent end: True  T=[8, 0, 0, 0] E=[1, 1, 1, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 47259/16384  rule = slp  end = plain descent end: True  T=[8, 0, 0, 0] E=[1, 1, 1, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 6923/2048  rule = minh  end = plain descent end: True  T=[8, 0, 0, 0] E=[1, 1, 1, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 6923/2048  rule = slp  end = plain descent end: True  T=[8, 0, 0, 0] E=[1, 1, 1, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 4149/1024  rule = minh  end = plain descent end: True  T=[8, 0, 0, 0] E=[1, 1, 1, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
+s = 4149/1024  rule = slp  end = plain descent end: True  T=[8, 0, 0, 0] E=[1, 1, 1, 0] D=[0, 0, 0, 0] macros=11 maxrun=1
