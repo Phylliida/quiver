@@ -49,6 +49,9 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature (incl. `neville_fn`) |
 | `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature (incl. `neville_fn`) |
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
+| `perron_rule`, `perron_unique`, `IsPerronVec.rotO` | Lemmas `zflip`, `perronrule` (§8) | none |
+| `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
+| `DerivedModel.lemR1` | Lemma `R1` (obtuse ends are slice chambers) | literature |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -66,6 +69,9 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `Coxeter.lean`: Lemma `coxeter`.
 * `Trace.lean`: Lemma `trace`.
 * `LowerBound.lean`: Proposition `lowerbound` (explicit eigenvectors in `ℚ(√2)`, combinatorial descent analysis).
+* `PerronFlip.lean`: Lemmas `zflip` and `perronrule` (Perron vectors under flips, the Perron rule).
+* `WindingOrder.lean`: Proposition `windingorder`, step (3).
+* `R1.lean`: Lemma `R1` (obtuse ends force genericity and are slice chambers).
 * `Wiggle.lean`: chordless cycles, winding numbers, `Λ(B)`; [FN, Thm 2.14] (`fn_wiggle`: equal winding numbers ⇒ related by rotations and unjoined exchanges), proved.
 * `ProperOrders.lean`: §7 — the axiom `neville_fn`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
 

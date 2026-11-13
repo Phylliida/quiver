@@ -53,3 +53,5 @@ open QuiverMutation
 #print axioms QuiverMutation.perron_unique
 #print axioms QuiverMutation.windingorder_sound
 #print axioms QuiverMutation.windingorder_complete
+#print axioms QuiverMutation.DerivedModel.generic_of_obtuse
+#print axioms QuiverMutation.DerivedModel.lemR1

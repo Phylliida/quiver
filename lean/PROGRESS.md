@@ -112,7 +112,7 @@ scope).
 | `thm:chain` | certifying classes form a chain (sketch, assumes Theorem M) | — | not formalized |
 | `prop:windingorder` | one element of `Λ(B)` in polynomial time | `WindingOrder.lean`: step (3) — `windingorder_sound` (difference constraints on arrows + periods of `κ` equal to the targets on all chordless cycles ⇒ sorting by `Y mod N` gives an order of `Λ(B)`) and `windingorder_complete` (if `Λ(B) ≠ ∅`, such `Y` exist for `N = n+1`). Not formalized: step (2) (that `κ`, solved from a `GF(2)`-basis of chordless cycles, has the right periods on all chordless cycles) and the running time | P (no axioms) / partial |
 | `alg:select`, `thm:selectdecide`, `prop:selectpoly` | SELECT and its correctness; polynomial selection | — | not formalized (`prop:selectpoly` out of scope) |
-| `lem:R1` | obtuse ends are slice chambers | — | not formalized |
+| `lem:R1` | obtuse ends are slice chambers | `R1.lean`: `DerivedModel.generic_of_obtuse` (an obtuse end with positive heights forces `u` generic, for every `u > 0`: a nearby generic `u'` keeps the heights positive (`exists_generic_near`), Tits + Dyer at `u'` make `LΓ` a simple system `w e`, so every real root is `±ℕ LΓ` and `φ_u` vanishes on none); `DerivedModel.lemR1` (then Proposition `descent` gives the triangular Gram matrix and the mutation class, through Theorem M) | P (literature) |
 | `sec:tauproof` | proof of Lemma `tau-shift` from `lem:dual` | the axiom `tauShift` remains (its proof needs `lem:dual`) | — |
 | `rem:STconv`, `rem:impl`, `rem:exactimpl`, `rem:auto`, `rem:select` | remarks on conventions and implementations | not mathematical statements | n/a |
 

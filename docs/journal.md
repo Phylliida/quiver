@@ -1558,3 +1558,6 @@ Proof sketch (all steps checked once; needs careful write-up):
 - lem:R1 assessment: needs invariant "every e_j in ±W'(Γ)·Γ" through seeds (cvec_generate), transport moves, descent steps; then Kac for Gram(Γ') gives genericity. ~300 lines; deferred.
 - NOW: WindingOrder.lean = prop:windingorder core: (sound) Y with 1<=Y_v-Y_u+N k_uv<=N-1 on arrows + k-periods = targets => Tuple.sort by (Y mod N, v) in Lambda; (complete) lambda in Lambda + k periods = targets => Y exists (N=n+1) via exists_potential. Step (2) (k from GF(2) basis) not formalized.
 - WindingOrder.lean BUILT, axiom-free (windingorder_sound/complete). Committing.
+- lem:R1 new plan: perturb u to generic u' (φ_{u'}>0 on obtuse Γ'), tits+dyer_simple_system at u' => real roots = ±ℕΓ' => φ_u ≠ 0 on real roots => u generic. Need: step invariants w/o genericity, generic u' near u.
+- User: new efficiency progress in writeup; reading it before continuing (R1 design paused, nothing written).
+- R1.lean BUILT (generic_of_obtuse, lemR1; axioms: preinj_limit only + std). Docs updated. Committing.
