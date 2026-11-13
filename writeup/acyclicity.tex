@@ -1157,7 +1157,11 @@ The last claim of Theorem~\ref{thm:P}, which is all that the algorithms use, als
 \item a cycle without such a vertex alternates, and mutation at a source keeps the signed count;
 \item in a triangle, two edges with $a>0$ would share a vertex, and an oriented triangle has a backward edge. For $p\to k\to q$ and $p\to q$, the identity $|a'_{pq}|=|b'_{pq}|$ after mutation at $k$ gives $[a_{pq}>0]=[a_{pk}>0]+[a_{kq}>0]$.
 \end{itemize}
-The Lean proof follows this route (\code{SevenCycles.lean}). It uses only Theorem~\ref{thm:ST} and~\cite{IS}.
+The Lean proof follows this route (\code{SevenCycles.lean}). It uses only Theorem~\ref{thm:ST} and the case of~\cite{IS} in Remark~\ref{rem:ISc}.
+\end{remark}
+
+\begin{remark}[The case of~\cite{IS} that is used]\label{rem:ISc}
+Proposition~\ref{prop:seedorder}(a) needs~\cite[Thm.~4.1]{IS} only for the $c$-vectors of a seed in a Speyer--Thomas order, and this case has an elementary proof. Let $V=(v_1\cdots v_n)$ with $s_{v_1}\cdots s_{v_n}=\Phi$, $G=V^TSV$, $W=V^TU_0V$, and let $T$ be the upper unitriangular matrix with $T+T^T=G$. Conjugation gives $\Phi V=Vc_G$, where $c_G$ is the product of the reflections in the standard basis for $G$. Both $W$ and $T$ satisfy $Xc_G=-X^T$, so the antisymmetric matrix $W-T$ is killed by $c_G-1=-T^{-1}G$. If $\det S\neq0$, this matrix is invertible: $\Phi-1=VK$ for an integer matrix $K$, and $\det(\Phi-1)=\pm\det S$, so $\det V\neq0$. Hence $W=T$, which is the claim. In general, a seed of $B^0$ is a block of a seed of $\left(\begin{smallmatrix}B^0&wI\\-wI&0\end{smallmatrix}\right)$, mutated only at the old vertices. For $w>4\sum_{a,b}|S_{ab}|$ the symmetric form of this larger matrix is nondegenerate, and the order of the old $c$-vectors is induced (\code{IgusaSchiffler.lean}, \code{seedGram}).
 \end{remark}
 
 \begin{lemma}\label{lem:swap}

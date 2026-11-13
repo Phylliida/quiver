@@ -1665,3 +1665,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - IgusaSchiffler.lean written (igusaSchiffler_nondeg, bigQ, cartan_bigQ_det_ne, bigQ_seed). Building.
 - IgusaSchiffler.lean BUILT. Rewiring SeedOrder: seedOrder_nondeg (+hdet) and seedOrder via bigQ restriction.
 - igusaSchiffler axiom deleted (seedGram via bigQ). Full build.
+- Docs (AXIOMS/PROGRESS/README) + writeup Remark rem:ISc updated. Committing.

@@ -4,7 +4,7 @@ Status: **P** proved (from the axioms listed), **A** axiom (literature), **C** a
 removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 `../writeup/acyclicity.tex`.
 
-**Summary (2026-11-13).** Theorem `chain` is now formalized (`chain`, see §8). The axiom `neville_fn` is now a theorem (`SevenCycles.lean`: Seven's chordless-cycle argument with signs, from `speyerThomas` and `igusaSchiffler`), so §7 rests on those two axioms only. Remaining literature axioms (7): `speyerThomas`, `igusaSchiffler`, `calderoKeller`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `clusterModel_exists`.
+**Summary (2026-11-13).** Theorem `chain` is now formalized (`chain`, see §8). The axiom `neville_fn` is now a theorem (`SevenCycles.lean`: Seven's chordless-cycle argument with signs, from `speyerThomas` and `igusaSchiffler`), so §7 rests on those two axioms only. The axiom `igusaSchiffler` is now a theorem for `c`-vectors (`seedGram`, `IgusaSchiffler.lean`), so seed orders, Theorem P and §7 rest on `speyerThomas` alone. Remaining literature axioms (6): `speyerThomas`, `calderoKeller`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `clusterModel_exists`.
 
 **Earlier summary (2026-11-12).** Every numbered result of the original writeup is formalized except the
 operation counts (`alg:bounded`, `thm:explicit`, which need a cost model) and the stopping rule of the
@@ -21,7 +21,7 @@ scope).
 | `lem:coxeter` (a) | `c_U` preserves `χ_U` | `coxeter_preserves` | P |
 | `lem:coxeter` (b) | `s_{w_1}⋯s_{w_n} = c_U` | `mul_reflProd_simple` (standard basis), `reflProd_gram` (general basis) | P |
 | `thm:ST` | Speyer–Thomas Thm 1.4 | `speyerThomas` | A |
-| `thm:STrep` (a) | noncrossing exceptional sequence of a seed | not needed: Proposition `seedorder` is proved from `speyerThomas` and `igusaSchiffler` | — (not needed) |
+| `thm:STrep` (a) | noncrossing exceptional sequence of a seed | not needed: Proposition `seedorder` is proved from `speyerThomas` alone (Igusa–Schiffler for `c`-vectors is the theorem `seedGram`) | — (not needed) |
 | `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
 | (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
 | (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (theorem, `Dominance.lean`, from the literature axiom `preinj_limit`) | A |
@@ -89,7 +89,7 @@ scope).
 | `cor:6n4` | improved runtime exponent `T(B) ≤ (n(1+β))^{6n⁴}` | an operation count, like `thm:explicit` (no cost model); its mathematical ingredient, at most `Σ_a ht(w_a) - n` descent steps, is `DerivedModel.depth_order` with `dp_le_ht` | out of scope |
 | `prop:lowerbound` | the descent on the triangle `(k+2, 2, k)` takes `≥ k/2` steps | `LowerBound.lean`: `triK`, `triK_mutationAcyclic` (even `k`; one mutation lowers `k` by two, `mutate_triK`); `triK_descent_long` (combinatorial core: with `x_j = e₁ - jδ`, while `2(t+1) ≤ k` the only admissible move is `x_t ↦ x_{t+2}`); `lowerbound` (eigenfunctionals `λ±` for `ρ = 3+2√2` with the algorithm's relative sign, `s² \|λ₊(e₀)\| > \|λ₋(e₀)\|`: every run that stops after `t` steps has `k ≤ 2t+1`; the eigenvectors are explicit in `ℚ(√2)`, `triK_eigen_form`); `lowerbound_solver` (with the solver's normalization by adjugate rows, `\|λ₊(e₀)\| = \|λ₋(e₀)\| = (ρ-1)²`, so the condition is the writeup's `s > 1`). Order: `triK_inLambda` (`(0,1,2) ∈ Λ(triK k)`, no axioms) and `triK_transport` (it has transport data to the acyclic `triK 0`, i.e. behaves like a seed order, Proposition `anyclass`); that it is literally a seed order (Proposition `seedorder`(a)–(c)) is not formalized | P (descent bound: no axioms) |
 | `lem:swap` | exchanging adjacent unjoined labels of a seed order | `seedOrder_swap` (+ `SeedOrderProps`, `exists_seedOrderProps`, `swap_lt_iff`) | P (no axioms beyond `seedOrder`) |
-| `thm:P` | Theorem P, corollary form: every order making `C_tᵀU₀C_t` unitriangular (in particular every seed order) lies in `Λ(B^t)` | `thmP` (+ `IsChordlessCycle`, `wind`, `InLambda`; `wind_congr`: winding numbers depend only on the relative order of joined vertices; `opos_lt_iff_companion` and `wind_eq_of_companion` = the proof of [Ne, Lemma 4.7]: for joined `v, w`, `v` precedes `w` iff `u_vw ≠ 0`). Total properness itself is not defined; the statement `σ ∈ Λ(B^t)` is what the algorithm uses | P (`speyerThomas`, `igusaSchiffler`; `neville_fn` is a theorem, `SevenCycles.lean`) |
+| `thm:P` | Theorem P, corollary form: every order making `C_tᵀU₀C_t` unitriangular (in particular every seed order) lies in `Λ(B^t)` | `thmP` (+ `IsChordlessCycle`, `wind`, `InLambda`; `wind_congr`: winding numbers depend only on the relative order of joined vertices; `opos_lt_iff_companion` and `wind_eq_of_companion` = the proof of [Ne, Lemma 4.7]: for joined `v, w`, `v` precedes `w` iff `u_vw ≠ 0`). Total properness itself is not defined; the statement `σ ∈ Λ(B^t)` is what the algorithm uses | P (`speyerThomas` only; `neville_fn` is a theorem, `SevenCycles.lean`) |
 | `cor:Lambda` (1), (2) | `Λ(B) ≠ ∅` for mutation-acyclic `B`; exchanging adjacent unjoined vertices preserves `Λ(B)` | `lambda_nonempty`, `InLambda.swap` (+ `InLambda.of_relabel`) | P (`swap`: no axioms) |
 | `cor:Lambda` (3) | the algorithms may try one order per class | not restated (the algorithms over orders are not formalized as computations); its content is (1), (2), `seedOrder_swap` and, more strongly, `prop:anyclass` below | — |
 | `lem:reject` | at most `n` bad values of `s` at a seed order | `DerivedModel.theoremBp_reject` (+ `BpGood`, `card_nongeneric_le`): for every finite set of positive rationals, at most `n` are bad (descent not terminating, or a terminal basis not walking to a certificate) | P (literature) |
@@ -137,11 +137,12 @@ scope).
   `posSys_inv_finite` (inversion sets of elements of `W` are finite).
 
 * `bdsw_generate`: removed. `cvec_generate` (`SeedOrder.lean`): along a mutation at `k`, each `c`-vector `c_j`
-  (`j ≠ k`) becomes `c_j` or `s_{c_k}(c_j)` (`cvec_mutate_mem`, from the Speyer–Thomas order, Igusa–Schiffler and
+  (`j ≠ k`) becomes `c_j` or `s_{c_k}(c_j)` (`cvec_mutate_mem`, from the order of `seedGram` and
   `B^t = C_tᵀB⁰C_t`), so the generated reflection group is unchanged.
-* `igusaSchiffler` stays an axiom. For a factorization by a *basis* of real roots and a *nondegenerate* Cartan
-  form, `χ(v_b, v_a) = 0` follows from the identity `s_{v_1}⋯s_{v_n} = I - V N⁻¹ Vᵀ S`; for corank `≥ 2` the
-  linear algebra admits nonzero antisymmetric solutions, so the general case needs the representation theory.
+* `igusaSchiffler`: removed (2026-11-13). For a nondegenerate Cartan form the conclusion is linear algebra
+  (`igusaSchiffler_nondeg`); for corank `≥ 2` the linear algebra alone admits nonzero antisymmetric solutions, but
+  only factorizations by `c`-vectors are used, and a seed of `B⁰` is a block of a seed of the nondegenerate
+  enlargement `bigQ B⁰ w = [[B⁰, wI], [-wI, 0]]`, so `seedGram` follows from the nondegenerate case.
 
 ## Supporting results (not numbered in the writeup)
 * `projClass_eq_projVec`, `tclass_isRealRoot`: `[P_i] = s_{n-1}⋯s_{i+1}e_i`, so classes of `T` are real roots.

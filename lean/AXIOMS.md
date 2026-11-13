@@ -10,7 +10,7 @@ with its source below.
 | Axiom | Source | Used by |
 |---|---|---|
 | `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), sign-coherence and completeness (`only if` half) |
-| `igusaSchiffler` | Igusa–Schiffler, *Exceptional sequences and clusters*, Thm 4.1: reflection factorizations of the Coxeter element come from exceptional sequences | seed orders (triangular Gram) |
+| ~~`igusaSchiffler`~~ | Igusa–Schiffler, *Exceptional sequences and clusters*, Thm 4.1: reflection factorizations of the Coxeter element come from exceptional sequences | **now a theorem for `c`-vectors** (2026-11-13), which is the only case used: `seedGram` (`SeedOrder.lean`). For a nondegenerate Cartan matrix, `igusaSchiffler_nondeg` (`IgusaSchiffler.lean`, no axioms): with `V = (v_1 ⋯ v_n)` and `G = VᵀSV`, `Φ V = V c_G`; `W = VᵀU₀V` and the upper part `T` of `G` both satisfy `X c_G = -Xᵀ`, so the skew `W - T` is killed by `c_G - 1 = -T⁻¹G`, which is invertible since `Φ - 1 = VK` and `det(Φ - 1) = ±det S`. In general a seed of `B⁰` is a block of a seed of `bigQ B⁰ w = [[B⁰, wI], [-wI, 0]]` (mutate at old vertices only; `bigQ_seed`), whose Cartan matrix is nondegenerate for `w > 4Σ\|S_ab\|` (`cartan_bigQ_det_ne`), and the order is induced |
 | ~~`bdsw_generate`~~ | Baumeister–Dyer–Stump–Wegener (Hurwitz transitivity) | **removed**: only its consequence for `c`-vectors is used, now the theorem `cvec_generate` (induction along mutations: each new `c`-vector is `c_j`, `s_{c_k}(c_j)` or `-c_k`) |
 | ~~`dyer_rank2`~~ | Dyer, rank-two reflection subgroups | **no longer needed**: `nostuck` (case `(γ,γ') ≥ 3`) now uses the finiteness of inversion sets (`posSys_inv_finite`) and the roots `(s_γ s_γ')^k γ` |
 | ~~`dyer_simple_system`~~ | Dyer Thm 4.4 (case `W' = W`) | **now a theorem** (for bases, which is the case used): Kac's theorem applied to the Gram matrix `PᵀSP` of `Γ` |
@@ -75,8 +75,8 @@ category are represented by lifts to `mod H ∨ H[1]` (`IsFD`), `Ext¹_C` by `ex
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, via the theorem `weights_le_two_of_psd`; case split by `isWild_of_not_psd`, now a theorem), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
 `decideMA_iff` now uses only literature axioms (with the caveat on `preinj_limit` above): `derivedModel_nonempty`,
-`igusaSchiffler`, `preinj_limit`, `spectralData_nonempty` and `speyerThomas`. **No claim of the writeup
+`preinj_limit`, `spectralData_nonempty` and `speyerThomas`. **No claim of the writeup
 remains an axiom**: `tauShift` is a theorem from `clusterModel_exists`; Theorem B uses
-`clusterModel_exists`, `igusaSchiffler`, `preinj_limit`, `spectralData_nonempty`, `speyerThomas`. Every soundness result
+`clusterModel_exists`, `preinj_limit`, `spectralData_nonempty`, `speyerThomas`. Every soundness result
 (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example
 `B33_mutationAcyclic`) uses only `speyerThomas`.

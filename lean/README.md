@@ -23,7 +23,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
-| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `igusaSchiffler`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit` |
+| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit` |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
@@ -37,16 +37,16 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...) |
 | `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists`, `speyerThomas` |
 | `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic | the axioms of `decideMA_iff` and `calderoKeller` |
-| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `igusaSchiffler`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
+| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
 | `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
 | `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |
 | `gset` | Lemma `gset` (which exponents certify) | none |
-| `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`, `igusaSchiffler`) |
+| `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`) |
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
 | `DerivedModel.theoremBp_reject` | Lemma `reject` | literature |
 | `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
-| `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | `speyerThomas`, `igusaSchiffler` |
-| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `speyerThomas`, `igusaSchiffler` (`swap`: none) |
+| `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | `speyerThomas` |
+| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `speyerThomas` (`swap`: none) |
 | `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature |
 | `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature |
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
@@ -86,6 +86,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `WindingOrder.lean`: Proposition `windingorder`, step (3).
 * `R1.lean`: Lemma `R1` (obtuse ends force genericity and are slice chambers).
 * `Wiggle.lean`: chordless cycles, winding numbers, `Λ(B)`; [FN, Thm 2.14] (`fn_wiggle`: equal winding numbers ⇒ related by rotations and unjoined exchanges), proved.
+* `IgusaSchiffler.lean`: Igusa–Schiffler for a nondegenerate Cartan matrix (linear algebra) and the nondegenerate enlargement `bigQ`; with `SeedOrder.lean` (`seedGram`) this replaces the former axiom `igusaSchiffler`.
 * `SevenCycles.lean`: `neville_fn` (formerly an axiom): seed orders lie in `Λ(B^t)`, by Seven's argument on chordless cycles.
 * `ProperOrders.lean`: §7 — Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
 * `SelectMinus.lean`: Theorem `select` and Corollary `perronNO` for `λ₋`.
