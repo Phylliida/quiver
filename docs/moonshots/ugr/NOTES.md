@@ -305,7 +305,8 @@ Ambient symmetrised Euler form: one negative eigenvalue in 659 instances, 2 in 2
 PROVED: if the ambient form is nondegenerate of signature (n-1,1), every Gram(S) met is finite, psd of corank 1
 (one affine component plus finite ones), or nondegenerate Lorentzian (a degenerate subspace of a Lorentzian space is
 psd with a <= 1-dim radical; interlacing) -- so Theorem L covers these top reductions when z is future causal
-(33079 of 56061 Lorentzian episodes) and, modulo Lemma O', all of them. For n = 4 only r <= 3 occurs (ug Theorem UG3
+(33079 of the 56156 episodes with Lorentzian Gram(S); Theorem L only needs U = span S Lorentzian, whatever
+the ambient form) and, modulo Lemma O', all of them. For n = 4 only r <= 3 occurs (ug Theorem UG3
 suffices; rank-3 GCMs never have two negative eigenvalues). For n >= 5, Gram(S) with >= 2 negative eigenvalues
 occurs (8190 episodes, r = 4..8), so the application genuinely needs item 4.
 
@@ -352,10 +353,11 @@ the cusp are hemispheres of radius at most twice the spacing of the cusp walls. 
 space are not covered: the rank-$3$ fact that they stay near one ultra-ideal point fails in rank $4$ (an exact
 counterexample is recorded), and the conjectured replacement allows a bounded number of such phases. For
 signatures with two or more negative directions nothing is proved. These cases do occur in descents for $n\ge5$.
-\item Computed evidence for general $r$: in about $1100$ adversarial searches over symmetric Cartan matrices of
+\item Computed evidence for general $r$: in $636$ adversarial searches over symmetric Cartan matrices of
 ranks $4$ to $8$ with up to four negative eigenvalues, with exact arithmetic and $X$ up to $640$, the
 straight-line play with affine blocks never needed more than $6$ steps whose first value lies in one dyadic range,
-and at most $1.04\,(X+1)$ steps in all. The play must start from a generic point: with the default choice, inputs
+and at most $1.04\,(X+1)$ steps in all ($480$ further searches on matrices without affine subdiagrams of rank at
+least $3$ gave at most $4$ per range). The play must start from a generic point: with the default choice, inputs
 were found on which it passes through an affine face and plays thousands of firings at one time.
 Suggested restatement of Conjecture~\ref{conj:UG} (what ACCEL and Theorem~G use): steps are single firings or
 closed-form compositions of allowed firings inside an affine parabolic subgroup, the game is stopped at a position
