@@ -138,6 +138,7 @@ Lemmas~\ref{lem:reject} ($n+1$ rejection) and~\ref{lem:gset} (which exponents ce
 Theorem~\ref{thm:depth} (depth bound), Corollary~\ref{cor:6n4} ($T(B)\le(n(1+\beta))^{6n^4}$), Proposition~\ref{prop:lowerbound} & Proved here, from a moonshot report checked by the audit; the proposition's identities were verified symbolically. \\
 Theorem~\ref{thm:select} (one passing class, Perron rule) and Corollary~\ref{cor:perronNO} (new \NO{} rules) & Proved here modulo Lemma~\ref{lem:dual}, without Theorem~M; from a moonshot report checked by an independent audit (\code{docs/moonshots/audit2}). \\
 Theorem~\ref{thm:chain} (the certifying classes form a chain) & Proof sketched, modulo Theorem~M. Not used by the algorithm. \\
+Conjecture~\ref{conj:UG} (uniform growth in the numbers game) & Open; proved for $r\le2$, which makes rank $3$ polynomial; for general $n$, polynomiality of the descent reduces to it (Remark~\ref{rem:ugstatus}, from a moonshot report, not yet audited). \\
 Algorithm~\ref{alg:select} (\textsc{Select}) and Theorem~\ref{thm:selectdecide} & Selection is polynomial (Proposition~\ref{prop:selectpoly}); the decision is correct modulo Theorem~M. Implemented as the default of \code{mutation\_acyclic.py}; the descent at $O^+$ is not polynomial. \\
 \bottomrule
 \end{tabular}
@@ -1459,7 +1460,37 @@ The steps of Algorithm~\ref{alg:select} before the loop over $s$ take time polyn
 Proposition~\ref{prop:windingorder} is polynomial in $n$. The characteristic polynomial of $c$ (Faddeev--LeVerrier), the removal of cyclotomic factors (only $\Phi_d$ with $\varphi(d)\le n$ can divide it), the square-free part, the isolation of $\rho$ by Sturm sequences, and the adjugate rows $\lambda_\pm\in\Z[\rho]$ all use polynomially many operations on integers of bit length polynomial in $n$ and $\log\beta$. The Perron rule needs the signs of $O(n)$ elements of $\Q(\rho)$, which take polynomial time by the separation bounds of Lemmas~\ref{lem:liouville} and~\ref{lem:lower}, together with a breadth-first search for the flip potential and two \textsc{StOk} tests. The strict-dominance test of \textsc{Spectral} is replaced by the test $f'(\rho)\ne0$ that $\rho$ is a simple root, which is one more sign in $\Q(\rho)$ and makes $\lambda_\pm$ well defined. In the implementation it is a Schur--Cohn recursion without division, whose bit length doubles at each step (from $6$ to $110{,}234$ bits for triangle-with-tail quivers with $n$ from $8$ to $14$). It is not needed here: at a mutation-acyclic input strict dominance and simplicity hold by (H5), \NO{} answers rest on Theorem~\ref{thm:select}, and \YES{} answers are certified.
 \end{proof}
 
-The descent at $O^+$ is still not polynomial in $\log\beta$: Proposition~\ref{prop:lowerbound} bounds it below at every class. Its length is bounded by Theorem~\ref{thm:depth}. Selection is no longer the bottleneck.
+The descent at $O^+$ is still not polynomial in $\log\beta$: Proposition~\ref{prop:lowerbound} bounds it below at every class. Its length is bounded by Theorem~\ref{thm:depth}. Selection is no longer the bottleneck; Section~\ref{sec:ug} describes what would make the descent polynomial too.
+
+\subsection{Toward a polynomial descent: Conjecture UG}\label{sec:ug}
+The accelerated-descent moonshot (\code{docs/moonshots/accel}) reduced the polynomiality of the descent at $O^+$ to a statement about the numbers game of Mozes and Eriksson~\cite{Mo90,Er93} (see also~\cite[\S4.3]{BB05}). We state it in a self-contained form.
+
+\emph{Setting.} Let $A=(a_{ij})$ be a symmetric generalized Cartan matrix of size $r$: integers with $a_{ii}=2$ and $a_{ij}=a_{ji}\le0$ for $i\ne j$, of any type. Let $V$ be a real vector space with a symmetric bilinear form $\ip{\,}{}$, possibly degenerate, and let $\alpha_1,\dots,\alpha_r\in V$ be linearly independent with $\ip{\alpha_i}{\alpha_j}=a_{ij}$. Put $s_i(v)=v-\ip{v}{\alpha_i}\alpha_i$. Let $h$ be a linear functional on $V$ with $h(\alpha_i)>0$ for all $i$, and let $y\in V$ have $h(y)>0$ and integer pairings $p_i=\ip{y}{\alpha_i}$. In our application $V$ is the root lattice of $Q_0$, the $\alpha_i$ are $r$ vectors of a state of the descent, $h=\vphi$ is the axis functional, and $y$ is a further root of the state.
+
+\emph{The height-bounded numbers game.} A \emph{firing} at $i$ is allowed if $p_i>0$ and $h(y)-p_i\,h(\alpha_i)>0$; it replaces $y$ by $s_i(y)=y-p_i\alpha_i$. In coordinates, $p_i\mapsto-p_i$, $p_j\mapsto p_j-a_{ij}p_i$ for $j\ne i$, and $h(y)\mapsto h(y)-p_ih(\alpha_i)$. The game stops when no firing is allowed. Each firing lowers the height by at least $\min_ih(\alpha_i)$, so the game stops after at most $2^X$ firings, where
+\[
+X=\log_2\frac{h(y)}{\min_ih(\alpha_i)}.
+\]
+This order of magnitude is attained: if $A$ contains an affine block, such as $a_{12}=-2$, plays can be translations of length about $2^X$.
+
+\emph{Affine macro-firings.} Let $J\subseteq\{1,\dots,r\}$ be such that $A_J$ is connected and of affine type (positive semidefinite with one-dimensional kernel). For symmetric integer matrices these are the extended Dynkin diagrams $\tilde A_k$ ($\tilde A_1$ being the pair with $a_{12}=-2$), $\tilde D_k$, $\tilde E_6$, $\tilde E_7$ and $\tilde E_8$. An \emph{affine macro-firing} replaces $y$ in one step by the endpoint of a maximal allowed play that fires only nodes of $J$.
+
+\begin{conjecture}[Conjecture UG, uniform growth]\label{conj:UG}
+There is a polynomial $q$ such that for every symmetric generalized Cartan matrix $A$ of size $r$, every realization $(V,\ip{\,}{},\alpha,h)$ and every starting vector $y$ as above, the height-bounded numbers game can be played to a stopping position with at most $q(r)\,(X+1)$ steps, each a single firing or an affine macro-firing, by a strategy computable in polynomial time.
+\end{conjecture}
+
+Read backwards, Conjecture~\ref{conj:UG} says that root heights grow exponentially, uniformly, except inside affine parabolic subgroups, where the growth is polynomial and can be jumped over in closed form.
+
+\begin{remark}[Status]\label{rem:ugstatus}
+The following come from the moonshot report \code{docs/\allowbreak moonshots/\allowbreak accel/\allowbreak REPORT.md}. They have \emph{not} yet been audited independently.
+\begin{itemize}
+\item Conjecture~\ref{conj:UG} holds for $r\le2$. If $a_{12}\le-3$, the heights shrink by a factor at least $4$ per useful firing. If $a_{12}=-2$, one macro-firing suffices; it is a Euclidean division. If $a_{12}\ge-1$, the play is bounded.
+\item A thick--thin variant of \textsc{Descent} (algorithm ACCEL) uses macro-steps that are compositions of the moves of Section~\ref{sec:depth}. So Theorem~\ref{thm:soundness}, Lemma~\ref{lem:R1} and Corollary~\ref{cor:R2} are unaffected, and the end is still $\Pi_\vphi$. For $n=3$, ACCEL reaches $\Pi_\vphi$ after at most $6X^2+20X+5$ macro-steps, where $X=\log_2(H_0/h_{\min})$ is the logarithmic ratio of the largest initial height to the least height of a simple root. At a frame and a grid value as in Lemma~\ref{lem:caps}, $X=O(n^4\log(n(1+\beta)))$, through Theorem~M. So for $n=3$ the descent at $O^+$, and with it Algorithm~\ref{alg:select}, takes time polynomial in $\log\beta$.
+\item For general $n$, a recursive version reaches $\Pi_\vphi$ after at most $nX+(n-1)(nX+1)\max_{r<n}U_r(X)$ macro-steps. Here $U_r(X)$ is the number of steps needed in Conjecture~\ref{conj:UG} at rank $r$. So the conjecture for $r<n$ makes the decision polynomial in $\log\beta$ at rank $n$; the case $r=3$ would give $n=4$.
+\item All vectors met by \textsc{Descent} or ACCEL at a frame have $e$-coordinates of $O(n^5\log(n(1+\beta)))$ bits, and so do the final basis, its inverse and the certificate at the least certifying exponent. So bit sizes are not an obstruction.
+\end{itemize}
+Computed evidence: in $6000$ random games of ranks $2$ to $7$, with adversarial slow starts, at most $6.33\,(\log_2\max|p_i|+1)$ steps were needed. In about $25{,}000$ exact descents at $O^+$ with $n=3,\dots,10$, ACCEL needed at most $124$ macro-steps where \textsc{Descent} needed up to $12{,}277$ moves. Periodic-run detection alone does not compress affine blocks of rank at least $3$: on an $\tilde A_2$ triangle it needed $197$ steps at $\log_2\max|p_i|=13$. So the macro-firings must be genuine closed-form jumps, for example by lattice rounding in $W_J$.
+\end{remark}
 
 \subsection{Proof of Lemma~\ref{lem:tau-shift}}\label{sec:tauproof}
 The existence part of Theorem~\ref{thm:select} proves Lemma~\ref{lem:tau-shift}, using Lemma~\ref{lem:dual} in place of the sketched step~(3). Run it on the $\lambda_-$ side. Let $\Sigma'_m=\tau^m\Sigma_0$, and let $r'_m$ be the corresponding re-rooting of the exchange tree (mutations at sources), so that again $B^{r'_m}=B^0$ with the same labels. Given any seed $t$, the argument shows that the classes $W'=\Phi^mC^{t;r'_m}$ are constant for $m\ge m_0$. Here $C^{t;r'_m}$ is the $C$-matrix of $t$ relative to the root $r'_m$, in the coordinates of the simple system $\Gamma_{\Sigma'_m}=\Phi^m\Gamma_{\Sigma_0}$. The label-preserving automorphism of the exchange tree with $r_0\mapsto r'_m$ preserves the initial matrix $B^0$, so it gives seeds $t^*_m$ of the $Q_0$-pattern with $B^{t^*_m}=B^t$ (same labels) and $C_{t^*_m}=C^{t;r'_m}=\Phi^{-m}W'$. Taking $t'=t^*_{m_0}$ and $t'_k=t^*_{m_0+k}$ gives exactly the statement of Lemma~\ref{lem:tau-shift}. Hence Proposition~\ref{prop:signstable} and Theorem~B hold modulo Theorem~M alone.
@@ -1536,7 +1567,7 @@ Theorem~\ref{thm:P} and Corollary~\ref{cor:Lambda} (Section~\ref{sec:proper}) re
 The research code \code{src/e19\_decide.py} uses $120$-digit floating point for eigenvectors and height comparisons. The standalone \code{mutation\_acyclic.py} and its Rust and JavaScript ports use exact arithmetic in $\Q(\rho)$ instead (Remark~\ref{rem:exactimpl}). \YES{} answers are always certified exactly.
 
 \subsection{Complexity}
-Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. The $n!$ orders are no longer a factor: Algorithm~\ref{alg:select} selects one class in polynomial time (Proposition~\ref{prop:selectpoly}). What remains is the descent at that class, which needs at least about $\beta/2$ steps on some inputs (Proposition~\ref{prop:lowerbound}), so a bound polynomial in $\log\beta$ would need an accelerated descent. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
+Theorem~\ref{thm:explicit} gives $T(B)\le(n(1+\beta))^{8n^5}$. For fixed $n$ this is polynomial in $\beta$, but of enormous degree, and we have no bound that is polynomial in the bit size of $B$. The $n!$ orders are no longer a factor: Algorithm~\ref{alg:select} selects one class in polynomial time (Proposition~\ref{prop:selectpoly}). What remains is the descent at that class, which needs at least about $\beta/2$ steps on some inputs (Proposition~\ref{prop:lowerbound}), so a bound polynomial in $\log\beta$ would need an accelerated descent. Section~\ref{sec:ug} reduces such a bound to Conjecture~\ref{conj:UG}, which is known for $r\le2$ and hence settles rank $3$. In our tests the descent at certifying orders took at most a few dozen steps, and the certificate exponent was always $m\in\{-1,0,1\}$.
 
 \subsection{Braid orbits}
 Separately, \code{docs/note-braid-orbit-acyclic.md} contains a proof sketch that two acyclic quivers whose companions lie in one $B_n^{\pm}$-orbit are reflection equivalent. Hence the braid orbit of the totally proper companion would be a complete invariant among mutation-acyclic quivers. This is not used here.
@@ -1546,6 +1577,7 @@ The algorithm says nothing about mutation equivalence of two quivers that are bo
 
 \begin{thebibliography}{BMRRT}
 \bibitem[AC76]{AC76} N.~A'Campo, \emph{Sur les valeurs propres de la transformation de Coxeter}, Invent.\ Math.\ \textbf{33} (1976), 61--67.
+\bibitem[BB05]{BB05} A.~Bj\"orner, F.~Brenti, \emph{Combinatorics of Coxeter Groups}, Graduate Texts in Mathematics \textbf{231}, Springer, 2005.
 \bibitem[BBH]{BBH} A.~Beineke, T.~Br\"ustle, L.~Hille, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, Algebr.\ Represent.\ Theory \textbf{14} (2011); arXiv:math/0612213.
 \bibitem[BDSW]{BDSW} B.~Baumeister, M.~Dyer, C.~Stump, P.~Wegener, \emph{A note on the transitive Hurwitz action on decompositions of parabolic Coxeter elements}, Proc.\ AMS Ser.\ B \textbf{1} (2014); arXiv:1402.2500.
 \bibitem[BMR]{BMR} A.~B.~Buan, R.~Marsh, I.~Reiten, \emph{Cluster mutation via quiver representations}, Comment.\ Math.\ Helv.\ \textbf{83} (2008).
@@ -1559,6 +1591,7 @@ The algorithm says nothing about mutation equivalence of two quivers that are bo
 \bibitem[DR81]{DR81} V.~Dlab, C.~M.~Ringel, \emph{Eigenvalues of Coxeter transformations and the Gelfand--Kirillov dimension of the preprojective algebras}, Proc.\ AMS \textbf{83} (1981), 228--232.
 \bibitem[DWZ]{DWZ} H.~Derksen, J.~Weyman, A.~Zelevinsky, \emph{Quivers with potentials and their representations II}, JAMS \textbf{23} (2010); arXiv:0904.0676.
 \bibitem[Dy90]{Dy90} M.~Dyer, \emph{Reflection subgroups of Coxeter systems}, J.\ Algebra \textbf{135} (1990).
+\bibitem[Er93]{Er93} K.~Eriksson, \emph{Strongly convergent games and Coxeter groups}, PhD thesis, KTH Stockholm, 1993.
 \bibitem[FK]{FK} C.~Fu, B.~Keller, \emph{On cluster algebras with coefficients and 2-Calabi--Yau categories}, Trans.\ AMS \textbf{362} (2010).
 \bibitem[FN]{FN} S.~Fomin, S.~Neville, \emph{Cyclically ordered quivers}, arXiv:2406.03604.
 \bibitem[FST]{FST} A.~Felikson, M.~Shapiro, P.~Tumarkin, \emph{Skew-symmetric cluster algebras of finite mutation type}, JEMS \textbf{14} (2012); arXiv:0811.1703.
@@ -1566,6 +1599,7 @@ The algorithm says nothing about mutation equivalence of two quivers that are bo
 \bibitem[IS]{IS} K.~Igusa, R.~Schiffler, \emph{Exceptional sequences and clusters}, J.\ Algebra \textbf{323} (2010); arXiv:0901.2590.
 \bibitem[Ka80]{Ka80} V.~Kac, \emph{Infinite root systems, representations of graphs and invariant theory}, Invent.\ Math.\ \textbf{56} (1980).
 \bibitem[LdlP]{LdlP} H.~Lenzing, J.~A.~de la Pe\~na, \emph{Spectral analysis of finite dimensional algebras and singularities}, in: Trends in Representation Theory of Algebras and Related Topics, EMS (2008); arXiv:0805.1018.
+\bibitem[Mo90]{Mo90} S.~Mozes, \emph{Reflection processes on graphs and Weyl groups}, J.\ Combin.\ Theory Ser.\ A \textbf{53} (1990), 128--142.
 \bibitem[Ne]{Ne} S.~Neville, \emph{Mutation-acyclic quivers are totally proper}, arXiv:2409.17832.
 \bibitem[NZ]{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ \textbf{565} (2012); arXiv:1101.3736.
 \bibitem[Ri84]{Ri84} C.~M.~Ringel, \emph{Tame algebras and integral quadratic forms}, LNM \textbf{1099}, 1984.
