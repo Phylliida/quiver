@@ -191,3 +191,5 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
     nondegenerate Lorentzian GCMs; characterise quivers with one-negative-eigenvalue Euler form (polynomial for them).
   * hisig (docs/moonshots/hisig/): >= 2 negative directions: Hilbert metric (McMullen), Lorentzian subsystems along
     the SLP, structure at frames (Perron/axis), alternative descent orders, or counterexamples.
+- PAUSED (user request): outside and hisig agents stopped shortly after launch. Resume later from their NOTES.md
+  (docs/moonshots/outside/, docs/moonshots/hisig/) or relaunch with the same prompts.
