@@ -186,3 +186,8 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   polynomial (least-m rule is). Exact ACCEL-R n=4: 33,048 descents, <= 1.62(X+1) macro-steps, X up to 2567.
 - Write-up: Remark 8.15 (G', r=3, ugr general-r items, evidence), new Section 8.7 "The descent in rank four"
   (Lemma 8.16, Theorem 8.17, Theorem 8.18), status table, final remarks. 44 pages.
+- LAUNCHED (user: "Lets try to prove it in the general case"), two agents:
+  * outside (docs/moonshots/outside/): prove Lemma O' (Lorentzian SLP crossings outside H^{r-1}) => UG for all
+    nondegenerate Lorentzian GCMs; characterise quivers with one-negative-eigenvalue Euler form (polynomial for them).
+  * hisig (docs/moonshots/hisig/): >= 2 negative directions: Hilbert metric (McMullen), Lorentzian subsystems along
+    the SLP, structure at frames (Perron/axis), alternative descent orders, or counterexamples.
