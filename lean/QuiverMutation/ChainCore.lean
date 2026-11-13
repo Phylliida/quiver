@@ -778,6 +778,331 @@ theorem prefix_sign (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
     rw [frameP_inv_apply hskew hup hj]
     exact prefix_coord_nonneg C hskew hup hconn hwild sd i0 hj hu hsec hβ hpos _
 
+/-- The value of `p` on the lift of a fundamental-domain object to the fundamental domain of `Σ_j`:
+positive exactly on the transjective objects of `T_{≥Σ_j}`, negative on regular objects. -/
+lemma pF_liftP (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
+    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) (j : ℕ) {X : D.Obj} (hX : D.IsFD X) :
+    ev (pF sd) (D.cls (D.liftP j X)) ≠ 0 ∧
+    ((∃ y, X = D.cT y ∧ (0 < ev (pF sd) (D.cls (D.liftP j X)) ↔
+        y.1 ≤ (if (y.2 : ℕ) < j then 1 else 0))) ∨
+      (D.IsRegular X ∧ ev (pF sd) (D.cls (D.liftP j X)) < 0)) := by
+  rcases fd_cases hX with ⟨y, rfl⟩ | hR
+  · have hpos : ∀ z, 0 < ev (pF sd) (D.cls (D.tobj z)) := fun z => D.pv_tobj_pos sd hskew hup z
+    by_cases hy0 : y.1 ≤ 0
+    · have hcT : D.cT y = D.tobj y := by simp [cT, hy0]
+      have hl : D.liftP j (D.cT y) = D.tobj y := by
+        rw [hcT]
+        exact D.liftP_of_not fun b _ h => sh_ne_mod_of_mod (D.P_mod b) (D.tobj_isMod hy0) h.symm
+      rw [hl]
+      refine ⟨(hpos y).ne', Or.inl ⟨y, rfl, ⟨fun _ => by split_ifs <;> omega, fun _ => hpos y⟩⟩⟩
+    · have hcT : D.cT y = D.sh (D.tobj (y.1 - 1, y.2)) := by simp [cT, hy0]
+      by_cases hb : y.1 = 1 ∧ (y.2 : ℕ) < j
+      · have hP : D.tobj (y.1 - 1, y.2) = D.P y.2 := by rw [hb.1]; simp [tobj_zero]
+        have hl : D.liftP j (D.cT y) = D.tobj (1, y.2) := by
+          rw [hcT, hP, D.liftP_shP hb.2]; simp [tobj]
+        rw [hl]
+        refine ⟨(hpos _).ne', Or.inl ⟨y, rfl, ⟨fun _ => ?_, fun _ => hpos _⟩⟩⟩
+        rw [if_pos hb.2]; omega
+      · have hl : D.liftP j (D.cT y) = D.cT y := by
+          rw [hcT]
+          refine D.liftP_of_not fun b hbj h => ?_
+          have h' := D.sh.injective h
+          have : (y.1 - 1, y.2) = (0, b) := D.tobj_injective (by rw [h', tobj_zero])
+          have h1 : y.1 = 1 := by have := congrArg Prod.fst this; simp at this; omega
+          have h2 : y.2 = b := congrArg Prod.snd this
+          exact hb ⟨h1, h2 ▸ hbj⟩
+        rw [hl, hcT, D.cls_sh, ev_neg]
+        have := hpos (y.1 - 1, y.2)
+        refine ⟨by linarith, Or.inl ⟨y, hcT.symm, ⟨fun h => by linarith, fun h => ?_⟩⟩⟩
+        exfalso
+        split_ifs at h with hj'
+        · exact hb ⟨by omega, hj'⟩
+        · omega
+  · have hl : D.liftP j X = X :=
+      D.liftP_of_not fun b _ h => sh_ne_mod_of_mod (D.P_mod b) hR.1 h.symm
+    rw [hl]
+    have := (D.perron_regular hskew hup hconn hwild sd i0 hR).1
+    exact ⟨this.ne, Or.inr ⟨hR, this⟩⟩
+
+/-- **The sign pattern at a root `r_j`.** For an order `o` whose frame consists of the `c`-vectors
+(relative to `r_j`) of the seed `q` of the pattern rooted at `r_j` (positions `a ↦` labels `τ a`),
+there is a Perron vector for `ρ` at `o` without zero entries, negative exactly where the lift of the
+corresponding summand of the cluster-tilting object to the fundamental domain of `Σ_j` has `p > 0`. -/
+theorem sign_at_prefix (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {j : ℕ}
+    (hj : j ≤ n) (q : List (Fin n)) {B' : Mat n} {o τ : Equiv.Perm (Fin n)}
+    (hgram : (colMat fun a i => ((seedOf B0 (srcPrefix n j)).C *
+        (seedOf (seedOf B0 (srcPrefix n j)).B q).C) i (τ a))ᵀ * companion B0 *
+      colMat (fun a i => ((seedOf B0 (srcPrefix n j)).C *
+        (seedOf (seedOf B0 (srcPrefix n j)).B q).C) i (τ a)) = companionAt B' o) :
+    ∃ z : Fin n → ℝ, IsPerronVec B' o sd.ρ z ∧ ∀ x, z x ≠ 0 ∧
+      (z x < 0 ↔ 0 < ev (pF sd)
+        (D.cls (D.liftP j ((ctOf C.complement (srcPrefix n j ++ q)).1 (τ (o.symm x)))))) := by
+  set X := (seedOf B0 (srcPrefix n j)).C * (seedOf (seedOf B0 (srcPrefix n j)).B q).C
+  set Lv := colMat fun a i => X i (τ a)
+  have hU : IsUnitri (companionAt B' o) := companion_isUnitri _
+  obtain ⟨zp, hzp, hP⟩ := perron_of_frame_plus hskew hup sd hgram 1
+  set Dm := colMat fun a i => Dmat C j q i (τ a)
+  have hDU : Dmᵀ * companion B0 * Lv = 1 := by
+    have hLD := lemmaD_prefix C hskew hup j hj q
+    ext a b
+    rw [← bil_entry2]
+    show bil (companion B0) (fun i => Dmat C j q i (τ a)) (fun i => X i (τ b)) = _
+    rw [bil_entry2, hLD, one_apply, one_apply]
+    simp only [τ.injective.eq_iff]
+  have hza : ∀ a, zp a = -(sd.ρ * ev (pF sd)
+      (D.cls (D.liftP j ((ctOf C.complement (srcPrefix n j ++ q)).1 (τ a))))) := by
+    intro a
+    rw [zFormula_plus hskew hup sd hU hgram hDU hzp a, colMat_mulVec_simple]
+    have : (fun i => Dmat C j q i (τ a)) =
+        -D.cls (D.liftP j ((ctOf C.complement (srcPrefix n j ++ q)).1 (τ a))) := by
+      funext i; simp [Dmat]
+    rw [this, ev_neg]; ring
+  refine ⟨fun x => zp (o.symm x), hP, fun x => ?_⟩
+  have hρ : 0 < sd.ρ := by linarith [sd.one_lt]
+  obtain ⟨hne, -⟩ := pF_liftP hskew hup hconn hwild sd i0 j
+    ((ctOf C.complement (srcPrefix n j ++ q)).2.fd (τ (o.symm x)))
+  simp only [hza]
+  refine ⟨fun h => hne (by nlinarith [h]), ⟨fun h => ?_, fun h => ?_⟩⟩
+  · by_contra hc; push Not at hc; nlinarith [mul_le_mul_of_nonneg_left hc hρ.le]
+  · nlinarith [mul_pos hρ h]
+
+/-- Shifting a generic `u` into the window `(u(P_last), ρ² u(P_last)]` by a power of `ρ²`. -/
+lemma window_shift (hskew : IsSkew B0) (hup : UpperLabelled B0) (sd : SpectralData B0)
+    {u₁ : ℝ} (hu₁ : 0 < u₁) (hgen : u₁ ∉ Set.range (D.uT sd)) (last : Fin n) :
+    ∃ k : ℤ, D.uT sd (0, last) < sd.ρ ^ (-2 * k) * u₁ ∧
+      sd.ρ ^ (-2 * k) * u₁ ≤ sd.ρ ^ 2 * D.uT sd (0, last) ∧
+      ∀ x, D.uT sd x ≠ sd.ρ ^ (-2 * k) * u₁ := by
+  have hρ1 := sd.one_lt
+  have hρ0 : 0 < sd.ρ := by linarith
+  have ha := D.uT_pos sd hskew hup (0, last)
+  obtain ⟨k, hk1, hk2⟩ := exists_mem_Ioc_zpow (div_pos hu₁ ha) (show 1 < sd.ρ ^ 2 by nlinarith)
+  have hpow : ∀ t : ℤ, (sd.ρ ^ 2) ^ t = sd.ρ ^ (2 * t) := fun t => by
+    rw [show (sd.ρ ^ 2 : ℝ) = sd.ρ ^ (2 : ℤ) by norm_cast, ← _root_.zpow_mul]
+  rw [hpow] at hk1 hk2
+  have hinv : sd.ρ ^ (-2 * k) * sd.ρ ^ (2 * k) = 1 := by
+    rw [← zpow_add₀ hρ0.ne']; simp
+  have hpos : 0 < sd.ρ ^ (-2 * k) := zpow_pos hρ0 _
+  refine ⟨k, ?_, ?_, fun x hx => hgen ⟨(x.1 + k, x.2), ?_⟩⟩
+  · rw [lt_div_iff₀ ha] at hk1
+    have e := mul_lt_mul_of_pos_left hk1 hpos
+    calc D.uT sd (0, last) = (sd.ρ ^ (-2 * k) * sd.ρ ^ (2 * k)) * D.uT sd (0, last) := by
+          rw [hinv, one_mul]
+      _ = sd.ρ ^ (-2 * k) * (sd.ρ ^ (2 * k) * D.uT sd (0, last)) := by ring
+      _ < _ := e
+  · rw [div_le_iff₀ ha] at hk2
+    have : sd.ρ ^ (2 * (k + 1)) = sd.ρ ^ (2 * k) * sd.ρ ^ 2 := by
+      rw [show 2 * (k + 1) = 2 * k + 2 by ring, zpow_add₀ hρ0.ne']; norm_cast
+    rw [this] at hk2
+    have e : sd.ρ ^ (-2 * k) * u₁ ≤ sd.ρ ^ (-2 * k) * (sd.ρ ^ (2 * k) * sd.ρ ^ 2 * D.uT sd (0, last)) :=
+      mul_le_mul_of_nonneg_left hk2 hpos.le
+    calc sd.ρ ^ (-2 * k) * u₁ ≤ _ := e
+      _ = (sd.ρ ^ (-2 * k) * sd.ρ ^ (2 * k)) * (sd.ρ ^ 2 * D.uT sd (0, last)) := by ring
+      _ = _ := by rw [hinv, one_mul]
+  · rw [D.uT_shift sd hskew hup, hx, ← mul_assoc, show 2 * k = -(-2 * k) by ring,
+      _root_.zpow_neg, inv_mul_cancel₀ hpos.ne', one_mul]
+
+end DerivedModel
+
+/-! ### Theorem `chain` -/
+
+/-- `J` is an initial segment of `V_tr = {z⁺ z⁻ < 0}` for the order `r = |z⁺/z⁻|`, ties kept
+together. -/
+def IsInitSeg (zp zm : Fin n → ℝ) (J : Set (Fin n)) : Prop :=
+  (∀ x ∈ J, zp x * zm x < 0) ∧
+    ∀ x ∈ J, ∀ y, zp y * zm y < 0 → |zp y / zm y| ≤ |zp x / zm x| → y ∈ J
+
+/-- The orientation of `o` is that of `o'` with the arrows between `J` and its complement
+reversed (`O' ⊕ cut(J)`). -/
+def CutOr (B' : Mat n) (o o' : Equiv.Perm (Fin n)) (J : Set (Fin n)) : Prop :=
+  ∀ v w, B' v w ≠ 0 → ((opos o v < opos o w ↔ opos o' v < opos o' w) ↔ (v ∈ J ↔ w ∈ J))
+
+/-- `G(o) ≠ ∅`: for some transport `L` and some `u > 0`, the signs of the axis functional `φ_u` on
+the frame satisfy `StOk` up to a global sign (writeup Lemma `gset`, with `θ = 1/u`). -/
+def GNon (B0 : Mat n) (sd : SpectralData B0) (B' : Mat n) (o : Equiv.Perm (Fin n)) : Prop :=
+  ∃ L : Mat n, IsTransport B0 (companionAt B' o) L ∧ ∃ u : ℝ, 0 < u ∧
+    (∀ a, ev (phiU sd u) (L *ᵥ simple a) ≠ 0) ∧ ∃ g : ℤ, (g = 1 ∨ g = -1) ∧
+      StOk (companionAt B' o) (fun a => g * if 0 < ev (phiU sd u) (L *ᵥ simple a) then 1 else -1)
+
+lemma pos_mul_iff_sign {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    0 < a * b ↔ (a < 0 ↔ b < 0) := by
+  rcases lt_or_gt_of_ne ha with h1 | h1 <;> rcases lt_or_gt_of_ne hb with h2 | h2
+  · exact ⟨fun _ => ⟨fun _ => h2, fun _ => h1⟩, fun _ => mul_pos_of_neg_of_neg h1 h2⟩
+  · refine ⟨fun h => absurd h (not_lt.2 (mul_neg_of_neg_of_pos h1 h2).le), fun h => ?_⟩
+    exact absurd (h.1 h1) (not_lt.2 h2.le)
+  · refine ⟨fun h => absurd h (not_lt.2 (mul_neg_of_pos_of_neg h1 h2).le), fun h => ?_⟩
+    exact absurd (h.2 h2) (not_lt.2 h1.le)
+  · exact ⟨fun _ => ⟨fun h => absurd h (not_lt.2 h1.le), fun h => absurd h (not_lt.2 h2.le)⟩,
+      fun _ => mul_pos h1 h2⟩
+
+namespace DerivedModel
+
+variable {m : ℕ} {B0 : Mat (m + 1)} {D : DerivedModel B0}
+
+/-- The frame of `c`-vectors of a seed rooted at `r_j`, in `K₀`, and its exchange matrix. -/
+lemma prefix_exchange (hskew : IsSkew B0) (hup : UpperLabelled B0) {j : ℕ} (hj : j ≤ m + 1)
+    (q : List (Fin (m + 1))) :
+    (seedOf B0 (srcPrefix (m + 1) j ++ q)).B =
+      ((seedOf B0 (srcPrefix (m + 1) j)).C * (seedOf (seedOf B0 (srcPrefix (m + 1) j)).B q).C)ᵀ *
+        B0 * ((seedOf B0 (srcPrefix (m + 1) j)).C *
+          (seedOf (seedOf B0 (srcPrefix (m + 1) j)).B q).C) := by
+  have hRskew : IsSkew (seedOf B0 (srcPrefix (m + 1) j)).B := by
+    rw [seedOf_B]; exact mutateSeq_isSkew _ hskew
+  have h1 : (seedOf B0 (srcPrefix (m + 1) j ++ q)).B = (seedOf (seedOf B0 (srcPrefix (m + 1) j)).B q).B := by
+    rw [seedOf_B, seedOf_B, seedOf_B, mutateSeq_append]
+  rw [h1, exchange_of_relabel hRskew (upper_rot hskew hup hj) q,
+    exchange_eq_cT_mul_mul_c B0 hskew hup (srcPrefix (m + 1) j)]
+  simp only [transpose_mul, Matrix.mul_assoc]
+
+/-- **Theorem `chain`, (⊆).** Let `B⁰` be a slope reference: the `u(P_b)` increase with `b` and lie
+in one window of ratio `ρ²`. For an order `o ∈ Λ(B')` with `G(o) ≠ ∅`, the orientation of `o` is
+`O⁺ ⊕ cut(J)` for an initial segment `J` of `(V_tr, r)`. Here `O⁺` is the class of an order `o⁺`
+whose `ρ`-Perron vector `z⁺` is positive, and `V_tr`, `r` come from a normalized Perron pair at
+`o⁺`. -/
+theorem chain_sub (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
+    (hsort : ∀ a b : Fin (m + 1), a ≤ b → D.uT sd (0, a) ≤ D.uT sd (0, b))
+    (hwin : ∀ a b : Fin (m + 1), D.uT sd (0, b) < sd.ρ ^ 2 * D.uT sd (0, a))
+    {B' : Mat (m + 1)} (hB' : IsSkew B') {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))}
+    (hks : mutateSeq ks B0 = relabel π B') {op : Equiv.Perm (Fin (m + 1))} (hop : InLambda B' op)
+    {zp zm : Fin (m + 1) → ℝ} (hzp : IsPerronVec B' op sd.ρ zp)
+    (hzm : IsPerronVec B' op sd.ρ⁻¹ zm) (hpos : ∀ x, 0 < zp x) (hzm0 : zm ≠ 0)
+    (hnorm : NormPV B' op zp zm) {o : Equiv.Perm (Fin (m + 1))} (ho : InLambda B' o)
+    (hG : GNon B0 sd B' o) :
+    ∃ J, IsInitSeg zp zm J ∧ CutOr B' o op J := by
+  obtain ⟨L, hL, u, hu, hne, g, hg, hst⟩ := hG
+  obtain ⟨Lp, hLp⟩ := isTransport_of_inLambda' hskew hup hks hop
+  have hρ0 : 0 < sd.ρ := by linarith [sd.one_lt]
+  set U := companionAt B' o
+  have hU : IsUnitri U := companion_isUnitri _
+  set w : Fin (m + 1) → Vec (m + 1) := fun a => L *ᵥ simple a
+  -- a generic `u₁` with the same signs
+  obtain ⟨u₁, hu₁, hu₁S, hsign₁⟩ := exists_generic_u (α := fun a => ev (qF sd) (w a))
+    (β := fun a => ev (pF sd) (w a)) hu (fun a => by rw [← ev_phiU]; exact hne a)
+    (Set.countable_range (D.uT sd))
+  -- into the window
+  obtain ⟨k, hk1, hk2, hk3⟩ := D.window_shift hskew hup sd hu₁ hu₁S (Fin.last m)
+  set u₂ := sd.ρ ^ (-2 * k) * u₁ with hu₂def
+  have hu₂ : 0 < u₂ := by positivity
+  have hgenb : ∀ b, u₂ ≠ sd.ρ ^ 2 * D.uT sd (0, b) := fun b h => by
+    have := hk3 (1, b)
+    rw [D.uT_eq sd hskew hup] at this
+    exact this (by rw [h]; norm_num [zpow_two, sq])
+  obtain ⟨j, hjn, hsec⟩ := D.window_index hskew hup sd hsort hwin (fun b => Fin.le_last b) hk1 hk2
+    hgenb
+  -- the translated frame `V = g Φ^{-k} w`
+  obtain ⟨hVroots, hVgram, hVcox⟩ := frame_zpow hskew hup hU hL.1 hL.2.1 (-k) hg
+  set V : Fin (m + 1) → Vec (m + 1) :=
+    fun a => g • (coxPow (companion_isUnitri B0) (-k) *ᵥ (L *ᵥ simple a)) with hV
+  have hφV : ∀ a, ev (phiU sd u₂) (V a) = g * (sd.ρ ^ (-k) * ev (phiU sd u₁) (w a)) := by
+    intro a
+    rw [hV, ev_zsmul, hu₂def, phiU_coxPow hskew hup sd k u₁, mulVec_mulVec, coxPow_mul_coxPow,
+      add_neg_cancel]
+    simp [coxPow, w]
+  have hφne : ∀ a, ev (phiU sd u₂) (V a) ≠ 0 := fun a => by
+    rw [hφV]
+    have := (hsign₁ a).2; rw [← ev_phiU] at this
+    have hgne : (g : ℝ) ≠ 0 := by rcases hg with h | h <;> rw [h] <;> norm_num
+    exact mul_ne_zero hgne (mul_ne_zero (zpow_pos hρ0 _).ne' this)
+  have hch : ∀ a, (Nonneg ((frameP B0 j)⁻¹ *ᵥ V a) ↔ 0 < ev (phiU sd u₂) (V a)) := fun a =>
+    prefix_sign C hskew hup hconn hwild sd i0 hjn.le hu₂ hsec (hVroots a) (hφne a)
+  have hst' : StOk U (fun a => if Nonneg ((frameP B0 j)⁻¹ *ᵥ V a) then 1 else -1) := by
+    have heq : (fun a => if Nonneg ((frameP B0 j)⁻¹ *ᵥ V a) then (1 : ℤ) else -1) =
+        fun a => g * if 0 < ev (phiU sd u) (L *ᵥ simple a) then 1 else -1 := by
+      funext a
+      have h1 := hsign₁ a
+      rw [← ev_phiU, ← ev_phiU] at h1
+      have hρk : 0 < sd.ρ ^ (-k) := zpow_pos hρ0 _
+      simp only [hch a, hφV a]
+      rcases hg with rfl | rfl
+      · by_cases hp : 0 < ev (phiU sd u) (L *ᵥ simple a)
+        · have : 0 < ev (phiU sd u₁) (w a) := h1.1.2 hp
+          simp only [hp, if_true]; rw [if_pos (by push_cast; positivity)]; norm_num
+        · have : ¬ 0 < ev (phiU sd u₁) (w a) := fun h => hp (h1.1.1 h)
+          simp only [hp, if_false]
+          rw [if_neg (by push_cast; intro h; exact this (by nlinarith))]; norm_num
+      · by_cases hp : 0 < ev (phiU sd u) (L *ᵥ simple a)
+        · have : 0 < ev (phiU sd u₁) (w a) := h1.1.2 hp
+          simp only [hp, if_true]
+          rw [if_neg (by push_cast; intro h; nlinarith [mul_pos hρk this])]; norm_num
+        · have h2 : ev (phiU sd u₁) (w a) < 0 :=
+            lt_of_le_of_ne (not_lt.1 fun h => hp (h1.1.1 h)) h1.2
+          simp only [hp, if_false]
+          rw [if_pos (by push_cast; nlinarith [mul_neg_of_pos_of_neg hρk h2])]; norm_num
+    rw [heq]; exact hst
+  -- the seed rooted at `r_j`
+  obtain ⟨ks', ℓ, hℓ⟩ := seedframe_prefix hskew hup hjn.le hU V hVroots hVgram hVcox hst'
+  set ρj := rotPerm (n := m + 1) j
+  set R := (seedOf B0 (srcPrefix (m + 1) j)).B
+  set Γ := (seedOf B0 (srcPrefix (m + 1) j)).C
+  set q := ks'.map ρj
+  have hks' : q.map ρj.symm = ks' := by simp [q, List.map_map]
+  have hrel := seedOf_relabel ρj R q
+  rw [hks'] at hrel
+  set C'' := (seedOf R q).C
+  set X := Γ * C''
+  set τ := ℓ.trans ρj
+  have hVX : ∀ a, V a = fun i => X i (τ a) := by
+    intro a
+    have h1 : V a = frameP B0 j *ᵥ (seedOf (rootQ B0 j) ks').cvec (ℓ a) := by
+      rw [hℓ, mulVec_mulVec, mul_nonsing_inv _ (frameP_det hskew hup hjn.le), one_mulVec]
+    rw [h1]
+    funext i
+    rw [show rootQ B0 j = relabel ρj R from rfl, hrel]
+    simp only [Seed.cvec, relabel_apply, frameP, mulVec, dotProduct, colMat, of_apply]
+    rw [show X i (τ a) = ∑ c, Γ i c * C'' c (ρj (ℓ a)) by simp [X, mul_apply, τ]]
+    exact Equiv.sum_comp ρj (fun c => Γ i c * C'' c (ρj (ℓ a)))
+  have hcolV : (colMat fun a i => X i (τ a)) = colMat V := by
+    congr 1; funext a; exact (hVX a).symm
+  have hgramX : (colMat fun a i => X i (τ a))ᵀ * companion B0 * colMat (fun a i => X i (τ a)) =
+      companionAt B' o := by
+    rw [hcolV]
+    ext a b
+    rw [transpose_colMat_mul_mul_apply]
+    simp only [hV, bil_smul_smul]
+    rw [bil_mulVec_mulVec, coxPow_preserves]
+    have hgg : g * g = 1 := by rcases hg with h | h <;> rw [h] <;> norm_num
+    have hLg : Lᵀ * companion B0 * L = companionAt B' o := hL.1
+    rw [hgg, one_mul, ← hLg, ← col_eq_mulVec_simple L a, ← col_eq_mulVec_simple L b, bil_entry2]
+  -- the Perron vector at `o` and the deep frame
+  obtain ⟨z, hz, hzx⟩ := sign_at_prefix C hskew hup hconn hwild sd i0 hjn.le q hgramX
+  have hBlam : B' = relabel (o.symm.trans τ) (seedOf B0 (srcPrefix (m + 1) j ++ q)).B :=
+    relabel_of_gram hskew hup (prefix_exchange hskew hup hjn.le q) hB' hgramX
+  obtain ⟨hVtr, K, hK, hr⟩ := deep_ratio C hskew hup hconn hwild sd i0 hB'
+    (srcPrefix (m + 1) j ++ q) (o.symm.trans τ) hBlam hop hLp hzp hzm hpos hzm0 hnorm
+  set T := ctOf C.complement (srcPrefix (m + 1) j ++ q)
+  -- membership in `J`
+  have hJ : ∀ x, z x < 0 ↔ ∃ y, T.1 (τ (o.symm x)) = D.cT y ∧ D.uT sd y < u₂ := by
+    intro x
+    rw [(hzx x).2]
+    obtain ⟨-, hcase⟩ := pF_liftP hskew hup hconn hwild sd i0 j (T.2.fd (τ (o.symm x)))
+    rcases hcase with ⟨y, hy, hiff⟩ | ⟨hR, hneg⟩
+    · rw [hiff]
+      constructor
+      · intro h; exact ⟨y, hy, (hsec y).2 h⟩
+      · rintro ⟨y', hy', hu'⟩
+        have := cT_injective (hy.symm.trans hy'); subst this
+        exact (hsec y).1 hu'
+    · constructor
+      · intro h; linarith
+      · rintro ⟨y', hy', -⟩; exact absurd (hy' ▸ hR) (cT_ne_regular _)
+  refine ⟨{x | z x < 0}, ⟨fun x hx => ?_, fun x hx y hy hle => ?_⟩, fun v w hvw => ?_⟩
+  · obtain ⟨y, hy, -⟩ := (hJ x).1 hx
+    exact (hVtr x).2 ⟨y, hy⟩
+  · obtain ⟨y₁, hy₁, hu₁'⟩ := (hJ x).1 hx
+    obtain ⟨y₂, hy₂⟩ := (hVtr y).1 hy
+    have h1 := hr x y₁ hy₁
+    have h2 := hr y y₂ hy₂
+    have : D.uT sd y₂ ≤ D.uT sd y₁ := by
+      rw [h1, h2] at hle; exact le_of_mul_le_mul_left hle hK
+    exact (hJ y).2 ⟨y₂, hy₂, lt_of_le_of_lt this hu₁'⟩
+  · have hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w →
+        wind B' o w = wind B' op w := fun ℓ w hw => by rw [ho ℓ w hw, hop ℓ w hw]
+    have hlineP : ∀ y, IsPerronVec B' op sd.ρ y → ∃ c : ℝ, y = c • zp := fun y hy =>
+      perron_line hskew hup sd hLp hy hzp (fun h => by have := hpos i0; rw [h] at this; simp at this)
+    rw [perron_rule hB' hw hρ0 hz (fun x => (hzx x).1) hlineP hpos hvw]
+    exact pos_mul_iff_sign (hzx v).1 (hzx w).1
+
 end DerivedModel
 
 end QuiverMutation
