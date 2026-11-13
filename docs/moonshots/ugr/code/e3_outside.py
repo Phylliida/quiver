@@ -64,8 +64,8 @@ def rank_and_inertia(vecs, A):
 def task(seed):
     rng = random.Random(seed)
     while True:
-        r = rng.choice([4, 5, 6])
-        A = random_gcm(r, [0, 1, 2, 3, 3, 4, 5], rng)
+        r = rng.choice([4, 5, 6]) if seed < 200000 else rng.choice([4, 5, 6, 7])
+        A = random_gcm(r, [0, 1, 2, 3, 3, 4, 5] if seed < 200000 else [0, 0, 1, 2, 3, 6, 10], rng)
         if inertia(A) == (r - 1, 1, 0):
             break
     # Perron vector of 2I - A -> g = (mu - 2) u, scaled to integers
@@ -78,7 +78,7 @@ def task(seed):
     M = rng.choice([5, 50, 500])
     p = [rng.randint(-M, M) for _ in range(r)]
     h = [rng.randint(1, 20) for _ in range(r)]
-    X = rng.choice([12, 20, 30]) if seed < 100000 else rng.choice([80, 150, 250])
+    X = rng.choice([12, 20, 30]) if seed < 100000 else rng.choice([80, 150, 250]) if seed < 200000 else rng.choice([40, 100])
     H = min(h) * 2 ** X
     res = slp_naive(A, p, h, H, g=g, cap=20000, roots=True)
     z = solve(A, p)
@@ -94,15 +94,24 @@ def task(seed):
     consecutive = (not idx) or (idx == list(range(idx[0], len(outs))))
     rk, inert = rank_and_inertia([res['betas'][t] for t in idx], A)
     I = sorted(set(res['seq'][t] for t in idx))
+    # greedy partition of the outside crossings into phases whose fired node sets are proper subsets of [r]
+    phases = 0
+    cur = set()
+    for t in idx:
+        if not cur or len(cur | {res['seq'][t]}) == r:
+            phases += 1
+            cur = {res['seq'][t]}
+        else:
+            cur.add(res['seq'][t])
     inert_I = inertia([[A[a][b] for b in I] for a in I]) if I else (0, 0, 0)
     return dict(seed=seed, r=r, A=A, p=p, X=X, kind=res['kind'], n=len(outs), nout=len(idx),
-                consecutive=consecutive, rank_out=rk, inert_out=inert, I=I, inert_I=inert_I,
+                consecutive=consecutive, rank_out=rk, inert_out=inert, I=I, inert_I=inert_I, phases=phases,
                 ztype='space' if zz > 0 else ('time' if zz < 0 else 'null'), maxent=max(-A[i][j] for i in range(r) for j in range(r)))
 
 
 if __name__ == '__main__':
     out, s0, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     from multiprocessing import Pool
-    with Pool(16) as pool, open(out, 'w') as fo:
+    with Pool(40) as pool, open(out, 'w') as fo:
         for rec in pool.imap_unordered(task, range(s0, s0 + n), chunksize=4):
             fo.write(json.dumps(rec) + '\n')
