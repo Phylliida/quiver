@@ -1647,3 +1647,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - chain_sup (⊇) BUILT. thm:chain both inclusions proved relative to a slope reference. Committing. Remaining: count ≤ n+1, O⁻ = O⁺⊕cut(V_tr), slope-reference construction from arbitrary Q0.
 - Adding chain corollaries: chain_minus (O⁻ = O⁺⊕cut(V_tr) via perronNO_minus) and chain_count (≤ n+1 initial segments).
 - chain_minus + IsInitSeg.total + initSeg_card_le BUILT. Committing. NEXT (c): intrinsic GNonI ⇔ GNon_ref; slope reference existence (slicechamber + transfer p0∘P=c_p p1 with c>0, window, sort by u via Thm M, relabel transfer); final unconditional theorem.
+- PLAN (c) ChainFull.lean: GNonI (vertex λ± = Σ z_y compV y x; θλ⁺+λ⁻; StOk on companionAt∘o) + class invariance + gnon frame lemma (c₊c₋<0 via norm_pair, ellP_yp_pos) ; slope ref: ratio_transport (NuTransport-style cp,cm>0 via pF/qF on projClass→tclass), sort step (Theorem M + arrow_hom ⇒ sorted relabel upper), source step rootQ B 1 (frameP, dualBasis cols = tclass), iteration potential Π r_last/r_a < (ρ²)^K; MutEquiv bookkeeping; final chain theorem.
+- SlopeRef.lean part1 written (ratY, uT_zero, ratY_transport, mulVec_projClass_of_dual, permMat*, upper_of_sorted). Building.
+- SlopeRef part2 written (dual_col_prefix, frameP_dual, pot_step, source_step, slopeRef_aux, slopeRef_exists). Building.
+- SlopeRef BUILT (slopeRef_exists). Next: ChainFull: GNonI, StOk class invariance, gnon frame lemma, final theorem.
