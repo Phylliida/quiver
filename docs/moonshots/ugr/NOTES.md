@@ -218,3 +218,11 @@ inductive statement for arbitrary generic segments of X (Theorem L handles the t
 interval; each outside phase is the SLP of the projected game of W_I: a finite group (<= N(r) crossings), an affine
 star (<= N(r) + 1 macro-steps), or a Lorentzian game of rank < r):
     U_r(B) <= 5^r (3.42 log2 B + 4) + 2 c(r) max(U_{r-1}(B), N(r) + 1) = O_r(log B).
+- Phase counts (code/e3_outside.py -> out/e3_phases_{0,100000,200000,300000}.jsonl; 7184 games with outside
+  crossings, rank 4..7): 1 phase in 7181 games, 2 phases in 3 (seeds 200380, 300614, 302328), never more. All three
+  2-phase games have an A~1 pair (entry 2) joined by an entry 1 to a pair with entry 10: first a phase in the star of
+  the A~1 cusp (crossed at spacelike points), then a phase in the star of the ultra-ideal dihedral face. => Lemma O'
+  CONJECTURED with c(r) = 2 consistent with all data.
+- E6 (code/e6_highsig.py -> out/e6_highsig.jsonl): 236 hill-climbing searches (300 steps, X = 60) on GCMs of rank
+  4..6 with 2 or 3 negative eigenvalues (entries incl. 1, 2, 6, 10, 12; commuting A~1 pairs possible): max 6
+  macro-steps per dyadic range, macros <= 0.79 (X+1) for X = 60..640.

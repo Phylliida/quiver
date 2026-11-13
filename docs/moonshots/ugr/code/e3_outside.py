@@ -1,6 +1,9 @@
-"""E3: Lorentzian GCMs of rank 4..6: SLP from a timelike f' (g ~ Perron vector); crossings at spacelike lambda_T
+"""E3: Lorentzian GCMs of rank 4..7: SLP from a timelike f' (g ~ Perron vector); crossings at spacelike lambda_T
 ('outside H^{r-1}').  For each game: number of outside crossings, rank and inertia of the span of the roots crossed
-outside, and whether they are consecutive (one block at the end).  Exact rationals.
+outside, whether they are consecutive (one block at the end), the set I of node indices fired after the exit and
+the number of greedy 'phases' (maximal runs whose fired index set is a proper subset of [r]).  Exact rationals.
+Seed ranges: < 100000 entries {0..5}, X in {12,20,30}; 100000.. X in {80,150,250}; 200000.. entries {0,1,2,3,6,10},
+rank <= 7, X in {40,100}; >= 300000 entries {0,1,2,10}, rank 4..5.
 usage: e3_outside.py OUT SEED N"""
 import sys, json, random
 from fractions import Fraction as Fr
@@ -64,8 +67,12 @@ def rank_and_inertia(vecs, A):
 def task(seed):
     rng = random.Random(seed)
     while True:
-        r = rng.choice([4, 5, 6]) if seed < 200000 else rng.choice([4, 5, 6, 7])
-        A = random_gcm(r, [0, 1, 2, 3, 3, 4, 5] if seed < 200000 else [0, 0, 1, 2, 3, 6, 10], rng)
+        if seed >= 300000:
+            r = rng.choice([4, 5])
+            A = random_gcm(r, [0, 0, 2, 2, 10, 10, 1], rng)
+        else:
+            r = rng.choice([4, 5, 6]) if seed < 200000 else rng.choice([4, 5, 6, 7])
+            A = random_gcm(r, [0, 1, 2, 3, 3, 4, 5] if seed < 200000 else [0, 0, 1, 2, 3, 6, 10], rng)
         if inertia(A) == (r - 1, 1, 0):
             break
     # Perron vector of 2I - A -> g = (mu - 2) u, scaled to integers
