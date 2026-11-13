@@ -1594,3 +1594,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - NEXT Phase 7: thm:select existence: stable_C_plus (Φ^{-m} C(srcRep m ++ ks) const), signstable_plus (sign c = sign ℓ⁺(c) for deep seed), select_exists (seed order of that seed passes λ+ test), then perronNO.
 - select_exists BUILT (axioms igusaSchiffler, preinj_limit, speyerThomas + ClusterModel hyp). Next: select_exists_lambda (+ InLambda via thmP), perronNO (soundness of Perron-rule NO rules; kernel-line hypothesis).
 - Phase 7 DONE: SelectExists.lean (stable_C_of_dvec, stable_C_plus, ellP_ne_zero_of_realRoot, eventual_sign, signstable_plus, select_exists(_lambda), perronNO, unconditional select_exists', perronNO'). Committing.
+- STOP POINT: report to user. Open: thm:chain (sketch, Thm M), λ- side of select not separately formalized, kernel-line hypothesis (ρ simple ⇒ 1-dim eigenspace) not discharged.
