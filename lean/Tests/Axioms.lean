@@ -90,4 +90,7 @@ open QuiverMutation
 #print axioms QuiverMutation.exists_normPair'
 #print axioms QuiverMutation.neville_fn
 #print axioms QuiverMutation.cntA_chordless
+#print axioms QuiverMutation.igusaSchiffler_nondeg
+#print axioms QuiverMutation.seedGram
+#print axioms QuiverMutation.seedOrder
 #print axioms QuiverMutation.thmP

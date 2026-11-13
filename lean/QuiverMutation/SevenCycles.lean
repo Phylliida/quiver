@@ -22,7 +22,7 @@ according as the cycle is forward oriented, backward oriented or neither. This i
   middle vertex (`triangle_core`).
 
 Hence every seed order lies in `Λ(B^t)` (`neville_fn`, now a theorem). The inputs are `seedOrder`
-(from `speyerThomas`, `igusaSchiffler`) only; Neville's total properness and [FN, Cor 14.10] are
+(from `speyerThomas`) only; Neville's total properness and [FN, Cor 14.10] are
 not needed.
 -/
 

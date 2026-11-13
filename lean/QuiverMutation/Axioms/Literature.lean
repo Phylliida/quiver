@@ -17,7 +17,7 @@ The conventions were checked in two ways:
   `realRoot_nonneg_or_nonpos` on the `c`-vectors) on 1750 random seeds of 9 quivers of ranks 2–5.
 
 The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` ([ST, Thm 7.2]; Nakanishi–Zelevinsky) is not an
-axiom: it is derived in `NZ.lean` from the two axioms below.
+axiom: it is derived in `NZ.lean` from the axiom below.
 -/
 
 namespace QuiverMutation
@@ -61,15 +61,11 @@ theorem realRoot_nonneg_or_nonpos {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) {v 
     (fun i j hij => by simp only [cartan, if_neg hij]; exact neg_nonpos.2 (abs_nonneg _)) hv
 
 
-/-- **Igusa–Schiffler** (K. Igusa, R. Schiffler, *Exceptional sequences and clusters*, J. Algebra
-323 (2010), Thm 4.1; arXiv:0901.2590): a factorization `s_{v_1} ⋯ s_{v_n} = s_1 ⋯ s_n` of the
-Coxeter element into reflections in real roots comes from an exceptional sequence `(E_1, …, E_n)`
-with `[E_a] = ±v_a`. In particular `χ₀(v_b, v_a) = 0` for `a < b` (`Hom^•(E_b, E_a) = 0`).
-Checked numerically on 660 seeds (`Tests/Sanity.lean`, `runIS`). -/
-axiom igusaSchiffler {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (v : Fin n → Vec n) (hroot : ∀ a, IsRealRoot (cartan B0) (v a))
-    (hprod : reflProd (cartan B0) v = coxeter B0) :
-    ∀ a b, a < b → bil (companion B0) (v b) (v a) = 0
+/- **Igusa–Schiffler** (K. Igusa, R. Schiffler, *Exceptional sequences and clusters*, J. Algebra
+323 (2010), Thm 4.1) was an axiom here (2026-11-11 to 2026-11-13). Only its consequence for
+`c`-vectors is used, and that is now the theorem `seedGram` (`SeedOrder.lean`): linear algebra when
+`cartan B⁰` is nondegenerate (`igusaSchiffler_nondeg`, `IgusaSchiffler.lean`), and in general by
+embedding `B⁰` in the nondegenerate `bigQ B⁰ w = [[B⁰, wI], [-wI, 0]]`. -/
 
 /- **Baumeister–Dyer–Stump–Wegener** (Hurwitz transitivity) was an axiom here. Only its consequence
 for `c`-vectors is used (the reflections in the `c`-vectors of a seed generate `W`), and that is now

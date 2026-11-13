@@ -9,7 +9,7 @@ The definitions (chordless cycles, winding numbers, `Λ(B)`) and the theorem `fn
 `neville_fn` (formerly a literature axiom, now the theorem in `SevenCycles.lean`): for a seed `t` of
 an acyclic `Q₀`, some linear order in which Neville's `U_t = (A_t - B_t)/2 = C_tᵀ U₀ C_t` is
 unitriangular lies in `Λ(B^t)` ([Ne, Thm 1.1] with [FN, Cor 14.10]). It is proved by Seven's
-argument on chordless cycles with signs kept, from `seedOrder` (`speyerThomas`, `igusaSchiffler`).
+argument on chordless cycles with signs kept, from `seedOrder` (`speyerThomas`).
 
 Proved from it: **Theorem P** (corollary form: every order making `U_t` unitriangular, in
 particular every seed order, lies in `Λ(B^t)`), using that equal vertex-indexed companions give equal

@@ -1661,3 +1661,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - SevenCycles part2a BUILT (source_core, edgeT/cntA/expV, shifts, index lemmas). Writing 2b (reduce_last, source_last, triangle, main induction, neville_fn theorem).
 - SevenCycles BUILT: neville_fn THEOREM (axioms: speyerThomas, igusaSchiffler). Removing axiom from ProperOrders, full build.
 - neville_fn docs updated (AXIOMS, PROGRESS, README) + writeup Remark rem:Pdirect + status rows; Seven bibitem. Committing.
+- NEW TASK (user: another literature axiom): igusaSchiffler. Plan: (1) nondegenerate case by matrix algebra: reflProd S v * V = V * c_G (G=V^T S V); W=V^T U0 V and T=upper(G) both satisfy X c_G = -X^T; Z=W-T skew, Z(c_G-1)=0, c_G-1=-T^-1 G invertible (det V≠0 from c-1 = V K, det(c-1)=±det S). (2) general B0: embed in Bhat=[[B0,wI],[-wI,0]] (det cartan ≠ 0 for w^2 > 2Σ|S|), mutate only at old vertices, restrict seed order. Only seedOrder uses IS.
+- IgusaSchiffler.lean written (igusaSchiffler_nondeg, bigQ, cartan_bigQ_det_ne, bigQ_seed). Building.
+- IgusaSchiffler.lean BUILT. Rewiring SeedOrder: seedOrder_nondeg (+hdet) and seedOrder via bigQ restriction.
+- igusaSchiffler axiom deleted (seedGram via bigQ). Full build.

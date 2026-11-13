@@ -1,4 +1,5 @@
-import QuiverMutation.TheoremA
+import QuiverMutation.IgusaSchiffler
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # Seed orders (writeup Proposition `seedorder`)
@@ -6,7 +7,7 @@ import QuiverMutation.TheoremA
 For a seed `t` of the cluster pattern of an upper labelled acyclic `B⁰`, let `σ` list the `c`-vectors
 in the Speyer–Thomas order (positive ones first, product of reflections `= Φ`), and `w_a` the
 `c`-vector in position `a`. Then
-* (a) `(χ₀(w_a, w_b))_{a,b} = U(B^t, σ)` (Igusa–Schiffler and `B^t = C_tᵀB⁰C_t`);
+* (a) `(χ₀(w_a, w_b))_{a,b} = U(B^t, σ)` (`seedGram`, i.e. Igusa–Schiffler, and `B^t = C_tᵀB⁰C_t`);
 * (b) `StOk(U(B^t, σ), ε)` for the signs `ε_a` of the `w_a`;
 * (c) the reflections `s_{w_a}` generate `W` (Baumeister–Dyer–Stump–Wegener).
 
@@ -62,8 +63,82 @@ lemma cvec_mutate_ne {t : Seed n} {k j : Fin n} (hjk : j ≠ k) :
 lemma cvec_mutate_self {t : Seed n} {k : Fin n} : (t.mutate k).cvec k = -t.cvec k := by
   ext i; simp [Seed.cvec, Seed.mutate]
 
+lemma castAdd_lt_iff (a b : Fin n) : Fin.castAdd n a < Fin.castAdd n b ↔ a < b := by
+  simp only [Fin.lt_def, Fin.coe_castAdd]
+
+lemma companion_bigQ_cc {B0 : Mat n} {w : ℤ} (a b : Fin n) :
+    companion (bigQ B0 w) (Fin.castAdd n a) (Fin.castAdd n b) = companion B0 a b := by
+  simp only [companion, (Fin.castAdd_injective n n).eq_iff, castAdd_lt_iff, bigQ_cc]
+
+/-- **Igusa–Schiffler for seeds** (formerly the axiom `igusaSchiffler`): the `c`-vectors of a seed
+can be ordered with the positive ones first so that `χ₀(c_{τ b}, c_{τ a}) = 0` for `a < b`. For a
+nondegenerate Cartan matrix this is `igusaSchiffler_nondeg` applied to the Speyer–Thomas order; in
+general the seed is a block of a seed of `bigQ B⁰ w` (nondegenerate), and the order is induced. -/
+theorem seedGram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) (ks : List (Fin n)) :
+    ∃ τ : Equiv.Perm (Fin n),
+      (∀ a b, a < b → bil (companion B0) ((seedOf B0 ks).cvec (τ b)) ((seedOf B0 ks).cvec (τ a)) = 0) ∧
+      (∀ a b, a < b → ¬ (Nonpos ((seedOf B0 ks).cvec (τ a)) ∧
+        Nonneg ((seedOf B0 ks).cvec (τ b)))) := by
+  set N := ∑ a, ∑ b, |cartan B0 a b| with hN
+  have hN0 : 0 ≤ N := Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun b _ => abs_nonneg _
+  set w : ℤ := 4 * N + 1 with hw
+  have hBs : IsSkew (bigQ B0 w) := bigQ_skew hskew
+  have hBu : UpperLabelled (bigQ B0 w) := bigQ_upper hup (by omega)
+  have hBd := cartan_bigQ_det_ne (w := w) hskew (by omega)
+  set t := seedOf B0 ks with ht
+  set t' := seedOf (bigQ B0 w) (ks.map (Fin.castAdd n)) with ht'
+  obtain ⟨hroots', -, τ', hpos', hcox'⟩ :=
+    (speyerThomas (bigQ B0 w) hBs hBu t'.cvec).1 ⟨ks.map (Fin.castAdd n), 1, fun _ => rfl⟩
+  have hIS' := igusaSchiffler_nondeg (bigQ B0 w) hBs hBu (fun a => t'.cvec (τ' a))
+    (fun a => hroots' (τ' a)) hcox' hBd
+  obtain ⟨-, hC, hC0⟩ := bigQ_seed (B0 := B0) (w := w) ks
+  have e1 : ∀ p i, t'.cvec (Fin.castAdd n p) (Fin.castAdd n i) = t.cvec p i := fun p i => hC i p
+  have e0 : ∀ p i, t'.cvec (Fin.castAdd n p) (Fin.natAdd n i) = 0 := fun p i => hC0 i p
+  have hnn : ∀ p, Nonneg (t'.cvec (Fin.castAdd n p)) ↔ Nonneg (t.cvec p) := fun p => by
+    constructor
+    · intro h i
+      have := h (Fin.castAdd n i)
+      rwa [e1] at this
+    · intro h i
+      induction i using Fin.addCases with
+      | left i => rw [e1]; exact h i
+      | right i => rw [e0]
+  have hnp : ∀ p, Nonpos (t'.cvec (Fin.castAdd n p)) ↔ Nonpos (t.cvec p) := fun p => by
+    constructor
+    · intro h i
+      have := h (Fin.castAdd n i)
+      rwa [e1] at this
+    · intro h i
+      induction i using Fin.addCases with
+      | left i => rw [e1]; exact h i
+      | right i => rw [e0]
+  have hbil : ∀ p q, bil (companion (bigQ B0 w)) (t'.cvec (Fin.castAdd n p))
+      (t'.cvec (Fin.castAdd n q)) = bil (companion B0) (t.cvec p) (t.cvec q) := fun p q => by
+    simp only [bil, dotProduct, mulVec, Fin.sum_univ_add, e1, e0, mul_zero, zero_mul,
+      Finset.sum_const_zero, add_zero, companion_bigQ_cc]
+  -- the induced order
+  set f : Fin n → ℕ := fun v => (τ'.symm (Fin.castAdd n v) : ℕ) with hf
+  have hfi : Function.Injective f := fun v v' h =>
+    Fin.castAdd_injective n n (τ'.symm.injective (Fin.ext h))
+  set σ := Tuple.sort f with hσ
+  set ps : Fin n → Fin (n + n) := fun a => τ'.symm (Fin.castAdd n (σ a)) with hps
+  have hpsσ : ∀ a, τ' (ps a) = Fin.castAdd n (σ a) := fun a => by simp [hps]
+  have hpslt : ∀ a b, a < b → ps a < ps b := by
+    intro a b h
+    have h1 := Tuple.monotone_sort f h.le
+    simp only [Function.comp, hf] at h1
+    have hne : f (σ a) ≠ f (σ b) := fun e => h.ne (σ.injective (hfi e))
+    exact Fin.lt_def.2 (lt_of_le_of_ne h1 hne)
+  refine ⟨σ, fun a b hab => ?_, fun a b hab => ?_⟩
+  · have := hIS' (ps a) (ps b) (hpslt a b hab)
+    simp only [hpsσ] at this
+    rw [hbil] at this
+    exact this
+  · have := hpos' (ps a) (ps b) (hpslt a b hab)
+    simpa only [hpsσ, hnn, hnp] using this
+
 /-- Along a mutation at `k`, every `c`-vector `c_j` (`j ≠ k`) is either unchanged or replaced by
-`s_{c_k}(c_j)` (from the Speyer–Thomas order, Igusa–Schiffler and `B^t = C_tᵀB⁰C_t`). -/
+`s_{c_k}(c_j)` (from the order of `seedGram` and `B^t = C_tᵀB⁰C_t`). -/
 lemma cvec_mutate_mem {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (ks : List (Fin n)) {k j : Fin n} (hjk : j ≠ k) :
     ((seedOf B0 ks).mutate k).cvec j = (seedOf B0 ks).cvec j ∨
@@ -71,9 +146,9 @@ lemma cvec_mutate_mem {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
         reflMat (cartan B0) ((seedOf B0 ks).cvec k) *ᵥ (seedOf B0 ks).cvec j := by
   set t := seedOf B0 ks
   have hS := isCartanLike_cartan hskew
-  obtain ⟨hroots, hob, τ, hpos, hcox⟩ :=
+  obtain ⟨hroots, hob, -⟩ :=
     (speyerThomas B0 hskew hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩
-  have hIS := igusaSchiffler B0 hskew hup (fun a => t.cvec (τ a)) (fun a => hroots (τ a)) hcox
+  obtain ⟨τ, hIS, hpos⟩ := seedGram hskew hup ks
   have hbc := bil_cartan_eq (fun h1 h2 => cartan_eq_companion_add h1 h2) hskew hup
   -- `b_kj = χ(c_j, c_k) - χ(c_k, c_j)`
   have hNZ := exchange_eq_cT_mul_mul_c B0 hskew hup ks
@@ -221,10 +296,10 @@ theorem seedOrder {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) (ks 
       (∀ a, IsRealRoot (cartan B0) ((seedOf B0 ks).cvec (σ a))) := by
   set t := seedOf B0 ks
   have hS := isCartanLike_cartan hskew
-  obtain ⟨hroots, hob, τ, hpos, hcox⟩ :=
+  obtain ⟨hroots, hob, -⟩ :=
     (speyerThomas B0 hskew hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩
+  obtain ⟨τ, hIS, hpos⟩ := seedGram hskew hup ks
   have hwroot : ∀ a, IsRealRoot (cartan B0) (t.cvec (τ a)) := fun a => hroots (τ a)
-  have hIS := igusaSchiffler B0 hskew hup (fun a => t.cvec (τ a)) hwroot hcox
   have hbc := bil_cartan_eq (fun h1 h2 => cartan_eq_companion_add h1 h2) hskew hup
   have hdiag : ∀ a, bil (companion B0) (t.cvec (τ a)) (t.cvec (τ a)) = 1 := by
     intro a
