@@ -158,3 +158,8 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - UG agent hit the session rate limit mid-work (notes: T1 rank-3 classification: every non-finite non-affine
   symmetric rank-3 GCM is Lorentzian with a pair >= 2; T2 wall rigidity in H^2; T3 straight-line play; T4 counting
   sketch; u1-u3 experiments). Resumed via SendMessage after the reset.
+- DONE: ug moonshot (docs/moonshots/ug/REPORT.md). UG PROVED for r = 3 (straight-line play SLP; U_3 <= 146 log2 B
+  + 173; condensed proof, unaudited; A~2 jump specified, not implemented). FOUND GAP in accel Theorem G: fact (d)
+  (episodes separated by thick steps) FALSE as stated (float ACCEL-R: up to 3 consecutive episodes, E_l <= T+1
+  fails in 45/15108 descents); repair conjectured ((n-1)^{l+1}(T+1)). So rank 4 polynomiality NOT yet established.
+  Write-up Remark 8.15 / status table / final remarks corrected.
