@@ -32,13 +32,14 @@ lemma ev_qF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
   · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
 
 include D in
-/-- **Proposition `signstable`**. -/
-theorem signstable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
-    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) (ks : List (Fin n)) :
+/-- **Proposition `signstable`**, from a cluster category `C` for `D`. -/
+theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : UpperLabelled B)
+    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n)
+    (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
       (seedOf B ks').B = relabel π (seedOf B ks).B ∧
       ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) := by
-  obtain ⟨ks1, π, hB1, hshift⟩ := tauShift hskew hup hconn hwild ks
+  obtain ⟨ks1, π, hB1, hshift⟩ := D.tauShift_of_cluster C hskew hup ks
   set c' : Fin n → Vec n := (seedOf B ks1).cvec
   have hroot : ∀ a, IsRealRoot (cartan B) (c' a) :=
     ((speyerThomas B hskew hup c').1 ⟨ks1, 1, fun _ => rfl⟩).1
@@ -112,6 +113,16 @@ theorem signstable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnect
       have : (0 : ℝ) < (seedOf B ksk).cvec a i := by nlinarith
       exact_mod_cast this
     exact ⟨fun _ => by rw [hq']; exact mul_pos hρpow hpos, fun _ i => (hv i).le⟩
+
+include D in
+/-- **Proposition `signstable`** (the cluster category from `clusterModel_exists`). -/
+theorem signstable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) (ks : List (Fin n)) :
+    ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
+      (seedOf B ks').B = relabel π (seedOf B ks).B ∧
+      ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) := by
+  obtain ⟨D', ⟨C'⟩⟩ := clusterModel_exists hskew hup hconn hwild
+  exact D'.signstable_of_cluster C' hskew hup hconn hwild sd i0 ks
 
 end DerivedModel
 

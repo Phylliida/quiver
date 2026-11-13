@@ -1598,3 +1598,9 @@ Proof sketch (all steps checked once; needs careful write-up):
 - USER: go on kernel-line hypothesis. PLAN: perron_line: IsTransport B0 U L => Perron vecs at o form a line. (U+ρUᵀ)z=0 ⇒ Φ_Uᵀ(Uᵀz)=ρ Uᵀz; charpoly Φ_U = charpoly cox B0 (conj by L); sd.simple ⇒ eigenspace 1-dim (DominantLimit.eq_smul_of_eigvec). Then drop hline from perronNO/select_unique.
 - perron_line BUILT (SelectPass); hline removed from select_unique, perronNO, perronNO'. Full build + axioms check.
 - Docs+memory updated. Committing perron_line.
+- USER: do 1 (λ- side of select), 2 (literature axioms, e.g. neville_fn), 3 (thm:chain). Step 1 first: reread writeup thm:select λ- statement.
+- λ- design: pass_minus = select_pass with Φ^{-m} frame, bad objects sh(tobj x) x.1>=0 (q<0) excluded by depth (d = ±cls tobj y, y.1>=m), z_a = κρ⁻¹q(d_a); g' = -g·sκ; conclusion 0<g z_a. perron_line_minus: (U+ρ⁻¹Uᵀ)z=0 ⇔ c_U z = ρ z (right eigvec), no ρ⁻¹-simplicity needed. exists_minus via stable_C (τ-shift side) + signstable_minus.
+- SignStable refactor: signstable_of_cluster (C) + wrapper signstable. Writing SelectMinus.lean.
+- SelectMinus.lean part 1 written (frame_zpow, perron_line_minus, sh_tobj_mod_pos, eventual_sign_minus, select_pass_minus). Building.
+- SelectMinus part 1 BUILT. Appending part 2 (select_exists_minus, select_unique_minus, perronNO_minus, unconditional).
+- λ- side DONE (SelectMinus.lean, same axioms as λ+). Docs updated. Committing. Next: item 2 (literature axioms): survey which are feasible (neville_fn first).

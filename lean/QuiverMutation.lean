@@ -82,5 +82,6 @@ import QuiverMutation.ClusterRound
 import QuiverMutation.ClusterStab
 import QuiverMutation.SelectPass
 import QuiverMutation.SelectExists
+import QuiverMutation.SelectMinus
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound

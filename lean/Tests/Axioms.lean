@@ -69,3 +69,10 @@ open QuiverMutation
 #print axioms QuiverMutation.perronNO
 #print axioms QuiverMutation.select_exists'
 #print axioms QuiverMutation.perronNO'
+#print axioms QuiverMutation.perron_line_minus
+#print axioms QuiverMutation.DerivedModel.select_pass_minus
+#print axioms QuiverMutation.DerivedModel.select_exists_minus
+#print axioms QuiverMutation.select_unique_minus
+#print axioms QuiverMutation.perronNO_minus
+#print axioms QuiverMutation.select_exists_minus'
+#print axioms QuiverMutation.perronNO_minus'
