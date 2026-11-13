@@ -293,4 +293,299 @@ theorem frame_of_seed_prefix (ks : List (Fin n)) {σ : Equiv.Perm (Fin n)}
 
 end Root
 
+/-! ### Normalized Perron pairs -/
+
+/-- The relative normalization of a pair of Perron vectors (vertex-indexed): with `X = X_O`,
+`z⁺ᵀ (X + Xᵀ) z⁻ > 0`. -/
+def NormPV (B' : Mat n) (o : Equiv.Perm (Fin n)) (zp zm : Fin n → ℝ) : Prop :=
+  0 < ∑ x, ∑ y, zp x * (((compV B' o x y : ℤ) : ℝ) + ((compV B' o y x : ℤ) : ℝ)) * zm y
+
+lemma normSum_pos (B' : Mat n) (o : Equiv.Perm (Fin n)) (z z' : Fin n → ℝ) :
+    ∑ x, ∑ y, z (o.symm x) * (((compV B' o x y : ℤ) : ℝ) + ((compV B' o y x : ℤ) : ℝ)) *
+      z' (o.symm y) = chiR (companionAt B' o) z z' + chiR (companionAt B' o) z' z := by
+  rw [← Equiv.sum_comp o]
+  simp only [Equiv.symm_apply_apply]
+  rw [Finset.sum_congr rfl fun a _ => (Equiv.sum_comp o _).symm]
+  simp only [Equiv.symm_apply_apply, compV_eq_companionAt]
+  have h1 : ∀ a b, z a * (((companionAt B' o a b : ℤ) : ℝ) + ((companionAt B' o b a : ℤ) : ℝ)) *
+      z' b = z a * (((companionAt B' o a b : ℤ) : ℝ) * z' b) +
+        z' b * (((companionAt B' o b a : ℤ) : ℝ) * z a) := by intros; ring
+  simp only [h1, Finset.sum_add_distrib]
+  congr 1
+  · simp [chiR, dotProduct, mulVec, toReal, Finset.mul_sum]
+  · rw [Finset.sum_comm]; simp [chiR, dotProduct, mulVec, toReal, Finset.mul_sum]
+
+/-- Perron vectors from a frame: `χ_U(z, -) = κ ℓ⁺ ∘ L` defines a Perron vector for `ρ`. -/
+lemma perron_of_frame_plus {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (sd : SpectralData B0) {B' : Mat n} {o : Equiv.Perm (Fin n)} {L : Mat n}
+    (hgram : Lᵀ * companion B0 * L = companionAt B' o) (κ : ℝ) :
+    ∃ z : Fin n → ℝ, (∀ v, chiR (companionAt B' o) z v = κ * (ellP sd ⬝ᵥ (toReal L *ᵥ v))) ∧
+      IsPerronVec B' o sd.ρ (fun x => z (o.symm x)) := by
+  set U := companionAt B' o
+  have hU : IsUnitri U := companion_isUnitri _
+  set lp : Fin n → ℝ := (toReal L)ᵀ *ᵥ (κ • ellP sd)
+  have hlp : ∀ v : Fin n → ℝ, lp ⬝ᵥ v = κ * (ellP sd ⬝ᵥ (toReal L *ᵥ v)) := by
+    intro v
+    rw [dotProduct_comm, dotProduct_mulVec, vecMul_transpose, dotProduct_comm, smul_dotProduct,
+      smul_eq_mul]
+  have hdetU : IsUnit ((toReal U)ᵀ).det := by
+    rw [det_transpose, show (toReal U).det = ((U.det : ℤ) : ℝ) from (RingHom.map_det _ _).symm,
+      det_eq_one_of_unitri hU]; simp
+  set z : Fin n → ℝ := ((toReal U)ᵀ)⁻¹ *ᵥ lp
+  have hz : ∀ v : Fin n → ℝ, chiR U z v = lp ⬝ᵥ v := by
+    intro v
+    simp only [chiR, z]
+    rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, mul_nonsing_inv _ hdetU, one_mulVec]
+  have hcoxL : coxeter B0 * L = L * reflProd (U + Uᵀ) simple := by
+    have := coxeter_conj_of_gram (companion_isUnitri B0) hU hgram
+    show reflProd (cartan B0) simple * _ = _
+    rwa [cartan_eq_companion_add hskew hup]
+  have heig : ∀ v : Fin n → ℝ, lp ⬝ᵥ (toReal (reflProd (U + Uᵀ) simple) *ᵥ v) =
+      sd.ρ * (lp ⬝ᵥ v) := by
+    intro v
+    rw [hlp, hlp, mulVec_mulVec, ← toReal_mul, ← hcoxL, toReal_mul, ← mulVec_mulVec,
+      ellP_coxeter hskew hup]
+    ring
+  exact ⟨z, fun v => by rw [hz, hlp], isPerronVec_of_chi heig hz⟩
+
+/-- Perron vectors from a frame: `χ_U(z, -) = κ ℓ⁻ ∘ L` defines a Perron vector for `ρ⁻¹`. -/
+lemma perron_of_frame_minus {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (sd : SpectralData B0) {B' : Mat n} {o : Equiv.Perm (Fin n)} {L : Mat n}
+    (hgram : Lᵀ * companion B0 * L = companionAt B' o) (κ : ℝ) :
+    ∃ z : Fin n → ℝ, (∀ v, chiR (companionAt B' o) z v = κ * (ellM sd ⬝ᵥ (toReal L *ᵥ v))) ∧
+      IsPerronVec B' o sd.ρ⁻¹ (fun x => z (o.symm x)) := by
+  set U := companionAt B' o
+  have hU : IsUnitri U := companion_isUnitri _
+  set lp : Fin n → ℝ := (toReal L)ᵀ *ᵥ (κ • ellM sd)
+  have hlp : ∀ v : Fin n → ℝ, lp ⬝ᵥ v = κ * (ellM sd ⬝ᵥ (toReal L *ᵥ v)) := by
+    intro v
+    rw [dotProduct_comm, dotProduct_mulVec, vecMul_transpose, dotProduct_comm, smul_dotProduct,
+      smul_eq_mul]
+  have hdetU : IsUnit ((toReal U)ᵀ).det := by
+    rw [det_transpose, show (toReal U).det = ((U.det : ℤ) : ℝ) from (RingHom.map_det _ _).symm,
+      det_eq_one_of_unitri hU]; simp
+  set z : Fin n → ℝ := ((toReal U)ᵀ)⁻¹ *ᵥ lp
+  have hz : ∀ v : Fin n → ℝ, chiR U z v = lp ⬝ᵥ v := by
+    intro v
+    simp only [chiR, z]
+    rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, mul_nonsing_inv _ hdetU, one_mulVec]
+  have hcoxL : coxeter B0 * L = L * reflProd (U + Uᵀ) simple := by
+    have := coxeter_conj_of_gram (companion_isUnitri B0) hU hgram
+    show reflProd (cartan B0) simple * _ = _
+    rwa [cartan_eq_companion_add hskew hup]
+  have heig : ∀ v : Fin n → ℝ, lp ⬝ᵥ (toReal (reflProd (U + Uᵀ) simple) *ᵥ v) =
+      sd.ρ⁻¹ * (lp ⬝ᵥ v) := by
+    intro v
+    rw [hlp, hlp, mulVec_mulVec, ← toReal_mul, ← hcoxL, toReal_mul, ← mulVec_mulVec,
+      ellM_coxeter hskew hup]
+    ring
+  exact ⟨z, fun v => by rw [hz, hlp], isPerronVec_of_chi heig hz⟩
+
+lemma bil_entry2 (M N Q : Mat n) (a b : Fin n) :
+    bil Q (fun i => M i a) (fun i => N i b) = (Mᵀ * Q * N) a b := by
+  simp only [bil, dotProduct, mulVec, mul_apply, transpose_apply, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by ring
+
+namespace DerivedModel
+
+variable {m : ℕ} {B0 : Mat (m + 1)} {D : DerivedModel B0}
+
+/-- **`V_tr` and `r` from a seed.** Let `p` be a path of the pattern of `B⁰` whose exchange matrix is
+`B'` up to the relabelling `λ`, with cluster-tilting object `T`. For a normalized pair of Perron
+vectors `(z⁺, z⁻)` at an order `o⁺ ∈ Λ(B')` with `z⁺ > 0`: `z⁺_x z⁻_x < 0` exactly when the summand
+`T_{lam x}` is transjective, and then `|z⁺_x / z⁻_x| = K u(T_{lam x})` for one constant `K > 0`. The proof
+uses the frame of the deep seed `srcRep M ++ p` (cluster-tilting object `τ_C^M T`), whose class is the
+one with a positive Perron vector. -/
+theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
+    {B' : Mat (m + 1)} (hB' : IsSkew B') (p : List (Fin (m + 1))) (lam : Equiv.Perm (Fin (m + 1)))
+    (hBlam : B' = relabel lam (seedOf B0 p).B)
+    {op : Equiv.Perm (Fin (m + 1))} (hop : InLambda B' op) {Lp : Mat (m + 1)}
+    (hLp : IsTransport B0 (companionAt B' op) Lp)
+    {zp zm : Fin (m + 1) → ℝ} (hzp : IsPerronVec B' op sd.ρ zp)
+    (hzm : IsPerronVec B' op sd.ρ⁻¹ zm) (hpos : ∀ x, 0 < zp x) (hzm0 : zm ≠ 0)
+    (hnorm : NormPV B' op zp zm) :
+    (∀ x, zp x * zm x < 0 ↔ ∃ y, (ctOf C.complement p).1 (lam x) = D.cT y) ∧
+    ∃ K : ℝ, 0 < K ∧ ∀ x y, (ctOf C.complement p).1 (lam x) = D.cT y →
+      |zp x / zm x| = K * D.uT sd y := by
+  set T := ctOf C.complement p with hTdef
+  have hρ0 : 0 < sd.ρ := by linarith [sd.one_lt]
+  -- a depth `M` past all transjective summands
+  have hMc : ∀ c, ∃ Mc : ℕ, ∀ y, T.1 c = D.cT y → 1 ≤ y.1 + Mc := by
+    intro c
+    by_cases h : ∃ y, T.1 c = D.cT y
+    · obtain ⟨y0, hy0⟩ := h
+      refine ⟨(1 - y0.1).toNat, fun y hy => ?_⟩
+      have := cT_injective (hy.symm.trans hy0); subst this; omega
+    · push Not at h; exact ⟨0, fun y hy => absurd hy (h y)⟩
+  choose Mc hMc using hMc
+  set M := Finset.univ.sup Mc
+  have hM : ∀ c y, T.1 c = D.cT y → 1 ≤ y.1 + M := fun c y hy => by
+    have := hMc c y hy; have : Mc c ≤ M := Finset.le_sup (Finset.mem_univ c); omega
+  -- the deep seed
+  set pM := srcRep (m + 1) M ++ p
+  have hTM : ∀ c, (ctOf C.complement pM).1 c = (D.tauC)^[M] (T.1 c) := fun c => by
+    rw [ctOf_srcRep_append C hskew hup, iter_tauCT_val]
+  have hBM : (seedOf B0 pM).B = (seedOf B0 p).B := by
+    rw [seedOf_B, seedOf_B, mutateSeq_append, mutateSeq_srcRep hskew hup]
+  -- classes of the deep summands
+  have hdv : ∀ c, dvec B0 pM c = -D.cls ((D.tauC)^[M] (T.1 c)) := fun c => by
+    rw [C.lemmaD, hTM]
+  have htr : ∀ c y, T.1 c = D.cT y →
+      dvec B0 pM c = D.cls (D.tobj (y.1 + M - 1, y.2)) := by
+    intro c y hy
+    rw [hdv, hy, tauC_iter_cT]
+    have h1 := hM c y hy
+    simp only [cT]
+    rw [if_neg (by push_cast; omega), D.cls_sh, neg_neg]
+  have hreg : ∀ c, D.IsRegular (T.1 c) → D.IsRegular ((D.tauC)^[M] (T.1 c)) := fun c hc =>
+    (tauC_iter_regular C M hc).1
+  have hpd : ∀ c, 0 < ev (pF sd) (dvec B0 pM c) := by
+    intro c
+    rcases fd_cases (T.2.fd c) with ⟨y, hy⟩ | hc
+    · rw [htr c y hy]; exact D.pv_tobj_pos sd hskew hup _
+    · rw [hdv, ev_neg, neg_pos]; exact (D.perron_regular hskew hup hconn hwild sd i0 (hreg c hc)).1
+  -- the seed order of the deep seed and its frame
+  obtain ⟨σ, hgram0, -, -, -, -⟩ := seedOrder hskew hup pM
+  set LM := colMat fun a => (seedOf B0 pM).cvec (σ a)
+  set oM := σ.trans lam.symm
+  have hσo : ∀ x, σ (oM.symm x) = lam x := fun x => by simp [oM]
+  have hUM : companionAt B' oM = companionAt (seedOf B0 pM).B σ := by
+    rw [hBM, hBlam]
+    simp only [companionAt, relabel_relabel]
+    congr 2; ext a; simp [oM]
+  have hgramM : LMᵀ * companion B0 * LM = companionAt B' oM := by
+    rw [hUM]; ext a b; rw [transpose_colMat_mul_mul_apply]; exact hgram0 a b
+  have hoM : InLambda B' oM := by
+    have h := thmP hskew hup pM hgram0
+    rw [hBM] at h
+    have h' : InLambda (relabel lam.symm B') σ := by
+      rw [hBlam, relabel_relabel]; simpa using h
+    exact h'.of_relabel
+  have hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w →
+      wind B' oM w = wind B' op w := fun ℓ w hw => by rw [hoM ℓ w hw, hop ℓ w hw]
+  -- the dual basis of the frame
+  set Dm := colMat fun a => dvec B0 pM (σ a)
+  have hDU : Dmᵀ * companion B0 * LM = 1 := by
+    have hspec := dualBasis_spec hskew hup pM
+    ext a b
+    rw [← bil_entry2]
+    show bil (companion B0) (fun i => dualBasis B0 pM i (σ a))
+      (fun i => (seedOf B0 pM).C i (σ b)) = _
+    rw [bil_entry2, hspec, one_apply, one_apply]
+    simp only [σ.injective.eq_iff]
+  -- Perron vectors at `oM`
+  have hUMu : IsUnitri (companionAt B' oM) := companion_isUnitri _
+  obtain ⟨zP, hzP, hPP⟩ := perron_of_frame_plus hskew hup sd hgramM 1
+  obtain ⟨zM, hzM, hPM⟩ := perron_of_frame_minus hskew hup sd hgramM (-1)
+  have hzPa : ∀ a, zP a = sd.ρ * ev (pF sd) (dvec B0 pM (σ a)) := fun a => by
+    rw [zFormula_plus hskew hup sd hUMu hgramM hDU hzP a, colMat_mulVec_simple]; ring
+  have hzMa : ∀ a, zM a = -(sd.ρ⁻¹ * ev (qF sd) (dvec B0 pM (σ a))) := fun a => by
+    rw [zFormula_minus hskew hup sd hUMu hgramM hDU hzM a, colMat_mulVec_simple]; ring
+  set zPv : Fin (m + 1) → ℝ := fun x => zP (oM.symm x)
+  set zMv : Fin (m + 1) → ℝ := fun x => zM (oM.symm x)
+  have hzPv : ∀ x, zPv x = sd.ρ * ev (pF sd) (dvec B0 pM (lam x)) := fun x => by
+    simp only [zPv, hzPa, hσo]
+  have hzMv : ∀ x, zMv x = -(sd.ρ⁻¹ * ev (qF sd) (dvec B0 pM (lam x))) := fun x => by
+    simp only [zMv, hzMa, hσo]
+  have hposP : ∀ x, 0 < zPv x := fun x => by rw [hzPv]; exact mul_pos hρ0 (hpd _)
+  -- the class of `oM` is the class of `op`
+  have hlineP : ∀ y, IsPerronVec B' op sd.ρ y → ∃ c : ℝ, y = c • zp := fun y hy =>
+    perron_line hskew hup sd hLp hy hzp (fun h => by have := hpos i0; rw [h] at this; simp at this)
+  have hsame : SameOr B' oM op :=
+    perron_unique hB' hw hρ0 hPP hposP hlineP hpos
+  have hcompV := compV_congr hsame
+  have hPPo : IsPerronVec B' op sd.ρ zPv := by
+    intro x; have := hPP x; rwa [hcompV] at this
+  have hPMo : IsPerronVec B' op sd.ρ⁻¹ zMv := by
+    intro x; have := hPM x; rwa [hcompV] at this
+  -- scalars
+  obtain ⟨c₁, hc₁⟩ := perron_line hskew hup sd hLp hzp hPPo
+    (fun h => by have := hposP i0; rw [h] at this; simp at this)
+  have hqd0 : ∀ c, ev (qF sd) (dvec B0 pM c) ≠ 0 := by
+    intro c
+    rcases fd_cases (T.2.fd c) with ⟨y, hy⟩ | hc
+    · rw [htr c y hy]; exact (D.qv_tobj_pos sd hskew hup _).ne'
+    · rw [hdv, ev_neg, neg_ne_zero]
+      exact (D.perron_regular hskew hup hconn hwild sd i0 (hreg c hc)).2.ne'
+  have hzMv0 : zMv ≠ 0 := fun h => by
+    have := congrFun h i0
+    rw [hzMv] at this
+    simp only [Pi.zero_apply, neg_eq_zero, mul_eq_zero, inv_eq_zero] at this
+    rcases this with h1 | h1
+    · linarith
+    · exact hqd0 _ h1
+  obtain ⟨c₂, hc₂⟩ := perron_line_minus hskew hup sd hLp hzm hPMo hzMv0
+  have hc₁pos : 0 < c₁ := by
+    have h1 := congrFun hc₁ i0; simp only [Pi.smul_apply, smul_eq_mul] at h1
+    have := hpos i0; have := hposP i0
+    rw [h1] at *; exact pos_of_mul_pos_left (by linarith) (hposP i0).le
+  have hnormM : 0 < chiR (companionAt B' oM) zP zM + chiR (companionAt B' oM) zM zP := by
+    rw [norm_pair hskew hup sd hUMu hgramM hzP hzM]
+    have := D.ellP_yp_pos hskew hup hconn hwild sd i0
+    have := sd.one_lt
+    nlinarith
+  have hc₁₂ : 0 < c₁ * c₂ := by
+    unfold NormPV at hnorm
+    rw [hcompV.symm] at hnorm
+    have e : ∑ x, ∑ y, zp x * (((compV B' oM x y : ℤ) : ℝ) + ((compV B' oM y x : ℤ) : ℝ)) * zm y =
+        c₁ * c₂ * (chiR (companionAt B' oM) zP zM + chiR (companionAt B' oM) zM zP) := by
+      rw [← normSum_pos, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun y _ => ?_
+      rw [hc₁, hc₂]; simp only [Pi.smul_apply, smul_eq_mul, zPv, zMv]; ring
+    rw [e] at hnorm
+    exact pos_of_mul_pos_left hnorm hnormM.le
+  have hc₂pos : 0 < c₂ := pos_of_mul_pos_right hc₁₂ hc₁pos.le
+  -- conclusions
+  have hzpx : ∀ x, zp x = c₁ * zPv x := fun x => by
+    have := congrFun hc₁ x; simpa using this
+  have hzmx : ∀ x, zm x = c₂ * zMv x := fun x => by
+    have := congrFun hc₂ x; simpa using this
+  refine ⟨fun x => ?_, ⟨c₁ / c₂ * sd.ρ ^ (2 * M), by positivity, fun x y hy => ?_⟩⟩
+  · rw [hzpx, hzmx, hzPv, hzMv]
+    constructor
+    · intro hneg
+      rcases fd_cases (T.2.fd (lam x)) with hy | hc
+      · exact hy
+      · exfalso
+        rw [hdv, ev_neg, ev_neg] at hneg
+        have h1 := (D.perron_regular hskew hup hconn hwild sd i0 (hreg _ hc)).1
+        have h2 := (D.perron_regular hskew hup hconn hwild sd i0 (hreg _ hc)).2
+        have : 0 < sd.ρ⁻¹ := inv_pos.2 hρ0
+        have h3 : 0 < c₁ * c₂ * sd.ρ * sd.ρ⁻¹ := by positivity
+        nlinarith [mul_pos (neg_pos.2 h1) h2]
+    · rintro ⟨y, hy⟩
+      rw [htr _ y hy]
+      have h1 := D.pv_tobj_pos sd hskew hup (y.1 + M - 1, y.2)
+      have h2 := D.qv_tobj_pos sd hskew hup (y.1 + M - 1, y.2)
+      simp only [pv, qv] at h1 h2
+      have : 0 < sd.ρ⁻¹ := inv_pos.2 hρ0
+      have h3 : 0 < c₁ * c₂ * sd.ρ * sd.ρ⁻¹ := by positivity
+      nlinarith [mul_pos h1 h2]
+  · rw [hzpx, hzmx, hzPv, hzMv, htr _ y hy]
+    set z : ℤ × Fin (m + 1) := (y.1 + M - 1, y.2)
+    have h1 := D.pv_tobj_pos sd hskew hup z
+    have h2 := D.qv_tobj_pos sd hskew hup z
+    simp only [pv, qv] at h1 h2
+    set P := ev (pF sd) (D.cls (D.tobj z))
+    set Q := ev (qF sd) (D.cls (D.tobj z))
+    have hPQ : P / Q = D.uT sd z := rfl
+    have hz : D.uT sd z = sd.ρ ^ (2 * ((M : ℤ) - 1)) * D.uT sd y := by
+      have := D.uT_shift sd hskew hup y ((M : ℤ) - 1)
+      rw [show (y.1 + ((M : ℤ) - 1), y.2) = z from Prod.ext (by simp [z]; ring) rfl] at this
+      exact this
+    have hρne : sd.ρ ≠ 0 := hρ0.ne'
+    have key : c₁ * (sd.ρ * P) / (c₂ * -(sd.ρ⁻¹ * Q)) = -(c₁ / c₂ * sd.ρ ^ 2 * (P / Q)) := by
+      field_simp
+    rw [key, abs_neg, abs_of_pos (by positivity), hPQ, hz]
+    have hpow : sd.ρ ^ 2 * sd.ρ ^ (2 * ((M : ℤ) - 1)) = sd.ρ ^ (2 * M) := by
+      rw [← zpow_natCast sd.ρ 2, ← zpow_add₀ hρne, ← zpow_natCast]
+      congr 1; push_cast; ring
+    rw [← hpow]; ring
+
+end DerivedModel
+
 end QuiverMutation

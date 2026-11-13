@@ -1637,3 +1637,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - ChainCore part A written (zFormula_plus/minus, norm_pair). Building.
 - ChainCore part A BUILT. Writing part B (rootQ facts, seedframe_prefix, frame_of_seed_prefix with W-generation).
 - ChainCore parts A,B BUILT (zFormula±, norm_pair, rootQ facts, frameP root transfers, seedframe_prefix, frame_of_seed_prefix). Committing. NEXT Part C: deep_ratio (V_tr = transjective summands, r = K uT(idx)) via deep τ-shift srcRep M ++ p, seedOrder frame, perron_unique ⇒ class O⁺, perron_line(±) + norm_pair for scalars. Then Part D: J at r_j and theorems ⊆, ⊇.
+- ChainCore part C start: NormPV, normSum_pos, perron_of_frame± BUILT. Writing deep_ratio.
+- deep_ratio BUILT (V_tr ⇔ transjective summand; |zp/zm| = K uT(idx)). Committing. NEXT Part D: helpers (phiU shift by coxPow k; perturb u generic; window index j + hsec; P⁻¹ coords = Σ_j-coords; B' = relabel lam B_t from Gram), sign_at_prefix (z^o<0 ⇔ p(cls lift)>0), chain_sub, chain_sup.
