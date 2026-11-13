@@ -1,5 +1,6 @@
 import QuiverMutation.PrefixFrame
 import QuiverMutation.SelectMinus
+import Mathlib.Topology.Algebra.Module.Cardinality
 
 /-!
 # Theorem `chain`: Perron vectors from frames
@@ -585,6 +586,197 @@ theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled
       rw [← zpow_natCast sd.ρ 2, ← zpow_add₀ hρne, ← zpow_natCast]
       congr 1; push_cast; ring
     rw [← hpow]; ring
+
+end DerivedModel
+
+/-! ### Helpers for Theorem `chain` -/
+
+/-- `φ_{ρ^{-2k} u}(v) = ρ^{-k} φ_u(Φ^k v)`. -/
+lemma phiU_coxPow {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) (sd : SpectralData B0)
+    (k : ℤ) (u : ℝ) (v : Vec n) :
+    ev (phiU sd (sd.ρ ^ (-2 * k) * u)) v =
+      sd.ρ ^ (-k) * ev (phiU sd u) (coxPow (companion_isUnitri B0) k *ᵥ v) := by
+  have hρ : sd.ρ ≠ 0 := by linarith [sd.one_lt]
+  rw [ev_phiU, ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup]
+  rw [show -2 * k = -k + -k by ring, zpow_add₀ hρ]
+  have : sd.ρ ^ (-k) * sd.ρ ^ k = 1 := by rw [← zpow_add₀ hρ]; simp
+  linear_combination (ev (pF sd) v) * this
+
+/-- A skew matrix is `Uᵀ - U` for its companion in any order. -/
+lemma companion_transpose_sub {M : Mat n} (hM : IsSkew M) : (companion M)ᵀ - companion M = M := by
+  ext a b
+  simp only [sub_apply, transpose_apply, companion]
+  rcases lt_trichotomy a b with h | rfl | h
+  · rw [if_neg h.ne', if_neg (not_lt.2 h.le), if_neg h.ne, if_pos h]; ring
+  · have := hM a a; simp; omega
+  · rw [if_neg h.ne, if_pos h, if_neg h.ne', if_neg (not_lt.2 h.le)]
+    have := hM b a; linarith
+
+/-- Perturbing `u` without changing finitely many signs, to avoid a countable set. -/
+lemma exists_generic_u {α β : Fin n → ℝ} {u : ℝ} (hu : 0 < u) (hne : ∀ a, u * α a - β a ≠ 0)
+    {S : Set ℝ} (hS : S.Countable) :
+    ∃ u₁, 0 < u₁ ∧ u₁ ∉ S ∧ ∀ a, (0 < u₁ * α a - β a ↔ 0 < u * α a - β a) ∧
+      u₁ * α a - β a ≠ 0 := by
+  have hev : ∀ᶠ u' in nhds u, 0 < u' ∧ ∀ a, (0 < u' * α a - β a ↔ 0 < u * α a - β a) ∧
+      u' * α a - β a ≠ 0 := by
+    refine (lt_mem_nhds hu).and (Filter.eventually_all.2 fun a => ?_)
+    have hc : Continuous fun u' : ℝ => u' * α a - β a := by fun_prop
+    rcases lt_or_gt_of_ne (hne a) with h | h
+    · filter_upwards [hc.continuousAt.eventually (gt_mem_nhds h)] with u' hu'
+      exact ⟨⟨fun h' => absurd h' (not_lt.2 hu'.le), fun h' => absurd h' (not_lt.2 h.le)⟩,
+        hu'.ne⟩
+    · filter_upwards [hc.continuousAt.eventually (lt_mem_nhds h)] with u' hu'
+      exact ⟨⟨fun _ => h, fun _ => hu'⟩, hu'.ne'⟩
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  obtain ⟨u₁, hu₁S, hu₁⟩ := (hS.dense_compl ℝ).exists_between (show u - ε < u + ε by linarith)
+  have hd : dist u₁ u < ε := by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hu₁.1, hu₁.2]
+  obtain ⟨h1, h2⟩ := hball hd
+  exact ⟨u₁, h1, hu₁S, h2⟩
+
+/-- Recovering `B'` from the Gram matrix of a frame of `c`-vectors. -/
+lemma relabel_of_gram {B0 Bt B' X : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hBt : Bt = Xᵀ * B0 * X) (hB' : IsSkew B') {o τ : Equiv.Perm (Fin n)}
+    (hgram : (colMat fun a i => X i (τ a))ᵀ * companion B0 * colMat (fun a i => X i (τ a)) =
+      companionAt B' o) :
+    B' = relabel (o.symm.trans τ) Bt := by
+  have hB'o : IsSkew (relabel o B') := fun a b => hB' (o a) (o b)
+  ext x y
+  simp only [relabel_apply, Equiv.trans_apply]
+  set a := o.symm x
+  set b := o.symm y
+  have hG : ∀ a b, bil (companion B0) (fun i => X i (τ a)) (fun i => X i (τ b)) =
+      companionAt B' o a b := fun a b => by
+    rw [← hgram]
+    exact bil_entry2 (colMat fun a i => X i (τ a)) (colMat fun a i => X i (τ a)) _ a b
+  have hbB : ∀ v w : Vec n, bil B0 v w = bil (companion B0) w v - bil (companion B0) v w := by
+    intro v w
+    have h := companion_eq_sub hskew hup
+    conv_lhs => rw [h]
+    simp only [bil, sub_mulVec, dotProduct_sub]
+    congr 1
+    rw [mulVec_transpose, dotProduct_mulVec, dotProduct_comm]
+  have e : Bt (τ a) (τ b) = companionAt B' o b a - companionAt B' o a b := by
+    rw [hBt, ← hG, ← hG, ← bil_entry, hbB]
+  rw [e]
+  have := congrFun (congrFun (companion_transpose_sub hB'o) a) b
+  simp only [sub_apply, transpose_apply, relabel_apply, companionAt] at this ⊢
+  rw [this]; simp [a, b]
+
+/-- `Σ_j`-coordinates through the frame matrix `P`. -/
+lemma frameP_inv_apply {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j : ℕ}
+    (hj : j ≤ n) (x : Vec n) (a : Fin n) :
+    ((frameP B0 j)⁻¹ *ᵥ x) a =
+      bil (companion B0) (fun i => dualBasis B0 (srcPrefix n j) i (rotPerm j a)) x := by
+  set y : Fin n → ℤ := fun a =>
+    bil (companion B0) (fun i => dualBasis B0 (srcPrefix n j) i (rotPerm j a)) x
+  have hdet := frameP_det hskew hup hj
+  have hspec := dualBasis_spec hskew hup (srcPrefix n j)
+  have hinv : (seedOf B0 (srcPrefix n j)).C * ((dualBasis B0 (srcPrefix n j))ᵀ * companion B0) =
+      1 := mul_eq_one_comm.1 hspec
+  have hy : ∀ c, y ((rotPerm j).symm c) =
+      ((dualBasis B0 (srcPrefix n j))ᵀ *ᵥ (companion B0 *ᵥ x)) c := by
+    intro c
+    simp only [y, Equiv.apply_symm_apply, bil, mulVec, dotProduct, transpose_apply]
+  have hPy : frameP B0 j *ᵥ y = x := by
+    have h1 : frameP B0 j *ᵥ y = (seedOf B0 (srcPrefix n j)).C *ᵥ
+        (fun c => y ((rotPerm j).symm c)) := by
+      ext i
+      simp only [frameP, mulVec, dotProduct, colMat, of_apply]
+      rw [← Equiv.sum_comp (rotPerm j).symm]
+      simp only [Equiv.apply_symm_apply]
+    rw [h1, show (fun c => y ((rotPerm j).symm c)) =
+      (dualBasis B0 (srcPrefix n j))ᵀ *ᵥ (companion B0 *ᵥ x) from funext hy,
+      mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc, hinv, one_mulVec]
+  calc ((frameP B0 j)⁻¹ *ᵥ x) a = ((frameP B0 j)⁻¹ *ᵥ (frameP B0 j *ᵥ y)) a := by rw [hPy]
+    _ = y a := by rw [mulVec_mulVec, nonsing_inv_mul _ hdet, one_mulVec]
+
+namespace DerivedModel
+
+variable {B0 : Mat n} {D : DerivedModel B0}
+
+/-- **The window of a slope reference**: for `u` just above the largest `u(P_b)`, the set
+`{x ∈ T : u(x) < u}` is the section `Σ_j` of a partial source round. -/
+theorem window_index (hskew : IsSkew B0) (hup : UpperLabelled B0) (sd : SpectralData B0)
+    (hsort : ∀ a b : Fin n, a ≤ b → D.uT sd (0, a) ≤ D.uT sd (0, b))
+    (hwin : ∀ a b : Fin n, D.uT sd (0, b) < sd.ρ ^ 2 * D.uT sd (0, a)) {last : Fin n}
+    (hlast : ∀ b, b ≤ last) {u : ℝ} (hlo : D.uT sd (0, last) < u)
+    (hhi : u ≤ sd.ρ ^ 2 * D.uT sd (0, last)) (hgen : ∀ b, u ≠ sd.ρ ^ 2 * D.uT sd (0, b)) :
+    ∃ j, j < n ∧ ∀ x : ℤ × Fin n, D.uT sd x < u ↔ x.1 ≤ (if (x.2 : ℕ) < j then 1 else 0) := by
+  have hρ1 := sd.one_lt
+  have hex : ∃ k, ∃ h : k < n, u ≤ sd.ρ ^ 2 * D.uT sd (0, ⟨k, h⟩) := ⟨last, last.isLt, hhi⟩
+  classical
+  set j := Nat.find hex
+  obtain ⟨hjn, hju⟩ := Nat.find_spec hex
+  have hbelow : ∀ b : Fin n, (b : ℕ) < j → sd.ρ ^ 2 * D.uT sd (0, b) < u := by
+    intro b hb
+    by_contra hc; push Not at hc
+    exact Nat.find_min hex hb ⟨b.isLt, hc⟩
+  have habove : ∀ b : Fin n, j ≤ (b : ℕ) → u < sd.ρ ^ 2 * D.uT sd (0, b) := by
+    intro b hb
+    have h1 := hsort ⟨j, hjn⟩ b (Fin.le_def.2 hb)
+    exact lt_of_le_of_ne (le_trans hju (by nlinarith)) (hgen b)
+  refine ⟨j, hjn, fun x => ?_⟩
+  have hux := D.uT_eq sd hskew hup x
+  have ha := D.uT_pos sd hskew hup (0, x.2)
+  have hlx := hlast x.2
+  have hmax := hsort x.2 last hlx
+  rcases le_or_gt x.1 0 with h0 | h0
+  · have hp : sd.ρ ^ (2 * x.1) ≤ 1 := zpow_le_one_of_nonpos₀ hρ1.le (by omega)
+    have : D.uT sd x < u := by rw [hux]; nlinarith
+    simp only [this, true_iff]; split_ifs <;> omega
+  · rcases eq_or_lt_of_le (show 1 ≤ x.1 by omega) with h1 | h1
+    · rw [hux, ← h1]
+      simp only [show (2 : ℤ) * 1 = ((2 : ℕ) : ℤ) by norm_num, zpow_natCast]
+      by_cases hb : (x.2 : ℕ) < j
+      · simp only [hb, if_true, le_refl, iff_true]; exact hbelow _ hb
+      · simp only [hb, if_false]
+        have := habove x.2 (by omega)
+        constructor
+        · intro h; linarith
+        · intro h; omega
+    · have hp : sd.ρ ^ (4 : ℤ) ≤ sd.ρ ^ (2 * x.1) := zpow_le_zpow_right₀ hρ1.le (by omega)
+      have h4 : sd.ρ ^ (4 : ℤ) = sd.ρ ^ 2 * sd.ρ ^ 2 := by
+        rw [show (4 : ℤ) = ((4 : ℕ) : ℤ) by norm_num, zpow_natCast]; ring
+      have hw := hwin x.2 last
+      have : ¬ D.uT sd x < u := by
+        rw [hux]; push Not
+        have hρ2 : 0 < sd.ρ ^ 2 := by positivity
+        have key : sd.ρ ^ (4 : ℤ) * D.uT sd (0, x.2) = sd.ρ ^ 2 * (sd.ρ ^ 2 * D.uT sd (0, x.2)) := by
+          rw [h4]; ring
+        have e1 : u < sd.ρ ^ (4 : ℤ) * D.uT sd (0, x.2) := by
+          rw [key]
+          exact lt_of_le_of_lt hhi (mul_lt_mul_of_pos_left hw hρ2)
+        exact le_trans e1.le (mul_le_mul_of_nonneg_right hp ha.le)
+      simp only [this, false_iff, not_le]; split_ifs <;> omega
+
+/-- **Chamber signs**: in the window of `Σ_j`, a real root is `Σ_j`-positive iff `φ_u > 0`. -/
+theorem prefix_sign (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {j : ℕ}
+    (hj : j ≤ n) {u : ℝ} (hu : 0 < u)
+    (hsec : ∀ x : ℤ × Fin n, D.uT sd x < u ↔ x.1 ≤ (if (x.2 : ℕ) < j then 1 else 0))
+    {β : Vec n} (hβ : IsRealRoot (cartan B0) β) (hne : ev (phiU sd u) β ≠ 0) :
+    Nonneg ((frameP B0 j)⁻¹ *ᵥ β) ↔ 0 < ev (phiU sd u) β := by
+  constructor
+  · intro hnn
+    by_contra hle; push Not at hle
+    have hneg : 0 < ev (phiU sd u) (-β) := by rw [ev_neg]; exact neg_pos.2 (lt_of_le_of_ne hle hne)
+    have hβ' : IsRealRoot (cartan B0) (-β) := hβ.neg (isCartanLike_cartan hskew)
+    have hz : (frameP B0 j)⁻¹ *ᵥ β = 0 := by
+      ext a
+      have h1 := hnn a
+      have h2 := prefix_coord_nonneg C hskew hup hconn hwild sd i0 hj hu hsec hβ' hneg
+        (rotPerm j a)
+      rw [← frameP_inv_apply hskew hup hj, mulVec_neg] at h2
+      simp only [Pi.neg_apply, neg_nonneg] at h2
+      simp only [Pi.zero_apply]; omega
+    apply realRoot_ne_zero hskew hβ
+    have := congrArg (fun v => frameP B0 j *ᵥ v) hz
+    simp only [mulVec_mulVec, mul_nonsing_inv _ (frameP_det hskew hup hj), one_mulVec,
+      mulVec_zero] at this
+    exact this
+  · intro hpos a
+    rw [frameP_inv_apply hskew hup hj]
+    exact prefix_coord_nonneg C hskew hup hconn hwild sd i0 hj hu hsec hβ hpos _
 
 end DerivedModel
 
