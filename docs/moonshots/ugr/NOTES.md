@@ -223,7 +223,7 @@ star (<= N(r) + 1 macro-steps), or a Lorentzian game of rank < r):
   2-phase games have an A~1 pair (entry 2) joined by an entry 1 to a pair with entry 10: first a phase in the star of
   the A~1 cusp (crossed at spacelike points), then a phase in the star of the ultra-ideal dihedral face. => Lemma O'
   CONJECTURED with c(r) = 2 consistent with all data.
-- E6 (code/e6_highsig.py -> out/e6_highsig.jsonl): 236 hill-climbing searches (300 steps, X = 60) on GCMs of rank
+- E6 (code/e6_highsig.py -> out/e6_highsig.jsonl): 240 hill-climbing searches (300 steps, X = 60) on GCMs of rank
   4..6 with 2 or 3 negative eigenvalues (entries incl. 1, 2, 6, 10, 12; commuting A~1 pairs possible): max 6
   macro-steps per dyadic range, macros <= 0.79 (X+1) for X = 60..640.
 - E5 sanity check: with a Lorentzian nondegenerate ambient form every Gram(S) must be finite, psd of corank 1, or
@@ -297,7 +297,7 @@ affine blocks reaches a T-position or the dominant end within
 and products (components' counts add) are available; the pairwise-|pairing| <= 2 property fails (cosh-shaped
 dihedral values), and no hyperbolic geometry. COMPUTED evidence (exact integer SLP): E1 (4000 random games, rank
 4..8), E2 (480 adversarial searches), E4 (400 adversarial searches with affine blocks of sizes up to 5), E6 (236
-adversarial searches on GCMs with 2-3 negative eigenvalues, X up to 640): never more than 6 macro-steps with first
+adversarial searches on GCMs with 2-3 negative eigenvalues, X up to 640; 240 at completion): never more than 6 macro-steps with first
 value in one dyadic range, macros <= 1.04 (X+1) overall, <= 0.79 (X+1) in E6.
 
 **5. What occurs at frames (COMPUTED, float ACCEL-R at O+, E5: n = 4..9, 977 instances, 86609 top reductions).**
@@ -324,7 +324,7 @@ repaired count is already exponential in n).
 | affine.py, slp_aff.py (scratch t_aff*, t_slpaff*) | closed-form affine blocks = naive on 3032 reductions and 1620 games |
 | e4_affine.py -> out/e4_affine.jsonl | 400 adversarial searches with affine blocks: <= 6 per range, macros <= 1.04 (X+1), X <= 320 |
 | e5_frames.py -> out/e5_frames.jsonl (float ACCEL-R) | census of top reductions at O+, n = 4..9 (item 5); 10 episodes from 2 instances are float artefacts |
-| e6_highsig.py -> out/e6_highsig.jsonl | 236 adversarial searches, 2-3 negative eigenvalues: <= 6 per range, macros <= 0.79 (X+1), X <= 640 |
+| e6_highsig.py -> out/e6_highsig.jsonl | 240 adversarial searches, 2-3 negative eigenvalues: <= 6 per range, macros <= 0.79 (X+1), X <= 640 |
 
 ### What is needed next
 1. Lemma O' (outside phases) for Lorentzian GCMs: the counterexample shows one must allow a cusp phase before a
@@ -353,7 +353,7 @@ the cusp are hemispheres of radius at most twice the spacing of the cusp walls. 
 space are not covered: the rank-$3$ fact that they stay near one ultra-ideal point fails in rank $4$ (an exact
 counterexample is recorded), and the conjectured replacement allows a bounded number of such phases. For
 signatures with two or more negative directions nothing is proved. These cases do occur in descents for $n\ge5$.
-\item Computed evidence for general $r$: in $636$ adversarial searches over symmetric Cartan matrices of
+\item Computed evidence for general $r$: in $640$ adversarial searches over symmetric Cartan matrices of
 ranks $4$ to $8$ with up to four negative eigenvalues, with exact arithmetic and $X$ up to $640$, the
 straight-line play with affine blocks never needed more than $6$ steps whose first value lies in one dyadic range,
 and at most $1.04\,(X+1)$ steps in all ($480$ further searches on matrices without affine subdiagrams of rank at
