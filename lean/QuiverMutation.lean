@@ -87,5 +87,6 @@ import QuiverMutation.SelectMinus
 import QuiverMutation.LeftEnd
 import QuiverMutation.PrefixRoot
 import QuiverMutation.PrefixFrame
+import QuiverMutation.ChainCore
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound

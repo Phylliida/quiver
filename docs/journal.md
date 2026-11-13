@@ -1633,3 +1633,7 @@ Proof sketch (all steps checked once; needs careful write-up):
 - PrefixFrame part1 BUILT (MoveInv.isWgen_iff, reflectAll, moveInv_isRealRoot). Adding euP, prefix_gram, moveInv_prefix, forward transfer.
 - prefix_gram BUILT. Adding moveInv_prefix + frame facts F1-F5 (P = colMat(Γ_j∘sort rotKey)).
 - PrefixFrame BUILT: MoveInv tools, isRealRoot_of_iso, euP, prefix_gram, moveInv_prefix, frameP_gram, prefix_coord, prefix_coord_nonneg (chamber). Committing. Next S4: frameP facts (cartan iso, coxeter conj, root transfers) + seedframe at r_j.
+- NEXT ChainCore.lean: A1 z-formulas (z_a = κρ p(d_a), κρ⁻¹ q(d_a)) for any frame with dual Dm; A2 normalization: N(z⁺,z⁻)>0 ⇔ κ₊κ₋<0. Then seedframe at r_j, deep frame for O⁺, theorems. Statement plan: V_tr,r from ANY normalized Perron pair at o⁺ (N>0).
+- ChainCore part A written (zFormula_plus/minus, norm_pair). Building.
+- ChainCore part A BUILT. Writing part B (rootQ facts, seedframe_prefix, frame_of_seed_prefix with W-generation).
+- ChainCore parts A,B BUILT (zFormula±, norm_pair, rootQ facts, frameP root transfers, seedframe_prefix, frame_of_seed_prefix). Committing. NEXT Part C: deep_ratio (V_tr = transjective summands, r = K uT(idx)) via deep τ-shift srcRep M ++ p, seedOrder frame, perron_unique ⇒ class O⁺, perron_line(±) + norm_pair for scalars. Then Part D: J at r_j and theorems ⊆, ⊇.
