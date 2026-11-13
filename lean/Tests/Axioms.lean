@@ -82,3 +82,9 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.chain_sub
 #print axioms QuiverMutation.DerivedModel.chain_sup
 #print axioms QuiverMutation.DerivedModel.deep_ratio
+#print axioms QuiverMutation.DerivedModel.chain_minus
+#print axioms QuiverMutation.initSeg_card_le
+#print axioms QuiverMutation.slopeRef_exists
+#print axioms QuiverMutation.DerivedModel.gnon_iff_gnonI
+#print axioms QuiverMutation.chain
+#print axioms QuiverMutation.exists_normPair'

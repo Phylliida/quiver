@@ -1651,3 +1651,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - SlopeRef.lean part1 written (ratY, uT_zero, ratY_transport, mulVec_projClass_of_dual, permMat*, upper_of_sorted). Building.
 - SlopeRef part2 written (dual_col_prefix, frameP_dual, pot_step, source_step, slopeRef_aux, slopeRef_exists). Building.
 - SlopeRef BUILT (slopeRef_exists). Next: ChainFull: GNonI, StOk class invariance, gnon frame lemma, final theorem.
+- ChainFull.lean written (lamV, GNonI, stOk_congr, gnonI_congr, gnonI_iff_frame, gnon_iff_gnonI, exists_normPair, chain, exists_normPair'). Building.
+- ChainFull BUILT. Adding imports + #print axioms, full build.

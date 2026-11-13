@@ -88,5 +88,7 @@ import QuiverMutation.LeftEnd
 import QuiverMutation.PrefixRoot
 import QuiverMutation.PrefixFrame
 import QuiverMutation.ChainCore
+import QuiverMutation.SlopeRef
+import QuiverMutation.ChainFull
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound
