@@ -1563,3 +1563,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - R1.lean BUILT (generic_of_obtuse, lemR1; axioms: preinj_limit only + std). Docs updated. Committing.
 - Committed bd25ca9 (R1). NEXT: lowerbound order (0,1,2) in Lambda(triK k) (3-vertex chordless cycles) + transport data via isTransport_of_inLambda' (frame triK 0). Remaining §8 core (thm:select etc.) needs Lemma D -> ask user about modelling.
 - triK_inLambda (axiom-free), triK_mutation, triK_transport BUILT. Committing.
+- Memory updated. STOP POINT: report to user; open question = Lemma D modelling.
