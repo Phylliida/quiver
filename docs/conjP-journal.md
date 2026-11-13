@@ -136,3 +136,6 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   on 9 sets native + WASM; static binary + WASM rebuilt and copied; Chromium 21/21).
 - Python fixes during the ports: 19f15b0 (rho simple when dominance skipped), 801ca37 (linked-list mutation_path).
 - Open nit: _select assumes O+/O- have type 'wild' (true: flip-class companions are congruent, same Coxeter polynomial).
+- LAUNCHED (user request): moonshot "accel" agent — prove a poly(n, log beta) accelerated descent (thick-thin, rank-2
+  acceleration, rank 3 first via BBH, bit sizes, NO-input consequence). Works in docs/moonshots/accel/ (NOTES.md,
+  report under '## REPORT'); no solver/writeup changes.
