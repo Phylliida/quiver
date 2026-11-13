@@ -39,7 +39,7 @@ with its source below.
 
 ## Proper cyclic orders (`ProperOrders.lean`, `Wiggle.lean`)
 
-The axiom is stated with the project's own definitions: `IsChordlessCycle` (a cycle `w : Fin ℓ → Fin n`,
+The statement (formerly an axiom) uses the project's own definitions: `IsChordlessCycle` (a cycle `w : Fin ℓ → Fin n`,
 `ℓ ≥ 3`, injective, consecutive vertices joined, no other pair joined), `wind` (winding number of the
 closure of a linear order, `#{forward arrows going down} - #{backward arrows going up}`, as in
 writeup §7 and [FN, §2]) and `InLambda` (every chordless cycle winds `1` if oriented along its
@@ -47,7 +47,7 @@ traversal, `-1` if oriented against it, `0` otherwise).
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `neville_fn` | for a seed `t` of an upper labelled acyclic `Q₀`, some linear order `o` makes `(χ₀(c^t_{o(a)}, c^t_{o(b)}))_{a,b}` unitriangular (= `U(B^t, o)`) and lies in `Λ(B^t)`. **Source:** Neville, *Mutation-acyclic quivers are totally proper*, arXiv:2409.17832: his `U_t = (A_t - B_t)/2` with `A_t = C_tᵀ(U₀+U₀ᵀ)C_t` (Def 2.24, Def 5.1) equals `C_tᵀU₀C_t` (writeup, proof of Theorem P, using `exchange_eq_cT_mul_mul_c`); Lemma 5.8 gives an order in which it is unitriangular, and the proof of Thm 1.1 (with Lemma 5.11) shows its closure is totally proper; Fomin–Neville, *Cyclically ordered quivers*, arXiv:2406.03604, Cor 14.10: chordless cycles of a totally proper cyclic ordering wind `1` (oriented, traversed along its arrows) or `0` (not oriented). The `-1` for backward traversal is the same statement for the reversed traversal | `thmP` and everything in §7 |
+| ~~`neville_fn`~~ | for a seed `t` of an upper labelled acyclic `Q₀`, some linear order `o` makes `(χ₀(c^t_{o(a)}, c^t_{o(b)}))_{a,b}` unitriangular (= `U(B^t, o)`) and lies in `Λ(B^t)` (Neville, arXiv:2409.17832, Thm 1.1 with Fomin–Neville, arXiv:2406.03604, Cor 14.10) | **now a theorem** (`SevenCycles.lean`, 2026-11-13), from `seedOrder` only (`speyerThomas`, `igusaSchiffler`). In a seed order, `a_vw = c_vᵀ A₀ c_w` (Seven's companion) is `-b_vw` if `v` precedes `w` and `b_vw` otherwise, so the winding number of a chordless cycle is the signed count of its edges with `a > 0`. Seven's argument (*Cluster algebras and symmetric matrices*, Proc. AMS 143 (2015), arXiv:1201.4270, Lemmas 3.2–3.3), with signs kept: mutating at a vertex with an arrow in and an arrow out along the cycle shortens it and keeps the count (`reduce_core`, `reduce_last`); mutating at a source keeps it (`source_core`, `source_last`); triangles via the red/green rule (from `StOk`) and `|a'| = |b'|` after one mutation (`triangle_core`, `cnt_triangle`). Neville's total properness and [FN, Cor 14.10] are not needed |
 | ~~`fn_wiggle`~~ | [FN, Thm 2.14] with chordless cycles generating `H₁` | **now a theorem** (`Wiggle.lean`, no axioms): the winding cochains of the two orders differ by a coboundary (`closed_walk_zero` splits closed walks at repeated vertices and chords, `exists_potential` integrates along paths); rotating a first vertex of maximal potential lowers the total potential (`moves_of_pot`); bubble sort finishes (`swaps_of_sameOr`) |
 
 ## Cluster categories (`ClusterCat.lean`)

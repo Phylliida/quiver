@@ -1660,3 +1660,4 @@ Proof sketch (all steps checked once; needs careful write-up):
 - SevenCycles part1 BUILT. Writing part2 (source_core, edgeT/cntA/expV, shifts, reduce_last, source_last, triangle, main induction).
 - SevenCycles part2a BUILT (source_core, edgeT/cntA/expV, shifts, index lemmas). Writing 2b (reduce_last, source_last, triangle, main induction, neville_fn theorem).
 - SevenCycles BUILT: neville_fn THEOREM (axioms: speyerThomas, igusaSchiffler). Removing axiom from ProperOrders, full build.
+- neville_fn docs updated (AXIOMS, PROGRESS, README) + writeup Remark rem:Pdirect + status rows; Seven bibitem. Committing.

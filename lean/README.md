@@ -45,18 +45,18 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
 | `DerivedModel.theoremBp_reject` | Lemma `reject` | literature |
 | `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
-| `thmP` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`) | `neville_fn` |
-| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `neville_fn`, `speyerThomas`, `igusaSchiffler` (`swap`: none) |
-| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature (incl. `neville_fn`) |
-| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature (incl. `neville_fn`) |
+| `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | `speyerThomas`, `igusaSchiffler` |
+| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `speyerThomas`, `igusaSchiffler` (`swap`: none) |
+| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature |
+| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature |
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
 | `perron_rule`, `perron_unique`, `IsPerronVec.rotO` | Lemmas `zflip`, `perronrule` (§8) | none |
 | `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
 | `DerivedModel.lemR1` | Lemma `R1` (obtuse ends are slice chambers) | literature |
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
 | `DerivedModel.select_pass`, `select_unique` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | literature, with a `ClusterModel` hypothesis (Lemma D), no Theorem M |
-| `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`, `neville_fn`), no Theorem M |
-| `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`, `neville_fn`), Theorem M |
+| `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`), no Theorem M |
+| `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`), Theorem M |
 | `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | literature (models), Theorem M |
 | `leftEnd`, `DerivedModel.lemmaD_prefix` | [NZ, Prop 1.4] at a source (`C`-matrices under a change of initial seed); Lemma D at the partial-round roots `srcPrefix j` | none; `speyerThomas` (+ `ClusterModel`) |
 
@@ -86,7 +86,8 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `WindingOrder.lean`: Proposition `windingorder`, step (3).
 * `R1.lean`: Lemma `R1` (obtuse ends force genericity and are slice chambers).
 * `Wiggle.lean`: chordless cycles, winding numbers, `Λ(B)`; [FN, Thm 2.14] (`fn_wiggle`: equal winding numbers ⇒ related by rotations and unjoined exchanges), proved.
-* `ProperOrders.lean`: §7 — the axiom `neville_fn`; Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
+* `SevenCycles.lean`: `neville_fn` (formerly an axiom): seed orders lie in `Λ(B^t)`, by Seven's argument on chordless cycles.
+* `ProperOrders.lean`: §7 — Theorem P, Corollary `Lambda`, Proposition `anyclass` for all of `Λ(B)`, Corollary `R2`.
 * `SelectMinus.lean`: Theorem `select` and Corollary `perronNO` for `λ₋`.
 * `WildPSD.lean`: an indefinite Cartan form gives a Coxeter eigenvalue `> 1` (`isWild_of_not_psd`).
 * `LeftEnd.lean`: [NZ, Prop 1.4] at a source: `C^{μ_k B}_{ks} = (J_k + [−εB]_+^{k•}) C^B_{k::ks}`.
