@@ -210,7 +210,7 @@ So no exponential-size certificate is forced; bit sizes are not the obstruction.
 **7. Consequence for NO inputs (PROVED for n = 3; conditional on UG for n >= 4).** Decision procedure: SELECT
 (polynomial, Prop 8.13); at O+ run ACCEL at the 2n+1 grid values with cap N(n, L) macro-steps and entry cap E_*;
 if some run ends obtuse: not triangular/connected -> NO (Lemma R1, uses Theorem M); else certify at the least m
--> YES with certificate (Theorem A), and NO if that fails (Lemma certexists/gset at O+); if fewer than one run ends
+-> YES with certificate (Theorem A), and NO if that fails (Lemma certexists/gset at O+); if no run ends
 obtuse within the caps -> NO. Correct because at a mutation-acyclic input of wild type at least n+1 grid values are
 delta-good, and there ACCEL ends at Pi_phi within N (Theorem R3 / Theorem G). Uses: Theorem M (Lemma R1, Lemma
 heights), (H5), Lemma D (Theorem select), Theorem P / Corollary Lambda, [FST] for finite type. For n = 3 this gives a
