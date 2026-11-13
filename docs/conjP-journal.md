@@ -146,3 +146,9 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   caps only on demand). Parity with Python unchanged on 11 sets; Firefox: n = 16..24 now YES in 0.1-0.4 s.
   Remaining Firefox exposure only off the SELECT path ('all' mode, fallback): Schur-Cohn (~2^n bits) and gelfand
   (2^(P pw) shifts). Test: jsport/firefox_bigint/run_firefox.sh.
+- DONE: accel moonshot (docs/moonshots/accel/REPORT.md). PROVED: rank-2 structure lemmas; Theorem R3 (rank 3:
+  ACCEL ends at Pi after <= 6X^2+20X+5 macro-steps, X = log2(H0/hmin) = O(n^4 L) at frames => poly(log beta));
+  Theorem G (any n: reduction to Conjecture UG, uniform growth of reductions modulo rank-r reflection subgroups;
+  UG proved for r <= 2); bit sizes polynomial in all ranks. FALSE: acc.py bound for general states (K2+1 state),
+  periodic-run detection for rank>=3 affine subgames. Drop-in accel_gen (xalgn.py) validated: 619 cached 0 disagr.,
+  deep-cusp YES 311 inputs mean 9.8 s -> 1.2 s. Not yet integrated.
