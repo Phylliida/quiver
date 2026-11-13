@@ -35,6 +35,35 @@ def make(rng, gen, n):
         elif kind == 'naff': path = alib.nested_affine(B0, rng.choice([2, 4, 8, 12]), rng.choice([5, 20, 60]), rng, mix=0.2)
         else: path = alib.nested_affine(B0, rng.choice([4, 8, 16]), rng.choice([3, 10, 30]), rng, mix=0.5)
         return kind, B0, path
+    if gen == 'rand':                                   # long random mutation paths
+        W = rng.choice([1, 2, 3]); B0 = alib.rand_acyclic(n, W, rng, p=rng.choice([0.5, 0.8, 1.0]))
+        path = []; B = [r[:] for r in B0]; Lmax = rng.choice([50, 100, 200, 400]); cap = rng.choice([200, 800, 2000])
+        while len(path) < Lmax:
+            v = rng.choice([u for u in range(n) if not path or u != path[-1]]); B = M.mutate(B, v); path.append(v)
+            if alib.beta(B).bit_length() > cap: break
+        return gen, B0, path
+    if gen == 'hyp':                                    # nested alternations at pairs with |b_ij| >= 3
+        B0 = alib.rand_acyclic(n, rng.choice([1, 2, 3]), rng, p=rng.choice([0.6, 0.8, 1.0]))
+        i, j = sorted(rng.sample(range(n), 2)); B0[i][j] = rng.choice([3, 3, 4, 5]); B0[j][i] = -B0[i][j]
+        B = [r[:] for r in B0]; path = []
+        for lev in range(rng.choice([1, 2, 3, 4])):
+            big = [(a, b) for a in range(n) for b in range(a + 1, n) if abs(B[a][b]) >= 3]
+            if not big: break
+            a, b = rng.choice(big)
+            if rng.random() < 0.5: a, b = b, a
+            k = rng.randint(*((50, 600) if lev == 0 else (5, 100)))
+            seq = [a, b] * (k // 2) + ([a] if k % 2 else [])
+            if path and seq[0] == path[-1]: seq = seq[1:]
+            done = 0
+            for v in seq:
+                B = M.mutate(B, v); done += 1
+                if alib.beta(B).bit_length() > 2500: break
+            path += seq[:done]
+            suf = alib.random_path(n, rng.choice([0, 1, 3, 6]), rng, prev=path[-1] if path else None)
+            for v in suf: B = M.mutate(B, v)
+            path += suf
+            if alib.beta(B).bit_length() > 2500: break
+        return gen, B0, path
     while True:
         W = rng.choice([1, 2, 2, 3])
         B0 = alib.rand_acyclic(n, W, rng, p=rng.choice([0.4, 0.6, 0.8]))
@@ -57,8 +86,8 @@ def make(rng, gen, n):
 
 
 def compact(ep):
-    return [ep['level'], ep['r'], ep['typ'], ep['M1'], ep['M2'], ep['M3'], ep['fir'] if ep['fir'] < 10 ** 15 else -1,
-            ep['kind'], ep['next'], ep['X'], ep['ratio'], ep['tl'], ep['ties'], ep['a2walls']]
+    return [ep['level'], ep['r'], ep['typ'], ep['M1'], ep['M2'], ep['M3'] + ep.get('M4', 0), ep['fir'] if ep['fir'] < 10 ** 15 else -1,
+            ep['kind'], ep['next'], ep['X'], ep['ratio'], ep['tl'], ep['ties'], ep['a2walls'], ep.get('M4', 0)]
 
 
 def one(od, s, plain):
@@ -80,7 +109,7 @@ def one(od, s, plain):
                dp_max=max([d[2] for d in ar.dprime], default=None),
                eps=[compact(e) for e in ar.episodes])
     try:
-        nv = XA.XAccelR(od, s, runs=False, a2jump=False, fire_cap=20000, macro_cap=10 ** 5).run()
+        nv = XA.XAccelR(od, s, runs=False, a2jump=False, jstretch=False, fire_cap=20000, macro_cap=10 ** 5).run()
         rec['naive'] = (nv.st.G == st.G)
         rec['naive_mac'] = nv.macros
     except XA.Cap:

@@ -18,7 +18,7 @@ done at the start of the reduction. Every macro-firing is a composition of case-
 All arithmetic exact: lattice vectors in e-coordinates (integers), heights in Z[rho] (the solver's Rho), q rational
 (or in Z[rho] for gmode 'h'). Statistics: thick steps / episodes / directly-followed episodes per level, per-episode
 macro counts, exact check of Lemma D' (h_end < h_start / 2 for directly-followed episodes)."""
-import sys
+import sys, itertools
 sys.path.insert(0, '/home/bepis/math/quiver-mutation')
 sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/moonshots/accel/code')
 import mutation_acyclic as M
@@ -135,6 +135,8 @@ def choose_g(A):
                 m_, e_ = mp.frexp(x)                          # x = m_ 2^e_, 1/2 <= m_ < 1
                 c.append(Fr(int(mp.nint(m_ * 2 ** 40)), 1) * Fr(2) ** (int(e_) - 40))
             else:
+                if r >= 4:                                 # break diagram symmetries (ties); used for n >= 5 only
+                    c = [x * (1 + Fr(i * i + 1, 10007 << 20)) for i, x in enumerate(c)]
                 Ac = [sum(A[i][j] * c[j] for j in range(r)) for i in range(r)]
                 if all(x < 0 for x in Ac): return [-x for x in Ac], True
     raise AssertionError('no timelike g found')
@@ -152,7 +154,8 @@ class Ops:
 
 class XAccelR:
     def __init__(self, od, s, runs=True, a2jump=True, check=False, fire_cap=10 ** 6, macro_cap=10 ** 6,
-                 rule='slp', gmode='perron', trace=False):
+                 rule='slp', gmode='perron', trace=False, jstretch=True):
+        self.jst = jstretch
         self.st = xalgn.XState(od, s)
         if self.st.zero: raise Zero('initial zero height')
         self.n = self.st.n; self.runs = runs; self.a2jump = a2jump; self.check = check
@@ -277,7 +280,10 @@ class XAccelR:
             if self.lt(h[a], hmin): hmin = h[a]
         X = st.log2(Hy) - st.log2(hmin) if r else 0.0
         typ = self.gram_type(A)
-        ep = dict(r=r, typ=typ, X=round(X, 3), M1=0, M2=0, M3=0, fir=0, a2walls=0, ties=0, tl=tl)
+        ep = dict(r=r, typ=typ, X=round(X, 3), M1=0, M2=0, M3=0, M4=0, fir=0, a2walls=0, ties=0, tl=tl)
+        T_cur = Fr(0)
+        subsJ = [J for J in itertools.combinations(range(r), 3) if all(A[a][b] == -1 for a in J for b in J if a != b)] \
+            if (r >= 4 and getattr(self, 'jst', False) and O.kind == 'Q' and self.rule == 'slp') else []
         if typ == 'A~2' and self.a2jump and self.rule == 'slp':
             res = self.a2_jump(A, h, p, q, Hy, yv, rows, O)
             if res is not None:
@@ -298,12 +304,33 @@ class XAccelR:
                 ep['kind'] = 'T-thick' if any(self.lt(h[a], Hy) for a in below) else 'T-below'
                 break
             m = 1; j = None
+            Ti = Fr(-q[i], p[i]) if O.kind == 'Q' else None
+            if subsJ and any(i in J for J in subsJ):
+                p1 = pos_fire(p, i, A, iadd, iscale); q1 = pos_fire(q, i, A, O.add, O.scale)
+                pos1 = [a for a in range(r) if p1[a] > 0]
+                j1 = self.argmin_T(p1, q1, pos1, O) if pos1 else None
+                Js = [J for J in subsJ if i in J and j1 in J]
+                if Js:
+                    res = None
+                    for J in Js:                                  # all A~2 sub-diagrams containing i and the next node
+                        rj = self.jstretch(A, h, p, q, Hy, yv, rows, J, T_cur, Ti)
+                        if rj is not None and (res is None or rj[4] > res[4]): res = rj
+                    if res is not None and res[4] >= 2:
+                        p, q, Hy, yv, nw, T_cur = res
+                        ep['M4'] += 1; ep['fir'] += nw; self.macros += 1
+                        if self.macros > self.macro_cap: raise Cap('slp')
+                        continue
             if self.runs and r >= 2 and self.rule == 'slp':
                 p1 = pos_fire(p, i, A, iadd, iscale); q1 = pos_fire(q, i, A, O.add, O.scale)
                 pos1 = [a for a in range(r) if p1[a] > 0]
                 if pos1:
                     j = self.argmin_T(p1, q1, pos1, O)
                     if A[i][j] == -2: m = self.run_length(A, p, q, Hy, h, i, j, O)
+            if O.kind == 'Q':
+                if m == 1: T_cur = Ti
+                else:
+                    pm = self.state_after(A, p, i, j, m - 1, iadd, iscale); qm = self.state_after(A, q, i, j, m - 1, O.add, O.scale)
+                    node = i if (m - 1) % 2 == 0 else j; T_cur = Fr(-qm[node], pm[node])
             if m == 1:
                 v = p[i]; Hy = psub(Hy, pscale(h[i], v)); yv = [yv[t] - v * rows[i][t] for t in range(n)]
                 p = pos_fire(p, i, A, iadd, iscale); q = pos_fire(q, i, A, O.add, O.scale)
@@ -509,6 +536,140 @@ class XAccelR:
             assert pv == pn, 'A~2 positions'
         assert self.sgn(Hn) > 0
         return pn, qn, Hn, yn, nw, tie
+
+
+    # ---- maximal SLP stretch inside v W_J C, J of type A~2 inside S of any rank (rational q only)
+    def jstretch(self, A, h, p, q, Hy, yv, rows, J, T0, T1):
+        """lambda_T in the current chamber for T in [T0, T1]. Returns (p, q, Hy, yv, walls, T_end) for the last chamber
+        v u C (u in W_J) met by the segment inside the convex region v W_J C with positive height, or None."""
+        st = self.st; r = len(A); n = self.n; a, b, c = J; K = [k for k in range(r) if k not in J]
+        lp = p[a] + p[b] + p[c]; lq = q[a] + q[b] + q[c]
+        AJ = [[A[x][yy] for yy in J] for x in J]
+        delta = [rows[a][t] + rows[b][t] + rows[c][t] for t in range(n)]
+        Sform = st.S
+        sg = lambda x: (x > 0) - (x < 0)
+
+        def ip(u_, v_): return sum(u_[x] * Sform[x][z] * v_[z] for x in range(n) for z in range(n) if u_[x] and v_[z])
+
+        def alc_mu(mu, dirs, side):
+            return (floor_dir_q(mu[0], side * dirs[0]), floor_dir_q(mu[1], side * dirs[1]), floor_dir_q(mu[0] + mu[1], side * dirs[2]))
+
+        def alcove(T):
+            L = -(lq + T * lp)
+            P = [q[x] + T * p[x] for x in (a, b)]
+            mu = [P[0] / L, P[1] / L]
+            d0 = p[a] * L + P[0] * lp; d1 = p[b] * L + P[1] * lp
+            return alc_mu(mu, [sg(d0), sg(d1), sg(d0 + d1)], 1)
+
+        def v_of(al):
+            a_, b_, c_ = al
+            if c_ == a_ + b_ + 1: bx = (a_ + Fr(2, 3), b_ + Fr(2, 3))
+            else:
+                assert c_ == a_ + b_; bx = (a_ + Fr(1, 3), b_ + Fr(1, 3))
+            a0 = round(-(2 * bx[0] + bx[1]) / 3); b0 = round(-(bx[0] + 2 * bx[1]) / 3)
+            for da in range(-2, 3):
+                for db in range(-2, 3):
+                    aa, bb = a0 + da, b0 + db
+                    x0 = bx[0] + 2 * aa - bb; x1 = bx[1] - aa + 2 * bb
+                    if abs(x0) < 1 and abs(x1) < 1 and abs(x0 + x1) < 1:
+                        Xp = [x0, x1, -1 - x0 - x1]
+                        for wd in A2_WORDS:
+                            Y = Xp
+                            for i_ in wd: Y = pos_fire(Y, i_, AJ, iadd, iscale)
+                            if all(t < 0 for t in Y): return (aa, bb), wd
+            raise AssertionError('alcove')
+
+        def act(P, nu, wd):
+            """P o (t_nu w) for a full position vector P (any field)."""
+            aa, bb = nu; lJ = P[a] + P[b] + P[c]; nn2 = aa * aa - aa * bb + bb * bb
+            Pn = list(P)
+            Pn[a] = P[a] - (2 * aa - bb) * lJ; Pn[b] = P[b] - (-aa + 2 * bb) * lJ; Pn[c] = P[c] - (-aa - bb) * lJ
+            for k in K:
+                dk = A[k][a] + A[k][b] + A[k][c]
+                Pn[k] = P[k] + dk * (aa * P[a] + bb * P[b]) - (aa * A[k][a] + bb * A[k][b] + nn2 * dk) * lJ
+            for i_ in wd: Pn = pos_fire(Pn, J[i_], A, iadd, iscale)
+            return Pn
+
+        def ynew(nu, wd):
+            aa, bb = nu; nn2 = aa * aa - aa * bb + bb * bb
+            nuv = [aa * rows[a][t] + bb * rows[b][t] for t in range(n)]
+            coef = (aa * p[a] + bb * p[b]) - nn2 * lp
+            yn = [yv[t] - lp * nuv[t] + coef * delta[t] for t in range(n)]
+            for i_ in wd:
+                pi = ip(yn, rows[J[i_]]); yn = [yn[t] - pi * rows[J[i_]][t] for t in range(n)]
+            return yn
+
+        cache = {}
+
+        def info(al):
+            if al not in cache:
+                nu, wd = v_of(al); yn = ynew(nu, wd); cache[al] = (nu, wd, yn, st.h(yn))
+            return cache[al]
+
+        def pred(T):
+            if lq + T * lp >= 0: return False, None
+            al = alcove(T); nu, wd, yn, Hn = info(al)
+            PT = act([q[x] + T * p[x] for x in range(r)], nu, wd)
+            if any(PT[k] > 0 for k in K): return False, al
+            return self.sgn(Hn) > 0, al
+
+        def nwalls(x1, x2): return sum(abs(s1 - s2) for s1, s2 in zip(x1, x2))
+
+        C0 = (-1, -1, -1)
+        # parametrise the segment by u >= 0 with T(u) = T0 + u g/(1 + u d), g = -level(T0) > 0, d = lp: then the
+        # normalised J-point moves affinely in u (no accumulation of crossings near the level-0 time)
+        g0 = -(lq + T0 * lp); d0 = lp
+        if g0 <= 0: return None
+        Tof = lambda u: T0 + u * g0 / (1 + u * d0)
+        s1 = T1 - T0
+        u1 = s1 / (g0 - s1 * d0) if g0 - s1 * d0 > 0 else None
+        if u1 is None or u1 <= 0: return None
+        ulo = u1 / 2
+        ok, al = pred(Tof(ulo))                          # inside the current chamber
+        if not ok: return None
+        al_lo = al; end = None
+        if lp < 0:                                        # the J-walk converges as T -> infinity
+            mu = [Fr(p[a], -lp), Fr(p[b], -lp)]
+            dd0 = q[a] * lp - p[a] * lq; dd1 = q[b] * lp - p[b] * lq
+            al_inf = alc_mu(mu, [sg(dd0), sg(dd1), sg(dd0 + dd1)], -1)
+            nu, wd, yn, Hn = info(al_inf)
+            pu = act(p, nu, wd); qu = act(q, nu, wd)
+            if self.sgn(Hn) > 0 and all(pu[k] < 0 or (pu[k] == 0 and qu[k] <= 0) for k in K):
+                end = (al_inf, None)
+        if end is None:
+            umax = Fr(1, -d0) if d0 < 0 else None
+            uhi = 2 * ulo; it = 0
+            while True:
+                if umax is not None and uhi >= umax: uhi = (ulo + umax) / 2
+                ok, al = pred(Tof(uhi))
+                if not ok: al_hi = al; break
+                ulo, al_lo = uhi, al; uhi = 2 * uhi; it += 1
+                if it > 20000:
+                    if getattr(self, 'dbg', False): print('jst: doubling limit')
+                    return None
+            it = 0
+            while True:
+                it += 1
+                if al_hi is not None and (nwalls(al_lo, al_hi) == 0 or (nwalls(al_lo, al_hi) == 1 and self.sgn(info(al_hi)[3]) <= 0)):
+                    break
+                if it > 4000: break
+                um = (ulo + uhi) / 2; ok, al = pred(Tof(um))
+                if ok: ulo, al_lo = um, al
+                else: uhi, al_hi = um, al
+            end = (al_lo, Tof(ulo))
+        Tlo = Tof(ulo)
+        al, Tend = end
+        nw = nwalls(al, C0)
+        if getattr(self, 'dbg', False): print('jst: end', al, 'nw', nw, 'Tend-T0', float(Tend - T0) if Tend is not None else None)
+        if nw == 0: return None
+        nu, wd, yn, Hn = info(al)
+        pn = act(p, nu, wd); qn = act(q, nu, wd)
+        if self.check:
+            assert pn == [ip(yn, rows[x]) for x in range(r)], 'J-stretch positions'
+            assert self.sgn(Hn) > 0
+        if Tend is None:                                  # stretched to infinity: any T beyond the last crossing
+            Tend = Tlo
+        return pn, qn, Hn, yn, nw, Tend
 
 
 def run_plain(od, s, N_cap=10 ** 7, E_cap=None):

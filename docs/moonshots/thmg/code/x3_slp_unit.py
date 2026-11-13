@@ -37,10 +37,11 @@ def runner(st, **kw):
     ar = XA.XAccelR.__new__(XA.XAccelR)
     ar.st = st; ar.n = st.n; ar.runs = kw.get('runs', True); ar.a2jump = kw.get('a2jump', True)
     ar.check = True; ar.fire_cap = kw.get('fire_cap', 10 ** 6); ar.macro_cap = 10 ** 7; ar.rule = 'slp'
-    ar.gmode = kw.get('gmode', 'perron'); ar.trace = None; ar.macros = 0; ar.equiv = 0
+    ar.gmode = kw.get('gmode', 'perron'); ar.trace = None; ar.macros = 0; ar.equiv = 0; ar.jst = kw.get('jst', True)
     return ar
 
 
+FORCE = None
 GCMS3 = [(1, 1, 1), (2, 0, 0), (0, 2, 0), (1, 0, 1), (2, 1, 0), (2, 2, 0), (2, 1, 1), (2, 2, 1), (2, 2, 2),
          (3, 1, 0), (3, 1, 1), (3, 2, 1), (3, 3, 3), (3, 0, 0), (4, 1, 2), (2, 0, 1), (5, 2, 3), (1, 1, 2), (1, 2, 3)]
 
@@ -49,6 +50,11 @@ def game(rng, r, bits):
     if r == 3:
         a, b, c = rng.choice(GCMS3)
         A = [[2, -a, -b], [-a, 2, -c], [-b, -c, 2]]
+    elif FORCE == 'a2in4':
+        A = [[2, -1, -1, 0], [-1, 2, -1, 0], [-1, -1, 2, 0], [0, 0, 0, 2]]
+        for i in range(3):
+            A[i][3] = A[3][i] = -rng.choice([0, 0, 1, 1, 2, 3])
+        if all(A[i][3] == 0 for i in range(3)): A[0][3] = A[3][0] = -1
     else:
         A = [[2 if i == j else 0 for j in range(r)] for i in range(r)]
         for i in range(r):
@@ -64,14 +70,17 @@ def game(rng, r, bits):
 
 def one(A, p, h, H, gmode, naive_cap):
     r = len(A)
-    st1 = fake_state(A, p, h, H); a1 = runner(st1, gmode=gmode); e1 = a1.top_reduce(r, list(range(r)))
-    st2 = fake_state(A, p, h, H); a2 = runner(st2, runs=False, a2jump=False, gmode=gmode, fire_cap=naive_cap)
+    st1 = fake_state(A, p, h, H); a1 = runner(st1, gmode=gmode, fire_cap=20000)
+    try: e1 = a1.top_reduce(r, list(range(r)))
+    except XA.Cap: return dict(typ='?', gmode=gmode, fastcap=1)
+    st2 = fake_state(A, p, h, H); a2 = runner(st2, runs=False, a2jump=False, gmode=gmode, fire_cap=naive_cap, jst=False)
     try:
         e2 = a2.top_reduce(r, list(range(r))); same = (st1.G[r] == st2.G[r]); nf = e2['fir']
     except XA.Cap:
         same = 'cap'; nf = None
     mac = e1['M1'] + e1['M2'] + e1['M3']
-    return dict(typ=e1['typ'], gmode=gmode, X=e1['X'], mac=mac, M1=e1['M1'], M2=e1['M2'], M3=e1['M3'],
+    mac += e1.get('M4', 0)
+    return dict(typ=e1['typ'], gmode=gmode, X=e1['X'], mac=mac, M1=e1['M1'], M2=e1['M2'], M3=e1['M3'], M4=e1.get('M4', 0),
                 fir=e1['fir'], naive_fir=nf, same=same, kind=e1['kind'], tl=e1['tl'], ties=e1['ties'])
 
 
@@ -80,12 +89,13 @@ if __name__ == '__main__':
     force = sys.argv[4] if len(sys.argv) > 4 else None          # 'a2': only A~2 games
     rng = random.Random(seed)
     if force == 'a2': GCMS3[:] = [(1, 1, 1)]
+    FORCE = force
     with open(out, 'w') as f:
         for t in range(N):
-            r = 3 if force == 'a2' else rng.choice([2, 3, 3, 3, 4])
+            r = 3 if force == 'a2' else 4 if force == 'a2in4' else rng.choice([2, 3, 3, 3, 4])
             bits = rng.choice([4, 8, 12, 16, 40, 100, 200])
             A, p, h, H = game(rng, r, bits)
-            for gmode in ('perron', 'h'):
+            for gmode in (('perron',) if force == 'a2in4' else ('perron', 'h')):
                 try:
                     rec = one(A, p, h, H, gmode, 20000 if bits <= 16 else 3000)
                 except AssertionError as ex:
