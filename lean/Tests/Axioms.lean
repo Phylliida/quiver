@@ -77,3 +77,5 @@ open QuiverMutation
 #print axioms QuiverMutation.select_exists_minus'
 #print axioms QuiverMutation.perronNO_minus'
 #print axioms QuiverMutation.isWild_of_not_psd
+#print axioms QuiverMutation.leftEnd
+#print axioms QuiverMutation.DerivedModel.lemmaD_prefix

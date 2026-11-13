@@ -1627,3 +1627,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - PrefixRoot part1 BUILT. Writing part2: ctOf_srcPrefix, liftP, Dmat, lemmaD_prefix induction.
 - PrefixRoot helpers BUILT (prefix_UΓ_col, prefix_Γ_col, prefix_R_row, liftP lemmas, negcls). Writing lemmaD_prefix induction.
 - STOP (usage limit). PrefixRoot.lean: part1 + ctOf_srcPrefix/liftP/Dmat/helpers BUILD; lemmaD_prefix has 2-3 small remaining errors: hE case c=k (line ~505 'rw [hc]; simp [hRkk]' unsolved), hsplit simp no progress (~542), a=a0 final rw (just patched, unverified). PrefixRoot NOT imported in root; full build unaffected. Next after lemmaD_prefix: chamber identification (Γ_j-coords = χ0(cls Σ_b,·)), reference world (slicechamber + transfer, window), thm:chain (⊆ via slice world, ⊇ via prefix roots). Then neville_fn: check Seven first.
+- RESUMED 2026-11-13: fixing lemmaD_prefix errors.
+- lemmaD_prefix BUILT (axioms: speyerThomas + ClusterModel hyp); leftEnd axiom-free. Committing. Next: chamber identification for prefix slices, reference world, thm:chain.

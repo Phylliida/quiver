@@ -504,7 +504,9 @@ theorem lemmaD_prefix (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabel
           · rw [hc]; simp [hRkk]
           · have h1 : pos (-1 * R k c) = 0 := by unfold pos; have := hsrc' c; omega
             have h2 : pos (1 * R k c) = R k c := by unfold pos; have := hsrc' c; simp; omega
-            simp [hc, Ne.symm hc, h1, h2]
+            have h3 : pos (R k c) = R k c := by simpa using h2
+            have h4 : pos (-R k c) = 0 := by simpa using h1
+            simp [hc, Ne.symm hc, h3, h4]
         · simp [hi, Ne.symm hi]
       have hX' : Γ * (1 + rowE 1 k R) * (leftE 1 k R * Crel) =
           X + Matrix.of fun i c => Q i k * r c := by
@@ -537,9 +539,10 @@ theorem lemmaD_prefix (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabel
         exact Finset.sum_congr rfl fun l _ => by ring
       have hsplit : (Dm'ᵀ * U * (X + Matrix.of fun i c => Q i k * r c)) a c =
           (Dm'ᵀ * U * X) a c + Dm' k a * r c := by
-        rw [Matrix.mul_add, add_apply, Matrix.mul_assoc Dm'ᵀ U, mul_apply (M := Dm'ᵀ)]
+        rw [Matrix.mul_add, add_apply]
         congr 1
-        simp only [transpose_apply, hUY, ite_mul, one_mul, zero_mul, mul_ite, mul_zero,
+        rw [Matrix.mul_assoc, mul_apply, Finset.sum_congr rfl fun i _ => by rw [hUY i]]
+        simp only [transpose_apply, mul_ite, mul_one, mul_zero, ite_mul, one_mul, zero_mul,
           Finset.sum_ite_eq', Finset.mem_univ, if_true]
       rw [hsplit]
       by_cases ha : a = a0
