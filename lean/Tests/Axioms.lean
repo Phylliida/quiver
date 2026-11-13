@@ -55,3 +55,5 @@ open QuiverMutation
 #print axioms QuiverMutation.windingorder_complete
 #print axioms QuiverMutation.DerivedModel.generic_of_obtuse
 #print axioms QuiverMutation.DerivedModel.lemR1
+#print axioms QuiverMutation.triK_inLambda
+#print axioms QuiverMutation.triK_transport

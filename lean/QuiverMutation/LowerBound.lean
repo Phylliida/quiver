@@ -174,6 +174,52 @@ theorem triK_descent_long {k : ℕ} {ψ : Fin 3 → ℝ} (h : PsiOK k ψ)
     | succ i ih => exact step_J h (by omega) (ih (by omega)) (hchain i (by omega))
   exact nonterminal_J h ht (hJ t le_rfl)
 
+/-- The order `(0, 1, 2)` lies in `Λ(triK k)` for `k ≥ 1`: the only chordless cycles are the
+triangle and its rotations and reversals. -/
+theorem triK_inLambda {k : ℕ} (hk : 1 ≤ k) : InLambda (triK k) 1 := by
+  have hk0 : (0 : ℤ) < k := by exact_mod_cast hk
+  intro ℓ w hw
+  have hℓ : ℓ = 3 := le_antisymm (by simpa using Fintype.card_le_of_injective w hw.inj) hw.three
+  subst hℓ
+  have e : w = ![w 0, w 1, w 2] := by funext i; fin_cases i <;> rfl
+  have hinj := hw.inj
+  rw [e] at hinj ⊢
+  generalize w 0 = a at hinj ⊢
+  generalize w 1 = b at hinj ⊢
+  generalize w 2 = c at hinj ⊢
+  fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    first
+    | (exfalso; revert hinj; decide)
+    | (rw [wind, Fin.sum_univ_three]
+       simp only [finRotate_apply]
+       simp [IsFwd, IsBwd, triK, opos, Fin.forall_fin_succ]
+       all_goals omega)
+
+
+/-- `triK (2j)` is reached from the acyclic `triK 0` by `j` mutations, up to relabelling. -/
+theorem triK_mutation (j : ℕ) :
+    ∃ (ks : List (Fin 3)) (π : Equiv.Perm (Fin 3)), mutateSeq ks (triK 0) = relabel π (triK (2 * j)) := by
+  induction j with
+  | zero => exact ⟨[], 1, rfl⟩
+  | succ j ih =>
+    obtain ⟨ks, π, h⟩ := ih
+    set τ : Equiv.Perm (Fin 3) := (Equiv.swap 1 2).trans π.symm
+    have h1 : triK (2 * (j + 1)) = mutate 2 (relabel (Equiv.swap 1 2) (triK (2 * j))) := by
+      rw [show 2 * (j + 1) = 2 * j + 2 by ring, ← mutate_triK, mutate_mutate]
+    have h2 : relabel (Equiv.swap 1 2) (triK (2 * j)) = relabel τ (mutateSeq ks (triK 0)) := by
+      rw [h, relabel_relabel]; congr 1; ext x; simp [τ]
+    refine ⟨ks ++ [τ 2], τ.symm, ?_⟩
+    rw [mutateSeq_append, h1, h2, ← relabel_mutate, relabel_symm]
+    rfl
+
+/-- **Proposition `lowerbound`**, the order: `(0, 1, 2)` lies in `Λ(triK (2j))` and, like a seed
+order, has transport data to the acyclic `triK 0` (Proposition `anyclass`; axiom `neville_fn`). -/
+theorem triK_transport {j : ℕ} (hj : 1 ≤ j) :
+    ∃ L : Mat 3, IsTransport (triK 0) (companion (triK (2 * j))) L := by
+  obtain ⟨ks, π, h⟩ := triK_mutation j
+  exact isTransport_of_inLambda' (m := 2) (triK_isSkew 0) triK_zero_upper h
+    (triK_inLambda (by omega))
+
 /-! ### The eigenfunctionals -/
 
 lemma reflProd_triS (k : ℕ) : reflProd (triS k) simple =
