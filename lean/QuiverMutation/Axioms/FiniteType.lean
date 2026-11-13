@@ -1,24 +1,24 @@
 import QuiverMutation.Spectral
+import QuiverMutation.WildPSD
 
 /-!
-# Axiom: quivers with indefinite Cartan form are wild
+# Quivers with indefinite Cartan form are wild (formerly an axiom)
 
-**Literature.** Let `Q` be a connected acyclic quiver whose symmetric generalized Cartan matrix
-`cartan Q` (`2` on the diagonal, `-|b_ij|` off it) is not positive semidefinite. By Kac's
-trichotomy (*Infinite dimensional Lie algebras*, 3rd ed., Thm 4.3: an indecomposable symmetric
-generalized Cartan matrix of finite type is positive definite, of affine type positive semidefinite),
-`cartan Q` is of indefinite type. For such matrices every Coxeter transformation has spectral
-radius `> 1`: Ringel, *The spectral radius of the Coxeter transformations for a generalized Cartan
-matrix*, Math. Ann. 300 (1994); Howlett, *Coxeter groups and M-matrices*, Bull. LMS 14 (1982);
-A'Campo, Invent. Math. 33 (1976) for bipartite orientations. Equivalently: a connected wild path
-algebra has `ρ(Φ) > 1` (Lenzing–de la Peña, arXiv:0805.1018, §1 (ii)).
+Let `Q` be an acyclic quiver whose symmetric generalized Cartan matrix `cartan Q` (`2` on the
+diagonal, `-|b_ij|` off it) is not positive semidefinite. Then the Coxeter transformation has a real
+eigenvalue `> 1` (`isWild_of_bil_neg`, `WildPSD.lean`; the literature statement is Ringel, *The
+spectral radius of the Coxeter transformations for a generalized Cartan matrix*, Math. Ann. 300
+(1994), and Howlett, *Coxeter groups and M-matrices*, Bull. LMS 14 (1982)). The proof is
+elementary: it sweeps `t ↦ tU + Uᵀ` between a non-positive point just above `1` (from a minimizer of
+the Cartan form on the simplex) and a positive point at large `t`, and finds a singular matrix in
+between. Connectivity is not needed.
 
 Used only in `smallSeed_connected`, to send the non-positive-semidefinite case to the wild branch.
 The positive semidefinite case (Dynkin and affine) needs no axiom: weights stay `≤ 2`
 (`weights_le_two_of_psd`).
 
-This replaces the former axiom `finiteType_weights` (weights `≤ 2` in finite-type and affine
-mutation classes), which is now the theorem `weights_le_two_of_psd`.
+This file was the axiom `isWild_of_not_psd`, which replaced the earlier axiom `finiteType_weights`
+(now the theorem `weights_le_two_of_psd`). The name is kept for compatibility.
 -/
 
 namespace QuiverMutation
@@ -26,8 +26,12 @@ namespace QuiverMutation
 /-- Positive semidefiniteness of an integer symmetric form on `ℤⁿ`. -/
 def IsPSD {n : ℕ} (S : Mat n) : Prop := ∀ v : Vec n, 0 ≤ bil S v v
 
-/-- **Indefinite Cartan form implies wild** (Kac's trichotomy and Ringel / Howlett). -/
-axiom isWild_of_not_psd {n : ℕ} (Q : Mat n) (hskew : IsSkew Q) (hup : UpperLabelled Q)
-    (hconn : IsConnected Q) (hnot : ¬ IsPSD (cartan Q)) : IsWild Q
+/-- **Indefinite Cartan form implies wild** (a theorem; `hconn` is not used). -/
+theorem isWild_of_not_psd {n : ℕ} (Q : Mat n) (hskew : IsSkew Q) (hup : UpperLabelled Q)
+    (_hconn : IsConnected Q) (hnot : ¬ IsPSD (cartan Q)) : IsWild Q := by
+  refine isWild_of_bil_neg hskew hup ?_
+  unfold IsPSD at hnot
+  push Not at hnot
+  exact hnot
 
 end QuiverMutation

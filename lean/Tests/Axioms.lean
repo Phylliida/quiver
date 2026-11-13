@@ -76,3 +76,4 @@ open QuiverMutation
 #print axioms QuiverMutation.perronNO_minus
 #print axioms QuiverMutation.select_exists_minus'
 #print axioms QuiverMutation.perronNO_minus'
+#print axioms QuiverMutation.isWild_of_not_psd

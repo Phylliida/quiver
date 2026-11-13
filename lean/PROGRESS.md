@@ -118,11 +118,11 @@ scope).
 
 ## Former axioms now proved
 * `finiteType_weights` (FZ/BR/FST weights `≤ 2`): `weights_le_two_of_psd` (2026-11-12), by Cauchy–Schwarz on the `c`-vectors at a
-  seed order; replaced by the smaller literature axiom `isWild_of_not_psd` (Kac's trichotomy + Ringel/Howlett).
+  seed order; replaced by the smaller literature axiom `isWild_of_not_psd` (Kac's trichotomy + Ringel/Howlett), itself now a theorem (`WildPSD.lean`, elementary sweep argument).
 * `spectral_dominant` (our claim (H5) for quivers with cycles): `Dominance.lean` (2026-11-12), from the literature axiom
   `preinj_limit` (limits of preinjective classes; Lenzing–de la Peña survey, citing Dlab–Ringel and de la Peña–Takane).
 * `smallSeed` (our claim from Theorem D): `SmallSeed.lean` (2026-11-12). Wild case `wild_small`, finite/affine case
-  `smallSeed_finite` (via `weights_le_two_of_psd`; case split by `isWild_of_not_psd`), disconnected case by gluing (`Glue.lean`).
+  `smallSeed_finite` (via `weights_le_two_of_psd`; case split by the theorem `isWild_of_not_psd`), disconnected case by gluing (`Glue.lean`).
 * `realRoot_nonneg_or_nonpos` (Kac): `Kac.realRoot_sign` in `Kac.lean` — word length in the matrix group, parity via
   `det r_i = -1`, minimal factorization `w = v v_I` through a rank-two subgroup, and the rank-two computation with
   `d_{k+1} = c d_k - d_{k-1}` (braid relation for `c = 1`, commutation for `c = 0`).
