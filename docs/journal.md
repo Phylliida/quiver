@@ -1643,3 +1643,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - Part D helpers BUILT (phiU_coxPow, companion_transpose_sub, exists_generic_u, relabel_of_gram, frameP_inv_apply, window_index, prefix_sign). Committing. Writing pF_liftP_cases + sign_at_prefix.
 - sign_at_prefix + pF_liftP BUILT. Writing defs (IsInitSeg, CutOr, GNon) + chain_sub.
 - chain_sub (⊆) BUILT. Committing. Next chain_sup (⊇).
+- Writing chain_sup helpers: exists_sep_generic, shift_ctOf (srcRep a ++ rev(srcRep b) ++ ks), frameP_cvec_eq.
+- chain_sup (⊇) BUILT. thm:chain both inclusions proved relative to a slope reference. Committing. Remaining: count ≤ n+1, O⁻ = O⁺⊕cut(V_tr), slope-reference construction from arbitrary Q0.

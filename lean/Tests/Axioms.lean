@@ -79,3 +79,6 @@ open QuiverMutation
 #print axioms QuiverMutation.isWild_of_not_psd
 #print axioms QuiverMutation.leftEnd
 #print axioms QuiverMutation.DerivedModel.lemmaD_prefix
+#print axioms QuiverMutation.DerivedModel.chain_sub
+#print axioms QuiverMutation.DerivedModel.chain_sup
+#print axioms QuiverMutation.DerivedModel.deep_ratio

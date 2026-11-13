@@ -1105,4 +1105,250 @@ theorem chain_sub (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled 
 
 end DerivedModel
 
+/-- Separating two finite sets of positive reals by a point outside a countable set. -/
+lemma exists_sep_generic (A B : Finset ℝ) (hA : ∀ a ∈ A, 0 < a) (hB : ∀ b ∈ B, 0 < b)
+    (hAB : ∀ a ∈ A, ∀ b ∈ B, a < b) {S : Set ℝ} (hS : S.Countable) :
+    ∃ c, 0 < c ∧ c ∉ S ∧ (∀ a ∈ A, a < c) ∧ ∀ b ∈ B, c < b := by
+  obtain ⟨lo, hi, hlo0, hlohi, hlo, hhi⟩ : ∃ lo hi : ℝ, 0 ≤ lo ∧ lo < hi ∧ (∀ a ∈ A, a ≤ lo) ∧
+      ∀ b ∈ B, hi ≤ b := by
+    by_cases hA' : A.Nonempty <;> by_cases hB' : B.Nonempty
+    · exact ⟨A.max' hA', B.min' hB', (hA _ (A.max'_mem hA')).le,
+        hAB _ (A.max'_mem hA') _ (B.min'_mem hB'), fun a ha => A.le_max' a ha,
+        fun b hb => B.min'_le b hb⟩
+    · exact ⟨A.max' hA', A.max' hA' + 1, (hA _ (A.max'_mem hA')).le, by linarith,
+        fun a ha => A.le_max' a ha, fun b hb => absurd ⟨b, hb⟩ hB'⟩
+    · exact ⟨0, B.min' hB', le_rfl, hB _ (B.min'_mem hB'), fun a ha => absurd ⟨a, ha⟩ hA',
+        fun b hb => B.min'_le b hb⟩
+    · exact ⟨0, 1, le_rfl, one_pos, fun a ha => absurd ⟨a, ha⟩ hA',
+        fun b hb => absurd ⟨b, hb⟩ hB'⟩
+  obtain ⟨c, hcS, hc⟩ := (hS.dense_compl ℝ).exists_between hlohi
+  exact ⟨c, by linarith [hc.1], hcS, fun a ha => lt_of_le_of_lt (hlo a ha) hc.1,
+    fun b hb => lt_of_lt_of_le hc.2 (hhi b hb)⟩
+
+namespace DerivedModel
+
+variable {B0 : Mat n} {D : DerivedModel B0}
+
+/-- **Shifting a seed by source rounds**, forwards (`a` rounds) and backwards (`b` rounds): the
+cluster-tilting object is `τ_C^{a-b}` of the original one, labelwise. -/
+lemma shift_ctOf (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (a b : ℕ) (ks : List (Fin n)) (c : Fin n) :
+    ((∀ y, (ctOf C.complement ks).1 c = D.cT y →
+        (ctOf C.complement (srcRep n a ++ (srcRep n b).reverse ++ ks)).1 c =
+          D.cT (y.1 + a - b, y.2)) ∧
+      (D.IsRegular ((ctOf C.complement ks).1 c) →
+        D.IsRegular ((ctOf C.complement (srcRep n a ++ (srcRep n b).reverse ++ ks)).1 c))) := by
+  set T1 := ctOf C.complement ((srcRep n b).reverse ++ ks)
+  have hback : (D.tauC)^[b] (T1.1 c) = (ctOf C.complement ks).1 c :=
+    iter_ctOf_reroot C hskew hup b ks c
+  have hfwd : (ctOf C.complement (srcRep n a ++ (srcRep n b).reverse ++ ks)).1 c =
+      (D.tauC)^[a] (T1.1 c) := by
+    rw [List.append_assoc, ctOf_srcRep_append C hskew hup, iter_tauCT_val]
+  rw [hfwd]
+  rcases fd_cases (T1.2.fd c) with ⟨y1, hy1⟩ | hreg
+  · rw [hy1, tauC_iter_cT] at hback ⊢
+    refine ⟨fun y hy => ?_, fun hR => absurd (hback ▸ hR) (cT_ne_regular _)⟩
+    have := cT_injective (hback.trans hy)
+    congr 1
+    have h1 := congrArg Prod.fst this; have h2 := congrArg Prod.snd this
+    simp only at h1 h2
+    exact Prod.ext (by simp only; omega) h2
+  · refine ⟨fun y hy => ?_, fun _ => (tauC_iter_regular C a hreg).1⟩
+    exfalso
+    have := (tauC_iter_regular C b hreg).1
+    rw [hback, hy] at this
+    exact cT_ne_regular _ this
+
+end DerivedModel
+
+/-- The columns of the frame of a seed rooted at `r_j`, in `K₀`. -/
+lemma frameP_cvec {B0 : Mat n} (q : List (Fin n)) (j : ℕ) (c : Fin n) :
+    frameP B0 j *ᵥ (seedOf (rootQ B0 j) (q.map (rotPerm j).symm)).cvec c =
+      fun i => ((seedOf B0 (srcPrefix n j)).C * (seedOf (seedOf B0 (srcPrefix n j)).B q).C) i
+        (rotPerm j c) := by
+  funext i
+  rw [show rootQ B0 j = relabel (rotPerm j) (seedOf B0 (srcPrefix n j)).B from rfl,
+    seedOf_relabel]
+  simp only [Seed.cvec, relabel_apply, frameP, mulVec, dotProduct, colMat, of_apply, mul_apply]
+  exact Equiv.sum_comp (rotPerm j) (fun c' => (seedOf B0 (srcPrefix n j)).C i c' *
+    (seedOf (seedOf B0 (srcPrefix n j)).B q).C c' (rotPerm j c))
+
+namespace DerivedModel
+
+variable {m : ℕ} {B0 : Mat (m + 1)} {D : DerivedModel B0}
+
+/-- **Theorem `chain`, (⊇).** Every initial segment `J` of `(V_tr, r)` is realized: some order
+`o ∈ Λ(B')` with `G(o) ≠ ∅` has orientation `O⁺ ⊕ cut(J)`. -/
+theorem chain_sup (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
+    (hsort : ∀ a b : Fin (m + 1), a ≤ b → D.uT sd (0, a) ≤ D.uT sd (0, b))
+    (hwin : ∀ a b : Fin (m + 1), D.uT sd (0, b) < sd.ρ ^ 2 * D.uT sd (0, a))
+    {B' : Mat (m + 1)} (hB' : IsSkew B') {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))}
+    (hks : mutateSeq ks B0 = relabel π B') {op : Equiv.Perm (Fin (m + 1))} (hop : InLambda B' op)
+    {zp zm : Fin (m + 1) → ℝ} (hzp : IsPerronVec B' op sd.ρ zp)
+    (hzm : IsPerronVec B' op sd.ρ⁻¹ zm) (hpos : ∀ x, 0 < zp x) (hzm0 : zm ≠ 0)
+    (hnorm : NormPV B' op zp zm) {J : Set (Fin (m + 1))} (hJ : IsInitSeg zp zm J) :
+    ∃ o, InLambda B' o ∧ GNon B0 sd B' o ∧ CutOr B' o op J := by
+  classical
+  obtain ⟨Lp, hLp⟩ := isTransport_of_inLambda' hskew hup hks hop
+  have hρ0 : 0 < sd.ρ := by linarith [sd.one_lt]
+  set lam₀ := π.symm
+  have hBlam₀ : B' = relabel lam₀ (seedOf B0 ks).B := by
+    rw [seedOf_B, hks, relabel_relabel]; simp [lam₀]; rfl
+  obtain ⟨hVtr, K, hK, hr⟩ := deep_ratio C hskew hup hconn hwild sd i0 hB' ks lam₀ hBlam₀ hop hLp
+    hzp hzm hpos hzm0 hnorm
+  set T₀ := ctOf C.complement ks
+  have hidx : ∀ x, zp x * zm x < 0 → ∃ y, T₀.1 (lam₀ x) = D.cT y := fun x hx => (hVtr x).1 hx
+  choose! yx hyx using hidx
+  -- a generic threshold `c` separating `J` from the rest of `V_tr`
+  set Vs := Finset.univ.filter (fun x => zp x * zm x < 0)
+  set A := (Vs.filter (· ∈ J)).image (fun x => D.uT sd (yx x))
+  set Bs := (Vs.filter (· ∉ J)).image (fun x => D.uT sd (yx x))
+  have hAB : ∀ a ∈ A, ∀ b ∈ Bs, a < b := by
+    intro a ha b hb
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 ha
+    obtain ⟨x', hx', rfl⟩ := Finset.mem_image.1 hb
+    simp only [Vs, Finset.mem_filter, Finset.mem_univ, true_and] at hx hx'
+    by_contra hle; push Not at hle
+    apply hx'.2
+    refine hJ.2 x hx.2 x' hx'.1 ?_
+    rw [hr x' _ (hyx x' hx'.1), hr x _ (hyx x hx.1)]
+    exact mul_le_mul_of_nonneg_left hle hK.le
+  obtain ⟨c, hc, hcS, hcA, hcB⟩ := exists_sep_generic A Bs
+    (fun a ha => by obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 ha; exact D.uT_pos sd hskew hup _)
+    (fun b hb => by obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 hb; exact D.uT_pos sd hskew hup _)
+    hAB (Set.countable_range (D.uT sd))
+  have hJc : ∀ x, x ∈ J ↔ ∃ y, T₀.1 (lam₀ x) = D.cT y ∧ D.uT sd y < c := by
+    intro x
+    constructor
+    · intro hx
+      have hxV := hJ.1 x hx
+      exact ⟨yx x, hyx x hxV, hcA _ (Finset.mem_image.2 ⟨x, by simp [Vs, hxV, hx], rfl⟩)⟩
+    · rintro ⟨y, hy, hyc⟩
+      by_contra hxJ
+      have hxV : zp x * zm x < 0 := (hVtr x).2 ⟨y, hy⟩
+      have hye : yx x = y := cT_injective ((hyx x hxV).symm.trans hy)
+      have := hcB _ (Finset.mem_image.2 ⟨x, by simp [Vs, hxV, hxJ], rfl⟩)
+      rw [hye] at this; linarith
+  -- the window
+  obtain ⟨k, hk1, hk2, hk3⟩ := D.window_shift hskew hup sd hc hcS (Fin.last m)
+  set u₂ := sd.ρ ^ (-2 * k) * c with hu₂def
+  have hu₂ : 0 < u₂ := by positivity
+  have hgenb : ∀ b, u₂ ≠ sd.ρ ^ 2 * D.uT sd (0, b) := fun b h => by
+    have := hk3 (1, b)
+    rw [D.uT_eq sd hskew hup] at this
+    exact this (by rw [h]; norm_num [zpow_two, sq])
+  obtain ⟨j, hjn, hsec⟩ := D.window_index hskew hup sd hsort hwin (fun b => Fin.le_last b) hk1 hk2
+    hgenb
+  -- the shifted seed
+  set a := (-k).toNat
+  set b := k.toNat
+  have hab : (a : ℤ) - b = -k := by simp only [a, b]; omega
+  set pT := srcRep (m + 1) a ++ (srcRep (m + 1) b).reverse ++ ks
+  set T := ctOf C.complement pT
+  have hBT : (seedOf B0 pT).B = (seedOf B0 ks).B := by
+    simp only [pT, seedOf_B, mutateSeq_append, mutateSeq_srcRep hskew hup]
+    congr 1
+    have := mutateSeq_reverse (srcRep (m + 1) b) B0
+    rwa [mutateSeq_srcRep hskew hup] at this
+  -- the root `r_j`
+  set ρj := rotPerm (n := m + 1) j
+  set R := (seedOf B0 (srcPrefix (m + 1) j)).B
+  set q := (srcPrefix (m + 1) j).reverse ++ pT
+  have hqct : ctOf C.complement (srcPrefix (m + 1) j ++ q) = T := by
+    simp only [q, ctOf]
+    rw [← List.append_assoc, List.foldl_append, foldl_append_reverse]
+    rfl
+  have hqB : (seedOf R q).B = relabel π B' := by
+    have h1 : (seedOf R q).B = mutateSeq pT B0 := by
+      simp only [R, q, seedOf_B, mutateSeq_append, mutateSeq_reverse]
+    rw [h1, ← seedOf_B, hBT, seedOf_B, hks]
+  set ks' := q.map ρj.symm
+  obtain ⟨σ, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder (rootQ_skew hskew hup hjn.le)
+    (rootQ_upper hskew hup hjn.le) ks'
+  set L := frameP B0 j * colMat fun a => (seedOf (rootQ B0 j) ks').cvec (σ a)
+  have hL := frame_of_seed_prefix hskew hup hjn.le ks' hgram0 hgen0 hroot0
+  set o := σ.trans (ρj.trans π)
+  have hBR : (seedOf (rootQ B0 j) ks').B = relabel (ρj.trans π) B' := by
+    rw [show rootQ B0 j = relabel ρj R from rfl, seedOf_relabel]
+    simp only
+    rw [hqB, relabel_relabel]
+  have hUo : companionAt (seedOf (rootQ B0 j) ks').B σ = companionAt B' o := by
+    rw [hBR]; simp only [companionAt, relabel_relabel]; rfl
+  rw [hUo] at hL
+  have ho : InLambda B' o := by
+    have h := thmP (rootQ_skew hskew hup hjn.le) (rootQ_upper hskew hup hjn.le) ks' hgram0
+    rw [hBR] at h
+    exact h.of_relabel
+  -- `G(o) ≠ ∅`
+  have hLe : ∀ a, L *ᵥ simple a = frameP B0 j *ᵥ (seedOf (rootQ B0 j) ks').cvec (σ a) :=
+    fun a => by rw [← mulVec_mulVec, colMat_mulVec_simple]
+  have hPinv : ∀ a, (frameP B0 j)⁻¹ *ᵥ (L *ᵥ simple a) = (seedOf (rootQ B0 j) ks').cvec (σ a) :=
+    fun a => by
+      rw [hLe, mulVec_mulVec, nonsing_inv_mul _ (frameP_det hskew hup hjn.le), one_mulVec]
+  have hgen2 : Generic B0 (phiU sd u₂) := D.phiU_generic hskew hup hconn hwild sd hu₂ i0 hk3
+  have hsgn : ∀ a, (Nonneg ((seedOf (rootQ B0 j) ks').cvec (σ a)) ↔
+      0 < ev (phiU sd u₂) (L *ᵥ simple a)) := fun a => by
+    rw [← hPinv]
+    exact prefix_sign C hskew hup hconn hwild sd i0 hjn.le hu₂ hsec (hL.2.1 a) (hgen2 _ (hL.2.1 a))
+  have hGNon : GNon B0 sd B' o := by
+    refine ⟨L, hL, u₂, hu₂, fun a => hgen2 _ (hL.2.1 a), 1, Or.inl rfl, ?_⟩
+    rw [← hUo]
+    intro a b hab
+    have := hst0 a b hab
+    simp only [one_mul, ← hsgn]
+    exact this
+  -- the sign pattern at `o`
+  set τ := σ.trans ρj
+  have hcol : (colMat fun a i => ((seedOf B0 (srcPrefix (m + 1) j)).C *
+      (seedOf (seedOf B0 (srcPrefix (m + 1) j)).B q).C) i (τ a)) = L := by
+    ext i a
+    have h1 := congrFun (frameP_cvec (B0 := B0) q j (σ a)) i
+    have h2 : L i a = (L *ᵥ simple a) i := by rw [← col_eq_mulVec_simple]
+    rw [h2, hLe a, h1]
+    rfl
+  have hgramX : (colMat fun a i => ((seedOf B0 (srcPrefix (m + 1) j)).C *
+      (seedOf (seedOf B0 (srcPrefix (m + 1) j)).B q).C) i (τ a))ᵀ * companion B0 *
+      colMat (fun a i => ((seedOf B0 (srcPrefix (m + 1) j)).C *
+        (seedOf (seedOf B0 (srcPrefix (m + 1) j)).B q).C) i (τ a)) = companionAt B' o := by
+    rw [hcol]; exact hL.1
+  obtain ⟨z, hz, hzx⟩ := sign_at_prefix C hskew hup hconn hwild sd i0 hjn.le q hgramX
+  have hτo : ∀ x, τ (o.symm x) = lam₀ x := fun x => by simp [τ, o, lam₀]
+  have hzJ : ∀ x, z x < 0 ↔ x ∈ J := by
+    intro x
+    rw [(hzx x).2, hτo, hqct, hJc]
+    obtain ⟨hsh1, hsh2⟩ := shift_ctOf C hskew hup a b ks (lam₀ x)
+    obtain ⟨-, hcase⟩ := pF_liftP hskew hup hconn hwild sd i0 j (T.2.fd (lam₀ x))
+    rcases hcase with ⟨y', hy', hiff⟩ | ⟨hR, hneg⟩
+    · rw [hiff, ← hsec]
+      rcases fd_cases (T₀.2.fd (lam₀ x)) with ⟨y, hy⟩ | hR0
+      · have hTy := hsh1 y hy
+        have hyy : y' = (y.1 + a - b, y.2) := cT_injective (hy'.symm.trans hTy)
+        rw [hyy]
+        have hu := D.uT_shift sd hskew hup y ((a : ℤ) - b)
+        simp only [show y.1 + ((a : ℤ) - b) = y.1 + a - b by ring] at hu
+        rw [hu, hab]
+        constructor
+        · intro h; refine ⟨y, hy, ?_⟩
+          have hpos' : 0 < sd.ρ ^ (2 * -k) := zpow_pos hρ0 _
+          rw [hu₂def, show 2 * -k = -2 * k by ring] at *
+          exact lt_of_mul_lt_mul_left h (zpow_pos hρ0 _).le
+        · rintro ⟨y'', hy'', hc''⟩
+          have := cT_injective (hy.symm.trans hy''); subst this
+          rw [hu₂def, show 2 * -k = -2 * k by ring]
+          exact mul_lt_mul_of_pos_left hc'' (zpow_pos hρ0 _)
+      · exfalso; exact cT_ne_regular _ (hy' ▸ hsh2 hR0)
+    · constructor
+      · intro h; linarith
+      · rintro ⟨y, hy, -⟩; exact absurd (hsh1 y hy ▸ hR) (cT_ne_regular _)
+  refine ⟨o, ho, hGNon, fun v w hvw => ?_⟩
+  have hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w →
+      wind B' o w = wind B' op w := fun ℓ w hw => by rw [ho ℓ w hw, hop ℓ w hw]
+  have hlineP : ∀ y, IsPerronVec B' op sd.ρ y → ∃ c : ℝ, y = c • zp := fun y hy =>
+    perron_line hskew hup sd hLp hy hzp (fun h => by have := hpos i0; rw [h] at this; simp at this)
+  rw [perron_rule hB' hw hρ0 hz (fun x => (hzx x).1) hlineP hpos hvw,
+    pos_mul_iff_sign (hzx v).1 (hzx w).1, hzJ v, hzJ w]
+
+end DerivedModel
+
 end QuiverMutation
