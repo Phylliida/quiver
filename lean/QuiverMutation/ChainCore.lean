@@ -1349,6 +1349,60 @@ theorem chain_sup (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled 
   rw [perron_rule hB' hw hρ0 hz (fun x => (hzx x).1) hlineP hpos hvw,
     pos_mul_iff_sign (hzx v).1 (hzx w).1, hzJ v, hzJ w]
 
+/-- **Theorem `chain`, `O⁻`**: the class passing the `λ₋` test is `O⁺ ⊕ cut(V_tr)`. -/
+theorem chain_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
+    {B' : Mat (m + 1)} (hB' : IsSkew B') {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))}
+    (hks : mutateSeq ks B0 = relabel π B') {op : Equiv.Perm (Fin (m + 1))} (hop : InLambda B' op)
+    {zp zm : Fin (m + 1) → ℝ} (hpos : ∀ x, 0 < zp x)
+    (hzm : IsPerronVec B' op sd.ρ⁻¹ zm) (hzm0 : zm ≠ 0) :
+    ∃ (om : Equiv.Perm (Fin (m + 1))) (L : Mat (m + 1)), InLambda B' om ∧
+      IsTransport B0 (companionAt B' om) L ∧ (∀ a, ev (qF sd) (L *ᵥ simple a) ≠ 0) ∧
+      StOk (companionAt B' om) (fun a => if 0 < ev (qF sd) (L *ᵥ simple a) then 1 else -1) ∧
+      CutOr B' om op {x | zp x * zm x < 0} := by
+  obtain ⟨hnz, om, L, hΛ, hL, hne, hst, hrule⟩ :=
+    perronNO_minus D C hskew hup hconn hwild sd i0 hB' hks hop hzm hzm0
+  refine ⟨om, L, hΛ, hL, hne, hst, fun v w hvw => ?_⟩
+  have hiff : ∀ x, zm x < 0 ↔ x ∈ {x | zp x * zm x < 0} := fun x => by
+    simp only [Set.mem_setOf_eq]
+    constructor
+    · intro h; exact mul_neg_of_pos_of_neg (hpos x) h
+    · intro h; by_contra hc; push Not at hc; nlinarith [mul_nonneg (hpos x).le hc]
+  have h := hrule v w hvw
+  rw [← hiff v, ← hiff w, ← pos_mul_iff_sign (hnz v) (hnz w), ← h]
+  exact ⟨fun h' => h'.symm, fun h' => h'.symm⟩
+
 end DerivedModel
+
+/-- Initial segments are nested. -/
+lemma IsInitSeg.total {zp zm : Fin n → ℝ} {J J' : Set (Fin n)} (hJ : IsInitSeg zp zm J)
+    (hJ' : IsInitSeg zp zm J') : J ⊆ J' ∨ J' ⊆ J := by
+  by_contra h
+  push Not at h
+  obtain ⟨x, hxJ, hxJ'⟩ := Set.not_subset.1 h.1
+  obtain ⟨y, hyJ', hyJ⟩ := Set.not_subset.1 h.2
+  rcases le_total |zp y / zm y| |zp x / zm x| with hle | hle
+  · exact hyJ (hJ.2 x hxJ y (hJ'.1 y hyJ') hle)
+  · exact hxJ' (hJ'.2 y hyJ' x (hJ.1 x hxJ) hle)
+
+open Classical in
+/-- **Theorem `chain`, the count**: there are at most `n + 1` initial segments, hence at most
+`n + 1` classes with `G ≠ ∅`. -/
+theorem initSeg_card_le (zp zm : Fin n → ℝ) :
+    (Finset.univ.filter fun J : Finset (Fin n) => IsInitSeg zp zm (J : Set (Fin n))).card ≤
+      n + 1 := by
+  set F := Finset.univ.filter fun J : Finset (Fin n) => IsInitSeg zp zm (J : Set (Fin n))
+  have hinj : Set.InjOn Finset.card (F : Set (Finset (Fin n))) := by
+    intro J hJ J' hJ' hc
+    simp only [F, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hJ hJ'
+    rcases hJ.total hJ' with h | h
+    · exact Finset.eq_of_subset_of_card_le (by exact_mod_cast h) hc.symm.le
+    · exact (Finset.eq_of_subset_of_card_le (by exact_mod_cast h) hc.le).symm
+  have hmaps : Set.MapsTo Finset.card (F : Set (Finset (Fin n))) (Finset.range (n + 1) : Set ℕ) :=
+    fun J _ => by
+      simp only [Finset.coe_range, Set.mem_Iio]
+      have := Finset.card_le_univ J; simp at this; omega
+  have := Finset.card_le_card_of_injOn Finset.card hmaps hinj
+  simpa using this
 
 end QuiverMutation

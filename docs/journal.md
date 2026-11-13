@@ -1645,3 +1645,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - chain_sub (⊆) BUILT. Committing. Next chain_sup (⊇).
 - Writing chain_sup helpers: exists_sep_generic, shift_ctOf (srcRep a ++ rev(srcRep b) ++ ks), frameP_cvec_eq.
 - chain_sup (⊇) BUILT. thm:chain both inclusions proved relative to a slope reference. Committing. Remaining: count ≤ n+1, O⁻ = O⁺⊕cut(V_tr), slope-reference construction from arbitrary Q0.
+- Adding chain corollaries: chain_minus (O⁻ = O⁺⊕cut(V_tr) via perronNO_minus) and chain_count (≤ n+1 initial segments).
+- chain_minus + IsInitSeg.total + initSeg_card_le BUILT. Committing. NEXT (c): intrinsic GNonI ⇔ GNon_ref; slope reference existence (slicechamber + transfer p0∘P=c_p p1 with c>0, window, sort by u via Thm M, relabel transfer); final unconditional theorem.
