@@ -1,0 +1,387 @@
+{"seed": 9000000, "skip": 1}
+{"seed": 9000003, "skip": 1}
+{"seed": 9000012, "skip": 1}
+{"seed": 9000022, "n": 4, "L": 8, "log2beta": 48, "accel": ["YES", 0.03, "certificate at the selected order (0, 1, 3, 2), s = 1, m = 0"], "plain": ["YES", 0.01, "certificate at the selected order (0, 1, 3, 2), s = 1, m = 0"]}
+{"seed": 9000043, "skip": 1}
+{"seed": 9000031, "skip": 1}
+{"seed": 9000028, "skip": 1}
+{"seed": 9000048, "skip": 1}
+{"seed": 9000034, "skip": 1}
+{"seed": 9000004, "skip": 1}
+{"seed": 9000054, "skip": 1}
+{"seed": 9000035, "n": 3, "L": 153, "log2beta": 36, "accel": ["YES", 0.02, "certificate at the selected order (1, 0, 2), s = 1, m = 0"], "plain": ["YES", 0.08, "certificate at the selected order (1, 0, 2), s = 1, m = 0"]}
+{"seed": 9000029, "skip": 1}
+{"seed": 9000046, "n": 5, "L": 120, "log2beta": 8, "accel": ["YES", 0.04, "certificate at the selected order (0, 1, 3, 2, 4), s = 305/2"], "plain": ["YES", 0.09, "certificate at the selected order (0, 1, 3, 2, 4), s = 305/2"]}
+{"seed": 9000055, "skip": 1}
+{"seed": 9000032, "skip": 1}
+{"seed": 9000052, "skip": 1}
+{"seed": 9000044, "skip": 1}
+{"seed": 9000063, "n": 4, "L": 132, "log2beta": 25, "accel": ["YES", 0.03, "certificate at the selected order (3, 0, 2, 1), s = 163/128,"], "plain": ["YES", 0.09, "certificate at the selected order (3, 0, 2, 1), s = 163/128,"]}
+{"seed": 9000061, "n": 4, "L": 503, "log2beta": 10, "accel": ["YES", 0.06, "certificate at the selected order (3, 0, 1, 2), s = 79/64, m"], "plain": ["YES", 0.64, "certificate at the selected order (3, 0, 1, 2), s = 79/64, m"]}
+{"seed": 9000010, "n": 4, "L": 958, "log2beta": 22, "accel": ["YES", 0.13, "certificate at the selected order (0, 3, 2, 1), s = 85/64, m"], "plain": ["YES", 0.77, "certificate at the selected order (0, 3, 2, 1), s = 85/64, m"]}
+{"seed": 9000060, "n": 3, "L": 1227, "log2beta": 46, "accel": ["YES", 0.1, "certificate at the selected order (0, 2, 1), s = 1, m = 0"], "plain": ["YES", 0.7, "certificate at the selected order (0, 2, 1), s = 1, m = 0"]}
+{"seed": 9000011, "n": 7, "L": 250, "log2beta": 32, "accel": ["YES", 0.2, "certificate at the selected order (2, 3, 5, 6, 4, 0, 1), s ="], "plain": ["YES", 0.9, "certificate at the selected order (2, 3, 5, 6, 4, 0, 1), s ="]}
+{"seed": 9000036, "n": 8, "L": 373, "log2beta": 16, "accel": ["YES", 0.18, "certificate at the selected order (3, 5, 7, 1, 2, 0, 4, 6), "], "plain": ["YES", 0.9, "certificate at the selected order (3, 5, 7, 1, 2, 0, 4, 6), "]}
+{"seed": 9000038, "n": 7, "L": 306, "log2beta": 61, "accel": ["YES", 0.29, "certificate at the selected order (4, 1, 5, 0, 6, 3, 2), s ="], "plain": ["YES", 0.83, "certificate at the selected order (4, 1, 5, 0, 6, 3, 2), s ="]}
+{"seed": 9000005, "n": 10, "L": 184, "log2beta": 11, "accel": ["YES", 0.3, "certificate at the selected order (1, 4, 6, 7, 2, 5, 9, 3, 8"], "plain": ["YES", 1.12, "certificate at the selected order (1, 4, 6, 7, 2, 5, 9, 3, 8"]}
+{"seed": 9000073, "skip": 1}
+{"seed": 9000069, "n": 4, "L": 608, "log2beta": 38, "accel": ["YES", 0.07, "certificate at the selected order (0, 3, 1, 2), s = 1, m = 0"], "plain": ["YES", 0.66, "certificate at the selected order (0, 3, 1, 2), s = 2033/512"]}
+{"seed": 9000050, "n": 5, "L": 549, "log2beta": 10, "accel": ["YES", 0.14, "certificate at the selected order (2, 4, 0, 1, 3), s = 37/32"], "plain": ["YES", 1.5, "certificate at the selected order (2, 4, 0, 1, 3), s = 37/32"]}
+{"seed": 9000076, "skip": 1}
+{"seed": 9000047, "n": 9, "L": 158, "log2beta": 15, "accel": ["YES", 0.18, "certificate at the selected order (0, 2, 4, 5, 7, 8, 6, 3, 1"], "plain": ["YES", 1.69, "certificate at the selected order (0, 2, 4, 5, 7, 8, 6, 3, 1"]}
+{"seed": 9000007, "n": 4, "L": 1989, "log2beta": 13, "accel": ["YES", 0.26, "certificate at the selected order (2, 0, 1, 3), s = 683/512,"], "plain": ["YES", 1.78, "certificate at the selected order (2, 0, 1, 3), s = 683/512,"]}
+{"seed": 9000040, "n": 9, "L": 112, "log2beta": 63, "accel": ["YES", 0.67, "certificate at the selected order (2, 6, 1, 0, 5, 7, 4, 8, 3"], "plain": ["YES", 1.39, "certificate at the selected order (2, 6, 1, 0, 5, 7, 4, 8, 3"]}
+{"seed": 9000064, "n": 7, "L": 455, "log2beta": 23, "accel": ["YES", 0.24, "certificate at the selected order (3, 5, 0, 1, 6, 2, 4), s ="], "plain": ["YES", 1.64, "certificate at the selected order (3, 5, 0, 1, 6, 2, 4), s ="]}
+{"seed": 9000026, "n": 5, "L": 725, "log2beta": 12, "accel": ["YES", 0.14, "certificate at the selected order (3, 0, 1, 2, 4), s = 21/16"], "plain": ["YES", 2.04, "certificate at the selected order (3, 0, 1, 2, 4), s = 21/16"]}
+{"seed": 9000080, "skip": 1}
+{"seed": 9000057, "n": 8, "L": 381, "log2beta": 47, "accel": ["YES", 0.43, "certificate at the selected order (1, 7, 0, 2, 4, 3, 5, 6), "], "plain": ["YES", 1.83, "certificate at the selected order (1, 7, 0, 2, 4, 3, 5, 6), "]}
+{"seed": 9000084, "skip": 1}
+{"seed": 9000072, "n": 9, "L": 210, "log2beta": 20, "accel": ["YES", 0.22, "certificate at the selected order (0, 4, 5, 2, 3, 1, 8, 6, 7"], "plain": ["YES", 1.02, "certificate at the selected order (0, 4, 5, 2, 3, 1, 8, 6, 7"]}
+{"seed": 9000030, "n": 4, "L": 2762, "log2beta": 25, "accel": ["YES", 0.36, "certificate at the selected order (2, 1, 3, 0), s = 21/16, m"], "plain": ["YES", 1.99, "certificate at the selected order (2, 1, 3, 0), s = 21/16, m"]}
+{"seed": 9000019, "n": 4, "L": 2187, "log2beta": 14, "accel": ["YES", 0.29, "certificate at the selected order (1, 0, 3, 2), s = 1531/102"], "plain": ["YES", 2.11, "certificate at the selected order (1, 0, 3, 2), s = 1531/102"]}
+{"seed": 9000088, "skip": 1}
+{"seed": 9000089, "n": 5, "L": 457, "log2beta": 13, "accel": ["YES", 0.02, "certificate at the selected order (1, 3, 0, 4, 2), s = 79/64"], "plain": ["YES", 0.02, "certificate at the selected order (1, 3, 0, 4, 2), s = 79/64"]}
+{"seed": 9000070, "n": 8, "L": 153, "log2beta": 25, "accel": ["YES", 0.19, "certificate at the selected order (7, 1, 6, 0, 3, 5, 2, 4), "], "plain": ["YES", 1.23, "certificate at the selected order (7, 1, 6, 0, 3, 5, 2, 4), "]}
+{"seed": 9000091, "skip": 1}
+{"seed": 9000085, "n": 4, "L": 738, "log2beta": 10, "accel": ["YES", 0.03, "certificate at the selected order (1, 3, 0, 2), s = 647/512,"], "plain": ["YES", 0.17, "certificate at the selected order (1, 3, 0, 2), s = 647/512,"]}
+{"seed": 9000079, "n": 5, "L": 373, "log2beta": 68, "accel": ["YES", 0.12, "certificate at the selected order (2, 1, 4, 3, 0), s = 163/1"], "plain": ["YES", 0.44, "certificate at the selected order (2, 1, 4, 3, 0), s = 163/1"]}
+{"seed": 9000023, "n": 5, "L": 1165, "log2beta": 23, "accel": ["YES", 0.23, "certificate at the selected order (3, 4, 0, 2, 1), s = 10361"], "plain": ["YES", 2.39, "certificate at the selected order (3, 4, 0, 2, 1), s = 10361"]}
+{"seed": 9000095, "skip": 1}
+{"seed": 9000093, "n": 3, "L": 129, "log2beta": 9, "accel": ["YES", 0.01, "certificate at the selected order (0, 2, 1), s = 183/128, m "], "plain": ["YES", 0.05, "certificate at the selected order (0, 2, 1), s = 183/128, m "]}
+{"seed": 9000020, "n": 9, "L": 508, "log2beta": 16, "accel": ["YES", 0.25, "certificate at the selected order (0, 1, 3, 5, 6, 7, 8, 2, 4"], "plain": ["YES", 2.36, "certificate at the selected order (0, 1, 3, 5, 6, 7, 8, 2, 4"]}
+{"seed": 9000037, "n": 5, "L": 445, "log2beta": 21, "accel": ["YES", 0.15, "certificate at the selected order (1, 4, 0, 2, 3), s = 673/5"], "plain": ["YES", 2.5, "certificate at the selected order (1, 4, 0, 2, 3), s = 673/5"]}
+{"seed": 9000094, "skip": 1}
+{"seed": 9000041, "n": 8, "L": 257, "log2beta": 35, "accel": ["YES", 0.3, "certificate at the selected order (2, 5, 7, 1, 6, 4, 0, 3), "], "plain": ["YES", 2.39, "certificate at the selected order (2, 5, 7, 1, 6, 4, 0, 3), "]}
+{"seed": 9000077, "n": 7, "L": 184, "log2beta": 18, "accel": ["YES", 0.12, "certificate at the selected order (2, 5, 6, 0, 3, 1, 4), s ="], "plain": ["YES", 1.09, "certificate at the selected order (2, 5, 6, 0, 3, 1, 4), s ="]}
+{"seed": 9000071, "n": 6, "L": 571, "log2beta": 21, "accel": ["YES", 0.13, "certificate at the selected order (0, 1, 4, 2, 3, 5), s = 22"], "plain": ["YES", 1.71, "certificate at the selected order (0, 1, 4, 2, 3, 5), s = 22"]}
+{"seed": 9000100, "n": 6, "L": 198, "log2beta": 9, "accel": ["YES", 0.05, "certificate at the selected order (0, 1, 4, 2, 3, 5), s = 23"], "plain": ["YES", 0.3, "certificate at the selected order (0, 1, 4, 2, 3, 5), s = 23"]}
+{"seed": 9000104, "skip": 1}
+{"seed": 9000092, "n": 4, "L": 416, "log2beta": 72, "accel": ["YES", 0.07, "certificate at the selected order (0, 1, 3, 2), s = 1, m = 0"], "plain": ["YES", 0.43, "certificate at the selected order (0, 1, 3, 2), s = 1, m = 0"]}
+{"seed": 9000067, "n": 7, "L": 1579, "log2beta": 52, "accel": ["YES", 0.56, "certificate at the selected order (3, 5, 1, 2, 6, 0, 4), s ="], "plain": ["YES", 1.66, "certificate at the selected order (3, 5, 1, 2, 6, 0, 4), s ="]}
+{"seed": 9000001, "n": 3, "L": 4147, "log2beta": 85, "accel": ["YES", 0.46, "certificate at the selected order (0, 1, 2), s = 1, m = 0"], "plain": ["YES", 2.7, "certificate at the selected order (0, 1, 2), s = 1, m = 0"]}
+{"seed": 9000108, "skip": 1}
+{"seed": 9000098, "n": 4, "L": 373, "log2beta": 48, "accel": ["YES", 0.06, "certificate at the selected order (3, 2, 0, 1), s = 311/256,"], "plain": ["YES", 0.48, "certificate at the selected order (3, 2, 0, 1), s = 311/256,"]}
+{"seed": 9000078, "n": 7, "L": 278, "log2beta": 44, "accel": ["YES", 0.21, "certificate at the selected order (2, 4, 5, 3, 0, 1, 6), s ="], "plain": ["YES", 1.1, "certificate at the selected order (2, 4, 5, 3, 0, 1, 6), s ="]}
+{"seed": 9000107, "skip": 1}
+{"seed": 9000065, "n": 10, "L": 300, "log2beta": 20, "accel": ["YES", 0.63, "certificate at the selected order (4, 5, 6, 9, 0, 2, 1, 3, 7"], "plain": ["YES", 2.31, "certificate at the selected order (4, 5, 6, 9, 0, 2, 1, 3, 7"]}
+{"seed": 9000103, "n": 8, "L": 205, "log2beta": 9, "accel": ["YES", 0.1, "certificate at the selected order (1, 7, 2, 5, 0, 4, 6, 3), "], "plain": ["YES", 0.38, "certificate at the selected order (1, 7, 2, 5, 0, 4, 6, 3), "]}
+{"seed": 9000114, "skip": 1}
+{"seed": 9000115, "n": 8, "L": 153, "log2beta": 17, "accel": ["YES", 0.08, "certificate at the selected order (1, 4, 6, 0, 3, 5, 7, 2), "], "plain": ["YES", 0.27, "certificate at the selected order (1, 4, 6, 0, 3, 5, 7, 2), "]}
+{"seed": 9000051, "n": 5, "L": 1737, "log2beta": 26, "accel": ["YES", 0.25, "certificate at the selected order (3, 2, 1, 4, 0), s = 1375/"], "plain": ["YES", 3.54, "certificate at the selected order (3, 2, 1, 4, 0), s = 1375/"]}
+{"seed": 9000101, "n": 7, "L": 260, "log2beta": 77, "accel": ["YES", 0.23, "certificate at the selected order (1, 4, 6, 2, 3, 5, 0), s ="], "plain": ["YES", 1.04, "certificate at the selected order (1, 4, 6, 2, 3, 5, 0), s ="]}
+{"seed": 9000015, "n": 3, "L": 5626, "log2beta": 38, "accel": ["YES", 0.42, "certificate at the selected order (0, 1, 2), s = 1, m = 0"], "plain": ["YES", 3.55, "certificate at the selected order (0, 1, 2), s = 1, m = 0"]}
+{"seed": 9000066, "n": 4, "L": 5325, "log2beta": 62, "accel": ["YES", 0.8, "certificate at the selected order (3, 1, 0, 2), s = 1, m = 0"], "plain": ["YES", 2.88, "certificate at the selected order (3, 1, 0, 2), s = 1, m = 0"]}
+{"seed": 9000059, "n": 9, "L": 248, "log2beta": 10, "accel": ["YES", 0.29, "certificate at the selected order (2, 1, 3, 5, 7, 0, 4, 8, 6"], "plain": ["YES", 3.7, "certificate at the selected order (2, 1, 3, 5, 7, 0, 4, 8, 6"]}
+{"seed": 9000121, "n": 5, "L": 10, "log2beta": 35, "accel": ["YES", 0.02, "certificate at the selected order (4, 1, 3, 0, 2), s = 1, m "], "plain": ["YES", 0.01, "certificate at the selected order (4, 1, 3, 0, 2), s = 1, m "]}
+{"seed": 9000122, "skip": 1}
+{"seed": 9000120, "skip": 1}
+{"seed": 9000024, "n": 6, "L": 3243, "log2beta": 20, "accel": ["YES", 0.52, "certificate at the selected order (1, 2, 3, 4, 0, 5), s = 28"], "plain": ["YES", 4.13, "certificate at the selected order (1, 2, 3, 4, 0, 5), s = 28"]}
+{"seed": 9000110, "n": 5, "L": 593, "log2beta": 64, "accel": ["YES", 0.16, "certificate at the selected order (0, 3, 1, 2, 4), s = 1, m "], "plain": ["YES", 1.73, "certificate at the selected order (0, 3, 1, 2, 4), s = 1, m "]}
+{"seed": 9000049, "n": 7, "L": 879, "log2beta": 99, "accel": ["YES", 0.75, "certificate at the selected order (0, 1, 6, 5, 3, 4, 2), s ="], "plain": ["YES", 4.29, "certificate at the selected order (0, 1, 6, 5, 3, 4, 2), s ="]}
+{"seed": 9000087, "n": 9, "L": 279, "log2beta": 21, "accel": ["YES", 0.38, "certificate at the selected order (0, 1, 4, 7, 2, 5, 6, 8, 3"], "plain": ["YES", 2.63, "certificate at the selected order (0, 1, 4, 7, 2, 5, 6, 8, 3"]}
+{"seed": 9000042, "n": 4, "L": 5935, "log2beta": 46, "accel": ["YES", 0.62, "certificate at the selected order (2, 3, 0, 1), s = 1, m = 0"], "plain": ["YES", 4.83, "certificate at the selected order (2, 3, 0, 1), s = 1, m = 0"]}
+{"seed": 9000033, "n": 7, "L": 1974, "log2beta": 11, "accel": ["YES", 0.75, "certificate at the selected order (4, 0, 3, 6, 1, 2, 5), s ="], "plain": ["YES", 5.37, "certificate at the selected order (4, 0, 3, 6, 1, 2, 5), s ="]}
+{"seed": 9000075, "n": 8, "L": 1022, "log2beta": 66, "accel": ["YES", 0.99, "certificate at the selected order (3, 0, 6, 1, 5, 7, 4, 2), "], "plain": ["YES", 3.63, "certificate at the selected order (3, 0, 6, 1, 5, 7, 4, 2), "]}
+{"seed": 9000006, "n": 7, "L": 1360, "log2beta": 65, "accel": ["YES", 0.9, "certificate at the selected order (1, 6, 3, 2, 0, 4, 5), s ="], "plain": ["YES", 5.47, "certificate at the selected order (1, 6, 3, 2, 0, 4, 5), s ="]}
+{"seed": 9000081, "n": 7, "L": 962, "log2beta": 81, "accel": ["YES", 0.63, "certificate at the selected order (4, 5, 1, 6, 0, 3, 2), s ="], "plain": ["YES", 3.92, "certificate at the selected order (4, 5, 1, 6, 0, 3, 2), s ="]}
+{"seed": 9000132, "n": 7, "L": 114, "log2beta": 30, "accel": ["YES", 0.09, "certificate at the selected order (4, 6, 3, 0, 1, 5, 2), s ="], "plain": ["YES", 0.24, "certificate at the selected order (4, 6, 3, 0, 1, 5, 2), s ="]}
+{"seed": 9000119, "n": 6, "L": 738, "log2beta": 62, "accel": ["YES", 0.29, "certificate at the selected order (0, 2, 4, 3, 5, 1), s = 1,"], "plain": ["YES", 2.42, "certificate at the selected order (0, 2, 4, 3, 5, 1), s = 1,"]}
+{"seed": 9000133, "skip": 1}
+{"seed": 9000128, "n": 4, "L": 1212, "log2beta": 11, "accel": ["YES", 0.15, "certificate at the selected order (1, 2, 3, 0), s = 9/8, m ="], "plain": ["YES", 1.26, "certificate at the selected order (1, 2, 3, 0), s = 9/8, m ="]}
+{"seed": 9000134, "skip": 1}
+{"seed": 9000138, "skip": 1}
+{"seed": 9000009, "n": 10, "L": 424, "log2beta": 54, "accel": ["YES", 2.06, "certificate at the selected order (0, 4, 7, 8, 9, 6, 3, 1, 2"], "plain": ["YES", 5.09, "certificate at the selected order (0, 4, 7, 8, 9, 6, 3, 1, 2"]}
+{"seed": 9000113, "n": 8, "L": 580, "log2beta": 22, "accel": ["YES", 0.41, "certificate at the selected order (4, 2, 5, 7, 3, 1, 0, 6), "], "plain": ["YES", 3.69, "certificate at the selected order (4, 2, 5, 7, 3, 1, 0, 6), "]}
+{"seed": 9000137, "n": 9, "L": 166, "log2beta": 14, "accel": ["YES", 0.17, "certificate at the selected order (2, 3, 7, 8, 5, 0, 1, 6, 4"], "plain": ["YES", 0.38, "certificate at the selected order (2, 3, 7, 8, 5, 0, 1, 6, 4"]}
+{"seed": 9000141, "skip": 1}
+{"seed": 9000143, "skip": 1}
+{"seed": 9000144, "skip": 1}
+{"seed": 9000025, "n": 8, "L": 1130, "log2beta": 26, "accel": ["YES", 0.73, "certificate at the selected order (0, 2, 3, 4, 5, 1, 6, 7), "], "plain": ["YES", 6.85, "certificate at the selected order (0, 2, 3, 4, 5, 1, 6, 7), "]}
+{"seed": 9000146, "n": 4, "L": 405, "log2beta": 31, "accel": ["YES", 0.04, "certificate at the selected order (1, 3, 2, 0), s = 1, m = 0"], "plain": ["YES", 0.15, "certificate at the selected order (1, 3, 2, 0), s = 1, m = 0"]}
+{"seed": 9000130, "n": 9, "L": 238, "log2beta": 16, "accel": ["YES", 0.34, "certificate at the selected order (0, 1, 2, 5, 7, 8, 6, 4, 3"], "plain": ["YES", 2.19, "certificate at the selected order (0, 1, 2, 5, 7, 8, 6, 4, 3"]}
+{"seed": 9000126, "n": 9, "L": 438, "log2beta": 10, "accel": ["YES", 0.46, "certificate at the selected order (0, 2, 3, 5, 7, 8, 1, 4, 6"], "plain": ["YES", 3.22, "certificate at the selected order (0, 2, 3, 5, 7, 8, 1, 4, 6"]}
+{"seed": 9000068, "n": 9, "L": 948, "log2beta": 20, "accel": ["YES", 1.03, "certificate at the selected order (0, 1, 3, 4, 7, 8, 6, 5, 2"], "plain": ["YES", 6.88, "certificate at the selected order (0, 1, 3, 4, 7, 8, 6, 5, 2"]}
+{"seed": 9000136, "n": 4, "L": 2105, "log2beta": 99, "accel": ["YES", 0.32, "certificate at the selected order (3, 1, 0, 2), s = 1, m = 0"], "plain": ["YES", 1.76, "certificate at the selected order (3, 1, 0, 2), s = 1, m = 0"]}
+{"seed": 9000151, "skip": 1}
+{"seed": 9000127, "n": 3, "L": 5233, "log2beta": 38, "accel": ["YES", 0.39, "certificate at the selected order (2, 1, 0), s = 1, m = 0"], "plain": ["YES", 3.35, "certificate at the selected order (2, 1, 0), s = 1, m = 0"]}
+{"seed": 9000106, "n": 4, "L": 5434, "log2beta": 15, "accel": ["YES", 0.76, "certificate at the selected order (3, 2, 0, 1), s = 79/64, m"], "plain": ["YES", 5.06, "certificate at the selected order (3, 2, 0, 1), s = 79/64, m"]}
+{"seed": 9000086, "n": 5, "L": 1665, "log2beta": 88, "accel": ["YES", 0.41, "certificate at the selected order (1, 4, 2, 3, 0), s = 83/64"], "plain": ["YES", 6.16, "certificate at the selected order (1, 4, 2, 3, 0), s = 83/64"]}
+{"seed": 9000123, "n": 10, "L": 450, "log2beta": 19, "accel": ["YES", 0.8, "certificate at the selected order (9, 1, 3, 4, 5, 0, 6, 2, 7"], "plain": ["YES", 4.05, "certificate at the selected order (9, 1, 3, 4, 5, 0, 6, 2, 7"]}
+{"seed": 9000152, "n": 4, "L": 201, "log2beta": 10, "accel": ["YES", 0.04, "certificate at the selected order (0, 1, 3, 2), s = 3263/204"], "plain": ["YES", 0.19, "certificate at the selected order (0, 1, 3, 2), s = 3263/204"]}
+{"seed": 9000155, "n": 6, "L": 357, "log2beta": 60, "accel": ["YES", 0.1, "certificate at the selected order (0, 2, 5, 3, 4, 1), s = 77"], "plain": ["YES", 0.39, "certificate at the selected order (0, 2, 5, 3, 4, 1), s = 77"]}
+{"seed": 9000118, "n": 5, "L": 2814, "log2beta": 13, "accel": ["YES", 0.24, "certificate at the selected order (3, 4, 1, 0, 2), s = 5221/"], "plain": ["YES", 5.28, "certificate at the selected order (3, 4, 1, 0, 2), s = 5221/"]}
+{"seed": 9000158, "n": 4, "L": 214, "log2beta": 35, "accel": ["YES", 0.02, "certificate at the selected order (2, 3, 1, 0), s = 5031/409"], "plain": ["YES", 0.11, "certificate at the selected order (2, 3, 1, 0), s = 5031/409"]}
+{"seed": 9000109, "n": 8, "L": 474, "log2beta": 20, "accel": ["YES", 0.41, "certificate at the selected order (0, 2, 5, 1, 3, 7, 4, 6), "], "plain": ["YES", 6.05, "certificate at the selected order (0, 2, 5, 1, 3, 7, 4, 6), "]}
+{"seed": 9000153, "n": 7, "L": 346, "log2beta": 50, "accel": ["YES", 0.17, "certificate at the selected order (0, 5, 6, 4, 3, 2, 1), s ="], "plain": ["YES", 1.34, "certificate at the selected order (0, 5, 6, 4, 3, 2, 1), s ="]}
+{"seed": 9000149, "n": 9, "L": 208, "log2beta": 20, "accel": ["YES", 0.31, "certificate at the selected order (1, 2, 3, 5, 6, 0, 7, 8, 4"], "plain": ["YES", 2.58, "certificate at the selected order (1, 2, 3, 5, 6, 0, 7, 8, 4"]}
+{"seed": 9000045, "n": 8, "L": 552, "log2beta": 14, "accel": ["YES", 0.44, "certificate at the selected order (0, 2, 3, 5, 1, 4, 6, 7), "], "plain": ["YES", 11.57, "certificate at the selected order (0, 2, 3, 5, 1, 4, 6, 7), "]}
+{"seed": 9000161, "n": 7, "L": 352, "log2beta": 81, "accel": ["YES", 0.35, "certificate at the selected order (6, 0, 3, 5, 2, 1, 4), s ="], "plain": ["YES", 2.07, "certificate at the selected order (6, 0, 3, 5, 2, 1, 4), s ="]}
+{"seed": 9000164, "n": 5, "L": 10, "log2beta": 60, "accel": ["YES", 0.03, "certificate at the selected order (1, 0, 2, 3, 4), s = 1, m "], "plain": ["YES", 0.02, "certificate at the selected order (1, 0, 2, 3, 4), s = 1, m "]}
+{"seed": 9000165, "skip": 1}
+{"seed": 9000062, "n": 10, "L": 1226, "log2beta": 50, "accel": ["YES", 2.54, "certificate at the selected order (5, 6, 1, 3, 0, 9, 2, 4, 8"], "plain": ["YES", 9.52, "certificate at the selected order (5, 6, 1, 3, 0, 9, 2, 4, 8"]}
+{"seed": 9000163, "n": 3, "L": 746, "log2beta": 89, "accel": ["YES", 0.08, "certificate at the selected order (2, 0, 1), s = 1, m = 0"], "plain": ["YES", 0.52, "certificate at the selected order (2, 0, 1), s = 1, m = 0"]}
+{"seed": 9000021, "n": 5, "L": 4674, "log2beta": 14, "accel": ["YES", 0.79, "certificate at the selected order (0, 1, 2, 3, 4), s = 633/5"], "plain": ["YES", 11.77, "certificate at the selected order (0, 1, 2, 3, 4), s = 633/5"]}
+{"seed": 9000125, "n": 8, "L": 458, "log2beta": 12, "accel": ["YES", 0.32, "certificate at the selected order (0, 2, 3, 4, 5, 6, 1, 7), "], "plain": ["YES", 7.49, "certificate at the selected order (0, 2, 3, 4, 5, 6, 1, 7), "]}
+{"seed": 9000135, "n": 7, "L": 4650, "log2beta": 41, "accel": ["YES", 1.05, "certificate at the selected order (3, 1, 0, 6, 2, 4, 5), s ="], "plain": ["YES", 4.74, "certificate at the selected order (3, 1, 0, 6, 2, 4, 5), s ="]}
+{"seed": 9000169, "n": 5, "L": 337, "log2beta": 19, "accel": ["YES", 0.08, "certificate at the selected order (3, 1, 0, 2, 4), s = 85/64"], "plain": ["YES", 0.58, "certificate at the selected order (3, 1, 0, 2, 4), s = 85/64"]}
+{"seed": 9000154, "n": 10, "L": 215, "log2beta": 16, "accel": ["YES", 0.44, "certificate at the selected order (0, 1, 3, 4, 6, 7, 9, 5, 2"], "plain": ["YES", 3.67, "certificate at the selected order (0, 1, 3, 4, 6, 7, 9, 5, 2"]}
+{"seed": 9000129, "n": 10, "L": 392, "log2beta": 61, "accel": ["YES", 2.32, "certificate at the selected order (4, 6, 8, 3, 2, 0, 7, 5, 1"], "plain": ["YES", 5.26, "certificate at the selected order (4, 6, 8, 3, 2, 0, 7, 5, 1"]}
+{"seed": 9000172, "n": 6, "L": 154, "log2beta": 69, "accel": ["YES", 0.09, "certificate at the selected order (1, 5, 0, 2, 4, 3), s = 44"], "plain": ["YES", 0.34, "certificate at the selected order (1, 5, 0, 2, 4, 3), s = 44"]}
+{"seed": 9000148, "n": 9, "L": 337, "log2beta": 21, "accel": ["YES", 0.4, "certificate at the selected order (3, 2, 0, 4, 7, 8, 5, 1, 6"], "plain": ["YES", 4.6, "certificate at the selected order (3, 2, 0, 4, 7, 8, 5, 1, 6"]}
+{"seed": 9000083, "n": 8, "L": 3930, "log2beta": 42, "accel": ["YES", 3.31, "certificate at the selected order (1, 6, 0, 3, 4, 5, 2, 7), "], "plain": ["YES", 8.6, "certificate at the selected order (1, 6, 0, 3, 4, 5, 2, 7), "]}
+{"seed": 9000117, "n": 8, "L": 1007, "log2beta": 12, "accel": ["YES", 0.49, "certificate at the selected order (1, 4, 3, 5, 6, 7, 0, 2), "], "plain": ["YES", 10.11, "certificate at the selected order (1, 4, 3, 5, 6, 7, 0, 2), "]}
+{"seed": 9000131, "n": 6, "L": 1490, "log2beta": 11, "accel": ["YES", 0.46, "certificate at the selected order (2, 3, 0, 4, 5, 1), s = 73"], "plain": ["YES", 7.68, "certificate at the selected order (2, 3, 0, 4, 5, 1), s = 73"]}
+{"seed": 9000179, "skip": 1}
+{"seed": 9000157, "n": 8, "L": 484, "log2beta": 87, "accel": ["YES", 0.8, "certificate at the selected order (2, 0, 4, 6, 3, 1, 5, 7), "], "plain": ["YES", 5.29, "certificate at the selected order (2, 0, 4, 6, 3, 1, 5, 7), "]}
+{"seed": 9000182, "skip": 1}
+{"seed": 9000162, "n": 10, "L": 324, "log2beta": 20, "accel": ["YES", 0.63, "certificate at the selected order (3, 4, 5, 6, 1, 9, 0, 7, 2"], "plain": ["YES", 4.34, "certificate at the selected order (3, 4, 5, 6, 1, 9, 0, 7, 2"]}
+{"seed": 9000166, "n": 6, "L": 2341, "log2beta": 54, "accel": ["YES", 0.63, "certificate at the selected order (2, 1, 5, 3, 0, 4), s = 1,"], "plain": ["YES", 2.81, "certificate at the selected order (2, 1, 5, 3, 0, 4), s = 1,"]}
+{"seed": 9000014, "n": 10, "L": 857, "log2beta": 97, "accel": ["YES", 4.55, "certificate at the selected order (2, 9, 1, 5, 8, 7, 4, 6, 0"], "plain": ["YES", 11.22, "certificate at the selected order (2, 9, 1, 5, 8, 7, 4, 6, 0"]}
+{"seed": 9000140, "n": 6, "L": 4261, "log2beta": 48, "accel": ["YES", 1.18, "certificate at the selected order (1, 5, 3, 4, 2, 0), s = 11"], "plain": ["YES", 7.49, "certificate at the selected order (1, 5, 3, 4, 2, 0), s = 11"]}
+{"seed": 9000145, "n": 6, "L": 2095, "log2beta": 27, "accel": ["YES", 0.64, "certificate at the selected order (1, 5, 4, 0, 3, 2), s = 13"], "plain": ["YES", 7.89, "certificate at the selected order (1, 5, 4, 0, 3, 2), s = 13"]}
+{"seed": 9000188, "skip": 1}
+{"seed": 9000173, "n": 8, "L": 329, "log2beta": 60, "accel": ["YES", 0.4, "certificate at the selected order (0, 1, 3, 2, 6, 7, 5, 4), "], "plain": ["YES", 2.66, "certificate at the selected order (0, 1, 3, 2, 6, 7, 5, 4), "]}
+{"seed": 9000178, "n": 10, "L": 365, "log2beta": 17, "accel": ["YES", 0.43, "certificate at the selected order (2, 3, 6, 7, 9, 0, 1, 5, 4"], "plain": ["YES", 1.31, "certificate at the selected order (2, 3, 6, 7, 9, 0, 1, 5, 4"]}
+{"seed": 9000056, "n": 8, "L": 3433, "log2beta": 64, "accel": ["YES", 2.91, "certificate at the selected order (4, 6, 5, 0, 1, 7, 2, 3), "], "plain": ["YES", 13.02, "certificate at the selected order (4, 6, 5, 0, 1, 7, 2, 3), "]}
+{"seed": 9000168, "n": 6, "L": 4336, "log2beta": 47, "accel": ["YES", 0.44, "certificate at the selected order (2, 5, 0, 4, 3, 1), s = 1,"], "plain": ["YES", 3.35, "certificate at the selected order (2, 5, 0, 4, 3, 1), s = 1,"]}
+{"seed": 9000187, "n": 4, "L": 943, "log2beta": 11, "accel": ["YES", 0.08, "certificate at the selected order (2, 1, 0, 3), s = 79/64, m"], "plain": ["YES", 0.7, "certificate at the selected order (2, 1, 0, 3), s = 79/64, m"]}
+{"seed": 9000194, "skip": 1}
+{"seed": 9000192, "n": 6, "L": 298, "log2beta": 19, "accel": ["YES", 0.07, "certificate at the selected order (0, 2, 3, 4, 1, 5), s = 65"], "plain": ["YES", 0.76, "certificate at the selected order (0, 2, 3, 4, 1, 5), s = 65"]}
+{"seed": 9000174, "n": 7, "L": 1172, "log2beta": 96, "accel": ["YES", 0.62, "certificate at the selected order (6, 2, 0, 5, 4, 3, 1), s ="], "plain": ["YES", 3.47, "certificate at the selected order (6, 2, 0, 5, 4, 3, 1), s ="]}
+{"seed": 9000112, "n": 8, "L": 3191, "log2beta": 25, "accel": ["YES", 2.43, "certificate at the selected order (0, 5, 4, 7, 2, 3, 6, 1), "], "plain": ["YES", 11.91, "certificate at the selected order (0, 5, 4, 7, 2, 3, 6, 1), "]}
+{"seed": 9000190, "n": 10, "L": 161, "log2beta": 25, "accel": ["YES", 0.45, "certificate at the selected order (0, 1, 4, 7, 9, 6, 3, 5, 8"], "plain": ["YES", 1.25, "certificate at the selected order (0, 1, 4, 7, 9, 6, 3, 5, 8"]}
+{"seed": 9000198, "skip": 1}
+{"seed": 9000191, "n": 5, "L": 739, "log2beta": 80, "accel": ["YES", 0.23, "certificate at the selected order (4, 0, 2, 1, 3), s = 1177/"], "plain": ["YES", 1.92, "certificate at the selected order (4, 0, 2, 1, 3), s = 1177/"]}
+{"seed": 9000116, "n": 8, "L": 2822, "log2beta": 30, "accel": ["YES", 1.5, "certificate at the selected order (6, 3, 2, 1, 7, 0, 5, 4), "], "plain": ["YES", 13.03, "certificate at the selected order (6, 3, 2, 1, 7, 0, 5, 4), "]}
+{"seed": 9000189, "n": 10, "L": 174, "log2beta": 25, "accel": ["YES", 1.29, "certificate at the selected order (0, 5, 7, 4, 8, 3, 2, 6, 1"], "plain": ["YES", 1.17, "certificate at the selected order (0, 5, 7, 4, 8, 3, 2, 6, 1"]}
+{"seed": 9000090, "n": 9, "L": 5635, "log2beta": 63, "accel": ["YES", 3.73, "certificate at the selected order (0, 1, 5, 8, 2, 4, 3, 7, 6"], "plain": ["YES", 12.04, "certificate at the selected order (0, 1, 5, 8, 2, 4, 3, 7, 6"]}
+{"seed": 9000176, "n": 10, "L": 379, "log2beta": 33, "accel": ["YES", 0.84, "certificate at the selected order (0, 6, 7, 1, 2, 3, 4, 5, 8"], "plain": ["YES", 4.91, "certificate at the selected order (0, 6, 7, 1, 2, 3, 4, 5, 8"]}
+{"seed": 9000205, "skip": 1}
+{"seed": 9000017, "n": 6, "L": 4008, "log2beta": 13, "accel": ["YES", 1.52, "certificate at the selected order (0, 2, 5, 1, 3, 4), s = 97"], "plain": ["YES", 17.83, "certificate at the selected order (0, 2, 5, 1, 3, 4), s = 97"]}
+{"seed": 9000184, "n": 6, "L": 3555, "log2beta": 11, "accel": ["YES", 0.41, "certificate at the selected order (0, 3, 2, 5, 4, 1), s = 14"], "plain": ["YES", 3.66, "certificate at the selected order (0, 3, 2, 5, 4, 1), s = 14"]}
+{"seed": 9000002, "n": 7, "L": 4707, "log2beta": 45, "accel": ["YES", 2.68, "certificate at the selected order (4, 5, 0, 2, 1, 3, 6), s ="], "plain": ["YES", 17.64, "certificate at the selected order (4, 5, 0, 2, 1, 3, 6), s ="]}
+{"seed": 9000196, "n": 9, "L": 237, "log2beta": 11, "accel": ["YES", 0.19, "certificate at the selected order (0, 1, 2, 5, 6, 7, 8, 4, 3"], "plain": ["YES", 3.28, "certificate at the selected order (0, 1, 2, 5, 6, 7, 8, 4, 3"]}
+{"seed": 9000177, "n": 10, "L": 214, "log2beta": 51, "accel": ["YES", 1.16, "certificate at the selected order (1, 2, 7, 8, 5, 3, 0, 4, 6"], "plain": ["YES", 5.7, "certificate at the selected order (1, 2, 7, 8, 5, 3, 0, 4, 6"]}
+{"seed": 9000185, "n": 9, "L": 406, "log2beta": 32, "accel": ["YES", 0.6, "certificate at the selected order (0, 2, 7, 8, 1, 5, 6, 4, 3"], "plain": ["YES", 4.48, "certificate at the selected order (0, 2, 7, 8, 1, 5, 6, 4, 3"]}
+{"seed": 9000039, "n": 8, "L": 4446, "log2beta": 56, "accel": ["YES", 3.93, "certificate at the selected order (0, 1, 7, 2, 4, 3, 5, 6), "], "plain": ["YES", 16.81, "certificate at the selected order (0, 1, 7, 2, 4, 3, 5, 6), "]}
+{"seed": 9000016, "n": 10, "L": 1337, "log2beta": 26, "accel": ["YES", 1.62, "certificate at the selected order (0, 2, 3, 4, 1, 5, 8, 6, 7"], "plain": ["YES", 19.69, "certificate at the selected order (0, 2, 3, 4, 1, 5, 8, 6, 7"]}
+{"seed": 9000214, "skip": 1}
+{"seed": 9000124, "n": 8, "L": 1313, "log2beta": 35, "accel": ["YES", 0.95, "certificate at the selected order (7, 2, 4, 5, 0, 1, 3, 6), "], "plain": ["YES", 16.38, "certificate at the selected order (7, 2, 4, 5, 0, 1, 3, 6), "]}
+{"seed": 9000215, "skip": 1}
+{"seed": 9000206, "n": 5, "L": 709, "log2beta": 10, "accel": ["YES", 0.12, "certificate at the selected order (0, 3, 2, 1, 4), s = 633/5"], "plain": ["YES", 2.55, "certificate at the selected order (0, 3, 2, 1, 4), s = 633/5"]}
+{"seed": 9000159, "n": 7, "L": 6177, "log2beta": 70, "accel": ["YES", 2.77, "certificate at the selected order (0, 1, 2, 3, 6, 4, 5), s ="], "plain": ["YES", 10.24, "certificate at the selected order (0, 1, 2, 3, 6, 4, 5), s ="]}
+{"seed": 9000175, "n": 6, "L": 1454, "log2beta": 13, "accel": ["YES", 0.46, "certificate at the selected order (2, 3, 4, 5, 0, 1), s = 59"], "plain": ["YES", 9.23, "certificate at the selected order (2, 3, 4, 5, 0, 1), s = 59"]}
+{"seed": 9000203, "n": 8, "L": 702, "log2beta": 11, "accel": ["YES", 0.48, "certificate at the selected order (0, 1, 2, 4, 7, 3, 5, 6), "], "plain": ["YES", 3.96, "certificate at the selected order (0, 1, 2, 4, 7, 3, 5, 6), "]}
+{"seed": 9000221, "skip": 1}
+{"seed": 9000013, "n": 9, "L": 5564, "log2beta": 26, "accel": ["YES", 3.24, "certificate at the selected order (1, 3, 7, 8, 0, 2, 4, 5, 6"], "plain": ["YES", 19.55, "certificate at the selected order (1, 3, 7, 8, 0, 2, 4, 5, 6"]}
+{"seed": 9000222, "skip": 1}
+{"seed": 9000217, "n": 5, "L": 726, "log2beta": 85, "accel": ["YES", 0.21, "certificate at the selected order (4, 0, 1, 2, 3), s = 1, m "], "plain": ["YES", 1.55, "certificate at the selected order (4, 0, 1, 2, 3), s = 1, m "]}
+{"seed": 9000099, "n": 6, "L": 5210, "log2beta": 87, "accel": ["YES", 1.65, "certificate at the selected order (1, 5, 4, 0, 2, 3), s = 26"], "plain": ["YES", 19.28, "certificate at the selected order (1, 5, 4, 0, 2, 3), s = 26"]}
+{"seed": 9000223, "n": 7, "L": 188, "log2beta": 22, "accel": ["YES", 0.13, "certificate at the selected order (0, 4, 5, 2, 6, 3, 1), s ="], "plain": ["YES", 0.5, "certificate at the selected order (0, 4, 5, 2, 6, 3, 1), s ="]}
+{"seed": 9000207, "n": 7, "L": 1409, "log2beta": 86, "accel": ["YES", 0.99, "certificate at the selected order (0, 1, 3, 6, 2, 5, 4), s ="], "plain": ["YES", 3.3, "certificate at the selected order (0, 1, 3, 6, 2, 5, 4), s ="]}
+{"seed": 9000227, "n": 3, "L": 166, "log2beta": 9, "accel": ["YES", 0.02, "certificate at the selected order (1, 0, 2), s = 41/32, m = "], "plain": ["YES", 0.1, "certificate at the selected order (1, 0, 2), s = 41/32, m = "]}
+{"seed": 9000180, "n": 10, "L": 512, "log2beta": 29, "accel": ["YES", 0.99, "certificate at the selected order (1, 5, 6, 4, 0, 3, 8, 2, 7"], "plain": ["YES", 8.31, "certificate at the selected order (1, 5, 6, 4, 0, 3, 8, 2, 7"]}
+{"seed": 9000229, "n": 6, "L": 106, "log2beta": 68, "accel": ["YES", 0.08, "certificate at the selected order (4, 5, 0, 3, 1, 2), s = 10"], "plain": ["YES", 0.16, "certificate at the selected order (4, 5, 0, 3, 1, 2), s = 10"]}
+{"seed": 9000231, "skip": 1}
+{"seed": 9000181, "n": 7, "L": 1409, "log2beta": 12, "accel": ["YES", 0.71, "certificate at the selected order (0, 6, 2, 3, 1, 4, 5), s ="], "plain": ["YES", 8.8, "certificate at the selected order (0, 6, 2, 3, 1, 4, 5), s ="]}
+{"seed": 9000139, "n": 9, "L": 3142, "log2beta": 78, "accel": ["YES", 2.61, "certificate at the selected order (3, 8, 0, 2, 1, 4, 5, 6, 7"], "plain": ["YES", 14.54, "certificate at the selected order (3, 8, 0, 2, 1, 4, 5, 6, 7"]}
+{"seed": 9000233, "n": 4, "L": 350, "log2beta": 21, "accel": ["YES", 0.04, "certificate at the selected order (0, 3, 1, 2), s = 1, m = 0"], "plain": ["YES", 0.36, "certificate at the selected order (0, 3, 1, 2), s = 1, m = 0"]}
+{"seed": 9000235, "skip": 1}
+{"seed": 9000195, "n": 6, "L": 3415, "log2beta": 25, "accel": ["YES", 0.84, "certificate at the selected order (1, 3, 0, 2, 5, 4), s = 41"], "plain": ["YES", 7.06, "certificate at the selected order (1, 3, 0, 2, 5, 4), s = 41"]}
+{"seed": 9000200, "n": 5, "L": 2681, "log2beta": 75, "accel": ["YES", 0.65, "certificate at the selected order (4, 3, 1, 0, 2), s = 1, m "], "plain": ["YES", 6.29, "certificate at the selected order (4, 3, 1, 0, 2), s = 1, m "]}
+{"seed": 9000237, "skip": 1}
+{"seed": 9000160, "n": 8, "L": 1973, "log2beta": 27, "accel": ["YES", 1.03, "certificate at the selected order (5, 0, 3, 2, 6, 1, 7, 4), "], "plain": ["YES", 14.25, "certificate at the selected order (5, 0, 3, 2, 6, 1, 7, 4), "]}
+{"seed": 9000208, "n": 10, "L": 231, "log2beta": 12, "accel": ["YES", 0.41, "certificate at the selected order (1, 3, 4, 7, 8, 9, 6, 2, 5"], "plain": ["YES", 5.53, "certificate at the selected order (1, 3, 4, 7, 8, 9, 6, 2, 5"]}
+{"seed": 9000219, "n": 10, "L": 176, "log2beta": 24, "accel": ["YES", 0.36, "certificate at the selected order (2, 5, 7, 3, 9, 1, 4, 0, 6"], "plain": ["YES", 2.54, "certificate at the selected order (2, 5, 7, 3, 9, 1, 4, 0, 6"]}
+{"seed": 9000238, "n": 6, "L": 314, "log2beta": 19, "accel": ["YES", 0.11, "certificate at the selected order (5, 1, 4, 2, 0, 3), s = 71"], "plain": ["YES", 0.81, "certificate at the selected order (5, 1, 4, 2, 0, 3), s = 71"]}
+{"seed": 9000216, "n": 7, "L": 400, "log2beta": 12, "accel": ["YES", 0.2, "certificate at the selected order (2, 3, 1, 0, 5, 4, 6), s ="], "plain": ["YES", 4.48, "certificate at the selected order (2, 3, 1, 0, 5, 4, 6), s ="]}
+{"seed": 9000171, "n": 9, "L": 1327, "log2beta": 21, "accel": ["YES", 1.28, "certificate at the selected order (0, 1, 2, 5, 8, 6, 7, 3, 4"], "plain": ["YES", 12.62, "certificate at the selected order (0, 1, 2, 5, 8, 6, 7, 3, 4"]}
+{"seed": 9000240, "n": 7, "L": 1636, "log2beta": 22, "accel": ["YES", 0.26, "certificate at the selected order (5, 6, 0, 4, 3, 2, 1), s ="], "plain": ["YES", 1.34, "certificate at the selected order (5, 6, 0, 4, 3, 2, 1), s ="]}
+{"seed": 9000245, "skip": 1}
+{"seed": 9000246, "skip": 1}
+{"seed": 9000212, "n": 5, "L": 2871, "log2beta": 78, "accel": ["YES", 0.84, "certificate at the selected order (4, 1, 0, 2, 3), s = 1, m "], "plain": ["YES", 5.06, "certificate at the selected order (4, 1, 0, 2, 3), s = 1, m "]}
+{"seed": 9000249, "n": 4, "L": 217, "log2beta": 21, "accel": ["YES", 0.04, "certificate at the selected order (3, 0, 2, 1), s = 1, m = 0"], "plain": ["YES", 0.25, "certificate at the selected order (3, 0, 2, 1), s = 1, m = 0"]}
+{"seed": 9000244, "n": 6, "L": 356, "log2beta": 32, "accel": ["YES", 0.08, "certificate at the selected order (5, 0, 1, 3, 4, 2), s = 48"], "plain": ["YES", 0.77, "certificate at the selected order (5, 0, 1, 3, 4, 2), s = 48"]}
+{"seed": 9000250, "skip": 1}
+{"seed": 9000247, "n": 5, "L": 760, "log2beta": 9, "accel": ["YES", 0.1, "certificate at the selected order (2, 4, 0, 3, 1), s = 283/2"], "plain": ["YES", 0.47, "certificate at the selected order (2, 4, 0, 3, 1), s = 283/2"]}
+{"seed": 9000252, "skip": 1}
+{"seed": 9000254, "skip": 1}
+{"seed": 9000074, "n": 9, "L": 1834, "log2beta": 76, "accel": ["YES", 2.71, "certificate at the selected order (4, 6, 8, 2, 1, 3, 7, 0, 5"], "plain": ["YES", 23.49, "certificate at the selected order (4, 6, 8, 2, 1, 3, 7, 0, 5"]}
+{"seed": 9000236, "n": 10, "L": 280, "log2beta": 40, "accel": ["YES", 0.7, "certificate at the selected order (1, 6, 4, 8, 9, 7, 3, 0, 2"], "plain": ["YES", 3.05, "certificate at the selected order (1, 6, 4, 8, 9, 7, 3, 0, 2"]}
+{"seed": 9000220, "n": 10, "L": 427, "log2beta": 30, "accel": ["YES", 0.93, "certificate at the selected order (2, 5, 6, 3, 9, 1, 8, 7, 4"], "plain": ["YES", 4.77, "certificate at the selected order (2, 5, 6, 3, 9, 1, 8, 7, 4"]}
+{"seed": 9000150, "n": 8, "L": 2802, "log2beta": 82, "accel": ["YES", 2.61, "certificate at the selected order (2, 5, 6, 3, 0, 7, 1, 4), "], "plain": ["YES", 17.43, "certificate at the selected order (2, 5, 6, 3, 0, 7, 1, 4), "]}
+{"seed": 9000257, "n": 10, "L": 291, "log2beta": 19, "accel": ["YES", 0.29, "certificate at the selected order (2, 8, 9, 0, 1, 3, 5, 6, 4"], "plain": ["YES", 0.75, "certificate at the selected order (2, 8, 9, 0, 1, 3, 5, 6, 4"]}
+{"seed": 9000260, "skip": 1}
+{"seed": 9000261, "skip": 1}
+{"seed": 9000253, "n": 5, "L": 1182, "log2beta": 11, "accel": ["YES", 0.26, "certificate at the selected order (4, 3, 2, 0, 1), s = 1177/"], "plain": ["YES", 2.1, "certificate at the selected order (4, 3, 2, 0, 1), s = 1177/"]}
+{"seed": 9000243, "n": 10, "L": 248, "log2beta": 21, "accel": ["YES", 0.87, "certificate at the selected order (6, 2, 5, 0, 8, 9, 1, 3, 4"], "plain": ["YES", 3.36, "certificate at the selected order (6, 2, 5, 0, 8, 9, 1, 3, 4"]}
+{"seed": 9000241, "n": 5, "L": 1293, "log2beta": 77, "accel": ["YES", 0.35, "certificate at the selected order (3, 0, 4, 1, 2), s = 1, m "], "plain": ["YES", 4.11, "certificate at the selected order (3, 0, 4, 1, 2), s = 1, m "]}
+{"seed": 9000265, "skip": 1}
+{"seed": 9000266, "skip": 1}
+{"seed": 9000262, "n": 4, "L": 785, "log2beta": 48, "accel": ["YES", 0.07, "certificate at the selected order (3, 0, 1, 2), s = 1, m = 0"], "plain": ["YES", 0.86, "certificate at the selected order (3, 0, 1, 2), s = 1, m = 0"]}
+{"seed": 9000213, "n": 7, "L": 1296, "log2beta": 24, "accel": ["YES", 0.57, "certificate at the selected order (3, 4, 5, 6, 2, 0, 1), s ="], "plain": ["YES", 9.03, "certificate at the selected order (3, 4, 5, 6, 2, 0, 1), s ="]}
+{"seed": 9000239, "n": 8, "L": 879, "log2beta": 11, "accel": ["YES", 0.5, "certificate at the selected order (2, 3, 4, 5, 6, 0, 1, 7), "], "plain": ["YES", 5.23, "certificate at the selected order (2, 3, 4, 5, 6, 0, 1, 7), "]}
+{"seed": 9000193, "n": 6, "L": 4189, "log2beta": 31, "accel": ["YES", 1.56, "certificate at the selected order (1, 3, 0, 2, 5, 4), s = 11"], "plain": ["YES", 13.13, "certificate at the selected order (1, 3, 0, 2, 5, 4), s = 11"]}
+{"seed": 9000053, "n": 10, "L": 1088, "log2beta": 13, "accel": ["YES", 1.49, "certificate at the selected order (3, 9, 0, 4, 5, 7, 8, 1, 2"], "plain": ["YES", 29.45, "certificate at the selected order (3, 9, 0, 4, 5, 7, 8, 1, 2"]}
+{"seed": 9000209, "n": 5, "L": 4948, "log2beta": 79, "accel": ["YES", 1.53, "certificate at the selected order (3, 0, 2, 1, 4), s = 1, m "], "plain": ["YES", 9.09, "certificate at the selected order (3, 0, 2, 1, 4), s = 1, m "]}
+{"seed": 9000273, "skip": 1}
+{"seed": 9000274, "n": 4, "L": 176, "log2beta": 15, "accel": ["YES", 0.02, "certificate at the selected order (0, 3, 1, 2), s = 9/8, m ="], "plain": ["YES", 0.08, "certificate at the selected order (0, 3, 1, 2), s = 9/8, m ="]}
+{"seed": 9000248, "n": 8, "L": 1075, "log2beta": 41, "accel": ["YES", 0.8, "certificate at the selected order (0, 6, 7, 5, 1, 4, 3, 2), "], "plain": ["YES", 4.18, "certificate at the selected order (0, 6, 7, 5, 1, 4, 3, 2), "]}
+{"seed": 9000276, "skip": 1}
+{"seed": 9000277, "skip": 1}
+{"seed": 9000264, "n": 9, "L": 235, "log2beta": 44, "accel": ["YES", 0.4, "certificate at the selected order (1, 4, 5, 6, 2, 3, 7, 0, 8"], "plain": ["YES", 1.45, "certificate at the selected order (1, 4, 5, 6, 2, 3, 7, 0, 8"]}
+{"seed": 9000279, "skip": 1}
+{"seed": 9000278, "n": 3, "L": 920, "log2beta": 44, "accel": ["YES", 0.05, "certificate at the selected order (1, 2, 0), s = 1, m = 0"], "plain": ["YES", 0.37, "certificate at the selected order (1, 2, 0), s = 1, m = 0"]}
+{"seed": 9000280, "n": 7, "L": 224, "log2beta": 20, "accel": ["YES", 0.08, "certificate at the selected order (1, 2, 4, 6, 3, 5, 0), s ="], "plain": ["YES", 0.41, "certificate at the selected order (1, 2, 4, 6, 3, 5, 0), s ="]}
+{"seed": 9000156, "n": 10, "L": 4167, "log2beta": 29, "accel": ["YES", 4.26, "certificate at the selected order (0, 5, 7, 9, 3, 1, 2, 4, 6"], "plain": ["YES", 19.42, "certificate at the selected order (0, 5, 7, 9, 3, 1, 2, 4, 6"]}
+{"seed": 9000267, "n": 10, "L": 228, "log2beta": 19, "accel": ["YES", 0.3, "certificate at the selected order (1, 2, 4, 5, 6, 3, 7, 8, 0"], "plain": ["YES", 2.43, "certificate at the selected order (1, 2, 4, 5, 6, 3, 7, 8, 0"]}
+{"seed": 9000283, "n": 5, "L": 348, "log2beta": 10, "accel": ["YES", 0.08, "certificate at the selected order (1, 3, 0, 2, 4), s = 629/5"], "plain": ["YES", 0.29, "certificate at the selected order (1, 3, 0, 2, 4), s = 629/5"]}
+{"seed": 9000199, "n": 8, "L": 2610, "log2beta": 63, "accel": ["YES", 2.26, "certificate at the selected order (4, 5, 7, 2, 6, 1, 3, 0), "], "plain": ["YES", 13.84, "certificate at the selected order (4, 5, 7, 2, 6, 1, 3, 0), "]}
+{"seed": 9000218, "n": 9, "L": 4352, "log2beta": 28, "accel": ["YES", 1.19, "certificate at the selected order (7, 8, 6, 2, 4, 0, 1, 3, 5"], "plain": ["YES", 11.0, "certificate at the selected order (7, 8, 6, 2, 4, 0, 1, 3, 5"]}
+{"seed": 9000286, "skip": 1}
+{"seed": 9000197, "n": 5, "L": 5702, "log2beta": 74, "accel": ["YES", 1.52, "certificate at the selected order (4, 0, 3, 1, 2), s = 1, m "], "plain": ["YES", 15.47, "certificate at the selected order (4, 0, 3, 1, 2), s = 1, m "]}
+{"seed": 9000288, "n": 3, "L": 884, "log2beta": 12, "accel": ["YES", 0.04, "certificate at the selected order (0, 1, 2), s = 183/128, m "], "plain": ["YES", 0.35, "certificate at the selected order (0, 1, 2), s = 183/128, m "]}
+{"seed": 9000290, "skip": 1}
+{"seed": 9000291, "skip": 1}
+{"seed": 9000271, "n": 5, "L": 1894, "log2beta": 21, "accel": ["YES", 0.22, "certificate at the selected order (0, 3, 4, 1, 2), s = 647/5"], "plain": ["YES", 3.5, "certificate at the selected order (0, 3, 4, 1, 2), s = 647/5"]}
+{"seed": 9000167, "n": 7, "L": 3058, "log2beta": 88, "accel": ["YES", 2.07, "certificate at the selected order (3, 0, 6, 5, 4, 2, 1), s ="], "plain": ["YES", 20.42, "certificate at the selected order (3, 0, 6, 5, 4, 2, 1), s ="]}
+{"seed": 9000211, "n": 6, "L": 2740, "log2beta": 27, "accel": ["YES", 1.01, "certificate at the selected order (0, 1, 3, 4, 5, 2), s = 33"], "plain": ["YES", 13.33, "certificate at the selected order (0, 1, 3, 4, 5, 2), s = 33"]}
+{"seed": 9000242, "n": 8, "L": 4878, "log2beta": 64, "accel": ["YES", 1.53, "certificate at the selected order (6, 2, 0, 3, 5, 1, 4, 7), "], "plain": ["YES", 7.78, "certificate at the selected order (6, 2, 0, 3, 5, 1, 4, 7), "]}
+{"seed": 9000293, "n": 4, "L": 445, "log2beta": 21, "accel": ["YES", 0.07, "certificate at the selected order (3, 0, 1, 2), s = 1, m = 0"], "plain": ["YES", 0.45, "certificate at the selected order (3, 0, 1, 2), s = 1, m = 0"]}
+{"seed": 9000292, "n": 8, "L": 288, "log2beta": 47, "accel": ["YES", 0.21, "certificate at the selected order (3, 4, 5, 0, 6, 7, 2, 1), "], "plain": ["YES", 0.48, "certificate at the selected order (3, 4, 5, 0, 6, 7, 2, 1), "]}
+{"seed": 9000287, "n": 3, "L": 1897, "log2beta": 11, "accel": ["YES", 0.15, "certificate at the selected order (0, 1, 2), s = 587/512, m "], "plain": ["YES", 1.11, "certificate at the selected order (0, 1, 2), s = 587/512, m "]}
+{"seed": 9000295, "n": 3, "L": 1774, "log2beta": 57, "accel": ["YES", 0.1, "certificate at the selected order (0, 1, 2), s = 1, m = 0"], "plain": ["YES", 0.8, "certificate at the selected order (0, 1, 2), s = 1, m = 0"]}
+{"seed": 9000251, "n": 10, "L": 579, "log2beta": 31, "accel": ["YES", 0.84, "certificate at the selected order (6, 5, 3, 1, 0, 4, 9, 2, 8"], "plain": ["YES", 8.59, "certificate at the selected order (6, 5, 3, 1, 0, 4, 9, 2, 8"]}
+{"seed": 9000301, "skip": 1}
+{"seed": 9000281, "n": 9, "L": 1485, "log2beta": 37, "accel": ["YES", 0.66, "certificate at the selected order (1, 2, 5, 6, 0, 3, 4, 7, 8"], "plain": ["YES", 3.94, "certificate at the selected order (1, 2, 5, 6, 0, 3, 4, 7, 8"]}
+{"seed": 9000268, "n": 6, "L": 1666, "log2beta": 24, "accel": ["YES", 0.37, "certificate at the selected order (0, 1, 2, 4, 3, 5), s = 62"], "plain": ["YES", 6.12, "certificate at the selected order (0, 1, 2, 4, 3, 5), s = 62"]}
+{"seed": 9000186, "n": 10, "L": 1685, "log2beta": 27, "accel": ["YES", 2.45, "certificate at the selected order (0, 4, 7, 9, 1, 3, 8, 5, 2"], "plain": ["YES", 18.66, "certificate at the selected order (0, 4, 7, 9, 1, 3, 8, 5, 2"]}
+{"seed": 9000303, "n": 6, "L": 294, "log2beta": 28, "accel": ["YES", 0.08, "certificate at the selected order (0, 3, 1, 4, 5, 2), s = 10"], "plain": ["YES", 0.36, "certificate at the selected order (0, 3, 1, 4, 5, 2), s = 10"]}
+{"seed": 9000282, "n": 5, "L": 2374, "log2beta": 28, "accel": ["YES", 0.53, "certificate at the selected order (0, 1, 2, 4, 3), s = 1483/"], "plain": ["YES", 4.26, "certificate at the selected order (0, 1, 2, 4, 3), s = 1483/"]}
+{"seed": 9000170, "n": 8, "L": 2221, "log2beta": 26, "accel": ["YES", 1.05, "certificate at the selected order (6, 7, 2, 4, 0, 1, 3, 5), "], "plain": ["YES", 24.36, "certificate at the selected order (6, 7, 2, 4, 0, 1, 3, 5), "]}
+{"seed": 9000263, "n": 6, "L": 3355, "log2beta": 42, "accel": ["YES", 1.28, "certificate at the selected order (0, 3, 2, 5, 4, 1), s = 57"], "plain": ["YES", 7.47, "certificate at the selected order (0, 3, 2, 5, 4, 1), s = 57"]}
+{"seed": 9000309, "n": 3, "L": 2975, "log2beta": 2, "accel": ["YES", 0.0, "finite mutation class with an acyclic quiver"], "plain": ["YES", 0.0, "finite mutation class with an acyclic quiver"]}
+{"seed": 9000275, "n": 7, "L": 995, "log2beta": 20, "accel": ["YES", 0.31, "certificate at the selected order (2, 3, 4, 5, 1, 0, 6), s ="], "plain": ["YES", 7.0, "certificate at the selected order (2, 3, 4, 5, 1, 0, 6), s ="]}
+{"seed": 9000285, "n": 5, "L": 1769, "log2beta": 75, "accel": ["YES", 0.39, "certificate at the selected order (3, 0, 1, 2, 4), s = 1, m "], "plain": ["YES", 5.29, "certificate at the selected order (3, 0, 1, 2, 4), s = 1, m "]}
+{"seed": 9000296, "n": 8, "L": 820, "log2beta": 44, "accel": ["YES", 0.71, "certificate at the selected order (1, 6, 7, 2, 0, 4, 5, 3), "], "plain": ["YES", 4.06, "certificate at the selected order (1, 6, 7, 2, 0, 4, 5, 3), "]}
+{"seed": 9000313, "skip": 1}
+{"seed": 9000298, "n": 8, "L": 1048, "log2beta": 83, "accel": ["YES", 1.1, "certificate at the selected order (0, 4, 5, 7, 3, 6, 1, 2), "], "plain": ["YES", 3.6, "certificate at the selected order (0, 4, 5, 7, 3, 6, 1, 2), "]}
+{"seed": 9000315, "skip": 1}
+{"seed": 9000311, "n": 5, "L": 666, "log2beta": 23, "accel": ["YES", 0.08, "certificate at the selected order (2, 3, 4, 0, 1), s = 361/2"], "plain": ["YES", 1.99, "certificate at the selected order (2, 3, 4, 0, 1), s = 361/2"]}
+{"seed": 9000202, "n": 8, "L": 5945, "log2beta": 40, "accel": ["YES", 3.67, "certificate at the selected order (0, 6, 4, 5, 3, 1, 2, 7), "], "plain": ["YES", 18.66, "certificate at the selected order (0, 6, 4, 5, 3, 1, 2, 7), "]}
+{"seed": 9000255, "n": 7, "L": 1218, "log2beta": 18, "accel": ["YES", 0.49, "certificate at the selected order (0, 3, 2, 5, 6, 1, 4), s ="], "plain": ["YES", 13.05, "certificate at the selected order (0, 3, 2, 5, 6, 1, 4), s ="]}
+{"seed": 9000319, "skip": 1}
+{"seed": 9000320, "skip": 1}
+{"seed": 9000226, "n": 9, "L": 2403, "log2beta": 40, "accel": ["YES", 2.23, "certificate at the selected order (0, 1, 5, 8, 4, 2, 7, 6, 3"], "plain": ["YES", 15.26, "certificate at the selected order (0, 1, 5, 8, 4, 2, 7, 6, 3"]}
+{"seed": 9000258, "n": 8, "L": 1608, "log2beta": 31, "accel": ["YES", 1.29, "certificate at the selected order (7, 4, 1, 3, 5, 0, 2, 6), "], "plain": ["YES", 11.72, "certificate at the selected order (7, 4, 1, 3, 5, 0, 2, 6), "]}
+{"seed": 9000201, "n": 6, "L": 4776, "log2beta": 42, "accel": ["YES", 1.95, "certificate at the selected order (0, 4, 1, 5, 2, 3), s = 14"], "plain": ["YES", 21.51, "certificate at the selected order (0, 4, 1, 5, 2, 3), s = 14"]}
+{"seed": 9000324, "skip": 1}
+{"seed": 9000306, "n": 8, "L": 1905, "log2beta": 51, "accel": ["YES", 0.75, "certificate at the selected order (2, 5, 0, 6, 7, 3, 1, 4), "], "plain": ["YES", 4.19, "certificate at the selected order (2, 5, 0, 6, 7, 3, 1, 4), "]}
+{"seed": 9000300, "n": 10, "L": 672, "log2beta": 26, "accel": ["YES", 1.12, "certificate at the selected order (1, 4, 9, 8, 5, 7, 2, 6, 0"], "plain": ["YES", 5.21, "certificate at the selected order (1, 4, 9, 8, 5, 7, 2, 6, 0"]}
+{"seed": 9000327, "skip": 1}
+{"seed": 9000318, "n": 10, "L": 144, "log2beta": 13, "accel": ["YES", 0.2, "certificate at the selected order (3, 5, 7, 8, 0, 1, 2, 4, 9"], "plain": ["YES", 1.48, "certificate at the selected order (3, 5, 7, 8, 0, 1, 2, 4, 9"]}
+{"seed": 9000317, "n": 9, "L": 332, "log2beta": 24, "accel": ["YES", 0.29, "certificate at the selected order (1, 4, 5, 7, 8, 3, 0, 2, 6"], "plain": ["YES", 1.87, "certificate at the selected order (1, 4, 5, 7, 8, 3, 0, 2, 6"]}
+{"seed": 9000142, "n": 9, "L": 2881, "log2beta": 45, "accel": ["YES", 3.23, "certificate at the selected order (4, 5, 8, 6, 1, 0, 2, 3, 7"], "plain": ["YES", 32.2, "certificate at the selected order (4, 5, 8, 6, 1, 0, 2, 3, 7"]}
+{"seed": 9000326, "n": 6, "L": 385, "log2beta": 76, "accel": ["YES", 0.13, "certificate at the selected order (0, 3, 5, 1, 2, 4), s = 15"], "plain": ["YES", 0.61, "certificate at the selected order (0, 3, 5, 1, 2, 4), s = 15"]}
+{"seed": 9000272, "n": 6, "L": 4325, "log2beta": 49, "accel": ["YES", 1.21, "certificate at the selected order (1, 2, 4, 0, 3, 5), s = 14"], "plain": ["YES", 11.22, "certificate at the selected order (1, 2, 4, 0, 3, 5), s = 14"]}
+{"seed": 9000323, "n": 5, "L": 733, "log2beta": 9, "accel": ["YES", 0.15, "certificate at the selected order (3, 4, 0, 2, 1), s = 283/2"], "plain": ["YES", 1.78, "certificate at the selected order (3, 4, 0, 2, 1), s = 283/2"]}
+{"seed": 9000259, "n": 6, "L": 4061, "log2beta": 73, "accel": ["YES", 1.75, "certificate at the selected order (5, 4, 1, 3, 2, 0), s = 1,"], "plain": ["YES", 13.42, "certificate at the selected order (5, 4, 1, 3, 2, 0), s = 14"]}
+{"seed": 9000210, "n": 10, "L": 1804, "log2beta": 34, "accel": ["YES", 1.86, "certificate at the selected order (6, 9, 7, 0, 3, 4, 5, 1, 2"], "plain": ["YES", 21.99, "certificate at the selected order (6, 9, 7, 0, 3, 4, 5, 1, 2"]}
+{"seed": 9000082, "n": 8, "L": 2625, "log2beta": 14, "accel": ["YES", 1.42, "certificate at the selected order (0, 1, 4, 5, 6, 7, 3, 2), "], "plain": ["YES", 41.37, "certificate at the selected order (0, 1, 4, 5, 6, 7, 3, 2), "]}
+{"seed": 9000294, "n": 5, "L": 2217, "log2beta": 13, "accel": ["YES", 0.51, "certificate at the selected order (0, 2, 3, 4, 1), s = 173/1"], "plain": ["YES", 9.69, "certificate at the selected order (0, 2, 3, 4, 1), s = 173/1"]}
+{"seed": 9000335, "n": 6, "L": 318, "log2beta": 29, "accel": ["YES", 0.12, "certificate at the selected order (2, 3, 4, 5, 0, 1), s = 27"], "plain": ["YES", 0.7, "certificate at the selected order (2, 3, 4, 5, 0, 1), s = 27"]}
+{"seed": 9000330, "n": 9, "L": 391, "log2beta": 18, "accel": ["YES", 0.29, "certificate at the selected order (1, 2, 3, 5, 7, 8, 0, 6, 4"], "plain": ["YES", 2.06, "certificate at the selected order (1, 2, 3, 5, 7, 8, 0, 6, 4"]}
+{"seed": 9000339, "n": 8, "L": 397, "log2beta": 10, "accel": ["YES", 0.1, "certificate at the selected order (0, 2, 4, 5, 7, 1, 6, 3), "], "plain": ["YES", 0.36, "certificate at the selected order (0, 2, 4, 5, 7, 1, 6, 3), "]}
+{"seed": 9000304, "n": 10, "L": 573, "log2beta": 52, "accel": ["YES", 1.52, "certificate at the selected order (2, 5, 7, 1, 4, 6, 9, 8, 3"], "plain": ["YES", 7.23, "certificate at the selected order (2, 5, 7, 1, 4, 6, 9, 8, 3"]}
+{"seed": 9000342, "n": 6, "L": 110, "log2beta": 92, "accel": ["YES", 0.1, "certificate at the selected order (5, 4, 3, 2, 0, 1), s = 23"], "plain": ["YES", 0.31, "certificate at the selected order (5, 4, 3, 2, 0, 1), s = 23"]}
+{"seed": 9000183, "n": 9, "L": 2387, "log2beta": 27, "accel": ["YES", 1.8, "certificate at the selected order (1, 2, 5, 6, 8, 4, 3, 0, 7"], "plain": ["YES", 30.01, "certificate at the selected order (1, 2, 5, 6, 8, 4, 3, 0, 7"]}
+{"seed": 9000344, "skip": 1}
+{"seed": 9000345, "skip": 1}
+{"seed": 9000329, "n": 8, "L": 509, "log2beta": 21, "accel": ["YES", 0.34, "certificate at the selected order (3, 4, 5, 0, 6, 7, 2, 1), "], "plain": ["YES", 4.71, "certificate at the selected order (3, 4, 5, 0, 6, 7, 2, 1), "]}
+{"seed": 9000284, "n": 10, "L": 2172, "log2beta": 55, "accel": ["YES", 2.41, "certificate at the selected order (7, 4, 9, 0, 1, 2, 6, 3, 5"], "plain": ["YES", 12.2, "certificate at the selected order (7, 4, 9, 0, 1, 2, 6, 3, 5"]}
+{"seed": 9000331, "n": 8, "L": 301, "log2beta": 33, "accel": ["YES", 0.31, "certificate at the selected order (0, 3, 4, 6, 7, 2, 1, 5), "], "plain": ["YES", 4.5, "certificate at the selected order (0, 3, 4, 6, 7, 2, 1, 5), "]}
+{"seed": 9000347, "skip": 1}
+{"seed": 9000337, "n": 9, "L": 428, "log2beta": 22, "accel": ["YES", 0.5, "certificate at the selected order (1, 4, 7, 8, 3, 0, 5, 2, 6"], "plain": ["YES", 2.3, "certificate at the selected order (1, 4, 7, 8, 3, 0, 5, 2, 6"]}
+{"seed": 9000346, "n": 6, "L": 275, "log2beta": 10, "accel": ["YES", 0.09, "certificate at the selected order (1, 2, 3, 5, 4, 0), s = 89"], "plain": ["YES", 0.49, "certificate at the selected order (1, 2, 3, 5, 4, 0), s = 89"]}
+{"seed": 9000336, "n": 8, "L": 862, "log2beta": 50, "accel": ["YES", 0.48, "certificate at the selected order (4, 0, 3, 7, 1, 2, 6, 5), "], "plain": ["YES", 3.16, "certificate at the selected order (4, 0, 3, 7, 1, 2, 6, 5), "]}
+{"seed": 9000338, "n": 5, "L": 1463, "log2beta": 62, "accel": ["YES", 0.26, "certificate at the selected order (0, 3, 2, 1, 4), s = 1, m "], "plain": ["YES", 2.71, "certificate at the selected order (0, 3, 2, 1, 4), s = 1, m "]}
+{"seed": 9000354, "skip": 1}
+{"seed": 9000355, "skip": 1}
+{"seed": 9000008, "n": 10, "L": 4667, "log2beta": 80, "accel": ["YES", 8.21, "certificate at the selected order (1, 4, 7, 5, 6, 0, 8, 2, 9"], "plain": ["YES", 39.71, "certificate at the selected order (1, 4, 7, 5, 6, 0, 8, 2, 9"]}
+{"seed": 9000353, "n": 6, "L": 317, "log2beta": 15, "accel": ["YES", 0.1, "certificate at the selected order (2, 4, 3, 0, 5, 1), s = 28"], "plain": ["YES", 0.44, "certificate at the selected order (2, 4, 3, 0, 5, 1), s = 28"]}
+{"seed": 9000358, "skip": 1}
+{"seed": 9000352, "n": 4, "L": 1550, "log2beta": 11, "accel": ["YES", 0.2, "certificate at the selected order (2, 0, 1, 3), s = 2273/204"], "plain": ["YES", 1.14, "certificate at the selected order (2, 0, 1, 3), s = 2273/204"]}
+{"seed": 9000027, "n": 10, "L": 2922, "log2beta": 24, "accel": ["YES", 4.02, "certificate at the selected order (1, 6, 7, 8, 4, 9, 0, 5, 3"], "plain": ["YES", 45.33, "certificate at the selected order (1, 6, 7, 8, 4, 9, 0, 5, 3"]}
+{"seed": 9000350, "n": 4, "L": 1687, "log2beta": 13, "accel": ["YES", 0.22, "certificate at the selected order (0, 1, 3, 2), s = 1519/102"], "plain": ["YES", 1.67, "certificate at the selected order (0, 1, 3, 2), s = 1519/102"]}
+{"seed": 9000361, "n": 6, "L": 264, "log2beta": 11, "accel": ["YES", 0.11, "certificate at the selected order (0, 1, 2, 3, 4, 5), s = 92"], "plain": ["YES", 0.78, "certificate at the selected order (0, 1, 2, 3, 4, 5), s = 92"]}
+{"seed": 9000363, "n": 4, "L": 241, "log2beta": 87, "accel": ["YES", 0.06, "certificate at the selected order (2, 3, 0, 1), s = 1, m = 0"], "plain": ["YES", 0.44, "certificate at the selected order (2, 3, 0, 1), s = 1, m = 0"]}
+{"seed": 9000364, "n": 5, "L": 408, "log2beta": 18, "accel": ["YES", 0.02, "certificate at the selected order (2, 0, 1, 4, 3), s = 1, m "], "plain": ["YES", 0.06, "certificate at the selected order (2, 0, 1, 4, 3), s = 1, m "]}
+{"seed": 9000299, "n": 8, "L": 2300, "log2beta": 66, "accel": ["YES", 1.94, "certificate at the selected order (4, 7, 5, 1, 3, 0, 6, 2), "], "plain": ["YES", 13.76, "certificate at the selected order (4, 7, 5, 1, 3, 0, 6, 2), "]}
+{"seed": 9000366, "skip": 1}
+{"seed": 9000322, "n": 10, "L": 930, "log2beta": 25, "accel": ["YES", 0.85, "certificate at the selected order (2, 3, 4, 7, 6, 1, 8, 0, 9"], "plain": ["YES", 9.01, "certificate at the selected order (2, 3, 4, 7, 6, 1, 8, 0, 9"]}
+{"seed": 9000368, "skip": 1}
+{"seed": 9000328, "n": 9, "L": 457, "log2beta": 12, "accel": ["YES", 0.39, "certificate at the selected order (1, 2, 4, 5, 6, 0, 3, 7, 8"], "plain": ["YES", 8.43, "certificate at the selected order (1, 2, 4, 5, 6, 0, 3, 7, 8"]}
+{"seed": 9000334, "n": 6, "L": 3733, "log2beta": 59, "accel": ["YES", 1.42, "certificate at the selected order (5, 0, 3, 2, 4, 1), s = 59"], "plain": ["YES", 7.02, "certificate at the selected order (5, 0, 3, 2, 4, 1), s = 59"]}
+{"seed": 9000357, "n": 6, "L": 2304, "log2beta": 48, "accel": ["YES", 0.52, "certificate at the selected order (1, 4, 5, 0, 2, 3), s = 1,"], "plain": ["YES", 3.83, "certificate at the selected order (1, 4, 5, 0, 2, 3), s = 1,"]}
+{"seed": 9000371, "n": 5, "L": 430, "log2beta": 42, "accel": ["YES", 0.08, "certificate at the selected order (1, 0, 3, 4, 2), s = 1, m "], "plain": ["YES", 0.92, "certificate at the selected order (1, 0, 3, 4, 2), s = 1, m "]}
+{"seed": 9000373, "n": 4, "L": 441, "log2beta": 83, "accel": ["YES", 0.09, "certificate at the selected order (3, 0, 2, 1), s = 1, m = 0"], "plain": ["YES", 0.44, "certificate at the selected order (3, 0, 2, 1), s = 1, m = 0"]}
+{"seed": 9000333, "n": 8, "L": 834, "log2beta": 12, "accel": ["YES", 0.55, "certificate at the selected order (0, 1, 2, 3, 6, 7, 4, 5), "], "plain": ["YES", 9.89, "certificate at the selected order (0, 1, 2, 3, 6, 7, 4, 5), "]}
+{"seed": 9000360, "n": 7, "L": 973, "log2beta": 11, "accel": ["YES", 0.28, "certificate at the selected order (5, 0, 6, 1, 2, 3, 4), s ="], "plain": ["YES", 4.36, "certificate at the selected order (5, 0, 6, 1, 2, 3, 4), s ="]}
+{"seed": 9000228, "n": 9, "L": 5174, "log2beta": 72, "accel": ["YES", 6.25, "certificate at the selected order (2, 3, 6, 1, 4, 0, 7, 8, 5"], "plain": ["YES", 23.85, "certificate at the selected order (2, 3, 6, 1, 4, 0, 7, 8, 5"]}
+{"seed": 9000325, "n": 9, "L": 5853, "log2beta": 26, "accel": ["YES", 2.96, "certificate at the selected order (0, 1, 7, 8, 5, 2, 6, 3, 4"], "plain": ["YES", 9.34, "certificate at the selected order (0, 1, 7, 8, 5, 2, 6, 3, 4"]}
+{"seed": 9000378, "skip": 1}
+{"seed": 9000349, "n": 5, "L": 1874, "log2beta": 58, "accel": ["YES", 0.4, "certificate at the selected order (4, 2, 1, 3, 0), s = 85/64"], "plain": ["YES", 6.43, "certificate at the selected order (4, 2, 1, 3, 0), s = 85/64"]}
+{"seed": 9000379, "n": 4, "L": 368, "log2beta": 10, "accel": ["YES", 0.05, "certificate at the selected order (0, 3, 1, 2), s = 1, m = 0"], "plain": ["YES", 0.24, "certificate at the selected order (0, 3, 1, 2), s = 1, m = 0"]}
+{"seed": 9000381, "n": 3, "L": 135, "log2beta": 2, "accel": ["YES", 0.0, "finite mutation class with an acyclic quiver"], "plain": ["YES", 0.0, "finite mutation class with an acyclic quiver"]}
+{"seed": 9000147, "n": 8, "L": 5215, "log2beta": 30, "accel": ["YES", 3.21, "certificate at the selected order (0, 5, 6, 4, 7, 1, 2, 3), "], "plain": ["YES", 43.77, "certificate at the selected order (0, 5, 6, 4, 7, 1, 2, 3), "]}
+{"seed": 9000365, "n": 8, "L": 333, "log2beta": 47, "accel": ["YES", 0.36, "certificate at the selected order (1, 3, 5, 6, 7, 4, 0, 2), "], "plain": ["YES", 3.58, "certificate at the selected order (1, 3, 5, 6, 7, 4, 0, 2), "]}
+{"seed": 9000374, "n": 4, "L": 2591, "log2beta": 13, "accel": ["YES", 0.21, "certificate at the selected order (0, 2, 3, 1), s = 23/16, m"], "plain": ["YES", 1.63, "certificate at the selected order (0, 2, 3, 1), s = 23/16, m"]}
+{"seed": 9000307, "n": 6, "L": 3832, "log2beta": 14, "accel": ["YES", 0.93, "certificate at the selected order (1, 2, 3, 5, 0, 4), s = 12"], "plain": ["YES", 17.39, "certificate at the selected order (1, 2, 3, 5, 0, 4), s = 12"]}
+{"seed": 9000362, "n": 9, "L": 538, "log2beta": 25, "accel": ["YES", 0.66, "certificate at the selected order (1, 3, 0, 4, 5, 6, 8, 2, 7"], "plain": ["YES", 5.39, "certificate at the selected order (1, 3, 0, 4, 5, 6, 8, 2, 7"]}
+{"seed": 9000314, "n": 8, "L": 4891, "log2beta": 51, "accel": ["YES", 3.93, "certificate at the selected order (7, 1, 4, 6, 3, 5, 2, 0), "], "plain": ["YES", 11.86, "certificate at the selected order (7, 1, 4, 6, 3, 5, 2, 0), "]}
+{"seed": 9000382, "n": 5, "L": 518, "log2beta": 83, "accel": ["YES", 0.17, "certificate at the selected order (1, 4, 3, 0, 2), s = 1, m "], "plain": ["YES", 1.33, "certificate at the selected order (1, 4, 3, 0, 2), s = 1, m "]}
+{"seed": 9000111, "n": 10, "L": 4042, "log2beta": 35, "accel": ["YES", 6.11, "certificate at the selected order (1, 3, 7, 8, 9, 5, 0, 2, 6"], "plain": ["YES", 47.22, "certificate at the selected order (1, 3, 7, 8, 9, 5, 0, 2, 6"]}
+{"seed": 9000269, "n": 9, "L": 2474, "log2beta": 27, "accel": ["YES", 2.61, "certificate at the selected order (1, 2, 4, 5, 6, 7, 3, 0, 8"], "plain": ["YES", 23.81, "certificate at the selected order (1, 2, 4, 5, 6, 7, 3, 0, 8"]}
+{"seed": 9000225, "n": 9, "L": 2611, "log2beta": 25, "accel": ["YES", 2.58, "certificate at the selected order (0, 3, 6, 5, 7, 8, 4, 2, 1"], "plain": ["YES", 31.17, "certificate at the selected order (0, 3, 6, 5, 7, 8, 4, 2, 1"]}
+{"seed": 9000392, "skip": 1}
+{"seed": 9000321, "n": 6, "L": 2377, "log2beta": 13, "accel": ["YES", 0.79, "certificate at the selected order (0, 1, 4, 5, 3, 2), s = 10"], "plain": ["YES", 15.44, "certificate at the selected order (0, 1, 4, 5, 3, 2), s = 10"]}
+{"seed": 9000394, "skip": 1}
+{"seed": 9000395, "skip": 1}
+{"seed": 9000224, "n": 9, "L": 5121, "log2beta": 39, "accel": ["YES", 3.77, "certificate at the selected order (8, 0, 1, 4, 3, 7, 2, 5, 6"], "plain": ["YES", 30.26, "certificate at the selected order (8, 0, 1, 4, 3, 7, 2, 5, 6"]}
+{"seed": 9000397, "skip": 1}
+{"seed": 9000396, "skip": 1}
+{"seed": 9000058, "n": 10, "L": 5065, "log2beta": 15, "accel": ["YES", 5.56, "certificate at the selected order (3, 8, 2, 9, 0, 4, 5, 6, 1"], "plain": ["YES", 51.96, "certificate at the selected order (3, 8, 2, 9, 0, 4, 5, 6, 1"]}
+{"seed": 9000341, "n": 5, "L": 3551, "log2beta": 24, "accel": ["YES", 1.05, "certificate at the selected order (1, 3, 4, 2, 0), s = 79/64"], "plain": ["YES", 11.27, "certificate at the selected order (1, 3, 4, 2, 0), s = 79/64"]}
+{"seed": 9000384, "n": 6, "L": 575, "log2beta": 77, "accel": ["YES", 0.26, "certificate at the selected order (3, 4, 5, 0, 1, 2), s = 43"], "plain": ["YES", 2.77, "certificate at the selected order (3, 4, 5, 0, 1, 2), s = 43"]}
+{"seed": 9000386, "n": 8, "L": 364, "log2beta": 22, "accel": ["YES", 0.17, "certificate at the selected order (2, 3, 7, 5, 0, 4, 6, 1), "], "plain": ["YES", 2.19, "certificate at the selected order (2, 3, 7, 5, 0, 4, 6, 1), "]}
+{"seed": 9000105, "n": 8, "L": 3231, "log2beta": 17, "accel": ["YES", 2.58, "certificate at the selected order (0, 1, 2, 4, 5, 7, 3, 6), "], "plain": ["YES", 52.71, "certificate at the selected order (0, 1, 2, 4, 5, 7, 3, 6), "]}
+{"seed": 9000230, "n": 10, "L": 5639, "log2beta": 43, "accel": ["YES", 5.7, "certificate at the selected order (9, 0, 7, 8, 2, 4, 1, 6, 3"], "plain": ["YES", 28.82, "certificate at the selected order (9, 0, 7, 8, 2, 4, 1, 6, 3"]}
+{"seed": 9000297, "n": 9, "L": 2030, "log2beta": 36, "accel": ["YES", 2.29, "certificate at the selected order (0, 1, 3, 7, 4, 5, 6, 2, 8"], "plain": ["YES", 21.13, "certificate at the selected order (0, 1, 3, 7, 4, 5, 6, 2, 8"]}
+{"seed": 9000388, "n": 9, "L": 374, "log2beta": 35, "accel": ["YES", 0.62, "certificate at the selected order (8, 2, 4, 3, 0, 7, 6, 5, 1"], "plain": ["YES", 2.18, "certificate at the selected order (8, 2, 4, 3, 0, 7, 6, 5, 1"]}
+{"seed": 9000377, "n": 5, "L": 3371, "log2beta": 76, "accel": ["YES", 0.7, "certificate at the selected order (1, 3, 0, 4, 2), s = 1, m "], "plain": ["YES", 4.51, "certificate at the selected order (1, 3, 0, 4, 2), s = 1, m "]}
+{"seed": 9000387, "n": 9, "L": 328, "log2beta": 26, "accel": ["YES", 0.46, "certificate at the selected order (0, 5, 6, 7, 3, 8, 4, 2, 1"], "plain": ["YES", 3.79, "certificate at the selected order (0, 5, 6, 7, 3, 8, 4, 2, 1"]}
+{"seed": 9000302, "n": 6, "L": 5224, "log2beta": 91, "accel": ["YES", 2.4, "certificate at the selected order (0, 4, 1, 2, 3, 5), s = 1,"], "plain": ["YES", 21.95, "certificate at the selected order (0, 4, 1, 2, 3, 5), s = 1,"]}
+{"seed": 9000390, "n": 6, "L": 1917, "log2beta": 48, "accel": ["YES", 0.45, "certificate at the selected order (1, 0, 4, 3, 5, 2), s = 12"], "plain": ["YES", 4.07, "certificate at the selected order (1, 0, 4, 3, 5, 2), s = 12"]}
+{"seed": 9000393, "n": 5, "L": 1486, "log2beta": 24, "accel": ["YES", 0.25, "certificate at the selected order (2, 4, 3, 1, 0), s = 161/1"], "plain": ["YES", 4.08, "certificate at the selected order (2, 4, 3, 1, 0), s = 161/1"]}
+{"seed": 9000102, "n": 8, "L": 5379, "log2beta": 14, "accel": ["YES", 4.1, "certificate at the selected order (0, 1, 2, 3, 5, 7, 6, 4), "], "plain": ["YES", 54.84, "certificate at the selected order (0, 1, 2, 3, 5, 7, 6, 4), "]}
+{"seed": 9000305, "n": 9, "L": 1636, "log2beta": 12, "accel": ["YES", 1.34, "certificate at the selected order (0, 1, 5, 6, 8, 2, 4, 3, 7"], "plain": ["YES", 25.04, "certificate at the selected order (0, 1, 5, 6, 8, 2, 4, 3, 7"]}
+{"seed": 9000391, "n": 5, "L": 2502, "log2beta": 40, "accel": ["YES", 0.57, "certificate at the selected order (0, 3, 1, 2, 4), s = 191/1"], "plain": ["YES", 6.09, "certificate at the selected order (0, 3, 1, 2, 4), s = 191/1"]}
+{"seed": 9000380, "n": 8, "L": 2040, "log2beta": 28, "accel": ["YES", 0.84, "certificate at the selected order (6, 7, 3, 2, 5, 4, 0, 1), "], "plain": ["YES", 8.71, "certificate at the selected order (6, 7, 3, 2, 5, 4, 0, 1), "]}
+{"seed": 9000398, "n": 8, "L": 1606, "log2beta": 23, "accel": ["YES", 0.89, "certificate at the selected order (5, 6, 0, 1, 7, 3, 2, 4), "], "plain": ["YES", 6.39, "certificate at the selected order (5, 6, 0, 1, 7, 3, 2, 4), "]}
+{"seed": 9000351, "n": 10, "L": 1916, "log2beta": 46, "accel": ["YES", 4.27, "certificate at the selected order (0, 3, 8, 1, 6, 7, 9, 4, 5"], "plain": ["YES", 12.53, "certificate at the selected order (0, 3, 8, 1, 6, 7, 9, 4, 5"]}
+{"seed": 9000367, "n": 9, "L": 2193, "log2beta": 31, "accel": ["YES", 2.22, "certificate at the selected order (1, 4, 7, 2, 3, 8, 6, 5, 0"], "plain": ["YES", 11.51, "certificate at the selected order (1, 4, 7, 2, 3, 8, 6, 5, 0"]}
+{"seed": 9000372, "n": 10, "L": 958, "log2beta": 78, "accel": ["YES", 1.92, "certificate at the selected order (0, 4, 5, 3, 8, 1, 2, 7, 9"], "plain": ["YES", 11.2, "certificate at the selected order (0, 4, 5, 3, 8, 1, 2, 7, 9"]}
+{"seed": 9000018, "n": 10, "L": 4893, "log2beta": 25, "accel": ["YES", 3.57, "certificate at the selected order (0, 2, 7, 4, 5, 1, 3, 8, 9"], "plain": ["YES", 61.97, "certificate at the selected order (0, 2, 7, 4, 5, 1, 3, 8, 9"]}
+{"seed": 9000385, "n": 5, "L": 3762, "log2beta": 24, "accel": ["YES", 0.9, "certificate at the selected order (0, 2, 4, 1, 3), s = 1375/"], "plain": ["YES", 9.35, "certificate at the selected order (0, 2, 4, 1, 3), s = 1375/"]}
+{"seed": 9000289, "n": 10, "L": 4280, "log2beta": 28, "accel": ["YES", 5.93, "certificate at the selected order (5, 9, 0, 1, 7, 3, 4, 2, 6"], "plain": ["YES", 25.94, "certificate at the selected order (5, 9, 0, 1, 7, 3, 4, 2, 6"]}
+{"seed": 9000370, "n": 6, "L": 5723, "log2beta": 69, "accel": ["YES", 2.17, "certificate at the selected order (5, 0, 1, 3, 4, 2), s = 30"], "plain": ["YES", 13.06, "certificate at the selected order (5, 0, 1, 3, 4, 2), s = 30"]}
+{"seed": 9000348, "n": 5, "L": 5825, "log2beta": 95, "accel": ["YES", 2.26, "certificate at the selected order (2, 3, 1, 4, 0), s = 2631/"], "plain": ["YES", 17.23, "certificate at the selected order (2, 3, 1, 4, 0), s = 2631/"]}
+{"seed": 9000343, "n": 7, "L": 3212, "log2beta": 12, "accel": ["YES", 1.72, "certificate at the selected order (0, 1, 4, 6, 5, 3, 2), s ="], "plain": ["YES", 19.52, "certificate at the selected order (0, 1, 4, 6, 5, 3, 2), s ="]}
+{"seed": 9000332, "n": 6, "L": 5278, "log2beta": 27, "accel": ["YES", 1.42, "certificate at the selected order (2, 5, 4, 1, 3, 0), s = 10"], "plain": ["YES", 23.09, "certificate at the selected order (2, 5, 4, 1, 3, 0), s = 10"]}
+{"seed": 9000383, "n": 6, "L": 4055, "log2beta": 55, "accel": ["YES", 1.62, "certificate at the selected order (2, 3, 0, 4, 1, 5), s = 39"], "plain": ["YES", 13.94, "certificate at the selected order (2, 3, 0, 4, 1, 5), s = 39"]}
+{"seed": 9000340, "n": 9, "L": 6280, "log2beta": 44, "accel": ["YES", 4.44, "certificate at the selected order (2, 8, 5, 3, 6, 1, 0, 7, 4"], "plain": ["YES", 24.63, "certificate at the selected order (2, 8, 5, 3, 6, 1, 0, 7, 4"]}
+{"seed": 9000375, "n": 8, "L": 5901, "log2beta": 49, "accel": ["YES", 4.81, "certificate at the selected order (1, 4, 6, 7, 3, 5, 2, 0), "], "plain": ["YES", 18.63, "certificate at the selected order (1, 4, 6, 7, 3, 5, 2, 0), "]}
+{"seed": 9000359, "n": 10, "L": 4960, "log2beta": 26, "accel": ["YES", 6.02, "certificate at the selected order (0, 1, 4, 5, 7, 9, 2, 3, 6"], "plain": ["YES", 23.05, "certificate at the selected order (0, 1, 4, 5, 7, 9, 2, 3, 6"]}
+{"seed": 9000256, "n": 8, "L": 5027, "log2beta": 43, "accel": ["YES", 4.06, "certificate at the selected order (2, 3, 6, 5, 0, 1, 7, 4), "], "plain": ["YES", 46.11, "certificate at the selected order (2, 3, 6, 5, 0, 1, 7, 4), "]}
+{"seed": 9000389, "n": 9, "L": 2145, "log2beta": 26, "accel": ["YES", 1.71, "certificate at the selected order (1, 3, 7, 0, 2, 8, 5, 6, 4"], "plain": ["YES", 21.54, "certificate at the selected order (1, 3, 7, 0, 2, 8, 5, 6, 4"]}
+{"seed": 9000369, "n": 8, "L": 3491, "log2beta": 14, "accel": ["YES", 1.72, "certificate at the selected order (7, 1, 3, 4, 6, 2, 5, 0), "], "plain": ["YES", 26.8, "certificate at the selected order (7, 1, 3, 4, 6, 2, 5, 0), "]}

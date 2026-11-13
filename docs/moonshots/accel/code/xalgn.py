@@ -112,7 +112,7 @@ def first_fail(st, fval):
     return _search_first(lambda i: sg(fval(i)) <= 0, v, 2 * v + 2)
 
 
-def dihedral_jump(st, y, r0, r1):
+def dihedral_jump(st, y, r0, r1, min_J=4):
     """reduce row y alternately by rows r0, r1 ((r0, r1) = -2, both fixed), performing the maximal initial segment
     of thin steps j = 0, 1, ...: A_j >= 1 and 2 A_j h(r_j) < h(t_j), where A_j = A_0 + j (y, r0 + r1) is the pairing
     used at step j and t_j the vector before step j. Returns the number J of single moves performed."""
@@ -132,11 +132,47 @@ def dihedral_jump(st, y, r0, r1):
         if f is not None: cands.append(2 * f + par)
     assert cands, 'dihedral reduction does not stop'
     J = min(cands)
-    if J == 0: return 0
+    if J < min_J: return 0
     t = [v[a] - P0(J) * st.G[r0][a] - P1(J) * st.G[r1][a] for a in range(n)]
     hv = ht(J); assert st.sgn(hv) > 0
     st.set_row(y, t, hv)
     return J
+
+
+def refl_matrix(st, x):
+    n = st.n; Sx = [sum(st.S[a][b] * x[b] for b in range(n)) for a in range(n)]
+    return [[(a == b) - Sx[a] * x[b] for b in range(n)] for a in range(n)]
+
+
+def single_vector_jump(st, i, refl_idx):
+    """row i was just reflected periodically by the fixed rows refl_idx (one period). If v N^3 = 0 for
+    g = prod of the reflections (v -> v g), jump v -> v g^R with R found by doubling/bisection on the admissibility
+    of period R-1 (all firings: positive pairing, height decreasing and positive). Exact; -> single moves saved."""
+    n = st.n; g = M.identity(n)
+    for s_ in refl_idx: g = M.mat_mul(g, refl_matrix(st, st.G[s_]))
+    N = [[g[a][b] - (a == b) for b in range(n)] for a in range(n)]
+    N2 = M.mat_mul(N, N); v0 = st.G[i]
+    if any(sum(v0[a] * x for a, x in enumerate(col)) for col in M.transpose(M.mat_mul(N2, N))): return 0
+    def at(r):
+        return [v0[b] + sum(v0[a] * (r * N[a][b] + r * (r - 1) // 2 * N2[a][b]) for a in range(n)) for b in range(n)]
+    def period_ok(v):
+        hv = st.h(v)
+        for s_ in refl_idx:
+            p = st.pairing(v, s_)
+            if p <= 0: return False
+            v = [v[a] - p * st.G[s_][a] for a in range(n)]; h2 = st.h(v)
+            if not (st.sgn(h2) > 0 and st.lt(h2, hv)): return False
+            hv = h2
+        return True
+    if not period_ok(at(0)) or not period_ok(at(1)): return 0
+    lo, hi = 1, 2
+    while period_ok(at(hi)): lo, hi = hi, 2 * hi
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if period_ok(at(mid)): lo = mid
+        else: hi = mid
+    R = lo + 1; v = at(R); st.set_row(i, v)
+    return R * len(refl_idx)
 
 
 def accel(od, s, N_cap=10 ** 6, trace=False, jumps=True, P_max=None):
@@ -145,7 +181,7 @@ def accel(od, s, N_cap=10 ** 6, trace=False, jumps=True, P_max=None):
     st = XState(od, s); n = st.n; R = st.R
     out = dict(it=0, thick=0, thin=0, jump=0, pairred=0, equiv=0)
     if st.zero: out.update(kind='zero', G=st.G); return out
-    tr = []
+    tr = []; hist = []; P_max = P_max or 2 * n
     while out['it'] < N_cap:
         pos = [(i, j) for i in range(n) for j in range(i + 1, n) if st.Gs[i][j] > 0]
         if not pos: out['kind'] = 'obtuse'; break
@@ -166,7 +202,7 @@ def accel(od, s, N_cap=10 ** 6, trace=False, jumps=True, P_max=None):
             if best is None or st.sgn(psub(R.reduce(pmul(cand[0], best[1])), R.reduce(pmul(best[0], cand[1])))) > 0:
                 best = cand
         if st.sgn(psub(best[0], pscale(best[1], 2))) >= 0:             # THICK
-            out['it'] += 1; out['thick'] += 1
+            out['it'] += 1; out['thick'] += 1; hist = []
             if best[2] == 'pair':
                 x, y, b1, h1, b2, h2, k = best[3]
                 st.set_row(x, b1, h1); st.set_row(y, b2, h2); out['pairred'] += 1; out['equiv'] += 2 * k + 1
@@ -196,10 +232,20 @@ def accel(od, s, N_cap=10 ** 6, trace=False, jumps=True, P_max=None):
                     out['it'] += 1; out['jump'] += 1; out['equiv'] += J; done = True
                     if trace: tr.append(('jump', y, x, s2, J))
                     break
-        if done: continue
+        if done: hist = []; continue
         v, hv = st.move_vec(y, x); st.set_row(y, v, hv)
         out['it'] += 1; out['thin'] += 1; out['equiv'] += 1
         if trace: tr.append(('thin', y, x))
+        if hist and (hist[-1][0] != y or any(m_[0] == x for m_ in hist)): hist = []
+        hist.append((y, x))
+        if jumps:
+            for p_ in range(1, P_max + 1):
+                if len(hist) >= 2 * p_ and [m_[1] for m_ in hist[-p_:]] == [m_[1] for m_ in hist[-2 * p_:-p_]]:
+                    me = single_vector_jump(st, y, [m_[1] for m_ in hist[-p_:]])
+                    if me:
+                        out['it'] += 1; out['jump'] += 1; out['equiv'] += me; hist = []
+                        if trace: tr.append(('vjump', y, p_, me))
+                    break
     else:
         out['kind'] = 'cap'
     out['G'] = st.G; out['trace'] = tr

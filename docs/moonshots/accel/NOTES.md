@@ -85,3 +85,36 @@ So a run has <= 4 + 2X steps; total <= 3X + (3X+1)(4+2X).  QED
 - E5 (exact, rank 3, O+, all 6 grid values; out/e5.jsonl): 2215 instances (random paths, nested/deep Kronecker,
   log2 beta up to 2550), 13290 descents: all obtuse, triangular, certified by certify_tail (= YES confirmed);
   max 22 macro-steps (thick <= 22, thin <= 3, jumps <= 1); 0 violations of the Theorem R3 bound 6X^2+17X+4.
+
+## Draft: Theorem G (ACCEL-R, any rank, conditional on UG) — proof
+
+ACCEL-R(I) (I = index set of a sub-basis; initially all n rows):
+  loop: (1) if I has no positive pair: return. (2) if some positive pair in I has a thick macro-move (gain >= 2):
+  do the best one. (3) else EPISODE: y = top of I (max height); ACCEL-R(I - {y}); then reduce y modulo
+  W_S, S = I - {y} (now obtuse, hence the canonical simple system of W_S by Dyer), by firings y <- s_sigma(y),
+  sigma in S, (y, sigma) > 0, case 1 only (stop before a case-2 move), with affine completions (UG).
+Facts. (a) every operation is a composition of moves among vectors of I; all vectors stay in P; heights only drop.
+(b) a case-2 move of the top y by sigma in S has k >= 1 in the dihedral system {sigma, y} (Lemma 1(d)), hence is
+thick (alpha >= 3: ratio <= 1/4; alpha = 2: pair reduction; alpha = 1 impossible for the bigger vector).
+(c) every episode makes progress: if the sub-call does nothing then I - {y} was obtuse, the positive pairs involve
+y, and the first firing is case 1 (else (b) gives a thick move, contradicting step (3)).
+(d) in one call, two episodes are separated by a thick step or by the end of the call: after an episode, I - {y}
+is obtuse and y is either W_S-dominant (I obtuse: return) or stopped before a case-2 move (thick by (b)).
+Count. Psi = sum log2(h_i/h_min) >= 0, non-increasing, drops >= 1 per thick step at any level: T <= Psi_0 <= nX.
+Let E_l = #episodes at recursion level l (|I| = n - l). Calls at level l+1 = E_l, and by (d) E_l <= T_l + E_{l-1}
+(E_{-1} = 1), so E_l <= T + 1 and #episodes <= (n-1)(T+1). If every top reduction modulo a rank-r reflection
+subgroup costs <= U_r(X) macro-firings (UG_r), then
+   #macro-steps <= nX + (n-1)(nX + 1) max_{r<n} U_r(X).        (Theorem G)
+UG_1: U_1 = 1. UG_2 (dihedral, PROVED): c'' in {0,1}: <= 3 firings; c'' >= 3: integer pairings A_j >= 1 with
+A_{j+1} = c''A_j - A_{j-1}, max(A_0, A_{l-1}) >= 2^{(l-3)/2}, A_j < H_0/h_min (case 1) => l <= 3 + 2X;
+c'' = 2: one closed-form jump (arithmetic progression of pairings, quadratic heights) + <= 3 firings. U_2 <= 7 + 2X.
+=> rank 3: ACCEL-R uses <= 3X + 2(3X+1)(7+2X) = 12X^2 + 49X + 14 macro-steps. (Second proof of the rank-3 bound.)
+- E8 (exact, xalgn.accel at O+): E2 sample 1066 instances / 14334 descents, E1 sample 923 / 11086 descents
+  (n = 3..10, log2 beta <= 200): ALL obtuse + triangular + certified. Max macro-steps by n (E2): 10/15/20/41/47/
+  63/80/124 for n=3..10, while the equivalent single-move counts reach 12277.
+- accel_solver.py: accel_gen = drop-in for M.descent_gen (same protocol/outcomes; 'stuck' if no macro-move lowers
+  a height). V1 (out/v1_*.jsonl): decide() with ACCEL descents on the 619 cached validation quivers: 0 disagreements
+  with the 617 references (2 refs are TIMEOUT), 0 fallbacks; with comb/vortex/sub3 skipped (spectral path forced):
+  269 YES by certificates at the selected order, 18 NO by R1', tmax 0.15 s.
+- V2 (out/v2_deep.jsonl): deep-cusp YES inputs (E2 generator, n=3..10, L <= 6177, log2 beta <= 99), spectral path
+  forced: plain and ACCEL both YES on all 293 finished; time mean 7.5 s -> 0.95 s, max 62 s -> 8.2 s.
