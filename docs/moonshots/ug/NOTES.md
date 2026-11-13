@@ -49,3 +49,18 @@ T4 (per-range counting, sketch -> to be written): walls of N(z) crossed by a geo
   >= e^0.9624 = 2.62; spacelike: same-side-of-l walls differ by cosh(0.9624) = 1.50, corner-cutting walls few).
   Pairwise intersecting/asymptotic families: all walls have an endpoint among <= 6 ideal points; cusp walls
   inside the horoball {y > w} are crossed consecutively (one A~1 run), <= 6 crossings outside it.
+- 2026-11-12 (resumed after usage limit). code/slp.py (naive SLP, exact), u4 (code/u4_slp3.py -> out/u4_slp3.jsonl):
+  20000 rank-3 Lorentzian instances (entries <= 5), all causal types of z, budgets 2^5..2^40: macro-steps (A~1
+  runs compressed) / (X+1) <= 0.65 (z future), 1.00 (past), 0.91 (spacelike), 0.61 (lightlike); max 41 macros.
+  Out-of-disk crossings (lambda_T spacelike): NONE when f' timelike and z future; they occur for z past/spacelike
+  (and when f' is spacelike), only for GCMs with an entry >= 3 (infinite-area triangle groups, Tits cone sticks
+  out of the disk). => H^2 argument covers: all z for entries <= 2; z in the closed future cone for all types.
+- Algebraic facts found (replace the H^2 arguments where possible):
+  (V) values along an ultraparallel dihedral ray: V_j = A lam^j + B lam^-j, AB has the sign of (z_P,z_P) where
+      z_P = projection of z on the dihedral plane P. z timelike/lightlike in U (sig (2,1), P sig (1,1), P^perp
+      spacelike) => (z_P,z_P) <= 0 => V monotone with ratio >= lam >= (3+sqrt5)/2 between consecutive terms.
+  (I) 3 roots with pairwise pairings in {0,+-1}: Gram det = 8-2(a^2+b^2+c^2)+2abc >= 0, but 3 independent vectors
+      in sig (2,1) have det < 0 => dependent => they span a positive definite plane => <= 3 walls (A2).
+  (P) (b,b') = +-2 => b -+ b' isotropic, orthogonal to both: the common endpoint. A wall has exactly 2 isotropic
+      lines in b^perp (sig (1,1)); pairwise-asymptotic families of size >= 4 share one endpoint (EKR for 2-sets).
+- NEXT: closed-form A~1 run inside the SLP (code/slp_fast.py), exact check vs naive SLP; then write the rank-3 proof.
