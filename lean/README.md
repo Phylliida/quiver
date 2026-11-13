@@ -55,6 +55,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.lemR1` | Lemma `R1` (obtuse ends are slice chambers) | literature |
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
 | `DerivedModel.select_pass`, `select_unique` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | literature, with a `ClusterModel` hypothesis (Lemma D), no Theorem M |
+| `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`, `neville_fn`), no Theorem M |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -76,6 +77,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `FuKeller.lean`: `g`-vectors and the dual basis of the `c`-vectors.
 * `ClusterMut.lean`, `ClusterRound.lean`, `ClusterStab.lean`, `TauShift.lean`: mutation of cluster-tilting objects, the source round (APR), stabilization of `Φ^m C`, Lemma `tau-shift`.
 * `ClusterCat.lean`: the cluster category (lifts, `Ext¹_C`, cluster-tilting objects, mutation), the structure `ClusterModel` (incl. Lemma D) and the axiom `clusterModel_exists`.
+* `SelectExists.lean`: Theorem `select` (existence, via re-rooting by sink rounds) and Corollary `perronNO`.
 * `SelectPass.lean`: Lemma `seedframe` (⇐), Theorem `select` (passing ⇒ one-signed, uniqueness).
 * `PerronFlip.lean`: Lemmas `zflip` and `perronrule` (Perron vectors under flips, the Perron rule).
 * `WindingOrder.lean`: Proposition `windingorder`, step (3).

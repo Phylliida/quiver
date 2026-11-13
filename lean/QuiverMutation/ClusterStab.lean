@@ -149,7 +149,6 @@ lemma iter_ctOf_reroot (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabe
     (D.tauC)^[m] ((ctOf C.complement ((srcRep n m).reverse ++ ks)).1 i) =
       (ctOf C.complement ks).1 i := by
   rw [← iter_tauCT_val C, ← ctOf_srcRep_append C hskew hup]
-  congr 2
   unfold ctOf
   rw [← List.append_assoc, List.foldl_append, foldl_append_reverse]
 

@@ -63,3 +63,8 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.select_pass
 #print axioms QuiverMutation.select_unique
 #print axioms QuiverMutation.tauShift
+#print axioms QuiverMutation.DerivedModel.select_exists
+#print axioms QuiverMutation.DerivedModel.signstable_plus
+#print axioms QuiverMutation.perronNO
+#print axioms QuiverMutation.select_exists'
+#print axioms QuiverMutation.perronNO'
