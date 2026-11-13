@@ -48,3 +48,20 @@ p_i > 0 with p_i h_i >= H. C = {lam : (lam, alpha_i) <= 0} (closed fundamental c
   the exit stays in the star of the face F_I of the exit chamber.  => CONJECTURED Lemma O (rank-r analogue of ug
   Lemma 11): after the exit time the SLP is the SLP of a parabolic subgame of rank < r.
   Hypothesis 'I^c = vertices with (lambda, e_k) > 0' is FALSE (761 of 14379 outside crossings violate it).
+- 2026-11-12 (cont.): next: code/affine.py (closed-form W_J action for connected affine J of type A~,D~,E~: alcove
+  location by rounding in the root lattice + finite reduction, action on all positions and heights by Kac (6.5.2)
+  t_b(v) = v + (v,delta) b - ((v,b) + |b|^2 (v,delta)/2) delta), and code/slp_aff.py (SLP with affine star blocks by
+  bisection on T; check vs naive SLP).
+- 2026-11-13 resumed after usage limit. affine.py written and CHECKED: closed-form alcove location + action
+  (positions of all r nodes, height increment, number of crossed walls) = naive W_J reduction on 2814 random
+  instances (J of sizes 2..5 inside random GCMs) and 218 explicit D~4, D~5, D~6, E~6, E~7, E~8, A~5 instances with
+  0..2 extra nodes (scratch t_aff.py, t_aff2.py): 0 mismatches. Next: test slp_aff.py vs naive SLP.
+- code/slp_aff.py (SLP with affine star blocks, bisection on T with one naive look-ahead firing per step) CHECKED
+  against the naive SLP: 1440 random games (ranks 3..7, entries with 1's) + 180 hard games from E2 ('one' class):
+  identical end states (p, q, H, kind, #firings). Important: degenerate passages (the line through a face F_J
+  with |J| >= 2, all J-walls crossed at one time, ties broken by index) occurred in E2's adversarial instances
+  (the search produced p_J proportional to h_J with g = h): there the naive SLP plays a tie-broken affine
+  numbers game at fixed T (4185 firings in one example). They disappear for generic f' (g random): the bad f'
+  lie in countably many proper subspaces span(F) + R z; in theory use a symbolic perturbation of f'. All later
+  experiments use random g in [1e6, 2e6]^r.
+- E4 launched (code/e4_affine.py -> out/e4_affine.jsonl): hill-climbing with slp_aff, entries incl. 1, ranks 4..8.
