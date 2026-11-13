@@ -155,3 +155,6 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
 - LAUNCHED (user request): moonshot "ug" agent — prove Conjecture UG (r = 3 first => polynomial rank 4; then
   general r via uniform growth + closed-form affine completions / lattice rounding, or induction on rank; else a
   counterexample). Works in docs/moonshots/ug/; also flags gaps in Theorems R3/G.
+- UG agent hit the session rate limit mid-work (notes: T1 rank-3 classification: every non-finite non-affine
+  symmetric rank-3 GCM is Lorentzian with a pair >= 2; T2 wall rigidity in H^2; T3 straight-line play; T4 counting
+  sketch; u1-u3 experiments). Resumed via SendMessage after the reset.
