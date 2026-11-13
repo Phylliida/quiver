@@ -152,3 +152,6 @@ orthogonal vectors, a rotation of a proper cyclic ordering of B^t (Fomin-Neville
   UG proved for r <= 2); bit sizes polynomial in all ranks. FALSE: acc.py bound for general states (K2+1 state),
   periodic-run detection for rank>=3 affine subgames. Drop-in accel_gen (xalgn.py) validated: 619 cached 0 disagr.,
   deep-cusp YES 311 inputs mean 9.8 s -> 1.2 s. Not yet integrated.
+- LAUNCHED (user request): moonshot "ug" agent — prove Conjecture UG (r = 3 first => polynomial rank 4; then
+  general r via uniform growth + closed-form affine completions / lattice rounding, or induction on rank; else a
+  counterexample). Works in docs/moonshots/ug/; also flags gaps in Theorems R3/G.
