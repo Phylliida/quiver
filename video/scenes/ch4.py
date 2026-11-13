@@ -743,8 +743,8 @@ class Walk(Narrated):
         self.play(FadeOut(why), run_time=0.3)
         fast = panel(VGroup(T('the faster code: cᵐ eₖ for large m;', 24),
                             T("signs settle to an eigenvector's pattern", 24),
-                            T('(its completeness uses a lemma', 22, MUTED),
-                            T('that is only sketched so far)', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
+                            T('(its completeness lemma is now proved,', 22, MUTED),
+                            T('using a theorem of Fu and Keller)', 22, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
                      below=sub, buff=0.6)
         self.play(FadeIn(fast), run_time=0.8)
         self.until(end)

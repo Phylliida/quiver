@@ -126,15 +126,16 @@ class Roadmap(Narrated):
     def construct(self):
         end = self.say('road1')
         names = [('1', 'Receipt', 'checking a YES'), ('2', 'Search', 'finding a receipt'),
-                 ('3', 'Never misses', 'why a NO is right'), ('4', 'Always halts', 'YES or NO, always')]
+                 ('3', 'Never misses', 'why a NO is right'), ('4', 'Always halts', 'YES or NO, always'),
+                 ('5', 'Fast', 'polynomial time')]
         cards = VGroup()
         for num, title, sub in names:
-            box = RoundedRectangle(width=3.0, height=2.2, corner_radius=0.2, stroke_color=WALL, fill_color=BG,
+            box = RoundedRectangle(width=2.5, height=2.1, corner_radius=0.2, stroke_color=WALL, fill_color=BG,
                                    fill_opacity=1)
-            g = VGroup(T(num, 40, GOLD), T(title, 28), T(sub, 20, MUTED)).arrange(DOWN, buff=0.2).move_to(box)
+            g = VGroup(T(num, 38, GOLD), T(title, 26), T(sub, 18, MUTED)).arrange(DOWN, buff=0.2).move_to(box)
             cards.add(VGroup(box, g))
-        cards.arrange(RIGHT, buff=0.35).move_to(UP * 0.8)
-        times = [0.8, 3.2, 3.0, 3.0]
+        cards.arrange(RIGHT, buff=0.22).move_to(UP * 0.8)
+        times = [0.8, 3.2, 3.0, 3.0, 3.0]
         for c, w in zip(cards, times):
             self.wait(w)
             self.play(FadeIn(c, shift=0.3 * UP), run_time=0.6)

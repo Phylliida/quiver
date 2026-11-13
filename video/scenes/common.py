@@ -17,7 +17,7 @@ POS = '#3cc6b5'          # positive c-vectors (teal)
 NEG = '#f26b5b'          # negative c-vectors (coral)
 PCOL = '#f39c4a'         # p (orange)
 QCOL = '#5b9cf2'         # q (blue)
-VCOL = ['#6fa8ff', '#7ee0a1', '#c792ea', '#ffcb6b']   # vertex 1..4
+VCOL = ['#6fa8ff', '#7ee0a1', '#c792ea', '#ffcb6b', '#ff9eb0']   # vertex 1..5
 FONT = 'DejaVu Sans'
 
 config.background_color = BG

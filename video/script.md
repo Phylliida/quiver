@@ -44,7 +44,7 @@ N[twins4]: So we need a search that knows when it is allowed to stop. This video
 
 V: Four cards: 1 Receipt, 2 Search, 3 Never misses, 4 Always halts.
 
-N[road1]: There are four parts. First, what a yes-certificate looks like, and why checking one is easy. Second, how the algorithm finds one, using some beautiful geometry. Third, why it never misses one, which is where the new theorem lives. And fourth, why it always stops.
+N[road1]: There are four parts. First, what a yes-certificate looks like, and why checking one is easy. Second, how the algorithm finds one, using some beautiful geometry. Third, why it never misses one, which is where the new theorem lives. And fourth, why it always stops. A final part shows how recent work makes it fast.
 
 N[road2]: One note before we start. For three vertices there is already a closed-form answer, due to Beineke, Brüstle and Hille. We will still use a three-vertex example, because in rank three the geometry fits in a single picture. The algorithm works in every rank.
 
@@ -274,7 +274,7 @@ N[walk1]: Last, the receipt. Walk along the axis, crossing one wall at a time; e
 
 N[walk1b]: Why must that chamber appear? Theorem M also shows that the class of Q zero contains an acyclic quiver, Q one, reached by reflections at sinks and sources, whose own simple roots form a chamber on the axis. Measure c-vectors relative to Q one. In that chamber, the coordinates of e a are, up to a global sign, the c-vectors of our seed. The walk crosses one wall at a time, n per period of c, and one period represents every chamber on the axis up to powers of c. So it meets that chamber, or a power of c applied to it, which shows up as the power c to the m in the receipt.
 
-N[walk2]: The faster version in the code looks instead at powers of c applied to the basis vectors, whose signs settle into the sign pattern of an eigenvector. Its completeness also uses a lemma whose proof is so far only sketched.
+N[walk2]: The faster version in the code looks instead at powers of c applied to the basis vectors, whose signs settle into the sign pattern of an eigenvector. Its completeness used to rest on a sketched lemma; that lemma is now proved, using a theorem of Fu and Keller.
 
 N[walk3]: Put it together. If the quiver is mutation-acyclic, its seed order produces a receipt. So if no ordering produces one, the answer really is no.
 
@@ -298,6 +298,46 @@ N[halt5]: Multiplying the limits gives an explicit bound: n times one plus beta,
 
 ---
 
+## Chapter 6: Making it fast (about 6 minutes)
+
+V: Two bottleneck cards (n! orderings; descent steps proportional to the arrow counts), then the meaning of "polynomial".
+
+N[fast1]: Decidable is not the same as fast. Two things make the algorithm slow. It tries every ordering of the vertices, and there are n factorial of them. And the descent itself can take a number of steps proportional to the arrow counts, rather than to their number of digits. Polynomial time here means polynomial in n and in the number of digits of the largest arrow count. Recent work removes the first problem completely, and the second assuming one conjecture.
+
+V: The five-vertex quiver (a triangle with arrows 1, 2, 2 and a tail of two vertices). The vertices are placed on a circle in a candidate order; the triangle is traced along its arrows and wraps once. Then the count of classes, twelve.
+
+N[fast2]: First, the orderings. Theorem P: close up a seed order into a circle, and you get exactly the totally proper cyclic ordering of Fomin and Neville. In such an ordering, every chordless cycle of the quiver winds around exactly once if it is oriented, and zero times if it is not. So only orderings with those winding numbers can matter. If there are none, Neville's theorem already says no. The proof matches the companion matrix with the matrix in Neville's proof of total properness.
+
+N[fast3]: For example, in this quiver the only chordless cycle is the triangle. Place the vertices around a circle in a candidate order, follow the triangle along its arrows, and count how many times it wraps around. Here, once. Orders related by swapping neighbours that are not joined give the same companion, so what really matters is the orientation each order induces on the edges. Here there are twelve such classes. And one of them can be found in polynomial time, by solving a small system of equations over the rationals and a shortest-path problem.
+
+V: The underlying graph oriented by one class, with a sign badge at each vertex from the Perron vector. The edges between opposite signs flash and reverse; the new signs are all positive.
+
+N[fast4]: Twelve classes is still too many in general: a triangle with a tail of length t has three times two to the t of them. Here is the second new result. From the dominant eigenvector at any one class, solve one linear system with the companion to get a vector z, the Perron vector. Flipping a source into a sink multiplies its entry of z by minus rho, and leaves the other entries alone.
+
+N[fast5]: The Selection theorem says that if the quiver is mutation-acyclic, exactly one class passes the sign test, and it is the unique class whose Perron vector has all its entries of one sign. So read the signs at any class, and reverse every edge between vertices of opposite sign. That lands on the passing class in one step. In our example, starting from this class, four edges flip, and the new Perron vector is all positive.
+
+N[fast6]: Why is it true? Up to one common factor, the entries of z are the values of p on the dual basis of the c-vectors. By a theorem of Fu and Keller, that dual basis is minus the classes of the pieces of a cluster-tilting object. Measured far enough along the strip, every piece is regular or shifted, where p is negative, so all the entries share one sign. This needs no Theorem M, so whenever the rule fails, that is a new, independent certificate for no.
+
+V: The triangle with arrow counts k + 2, 2 and k. A step counter for the plain descent runs to k/2; one basis vector slides by the same vector each step. ACCEL jumps there in one move.
+
+N[fast7]: Selection costs only a polynomial amount of work: a characteristic polynomial, its largest root to enough precision, and a handful of signs. That leaves the descent at the one selected class. And the descent really can be slow. For the triangle with arrow counts k plus two, two, and k, every descent takes at least k over two steps. That matches the mutation distance, but it is linear in k, so it is exponential in the number of digits.
+
+N[fast8]: Watch where the time goes. One basis vector slides along by the same isotropic vector, one step at a time, like subtracting when you could divide. ACCEL, an accelerated descent, spots these stretches. A move that at least halves the heights is called thick, and there can only be logarithmically many of those. The rest come in thin runs, which are short unless the vectors sit inside an affine piece, such as a pair with pairing minus two, where the motion is periodic. There ACCEL jumps to the end in closed form, like a Euclidean division. On the triangle it needs one or two macro-steps for every k up to four hundred thousand.
+
+N[fast9]: In rank three this is a theorem: ACCEL reaches the end in at most 6 X squared plus 20 X plus 5 macro-steps, where X is the logarithm of the ratio between the largest starting height and the smallest simple-root height, and X is polynomial in the number of digits. In higher rank, a recursive version reduces everything to one statement about the numbers game of Mozes and Eriksson.
+
+V: A numbers game on three nodes with pairing minus three: two firings and it stops. Then an affine pair: about a thousand firings from height one million, collapsed into one jump. The conjecture card and the evidence.
+
+N[fast10]: Conjecture UG. Take r roots whose pairings form a symmetric generalized Cartan matrix, a height function, and a vector y. A firing reflects y in one root, when that lowers its height but keeps it positive. Played naively, the game can take exponentially many firings. The conjecture says that if you may jump through each affine piece in closed form, a number of steps polynomial in r, times the number of digits, always suffices. It is proved for two roots, which is what makes rank three polynomial. In six thousand random games it never needed more than about six times the number of digits, and in twenty five thousand descents ACCEL never needed more than 124 macro-steps, where the plain descent needed up to twelve thousand moves. These reduction results have not yet been independently checked.
+
+V: Four reasons with ticks, then the final statement in a box.
+
+N[fast11]: Why is the fast version still correct? Four reasons. Every macro-step of ACCEL is a composition of ordinary moves, so a yes still comes with a receipt that is checked exactly. An obtuse basis is still the set of simple roots of the chamber containing the target, so ACCEL ends exactly where the plain descent ends, in a slice chamber, by Theorem M. If the quiver is mutation-acyclic, the selected class passes its sign test, and its receipt appears at the end of the descent, so a no from the selected class alone is trustworthy. And the conjecture only bounds the running time: ACCEL never takes more macro-steps than the plain descent takes moves, so the proven step limits still apply, and every no would stay correct even if the conjecture failed.
+
+N[fast12]: The numbers stay small too: every vector met has coordinates with polynomially many digits, and so does the receipt, computed with repeated squaring. Putting it together: assuming Conjecture UG, and Theorem M for correctness, mutation-acyclicity can be decided in time polynomial in n and in the number of digits of the arrow counts. In practice, a triangle with a tail on eighteen vertices, with about a hundred thousand classes, is decided in two and a half seconds.
+
+---
+
 ## Chapter 6: Status and recap (about 1:30)
 
 V: A status table with colored tags.
@@ -311,11 +351,11 @@ V: A status table with colored tags.
 | Decidability with the explicit bound | Proved, given Theorem M |
 | Tests | Agrees with independently known answers on thousands of quivers in ranks 3 to 5 |
 
-N[stat1]: Before wrapping up, an honest status report, because these are fresh research notes. A yes is always correct: that rests only on published theorems of Speyer and Thomas, and of Nakanishi and Zelevinsky. Theorem M is new. A full proof is written, and an independent automated audit found no errors, but it has not been refereed. One spectral fact, that rho strictly dominates the other eigenvalues for quivers with cycles, still needs a reference. The lemma behind the fast variant is sketched. Decidability, with the explicit bound, holds given Theorem M. And on thousands of quivers in ranks three to five, the program agrees with independently known answers every time.
+N[stat1]: Before wrapping up, an honest status report, because these are fresh research notes. A yes is always correct: that rests only on published theorems of Speyer and Thomas, and of Nakanishi and Zelevinsky. Theorem M is new. A full proof is written, and an independent automated audit found no errors, but it has not been refereed. The spectral fact that rho strictly dominates the other eigenvalues is now traced to the literature, though one source has not been checked. The lemma behind the fast variant is now proved. Decidability holds given Theorem M. Theorem P and the Selection theorem are proved, the second without Theorem M. Polynomial time is proved in rank three, and for general n it rests on Conjecture UG. And on tens of thousands of quivers in ranks three to ten, the program agrees with independent checks every time.
 
-N[stat2]: And for completeness, the outside ingredients we took on trust: Speyer and Thomas's description of c-vectors, the Nakanishi-Zelevinsky formula, Kac's theorem that exceptional representations have real-root classes, the standard structure of the derived category, Serre duality and the Auslander-Reiten strip, the spectral facts about Coxeter transformations, de la Peña and Takane, Dyer and Deodhar, and Felikson, Shapiro and Tumarkin. The new ingredients, above all Theorem M, are proved in the notes, with the caveats in the table.
+N[stat2]: And for completeness, the outside ingredients we took on trust: Speyer and Thomas's description of c-vectors, the Nakanishi-Zelevinsky formula, Fu and Keller's cluster categories, Neville's and Fomin and Neville's work on cyclic orderings, Kac's theorem that exceptional representations have real-root classes, the standard structure of the derived category, Serre duality and the Auslander-Reiten strip, the spectral facts about Coxeter transformations, de la Peña and Takane, Dyer and Deodhar, and Felikson, Shapiro and Tumarkin. The new ingredients, above all Theorem M, are proved in the notes, with the caveats in the table.
 
-N[recap1]: To recap. The companion matrix of a quiver is an acyclic Euler form in disguise. The Coxeter element points the way, along its axis. Descending toward the axis lands in a slice, because of Theorem M. The slice hands you a receipt that anyone can check, so every yes is right. At the seed order the search always finds that receipt, so every no is right. And every loop has a computable limit, so the search always ends with one or the other.
+N[recap1]: To recap. The companion matrix of a quiver is an acyclic Euler form in disguise. The Coxeter element points the way, along its axis. Descending toward the axis lands in a slice, because of Theorem M. The slice hands you a receipt that anyone can check, so every yes is right. At the seed order the search always finds that receipt, so every no is right. Every loop has a computable limit, so the search always ends with one or the other. And with Theorem P, the Perron rule and an accelerated descent, it even runs in polynomial time, assuming Conjecture UG.
 
 V: The Fomin–Neville pair returns. Q prime shows YES. Q shows 24 orderings, each with a red cross.
 

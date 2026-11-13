@@ -22,4 +22,5 @@ class Chap2(_Card): num, title, question = '2', 'The receipt', 'How do you check
 class Chap3(_Card): num, title, question = '3', 'Finding the receipt', 'Where does the receipt come from?'
 class Chap4(_Card): num, title, question = '4', 'Why it never misses', 'Why can we trust a NO?'
 class Chap5(_Card): num, title, question = '5', 'Why it always halts', 'Why does the search always stop?'
-class Chap6(_Card): num, title, question = '6', 'Status and recap', 'What is proved, and what is not?'
+class Chap6(_Card): num, title, question = '6', 'Making it fast', 'Can it run in polynomial time?'
+class Chap7(_Card): num, title, question = '7', 'Status and recap', 'What is proved, and what is not?'

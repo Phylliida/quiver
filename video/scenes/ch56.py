@@ -131,23 +131,25 @@ class Status(Narrated):
         ttl = T('Status: what is proved, and what is not', 34).to_edge(UP, buff=0.4)
         self.play(FadeIn(ttl), run_time=0.7)
         data = [(['A YES is always correct'], ['proved, using Speyer–Thomas', 'and Nakanishi–Zelevinsky'], GOLD, 2.6),
-                (['Theorem M'], ['new: full proof written, audit found', 'no errors, not yet refereed'], PCOL, 9.0),
-                (['ρ strictly dominant', '(quivers with cycles)'], ['used; a reference is still needed'], NEG, 8.0),
-                (['lemma behind the fast variant'], ['sketched'], MUTED, 4.0),
-                (['decidability, explicit bound'], ['proved, given Theorem M'], GOLD, 4.5),
-                (['tests, ranks 3 to 5'], ['agrees with known answers', 'on thousands of quivers'], QCOL, 4.0)]
-        rows = VGroup(); DY = 0.98
-        y = 2.45
+                (['Theorem M'], ['new: full proof written, audit found', 'no errors, not yet refereed'], PCOL, 8.0),
+                (['ρ strictly dominant'], ['traced to the literature;', 'one source not checked'], QCOL, 5.5),
+                (['lemma behind the fast variant'], ['now proved (Fu–Keller)'], GOLD, 2.5),
+                (['decidability'], ['proved, given Theorem M'], GOLD, 2.5),
+                (['Theorem P, Selection'], ['proved (Selection without Theorem M)'], GOLD, 4.5),
+                (['polynomial time'], ['rank 3: proved; general n:', 'assuming Conjecture UG'], PCOL, 5.5),
+                (['tests, ranks 3 to 10'], ['agree with independent checks', 'on tens of thousands of quivers'], QCOL, 4.0)]
+        rows = VGroup(); DY = 0.76
+        y = 2.65
         for claim, status, col, w in data:
-            c = VGroup(*[T(s_, 24, INK) for s_ in claim]).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+            c = VGroup(*[T(s_, 23, INK) for s_ in claim]).arrange(DOWN, aligned_edge=LEFT, buff=0.04)
             dot = Dot(radius=0.09, color=col)
-            st = VGroup(*[T(s_, 23, col) for s_ in status]).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+            st = VGroup(*[T(s_, 21, col) for s_ in status]).arrange(DOWN, aligned_edge=LEFT, buff=0.04)
             c.move_to([0, y, 0]).align_to([-6.4, 0, 0], LEFT)
             dot.move_to([-0.5, y, 0])
             st.move_to([0, y, 0]).align_to([-0.15, 0, 0], LEFT)
             rows.add(VGroup(c, dot, st)); y -= DY
-        lines = VGroup(*[Line([-6.4, 2.45 - DY * k + DY / 2, 0], [6.6, 2.45 - DY * k + DY / 2, 0], color=WALL,
-                              stroke_width=1, stroke_opacity=0.5) for k in range(1, 6)])
+        lines = VGroup(*[Line([-6.4, 2.65 - DY * k + DY / 2, 0], [6.6, 2.65 - DY * k + DY / 2, 0], color=WALL,
+                              stroke_width=1, stroke_opacity=0.5) for k in range(1, 8)])
         self.play(FadeIn(lines), run_time=0.5)
         for r, (_, _, _, w) in zip(rows, data):
             self.play(FadeIn(r, shift=0.1 * RIGHT), run_time=0.6)
@@ -157,13 +159,14 @@ class Status(Narrated):
         end = self.say('stat2')
         self.play(FadeOut(VGroup(rows, lines)), run_time=0.5)
         sub = T('Outside ingredients, taken on trust', 30, GOLD).next_to(ttl, DOWN, buff=0.45)
-        names = ['Speyer–Thomas: c-vectors', 'Nakanishi–Zelevinsky formula', 'Kac: exceptional ⇒ real root',
-                 'derived category (Happel)', 'Serre duality, AR strip', 'Coxeter spectral facts',
-                 'de la Peña–Takane', 'Dyer–Deodhar', 'Felikson–Shapiro–Tumarkin']
-        grid = VGroup(*[T('• ' + n_, 24) for n_ in names]).arrange_in_grid(rows=5, cols=2, col_alignments='ll', buff=(0.9, 0.28))
+        names = ['Speyer–Thomas: c-vectors', 'Nakanishi–Zelevinsky formula', 'Fu–Keller: cluster categories',
+                 'Neville; Fomin–Neville: cyclic orderings', 'Kac: exceptional ⇒ real root', 'derived category (Happel)',
+                 'Serre duality, AR strip', 'Coxeter spectral facts', 'de la Peña–Takane', 'Dyer–Deodhar',
+                 'Felikson–Shapiro–Tumarkin']
+        grid = VGroup(*[T('• ' + n_, 23) for n_ in names]).arrange_in_grid(rows=6, cols=2, col_alignments='ll', buff=(0.8, 0.24))
         grid.next_to(sub, DOWN, buff=0.45)
         self.play(FadeIn(sub), run_time=0.6)
-        self.play(LaggedStart(*[FadeIn(g) for g in grid], lag_ratio=0.25), run_time=10.0)
+        self.play(LaggedStart(*[FadeIn(g) for g in grid], lag_ratio=0.25), run_time=13.0)
         newi = T('new ingredients (Theorem M, …): proved in the notes, with the caveats above', 24, PCOL).to_edge(DOWN, buff=0.6)
         self.play(FadeIn(newi), run_time=0.7)
         self.until(end, extra=0.3)
@@ -182,8 +185,9 @@ class Recap(Narrated):
             T('4.  The slice gives a receipt anyone can check:  every YES is right.', 26),
             T('5.  At the seed order the receipt is always found:  every NO is right.', 26),
             T('6.  Every loop has a computable limit:  it always ends with YES or NO.', 26),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.2)
-        waits = [3.2, 3.0, 3.8, 4.5, 4.0, 3.5]
+            T('7.  Theorem P + Perron rule + ACCEL:  polynomial time, assuming Conjecture UG.', 26, PCOL),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(DOWN * 0.2)
+        waits = [3.2, 3.0, 3.8, 4.5, 4.0, 3.5, 3.0]
         for p, w in zip(pts, waits):
             self.play(FadeIn(p, shift=0.12 * RIGHT), run_time=0.6)
             self.wait(w)
