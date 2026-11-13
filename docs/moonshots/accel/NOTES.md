@@ -239,7 +239,7 @@ polynomial decision via the descent (BBH already gives one); for n >= 4 it is po
 | e8_exact.py -> out/e8_e1.jsonl, e8_e2.jsonl (exact) | 1989 instances, 25420 descents at O+, n=3..10: all obtuse, triangular, certified; max 124 macro-steps (n=10) vs <= 12277 equivalent moves |
 | v1_validate.py -> out/v1_*.jsonl (exact solver) | decide() with ACCEL descents: 619 cached quivers, 0 disagreements, 0 fallbacks (also with the spectral path forced: 269 YES by certificates at O+) |
 | v2_deep.py -> out/v2_deep.jsonl (exact solver) | 311 deep-cusp YES inputs (n=3..10, L <= 6177), spectral path forced: both YES; time mean 9.8 s -> 1.2 s, max 94 s -> 13 s |
-| t1..t8 (scratch) | (2,k,k+2): ACCEL 1-2 macro-steps for k <= 4e5 (exact), = greedy end for k <= 400 |
+| t1..t9 (scratch) | (2,k,k+2): ACCEL 1-2 macro-steps for k <= 4e5 (exact), = greedy end for k <= 400; outside-vector state (pi1, pi2, t^k pi3), k = 5..320: exact greedy exactly 2k steps, ACCEL 4 macro-steps, same end |
 
 ### What is needed next
 1. Prove UG for rank-3 reflection subgroups (hyperbolic triangle groups with A~1 cusps, A~2): gives rank 4.
@@ -249,6 +249,15 @@ polynomial decision via the descent (BBH already gives one); for n >= 4 it is po
 3. Exact ACCEL-R with general affine completions (float prototype accelr.py exists).
 4. Compute the certifying exponent m at O+ directly from the breakpoints of G(O+) (polynomial), instead of the
    m = 0..400 loop.
+5. Induction on rank (promising, not done): the reduction of y modulo W_S is the chamber-location problem in the
+   rank-r system W_S for the integer functional -(y, .) (lexicographically refined by phi), starting from the
+   simple system S, i.e. a descent problem of rank r with X' <= X (pairings are integers >= 1 in absolute value).
+   If the last positive point of a case-1 reduction could also be found by a rank-r descent (or by bisection along a
+   compressed reduced word produced by it), UG_r would follow from the rank-r theorem, giving by induction
+   (n^2 X)^{O(n)} macro-steps: polynomial in log beta for every fixed n. The obstruction is exactly that case-1
+   segment: when the W_S-dominant element y_dom has negative height, the full reduction overshoots and |h| grows.
+   (If some right descent sigma of the reducing element has h(s_sigma y_dom) > 0, z = s_sigma y_dom is such a point:
+   reachable by case-1 firings and followed by a thick case-2 move.)
 
 ### Integration proposal (mutation_acyclic.py; not applied, per the rules)
 1. Copy accel_gen (code/accel_solver.py) with its helpers from code/xalgn.py (XState, floor_ratio, first_fail,
