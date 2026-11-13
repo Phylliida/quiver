@@ -1,5 +1,4 @@
-import QuiverMutation.Wiggle
-import QuiverMutation.SmallSeed
+import QuiverMutation.SevenCycles
 
 /-!
 # Proper cyclic orders (writeup §7: Theorem P, Corollary `Lambda`, Proposition `anyclass`)
@@ -7,10 +6,10 @@ import QuiverMutation.SmallSeed
 The definitions (chordless cycles, winding numbers, `Λ(B)`) and the theorem `fn_wiggle`
 ([FN, Thm 2.14], proved there) are in `Wiggle.lean`.
 
-One literature axiom, `neville_fn`: for a seed `t` of an acyclic `Q₀`, some linear order in which
-Neville's `U_t = (A_t - B_t)/2 = C_tᵀ U₀ C_t` is unitriangular lies in `Λ(B^t)` ([Ne, Lemma 5.8
-and the proof of Thm 1.1]: the closure of such an order is totally proper; [FN, Cor 14.10]:
-chordless cycles of totally proper COQs have winding numbers `±1`/`0`).
+`neville_fn` (formerly a literature axiom, now the theorem in `SevenCycles.lean`): for a seed `t` of
+an acyclic `Q₀`, some linear order in which Neville's `U_t = (A_t - B_t)/2 = C_tᵀ U₀ C_t` is
+unitriangular lies in `Λ(B^t)` ([Ne, Thm 1.1] with [FN, Cor 14.10]). It is proved by Seven's
+argument on chordless cycles with signs kept, from `seedOrder` (`speyerThomas`, `igusaSchiffler`).
 
 Proved from it: **Theorem P** (corollary form: every order making `U_t` unitriangular, in
 particular every seed order, lies in `Λ(B^t)`), using that equal vertex-indexed companions give equal
@@ -26,13 +25,6 @@ namespace QuiverMutation
 open Matrix
 
 variable {n : ℕ}
-
-/-- **Neville + Fomin–Neville** ([Ne, Lemma 5.8, proof of Thm 1.1], [FN, Cor 14.10]): for a seed
-of an acyclic quiver, some order making `U_t = C_tᵀ U₀ C_t` unitriangular lies in `Λ(B^t)`. -/
-axiom neville_fn {n : ℕ} (Q0 : Mat n) (hskew : IsSkew Q0) (hup : UpperLabelled Q0)
-    (ks : List (Fin n)) : ∃ o : Equiv.Perm (Fin n),
-      (∀ a b, bil (companion Q0) ((seedOf Q0 ks).cvec (o a)) ((seedOf Q0 ks).cvec (o b)) =
-        companionAt (seedOf Q0 ks).B o a b) ∧ InLambda (seedOf Q0 ks).B o
 
 /-- Winding numbers depend only on the relative order of joined vertices. -/
 lemma wind_congr {B : Mat n} (hB : IsSkew B) {o o' : Equiv.Perm (Fin n)}

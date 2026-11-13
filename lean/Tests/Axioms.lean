@@ -88,3 +88,6 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.gnon_iff_gnonI
 #print axioms QuiverMutation.chain
 #print axioms QuiverMutation.exists_normPair'
+#print axioms QuiverMutation.neville_fn
+#print axioms QuiverMutation.cntA_chordless
+#print axioms QuiverMutation.thmP

@@ -1654,3 +1654,9 @@ Proof sketch (all steps checked once; needs careful write-up):
 - ChainFull.lean written (lamV, GNonI, stOk_congr, gnonI_congr, gnonI_iff_frame, gnon_iff_gnonI, exists_normPair, chain, exists_normPair'). Building.
 - ChainFull BUILT. Adding imports + #print axioms, full build.
 - Docs updated (PROGRESS thm:chain P, README). Committing. NEXT: neville_fn — check whether Seven's A-matrix facts follow from speyerThomas/Lemma D.
+- SEVEN CHECK (2026-11-13): Seven arXiv:1201.4270 proofs use only c-vectors = sign-coherent real roots (ST+Kac) + elementary mutation combinatorics => follow from speyerThomas. SHORTCUT found: wind_o(C) in seed order = signed count of A_t-positive edges (a_vw>0 iff arrow backward in o); Seven-style reduction (mutate at interior vertex of chordless cycle: C' = C-{v}, [A'_uw>0]=[A_uv>0]+[A_vw>0], traversal preserved; source-mutation case preserves signed count) down to triangles; triangles via red/green (StOk) + quasi-Cartan at mu_k t. => proves InLambda(seed order) directly, removing neville_fn without Neville §5 / FN 14.10. Checking Lean infrastructure (seedOrder StOk, cvec mutation, IsChordlessCycle).
+- Numeric check: signed A-positive count on chordless cycles = expected: 10061 cycles, 0 bad. Writing SevenCycles.lean.
+- SevenCycles.lean part1 written (aT, aT_order red/green, mutation formulas, edge_unchanged, reduce_core, triangle_core). Building.
+- SevenCycles part1 BUILT. Writing part2 (source_core, edgeT/cntA/expV, shifts, reduce_last, source_last, triangle, main induction).
+- SevenCycles part2a BUILT (source_core, edgeT/cntA/expV, shifts, index lemmas). Writing 2b (reduce_last, source_last, triangle, main induction, neville_fn theorem).
+- SevenCycles BUILT: neville_fn THEOREM (axioms: speyerThomas, igusaSchiffler). Removing axiom from ProperOrders, full build.
