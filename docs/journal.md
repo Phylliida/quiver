@@ -1740,3 +1740,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - 2026-11-13: AccelSteps done (ac4115b, axiom-free). Now: PROGRESS.md thm:accelr row + memory update.
 - 2026-11-13 USER: 'sure' -> prove every complete small-step run assembles into Call (CPS invariant Inv: [] => ∃ Call univ Γi Γ; loop I => ∀ Call I Γ Γe → Inv Γe rest; red I y Γ0 => ∃ Γ1, Call (I.erase y) Γ0 Γ1 ∧ RTG Fire Γ1 Γ ∧ ep-facts ∧ ∀ Call I Γ0 Γe → Inv Γe rest), then accelr count with U = 1.
 - 2026-11-13: run_call + run_count done (axiom-free, full build OK). Committing.
+- 2026-11-13 USER: finite bound on total steps? Plan: Run gets counters f (firings), N (all steps); run_len N+len+reds = τ+f+3ε+1; run_fire f·hmin ≤ Σh(init)-Σh(c); extend (Acc+progress: every run prefix extends to a complete run, counts grow); run_steps: N ≤ nX + n(H0-hmin)/hmin + 3(n-1)(nX+1) + 1.
+- 2026-11-13: run_steps done (axiom-free, full build OK).
