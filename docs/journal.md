@@ -1737,3 +1737,4 @@ Proof sketch (all steps checked once; needs careful write-up):
   Rank = toLex (meas Γ, V), V = Σ wt, wt(loop I) = 3^|I|, wt(red I y Γ0) = 0 if Γ0 = Γ else 2·3^|I|. Fresh finish impossible (no_trivial_finish).
   Theorems: step_good, rank_lt, no_infinite_run, progress, final (empty stack ⇒ ¬pos univ ⇒ Pi via Dyer; botSet invariant).
 - 2026-11-13: writing lean/QuiverMutation/AccelSteps.lean (first draft, wt(loop I)=|I|+1, fresh red 0, stale red |I|+2). Usage limit hit; draft may need fixes.
+- 2026-11-13: AccelSteps done (ac4115b, axiom-free). Now: PROGRESS.md thm:accelr row + memory update.
