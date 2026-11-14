@@ -1728,3 +1728,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - AccelRun part A BUILT: fire_valid, macro_valid (division: chain_two, column ops, gen via chain conjugation). Next part B: RedR, maximal plays, U1, U2.
 - Writing AccelRun part B: Stuck, AffRun (Ã1 run), MacroR, RedR (⇒ red), steps_snoc/play_steps/play_tg, fire_drop, exists_maxplay (induction on N with h < N hmin), tpos_of_stuck, red_one, seq_bound (a=0: L≤2, a=1: L≤3, a≥3: min/doubling), play_two_seq (nodes alternate, V_{t+2}=aV_{t+1}-V_t), red_two.
 - AccelRun part B BUILT: RedR/MacroR/AffRun, exists_maxplay, tpos_of_stuck, red_one (U1=1), seq_bound, play_two, red_two (U2 ≤ 2X+3). Next part C: termination + end = Pi.
+- Writing AccelRun part C: measure μ = Σ_i #{v ∈ F : h v < h(Γ i)} (F = roots of P with h ≤ H0, finite), accel_exists (strong induction on |I| then μ; episode progress via F2/top as in consecutive), accel_end (Dyer), accel_run.
+- AccelRun part C BUILT: accel_exists (termination), accel_end (Pi via Dyer), accel_run. All axiom-free. Full build OK. Writeup §8.7 macro-firing definition fixed; PROGRESS thm:accelr row updated. Committing.

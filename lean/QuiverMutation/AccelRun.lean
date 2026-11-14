@@ -600,6 +600,248 @@ theorem red_two (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ �
 
 end Red
 
+/-! ### Termination and the end of ACCEL-R -/
+
+section Term
+
+variable {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ) {w0 : Mat n}
+  (hw0 : IsW (cartan B) w0) (hP : PosSys B φ = WPos B w0) {hmin : ℝ} (hm : 0 < hmin)
+  (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (H0 : ℝ)
+
+omit hB hgen in
+include hw0 hP in
+lemma finite_low : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite := by
+  refine finite_posSys_le (w := w0) (fun i => ?_) hP H0
+  have : w0 *ᵥ simple i ∈ PosSys B φ := by
+    rw [hP]; exact ⟨simple i, ⟨.simple i, fun j => by simp [simple, Pi.single_apply]; split_ifs <;> norm_num⟩, rfl⟩
+  exact this.2
+
+/-- The number of roots of `P` of height `≤ H₀` below a given height. -/
+noncomputable def cnt (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) (t : ℝ) : ℕ :=
+  (hF.toFinset.filter fun v => ev φ v < t).card
+
+/-- The measure: `Σ_i cnt (h(γ_i))`. -/
+noncomputable def meas (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) (Γ : St B φ) : ℕ :=
+  ∑ i, cnt H0 hF (ev φ (Γ.1 i))
+
+omit hB hgen in
+lemma cnt_mono (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) {t t' : ℝ} (h : t ≤ t') :
+    cnt H0 hF t ≤ cnt H0 hF t' :=
+  Finset.card_le_card fun v hv => by
+    simp only [Finset.mem_filter] at hv ⊢; exact ⟨hv.1, hv.2.trans_le h⟩
+
+omit hB hgen in
+lemma cnt_strict (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) {v : Vec n}
+    (hv : v ∈ PosSys B φ) (hvH : ev φ v ≤ H0) {t : ℝ} (h : ev φ v < t) :
+    cnt H0 hF (ev φ v) < cnt H0 hF t := by
+  refine Finset.card_lt_card ⟨fun u hu => ?_, fun hsub => ?_⟩
+  · simp only [Finset.mem_filter] at hu ⊢; exact ⟨hu.1, hu.2.trans h⟩
+  · have hmem : v ∈ hF.toFinset.filter fun u => ev φ u < t := by
+      simp only [Finset.mem_filter, Set.Finite.mem_toFinset, Set.mem_setOf_eq]; exact ⟨⟨hv, hvH⟩, h⟩
+    have := hsub hmem
+    simp only [Finset.mem_filter] at this
+    exact lt_irrefl _ this.2
+
+omit hB hgen in
+lemma meas_le (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) {Γ Γ' : St B φ}
+    (h : ∀ k, ev φ (Γ'.1 k) ≤ ev φ (Γ.1 k)) : meas H0 hF Γ' ≤ meas H0 hF Γ :=
+  Finset.sum_le_sum fun k _ => cnt_mono H0 hF (h k)
+
+omit hB hgen in
+lemma meas_lt (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) {Γ Γ' : St B φ}
+    (h : ∀ k, ev φ (Γ'.1 k) ≤ ev φ (Γ.1 k)) (hH : ∀ k, ev φ (Γ.1 k) ≤ H0) {j : Fin n}
+    (hj : ev φ (Γ'.1 j) < ev φ (Γ.1 j)) : meas H0 hF Γ' < meas H0 hF Γ :=
+  Finset.sum_lt_sum (fun k _ => cnt_mono H0 hF (h k)) ⟨j, Finset.mem_univ _,
+    cnt_strict H0 hF (Γ'.2.pos j) ((h j).trans (hH j)) hj⟩
+
+include hB hgen hw0 hP hm hmle
+
+/-- **ACCEL-R terminates**: from every valid state, a call on any index set has a complete run
+(reductions by maximal plays, counted as one macro-firing each). Moreover the run either does
+nothing or lowers the measure. -/
+theorem accel_exists (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
+    ∀ (I : Finset (Fin n)) (Γ : St B φ), (∀ i, ev φ (Γ.1 i) ≤ H0) →
+      ∃ (Γ' : St B φ) (c t d : ℕ) (s : Bool), Call (sys B φ) (fun _ => 1) I Γ Γ' c t d s ∧
+        (Γ' = Γ ∨ meas H0 hF Γ' < meas H0 hF Γ) := by
+  have hS := isCartanLike_cartan hB
+  intro I
+  induction hI : I.card using Nat.strong_induction_on generalizing I with
+  | _ m ihI =>
+  intro Γ
+  induction hN : meas H0 hF Γ using Nat.strong_induction_on generalizing Γ with
+  | _ N ihN =>
+  intro hH
+  by_cases hpos : (sys B φ).pos I Γ
+  swap
+  · exact ⟨Γ, 0, 0, 0, false, .done hpos, Or.inl rfl⟩
+  by_cases hth : (sys B φ).hasThick I Γ
+  · obtain ⟨i, hi, j, hj, hpp, ht⟩ := hth
+    set Γ1 : St B φ := ⟨_, macro_valid hB hgen Γ.2 hpp ht⟩
+    obtain ⟨hij, hα, hlt⟩ := hpp
+    have hne : Γ.1 i ≠ Γ.1 j := ne_of_unimod Γ.2.unimod hij
+    have hα' : 0 < bil (cartan B) (Γ.1 j) (Γ.1 i) := by rw [bil_comm hS]; exact hα
+    obtain ⟨m1, m2⟩ := macro_le hB hgen hw0 hP (Γ.2.pos i) (Γ.2.pos j) hne hα' hlt
+    have hi1 : Γ1.1 i = (macroNew B φ (Γ.1 i) (Γ.1 j)).1 := by
+      show Function.update (Function.update Γ.1 i _) j _ i = _
+      rw [Function.update_of_ne hij, Function.update_self]
+    have hj1 : Γ1.1 j = (macroNew B φ (Γ.1 i) (Γ.1 j)).2 := by
+      show Function.update (Function.update Γ.1 i _) j _ j = _
+      rw [Function.update_self]
+    have hk1 : ∀ k, k ≠ i → k ≠ j → Γ1.1 k = Γ.1 k := fun k hki hkj => by
+      show Function.update (Function.update Γ.1 i _) j _ k = _
+      rw [Function.update_of_ne hkj, Function.update_of_ne hki]
+    have hle1 : ∀ k, ev φ (Γ1.1 k) ≤ ev φ (Γ.1 k) := fun k => by
+      by_cases hkj : k = j
+      · subst hkj; rw [hj1]; exact m2
+      by_cases hki : k = i
+      · subst hki; rw [hi1]; exact m1
+      rw [hk1 k hki hkj]
+    have hlt1 : meas H0 hF Γ1 < meas H0 hF Γ := by
+      by_cases hs : ev φ (Γ1.1 j) < ev φ (Γ.1 j)
+      · exact meas_lt H0 hF hle1 hH hs
+      · have hs' : ev φ (Γ1.1 i) < ev φ (Γ.1 i) := by
+          by_contra hc
+          have e1 : ev φ (Γ1.1 i) = ev φ (Γ.1 i) := le_antisymm (hle1 i) (not_lt.1 hc)
+          have e2 : ev φ (Γ1.1 j) = ev φ (Γ.1 j) := le_antisymm (hle1 j) (not_lt.1 hs)
+          unfold IsThick at ht
+          rw [← hi1, ← hj1, e1, e2] at ht
+          have := mul_pos (Γ.2.pos i).2 (Γ.2.pos j).2
+          linarith
+        exact meas_lt H0 hF hle1 hH hs'
+    obtain ⟨Γ', c, t, d, s, hrun, -⟩ := ihN _ (hN ▸ hlt1) Γ1 rfl
+      (fun k => (hle1 k).trans (hH k))
+    have hthick : (sys B φ).thick I Γ Γ1 := ⟨i, hi, j, hj, ⟨hij, hα, hlt⟩, ht, rfl⟩
+    refine ⟨Γ', c + 1, t + 1, d, false, .thick hthick hrun, Or.inr ?_⟩
+    exact lt_of_le_of_lt (meas_le H0 hF (call_frame hB hgen hw0 hP hrun).2) (hN ▸ hlt1)
+  · -- an episode
+    have hIne : I.Nonempty := by obtain ⟨i, hi, -⟩ := hpos; exact ⟨i, hi⟩
+    obtain ⟨y, hy, htop⟩ := Finset.exists_max_image I (fun k => ev φ (Γ.1 k)) hIne
+    have hcard : 2 ≤ I.card := by
+      obtain ⟨i, hi, j, hj, hij, -⟩ := hpos
+      exact Finset.one_lt_card.2 ⟨i, hi, j, hj, hij⟩
+    have hlt : (I.erase y).card < m := by rw [Finset.card_erase_of_mem hy]; omega
+    obtain ⟨Γ1, c1, t1, d1, s1, hsub, hprog⟩ := ihI _ hlt (I.erase y) rfl Γ hH
+    obtain ⟨hfr1, hle1⟩ := call_frame hB hgen hw0 hP hsub
+    have hH1 : ∀ k, ev φ (Γ1.1 k) ≤ H0 := fun k => (hle1 k).trans (hH k)
+    have hyS : y ∉ I.erase y := Finset.notMem_erase y I
+    obtain ⟨Lp, g, hg0, hplay, hst⟩ := exists_maxplay hm hmle (I.erase y) y Γ1
+    have hT := tpos_of_stuck hB hgen hyS hst
+    -- the play changes only `y` and never raises heights
+    have hgfr : ∀ t, t ≤ Lp → (∀ k, k ≠ y → (g t).1 k = Γ1.1 k) ∧ ev φ ((g t).1 y) ≤ ev φ (Γ1.1 y) := by
+      intro t
+      induction t with
+      | zero => intro _; rw [hg0]; exact ⟨fun _ _ => rfl, le_rfl⟩
+      | succ t ih =>
+        intro ht
+        obtain ⟨f1, f2⟩ := fire_frame (hplay t (by omega))
+        obtain ⟨g1, g2⟩ := ih (by omega)
+        exact ⟨fun k hk => (f1 k hk).trans (g1 k hk), f2.trans g2⟩
+    set Γ2 := g Lp
+    have hle2 : ∀ k, ev φ (Γ2.1 k) ≤ ev φ (Γ1.1 k) := fun k => by
+      by_cases hk : k = y
+      · subst hk; exact (hgfr Lp le_rfl).2
+      · rw [(hgfr Lp le_rfl).1 k hk]
+    have hH2 : ∀ k, ev φ (Γ2.1 k) ≤ H0 := fun k => (hle2 k).trans (hH1 k)
+    set kk : ℕ := if Lp = 0 then 0 else 1
+    have hred : (sys B φ).red (I.erase y) y Γ1 Γ2 kk := by
+      refine ⟨?_, hT⟩
+      by_cases hL : Lp = 0
+      · simp only [kk, if_pos hL]
+        have : Γ2 = Γ1 := by simp only [Γ2, hL, hg0]
+        rw [this]; exact .zero _
+      · simp only [kk, if_neg hL]
+        have := play_tg Lp (by omega) hplay
+        rw [hg0] at this
+        exact .succ this (.zero _)
+    have hkk : kk ≤ 1 := by simp only [kk]; split_ifs <;> omega
+    -- progress
+    have hprog2 : meas H0 hF Γ2 < meas H0 hF Γ := by
+      rcases hprog with he | hlt1
+      · by_cases hL : Lp = 0
+        · exfalso
+          have hΓ2 : Γ2 = Γ := by simp only [Γ2, hL, hg0, he]
+          have hst' : Stuck (I.erase y) y Γ := by rw [← hΓ2]; simpa [Γ2, hL] using hst
+          have hdone := hsub.end_done
+          rw [he] at hdone
+          obtain ⟨σ, hσ, hpσ⟩ : ∃ σ ∈ I.erase y, 0 < bil (cartan B) (Γ.1 y) (Γ.1 σ) := by
+            obtain ⟨i, hi, j, hj, hij, hp⟩ := hpos
+            by_cases hiy : i = y
+            · subst hiy; exact ⟨j, Finset.mem_erase.2 ⟨Ne.symm hij, hj⟩, hp⟩
+            by_cases hjy : j = y
+            · subst hjy; exact ⟨i, Finset.mem_erase.2 ⟨hiy, hi⟩, by rw [bil_comm hS]; exact hp⟩
+            exact absurd ⟨i, Finset.mem_erase.2 ⟨hiy, hi⟩, j, Finset.mem_erase.2 ⟨hjy, hj⟩, hij, hp⟩
+              hdone
+          have hσy : σ ≠ y := (Finset.mem_erase.1 hσ).1
+          have hσI : σ ∈ I := (Finset.mem_erase.1 hσ).2
+          have hge : ev φ (Γ.1 y) ≤ (bil (cartan B) (Γ.1 y) (Γ.1 σ) : ℝ) * ev φ (Γ.1 σ) := by
+            by_contra hc; push Not at hc
+            exact hst' _ (fire_exists hB hgen hσ hσy hpσ hc)
+          have hz := Γ.2.pos σ
+          have hx := Γ.2.pos y
+          have hxz : Γ.1 y ≠ Γ.1 σ := ne_of_unimod Γ.2.unimod (Ne.symm hσy)
+          have hne := heights_ne hB hw0 hP hgen hz hx (Ne.symm hxz) hpσ
+          have hsl : ev φ (Γ.1 σ) < ev φ (Γ.1 y) := lt_of_le_of_ne (htop σ hσI) hne
+          have hroot : IsRealRoot (cartan B) (Γ.1 y - bil (cartan B) (Γ.1 y) (Γ.1 σ) • Γ.1 σ) := by
+            have := (hz.1.reflMat_isW hS).isRealRoot hx.1
+            rwa [reflMat_mulVec, bil_comm hS] at this
+          have hev : ev φ (Γ.1 y - bil (cartan B) (Γ.1 y) (Γ.1 σ) • Γ.1 σ) =
+              ev φ (Γ.1 y) - bil (cartan B) (Γ.1 y) (Γ.1 σ) * ev φ (Γ.1 σ) := by
+            simp only [sub_eq_add_neg, ev_add, ev_neg, ev_smul]
+          have hneg : ev φ (Γ.1 y) - bil (cartan B) (Γ.1 y) (Γ.1 σ) * ev φ (Γ.1 σ) < 0 := by
+            have h0 := hgen _ hroot
+            rw [hev] at h0
+            exact lt_of_le_of_ne (by linarith) h0
+          have hp' : 0 < bil (cartan B) (Γ.1 σ) (Γ.1 y) := by rw [bil_comm hS]; exact hpσ
+          exact hth ⟨σ, hσI, y, hy, ⟨hσy, hp', hsl⟩,
+            thick_of_case2 hB hgen hw0 hP hz hx (Ne.symm hxz) hpσ hsl hneg⟩
+        · have hstrict : ev φ (Γ2.1 y) < ev φ (Γ1.1 y) := by
+            have h1 := fire_drop hmle (hplay 0 (by omega))
+            rw [hg0] at h1
+            have h2 := (hgfr Lp le_rfl).2
+            have h3 : ev φ (Γ2.1 y) ≤ ev φ ((g 1).1 y) := by
+              obtain ⟨-, h⟩ : (∀ k, k ≠ y → (g Lp).1 k = (g 1).1 k) ∧
+                  ev φ ((g Lp).1 y) ≤ ev φ ((g 1).1 y) := by
+                have key : ∀ t, 1 ≤ t → t ≤ Lp → (∀ k, k ≠ y → (g t).1 k = (g 1).1 k) ∧
+                    ev φ ((g t).1 y) ≤ ev φ ((g 1).1 y) := by
+                  intro t ht1 htL
+                  induction t, ht1 using Nat.le_induction with
+                  | base => exact ⟨fun _ _ => rfl, le_rfl⟩
+                  | succ t ht ih =>
+                    obtain ⟨f1, f2⟩ := fire_frame (hplay t (by omega))
+                    obtain ⟨g1, g2⟩ := ih (by omega)
+                    exact ⟨fun k hk => (f1 k hk).trans (g1 k hk), f2.trans g2⟩
+                exact key Lp (by omega) le_rfl
+              exact h
+            linarith
+          rw [he] at hstrict hle2
+          exact meas_lt H0 hF hle2 hH hstrict
+      · exact lt_of_le_of_lt (meas_le H0 hF hle2) hlt1
+    obtain ⟨Γ3, c2, t2, d2, s2, hrest, -⟩ := ihN _ (hN ▸ hprog2) Γ2 rfl hH2
+    refine ⟨Γ3, c1 + kk + c2, t1 + t2, d1 + d2 + if s2 then 1 else 0, true,
+      .episode hpos hth htop hy hcard hsub hred (by simpa using hkk) hrest, Or.inr ?_⟩
+    exact lt_of_le_of_lt (meas_le H0 hF (call_frame hB hgen hw0 hP hrest).2) (hN ▸ hprog2)
+
+omit hgen hm hmle in
+/-- **The end of ACCEL-R is `Π_φ`.** -/
+theorem accel_end {U : ℕ → ℕ} {Γ Γ' : St B φ} {c t d : ℕ} {s : Bool}
+    (h : Call (sys B φ) U Finset.univ Γ Γ' c t d s) :
+    ∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i) := by
+  have hdone := h.end_done
+  refine dyer_simple_system hB hw0 Γ'.1 (fun i => (Γ'.2.pos i).1)
+    (fun i => hP ▸ Γ'.2.pos i) (fun i j hij => ?_) Γ'.2.gen Γ'.2.unimod
+  by_contra hc; push Not at hc
+  exact hdone ⟨i, Finset.mem_univ _, j, Finset.mem_univ _, hij, hc⟩
+
+/-- **ACCEL-R runs to completion and ends at `Π_φ`.** -/
+theorem accel_run (Γ : St B φ) (hH : ∀ i, ev φ (Γ.1 i) ≤ H0) :
+    ∃ (Γ' : St B φ) (c t d : ℕ) (s : Bool), Call (sys B φ) (fun _ => 1) Finset.univ Γ Γ' c t d s ∧
+      ∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i) := by
+  obtain ⟨Γ', c, t, d, s, h, -⟩ := accel_exists hB hgen hw0 hP hm hmle H0
+    (finite_low hw0 hP H0) Finset.univ Γ hH
+  exact ⟨Γ', c, t, d, s, h, accel_end hB hw0 hP h⟩
+
+end Term
+
 end Accel
 
 end QuiverMutation
