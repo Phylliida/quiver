@@ -13,6 +13,8 @@ small certificates (`wild_small`, with the least window).
 
 * `decideMA'_iff`: `decideMA' B = true ↔ MutationAcyclic B` (same literature axioms as
   `decideMA_iff`).
+* `decideMA'_search_le`: at most `(n + β + 2)^{12(n+3)⁶}` pairs of a quiver and a candidate
+  certificate are examined (no axioms).
 -/
 
 namespace QuiverMutation
@@ -341,6 +343,172 @@ lemma exists_seq_of_mem_reach {K : ℕ} {B M : Mat n} (h : M ∈ reach K B) :
 lemma card_reach_le (K : ℕ) (B : Mat n) : (reach K B).card ≤ (2 * K + 1) ^ (n * n) + 1 :=
   (Finset.card_le_card (iter_sub K B _)).trans (card_insert_matBox_le K B)
 
+/-! ### The size of the search
+
+With `q = n + β + 2`: every constant of the wild bound is at most `q^{O(n³)}` (`P = (n+3)³`);
+evaluated at the slice weight `T = wT n β ≤ q^{n+2}` it is at most `q^{O(n⁴)}`. So
+`certBound' n β ≤ q^{5(n+3)⁴}` (`certBound'_le`), and the whole search examines at most
+`q^{12(n+3)⁶}` pairs of a quiver and a certificate (`searchSize_le`). -/
+
+section Size
+
+private lemma szMul {q x y a c : ℕ} (hx : x ≤ q ^ a) (hy : y ≤ q ^ c) : x * y ≤ q ^ (a + c) := by
+  rw [pow_add]; exact Nat.mul_le_mul hx hy
+
+private lemma szPow {q x a : ℕ} (hx : x ≤ q ^ a) (k : ℕ) : x ^ k ≤ q ^ (a * k) := by
+  rw [pow_mul]; exact Nat.pow_le_pow_left hx k
+
+private lemma szOne {q : ℕ} (hq : 2 ≤ q) (a : ℕ) : 1 ≤ q ^ a := Nat.one_le_pow _ _ (by omega)
+
+private lemma szMono {q a c x : ℕ} (hq : 2 ≤ q) (hx : x ≤ q ^ a) (h : a ≤ c) : x ≤ q ^ c :=
+  hx.trans (Nat.pow_le_pow_right (by omega) h)
+
+private lemma szAdd {q x y a : ℕ} (hq : 2 ≤ q) (hx : x ≤ q ^ a) (hy : y ≤ q ^ a) :
+    x + y ≤ q ^ (a + 1) := by
+  rw [pow_succ]
+  calc x + y ≤ q ^ a + q ^ a := Nat.add_le_add hx hy
+    _ = q ^ a * 2 := by ring
+    _ ≤ q ^ a * q := Nat.mul_le_mul_left _ hq
+
+private lemma szAdd1 {q x a : ℕ} (hq : 2 ≤ q) (hx : x ≤ q ^ a) : 1 + x ≤ q ^ (a + 1) :=
+  szAdd hq (szOne hq a) hx
+
+private lemma szPowPred {q x a : ℕ} (hq : 2 ≤ q) (hx : x ≤ q ^ a) (k : ℕ) :
+    x ^ (k - 1) ≤ q ^ (a * k) :=
+  (szPow hx (k - 1)).trans (Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul_left _ (Nat.sub_le k 1)))
+
+variable (n b : ℕ)
+
+private lemma szN : n ≤ (n + b + 2) ^ 1 := by rw [pow_one]; omega
+private lemma szB : 1 + b ≤ (n + b + 2) ^ 1 := by rw [pow_one]; omega
+private lemma szPB : (1 + b) ^ n ≤ (n + b + 2) ^ n := Nat.pow_le_pow_left (by omega) n
+private lemma szNPB : n * (1 + b) ^ n ≤ (n + b + 2) ^ (1 + n) := szMul (szN n b) (szPB n b)
+
+lemma cBN_le_pow : cBN n b ≤ (n + b + 2) ^ (n + 3) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have h2 : (1 + b) ^ n ≤ (n + b + 2) ^ (1 + n) := szMono hq (szPB n b) (by omega)
+  unfold cBN
+  exact szMono hq (szAdd hq (szAdd hq (szNPB n b) h2) (szOne hq _)) (by omega)
+
+lemma cCN_le_pow : cCN n b ≤ (n + b + 2) ^ (n + (n + 3) * n) := by
+  have hfac : n.factorial ≤ (n + b + 2) ^ n :=
+    (Nat.factorial_le_pow n).trans (Nat.pow_le_pow_left (by omega) n)
+  unfold cCN
+  exact szMul hfac (szPow (cBN_le_pow n b) n)
+
+lemma KcN_le_pow : KcN n b ≤ (n + b + 2) ^ ((n + 3) ^ 3) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have hc := cCN_le_pow n b
+  have h1 := szMul (szN n b) hc
+  have h2 := szPowPred hq (szAdd1 hq h1) n
+  unfold KcN
+  exact szMono hq (szMul (szMul (szMul (szN n b) (szB n b)) hc) h2) (by nlinarith)
+
+lemma KgInvN_le_pow : KgInvN n b ≤ (n + b + 2) ^ ((n + 3) ^ 3) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have hc := cCN_le_pow n b
+  have h1 := szPowPred hq (szAdd1 hq (szMul (szMul (szN n b) (szB n b)) hc)) n
+  unfold KgInvN
+  exact szMono hq (szMul h1 (szMul (szN n b) hc)) (by nlinarith)
+
+lemma wBN_le_pow : wBN n b ≤ (n + b + 2) ^ (4 * n + 6) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have h1 : (1 + b) ^ (2 * n) ≤ (n + b + 2) ^ (2 * n) := Nat.pow_le_pow_left (by omega) _
+  unfold wBN
+  exact szMono hq (szMul (szMul (szPow (szN n b) 3) (szB n b)) (szPow (szMul (szN n b) h1) 2))
+    (by omega)
+
+lemma etaInvN_le_pow : etaInvN n b ≤ (n + b + 2) ^ (2 * (n + 3) ^ 3) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have hc := cCN_le_pow n b
+  have hw := wBN_le_pow n b
+  have h2 : 2 ≤ (n + b + 2) ^ 1 := by rw [pow_one]; omega
+  have hA := szPowPred hq (szAdd1 hq (szMul (szMul h2 hw) hc)) n
+  have hB := szMul (szN n b) hc
+  have hC := szMul (szMul hw hc) (szPowPred hq (szAdd1 hq hB) n)
+  unfold etaInvN
+  exact szMono hq (szMul (szMul hA hB) hC) (by nlinarith)
+
+lemma wT_le_pow : wT n b ≤ (n + b + 2) ^ (n + 2) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  unfold wT
+  exact szMono hq (szAdd hq (szMono hq (szN n b) (by omega)) (szNPB n b)) (by omega)
+
+private lemma szQT : n + wT n b + 2 ≤ (n + b + 2) ^ (n + 3) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have h1 : n + 2 ≤ (n + b + 2) ^ (n + 2) := szMono hq (by rw [pow_one]; omega) (by omega)
+  have := szAdd hq h1 (wT_le_pow n b)
+  calc n + wT n b + 2 = n + 2 + wT n b := by ring
+    _ ≤ _ := this
+
+/-- Transfer of a bound at `(n, T)`, `T = wT n b`, to the base `n + b + 2`. -/
+private lemma szAtT {x E : ℕ} (hx : x ≤ (n + wT n b + 2) ^ E) :
+    x ≤ (n + b + 2) ^ ((n + 3) * E) :=
+  hx.trans ((Nat.pow_le_pow_left (szQT n b) E).trans (by rw [← pow_mul]))
+
+/-- The exponent of the connected bound. -/
+def EG (n : ℕ) : ℕ := 3 * n + 10 + (3 * n + 12) * (n + 3) ^ 3
+
+lemma certG'_le_pow : certG' n b ≤ (n + b + 2) ^ EG n := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  set P := (n + 3) ^ 3
+  have hη := szAtT n b (etaInvN_le_pow n (wT n b))
+  have hg := szAtT n b (KgInvN_le_pow n (wT n b))
+  have hKc := KcN_le_pow n b
+  have hKg := KgInvN_le_pow n b
+  -- `R1N`
+  have a1 : n * (1 + b) ^ n + 1 ≤ (n + b + 2) ^ (1 + n + 1) := szAdd hq (szNPB n b) (szOne hq _)
+  have a2 : 2 * etaInvN n (wT n b) + 2 ≤ (n + b + 2) ^ (1 + ((n + 3) * (2 * P) + 1)) := by
+    have h2 : 2 ≤ (n + b + 2) ^ 1 := by rw [pow_one]; omega
+    calc 2 * etaInvN n (wT n b) + 2 = 2 * (etaInvN n (wT n b) + 1) := by ring
+      _ ≤ _ := szMul h2 (szAdd hq hη (szOne hq _))
+  have a3 : KcN n b * KgInvN n (wT n b) + 1 ≤ (n + b + 2) ^ (P + (n + 3) * P + 1) :=
+    szAdd hq (szMul hKc hg) (szOne hq _)
+  have hR : R1N n b ≤ _ := szMul (szMul a1 a2) a3
+  -- `wRN`
+  have b1 : (n * (1 + b) ^ n) ^ 2 ≤ (n + b + 2) ^ ((1 + n) * 2) := szPow (szNPB n b) 2
+  have b2 : KcN n b * KgInvN n b + 1 ≤ (n + b + 2) ^ (P + P + 1) :=
+    szAdd hq (szMul hKc hKg) (szOne hq _)
+  have hW : wRN n b ≤ _ := szMul (szMul b1 b2) hR
+  -- `certG'`
+  set E := (1 + n) * 2 + (P + P + 1) +
+    (1 + n + 1 + (1 + ((n + 3) * (2 * P) + 1)) + (P + (n + 3) * P + 1))
+  have hE1 : n + 2 ≤ E := by simp only [E]; omega
+  have hT : wT n b + 2 ≤ (n + b + 2) ^ (E + 1) :=
+    szAdd hq (szMono hq (wT_le_pow n b) hE1) (szMono hq (by rw [pow_one]; omega) (by omega))
+  have hW' : wRN n b ≤ (n + b + 2) ^ (E + 1) := szMono hq hW (by omega)
+  unfold certG'
+  refine szMono hq (szAdd hq hT hW') ?_
+  simp only [E, EG, P]
+  nlinarith
+
+lemma EG_mono {j n : ℕ} (h : j ≤ n) : EG j ≤ EG n := by
+  unfold EG
+  have := Nat.mul_le_mul (show 3 * j + 12 ≤ 3 * n + 12 by omega)
+    (Nat.pow_le_pow_left (show j + 3 ≤ n + 3 by omega) 3)
+  omega
+
+/-- **The certificate bound is single exponential**: `certBound' n β ≤ (n + β + 2)^{5(n+3)⁴}`. -/
+theorem certBound'_le : certBound' n b ≤ (n + b + 2) ^ (5 * (n + 3) ^ 4) := by
+  have hq : 2 ≤ n + b + 2 := by omega
+  have hterm : ∀ j ∈ Finset.range (n + 1), certG' j b ≤ (n + b + 2) ^ EG n := by
+    intro j hj
+    have hj' : j ≤ n := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
+    exact (certG'_le_pow j b).trans ((Nat.pow_le_pow_left (by omega) _).trans
+      (Nat.pow_le_pow_right (by omega) (EG_mono hj')))
+  calc certBound' n b ≤ ∑ _j ∈ Finset.range (n + 1), (n + b + 2) ^ EG n := Finset.sum_le_sum hterm
+    _ = (n + 1) * (n + b + 2) ^ EG n := by simp
+    _ ≤ (n + b + 2) ^ 1 * (n + b + 2) ^ EG n := Nat.mul_le_mul_right _ (by rw [pow_one]; omega)
+    _ = (n + b + 2) ^ (1 + EG n) := by rw [pow_add]
+    _ ≤ (n + b + 2) ^ (5 * (n + 3) ^ 4) := by
+        refine Nat.pow_le_pow_right (by omega) ?_
+        have hy : 27 ≤ (n + 3) ^ 3 := by
+          have := Nat.pow_le_pow_left (show 3 ≤ n + 3 by omega) 3; simpa using this
+        have e : (n + 3) ^ 4 = (n + 3) * (n + 3) ^ 3 := by ring
+        unfold EG; rw [e]; nlinarith [hy]
+
+end Size
+
 /-! ### The decision procedure -/
 
 /-- **The exponential search**: some quiver reached inside the box `max(β, 2)` has a certificate
@@ -360,5 +528,46 @@ theorem decideMA'_iff {B : Mat n} (hB : IsSkew B) : decideMA' B = true ↔ Mutat
   · intro h
     obtain ⟨M, hr, hd⟩ := smallSeed' n B hB h (maxAbs B) (abs_le_maxAbs B)
     exact ⟨M, mem_reach hr, certSearch_of_smallData hd⟩
+
+
+/-- **The search is exponential**: `decideMA'` examines at most `(n + β + 2)^{12(n+3)⁶}` pairs of a
+quiver (from the breadth-first search) and a candidate certificate (two matrices with entries
+`≤ certBound' n β` and a permutation), `β = max |b_ij|`. A check (`Certificate.check`) is a product
+of `n` reflections and a root test by descent, of length at most the height of a row
+(`≤ n · certBound' n β`), so it is also single exponential; this operation count is not
+formalized (no cost model). -/
+theorem decideMA'_search_le (B : Mat n) :
+    (reach (max (maxAbs B) 2) B).card *
+      ((matBox n (certBound' n (maxAbs B))).card ^ 2 * Fintype.card (Equiv.Perm (Fin n))) ≤
+    (n + maxAbs B + 2) ^ (12 * (n + 3) ^ 6) := by
+  set β := maxAbs B
+  set q := n + β + 2 with hqd
+  have hq : 2 ≤ q := by omega
+  have h4 : 4 ≤ q ^ 2 := by nlinarith
+  have hK : 2 * max β 2 + 1 ≤ q ^ 3 := by
+    have h1 : 2 * max β 2 + 1 ≤ 2 * β + 5 := by omega
+    have h3 : q ^ 3 = q * q ^ 2 := by ring
+    have h5 : q * 4 ≤ q * q ^ 2 := Nat.mul_le_mul_left q h4
+    rw [h3]; omega
+  have hR : (reach (max β 2) B).card ≤ q ^ (3 * (n * n) + 1) :=
+    (card_reach_le _ B).trans (szAdd hq (szPow hK (n * n)) (szOne hq _))
+  have hX2 : 2 * certBound' n β + 1 ≤ q ^ (2 + 5 * (n + 3) ^ 4) := by
+    have hX : certBound' n β ≤ q ^ (5 * (n + 3) ^ 4) := certBound'_le n β
+    have h1 : 1 ≤ q ^ (5 * (n + 3) ^ 4) := szOne hq _
+    have h5 : 4 * q ^ (5 * (n + 3) ^ 4) ≤ q ^ 2 * q ^ (5 * (n + 3) ^ 4) := Nat.mul_le_mul_right _ h4
+    rw [pow_add]; omega
+  have hM := (card_matBox_le n (certBound' n β)).trans (szPow hX2 (n * n))
+  have hP : Fintype.card (Equiv.Perm (Fin n)) ≤ q ^ n := by
+    rw [Fintype.card_perm, Fintype.card_fin]
+    exact (Nat.factorial_le_pow n).trans (Nat.pow_le_pow_left (by omega) n)
+  refine szMono hq (szMul hR (szMul (szPow hM 2) hP)) ?_
+  have hw : n * n ≤ (n + 3) ^ 2 := by nlinarith
+  have hz : 81 ≤ (n + 3) ^ 4 := by
+    have := Nat.pow_le_pow_left (show 3 ≤ n + 3 by omega) 4; simpa using this
+  have e6 : (n + 3) ^ 6 = (n + 3) ^ 2 * (n + 3) ^ 4 := by ring
+  have hwz := Nat.mul_le_mul hw (le_refl ((n + 3) ^ 4))
+  have hw9 : 9 ≤ (n + 3) ^ 2 := by nlinarith
+  rw [e6]
+  nlinarith
 
 end QuiverMutation

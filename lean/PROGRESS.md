@@ -63,7 +63,7 @@ scope).
 ## §6 Decidability
 | Label | Statement | Lean | Status |
 |---|---|---|---|
-| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`); equivalence part: `decideME_iff` (`DecideEquiv.lean`: bounded certificate search for both quivers + bounded search over reflection paths, shortened by pigeonhole; uses `calderoKeller`) | P (literature only) |
+| `thm:decidable` | Theorem D | `decideMA_iff` (certificate-search form) via `smallSeed` (`SmallSeed.lean`); **exponential search form** `decideMA'_iff` (`DecideExp.lean`, as Algorithm 4′: BFS over the quivers reached inside the box `max(β,2)`, `card_reach_le`, then certificates bounded by `certBound' n β ≤ (n+β+2)^{5(n+3)⁴}` (`certBound'_le`; wild rows via the least window, `least_window`, and `wild_coords` for all shifts); `decideMA'_search_le`: at most `(n+β+2)^{12(n+3)⁶}` (quiver, certificate) pairs, no axioms; the cost of one check is single exponential but not formalized); equivalence part: `decideME_iff` (`DecideEquiv.lean`: bounded certificate search for both quivers + bounded search over reflection paths, shortened by pigeonhole; uses `calderoKeller`) | P (literature only) |
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
@@ -77,7 +77,7 @@ scope).
 | `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b) not needed (window via Perron functionals, see `caps`); (c) replaced by `K_le`/`K_ge` (scale bound `K_ab` in the order frame); (d) `nu_lower` (normalization-free via the rank-one adjugate, `adjVal_lower`), invariance under slices `nuF_transport` | P |
 | `lem:heights` | heights of simple roots | first part: `DerivedModel.heights`; second part at the midpoint of the standard chamber: `std_height` (with `nu_lower`) | P |
 | `lem:caps` | uniform caps | **different route** (no descent, walk, `sep` or Cauchy estimate): `wild_small` (`SmallWild.lean`). The standard chamber of the slice quiver is wide (`std_width`, Liouville for `Ψ(W₁-W₂)/Ψ(W₂)`), coordinates of the shifted `c`-vectors are bounded by heights at its midpoint and `K_le` (`wild_coords`), and the window is `M` with `ρ^{2M}κ > ρ²`, `κ = Kg/Kc` (`window_real`, `K_ge`, Bernoulli) | P (literature, dominance) |
-| `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; the certificate-size consequence is the theorem `smallSeed` with the explicit computable bound `certBound` (much larger than the writeup's) | out of scope / P |
+| `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; its search-size content is `decideMA'_search_le` (single exponential: `(n+β+2)^{12(n+3)⁶}` quiver–certificate pairs, with a different exponent from the writeup's `8n⁵` operations); the certificate-size consequence is the theorem `smallSeed` with the explicit computable bound `certBound` (much larger than the writeup's) | out of scope / P |
 
 ## Later additions to the writeup (by other sessions)
 | Label | Statement | Lean | Status |
