@@ -1,4 +1,4 @@
-import QuiverMutation.SmallWild
+import QuiverMutation.WildSmall
 import QuiverMutation.SmallFinite
 import QuiverMutation.Glue
 
@@ -48,8 +48,7 @@ theorem smallSeed_connected {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B)
       exact le_trans (by exact_mod_cast this) (le_max_right _ _)
   · have hw : IsWild Q0 := isWild_of_not_psd Q0 hQskew hQup hQconn hpsd
     obtain ⟨sd0⟩ := spectralData_nonempty hQskew hQup hQconn hw
-    obtain ⟨D⟩ := derivedModel_nonempty hQskew hQup hQconn hw
-    obtain ⟨c, hc, hB0, hr⟩ := D.wild_small hQskew hQup hQconn hw hks sd0 hB hβ
+    obtain ⟨c, hc, hB0, hr⟩ := wild_small hQskew hQup hQconn hw hks sd0 hB hβ
     obtain ⟨ks', π', hks', hC⟩ := hc.exists_seed_C
     refine ⟨c.B0, ks', π', hc.skew, hc.upper, fun i j => ?_, hks', fun i j => ?_⟩
     · have := hB0 i j

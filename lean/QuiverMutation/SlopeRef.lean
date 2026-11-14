@@ -1,5 +1,7 @@
-import QuiverMutation.ChainCore
+import QuiverMutation.PrefixFrame
+import QuiverMutation.ReflClass
 import QuiverMutation.NuTransport
+import QuiverMutation.ArrowIneq
 
 /-!
 # Slope references exist
@@ -11,7 +13,8 @@ quiver `B⁰` in the mutation class whose projectives satisfy
 * `ratY_transport`: along a frame `P` with `Pᵀ U₀ P = U₁` that sends the projectives of `B₁` to
   transjective classes `[τ^{k_a} P_{b_a}]` of `B`, `u₁(P'_a) = c ρ^{2 k_a} u(P_{b_a})` for one
   constant `c > 0` (the Perron functionals pull back to positive multiples).
-* `upper_of_sorted`: listing the vertices by increasing `u(P_a)` is an upper labelling (Theorem M).
+* `upper_of_sorted`: listing the vertices by increasing `u(P_a)` is an upper labelling (the arrow
+  inequality, `ArrowIneq.lean`).
 * `source_step`: if `u(P_{n-1}) ≥ ρ² u(P_0)`, the source mutation at `0` replaces `P_0` by `τP_0`
   (`u` times `ρ²`); after re-sorting, `∏_a u(P_{n-1}) / u(P_a)` has dropped by `ρ²`.
 * `slopeRef_exists`: so finitely many steps reach a window.
@@ -149,8 +152,9 @@ lemma permMat_projClass {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
   simp only [tclass_zero]
   rw [companion_transpose_mulVec_projClass, permMat_transpose_simple]
 
-/-- **Sorting by `u` is an upper labelling** (Theorem M: `u` increases along arrows). -/
-lemma upper_of_sorted {B : Mat n} (D : DerivedModel B) (hskew : IsSkew B) (hup : UpperLabelled B)
+/-- **Sorting by `u` is an upper labelling**: `u` increases along arrows (the arrow inequality,
+`arrow_ineq`; no representation theory). -/
+lemma upper_of_sorted {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
     (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {σ : Equiv.Perm (Fin n)}
     (hσ : Monotone (ratY sd ∘ σ)) : UpperLabelled (relabel σ B) := by
   intro a b hab
@@ -158,14 +162,9 @@ lemma upper_of_sorted {B : Mat n} (D : DerivedModel B) (hskew : IsSkew B) (hup :
   by_contra hneg
   push Not at hneg
   have h1 : 0 < B (σ b) (σ a) := by rw [hskew]; linarith
-  have harr : TArrow B (0, σ a) (0, σ b) := TArrow.down 0 h1
-  have hne : ((0 : ℤ), σ a) ≠ (0, σ b) := fun h => hab.ne (σ.injective (Prod.ext_iff.1 h).2)
-  have hM := D.theoremM sd hskew hup hconn hwild (0, σ a) (0, σ b) hne (D.arrow_hom _ _ harr)
-  rw [D.uT_zero hskew hup, D.uT_zero hskew hup] at hM
-  have hρ2 : 0 < (sd.ρ ^ 2)⁻¹ := by have := sd.one_lt; positivity
-  have h2 := lt_of_mul_lt_mul_left hM hρ2.le
+  have h2 := (arrow_ineq hskew hup hconn hwild sd h1).1
   have h3 := hσ hab.le
-  simp only [Function.comp] at h3
+  simp only [Function.comp, ratY] at h3
   linarith
 
 lemma mutEquiv_relabel (X : Mat n) (τ : Equiv.Perm (Fin n)) : MutEquiv X (relabel τ X) :=
@@ -268,11 +267,10 @@ theorem source_step {m : ℕ} {B : Mat (m + 1)} (hskew : IsSkew B) (hup : UpperL
       hgram1 (frameP_dual hskew hup 1) a]
     exact dual_col_prefix hskew hup hj _
   obtain ⟨hρ1, c1, hc1, hr1⟩ := ratY_transport hskew hup hskew1 hup1 sd sd1 hgram1 _ _ hcls1
-  obtain ⟨D1⟩ := derivedModel_nonempty hskew1 hup1 hconn1 hwild1
   set σ := Tuple.sort (ratY sd1) with hσ
   have hσmono : Monotone (ratY sd1 ∘ σ) := Tuple.monotone_sort _
   set B2 := relabel σ B1 with hB2
-  have hup2 : UpperLabelled B2 := upper_of_sorted D1 hskew1 hup1 hconn1 hwild1 sd1 hσmono
+  have hup2 : UpperLabelled B2 := upper_of_sorted hskew1 hup1 hconn1 hwild1 sd1 hσmono
   have hskew2 : IsSkew B2 := fun a b => hskew1 _ _
   have hconn2 : IsConnected B2 := isConnected_relabel hconn1 σ
   have hgram2 := permMat_gram hskew1 hup1 σ hup2
@@ -343,11 +341,10 @@ theorem slopeRef_exists {m : ℕ} {Q0 : Mat (m + 1)} (hskew : IsSkew Q0) (hup : 
     ∃ (B0 : Mat (m + 1)) (sd0 : SpectralData B0), IsSkew B0 ∧ UpperLabelled B0 ∧
       IsConnected B0 ∧ IsWild B0 ∧ sd0.ρ = sdQ.ρ ∧ MutEquiv B0 Q0 ∧
       (∀ a b, a ≤ b → ratY sd0 a ≤ ratY sd0 b) ∧ (∀ a b, ratY sd0 b < sd0.ρ ^ 2 * ratY sd0 a) := by
-  obtain ⟨DQ⟩ := derivedModel_nonempty hskew hup hconn hwild
   set σ := Tuple.sort (ratY sdQ)
   have hσmono : Monotone (ratY sdQ ∘ σ) := Tuple.monotone_sort _
   set B := relabel σ Q0
-  have hupB : UpperLabelled B := upper_of_sorted DQ hskew hup hconn hwild sdQ hσmono
+  have hupB : UpperLabelled B := upper_of_sorted hskew hup hconn hwild sdQ hσmono
   have hskewB : IsSkew B := fun a b => hskew _ _
   have hconnB : IsConnected B := isConnected_relabel hconn σ
   have hgram := permMat_gram hskew hup σ hupB

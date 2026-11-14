@@ -55,6 +55,7 @@ import QuiverMutation.NuTransport
 import QuiverMutation.PsiBound
 import QuiverMutation.StdChamber
 import QuiverMutation.SmallWild
+import QuiverMutation.WildSmall
 import QuiverMutation.WildPSD
 import QuiverMutation.SmallSeed
 import QuiverMutation.SmallFinite

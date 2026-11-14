@@ -205,8 +205,7 @@ theorem smallSeed' (n : ℕ) (B : Mat n) (hB : IsSkew B) (h : MutationAcyclic B)
     · -- wild: the small certificate of `wild_small`
       have hw : IsWild Q0 := isWild_of_not_psd Q0 hQskew hQup hQconn hpsd
       obtain ⟨sd0⟩ := spectralData_nonempty hQskew hQup hQconn hw
-      obtain ⟨D⟩ := derivedModel_nonempty hQskew hQup hQconn hw
-      obtain ⟨c, hcv, hB0, hr⟩ := D.wild_small hQskew hQup hQconn hw hks sd0 hB hβ
+      obtain ⟨c, hcv, hB0, hr⟩ := wild_small hQskew hQup hQconn hw hks sd0 hB hβ
       obtain ⟨ks', π', hks', hC⟩ := hcv.exists_seed_C
       have hwR := wR_le n β
       refine ⟨B, .refl hbox, c.B0, ks', π', hcv.skew, hcv.upper, fun i j => ?_, hks', fun i j => ?_⟩

@@ -26,25 +26,11 @@ noncomputable def nuLow (n β : ℕ) : ℝ :=
   1 / ((max 1 (n * (1 + β) * (n.factorial * cBound n β ^ n))) ^ (n - 1) *
     (n * (n.factorial * cBound n β ^ n)))
 
-namespace DerivedModel
-
-variable (D : DerivedModel B)
-
-include D in
-lemma ev_pF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
-    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : Vec n}
-    (hβ : IsRealRoot (cartan B) β) : ev (pF sd) β ≠ 0 := by
-  rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
-  · exact (D.pv_tobj_pos sd hskew hup x).ne'
-  · rw [ev_neg, neg_ne_zero]; exact (D.pv_tobj_pos sd hskew hup x).ne'
-  · exact (D.perron_regular hskew hup hconn hwild sd i0 hR).1.ne
-  · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).1.ne
-
-include D in
-/-- **Lemma `lower`(d)**: `ν(Q, v) ≥ νlow n β`. -/
-theorem nu_lower (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
-    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : ℕ}
-    (hβ : ∀ i j, |B i j| ≤ β) (v : Fin n) :
+/-- **Lemma `lower`(d)**, given that `ℓ⁺` and `ℓ⁻` do not vanish at `e_v`:
+`ν(Q, v) ≥ νlow n β`. -/
+theorem nu_lower_of (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) {β : ℕ}
+    (hβ : ∀ i j, |B i j| ≤ β) (v : Fin n) (hPv : ellP sd v ≠ 0) (hMv : ellM sd v ≠ 0) :
     nuLow n β ≤ |ellP sd v * ellM sd v| / |ellP sd ⬝ᵥ sd.yp| := by
   have hΦeq : (coxeter B) = reflProd (companion B + (companion B)ᵀ) simple := by
     show reflProd (cartan B) simple = _; rw [cartan_eq_companion_add hskew hup]
@@ -84,12 +70,6 @@ theorem nu_lower (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected
   have hd : eval sd.ρ (derivative (toReal (coxeter B)).charpoly) ≠ 0 :=
     eval_derivative_ne_zero_of_simple (by rw [charpoly_toReal_coxeter]; exact sd.simple)
   have hy := ellP_yp_ne_zero hskew hup hconn hwild sd
-  have hPv : ellP sd v ≠ 0 := by
-    have := D.ev_pF_ne_zero hskew hup hconn hwild sd i0 (IsRealRoot.simple v)
-    rw [ev_simple] at this; simpa [pF] using this
-  have hMv : ellM sd v ≠ 0 := by
-    have := D.ev_qF_ne_zero hskew hup hconn hwild sd i0 (IsRealRoot.simple v)
-    rw [ev_simple] at this; simpa [qF] using this
   have hnu := nu_eq hskew hup hconn hwild sd v
   have hN0 : ((toReal (companion B))ᵀ * adjR) v v ≠ 0 := by
     intro h0; rw [h0, zero_div] at hnu
@@ -162,6 +142,33 @@ theorem nu_lower (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected
         gcongr
     _ = |((toReal (companion B))ᵀ * adjR) v v| * (X' ^ (n - 1) * (n * (n.factorial * cBound n β ^ n))) := by
         ring
+
+
+namespace DerivedModel
+
+variable (D : DerivedModel B)
+
+include D in
+lemma ev_pF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : Vec n}
+    (hβ : IsRealRoot (cartan B) β) : ev (pF sd) β ≠ 0 := by
+  rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
+  · exact (D.pv_tobj_pos sd hskew hup x).ne'
+  · rw [ev_neg, neg_ne_zero]; exact (D.pv_tobj_pos sd hskew hup x).ne'
+  · exact (D.perron_regular hskew hup hconn hwild sd i0 hR).1.ne
+  · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).1.ne
+
+include D in
+/-- **Lemma `lower`(d)**: `ν(Q, v) ≥ νlow n β`. -/
+theorem nu_lower (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : ℕ}
+    (hβ : ∀ i j, |B i j| ≤ β) (v : Fin n) :
+    nuLow n β ≤ |ellP sd v * ellM sd v| / |ellP sd ⬝ᵥ sd.yp| := by
+  refine nu_lower_of hskew hup hconn hwild sd hβ v ?_ ?_
+  · have := D.ev_pF_ne_zero hskew hup hconn hwild sd i0 (IsRealRoot.simple v)
+    rw [ev_simple] at this; simpa [pF] using this
+  · have := D.ev_qF_ne_zero hskew hup hconn hwild sd i0 (IsRealRoot.simple v)
+    rw [ev_simple] at this; simpa [qF] using this
 
 end DerivedModel
 

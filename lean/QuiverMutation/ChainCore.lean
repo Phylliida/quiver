@@ -147,18 +147,10 @@ lemma conj_list_prod {P Pinv : Mat n} (hPP : P * Pinv = 1) (hPinvP : Pinv * P = 
     simp only [Matrix.mul_assoc]
     rw [← Matrix.mul_assoc Pinv P, hPinvP, Matrix.one_mul]
 
-/-- The relabelled exchange matrix of the root `r_j` (upper labelled). -/
-noncomputable abbrev rootQ (B0 : Mat n) (j : ℕ) : Mat n := relabel (rotPerm j) (seedOf B0 (srcPrefix n j)).B
-
 section Root
 
 variable {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j : ℕ} (hj : j ≤ n)
 include hskew hup hj
-
-lemma rootQ_skew : IsSkew (rootQ B0 j) := fun a b => by
-  simp only [rootQ, relabel_apply, seedOf_B]; exact mutateSeq_isSkew _ hskew _ _
-
-lemma rootQ_upper : UpperLabelled (rootQ B0 j) := upper_rot hskew hup hj
 
 lemma frameP_det : IsUnit (frameP B0 j).det :=
   det_isUnit_of_gram (companion_isUnitri B0) (companion_isUnitri _) (frameP_gram hskew hup hj)

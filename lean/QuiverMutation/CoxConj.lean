@@ -239,4 +239,24 @@ theorem frameP_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j
   rfl
 
 
+/-- The relabelled exchange matrix of the root `r_j` (upper labelled). -/
+noncomputable abbrev rootQ (B0 : Mat n) (j : ℕ) : Mat n :=
+  relabel (rotPerm j) (seedOf B0 (srcPrefix n j)).B
+
+section RootQ
+
+variable {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j : ℕ} (hj : j ≤ n)
+include hskew hup hj
+
+omit hup hj in
+lemma rootQ_skew' : IsSkew (rootQ B0 j) := fun a b => by
+  simp only [rootQ, relabel_apply, seedOf_B]; exact mutateSeq_isSkew _ hskew _ _
+
+set_option linter.unusedVariables false in
+lemma rootQ_skew : IsSkew (rootQ B0 j) := rootQ_skew' hskew
+
+lemma rootQ_upper : UpperLabelled (rootQ B0 j) := upper_rot hskew hup hj
+
+end RootQ
+
 end QuiverMutation
