@@ -12,7 +12,8 @@ starts with an episode `s`.
 
 * `cost_le`: `c ≤ t + Σ_{r<|I|} U_r · (t + d + [s])` (pure counting).
 * `pot_le`: if thick steps and directly-followed episodes lower a potential `Ψ` by `1`
-  (Lemma `consecutive`) and nothing raises it, then `t + d ≤ Ψ(start) - Ψ(end)`.
+  (Lemma `consecutive`, which receives the sub-call of the episode) and reductions do not raise
+  it, then `t + d ≤ Ψ(start) - Ψ(end)`.
 * `accel_count`: with `Ψ ≥ 0` and `Ψ(start) ≤ B`, `c ≤ B + Σ_{r=1}^{n-1} U_r · (B + 1)`; with
   `B = nX` this is Theorem `accelr`.
 -/
@@ -92,48 +93,45 @@ lemma Call.start_episode {A : Sys σ ι} {U : ℕ → ℕ} {I : Finset ι} {Γ �
   cases h with
   | episode hp hnt => exact ⟨hp, hnt⟩
 
-/-- **The potential.** -/
-theorem pot_le {A : Sys σ ι} {U : ℕ → ℕ} (Ψ : σ → ℝ) (le : σ → σ → Prop)
-    (hrefl : ∀ Γ, le Γ Γ) (htrans : ∀ a b c, le a b → le b c → le a c)
-    (hthick : ∀ I Γ Γ1, A.thick I Γ Γ1 → Ψ Γ1 ≤ Ψ Γ - 1 ∧ le Γ Γ1)
-    (hred : ∀ S y Γ Γ1 k, A.red S y Γ Γ1 k → Ψ Γ1 ≤ Ψ Γ ∧ le Γ Γ1)
-    (hcons : ∀ I Γ y Γ1 Γ2 k, A.top I Γ y → le Γ Γ1 → A.red (I.erase y) y Γ1 Γ2 k →
+/-- **The potential.** `hcons` is Lemma `consecutive`: an episode directly followed by another
+episode lowers the potential by `1`. -/
+theorem pot_le {A : Sys σ ι} {U : ℕ → ℕ} (Ψ : σ → ℝ)
+    (hthick : ∀ I Γ Γ1, A.thick I Γ Γ1 → Ψ Γ1 ≤ Ψ Γ - 1)
+    (hred : ∀ S y Γ Γ1 k, A.red S y Γ Γ1 k → Ψ Γ1 ≤ Ψ Γ)
+    (hcons : ∀ I Γ y Γ1 Γ2 k c1 t1 d1 s1, A.top I Γ y → y ∈ I →
+      Call A U (I.erase y) Γ Γ1 c1 t1 d1 s1 → A.red (I.erase y) y Γ1 Γ2 k →
       A.pos I Γ2 → ¬ A.hasThick I Γ2 → Ψ Γ2 ≤ Ψ Γ1 - 1)
     {I : Finset ι} {Γ Γ' : σ} {c t d : ℕ} {s : Bool} (h : Call A U I Γ Γ' c t d s) :
-    ((t + d : ℕ) : ℝ) ≤ Ψ Γ - Ψ Γ' ∧ le Γ Γ' := by
+    ((t + d : ℕ) : ℝ) ≤ Ψ Γ - Ψ Γ' := by
   induction h with
-  | done _ => exact ⟨by simp, hrefl _⟩
+  | done _ => simp
   | @thick I Γ Γ1 Γ2 c t d s hth _ ih =>
-    obtain ⟨h1, h2⟩ := hthick _ _ _ hth
-    refine ⟨?_, htrans _ _ _ h2 ih.2⟩
-    push_cast at ih ⊢; linarith [ih.1]
-  | @episode I Γ Γ1 Γ2 Γ3 y c1 t1 d1 k c2 t2 d2 s1 s2 _ _ htop _ _ _ hr _ hrest ih1 ih2 =>
-    obtain ⟨hr1, hr2⟩ := hred _ _ _ _ _ hr
-    have hle1 := ih1.2
+    have h1 := hthick _ _ _ hth
+    push_cast at ih ⊢; linarith
+  | @episode I Γ Γ1 Γ2 Γ3 y c1 t1 d1 k c2 t2 d2 s1 s2 _ _ htop hy _ hsub hr _ hrest ih1 ih2 =>
+    have hr1 := hred _ _ _ _ _ hr
     have hdrop : ((if s2 then 1 else 0 : ℕ) : ℝ) ≤ Ψ Γ1 - Ψ Γ2 := by
       cases s2
       · simp only [Bool.false_eq_true, if_false, Nat.cast_zero]; linarith
       · obtain ⟨hp, hnt⟩ := hrest.start_episode
-        have := hcons _ _ _ _ _ _ htop hle1 hr hp hnt
+        have := hcons _ _ _ _ _ _ _ _ _ _ htop hy hsub hr hp hnt
         simp only [if_true, Nat.cast_one]; linarith
-    refine ⟨?_, htrans _ _ _ hle1 (htrans _ _ _ hr2 ih2.2)⟩
-    have e1 := ih1.1; have e2 := ih2.1
-    push_cast at e1 e2 hdrop ⊢
+    push_cast at ih1 ih2 hdrop ⊢
     linarith
 
 /-- **Theorem `accelr`, the count**: a run from a state of potential at most `B` (with `Ψ ≥ 0`)
 uses at most `B + Σ_{r=1}^{|I|-1} U_r · (B + 1)` macro-steps. -/
-theorem accel_count {A : Sys σ ι} {U : ℕ → ℕ} (Ψ : σ → ℝ) (le : σ → σ → Prop)
-    (hrefl : ∀ Γ, le Γ Γ) (htrans : ∀ a b c, le a b → le b c → le a c)
-    (hthick : ∀ I Γ Γ1, A.thick I Γ Γ1 → Ψ Γ1 ≤ Ψ Γ - 1 ∧ le Γ Γ1)
-    (hred : ∀ S y Γ Γ1 k, A.red S y Γ Γ1 k → Ψ Γ1 ≤ Ψ Γ ∧ le Γ Γ1)
-    (hcons : ∀ I Γ y Γ1 Γ2 k, A.top I Γ y → le Γ Γ1 → A.red (I.erase y) y Γ1 Γ2 k →
+theorem accel_count {A : Sys σ ι} {U : ℕ → ℕ} (Ψ : σ → ℝ)
+    (hthick : ∀ I Γ Γ1, A.thick I Γ Γ1 → Ψ Γ1 ≤ Ψ Γ - 1)
+    (hred : ∀ S y Γ Γ1 k, A.red S y Γ Γ1 k → Ψ Γ1 ≤ Ψ Γ)
+    (hcons : ∀ I Γ y Γ1 Γ2 k c1 t1 d1 s1, A.top I Γ y → y ∈ I →
+      Call A U (I.erase y) Γ Γ1 c1 t1 d1 s1 → A.red (I.erase y) y Γ1 Γ2 k →
       A.pos I Γ2 → ¬ A.hasThick I Γ2 → Ψ Γ2 ≤ Ψ Γ1 - 1)
     (hΨ0 : ∀ Γ, 0 ≤ Ψ Γ) {B : ℝ} {I : Finset ι} {Γ Γ' : σ} {c t d : ℕ} {s : Bool}
     (hB : Ψ Γ ≤ B) (h : Call A U I Γ Γ' c t d s) :
     (c : ℝ) ≤ B + usum U I.card * (B + 1) := by
   have hc := cost_le h
-  have hp := (pot_le Ψ le hrefl htrans hthick hred hcons h).1
+  have hp := pot_le Ψ hthick hred hcons h
   have htd : ((t + d : ℕ) : ℝ) ≤ B := by linarith [hΨ0 Γ']
   have hb := bool_le_one s
   have hcR : (c : ℝ) ≤ t + usum U I.card * (t + d + (if s then 1 else 0 : ℕ)) := by
@@ -146,6 +144,14 @@ theorem accel_count {A : Sys σ ι} {U : ℕ → ℕ} (Ψ : σ → ℝ) (le : σ
     _ ≤ B + usum U I.card * (B + 1) := by
         have : (t : ℝ) + d + ((if s then 1 else 0 : ℕ) : ℝ) ≤ B + 1 := by linarith
         nlinarith
+
+/-- Every call ends with no positive pair. -/
+lemma Call.end_done {A : Sys σ ι} {U : ℕ → ℕ} {I : Finset ι} {Γ Γ' : σ} {c t d : ℕ} {s : Bool}
+    (h : Call A U I Γ Γ' c t d s) : ¬ A.pos I Γ' := by
+  induction h with
+  | done hp => exact hp
+  | thick _ _ ih => exact ih
+  | episode _ _ _ _ _ _ _ _ _ _ ih2 => exact ih2
 
 end Accel
 
