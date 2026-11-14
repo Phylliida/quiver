@@ -103,3 +103,6 @@ import QuiverMutation.SlopeRef
 import QuiverMutation.ChainFull
 import QuiverMutation.ProperOrders
 import QuiverMutation.LowerBound
+import QuiverMutation.AccelCount
+import QuiverMutation.AccelRoots
+import QuiverMutation.AccelConcrete
