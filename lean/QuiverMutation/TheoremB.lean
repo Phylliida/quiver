@@ -2,6 +2,7 @@ import QuiverMutation.Certexists
 import QuiverMutation.SignStable
 import QuiverMutation.Genericity
 import QuiverMutation.ConnMut
+import QuiverMutation.CoxConj
 
 /-!
 # Theorem B (completeness of Algorithm 1), assuming Lemma `tau-shift`
@@ -67,30 +68,6 @@ lemma rho_le_of_coxPoly_eq {B B' : Mat n} (h : coxPoly ℂ B = coxPoly ℂ B') (
 lemma rho_eq_of_coxPoly_eq {B B' : Mat n} (h : coxPoly ℂ B = coxPoly ℂ B') (sd : SpectralData B)
     (sd' : SpectralData B') : sd.ρ = sd'.ρ :=
   le_antisymm (rho_le_of_coxPoly_eq h sd sd') (rho_le_of_coxPoly_eq h.symm sd' sd)
-
-/-- Conjugate integer matrices have the same characteristic polynomial. -/
-lemma charpoly_eq_of_conj {X Y P : Mat n} (hP : IsUnit P.det) (h : X * P = P * Y) :
-    X.charpoly = Y.charpoly := by
-  have hPP : P * P⁻¹ = 1 := mul_nonsing_inv P hP
-  have hX : X = P * (Y * P⁻¹) := by
-    calc X = X * (P * P⁻¹) := by rw [hPP, Matrix.mul_one]
-      _ = P * (Y * P⁻¹) := by rw [← Matrix.mul_assoc, h, Matrix.mul_assoc]
-  rw [hX, Matrix.charpoly_mul_comm, Matrix.mul_assoc, nonsing_inv_mul P hP, Matrix.mul_one]
-
-lemma coxPoly_eq_of_charpoly {B B' : Mat n} (h : (coxeter B).charpoly = (coxeter B').charpoly)
-    (R : Type*) [CommRing R] : coxPoly R B = coxPoly R B' := by
-  simp only [coxPoly, h]
-
-lemma isWild_of_coxPoly_eq {B B' : Mat n} (h : coxPoly ℂ B = coxPoly ℂ B') (hw : IsWild B) :
-    IsWild B' := by
-  obtain ⟨μ, hμ, h1⟩ := hw; exact ⟨μ, h ▸ hμ, h1⟩
-
-lemma det_isUnit_of_gram {L V W : Mat n} (hV : IsUnitri V) (hW : IsUnitri W)
-    (h : Lᵀ * V * L = W) : IsUnit L.det := by
-  have h1 : W.det = 1 := det_eq_one_of_unitri hW
-  rw [← h, det_mul, det_mul, det_transpose, det_eq_one_of_unitri hV, mul_one] at h1
-  exact IsUnit.of_mul_eq_one _ h1
-
 
 /-- The Euler Gram matrix of a family in a given order. -/
 def gramOf (U : Mat n) (Γ : Fin n → Vec n) (π : Equiv.Perm (Fin n)) : Mat n :=

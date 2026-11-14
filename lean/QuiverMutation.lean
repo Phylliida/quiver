@@ -86,6 +86,7 @@ import QuiverMutation.SelectExists
 import QuiverMutation.SelectMinus
 import QuiverMutation.LeftEnd
 import QuiverMutation.PrefixRoot
+import QuiverMutation.CoxConj
 import QuiverMutation.PrefixFrame
 import QuiverMutation.ChainCore
 import QuiverMutation.SlopeRef

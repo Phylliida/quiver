@@ -1686,3 +1686,5 @@ Proof sketch (all steps checked once; needs careful write-up):
 - Writing part A (gidx, lamV, bV, Pm, Lm, linearity). Building.
 - Part A (coords/matrices) BUILT. Writing part B (facts + primitive).
 - RingelCone COMPLETE: primitive (M=Lm Ψ Pm, M^N>0) + nonneg_M, axiom-free. Committing. Next: spectral transfer (charpoly M = coxPoly, eigvecs), flips/relabel conjugacy, grip existence (Prop 1), tree case.
+- REFACTOR: moving pure gram/conj lemmas (TheoremB: charpoly_eq_of_conj..det_isUnit_of_gram; SlopeRef: permMat..permMat_gram, coxPoly_eq_of_gram; PrefixFrame: euP..prefix_gram, bil_entry, rotPerm, frameP, frameP_gram) into new untainted CoxConj.lean so SpectralData construction can sit below axiom users.
+- Writing FlipMoves.lean: ppR, EigEq (orientation-local eigen-eqs), eigEq_iff_coxeter, relabel/neg, cutFlip/PredClosed/Move/MoveReach, move_symm, eigEq_cutFlip (z' = λ⁻¹z on S), acyclic/connected preserved, coxPoly_relabel_eq, sort_prefix, coxPoly_move (via srcPrefix_inv + frameP_gram + upper_rot).

@@ -141,44 +141,6 @@ lemma mulVec_projClass_of_dual {B B1 P : Mat n} (hgram : Pᵀ * companion B * P 
 
 /-! ### Relabelling -/
 
-/-- The permutation matrix `e_a ↦ e_{σ a}`. -/
-def permMat (σ : Equiv.Perm (Fin n)) : Mat n := colMat fun a => simple (σ a)
-
-lemma permMat_entry (σ : Equiv.Perm (Fin n)) (M : Mat n) (a b : Fin n) :
-    ((permMat σ)ᵀ * M * permMat σ) a b = M (σ a) (σ b) := by
-  simp [permMat, colMat, mul_apply, simple, Pi.single_apply]
-
-lemma permMat_transpose_simple (σ : Equiv.Perm (Fin n)) (a : Fin n) :
-    (permMat σ)ᵀ *ᵥ simple (σ a) = simple a := by
-  ext c
-  simp [permMat, colMat, mulVec, dotProduct, simple, Pi.single_apply, σ.injective.eq_iff, eq_comm]
-
-lemma permMat_gram {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
-    (σ : Equiv.Perm (Fin n)) (hup' : UpperLabelled (relabel σ B)) :
-    (permMat σ)ᵀ * companion B * permMat σ = companion (relabel σ B) := by
-  ext a b
-  rw [permMat_entry]
-  simp only [companion, relabel_apply, σ.injective.eq_iff]
-  by_cases hab : a = b
-  · simp [hab]
-  rw [if_neg hab, if_neg hab]
-  have hσ : σ a ≠ σ b := fun h => hab (σ.injective h)
-  rcases lt_trichotomy (B (σ a) (σ b)) 0 with hneg | h0 | hpos
-  · have h1 : ¬ σ a < σ b := fun h => absurd (hup _ _ h) (not_le.2 hneg)
-    have h2 : ¬ a < b := fun h => absurd (hup' _ _ h) (by rw [relabel_apply]; exact not_le.2 hneg)
-    rw [if_neg h1, if_neg h2]
-  · simp [h0]
-  · have hn : B (σ b) (σ a) < 0 := by rw [hskew]; linarith
-    have h1 : σ a < σ b := by
-      rcases lt_or_gt_of_ne hσ with h | h
-      · exact h
-      · exact absurd (hup _ _ h) (not_le.2 hn)
-    have h2 : a < b := by
-      rcases lt_or_gt_of_ne hab with h | h
-      · exact h
-      · exact absurd (hup' _ _ h) (by rw [relabel_apply]; exact not_le.2 hn)
-    rw [if_pos h1, if_pos h2]
-
 lemma permMat_projClass {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
     (σ : Equiv.Perm (Fin n)) (hup' : UpperLabelled (relabel σ B)) (a : Fin n) :
     permMat σ *ᵥ projClass (relabel σ B) a = tclass B 0 (σ a) := by
@@ -205,17 +167,6 @@ lemma upper_of_sorted {B : Mat n} (D : DerivedModel B) (hskew : IsSkew B) (hup :
   have h3 := hσ hab.le
   simp only [Function.comp] at h3
   linarith
-
-lemma coxPoly_eq_of_gram {B B1 P : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hskew1 : IsSkew B1) (hup1 : UpperLabelled B1) (hgram : Pᵀ * companion B * P = companion B1) :
-    coxPoly ℂ B = coxPoly ℂ B1 := by
-  have hU0 := companion_isUnitri B
-  have hU1 := companion_isUnitri B1
-  have hcox : coxeter B * P = P * coxeter B1 := by
-    have := coxeter_conj_of_gram hU0 hU1 hgram
-    show reflProd (cartan B) simple * P = P * reflProd (cartan B1) simple
-    rwa [cartan_eq_companion_add hskew hup, cartan_eq_companion_add hskew1 hup1]
-  exact coxPoly_eq_of_charpoly (charpoly_eq_of_conj (det_isUnit_of_gram hU0 hU1 hgram) hcox) ℂ
 
 lemma mutEquiv_relabel (X : Mat n) (τ : Equiv.Perm (Fin n)) : MutEquiv X (relabel τ X) :=
   ⟨[], τ.symm, by rw [relabel_symm]; rfl⟩
