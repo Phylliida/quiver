@@ -119,7 +119,7 @@ lemma exists_level_lt (hskew : IsSkew B) (hup : UpperLabelled B) {c : ℝ} (hc :
       (fun i _ => (D.uT_pos sd hskew hup _).le) (Finset.mem_univ z.2)
     simp only at this; linarith
   have hpow : sd.ρ ^ (2 * z.1) ≤ ((sd.ρ ^ 2)⁻¹) ^ N := by
-    rw [← zpow_natCast, inv_zpow', ← zpow_natCast, ← zpow_mul]
+    rw [← zpow_natCast, _root_.inv_zpow', ← zpow_natCast, ← _root_.zpow_mul]
     exact zpow_le_zpow_right₀ hρ1.le (by push_cast; omega)
   calc sd.ρ ^ (2 * z.1) * D.uT sd (0, z.2) ≤ ((sd.ρ ^ 2)⁻¹) ^ N * C :=
         mul_le_mul hpow hle (D.uT_pos sd hskew hup _).le (by positivity)
@@ -140,7 +140,7 @@ lemma exists_level_gt (hskew : IsSkew B) (hup : UpperLabelled B) (c : ℝ) :
       (fun i _ => div_nonneg (abs_nonneg c) (D.uT_pos sd hskew hup _).le) (Finset.mem_univ z.2)
     simp only at this; linarith
   have hpow : (sd.ρ ^ 2) ^ N ≤ sd.ρ ^ (2 * z.1) := by
-    rw [← zpow_natCast, ← zpow_natCast, ← zpow_mul]
+    rw [← zpow_natCast, ← zpow_natCast, ← _root_.zpow_mul]
     exact zpow_le_zpow_right₀ hρ1.le (by push_cast; omega)
   have : |c| < sd.ρ ^ (2 * z.1) * D.uT sd (0, z.2) := by
     have h1 : |c| < C * D.uT sd (0, z.2) := by rwa [div_lt_iff₀ hu] at hle

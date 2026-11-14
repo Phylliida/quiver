@@ -344,7 +344,7 @@ theorem window_minus {B : Mat n} (σ : Equiv.Perm (Fin n)) {Γ : Fin n → Vec n
     ext i; simp [vR, simple, Pi.single_apply]
   have hρm : 0 < (sdQ.ρ ^ m)⁻¹ := inv_pos.2 (pow_pos (by linarith [sdQ.one_lt]) m)
   have hcox : coxPow (companion_isUnitri (relabel σ B)) (-(m : ℤ)) = cUi ^ m := by
-    rw [coxPow, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]; rfl
+    rw [coxPow, _root_.zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]; rfl
   rw [hcox, ← hcsign]
   have h1 : 0 < c k * ((sdQ.ρ ^ m)⁻¹ * (r0 k i : ℝ)) := by
     have := hm k i; rw [Pi.smul_apply, ← hr0R] at this; simpa [vR] using this

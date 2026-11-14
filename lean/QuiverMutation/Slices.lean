@@ -57,7 +57,7 @@ lemma module_trichotomy {M : D.Obj} (hM : D.IsMod M) :
     · exfalso
       have hm := D.sh_tobj_isMod (x := y) (by omega)
       have := D.mod_unique (D.tobj y) (D.sh (D.tobj y)) 0 (-1) hM hm (by
-        rw [zpow_neg, zpow_one, perm_inv_apply]; simp)
+        rw [_root_.zpow_neg, zpow_one, perm_inv_apply]; simp)
       omega
   · by_cases h2 : ∃ y, M = D.sh (D.tobj y)
     · obtain ⟨y, rfl⟩ := h2
@@ -198,7 +198,7 @@ lemma ev_phiU_shift (sd : SpectralData B) (u : ℝ) (v : Vec n) :
     ev (phiU sd (sd.ρ ^ (-2 : ℤ) * u)) v = sd.ρ⁻¹ * ev (phiU sd u) (coxeter B *ᵥ v) := by
   have hρ : sd.ρ ≠ 0 := by linarith [sd.one_lt]
   rw [ev_phiU, ev_phiU, ev_qF_coxeter hskew hup, ev_pF_coxeter hskew hup]
-  rw [zpow_neg, zpow_two]
+  rw [_root_.zpow_neg, zpow_two]
   field_simp
 
 /-- **Corollary `slicechamber`.** For `u > 0` not in `u(T)`, the set `{X ∈ T : u(X) < u}` is

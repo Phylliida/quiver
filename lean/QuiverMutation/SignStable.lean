@@ -84,7 +84,7 @@ theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : Upp
     rw [coxInvR, ← DerivedModel.toReal_pow]
     congr 1
     simp only [coxPow]
-    rw [zpow_neg, zpow_natCast, zpow_neg, zpow_one, ← inv_pow, Units.val_pow_eq_pow_val]
+    rw [_root_.zpow_neg, zpow_natCast, _root_.zpow_neg, zpow_one, ← inv_pow, Units.val_pow_eq_pow_val]
   have hρk : 0 < (sd.ρ ^ k0)⁻¹ := inv_pos.2 (pow_pos (by linarith [sd.one_lt]) k0)
   have hsign : ∀ i, 0 < ev (qF sd) (c' a) * ((seedOf B ksk).cvec a i : ℝ) := by
     intro i

@@ -419,7 +419,7 @@ theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
     have hev : ev φ z = u * (sd.ρ ^ k * -ev (ellM sd) (x a)) - sd.ρ ^ (-k) * -ev (ellP sd) (x a) := by
       rw [ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup, neg_neg, qF, pF, ev_neg_fun,
         ev_neg_fun]
-    have hρnk : sd.ρ ^ (-k) = (sd.ρ ^ k)⁻¹ := zpow_neg _ _
+    have hρnk : sd.ρ ^ (-k) = (sd.ρ ^ k)⁻¹ := _root_.zpow_neg _ _
     have hevle : |ev φ z| ≤ u * sd.ρ ^ k * Mm + (sd.ρ ^ k)⁻¹ * Mp := by
       rw [hev, hρnk]
       have h1 := hm a; have h2 := hp a

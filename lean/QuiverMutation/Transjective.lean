@@ -113,7 +113,7 @@ def IsRegular (X : D.Obj) : Prop :=
   D.IsMod X ∧ (∀ x, X ≠ D.tobj x) ∧ (∀ x, X ≠ D.sh (D.tobj x))
 
 lemma sh_zpow_add (r s : ℤ) (X : D.Obj) : (D.sh ^ (r + s)) X = (D.sh ^ r) ((D.sh ^ s) X) := by
-  rw [zpow_add, Equiv.Perm.mul_apply]
+  rw [_root_.zpow_add, Equiv.Perm.mul_apply]
 
 lemma sh_zpow_one (X : D.Obj) : (D.sh ^ (1 : ℤ)) X = D.sh X := by simp
 
@@ -126,10 +126,10 @@ lemma hom_sh_zpow (r : ℤ) (X Y : D.Obj) : D.hom ((D.sh ^ r) X) ((D.sh ^ r) Y) 
     | zero => simp
     | succ k ih =>
       intro X Y
-      rw [Nat.cast_succ, zpow_add_one, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ih, D.hom_sh]
+      rw [Nat.cast_succ, _root_.zpow_add_one, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ih, D.hom_sh]
   rcases Int.eq_nat_or_neg r with ⟨k, rfl | rfl⟩
   · exact hnat k X Y
-  · rw [zpow_neg]
+  · rw [_root_.zpow_neg]
     have : ∀ X Y, D.hom (((D.sh ^ (k : ℤ))⁻¹) X) (((D.sh ^ (k : ℤ))⁻¹) Y) = D.hom X Y := by
       intro X Y
       conv_rhs => rw [← perm_apply_inv (D.sh ^ (k : ℤ)) X,
@@ -143,25 +143,25 @@ lemma hom_tau_zpow (r : ℤ) (X Y : D.Obj) :
     | zero => simp
     | succ k ih =>
       intro X Y
-      rw [Nat.cast_succ, zpow_add_one, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ih, D.hom_tau]
+      rw [Nat.cast_succ, _root_.zpow_add_one, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ih, D.hom_tau]
   rcases Int.eq_nat_or_neg r with ⟨k, rfl | rfl⟩
   · exact hnat k X Y
-  · rw [zpow_neg]
+  · rw [_root_.zpow_neg]
     conv_rhs => rw [← perm_apply_inv (D.tau ^ (k : ℤ)) X,
       ← perm_apply_inv (D.tau ^ (k : ℤ)) Y, hnat]
 
 lemma sh_tau_zpow (m : ℤ) (X : D.Obj) : D.sh ((D.tau ^ m) X) = (D.tau ^ m) (D.sh X) := by
   have hc : D.sh * D.tau = D.tau * D.sh := Equiv.ext fun X => D.sh_tau X
-  have : Commute D.sh (D.tau ^ m) := (Commute.zpow_right hc m)
+  have : Commute D.sh (D.tau ^ m) := (_root_.Commute.zpow_right hc m)
   exact congrArg (fun f : Equiv.Perm D.Obj => f X) this.eq
 
 lemma tobj_tau (x : ℤ × Fin n) : D.tau (D.tobj x) = D.tobj (x.1 + 1, x.2) := by
   simp only [tobj]
-  rw [add_comm, zpow_add, zpow_one, Equiv.Perm.mul_apply]
+  rw [add_comm, _root_.zpow_add, zpow_one, Equiv.Perm.mul_apply]
 
 lemma tobj_tau_inv (x : ℤ × Fin n) : D.tau⁻¹ (D.tobj x) = D.tobj (x.1 - 1, x.2) := by
   simp only [tobj]
-  rw [sub_eq_add_neg, add_comm, zpow_add, zpow_neg, zpow_one, Equiv.Perm.mul_apply]
+  rw [sub_eq_add_neg, add_comm, _root_.zpow_add, _root_.zpow_neg, zpow_one, Equiv.Perm.mul_apply]
 
 lemma tobj_injective : Function.Injective D.tobj := fun x y h =>
   D.T_cls_inj x y (by simp only [tobj] at h; rw [h])
@@ -184,7 +184,7 @@ lemma tobj_eq_sh_pow (x : ℤ × Fin n) :
   by_cases hx : x.1 ≤ 0
   · exact ⟨D.tobj x, 0, D.tobj_isMod hx, Or.inl rfl, by simp, by simp [hx]⟩
   · refine ⟨D.sh (D.tobj x), -1, D.sh_tobj_isMod (by omega), Or.inr rfl, ?_, by simp [hx]⟩
-    rw [zpow_neg, zpow_one, perm_inv_apply]
+    rw [_root_.zpow_neg, zpow_one, perm_inv_apply]
 
 /-- **Morphisms between objects of `T` live in degrees `0` and `1`** (writeup, proof of
 Theorem M, Step 1). -/
@@ -211,7 +211,7 @@ lemma T_degrees (x y : ℤ × Fin n) (r : ℤ) (h0 : r ≠ 0) (h1 : r ≠ 1) :
       rw [show r + 0 - -1 = 0 by omega]
       simp only [zpow_zero, Equiv.Perm.one_apply]
       have hMx : M = D.sh (D.tobj x) := by
-        rw [hxM, ← Equiv.Perm.mul_apply, ← zpow_one_add]; simp
+        rw [hxM, ← Equiv.Perm.mul_apply, ← _root_.zpow_one_add]; simp
       have hNy : N = D.tobj y := by rw [hyN]; simp
       rw [hMx, hNy]
       exact D.hom_preinj_preproj x y (by omega) hyneg
@@ -225,14 +225,14 @@ lemma T_degrees (x y : ℤ × Fin n) (r : ℤ) (h0 : r ≠ 0) (h1 : r ≠ 1) :
         have hypos : ¬ y.1 ≤ 0 := fun h => by have := hby.2 h; omega
         have hMx : M = D.tobj x := by rw [hxM]; simp
         have hNy : N = D.sh (D.tobj y) := by
-          rw [hyN, ← Equiv.Perm.mul_apply, ← zpow_one_add]; simp
+          rw [hyN, ← Equiv.Perm.mul_apply, ← _root_.zpow_one_add]; simp
         rw [hMx, hNy, D.tobj_tau]
         by_cases hx1 : x.1 + 1 ≤ 0
         · exact D.hom_preinj_preproj y (x.1 + 1, x.2) (by omega) hx1
         · -- `τ P_i = I_i[-1]`: `Hom(N, I[-1]) = 0`
           have hI := D.sh_tobj_isMod (x := (x.1 + 1, x.2)) (by simp; omega)
           have : D.tobj (x.1 + 1, x.2) = (D.sh ^ (-1 : ℤ)) (D.sh (D.tobj (x.1 + 1, x.2))) := by
-            rw [zpow_neg, zpow_one, perm_inv_apply]
+            rw [_root_.zpow_neg, zpow_one, perm_inv_apply]
           rw [this]
           exact D.hom_vanish (D.sh_tobj_isMod (by omega)) hI (by norm_num) (by norm_num)
       · omega
@@ -264,16 +264,16 @@ lemma cls_tobj (hskew : IsSkew B) (hup : UpperLabelled B) (x : ℤ × Fin n) :
     | succ k ih =>
       intro X
       refine ⟨?_, ?_⟩
-      · rw [Nat.cast_succ, zpow_add_one, Equiv.Perm.mul_apply, (ih _).1, htau, pow_succ,
+      · rw [Nat.cast_succ, _root_.zpow_add_one, Equiv.Perm.mul_apply, (ih _).1, htau, pow_succ,
           Units.val_mul, mulVec_mulVec]
-      · rw [Nat.cast_succ, neg_add, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply, (ih _).2,
+      · rw [Nat.cast_succ, neg_add, _root_.zpow_add, _root_.zpow_neg_one, Equiv.Perm.mul_apply, (ih _).2,
           htauinv, pow_succ, Units.val_mul, mulVec_mulVec]
   simp only [tobj, tclass, coxPow]
   rw [← D.cls_P]
   rcases Int.eq_nat_or_neg x.1 with ⟨k, hk | hk⟩
   · rw [hk, zpow_natCast]; exact (hnat k _).1
   · rw [hk]
-    conv_rhs => rw [zpow_neg, zpow_natCast, ← inv_pow]
+    conv_rhs => rw [_root_.zpow_neg, zpow_natCast, ← inv_pow]
     exact (hnat k _).2
 
 /-! ### Lemma `homclosure` -/
@@ -295,7 +295,7 @@ theorem homclosure (x : ℤ × Fin n) (Z : D.Obj) (h : D.hom (D.tobj x) Z ≠ 0)
       · exfalso
         have hm := D.sh_tobj_isMod (x := y) (by omega)
         have := D.mod_unique (D.tobj y) (D.sh (D.tobj y)) 0 (-1) hY hm (by
-          rw [zpow_neg, zpow_one, perm_inv_apply]; simp)
+          rw [_root_.zpow_neg, zpow_one, perm_inv_apply]; simp)
         omega
     · by_cases h2 : ∃ y, Y = D.sh (D.tobj y)
       · obtain ⟨y, rfl⟩ := h2
@@ -337,7 +337,7 @@ theorem homclosure (x : ℤ × Fin n) (Z : D.Obj) (h : D.hom (D.tobj x) Z ≠ 0)
         · exact h (D.hom_reg_preproj Y (x.1 + 1, x.2) hreg.1 hreg.2.1 hreg.2.2 hx1)
         · have hI := D.sh_tobj_isMod (x := (x.1 + 1, x.2)) (by simp; omega)
           have : D.tobj (x.1 + 1, x.2) = (D.sh ^ (-1 : ℤ)) (D.sh (D.tobj (x.1 + 1, x.2))) := by
-            rw [zpow_neg, zpow_one, perm_inv_apply]
+            rw [_root_.zpow_neg, zpow_one, perm_inv_apply]
           rw [this] at h
           exact h (D.hom_vanish hreg.1 hI (by norm_num) (by norm_num))
       · exfalso
@@ -345,12 +345,12 @@ theorem homclosure (x : ℤ × Fin n) (Z : D.Obj) (h : D.hom (D.tobj x) Z ≠ 0)
         · exact h (D.hom_preinj_preproj y (x.1 + 1, x.2) hy hx1)
         · have hI := D.sh_tobj_isMod (x := (x.1 + 1, x.2)) (by simp; omega)
           have : D.tobj (x.1 + 1, x.2) = (D.sh ^ (-1 : ℤ)) (D.sh (D.tobj (x.1 + 1, x.2))) := by
-            rw [zpow_neg, zpow_one, perm_inv_apply]
+            rw [_root_.zpow_neg, zpow_one, perm_inv_apply]
           rw [this] at h
           exact h (D.hom_vanish (D.sh_tobj_isMod hy) hI (by norm_num) (by norm_num))
   · -- `X = N[-1]`, `N` preinjective
     have hNx : M = D.sh (D.tobj x) := by
-      rw [hxM, ← Equiv.Perm.mul_apply, ← zpow_one_add]; simp
+      rw [hxM, ← Equiv.Perm.mul_apply, ← _root_.zpow_one_add]; simp
     have hx1 : 1 ≤ x.1 := by
       by_contra hc; have := hax.2 (by omega); omega
     rcases hdeg with hd | hd
@@ -362,7 +362,7 @@ theorem homclosure (x : ℤ × Fin n) (Z : D.Obj) (h : D.hom (D.tobj x) Z ≠ 0)
       · exact absurd (D.hom_preinj_preproj x y hx1 hy) h
       · exact absurd (D.hom_preinj_reg Y x hreg.1 hreg.2.1 hreg.2.2 hx1) h
       · left; refine ⟨y, ?_⟩
-        rw [zpow_neg, zpow_one, perm_inv_apply]
+        rw [_root_.zpow_neg, zpow_one, perm_inv_apply]
     · have hr : r = 0 := by omega
       subst hr
       simp only [zpow_zero, Equiv.Perm.one_apply]

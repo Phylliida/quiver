@@ -4,7 +4,7 @@ Status: **P** proved (from the axioms listed), **A** axiom (literature), **C** a
 removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 `../writeup/acyclicity.tex`.
 
-**Summary (2026-11-13).** Theorem `chain` is now formalized (`chain`, see §8). The axiom `neville_fn` is now a theorem (`SevenCycles.lean`: Seven's chordless-cycle argument with signs, from `speyerThomas` and `igusaSchiffler`), so §7 rests on those two axioms only. The axiom `igusaSchiffler` is now a theorem for `c`-vectors (`seedGram`, `IgusaSchiffler.lean`), so seed orders, Theorem P and §7 rest on `speyerThomas` alone. Remaining literature axioms (6): `speyerThomas`, `calderoKeller`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `clusterModel_exists`.
+**Summary (2026-11-13).** Theorem `chain` is now formalized (`chain`, see §8). The axiom `neville_fn` is now a theorem (`SevenCycles.lean`: Seven's chordless-cycle argument with signs, from `speyerThomas` and `igusaSchiffler`), so §7 rests on those two axioms only. The axiom `igusaSchiffler` is now a theorem for `c`-vectors (`seedGram`, `IgusaSchiffler.lean`), so seed orders, Theorem P and §7 rest on `speyerThomas` alone. The axioms `spectralData_nonempty` and `preinj_limit` are now removed: (H5) including strict dominance is a theorem without axioms (`SpectralExists.lean`: Perron–Frobenius, Ringel's grips and cone, A'Campo's bipartite case). Remaining literature axioms (4): `speyerThomas`, `calderoKeller`, `derivedModel_nonempty`, `clusterModel_exists`.
 
 **Earlier summary (2026-11-12).** Every numbered result of the original writeup is formalized except the
 operation counts (`alg:bounded`, `thm:explicit`, which need a cost model) and the stopping rule of the
@@ -24,7 +24,7 @@ scope).
 | `thm:STrep` (a) | noncrossing exceptional sequence of a seed | not needed: Proposition `seedorder` is proved from `speyerThomas` alone (Igusa–Schiffler for `c`-vectors is the theorem `seedGram`) | — (not needed) |
 | `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
 | (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
-| (H5) | spectral facts | `spectralData_nonempty` (A), `spectral_dominant` (theorem, `Dominance.lean`, from the literature axiom `preinj_limit`) | A |
+| (H5) | spectral facts | `spectralData_nonempty`, `spectral_dominant` (theorems, `SpectralExists.lean`, no axioms) | P |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P  |
 | `thm:dyer` | Deodhar–Dyer | `dyer_simple_system` (P, for bases, via `dyer_simple_aux`); the rank-two case is no longer used | P |
@@ -120,8 +120,14 @@ scope).
 ## Former axioms now proved
 * `finiteType_weights` (FZ/BR/FST weights `≤ 2`): `weights_le_two_of_psd` (2026-11-12), by Cauchy–Schwarz on the `c`-vectors at a
   seed order; replaced by the smaller literature axiom `isWild_of_not_psd` (Kac's trichotomy + Ringel/Howlett), itself now a theorem (`WildPSD.lean`, elementary sweep argument).
-* `spectral_dominant` (our claim (H5) for quivers with cycles): `Dominance.lean` (2026-11-12), from the literature axiom
-  `preinj_limit` (limits of preinjective classes; Lenzing–de la Peña survey, citing Dlab–Ringel and de la Peña–Takane).
+* `spectral_dominant` (our claim (H5) for quivers with cycles): first (2026-11-12) derived from the literature axiom
+  `preinj_limit`; since 2026-11-13 a theorem without axioms (`SpectralExists.lean`).
+* `spectralData_nonempty` and `preinj_limit` (2026-11-13): removed. Ringel, Math. Ann. 300 (1994), formalized:
+  `PerronFrobenius.lean` (Perron–Frobenius for primitive matrices), `RingelCone.lean` (Props 2–3; primitivity via the
+  cone order instead of Ringel's exact-time claims), `WildDeg.lean` (wild ⇒ vertex of degree `≥ 3`), `MakeSource.lean`
+  (Lemma 1), `GripExists.lean` (Prop 1 via minimal partial grips), `FlipMoves.lean` (moves across predecessor-closed
+  sets preserve the Coxeter polynomial and positive eigenvectors), `Arbor.lean` + `BipartiteSpec.lean` (A'Campo's
+  bipartite case, `Φ + Φ⁻¹ + 2 = T²`), `SpectralExists.lean` (assembly; `y⁺` from the opposite quiver).
 * `smallSeed` (our claim from Theorem D): `SmallSeed.lean` (2026-11-12). Wild case `wild_small`, finite/affine case
   `smallSeed_finite` (via `weights_le_two_of_psd`; case split by the theorem `isWild_of_not_psd`), disconnected case by gluing (`Glue.lean`).
 * `realRoot_nonneg_or_nonpos` (Kac): `Kac.realRoot_sign` in `Kac.lean` — word length in the matrix group, parity via

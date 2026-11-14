@@ -9,9 +9,9 @@ For an upper labelled acyclic quiver `B⁰` with Euler matrix `U₀ = U(B⁰, id
 `Φ = s_1 ⋯ s_n` (`= -U₀⁻¹U₀ᵀ`, `companion_mul_coxeter`):
 * `projClass i`, the class of the indecomposable projective `P_i`: `χ₀([P_i], x) = x_i`;
 * `tclass m i = Φ^m [P_i]`, the class of `τ^m P_i`;
-* (H5) as axioms: for connected wild `B⁰`, `Φ` has a simple real eigenvalue `ρ > 1` of maximal
-  modulus with positive eigenvectors `y^±` for `ρ^{±1}` (de la Peña–Takane, Ringel), and `ρ` is
-  strictly dominant (A'Campo for trees; **no reference found for quivers with cycles**);
+* (H5) the structure `SpectralData`: for connected wild `B⁰`, `Φ` has a simple real eigenvalue
+  `ρ > 1` of maximal modulus with positive eigenvectors `y^±` for `ρ^{±1}`; it exists and `ρ` is
+  strictly dominant (`SpectralExists.lean`: Ringel's grips, A'Campo's bipartite argument);
 * the Perron functionals `ℓ⁺ = χ₀(y⁻, -)`, `ℓ⁻ = χ₀(y⁺, -)`, `p = -ℓ⁺`, `q = -ℓ⁻`, and Lemma
   `perron` (a), (b).
 -/
@@ -102,13 +102,8 @@ structure SpectralData (B : Mat n) where
   yp_eig : toReal (coxeter B) *ᵥ yp = ρ • yp
   ym_eig : toReal (coxeter B) *ᵥ ym = ρ⁻¹ • ym
 
-/-- **(H5), literature part** (de la Peña–Takane, *Spectral properties of Coxeter transformations
-and applications*, Arch. Math. 55 (1990); Ringel, *The spectral radius of the Coxeter
-transformations for a generalized Cartan matrix*, Math. Ann. 300 (1994)). For a connected wild
-acyclic quiver, the spectral radius `ρ > 1` of `Φ` is a simple root of the Coxeter polynomial, and
-there are eigenvectors `y^±` with positive coordinates for `ρ^{±1}`. -/
-axiom spectralData_nonempty {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hconn : IsConnected B) (hwild : IsWild B) : Nonempty (SpectralData B)
+/- The existence of spectral data (`spectralData_nonempty`, formerly an axiom) is proved in
+`SpectralExists.lean` (Ringel; A'Campo for the bipartite case). -/
 
 /-! ### Classes of projectives and of the transjective component -/
 

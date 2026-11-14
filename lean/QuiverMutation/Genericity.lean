@@ -69,7 +69,7 @@ lemma rho_zpow_ne_rat (sd : SpectralData B) {k : ℤ} (hk : k ≠ 0) (q : ℚ) :
     obtain ⟨m, rfl⟩ : ∃ m : ℕ, k = -(m : ℤ) := ⟨(-k).toNat, by omega⟩
     have hm : 0 < m := by omega
     apply key m hm q⁻¹
-    rw [Rat.cast_inv, ← hq, mul_neg, zpow_neg, inv_inv, zpow_mul, zpow_natCast]
+    rw [Rat.cast_inv, ← hq, mul_neg, _root_.zpow_neg, inv_inv, _root_.zpow_mul, zpow_natCast]
     norm_cast; rw [pow_mul]
   · obtain ⟨m, rfl⟩ : ∃ m : ℕ, k = (m : ℤ) := ⟨k.toNat, by omega⟩
     have hm : 0 < m := by exact_mod_cast hpos

@@ -124,7 +124,7 @@ lemma euler_T (x y : ℤ × Fin n) :
   have hsh2 : ∀ Z : D.Obj, (D.sh ^ (2 : ℤ)) Z = D.sh (D.sh Z) := fun Z => by
     rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) by rfl, zpow_natCast, pow_two, Equiv.Perm.mul_apply]
   have hshm1 : ∀ Z : D.Obj, (D.sh ^ (-1 : ℤ)) (D.sh Z) = Z := fun Z => by
-    rw [zpow_neg, zpow_one, perm_inv_apply]
+    rw [_root_.zpow_neg, zpow_one, perm_inv_apply]
   rcases le_or_gt x.1 0 with hx | hx <;> rcases le_or_gt y.1 0 with hy | hy
   · exact D.euler _ _ (D.tobj_isMod hx) (D.tobj_isMod hy)
   · -- `X` a module, `Y = N[-1]`
@@ -141,7 +141,7 @@ lemma euler_T (x y : ℤ × Fin n) :
     have he := D.euler _ _ (D.sh_tobj_isMod (x := x) (by omega)) (D.tobj_isMod hy)
     have h1 : D.hom (D.sh (D.tobj x)) (D.tobj y) = 0 := by
       have := D.T_degrees x y (-1) (by norm_num) (by norm_num)
-      rw [← D.hom_sh, zpow_neg, zpow_one, perm_apply_inv] at this
+      rw [← D.hom_sh, _root_.zpow_neg, zpow_one, perm_apply_inv] at this
       exact this
     have h2 : D.hom (D.sh (D.tobj x)) (D.sh (D.tobj y)) = D.hom (D.tobj x) (D.tobj y) := D.hom_sh _ _
     have h3 : D.hom (D.tobj x) (D.sh (D.tobj y)) = 0 := by

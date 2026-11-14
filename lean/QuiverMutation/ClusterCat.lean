@@ -50,7 +50,7 @@ lemma coxPow_natCast_eq {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0
 lemma coxPow_mul_coxPow (B0 : Mat n) (a b : ℤ) :
     coxPow (companion_isUnitri B0) a * coxPow (companion_isUnitri B0) b =
       coxPow (companion_isUnitri B0) (a + b) := by
-  unfold coxPow; rw [← Units.val_mul, ← zpow_add]
+  unfold coxPow; rw [← Units.val_mul, ← _root_.zpow_add]
 
 lemma coxPow_mulVec_tclass (B0 : Mat n) (a b : ℤ) (i : Fin n) :
     coxPow (companion_isUnitri B0) a *ᵥ tclass B0 b i = tclass B0 (a + b) i := by
@@ -105,7 +105,7 @@ theorem initCT_isCT : D.IsCT D.initCT where
       have hI := D.T_shmod 1 a le_rfl
       simp only [zpow_one] at hI
       have e : D.tau (D.P a) = (D.sh ^ (-1 : ℤ)) (D.sh (D.tau (D.P a))) := by
-        simp [zpow_neg, zpow_one]
+        simp [_root_.zpow_neg, zpow_one]
       rw [e]
       exact D.hom_mod_vanish _ _ (-1) (D.P_mod b) hI (by norm_num) (by norm_num)
     simp only [extC, initCT, D.hom_sh, hvan, add_zero]

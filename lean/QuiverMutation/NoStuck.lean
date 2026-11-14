@@ -81,7 +81,7 @@ lemma refl_conj_zpow (k : ℤ) :
     have := map_zpow (MulAut.conj s) (s * s') k
     simp only [MulAut.conj_apply, hsinv] at this
     exact this
-  rw [hconj, h1, inv_zpow']
+  rw [hconj, h1, _root_.inv_zpow']
 
 omit hS in
 include hγ hγ' in
@@ -109,14 +109,14 @@ lemma dihedral_normal_form {M : Mat n} (hM : IsWgenI S ![γ, γ'] M) :
         rw [hk]; change (s * ω ^ k).val = _; rw [hcomm]
       · refine ⟨-(k + 1), Or.inr ?_⟩
         rw [hk]; change (s' * ω ^ k).val = _
-        rw [hs', mul_assoc, ← zpow_one_add, hcomm, add_comm]
+        rw [hs', mul_assoc, ← _root_.zpow_one_add, hcomm, add_comm]
     · fin_cases i
       · refine ⟨-k, Or.inl ?_⟩
         rw [hk]; change (s * (ω ^ k * s)).val = _
         rw [← mul_assoc, hcomm, mul_assoc, hs, mul_one]
       · refine ⟨-(k + 1), Or.inl ?_⟩
         rw [hk]; change (s' * (ω ^ k * s)).val = _
-        rw [hs', mul_assoc, ← mul_assoc ω, ← zpow_one_add, ← mul_assoc, hcomm, mul_assoc, hs,
+        rw [hs', mul_assoc, ← mul_assoc ω, ← _root_.zpow_one_add, ← mul_assoc, hcomm, mul_assoc, hs,
           mul_one, add_comm]
 
 end Dihedral
@@ -134,13 +134,13 @@ lemma isW_zpow_of {S : Mat n} {u : (Mat n)ˣ} (h1 : IsW S u.val) (h2 : IsW S (u�
       exact ⟨ih.1.comp h1, ih.2.comp h2⟩
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
   · simp only [zpow_natCast, ← inv_pow]; exact hnat k
-  · simp only [zpow_neg, zpow_natCast, inv_inv, ← inv_pow]; exact ⟨(hnat k).2, (hnat k).1⟩
+  · simp only [_root_.zpow_neg, zpow_natCast, inv_inv, ← inv_pow]; exact ⟨(hnat k).2, (hnat k).1⟩
 
 lemma det_units_zpow_eq_one {u : (Mat n)ˣ} (h : u.val.det = 1) (m : ℤ) : ((u ^ m).val).det = 1 := by
   have hu : Units.map (Matrix.detMonoidHom : Mat n →* ℤ) u = 1 := by
     ext; simpa using h
   have h2 : Units.map (Matrix.detMonoidHom : Mat n →* ℤ) (u ^ m) = 1 := by
-    rw [map_zpow, hu, one_zpow]
+    rw [map_zpow, hu, _root_.one_zpow]
   have h3 : (Units.map (Matrix.detMonoidHom : Mat n →* ℤ) (u ^ m)).val = 1 := by rw [h2]; rfl
   rw [Units.coe_map] at h3
   exact h3
@@ -234,7 +234,7 @@ lemma refl_mem_dihedral {χ : Vec n} (hχ : bil S χ χ = 2)
     intro m x hx
     rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
     · rw [zpow_natCast]; exact (hnat k x hx).1
-    · rw [zpow_neg, zpow_natCast, ← inv_pow]; exact (hnat k x hx).2
+    · rw [_root_.zpow_neg, zpow_natCast, ← inv_pow]; exact (hnat k x hx).2
   -- conjugation by `ω^m`
   have hconjm : ∀ (m : ℤ) (v : Vec n), (ω ^ m).val * reflMat S v * ((ω ^ m)⁻¹).val =
       reflMat S ((ω ^ m).val *ᵥ v) := by
@@ -259,14 +259,14 @@ lemma refl_mem_dihedral {χ : Vec n} (hχ : bil S χ χ = 2)
   obtain ⟨m, hm | hm⟩ := Int.even_or_odd' k
   · -- `ω^{2m} s = ω^m s ω^{-m}`
     have hU : ω ^ k * s = ω ^ m * s * (ω ^ m)⁻¹ := by
-      rw [hm, mul_assoc, ← zpow_neg, hcomm (-m), neg_neg, ← mul_assoc, ← zpow_add, two_mul]
+      rw [hm, mul_assoc, ← _root_.zpow_neg, hcomm (-m), neg_neg, ← mul_assoc, ← _root_.zpow_add, two_mul]
     refine hfinish ((ω ^ m).val *ᵥ γ) ?_ (hspan m γ ⟨1, 0, by simp⟩) ?_
     · rw [(isW_zpow_of hωW hωiW m).1.bil_mulVec hS]; exact hγ
     · rw [hk, hU, Units.val_mul, Units.val_mul, hsv, hconjm]
   · -- `ω^{2m+1} s = ω^m (ω s) ω^{-m}`, and `ω s = s_γ s_{γ'} s_γ = s_{s_γ γ'}`
     have hU : ω ^ k * s = ω ^ m * (ω * s) * (ω ^ m)⁻¹ := by
-      rw [hm, mul_assoc, mul_assoc, ← zpow_neg, hcomm (-m), neg_neg, ← mul_assoc ω,
-        ← zpow_one_add, ← mul_assoc, ← zpow_add]
+      rw [hm, mul_assoc, mul_assoc, ← _root_.zpow_neg, hcomm (-m), neg_neg, ← mul_assoc ω,
+        ← _root_.zpow_one_add, ← mul_assoc, ← _root_.zpow_add]
       congr 2; ring
     have hωs : (ω * s).val = reflMat S (reflMat S γ *ᵥ γ') := by
       have := reflMat_mulVec_conj hS hγW (reflMat_mul_self hγ) (reflMat_mul_self hγ) γ'

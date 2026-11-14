@@ -23,22 +23,26 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
-| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit` |
+| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `derivedModel_nonempty` |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
 | `Kac.realRoot_sign`, `realRoot_nonneg_or_nonpos` | Kac's theorem: real roots are positive or negative (was an axiom) | none |
 | `theoremA` | Theorem A, algorithmic form | `speyerThomas` |
 | `cor_class` | Corollary `class` | `calderoKeller` |
-| `DerivedModel.theoremM` | Theorem M | model fields, `preinj_limit` |
-| `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields, `preinj_limit` |
-| `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | `preinj_limit` (no Dyer, no Kac) |
+| `DerivedModel.theoremM` | Theorem M | model fields only |
+| `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
+| `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature (incl. `clusterModel_exists`, through `tauShift`) |
-| `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `preinj_limit`, ...) |
+| `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `speyerThomas`) |
 | `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists`, `speyerThomas` |
 | `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic | the axioms of `decideMA_iff` and `calderoKeller` |
-| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `spectralData_nonempty`, `preinj_limit`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
-| `spectral_dominant` | (H5) strict dominance of `ρ` (was a claim) | `preinj_limit` |
+| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
+| `spectralData_nonempty`, `spectral_dominant` | (H5): simple, strictly dominant `ρ > 1` with positive eigenvectors (were axioms; Ringel 1994 + A'Campo, `SpectralExists.lean`) | none |
+| `perron_frobenius` | Perron–Frobenius for primitive nonnegative real matrices | none |
+| `Grip.primitive`, `Grip.nonneg_M` | Ringel's Propositions 2–3: `Φ⁻¹` is nonnegative and primitive in the grip basis | none |
+| `exists_grip`, `makeSource`, `wild_deg3` | Ringel's Lemma 1 / Proposition 1 (grips after changes of orientation) | none |
+| `specOut_bipartite` | A'Campo: the bipartite case | none |
 | `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |
 | `gset` | Lemma `gset` (which exponents certify) | none |
 | `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`) |

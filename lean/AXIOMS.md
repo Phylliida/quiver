@@ -21,14 +21,14 @@ with its source below.
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes, `dlPT_plus`/`dlPT_minus`; **same caveat as `preinj_limit`**: the review of [dlPT90] states it for bipartite `Δ`, the general statement is in the Lenzing–de la Peña survey; used only for `p(R) < 0 < q(R)` on regular modules, `perron_regular`), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
-| `spectralData_nonempty` | (H5): `ρ > 1` is a simple root of the Coxeter polynomial of maximal modulus, with positive eigenvectors (Perron–Frobenius for the Coxeter transformation: de la Peña, Takane; Ringel) | all of §5 |
+| `derivedModel_nonempty` | (H1)–(H4): `D^b(mod kQ₀)` for an upper labelled connected wild acyclic `Q₀`. The fields of `DerivedModel` are standard facts: Happel (Serre duality, AR translation, transjective component `ℤQ₀ᵒᵖ`), Ringel, Bondal (Kronecker), Crawley-Boevey, Kac (real roots are classes of indecomposables), de la Peña–Takane (limits of regular classes, `dlPT_plus`/`dlPT_minus`; **caveat**: the zbMATH review of [dlPT90] states it for bipartite `Δ`, the general statement is in the Lenzing–de la Peña survey, arXiv:0805.1018, §1 (ii)(e); used only for `p(R) < 0 < q(R)` on regular modules, `perron_regular`), slice hearts (`slice`) | Theorem M and everything after it in §5. Theorems B and B′ take a model of `Q₀` as a parameter; Theorem B′ also uses this axiom for the slice quiver `Q₁` |
+| ~~`spectralData_nonempty`~~ | (H5): `ρ > 1` is a simple root of the Coxeter polynomial of maximal modulus, with positive eigenvectors | **now a theorem** (`SpectralExists.lean`, 2026-11-13), no axioms beyond Lean's: Ringel, *The spectral radius of the Coxeter transformations for a generalized Cartan matrix*, Math. Ann. 300 (1994), and A'Campo's bipartite argument. Perron–Frobenius for primitive matrices (`PerronFrobenius.lean`); Ringel's cone and primitivity for a grip (`RingelCone.lean`); grips exist after admissible changes of orientation, starting from a vertex of degree `≥ 3` (`WildDeg.lean`, `MakeSource.lean`, `GripExists.lean`); otherwise the quiver is an arborescence, hence bipartite after moves, and `Φ + Φ⁻¹ + 2 = T²` (`Arbor.lean`, `BipartiteSpec.lean`); moves preserve the Coxeter polynomial and positive eigenvectors (`FlipMoves.lean`); `y⁺` from the opposite quiver |
 
 ## Limits of preinjective classes (`Dominance.lean`)
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `preinj_limit` | for a connected wild hereditary `kQ₀` and an indecomposable injective `I_i` (class `U₀⁻¹ e_i`), `ρ^{-k} Φ^k [I_i] → c y⁺` with `c > 0`. **Support:** stated for every connected wild `k[Δ]` (preinjective and regular modules) by Lenzing–de la Peña, *Spectral analysis of finite dimensional algebras and singularities*, arXiv:0805.1018, §1 (ii)(e), who attribute it to Dlab–Ringel (Proc. AMS 83, 1981) and de la Peña–Takane (Arch. Math. 55, 1990). The zbMATH review of de la Peña–Takane (MaRDI Q1262929) states their theorem for a **bipartite** `Δ` (neither Dynkin nor Euclidean). So for quivers whose underlying graph is not bipartite we rely on the survey's general statement; Dlab–Ringel was not checked. | proof of `spectral_dominant` (the injective classes form a basis, so an eigenvalue `μ ≠ ρ` with `|μ| = ρ` would make `(μ/ρ)^k` converge) |
+| ~~`preinj_limit`~~ | limits `ρ^{-k} Φ^k [I_i] → c y⁺` of preinjective classes (Lenzing–de la Peña survey, citing Dlab–Ringel and de la Peña–Takane) | **removed** (2026-11-13): strict dominance (`spectral_dominant`) is now part of the Perron–Frobenius output of the proof of `spectralData_nonempty` |
 
 ## Indefinite Cartan forms are wild (`Axioms/FiniteType.lean`, now axiom-free)
 
@@ -70,13 +70,14 @@ category are represented by lifts to `mod H ∨ H[1]` (`IsFD`), `Ext¹_C` by `ex
 
 | Axiom | Source | Status |
 |---|---|---|
-| ~~`spectral_dominant`~~ | (H5) strict dominance of `ρ` | **now a theorem** (`Dominance.lean`, 2026-11-12) from the literature axiom `preinj_limit` below |
+| ~~`spectral_dominant`~~ | (H5) strict dominance of `ρ` | **now a theorem without axioms** (`SpectralExists.lean`, 2026-11-13; from 2026-11-12 to 2026-11-13 it was derived from the literature axiom `preinj_limit`, now removed) |
 | ~~`tauShift`~~ | writeup Lemma `tau-shift` | **now a theorem** (`TauShift.lean`, 2026-11-12), proved as in writeup Section `sec:tauproof`: re-rooting by source rounds is `τ_C` on cluster-tilting objects (`ClusterRound.lean`, from `complement`, `tauC_*`, `cls_inj`, `lemmaD`), and the classes `Φ^m C` stabilize (`ClusterStab.lean`). Uses the literature axiom `clusterModel_exists` |
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, via the theorem `weights_le_two_of_psd`; case split by `isWild_of_not_psd`, now a theorem), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff` now uses only literature axioms (with the caveat on `preinj_limit` above): `derivedModel_nonempty`,
-`preinj_limit`, `spectralData_nonempty` and `speyerThomas`. **No claim of the writeup
-remains an axiom**: `tauShift` is a theorem from `clusterModel_exists`; Theorem B uses
-`clusterModel_exists`, `preinj_limit`, `spectralData_nonempty`, `speyerThomas`. Every soundness result
+`decideMA_iff` now uses only the literature axioms `derivedModel_nonempty` and `speyerThomas`.
+**No claim of the writeup remains an axiom**: `tauShift` is a theorem from `clusterModel_exists`;
+Theorem B uses `clusterModel_exists` and `speyerThomas`. Since 2026-11-13 the spectral facts (H5),
+including strict dominance, are theorems without axioms (`SpectralExists.lean`). Every soundness result
+Every soundness result
 (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example
 `B33_mutationAcyclic`) uses only `speyerThomas`.

@@ -31,7 +31,7 @@ def cT (x : ℤ × Fin n) : D.Obj := if x.1 ≤ 0 then D.tobj x else D.sh (D.tob
 variable {D}
 
 lemma tau_tobj (x : ℤ × Fin n) : D.tau (D.tobj x) = D.tobj (x.1 + 1, x.2) := by
-  simp only [tobj]; rw [add_comm, zpow_add, zpow_one, Equiv.Perm.mul_apply]
+  simp only [tobj]; rw [add_comm, _root_.zpow_add, zpow_one, Equiv.Perm.mul_apply]
 
 lemma tobj_zero (i : Fin n) : D.tobj (0, i) = D.P i := by simp [tobj]
 

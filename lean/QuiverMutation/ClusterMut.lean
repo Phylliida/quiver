@@ -82,12 +82,12 @@ lemma tauC_injOn {X Y : D.Obj} (hX : D.IsFD X) (hY : D.IsFD Y) (h : D.tauC X = D
       D.tau.injective (by rw [← D.sh_tau, Equiv.apply_symm_apply]; exact h.symm)
     have hm : D.IsMod (D.tau.symm (D.P i)) := by
       have := D.T_mod (-1) i (by norm_num)
-      simpa [zpow_neg, zpow_one] using this
+      simpa [_root_.zpow_neg, zpow_one] using this
     rcases hY with hYm | ⟨j, hj⟩
     · exact sh_ne_mod_of_mod hm hYm hY'.symm
     · rw [hY'] at hj
       have h2 := D.sh.injective hj
-      have := D.T_cls_inj (-1, i) (0, j) (by simp [zpow_neg, zpow_one, h2])
+      have := D.T_cls_inj (-1, i) (0, j) (by simp [_root_.zpow_neg, zpow_one, h2])
       simp at this
   · exfalso
     obtain ⟨j, rfl⟩ := hYP; push Not at hXP
@@ -96,12 +96,12 @@ lemma tauC_injOn {X Y : D.Obj} (hX : D.IsFD X) (hY : D.IsFD Y) (h : D.tauC X = D
       D.tau.injective (by rw [← D.sh_tau, Equiv.apply_symm_apply]; exact h)
     have hm : D.IsMod (D.tau.symm (D.P j)) := by
       have := D.T_mod (-1) j (by norm_num)
-      simpa [zpow_neg, zpow_one] using this
+      simpa [_root_.zpow_neg, zpow_one] using this
     rcases hX with hXm | ⟨i, hi⟩
     · exact sh_ne_mod_of_mod hm hXm hX'.symm
     · rw [hX'] at hi
       have h2 := D.sh.injective hi
-      have := D.T_cls_inj (-1, j) (0, i) (by simp [zpow_neg, zpow_one, h2])
+      have := D.T_cls_inj (-1, j) (0, i) (by simp [_root_.zpow_neg, zpow_one, h2])
       simp at this
   · push Not at hXP hYP
     rw [tauC_of_not_P hXP, tauC_of_not_P hYP] at h

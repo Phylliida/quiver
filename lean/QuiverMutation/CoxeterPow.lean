@@ -80,7 +80,7 @@ lemma isW_coxUnit_zpow {U : Mat n} (hU : IsUnitri U) (m : ℤ) :
       exact ⟨ih.1.comp hc, ih.2.comp hci⟩
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
   · simp only [zpow_natCast, ← inv_pow]; exact hnat k
-  · simp only [zpow_neg, zpow_natCast, inv_inv, ← inv_pow]; exact ⟨(hnat k).2, (hnat k).1⟩
+  · simp only [_root_.zpow_neg, zpow_natCast, inv_inv, ← inv_pow]; exact ⟨(hnat k).2, (hnat k).1⟩
 
 lemma isW_coxPow {U : Mat n} (hU : IsUnitri U) (m : ℤ) : IsW (U + Uᵀ) (coxPow hU m) :=
   (isW_coxUnit_zpow hU m).1
@@ -111,19 +111,19 @@ lemma coxPow_preserves {U : Mat n} (hU : IsUnitri U) (m : ℤ) :
   unfold coxPow
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
   · rw [zpow_natCast]; exact key _ hc k
-  · rw [zpow_neg, zpow_natCast, ← inv_pow]; exact key _ hci k
+  · rw [_root_.zpow_neg, zpow_natCast, ← inv_pow]; exact key _ hci k
 
 lemma coxPow_inv {U : Mat n} (hU : IsUnitri U) (m : ℤ) :
     coxPow hU (-m) * coxPow hU m = 1 ∧ coxPow hU m * coxPow hU (-m) = 1 := by
   unfold coxPow
   constructor
-  · rw [← Units.val_mul, ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one]
-  · rw [← Units.val_mul, ← zpow_add, add_neg_cancel, zpow_zero, Units.val_one]
+  · rw [← Units.val_mul, ← _root_.zpow_add, neg_add_cancel, zpow_zero, Units.val_one]
+  · rw [← Units.val_mul, ← _root_.zpow_add, add_neg_cancel, zpow_zero, Units.val_one]
 
 lemma coxPow_commute {U : Mat n} (hU : IsUnitri U) (m : ℤ) :
     coxPow hU m * reflProd (U + Uᵀ) simple = reflProd (U + Uᵀ) simple * coxPow hU m := by
   have : reflProd (U + Uᵀ) simple = coxPow hU 1 := by simp [coxPow, coxUnit]
   rw [this]; unfold coxPow
-  rw [← Units.val_mul, ← Units.val_mul, ← zpow_add, ← zpow_add, add_comm]
+  rw [← Units.val_mul, ← Units.val_mul, ← _root_.zpow_add, ← _root_.zpow_add, add_comm]
 
 end QuiverMutation

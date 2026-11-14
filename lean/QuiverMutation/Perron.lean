@@ -59,7 +59,7 @@ lemma ev_pF_coxPow (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData
   unfold coxPow
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
   · rw [zpow_natCast, zpow_natCast]; exact (hnat k v).1
-  · rw [zpow_neg, zpow_natCast, ← inv_pow, zpow_neg, zpow_natCast, ← inv_pow]; exact (hnat k v).2
+  · rw [_root_.zpow_neg, zpow_natCast, ← inv_pow, _root_.zpow_neg, zpow_natCast, ← inv_pow]; exact (hnat k v).2
 
 /-- `q(Φ^m v) = ρ^{-m} q(v)`. -/
 lemma ev_qF_coxPow (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData B) (m : ℤ)
@@ -86,8 +86,8 @@ lemma ev_qF_coxPow (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData
       constructor <;> ring
   unfold coxPow
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
-  · rw [zpow_natCast, zpow_neg, zpow_natCast, ← inv_pow]; exact (hnat k v).1
-  · rw [zpow_neg, zpow_natCast, ← inv_pow, neg_neg, zpow_natCast]; exact (hnat k v).2
+  · rw [zpow_natCast, _root_.zpow_neg, zpow_natCast, ← inv_pow]; exact (hnat k v).1
+  · rw [_root_.zpow_neg, zpow_natCast, ← inv_pow, neg_neg, zpow_natCast]; exact (hnat k v).2
 
 lemma pF_tclass (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData B) (m : ℤ)
     (i : Fin n) : ev (pF sd) (tclass B m i) = sd.ρ ^ m * (sd.ρ⁻¹ * sd.ym i) := by
@@ -115,7 +115,7 @@ lemma uval_tclass (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData 
   have hρ : sd.ρ ≠ 0 := by linarith [sd.one_lt]
   simp only [uval, pF_tclass hskew hup, qF_tclass hskew hup, zpow_zero, neg_zero, one_mul]
   have hq : sd.ρ * sd.yp i ≠ 0 := mul_ne_zero hρ (sd.yp_pos i).ne'
-  rw [zpow_neg, two_mul, zpow_add₀ hρ]
+  rw [_root_.zpow_neg, two_mul, zpow_add₀ hρ]
   field_simp
 
 lemma uval_tclass_pos (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralData B) (m : ℤ)
