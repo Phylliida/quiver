@@ -93,3 +93,26 @@ Edits:
 - ql frames checked; fixed: pseudocode indentation (Text strips leading spaces), box around notes, label backgrounds, y₊ label overlap. Starting final renders of DiskScene, Descent, Algorithm.
 - final renders done; assembling
 - assembled 39:46 (2386 s), subs muxed, 100 beats audible. Committing.
+
+## 2026-11-14 — question: a rep-theory-free termination proof?
+Reading the writeup: the algorithm only uses the arrow version of Theorem M (closure under AR successors). Since u(τ⁻¹X) = ρ⁻²u(X), that reduces to finitely many inequalities on the Perron vectors: for each arrow i→j of Q0, ρ⁻² < r_i/r_j < 1 with r = y⁻/y⁺. Testing this numerically (scratchpad/arrowM.py).
+Findings:
+- No violation of the arrow inequality in 16,412 random wild connected acyclic quivers (n = 3–7); the extremes come within 1e-8 of both bounds.
+- Triangle (2,2,2): h = log_ρ(y⁻/y⁺) has increments 2/3, 2/3, 4/3. Trees: increments exactly 1 (bipartite gives r = 1/ρ on sources/sinks; sink/source flips multiply r by ρ²).
+- Averaging identity (checked): r_k = Σ_out α(r_j/ρ) + Σ_in β(ρ r_i), with α + β = 1.
+- Arrow version plus directedness gives full Theorem M, so Theorem M ⇔ the finite inequality.
+- The other rep-theory input is Speyer–Thomas (key fact, seed orders, soundness); Fu–Keller only for SELECT.
+
+## 2026-11-14 — writing a combinatorial proof (Speyer–Thomas allowed)
+Work directory: docs/combinatorial-M/.
+Reformulation: a = y⁺ is the right PF vector of M(t) = tN + Nᵀ at t = ρ, with λ(ρ) = ρ+1; c = y⁻ is the right PF vector of M(1/ρ).
+Claim G (generalization): for t1 < t2, z = x(t2)/x(t1), every arrow k→j has 1 < z_k/z_j < t2/t1. The special case t1 = 1/ρ, t2 = ρ is the arrow inequality. Infinitesimal form: d log(x_j/x_k)/d log t ∈ (−1, 0). Testing numerically.
+Progress:
+- Claim G is false; the inequality fails at t ≠ ρ, so the Coxeter eigen-equation is essential.
+- Proved: arrows with b ≥ 2, using the local bounds ρ²b²/(ρ+1)² ≤ r_j/r_i ≤ (ρ+1)²/b². Trees and graded quivers: increment exactly 1.
+- Reduction: Theorem M ⇔ for every orientation in the reflection class, r strictly increases along each arrow (lower bound only).
+- Tight case: a weak b = 1 arrow parallel to a heavy path (square path: increments 2/3 ×3 and 2 − ε).
+- WebSearch hit the session limit.
+Next: test whether the inequality holds for real weights ≥ 1 (then an analytic proof is plausible) or needs integrality (then it must be root-theoretic).
+- Real weights ≥ 1: no violations; weights < 1: violations. So the proof needs only b ≥ 1, not integrality.
+- Stopped at the usage limit; status written to docs/combinatorial-M/NOTES.md.
