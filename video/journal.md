@@ -116,3 +116,11 @@ Progress:
 Next: test whether the inequality holds for real weights ≥ 1 (then an analytic proof is plausible) or needs integrality (then it must be root-theoretic).
 - Real weights ≥ 1: no violations; weights < 1: violations. So the proof needs only b ≥ 1, not integrality.
 - Stopped at the usage limit; status written to docs/combinatorial-M/NOTES.md.
+
+## 2026-11-14 (resumed) — proof of the arrow inequality found
+Balanced flows: each arrow e = k→l carries forward flow F_e = ρ b c_k a_l and backward flow G_e = b a_k c_l. Flow is conserved at every vertex (in = out = (ρ+1)a_k c_k), and G_e/F_e = ρ^{δ_e} with δ_e = increment − 1.
+Take the arrow e0 = i→j with D = max|δ| ≥ 1. At i and at j, the other edges must carry the net flow G0 − F0 back while their in/out ratios stay within e^{±2LD}. This forces each of their inflows to be ≥ b0 w_i w_j e^{−LD}. Hence cosh L ≥ b0 cosh(LD), so D ≤ 1. Equality propagates to all edges, giving a cycle of single arrows (affine), a contradiction. This is exactly where b ≥ 1 is used.
+CORRECTION: "fundamental chamber meets the axis for every orientation" is FALSE (a linear path has spread 3). Only the arrow version matters.
+New: axis chamber = slice chamber, proved directly. The affine function u ↦ φ_u(e^Σ_k) is positive on (u(x_k), u(τx_k)) by the arrow inequality. This needs no root classification and no strictness lemma.
+- Numerical checks: test_slice.py (flow inequality: 0 failures on D > 0 cases; slice-chamber theorem: 0 failures in 9216). test_recip.py: one non-palindromic minimal polynomial of ρ in 1089 quivers, so the Galois route is insufficient. A better argument works instead: Corollary 2.3 (p, q ≠ 0 on all real roots, via Φ^{∓m}β heights → 0).
+- Wrote docs/combinatorial-M/PROOF.md: Theorem 1 (arrow inequality, b ≥ 1), Corollary 1.1 (χ(c,a) > 0), Lemma 3.2 (BGP on roots), Theorem 2 (axis chambers = slice chambers), Corollaries 2.1–2.4. Table: every rep-theory input of Theorems A, B′, D replaced; remaining inputs are ST/NZ, (H5), Tits, Dyer, BDSW.

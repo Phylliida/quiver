@@ -1,4 +1,4 @@
-# Toward a combinatorial proof of Theorem M (status 2026-11-14)
+# Toward a combinatorial proof of Theorem M (exploration notes; the finished argument is in PROOF.md)
 
 Notation: Q0 is connected, wild and acyclic. a = y⁺, c = y⁻ (positive Perron vectors of Φ), r = c/a, h = log_ρ r.
 Eigen-equations:
@@ -12,7 +12,7 @@ Facts used: u(P_i) = ρ⁻² r_i and u(τ⁻¹X) = ρ⁻² u(X).
 2. Reversing the cut S → Sᶜ (S predecessor-closed) is linear algebra: it multiplies a by ρ⁻¹ on S and c by ρ on S, so r by ρ² on S.
    A reversed arrow with increment d gets increment 2 − d.
    Hence: arrow version for Q0 ⇔ r strictly increases along every arrow, for every orientation in the reflection class (lower bound only).
-3. Equivalently, the fundamental chamber meets the Coxeter axis, for every orientation (equivalently, max r < ρ² min r).
+3. ~~Equivalently, the fundamental chamber meets the Coxeter axis, for every orientation.~~ FALSE: a linearly oriented path has spread 3. Not needed.
 4. Averaging identity: r_k = Σ_out α_e (r_j/ρ) + Σ_in β_e (ρ r_i), where α_e = ρ b a_j/((ρ+1)a_k), β_e = b a_i/((ρ+1)a_k), and Σα + Σβ = 1.
 
 ## Proved
@@ -30,7 +30,7 @@ Facts used: u(P_i) = ρ⁻² r_i and u(τ⁻¹X) = ρ⁻² u(X).
   Fails often once weights < 1 are allowed.
   So integrality is not needed, only b ≥ 1. An analytic proof is plausible.
 
-## Remaining gap
+## Remaining gap (CLOSED 2026-11-14, see PROOF.md)
 - Prove r_i < r_j for b = 1 arrows (any orientation), using b ≥ 1 on all arrows.
 - Then the rest of the combinatorial completeness proof:
   - Real-root split: sign-changing Φ-orbits pass through the n inversions of c, given Speyer's "powers of Coxeter elements are reduced". This part is done.
