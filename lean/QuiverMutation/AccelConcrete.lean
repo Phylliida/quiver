@@ -5,7 +5,8 @@ import QuiverMutation.Descent
 /-!
 # ACCEL-R on descent states (writeup §8.7: Lemma `consecutive`, Theorem `accelr`)
 
-States are tuples of roots of `P = P_φ` with pairwise distinct entries. For a positive pair `x, y`
+States satisfy the invariant `DInv` of the descent (roots of `P = P_φ`, a basis, reflections
+generating `W`). For a positive pair `x, y`
 with `h(x) < h(y)` and `α = (x, y)`, the *macro-move* is the Euclidean division
 `(x, y) ↦ (β₁, β₂)`, `β₁ = x - kδ`, `β₂ = δ - β₁`, `δ = y - x`, `k = ⌊h(x)/h(δ)⌋`, if `α = 2` and
 `h(y) < 2h(x)`, and `y ↦ ±(y - αx)` otherwise; it is *thick* if it at least halves the product of
@@ -21,8 +22,8 @@ ending at a *T-position*.
   vectors use at most `U_r` macro-firings, has at most `nX + Σ_{r=1}^{n-1} U_r (nX + 1)`
   macro-steps, `X = log₂ (H₀/h_min)`.
 
-The theorem is stated for runs through valid states; that ACCEL-R preserves validity (as every
-composition of moves does) is not used.
+Runs pass through valid states by definition; that the steps of ACCEL-R preserve validity, and
+that runs exist and end at `Π_φ`, is proved in `AccelRun.lean`.
 -/
 
 namespace QuiverMutation
@@ -42,8 +43,9 @@ section Defs
 
 variable (B : Mat n) (φ : Fin n → ℝ)
 
-/-- Valid states: roots of `P`, pairwise distinct. -/
-def Valid (Γ : Fin n → Vec n) : Prop := (∀ i, Γ i ∈ PosSys B φ) ∧ Function.Injective Γ
+/-- Valid states: the invariant of the descent (roots of `P`, a basis, reflections generating
+`W`). -/
+abbrev Valid (Γ : Fin n → Vec n) : Prop := DInv B φ Γ
 
 /-- The states. -/
 abbrev St := {Γ : Fin n → Vec n // Valid B φ Γ}
@@ -315,7 +317,7 @@ lemma fire_frame {S : Finset (Fin n)} {y : Fin n} {Γ Γ' : St B φ} (h : Fire B
   refine ⟨fun k hk => by rw [he, Function.update_of_ne hk], ?_⟩
   rw [he, Function.update_self]
   simp only [sub_eq_add_neg, ev_add, ev_neg, ev_smul]
-  have h1 := (Γ.2.1 σ).2
+  have h1 := (Γ.2.pos σ).2
   have h2 : (0 : ℝ) < bil (cartan B) (Γ.1 y) (Γ.1 σ) := by exact_mod_cast hp
   nlinarith
 
@@ -349,10 +351,10 @@ lemma call_frame {U : ℕ → ℕ} {I : Finset (Fin n)} {Γ Γ' : St B φ} {c t 
   | done _ => exact ⟨fun _ _ => rfl, fun _ => le_rfl⟩
   | @thick I Γ Γ1 Γ2 c t d s hth _ ih =>
     obtain ⟨i, hi, j, hj, ⟨hij, hα, hlt⟩, -, he⟩ := hth
-    have hne : Γ.1 i ≠ Γ.1 j := fun e => hij (Γ.2.2 e)
+    have hne : Γ.1 i ≠ Γ.1 j := ne_of_unimod Γ.2.unimod hij
     have hα' : 0 < bil (cartan B) (Γ.1 j) (Γ.1 i) := by
       rw [bil_comm (isCartanLike_cartan hB)]; exact hα
-    obtain ⟨m1, m2⟩ := macro_le hB hgen hw0 hP (Γ.2.1 i) (Γ.2.1 j) hne hα' hlt
+    obtain ⟨m1, m2⟩ := macro_le hB hgen hw0 hP (Γ.2.pos i) (Γ.2.pos j) hne hα' hlt
     refine ⟨fun k hk => ?_, fun k => (ih.2 k).trans ?_⟩
     · rw [ih.1 k hk, he, Function.update_of_ne (fun e => hk (by rw [e]; exact hj)),
         Function.update_of_ne (fun e => hk (by rw [e]; exact hi))]
@@ -386,7 +388,7 @@ lemma psi_thick (hm : 0 < hmin) {I : Finset (Fin n)} {Γ Γ' : St B φ}
   have hfr : ∀ k, k ≠ i → k ≠ j → Γ'.1 k = Γ.1 k := fun k hki hkj => by
     rw [he, Function.update_of_ne hkj, Function.update_of_ne hki]
   have hd := psi_sub_pair (hmin := hmin) hij hfr
-  have hp := L_pair hm (Γ.2.1 i).2 (Γ.2.1 j).2 (Γ'.2.1 i).2 (Γ'.2.1 j).2
+  have hp := L_pair hm (Γ.2.pos i).2 (Γ.2.pos j).2 (Γ'.2.pos i).2 (Γ'.2.pos j).2
     (by rw [hi', hj']; exact hthick)
   linarith
 
@@ -396,7 +398,7 @@ lemma psi_red (hm : 0 < hmin) {S : Finset (Fin n)} {y : Fin n} {Γ Γ' : St B φ
     (h : (sys B φ).red S y Γ Γ' k) : Psi B φ hmin Γ' ≤ Psi B φ hmin Γ := by
   obtain ⟨f, m⟩ := steps_frame h.1
   have hd := psi_sub_single (hmin := hmin) f
-  have := L_mono hm (Γ'.2.1 y).2 m
+  have := L_mono hm (Γ'.2.pos y).2 m
   linarith
 
 /-- **Lemma `consecutive`.** -/
@@ -426,9 +428,9 @@ theorem consecutive (hm : 0 < hmin) {U : ℕ → ℕ} {I : Finset (Fin n)} {Γ �
   have hσI : σ' ∈ I := (Finset.mem_erase.1 hσ').2
   set x := Γ2.1 y
   set z := Γ2.1 σ'
-  have hx := Γ2.2.1 y
-  have hz := Γ2.2.1 σ'
-  have hxz : x ≠ z := fun e => hσy (Γ2.2.2 e).symm
+  have hx := Γ2.2.pos y
+  have hz := Γ2.2.pos σ'
+  have hxz : x ≠ z := ne_of_unimod Γ2.2.unimod (Ne.symm hσy)
   have hp' : 0 < bil (cartan B) z x := by rw [bil_comm hS]; exact hp
   have hne := heights_ne hB hw0 hP hgen hz hx (Ne.symm hxz) hp
   rcases lt_or_gt_of_ne hne with hlt | hlt
@@ -469,10 +471,10 @@ theorem accelr (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β
     (fun S y Γ Γ1 k h => psi_red hm h)
     (fun I Γ y Γ1 Γ2 k c1 t1 d1 s1 htop hy hsub hr hp hnt =>
       consecutive hB hgen hw0 hP hm htop hy hsub hr hp hnt)
-    (fun Γ => Finset.sum_nonneg fun i _ => L_nonneg hm (hmle _ (Γ.2.1 i))) ?_ h
+    (fun Γ => Finset.sum_nonneg fun i _ => L_nonneg hm (hmle _ (Γ.2.pos i))) ?_ h
   unfold Psi
   calc ∑ i, L hmin (ev φ (Γ.1 i)) ≤ ∑ _i : Fin n, L hmin H0 :=
-        Finset.sum_le_sum fun i _ => L_mono hm (Γ.2.1 i).2 (hH0 i)
+        Finset.sum_le_sum fun i _ => L_mono hm (Γ.2.pos i).2 (hH0 i)
     _ = n * L hmin H0 := by simp
 
 end Run
