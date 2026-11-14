@@ -1738,3 +1738,5 @@ Proof sketch (all steps checked once; needs careful write-up):
   Theorems: step_good, rank_lt, no_infinite_run, progress, final (empty stack ⇒ ¬pos univ ⇒ Pi via Dyer; botSet invariant).
 - 2026-11-13: writing lean/QuiverMutation/AccelSteps.lean (first draft, wt(loop I)=|I|+1, fresh red 0, stale red |I|+2). Usage limit hit; draft may need fixes.
 - 2026-11-13: AccelSteps done (ac4115b, axiom-free). Now: PROGRESS.md thm:accelr row + memory update.
+- 2026-11-13 USER: 'sure' -> prove every complete small-step run assembles into Call (CPS invariant Inv: [] => ∃ Call univ Γi Γ; loop I => ∀ Call I Γ Γe → Inv Γe rest; red I y Γ0 => ∃ Γ1, Call (I.erase y) Γ0 Γ1 ∧ RTG Fire Γ1 Γ ∧ ep-facts ∧ ∀ Call I Γ0 Γe → Inv Γe rest), then accelr count with U = 1.
+- 2026-11-13: run_call + run_count done (axiom-free, full build OK). Committing.

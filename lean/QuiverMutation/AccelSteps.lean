@@ -10,6 +10,9 @@ end of a reduction. Macro-firings are nonempty compositions of firings (`macro_s
 
 * `acc_of_good`, `no_infinite_run`: there is no infinite run.
 * `progress`, `halts_at_pi`: a run only stops with an empty stack, at `Π_φ`.
+* `run_call`, `run_count`: every complete run, counted by `Run` (thick steps `τ`, episodes `ε`),
+  is a run of the big-step semantics `Call`; so `τ ≤ nX` and `ε ≤ (n - 1)(nX + 1)`. The firings
+  inside reductions are not bounded this way (that needs the plays of Conjecture UG).
 
 The ranking is `(meas Γ, V)` in lexicographic order; firings and thick steps lower `meas`, the other
 steps lower `V`. An episode cannot end at the state where it started (`no_fresh_finish`, by (F2)
@@ -364,6 +367,172 @@ theorem macro_steps {I : Finset (Fin n)} {y : Fin n} {Γ Γ' Γ0 : St B φ} {res
   (macroR_tg h).lift (fun Γ => (Γ, .red I y Γ0 :: rest)) fun _ _ hf => .fire hf
 
 end Term
+
+/-! ### Counting the steps of every run -/
+
+section Count
+
+variable (B : Mat n) (φ : Fin n → ℝ)
+
+/-- Runs of ACCEL-R from `a`, with their numbers of thick steps and of episodes. -/
+inductive Run (a : Cfg B φ) : Cfg B φ → ℕ → ℕ → Prop
+  | refl : Run a a 0 0
+  | ret {Γ : St B φ} {I : Finset (Fin n)} {rest : List (Frame B φ)} {τ ε : ℕ} :
+      Run a (Γ, .loop I :: rest) τ ε → ¬ (sys B φ).pos I Γ → Run a (Γ, rest) τ ε
+  | thick {Γ Γ' : St B φ} {I : Finset (Fin n)} {rest : List (Frame B φ)} {τ ε : ℕ} :
+      Run a (Γ, .loop I :: rest) τ ε → (sys B φ).thick I Γ Γ' →
+      Run a (Γ', .loop I :: rest) (τ + 1) ε
+  | start {Γ : St B φ} {I : Finset (Fin n)} {y : Fin n} {rest : List (Frame B φ)} {τ ε : ℕ} :
+      Run a (Γ, .loop I :: rest) τ ε → (sys B φ).pos I Γ → ¬ (sys B φ).hasThick I Γ →
+      (sys B φ).top I Γ y → y ∈ I →
+      Run a (Γ, .loop (I.erase y) :: .red I y Γ :: rest) τ (ε + 1)
+  | fire {Γ Γ' Γ0 : St B φ} {I : Finset (Fin n)} {y : Fin n} {rest : List (Frame B φ)} {τ ε : ℕ} :
+      Run a (Γ, .red I y Γ0 :: rest) τ ε → Fire B φ (I.erase y) y Γ Γ' →
+      Run a (Γ', .red I y Γ0 :: rest) τ ε
+  | finish {Γ Γ0 : St B φ} {I : Finset (Fin n)} {y : Fin n} {rest : List (Frame B φ)} {τ ε : ℕ} :
+      Run a (Γ, .red I y Γ0 :: rest) τ ε → TPos B φ (I.erase y) y Γ →
+      Run a (Γ, .loop I :: rest) τ ε
+
+/-- ACCEL-R with every episode counted as one step (its reduction may be empty). -/
+noncomputable def sys1 : Sys (St B φ) (Fin n) where
+  pos := (sys B φ).pos
+  hasThick := (sys B φ).hasThick
+  thick := (sys B φ).thick
+  top := (sys B φ).top
+  red S y Γ Γ' k := k = 1 ∧ Relation.ReflTransGen (Fire B φ S y) Γ Γ' ∧ TPos B φ S y Γ'
+
+variable {B φ}
+
+/-- `Run` is the reflexive-transitive closure of `AStep`, with counts. -/
+theorem run_iff {a c : Cfg B φ} :
+    Relation.ReflTransGen (AStep B φ) a c ↔ ∃ τ ε, Run B φ a c τ ε := by
+  constructor
+  · intro h
+    induction h with
+    | refl => exact ⟨0, 0, .refl⟩
+    | tail _ hs ih =>
+      obtain ⟨τ, ε, hr⟩ := ih
+      cases hs with
+      | ret hp => exact ⟨τ, ε, .ret hr hp⟩
+      | thick ht => exact ⟨τ + 1, ε, .thick hr ht⟩
+      | start hp hth htop hy => exact ⟨τ, ε + 1, .start hr hp hth htop hy⟩
+      | fire hf => exact ⟨τ, ε, .fire hr hf⟩
+      | finish hT => exact ⟨τ, ε, .finish hr hT⟩
+  · rintro ⟨τ, ε, h⟩
+    induction h with
+    | refl => exact .refl
+    | ret _ hp ih => exact ih.tail (.ret hp)
+    | thick _ ht ih => exact ih.tail (.thick ht)
+    | start _ hp hth htop hy ih => exact ih.tail (.start hp hth htop hy)
+    | fire _ hf ih => exact ih.tail (.fire hf)
+    | finish _ hT ih => exact ih.tail (.finish hT)
+
+/-- The continuation invariant: what a run from `Γi` that has made `C` steps (thick steps and
+episodes), `T` of them thick, owes at the state `Γ` with the stack `stk`. -/
+def Inv (Γi : St B φ) : ℕ → ℕ → St B φ → List (Frame B φ) → Prop
+  | C, T, Γ, [] => ∃ d s, Call (sys1 B φ) (fun _ => 1) Finset.univ Γi Γ C T d s
+  | C, T, Γ, .loop I :: rest => ∀ Γe c t d s, Call (sys1 B φ) (fun _ => 1) I Γ Γe c t d s →
+      Inv Γi (C + c) (T + t) Γe rest
+  | C, T, Γ, .red I y Γ0 :: rest => ∃ Γ1 c1 t1 d1 s1 C0 T0,
+      Call (sys1 B φ) (fun _ => 1) (I.erase y) Γ0 Γ1 c1 t1 d1 s1 ∧
+      Relation.ReflTransGen (Fire B φ (I.erase y) y) Γ1 Γ ∧
+      (sys B φ).pos I Γ0 ∧ ¬ (sys B φ).hasThick I Γ0 ∧ (sys B φ).top I Γ0 y ∧ y ∈ I ∧
+      C = C0 + 1 + c1 ∧ T = T0 + t1 ∧
+      ∀ Γe c t d s, Call (sys1 B φ) (fun _ => 1) I Γ0 Γe c t d s → Inv Γi (C0 + c) (T0 + t) Γe rest
+
+lemma inv_run {Γi : St B φ} {c : Cfg B φ} {τ ε : ℕ} (h : Run B φ (init B φ Γi) c τ ε) :
+    Inv Γi (τ + ε) τ c.1 c.2 := by
+  induction h with
+  | refl =>
+    intro Γe c t d s hc
+    exact ⟨d, s, by rwa [Nat.zero_add, Nat.zero_add]⟩
+  | ret _ hp ih => exact ih _ 0 0 0 false (.done hp)
+  | @thick Γ Γ' I rest τ ε _ ht ih =>
+    intro Γe c t d s hc
+    have := ih Γe (c + 1) (t + 1) d false (.thick ht hc)
+    rwa [show τ + ε + (c + 1) = τ + 1 + ε + c by omega, show τ + (t + 1) = τ + 1 + t by omega]
+      at this
+  | @start Γ I y rest τ ε _ hp hth htop hy ih =>
+    intro Γe c t d s hc
+    exact ⟨Γe, c, t, d, s, τ + ε, τ, hc, .refl, hp, hth, htop, hy, by omega, rfl, ih⟩
+  | fire _ hf ih =>
+    obtain ⟨Γ1, c1, t1, d1, s1, C0, T0, hsub, hrtg, hrest⟩ := ih
+    exact ⟨Γ1, c1, t1, d1, s1, C0, T0, hsub, hrtg.tail hf, hrest⟩
+  | @finish Γ Γ0 I y rest τ ε _ hT ih =>
+    obtain ⟨Γ1, c1, t1, d1, s1, C0, T0, hsub, hrtg, hp, hth, htop, hy, hC, hTT, K⟩ := ih
+    intro Γe c2 t2 d2 s2 hc
+    have hcard : 2 ≤ I.card := by
+      obtain ⟨i, hi, j, hj, hij, -⟩ := hp
+      exact Finset.one_lt_card.2 ⟨i, hi, j, hj, hij⟩
+    have := K Γe _ _ _ _
+      (.episode (A := sys1 B φ) hp hth htop hy hcard hsub ⟨rfl, hrtg, hT⟩ le_rfl hc)
+    rwa [show C0 + (c1 + 1 + c2) = τ + ε + c2 by omega, show T0 + (t1 + t2) = τ + t2 by omega]
+      at this
+
+/-- **Every complete run is a run of the big-step semantics** (`Call`), with every episode
+counted as one step: `τ + ε` steps, `τ` of them thick. -/
+theorem run_call {Γi Γf : St B φ} {τ ε : ℕ} (h : Run B φ (init B φ Γi) (Γf, []) τ ε) :
+    ∃ d s, Call (sys1 B φ) (fun _ => 1) Finset.univ Γi Γf (τ + ε) τ d s :=
+  inv_run h
+
+/-- Runs of `sys1` are runs of ACCEL-R with the same thick steps and episodes. -/
+lemma call_conv {I : Finset (Fin n)} {Γ Γ' : St B φ} {c t d : ℕ} {s : Bool}
+    (h : Call (sys1 B φ) (fun _ => 1) I Γ Γ' c t d s) :
+    ∃ c', Call (sys B φ) (fun _ => 1) I Γ Γ' c' t d s := by
+  induction h with
+  | done hp => exact ⟨0, .done hp⟩
+  | thick ht _ ih => obtain ⟨c', h'⟩ := ih; exact ⟨c' + 1, .thick ht h'⟩
+  | @episode I Γ Γ1 Γ2 Γ3 y c1 t1 d1 k c2 t2 d2 s1 s2 hp hth htop hy hcard _ hr _ _ ih1 ih2 =>
+    obtain ⟨c1', h1⟩ := ih1
+    obtain ⟨c2', h2⟩ := ih2
+    obtain ⟨-, hrtg, hT⟩ := hr
+    rcases Relation.reflTransGen_iff_eq_or_transGen.1 hrtg with he | htg
+    · subst he
+      exact ⟨_, .episode hp hth htop hy hcard h1 ⟨.zero _, hT⟩ (Nat.zero_le _) h2⟩
+    · exact ⟨_, .episode hp hth htop hy hcard h1 ⟨.succ htg (.zero _), hT⟩ le_rfl h2⟩
+
+variable (hB : IsSkew B) (hgen : Generic B φ) {w0 : Mat n} (hw0 : IsW (cartan B) w0)
+  (hP : PosSys B φ = WPos B w0) {hmin : ℝ} (hm : 0 < hmin)
+  (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (H0 : ℝ)
+
+include hB hgen hw0 hP hm hmle in
+/-- **The outer count holds for every run**: a complete run of ACCEL-R from a state with heights
+`≤ H₀`, whatever its choices, makes at most `nX` thick steps and at most `(n - 1)(nX + 1)`
+episodes, `X = log₂ (H₀/h_min)`. (The firings inside the reductions are not bounded by this.) -/
+theorem run_count (Γ : St B φ) (hH : ∀ i, ev φ (Γ.1 i) ≤ H0) {Γf : St B φ} {τ ε : ℕ}
+    (h : Run B φ (init B φ Γ) (Γf, []) τ ε) :
+    (τ : ℝ) ≤ n * L hmin H0 ∧ (ε : ℝ) ≤ ((n - 1 : ℕ) : ℝ) * (n * L hmin H0 + 1) := by
+  obtain ⟨d, s, h1⟩ := run_call h
+  obtain ⟨c', h0⟩ := call_conv h1
+  have hp := pot_le (Psi B φ hmin) (fun I Γ Γ1 h => psi_thick hm h)
+    (fun S y Γ Γ1 k h => psi_red hm h)
+    (fun I Γ y Γ1 Γ2 k c1 t1 d1 s1 htop hy hsub hr hp hnt =>
+      consecutive hB hgen hw0 hP hm htop hy hsub hr hp hnt) h0
+  have hc := cost_le h1
+  have hΨ0 : 0 ≤ Psi B φ hmin Γf :=
+    Finset.sum_nonneg fun i _ => L_nonneg hm (hmle _ (Γf.2.pos i))
+  have hΨ : Psi B φ hmin Γ ≤ n * L hmin H0 := by
+    unfold Psi
+    calc ∑ i, L hmin (ev φ (Γ.1 i)) ≤ ∑ _i : Fin n, L hmin H0 :=
+          Finset.sum_le_sum fun i _ => L_mono hm (Γ.2.pos i).2 (hH i)
+      _ = n * L hmin H0 := by simp
+  have husum : usum (fun _ => 1) (Finset.univ : Finset (Fin n)).card = n - 1 := by
+    simp [usum]
+  rw [husum] at hc
+  set e : ℕ := if s then 1 else 0 with he
+  have hb : e ≤ 1 := bool_le_one s
+  have htd : ((τ + d : ℕ) : ℝ) ≤ n * L hmin H0 := by linarith
+  push_cast at htd
+  have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+  refine ⟨by linarith, ?_⟩
+  have hε : ε ≤ (n - 1) * (τ + d + 1) := by
+    have := Nat.mul_le_mul_left (n - 1) (show τ + d + e ≤ τ + d + 1 by omega)
+    omega
+  have hεR : (ε : ℝ) ≤ ((n - 1 : ℕ) : ℝ) * ((τ : ℝ) + d + 1) := by exact_mod_cast hε
+  have hn : (0 : ℝ) ≤ ((n - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
+  nlinarith
+
+end Count
 
 end Accel
 
