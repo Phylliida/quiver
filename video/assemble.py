@@ -6,12 +6,14 @@ ORDER = [('ch1', 'Title'), ('ch1', 'Hook'), ('ch1', 'Twins'), ('ch1', 'Roadmap')
          ('cards', 'Chap2'), ('ch2', 'CVectors'), ('ch2', 'SpeyerThomas'), ('ch2', 'Receipt'),
          ('cards', 'Chap3'), ('ch3', 'Companion'), ('ch3', 'KeyFact'), ('ch3', 'Moves'), ('disk', 'DiskScene'),
          ('ch3', 'Descent'), ('ch3', 'Soundness'), ('ch3', 'Algorithm'),
-         ('cards', 'Chap4'), ('ch4', 'Miss'), ('ch4', 'Strip'), ('ch4', 'TheoremM'), ('ch4', 'Toolkit'), ('ch4', 'ProofM'), ('ch4', 'Stuck'),
+         ('cards', 'Chap4'), ('ch4', 'Miss'), ('ch4', 'Strip'), ('ch4', 'TheoremM'), ('ch4flow', 'FlowSteps'), ('ch4flow', 'FlowConserve'),
+         ('ch4flow', 'FlowExtremal'), ('ch4flow', 'SliceChamber'), ('ch4', 'Stuck'),
          ('ch4', 'Walk'),
          ('cards', 'Chap5'), ('ch56', 'Halt'),
          ('cards', 'Chap6'), ('ch_fast', 'FastIntro'), ('ch_fast', 'ProperOrders'), ('ch_fast', 'Selection'),
          ('ch_fast', 'SlowDescent'), ('ch_fast', 'NumbersGame'), ('ch_fast', 'FastCorrect'),
-         ('cards', 'Chap7'), ('ch56', 'Status'), ('ch56', 'Recap'), ('ch56', 'EndCard')]
+         ('cards', 'Chap7'), ('ch56', 'Status'), ('ch56', 'Recap'),
+         ('cards', 'Appendix'), ('ch4', 'Toolkit'), ('ch4', 'ProofM'), ('ch56', 'EndCard')]
 qdir, out = sys.argv[1], sys.argv[2]
 
 def dur(f):

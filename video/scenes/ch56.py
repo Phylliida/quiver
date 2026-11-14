@@ -131,7 +131,7 @@ class Status(Narrated):
         ttl = T('Status: what is proved, and what is not', 34).to_edge(UP, buff=0.4)
         self.play(FadeIn(ttl), run_time=0.7)
         data = [(['A YES is always correct'], ['proved, using Speyer–Thomas', 'and Nakanishi–Zelevinsky'], GOLD, 2.6),
-                (['Theorem M'], ['new: full proof written, audit found', 'no errors, not yet refereed'], PCOL, 8.0),
+                (['Theorem M'], ['two proofs: derived category (audited),', 'elementary flows (new); not refereed'], PCOL, 9.0),
                 (['ρ strictly dominant'], ['traced to the literature;', 'one source not checked'], QCOL, 5.5),
                 (['lemma behind the fast variant'], ['now proved (Fu–Keller)'], GOLD, 2.5),
                 (['decidability'], ['proved, given Theorem M'], GOLD, 2.5),
@@ -159,15 +159,23 @@ class Status(Narrated):
         end = self.say('stat2')
         self.play(FadeOut(VGroup(rows, lines)), run_time=0.5)
         sub = T('Outside ingredients, taken on trust', 30, GOLD).next_to(ttl, DOWN, buff=0.45)
-        names = ['Speyer–Thomas: c-vectors', 'Nakanishi–Zelevinsky formula', 'Fu–Keller: cluster categories',
-                 'Neville; Fomin–Neville: cyclic orderings', 'Kac: exceptional ⇒ real root', 'derived category (Happel)',
-                 'Serre duality, AR strip', 'Coxeter spectral facts', 'de la Peña–Takane', 'Dyer–Deodhar',
-                 'Felikson–Shapiro–Tumarkin']
-        grid = VGroup(*[T('• ' + n_, 23) for n_ in names]).arrange_in_grid(rows=6, cols=2, col_alignments='ll', buff=(0.8, 0.24))
-        grid.next_to(sub, DOWN, buff=0.45)
+        groups = [('main line', ['Speyer–Thomas: c-vectors', 'Nakanishi–Zelevinsky formula', 'Coxeter spectral facts',
+                                 'Dyer–Deodhar', 'Baumeister–Dyer–Stump–Wegener', 'Felikson–Shapiro–Tumarkin'], INK, 'For the main line'),
+                  ('fast version adds', ['Fu–Keller: cluster categories', 'Neville; Fomin–Neville'], QCOL, 'The fast version adds'),
+                  ('appendix proof only', ['derived category, Serre duality', 'Kac; de la Peña–Takane'], MUTED, 'The appendix proof uses')]
+        cols = VGroup()
+        for head, items, col, cue in groups:
+            cols.add(VGroup(T(head, 24, GOLD), *[T('• ' + n_, 22, col) for n_ in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.16))
+        cols.arrange(RIGHT, buff=0.7, aligned_edge=UP).next_to(sub, DOWN, buff=0.45)
+        if cols.width > 13.2:
+            cols.scale_to_fit_width(13.2)
         self.play(FadeIn(sub), run_time=0.6)
-        self.play(LaggedStart(*[FadeIn(g) for g in grid], lag_ratio=0.25), run_time=13.0)
+        for c_, (_, _, _, cue) in zip(cols, groups):
+            self.at('stat2', cue)
+            self.play(LaggedStart(*[FadeIn(x) for x in c_], lag_ratio=0.3), run_time=2.0)
+        grid = cols
         newi = T('new ingredients (Theorem M, …): proved in the notes, with the caveats above', 24, PCOL).to_edge(DOWN, buff=0.6)
+        self.at('stat2', 'but the main line')
         self.play(FadeIn(newi), run_time=0.7)
         self.until(end, extra=0.3)
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)

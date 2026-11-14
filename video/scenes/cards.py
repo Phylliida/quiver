@@ -24,3 +24,17 @@ class Chap4(_Card): num, title, question = '4', 'Why it never misses', 'Why can 
 class Chap5(_Card): num, title, question = '5', 'Why it always halts', 'Why does the search always stop?'
 class Chap6(_Card): num, title, question = '6', 'Making it fast', 'Can it run in polynomial time?'
 class Chap7(_Card): num, title, question = '7', 'Status and recap', 'What is proved, and what is not?'
+
+
+class Appendix(Narrated):
+    """narrated appendix card before the derived-category proof."""
+    def construct(self):
+        end = self.say('app1')
+        n = T('A', 64, GOLD); t = T('Appendix', 40, INK)
+        g = VGroup(n, t).arrange(RIGHT, buff=0.5)
+        line = Line(LEFT * 3, RIGHT * 3, color=WALL, stroke_width=2).next_to(g, DOWN, buff=0.35)
+        q = T('Theorem M for every map, via the derived category', 30, MUTED).next_to(line, DOWN, buff=0.35)
+        self.play(FadeIn(g, shift=0.2 * UP), Create(line), run_time=0.8)
+        self.play(FadeIn(q), run_time=0.5)
+        self.until(end, extra=0.5)
+        self.play(FadeOut(VGroup(g, line, q)), run_time=0.6)

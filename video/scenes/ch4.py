@@ -85,7 +85,7 @@ class Strip(Narrated):
                     arrows.append((order[a], order[b], Arrow(pos[order[a]], pos[order[b]], buff=0.14, stroke_width=2.5,
                                                              tip_length=0.15, color=WALL)))
         end = self.say('strip1')
-        ttl = T('the transjective component', 30, INK).to_edge(UP, buff=0.35)
+        ttl = T('the strip:  powers of c applied to the projective vectors', 28, INK).to_edge(UP, buff=0.35)
         self.play(FadeIn(ttl), run_time=0.6)
         self.play(LaggedStart(*[GrowFromCenter(d) for d in dots.values()], lag_ratio=0.04), run_time=1.6)
         rows = VGroup(*[T('vertex %d' % (i + 1), 20, VCOL[i]).move_to([-6.45, Y0 + ROWY[i], 0]) for i in range(3)])
@@ -102,7 +102,8 @@ class Strip(Narrated):
         self.play(Create(tau), FadeIn(taul), run_time=1.2)
         self.wait(2.0)
         self.play(LaggedStart(*[GrowArrow(a[2]) for a in arrows], lag_ratio=0.03), run_time=2.2)
-        mp = T('arrow = a nonzero map', 24, MUTED).move_to(DOWN * 0.6)
+        mp = VGroup(M(r'i \to j \text{ in } Q_0:\quad P_j \to P_i,\ \ P_i \to \tau^{-1}P_j', 30),
+                    M(r'P_i = U_0^{-T} e_i', 28, MUTED)).arrange(DOWN, buff=0.15).move_to(DOWN * 0.9)
         self.play(FadeIn(mp), run_time=0.6)
         self.until(end)
 
@@ -161,8 +162,7 @@ class Strip(Narrated):
             dd.add_updater(lambda m, k=k: m.set_color(GOLD if pos[k][0] > xc.get_value() else VCOL[k[1]]).set_opacity(
                 1.0 if pos[k][0] > xc.get_value() else 0.45))
         self.play(FadeOut(labs), Create(cut), run_time=0.8)
-        ex = VGroup(M(r'\varphi_u > 0 \ \text{ exactly on }\ \{X : u(X) < u\}', 36), T('+ all roots off the strip', 24, MUTED)).arrange(
-            DOWN, buff=0.15).move_to(DOWN * 1.4)
+        ex = VGroup(M(r'\text{on the strip:}\quad \varphi_u > 0 \ \text{ exactly on }\ \{X : u(X) < u\}', 36)).move_to(DOWN * 1.4)
         self.play(FadeIn(ex), run_time=0.8)
         self.wait(3.0)
         sl = T('walking along the axis  =  sliding the cutoff', 28, GOLD).move_to(DOWN * 2.8)
@@ -180,11 +180,10 @@ class Strip(Narrated):
         self.wait(1.5)
         self.play(FadeIn(f2), run_time=0.6)
         self.wait(3.0)
-        self.play(FadeIn(f3), run_time=0.8)
         self.until(end)
 
         end = self.say('cut2q')
-        self.play(FadeOut(VGroup(f1, f2, f3)), run_time=0.4)
+        self.play(FadeOut(VGroup(f1, f2)), run_time=0.4)
         cross0 = [a for a in arrows if pos[a[0]][0] < -0.9 < pos[a[1]][0]]
         qq = T('Which property makes the lit region an acyclic quiver?', 26, GOLD).move_to(DOWN * 1.3)
         self.play(FadeIn(qq), *[Indicate(a[2], color=INK) for a in cross0], run_time=1.0)
@@ -222,30 +221,27 @@ class Strip(Narrated):
 
         end = self.say('cut2b')
         self.play(FadeOut(VGroup(ok, slc)), run_time=0.4)
-        chain = [T('section Σ', 24, GOLD), M(r'\text{tilting object } T_\Sigma', 30), M(r'\mathrm{End}(T_\Sigma) = \text{path algebra of } Q_\Sigma', 30),
-                 T('simple roots = simple modules', 24), T('triangular Euler matrix', 24, GOLD)]
+        chain = [T('section Σ', 24, GOLD), M(r'\text{dual basis } \Gamma_\Sigma:\ \chi(x_k,\gamma_l) = \delta_{kl}', 30),
+                 M(r'\text{walls of a chamber} = \text{simple roots of } Q_\Sigma', 30),
+                 T('each sink/source move reflects one wall', 24), T('triangular Euler matrix', 24, GOLD)]
         reach = VGroup(T('reach Σ from the projectives one sink or source at a time:', 24),
                        T('each move reflects the quiver, so it stays acyclic', 24, GOLD)).arrange(DOWN, buff=0.1).move_to(DOWN * 0.85)
-        self.wait(1.5)
+        self.at('cut2b', 'Starting from the projectives')
         self.play(FadeIn(reach[0]), run_time=0.6)
-        self.wait(3.0)
+        self.at('cut2b', 'Each move reflects')
         self.play(FadeIn(reach[1]), run_time=0.6)
-        self.wait(3.0)
-        row1 = VGroup(chain[0], chain[1], chain[2]).arrange(RIGHT, buff=0.9).move_to(DOWN * 1.85)
-        chain[3].next_to(chain[2], DOWN, buff=0.6).align_to(chain[2], RIGHT)
-        chain[4].next_to(chain[3], LEFT, buff=0.9)
+        row1 = VGroup(chain[0], chain[1]).arrange(RIGHT, buff=0.9).move_to(DOWN * 1.85)
+        chain[2].next_to(row1, DOWN, buff=0.45)
+        chain[3].next_to(chain[2], DOWN, buff=0.3)
+        chain[4].next_to(chain[3], DOWN, buff=0.3)
         arrs = VGroup(Arrow(chain[0].get_right(), chain[1].get_left(), buff=0.12, color=WALL, stroke_width=3),
-                      Arrow(chain[1].get_right(), chain[2].get_left(), buff=0.12, color=WALL, stroke_width=3),
-                      Arrow(chain[2].get_bottom(), chain[2].get_bottom() + DOWN * 0.6, buff=0.08, color=WALL, stroke_width=3),
-                      Arrow(chain[3].get_left(), chain[4].get_right(), buff=0.12, color=WALL, stroke_width=3))
-        sub = VGroup(M(r'Q_\Sigma', 26, MUTED), T(': acyclic, obtained from Q₀ by reflections at sinks and sources', 22, MUTED)).arrange(RIGHT, buff=0.08).move_to(DOWN * 3.55)
-        self.wait(2.0)
-        self.play(FadeIn(chain[0]), run_time=0.5)
-        self.wait(2.0)
-        for k in range(4):
-            self.play(GrowArrow(arrs[k]), FadeIn(chain[k + 1]), run_time=0.6)
-            self.wait([3.5, 3.0, 5.5, 3.0][k])
-        self.play(FadeIn(sub), run_time=0.6)
+                      Arrow(chain[1].get_bottom(), chain[2].get_top(), buff=0.08, color=WALL, stroke_width=3))
+        self.at('cut2b', 'In the lattice')
+        self.play(FadeIn(chain[0]), GrowArrow(arrs[0]), FadeIn(chain[1]), run_time=0.8)
+        self.at('cut2b', 'each move also reflects')
+        self.play(GrowArrow(arrs[1]), FadeIn(chain[2]), FadeIn(chain[3]), run_time=0.8)
+        self.at('cut2b', 'So every slice')
+        self.play(FadeIn(chain[4]), run_time=0.6)
         self.until(end, extra=0.3)
         self.remove(reach)
         for d in dots.values():
@@ -258,16 +254,32 @@ class TheoremM(Narrated):
         end = self.say('thm1')
         box = RoundedRectangle(width=11.5, height=2.6, corner_radius=0.25, stroke_color=GOLD, stroke_width=3)
         title = T('Theorem M', 36, GOLD)
-        body = VGroup(M(r'X \not\cong Y \text{ in the strip},\quad \mathrm{Hom}(X, Y) \neq 0', 40),
+        body = VGroup(M(r'X \to Y \text{ an arrow of the strip}', 40),
                       M(r'\Longrightarrow\quad u(X) \;>\; u(Y)', 46, GOLD)).arrange(DOWN, buff=0.3)
         g = VGroup(title, body).arrange(DOWN, buff=0.35).move_to(box)
-        VGroup(box, g).move_to(UP * 1.3)
+        VGroup(box, g).move_to(UP * 2.0)
         self.play(Create(box), FadeIn(title), run_time=0.8)
-        self.play(Write(body[0]), run_time=1.6)
-        self.play(Write(body[1]), run_time=1.2)
-        plain = T('u strictly decreases along every map', 28).next_to(box, DOWN, buff=0.4)
+        self.play(Write(body[0]), run_time=1.4)
+        self.play(Write(body[1]), run_time=1.0)
+        self.at('thm1', 'Every arrow is a translate')
+        two = VGroup(M(r'P_j \to P_i:\quad \frac{u(P_i)}{u(P_j)} = \frac{r_i}{r_j}', 32),
+                     M(r'P_i \to \tau^{-1}P_j:\quad \frac{u(\tau^{-1}P_j)}{u(P_i)} = \frac{r_j}{\rho^2 r_i}', 32)).arrange(RIGHT, buff=0.8)
+        two.next_to(box, DOWN, buff=0.45)
+        self.play(FadeIn(two), run_time=0.8)
+        self.at('thm1', 'where r is the ratio')
+        rdef = M(r'r = y^-/y^+ \ \ (\text{entrywise})', 30, MUTED).next_to(two, DOWN, buff=0.3)
+        self.play(FadeIn(rdef), run_time=0.6)
+        self.at('thm1', 'So Theorem M says')
+        eq = M(r'\text{for every arrow } i \to j \text{ of } Q_0:\qquad r_i \;<\; r_j \;<\; \rho^2\, r_i', 38, GOLD).next_to(rdef, DOWN, buff=0.35)
+        self.play(Write(eq), run_time=1.4)
+        self.at('thm1', 'The notes also prove')
+        app = T('stronger version (all maps, derived category): see the appendix', 22, MUTED).next_to(eq, DOWN, buff=0.35)
+        self.play(FadeIn(app), run_time=0.6)
+        self.at('thm1', 'Here is a new proof')
+        plain = badge('new: an elementary proof, using only y⁺ and y⁻', GOLD, 24).next_to(app, DOWN, buff=0.3)
         self.play(FadeIn(plain), run_time=0.6)
         self.until(end)
+        self.play(FadeOut(VGroup(two, rdef, eq, app)), plain.animate.next_to(box, DOWN, buff=0.4), run_time=0.6)
 
         end = self.say('thm2')
         d, walls, chambers = load_hyper()

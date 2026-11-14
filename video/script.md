@@ -200,7 +200,7 @@ N[miss2]: Three things must go right there. The descent must not get stuck. It m
 
 V: An infinite strip of dots, one row per vertex of Q zero, with arrows running rightward in a zigzag mesh. Columns are labelled by powers of tau.
 
-N[strip1]: Q zero comes with a rich world of representations, but we need only one corner of it: the transjective component. Picture it as an infinite strip of real roots, with one row for each vertex. Stepping one column to the left applies the Coxeter element; this step is called tau. An arrow in the strip means there is a nonzero map between the corresponding representations.
+N[strip1]: Now a picture of Q zero's world. Start from the projective vectors P one to P n, the columns of U zero inverse transpose, one per vertex. Apply every power of the Coxeter element to them, and lay the results out in an infinite strip, one row per vertex. Stepping one column to the left applies c; this step is called tau. For each arrow from i to j in Q zero, the strip has an arrow from P j to P i and one from P i to tau inverse P j, and all their translates, in a zigzag mesh. In representation theory this is the transjective component, but we will only need the vectors and the arrows.
 
 **4.3 Two numbers per root**
 
@@ -214,53 +214,69 @@ N[pq2]: So plot each root as the point p comma q. The strip lives in the first q
 
 V: A vertical cutoff sweeps through the strip. The roots with u below the cutoff light up. An arrow leaving the lit region would flash red.
 
-N[cut1]: Here is the translation. The axis function at parameter u is positive on exactly the strip roots whose u-value is below u, together with all the roots that live off the strip. So walking along the axis is the same as sliding a cutoff through the strip.
+N[cut1]: Here is the translation. The axis function at parameter u is positive on exactly the strip roots whose u-value is below u. So walking along the axis is the same as sliding a cutoff through the strip.
 
-N[cut1b]: Here is why. On a strip root X, the axis function at u equals q of X times u minus u of X. Since q is positive on the strip, that is positive exactly when u of X is below u. And every regular root off the strip has p negative and q positive, so the axis function is positive there for every u.
+N[cut1b]: Here is why. On a strip root X, the axis function at u equals q of X times u minus u of X. Since q is positive on the strip, that is positive exactly when u of X is below u.
 
 N[cut2q]: So when does the chamber at a point of the axis give an acyclic quiver? Look at the arrows that cross the cutoff, and make a guess. [PAUSE 3]
 
-N[cut2]: The chamber at that point gives an acyclic quiver exactly when the lit region is closed under arrows: no arrow leaves it. A region like that is called a slice. A slice is a copy of an acyclic quiver, obtained from Q zero by reflecting at sinks and sources.
+N[cut2]: The answer: the lit region should be closed under arrows, so that no arrow leaves it. A region like that is called a slice. A slice is a copy of an acyclic quiver, obtained from Q zero by reflecting at sinks and sources.
 
-N[cut2b]: Why does a slice give an acyclic quiver? The first lit root in each row forms a section of the strip. Starting from the projectives, you can reach any section by moving one sink or source at a time, and each move reflects the quiver at that vertex, so it stays acyclic. In representation terms, the representations in a section add up to a tilting object. Its endomorphism algebra is the path algebra of an acyclic quiver, obtained from Q zero by reflections at sinks and sources. The simple roots of the chamber are the classes of that algebra's simple modules, so their Euler matrix is triangular, which is exactly what the descent checks.
+N[cut2b]: Why a copy of an acyclic quiver? The first lit root in each row forms a section of the strip. Starting from the projectives, you can reach any section by moving one sink or source at a time. Each move reflects the quiver at that vertex, so it stays acyclic. In the lattice, each move also reflects one wall of a matching chamber, whose walls are the dual basis to the section's vectors. So every slice comes with a chamber whose Euler matrix is triangular, which is exactly what the descent checks.
 
 **4.5 Theorem M**
 
 V: A statement card.
 
-N[thm1]: So everything hinges on one statement, Theorem M. If there is a nonzero map from X to Y in the strip, and X is not Y, then u of X is greater than u of Y. The ratio strictly decreases along every map.
+N[thm1]: So everything hinges on one statement, Theorem M: the ratio u strictly decreases along every arrow of the strip. Every arrow is a translate of an arrow from P j to P i, or from P i to tau inverse P j, for an arrow from i to j in Q zero. Their u-ratios are r i over r j, and r j over rho squared r i, where r is the ratio of the two eigenvectors, y minus over y plus. So Theorem M says: for every arrow from i to j, r i is less than r j, which is less than rho squared times r i. The notes also prove a stronger version, for all maps, using the derived category; that proof is in the appendix. Here is a new proof that uses nothing but the two eigenvectors.
 
 N[thm2]: In the disk, Theorem M is the reason only the axis triangles glow, and the reason all of them do.
 
-**4.5b The toolkit**
+**4.5c Steps**
 
-V: Four cards: objects and shifts, triangles, Serre duality and directedness, and the four quadrants of the (p, q) plane.
+V: The example Q zero with each arrow labelled by its step. Then a square: a path of three heavy arrows and one single arrow alongside, with steps 0.66, 0.67, 0.66 and 1.99.
 
-N[tool1]: The proof lives in the derived category of Q zero's representations, so here is the toolkit, in plain terms. Objects are representations, possibly shifted by a degree; X shifted by one is written X bracket one. Maps between objects are what the arrows in the strip record. And every nonzero map from X to Y fits into a triangle, X to Y to Z to X shifted, where on the level of vectors, Z equals Y minus X. For example, a map from P three to P two in our strip has a cone with vector zero, one, one.
+N[fl1]: Measure each arrow by its step: the logarithm, base rho, of r j over r i. Theorem M says every step lies strictly between zero and two. For a tree, every step is exactly one. In our example, the two arrows of the path from 1 to 3 have step two thirds, and the direct arrow has step four thirds. Steps around a cycle must add up, so a cycle forces a compromise.
 
-N[tool2]: Two more facts. First, Serre duality: a map from X to Y shifted by one corresponds to a map from Y to tau X. Second, the strip is directed: maps only go forward, never around a cycle, and between strip objects there are maps only in degrees zero and one.
+N[fl2]: And the ceiling of two is sharp. Take a path of three heavy arrows, thirty each, with a single arrow running alongside. The heavy arrows shrink to steps of about two thirds, and the single arrow sits at 1.99, pressed against the ceiling. So the proof has to be exact, with no room to spare.
 
-N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive. Here is why: regular representations stay representations under every power of tau, so their vectors stay non-negative, and comparing with the growth along the two eigenvectors forces p at most zero and q at least zero. De la Peña and Takane proved the inequalities are strict. On the shifted strip, both are negative. That cone from before, zero one one, has p negative and q positive: it is a regular representation. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
+**4.5d Flows**
 
-**4.6 Proof of Theorem M**
+V: The example quiver with two flows on every arrow, 72.4 and 27.6, and the total 100 through each vertex.
 
-V: The (p, q) plane with its four quadrants labelled: strip in the first, off-strip roots in the second, shifted strip in the third, and the fourth empty and shaded. A violation pair A → B is drawn. A meter for the ratio v rises, with a ceiling labelled Ω.
+N[fl3]: Here is the idea: turn the two eigenvectors into a flow. Call them a, for rho, and c, for one over rho. Along each arrow from k to l, send a forward flow, rho times b times c k times a l, and a backward flow, b times a k times c l. The total flowing out of vertex k is c k times rho plus one times a k, by the eigenvector equation for a, and the total flowing in is the same, by the equation for c. So flow is conserved at every vertex. In our example, exactly one hundred units pass through each vertex.
 
-N[pf1]: The proof is a beautiful argument. Suppose there is a violation: a map from A to B with u of B at least u of A. Measure it by the ratio v, u of B over u of A, which is at least one.
+N[fl4]: The two flows on an arrow know its step: backward over forward is rho to the power step minus one. A step of one means the flows balance. A step of two means the backward flow is rho times the forward flow, and a step of zero, the reverse. So Theorem M says: on no arrow does one flow beat the other by a factor of rho.
 
-N[pf2]: First, violations cannot be too big. Write A as tau to the minus s of P i, and B as tau to the minus t of P j. A map from A to B is a map from P i to tau to the s minus t of P j. If s were bigger than t, that target would be a shifted module, which receives no maps from a projective. So t is at least s: maps never point to an earlier column. Then v is rho to the minus two times t minus s, times u of P j over u of P i, which is at most a fixed ceiling, omega.
+N[fl4q]: Before the proof, a quick check. In our example, the direct arrow has step four thirds. Which of its two flows is bigger, and by how much? [PAUSE 3]
 
-N[pf3]: Now the engine. From any violation, we will build a new one at least rho squared times bigger. Repeat, and the violations grow without limit, right through the ceiling. That is a contradiction, so there are no violations.
+N[fl4a]: The backward flow, by rho to the one third, about 2.6: seventy two against twenty eight. The two short arrows lean the other way, so the surplus flows around the cycle.
 
-N[pf4]: Step one. Let k be the largest number such that a map from A to tau to the k of B survives; it exists because maps never point backward. Replace B by B prime, tau to the k of B. Its u-value is rho to the 2k times bigger, so the ratio only grows. Now there are no maps back from B prime to A, because the strip is directed. There is no map from B prime to A shifted, because by Serre duality that would be a map from A to tau B prime, contradicting the choice of k. And there is no map from A to B prime shifted, because by Serre duality it would close a cycle, A to B prime to tau A to A. So the pair is exceptional, with maps only in degree zero.
+**4.5e The proof**
 
-N[pf4b]: Could the maps from A to B prime form a space of dimension m, at least two? Then A and B prime generate a copy of the derived category of the m-Kronecker quiver. Its preprojective representations give infinitely many objects E j, all receiving maps from A, whose vectors follow the recursion: E j plus one equals m times E j, minus E j minus one. In the p q plane they lie on rays through the line B prime minus t times A. When u of B prime is at least u of A, that line misses the second quadrant and crosses the empty one, so every E j is in the strip or in the shifted strip. Infinitely many in the strip would keep u above u of B prime, yet they march to the right, where u goes to zero. Infinitely many in the shifted strip would, by Serre duality, march left, where u goes to infinity. Both are impossible, so m equals one.
+V: Vertex i on the left, vertex j on the right, the extreme arrow between them, other edges fanning out. The inequalities build up on the right.
 
-N[pf5q]: Step two. Complete the single map from A to B prime to a triangle, A to B prime to Z. Its vector is B prime minus A. Where in the p q plane can Z live? [PAUSE 3]
+N[fl5]: Now the proof. Let D be the largest deviation of a step from one, over all arrows, and suppose D is positive. Take an arrow from i to j where it is reached, and say its backward flow is the bigger one, rho to the D times the forward flow.
 
-N[pf5]: Z is exceptional, and B prime maps to it nontrivially, so by the toolkit Z lies on the strip, among the regular representations, or on the shifted strip. Regular would put B prime minus A in the second quadrant: p dropped and q grew, so u of B prime would be less than u of A. Not allowed. So either Z is in the strip, or Z is D shifted with D in the strip, and rotating the triangle gives D to A to B prime. Either way we get three strip objects in a triangle. The middle vector is the sum of the outer two, so its u-value lies between theirs, and the ratio between the outer two is at least v.
+N[fl6]: Look at vertex i. Along our arrow, the big backward flow arrives and the small forward flow leaves. Conservation says the surplus must leave through the other edges at i. But none of those edges is more lopsided than ours, so to export a surplus they must also bring a matching amount in. Doing the arithmetic, the total flow through i is at least root rho, times b, times w i w j, times rho to the D over two plus rho to the minus D over two, where w is the square root of a times c. The same holds at j.
 
-N[pf6]: Step three. Call the three objects Z one, Z two, Z three. The map from Z three to Z one shifted is nonzero, because the middle object is indecomposable. By Serre duality that is a nonzero map from Z one to tau Z three, which is the same as a map from tau inverse Z one to Z three. That is a new violation, and since tau inverse divides u by rho squared, its ratio is at least rho squared times v. The meter jumps, again and again, until it breaks the ceiling. So there are no violations, and Theorem M holds.
+N[fl7]: But the total through a vertex is exactly rho plus one, times w squared. Multiply the two bounds, and everything about the rest of the quiver cancels. With L equal to half the log of rho, so that rho plus one is two root rho cosh L, what remains is: cosh L is at least b times cosh of L D. And b, the number of arrows, is at least one. So D is at most one.
+
+N[fl7q]: Where exactly did we use that arrows come in whole numbers? [PAUSE 3]
+
+N[fl7a]: Only in that last step: b is at least one. That is not a technicality. Allow fractional arrow counts below one, and the inequality really does fail, while with counts of at least one it held in every one of twelve thousand random tests.
+
+N[fl8]: Finally, D cannot equal one. Equality would force equality everywhere: every edge at i and j would be just as lopsided, with a single arrow and equal w at both ends, and so would their neighbours, all the way through the quiver. Counting the flow at a vertex then shows that every vertex has exactly two neighbours. So the quiver is a single cycle of single arrows. That quiver is affine, not wild, so it has no rho bigger than one. This proves Theorem M.
+
+**4.5f The axis point is in the slice's chamber**
+
+V: The strip with a cutoff and its section circled. Three rows, one per simple root of the slice quiver: each shows a straight line over its interval, non-negative at both ends, and the cutoff u inside every interval.
+
+N[sl1]: One more step finishes the job. Fix a point u on the axis, away from the walls, and light up the strip roots with u-value below u. By Theorem M, no arrow leaves the lit region, so it is a slice, with an acyclic quiver Q sigma and its chamber of simple roots.
+
+N[sl2]: Is the axis point inside that chamber? Each simple root of Q sigma is a combination of section vectors, so the axis function on it is a straight-line function of u. At the left end of its interval it is a sum over the out-arrows of that vertex, and at the right end a sum over the in-arrows, and every term is positive by Theorem M. A straight line that is non-negative at both ends, and not zero, is positive in between. And our u lies inside every interval. So the axis point is in the slice's chamber, and that chamber's Euler matrix is triangular.
+
+N[sl3]: The same picture shows that every point of the axis off the walls is a generic target, and that the two eigenvector functions p and q never vanish on a real root. Both facts used to need deeper representation theory.
 
 **4.7 The descent cannot get stuck, and it stops in the right place**
 
@@ -357,9 +373,9 @@ V: A status table with colored tags.
 | Decidability with the explicit bound | Proved, given Theorem M |
 | Tests | Agrees with independently known answers on thousands of quivers in ranks 3 to 5 |
 
-N[stat1]: Before wrapping up, an honest status report, because these are fresh research notes. A yes is always correct: that rests only on published theorems of Speyer and Thomas, and of Nakanishi and Zelevinsky. Theorem M is new. A full proof is written, and an independent automated audit found no errors, but it has not been refereed. The spectral fact that rho strictly dominates the other eigenvalues is now traced to the literature, though one source has not been checked. The lemma behind the fast variant is now proved. Decidability holds given Theorem M. Theorem P and the Selection theorem are proved, the second without Theorem M. Polynomial time is proved in rank three, and for general n it rests on Conjecture UG. And on tens of thousands of quivers in ranks three to ten, the program agrees with independent checks every time.
+N[stat1]: Before wrapping up, an honest status report, because these are fresh research notes. A yes is always correct: that rests only on published theorems of Speyer and Thomas, and of Nakanishi and Zelevinsky. Theorem M is new, and it now has two proofs: the derived-category proof in the notes, in which an independent automated audit found no errors, and the elementary flow proof, which is newer still. Neither has been refereed. The spectral fact that rho strictly dominates the other eigenvalues is traced to the literature, though one source has not been checked. The lemma behind the fast variant is now proved. Decidability holds given Theorem M. Theorem P and the Selection theorem are proved, the second without Theorem M. Polynomial time is proved in rank three, and for general n it rests on Conjecture UG. And on tens of thousands of quivers in ranks three to ten, the program agrees with independent checks every time.
 
-N[stat2]: And for completeness, the outside ingredients we took on trust: Speyer and Thomas's description of c-vectors, the Nakanishi-Zelevinsky formula, Fu and Keller's cluster categories, Neville's and Fomin and Neville's work on cyclic orderings, Kac's theorem that exceptional representations have real-root classes, the standard structure of the derived category, Serre duality and the Auslander-Reiten strip, the spectral facts about Coxeter transformations, de la Peña and Takane, Dyer and Deodhar, and Felikson, Shapiro and Tumarkin. The new ingredients, above all Theorem M, are proved in the notes, with the caveats in the table.
+N[stat2]: And the outside ingredients we took on trust. For the main line: Speyer and Thomas's description of c-vectors, the Nakanishi-Zelevinsky formula, the spectral facts about Coxeter transformations, Dyer and Deodhar, a theorem of Baumeister, Dyer, Stump and Wegener on factorizations of Coxeter elements, and Felikson, Shapiro and Tumarkin. The fast version adds Fu and Keller's cluster categories, and Neville's and Fomin and Neville's work on cyclic orderings. The appendix proof uses the derived category, Serre duality, Kac's theorem and de la Peña and Takane, but the main line no longer needs them.
 
 N[recap1]: To recap. The companion matrix of a quiver is an acyclic Euler form in disguise. The Coxeter element points the way, along its axis. Descending toward the axis lands in a slice, because of Theorem M. The slice hands you a receipt that anyone can check, so every yes is right. At the seed order the search always finds that receipt, so every no is right. Every loop has a computable limit, so the search always ends with one or the other. And with Theorem P, the Perron rule and an accelerated descent, it even runs in polynomial time, assuming Conjecture UG.
 
@@ -368,3 +384,43 @@ V: The Fomin–Neville pair returns. Q prime shows YES. Q shows 24 orderings, ea
 N[recap2]: Back to the twins from the start. The right one is acyclic, so the answer is yes. For the left one, all twenty-four orderings fail to produce a receipt. Its answer is no, and now we know why that no can be trusted.
 
 V: End card: "Is this quiver secretly acyclic? Now you can find out." Source line: "Based on the draft notes 'Deciding mutation-acyclicity of quivers via the Coxeter axis' (November 2026)."
+
+---
+
+## Appendix: Theorem M for all maps (derived category)
+
+V: An appendix card: "A · Appendix — Theorem M for every map, via the derived category".
+
+N[app1]: Appendix. The notes also prove Theorem M in a stronger form: u decreases along every nonzero map in the strip, not just along arrows. That proof uses the derived category of Q zero's representations. Here it is, for the curious.
+
+**A.1 The toolkit**
+
+V: Four cards: objects and shifts, triangles, Serre duality and directedness, and the four quadrants of the (p, q) plane.
+
+N[tool1]: The proof lives in the derived category of Q zero's representations, so here is the toolkit, in plain terms. Objects are representations, possibly shifted by a degree; X shifted by one is written X bracket one. Maps between objects are what the arrows in the strip record. And every nonzero map from X to Y fits into a triangle, X to Y to Z to X shifted, where on the level of vectors, Z equals Y minus X. For example, a map from P three to P two in our strip has a cone with vector zero, one, one.
+
+N[tool2]: Two more facts. First, Serre duality: a map from X to Y shifted by one corresponds to a map from Y to tau X. Second, the strip is directed: maps only go forward, never around a cycle, and between strip objects there are maps only in degrees zero and one.
+
+N[tool3]: Finally, the signs of p and q. On the strip, both are positive. On the regular representations off the strip, p is negative and q positive. Here is why: regular representations stay representations under every power of tau, so their vectors stay non-negative, and comparing with the growth along the two eigenvectors forces p at most zero and q at least zero. De la Peña and Takane proved the inequalities are strict. On the shifted strip, both are negative. That cone from before, zero one one, has p negative and q positive: it is a regular representation. Anything that receives a nonzero map from a strip object lies in one of these three places, so nothing reachable ever lands where p is positive and q is negative. That empty quadrant drives the whole proof.
+
+**A.2 Proof of Theorem M for all maps**
+
+V: The (p, q) plane with its four quadrants labelled: strip in the first, off-strip roots in the second, shifted strip in the third, and the fourth empty and shaded. A violation pair A → B is drawn. A meter for the ratio v rises, with a ceiling labelled Ω.
+
+N[pf1]: The proof is a beautiful argument. Suppose there is a violation: a map from A to B with u of B at least u of A. Measure it by the ratio v, u of B over u of A, which is at least one.
+
+N[pf2]: First, violations cannot be too big. Write A as tau to the minus s of P i, and B as tau to the minus t of P j. A map from A to B is a map from P i to tau to the s minus t of P j. If s were bigger than t, that target would be a shifted module, which receives no maps from a projective. So t is at least s: maps never point to an earlier column. Then v is rho to the minus two times t minus s, times u of P j over u of P i, which is at most a fixed ceiling, omega.
+
+N[pf3]: Now the engine. From any violation, we will build a new one at least rho squared times bigger. Repeat, and the violations grow without limit, right through the ceiling. That is a contradiction, so there are no violations.
+
+N[pf4]: Step one. Let k be the largest number such that a map from A to tau to the k of B survives; it exists because maps never point backward. Replace B by B prime, tau to the k of B. Its u-value is rho to the 2k times bigger, so the ratio only grows. Now there are no maps back from B prime to A, because the strip is directed. There is no map from B prime to A shifted, because by Serre duality that would be a map from A to tau B prime, contradicting the choice of k. And there is no map from A to B prime shifted, because by Serre duality it would close a cycle, A to B prime to tau A to A. So the pair is exceptional, with maps only in degree zero.
+
+N[pf4b]: Could the maps from A to B prime form a space of dimension m, at least two? Then A and B prime generate a copy of the derived category of the m-Kronecker quiver. Its preprojective representations give infinitely many objects E j, all receiving maps from A, whose vectors follow the recursion: E j plus one equals m times E j, minus E j minus one. In the p q plane they lie on rays through the line B prime minus t times A. When u of B prime is at least u of A, that line misses the second quadrant and crosses the empty one, so every E j is in the strip or in the shifted strip. Infinitely many in the strip would keep u above u of B prime, yet they march to the right, where u goes to zero. Infinitely many in the shifted strip would, by Serre duality, march left, where u goes to infinity. Both are impossible, so m equals one.
+
+N[pf5q]: Step two. Complete the single map from A to B prime to a triangle, A to B prime to Z. Its vector is B prime minus A. Where in the p q plane can Z live? [PAUSE 3]
+
+N[pf5]: Z is exceptional, and B prime maps to it nontrivially, so by the toolkit Z lies on the strip, among the regular representations, or on the shifted strip. Regular would put B prime minus A in the second quadrant: p dropped and q grew, so u of B prime would be less than u of A. Not allowed. So either Z is in the strip, or Z is D shifted with D in the strip, and rotating the triangle gives D to A to B prime. Either way we get three strip objects in a triangle. The middle vector is the sum of the outer two, so its u-value lies between theirs, and the ratio between the outer two is at least v.
+
+N[pf6]: Step three. Call the three objects Z one, Z two, Z three. The map from Z three to Z one shifted is nonzero, because the middle object is indecomposable. By Serre duality that is a nonzero map from Z one to tau Z three, which is the same as a map from tau inverse Z one to Z three. That is a new violation, and since tau inverse divides u by rho squared, its ratio is at least rho squared times v. The meter jumps, again and again, until it breaks the ceiling. So there are no violations, and Theorem M holds.
+
+

@@ -124,3 +124,14 @@ CORRECTION: "fundamental chamber meets the axis for every orientation" is FALSE 
 New: axis chamber = slice chamber, proved directly. The affine function u ↦ φ_u(e^Σ_k) is positive on (u(x_k), u(τx_k)) by the arrow inequality. This needs no root classification and no strictness lemma.
 - Numerical checks: test_slice.py (flow inequality: 0 failures on D > 0 cases; slice-chamber theorem: 0 failures in 9216). test_recip.py: one non-palindromic minimal polynomial of ρ in 1089 quivers, so the Galois route is insufficient. A better argument works instead: Corollary 2.3 (p, q ≠ 0 on all real roots, via Φ^{∓m}β heights → 0).
 - Wrote docs/combinatorial-M/PROOF.md: Theorem 1 (arrow inequality, b ≥ 1), Corollary 1.1 (χ(c,a) > 0), Lemma 3.2 (BGP on roots), Theorem 2 (axis chambers = slice chambers), Corollaries 2.1–2.4. Table: every rep-theory input of Theorems A, B′, D replaced; remaining inputs are ST/NZ, (H5), Tits, Dyer, BDSW.
+
+## 2026-11-14 — request: add the elementary proof to the video
+Plan: read chapter 4 (strip, Theorem M, toolkit, proof, stuck, walk) and decide where the flow proof goes.
+Decision: the elementary proof becomes the main proof of Theorem M (arrow form) in chapter 4. Toolkit + ProofM move to an appendix after the Recap, with an appendix card.
+New scenes (scenes/ch4flow.py): FlowSteps, FlowConserve, FlowExtremal, SliceChamber.
+Rewrite: strip1, cut1, cut1b, cut2, cut2b (no regular roots, no tilting), thm1 (arrow form ⇔ r_i < r_j < ρ²r_i), stat1, stat2 (trust list).
+- scenes written (ch4flow.py, Appendix card, Status, assemble order); ql renders next
+- resumed: fixed FlowSteps center vector; finishing the condensed version (renders, assembly)
+- ql layouts fixed; final renders: Strip TheoremM FlowSteps FlowConserve FlowExtremal SliceChamber Status Appendix
+- final renders done; assembling
+- assembled 45:38 (2737.7 s), subtitles muxed, 116 beats audible; committing
