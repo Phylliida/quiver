@@ -1730,3 +1730,10 @@ Proof sketch (all steps checked once; needs careful write-up):
 - AccelRun part B BUILT: RedR/MacroR/AffRun, exists_maxplay, tpos_of_stuck, red_one (U1=1), seq_bound, play_two, red_two (U2 ≤ 2X+3). Next part C: termination + end = Pi.
 - Writing AccelRun part C: measure μ = Σ_i #{v ∈ F : h v < h(Γ i)} (F = roots of P with h ≤ H0, finite), accel_exists (strong induction on |I| then μ; episode progress via F2/top as in consecutive), accel_end (Dyer), accel_run.
 - AccelRun part C BUILT: accel_exists (termination), accel_end (Pi via Dyer), accel_run. All axiom-free. Full build OK. Writeup §8.7 macro-firing definition fixed; PROGRESS thm:accelr row updated. Committing.
+- 2026-11-13 USER: prove EVERY run terminates. Small-step semantics AccelSteps.lean:
+  Frame = loop I | red I y Γ0 (Γ0 ghost = state at episode start); Config = St × List Frame.
+  Step: ret (¬pos), thick, start (pos, ¬hasThick, top y, y∈I: push loop (I.erase y), parent → red I y Γ), fire (single firing of y vs I.erase y), finish (TPos → loop I).
+  Good: heights ≤ H0; Chain (lower frames are red I y Γ0 with upper.set = I.erase y); reds facts (pos/¬hasThick/top/y∈I at Γ0, current heights ≤ Γ0's); topred (top red ⇒ Γ ≠ Γ0 ∨ ¬pos (I.erase y) Γ).
+  Rank = toLex (meas Γ, V), V = Σ wt, wt(loop I) = 3^|I|, wt(red I y Γ0) = 0 if Γ0 = Γ else 2·3^|I|. Fresh finish impossible (no_trivial_finish).
+  Theorems: step_good, rank_lt, no_infinite_run, progress, final (empty stack ⇒ ¬pos univ ⇒ Pi via Dyer; botSet invariant).
+- 2026-11-13: writing lean/QuiverMutation/AccelSteps.lean (first draft, wt(loop I)=|I|+1, fresh red 0, stale red |I|+2). Usage limit hit; draft may need fixes.
