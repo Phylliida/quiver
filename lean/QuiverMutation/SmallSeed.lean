@@ -84,10 +84,8 @@ def etaInvN (n β : ℕ) : ℕ :=
 /-- Upper bound for `wR1`. -/
 def R1N (n β : ℕ) : ℕ :=
   (n * (1 + β) ^ n + 1) * (2 * etaInvN n (wT n β) + 2) * (KcN n β * KgInvN n (wT n β) + 1)
-/-- Upper bound for the window `wM`. -/
-def MN (n β : ℕ) : ℕ := KcN n β * KgInvN n β * (n * (1 + β) ^ n + 1) ^ (n - 1) + 1
 /-- Upper bound for `wR`. -/
-def wRN (n β : ℕ) : ℕ := (n ^ 2 * (1 + wT n β) ^ n + 1) ^ MN n β * R1N n β
+def wRN (n β : ℕ) : ℕ := (n * (1 + β) ^ n) ^ 2 * (KcN n β * KgInvN n β + 1) * R1N n β
 
 lemma cBound_eq (n β : ℕ) : cBound n β = (cBN n β : ℝ) := by simp [cBound, cBN]
 
@@ -175,35 +173,22 @@ lemma wR1_le (n β : ℕ) (hn : 0 < n) : wR1 n β ≤ R1N n β := by
         gcongr
     _ = _ := by ring
 
-lemma wM_le (n β : ℕ) : wM n β ≤ MN n β := by
-  unfold wM MN
-  apply Nat.add_le_add_right
-  apply Nat.ceil_le.2
-  rw [div_eq_mul_one_div]
-  push_cast
-  have := mul_le_mul (Kc_le n β) (inv_Kg_le n β) (inv_Kg_nonneg n β) (by positivity)
-  have hp : (0 : ℝ) ≤ ((n : ℝ) * (1 + β) ^ n + 1) ^ (n - 1) := by positivity
-  calc Kc n β * (1 / Kg n β) * ((n : ℝ) * (1 + β) ^ n + 1) ^ (n - 1)
-      ≤ (KcN n β : ℝ) * KgInvN n β * ((n : ℝ) * (1 + β) ^ n + 1) ^ (n - 1) :=
-        mul_le_mul_of_nonneg_right this hp
-    _ = _ := rfl
-
 lemma wR_le (n β : ℕ) : wR n β ≤ wRN n β := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · unfold wR; simp [wM]
+  · unfold wR; simp
   unfold wR wRN
   push_cast
-  have h0 : (0 : ℝ) ≤ (n : ℝ) ^ 2 * (1 + (wT n β : ℝ)) ^ n := by positivity
-  have hb1 : (1 : ℝ) ≤ (n : ℝ) ^ 2 * (1 + (wT n β : ℝ)) ^ n + 1 := by linarith
   have hR1 := wR1_le n β hn
   have hR1' := wR1_nonneg n β hn
-  calc ((n : ℝ) ^ 2 * (1 + (wT n β : ℝ)) ^ n) ^ wM n β * wR1 n β
-      ≤ ((n : ℝ) ^ 2 * (1 + (wT n β : ℝ)) ^ n + 1) ^ MN n β * (R1N n β : ℝ) := by
-        apply mul_le_mul _ hR1 hR1' (by positivity)
-        calc ((n : ℝ) ^ 2 * (1 + (wT n β : ℝ)) ^ n) ^ wM n β
-            ≤ ((n : ℝ) ^ 2 * (1 + (wT n β : ℝ)) ^ n + 1) ^ wM n β :=
-              pow_le_pow_left₀ h0 (by linarith) _
-          _ ≤ _ := pow_le_pow_right₀ hb1 (wM_le n β)
+  have hsq : Real.sqrt (Kc n β / Kg n β) ≤ (KcN n β : ℝ) * KgInvN n β + 1 := by
+    refine (sqrt_le_add_one (div_nonneg (Kc_nonneg n β) (Kg_pos n β hn).le)).trans ?_
+    rw [div_eq_mul_one_div]
+    have := mul_le_mul (Kc_le n β) (inv_Kg_le n β) (inv_Kg_nonneg n β) (by positivity)
+    linarith
+  have h0 : (0 : ℝ) ≤ ((n : ℝ) * (1 + β) ^ n) ^ 2 := by positivity
+  calc ((n : ℝ) * (1 + β) ^ n) ^ 2 * Real.sqrt (Kc n β / Kg n β) * wR1 n β
+      ≤ ((n : ℝ) * (1 + β) ^ n) ^ 2 * ((KcN n β : ℝ) * KgInvN n β + 1) * (R1N n β : ℝ) := by
+        apply mul_le_mul (mul_le_mul_of_nonneg_left hsq h0) hR1 hR1' (by positivity)
     _ = _ := by push_cast; ring
 
 /-- The bound in the connected case. -/

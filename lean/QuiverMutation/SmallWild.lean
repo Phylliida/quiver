@@ -224,6 +224,31 @@ lemma window_real {ρ κ p q Mp Mm A : ℝ} (hρ : 1 < ρ) (hκ : 0 < κ) (hMp :
       have : ρ ^ (2 * m) * (-|p|) ≤ ρ ^ (2 * m) * p := mul_le_mul_of_nonneg_left (neg_abs_le p) hz.le
       linarith
 
+/-- **The least window**: if some `M` has `ρ^{2M} κ > ρ²`, the least one has
+`ρ^M ≤ ρ² √(1/κ)`. -/
+lemma least_window {ρ κ : ℝ} (hρ1 : 1 < ρ) (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
+    (hex : ∃ M : ℕ, ρ ^ 2 < κ * ρ ^ (2 * M)) :
+    ∃ M : ℕ, ρ ^ 2 < κ * ρ ^ (2 * M) ∧ ρ ^ M ≤ ρ ^ 2 * Real.sqrt (1 / κ) := by
+  classical
+  refine ⟨Nat.find hex, Nat.find_spec hex, ?_⟩
+  set M := Nat.find hex with hMdef
+  have hρ0 : 0 < ρ := by linarith
+  have hρ2 : 0 < ρ ^ 2 := pow_pos hρ0 2
+  have hMsq : (ρ ^ M) ^ 2 ≤ ρ ^ 4 / κ := by
+    rw [le_div_iff₀ hκ0]
+    rcases Nat.eq_zero_or_pos M with h0 | hpos
+    · rw [h0, pow_zero, one_pow, one_mul]; exact hκ1.trans (one_le_pow₀ hρ1.le)
+    · have hmin : ¬ ρ ^ 2 < κ * ρ ^ (2 * (M - 1)) := Nat.find_min hex (show M - 1 < M by omega)
+      push Not at hmin
+      have e : (ρ ^ M) ^ 2 = ρ ^ (2 * (M - 1)) * ρ ^ 2 := by
+        rw [← pow_mul, ← pow_add]; congr 1; omega
+      rw [e, show ρ ^ 4 = ρ ^ 2 * ρ ^ 2 by ring]
+      calc ρ ^ (2 * (M - 1)) * ρ ^ 2 * κ = (κ * ρ ^ (2 * (M - 1))) * ρ ^ 2 := by ring
+        _ ≤ ρ ^ 2 * ρ ^ 2 := mul_le_mul_of_nonneg_right hmin hρ2.le
+  have hsq : ρ ^ M ≤ Real.sqrt (ρ ^ 4 / κ) := (le_abs_self _).trans (Real.abs_le_sqrt hMsq)
+  rwa [show ρ ^ 4 / κ = (ρ ^ 2) ^ 2 * (1 / κ) by ring, Real.sqrt_mul (by positivity),
+    Real.sqrt_sq hρ2.le] at hsq
+
 lemma nuLow_pos (n β : ℕ) (hn : 0 < n) : 0 < nuLow n β := by
   unfold nuLow
   have := one_le_cBound n β
@@ -283,8 +308,9 @@ noncomputable def wR1 (n β : ℕ) : ℝ :=
 noncomputable def wM (n β : ℕ) : ℕ :=
   ⌈Kc n β / Kg n β * ((n * (1 + β) ^ n : ℝ) + 1) ^ (n - 1)⌉₊ + 1
 
-/-- Bound for the rows of the certificate. -/
-noncomputable def wR (n β : ℕ) : ℝ := ((n : ℝ) ^ 2 * (1 + wT n β) ^ n) ^ wM n β * wR1 n β
+/-- Bound for the rows of the certificate: `Λ² √(K_c/K_g) R₁` with `Λ = n(1+β)ⁿ ≥ ρ`. -/
+noncomputable def wR (n β : ℕ) : ℝ :=
+  ((n : ℝ) * (1 + β) ^ n) ^ 2 * Real.sqrt (Kc n β / Kg n β) * wR1 n β
 
 lemma wR1_nonneg (n β : ℕ) (hn : 0 < n) : 0 ≤ wR1 n β := by
   unfold wR1
@@ -329,7 +355,7 @@ variable {B : Mat n} (D : DerivedModel B)
 /-- **The shifted standard chamber at the scale of the `c`-vectors.** In the frame of `B` (a slice
 quiver, weights `≤ T`) whose standard chamber is an axis chamber, let `x_a` be real roots with
 `|ℓ⁺(x_a)| ≤ M₊`, `|ℓ⁻(x_a)| ≤ M₋` and `M₊ M₋ / |ℓ⁺·y⁺| ≤ K`. Then for a suitable shift `k` the
-coordinates of `Φ^{-k} x_a` are bounded, and the sign of `Φ^{m-k} x_a` is that of
+coordinates of `Φ^{m-k} x_a` are bounded by `ρ^{|m|}` times a bound in `n`, `T`, `K`, and the sign of `Φ^{m-k} x_a` is that of
 `ρ^{2m} ℓ⁺(x_a) - A ℓ⁻(x_a)` with `M₊/M₋ ≤ A < ρ² M₊/M₋`. -/
 theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {T : ℕ} (hT : ∀ i j, |B i j| ≤ T)
@@ -338,8 +364,9 @@ theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
     (hMp : 0 < Mp) (hMm : 0 < Mm) (hp : ∀ a, |ev (ellP sd) (x a)| ≤ Mp)
     (hm : ∀ a, |ev (ellM sd) (x a)| ≤ Mm) (hK : Mp * Mm / |ellP sd ⬝ᵥ sd.yp| ≤ K) :
     ∃ (k : ℤ) (A : ℝ), Mp / Mm ≤ A ∧ A < sd.ρ ^ 2 * (Mp / Mm) ∧
-      (∀ a v, (|(coxPow (companion_isUnitri B) (-k) *ᵥ x a) v| : ℝ) ≤
-        (sd.ρ + 1) / (etaW n T / (2 * (1 + etaW n T))) * Real.sqrt (K / nuLow n T)) ∧
+      (∀ a (m : ℤ) v, (|(coxPow (companion_isUnitri B) (m - k) *ᵥ x a) v| : ℝ) ≤
+        sd.ρ ^ m.natAbs *
+          ((sd.ρ + 1) / (etaW n T / (2 * (1 + etaW n T))) * Real.sqrt (K / nuLow n T))) ∧
       (∀ a (m : ℤ), Nonneg (coxPow (companion_isUnitri B) (m - k) *ᵥ x a) ↔
         0 < sd.ρ ^ (2 * m) * ev (ellP sd) (x a) - A * ev (ellM sd) (x a)) := by
   have hn := pos_of_spectralData sd
@@ -405,45 +432,80 @@ theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
     simp only [A, t, s0]; rw [hρ2k]
     field_simp
     rw [← hsu2, ← hsp2, ← hsm2]; ring
+  have hevg : ∀ a (m : ℤ), ev φ (coxPow (companion_isUnitri B) (m - k) *ᵥ x a) =
+      sd.ρ ^ (-m - k) * (sd.ρ ^ (2 * m) * ev (ellP sd) (x a) - A * ev (ellM sd) (x a)) := by
+    intro a m
+    rw [ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup, qF, pF, ev_neg_fun, ev_neg_fun]
+    have e1 : sd.ρ ^ (m - k) = sd.ρ ^ (-m - k) * sd.ρ ^ (2 * m) := by
+      rw [← zpow_add₀ hρ0.ne']; ring_nf
+    have e2 : sd.ρ ^ (-(m - k)) = sd.ρ ^ (-m - k) * sd.ρ ^ (2 * k) := by
+      rw [← zpow_add₀ hρ0.ne']; ring_nf
+    rw [e1, e2]; simp only [A]; ring
   refine ⟨k, A, ?_, ?_, ?_, ?_⟩
   · rw [hA]; exact le_mul_of_one_le_left (div_pos hMp hMm).le (by nlinarith)
   · rw [hA]; exact mul_lt_mul_of_pos_right (by nlinarith) (div_pos hMp hMm)
-  · intro a v
-    set z := coxPow (companion_isUnitri B) (-k) *ᵥ x a
+  · intro a m v
+    set z := coxPow (companion_isUnitri B) (m - k) *ᵥ x a
     have hcart : cartan B = companion B + (companion B)ᵀ := cartan_eq_companion_add hskew hup
     have hz : IsRealRoot (cartan B) z := by
-      have := isW_coxPow (companion_isUnitri B) (-k)
+      have := isW_coxPow (companion_isUnitri B) (m - k)
       rw [← hcart] at this
       exact this.isRealRoot (hx a)
     have hc := abs_coord_le hh hφe (realRoot_nonneg_or_nonpos _ hskew hz) v
-    have hev : ev φ z = u * (sd.ρ ^ k * -ev (ellM sd) (x a)) - sd.ρ ^ (-k) * -ev (ellP sd) (x a) := by
-      rw [ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup, neg_neg, qF, pF, ev_neg_fun,
-        ev_neg_fun]
     have hρnk : sd.ρ ^ (-k) = (sd.ρ ^ k)⁻¹ := _root_.zpow_neg _ _
-    have hevle : |ev φ z| ≤ u * sd.ρ ^ k * Mm + (sd.ρ ^ k)⁻¹ * Mp := by
-      rw [hev, hρnk]
-      have h1 := hm a; have h2 := hp a
-      have hi : 0 < (sd.ρ ^ k)⁻¹ := inv_pos.2 hρk
-      calc |u * (sd.ρ ^ k * -ev (ellM sd) (x a)) - (sd.ρ ^ k)⁻¹ * -ev (ellP sd) (x a)|
-          ≤ |u * (sd.ρ ^ k * -ev (ellM sd) (x a))| + |(sd.ρ ^ k)⁻¹ * -ev (ellP sd) (x a)| :=
-            abs_sub _ _
-        _ = u * sd.ρ ^ k * |ev (ellM sd) (x a)| + (sd.ρ ^ k)⁻¹ * |ev (ellP sd) (x a)| := by
-            rw [abs_mul, abs_mul, abs_mul, abs_neg, abs_neg, abs_of_pos hu, abs_of_pos hρk,
-              abs_of_pos hi]; ring
-        _ ≤ u * sd.ρ ^ k * Mm + (sd.ρ ^ k)⁻¹ * Mp := by gcongr
+    have hi : 0 < (sd.ρ ^ k)⁻¹ := inv_pos.2 hρk
+    have e3 : sd.ρ ^ (-m - k) * sd.ρ ^ (2 * m) = sd.ρ ^ m * (sd.ρ ^ k)⁻¹ := by
+      rw [← hρnk, ← zpow_add₀ hρ0.ne', ← zpow_add₀ hρ0.ne']; congr 1; ring
+    have e4 : sd.ρ ^ (-m - k) * A = sd.ρ ^ (-m) * (u * sd.ρ ^ k) := by
+      have : sd.ρ ^ (-m - k) * sd.ρ ^ (2 * k) = sd.ρ ^ (-m) * sd.ρ ^ k := by
+        rw [← zpow_add₀ hρ0.ne', ← zpow_add₀ hρ0.ne']; congr 1; ring
+      simp only [A]; linear_combination u * this
+    have hev : ev φ z = sd.ρ ^ m * (sd.ρ ^ k)⁻¹ * ev (ellP sd) (x a) -
+        sd.ρ ^ (-m) * (u * sd.ρ ^ k) * ev (ellM sd) (x a) := by
+      rw [hevg a m, mul_sub, ← mul_assoc, ← mul_assoc, e3, e4]
+    have hm1 : sd.ρ ^ m ≤ sd.ρ ^ m.natAbs := by
+      rw [← zpow_natCast, Int.natCast_natAbs]; exact zpow_le_zpow_right₀ hρ1.le (le_abs_self m)
+    have hm2 : sd.ρ ^ (-m) ≤ sd.ρ ^ m.natAbs := by
+      rw [← zpow_natCast, Int.natCast_natAbs]; exact zpow_le_zpow_right₀ hρ1.le (neg_le_abs m)
+    have hpm := zpow_pos hρ0 m
+    have hpm' := zpow_pos hρ0 (-m)
+    have hR0 : 0 ≤ sd.ρ ^ m.natAbs := pow_nonneg hρ0.le _
     set P := su * sp * sm
     have he1 : u * sd.ρ ^ k * Mm = t * P := by
       simp only [t, s0, P]; rw [← hsu2, ← hsm2]; field_simp
     have he2 : (sd.ρ ^ k)⁻¹ * Mp = P / t := by
       simp only [t, s0, P]; rw [← hsp2]; field_simp
+    have hevle : |ev φ z| ≤ sd.ρ ^ m.natAbs * (P / t + t * P) := by
+      rw [hev]
+      have h1 : sd.ρ ^ m * (sd.ρ ^ k)⁻¹ * |ev (ellP sd) (x a)| ≤
+          sd.ρ ^ m.natAbs * ((sd.ρ ^ k)⁻¹ * Mp) := by
+        rw [mul_assoc]
+        exact mul_le_mul hm1 (mul_le_mul_of_nonneg_left (hp a) hi.le)
+          (mul_nonneg hi.le (abs_nonneg _)) hR0
+      have h2 : sd.ρ ^ (-m) * (u * sd.ρ ^ k) * |ev (ellM sd) (x a)| ≤
+          sd.ρ ^ m.natAbs * (u * sd.ρ ^ k * Mm) := by
+        rw [mul_assoc]
+        exact mul_le_mul hm2 (mul_le_mul_of_nonneg_left (hm a) (mul_pos hu hρk).le)
+          (mul_nonneg (mul_pos hu hρk).le (abs_nonneg _)) hR0
+      calc |sd.ρ ^ m * (sd.ρ ^ k)⁻¹ * ev (ellP sd) (x a) -
+            sd.ρ ^ (-m) * (u * sd.ρ ^ k) * ev (ellM sd) (x a)|
+          ≤ |sd.ρ ^ m * (sd.ρ ^ k)⁻¹ * ev (ellP sd) (x a)| +
+            |sd.ρ ^ (-m) * (u * sd.ρ ^ k) * ev (ellM sd) (x a)| := abs_sub _ _
+        _ = sd.ρ ^ m * (sd.ρ ^ k)⁻¹ * |ev (ellP sd) (x a)| +
+            sd.ρ ^ (-m) * (u * sd.ρ ^ k) * |ev (ellM sd) (x a)| := by
+            rw [abs_mul (sd.ρ ^ m * (sd.ρ ^ k)⁻¹), abs_mul (sd.ρ ^ (-m) * (u * sd.ρ ^ k)),
+              abs_of_pos (mul_pos hpm hi), abs_of_pos (mul_pos hpm' (mul_pos hu hρk))]
+        _ ≤ sd.ρ ^ m.natAbs * ((sd.ρ ^ k)⁻¹ * Mp) + sd.ρ ^ m.natAbs * (u * sd.ρ ^ k * Mm) :=
+            add_le_add h1 h2
+        _ = sd.ρ ^ m.natAbs * (P / t + t * P) := by rw [he1, he2]; ring
     have htt : t + 1 / t ≤ sd.ρ + 1 := by
       have : 1 / t ≤ 1 := by rw [div_le_one ht0]; exact ht1
       linarith
-    have hfin : |ev φ z| / h ≤ (sd.ρ + 1) * P / h := by
-      apply div_le_div_of_nonneg_right _ hh.le
-      calc |ev φ z| ≤ t * P + P / t := by rw [← he1, ← he2]; exact hevle
-        _ = (t + 1 / t) * P := by field_simp
-        _ ≤ (sd.ρ + 1) * P := mul_le_mul_of_nonneg_right htt (by positivity)
+    have hP0 : 0 ≤ P := by positivity
+    have hmid : sd.ρ ^ m.natAbs * (P / t + t * P) ≤ sd.ρ ^ m.natAbs * ((sd.ρ + 1) * P) := by
+      refine mul_le_mul_of_nonneg_left ?_ hR0
+      calc P / t + t * P = (t + 1 / t) * P := by field_simp; ring
+        _ ≤ (sd.ρ + 1) * P := mul_le_mul_of_nonneg_right htt hP0
     have hP : (sd.ρ + 1) * P / h = (sd.ρ + 1) / δl * (sp * sm / Real.sqrt (nuLow n T * E)) := by
       simp only [P, h]; field_simp
     have hsq : sp * sm / Real.sqrt (nuLow n T * E) ≤ Real.sqrt (K / nuLow n T) := by
@@ -453,10 +515,12 @@ theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
       have h1 := mul_le_mul_of_nonneg_right ((div_le_iff₀ hE).1 hK) hnu0.le
       linarith
     calc (|z v| : ℝ) ≤ |ev φ z| / h := hc
-      _ ≤ (sd.ρ + 1) * P / h := hfin
-      _ = (sd.ρ + 1) / δl * (sp * sm / Real.sqrt (nuLow n T * E)) := hP
-      _ ≤ (sd.ρ + 1) / δl * Real.sqrt (K / nuLow n T) :=
-          mul_le_mul_of_nonneg_left hsq (by positivity)
+      _ ≤ sd.ρ ^ m.natAbs * ((sd.ρ + 1) * P) / h :=
+          div_le_div_of_nonneg_right (hevle.trans hmid) hh.le
+      _ = sd.ρ ^ m.natAbs * ((sd.ρ + 1) * P / h) := by ring
+      _ = sd.ρ ^ m.natAbs * ((sd.ρ + 1) / δl * (sp * sm / Real.sqrt (nuLow n T * E))) := by rw [hP]
+      _ ≤ sd.ρ ^ m.natAbs * ((sd.ρ + 1) / δl * Real.sqrt (K / nuLow n T)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsq (by positivity)) hR0
   · intro a m
     set r := coxPow (companion_isUnitri B) (m - k) *ᵥ x a
     have hcart : cartan B = companion B + (companion B)ᵀ := cartan_eq_companion_add hskew hup
@@ -465,18 +529,11 @@ theorem wild_coords (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
       rw [← hcart] at this
       exact this.isRealRoot (hx a)
     rw [← (D.std_sign hskew hup hconn hwild sd i0 hu hgen hlev hr).2]
-    have hev : ev φ r = sd.ρ ^ (-m - k) *
-        (sd.ρ ^ (2 * m) * ev (ellP sd) (x a) - A * ev (ellM sd) (x a)) := by
-      rw [ev_phiU, ev_qF_coxPow hskew hup, ev_pF_coxPow hskew hup, qF, pF, ev_neg_fun, ev_neg_fun]
-      have e1 : sd.ρ ^ (m - k) = sd.ρ ^ (-m - k) * sd.ρ ^ (2 * m) := by
-        rw [← zpow_add₀ hρ0.ne']; ring_nf
-      have e2 : sd.ρ ^ (-(m - k)) = sd.ρ ^ (-m - k) * sd.ρ ^ (2 * k) := by
-        rw [← zpow_add₀ hρ0.ne']; ring_nf
-      rw [e1, e2]; simp only [A]; ring
-    rw [hev]
+    rw [hevg a m]
     exact mul_pos_iff_of_pos_left (zpow_pos hρ0 _)
 
 include D in
+set_option maxHeartbeats 400000 in
 /-- **Small certificates in the wild case.** -/
 theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
     (hconn0 : IsConnected B) (hwild0 : IsWild B) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
@@ -665,12 +722,12 @@ theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
     rw [show toReal c = c.map (Int.castRingHom ℝ) from rfl, Matrix.charpoly_map] at hr
     rwa [algebraMap_int_eq]
   have hε := rho_sub_one_ge hβ'' hρ1 hroot
-  set M := wM n β
+  set M0 := wM n β
   set Λ := (n * (1 + β) ^ n : ℝ)
-  have hM : sd1.ρ ^ 2 < κ * sd1.ρ ^ (2 * M) := by
+  have hM0 : sd1.ρ ^ 2 < κ * sd1.ρ ^ (2 * M0) := by
     set X := Kc n β / Kg n β * (Λ + 1) ^ (n - 1)
     have hX : X ≤ (⌈X⌉₊ : ℝ) := Nat.le_ceil X
-    have hM' : M = ⌈X⌉₊ + 1 := rfl
+    have hM' : M0 = ⌈X⌉₊ + 1 := rfl
     have hpow : 1 + ((2 * ⌈X⌉₊ : ℕ) : ℝ) * (sd1.ρ - 1) ≤ sd1.ρ ^ (2 * ⌈X⌉₊) := by
       have := one_add_mul_le_pow (show (-2 : ℝ) ≤ sd1.ρ - 1 by linarith) (2 * ⌈X⌉₊)
       simpa using this
@@ -689,6 +746,11 @@ theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
     rw [hM', show 2 * (⌈X⌉₊ + 1) = 2 * ⌈X⌉₊ + 2 by ring, pow_add]
     have hρ2 : 0 < sd1.ρ ^ 2 := by positivity
     nlinarith
+  -- the least window
+  have hκ1 : κ ≤ 1 := by
+    have h1 := (hκp i0).trans (hp i0)
+    exact le_of_mul_le_mul_right (by linarith : κ * Mp ≤ 1 * Mp) hMp
+  obtain ⟨M, hM, hρM0⟩ := least_window hρ1 hκ0 hκ1 ⟨M0, hM0⟩
   have hwin : ∀ a, (∀ m : ℤ, (M : ℤ) ≤ m →
       (0 < sd1.ρ ^ (2 * m) * pA a - A * mA a ↔ 0 < pA a)) ∧
       (∀ m : ℤ, m ≤ -(M : ℤ) → (0 < sd1.ρ ^ (2 * m) * pA a - A * mA a ↔ mA a < 0)) :=
@@ -766,27 +828,30 @@ theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
     rw [hQ0]; exact hT i j
   · -- the rows
     show (|r (τ a) i| : ℝ) ≤ wR n β
-    set ya := coxPow hV (-k) *ᵥ x (τ a)
-    have hra : r (τ a) = coxPow hV m *ᵥ ya := by
-      show coxPow hV (m - k) *ᵥ x (τ a) = coxPow hV m *ᵥ (coxPow hV (-k) *ᵥ x (τ a))
-      rw [mulVec_mulVec, ← coxPow_add, show m + -k = m - k by ring]
-    have hR1 : ∀ v, (|ya v| : ℝ) ≤ wR1 n β := by
-      intro v
-      refine (hcoord (τ a) v).trans ?_
+    have hρ0 : 0 < sd1.ρ := by linarith
+    have hmM' : m.natAbs ≤ M := by
+      have := hmM; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this
+    have hpowM : sd1.ρ ^ m.natAbs ≤ sd1.ρ ^ M := pow_le_pow_right₀ hρ1.le hmM'
+    have hρM : sd1.ρ ^ M ≤ Λ ^ 2 * Real.sqrt (Kc n β / Kg n β) := by
+      rw [show Kc n β / Kg n β = 1 / κ from (one_div_div _ _).symm]
+      exact hρM0.trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hρ0.le hρle 2)
+        (Real.sqrt_nonneg _))
+    have hbase : (sd1.ρ + 1) / (etaW n (wT n β) / (2 * (1 + etaW n (wT n β)))) *
+        Real.sqrt (Kc n β / nuLow n (wT n β)) ≤ wR1 n β := by
       unfold wR1
       have hd := etaW_delta_pos n (wT n β) hn
       have hs := Real.sqrt_nonneg (Kc n β / nuLow n (wT n β))
       exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (by linarith [hρle]) hd.le) hs
-    have hrow1 := rowsum_coxPow_one_le hQskew hQup hT
-    have hrow2 := rowsum_coxPow_neg_one_le hT
-    have hΛ1 := wLam1_ge_one n β hn
-    have hY : 0 ≤ wR1 n β := wR1_nonneg n β hn
-    have hb := coxPow_mulVec_le hV (le_trans zero_le_one hΛ1) hrow1 hrow2 hY hR1 m i
-    rw [hra]
-    refine hb.trans ?_
-    unfold wR
-    refine mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hΛ1 ?_) hY
-    have := hmM; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this
+    have hb0 : 0 ≤ (sd1.ρ + 1) / (etaW n (wT n β) / (2 * (1 + etaW n (wT n β)))) *
+        Real.sqrt (Kc n β / nuLow n (wT n β)) := by
+      have hd := etaW_delta_pos n (wT n β) hn
+      exact mul_nonneg (div_nonneg (by linarith) hd.le) (Real.sqrt_nonneg _)
+    calc (|r (τ a) i| : ℝ) ≤ sd1.ρ ^ m.natAbs *
+          ((sd1.ρ + 1) / (etaW n (wT n β) / (2 * (1 + etaW n (wT n β)))) *
+            Real.sqrt (Kc n β / nuLow n (wT n β))) := hcoord (τ a) m i
+      _ ≤ (Λ ^ 2 * Real.sqrt (Kc n β / Kg n β)) * wR1 n β :=
+          mul_le_mul (hpowM.trans hρM) hbase hb0 (mul_nonneg (sq_nonneg Λ) (Real.sqrt_nonneg _))
+      _ = wR n β := by unfold wR; rfl
 
 end DerivedModel
 
