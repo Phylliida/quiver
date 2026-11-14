@@ -1,6 +1,7 @@
 """Chapter 3.4-3.6: the hyperbolic picture, the tempting idea, the Coxeter axis."""
 import random
 from common import *
+from common import _sf
 
 U0 = np.array([[1, -2, -2], [0, 1, -2], [0, 0, 1]])
 PATCH_DEPTH = 9
@@ -147,19 +148,59 @@ class DiskScene(Narrated):
         self.play(FadeIn(lesson), run_time=0.8)
         self.until(end)
 
-        # ---------------- beat axis1: eigenvector endpoints, the axis, c as a glide reflection
+        # ---------------- beat axis1: the eigenvalue rho and the two eigenvectors
         end = self.say('axis1')
         self.play(FadeOut(VGroup(test_hdr, counter, ans, lesson)), run_time=0.6)
+        ax_lbl = panel(T('the Coxeter axis', 30, GOLD), y=2.9)
+        self.play(FadeIn(ax_lbl), run_time=0.8)
+        self.at('axis1', 'every eigenvalue comes paired')
+        pair = panel(VGroup(M(r'c^{\mathsf T}\,U\,c = U', 32), T('so eigenvalues pair up:  μ and 1/μ', 22, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.12), below=ax_lbl, buff=0.35)
+        self.play(FadeIn(pair), run_time=0.8)
+        self.at('axis1', 'Here rho is')
+        rho_lbl = panel(M(r'\rho = 9+4\sqrt5 \approx %.2f' % rho, 34, GOLD), below=pair, buff=0.35)
+        self.play(Write(rho_lbl), run_time=1.4)
+        self.at('axis1', 'Call the eigenvectors')
+        eig = panel(VGroup(M(r'c\,y_+ = \rho\, y_+', 34), M(r'c\,y_- = \rho^{-1} y_-', 34)).arrange(RIGHT, buff=0.6),
+                    below=rho_lbl, buff=0.35)
+        self.play(FadeIn(eig, shift=0.1 * UP), run_time=0.8)
+        self.until(end)
+
+        # ---------------- beat axis1b: why y+ and y- lie on the boundary circle
+        end = self.say('axis1b')
+        self.at('axis1b', 'c preserves the pairing')
+        d1 = M(r'(y_+,y_+) = (c\,y_+,\,c\,y_+)', 34)
+        d2 = M(r'= (\rho\, y_+,\,\rho\, y_+) = \rho^2\,(y_+,y_+)', 34)
+        d3 = M(r'\Rightarrow\ (y_+,y_+) = 0', 34, GOLD)
+        der = VGroup(d1, d2, d3).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        d2.shift(RIGHT * 0.5)
+        panel(der, below=eig, buff=0.5)
+        self.play(Write(d1), run_time=1.2)
+        self.at('axis1b', 'But c of y plus')
+        self.play(Write(d2), run_time=1.4)
+        self.at('axis1b', 'A number equal to')
+        self.play(Write(d3), run_time=1.0)
+        self.at('axis1b', 'which puts it on the edge')
+        edge = panel(T('self-pairing 0  =  edge of the cone  =  the circle', 22, MUTED), below=der, buff=0.3)
+        self.play(FadeIn(edge), Indicate(circle, color=GOLD, scale_factor=1.03), run_time=1.2)
+        ep_dot = Dot(disk.pt(1), radius=0.11, color=GOLD); em_dot = Dot(disk.pt(-1), radius=0.11, color=GOLD)
+        ep_l = M(r'y_+', 34, GOLD).next_to(ep_dot, UP + LEFT, buff=0.06).add_background_rectangle(color=BG, opacity=0.8, buff=0.05)
+        em_l = M(r'y_-', 34, GOLD).next_to(em_dot, LEFT, buff=0.1).shift(UP * 0.3)
+        self.play(GrowFromCenter(ep_dot), FadeIn(ep_l), run_time=0.8)
+        self.at('axis1b', 'The same argument')
+        self.play(GrowFromCenter(em_dot), FadeIn(em_l), run_time=0.8)
+        self.until(end)
+
+        # ---------------- beat axis1c: the line between them; c slides along it (glide reflection)
+        end = self.say('axis1c')
+        self.play(FadeOut(VGroup(pair, der, edge)), VGroup(rho_lbl, eig).animate.shift(UP * (pair.height + 0.35)), run_time=0.6)
         axis = Line(disk.pt(-1), disk.pt(1), color=GOLD, stroke_width=4)
-        ep_dot = Dot(disk.pt(1), radius=0.1, color=GOLD); em_dot = Dot(disk.pt(-1), radius=0.1, color=GOLD)
-        ep_l = M(r'\rho', 40, GOLD).next_to(ep_dot, RIGHT, buff=0.15)
-        em_l = M(r'1/\rho', 40, GOLD).next_to(em_dot, LEFT, buff=0.15)
-        ax_lbl = panel(T('the Coxeter axis', 30, GOLD), y=2.6)
-        self.play(Create(axis), FadeIn(ax_lbl), run_time=1.6)
-        rho_lbl = panel(M(r'\rho = 9+4\sqrt5 \approx %.2f' % rho, 36, GOLD), below=ax_lbl, buff=0.5)
-        self.play(Write(rho_lbl), run_time=1.6)
-        self.play(GrowFromCenter(ep_dot), GrowFromCenter(em_dot), FadeIn(ep_l), FadeIn(em_l), run_time=1.0)
-        self.wait(2.5)
+        self.play(Create(axis), run_time=1.4)
+        self.bring_to_front(ep_dot, em_dot)
+        self.at('axis1c', 'so as points of the picture')
+        fix = panel(VGroup(T('c fixes both ends', 26), T('⇒  c maps the line to itself', 26)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.12), below=eig, buff=0.45)
+        self.play(FadeIn(fix), Flash(ep_dot, color=GOLD), Flash(em_dot, color=GOLD), run_time=1.0)
 
         # glide: translate by log(rho) along the axis, then reflect across it
         # marker: the gold chamber that the glide carries onto the central (fundamental) chamber
@@ -184,30 +225,94 @@ class DiskScene(Narrated):
             return VGroup(ws, gs, mk)
         mov = always_redraw(moving)
         self.remove(wall_group, gold_mobs); self.add(mov)
-        self.bring_to_front(axis, ep_dot, em_dot)
-        c_lbl = VGroup(M(r'c\ =\ \text{slide} + \text{flip}', 36), T('(a glide reflection)', 24, MUTED))
-        c_lbl.arrange(DOWN, aligned_edge=LEFT, buff=0.15); panel(c_lbl, below=rho_lbl, buff=0.6)
+        self.bring_to_front(axis, ep_dot, em_dot, ep_l, em_l)
+        self.at('axis1c', 'In fact c slides')
+        c_lbl = VGroup(M(r'c\ =\ \text{slide} + \text{flip}', 34), T('(a glide reflection)', 22, MUTED))
+        c_lbl.arrange(DOWN, aligned_edge=LEFT, buff=0.12); panel(c_lbl, below=fix, buff=0.45)
         self.play(FadeIn(c_lbl), run_time=0.6)
-        self.play(tr.animate.set_value(math.log(rho)), run_time=3.5, rate_func=smooth)
-        self.play(fl.animate.set_value(1.0), run_time=1.6, rate_func=smooth)
-        steps = panel(VGroup(T('the marked chamber moved', 24, MUTED), T('3 steps along the chain', 24, MUTED)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1), below=c_lbl, buff=0.35)
-        self.play(FadeIn(steps), run_time=0.6)
+        self.play(tr.animate.set_value(math.log(rho)), run_time=3.0, rate_func=smooth)
+        self.play(fl.animate.set_value(1.0), run_time=1.4, rate_func=smooth)
+        mv_note = panel(T('the marked chamber moved 3 steps along the chain', 20, MUTED), below=c_lbl, buff=0.25)
+        self.play(FadeIn(mv_note), run_time=0.5)
+        self.at('axis1c', 'A motion of the hyperbolic plane')
+        dfn = panel(VGroup(T('axis of c  =  the one line', 26, GOLD), T('that c slides along', 26, GOLD)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.1), below=mv_note, buff=0.45)
+        self.play(FadeIn(dfn, shift=0.1 * UP), run_time=0.8)
         self.until(end)
 
-        # ---------------- beat axis2: target functions along the axis
+        # ---------------- beat axis2: the coordinate s along the axis
         end = self.say('axis2')
         mov.clear_updaters()
-        self.play(FadeOut(steps), FadeOut(c_lbl), run_time=0.5)
-        s_tr = ValueTracker(-0.55)
-        tgt = always_redraw(lambda: Dot(disk.pt(complex(s_tr.get_value(), 0)), radius=0.11, color=WHITE))
-        fml = panel(M(r'\varphi_s \;=\; s\,\lambda_+ \;+\; s^{-1}\lambda_-', 40), below=rho_lbl, buff=0.7)
-        sub = VGroup(M(r'\lambda_\pm:\ \text{eigenvectors of } c', 30, MUTED),
-                     M(r'\text{for } \rho \text{ and } 1/\rho', 30, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        panel(sub, below=fml, buff=0.3)
-        self.play(FadeIn(tgt), Write(fml), run_time=1.5)
-        self.play(FadeIn(sub), run_time=0.8)
-        self.play(s_tr.animate.set_value(0.55), run_time=4.0, rate_func=there_and_back_with_pause)
-        bdg = panel(badge('computed from B and the order alone', INK), below=sub, buff=0.6)
-        self.play(FadeIn(bdg), run_time=0.6)
+        self.play(FadeOut(VGroup(fix, c_lbl, mv_note, dfn)), run_time=0.5)
+        dd = json.load(open(os.path.join(DATA, 'descent3.json')))
+        Phi = -np.linalg.inv(U0) @ U0.T
+        w_, V_ = np.linalg.eig(Phi)
+        ip_ = int(np.argmax(w_.real)); im_ = int(np.argmin(np.where(w_.real > 0, w_.real, np.inf)))
+        yp, ym = V_[:, ip_].real, V_[:, im_].real
+        x137 = np.array(dd['phi_vec_Q0'])
+        coef = np.linalg.lstsq(np.column_stack([yp / 1.37, ym * 1.37]), x137, rcond=None)[0]
+        xs = lambda s: coef[0] * yp / s + coef[1] * ym * s          # target point at parameter s (Q0 coords)
+        lns = ValueTracker(math.log(1.37))
+        tpt = lambda: vec_point(xs(math.exp(lns.get_value())))
+        tgt = always_redraw(lambda: Dot(disk.pt(tpt()), radius=0.11, color=WHITE))
+        s_read = always_redraw(lambda: VGroup(M(r's =', 30), DecimalNumber(math.exp(lns.get_value()), num_decimal_places=2,
+                                                                          font_size=34, color=INK)).arrange(RIGHT, buff=0.12)
+                               .next_to(disk.pt(tpt()), DOWN, buff=0.25).add_background_rectangle(color=BG, opacity=0.75, buff=0.06))
+        fml = panel(VGroup(M(r'x_s = s^{-1}\,y_+ \;+\; s\,y_-', 36), T('(s > 0, suitably scaled)', 22, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.12), below=eig, buff=0.5)
+        self.at('axis2', 'Every point on it')
+        self.play(FadeIn(tgt), FadeIn(s_read), Write(fml[0]), run_time=1.4)
+        self.play(FadeIn(fml[1]), run_time=0.5)
+        self.at('axis2', 'Small s is near')
+        small_l = T('small s  →', 22, INK).next_to(ep_dot, DOWN + LEFT, buff=0.15).add_background_rectangle(color=BG, opacity=0.75, buff=0.06)
+        large_l = T('←  large s', 22, INK).next_to(em_dot, DOWN + RIGHT, buff=0.15).add_background_rectangle(color=BG, opacity=0.75, buff=0.06)
+        self.play(FadeIn(small_l), lns.animate.set_value(math.log(0.15)), run_time=1.8)
+        self.play(FadeIn(large_l), lns.animate.set_value(math.log(6.0)), run_time=2.4)
+        self.play(lns.animate.set_value(math.log(1.37)), run_time=1.4)
+        self.at('axis2', 'and the logarithm of s')
+        dist = panel(M(r'\log s = \text{distance along the axis}', 30), below=fml, buff=0.4)
+        self.play(FadeIn(dist), run_time=0.8)
+        self.at('axis2', 'Applying c moves')
+        cmv = panel(M(r'c:\ x_s \;\mapsto\; x_{s/\rho}', 34, GOLD), below=dist, buff=0.4)
+        self.play(FadeIn(cmv), run_time=0.6)
+        self.play(lns.animate.set_value(math.log(1.37 / rho)), run_time=1.6)
+        self.wait(0.6)
+        self.play(lns.animate.set_value(math.log(1.37)), run_time=1.2)
+        self.until(end)
+
+        # ---------------- beat axis2b: the height function phi_s and what a height measures
+        end = self.say('axis2b')
+        self.play(FadeOut(VGroup(dist, cmv, small_l, large_l, rho_lbl, eig)), run_time=0.5)
+        self.play(fml.animate.next_to(ax_lbl, DOWN, buff=0.35).align_to(ax_lbl, LEFT), run_time=0.6)
+        self.at('axis2b', 'In formulas')
+        hf = VGroup(M(r'\text{height}(v) = \varphi_s(v)', 32),
+                    M(r'= s\,\lambda_+(v) + s^{-1}\lambda_-(v)', 32),
+                    M(r'\lambda_+ c = \rho\,\lambda_+, \quad \lambda_- c = \rho^{-1}\lambda_-', 30, INK),
+                    T('row eigenvectors, computed from B and the order', 20, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+        hf[1].shift(RIGHT * 0.4)
+        panel(hf, below=fml, buff=0.4)
+        self.play(Write(hf[0]), run_time=1.0)
+        self.play(Write(hf[1]), run_time=1.2)
+        self.at('axis2b', 'Lambda plus and lambda minus')
+        self.play(FadeIn(hf[2]), FadeIn(hf[3]), run_time=0.8)
+        self.at('axis2b', 'For a root')
+        x = xs(1.37); K = math.sqrt(-2 * _sf(x, x))
+        demo = [(np.array([0, 0, -1.0]), VCOL[0]), (np.array([-1, 0, -2.0]), VCOL[1]), (np.array([-12, -6, -1.0]), VCOL[2])]
+        perps = VGroup(); dwalls = VGroup(); reads = VGroup()
+        for v, col in demo:
+            h = _sf(x, v); f = x - h / 2 * v
+            dwalls.add(disk.geodesic(*root_ends(v), stroke_color=col, stroke_width=4))
+            pts = [vec_point((1 - t) * x + t * f) for t in np.linspace(0, 1, 30)]
+            perps.add(DashedVMobject(disk.path(pts, stroke_color=col, stroke_width=3), num_dashes=12))
+            reads.add(VGroup(M(r'd = %.2f' % math.asinh(h / K), 28, col), M(r'\varphi_s = %.3f' % h, 28, col)).arrange(RIGHT, buff=0.4))
+        reads.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        rule = VGroup(M(r'\varphi_s(v) = K \sinh(d)', 32, GOLD),
+                      T('d = distance from the point to the wall of v', 20, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        rg = panel(VGroup(rule, reads).arrange(DOWN, aligned_edge=LEFT, buff=0.2), below=hf, buff=0.35)
+        self.play(FadeIn(rule), run_time=0.8)
+        for k in range(3):
+            self.play(Create(dwalls[k]), Create(perps[k]), FadeIn(reads[k]), run_time=1.0)
+        self.at('axis2b', 'The point at s is our target')
+        tl = T('target', 24, INK).next_to(s_read, DOWN, buff=0.08).add_background_rectangle(color=BG, opacity=0.75, buff=0.06)
+        self.play(FadeIn(tl), Flash(tgt.copy().clear_updaters(), color=WHITE), run_time=0.8)
         self.until(end, extra=0.8)

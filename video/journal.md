@@ -73,3 +73,23 @@
 - Script: new Chapter 6 "Making it fast" (fast1..fast12) inserted before Status (now ch 7); road1 + "final part"; walk2 (lemma now proved via Fu–Keller); stat1 rewritten (dominance sourced, tau-shift proved, Thm P, Select, UG); stat2 + Fu–Keller, Neville/FN; recap1 + poly time line.
 - Data: data/select5.json (B = triangle (1,2,2) + tail 3->2, 4->3; 12 classes; O0 = [(0,1),(0,2),(1,2),(2,3),(3,4)] signs + - - + -; 4 flips -> O+ = [(1,0),(1,2),(2,0),(3,2),(4,3)] all +; exactly 1 passes; Perron rule -> O+ from all 12).
 - Iteration 6 DONE: new chapter 6 (FastIntro, ProperOrders, Selection, SlowDescent, NumbersGame, FastCorrect in scenes/ch_fast.py), Chap6/Chap7 cards, roadmap 5 cards, walk2/status/trust/recap updated. 97 beats audible. Reassembled.
+
+## 2026-11-14 — feedback round: Coxeter axis + pseudocode "s"
+User feedback: (1) Coxeter axis is not defined clearly; (2) in the pseudocode, `s` and the three numbers with bars are never defined.
+Plan: find where the axis and the pseudocode appear (script.md, ch3.py Algorithm, disk.py, ch4.py), rewrite narration + visuals, re-render the affected scenes, reassemble.
+Checks (scratchpad/axis_check.py, nix python+numpy):
+- ρ = 9+4√5 ≈ 17.944.
+- The eigenvectors for ρ and 1/ρ have self-pairing 0 (on the circle); the third eigenvalue is −1.
+- Target self-pairing is constant in s; log s is arc length along the axis.
+- s→0 goes to the ρ end (pt(+1)), s→∞ to the 1/ρ end.
+- φ_s(cv) = φ_{ρs}(v).
+- Heights = K·sinh(dist to wall), K ≈ 0.0882: start distances 3.44/0.93/3.28, end 0.13/0.75/0.84.
+- S in the writeup is n+1 fixed values of s (code uses 1.37, 0.613, 2.91).
+Edits:
+- axis section becomes 5 beats (axis1, axis1b, axis1c, axis2, axis2b): eigenvectors → on the circle (why) → line fixed by c → glide → "axis" → s as coordinate → heights = pairing, formula, sinh-distance meaning.
+- Descent: bar header names φ_s(γᵢ); dashed perpendiculars from target to each wall; s label.
+- Algorithm: pseudocode with every symbol defined plus a legend.
+- edits done to disk.py (axis beats), ch3.py (Descent, Algorithm), common.py (cue/at). Next: ql test renders.
+- ql frames checked; fixed: pseudocode indentation (Text strips leading spaces), box around notes, label backgrounds, y₊ label overlap. Starting final renders of DiskScene, Descent, Algorithm.
+- final renders done; assembling
+- assembled 39:46 (2386 s), subs muxed, 100 beats audible. Committing.

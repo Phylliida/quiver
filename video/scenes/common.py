@@ -71,7 +71,8 @@ class Narrated(Scene):
                 if os.path.exists(wav):
                     with wave.open(wav) as w:
                         dur = w.getnframes() / w.getframerate()
-                beats[m.group(1)] = dict(duration=dur, pause=float(pm.group(1)) if pm else 0.0)
+                text = re.sub(r'\s*\[PAUSE [^\]]*\]', '', m.group(2)).strip()
+                beats[m.group(1)] = dict(duration=dur, pause=float(pm.group(1)) if pm else 0.0, text=text)
             Narrated.beats = beats
 
     def now(self):
@@ -83,7 +84,19 @@ class Narrated(Scene):
         if not hasattr(self, '_beatlog'):
             self._beatlog = []
         self._beatlog.append((bid, self.now()))
+        if not hasattr(self, '_start'):
+            self._start = {}
+        self._start[bid] = self.now()
         return self.now() + b['duration']
+
+    def cue(self, bid, phrase):
+        """estimated time at which `phrase` is spoken in beat bid (speech rate taken as uniform per character)."""
+        b = self.beats[bid]; i = b['text'].find(phrase)
+        assert i >= 0, (bid, phrase)
+        return self._start[bid] + b['duration'] * i / len(b['text'])
+
+    def at(self, bid, phrase):
+        self.until(self.cue(bid, phrase))
 
     def tear_down(self):
         os.makedirs(os.path.join(ROOT, 'timing'), exist_ok=True)

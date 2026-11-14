@@ -107,3 +107,27 @@ Chapter cards now carry their guiding question. Pause points: 3 → 6. Average s
 All other sections unchanged from round 2. No section is below B− now. Average: 10.7 → 10.9 out of 14.
 
 What still costs points across the video: on-screen text in the proof scenes still restates much of the narration (H = 1 in eleven sections), and sections without a question or pause score 0 on A.
+
+## Viewer feedback round (2026-11-14)
+
+Two problems a viewer raised that the rubric had missed:
+
+1. **The Coxeter axis was named, not defined.** The old axis beats asserted that the eigenvectors sit on the circle and that "a family of target functions" is the axis. Now there are five beats that build it step by step:
+   - eigenvalues pair up because cᵀUc = U;
+   - c y± = ρ^{±1} y±, with ρ = 9+4√5;
+   - a three-line derivation that (y₊, y₊) = 0, so both points are on the circle;
+   - c fixes both ends, so it maps the line between them to itself; then the glide animation;
+   - definition: "the axis of c is the one line c slides along";
+   - the coordinate s along the axis, x_s = s⁻¹y₊ + s y₋, with a live readout as the target moves; log s is distance along the axis, and c sends x_s to x_{s/ρ};
+   - the height φ_s = sλ₊ + s⁻¹λ₋, with λ± defined as row eigenvectors, and its meaning φ_s(v) = K·sinh(distance to the wall of v), shown with three walls and their measured distances.
+2. **The pseudocode used s (and ρ, λ±) without defining them, and the descent bars were unlabeled.**
+   - The pseudocode now has a comment on every symbol and keeps its indentation. Manim's Text had been stripping leading spaces, so the old box was flat too. The narration names each symbol as its line appears, and it explains why n+1 values of s are tried.
+   - In the descent, each bar is labelled φ_s(γᵢ), the header reads "bar i = height φ_s(γᵢ) = K·sinh(distance from target to wall i)", and dashed perpendiculars from the target to each wall shrink with the bars.
+
+All on-screen numbers were checked numerically (scratchpad axis_check.py):
+- K ≈ 0.0882; start distances 3.44 / 0.93 / 3.28, end 0.13 / 0.75 / 0.84;
+- φ_s∘c = φ_{ρs};
+- the target's self-pairing is constant in s;
+- s → 0 approaches the ρ end.
+
+Estimated effect: the axis section's K (contiguity) and C (concreteness) go from 1 to 2, the algorithm's from 1 to 2, and the descent stays at A−.

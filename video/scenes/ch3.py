@@ -1,5 +1,6 @@
 """Chapter 3 (except the disk scene): companion, key fact, moves, descent, algorithm."""
 from common import *
+from common import _sf
 
 TRI = [np.array(p) for p in ([-1.6, -1.1, 0], [0.0, 1.4, 0], [1.6, -1.1, 0])]
 B3 = from_upper([58, -574, 10], 3)
@@ -205,44 +206,70 @@ class Descent(Narrated):
         wg, gg, gold = tessellation(disk, walls, chambers, wall_op=0.45, gold_op=0.25)
         circle = Circle(radius=disk.r, color=INK, stroke_width=2.5).move_to(disk.c)
         axis = Line(disk.pt(-1), disk.pt(1), color=GOLD, stroke_width=3, stroke_opacity=0.8)
-        target = vec_point(np.array(dd['phi_vec_Q0']))
+        x = np.array(dd['phi_vec_Q0'])          # the target point x_s (s = 1.37) in Q0 coordinates
+        target = vec_point(x)
         tdot = Dot(disk.pt(target), radius=0.1, color=WHITE)
-
-        end = self.say('desc1')
-        self.play(FadeIn(circle), FadeIn(wg), FadeIn(gg), Create(axis), run_time=1.5)
-        self.play(GrowFromCenter(tdot), run_time=0.6)
-        tl = T('target', 22, INK).next_to(tdot, DOWN, buff=0.12)
-        self.play(FadeIn(tl), run_time=0.4)
-        hl = panel(T('height of v  =  φ(v)', 28), y=2.9)
-        self.play(FadeIn(hl), run_time=0.6)
-
         steps = dd['steps']
 
         def basis_walls(k):
             return VGroup(*[disk.geodesic(*root_ends(steps[k]['L'][i]), stroke_color=VCOL[i], stroke_width=5)
                             for i in range(3)])
 
+        def perps(k):
+            """dashed geodesics from the target, perpendicular to each basis wall."""
+            g = VGroup()
+            for i in range(3):
+                v = np.array(steps[k]['L'][i], float); f = x - _sf(x, v) / 2 * v
+                pts = [vec_point((1 - t) * x + t * f) for t in np.linspace(0, 1, 40)]
+                g.add(DashedVMobject(disk.path(pts, stroke_color=VCOL[i], stroke_width=3), num_dashes=14))
+            return g
+
         def bars(k):
             g = VGroup()
             for i in range(3):
                 h = steps[k]['heights'][i]
-                lab = M(r'\gamma_%d' % (i + 1), 32, VCOL[i])
-                bar = Rectangle(width=max(h / 1.4 * 3.6, 0.04), height=0.36, stroke_width=0, fill_color=VCOL[i],
+                lab = M(r'\varphi_s(\gamma_%d)' % (i + 1), 28, VCOL[i])
+                bar = Rectangle(width=max(h / 1.4 * 2.6, 0.04), height=0.34, stroke_width=0, fill_color=VCOL[i],
                                 fill_opacity=0.85)
                 num = T('%.3f' % h, 22, MUTED)
                 row = VGroup(lab, bar, num).arrange(RIGHT, buff=0.25)
                 bar.align_to(lab.get_right() + RIGHT * 0.25, LEFT)
                 num.next_to(bar, RIGHT, buff=0.2)
                 g.add(row)
-            g.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-            return panel(g, y=1.4)
-        bw = basis_walls(0); br = bars(0)
-        st = panel(T('start: ±e₁, ±e₂, ±e₃', 26, MUTED), y=-0.3)
-        self.play(Create(bw), FadeIn(br), FadeIn(st), run_time=1.5)
+            g.arrange(DOWN, aligned_edge=LEFT, buff=0.28)
+            return panel(g, y=1.25)
+
+        end = self.say('desc1')
+        self.play(FadeIn(circle), FadeIn(wg), FadeIn(gg), Create(axis), run_time=1.5)
+        self.at('desc1', 'Fix s')
+        self.play(GrowFromCenter(tdot), run_time=0.6)
+        tl = VGroup(T('target', 22, INK), M(r's = 1.37', 26)).arrange(RIGHT, buff=0.2).next_to(tdot, DOWN, buff=0.12)
+        tl.add_background_rectangle(color=BG, opacity=0.75, buff=0.06)
+        self.play(FadeIn(tl), run_time=0.4)
+        self.at('desc1', 'We keep a basis')
+        bw = basis_walls(0)
+        self.play(Create(bw), run_time=1.2)
+        self.at('desc1', 'with signs flipped')
+        st = panel(VGroup(T('start:', 24, MUTED), M(r'\gamma_1 = -e_1,\ \ \gamma_2 = -e_2,\ \ \gamma_3 = e_3', 28)).arrange(
+            RIGHT, buff=0.2), y=-0.3)
+        self.play(FadeIn(st), run_time=0.6)
+        self.at('desc1', 'Each bar shows')
+        hl = panel(VGroup(M(r'\text{bar } i \;=\; \text{height } \varphi_s(\gamma_i)', 30),
+                          T('= K · sinh(distance from the target to wall i)', 21, MUTED)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.12), y=2.95)
+        br = bars(0)
+        self.play(FadeIn(hl), FadeIn(br), run_time=1.0)
+        self.at('desc1', 'and the dashed lines')
+        pp = perps(0)
+        self.play(Create(pp), run_time=1.2)
+        self.at('desc1', 'Then repeat one move')
         rule = panel(VGroup(T('repeat: if reflecting one vector', 24), T('in another lowers its height, do it', 24)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1), y=-1.3)
         self.play(FadeIn(rule), run_time=0.8)
-        eu = panel(T("Euclid's algorithm, in a lattice", 24, GOLD), below=rule, buff=0.3)
+        self.at('desc1', 'Each move subtracts')
+        eu = panel(VGroup(M(r'\gamma_i \leftarrow \gamma_i - (\gamma_j,\gamma_i)\,\gamma_j', 30),
+                          T("one subtraction: Euclid's algorithm, in a lattice", 22, GOLD)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.15), below=rule, buff=0.3)
         self.play(FadeIn(eu), run_time=0.6)
         self.until(end)
 
@@ -251,24 +278,28 @@ class Descent(Narrated):
         mvl = None
         texts = {(2, 1, 10): r'\gamma_3 \leftarrow \gamma_3 - 10\,\gamma_2', (0, 2, 6): r'\gamma_1 \leftarrow \gamma_1 - 6\,\gamma_3',
                  (1, 0, 2): r'\gamma_2 \leftarrow \gamma_2 - 2\,\gamma_1', (2, 1, 2): r'\gamma_3 \leftarrow \gamma_3 - 2\,\gamma_2'}
+        cues = ['Ten copies', 'Six copies', 'Then two', 'and two again']
         for k in range(1, len(steps)):
+            self.at('desc2', cues[k - 1])
             i, j, a = steps[k]['move']
-            nb = basis_walls(k); nbar = bars(k)
+            nb = basis_walls(k); nbar = bars(k); npp = perps(k)
             lbl = panel(M(texts[(i, j, a)], 38, VCOL[i]), y=-0.3)
-            anims = [Transform(bw[i], nb[i]), Transform(br, nbar), FadeOut(st) if k == 1 else FadeOut(mvl), FadeIn(lbl)]
-            self.play(*anims, run_time=1.6)
+            anims = [Transform(bw[i], nb[i]), Transform(pp[i], npp[i]), Transform(br, nbar),
+                     FadeOut(st) if k == 1 else FadeOut(mvl), FadeIn(lbl)]
+            self.play(*anims, run_time=1.3)
             mvl = lbl
-            self.wait(0.9)
+        self.at('desc2', 'Now no move helps')
         ob = panel(VGroup(T('no move helps:', 26), T('all pairings ≤ 0  (obtuse)', 26, GOLD)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1), y=-1.5)
         self.play(FadeIn(ob), run_time=0.7)
+        self.at('desc2', 'The three walls bound')
         fund = [c for c in chambers if c['depth'] == 0][0]
         tri = disk.ideal_triangle(fund['verts'], stroke_width=0, fill_color=WHITE, fill_opacity=0.25)
         self.play(FadeIn(tri), Flash(tdot, color=WHITE), run_time=1.0)
         self.until(end)
 
         end = self.say('desc3')
-        self.play(FadeOut(VGroup(br, mvl, ob, hl)), run_time=0.5)
+        self.play(FadeOut(VGroup(br, mvl, ob, hl, pp, tl)), run_time=0.5)
         G = mat([[1, -2, -2], [0, 1, -2], [0, 0, 1]], 30, h=1.0, colors={(0, 1): GOLD, (0, 2): GOLD, (1, 2): GOLD})
         gl = M(r'\text{U on new basis} =', 32)
         gg_ = panel(VGroup(gl, G).arrange(RIGHT, buff=0.25), y=2.6)
@@ -377,23 +408,44 @@ class Soundness(Narrated):
 class Algorithm(Narrated):
     def construct(self):
         end = self.say('alg1')
-        lines = ['for each ordering σ of the vertices:',
-                 '    U ← companion of B for σ',
-                 '    c ← −U⁻¹Uᵀ ;  ρ, λ₊, λ₋ ← dominant eigen-data',
-                 '    Γ ← descent toward the axis  sλ₊ + s⁻¹λ₋',
-                 '    if U on Γ is triangular:',
-                 '        test the receipt   →  YES',
-                 'no ordering gave a receipt   →  NO']
-        code = VGroup(*[Text(l, font='DejaVu Sans Mono', font_size=24, color=INK) for l in lines]).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.18)
-        code[5].set_color(POS); code[6].set_color(NEG)
-        box = SurroundingRectangle(code, buff=0.35, corner_radius=0.15, color=WALL)
-        g = VGroup(box, code).move_to(UP * 1.2)
+        lines = [('for each ordering σ of the vertices:', None, 'For each ordering sigma'),
+                 ('    U ← companion of B in the order σ', None, 'build the companion U'),
+                 ('    c ← −U⁻¹Uᵀ', 'the Coxeter matrix', 'and the Coxeter matrix c'),
+                 ('    ρ ← largest eigenvalue of c', 'real, > 1', 'Compute rho'),
+                 ('    λ₊, λ₋ ← row eigenvectors of c', 'λ₊c = ρλ₊,  λ₋c = λ₋/ρ', 'and the row eigenvectors'),
+                 ('    for each of n+1 fixed numbers s > 0:', 'the target sits at s on the axis', 'Then try n plus one'),
+                 ('        φ ← s·λ₊ + s⁻¹·λ₋', 'φ(v) = height of v', 'with height function phi s'),
+                 ('        Γ ← descent from e₁,…,eₙ toward φ', 'Γ = final basis γ₁,…,γₙ', 'and we descend'),
+                 ('        if U on Γ is triangular:', None, 'If U on the final basis'),
+                 ('            test the receipt   →  YES', None, 'test the receipt'),
+                 ('no ordering gave a receipt   →  NO', None, 'If none does')]
+        cw = Text('M' * 20, font='DejaVu Sans Mono', font_size=22).width / 20     # Text drops leading spaces
+        code = VGroup(*[Text(l.lstrip(), font='DejaVu Sans Mono', font_size=22, color=INK) for l, _, _ in lines]).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.16)
+        for k, (l, _, _) in enumerate(lines):
+            code[k].shift(RIGHT * cw * (len(l) - len(l.lstrip())))
+        code[9].set_color(POS); code[10].set_color(NEG)
+        col_x = max(code[k].get_right()[0] for k, (_, cm, _) in enumerate(lines) if cm) + 0.6
+        notes = VGroup(); has = []
+        for k, (_, cm, _) in enumerate(lines):
+            if cm:
+                t = T(cm, 21, MUTED)
+                t.move_to(code[k], coor_mask=np.array([0, 1, 0])).shift((col_x - t.get_left()[0]) * RIGHT)
+                notes.add(t); has.append(t)
+            else:
+                notes.add(VMobject())
+        box = SurroundingRectangle(VGroup(code, *has), buff=0.3, corner_radius=0.15, color=WALL)
+        g = VGroup(box, code, notes)
+        g.scale_to_fit_width(min(g.width, 13.4)).move_to(UP * 0.55)
         self.play(Create(box), run_time=0.6)
-        for i, l in enumerate(code):
-            self.play(FadeIn(l, shift=0.1 * RIGHT), run_time=0.5)
-            self.wait(1.0 if i < 5 else 0.6)
+        for k, (_, cm, phrase) in enumerate(lines):
+            self.at('alg1', phrase)
+            self.play(FadeIn(code[k], shift=0.1 * RIGHT), *([FadeIn(notes[k])] if cm else []), run_time=0.5)
+        self.at('alg1', 'Why n plus one')
+        why = T('n+1 values of s: at most n can land exactly on a wall', 24, GOLD).next_to(box, DOWN, buff=0.3)
+        self.play(FadeIn(why, shift=0.1 * UP), Indicate(code[5], color=GOLD, scale_factor=1.03), run_time=1.0)
         self.until(end)
+        self.play(FadeOut(why), g.animate.scale(0.66).to_edge(UP, buff=0.2), run_time=0.8)
 
         end = self.say('alg1b')
         fin = VGroup(T('special case: all eigenvalues of c on the unit circle', 26, GOLD),

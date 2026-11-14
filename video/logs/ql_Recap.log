@@ -1,214 +1,224 @@
+unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
+error (ignored): SQLite database '/home/bepis/.cache/nix/eval-cache-v6/4e233f20deaeb14a6afb9feaf44b0e8a6f6046ede0981e8239a6b10516a9f703.sqlite' is busy
+these 10 paths will be fetched (29.0 MiB download, 117.2 MiB unpacked):
+  /nix/store/m8pfcb4b9n6p8yg40r2canxpa8k1rpi5-ffmpeg-full-9.0.2-data
+  /nix/store/lxmr3wzc2vc4571bgkg46s8mkkkqn2l4-ffmpeg-full-9.0.2-lib
+  /nix/store/6686amzz7w9lrbwbmy5nqdp7gyjkh0pb-kvazaar-2.3.2-lib
+  /nix/store/l4v5rzfwg5055yr0ig59m37la79nswin-lcevcdec-4.3.1-lib
+  /nix/store/hhqh1xzr2mfb4zxh2ghbfrwwsl9pi4yj-llama-cpp-0.9.0
+  /nix/store/hrma1zbj3ny8dk6mkcgbc435ac7rf8vl-llama-cpp-0.9.0-dev
+  /nix/store/9qrj29vffs3lgsfjqava6xnaydvc42wp-python3.14-manim-0.22.1
+  /nix/store/8q2dwbpd7zjxl1z3yjr97wjy0dzaj3m7-python3.14-moderngl-window-3.1.1
+  /nix/store/xlavbanpz2yfx7kz7qzr0s2jv0rqiqr2-python3.14-pyglet-2.1.16
+  /nix/store/6fj1zdbrdhscync5s65lf68ydlwaqzkn-whisper-cpp-1.9.5
+copying path '/nix/store/6686amzz7w9lrbwbmy5nqdp7gyjkh0pb-kvazaar-2.3.2-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/l4v5rzfwg5055yr0ig59m37la79nswin-lcevcdec-4.3.1-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/hhqh1xzr2mfb4zxh2ghbfrwwsl9pi4yj-llama-cpp-0.9.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/xlavbanpz2yfx7kz7qzr0s2jv0rqiqr2-python3.14-pyglet-2.1.16' from 'https://cache.nixos.org'...
 Manim Community v0.22.1
 
-Animation 0: FadeIn(Text('Recap')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                         [11/11/26 19:16:34] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/12/26 21:10:10] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(Text('Recap')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                             INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/e79                         
-                             4e21bd4414d12e63ea78d4a08c                         
-                             d156e79ab904b08fce9059ca9e                         
-                             cc91d0cfd.mp4'                                     
-Animation 1: FadeIn(Text('1.  The companion U(B) is an acyclic Euler form in disguise.')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 1: FadeIn(Text('1.  The companion U(B) is an acyclic Euler form in disguise.')):  78%|███████▊  | 7/9 [00:00<00:00, 62.04it/s]                                                                                                                                        [11/11/26 19:16:36] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00000.mp4'                                   
+[11/12/26 21:10:11] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: FadeIn(Text('1.  The companion U(B) is an acyclic Euler form in disguise.')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                    INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/6ce                         
-                             9d5cfc5c1b886981aa1bdafc72                         
-                             73277bdea4fb01988e0eec8d19                         
-                             c2af7dc7a.mp4'                                     
+                             tial_movie_files/Recap/unc                         
+                             ached_00001.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/a2e                         
-                             1bc422df6af7fe067b073ed2ae                         
-                             2bf087527bba4b65e9800de8fd                         
-                             80950f34d.mp4'                                     
-Animation 3: FadeIn(Text('2.  The Coxeter element points the way, along its axis.')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 3: FadeIn(Text('2.  The Coxeter element points the way, along its axis.')): 100%|██████████| 9/9 [00:00<00:00, 81.77it/s]                                                                                                                                   [11/11/26 19:16:37] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00002.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeIn(Text('2.  The Coxeter element points the way, along its axis.')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                           [11/12/26 21:10:12] INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/bcf                         
-                             54ff6e1cd1348d9274a3326495                         
-                             e83e314e59e3a8512214a21400                         
-                             27ed18b9a.mp4'                                     
+                             tial_movie_files/Recap/unc                         
+                             ached_00003.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
                     INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/f47                         
-                             c32806d517244c251f30b63b94                         
-                             41cb96055145133e7b17ed65a6                         
-                             f85bc1794.mp4'                                     
-Animation 5: FadeIn(Text('3.  Descent toward the axis lands in a slice (Theorem M).')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 5: FadeIn(Text('3.  Descent toward the axis lands in a slice (Theorem M).')):  89%|████████▉ | 8/9 [00:00<00:00, 70.48it/s]                                                                                                                                     [11/11/26 19:16:38] INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00004.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 5: FadeIn(Text('3.  Descent toward the axis lands in a slice (Theorem M).')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                 INFO     Animation 5 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/2c9                         
-                             5540a90ee45de048beefa20e5b                         
-                             5dc473989071a0863beecf8b96                         
-                             f628e542c.mp4'                                     
-[11/11/26 19:16:39] INFO     Animation 6 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00005.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/435                         
-                             893d75755964db7db1a80f4a9c                         
-                             d8fc0e5c5e5025bb47c0067394                         
-                             88d85f127.mp4'                                     
-Animation 7: FadeIn(Text('4.  The slice gives a receipt anyone can check:  every YES is right.')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 7: FadeIn(Text('4.  The slice gives a receipt anyone can check:  every YES is right.')):  78%|███████▊  | 7/9 [00:00<00:00, 64.53it/s]                                                                                                                                                [11/11/26 19:16:40] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00006.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 7: FadeIn(Text('4.  The slice gives a receipt anyone can check:  every YES is right.')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                        [11/12/26 21:10:13] INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/f02                         
-                             3c6335bf460c582ca709d32ec8                         
-                             39baeb05a53e4ae2157e135cd8                         
-                             add78c6bd.mp4'                                     
-[11/11/26 19:16:41] INFO     Animation 8 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00007.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/b99                         
-                             82fad5ad29ff4f34b3772558fc                         
-                             28dbf03dfc6a9d775a90a9104a                         
-                             ac13227f3.mp4'                                     
-Animation 9: FadeIn(Text('5.  At the seed order the receipt is always found:  every NO is right.')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 9: FadeIn(Text('5.  At the seed order the receipt is always found:  every NO is right.')):  78%|███████▊  | 7/9 [00:00<00:00, 67.39it/s]                                                                                                                                                                      INFO     Animation 9 : Partial      scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00008.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 9: FadeIn(Text('5.  At the seed order the receipt is always found:  every NO is right.')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 9: FadeIn(Text('5.  At the seed order the receipt is always found:  every NO is right.')):  89%|████████▉ | 8/9 [00:00<00:00, 76.88it/s]                                                                                                                                                                      INFO     Animation 9 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/854                         
-                             9a6010e173bcfc11241be984ca                         
-                             cdc15afdf681e486bc2b4806f8                         
-                             8a3f88f72.mp4'                                     
-[11/11/26 19:16:43] INFO     Animation 10 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00009.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/a45                         
-                             5dfbcf38ec25763f69facbbe11                         
-                             82ad72c775a987d2f2034618e4                         
-                             e04972bba.mp4'                                     
-Animation 11: FadeIn(Text('6.  Every loop has a computable limit:  it always ends with YES or NO.')):   0%|          | 0/9 [00:00<?, ?it/s]Animation 11: FadeIn(Text('6.  Every loop has a computable limit:  it always ends with YES or NO.')):  78%|███████▊  | 7/9 [00:00<00:00, 67.58it/s]                                                                                                                                                   [11/11/26 19:16:44] INFO     Animation 11 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00010.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 11: FadeIn(Text('6.  Every loop has a computable limit:  it always ends with YES or NO.')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                           [11/12/26 21:10:14] INFO     Animation 11 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/2ca                         
-                             c8f77a330cfe278b5cd1553177                         
-                             6a81eca264804c9c543bce7c39                         
-                             b8590b1e7.mp4'                                     
-[11/11/26 19:16:45] INFO     Animation 12 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00011.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/ed6                         
-                             3e0093cdf70f21330db42e7381                         
-                             e8b71c391b146cc497c00057a7                         
-                             2c16adb8a.mp4'                                     
-                    INFO     Animation 13 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00012.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 13: FadeIn(Text('7.  Theorem P + Perron rule + ACCEL:  polynomial time, assuming Conjecture UG.')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                                                                       INFO     Animation 13 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/4e9                         
-                             b7103922f8af3ce4a90ef0782a                         
-                             5243a04648e87b8afc74b4f6cc                         
-                             fe198b5c4.mp4'                                     
-Animation 14: FadeOut(VGroup of 6 submobjects), etc.:   0%|          | 0/8 [00:00<?, ?it/s]Animation 14: FadeOut(VGroup of 6 submobjects), etc.:  25%|██▌       | 2/8 [00:00<00:00, 12.66it/s]Animation 14: FadeOut(VGroup of 6 submobjects), etc.:  50%|█████     | 4/8 [00:00<00:00, 14.00it/s]Animation 14: FadeOut(VGroup of 6 submobjects), etc.:  75%|███████▌  | 6/8 [00:00<00:00, 14.59it/s]Animation 14: FadeOut(VGroup of 6 submobjects), etc.: 100%|██████████| 8/8 [00:00<00:00, 14.43it/s]                                                                                                   [11/11/26 19:16:48] INFO     Animation 14 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00013.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/12/26 21:10:15] INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/5e8                         
-                             daf44cf9ffc787013743f154d1                         
-                             2eb1413e6e2afca36bf2fc8cb7                         
-                             993d3b5c5.mp4'                                     
-Animation 15: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 15: FadeIn(VGroup of 3 submobjects), etc.:  75%|███████▌  | 9/12 [00:00<00:00, 88.28it/s]                                                                                                   [11/11/26 19:16:49] INFO     Animation 15 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00014.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 15 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/7e1                         
-                             3d135af93fa30d811b2ba0db4d                         
-                             ef1e440df23181f905939bac9d                         
-                             b837c7fad.mp4'                                     
-Animation 16: FadeIn(Text('YES')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                            INFO     Animation 16 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00015.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 16: FadeOut(VGroup of 7 submobjects), etc.:   0%|          | 0/8 [00:00<?, ?it/s]Animation 16: FadeOut(VGroup of 7 submobjects), etc.:  25%|██▌       | 2/8 [00:00<00:00, 18.32it/s]Animation 16: FadeOut(VGroup of 7 submobjects), etc.:  50%|█████     | 4/8 [00:00<00:00, 18.49it/s]Animation 16: FadeOut(VGroup of 7 submobjects), etc.:  75%|███████▌  | 6/8 [00:00<00:00, 17.50it/s]Animation 16: FadeOut(VGroup of 7 submobjects), etc.: 100%|██████████| 8/8 [00:00<00:00, 17.31it/s]                                                                                                   [11/12/26 21:10:16] INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/158                         
-                             b69b9fa211ea6a8012849fe583                         
-                             f8efc049a88b2b2b211482f1e6                         
-                             1a8574630.mp4'                                     
-                    INFO     Animation 17 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00016.mp4'                                   
+[11/12/26 21:10:17] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 17: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 17: FadeIn(VGroup of 3 submobjects), etc.: 100%|██████████| 12/12 [00:00<00:00, 117.61it/s]                                                                                                                         INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/b61                         
-                             930c4cf23b5312f2182cd56053                         
-                             878f10990d59e04dd32539d2fc                         
-                             4ea7cb69a.mp4'                                     
-Animation 18: LaggedStart(Group), etc.:   0%|          | 0/33 [00:00<?, ?it/s]Animation 18: LaggedStart(Group), etc.:  30%|███       | 10/33 [00:00<00:00, 97.77it/s]Animation 18: LaggedStart(Group), etc.:  61%|██████    | 20/33 [00:00<00:00, 79.63it/s]Animation 18: LaggedStart(Group), etc.:  91%|█████████ | 30/33 [00:00<00:00, 85.17it/s]                                                                                       [11/11/26 19:16:50] INFO     Animation 18 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00017.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 18: FadeIn(Text('YES')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                            INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/b5c                         
-                             c686de6c118479a05b422bfbda                         
-                             324ef48a127e3d5e51ffed6c20                         
-                             041d075b2.mp4'                                     
-Animation 19: FadeIn(Text('NO')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                           INFO     Animation 19 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00018.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 19 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/956                         
-                             b3ed57134dec087462d7847302                         
-                             95170da9b36172239a5c17105e                         
-                             dbcb6fd08.mp4'                                     
-Animation 20: FadeIn(Text('and now we know why that NO can be trusted')):   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: FadeIn(Text('and now we know why that NO can be trusted')): 100%|██████████| 12/12 [00:00<00:00, 110.23it/s]                                                                                                                          [11/11/26 19:16:51] INFO     Animation 20 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00019.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 20: LaggedStart(Group), etc.:   0%|          | 0/33 [00:00<?, ?it/s]Animation 20: LaggedStart(Group), etc.:  33%|███▎      | 11/33 [00:00<00:00, 108.21it/s]Animation 20: LaggedStart(Group), etc.:  67%|██████▋   | 22/33 [00:00<00:00, 94.62it/s]                                                                                        [11/12/26 21:10:18] INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/f75                         
-                             444a6fe4af2c30e3e61638fe70                         
-                             6a1adcfeb0ffa782783e34ce97                         
-                             cbbcec925.mp4'                                     
-[11/11/26 19:16:52] INFO     Animation 21 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00020.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 21: FadeIn(Text('NO')):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                           INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/e1d                         
-                             d09babbf16e0339108ba962d33                         
-                             308cc3c7772134fb051c00c019                         
-                             c14aa2094.mp4'                                     
-Animation 22: FadeOut(Group):   0%|          | 0/11 [00:00<?, ?it/s]Animation 22: FadeOut(Group):  36%|███▋      | 4/11 [00:00<00:00, 34.03it/s]Animation 22: FadeOut(Group):  73%|███████▎  | 8/11 [00:00<00:00, 32.36it/s]                                                                            [11/11/26 19:16:53] INFO     Animation 22 : Partial     scene_file_writer.py:173
+                             tial_movie_files/Recap/unc                         
+                             ached_00021.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 22: FadeIn(Text('and now we know why that NO can be trusted')):   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                                                    INFO     Animation 22 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Re                         
                              cap/videos/ch56/480p15/par                         
-                             tial_movie_files/Recap/fe1                         
-                             a3c18142c764631cc4c4fc00a7                         
-                             a3c8ae82727a6979874bb74162                         
-                             56b08eae6.mp4'                                     
+                             tial_movie_files/Recap/unc                         
+                             ached_00022.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 23 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Re                         
+                             cap/videos/ch56/480p15/par                         
+                             tial_movie_files/Recap/unc                         
+                             ached_00023.mp4'                                   
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 24: FadeOut(Group):   0%|          | 0/11 [00:00<?, ?it/s]Animation 24: FadeOut(Group):  36%|███▋      | 4/11 [00:00<00:00, 38.68it/s]Animation 24: FadeOut(Group):  82%|████████▏ | 9/11 [00:00<00:00, 40.91it/s]                                                                            [11/12/26 21:10:19] INFO     Animation 24 : Partial     scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Re                         
+                             cap/videos/ch56/480p15/par                         
+                             tial_movie_files/Recap/unc                         
+                             ached_00024.mp4'                                   
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 19:16:55] WARNING  Some options were not      scene_file_writer.py:944
+[11/12/26 21:10:21] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             
@@ -221,5 +231,5 @@ Manim Community v0.22.1
                              ap.mp4'                                            
                                                                                 
                     INFO     Rendered Recap                       manager.py:226
-                             Played 23 animations                               
+                             Played 25 animations                               
 EXIT 0

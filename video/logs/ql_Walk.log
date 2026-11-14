@@ -1,15 +1,37 @@
 unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
+error (ignored): SQLite database '/home/bepis/.cache/nix/eval-cache-v6/4e233f20deaeb14a6afb9feaf44b0e8a6f6046ede0981e8239a6b10516a9f703.sqlite' is busy
+these 10 paths will be fetched (29.0 MiB download, 117.2 MiB unpacked):
+  /nix/store/m8pfcb4b9n6p8yg40r2canxpa8k1rpi5-ffmpeg-full-9.0.2-data
+  /nix/store/lxmr3wzc2vc4571bgkg46s8mkkkqn2l4-ffmpeg-full-9.0.2-lib
+  /nix/store/6686amzz7w9lrbwbmy5nqdp7gyjkh0pb-kvazaar-2.3.2-lib
+  /nix/store/l4v5rzfwg5055yr0ig59m37la79nswin-lcevcdec-4.3.1-lib
+  /nix/store/hhqh1xzr2mfb4zxh2ghbfrwwsl9pi4yj-llama-cpp-0.9.0
+  /nix/store/hrma1zbj3ny8dk6mkcgbc435ac7rf8vl-llama-cpp-0.9.0-dev
+  /nix/store/9qrj29vffs3lgsfjqava6xnaydvc42wp-python3.14-manim-0.22.1
+  /nix/store/8q2dwbpd7zjxl1z3yjr97wjy0dzaj3m7-python3.14-moderngl-window-3.1.1
+  /nix/store/xlavbanpz2yfx7kz7qzr0s2jv0rqiqr2-python3.14-pyglet-2.1.16
+  /nix/store/6fj1zdbrdhscync5s65lf68ydlwaqzkn-whisper-cpp-1.9.5
+copying path '/nix/store/m8pfcb4b9n6p8yg40r2canxpa8k1rpi5-ffmpeg-full-9.0.2-data' from 'https://cache.nixos.org'...
+copying path '/nix/store/6686amzz7w9lrbwbmy5nqdp7gyjkh0pb-kvazaar-2.3.2-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/l4v5rzfwg5055yr0ig59m37la79nswin-lcevcdec-4.3.1-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/hhqh1xzr2mfb4zxh2ghbfrwwsl9pi4yj-llama-cpp-0.9.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/hrma1zbj3ny8dk6mkcgbc435ac7rf8vl-llama-cpp-0.9.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/6fj1zdbrdhscync5s65lf68ydlwaqzkn-whisper-cpp-1.9.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/lxmr3wzc2vc4571bgkg46s8mkkkqn2l4-ffmpeg-full-9.0.2-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/xlavbanpz2yfx7kz7qzr0s2jv0rqiqr2-python3.14-pyglet-2.1.16' from 'https://cache.nixos.org'...
+copying path '/nix/store/8q2dwbpd7zjxl1z3yjr97wjy0dzaj3m7-python3.14-moderngl-window-3.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/9qrj29vffs3lgsfjqava6xnaydvc42wp-python3.14-manim-0.22.1' from 'https://cache.nixos.org'...
 Manim Community v0.22.1
 
-[11/11/26 23:39:07] INFO     Caching disabled.              cairo_renderer.py:89
-Animation 0: FadeIn(Circle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 0: FadeIn(Circle), etc.:  11%|█         | 2/18 [00:00<00:01, 11.36it/s]Animation 0: FadeIn(Circle), etc.:  22%|██▏       | 4/18 [00:00<00:01, 10.98it/s]Animation 0: FadeIn(Circle), etc.:  33%|███▎      | 6/18 [00:00<00:01, 10.53it/s]Animation 0: FadeIn(Circle), etc.:  44%|████▍     | 8/18 [00:00<00:01,  9.70it/s]Animation 0: FadeIn(Circle), etc.:  50%|█████     | 9/18 [00:00<00:00,  9.67it/s]Animation 0: FadeIn(Circle), etc.:  56%|█████▌    | 10/18 [00:01<00:00,  9.59it/s]Animation 0: FadeIn(Circle), etc.:  61%|██████    | 11/18 [00:01<00:00,  9.66it/s]Animation 0: FadeIn(Circle), etc.:  67%|██████▋   | 12/18 [00:01<00:00,  9.56it/s]Animation 0: FadeIn(Circle), etc.:  72%|███████▏  | 13/18 [00:01<00:00,  9.48it/s]Animation 0: FadeIn(Circle), etc.:  78%|███████▊  | 14/18 [00:01<00:00,  9.33it/s]Animation 0: FadeIn(Circle), etc.:  89%|████████▉ | 16/18 [00:01<00:00,  9.68it/s]Animation 0: FadeIn(Circle), etc.: 100%|██████████| 18/18 [00:01<00:00, 10.01it/s]                                                                                  [11/11/26 23:39:09] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/12/26 21:10:11] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(Circle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 0: FadeIn(Circle), etc.:  11%|█         | 2/18 [00:00<00:01, 13.60it/s]Animation 0: FadeIn(Circle), etc.:  22%|██▏       | 4/18 [00:00<00:01, 12.72it/s]Animation 0: FadeIn(Circle), etc.:  33%|███▎      | 6/18 [00:00<00:00, 12.08it/s]Animation 0: FadeIn(Circle), etc.:  44%|████▍     | 8/18 [00:00<00:00, 11.50it/s]Animation 0: FadeIn(Circle), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 11.00it/s]Animation 0: FadeIn(Circle), etc.:  67%|██████▋   | 12/18 [00:01<00:00, 10.86it/s]Animation 0: FadeIn(Circle), etc.:  78%|███████▊  | 14/18 [00:01<00:00, 10.96it/s]Animation 0: FadeIn(Circle), etc.:  89%|████████▉ | 16/18 [00:01<00:00, 10.96it/s]Animation 0: FadeIn(Circle), etc.: 100%|██████████| 18/18 [00:01<00:00, 11.06it/s]                                                                                  [11/12/26 21:10:12] INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
                              lk/videos/ch4/480p15/parti                         
                              al_movie_files/Walk/uncach                         
                              ed_00000.mp4'                                      
-                    INFO     Caching disabled.              cairo_renderer.py:89
+[11/12/26 21:10:13] INFO     Caching disabled.              cairo_renderer.py:89
 Animation 1: FadeIn(Text('Walk along the axis')), etc.:   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                                 INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
@@ -26,7 +48,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00002.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 2 submobjects): 100%|██████████| 8/8 [00:00<00:00, 77.04it/s]                                                                                           [11/11/26 23:39:10] INFO     Animation 3 : Partial      scene_file_writer.py:173
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                       INFO     Animation 3 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -34,7 +56,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00003.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 4: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                            INFO     Animation 4 : Partial      scene_file_writer.py:173
+Animation 4: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 4: Transform(VMobject): 100%|██████████| 11/11 [00:00<00:00, 106.27it/s]                                                                                  [11/12/26 21:10:14] INFO     Animation 4 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -50,7 +72,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00005.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 6: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 6: Transform(VMobject):  82%|████████▏ | 9/11 [00:00<00:00, 89.96it/s]                                                                                                    INFO     Animation 6 : Partial      scene_file_writer.py:173
+Animation 6: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                            INFO     Animation 6 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -58,7 +80,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00006.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:11] INFO     Animation 7 : Partial      scene_file_writer.py:173
+                    INFO     Animation 7 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -66,7 +88,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00007.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 8: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 8: Transform(VMobject):  91%|█████████ | 10/11 [00:00<00:00, 96.45it/s]                                                                                                     INFO     Animation 8 : Partial      scene_file_writer.py:173
+Animation 8: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                            INFO     Animation 8 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -82,7 +104,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00009.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 10: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 10: Transform(VMobject):  91%|█████████ | 10/11 [00:00<00:00, 97.63it/s]                                                                                                      INFO     Animation 10 : Partial     scene_file_writer.py:173
+Animation 10: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                         [11/12/26 21:10:15] INFO     Animation 10 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -98,7 +120,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00011.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 12: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 12: Transform(VMobject):  82%|████████▏ | 9/11 [00:00<00:00, 85.86it/s]                                                                                 [11/11/26 23:39:12] INFO     Animation 12 : Partial     scene_file_writer.py:173
+Animation 12: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                             INFO     Animation 12 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -114,7 +136,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00013.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 14: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 14: Transform(VMobject):  82%|████████▏ | 9/11 [00:00<00:00, 80.65it/s]                                                                                                     INFO     Animation 14 : Partial     scene_file_writer.py:173
+Animation 14: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                             INFO     Animation 14 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -130,7 +152,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00015.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 16: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 16: Transform(VMobject):  82%|████████▏ | 9/11 [00:00<00:00, 82.72it/s]                                                                                                     INFO     Animation 16 : Partial     scene_file_writer.py:173
+Animation 16: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                         [11/12/26 21:10:16] INFO     Animation 16 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -138,7 +160,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00016.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:13] INFO     Animation 17 : Partial     scene_file_writer.py:173
+                    INFO     Animation 17 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -146,7 +168,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00017.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 18: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]Animation 18: Transform(VMobject): 100%|██████████| 11/11 [00:00<00:00, 108.96it/s]                                                                                                       INFO     Animation 18 : Partial     scene_file_writer.py:173
+Animation 18: Transform(VMobject):   0%|          | 0/11 [00:00<?, ?it/s]                                                                                             INFO     Animation 18 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -162,15 +184,15 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00019.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 20: Transform(VMobject):   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: Transform(VMobject):  92%|█████████▏| 11/12 [00:00<00:00, 100.64it/s]                                                                                                       INFO     Animation 20 : Partial     scene_file_writer.py:173
+Animation 20: Transform(VMobject):   0%|          | 0/12 [00:00<?, ?it/s]Animation 20: Transform(VMobject): 100%|██████████| 12/12 [00:00<00:00, 115.15it/s]                                                                                                       INFO     Animation 20 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
                              lk/videos/ch4/480p15/parti                         
                              al_movie_files/Walk/uncach                         
                              ed_00020.mp4'                                      
-                    INFO     Caching disabled.              cairo_renderer.py:89
-Animation 21: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 21: FadeIn(VGroup of 3 submobjects), etc.:  47%|████▋     | 7/15 [00:00<00:00, 59.91it/s]Animation 21: FadeIn(VGroup of 3 submobjects), etc.: 100%|██████████| 15/15 [00:00<00:00, 64.24it/s]                                                                                                    [11/11/26 23:39:14] INFO     Animation 21 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:17] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 21: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 21: FadeIn(VGroup of 3 submobjects), etc.:  47%|████▋     | 7/15 [00:00<00:00, 67.05it/s]Animation 21: FadeIn(VGroup of 3 submobjects), etc.:  93%|█████████▎| 14/15 [00:00<00:00, 67.64it/s]                                                                                                                        INFO     Animation 21 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -186,7 +208,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00022.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:15] INFO     Animation 23 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:18] INFO     Animation 23 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -194,15 +216,15 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00023.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 24: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 24: FadeOut(VGroup of 3 submobjects):  67%|██████▋   | 4/6 [00:00<00:00, 36.95it/s]                                                                                             [11/11/26 23:39:16] INFO     Animation 24 : Partial     scene_file_writer.py:173
+Animation 24: FadeOut(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 24: FadeOut(VGroup of 3 submobjects):  83%|████████▎ | 5/6 [00:00<00:00, 40.31it/s]                                                                                             [11/12/26 21:10:19] INFO     Animation 24 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
                              lk/videos/ch4/480p15/parti                         
                              al_movie_files/Walk/uncach                         
                              ed_00024.mp4'                                      
-[11/11/26 23:39:17] INFO     Caching disabled.              cairo_renderer.py:89
-Animation 25: FadeIn(Text('why it must appear:')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                            INFO     Animation 25 : Partial     scene_file_writer.py:173
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 25: FadeIn(Text('why it must appear:')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                        [11/12/26 21:10:20] INFO     Animation 25 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -226,7 +248,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00027.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:18] INFO     Animation 28 : Partial     scene_file_writer.py:173
+                    INFO     Animation 28 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -234,7 +256,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00028.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 29: FadeIn(Text('its simple roots on the axis')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                     INFO     Animation 29 : Partial     scene_file_writer.py:173
+Animation 29: FadeIn(Text('its simple roots on the axis')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                 [11/12/26 21:10:21] INFO     Animation 29 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -250,7 +272,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00030.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 31: FadeIn(Text('there: coordinates = c-vectors')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                   [11/11/26 23:39:19] INFO     Animation 31 : Partial     scene_file_writer.py:173
+Animation 31: FadeIn(Text('there: coordinates = c-vectors')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                       INFO     Animation 31 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -258,7 +280,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00031.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 32 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:22] INFO     Animation 32 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -274,7 +296,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00033.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:20] INFO     Animation 34 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:23] INFO     Animation 34 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -298,7 +320,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00036.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:21] INFO     Animation 37 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:24] INFO     Animation 37 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -306,15 +328,15 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00037.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 38: FadeOut(VGroup of 6 submobjects):   0%|          | 0/5 [00:00<?, ?it/s]Animation 38: FadeOut(VGroup of 6 submobjects): 100%|██████████| 5/5 [00:00<00:00, 42.50it/s]                                                                                             [11/11/26 23:39:22] INFO     Animation 38 : Partial     scene_file_writer.py:173
+Animation 38: FadeOut(VGroup of 6 submobjects):   0%|          | 0/5 [00:00<?, ?it/s]Animation 38: FadeOut(VGroup of 6 submobjects): 100%|██████████| 5/5 [00:00<00:00, 48.05it/s]                                                                                                                 INFO     Animation 38 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
                              lk/videos/ch4/480p15/parti                         
                              al_movie_files/Walk/uncach                         
                              ed_00038.mp4'                                      
-                    INFO     Caching disabled.              cairo_renderer.py:89
-Animation 39: FadeIn(VGroup of 4 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 39: FadeIn(VGroup of 4 submobjects):  50%|█████     | 6/12 [00:00<00:00, 49.98it/s]Animation 39: FadeIn(VGroup of 4 submobjects):  92%|█████████▏| 11/12 [00:00<00:00, 49.49it/s]                                                                                              [11/11/26 23:39:23] INFO     Animation 39 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:25] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 39: FadeIn(VGroup of 4 submobjects):   0%|          | 0/12 [00:00<?, ?it/s]Animation 39: FadeIn(VGroup of 4 submobjects):  50%|█████     | 6/12 [00:00<00:00, 51.75it/s]Animation 39: FadeIn(VGroup of 4 submobjects): 100%|██████████| 12/12 [00:00<00:00, 54.10it/s]                                                                                                                  INFO     Animation 39 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -322,7 +344,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00039.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 40 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:26] INFO     Animation 40 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -330,7 +352,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00040.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 41: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 41: FadeOut(Group):  11%|█         | 1/9 [00:00<00:00,  9.03it/s]Animation 41: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00,  9.00it/s]Animation 41: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00,  8.96it/s]Animation 41: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00,  8.94it/s]Animation 41: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00,  9.02it/s]Animation 41: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00,  9.05it/s]Animation 41: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00,  9.07it/s]Animation 41: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00,  9.08it/s]                                                                           [11/11/26 23:39:25] INFO     Animation 41 : Partial     scene_file_writer.py:173
+Animation 41: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 41: FadeOut(Group):  11%|█         | 1/9 [00:00<00:00,  9.45it/s]Animation 41: FadeOut(Group):  22%|██▏       | 2/9 [00:00<00:00,  9.22it/s]Animation 41: FadeOut(Group):  33%|███▎      | 3/9 [00:00<00:00,  9.17it/s]Animation 41: FadeOut(Group):  44%|████▍     | 4/9 [00:00<00:00,  9.20it/s]Animation 41: FadeOut(Group):  56%|█████▌    | 5/9 [00:00<00:00,  9.22it/s]Animation 41: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00,  9.23it/s]Animation 41: FadeOut(Group):  78%|███████▊  | 7/9 [00:00<00:00,  9.21it/s]Animation 41: FadeOut(Group):  89%|████████▉ | 8/9 [00:00<00:00,  9.19it/s]                                                                           [11/12/26 21:10:28] INFO     Animation 41 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -362,7 +384,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00044.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-[11/11/26 23:39:26] INFO     Animation 45 : Partial     scene_file_writer.py:173
+                    INFO     Animation 45 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -378,7 +400,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00046.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-                    INFO     Animation 47 : Partial     scene_file_writer.py:173
+[11/12/26 21:10:29] INFO     Animation 47 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -418,7 +440,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00051.mp4'                                      
                     INFO     Caching disabled.              cairo_renderer.py:89
-Animation 52: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 52: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 50.80it/s]                                                                           [11/11/26 23:39:27] INFO     Animation 52 : Partial     scene_file_writer.py:173
+Animation 52: FadeOut(Group):   0%|          | 0/9 [00:00<?, ?it/s]Animation 52: FadeOut(Group):  67%|██████▋   | 6/9 [00:00<00:00, 54.42it/s]                                                                           [11/12/26 21:10:30] INFO     Animation 52 : Partial     scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Wa                         
@@ -426,7 +448,7 @@ Manim Community v0.22.1
                              al_movie_files/Walk/uncach                         
                              ed_00052.mp4'                                      
                     INFO     Combining to Movie file.   scene_file_writer.py:877
-[11/11/26 23:39:30] WARNING  Some options were not      scene_file_writer.py:944
+[11/12/26 21:10:32] WARNING  Some options were not      scene_file_writer.py:944
                              used: {'shortest': '1',                            
                              'metadata':                                        
                              'comment=Rendered with                             

@@ -1,32 +1,53 @@
+unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
+error (ignored): SQLite database '/home/bepis/.cache/nix/eval-cache-v6/4e233f20deaeb14a6afb9feaf44b0e8a6f6046ede0981e8239a6b10516a9f703.sqlite' is busy
+these 10 paths will be fetched (29.0 MiB download, 117.2 MiB unpacked):
+  /nix/store/m8pfcb4b9n6p8yg40r2canxpa8k1rpi5-ffmpeg-full-9.0.2-data
+  /nix/store/lxmr3wzc2vc4571bgkg46s8mkkkqn2l4-ffmpeg-full-9.0.2-lib
+  /nix/store/6686amzz7w9lrbwbmy5nqdp7gyjkh0pb-kvazaar-2.3.2-lib
+  /nix/store/l4v5rzfwg5055yr0ig59m37la79nswin-lcevcdec-4.3.1-lib
+  /nix/store/hhqh1xzr2mfb4zxh2ghbfrwwsl9pi4yj-llama-cpp-0.9.0
+  /nix/store/hrma1zbj3ny8dk6mkcgbc435ac7rf8vl-llama-cpp-0.9.0-dev
+  /nix/store/9qrj29vffs3lgsfjqava6xnaydvc42wp-python3.14-manim-0.22.1
+  /nix/store/8q2dwbpd7zjxl1z3yjr97wjy0dzaj3m7-python3.14-moderngl-window-3.1.1
+  /nix/store/xlavbanpz2yfx7kz7qzr0s2jv0rqiqr2-python3.14-pyglet-2.1.16
+  /nix/store/6fj1zdbrdhscync5s65lf68ydlwaqzkn-whisper-cpp-1.9.5
+copying path '/nix/store/6686amzz7w9lrbwbmy5nqdp7gyjkh0pb-kvazaar-2.3.2-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/l4v5rzfwg5055yr0ig59m37la79nswin-lcevcdec-4.3.1-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/hhqh1xzr2mfb4zxh2ghbfrwwsl9pi4yj-llama-cpp-0.9.0' from 'https://cache.nixos.org'...
 Manim Community v0.22.1
 
-Animation 0: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                          [11/11/26 19:18:42] INFO     Animation 0 : Partial      scene_file_writer.py:173
+[11/12/26 21:10:11] INFO     Caching disabled.              cairo_renderer.py:89
+Animation 0: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]                                                                                                              INFO     Animation 0 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ch                         
                              ap6/videos/cards/480p15/pa                         
-                             rtial_movie_files/Chap6/4a                         
-                             f7d73b4e398549939345624e91                         
-                             0e421fdbe1c725cd707ec3db23                         
-                             b698cc6dc5.mp4'                                    
-                    INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             rtial_movie_files/Chap6/un                         
+                             cached_00000.mp4'                                  
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 1: FadeIn(Text('Can it run in polynomial time?')):   0%|          | 0/8 [00:00<?, ?it/s]                                                                                                                      INFO     Animation 1 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ch                         
                              ap6/videos/cards/480p15/pa                         
-                             rtial_movie_files/Chap6/35                         
-                             e96e0971458e7ef32cc35313c9                         
-                             26cf74d6ea9184b0e05a7d0095                         
-                             b90ecf1872.mp4'                                    
-Animation 2: FadeOut(VGroup of 2 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             rtial_movie_files/Chap6/un                         
+                             cached_00001.mp4'                                  
+                    INFO     Caching disabled.              cairo_renderer.py:89
+                    INFO     Animation 2 : Partial      scene_file_writer.py:173
                              movie file written in                              
                              '/home/bepis/math/quiver-m                         
                              utation/video/mediadirs/Ch                         
                              ap6/videos/cards/480p15/pa                         
-                             rtial_movie_files/Chap6/dd                         
-                             a99787cd8dd69feafc9cb3645b                         
-                             0ff9c4fc2d1b961582b72dd544                         
-                             2ede726387.mp4'                                    
+                             rtial_movie_files/Chap6/un                         
+                             cached_00002.mp4'                                  
+                    INFO     Caching disabled.              cairo_renderer.py:89
+Animation 3: FadeOut(VGroup of 3 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                                        INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/bepis/math/quiver-m                         
+                             utation/video/mediadirs/Ch                         
+                             ap6/videos/cards/480p15/pa                         
+                             rtial_movie_files/Chap6/un                         
+                             cached_00003.mp4'                                  
                     INFO     Combining to Movie file.   scene_file_writer.py:877
                     INFO                                scene_file_writer.py:999
                              File ready at                                      
@@ -36,5 +57,5 @@ Manim Community v0.22.1
                              ap6.mp4'                                           
                                                                                 
                     INFO     Rendered Chap6                       manager.py:226
-                             Played 3 animations                                
+                             Played 4 animations                                
 EXIT 0

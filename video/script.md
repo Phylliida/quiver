@@ -138,19 +138,25 @@ N[tempt2]: Nineteen. And they line up along a single curve. Reflections preserve
 
 **3.6 The Coxeter axis**
 
-V: Two gold points appear on the boundary circle. The geodesic between them is drawn. The Coxeter element acts as a glide reflection: it slides the tessellation along the axis and flips it across, carrying each gold chamber three steps along the chain.
+V: The eigen-equations c y± = ρ^{±1} y± appear. The one-line argument that y± has self-pairing zero is written out, and two gold points land on the boundary circle. The geodesic between them is drawn. The Coxeter element acts as a glide reflection: it slides the tessellation along the axis and flips it across, carrying each gold chamber three steps along the chain. Then a white target point moves along the axis with a live readout of s, and the height function φ_s is defined, with a perpendicular from the target to one wall showing what a height measures.
 
-N[axis1]: That curve is the axis of the Coxeter element. For a wild quiver, c has a real eigenvalue rho bigger than one. Here, rho is about eighteen. Its eigenvectors for rho and for one over rho sit on the boundary circle. And c moves the whole plane along the geodesic between them, flipping it across that line at each step, like footprints along a path.
+N[axis1]: That curve has a name: the Coxeter axis. Let us build it from scratch. Because c preserves U, every eigenvalue comes paired with its reciprocal. For a wild quiver, the largest one is real: rho, bigger than one, paired with one over rho. Here rho is nine plus four root five, about eighteen. Call the eigenvectors y plus, for rho, and y minus, for one over rho.
 
-N[axis2]: From the two eigenvectors we build a family of target functions, one for each point of the axis. This is the Coxeter axis. Everything so far is computed from B and the chosen order alone.
+N[axis1b]: Where do these two vectors sit in the picture? c preserves the pairing, so y plus pairs with itself exactly as much as c of y plus does. But c of y plus is rho times y plus, which pairs with itself rho squared times as much. A number equal to rho squared times itself must be zero. So y plus has self-pairing zero, which puts it on the edge of the cone: the boundary circle. The same argument works for y minus. Those are the two gold points.
+
+N[axis1c]: Join them by a geodesic. c only stretches y plus and y minus, so as points of the picture it leaves both ends fixed, and it must carry the line between them onto itself. In fact c slides the whole plane along this line, by the same distance every time, and flips it across the line, like footprints along a path. A motion of the hyperbolic plane that slides has exactly one line it slides along, called its axis. This one is the axis of c: the Coxeter axis.
+
+N[axis2]: Next, a coordinate along the axis. Every point on it is a positive mix of the two ends: one over s times y plus, plus s times y minus, suitably scaled, for some positive number s. Small s is near the rho end, large s is near the other end, and the logarithm of s is exactly distance along the line. Applying c moves the point at s to the point at s over rho, one step along.
+
+N[axis2b]: Each point of the axis gives every vector a height: pair the vector with that point. In formulas, the height function is phi s, equal to s times lambda plus, plus one over s times lambda minus. Lambda plus and lambda minus are row eigenvectors of c, for rho and for one over rho, so they come straight from B and the chosen order. For a root, the height has a picture: it is a fixed constant times the hyperbolic sine of the distance from the point to the root's wall. Zero on the wall, and larger the farther away the wall is. The point at s is our target.
 
 **3.7 The descent**
 
-V: Three walls in the disk mark the current basis, with a gold target point on the axis. Bars beside each basis vector show its height. Each step reflects one vector in another; a wall jumps and a bar shrinks. After four steps the walls bound the triangle containing the target.
+V: Three walls in the disk mark the current basis γ₁, γ₂, γ₃, with the white target point at s = 1.37 on the axis. Dashed geodesics run from the target perpendicular to each of the three walls. Bars beside each basis vector show its height φ_s(γᵢ), labelled as K·sinh(distance). Each step reflects one vector in another; a wall jumps, its dashed line shortens, and its bar shrinks. After four steps the walls bound the triangle containing the target.
 
-N[desc1]: Now we walk there. Pick a target point on the axis. Its function gives every vector a height. Start from the standard basis, flipping signs so that every height is positive. Then repeat one move: if reflecting one basis vector in another lowers its height, do it. It is Euclid's algorithm, played out in a lattice.
+N[desc1]: Now we walk there. Fix s; here s is one point three seven, the white dot. We keep a basis of three vectors, gamma one, gamma two and gamma three, starting from the standard basis, with signs flipped so that every height is positive. Each bar shows the height of one of them, phi s of gamma i. So a bar tells you how far that vector's wall is from the target, and the dashed lines are those distances. Then repeat one move: if reflecting one basis vector in another lowers its height, do it. Each move subtracts a multiple of one vector from another, like a step of Euclid's algorithm.
 
-N[desc2]: For our quiver, it takes four steps. Ten copies of vector two come off vector three. Six copies of vector three come off vector one. Then two, and two again. Now no move helps, and every pair of basis vectors has non-positive pairing. The three walls bound the chamber that contains our target.
+N[desc2]: For our quiver, it takes four steps. Watch the bars: each move shortens exactly one of them, and that wall jumps closer to the target. Ten copies of vector two come off vector three. Six copies of vector three come off vector one. Then two, and two again. Now no move helps, and every pair of basis vectors has non-positive pairing. The three walls bound the chamber that contains our target.
 
 N[desc3]: Read off U on the new basis. It is triangular, with minus two in every slot above the diagonal: an acyclic quiver with two arrows between each pair of vertices. And the coordinates of e one, e two, e three in this basis are twelve, six, one; one, zero, two; and minus twelve, minus one, minus twenty. Check the receipt. All three conditions hold.
 
@@ -170,9 +176,9 @@ N[snd5]: All three hold, so by Speyer and Thomas some seed has exactly these c-v
 
 **3.8 The whole algorithm**
 
-V: A short pseudocode box.
+V: A pseudocode box, revealed line by line as the narration names each symbol, with a muted comment on each line saying what the symbol is.
 
-N[alg1]: That is the whole algorithm. For each ordering of the vertices: build the companion, compute the Coxeter matrix and its largest eigenvalue, descend toward the axis, and if the final basis is triangular, test the receipt. If some ordering gives a valid receipt, the answer is yes. If none does, the answer is no.
+N[alg1]: That is the whole algorithm, with every symbol named. For each ordering sigma of the vertices, build the companion U and the Coxeter matrix c. Compute rho, the largest eigenvalue of c, and the row eigenvectors lambda plus and lambda minus, for rho and for one over rho. Then try n plus one fixed values of s. Each one picks a target point on the axis, with height function phi s, and we descend from the standard basis toward it. If U on the final basis, gamma, is triangular, test the receipt. If some ordering gives a valid receipt, the answer is yes. If none does, the answer is no. Why n plus one values of s? At most n of them can land exactly on a wall, so at least one target is safely inside a chamber.
 
 N[alg1b]: One special case. If every eigenvalue of c lies on the unit circle, the acyclic quiver would be of Dynkin or affine type. Then the mutation class is finite, with every arrow count at most two, by a theorem of Felikson, Shapiro and Tumarkin, so a direct search through it decides the question.
 
