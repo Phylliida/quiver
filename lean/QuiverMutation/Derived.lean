@@ -95,9 +95,6 @@ structure DerivedModel (B : Mat n) where
   T_cls_inj : ∀ x y : ℤ × Fin n, cls ((tau ^ x.1) (P x.2)) = cls ((tau ^ y.1) (P y.2)) → x = y
   /-- No module is both preprojective and preinjective (`Q₀` is not Dynkin) [Ri84, 2.4]. -/
   T_ne_sh : ∀ x y : ℤ × Fin n, (tau ^ x.1) (P x.2) ≠ sh ((tau ^ y.1) (P y.2))
-  /-- The transjective component is directed and standard, with Auslander–Reiten quiver `ℤQ₀ᵒᵖ`:
-  a nonzero map is a sum of composites of irreducible maps along paths [Ha88, I.5.5], [Ri84, 2.4]. -/
-  hom_path : ∀ x y, hom ((tau ^ x.1) (P x.2)) ((tau ^ y.1) (P y.2)) ≠ 0 → TPath B x y
 
 namespace DerivedModel
 
@@ -108,6 +105,9 @@ variable {B : Mat n}
 `GenSection.lean`, `GenPSet.lean`). They are not asserted by any axiom: `clusterModel_exists`
 asserts a `DerivedModel` only, and no reported theorem uses these facts (`Tests/Axioms.lean`). -/
 class Extra (D : DerivedModel B) : Prop where
+  /-- The transjective component is directed and standard, with Auslander–Reiten quiver `ℤQ₀ᵒᵖ`:
+  a nonzero map is a sum of composites of irreducible maps along paths [Ha88, I.5.5], [Ri84, 2.4]. -/
+  hom_path : ∀ x y, D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) ≠ 0 → TPath B x y
   hom_tau : ∀ X Y, D.hom (D.tau X) (D.tau Y) = D.hom X Y
   -- (H1): hereditary heart
   /-- Every indecomposable object is `M[r]` for an indecomposable module `M` [Ha88, I.5.2]. -/
@@ -270,6 +270,9 @@ theorem slice (D : DerivedModel B) [h : D.Extra] : ∀ k : Fin n → ℤ, IsSect
          (∃ x : ℤ × Fin n, k x.2 < x.1 ∧ β = -D.cls ((D.tau ^ x.1) (D.P x.2))))
  :=
   h.slice
+
+theorem hom_path (D : DerivedModel B) [h : D.Extra] : ∀ x y, D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) ≠ 0 → TPath B x y :=
+  h.hom_path
 
 end DerivedModel
 

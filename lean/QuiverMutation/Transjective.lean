@@ -241,7 +241,7 @@ lemma T_degrees [D.Extra] (x y : ℤ × Fin n) (r : ℤ) (h0 : r ≠ 0) (h1 : r 
 
 /-- `Hom(X, Y[1]) ≠ 0` and `Hom(X, Y) ≠ 0` cannot both hold in `T`... we record the useful
 consequence: **Lemma `levels`**. -/
-lemma levels (hskew : IsSkew B) (hup : UpperLabelled B) {x y : ℤ × Fin n}
+lemma levels [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) {x y : ℤ × Fin n}
     (h : D.hom (D.tobj x) (D.tobj y) ≠ 0) : y.1 ≤ x.1 :=
   (D.hom_path x y h).le_fst hskew hup
 

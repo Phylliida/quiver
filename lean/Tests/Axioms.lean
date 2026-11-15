@@ -109,14 +109,12 @@ open QuiverMutation
 #print axioms QuiverMutation.relSeed
 #print axioms QuiverMutation.slopeRef_within
 #print axioms QuiverMutation.wild_small_at
-#print axioms QuiverMutation.theoremM'
 #print axioms QuiverMutation.tu_arrow
 #print axioms QuiverMutation.theoremB'
 #print axioms QuiverMutation.select_pass'
 #print axioms QuiverMutation.select_unique'
 #print axioms QuiverMutation.select_pass_minus'
 #print axioms QuiverMutation.select_unique_minus'
-#print axioms QuiverMutation.cor_class'
 #print axioms QuiverMutation.TF.anyclass
 #print axioms QuiverMutation.TF.depth_order
 #print axioms QuiverMutation.TF.lemR1

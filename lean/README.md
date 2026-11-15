@@ -29,8 +29,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
 | `Kac.realRoot_sign`, `realRoot_nonneg_or_nonpos` | Kac's theorem: real roots are positive or negative (was an axiom) | none |
 | `theoremA` | Theorem A, algorithmic form | `speyerThomas` |
-| `cor_class'` | Corollary `class` (its content is the Caldero–Keller theorem) | `calderoKeller` |
-| `tu_arrow`; `theoremM'` | Theorem M: the arrow version (all the algorithms use) without axioms; the Hom version in the derived model of `clusterModel_exists` | none; `clusterModel_exists` |
+| `tu_arrow` | Theorem M (arrow version, which is all the algorithms use) | none |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
 | `theoremB'` | Theorem B (erratum E3 form) | `speyerThomas`, `clusterModel_exists` (through `tauShift`) |

@@ -14,7 +14,7 @@ with its source below.
 | ~~`bdsw_generate`~~ | Baumeister–Dyer–Stump–Wegener (Hurwitz transitivity) | **removed**: only its consequence for `c`-vectors is used, now the theorem `cvec_generate` (induction along mutations: each new `c`-vector is `c_j`, `s_{c_k}(c_j)` or `-c_k`) |
 | ~~`dyer_rank2`~~ | Dyer, rank-two reflection subgroups | **no longer needed**: `nostuck` (case `(γ,γ') ≥ 3`) now uses the finiteness of inversion sets (`posSys_inv_finite`) and the roots `(s_γ s_γ')^k γ` |
 | ~~`dyer_simple_system`~~ | Dyer Thm 4.4 (case `W' = W`) | **now a theorem** (for bases, which is the case used): Kac's theorem applied to the Gram matrix `PᵀSP` of `Γ` |
-| `calderoKeller` (`Discharged.lean`) | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | only `cor_class'` (Corollary `class`, whose content is this statement). Theorem D's equivalence claim `decideME_iff` no longer uses it (2026-11-14, `RelCert.lean`) |
+| ~~`calderoKeller`~~ | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | **removed** (2026-11-14): it was used only by Corollary `class`, which *is* this theorem; the corollary is cited, not formalized (`cor_class` in `ReflClass.lean` derives it from the statement `CalderoKeller n`, an internal lemma). Theorem D (`decideME_iff`) never needed it |
 | ~~`realRoot_nonneg_or_nonpos`~~ | Kac; Humphreys §5.4 | **now a theorem** (`Kac.lean`, Humphreys's length argument in the matrix group) |
 | `fuKeller_gvec_mutation` (`Axioms/FuKeller.lean`) | Fu–Keller, *On cluster algebras with coefficients and 2-Calabi–Yau categories*, Trans. AMS 362 (2010), arXiv:0710.3152, **Thm 6.3(e)**, valid for the cluster algebra with principal coefficients of every acyclic `B` by their §6.6 (source: `docs/papers/fu-keller-0710.3152/FuKellerClusterCoeff.tex`, theorem `thm3`, l. 2166–2236, and l. 2640–2690): if `g`, `g'` are the `g`-vectors of one cluster variable w.r.t. clusters `t`, `t' = μ_l t`, then `g'_l = -g_l`, `g'_j = g_j + [b_jl]_+ g_l - b_jl min(g_l, 0)` (`b` the exchange matrix at `t`). Stated about the concrete cluster algebra of `ClusterAlg.lean` (ambient field `ℚ(x, y)`, exchange relation of [FK, §2.1], `g`-vectors by [FZ IV, Def. 7.10] verbatim: `z = R(ŷ_t) ∏ x_{i;t}^{a_i}`, `R` a ratio of polynomials not divisible by any variable). Since `g_t(z)` is well defined for every cluster variable and every `t` [FZ IV, §7, Prop. 7.8], the equation `g_{t'}(z) = φ(g_t(z))` is stated as: if `g` is a `g`-vector of `z` w.r.t. `t`, then `φ(g)` is one w.r.t. `t'` | Lemma D (`ClusterModel.lemmaD`, via `backFrom_neg_round`) |
 
@@ -64,9 +64,9 @@ Prop 1.5); cluster-tilting objects are `IsCT` (`n` pairwise `Ext¹_C`-orthogonal
 representations of quivers* (Oxford 1992), [FK], [DK], [Palu], [FZ IV].
 
 **What the reported theorems use** (computed from the proof terms, scratchpad `fields.lean`): the
-fields below; Theorem M (Hom version) uses only `cls_tau`, `cls_P` and `hom_path`. Twelve former
+fields below. Thirteen former
 fields (`kac`, `dlPT_±`, `kronecker`, `cone`, `slice`, `arrow_hom`, `mod_decomp`, `hom_tau`,
-`hom_preinj_preproj`, `hom_reg_preproj`, `hom_preinj_reg`) are no longer part of the axiom: they
+`hom_path`, `hom_preinj_preproj`, `hom_reg_preproj`, `hom_preinj_reg`) are no longer part of the axiom: they
 form the class `DerivedModel.Extra`, assumed only by internal lemmas of the older derived-category
 proofs. `hom_self` and `ClusterModel.tauC_surj` are deleted, `ClusterModel.cls_inj` and Lemma D are
 theorems.
@@ -87,7 +87,7 @@ theorems.
 | `T_mod`, `T_shmod` | `τ^m P_i` is a module for `m ≤ 0`; `(τ^m P_i)[1]` is a module for `m ≥ 1` | for `Q₀` connected and not Dynkin the preprojective and preinjective modules `τ^{-m}P_i`, `τ^m I_i` are nonzero for all `m ≥ 0` [Ringel, LNM 1099, 2.4], and `τP_i = I_i[-1]` [BMRRT, §1]. (In [CB92, §6–7]: the bijection of `τ⁻` between non-injective and non-projective indecomposables, Lemma 3; nonvanishing proved there for Euclidean `Q₀` only) | standard; general (wild) source not on hand |
 | `T_cls_inj` | distinct `τ^x P_i` have distinct classes | **redundant**: follows from `cls_tau`, `cls_P` and `tclass_inj` (`T_cls_inj_of_classes`, `FieldRedundancy.lean`, no axioms) | proved redundant |
 | `T_ne_sh` | `τ^x P_i ≠ (τ^y P_j)[1]` | **redundant**: `p > 0` on all `Φ^m[P_i]` (`T_ne_sh_of_classes`) | proved redundant |
-| `hom_path` | `Hom(τ^x P_i, τ^y P_j) ≠ 0` ⇒ path `x ⇝ y` in `ℤQ₀ᵒᵖ` | the transjective component is directed and standard [Happel, LMS LN 119, I.5.5], [Ringel, LNM 1099, 2.4] | standard; source not on hand; used only by Theorem M (Hom version) |
+| ~~`hom_path`~~ | `Hom(τ^x P_i, τ^y P_j) ≠ 0` ⇒ path `x ⇝ y` in `ℤQ₀ᵒᵖ` | [Happel, LMS LN 119, I.5.5], [Ringel, LNM 1099, 2.4] | **moved to `Extra`** (2026-11-14): only the Hom version of Theorem M used it; Theorem M is formalized in its arrow version `tu_arrow` (no axioms), which is all the algorithms use |
 | `complement` | an almost complete cluster-tilting object has exactly two complements | [BMRRT, Thm 5.1] ("can be completed to a basic tilting object in `C` in exactly two different ways"); `IsCT` = basic tilting objects by [BMRRT, Thm 3.3] | on hand, verbatim |
 | `tauC_fd`, `tauC_ext` | `τ` maps lifts to lifts (`τP_i = P_i[1]`) and preserves `Ext¹_C` | `τ` induces the AR translation of `C` [BMRRT, Prop 1.3], an autoequivalence; `τP_i = I_i[-1] ≅ P_i[1]` in `C` [BMRRT, §1] | on hand |
 | `idx.*` | indices, quivers of cluster-tilting objects | see the rows below | — |
@@ -113,7 +113,7 @@ theorems.
 | ~~`tauShift`~~ | writeup Lemma `tau-shift` | **now a theorem** (`TauShift.lean`, 2026-11-12), proved as in writeup Section `sec:tauproof`: re-rooting by source rounds is `τ_C` on cluster-tilting objects (`ClusterRound.lean`, from `complement`, `tauC_*`, `cls_inj`, `lemmaD`), and the classes `Φ^m C` stabilize (`ClusterStab.lean`). Uses the literature axiom `clusterModel_exists` |
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, via the theorem `weights_le_two_of_psd`; case split by `isWild_of_not_psd`, now a theorem), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff`, `decideMA'_iff`, `decideME_iff`, `TF.theoremBp`, `TF.theoremBp_reject` and `corR2` use only `speyerThomas`; `gstar` uses no axiom. The literature axioms left are `speyerThomas`, `fuKeller_gvec_mutation` and `clusterModel_exists` (together: the sign-test path `tauShift`, `theoremB'`, `select_*'`, `chain`, and the Hom version `theoremM'` of Theorem M uses `clusterModel_exists` only) and `calderoKeller` (only `cor_class'`).
+`decideMA_iff`, `decideMA'_iff`, `decideME_iff`, `TF.theoremBp`, `TF.theoremBp_reject` and `corR2` use only `speyerThomas`; `gstar` uses no axiom. **The axioms left are `speyerThomas`, `fuKeller_gvec_mutation` and `clusterModel_exists`** (the last two only on the sign-test path: `tauShift`, `theoremB'`, `select_*'`, `chain`).
 
 **Audit status of `clusterModel_exists`** (2026-11-14). The `idx` fields above were written with the
 papers on hand (`docs/papers/`). Still to be audited line by line against their sources, with theorem

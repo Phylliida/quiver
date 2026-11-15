@@ -437,7 +437,7 @@ theorem viol_step [D.Extra] (hne : ∀ i : Fin n, ∃ j, j ≠ i) (a b : ℤ × 
 
 omit hconn hwild in
 /-- The ratio `u(B)/u(A)` is bounded on pairs with `Hom(A, B) ≠ 0` (Lemma `levels`). -/
-lemma ratio_bound : ∃ Ω : ℝ, ∀ a b : ℤ × Fin n, D.hom (D.tobj a) (D.tobj b) ≠ 0 →
+lemma ratio_bound [D.Extra] : ∃ Ω : ℝ, ∀ a b : ℤ × Fin n, D.hom (D.tobj a) (D.tobj b) ≠ 0 →
     D.uT sd b / D.uT sd a ≤ Ω := by
   refine ⟨∑ i, ∑ j, D.uT sd (0, j) / D.uT sd (0, i), fun a b h => ?_⟩
   have hlev := D.levels hskew hup h

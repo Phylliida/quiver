@@ -11,9 +11,12 @@ Every theorem reported as a result takes no unproven hypothesis: a derived model
 the Caldero–Keller statement enters only through an explicit axiom, so `#print axioms` shows it.
 This file discharges the hypothesis of the conditional statements that still need one:
 
-* Theorem M (Hom version), Theorem B and Theorem `select`: the model comes from the axiom
-  `clusterModel_exists` (the arrow version of Theorem M, `tu_arrow`, needs no axiom);
-* Corollary `class`: its content is the Caldero–Keller theorem, the axiom `calderoKeller`.
+* Theorem B and Theorem `select`: the model comes from the axiom `clusterModel_exists`.
+
+Theorem M is formalized in its arrow version `tu_arrow` (no axioms), which is all the algorithms
+use; with `hom_path` (now in `DerivedModel.Extra`) it gives the Hom version (`tu_lt_of_tpath`).
+Corollary `class` is the Caldero–Keller theorem itself (Ann. Sci. ENS 39 (2006), Thm 4); it is cited,
+not formalized (`cor_class` derives it from that statement).
 -/
 
 namespace QuiverMutation
@@ -34,18 +37,6 @@ lemma tu_lt_of_tpath {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hco
   rcases Relation.ReflTransGen.cases_head hp with h | ⟨c, hc, hcy⟩
   · exact absurd h hxy
   · exact lt_of_le_of_lt (hle hcy) (tu_arrow hskew hup sd hconn hwild hc)
-
-/-- **Theorem M** (Hom version) in the derived model of `clusterModel_exists`: from `hom_path` (a
-nonzero map between transjective objects runs along a path of irreducible maps) and the arrow
-version `tu_arrow` (no axioms), which is all the algorithms use. -/
-theorem theoremM' {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
-    (hwild : IsWild B) (sd : SpectralData B) :
-    ∃ D : DerivedModel B, ∀ x y : ℤ × Fin n, x ≠ y → D.hom (D.tobj x) (D.tobj y) ≠ 0 →
-      D.uT sd y < D.uT sd x := by
-  obtain ⟨D, -⟩ := clusterModel_exists hskew hup hconn hwild
-  refine ⟨D, fun x y hxy h => ?_⟩
-  rw [D.uT_eq_tu hskew hup, D.uT_eq_tu hskew hup]
-  exact tu_lt_of_tpath hskew hup hconn hwild sd (D.hom_path x y h) hxy
 
 /-- Theorem `select` (passing classes have one-signed Perron vectors), with the cluster category of
 `clusterModel_exists`. -/
@@ -152,17 +143,5 @@ theorem theoremB' {B0 : Mat n} {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLab
               IsConnected (quiverOfGram (gramOf (companionAt B σ) Γ π')) ∧
               CertifyOK B σ π' Γ := by
   exact TF.theoremB hskew0 hup0 hconn0 hwild0 hks sd
-
-/-- **Caldero–Keller** (*From triangulated categories to cluster algebras II*, Ann. Sci. ENS 39
-(2006), Thm 4; arXiv:math/0510251): mutation-equivalent acyclic quivers are reflection equivalent.
-Used only by Corollary `class` (`cor_class'`); Theorem D does not need it (`decideME_iff`). -/
-axiom calderoKeller (n : ℕ) : CalderoKeller n
-
-/-- **Corollary `class`.** The acyclic quiver certified by Theorem A is reflection equivalent to
-every acyclic quiver in the mutation class of `B` (Caldero–Keller). -/
-theorem cor_class' {B Q' : Mat n} {G : Mat n} (hG1 : IsUnitri G)
-    (hG2 : ∀ a b, a < b → G a b ≤ 0) (hcert : MutEquiv (quiverOfGram G) B) (hQ'a : IsAcyclic Q')
-    (hQ' : MutEquiv B Q') : ReflEquiv (quiverOfGram G) Q' :=
-  cor_class (calderoKeller n) hG1 hG2 hcert hQ'a hQ'
 
 end QuiverMutation
