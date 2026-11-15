@@ -62,23 +62,20 @@ lemma axis_of_window (hskew : IsSkew B) (hup : UpperLabelled B) (sd : SpectralDa
     · intro h; have := hlo m k h; linarith
 
 set_option maxHeartbeats 400000 in
-/-- **Small certificates in the wild case.** The certificate is found in the frame of a slope
-reference `Q₁` of the mutation class (`slopeRef_exists'`), whose standard chamber is an axis
-chamber (`axis_of_window`); no representation theory is used. -/
-theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
-    (hconn0 : IsConnected B) (hwild0 : IsWild B) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
-    (hks : mutateSeq ks B = relabel π B') (sd0 : SpectralData B) (hskew' : IsSkew B') {β : ℕ}
-    (hβ : ∀ i j, |B' i j| ≤ β) :
-    ∃ c : Certificate n, c.Valid B' ∧ (∀ i j, |c.B0 i j| ≤ (wT n β : ℤ)) ∧
+/-- **Small certificates at a slope reference.** If `Q₁` is a slope reference (its standard chamber
+is an axis chamber, `axis_of_window`) and `B'` is in its mutation class, `B'` has a small
+certificate with acyclic quiver `Q₁` itself; no representation theory is used. -/
+theorem wild_small_at {B' Q1 : Mat n} (hQskew : IsSkew Q1) (hQup : UpperLabelled Q1)
+    (hQconn : IsConnected Q1) (hQwild : IsWild Q1) (sd1 : SpectralData Q1)
+    (hwin : ∀ a b, ratY sd1 b < sd1.ρ ^ 2 * ratY sd1 a) (hmutQ : MutEquiv Q1 B')
+    (hskew' : IsSkew B') {β : ℕ} (hβ : ∀ i j, |B' i j| ≤ β) :
+    ∃ c : Certificate n, c.Valid B' ∧ c.B0 = Q1 ∧ (∀ i j, |c.B0 i j| ≤ (wT n β : ℤ)) ∧
       ∀ a i, (|c.r a i| : ℝ) ≤ wR n β := by
-  obtain ⟨i0⟩ : Nonempty (Fin n) := ⟨⟨0, pos_of_spectralData sd0⟩⟩
-  have hn : 0 < n := pos_of_spectralData sd0
-  -- a slope reference `Q₁`: its standard chamber is an axis chamber
-  obtain ⟨Q1, sd1, hQskew, hQup, hQconn, hQwild, -, hmutQ, hwin⟩ :=
-    slopeRef_exists' hskew0 hup0 hconn0 hwild0 sd0
+  obtain ⟨i0⟩ : Nonempty (Fin n) := ⟨⟨0, pos_of_spectralData sd1⟩⟩
+  have hn : 0 < n := pos_of_spectralData sd1
   obtain ⟨u1, hu1, hu1gen, hu1std⟩ := axis_of_window hQskew hQup sd1 hwin
   -- `B'` is in the mutation class of `Q₁`
-  obtain ⟨ks1, π1, hks1⟩ := hmutQ.trans (⟨ks, π, hks⟩ : MutEquiv B B')
+  obtain ⟨ks1, π1, hks1⟩ := hmutQ
   -- the seed order of a seed of `Q₁` with exchange matrix `B'`
   have htB : (seedOf Q1 ks1).B = relabel π1 B' := by rw [seedOf_B, hks1]
   obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hQskew hQup ks1
@@ -325,7 +322,7 @@ theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
     (by rw [hGram']; exact hV) (by rw [hGram']; intro a b hab; simp only [companion, if_neg hab.ne, if_pos hab]; linarith [hQup a b hab]) m 1 (Or.inl rfl) r hr
     (fun a => realRoot_ne_zero hQskew (hrr a))
     (fun a => realRoot_nonneg_or_nonpos _ hQskew (hrr a)) hst (by rw [hQ0]; exact hrr)
-  refine ⟨_, hvalid, fun i j => ?_, fun a i => ?_⟩
+  refine ⟨_, hvalid, hQ0, fun i j => ?_, fun a i => ?_⟩
   · show |quiverOfGram _ i j| ≤ _
     rw [hQ0]; exact hT i j
   · -- the rows
@@ -356,5 +353,19 @@ theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
       _ = wR n β := by unfold wR; rfl
 
 
+
+/-- **Small certificates in the wild case.** The certificate is found in the frame of a slope
+reference `Q₁` of the mutation class (`slopeRef_exists'`, `wild_small_at`). -/
+theorem wild_small {B' : Mat n} (hskew0 : IsSkew B) (hup0 : UpperLabelled B)
+    (hconn0 : IsConnected B) (hwild0 : IsWild B) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
+    (hks : mutateSeq ks B = relabel π B') (sd0 : SpectralData B) (hskew' : IsSkew B') {β : ℕ}
+    (hβ : ∀ i j, |B' i j| ≤ β) :
+    ∃ c : Certificate n, c.Valid B' ∧ (∀ i j, |c.B0 i j| ≤ (wT n β : ℤ)) ∧
+      ∀ a i, (|c.r a i| : ℝ) ≤ wR n β := by
+  obtain ⟨Q1, sd1, hQskew, hQup, hQconn, hQwild, -, hmutQ, hwin⟩ :=
+    slopeRef_exists' hskew0 hup0 hconn0 hwild0 sd0
+  obtain ⟨c, hc, -, h1, h2⟩ := wild_small_at hQskew hQup hQconn hQwild sd1 hwin
+    (hmutQ.trans (⟨ks, π, hks⟩ : MutEquiv B B')) hskew' hβ
+  exact ⟨c, hc, h1, h2⟩
 
 end QuiverMutation

@@ -106,3 +106,6 @@ open QuiverMutation
 #print axioms QuiverMutation.TF.prop_descent
 #print axioms QuiverMutation.TF.walk_inc_reaches
 #print axioms QuiverMutation.TF.standard_axis
+#print axioms QuiverMutation.relSeed
+#print axioms QuiverMutation.slopeRef_within
+#print axioms QuiverMutation.wild_small_at

@@ -29,7 +29,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
 | `Kac.realRoot_sign`, `realRoot_nonneg_or_nonpos` | Kac's theorem: real roots are positive or negative (was an axiom) | none |
 | `theoremA` | Theorem A, algorithmic form | `speyerThomas` |
-| `cor_class` | Corollary `class` | `calderoKeller` |
+| `cor_class` | Corollary `class`, with the Caldero–Keller theorem as a hypothesis (`CalderoKeller n`, a `Prop`) | none |
 | `DerivedModel.theoremM` | Theorem M | model fields only |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
@@ -40,7 +40,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `axis_chamber` | PROOF.md Theorem 2: for generic `u`, the chamber of `φ_u` is the slice chamber of `{u(X) < u}` | none |
 | `slice_pset'`, `posSys_phiU'`, `pq_ne_zero`, `perron_regular'` | Proposition `slice` / Lemma `axis`(b) without Kac's theorem; Corollary 2.3; `p < 0 < q` off `±T` (replaces de la Peña–Takane) (`GenPSet.lean`) | none |
 | `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists`, `speyerThomas` |
-| `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic | the axioms of `decideMA_iff` and `calderoKeller` |
+| `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic, without Caldero–Keller (`RelCert.lean`: `relSeed`, `slopeRef_within`) | `speyerThomas` |
 | `smallSeed`, `wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | `speyerThomas` (wild case via the combinatorial standard chamber, `StdChamber.lean`; finite type via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
 | `spectralData_nonempty`, `spectral_dominant` | (H5): simple, strictly dominant `ρ > 1` with positive eigenvectors (were axioms; Ringel 1994 + A'Campo, `SpectralExists.lean`) | none |
 | `perron_frobenius` | Perron–Frobenius for primitive nonnegative real matrices | none |

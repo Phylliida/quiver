@@ -7,7 +7,8 @@ import QuiverMutation.ReflClass
 Reflections at sinks and sources only change signs, so a reflection path stays in a finite box and
 can be shortened (pigeonhole). `decideME B₁ B₂` searches bounded certificates for `B₁` and `B₂` and
 tests, by a bounded search over reflection paths, whether their acyclic quivers are reflection
-equivalent. Correctness: Theorem A, `smallSeed` and Caldero–Keller.
+equivalent. The decision procedure itself, `decideME`, and its correctness without Caldero–Keller
+are in `RelCert.lean`; this file has the reflection-path utilities.
 -/
 
 namespace QuiverMutation
@@ -159,53 +160,5 @@ lemma maxAbs_le_of_mem_matBox {M : Mat n} {K : ℕ} (h : M ∈ matBox n K) : max
 lemma mem_matBox_mono {M : Fin n → Fin n → ℤ} {K K' : ℕ} (h : M ∈ matBox n K) (hK : K ≤ K') :
     M ∈ matBox n K' :=
   mem_matBox.2 fun i j => (mem_matBox.1 h i j).trans (by exact_mod_cast hK)
-
-/-- **Decision procedure for mutation equivalence** (one quiver mutation-acyclic). -/
-def decideME (B1 B2 : Mat n) : Bool :=
-  decide (∃ B01 ∈ matBox n (certBound n (maxAbs B1) + certBound n (maxAbs B2)),
-    ∃ r1 ∈ matBox n (certBound n (maxAbs B1) + certBound n (maxAbs B2)),
-    ∃ σ1 : Equiv.Perm (Fin n), (Certificate.mk B01 r1 σ1).check B1 = true ∧
-    ∃ B02 ∈ matBox n (certBound n (maxAbs B1) + certBound n (maxAbs B2)),
-    ∃ r2 ∈ matBox n (certBound n (maxAbs B1) + certBound n (maxAbs B2)),
-    ∃ σ2 : Equiv.Perm (Fin n), (Certificate.mk B02 r2 σ2).check B2 = true ∧
-    reflBounded ((2 * (certBound n (maxAbs B1) + certBound n (maxAbs B2)) + 1) ^ (n * n))
-      B01 B02 = true)
-
-/-- **Theorem D, equivalence.** If `B₁` is mutation-acyclic, `decideME B₁ B₂ = true` iff `B₁` and
-`B₂` are mutation equivalent. -/
-theorem decideME_iff {B1 B2 : Mat n} (hB1 : IsSkew B1) (hB2 : IsSkew B2) (hMA : MutationAcyclic B1) :
-    decideME B1 B2 = true ↔ MutEquiv B1 B2 := by
-  set K := certBound n (maxAbs B1) + certBound n (maxAbs B2)
-  constructor
-  · intro h
-    simp only [decideME, decide_eq_true_eq] at h
-    obtain ⟨B01, -, r1, -, σ1, hc1, B02, -, r2, -, σ2, hc2, href⟩ := h
-    obtain ⟨ks1, π1, h1⟩ := (Certificate.check_sound hc1).exists_seed
-    obtain ⟨ks2, π2, h2⟩ := (Certificate.check_sound hc2).exists_seed
-    have e1 : MutEquiv B01 B1 := ⟨ks1, π1, h1⟩
-    have e2 : MutEquiv B02 B2 := ⟨ks2, π2, h2⟩
-    exact (e1.symm.trans (reflBounded_sound href).mutEquiv).trans e2
-  · intro h
-    obtain ⟨Q0, ks, π, hQskew, hQup, hks, -⟩ := exists_acyclic_seed hB1 hMA
-    have hQ2 : MutEquiv Q0 B2 := MutEquiv.trans (⟨ks, π, hks⟩ : MutEquiv Q0 B1) h
-    obtain ⟨ks', π', hks'⟩ := hQ2
-    have hMA2 : MutationAcyclic B2 := mutationAcyclic_of_mutateSeq hQup.isAcyclic ks' π' hks'
-    obtain ⟨c1, hv1, hb1, hr1⟩ := exists_small_certificate hB1 hMA
-    obtain ⟨c2, hv2, hb2, hr2⟩ := exists_small_certificate hB2 hMA2
-    obtain ⟨l1, ρ1, hl1⟩ := hv1.exists_seed
-    obtain ⟨l2, ρ2, hl2⟩ := hv2.exists_seed
-    have hc12 : MutEquiv c1.B0 c2.B0 :=
-      MutEquiv.trans (MutEquiv.trans (⟨l1, ρ1, hl1⟩ : MutEquiv c1.B0 B1) h)
-        (MutEquiv.symm (⟨l2, ρ2, hl2⟩ : MutEquiv c2.B0 B2))
-    have hrefl := calderoKeller hv1.skew hv1.upper.isAcyclic hv2.upper.isAcyclic hc12
-    have hK1 : certBound n (maxAbs B1) ≤ K := Nat.le_add_right _ _
-    have hK2 : certBound n (maxAbs B2) ≤ K := Nat.le_add_left _ _
-    have hB01 : c1.B0 ∈ matBox n K := mem_matBox_mono hb1 hK1
-    have hN : (2 * maxAbs c1.B0 + 1) ^ (n * n) ≤ (2 * K + 1) ^ (n * n) :=
-      Nat.pow_le_pow_left (by have := maxAbs_le_of_mem_matBox hB01; omega) _
-    simp only [decideME, decide_eq_true_eq]
-    exact ⟨c1.B0, hB01, c1.r, mem_matBox_mono hr1 hK1, c1.σ, Certificate.check_complete hv1,
-      c2.B0, mem_matBox_mono hb2 hK2, c2.r, mem_matBox_mono hr2 hK2, c2.σ,
-      Certificate.check_complete hv2, reflBounded_complete hv1.skew hrefl hN⟩
 
 end QuiverMutation

@@ -248,7 +248,8 @@ theorem source_step {m : ℕ} {B : Mat (m + 1)} (hskew : IsSkew B) (hup : UpperL
     ∃ (B2 : Mat (m + 1)) (sd2 : SpectralData B2), IsSkew B2 ∧ UpperLabelled B2 ∧
       IsConnected B2 ∧ IsWild B2 ∧ sd2.ρ = sd.ρ ∧ MutEquiv B2 B ∧
       (∀ a b, a ≤ b → ratY sd2 a ≤ ratY sd2 b) ∧
-      ∏ a, (ratY sd2 (Fin.last m) / ratY sd2 a) = (∏ a, (ratY sd (Fin.last m) / ratY sd a)) / sd.ρ ^ 2 := by
+      ∏ a, (ratY sd2 (Fin.last m) / ratY sd2 a) = (∏ a, (ratY sd (Fin.last m) / ratY sd a)) / sd.ρ ^ 2 ∧
+      ∃ τ : Equiv.Perm (Fin (m + 1)), B2 = relabel τ (mutate 0 B) := by
   have hj : 1 ≤ m + 1 := by omega
   set R := (seedOf B (srcPrefix (m + 1) 1)).B with hR
   set B1 := relabel (rotPerm 1) R with hB1
@@ -284,7 +285,14 @@ theorem source_step {m : ℕ} {B : Mat (m + 1)} (hskew : IsSkew B) (hup : UpperL
   have hsort2 : ∀ a b, a ≤ b → ratY sd2 a ≤ ratY sd2 b := fun a b hab => by
     rw [hr2', hr2']
     exact mul_le_mul_of_nonneg_left (hσmono hab) hc2.le
-  refine ⟨B2, sd2, hskew2, hup2, hconn2, hwild2, hρ2.trans hρ1, ?_, hsort2, ?_⟩
+  refine ⟨B2, sd2, hskew2, hup2, hconn2, hwild2, hρ2.trans hρ1, ?_, hsort2, ?_, ?_⟩
+  rotate_left 2
+  · refine ⟨σ.trans (rotPerm 1), ?_⟩
+    have hR0 : R = mutate 0 B := by
+      rw [hR, seedOf_B]
+      have : srcPrefix (m + 1) 1 = [0] := by simp [srcPrefix, List.finRange_succ]
+      rw [this]; rfl
+    rw [hB2, hB1, relabel_relabel, hR0]
   · have m1 : MutEquiv B R := ⟨srcPrefix (m + 1) 1, 1, by rw [relabel_one, hR, seedOf_B]⟩
     exact ((m1.trans (mutEquiv_relabel R _)).trans (mutEquiv_relabel B1 σ)).symm
   · refine potY_step sd.one_lt (ratY_pos sd) hsort hfail (σ.trans (rotPerm 1))
@@ -325,7 +333,7 @@ theorem slopeRef_aux {m : ℕ} (K : ℕ) : ∀ (B : Mat (m + 1)) (sd : SpectralD
       have h2 := hsort b (Fin.last m) (Fin.le_last b)
       have : 0 < sd.ρ ^ 2 := by have := sd.one_lt; positivity
       nlinarith
-    obtain ⟨B2, sd2, hskew2, hup2, hconn2, hwild2, hρ2, hmut2, hsort2, hpot2⟩ :=
+    obtain ⟨B2, sd2, hskew2, hup2, hconn2, hwild2, hρ2, hmut2, hsort2, hpot2, -⟩ :=
       source_step hskew hup hconn hwild sd hsort hfail
     have hρsq : 0 < sd.ρ ^ 2 := by have := sd.one_lt; positivity
     have hpot2' : ∏ a, (ratY sd2 (Fin.last m) / ratY sd2 a) < (sd2.ρ ^ 2) ^ K := by

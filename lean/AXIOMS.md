@@ -14,7 +14,7 @@ with its source below.
 | ~~`bdsw_generate`~~ | Baumeister–Dyer–Stump–Wegener (Hurwitz transitivity) | **removed**: only its consequence for `c`-vectors is used, now the theorem `cvec_generate` (induction along mutations: each new `c`-vector is `c_j`, `s_{c_k}(c_j)` or `-c_k`) |
 | ~~`dyer_rank2`~~ | Dyer, rank-two reflection subgroups | **no longer needed**: `nostuck` (case `(γ,γ') ≥ 3`) now uses the finiteness of inversion sets (`posSys_inv_finite`) and the roots `(s_γ s_γ')^k γ` |
 | ~~`dyer_simple_system`~~ | Dyer Thm 4.4 (case `W' = W`) | **now a theorem** (for bases, which is the case used): Kac's theorem applied to the Gram matrix `PᵀSP` of `Γ` |
-| `calderoKeller` (`ReflClass.lean`) | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | `cor_class` |
+| ~~`calderoKeller`~~ (`ReflClass.lean`) | Caldero–Keller, *From triangulated categories to cluster algebras II*, Thm 4: mutation-equivalent acyclic quivers are reflection equivalent | **no longer an axiom** (2026-11-14). Theorem D's equivalence claim `decideME_iff` is proved without it (`RelCert.lean`: certificates relative to a fixed acyclic quiver; a slope reference is at most `n²` reflections away by the arrow inequality, `slopeRef_within`; finite/affine classes lie in the box of size 2; disconnected quivers are split). Corollary `class` is literally this statement, so `cor_class` now takes it as the hypothesis `CalderoKeller n` (a `Prop`, not an axiom) |
 | ~~`realRoot_nonneg_or_nonpos`~~ | Kac; Humphreys §5.4 | **now a theorem** (`Kac.lean`, Humphreys's length argument in the matrix group) |
 
 ## Derived category and spectral data (`Derived.lean`, `Spectral.lean`)
@@ -74,7 +74,7 @@ category are represented by lifts to `mod H ∨ H[1]` (`IsFD`), `Ext¹_C` by `ex
 | ~~`tauShift`~~ | writeup Lemma `tau-shift` | **now a theorem** (`TauShift.lean`, 2026-11-12), proved as in writeup Section `sec:tauproof`: re-rooting by source rounds is `τ_C` on cluster-tilting objects (`ClusterRound.lean`, from `complement`, `tauC_*`, `cls_inj`, `lemmaD`), and the classes `Φ^m C` stabilize (`ClusterStab.lean`). Uses the literature axiom `clusterModel_exists` |
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, via the theorem `weights_le_two_of_psd`; case split by `isWild_of_not_psd`, now a theorem), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff`, `decideMA'_iff`, `TF.theoremBp`, `TF.theoremBp_reject` and `corR2` use only `speyerThomas`; `gstar` uses no axiom.
+`decideMA_iff`, `decideMA'_iff`, `decideME_iff`, `TF.theoremBp`, `TF.theoremBp_reject` and `corR2` use only `speyerThomas`; `gstar` uses no axiom. The only literature axioms left are `speyerThomas` and `clusterModel_exists` (the sign-test path: `tauShift`, Theorem B, selection, `chain`).
 **No claim of the writeup remains an axiom**: `tauShift` is a theorem from `clusterModel_exists`;
 Theorem B uses `clusterModel_exists` and `speyerThomas`. Since 2026-11-13 the spectral facts (H5),
 including strict dominance, are theorems without axioms (`SpectralExists.lean`). Every soundness result
