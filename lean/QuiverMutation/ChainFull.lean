@@ -118,7 +118,7 @@ theorem gnonI_iff_frame (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : Is
   obtain ⟨a, ha⟩ := perron_line hskew hup sd hL hP1 hzp hzp0
   obtain ⟨b, hb⟩ := perron_line_minus hskew hup sd hL hP2 hzm hzm0
   -- `ab < 0`
-  have hX := D.ellP_yp_pos hskew hup hconn hwild sd i0
+  have hX := ellP_yp_pos_comb hskew hup hconn hwild sd
   have hρ1 := sd.one_lt
   have hab : a * b < 0 := by
     have e := normSum_pos B' o z1 z2
@@ -217,7 +217,6 @@ theorem gnon_iff_gnonI {m : ℕ} {B0 : Mat (m + 1)} (D : DerivedModel B0) (hskew
     obtain ⟨L, hL⟩ := isTransport_of_inLambda' hskew hup hks ho
     exact ⟨L, hL, (D.gnonI_iff_frame hskew hup hconn hwild sd i0 hL hzp hzm hzp0 hzm0 hnorm).1 h⟩
 
-include D in
 /-- Every order with a frame has a normalized Perron pair. -/
 theorem exists_normPair (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
     (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
@@ -227,7 +226,7 @@ theorem exists_normPair (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : Is
   have hU : IsUnitri (companionAt B' o) := companion_isUnitri _
   obtain ⟨z1, hz1, hP1⟩ := perron_of_frame_plus hskew hup sd hgram 1
   obtain ⟨z2, hz2, hP2⟩ := perron_of_frame_minus hskew hup sd hgram 1
-  have hX := D.ellP_yp_pos hskew hup hconn hwild sd i0
+  have hX := ellP_yp_pos_comb hskew hup hconn hwild sd
   have hρ1 := sd.one_lt
   have e := normSum_pos B' o z1 z2
   rw [norm_pair hskew hup sd hU hgram hz1 hz2] at e
@@ -307,8 +306,7 @@ theorem exists_normPair' {m : ℕ} {Q0 : Mat (m + 1)} (hskew : IsSkew Q0) (hup :
     (hks : mutateSeq ks Q0 = relabel π B') {o : Equiv.Perm (Fin (m + 1))} (ho : InLambda B' o) :
     ∃ zp zm : Fin (m + 1) → ℝ, IsPerronVec B' o sdQ.ρ zp ∧ IsPerronVec B' o sdQ.ρ⁻¹ zm ∧
       zp ≠ 0 ∧ zm ≠ 0 ∧ NormPV B' o zp zm := by
-  obtain ⟨D⟩ := derivedModel_nonempty hskew hup hconn hwild
   obtain ⟨L, hL⟩ := isTransport_of_inLambda' hskew hup hks ho
-  exact D.exists_normPair hskew hup hconn hwild sdQ 0 hL.1
+  exact DerivedModel.exists_normPair hskew hup hconn hwild sdQ 0 hL.1
 
 end QuiverMutation

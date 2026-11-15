@@ -4,6 +4,8 @@ Status: **P** proved (from the axioms listed), **A** axiom (literature), **C** a
 removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 `../writeup/acyclicity.tex`.
 
+**Summary (2026-11-14, later).** The axiom `derivedModel_nonempty` is **removed**. PROOF.md §3–4 is formalized for every section (`GenSection.lean`, `GenPSet.lean`: mesh identity, reachability of sections, frames `SecFrame` = Lemma 3.2(a)–(c), Theorem 2 `axis_chamber`, slice-chamber data, `slice_pset'`, Corollary 2.3, `perron_regular'`), and the walk, the descent and Theorem B′ are ported to it (`WalkT.lean`, `DescentT.lean`, `TheoremBpT.lean`). Now `TF.theoremBp`, `TF.theoremBp_reject`, `corR2`, `exists_normPair'`, `decideMA_iff`, `decideMA'_iff` rest on `speyerThomas` alone and `gstar` on no axiom. Remaining literature axioms (3): `speyerThomas`, `calderoKeller` (only `decideME_iff`, `cor_class`), `clusterModel_exists` (sign-test path: `tauShift`, Theorem B, selection, `chain`). Theorems M and B still take a derived model as a hypothesis.
+
 **Summary (2026-11-13).** Theorem `chain` is now formalized (`chain`, see §8). The axiom `neville_fn` is now a theorem (`SevenCycles.lean`: Seven's chordless-cycle argument with signs, from `speyerThomas` and `igusaSchiffler`), so §7 rests on those two axioms only. The axiom `igusaSchiffler` is now a theorem for `c`-vectors (`seedGram`, `IgusaSchiffler.lean`), so seed orders, Theorem P and §7 rest on `speyerThomas` alone. The axioms `spectralData_nonempty` and `preinj_limit` are now removed: (H5) including strict dominance is a theorem without axioms (`SpectralExists.lean`: Perron–Frobenius, Ringel's grips and cone, A'Campo's bipartite case). Remaining literature axioms (4): `speyerThomas`, `calderoKeller`, `derivedModel_nonempty`, `clusterModel_exists`. **Update (2026-11-14):** Theorem D (`decideMA_iff`, `decideMA'_iff`) no longer uses `derivedModel_nonempty`: it rests on `speyerThomas` alone (and `decideME_iff` on `speyerThomas` + `calderoKeller`), by the combinatorial proof of `docs/combinatorial-M/PROOF.md` (see the section *Combinatorial Theorem M* below). `derivedModel_nonempty` is still used by Theorem B, Theorem M itself, selection and the chain theorem.
 
 **Earlier summary (2026-11-12).** Every numbered result of the original writeup is formalized except the
@@ -23,7 +25,7 @@ scope).
 | `thm:ST` | Speyer–Thomas Thm 1.4 | `speyerThomas` | A |
 | `thm:STrep` (a) | noncrossing exceptional sequence of a seed | not needed: Proposition `seedorder` is proved from `speyerThomas` alone (Igusa–Schiffler for `c`-vectors is the theorem `seedGram`) | — (not needed) |
 | `thm:STrep` (b) | `B^t = C_tᵀB⁰C_t` | `exchange_eq_cT_mul_mul_c` | P |
-| (H1)–(H4) | derived category facts | `DerivedModel` fields, `derivedModel_nonempty` | A |
+| (H1)–(H4) | derived category facts | `DerivedModel` fields; the axiom `derivedModel_nonempty` is removed (2026-11-14), a model only enters through `clusterModel_exists` | A (fields, as hypotheses) |
 | (H5) | spectral facts | `spectralData_nonempty`, `spectral_dominant` (theorems, `SpectralExists.lean`, no axioms) | P |
 | `lem:perron` (a)–(e) | Perron functionals | (a) `ellP_coxeter`, (b) `pF_projClass`, (c) `ellP_yp_pos`, (d) `perron_limit_plus/minus` (via `dominant_limit`), (e) `perron_regular` | P (uses dominance claim) |
 | `lem:tits` | Tits cone lemma | `tits`, `finite_posSys_le`, `simple_system_unique` | P  |
@@ -58,7 +60,7 @@ scope).
 | `prop:signstable` | sign-stable seed order | `DerivedModel.signstable` | P (τ-shift) |
 | `thm:completeness` | Theorem B (wild case; E3 form: some order succeeds) | `DerivedModel.theoremB` | P (literature) |
 | `alg:walk` | the axis walk | `WalkStep` (+ `walkStep_map/lift/neg`), `WalkOK`, `WalkReaches`, `CertifyOK0`; the justification of the stopping rule (beyond the thresholds the verdict is constant) is `certify_stable_big`/`certify_stable_small`; the loop itself is not formalized as a computation | defined / P |
-| `thm:walk` | Theorem B′ | `DerivedModel.theoremBp` (via `walk_conclusion`, `walk_inc_step`/`walk_dec_step`, `walk_inc_reaches`/`walk_dec_reaches`, `standard_axis`, `prop_descent_terminal`) | P (literature, dominance; no τ-shift) |
+| `thm:walk` | Theorem B′ | `TF.theoremBp` (`TheoremBpT.lean`, via `TF.walk_conclusion`, `TF.walk_inc_step`/`walk_dec_step`, `TF.walk_inc_reaches`/`walk_dec_reaches`, `TF.standard_axis`, `TF.prop_descent_terminal`); no derived model | P (ST) |
 
 ## §6 Decidability
 | Label | Statement | Lean | Status |
@@ -67,7 +69,7 @@ scope).
 | `lem:trace` | trace bound | `sum_sq_le_trace` | P |
 | `lem:candidate` | candidate set | `candidate` (seed order ⇒ same Coxeter polynomial and trace bound) | P (ST, IS) |
 | `lem:scale` | scale of the axis | `DerivedModel.scale` (`χ_U(z₊,z₋) = κ₊κ₋χ₀(y⁻,y⁺)`, `|η| = √(|κ|/u(s))`) | P |
-| `lem:gstar` | `g_* > 0` | `DerivedModel.gstar`: for `δ`-good `u` every simple root of the axis chamber has `φ_u`-height `≥ √u min(δ,2) √(νlow(n,T) |ℓ⁺·y⁺|)`, `T = n + n(1+β)ⁿ` (via `heights`, `nuF_transport`, `nu_lower` for the slice quiver, trace bound) | P (literature) |
+| `lem:gstar` | `g_* > 0` | `gstar` (no derived model): for `δ`-good `u` every simple root of the axis chamber has `φ_u`-height `≥ √u min(δ,2) √(νlow(n,T) |ℓ⁺·y⁺|)`, `T = n + n(1+β)ⁿ` (via `TF.heights`, `nuF_transport`, `nu_lower_of` + `pq_ne_zero` for the slice quiver, trace bound) | P (no axioms) |
 | `lem:goods` | good values of `s` | `goods` (log coordinates) | P (no axioms) |
 | `lem:descentbound` | descent bound | `DerivedModel.descentbound` (with an explicit lower bound `h` for the simple-root heights in place of `√u g_*`), via `card_wpos_le`, `descent_steps_le` | P |
 | `lem:window` | certificate window | `window` (+ `window_plus`, `window_minus` refactored out of `certexists`, `certifyAt_transfer`); existence of `m₀`, not its computability | P (dominance) |
@@ -75,7 +77,7 @@ scope).
 | `lem:sizes` | sizes | (a) `companionInv_abs_le`, `companionInv_rowsum_le`, `cox_abs_le`, `cox_rowsum_le`, `cox_eigenvalue_le`, `coxInv_abs_le`; (b) `norm_adjugate_le`, `norm_adjVal_le`; (c) weights of slice quivers via `sum_sq_le_trace` in `wild_small`; (d) not needed | P |
 | `lem:liouville` | Liouville | `liouville`, `liouville_of_root` (root of any monic integer polynomial) | P (no axioms) |
 | `lem:lower` | lower bounds | (a) `rho_sub_one_ge`; (b) not needed (window via Perron functionals, see `caps`); (c) replaced by `K_le`/`K_ge` (scale bound `K_ab` in the order frame); (d) `nu_lower` (normalization-free via the rank-one adjugate, `adjVal_lower`), invariance under slices `nuF_transport` | P |
-| `lem:heights` | heights of simple roots | first part: `DerivedModel.heights`; second part at the midpoint of the standard chamber: `std_height` (with `nu_lower`) | P |
+| `lem:heights` | heights of simple roots | first part: `TF.heights` (`Gstar.lean`, no derived model; `DerivedModel.heights` also kept); second part at the midpoint of the standard chamber: `std_height` (with `nu_lower`) | P |
 | `lem:caps` | uniform caps | **different route** (no descent, walk, `sep` or Cauchy estimate): `wild_small` (`SmallWild.lean`). The standard chamber of the slice quiver is wide (`std_width`, Liouville for `Ψ(W₁-W₂)/Ψ(W₂)`), coordinates of the shifted `c`-vectors are bounded by heights at its midpoint and `K_le` (`wild_coords`), and the window is `M` with `ρ^{2M}κ > ρ²`, `κ = Kg/Kc` (`window_real`, `K_ge`, Bernoulli) | P (literature, dominance) |
 | `thm:explicit` | explicit runtime | operation count of Algorithm 4′: needs a cost model, out of scope; its search-size content is `decideMA'_search_le` (single exponential: `(n+β+2)^{12(n+3)⁶}` quiver–certificate pairs, with a different exponent from the writeup's `8n⁵` operations); the certificate-size consequence is the theorem `smallSeed` with the explicit computable bound `certBound` (much larger than the writeup's) | out of scope / P |
 
@@ -92,9 +94,9 @@ scope).
 | `thm:P` | Theorem P, corollary form: every order making `C_tᵀU₀C_t` unitriangular (in particular every seed order) lies in `Λ(B^t)` | `thmP` (+ `IsChordlessCycle`, `wind`, `InLambda`; `wind_congr`: winding numbers depend only on the relative order of joined vertices; `opos_lt_iff_companion` and `wind_eq_of_companion` = the proof of [Ne, Lemma 4.7]: for joined `v, w`, `v` precedes `w` iff `u_vw ≠ 0`). Total properness itself is not defined; the statement `σ ∈ Λ(B^t)` is what the algorithm uses | P (`speyerThomas` only; `neville_fn` is a theorem, `SevenCycles.lean`) |
 | `cor:Lambda` (1), (2) | `Λ(B) ≠ ∅` for mutation-acyclic `B`; exchanging adjacent unjoined vertices preserves `Λ(B)` | `lambda_nonempty`, `InLambda.swap` (+ `InLambda.of_relabel`) | P (`swap`: no axioms) |
 | `cor:Lambda` (3) | the algorithms may try one order per class | not restated (the algorithms over orders are not formalized as computations); its content is (1), (2), `seedOrder_swap` and, more strongly, `prop:anyclass` below | — |
-| `lem:reject` | at most `n` bad values of `s` at a seed order | `DerivedModel.theoremBp_reject` (+ `BpGood`, `card_nongeneric_le`): for every finite set of positive rationals, at most `n` are bad (descent not terminating, or a terminal basis not walking to a certificate) | P (literature) |
+| `lem:reject` | at most `n` bad values of `s` at a seed order | `TF.theoremBp_reject` (+ `TF.BpGood`, `TF.card_nongeneric_le`): for every finite set of positive rationals, at most `n` are bad (descent not terminating, or a terminal basis not walking to a certificate) | P (ST) |
 | `prop:anyclass` | every order of `Λ(B)` behaves like a seed order | `isTransport_of_inLambda` / `isTransport_of_inLambda'`: every `o ∈ Λ(B')` (`B'` in the mutation class of an acyclic `B`) has transport data `IsTransport B (U(B', o)) L` (via `thmP`, the theorem `fn_wiggle` ([FN, Thm 2.14], proved in `Wiggle.lean` without axioms), and `transport_of_moves`: rotations act by `rot_gram` = [FN, Prop 4.4], exchanges by `IsTransport.swap`); `DerivedModel.anyclass_lambda`: the descent never runs forever for generic `u`; `descOK_of_transport`: it ends obtuse (`DescOK`). The earlier `DerivedModel.anyclass` (orders reached from a seed order by `OrderMove`) is the axiom-light core | P (literature) |
-| `cor:R2` | one-class NO rule | `corR2`: for `o ∈ Λ(B')`, the Coxeter matrix of `U(B', o)` has the characteristic polynomial of `Φ_B`, and for normalized eigenfunctionals `λ±` at most `n` values in any finite set of positive rationals `s` have `¬ DescOK` at `sλ₊ + s⁻¹λ₋`. No Theorem M | P (literature) |
+| `cor:R2` | one-class NO rule | `corR2`: for `o ∈ Λ(B')`, the Coxeter matrix of `U(B', o)` has the characteristic polynomial of `Φ_B`, and for normalized eigenfunctionals `λ±` at most `n` values in any finite set of positive rationals `s` have `¬ DescOK` at `sλ₊ + s⁻¹λ₋`. No Theorem M, no derived model (`TF.transport`, `TF.prop_descent`) | P (ST) |
 
 ## §8 Final remarks
 | Label | Statement | Lean | Status |
@@ -132,7 +134,18 @@ scope).
 | Corollary 2.3 | `p, q ≠ 0` on real roots | `std_nonvanishing`, for a quiver whose standard chamber is an axis chamber (enough for Theorem D) | P (no axioms) |
 | Corollary 2.4 / Lemma heights | heights of simple roots | `std_height_simple` (sign cases of `q(e_k)`; the zero of `f_k` lies outside the walls, which are values of `u` on `T`), `std_height` with `nu_lower_of` | P (no axioms) |
 | assembly for Theorem D | slope reference with axis standard chamber | `slopeRef_exists` (model-free), `axis_of_window`, `wild_small` (`WildSmall.lean`) | P (ST) |
-| Lemma 3.2(a),(b) for all sections, Lemma 3.3, Theorem 2 for every `u ∉ u(T)`, Corollaries 2.1, 2.2 | slice chambers in general | not formalized (not needed for Theorem D; needed to remove the model from Theorem B′ and the walk). `isSection_of_succClosed` (Lemma 3.3) exists | — |
+| Lemma 3.1 | mesh identity | `mesh_proj`, `mesh`, `IsMove.mesh` (`GenSection.lean`) | P (no axioms) |
+| reachability | any two sections are joined by moves `k ↦ k ± e_i` | `exists_move_toward`, `section_induction` | P (no axioms) |
+| Lemma 3.2(a),(b) | every section has a frame: `w ∈ W` with `w e_b` the `χ`-dual basis of the section, Euler Gram matrix of the reflected quiver `secQ B k`; a move at `i` is `w ↦ w s_i` | `SecFrame`, `SecFrame.move`, `secFrame_exists`, `SecFrame.unique`; `SecFrame.sliceChamber` (triangular in the order `secKey`, `secQ B k` mutation equivalent to `B` by sink/source mutations: `IsMove.secQ_mutate`, `secQ_mutEquiv`) | P (no axioms) |
+| Lemma 3.2(c) | `γ_a = x_a − Σ_{a→b} b x_b = −Φx_a + Σ_{b→a} b Φx_b` | `SecFrame.gamma_eq`, `SecFrame.gamma_eq'` | P (no axioms) |
+| Corollary 1.2 | `u` decreases along every arrow of `T` | `tu_arrow` | P (no axioms) |
+| Lemma 3.3 | successor-closed tails are sections | `isSection_of_succClosed`, `exists_section_of_tail` | P (no axioms) |
+| Theorem 2 | for `u ∉ u(T)`: `φ_u > 0` on the frame of `{u(X) < u}`, so its chamber is that slice chamber | `SecFrame.ends`, `SecFrame.phi_pos`, `exists_section_of_u`, `axis_chamber`, `posSys_eq_wPos_of_pos` | P (no axioms) |
+| Corollary 2.1 | genericity, finite inversion sets | `phiU_generic'`, `invSet_phiU_finite'` (`DescentT.lean`) | P (no axioms) |
+| Corollary 2.2 | coinciding walls | the flip structure: `SecFrame.move_gamma` (the crossed root is `∓[x]`), `TF.level_slice`, `TF.pset_flip` | P (no axioms) |
+| Corollary 2.3 | `p, q ≠ 0` on real roots | `pq_ne_zero` (general) | P (no axioms) |
+| Proposition `slice` (model-free) | positive system of a slice chamber | `slice_pset'` (`PSetT`), via `SecFrame.tclass_mem` (anchored at an axis chamber) and `SecFrame.nonT_mem` (anchored at `Δ⁺`); `tclass_inj`; preprojective positivity `TF.tclass_nonneg'` | P (no axioms) |
+| Lemma `perron`(e) / dlPT | `p < 0 < q` on positive real roots outside `±T` | `perron_regular'` (generic values of `u` are dense: `exists_generic_between`) | P (no axioms) |
 
 ## Former axioms now proved
 * `finiteType_weights` (FZ/BR/FST weights `≤ 2`): `weights_le_two_of_psd` (2026-11-12), by Cauchy–Schwarz on the `c`-vectors at a

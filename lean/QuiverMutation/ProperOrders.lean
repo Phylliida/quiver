@@ -1,4 +1,5 @@
 import QuiverMutation.SevenCycles
+import QuiverMutation.DescentT
 
 /-!
 # Proper cyclic orders (writeup §7: Theorem P, Corollary `Lambda`, Proposition `anyclass`)
@@ -174,9 +175,9 @@ lemma colMat_neg_comp {n : ℕ} (Γ : Fin n → Vec n) (σ : Equiv.Perm (Fin n))
 lemma gram_neg {n : ℕ} (U C : Mat n) : (-C)ᵀ * U * (-C) = Cᵀ * U * C := by
   simp [Matrix.transpose_neg]
 
-namespace DerivedModel
+section AnyClass
 
-variable {m : ℕ} {B : Mat (m + 1)} (D : DerivedModel B)
+variable {m : ℕ} {B : Mat (m + 1)}
 
 /-- **Proposition `anyclass`**: for a seed of a connected wild acyclic `B`, every order of
 `Λ(B^t)` has transport data, so the descent there never runs forever for generic `u`. -/
@@ -184,7 +185,7 @@ theorem anyclass_lambda (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsCo
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin (m + 1)) (ks : List (Fin (m + 1)))
     (o : Equiv.Perm (Fin (m + 1))) (ho : InLambda (seedOf B ks).B o) :
     ∃ L' : Mat (m + 1), IsTransport B (companionAt (seedOf B ks).B o) L' ∧
-      ∀ (ψ : Fin (m + 1) → ℝ) (η u : ℝ), 0 < η → 0 < u → (∀ x, D.uT sd x ≠ u) →
+      ∀ (ψ : Fin (m + 1) → ℝ) (η u : ℝ), 0 < η → 0 < u → (∀ x, tu sd x ≠ u) →
         (∀ v : Vec (m + 1), ev ψ v = η * ev (phiU sd u) (L' *ᵥ v)) →
         ∀ chain : ℕ → (Fin (m + 1) → Vec (m + 1)), chain 0 = (fun a => normPos ψ (simple a)) →
           ¬ ∀ k, DStep (companionAt (seedOf B ks).B o + (companionAt (seedOf B ks).B o)ᵀ) ψ
@@ -192,7 +193,7 @@ theorem anyclass_lambda (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsCo
   obtain ⟨L', hL'⟩ := isTransport_of_inLambda hskew hup ks o ho
   refine ⟨L', hL', fun ψ η u hη hu hgen hψ => ?_⟩
   obtain ⟨hgram', hroots, hgenL⟩ := hL'
-  exact (D.prop_descent hskew hup hconn hwild sd i0 hgram' (companion_isUnitri _) hroots hgenL
+  exact (TF.prop_descent hskew hup hconn hwild sd i0 hgram' (companion_isUnitri _) hroots hgenL
     hη hu hgen hψ).1
 
 /-- The descent ends obtuse at a transported order, for generic `u` (both signs of `η`). -/
@@ -200,7 +201,7 @@ lemma descOK_of_transport (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : Is
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin (m + 1)) {B' L : Mat (m + 1)}
     {o : Equiv.Perm (Fin (m + 1))} (hL : IsTransport B (companionAt B' o) L)
     {ψ : Fin (m + 1) → ℝ} {η u : ℝ} (hη : η ≠ 0) (hu : 0 < u)
-    (hgen : ∀ x, D.uT sd x ≠ u) (hψ : ∀ v : Vec (m + 1), ev ψ v = η * ev (phiU sd u) (L *ᵥ v)) :
+    (hgen : ∀ x, tu sd x ≠ u) (hψ : ∀ v : Vec (m + 1), ev ψ v = η * ev (phiU sd u) (L *ᵥ v)) :
     DescOK (companionAt B' o) ψ := by
   obtain ⟨hgram, hroots, hgenL⟩ := hL
   have hUu : IsUnitri (companionAt B' o) := companion_isUnitri _
@@ -210,10 +211,10 @@ lemma descOK_of_transport (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : Is
       intro v; rw [ev_neg_fun, hψ]; ring
     have hη' : 0 < -η := by linarith
     obtain ⟨hterm, hobt⟩ :=
-      D.prop_descent hskew hup hconn hwild sd i0 hgram hUu hroots hgenL hη' hu hgen hψ'
+      TF.prop_descent hskew hup hconn hwild sd i0 hgram hUu hroots hgenL hη' hu hgen hψ'
     have hψe : ∀ a, ev ψ (simple a) ≠ 0 := by
       intro a; rw [hψ]
-      exact mul_ne_zero hη (D.phiU_generic hskew hup hconn hwild sd hu i0 hgen _ (hroots a))
+      exact mul_ne_zero hη (phiU_generic' hskew hup hconn hwild sd hu hgen _ (hroots a))
     have hΓ0 : (fun a => -normPos ψ (simple a)) = fun a => normPos (-ψ) (simple a) := by
       funext a
       unfold normPos
@@ -240,12 +241,12 @@ lemma descOK_of_transport (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : Is
       rw [colMat_neg_comp, gram_neg] at h1 h2
       exact ⟨σ, h1, h2⟩
   · obtain ⟨hterm, hobt⟩ :=
-      D.prop_descent hskew hup hconn hwild sd i0 hgram hUu hroots hgenL hpos hu hgen hψ
+      TF.prop_descent hskew hup hconn hwild sd i0 hgram hUu hroots hgenL hpos hu hgen hψ
     refine ⟨hterm, fun Γ hreach hΓterm => ?_⟩
     obtain ⟨σ, h1, h2, -⟩ := hobt Γ hreach hΓterm
     exact ⟨σ, h1, h2⟩
 
-end DerivedModel
+end AnyClass
 
 open Classical in
 /-- **Corollary `R2`** (one-class NO rule). Let `B'` be in the mutation class of a connected wild
@@ -270,7 +271,6 @@ theorem corR2 {m : ℕ} {B B' : Mat (m + 1)} (hskew0 : IsSkew B) (hup0 : UpperLa
           (S.filter fun s : ℚ => ¬ DescOK (companionAt B' o) ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm)).card
             ≤ m + 1 := by
   obtain ⟨L, hL⟩ := isTransport_of_inLambda' hskew0 hup0 hks ho
-  obtain ⟨D⟩ := derivedModel_nonempty hskew0 hup0 hconn0 hwild0
   have hUunit : IsUnitri (companionAt B' o) := companion_isUnitri _
   have hgram := hL.1
   have hcox : coxeter B * L = L * reflProd (companionAt B' o + (companionAt B' o)ᵀ) simple := by
@@ -280,7 +280,7 @@ theorem corR2 {m : ℕ} {B B' : Mat (m + 1)} (hskew0 : IsSkew B) (hup0 : UpperLa
   have hdetL := det_isUnit_of_gram (companion_isUnitri _) hUunit hgram
   refine ⟨(charpoly_eq_of_conj hdetL hcox).symm, fun lp lm x0 hlp hlm hx0 hpos S hSpos => ?_⟩
   obtain ⟨κp, κm, hκ, hlp', hlm'⟩ :=
-    D.transport hskew0 hup0 hconn0 hwild0 sd0 0 hgram hUunit hcox hlp hlm hx0 hpos
+    TF.transport hskew0 hup0 hconn0 hwild0 sd0 0 hgram hUunit hcox hlp hlm hx0 hpos
   have hκp : κp ≠ 0 := fun h => by rw [h, zero_mul] at hκ; exact lt_irrefl _ hκ
   set A := -κm / κp
   have hA : 0 < A := by
@@ -288,7 +288,7 @@ theorem corR2 {m : ℕ} {B B' : Mat (m + 1)} (hskew0 : IsSkew B) (hup0 : UpperLa
     rcases lt_or_gt_of_ne hκp with h | h
     · right; exact ⟨by nlinarith, h⟩
     · left; exact ⟨by nlinarith, h⟩
-  have hgood : ∀ s ∈ S, (∀ x : ℤ × Fin (m + 1), D.uT sd0 x ≠ A / ((s : ℝ) ^ 2)) →
+  have hgood : ∀ s ∈ S, (∀ x : ℤ × Fin (m + 1), tu sd0 x ≠ A / ((s : ℝ) ^ 2)) →
       DescOK (companionAt B' o) ((s : ℝ) • lp + (s : ℝ)⁻¹ • lm) := by
     intro s hsS hsgen
     have hs0 : (0 : ℝ) < s := by exact_mod_cast hSpos s hsS
@@ -296,11 +296,11 @@ theorem corR2 {m : ℕ} {B B' : Mat (m + 1)} (hskew0 : IsSkew B) (hup0 : UpperLa
     have huA : -κm / (κp * (s : ℝ) ^ 2) = A / (s : ℝ) ^ 2 := by
       simp only [A]; field_simp
     rw [huA] at hu hψ
-    refine D.descOK_of_transport hskew0 hup0 hconn0 hwild0 sd0 0 hL
+    refine descOK_of_transport hskew0 hup0 hconn0 hwild0 sd0 0 hL
       (mul_ne_zero hs0.ne' hκp) hu hsgen (fun v => ?_)
     rw [ev_eq_dotProduct, ev_eq_dotProduct, hψ, toReal_mulVec]
   classical
-  refine le_trans (Finset.card_le_card ?_) (D.card_nongeneric_le hskew0 hup0 sd0 hA S hSpos)
+  refine le_trans (Finset.card_le_card ?_) (TF.card_nongeneric_le hskew0 hup0 sd0 hA S hSpos)
   intro s hs
   simp only [Finset.mem_filter] at hs ⊢
   refine ⟨hs.1, ?_⟩

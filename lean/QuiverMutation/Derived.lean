@@ -8,8 +8,10 @@ The representation theory used by the writeup is packaged as a structure `Derive
 indecomposable objects up to isomorphism, with classes in `K₀ = ℤⁿ`, the shift `[1]`, the
 Auslander–Reiten translation `τ`, and `hom X Y = dim Hom(X, Y)`. Each field is a standard fact about
 the bounded derived category of a connected wild path algebra, with the source given in its
-docstring. The axiom `derivedModel_nonempty` asserts that such a model exists. It is true because
-`D^b(mod kQ₀)` itself is one.
+docstring. A model exists because `D^b(mod kQ₀)` itself is one; no axiom asserts this on its own any
+more. Theorem B′, Theorem D, Corollary `R2` and Lemma `gstar` are proved without a derived model
+(`GenSection.lean`, `GenPSet.lean`, `WalkT.lean`, `DescentT.lean`, `TheoremBpT.lean`); a model
+still enters through `clusterModel_exists` (`ClusterCat.lean`) on the sign-test path.
 
 The transjective component is indexed concretely by `ℤ × Fin n`: `tobj (m, i) = τ^m P_i`, with class
 `Φ^m [P_i]`. Its Auslander–Reiten quiver `ℤQ₀ᵒᵖ` is the concrete relation `TArrow`: for each arrow
@@ -180,10 +182,5 @@ structure DerivedModel (B : Mat n) where
             (∀ x : ℤ × Fin n, R ≠ (tau ^ x.1) (P x.2)) ∧
             (∀ x : ℤ × Fin n, R ≠ sh ((tau ^ x.1) (P x.2)))) ∨
          (∃ x : ℤ × Fin n, k x.2 < x.1 ∧ β = -cls ((tau ^ x.1) (P x.2))))
-
-/-- **The derived category exists** (it is `D^b(mod kQ₀)` for any algebraically closed field `k`).
-Every field of `DerivedModel` is a published theorem about it, see the field docstrings. -/
-axiom derivedModel_nonempty {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hconn : IsConnected B) (hwild : IsWild B) : Nonempty (DerivedModel B)
 
 end QuiverMutation

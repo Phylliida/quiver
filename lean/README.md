@@ -23,7 +23,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
-| `decideMA`, `decideMA_iff` | Theorem D (decidability) | literature only: `speyerThomas`, `derivedModel_nonempty` |
+| `decideMA`, `decideMA_iff`, `decideMA'_iff` | Theorem D (decidability; `decideMA'` searches a single-exponential box) | `speyerThomas` |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
@@ -34,20 +34,24 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
 | `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature (incl. `clusterModel_exists`, through `tauShift`) |
-| `DerivedModel.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized) | literature only (`derivedModel_nonempty`, `speyerThomas`) |
+| `TF.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized), without a derived model (`TheoremBpT.lean`) | `speyerThomas` |
+| `arrow_ineq` | `docs/combinatorial-M/PROOF.md` Theorem 1: `r_k < r_l < ρ² r_k` on every arrow (`ArrowIneq.lean`) | none |
+| `secFrame_exists`, `SecFrame.sliceChamber` | PROOF.md Lemma 3.2: every section has a frame `w ∈ W` (dual basis), with the Euler matrix of a reflected quiver mutation equivalent to `Q₀` (`GenSection.lean`) | none |
+| `axis_chamber` | PROOF.md Theorem 2: for generic `u`, the chamber of `φ_u` is the slice chamber of `{u(X) < u}` | none |
+| `slice_pset'`, `posSys_phiU'`, `pq_ne_zero`, `perron_regular'` | Proposition `slice` / Lemma `axis`(b) without Kac's theorem; Corollary 2.3; `p < 0 < q` off `±T` (replaces de la Peña–Takane) (`GenPSet.lean`) | none |
 | `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists`, `speyerThomas` |
 | `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic | the axioms of `decideMA_iff` and `calderoKeller` |
-| `smallSeed`, `DerivedModel.wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | literature only (wild case: `derivedModel_nonempty`, `speyerThomas`; finite type: no axiom beyond `seedOrder`, via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
+| `smallSeed`, `wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | `speyerThomas` (wild case via the combinatorial standard chamber, `StdChamber.lean`; finite type via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
 | `spectralData_nonempty`, `spectral_dominant` | (H5): simple, strictly dominant `ρ > 1` with positive eigenvectors (were axioms; Ringel 1994 + A'Campo, `SpectralExists.lean`) | none |
 | `perron_frobenius` | Perron–Frobenius for primitive nonnegative real matrices | none |
 | `Grip.primitive`, `Grip.nonneg_M` | Ringel's Propositions 2–3: `Φ⁻¹` is nonnegative and primitive in the grip basis | none |
 | `exists_grip`, `makeSource`, `wild_deg3` | Ringel's Lemma 1 / Proposition 1 (grips after changes of orientation) | none |
 | `specOut_bipartite` | A'Campo: the bipartite case | none |
-| `DerivedModel.gstar` | Lemma `gstar` (explicit) | literature |
+| `gstar` | Lemma `gstar` (explicit), without a derived model | none |
 | `gset` | Lemma `gset` (which exponents certify) | none |
 | `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`) |
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
-| `DerivedModel.theoremBp_reject` | Lemma `reject` | literature |
+| `TF.theoremBp_reject` | Lemma `reject` | `speyerThomas` |
 | `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
 | `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | `speyerThomas` |
 | `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `speyerThomas` (`swap`: none) |
