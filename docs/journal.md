@@ -1756,3 +1756,45 @@ Proof sketch (all steps checked once; needs careful write-up):
 - 2026-11-14: SlopeRef D-free (slopeRef_exists: speyerThomas only); NuBound split (nu_lower_of core). Now rewriting StdChamber Std section D-free with tu + phi_simple_ends + std_sign + Cor 2.3 + heights.
 - 2026-11-14: StdChamber D-free part compiles (tu, phi_simple_ends, std_sign, std_nonvanishing (Cor 2.3), std_height_simple, std_height). Now SmallWild: drop DerivedModel ns, wild_coords via new lemmas, wild_small via slopeRef_exists' + axis_of_window.
 - 2026-11-14: MILESTONE: decideMA_iff, decideMA'_iff, wild_small, slopeRef_exists depend only on speyerThomas (derivedModel_nonempty removed from Theorem D). decideME_iff: calderoKeller + speyerThomas. Files: ArrowIneq, StdChamber (tu, phi_simple_ends, std_sign, std_nonvanishing, std_height_simple), NuBound (nu_lower_of), SlopeRef (upper_of_sorted via arrow_ineq; imports PrefixFrame/ReflClass instead of ChainCore), CoxConj (rootQ moved), SmallWild (wild_coords D-free), WildSmall (new: slopeRef_exists', axis_of_window, wild_small), SmallSeed/DecideExp rewired, ChainFull import.
+- 2026-11-14 USER: which axioms now? Checking all axiom decls + #print axioms on main theorems.
+- 2026-11-14 USER: estimate work to remove calderoKeller, derivedModel_nonempty, clusterModel_exists. Checking corR2/gstar/theoremBp D-uses.
+- 2026-11-14 PLAN (agreed with user, before /compact): remove non-speyerThomas axioms.
+  STATE: decideMA_iff/decideMA'_iff: speyerThomas only (commit e50244c, 2b4e232). decideME_iff: + calderoKeller.
+    derivedModel_nonempty used only by: TheoremBp.theoremBp/theoremBp_reject (D.slicechamber, exists_generic_s, walk_conclusion,
+    prop_descent(_terminal), posSys_phiU_pset, phiU_generic, transport), ProperOrders.corR2 (prop_descent, transport, phiU_generic,
+    descOK_of_transport, card_nongeneric_le), Gstar.gstar (slicechamber, heights), ChainFull.exists_normPair' (not on chain's path).
+    clusterModel_exists: tauShift, signstable, select_exists'/perronNO' (+minus), chain, theoremB.
+  STEP 1 (derivedModel_nonempty): formalize rest of docs/combinatorial-M/PROOF.md §3-4: general sections (IsSection, TArrow in Derived.lean;
+    isSection_of_succClosed exists), Lemma 3.2 (sink move: Φ⁻¹x_k = Σ b x_l - x_k via mesh Lemma 3.1; dual basis γ'_k=-γ_k, γ'_l=γ_l+b γ_k = s_{γ_k}Γ;
+    Gram = BGP reflection at sink — write out 3.2(b)), Theorem 2 for every generic u (f_k affine ≥0 at A_k,B_k using 3.2(c)), Cor 2.1/2.2/2.4,
+    then D-free slicechamber/posSys/phiU_generic/heights, re-prove prop_descent, walk lemmas, theoremBp, corR2, gstar.
+    Reuse: StdChamber (tu, phi_simple_ends = projective-section case), ArrowIneq (arrow_ineq), CoxConj/PrefixFrame frames, SlopeRef.
+  STEP 2 (calderoKeller): decideME via certificates relative to a FIXED acyclic representative: bounded # source steps to slope reference
+    (Perron ratio bound + rho_sub_one_ge), c-vector transport seedframe_prefix (ChainCore), BFS for finite/affine; doubly-exp bound OK.
+  STEP 3 (optional): numerics for combinatorial τ-shift (cyclic rotation of reflection factorization applies Φ⁻¹ per vector; sign conditions are the obstacle).
+  Import-cycle notes: SlopeRef must not import ChainCore; SevenCycles imports SmallSeed; WildSmall imports SlopeRef.
+- 2026-11-14 (post-compact) STEP 1 start: reading TheoremBp.lean, Gstar.lean, ProperOrders corR2 and the D-lemmas they use (slicechamber, posSys_phiU_pset, phiU_generic, prop_descent, walk_conclusion, heights, transport) to design D-free general-section layer.
+- 2026-11-14 STEP 1 DESIGN (D-free general sections, Lean conventions: x^k_a = tclass B (k a) a, S'_k = {x | x.1 ≤ k x.2}):
+  (L1) mesh: tclass (m+1) i + tclass m i = Σ_{B l i>0} B l i • tclass (m+1) l + Σ_{B i j>0} B i j • tclass m j.
+  (L2) moves: k ↦ k ± e_i, both sections. Then new x'_i = Σ_a c_a x_a - x_i (c_a = |B i a|) in BOTH directions (mesh).
+       Reachability: any two sections connected by moves (measure Σ|k_a-k*_a|; A = argmax d, pick sink of Q_k|A by lex (k_a,a)).
+  (L3) IH(k): ∃ w ∈ W, χ(x^k_a, w e_b) = δ_ab ∧ χ(w e_a, w e_b) = E_k a b, where Q_k: a→b iff (B a b>0 ∧ k_a=k_b) ∨ (B b a>0 ∧ k_b=k_a+1),
+       E_k = I - (arrows of Q_k). Step: w' = w s_i (w s_i e_b = γ_b + c_b γ_i, γ'_i = -γ_i) — no Gram calc needed for duality;
+       Gram step: i is source (adding) / sink (removing) of Q_k, BGP reversal formula. Base k=0: w=1 (χ(p_a,e_b)=δ), E_0 = companion.
+  (L4) from IH: γ_a = Σ_b E_k a b x_b = x_a - Σ_{a→b} c x_b; γ_a = -Φx_a + Σ_{b→a} c Φx_b (pair with γ_c using χ(γ,Φx)=-χ(x,γ)).
+       Slice chamber: order σ by lex (k_a, a); quiver mutation-equivalent via source/sink mutations.
+  (L5) Theorem 2: generic u, k_u: f_a(t)=φ_t(γ_a) affine, f_a(A_a)≥0, f_a(ρ²A_a)≥0, not both 0 ⇒ φ_u>0 on Γ_{k_u} ⇒ PosSys φ_u = WPos w_{k_u}.
+  (L6) tclass injective (generic u separates tu values; equal tu ⇒ both in section k_u, dual basis contradiction).
+  (L7) PSetT S' := {tclass x : x∈S'} ∪ (Δ⁺ \ ±T) ∪ {-tclass x : x∉S'}. Part2 (non-T part of WPos w_k constant) anchored at k=0,
+       Part1 (tclass x ∈ WPos w_k ↔ x ∈ S'_k) anchored at k_u via Thm 2; both propagate along moves (flip at source: γ_i = -tclass(Φx_i)).
+       ⇒ slice_pset' D-free, preprojective positivity D-free, perron_regular' (density of generic u + Cor 2.3).
+  Then port Walk/Intermediate/Slices/DescentSeed/Genericity/Q1Axis/TheoremBp/corR2/gstar to tu/tclass/PSetT (drop D).
+- 2026-11-14: GenSection.lean part A compiles (companion_eq_pos, tclass_succ, mesh_proj, mesh, IsMove(+symm, levels, mesh)). Next: secQ/secE/SecFrame, frame_zero, frame_move, exists_move_toward, secFrame_exists.
+- 2026-11-14: GenSection frames compile (secQ, secE, SecFrame, secFrame_zero, IsMove.euler, SecFrame.move). Next: exists_move_toward (reachability), section_induction, secFrame_exists.
+- 2026-11-14: GenSection: exists_move_toward, section_induction, secFrame_exists (Lemma 3.2(a),(b) all sections) compile. Next: nondegeneracy, Lemma 3.2(c) formulas, tu_arrow (D-free), frame f-values, Theorem 2 (phi_frame_pos, PosSys = WPos).
+- 2026-11-14: GenSection: gamma_eq/gamma_eq' (3.2(c)), nondegeneracy, tu_eq/tu_shift/tu_succ/ev_phiU_tclass/tlevel_lt/gt, tu_arrow (Cor 1.2) compile. Next: secQ_arrow, frame_ends, phi_frame_pos, posSys_eq_wPos_of_pos, exists_section_of_generic (Theorem 2).
+- 2026-11-14: GenSection: secQ_skew, secQ_arrow, exists_nbr, SecFrame.ends, SecFrame.phi_pos (Theorem 2), posSys_eq_wPos_of_pos compile. Next: exists_section_of_generic/axis_chamber, mutate_sinkSource, secQ mutation-equivalent, topological σ, SecFrame.sliceChamber.
+- 2026-11-14: GenSection: exists_section_of_u, axis_chamber (Thm 2 packaged), mutate_sinkSource, IsMove.secQ_mutate, secQ_mutEquiv compile. Next: topological sort σ, SecFrame.sliceChamber (IsSliceChamber), then PSet layer (tclass inj, Part1/Part2, slice_pset').
+- 2026-11-14: GenSection: secKey, secKey_lt_of_secQ, SecFrame.sliceChamber (IsSliceChamber + quiverOfGram = relabel σ secQ) compile. GenSection DONE (Lemma 3.1, 3.2 all sections, Thm 2). Next file GenPSet.lean: SecFrame.unique, flip at moves (γ_i = -Φx_i at add, x_i at remove), finite_tu_Icc, exists_generic dense, tclass_inj, Part1/Part2, PSetT, slice_pset', posSys_phiU', nonvanishing (Cor 2.3), perron_regular'.
+- 2026-11-14 MILESTONE: GenPSet.lean compiles; secFrame_exists, sliceChamber, axis_chamber, slice_pset', posSys_phiU', pq_ne_zero, perron_regular', tclass_inj all axiom-free (PROOF.md §3-4 core). Next: commit; then port Walk/Intermediate/Slices/DescentSeed/Genericity/Q1Axis/TheoremBp to tu/tclass/PSetT.
+- 2026-11-14: porting Walk.lean -> WalkT.lean (namespace QuiverMutation.TF) by script: D.uT->tu, D.cls (D.tobj x)->tclass B x.1 x.2, D.PSet->PSetT B; manual: level_slice (exists_section_of_tail+tu_arrow+secFrame+slice_pset'), pset_standard (slice_pset' k=0), regular case -> perron_regular'.
