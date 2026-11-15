@@ -113,3 +113,6 @@ import QuiverMutation.DecideExp
 import QuiverMutation.ArrowIneq
 import QuiverMutation.GenSection
 import QuiverMutation.GenPSet
+import QuiverMutation.WalkT
+import QuiverMutation.DescentT
+import QuiverMutation.TheoremBpT
