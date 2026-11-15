@@ -29,11 +29,11 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
 | `Kac.realRoot_sign`, `realRoot_nonneg_or_nonpos` | Kac's theorem: real roots are positive or negative (was an axiom) | none |
 | `theoremA` | Theorem A, algorithmic form | `speyerThomas` |
-| `cor_class` | Corollary `class`, with the Caldero–Keller theorem as a hypothesis (`CalderoKeller n`, a `Prop`) | none |
-| `DerivedModel.theoremM` | Theorem M | model fields only |
+| `cor_class'` | Corollary `class` (its content is the Caldero–Keller theorem) | `calderoKeller` |
+| `tu_arrow`; `theoremM'` | Theorem M: the arrow version (all the algorithms use) without axioms; the Hom version in the derived model of `clusterModel_exists` | none; `clusterModel_exists` |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
-| `DerivedModel.theoremB` | Theorem B (erratum E3 form) | literature (incl. `clusterModel_exists`, through `tauShift`) |
+| `theoremB'` | Theorem B (erratum E3 form) | `speyerThomas`, `clusterModel_exists` (through `tauShift`) |
 | `TF.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized), without a derived model (`TheoremBpT.lean`) | `speyerThomas` |
 | `arrow_ineq` | `docs/combinatorial-M/PROOF.md` Theorem 1: `r_k < r_l < ρ² r_k` on every arrow (`ArrowIneq.lean`) | none |
 | `secFrame_exists`, `SecFrame.sliceChamber` | PROOF.md Lemma 3.2: every section has a frame `w ∈ W` (dual basis), with the Euler matrix of a reflected quiver mutation equivalent to `Q₀` (`GenSection.lean`) | none |
@@ -52,7 +52,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`) |
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
 | `TF.theoremBp_reject` | Lemma `reject` | `speyerThomas` |
-| `DerivedModel.anyclass` | Proposition `anyclass`, relative to a seed order | literature |
+| `TF.anyclass` | Proposition `anyclass`, relative to a seed order, without a derived model (`PortsT.lean`) | `speyerThomas` |
 | `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | `speyerThomas` |
 | `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `speyerThomas` (`swap`: none) |
 | `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature |
@@ -60,9 +60,9 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
 | `perron_rule`, `perron_unique`, `IsPerronVec.rotO` | Lemmas `zflip`, `perronrule` (§8) | none |
 | `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
-| `DerivedModel.lemR1` | Lemma `R1` (obtuse ends are slice chambers) | literature |
+| `TF.lemR1`, `TF.generic_of_obtuse`, `TF.depth_order` | Lemma `R1` (obtuse ends are slice chambers), the depth order, without a derived model (`PortsT.lean`) | none |
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
-| `DerivedModel.select_pass`, `select_unique` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | literature, with a `ClusterModel` hypothesis (Lemma D), no Theorem M |
+| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | `speyerThomas`, `clusterModel_exists` (Lemma D) |
 | `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`), no Theorem M |
 | `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`), Theorem M |
 | `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | literature (models), Theorem M |
