@@ -424,7 +424,7 @@ theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled
     rw [seedOf_B, seedOf_B, mutateSeq_append, mutateSeq_srcRep hskew hup]
   -- classes of the deep summands
   have hdv : ∀ c, dvec B0 pM c = -D.cls ((D.tauC)^[M] (T.1 c)) := fun c => by
-    rw [C.lemmaD, hTM]
+    rw [C.lemmaD hskew hup, hTM]
   have htr : ∀ c y, T.1 c = D.cT y →
       dvec B0 pM c = D.cls (D.tobj (y.1 + M - 1, y.2)) := by
     intro c y hy

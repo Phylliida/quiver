@@ -62,7 +62,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
 | `TF.lemR1`, `TF.generic_of_obtuse`, `TF.depth_order` | Lemma `R1` (obtuse ends are slice chambers), the depth order, without a derived model (`PortsT.lean`) | none |
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
-| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | `speyerThomas`, `clusterModel_exists` (Lemma D) |
+| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | `speyerThomas`, `fuKeller_gvec_mutation`, `clusterModel_exists` (Lemma D) |
 | `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`), no Theorem M |
 | `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`), Theorem M |
 | `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | literature (models), Theorem M |
@@ -87,7 +87,8 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 * `GMat.lean`: `G`-matrices (NZ recursion), [NZ, Thm 1.2], the dual basis of the `c`-vectors.
 * `FuKeller.lean`: `g`-vectors and the dual basis of the `c`-vectors.
 * `ClusterMut.lean`, `ClusterRound.lean`, `ClusterStab.lean`, `TauShift.lean`: mutation of cluster-tilting objects, the source round (APR), stabilization of `Φ^m C`, Lemma `tau-shift`.
-* `ClusterCat.lean`: the cluster category (lifts, `Ext¹_C`, cluster-tilting objects, mutation), the structure `ClusterModel` (incl. Lemma D) and the axiom `clusterModel_exists`.
+* `ClusterCat.lean`: the cluster category (lifts, `Ext¹_C`, cluster-tilting objects, mutation), index data `IndexData` (Palu, Dehy–Keller Thm 3.1, BIRS), the structure `ClusterModel` and the axiom `clusterModel_exists`.
+* `ClusterAlg.lean`, `ClusterDegree.lean`: the concrete cluster algebra with principal coefficients, `g`-vectors [FZ IV, Def 7.10], their uniqueness at the initial seed, and the degree computation (`g`-vectors along sign-coherent paths are the columns of `gmat`). `Axioms/FuKeller.lean`: the axiom `fuKeller_gvec_mutation` (Fu–Keller Thm 6.3(e)). `NegPattern.lean`, `FKChain.lean`: the pattern of `-B⁰` and the backward chain. `ClusterIndex.lean`: **Lemma D is a theorem** (`ClusterModel.lemmaD`).
 * `SelectExists.lean`: Theorem `select` (existence, via re-rooting by sink rounds) and Corollary `perronNO`.
 * `SelectPass.lean`: Lemma `seedframe` (⇐), Theorem `select` (passing ⇒ one-signed, uniqueness).
 * `PerronFlip.lean`: Lemmas `zflip` and `perronrule` (Perron vectors under flips, the Perron rule).

@@ -1,4 +1,4 @@
-import QuiverMutation.ClusterCat
+import QuiverMutation.ClusterIndex
 import QuiverMutation.AnyClass
 import QuiverMutation.PerronFlip
 
@@ -420,7 +420,7 @@ theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
     have hpos : 0 < ev (pF sd) (dvec B0 ks (ℓ a)) := by
       set T := (ctOf C.complement ks).1 (ℓ a) with hTdef
       have hfd : D.IsFD T := ctOf_fd C ks (ℓ a)
-      rw [C.lemmaD, ev_neg, neg_pos]
+      rw [C.lemmaD hskew hup, ev_neg, neg_pos]
       by_cases hT : ∃ x, T = D.tobj x
       · exfalso
         obtain ⟨x, hx⟩ := hT
@@ -431,7 +431,7 @@ theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
             exact D.tobj_ne_sh_tobj x (0, i) (by rw [hi]; simp [tobj])
         have hx1 := D.tobj_mod_le (hx ▸ hmod)
         have hda : d a = -(g' • D.cls (D.tobj (-(m : ℤ) + x.1, x.2))) := by
-          rw [hdseed a, C.lemmaD, ← hTdef, hx, D.cls_tobj hskew hup, D.cls_tobj hskew hup,
+          rw [hdseed a, C.lemmaD hskew hup, ← hTdef, hx, D.cls_tobj hskew hup, D.cls_tobj hskew hup,
             mulVec_neg, coxPow_mulVec_tclass, smul_neg]
         obtain ⟨h1, h2⟩ := hmdepth a (-(m : ℤ) + x.1, x.2) (by simp only; omega)
         rcases hg' with h | h <;> rw [h] at hda <;> simp only [one_smul, neg_smul, neg_neg] at hda

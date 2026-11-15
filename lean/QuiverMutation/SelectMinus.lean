@@ -408,13 +408,13 @@ theorem select_pass_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperL
       have hdepth : ∀ x : ℤ × Fin n, 0 ≤ x.1 → T ≠ D.sh (D.tobj x) := by
         intro x hx0 hx
         have hda : d a = g' • D.cls (D.tobj ((m : ℤ) + x.1, x.2)) := by
-          rw [hdseed a, C.lemmaD, ← hTdef, hx, D.cls_sh, neg_neg, D.cls_tobj hskew hup,
+          rw [hdseed a, C.lemmaD hskew hup, ← hTdef, hx, D.cls_sh, neg_neg, D.cls_tobj hskew hup,
             D.cls_tobj hskew hup, coxPow_mulVec_tclass]
         obtain ⟨h1, h2⟩ := hmdepth a ((m : ℤ) + x.1, x.2) (by simp only; omega)
         rcases hg' with h | h <;> rw [h] at hda <;> simp only [one_smul, neg_smul] at hda
         · exact h1 hda
         · exact h2 hda
-      rw [C.lemmaD, ev_neg, neg_lt_zero]
+      rw [C.lemmaD hskew hup, ev_neg, neg_lt_zero]
       rcases hfd with hmod | ⟨i, hi⟩
       · by_cases htr : ∃ x, T = D.tobj x
         · obtain ⟨x, hx⟩ := htr

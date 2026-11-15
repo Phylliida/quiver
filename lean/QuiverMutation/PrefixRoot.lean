@@ -189,7 +189,7 @@ theorem ctOf_srcPrefix (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabe
       if (a : ℕ) < j then D.sh (D.tau (D.P a)) else D.sh (D.P a) := by
   have hdual := (srcPrefix_inv hskew hup j hj).2.2
   have hcls : D.cls ((ctOf C.complement (srcPrefix n j)).1 a) =
-      -dvec B0 (srcPrefix n j) a := by rw [C.lemmaD, neg_neg]
+      -dvec B0 (srcPrefix n j) a := by rw [C.lemmaD hskew hup, neg_neg]
   split_ifs with ha
   · have hX : D.sh (D.tau (D.P a)) = D.tauC (D.initCT a) := (tauC_initCT a).symm
     rw [hX]
@@ -351,7 +351,7 @@ theorem lemmaD_prefix (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabel
       simp only [Dmat, h0, List.nil_append]
       rw [D.liftP_of_not (fun b hb => absurd hb (Nat.not_lt_zero _))]
       show (-D.cls _) i = _
-      rw [← C.lemmaD]; rfl
+      rw [← C.lemmaD hskew hup]; rfl
     rw [hD, h0, show seedOf B0 [] = ⟨B0, 1⟩ from rfl]
     simp only [Matrix.one_mul]
     exact dualBasis_spec hskew hup ks

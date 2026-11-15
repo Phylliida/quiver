@@ -119,3 +119,9 @@ import QuiverMutation.TheoremBpT
 import QuiverMutation.RelCert
 import QuiverMutation.PortsT
 import QuiverMutation.Discharged
+import QuiverMutation.ClusterAlg
+import QuiverMutation.ClusterDegree
+import QuiverMutation.NegPattern
+import QuiverMutation.Axioms.FuKeller
+import QuiverMutation.FKChain
+import QuiverMutation.ClusterIndex

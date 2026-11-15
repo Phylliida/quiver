@@ -169,7 +169,7 @@ theorem stable_dvec (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
         have hxy := cT_injective hiter
         have hx1 : x.1 = y.1 - m := by have := congrArg Prod.fst hxy; simp at this; omega
         have hx2 : x.2 = y.2 := by have := congrArg Prod.snd hxy; simpa using this
-        rw [C.lemmaD, hx, cls_cT hskew hup, if_pos (by omega), mulVec_neg,
+        rw [C.lemmaD hskew hup, hx, cls_cT hskew hup, if_pos (by omega), mulVec_neg,
           coxPow_mulVec_tclass, hx1, hx2]
         congr 2; ring
       · exfalso
@@ -184,7 +184,7 @@ theorem stable_dvec (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
         exact cT_ne_regular _ (hiter ▸ hreg)
       · have h2 := (tauC_iter_regular C m hxr).2
         rw [hiter] at h2
-        rw [C.lemmaD, mulVec_neg, coxPow_natCast_eq hskew hup, ← h2]
+        rw [C.lemmaD hskew hup, mulVec_neg, coxPow_natCast_eq hskew hup, ← h2]
   choose b v hbv using hcase
   refine ⟨Finset.univ.sup b, v, fun m hm i => hbv i m (le_trans (Finset.le_sup (Finset.mem_univ i)) hm)⟩
 

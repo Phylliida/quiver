@@ -72,11 +72,11 @@ theorem stable_C_plus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabel
       intro m; rw [ctOf_srcRep_append C hskew hup, iter_tauCT_val]
     rcases fd_cases (ctOf_fd C ks i) with ⟨y, hy⟩ | hreg
     · refine ⟨(1 - y.1).toNat, tclass B0 (y.1 - 1) y.2, fun m hm => ?_⟩
-      rw [C.lemmaD, hT, hy, tauC_iter_cT, cls_cT hskew hup, if_neg (by simp; omega), neg_neg,
+      rw [C.lemmaD hskew hup, hT, hy, tauC_iter_cT, cls_cT hskew hup, if_neg (by simp; omega), neg_neg,
         coxPow_mulVec_tclass]
       congr 1; ring
     · refine ⟨0, -D.cls ((ctOf C.complement ks).1 i), fun m _ => ?_⟩
-      rw [C.lemmaD, hT, (tauC_iter_regular C m hreg).2, mulVec_neg, mulVec_mulVec,
+      rw [C.lemmaD hskew hup, hT, (tauC_iter_regular C m hreg).2, mulVec_neg, mulVec_mulVec,
         ← coxPow_natCast_eq hskew hup, coxPow_mul_coxPow, neg_add_cancel]
       simp [coxPow]
   choose b v hbv using hcase

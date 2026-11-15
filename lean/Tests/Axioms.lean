@@ -121,3 +121,10 @@ open QuiverMutation
 #print axioms QuiverMutation.TF.depth_order
 #print axioms QuiverMutation.TF.lemR1
 #print axioms QuiverMutation.TF.generic_of_obtuse
+#print axioms QuiverMutation.hasGVecAt_init_unique
+#print axioms QuiverMutation.hasGVecAt_init_gmat
+#print axioms QuiverMutation.coherent_neg_round
+#print axioms QuiverMutation.backFrom_neg_round
+#print axioms QuiverMutation.DerivedModel.foldl_srcRound_P
+#print axioms QuiverMutation.DerivedModel.lemmaD_of_index
+#print axioms QuiverMutation.DerivedModel.ClusterModel.lemmaD

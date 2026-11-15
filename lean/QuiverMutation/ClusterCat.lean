@@ -21,18 +21,24 @@ category itself) by the axiom `clusterModel_exists`:
 * `cls_inj` — rigid objects of the fundamental domain are determined by their classes (an
   exceptional module is determined by its dimension vector [Ri, Happel–Ringel]; the `P_i[1]` have
   nonpositive classes);
-* `lemmaD` — **Lemma D, strong form**: the right `χ₀`-dual basis of the `c`-vectors of the seed
-  `seedOf B⁰ ks` is minus the classes of `ctOf ks`. This is Fu–Keller [FK, Thm 6.3(a),(b),
-  Prop 6.2, §6.6] for `H' = kQ^op` with `T = H'` (the bijection between seeds and reachable
-  cluster-tilting objects is compatible with mutation and `g^t_k = ind_T M_{t,k}`), with
-  `ind = U₀[−]` on the fundamental domain, [NZ, Thm 1.2] (`G_tᵀC_t = I`, proved in `GMat.lean`), and
-  the anti-equivalence `Ψ = τ⁻¹D : C_{H'} → C_H`, which maps `mod H' ∨ H'[1]` onto `mod H ∨ H[1]`,
-  `H'` to `H[1]`, and preserves cluster-tilting objects and their mutation (writeup, proof of
-  Lemma `dual`). The sign was checked numerically (`docs/moonshots/audit2`, and the form
-  `g = -e_i` or `U₀[N]` on 9546 `g`-vectors).
+* `idx` — indices with respect to cluster-tilting objects (`IndexData`): Palu's index, the quiver
+  of a cluster-tilting object, the index transformation under mutation of Dehy–Keller [DK, Thm 3.1],
+  and the index with respect to `kQ` on the fundamental domain. Each field is a published statement;
+  see `IndexData` and `ClusterIndex.lean`.
+
+**Lemma D** (the right `χ₀`-dual basis of the `c`-vectors of `seedOf B⁰ ks` is minus the classes of
+`ctOf ks`) is not an axiom: it is proved in `ClusterIndex.lean` (`ClusterModel.lemmaD`) from `idx`
+and Fu–Keller's own theorem [FK, Thm 6.3(e)] (`Axioms/FuKeller.lean`), about the concrete cluster
+algebra with principal coefficients of `ClusterAlg.lean`.
 
 [BMRRT] A. Buan, R. Marsh, M. Reineke, I. Reiten, G. Todorov, *Tilting theory and cluster
-combinatorics*, Adv. Math. 204 (2006).
+combinatorics*, Adv. Math. 204 (2006) (`docs/papers/bmrrt-math0402054`).
+[DK] R. Dehy, B. Keller, *On the combinatorics of rigid objects in 2-Calabi-Yau categories*,
+IMRN 2008 (`docs/papers/dehy-keller-0709.0882`).
+[FK] C. Fu, B. Keller, *On cluster algebras with coefficients and 2-Calabi-Yau categories*,
+Trans. AMS 362 (2010) (`docs/papers/fu-keller-0710.3152`).
+[Palu] Y. Palu, *Cluster characters for 2-Calabi-Yau triangulated categories*, Ann. Inst. Fourier
+58 (2008) (`docs/papers/palu-math0703540`).
 -/
 
 namespace QuiverMutation
@@ -123,7 +129,41 @@ noncomputable def ctOf (hc : D.ComplementUnique) (ks : List (Fin n)) :
     {T : Fin n → D.Obj // D.IsCT T} :=
   ks.foldl (mutCT hc) ⟨D.initCT, D.initCT_isCT⟩
 
-variable (D)
+end DerivedModel
+
+/-- The piecewise-linear map of [DK, §3]: `g'_k = -g_k`, and for `j ≠ k`,
+`g'_j = g_j + [b_jk]_+ g_k` if `g_k ≥ 0`, `g'_j = g_j + [b_kj]_+ g_k` if `g_k ≤ 0`. -/
+def dkPhi (b : Mat n) (k : Fin n) (g : Vec n) : Vec n := fun j =>
+  if j = k then -g k else if 0 ≤ g k then g j + pos (b j k) * g k else g j + pos (b k j) * g k
+
+namespace DerivedModel
+
+variable {B0 : Mat n}
+
+/-- **Indices in the cluster category** (literature facts; the sources are discussed in
+`ClusterIndex.lean`):
+* `ind T X` is the index of `X` with respect to the cluster-tilting object `T` [Palu, §2.1],
+  [DK, §1] (`[T_0] - [T_1]` for a triangle `T_1 → T_0 → X → ΣT_1`, `T_0, T_1 ∈ add T`), in
+  coordinates with respect to the summands `T_1, …, T_n`;
+* `ind_self`: `ind_T T_i = [T_i]` [Palu, Lemma 2.1(3)];
+* `quiv T` is the antisymmetric matrix of the quiver of `add T` [FK, §2.3]; `quiv_proj`:
+  `B(kQ) = -B⁰`; `quiv_mut`: `Q(μ_k T) = μ_k Q(T)` [BIRS, cluster structure (4)];
+* `ind_mut` is [DK, Thm 3.1], the multiplicities in the exchange triangles being given by the quiver
+  [DK, §4 (3)];
+* `ind_proj`: the index with respect to `kQ` on the fundamental domain is `U₀ᵀ [X]` (projective
+  resolutions; `ind ΣP_i = -[P_i]` [Palu, Lemma 2.1(3)]). -/
+structure IndexData (D : DerivedModel B0) (hc : D.ComplementUnique) where
+  ind : (Fin n → D.Obj) → D.Obj → Vec n
+  ind_self : ∀ T, D.IsCT T → ∀ l, ind T (T l) = simple l
+  quiv : (Fin n → D.Obj) → Mat n
+  quiv_proj : quiv D.P = -B0
+  quiv_mut : ∀ (T : {T : Fin n → D.Obj // D.IsCT T}) (k : Fin n),
+    quiv (mutCT hc T k).1 = mutate k (quiv T.1)
+  ind_mut : ∀ (T : {T : Fin n → D.Obj // D.IsCT T}) (k : Fin n) (X : D.Obj), D.IsFD X →
+    D.extC X X = 0 → ind (mutCT hc T k).1 X = dkPhi (quiv T.1) k (ind T.1 X)
+  ind_proj : ∀ X, D.IsFD X → ind D.P X = (companion B0)ᵀ *ᵥ D.cls X
+
+variable (D : DerivedModel B0)
 
 /-- Literature facts about the cluster category (see the module docstring). -/
 structure ClusterModel where
@@ -133,7 +173,7 @@ structure ClusterModel where
   tauC_ext : ∀ X Y, D.IsFD X → D.IsFD Y → D.extC (D.tauC X) (D.tauC Y) = D.extC X Y
   cls_inj : ∀ X Y, D.IsFD X → D.IsFD Y → D.hom X (D.sh X) = 0 → D.hom Y (D.sh Y) = 0 →
     D.cls X = D.cls Y → X = Y
-  lemmaD : ∀ (ks : List (Fin n)) (k : Fin n), dvec B0 ks k = -D.cls ((ctOf complement ks).1 k)
+  idx : D.IndexData complement
 
 end DerivedModel
 

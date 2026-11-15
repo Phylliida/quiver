@@ -1,4 +1,4 @@
-import QuiverMutation.ClusterMut
+import QuiverMutation.ClusterIndex
 
 /-!
 # The source round (APR tilting)
@@ -21,63 +21,8 @@ lemma col_eq_mulVec_simple' (M : Mat n) (k : Fin n) : (fun i => M i k) = M *ᵥ 
   ext i; simp [mulVec, dotProduct, simple, Pi.single_apply]
 
 /-- The first `k` vertices `0, …, k-1`. -/
-def srcPrefix (n k : ℕ) : List (Fin n) := (List.finRange n).take k
-
-lemma srcPrefix_succ {k : ℕ} (hk : k < n) : srcPrefix n (k + 1) = srcPrefix n k ++ [⟨k, hk⟩] := by
-  simp [srcPrefix, List.take_add_one, hk]
-
-/-- The sign pattern after mutating the first `k` vertices. -/
-def flipSign (k : ℕ) (i : Fin n) : ℤ := if (i : ℕ) < k then -1 else 1
-
-lemma flip_B_succ {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {k : ℕ}
-    (hk : k < n) :
-    mutate ⟨k, hk⟩ (fun i j => flipSign k i * flipSign k j * B0 i j) =
-      fun i j => flipSign (k + 1) i * flipSign (k + 1) j * B0 i j := by
-  ext i j
-  simp only [mutate, flipSign, Fin.ext_iff]
-  have hrow : ∀ m : Fin n, 0 ≤ flipSign k ⟨k, hk⟩ * flipSign k m * B0 ⟨k, hk⟩ m := by
-    intro m
-    simp only [flipSign, lt_irrefl, if_false, one_mul]
-    rcases lt_trichotomy (m : ℕ) k with h | h | h
-    · rw [if_pos h, hskew, neg_one_mul, neg_neg]; exact hup m ⟨k, hk⟩ (Fin.lt_def.2 h)
-    · have : m = ⟨k, hk⟩ := Fin.ext h
-      subst this; have := hskew ⟨k, hk⟩ ⟨k, hk⟩; simp; omega
-    · rw [if_neg (by omega), one_mul]; exact hup ⟨k, hk⟩ m (Fin.lt_def.2 h)
-  by_cases hik : (i : ℕ) = k
-  · have hi : i = ⟨k, hk⟩ := Fin.ext hik
-    subst hi; simp only [true_or, if_true]
-    simp; split_ifs <;> first | omega |
-      (have hj : j = ⟨k, hk⟩ := Fin.ext (by omega)
-       subst hj; have := hskew ⟨k, hk⟩ ⟨k, hk⟩; linarith)
-  by_cases hjk : (j : ℕ) = k
-  · have hj : j = ⟨k, hk⟩ := Fin.ext hjk
-    subst hj; simp only [or_true, if_true]
-    simp; split_ifs <;> omega
-  · rw [if_neg (by tauto)]
-    have h1 := hrow j
-    have h2 := hrow i
-    have e1 : flipSign k i * flipSign k ⟨k, hk⟩ * B0 i ⟨k, hk⟩ =
-        -(flipSign k ⟨k, hk⟩ * flipSign k i * B0 ⟨k, hk⟩ i) := by rw [hskew ⟨k, hk⟩ i]; ring
-    simp only [flipSign] at h1 h2 e1 ⊢
-    rw [e1]
-    have hpos0 : ∀ x : ℤ, 0 ≤ x → pos (-x) = 0 := fun x hx => by unfold pos; omega
-    simp only [hpos0 _ h2, hpos0 _ h1, zero_mul, mul_zero, add_zero, sub_zero]
-    rw [show (if (i : ℕ) < k + 1 then (-1 : ℤ) else 1) = if (i : ℕ) < k then -1 else 1 by
-      split_ifs <;> omega,
-      show (if (j : ℕ) < k + 1 then (-1 : ℤ) else 1) = if (j : ℕ) < k then -1 else 1 by
-      split_ifs <;> omega]
-
 lemma companion_lower {B : Mat n} {i j : Fin n} (h : j < i) : companion B i j = 0 := by
   unfold companion; rw [if_neg (ne_of_gt h), if_neg (not_lt.2 h.le)]
-
-lemma flip_row_nonneg {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {k : ℕ}
-    (hk : k < n) (m : Fin n) : 0 ≤ flipSign k ⟨k, hk⟩ * flipSign k m * B0 ⟨k, hk⟩ m := by
-  simp only [flipSign, lt_irrefl, if_false, one_mul]
-  rcases lt_trichotomy (m : ℕ) k with h | h | h
-  · rw [if_pos h, hskew, neg_one_mul, neg_neg]; exact hup m ⟨k, hk⟩ (Fin.lt_def.2 h)
-  · have : m = ⟨k, hk⟩ := Fin.ext h
-    subst this; have := hskew ⟨k, hk⟩ ⟨k, hk⟩; simp; omega
-  · rw [if_neg (by omega), one_mul]; exact hup ⟨k, hk⟩ m (Fin.lt_def.2 h)
 
 /-- The invariant of the source round. -/
 theorem srcPrefix_inv {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
@@ -198,9 +143,6 @@ theorem srcPrefix_inv {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) 
             add_zero, mul_zero]
         · simp
 
-/-- The source round `0, 1, …, n-1`. -/
-def srcRound (n : ℕ) : List (Fin n) := srcPrefix n n
-
 /-- The source round returns `B⁰`. -/
 theorem mutateSeq_srcRound {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
     mutateSeq (srcRound n) B0 = B0 := by
@@ -239,7 +181,7 @@ theorem ctOf_srcRound (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabel
     simp only [extC] at this; omega
   refine C.cls_inj _ _ (ctOf_fd C _ i) hfd (ctOf_rigid C _ i) hrig ?_
   have h1 : D.cls ((ctOf C.complement (srcRound n)).1 i) = companionInv B0 *ᵥ simple i := by
-    have := C.lemmaD (srcRound n) i
+    have := C.lemmaD hskew hup (srcRound n) i
     rw [dvec_srcRound hskew hup] at this
     rw [← neg_neg (D.cls _), ← this, neg_neg]
   rw [h1, tauC_initCT, D.cls_sh, D.cls_tau, D.cls_P]
