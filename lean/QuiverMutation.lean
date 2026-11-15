@@ -125,3 +125,8 @@ import QuiverMutation.NegPattern
 import QuiverMutation.Axioms.FuKeller
 import QuiverMutation.FKChain
 import QuiverMutation.ClusterIndex
+import QuiverMutation.DualRoots
+import QuiverMutation.AxisFacts
+import QuiverMutation.AxisFactsProof
+import QuiverMutation.PerronCT
+import QuiverMutation.TheoremBT2

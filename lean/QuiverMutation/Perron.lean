@@ -180,7 +180,7 @@ theorem ellP_yp_pos (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
   · exact h
 
 /-- **Lemma `perron`(e)**: `p(R) < 0 < q(R)` for a regular module `R`. -/
-theorem perron_regular (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem perron_regular [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i : Fin n) {R : D.Obj} (hR : D.IsRegular R) :
     ev (pF sd) (D.cls R) < 0 ∧ 0 < ev (qF sd) (D.cls R) := by
   have hyp := D.ellP_yp_pos hskew hup hconn hwild sd i

@@ -202,7 +202,7 @@ theorem exists_generic_near (hskew : IsSkew B) (hup : UpperLabelled B) (sd : Spe
 
 include D in
 /-- **Lemma `R1`**, genericity: an obtuse end with positive heights forces `u` to be generic. -/
-theorem generic_of_obtuse (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem generic_of_obtuse [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
@@ -275,7 +275,7 @@ include D in
 /-- **Lemma `R1`**: an obtuse terminal basis with positive heights is, after reordering, the
 slice-chamber basis: its Gram matrix is unitriangular with nonpositive entries above the diagonal,
 and its quiver is in the mutation class of `B` (Theorem M, through Proposition `descent`). -/
-theorem lemR1 (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem lemR1 [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))

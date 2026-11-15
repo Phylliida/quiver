@@ -1,6 +1,7 @@
 import QuiverMutation.SelectPass
 import QuiverMutation.ClusterStab
 import QuiverMutation.ProperOrders
+import QuiverMutation.AxisFactsProof
 
 /-!
 # Theorem `select`: some class passes (writeup `sec:select`, existence part)
@@ -91,11 +92,8 @@ lemma ellP_ne_zero_of_realRoot (hskew : IsSkew B0) (hup : UpperLabelled B0) (hco
     (hβ : IsRealRoot (cartan B0) β) : ev (ellP sd) β ≠ 0 := by
   have hp : ∀ v, ev (ellP sd) v = -ev (pF sd) v := fun v => by
     simp only [pF, ev_neg_fun, neg_neg]
-  rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
-  · rw [hp]; have := D.pv_tobj_pos sd hskew hup x; simp only [pv] at this; linarith
-  · rw [hp, ev_neg]; have := D.pv_tobj_pos sd hskew hup x; simp only [pv] at this; linarith
-  · rw [hp]; have := (D.perron_regular hskew hup hconn hwild sd i0 hR).1; linarith
-  · rw [hp, ev_neg]; have := (D.perron_regular hskew hup hconn hwild sd i0 hR).1; linarith
+  rw [hp, neg_ne_zero]
+  exact (pq_ne_zero hskew hup hconn hwild sd hβ).1
 
 include D in
 /-- For large `k`, `Φ^k w` has the sign of `ℓ⁺(w)` (Perron limit). -/
@@ -113,7 +111,7 @@ lemma eventual_sign (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConn
       simp only [Pi.smul_apply, smul_eq_mul]
       rw [← ev_eq_dotProduct]
       have := sd.yp_pos i
-      have hyp := D.ellP_yp_pos hskew hup hconn hwild sd i0
+      have hyp := ellP_yp_pos_comb hskew hup hconn hwild sd
       have h2 : 0 < ev (ellP sd) (w a) * ev (ellP sd) (w a) := mul_self_pos.2 (hℓne a)
       have : ev (ellP sd) (w a) * (ev (ellP sd) (w a) / ellP sd ⬝ᵥ sd.yp * sd.yp i) =
           (ev (ellP sd) (w a) * ev (ellP sd) (w a)) / ellP sd ⬝ᵥ sd.yp * sd.yp i := by ring
@@ -289,7 +287,7 @@ theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.Cl
     intro v
     simp only [chiR, z]
     rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, mul_nonsing_inv _ hdetU, one_mulVec]
-  have hpass := D.select_pass C hskew hup hconn hwild sd i0 hL one_ne_zero hlp
+  have hpass := D.select_pass C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL one_ne_zero hlp
     (fun a => by rw [hlpa]; exact hne a) (Or.inl rfl)
     (by intro a b hab; simp only [one_mul, hlpa]; exact hst a b hab) hz
   -- the eigen-equation of `λ₊`

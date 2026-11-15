@@ -169,7 +169,6 @@ variable (D : DerivedModel B0)
 structure ClusterModel where
   complement : D.ComplementUnique
   tauC_fd : ∀ X, D.IsFD X → D.IsFD (D.tauC X)
-  tauC_surj : ∀ Y, D.IsFD Y → ∃ X, D.IsFD X ∧ D.tauC X = Y
   tauC_ext : ∀ X Y, D.IsFD X → D.IsFD Y → D.extC (D.tauC X) (D.tauC Y) = D.extC X Y
   cls_inj : ∀ X Y, D.IsFD X → D.IsFD Y → D.hom X (D.sh X) = 0 → D.hom Y (D.sh Y) = 0 →
     D.cls X = D.cls Y → X = Y

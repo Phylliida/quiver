@@ -1,5 +1,7 @@
 import QuiverMutation.SelectExists
 import QuiverMutation.SignStable
+import QuiverMutation.AxisFactsProof
+import QuiverMutation.PerronCT
 
 /-!
 # Theorem `select`, the `λ₋` side (writeup `sec:select`)
@@ -148,7 +150,7 @@ lemma eventual_sign_minus (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : 
     (hqne : ∀ a, ev (qF sd) (w a) ≠ 0) : ∃ K : ℕ, ∀ k, K ≤ k → ∀ a,
       (Nonneg (coxPow (companion_isUnitri B0) (-(k : ℤ)) *ᵥ w a) ↔ 0 < ev (qF sd) (w a)) := by
   have hym := ellM_ym_eq hskew hup sd
-  have hyp := D.ellP_yp_pos hskew hup hconn hwild sd i0
+  have hyp := ellP_yp_pos_comb hskew hup hconn hwild sd
   have hymneg : ellM sd ⬝ᵥ sd.ym < 0 := by rw [hym]; nlinarith [sd.one_lt]
   set dd : Fin n → ℝ := fun a => ellM sd ⬝ᵥ vR (w a) / ellM sd ⬝ᵥ sd.ym
   have hd : ∀ a, dd a = ev (qF sd) (w a) / (-(ellM sd ⬝ᵥ sd.ym)) := by
@@ -426,7 +428,8 @@ theorem select_pass_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperL
             intro x hx
             have := D.sh_tobj_mod_pos (x := x) (by rw [← hx]; exact hmod)
             exact hdepth x this.le hx
-          exact (D.perron_regular hskew hup hconn hwild sd i0 ⟨hmod, htr, hsh⟩).2
+          exact (perron_regular_ct C (axisFacts hskew hup hconn hwild sd) hskew hup ks (ℓ a)
+            ⟨hmod, htr, hsh⟩).2
       · exfalso
         exact hdepth (0, i) le_rfl (by rw [hi, D.tobj_zero])
     exact mul_neg_of_pos_of_neg hρm hneg
@@ -483,7 +486,7 @@ theorem select_exists_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : Uppe
     ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), InLambda B' o ∧ IsTransport B0 (companionAt B' o) L ∧
       (∀ a, ev (qF sd) (L *ᵥ simple a) ≠ 0) ∧
       StOk (companionAt B' o) (fun a => if 0 < ev (qF sd) (L *ᵥ simple a) then 1 else -1) := by
-  obtain ⟨ks', π', hB', hsgn⟩ := D.signstable_of_cluster C hskew hup hconn hwild sd i0 ks
+  obtain ⟨ks', π', hB', hsgn⟩ := D.signstable_of_cluster C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 ks
   obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hskew hup ks'
   have htB : (seedOf B0 ks').B = relabel (π'.trans π) B' := by
     rw [hB', seedOf_B, hks, relabel_relabel]
@@ -502,7 +505,7 @@ theorem select_exists_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : Uppe
     rw [hl]
     have : (fun a => L *ᵥ simple a) = fun a => (seedOf B0 ks').cvec (σ0 a) := funext hLe
     rw [this]; exact isWgen_of_list l
-  · rw [hLe]; exact D.ev_qF_ne_zero hskew hup hconn hwild sd i0 (hroot0 a)
+  · rw [hLe]; exact (pq_ne_zero hskew hup hconn hwild sd (hroot0 a)).2
   · rw [← hU]
     intro a b hab
     have := hst0 a b hab

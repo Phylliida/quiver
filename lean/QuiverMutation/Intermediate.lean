@@ -118,7 +118,7 @@ variable (D : DerivedModel B)
 /-! ### The Euler form on `T` -/
 
 /-- **Euler form on `T`**: `χ₀([X], [Y]) = dim Hom(X, Y) - dim Hom(X, Y[1])` for `X, Y ∈ T`. -/
-lemma euler_T (x y : ℤ × Fin n) :
+lemma euler_T [D.Extra] (x y : ℤ × Fin n) :
     bil (companion B) (D.cls (D.tobj x)) (D.cls (D.tobj y)) =
       (D.hom (D.tobj x) (D.tobj y) : ℤ) - D.hom (D.tobj x) (D.sh (D.tobj y)) := by
   have hsh2 : ∀ Z : D.Obj, (D.sh ^ (2 : ℤ)) Z = D.sh (D.sh Z) := fun Z => by
@@ -171,7 +171,7 @@ lemma uT_succ_gt (x : ℤ × Fin n) : D.uT sd x < D.uT sd (x.1 + 1, x.2) := by
   nlinarith
 
 /-- **Corollary `intermediate`(a)**: `Hom^•(X, Y) = 0` for distinct `X, Y ∈ T` with `u(X) = u(Y)`. -/
-theorem homAll_eqU {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT sd y) (r : ℤ) :
+theorem homAll_eqU [D.Extra] {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT sd y) (r : ℤ) :
     D.hom (D.tobj x) ((D.sh ^ r) (D.tobj y)) = 0 := by
   by_cases h0 : r = 0
   · subst h0
@@ -190,7 +190,7 @@ theorem homAll_eqU {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT s
   exact D.T_degrees x y r h0 h1
 
 /-- In particular both Euler pairings vanish and `([X], [Y]) = 0`. -/
-theorem bil_cartan_eqU {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT sd y) :
+theorem bil_cartan_eqU [D.Extra] {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT sd y) :
     bil (cartan B) (D.cls (D.tobj x)) (D.cls (D.tobj y)) = 0 := by
   have h1 := D.euler_T x y
   have h2 := D.euler_T y x
@@ -207,7 +207,7 @@ theorem bil_cartan_eqU {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.
   rw [this, h1, h2]; simp
 
 /-- The reflections in the classes of objects with equal `u` commute. -/
-theorem reflMat_comm_eqU {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT sd y) :
+theorem reflMat_comm_eqU [D.Extra] {x y : ℤ × Fin n} (hxy : x ≠ y) (hu : D.uT sd x = D.uT sd y) :
     reflMat (cartan B) (D.cls (D.tobj x)) * reflMat (cartan B) (D.cls (D.tobj y)) =
       reflMat (cartan B) (D.cls (D.tobj y)) * reflMat (cartan B) (D.cls (D.tobj x)) :=
   reflMat_comm_of_bil_zero (isCartanLike_cartan hskew) (D.bil_cartan_eqU sd hskew hup hconn hwild hxy hu)
@@ -255,7 +255,7 @@ def PSet (S' : Set (ℤ × Fin n)) : Set (Vec n) :=
     (∃ x ∉ S', β = -D.cls (D.tobj x))}
 
 /-- **Proposition `slice`** in terms of `PSet`. -/
-theorem slice_pset {k : Fin n → ℤ} (hk : IsSection B k) :
+theorem slice_pset [D.Extra] {k : Fin n → ℤ} (hk : IsSection B k) :
     ∃ (w : Mat n) (σ : Equiv.Perm (Fin n)), IsSliceChamber B w σ ∧
       WPos B w = D.PSet {x | x.1 ≤ k x.2} := by
   obtain ⟨w, σ, hw, hG1, hG2, hmut, hroots⟩ := D.slice k hk
@@ -299,7 +299,7 @@ include hconn hwild
 /-- **Corollary `intermediate`(b).** Let `ρ^{-2} u* < u₋ < u*` with no `u`-value of `T` in
 `[u₋, u*)`, and let `J` be a set of objects with `u = u*`. Then `S'_J = S'_{u₋} ∪ J` is `T_{≥Σ_J}`
 for a section `Σ_J`, and `P_J` is the positive system of a slice chamber. -/
-theorem intermediate_section {ustar um : ℝ} (hus : 0 < ustar) (hum1 : ustar < sd.ρ ^ 2 * um)
+theorem intermediate_section [D.Extra] {ustar um : ℝ} (hus : 0 < ustar) (hum1 : ustar < sd.ρ ^ 2 * um)
     (hum2 : um < ustar) (hgap : ∀ x, D.uT sd x < ustar → D.uT sd x < um)
     {J : Set (ℤ × Fin n)} (hJ : ∀ x ∈ J, D.uT sd x = ustar) :
     ∃ k : Fin n → ℤ, IsSection B k ∧ (∀ x, x ∈ D.SJ sd um J ↔ x.1 ≤ k x.2) ∧
@@ -432,7 +432,7 @@ theorem intermediate_cross {ustar um : ℝ} (hum2 : um < ustar) {J : Set (ℤ ×
 include hup hconn hwild
 
 /-- The positive system of `φ_u` for `u > 0` not in `u(T)` is `P` of `{X : u(X) < u}`. -/
-theorem posSys_phiU_pset {u : ℝ} (hu : 0 < u) (i0 : Fin n) (hgen : ∀ x, D.uT sd x ≠ u) :
+theorem posSys_phiU_pset [D.Extra] {u : ℝ} (hu : 0 < u) (i0 : Fin n) (hgen : ∀ x, D.uT sd x ≠ u) :
     PosSys B (phiU sd u) = D.PSet {x | D.uT sd x < u} := by
   ext β
   rw [D.posSys_phiU hskew hup hconn hwild sd hu i0]
@@ -449,7 +449,7 @@ theorem posSys_phiU_pset {u : ℝ} (hu : 0 < u) (i0 : Fin n) (hgen : ∀ x, D.uT
 
 /-- **Corollary `intermediate`(c), ends.** The chamber of `φ_{u₊}` is `P_E` (`E` = all objects with
 `u = u*`), and the chamber of `φ_{u₋}` is `P_∅`. -/
-theorem intermediate_ends {ustar um up : ℝ} (hum0 : 0 < um) (hum2 : um < ustar)
+theorem intermediate_ends [D.Extra] {ustar um up : ℝ} (hum0 : 0 < um) (hum2 : um < ustar)
     (hup2 : ustar < up) (hgap : ∀ x, D.uT sd x < ustar → D.uT sd x < um)
     (hgap' : ∀ x, ustar < D.uT sd x → up < D.uT sd x) (i0 : Fin n) :
     PosSys B (phiU sd up) = D.PSet (D.SJ sd um {x | D.uT sd x = ustar}) ∧

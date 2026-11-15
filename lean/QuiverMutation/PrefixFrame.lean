@@ -1,3 +1,4 @@
+import QuiverMutation.AxisFacts
 import QuiverMutation.CoxConj
 import QuiverMutation.Gset
 import QuiverMutation.Slices
@@ -255,7 +256,8 @@ variable {B0 : Mat n} {D : DerivedModel B0}
 `u(τP_b) < u` exactly for `b < j`, and `u(τ²P_b) > u`. Then every real root with `φ_u > 0` has
 nonnegative `Σ_j`-coordinates. -/
 theorem prefix_coord_nonneg (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {j : ℕ}
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (hF : AxisFacts sd)
+    (i0 : Fin n) {j : ℕ}
     (hj : j ≤ n) {u : ℝ} (hu : 0 < u)
     (hsec : ∀ x : ℤ × Fin n, D.uT sd x < u ↔ x.1 ≤ (if (x.2 : ℕ) < j then 1 else 0))
     {β : Vec n} (hβ : IsRealRoot (cartan B0) β) (hpos : 0 < ev (phiU sd u) β) (b : Fin n) :
@@ -279,8 +281,9 @@ theorem prefix_coord_nonneg (C : D.ClusterModel) (hskew : IsSkew B0) (hup : Uppe
     simp only [Pi.neg_apply, mulVec, dotProduct, simple, Pi.single_apply, mul_ite, mul_one,
       mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, neg_eq_zero]
     exact companionInv_lower B0 hac
-  rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
+  rcases hF.split hskew hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨hnn, hT1, hT2, hp, hq⟩ | ⟨-, -, -, hp, hq⟩
   · -- a transjective class below the section
+    rw [← D.cls_tobj hskew hup x] at hpos ⊢
     rw [D.ev_phiU_tobj hskew hup] at hpos
     have hux : D.uT sd x < u := by nlinarith [D.qv_tobj_pos sd hskew hup x]
     have hx := (hsec x).1 hux
@@ -295,6 +298,7 @@ theorem prefix_coord_nonneg (C : D.ClusterModel) (hskew : IsSkew B0) (hup : Uppe
         have : x = (1, x.2) := Prod.ext hx1 rfl
         rw [this, h1 _ _ hlt]
   · -- minus a transjective class above the section
+    rw [← D.cls_tobj hskew hup x] at hpos ⊢
     rw [ev_neg, D.ev_phiU_tobj hskew hup] at hpos
     have hux : u < D.uT sd x := by nlinarith [D.qv_tobj_pos sd hskew hup x]
     have hx : ¬ x.1 ≤ (if (x.2 : ℕ) < j then 1 else 0) := fun h => by
@@ -310,21 +314,31 @@ theorem prefix_coord_nonneg (C : D.ClusterModel) (hskew : IsSkew B0) (hup : Uppe
         rw [show x.1 - 1 = 0 by omega, h0 _ _ (Fin.lt_def.2 (by omega))]
     · rw [Pi.neg_apply, neg_nonneg]
       exact D.tclass_nonpos hskew hup (by split_ifs at hx <;> omega) x.2 b
-  · -- a regular class
+  · -- a real root outside `±T` with `p < 0 < q`: `β ≥ 0` and `Φ⁻¹β ≥ 0`
     split_ifs with hb
-    · obtain ⟨X, hX, hXR⟩ := C.tauC_surj R (Or.inl hR.1)
-      rcases fd_cases hX with ⟨y, rfl⟩ | hXreg
-      · exfalso; rw [tauC_cT] at hXR; exact cT_ne_regular _ (hXR ▸ hR)
-      · obtain ⟨he, -⟩ := tauC_regular C hXreg
-        rw [he] at hXR
-        have hcl : coxPow (companion_isUnitri B0) (-1) *ᵥ D.cls R = D.cls X := by
-          rw [← hXR, D.cls_tau, mulVec_mulVec, ← coxPow_one_eq hskew hup, coxPow_mul_coxPow]
-          simp [coxPow]
-        rw [hcl]; exact D.cls_mod_nonneg _ hXreg.1 b
-    · exact D.cls_mod_nonneg _ hR.1 b
-  · exfalso
-    rw [ev_neg] at hpos
-    linarith [D.ev_phiU_regular hskew hup hconn hwild sd hu i0 hR]
+    · set γ := coxPow (companion_isUnitri B0) (-1) *ᵥ β
+      have hγ : IsRealRoot (cartan B0) γ := by
+        have hW : IsW (cartan B0) (coxPow (companion_isUnitri B0) (-1)) := by
+          rw [cartan_eq_companion_add hskew hup]; exact isW_coxPow (companion_isUnitri B0) (-1)
+        exact hW.isRealRoot hβ
+      have hβγ : β = coxPow (companion_isUnitri B0) 1 *ᵥ γ := by
+        simp only [γ, mulVec_mulVec, coxPow_mul_coxPow]; simp [coxPow]
+      rcases hF.split hskew hγ with ⟨x, hx⟩ | ⟨x, hx⟩ | ⟨hγn, -⟩ | ⟨-, -, -, -, hγq⟩
+      · exfalso; apply hT1 (x.1 + 1, x.2)
+        rw [hβγ, hx, coxPow_mulVec_tclass]; ring_nf
+      · exfalso; apply hT2 (x.1 + 1, x.2)
+        rw [hβγ, hx, mulVec_neg, coxPow_mulVec_tclass]; ring_nf
+      · exact hγn b
+      · exfalso
+        have := ev_qF_coxPow hskew hup sd (-1) β
+        have hρ : 0 < sd.ρ ^ (-(-1 : ℤ)) := by have := sd.one_lt; positivity
+        change ev (qF sd) γ = _ at this
+        nlinarith
+    · exact hnn b
+  · -- `q < 0 < p` contradicts `φ_u > 0`
+    exfalso
+    rw [ev_phiU] at hpos
+    nlinarith
 
 end DerivedModel
 

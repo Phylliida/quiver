@@ -73,7 +73,7 @@ variable {B : Mat n} (D : DerivedModel B)
 
 /-- **Theorem `depth`** (order frame): the greedy descent at a seed order with transport map `L`,
 for `ψ = η φ_u ∘ L` with `u` generic, takes at most `Σ_a dp_P(L(±e_a)) - n` steps. -/
-theorem depth_order (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem depth_order [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))

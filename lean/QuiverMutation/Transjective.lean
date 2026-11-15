@@ -136,7 +136,7 @@ lemma hom_sh_zpow (r : ℤ) (X Y : D.Obj) : D.hom ((D.sh ^ r) X) ((D.sh ^ r) Y) 
         ← perm_apply_inv (D.sh ^ (k : ℤ)) Y, hnat]
     exact this X Y
 
-lemma hom_tau_zpow (r : ℤ) (X Y : D.Obj) :
+lemma hom_tau_zpow [D.Extra] (r : ℤ) (X Y : D.Obj) :
     D.hom ((D.tau ^ r) X) ((D.tau ^ r) Y) = D.hom X Y := by
   have hnat : ∀ k : ℕ, ∀ X Y, D.hom ((D.tau ^ (k : ℤ)) X) ((D.tau ^ (k : ℤ)) Y) = D.hom X Y := by
     intro k; induction k with
@@ -188,7 +188,7 @@ lemma tobj_eq_sh_pow (x : ℤ × Fin n) :
 
 /-- **Morphisms between objects of `T` live in degrees `0` and `1`** (writeup, proof of
 Theorem M, Step 1). -/
-lemma T_degrees (x y : ℤ × Fin n) (r : ℤ) (h0 : r ≠ 0) (h1 : r ≠ 1) :
+lemma T_degrees [D.Extra] (x y : ℤ × Fin n) (r : ℤ) (h0 : r ≠ 0) (h1 : r ≠ 1) :
     D.hom (D.tobj x) ((D.sh ^ r) (D.tobj y)) = 0 := by
   obtain ⟨M, a, hM, ha, hxM, hax⟩ := D.tobj_eq_sh_pow x
   obtain ⟨N, b, hN, hb, hyN, hby⟩ := D.tobj_eq_sh_pow y
@@ -281,7 +281,7 @@ lemma cls_tobj (hskew : IsSkew B) (hup : UpperLabelled B) (x : ℤ × Fin n) :
 lemma tobj_ne_sh_tobj (x y : ℤ × Fin n) : D.tobj x ≠ D.sh (D.tobj y) := D.T_ne_sh x y
 
 /-- **Lemma `homclosure`.** -/
-theorem homclosure (x : ℤ × Fin n) (Z : D.Obj) (h : D.hom (D.tobj x) Z ≠ 0) :
+theorem homclosure [D.Extra] (x : ℤ × Fin n) (Z : D.Obj) (h : D.hom (D.tobj x) Z ≠ 0) :
     D.InT Z ∨ D.IsRegular Z ∨ ∃ y, Z = D.sh (D.tobj y) := by
   obtain ⟨Y, r, hY, rfl⟩ := D.mod_decomp Z
   obtain ⟨M, a, hM, ha, hxM, hax⟩ := D.tobj_eq_sh_pow x

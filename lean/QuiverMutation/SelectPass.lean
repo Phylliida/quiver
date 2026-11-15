@@ -1,4 +1,5 @@
 import QuiverMutation.ClusterIndex
+import QuiverMutation.PerronCT
 import QuiverMutation.AnyClass
 import QuiverMutation.PerronFlip
 
@@ -177,7 +178,7 @@ lemma tobj_mod_le {x : ℤ × Fin n} (hx : D.IsMod (D.tobj x)) : x.1 ≤ 0 := by
 
 include D in
 /-- `p < 0` on modules outside the preprojective component. -/
-lemma pF_cls_neg (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
+lemma pF_cls_neg [D.Extra] (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
     (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {N : D.Obj} (hN : D.IsMod N)
     (hnt : ∀ x, N ≠ D.tobj x) : ev (pF sd) (D.cls N) < 0 := by
   by_cases hsh : ∃ x, N = D.sh (D.tobj x)
@@ -202,7 +203,8 @@ with sign `g` (`λ₊` has no zero entry and `StOk(U, g·sgn λ₊)`), then its 
 (`χ_U(z, -) = λ₊`) satisfies `g z_a > 0` for all `a`. Uses Lemma D (`ClusterModel.lemmaD`) and not
 Theorem M. -/
 theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (hF : AxisFacts sd)
+    (i0 : Fin n) {B' : Mat n}
     {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L) {κ : ℝ}
     (hκ : κ ≠ 0) {lp : Fin n → ℝ} (hlp : ∀ v : Fin n → ℝ, lp ⬝ᵥ v = κ * (ellP sd ⬝ᵥ (toReal L *ᵥ v)))
     (hne : ∀ a, lp a ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
@@ -264,7 +266,7 @@ theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
       (∀ a, (Nonneg (coxeter B0 ^ m *ᵥ w a) ↔ 0 < ev (ellP sd) (w a))) ∧
       ∀ a (y : ℤ × Fin n), y.1 ≤ -(m : ℤ) → d a ≠ D.cls (D.tobj y) ∧ d a ≠ -D.cls (D.tobj y) := by
     -- signs, from the Perron limit
-    have hyp := D.ellP_yp_pos hskew hup hconn hwild sd i0
+    have hyp := hF.ellP_yp
     have hev : ∀ᶠ k : ℕ in Filter.atTop, ∀ a i, 0 < ev (ellP sd) (w a) *
         ((sd.ρ ^ k)⁻¹ • ((toReal (coxeter B0)) ^ k *ᵥ vR (w a))) i := by
       rw [Filter.eventually_all]; intro a; rw [Filter.eventually_all]; intro i
@@ -439,7 +441,7 @@ theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
         · exact h1 hda
       · push Not at hT
         rcases hfd with hmod | ⟨i, hi⟩
-        · exact D.pF_cls_neg hskew hup hconn hwild sd i0 hmod hT
+        · exact pF_cls_neg_ct C hF hskew hup ks (ℓ a) hmod hT
         · rw [← hTdef, hi, D.cls_sh, ev_neg, neg_lt_zero]
           have := D.pv_tobj_pos sd hskew hup (0, i)
           simpa [pv, tobj] using this
@@ -605,7 +607,7 @@ Perron vectors at an order form a line by `perron_line`. -/
 theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
     (hskew : IsSkew B0)
     (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
-    (i0 : Fin (m + 1)) (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))}
+    (hF : AxisFacts sd) (i0 : Fin (m + 1)) (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))}
     (hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w → wind B' o1 w = wind B' o2 w)
     {L1 L2 : Mat (m + 1)} (hL1 : IsTransport B0 (companionAt B' o1) L1)
     (hL2 : IsTransport B0 (companionAt B' o2) L2) {κ1 κ2 : ℝ} (hκ1 : κ1 ≠ 0) (hκ2 : κ2 ≠ 0)
@@ -623,8 +625,8 @@ theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C :
     (hz1 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o1) z1 v = lp1 ⬝ᵥ v)
     (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v) :
     SameOr B' o1 o2 := by
-  have p1 := D.select_pass C hskew hup hconn hwild sd i0 hL1 hκ1 hlp1 hne1 hg1 hst1 hz1
-  have p2 := D.select_pass C hskew hup hconn hwild sd i0 hL2 hκ2 hlp2 hne2 hg2 hst2 hz2
+  have p1 := D.select_pass C hskew hup hconn hwild sd hF i0 hL1 hκ1 hlp1 hne1 hg1 hst1 hz1
+  have p2 := D.select_pass C hskew hup hconn hwild sd hF i0 hL2 hκ2 hlp2 hne2 hg2 hst2 hz2
   have hP1 := (isPerronVec_of_chi heig1 hz1).smul (g1 : ℝ)
   have hP2 := (isPerronVec_of_chi heig2 hz2).smul (g2 : ℝ)
   have hgg2 : (g2 : ℝ) * g2 = 1 := by rcases hg2 with h | h <;> rw [h] <;> norm_num

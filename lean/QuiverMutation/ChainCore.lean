@@ -1,5 +1,7 @@
 import QuiverMutation.PrefixFrame
 import QuiverMutation.SelectMinus
+import QuiverMutation.PerronCT
+import QuiverMutation.AxisFactsProof
 import Mathlib.Topology.Algebra.Module.Cardinality
 
 /-!
@@ -434,11 +436,17 @@ theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled
     rw [if_neg (by push_cast; omega), D.cls_sh, neg_neg]
   have hreg : ∀ c, D.IsRegular (T.1 c) → D.IsRegular ((D.tauC)^[M] (T.1 c)) := fun c hc =>
     (tauC_iter_regular C M hc).1
+  have hperr : ∀ c, D.IsRegular (T.1 c) →
+      ev (pF sd) (D.cls ((D.tauC)^[M] (T.1 c))) < 0 ∧ 0 < ev (qF sd) (D.cls ((D.tauC)^[M] (T.1 c))) :=
+    fun c hc => by
+      have := perron_regular_ct C (axisFacts hskew hup hconn hwild sd) hskew hup pM c
+        (by rw [hTM]; exact hreg c hc)
+      rwa [hTM] at this
   have hpd : ∀ c, 0 < ev (pF sd) (dvec B0 pM c) := by
     intro c
     rcases fd_cases (T.2.fd c) with ⟨y, hy⟩ | hc
     · rw [htr c y hy]; exact D.pv_tobj_pos sd hskew hup _
-    · rw [hdv, ev_neg, neg_pos]; exact (D.perron_regular hskew hup hconn hwild sd i0 (hreg c hc)).1
+    · rw [hdv, ev_neg, neg_pos]; exact (hperr c hc).1
   -- the seed order of the deep seed and its frame
   obtain ⟨σ, hgram0, -, -, -, -⟩ := seedOrder hskew hup pM
   set LM := colMat fun a => (seedOf B0 pM).cvec (σ a)
@@ -501,7 +509,7 @@ theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled
     rcases fd_cases (T.2.fd c) with ⟨y, hy⟩ | hc
     · rw [htr c y hy]; exact (D.qv_tobj_pos sd hskew hup _).ne'
     · rw [hdv, ev_neg, neg_ne_zero]
-      exact (D.perron_regular hskew hup hconn hwild sd i0 (hreg c hc)).2.ne'
+      exact (hperr c hc).2.ne'
   have hzMv0 : zMv ≠ 0 := fun h => by
     have := congrFun h i0
     rw [hzMv] at this
@@ -516,7 +524,7 @@ theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled
     rw [h1] at *; exact pos_of_mul_pos_left (by linarith) (hposP i0).le
   have hnormM : 0 < chiR (companionAt B' oM) zP zM + chiR (companionAt B' oM) zM zP := by
     rw [norm_pair hskew hup sd hUMu hgramM hzP hzM]
-    have := D.ellP_yp_pos hskew hup hconn hwild sd i0
+    have := ellP_yp_pos_comb hskew hup hconn hwild sd
     have := sd.one_lt
     nlinarith
   have hc₁₂ : 0 < c₁ * c₂ := by
@@ -545,8 +553,8 @@ theorem deep_ratio (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled
       · exact hy
       · exfalso
         rw [hdv, ev_neg, ev_neg] at hneg
-        have h1 := (D.perron_regular hskew hup hconn hwild sd i0 (hreg _ hc)).1
-        have h2 := (D.perron_regular hskew hup hconn hwild sd i0 (hreg _ hc)).2
+        have h1 := (hperr _ hc).1
+        have h2 := (hperr _ hc).2
         have : 0 < sd.ρ⁻¹ := inv_pos.2 hρ0
         have h3 : 0 < c₁ * c₂ * sd.ρ * sd.ρ⁻¹ := by positivity
         nlinarith [mul_pos (neg_pos.2 h1) h2]
@@ -756,7 +764,7 @@ theorem prefix_sign (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
     have hz : (frameP B0 j)⁻¹ *ᵥ β = 0 := by
       ext a
       have h1 := hnn a
-      have h2 := prefix_coord_nonneg C hskew hup hconn hwild sd i0 hj hu hsec hβ' hneg
+      have h2 := prefix_coord_nonneg C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hj hu hsec hβ' hneg
         (rotPerm j a)
       rw [← frameP_inv_apply hskew hup hj, mulVec_neg] at h2
       simp only [Pi.neg_apply, neg_nonneg] at h2
@@ -768,12 +776,13 @@ theorem prefix_sign (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelle
     exact this
   · intro hpos a
     rw [frameP_inv_apply hskew hup hj]
-    exact prefix_coord_nonneg C hskew hup hconn hwild sd i0 hj hu hsec hβ hpos _
+    exact prefix_coord_nonneg C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hj hu hsec hβ hpos _
 
 /-- The value of `p` on the lift of a fundamental-domain object to the fundamental domain of `Σ_j`:
 positive exactly on the transjective objects of `T_{≥Σ_j}`, negative on regular objects. -/
 lemma pF_liftP (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
-    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) (j : ℕ) {X : D.Obj} (hX : D.IsFD X) :
+    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) (j : ℕ) {X : D.Obj} (hX : D.IsFD X)
+    (hpreg : D.IsRegular X → ev (pF sd) (D.cls X) < 0) :
     ev (pF sd) (D.cls (D.liftP j X)) ≠ 0 ∧
     ((∃ y, X = D.cT y ∧ (0 < ev (pF sd) (D.cls (D.liftP j X)) ↔
         y.1 ≤ (if (y.2 : ℕ) < j then 1 else 0))) ∨
@@ -813,7 +822,7 @@ lemma pF_liftP (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected
   · have hl : D.liftP j X = X :=
       D.liftP_of_not fun b _ h => sh_ne_mod_of_mod (D.P_mod b) hR.1 h.symm
     rw [hl]
-    have := (D.perron_regular hskew hup hconn hwild sd i0 hR).1
+    have := hpreg hR
     exact ⟨this.ne, Or.inr ⟨hR, this⟩⟩
 
 /-- **The sign pattern at a root `r_j`.** For an order `o` whose frame consists of the `c`-vectors
@@ -854,6 +863,7 @@ theorem sign_at_prefix (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabe
   have hρ : 0 < sd.ρ := by linarith [sd.one_lt]
   obtain ⟨hne, -⟩ := pF_liftP hskew hup hconn hwild sd i0 j
     ((ctOf C.complement (srcPrefix n j ++ q)).2.fd (τ (o.symm x)))
+    (fun hR => (perron_regular_ct C (axisFacts hskew hup hconn hwild sd) hskew hup _ _ hR).1)
   simp only [hza]
   refine ⟨fun h => hne (by nlinarith [h]), ⟨fun h => ?_, fun h => ?_⟩⟩
   · by_contra hc; push Not at hc; nlinarith [mul_le_mul_of_nonneg_left hc hρ.le]
@@ -1068,6 +1078,7 @@ theorem chain_sub (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled 
     intro x
     rw [(hzx x).2]
     obtain ⟨-, hcase⟩ := pF_liftP hskew hup hconn hwild sd i0 j (T.2.fd (τ (o.symm x)))
+      (fun hR => (perron_regular_ct C (axisFacts hskew hup hconn hwild sd) hskew hup _ _ hR).1)
     rcases hcase with ⟨y, hy, hiff⟩ | ⟨hR, hneg⟩
     · rw [hiff]
       constructor
@@ -1278,7 +1289,8 @@ theorem chain_sup (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled 
   have hPinv : ∀ a, (frameP B0 j)⁻¹ *ᵥ (L *ᵥ simple a) = (seedOf (rootQ B0 j) ks').cvec (σ a) :=
     fun a => by
       rw [hLe, mulVec_mulVec, nonsing_inv_mul _ (frameP_det hskew hup hjn.le), one_mulVec]
-  have hgen2 : Generic B0 (phiU sd u₂) := D.phiU_generic hskew hup hconn hwild sd hu₂ i0 hk3
+  have hgen2 : Generic B0 (phiU sd u₂) := phiU_generic' hskew hup hconn hwild sd hu₂
+    (fun x => by rw [← D.uT_eq_tu hskew hup]; exact hk3 x)
   have hsgn : ∀ a, (Nonneg ((seedOf (rootQ B0 j) ks').cvec (σ a)) ↔
       0 < ev (phiU sd u₂) (L *ᵥ simple a)) := fun a => by
     rw [← hPinv]
@@ -1311,6 +1323,7 @@ theorem chain_sup (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled 
     rw [(hzx x).2, hτo, hqct, hJc]
     obtain ⟨hsh1, hsh2⟩ := shift_ctOf C hskew hup a b ks (lam₀ x)
     obtain ⟨-, hcase⟩ := pF_liftP hskew hup hconn hwild sd i0 j (T.2.fd (lam₀ x))
+      (fun hR => (perron_regular_ct C (axisFacts hskew hup hconn hwild sd) hskew hup _ _ hR).1)
     rcases hcase with ⟨y', hy', hiff⟩ | ⟨hR, hneg⟩
     · rw [hiff, ← hsec]
       rcases fd_cases (T₀.2.fd (lam₀ x)) with ⟨y, hy⟩ | hR0

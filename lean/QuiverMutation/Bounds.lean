@@ -441,7 +441,7 @@ variable {B : Mat n} (D : DerivedModel B)
 /-- **Lemma `heights`** (first part). If `u` is `δ`-good (`|log u - log u(X)| ≥ δ` for all
 `X ∈ T`), every positive root `β` of the chamber of `φ_u` (in particular every simple root) has
 `φ_u(β)/√u ≥ min(δ, 2) √|p(β) q(β)|`. -/
-theorem heights (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem heights [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {u δ : ℝ} (hu : 0 < u)
     (hgood : ∀ x, δ ≤ |Real.log u - Real.log (D.uT sd x)|) {β : Vec n}
     (hβ : β ∈ PosSys B (phiU sd u)) :
@@ -592,7 +592,7 @@ theorem scale (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
 functional `ψ = η (φ_u ∘ L)`), if the simple roots of the chamber of `φ_u` have `φ_u`-height at
 least `h > 0` and the initial heights `|ψ(e_a)|` are at most `H₀`, then every run of the descent
 makes at most `n (1 + H₀/(η h))ⁿ` steps. (In the writeup `h = h(u) ≥ √u g_*`, Lemma `gstar`.) -/
-theorem descentbound (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem descentbound [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))

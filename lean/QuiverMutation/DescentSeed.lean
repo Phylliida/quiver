@@ -58,7 +58,7 @@ namespace DerivedModel
 variable {B : Mat n} (D : DerivedModel B)
 
 /-- The start of the descent satisfies the invariant on the side of `B⁰`. -/
-theorem descent_start_inv (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem descent_start_inv [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
@@ -114,7 +114,7 @@ theorem descent_start_inv (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : Is
     rw [this]; exact IsWgen.gen a
 
 /-- **Proposition `descent`.** -/
-theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem prop_descent [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
@@ -178,7 +178,7 @@ theorem prop_descent (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
 
 /-- **Proposition `descent`, terminal form**: a terminal basis `Γ` of the descent is mapped by `L`
 to the simple system (in some order) of the chamber of `φ_u`. -/
-theorem prop_descent_terminal (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem prop_descent_terminal [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n}
     (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))

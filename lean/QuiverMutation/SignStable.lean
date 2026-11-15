@@ -1,5 +1,6 @@
 import QuiverMutation.TauShift
 import QuiverMutation.Slices
+import QuiverMutation.AxisFacts
 
 /-!
 # Proposition `signstable` (writeup §5.7)
@@ -22,7 +23,7 @@ variable (D : DerivedModel B)
 
 include D in
 /-- `q` does not vanish on real roots (Lemma `perron`(e) and positivity on `T`). -/
-lemma ev_qF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+lemma ev_qF_ne_zero [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : Vec n}
     (hβ : IsRealRoot (cartan B) β) : ev (qF sd) β ≠ 0 := by
   rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
@@ -34,7 +35,7 @@ lemma ev_qF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
 include D in
 /-- **Proposition `signstable`**, from a cluster category `C` for `D`. -/
 theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n)
+    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (i0 : Fin n)
     (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
       (seedOf B ks').B = relabel π (seedOf B ks).B ∧
@@ -44,9 +45,9 @@ theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : Upp
   have hroot : ∀ a, IsRealRoot (cartan B) (c' a) :=
     ((speyerThomas B hskew hup c').1 ⟨ks1, 1, fun _ => rfl⟩).1
   have hq0 : ∀ a, ev (qF sd) (c' a) ≠ 0 :=
-    fun a => D.ev_qF_ne_zero hskew hup hconn hwild sd i0 (hroot a)
+    fun a => (hF.pq_ne (hroot a)).2
   have hym := ellM_ym_eq hskew hup sd
-  have hyp := D.ellP_yp_pos hskew hup hconn hwild sd i0
+  have hyp := hF.ellP_yp
   have hymneg : ellM sd ⬝ᵥ sd.ym < 0 := by rw [hym]; nlinarith [sd.one_lt]
   set d : Fin n → ℝ := fun a => ellM sd ⬝ᵥ vR (c' a) / ellM sd ⬝ᵥ sd.ym
   have hd : ∀ a, d a = ev (qF sd) (c' a) / (-(ellM sd ⬝ᵥ sd.ym)) := by
@@ -117,12 +118,12 @@ theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : Upp
 include D in
 /-- **Proposition `signstable`** (the cluster category from `clusterModel_exists`). -/
 theorem signstable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
-    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) (ks : List (Fin n)) :
+    (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (i0 : Fin n) (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
       (seedOf B ks').B = relabel π (seedOf B ks).B ∧
       ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) := by
   obtain ⟨D', ⟨C'⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact D'.signstable_of_cluster C' hskew hup hconn hwild sd i0 ks
+  exact D'.signstable_of_cluster C' hskew hup hconn hwild sd hF i0 ks
 
 end DerivedModel
 

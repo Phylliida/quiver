@@ -261,7 +261,7 @@ variable {m : ℕ} {B : Mat (m + 1)} (D : DerivedModel B)
 /-- **Proposition `anyclass`** (relative to a seed order): every order reached from a seed order by
 rotations and exchanges of unjoined adjacent vertices has transport data, so the descent there
 never runs forever for generic `u` (and ends at a slice chamber, Proposition `descent`). -/
-theorem anyclass (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem anyclass [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin (m + 1)) (ks : List (Fin (m + 1))) :
     ∃ σ : Equiv.Perm (Fin (m + 1)), ∀ C' : Mat (m + 1),
       Relation.ReflTransGen OrderMove (relabel σ (seedOf B ks).B) C' →

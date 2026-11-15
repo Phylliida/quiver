@@ -71,14 +71,8 @@ structure DerivedModel (B : Mat n) where
   -- autoequivalences and Serre duality
   sh_tau : ∀ X, sh (tau X) = tau (sh X)
   hom_sh : ∀ X Y, hom (sh X) (sh Y) = hom X Y
-  hom_tau : ∀ X Y, hom (tau X) (tau Y) = hom X Y
   /-- Serre duality `Hom(X, Y[1]) ≅ D Hom(Y, τX)` [Ha88, I.4.6]. -/
   serre : ∀ X Y, hom X (sh Y) = hom Y (tau X)
-  /-- Indecomposable objects are nonzero. -/
-  hom_self : ∀ X, 1 ≤ hom X X
-  -- (H1): hereditary heart
-  /-- Every indecomposable object is `M[r]` for an indecomposable module `M` [Ha88, I.5.2]. -/
-  mod_decomp : ∀ X, ∃ M, ∃ r : ℤ, IsMod M ∧ X = (sh ^ r) M
   mod_unique : ∀ M N (r s : ℤ), IsMod M → IsMod N → (sh ^ r) M = (sh ^ s) N → r = s
   /-- Hereditary: `Hom(M, N[r]) = Ext^r(M, N) = 0` unless `r ∈ {0, 1}`. -/
   hom_mod_vanish : ∀ M N (r : ℤ), IsMod M → IsMod N → r ≠ 0 → r ≠ 1 → hom M ((sh ^ r) N) = 0
@@ -99,22 +93,36 @@ structure DerivedModel (B : Mat n) where
   T_cls_inj : ∀ x y : ℤ × Fin n, cls ((tau ^ x.1) (P x.2)) = cls ((tau ^ y.1) (P y.2)) → x = y
   /-- No module is both preprojective and preinjective (`Q₀` is not Dynkin) [Ri84, 2.4]. -/
   T_ne_sh : ∀ x y : ℤ × Fin n, (tau ^ x.1) (P x.2) ≠ sh ((tau ^ y.1) (P y.2))
-  -- (H3): directedness
-  /-- Irreducible maps are nonzero: an arrow `x → y` of `ℤQ₀ᵒᵖ` gives `Hom(x, y) ≠ 0`. -/
-  arrow_hom : ∀ x y, TArrow B x y → hom ((tau ^ x.1) (P x.2)) ((tau ^ y.1) (P y.2)) ≠ 0
   /-- The transjective component is directed and standard, with Auslander–Reiten quiver `ℤQ₀ᵒᵖ`:
   a nonzero map is a sum of composites of irreducible maps along paths [Ha88, I.5.5], [Ri84, 2.4]. -/
   hom_path : ∀ x y, hom ((tau ^ x.1) (P x.2)) ((tau ^ y.1) (P y.2)) ≠ 0 → TPath B x y
+
+namespace DerivedModel
+
+variable {B : Mat n}
+
+/-- **Further derived-category facts**, used only by internal lemmas stated for an arbitrary model
+(the older proofs through the derived category, now superseded by the model-free ports `TF.*`,
+`GenSection.lean`, `GenPSet.lean`). They are not asserted by any axiom: `clusterModel_exists`
+asserts a `DerivedModel` only, and no reported theorem uses these facts (`Tests/Axioms.lean`). -/
+class Extra (D : DerivedModel B) : Prop where
+  hom_tau : ∀ X Y, D.hom (D.tau X) (D.tau Y) = D.hom X Y
+  -- (H1): hereditary heart
+  /-- Every indecomposable object is `M[r]` for an indecomposable module `M` [Ha88, I.5.2]. -/
+  mod_decomp : ∀ X, ∃ M, ∃ r : ℤ, D.IsMod M ∧ X = (D.sh ^ r) M
+  -- (H3): directedness
+  /-- Irreducible maps are nonzero: an arrow `x → y` of `ℤQ₀ᵒᵖ` gives `Hom(x, y) ≠ 0`. -/
+  arrow_hom : ∀ x y, TArrow B x y → D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) ≠ 0
   /-- No nonzero maps from preinjective to preprojective modules [Ri84, 2.4]. -/
   hom_preinj_preproj : ∀ (x y : ℤ × Fin n), 1 ≤ x.1 → y.1 ≤ 0 →
-    hom (sh ((tau ^ x.1) (P x.2))) ((tau ^ y.1) (P y.2)) = 0
+    D.hom (D.sh ((D.tau ^ x.1) (D.P x.2))) ((D.tau ^ y.1) (D.P y.2)) = 0
   /-- No nonzero maps from regular to preprojective modules [Ri84, 3.1]. -/
-  hom_reg_preproj : ∀ R (y : ℤ × Fin n), IsMod R → (∀ x : ℤ × Fin n, R ≠ (tau ^ x.1) (P x.2)) →
-    (∀ x : ℤ × Fin n, R ≠ sh ((tau ^ x.1) (P x.2))) → y.1 ≤ 0 → hom R ((tau ^ y.1) (P y.2)) = 0
+  hom_reg_preproj : ∀ R (y : ℤ × Fin n), D.IsMod R → (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) →
+    (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2))) → y.1 ≤ 0 → D.hom R ((D.tau ^ y.1) (D.P y.2)) = 0
   /-- No nonzero maps from preinjective to regular modules [Ri84, 3.1]. -/
-  hom_preinj_reg : ∀ R (x : ℤ × Fin n), IsMod R → (∀ y : ℤ × Fin n, R ≠ (tau ^ y.1) (P y.2)) →
-    (∀ y : ℤ × Fin n, R ≠ sh ((tau ^ y.1) (P y.2))) → 1 ≤ x.1 →
-    hom (sh ((tau ^ x.1) (P x.2))) R = 0
+  hom_preinj_reg : ∀ R (x : ℤ × Fin n), D.IsMod R → (∀ y : ℤ × Fin n, R ≠ (D.tau ^ y.1) (D.P y.2)) →
+    (∀ y : ℤ × Fin n, R ≠ D.sh ((D.tau ^ y.1) (D.P y.2))) → 1 ≤ x.1 →
+    D.hom (D.sh ((D.tau ^ x.1) (D.P x.2))) R = 0
   -- exceptional pairs
   /-- **Kronecker subcategories** [Bo89]: an exceptional pair `(E, F)` in the transjective
   component with `Hom^•(E, F) = Hom(E, F)` of dimension `m ≥ 2` generates a thick subcategory
@@ -122,42 +130,42 @@ structure DerivedModel (B : Mat n) where
   the preprojective `K_m`-modules are pairwise non-isomorphic, satisfy
   `[E_{j+1}] = m[E_j] - [E_{j-1}]`, and `Hom(E, E_j) ≠ 0`. -/
   kronecker : ∀ (x y : ℤ × Fin n),
-    (∀ r : ℤ, hom ((tau ^ y.1) (P y.2)) ((sh ^ r) ((tau ^ x.1) (P x.2))) = 0) →
-    (∀ r : ℤ, r ≠ 0 → hom ((tau ^ x.1) (P x.2)) ((sh ^ r) ((tau ^ y.1) (P y.2))) = 0) →
-    2 ≤ hom ((tau ^ x.1) (P x.2)) ((tau ^ y.1) (P y.2)) →
-    ∃ E : ℕ → Obj, Function.Injective E ∧ E 0 = (tau ^ x.1) (P x.2) ∧
-      E 1 = (tau ^ y.1) (P y.2) ∧
-      (∀ j, cls (E (j + 2)) = (hom ((tau ^ x.1) (P x.2)) ((tau ^ y.1) (P y.2)) : ℤ) •
-        cls (E (j + 1)) - cls (E j)) ∧
-      ∀ j, hom ((tau ^ x.1) (P x.2)) (E j) ≠ 0
+    (∀ r : ℤ, D.hom ((D.tau ^ y.1) (D.P y.2)) ((D.sh ^ r) ((D.tau ^ x.1) (D.P x.2))) = 0) →
+    (∀ r : ℤ, r ≠ 0 → D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.sh ^ r) ((D.tau ^ y.1) (D.P y.2))) = 0) →
+    2 ≤ D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) →
+    ∃ E : ℕ → D.Obj, Function.Injective E ∧ E 0 = (D.tau ^ x.1) (D.P x.2) ∧
+      E 1 = (D.tau ^ y.1) (D.P y.2) ∧
+      (∀ j, D.cls (E (j + 2)) = (D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) : ℤ) •
+        D.cls (E (j + 1)) - D.cls (E j)) ∧
+      ∀ j, D.hom ((D.tau ^ x.1) (D.P x.2)) (E j) ≠ 0
   /-- **Cones** [Ha88, I.1], [CB93]: for an exceptional pair `(A, B)` in the transjective
   component with `Hom^•(A, B) = Hom(A, B)` one-dimensional, the cone `Z` of a nonzero `A → B` is
   indecomposable (a shift of the left mutation), `[Z] = [B] - [A]`, and in the triangle
   `A → B → Z → A[1]` both `B → Z` and `Z → A[1]` are nonzero (otherwise the triangle splits). -/
   cone : ∀ (x y : ℤ × Fin n),
-    (∀ r : ℤ, hom ((tau ^ y.1) (P y.2)) ((sh ^ r) ((tau ^ x.1) (P x.2))) = 0) →
-    (∀ r : ℤ, r ≠ 0 → hom ((tau ^ x.1) (P x.2)) ((sh ^ r) ((tau ^ y.1) (P y.2))) = 0) →
-    hom ((tau ^ x.1) (P x.2)) ((tau ^ y.1) (P y.2)) = 1 →
-    ∃ Z, cls Z = cls ((tau ^ y.1) (P y.2)) - cls ((tau ^ x.1) (P x.2)) ∧
-      hom ((tau ^ y.1) (P y.2)) Z ≠ 0 ∧ hom Z (sh ((tau ^ x.1) (P x.2))) ≠ 0
+    (∀ r : ℤ, D.hom ((D.tau ^ y.1) (D.P y.2)) ((D.sh ^ r) ((D.tau ^ x.1) (D.P x.2))) = 0) →
+    (∀ r : ℤ, r ≠ 0 → D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.sh ^ r) ((D.tau ^ y.1) (D.P y.2))) = 0) →
+    D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) = 1 →
+    ∃ Z, D.cls Z = D.cls ((D.tau ^ y.1) (D.P y.2)) - D.cls ((D.tau ^ x.1) (D.P x.2)) ∧
+      D.hom ((D.tau ^ y.1) (D.P y.2)) Z ≠ 0 ∧ D.hom Z (D.sh ((D.tau ^ x.1) (D.P x.2))) ≠ 0
   -- (H4) and the regular modules
   /-- **Kac's theorem** [Ka80]: every positive real root is the class of an indecomposable
   module. -/
-  kac : ∀ β, IsRealRoot (cartan B) β → Nonneg β → ∃ M, IsMod M ∧ cls M = β
+  kac : ∀ β, IsRealRoot (cartan B) β → Nonneg β → ∃ M, D.IsMod M ∧ D.cls M = β
   /-- **de la Peña–Takane** [dlPT90, main theorem]: for a regular module `R`,
   `ρ^{-k} Φ^k [R] → λ y⁺` with `λ > 0`. -/
-  dlPT_plus : ∀ (sd : SpectralData B) R, IsMod R → (∀ x : ℤ × Fin n, R ≠ (tau ^ x.1) (P x.2)) →
-    (∀ x : ℤ × Fin n, R ≠ sh ((tau ^ x.1) (P x.2))) →
+  dlPT_plus : ∀ (sd : SpectralData B) R, D.IsMod R → (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) →
+    (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2))) →
     ∃ c : ℝ, 0 < c ∧ Filter.Tendsto
-      (fun k : ℕ => (sd.ρ ^ k)⁻¹ • ((toReal (coxeter B)) ^ k *ᵥ vR (cls R)))
+      (fun k : ℕ => (sd.ρ ^ k)⁻¹ • ((toReal (coxeter B)) ^ k *ᵥ vR (D.cls R)))
       Filter.atTop (nhds (c • sd.yp))
   /-- [dlPT90] for `kQ₀ᵒᵖ`, through the duality `D = Hom_k(-, k)` (writeup, proof of Lemma
   `perron`(e)): `ρ^{-k} Φ^{-k} [R] → λ y⁻` with `λ > 0`. -/
-  dlPT_minus : ∀ (sd : SpectralData B) R, IsMod R → (∀ x : ℤ × Fin n, R ≠ (tau ^ x.1) (P x.2)) →
-    (∀ x : ℤ × Fin n, R ≠ sh ((tau ^ x.1) (P x.2))) →
+  dlPT_minus : ∀ (sd : SpectralData B) R, D.IsMod R → (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) →
+    (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2))) →
     ∃ c : ℝ, 0 < c ∧ Filter.Tendsto
       (fun k : ℕ => (sd.ρ ^ k)⁻¹ • ((toReal (coxPow (companion_isUnitri B) (-1))) ^ k *ᵥ
-        vR (cls R)))
+        vR (D.cls R)))
       Filter.atTop (nhds (c • sd.ym))
   -- slices (writeup Proposition `slice`)
   /-- **Slices** [Ha88, I.5], [Ri84, 4.2]: for a section `k` of `ℤQ₀ᵒᵖ`, `T_k = ⊕ τ^{k_i} P_i` is a
@@ -177,10 +185,90 @@ structure DerivedModel (B : Mat n) where
         mutateSeq ks B = relabel π (quiverOfGram ((colMat fun a => w *ᵥ simple (σ a))ᵀ *
           companion B * colMat fun a => w *ᵥ simple (σ a)))) ∧
       ∀ β, (∃ u, IsRealRoot (cartan B) u ∧ Nonneg u ∧ β = w *ᵥ u) ↔
-        ((∃ x : ℤ × Fin n, x.1 ≤ k x.2 ∧ β = cls ((tau ^ x.1) (P x.2))) ∨
-         (IsRealRoot (cartan B) β ∧ ∃ R, IsMod R ∧ cls R = β ∧
-            (∀ x : ℤ × Fin n, R ≠ (tau ^ x.1) (P x.2)) ∧
-            (∀ x : ℤ × Fin n, R ≠ sh ((tau ^ x.1) (P x.2)))) ∨
-         (∃ x : ℤ × Fin n, k x.2 < x.1 ∧ β = -cls ((tau ^ x.1) (P x.2))))
+        ((∃ x : ℤ × Fin n, x.1 ≤ k x.2 ∧ β = D.cls ((D.tau ^ x.1) (D.P x.2))) ∨
+         (IsRealRoot (cartan B) β ∧ ∃ R, D.IsMod R ∧ D.cls R = β ∧
+            (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) ∧
+            (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2)))) ∨
+         (∃ x : ℤ × Fin n, k x.2 < x.1 ∧ β = -D.cls ((D.tau ^ x.1) (D.P x.2))))
+
+
+theorem hom_tau (D : DerivedModel B) [h : D.Extra] : ∀ X Y, D.hom (D.tau X) (D.tau Y) = D.hom X Y :=
+  h.hom_tau
+
+theorem mod_decomp (D : DerivedModel B) [h : D.Extra] : ∀ X, ∃ M, ∃ r : ℤ, D.IsMod M ∧ X = (D.sh ^ r) M :=
+  h.mod_decomp
+
+theorem arrow_hom (D : DerivedModel B) [h : D.Extra] : ∀ x y, TArrow B x y → D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) ≠ 0 :=
+  h.arrow_hom
+
+theorem hom_preinj_preproj (D : DerivedModel B) [h : D.Extra] : ∀ (x y : ℤ × Fin n), 1 ≤ x.1 → y.1 ≤ 0 →
+    D.hom (D.sh ((D.tau ^ x.1) (D.P x.2))) ((D.tau ^ y.1) (D.P y.2)) = 0 :=
+  h.hom_preinj_preproj
+
+theorem hom_reg_preproj (D : DerivedModel B) [h : D.Extra] : ∀ R (y : ℤ × Fin n), D.IsMod R → (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) →
+    (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2))) → y.1 ≤ 0 → D.hom R ((D.tau ^ y.1) (D.P y.2)) = 0 :=
+  h.hom_reg_preproj
+
+theorem hom_preinj_reg (D : DerivedModel B) [h : D.Extra] : ∀ R (x : ℤ × Fin n), D.IsMod R → (∀ y : ℤ × Fin n, R ≠ (D.tau ^ y.1) (D.P y.2)) →
+    (∀ y : ℤ × Fin n, R ≠ D.sh ((D.tau ^ y.1) (D.P y.2))) → 1 ≤ x.1 →
+    D.hom (D.sh ((D.tau ^ x.1) (D.P x.2))) R = 0 :=
+  h.hom_preinj_reg
+
+theorem kronecker (D : DerivedModel B) [h : D.Extra] : ∀ (x y : ℤ × Fin n),
+    (∀ r : ℤ, D.hom ((D.tau ^ y.1) (D.P y.2)) ((D.sh ^ r) ((D.tau ^ x.1) (D.P x.2))) = 0) →
+    (∀ r : ℤ, r ≠ 0 → D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.sh ^ r) ((D.tau ^ y.1) (D.P y.2))) = 0) →
+    2 ≤ D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) →
+    ∃ E : ℕ → D.Obj, Function.Injective E ∧ E 0 = (D.tau ^ x.1) (D.P x.2) ∧
+      E 1 = (D.tau ^ y.1) (D.P y.2) ∧
+      (∀ j, D.cls (E (j + 2)) = (D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) : ℤ) •
+        D.cls (E (j + 1)) - D.cls (E j)) ∧
+      ∀ j, D.hom ((D.tau ^ x.1) (D.P x.2)) (E j) ≠ 0 :=
+  h.kronecker
+
+theorem cone (D : DerivedModel B) [h : D.Extra] : ∀ (x y : ℤ × Fin n),
+    (∀ r : ℤ, D.hom ((D.tau ^ y.1) (D.P y.2)) ((D.sh ^ r) ((D.tau ^ x.1) (D.P x.2))) = 0) →
+    (∀ r : ℤ, r ≠ 0 → D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.sh ^ r) ((D.tau ^ y.1) (D.P y.2))) = 0) →
+    D.hom ((D.tau ^ x.1) (D.P x.2)) ((D.tau ^ y.1) (D.P y.2)) = 1 →
+    ∃ Z, D.cls Z = D.cls ((D.tau ^ y.1) (D.P y.2)) - D.cls ((D.tau ^ x.1) (D.P x.2)) ∧
+      D.hom ((D.tau ^ y.1) (D.P y.2)) Z ≠ 0 ∧ D.hom Z (D.sh ((D.tau ^ x.1) (D.P x.2))) ≠ 0 :=
+  h.cone
+
+theorem kac (D : DerivedModel B) [h : D.Extra] : ∀ β, IsRealRoot (cartan B) β → Nonneg β → ∃ M, D.IsMod M ∧ D.cls M = β :=
+  h.kac
+
+theorem dlPT_plus (D : DerivedModel B) [h : D.Extra] : ∀ (sd : SpectralData B) R, D.IsMod R → (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) →
+    (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2))) →
+    ∃ c : ℝ, 0 < c ∧ Filter.Tendsto
+      (fun k : ℕ => (sd.ρ ^ k)⁻¹ • ((toReal (coxeter B)) ^ k *ᵥ vR (D.cls R)))
+      Filter.atTop (nhds (c • sd.yp)) :=
+  h.dlPT_plus
+
+theorem dlPT_minus (D : DerivedModel B) [h : D.Extra] : ∀ (sd : SpectralData B) R, D.IsMod R → (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) →
+    (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2))) →
+    ∃ c : ℝ, 0 < c ∧ Filter.Tendsto
+      (fun k : ℕ => (sd.ρ ^ k)⁻¹ • ((toReal (coxPow (companion_isUnitri B) (-1))) ^ k *ᵥ
+        vR (D.cls R)))
+      Filter.atTop (nhds (c • sd.ym)) :=
+  h.dlPT_minus
+
+theorem slice (D : DerivedModel B) [h : D.Extra] : ∀ k : Fin n → ℤ, IsSection B k →
+    ∃ (w : Mat n) (σ : Equiv.Perm (Fin n)), IsW (cartan B) w ∧
+      IsUnitri ((colMat fun a => w *ᵥ simple (σ a))ᵀ * companion B *
+        colMat fun a => w *ᵥ simple (σ a)) ∧
+      (∀ a b, a < b → ((colMat fun a => w *ᵥ simple (σ a))ᵀ * companion B *
+        colMat fun a => w *ᵥ simple (σ a)) a b ≤ 0) ∧
+      (∃ (ks : List (Fin n)) (π : Equiv.Perm (Fin n)),
+        mutateSeq ks B = relabel π (quiverOfGram ((colMat fun a => w *ᵥ simple (σ a))ᵀ *
+          companion B * colMat fun a => w *ᵥ simple (σ a)))) ∧
+      ∀ β, (∃ u, IsRealRoot (cartan B) u ∧ Nonneg u ∧ β = w *ᵥ u) ↔
+        ((∃ x : ℤ × Fin n, x.1 ≤ k x.2 ∧ β = D.cls ((D.tau ^ x.1) (D.P x.2))) ∨
+         (IsRealRoot (cartan B) β ∧ ∃ R, D.IsMod R ∧ D.cls R = β ∧
+            (∀ x : ℤ × Fin n, R ≠ (D.tau ^ x.1) (D.P x.2)) ∧
+            (∀ x : ℤ × Fin n, R ≠ D.sh ((D.tau ^ x.1) (D.P x.2)))) ∨
+         (∃ x : ℤ × Fin n, k x.2 < x.1 ∧ β = -D.cls ((D.tau ^ x.1) (D.P x.2))))
+ :=
+  h.slice
+
+end DerivedModel
 
 end QuiverMutation

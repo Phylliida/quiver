@@ -157,7 +157,7 @@ variable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B) (hwi
 include hskew hup hconn hwild
 
 /-- **Lemma `kronecker`.** -/
-theorem kronecker_lemma (x y : ℤ × Fin n)
+theorem kronecker_lemma [D.Extra] (x y : ℤ × Fin n)
     (h1 : ∀ r : ℤ, D.hom (D.tobj y) ((D.sh ^ r) (D.tobj x)) = 0)
     (h2 : ∀ r : ℤ, r ≠ 0 → D.hom (D.tobj x) ((D.sh ^ r) (D.tobj y)) = 0)
     (hm : 2 ≤ D.hom (D.tobj x) (D.tobj y)) : D.uT sd y < D.uT sd x := by
@@ -286,7 +286,7 @@ lemma cls_eq_add_of_cone {X Y Z : D.Obj} (h : D.cls Z = D.cls Y - D.cls X) :
   constructor <;> simp [pv, qv, this, ev_add]
 
 /-- **Theorem M, the step**: a violation produces one whose ratio is multiplied by `ρ²`. -/
-theorem viol_step (hne : ∀ i : Fin n, ∃ j, j ≠ i) (a b : ℤ × Fin n) (hv : D.Viol sd a b) :
+theorem viol_step [D.Extra] (hne : ∀ i : Fin n, ∃ j, j ≠ i) (a b : ℤ × Fin n) (hv : D.Viol sd a b) :
     ∃ a' b', D.Viol sd a' b' ∧ sd.ρ ^ 2 * (D.uT sd b / D.uT sd a) ≤ D.uT sd b' / D.uT sd a' := by
   obtain ⟨hab, hhom, hle⟩ := hv
   have hρ1 := sd.one_lt
@@ -462,7 +462,7 @@ lemma ratio_bound : ∃ Ω : ℝ, ∀ a b : ℤ × Fin n, D.hom (D.tobj a) (D.to
 
 /-- **Theorem M.** If `x ≠ y` in the transjective component and `Hom(τ^{x₁}P_{x₂}, τ^{y₁}P_{y₂})
 ≠ 0`, then `u(x) > u(y)`. -/
-theorem theoremM (x y : ℤ × Fin n) (hxy : x ≠ y) (h : D.hom (D.tobj x) (D.tobj y) ≠ 0) :
+theorem theoremM [D.Extra] (x y : ℤ × Fin n) (hxy : x ≠ y) (h : D.hom (D.tobj x) (D.tobj y) ≠ 0) :
     D.uT sd y < D.uT sd x := by
   by_contra hcon
   push Not at hcon

@@ -149,7 +149,7 @@ namespace DerivedModel
 variable (D : DerivedModel B)
 
 include D in
-lemma ev_pF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+lemma ev_pF_ne_zero [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : Vec n}
     (hβ : IsRealRoot (cartan B) β) : ev (pF sd) β ≠ 0 := by
   rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
@@ -160,7 +160,7 @@ lemma ev_pF_ne_zero (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnec
 
 include D in
 /-- **Lemma `lower`(d)**: `ν(Q, v) ≥ νlow n β`. -/
-theorem nu_lower (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+theorem nu_lower [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : ℕ}
     (hβ : ∀ i j, |B i j| ≤ β) (v : Fin n) :
     nuLow n β ≤ |ellP sd v * ellM sd v| / |ellP sd ⬝ᵥ sd.yp| := by

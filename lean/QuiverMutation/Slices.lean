@@ -74,7 +74,7 @@ variable (hskew : IsSkew B) (hup : UpperLabelled B)
 include hskew hup
 
 /-- Every real root is `±[X]` with `X ∈ T` or `X` regular (writeup (H4), via Kac's theorem). -/
-lemma realRoot_cases {β : Vec n} (hβ : IsRealRoot (cartan B) β) :
+lemma realRoot_cases [D.Extra] {β : Vec n} (hβ : IsRealRoot (cartan B) β) :
     (∃ x, β = D.cls (D.tobj x)) ∨ (∃ x, β = -D.cls (D.tobj x)) ∨
       (∃ R, D.IsRegular R ∧ β = D.cls R) ∨ (∃ R, D.IsRegular R ∧ β = -D.cls R) := by
   rcases realRoot_nonneg_or_nonpos B hskew hβ with hnn | hnp
@@ -102,14 +102,14 @@ lemma ev_phiU_tobj (sd : SpectralData B) (u : ℝ) (x : ℤ × Fin n) :
   field_simp
 
 /-- **Lemma `axis`(a)**: `φ_u([R]) > 0` for regular `R` and `u > 0`. -/
-lemma ev_phiU_regular (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
+lemma ev_phiU_regular [D.Extra] (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
     (hu : 0 < u) (i : Fin n) {R : D.Obj} (hR : D.IsRegular R) :
     0 < ev (phiU sd u) (D.cls R) := by
   obtain ⟨hp, hq⟩ := D.perron_regular hskew hup hconn hwild sd i hR
   rw [ev_phiU]; nlinarith
 
 /-- **Lemma `axis`(b)**: genericity. -/
-theorem phiU_generic (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
+theorem phiU_generic [D.Extra] (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
     (hu : 0 < u) (i : Fin n) (hgen : ∀ x, D.uT sd x ≠ u) : Generic B (phiU sd u) := by
   intro β hβ
   rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
@@ -121,7 +121,7 @@ theorem phiU_generic (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralDa
   · rw [ev_neg, neg_ne_zero]; exact (D.ev_phiU_regular hskew hup hconn hwild sd hu i hR).ne'
 
 /-- **Lemma `axis`(b)**: the positive system of `φ_u`. -/
-theorem posSys_phiU (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
+theorem posSys_phiU [D.Extra] (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
     (hu : 0 < u) (i : Fin n) (β : Vec n) :
     β ∈ PosSys B (phiU sd u) ↔
       ((∃ x : ℤ × Fin n, D.uT sd x < u ∧ β = D.cls (D.tobj x)) ∨
@@ -153,7 +153,7 @@ theorem posSys_phiU (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralDat
 
 include D in
 /-- **Lemma `axis`(b)**: the inversion set of `φ_u` is finite. -/
-theorem invSet_phiU_finite (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B)
+theorem invSet_phiU_finite [D.Extra] (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B)
     {u : ℝ} (hu : 0 < u) (i : Fin n) : (InvSet B (phiU sd u)).Finite := by
   obtain ⟨M0, hM0⟩ := D.exists_level_lt sd hskew hup hu
   obtain ⟨M1, hM1⟩ := D.exists_level_gt sd hskew hup u
@@ -205,7 +205,7 @@ lemma ev_phiU_shift (sd : SpectralData B) (u : ℝ) (v : Vec n) :
 `T_{≥Σ}` for a section `Σ`, and the positive system of `φ_u` is the positive system of the slice:
 `wΔ⁺` with `w e_{σ 1}, …, w e_{σ n}` having upper unitriangular Euler Gram matrix with nonpositive
 off-diagonal entries, whose quiver is mutation equivalent to `Q₀`. -/
-theorem slicechamber (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
+theorem slicechamber [D.Extra] (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) {u : ℝ}
     (hu : 0 < u) (i : Fin n) (hgen : ∀ x, D.uT sd x ≠ u) :
     ∃ k : Fin n → ℤ, IsSection B k ∧ (∀ x : ℤ × Fin n, D.uT sd x < u ↔ x.1 ≤ k x.2) ∧
       ∃ (w : Mat n) (σ : Equiv.Perm (Fin n)), IsW (cartan B) w ∧

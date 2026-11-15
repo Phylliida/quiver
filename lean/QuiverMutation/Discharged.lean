@@ -2,6 +2,7 @@ import QuiverMutation.TheoremB
 import QuiverMutation.SelectExists
 import QuiverMutation.SelectMinus
 import QuiverMutation.ReflClass
+import QuiverMutation.TheoremBT2
 
 /-!
 # Results that use the remaining literature axioms
@@ -21,14 +22,30 @@ open Matrix
 
 variable {n : ℕ}
 
-/-- **Theorem M** (Hom version) in the derived model of `clusterModel_exists`. The arrow version,
-which is all the algorithms use, is `tu_arrow` (no axioms). -/
+/-- `u` strictly decreases along a nonempty path of `ℤQ₀ᵒᵖ` (from `tu_arrow`, no axioms). -/
+lemma tu_lt_of_tpath {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) {x y : ℤ × Fin n} (hp : TPath B x y) (hxy : x ≠ y) :
+    tu sd y < tu sd x := by
+  have hle : ∀ {a b : ℤ × Fin n}, TPath B a b → tu sd b ≤ tu sd a := by
+    intro a b h
+    induction h with
+    | refl => exact le_rfl
+    | tail _ hbc ih => exact le_trans (tu_arrow hskew hup sd hconn hwild hbc).le ih
+  rcases Relation.ReflTransGen.cases_head hp with h | ⟨c, hc, hcy⟩
+  · exact absurd h hxy
+  · exact lt_of_le_of_lt (hle hcy) (tu_arrow hskew hup sd hconn hwild hc)
+
+/-- **Theorem M** (Hom version) in the derived model of `clusterModel_exists`: from `hom_path` (a
+nonzero map between transjective objects runs along a path of irreducible maps) and the arrow
+version `tu_arrow` (no axioms), which is all the algorithms use. -/
 theorem theoremM' {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) :
     ∃ D : DerivedModel B, ∀ x y : ℤ × Fin n, x ≠ y → D.hom (D.tobj x) (D.tobj y) ≠ 0 →
       D.uT sd y < D.uT sd x := by
   obtain ⟨D, -⟩ := clusterModel_exists hskew hup hconn hwild
-  exact ⟨D, fun x y hxy h => D.theoremM sd hskew hup hconn hwild x y hxy h⟩
+  refine ⟨D, fun x y hxy h => ?_⟩
+  rw [D.uT_eq_tu hskew hup, D.uT_eq_tu hskew hup]
+  exact tu_lt_of_tpath hskew hup hconn hwild sd (D.hom_path x y h) hxy
 
 /-- Theorem `select` (passing classes have one-signed Perron vectors), with the cluster category of
 `clusterModel_exists`. -/
@@ -42,7 +59,8 @@ theorem select_pass' {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hz : ∀ v : Fin n → ℝ, chiR (companionAt B' o) z v = lp ⬝ᵥ v) :
     ∀ a, 0 < (g : ℝ) * z a := by
   obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact D.select_pass C hskew hup hconn hwild sd i0 hL hκ hlp hne hg hst hz
+  exact D.select_pass C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL hκ hlp
+    hne hg hst hz
 
 /-- Theorem `select`, uniqueness, with the cluster category of `clusterModel_exists`. -/
 theorem select_unique' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup : UpperLabelled B0)
@@ -65,7 +83,7 @@ theorem select_unique' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup 
     (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v) :
     SameOr B' o1 o2 := by
   obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact select_unique D C hskew hup hconn hwild sd i0 hB' hw hL1 hL2 hκ1 hκ2 hlp1 hlp2 heig1 heig2
+  exact select_unique D C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hB' hw hL1 hL2 hκ1 hκ2 hlp1 hlp2 heig1 heig2
     hne1 hne2 hg1 hg2 hst1 hst2 hz1 hz2
 
 /-- Theorem `select` for `λ₋`, with the cluster category of `clusterModel_exists`. -/
@@ -133,8 +151,7 @@ theorem theoremB' {B0 : Mat n} {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLab
               (∀ a b, a < b → gramOf (companionAt B σ) Γ π' a b ≤ 0) ∧
               IsConnected (quiverOfGram (gramOf (companionAt B σ) Γ π')) ∧
               CertifyOK B σ π' Γ := by
-  obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew0 hup0 hconn0 hwild0
-  exact D.theoremB hskew0 hup0 hconn0 hwild0 hks sd
+  exact TF.theoremB hskew0 hup0 hconn0 hwild0 hks sd
 
 /-- **Caldero–Keller** (*From triangulated categories to cluster algebras II*, Ann. Sci. ENS 39
 (2006), Thm 4; arXiv:math/0510251): mutation-equivalent acyclic quivers are reflection equivalent.

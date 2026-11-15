@@ -128,3 +128,7 @@ open QuiverMutation
 #print axioms QuiverMutation.DerivedModel.foldl_srcRound_P
 #print axioms QuiverMutation.DerivedModel.lemmaD_of_index
 #print axioms QuiverMutation.DerivedModel.ClusterModel.lemmaD
+#print axioms QuiverMutation.dvec_isRealRoot
+#print axioms QuiverMutation.axisFacts
+#print axioms QuiverMutation.DerivedModel.perron_regular_ct
+#print axioms QuiverMutation.TF.theoremB

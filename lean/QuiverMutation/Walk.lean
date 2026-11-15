@@ -149,7 +149,7 @@ lemma pset_flip' (hskew : IsSkew B) {S' : Set (ℤ × Fin n)} {x0 : ℤ × Fin n
 
 /-- **The standard chamber**: `P_{x₁ ≤ 0} = Δ⁺` (modules are preprojective, regular or
 preinjective). -/
-theorem pset_standard (hskew : IsSkew B) (hup : UpperLabelled B) :
+theorem pset_standard [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) :
     D.PSet {x | x.1 ≤ 0} = WPos B 1 := by
   have hS := isCartanLike_cartan hskew
   ext v
@@ -323,7 +323,7 @@ variable (sd : SpectralData B) (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
 include hskew hup hconn hwild
 
 /-- Level sets are `T_{≥Σ}` for sections, so their chambers are slice chambers. -/
-theorem level_slice {S' : Set (ℤ × Fin n)} (h : D.IsLevel sd S') :
+theorem level_slice [D.Extra] {S' : Set (ℤ × Fin n)} (h : D.IsLevel sd S') :
     ∃ (w : Mat n) (σ : Equiv.Perm (Fin n)), IsSliceChamber B w σ ∧ WPos B w = D.PSet S' := by
   obtain ⟨ustar, hus, J, hJ, rfl⟩ := h
   have hsucc : ∀ x y, TArrow B x y → x ∈ D.SJ sd ustar J → y ∈ D.SJ sd ustar J := by
@@ -367,7 +367,7 @@ theorem level_slice {S' : Set (ℤ × Fin n)} (h : D.IsLevel sd S') :
 /-- A walk state is a slice chamber: in a suitable order its Euler Gram matrix is upper
 unitriangular with nonpositive entries above the diagonal, and its quiver is mutation equivalent
 to `B`. -/
-theorem wstate_slice {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (h : D.WState sd Γ S') :
+theorem wstate_slice [D.Extra] {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (h : D.WState sd Γ S') :
     ∃ (w : Mat n) (σ : Equiv.Perm (Fin n)) (π : Equiv.Perm (Fin n)), IsSliceChamber B w σ ∧
       ∀ a, Γ (π a) = w *ᵥ simple (σ a) := by
   obtain ⟨hlev, w, τ, hw, hP, hΓ⟩ := h
@@ -379,7 +379,7 @@ theorem wstate_slice {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (h : D.WSt
   rw [hΓ, Equiv.apply_symm_apply, hρ]
 
 /-- **Walking towards larger `u`**: one step adds an object of smallest `u` outside `S'`. -/
-theorem walk_inc_step (i0 : Fin n) {Γ Γ' : Fin n → Vec n} {S' : Set (ℤ × Fin n)}
+theorem walk_inc_step [D.Extra] (i0 : Fin n) {Γ Γ' : Fin n → Vec n} {S' : Set (ℤ × Fin n)}
     (hst : D.WState sd Γ S') (hstep : WalkStep (cartan B) (ellP sd) (qF sd) Γ Γ') :
     ∃ y ∉ S', (∀ z ∉ S', D.uT sd y ≤ D.uT sd z) ∧ D.WState sd Γ' (insert y S') := by
   have hS := isCartanLike_cartan hskew
@@ -428,7 +428,7 @@ theorem walk_inc_step (i0 : Fin n) {Γ Γ' : Fin n → Vec n} {S' : Set (ℤ × 
       Matrix.mul_one]
 
 /-- **Walking towards smaller `u`**: one step removes an object of largest `u` in `S'`. -/
-theorem walk_dec_step (i0 : Fin n) {Γ Γ' : Fin n → Vec n} {S' : Set (ℤ × Fin n)}
+theorem walk_dec_step [D.Extra] (i0 : Fin n) {Γ Γ' : Fin n → Vec n} {S' : Set (ℤ × Fin n)}
     (hst : D.WState sd Γ S') (hstep : WalkStep (cartan B) (qF sd) (ellP sd) Γ Γ') :
     ∃ y ∈ S', (∀ z ∈ S', D.uT sd z ≤ D.uT sd y) ∧ D.WState sd Γ' (S' \ {y}) := by
   have hS := isCartanLike_cartan hskew
@@ -488,7 +488,7 @@ theorem walk_dec_step (i0 : Fin n) {Γ Γ' : Fin n → Vec n} {S' : Set (ℤ × 
       Matrix.mul_one]
 
 /-- In a walk state, the axis leaves the chamber towards larger `u` through some wall. -/
-lemma wstate_exit_inc {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (hst : D.WState sd Γ S') :
+lemma wstate_exit_inc [D.Extra] {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (hst : D.WState sd Γ S') :
     ∃ j, ev (qF sd) (Γ j) < 0 := by
   obtain ⟨hlev, w, τ, hw, hP, hΓ⟩ := hst
   obtain ⟨ym, hymS, hymin⟩ := D.exists_min_compl sd hskew hup hlev
@@ -503,7 +503,7 @@ lemma wstate_exit_inc {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (hst : D.
   exact ⟨τ.symm k, by rw [hΓ, Equiv.apply_symm_apply, ← hk, ev_neg]; linarith⟩
 
 /-- In a walk state, the axis leaves the chamber towards smaller `u` through some wall. -/
-lemma wstate_exit_dec {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (hst : D.WState sd Γ S') :
+lemma wstate_exit_dec [D.Extra] {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (hst : D.WState sd Γ S') :
     ∃ j, ev (ellP sd) (Γ j) < 0 := by
   obtain ⟨hlev, w, τ, hw, hP, hΓ⟩ := hst
   obtain ⟨ym, hymS, hymax⟩ := D.exists_max_mem sd hskew hup hlev
@@ -520,7 +520,7 @@ lemma wstate_exit_dec {Γ : Fin n → Vec n} {S' : Set (ℤ × Fin n)} (hst : D.
   exact ⟨τ.symm k, by rw [hΓ, Equiv.apply_symm_apply, ← hk, ev_ellP_eq]; linarith⟩
 
 /-- States reachable by the walk towards larger `u` are walk states. -/
-theorem walk_inc_reach (i0 : Fin n) {Γ0 Γ : Fin n → Vec n} {S0 : Set (ℤ × Fin n)}
+theorem walk_inc_reach [D.Extra] (i0 : Fin n) {Γ0 Γ : Fin n → Vec n} {S0 : Set (ℤ × Fin n)}
     (h0 : D.WState sd Γ0 S0)
     (h : Relation.ReflTransGen (WalkStep (cartan B) (ellP sd) (qF sd)) Γ0 Γ) :
     ∃ S', D.WState sd Γ S' := by
@@ -532,7 +532,7 @@ theorem walk_inc_reach (i0 : Fin n) {Γ0 Γ : Fin n → Vec n} {S0 : Set (ℤ ×
     exact ⟨_, hst⟩
 
 /-- States reachable by the walk towards smaller `u` are walk states. -/
-theorem walk_dec_reach (i0 : Fin n) {Γ0 Γ : Fin n → Vec n} {S0 : Set (ℤ × Fin n)}
+theorem walk_dec_reach [D.Extra] (i0 : Fin n) {Γ0 Γ : Fin n → Vec n} {S0 : Set (ℤ × Fin n)}
     (h0 : D.WState sd Γ0 S0)
     (h : Relation.ReflTransGen (WalkStep (cartan B) (qF sd) (ellP sd)) Γ0 Γ) :
     ∃ S', D.WState sd Γ S' := by
@@ -545,7 +545,7 @@ theorem walk_dec_reach (i0 : Fin n) {Γ0 Γ : Fin n → Vec n} {S0 : Set (ℤ ×
 
 /-- **The walk towards larger `u` reaches the axis chamber at `u₁ ≥ u₀`** after `N` steps, `N` the
 number of objects of `T` with `u₀ ≤ u < u₁`, whatever the choices at coinciding walls. -/
-theorem walk_inc_reaches (i0 : Fin n) {u0 u1 : ℝ} (hu0 : 0 < u0) (hu01 : u0 ≤ u1)
+theorem walk_inc_reaches [D.Extra] (i0 : Fin n) {u0 u1 : ℝ} (hu0 : 0 < u0) (hu01 : u0 ≤ u1)
     {Γ0 : Fin n → Vec n} (h0 : D.WState sd Γ0 {x | D.uT sd x < u0}) :
     ∃ N : ℕ, ∀ walk : ℕ → (Fin n → Vec n), walk 0 = Γ0 →
       (∀ k < N, WalkStep (cartan B) (ellP sd) (qF sd) (walk k) (walk (k + 1))) →
@@ -591,7 +591,7 @@ theorem walk_inc_reaches (i0 : Fin n) {u0 u1 : ℝ} (hu0 : 0 < u0) (hu01 : u0 �
 
 /-- **The walk towards smaller `u` reaches the axis chamber at `u₁ ≤ u₀`** after `N` steps, `N` the
 number of objects of `T` with `u₁ ≤ u < u₀`. -/
-theorem walk_dec_reaches (i0 : Fin n) {u0 u1 : ℝ} (hu1 : 0 < u1) (hu10 : u1 ≤ u0)
+theorem walk_dec_reaches [D.Extra] (i0 : Fin n) {u0 u1 : ℝ} (hu1 : 0 < u1) (hu10 : u1 ≤ u0)
     {Γ0 : Fin n → Vec n} (h0 : D.WState sd Γ0 {x | D.uT sd x < u0}) :
     ∃ N : ℕ, ∀ walk : ℕ → (Fin n → Vec n), walk 0 = Γ0 →
       (∀ k < N, WalkStep (cartan B) (qF sd) (ellP sd) (walk k) (walk (k + 1))) →
@@ -635,7 +635,7 @@ theorem walk_dec_reaches (i0 : Fin n) {u0 u1 : ℝ} (hu1 : 0 < u1) (hu10 : u1 �
 
 omit hconn hwild in
 /-- In the standard chamber the walk state is the standard basis, up to order. -/
-theorem wstate_standard {Γ : Fin n → Vec n} (h : D.WState sd Γ {x | x.1 ≤ 0}) :
+theorem wstate_standard [D.Extra] {Γ : Fin n → Vec n} (h : D.WState sd Γ {x | x.1 ≤ 0}) :
     ∃ π : Equiv.Perm (Fin n), ∀ a, Γ (π a) = simple a := by
   obtain ⟨-, w, τ, hw, hP, hΓ⟩ := h
   rw [D.pset_standard hskew hup] at hP

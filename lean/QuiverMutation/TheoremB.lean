@@ -99,9 +99,9 @@ variable {B0 : Mat n} (D : DerivedModel B0)
 include D in
 /-- **Theorem B** (writeup Theorem `completeness`, wild case, in the form of erratum E3; uses the
 flagged axiom `tauShift`). -/
-theorem theoremB {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0)
+theorem theoremB [D.Extra] {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0)
     (hconn0 : IsConnected B0) (hwild0 : IsWild B0) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
-    (hks : mutateSeq ks B0 = relabel π B) (sd : SpectralData B0) :
+    (hks : mutateSeq ks B0 = relabel π B) (sd : SpectralData B0) (hF : AxisFacts sd) :
     ∃ σ : Equiv.Perm (Fin n),
       (reflProd (companionAt B σ + (companionAt B σ)ᵀ) simple).charpoly = (coxeter B0).charpoly ∧
       ∀ (lp lm x0 : Fin n → ℝ),
@@ -128,7 +128,7 @@ theorem theoremB {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0)
               CertifyOK B σ π' Γ := by
   obtain ⟨i0⟩ : Nonempty (Fin n) := ⟨⟨0, pos_of_spectralData sd⟩⟩
   -- a sign-stable seed and its seed order
-  obtain ⟨ks1, π1, hB1, hsign⟩ := D.signstable hskew0 hup0 hconn0 hwild0 sd i0 ks
+  obtain ⟨ks1, π1, hB1, hsign⟩ := D.signstable hskew0 hup0 hconn0 hwild0 sd hF i0 ks
   set t := seedOf B0 ks1
   have htB : t.B = relabel (π1.trans π) B := by
     rw [hB1, seedOf_B, hks, relabel_relabel]
@@ -162,7 +162,7 @@ theorem theoremB {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0)
     rw [dotProduct_single, mul_one, hLe] at this
     rw [this, ev_eq_dotProduct, qF, neg_dotProduct]; ring
   have hq0 : ∀ k, ev (qF sd) (w k) ≠ 0 :=
-    fun k => D.ev_qF_ne_zero hskew0 hup0 hconn0 hwild0 sd i0 (hroot0 k)
+    fun k => (hF.pq_ne (hroot0 k)).2
   have hlm0 : ∀ k, lm k ≠ 0 := fun k => by
     rw [hlmk]; exact mul_ne_zero (neg_ne_zero.2 hκm) (hq0 k)
   -- the sign test
