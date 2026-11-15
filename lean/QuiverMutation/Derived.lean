@@ -8,10 +8,11 @@ The representation theory used by the writeup is packaged as a structure `Derive
 indecomposable objects up to isomorphism, with classes in `K₀ = ℤⁿ`, the shift `[1]`, the
 Auslander–Reiten translation `τ`, and `hom X Y = dim Hom(X, Y)`. Each field is a standard fact about
 the bounded derived category of a connected wild path algebra, with the source given in its
-docstring. A model exists because `D^b(mod kQ₀)` itself is one; no axiom asserts this on its own any
-more. Theorem B′, Theorem D, Corollary `R2` and Lemma `gstar` are proved without a derived model
-(`GenSection.lean`, `GenPSet.lean`, `WalkT.lean`, `DescentT.lean`, `TheoremBpT.lean`); a model
-still enters through `clusterModel_exists` (`ClusterCat.lean`) on the sign-test path.
+docstring; `AXIOMS.md` audits each field against its source (which ones are on hand, verbatim,
+redundant). A model enters only through `clusterModel_exists` (`ClusterCat.lean`), on the sign-test
+path; Theorem B′, Theorem B, Theorem D, Corollary `R2` and Lemma `gstar` are proved without it.
+Further facts used only by older internal lemmas form the class `DerivedModel.Extra`, which no axiom
+asserts.
 
 The transjective component is indexed concretely by `ℤ × Fin n`: `tobj (m, i) = τ^m P_i`, with class
 `Φ^m [P_i]`. Its Auslander–Reiten quiver `ℤQ₀ᵒᵖ` is the concrete relation `TArrow`: for each arrow
@@ -41,12 +42,9 @@ def IsSection (B : Mat n) (k : Fin n → ℤ) : Prop :=
 /-- A model of the indecomposable objects of `D^b(mod kQ₀)` for the upper labelled acyclic quiver
 `B` (`b_ij` arrows `i → j`). Fields are standard facts; sources: [Ha88] D. Happel, *Triangulated
 categories in the representation theory of finite-dimensional algebras*, LMS LN 119; [Ri84] C. M.
-Ringel, *Tame algebras and integral quadratic forms*, LNM 1099; [Bo89] A. Bondal,
-*Representations of associative algebras and coherent sheaves*; [CB93] W. Crawley-Boevey,
-*Exceptional sequences of representations of quivers*; [dlPT90] (for `dlPT_plus`/`dlPT_minus`: the
-zbMATH review of [dlPT90] states the theorem for bipartite `Δ`; the general statement is in
-Lenzing–de la Peña, arXiv:0805.1018, §1 (ii)(d),(e)); [Ka80] V. Kac, *Infinite root systems,
-representations of graphs and invariant theory*. -/
+Ringel, *Tame algebras and integral quadratic forms*, LNM 1099; [CB92] W. Crawley-Boevey,
+*Lectures on representations of quivers*, Oxford 1992 (on hand); [BMRRT] (on hand). The sources of
+the facts in `Extra` are listed there. -/
 structure DerivedModel (B : Mat n) where
   /-- Isomorphism classes of indecomposable objects. -/
   Obj : Type
@@ -82,6 +80,10 @@ structure DerivedModel (B : Mat n) where
   P_mod : ∀ i, IsMod (P i)
   /-- Classes of modules are dimension vectors. -/
   cls_mod_nonneg : ∀ M, IsMod M → Nonneg (cls M)
+  /-- "There is at most one module without self-extensions of dimension `α` (up to
+  isomorphism)" [CB92, §3, Consequence (3)], with `Ext¹(M, M) = Hom(M, M[1])`. -/
+  mod_rigid_inj : ∀ M N, IsMod M → IsMod N → hom M (sh M) = 0 → hom N (sh N) = 0 →
+    cls M = cls N → M = N
   -- (H2): the transjective component
   /-- `τ^m P_i` is a preprojective module for `m ≤ 0` [Ri84, 2.4]. -/
   T_mod : ∀ (m : ℤ) i, m ≤ 0 → IsMod ((tau ^ m) (P i))

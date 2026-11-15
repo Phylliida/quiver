@@ -14,7 +14,7 @@ cluster structure (complements unique, [BMRRT, Thm 5.1]):
 * `quiv T` is the antisymmetric matrix `B(T)` of the quiver of `add T` (arrows `T_i → T_j` for the
   irreducible maps) [FK, §2.3, §6.1]; `quiv_mut`: `Q(μ_k T) = μ_k Q(T)` [BIRS, cluster structure
   (4)], which holds for cluster categories of acyclic quivers [FK, §2.3; BIRS, §II.1];
-* `quiv_proj`: `B(kQ) = -B⁰`: by [BMRRT, Prop. 1.5] `Hom_C(P_i, P_j) = Hom_{kQ}(P_i, P_j)`, and an
+* `quiv_proj`: `B(kQ) = -B⁰`: by [BMRRT, Prop. 1.7(d)] `Hom_C(P_i, P_j) = Hom_{kQ}(P_i, P_j)`, and an
   arrow `a → b` of `Q` (`b⁰_ab > 0`, our modules being representations of `Q`: `dim Ext¹(S_a, S_b) =
   b⁰_ab`, the Euler form is `companion B⁰`) gives the irreducible map `P_b → P_a`. (This is the
   convention of [FK, §6.2, Example]: there the quiver of `B(T)` for `T = kQ` is `Q` with

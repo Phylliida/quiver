@@ -51,19 +51,51 @@ traversal, `-1` if oriented against it, `0` otherwise).
 | ~~`neville_fn`~~ | for a seed `t` of an upper labelled acyclic `Q₀`, some linear order `o` makes `(χ₀(c^t_{o(a)}, c^t_{o(b)}))_{a,b}` unitriangular (= `U(B^t, o)`) and lies in `Λ(B^t)` (Neville, arXiv:2409.17832, Thm 1.1 with Fomin–Neville, arXiv:2406.03604, Cor 14.10) | **now a theorem** (`SevenCycles.lean`, 2026-11-13), from `seedOrder` only (`speyerThomas`, `igusaSchiffler`). In a seed order, `a_vw = c_vᵀ A₀ c_w` (Seven's companion) is `-b_vw` if `v` precedes `w` and `b_vw` otherwise, so the winding number of a chordless cycle is the signed count of its edges with `a > 0`. Seven's argument (*Cluster algebras and symmetric matrices*, Proc. AMS 143 (2015), arXiv:1201.4270, Lemmas 3.2–3.3), with signs kept: mutating at a vertex with an arrow in and an arrow out along the cycle shortens it and keeps the count (`reduce_core`, `reduce_last`); mutating at a source keeps it (`source_core`, `source_last`); triangles via the red/green rule (from `StOk`) and `|a'| = |b'|` after one mutation (`triangle_core`, `cnt_triangle`). Neville's total properness and [FN, Cor 14.10] are not needed |
 | ~~`fn_wiggle`~~ | [FN, Thm 2.14] with chordless cycles generating `H₁` | **now a theorem** (`Wiggle.lean`, no axioms): the winding cochains of the two orders differ by a coboundary (`closed_walk_zero` splits closed walks at repeated vertices and chords, `exists_potential` integrates along paths); rotating a first vertex of maximal potential lowers the total potential (`moves_of_pot`); bubble sort finishes (`swaps_of_sameOr`) |
 
-## Cluster categories (`ClusterCat.lean`)
+## Cluster categories (`ClusterCat.lean`): audit of `clusterModel_exists`
 
-`clusterModel_exists` asserts, for an upper labelled connected wild acyclic `Q₀`, a derived-category
-model `D` together with a `ClusterModel D` (so the cluster facts are claimed for the actual
-`D^b(mod kQ₀)`, not for every structure satisfying the `DerivedModel` fields). Objects of the cluster
-category are represented by lifts to `mod H ∨ H[1]` (`IsFD`), `Ext¹_C` by `extC` (the formula of
-[BMRRT, Prop 1.7(b)]), cluster-tilting objects by `IsCT`. The fields:
+`clusterModel_exists` asserts, for an upper labelled connected wild acyclic `Q₀`, a model `D` of
+`D^b(mod kQ₀)` (`DerivedModel`) with a `ClusterModel D`; the claim is about the actual derived and
+cluster categories. Objects of the cluster category `C = D^b/τ⁻¹[1]` are lifts to `mod H ∨ H[1]`
+(`IsFD`; [BMRRT, Prop 1.6]); `Ext¹_C` is `extC X Y = dim Hom(X, Y[1]) + dim Hom(Y, X[1])` on lifts
+([BMRRT, Prop 1.7]: (c) for modules; for `P[1]` from the definition `Ext¹_C = ⊕ Ext¹_D(F^i X, Y)` and
+Prop 1.5); cluster-tilting objects are `IsCT` (`n` pairwise `Ext¹_C`-orthogonal indecomposables,
+[BMRRT, Thm 3.3]). Papers on hand: `docs/papers/` (git-ignored; `README.md` + `fetch.sh`):
+[BMRRT] arXiv:math/0402054 (numbering of the arXiv source), [CB92] W. Crawley-Boevey, *Lectures on
+representations of quivers* (Oxford 1992), [FK], [DK], [Palu], [FZ IV].
+
+**What the reported theorems use** (computed from the proof terms, scratchpad `fields.lean`): the
+fields below; Theorem M (Hom version) uses only `cls_tau`, `cls_P` and `hom_path`. Twelve former
+fields (`kac`, `dlPT_±`, `kronecker`, `cone`, `slice`, `arrow_hom`, `mod_decomp`, `hom_tau`,
+`hom_preinj_preproj`, `hom_reg_preproj`, `hom_preinj_reg`) are no longer part of the axiom: they
+form the class `DerivedModel.Extra`, assumed only by internal lemmas of the older derived-category
+proofs. `hom_self` and `ClusterModel.tauC_surj` are deleted, `ClusterModel.cls_inj` and Lemma D are
+theorems.
+
+| Field | Statement | Source | Status |
+|---|---|---|---|
+| `cls_sh` | `[X[1]] = -[X]` in `K₀(D) = ℤⁿ` | definition of `K₀` of a triangulated category (triangle `X → 0 → X[1] → X[1]`); `K₀(D^b(H)) = K₀(H)` [Happel, LMS LN 119, III.1.2] | standard; source not on hand |
+| `cls_tau` | `[τX] = Φ[X]` | [CB92, §6 "Coxeter transformation" (1), (2)]: `c(dim P(i)) = -dim I(i)`, `dim τX = c(dim X)` for `X` indecomposable non-projective; `τP = I[-1]` in `D^b(H)` [BMRRT, §1]; `Φ = c` (`companion_mul_coxeter`, proved); shifts by `sh_tau`, `cls_sh` | on hand (composite of quoted statements) |
+| `cls_P` | `[P_i] = projClass i` (`χ([P_i], x) = x_i`) | [CB92, §6 "Indecomposable projectives" (3)]: `⟨dim P(i), α⟩ = α_i` | on hand, verbatim |
+| `sh_tau` | `τ(X[1]) = (τX)[1]` | `τ = ν[-1]` is a triangle functor [Happel, LMS LN 119, I.4.6] | standard; source not on hand |
+| `hom_sh` | `dim Hom(X[1], Y[1]) = dim Hom(X, Y)` | `[1]` is an automorphism | definitional |
+| `serre` | `dim Hom(X, Y[1]) = dim Hom(Y, τX)` | "`D Ext¹_D(A, B) ≅ Hom_D(B, τA)`, valid in `D^b(H)`" [BMRRT, §1, before Prop 1.4] | on hand, verbatim |
+| `mod_unique` | `M[r] ≅ N[s]` for modules ⇒ `r = s` | a stalk complex has cohomology in one degree | definitional |
+| `hom_mod_vanish` | `Hom(M, N[r]) = 0` for modules, `r ∉ {0, 1}` | `Hom_D(M, N[r]) = Ext^r_H(M, N)`, zero for `r < 0` and, `H` hereditary, for `r ≥ 2` | standard; source not on hand |
+| `euler` | `χ₀(dim M, dim N) = dim Hom(M, N) - dim Ext¹(M, N)` | [CB92, §1, Definitions (2), (3)] (Euler form `Σ α_iβ_i - Σ_{arrows} α_s β_t`; our `companion B⁰` with `b⁰_ab` arrows `a → b`) | on hand, verbatim |
+| `P_mod`, `cls_mod_nonneg` | projectives are modules; dimension vectors are `≥ 0` | — | definitional |
+| `mod_rigid_inj` | modules without self-extensions are determined by their class | "There is at most one module without self-extensions of dimension `α` (up to isomorphism)" [CB92, §3, Consequence (3)] | on hand, verbatim (new 2026-11-14; replaces the composite field `cls_inj`) |
+| `T_mod`, `T_shmod` | `τ^m P_i` is a module for `m ≤ 0`; `(τ^m P_i)[1]` is a module for `m ≥ 1` | for `Q₀` connected and not Dynkin the preprojective and preinjective modules `τ^{-m}P_i`, `τ^m I_i` are nonzero for all `m ≥ 0` [Ringel, LNM 1099, 2.4], and `τP_i = I_i[-1]` [BMRRT, §1]. (In [CB92, §6–7]: the bijection of `τ⁻` between non-injective and non-projective indecomposables, Lemma 3; nonvanishing proved there for Euclidean `Q₀` only) | standard; general (wild) source not on hand |
+| `T_cls_inj` | distinct `τ^x P_i` have distinct classes | **redundant**: follows from `cls_tau`, `cls_P` and `tclass_inj` (`T_cls_inj_of_classes`, `FieldRedundancy.lean`, no axioms) | proved redundant |
+| `T_ne_sh` | `τ^x P_i ≠ (τ^y P_j)[1]` | **redundant**: `p > 0` on all `Φ^m[P_i]` (`T_ne_sh_of_classes`) | proved redundant |
+| `hom_path` | `Hom(τ^x P_i, τ^y P_j) ≠ 0` ⇒ path `x ⇝ y` in `ℤQ₀ᵒᵖ` | the transjective component is directed and standard [Happel, LMS LN 119, I.5.5], [Ringel, LNM 1099, 2.4] | standard; source not on hand; used only by Theorem M (Hom version) |
+| `complement` | an almost complete cluster-tilting object has exactly two complements | [BMRRT, Thm 5.1] ("can be completed to a basic tilting object in `C` in exactly two different ways"); `IsCT` = basic tilting objects by [BMRRT, Thm 3.3] | on hand, verbatim |
+| `tauC_fd`, `tauC_ext` | `τ` maps lifts to lifts (`τP_i = P_i[1]`) and preserves `Ext¹_C` | `τ` induces the AR translation of `C` [BMRRT, Prop 1.3], an autoequivalence; `τP_i = I_i[-1] ≅ P_i[1]` in `C` [BMRRT, §1] | on hand |
+| `idx.*` | indices, quivers of cluster-tilting objects | see the rows below | — |
+
+### Index data (`IndexData`) and Lemma D
 
 | Field | Source | Used by |
 |---|---|---|
-| `complement` | an almost complete cluster-tilting object has exactly two complements: Buan–Marsh–Reineke–Reiten–Todorov, *Tilting theory and cluster combinatorics*, Adv. Math. 204 (2006), Thm 5.1. Defines mutation `mutCT` and `ctOf ks` | everything below |
-| `tauC_fd`, `tauC_surj`, `tauC_ext` | `τ` is an autoequivalence of the cluster category [BMRRT, Prop 1.3]; on lifts `τ_C(P_i) = P_i[1]`, otherwise `τ` (`tauC`) | τ-equivariance of mutation |
-| `cls_inj` | rigid objects of `mod H ∨ H[1]` are determined by their classes (exceptional modules are determined by their dimension vectors: Ringel; Happel–Ringel; the `P_i[1]` have nonpositive classes) | identifying cluster-tilting summands from Lemma D |
 | `idx.ind`, `idx.ind_self` | `ind_T X`, the index of `X` with respect to a cluster-tilting object `T` (Palu, *Cluster characters for 2-Calabi–Yau triangulated categories*, Ann. Inst. Fourier 58 (2008), §2.1; `docs/papers/palu-math0703540`), in coordinates w.r.t. the summands of `T`; `ind_T T_i = [T_i]` is [Palu, Lemma 2.1(3)] | Lemma D |
 | `idx.quiv`, `idx.quiv_mut` | `B(T)`, the antisymmetric matrix of the quiver of `add T` ([FK, §2.3]); `Q(μ_k T) = μ_k Q(T)` is axiom (4) of a cluster structure (Buan–Iyama–Reiten–Scott, Compos. Math. 145 (2009), §II.1), which holds for cluster categories of acyclic quivers ([FK, §2.3], citing [BIRS] p. 11) | Lemma D |
 | `idx.quiv_proj` | `B(kQ) = -B⁰`. **Derived, not a verbatim statement**: `Hom_C(P_i, P_j) = Hom_{kQ}(P_i, P_j)` [BMRRT, Prop 1.7(d)]; our modules are representations of the quiver of `B⁰` (Euler form `companion B⁰`), where an arrow `a → b` gives the irreducible map `P_b → P_a`. Consistent with the convention of [FK, §6.2, Example] (there `B(kQ)` is the matrix of `Q` with `kQ`-modules the representations of `Q^op`) | Lemma D |

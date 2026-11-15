@@ -6,7 +6,8 @@ import QuiverMutation.Transjective
 
 Objects of the cluster category `C = D^b(mod kQ)/τ⁻¹[1]` are represented by their lifts to the
 fundamental domain `mod H ∨ H[1]` (`IsFD`). For such lifts
-`Ext¹_C(X, Y) ≅ Ext¹_D(X, Y) ⊕ D Ext¹_D(Y, X)` [BMRRT, Prop 1.7(b)], whose dimension is `extC`.
+`Ext¹_C(X, Y) ≅ Ext¹_D(X, Y) ⊕ D Ext¹_D(Y, X)` ([BMRRT, Prop 1.7(c)] for modules; for the `P_i[1]`
+from the definition of `Ext¹_C` and [BMRRT, Prop 1.5]), whose dimension is `extC`.
 A cluster-tilting object is a family of `n` distinct lifts with `Ext¹_C = 0` between all of them
 (`IsCT`; [BMRRT, Thm 3.3] maximal rigid objects have `n` summands). The initial one is
 `H[1] = ⊕ P_i[1]` (`initCT_isCT`, proved).
@@ -16,15 +17,15 @@ category itself) by the axiom `clusterModel_exists`:
 * `complement` — an almost complete cluster-tilting object has exactly two complements
   [BMRRT, Thm 5.1]; this defines mutation `mutCT` and the cluster-tilting object `ctOf ks` reached
   from `H[1]` along `ks`;
-* `tauC_*` — `τ` is an autoequivalence of `C` [BMRRT, Prop 1.3]; on lifts it is `tauC`
-  (`P_i ↦ P_i[1]`, otherwise `τ`);
-* `cls_inj` — rigid objects of the fundamental domain are determined by their classes (an
-  exceptional module is determined by its dimension vector [Ri, Happel–Ringel]; the `P_i[1]` have
-  nonpositive classes);
+* `tauC_fd`, `tauC_ext` — `τ` is an autoequivalence of `C` [BMRRT, Prop 1.3]; on lifts it is
+  `tauC` (`P_i ↦ P_i[1]`, since `τP_i = I_i[-1] ≅ P_i[1]` in `C`, otherwise `τ`);
 * `idx` — indices with respect to cluster-tilting objects (`IndexData`): Palu's index, the quiver
   of a cluster-tilting object, the index transformation under mutation of Dehy–Keller [DK, Thm 3.1],
   and the index with respect to `kQ` on the fundamental domain. Each field is a published statement;
   see `IndexData` and `ClusterIndex.lean`.
+
+Rigid lifts are determined by their classes (`ClusterModel.cls_inj`, a theorem from the field
+`mod_rigid_inj` of `DerivedModel`, [CB92, §3, Consequence (3)]).
 
 **Lemma D** (the right `χ₀`-dual basis of the `c`-vectors of `seedOf B⁰ ks` is minus the classes of
 `ctOf ks`) is not an axiom: it is proved in `ClusterIndex.lean` (`ClusterModel.lemmaD`) from `idx`
@@ -170,8 +171,6 @@ structure ClusterModel where
   complement : D.ComplementUnique
   tauC_fd : ∀ X, D.IsFD X → D.IsFD (D.tauC X)
   tauC_ext : ∀ X Y, D.IsFD X → D.IsFD Y → D.extC (D.tauC X) (D.tauC Y) = D.extC X Y
-  cls_inj : ∀ X Y, D.IsFD X → D.IsFD Y → D.hom X (D.sh X) = 0 → D.hom Y (D.sh Y) = 0 →
-    D.cls X = D.cls Y → X = Y
   idx : D.IndexData complement
 
 end DerivedModel
@@ -184,6 +183,32 @@ axiom clusterModel_exists {n : ℕ} {B0 : Mat n} (hskew : IsSkew B0) (hup : Uppe
 namespace DerivedModel
 
 variable {B0 : Mat n} {D : DerivedModel B0}
+
+/-- **Rigid lifts are determined by their classes**: for modules this is the field
+`mod_rigid_inj` [CB92, §3, Consequence (3)]; the classes `-[P_i]` of the `P_i[1]` are distinct and
+nonpositive with `i`-th entry `-1`, while classes of modules are nonnegative. -/
+theorem ClusterModel.cls_inj (_C : D.ClusterModel) (X Y : D.Obj) (hX : D.IsFD X) (hY : D.IsFD Y)
+    (hXr : D.hom X (D.sh X) = 0) (hYr : D.hom Y (D.sh Y) = 0) (h : D.cls X = D.cls Y) : X = Y := by
+  have hPi : ∀ i, projClass B0 i i = 1 := fun i => by
+    simp only [projClass, mulVec, dotProduct, transpose_apply, simple, Pi.single_apply, mul_ite,
+      mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    exact companionInv_diag B0 i
+  have hmix : ∀ M i, D.IsMod M → D.cls M ≠ D.cls (D.sh (D.P i)) := fun M i hM hc => by
+    have h1 := congrFun hc i
+    rw [D.cls_sh, D.cls_P, Pi.neg_apply, hPi] at h1
+    have := D.cls_mod_nonneg M hM i
+    omega
+  rcases hX with hXm | ⟨i, rfl⟩ <;> rcases hY with hYm | ⟨j, rfl⟩
+  · exact D.mod_rigid_inj X Y hXm hYm hXr hYr h
+  · exact absurd h (hmix X j hXm)
+  · exact absurd h.symm (hmix Y i hYm)
+  · rw [D.cls_sh, D.cls_sh, D.cls_P, D.cls_P, neg_inj] at h
+    have h2 := congrArg (fun v => (companion B0)ᵀ *ᵥ v) h
+    simp only [companion_transpose_mulVec_projClass] at h2
+    by_contra hij
+    have hij' : i ≠ j := fun e => hij (by rw [e])
+    have := congrFun h2 i
+    simp [simple, hij'] at this
 
 lemma ctOf_fd (C : D.ClusterModel) (ks : List (Fin n)) (k : Fin n) :
     D.IsFD ((ctOf C.complement ks).1 k) := (ctOf C.complement ks).2.fd k

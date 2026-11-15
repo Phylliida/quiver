@@ -132,3 +132,6 @@ open QuiverMutation
 #print axioms QuiverMutation.axisFacts
 #print axioms QuiverMutation.DerivedModel.perron_regular_ct
 #print axioms QuiverMutation.TF.theoremB
+#print axioms QuiverMutation.DerivedModel.ClusterModel.cls_inj
+#print axioms QuiverMutation.DerivedModel.T_cls_inj_of_classes
+#print axioms QuiverMutation.DerivedModel.T_ne_sh_of_classes
