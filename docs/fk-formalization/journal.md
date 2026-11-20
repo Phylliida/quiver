@@ -35,3 +35,5 @@ Queue:
 - M3 committed b020dba; M4 agent launched (FK/Transition.lean). Phase II scoping still running.
 - M4 agent done (Transition.lean 132 lines). Verifying.
 - M4 verified (87 FK constants incl internal, standard axioms; closure clean). Committing; launching M5.
+- M4 committed 1be3181; M5 agent launched (FK/Transport.lean).
+- Phase II scoping done: PHASE2-BLUEPRINT.md (GHKK via Nakanishi monograph; Stage A ~1.6-2.6k lines to gate G1, Stage B 12-25k; total ~20k). Key finding: all consumers also need clusterModel_exists, so Phase II only shortens axiom lists 2->1; Option Z (strengthen ClusterCat axiom w/ Dehy-Keller index sign-coherence, 300-600 lines) needs user approval. AWAITING USER DECISION. Usage limit hit 2026-11-20; M5 agent stopped (resume from M5-journal.md).
