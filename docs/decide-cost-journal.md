@@ -219,3 +219,7 @@ names), correspondence table. Don't touch docs/st-formalization or docs/papers (
   window = axis_of_window/phi_wall/phi_simple_pos; shift_cert via theoremA_core; closed bound
   with explicit real constants; estimates (std_chamber, std_height, K_le, K_ge) stated as givens.
   Givens: ST (axiom), Kac, Ringel, isWild_of_not_psd, estimates. 225 Lean names verified.
+- 2026-11-19: user: make simple-decidability.tex pseudocode self-contained (no undefined certSearch).
+  Plan: Algorithm 1 = full procedures mirroring decideSimpleC / mutation_acyclic_simple.py exactly
+  (Mutate, Reach, BfsStep, CertSearch, Check, IsRealRoot, RootDescent, Refl, ReflProd, Coxeter,
+  bound functions); Def searches / Def XN then point at the procedures.

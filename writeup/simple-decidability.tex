@@ -8,6 +8,8 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \emergencystretch=3em
+\let\oldtextsc\textsc
+\renewcommand{\textsc}[1]{\textup{\oldtextsc{#1}}}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -171,48 +173,118 @@ Otherwise $A_Q$ is diagonally dominant, hence positive semidefinite over $\R$ (\
 
 \section{The algorithm}\label{sec:alg}
 
+Algorithms~\ref{alg:decide}--\ref{alg:bound} are the whole procedure: every function they call is defined in them, using only integer arithmetic. They transcribe the Lean definitions behind \lean{decideSimpleC} (the main procedure is Algorithm~\ref{alg:decide}), and \code{mutation\_acyclic\_simple.py} implements the same functions (as \code{decide\_simple\_c}, \code{reach}, \code{cert\_search}, \code{check}, \code{is\_real\_root\_b}, \code{root\_descent}, \code{XNall}, and so on). For a vector $v$, $\textsc{Nonneg}(v)$ means $v_i\ge0$ for all $i$, $\textsc{Nonpos}(v)$ means $v_i\le0$ for all $i$, and $e_1,\dots,e_n$ is the standard basis; $[x]_+=\max(x,0)$.
+
+\begin{algorithm}[htbp]
+\caption{\textsc{Decide}: the main procedure (Lean \lean{decideSimpleC}, \lean{reach}, \lean{bfsStep}, \lean{mutate})}\label{alg:decide}
+\begin{algorithmic}[1]
+\Require a skew-symmetric $B\in\Z^{n\times n}$
+\Ensure \YES{} if $B$ is mutation-acyclic, \NO{} otherwise
+\Function{Decide}{$B$}
+  \State $\beta\gets\max_{i,j}|b_{ij}|$; $\quad K\gets\max(\beta,2)$; $\quad X\gets\max(\textsc{XNall}(n,\beta),2)$ \Comment{Algorithm~\ref{alg:bound}}
+  \ForAll{$M\in\textsc{Reach}(K,B)$}
+    \If{\textsc{CertSearch}$(X,M)$} \Return \YES \Comment{Algorithm~\ref{alg:cert}}\EndIf
+  \EndFor
+  \State \Return \NO
+\EndFunction
+\Statex
+\Function{Mutate}{$M,k$} \Comment{$\mu_k$}
+  \State \Return the matrix $M'$ with $M'_{ij}=-m_{ij}$ if $k\in\{i,j\}$, and otherwise $M'_{ij}=m_{ij}+[m_{ik}]_+[m_{kj}]_+-[-m_{ik}]_+[-m_{kj}]_+$
+\EndFunction
+\Statex
+\Function{Reach}{$K,B$} \Comment{breadth-first search inside the box $[-K,K]^{n\times n}$}
+  \State $\mathcal{S}\gets\{B\}$
+  \For{$t=1,\dots,(2K+1)^{n^2}+1$}
+    \State $\mathcal{S}\gets\mathcal{S}\cup\{\textsc{Mutate}(M,k):\ M\in\mathcal{S},\ 1\le k\le n,\ \text{all entries of }\textsc{Mutate}(M,k)\text{ lie in }[-K,K]\}$
+  \EndFor
+  \State \Return $\mathcal{S}$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{Certificates and the root test (Lean \lean{certSearch}, \lean{Certificate.check}, \lean{isRealRootB}, \lean{rootDescent})}\label{alg:cert}
+\begin{algorithmic}[1]
+\Function{CertSearch}{$X,M$}
+  \ForAll{$B^0\in[-X,X]^{n\times n}$, all $(r_1,\dots,r_n)$ with every $r_a\in[-X,X]^n$, all permutations $\sigma$ of $\{1,\dots,n\}$}
+    \If{\textsc{Check}$(B^0,r,\sigma,M)$} \Return \textbf{true} \EndIf
+  \EndFor
+  \State \Return \textbf{false}
+\EndFunction
+\Statex
+\Function{Check}{$B^0,r,\sigma,M$}
+  \State $S\gets$ the matrix with $S_{ii}=2$ and $S_{ij}=-|b^0_{ij}|$ for $i\neq j$
+  \State \Return \textbf{true} if all of the following hold, and \textbf{false} otherwise:
+  \Statex\hspace{\algorithmicindent}(1) $b^0_{ji}=-b^0_{ij}$ for all $i,j$, and $b^0_{ij}\ge0$ for all $i<j$;
+  \Statex\hspace{\algorithmicindent}(2) \textsc{IsRealRoot}$(S,r_a)$ for every $a$;
+  \Statex\hspace{\algorithmicindent}(3) $r_a^TSr_b\le0$ for all $a\ne b$ such that $r_a,r_b$ are both \textsc{Nonneg} or both \textsc{Nonpos};
+  \Statex\hspace{\algorithmicindent}(4) there are no $a<b$ with \textsc{Nonpos}$(r_a)$ and \textsc{Nonneg}$(r_b)$;
+  \Statex\hspace{\algorithmicindent}(5) \textsc{ReflProd}$(S,r_1,\dots,r_n)=\textsc{ReflProd}(S,e_1,\dots,e_n)$;
+  \Statex\hspace{\algorithmicindent}(6) $m_{\sigma(a)\sigma(b)}=r_a^TB^0r_b$ for all $a,b$.
+\EndFunction
+\Statex
+\Function{Refl}{$S,v$} \Return $I-v\,(v^TS)$ \Comment{the matrix of $x\mapsto x-(v^TSx)\,v$}\EndFunction
+\Function{ReflProd}{$S,v_1,\dots,v_n$} \Return $\textsc{Refl}(S,v_1)\,\textsc{Refl}(S,v_2)\cdots\textsc{Refl}(S,v_n)$\EndFunction
+\Statex
+\Function{IsRealRoot}{$S,v$}
+  \If{\textsc{Nonneg}$(v)$} \Return \textsc{RootDescent}$(S,\ \sum_iv_i,\ v)$ \EndIf
+  \If{\textsc{Nonpos}$(v)$} \Return \textsc{RootDescent}$(S,\ \sum_i(-v_i),\ -v)$ \EndIf
+  \State \Return \textbf{false}
+\EndFunction
+\Statex
+\Function{RootDescent}{$S,f,v$} \Comment{$f$ is the fuel}
+  \Loop
+    \If{$f=0$} \Return \textbf{false} \EndIf
+    \If{$v$ is one of $e_1,\dots,e_n$} \Return \textbf{true} \EndIf
+    \State $w\gets Sv$
+    \If{no $i$ has $w_i>0$} \Return \textbf{false} \EndIf
+    \State $i\gets$ the least index with $w_i>0$; $\quad v\gets\textsc{Refl}(S,e_i)\,v\ \ (=v-w_ie_i)$; $\quad f\gets f-1$
+  \EndLoop
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{The closed-form bound (Lean \lean{XNall}, \lean{XN}, \lean{wT}, \lean{cBN}, \lean{cCN}, \lean{KcN}, \lean{KgInvN}, \lean{wBN}, \lean{etaInvN})}\label{alg:bound}
+\begin{algorithmic}[1]
+\Statex All quantities are natural numbers, and $n\ominus1=\max(n-1,0)$.
+\Function{XNall}{$n,\beta$} \Return $\max_{0\le k\le n}\max\bigl(\textsc{XN}(k,\beta),\ \textsc{wT}(k,\beta)\bigr)$\EndFunction
+\Function{XN}{$n,\beta$}
+  \State $T\gets\textsc{wT}(n,\beta)$
+  \State \Return $2\cdot n(1+\beta)^n\cdot\textsc{Kc}(n,\beta)\cdot\bigl(2\,\textsc{etaInv}(n,T)+2\bigr)\cdot\bigl(\textsc{KgInv}(n,T)\,\textsc{KgInv}(n,\beta)+1\bigr)$
+\EndFunction
+\Function{wT}{$n,b$} \Return $n+n(1+b)^n$\EndFunction
+\Function{cB}{$n,b$} \Return $n(1+b)^n+(1+b)^n+1$\EndFunction
+\Function{cC}{$n,b$} \Return $n!\cdot\textsc{cB}(n,b)^n$\EndFunction
+\Function{Kc}{$n,b$} \State $c\gets\textsc{cC}(n,b)$; \Return $n(1+b)\,c\,(1+nc)^{n\ominus1}$\EndFunction
+\Function{KgInv}{$n,b$} \State $c\gets\textsc{cC}(n,b)$; \Return $(1+n(1+b)c)^{n\ominus1}\cdot nc$\EndFunction
+\Function{wB}{$n,b$} \Return $n^3(1+b)\bigl(n(1+b)^{2n}\bigr)^2$\EndFunction
+\Function{etaInv}{$n,b$} \State $c\gets\textsc{cC}(n,b)$; $w\gets\textsc{wB}(n,b)$; \Return $(1+2wc)^{n\ominus1}\cdot nc\cdot wc\,(1+nc)^{n\ominus1}$\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
 \begin{definition}[{certificate; Lean \lean{Certificate.Valid}}]\label{def:cert}
 A \emph{certificate} for a quiver $M$ is a triple $(B^0,r,\sigma)$: a skew-symmetric upper labelled $B^0$, vectors $r_1,\dots,r_n\in\Z^n$ and an order $\sigma$, such that every $r_a\in\Dl_{B^0}$; $\ip{r_a}{r_b}_{B^0}\le0$ whenever $a\ne b$ and $r_a,r_b$ are both positive or both negative; there is no $a<b$ with $r_a$ negative and $r_b$ positive; $s_{r_1}\cdots s_{r_n}=\Phi_{B^0}$; and $m_{\sigma(a)\sigma(b)}=r_a^TB^0r_b$ for all $a,b$.
 \end{definition}
 
 \begin{lemma}[{root test; Lean \lean{isRealRootB}, \lean{rootDescent\_sound}, \lean{rootDescent\_complete}}]\label{lem:roottest}
-For $S=A_{B^0}$ define $D(f,v)$ for $f\in\N$: $D(0,v)=$ false; $D(f+1,v)=$ true if $v$ is a unit vector, and otherwise $D(f,s_{e_i}v)$ for the \emph{first} $i$ with $(Sv)_i>0$, or false if there is none. Put $\mathrm{test}(v)=D(\sum_iv_i,v)$ if $v$ is positive, $D(\sum_i(-v_i),-v)$ if $v$ is negative, and false otherwise. Then $\mathrm{test}(v)$ is true if and only if $v\in\Dl_{B^0}$.
+For $S=A_{B^0}$, \textsc{IsRealRoot}$(S,v)$ (Algorithm~\ref{alg:cert}) returns \textbf{true} if and only if $v\in\Dl_{B^0}$. Here $\textsc{Refl}(S,v)$ is the matrix of $s_v$, so \textsc{RootDescent} replaces $v$ by $s_{e_i}v$.
 \end{lemma}
 
 \begin{proof}
-If $D$ returns true, $v$ is a product of simple reflections applied to a unit vector. Conversely let $v\in\Dl$ be positive and not a unit vector. As $2=\ip vv=\sum_iv_i(Sv)_i$, some $(Sv)_i>0$; $s_{e_i}v$ differs from $v$ only in coordinate $i$, and $v$ has a positive coordinate $j\ne i$ (else $v=v_ie_i$ and $2v_i^2=2$), so $s_{e_i}v$ is not negative, hence positive (Theorem~\ref{thm:kac}), with a coordinate sum smaller by $(Sv)_i\ge1$. So a unit vector is reached within $\sum_iv_i$ steps. Vectors of mixed sign, and $0$, are not real roots (Theorem~\ref{thm:kac}), and $v\in\Dl\iff-v\in\Dl$.
+If \textsc{RootDescent} returns \textbf{true}, $v$ is a product of simple reflections applied to a unit vector. Conversely let $v\in\Dl$ be positive and not a unit vector. As $2=\ip vv=\sum_iv_i(Sv)_i$, some $(Sv)_i>0$; $s_{e_i}v$ differs from $v$ only in coordinate $i$, and $v$ has a positive coordinate $j\ne i$ (else $v=v_ie_i$ and $2v_i^2=2$), so $s_{e_i}v$ is not negative, hence positive (Theorem~\ref{thm:kac}), with a coordinate sum smaller by $(Sv)_i\ge1$. So a unit vector is reached within $\sum_iv_i$ steps. Vectors of mixed sign, and $0$, are not real roots (Theorem~\ref{thm:kac}), and $v\in\Dl\iff-v\in\Dl$.
 \end{proof}
 
-So whether a triple is a certificate is decidable (Lean \lean{Certificate.check}).
+Hence \textsc{Check}$(B^0,r,\sigma,M)$ is \textbf{true} if and only if $(B^0,r,\sigma)$ is a certificate for $M$: conditions (1)--(6) are Definition~\ref{def:cert}, with (2) by this lemma and (5) because $\textsc{ReflProd}(S,v_1,\dots,v_n)$ is the matrix of $s_{v_1}\cdots s_{v_n}$ and $\Phi_{B^0}=s_{e_1}\cdots s_{e_n}$.
 
 \begin{definition}[the searches]\label{def:searches}
-For $K\in\N$:
-\begin{itemize}
-\item $\mathrm{certSearch}(K,M)$ (Lean \lean{certSearch}): $M$ has a certificate $(B^0,r,\sigma)$ with all entries of $B^0$ and of the $r_a$ in $[-K,K]$.
-\item $\mathrm{reach}(K,B)$ (Lean \lean{reach}): start from $\{B\}$ and apply $(2K+1)^{n^2}+1$ times the step $S\mapsto S\cup\{\mu_k(M):M\in S,\ k\le n,\ \mu_k(M)\text{ has all entries in }[-K,K]\}$ (\lean{bfsStep}).
-\end{itemize}
+For $K\in\N$, write $\mathrm{certSearch}(K,M)$ and $\mathrm{reach}(K,B)$ for the outputs of \textsc{CertSearch} and \textsc{Reach} (Lean \lean{certSearch}, \lean{reach}). By the paragraph after Lemma~\ref{lem:roottest}, $\mathrm{certSearch}(K,M)$ holds if and only if $M$ has a certificate $(B^0,r,\sigma)$ with all entries of $B^0$ and of the $r_a$ in $[-K,K]$.
 \end{definition}
 
 \begin{definition}[{the closed-form bound; Lean \lean{XN}, \lean{XNall}}]\label{def:XN}
-For $n,b\in\N$ (with $n-1$ truncated at $0$), writing $\mathrm{cC}=\mathrm{cC}(n,b)$ and $\mathrm{wB}=\mathrm{wB}(n,b)$ inside the definitions of $\mathrm{Kc},\mathrm{KgInv},\mathrm{etaInv}$:
-\begin{gather*}
-\mathrm{wT}(n,b)=n+n(1+b)^n,\quad \mathrm{cB}(n,b)=n(1+b)^n+(1+b)^n+1,\quad \mathrm{cC}(n,b)=n!\,\mathrm{cB}(n,b)^n,\\
-\mathrm{Kc}(n,b)=n(1+b)\,\mathrm{cC}\,(1+n\,\mathrm{cC})^{n-1},\qquad \mathrm{KgInv}(n,b)=(1+n(1+b)\,\mathrm{cC})^{n-1}\,n\,\mathrm{cC},\\
-\mathrm{wB}(n,b)=n^3(1+b)\bigl(n(1+b)^{2n}\bigr)^2,\qquad \mathrm{etaInv}(n,b)=(1+2\,\mathrm{wB}\,\mathrm{cC})^{n-1}\,n\,\mathrm{cC}\;\mathrm{wB}\,\mathrm{cC}\,(1+n\,\mathrm{cC})^{n-1},\\
-\mathrm{XN}(n,\beta)=2\,n(1+\beta)^n\,\mathrm{Kc}(n,\beta)\,\bigl(2\,\mathrm{etaInv}(n,T)+2\bigr)\bigl(\mathrm{KgInv}(n,T)\,\mathrm{KgInv}(n,\beta)+1\bigr),\\
-\text{where }T=\mathrm{wT}(n,\beta),\\
-\mathrm{XN}_{\le}(n,\beta)=\max_{k\le n}\max\bigl(\mathrm{XN}(k,\beta),\mathrm{wT}(k,\beta)\bigr).
-\end{gather*}
-For $n=3$, $\beta=1$, $\mathrm{XN}_{\le}$ has $249$ decimal digits.
+$\mathrm{wT}(n,b)$, $\mathrm{cB}(n,b)$, $\mathrm{cC}(n,b)$, $\mathrm{Kc}(n,b)$, $\mathrm{KgInv}(n,b)$, $\mathrm{wB}(n,b)$, $\mathrm{etaInv}(n,b)$ and $\mathrm{XN}(n,\beta)$ denote the values of the functions of the same names in Algorithm~\ref{alg:bound}, and $\mathrm{XN}_{\le}(n,\beta)=\textsc{XNall}(n,\beta)$. For $n=3$, $\beta=1$, $\mathrm{XN}_{\le}$ has $249$ decimal digits.
 \end{definition}
 
-\begin{algorithm}[htbp]
-\caption{\textsc{Decide}$(B)$ (Lean \lean{decideSimpleC})}\label{alg:decide}
-\begin{algorithmic}[1]
-\Require a quiver $B\in\Z^{n\times n}$, $\beta=\beta(B)$
-\State \Return \YES{} if $\mathrm{certSearch}\bigl(\max(\mathrm{XN}_{\le}(n,\beta),2),\,M\bigr)$ holds for some $M\in\mathrm{reach}(\max(\beta,2),B)$, and \NO{} otherwise
-\end{algorithmic}
-\end{algorithm}
 
 \begin{remark}\label{rem:variant}
 Replacing $\mathrm{XN}_{\le}$ by the maximum $X_{\le}(n,\beta)$ of the algebraic bounds $X(Q,U)$ of Definition~\ref{def:X}, over orders and candidate quivers, gives the procedure \lean{decideSimple}, proved correct by \lean{decideSimple\_iff}. It is a noncomputable Lean definition; $X_{\le}$ can be computed with real algebraic numbers, but this is not formalized.
