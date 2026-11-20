@@ -156,3 +156,145 @@ theorem extDim1_pow_right (X Y : Rep k B0) (p : ℕ) : extDim1 X (Y.pow p) = p *
   kernel and cokernel `Rep`s fit `Rep.V : Fin n → Type`. Use `RepIso` + `homDim_congr` to replace
   a constructed object by an isomorphic one.
 * `lake env lean` ignores the package's `autoImplicit := false`; confirm with `lake build`.
+
+---
+
+## M2 — kernels/cokernels, 6-term exact sequences, extension class, triangles (2026-11-19, done)
+
+Files (new; nothing else edited, `Rep.lean`/`Prelim.lean` untouched):
+* `lean/QuiverMutation/ST/SubRep.lean` (203 lines). Imports `ST.Rep` only.
+* `lean/QuiverMutation/ST/LES.lean` (695 lines). Imports `ST.SubRep` and
+  `Mathlib.Algebra.Module.SnakeLemma`. **Downstream should `import QuiverMutation.ST.LES`** (it
+  re-exports everything).
+
+Acceptance: `lake build QuiverMutation.ST.SubRep QuiverMutation.ST.LES` succeeds with no warnings
+from `ST/`; no `sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 105 declarations of
+the two files gives `[propext, Classical.choice, Quot.sound]` (two generic chase lemmas need only
+`[propext, Quot.sound]`). `Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`, `Certificate` are not in the
+import closure (checked with `Environment.getModuleIdx?`). Journal: `M2-journal.md`.
+
+### SubRep (kernels, cokernels, images)
+For `φ : HomSp X Y`:
+* `kerRep φ` (`V i := ker (φ.1 i)`), `cokerRep φ` (`V i := Y.V i ⧸ range (φ.1 i)`),
+  `imRep φ` (`V i := range (φ.1 i)`). These are **`abbrev`s**, so `(x : (kerRep φ).V i)` coerces
+  to `X.V i` with `↑x` (with `def` the coercion is not found).
+* Morphisms `kerIncl φ`, `cokerProj φ`, `imIncl φ`, `imProj φ`; `imIncl_comp_imProj : comp
+  (imIncl φ) (imProj φ) = φ` (rfl); `comp_kerIncl`, `cokerProj_comp` (`= 0`); vertexwise
+  injectivity/surjectivity lemmas; simp lemmas `kerIncl_apply`, `cokerProj_apply`, `imIncl_apply`,
+  `imProj_apply_coe`, `kerRep_arr_coe`, `imRep_arr_coe`, `cokerRep_arr_mk`.
+* SESs: `kerSES g (hg : ∀ i, Surjective (g.1 i)) : SES (kerRep g) B C`,
+  `cokerSES f (hf : ∀ i, Injective (f.1 i)) : SES A B (cokerRep f)` (**M11 export (a)**),
+  `imSESLeft φ : SES (kerRep φ) X (imRep φ)`, `imSESRight φ : SES (imRep φ) Y (cokerRep φ)`;
+  `dimv_kerRep`, `dimv_cokerRep`, `dimv_imRep`, `dimv_imRep'`.
+* Every SES is isomorphic to these: `SES.kerIso E : RepIso A (kerRep E.g)`,
+  `SES.cokerIso E : RepIso (cokerRep E.f) C` (use with `homDim_congr`/`extDim1_congr`).
+
+### LES: the two 6-term exact sequences (explicit maps)
+For `E : SES A B C`:
+```
+0 → Hom(X,A) --homPost X E.f--> Hom(X,B) --homPost X E.g--> Hom(X,C) --connPost E X-->
+    Ext¹(X,A) --extPost X E.f--> Ext¹(X,B) --extPost X E.g--> Ext¹(X,C) → 0
+0 → Hom(C,Y) --homPre Y E.g--> Hom(B,Y) --homPre Y E.f--> Hom(A,Y) --connPre E Y-->
+    Ext¹(C,Y) --extPre Y E.g--> Ext¹(B,Y) --extPre Y E.f--> Ext¹(A,Y) → 0
+```
+Exactness (all `Function.Injective`/`Function.Exact`/`Function.Surjective`):
+`SES.homPost_injective`, `SES.exact_homPost`, `SES.exact_homPost_connPost`,
+`SES.exact_connPost_extPost`, `SES.exact_extPost`, `SES.extPost_surjective`, and
+`SES.homPre_injective`, `SES.exact_homPre`, `SES.exact_homPre_connPre`, `SES.exact_connPre_extPre`,
+`SES.exact_extPre`, `SES.extPre_surjective` (each takes `E` and the fixed object explicitly).
+* `connPost`/`connPre` are `SnakeLemma.δ'` exactly as in the M1 probe. Characterizations
+  `connPost_eq_mk` (lift `ψ` to `β : C0 X B`, write `δβ = f ∘ α`; value `[α]`) and
+  `connPre_eq_mk`.
+* The four non-snake exactness facts come from generic chase lemmas `chase_ker_injective`,
+  `chase_ker_exact`, `chase_coker_exact`, `chase_coker_surjective` (any commutative ladder with
+  exact rows; reusable for other diagrams).
+* Dimension forms ("each term ≤ sum of neighbours"): `SES.homDim_post_A/B/C`,
+  `SES.extDim1_post_A/B/C`, `SES.homDim_pre_A/B/C`, `SES.extDim1_pre_A/B/C`, e.g.
+  `SES.extDim1_post_A : extDim1 M A ≤ homDim M C + extDim1 M B`. Generic:
+  `finrank_le_of_exact`.
+
+### LES: extension class, connecting maps, functoriality
+```lean
+noncomputable def SES.extClass (E : SES A B C) : ExtSp C A := connPost E C (HomSp.id C)
+lemma SES.exists_section : ∃ s : C0 C B, ∀ i, E.g.1 i ∘ₗ s i = LinearMap.id
+lemma SES.exists_cocycle (hs : ∀ i, E.g.1 i ∘ₗ s i = LinearMap.id) :
+    ∃ η : C1 C A, postC1 C E.f.1 η = delta C B s          -- fⱼ ηₐ = Bₐ sᵢ - sⱼ Cₐ
+theorem SES.extClass_eq (hs : …) (hη : postC1 C E.f.1 η = delta C B s) :
+    E.extClass = Submodule.Quotient.mk η                    -- any section, any cocycle
+theorem SES.connPost_eq (X) (ψ : HomSp X C) : connPost E X ψ = extPre A ψ E.extClass
+theorem SES.connPre_eq (Y) (φ : HomSp A Y) : connPre E Y φ = -extPost C φ E.extClass
+theorem SES.extClass_eq_zero_iff : E.extClass = 0 ↔ ∃ σ : HomSp C B, HomSp.comp E.g σ = HomSp.id C
+lemma SES.connPost_comp / SES.connPre_comp                 -- naturality
+```
+**Sign:** the covariant connecting map is pullback of `[E]` with no sign; the contravariant one is
+**minus** the pushout. (Irrelevant for dimension arguments; matters if M3 compares maps.)
+Functoriality: `homPost_id`, `homPost_comp`, `homPre_id`, `homPre_comp`, `homPre_comp_homPost`,
+`extPost_id`, `extPost_comp`, `extPre_id`, `extPre_comp` (contravariant: `extPre Y (comp ψ φ) =
+extPre Y φ ∘ₗ extPre Y ψ`), `extPre_comp_extPost` (bifunctor), `extPost_add/smul`,
+`extPre_add/smul`.
+
+### LES: right exactness (hereditary) — **M11 export (b)**
+```lean
+theorem extPost_surjective (X) (g : HomSp B C) (hg : ∀ i, Surjective (g.1 i)) : Surjective (extPost X g)
+theorem extPre_surjective (Y) (f : HomSp A B) (hf : ∀ i, Injective (f.1 i)) : Surjective (extPre Y f)
+theorem extDim1_le_of_surjective (M) (g) (hg) : extDim1 M C ≤ extDim1 M B
+theorem extDim1_le_of_injective (Y) (f) (hf) : extDim1 A Y ≤ extDim1 B Y
+theorem homPost_injective / homPre_injective / homDim_le_of_injective / homDim_le_of_surjective
+```
+(no SES needed: any vertexwise surjective / injective morphism).
+
+### LES: triangles (final statements = blueprint)
+Index shifts checked on paper before proving (journal): with `SRep.ext A B r = Ext^{r-A.s+B.s}`
+and rotation `X → Y → Z ⇝ Y → Z → X[1]`, the blueprint's `ext_left`/`ext_right` are exactly the
+"term ≤ sum of neighbours" inequalities of the covariant / contravariant triangle LES.
+```lean
+theorem IsTri.ext_left {X Y Z : SRep k B0} (h : IsTri X Y Z) (W : SRep k B0) (r : ℤ) :
+    W.ext Y r ≤ W.ext X r + W.ext Z r ∧ W.ext X r ≤ W.ext Z (r - 1) + W.ext Y r ∧
+      W.ext Z r ≤ W.ext Y r + W.ext X (r + 1)
+theorem IsTri.ext_right {X Y Z : SRep k B0} (h : IsTri X Y Z) (W : SRep k B0) (r : ℤ) :
+    Y.ext W r ≤ X.ext W r + Z.ext W r ∧ X.ext W r ≤ Y.ext W r + Z.ext W (r + 1) ∧
+      Z.ext W r ≤ X.ext W (r - 1) + Y.ext W r
+theorem IsTri.cls {X Y Z : SRep k B0} (h : IsTri X Y Z) : Y.cls = X.cls + Z.cls
+```
+Triangle API: `IsTri.ses_rot1 E (ht : t = s + 1) : IsTri ⟨B,s⟩ ⟨C,s⟩ ⟨A,t⟩`,
+`IsTri.ses_rot2 E (ht : t = s + 1) : IsTri ⟨C,s⟩ ⟨A,t⟩ ⟨B,t⟩` (the equation argument avoids
+`-1 + 1` vs `0` mismatches), `IsTri.shift h t`, `IsTri.rot_inv h : IsTri (Z.shift (-1)) X Y`.
+`SRep` lemmas: `shift_zero`, `shift_shift` (simp), `ext_shift_right : W.ext (X.shift t) r =
+W.ext X (r + t)`, `ext_shift_left : (X.shift t).ext W r = X.ext W (r - t)`, `ext_rot_right/left`
+(same for the `⟨X.X, X.s + 1⟩` form produced by `IsTri.rot`), `ext_eq_homDim (h : r - A.s + B.s =
+0)`, `ext_eq_extDim1 (h : … = 1)`, `ext_pow_left/right` (`X^p[s]`: multiply by `p`), `cls_pow`,
+`cls_shift_one : (X.shift 1).cls = -X.cls`.
+
+### Deviations from the blueprint's M2
+* Split into `SubRep.lean` + `LES.lean` (import `ST.LES`).
+* `SES.dimv` is M1's `SES.dimv_eq` (not duplicated).
+* `extDim1_surj_of_ses` is realised as `extPost_surjective`/`extPre_surjective` (map form, for any
+  vertexwise epi/mono, no SES needed) plus `SES.extPost_surjective`/`SES.extPre_surjective` and the
+  dimension forms `extDim1_le_of_surjective`/`extDim1_le_of_injective`.
+* `IsTri.ext_left`, `IsTri.ext_right`, `IsTri.cls`: exactly as in the blueprint, no hypotheses
+  added.
+* Nothing in the blueprint's M2 was wrong or harder than planned; M2 came in well under the
+  1.2–1.8k line estimate (≈ 900 lines), mostly because the M1 interface was ready-made.
+
+### Notes for M3
+* **Extension from a cocycle.** For `η : C1 X Y` build `E_i = Y_i × X_i` (`Y.V i × X.V i` is a
+  `Type`), `E_a (y, x) = (Y_a y + η_a x, X_a x)`, `f = inl`, `g = snd`. With the section
+  `s_i = inr` one has `postC1 X f η = delta X E s` on the nose, so
+  `SES.extClass_eq hs hη : E.extClass = mk η` (**no sign**). Then `connPost_eq` gives the
+  covariant connecting map `ψ ↦ ψ^*[η]` and `connPre_eq` gives `φ ↦ -[φ ∘ η]`.
+* **Splitting:** `SES.extClass_eq_zero_iff` (class 0 ⇔ `E.g` has a section in `HomSp`). For
+  Happel–Ringel with `End = k`: a split SES `0 → K → M → I → 0` gives the idempotent
+  `σ ∘ g ∈ End M`; `homDim M M = 1` forces it to be `0` or `id`, i.e. `I = 0` or `K = 0`
+  (no Krull–Schmidt needed). Use `imSESLeft`/`imSESRight` for the factorization `X ↠ im f ↪ Y`
+  and `extPre_surjective` for `Ext¹(Y, X) ↠ Ext¹(im f, X)`.
+* **Universal extension** `0 → Y → U → X^e → 0`: `connPost E X : Hom(X, X^e) → Ext¹(X, Y)` is
+  `ψ ↦ ψ^*[E]` by `SES.connPost_eq`; use `Rep.pow` (`V j := Fin e → X.V j`) and a basis of
+  `ExtSp X Y` (`Module.finBasis`) lifted to cocycles `η_c` with `Submodule.Quotient.mk_surjective`.
+* `extPre` is linear in the morphism only up to `map_add` (`extPre_add` is not `rfl`), whereas
+  `extPost_add` is `rfl` on representatives.
+* Dimension chases: put the six `SES.*_post_*`/`SES.*_pre_*` facts (or `IsTri.ext_*`) in context
+  and close with `omega` (it treats `homDim …`/`extDim1 …` as atoms); after `simp only
+  [SRep.ext]`, `split_ifs <;> omega` disposes of the shift case analysis.
+* Pitfalls: a section `variable (E : SES A B C)` is not included in a theorem whose statement does
+  not mention `E` — add `include E`. Never put `@[ext]` on `SRep` (`SRep.ext` is the Ext dimension).
+  `HomSp X Y` is a subtype: write `HomSp.comm φ …`, not `φ.comm …`.

@@ -19,7 +19,9 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
    (homPost/extPost/…, SES row exactness, RepIso); snake-lemma probe in PROGRESS.md.
 3. [done, reviewed by coordinator 2026-11-19: proof checked] M11: descent lemma proved on paper (descent.md): mutate at a
    paired term of minimal dimension; every class weakly shrinks. Fallback F1–F5 not needed (if proof holds).
-4. [running] M2: short/long exact sequences, triangles (ST/LES.lean), plus the M11 export items for M2.
+4. [done] M2: ST/SubRep.lean (203) + ST/LES.lean (695): ker/coker/im, both 6-term sequences, connecting
+   maps (connPre = minus pushout), Ext¹ bifunctor, right exactness, IsTri.ext_left/right/cls as blueprint.
+5. [running] M3: extensions, Happel–Ringel mono-or-epi, [ST L4.1], Hom-Ext acyclicity, M11 exports.
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -30,3 +32,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-19: M1 verified (lake build clean, no sorry, std axioms only, no Literature import) and committed; M11 launched.
 - 2026-11-19: M11 finished; files committed unreviewed (usage limit). Review descent.md before relying on it.
 - 2026-11-19: descent.md reviewed (Lemma 2 HR+right exactness, Lemma 3 infinite descent, Lemma 4, Lemma 5 class formulas, Lemma 6 matrix induction, J(k) table vs blueprint §2(B)) — correct. Blueprint status note added. M2 launched.
+- 2026-11-19: M2 verified (build clean, no sorry, std axioms, imports clean) and committed; M3 launched.
