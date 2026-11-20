@@ -5,7 +5,7 @@ def reflect(x,y,A):
     #takes 2 vectors and the A = U + U.T matrix, computes the reflection of x over y.
     return x - y*(x * A * y)
 
-def beacon_vector(Companion, s):
+def beacon_vector(Companion, s, U):
     # Takes the companion matrix -U U^-T and a positive rational number s, gives the vector we descend toward.
     # Pick an arbitrary s (there are at most finitely many bad values, a question for later)
     Vs = Companion.eigenvectors_left()
@@ -51,12 +51,47 @@ def descend(C_vectors, beacon_vector, A):
             return (i,j)
     return False
 
+def tri_order(G):
+    # an order making G upper unitriangular with entries <= 0 above the diagonal, or None
+    n = G.nrows(); rem = set(range(n)); order = []
+    if any(G[i,i] != 1 for i in range(n)): return None
+    while rem:
+        cand = [v for v in rem if all(G[x,v] == 0 for x in rem if x != v)]
+        if not cand: return None
+        order.append(min(cand)); rem.remove(min(cand))
+    if any(G[order[a],order[b]] > 0 for a in range(n) for b in range(a+1,n)): return None
+    return order
+
+def st_ok(U, eps):
+    n = U.nrows()
+    for a in range(n):
+        for b in range(a+1, n):
+            if eps[a] == eps[b] and U[a,b] > 0: return False
+            if eps[a] == -1 and eps[b] == 1 and U[a,b] != 0: return False
+    return True
+
+def certify(U, Gam, mmax=40):
+    # row k of Cm = coordinates of c^m e_k in the basis given by the rows of Gam
+    c = -U**-1 * U.T
+    Ginv = Gam.inverse()
+    for m in [0] + [k*t for k in range(1, mmax+1) for t in (1, -1)]:
+        Cm = (c**m).T * Ginv
+        eps = []
+        for row in Cm.rows():
+            if row == 0: break
+            if all(x >= 0 for x in row): eps.append(1)
+            elif all(x <= 0 for x in row): eps.append(-1)
+            else: break
+        else:
+            if st_ok(U, eps) or st_ok(U, [-e for e in eps]): return m
+    return None
+
 def is_mutation_acyclic(U, s=1.12, print_reflections=False, return_Cs=False):
     # determines if the (unique most proper) unipotent companion is of a mutation acyclic quiver
     n = U.dimensions()[0]
     A = U + U.T
     C_vectors = identity_matrix(n)
-    beacon = beacon_vector(-U**-1 * U.T, s)
+    beacon = beacon_vector(-U**-1 * U.T, s, U)
     for i in range(n):
         C_vectors[i] = normalize(C_vectors[i], beacon)
     while True:
@@ -67,7 +102,8 @@ def is_mutation_acyclic(U, s=1.12, print_reflections=False, return_Cs=False):
             break
     B = U.T - U
     R = ClusterQuiver(matrix([[C_vectors[i] * B * C_vectors[j] for i in range(n)] for j in range(n)]))
+    ok = tri_order(C_vectors * U * C_vectors.T) is not None and certify(U, C_vectors) is not None
     if return_Cs:
-        return R.is_acyclic(), R, C_vectors
+        return ok, R, C_vectors
     else:
-        return R.is_acyclic()
+        return ok
