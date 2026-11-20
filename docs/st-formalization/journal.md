@@ -23,7 +23,10 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
    maps (connPre = minus pushout), Ext¹ bifunctor, right exactness, IsTri.ext_left/right/cls as blueprint.
 5. [done] M3: ST/Ext1.lean (1017): mono_or_epi, univMap*_mono_or_epi, hom_eq_zero_or_ext_eq_zero (only
    needs Ext¹(F,E)=0), homExt_acyclic (any exceptional sequence), universal extensions, M11 exports.
-6. [running] M4: mutation of exceptional pairs in shifted form (lmutD/rmutD, ST L4.3/4.6/4.7).
+6. [done] M4: ST/Mutation.lean (1147): lmutD/rmutD, specs exactly as blueprint, L4.6 both directions,
+   L4.7 in general degree form (agent reports [ST] L4.7 literally false for κ≠1 — UNVERIFIED by coordinator;
+   L4.18 only uses κ=1), lmut/rmut_adj and block versions for M6.
+7. [running] M5: exceptional sequences, noncrossing families, conditions (1)–(3) from noncrossing.
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -36,3 +39,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-19: descent.md reviewed (Lemma 2 HR+right exactness, Lemma 3 infinite descent, Lemma 4, Lemma 5 class formulas, Lemma 6 matrix induction, J(k) table vs blueprint §2(B)) — correct. Blueprint status note added. M2 launched.
 - 2026-11-19: M2 verified (build clean, no sorry, std axioms, imports clean) and committed; M3 launched.
 - 2026-11-19: M3 verified (build clean, statements = blueprint, std axioms) and committed; M4 launched.
+- 2026-11-20: M4 verified (build clean, spec = blueprint, std axioms) and committed; M5 launched.

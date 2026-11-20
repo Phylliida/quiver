@@ -429,3 +429,156 @@ theorem IsExcSeq.homExt_acyclic {E : Fin m → SRep k B0} (hE : IsExcSeq E) :
 * Pitfalls: `rw [map_sum]` on vectors of `(X.pow p).V i` fails (instance path through `Rep.acg`);
   use `LinearMap.pi_ext` / `HomSp.ext_powLeft`. Write `HomSp.comp g f`, never `g.comp f`.
   `HomSp.comp_assoc` is `rfl`, so `rw [HomSp.comp_assoc]` and `change` both work.
+
+---
+
+## M4 — mutation of exceptional pairs in shifted form (2026-11-19, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/Mutation.lean` (≈ 1150 lines). Imports
+`QuiverMutation.ST.Ext1` only. **Downstream should `import QuiverMutation.ST.Mutation`.**
+
+Acceptance: `lake build QuiverMutation.ST.Mutation` succeeds with no warnings from `ST/`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 89 declarations of the file gives
+`[propext, Classical.choice, Quot.sound]` (one sign lemma needs only `[propext, Quot.sound]`).
+`Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`, `Certificate` are not in the import closure
+(`Environment.getModuleIdx?`). Journal: `M4-journal.md`.
+
+### Conventions (checked against [ST] §4.1)
+* An **exceptional pair** `(A, B)` is always passed as
+  `hp : IsExc A.X ∧ IsExc B.X ∧ ∀ r, B.ext A r = 0`.
+* `lmutD A B` = `L_A B`: `A` moves right, `B` changes; [ST]'s `μ_i^{-1}(A, B) = (lmutD A B, A)`.
+  Triangle `lmutD_tri hp : IsTri (lmutSrc A B) B (lmutD A B)`, `lmutSrc A B = A[-κ]^h`.
+* `rmutD A B` = `R_B A`: `B` moves left, `A` changes; [ST]'s `μ_i(A, B) = (B, rmutD A B)`.
+  Triangle `rmutD_tri hp : IsTri (rmutD A B) A (rmutTgt A B)`, `rmutTgt A B = B[κ]^h`.
+* Degree data: `pairDeg X Y ∈ {0,1}` (module degree), `pairMult X Y` (`h`), `SRep.deg A B :=
+  A.s - B.s + pairDeg A.X B.X` (`κ`); `SRep.ext_deg : A.ext B (A.deg B) = pairMult A.X B.X`;
+  [ST, L 4.1] in degree form: `SRep.eq_deg_of_ext_ne_zero hp : A.ext B r ≠ 0 → r = A.deg B`,
+  `SRep.deg_unique`.
+* Module cases (`X = A.X`, `Y = B.X`; equation lemmas `lmutD_of_mono/_of_not_mono/_of_ext/_of_zero`,
+  same for `rmutD`, `lmutSrc_of_*`, `rmutTgt_of_*`):
+
+  | case | `lmutD A B` | `rmutD A B` |
+  |---|---|---|
+  | `Hom ≠ 0`, universal map mono | `⟨coker (X^h → Y), B.s⟩` | `⟨coker (X → Y^h), A.s - 1⟩` |
+  | `Hom ≠ 0`, not mono (⇒ epi) | `⟨ker (X^h → Y), B.s + 1⟩` | `⟨ker (X → Y^h), A.s⟩` |
+  | `Hom = 0 ≠ Ext¹` | `⟨univExtRObj X Y, B.s⟩` | `⟨univExtLObj X Y, A.s⟩` |
+  | `Ext^•(A, B) = 0` | `B` (`lmutD_eq_self`) | `A` (`rmutD_eq_self`) |
+
+  The `if`s use `Classical`; never unfold `lmutD`/`rmutD`, use the equation lemmas.
+
+### Main theorems (final statements)
+```lean
+theorem lmutD_spec (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hp : IsExc A.X ∧ IsExc B.X ∧ ∀ r, B.ext A r = 0) :
+    IsExc (lmutD A B).X ∧ (∀ r, A.ext (lmutD A B) r = 0) ∧
+      (lmutD A B).cls = reflMat (cartan B0) A.cls *ᵥ B.cls                       -- = blueprint
+theorem rmutD_spec (hskew) (hup) (hp : IsExc A.X ∧ IsExc B.X ∧ ∀ r, B.ext A r = 0) :
+    IsExc (rmutD A B).X ∧ (∀ r, (rmutD A B).ext B r = 0) ∧
+      (rmutD A B).cls = reflMat (cartan B0) B.cls *ᵥ A.cls                       -- = blueprint
+-- pieces without hskew/hup: lmutD_isExc hp, ext_lmutD_eq_zero hp, lmutD_mod hp (module form);
+-- rmutD_isExc, ext_rmutD_eq_zero, rmutD_mod; classes: lmutD_cls hskew hup hp, rmutD_cls.
+theorem lmutD_s (A B) : (lmutD A B).s = B.s ∨ (lmutD A B).s = B.s + 1
+theorem rmutD_s (A B) : (rmutD A B).s = A.s ∨ (rmutD A B).s = A.s - 1
+theorem lmutD_s_of_ext (hp) (he : extDim1 A.X B.X ≠ 0) : (lmutD A B).s = B.s
+theorem rmutD_s_of_ext (hp) (he : extDim1 A.X B.X ≠ 0) : (rmutD A B).s = A.s
+/-- [ST, L 4.6], both directions. The `_of` forms need only the two exceptional pairs. -/
+theorem ext_lmutD_lmutD_of (hXA : IsExc X.X ∧ IsExc A.X ∧ ∀ r, A.ext X r = 0)
+    (hXB : IsExc X.X ∧ IsExc B.X ∧ ∀ r, B.ext X r = 0) (r : ℤ) :
+    (lmutD X A).ext (lmutD X B) r = A.ext B r
+theorem ext_lmutD_lmutD (h : IsExcSeq ![X, A, B]) (r : ℤ) :
+    (lmutD X A).ext (lmutD X B) r = A.ext B r                                     -- = blueprint
+theorem ext_rmutD_rmutD_of (hAX : IsExc A.X ∧ IsExc X.X ∧ ∀ r, X.ext A r = 0)
+    (hBX : IsExc B.X ∧ IsExc X.X ∧ ∀ r, X.ext B r = 0) (r : ℤ) :
+    (rmutD A X).ext (rmutD B X) r = A.ext B r
+theorem ext_rmutD_rmutD (h : IsExcSeq ![A, B, X]) (r : ℤ) :
+    (rmutD A X).ext (rmutD B X) r = A.ext B r
+/-- [ST, L 4.7], general degree form (`hp` for the pair `(A, B)`; `W` arbitrary). -/
+theorem ext_lmutD_right_eq_zero (hp) (hA : ∀ κ, A.ext B κ ≠ 0 → W.ext A (r + 1 - κ) = 0)
+    (hB : W.ext B r = 0) : W.ext (lmutD A B) r = 0
+theorem ext_lmutD_left_eq_zero (hp) (hA : ∀ κ, A.ext B κ ≠ 0 → A.ext W (r - 1 + κ) = 0)
+    (hB : B.ext W r = 0) : (lmutD A B).ext W r = 0
+theorem ext_rmutD_right_eq_zero (hp) (hA : W.ext A r = 0)
+    (hB : ∀ κ, A.ext B κ ≠ 0 → W.ext B (r - 1 + κ) = 0) : W.ext (rmutD A B) r = 0
+theorem ext_rmutD_left_eq_zero (hp) (hA : A.ext W r = 0)
+    (hB : ∀ κ, A.ext B κ ≠ 0 → B.ext W (r + 1 - κ) = 0) : (rmutD A B).ext W r = 0
+-- [ST]'s literal form, valid for κ = 1 (h1 : A.ext B 1 ≠ 0), hypotheses W.ext A r = 0, W.ext B r = 0
+-- (resp. A.ext W r = 0, B.ext W r = 0):
+--   ext_lmutD_right_eq_zero_of_one, ext_lmutD_left_eq_zero_of_one,
+--   ext_rmutD_right_eq_zero_of_one, ext_rmutD_left_eq_zero_of_one;
+-- all-degree forms (∀ r hypotheses ⇒ ∀ r conclusion): ext_{l,r}mutD_{right,left}_eq_zero_of_forall.
+theorem ext_lmutD_self_eq_zero (hp) (hr : ∀ κ, A.ext B κ ≠ 0 → r + κ ≠ 1) : (lmutD A B).ext A r = 0
+theorem ext_rmutD_self_eq_zero (hp) (hr : ∀ κ, A.ext B κ ≠ 0 → r + κ ≠ 1) : B.ext (rmutD A B) r = 0
+theorem IsExcSeq.lmut_adj (hE : IsExcSeq E) {i j : Fin m} (hij : (j : ℕ) = i + 1) :
+    IsExcSeq (fun c => if c = i then lmutD (E i) (E j) else if c = j then E i else E c)
+theorem IsExcSeq.rmut_adj (hE : IsExcSeq E) {i j : Fin m} (hij : (j : ℕ) = i + 1) :
+    IsExcSeq (fun c => if c = i then E j else if c = j then rmutD (E i) (E j) else E c)
+theorem IsExcSeq.lmut_block (hE : IsExcSeq E) {p q : Fin m} (hpq : p ≤ q) {F : Fin m → SRep k B0}
+    (hout : ∀ c, c < p ∨ q < c → F c = E c) (hq : F q = E p)
+    (hin : ∀ c d : Fin m, p ≤ c → c < q → (d : ℕ) = c + 1 → F c = lmutD (E p) (E d)) : IsExcSeq F
+theorem IsExcSeq.rmut_block (hE : IsExcSeq E) {p q : Fin m} (hpq : p ≤ q) {F : Fin m → SRep k B0}
+    (hout : ∀ c, c < p ∨ q < c → F c = E c) (hp : F p = E q)
+    (hin : ∀ c d : Fin m, p < c → c ≤ q → (c : ℕ) = d + 1 → F c = rmutD (E d) (E q)) : IsExcSeq F
+theorem IsExcSeq.of_X_eq (hE : IsExcSeq E) (h : ∀ c, (F c).X = (E c).X) : IsExcSeq F
+```
+Helpers: `SRep.forall_ext_eq_zero_iff : (∀ r, A.ext B r = 0) ↔ homDim A.X B.X = 0 ∧ extDim1 A.X B.X
+= 0`, `SRep.forall_ext_pow_left/right_eq_zero`, `SRep.ext_self_eq_zero (hA : IsExc A.X) (hr : r ≠ 0)`,
+`IsExcSeq.ext_eq_zero hE (hab : a < b) : ∀ r, (E b).ext (E a) r = 0`, `ext_lmutSrc_right/left`,
+`ext_rmutTgt_right/left` (`= h · Ext^{r∓κ}`), `sesZeroLeft/Right` (`0 → Y → Y`, `Y → Y → 0`),
+`bil_cartan_cls : ([A],[B]) = (-1)^a (-1)^b (χ(X,Y) + χ(Y,X))`,
+`bil_companion_cls : χ([A],[B]) = (-1)^a (-1)^b (hom − ext)` (both need `hskew hup`; signs are
+`(-1 : ℤ) ^ s.natAbs`), `neg_one_pow_natAbs_sub_one`, `neg_one_pow_natAbs_mul_self`, the six module
+cases `lmono_spec`, `lepi_spec`, `lext_spec`, `rmono_spec`, `repi_spec`, `rext_spec`.
+
+### Deviations from the blueprint's M4
+* **[ST, L 4.7] is false as literally stated when `κ ≠ 1`.** The triangle `A[-κ]^h → B → L_A B`
+  gives `Ext^r(W, L_A B) ≤ Ext^r(W, B) + h·Ext^{r+1-κ}(W, A)`, not `… Ext^r(W, A)`. Brute force in
+  type `A₃`/`A₄` (interval modules, shifts in `{-1,0,1}`; script `scratchpad/m4/l47check.py`):
+  78 resp. 390 failures of the literal statement, all with `κ ≠ 1`, e.g.
+  `A = S₁[-1], B = S₂[-1], C = S₃` (`κ = 0`, `r = 0`: `Ext^0(A, L_B C) = Ext¹(S₁, P₂) ≠ 0`); the
+  general form held in every case. [ST, L 4.18] only uses `κ = 1` (`J_2` = SRep degree 1), so the
+  `_of_one` forms are exactly what it needs. Also the reading `(A, C', B, D) = μ_2(…)` must be
+  `μ_2^{-1}` (`C' = L_B C`); the position of `W` plays no role.
+* **[ST, L 4.6] is stated in [ST] for `μ_1 μ_2` (the `R` direction)**, but L 4.18 case 3a braids
+  `V_i` to the right (`L`). Both directions are proved. The `_of` forms drop the hypothesis
+  `Ext^•(B, A) = 0` (only the pairs `(X, A)`, `(X, B)` are needed).
+* The vanishing/exceptional parts need no `hskew`/`hup` (only the class formulas do, via `euler`).
+  `lmutD_spec`/`rmutD_spec` keep the planned signature.
+* Additions beyond the blueprint: degree form of L 4.1, shift lemmas, `ext_*_self_eq_zero` (the case
+  `k = i` of L 4.18), block versions of `lmut_adj`/`rmut_adj`, `IsExcSeq.of_X_eq`,
+  `bil_companion_cls`.
+* Size ≈ 1150 lines (blueprint: 1.5–2.2k). Nothing was harder than planned; the uniform triangles
+  (with `0 → B → B` in the commutation case) made L 4.6/4.7 a few lines each.
+
+### Notes for M5
+* Shift invariance of `IsExcSeq` is `IsExcSeq.of_X_eq` (it only sees `.X`); `SRep.ext_shift`
+  (Rep.lean) and `SRep.ext_shift_left/right` (LES.lean) cover `ext`.
+* Gram matrix entries: `bil_companion_cls hskew hup` gives `χ([V_a],[V_b]) = ±(hom − ext)`; with
+  `IsExcSeq` (later → earlier vanish) entries below the diagonal are 0, the diagonal is
+  `(-1)^{2|s|}·1 = 1` (`neg_one_pow_natAbs_mul_self`). Use `SRep.forall_ext_eq_zero_iff` to move
+  between `IsExcSeq`'s module form and `SRep.ext`.
+* Condition (2): `bil_cartan_cls` + noncrossing gives `(v_a, v_b) = −ext ≤ 0` for equal shifts.
+
+### Notes for M6
+* `ncMut` as planned uses `lmutD (V i) (V j)` (`V i ∈ S`) and `rmutD (V j) (V i)` (`V i ∈ S[-1]`):
+  exactly these argument orders. The pair hypothesis for `(V i, V j)` (resp. `(V j, V i)`) comes
+  from the exceptional ordering with `V_i` before (resp. after) `J_2`; for opposite shifts it also
+  follows from noncrossing alone.
+* `j ∈ J_2` means `(V i).ext (V j) 1 ≠ 0` (case 3a) or `(V j).ext (V i) 1 ≠ 0` (case 3b); then
+  `SRep.eq_deg_of_ext_ne_zero` gives `κ = 1` and all the `_of_one` lemmas apply.
+* Noncrossing check of L 4.18: both in `J_2`: `ext_lmutD_lmutD_of` / `ext_rmutD_rmutD_of` (no
+  relative order of `j, k` needed). One in `J_2`, other `V_k ∉ J_2 ∪ {i}`: the four `_of_one` lemmas
+  at `r = 0, -1`. `k = i`: `ext_lmutD_self_eq_zero` with `κ = 1` gives
+  `(lmutD (V i) (V j)).ext (V i) r = 0` for `r ≠ 0`, and `Ext^r(V'_j, V_i[-1]) =
+  (V'_j).ext (V i) (r - 1)` by `SRep.ext_shift_right`; `j = i` vs `J_2`: `ext_lmutD_eq_zero`.
+  Mirror for 3b with `rmutD`/`ext_rmutD_self_eq_zero`/`ext_rmutD_eq_zero`.
+* Shifts stay in `{0, -1}`: `lmutD_s` (`B.s` or `B.s + 1`) and `lmutD_s_of_ext` (`= B.s` when
+  `Ext¹ ≠ 0`); `rmutD_s`, `rmutD_s_of_ext`.
+* Exceptional order of `ncMut V i`: arrange `J_1 < i < J_2 < J_3` (positions `p` of `V_i`, `q` of the
+  last `J_2` term), then `IsExcSeq.lmut_block` with `F = ncMut V i ∘ (τ * Fin.cycleIcc p q)`
+  (Mathlib: `Fin.cycleIcc_of_le_of_le`, `cycleIcc_of_lt`, `cycleIcc_of_gt`, `cycleIcc_of_last`; they
+  need `[NeZero n]`) after `IsExcSeq.of_X_eq` (the term at `q` is `V_i[-1]`, not `V_i`). Terms of the
+  block not in `J_2` satisfy `Ext^•(V_i, V_k) = 0`, so `lmutD_eq_self` turns them into commutations.
+  Case 3b: `IsExcSeq.rmut_block` with `(Fin.cycleIcc p q)⁻¹`.
+* Classes: `lmutD_cls`/`rmutD_cls` give `s_{c_i} c_j = c_j − (c_i, c_j) c_i`; the §2.4(C) sign
+  computation is `bil_cartan_cls` / `bil_companion_cls` plus `ω(x, y) = χ(y, x) − χ(x, y)`.
+* `IsExcSeq ![X, A, B]` entries reduce by `rfl` (`h.1 1 : IsExc A.X` typechecks directly).
