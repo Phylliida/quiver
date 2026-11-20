@@ -15,10 +15,13 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 1. [done] Blueprint agent → BLUEPRINT.md (1037 lines). Key: ST Thm 1.4 needs NO cluster categories
    (Reading–Speyer covering + ST framework); concrete Rep model over a field, no derived category.
    Milestones M1–M13 (+ fallback F1–F5); ~13–20k lines with descent lemma (M11), 25–40k without.
-2. [running] M1: representations, Hom/Ext¹ via Ringel's δ, Euler form (ST/Prelim.lean, ST/Rep.lean).
+2. [done] M1: ST/Prelim.lean (343) + ST/Rep.lean (835); euler needs hskew too; extra M2 interface
+   (homPost/extPost/…, SES row exactness, RepIso); snake-lemma probe in PROGRESS.md.
+3. [running] M11: paper spike on the descent lemma (decides 15k vs 30k path).
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
 
 ## Log
 - 2026-11-19: directory created; blueprint agent launched.
 - 2026-11-19: blueprint done and committed; M1 agent launched.
+- 2026-11-19: M1 verified (lake build clean, no sorry, std axioms only, no Literature import) and committed; M11 launched.
