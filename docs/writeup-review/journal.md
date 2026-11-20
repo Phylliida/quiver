@@ -1,0 +1,33 @@
+# acyclicity.tex review journal (started 2026-11-19)
+
+Task (user): apply the writeup notes (explainer lit review) to writeup/acyclicity.tex, build a rubric
+from them, review against it, iterate a few times.
+- rubric.md written (R1–R13, adapted from the video review; R12 = project honesty rule).
+- Plan: round 0 = my full read + scores; edits; round 1 = cold reader agent (comprehension
+  questions + rubric) — only one agent at a time besides the ST M1 agent (max 2); edits; round 2
+  = second cold reader; final edits. Commit after each round (another session also edits this file;
+  check git status before committing). Don't touch ST/ files.
+- Round 0 notes, lines 1–410: abstract dense/jargon; 6 "main results" + Thm M, no single headline
+  (R1); motivation ok (R2); first concrete example only at §3.3 after pseudocode (R3); no "why the
+  obvious approach fails" (R4) — FN pair and rotations counterexample buried; status table great but
+  20 rows, internal jargon ("moonshot", "audit2") (R5/R12); impl remark interrupts §3 (R7).
+  CHECK: status says Thm D "modulo Theorem M" but Lean decideSimpleC_iff needs only speyerThomas —
+  status may be outdated (R12). Verify in lean/README.md.
+- lines 410–760: Thm A proof clean (R8 ok). §5 strong; Thm M proof well segmented (Steps 1–3),
+  quadrant figure good (R6). Inconsistency: Lemma tau-shift titled "proof sketched" and Thm B /
+  Prop signstable say "Assume Lemma tau-shift", while intro says it is proved (§7.x) — fix (R12).
+  §5.8 axis walk: "not implemented". Lean status: Thm M arrow version tu_arrow no axioms; Thm B′
+  TF.theoremBp speyerThomas only; decidability decideMA_iff/decideC_correct speyerThomas only;
+  theoremB' (Thm B) needs clusterModel_exists axiom.
+- lines 760–1128: §6 dense but well-segmented; good scale remark (10^1513 etc.) (R10 ok);
+  "moonshot"/"audit" internal provenance in main text (R5/R7); depth bound subsection is a side
+  result. Lean has a different, simpler decidability route (simple-decidability.tex) — mention.
+- lines 1128–1318: §7 Theorem P fine; long implementation remarks (rem:auto, prototype paragraph,
+  validation numbers) inside a theory section (R7); internal provenance ("moonshot report") in proofs.
+  Example "n rotations do not suffice" is a good refutation (R4) but buried in §7.
+- Round 0 scores (mine): R1 1, R2 2, R3 1, R4 1, R5 2, R6 2, R7 1, R8 3, R9 2, R10 2, R11 0, R12 1
+  (outdated Lean status; tau-shift "sketched" vs "proved"), R13 pending. Backup: scratchpad/acyclicity.r0.tex.
+- Round 1 edits E1–E8: abstract/thanks/headline+audience; "why not easy" (R4); example preview in
+  "The idea" (R3); status table Lean column info + moonshot defined (R5/R12); tau-shift consistency;
+  move impl remarks (rem:impl, rem:exactimpl, rem:auto+prototype, rem:select) to new §Implementations
+  (R7); Summary subsection (R11); §3.3 Lean check of example.
