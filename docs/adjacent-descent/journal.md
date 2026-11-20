@@ -26,3 +26,7 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
   exists_excSeq_of_gram over ℚ), exists_step (a height-lowering Hurwitz move after reordering). No gap.
   Next: milestone D = full adjacent descent at seed orders (Gram invariant, termination, endpoint = Π_φ).
 - 2026-11-20: milestone D agent stopped by accident; relaunched fresh.
+
+## 2026-11-20 (post-compact) verification of milestone D
+- Agent reports D done: Moves/Slice/Correct/Wiggles/AnyClass. Verifying build, grep, axioms; then commit and launch FK Phase II scoping blueprint.
+- D verified: build ok (Correct/Wiggles/AnyClass), 41 decls standard axioms only; main thm hypotheses = TF.prop_descent hypotheses. Committing.

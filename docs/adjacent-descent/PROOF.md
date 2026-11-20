@@ -93,36 +93,84 @@ obtuse and generates `W` (invariant 2). By Dyer's theorem (Theorem `dyer`) `Γ =
 
 ## Lean status
 
-2026-11-20. Steps 1–3 of "No stall" and the step it produces are formalized. Files:
-`lean/QuiverMutation/AdjDescent/{Precedence,ClassLevel,Step}.lean` (132 + 125 + 264 lines; not yet in
-`QuiverMutation.lean`). `lake build QuiverMutation.AdjDescent.Step` succeeds with no warnings from these
+2026-11-20. **The Theorem is formalized** at seed orders, and at every order of `Λ(B^t)`. Files:
+`lean/QuiverMutation/AdjDescent/{Precedence,ClassLevel,Step,Moves,Slice,Correct,Wiggles,AnyClass}.lean`
+(132 + 125 + 264 + 425 + 95 + 276 + 176 + 53 lines; not yet in `QuiverMutation.lean`).
+`lake build QuiverMutation.AdjDescent.<File>` succeeds for each file with no warnings from these
 files. There is no `sorry`, `admit`, `native_decide` or `axiom`, and `#print axioms` gives
-`[propext, Classical.choice, Quot.sound]` for every main theorem. Journal: `lean-journal.md`.
+`[propext, Classical.choice, Quot.sound]` for every main theorem (in particular never
+`clusterModel_exists` or `fuKeller_gvec_mutation`). Journal: `lean-journal.md`.
 
-* `Prec R` is the transitive closure of `x < y ∧ R x y`. `WiggleAdj R a b` means `a < b` and there is
-  no `r` with `Prec R a r ∧ Prec R r b`. Only the values of `R` on pairs `x < y` matter
-  (`wiggleAdj_congr`).
-* **Step 3, module form** (`exists_wiggleAdj_hom`): for an exceptional sequence of modules `E`, with
-  `R = modRel E` (meaning `Hom ≠ 0 ∨ Ext¹ ≠ 0`), a pair `a < b` with `Hom(E_a,E_b) ≠ 0` gives a
-  wiggle-adjacent pair with the same property. The proof uses only `ST.homExt_acyclic`; [ST, L 4.1]
-  is not needed at this level.
-* **Step 1** (`exists_excSeq_of_gram`): the hypotheses are positive real roots of `cartan B0` whose
-  Gram matrix `bil (companion B0)` is upper unitriangular. They give an exceptional sequence of
-  modules with these dimension vectors, over any field. Invariant 2 is not needed as a hypothesis,
-  because `reflProd_eq_coxeter_of_gram` derives the Coxeter factorization from the Gram matrix.
-  **Step 2** (`pos_iff_homDim_ne_zero`, `neg_iff_extDim1_ne_zero`, `clsRel_iff_modRel`).
-  **Steps 1–3, class form** (`exists_wiggleAdj_pos`).
-* **Step** (`nostuck_pair`, `exists_wiggleAdj_step`, `exists_step`):
-  * `exists_wiggleAdj_step`: if the heights of a generic `φ` with finite inversion set are positive on
-    all `γ_a`, some wiggle-adjacent positive pair has a Hurwitz direction that lowers a height.
-  * `exists_step`: the same move as `ST.hurwitz (cartan B0) (true/false, p)` at consecutive positions,
-    after reordering by a linear extension `π` of `≺`. The Gram matrix of `γ ∘ π` is again upper
-    unitriangular.
-  * The reordering comes from `exists_linExt_adjacent`, which proves the "if" half of "can be made
-    adjacent by wiggles" in linear-extension form.
+**Main theorem** (`Correct.lean`, `adj_descent_correct`). Hypotheses as in `TF.prop_descent`: `B`
+skew, upper labelled, connected, wild; `Lᵀ U₀ L = U` upper unitriangular; the columns of `L` real
+roots whose reflections generate `W` (a seed order); `ψ = η (φ_u ∘ L)`, `η > 0`, `u > 0` generic.
+The start is `Γ₀ = (normPos ψ e_a)_a`. Conclusions:
+1. no infinite chain of `AStep U ψ` starts at `Γ₀` (and `exists_terminal`: a terminal state is
+   reached);
+2. every terminal state `Γ` reachable from `Γ₀`:
+   * has upper unitriangular Gram matrix `gram U Γ` with all entries above the diagonal `≤ 0`
+     (obtuse);
+   * is, after a reindexing `Q`, a terminal state of the full descent `DStep (U + Uᵀ) ψ` reachable
+     from `Γ₀`. So it is the same endpoint as the full descent;
+   * satisfies `L Γ i = w e_{π i}`, where `P_φ = wΔ⁺` and `w ∈ W`. So `LΓ = Π_φ` up to order, with
+     no sign ambiguity because all heights are positive;
+   * satisfies `mutateSeq ks B = relabel π0 (quiverOfGram (gram U Γ))`, so certification proceeds as
+     for the full descent.
 
-**Gaps found: none in steps 1–3.** One claim is stated but not proved. The section "The procedure"
-says pairs can be made adjacent by wiggles iff they are wiggle-adjacent. This follows from a standard
-fact: the linear extensions of `≺` are connected by adjacent swaps of `≺`-incomparable neighbours, and
-such neighbours have `G = 0`, so each swap is a wiggle. The Lean files use linear extensions directly
-and do not formalize the wiggle sequence.
+`AnyClass.lean`, `adj_descent_correct_lambda`: the same conclusions at every order `o ∈ Λ(B^t)` of
+a seed `t = seedOf B ks`, with the transport data of `isTransport_of_inLambda`.
+
+**The procedure.** `Moves.lean` defines it.
+* `AStep U ψ` has two constructors, `fwd` (`σ_p`) and `bwd` (`σ_p⁻¹`). A step:
+  1. reorders by a permutation `π` with `gram U (Γ ∘ π)` upper unitriangular;
+  2. applies `ST.hurwitz (U + Uᵀ) (b, p)` at positions `p, p + 1`, where `α > 0`, lowering the
+     replaced vector's height strictly: `|ψ(new)| < ψ(old)`;
+  3. applies `normPos` to the new vector.
+* Any step is allowed; no greedy rule is assumed, so the result is stronger.
+* The allowed reorderings are exactly the linear extensions of `≺` (`isUnitri_comp_iff`). They are
+  also exactly the families reached from `Γ` by wiggles, i.e. adjacent swaps with zero pairing
+  (`Wiggles.lean`: `wiggles_of_isUnitri`, `reach_wiggle_iff`, `isUnitri_comp_iff_wiggles`; the
+  proof is a bubble sort). This proves the "if" half of the wiggle claim of "The procedure" with no
+  remaining gap: a wiggle-adjacent pair can be made adjacent by wiggles (`exists_linExt_adjacent`
+  combined with `wiggles_of_isUnitri`). The "only if" half is easy but not formalized, and the
+  theorem does not need it.
+
+**Proof structure.**
+* *Invariant 1* (`AStep.isUnitri`, through `isUnitri_gram_block`) is the computation of
+  "Invariants" 1.
+* *Each step is a full-descent step*: `AStep.exists_dstep` shows each step is a `DStep (U + Uᵀ) ψ`
+  on a reindexed family. `reach_dstep` and `chain_dstep` lift this to reachability and to infinite
+  chains (`dstep_comp_perm`).
+* *Termination* is then the termination half of `TF.prop_descent`.
+* *Invariants 3 and positivity* (`reach_inv`) follow by reindexing: `TF.descent_start_inv`,
+  `dstep_transport` and `DStep.inv` give `L Γ a ∈ P_φ`.
+* *No stall* (`exists_astep_of_pos`):
+  * Pass to slice coordinates (`Slice.lean`, `exists_slice_coords`). Then apply Milestone B
+    (`exists_wiggleAdj_pos`) to the slice quiver, `exists_linExt_adjacent`, and Lemma `nostuck` in
+    the coordinates of `B`.
+  * `nostuck` needs genericity and a finite inversion set; both are known for `φ_u` there.
+  * Terminal states are therefore obtuse (`terminal_obtuse_adj`), and obtuse states have no full
+    step (`dstep_terminal_of_obtuse`).
+* *The end* is the endpoint half of `TF.prop_descent` / `TF.prop_descent_terminal`, applied to the
+  reindexed state. This is Dyer's theorem as used there.
+
+Earlier pieces (steps 1–3 of "No stall") are unchanged:
+* `Precedence.lean`: `Prec`, `WiggleAdj`, and `exists_wiggleAdj_hom` (module form of step 3, using
+  only `ST.homExt_acyclic`).
+* `ClassLevel.lean`: step 1 (`exists_excSeq_of_gram`), step 2 (`pos_iff_homDim_ne_zero`,
+  `neg_iff_extDim1_ne_zero`, `clsRel_iff_modRel`), and the class form `exists_wiggleAdj_pos`.
+* `Step.lean`: `nostuck_pair`, `exists_wiggleAdj_step`, `exists_step`, `exists_linExt_adjacent`.
+
+**Gaps found: none.** The proof uses less than it states in three places:
+* *Slice coordinates.* The proof cites Corollary `slicechamber` (Theorem M: the elements of `P` are
+  *exactly* the positive real roots of `Q_Σ` in `Π`-coordinates). Only the inclusion is needed, and
+  it is elementary. The slice coordinates of `v ∈ P = wΔ⁺` are `(w⁻¹v) ∘ σ`, where `σ` is the
+  topological order of `Q_k`. The reflected quiver `secQ B k` has the same `|b_ab|` as `B`. Hence
+  `cartan B_Σ = (cartan B).submatrix σ σ` (`cartan_relabel_secQ`), and real roots transfer by
+  relabelling (`isRealRoot_reindex`). The Gram identity `χ_Σ(Tv, Tv') = χ_0(v, v')` holds because
+  the frame matrix sends `(w⁻¹v) ∘ σ` back to `v` (`colMat_frame_mulVec`). Only Theorem 2
+  (`axis_chamber`) and `SecFrame.sliceChamber` enter.
+* *Invariant 2.* It is not needed as a hypothesis (as noted before): the Coxeter factorization
+  follows from the unitriangular Gram matrix.
+* *Genericity in `Σ`-coordinates.* It is not needed: `nostuck` is applied in the coordinates of
+  `B`.

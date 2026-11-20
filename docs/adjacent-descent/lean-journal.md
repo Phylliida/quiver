@@ -45,3 +45,64 @@
   in slice coordinates (`axis_chamber`, `SecFrame.sliceChamber`, `quiverOfGram`) + `nostuck` +
   `dyer_simple_system`; missing pieces: invariant 1 (Gram unitriangular after a Hurwitz move with
   sign flip) and real roots of `cartan B` ↦ real roots of `cartan B_Σ` under the frame matrix).
+
+# Milestone D — full theorem at seed orders (started 2026-11-20, fresh session)
+
+## Plan
+* New file `AdjDescent/Descent.lean` (or split): `AStep U ψ` = reorder by `π` keeping the U-Gram
+  unitriangular, Hurwitz move at positions `p, p+1` lowering the replaced height, `normPos`.
+  Each `AStep` is a `DStep (U + Uᵀ) ψ` from `Γ ∘ (π * swap)` (positions p, p+1 of the reordered
+  family). Reindexing: ReflTransGen AStep Γ0 Γ ⇒ ∃ Q, ReflTransGen DStep Γ0 (Γ ∘ Q).
+* Termination: reuse `DStep.inv`, `DStep.sum_lt`, `tits`, `finite_posSys_le` with the bound
+  `ev (Γ_k l) ≤ Σ ev(Γ_k) ≤ Σ ev(Γ_0)` (permutation-free), plus DInv permutation invariance.
+* Obtuse: slice frame `M = w' P_σ'`; key facts `cartan B_Σ = Pᵀ (cartan B) P` (w' isometry),
+  real roots reindex; apply `exists_wiggleAdj_pos` in Σ-coordinates, then `nostuck` in
+  B-coordinates (no genericity needed in Σ-coordinates).
+* Endpoint: from reindexed reachability, `TF.prop_descent` / `prop_descent_terminal`.
+
+## Log
+* Surveyed: `Descent.lean` (DStep, DInv, normPos, descent_terminates, dstep_transport),
+  `DescentT.lean` (TF.prop_descent, axioms clean), `GenSection` (axis_chamber, SecFrame.sliceChamber
+  with `quiverOfGram G_Σ = relabel σ' (secQ B k)`), `TheoremA` (quiverOfGram lemmas),
+  `ST.hurwitz`. Key simplification: `cartan (secQ B k) = cartan B` (|secQ| = |B|), so
+  `cartan B_Σ = (cartan B).submatrix σ' σ'` and slice coordinates of `v ∈ P = w'Δ⁺` are
+  `(w'⁻¹ v) ∘ σ'`; real roots transfer by a reindexing lemma (no Π-generation argument needed).
+  No genericity needed in Σ-coordinates: `nostuck` is applied in B-coordinates.
+* Files planned: `AdjDescent/Moves.lean` (gram, AStep via `ST.hurwitz (U+Uᵀ)`, invariant 1,
+  AStep ⇒ reindexed DStep, chain reindexing), `AdjDescent/Slice.lean` (slice coordinates),
+  `AdjDescent/Correct.lean` (no stall at seed orders, `adj_descent_correct`).
+* `AdjDescent/Moves.lean` builds, no warnings: `gram`, `AStep` (constructors `fwd`/`bwd`, literal
+  `ST.hurwitz (U + Uᵀ) (b, p)` then `normPos` of the new vector), `isUnitri_comp_iff` (reorderings
+  keeping the Gram unitriangular = linear extensions of `≺`), `isUnitri_gram_block`,
+  `AStep.isUnitri` (invariant 1), `AStep.exists_dstep`, `dstep_comp_perm`, `reach_dstep`,
+  `chain_dstep`. Fixes needed: `cases` on an indexed family drops the index name; `obtain rfl` with
+  a proof mentioning the variable fails (destructure `Fin` instead).
+* Next: `AdjDescent/Slice.lean` (isRealRoot_reindex, colMat_frame_mulVec, exists_slice_coords).
+* `AdjDescent/Slice.lean` builds first try (after renaming `BΣ` → `Bs`, `Σ` is a token), no
+  warnings: `isRealRoot_reindex`, `colMat_frame_mulVec`, `cartan_relabel_secQ`,
+  `exists_slice_coords`.
+* Next: `AdjDescent/Correct.lean`: `exists_astep_of_pos` (no stall at seed orders),
+  `isUnitri_gram_start`, `reach_inv`, `terminal_obtuse_adj`, `dstep_terminal_of_obtuse`,
+  `adj_descent_correct`, `exists_terminal`.
+* `AdjDescent/Correct.lean` builds first try, no warnings. Main theorem `adj_descent_correct`
+  (termination; terminal ⇒ unitriangular + obtuse, reindexed terminal state of the full descent,
+  `L Γ i = w e_{π i}` with `P_φ = wΔ⁺`, `mutateSeq ks B = relabel π0 (quiverOfGram (gram U Γ))`),
+  plus `exists_terminal`, `exists_astep_of_pos`, `reach_inv`, `terminal_obtuse_adj`,
+  `dstep_terminal_of_obtuse`. All `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+  Milestone D done. Comments reworded to avoid the substring "admit".
+* Optional next: `AdjDescent/Wiggles.lean` — reorderings keeping the Gram unitriangular are
+  exactly the families reachable by wiggles (adjacent swaps with `G = 0`); measure
+  `Σ_q q·π(q)` increases at each descent-swap (bubble sort). Closes the "stated but not proved"
+  wiggle claim of PROOF.md.
+* `AdjDescent/Wiggles.lean` builds (fixes: `∑ q : Fin n` binder ascription; data from `Exists`
+  inside `induction`), no warnings, axioms clean: `Wiggle`, `wiggle_isUnitri`,
+  `wiggles_of_isUnitri` (bubble sort, measure `Σ q·π q`), `reach_wiggle_iff`,
+  `isUnitri_comp_iff_wiggles`. The step's reorderings are literally wiggle sequences.
+* `isTransport_of_inLambda` (ProperOrders) is axiom-clean, so the Theorem extends to every order
+  of `Λ(B^t)` exactly as `anyclass_lambda` extends `TF.prop_descent`. Next: `AdjDescent/AnyClass.lean`
+  with `adj_descent_correct_lambda`.
+* `AdjDescent/AnyClass.lean` builds, axioms clean: `adj_descent_correct_lambda`.
+* PROOF.md "Lean status" rewritten (Theorem formalized; no gaps; notes on what the proof uses less
+  of). Final check: `lake build` of Moves, Slice, Correct, Wiggles, AnyClass — success, no warnings
+  from new files; no forbidden tokens; every main theorem `[propext, Classical.choice, Quot.sound]`.
+  Milestone D complete. Not committed; not added to `QuiverMutation.lean`.
