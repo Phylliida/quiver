@@ -39,3 +39,9 @@ Queue:
 - Phase II scoping done: PHASE2-BLUEPRINT.md (GHKK via Nakanishi monograph; Stage A ~1.6-2.6k lines to gate G1, Stage B 12-25k; total ~20k). Key finding: all consumers also need clusterModel_exists, so Phase II only shortens axiom lists 2->1; Option Z (strengthen ClusterCat axiom w/ Dehy-Keller index sign-coherence, 300-600 lines) needs user approval. AWAITING USER DECISION. Usage limit hit 2026-11-20; M5 agent stopped (resume from M5-journal.md).
 - 2026-11-20 limit reset: resuming M5 with a fresh agent from M5-journal.md. Phase II decision still pending with user.
 - M5 verified by orchestrator (file complete when agent stopped): build ok, 182 FK constants standard axioms, closure clean. PROGRESS M5 section written. Committing; launching M6.
+- M5 committed d6e9e01; M6 agent launched (FK/Separation.lean, FK/Main.lean). Phase II decision pending with user.
+- USER DECISION 2026-11-20: remove ALL axioms eventually, whatever it takes, no half measures. Option Z rejected. Next: joint scoping of clusterModel_exists removal + Phase II route choice.
+- Launched unified scoping agent (docs/axiom-removal/BLUEPRINT.md): both axioms, key question whether clusterModel_exists consumers can be rewritten combinatorially (Phase I + SC + ST) vs concrete cluster category; routes U1 GHKK+rewrite, U2 cluster category, U3 other. Phase II Stage A on hold until it reports.
+User memory: goal = zero axioms, no half measures.
+- M6 agent done (Separation 307, Main 69). Verifying.
+- M6 verified (225 FK constants standard axioms; closure clean). PHASE I COMPLETE. M7 swap waits on SCBoth source (Phase II, per unified scoping).

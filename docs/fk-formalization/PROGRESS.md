@@ -708,3 +708,261 @@ closure of `FK.Transport` + `FK.Transition` contains none of `Axioms.FuKeller`, 
 **For M6.** Use `clusOf_append_pair` for `clusOf_append_reverse`; nonvanishing hypotheses in
 `yhat_mutate`/`exch_eq_yhat` come from `clusOf_x_ne_zero`/`clusOf_exch_ne_zero`; `transp_xinit`,
 `transp_ymon`, `transp_yhat_init` are the base case of `transp_clusOf`.
+
+---
+
+## M6: separation of additions, `g`-vectors at any seed, and the theorem (done 2026-11-20)
+
+**Phase I is complete.** `FK.fuKeller_gvec_mutation_of_SC` proves the exact statement of
+`fuKeller_gvec_mutation` from `SCBoth B0` (no `IsAcyclic`), with standard axioms only.
+
+### Files
+
+| File | Lines | Imports |
+|---|---|---|
+| `lean/QuiverMutation/FK/Separation.lean` | 307 | `QuiverMutation.FK.Transport` only |
+| `lean/QuiverMutation/FK/Main.lean` | 69 | `QuiverMutation.FK.Separation`, `QuiverMutation.FK.Transition` |
+
+Total 376 lines (blueprint estimate 500–700). Not added to `QuiverMutation.lean` (M7). Journal:
+`M6-journal.md`. No other file was edited.
+
+### Actual statements (namespace `QuiverMutation.FK`, `variable {n : ℕ}`)
+
+`FK/Separation.lean` (no sign-coherence anywhere in this file):
+```lean
+theorem exch_eq_yhat (t : CSeed n) (k : Fin n) (hx : ∀ i, t.x i ≠ 0) :
+    t.exch k = ymon (fun j => pos (-t.s.C j k)) * (∏ i, t.x i ^ pos (-t.s.B i k)) * (1 + t.yhat k)
+/-- [FZ IV, Prop 3.9] in the field. -/
+theorem yhat_mutate (t : CSeed n) (k : Fin n) (hB : IsSkew t.s.B) (hx : ∀ i, t.x i ≠ 0) (j : Fin n) :
+    (t.mutate k).yhat j = if j = k then (t.yhat k)⁻¹
+      else t.yhat j * t.yhat k ^ pos (t.s.B k j) * (1 + t.yhat k) ^ (-t.s.B k j)
+/-- [FZ IV, Thm 3.7] for the seed `ks`. -/
+theorem transp_clusOf {B0 : Mat n} (hskew : IsSkew B0) (ks : List (Fin n))
+    (hC : IsUnit (seedOf B0 ks).C.det) (q : List (Fin n)) :
+    (∀ i, ∃ h : Vec n, transp B0 ks hC ((clusOf (mutateSeq ks B0) q).x i) =
+      (clusOf B0 (ks ++ q)).x i * ymon h) ∧
+    ∀ j, transp B0 ks hC ((clusOf (mutateSeq ks B0) q).yhat j) = (clusOf B0 (ks ++ q)).yhat j
+theorem hasGVecAt_transp_iff {B0 : Mat n} (hskew : IsSkew B0) (ks : List (Fin n))
+    (hC : IsUnit (seedOf B0 ks).C.det) (z' : Amb n) (h g : Vec n) :
+    HasGVecAt (clusOf B0 ks) (transp B0 ks hC z' * ymon h) g ↔
+      HasGVecAt (clusOf (mutateSeq ks B0) []) z' g
+theorem clusOf_append_reverse {B0 : Mat n} (hskew : IsSkew B0) (ks ks' : List (Fin n)) :
+    clusOf B0 (ks ++ ks.reverse ++ ks') = clusOf B0 ks'
+```
+Helpers in the same file (all proved):
+```lean
+noncomputable def xm (x : Fin n → Amb n) (a : Vec n) : Amb n := ∏ i, x i ^ a i   -- x^a in a cluster
+lemma xm_ne_zero (hx : ∀ i, x i ≠ 0) (a) : xm x a ≠ 0
+lemma xm_add (hx : ∀ i, x i ≠ 0) (a b) : xm x (a + b) = xm x a * xm x b
+lemma xm_zsmul (x) (z : ℤ) (a) : xm x (z • a) = xm x a ^ z
+lemma xm_neg (x) (a) : xm x (-a) = (xm x a)⁻¹
+lemma xm_single (x) (k) (z : ℤ) : xm x (Pi.single k z) = x k ^ z
+lemma xm_update (x) (k) (v) (a) : xm (Function.update x k v) a = v ^ a k * xm x (Function.update a k 0)
+lemma ymon_zsmul (z : ℤ) (h) : ymon (z • h) = ymon h ^ z
+lemma ymon_neg (h) : ymon (-h) = (ymon h)⁻¹
+lemma ymon_sub (h h') : ymon (h - h') = ymon h / ymon h'
+lemma ymon_sum (s : Finset (Fin n)) (f : Fin n → Vec n) : ymon (∑ i ∈ s, f i) = ∏ i ∈ s, ymon (f i)
+lemma yhat_eq_xm (t : CSeed n) (j) : t.yhat j = ymon (fun i => t.s.C i j) * xm t.x (fun i => t.s.B i j)  -- rfl
+-- the induction step of transp_clusOf, abstract in T and C:
+lemma transp_step_x (T : Amb n →+* Amb n) (C : Mat n) (hT : ∀ h, T (ymon h) = ymon (C *ᵥ h))
+    {t u : CSeed n} (hB : t.s.B = u.s.B) (htx : ∀ i, t.x i ≠ 0) (hux : ∀ i, u.x i ≠ 0)
+    (h : Fin n → Vec n) (hx : ∀ i, T (t.x i) = u.x i * ymon (h i))
+    (hy : ∀ j, T (t.yhat j) = u.yhat j) (k i : Fin n) :
+    ∃ h' : Vec n, T ((t.mutate k).x i) = (u.mutate k).x i * ymon h'
+lemma transp_step_yhat (T : Amb n →+* Amb n) {t u : CSeed n} (hB : t.s.B = u.s.B)
+    (htx) (hux) (htB : IsSkew t.s.B) (hy : ∀ j, T (t.yhat j) = u.yhat j) (k j : Fin n) :
+    T ((t.mutate k).yhat j) = (u.mutate k).yhat j
+lemma map_aeval_amb (f : Amb n →+* Amb n) (y : Fin n → Amb n) (P : MvPolynomial (Fin n) ℚ) :
+    f (MvPolynomial.aeval y P) = MvPolynomial.aeval (fun i => f (y i)) P
+lemma transp_aeval_yhat (hskew) (ks) (hC) (P) :
+    transp B0 ks hC (MvPolynomial.aeval (clusOf (mutateSeq ks B0) []).yhat P) = MvPolynomial.aeval (clusOf B0 ks).yhat P
+lemma transp_prod_xinit (hskew) (ks) (hC) (g : Vec n) :
+    transp B0 ks hC (∏ i, (clusOf (mutateSeq ks B0) []).x i ^ g i) = ∏ i, (clusOf B0 ks).x i ^ g i
+lemma clusOf_append (B0 : Mat n) (ks ks' : List (Fin n)) :
+    clusOf B0 (ks ++ ks') = ks'.foldl (fun t k => t.mutate k) (clusOf B0 ks)
+lemma clusOf_append_pair_append (hskew) (ks) (k) (r) : clusOf B0 (ks ++ [k, k] ++ r) = clusOf B0 (ks ++ r)
+lemma clusOf_append_mid_reverse (hskew) (q) :
+    ∀ p r : List (Fin n), clusOf B0 (p ++ q ++ q.reverse ++ r) = clusOf B0 (p ++ r)
+```
+
+`FK/Main.lean`:
+```lean
+/-- [FZ IV, Cor 6.3 + Prop 7.8] at the seed `ks`: `g_{ks}(x_{ℓ;ks'}) = g^{B_ks;ks}_{ℓ;ks'}`. -/
+theorem hasGVecAt_clusterVar_iff {B0 : Mat n} {ks : List (Fin n)} (hskew : IsSkew B0)
+    (hsc0 : RootSC B0) (hsct : RootSC (mutateSeq ks B0)) (ks' : List (Fin n)) (ℓ : Fin n) (g : Vec n) :
+    HasGVecAt (clusOf B0 ks) ((clusOf B0 ks').x ℓ) g ↔
+      g = fun i => gmat (mutateSeq ks B0) (ks.reverse ++ ks') i ℓ
+/-- [FK, Thm 6.3(e)] = [FZ IV, Conj 7.12], exact statement of `fuKeller_gvec_mutation`. -/
+theorem fuKeller_gvec_mutation_of_SC {n : ℕ} (B0 : Mat n) (hsc : SCBoth B0) (hskew : IsSkew B0)
+    (ks : List (Fin n)) (l : Fin n) (z : Amb n) (hz : IsClusterVar B0 z) (g : Vec n)
+    (hg : HasGVecAt (clusOf B0 ks) z g) :
+    HasGVecAt (clusOf B0 (ks ++ [l])) z (gMut (clusOf B0 ks).s.B l g)      -- gMut = FK.gMut
+```
+
+### Proofs (as planned in the blueprint)
+
+* `exch_eq_yhat`: `[c]_+ = [-c]_+ + c` and `[b]_+ = [-b]_+ + b` entrywise, `ymon_add`, `xm_add`.
+* `yhat_mutate`: write `ŷ'_j = y^{c'_j} x'^{b'_j}` with `x' = update x k (exch/x_k)` (`xm_update`).
+  For `j = k`: `c'_k = -c_k`, `b'_k = -b_k` and `b_kk = 0`. For `j ≠ k`: expand
+  `(exch/x_k)^{-b_kj}` by `exch_eq_yhat` into `y^V x^W (1 + ŷ_k)^{-b_kj}`, do the same on the right,
+  and compare the exponent vectors `V`, `W` entrywise (`pos (-b) = pos b - b`; `b_kk = 0` at `i = k`).
+* `transp_clusOf`: `List.reverseRecOn`; base case `transp_xinit`, `transp_yhat_init`. The step is
+  `transp_step_x` / `transp_step_yhat` with `T = transp B0 ks hC`, `C = C_ks`, `t = clusOf B_ks q`,
+  `u = clusOf B0 (ks ++ q)` (same `B` part by `mutateSeq_append`). For `x'_k` the new frozen exponent
+  is explicit: `h' = C_ks [-c^t_k]_+ + Σ_r [-b_rk]_+ h_r - h_k - [-c^u_k]_+`. Nonvanishing comes from
+  M5's `clusOf_x_ne_zero`; no sign-coherence.
+* `hasGVecAt_transp_iff`: `T` is a ring endomorphism of a field, hence injective and `ℚ`-linear
+  (`RingHom.toRatAlgHom`, `MvPolynomial.comp_aeval_apply`). `⇐`: apply `T`, frozen exponent
+  `C_ks h₁ + h`. `⇒`: frozen exponent `C_ks⁻¹ (h₁ - h)` (`Matrix.mul_nonsing_inv` with `hC`), then
+  injectivity of `T`.
+* `clusOf_append_reverse`: induction on `q` in `clusOf_append_mid_reverse`, peeling `[k, k]` with
+  M5's `clusOf_append_pair` through `clusOf_append`.
+* `hasGVecAt_clusterVar_iff`: `hC := cmat_det_isUnit hskew hsc0 ks`. `transp_clusOf` at
+  `q = ks.reverse ++ ks'` and `clusOf_append_reverse` give `x_{ℓ;ks'} = T(x^{B_ks}_{ℓ;q}) · y^{-h}`;
+  `hasGVecAt_transp_iff` moves to the initial seed of the pattern rooted at `B_ks`, where
+  `hasGVecAt_init_gmat (mutateSeq ks B0) _ q (coherentPath' _ hsct q) ℓ` and
+  `hasGVecAt_init_unique` decide.
+* `fuKeller_gvec_mutation_of_SC`: `hz` gives `z = x_{ℓ;ks'}`; `hasGVecAt_clusterVar_iff` at `ks`
+  (with `hsc.rootSC`, `(hsc.mutSeq ks).rootSC`) identifies `g`; `clusOf_s`, `seedOf_B` and
+  `← gvec_transition_seq hskew hsc ks ks' l ℓ` (M4) rewrite the target; `hasGVecAt_clusterVar_iff`
+  at `ks ++ [l]` closes it.
+
+### Deviations from the blueprint's M6 list
+
+1. `yhat_mutate` drops `hex : t.exch k ≠ 0`. It is not needed: `div_zpow` and `mul_zpow` hold in any
+   field, and only `x_i ≠ 0` (for `zpow_add₀`) and `b_kk = 0` are used. Keeping it would trigger an
+   unused-variable warning.
+2. `hasGVecAt_transp_iff` drops `hCinv : ∃ M, C_ks * M = 1` (it follows from `hC` by
+   `Matrix.mul_nonsing_inv`; the frozen exponent uses `C_ks⁻¹`) and adds `hskew : IsSkew B0`, which
+   M5's `transp_xinit` and `transp_yhat_init` need. `B0` is implicit, `ks` explicit.
+3. `transp_clusOf` takes `ks` explicitly (`B0` implicit), as the type of `hC` mentions it.
+4. `hasGVecAt_clusterVar_iff` has `B0` and `ks` implicit; otherwise as planned.
+5. `exch_eq_yhat`, `clusOf_append_reverse` and the final theorem are exactly as planned. The final
+   theorem's binders and conclusion are those of the axiom, with `hacyc` replaced by `hsc`.
+6. Extra helpers: listed above (`xm` API, `ymon_*`, `transp_step_*`, `map_aeval_amb`,
+   `transp_aeval_yhat`, `transp_prod_xinit`, `clusOf_append*`).
+
+No statement looked doubtful, so no numerics were run. Every identity was derived by hand first
+(`M6-journal.md`).
+
+### Acceptance
+
+* `lake build QuiverMutation.FK.Main` succeeds (8365 jobs). No build-log line mentions `FK/`; the 23
+  warnings are replayed from existing files. A fresh `lake env lean` on `FK/Separation.lean` and on
+  `FK/Main.lean` prints nothing.
+* `grep -w` finds no `sorry`, `admit`, `native_decide` or `axiom` in either file (the word "axiom"
+  does not occur at all).
+* `Lean.collectAxioms` over **all 43 constants** of `FK.Separation` and `FK.Main` (including
+  internal ones) and over **all 225 `QuiverMutation.FK.*` constants** in the closure gives a subset
+  of `[propext, Classical.choice, Quot.sound]`; every listed theorem uses exactly these three.
+  Script: scratchpad `M6CheckAll.lean`.
+* Import closure of `FK.Main`: `Axioms.FuKeller`, `FKChain`, `ClusterIndex` and `ClusterCat` are
+  absent, and no module name in the closure contains these names (so `QuiverMutation.FuKeller` is
+  absent too). The declarations `fuKeller_gvec_mutation`, `QuiverMutation.gMut`,
+  `QuiverMutation.backFrom` and `clusterModel_exists` are absent. The closure has 44
+  `QuiverMutation.*` modules.
+* **Type match** (scratch file importing `Axioms.FuKeller` and `FK.Main`, deleted afterwards):
+  ```lean
+  theorem swap_check (hSC : FK.SCMutAcyclic) : type_of% @fuKeller_gvec_mutation :=
+    fun B0 hskew hacyc ks l z hz g hg =>
+      FK.fuKeller_gvec_mutation_of_SC B0 (FK.scBoth_of_scMutAcyclic hSC hskew hacyc) hskew ks l z hz g hg
+  theorem after_hsc {n : ℕ} (B0 : Mat n) (hsc : FK.SCBoth B0) : type_of% (@fuKeller_gvec_mutation n B0) :=
+    fun hskew _hacyc ks l z hz g hg => FK.fuKeller_gvec_mutation_of_SC B0 hsc hskew ks l z hz g hg
+  ```
+  Both compile, with axioms `[propext, Classical.choice, Quot.sound]`. A `MetaM` comparison of the two
+  constants' types found: no universe parameters on either; binders `n` (implicit), `B0`, `hskew`,
+  `ks`, `l`, `z`, `hz`, `g`, `hg` with **structurally identical** types (same binder info); the
+  only differing binders are `hacyc : IsAcyclic B0` (axiom) and `hsc : FK.SCBoth B0` (theorem, after
+  `B0`); the conclusions are **structurally equal** after renaming the constant `FK.gMut` to
+  `QuiverMutation.gMut`, and `isDefEq` without renaming.
+* M7 pre-check (scratch, deleted): `import QuiverMutation` together with `import QuiverMutation.FK.Main`
+  loads without duplicate declarations (against the existing whole-library oleans), and the
+  `swap_check` term elaborates in that environment.
+
+---
+
+## M7 recipe (the swap; not done; edits existing files)
+
+### Where `SCBoth B0` comes from (Phase II undecided)
+
+The final theorem needs `hsc : FK.SCBoth B0` for skew acyclic `B0`. The options (BLUEPRINT §0.5, §6;
+PHASE2-BLUEPRINT §0, §6, §7):
+
+| Option | Source of `SCBoth B0` | Axioms afterwards | Cost |
+|---|---|---|---|
+| **(A) full removal** | Phase II: `FK.scMutAcyclic : SCMutAcyclic` (PHASE2-BLUEPRINT §1: `rootSC_of_isSkew`, `scMutAcyclic`, `scBoth_of_acyclic`), then `FK.scBoth_of_scMutAcyclic FK.scMutAcyclic hskew hacyc` | `clusterModel_exists` only | about 20k lines (14–30k), 30–50 milestones; GHKK via Nakanishi recommended there |
+| **(B) interim axiom** (user approval needed) | new `Axioms/SignCoherence.lean`: `axiom cvec_signCoherent_mutationAcyclic : FK.SCMutAcyclic` ([DWZ II, Thm 1.7] + [FZ IV, Prop 5.6]; also [Pl], GHKK), then `FK.scBoth_of_scMutAcyclic cvec_signCoherent_mutationAcyclic hskew hacyc` | `clusterModel_exists` and the new one (count unchanged; trusted statement becomes combinatorial) | ≤ 0.5 session |
+| **(Z) "Option Z"** (outside the brief; edits `ClusterCat.lean`; user approval needed) | a new field `ind_signCoherent` ([DK, §2.4]) of the cluster model gives `RootSC (mutateSeq ks B0)` and, via the model of the order-reversed relabelling of `-B0`, the `-B0` class; about 300–600 lines (PHASE2-BLUEPRINT §6) | `clusterModel_exists` (one field more) | ≈ 0.5k lines |
+| **(C) consumer level** | any of the above, used only in `backFrom_neg_round` via `FK.backFrom_neg_round_of_SC` / `_of_scMutAcyclic` (M4) | as for the source chosen | M6 not needed; the FK statement then disappears from Lean |
+
+Caveat for (Z): it yields `SCBoth B0` only for upper-labelled, connected, wild `B0` and only in the
+presence of a cluster model, not for every acyclic skew `B0`. So under (Z) the statement
+`fuKeller_gvec_mutation` (hypothesis `IsAcyclic B0` only) cannot be re-proved as is. Use the
+consumer-level wiring (C) inside `lemmaD_of_index` (a `ClusterModel` is in hand there), and keep the
+FK statement as the conditional `FK.fuKeller_gvec_mutation_of_SC`.
+
+### Recipe for (A) or (B)
+
+1. **(B) only:** new file `lean/QuiverMutation/Axioms/SignCoherence.lean`:
+   ```lean
+   import QuiverMutation.FK.Defs
+   namespace QuiverMutation
+   /-- [DWZ II, Thm 1.7] (Conj 1.1) + [FZ IV, Prop 5.6] … -/
+   axiom cvec_signCoherent_mutationAcyclic : FK.SCMutAcyclic
+   end QuiverMutation
+   ```
+   **(A) only:** Phase II's `FK/Phase2.lean` provides `FK.scMutAcyclic` (or `FK.scBoth_of_acyclic`).
+2. **`lean/QuiverMutation/Axioms/FuKeller.lean`** (keep the path, as for `speyerThomas` in
+   `Literature.lean`): add `import QuiverMutation.FK.Main` (and `QuiverMutation.Axioms.SignCoherence`
+   for (B), or `QuiverMutation.FK.Phase2` for (A)). Keep `def gMut` unchanged. Replace the `axiom` by
+   ```lean
+   theorem fuKeller_gvec_mutation {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hacyc : IsAcyclic B0)
+       (ks : List (Fin n)) (l : Fin n) (z : Amb n) (hz : IsClusterVar B0 z) (g : Vec n)
+       (hg : HasGVecAt (clusOf B0 ks) z g) :
+       HasGVecAt (clusOf B0 (ks ++ [l])) z (gMut (clusOf B0 ks).s.B l g) :=
+     FK.fuKeller_gvec_mutation_of_SC B0
+       (FK.scBoth_of_scMutAcyclic cvec_signCoherent_mutationAcyclic hskew hacyc)   -- (A): FK.scMutAcyclic
+       hskew ks l z hz g hg
+   ```
+   The statement is byte-identical to the axiom. Inside `namespace QuiverMutation`, the bare `gMut`
+   still resolves to `QuiverMutation.gMut` (the namespace `FK` is not open), and the term elaborates
+   because `FK.gMut` and `QuiverMutation.gMut` unfold to the same term (checked: `swap_check`). No
+   `gMut` bridge lemma is needed. There is no import cycle: no `FK/` module imports `Axioms.FuKeller`,
+   `FKChain`, `ClusterIndex` or `ClusterCat`. Rewrite the module docstring (theorem, not axiom; cite
+   M1–M6 and the source of `SCBoth`).
+3. **`FKChain.lean`, `ClusterIndex.lean`: no Lean change.** `hasGVecAt_backFrom` keeps calling
+   `fuKeller_gvec_mutation`, now a theorem, so `backFrom_neg_round`, `lemmaD_of_index`,
+   `ClusterModel.lemmaD` and everything downstream stay as they are. (Optionally, swap (C)'s shorter
+   proof of `backFrom_neg_round` from M4 can replace the chain; it is not needed.)
+4. **`lean/QuiverMutation.lean`:** add, next to `import QuiverMutation.Axioms.FuKeller`:
+   `QuiverMutation.FK.Defs`, `.RootNZ`, `.LeftEndGen`, `.Duality`, `.Transition`, `.Transport`,
+   `.Separation`, `.Main` (and `QuiverMutation.Axioms.SignCoherence` for (B)). The whole library and
+   `FK.Main` load together without clashes (M6 pre-check).
+5. **Docstrings that mention the axiom:** `ClusterIndex.lean` l. 234 (`ClusterModel.lemmaD`: "Axioms:
+   `fuKeller_gvec_mutation`, `speyerThomas`" is stale in both names), `ClusterCat.lean` l. 32,
+   `Axioms/Literature.lean` l. 10 ("the remaining literature axioms … are in `Axioms/FuKeller.lean`").
+6. **Docs:** `lean/AXIOMS.md` (strike the `fuKeller_gvec_mutation` row at l. 19 as was done for
+   `speyerThomas`, add the (B) row if applicable, update l. 104 and the summary at l. 116);
+   `lean/README.md` (l. 23 "The only remaining axioms …", the results-table rows of `theoremB'`,
+   `tauShift`, `select_*'`, `perronNO'`, `chain`, `backFrom_neg_round` (l. 76 and neighbours), the
+   module list at l. 103 adding the `FK/` files); `lean/Tests/Axioms.lean` (add
+   `#print axioms QuiverMutation.fuKeller_gvec_mutation` and
+   `#print axioms QuiverMutation.FK.fuKeller_gvec_mutation_of_SC`; the existing
+   `#print axioms QuiverMutation.backFrom_neg_round` line then shows only the standard axioms under
+   (A), or `cvec_signCoherent_mutationAcyclic` instead of `fuKeller_gvec_mutation` under (B)); this
+   file.
+7. **Checks after the swap:** full `lake build`; `#print axioms` on `fuKeller_gvec_mutation`,
+   `backFrom_neg_round`, `ClusterModel.lemmaD`, `theoremB'`, `tauShift`, `select_*'`, `chain`:
+   `fuKeller_gvec_mutation` must be gone from every list (and replaced by
+   `cvec_signCoherent_mutationAcyclic` under (B)); `clusterModel_exists` remains on the sign-test
+   path in every option.
+
+### Recipe for (C) (and for (Z))
+
+As in the M4 section ("Swap (C) is now available"): put `backFrom_bridge` (fully qualified names) in
+`FKChain.lean`, import `QuiverMutation.FK.Transition`, prove `backFrom_neg_round` by
+`rw [← backFrom_bridge]; exact FK.backFrom_neg_round_of_SC hsc hskew hup ks l` with `hsc` from the
+chosen source, and delete `hasGVecAt_backFrom` and the axiom. Under (Z), `hsc` is only available
+where a cluster model is in hand, so `backFrom_neg_round` either gains the model hypotheses or is
+inlined into `lemmaD_of_index`. `FK.Main` can still be added to `QuiverMutation.lean`, so that the
+FK statement survives as the conditional `FK.fuKeller_gvec_mutation_of_SC`.
