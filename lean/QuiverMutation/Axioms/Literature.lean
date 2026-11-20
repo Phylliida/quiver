@@ -1,9 +1,14 @@
 import QuiverMutation.Seeds
 import QuiverMutation.Roots
 import QuiverMutation.Kac
+import QuiverMutation.ST.Main
 
 /-!
 # Axioms: results from the literature
+
+**This file no longer contains axioms.** Its former axiom `speyerThomas` is now a theorem, proved in
+`ST/Main.lean`; the remaining literature axioms of the project are in `Axioms/FuKeller.lean` and
+`ClusterCat.lean`, and are not used by the decidability theorems.
 
 Each axiom is a published theorem, stated about the concrete objects of `Basic`, `Seeds` and
 `Roots` (integer matrices, matrix mutation, the orbit of the simple vectors under simple
@@ -17,7 +22,7 @@ The conventions were checked in two ways:
   `realRoot_nonneg_or_nonpos` on the `c`-vectors) on 1750 random seeds of 9 quivers of ranks 2–5.
 
 The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` ([ST, Thm 7.2]; Nakanishi–Zelevinsky) is not an
-axiom: it is derived in `NZ.lean` from the axiom below.
+axiom: it is derived in `NZ.lean` from `speyerThomas` below.
 -/
 
 namespace QuiverMutation
@@ -26,6 +31,9 @@ open Matrix
 
 /-- **Speyer–Thomas, Theorem 1.4** (D. Speyer, H. Thomas, *Acyclic cluster algebras revisited*,
 Abel Symp. 8 (2013); arXiv:1203.0277, theorem `characterize`).
+
+**No longer an axiom** (2026-11-20): proved as `speyerThomas'` in `ST/Main.lean`, using only Lean's
+standard axioms (`docs/st-formalization/`). The statement is unchanged.
 
 Let `B⁰` be skew-symmetric with `b⁰_ij ≥ 0` for `i < j`. A family of `n` vectors is, up to
 reordering, the family of `c`-vectors of some seed of the cluster pattern with initial extended
@@ -37,14 +45,15 @@ matrix `(B⁰; I)` if and only if
 
 In [ST] the form is `([A],[B]) = Σ(-1)ʲ dim Extʲ(A,B) + Σ(-1)ʲ dim Extʲ(B,A)` on `K₀(mod kQ₀)`,
 where `Q₀` has `b⁰_ij` arrows `i → j`; in the basis of simples this is `cartan B⁰`. -/
-axiom speyerThomas {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+theorem speyerThomas {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (v : Fin n → Vec n) :
     (∃ (ks : List (Fin n)) (ℓ : Equiv.Perm (Fin n)), ∀ a, (seedOf B0 ks).cvec (ℓ a) = v a) ↔
     ((∀ a, IsRealRoot (cartan B0) (v a)) ∧
      (∀ a b, a ≠ b → SameSign (v a) (v b) → bil (cartan B0) (v a) (v b) ≤ 0) ∧
      (∃ τ : Equiv.Perm (Fin n),
         (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
-        reflProd (cartan B0) (v ∘ τ) = coxeter B0))
+        reflProd (cartan B0) (v ∘ τ) = coxeter B0)) :=
+  speyerThomas' B0 hskew hup v
 
 /-- **Real roots are positive or negative** (Kac, *Infinite dimensional Lie algebras*, 3rd ed.,
 §1.3 and §5.1; Humphreys, *Reflection groups and Coxeter groups*, §5.4).

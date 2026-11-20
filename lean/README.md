@@ -16,35 +16,43 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 
 ## Main results
 
+**2026-11-20: `speyerThomas` is no longer an axiom.** Speyer–Thomas, Theorem 1.4 is proved in
+`QuiverMutation/ST/` (`speyerThomas'`, `ST/Main.lean`; plan and journals in `docs/st-formalization/`),
+and `Axioms/Literature.lean` now defines `speyerThomas` from it. In the table below, every entry that
+used to list `speyerThomas` now uses only Lean's standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`). The only remaining axioms are `clusterModel_exists` and `fuKeller_gvec_mutation`, used
+by Theorem B, the selection theorems and the chain theorem — not by any decidability theorem.
+
+
 | Lean | Writeup | Axioms used |
 |---|---|---|
-| `exchange_eq_cT_mul_mul_c`, `cvec_signCoherent` | Theorem 2.2(b) (`B^t = C_tᵀB⁰C_t`), sign-coherence | `speyerThomas` |
-| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | `speyerThomas` |
+| `exchange_eq_cT_mul_mul_c`, `cvec_signCoherent` | Theorem 2.2(b) (`B^t = C_tᵀB⁰C_t`), sign-coherence | none |
+| `Certificate.Valid.mutationAcyclic`, `Certificate.Valid.exists_seed` | Theorem A (soundness), direct form | none |
 | `Certificate.check`, `check_sound`, `check_complete` | exact certificate check, §4 | none |
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
-| `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
-| `decideMA`, `decideMA_iff`, `decideMA'_iff` | Theorem D (decidability; `decideMA'` searches a single-exponential box) | `speyerThomas` |
-| `decideC_correct`, `decideC_cost` | Theorem D with a step count (`DecideCost.lean`): the procedure of `mutation_acyclic_bounded.py`, instrumented with a step counter (unit-cost integer RAM, tick method), is correct and stops within `(n+β+2)^{13(n+3)⁶}` steps | `speyerThomas` (correctness); none (step bound) |
-| `small_cert_axis` | `writeup/simple-decidability.tex`, Proposition 5.8: at an axis quiver every quiver of the class has a certificate with rows bounded by `XQU` (the bound X(Q,U), adjugate form) (`SimpleCert.lean`) | `speyerThomas` |
-| `decideSimple`, `decideSimple_iff` | `simple-decidability.tex`, Theorem 1.1 (correctness): BFS in the box `max(β,2)` plus a certificate search with the bound `Xall n β` built from `XQU` (`SimpleDecide.lean`; noncomputable, computability of the bound not formalized) | `speyerThomas` |
-| `decideSimpleC`, `decideSimpleC_iff`, `XQU_le`, `closed_le_XN` | the same procedure with a closed-form natural-number bound `XNall n β` (`SimpleComputable.lean`): `X(Q,U) ≤ 2ρK_c/(δ√(νK_g)) ≤ XN n β` at the axis point of `std_chamber`, using `std_height`, `K_le`, `K_ge`; `decideSimpleC` is computable | `speyerThomas` (correctness); none (the bounds) |
+| `B33_mutationAcyclic` | Example §3.3: conclusion | none |
+| `decideMA`, `decideMA_iff`, `decideMA'_iff` | Theorem D (decidability; `decideMA'` searches a single-exponential box) | none |
+| `decideC_correct`, `decideC_cost` | Theorem D with a step count (`DecideCost.lean`): the procedure of `mutation_acyclic_bounded.py`, instrumented with a step counter (unit-cost integer RAM, tick method), is correct and stops within `(n+β+2)^{13(n+3)⁶}` steps | none |
+| `small_cert_axis` | `writeup/simple-decidability.tex`, Proposition 5.8: at an axis quiver every quiver of the class has a certificate with rows bounded by `XQU` (the bound X(Q,U), adjugate form) (`SimpleCert.lean`) | none |
+| `decideSimple`, `decideSimple_iff` | `simple-decidability.tex`, Theorem 1.1 (correctness): BFS in the box `max(β,2)` plus a certificate search with the bound `Xall n β` built from `XQU` (`SimpleDecide.lean`; noncomputable, computability of the bound not formalized) | none |
+| `decideSimpleC`, `decideSimpleC_iff`, `XQU_le`, `closed_le_XN` | the same procedure with a closed-form natural-number bound `XNall n β` (`SimpleComputable.lean`): `X(Q,U) ≤ 2ρK_c/(δ√(νK_g)) ≤ XN n β` at the axis point of `std_chamber`, using `std_height`, `K_le`, `K_ge`; `decideSimpleC` is computable | none |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
 | `Kac.realRoot_sign`, `realRoot_nonneg_or_nonpos` | Kac's theorem: real roots are positive or negative (was an axiom) | none |
-| `theoremA` | Theorem A, algorithmic form | `speyerThomas` |
+| `theoremA` | Theorem A, algorithmic form | none |
 | `tu_arrow` | Theorem M (arrow version, which is all the algorithms use) | none |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
-| `theoremB'` | Theorem B (erratum E3 form) | `speyerThomas`, `clusterModel_exists` (through `tauShift`) |
-| `TF.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized), without a derived model (`TheoremBpT.lean`) | `speyerThomas` |
+| `theoremB'` | Theorem B (erratum E3 form) | `clusterModel_exists` (through `tauShift`) |
+| `TF.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized), without a derived model (`TheoremBpT.lean`) | none |
 | `arrow_ineq` | `docs/combinatorial-M/PROOF.md` Theorem 1: `r_k < r_l < ρ² r_k` on every arrow (`ArrowIneq.lean`) | none |
 | `secFrame_exists`, `SecFrame.sliceChamber` | PROOF.md Lemma 3.2: every section has a frame `w ∈ W` (dual basis), with the Euler matrix of a reflected quiver mutation equivalent to `Q₀` (`GenSection.lean`) | none |
 | `axis_chamber` | PROOF.md Theorem 2: for generic `u`, the chamber of `φ_u` is the slice chamber of `{u(X) < u}` | none |
 | `slice_pset'`, `posSys_phiU'`, `pq_ne_zero`, `perron_regular'` | Proposition `slice` / Lemma `axis`(b) without Kac's theorem; Corollary 2.3; `p < 0 < q` off `±T` (replaces de la Peña–Takane) (`GenPSet.lean`) | none |
-| `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists`, `speyerThomas` |
-| `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic, without Caldero–Keller (`RelCert.lean`: `relSeed`, `slopeRef_within`) | `speyerThomas` |
-| `smallSeed`, `wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | `speyerThomas` (wild case via the combinatorial standard chamber, `StdChamber.lean`; finite type via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
+| `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists` |
+| `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic, without Caldero–Keller (`RelCert.lean`: `relSeed`, `slopeRef_within`) | none |
+| `smallSeed`, `wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | none (wild case via the combinatorial standard chamber, `StdChamber.lean`; finite type via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
 | `spectralData_nonempty`, `spectral_dominant` | (H5): simple, strictly dominant `ρ > 1` with positive eigenvectors (were axioms; Ringel 1994 + A'Campo, `SpectralExists.lean`) | none |
 | `perron_frobenius` | Perron–Frobenius for primitive nonnegative real matrices | none |
 | `Grip.primitive`, `Grip.nonneg_M` | Ringel's Propositions 2–3: `Φ⁻¹` is nonnegative and primitive in the grip basis | none |
@@ -52,24 +60,24 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `specOut_bipartite` | A'Campo: the bipartite case | none |
 | `gstar` | Lemma `gstar` (explicit), without a derived model | none |
 | `gset` | Lemma `gset` (which exponents certify) | none |
-| `seedOrder_swap` | Lemma `swap` | none (its hypothesis comes from `seedOrder`: `speyerThomas`) |
+| `seedOrder_swap` | Lemma `swap` | none |
 | `Depth.fold`, `Depth.rays`, `Depth.depth_bound`, `Depth.dp_le_ht` | Lemmas `fold`, `rays`, Theorem `depth` | none |
-| `TF.theoremBp_reject` | Lemma `reject` | `speyerThomas` |
-| `TF.anyclass` | Proposition `anyclass`, relative to a seed order, without a derived model (`PortsT.lean`) | `speyerThomas` |
-| `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | `speyerThomas` |
-| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | `speyerThomas` (`swap`: none) |
+| `TF.theoremBp_reject` | Lemma `reject` | none |
+| `TF.anyclass` | Proposition `anyclass`, relative to a seed order, without a derived model (`PortsT.lean`) | none |
+| `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | none |
+| `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | none |
 | `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature |
 | `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature |
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
 | `perron_rule`, `perron_unique`, `IsPerronVec.rotO` | Lemmas `zflip`, `perronrule` (§8) | none |
 | `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
 | `TF.lemR1`, `TF.generic_of_obtuse`, `TF.depth_order` | Lemma `R1` (obtuse ends are slice chambers), the depth order, without a derived model (`PortsT.lean`) | none |
-| `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | `speyerThomas` |
-| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | `speyerThomas`, `fuKeller_gvec_mutation`, `clusterModel_exists` (Lemma D) |
+| `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | none |
+| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | `fuKeller_gvec_mutation`, `clusterModel_exists` (Lemma D) |
 | `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`), no Theorem M |
 | `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`), Theorem M |
 | `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | literature (models), Theorem M |
-| `leftEnd`, `DerivedModel.lemmaD_prefix` | [NZ, Prop 1.4] at a source (`C`-matrices under a change of initial seed); Lemma D at the partial-round roots `srcPrefix j` | none; `speyerThomas` (+ `ClusterModel`) |
+| `leftEnd`, `DerivedModel.lemmaD_prefix` | [NZ, Prop 1.4] at a source (`C`-matrices under a change of initial seed); Lemma D at the partial-round roots `srcPrefix j` | none; `ClusterModel` fields only |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 

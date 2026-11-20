@@ -45,7 +45,7 @@
 \begin{document}
 
 \begin{abstract}
-A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. We give a decision procedure that uses only integer arithmetic: a breadth-first search over the quivers reachable inside the box $|b_{ij}|\le\max(\beta,2)$, followed by a search for a Speyer--Thomas certificate whose entries are bounded by an explicit natural number $\mathrm{XN}_{\le}(n,\beta)$. The correctness proof is formalized in Lean, with the Speyer--Thomas characterization of $c$-vectors as its only axiom, and this note follows the Lean development statement by statement and proof by proof. Five results are used as givens here without proof: the Speyer--Thomas theorem (the axiom), and four theorems that Lean proves without axioms: Kac's sign theorem, Ringel's spectral theorem, ``indefinite implies wild'', and a set of explicit separation estimates from \cite{AC}.
+A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. We give a decision procedure that uses only integer arithmetic: a breadth-first search over the quivers reachable inside the box $|b_{ij}|\le\max(\beta,2)$, followed by a search for a Speyer--Thomas certificate whose entries are bounded by an explicit natural number $\mathrm{XN}_{\le}(n,\beta)$. The correctness proof is formalized in Lean and uses no axioms beyond Lean's three standard ones; this includes a complete formalization of the Speyer--Thomas characterization of $c$-vectors. This note follows the Lean development statement by statement and proof by proof. Five results are used as givens here without proof, all of them proved in Lean without axioms: the Speyer--Thomas theorem, Kac's sign theorem, Ringel's spectral theorem, ``indefinite implies wild'', and a set of explicit separation estimates from \cite{AC}.
 \end{abstract}
 
 \maketitle
@@ -110,7 +110,7 @@ With $U=U_B=1-N$ and $X=U^{-1}=1+NX$, induction gives $|X_{ij}|\le\beta(1+\beta)
 \subsection{Seeds and $c$-vectors}
 Let $Q$ be upper labelled. A \emph{seed} of $Q$ (\lean{seedOf}) is obtained from the $2n\times n$ matrix $\binom{Q}{I}$ by mutations at $k\in\{1,\dots,n\}$, using the formula for $\mu_k$ for all entries. Its top half $B^t$ is $\mu_{k_r}\cdots\mu_{k_1}(Q)$; the columns $c^t_1,\dots,c^t_n$ of its bottom half $C_t$ are its \emph{$c$-vectors}.
 
-\begin{theorem}[{Speyer--Thomas \cite[Thm.~1.4]{ST}; Lean axiom \lean{speyerThomas}; given}]\label{thm:ST}
+\begin{theorem}[{Speyer--Thomas \cite[Thm.~1.4]{ST}; Lean \lean{speyerThomas}, proved in \lean{ST/Main.lean}; given}]\label{thm:ST}
 Vectors $v_1,\dots,v_n\in\Z^n$ are, up to order, the $c$-vectors of a seed of $Q$ if and only if (1) every $v_a$ lies in $\Dl_Q$; (2) if $a\ne b$ and $v_a,v_b$ are both positive or both negative, then $\ip{v_a}{v_b}_Q\le0$; (3) the $v_a$ can be ordered so that no negative vector precedes a positive one and $s_{v_1}\cdots s_{v_n}=\Phi_Q$.
 \end{theorem}
 
@@ -521,7 +521,7 @@ Algorithm~\ref{alg:decide} uses integer arithmetic only. $\mathrm{reach}(K,B)$ c
 Theorem~\ref{thm:main} follows from Propositions~\ref{prop:sound} and~\ref{prop:complete}.
 
 \section{Correspondence with the Lean development}\label{sec:table}
-All files are in \code{lean/QuiverMutation/}. Axioms of \lean{decideSimpleC\_iff}: Lean's three standard axioms and \lean{speyerThomas}. ``Given'' marks a result stated here without proof; all of them except Theorem~\ref{thm:ST} are proved in Lean without axioms.
+All files are in \code{lean/QuiverMutation/}. Axioms of \lean{decideSimpleC\_iff}: only Lean's three standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). ``Given'' marks a result stated here without proof; all of them are proved in Lean without axioms. The proof of Theorem~\ref{thm:ST} occupies \lean{lean/QuiverMutation/ST/} (about 9{,}000 lines; plan and journals in \code{docs/st-formalization/}).
 
 \begin{longtable}{p{0.27\textwidth}p{0.67\textwidth}}
 \toprule
@@ -530,7 +530,7 @@ Thm~\ref{thm:main} & \lean{decideSimpleC}, \lean{decideSimpleC\_iff} (\lean{Simp
 Lemma~\ref{lem:coxeter} & (a) \lean{mul\_reflProd\_simple}, \lean{companion\_mul\_coxeter}; (b) \lean{coxeter\_preserves} (\lean{Coxeter}); (c) \lean{det\_isUnit\_of\_gram} (\lean{CoxConj}), \lean{coxeter\_conj\_of\_gram} (\lean{SeedOrder}); (d) \lean{igusaSchiffler\_nondeg}, \lean{reflProd\_sub\_one} (\lean{IgusaSchiffler})\\
 Lemma~\ref{lem:trace} & \lean{sum\_sq\_le\_trace}, \lean{companionInv\_ge} (\lean{Trace})\\
 Lemma~\ref{lem:sizes} & \lean{companionInv\_abs\_le}, \lean{companionInv\_rowsum\_le}, \lean{cox\_abs\_le}, \lean{cox\_rowsum\_le} (\lean{Sizes}); \lean{abs\_eig\_le} (\lean{SmallWild})\\
-Thm~\ref{thm:ST} (given) & axiom \lean{speyerThomas} (\lean{Axioms/Literature})\\
+Thm~\ref{thm:ST} (given) & \lean{speyerThomas} (\lean{Axioms/Literature}), a theorem defined from \lean{speyerThomas'} (\lean{ST/Main}); halves \lean{ST.speyerThomas\_onlyIf}, \lean{ST.speyerThomas\_if\_of\_connected}, \lean{ST.ncConnected}\\
 Thm~\ref{thm:kac} (given) & \lean{realRoot\_nonneg\_or\_nonpos} (\lean{Kac})\\
 Lemma~\ref{lem:NZ} & \lean{mutate\_C\_eq\_mul}, \lean{exchange\_eq\_cT\_mul\_mul\_c} (\lean{NZ})\\
 Prop.~\ref{prop:seedorder} & \lean{seedGram}, \lean{seedOrder} (\lean{SeedOrder}); \lean{bigQ}, \lean{bigQ\_seed}, \lean{cartan\_bigQ\_det\_ne} (\lean{IgusaSchiffler}); \lean{StOk} (\lean{TheoremA})\\

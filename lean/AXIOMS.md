@@ -9,7 +9,7 @@ with its source below.
 
 | Axiom | Source | Used by |
 |---|---|---|
-| `speyerThomas` | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), sign-coherence and completeness (`only if` half) |
+| ~~`speyerThomas`~~ (**now a theorem**, 2026-11-20: `speyerThomas'` in `ST/Main.lean`, standard axioms only) | Speyer–Thomas, *Acyclic cluster algebras revisited*, Thm 1.4 (arXiv:1203.0277, theorem `characterize`), as an iff | soundness (`if` half), sign-coherence and completeness (`only if` half) |
 | ~~`igusaSchiffler`~~ | Igusa–Schiffler, *Exceptional sequences and clusters*, Thm 4.1: reflection factorizations of the Coxeter element come from exceptional sequences | **now a theorem for `c`-vectors** (2026-11-13), which is the only case used: `seedGram` (`SeedOrder.lean`). For a nondegenerate Cartan matrix, `igusaSchiffler_nondeg` (`IgusaSchiffler.lean`, no axioms): with `V = (v_1 ⋯ v_n)` and `G = VᵀSV`, `Φ V = V c_G`; `W = VᵀU₀V` and the upper part `T` of `G` both satisfy `X c_G = -Xᵀ`, so the skew `W - T` is killed by `c_G - 1 = -T⁻¹G`, which is invertible since `Φ - 1 = VK` and `det(Φ - 1) = ±det S`. In general a seed of `B⁰` is a block of a seed of `bigQ B⁰ w = [[B⁰, wI], [-wI, 0]]` (mutate at old vertices only; `bigQ_seed`), whose Cartan matrix is nondegenerate for `w > 4Σ\|S_ab\|` (`cartan_bigQ_det_ne`), and the order is induced |
 | ~~`bdsw_generate`~~ | Baumeister–Dyer–Stump–Wegener (Hurwitz transitivity) | **removed**: only its consequence for `c`-vectors is used, now the theorem `cvec_generate` (induction along mutations: each new `c`-vector is `c_j`, `s_{c_k}(c_j)` or `-c_k`) |
 | ~~`dyer_rank2`~~ | Dyer, rank-two reflection subgroups | **no longer needed**: `nostuck` (case `(γ,γ') ≥ 3`) now uses the finiteness of inversion sets (`posSys_inv_finite`) and the roots `(s_γ s_γ')^k γ` |
@@ -113,7 +113,7 @@ theorems.
 | ~~`tauShift`~~ | writeup Lemma `tau-shift` | **now a theorem** (`TauShift.lean`, 2026-11-12), proved as in writeup Section `sec:tauproof`: re-rooting by source rounds is `τ_C` on cluster-tilting objects (`ClusterRound.lean`, from `complement`, `tauC_*`, `cls_inj`, `lemmaD`), and the classes `Φ^m C` stabilize (`ClusterStab.lean`). Uses the literature axiom `clusterModel_exists` |
 | ~~`smallSeed`~~ | writeup Theorem D + Lemma `caps` + Theorem A | **now a theorem** (`SmallSeed.lean`, 2026-11-12): wild case `wild_small` (`SmallWild.lean`), finite/affine case `smallSeed_finite` (`SmallFinite.lean`, via the theorem `weights_le_two_of_psd`; case split by `isWild_of_not_psd`, now a theorem), disconnected case by gluing blocks (`Glue.lean`); the bound `certBound` is an explicit computable natural number |
 
-`decideMA_iff`, `decideMA'_iff`, `decideME_iff`, `TF.theoremBp`, `TF.theoremBp_reject` and `corR2` use only `speyerThomas`; `gstar` uses no axiom. **The axioms left are `speyerThomas`, `fuKeller_gvec_mutation` and `clusterModel_exists`** (the last two only on the sign-test path: `tauShift`, `theoremB'`, `select_*'`, `chain`).
+`decideMA_iff`, `decideMA'_iff`, `decideME_iff`, `TF.theoremBp`, `TF.theoremBp_reject` and `corR2` use no axioms beyond Lean's standard ones since 2026-11-20 (they used only `speyerThomas`, now a theorem); `gstar` uses no axiom. **The axioms left are `fuKeller_gvec_mutation` and `clusterModel_exists`** (both only on the sign-test path: `tauShift`, `theoremB'`, `select_*'`, `chain`).
 
 **Audit status of `clusterModel_exists`** (2026-11-14). The `idx` fields above were written with the
 papers on hand (`docs/papers/`). Still to be audited line by line against their sources, with theorem
@@ -123,7 +123,7 @@ slices).
 
 **No reported theorem takes an unproven hypothesis.** Lemmas stated for an arbitrary `DerivedModel`, `ClusterModel` or under `CalderoKeller n` are internal; every reported result either avoids them (the `TF` ports, `GenSection.lean`, `GenPSet.lean`) or obtains the model from an explicit axiom (`Discharged.lean`), so `#print axioms` lists every unproven input.
 **No claim of the writeup remains an axiom**: `tauShift` is a theorem from `clusterModel_exists`;
-Theorem B uses `clusterModel_exists` and `speyerThomas`. Since 2026-11-13 the spectral facts (H5),
+Theorem B uses `clusterModel_exists` (and formerly `speyerThomas`, now a theorem). Since 2026-11-13 the spectral facts (H5),
 including strict dominance, are theorems without axioms (`SpectralExists.lean`). Every soundness result
 (`Certificate.Valid.mutationAcyclic`, `mutationAcyclic_of_decideMA`, the example
-`B33_mutationAcyclic`) uses only `speyerThomas`.
+`B33_mutationAcyclic`) uses only Lean's standard axioms (formerly `speyerThomas`, a theorem since 2026-11-20).

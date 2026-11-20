@@ -42,7 +42,12 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 13. [done] M12a: ST/Chain.lean (256) no_nonneg_chain, no_local_min; ST/SignedSimple.lean (178)
     exists_simple_of_gram (Lemma 6). Statements = descent.md; no gaps.
 14. [done] M12b: ST/Descent.lean (546): size, ncMut_descent, ncConnected (std axioms); descent.md had no gap.
-15. [running] M13 (coordinator): ST/Main.lean speyerThomas', then replace the axiom in Axioms/Literature.lean.
+15. [done] M13 (coordinator): ST/Main.lean speyerThomas' (statement = former axiom); Axioms/Literature.lean
+    imports ST.Main and defines theorem speyerThomas := speyerThomas'. Full lake build OK (8483 jobs).
+    #print axioms: speyerThomas, decideSimpleC_iff, decideC_correct, decideMA_iff, decideME_iff,
+    decideSimple_iff, theoremA, TF.theoremBp, thmP, B33_mutationAcyclic → [propext, Classical.choice, Quot.sound].
+    Remaining axioms (clusterModel_exists, fuKeller_gvec_mutation) only on Theorem B / select / chain.
+**PROJECT COMPLETE: Speyer–Thomas Thm 1.4 formalized; decidability axiom-free.**
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -65,3 +70,5 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-20: M10 verified and committed; M12a launched.
 - 2026-11-20: M12a verified (build, std axioms, no clashes) and committed; M12b launched.
 - 2026-11-20: M12b verified and committed. M13 done by coordinator directly (small).
+- 2026-11-20: Literature.lean now imports ST.Main; speyerThomas := speyerThomas'. Full lake build running.
+- 2026-11-20: M13 done; README/AXIOMS.md and both writeups updated; committed.
