@@ -1,6 +1,6 @@
 # Lean verification plan for `is_mutation_acyclic.sage`
 
-Status 2026-11-20: plan written, Lean work queued (one agent; starts when an agent slot frees).
+Status 2026-11-20: milestones 1 (model, `lean/QuiverMutation/UserImpl/Model.lean`) and 2 ((Y), `UserImpl/Yes.lean`, theorem `yes`) done; `lake build QuiverMutation.UserImpl.Yes` passes, axioms propext/Classical.choice/Quot.sound only. Milestone 3 ((N)+(T)) not started. Journal: `user-impl/lean-journal.md`.
 
 ## The code and its diffs
 
