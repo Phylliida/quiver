@@ -954,3 +954,113 @@ The axiom can now be split: `speyerThomas_onlyIf` is a theorem, so `NZ.cvec_sign
   `example {n : ℕ} : type_of% (@speyerThomas' n) = type_of% (@speyerThomas n) := by with_reducible rfl`
   (or the proof-term equality `@speyerThomas' = @speyerThomas := rfl`, which typechecks only if the
   types agree). Mind the implicit `{n}`: `type_of% @foo` works when both have the same binder kinds.
+
+---
+
+## M8 — Hurwitz transitivity, [IS, Thm 1.4] (2026-11-20, done)
+
+Files (new; nothing else edited). Journal: `M8-journal.md`.
+* `lean/QuiverMutation/ST/HurwitzBasic.lean` (567 lines). Imports `ST.Prelim` only.
+* `lean/QuiverMutation/ST/HurwitzWords.lean` (294 lines). Imports `ST.HurwitzBasic`.
+* `lean/QuiverMutation/ST/Hurwitz.lean` (851 lines). Imports `ST.HurwitzWords`.
+  **Downstream should `import QuiverMutation.ST.Hurwitz`.**
+
+Acceptance: `lake build QuiverMutation.ST.Hurwitz` succeeds with no warnings from the three files;
+no `sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on 16 declarations (the two main
+theorems, `minFact_hr_canon`, `main_aux`, `tail_empty`, `lemma33`, `sign_of_split`, `eq_canon`,
+`lprod_presRoots`, `exists_signChange`, `prod_ne_one_of_nodup`, `HR.symm`, `HR.of_lprod_eq`,
+`IsMinFact.pairwise`, `ofFn_hurwitzWord`, `exists_prefix_min`): all `[propext, Classical.choice,
+Quot.sound]`. `Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`, `Certificate`, `SeedOrder`,
+`IgusaSchiffler` are not in the import closure (`Environment.getModuleIdx?`). A scratch file
+importing `ST.OnlyIf` and `ST.Hurwitz` together compiles (no name clashes with M1–M7).
+
+### Main theorems (final statements; namespace `QuiverMutation.ST`)
+```lean
+def hurwitz (S : Mat n) {m : ℕ} (g : Bool × ℕ) (β : Fin m → Vec n) : Fin m → Vec n   -- pointwise:
+  -- if g.2 + 1 < m: position g.2 ↦ (g.1 ? s_{β i} β (i+1) : β (i+1)),
+  --                 position g.2+1 ↦ (g.1 ? β i : s_{β (i+1)} β i); otherwise identity
+def hurwitzWord (S : Mat n) {m : ℕ} (w : List (Bool × ℕ)) (β : Fin m → Vec n) : Fin m → Vec n :=
+  w.foldl (fun β g => hurwitz S g β) β                                         -- = blueprint
+theorem reflProd_hurwitzWord (S : Mat n) (hS : IsCartanLike S) (w : List (Bool × ℕ))
+    (β : Fin n → Vec n) (hβ : ∀ a, bil S (β a) (β a) = 2) :
+    reflProd S (hurwitzWord S w β) = reflProd S β                              -- = blueprint
+theorem hurwitz_transitive {B0 : Mat n} (hskew : IsSkew B0) (_hup : UpperLabelled B0)
+    (r : Fin n → Vec n) (hr : ∀ a, IsRealRoot (cartan B0) (r a))
+    (hprod : reflProd (cartan B0) r = coxeter B0) :
+    ∃ w : List (Bool × ℕ), ∀ a,
+      hurwitzWord (cartan B0) w simple a = r a ∨ hurwitzWord (cartan B0) w simple a = -r a
+```
+`hurwitz_transitive` is the blueprint statement (checked by applying it positionally to the
+blueprint's binders in a scratch file); `hup` is unused (Hurwitz transitivity holds for every skew
+`B0`), hence the name `_hup`. Also `minFact_hr_canon (hB : IsSkew B) (hβ : IsMinFact (cartan B) β) :
+HR (cartan B) β (canon (cartan B)) ∧ β.length = n`: every factorization of `c` of minimal length has
+length `n` (so the reflection length of `c` is `n`, a by-product of [IS]'s argument).
+
+### API (for M9 and later)
+* `HurwitzBasic`: list action `hurL`/`hwL` (recursive; `hurL_zero_cons_cons`, `hurL_succ_cons`,
+  `hurL_eq_set`), bridges `ofFn_hurwitz`, `ofFn_hurwitzWord : List.ofFn (hurwitzWord S w β) =
+  hwL S w (List.ofFn β)`, `hurwitzWord_nil/cons/append`; `lprod S l` (product of reflections of a
+  list), `reflProd_eq_lprod`, `lprod_hurL/hwL` (norm-2 entries), `hurL_inv`, `invW`, `hwL_invW`;
+  `bil_reflMat`, `reflMat_reflMat_mulVec` (`s_{s_x y} = s_x s_y s_x` for `(x,x) = 2`),
+  `eq_or_eq_neg_of_reflMat_eq` (a norm-2 vector is determined up to sign by its reflection),
+  `lprod_cancel_left/right`.
+* `SignEq l l'` (entrywise `y = x ∨ y = -x`, a `Forall₂`) and the relation
+  `HR S l l' := ∃ w, SignEq (hwL S w l) l'` with `refl`, `trans`, `symm` (needs `Norm2 S l`),
+  `cons`, `append_left`, `move`, `of_signEq`, `length_eq`, `lprod_eq`, `norm2`, `realRoot`, and the
+  move sequences `HR.toFront τ x B : HR S (τ ++ x :: B) (x :: (τ.map (s_x ·) ++ B))` and
+  `HR.pullFront τ x B : HR S (τ ++ x :: B) ((lprod S τ *ᵥ x) :: (τ ++ B))`.
+* `HurwitzWords`: `prod_mul_prod_reverse`, `prod_cancel_left/right`, `reflMat_prod_mul`
+  (`s_{u v} u = u s_v`), `prod_ne_one_of_nodup`, `exists_signChange` (first sign change along any
+  word), presentations `fullWord`/`gaps`/`presRoots` with **Lemma A** `lprod_presRoots`.
+
+### How [IS]'s proof was formalized, and its gaps in this setting
+* **Conventions.** [IS] write `s_{β_1} ⋯ s_{β_m} = C⁻¹ = s_n ⋯ s_1`; relabelling `s'_i = s_{n+1-i}`
+  gives our `s_{r_0} ⋯ s_{r_{n-1}} = s_0 ⋯ s_{n-1}` with factors in the same order. Projective roots
+  become `q_l = s_{n-1} ⋯ s_{l+1} e_l` (`prod(A) e_s` for `rword n = [n-1..0] = A ++ s :: C`), [IS]'s
+  final sequence `(p_1, …, p_n)` is `canon = (q_{n-1}, …, q_0)`.
+* **Minimal `m`.** [IS] take `m` minimal to get distinct `β`'s. We do the same
+  (`IsMinFact`, `IsMinFact.pairwise`: entries pairwise `≠` and `≠ -`); the main argument is run on a
+  minimal factorization, proving `m = n` on the way; then both `(e_i)` and `(r_i)` (length `n`) are
+  minimal and Hurwitz equivalent to `canon`. Without minimality we would need `ℓ_T(c) = n`
+  (Dyer), which is not available.
+* **Words instead of reduced expressions** (as the blueprint suggested). A presentation is a list of
+  pairs `(w_t, j_t)`; [IS]'s lexicographic minimality of `(ℓ(w_1), …)` is replaced by a
+  "prefix-lexicographic" minimal presentation (`exists_prefix_min`: equal entries before position `p`
+  ⇒ `|w_p|` not smaller). The exchange condition is replaced by the first sign change along a word.
+* **Gap in [IS, L 1.10] (filled).** When the sign-change letter lies in a `w_p` with `p ≤ k` (inside
+  the projective prefix), moving `β_i` to position `p` leaves the tail orbit, so [IS]'s
+  "contradicts minimality of `L`" does not apply. The correct argument is the one [IS] give at the
+  end of L 1.12: `β_i` is then a projective `p_j` with `j_{p-1} < j < j_p`, contradicting
+  [IS, L 1.8(2)]. Also the letter can be one of the `s_{j_p}` *inside the prefix*; then `β_i = ±β_p`
+  (distinctness). Both cases are in `tail_empty`.
+* **Greedy prefix ([IS, L 1.8])** is the induction `main_aux` on the tail length, with invariant
+  `hinv` ("for each split `Ppr = Q1 ++ (w, j) :: Q2`, no orbit element of `β.drop |Q1|` has an entry
+  `±q` at an R-position before `j`"); the next prefix root is the one with the smallest R-position
+  (`Nat.find`).
+* **[IS, Cor 1.9]** "a product of distinct simple reflections is trivial only if empty (cancel letters
+  two at a time)" is replaced by a coordinate argument (`prod_ne_one_of_nodup`: the last letter's
+  coordinate of `u e_a` is `-1`).
+* Signs: our sequences have arbitrary signs; `HR` allows sign changes, so the conclusion is `±`, as in
+  the blueprint.
+
+### Deviations from the blueprint's M8
+* Three files instead of one (`HurwitzBasic`, `HurwitzWords`, `Hurwitz`); import `ST.Hurwitz`.
+* `hup` unused (named `_hup`). The internal theory works with lists (`List (Vec n)`), connected to the
+  `Fin`-indexed `hurwitz`/`hurwitzWord` by `ofFn_hurwitz(Word)`.
+* Size: 1712 lines (blueprint 1.5–2.5k). `Kac.lean`'s word machinery (`Kac.prod`, `r_mul_r`,
+  `r_mul_reflMat_mul_r`) and `ST.reflSimple_nonneg_of_ne` were enough; no group length was needed.
+
+### Notes for M9
+* `hurwitzWord` acts **first letter first** (`foldl`). `(true, i)` acts on positions `i, i+1`
+  (0-indexed) by `(x, y) ↦ (s_x y, x)`, `(false, i)` by `(x, y) ↦ (y, s_y x)`; identity if
+  `i + 1 ≥ m`. So `braidAct (true, i)` should put `lmutD (E i) (E (i+1))` (class `s_{[E_i]}[E_{i+1}]`)
+  at position `i` and `E i` at `i+1`; `braidAct (false, i)` puts `E (i+1)` at `i` and
+  `rmutD (E i) (E (i+1))` (class `s_{[E_{i+1}]}[E_i]`) at `i+1` — exactly the blueprint's M9 table.
+  `cls_braidWord` then follows by induction on `w` with `hurwitzWord_cons` and a pointwise check of
+  one move (`unfold hurwitz`, `split_ifs`), using M4's class formulas `[L_A B] = t_{[A]}[B]`,
+  `[R_B A] = t_{[B]}[A]`.
+* For `exists_noncrossing_of_conditions`: apply `hurwitz_transitive hskew hup (v ∘ τ) (h1 ∘ τ) hprod`
+  to get `w` with `hurwitzWord (cartan B0) w simple a = ±v (τ a)`; braid `(S_1, …, S_n)` (classes
+  `simple`, `dimv_simpleRep`) by `w`, then reshift each term by the sign.
+* If a list form is more convenient, `ofFn_hurwitzWord` and `HR` are available; `HR.symm` needs
+  norm-2 entries (`norm2_of_realRoot`).

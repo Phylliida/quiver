@@ -32,7 +32,7 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
    hskew/hup needed), cls_ncMut, isRealRoot_ncMut, passSet table, descent exports.
 9. [done] M7: ST/OnlyIf.lean (191): speyerThomas_onlyIf, type = axiom forward direction (with_reducible rfl,
    re-checked by coordinator), std axioms only. Axiom NOT split (user: wait for the whole proof).
-10. [running] M8: Hurwitz transitivity.
+10. [done] M8: ST/HurwitzBasic/HurwitzWords/Hurwitz.lean (1712): hurwitz_transitive (gap in IS L1.10 filled). Next: M9.
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -49,3 +49,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-20: M5 verified and committed; M6 launched.
 - 2026-11-20: M6 verified and committed; M7 launched.
 - 2026-11-20: M7 verified (type equality with axiom's .1 re-checked) and committed; M8 launched. Part I (only if) complete.
+- 2026-11-20: M8 build verified and committed (usage limit; axioms per agent report). M9 not yet launched.
