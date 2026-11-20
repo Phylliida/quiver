@@ -298,3 +298,134 @@ W.ext X (r + t)`, `ext_shift_left : (X.shift t).ext W r = X.ext W (r - t)`, `ext
 * Pitfalls: a section `variable (E : SES A B C)` is not included in a theorem whose statement does
   not mention `E` — add `include E`. Never put `@[ext]` on `SRep` (`SRep.ext` is the Ext dimension).
   `HomSp X Y` is a subtype: write `HomSp.comm φ …`, not `φ.comm …`.
+
+---
+
+## M3 — extensions, Happel–Ringel, Riedtmann–Schofield, L 4.1, Hom-Ext acyclicity (2026-11-19, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/Ext1.lean` (≈ 1020 lines). Imports
+`QuiverMutation.ST.LES` only. **Downstream should `import QuiverMutation.ST.Ext1`.**
+
+Acceptance: `lake build QuiverMutation.ST.Ext1` succeeds with no warnings from `ST/`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 114 declarations of the file gives
+`[propext, Classical.choice, Quot.sound]`. `Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`,
+`Certificate` are not in the import closure (checked with `Environment.getModuleIdx?`). Journal:
+`M3-journal.md`. Sources checked: [Hub] 0812.1475 Prop 4 / Cor 5 / Cor 6; [BRT1] 1005.0276
+L 1.3, Thm 1.4; [ST] main.tex L 4.1 and §4.1.
+
+### Main theorems (final statements)
+```lean
+theorem mono_or_epi {X Y : Rep k B0} (hX : homDim X X = 1) (hY : homDim Y Y = 1)
+    (hYX : extDim1 Y X = 0) (f : HomSp X Y) (hf : f ≠ 0) :
+    (∀ i, Function.Injective ((f : (i : Fin n) → X.V i →ₗ[k] Y.V i) i)) ∨
+      (∀ i, Function.Surjective ((f : (i : Fin n) → X.V i →ₗ[k] Y.V i) i))      -- = blueprint
+noncomputable def univMapIn  (X Y) : HomSp (X.pow (homDim X Y)) Y   -- Σ_c b_c ∘ proj_c
+noncomputable def univMapOut (X Y) : HomSp X (Y.pow (homDim X Y))   -- Σ_c incl_c ∘ b_c
+theorem univMapIn_mono_or_epi (hX : IsExc X) (hY : IsExc Y) (hYX : homDim Y X = 0 ∧ extDim1 Y X = 0) :
+    (∀ i, Function.Injective ((univMapIn X Y).1 i)) ∨ (∀ i, Function.Surjective ((univMapIn X Y).1 i))
+theorem univMapOut_mono_or_epi (same hypotheses) : … (univMapOut X Y).1 i …
+theorem univMapIn_mono_or_epi_of  (hX : homDim X X = 1) (hY : homDim Y Y = 1) (hYX : extDim1 Y X = 0) : …
+theorem univMapOut_mono_or_epi_of (hX : homDim X X = 1) (hY : homDim Y Y = 1) (hYX : extDim1 Y X = 0) : …
+theorem hom_eq_zero_or_ext_eq_zero {E F : Rep k B0} (hE : IsExc E) (hF : IsExc F)
+    (h : homDim F E = 0 ∧ extDim1 F E = 0) : homDim E F = 0 ∨ extDim1 E F = 0  -- = blueprint
+theorem hom_eq_zero_or_ext_eq_zero_of_ext (hE : IsExc E) (hF : IsExc F) (hFE : extDim1 F E = 0) : …
+def homExtArrow {m : ℕ} (E : Fin m → Rep k B0) (a b : Fin m) : Prop :=
+  a ≠ b ∧ (homDim (E a) (E b) ≠ 0 ∨ extDim1 (E b) (E a) ≠ 0)                     -- = blueprint
+theorem homExt_acyclic {m : ℕ} {E : Fin m → Rep k B0}
+    (hE : (∀ a, IsExc (E a)) ∧ ∀ a b, a < b → homDim (E b) (E a) = 0 ∧ extDim1 (E b) (E a) = 0) :
+    ∀ a, ¬ Relation.TransGen (homExtArrow E) a a                                  -- = blueprint
+theorem IsExcSeq.homExt_acyclic {E : Fin m → SRep k B0} (hE : IsExcSeq E) :
+    ∀ a, ¬ Relation.TransGen (homExtArrow fun b => (E b).X) a a
+```
+
+### Universal maps and universal extensions (interface for M4)
+* `powProj X p c : HomSp (X.pow p) X`, `powIncl X p c : HomSp X (X.pow p)` (simp:
+  `powProj_apply`, `powIncl_apply`), `powProj_comp_powIncl` (`if c = d then id else 0`),
+  `HomSp.ext_powLeft` / `HomSp.ext_powRight` (morphisms out of / into a power are determined by
+  summands / components).
+* `homBasis X Y := Module.finBasis k (HomSp X Y)`; `univMapIn_comp_powIncl : u ∘ incl_d = b_d`,
+  `powProj_comp_univMapOut : proj_c ∘ u = b_c`.
+* Universal properties: `homPost_univMapIn_surjective` (`Hom(X, X^h) → Hom(X, Y)` onto),
+  `homPost_univMapIn_bijective (hX : homDim X X = 1)`, `homPre_univMapOut_surjective`
+  (`Hom(Y^h, Y) → Hom(X, Y)` onto), `homPre_univMapOut_bijective (hY : homDim Y Y = 1)`.
+* Cocycle extensions: `cocycleRep η` (`V i = Y.V i × X.V i`, simp `cocycleRep_arr_fst/snd`),
+  `cocycleInl`, `cocycleSnd`, `cocycleSES η : SES Y (cocycleRep η) X`,
+  `cocycleSES_extClass : (cocycleSES η).extClass = mk η` (**no sign**), `cocycleSES_split_iff`,
+  `exists_ses_extClass` (every class is realised); pushout/pullback morphisms `cocyclePushMap φ η`,
+  `cocyclePullMap ψ η` with their commuting squares and `cocycleSES_extClass_push/pull`
+  (`= φ_* [η]`, `ψ^* [η]`).
+* `extBasis X Y := Module.finBasis k (ExtSp X Y)`, `extLift` (cocycle lifts, `mk_extLift`).
+* `univExtR X Y : SES Y (univExtRObj X Y) (X.pow (extDim1 X Y))` and
+  `univExtL X Y : SES (Y.pow (extDim1 X Y)) (univExtLObj X Y) X` (objects are `abbrev`s of
+  `cocycleRep`). `connPost_univExtR_surjective`, `connPost_univExtR_bijective (hX : homDim X X = 1)`,
+  `connPre_univExtL_surjective`, `connPre_univExtL_bijective (hY : homDim Y Y = 1)`.
+  Ready-made consequences: `homDim_univExtR (hX) : homDim X U = homDim X Y`,
+  `extDim1_univExtR : extDim1 X U = extDim1 X Y * extDim1 X X`,
+  `homDim_univExtL (hY) : homDim U Y = homDim X Y`,
+  `extDim1_univExtL : extDim1 U Y = extDim1 X Y * extDim1 Y Y`.
+
+### Helpers
+* `descent.md` §5 exports: `exists_ne_zero_of_homDim_ne_zero : homDim X Y ≠ 0 → ∃ f : HomSp X Y,
+  f ≠ 0`, `dimv_le_of_injective f hf : X.dimv ≤ Y.dimv`, `dimv_le_of_surjective f hf :
+  Y.dimv ≤ X.dimv` (Pi order, so `h i` gives the coordinate).
+* `homDim_eq_zero_iff`, `extDim1_eq_zero_iff` (`∀ f, f = 0`), `HomSp.id_ne_zero`,
+  `HomSp.eq_smul_id (h : homDim X X = 1) φ : ∃ c, φ = c • HomSp.id X`, `IsExc.dimv_ne_zero`.
+* **Euler additivity:** `SES.euler_post E M : χ(M,B) = χ(M,A) + χ(M,C)` and `SES.euler_pre E M :
+  χ(B,M) = χ(A,M) + χ(C,M)` (as `(homDim … : ℤ) - extDim1 …`, from `euler_general`, no
+  hypotheses on `B0`).
+* Morphism algebra: `HomSp.ext'`, `HomSp.comp_zero/zero_comp/comp_smul/smul_comp/comp_sub/sub_comp/
+  comp_sum/sum_comp`, simp `HomSp.zero_apply/add_apply'/sub_apply'/neg_apply'/smul_apply'`,
+  `HomSp.sum_apply'`, `extPost_zero`, `extPre_zero`.
+* Exact-sequence counting: `finrank_eq_of_exact_inj` (`0 → U → V → W ↪ Z` ⇒ `U ≅ V`),
+  `finrank_eq_of_exact_surj` (`T ↠ U → V → W → 0` ⇒ `V ≅ W`), `finrank_le_of_exact_surj`,
+  `finrank_le_of_exact_inj`.
+* General mono/epi criteria: `mono_or_epi_of_leftMin (hX : homDim X X = 1) (hTX : extDim1 T X = 0)
+  u (hmin : ∀ φ : HomSp T T, comp φ u = 0 → φ = 0)` and the dual `mono_or_epi_of_rightMin`.
+
+### Deviations from the blueprint's M3
+* **Proof of Happel–Ringel differs from [Hub, Prop 4]**: no pushout, no Krull–Schmidt (see the
+  module docstring). Pushouts/pullbacks of extensions are provided (`cocyclePushMap`,
+  `cocyclePullMap`) but nothing uses them.
+* Riedtmann–Schofield needs only `End X = End Y = k` and `Ext¹(Y, X) = 0` (`_of` versions);
+  `Hom(Y, X) = 0` is unused. The blueprint versions use `(univMapIn X Y).1 i` (`univMapIn` is a
+  `HomSp`, not a bare family).
+* L 4.1 needs only `Ext¹(F, E) = 0` (`hom_eq_zero_or_ext_eq_zero_of_ext`).
+* "Connecting map an iso" for universal extensions = `…_surjective` (always) + `…_bijective`
+  (`End = k`).
+* `homExt_acyclic` does not use L 4.1 and holds for every exceptional sequence (complete or not).
+  The minimal-cycle argument of [BRT1, Thm 1.4] is replaced by a path invariant `HomExt.NF`
+  (normal forms `m`, `m? x⁺`, `m? x* e`); [BRT1, L 1.3 (a)] is proved via dimension vectors and
+  `euler_general` (no inverse morphisms). Note: [BRT1]'s proof of Thm 1.4 cites L 1.3 (e) where
+  (d) (`e x ⇒ x`) is meant.
+* Came in at ≈ 1.0k lines (blueprint: 1.4–2.0k).
+
+### Notes for M4
+* **The four module cases** (`(A, B)` exceptional pair, `κ` from L 4.1: `homDim A B ≠ 0` ⇒
+  `Ext¹(A,B) = 0`, use maps; `extDim1 A B ≠ 0` ⇒ `Hom(A,B) = 0`, use extensions; both `0` ⇒ plain
+  commutation):
+  * `L_A B`, Hom case: `univMapIn A.X B.X` mono ⇒ `cokerSES` (cone = coker); epi ⇒ `kerSES`
+    (cone = ker shifted by 1, triangle `IsTri.ses_rot1`).
+  * `L_A B`, Ext case: `univExtR A.X B.X : 0 → B → U → A^e → 0`, `L = U`.
+  * `R_B A`, Hom case: `univMapOut A.X B.X` mono ⇒ cocone = coker shifted by −1; epi ⇒ cocone = ker.
+  * `R_B A`, Ext case: `univExtL A.X B.X : 0 → B^e → U → A → 0`, `R = U`.
+* **Dimension chases work with Euler additivity**: put `SES.euler_post/euler_pre`, the M2
+  inequalities (`SES.extDim1_pre_A`, …), `homDim_pow_left/right`, `extDim1_pow_left/right` in
+  context, `rw` the known zeros/ones, close with `omega`. Only vanishing of a `Hom` *into a kernel*
+  needs an injectivity statement (`homPost_univMapIn_bijective.1` + `SES.homPost_injective` +
+  `exact_homPost`). A scratch probe (compiled against `ST.Ext1`, ≈ 40 lines) proves the whole epi
+  case of `L_A B`: `homDim A K = 0`, `extDim1 A K = 0`, `IsExc K` for `K = kerRep (univMapIn A B)`:
+  ```lean
+  have h1 : homDim A K = 0 := by
+    rw [homDim_eq_zero_iff]; intro f
+    apply S.homPost_injective A; apply (homPost_univMapIn_bijective A B hA.1).1
+    rw [map_zero, map_zero]; exact (S.exact_homPost A).apply_apply_eq_zero f
+  -- then: e1 := S.euler_post A, e2 := S.euler_pre K, e3 := S.euler_post B,
+  -- r1 := S.extDim1_pre_A K, pow facts, `omega`.
+  ```
+* `univMapIn X Y` lives on `X.pow (homDim X Y)`; with `homDim X Y = 0` it is the zero map from the
+  zero rep (both mono and epi conclusions are then trivial/degenerate) — case on `κ` first.
+* `homBasis`/`extBasis` are fixed choices (`Module.finBasis`), so `univMapIn`, `univExtR`, … are
+  definite objects; compare to other constructions only through `RepIso` / dimensions.
+* Pitfalls: `rw [map_sum]` on vectors of `(X.pow p).V i` fails (instance path through `Rep.acg`);
+  use `LinearMap.pi_ext` / `HomSp.ext_powLeft`. Write `HomSp.comp g f`, never `g.comp f`.
+  `HomSp.comp_assoc` is `rfl`, so `rw [HomSp.comp_assoc]` and `change` both work.
