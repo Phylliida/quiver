@@ -1171,3 +1171,139 @@ then E ⟨i,_⟩ else E c` and `braidAct_false` (the exact shapes of M4's `lmut_
   nothing about `V` beyond `IsNoncrossing V` and the classes should be needed.
 * Pitfall (same as M6's): inside `namespace IsExcSeq`, `braidAct`/`braidWord`/`reshift` resolve to
   the theorems `IsExcSeq.braidAct` etc.; write `ST.braidAct`.
+
+---
+
+## M10 — reachability calculus (2026-11-20, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/Reach.lean` (348 lines). Imports
+`QuiverMutation.ST.OnlyIf` and `QuiverMutation.ST.Braid` only. **Downstream should
+`import QuiverMutation.ST.Reach`** (it re-exports M7's `speyerThomas_onlyIf` and M9's
+`exists_noncrossing_of_conditions` through its imports). Journal: `M10-journal.md`.
+
+Acceptance: `lake build QuiverMutation.ST.Reach` succeeds with no warnings from `ST/Reach.lean`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 22 declarations of the file:
+`[propext, Classical.choice, Quot.sound]` (`nonneg_neg_iff`: `[propext, Quot.sound]`).
+`Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`, `Certificate`, `SeedOrder`, `IgusaSchiffler` are not
+in the import closure (`Environment.getModuleIdx?`). **Shape check against the axiom** (scratch file
+importing only `ST.Reach`; the axiom text of `Axioms/Literature.lean` l. 40–48 copied verbatim, not
+imported):
+```lean
+example {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hc : ST.NCConnected B0) (v : Fin n → Vec n) : <the axiom's iff, verbatim> :=
+  ⟨ST.speyerThomas_onlyIf B0 hskew hup v, ST.speyerThomas_if_of_connected hskew hup hc v⟩
+example … : type_of% (ST.speyerThomas_if_of_connected hskew hup hc v) =
+    (<axiom right side> → <axiom left side>) := by with_reducible rfl
+example {n : ℕ} (B0 : Mat n) : ST.NCConnected B0 = <descent.md §5 statement> := rfl
+```
+All three pass.
+
+### Definitions (final)
+```lean
+def Reachable (B0 : Mat n) (c : Fin n → Vec n) : Prop :=                         -- = blueprint
+  ∃ (ks : List (Fin n)) (ℓ : Equiv.Perm (Fin n)), ∀ a, (seedOf B0 ks).cvec (ℓ a) = c a
+def IsSignedSimple {k : Type} [Field k] {B0 : Mat n} (V : Fin n → SRep k B0) : Prop :=   -- = blueprint
+  ∀ a, ∃ j, (V a).cls = simple j ∨ (V a).cls = -simple j
+def NCConnected (B0 : Mat n) : Prop :=                                    -- = descent.md §5
+  ∀ V : Fin n → SRep ℚ B0, IsNoncrossing V → (∀ a, IsRealRoot (cartan B0) (V a).cls) →
+    ∃ is : List (Fin n), IsSignedSimple (is.foldl ncMut V)
+```
+
+### Main theorems (final statements; namespace `QuiverMutation.ST`, `{B0 : Mat n}` implicit)
+```lean
+theorem cmut_cmut (B0 : Mat n) (hskew : IsSkew B0) (i : Fin n) (c : Fin n → Vec n)
+    (hsc : Nonneg (c i) ∨ Nonpos (c i)) (hne : c i ≠ 0) : cmut B0 i (cmut B0 i c) = c  -- = blueprint
+theorem reachable_cmut (hskew) (hup) {c} (h : Reachable B0 c) (i) : Reachable B0 (cmut B0 i c)
+theorem reachable_cmut_iff' (hskew) (hup) {c} (i) (hsc : Nonneg (c i) ∨ Nonpos (c i)) (hne : c i ≠ 0) :
+    Reachable B0 (cmut B0 i c) ↔ Reachable B0 c
+theorem reachable_cmut_iff (hskew : IsSkew B0) (hup : UpperLabelled B0) {V : Fin n → SRep k B0}
+    (hV : IsNoncrossing V) (i : Fin n) :
+    Reachable B0 (fun a => (ncMut V i a).cls) ↔ Reachable B0 (fun a => (V a).cls)  -- any field k
+theorem reachable_foldl_ncMut_iff (hskew) (hup) (hV : IsNoncrossing V) (is : List (Fin n)) :
+    Reachable B0 (fun a => (is.foldl ncMut V a).cls) ↔ Reachable B0 (fun a => (V a).cls)
+theorem exists_seedOf_cvec_signed (hskew) (hup) (S : Finset (Fin n))
+    (hS : ∀ x ∈ S, ∀ l ∉ S, B0 x l ≤ 0) :
+    ∃ ks : List (Fin n), (seedOf B0 ks).cvec = fun l => if l ∈ S then -simple l else simple l
+theorem reachable_of_signedSimple (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    {V : Fin n → SRep k B0} (hV : IsNoncrossing V) (hs : IsSignedSimple V) :
+    Reachable B0 (fun a => (V a).cls)                                              -- = blueprint
+theorem reachable_of_connected (hskew) (hup) (hc : NCConnected B0) {V : Fin n → SRep ℚ B0}
+    (hV : IsNoncrossing V) (hroot : ∀ a, IsRealRoot (cartan B0) (V a).cls) :
+    Reachable B0 (fun a => (V a).cls)
+theorem reachable_of_conditions (hskew) (hup) (hc : NCConnected B0) (v : Fin n → Vec n)
+    (h : <conditions (1)–(3), verbatim>) : Reachable B0 v
+theorem speyerThomas_if_of_connected (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hc : NCConnected B0) (v : Fin n → Vec n)
+    (h : (∀ a, IsRealRoot (cartan B0) (v a)) ∧
+      (∀ a b, a ≠ b → SameSign (v a) (v b) → bil (cartan B0) (v a) (v b) ≤ 0) ∧
+      (∃ τ : Equiv.Perm (Fin n), (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
+        reflProd (cartan B0) (v ∘ τ) = coxeter B0)) :
+    ∃ (ks : List (Fin n)) (ℓ : Equiv.Perm (Fin n)), ∀ a, (seedOf B0 ks).cvec (ℓ a) = v a  -- = blueprint
+```
+For M12b: `IsNoncrossing.foldl_ncMut (hV) (is) : IsNoncrossing (is.foldl ST.ncMut V)`,
+`IsNoncrossing.isRealRoot_foldl_ncMut (hskew) (hup) (hV) (hroot) (is)` (M6's `isRealRoot_ncMut`
+along a list; the one-step version `IsNoncrossing.isRealRoot_ncMut` is M6's), and
+```lean
+theorem ncConnected_of_measure (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (μ : (Fin n → SRep ℚ B0) → ℕ)
+    (hμ : ∀ V : Fin n → SRep ℚ B0, IsNoncrossing V → (∀ a, IsRealRoot (cartan B0) (V a).cls) →
+      ¬ IsSignedSimple V → ∃ i, μ (ncMut V i) < μ V) : NCConnected B0
+```
+Helpers (all in namespace `ST`; **do not redeclare these names**): `bil_self_eq_zero hskew x :
+bil B0 x x = 0`, `bil_simple_simple_apply S i j : bil S (simple i) (simple j) = S i j`,
+`nonneg_neg_iff : Nonneg (-v) ↔ Nonpos v`, `cmut_self B0 i c : cmut B0 i c i = -c i`,
+`cmut_of_ne B0 c (hji : j ≠ i) : cmut B0 i c j = c j + pos (ε * bil B0 (c i) (c j)) • c i`
+(`ε = if Nonneg (c i) then 1 else -1`), `IsNoncrossing.noArrow_of_signed hskew hup hV (ha : s = -1)
+(hb : s = 0) (hxa : [V a] = -e_x) (hlb : [V b] = e_l) : B0 x l ≤ 0`.
+
+### Deviations from the blueprint's M10
+* `NCConnected` carries the real-root hypothesis (descent.md §5), as instructed.
+* `reachable_cmut_iff` (and `reachable_of_signedSimple`, `reachable_foldl_ncMut_iff`) hold over
+  **any** field `k` (implicit), not just `ℚ`; only `NCConnected`, `reachable_of_connected` and
+  `ncConnected_of_measure` are `ℚ`-specific. Callers are unaffected (`k` is inferred).
+* `reachable_cmut` (forward direction) needs no noncrossing family at all: seed `c`-vectors are
+  always sign-coherent with `B = Cᵀ B⁰ C`, which `cvec_seedOf_append` packages (M7's advice was
+  exact). The noncrossing hypothesis of `reachable_cmut_iff` is used only in the backward direction,
+  for the side conditions of `cmut_cmut` (`SRep.cls_nonneg_or_nonpos`, `hV.cls_ne_zero`).
+* `reachable_of_signedSimple` is proved at the `c`-vector level, through the order-free statement
+  `exists_seedOf_cvec_signed` ("no arrow from `S` to its complement" ⇒ the seed with `c`-vectors
+  `-e_l` on `S`, `e_l` off `S` is reachable). Induction `Finset.induction_on_min`: the minimum of `S`
+  is mutated last, i.e. vertices are mutated in decreasing order (sinks first, since arrows go
+  `i → j` for `i < j`). For a noncrossing signed-simple `V`, the vertex map `a ↦ j(a)` is injective
+  by `cls_ne`/`cls_ne_neg` (hence a permutation `ℓ`), and "no arrow negative → positive" is (NC3)
+  plus the Euler form: `χ(-e_x, e_l) = 0`, so `b⁰_xl = 0` for `x < l` and `b⁰_xl ≤ 0` for `x > l` by
+  `hup`. Only this direction of the blueprint's "noncrossing ⇔ no arrow from a negative vertex to a
+  positive one" is needed.
+* Additions: `reachable_cmut`, `reachable_cmut_iff'`, `reachable_foldl_ncMut_iff`,
+  `reachable_of_connected`, `reachable_of_conditions` (the requested packaging
+  "`NCConnected B0` → (conditions → `Reachable`)"), `IsNoncrossing.foldl_ncMut`,
+  `IsNoncrossing.isRealRoot_foldl_ncMut`, `ncConnected_of_measure`, and the helpers above.
+* Size: 348 lines (blueprint 0.6–1.0k). Nothing in the blueprint was wrong or harder than planned.
+
+### Notes for M12a
+* M12a does not need M10. **Name-clash pitfall:** M12a imports only `ST/Prelim`, so it cannot see
+  M10's helper names. If it declares, e.g., `ST.bil_self_eq_zero` or `ST.nonneg_neg_iff`, any later
+  file importing both `ST.Chain` and `ST.Reach` fails ("environment already contains"). Before
+  naming a lemma, `command grep -rn "lemma <name>\|theorem <name>" lean/QuiverMutation/ST/`.
+  (`ST/HurwitzBasic.lean` already has `bil_neg_left/right`, `ST/Hurwitz.lean` has `simple_nonneg`.)
+
+### Notes for M12b
+* Target: `theorem ncConnected (hskew) (hup) : NCConnected B0`. Easiest:
+  `ncConnected_of_measure hskew hup (fun V => …) (fun V hV hroot hns => ncMut_descent …)`, with
+  `ncMut_descent` proved over a general field and instantiated at `k := ℚ`. The measure must be
+  `ℕ`-valued: either define `size` with `natAbs` (`∑ a, ∑ j, ((V a).cls j).natAbs`), or use
+  `fun V => (size V).toNat` with `Int.toNat_lt_toNat` (needs `0 < size V`, true since classes are
+  nonzero) for the blueprint's `ℤ`-valued `size`.
+* Lemma 6's conclusion must be `IsSignedSimple V` exactly: `∀ a, ∃ j, (V a).cls = simple j ∨
+  (V a).cls = -simple j` (`simple j = Pi.single j 1`).
+* Inside `namespace IsNoncrossing`, write `ST.ncMut` (M6 pitfall); `is.foldl ST.ncMut V` unfolds by
+  `List.foldl_cons` (`(i :: is).foldl ncMut V = is.foldl ncMut (ncMut V i)`, definitional).
+* The identifier `is` is fine in Lean 4 (used in `NCConnected`).
+
+### Notes for M13
+* `ST/Main.lean`: `import QuiverMutation.ST.Reach` and `QuiverMutation.ST.Descent`. The proof is the
+  blueprint's term verbatim:
+  `⟨ST.speyerThomas_onlyIf B0 hskew hup v, ST.speyerThomas_if_of_connected hskew hup (ST.ncConnected hskew hup) v⟩`;
+  with `hc` in place of `ST.ncConnected hskew hup` this already compiles against the copied axiom
+  text (shape check above).
+* `Reachable B0 v` is definitionally the axiom's left side (`Iff.rfl`), so either form can be used.

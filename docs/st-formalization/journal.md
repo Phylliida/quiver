@@ -36,7 +36,10 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
     axioms re-checked by coordinator (std only).
 11. [done] M9: ST/Braid.lean (282): braidAct, cls_braidWord (exact), exists_noncrossing_of_conditions
     (= blueprint), IS Thm 4.1 (2)⇒(1), [ST §8] as IsExcSeq.isNoncrossing (implicit step made explicit).
-12. [running] M10: reachability (NCConnected with real-root hypothesis, speyerThomas_if_of_connected).
+12. [done] M10: ST/Reach.lean (348): Reachable, NCConnected (with real-root hyp), reachable_cmut_iff,
+    speyerThomas_if_of_connected; coordinator checked: onlyIf + if_of_connected (given NCConnected) =
+    axiom's exact statement (with_reducible rfl). Only NCConnected remains (M12).
+13. [running] M12a: ST/Chain.lean (chain lemma, no local minimum).
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -56,3 +59,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-20: M8 build verified and committed (usage limit; axioms per agent report). M9 not yet launched.
 - 2026-11-20 (resumed): re-check M8 axioms, launch M9, read Tang 2611.00163 vs our work.
 - 2026-11-20: M9 verified and committed; M10 launched.
+- 2026-11-20: M10 verified and committed; M12a launched.
