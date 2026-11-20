@@ -30,7 +30,9 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
    linear independence exports for M12b, sorting/positives-first, NC API.
 8. [done] M6: ST/CanMutate.lean (824): passSet/ncMut/cmut = blueprint; IsNoncrossing.ncMut ([ST L4.18], no
    hskew/hup needed), cls_ncMut, isRealRoot_ncMut, passSet table, descent exports.
-9. [running] M7: the "only if" half (speyerThomas_onlyIf).
+9. [done] M7: ST/OnlyIf.lean (191): speyerThomas_onlyIf, type = axiom forward direction (with_reducible rfl,
+   re-checked by coordinator), std axioms only. Axiom NOT split (user: wait for the whole proof).
+10. [running] M8: Hurwitz transitivity.
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -46,3 +48,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-20: M4 verified (build clean, spec = blueprint, std axioms) and committed; M5 launched.
 - 2026-11-20: M5 verified and committed; M6 launched.
 - 2026-11-20: M6 verified and committed; M7 launched.
+- 2026-11-20: M7 verified (type equality with axiom's .1 re-checked) and committed; M8 launched. Part I (only if) complete.

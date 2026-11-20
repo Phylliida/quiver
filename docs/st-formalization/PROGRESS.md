@@ -838,3 +838,119 @@ theorem IsNoncrossing.pos_omega_neg (…) (hi : (V i).s = -1) (hji) : … = ((V 
 * Corollary 2 induction: `hV.ncMut k` and `hV.isRealRoot_ncMut hskew hup hroot k`.
 * **Pitfall:** inside `namespace IsNoncrossing` (or after `open IsNoncrossing`), `ncMut V i` means the
   theorem `IsNoncrossing.ncMut`; write `ST.ncMut V i`.
+
+---
+
+## M7 — the "only if" half (2026-11-20, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/OnlyIf.lean` (191 lines). Imports
+`QuiverMutation.ST.CanMutate` only. **Downstream should `import QuiverMutation.ST.OnlyIf`.**
+Journal: `M7-journal.md`.
+
+Acceptance: `lake build QuiverMutation.ST.OnlyIf` succeeds with no warnings from `ST/`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 12 declarations of the file:
+`[propext, Classical.choice, Quot.sound]` (`cvec_mutate_self`, `C_eq_colMat_cvec`:
+`[propext, Quot.sound]`). `Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`, `Certificate`, `SeedOrder`,
+`IgusaSchiffler` are not in the import closure (`Environment.getModuleIdx?`).
+**Type check against the axiom** (scratch file importing `ST.OnlyIf`, `NZ`, `SeedOrder`, outside
+`ST/`):
+```lean
+example {n : ℕ} : type_of% (@ST.speyerThomas_onlyIf n) =
+    type_of% (fun (B0 : Mat n) h1 h2 v => (speyerThomas B0 h1 h2 v).1) := by with_reducible rfl
+example : @ST.speyerThomas_onlyIf = fun {n} (B0 : Mat n) h1 h2 v => (speyerThomas B0 h1 h2 v).1 := rfl
+example : type_of% @ST.cvec_signCoherent' = type_of% @cvec_signCoherent := by with_reducible rfl
+example : type_of% @ST.exchange_eq_cT_mul_mul_c' = type_of% @exchange_eq_cT_mul_mul_c := by
+  with_reducible rfl
+```
+All pass (`with_reducible rfl`: the statements agree syntactically, up to binder names).
+
+### Main theorems (final statements; namespace `QuiverMutation.ST`)
+```lean
+theorem cvec_mutate_eq_cmut {B0 : Mat n} {t : Seed n} (hB : t.B = t.Cᵀ * B0 * t.C)
+    (hsign : ∀ a, Nonneg (t.cvec a) ∨ Nonpos (t.cvec a)) (i : Fin n) :
+    (t.mutate i).cvec = cmut B0 i t.cvec                                          -- = blueprint
+theorem exists_noncrossing_of_seed {k : Type} [Field k] {B0 : Mat n} (hskew : IsSkew B0)
+    (hup : UpperLabelled B0) (ks : List (Fin n)) :
+    ∃ V : Fin n → SRep k B0, IsNoncrossing V ∧ (∀ a, IsRealRoot (cartan B0) (V a).cls) ∧
+      (seedOf B0 ks).B = (seedOf B0 ks).Cᵀ * B0 * (seedOf B0 ks).C ∧
+      ∀ a, (seedOf B0 ks).cvec a = (V a).cls                                       -- = blueprint
+theorem speyerThomas_onlyIf {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (v : Fin n → Vec n) :
+    (∃ (ks : List (Fin n)) (ℓ : Equiv.Perm (Fin n)), ∀ a, (seedOf B0 ks).cvec (ℓ a) = v a) →
+    ((∀ a, IsRealRoot (cartan B0) (v a)) ∧
+     (∀ a b, a ≠ b → SameSign (v a) (v b) → bil (cartan B0) (v a) (v b) ≤ 0) ∧
+     (∃ τ : Equiv.Perm (Fin n),
+        (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
+        reflProd (cartan B0) (v ∘ τ) = coxeter B0))
+theorem cvec_signCoherent' {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (ks : List (Fin n)) (a : Fin n) :
+    Nonneg ((seedOf B0 ks).cvec a) ∨ Nonpos ((seedOf B0 ks).cvec a)               -- = NZ
+theorem exchange_eq_cT_mul_mul_c' (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (ks : List (Fin n)) : (seedOf B0 ks).B = (seedOf B0 ks).Cᵀ * B0 * (seedOf B0 ks).C  -- = NZ
+```
+Helpers: `cvec_mutate_ne`, `cvec_mutate_self` (verbatim copies from `SeedOrder.lean`; same types,
+checked), `C_eq_colMat_cvec : t.C = colMat t.cvec`, `transpose_mul_mul_apply_eq_dotProduct :
+(t.Cᵀ * B0 * t.C) a b = t.cvec a ⬝ᵥ (B0 *ᵥ t.cvec b)`, and the one-step invariant
+```lean
+theorem IsNoncrossing.seed_mutate (hskew) (hup) (hV : IsNoncrossing V) (hroot : ∀ a, IsRealRoot (cartan B0) (V a).cls)
+    {t : Seed n} (htB : IsSkew t.B) (hB : t.B = t.Cᵀ * B0 * t.C) (hc : ∀ a, t.cvec a = (V a).cls) (i : Fin n) :
+    IsNoncrossing (ST.ncMut V i) ∧ (∀ a, IsRealRoot (cartan B0) (ST.ncMut V i a).cls) ∧
+      (t.mutate i).B = (t.mutate i).Cᵀ * B0 * (t.mutate i).C ∧ ∀ a, (t.mutate i).cvec a = (ST.ncMut V i a).cls
+```
+Exports for M10:
+```lean
+theorem cvec_seedOf_append (hskew : IsSkew B0) (hup : UpperLabelled B0) (ks : List (Fin n)) (i : Fin n) :
+    (seedOf B0 (ks ++ [i])).cvec = cmut B0 i (seedOf B0 ks).cvec
+lemma cmut_comp_perm (B0 : Mat n) (ℓ : Equiv.Perm (Fin n)) (i : Fin n) (c : Fin n → Vec n) :
+    cmut B0 (ℓ i) c ∘ ℓ = cmut B0 i (c ∘ ℓ)
+```
+
+### Deviations from the blueprint's M7
+* `exists_noncrossing_of_seed` holds over **any** field (`k` implicit); the three main theorems
+  instantiate `k := ℚ`.
+* `cvec_mutate_eq_cmut` needs no nonvanishing of `c_i` (M6's advice to use `cls_ne_zero` turned out
+  unnecessary): the proof branches on `Nonneg (c i)` exactly as `cmut` does; if `c_i = 0` the
+  `Nonneg` branch is taken, and otherwise `Nonpos` comes from `hsign`.
+* `speyerThomas_onlyIf` has the hypothesis as the antecedent of an implication (`(∃ …) → …`) rather
+  than a named binder `(h : ∃ …)`; this is the same type up to the binder name, and matches the
+  axiom's `.1` syntactically.
+* Size: 191 lines (blueprint 0.5–0.9k). M5's `conditions`/`comp_perm`, M6's `cls_ncMut`/
+  `isRealRoot_ncMut` and Prelim's NZ algebra were all ready; the B-identity step is the NZ induction
+  step verbatim, with the sign taken from `SRep.cls_nonneg_or_nonpos` instead of the axiom.
+* Nothing was wrong or harder than planned. Two Lean pitfalls: (i) M6's name clash appears in the
+  *signature* of any declaration named `IsNoncrossing.*` (write `ST.ncMut`); (ii) a lemma named
+  `Seed.foo` declared inside `namespace QuiverMutation.ST` becomes `ST.Seed.foo`, so `t.foo` dot
+  notation does not find it (hence the plain name `C_eq_colMat_cvec`).
+
+### Optional early payoff (BLUEPRINT §4.1.8; needs the user's approval, edits existing files)
+The axiom can now be split: `speyerThomas_onlyIf` is a theorem, so `NZ.cvec_signCoherent` /
+`exchange_eq_cT_mul_mul_c` can be replaced by `ST.cvec_signCoherent'` / `ST.exchange_eq_cT_mul_mul_c'`
+(identical types), and only the "if" half would remain an axiom.
+
+### Notes for M8 / M9
+* Nothing from M7 is needed by M8 (pure combinatorics) or M9. M9's `exists_noncrossing_of_conditions`
+  is stated for general `k`; M10/M13 use `k := ℚ`, which is fine since M7 is field-agnostic.
+
+### Notes for M10
+* `reachable_cmut_iff`, direction `Reachable [V] → Reachable [ncMut V i]`: from `⟨ks, ℓ, h⟩` take
+  `⟨ks ++ [ℓ i], ℓ, _⟩`; then `(seedOf B0 (ks ++ [ℓ i])).cvec ∘ ℓ = cmut B0 (ℓ i) cvec ∘ ℓ =
+  cmut B0 i (cvec ∘ ℓ) = cmut B0 i [V] = [ncMut V i]` by `cvec_seedOf_append`, `cmut_comp_perm`,
+  `funext h`, `(hV.cls_ncMut hskew hup i).symm`. It does **not** need the M7 invariant beyond what
+  `cvec_seedOf_append` packages (no relation between `V` and the seed's own noncrossing family).
+* The other direction: apply the first to `hV.ncMut i` and use `cmut_cmut` (or
+  `[ncMut (ncMut V i) i] = [V]` via `cls_ncMut` twice + `cmut_cmut`). For `cmut_cmut` you need
+  `bil B0 x x = 0` for skew `B0`: not in the repo as a lemma, but `bil_skew_eq hskew` (M5) with
+  `x = y` gives it; `Nonneg (-c) ↔ Nonpos c`, and `¬ Nonneg (-c)` for `Nonneg c`, `c ≠ 0`
+  (`hV.cls_ne_zero`, `eq_zero_of_nonneg_of_nonpos`).
+* `reachable_of_signedSimple`: can be done purely at the `c`-vector level with
+  `cvec_seedOf_append` (compute `cmut` on `±e_j` families; at a sink `j` with `c = e_j`,
+  `[b_jl]₊ = 0` so only the sign flips), no representations needed.
+* `exists_noncrossing_of_seed (k := ℚ)` is the bridge "reachable ⇒ class family of a noncrossing
+  family" if M10 needs it (e.g. to apply `cmut_cmut`'s side conditions to seed `c`-vectors:
+  sign-coherence is `cvec_signCoherent'`, nonvanishing via `IsNoncrossing.cls_ne_zero`).
+
+### Notes for M13
+* The type-equality test pattern above works; for `speyerThomas'` use
+  `example {n : ℕ} : type_of% (@speyerThomas' n) = type_of% (@speyerThomas n) := by with_reducible rfl`
+  (or the proof-term equality `@speyerThomas' = @speyerThomas := rfl`, which typechecks only if the
+  types agree). Mind the implicit `{n}`: `type_of% @foo` works when both have the same binder kinds.
