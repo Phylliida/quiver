@@ -174,3 +174,8 @@ Sturm/sign determination; large).
   (≤ XN n β ℕ, no axioms), smallData_wild_closed, smallSeedC, computable decideSimpleC,
   decideSimpleC_iff (ST only). small_cert_axis now also returns EigOK. #eval decideSimpleC on
   Mat 0 = true. Sizes: XN 3 1 has 249 digits, XNall 4 1 633 (old certBound' 3 1: 269, 4 1: 675).
+- Audit (user asked: same arguments? sussy? py matches?): no sorry/native_decide/implemented_by/
+  csimp/extern/unsafe in lean/QuiverMutation; 3 declared axioms (speyerThomas, fuKeller_gvec_mutation,
+  clusterModel_exists), new theorems use only speyerThomas. New check docs/simple-proof/check_st_if.py:
+  'if' direction of the ST axiom vs BFS over seeds: A3 14/14, Ã2 28/28, wild(2,2) 16/16,
+  wild(3,1,1) 12/12, A4 42/42, wild rank4 45/45; no seed violates the conditions.
