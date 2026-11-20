@@ -17,7 +17,9 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
    Milestones M1–M13 (+ fallback F1–F5); ~13–20k lines with descent lemma (M11), 25–40k without.
 2. [done] M1: ST/Prelim.lean (343) + ST/Rep.lean (835); euler needs hskew too; extra M2 interface
    (homPost/extPost/…, SES row exactness, RepIso); snake-lemma probe in PROGRESS.md.
-3. [running] M11: paper spike on the descent lemma (decides 15k vs 30k path).
+3. [done, NOT yet reviewed by coordinator] M11: descent lemma proved on paper (descent.md): mutate at a
+   paired term of minimal dimension; every class weakly shrinks. Fallback F1–F5 not needed (if proof holds).
+   Next: coordinator review of descent.md; then M2 (or M12a ST/Chain.lean, depends only on Prelim).
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
 
@@ -25,3 +27,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-19: directory created; blueprint agent launched.
 - 2026-11-19: blueprint done and committed; M1 agent launched.
 - 2026-11-19: M1 verified (lake build clean, no sorry, std axioms only, no Literature import) and committed; M11 launched.
+- 2026-11-19: M11 finished; files committed unreviewed (usage limit). Review descent.md before relying on it.
