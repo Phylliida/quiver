@@ -216,3 +216,22 @@ scope).
   run the orders in parallel).
 * **E4** (`lem:nostuck`): the lemma needs `γ ≠ γ'` (for `γ = γ'`, `α = 2`, neither inequality
   holds). This is automatic for distinct vectors of a basis, which is how it is used.
+
+## Axiom removal, route U0: M-A1 `Comb/Weyl.lean` (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.1 (γ); journal `docs/axiom-removal/M-A1-journal.md`.
+467 lines; standard axioms only; import closure avoids the object layer (`ClusterCat`, …,
+`Axioms.FuKeller`). Conventions: `Φ = coxeter B = s_0 ⋯ s_{n-1}`, `Φ⁻¹ = coxPow _ (-1) = s_{n-1} ⋯ s_0`,
+`[P_i] = projClass B i = U₀^{-T} e_i`, new `[I_i] = injClass B i = U₀⁻¹ e_i`.
+* `reflMat_simple_nonneg`: `s_i` permutes the positive real roots other than `e_i` (wrapper of
+  `reflSimple_nonneg_of_ne`).
+* `eq_of_word_not_nonneg` (split form `w = l₁ ++ i :: l₂`) and `eq_inv_of_word_neg` (blueprint form):
+  the inversion vectors of a word `s_{i_1} ⋯ s_{i_r}` are `s_{i_r} ⋯ s_{i_{j+1}} e_{i_j}`.
+* `prefix_refl_simple`: `s_0 ⋯ s_{m-1} e_m = [I_m]`; `suffix_refl_simple`: `s_{n-1} ⋯ s_{m+1} e_m = [P_m]`
+  (both from `prefix_aux` / `suffix_aux`, valid for any upper unitriangular `V` and `V + Vᵀ`).
+* `coxeter_mulVec_projClass`: `Φ[P_i] = -[I_i]`; `coxPow_neg_one_mulVec_injClass`: `Φ⁻¹[I_i] = -[P_i]`.
+* **(γ)** `coxeter_inv_nonpos_iff`: a positive real root `β` has `Φ⁻¹β ≤ 0` iff `β = [I_i]`; mirror
+  `coxeter_nonpos_iff`: `Φβ ≤ 0` iff `β = [P_i]`; dichotomy forms `coxeter_inv_nonneg_or_eq_injClass`,
+  `coxeter_nonneg_or_eq_projClass`.
+* Also: `injClass_nonneg`, `projClass_nonneg`, `injClass_isRealRoot`, `injClass_eq_simple_of_source`
+  (`[I_k] = e_k` at a source), `projClass_eq_simple_of_sink`, `coxPow_neg_one_eq`,
+  `coxPow_neg_one_mul_coxeter`.

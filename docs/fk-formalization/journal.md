@@ -48,3 +48,6 @@ User memory: goal = zero axioms, no half measures.
 
 ## 2026-11-20 unified scoping result
 - docs/axiom-removal/BLUEPRINT.md: route U0 (no category, no Phase II): (F1) Lemma D sign form via ST order + Neumann series + Weyl lemma (new, I checked the argument), (F2) source-round re-rooting via LeftEnd, port consumers to classes, delete both axioms. ~4.5k lines, M-A1..M-A8, gates G0-G4. G0 needs user confirm (U0; deleting unused FK axiom = removal). Starting M-A1 (Weyl lemma) now.
+- M-A1 agent launched (Comb/Weyl.lean).
+- M-A1 done (Comb/Weyl.lean 467, 33 decls). Verifying.
+- M-A1 verified (77 constants standard axioms, closure clean). Committing; launching M-A2 (F1, DualSign).
