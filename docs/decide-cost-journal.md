@@ -65,3 +65,54 @@ New leaf file `lean/QuiverMutation/DecideCost.lean` (imports DecideExp; no upstr
   for b1, X = 1 is 3149 + (146 + 625·340) + 2·(4 + 4924476) = 10064755 = decide_c output.
   Harness files in docs/decide-cost-crosscheck/ (run leanfaith*.lean with `lake env lean` from
   lean/, pyfaith*.py with python3). Committed.
+- 2026-11-19: user asked whether the completeness proof can be simplified. Declaration-level
+  closure (meta script, scratchpad closure.lean): smallSeed' uses 1513 decls ≈ 11k lines in 66
+  files (NOT 24k — file-level imports overcount); soundness (mutationAcyclic_of_certSearch) ≈ 950
+  lines. Split of the 11k: spectral theory (Ringel/A'Campo/PF, wild⇔¬PSD) ≈ 4.5k; Kac + seed
+  orders + Coxeter basics ≈ 2k; new core (ArrowIneq, StdChamber, SlopeRef, SmallWild, WildSmall)
+  ≈ 2.1k; explicit constants (KBound, Sizes, PsiBound, NuBound, Liouville, AdjBounds) ≈ 1k;
+  finite type, gluing, bookkeeping ≈ 1k.
+
+# New task (2026-11-19): self-contained proof writeup
+User: "let's try a self-contained proof writeup beyond the citations, I'm okay with the bound
+being as large as it needs to be to make things simpler, it's fine to work on algebraic numbers".
+Plan: LaTeX note writeup/simple-decidability.tex (project convention), proof of decidability with
+computable bound, citing only ST, NZ (or derive), Kac, Ringel/PF; new core written out fully.
+Step 1: re-read docs/combinatorial-M/PROOF.md, writeup §§5–6, Lean WildSmall/SmallWild/StdChamber/
+SlopeRef statements to find the shortest route when explicit constants are not needed.
+
+## Proof plan for the simple writeup (2026-11-19)
+Citations: ST Thm 1.4 (char. of c-vectors); ST Thm 1.1/7.2 or Igusa–Schiffler (seed order:
+c-vectors in an ST order have unitriangular Euler Gram U = U(B^t, order); gives NZ formula);
+Kac (real roots ±nonneg; finite/affine ⇔ PSD); Ringel 94 (wild ⇒ ρ>1 simple, positive
+eigenvectors y± of Φ^{±1}).
+Algorithm: components; n≤2 YES; acyclic YES; β≤2 → BFS box 2; else certificate search with
+X(B) := max over orders σ (U=U(B,σ), T=tr c_U + n) and connected wild acyclic Q with Σq²≤T and
+S_Q={u: f_k(u)=u q(e_k)-p(e_k)>0 ∀k}≠∅ of X(Q,U)=2Gρ^D/h (algebraic, computable).
+ p=-χ(y⁻,·), q=-χ(y⁺,·); h=min_k f_k(u); v± right eigvecs of c_U for ρ^{±1};
+ G² = u |χ(y⁻,y⁺)| max_a|(Uᵀv⁻)_a| max_b|(Uᵀv⁺)_b| / |v⁻ᵀUv⁺|;
+ ρ^D = ρ · max_a sqrt(max(Q0/|q_a|, P0/|p_a|)) with q_a ∝ (Uᵀv⁺)_a, p_a ∝ (Uᵀv⁻)_a.
+Lemmas: L3 PSD ⇒ class in box 2 (seed order + (x±y,x±y)≥0); L4 trace Σq² ≤ trΦ+n;
+L5 Perron functionals; L6 arrow ineq r_k<r_l<ρ²r_k (flows; equality ⇒ cycle ⇒ PSD);
+L7 χ(y⁻,y⁺)≠0 (simple eigenvalue); L8 source reflection s=s_m is isometry χ_{Q'}→χ_Q, sends
+p'_i→p_i (i≠m), p'_m→Φp_m, so r'∝(ρ² r_m, others); L9 slope ref in ≤ n(n−1) source steps
+(min vertex is a source; max never increases; potential Σ log_{ρ²}(R0/r_i)); L10 at slope ref
+f_k>0 on (u(p_k), ρ²u(p_k)) [identities e_k = p_k − Σ_{k→l} b p_l = −Φp_k + Σ_{i→k} b Φp_i];
+L11 Kac ⇒ |v|₁ ≤ |φ_u(v)|/h, sign v = sign φ_u(v), p,q ≠ 0 on real roots; L12 shifted family
+Φ^j x (j in the sign-constant interval I ∋ 0 nearest the balance point s*) is a certificate with
+|·|₁ ≤ 2Gρ^{|j−s*|}/h, |j−s*| ≤ max_a D_a + 1.
+Next: numeric checks of L6, L8, L10, seed-order unitriangularity, L12 pipeline (n=4).
+- Numeric checks (docs/simple-proof/check_lemmas.py, numpy needs LD_LIBRARY_PATH with nix zlib +
+  gcc-lib): ranks 3–5, 480 wild quivers, ~2800 seeds: arrow ineq, source-reflection rule
+  (r'∝ρ²r_m), slope ref in ≤ 3 steps, chamber f_k>0, ST order exists & Gram unitriangular = U(B^t),
+  shifted family valid certificate, bound X never exceeded (max l1/X = 0.24), |j−s*| ≤ D.
+  Two test bugs fixed (Φ⁻¹ via lower-triangular inverse; float wildness test). Next: write the tex.
+- Writing writeup/simple-decidability.tex. Decisions: cite ST 1.4, seed-order thm (ST 7.2 + IS 4.1;
+  nondegenerate case proved inline), Kac (real roots ±), Ringel (spectral; positivity via Lean
+  SpectralExists), Kac/Vinberg (finite/affine ⇔ PSD). Prove inline: Coxeter lemma (Φ=s1⋯sn,
+  Φ~Φ⁻¹, PSD ⇒ |eig|=1), trace bound, PSD class ⊂ box 2, Perron functionals + identities,
+  arrow inequality (flows), source reflection, existence of axis quiver, small certificates at an
+  axis quiver with X(Q,U)=2GΛ/h, root test, soundness, halting.
+- writeup/simple-decidability.tex + PDF (9 pp) compiled cleanly; proofread once (notation clashes
+  q/Q, p_i/P_i, r/θ fixed; Lemma 5.1 conclusion; degenerate-case remark). Reviewer subagent
+  launched (adversarial, no edits). Committing draft.
