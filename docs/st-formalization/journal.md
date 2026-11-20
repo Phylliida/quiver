@@ -1,0 +1,24 @@
+# Journal: formalizing Speyer–Thomas's own proof (axiom `speyerThomas`)
+
+User (2026-11-19): "let's spin up agents one at a time to formalize Speyer-Thomas's own proof".
+Previously estimated: faithful route is very large (path algebras, Ext, exceptional sequences,
+braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); user chose it anyway.
+
+## Process
+- Agents strictly one at a time (user + memory: max two; here explicitly serial).
+- Each agent: one milestone, new leaf Lean files only, `lake build` clean, no sorry, reports
+  `#print axioms`; journal in this directory; no commits (coordinator reviews and commits).
+- Target: replace `axiom speyerThomas` (lean/QuiverMutation/Axioms/Literature.lean) by a theorem
+  with the same statement, proved from Mathlib only.
+
+## Queue
+1. [done] Blueprint agent → BLUEPRINT.md (1037 lines). Key: ST Thm 1.4 needs NO cluster categories
+   (Reading–Speyer covering + ST framework); concrete Rep model over a field, no derived category.
+   Milestones M1–M13 (+ fallback F1–F5); ~13–20k lines with descent lemma (M11), 25–40k without.
+2. [running] M1: representations, Hom/Ext¹ via Ringel's δ, Euler form (ST/Prelim.lean, ST/Rep.lean).
+   Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
+   Open question for user: split the axiom after M7 (needs edits to existing files).
+
+## Log
+- 2026-11-19: directory created; blueprint agent launched.
+- 2026-11-19: blueprint done and committed; M1 agent launched.

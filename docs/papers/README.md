@@ -12,5 +12,17 @@ subdirectories below (git-ignored); re-fetch with `fetch.sh`.
 | `bmrrt-math0402054` | A. Buan, R. Marsh, M. Reineke, I. Reiten, G. Todorov, *Tilting theory and cluster combinatorics*, Adv. Math. 204 (2006), arXiv:math/0402054 | `complement` (Thm 5.1), `tauC_*` (Prop 1.3), Hom/Ext in `C` (Prop 1.7), `IsCT` (Thm 3.3) |
 | `keller-1202.4161` | B. Keller, *Cluster algebras and derived categories*, arXiv:1202.4161 | background |
 | `plamondon-1004.0830` | P.-G. Plamondon, *Cluster algebras via cluster categories with infinite-dimensional morphism spaces*, arXiv:1004.0830 | background |
+| `speyer-thomas-1203.0277` | D. Speyer, H. Thomas, *Acyclic cluster algebras revisited*, Abel Symp. 8 (2013), arXiv:1203.0277 (`main.tex`) | axiom `speyerThomas` (Thm 1.4); formalization blueprint `docs/st-formalization/BLUEPRINT.md` |
+| `reading-speyer-frameworks-1111.2652` | N. Reading, D. Speyer, *Combinatorial frameworks for cluster algebras*, IMRN 2016, arXiv:1111.2652 (`framework40.tex`) | [ST, Thm 7.1] = RS Thms 3.25, 3.26 (Lemmas 3.27, 3.28, Prop 2.13) |
+| `igusa-schiffler-0901.2590` | K. Igusa, R. Schiffler, *Exceptional sequences and clusters*, J. Algebra 323 (2010), arXiv:0901.2590 | Hurwitz transitivity (Thm 1.4), Thm 4.1 used in [ST, §8] |
+| `buan-reiten-thomas-mnc-1007.0928` | A. Buan, I. Reiten, H. Thomas, *From m-clusters to m-noncrossing partitions via exceptional sequences*, Math. Z. 271 (2012), arXiv:1007.0928 | [ST, Lemma 4.1] = Lemma 1.2; [ST, Thm 4.11] = Thm 6.9 (`mu_rev`) |
+| `buan-reiten-thomas-three-mutations-1005.0276` | A. Buan, I. Reiten, H. Thomas, *Three kinds of mutation*, J. Algebra 339 (2011), arXiv:1005.0276 | [ST, Prop 4.4] = Thm 1.4 (Hom-Ext quiver acyclic) |
+| `hubery-cluster-complex-0812.1475` | A. Hubery, *The cluster complex of an hereditary artin algebra*, Algebr. Represent. Theory 14 (2011), arXiv:0812.1475 | [ST, Thm 4.10] = Thm 19 (polytope; connectivity) |
+| `hubery-krause-1310.1907` | A. Hubery, H. Krause, *A categorification of non-crossing partitions*, JEMS 18 (2016), arXiv:1310.1907 | exceptional sequences, braid action, Igusa–Schiffler for hereditary algebras (§4) |
+| `ingalls-thomas-math0612219` | C. Ingalls, H. Thomas, *Noncrossing partitions and representations of quivers*, Compos. Math. 145 (2009), arXiv:math/0612219 | background (wide subcategories, noncrossing partitions) |
+| `crawley-boevey-exceptional-1992` | W. Crawley-Boevey, *Exceptional sequences of representations of quivers*, Representations of algebras (Ottawa 1992), CMS Conf. Proc. 14 (1993) 117–124 (scanned `paper.pdf`, no text layer) | braid action (Lemmas 6, 8, 9), transitivity; perpendicular categories (Lemmas 1–5) |
+
+Not available online: C. M. Ringel, *The braid group action on the set of exceptional sequences of a
+hereditary artin algebra*, Contemp. Math. 171 (1994) 339–352 (no PDF on Ringel's publication list).
 
 Numbering refers to the arXiv versions (theorem counters as in the LaTeX sources).
