@@ -53,3 +53,5 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
 - Proof status: Case A (U braid-equiv to Euler form of connected wild acyclic Q): psi transports to +-(uq-p) axis functional => finite windows => ANY descent terminates. Case B: adjacent descent never ends obtuse; need: no infinite run. Data: 77 collapse cases all stall; planted rank-1 triples all stall (max 118 steps).
 - user-impl M3 done (No.lean 1363): no_best_class standard axioms; window formula; BeaconOK model fix (echelon eigenvectors). Verifying.
 - M3 verified: no_best_class/yes/certify_window standard axioms; no (exists-sigma form) uses the 2 literature axioms. Committing.
+- Launched termination proof agent (TERMINATION.md, termination-journal.md). Data: stalls median 2 / max 23 steps (ranks 4-6), obtuse max 5 (random orders). Running agents: M-A1 + termination.
+- user-impl/is_mutation_acyclic_adj.sage: adjacent descent + single algebraic s (diff vs is_mutation_acyclic.sage). Python port test: writeup example obtuse in 2 steps; cex1/cex2 stall.
