@@ -60,7 +60,7 @@
 \begin{document}
 
 \begin{abstract}
-A quiver is \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. We prove that mutation-acyclicity is decidable, and we give an algorithm that, on a positive answer, returns an acyclic quiver in the mutation class together with a \emph{certificate}: an integer matrix that can be checked in exact arithmetic and that, by the Speyer--Thomas characterization of $c$-vectors, is the $c$-vector matrix of a seed whose exchange matrix is the input. For each ordering of the vertices, the algorithm runs a greedy height descent towards a family of functionals, the \emph{Coxeter axis}, built from the two dominant eigenvectors of the Coxeter matrix of the unipotent companion. Positive answers are always correct. Completeness rests on a new monotonicity theorem for the transjective component of a wild hereditary algebra (Theorem~M). A bounded variant halts after at most $(n(1+\beta))^{8n^5}$ operations, where $\beta$ is the largest entry. Decidability, and the form of Theorem~M that the algorithms use, are formalized in Lean with the Speyer--Thomas theorem as the only axiom; the rest has not been refereed. The implementation agrees with rigorous ground truth on every quiver we tested in ranks $3$ to $5$.
+A quiver is \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. We prove that mutation-acyclicity is decidable, and we give an algorithm that, on a positive answer, returns an acyclic quiver in the mutation class together with a \emph{certificate}: an integer matrix that can be checked in exact arithmetic and that, by the Speyer--Thomas characterization of $c$-vectors, is the $c$-vector matrix of a seed whose exchange matrix is the input. For each ordering of the vertices, the algorithm runs a greedy height descent towards a family of functionals, the \emph{Coxeter axis}, built from the two dominant eigenvectors of the Coxeter matrix of the unipotent companion. Positive answers are always correct. Completeness rests on a new monotonicity theorem for the transjective component of a wild hereditary algebra (Theorem~M). A bounded variant halts after at most $(n(1+\beta))^{8n^5}$ arithmetic operations on integers and on elements of a number field, where $\beta$ is the largest entry. Decidability, and the form of Theorem~M that the algorithms use, are formalized in Lean with the Speyer--Thomas theorem as the only axiom; the rest has not been refereed. The implementation agrees with rigorous ground truth on every quiver we tested in ranks $3$ to $5$.
 \end{abstract}
 
 \maketitle
@@ -69,7 +69,7 @@ A quiver is \emph{mutation-acyclic} if some sequence of mutations makes it acycl
 \section{Introduction}
 %======================================================================
 
-Quiver mutation is easy to define and hard to understand globally. The best-understood mutation classes are those that contain an acyclic quiver. By Caldero--Keller~\cite{CK2}, two acyclic quivers are mutation equivalent exactly when they are related by reflections at sinks and sources. So, given a quiver, it is natural to ask whether some sequence of mutations makes it acyclic. Rank~$3$ is settled by Beineke--Br\"ustle--Hille~\cite{BBH}. In general, known necessary conditions include total properness~\cite{Ne} and the invariants of cyclically ordered quivers~\cite{FN}. This note describes an algorithm that answers the question, and proves that it is correct, modulo one new theorem whose proof has not yet been checked by others.
+Quiver mutation is easy to define and hard to understand globally. The best-understood mutation classes are those that contain an acyclic quiver. By Caldero--Keller~\cite{CK2}, two acyclic quivers are mutation equivalent exactly when they are related by reflections at sinks and sources. So, given a quiver, it is natural to ask whether some sequence of mutations makes it acyclic. Rank~$3$ is settled by Beineke--Br\"ustle--Hille~\cite{BBH}. In general, known necessary conditions include total properness~\cite{Ne} and the invariants of cyclically ordered quivers~\cite{FN}. This note describes an algorithm that answers the question and proves that it is correct. The proof uses one new theorem (Theorem~M); the form of it that the algorithms need is formalized in Lean, and the rest of the paper has not been refereed.
 
 Throughout, a quiver on $n$ vertices is a skew-symmetric integer matrix $B$, with $b_{ij}$ arrows $i\to j$ when $b_{ij}>0$. A procedure that decides mutation-acyclicity and returns the acyclic class also decides mutation equivalence of two quivers, provided at least one of them is mutation-acyclic.
 
@@ -731,7 +731,7 @@ The symmetric argument with $\tau_{\mathcal{C}}^{+j}$ (all summands preinjective
 \subsection{Proof of Theorem~B}
 
 \begin{theorem}[Theorem~B]\label{thm:completeness}
-Let $B$ be connected, $n\ge3$, and mutation-acyclic. Then the idealized Algorithm~\ref{alg:decide} ($N_{\max}=m_{\max}=\infty$, exact arithmetic) returns \YES.
+Let $B$ be connected, $n\ge3$, and mutation-acyclic. Then the idealized Algorithm~\ref{alg:decide} ($N_{\max}=m_{\max}=\infty$, exact arithmetic), with its loops over orders, values of $s$ and exponents $m$ dovetailed, returns \YES.
 \end{theorem}
 
 \begin{proof}
@@ -739,7 +739,7 @@ Let $Q_0$ be an acyclic quiver in the class.
 
 \emph{Finite type.} If $Q_0$ is Dynkin or affine, the eigenvalues of $\Phi$ are roots of unity. At any seed order $c_U$ is conjugate to $\Phi$ (Proposition~\ref{prop:seedorder}), so \textsc{Spectral} returns \textsc{unit} there. The class is finite, and all its members have entries $|b_{ij}|\le2$~\cite{FST}, so \textsc{FiniteSearch} terminates and returns \YES.
 
-\emph{Wild type.} Let $\sigma^*$ be as in Proposition~\ref{prop:signstable}. Since $c_U\sim\Phi$, \textsc{Spectral} returns \textsc{wild} by (H5), and the sign test passes. By Lemma~\ref{lem:transport}(c), some $s\in S$ is generic. For it, \textsc{Descent} terminates with an obtuse basis $\Gamma$ with triangular Gram matrix and $Q_\Gamma$ connected (Proposition~\ref{prop:descent}). By Lemma~\ref{lem:certexists}, \textsc{Certify} succeeds. If the algorithm did not already return \YES{} at an earlier order or value of $s$, it returns \YES{} here.
+\emph{Wild type.} Let $\sigma^*$ be as in Proposition~\ref{prop:signstable}. Since $c_U\sim\Phi$, \textsc{Spectral} returns \textsc{wild} by (H5), and the sign test passes. By Lemma~\ref{lem:transport}(c), some $s\in S$ is generic. For it, \textsc{Descent} terminates with an obtuse basis $\Gamma$ with triangular Gram matrix and $Q_\Gamma$ connected (Proposition~\ref{prop:descent}). By Lemma~\ref{lem:certexists}, \textsc{Certify} succeeds. Because the loops are dovetailed, a descent or certificate search that never stops at some other order cannot block this one (uncapped descents need not terminate away from seed orders, Section~\ref{sec:open}), so the algorithm returns \YES{} here unless it has already returned \YES.
 \end{proof}
 
 \begin{corollary}
@@ -768,7 +768,7 @@ At a seed order the axis meets $n$ walls per period $u\in[u_0,\rho^2u_0)$, count
 Walking the chamber $\Phi^{j}\Gamma$ with $m=0$ is the same as testing $C_{-j}$ in the chamber $\Gamma$. Once the signs of $C_{\pm j}$ have stabilized to the asymptotic patterns, the \textsc{StOk} verdict no longer changes. So the walk is finite, and no certificate is missed by stopping.
 
 \begin{theorem}[Theorem~B$'$]\label{thm:walk}
-Let $B$ be connected, $n\ge3$, and mutation equivalent to a wild acyclic quiver. Then \textsc{AxisWalk} returns \YES{} (exact arithmetic, no step bounds). The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift} or the sign test.
+Let $B$ be connected, $n\ge3$, and mutation equivalent to a wild acyclic quiver. Then \textsc{AxisWalk} returns \YES{} (exact arithmetic, no step bounds), provided the orders are processed dovetailed and $n+1$ values of $s$ with distinct squares are tried at each order, so that one is generic (Lemma~\ref{lem:transport}(c)). The proof uses Theorem~M but not Lemma~\ref{lem:tau-shift} or the sign test.
 \end{theorem}
 
 \begin{proof}

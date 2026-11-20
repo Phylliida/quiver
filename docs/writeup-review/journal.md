@@ -45,3 +45,18 @@ from them, review against it, iterate a few times.
   real roots, exchange = B); fix example checks; dependency box; table fixes; Thm M elementary
   remark; "The idea" stand-in + terms; notation renames (Λ→Θ, L→lg in §6.5, χ(Dyer)→Ξ, N→Inv,
   ℓ=2logρ→ϖ, u remark); UG/rank4 → appendix; §6 opener; trim history.
+- Round 2 committed (2b7e618), 48 pp, clean compile. Second cold reader (fresh agent) launched with
+  the same questions + "verify an example by hand" + "flag status contradictions / math errors".
+  Not editing acyclicity.tex until it reports. Then round 3 edits + final scores table.
+- Reader 2 (round 2 version): verified both examples by hand (all checks hold); scores R1 2, R2 2,
+  R3 2, R4 3, R5 2, R6 1, R7 1, R8 2, R9 2, R10 3, R11 2, R12 2. Found a real gap: idealized
+  Thm B/B′ need dovetailed loops (a non-terminating descent at a bad order can block σ*).
+- Round 3 (partial, usage limit): dovetailing added to Thms B, B′ (and n+1 values of s in B′);
+  intro ¶1 status made consistent; abstract runtime says what an operation is.
+- TODO (left): "algorithms at a glance" table (§3.1); boxed certificate-check definition (§4);
+  notation table + renames (u param vs u(X), λ orders vs functionals, S, B in proof of M, δ);
+  define seed order before "The idea"; chain-theorem row "sketched" vs "formalized in full";
+  Lean-name note (theoremB' = Thm B, TF.theoremBp = Thm B′); explain why the long proof of
+  Thm M is kept given Remark 5.8; "few linear orders" in Thm P intro (3·2^t classes); Algorithm 5
+  tests a type "none" that Spectral never returns; §6 "halt on YES instances" claim needs the same
+  dovetailing caveat; provenance → one appendix.
