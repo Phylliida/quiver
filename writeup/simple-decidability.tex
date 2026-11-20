@@ -28,8 +28,11 @@
 \newcommand{\NO}{\textup{\textsc{no}}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\hQ}{\widehat Q}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\out}{\mathrm{out}}
 \DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Ext}{Ext}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
 
@@ -40,7 +43,7 @@
 \begin{document}
 
 \begin{abstract}
-A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. We give a decision procedure for this property whose running time is bounded by a computable function of the number of vertices and the largest arrow multiplicity, together with a complete proof that cites only the following published results: the Speyer--Thomas description of $c$-vectors of acyclic cluster algebras and the accompanying description of seeds by exceptional sequences (Speyer--Thomas, Igusa--Schiffler), Kac's theorem that real roots are positive or negative, and Ringel's theorem on the spectral radius of the Coxeter transformation. Everything else (an inequality between the two Perron vectors of the Coxeter matrix, reflections at sources, and a bound for $c$-vectors near the Coxeter axis) is proved here in full. The bound is not explicit: the procedure computes it from algebraic numbers attached to finitely many candidate acyclic quivers.
+A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. We give a decision procedure for this property whose running time is bounded by a computable function of the number of vertices and the largest arrow multiplicity. The proof cites three published results: the Speyer--Thomas characterization of the $c$-vectors of an acyclic cluster algebra, Kac's theorem that real roots are positive or negative, and Ringel's theorem on the spectral radius of the Coxeter transformation of a wild quiver (in a form with positive eigenvectors, see Remark~\ref{rem:ringel}). Everything else is proved here: seed orders and the Nakanishi--Zelevinsky formula from Speyer--Thomas, an inequality between the two Perron vectors of the Coxeter matrix, reflections at sources, and a bound for $c$-vectors near the Coxeter axis. The bound is not explicit: the procedure computes it from algebraic numbers attached to finitely many candidate acyclic quivers.
 \end{abstract}
 
 \maketitle
@@ -51,13 +54,13 @@ A \emph{quiver} on $n$ vertices is a skew-symmetric matrix $B\in\Z^{n\times n}$;
 \[
 \mu_k(B)_{ij}=\begin{cases}-b_{ij}&\text{if }k\in\{i,j\},\\ b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+&\text{otherwise,}\end{cases}
 \]
-with $[x]_+=\max(x,0)$. For a permutation $\pi$ put $B^\pi_{ij}=b_{\pi(i)\pi(j)}$. A quiver is \emph{acyclic} if it has no oriented cycle, equivalently if some relabelling $B^\pi$ is \emph{upper labelled}: $b_{ij}\ge0$ for $i<j$. It is \emph{mutation-acyclic} if $\mu_{k_r}\cdots\mu_{k_1}(B)$ is acyclic for some sequence $k_1,\dots,k_r$. Put $\beta(B)=\max_{i,j}|b_{ij}|$.
+with $[x]_+=\max(x,0)$. For a permutation $\tau$ put $B^\tau_{ij}=b_{\tau(i)\tau(j)}$. The \emph{mutation class} of $B$ consists of the relabellings of the quivers $\mu_{k_r}\cdots\mu_{k_1}(B)$. A quiver is \emph{acyclic} if it has no oriented cycle, equivalently if some relabelling is \emph{upper labelled}: $b_{ij}\ge0$ for $i<j$. It is \emph{mutation-acyclic} if its mutation class contains an acyclic quiver. Put $\beta(B)=\max_{i,j}|b_{ij}|$.
 
 \begin{theorem}\label{thm:main}
 Algorithm~\ref{alg:decide} below halts on every quiver $B$ and answers \YES{} if and only if $B$ is mutation-acyclic. Its number of steps is bounded by a computable function of $n$ and $\beta(B)$.
 \end{theorem}
 
-The cited results are Theorems~\ref{thm:ST}, \ref{thm:seedorder}, \ref{thm:kac} and~\ref{thm:ringel}. The structure of the proof is:
+The cited results are Theorems~\ref{thm:ST}, \ref{thm:kac} and~\ref{thm:ringel}. The structure of the proof is:
 \begin{itemize}
 \item \emph{Soundness} (Section~\ref{sec:sound}): a \YES{} answer comes with a certificate, which by Speyer--Thomas exhibits an acyclic quiver in the mutation class.
 \item \emph{Completeness} (Section~\ref{sec:complete}): Dynkin and affine classes lie in the box $|b_{ij}|\le2$ and are found by a finite search. In a wild class we first move to an \emph{axis quiver}, an acyclic quiver whose fundamental chamber meets the Coxeter axis (Section~\ref{sec:axis}); this uses the arrow inequality (Theorem~\ref{thm:arrow}) and reflections at sources. At an axis quiver every quiver of the class has a certificate whose size is bounded by the computable number $X(Q,U)$ of Definition~\ref{def:X} (Proposition~\ref{prop:small}).
@@ -67,30 +70,33 @@ The cited results are Theorems~\ref{thm:ST}, \ref{thm:seedorder}, \ref{thm:kac} 
 \section{Background}\label{sec:background}
 
 \subsection{Euler form and Coxeter matrix}
-Let $Q$ be an acyclic quiver. Its \emph{Euler form} and \emph{symmetric form} on $\R^n$ are
+Let $Q$ be an acyclic quiver, with entries $Q_{ij}$. Its \emph{Euler form} and \emph{symmetric form} on $\R^n$ are
 \[
 \chi_Q(x,y)=\sum_ix_iy_i-\sum_{i,j}[Q_{ij}]_+x_iy_j,\qquad \ip xy_Q=\chi_Q(x,y)+\chi_Q(y,x)=x^TA_Qy,
 \]
-where $A_Q$ has diagonal entries $2$ and off-diagonal entries $-|Q_{ij}|$. If $Q$ is upper labelled, $\chi_Q(x,y)=x^TU_Qy$ with $U_Q=I-N_Q$ and $N_Q$ the strictly upper triangular part of $Q$; so $\det U_Q=1$. The skew form $x^TQy$ equals $\chi_Q(y,x)-\chi_Q(x,y)$. For $v$ with $\ip vv_Q=2$ put $s_v(x)=x-\ip vx_Q\,v$, a reflection preserving $\ip{\,}{}_Q$. Let $W_Q=\langle s_{e_1},\dots,s_{e_n}\rangle$; the \emph{real roots} are $\Dl_Q=W_Q\{e_1,\dots,e_n\}$. A vector is \emph{positive} if it is nonzero with all coordinates $\ge0$, and \emph{negative} if its negative is positive. The \emph{Coxeter matrix} of an upper labelled $Q$ is $\Phi_Q=-U_Q^{-1}U_Q^T$.
+where $A_Q$ has diagonal entries $2$ and off-diagonal entries $-|Q_{ij}|$. If $Q$ is upper labelled, $\chi_Q(x,y)=x^TU_Qy$ with $U_Q=I-N_Q$ and $N_Q$ the strictly upper triangular part of $Q$; so $\det U_Q=1$ and $\chi_Q$ is nondegenerate. The skew form $x^TQy$ equals $\chi_Q(y,x)-\chi_Q(x,y)$. For $v$ with $\ip vv_Q=2$ put $s_v(x)=x-\ip vx_Q\,v$, a reflection preserving $\ip{\,}{}_Q$; note $s_{-v}=s_v$. Let $W_Q=\langle s_{e_1},\dots,s_{e_n}\rangle$; the \emph{real roots} are $\Dl_Q=W_Q\{e_1,\dots,e_n\}$. A vector is \emph{positive} if it is nonzero with all coordinates $\ge0$, and \emph{negative} if its negative is positive. The \emph{Coxeter matrix} of an upper labelled $Q$ is $\Phi_Q=-U_Q^{-1}U_Q^T$.
 
 \begin{lemma}\label{lem:coxeter}
 Let $Q$ be upper labelled and acyclic, $U=U_Q$, $\Phi=\Phi_Q$.
 \begin{enumerate}[label=(\alph*)]
 \item $\Phi$ is the unique linear map with $\chi_Q(x,y)=-\chi_Q(y,\Phi x)$ for all $x,y$. It preserves $\chi_Q$, $\ip{\,}{}_Q$ and the skew form $x^TQy$.
-\item $\Phi=s_{e_1}s_{e_2}\cdots s_{e_n}$. In particular $\Phi\in W_Q$ and $\Phi\Dl_Q=\Dl_Q$.
-\item $\Phi$ is similar to $\Phi^{-1}$; so $\lambda$ and $\lambda^{-1}$ are roots of the characteristic polynomial of $\Phi$ with the same multiplicity.
-\item If $A_Q$ is positive semidefinite, every eigenvalue of $\Phi$ has modulus $1$.
+\item Let $w_1,\dots,w_n$ be a basis of $\R^n$ with $\ip{w_a}{w_a}_Q=2$, and let $T$ be the upper unitriangular matrix with $T+T^T=(\ip{w_a}{w_b}_Q)_{a,b}$. In the coordinates of this basis, $s_{w_1}\cdots s_{w_n}$ has the matrix $-T^{-1}T^T$.
+\item If the Gram matrix $V=(\chi_Q(w_a,w_b))_{a,b}$ of a basis is upper unitriangular, then $s_{w_1}\cdots s_{w_n}=\Phi$. In particular $\Phi=s_{e_1}\cdots s_{e_n}$, so $\Phi\in W_Q$ and $\Phi\Dl_Q=\Dl_Q$.
+\item Conversely, suppose $\det A_Q\ne0$, and let $w_1,\dots,w_n$ be a basis with $\ip{w_a}{w_a}_Q=2$ and $s_{w_1}\cdots s_{w_n}=\Phi$. Then $V=(\chi_Q(w_a,w_b))_{a,b}$ is upper unitriangular.
+\item $\Phi$ is similar to $\Phi^{-1}$; so $\lambda$ and $\lambda^{-1}$ are roots of the characteristic polynomial of $\Phi$ of the same multiplicity.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 (a) $\chi_Q(y,\Phi x)=-y^TUU^{-1}U^Tx=-x^TUy$, and $\chi_Q$ is nondegenerate. Then $\chi_Q(\Phi x,\Phi y)=-\chi_Q(y,\Phi x)=\chi_Q(x,y)$, and the other two forms are built from $\chi_Q$.
 
-(b) Let $x\in\R^n$, put $x^{(n)}=x$, $x^{(k-1)}=s_{e_k}x^{(k)}$ and $y=x^{(0)}=s_{e_1}\cdots s_{e_n}x$. The reflection $s_{e_k}$ changes only coordinate $k$, replacing $z_k$ by $-z_k-\sum_{j\ne k}(U_{kj}+U_{jk})z_j$. When it is applied, the coordinates $j>k$ already have their final values $y_j$ and the coordinates $j<k$ still have their initial values $x_j$. As $U_{kj}=0$ for $j<k$ and $U_{jk}=0$ for $j>k$, this says $y_k=-x_k-\sum_{j<k}U_{jk}x_j-\sum_{j>k}U_{kj}y_j$, that is $(Uy)_k=-(U^Tx)_k$. Hence $y=\Phi x$.
+(b) Let $x$ be a coordinate vector, put $x^{(n)}=x$, $x^{(k-1)}=s_{w_k}x^{(k)}$ and $y=x^{(0)}$. Since $\ip{w_k}{\sum_jz_jw_j}_Q=\sum_j(T_{kj}+T_{jk})z_j$ and $T_{kk}=1$, the reflection $s_{w_k}$ changes only coordinate $k$, replacing $z_k$ by $-z_k-\sum_{j\ne k}(T_{kj}+T_{jk})z_j$. When it is applied, the coordinates $j>k$ already have their final values $y_j$ and the coordinates $j<k$ still have their initial values $x_j$. As $T_{kj}=0$ for $j<k$ and $T_{jk}=0$ for $j>k$, this says $y_k=-x_k-\sum_{j<k}T_{jk}x_j-\sum_{j>k}T_{kj}y_j$, that is $(Ty)_k=-(T^Tx)_k$. Hence $y=-T^{-1}T^Tx$.
 
-(c) $\Phi^T=-UU^{-T}=U(-U^{-T}U)U^{-1}=U\Phi^{-1}U^{-1}$, and $\Phi$ is similar to $\Phi^T$.
+(c) Here $V+V^T=(\ip{w_a}{w_b}_Q)$ and $V$ is upper unitriangular, so $T=V$. In the coordinates of the basis, $\chi_Q$ has Gram matrix $V$, so by (a) $\Phi$ has the matrix $-V^{-1}V^T$, which is the matrix of $s_{w_1}\cdots s_{w_n}$ by (b). For $w_a=e_a$, $V=U$.
 
-(d) Let $\Phi v=\lambda v$ with $v\in\mathbb{C}^n\setminus0$ and $|\lambda|\ne1$. For the Hermitian extension $H(z,w)=\bar z^TA_Qw$ of $\ip{\,}{}_Q$ we get $H(v,v)=H(\Phi v,\Phi v)=|\lambda|^2H(v,v)$, so $H(v,v)=0$. As $A_Q$ is positive semidefinite, $A_Qv=0$. Then for every $y$, $\chi_Q(v,y)=-\chi_Q(y,v)$, while by (a) $\chi_Q(v,y)=-\chi_Q(y,\Phi v)$. So $\Phi v=v$ by nondegeneracy, contradicting $\lambda\ne1$.
+(d) Let $T$ be as in (b) and $c=-V^{-1}V^T$, the matrix of $\Phi$ in the coordinates of the basis. By (b), also $c=-T^{-1}T^T$. Then $K=V-T$ satisfies $K+K^T=0$ (because $V+V^T=T+T^T$) and $Kc=-V^T+T^T=-K^T=K$, so $K(c-I)=0$. Now $c-I$ is similar to $\Phi-I=-U^{-1}(U^T+U)$, whose determinant is $(-1)^n\det A_Q\ne0$. Hence $K=0$ and $V=T$.
+
+(e) $\Phi^T=-UU^{-T}=U(-U^{-T}U)U^{-1}=U\Phi^{-1}U^{-1}$, and $\Phi$ is similar to $\Phi^T$.
 \end{proof}
 
 \begin{lemma}[trace bound]\label{lem:trace}
@@ -98,13 +104,11 @@ If $Q$ is upper labelled and acyclic, then $\sum_{i<j}Q_{ij}^2\le\tr\Phi_Q+n$.
 \end{lemma}
 
 \begin{proof}
-Write $N=N_Q\ge0$, nilpotent, so $U^{-1}=\sum_{k\ge0}N^k$. Then $\tr(U^{-1}U^T)=\sum_{k\ge0}\tr(N^k)-\sum_{k\ge0}\tr(N^kN^T)=n-\sum_{i<j}Q_{ij}^2-\sum_{k\ge2}\tr(N^kN^T)$, and $\tr(N^kN^T)\ge0$ because $N$ has nonnegative entries.
+Write $N=N_Q$; it is nilpotent with nonnegative entries, and $U^{-1}=\sum_{k\ge0}N^k$. Then $\tr\Phi_Q=-\tr(U^{-1}U^T)=-\sum_{k\ge0}\tr(N^k)+\sum_{k\ge0}\tr(N^kN^T)$. Here $\tr(N^0)=n$, $\tr(N^k)=0$ for $k\ge1$, $\tr(N^0N^T)=0$, $\tr(NN^T)=\sum_{i<j}Q_{ij}^2$, and $\tr(N^kN^T)\ge0$ for $k\ge2$.
 \end{proof}
 
 \subsection{Seeds and $c$-vectors}
-Let $Q$ be upper labelled and acyclic. A \emph{seed} of $Q$ is obtained from the $2n\times n$ matrix $\binom{Q}{I}$ by a sequence of mutations at $k\in\{1,\dots,n\}$, using the formula for $\mu_k$ above for all entries of the $2n\times n$ matrix. Its top half $B^t$ is the quiver $\mu_{k_r}\cdots\mu_{k_1}(Q)$; its bottom half is the \emph{$C$-matrix} $C_t$, whose columns $c^t_1,\dots,c^t_n$ are the \emph{$c$-vectors} of $t$. Every quiver in the mutation class of $Q$ is, up to relabelling, $B^t$ for some seed $t$.
-
-For a quiver $B$ and a bijection $\sigma\colon\{1,\dots,n\}\to\{1,\dots,n\}$ (an \emph{order}) let $U(B,\sigma)$ be the upper unitriangular matrix with $U(B,\sigma)_{ab}=-b_{\sigma(a)\sigma(b)}$ for $a<b$, and put $c_{U}=-U^{-1}U^T$. For upper labelled acyclic $Q$, $U(Q,\mathrm{id})=U_Q$.
+Let $Q$ be upper labelled and acyclic. A \emph{seed} of $Q$ is obtained from the $2n\times n$ matrix $\binom{Q}{I}$ by a sequence of mutations at $k\in\{1,\dots,n\}$, using the formula for $\mu_k$ for all entries of the $2n\times n$ matrix. Its top half $B^t$ is the quiver $\mu_{k_r}\cdots\mu_{k_1}(Q)$; its bottom half is the \emph{$C$-matrix} $C_t$, whose columns $c^t_1,\dots,c^t_n$ are the \emph{$c$-vectors} of $t$. Every quiver in the mutation class of $Q$ is a relabelling of $B^t$ for some seed $t$.
 
 \begin{theorem}[{Speyer--Thomas \cite[Thm.~1.4]{ST}}]\label{thm:ST}
 Vectors $v_1,\dots,v_n\in\Z^n$ are, up to order, the $c$-vectors of a seed of $Q$ if and only if
@@ -115,35 +119,46 @@ Vectors $v_1,\dots,v_n\in\Z^n$ are, up to order, the $c$-vectors of a seed of $Q
 \end{enumerate}
 \end{theorem}
 
-The conventions of \cite{ST} agree with ours (see the remark on conventions in \cite[\S2.2]{AC}); by Lemma~\ref{lem:coxeter}(b), $s_{e_1}\cdots s_{e_n}=\Phi_Q$.
+\begin{remark}[conventions]\label{rem:conv}
+In \cite[\S2.1]{ST} the simple modules satisfy $\dim\Ext^1(S_i,S_j)=b_{ij}$ for $i<j$ and $\Ext^1(S_i,S_j)=0$ for $i\ge j$, so the Euler form and the symmetric form of \cite{ST} are $\chi_Q$ and $\ip{\,}{}_Q$ in the basis of simples, and the mutation rule of \cite[\S3]{ST} is ours. (Section~8 of \cite{ST} writes ``$b_{ij}\ge0$ for $i\ge j$'', which is inconsistent with \S2.1.) The order of the product in (3) is pinned down by one mutation: the seed $\mu_1$ of an upper labelled $Q$ has $c$-vectors $s_{e_1}e_2,\dots,s_{e_1}e_n,-e_1$, and in this order their reflections multiply to $s_{e_1}(s_{e_2}\cdots s_{e_n})s_{e_1}s_{e_1}=s_{e_1}\cdots s_{e_n}$. By Lemma~\ref{lem:coxeter}(c), $s_{e_1}\cdots s_{e_n}=\Phi_Q$.
+\end{remark}
 
-\begin{theorem}[seed orders; {\cite[Thms.~1.1, 7.2]{ST}, \cite[Thm.~4.1]{IS}}]\label{thm:seedorder}
-Let $t$ be a seed of $Q$ and let $x_a=c^t_{\ell(a)}$ $(a=1,\dots,n)$ be its $c$-vectors listed in an order $\ell$ as in Theorem~\ref{thm:ST}(3). Then $\chi_Q(x_a,x_b)=U(B^t,\ell)_{ab}$ for all $a,b$.
-\end{theorem}
-
-In words: in such an order the $c$-vectors are the classes of an exceptional sequence, so their Euler Gram matrix is unitriangular, and its entries above the diagonal are the entries of $-B^t$. The cited sources phrase this through exceptional sequences in the derived category of the path algebra. When $\det A_Q\ne0$ there is a short argument: with $L=(x_1\cdots x_n)$, which is invertible because $\det C_t=\pm1$ \cite{NZ}, $V=L^TU_QL$ and $T$ the upper unitriangular matrix with $T+T^T=L^TA_QL$, the computation of Lemma~\ref{lem:coxeter}(b), done in the coordinates of the basis $(x_a)$ (in which the reflections $s_{x_a}$ are given by the Gram matrix $T+T^T$, whose diagonal is $2$), shows that $L^{-1}s_{x_1}\cdots s_{x_n}L=c_T$; as $s_{x_1}\cdots s_{x_n}=\Phi_Q$, this is $L^{-1}\Phi_QL=c_T$, while directly $L^{-1}\Phi_QL=c_V$. So $K=V-T$ is skew with $Kc_V=-K^T=K$, and $c_V-I=L^{-1}(\Phi_Q-I)L$ is invertible because $\det(\Phi_Q-I)=\pm\det A_Q$; hence $V=T$. The general case is formalized in Lean from Theorem~\ref{thm:ST} alone (\code{seedOrder}, \code{IgusaSchiffler.lean}).
-
-\begin{corollary}[{Nakanishi--Zelevinsky \cite{NZ}}]\label{cor:NZ}
-For every seed, $B^t=C_t^TQC_t$.
-\end{corollary}
-
-\begin{proof}
-With $x_a$ as in Theorem~\ref{thm:seedorder} and $a<b$: $x_a^TQx_b=\chi_Q(x_b,x_a)-\chi_Q(x_a,x_b)=0-U(B^t,\ell)_{ab}=b^t_{\ell(a)\ell(b)}$. The cases $a>b$ and $a=b$ follow by skew-symmetry.
-\end{proof}
-
-\subsection{Real roots and the spectral radius}
-
-\begin{theorem}[{Kac \cite[\S1.3, \S5.1]{Kac}}]\label{thm:kac}
+\begin{theorem}[{Kac \cite[\S1.3, Prop.~5.1]{Kac}}]\label{thm:kac}
 Every real root of $Q$ is positive or negative.
 \end{theorem}
 
-Call a connected acyclic quiver $Q$ \emph{wild} if $A_Q$ is not positive semidefinite. Otherwise $Q$ is of Dynkin or affine type \cite[Thm.~4.3]{Kac}.
+\begin{lemma}[{sign-coherence and the formula of Nakanishi--Zelevinsky \cite{NZ}}]\label{lem:NZ}
+For every seed $t$ of $Q$: each $c$-vector is a positive or negative real root; $\det C_t=\pm1$; and $B^t=C_t^TQC_t$.
+\end{lemma}
+
+\begin{proof}
+The first claim is Theorems~\ref{thm:ST} and~\ref{thm:kac}. The other two hold for $t=\binom QI$, and we show they are preserved by a mutation at $k$. Let $\varepsilon$ be the sign of $c^t_k$, and let $F$ be the matrix that agrees with the identity except in row $k$, where $F_{kk}=-1$ and $F_{kj}=[\varepsilon b^t_{kj}]_+$ for $j\ne k$. Because all entries of $c^t_k$ have sign $\varepsilon$ or vanish, the mutation rule for the bottom half reads $C_{t'}=C_tF$; so $\det C_{t'}=-\det C_t$. A case check on the signs of $b^t_{ik}$ and $b^t_{kj}$ gives $\mu_k(B^t)=F^TB^tF$: for $i,j\ne k$ the right side is $b^t_{ij}+b^t_{ik}[\varepsilon b^t_{kj}]_++[-\varepsilon b^t_{ik}]_+b^t_{kj}$, which equals $b^t_{ij}+[b^t_{ik}]_+[b^t_{kj}]_+-[-b^t_{ik}]_+[-b^t_{kj}]_+$ for both values of $\varepsilon$, and the entries in row and column $k$ are $-b^t_{kj}$ and $-b^t_{ik}$. Hence $B^{t'}=F^TC_t^TQC_tF=C_{t'}^TQC_{t'}$.
+\end{proof}
+
+For a quiver $B$ and a bijection $\sigma\colon\{1,\dots,n\}\to\{1,\dots,n\}$ (an \emph{order}) let $U(B,\sigma)$ be the upper unitriangular matrix with $U(B,\sigma)_{ab}=-b_{\sigma(a)\sigma(b)}$ for $a<b$, and put $c_{U}=-U^{-1}U^T$. For upper labelled acyclic $Q$, $U(Q,\mathrm{id})=U_Q$.
+
+\begin{proposition}[seed orders]\label{prop:seedorder}
+Let $t$ be a seed of $Q$. There is an order $\ell$ such that the vectors $x_a=c^t_{\ell(a)}$ satisfy: the positive $x_a$ precede the negative ones; $s_{x_1}\cdots s_{x_n}=\Phi_Q$; and $\chi_Q(x_a,x_b)=U(B^t,\ell)_{ab}$ for all $a,b$.
+\end{proposition}
+
+\begin{proof}
+Choose an integer $w\ge1$ with $w^2>2\max_i\sum_j|(A_Q)_{ij}|$, and let $\hQ$ be the quiver on $2n$ vertices with block matrix $\left(\begin{smallmatrix}Q&wI\\-wI&0\end{smallmatrix}\right)$: the vertices of $Q$, and a new vertex $i'$ with $w$ arrows $i\to i'$ for each $i$. It is upper labelled and acyclic, and by the Schur complement $\det A_{\hQ}=2^n\det(A_Q-\tfrac{w^2}2I)\ne0$, since every eigenvalue of $A_Q$ is at most $\max_i\sum_j|(A_Q)_{ij}|$.
+
+Apply to $\binom{\hQ}{I}$ the mutations at old vertices that produce $t$; call the result $\hat t$. In the mutation formula at an old vertex $k$, an entry of $B^{\hat t}$ in old rows and columns involves only old entries, and an entry of $C_{\hat t}$ in an old column $j$ involves only entries in columns $j$ and $k$ and the entry $b^{\hat t}_{kj}$. By induction the old block of $B^{\hat t}$ is $B^t$, and the $c$-vector of $\hat t$ at an old vertex $j$ is $(c^t_j,0)$, since the new rows of the old columns stay zero.
+
+By Theorem~\ref{thm:ST} for $\hQ$, the $2n$ $c$-vectors of $\hat t$ can be ordered as $\hat x_1,\dots,\hat x_{2n}$ with the positive ones first and $s_{\hat x_1}\cdots s_{\hat x_{2n}}=\Phi_{\hQ}$. They are real roots and form a basis (Lemma~\ref{lem:NZ}), so by Lemma~\ref{lem:coxeter}(d) their Gram matrix $(\chi_{\hQ}(\hat x_a,\hat x_b))$ is upper unitriangular. Let $x_1,\dots,x_n$ be the $c$-vectors of $t$ in the order induced from this one, and $\ell$ the corresponding order. As $\chi_{\hQ}((x,0),(y,0))=\chi_Q(x,y)$, the Gram matrix $(\chi_Q(x_a,x_b))$ is a principal submatrix of an upper unitriangular matrix, hence upper unitriangular. The positive $x_a$ precede the negative ones. The $x_a$ form a basis (Lemma~\ref{lem:NZ}), so $s_{x_1}\cdots s_{x_n}=\Phi_Q$ by Lemma~\ref{lem:coxeter}(c). Finally, for $a<b$, Lemma~\ref{lem:NZ} gives $b^t_{\ell(a)\ell(b)}=x_a^TQx_b=\chi_Q(x_b,x_a)-\chi_Q(x_a,x_b)=-\chi_Q(x_a,x_b)$.
+\end{proof}
+
+\subsection{The spectral radius}
+Call a connected acyclic quiver $Q$ \emph{wild} if $A_Q$ is not positive semidefinite. (Otherwise $Q$ is of Dynkin or affine type, \cite[Thm.~4.3]{Kac}; we only use the definition.)
 
 \begin{theorem}[{Ringel \cite{Ri94}}]\label{thm:ringel}
 Let $Q$ be connected, acyclic, upper labelled and wild. Then the spectral radius $\rho$ of $\Phi_Q$ is $>1$ and is a simple root of the characteristic polynomial of $\Phi_Q$. There are $y^+,y^-\in\R^n$ with all coordinates positive such that $\Phi_Qy^+=\rho y^+$ and $\Phi_Qy^-=\rho^{-1}y^-$.
 \end{theorem}
 
-The vector $y^-$ comes from the opposite quiver, whose Coxeter matrix is $-U_Q^{-T}U_Q=\Phi_Q^{-1}$; $\rho^{-1}$ is a simple root by Lemma~\ref{lem:coxeter}(c). Ringel works in a basis adapted to a ``grip''; positivity in the standard basis follows by changes of orientation, which multiply an eigenvector for an eigenvalue $\lambda>0$ by $\lambda^{-1}$ on a predecessor-closed set of vertices. A complete proof along these lines is formalized in Lean (\code{SpectralExists.lean}, no axioms).
+\begin{remark}\label{rem:ringel}
+The opposite quiver has Coxeter matrix $-U_Q^{-T}U_Q=\Phi_Q^{-1}$, whose spectral radius is also $\rho$ (Lemma~\ref{lem:coxeter}(e)); so $y^-$ comes from the statement for the opposite quiver, and $\rho^{-1}$ is a simple root as well. Ringel proves that $\rho>1$ is a simple root, and obtains a positive eigenvector in a basis attached to a ``grip'', after admissible changes of orientation (reflections at sinks and sources) of the given quiver. We did not find positivity in the standard basis of $\R^n$ stated in this generality in the literature. A proof along Ringel's lines is written out in \cite[Remark on (H5)]{AC} and formalized in Lean without axioms (\code{SpectralExists.lean}, theorem \code{spectralData\_nonempty}). This is the one place where the note relies on a result not stated in the cited source.
+\end{remark}
 
 \section{The algorithm}\label{sec:alg}
 
@@ -154,21 +169,21 @@ A \emph{certificate} for a quiver $B$ is a triple $(Q,r,\sigma)$ of an upper lab
 Whether a given triple is a certificate is decidable. The only nonobvious condition is $r_a\in\Dl_Q$; it is decided by Lemma~\ref{lem:roottest}.
 
 \begin{lemma}[root test]\label{lem:roottest}
-Let $v\in\Z^n$ be positive. Repeatedly replace $v$ by $s_{e_i}v=v-\ip{e_i}v_Q\,e_i$ for some $i$ with $\ip{e_i}v_Q>0$, until $v$ is a unit vector or no such $i$ exists. This stops after at most $\sum_iv_i$ steps, and it ends at a unit vector if and only if $v\in\Dl_Q$. A vector with coordinates of both signs is not a real root.
+A vector with coordinates of both signs, or the zero vector, is not a real root; and $v\in\Dl_Q$ if and only if $-v\in\Dl_Q$. For a positive $v\in\Z^n$ run: if $v$ is a unit vector, answer \YES; if $v$ has a negative coordinate, answer \NO; otherwise pick $i$ with $\ip{e_i}v_Q>0$, answer \NO{} if there is none, and else replace $v$ by $s_{e_i}v=v-\ip{e_i}v_Q\,e_i$ and repeat. This stops after at most $\sum_iv_i$ replacements and answers \YES{} if and only if $v\in\Dl_Q$.
 \end{lemma}
 
 \begin{proof}
-Each step lowers $\sum_iv_i$, so the process stops. If it ends at $e_k$, then $v=s_{e_{i_1}}\cdots s_{e_{i_m}}e_k\in\Dl_Q$. Conversely let $v\in\Dl_Q$ be positive and not a unit vector. As $2=\ip vv_Q=\sum_iv_i\ip{e_i}v_Q$, some $\ip{e_i}v_Q>0$. The real root $s_{e_i}v$ differs from $v$ only in coordinate $i$, and $v$ has a positive coordinate $j\ne i$ (otherwise $v=v_ie_i$ and $2v_i^2=2$). So $s_{e_i}v$ is not negative, hence positive by Theorem~\ref{thm:kac}, with a smaller coordinate sum; induct. The last statement is Theorem~\ref{thm:kac}.
+The first two statements follow from Theorem~\ref{thm:kac} and $s_{e_i}(-v)=-s_{e_i}(v)$. While the procedure runs, $v$ has nonnegative coordinates, not all zero, and each replacement lowers $\sum_iv_i$ by at least $1$; so it stops after at most $\sum_iv_i$ replacements. If it answers \YES, the original vector is $s_{e_{i_1}}\cdots s_{e_{i_m}}e_k\in\Dl_Q$. Conversely let $v\in\Dl_Q$ be positive and not a unit vector. As $2=\ip vv_Q=\sum_iv_i\ip{e_i}v_Q$, some $\ip{e_i}v_Q>0$. The real root $s_{e_i}v$ differs from $v$ only in coordinate $i$, and $v$ has a positive coordinate $j\ne i$ (otherwise $v=v_ie_i$ and $2v_i^2=2$). So $s_{e_i}v$ is not negative, hence positive by Theorem~\ref{thm:kac}. By induction on $\sum_iv_i$ the procedure answers \YES.
 \end{proof}
 
 Let $Q$ be connected, upper labelled, acyclic and wild, with $\rho,y^\pm$ as in Theorem~\ref{thm:ringel}, normalized so that their largest coordinate is $1$. The \emph{Perron functionals} of $Q$ are
 \[
 p(x)=-\chi_Q(y^-,x),\qquad q(x)=-\chi_Q(y^+,x).
 \]
-For $t\in\R$ put $\varphi_t=t\,q-p$ and $f_k(t)=\varphi_t(e_k)$, an affine function of $t$. Let $S_Q=\{t>0:f_k(t)>0\text{ for all }k\}$, an open interval, possibly empty. We call $Q$ an \emph{axis quiver} if $S_Q\ne\emptyset$. (The functionals $\varphi_t$, $t>0$, form the \emph{Coxeter axis}; $Q$ is an axis quiver when the axis meets the fundamental chamber $\{\varphi:\varphi(e_k)>0\ \forall k\}$.)
+For $t\in\R$ put $\varphi_t=t\,q-p$ and $f_k(t)=\varphi_t(e_k)$, an affine function of $t$. Let $S_Q=\{t>0:f_k(t)>0\text{ for all }k\}$, an open interval, possibly empty. We call $Q$ an \emph{axis quiver} if $S_Q\ne\emptyset$. (The functionals $\varphi_t$, $t>0$, form the \emph{Coxeter axis}; $Q$ is an axis quiver when the axis meets the fundamental chamber $\{\varphi:\varphi(e_k)>0\ \forall k\}$.) For an axis quiver let $u_Q\in S_Q$ be the point chosen by a fixed computable rule, for instance the one in the proof of Proposition~\ref{prop:halt}.
 
 \begin{definition}[the bound]\label{def:X}
-Let $Q$ be an axis quiver and $U$ an upper unitriangular integer matrix such that $c_U$ and $\Phi_Q$ have the same characteristic polynomial. Fix a computable $u\in S_Q$ and put $h=\min_kf_k(u)>0$. Let $v^\pm$ be nonzero vectors with $c_Uv^+=\rho v^+$ and $c_Uv^-=\rho^{-1}v^-$, and put
+Let $Q$ be an axis quiver and $U$ an upper unitriangular integer matrix such that $c_U$ and $\Phi_Q$ have the same characteristic polynomial. Put $u=u_Q$ and $h=\min_kf_k(u)>0$. Let $v^\pm$ be nonzero real vectors with $c_Uv^+=\rho v^+$ and $c_Uv^-=\rho^{-1}v^-$, and put
 \[
 \pi=U^Tv^-,\qquad\kappa=U^Tv^+,\qquad \varepsilon=(v^-)^TUv^+,\qquad\gamma=\chi_Q(y^-,y^+).
 \]
@@ -178,9 +193,9 @@ G=\sqrt{\frac{u\,|\gamma|\,\nrm\pi_\infty\nrm\kappa_\infty}{|\varepsilon|}},\qqu
 \Lambda=\rho\,\max_a\sqrt{\max\Bigl(\frac{\nrm\kappa_\infty}{|\kappa_a|},\frac{\nrm\pi_\infty}{|\pi_a|}\Bigr)},\qquad
 X(Q,U)=\frac{2G\Lambda}{h}.
 \]
-These quantities do not depend on the choice of $v^\pm$.
+These quantities do not depend on the choice of $v^\pm$ (rescaling $v^-$ rescales $\pi$ and $\varepsilon$ by the same factor, and similarly for $v^+$).
 
-For a quiver $B$ and an order $\sigma$ put $U_\sigma=U(B,\sigma)$ and $T_\sigma=\tr c_{U_\sigma}+n$. Let $X(B)$ be the maximum of the numbers $T_\sigma$ and $X(Q,U_\sigma)$, over all orders $\sigma$ and all axis quivers $Q$ on $n$ vertices with $\sum_{i<j}Q_{ij}^2\le T_\sigma$ whose Coxeter matrix has the characteristic polynomial of $c_{U_\sigma}$.
+For a quiver $B$ and an order $\sigma$ put $U_\sigma=U(B,\sigma)$ and $T_\sigma=\tr c_{U_\sigma}+n$. Let $X(B)$ be the maximum of the numbers $T_\sigma$ and $X(Q,U_\sigma)$, over all orders $\sigma$ and all axis quivers $Q$ on $n$ vertices with $\sum_{i<j}Q_{ij}^2\le T_\sigma$ whose Coxeter matrix has the characteristic polynomial of $c_{U_\sigma}$ (and $X(B)=0$ if there are none).
 \end{definition}
 
 \begin{algorithm}[htbp]
@@ -202,37 +217,37 @@ For a quiver $B$ and an order $\sigma$ put $U_\sigma=U(B,\sigma)$ and $T_\sigma=
 \section{Soundness}\label{sec:sound}
 
 \begin{proposition}\label{prop:sound}
-If $B$ has a certificate $(Q,r,\sigma)$, then $B$ is mutation equivalent to $Q$, hence mutation-acyclic. Consequently every \YES{} answer of Algorithm~\ref{alg:decide} is correct.
+If $B$ has a certificate $(Q,r,\sigma)$, then $B$ is in the mutation class of $Q$, hence mutation-acyclic. Consequently every \YES{} answer of Algorithm~\ref{alg:decide} is correct.
 \end{proposition}
 
 \begin{proof}
-By Theorem~\ref{thm:ST} there are a seed $t$ of $Q$ and a bijection $\ell$ with $c^t_{\ell(a)}=r_a$. By Corollary~\ref{cor:NZ}, $b^t_{\ell(a)\ell(b)}=r_a^TQr_b=b_{\sigma(a)\sigma(b)}$, so $B^t$ is a relabelling of $B$, and $B^t$ is obtained from $Q$ by mutations. For the algorithm: a quiver is mutation-acyclic if and only if all its connected components are (mutations at one component do not affect the others), quivers with $n\le2$ are acyclic, and the search in lines 3--5 consists of mutations.
+By Theorem~\ref{thm:ST} there are a seed $t$ of $Q$ and a bijection $\ell$ with $c^t_{\ell(a)}=r_a$. By Lemma~\ref{lem:NZ}, $b^t_{\ell(a)\ell(b)}=r_a^TQr_b=b_{\sigma(a)\sigma(b)}$, so $B$ is a relabelling of $B^t$. For the algorithm: a quiver is mutation-acyclic if and only if all its connected components are (mutations at one component do not affect the others), quivers with $n\le2$ are acyclic, and the search in lines 3--5 consists of mutations.
 \end{proof}
 
 \section{Completeness}\label{sec:complete}
 
 \subsection{Dynkin and affine classes}
 
-Mutation does not change the connected components: apart from sign changes in row and column $k$, $\mu_k(B)_{ij}\ne b_{ij}$ only when $i,j$ are both neighbours of $k$, and $\mu_k$ is an involution. So a connected mutation-acyclic quiver is mutation equivalent to a connected acyclic quiver, which is either wild or of Dynkin or affine type.
+Mutation does not change the connected components: apart from sign changes in row and column $k$, $\mu_k(B)_{ij}\ne b_{ij}$ only when $i$ and $j$ are both neighbours of $k$, and $\mu_k$ is an involution. So a connected mutation-acyclic quiver has a connected acyclic quiver in its mutation class.
 
 \begin{lemma}\label{lem:psd}
 If $Q$ is acyclic and $A_Q$ is positive semidefinite, every quiver in the mutation class of $Q$ has all $|b_{ij}|\le2$.
 \end{lemma}
 
 \begin{proof}
-Relabel $Q$ to be upper labelled and let $t$ be a seed. With $x_a$ as in Theorem~\ref{thm:seedorder} and $a<b$, $\ip{x_a}{x_b}_Q=\chi_Q(x_a,x_b)+\chi_Q(x_b,x_a)=-b^t_{\ell(a)\ell(b)}$. The $x_a$ are real roots, so $\ip{x_a}{x_a}_Q=2$ and $0\le\ip{x_a\pm x_b}{x_a\pm x_b}_Q=4\pm2\ip{x_a}{x_b}_Q$. Hence $|b^t_{\ell(a)\ell(b)}|=|\ip{x_a}{x_b}_Q|\le2$.
+Relabel $Q$ to be upper labelled and let $t$ be a seed. With $x_a,\ell$ as in Proposition~\ref{prop:seedorder} and $a<b$, $\ip{x_a}{x_b}_Q=\chi_Q(x_a,x_b)+\chi_Q(x_b,x_a)=-b^t_{\ell(a)\ell(b)}$. The $x_a$ are real roots, so $\ip{x_a}{x_a}_Q=2$ and $0\le\ip{x_a\pm x_b}{x_a\pm x_b}_Q=4\pm2\ip{x_a}{x_b}_Q$. Hence $|b^t_{\ell(a)\ell(b)}|\le2$.
 \end{proof}
 
-So if $B$ is connected and mutation equivalent to a Dynkin or affine quiver $Q$, then $\beta(B)\le2$, every quiver on a mutation path from $B$ to $Q$ lies in the box $|b_{ij}|\le2$, and lines 3--5 of the algorithm find an acyclic quiver. It remains to treat wild classes.
+So if $B$ is connected and has a Dynkin or affine quiver $Q$ in its mutation class, then $\beta(B)\le2$, every quiver on a mutation path from $B$ to a relabelling of $Q$ lies in the box $|b_{ij}|\le2$, and lines 3--5 of the algorithm find an acyclic quiver. It remains to treat wild classes.
 
 \subsection{Perron functionals}
-Throughout this subsection and the next, $Q$ is connected, upper labelled, acyclic and wild, $U=U_Q$, $\Phi=\Phi_Q$, and $\rho,y^\pm,p,q,\varphi_t,f_k$ are as in Section~\ref{sec:alg}. The \emph{projective vectors} $P_i=U^{-T}e_i$ are characterized by $\chi_Q(P_i,z)=z_i$. Put $\theta_i=y^-_i/y^+_i>0$.
+Throughout this subsection and the next, $Q$ is connected, upper labelled, acyclic and wild, $U=U_Q$, $\Phi=\Phi_Q$, and $\rho,y^\pm,p,q,\varphi_t,f_k$ are as in Section~\ref{sec:alg}. Write $Q^+_{kl}=[Q_{kl}]_+$. The \emph{projective vectors} $P_i=U^{-T}e_i$ are characterized by $\chi_Q(P_i,z)=z_i$. Put $\theta_i=y^-_i/y^+_i>0$.
 
 \begin{lemma}\label{lem:perron}
 \begin{enumerate}[label=(\alph*)]
 \item $p(\Phi x)=\rho\,p(x)$ and $q(\Phi x)=\rho^{-1}q(x)$.
-\item $p(P_i)=\rho^{-1}y^-_i>0$ and $q(P_i)=\rho\,y^+_i>0$. So $u_i:=p(P_i)/q(P_i)=\rho^{-2}\theta_i$.
-\item For every vertex $k$: $e_k=P_k-\sum_lQ^+_{kl}P_l=-\Phi P_k+\sum_iQ^+_{ik}\Phi P_i$, where $Q^+_{kl}=[Q_{kl}]_+$.
+\item $p(P_i)=\rho^{-1}y^-_i>0$ and $q(P_i)=\rho\,y^+_i>0$. So $\nu_i:=p(P_i)/q(P_i)=\rho^{-2}\theta_i$.
+\item For every vertex $k$: $e_k=P_k-\sum_lQ^+_{kl}P_l=-\Phi P_k+\sum_iQ^+_{ik}\Phi P_i$.
 \item $\gamma=\chi_Q(y^-,y^+)\ne0$.
 \end{enumerate}
 \end{lemma}
@@ -254,55 +269,55 @@ For every arrow $k\to l$ of $Q$: $\theta_k<\theta_l<\rho^2\theta_k$.
 \end{theorem}
 
 \begin{proof}
-Write $a=y^+$, $c=y^-$, $N=N_Q$ and $M=\rho N+N^T$, a nonnegative matrix. The equations $\Phi a=\rho a$ and $\Phi c=\rho^{-1}c$ read $-U^Ta=\rho Ua$ and $-\rho U^Tc=Uc$, that is
+Write $a=y^+$, $c=y^-$, $N=N_Q$ and $H=\rho N+N^T$, a nonnegative matrix. The equations $\Phi a=\rho a$ and $\Phi c=\rho^{-1}c$ read $-U^Ta=\rho Ua$ and $-\rho U^Tc=Uc$, that is
 \[
-Ma=(\rho+1)a,\qquad M^Tc=(\rho+1)c.
+Ha=(\rho+1)a,\qquad H^Tc=(\rho+1)c.
 \]
-For vertices $k\ne l$ define the \emph{flow} $f(k,l)=c_kM_{kl}a_l\ge0$, and put $w_k=\sqrt{a_kc_k}$. Then the outflow and the inflow at $k$ agree:
+For vertices $k\ne l$ define the \emph{flow} $F_{kl}=c_kH_{kl}a_l\ge0$, and put $w_k=\sqrt{a_kc_k}$. The outflow and the inflow at $k$ agree:
 \[
-\textstyle\sum_lf(k,l)=c_k(Ma)_k=(\rho+1)w_k^2=a_k(M^Tc)_k=\sum_lf(l,k).
+\textstyle\sum_lF_{kl}=c_k(Ha)_k=(\rho+1)w_k^2=a_k(H^Tc)_k=\sum_lF_{lk}.
 \]
-For an arrow $e\colon k\to l$ with multiplicity $b=Q_{kl}\ge1$ we have $f(k,l)=\rho\,b\,c_ka_l$ and $f(l,k)=b\,c_la_k$. Define $\delta_e$ by $f(l,k)/f(k,l)=\theta_l/(\rho\theta_k)=\rho^{\delta_e}$. Then
+For an arrow $\alpha\colon k\to l$ of multiplicity $b=Q_{kl}\ge1$ we have $F_{kl}=\rho\,b\,c_ka_l$ and $F_{lk}=b\,c_la_k$. Define $\delta_\alpha$ by $F_{lk}/F_{kl}=\theta_l/(\rho\theta_k)=\rho^{\delta_\alpha}$. Then
 \[
-f(k,l)=\sqrt\rho\,b\,w_kw_l\,\rho^{-\delta_e/2},\qquad f(l,k)=\sqrt\rho\,b\,w_kw_l\,\rho^{\delta_e/2},
+F_{kl}=\sqrt\rho\,b\,w_kw_l\,\rho^{-\delta_\alpha/2},\qquad F_{lk}=\sqrt\rho\,b\,w_kw_l\,\rho^{\delta_\alpha/2},
 \]
-and the claim is $|\delta_e|<1$ for every arrow. Pairs of vertices without an arrow carry no flow.
+and the claim is $|\delta_\alpha|<1$ for every arrow. Pairs of vertices without an arrow carry no flow.
 
-Let $D=\max_e|\delta_e|$ and suppose $D\ge1$. Choose an arrow $e_0\colon i\to j$ with $|\delta_{e_0}|=D$ and multiplicity $b_0$, and put $F=f(i,j)$, $G=f(j,i)$. Assume first $\delta_{e_0}=D$, so $G=\rho^DF$. Let $X$ and $Y$ be the inflow and outflow at $i$ along the other arrows at $i$. Along each of them the two flows have ratio at most $\rho^D$, so $X\ge\rho^{-D}Y$. Conservation at $i$ gives $G+X=F+Y$, so $Y-X=(\rho^D-1)F$, and then $X\ge\rho^{-D}(X+(\rho^D-1)F)$ gives $X\ge F$. Hence $(\rho+1)w_i^2=G+X\ge F+G$. The same argument at $j$, with the outflow $G+X'$ and the inflow $F+Y'$, gives $(\rho+1)w_j^2\ge F+G$. If $\delta_{e_0}=-D$, the same argument with $F$ and $G$ and inflow and outflow interchanged gives the same two inequalities. Multiplying them and taking square roots,
+Let $D=\max_\alpha|\delta_\alpha|$ and suppose $D\ge1$. Choose an arrow $\alpha_0\colon i\to j$ with $|\delta_{\alpha_0}|=D$ and multiplicity $b_0$. Assume first $\delta_{\alpha_0}=D$, so $F_{ji}=\rho^DF_{ij}$. Let $Z^\inn$ and $Z^\out$ be the inflow and outflow at $i$ along the other arrows at $i$. Along each of them the two flows have ratio at most $\rho^D$, so $Z^\inn\ge\rho^{-D}Z^\out$. Conservation at $i$ gives $F_{ji}+Z^\inn=F_{ij}+Z^\out$, so $Z^\out-Z^\inn=(\rho^D-1)F_{ij}>0$; in particular $i$ has other arrows. Then $Z^\inn\ge\rho^{-D}(Z^\inn+(\rho^D-1)F_{ij})$ gives $Z^\inn\ge F_{ij}$, hence $(\rho+1)w_i^2=F_{ji}+Z^\inn\ge F_{ij}+F_{ji}$. The same argument at $j$, where the outflow is $F_{ji}$ plus the outflow along the other arrows and the inflow is $F_{ij}$ plus the inflow along them, gives $(\rho+1)w_j^2\ge F_{ij}+F_{ji}$. If $\delta_{\alpha_0}=-D$, the same argument with the roles of $F_{ij}$ and $F_{ji}$ and of inflow and outflow interchanged gives the same two inequalities. Multiplying them and taking square roots,
 \[
-(\rho+1)w_iw_j\ge F+G=\sqrt\rho\,b_0w_iw_j(\rho^{D/2}+\rho^{-D/2}).
+(\rho+1)w_iw_j\ge F_{ij}+F_{ji}=\sqrt\rho\,b_0w_iw_j(\rho^{D/2}+\rho^{-D/2}).
 \]
-Since $\rho+1=\sqrt\rho(\rho^{1/2}+\rho^{-1/2})$, this says $\rho^{1/2}+\rho^{-1/2}\ge b_0(\rho^{D/2}+\rho^{-D/2})\ge\rho^{D/2}+\rho^{-D/2}$. As $t\mapsto\rho^{t/2}+\rho^{-t/2}$ is strictly increasing on $[0,\infty)$, $D\le1$, so $D=1$ and all the inequalities are equalities: $b_0=1$, $w_i=w_j$, and the flows along every other arrow at $i$ and at $j$ have ratio exactly $\rho^{\pm1}$, so those arrows also have $|\delta|=1$ and the argument applies to them. As $Q$ is connected, every arrow has multiplicity $1$ and $|\delta|=1$, and $w$ is constant, say $w$. At a vertex $k$ of degree $d_k$ the total flow is then $d_k\sqrt\rho\,w^2(\rho^{1/2}+\rho^{-1/2})=d_k(\rho+1)w^2$; it equals $2(\rho+1)w^2$, so $d_k=2$. Thus the underlying graph of $Q$ is a cycle with single edges, and $x^TA_Qx=\sum_{\text{edges }kl}(x_k-x_l)^2\ge0$, contradicting wildness. Hence $D<1$.
+Since $\rho+1=\sqrt\rho(\rho^{1/2}+\rho^{-1/2})$, this says $\rho^{1/2}+\rho^{-1/2}\ge b_0(\rho^{D/2}+\rho^{-D/2})\ge\rho^{D/2}+\rho^{-D/2}$. As $t\mapsto\rho^{t/2}+\rho^{-t/2}$ is strictly increasing on $[0,\infty)$, $D\le1$. So $D=1$ and all the inequalities are equalities: $b_0=1$, $w_i=w_j$, and the flows along every other arrow at $i$ and at $j$ have ratio exactly $\rho^{\pm1}$, so those arrows also have $|\delta|=1$ and the argument applies to them. As $Q$ is connected, every arrow has multiplicity $1$ and $|\delta|=1$, and $w$ is constant, say $w$. At a vertex $k$ of degree $d_k$ the total flow is then $d_k\sqrt\rho\,w^2(\rho^{1/2}+\rho^{-1/2})=d_k(\rho+1)w^2$; it equals $2(\rho+1)w^2$, so $d_k=2$. Thus the underlying graph of $Q$ is a cycle with single edges, and $x^TA_Qx=\sum_{\text{edges }kl}(x_k-x_l)^2\ge0$, contradicting wildness. Hence $D<1$.
 \end{proof}
 
 \subsection{Axis quivers}\label{sec:axis}
 
 \begin{lemma}\label{lem:window}
-If $\max_k\theta_k<\rho^2\min_k\theta_k$, then $Q$ is an axis quiver: $S_Q\supseteq(\max_ku_k,\ \rho^2\min_ku_k)$.
+If $\max_k\theta_k<\rho^2\min_k\theta_k$, then $Q$ is an axis quiver: $S_Q\supseteq(\max_k\nu_k,\ \rho^2\min_k\nu_k)$.
 \end{lemma}
 
 \begin{proof}
-Fix $k$ and put $t_k^-=u_k=p(P_k)/q(P_k)$ and $t_k^+=\rho^2t_k^-=p(\Phi P_k)/q(\Phi P_k)$ (Lemma~\ref{lem:perron}(a)). By the first identity of Lemma~\ref{lem:perron}(c),
+Fix $k$ and put $t_k^-=\nu_k=p(P_k)/q(P_k)$ and $t_k^+=\rho^2t_k^-=p(\Phi P_k)/q(\Phi P_k)$ (Lemma~\ref{lem:perron}(a)). By the first identity of Lemma~\ref{lem:perron}(c),
 \[
-f_k(t)=\varphi_t(P_k)-\sum_lQ^+_{kl}\varphi_t(P_l),\qquad f_k(t_k^-)=\sum_lQ^+_{kl}\,q(P_l)\,(u_l-u_k),
+f_k(t)=\varphi_t(P_k)-\sum_lQ^+_{kl}\varphi_t(P_l),\qquad f_k(t_k^-)=\sum_lQ^+_{kl}\,q(P_l)\,(\nu_l-\nu_k),
 \]
-which is a sum of positive terms, by Theorem~\ref{thm:arrow} and Lemma~\ref{lem:perron}(b). By the second identity,
+a sum of positive terms by Theorem~\ref{thm:arrow} and Lemma~\ref{lem:perron}(b). By the second identity,
 \[
-f_k(t_k^+)=\sum_iQ^+_{ik}\,q(\Phi P_i)\,(t_k^+-\rho^2u_i)=\rho^2\sum_iQ^+_{ik}\,q(\Phi P_i)\,(u_k-u_i),
+f_k(t_k^+)=\sum_iQ^+_{ik}\,q(\Phi P_i)\,(t_k^+-\rho^2\nu_i)=\rho^2\sum_iQ^+_{ik}\,q(\Phi P_i)\,(\nu_k-\nu_i),
 \]
 again a sum of positive terms. As $Q$ is connected and $n\ge2$, $k$ has at least one arrow, so one of the two sums is nonempty. The affine function $f_k$ is thus $\ge0$ at $t_k^-$ and at $t_k^+$, and $>0$ at one of them, so it is positive on $(t_k^-,t_k^+)$. The intersection of these intervals over $k$ is the interval in the statement.
 \end{proof}
 
 \begin{lemma}[reflection at a source]\label{lem:reflect}
-Let $m$ be a source of $Q$ and $Q'=\mu_m(Q)$. Then $Q'$ is obtained from $Q$ by reversing the arrows at $m$; it is acyclic, connected and wild, its Coxeter matrix has the same characteristic polynomial as $\Phi$, and its ratio vector $\theta'$ (computed from its own Perron vectors, after relabelling $Q'$ to be upper labelled) is a positive multiple of $(\theta_1,\dots,\rho^2\theta_m,\dots,\theta_n)$.
+Let $m$ be a source of $Q$ and $Q'=\mu_m(Q)$. Then $Q'$ is $Q$ with the arrows at $m$ reversed; it is acyclic, connected and wild, its Coxeter matrix has the same characteristic polynomial as $\Phi$, and its ratio vector $\theta'$ (computed from its own Perron vectors, after relabelling $Q'$ to be upper labelled) is a positive multiple of $(\theta_1,\dots,\rho^2\theta_m,\dots,\theta_n)$.
 \end{lemma}
 
 \begin{proof}
-As $Q_{im}\le0$ for all $i$, the formula for $\mu_m$ changes only the entries in row and column $m$, which change sign; $m$ becomes a sink, so $Q'$ is acyclic. Let $s=s_{e_m}$, the reflection for $\ip{\,}{}_Q$; so $(sx)_m=-x_m+\sum_jQ^+_{mj}x_j$ and $(sx)_i=x_i$ for $i\ne m$. A direct computation from the definition of the Euler form gives
+As $Q_{im}\le0$ for all $i$, the formula for $\mu_m$ only changes the signs of the entries in row and column $m$. So $m$ becomes a sink, $Q'$ is acyclic, it has the underlying graph of $Q$ (so it is connected), and $A_{Q'}=A_Q$ (so it is wild). Let $s=s_{e_m}$, the reflection for $\ip{\,}{}_Q$; so $(sx)_m=-x_m+\sum_jQ^+_{mj}x_j$ and $(sx)_i=x_i$ for $i\ne m$. A direct computation from the definition of the Euler form gives
 \[
 \chi_Q(sx,sy)=\chi_{Q'}(x,y)\qquad(x,y\in\R^n):
 \]
-the terms involving $(sx)_m$ are $(sx)_m(sy)_m-(sx)_m\sum_jQ^+_{mj}y_j=-(sx)_my_m=x_my_m-\sum_jQ^+_{mj}x_jy_m$, which are the terms of $\chi_{Q'}$ involving coordinate $m$. Let $\Phi'$ be the Coxeter matrix of $Q'$ in the original labelling, characterized by $\chi_{Q'}(x,y)=-\chi_{Q'}(y,\Phi'x)$ as in Lemma~\ref{lem:coxeter}(a). Then $\chi_Q(sy,\Phi sx)=-\chi_Q(sx,sy)=-\chi_{Q'}(x,y)=\chi_{Q'}(y,\Phi'x)=\chi_Q(sy,s\Phi'x)$, so $\Phi s=s\Phi'$. So $\Phi'$ has the characteristic polynomial of $\Phi$, its spectral radius $\rho$ exceeds $1$, and $Q'$ is wild by Lemma~\ref{lem:coxeter}(d). It is connected because it has the same underlying graph as $Q$.
+the terms involving $(sx)_m$ are $(sx)_m(sy)_m-(sx)_m\sum_jQ^+_{mj}y_j=-(sx)_my_m=x_my_m-\sum_jQ^+_{mj}x_jy_m$, which are the terms of $\chi_{Q'}$ involving coordinate $m$. Let $\Phi'$ be the Coxeter matrix of $Q'$ in the original labelling, characterized by $\chi_{Q'}(x,y)=-\chi_{Q'}(y,\Phi'x)$ as in Lemma~\ref{lem:coxeter}(a). Then $\chi_Q(sy,\Phi sx)=-\chi_Q(sx,sy)=-\chi_{Q'}(x,y)=\chi_{Q'}(y,\Phi'x)=\chi_Q(sy,s\Phi'x)$, so $\Phi s=s\Phi'$, and $\Phi'$ has the characteristic polynomial of $\Phi$.
 
 The projective vectors $P'_i$ of $Q'$ satisfy $\chi_Q(sP'_i,sz)=z_i$. For $i\ne m$ this gives $sP'_i=P_i$. For $i=m$ it gives $\chi_Q(sP'_m,w)=(sw)_m=-w_m+\sum_jQ^+_{mj}w_j=\chi_Q(-P_m+\sum_jQ^+_{mj}P_j,w)$, so $sP'_m=-e_m=\Phi P_m$ by Lemma~\ref{lem:perron}(c), since $m$ has no incoming arrows. Let $p',q'$ be the Perron functionals of $Q'$. Then $p'\circ s^{-1}$ is a left eigenvector of $\Phi=s\Phi's^{-1}$ for $\rho$, hence $p'=\lambda\,p\circ s$ with $\lambda\in\R$; evaluating at $P'_i=s^{-1}P_i$ for some $i\ne m$ (possible as $n\ge2$) shows $\lambda>0$. Similarly $q'=\lambda'q\circ s$ with $\lambda'>0$. Hence, by Lemma~\ref{lem:perron}(b), $\theta'_i=\rho^2p'(P'_i)/q'(P'_i)$ equals $(\lambda/\lambda')\theta_i$ for $i\ne m$, and $(\lambda/\lambda')\rho^2\,p(\Phi P_m)/q(\Phi P_m)=(\lambda/\lambda')\rho^2\theta_m$ for $i=m$.
 \end{proof}
@@ -326,24 +341,26 @@ Let $Q$ be an axis quiver, $u\in S_Q$ and $h=\min_kf_k(u)$. For every real root 
 \end{lemma}
 
 \begin{proof}
-(a) By Theorem~\ref{thm:kac}, $v=\pm\sum_in_ie_i$ with $n_i\ge0$, so $\pm\varphi_u(v)=\sum_in_if_i(u)\ge h\sum_in_i$.
+(a) By Theorem~\ref{thm:kac}, $v=\pm\sum_in_ie_i$ with $n_i\ge0$ not all zero, so $\pm\varphi_u(v)=\sum_in_if_i(u)\ge h\sum_in_i>0$.
 
-(b) $\Phi^{-j}v$ is a real root for every $j$. If $q(v)=0$, then $\varphi_u(\Phi^{-j}v)=-\rho^{-j}p(v)\to0$ as $j\to\infty$, while by (a) $|\varphi_u(\Phi^{-j}v)|\ge h$. If $p(v)=0$, then $\varphi_u(\Phi^jv)=u\rho^{-j}q(v)\to0$, again a contradiction.
+(b) $\Phi^{-j}v$ and $\Phi^jv$ are real roots for every $j$ (Lemma~\ref{lem:coxeter}(c)). If $q(v)=0$, then $\varphi_u(\Phi^{-j}v)=-\rho^{-j}p(v)\to0$ as $j\to\infty$, while by (a) $|\varphi_u(\Phi^{-j}v)|\ge h$. If $p(v)=0$, then $\varphi_u(\Phi^jv)=u\rho^{-j}q(v)\to0$, again a contradiction.
 \end{proof}
 
 \begin{proposition}\label{prop:small}
-Let $Q$ be an axis quiver and $B$ a quiver in its mutation class. Then there are an order $\sigma$ and a certificate $(Q,r,\sigma)$ for $B$ with $\sum_{i<j}Q_{ij}^2\le T_\sigma$, with $\Phi_Q$ and $c_{U(B,\sigma)}$ having the same characteristic polynomial, and with $\sum_i|r_{a,i}|\le X(Q,U(B,\sigma))$ for every $a$.
+Let $Q$ be an axis quiver and $B$ a quiver in its mutation class. Then there are an order $\sigma$ and a certificate $(Q,r,\sigma)$ for $B$ such that $\sum_{i<j}Q_{ij}^2\le T_\sigma$, $\Phi_Q$ and $c_{U(B,\sigma)}$ have the same characteristic polynomial, and $\sum_i|r_{a,i}|\le X(Q,U(B,\sigma))$ for every $a$.
 \end{proposition}
 
 \begin{proof}
-\emph{The frame.} Let $t$ be a seed of $Q$ and $\pi$ a permutation with $B^t=B^\pi$. Let $x_1,\dots,x_n$ and $\ell$ be as in Theorem~\ref{thm:seedorder}, and put $\sigma=\pi\circ\ell$, so that $U(B^t,\ell)=U(B,\sigma)=:U$. Let $L$ be the matrix with columns $x_a$. Theorem~\ref{thm:seedorder} says $L^TU_QL=U$; so $\det L=\pm1$, and $c_U=-U^{-1}U^T=L^{-1}\Phi L$. Hence $c_U$ and $\Phi$ have the same characteristic polynomial, and Lemma~\ref{lem:trace} gives $\sum_{i<j}Q_{ij}^2\le\tr\Phi+n=T_\sigma$.
+Let $u=u_Q$ and $h$ be as in Definition~\ref{def:X}.
 
-\emph{Perron values of the $c$-vectors.} Put $p_a=p(x_a)$ and $q_a=q(x_a)$. The vector $L^{-1}y^-$ is an eigenvector of $c_U$ for $\rho^{-1}$, a simple root (Theorem~\ref{thm:ringel}, Lemma~\ref{lem:coxeter}(c)), so $L^{-1}y^-=\mu^-v^-$ for some real $\mu^-\ne0$; similarly $L^{-1}y^+=\mu^+v^+$. Then
+\emph{The frame.} Let $t$ be a seed of $Q$ and $\tau$ a permutation with $B=(B^t)^{\tau}$, that is $b_{ij}=b^t_{\tau(i)\tau(j)}$. Let $x_1,\dots,x_n$ and $\ell$ be as in Proposition~\ref{prop:seedorder}, and put $\sigma=\tau^{-1}\circ\ell$, so that $b_{\sigma(a)\sigma(b)}=b^t_{\ell(a)\ell(b)}$ and $U(B^t,\ell)=U(B,\sigma)=:U$. Let $L$ be the matrix with columns $x_a$. Proposition~\ref{prop:seedorder} says $L^TU_QL=U$; so $\det L=\pm1$, and $c_U=-U^{-1}U^T=L^{-1}\Phi L$. Hence $c_U$ and $\Phi$ have the same characteristic polynomial, and Lemma~\ref{lem:trace} gives $\sum_{i<j}Q_{ij}^2\le\tr\Phi+n=T_\sigma$.
+
+\emph{Perron values of the $c$-vectors.} Put $p_a=p(x_a)$ and $q_a=q(x_a)$. The vector $L^{-1}y^-$ is an eigenvector of $c_U$ for $\rho^{-1}$, a simple root (Remark~\ref{rem:ringel}), so $L^{-1}y^-=\xi^-v^-$ for some real $\xi^-\ne0$; similarly $L^{-1}y^+=\xi^+v^+$. Then
 \begin{gather*}
-p_a=-(L\mu^-v^-)^TU_QLe_a=-\mu^-(v^-)^TUe_a=-\mu^-\pi_a,\qquad q_a=-\mu^+\kappa_a,\\
-\gamma=(L\mu^-v^-)^TU_Q(L\mu^+v^+)=\mu^-\mu^+\varepsilon.
+p_a=-(L\xi^-v^-)^TU_QLe_a=-\xi^-(v^-)^TUe_a=-\xi^-\pi_a,\qquad q_a=-\xi^+\kappa_a,\\
+\gamma=(L\xi^-v^-)^TU_Q(L\xi^+v^+)=\xi^-\xi^+\varepsilon.
 \end{gather*}
-By Lemma~\ref{lem:perron}(d), $\varepsilon\ne0$ and $\mu^-\mu^+=\gamma/\varepsilon$. By Lemma~\ref{lem:axisroots}(b), every $p_a$ and $q_a$ is nonzero, so no coordinate of $\pi$ or $\kappa$ vanishes, and $X(Q,U)=2G\Lambda/h$. Put $M_p=\max_a|p_a|=|\mu^-|\nrm\pi_\infty$ and $M_q=\max_a|q_a|=|\mu^+|\nrm\kappa_\infty$; then $uM_pM_q=G^2$.
+By Lemma~\ref{lem:perron}(d), $\varepsilon\ne0$ and $\xi^-\xi^+=\gamma/\varepsilon$. By Lemma~\ref{lem:axisroots}(b), every $p_a$ and $q_a$ is nonzero, so no coordinate of $\pi$ or $\kappa$ vanishes, and $X(Q,U)=2G\Lambda/h$. Put $M_p=\max_a|p_a|=|\xi^-|\nrm\pi_\infty$ and $M_q=\max_a|q_a|=|\xi^+|\nrm\kappa_\infty$; then $uM_pM_q=G^2$.
 
 \emph{Shifted families.} For $j\in\Z$ put $r^{(j)}_a=\Phi^jx_a$, a real root. By Lemma~\ref{lem:perron}(a), $\varphi_u(r^{(j)}_a)=g_a(j)$ with $g_a(s)=u\rho^{-s}q_a-\rho^sp_a$ for $s\in\R$. Let $s^*\in\R$ be defined by $\rho^{2s^*}=uM_q/M_p$. By Lemma~\ref{lem:axisroots}(a),
 \[
@@ -352,7 +369,7 @@ By Lemma~\ref{lem:perron}(d), $\varepsilon\ne0$ and $\mu^-\mu^+=\gamma/\varepsil
 
 \emph{Signs.} The function $\rho^sg_a(s)=uq_a-\rho^{2s}p_a$ is strictly monotone, so $g_a$ has at most one zero $s_a$; it exists exactly when $uq_a/p_a>0$, and then $\rho^{2s_a}=uq_a/p_a$. Since $g_a(j)\ne0$ for integers $j$ (Lemma~\ref{lem:axisroots}(a)), $s_a\notin\Z$. Let $I$ be the largest open interval containing $0$ and no $s_a$. For $j\in I\cap\Z$, each $r^{(j)}_a$ has the sign of $x_a$, by Lemma~\ref{lem:axisroots}(a).
 
-\emph{Validity.} Let $j\in I\cap\Z$. Then $(Q,r^{(j)},\sigma)$ is a certificate for $B$. Indeed the $r^{(j)}_a$ are real roots; $\ip{r^{(j)}_a}{r^{(j)}_b}_Q=\ip{x_a}{x_b}_Q$ and the signs are those of the $x_a$, so condition~(2) of Theorem~\ref{thm:ST} and the order of signs are inherited from the seed $t$; $s_{\Phi^jv}=\Phi^js_v\Phi^{-j}$ gives $s_{r^{(j)}_1}\cdots s_{r^{(j)}_n}=\Phi^j\Phi\Phi^{-j}=\Phi$; and by Lemma~\ref{lem:coxeter}(a) and Corollary~\ref{cor:NZ}, $(r^{(j)}_a)^TQr^{(j)}_b=x_a^TQx_b=b^t_{\ell(a)\ell(b)}=b_{\sigma(a)\sigma(b)}$.
+\emph{Validity.} Let $j\in I\cap\Z$. Then $(Q,r^{(j)},\sigma)$ is a certificate for $B$. Indeed the $r^{(j)}_a$ are real roots; $\ip{r^{(j)}_a}{r^{(j)}_b}_Q=\ip{x_a}{x_b}_Q$ and the signs are those of the $x_a$, so condition~(2) of Theorem~\ref{thm:ST} and the order of signs are inherited from the seed $t$; $s_{\Phi^jv}=\Phi^js_v\Phi^{-j}$ gives $s_{r^{(j)}_1}\cdots s_{r^{(j)}_n}=\Phi^j\Phi\Phi^{-j}=\Phi$; and by Lemmas~\ref{lem:coxeter}(a) and~\ref{lem:NZ}, $(r^{(j)}_a)^TQr^{(j)}_b=x_a^TQx_b=b^t_{\ell(a)\ell(b)}=b_{\sigma(a)\sigma(b)}$.
 
 \emph{Choice of $j$.} Choose $j\in I\cap\Z$ nearest to $s^*$; we show $|j-s^*|\le\log_\rho\Lambda$, which gives the bound $X(Q,U)$. Note $\Lambda\ge\rho$. If $s^*\in I$, the closed segment between $0$ and $s^*$ lies in $I$ and contains $\lfloor s^*\rfloor$ or $\lceil s^*\rceil$, so $|j-s^*|<1\le\log_\rho\Lambda$. Otherwise the endpoint of $I$ on the side of $s^*$ is some $s_a$ lying between $0$ and $s^*$, and the integer of $I$ nearest to it is within distance $1$ of it; so $|j-s^*|\le1+|s_a-s^*|$. Now $\rho^{2(s_a-s^*)}=\frac{|q_a|}{M_q}\cdot\frac{M_p}{|p_a|}$, a number in $[|q_a|/M_q,\ M_p/|p_a|]$, and $|q_a|/M_q=|\kappa_a|/\nrm\kappa_\infty$, $|p_a|/M_p=|\pi_a|/\nrm\pi_\infty$. Hence $|s_a-s^*|\le\log_\rho\sqrt{\max(\nrm\kappa_\infty/|\kappa_a|,\ \nrm\pi_\infty/|\pi_a|)}$, and $|j-s^*|\le\log_\rho\Lambda$.
 \end{proof}
@@ -364,7 +381,7 @@ If $B$ is mutation-acyclic, Algorithm~\ref{alg:decide} answers \YES.
 \end{proposition}
 
 \begin{proof}
-By the first two lines we may assume $B$ connected, not acyclic and $n\ge3$. Let $Q_0$ be an acyclic quiver in the class of $B$; it is connected. If $A_{Q_0}$ is positive semidefinite, lines 3--5 answer \YES{} (Lemma~\ref{lem:psd}). Otherwise $Q_0$ is wild, and by Proposition~\ref{prop:axisexists} the class contains an axis quiver $Q$ (relabelled to be upper labelled). Proposition~\ref{prop:small} gives a certificate $(Q,r,\sigma)$ for $B$ with $|Q_{ij}|\le\sqrt{T_\sigma}\le T_\sigma\le X(B)$ and $|r_{a,i}|\le X(Q,U(B,\sigma))\le X(B)$, because $Q$ is one of the axis quivers in the definition of $X(B)$. So line 7 answers \YES.
+By the first two lines we may assume $B$ connected, not acyclic and $n\ge3$. Let $Q_0$ be a connected acyclic quiver in the mutation class of $B$. If $A_{Q_0}$ is positive semidefinite, lines 3--5 answer \YES{} (Lemma~\ref{lem:psd}). Otherwise $Q_0$ is wild, and by Proposition~\ref{prop:axisexists} the class contains an axis quiver $Q$ (relabelled to be upper labelled). Proposition~\ref{prop:small} gives a certificate $(Q,r,\sigma)$ for $B$ with $|Q_{ij}|\le\sqrt{T_\sigma}\le T_\sigma\le X(B)$ (note $T_\sigma\ge\sum_{i<j}Q_{ij}^2\ge1$) and $|r_{a,i}|\le X(Q,U(B,\sigma))\le X(B)$, because $Q$ is one of the axis quivers in the definition of $X(B)$. So line 7 answers \YES.
 \end{proof}
 
 \section{Halting}\label{sec:halt}
@@ -374,7 +391,7 @@ Algorithm~\ref{alg:decide} halts on every input, and its number of steps is boun
 \end{proposition}
 
 \begin{proof}
-The search in line 4 runs over at most $5^{n^2}$ matrices, and the certificate search over finitely many triples, each checked in finitely many steps (Lemma~\ref{lem:roottest}). It remains to see that $X(B)$ is computable. There are finitely many orders $\sigma$, and for each finitely many upper labelled $Q$ with $\sum_{i<j}Q_{ij}^2\le T_\sigma$. For each, connectivity, positive semidefiniteness of $A_Q$ (all principal minors $\ge0$) and equality of characteristic polynomials are decidable. If $Q$ is wild, $\rho$ is the largest real root of an integer polynomial, so it is a computable real algebraic number. The vectors $y^\pm$ and $v^\pm$ are solutions of linear systems over $\Q(\rho)$, and $p(e_k)$, $q(e_k)$, $\gamma$, $\pi$, $\kappa$, $\varepsilon$ lie in $\Q(\rho)$. The set $S_Q$ is the intersection of $(0,\infty)$ with the sets $\{t:f_k(t)>0\}$, each an open half-line with endpoint in $\Q(\rho)$, empty or all of $\R$, so it is decidable whether it is empty, and a point $u\in S_Q\cap\Q(\rho)$ can be computed. Signs of elements of $\Q(\rho)$ are decidable, so it is decidable whether $\varepsilon$ or a coordinate of $\pi$ or $\kappa$ vanishes. Finally $X(Q,U)$ is a real algebraic number given by an explicit expression with square roots and a positive denominator $h$, so an integer upper bound for it is computable. All these computations depend only on the finitely many pairs $(Q,U_\sigma)$, which are determined by $n$ and the entries of $B$; maximizing over the finitely many quivers with given $n$ and $\beta$ gives the computable bound.
+The search in line 4 runs over at most $5^{n(n-1)/2}$ skew-symmetric matrices, and the certificate search over finitely many triples, each checked in finitely many steps (Lemma~\ref{lem:roottest}). It remains to see that $X(B)$ is computable. There are finitely many orders $\sigma$, and for each finitely many upper labelled $Q$ with $\sum_{i<j}Q_{ij}^2\le T_\sigma$. For each, connectivity, positive semidefiniteness of $A_Q$ (all principal minors $\ge0$) and equality of characteristic polynomials are decidable. If $Q$ is wild, $\rho$ is the largest real root of the characteristic polynomial of $\Phi_Q$ (Theorem~\ref{thm:ringel}), a computable real algebraic number. The vectors $y^\pm$ and $v^\pm$ are solutions of linear systems over $\Q(\rho)$, and $p(e_k)$, $q(e_k)$, $\gamma$, $\pi$, $\kappa$, $\varepsilon$ lie in $\Q(\rho)$. The set $S_Q$ is the intersection of $(0,\infty)$ with the sets $\{t:f_k(t)>0\}$, each an open half-line with endpoint in $\Q(\rho)$, empty or all of $\R$; so it is decidable whether $S_Q$ is empty, and if not, a point $u_Q\in S_Q\cap\Q(\rho)$ is given by a fixed rule (the midpoint of $S_Q$ if it is bounded, and its left endpoint plus $1$ otherwise). Signs of elements of $\Q(\rho)$ are decidable, so it is decidable whether $\varepsilon$ or a coordinate of $\pi$ or $\kappa$ vanishes. Finally $X(Q,U)$ is a real algebraic number given by an explicit expression with square roots and a positive denominator $h$, so an integer upper bound for it is computable. All these computations depend only on the finitely many pairs $(Q,U_\sigma)$, which are determined by $n$ and the entries of $B$; maximizing over the finitely many quivers with given $n$ and $\beta$ gives the computable bound.
 \end{proof}
 
 Theorem~\ref{thm:main} follows from Propositions~\ref{prop:sound}, \ref{prop:complete} and~\ref{prop:halt}.
@@ -382,14 +399,13 @@ Theorem~\ref{thm:main} follows from Propositions~\ref{prop:sound}, \ref{prop:com
 \section{Remarks}
 
 \begin{enumerate}[label=(\arabic*)]
-\item \emph{What is new compared with \code{writeup/acyclicity.tex}.} There, completeness uses the Coxeter axis through descents and walks in arbitrary chambers (Tits cone, Dyer's theorem, sections of the transjective component), and the halting bound is made explicit with Liouville-type separation bounds. Here only the fundamental chamber of an axis quiver is used, the only Coxeter-group input is Kac's theorem, and the bound is left implicit. Theorem~\ref{thm:arrow} is Theorem~1 of \code{docs/combinatorial-M/PROOF.md}; Lemma~\ref{lem:window} is the case of the projective section of Theorem~2 there.
-\item \emph{Lean.} The ingredients are formalized in \code{lean/} modulo \code{speyerThomas}: Theorem~\ref{thm:seedorder} (\code{seedOrder}), Theorem~\ref{thm:ringel} (\code{spectralData\_nonempty}), Theorem~\ref{thm:kac} (\code{Kac.lean}), Lemma~\ref{lem:trace} (\code{sum\_sq\_le\_trace}), Theorem~\ref{thm:arrow} (\code{arrow\_ineq}), Lemma~\ref{lem:reflect} and Proposition~\ref{prop:axisexists} (\code{source\_step}, \code{slopeRef\_exists}), Lemma~\ref{lem:window} (\code{axis\_of\_window}, \code{phi\_simple\_pos}), Lemma~\ref{lem:axisroots} (\code{std\_sign}, \code{std\_nonvanishing}). The formalized decision procedure (\code{decideMA'}, \code{DecideExp.lean}) uses the closed-form bound instead of $X(B)$; the bound $X(Q,U)$ and Proposition~\ref{prop:small} as stated here are not formalized.
-\item \emph{Numerical checks.} \code{docs/simple-proof/check\_lemmas.py} tests Theorem~\ref{thm:arrow}, Lemma~\ref{lem:reflect}, Lemma~\ref{lem:window}, Theorem~\ref{thm:seedorder} and Proposition~\ref{prop:small} (validity of the certificate $r^{(j)}$ and the bound $X(Q,U)$) on random wild quivers of ranks $3$ to $5$ and about $2800$ seeds, without failures. This is evidence for the absence of sign or convention errors, not part of the proof.
+\item \emph{What is new compared with \code{writeup/acyclicity.tex}.} There, completeness uses the Coxeter axis through descents and walks in arbitrary chambers (Tits cone, Dyer's theorem, sections of the transjective component), and the halting bound is made explicit with Liouville-type separation bounds. Here only the fundamental chamber of an axis quiver is used, the only Coxeter-group input is Kac's theorem, and the bound is left implicit. Theorem~\ref{thm:arrow} is Theorem~1 of \code{docs/combinatorial-M/PROOF.md}; Lemma~\ref{lem:window} is the case of the projective section of Theorem~2 there. The proof of Proposition~\ref{prop:seedorder} follows the Lean proof (\code{SeedOrder.lean}, \code{IgusaSchiffler.lean}); it replaces the exceptional-sequence arguments of \cite{ST} and Igusa--Schiffler.
+\item \emph{Lean.} The ingredients are formalized in \code{lean/} modulo \code{speyerThomas}: Lemma~\ref{lem:NZ} (\code{exchange\_eq\_cT\_mul\_mul\_c}, \code{NZ.lean}), Proposition~\ref{prop:seedorder} (\code{seedOrder}), Theorem~\ref{thm:ringel} (\code{spectralData\_nonempty}), Theorem~\ref{thm:kac} (\code{Kac.lean}), Lemma~\ref{lem:trace} (\code{sum\_sq\_le\_trace}), Theorem~\ref{thm:arrow} (\code{arrow\_ineq}), Lemma~\ref{lem:reflect} and Proposition~\ref{prop:axisexists} (\code{source\_step}, \code{slopeRef\_exists}), Lemma~\ref{lem:window} (\code{axis\_of\_window}, \code{phi\_simple\_pos}), Lemma~\ref{lem:axisroots} (\code{std\_sign}, \code{std\_nonvanishing}). The formalized decision procedure (\code{decideMA'}, \code{DecideExp.lean}) uses a closed-form bound instead of $X(B)$; the bound $X(Q,U)$ and Proposition~\ref{prop:small} as stated here are not formalized.
+\item \emph{Numerical checks.} \code{docs/simple-proof/check\_lemmas.py} tests Theorem~\ref{thm:arrow}, Lemma~\ref{lem:reflect}, Lemma~\ref{lem:window}, Proposition~\ref{prop:seedorder} and Proposition~\ref{prop:small} (validity of the certificate $r^{(j)}$ and the bound $X(Q,U)$) on random wild quivers of ranks $3$ to $5$ and about $2800$ seeds, without failures. An independent check covered all valid orders of $521$ seeds and three values of $u$ in $S_Q$. This is evidence against sign or convention errors, not part of the proof.
 \end{enumerate}
 
 \begin{thebibliography}{NZ}
 \bibitem[AC]{AC} Research notes, \emph{Deciding mutation-acyclicity of quivers via the Coxeter axis}, \code{writeup/acyclicity.tex} (2026).
-\bibitem[IS]{IS} K.~Igusa, R.~Schiffler, \emph{Exceptional sequences and clusters}, J.\ Algebra \textbf{323} (2010); arXiv:0901.2590.
 \bibitem[Kac]{Kac} V.~G.~Kac, \emph{Infinite dimensional Lie algebras}, 3rd ed., Cambridge University Press, 1990.
 \bibitem[NZ]{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ \textbf{565} (2012); arXiv:1101.3736.
 \bibitem[Ri94]{Ri94} C.~M.~Ringel, \emph{The spectral radius of the Coxeter transformations for a generalized Cartan matrix}, Math.\ Ann.\ \textbf{300} (1994).

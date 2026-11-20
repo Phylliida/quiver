@@ -116,3 +116,17 @@ Next: numeric checks of L6, L8, L10, seed-order unitriangularity, L12 pipeline (
 - writeup/simple-decidability.tex + PDF (9 pp) compiled cleanly; proofread once (notation clashes
   q/Q, p_i/P_i, r/θ fixed; Lemma 5.1 conclusion; degenerate-case remark). Reviewer subagent
   launched (adversarial, no edits). Committing draft.
+- Review results (subagent): Sections 5–6 correct; issues: (1) root test can loop on non-roots
+  (fix: stop at a negative coordinate); (2) Thm 2.4/Cor 2.5 circular, citations need combining →
+  plan: prove NZ (sign-coherence ⇒ μ_k(B)=FᵀBF, C'=CF) and seed orders via Q̂=[[Q,wI],[−wI,0]]
+  (det A_Q̂ = 2^n det(A_Q − w²/2 I) ≠ 0) + Lemma 2.1(d) converse (nondegenerate) + induced order;
+  so only ST+Kac+Ringel cited; (3) Ringel positivity in std basis not stated by Ringel → honest
+  remark + Lean; (4) put ST convention check in note (c-vectors of μ_1 Q: s1e2..s1en,−e1);
+  (5) fix u choice; (6) drop Lemma 2.1(d) old, A_{Q'}=A_Q; (7) notation: π→τ perm, flows F_kl,
+  Z^in/out, H=ρN+Nᵀ, ν_i, ξ^±, arrows α; (8) small: trace lemma detail, mutation class up to
+  relabelling, isolated-vertex sentence, 5^{n(n-1)/2}. Rewriting tex fully.
+- Revised note (10 pp) after review: root test stops at negative coordinate; NZ lemma proved
+  (C'=CF, μ_k(B)=FᵀBF); seed orders proved via Q̂ + Lemma 2.1(d) + induced order (IS citation
+  dropped); conventions remark with μ_1 check; Ringel remark honest (positivity in std basis:
+  [AC]+Lean); u_Q fixed rule; notation clashes fixed. docs/simple-proof/check_seedorder.py:
+  150/150 for NZ induction and Q̂ seed orders. Compiles clean. Committed.
