@@ -196,3 +196,26 @@ names), correspondence table. Don't touch docs/st-formalization or docs/papers (
   building the box (5^9 for n=3) — BFS cross-check restricted to n=2. Writeup rewritten to follow
   Lean (Algorithm = decideSimpleC with XN≤ closed form, Lean's root test, SmallData, cited
   estimates Thm 5.13 with Lean names, correspondence table; 157 Lean names verified to exist).
+- 2026-11-19: user: note must use identical stuff from Lean (cited theorems may be givens without
+  proof). Edits: (a) Lemma 5.5/Prop 5.6 → Lean's frameP + ratY_transport + upper_of_sorted +
+  potY_step; (b) Thm 5.13 → literal statements of std_chamber, std_height, K_le, K_ge + constants,
+  positivity, etaW_delta_le; (c) wild = Lean IsWild (spectral) + isWild_of_not_psd, wild_deg3 as in
+  Lean; (d) Lemma 2.1(d) → igusaSchiffler_nondeg form; (e) seed orders/bigQ det as Lean;
+  (f) ρ bound via abs_eig_le + cox_rowsum_le; (g) PSD case via exists_acyclic_seed,
+  BoxReach.of_all, IsPSD; (h) Prop 5.8 conventions (π, σ = π∘σ0); (i) Ringel = SpectralData fields.
+  - read: frameP B 1 = columns = c-vectors of seed μ_0 rotated (= s_{e0}∘rot); ratY_transport proof
+    (coxeter_conj_of_gram, rho_eq_of_coxPoly_eq, left_eig_eq_smul_ellP/M, positivity); slopeRef via
+    Archimedean K (no explicit ρ^{2n(n-1)}); IsWild preserved via isWild_of_coxPoly_eq;
+    tu(j,k)=uval(Φ^j P_k); axis_of_window gives u1 = midpoint, generic + level condition;
+    phi_simple_ends uses wild_deg3 + connectivity for strictness; phi_simple_pos convex combination.
+  - all Lean details gathered (arrow via max ratio T & (1+T)²ρb² ≤ T(1+ρ)²; IS via reflProd_sub_one
+    so V invertible; seedOrder (i),(ii),(iv),(v) used, (iii) generation unused; cited givens: ST,
+    Kac, Ringel spectralData_nonempty, isWild_of_not_psd, std_chamber/std_height/K_le/K_ge).
+    Writing the full note now (bash heredoc), then name-check + compile.
+- 2026-11-19: note rewritten so every proof is the proof of the cited Lean declaration (12 pp):
+  Lemma 2.1 = mul_reflProd_simple/coxeter_preserves/coxeter_conj_of_gram/igusaSchiffler_nondeg;
+  seed orders = seedGram+seedOrder; wild = spectral + isWild_of_not_psd (given) + wild_deg3;
+  arrow via max ratio T; slope refs = ratY_transport/frameP/source_step/potY_step/slopeRef_aux;
+  window = axis_of_window/phi_wall/phi_simple_pos; shift_cert via theoremA_core; closed bound
+  with explicit real constants; estimates (std_chamber, std_height, K_le, K_ge) stated as givens.
+  Givens: ST (axiom), Kac, Ringel, isWild_of_not_psd, estimates. 225 Lean names verified.
