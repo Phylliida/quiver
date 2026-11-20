@@ -14,5 +14,9 @@ Queue:
    FZ IV) needs sign-coherence of c-vectors for patterns started at EVERY seed of the classes of
    B⁰ and −B⁰ (SCBoth); Lean has it only for the acyclic initial seed (ST). Phase I (M1–M7,
    ~2.2–3k lines): FK from SCBoth. Phase II (prove SCBoth, DWZ/GHKK/categorical): ≥20k lines.
-   → decision needed from user (swap FK for a sign-coherence axiom / Phase II / Route B / stop).
+   → user chose Phase I + Phase II.
+2. [running] Phase I M1: FK/Defs.lean, FK/RootNZ.lean.
+3. [queued] Phase II scoping blueprint (prove SCMutAcyclic). Then Phase I M2..M6, M7 swap after Phase II.
 - 2026-11-20: user: 'I don't mind using the existing proof from the literature, no need to avoid the axiom' → told blueprint agent: Route A only (formalize the literature proof of FK 6.3(e)/FZ IV Conj 7.12; any source, cheapest on top of current Lean), skip Route B.
+- 2026-11-20: user chose 'Phase I + Phase II' (full removal). Phase I M1 launched now; Phase II scoping blueprint
+  to be launched when an agent slot frees (adjacent-descent Lean agent running; max two agents).
