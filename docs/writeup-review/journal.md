@@ -67,3 +67,8 @@ from them, review against it, iterate a few times.
   chain row honest (sketch here, Lean complete relative to cluster axioms); AxisWalk tries n+1 s;
   Lean-name note; why keep long proof of M; renames B→F in proof of M, δ→d in Prop lowerbound.
   Not done: provenance consolidated into one appendix; S overload; λ for orders (noted in table).
+- Reader 3 (round-3 version): sum 26/36 (from 18 at round 0). Round 4 fixes: rank-5 ground truth
+  qualified (abstract + §10), Select loops over the 2n+1 grid, cap wording in algorithms table,
+  E3 explained for theoremB', Thm B status sentence, UG "proved r≤2; r=3 unaudited", lowerbound
+  mutation-distance claim marked unproved, "minimal ratio" defined, "Alexander" → Coxeter-polynomial.
+  Scores in scores.md. Remaining items listed there.
