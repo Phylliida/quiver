@@ -179,3 +179,20 @@ Sturm/sign determination; large).
   clusterModel_exists), new theorems use only speyerThomas. New check docs/simple-proof/check_st_if.py:
   'if' direction of the ST axiom vs BFS over seeds: A3 14/14, Ã2 28/28, wild(2,2) 16/16,
   wild(3,1,1) 12/12, A4 42/42, wild rank4 45/45; no seed violates the conditions.
+
+# Task (2026-11-19, while ST blueprint agent runs): exact Python + writeup = Lean
+User: "make a .py file that uses exactly the algorithm from this minimal writeup/lean proof, and
+make sure the writeup corresponds exactly to the lean proof". Plan: mutation_acyclic_simple.py =
+literal decideSimpleC (reach, certSearch, Certificate.check with Lean's rootDescent (fuel=height,
+first i), XNall closed form); cross-check vs Lean #eval (XNall values, root test, check, certSearch,
+reach). Then rewrite simple-decidability.tex to match Lean: Algorithm = decideSimple/decideSimpleC
+(BFS box max(β,2) + certSearch max(X,2)), root test as Lean, X in adjugate form, integer window,
+candidates |Q|≤wT, glue components, arrow-ineq equality via weighted degree ≥3, seed orders via
+Lean's bigQ argument, closed bound section (std_chamber, std_height, K_le, K_ge cited with Lean
+names), correspondence table. Don't touch docs/st-formalization or docs/papers (agent's area).
+- DONE: mutation_acyclic_simple.py (exact decideSimpleC transcription); crosscheck_simple.py vs Lean
+  #eval: ALL MATCH in 26 s (XNall 7 pairs, 360 root tests, 120 checks, certSearch 1 ×5, BFS rounds
+  n=2, decideSimpleC Mat 0). First run took >28 min: Lean's bfsStep decides `M ∈ matBox n K` by
+  building the box (5^9 for n=3) — BFS cross-check restricted to n=2. Writeup rewritten to follow
+  Lean (Algorithm = decideSimpleC with XN≤ closed form, Lean's root test, SmallData, cited
+  estimates Thm 5.13 with Lean names, correspondence table; 157 Lean names verified to exist).
