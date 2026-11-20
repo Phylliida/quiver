@@ -28,7 +28,9 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
    L4.18 only uses κ=1), lmut/rmut_adj and block versions for M6.
 7. [done] M5: ST/Noncrossing.lean (633): baseNC, gram_unitri, conditions (statements = blueprint),
    linear independence exports for M12b, sorting/positives-first, NC API.
-8. [running] M6: noncrossing mutation ncMut, [ST L4.18] (noncrossing preserved), classes mutate like c-vectors.
+8. [done] M6: ST/CanMutate.lean (824): passSet/ncMut/cmut = blueprint; IsNoncrossing.ncMut ([ST L4.18], no
+   hskew/hup needed), cls_ncMut, isRealRoot_ncMut, passSet table, descent exports.
+9. [running] M7: the "only if" half (speyerThomas_onlyIf).
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -43,3 +45,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-19: M3 verified (build clean, statements = blueprint, std axioms) and committed; M4 launched.
 - 2026-11-20: M4 verified (build clean, spec = blueprint, std axioms) and committed; M5 launched.
 - 2026-11-20: M5 verified and committed; M6 launched.
+- 2026-11-20: M6 verified and committed; M7 launched.

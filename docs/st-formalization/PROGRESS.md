@@ -715,3 +715,126 @@ ext(X,Y)))`.
   dimension vectors in an exceptional order; entries above the diagonal are `hom - ext` by
   `transpose_colMat_mul_mul_apply` + `euler`. Lemma 0: `hom_eq_zero_or_ext_eq_zero_of_pos_neg`,
   `dimv_ne`. Strictness in Theorem 1: `add_smul_ne_self`, `add_smul_ne_neg`.
+
+---
+
+## M6 — noncrossing mutation, [ST, L 4.18] (`CanMutate`), class rule (2026-11-20, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/CanMutate.lean` (824 lines). Imports
+`QuiverMutation.ST.Noncrossing` only. **Downstream should `import QuiverMutation.ST.CanMutate`.**
+Journal: `M6-journal.md`. Checked against [ST] main.tex L 4.18 (l. 852–918), L 6.1, L 6.3.
+
+Acceptance: `lake build QuiverMutation.ST.CanMutate` succeeds with no warnings from `ST/`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `Lean.collectAxioms` on all 49 declarations of the file:
+only `propext`, `Classical.choice`, `Quot.sound`. `Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`,
+`Certificate`, `SeedOrder`, `IgusaSchiffler` are not in the import closure
+(`Environment.getModuleIdx?`). **Case 3b is done** (mirrored, no duality), so M6 is complete.
+
+### Definitions (final)
+```lean
+noncomputable def passSet (V : Fin n → SRep k B0) (i : Fin n) : Finset (Fin n) :=   -- open Classical
+  Finset.univ.filter fun j => j ≠ i ∧
+    if (V i).s = 0 then (V i).ext (V j) 1 ≠ 0 else (V j).ext (V i) 1 ≠ 0
+noncomputable def ncMut (V : Fin n → SRep k B0) (i : Fin n) : Fin n → SRep k B0 :=   -- = blueprint
+  fun j => if j = i then ⟨(V i).X, if (V i).s = 0 then -1 else 0⟩
+           else if j ∈ passSet V i then
+             (if (V i).s = 0 then lmutD (V i) (V j) else rmutD (V j) (V i))
+           else V j
+def cmut (B0 : Mat n) (i : Fin n) (c : Fin n → Vec n) : Fin n → Vec n := fun j =>   -- = blueprint
+  if j = i then -c i
+  else c j + pos ((if Nonneg (c i) then 1 else -1) * (c i ⬝ᵥ (B0 *ᵥ c j))) • c i
+```
+`passSet` contains the explicit `j ≠ i`, so `i ∉ passSet V i` holds without hypotheses
+(`self_not_mem_passSet`, `ne_of_mem_passSet`).
+
+### Main theorems (final statements)
+```lean
+theorem IsNoncrossing.ncMut (hV : IsNoncrossing V) (i : Fin n) : IsNoncrossing (ncMut V i)
+theorem IsNoncrossing.cls_ncMut (hskew : IsSkew B0) (hup : UpperLabelled B0) (hV : IsNoncrossing V)
+    (i : Fin n) : (fun j => (ncMut V i j).cls) = cmut B0 i (fun j => (V j).cls)          -- = blueprint
+theorem IsNoncrossing.isRealRoot_ncMut (hskew) (hup) (hV) (hroot : ∀ a, IsRealRoot (cartan B0) (V a).cls)
+    (i : Fin n) : ∀ a, IsRealRoot (cartan B0) (ncMut V i a).cls
+theorem IsNoncrossing.cls_ncMut_self (hV) (i) : (ncMut V i i).cls = -(V i).cls
+theorem IsNoncrossing.cls_ncMut_of_ne_pos (hskew) (hup) (hV) (hi : (V i).s = 0) (hji : j ≠ i) :
+    (ncMut V i j).cls = (V j).cls + ((V i).ext (V j) 1 : ℤ) • (V i).cls
+theorem IsNoncrossing.cls_ncMut_of_ne_neg (hskew) (hup) (hV) (hi : (V i).s = -1) (hji : j ≠ i) :
+    (ncMut V i j).cls = (V j).cls + ((V j).ext (V i) 1 : ℤ) • (V i).cls
+theorem IsNoncrossing.pos_omega_pos (hskew) (hup) (hV) (hi : (V i).s = 0) (hji : j ≠ i) :
+    pos ((if Nonneg (V i).cls then 1 else -1) * bil B0 (V i).cls (V j).cls) = ((V i).ext (V j) 1 : ℤ)
+theorem IsNoncrossing.pos_omega_neg (…) (hi : (V i).s = -1) (hji) : … = ((V j).ext (V i) 1 : ℤ)
+```
+(`cmut`'s `c i ⬝ᵥ (B0 *ᵥ c j)` is `bil B0 (c i) (c j)` by `change`/`rfl`.)
+
+### Interface for descent.md §5 / M12b
+* `@[simp] ncMut_self : ncMut V i i = ⟨(V i).X, if (V i).s = 0 then -1 else 0⟩`;
+  `ncMut_self_of_pos (hi : s = 0) : … = (V i).shift (-1)`, `ncMut_self_of_neg (hi : s = -1) : … =
+  (V i).shift 1`.
+* `@[simp] ncMut_of_not_mem (hji : j ≠ i) (h : j ∉ passSet V i) : ncMut V i j = V j`;
+  `ncMut_of_mem`, `ncMut_of_mem_pos (hi : (V i).s = 0) (h : j ∈ passSet V i) : … = lmutD (V i) (V j)`,
+  `ncMut_of_mem_neg (hi : (V i).s ≠ 0) h : … = rmutD (V j) (V i)`.
+* `mem_passSet_of_pos (hi : s = 0) : j ∈ passSet V i ↔ j ≠ i ∧ (V i).ext (V j) 1 ≠ 0`,
+  `mem_passSet_of_neg (hi : s ≠ 0) : … ↔ j ≠ i ∧ (V j).ext (V i) 1 ≠ 0`.
+* The table (descent.md §2):
+  `IsNoncrossing.mem_passSet_pos_pos hV (hk : (V k).s = 0) (hj : (V j).s = 0) : j ∈ passSet V k ↔ extDim1 (V k).X (V j).X ≠ 0`,
+  `mem_passSet_pos_neg (hk : s = 0) (hj : s = -1) : … ↔ homDim (V k).X (V j).X ≠ 0`,
+  `IsNoncrossing.mem_passSet_neg_neg hV (hk : s = -1) (hj : s = -1) : … ↔ extDim1 (V j).X (V k).X ≠ 0`,
+  `mem_passSet_neg_pos (hk : s = -1) (hj : s = 0) : … ↔ homDim (V j).X (V k).X ≠ 0`
+  (the opposite-sign ones need no `hV`).
+* Pair hypothesis for M4 lemmas: `IsNoncrossing.pair_of_ext_ne_zero hV (hab : a ≠ b) (h : (V a).ext
+  (V b) r ≠ 0) : IsExc (V a).X ∧ IsExc (V b).X ∧ ∀ r, (V b).ext (V a) r = 0`.
+* Ordering: `precArrow E u v` (`u ≠ v ∧ (hom ≠ 0 ∨ ext ≠ 0)`), the generic
+  `exists_isExcSeq_sep (hτ : IsExcSeq (E ∘ τ)) S T (hST : ∀ s t, S s → T t → ¬ ReflTransGen (precArrow E) t s) :
+  ∃ σ, IsExcSeq (E ∘ σ) ∧ ∀ s t, S s → T t → σ.symm s < σ.symm t`, `IsNoncrossing.exists_order_pos/neg`,
+  `IsNoncrossing.homExt_acyclic` (Hom-Ext quiver of the family indexed by `Fin n`),
+  `s_eq_neg_one_of_prec/rtg`, `homExtArrow_of_prec`, `rtg_homExt_of_rtg`.
+* Exceptional orders of the mutated family: `IsNoncrossing.exists_isExcSeq_ncMut_pos/neg`; shifts
+  `ncMut_s_pos/neg`; vanishing `ext_ncMut_pos/neg (hab : a ≠ b) (hr : r = 0 ∨ r = -1)`.
+
+### Deviations from the blueprint's M6
+* `IsNoncrossing.ncMut` takes **no `hskew`/`hup`** (they are not used: the noncrossing check is pure
+  dimension chasing). `cls_ncMut` keeps them (class formulas go through `euler`).
+* Ordering lemma: instead of topologically sorting "forced order + `J_2^- < J_3`", a generic
+  separation lemma `exists_isExcSeq_sep` with potential `[reachable from T]·m + position` (M5's
+  advice, simplified: no sign term is needed). For case 3a, `T = J_3` is taken as "`l ≠ i`,
+  `l ∉ J_2`, `Ext^•(V i, V l) ≠ 0`", which is exactly what the block argument needs; the proof
+  derives `V l = (N, -1)`, `ext(X_i, N) ≠ 0` from it. Only `J_2 < J_3` is arranged; `J_1 < i < J_2` is
+  automatic in every exceptional order.
+* Size: 824 lines (blueprint 2.0–3.0k). [ST]'s case analysis (3a/3b × positive/negative partner ×
+  mono/epi) collapses because M4's lemmas are uniform in the module case and need no relative
+  positions: each of the 8 pair cases (`a, b ∈ {i} ∪ J ∪ rest`) is one M4 lemma or a shift computation.
+* Classes: besides `cls_ncMut`, the sharper `[V'_j] = [V_j] + dim Ext¹ · [V_i]` (`cls_ncMut_of_ne_*`)
+  holds for **all** `j ≠ i` (the coefficient is `0` off `J`), and `[ε ω(c_i, c_j)]₊` equals the same
+  `dim Ext¹` (`pos_omega_*`): `ε ω = e − d` with `e = dim Ext¹`, `d ≥ 0`, and `e ≠ 0 → d = 0`
+  (by the pair condition, resp. [ST, L 4.1]).
+* **[ST] remarks** (no new errors beyond those already recorded): (i) "we can order `J_2^-` before
+  `J_3`" needs more than excluding chains `J_3 ⇝ J_2^-` (one must still extend the order; done by the
+  potential); (ii) terms with no `Ext` to `V_i` inside the braided block, and terms in none of
+  `J_1, J_2, J_3`, are not mentioned in the case analysis; both are covered by `lmutD_eq_self` and the
+  `κ = 1` form of L 4.7 (`*_of_one`), which needs no position information; (iii) the typo
+  `A_1 ∈ J_2^-` → `A_m ∈ J_2^-` (M5). The literal [ST, L 4.7] is false for `κ ≠ 1` (M4), but L 4.18
+  only uses `κ = 1`, as M4 predicted.
+
+### Notes for M7
+* Induction step of `exists_noncrossing_of_seed`: with `V` for `seedOf B0 ks`, take `ncMut V k`;
+  use `hV.ncMut k`, `hV.isRealRoot_ncMut hskew hup hroot k`, and
+  `congrFun (hV.cls_ncMut hskew hup k) a` together with M7's `cvec_mutate_eq_cmut` (rewrite
+  `t.cvec = fun a => (V a).cls` by `funext`). Sign-coherence for `cvec_mutate_eq_cmut`:
+  `SRep.cls_nonneg_or_nonpos`. `seedOf_append_singleton` is in `Prelim`.
+* `cmut`'s sign is `if Nonneg (c i) then 1 else -1`. The seed-side rule is `cvec_mutate_ne`
+  (`SeedOrder.lean` l. 44, not importable; a 10-line copy from `Seeds.lean` definitions): `Nonneg c_k →
+  c'_j = c_j + [b_kj]₊ c_k` and `Nonpos c_k → c'_j = c_j + [-b_kj]₊ c_k`. In the `Nonpos` branch the
+  `cmut` sign is `-1` only if `c_k ≠ 0` (`IsNoncrossing.cls_ne_zero`), and `b_kj = c_k ⬝ᵥ (B0 *ᵥ c_j)`
+  needs `B = Cᵀ B0 C` (an entry computation).
+
+### Notes for M12b
+* `J(k) = passSet V k`; the table lemmas above; `(ncMut V k) j = lmutD (V k) (V j)` resp.
+  `rmutD (V j) (V k)` on `J(k)`; the pair hypothesis for `lmutD_spec`/`rmutD_spec` is
+  `hV.pair_of_ext_ne_zero (ne_of_mem_passSet hj).symm ((mem_passSet_of_pos hk).1 hj).2` (positive `k`)
+  resp. `hV.pair_of_ext_ne_zero (ne_of_mem_passSet hj) ((mem_passSet_of_neg hk').1 hj).2`.
+* Classes for Lemma 5 / strictness: `cls_ncMut_self`, `cls_ncMut_of_ne_pos/neg` (`c_j + h c_k`, with
+  `h` a `SRep.ext` that `SRep.ext_eq_homDim`/`ext_eq_extDim1 (by omega)` turns into `hom`/`ext`; for
+  `j ∈ J(k)`, `h ≠ 0` is the membership itself). Shift of the new term: `hV.ncMut k` plus
+  `IsNoncrossing.nonneg_cls_iff`.
+* Corollary 2 induction: `hV.ncMut k` and `hV.isRealRoot_ncMut hskew hup hroot k`.
+* **Pitfall:** inside `namespace IsNoncrossing` (or after `open IsNoncrossing`), `ncMut V i` means the
+  theorem `IsNoncrossing.ncMut`; write `ST.ncMut V i`.
