@@ -49,3 +49,19 @@ New leaf file `lean/QuiverMutation/DecideCost.lean` (imports DecideExp; no upstr
   identity matrix n² per reflection product, BFS per-pair 15n² (copy of S); cc bound now 64q⁴X.
   lake build OK, no warnings in DecideCost, no sorry. Axioms: decideC_correct = speyerThomas;
   decideC_cost, val_decideC = none (Lean's three only). README row added. Committing.
+- 2026-11-19 (later): user asked for a Python file that acts identically to the Lean.
+  Plan: `mutation_acyclic_bounded_lean.py` = literal transcription of DecideCost.lean returning
+  (val, cost): same loops (all B0 ∈ matBox, all r ∈ matBox, all perms, full scans), same ticks.
+  Exact shortcuts only: BFS stops at the fixed point and adds the remaining rounds' (identical)
+  cost; optional small X. Cross-check: Lean #eval of the same components with small X on
+  n = 1, 2 must give identical (val, cost).
+- Python transcription written; matches Lean #eval of decideCX (decideC with box X) exactly on
+  n = 0 (X = 0, 1) and n = 1 (X = 0, 1, 2). Full decideCX at n = 2 does not finish in Lean:
+  Finset.union keeps the new (deeper) closure representatives, so after 626 BFS rounds matrix
+  entries are 626-deep closures (exponential). Workaround: compare components at n = 2
+  (certSearchC per quiver, iterC for a few rounds) instead.
+- Rank-2 component check: certSearchC (X = 0, 1; five quivers) and iterC rounds 0–3 (three
+  quivers) give identical (val, cost) in Lean #eval and Python. Composition check: Python total
+  for b1, X = 1 is 3149 + (146 + 625·340) + 2·(4 + 4924476) = 10064755 = decide_c output.
+  Harness files in docs/decide-cost-crosscheck/ (run leanfaith*.lean with `lake env lean` from
+  lean/, pyfaith*.py with python3). Committed.
