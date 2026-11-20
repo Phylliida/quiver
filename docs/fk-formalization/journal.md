@@ -32,3 +32,6 @@ Queue:
 - M2 committed 70521a0; M3 agent launched. Dependency check: theoremA does not import tu_arrow; AStep.isUnitri no; exists_astep_of_pos, prop_descent, adj_descent_correct, theoremBp, axis_chamber all use tu_arrow (arrow form of Thm M).
 - M3 agent done (Duality.lean 196 lines). Verifying.
 - M3 verified (68 FK constants standard axioms). Committing; launching M4.
+- M3 committed b020dba; M4 agent launched (FK/Transition.lean). Phase II scoping still running.
+- M4 agent done (Transition.lean 132 lines). Verifying.
+- M4 verified (87 FK constants incl internal, standard axioms; closure clean). Committing; launching M5.

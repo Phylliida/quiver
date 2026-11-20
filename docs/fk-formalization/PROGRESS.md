@@ -503,3 +503,151 @@ milestones.
   `mutate k R` (`hsc.mutate k`, `mutate_isSkew hR`), then `gvec_transition` at that root, and
   rewrite `mutate k (mutate k R) = R` (`mutate_mutate`, simp). The orientation was checked
   numerically in M1: `backFrom gMut R (k :: p) v = gMut (mutate k R) k (backFrom gMut (mutate k R) p v)`.
+
+---
+
+## M4: Conj 7.12 for `G`-matrices, (♠), and the consumer (done 2026-11-20)
+
+### Files
+
+| File | Lines | Imports |
+|---|---|---|
+| `lean/QuiverMutation/FK/Transition.lean` | 132 | `QuiverMutation.FK.Duality` only |
+
+Not added to `QuiverMutation.lean` (that happens at M7). Journal: `M4-journal.md`. No other Lean file
+was edited. The blueprint estimated 200–300 lines. M3's unpacked forms (`cmat_cons_mutate`,
+`gmat_row_sign`) left almost nothing to do.
+
+### Actual statements (namespace `QuiverMutation.FK`, `variable {n : ℕ} {R : Mat n}`)
+
+The four blueprint theorems, with the planned statements (`B0` is an implicit binder):
+```lean
+theorem gmat_cons_mutate (hR : IsSkew R) (hsc : SCBoth R) (k : Fin n) (q : List (Fin n)) :
+    gmat (mutate k R) (k :: q) = (leftE (sgnCol (oppC R q) k) k R)ᵀ * gmat R q
+/-- [FZ IV, Conj 7.12] for `G`-matrices = [NZ, Prop 4.2(v)]. -/
+theorem gvec_transition (hR : IsSkew R) (hsc : SCBoth R) (k : Fin n) (q : List (Fin n))
+    (l : Fin n) :
+    (fun i => gmat (mutate k R) (k :: q) i l) = gMut R k (fun i => gmat R q i l)
+/-- (♠). -/
+theorem backFrom_gMut_simple (hR : IsSkew R) (hsc : SCBoth R) (p : List (Fin n)) (l : Fin n) :
+    backFrom gMut R p (simple l) = fun i => gmat R p i l
+theorem backFrom_neg_round_of_SC {B0 : Mat n} (hsc : SCBoth B0) (hskew : IsSkew B0)
+    (hup : UpperLabelled B0) (ks : List (Fin n)) (l : Fin n) :
+    backFrom gMut (-B0) (srcRound n ++ ks) (simple l) = fun i => -gmat B0 ks i l
+```
+Here `backFrom` and `gMut` are `FK.backFrom` and `FK.gMut`.
+
+Additions (not in the blueprint):
+```lean
+lemma transpose_leftE_mul_apply (ε : ℤ) (k : Fin n) (R G : Mat n) (i j : Fin n) :
+    ((leftE ε k R)ᵀ * G) i j = G i j + (if i = k then -2 else pos (-ε * R k i)) * G k j
+private lemma pos_eq_pos_neg_add (x : ℤ) : pos x = pos (-x) + x
+lemma isAcyclic_of_upperLabelled {B : Mat n} (h : UpperLabelled B) : IsAcyclic B
+/-- The consumer from `SCMutAcyclic`; otherwise exactly the hypotheses of `FKChain.backFrom_neg_round`. -/
+theorem backFrom_neg_round_of_scMutAcyclic (hSC : SCMutAcyclic) {B0 : Mat n} (hskew : IsSkew B0)
+    (hup : UpperLabelled B0) (ks : List (Fin n)) (l : Fin n) :
+    backFrom gMut (-B0) (srcRound n ++ ks) (simple l) = fun i => -gmat B0 ks i l
+/-- `gvec_transition` at the root `B_ks`, in the shape S9 (M6) needs. -/
+theorem gvec_transition_seq {B0 : Mat n} (hskew : IsSkew B0) (hsc : SCBoth B0)
+    (ks ks' : List (Fin n)) (l ℓ : Fin n) :
+    (fun i => gmat (mutateSeq (ks ++ [l]) B0) ((ks ++ [l]).reverse ++ ks') i ℓ) =
+      gMut (mutateSeq ks B0) l (fun i => gmat (mutateSeq ks B0) (ks.reverse ++ ks') i ℓ)
+```
+
+### Proofs
+
+* `gmat_cons_mutate`: the M3 agent's probe, verbatim. It applies `leftInv_unique` to
+  `gmat_transpose_mul_cmat'` at the root `mutate k R`, and to `Gᵀ E E C = 1`, with `E² = 1` taken
+  from a `have … := one_add_rowE_sq R _ k`.
+* `gvec_transition`: `transpose_leftE_mul_apply` (built on `NZ.transpose_rowE_mul_apply`). Row `k`
+  gives `g_k - 2 g_k = -g_k`. For `i ≠ k`, the proof rewrites `R i k = -R k i` (skew), then splits
+  `sgnCol (oppC R q) k = ±1` by unfolding `sgnCol`. With `ε = 1`, `g_k ≥ 0` (`gmat_row_sign`), the
+  `min` term is `0`, and `ring_nf` closes the goal. With `ε = -1`, the `min` term is `g_k`, and
+  `pos x = pos (-x) + x` (omega) closes it.
+* `backFrom_gMut_simple`: induction on `p`, generalizing `R`. The `nil` case is `simp` with
+  `Pi.single_apply` and `one_apply`. The `cons` case is a single `rw`: `backFrom_cons`, then the IH at
+  `mutate k R`, then `← gvec_transition` at `mutate k R`, then `mutate_mutate`.
+* `backFrom_neg_round_of_SC`: `backFrom_gMut_simple (isSkew_neg hskew) hsc.neg`, then
+  `gmat_neg_round`, then `rfl`.
+
+### Deviations from the blueprint's M4 list
+
+None in the four planned statements. Three helpers were added: `backFrom_neg_round_of_scMutAcyclic`
+for swap (C), `gvec_transition_seq` for M6, and `isAcyclic_of_upperLabelled`, which the first one
+needs. No statement looked doubtful. The orientation of `gvec_transition` and (♠) had already been
+checked numerically in M1 (`M1Num_c.lean`), so no new numerics were run.
+
+### Acceptance
+
+* `lake build QuiverMutation.FK.Transition` succeeds, and no build-log line mentions `FK/`. The 23
+  warnings in the build log are replayed from existing files. A fresh
+  `lake env lean QuiverMutation/FK/Transition.lean` prints nothing.
+* The file contains no `sorry`, `admit`, `native_decide` or `axiom`, not even the word "axiom" in a
+  docstring.
+* `Lean.collectAxioms` was run over **all 10** constants of the module, including the private
+  `pos_eq_pos_neg_add` and its auxiliary proof. Each result is a subset of
+  `[propext, Classical.choice, Quot.sound]`. The 6 main theorems use exactly those three,
+  `isAcyclic_of_upperLabelled` uses only `[Quot.sound]`, and the private lemma uses
+  `[propext, Quot.sound]`. Scripts: scratchpad `M4Check.lean` (closure and non-internal constants)
+  and `M4CheckAll.lean` (all constants).
+* Import closure of `FK.Transition` (via `Environment.getModuleIdx?`): `Axioms.FuKeller`,
+  `FKChain`, `ClusterIndex` and `ClusterCat` are absent. The declarations `fuKeller_gvec_mutation`,
+  `QuiverMutation.backFrom` and `clusterModel_exists` are absent. The closure has 41
+  `QuiverMutation.*` modules: the 40 of `FK.Duality` plus `FK.Transition`.
+
+### Swap (C) is now available (checked)
+
+**Bridge.** Swap (C) bridges the two `backFrom` constants with M1's pointwise
+`backFrom_bridge : FK.backFrom φ B p v = QuiverMutation.backFrom φ B p v`. It is proved by induction
+on `p`, uses no axioms, and must be stated with fully qualified names. The proof of the unchanged
+statement of `QuiverMutation.backFrom_neg_round` in `FKChain.lean` is then
+`rw [← backFrom_bridge]; exact FK.backFrom_neg_round_of_scMutAcyclic hSC hskew hup ks l`. No `gMut`
+rewrite is needed: `QuiverMutation.gMut` and `FK.gMut` unfold to the same term, so `exact` accepts
+the goal.
+
+This was compiled in scratchpad `M4SwapC.lean`, which imports both `FKChain` and `FK.Transition`:
+* `backFrom_neg_round_swapC (hSC : FK.SCMutAcyclic) hskew hup ks l` proves the FKChain statement
+  with axioms `[propext, Classical.choice, Quot.sound]` only;
+* it is `rfl`-equal (proof irrelevance) to the existing `QuiverMutation.backFrom_neg_round`.
+
+For M7 with (B)+(C):
+1. Add `axiom cvec_signCoherent_mutationAcyclic : FK.SCMutAcyclic` (new file).
+2. Put `backFrom_bridge` and `gMut_bridge` in `FKChain.lean` with fully qualified names (the M1
+   pitfall).
+3. Make `FKChain.lean` import `QuiverMutation.FK.Transition` (no cycle).
+4. Replace the body of `backFrom_neg_round` as above.
+5. Delete `hasGVecAt_backFrom` and `fuKeller_gvec_mutation`. Their only consumer is
+   `backFrom_neg_round`; `ClusterIndex.lean` mentions the axiom only in a docstring (line 234),
+   which then needs updating.
+
+`FKChain.lean` still imports `Axioms.FuKeller` for `QuiverMutation.gMut` and the cluster-algebra
+API used by its other lemmas.
+
+### Notes for M5 (`FK/Transport.lean`)
+
+* M5 is independent of M1–M4. The blueprint says it needs only `ClusterAlg`. Import
+  `QuiverMutation.ClusterAlg`, which imports `GMat` and `Mathlib` and is outside the forbidden
+  closure. **Do not** import `Axioms.FuKeller`, even though it is the natural home of the
+  `HasGVecAt` consumers: it imports `ClusterAlg` and declares the axiom.
+* If M5 needs `FK.isSkew_neg` or `SCBoth` lemmas, importing `FK.RootNZ` as well is harmless.
+
+### Notes for M6 (`FK/Separation.lean`, `FK/Main.lean`)
+
+* Import `FK.Transition` and M5's `FK.Transport`.
+* **S9 from S4.** `gvec_transition_seq hskew hsc ks ks' l ℓ` is exactly the step from the S8 value
+  at the seed `ks`, `fun i => gmat (mutateSeq ks B0) (ks.reverse ++ ks') i ℓ`, to the S8 value at
+  `ks ++ [l]`, read through `gMut (mutateSeq ks B0) l`. To match the axiom's
+  `gMut (clusOf B0 ks).s.B l g`, rewrite `(clusOf B0 ks).s.B = mutateSeq ks B0` (`clusOf_s`,
+  `seedOf_B`, as in `FKChain.lean`).
+* Sign-coherence for S8: `hsc.rootSC : RootSC B0` and `(hsc.mutSeq ks).rootSC : RootSC (mutateSeq ks B0)`.
+  Skew-symmetry: `mutateSeq_isSkew ks hskew`.
+* The hypothesis of the final theorem is `SCBoth B0`. For swap (A)/(B), get it from
+  `scBoth_of_scMutAcyclic hSC hskew hacyc`. The axiom has `IsAcyclic B0`, not `UpperLabelled`, so
+  `isAcyclic_of_upperLabelled` is not needed there.
+* `gvec_transition` takes the root first and the neighbour `k` second. Its left side is the
+  `G`-matrix of the root `mutate k R` along `k :: q`, not `mutateSeq`. `gvec_transition_seq` has
+  already done the `mutateSeq_append` / `List.reverse_append` bookkeeping.
+* Pitfalls seen in M4:
+  * a bare `(... * G) i j` in a `show` needs the ascription `(… : Mat n)`;
+  * `ring` cannot equate `pos (-1 * x)` with `pos (-x)` (different atoms), while `ring_nf`
+    normalizes inside `pos` and can.
