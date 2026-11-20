@@ -169,7 +169,11 @@ Earlier pieces (steps 1–3 of "No stall") are unchanged:
   `cartan B_Σ = (cartan B).submatrix σ σ` (`cartan_relabel_secQ`), and real roots transfer by
   relabelling (`isRealRoot_reindex`). The Gram identity `χ_Σ(Tv, Tv') = χ_0(v, v')` holds because
   the frame matrix sends `(w⁻¹v) ∘ σ` back to `v` (`colMat_frame_mulVec`). Only Theorem 2
-  (`axis_chamber`) and `SecFrame.sliceChamber` enter.
+  (`axis_chamber`) and `SecFrame.sliceChamber` enter. Theorem M is still used: `axis_chamber`
+  (every chamber met by the axis is a slice chamber) depends on its arrow form `tu_arrow`, which is
+  formalized without axioms. A dependency check (2026-11-20) found `tu_arrow` in the closures of
+  `exists_astep_of_pos`, `adj_descent_correct`, `TF.prop_descent` and `TF.theoremBp`, but not of
+  `AStep.isUnitri` or `theoremA`.
 * *Invariant 2.* It is not needed as a hypothesis (as noted before): the Coxeter factorization
   follows from the unitriangular Gram matrix.
 * *Genericity in `Σ`-coordinates.* It is not needed: `nostuck` is applied in the coordinates of
