@@ -25,3 +25,4 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
   exists_wiggleAdj_hom (module level, needs only homExt_acyclic), exists_wiggleAdj_pos (class level, via
   exists_excSeq_of_gram over ℚ), exists_step (a height-lowering Hurwitz move after reordering). No gap.
   Next: milestone D = full adjacent descent at seed orders (Gram invariant, termination, endpoint = Π_φ).
+- 2026-11-20: milestone D agent stopped by accident; relaunched fresh.

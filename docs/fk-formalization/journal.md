@@ -20,3 +20,4 @@ Queue:
 - 2026-11-20: user: 'I don't mind using the existing proof from the literature, no need to avoid the axiom' → told blueprint agent: Route A only (formalize the literature proof of FK 6.3(e)/FZ IV Conj 7.12; any source, cheapest on top of current Lean), skip Route B.
 - 2026-11-20: user chose 'Phase I + Phase II' (full removal). Phase I M1 launched now; Phase II scoping blueprint
   to be launched when an agent slot frees (adjacent-descent Lean agent running; max two agents).
+- 2026-11-20: both agents (FK M1, adjacent D) stopped by user accidentally; could not resume; relaunched fresh (FK M1 continues from drafts Defs.lean/RootNZ.lean; D from scratch).
