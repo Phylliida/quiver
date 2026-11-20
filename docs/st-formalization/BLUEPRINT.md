@@ -32,6 +32,15 @@ numbering checked against the arXiv PDF). Journal of this planning session:
 
 ---
 
+
+> **Status update (2026-11-19, coordinator).** M1 done (`ST/Prelim.lean`, `ST/Rep.lean`; see
+> `PROGRESS.md`). **M11 done: the descent lemma is proved on paper** (`descent.md`, reviewed by the
+> coordinator: Lemmas 0, 2–6 and Theorem 1 checked against the `ncMut`/`passSet` definitions in §2(B)
+> and the class rule §2(C)). Consequences: M12 splits into **M12a `ST/Chain.lean`** (chain lemma,
+> depends only on `Prelim`) and **M12b `ST/Descent.lean`**; **F1–F5 and P 4.13 are off the main
+> route**; M10's `NCConnected` gets the hypothesis "all classes are real roots"; M2–M6 should export
+> the small interface items listed in `descent.md` §5. Estimated total: 13–20k lines.
+
 ## 1. Target statement and conventions
 
 ```lean
