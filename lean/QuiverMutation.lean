@@ -113,6 +113,7 @@ import QuiverMutation.DecideExp
 import QuiverMutation.DecideCost
 import QuiverMutation.SimpleCert
 import QuiverMutation.SimpleDecide
+import QuiverMutation.SimpleComputable
 import QuiverMutation.ArrowIneq
 import QuiverMutation.GenSection
 import QuiverMutation.GenPSet

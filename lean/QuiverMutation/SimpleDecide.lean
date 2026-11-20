@@ -89,7 +89,7 @@ theorem smallData_wild {B Q0 : Mat n} (hB : IsSkew B) (hQskew : IsSkew Q0) (hQup
   set sd' := Classical.choose hex
   set u' := Classical.choose (Classical.choose_spec hex)
   have hax' : IsAxisAt sd' u' := Classical.choose_spec (Classical.choose_spec hex)
-  obtain ⟨σ, c, hcv, hB0, hT, hr⟩ := small_cert_axis hQ1skew hQ1up hQ1conn hQ1wild sd' hax'.1
+  obtain ⟨σ, c, hcv, hB0, hT, -, hr⟩ := small_cert_axis hQ1skew hQ1up hQ1conn hQ1wild sd' hax'.1
     hax'.2 (hmut1.trans hmut) hB hβ
   have hX : XQU sd' u' (companionAt B σ) = XQUQ Q1 (companionAt B σ) := by
     unfold XQUQ; rw [dif_pos hex]

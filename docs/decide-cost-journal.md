@@ -160,3 +160,17 @@ computability of X not formalized (ℝ noncomputable) — say so.
   X(Q,U)), exists_axis, smallData_wild, smallSeedS, decideSimple, decideSimple_iff. Axioms:
   speyerThomas only (+ Lean's three). README rows + note Remark (Lean status, adjugate form of
   X) updated. Not formalized: computability of X(B) (Prop 6.1). Committed.
+
+# New task (2026-11-19): computable bound for the simple procedure
+User: "yes we need to formalize that it can be computed, maybe we can make a bigger bound that
+uses regular numbers instead of algebraic?" Plan (a): bound X(Q,U) at a slope reference by a
+closed-form ℕ XN(n,β) using existing quantitative lemmas: std_chamber (u, δ ≥ δl), std_height
+(h ≥ √u δl √(nuLow·E)), K_le (W/d ≤ Kc), K_ge (ratios ⇒ m ≤ Kc/Kg), ρ ≤ n(1+β)^n; then
+XQU ≤ 2 n(1+β)^n Kc/(δl √(nuLow Kg)) ≤ ℕ expression via KcN, etaInvN, KgInvN. New file
+SimpleComputable.lean: closed bound, generic smallSeed_of_wild (refactor), computable
+decideSimpleC + decideSimpleC_iff. Note: exact algebraic arithmetic alternative rejected (needs
+Sturm/sign determination; large).
+- DONE: SimpleComputable.lean (309 lines): XQU_le (X ≤ 2RKc/(δ√(νKg)), no axioms), closed_le_XN
+  (≤ XN n β ℕ, no axioms), smallData_wild_closed, smallSeedC, computable decideSimpleC,
+  decideSimpleC_iff (ST only). small_cert_axis now also returns EigOK. #eval decideSimpleC on
+  Mat 0 = true. Sizes: XN 3 1 has 249 digits, XNall 4 1 633 (old certBound' 3 1: 269, 4 1: 675).

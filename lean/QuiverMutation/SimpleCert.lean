@@ -488,6 +488,12 @@ lemma hsg_eq_phi {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (sd : Sp
   rw [h2]
   linear_combination (-(u * ev (qF sd) (x a))) * h1
 
+/-- The eigen-data of `c_U` at a simple eigenvalue `ρ` that bound `XQU` (`SimpleComputable.lean`):
+eigenvectors `y`, `ℓ` with `ℓ·y ≠ 0` and nonvanishing products `ℓ_a (yᵀU)_b`. -/
+def EigOK (U : Mat n) (ρ : ℝ) : Prop :=
+  (coxR U).charpoly.rootMultiplicity ρ = 1 ∧ ∃ y ℓ : Fin n → ℝ, coxR U *ᵥ y = ρ • y ∧
+    (coxR U)ᵀ *ᵥ ℓ = ρ • ℓ ∧ ℓ ⬝ᵥ y ≠ 0 ∧ ∀ a b, ℓ a * (y ᵥ* toReal U) b ≠ 0
+
 /-- **Proposition 5.8 of `writeup/simple-decidability.tex`: small certificates at an axis
 quiver.** If `φ_u` is positive on the simple roots of the connected wild quiver `Q₁`, every quiver
 `B'` in its mutation class has a certificate with acyclic quiver `Q₁` and rows bounded by
@@ -497,7 +503,7 @@ theorem small_cert_axis {B' Q1 : Mat n} (hQskew : IsSkew Q1) (hQup : UpperLabell
     (hpos : ∀ k, 0 < ev (phiU sd1 u) (simple k)) (hmutQ : MutEquiv Q1 B') (hskew' : IsSkew B')
     {β : ℕ} (hβ : ∀ i j, |B' i j| ≤ β) :
     ∃ σ : Equiv.Perm (Fin n), ∃ c : Certificate n, c.Valid B' ∧ c.B0 = Q1 ∧
-      (∀ i j, |Q1 i j| ≤ (wT n β : ℤ)) ∧
+      (∀ i j, |Q1 i j| ≤ (wT n β : ℤ)) ∧ EigOK (companionAt B' σ) sd1.ρ ∧
       ∀ a i, (|c.r a i| : ℝ) ≤ XQU sd1 u (companionAt B' σ) := by
   have hn : 0 < n := pos_of_spectralData sd1
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
@@ -710,7 +716,8 @@ theorem small_cert_axis {B' Q1 : Mat n} (hQskew : IsSkew Q1) (hQup : UpperLabell
       have := (hpat0 a).2 h; rw [e1] at this; exact pos_of_mul_pos_right this hpj.le
   -- the certificate and its size
   obtain ⟨cert, hvalid, hB0, hrows⟩ := shift_cert hQskew hQup hskew' σ x hgram hst hx j hpat
-  refine ⟨σ, cert, hvalid, hB0, hT, fun a i => ?_⟩
+  refine ⟨σ, cert, hvalid, hB0, hT, ⟨hsimple, y, ℓ, hy, hℓ, hℓy0, fun a b => by
+    rw [hℓa, hyU]; exact mul_ne_zero (hpA0 a) (hmA0 b)⟩, fun a i => ?_⟩
   obtain ⟨b, hb⟩ := hrows a
   rw [hb, hXQU]
   have hcoord := (axis_root hQskew sd1 hh hhk (hrootj b)).1 i
