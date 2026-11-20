@@ -651,3 +651,60 @@ API used by its other lemmas.
   * a bare `(... * G) i j` in a `show` needs the ascription `(… : Mat n)`;
   * `ring` cannot equate `pos (-1 * x)` with `pos (-x)` (different atoms), while `ring_nf`
     normalizes inside `pos` and can.
+
+## M5: transport endomorphisms of `ℚ(x, y)` (done 2026-11-20)
+
+File `lean/QuiverMutation/FK/Transport.lean` (440 lines; imports only `QuiverMutation.ClusterAlg`;
+namespace `QuiverMutation.FK`). Written by the M5 agent; it was stopped (usage limit) after the file
+was complete, and the acceptance checks below were run by the orchestrator.
+
+**Construction** (blueprint route): `xkSubst k E` (`x_k ↦ E/x_k`, others fixed) for `E ≠ 0` free of
+`x_k`: `sig0` (`AddMonoidAlgebra.lift`) into `Localization.Away E`, `sig = IsLocalization.Away.lift`,
+`sig_sig` (involution) ⇒ `sig_bijective`; `iota : Away E → Amb` injective; `IsFractionRing.lift`.
+`exchSubst B C k` is total (it is the identity when `B k k ≠ 0`); its `xinit` lemma needs `B k k = 0`.
+
+**Interfaces** (exact):
+```lean
+noncomputable def exchPoly (B C : Mat n) (k : Fin n) : LPoly n
+lemma exchPoly_ne_zero (B C : Mat n) (k : Fin n) : exchPoly B C k ≠ 0
+noncomputable def exchSubst (B C : Mat n) (k : Fin n) : Amb n →+* Amb n
+lemma exchSubst_xinit {B : Mat n} (C : Mat n) {k : Fin n} (hk : B k k = 0) (i : Fin n) :
+    exchSubst B C k (xinit i) =
+      if i = k then algebraMap (LPoly n) (Amb n) (exchPoly B C k) / xinit k else xinit i
+lemma exchSubst_ymon (B C : Mat n) (k : Fin n) (h : Vec n) : exchSubst B C k (ymon h) = ymon h
+noncomputable def clusSubst (B0 : Mat n) (ks : List (Fin n)) : Amb n →+* Amb n
+lemma clusSubst_append_singleton (B0 : Mat n) (ks : List (Fin n)) (k : Fin n) :
+    clusSubst B0 (ks ++ [k]) = (clusSubst B0 ks).comp (exchSubst (seedOf B0 ks).B (seedOf B0 ks).C k)
+theorem clusSubst_xinit {B0 : Mat n} (hskew : IsSkew B0) (ks) (i) : clusSubst B0 ks (xinit i) = (clusOf B0 ks).x i
+theorem clusSubst_ymon (B0 : Mat n) (ks) (h : Vec n) : clusSubst B0 ks (ymon h) = ymon h
+theorem clusOf_x_ne_zero {B0 : Mat n} (hskew : IsSkew B0) (ks) (i) : (clusOf B0 ks).x i ≠ 0
+lemma clusOf_exch_eq {B0 : Mat n} (hskew : IsSkew B0) (ks) (k) :
+    (clusOf B0 ks).exch k = clusSubst B0 ks (algebraMap (LPoly n) (Amb n) (exchPoly (seedOf B0 ks).B (seedOf B0 ks).C k))
+theorem clusOf_exch_ne_zero {B0 : Mat n} (hskew : IsSkew B0) (ks) (k) : (clusOf B0 ks).exch k ≠ 0
+theorem clusOf_append_pair {B0 : Mat n} (hskew : IsSkew B0) (ks) (k) : clusOf B0 (ks ++ [k, k]) = clusOf B0 ks
+noncomputable def coefSubst (M : Mat n) (hM : IsUnit M.det) : Amb n →+* Amb n
+theorem coefSubst_xinit (M) (hM) (i) : coefSubst M hM (xinit i) = xinit i
+theorem coefSubst_ymon (M) (hM) (h : Vec n) : coefSubst M hM (ymon h) = ymon (M *ᵥ h)
+noncomputable def transp (B0 : Mat n) (ks : List (Fin n)) (hC : IsUnit (seedOf B0 ks).C.det) : Amb n →+* Amb n :=
+  (clusSubst B0 ks).comp (coefSubst _ hC)
+theorem transp_xinit {B0} (hskew : IsSkew B0) (ks) (hC) (i) : transp B0 ks hC (xinit i) = (clusOf B0 ks).x i
+theorem transp_ymon (B0) (ks) (hC) (h : Vec n) : transp B0 ks hC (ymon h) = ymon ((seedOf B0 ks).C *ᵥ h)
+theorem transp_yhat_init {B0} (hskew : IsSkew B0) (ks) (hC) (j) :
+    transp B0 ks hC ((clusOf (mutateSeq ks B0) []).yhat j) = (clusOf B0 ks).yhat j
+```
+
+**Deviations.** `clusOf_x_ne_zero`, `clusOf_exch_ne_zero`, `clusSubst_xinit`, `transp_xinit`,
+`transp_yhat_init` assume `IsSkew B0` (the blueprint said "no hypotheses"). The involution needs
+`b_kk = 0` along the path; for non-skew `B0` the statements are still true (transcendence argument)
+but are not needed: M6 and the final theorem assume `IsSkew B0`. Extra: `clusOf_append_pair`
+(`μ_k μ_k = id` on cluster seeds, skew `B0`), useful for `clusOf_append_reverse` in M6.
+
+**Acceptance.** `lake build QuiverMutation.FK.Transport` succeeds with no warnings from the file; no
+`sorry`/`admit`/`native_decide`/`axiom`; `Lean.collectAxioms` over all 182 `QuiverMutation.FK.*`
+constants (M1–M5, incl. internal) gives a subset of `[propext, Classical.choice, Quot.sound]`; the
+closure of `FK.Transport` + `FK.Transition` contains none of `Axioms.FuKeller`, `FKChain`,
+`ClusterIndex`, `ClusterCat`.
+
+**For M6.** Use `clusOf_append_pair` for `clusOf_append_reverse`; nonvanishing hypotheses in
+`yhat_mutate`/`exch_eq_yhat` come from `clusOf_x_ne_zero`/`clusOf_exch_ne_zero`; `transp_xinit`,
+`transp_ymon`, `transp_yhat_init` are the base case of `transp_clusOf`.
