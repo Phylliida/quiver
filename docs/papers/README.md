@@ -26,3 +26,10 @@ Not available online: C. M. Ringel, *The braid group action on the set of except
 hereditary artin algebra*, Contemp. Math. 171 (1994) 339–352 (no PDF on Ringel's publication list).
 
 Numbering refers to the arXiv versions (theorem counters as in the LaTeX sources).
+
+Added for the FK blueprint (`docs/fk-formalization/`, 2026-11-20):
+
+| Directory | Paper | Used for |
+|---|---|---|
+| `nakanishi-zelevinsky-1101.3736` | T. Nakanishi, A. Zelevinsky, *On tropical dualities in cluster algebras*, Contemp. Math. 565 (2012), arXiv:1101.3736 (`main.tex`) | `G`-matrices (`GMat.lean`: Prop 1.3, Thm 1.2), left-end formula (`LeftEnd.lean`: Prop 1.4); FK blueprint `docs/fk-formalization/BLUEPRINT.md` (Thm 1.2, Prop 1.4, Prop 4.2(v) = FZ Conj 7.12, proofs in §3–4) |
+| `dwz-0904.0676` | H. Derksen, J. Weyman, A. Zelevinsky, *Quivers with potentials and their representations II: applications to cluster algebras*, J. AMS 23 (2010), arXiv:0904.0676 (`main.tex`) | FK blueprint: Thm 1.7 (`th:fg-conjectures`) proves FZ IV Conj 5.4, 5.5, 6.13, 7.10, 7.12 for skew-symmetric `B`; with FZ IV Prop 5.6 this is sign-coherence of `c`-vectors for every initial seed |

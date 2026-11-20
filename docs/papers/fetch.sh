@@ -21,3 +21,10 @@ done
 mkdir -p crawley-boevey-exceptional-1992
 curl -sL -A "Mozilla/5.0" -o crawley-boevey-exceptional-1992/paper.pdf \
   "https://www.math.uni-bielefeld.de/~wcrawley/exceptionalsequencesofrepresentationsofquivers.pdf"
+# Added by the FK blueprint (2026-11-20): Nakanishi–Zelevinsky and DWZ II (arXiv sources are single gzip'd .tex files).
+for pair in nakanishi-zelevinsky-1101.3736:1101.3736 dwz-0904.0676:0904.0676; do
+  dir=${pair%%:*}; id=${pair#*:}
+  mkdir -p "$dir"
+  curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
+  curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
+done
