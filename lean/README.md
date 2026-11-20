@@ -24,6 +24,7 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 | `cert33_check` | Example §3.3: the checker accepts, kernel-checked | none |
 | `B33_mutationAcyclic` | Example §3.3: conclusion | `speyerThomas` |
 | `decideMA`, `decideMA_iff`, `decideMA'_iff` | Theorem D (decidability; `decideMA'` searches a single-exponential box) | `speyerThomas` |
+| `decideC_correct`, `decideC_cost` | Theorem D with a step count (`DecideCost.lean`): the procedure of `mutation_acyclic_bounded.py`, instrumented with a step counter (unit-cost integer RAM, tick method), is correct and stops within `(n+β+2)^{13(n+3)⁶}` steps | `speyerThomas` (correctness); none (step bound) |
 | `mul_reflProd_simple`, `coxeter_preserves` | Lemma `coxeter` (b), (a) | none |
 | `companion_mul_coxeter` | `Φ = s_1⋯s_n = -U₀⁻¹U₀ᵀ` (§2.2) | none |
 | `sum_sq_le_trace` | Lemma `trace` (§6.1) | none |
