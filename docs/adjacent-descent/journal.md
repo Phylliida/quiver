@@ -20,3 +20,8 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
   (milestones A: module-level no-stall, B: class-level no-stall, C optional: step existence).
   Files go in lean/QuiverMutation/AdjDescent/. FK blueprint agent also running (2 agents total).
 - Lesson: never `pkill -f`/`pgrep -f` a pattern that appears in the same shell command (kills itself).
+- 2026-11-20: user's v2 implementation: asks for detailed examples where its simplifications change the output (false YES etc.). Simulating exactly (first-found moves, Sage echelon eigenvectors, skew-form test). Note bug: beacon_vector uses global U.
+- 2026-11-20: Lean milestones A, B, C done (AdjDescent/Precedence, ClassLevel, Step; ~520 lines; std axioms):
+  exists_wiggleAdj_hom (module level, needs only homExt_acyclic), exists_wiggleAdj_pos (class level, via
+  exists_excSeq_of_gram over ℚ), exists_step (a height-lowering Hurwitz move after reordering). No gap.
+  Next: milestone D = full adjacent descent at seed orders (Gram invariant, termination, endpoint = Π_φ).

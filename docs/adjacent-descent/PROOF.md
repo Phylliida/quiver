@@ -90,3 +90,39 @@ obtuse and generates `W` (invariant 2). By Dyer's theorem (Theorem `dyer`) `Γ =
   wiggle-adjacent steps. The only step that the proof must exclude (`ε = −1`, `α = 1`) is excluded
   because the reverse move on the *same pair* lowers a height by more, and that move is available
   here too. So the depth bound `Σ_a dp(w_a) − n` holds for the adjacent descent.
+
+## Lean status
+
+2026-11-20. Steps 1–3 of "No stall" and the step it produces are formalized. Files:
+`lean/QuiverMutation/AdjDescent/{Precedence,ClassLevel,Step}.lean` (132 + 125 + 264 lines; not yet in
+`QuiverMutation.lean`). `lake build QuiverMutation.AdjDescent.Step` succeeds with no warnings from these
+files. There is no `sorry`, `admit`, `native_decide` or `axiom`, and `#print axioms` gives
+`[propext, Classical.choice, Quot.sound]` for every main theorem. Journal: `lean-journal.md`.
+
+* `Prec R` is the transitive closure of `x < y ∧ R x y`. `WiggleAdj R a b` means `a < b` and there is
+  no `r` with `Prec R a r ∧ Prec R r b`. Only the values of `R` on pairs `x < y` matter
+  (`wiggleAdj_congr`).
+* **Step 3, module form** (`exists_wiggleAdj_hom`): for an exceptional sequence of modules `E`, with
+  `R = modRel E` (meaning `Hom ≠ 0 ∨ Ext¹ ≠ 0`), a pair `a < b` with `Hom(E_a,E_b) ≠ 0` gives a
+  wiggle-adjacent pair with the same property. The proof uses only `ST.homExt_acyclic`; [ST, L 4.1]
+  is not needed at this level.
+* **Step 1** (`exists_excSeq_of_gram`): the hypotheses are positive real roots of `cartan B0` whose
+  Gram matrix `bil (companion B0)` is upper unitriangular. They give an exceptional sequence of
+  modules with these dimension vectors, over any field. Invariant 2 is not needed as a hypothesis,
+  because `reflProd_eq_coxeter_of_gram` derives the Coxeter factorization from the Gram matrix.
+  **Step 2** (`pos_iff_homDim_ne_zero`, `neg_iff_extDim1_ne_zero`, `clsRel_iff_modRel`).
+  **Steps 1–3, class form** (`exists_wiggleAdj_pos`).
+* **Step** (`nostuck_pair`, `exists_wiggleAdj_step`, `exists_step`):
+  * `exists_wiggleAdj_step`: if the heights of a generic `φ` with finite inversion set are positive on
+    all `γ_a`, some wiggle-adjacent positive pair has a Hurwitz direction that lowers a height.
+  * `exists_step`: the same move as `ST.hurwitz (cartan B0) (true/false, p)` at consecutive positions,
+    after reordering by a linear extension `π` of `≺`. The Gram matrix of `γ ∘ π` is again upper
+    unitriangular.
+  * The reordering comes from `exists_linExt_adjacent`, which proves the "if" half of "can be made
+    adjacent by wiggles" in linear-extension form.
+
+**Gaps found: none in steps 1–3.** One claim is stated but not proved. The section "The procedure"
+says pairs can be made adjacent by wiggles iff they are wiggle-adjacent. This follows from a standard
+fact: the linear extensions of `≺` are connected by adjacent swaps of `≺`-incomparable neighbours, and
+such neighbours have `G = 0`, so each swap is a wiggle. The Lean files use linear extensions directly
+and do not formalize the wiggle sequence.
