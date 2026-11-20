@@ -51,3 +51,6 @@ User memory: goal = zero axioms, no half measures.
 - M-A1 agent launched (Comb/Weyl.lean).
 - M-A1 done (Comb/Weyl.lean 467, 33 decls). Verifying.
 - M-A1 verified (77 constants standard axioms, closure clean). Committing; launching M-A2 (F1, DualSign).
+- c1ef6d0 M-A1 committed; M-A2 agent launched (Comb/DualSign.lean, gate G1 after). Running: termination agent + M-A2.
+- M-A2 done: F1 fully proved (DualSign 493 lines; M-A1+A2 = 960 < 2.3k) => G1 PASS. Verifying.
+- M-A2 verified (122 Comb constants standard axioms; closure clean). G1 PASS. Committing; launching M-A3 (Reroot).

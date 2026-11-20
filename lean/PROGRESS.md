@@ -235,3 +235,25 @@ Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.1 (γ); journal `docs/axiom-remo
 * Also: `injClass_nonneg`, `projClass_nonneg`, `injClass_isRealRoot`, `injClass_eq_simple_of_source`
   (`[I_k] = e_k` at a source), `projClass_eq_simple_of_sink`, `coxPow_neg_one_eq`,
   `coxPow_neg_one_mul_coxeter`.
+
+## Axiom removal, route U0: M-A2 `Comb/DualSign.lean` (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.1 (Theorem F1); journal
+`docs/axiom-removal/M-A2-journal.md`. 493 lines; standard axioms only (all 41 public constants);
+import closure (`DualRoots`, `Comb.Weyl`) avoids the object layer and `GenSection`. **Gate G1:
+Theorem F1 is fully proved**, with no hypotheses beyond `IsSkew B⁰`, `UpperLabelled B⁰` (and the
+source condition `∀ i, B⁰ i k ≤ 0` where needed). M-A1 + M-A2 = 960 lines (stop rule: 2.3k).
+Notation: `c_a = (seedOf B⁰ ks).cvec a`, `d_a = dvec B⁰ ks a`, `e_a = -(Φ *ᵥ d_a)`, `χ₀ = bil U₀`.
+* `bil_dvec_cvec`: `χ₀(d_a, c_b) = δ_ab`; `eq_dvec_of_bil`: uniqueness of the right dual;
+  `leftDual_neg_coxeter`: `χ₀(c_b, e_a) = δ_ab`.
+* `unitri_block_inv_nonneg`: for upper unitriangular `G` and `G X = 1`, `X_ab ≥ 0` whenever
+  `G_cd ≤ 0` on `a ≤ c < d ≤ b` (with `unitri_inv_lower`, `unitri_inv_diag`); replaces the Neumann
+  series.
+* `cgram B⁰ ks τ` (Gram matrix of the `c`-vectors in the order `τ`), `IsGramOrder` (the output of
+  `seedGram`), `cgram_isUnitri`, `cgram_nonpos`; `dvec_eq_cmat_gram`: `D_τ = C_τ G^{-T}`,
+  `E_τ = C_τ G⁻¹`.
+* (α) `dvec_nonpos_of_cvec_nonpos` (refined `dvec_le_cvec_of_cvec_nonpos`: `d_a ≤ c_a ≤ 0`);
+  (β) `neg_coxeter_dvec_nonneg` (refined `cvec_le_neg_coxeter_dvec`: `0 ≤ c_a ≤ e_a`).
+* **(∗)** `dvec_sign`: `Nonpos d_a ∨ ∃ i, d_a = projClass B⁰ i`.
+* **(∗∗)** `cvec_eq_simple_of_dvec_eq_projClass`: at a source `k`, `d_a = [P_k] → c_a = e_k`.
+* Row `k` of `gmat` at a source: `gmat_apply_source` (`g_b(k) = d_b(k)`), `gmat_row_source_eq`
+  (row `= e_aᵀ` if `d_a = [P_k]`), **`gmat_row_signCoherent_source`**, **`gmat_row_pos_iff_source`**.
