@@ -582,3 +582,136 @@ cases `lmono_spec`, `lepi_spec`, `lext_spec`, `rmono_spec`, `repi_spec`, `rext_s
 * Classes: `lmutD_cls`/`rmutD_cls` give `s_{c_i} c_j = c_j − (c_i, c_j) c_i`; the §2.4(C) sign
   computation is `bil_cartan_cls` / `bil_companion_cls` plus `ω(x, y) = χ(y, x) − χ(x, y)`.
 * `IsExcSeq ![X, A, B]` entries reduce by `rfl` (`h.1 1 : IsExc A.X` typechecks directly).
+
+---
+
+## M5 — exceptional sequences, noncrossing families, the conditions (2026-11-20, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/Noncrossing.lean` (633 lines). Imports
+`QuiverMutation.ST.Mutation` and `Mathlib.Data.Fin.Tuple.Sort` only. **Downstream should
+`import QuiverMutation.ST.Noncrossing`.** Journal: `M5-journal.md`.
+
+Acceptance: `lake build QuiverMutation.ST.Noncrossing` succeeds with no warnings from `ST/`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 60 declarations: 58 give
+`[propext, Classical.choice, Quot.sound]`, `skew_eq_companion` gives `[propext, Quot.sound]`,
+`acyclic_of_lt` none. `Axioms.Literature`, `Weyl`, `NZ`, `TheoremA`, `Certificate`, `SeedOrder`,
+`IgusaSchiffler` are not in the import closure (`Environment.getModuleIdx?`). Checked against [ST]
+§1.1 (definition of noncrossing), §1.2 (Thm 1.4), §8 ("only if" proof) and L 6.1 (positives first).
+
+### Main theorems (final statements = blueprint)
+```lean
+def baseNC : Fin n → SRep k B0 := fun i => ⟨simpleRep i, 0⟩       -- simp: baseNC_X, baseNC_s
+theorem isNoncrossing_baseNC (hskew : IsSkew B0) (hup : UpperLabelled B0) :
+    IsNoncrossing (baseNC (k := k) (B0 := B0))
+theorem IsNoncrossing.gram_unitri (hskew) (hup) (hV : IsNoncrossing V) :
+    ∃ τ : Equiv.Perm (Fin n), (∀ a b, a < b → ¬ ((V (τ a)).s = -1 ∧ (V (τ b)).s = 0)) ∧
+      IsUnitri ((colMat fun a => (V (τ a)).cls)ᵀ * companion B0 * colMat fun a => (V (τ a)).cls)
+theorem IsNoncrossing.conditions (hskew) (hup) (hV : IsNoncrossing V)
+    (hroot : ∀ a, IsRealRoot (cartan B0) (V a).cls) :
+    let v := fun a => (V a).cls
+    (∀ a, IsRealRoot (cartan B0) (v a)) ∧
+    (∀ a b, a ≠ b → SameSign (v a) (v b) → bil (cartan B0) (v a) (v b) ≤ 0) ∧
+    (∃ τ : Equiv.Perm (Fin n), (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
+      reflProd (cartan B0) (v ∘ τ) = coxeter B0)
+```
+Pieces without `hroot`: `IsNoncrossing.bil_cartan_nonpos hskew hup hV hab hs` (condition (2)),
+`IsNoncrossing.exists_coxeter hskew hup hV` (condition (3)). Also, for **any** complete exceptional
+sequence `E : Fin n → SRep` (no noncrossing needed): `IsExcSeq.gram_unitri hskew hup hE`,
+`IsExcSeq.gram_dimv_unitri` (same with dimension vectors) and
+`IsExcSeq.reflProd_eq_coxeter : reflProd (cartan B0) (fun a => (E a).cls) = coxeter B0`.
+`baseNC_cls i : (baseNC i).cls = simple i`, `isExcSeq_baseNC hskew hup`.
+
+### Sorting / linear extensions
+```lean
+theorem exists_perm_lt_iff_of_injective {m} {α} [LinearOrder α] (f : Fin m → α) (hf : Injective f) :
+    ∃ σ : Equiv.Perm (Fin m), ∀ a b, f (σ a) < f (σ b) ↔ a < b          -- Mathlib `Tuple.sort`
+theorem exists_perm_of_acyclic {m} (R : Fin m → Fin m → Prop) (hR : ∀ a, ¬ Relation.TransGen R a a) :
+    ∃ σ : Equiv.Perm (Fin m), ∀ a b, R (σ a) (σ b) → a < b
+lemma acyclic_of_lt (f : Fin m → ℕ) (hf : ∀ a b, R a b → f a < f b) : ∀ a, ¬ TransGen R a a
+theorem isExcSeq_comp_perm (hE : ∀ a, IsExc (E a).X) (σ)
+    (h : ∀ a b, a ≠ b → (homDim (E a).X (E b).X ≠ 0 ∨ extDim1 (E a).X (E b).X ≠ 0) →
+      σ.symm a < σ.symm b) : IsExcSeq (E ∘ σ)
+theorem IsExcSeq.symm_lt_of_ne_zero (hE : IsExcSeq (E ∘ τ)) (hab : a ≠ b)
+    (h : homDim (E a).X (E b).X ≠ 0 ∨ extDim1 (E a).X (E b).X ≠ 0) : τ.symm a < τ.symm b
+theorem exists_isExcSeq_of_acyclic (hE : ∀ a, IsExc (E a).X) (R) (hR : acyclic)
+    (hext : ∀ a b, a ≠ b → (hom ≠ 0 ∨ ext ≠ 0) → R a b) :
+    ∃ σ, IsExcSeq (E ∘ σ) ∧ ∀ a b, R (σ a) (σ b) → a < b
+theorem IsNoncrossing.exists_posFirst (hV) :
+    ∃ τ, IsExcSeq (V ∘ τ) ∧ ∀ a b, a < b → ¬ ((V (τ a)).s = -1 ∧ (V (τ b)).s = 0)
+theorem IsNoncrossing.exists_posFirst_of (hV) (hτ : IsExcSeq (V ∘ τ)) : ∃ σ, IsExcSeq (V ∘ σ) ∧
+    (positives first) ∧ ∀ a b, (V a).s = (V b).s → (σ.symm a < σ.symm b ↔ τ.symm a < τ.symm b)
+```
+Convention: a permutation `σ` is an order, "position `p` holds index `σ p`"; `σ.symm a` is the
+position of `a`.
+
+### Shifts, signs, the skew form
+`neg_one_pow_natAbs_add`, `SRep.cls_shift : (A.shift t).cls = (-1)^|t| • A.cls`,
+`SRep.cls_shift_neg_one`, `IsExcSeq.shift hE t` (any termwise shifts), `Rep.dimv_nonneg`,
+`SRep.dimv_eq_smul_cls`, `SRep.cls_of_s_eq_zero`, `SRep.cls_of_s_eq_neg_one`,
+`SRep.cls_nonneg_or_nonpos` (sign-coherence), `SRep.nonneg_cls_of_s_eq_zero`,
+`SRep.nonpos_cls_of_s_eq_neg_one`, `SRep.cls_ne_zero (h : IsExc A.X)`,
+`eq_zero_of_nonneg_of_nonpos`. Skew form: `skew_eq_companion` (verbatim copy of the `SeedOrder`
+lemma, in namespace `ST`), `bil_skew_eq hskew : bil B0 x y = bil U y x - bil U x y`,
+`bil_skew_cls hskew hup : bil B0 [A] [B] = (-1)^|a| (-1)^|b| ((hom(Y,X) - ext(Y,X)) - (hom(X,Y) -
+ext(X,Y)))`.
+
+### Noncrossing API (descent.md §2)
+* (NC1)/(NC2) `IsNoncrossing.homDim_eq_zero_of_s_eq hV (hab : a ≠ b) (hs : (V a).s = (V b).s)`;
+  (NC3) `IsNoncrossing.homDim_eq_zero_of_neg_pos hV (ha : s = -1) (hb : s = 0) : hom = 0 ∧ ext = 0`
+  and `forall_ext_eq_zero_of_neg_pos` (`∀ r, (V a).ext (V b) r = 0`); (EX) `IsNoncrossing.isExc`;
+  Lemma 0's L 4.1 step `hom_eq_zero_or_ext_eq_zero_of_pos_neg hV (ha : s = 0) (hb : s = -1)`.
+* Constructor `isNoncrossing_of hs hE h12 h3` and `isNoncrossing_iff` (same four conditions).
+* `IsNoncrossing.comp_perm hV σ : IsNoncrossing (V ∘ σ)`, `IsNoncrossing.s_eq`.
+* Signs: `cls_ne_zero`, `nonneg_cls_iff : Nonneg (V a).cls ↔ (V a).s = 0`, `nonpos_cls_iff`,
+  `sameSign_iff : SameSign … ↔ (V a).s = (V b).s`, `sign_cls : (if Nonneg (V a).cls then 1 else -1)
+  = (-1)^|s|` (the `ε` of `cmut`).
+* (LI): `det_colMat hskew hup hV : det (colMat cls) = 1 ∨ = -1`, `linearIndependent : LinearIndependent
+  ℤ fun a => (V a).cls`, `smul_add_smul_eq_zero (hjl : j ≠ l) (h : p • c_j + q • c_l = 0) : p = 0 ∧
+  q = 0`, `smul_eq_smul` (non-parallel: `p • c_j = q • c_l → p = 0 ∧ q = 0`), `cls_ne`, `cls_ne_neg`,
+  `cls_injective`, `add_smul_ne_self (hh : h ≠ 0) : c_j + h • c_l ≠ c_j` (no `hskew`/`hup`, any
+  `j, l`), `add_smul_ne_neg (hjl) (h) : c_j + h • c_l ≠ -c_j` and `add_smul_ne_zero (hjl) (h)` (any
+  `h`, including `0`), `dimv_ne (hjl) : (V j).X.dimv ≠ (V l).X.dimv`. All LI lemmas except
+  `add_smul_ne_self` take `hskew hup hV` in that order.
+
+### Deviations from the blueprint's M5
+* None in the statements: `baseNC`, `isNoncrossing_baseNC`, `IsNoncrossing.gram_unitri`,
+  `IsNoncrossing.conditions` are verbatim. `hroot` in `conditions` is used only for (1).
+* Linear extensions are built directly (`Tuple.sort` on an injective key; topological sort with key
+  `#predecessors · m + index`), not via `Order/Extension/Linear.lean`.
+* Condition (3) holds for **every** complete exceptional sequence (`IsExcSeq.reflProd_eq_coxeter`);
+  noncrossing is used only to put positives first. This replaces [ST, §8]'s appeal to
+  Crawley-Boevey/Ringel transitivity, as planned.
+* Nothing in the blueprint was wrong or harder than planned. 633 lines (blueprint 0.7–1.1k),
+  mostly because M4's `bil_companion_cls`, `bil_cartan_cls`, `IsExcSeq.of_X_eq` were ready.
+
+### Notes for M6
+* **Ordering lemma without cycle reasoning.** Rather than proving `¬ TransGen R a a` for
+  `R = Ext-arrows ∪ (J_2 → J_3)`, build an injective potential and sort with
+  `exists_perm_lt_iff_of_injective`, then get exceptionality from `isExcSeq_comp_perm`. Case 3a
+  (`V_i = (X_i, 0)`): let `D` be the set of indices reachable from `J_3` by `ReflTransGen` of the
+  precedence arrows `u → v :⇔ u ≠ v ∧ (hom(X_u,X_v) ≠ 0 ∨ ext(X_u,X_v) ≠ 0)`, and
+  `f a = [V a negative]·2n + [a ∈ D]·n + τ⁻¹ a` for an exceptional order `τ`. Then `f` strictly
+  increases along precedence arrows (signs never go negative → positive by NC3; `D` is closed;
+  positions increase by `IsExcSeq.symm_lt_of_ne_zero`) and along `J_2 → J_3` (sign up for `J_2^+`;
+  for `J_2^-` use `J_2^- ∩ D = ∅`). The single nontrivial fact `J_2^- ∩ D = ∅` is [ST]'s argument:
+  `b ∈ J_2^- ∩ D` gives a Hom-Ext cycle `i → b ⇝ k → i` (`hom(X_i, M_b) ≠ 0`; reversed precedence
+  arrows among negatives are `homExtArrow`s because NC2 kills `Hom`; `ext(X_i, M_k) ≠ 0` for
+  `k ∈ J_3`), contradicting M3's `IsExcSeq.homExt_acyclic` applied to the **whole** family `V ∘ τ`,
+  so no subsequence needs to be built. (In [ST]'s proof, "`A_0 ∈ J_3, A_1 ∈ J_2^-`" should read
+  "`A_m ∈ J_2^-`".) `J_2 ∩ J_3 = ∅` is `hom_eq_zero_or_ext_eq_zero_of_pos_neg`. Unwound: for
+  `V_i = (X,0)`, `j ∈ J_2` iff `(V i).ext (V j) 1 ≠ 0`, i.e. `ext(X, Y) ≠ 0` for `V_j = (Y,0)` and
+  `hom(X, N) ≠ 0` for `V_j = (N,-1)`; `J_3` = `{(N,-1) : ext(X, N) ≠ 0}` (`ext … 2 ≠ 0`).
+* §2.4(C): `cmut`'s `c i ⬝ᵥ (B0 *ᵥ c j)` is `bil B0 (c i) (c j)` by `rfl`; use `bil_skew_cls` and
+  `sign_cls` (`ε = (-1)^|s_i|`), and `neg_one_pow_natAbs_mul_self` to cancel `ε²`.
+* To prove `IsNoncrossing (ncMut V i)` use `isNoncrossing_of` (shifts, an exceptional order,
+  NC1/NC2, NC3) or the blueprint form directly, whichever matches the L 4.18 case split.
+
+### Notes for M7 / M12b
+* M7 base case: `isNoncrossing_baseNC`, `baseNC_cls`, `IsRealRoot.simple`. For
+  `speyerThomas_onlyIf` with `v a = cvec (ℓ a)`: apply `conditions` to `V ∘ ℓ`
+  (`hV.comp_perm ℓ`), then `funext` to identify `v` with `fun a => (V (ℓ a)).cls` (the `let` in
+  `conditions` unfolds by `intro`/`simp only []`).
+* M12b Lemma 6: `IsExcSeq.gram_dimv_unitri` gives `G = Dᵀ U D` unitriangular for `D = colMat` of the
+  dimension vectors in an exceptional order; entries above the diagonal are `hom - ext` by
+  `transpose_colMat_mul_mul_apply` + `euler`. Lemma 0: `hom_eq_zero_or_ext_eq_zero_of_pos_neg`,
+  `dimv_ne`. Strictness in Theorem 1: `add_smul_ne_self`, `add_smul_ne_neg`.

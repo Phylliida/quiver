@@ -26,7 +26,9 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 6. [done] M4: ST/Mutation.lean (1147): lmutD/rmutD, specs exactly as blueprint, L4.6 both directions,
    L4.7 in general degree form (agent reports [ST] L4.7 literally false for κ≠1 — UNVERIFIED by coordinator;
    L4.18 only uses κ=1), lmut/rmut_adj and block versions for M6.
-7. [running] M5: exceptional sequences, noncrossing families, conditions (1)–(3) from noncrossing.
+7. [done] M5: ST/Noncrossing.lean (633): baseNC, gram_unitri, conditions (statements = blueprint),
+   linear independence exports for M12b, sorting/positives-first, NC API.
+8. [running] M6: noncrossing mutation ncMut, [ST L4.18] (noncrossing preserved), classes mutate like c-vectors.
    Queue: M3, M4, M5, M6, M7 (only-if done), M8, M9, M10, M12a, M12b, M13.
    Queue after: M11 paper spike (decides 15k vs 30k path, blueprint recommends early), then M2...
    Open question for user: split the axiom after M7 (needs edits to existing files).
@@ -40,3 +42,4 @@ braid group, Igusa–Schiffler, derived/cluster categories, CK/FK dictionary); u
 - 2026-11-19: M2 verified (build clean, no sorry, std axioms, imports clean) and committed; M3 launched.
 - 2026-11-19: M3 verified (build clean, statements = blueprint, std axioms) and committed; M4 launched.
 - 2026-11-20: M4 verified (build clean, spec = blueprint, std axioms) and committed; M5 launched.
+- 2026-11-20: M5 verified and committed; M6 launched.
