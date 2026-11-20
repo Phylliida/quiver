@@ -1380,3 +1380,119 @@ column `a` is `w a`), matching `IsExcSeq.gram_dimv_unitri`'s shape.
   `IsSignedSimple V` after reindexing by `τ` (`τ.surjective`).
 * Do not redeclare `Chain.*`/`SignedSimple.*`; `ST.restrict` etc. are free only inside those
   namespaces.
+
+---
+
+## M12b — descent lemma, `NCConnected` (2026-11-20, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/Descent.lean` (546 lines). Imports
+`QuiverMutation.ST.Reach`, `QuiverMutation.ST.Chain`, `QuiverMutation.ST.SignedSimple` only.
+**Downstream (M13) should `import QuiverMutation.ST.Descent`** (it re-exports `ST.Reach`). Journal:
+`M12b-journal.md`.
+
+Acceptance: `lake build QuiverMutation.ST.Descent` succeeds with **no warnings from
+`ST/Descent.lean`** (checked on a forced rebuild); no `sorry`/`admit`/`native_decide`/`axiom`.
+`#print axioms` on `ncConnected`, `ncMut_descent`, `descent_strong`, `size_ncMut_lt`,
+`s_ne_of_mem_passSet`, `natAbs_cls_ncMut_le_pos/neg`, `isSignedSimple_of_no_homPair`,
+`homPairSet_nonempty`, the five Lemma 0 facts, `exists_isDescentIndex`, `descentIndex_spec`,
+`Descent.sum_natAbs_lt`: all `[propext, Classical.choice, Quot.sound]`. `Axioms.Literature`, `Weyl`,
+`NZ`, `TheoremA`, `Certificate`, `SeedOrder`, `IgusaSchiffler`, `Checker` are not in the import
+closure (`Environment.getModuleIdx?`). **Clash check:** a scratch file importing every `ST/` module
+(including `Descent`) compiles. **Final-theorem check:** a scratch file importing only `ST.Reach`
+and `ST.Descent` proves the axiom's statement (copied verbatim from `Axioms/Literature.lean`
+l. 40–48) as
+`⟨ST.speyerThomas_onlyIf B0 hskew hup v, ST.speyerThomas_if_of_connected hskew hup (ST.ncConnected hskew hup) v⟩`,
+and `#print axioms` on it gives `[propext, Classical.choice, Quot.sound]`.
+
+### Main theorems (final statements = descent.md §5; namespace `QuiverMutation.ST`, `{n} {k} [Field k] {B0 : Mat n}` implicit)
+```lean
+noncomputable def size (V : Fin n → SRep k B0) : ℕ := ∑ a, ∑ i, ((V a).cls i).natAbs
+theorem ncMut_descent (hskew : IsSkew B0) (hup : UpperLabelled B0) {V : Fin n → SRep k B0}
+    (hV : IsNoncrossing V) (hroot : ∀ a, IsRealRoot (cartan B0) (V a).cls)
+    (hns : ¬ IsSignedSimple V) : ∃ i, size (ST.ncMut V i) < size V          -- any field k
+theorem ncConnected (hskew : IsSkew B0) (hup : UpperLabelled B0) : NCConnected B0
+```
+`ncConnected` is `ncConnected_of_measure hskew hup size fun _ hV hroot hns => ncMut_descent …`.
+
+### Definitions and the other statements
+```lean
+noncomputable def Rep.totDim (X : Rep k B0) : ℤ := ∑ i, X.dimv i
+def IsHomPair (V) (a b : Fin n) : Prop := (V a).s = 0 ∧ (V b).s = -1 ∧ homDim (V a).X (V b).X ≠ 0
+noncomputable def homPairSet (V) : Finset (Fin n) :=          -- descent.md's `H` (open Classical)
+  Finset.univ.filter fun c => ∃ d, IsHomPair V c d ∨ IsHomPair V d c
+def IsDescentIndex (V) (c : Fin n) : Prop :=
+  c ∈ homPairSet V ∧ ∀ d ∈ homPairSet V, (V c).X.totDim ≤ (V d).X.totDim
+lemma exists_isDescentIndex (hH : (homPairSet V).Nonempty) : ∃ c, IsDescentIndex V c   -- exists_min_image
+noncomputable def descentIndex (V) (c₀ : Fin n) : Fin n        -- the argmin (junk `c₀` if `H = ∅`)
+lemma descentIndex_spec (hH : (homPairSet V).Nonempty) (c₀) : IsDescentIndex V (descentIndex V c₀)
+-- Lemma 0 (namespace IsNoncrossing; `h : IsHomPair V a b`):
+theorem homPair_extDim1 (hV) (h) : extDim1 (V a).X (V b).X = 0
+theorem homPair_euler (hV) (hskew) (hup) (h) : bil (companion B0) (V a).X.dimv (V b).X.dimv = homDim (V a).X (V b).X
+theorem homPair_euler_swap (…) : bil (companion B0) (V b).X.dimv (V a).X.dimv = 0
+theorem homPair_bil (…) : bil (cartan B0) (V a).X.dimv (V b).X.dimv = homDim (V a).X (V b).X
+theorem homPair_bil_swap (…) : bil (cartan B0) (V b).X.dimv (V a).X.dimv = homDim (V a).X (V b).X
+-- Lemma 6, application:
+theorem IsNoncrossing.isSignedSimple_of_no_homPair (hskew) (hup) (hV) (hno : ∀ a b, ¬ IsHomPair V a b) :
+    IsSignedSimple V
+theorem IsNoncrossing.homPairSet_nonempty (hskew) (hup) (hV) (hns : ¬ IsSignedSimple V) : (homPairSet V).Nonempty
+-- Lemma 2:
+theorem IsNoncrossing.s_ne_of_mem_passSet (hskew) (hup) (hV) (hc : IsDescentIndex V c)
+    (hj : j ∈ passSet V c) : (V j).s ≠ (V c).s
+-- Lemma 5:
+theorem IsNoncrossing.natAbs_cls_ncMut_le_pos (hskew) (hup) (hV) (hroot) (hc : IsDescentIndex V c)
+    (hc0 : (V c).s = 0) (hj1 : (V j).s = -1) (hj : j ∈ passSet V c) (i : Fin n) :
+    ((ST.ncMut V c j).cls i).natAbs ≤ ((V j).cls i).natAbs
+theorem IsNoncrossing.natAbs_cls_ncMut_le_neg (…) (hc1 : (V c).s = -1) (hj0 : (V j).s = 0) (…) : (same)
+-- Theorem 1, strong form, and the size drop at a descent index:
+theorem IsNoncrossing.descent_strong (hskew) (hup) (hV) (hroot) (hc : IsDescentIndex V c) :
+    (∀ j i, ((ST.ncMut V c j).cls i).natAbs ≤ ((V j).cls i).natAbs) ∧
+    (∀ j ∈ passSet V c, (V j).s ≠ (V c).s ∧
+      ∑ i, ((ST.ncMut V c j).cls i).natAbs < ∑ i, ((V j).cls i).natAbs) ∧
+    (passSet V c).Nonempty
+theorem IsNoncrossing.size_ncMut_lt (hskew) (hup) (hV) (hroot) (hc : IsDescentIndex V c) :
+    size (ST.ncMut V c) < size V
+```
+Helpers (namespace `ST.Descent`, opened in the file): `totDim_lt` (`x ≤ y`, `x ≠ y` ⇒ `‖x‖ < ‖y‖`),
+`sum_natAbs_lt` (sign-coherent `u, v`, `|u| ≤ |v|` coordinatewise, `u ≠ ±v` ⇒ `‖u‖₁ < ‖v‖₁`),
+`natAbs_le_of_nonneg/nonpos`, `bil_cartan_dimv` (`(x, y) = χ(x, y) + χ(y, x)` on dimension
+vectors), `bil_smul_sub_left/right`.
+
+### How descent.md's proof went
+* **No gap.** Lemmas 0, 2, 5, the application of Lemma 6, and Theorem 1 were formalized exactly as
+  written in descent.md §3, with the case splits of §5 (shift of `V c`; mono/epi from `mono_or_epi`;
+  shift of the new term).
+* Lemma 5 reads the module data of the new term from M4's **module form** `lmutD_mod hp` /
+  `rmutD_mod hp` (`IsExc`, `hom = ext = 0` against `V c`) rather than `lmutD_spec`, and its class
+  from M6's `cls_ncMut_of_ne_pos/neg` (`c_j + h c_c`, `h = SRep.ext … 1 = homDim` by
+  `SRep.ext_eq_homDim`). The shift of the new term is `(hV.ncMut c).s_eq j`; then
+  `SRep.cls_of_s_eq_zero/neg_one` gives `dim K = h x - n` (resp. `dim C = h n - x`). The Euler
+  computation `χ(κ, x) = h` is `euler` + `bil_smul_sub_left` + `euler` backwards on `χ(x,x)`,
+  `χ(n,x)`.
+* Strictness (descent.md §3.6) uses `sum_natAbs_lt` with `add_smul_ne_self` / `add_smul_ne_neg` (M5).
+* The real-root hypothesis is used only in Lemma 5 (`no_local_min`); Lemma 2 and the Lemma 6
+  application do not need it.
+
+### Deviations from the blueprint / descent.md
+* `size` is `ℕ`-valued (`natAbs`), as M10 advised, so `ncConnected_of_measure` applies directly.
+* The argmin is over the `ℤ`-valued `Rep.totDim`; `descentIndex` is provided but the proofs use
+  the predicate `IsDescentIndex` (any minimizer works).
+* Size: 546 lines (descent.md estimate for M12b: 1.0–1.8k), because M12a had already done Lemma 6 and
+  M4–M6 exported exactly the interfaces descent.md §5 asked for.
+* Pitfall met: `omega` failed on goals `(t).natAbs ≤ (s).natAbs` when many atoms were in context
+  (it did not split the `natAbs` cases); stating two tiny helpers and closing with `linarith` fixed it.
+
+### Notes for M13
+* `ST/Main.lean`: `import QuiverMutation.ST.Descent` (already brings `ST.Reach`). The proof is the
+  blueprint's term verbatim:
+  ```lean
+  theorem speyerThomas' {n : ℕ} (B0 : Mat n) (hskew : IsSkew B0) (hup : UpperLabelled B0)
+      (v : Fin n → Vec n) : <axiom statement verbatim> :=
+    ⟨ST.speyerThomas_onlyIf B0 hskew hup v,
+      ST.speyerThomas_if_of_connected hskew hup (ST.ncConnected hskew hup) v⟩
+  ```
+  This exact term already compiles against the verbatim axiom text in a scratch file (see
+  Acceptance) with the standard three axioms. Put it in `namespace QuiverMutation` (the axiom's
+  statement uses root-namespace names `seedOf`, `IsRealRoot`, `cartan`, …) or `open QuiverMutation`.
+* The M10 shape check `type_of% … = type_of% (speyerThomas …)` can be repeated in a test file that
+  imports both `ST.Main` and `Axioms.Literature` (outside `ST/`); `ST.Main` itself must not import
+  the axiom.
