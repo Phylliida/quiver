@@ -60,3 +60,10 @@ from them, review against it, iterate a few times.
   Thm M is kept given Remark 5.8; "few linear orders" in Thm P intro (3·2^t classes); Algorithm 5
   tests a type "none" that Spectral never returns; §6 "halt on YES instances" claim needs the same
   dovetailing caveat; provenance → one appendix.
+- Resumed after usage reset: plan = review descent.md (M11), launch M2 agent, finish round-3 items.
+- Round 3 completed: algorithms-at-a-glance table (§3.1); Definition "certificate check" (C1)–(C4)
+  before Thm A + Remark rem:skeptic; notation table (§2); seed order named + why c^m (The idea);
+  Select type none→other; §6 opener = semi-decision; Thm P intro "few" corrected (3·2^t);
+  chain row honest (sketch here, Lean complete relative to cluster axioms); AxisWalk tries n+1 s;
+  Lean-name note; why keep long proof of M; renames B→F in proof of M, δ→d in Prop lowerbound.
+  Not done: provenance consolidated into one appendix; S overload; λ for orders (noted in table).
