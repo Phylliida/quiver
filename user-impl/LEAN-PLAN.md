@@ -1,6 +1,10 @@
 # Lean verification plan for `is_mutation_acyclic.sage`
 
-Status 2026-11-20: milestones 1 (model, `lean/QuiverMutation/UserImpl/Model.lean`) and 2 ((Y), `UserImpl/Yes.lean`, theorem `yes`) done; `lake build QuiverMutation.UserImpl.Yes` passes, axioms propext/Classical.choice/Quot.sound only. Milestone 3 ((N)+(T)) not started. Journal: `user-impl/lean-journal.md`.
+Status 2026-11-20: milestones 1 (model, `lean/QuiverMutation/UserImpl/Model.lean`), 2 ((Y),
+`UserImpl/Yes.lean`, theorem `yes`) and 3 ((N)+(T), `UserImpl/No.lean`, including the stretch goal
+(c) and the window (d)) done; `lake build QuiverMutation.UserImpl.No` passes with no warnings in
+these files. Journal: `user-impl/lean-journal.md`. Summary of milestone 3 at the end of this file
+("Milestone 3: results").
 
 ## The code and its diffs
 
@@ -89,3 +93,89 @@ order.
 2. **(Y)** `UserImpl/Yes.lean`.
 3. **(N)+(T)** `UserImpl/No.lean`. It includes Sage's eigenvalue choice
    (`BeaconOK → λ₊ = ρ ∧ λ₋ = ρ⁻¹ ∧` the sign rule of `TF.theoremB`).
+
+## Milestone 3: results
+
+### Model change (faithful, needed for (N))
+`BeaconOK` was too weak: `TF.theoremB` picks `s` after the eigenvectors (the bad values of `s` depend
+on `-κ₋/κ₊`, i.e. on the relative scale of `v₊`, `v₋`), and the old `BeaconOK` allowed any scaling,
+so every `s` admitted a beacon at a bad effective parameter (`s a v₊ + s⁻¹ b v₋` is the beacon at
+`s√(a/b)`). Sage's `eigenvectors_left()` returns echelonized kernel bases (first nonzero entry `1`,
+computed over the number field `ℚ[α]` and mapped into `QQbar`) BEFORE `s` is read. `Model.lean` now
+has `signForm U w = w·U⁻ᵀw`, `IsEchelon`, `EigenOK U λ₊ λ₋ v₊ v₋` (the `s`-independent data and all
+asserts), `beaconOf U s v₊ v₋` (sign flip with the OLD `w·x`, then `s v₊ + s⁻¹ v₋`), and
+`BeaconOK U s ψ := 0 < s ∧ ∃ λ± v±, EigenOK ∧ IsEchelon v₊ ∧ IsEchelon v₋ ∧ ψ = beaconOf U s v₊ v₋`.
+(Y) is unaffected (it ignores the beacon).
+
+### Theorems (`UserImpl/No.lean`)
+Hypotheses throughout: `B⁰` skew, upper labelled, connected, wild; `mutateSeq ks B⁰ = relabel π B`;
+`U = companionAt B σ`.
+- (a) `eigenOK_lambda`, `eigenOK_theoremB`: if `charpoly c_U = charpoly Φ_{B⁰}`, every `EigenOK`
+  datum has `λ₊ = ρ`, `λ₋ = ρ⁻¹`, and `v₊`, `v₋' = sageVm` (after the flip) satisfy exactly the
+  hypotheses of `TF.theoremB` (eigen-equations, `v₊ + v₋' = χ_U(x₀,-)`, `χ_U(x₀,x₀) > 0`).
+  `eigenOK_unique` (echelon vectors are unique), `beaconOK_exists` (no assert fails, every `s > 0`).
+  Standard axioms only.
+- (b) `no`: `∃ σ, ∀ S (n+1 distinct positive rationals), ∃ s ∈ S, ∃ M, (∃ ψ, BeaconOK U s ψ) ∧
+  ∀ ψ, BeaconOK U s ψ → NoInfiniteDescent U ψ ∧ Halts U ψ ∧ ∀ mmax ≥ M, Returns U ψ mmax true`.
+  Also `no_runsWith` (`RunsWith … true ∧ ¬ RunsWith … false` for `mmax ≥ M`) and `no_of_eigenOK`
+  (every `s`-independent eigen choice, no echelon form needed). Axioms: `clusterModel_exists`,
+  `fuKeller_gvec_mutation` (through `TF.theoremB` → `TF.signstable`).
+- (c) `no_best_class`: for EVERY `σ ∈ Λ(B)` (`InLambda B σ`) with `SageSelected U` (Sage's `v₊`
+  passes the `λ₊` sign test, i.e. `σ ∈ O⁺`, or `v₋` the `λ₋` test, `σ ∈ O⁻`):
+  `∀ S, ∃ s ∈ S, (∃ ψ, BeaconOK U s ψ) ∧ ∀ λ± v±, EigenOK → IsEchelon v₊ → IsEchelon v₋ →
+  NoInfiniteDescent ∧ Halts ∧ ∀ mmax ≥ sageWindow s λ₊ v₊ v₋, Returns U (beaconOf U s v₊ v₋) mmax
+  true`. **Standard axioms only** (`theoremB_at` reruns `TF.theoremB`'s proof at the given order with
+  the transport of `isTransport_of_inLambda'`; the sign test replaces the sign-stable seed, which was
+  the only use of the cluster category). `halts_lambda`: (T) and `tri_order` success at every
+  `σ ∈ Λ(B)` with no test (standard axioms). `selected_plus_exists`, `selected_plus_sameOr`,
+  `no_plus_class` (Theorem `select`, literature axioms): `O⁺` is nonempty and is a single class
+  (`SameOr`: orders up to exchanges of adjacent unjoined vertices).
+  Not done: the class `O⁺` described as "orders SameOr to `TF.theoremB`'s seed order" — that order
+  passes the `λ₋` test (it is in `O⁻`, which in general differs from `O⁺`); both are covered by
+  `SageSelected`.
+- (d) see below. `certify_window` (from `gset`, `certify_stable_big/small`), `certify_window_exact`.
+
+### (d) The `certify` window: exact formula and proposed Sage diff
+For Sage's data `λ₊` (`lam_plus`), `v₊`, `v₋` (echelonized; the sign flip does not matter) and `s`,
+put `r_k = |v₋_k / v₊_k|` (all entries nonzero), `R_max = max r_k`, `R_min = min r_k`, and
+
+    M(U, s, v₊, v₋) = least M ∈ ℕ with  s²·λ₊^(2M) > R_max  and  s²·λ₊^(-2M) < R_min
+                    = max(0, ⌊log(R_max/s²) / (2 log λ₊)⌋ + 1, ⌊log(s²/R_min) / (2 log λ₊)⌋ + 1).
+
+(Lean: `sageWindow s λ₊ v₊ v₋ = window (s²) λ₊ v₊ v₋`, `WindowOK`.) Why it works (Lemma `gset`): at
+the exit, `θ = s²` makes `θλ₊ + λ₋'` positive on the family, row `k` of `C_m` has the sign of
+`s²λ₊^{2m}v₊_k + v₋'_k`, and beyond `±M` these patterns are constant (`sgn v₊` for `m ≥ M`,
+`sgn v₋'` for `m ≤ -M`), so the verdict at any `|m| > M` equals the verdict at `±M`.
+- `certify_window_exact` (no assumption on `B`): if `λ₊ > 0`, no entry of `v±` is `0`, no final
+  height is `0` and `tri_order` succeeds, then `certify(U, Γ, M') ≠ None` for all `M' ≥ M` as soon
+  as `certify` succeeds for some window. So the computed window gives the answer of an unbounded
+  search. (`λ₋ = λ₊⁻¹` and `λ₊ > 1` follow from the asserts alone: `eigenOK_lm_eq`.)
+- On the instances of (c), `no_best_class` gives `True` for every `mmax ≥ M`.
+
+Proposed minimal Sage diff (not applied to the `.sage` file):
+
+    def certify_window(lam_plus, v_plus, v_minus, s):
+        # least M with s^2*lam_plus^(2M) above and s^2*lam_plus^(-2M) below all |v_minus[k]/v_plus[k]|
+        if any(x == 0 for x in v_plus) or any(x == 0 for x in v_minus): return 40
+        r = [abs(v_minus[k]/v_plus[k]) for k in range(len(v_plus))]
+        M = 0
+        while not (s^2*lam_plus^(2*M) > max(r) and s^2*lam_plus^(-2*M) < min(r)):
+            M += 1
+        return M
+
+    -    beacon_vector = s*v_plus + (1/s)*v_minus
+    -    return beacon_vector
+    +    beacon_vector = s*v_plus + (1/s)*v_minus
+    +    return beacon_vector, certify_window(lam_plus, v_plus, v_minus, s)
+    ...
+    -    beacon = beacon_vector(-U**-1 * U.T, s, U)
+    +    beacon, mmax = beacon_vector(-U**-1 * U.T, s, U)
+    ...
+    -    ok = tri_order(C_vectors * U * C_vectors.T) is not None and certify(U, C_vectors) is not None
+    +    ok = tri_order(C_vectors * U * C_vectors.T) is not None and certify(U, C_vectors, mmax) is not None
+
+(With `s` rational the comparisons are exact in `QQbar`. The fallback `40` for zero entries is
+harmless: any window is sound by (Y), and zero entries do not occur at the orders of (c).)
+Optional, to make the user's "best class" assumption checkable: assert the `λ₊` sign test
+(`st_ok(U, sgn v_plus)` or `st_ok(U, -sgn v_plus)`, no zero entry); by `no_best_class` the program is
+then complete on mutation-acyclic wild input, with standard axioms only.

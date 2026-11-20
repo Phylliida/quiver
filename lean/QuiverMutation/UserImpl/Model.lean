@@ -15,8 +15,10 @@ unitriangular in all intended uses; the Sage code does not check this), with `A 
   (over `ℚ`, loop order `0, 1, -1, 2, -2, …`).
 * The `while True` loop of `is_mutation_acyclic` is the relation `LoopEnds U ψ C`, and the program
   returns `b` when `Returns U ψ mmax b`. Sage calls `certify` with its default `mmax = 40`.
-* `beacon_vector` is the relation `BeaconOK U s ψ` (real eigenvectors, strict dominance, the sign
-  rule, `ψ = s v₊ + s⁻¹ v₋`); `is_mutation_acyclic U s b` puts the two together.
+* `beacon_vector` is the relation `BeaconOK U s ψ`: the `s`-independent eigen data `EigenOK`
+  (real eigenvectors, strict dominance, the asserts), Sage's echelon normalization `IsEchelon`, and
+  `ψ = beaconOf U s v₊ v₋` (the sign rule, `s v₊ + s⁻¹ v₋`); `is_mutation_acyclic U s b` puts the
+  two together.
 
 Faithfulness lemmas: `descend_eq_some_iff` (first passing pair in `itertools.product` order),
 `descend_some_dstep`, `descend_none_iff`, `tri_order_sound`, `tri_order_complete`,
@@ -283,7 +285,67 @@ def Returns (U : Mat n) (ψ : Fin n → ℝ) (mmax : ℕ) (b : Bool) : Prop :=
 /-- An integer matrix over `ℝ`. -/
 def toR (M : Mat n) : Matrix (Fin n) (Fin n) ℝ := M.map (Int.castRingHom ℝ)
 
-/-- Sage (`Companion = -U**-1 * U.T`, i.e. `coxQ U`):
+/-- The quantity `w * x` of `beacon_vector`, with `x = (U.T).inverse() * w`: `w·U⁻ᵀw`. -/
+noncomputable def signForm (U : Mat n) (w : Fin n → ℝ) : ℝ := w ⬝ᵥ (((toR U)ᵀ)⁻¹ *ᵥ w)
+
+/-- Sage's eigenvectors are echelonized: the first nonzero entry is `1`.
+(`eigenvectors_left()` takes, for each irreducible factor `h` of `charpoly c` over `ℚ`, the basis
+of the left kernel of `c - α` over the number field `ℚ[α]`; Sage returns kernel bases in
+echelon form, and maps them into `QQbar` by each embedding of `ℚ[α]`, which keeps the echelon
+form.) -/
+def IsEchelon (v : Fin n → ℝ) : Prop := ∃ k, v k = 1 ∧ ∀ j, j < k → v j = 0
+
+/-- The part of `beacon_vector` that does not depend on `s` (Sage computes it before reading `s`):
+```
+    Vs = Companion.eigenvectors_left()
+    Vs = sorted(Vs, key=lambda x: abs(x[0]))
+    lam_plus = Vs[-1][0]
+    v_plus = Vs[-1][1][0]
+    lam_minus = Vs[0][0]
+    v_minus = Vs[0][1][0]
+    assert abs(Vs[-2][0]) < abs(Vs[-1][0]), "Eigen tie"
+    assert abs(abs(lam_plus) - abs(1/lam_minus)) < 0.0001, "unexpected eigenvalues"
+    assert all([RR(x) == x for x in v_plus]), "unexpected entry"
+    w = v_plus + v_minus
+    x = (U.T).inverse() * w
+    ...
+    assert w*x != 0, ...
+```
+(`Companion = -U**-1 * U.T` is `coxQ U`.) `eigenvectors_left()` lists the DISTINCT eigenvalues
+(roots in `ℂ` of `charpoly c`) with a basis of left eigenvectors (`v c = λ v`) for each;
+`Vs[-1]` has the largest modulus and `Vs[0]` the smallest. Conventions:
+* `Vs[-2]` exists (otherwise Python raises `IndexError`): `c` has a root `≠ λ₊`;
+* "Eigen tie": every root `μ ≠ λ₊` has `|μ| < |λ₊|`;
+* "unexpected entry": `v₊` is real, so `λ₊` is real. The model also takes `λ₋` and `v₋` real. Sage
+  does not assert this, but it follows from "Eigen tie" (the roots are closed under `μ ↦ μ⁻¹`, so
+  the unique root of smallest modulus is `λ₊⁻¹`, and Sage's echelonized eigenvector for a real
+  eigenvalue is real);
+* the tolerance `0.0001` is read as the exact rational `1/10000`;
+* `w` and `x` are NOT recomputed after the sign flip: the assert tests the old `w·x`.
+The echelon normalization is NOT part of `EigenOK` (it is added in `BeaconOK`), so that results
+proved for every `EigenOK` choice hold for any eigenvector algorithm that does not look at `s`. -/
+def EigenOK (U : Mat n) (lp lm : ℝ) (vp vm : Fin n → ℝ) : Prop :=
+  vp ≠ 0 ∧ vp ᵥ* (coxQ U).map (Rat.cast : ℚ → ℝ) = lp • vp ∧
+  vm ≠ 0 ∧ vm ᵥ* (coxQ U).map (Rat.cast : ℚ → ℝ) = lm • vm ∧
+  (∃ μ : ℂ, Polynomial.aeval μ (coxQ U).charpoly = 0 ∧ μ ≠ (lp : ℂ)) ∧
+  (∀ μ : ℂ, Polynomial.aeval μ (coxQ U).charpoly = 0 → μ ≠ (lp : ℂ) → ‖μ‖ < |lp|) ∧
+  (∀ μ : ℂ, Polynomial.aeval μ (coxQ U).charpoly = 0 → |lm| ≤ ‖μ‖) ∧
+  |(|lp| - |1 / lm|)| < 1 / 10000 ∧
+  signForm U (vp + vm) ≠ 0
+
+/-- The rest of `beacon_vector`:
+```
+    if w * x < 0:
+        v_minus = -v_minus
+    ...
+    beacon_vector = s*v_plus + (1/s)*v_minus
+    return beacon_vector
+```
+-/
+noncomputable def beaconOf (U : Mat n) (s : ℚ) (vp vm : Fin n → ℝ) : Fin n → ℝ :=
+  (s : ℝ) • vp + (1 / (s : ℝ)) • (if signForm U (vp + vm) < 0 then -vm else vm)
+
+/-- Sage:
 ```
 def beacon_vector(Companion, s, U):
     Vs = Companion.eigenvectors_left()
@@ -303,29 +365,16 @@ def beacon_vector(Companion, s, U):
     beacon_vector = s*v_plus + (1/s)*v_minus
     return beacon_vector
 ```
-`ψ` is a possible return value, for some choice of eigenvectors. `eigenvectors_left()` lists the
-DISTINCT eigenvalues (roots in `ℂ` of `charpoly c`) with a basis of left eigenvectors (`v c = λ v`)
-for each; `Vs[-1]` has the largest modulus and `Vs[0]` the smallest. Conventions:
-* `Vs[-2]` exists (otherwise Python raises `IndexError`): `c` has a root `≠ λ₊`;
-* "Eigen tie": every root `μ ≠ λ₊` has `|μ| < |λ₊|`;
-* "unexpected entry": `v₊` is real, so `λ₊` is real. The model also takes `λ₋` and `v₋` real. Sage
-  does not assert this, but it follows from "Eigen tie" (the roots are closed under `μ ↦ μ⁻¹`, so
-  the unique root of smallest modulus is `λ₊⁻¹`, and Sage's echelonized eigenvector for a real
-  eigenvalue is real);
-* the tolerance `0.0001` is read as the exact rational `1/10000`;
-* `w` and `x` are NOT recomputed after the sign flip: the assert tests the old `w·x`;
-* `s` is a positive rational (the docstring's precondition; Sage does not check it). -/
+`ψ` is a possible return value: `EigenOK` (the eigen data and the asserts), the echelon form of
+Sage's eigenvectors (`IsEchelon`), and `ψ = beaconOf U s v₊ v₋`. `s` is a positive rational (the
+docstring's precondition; Sage does not check it).
+
+The echelon normalization matters for (N): the descent with `s v₊ + s⁻¹ v₋` and with
+`s a v₊ + s⁻¹ b v₋` (`a b > 0`) are the descents at the effective parameters `s` and
+`s √(a/b)`, so without a fixed normalization every `s` would allow a bad effective parameter. -/
 def BeaconOK (U : Mat n) (s : ℚ) (ψ : Fin n → ℝ) : Prop :=
   0 < s ∧ ∃ (lp lm : ℝ) (vp vm : Fin n → ℝ),
-    vp ≠ 0 ∧ vp ᵥ* (coxQ U).map (Rat.cast : ℚ → ℝ) = lp • vp ∧
-    vm ≠ 0 ∧ vm ᵥ* (coxQ U).map (Rat.cast : ℚ → ℝ) = lm • vm ∧
-    (∃ μ : ℂ, Polynomial.aeval μ (coxQ U).charpoly = 0 ∧ μ ≠ (lp : ℂ)) ∧
-    (∀ μ : ℂ, Polynomial.aeval μ (coxQ U).charpoly = 0 → μ ≠ (lp : ℂ) → ‖μ‖ < |lp|) ∧
-    (∀ μ : ℂ, Polynomial.aeval μ (coxQ U).charpoly = 0 → |lm| ≤ ‖μ‖) ∧
-    |(|lp| - |1 / lm|)| < 1 / 10000 ∧
-    (vp + vm) ⬝ᵥ (((toR U)ᵀ)⁻¹ *ᵥ (vp + vm)) ≠ 0 ∧
-    ψ = (s : ℝ) • vp + (1 / (s : ℝ)) •
-      (if (vp + vm) ⬝ᵥ (((toR U)ᵀ)⁻¹ *ᵥ (vp + vm)) < 0 then -vm else vm)
+    EigenOK U lp lm vp vm ∧ IsEchelon vp ∧ IsEchelon vm ∧ ψ = beaconOf U s vp vm
 
 /-- `is_mutation_acyclic(U, s)` returns `b` (for some eigenvector choice Sage can make), with
 `certify` window `mmax`. -/

@@ -53,3 +53,69 @@
     sign of v₋ with (v₊+v₋)ᵀU⁻ᵀ(v₊+v₋) > 0.
   * Gam.inverse() raises for singular Γ (unreachable: families are unimodular). U unitriangular not checked.
   * "unexpected entry" `RR(x) == x` read as "x real" (Sage coerces both sides to CC).
+
+# Milestone 3: (N)+(T), file lean/QuiverMutation/UserImpl/No.lean
+
+## 2026-11-20 start (M3 agent)
+- Read LEAN-PLAN, journal, Sage, Model.lean, Yes.lean, TheoremBT2 (TF.theoremB), Spectral.lean
+  (SpectralData: maximal is ≤ only), SpectralExists.spectral_dominant (strict), CoxInv.charpoly_coxInv'
+  (charpoly c⁻¹ = charpoly c), BipartiteSpec.isRoot_of_realEig, Mathlib LinearMap.finrank_eigenspace_le.
+- MODEL ISSUE FOUND: TF.theoremB picks s AFTER lp, lm (s depends on A = -κm/κp, i.e. on the relative
+  scaling of v₊, v₋). BeaconOK allows any scaling of the eigenvectors, so the set of ψ with
+  BeaconOK U s ψ covers every effective s' = s·sqrt(a/b) > 0: "∃ s ∈ S, ∀ ψ, BeaconOK U s ψ → …"
+  is NOT provable with the current BeaconOK. Sage's eigenvectors_left returns the echelonized
+  kernel basis (first nonzero entry = 1; kernel over the number field, mapped into QQbar), which is
+  computed before s is used. Fix: split BeaconOK into EigenOK (s-independent) + beaconOf s, and add
+  IsEchelon vp, IsEchelon vm (faithful). Uniqueness of echelon eigenvectors needs 1-dim eigenspaces:
+  ρ simple root (sd.simple) + finrank_eigenspace_le; for ρ⁻¹ use c⁻¹ (charpoly_coxInv').
+- Plan (a): lp = ρ by Eigen tie + spectral_dominant; lm⁻¹ root via c⁻¹, ρ⁻¹ root via sd.ym, then
+  lm = ρ⁻¹; q(v)=v·U⁻ᵀv = 0 for eigenvalue ≠ -1 (U c = -Uᵀ), so q(vp-vm) = -q(vp+vm).
+- Plan (b): strong form ∀ eigen choice ∀ S ∃ s; user form ∃ s ∀ ψ BeaconOK via uniqueness.
+- Model.lean edited: signForm, IsEchelon, EigenOK, beaconOf; BeaconOK = 0<s ∧ ∃ lp lm vp vm,
+  EigenOK ∧ IsEchelon vp ∧ IsEchelon vm ∧ ψ = beaconOf U s vp vm. NOW: rebuild Model + Yes.
+- No.lean part (a1) written (eigenOK_lambda). NOW: first build.
+- eigenOK_lambda compiles. NOW: signForm lemmas, eigenOK_theoremB (theoremB hyps), echelon uniqueness.
+- (a) done: eigenOK_lambda, eigenOK_theoremB, eigenOK_unique compile. NOW: (b) NoInfiniteDescent, halts_of_noInf, no_core/no_of_eigenOK/no.
+- (b) done: halts_of_noInfiniteDescent, no_core, no_of_eigenOK, no, no_runsWith compile. NOW: axioms check (temp lean/AxCheckNo.lean).
+- axioms: beacon lemmas std only; no/no_core/no_of_eigenOK/no_runsWith: std + clusterModel_exists + fuKeller_gvec_mutation. NOW: (c) investigate select_*', anyclass_lambda, adj_descent_correct_lambda.
+- (c) findings: Λ(B) = InLambda (winding numbers); classes = SameOr (same orientation on joined
+  pairs); writeup thm:select: exactly one class O⁺ passes the λ₊ test, one O⁻ the λ₋ test.
+  TF.theoremB's σ passes the λ₋ test (hstok, certexists_minus) so it is in O⁻, not necessarily O⁺.
+  corR2 (ProperOrders) = termination+obtuse at EVERY o ∈ Λ(B') via isTransport_of_inLambda'.
+  Plan (c): theorem at every σ ∈ Λ(B) passing the λ₊ test (certexists_plus) or λ₋ test
+  (certexists_minus), redoing theoremB's proof with the given transport L. Then O⁺ uniqueness via
+  select_unique' as a remark/corollary.
+- GAP noticed: (N) "∀ ψ, BeaconOK → Returns true" is vacuous if Sage's asserts fail. Adding
+  beaconOK_exists (no assert fails at U with the Coxeter polynomial of B⁰): eigenvectors exist
+  (det), echelon scaling, min-modulus via root inversion over ℂ (charpoly_coxInv'), and
+  signForm(v₊+v₋) = (1-ρ)·v₊(U⁻ᵀv₋) ≠ 0 by dot_left_right_ne_zero (simple ρ). No transport L needed.
+- (d) plan: WindowOK θ ρ lp lm M := ∀k, |lm k| < θρ^{2M}|lp k| ∧ θρ^{-2M}|lp k| < |lm k|;
+  window = Nat.find; certify_window via certify_stable_big/small (Gset.lean) with θ = s².
+- (c) plan: theoremB_at (copy of TF.theoremB proof for a given transport L, test on λ₊ or λ₋,
+  exporting heights > 0 on reachable families and lp,lm entries ≠ 0), then no_at, no_best_class.
+NOW: writing beaconOK_exists.
+- no/no_runsWith now include ∃ ψ BeaconOK (beaconOK_exists) and compile. NOW: window lemmas (WindowOK, window, exists_windowOK, certify_window) + theoremB_at.
+- window lemmas compile (WindowOK, window, window_spec/min, exists_windowOK, certify_window). NOW: SignTest, heights_pos_of_transport, theoremB_at.
+- theoremB_at compiles (imports ProperOrders, Discharged). NOW: two_le_of_wild, sageWindow, no_at (explicit window), SageSelected, no_best_class.
+- no_at, no_best_class compile. NOW: O⁺ class uniqueness/existence corollaries (select_unique', select_exists'); then axioms.
+- O⁺ corollaries compile (selected_plus_sameOr, selected_plus_exists, no_plus_class). NOW: axioms for all main theorems.
+- AXIOMS: no_at / no_best_class (every σ ∈ Λ(B) passing the λ₊ or λ₋ sign test) use ONLY std
+  axioms (theoremB_at avoids TF.signstable). no/no_core/no_of_eigenOK/no_runsWith,
+  selected_plus_sameOr/_exists, no_plus_class: + clusterModel_exists, fuKeller_gvec_mutation.
+- NOW: general window_exact (any U with λ₊ > 0, nonzero eigenvector entries and nonzero final
+  heights: certify with the computed window ⟺ certify with any window); needs λ₋ = λ₊⁻¹ from
+  Eigen tie + reciprocity only (no H5).
+- certify_window_exact compiles. NOW: move the sign test in theoremB_at to the CertifyOK conjunct, add (T) at every σ ∈ Λ(B) (halts_lambda).
+- halts_lambda compiles. NOW: header docstring, grep forbidden tokens, final axioms, LEAN-PLAN window formula + Sage diff.
+- final axioms checked (see report); AxCheckNo.lean deleted. NOW: LEAN-PLAN.md (status, model change, statements, window formula, Sage diff).
+
+## 2026-11-20 DONE (milestone 3)
+- Files: UserImpl/Model.lean (BeaconOK split: signForm, IsEchelon, EigenOK, beaconOf), UserImpl/No.lean
+  (new). lake build QuiverMutation.UserImpl.No passes, no warnings in UserImpl files; no
+  sorry/admit/native_decide/axiom/push_neg. Temp AxCheckNo.lean deleted.
+- Std axioms only: eigenOK_lambda, eigenOK_theoremB, eigenOK_unique, beaconOK_exists,
+  halts_of_noInfiniteDescent, certify_window, certify_window_exact, eigenOK_lm_eq, theoremB_at,
+  no_at, no_best_class, halts_lambda, yes.
+- + clusterModel_exists, fuKeller_gvec_mutation: no_core, no_of_eigenOK, no, no_runsWith,
+  selected_plus_sameOr, selected_plus_exists, no_plus_class.
+- Window formula + Sage diff written to LEAN-PLAN.md ("Milestone 3: results").
