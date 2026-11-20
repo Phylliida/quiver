@@ -21,3 +21,7 @@ Queue:
 - 2026-11-20: user chose 'Phase I + Phase II' (full removal). Phase I M1 launched now; Phase II scoping blueprint
   to be launched when an agent slot frees (adjacent-descent Lean agent running; max two agents).
 - 2026-11-20: both agents (FK M1, adjacent D) stopped by user accidentally; could not resume; relaunched fresh (FK M1 continues from drafts Defs.lean/RootNZ.lean; D from scratch).
+
+## 2026-11-20 (post-compact)
+- FK M1 resume agent reported done (no Lean changes; PROGRESS.md new). Verifying: lake build FK.RootNZ, grep sorry/axiom, #print axioms, closure. Then commit, launch FK M2 + Phase II scoping blueprint when slots allow (adj-D agent still running => 1 slot).
+- M1 verified (build ok, 27 decls standard axioms, closure 38 modules w/o FuKeller/FKChain/ClusterIndex/ClusterCat). Committing; launching M2 agent next.
