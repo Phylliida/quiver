@@ -187,3 +187,182 @@ theorem backFrom_bridge {n : ℕ} (φ : QuiverMutation.Mat n → Fin n → Quive
 * In this toolchain `push_neg` is deprecated; use `push Not`.
 * To check M2 or M3 statements numerically, copy `M1Num_t.lean`. Its `check` function already
   tests (1.12) and (1.16). Keep `|q| ≤ 3`.
+
+---
+
+## M2: the left-end step for arbitrary `k` (done 2026-11-20)
+
+### Files
+
+| File | Lines | Imports |
+|---|---|---|
+| `lean/QuiverMutation/FK/LeftEndGen.lean` | 343 | `QuiverMutation.FK.RootNZ` only |
+
+Not added to `QuiverMutation.lean` (that happens at M7). Journal: `M2-journal.md`.
+
+### Actual statements (namespace `QuiverMutation.FK`, `variable {n : ℕ}`; `{R : Mat n}` only in the last section)
+
+The five blueprint lemmas:
+```lean
+lemma leftE_mul_apply' {ε : ℤ} {k : Fin n} {R : Mat n} (X : Mat n) (i j : Fin n) :
+    (leftE ε k R * X) i j =
+      if i = k then -X k j + ∑ a, (if a = k then 0 else pos (-ε * R k a)) * X a j
+      else X i j
+lemma offRow_iff {C D : Mat n} (h : C * D = 1) (k ℓ : Fin n) :
+    (∃ i, i ≠ k ∧ C i ℓ ≠ 0) ↔ (∃ i, i ≠ ℓ ∧ D i k ≠ 0)
+lemma sgnCol_leftE_mul {ε : ℤ} {k ℓ : Fin n} {R X : Mat n}
+    (hcohX : (∀ i, 0 ≤ X i ℓ) ∨ ∀ i, X i ℓ ≤ 0)
+    (hcohY : (∀ i, 0 ≤ (leftE ε k R * X) i ℓ) ∨ ∀ i, (leftE ε k R * X) i ℓ ≤ 0)
+    (hoff : ∃ i, i ≠ k ∧ X i ℓ ≠ 0) : sgnCol (leftE ε k R * X) ℓ = sgnCol X ℓ
+lemma leftE_flip' {R Bt C : Mat n} {k ℓ : Fin n} (hkk : R k k = 0) {s : ℤ} (hs : s = 1 ∨ s = -1)
+    (hcol : ∀ i, C i ℓ = if i = k then s else 0)
+    (hrowB : ∀ j, Bt ℓ j = s * ∑ a, R k a * C a j) (hℓℓ : Bt ℓ ℓ = 0) :
+    leftE s k R * (C * (1 + rowE (-s) ℓ Bt)) = leftE (-s) k R * (C * (1 + rowE s ℓ Bt))
+lemma rowB_of_rowG {G Bt R C : Mat n} {k ℓ : Fin n} {s : ℤ} (hGB : G * Bt = R * C)
+    (hrow : ∀ j, G k j = if j = ℓ then s else 0) (hs : s = 1 ∨ s = -1) :
+    ∀ j, Bt ℓ j = s * ∑ a, R k a * C a j
+```
+
+**The abstract induction step** (new, not in the blueprint; it contains both cases):
+```lean
+theorem leftE_step {R Bt C D G : Mat n} {k ℓ : Fin n} (hkk : R k k = 0) (hℓℓ : Bt ℓ ℓ = 0)
+    (hCD : C * D = 1) (hGC : Gᵀ * C = 1) (hGB : G * Bt = R * C)
+    (hcohC : (∀ i, 0 ≤ C i ℓ) ∨ ∀ i, C i ℓ ≤ 0)
+    (hcohD : (∀ i, 0 ≤ D i k) ∨ ∀ i, D i k ≤ 0)
+    (hcohC1 : (∀ i, 0 ≤ (leftE (sgnCol D k) k R * C) i ℓ) ∨
+      ∀ i, (leftE (sgnCol D k) k R * C) i ℓ ≤ 0)
+    (hcohD1 : (∀ i, 0 ≤ ((1 + rowE (sgnCol C ℓ) ℓ Bt) * D) i k) ∨
+      ∀ i, ((1 + rowE (sgnCol C ℓ) ℓ Bt) * D) i k ≤ 0) :
+    leftE (sgnCol D k) k R * C * (1 + rowE (sgnCol (leftE (sgnCol D k) k R * C) ℓ) ℓ Bt) =
+      leftE (sgnCol ((1 + rowE (sgnCol C ℓ) ℓ Bt) * D) k) k R *
+        (C * (1 + rowE (sgnCol C ℓ) ℓ Bt))
+```
+
+The `oppC` step for (I_{d+1}) and the base case (new):
+```lean
+theorem oppC_cons (q : List (Fin n)) (k : Fin n) (hsc : RootSC (-(mutateSeq q R))) :
+    oppC (mutate k R) (k :: q) = oppC R q * leftE (sgnCol (oppC R q) k) k R
+theorem cmat_mutate_singleton (k : Fin n) (R : Mat n) : (seedOf (mutate k R) [k]).C = leftE 1 k R
+lemma rowE_mutate (s : ℤ) (k : Fin n) (R : Mat n) : rowE s k (mutate k R) = rowE (-s) k R
+```
+
+Helpers (all proved, standard axioms):
+```lean
+lemma one_add_rowE_mul_apply (σ : ℤ) (k : Fin n) (R X : Mat n) (i j : Fin n) :
+    ((1 + rowE σ k R) * X) i j =
+      if i = k then -X k j + ∑ a, (if a = k then 0 else pos (σ * R k a)) * X a j else X i j
+lemma one_add_rowE_mul_apply_of_ne {σ : ℤ} {k : Fin n} {R : Mat n} (X : Mat n) {i : Fin n}
+    (hi : i ≠ k) (j : Fin n) : ((1 + rowE σ k R) * X) i j = X i j
+lemma one_add_rowE_neg (ε : ℤ) (k : Fin n) (R : Mat n) : 1 + rowE ε k (-R) = leftE ε k R
+lemma col_one_add_rowE_mul_of_col {σ : ℤ} {k ℓ : Fin n} {R X : Mat n} {s : ℤ}
+    (hcol : ∀ i, X i ℓ = if i = k then s else 0) (i : Fin n) :
+    ((1 + rowE σ k R) * X) i ℓ = if i = k then -s else 0
+lemma col_supp_of_mul_eq_one {C D : Mat n} (h : D * C = 1) {k ℓ : Fin n}
+    (hC : ∀ i, i ≠ k → C i ℓ = 0) : ∀ i, i ≠ ℓ → D i k = 0
+lemma cols_of_not_offRow {C D : Mat n} (h : C * D = 1) {k ℓ : Fin n}
+    (hno : ¬ ∃ i, i ≠ k ∧ C i ℓ ≠ 0) :
+    (sgnCol C ℓ = 1 ∨ sgnCol C ℓ = -1) ∧ (∀ i, C i ℓ = if i = k then sgnCol C ℓ else 0) ∧
+      ∀ i, D i k = if i = ℓ then sgnCol C ℓ else 0
+lemma sgnCol_congr_off {X Y : Mat n} {k ℓ : Fin n}
+    (hcohX : (∀ i, 0 ≤ X i ℓ) ∨ ∀ i, X i ℓ ≤ 0) (hcohY : (∀ i, 0 ≤ Y i ℓ) ∨ ∀ i, Y i ℓ ≤ 0)
+    (hagree : ∀ i, i ≠ k → Y i ℓ = X i ℓ) (hoff : ∃ i, i ≠ k ∧ X i ℓ ≠ 0) :
+    sgnCol Y ℓ = sgnCol X ℓ
+lemma sgnCol_one_add_rowE_mul {σ : ℤ} {k ℓ : Fin n} {R X : Mat n} (hcohX) (hcohY) (hoff) :
+    sgnCol ((1 + rowE σ k R) * X) ℓ = sgnCol X ℓ      -- as sgnCol_leftE_mul, for 1 + rowE σ k R
+def rowS (s : ℤ) (k : Fin n) (R : Mat n) : Mat n := fun i j => if i = k then s * R k j else 0
+lemma mul_rowS_apply (M : Mat n) (s : ℤ) (k : Fin n) (R : Mat n) (i j : Fin n) :
+    (M * rowS s k R) i j = M i k * (s * R k j)
+lemma rowS_mul_apply (s : ℤ) (k : Fin n) (R M : Mat n) (i j : Fin n) :
+    (rowS s k R * M) i j = if i = k then s * ∑ a, R k a * M a j else 0
+lemma one_add_rowE_mul_one_add_rowE {R : Mat n} {k : Fin n} (hkk : R k k = 0) (s : ℤ) :
+    (1 + rowE (-s) k R) * (1 + rowE s k R) = 1 + rowS (-s) k R          -- [NZ, (2.2)]
+theorem rowB_of_col' (hR : IsSkew R) (hsc : RootSC R) (q : List (Fin n)) {k ℓ : Fin n} {s : ℤ}
+    (hs : s = 1 ∨ s = -1) (hcol : ∀ i, (seedOf R q).C i ℓ = if i = k then s else 0) :
+    ∀ j, (seedOf R q).B ℓ j = s * ∑ a, R k a * (seedOf R q).C a j
+theorem leftE_flip_seed (hR : IsSkew R) (hsc : RootSC R) (q : List (Fin n)) {k ℓ : Fin n}
+    {s : ℤ} (hs : s = 1 ∨ s = -1) (hcol : ∀ i, (seedOf R q).C i ℓ = if i = k then s else 0) :
+    leftE s k R * ((seedOf R q).C * (1 + rowE (-s) ℓ (seedOf R q).B)) =
+      leftE (-s) k R * (seedOf R (q ++ [ℓ])).C
+```
+
+### Deviations from the blueprint's M2 list
+
+1. `leftE_mul_apply'` drops `hkk : R k k = 0` and `hε : ε = 1 ∨ ε = -1`. Neither is needed: the
+   formula holds for every `ε` and every `R`, because the diagonal entry of `rowE` is `-2` by
+   definition and the `a = k` term is excluded from the sum. Keeping them would trigger
+   unused-variable warnings. Call it as `leftE_mul_apply' X i j` (`ε`, `k`, `R` are implicit).
+2. The informal "sign-coherent col ℓ" hypotheses of `sgnCol_leftE_mul` are
+   `(∀ i, 0 ≤ X i ℓ) ∨ ∀ i, X i ℓ ≤ 0`, the form used by `RootSC`, `sgnCol_spec` and
+   `SCBoth.oppC_signCoherent`. No `hε` is needed there either.
+3. `leftE_flip'` is proved by NZ's identity route, as asked. With `L± = leftE (±s) k R` and
+   `F± = 1 + rowE (±s) ℓ Bt`: `C F₋ F₊ = C (1 + rowS (-s) ℓ Bt) = (1 + rowS (-s) k R) C = L₊ L₋ C`.
+   The middle step is `hkey`, which uses `hcol`, `hrowB` and `s² = 1`. Then `L₊ C F₋ = L₋ C F₊`
+   follows from `L₊² = F₊² = 1`. The product identity `one_add_rowE_mul_one_add_rowE` needs only
+   `R k k = 0`, not `s = ±1`.
+4. Additions, beyond the list: `leftE_step` (the whole step (II_{d+1}), so M3's case split is
+   already done), `oppC_cons`, `cmat_mutate_singleton` (base case), `rowE_mutate`, and the helpers
+   above. All five blueprint statements are otherwise
+   unchanged.
+
+### Acceptance
+
+* `lake build QuiverMutation.FK.LeftEndGen` succeeds. No build-log line mentions `FK/`. A fresh
+  `lake env lean QuiverMutation/FK/LeftEndGen.lean` prints nothing.
+* There is no `sorry`, `admit`, `native_decide` or `axiom` in the file.
+* `#print axioms` / `Lean.collectAxioms` gives `[propext, Classical.choice, Quot.sound]` for all 22
+  theorems and lemmas in the module. `rowS` depends on no axioms. Script: scratchpad
+  `M2Check.lean`, which iterates over the module's constants.
+* Import closure of `FK.LeftEndGen` (via `Environment.getModuleIdx?`): `Axioms.FuKeller`,
+  `FKChain`, `ClusterIndex` and `ClusterCat` are absent. The declarations `fuKeller_gvec_mutation`,
+  `QuiverMutation.backFrom` and `clusterModel_exists` are absent. The closure has 39
+  `QuiverMutation.*` modules: the 38 of `FK.RootNZ` plus `FK.LeftEndGen` itself.
+* No numerics were needed. Every statement was derived by hand before formalizing, and none looked
+  doubtful.
+
+### Notes for M3 (`FK/Duality.lean`)
+
+* Import `QuiverMutation.FK.LeftEndGen`.
+* **(II_{d+1}) for `(R, k, q ++ [ℓ])` is `leftE_step`.** Instantiate it with:
+  * `C := (seedOf R q).C`, `D := oppC R q`, `G := gmat R q`, `Bt := (seedOf R q).B`;
+  * `hkk` from `hR k k`, and `hℓℓ` from `mutateSeq_isSkew q hR` (see `leftE_flip_seed` for the
+    two-line proof);
+  * `hCD` = (I_d) at `(R, q)`;
+  * `hGC := gmat_transpose_mul_cmat' hR hsc.rootSC q` and `hGB := gmat_mul_B' hR hsc.rootSC q`;
+  * `hcohC := hsc.rootSC q ℓ` and `hcohD := hsc.oppC_signCoherent q k`;
+  * `hcohC1`: `(hsc.mutate k).rootSC (k :: q) ℓ`, rewritten by (II_d) at `(R, k, q)`,
+    `C(μ_k R, k :: q) = leftE (sgnCol (oppC R q) k) k R * C(R, q)`;
+  * `hcohD1`: `hsc.oppC_signCoherent (q ++ [ℓ]) k`, rewritten by the identity
+    `oppC R (q ++ [ℓ]) = (1 + rowE (sgnCol C(R,q) ℓ) ℓ B_q) * oppC R q`.
+  The left side of the conclusion is `C(μ_k R, k :: q ++ [ℓ])`: take `cmat_append_singleton'` at
+  the root `mutate k R` with path `k :: q`, where `(seedOf (mutate k R) (k :: q)).B = B_q`
+  (`mutateSeq_cons`, `mutate_mutate`), then rewrite with (II_d). The right side is
+  `leftE ε' k R * C(R, q ++ [ℓ])` by `cmat_append_singleton'` at `R`, with
+  `ε' = sgnCol (oppC R (q ++ [ℓ])) k` after rewriting by the `oppC` identity. Rewrite
+  `C(R,q) * (1 + rowE …)` back to `C(R, q ++ [ℓ])` instead of unfolding the other way.
+* **The `oppC` identity** is (II_d) at the root `-B_q` with neighbour `ℓ` and path `q.reverse`. In
+  that instance:
+  * `C(-B_q, q.reverse) = oppC R q`, by definition;
+  * `oppC (-B_q) q.reverse = C(R, q)`: use `mutateSeq_neg`, `mutateSeq_reverse`, `neg_neg` and
+    `List.reverse_reverse`;
+  * `leftE σ ℓ (-B_q) = 1 + rowE σ ℓ B_q`, by `rowE_neg` (or `one_add_rowE_neg` read backwards
+    with `R := -B_q` and `neg_neg`);
+  * `C(μ_ℓ(-B_q), ℓ :: q.reverse) = oppC R (q ++ [ℓ])`: use `mutate_neg`, `mutateSeq_append` and
+    `List.reverse_append`.
+
+  So the induction hypothesis must be stated for **all** roots `R'` with `SCBoth R'` and all
+  paths of length `d`, since this instance uses the root `-B_q`, which is not `R`. `SCBoth` for
+  `-B_q` is `hsc.negSeq q`.
+* **(I_{d+1}) for `(mutate k R, k :: q)`** is `oppC_cons q k (hsc.negSeq q).rootSC`, combined with
+  (II_d) at `(R, k, q)`:
+  `C(μ_k R, k :: q) * oppC (μ_k R) (k :: q) = E C D E = E E = 1`. Here `E = leftE ε k R`,
+  `E² = 1` is `one_add_rowE_sq R (-ε) k`, and `C D = 1` is (I_d). To cover a general path `k :: q`
+  from a root `R'`, put `R := mutate k R'` and rewrite `mutate k (mutate k R') = R'`. Here
+  `mutate_mutate` is a simp lemma and needs no skew-symmetry.
+* **Base case `q = []`**: (I_0) is `oppC_nil` with `Matrix.mul_one`. (II_0) is
+  `cmat_mutate_singleton k R` together with `oppC_nil`, `sgnCol 1 k = 1` (`sgnCol_of_col` with
+  `one_apply`, or `unfold sgnCol` and `simp [one_apply]`), and `(seedOf R []).C = 1`.
+* Induct on `d = q.length` with `List.reverseRecOn`, or by strong induction on the length. The
+  (II) step peels the **last** letter (`q ++ [ℓ]`); the (I) step peels the **first** (`k :: q`).
+  So state the claim as `∀ d, ∀ R', SCBoth R' → IsSkew R' → ∀ q, q.length = d → (I) ∧ ∀ k, (II)`.
+* `sgnCol` of a zero column is `1`. That never matters here: `leftE_step` only needs the four
+  coherence facts, and Case 2 recomputes the signs from `cols_of_not_offRow`.
