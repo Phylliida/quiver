@@ -27,7 +27,17 @@ def beacon_vector(Companion, s, U):
     assert w*x != 0, f"(if w*x == 0 the order is degenerate: skip it)"
 
     beacon_vector = s*v_plus + (1/s)*v_minus
-    return beacon_vector
+    return beacon_vector, certify_window(lam_plus, v_plus, v_minus, s)
+
+def certify_window(lam_plus, v_plus, v_minus, s):
+    # least M with s^2*lam_plus^(2M) above and s^2*lam_plus^(-2M) below all |v_minus[k]/v_plus[k]|:
+    # beyond +-M the sign patterns of the rows of C_m no longer change (Lemma gset)
+    if any(x == 0 for x in v_plus) or any(x == 0 for x in v_minus): return 40
+    r = [abs(v_minus[k]/v_plus[k]) for k in range(len(v_plus))]
+    M = 0
+    while not (s^2*lam_plus^(2*M) > max(r) and s^2*lam_plus^(-2*M) < min(r)):
+        M += 1
+    return M
 
 def normalize(c, beacon_vector):
     # if pairing is negative, replace c with -c.
@@ -73,16 +83,6 @@ def descend_adjacent(C, beacon, U):
                 return (a, b), matrix(rows)
     return False
 
-def tri_order(G):
-    # an order making G upper unitriangular with entries <= 0 above the diagonal, or None
-    n = G.nrows(); rem = set(range(n)); order = []
-    if any(G[i,i] != 1 for i in range(n)): return None
-    while rem:
-        cand = [v for v in rem if all(G[x,v] == 0 for x in rem if x != v)]
-        if not cand: return None
-        order.append(min(cand)); rem.remove(min(cand))
-    if any(G[order[a],order[b]] > 0 for a in range(n) for b in range(a+1,n)): return None
-    return order
 
 def st_ok(U, eps):
     n = U.nrows()
@@ -114,7 +114,7 @@ def is_mutation_acyclic(U, s=None, print_reflections=False, return_Cs=False):
     A = U + U.T
     C_vectors = identity_matrix(n)
     if s is None: s = AA(2)^(1/(2*(n+1)))     # s^2 of degree n+1: no height ever vanishes at a seed order
-    beacon = beacon_vector(-U**-1 * U.T, s, U)
+    beacon, mmax = beacon_vector(-U**-1 * U.T, s, U)
     for i in range(n):
         C_vectors[i] = normalize(C_vectors[i], beacon)
     while True:
@@ -126,7 +126,8 @@ def is_mutation_acyclic(U, s=None, print_reflections=False, return_Cs=False):
         C_vectors = result[1]
     B = U.T - U
     R = ClusterQuiver(matrix([[C_vectors[i] * B * C_vectors[j] for i in range(n)] for j in range(n)]))
-    ok = tri_order(C_vectors * U * C_vectors.T) is not None and certify(U, C_vectors) is not None
+    G = C_vectors * U * C_vectors.T     # upper unitriangular throughout the adjacent descent
+    ok = all(G[a,b] <= 0 for a in range(n) for b in range(a+1, n)) and certify(U, C_vectors, mmax) is not None
     if return_Cs:
         return ok, R, C_vectors
     else:
