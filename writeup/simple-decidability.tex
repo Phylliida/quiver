@@ -45,7 +45,7 @@
 \begin{document}
 
 \begin{abstract}
-A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. We give a decision procedure that uses only integer arithmetic: a breadth-first search over the quivers reachable inside the box $|b_{ij}|\le\max(\beta,2)$, followed by a search for a Speyer--Thomas certificate whose entries are bounded by an explicit natural number $\mathrm{XN}_{\le}(n,\beta)$. The correctness proof is formalized in Lean and uses no axioms beyond Lean's three standard ones; this includes a complete formalization of the Speyer--Thomas characterization of $c$-vectors. This note follows the Lean development statement by statement and proof by proof. Five results are used as givens here without proof, all of them proved in Lean without axioms: the Speyer--Thomas theorem, Kac's sign theorem, Ringel's spectral theorem, ``indefinite implies wild'', and a set of explicit separation estimates from \cite{AC}.
+A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. Decidability of this property was first proved by Tang~\cite{Ta}, for all skew-symmetrizable matrices, with tilted and quasitilted algebras and without explicit bounds. We give an independent, elementary decision procedure that uses only integer arithmetic: a breadth-first search over the quivers reachable inside the box $|b_{ij}|\le\max(\beta,2)$, followed by a search for a Speyer--Thomas certificate whose entries are bounded by an explicit natural number $\mathrm{XN}_{\le}(n,\beta)$. The correctness proof is formalized in Lean and uses no axioms beyond Lean's three standard ones; this includes a complete formalization of the Speyer--Thomas characterization of $c$-vectors. This note follows the Lean development statement by statement and proof by proof. Five results are used as givens here without proof, all of them proved in Lean without axioms: the Speyer--Thomas theorem, Kac's sign theorem, Ringel's spectral theorem, ``indefinite implies wild'', and a set of explicit separation estimates from \cite{AC}.
 \end{abstract}
 
 \maketitle
@@ -570,13 +570,14 @@ Remark~\ref{rem:variant} & \lean{XQUQ}, \lean{candQ}, \lean{Xconn}, \lean{Xall},
 \item \emph{What the closed form costs.} Proposition~\ref{prop:small} needs only Theorems~\ref{thm:ST}, \ref{thm:kac}, \ref{thm:ringel} and the arrow inequality. The explicit integer bound needs in addition Theorem~\ref{thm:estimates}; without it, Remark~\ref{rem:variant} gives a correct procedure whose bound is an algebraic number.
 \end{enumerate}
 
-\begin{thebibliography}{How}
+\begin{thebibliography}{AHJL}
 \bibitem[AC]{AC} Research notes, \emph{Deciding mutation-acyclicity of quivers via the Coxeter axis}, \code{writeup/acyclicity.tex} (2026).
 \bibitem[How]{How} R.~B.~Howlett, \emph{Coxeter groups and M-matrices}, Bull.\ London Math.\ Soc.\ \textbf{14} (1982).
 \bibitem[Kac]{Kac} V.~G.~Kac, \emph{Infinite dimensional Lie algebras}, 3rd ed., Cambridge University Press, 1990.
 \bibitem[NZ]{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ \textbf{565} (2012); arXiv:1101.3736.
 \bibitem[Ri94]{Ri94} C.~M.~Ringel, \emph{The spectral radius of the Coxeter transformations for a generalized Cartan matrix}, Math.\ Ann.\ \textbf{300} (1994).
 \bibitem[ST]{ST} D.~Speyer, H.~Thomas, \emph{Acyclic cluster algebras revisited}, in: Algebras, Quivers and Representations, Abel Symp.\ \textbf{8} (2013); arXiv:1203.0277.
+\bibitem[Ta]{Ta} Q.~Tang, \emph{Decidability of mutation-acyclicity}, arXiv:2611.00163 (2026).
 \end{thebibliography}
 
 \end{document}
