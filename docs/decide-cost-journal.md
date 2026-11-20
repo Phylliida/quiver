@@ -130,3 +130,33 @@ Next: numeric checks of L6, L8, L10, seed-order unitriangularity, L12 pipeline (
   dropped); conventions remark with μ_1 check; Ringel remark honest (positivity in std basis:
   [AC]+Lean); u_Q fixed rule; notation clashes fixed. docs/simple-proof/check_seedorder.py:
   150/150 for NZ induction and Q̂ seed orders. Compiles clean. Committed.
+
+# New task (2026-11-19): Lean formalization of simple-decidability.tex
+User: "can you lean formalize its correctness yes?"
+Plan: new leaf files. (1) SimpleCert.lean: IsAxis (∃u>0, φ_u(e_k)>0 ∀k), bound formula
+XQU(sd,u,U,v⁺,v⁻) = 2·G·Λ/h, theorem small_cert_axis (Prop 5.8) — reuse frame/validity parts of
+wild_small_at (WildSmall.lean). Integer-only window argument (no real exponents): balance index
+j_b with ρ^{2j_b} ≤ uM_q/M_p < ρ^{2j_b+2}; if pattern(j_b)=pattern(0) done, else j1 = last j
+in [0,j_b] (or [j_b,0]) with prefix pattern unchanged; flip at j1/j1±1 gives
+ρ^{2j1}|p_a| < u|q_a| < ρ^{2j1+2}|p_a| ⇒ E(j1)=uρ^{-j1}M_q+ρ^{j1}M_p ≤ (1+ρ)G√m ≤ 2ρG√m.
+(2) SimpleDecide.lean: XQU via Classical choices, Xconn B : ℕ (sup over σ, candidate Q),
+Xall n β = sup_{k≤n} sup_{B'∈box} Xconn, decideSimple B := decide(∃ M ∈ reach (max β 2) B,
+certSearch (max (Xall n β) 2) M), decideSimple_iff (copy smallSeed' structure). Halting/
+computability of X not formalized (ℝ noncomputable) — say so.
+- Lean design refined: bound via adjugate (KBound weighted_adj_simple): adjW a b = |Σ_i U_ib
+  adj(ρ−c)_ia|, |pA_a||mA_b| = (|γ|/|χ'(ρ)|)·adjW; Wmax, rowW, colW via ⨆; m = ⨆_a max(Wmax/colW,
+  Wmax/rowW); XQU = 2√(u|γ|Wmax/|χ'(ρ)|)·ρ√m / h, h = ⨅_k φ_u(e_k). Window lemma on h_a(j)=u q_a −
+  ρ^{2j}p_a (sign = pattern), window_pos for balance index jb ≥ 0 (Nat.find first flip), jb<0 by
+  (p,q,u)→(q,p,1/u). Candidates in Xconn: matBox wT n β (closed-form weights bound, as in
+  wild_small_at). XQUQ Q U := if ∃ sd u axis then XQU (choose) else 0 (no sd-uniqueness needed).
+  Files: SimpleCert.lean (window, axis_root, axis_nonvanishing, adjW/XQU, shift_cert,
+  small_cert_axis), SimpleDecide.lean (exists_axis, Xconn, Xall, decideSimple, decideSimple_iff).
+- SimpleCert.lean part 1–2 compiles: hsg, flip_bracket, scale_flip, scale_bal, window_pos,
+  hsg_neg, window_choice (both directions), axis_root, axis_nonvanishing, coxR, adjW, XQU.
+  Next: shift_cert (tail of wild_small_at with k=0, P=L⁻¹) and small_cert_axis (frame copied from
+  wild_small_at; W/rowW/colW via ciSup with hW: adjW = d/E·|pA||mA| from weighted_adj_simple).
+- DONE (2026-11-19): SimpleCert.lean (740 lines) + SimpleDecide.lean (196 lines) build in the
+  package, no sorry/warnings. small_cert_axis (Prop 5.8, bound XQU in adjugate form = note's
+  X(Q,U)), exists_axis, smallData_wild, smallSeedS, decideSimple, decideSimple_iff. Axioms:
+  speyerThomas only (+ Lean's three). README rows + note Remark (Lean status, adjugate form of
+  X) updated. Not formalized: computability of X(B) (Prop 6.1). Committed.

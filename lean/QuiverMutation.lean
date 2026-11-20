@@ -111,6 +111,8 @@ import QuiverMutation.AccelRun
 import QuiverMutation.AccelSteps
 import QuiverMutation.DecideExp
 import QuiverMutation.DecideCost
+import QuiverMutation.SimpleCert
+import QuiverMutation.SimpleDecide
 import QuiverMutation.ArrowIneq
 import QuiverMutation.GenSection
 import QuiverMutation.GenPSet
