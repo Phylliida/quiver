@@ -31,3 +31,17 @@ from them, review against it, iterate a few times.
   "The idea" (R3); status table Lean column info + moonshot defined (R5/R12); tau-shift consistency;
   move impl remarks (rem:impl, rem:exactimpl, rem:auto+prototype, rem:select) to new §Implementations
   (R7); Summary subsection (R11); §3.3 Lean check of example.
+- Round 1 applied + committed (23b235e); status table → longtable (it overflowed a page). 46 pp.
+  My re-score after round 1: R1 2, R2 3, R3 2, R4 2, R5 2, R6 2, R7 2, R8 3, R9 2, R10 2, R11 2,
+  R12 2–3. Cold reader agent launched for R13 (Part 1 comprehension Qs, Part 2 rubric + top-5 fixes).
+  Not editing acyclicity.tex until the reader finishes. M11 (ST descent spike) also running.
+- Reader round 1 (R13): answered Q1–Q6 mostly right; scores R1 2, R2 2, R3 1, R4 3, R5 1, R6 1, R7 1,
+  R8 2, R9 2, R10 2, R11 2, R12 2. Real findings (verified): example identity C G U Gᵀ Cᵀ = U is
+  vacuous (C G = −I); certificate real-root condition needs moves or a root test; status table
+  contradictions (walk/bounded "not implemented" vs float walk + exact Alg 4′ implemented; Selection
+  Lean status; NO row cites B); notation overload (L, Λ, χ, ℓ, u, N(φ) undefined); Thm M elementary
+  form = arrow ineq + (H3) directedness.
+- Round 2 plan: rank-3 step-by-step example (B=μ3μ2(1,1,3)=(11,−4,3), verified: 2 moves, C rows
+  real roots, exchange = B); fix example checks; dependency box; table fixes; Thm M elementary
+  remark; "The idea" stand-in + terms; notation renames (Λ→Θ, L→lg in §6.5, χ(Dyer)→Ξ, N→Inv,
+  ℓ=2logρ→ϖ, u remark); UG/rank4 → appendix; §6 opener; trim history.
