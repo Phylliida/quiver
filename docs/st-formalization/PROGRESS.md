@@ -1064,3 +1064,110 @@ length `n` (so the reflection length of `c` is `n`, a by-product of [IS]'s argum
   `simple`, `dimv_simpleRep`) by `w`, then reshift each term by the sign.
 * If a list form is more convenient, `ofFn_hurwitzWord` and `HR` are available; `HR.symm` needs
   norm-2 entries (`norm2_of_realRoot`).
+
+---
+
+## M9 — braid lifting and [ST, §8] "if" (2026-11-20, done)
+
+File (new; nothing else edited): `lean/QuiverMutation/ST/Braid.lean` (282 lines). Imports
+`QuiverMutation.ST.Noncrossing` and `QuiverMutation.ST.Hurwitz` only. **Downstream should
+`import QuiverMutation.ST.Braid`** (and `ST.OnlyIf` / `ST.CanMutate` separately as needed; a scratch
+file importing `ST.Braid` and `ST.OnlyIf` together compiles). Journal: `M9-journal.md`.
+
+Acceptance: `lake build QuiverMutation.ST.Braid` succeeds with no warnings from `ST/Braid.lean`; no
+`sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on all 14 checked declarations
+(`braidAct`, `braidWord`, `braidAct_true/false`, `braidWord_append`, `IsExcSeq.braidAct`,
+`IsExcSeq.braidWord`, `cls_braidAct`, `cls_braidWord`, `cls_reshift`, `IsExcSeq.isNoncrossing`,
+`exists_isExcSeq_of_reflProd`, `exists_noncrossing_of_conditions`; `reshift`): `[propext,
+Classical.choice, Quot.sound]` (`reshift`: `[propext, Quot.sound]`). `Axioms.Literature`, `Weyl`,
+`NZ`, `TheoremA`, `Certificate`, `SeedOrder`, `IgusaSchiffler` are not in the import closure
+(`Environment.getModuleIdx?`). The blueprint statements were checked by applying the theorems
+positionally to the blueprint's binders in a scratch file, and `exists_noncrossing_of_conditions
+(k := ℚ)` elaborates. Sources checked: [ST] main.tex §8 (l. 1151–1217), L 4.1; [HK] Prop `pr:braidaction`
+(braid action on real exceptional sequences) and §4 ("The braid group action", Prop 4.6); [IS] Thm 4.1.
+
+### Main theorems (final statements; namespace `QuiverMutation.ST`)
+```lean
+noncomputable def braidAct {m : ℕ} (g : Bool × ℕ) (E : Fin m → SRep k B0) : Fin m → SRep k B0
+  -- same shape as `hurwitz`: if g.2 + 1 < m, position g.2 ↦ (g.1 ? lmutD (E i) (E (i+1)) : E (i+1)),
+  -- position g.2 + 1 ↦ (g.1 ? E i : rmutD (E i) (E (i+1))); otherwise identity     -- = blueprint
+noncomputable def braidWord {m : ℕ} (w : List (Bool × ℕ)) (E : Fin m → SRep k B0) :=
+  w.foldl (fun E g => braidAct g E) E                    -- braidWord_nil/cons (simp), braidWord_append
+theorem IsExcSeq.braidAct {m : ℕ} {E : Fin m → SRep k B0} (hE : IsExcSeq E) (g : Bool × ℕ) :
+    IsExcSeq (ST.braidAct g E)                                                     -- no hskew/hup
+theorem IsExcSeq.braidWord (hE : IsExcSeq E) (w : List (Bool × ℕ)) : IsExcSeq (ST.braidWord w E)
+theorem cls_braidAct (hskew : IsSkew B0) (hup : UpperLabelled B0) (hE : IsExcSeq E) (g) (a : Fin m) :
+    (ST.braidAct g E a).cls = hurwitz (cartan B0) g (fun b => (E b).cls) a
+theorem cls_braidWord (hskew : IsSkew B0) (hup : UpperLabelled B0) {m : ℕ} {E : Fin m → SRep k B0}
+    (hE : IsExcSeq E) (w : List (Bool × ℕ)) (a : Fin m) :
+    ((w.foldl (fun E g => ST.braidAct g E) E) a).cls =
+      hurwitzWord (cartan B0) w (fun b => (E b).cls) a                             -- = blueprint
+def reshift (E : Fin m → SRep k B0) (u : Fin m → Vec n) : Fin m → SRep k B0 :=
+  fun p => ⟨(E p).X, if Nonneg (u p) then 0 else -1⟩          -- reshift_X (simp), reshift_s, IsExcSeq.reshift
+lemma cls_reshift (hE : IsExc (E p).X) (hu : (E p).cls = u p ∨ (E p).cls = -u p) :
+    (reshift E u p).cls = u p
+/-- [ST, §8], noncrossing check. -/
+theorem IsExcSeq.isNoncrossing (hskew) (hup) {F : Fin n → SRep k B0} (hF : IsExcSeq F)
+    (hs : ∀ p, (F p).s = 0 ∨ (F p).s = -1)
+    (hpos : ∀ p q, p < q → ¬ ((F p).s = -1 ∧ (F q).s = 0))
+    (h2 : ∀ p q, p ≠ q → (F p).s = (F q).s → bil (cartan B0) (F p).cls (F q).cls ≤ 0) :
+    IsNoncrossing F
+/-- [IS, Thm 4.1] (2)⇒(1), shifted form. -/
+theorem exists_isExcSeq_of_reflProd (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (r : Fin n → Vec n) (hr : ∀ a, IsRealRoot (cartan B0) (r a))
+    (hprod : reflProd (cartan B0) r = coxeter B0) :
+    ∃ E : Fin n → SRep k B0, IsExcSeq E ∧ (∀ a, (E a).s = 0 ∨ (E a).s = -1) ∧ ∀ a, (E a).cls = r a
+theorem exists_noncrossing_of_conditions (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (v : Fin n → Vec n) (h1 : ∀ a, IsRealRoot (cartan B0) (v a))
+    (h2 : ∀ a b, a ≠ b → SameSign (v a) (v b) → bil (cartan B0) (v a) (v b) ≤ 0)
+    (h3 : ∃ τ : Equiv.Perm (Fin n), (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
+      reflProd (cartan B0) (v ∘ τ) = coxeter B0) :
+    ∃ V : Fin n → SRep k B0, IsNoncrossing V ∧ ∀ a, (V a).cls = v a                 -- = blueprint
+```
+`k` is implicit (`variable {k : Type} [Field k]`), as in M7. Helpers: `braidAct_of_not_lt`,
+`braidAct_true h : braidAct (true, i) E = fun c => if c = ⟨i,_⟩ then lmutD … else if c = ⟨i+1,h⟩
+then E ⟨i,_⟩ else E c` and `braidAct_false` (the exact shapes of M4's `lmut_adj`/`rmut_adj`).
+
+### [ST, §8] checked against the source
+* The argument is correct. One step is implicit: [ST] check `Hom(E_i, E_j) = 0` for same-sign
+  `i < j` (via (2) and L 4.1) and say the pair `E_i ∈ S`, `E_j ∈ S[-1]` (`i < j`) is automatic,
+  but noncrossing also needs `Hom = 0 = Ext^{-1}` from a **negative** term to a **positive** one
+  (`Ext¹(N, X) = 0 = Hom(N, X)`). This holds because the sequence is ordered positives first
+  (condition (3)), so every negative term comes after every positive term and exceptionality
+  kills `Ext^•(later, earlier)`. Hence the hypothesis `hpos` of `IsExcSeq.isNoncrossing` is
+  needed. Checked example (`A_2`, `b_12 = 1`): `F = (S_1[-1], S_2)` is exceptional (its modules
+  `(S_1, S_2)` are), (2) holds vacuously, but `Hom(S_1[-1], S_2) = Ext¹(S_1, S_2) = k ≠ 0`, so `F`
+  is not noncrossing. Consistently, `(-e_1, e_2)` violates (3) (the only positives-first order gives
+  `s_2 s_1 ≠ s_1 s_2`) and is not a c-vector family (the two mutations of the base seed give
+  `(-e_1, e_1 + e_2)` and `(e_1, -e_2)`).
+* Minor: "`[E_i]` is the reflection in `v_i`" should read "`t_{[E_i]}` is the reflection in `v_i`".
+  The `b_ij ≥ 0` for `i ≥ j` typo is already in BLUEPRINT §1.
+* [IS] state Thm 4.1 for algebraically closed `K` and modules (classes `±`); here no field
+  hypothesis is needed and classes are exact, because the lifted braid moves are M4's shifted
+  mutations (proved over any field) and the exceptional sequence starts from the simples.
+
+### Deviations from the blueprint's M9
+* None in the four planned statements (`braidAct`, `IsExcSeq.braidAct`, `cls_braidWord`,
+  `exists_noncrossing_of_conditions`); `IsExcSeq.braidAct` needs no `hskew`/`hup` (it is pure
+  M4), so the blueprint's `(hskew) (hup)` binders were dropped there.
+* Additions: `braidWord` (the blueprint's `foldl`, by `rfl`), `cls_braidAct`, `reshift`/
+  `cls_reshift`, `IsExcSeq.isNoncrossing` ([ST, §8] as a standalone lemma), and
+  `exists_isExcSeq_of_reflProd` ([IS, Thm 4.1] (2)⇒(1) with exact classes).
+* Size: 282 lines (blueprint 0.9–1.4k). M4's `lmut_adj`/`rmut_adj`/`lmutD_cls`/`rmutD_cls`, M5's
+  `isNoncrossing_of`/`comp_perm` and M8's `hurwitz_transitive` fitted directly; defining
+  `braidAct` with exactly the `if`-structure of `hurwitz` made the class check a single
+  `simp only [braidAct, hurwitz, dif_pos h]; split_ifs`.
+
+### Notes for M10
+* `speyerThomas_if_of_connected`: from the conditions, `obtain ⟨V, hV, hcls⟩ :=
+  exists_noncrossing_of_conditions (k := ℚ) hskew hup v h1 h2 h3`; real roots of the classes are
+  `fun a => hcls a ▸ h1 a` (needed for the status-note version of `NCConnected`). Then
+  `hc V hV …` gives `is` with `IsSignedSimple (is.foldl ST.ncMut V)`;
+  `reachable_of_signedSimple` (applied to `(hV.ncMut …)`-iterated noncrossing, by induction) and
+  `reachable_cmut_iff` along `is` (induction on `is` **generalizing `V`**:
+  `(i :: is).foldl ncMut V = is.foldl ncMut (ncMut V i)`, `hV.ncMut i : IsNoncrossing (ncMut V i)`).
+  Finally rewrite `fun a => (V a).cls = v` by `funext hcls`.
+* `exists_noncrossing_of_conditions` produces `V = F ∘ τ.symm` with `F` an exceptional sequence;
+  nothing about `V` beyond `IsNoncrossing V` and the classes should be needed.
+* Pitfall (same as M6's): inside `namespace IsExcSeq`, `braidAct`/`braidWord`/`reshift` resolve to
+  the theorems `IsExcSeq.braidAct` etc.; write `ST.braidAct`.
