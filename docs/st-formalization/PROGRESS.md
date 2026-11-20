@@ -1307,3 +1307,76 @@ bil B0 x x = 0`, `bil_simple_simple_apply S i j : bil S (simple i) (simple j) = 
   with `hc` in place of `ST.ncConnected hskew hup` this already compiles against the copied axiom
   text (shape check above).
 * `Reachable B0 v` is definitionally the axiom's left side (`Iff.rfl`), so either form can be used.
+
+---
+
+## M12a — chain lemma, no local minimum, Lemma 6 (2026-11-20, done)
+
+Files (new; nothing else edited). Both import **only** `QuiverMutation.ST.Prelim`. Journal:
+`M12a-journal.md`.
+* `lean/QuiverMutation/ST/Chain.lean` (256 lines): descent.md Lemmas 3 and 4.
+* `lean/QuiverMutation/ST/SignedSimple.lean` (178 lines): descent.md Lemma 6 (the matrix lemma).
+
+Acceptance: `lake build QuiverMutation.ST.Chain QuiverMutation.ST.SignedSimple` succeeds with no
+warnings from either file; no `sorry`/`admit`/`native_decide`/`axiom`. `#print axioms` on
+`no_nonneg_chain`, `no_local_min`, `exists_simple_of_gram`, `SignedSimple.eq_simple_aux`,
+`Chain.roots`, `Chain.twoSided_rec`: `[propext, Classical.choice, Quot.sound]`.
+`Axioms.Literature`, `Weyl`, `Checker` are not in the import closure. **Clash check:** a scratch
+file importing `ST.Chain`, `ST.SignedSimple`, `ST.Reach`, `ST.CanMutate` and every other `ST/`
+module compiles, and the two `example`s restating descent.md §5 verbatim typecheck against the
+theorems.
+
+### Main theorems (final statements = descent.md §5; namespace `QuiverMutation.ST`, `{n} {B0 : Mat n}` implicit)
+```lean
+theorem no_nonneg_chain (hskew : IsSkew B0) {h : ℤ} (hh : 3 ≤ h) (y : ℤ → Vec n)
+    (hrec : ∀ m, y (m + 1) + y (m - 1) = h • y m)
+    (h0 : IsRealRoot (cartan B0) (y 0)) (h1 : IsRealRoot (cartan B0) (y 1))
+    (hp : bil (cartan B0) (y 0) (y 1) = h) (hpos : ∀ m, Nonneg (y m)) : False
+theorem no_local_min (hskew : IsSkew B0) {x v : Vec n} {h : ℤ} (hh : 1 ≤ h)
+    (hx : IsRealRoot (cartan B0) x) (hv : IsRealRoot (cartan B0) v)
+    (hxn : Nonneg x) (hvn : Nonneg v) (hne : x ≠ v) (hp : bil (cartan B0) x v = h) :
+    ¬ ((∀ i, x i ≤ v i) ∧ ∀ i, x i ≤ h * x i - v i)
+theorem exists_simple_of_gram {U : Mat n} (hU : IsUnitri U) {w : Fin n → Vec n}
+    (hw : ∀ a, Nonneg (w a)) (hG : IsUnitri ((colMat w)ᵀ * U * colMat w))
+    (hle : ∀ a b, a < b → bil U (w a) (w b) ≤ 0) : ∀ a, ∃ i, w a = simple i
+```
+No auxiliary hypothesis was changed. Lemma 6 is stated for a family `w` (so `D = colMat w`, whose
+column `a` is `w a`), matching `IsExcSeq.gram_dimv_unitri`'s shape.
+
+### Helpers (namespaced; no clash risk)
+* `ST.Chain`: `eq_simple_of_support` (a nonneg real root of a Cartan-like `S` supported on `{i}`
+  is `e_i`), `step`, `roots` (Lemma 3 (a): `∀ m, root (y m) ∧ root (y (m+1)) ∧ (y m, y (m+1)) = h`,
+  any Cartan-like `S`), `ne_simple` (Lemma 3 (b)), `sum_reflSimple`, `bil_self_eq_sum`,
+  `shiftPerm`, `twoSided h x v : ℤ → Vec n` (two-sided solution of the recurrence with
+  `y 0 = x`, `y 1 = v`, via `zpow` in `Equiv.Perm (Vec n × Vec n)`), `twoSided_rec`,
+  `twoSided_zero/one/neg_one`, `nonneg_forward`.
+* `ST.SignedSimple`: `restrict` (delete the last vertex), `restrict_isUnitri`, `bil_restrict`,
+  `eq_simple_aux` (Lemma 6 with the Gram hypotheses written as `bil U (w a) (w b)` = 1 / = 0 / ≤ 0).
+
+### How the paper proofs went
+* All three proofs were formalized exactly as written in descent.md §3.3 / §3.5; **no gaps**.
+* Lemma 3 (c): ordinary induction on `N : ℕ` with `∑ i, y 0 i < N` (no `height`: it lives in
+  `Checker.lean`, outside Prelim's closure; no `toNat` needed).
+* Lemma 6: induction on `n`, deleting vertex `Fin.last n` (`Fin.sum_univ_castSucc`) and the vector
+  `w b₀` (`b₀.succAbove`, strictly monotone, so triangularity is kept). `α = D⁻¹ *ᵥ e_last` over
+  `ℤ` (`det D * det D = det G = 1`, `mul_nonsing_inv`); `α ≥ 0` by `WellFoundedLT.induction`. So the
+  reindexing of `B0` that descent.md §3.5 worried about never arises: `U` is arbitrary.
+
+### Notes for M12b
+* **Lemma 5, positive case** (`V_k = (X,0)`, `V_j = (N,-1)`): apply
+  `no_local_min hskew (h := hom(X,N)) _ hx hn X.dimv_nonneg N.dimv_nonneg hne hp ⟨hxn, hxκ⟩` with
+  `x = X.dimv = (V k).cls`, `v = N.dimv = -(V j).cls` (real root by `IsRealRoot.neg
+  (isCartanLike_cartan hskew)`), `hne` from `dimv_ne`, and `hp : bil (cartan B0) x n = h` from
+  `bil_cartan_cls` / `euler` with `ext(X,N) = hom(N,X) = ext(N,X) = 0` (Lemma 0). The second
+  conjunct is coordinatewise: from `x ≤ dim K = h • x - n` use `Pi.sub_apply, Pi.smul_apply,
+  smul_eq_mul`. Negative case: the same theorem for the pair `(n, x)`.
+* `hh : 1 ≤ h` is `Nat.one_le_iff_ne_zero`/`Int` cast of `homDim X N ≠ 0`.
+* **Lemma 6 application:** with `τ` the exceptional order of `IsNoncrossing.gram_unitri`/(EX) and
+  `w a = (V (τ a)).X.dimv`:
+  `exists_simple_of_gram (companion_isUnitri B0) (fun a => (V (τ a)).X.dimv_nonneg)
+   (IsExcSeq.gram_dimv_unitri hskew hup hE) hle`, where `hle a b hab` rewrites
+  `bil (companion B0) _ _` with `← euler hskew hup` and uses `hom = 0` (NC1–NC3 plus `H = ∅`).
+  Then `(V (τ a)).cls = ±(V (τ a)).X.dimv` (`SRep.cls_of_s_eq_zero` / `cls_of_s_eq_neg_one`) gives
+  `IsSignedSimple V` after reindexing by `τ` (`τ.surjective`).
+* Do not redeclare `Chain.*`/`SignedSimple.*`; `ST.restrict` etc. are free only inside those
+  namespaces.
