@@ -29,3 +29,6 @@ Queue:
 - D committed 6083c5e. Phase II scoping blueprint agent launched (PHASE2-BLUEPRINT.md, phase2-scoping-journal.md). Running: M2 + Phase II scoping (2 agents).
 - M2 agent reported done (LeftEndGen.lean 343 lines). Verifying.
 - M2 verified (build ok, 54 FK constants standard axioms). Committing; launching M3.
+- M2 committed 70521a0; M3 agent launched. Dependency check: theoremA does not import tu_arrow; AStep.isUnitri no; exists_astep_of_pos, prop_descent, adj_descent_correct, theoremBp, axis_chamber all use tu_arrow (arrow form of Thm M).
+- M3 agent done (Duality.lean 196 lines). Verifying.
+- M3 verified (68 FK constants standard axioms). Committing; launching M4.

@@ -366,3 +366,140 @@ theorem leftE_flip_seed (hR : IsSkew R) (hsc : RootSC R) (q : List (Fin n)) {k �
   So state the claim as `∀ d, ∀ R', SCBoth R' → IsSkew R' → ∀ q, q.length = d → (I) ∧ ∀ k, (II)`.
 * `sgnCol` of a zero column is `1`. That never matters here: `leftE_step` only needs the four
   coherence facts, and Case 2 recomputes the signs from `cols_of_not_offRow`.
+
+---
+
+## M3: NZ duality by simultaneous induction (done 2026-11-20)
+
+### Files
+
+| File | Lines | Imports |
+|---|---|---|
+| `lean/QuiverMutation/FK/Duality.lean` | 196 | `QuiverMutation.FK.LeftEndGen` only |
+
+Not added to `QuiverMutation.lean` (that happens at M7). Journal: `M3-journal.md`. No other file
+was edited. The blueprint estimated 400–600 lines; M2's `leftE_step`, `oppC_cons` and
+`cmat_mutate_singleton` left only bookkeeping, so no split was needed.
+
+### Actual statements (namespace `QuiverMutation.FK`, `variable {n : ℕ} {R : Mat n}`)
+
+The three blueprint theorems, with the planned statements:
+```lean
+theorem nz_duality (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) :
+    (seedOf R q).C * oppC R q = 1 ∧
+      ∀ k, (seedOf (mutate k R) (k :: q)).C =
+        leftE (sgnCol (oppC R q) k) k R * (seedOf R q).C
+theorem gmat_transpose_eq_oppC (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) :
+    (gmat R q)ᵀ = oppC R q
+theorem gmat_row_sign (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) (k : Fin n) :
+    ∀ j, 0 ≤ sgnCol (oppC R q) k * gmat R q k j
+```
+
+Unpacked forms, for M4:
+```lean
+theorem cmat_mul_oppC (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) :
+    (seedOf R q).C * oppC R q = 1                                              -- (1.12)
+theorem oppC_mul_cmat (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) :
+    oppC R q * (seedOf R q).C = 1
+theorem cmat_cons_mutate (hR : IsSkew R) (hsc : SCBoth R) (k : Fin n) (q : List (Fin n)) :
+    (seedOf (mutate k R) (k :: q)).C = leftE (sgnCol (oppC R q) k) k R * (seedOf R q).C  -- (1.16)
+theorem oppC_append_singleton (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) (ℓ : Fin n) :
+    oppC R (q ++ [ℓ]) = (1 + rowE (sgnCol (seedOf R q).C ℓ) ℓ (seedOf R q).B) * oppC R q
+theorem gmat_apply_eq_oppC (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) (k j : Fin n) :
+    gmat R q k j = oppC R q j k
+```
+
+The induction and its steps:
+```lean
+theorem nz_duality_len (d : ℕ) :
+    ∀ (R : Mat n), IsSkew R → SCBoth R → ∀ q : List (Fin n), q.length = d →
+      (seedOf R q).C * oppC R q = 1 ∧
+        ∀ k, (seedOf (mutate k R) (k :: q)).C =
+          leftE (sgnCol (oppC R q) k) k R * (seedOf R q).C
+lemma sgnCol_one (k : Fin n) : sgnCol (1 : Mat n) k = 1
+lemma nzDual_nil (R : Mat n) :                                                 -- (I_0) ∧ (II_0)
+    (seedOf R []).C * oppC R [] = 1 ∧
+      ∀ k, (seedOf (mutate k R) [k]).C = leftE (sgnCol (oppC R []) k) k R * (seedOf R []).C
+lemma dualI_cons (hsc : SCBoth R) (q : List (Fin n)) (k : Fin n)              -- (I_{d+1})
+    (hI : (seedOf R q).C * oppC R q = 1)
+    (hII : (seedOf (mutate k R) (k :: q)).C = leftE (sgnCol (oppC R q) k) k R * (seedOf R q).C) :
+    (seedOf (mutate k R) (k :: q)).C * oppC (mutate k R) (k :: q) = 1
+lemma oppC_append_singleton_of (q : List (Fin n)) (ℓ : Fin n)                  -- (II_d) at -B_q, read as oppC
+    (h : (seedOf (mutate ℓ (-(mutateSeq q R))) (ℓ :: q.reverse)).C =
+      leftE (sgnCol (oppC (-(mutateSeq q R)) q.reverse) ℓ) ℓ (-(mutateSeq q R)) *
+        (seedOf (-(mutateSeq q R)) q.reverse).C) :
+    oppC R (q ++ [ℓ]) = (1 + rowE (sgnCol (seedOf R q).C ℓ) ℓ (seedOf R q).B) * oppC R q
+lemma dualII_append (hR : IsSkew R) (hsc : SCBoth R) (q : List (Fin n)) (k ℓ : Fin n)  -- (II_{d+1})
+    (hI : (seedOf R q).C * oppC R q = 1)
+    (hII : (seedOf (mutate k R) (k :: q)).C = leftE (sgnCol (oppC R q) k) k R * (seedOf R q).C)
+    (hopp : oppC R (q ++ [ℓ]) = (1 + rowE (sgnCol (seedOf R q).C ℓ) ℓ (seedOf R q).B) * oppC R q) :
+    (seedOf (mutate k R) (k :: (q ++ [ℓ]))).C =
+      leftE (sgnCol (oppC R (q ++ [ℓ])) k) k R * (seedOf R (q ++ [ℓ])).C
+```
+
+### Proof structure
+
+Plain induction on `d` (each step needs only length `d`, so strong induction is unnecessary),
+with the claim quantified over all skew roots with `SCBoth`, as M2 advised.
+* (I_{d+1}): `cases q`, then use the induction hypothesis at the root `mutate k R` (`SCBoth.mutate`,
+  `mutate_isSkew`). `dualI_cons` there gives the claim for `mutate k (mutate k R)`, and
+  `mutate_mutate` rewrites that to `R`.
+* (II_{d+1}): `List.eq_nil_or_concat`, then use the induction hypothesis at `R` (path `q`) and at
+  `-(mutateSeq q R)` (path `q.reverse`, `SCBoth.negSeq`, `isSkew_neg ∘ mutateSeq_isSkew`).
+  `dualII_append` is M2's `leftE_step` with the instantiation M2 described, plus
+  `cmat_append_singleton'` at both ends.
+
+### Deviations from the blueprint's M3 list
+
+None in the three planned statements. Additions: the unpacked forms and the step lemmas above.
+`oppC_append_singleton` (the right-end step of `oppC`) is new and may help M4 or later
+milestones.
+
+### Acceptance
+
+* `lake build QuiverMutation.FK.Duality` succeeds. No build-log line mentions `FK/`. A fresh
+  `lake env lean QuiverMutation/FK/Duality.lean` prints nothing.
+* There is no `sorry`, `admit`, `native_decide` or `axiom` in `FK/`.
+* `Lean.collectAxioms` over all 14 non-internal constants of the module gives
+  `[propext, Classical.choice, Quot.sound]` for each. Script: scratchpad `M3Check.lean`.
+* Import closure of `FK.Duality` (via `Environment.getModuleIdx?`): `Axioms.FuKeller`, `FKChain`,
+  `ClusterIndex` and `ClusterCat` are absent, and no module name in the closure contains these
+  names. The declarations `fuKeller_gvec_mutation`, `QuiverMutation.backFrom` and
+  `clusterModel_exists` are absent. The closure has 40 `QuiverMutation.*` modules: the 39 of
+  `FK.LeftEndGen` plus `FK.Duality`.
+* No numerics were run. The statements had already been checked numerically in M1 (`M1Num_c.lean`,
+  2080 cases). Nothing looked doubtful while formalizing.
+
+### Notes for M4 (`FK/Transition.lean`)
+
+* Import `QuiverMutation.FK.Duality`.
+* **`gmat_cons_mutate` is already checked** (scratchpad `M3M4Probe.lean`, compiles as an
+  `example`):
+  ```lean
+  theorem gmat_cons_mutate (hR : IsSkew R) (hsc : SCBoth R) (k : Fin n) (q : List (Fin n)) :
+      gmat (mutate k R) (k :: q) = (leftE (sgnCol (oppC R q) k) k R)ᵀ * gmat R q := by
+    refine leftInv_unique
+      (gmat_transpose_mul_cmat' (mutate_isSkew hR) (hsc.mutate k).rootSC (k :: q)) ?_
+    rw [cmat_cons_mutate hR hsc, transpose_mul, transpose_transpose]
+    have hE : leftE (sgnCol (oppC R q) k) k R * leftE (sgnCol (oppC R q) k) k R = 1 :=
+      one_add_rowE_sq R _ k
+    calc (gmat R q)ᵀ * leftE (sgnCol (oppC R q) k) k R *
+          (leftE (sgnCol (oppC R q) k) k R * (seedOf R q).C)
+        = (gmat R q)ᵀ * (leftE (sgnCol (oppC R q) k) k R *
+            leftE (sgnCol (oppC R q) k) k R) * (seedOf R q).C := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [hE, Matrix.mul_one, gmat_transpose_mul_cmat' hR hsc.rootSC q]
+  ```
+* `rw [one_add_rowE_sq]` does not fire on `leftE ε k R * leftE ε k R` (the head symbol is `leftE`,
+  although it is an `abbrev`). State it as a `have … := one_add_rowE_sq R _ k`, as above and in
+  `dualI_cons`.
+* `gvec_transition`: `(Eᵀ g)_i = ∑ a, E a i * g a`. Only row `k` of `E = leftE ε k R` is off the
+  identity, so `(Eᵀ g)_i = g_i + E k i * g_k` for `i ≠ k` (`E k i = pos (-ε * R k i)`, `rowE`),
+  and `(Eᵀ g)_k = -g_k`. Compare with `gMut R k g i = g_i + pos (R i k) g_k - R i k min (g_k) 0`.
+  Use `R i k = -R k i` (skew) and `gmat_row_sign hR hsc q k l : 0 ≤ ε * g_k` with
+  `g = fun i => gmat R q i l`. Split on `ε = 1` (then `g_k ≥ 0`, `min = 0`) and `ε = -1`
+  (then `g_k ≤ 0`, `min = g_k`). `sgnCol_spec (hsc.oppC_signCoherent q k)` gives `ε = ±1`.
+  `LeftEnd.mul_one_add_rowE_apply` and `rowE` entries handle the matrix side.
+* For `backFrom_gMut_simple` (induction on `p`, cons case) use the induction hypothesis at the root
+  `mutate k R` (`hsc.mutate k`, `mutate_isSkew hR`), then `gvec_transition` at that root, and
+  rewrite `mutate k (mutate k R) = R` (`mutate_mutate`, simp). The orientation was checked
+  numerically in M1: `backFrom gMut R (k :: p) v = gMut (mutate k R) k (backFrom gMut (mutate k R) p v)`.
