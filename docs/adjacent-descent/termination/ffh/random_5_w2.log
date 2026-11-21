@@ -1,0 +1,2 @@
+SUSPECT random [[1, 0, -1, 2, -2], [0, 1, 2, -1, -1], [0, 0, 1, -2, 0], [0, 0, 0, 1, -1], [0, 0, 0, 0, 1]] 613/1000 ('stall', 7) ('stall', 8) ('stall', 7)
+random 5 w 2 seed 52 U tested 513 tally {('stall', 'same'): 3520, ('obtuse', 'same'): 70, ('stall', 'DIFF'): 1} max steps {'stall': 1149, 'obtuse': 8}

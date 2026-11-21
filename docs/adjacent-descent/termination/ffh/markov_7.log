@@ -1,0 +1,1 @@
+markov 7 w 3 seed 107 U tested 34 tally {('stall', 'same'): 238} max steps {'stall': 362}

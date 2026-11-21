@@ -1,0 +1,4 @@
+('first', 'stall', 'same') 200
+('greedy', 'stall', 'same') 200
+('last', 'stall', 'same') 200
+('random', 'stall', 'same') 200

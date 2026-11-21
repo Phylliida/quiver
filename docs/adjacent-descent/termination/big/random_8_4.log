@@ -1,0 +1,1 @@
+random 8 tally {('stall', 'same'): 12} max steps {'stall': 13}

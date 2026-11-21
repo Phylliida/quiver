@@ -1,0 +1,1 @@
+pair 4 w 3 seed 204 U tested 604 tally {('stall', 'same'): 3724, ('obtuse', 'same'): 504} max steps {'stall': 165, 'obtuse': 7}

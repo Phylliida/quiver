@@ -68,3 +68,19 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
 - kerB candidates: n=4 all eigen-tie; n=5 48 valid runs all stall (max 2179 steps): block normalized G pattern (-2,-2,+2) => affine pair walk, finite. Prop 2.5 forced pattern needs eps=(+,-,-) i.e. G=(+2,-2,-2); searching for that.
 - STRONG LEAD: kerB + Prop2.5 pattern: 63/73 first-found runs precision-dependent, 2 cap at both dps (one at ALG s: B=[[0,2,-2,-4,2],[-2,0,2,0,-5],[2,-2,0,4,3],[4,0,-4,0,-4],[-2,5,-3,4,0]]). Verifying mechanism.
 - Confirmed: B=[[0,2,-2,-4,2],...] alg s: block-only moves 41k+ steps, stops 41016 (dps60) vs 41364 (dps120) => precision-limited => likely infinite. Sent lead to termination agent (certify) and proof agent (redirect to strongest true theorem / sound stopping rule). Scripts kerB_test.py, kerB_p25.py.
+- User: does kerB counterexample survive totally-proper order + Perron rule? Testing selected_order on kerB family, then first-found adjacent at selected order.
+- kerB family under SELECT: n=5 400 trials: type none 301, unit 18, sign test fails 47, Lambda empty 24, flip 5, perron zero 2, ok 3 (those 3 degenerate: repeated eigenvalues at dps120; stall in <=8 steps at dps60). n=6 250: none pass selection. => kerB counterexamples do not survive SELECT. Launching broad test: random quivers, adjacent first-found at selected order.
+- Termination agent report: certified counterexample D (U_m) for user program at algebraic s and all rational s != 1 (kerB mechanism); C (U_a rank 4, s=2). Fixed 4 errors in TERMINATION.md; Prop 1.4 rank<=3 terminates. Open: algebraic s when V_0=0. Resumed agent for SELECT-order adversarial search.
+
+## HANDOFF (2026-11-20, before usage-limit pause)
+Running agents (may be cut off; each keeps a journal to resume from):
+- termination agent: adversarial search for non-terminating first-found adjacent runs at SELECT's order
+  (journal termination-journal.md; doc TERMINATION.md §9). Certified so far: A (greedy, U1), B (any-step, U2),
+  C (U_a rank 4, s=2), D/D'/D'' (kernel-vector Markov, user's program at alg s and all rational s != 1).
+- proof agent: prove first-found adjacent descent halts at SELECT's order (TERMINATION-PROOF.md, proof-journal.md).
+- M-A5 (axiom removal, Select lambda+ side): docs/axiom-removal/M-A5-journal.md.
+Key facts: with SELECT in front, all known counterexamples vanish (U_m quiver stalls at SELECT order; U_a ends
+obtuse); broad SELECT-order tests (adj_selected.py) max 31 steps. Open: NO inputs passing SELECT in Case B.
+Next on resume: check agent results; verify+commit M-A5; launch M-A6 (Select lambda- side), M-A7 (chain),
+M-A8 (move old cluster files to lean/old/, delete axioms, docs). user-impl/adj.sage pending: SELECT front end,
+finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple detector.

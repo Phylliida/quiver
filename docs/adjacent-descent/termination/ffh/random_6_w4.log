@@ -1,0 +1,1 @@
+random 6 w 4 seed 64 U tested 88 tally {('stall', 'same'): 616} max steps {'stall': 269}

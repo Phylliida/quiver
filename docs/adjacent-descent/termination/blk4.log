@@ -1,0 +1,10 @@
+DIFF [[1, 3, -1, -3], [0, 1, 3, 2], [0, 0, 1, 4], [0, 0, 0, 1]] [(4, 6, 0), (-7, 3, 3), (3, 5, 5), (9, 4, 8)] greedy [('stall', 1), ('stall', 3)]
+('first', 'obtuse', 'same') 16
+('first', 'stall', 'same') 284
+('greedy', 'obtuse', 'same') 16
+('greedy', 'stall', 'DIFF') 1
+('greedy', 'stall', 'same') 283
+('last', 'obtuse', 'same') 16
+('last', 'stall', 'same') 284
+('random', 'obtuse', 'same') 16
+('random', 'stall', 'same') 284

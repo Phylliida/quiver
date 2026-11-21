@@ -1,0 +1,2 @@
+SUSPECT random [[1, 3, -3, 2], [0, 1, 1, -3], [0, 0, 1, -2], [0, 0, 0, 1]] alg ('timeout', 4000) ('timeout', 4000) ('timeout', 4000)
+random 4 w 3 seed 43 U tested 1359 tally {('stall', 'same'): 8763, ('obtuse', 'same'): 749, ('timeout', 'same'): 1} max steps {'stall': 165, 'obtuse': 7, 'timeout': 4000}

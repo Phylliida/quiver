@@ -1,0 +1,2 @@
+SUSPECT markov [[1, 2, 2, 2, 0], [0, 1, 2, 0, -3], [0, 0, 1, 2, 0], [0, 0, 0, 1, 2], [0, 0, 0, 0, 1]] 291/100 ('stall', 11) ('stall', 8) ('stall', 8)
+markov 5 tally {('stall', 'same'): 6, ('stall', 'DIFF'): 1} max steps {'stall': 12}

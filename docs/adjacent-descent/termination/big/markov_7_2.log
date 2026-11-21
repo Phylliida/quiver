@@ -1,0 +1,1 @@
+markov 7 tally {('stall', 'same'): 24} max steps {'stall': 32}

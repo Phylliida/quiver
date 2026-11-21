@@ -1,0 +1,1 @@
+markov 6 tally {('stall', 'same'): 11} max steps {'stall': 42}

@@ -1,0 +1,1 @@
+random 6 tally {('stall', 'same'): 90} max steps {'stall': 15}

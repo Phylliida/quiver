@@ -1,0 +1,2 @@
+SUSPECT random [[1, 1, 0, 1, 2, -1], [0, 1, 2, 0, 2, -2], [0, 0, 1, 0, 1, -2], [0, 0, 0, 1, 2, -1], [0, 0, 0, 0, 1, -2], [0, 0, 0, 0, 0, 1]] 28/25 ('stall', 2) ('stall', 3) ('stall', 2)
+random 6 tally {('stall', 'same'): 431, ('obtuse', 'same'): 24, ('stall', 'DIFF'): 1} max steps {'stall': 815, 'obtuse': 17}

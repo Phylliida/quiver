@@ -59,3 +59,5 @@ User memory: goal = zero axioms, no half measures.
 - USER G2 APPROVAL (16:22): proceed with M-A4+ (rewire existing files); at M-A8 move old files to a backup folder instead of deleting.
 - M-A4 agent launched (Comb/TauShift + rewire SignStable/TheoremBT2/Discharged; no deletions). Running: termination (first-found) + M-A4.
 - M-A4 verified: full lake build OK (8507), tauShift/theoremB'/TF.theoremB/TF.signstable standard axioms. Committing. Next: M-A5 (select, lambda+ side).
+- d33ec1f M-A4 committed; M-A5 agent launched. kerB_selected tests running.
+- HANDOFF written in docs/adjacent-descent/journal.md (usage-limit pause). Running: termination(SELECT search), proof, M-A5.

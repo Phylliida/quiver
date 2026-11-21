@@ -1,0 +1,1 @@
+random 4 w 4 seed 44 U tested 1522 tally {('stall', 'same'): 9408, ('obtuse', 'same'): 1246} max steps {'stall': 1075, 'obtuse': 8}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/bepis/math/quiver-mutation/docs/adjacent-descent/termination/sgrid.py", line 17, in <module>
+    r = tt.descent(U, tt.beacon(eds[dps], mpf(q.numerator) / q.denominator), max_steps=20000)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bepis/math/quiver-mutation/docs/adjacent-descent/termination/tt.py", line 55, in beacon
+    rho, vp, vm = ed; return [s * vp[k] + vm[k] / s for k in range(len(vp))]
+    ^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
