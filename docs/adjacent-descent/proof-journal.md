@@ -103,3 +103,19 @@ for scripts). Do not edit TERMINATION.md / termination-journal.md.
   under first-found, all k), Cor 4.3, Lemma 4.4 (front pair, Z=empty), Lemma 6.1 + rules R1,R2,R2',R3,
   Thm 6.2 (answer-preserving; halts outside residual regimes). Log counts corrected (5452 + 322; 2399+1).
 - DONE. Remaining: Question 1' (V=0: Z=empty / indefinite |Z|>=3), not provable with current tools.
+
+## Session 4: patch goal (triple detector + R1 halts on every input?)
+- Parallel agents just started (CAP.md, EVASION.md not yet written).
+- NEW self-contained lemma: any rank-1 triple of state vectors forces R_H infinite (W contains
+  translations v -> v + 2 l(v) r, r in the rank-2 radical L; psi|L injective => dense values, else kernel
+  => infinitely many roots of bounded height). So the triple detector is answer-preserving WITHOUT CB/Ringel.
+- PSD regimes: psi|R != 0 (else Z-heights take finitely many values), and psi vanishes on
+  I = (1-c_M)M = {v : chi(R,v)=0} which contains R_0 = ker(chi|R) => chi|R != 0 => rank R >= 2. So a PSD
+  regime with A-rank 1 is caught by the detector (any 3 Z-vectors), and the residual PSD regimes have
+  A-rank >= 2, radical rank >= 2, |Z| >= 4, dim V >= 2.
+- Tried: bounded-Gram recurrence for indefinite |Z|>=3 => psi|M in contracting eigenspace of an isometry
+  of (M, chi_M); no contradiction (degree argument needs control of the field of g). Question 1' remains open.
+- Writing section 10 of TERMINATION-PROOF.md.
+- Section 10 appended (Lemma 10.1 self-contained triple soundness, Lemma 10.3 PSD constraints,
+  Thm 10.4 patched program, Cor 10.5 dim V <= 1, patch table, Question 1''). Status list updated.
+- DONE for this goal. Open: Question 1'' (Z=empty / indefinite |Z|>=3 without rank-one triple).
