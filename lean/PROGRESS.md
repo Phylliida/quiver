@@ -354,3 +354,35 @@ lines M-A1–M-A5 = 2705 (M-A4 + M-A5 ≈ 0.75k, far below the G3 threshold 2.6k
 * No import re-pointing was needed (`CoxConj`, `FlipMoves`, `Arbor`, `SlopeRef` untouched).
 * Full `lake build` passes (8508 jobs, no warnings in `Comb/`, `SelectPass`, `SelectExists`,
   `Discharged`); `UserImpl.No` built explicitly.
+
+## Axiom removal, route U0: M-A6 Select, the `λ₋` side (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §5 (M-A6); journal `docs/axiom-removal/M-A6-journal.md`.
+No new Comb file: `Comb/PerronSign.lean` (M-A5) already had the two class-level inputs,
+`qF_dvec_neg_or` and `exists_tclass_depth`. Consumers `SelectMinus.lean` 663 -> 737 (+74),
+`Discharged.lean` 149 -> 152 (bodies/docstrings). **`select_pass_minus'`, `select_unique_minus'`,
+`select_exists_minus'`, `perronNO_minus'` (statements byte-identical) now use only `propext`,
+`Classical.choice`, `Quot.sound`.** Cumulative new Comb lines M-A1–M-A6 = 2705 (unchanged).
+* `SelectMinus.lean`, new model-free `section Cls`: `eventual_sign_minus_cls` (old body of
+  `DerivedModel.eventual_sign_minus`); **`select_pass_minus_cls`** (`hF : AxisFacts sd`; old body of
+  `select_pass_minus` with step (3) depth via `exists_tclass_depth … (Or.inr _)` (`M ≤ y₁`) instead of
+  `D.T_cls_inj`, and step (6) via `qF_dvec_neg_or hF hskew hup (qF_tclass_pos hskew hup sd)`: a
+  `d`-vector `[τ^b P_i]` with `b ≥ 0` gives `d_a = g'•[τ^{m+b} P_i]`, excluded by depth, otherwise
+  `q(d) < 0`; this replaces `C.lemmaD`, `perron_regular_ct`, `D.qv_tobj_pos`, `D.sh_tobj_mod_pos`);
+  **`select_exists_minus_cls`** (`signstable_of_tauShift` instead of `D.signstable_of_cluster C`; drops
+  the unused `i0`); then **`select_unique_minus_cls`** (`hF`), **`perronNO_minus_cls`**.
+* The `DerivedModel` versions `eventual_sign_minus`, `select_pass_minus`, `select_exists_minus` and
+  `select_unique_minus`, `perronNO_minus` keep their statements and are one-line wrappers (unused
+  `D`/`C`/`i0` silenced; `axisFacts` supplies `hF`). `select_exists_minus'` (unused `i0` silenced),
+  `perronNO_minus'` call the class-level theorems directly; in `Discharged.lean`
+  `select_pass_minus'`, `select_unique_minus'` call `select_pass_minus_cls`,
+  `select_unique_minus_cls` with `axisFacts`. `DerivedModel.sh_tobj_mod_pos` is kept (now unused).
+* Side effect: `ChainCore.chain_minus` (takes `C`, calls `perronNO_minus`) is now axiom-free too.
+  Still on the axioms: `chain` via `ChainCore` (`deep_ratio`, `prefix_sign`, `sign_at_prefix`,
+  `shift_ctOf`, `chain_sub`, `chain_sup`) and `ChainFull` — M-A7; `DerivedModel.stable_C_plus`
+  (unused); `FK/Main` (Phase I, by design).
+* Whole-library axiom scan (every constant of every `QuiverMutation.*` module, 4662 constants):
+  non-standard axioms only in the object layer (`ClusterCat`, `ClusterIndex`, `ClusterRound`,
+  `ClusterStab`, `PerronCT`, `PrefixRoot`, `FKChain`, `Axioms.FuKeller`), in `ChainCore` (the five
+  lemmas above), `ChainFull.chain`, and `DerivedModel.stable_C_plus`. `FK/Main`'s conditional theorem
+  and `UserImpl/*` use none.
+* Full `lake build` passes (8508 jobs, EXIT 0; no warnings in `SelectMinus`, `Discharged`).

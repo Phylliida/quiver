@@ -63,3 +63,6 @@ User memory: goal = zero axioms, no half measures.
 - HANDOFF written in docs/adjacent-descent/journal.md (usage-limit pause). Running: termination(SELECT search), proof, M-A5.
 - M-A5 done (PerronSign 126 + edits). Verifying full build + axioms.
 - M-A5 verified (full build 8508 OK; select_pass/unique/exists/perronNO primed axiom-free). Committing; launching M-A6.
+- 9401472 M-A5 committed; M-A6 agent launched (SelectMinus). Running: termination(SELECT search) + M-A6.
+- M-A6 done. Verifying full build + axioms.
+- M-A6 verified; committing; launching M-A7 (chain).
