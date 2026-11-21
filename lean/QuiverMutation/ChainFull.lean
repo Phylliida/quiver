@@ -17,6 +17,10 @@ every `e_x`, with a sign pattern that satisfies `StOk` up to a global sign (`GNo
   positive `ρ`-Perron vector and a normalized Perron pair `(z⁺, z⁻)` at `o⁺`: an order `o ∈ Λ(B')`
   has `G(o) ≠ ∅` iff its orientation is `O⁺ ⊕ cut(J)` for an initial segment `J` of `(V_tr, r)`.
   The proof runs `chain_sub`/`chain_sup` at a slope reference (`slopeRef_exists`).
+
+Class level (axiom-removal milestone M-A7): `gnonI_iff_frame_cls`, `gnon_iff_gnonI_cls` carry the
+proofs (the model versions call them), and `chain` runs `chain_sub_cls`/`chain_sup_cls`, so neither
+a derived nor a cluster category (nor any axiom) is used.
 -/
 
 namespace QuiverMutation
@@ -95,15 +99,11 @@ lemma lamV_of_frame {B' : Mat n} {o : Equiv.Perm (Fin n)} {z : Fin n → ℝ} {z
   simp only [Pi.smul_apply, smul_eq_mul] at h1
   rw [compV_eq_companionAt, Equiv.symm_apply_apply, ← mul_assoc, ← h1]
 
-namespace DerivedModel
-
-variable {B0 : Mat n} (D : DerivedModel B0)
-
-include D in
-/-- **`G(o)` from a frame.** For a frame `L` of `o` and a normalized Perron pair at `o`, the
-intrinsic condition `G(o) ≠ ∅` is the reference condition on `φ_u ∘ L` for some `u > 0`. -/
-theorem gnonI_iff_frame (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
-    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
+/-- **`G(o)` from a frame** (class level; no derived or cluster category). For a frame `L` of `o`
+and a normalized Perron pair at `o`, the intrinsic condition `G(o) ≠ ∅` is the reference condition
+on `φ_u ∘ L` for some `u > 0`. -/
+theorem gnonI_iff_frame_cls {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) {B' : Mat n}
     {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L)
     {zp zm : Fin n → ℝ} (hzp : IsPerronVec B' o sd.ρ zp) (hzm : IsPerronVec B' o sd.ρ⁻¹ zm)
     (hzp0 : zp ≠ 0) (hzm0 : zm ≠ 0) (hnorm : NormPV B' o zp zm) :
@@ -201,7 +201,46 @@ theorem gnonI_iff_frame (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : Is
         rw [hval θ u hθu c, sgn_mul_eq hK (hφ c), ← mul_assoc, mul_assoc g, sgn_sq, mul_one]
       rw [hfun]; exact hst
 
-/-- The reference condition `GNon` is the intrinsic `G(o) ≠ ∅`, for every reference. -/
+/-- The reference condition `GNon` is the intrinsic `G(o) ≠ ∅`, for every reference (class
+level). -/
+theorem gnon_iff_gnonI_cls {m : ℕ} {B0 : Mat (m + 1)} (hskew : IsSkew B0)
+    (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
+    {B' : Mat (m + 1)} {ks : List (Fin (m + 1))}
+    {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks B0 = relabel π B')
+    {o : Equiv.Perm (Fin (m + 1))} (ho : InLambda B' o) {zp zm : Fin (m + 1) → ℝ}
+    (hzp : IsPerronVec B' o sd.ρ zp) (hzm : IsPerronVec B' o sd.ρ⁻¹ zm) (hzp0 : zp ≠ 0)
+    (hzm0 : zm ≠ 0) (hnorm : NormPV B' o zp zm) :
+    GNon B0 sd B' o ↔ GNonI B' o zp zm := by
+  constructor
+  · rintro ⟨L, hL, rest⟩
+    exact (gnonI_iff_frame_cls hskew hup hconn hwild sd hL hzp hzm hzp0 hzm0 hnorm).2 rest
+  · intro h
+    obtain ⟨L, hL⟩ := isTransport_of_inLambda' hskew hup hks ho
+    exact ⟨L, hL, (gnonI_iff_frame_cls hskew hup hconn hwild sd hL hzp hzm hzp0 hzm0 hnorm).1 h⟩
+
+namespace DerivedModel
+
+variable {B0 : Mat n} (D : DerivedModel B0)
+
+include D in
+/-- **`G(o)` from a frame.** For a frame `L` of `o` and a normalized Perron pair at `o`, the
+intrinsic condition `G(o) ≠ ∅` is the reference condition on `φ_u ∘ L` for some `u > 0` (model
+version of `gnonI_iff_frame_cls`). -/
+theorem gnonI_iff_frame (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
+    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
+    {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L)
+    {zp zm : Fin n → ℝ} (hzp : IsPerronVec B' o sd.ρ zp) (hzm : IsPerronVec B' o sd.ρ⁻¹ zm)
+    (hzp0 : zp ≠ 0) (hzm0 : zm ≠ 0) (hnorm : NormPV B' o zp zm) :
+    GNonI B' o zp zm ↔ ∃ u : ℝ, 0 < u ∧ (∀ a, ev (phiU sd u) (L *ᵥ simple a) ≠ 0) ∧
+      ∃ g : ℤ, (g = 1 ∨ g = -1) ∧
+        StOk (companionAt B' o)
+          (fun a => g * if 0 < ev (phiU sd u) (L *ᵥ simple a) then 1 else -1) := by
+  exact gnonI_iff_frame_cls hskew hup hconn hwild sd hL hzp hzm hzp0 hzm0 hnorm
+
+-- `D` and `i0` are not used any more; the statement is kept for its users.
+set_option linter.unusedVariables false in
+/-- The reference condition `GNon` is the intrinsic `G(o) ≠ ∅`, for every reference (model version
+of `gnon_iff_gnonI_cls`). -/
 theorem gnon_iff_gnonI {m : ℕ} {B0 : Mat (m + 1)} (D : DerivedModel B0) (hskew : IsSkew B0)
     (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
     (i0 : Fin (m + 1)) {B' : Mat (m + 1)} {ks : List (Fin (m + 1))}
@@ -210,12 +249,7 @@ theorem gnon_iff_gnonI {m : ℕ} {B0 : Mat (m + 1)} (D : DerivedModel B0) (hskew
     (hzp : IsPerronVec B' o sd.ρ zp) (hzm : IsPerronVec B' o sd.ρ⁻¹ zm) (hzp0 : zp ≠ 0)
     (hzm0 : zm ≠ 0) (hnorm : NormPV B' o zp zm) :
     GNon B0 sd B' o ↔ GNonI B' o zp zm := by
-  constructor
-  · rintro ⟨L, hL, rest⟩
-    exact (D.gnonI_iff_frame hskew hup hconn hwild sd i0 hL hzp hzm hzp0 hzm0 hnorm).2 rest
-  · intro h
-    obtain ⟨L, hL⟩ := isTransport_of_inLambda' hskew hup hks ho
-    exact ⟨L, hL, (D.gnonI_iff_frame hskew hup hconn hwild sd i0 hL hzp hzm hzp0 hzm0 hnorm).1 h⟩
+  exact gnon_iff_gnonI_cls hskew hup hconn hwild sd hks ho hzp hzm hzp0 hzm0 hnorm
 
 /-- Every order with a frame has a normalized Perron pair. -/
 theorem exists_normPair (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
@@ -252,11 +286,14 @@ end DerivedModel
 
 /-! ### Theorem `chain` -/
 
+-- `hzm0` is implied by `hnorm` and not needed by the class-level proof; the statement is kept.
+set_option linter.unusedVariables false in
 /-- **Theorem `chain`.** Let `Q₀` be connected, wild and acyclic, `B'` in its mutation class,
 `o⁺ ∈ Λ(B')` with a positive `ρ`-Perron vector `z⁺` and a normalized Perron pair `(z⁺, z⁻)`, so that
 `V_tr = {z⁺z⁻ < 0}` and `r = |z⁺/z⁻|`. For `o ∈ Λ(B')` and any normalized Perron pair `(z'⁺, z'⁻)`
 at `o`: `G(o) ≠ ∅` iff the orientation of `o` is `O⁺ ⊕ cut(J)` for an initial segment `J` of
-`(V_tr, r)`. With `initSeg_card_le` there are at most `n + 1` such classes. -/
+`(V_tr, r)`. With `initSeg_card_le` there are at most `n + 1` such classes.
+No axiom is used (class-level proof: `chain_sub_cls`, `chain_sup_cls`). -/
 theorem chain {m : ℕ} {Q0 : Mat (m + 1)} (hskew : IsSkew Q0) (hup : UpperLabelled Q0)
     (hconn : IsConnected Q0) (hwild : IsWild Q0) (sdQ : SpectralData Q0) {B' : Mat (m + 1)}
     (hB' : IsSkew B') {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))}
@@ -270,23 +307,22 @@ theorem chain {m : ℕ} {Q0 : Mat (m + 1)} (hskew : IsSkew Q0) (hup : UpperLabel
     GNonI B' o zp' zm' ↔ ∃ J, IsInitSeg zp zm J ∧ CutOr B' o op J := by
   obtain ⟨B0, sd0, h0s, h0u, h0c, h0w, hρ, hmut, hsort, hwin⟩ :=
     slopeRef_exists hskew hup hconn hwild sdQ
-  obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists h0s h0u h0c h0w
   obtain ⟨ks0, π0, hks0⟩ := hmut.trans ⟨ks, π, hks⟩
   rw [← hρ] at hzp hzm hzp' hzm'
   have hρsq : 0 < sd0.ρ ^ 2 := by have := sd0.one_lt; positivity
-  have hsortU : ∀ a b : Fin (m + 1), a ≤ b → D.uT sd0 (0, a) ≤ D.uT sd0 (0, b) := fun a b hab => by
-    rw [D.uT_zero h0s h0u, D.uT_zero h0s h0u]
+  have hsortU : ∀ a b : Fin (m + 1), a ≤ b → tu sd0 (0, a) ≤ tu sd0 (0, b) := fun a b hab => by
+    rw [tu_zero h0s h0u, tu_zero h0s h0u]
     exact mul_le_mul_of_nonneg_left (hsort a b hab) (inv_pos.2 hρsq).le
-  have hwinU : ∀ a b : Fin (m + 1), D.uT sd0 (0, b) < sd0.ρ ^ 2 * D.uT sd0 (0, a) := fun a b => by
-    rw [D.uT_zero h0s h0u, D.uT_zero h0s h0u, mul_inv_cancel_left₀ hρsq.ne', inv_mul_lt_iff₀ hρsq]
+  have hwinU : ∀ a b : Fin (m + 1), tu sd0 (0, b) < sd0.ρ ^ 2 * tu sd0 (0, a) := fun a b => by
+    rw [tu_zero h0s h0u, tu_zero h0s h0u, mul_inv_cancel_left₀ hρsq.ne', inv_mul_lt_iff₀ hρsq]
     exact hwin a b
   constructor
   · intro hG
-    exact D.chain_sub C h0s h0u h0c h0w sd0 0 hsortU hwinU hB' hks0 hop hzp hzm hpos hzm0 hnorm ho
-      ((D.gnon_iff_gnonI h0s h0u h0c h0w sd0 0 hks0 ho hzp' hzm' hzp'0 hzm'0 hnorm').2 hG)
+    exact chain_sub_cls h0s h0u h0c h0w sd0 0 hsortU hwinU hB' hks0 hop hzp hzm hpos hnorm ho
+      ((gnon_iff_gnonI_cls h0s h0u h0c h0w sd0 hks0 ho hzp' hzm' hzp'0 hzm'0 hnorm').2 hG)
   · rintro ⟨J, hJ, hcut⟩
     obtain ⟨o', ho', hG', hcut'⟩ :=
-      D.chain_sup C h0s h0u h0c h0w sd0 0 hsortU hwinU hB' hks0 hop hzp hzm hpos hzm0 hnorm hJ
+      chain_sup_cls h0s h0u h0c h0w sd0 0 hsortU hwinU hB' hks0 hop hzp hzm hpos hnorm hJ
     have hsame : SameOr B' o' o := fun v w hvw => by
       have h1 := hcut v w hvw
       have h2 := hcut' v w hvw
@@ -296,7 +332,7 @@ theorem chain {m : ℕ} {Q0 : Mat (m + 1)} (hskew : IsSkew Q0) (hup : UpperLabel
     have hzm'' : IsPerronVec B' o' sd0.ρ⁻¹ zm' := by unfold IsPerronVec; rw [hc]; exact hzm'
     have hnorm'' : NormPV B' o' zp' zm' := by unfold NormPV; rw [hc]; exact hnorm'
     exact gnonI_congr hsame zp' zm'
-      ((D.gnon_iff_gnonI h0s h0u h0c h0w sd0 0 hks0 ho' hzp'' hzm'' hzp'0 hzm'0 hnorm'').1 hG')
+      ((gnon_iff_gnonI_cls h0s h0u h0c h0w sd0 hks0 ho' hzp'' hzm'' hzp'0 hzm'0 hnorm'').1 hG')
 
 /-- Every `o ∈ Λ(B')` has a normalized Perron pair, so `G(o)` is defined for every order of
 `Λ(B')`. -/

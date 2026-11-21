@@ -66,3 +66,6 @@ User memory: goal = zero axioms, no half measures.
 - 9401472 M-A5 committed; M-A6 agent launched (SelectMinus). Running: termination(SELECT search) + M-A6.
 - M-A6 done. Verifying full build + axioms.
 - M-A6 verified; committing; launching M-A7 (chain).
+- 26dab81 M-A6 committed; M-A7 agent launched (chain). Pending user decision on pipeline fix (subquiver filter + R1/R3, or cap).
+- M-A7 done: chain axiom-free; clusterModel_exists unused; FK axiom used only by object layer + unused leftovers. Verifying.
+- M-A7 verified (chain axiom-free). Committing; launching M-A8 (re-point leftovers, move 9 object-layer files to lean/old/, delete axioms from build, docs).
