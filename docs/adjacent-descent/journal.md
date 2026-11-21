@@ -59,3 +59,12 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
 
 ## 16:18 session restart
 - No agents alive (ListAgents). M-A3 finished (uncommitted): verify+commit. Termination agent died mid-review: relaunch from TERMINATION.md + termination-journal.md.
+- TERMINATION.md (prev agent): adjacent descent NOT always terminating: A greedy U1 rank4 at algebraic s*; B any-step U2 rank5 at s=1.12. First-found (adj.sage) rule: stalls on both at 1.12/1.37/algebraic s (U1 near-s* 30 digits: 41 steps). Relaunched termination agent focused on first-found rule + algebraic s (degree argument vs pair-mechanism s*).
+- User asked for a separate proof-only agent; queued (slots full). Brief: docs/adjacent-descent/QUEUED-proof-agent.md. Launch when termination or M-A4 finishes.
+- User allows 3 agents. Proof agent launched (TERMINATION-PROOF.md, proof-journal.md). Running: termination(first-found search/review) + M-A4 + proof.
+- Proof agent failed (API safeguard false positive, reasoning_extraction). Relaunching.
+- User: try proving it myself too. Starting: my-proof-notes.md. First reading TERMINATION.md section 2 (Props 2.2, 2.3, 2.5, Lemma 2.4).
+- MY IDEA: v=(1,1,1,0..) in ker B (Markov triangle on {0,1,2}, other vertices with B_i0+B_i1+B_i2=0) => cv=-v => lambda_+-(v)=0 => psi_s(v)=0 for ALL s (K=0 block, Prop 2.3/2.5 type) -> candidate counterexample to first-found at every s incl algebraic s. Testing.
+- kerB candidates: n=4 all eigen-tie; n=5 48 valid runs all stall (max 2179 steps): block normalized G pattern (-2,-2,+2) => affine pair walk, finite. Prop 2.5 forced pattern needs eps=(+,-,-) i.e. G=(+2,-2,-2); searching for that.
+- STRONG LEAD: kerB + Prop2.5 pattern: 63/73 first-found runs precision-dependent, 2 cap at both dps (one at ALG s: B=[[0,2,-2,-4,2],[-2,0,2,0,-5],[2,-2,0,4,3],[4,0,-4,0,-4],[-2,5,-3,4,0]]). Verifying mechanism.
+- Confirmed: B=[[0,2,-2,-4,2],...] alg s: block-only moves 41k+ steps, stops 41016 (dps60) vs 41364 (dps120) => precision-limited => likely infinite. Sent lead to termination agent (certify) and proof agent (redirect to strongest true theorem / sound stopping rule). Scripts kerB_test.py, kerB_p25.py.
