@@ -1,0 +1,43 @@
+progress 20 {'V!=0': 6, 'V=0': 15} 3s
+progress 40 {'V!=0': 13, 'V=0': 28} 4s
+progress 80 {'V!=0': 29, 'V=0': 52} 8s
+progress 120 {'V!=0': 43, 'V=0': 77, 'noeig': 1} 12s
+progress 140 {'V!=0': 51, 'V=0': 88, 'noeig': 2} 14s
+progress 160 {'V!=0': 64, 'V=0': 95, 'noeig': 2} 15s
+progress 200 {'V!=0': 72, 'V=0': 126, 'noeig': 3} 19s
+progress 220 {'V!=0': 74, 'V=0': 144, 'noeig': 3} 21s
+progress 260 {'V!=0': 87, 'V=0': 170, 'noeig': 4} 25s
+progress 320 {'V!=0': 107, 'V=0': 209, 'noeig': 5} 31s
+progress 340 {'V!=0': 116, 'V=0': 220, 'noeig': 5} 32s
+progress 360 {'V!=0': 118, 'V=0': 237, 'noeig': 5} 35s
+progress 400 {'V!=0': 130, 'V=0': 265, 'noeig': 5} 39s
+progress 420 {'V!=0': 138, 'V=0': 276, 'noeig': 6} 41s
+progress 440 {'V!=0': 144, 'V=0': 289, 'noeig': 7} 43s
+progress 520 {'V!=0': 163, 'V=0': 349, 'noeig': 8} 51s
+progress 540 {'V!=0': 169, 'V=0': 363, 'noeig': 8} 53s
+progress 600 {'V!=0': 192, 'V=0': 399, 'noeig': 9} 58s
+progress 620 {'V!=0': 197, 'V=0': 414, 'noeig': 9} 60s
+progress 700 {'V!=0': 227, 'V=0': 464, 'noeig': 9} 67s
+progress 740 {'V!=0': 241, 'V=0': 489, 'noeig': 10} 71s
+progress 780 {'V!=0': 253, 'V=0': 516, 'noeig': 11} 75s
+progress 800 {'V!=0': 258, 'V=0': 531, 'noeig': 11} 77s
+progress 820 {'V!=0': 264, 'V=0': 545, 'noeig': 11} 79s
+progress 880 {'V!=0': 283, 'V=0': 584, 'noeig': 13} 84s
+progress 900 {'V!=0': 288, 'V=0': 598, 'noeig': 14} 86s
+progress 940 {'V!=0': 299, 'V=0': 627, 'noeig': 14} 90s
+progress 960 {'V!=0': 306, 'V=0': 639, 'noeig': 15} 92s
+progress 1020 {'V!=0': 329, 'V=0': 675, 'noeig': 16} 97s
+progress 1060 {'V!=0': 340, 'V=0': 704, 'noeig': 16} 101s
+progress 1100 {'V!=0': 354, 'V=0': 728, 'noeig': 18} 105s
+progress 1200 {'V!=0': 393, 'V=0': 789, 'noeig': 18} 113s
+progress 1260 {'V!=0': 411, 'V=0': 831, 'noeig': 18} 120s
+progress 1280 {'V!=0': 416, 'V=0': 845, 'noeig': 19} 122s
+progress 1320 {'V!=0': 428, 'V=0': 873, 'noeig': 19} 126s
+progress 1340 {'V!=0': 434, 'V=0': 887, 'noeig': 19} 128s
+progress 1360 {'V!=0': 441, 'V=0': 900, 'noeig': 19} 130s
+progress 1380 {'V!=0': 451, 'V=0': 910, 'noeig': 19} 131s
+progress 1400 {'V!=0': 454, 'V=0': 923, 'noeig': 23} 133s
+progress 1420 {'V!=0': 463, 'V=0': 934, 'noeig': 23} 135s
+progress 1460 {'V!=0': 474, 'V=0': 963, 'noeig': 23} 139s
+progress 1480 {'V!=0': 477, 'V=0': 980, 'noeig': 23} 141s
+SUMMARY 4 2 {'V!=0': 478, 'V=0': 997, 'noeig': 24}

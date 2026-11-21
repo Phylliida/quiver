@@ -1,0 +1,82 @@
+progress 0 {'V=0': 1} 0s
+progress 20 {'V=0': 15, 'noeig': 4, 'V!=0': 2} 2s
+progress 40 {'V=0': 30, 'noeig': 5, 'V!=0': 6} 4s
+SPIKE [[1, -2, -2, -2], [0, 1, 1, 3], [0, 0, 1, -3], [0, 0, 0, 1]] s*~1.380250503 steps(D60) 3000 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 80 {'V=0': 61, 'noeig': 12, 'V!=0': 8, 'spike': 1} 13s
+SPIKE [[1, -1, -3, 2], [0, 1, 4, 0], [0, 0, 1, 0], [0, 0, 0, 1]] s*~0.301066806 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -1, -3, 2], [0, 1, 4, 0], [0, 0, 1, 0], [0, 0, 0, 1]] s*~1.000399983 steps(D60) 3002 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 3, -2, -4], [0, 1, -4, 4], [0, 0, 1, 1], [0, 0, 0, 1]] s*~0.478634536 steps(D60) 3000 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -4, 4, 2], [0, 1, -4, -3], [0, 0, 1, 3], [0, 0, 0, 1]] s*~0.655082389 steps(D60) 3015 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 3, -3, -3], [0, 1, -4, -4], [0, 0, 1, -2], [0, 0, 0, 1]] s*~3.386200865 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 120 {'V=0': 93, 'noeig': 19, 'V!=0': 9, 'spike': 6} 33s
+SPIKE [[1, -4, -4, -2], [0, 1, 4, 1], [0, 0, 1, 0], [0, 0, 0, 1]] s*~0.839776002 steps(D60) 3004 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 140 {'V=0': 109, 'noeig': 22, 'V!=0': 10, 'spike': 7} 39s
+SPIKE [[1, 3, 0, -4], [0, 1, -3, -2], [0, 0, 1, -2], [0, 0, 0, 1]] s*~3.580470243 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 2, 0, -4], [0, 1, 4, 3], [0, 0, 1, 4], [0, 0, 0, 1]] s*~0.526418498 steps(D60) 3002 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 180 {'V=0': 135, 'noeig': 34, 'V!=0': 12, 'spike': 9} 50s
+SPIKE [[1, -3, -2, -4], [0, 1, -4, 4], [0, 0, 1, 3], [0, 0, 0, 1]] s*~3.671968682 steps(D60) 3006 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 200 {'V=0': 150, 'noeig': 37, 'V!=0': 14, 'spike': 10} 57s
+progress 220 {'V=0': 162, 'noeig': 41, 'V!=0': 18, 'spike': 10} 59s
+SPIKE [[1, -2, -3, 3], [0, 1, -2, -1], [0, 0, 1, -3], [0, 0, 0, 1]] s*~3.537632654 steps(D60) 3000 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, -3, 3], [0, 1, -2, -1], [0, 0, 1, -3], [0, 0, 0, 1]] s*~3.537621885 steps(D60) 3005 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -1, 2, -1], [0, 1, -3, -3], [0, 0, 1, 0], [0, 0, 0, 1]] s*~2.479604951 steps(D60) 3006 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, 3, 3], [0, 1, 3, 1], [0, 0, 1, 4], [0, 0, 0, 1]] s*~0.767435354 steps(D60) 3018 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 280 {'V=0': 200, 'noeig': 55, 'V!=0': 26, 'spike': 14} 83s
+SPIKE [[1, -4, -2, 4], [0, 1, -1, -4], [0, 0, 1, -2], [0, 0, 0, 1]] s*~1.751883979 steps(D60) 3000 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 300 {'V=0': 212, 'noeig': 58, 'V!=0': 31, 'spike': 15} 89s
+SPIKE [[1, 3, 0, 2], [0, 1, 4, -2], [0, 0, 1, -2], [0, 0, 0, 1]] s*~2.630505278 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 3, 0, 2], [0, 1, 4, -2], [0, 0, 1, -2], [0, 0, 0, 1]] s*~3.115424326 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 320 {'V=0': 227, 'noeig': 61, 'V!=0': 33, 'spike': 17} 97s
+progress 340 {'V=0': 241, 'noeig': 65, 'V!=0': 35, 'spike': 17} 99s
+progress 360 {'V=0': 257, 'noeig': 67, 'V!=0': 37, 'spike': 17} 101s
+SPIKE [[1, -2, 1, 2], [0, 1, 3, 1], [0, 0, 1, 3], [0, 0, 0, 1]] s*~0.756367444 steps(D60) 3005 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 380 {'V=0': 270, 'noeig': 71, 'V!=0': 40, 'spike': 18} 107s
+SPIKE [[1, 4, -4, -3], [0, 1, 1, 2], [0, 0, 1, 2], [0, 0, 0, 1]] s*~0.512874823 steps(D60) 3004 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 4, -4, -3], [0, 1, 1, 2], [0, 0, 1, 2], [0, 0, 0, 1]] s*~2.844609113 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, 2, 4], [0, 1, -3, 3], [0, 0, 1, 1], [0, 0, 0, 1]] s*~0.305445648 steps(D60) 3010 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, 2, 4], [0, 1, -3, 3], [0, 0, 1, 1], [0, 0, 0, 1]] s*~0.505395158 steps(D60) 3004 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 400 {'V=0': 282, 'noeig': 74, 'V!=0': 45, 'spike': 22} 125s
+SPIKE [[1, -4, -2, -1], [0, 1, 3, -1], [0, 0, 1, 3], [0, 0, 0, 1]] s*~0.296275122 steps(D60) 3003 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 420 {'V=0': 300, 'noeig': 75, 'V!=0': 46, 'spike': 23} 131s
+SPIKE [[1, -2, 2, -2], [0, 1, 3, 4], [0, 0, 1, 4], [0, 0, 0, 1]] s*~1.551826053 steps(D60) 3011 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, 4, -4], [0, 1, -3, 1], [0, 0, 1, -4], [0, 0, 0, 1]] s*~0.303698790 steps(D60) 3002 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 440 {'V=0': 318, 'noeig': 76, 'V!=0': 47, 'spike': 25} 142s
+SPIKE [[1, -2, 1, -4], [0, 1, 2, 0], [0, 0, 1, -3], [0, 0, 0, 1]] s*~0.739810605 steps(D60) 3000 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -4, -2, 1], [0, 1, 0, -1], [0, 0, 1, 2], [0, 0, 0, 1]] s*~0.448049299 steps(D60) 3033 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, 1, 4], [0, 1, 3, 3], [0, 0, 1, 4], [0, 0, 0, 1]] s*~0.558565184 steps(D60) 3004 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 460 {'V=0': 335, 'noeig': 79, 'V!=0': 47, 'spike': 28} 155s
+SPIKE [[1, 3, 2, 1], [0, 1, 0, 4], [0, 0, 1, 0], [0, 0, 0, 1]] s*~0.301066806 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 3, 2, 1], [0, 1, 0, 4], [0, 0, 1, 0], [0, 0, 0, 1]] s*~1.000398088 steps(D60) 3019 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 3, 2, 1], [0, 1, 0, 4], [0, 0, 1, 0], [0, 0, 0, 1]] s*~3.322546614 steps(D60) 3024 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -1, 3, 2], [0, 1, -1, 4], [0, 0, 1, 4], [0, 0, 0, 1]] s*~0.405467749 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 480 {'V=0': 348, 'noeig': 84, 'V!=0': 49, 'spike': 32} 170s
+progress 500 {'V=0': 364, 'noeig': 87, 'V!=0': 50, 'spike': 32} 171s
+SPIKE [[1, 2, 0, 1], [0, 1, -1, 4], [0, 0, 1, -4], [0, 0, 0, 1]] s*~0.506012227 steps(D60) 3016 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 560 {'V=0': 405, 'noeig': 97, 'V!=0': 59, 'spike': 33} 180s
+SPIKE [[1, 3, -3, -2], [0, 1, 4, -1], [0, 0, 1, 4], [0, 0, 0, 1]] s*~2.146797009 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -4, 4, 2], [0, 1, -3, 0], [0, 0, 1, 2], [0, 0, 0, 1]] s*~1.699245495 steps(D60) 3013 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 580 {'V=0': 421, 'noeig': 99, 'V!=0': 61, 'spike': 35} 189s
+progress 600 {'V=0': 436, 'noeig': 101, 'V!=0': 64, 'spike': 35} 191s
+SPIKE [[1, -2, 3, -4], [0, 1, -2, 0], [0, 0, 1, -1], [0, 0, 0, 1]] s*~0.448049299 steps(D60) 3036 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 2, 1, 4], [0, 1, -2, -4], [0, 0, 1, 4], [0, 0, 0, 1]] s*~0.481546412 steps(D60) 3013 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 660 {'V=0': 475, 'noeig': 113, 'V!=0': 73, 'spike': 37} 203s
+SPIKE [[1, -3, -1, -1], [0, 1, -3, 2], [0, 0, 1, -4], [0, 0, 0, 1]] s*~3.502122194 steps(D60) 3006 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 4, -2, 4], [0, 1, 3, 1], [0, 0, 1, -2], [0, 0, 0, 1]] s*~2.110086534 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 700 {'V=0': 499, 'noeig': 122, 'V!=0': 80, 'spike': 39} 215s
+progress 720 {'V=0': 513, 'noeig': 126, 'V!=0': 82, 'spike': 39} 217s
+SPIKE [[1, 3, -3, -1], [0, 1, -4, -3], [0, 0, 1, 2], [0, 0, 0, 1]] s*~3.288121751 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, 0, 2], [0, 1, -3, 4], [0, 0, 1, -4], [0, 0, 0, 1]] s*~0.396476458 steps(D60) 3016 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -4, -2, 0], [0, 1, 4, 3], [0, 0, 1, 2], [0, 0, 0, 1]] s*~2.872463296 steps(D60) 6000 cap Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, 2, 3, -2], [0, 1, 1, 4], [0, 0, 1, -4], [0, 0, 0, 1]] s*~0.280205159 steps(D60) 3011 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 820 {'V=0': 585, 'noeig': 148, 'V!=0': 88, 'spike': 43} 243s
+progress 840 {'V=0': 600, 'noeig': 152, 'V!=0': 89, 'spike': 43} 245s
+progress 860 {'V=0': 616, 'noeig': 154, 'V!=0': 91, 'spike': 43} 247s
+progress 900 {'V=0': 645, 'noeig': 161, 'V!=0': 95, 'spike': 43} 251s
+progress 920 {'V=0': 658, 'noeig': 165, 'V!=0': 98, 'spike': 43} 253s
+progress 940 {'V=0': 674, 'noeig': 168, 'V!=0': 99, 'spike': 43} 255s
+progress 960 {'V=0': 688, 'noeig': 169, 'V!=0': 104, 'spike': 43} 257s
+SPIKE [[1, 0, 2, 3], [0, 1, 3, -2], [0, 0, 1, 1], [0, 0, 0, 1]] s*~3.578985478 steps(D60) 3005 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+progress 980 {'V=0': 703, 'noeig': 172, 'V!=0': 106, 'spike': 44} 262s
+SPIKE [[1, 4, 2, 4], [0, 1, 1, 3], [0, 0, 1, 0], [0, 0, 0, 1]] s*~0.816642006 steps(D60) 3011 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SPIKE [[1, -2, -1, 1], [0, 1, -4, 3], [0, 0, 1, -4], [0, 0, 0, 1]] s*~0.339926885 steps(D60) 3008 stall Z=[] sigZ=(0, 0, 0) tri=None pairsZ(al>=3)=[]
+SUMMARY 4 4 {'V=0': 720, 'noeig': 172, 'V!=0': 108, 'spike': 46}

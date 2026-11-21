@@ -1,0 +1,200 @@
+progress 0 {'halt': 1} 0s
+progress 200 {'halt': 169, 'noeig': 29, 'skip': 3} 18s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, 1, 2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 400 {'halt': 330, 'noeig': 58, 'skip': 12, 'DIFF/tri': 1} 32s
+progress 600 {'halt': 489, 'noeig': 89, 'skip': 22, 'DIFF/tri': 1} 42s
+progress 800 {'halt': 654, 'noeig': 118, 'skip': 28, 'DIFF/tri': 1} 64s
+progress 1000 {'halt': 813, 'noeig': 154, 'skip': 33, 'DIFF/tri': 1} 81s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, -1], [0, 1, 0, 2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 1200 {'halt': 980, 'noeig': 182, 'skip': 37, 'DIFF/tri': 1, 'DIFF/tri/zero': 1} 96s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, -1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 1400 {'halt': 1132, 'noeig': 220, 'skip': 46, 'DIFF/tri': 1, 'DIFF/tri/zero': 2} 107s
+progress 1600 {'halt': 1287, 'noeig': 258, 'skip': 53, 'DIFF/tri': 1, 'DIFF/tri/zero': 2} 118s
+progress 1800 {'halt': 1446, 'noeig': 297, 'skip': 55, 'DIFF/tri': 1, 'DIFF/tri/zero': 2} 142s
+progress 2000 {'halt': 1606, 'noeig': 331, 'skip': 61, 'DIFF/tri': 1, 'DIFF/tri/zero': 2} 156s
+progress 2200 {'halt': 1762, 'noeig': 370, 'skip': 66, 'DIFF/tri': 1, 'DIFF/tri/zero': 2} 172s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, 2, 0], [0, 1, 2, -2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 2400 {'halt': 1912, 'noeig': 411, 'skip': 74, 'DIFF/tri': 1, 'DIFF/tri/zero': 3} 194s
+progress 2600 {'halt': 2069, 'noeig': 442, 'skip': 86, 'DIFF/tri': 1, 'DIFF/tri/zero': 3} 207s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, -1, 2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 2800 {'halt': 2227, 'noeig': 478, 'skip': 91, 'DIFF/tri': 2, 'DIFF/tri/zero': 3} 247s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -1, -1, -2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 3000 {'halt': 2392, 'noeig': 508, 'skip': 95, 'DIFF/tri': 3, 'DIFF/tri/zero': 3} 323s
+progress 3200 {'halt': 2552, 'noeig': 543, 'skip': 100, 'DIFF/tri': 3, 'DIFF/tri/zero': 3} 405s
+progress 3600 {'halt': 2877, 'noeig': 604, 'skip': 114, 'DIFF/tri': 3, 'DIFF/tri/zero': 3} 520s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, -2, 1], [0, 1, 0, -2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 3800 {'halt': 3038, 'noeig': 632, 'skip': 124, 'DIFF/tri': 3, 'DIFF/tri/zero': 4} 560s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, -1], [0, 1, 0, -2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 4000 {'halt': 3194, 'noeig': 663, 'skip': 136, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 613s
+progress 4200 {'halt': 3356, 'noeig': 695, 'skip': 142, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 642s
+progress 4400 {'halt': 3514, 'noeig': 732, 'skip': 147, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 676s
+progress 4600 {'halt': 3674, 'noeig': 762, 'skip': 157, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 703s
+progress 4800 {'halt': 3829, 'noeig': 799, 'skip': 165, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 738s
+progress 5000 {'halt': 3985, 'noeig': 837, 'skip': 171, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 781s
+progress 5400 {'halt': 4297, 'noeig': 905, 'skip': 191, 'DIFF/tri': 3, 'DIFF/tri/zero': 5} 839s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, -2, -1], [0, 1, 0, -2], [0, 0, 1, 1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 5600 {'halt': 4452, 'noeig': 940, 'skip': 200, 'DIFF/tri': 3, 'DIFF/tri/zero': 6} 865s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, -1, 2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 5800 {'halt': 4615, 'noeig': 967, 'skip': 209, 'DIFF/tri': 4, 'DIFF/tri/zero': 6} 894s
+progress 6000 {'halt': 4781, 'noeig': 996, 'skip': 214, 'DIFF/tri': 4, 'DIFF/tri/zero': 6} 911s
+progress 6200 {'halt': 4942, 'noeig': 1030, 'skip': 219, 'DIFF/tri': 4, 'DIFF/tri/zero': 6} 932s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, -1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 6400 {'halt': 5098, 'noeig': 1062, 'skip': 230, 'DIFF/tri': 4, 'DIFF/tri/zero': 7} 954s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, -1, 2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, -1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 6600 {'halt': 5250, 'noeig': 1100, 'skip': 238, 'DIFF/tri': 5, 'DIFF/tri/zero': 8} 975s
+progress 6800 {'halt': 5405, 'noeig': 1140, 'skip': 243, 'DIFF/tri': 5, 'DIFF/tri/zero': 8} 993s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 2, 2, 2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 7000 {'halt': 5569, 'noeig': 1171, 'skip': 247, 'DIFF/tri': 6, 'DIFF/tri/zero': 8} 1013s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, -2, -1], [0, 1, 0, 2], [0, 0, 1, 1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, -2, 1], [0, 1, 0, 2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 2, -2, 2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 7200 {'halt': 5722, 'noeig': 1208, 'skip': 254, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1033s
+progress 7400 {'halt': 5885, 'noeig': 1237, 'skip': 262, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1046s
+progress 7600 {'halt': 6037, 'noeig': 1275, 'skip': 272, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1062s
+progress 7800 {'halt': 6195, 'noeig': 1311, 'skip': 278, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1082s
+progress 8000 {'halt': 6361, 'noeig': 1337, 'skip': 286, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1099s
+progress 8200 {'halt': 6526, 'noeig': 1368, 'skip': 290, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1113s
+progress 8400 {'halt': 6690, 'noeig': 1402, 'skip': 292, 'DIFF/tri': 7, 'DIFF/tri/zero': 10} 1132s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, 1, 2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 8600 {'halt': 6846, 'noeig': 1437, 'skip': 300, 'DIFF/tri': 8, 'DIFF/tri/zero': 10} 1151s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, -1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 8800 {'halt': 7005, 'noeig': 1468, 'skip': 309, 'DIFF/tri': 8, 'DIFF/tri/zero': 11} 1169s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 2, -2, -2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 9000 {'halt': 7172, 'noeig': 1496, 'skip': 313, 'DIFF/tri': 9, 'DIFF/tri/zero': 11} 1190s
+progress 9200 {'halt': 7331, 'noeig': 1526, 'skip': 324, 'DIFF/tri': 9, 'DIFF/tri/zero': 11} 1211s
+progress 9400 {'halt': 7495, 'noeig': 1558, 'skip': 328, 'DIFF/tri': 9, 'DIFF/tri/zero': 11} 1243s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -2, 2, -2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 9600 {'halt': 7648, 'noeig': 1593, 'skip': 339, 'DIFF/tri': 10, 'DIFF/tri/zero': 11} 1263s
+progress 9800 {'halt': 7806, 'noeig': 1628, 'skip': 346, 'DIFF/tri': 10, 'DIFF/tri/zero': 11} 1284s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -1, 1, 2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, -2, -2, 0], [0, 1, 2, -2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 10000 {'halt': 7971, 'noeig': 1656, 'skip': 351, 'DIFF/tri': 11, 'DIFF/tri/zero': 12} 1313s
+progress 10200 {'halt': 8134, 'noeig': 1682, 'skip': 362, 'DIFF/tri': 11, 'DIFF/tri/zero': 12} 1328s
+progress 10400 {'halt': 8296, 'noeig': 1709, 'skip': 373, 'DIFF/tri': 11, 'DIFF/tri/zero': 12} 1345s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, -1, -2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 10600 {'halt': 8451, 'noeig': 1748, 'skip': 378, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1378s
+progress 10800 {'halt': 8618, 'noeig': 1774, 'skip': 385, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1398s
+progress 11000 {'halt': 8778, 'noeig': 1809, 'skip': 390, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1416s
+progress 11200 {'halt': 8937, 'noeig': 1845, 'skip': 395, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1434s
+progress 11400 {'halt': 9097, 'noeig': 1880, 'skip': 400, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1447s
+progress 11600 {'halt': 9254, 'noeig': 1915, 'skip': 408, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1463s
+progress 11800 {'halt': 9418, 'noeig': 1943, 'skip': 416, 'DIFF/tri': 12, 'DIFF/tri/zero': 12} 1477s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, -2, -1], [0, 1, 0, -2], [0, 0, 1, 1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 12000 {'halt': 9573, 'noeig': 1979, 'skip': 424, 'DIFF/tri': 12, 'DIFF/tri/zero': 13} 1494s
+progress 12200 {'halt': 9737, 'noeig': 2009, 'skip': 430, 'DIFF/tri': 12, 'DIFF/tri/zero': 13} 1516s
+progress 12400 {'halt': 9896, 'noeig': 2040, 'skip': 440, 'DIFF/tri': 12, 'DIFF/tri/zero': 13} 1537s
+progress 12600 {'halt': 10053, 'noeig': 2077, 'skip': 446, 'DIFF/tri': 12, 'DIFF/tri/zero': 13} 1552s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 2, 2, 2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 12800 {'halt': 10211, 'noeig': 2109, 'skip': 455, 'DIFF/tri': 13, 'DIFF/tri/zero': 13} 1574s
+progress 13000 {'halt': 10373, 'noeig': 2144, 'skip': 458, 'DIFF/tri': 13, 'DIFF/tri/zero': 13} 1589s
+progress 13200 {'halt': 10541, 'noeig': 2173, 'skip': 461, 'DIFF/tri': 13, 'DIFF/tri/zero': 13} 1606s
+progress 13400 {'halt': 10704, 'noeig': 2205, 'skip': 466, 'DIFF/tri': 13, 'DIFF/tri/zero': 13} 1624s
+progress 13600 {'halt': 10866, 'noeig': 2239, 'skip': 470, 'DIFF/tri': 13, 'DIFF/tri/zero': 13} 1641s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, -2, 2, 1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -1, -1, 2], [0, 1, 2, 2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, 2, 0], [0, 1, 2, -2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, -2, -2, 0], [0, 1, 2, -2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 14000 {'halt': 11187, 'noeig': 2293, 'skip': 491, 'DIFF/tri': 14, 'DIFF/tri/zero': 16} 1671s
+progress 14200 {'halt': 11349, 'noeig': 2325, 'skip': 497, 'DIFF/tri': 14, 'DIFF/tri/zero': 16} 1687s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, 1], [0, 1, 0, -2], [0, 0, 1, 1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 14400 {'halt': 11514, 'noeig': 2355, 'skip': 501, 'DIFF/tri': 14, 'DIFF/tri/zero': 17} 1707s
+progress 14600 {'halt': 11679, 'noeig': 2385, 'skip': 506, 'DIFF/tri': 14, 'DIFF/tri/zero': 17} 1722s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, -1, -2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, -1, 2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 14800 {'halt': 11836, 'noeig': 2419, 'skip': 513, 'DIFF/tri': 16, 'DIFF/tri/zero': 17} 1738s
+progress 15000 {'halt': 11998, 'noeig': 2456, 'skip': 514, 'DIFF/tri': 16, 'DIFF/tri/zero': 17} 1757s
+progress 15200 {'halt': 12159, 'noeig': 2486, 'skip': 523, 'DIFF/tri': 16, 'DIFF/tri/zero': 17} 1771s
+progress 15400 {'halt': 12315, 'noeig': 2525, 'skip': 528, 'DIFF/tri': 16, 'DIFF/tri/zero': 17} 1791s
+progress 15600 {'halt': 12483, 'noeig': 2553, 'skip': 532, 'DIFF/tri': 16, 'DIFF/tri/zero': 17} 1811s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 1, 1, 2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 15800 {'halt': 12647, 'noeig': 2583, 'skip': 537, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1825s
+progress 16000 {'halt': 12812, 'noeig': 2615, 'skip': 540, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1841s
+progress 16200 {'halt': 12973, 'noeig': 2649, 'skip': 545, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1853s
+progress 16400 {'halt': 13123, 'noeig': 2694, 'skip': 550, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1868s
+progress 16600 {'halt': 13275, 'noeig': 2738, 'skip': 554, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1887s
+progress 16800 {'halt': 13436, 'noeig': 2773, 'skip': 558, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1910s
+progress 17000 {'halt': 13590, 'noeig': 2816, 'skip': 561, 'DIFF/tri': 17, 'DIFF/tri/zero': 17} 1932s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, -2, 1], [0, 1, 0, 2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 17200 {'halt': 13747, 'noeig': 2846, 'skip': 573, 'DIFF/tri': 17, 'DIFF/tri/zero': 18} 1949s
+progress 17400 {'halt': 13915, 'noeig': 2871, 'skip': 580, 'DIFF/tri': 17, 'DIFF/tri/zero': 18} 1964s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, 0], [0, 1, -2, 2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 17600 {'halt': 14068, 'noeig': 2912, 'skip': 585, 'DIFF/tri': 17, 'DIFF/tri/zero': 19} 1987s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -2, 2, 2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, -2, 2, 0], [0, 1, -2, 2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 17800 {'halt': 14220, 'noeig': 2950, 'skip': 593, 'DIFF/tri': 18, 'DIFF/tri/zero': 20} 2008s
+progress 18000 {'halt': 14379, 'noeig': 2986, 'skip': 598, 'DIFF/tri': 18, 'DIFF/tri/zero': 20} 2023s
+progress 18200 {'halt': 14545, 'noeig': 3015, 'skip': 603, 'DIFF/tri': 18, 'DIFF/tri/zero': 20} 2034s
+progress 18400 {'halt': 14702, 'noeig': 3047, 'skip': 614, 'DIFF/tri': 18, 'DIFF/tri/zero': 20} 2054s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, 2, 1], [0, 1, 2, -1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 18600 {'halt': 14851, 'noeig': 3094, 'skip': 617, 'DIFF/tri': 18, 'DIFF/tri/zero': 21} 2074s
+progress 18800 {'halt': 15015, 'noeig': 3124, 'skip': 623, 'DIFF/tri': 18, 'DIFF/tri/zero': 21} 2085s
+progress 19000 {'halt': 15172, 'noeig': 3155, 'skip': 635, 'DIFF/tri': 18, 'DIFF/tri/zero': 21} 2101s
+progress 19200 {'halt': 15339, 'noeig': 3184, 'skip': 639, 'DIFF/tri': 18, 'DIFF/tri/zero': 21} 2119s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -2, 2, -2], [0, 1, -2, -2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, 1], [0, 1, 0, -2], [0, 0, 1, 1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 19400 {'halt': 15498, 'noeig': 3217, 'skip': 645, 'DIFF/tri': 19, 'DIFF/tri/zero': 22} 2143s
+progress 19600 {'halt': 15663, 'noeig': 3243, 'skip': 654, 'DIFF/tri': 19, 'DIFF/tri/zero': 22} 2156s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, -1], [0, 1, 0, -2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 19800 {'halt': 15818, 'noeig': 3281, 'skip': 660, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2170s
+progress 20000 {'halt': 15978, 'noeig': 3315, 'skip': 666, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2184s
+progress 20200 {'halt': 16130, 'noeig': 3358, 'skip': 671, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2203s
+progress 20400 {'halt': 16298, 'noeig': 3385, 'skip': 676, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2216s
+progress 20600 {'halt': 16463, 'noeig': 3415, 'skip': 681, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2231s
+progress 20800 {'halt': 16618, 'noeig': 3451, 'skip': 690, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2242s
+progress 21000 {'halt': 16783, 'noeig': 3480, 'skip': 696, 'DIFF/tri': 19, 'DIFF/tri/zero': 23} 2251s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -2, -2, 2], [0, 1, 2, 2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 21200 {'halt': 16944, 'noeig': 3515, 'skip': 699, 'DIFF/tri': 20, 'DIFF/tri/zero': 23} 2264s
+progress 21400 {'halt': 17109, 'noeig': 3549, 'skip': 700, 'DIFF/tri': 20, 'DIFF/tri/zero': 23} 2279s
+progress 21600 {'halt': 17268, 'noeig': 3584, 'skip': 706, 'DIFF/tri': 20, 'DIFF/tri/zero': 23} 2291s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, -1], [0, 1, 0, -2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 21800 {'halt': 17421, 'noeig': 3624, 'skip': 712, 'DIFF/tri': 20, 'DIFF/tri/zero': 24} 2312s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, 1], [0, 1, 0, -2], [0, 0, 1, 1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 22000 {'halt': 17580, 'noeig': 3659, 'skip': 717, 'DIFF/tri': 20, 'DIFF/tri/zero': 25} 2329s
+progress 22200 {'halt': 17747, 'noeig': 3687, 'skip': 722, 'DIFF/tri': 20, 'DIFF/tri/zero': 25} 2343s
+progress 22400 {'halt': 17905, 'noeig': 3724, 'skip': 727, 'DIFF/tri': 20, 'DIFF/tri/zero': 25} 2360s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -2, -2, -2], [0, 1, 2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, -1], [0, 1, 0, 2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 22600 {'halt': 18066, 'noeig': 3752, 'skip': 736, 'DIFF/tri': 21, 'DIFF/tri/zero': 26} 2377s
+progress 22800 {'halt': 18217, 'noeig': 3791, 'skip': 746, 'DIFF/tri': 21, 'DIFF/tri/zero': 26} 2395s
+progress 23000 {'halt': 18369, 'noeig': 3831, 'skip': 754, 'DIFF/tri': 21, 'DIFF/tri/zero': 26} 2411s
+progress 23200 {'halt': 18527, 'noeig': 3868, 'skip': 759, 'DIFF/tri': 21, 'DIFF/tri/zero': 26} 2429s
+progress 23400 {'halt': 18679, 'noeig': 3908, 'skip': 767, 'DIFF/tri': 21, 'DIFF/tri/zero': 26} 2449s
+progress 23600 {'halt': 18835, 'noeig': 3944, 'skip': 775, 'DIFF/tri': 21, 'DIFF/tri/zero': 26} 2464s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, -2, 2, 1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 23800 {'halt': 18996, 'noeig': 3976, 'skip': 781, 'DIFF/tri': 21, 'DIFF/tri/zero': 27} 2486s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 2, -2, -2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 24000 {'halt': 19156, 'noeig': 4009, 'skip': 787, 'DIFF/tri': 22, 'DIFF/tri/zero': 27} 2505s
+progress 24200 {'halt': 19321, 'noeig': 4034, 'skip': 797, 'DIFF/tri': 22, 'DIFF/tri/zero': 27} 2521s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, -2, -2, 2], [0, 1, 2, 2], [0, 0, 1, 2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 24600 {'halt': 19620, 'noeig': 4115, 'skip': 816, 'DIFF/tri': 23, 'DIFF/tri/zero': 27} 2556s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, -1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+progress 24800 {'halt': 19778, 'noeig': 4148, 'skip': 824, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2572s
+progress 25000 {'halt': 19940, 'noeig': 4181, 'skip': 829, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2592s
+progress 25200 {'halt': 20098, 'noeig': 4219, 'skip': 833, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2616s
+progress 25400 {'halt': 20251, 'noeig': 4261, 'skip': 838, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2632s
+progress 25600 {'halt': 20413, 'noeig': 4292, 'skip': 845, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2645s
+progress 25800 {'halt': 20572, 'noeig': 4329, 'skip': 849, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2658s
+progress 26000 {'halt': 20732, 'noeig': 4358, 'skip': 860, 'DIFF/tri': 23, 'DIFF/tri/zero': 28} 2672s
+FLAG DIFF/tri dimV=? kerB=? s=alg [[1, 2, -2, -2], [0, 1, -2, 2], [0, 0, 1, -2], [0, 0, 0, 1]] DIFF 60:stall/0[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 26400 {'halt': 21057, 'noeig': 4418, 'skip': 874, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2696s
+progress 26600 {'halt': 21227, 'noeig': 4442, 'skip': 880, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2709s
+progress 26800 {'halt': 21384, 'noeig': 4476, 'skip': 889, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2726s
+progress 27000 {'halt': 21547, 'noeig': 4507, 'skip': 895, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2741s
+progress 27400 {'halt': 21864, 'noeig': 4576, 'skip': 909, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2773s
+progress 27600 {'halt': 22034, 'noeig': 4599, 'skip': 916, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2785s
+progress 27800 {'halt': 22198, 'noeig': 4627, 'skip': 924, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2800s
+progress 28000 {'halt': 22361, 'noeig': 4655, 'skip': 933, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2812s
+progress 28200 {'halt': 22531, 'noeig': 4679, 'skip': 939, 'DIFF/tri': 24, 'DIFF/tri/zero': 28} 2827s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 0, 2, -1], [0, 1, 0, -2], [0, 0, 1, -1], [0, 0, 0, 1]] DIFF 60:stall/0[T-,R-,Z0] 120:stall/2[T2,R-,Z-] 240:cap/3000[T1,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 28400 {'halt': 22687, 'noeig': 4712, 'skip': 949, 'DIFF/tri': 24, 'DIFF/tri/zero': 29} 2845s
+progress 28600 {'halt': 22851, 'noeig': 4743, 'skip': 954, 'DIFF/tri': 24, 'DIFF/tri/zero': 29} 2862s
+progress 28800 {'halt': 23013, 'noeig': 4774, 'skip': 961, 'DIFF/tri': 24, 'DIFF/tri/zero': 29} 2880s
+progress 29200 {'halt': 23333, 'noeig': 4842, 'skip': 973, 'DIFF/tri': 24, 'DIFF/tri/zero': 29} 2910s
+progress 29400 {'halt': 23492, 'noeig': 4880, 'skip': 976, 'DIFF/tri': 24, 'DIFF/tri/zero': 29} 2934s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, 0], [0, 1, -2, 2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 29600 {'halt': 23652, 'noeig': 4911, 'skip': 984, 'DIFF/tri': 24, 'DIFF/tri/zero': 30} 2946s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, -2, -2, 0], [0, 1, 2, -2], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/1[T0,R-,Z0] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0), (0, 1, 2, 2, 0)]
+progress 29800 {'halt': 23797, 'noeig': 4956, 'skip': 993, 'DIFF/tri': 24, 'DIFF/tri/zero': 31} 2964s
+FLAG DIFF/tri/zero dimV=? kerB=? s=alg [[1, 2, -2, -1], [0, 1, -2, 1], [0, 0, 1, 0], [0, 0, 0, 1]] DIFF 60:stall/2[T0,R-,Z0] 120:stall/3[T0,R-,Z-] 240:stall/3[T0,R-,Z-] last [(0, 1, 1, 2, 0), (1, 2, 1, 2, 1), (0, 1, 2, 2, 0)]
+SUMMARY rand 4 2 {'halt': 23948, 'noeig': 4995, 'skip': 1001, 'DIFF/tri': 24, 'DIFF/tri/zero': 32} 2982s

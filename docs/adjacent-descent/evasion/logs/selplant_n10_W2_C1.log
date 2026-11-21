@@ -1,0 +1,5 @@
+progress 4500 {'select:Lambda': 1478, 'YES': 317, 'select:sign': 855, 'select:type': 1271, 'select:not': 378, 'skip': 12, 'NO(hard)': 139, 'halt': 376, 'NO(vortex)': 37, 'NO(subquiver)': 14, 'noeig': 2} 277s
+progress 8000 {'select:Lambda': 2622, 'YES': 550, 'select:sign': 1516, 'select:type': 2259, 'select:not': 667, 'skip': 19, 'NO(hard)': 264, 'halt': 730, 'NO(vortex)': 79, 'NO(subquiver)': 24, 'noeig': 2, 'select:perron': 1} 493s
+progress 8500 {'select:Lambda': 2791, 'YES': 580, 'select:sign': 1606, 'select:type': 2396, 'select:not': 714, 'skip': 20, 'NO(hard)': 282, 'halt': 782, 'NO(vortex)': 86, 'NO(subquiver)': 25, 'noeig': 2, 'select:perron': 1} 523s
+progress 11500 {'select:Lambda': 3857, 'YES': 775, 'select:sign': 2117, 'select:type': 3270, 'select:not': 954, 'skip': 24, 'NO(hard)': 354, 'halt': 998, 'NO(vortex)': 110, 'NO(subquiver)': 39, 'noeig': 4, 'select:perron': 1} 657s
+SUMMARY 10 2 1 {'select:Lambda': 5034, 'YES': 1017, 'select:sign': 2738, 'select:type': 4277, 'select:not': 1242, 'skip': 28, 'NO(hard)': 465, 'halt': 1312, 'NO(vortex)': 141, 'NO(subquiver)': 56, 'noeig': 6, 'select:perron': 2} 844s

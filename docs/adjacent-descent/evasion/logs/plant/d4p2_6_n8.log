@@ -1,0 +1,2 @@
+DIFF/notri/transient [[1, 0, -1, -1, 0, -1, -1, -1], [0, 1, -1, -1, 0, -1, -1, -1], [0, 0, 1, 1, -1, 1, 2, 3], [0, 0, 0, 1, -1, 0, 1, 2], [0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 0, 1, 1, 2], [0, 0, 0, 0, 0, 0, 1, -2], [0, 0, 0, 0, 0, 0, 0, 1]] DIFF 60:stall/10[T-,R-,Z8] 120:stall/10[T-,R-,Z8] 240:cap/3000[T-,R-,Z-] last_out [8, 8, None] n_out [1, 1, 0] vdata-exc Didn't converge in maxsteps=500 steps.
+SUMMARY [0, -1, -1, 0, -1, -1, -1, 0, -1, 1, -1, 1, -1, 0, 1] 8 2 {'noeig:tie': 125, 'noeig:comple': 10, 'noeig:exc St': 13, 'noeig:exc Ru': 1, 'DIFF/notri/transient': 1} 143s

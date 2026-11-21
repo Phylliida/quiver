@@ -1,0 +1,8 @@
+weights [2, 4, 4] k 9 neg eigenvalues 0 corank 2 period 4
+norm<=2 vectors in P: 0 passing mod-2 root test: 0
+   DIFF/CAP 60:stall/1653[T-,R-,Z1026] 120:cap/3000[T-,R-,Z2071]
+   DIFF/CAP 60:stall/1959[T-,R-,Z1352] 120:cap/3000[T-,R-,Z2639]
+   DIFF/CAP 60:stall/1840[T-,R-,Z1259] 120:cap/3000[T-,R-,Z2477]
+   DIFF/CAP 60:stall/1879[T-,R-,Z1250] 120:cap/3000[T-,R-,Z2450]
+   DIFF/CAP 60:stall/1944[T-,R-,Z1299] 120:cap/3000[T-,R-,Z2686]
+TALLY {'DIFF/CAP/notri': 5}

@@ -1,0 +1,82 @@
+progress 0 {'halt': 1} 0s
+progress 200 {'halt': 147, 'noeig': 54} 22s
+progress 400 {'halt': 281, 'noeig': 120} 44s
+progress 600 {'halt': 415, 'noeig': 185, 'skip': 1} 69s
+progress 800 {'halt': 545, 'noeig': 255, 'skip': 1} 90s
+progress 1000 {'halt': 684, 'noeig': 316, 'skip': 1} 112s
+progress 1200 {'halt': 827, 'noeig': 373, 'skip': 1} 134s
+progress 1400 {'halt': 969, 'noeig': 430, 'skip': 2} 155s
+progress 1600 {'halt': 1120, 'noeig': 479, 'skip': 2} 177s
+FLAG DIFF/tri/zero dimV=2 kerB=2 s=alg [[1, -2, 2, 2, 1, -2], [0, 1, -3, -2, 1, -1], [0, 0, 1, 2, 0, 1], [0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]] DIFF 60:stall/1641[T0,R-,Z401] 120:stall/1691[T0,R-,Z1058] 240:cap/3000[T0,R-,Z2402] last [(1, 2, 1, 2, 1), (1, 2, 1, 2, 1), (1, 2, 1, 2, 1), (1, 2, 1, 2, 1), (1, 2, 1, 2, 1), (1, 2, 1, 2, 1), (1, 2, 1, 2, 1), (1, 2, 1, 2, 1)]
+progress 1800 {'halt': 1267, 'noeig': 531, 'skip': 2, 'DIFF/tri/zero': 1} 200s
+progress 2000 {'halt': 1409, 'noeig': 589, 'skip': 2, 'DIFF/tri/zero': 1} 238s
+progress 2200 {'halt': 1561, 'noeig': 637, 'skip': 2, 'DIFF/tri/zero': 1} 356s
+progress 2400 {'halt': 1703, 'noeig': 695, 'skip': 2, 'DIFF/tri/zero': 1} 471s
+progress 2600 {'halt': 1843, 'noeig': 755, 'skip': 2, 'DIFF/tri/zero': 1} 525s
+progress 2800 {'halt': 1985, 'noeig': 813, 'skip': 2, 'DIFF/tri/zero': 1} 579s
+progress 3000 {'halt': 2133, 'noeig': 865, 'skip': 2, 'DIFF/tri/zero': 1} 648s
+progress 3200 {'halt': 2274, 'noeig': 924, 'skip': 2, 'DIFF/tri/zero': 1} 703s
+FLAG DIFF/tri/zero dimV=2 kerB=2 s=alg [[1, -3, -2, -2, 0, -2], [0, 1, -2, 2, -2, 1], [0, 0, 1, 0, 0, 2], [0, 0, 0, 1, -1, 2], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]] DIFF 60:stall/643[T0,R-,Z367] 120:cap/3000[T0,R-,Z1177] 240:cap/3000[T0,R-,Z2608] last [(4, 5, 1, 2, 4), (3, 4, 2, 2, 3), (3, 4, 2, 2, 3), (4, 5, 1, 2, 4), (4, 5, 1, 2, 4), (4, 5, 1, 2, 4), (4, 5, 1, 2, 4), (4, 5, 1, 2, 4)]
+progress 3400 {'halt': 2416, 'noeig': 981, 'skip': 2, 'DIFF/tri/zero': 2} 750s
+progress 3600 {'halt': 2564, 'noeig': 1033, 'skip': 2, 'DIFF/tri/zero': 2} 793s
+progress 3800 {'halt': 2710, 'noeig': 1087, 'skip': 2, 'DIFF/tri/zero': 2} 832s
+progress 4000 {'halt': 2846, 'noeig': 1151, 'skip': 2, 'DIFF/tri/zero': 2} 873s
+progress 4200 {'halt': 2982, 'noeig': 1214, 'skip': 3, 'DIFF/tri/zero': 2} 907s
+progress 4400 {'halt': 3135, 'noeig': 1261, 'skip': 3, 'DIFF/tri/zero': 2} 937s
+progress 4600 {'halt': 3282, 'noeig': 1313, 'skip': 4, 'DIFF/tri/zero': 2} 959s
+progress 4800 {'halt': 3415, 'noeig': 1380, 'skip': 4, 'DIFF/tri/zero': 2} 983s
+progress 5000 {'halt': 3547, 'noeig': 1448, 'skip': 4, 'DIFF/tri/zero': 2} 1005s
+progress 5200 {'halt': 3692, 'noeig': 1503, 'skip': 4, 'DIFF/tri/zero': 2} 1030s
+progress 5400 {'halt': 3829, 'noeig': 1565, 'skip': 5, 'DIFF/tri/zero': 2} 1053s
+progress 5600 {'halt': 3973, 'noeig': 1621, 'skip': 5, 'DIFF/tri/zero': 2} 1075s
+progress 5800 {'halt': 4106, 'noeig': 1688, 'skip': 5, 'DIFF/tri/zero': 2} 1098s
+progress 6000 {'halt': 4253, 'noeig': 1740, 'skip': 6, 'DIFF/tri/zero': 2} 1120s
+progress 6200 {'halt': 4392, 'noeig': 1801, 'skip': 6, 'DIFF/tri/zero': 2} 1143s
+progress 6400 {'halt': 4536, 'noeig': 1857, 'skip': 6, 'DIFF/tri/zero': 2} 1165s
+progress 6600 {'halt': 4673, 'noeig': 1919, 'skip': 7, 'DIFF/tri/zero': 2} 1188s
+progress 6800 {'halt': 4819, 'noeig': 1973, 'skip': 7, 'DIFF/tri/zero': 2} 1211s
+progress 7000 {'halt': 4972, 'noeig': 2020, 'skip': 7, 'DIFF/tri/zero': 2} 1234s
+progress 7200 {'halt': 5118, 'noeig': 2073, 'skip': 8, 'DIFF/tri/zero': 2} 1260s
+progress 7400 {'halt': 5254, 'noeig': 2135, 'skip': 10, 'DIFF/tri/zero': 2} 1302s
+progress 7600 {'halt': 5401, 'noeig': 2188, 'skip': 10, 'DIFF/tri/zero': 2} 1332s
+progress 7800 {'halt': 5535, 'noeig': 2254, 'skip': 10, 'DIFF/tri/zero': 2} 1355s
+progress 8000 {'halt': 5676, 'noeig': 2313, 'skip': 10, 'DIFF/tri/zero': 2} 1379s
+progress 8200 {'halt': 5822, 'noeig': 2367, 'skip': 10, 'DIFF/tri/zero': 2} 1404s
+progress 8400 {'halt': 5969, 'noeig': 2419, 'skip': 11, 'DIFF/tri/zero': 2} 1428s
+progress 8600 {'halt': 6105, 'noeig': 2483, 'skip': 11, 'DIFF/tri/zero': 2} 1450s
+progress 8800 {'halt': 6259, 'noeig': 2529, 'skip': 11, 'DIFF/tri/zero': 2} 1473s
+progress 9000 {'halt': 6401, 'noeig': 2586, 'skip': 12, 'DIFF/tri/zero': 2} 1496s
+progress 9200 {'halt': 6536, 'noeig': 2651, 'skip': 12, 'DIFF/tri/zero': 2} 1520s
+progress 9400 {'halt': 6687, 'noeig': 2700, 'skip': 12, 'DIFF/tri/zero': 2} 1543s
+FLAG DIFF/tri/zero dimV=2 kerB=2 s=alg [[1, 1, 1, -2, 2, -1], [0, 1, -3, 0, 1, -2], [0, 0, 1, 1, 0, 0], [0, 0, 0, 1, -2, 2], [0, 0, 0, 0, 1, -1], [0, 0, 0, 0, 0, 1]] DIFF 60:stall/1600[T0,R-,Z600] 120:stall/2506[T0,R-,Z1870] 240:cap/3000[T0,R-,Z-] last [(3, 4, 1, 2, 3), (3, 4, 1, 2, 3), (3, 4, 1, 2, 3), (3, 4, 1, 2, 3), (3, 4, 1, 2, 3), (3, 4, 1, 2, 3), (3, 4, 1, 2, 3), (3, 4, 1, 2, 3)]
+progress 9600 {'halt': 6838, 'noeig': 2748, 'skip': 12, 'DIFF/tri/zero': 3} 1571s
+progress 9800 {'halt': 6974, 'noeig': 2812, 'skip': 12, 'DIFF/tri/zero': 3} 1594s
+progress 10000 {'halt': 7111, 'noeig': 2875, 'skip': 12, 'DIFF/tri/zero': 3} 1627s
+progress 10200 {'halt': 7247, 'noeig': 2939, 'skip': 12, 'DIFF/tri/zero': 3} 1653s
+progress 10400 {'halt': 7387, 'noeig': 2999, 'skip': 12, 'DIFF/tri/zero': 3} 1676s
+FLAG DIFF/tri/zero dimV=2 kerB=2 s=alg [[1, 2, -1, -2, 2, -1], [0, 1, 3, 2, 0, 1], [0, 0, 1, 1, -2, -2], [0, 0, 0, 1, -2, 0], [0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 1]] DIFF 60:cap/3000[T0,R-,Z705] 120:stall/2311[T0,R-,Z1791] 240:cap/3000[T0,R-,Z2791] last [(1, 2, 2, 2, 1), (2, 3, 1, 2, 2), (2, 3, 1, 2, 2), (2, 3, 1, 2, 2), (2, 3, 1, 2, 2), (2, 3, 1, 2, 2), (2, 3, 1, 2, 2), (2, 3, 1, 2, 2)]
+progress 10600 {'halt': 7524, 'noeig': 3061, 'skip': 12, 'DIFF/tri/zero': 4} 1700s
+FLAG CAP/tri dimV=0 kerB=0 s=alg [[1, 2, 3, -1, 0, -2], [0, 1, -3, 2, 1, 2], [0, 0, 1, -2, 2, -2], [0, 0, 0, 1, -2, -1], [0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 1]] CAP 60:cap/3000[T0,R-,Z-] 120:cap/3000[T0,R-,Z-] 240:cap/3000[T0,R-,Z-] last [(2, 3, 2, 2, 2), (2, 3, 2, 2, 2), (2, 3, 2, 2, 2), (2, 3, 2, 2, 2), (2, 3, 2, 2, 2), (2, 3, 2, 2, 2), (2, 3, 2, 2, 2), (2, 3, 2, 2, 2)]
+progress 10800 {'halt': 7676, 'noeig': 3108, 'skip': 12, 'DIFF/tri/zero': 4, 'CAP/tri': 1} 1722s
+FLAG DIFF/tri/zero dimV=2 kerB=2 s=alg [[1, 3, -1, -1, -2, -2], [0, 1, 0, 1, 1, 2], [0, 0, 1, -2, -2, 0], [0, 0, 0, 1, 2, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]] DIFF 60:stall/996[T0,R-,Z701] 120:stall/1867[T0,R-,Z1468] 240:cap/3000[T0,R-,Z2592] last [(1, 2, 2, 2, 1), (1, 2, 2, 2, 1), (1, 2, 2, 2, 1), (1, 2, 2, 2, 1), (1, 2, 2, 2, 1), (1, 2, 2, 2, 1), (1, 2, 2, 2, 1), (1, 2, 2, 2, 1)]
+progress 11000 {'halt': 7799, 'noeig': 3183, 'skip': 13, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1747s
+progress 11200 {'halt': 7951, 'noeig': 3231, 'skip': 13, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1769s
+progress 11400 {'halt': 8095, 'noeig': 3287, 'skip': 13, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1794s
+progress 11600 {'halt': 8229, 'noeig': 3353, 'skip': 13, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1817s
+progress 11800 {'halt': 8372, 'noeig': 3410, 'skip': 13, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1839s
+progress 12000 {'halt': 8502, 'noeig': 3479, 'skip': 14, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1861s
+progress 12200 {'halt': 8642, 'noeig': 3539, 'skip': 14, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1883s
+progress 12400 {'halt': 8785, 'noeig': 3594, 'skip': 16, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1905s
+progress 12600 {'halt': 8926, 'noeig': 3652, 'skip': 17, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1928s
+progress 12800 {'halt': 9072, 'noeig': 3705, 'skip': 18, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1950s
+progress 13000 {'halt': 9218, 'noeig': 3759, 'skip': 18, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1971s
+progress 13200 {'halt': 9369, 'noeig': 3808, 'skip': 18, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 1994s
+progress 13400 {'halt': 9507, 'noeig': 3870, 'skip': 18, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2015s
+progress 13600 {'halt': 9639, 'noeig': 3938, 'skip': 18, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2037s
+progress 13800 {'halt': 9788, 'noeig': 3989, 'skip': 18, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2058s
+progress 14000 {'halt': 9939, 'noeig': 4037, 'skip': 19, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2081s
+progress 14200 {'halt': 10074, 'noeig': 4102, 'skip': 19, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2103s
+progress 14400 {'halt': 10217, 'noeig': 4159, 'skip': 19, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2125s
+progress 14600 {'halt': 10358, 'noeig': 4217, 'skip': 20, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2146s
+progress 14800 {'halt': 10498, 'noeig': 4277, 'skip': 20, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2168s
+SUMMARY lor3 6 2 {'halt': 10636, 'noeig': 4337, 'skip': 21, 'DIFF/tri/zero': 5, 'CAP/tri': 1} 2190s
