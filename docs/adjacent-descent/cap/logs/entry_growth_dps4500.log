@@ -1,0 +1,57 @@
+D (U_m) precision guard reached at step 45692
+D (U_m) rho = 23.2677304575  steps recorded: 45692
+  step      1  log10 max|entry| =     0.30   log10 min height =     -0.57
+  step      2  log10 max|entry| =     0.48   log10 min height =     -0.57
+  step      5  log10 max|entry| =     1.20   log10 min height =     -1.16
+  step     10  log10 max|entry| =     1.91   log10 min height =     -1.97
+  step     20  log10 max|entry| =     3.70   log10 min height =     -3.77
+  step     50  log10 max|entry| =     6.84   log10 min height =     -6.51
+  step    100  log10 max|entry| =    12.20   log10 min height =    -12.12
+  step   2100  log10 max|entry| =    53.82   log10 min height =    -53.50
+  step   4100  log10 max|entry| =   180.42   log10 min height =   -180.72
+  step   6100  log10 max|entry| =   205.37   log10 min height =   -205.39
+  step   8100  log10 max|entry| =   213.07   log10 min height =   -213.00
+  step  10100  log10 max|entry| =   213.38   log10 min height =   -213.00
+  step  12100  log10 max|entry| =   276.16   log10 min height =   -277.30
+  step  14100  log10 max|entry| =   277.21   log10 min height =   -277.30
+  step  16100  log10 max|entry| =   277.50   log10 min height =   -277.30
+  step  18100  log10 max|entry| =   277.66   log10 min height =   -277.30
+  step  20100  log10 max|entry| =   329.59   log10 min height =   -329.36
+  step  22100  log10 max|entry| =   373.48   log10 min height =   -373.63
+  step  24100  log10 max|entry| =   373.90   log10 min height =   -373.63
+  step  26100  log10 max|entry| =   394.55   log10 min height =   -394.29
+  step  28100  log10 max|entry| =   525.16   log10 min height =   -524.95
+  step  30100  log10 max|entry| =   653.44   log10 min height =   -653.46
+  step  32100  log10 max|entry| =   813.29   log10 min height =   -813.34
+  step  34100  log10 max|entry| =   972.79   log10 min height =   -972.73
+  step  36100  log10 max|entry| =  1083.62   log10 min height =  -1083.41
+  step  38100  log10 max|entry| =  1213.30   log10 min height =  -1213.15
+  step  40100  log10 max|entry| =  1292.65   log10 min height =  -1292.23
+  step  42100  log10 max|entry| =  1377.81   log10 min height =  -1378.79
+  step  44100  log10 max|entry| =  1402.94   log10 min height =  -1402.59
+  step  45692  log10 max|entry| =  1500.09   log10 min height =  -1500.10
+  fitted growth (2nd half): 0.05671 decimal digits/step  (factor 1.1395 per step)
+E (B_E @ SELECT order) precision guard reached at step 27570
+E (B_E @ SELECT order) rho = 12.5437544346  steps recorded: 27570
+  step      1  log10 max|entry| =     0.30   log10 min height =     -1.00
+  step      2  log10 max|entry| =     0.48   log10 min height =     -1.00
+  step      5  log10 max|entry| =     1.11   log10 min height =     -1.13
+  step     10  log10 max|entry| =     2.06   log10 min height =     -1.88
+  step     20  log10 max|entry| =     3.73   log10 min height =     -3.51
+  step     50  log10 max|entry| =     6.29   log10 min height =     -5.88
+  step    100  log10 max|entry| =    13.84   log10 min height =    -14.12
+  step   2100  log10 max|entry| =   147.66   log10 min height =   -147.64
+  step   4100  log10 max|entry| =   214.50   log10 min height =   -214.19
+  step   6100  log10 max|entry| =   363.38   log10 min height =   -362.94
+  step   8100  log10 max|entry| =   499.60   log10 min height =   -499.30
+  step  10100  log10 max|entry| =   629.35   log10 min height =   -629.22
+  step  12100  log10 max|entry| =   766.08   log10 min height =   -765.96
+  step  14100  log10 max|entry| =   897.21   log10 min height =   -896.82
+  step  16100  log10 max|entry| =  1015.61   log10 min height =  -1015.45
+  step  18100  log10 max|entry| =  1146.14   log10 min height =  -1146.54
+  step  20100  log10 max|entry| =  1198.56   log10 min height =  -1198.21
+  step  22100  log10 max|entry| =  1274.06   log10 min height =  -1273.67
+  step  24100  log10 max|entry| =  1402.55   log10 min height =  -1402.29
+  step  26100  log10 max|entry| =  1421.69   log10 min height =  -1421.18
+  step  27570  log10 max|entry| =  1500.19   log10 min height =  -1500.64
+  fitted growth (2nd half): 0.04320 decimal digits/step  (factor 1.1046 per step)
