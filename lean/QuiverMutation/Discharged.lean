@@ -11,7 +11,9 @@ Every theorem reported as a result takes no unproven hypothesis: a derived model
 the Caldero–Keller statement enters only through an explicit axiom, so `#print axioms` shows it.
 This file discharges the hypothesis of the conditional statements that still need one:
 
-* Theorem `select`: the model comes from the axiom `clusterModel_exists`.
+* Theorem `select`, `λ₊` side (`select_pass'`, `select_unique'`, and `select_exists'`, `perronNO'` in
+  `SelectExists.lean`) no longer needs a model: the proofs are class level (axiom-removal M-A5).
+* Theorem `select`, `λ₋` side: the model still comes from the axiom `clusterModel_exists`.
 * Theorem B (`theoremB'`) no longer needs a model: it is `TF.theoremB`, whose Proposition
   `signstable` now comes from Lemma `tau-shift` without a cluster category (axiom-removal M-A4).
 
@@ -40,8 +42,8 @@ lemma tu_lt_of_tpath {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hco
   · exact absurd h hxy
   · exact lt_of_le_of_lt (hle hcy) (tu_arrow hskew hup sd hconn hwild hc)
 
-/-- Theorem `select` (passing classes have one-signed Perron vectors), with the cluster category of
-`clusterModel_exists`. -/
+/-- Theorem `select` (passing classes have one-signed Perron vectors): `select_pass_cls` (class level;
+no derived or cluster category, standard axioms only). -/
 theorem select_pass' {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
     {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L) {κ : ℝ}
@@ -51,11 +53,10 @@ theorem select_pass' {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (fun a => g * (if 0 < lp a then 1 else -1))) {z : Fin n → ℝ}
     (hz : ∀ v : Fin n → ℝ, chiR (companionAt B' o) z v = lp ⬝ᵥ v) :
     ∀ a, 0 < (g : ℝ) * z a := by
-  obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact D.select_pass C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL hκ hlp
+  exact select_pass_cls hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL hκ hlp
     hne hg hst hz
 
-/-- Theorem `select`, uniqueness, with the cluster category of `clusterModel_exists`. -/
+/-- Theorem `select`, uniqueness: `select_unique_cls` (class level; standard axioms only). -/
 theorem select_unique' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
     (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))} (hw : ∀ (ℓ : ℕ)
@@ -75,9 +76,8 @@ theorem select_unique' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup 
     (hz1 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o1) z1 v = lp1 ⬝ᵥ v)
     (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v) :
     SameOr B' o1 o2 := by
-  obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact select_unique D C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hB' hw hL1 hL2 hκ1 hκ2 hlp1 hlp2 heig1 heig2
-    hne1 hne2 hg1 hg2 hst1 hst2 hz1 hz2
+  exact select_unique_cls hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hB' hw
+    hL1 hL2 hκ1 hκ2 hlp1 hlp2 heig1 heig2 hne1 hne2 hg1 hg2 hst1 hst2 hz1 hz2
 
 /-- Theorem `select` for `λ₋`, with the cluster category of `clusterModel_exists`. -/
 theorem select_pass_minus' {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)

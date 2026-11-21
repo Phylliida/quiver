@@ -61,3 +61,5 @@ User memory: goal = zero axioms, no half measures.
 - M-A4 verified: full lake build OK (8507), tauShift/theoremB'/TF.theoremB/TF.signstable standard axioms. Committing. Next: M-A5 (select, lambda+ side).
 - d33ec1f M-A4 committed; M-A5 agent launched. kerB_selected tests running.
 - HANDOFF written in docs/adjacent-descent/journal.md (usage-limit pause). Running: termination(SELECT search), proof, M-A5.
+- M-A5 done (PerronSign 126 + edits). Verifying full build + axioms.
+- M-A5 verified (full build 8508 OK; select_pass/unique/exists/perronNO primed axiom-free). Committing; launching M-A6.

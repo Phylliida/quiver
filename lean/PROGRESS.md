@@ -318,3 +318,39 @@ Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.3 (F3); journal `docs/axiom-remo
   `clusterModel_exists`). Remaining axiom users: `select_*'`, `perronNO'` (M-A5), `select_*_minus'`,
   `perronNO_minus'` (M-A6), `chain` (M-A7), `UserImpl.selected_plus_*`, `no_plus_class`.
   Full `lake build` passes (8507 jobs).
+
+## Axiom removal, route U0: M-A5 Select, the `λ₊` side (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.3 ("Signs of `p`, `q`"), §5 (M-A5); journal
+`docs/axiom-removal/M-A5-journal.md`. New `Comb/PerronSign.lean` (126 lines; standard axioms only;
+import closure `Comb.TauShift`, `AxisFacts`: 54 QuiverMutation modules, none of the object layer,
+`PrefixFrame` or `GenSection`); consumers `SelectPass.lean` (+26 net), `SelectExists.lean` (+77 net),
+`Discharged.lean` (bodies/docstrings). **`select_pass'`, `select_unique'`, `select_exists'`,
+`perronNO'` (statements byte-identical) now use only `propext`, `Classical.choice`, `Quot.sound`**;
+so do `UserImpl.selected_plus_exists`, `selected_plus_sameOr`, `no_plus_class`. Cumulative new Comb
+lines M-A1–M-A5 = 2705 (M-A4 + M-A5 ≈ 0.75k, far below the G3 threshold 2.6k: no interface needed).
+* `Comb/PerronSign.lean` (no wildness hypothesis except positivity of `p`/`q` on `tclass`, which is
+  `pF_tclass_pos`/`qF_tclass_pos` and is passed in as `hpT`/`hqT`): `tclassSep_of_ev_pos`;
+  **`perron_regClass`** (class-level `perron_regular_ct`: `p(-v) < 0 < q(-v)` on regular `v`),
+  `pF_qF_regClass`; **`pF_dvec_pos_or`** (class-level `pF_cls_neg_ct`: `d = -[τ^a P_i]` with
+  `a ≤ 0`, or `p(d) > 0`); mirror **`qF_dvec_neg_or`** (`d = [τ^a P_i]` with `a ≥ 0`, or `q(d) < 0`,
+  for M-A6); **`exists_tclass_depth`** (finitely many vectors avoid `±[τ^a P_i]` for `|a| ≥ M`, both
+  sides; replaces the `T_cls_inj` depth argument).
+* `SelectPass.lean`: **`select_pass_cls`** (old body of `select_pass`; step (3) depth via
+  `exists_tclass_depth`, step (6) via `pF_dvec_pos_or`; `TclassSep` from `tclassSep`),
+  **`select_unique_cls`**. `DerivedModel.select_pass`, `select_unique` keep their statements and call
+  them (unused `D`/`C` silenced).
+* `SelectExists.lean`: model-free `ellP_ne_zero_of_realRoot_cls`, `eventual_sign_cls`,
+  **`signstable_plus_cls`** (`stable_C_plus'` at `srcRep' m ++ ks`, `mutateSeq_srcRep'`),
+  **`select_exists_cls`**, **`select_exists_lambda_cls`**, **`perronNO_cls`**; the `DerivedModel`
+  versions and `perronNO` call them; `DerivedModel.stable_C_plus` (no `hconn`/`hwild` in its statement,
+  so no `TclassSep`) keeps its old body and is now unused. `select_exists'`, `perronNO'` call the
+  class-level theorems directly; in `Discharged.lean` `select_pass'`, `select_unique'` call
+  `select_pass_cls`, `select_unique_cls` with `axisFacts`.
+* Also axiom-free now: all `_cls` theorems and the `DerivedModel` wrappers `select_pass`,
+  `select_unique`, `signstable_plus`, `select_exists`, `select_exists_lambda`, `perronNO` (they took a
+  model as an argument and used `fuKeller_gvec_mutation` through `lemmaD`). Still on the axioms:
+  `select_pass_minus'`, `select_unique_minus'`, `perronNO_minus'` (both axioms), `select_exists_minus'`
+  (`clusterModel_exists`) — M-A6, `SelectMinus.lean`; `chain` — M-A7; `FK/Main` (Phase I, by design).
+* No import re-pointing was needed (`CoxConj`, `FlipMoves`, `Arbor`, `SlopeRef` untouched).
+* Full `lake build` passes (8508 jobs, no warnings in `Comb/`, `SelectPass`, `SelectExists`,
+  `Discharged`); `UserImpl.No` built explicitly.

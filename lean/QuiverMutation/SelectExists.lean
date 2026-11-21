@@ -7,11 +7,13 @@ import QuiverMutation.AxisFactsProof
 # Theorem `select`: some class passes (writeup `sec:select`, existence part)
 
 On the `λ₊` side the pattern is re-rooted by sink rounds: the seed reached from the `m`-th root by
-the path of `t` is `srcRep m ++ ks`, whose cluster-tilting object is `τ_C^m` of that of `t`
-(`ctOf_srcRep_append`). For `m` large its transjective summands are preinjective, so by Lemma D
-`Φ^{-m} C` stops depending on `m` (`stable_C_plus`); for `m` larger still the `c`-vectors have the
-signs of `ℓ⁺` (`signstable_plus`, Perron limit). At such a seed the seed order passes the `λ₊` test
-with `λ₊ = ℓ⁺ ∘ L` (`select_exists`).
+the path of `t` is `srcRep' m ++ ks`, whose `d`-vectors are `τ_C^m` of those of `t` at the level of
+classes (`dvec_srcRep_append`, Theorem F2). For `m` large the transjective ones are preinjective, so
+`Φ^{-m} C` stops depending on `m` (`stable_C_plus'`, `Comb/TauShift.lean`); for `m` larger still the
+`c`-vectors have the signs of `ℓ⁺` (`signstable_plus_cls`, Perron limit). At such a seed the seed
+order passes the `λ₊` test with `λ₊ = ℓ⁺ ∘ L` (`select_exists_cls`). No derived or cluster category
+is used (axiom-removal milestone M-A5); the versions in namespace `DerivedModel` with a cluster
+model keep their statements and call the class-level ones (except `stable_C_plus`, kept as it was).
 -/
 
 namespace QuiverMutation
@@ -19,6 +21,172 @@ namespace QuiverMutation
 open Matrix
 
 variable {n : ℕ}
+
+section Cls
+
+variable {B0 : Mat n}
+
+/-- `ℓ⁺` does not vanish on real roots. -/
+lemma ellP_ne_zero_of_realRoot_cls (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) {β : Vec n}
+    (hβ : IsRealRoot (cartan B0) β) : ev (ellP sd) β ≠ 0 := by
+  have hp : ∀ v, ev (ellP sd) v = -ev (pF sd) v := fun v => by
+    simp only [pF, ev_neg_fun, neg_neg]
+  rw [hp, neg_ne_zero]
+  exact (pq_ne_zero hskew hup hconn hwild sd hβ).1
+
+/-- For large `k`, `Φ^k w` has the sign of `ℓ⁺(w)` (Perron limit). -/
+lemma eventual_sign_cls (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
+    (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) (w : Fin n → Vec n)
+    (hℓne : ∀ a, ev (ellP sd) (w a) ≠ 0) : ∃ K : ℕ, ∀ k, K ≤ k → ∀ a,
+      (Nonneg (coxeter B0 ^ k *ᵥ w a) ↔ 0 < ev (ellP sd) (w a)) := by
+  have hev : ∀ᶠ k : ℕ in Filter.atTop, ∀ a i, 0 < ev (ellP sd) (w a) *
+      ((sd.ρ ^ k)⁻¹ • ((toReal (coxeter B0)) ^ k *ᵥ vR (w a))) i := by
+    rw [Filter.eventually_all]; intro a; rw [Filter.eventually_all]; intro i
+    have hti := ((continuous_apply i).tendsto _).comp
+      (perron_limit_plus hskew hup hconn hwild sd (vR (w a)))
+    have hpos : 0 < ev (ellP sd) (w a) *
+        ((ellP sd ⬝ᵥ vR (w a) / ellP sd ⬝ᵥ sd.yp) • sd.yp) i := by
+      simp only [Pi.smul_apply, smul_eq_mul]
+      rw [← ev_eq_dotProduct]
+      have := sd.yp_pos i
+      have hyp := ellP_yp_pos_comb hskew hup hconn hwild sd
+      have h2 : 0 < ev (ellP sd) (w a) * ev (ellP sd) (w a) := mul_self_pos.2 (hℓne a)
+      have : ev (ellP sd) (w a) * (ev (ellP sd) (w a) / ellP sd ⬝ᵥ sd.yp * sd.yp i) =
+          (ev (ellP sd) (w a) * ev (ellP sd) (w a)) / ellP sd ⬝ᵥ sd.yp * sd.yp i := by ring
+      rw [this]; positivity
+    exact ((continuous_const.mul continuous_id).tendsto _ |>.comp hti).eventually
+      (lt_mem_nhds hpos)
+  obtain ⟨K, hK⟩ := Filter.eventually_atTop.1 hev
+  refine ⟨K, fun k hk a => ?_⟩
+  have hcoord : ∀ i, 0 < ev (ellP sd) (w a) * ((coxeter B0 ^ k *ᵥ w a) i : ℝ) := by
+    intro i
+    have h := hK k hk a i
+    have e : ((sd.ρ ^ k)⁻¹ • ((toReal (coxeter B0)) ^ k *ᵥ vR (w a))) i =
+        (sd.ρ ^ k)⁻¹ * ((coxeter B0 ^ k *ᵥ w a) i : ℝ) := by
+      rw [← DerivedModel.toReal_pow, toReal_mulVec]; simp [vR]
+    rw [e] at h
+    have hρk : 0 < (sd.ρ ^ k)⁻¹ := by have := sd.one_lt; positivity
+    nlinarith
+  constructor
+  · intro hnn
+    by_contra hle; push Not at hle
+    have := hcoord i0
+    have h0 : (0 : ℝ) ≤ ((coxeter B0 ^ k *ᵥ w a) i0 : ℝ) := by exact_mod_cast hnn i0
+    rcases eq_or_lt_of_le hle with h | h
+    · exact hℓne a h
+    · nlinarith
+  · intro hpos i
+    have := hcoord i
+    have : (0 : ℝ) < ((coxeter B0 ^ k *ᵥ w a) i : ℝ) := pos_of_mul_pos_right this hpos.le
+    exact_mod_cast this.le
+
+/-- **`λ₊`-sign-stable seeds**: some seed with the same exchange matrix has `c`-vectors whose signs
+are those of `ℓ⁺` (class level: `stable_C_plus'` with `TclassSep` from `tclassSep`). -/
+theorem signstable_plus_cls (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n)
+    (ks : List (Fin n)) : ∃ ks' : List (Fin n), (seedOf B0 ks').B = (seedOf B0 ks).B ∧
+      ∀ a, ev (ellP sd) ((seedOf B0 ks').cvec a) ≠ 0 ∧
+        (Nonneg ((seedOf B0 ks').cvec a) ↔ 0 < ev (ellP sd) ((seedOf B0 ks').cvec a)) := by
+  have hS := isCartanLike_cartan hskew
+  obtain ⟨M, hM⟩ := stable_C_plus' hskew hup (tclassSep hskew hup hconn hwild) ks
+  set W := coxPow (companion_isUnitri B0) (-(M : ℤ)) * (seedOf B0 (srcRep' n M ++ ks)).C
+  set w : Fin n → Vec n := fun a => W *ᵥ simple a
+  have hroot : ∀ a, IsRealRoot (cartan B0) (w a) := by
+    intro a
+    have hc := ((speyerThomas B0 hskew hup (seedOf B0 (srcRep' n M ++ ks)).cvec).1
+      ⟨_, 1, fun _ => rfl⟩).1 a
+    have hW := isW_coxPow (companion_isUnitri B0) (-(M : ℤ))
+    rw [← cartan_eq_companion_add hskew hup] at hW
+    have : w a =
+        coxPow (companion_isUnitri B0) (-(M : ℤ)) *ᵥ (seedOf B0 (srcRep' n M ++ ks)).cvec a := by
+      simp only [w, W, ← mulVec_mulVec, ← col_eq_mulVec_simple]; rfl
+    rw [this]; exact hW.isRealRoot hc
+  have hℓ : ∀ a, ev (ellP sd) (w a) ≠ 0 := fun a =>
+    ellP_ne_zero_of_realRoot_cls hskew hup hconn hwild sd (hroot a)
+  obtain ⟨K, hK⟩ := eventual_sign_cls hskew hup hconn hwild sd i0 w hℓ
+  set m := M + K
+  have hCm : (seedOf B0 (srcRep' n m ++ ks)).C = coxeter B0 ^ m * W := by
+    have h := hM m (by omega)
+    rw [← coxPow_natCast_eq hskew hup, ← h, ← Matrix.mul_assoc, coxPow_mul_coxPow, add_neg_cancel]
+    simp [coxPow]
+  have hcv : ∀ a, (seedOf B0 (srcRep' n m ++ ks)).cvec a = coxeter B0 ^ m *ᵥ w a := by
+    intro a
+    rw [show (seedOf B0 (srcRep' n m ++ ks)).cvec a = (seedOf B0 (srcRep' n m ++ ks)).C *ᵥ simple a
+      from col_eq_mulVec_simple _ _, hCm, ← mulVec_mulVec]
+  refine ⟨srcRep' n m ++ ks, ?_, fun a => ?_⟩
+  · rw [seedOf_B, seedOf_B, mutateSeq_append, mutateSeq_srcRep' hskew hup]
+  · rw [hcv, ev_ellP_coxeter_pow hskew hup]
+    have hρm : 0 < sd.ρ ^ m := by have := sd.one_lt; positivity
+    refine ⟨mul_ne_zero hρm.ne' (hℓ a), ?_⟩
+    rw [hK m (by omega) a]
+    constructor
+    · intro h; exact mul_pos hρm h
+    · intro h; exact pos_of_mul_pos_right h hρm.le
+
+/-- **Theorem `select`**, existence: if `B'` is in the mutation class of a connected wild acyclic
+`B⁰`, some order of `B'` passes the `λ₊` test (with `λ₊ = ℓ⁺ ∘ L` for transport data `L`). Class
+level: no derived or cluster category. -/
+theorem select_exists_cls (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
+    {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
+    ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), IsTransport B0 (companionAt B' o) L ∧
+      (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
+      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) := by
+  obtain ⟨ks', hB', hsgn⟩ := signstable_plus_cls hskew hup hconn hwild sd i0 ks
+  obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hskew hup ks'
+  have htB : (seedOf B0 ks').B = relabel π B' := by rw [hB', seedOf_B, hks]
+  have hU : companionAt (seedOf B0 ks').B σ0 = companionAt B' (σ0.trans π) := by
+    rw [htB]; simp only [companionAt, relabel_relabel]
+  set L := colMat fun a => (seedOf B0 ks').cvec (σ0 a)
+  have hLe : ∀ a, L *ᵥ simple a = (seedOf B0 ks').cvec (σ0 a) := fun a => colMat_mulVec_simple _ a
+  refine ⟨σ0.trans π, L, ⟨?_, fun a => ?_, fun k => ?_⟩, fun a => ?_, ?_⟩
+  · ext a b; rw [transpose_colMat_mul_mul_apply, ← hU]; exact hgram0 a b
+  · rw [hLe]; exact hroot0 a
+  · obtain ⟨l, hl⟩ := hgen0 k
+    rw [hl]
+    have : (fun a => L *ᵥ simple a) = fun a => (seedOf B0 ks').cvec (σ0 a) := funext hLe
+    rw [this]; exact isWgen_of_list l
+  · rw [hLe]; exact (hsgn (σ0 a)).1
+  · rw [← hU]
+    intro a b hab
+    have := hst0 a b hab
+    simp only [hLe, ← (hsgn (σ0 a)).2, ← (hsgn (σ0 b)).2]
+    exact this
+
+/-- `select_exists_cls`, with the passing order in `Λ(B')` (Theorem P). -/
+theorem select_exists_lambda_cls (hskew : IsSkew B0) (hup : UpperLabelled B0)
+    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
+    {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
+    ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), InLambda B' o ∧ IsTransport B0 (companionAt B' o) L ∧
+      (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
+      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) := by
+  obtain ⟨ks', hB', hsgn⟩ := signstable_plus_cls hskew hup hconn hwild sd i0 ks
+  obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hskew hup ks'
+  have htB : (seedOf B0 ks').B = relabel π B' := by rw [hB', seedOf_B, hks]
+  have hU : companionAt (seedOf B0 ks').B σ0 = companionAt B' (σ0.trans π) := by
+    rw [htB]; simp only [companionAt, relabel_relabel]
+  have hΛ : InLambda B' (σ0.trans π) := by
+    have h := thmP hskew hup ks' hgram0
+    rw [htB] at h
+    exact h.of_relabel
+  set L := colMat fun a => (seedOf B0 ks').cvec (σ0 a)
+  have hLe : ∀ a, L *ᵥ simple a = (seedOf B0 ks').cvec (σ0 a) := fun a => colMat_mulVec_simple _ a
+  refine ⟨σ0.trans π, L, hΛ, ⟨?_, fun a => ?_, fun k => ?_⟩, fun a => ?_, ?_⟩
+  · ext a b; rw [transpose_colMat_mul_mul_apply, ← hU]; exact hgram0 a b
+  · rw [hLe]; exact hroot0 a
+  · obtain ⟨l, hl⟩ := hgen0 k
+    rw [hl]
+    have : (fun a => L *ᵥ simple a) = fun a => (seedOf B0 ks').cvec (σ0 a) := funext hLe
+    rw [this]; exact isWgen_of_list l
+  · rw [hLe]; exact (hsgn (σ0 a)).1
+  · rw [← hU]
+    intro a b hab
+    have := hst0 a b hab
+    simp only [hLe, ← (hsgn (σ0 a)).2, ← (hsgn (σ0 b)).2]
+    exact this
+
+end Cls
 
 namespace DerivedModel
 
@@ -60,7 +228,8 @@ theorem stable_C_of_dvec (hskew : IsSkew B0) (hup : UpperLabelled B0) (path : �
     _ = coxPow (companion_isUnitri B0) (e M) * (seedOf B0 (path M)).C := by
         rw [Matrix.mul_assoc, h1, Matrix.mul_one]
 
-/-- `Φ^{-m} C` at the seeds `srcRep m ++ ks` is eventually constant. -/
+/-- `Φ^{-m} C` at the seeds `srcRep m ++ ks` is eventually constant (with a cluster model; the
+class-level version is `stable_C_plus'`, used by `signstable_plus_cls`). -/
 theorem stable_C_plus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (ks : List (Fin n)) : ∃ M : ℕ, ∀ m, M ≤ m →
       coxPow (companion_isUnitri B0) (-(m : ℤ)) * (seedOf B0 (srcRep n m ++ ks)).C =
@@ -85,165 +254,60 @@ theorem stable_C_plus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabel
     (fun m => -(m : ℤ)) _ v
     (fun m hm i => hbv i m (le_trans (Finset.le_sup (Finset.mem_univ i)) hm))⟩
 
+-- `D` is not used; the statement is kept for its users.
+set_option linter.unusedVariables false in
+set_option linter.unusedSectionVars false in
 include D in
-/-- `ℓ⁺` does not vanish on real roots. -/
+/-- `ℓ⁺` does not vanish on real roots (`ellP_ne_zero_of_realRoot_cls`). -/
 lemma ellP_ne_zero_of_realRoot (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
     (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {β : Vec n}
-    (hβ : IsRealRoot (cartan B0) β) : ev (ellP sd) β ≠ 0 := by
-  have hp : ∀ v, ev (ellP sd) v = -ev (pF sd) v := fun v => by
-    simp only [pF, ev_neg_fun, neg_neg]
-  rw [hp, neg_ne_zero]
-  exact (pq_ne_zero hskew hup hconn hwild sd hβ).1
+    (hβ : IsRealRoot (cartan B0) β) : ev (ellP sd) β ≠ 0 :=
+  ellP_ne_zero_of_realRoot_cls hskew hup hconn hwild sd hβ
 
+-- `D` is not used; the statement is kept for its users.
+set_option linter.unusedVariables false in
+set_option linter.unusedSectionVars false in
 include D in
-/-- For large `k`, `Φ^k w` has the sign of `ℓ⁺(w)` (Perron limit). -/
+/-- For large `k`, `Φ^k w` has the sign of `ℓ⁺(w)` (`eventual_sign_cls`). -/
 lemma eventual_sign (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0)
     (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) (w : Fin n → Vec n)
     (hℓne : ∀ a, ev (ellP sd) (w a) ≠ 0) : ∃ K : ℕ, ∀ k, K ≤ k → ∀ a,
-      (Nonneg (coxeter B0 ^ k *ᵥ w a) ↔ 0 < ev (ellP sd) (w a)) := by
-  have hev : ∀ᶠ k : ℕ in Filter.atTop, ∀ a i, 0 < ev (ellP sd) (w a) *
-      ((sd.ρ ^ k)⁻¹ • ((toReal (coxeter B0)) ^ k *ᵥ vR (w a))) i := by
-    rw [Filter.eventually_all]; intro a; rw [Filter.eventually_all]; intro i
-    have hti := ((continuous_apply i).tendsto _).comp
-      (perron_limit_plus hskew hup hconn hwild sd (vR (w a)))
-    have hpos : 0 < ev (ellP sd) (w a) *
-        ((ellP sd ⬝ᵥ vR (w a) / ellP sd ⬝ᵥ sd.yp) • sd.yp) i := by
-      simp only [Pi.smul_apply, smul_eq_mul]
-      rw [← ev_eq_dotProduct]
-      have := sd.yp_pos i
-      have hyp := ellP_yp_pos_comb hskew hup hconn hwild sd
-      have h2 : 0 < ev (ellP sd) (w a) * ev (ellP sd) (w a) := mul_self_pos.2 (hℓne a)
-      have : ev (ellP sd) (w a) * (ev (ellP sd) (w a) / ellP sd ⬝ᵥ sd.yp * sd.yp i) =
-          (ev (ellP sd) (w a) * ev (ellP sd) (w a)) / ellP sd ⬝ᵥ sd.yp * sd.yp i := by ring
-      rw [this]; positivity
-    exact ((continuous_const.mul continuous_id).tendsto _ |>.comp hti).eventually
-      (lt_mem_nhds hpos)
-  obtain ⟨K, hK⟩ := Filter.eventually_atTop.1 hev
-  refine ⟨K, fun k hk a => ?_⟩
-  have hcoord : ∀ i, 0 < ev (ellP sd) (w a) * ((coxeter B0 ^ k *ᵥ w a) i : ℝ) := by
-    intro i
-    have h := hK k hk a i
-    have e : ((sd.ρ ^ k)⁻¹ • ((toReal (coxeter B0)) ^ k *ᵥ vR (w a))) i =
-        (sd.ρ ^ k)⁻¹ * ((coxeter B0 ^ k *ᵥ w a) i : ℝ) := by
-      rw [← toReal_pow, toReal_mulVec]; simp [vR]
-    rw [e] at h
-    have hρk : 0 < (sd.ρ ^ k)⁻¹ := by have := sd.one_lt; positivity
-    nlinarith
-  constructor
-  · intro hnn
-    by_contra hle; push Not at hle
-    have := hcoord i0
-    have h0 : (0 : ℝ) ≤ ((coxeter B0 ^ k *ᵥ w a) i0 : ℝ) := by exact_mod_cast hnn i0
-    rcases eq_or_lt_of_le hle with h | h
-    · exact hℓne a h
-    · nlinarith
-  · intro hpos i
-    have := hcoord i
-    have : (0 : ℝ) < ((coxeter B0 ^ k *ᵥ w a) i : ℝ) := pos_of_mul_pos_right this hpos.le
-    exact_mod_cast this.le
+      (Nonneg (coxeter B0 ^ k *ᵥ w a) ↔ 0 < ev (ellP sd) (w a)) :=
+  eventual_sign_cls hskew hup hconn hwild sd i0 w hℓne
 
-/-- **`λ₊`-sign-stable seeds**: some seed with the same exchange matrix has `c`-vectors whose signs
-are those of `ℓ⁺`. -/
+-- `C` is not used any more; the statement is kept for its users.
+set_option linter.unusedVariables false in
+/-- **`λ₊`-sign-stable seeds**, with a cluster model (not used any more: `signstable_plus_cls`). -/
 theorem signstable_plus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n)
     (ks : List (Fin n)) : ∃ ks' : List (Fin n), (seedOf B0 ks').B = (seedOf B0 ks).B ∧
       ∀ a, ev (ellP sd) ((seedOf B0 ks').cvec a) ≠ 0 ∧
-        (Nonneg ((seedOf B0 ks').cvec a) ↔ 0 < ev (ellP sd) ((seedOf B0 ks').cvec a)) := by
-  have hS := isCartanLike_cartan hskew
-  obtain ⟨M, hM⟩ := stable_C_plus C hskew hup ks
-  set W := coxPow (companion_isUnitri B0) (-(M : ℤ)) * (seedOf B0 (srcRep n M ++ ks)).C
-  set w : Fin n → Vec n := fun a => W *ᵥ simple a
-  have hroot : ∀ a, IsRealRoot (cartan B0) (w a) := by
-    intro a
-    have hc := ((speyerThomas B0 hskew hup (seedOf B0 (srcRep n M ++ ks)).cvec).1
-      ⟨_, 1, fun _ => rfl⟩).1 a
-    have hW := isW_coxPow (companion_isUnitri B0) (-(M : ℤ))
-    rw [← cartan_eq_companion_add hskew hup] at hW
-    have : w a = coxPow (companion_isUnitri B0) (-(M : ℤ)) *ᵥ (seedOf B0 (srcRep n M ++ ks)).cvec a := by
-      simp only [w, W, ← mulVec_mulVec, ← col_eq_mulVec_simple]; rfl
-    rw [this]; exact hW.isRealRoot hc
-  have hℓ : ∀ a, ev (ellP sd) (w a) ≠ 0 := fun a =>
-    D.ellP_ne_zero_of_realRoot hskew hup hconn hwild sd i0 (hroot a)
-  obtain ⟨K, hK⟩ := D.eventual_sign hskew hup hconn hwild sd i0 w hℓ
-  set m := M + K
-  have hCm : (seedOf B0 (srcRep n m ++ ks)).C = coxeter B0 ^ m * W := by
-    have h := hM m (by omega)
-    rw [← coxPow_natCast_eq hskew hup, ← h, ← Matrix.mul_assoc, coxPow_mul_coxPow, add_neg_cancel]
-    simp [coxPow]
-  have hcv : ∀ a, (seedOf B0 (srcRep n m ++ ks)).cvec a = coxeter B0 ^ m *ᵥ w a := by
-    intro a
-    rw [show (seedOf B0 (srcRep n m ++ ks)).cvec a = (seedOf B0 (srcRep n m ++ ks)).C *ᵥ simple a
-      from col_eq_mulVec_simple _ _, hCm, ← mulVec_mulVec]
-  refine ⟨srcRep n m ++ ks, ?_, fun a => ?_⟩
-  · rw [seedOf_B, seedOf_B, mutateSeq_append, mutateSeq_srcRep hskew hup]
-  · rw [hcv, ev_ellP_coxeter_pow hskew hup]
-    have hρm : 0 < sd.ρ ^ m := by have := sd.one_lt; positivity
-    refine ⟨mul_ne_zero hρm.ne' (hℓ a), ?_⟩
-    rw [hK m (by omega) a]
-    constructor
-    · intro h; exact mul_pos hρm h
-    · intro h; exact pos_of_mul_pos_right h hρm.le
+        (Nonneg ((seedOf B0 ks').cvec a) ↔ 0 < ev (ellP sd) ((seedOf B0 ks').cvec a)) :=
+  signstable_plus_cls hskew hup hconn hwild sd i0 ks
 
-/-- **Theorem `select`**, existence: if `B'` is in the mutation class of a connected wild acyclic
-`B⁰`, some order of `B'` passes the `λ₊` test (with `λ₊ = ℓ⁺ ∘ L` for transport data `L`). -/
+-- `C` is not used any more; the statement is kept for its users.
+set_option linter.unusedVariables false in
+/-- **Theorem `select`**, existence, with a cluster model (not used any more:
+`select_exists_cls`). -/
 theorem select_exists (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
     {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
     ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), IsTransport B0 (companionAt B' o) L ∧
       (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) := by
-  obtain ⟨ks', hB', hsgn⟩ := signstable_plus C hskew hup hconn hwild sd i0 ks
-  obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hskew hup ks'
-  have htB : (seedOf B0 ks').B = relabel π B' := by rw [hB', seedOf_B, hks]
-  have hU : companionAt (seedOf B0 ks').B σ0 = companionAt B' (σ0.trans π) := by
-    rw [htB]; simp only [companionAt, relabel_relabel]
-  set L := colMat fun a => (seedOf B0 ks').cvec (σ0 a)
-  have hLe : ∀ a, L *ᵥ simple a = (seedOf B0 ks').cvec (σ0 a) := fun a => colMat_mulVec_simple _ a
-  refine ⟨σ0.trans π, L, ⟨?_, fun a => ?_, fun k => ?_⟩, fun a => ?_, ?_⟩
-  · ext a b; rw [transpose_colMat_mul_mul_apply, ← hU]; exact hgram0 a b
-  · rw [hLe]; exact hroot0 a
-  · obtain ⟨l, hl⟩ := hgen0 k
-    rw [hl]
-    have : (fun a => L *ᵥ simple a) = fun a => (seedOf B0 ks').cvec (σ0 a) := funext hLe
-    rw [this]; exact isWgen_of_list l
-  · rw [hLe]; exact (hsgn (σ0 a)).1
-  · rw [← hU]
-    intro a b hab
-    have := hst0 a b hab
-    simp only [hLe, ← (hsgn (σ0 a)).2, ← (hsgn (σ0 b)).2]
-    exact this
+      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) :=
+  select_exists_cls hskew hup hconn hwild sd i0 hks
 
-/-- `select_exists`, with the passing order in `Λ(B')` (Theorem P). -/
+-- `C` is not used any more; the statement is kept for its users.
+set_option linter.unusedVariables false in
+/-- `select_exists`, with the passing order in `Λ(B')`, with a cluster model (not used any more:
+`select_exists_lambda_cls`). -/
 theorem select_exists_lambda (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
     {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
     ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), InLambda B' o ∧ IsTransport B0 (companionAt B' o) L ∧
       (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) := by
-  obtain ⟨ks', hB', hsgn⟩ := signstable_plus C hskew hup hconn hwild sd i0 ks
-  obtain ⟨σ0, hgram0, hst0, hgen0, -, hroot0⟩ := seedOrder hskew hup ks'
-  have htB : (seedOf B0 ks').B = relabel π B' := by rw [hB', seedOf_B, hks]
-  have hU : companionAt (seedOf B0 ks').B σ0 = companionAt B' (σ0.trans π) := by
-    rw [htB]; simp only [companionAt, relabel_relabel]
-  have hΛ : InLambda B' (σ0.trans π) := by
-    have h := thmP hskew hup ks' hgram0
-    rw [htB] at h
-    exact h.of_relabel
-  set L := colMat fun a => (seedOf B0 ks').cvec (σ0 a)
-  have hLe : ∀ a, L *ᵥ simple a = (seedOf B0 ks').cvec (σ0 a) := fun a => colMat_mulVec_simple _ a
-  refine ⟨σ0.trans π, L, hΛ, ⟨?_, fun a => ?_, fun k => ?_⟩, fun a => ?_, ?_⟩
-  · ext a b; rw [transpose_colMat_mul_mul_apply, ← hU]; exact hgram0 a b
-  · rw [hLe]; exact hroot0 a
-  · obtain ⟨l, hl⟩ := hgen0 k
-    rw [hl]
-    have : (fun a => L *ᵥ simple a) = fun a => (seedOf B0 ks').cvec (σ0 a) := funext hLe
-    rw [this]; exact isWgen_of_list l
-  · rw [hLe]; exact (hsgn (σ0 a)).1
-  · rw [← hU]
-    intro a b hab
-    have := hst0 a b hab
-    simp only [hLe, ← (hsgn (σ0 a)).2, ← (hsgn (σ0 b)).2]
-    exact this
+      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) :=
+  select_exists_lambda_cls hskew hup hconn hwild sd i0 hks
 
 end DerivedModel
 
@@ -252,8 +316,8 @@ connected wild acyclic `B⁰`, `o₀ ∈ Λ(B')`, and `z₀ ≠ 0` a Perron vect
 zero entry, and some order `o ∈ Λ(B')` passes the `λ₊` test and is obtained from `o₀` by reversing
 exactly the arrows between vertices where `z₀` has opposite signs (the Perron rule). So if `z₀` has a
 zero entry, or the Perron-rule orientation does not pass, `B'` is not mutation-acyclic. Theorem M is
-not used. -/
-theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
+not used, and neither is a derived or cluster category (class level). -/
+theorem perronNO_cls {m : ℕ} {B0 B' : Mat (m + 1)}
     (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0)
     (sd : SpectralData B0) (i0 : Fin (m + 1)) (hB' : IsSkew B') {ks : List (Fin (m + 1))}
     {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks B0 = relabel π B')
@@ -263,7 +327,7 @@ theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.Cl
       IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
       StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) ∧
       ∀ v w, B' v w ≠ 0 → ((opos o0 v < opos o0 w ↔ opos o v < opos o w) ↔ 0 < z0 v * z0 w) := by
-  obtain ⟨o, L, hΛ, hL, hne, hst⟩ := D.select_exists_lambda C hskew hup hconn hwild sd i0 hks
+  obtain ⟨o, L, hΛ, hL, hne, hst⟩ := select_exists_lambda_cls hskew hup hconn hwild sd i0 hks
   have hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w →
       wind B' o0 w = wind B' o w := fun ℓ w hw => by rw [ho0 ℓ w hw, hΛ ℓ w hw]
   set U := companionAt B' o
@@ -287,7 +351,8 @@ theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.Cl
     intro v
     simp only [chiR, z]
     rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, mul_nonsing_inv _ hdetU, one_mulVec]
-  have hpass := D.select_pass C hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL one_ne_zero hlp
+  have hpass := select_pass_cls hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL
+    one_ne_zero hlp
     (fun a => by rw [hlpa]; exact hne a) (Or.inl rfl)
     (by intro a b hab; simp only [one_mul, hlpa]; exact hst a b hab) hz
   -- the eigen-equation of `λ₊`
@@ -328,24 +393,38 @@ theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.Cl
   refine ⟨hnz, o, L, hΛ, hL, hne, hst, fun v w hvw => ?_⟩
   exact perron_rule hB' hw hρ hz0 hnz hline' hzvpos hvw
 
+-- `D` and `C` are not used any more; the statement is kept for its users.
+set_option linter.unusedVariables false in
+/-- **Corollary `perronNO`**, with a cluster model (not used any more: `perronNO_cls`). -/
+theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
+    (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0)
+    (sd : SpectralData B0) (i0 : Fin (m + 1)) (hB' : IsSkew B') {ks : List (Fin (m + 1))}
+    {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks B0 = relabel π B')
+    {o0 : Equiv.Perm (Fin (m + 1))} (ho0 : InLambda B' o0) {z0 : Fin (m + 1) → ℝ}
+    (hz0 : IsPerronVec B' o0 sd.ρ z0) (hz0ne : z0 ≠ 0) :
+    (∀ x, z0 x ≠ 0) ∧ ∃ (o : Equiv.Perm (Fin (m + 1))) (L : Mat (m + 1)), InLambda B' o ∧
+      IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
+      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) ∧
+      ∀ v w, B' v w ≠ 0 → ((opos o0 v < opos o0 w ↔ opos o v < opos o w) ↔ 0 < z0 v * z0 w) :=
+  perronNO_cls hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne
+
 end QuiverMutation
 
 namespace QuiverMutation
 
 open Matrix
 
-/-- **Theorem `select`**, existence, unconditionally (the cluster category from
-`clusterModel_exists`). -/
+/-- **Theorem `select`**, existence, unconditionally (class level; no derived or cluster category,
+standard axioms only). -/
 theorem select_exists' {n : ℕ} {B0 B' : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n)
     {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
     ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), InLambda B' o ∧ IsTransport B0 (companionAt B' o) L ∧
       (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
       StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) := by
-  obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact D.select_exists_lambda C hskew hup hconn hwild sd i0 hks
+  exact select_exists_lambda_cls hskew hup hconn hwild sd i0 hks
 
-/-- **Corollary `perronNO`**, unconditionally. -/
+/-- **Corollary `perronNO`**, unconditionally (class level; standard axioms only). -/
 theorem perronNO' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin (m + 1))
     (hB' : IsSkew B') {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))}
@@ -355,7 +434,6 @@ theorem perronNO' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0) (hup : Upp
       IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
       StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) ∧
       ∀ v w, B' v w ≠ 0 → ((opos o0 v < opos o0 w ↔ opos o v < opos o w) ↔ 0 < z0 v * z0 w) := by
-  obtain ⟨D, ⟨C⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact perronNO D C hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne
+  exact perronNO_cls hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne
 
 end QuiverMutation
