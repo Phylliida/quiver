@@ -84,3 +84,7 @@ obtuse); broad SELECT-order tests (adj_selected.py) max 31 steps. Open: NO input
 Next on resume: check agent results; verify+commit M-A5; launch M-A6 (Select lambda- side), M-A7 (chain),
 M-A8 (move old cluster files to lean/old/, delete axioms, docs). user-impl/adj.sage pending: SELECT front end,
 finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple detector.
+
+## 19:11 resume after limit reset
+- Resuming 3 agents via SendMessage (proof, termination SELECT search, M-A5).
+- Proof agent done: TERMINATION-PROOF.md. Proved: Thm 2.1 (no |Z|=2 at alg s unless V!=0), Thm 3.1 (semidefinite Z-lattice => psi vanishes on (1-c_M)M), Thm 3.3 (V=0 => Z empty or |Z|>=3 indefinite), Thm 4.2 (first-found halts on rank-one blocks), Thm 6.2 stopping rules R1/R3 (never fire on runs ending obtuse). Reports counterexample agent sees mechanism D apparently infinite at SELECT order n=6-8 (uncertified). Conjecture: halts at alg s when V=0.
