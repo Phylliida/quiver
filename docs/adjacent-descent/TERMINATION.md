@@ -23,6 +23,16 @@ U_m = [[1,2,2,-2,-3],[0,1,2,0,-3],[0,0,1,2,0],[0,0,0,1,-3],[0,0,0,0,1]]
 ```
 So `is_mutation_acyclic(U_m)` (user's code, default `s`) never returns.
 
+**At SELECT's order (§10).** The orchestrator's pipeline (SELECT's order, then first-found) also fails
+to terminate on NO inputs. Counterexample **E**:
+* `B_E = [[0,2,1,-1,-1,0],[-2,0,0,0,-2,0],[-1,0,0,-2,0,2],[1,0,2,0,2,-2],[1,2,0,-2,0,2],[0,0,-2,2,-2,0]]`,
+  SELECT order `(4,0,1,2,5,3)`;
+* the run is infinite at `s = 2^{1/14}` and at `s = 28/25`;
+* certified by `certify_select.py`, with 12 further certified rank-6 instances.
+
+The mechanism is again a `K = 0` Markov block forced by `ker B`, this time at the end of the order. In
+~32 500 NO inputs from other structured families, every run halted.
+
 What remains true:
 * **Every** run terminates whenever the root window `R_H = {β ∈ Δ_U : |ψ(β)| ≤ H}` is finite (§1). This
   covers Case A (`U` braid-equivalent to the Euler form of an acyclic quiver, in particular seed orders
@@ -35,7 +45,8 @@ What remains true:
   the first-found rule terminates unless `K = 0` (Prop. 9.2). Counterexample D is exactly a `K = 0` block
   produced by `V ≠ 0`.
 
-§5 gives the structure of every infinite run, §6 what is still open, §9 the first-found rule. Open:
+§5 gives the structure of every infinite run, §6 what is still open, §9 the first-found rule, §10
+SELECT's order. Open:
 * the first-found rule at the algebraic `s` when `V = 0` (for example `χ_c` irreducible, which forces
   `n` even);
 * the greedy rule at rational `s`. On `U_m` the greedy run is numerically infinite as well (§9.6), but
@@ -503,6 +514,9 @@ The rules behave differently.
 * **Greedy:** refuted only at the special `s*` (A). On `U_m` (D) the greedy run is numerically infinite
   at every `s` we tried (§9.6), but unproven.
 
+**SELECT's order (§10).** The first-found descent at SELECT's order also fails on some NO inputs
+(counterexample E, certified). Again a `K = 0` block is forced by `ker B ⊆ V`.
+
 **Question 1 (first-found, algebraic `s`, `V = 0`).** Let `V = ker λ_+ ∩ ker λ_- ∩ Qⁿ = 0`, for example
 `χ_c` irreducible (then `n` is even). Does the first-found run at `s² = 2^{1/(n+1)}` always terminate?
 
@@ -584,6 +598,9 @@ python3 ff.py "[[1,2,2,-2,-3],[0,1,2,0,-3],[0,0,1,2,0],[0,0,0,1,-3],[0,0,0,0,1]]
 python3 ff.py "[[1,3,3,3],[0,1,2,3],[0,0,1,3],[0,0,0,1]]" 2                            # C at s = 2
 python3 rat_pair_search.py 4                  # §9.1: exact search that found C (~15 s)
 python3 triple_trace.py 30                    # Prop. 2.3 on the line model
+python3 certify_select.py                     # §10: counterexample E at SELECT's order; ALL SELECT CHECKS PASSED
+python3 certify_select_batch.py               # §10: Theorem 10.1 on all 72 kerB suspects (13 certified)
+python3 sel_hunt.py kerB 6 40000 5006 2       # §10.1 search (families rand | mcyc | plant | fnwalk | kerB)
 ```
 `tt.py` holds the shared tools (eigen data with the sign rule, beacon, adjacent descent with policies).
 `ff.py` is a line-by-line port of the user's `descend_adjacent` (first-found). The §9 searches are
@@ -961,3 +978,150 @@ like `1/(partial quotient)`, so we have no proof.
   * `U_m`, `U_c` and `U_6` fail at every rational `s ≠ 1` (Theorem 9.3).
   * `U_a` fails at `s = 2` and `s = 1/2` (Lemma 9.1 with an exact pair).
   * Rational `s` near `s*` (A) or near `2` (C) gives finite but arbitrarily long runs.
+
+## 10. SELECT's order (the orchestrator's pipeline)
+
+SELECT (`selected_order()` in `docs/adjacent-descent/selected_search.py`) picks one order:
+* a totally proper order from `Λ(B)`,
+* then the Perron rule,
+* then the `λ_+` sign test.
+
+The question is whether the user's first-found descent can run forever at SELECT's order. Only **NO**
+inputs (not mutation-acyclic) that pass SELECT matter: at YES inputs SELECT's order is Case A, where
+every run halts (Theorem 1).
+
+**Answer: yes, it can.** We give a certified counterexample (§10.2) and 12 further certified instances.
+All of them come from one structured family, `kerB` (§10.1). Every other family halted in all of the
+~32 500 NO inputs tested.
+
+### 10.1 Search (`sel_hunt.py`, logs `ffh/sel_*.log`)
+
+Each input `B` is kept only if all of the following hold:
+* `B` is connected;
+* SELECT passes;
+* `B` is NO, either by the vortex or BBH-subquiver filters, or by `decide()`, or by construction;
+* the eigen data exist (computed with mpmath `eig`, Sage normalization and the sign rule).
+
+Each kept input is run at SELECT's order with first-found, at 60 and 120 digits (240 for suspects), with
+a 6000-step cap. The `s` values are:
+* the user's `2^{1/(2(n+1))}`, `1.12` and `0.77`;
+* near-bad `s`: rationals rounding the pair-special `s*` of start pairs to 2 and 4 digits.
+
+| family | what it is | NO inputs passing SELECT / runs | result |
+|---|---|---|---|
+| `rand`, `n = 4..8`, `|b| ≤ 2,3,4` | random; NO by vortex, BBH triangle or `decide()` | 17 369 / 53 219 | all halt, precision-independent; max 5588 steps |
+| `mcyc`, `n = 4..8` | planted BBH mutation-cyclic triangle `(2,2,2), (3,3,3), (2,3,3), (3,3,4), (3,4,4), (4,4,4)` | 7 157 / 22 549 | all halt; one 6000-step timeout, which is an `α = 2` translation with gap `2·10⁻⁵` (finite) |
+| `plant`, `n = 6,7` | a *hard* NO core (no vortex, no BBH triangle, `decide()` NO; `n = 4,5`) planted as a full subquiver | 830 / 2 536 | all halt, max 312 steps |
+| `fnwalk`, `n = 5` | random mutation walks from hard NO cores | 7 067 / 21 845 | all halt, max 875 steps |
+| `kerB`, `n = 5..8` | Markov triangle on 3 random vertices; every other vertex has zero row-sum on it, so `e_i+e_j+e_k ∈ ker B` | 97 / 295 (`n = 5`: none passes SELECT) | **189 precision-dependent runs (131/50/8 for `n = 6/7/8`)**, at all three standard `s` |
+
+Further notes on coverage:
+* The Fomin–Neville quiver `Q = (1,2,−2,0,−2,2)` passes SELECT, with order `(3,0,1,2)`, and halts.
+* The forkless 4-vertex Fomin–Neville pair fails SELECT ("type none").
+* `fnwalk` from `Q` (`n = 4`) was stopped unfinished. Its only suspects are inputs whose entries reached
+  about `4·10⁸`, beyond what 60 digits resolve.
+* The hunts `rand n=5 |b|≤2` and `plant n=8` were stopped unfinished and are not counted.
+* D's quiver `B_m` passes SELECT with order `(1,0,3,2,4)`. There the triangle is not contiguous at the
+  front, and the run halts after 2–21 steps at every `s` tried.
+
+The kerB suspects, in more detail:
+* Their `K = 0` block sits at positions `3–5` (28 inputs), `2–4` (10) or `4–6` (4). In 29 inputs it is
+  not contiguous at the start, and the wiggles make it contiguous later. It is **never** at positions
+  `0–2`, so Theorem 9.3 does not apply directly.
+* `sel_margin_all.py` ran all 72 distinct kerB suspects at 300 digits for up to 1500 steps. About 60
+  reach the cap, with heights down to `10⁻²⁰…10⁻¹³⁵`.
+* In those runs, no pair examined before the chosen block move is ever a candidate (`G > 0` and
+  wiggle-adjacent). The one exception has candidates whose admissibility ratios are `2.07` and `1.61`,
+  so they are inadmissible.
+
+### 10.2 The tail-block theorem and the certified counterexample E
+
+**Lemma 10.0.** Let positions `L, M, R = p, p+1, p+2` hold a Markov block in a mixed pattern with
+`K = 0`. Write `g_L, g_M, g_R` for the line-model vectors and `P = ψ(g)`.
+1. `w_M = w_L + w_R` for `w = (ψ(g), φ(g))`, where `φ` is any linear functional vanishing on
+   `β = g_L − g_M + g_R`.
+2. `sgn P_L = −sgn P_R` stays constant forever.
+3. Every block move is `w_L ← w_L + w_R` (if `|P_L| > |P_R|`) or `w_R ← w_L + w_R` (otherwise).
+4. If `β ∈ ker B`, then `φ_a := χ(γ_a, ·)` vanishes on `β` for every position `a ≠ p, p+1, p+2`.
+
+*Proof.* Parts 1–3 are Prop. 9.2's phase analysis written in the basis `(g_L, g_R)`: the far point is
+always an outer slot, and `K = 0` gives `g_M ≡ g_L + g_R` modulo `β`.
+
+For part 4, `β ∈ ker B` makes `χ(β, x) = χ(x, β)` for all `x`. For `a < p`, `χ(β, γ_a) = 0` because
+the Gram matrix is upper unitriangular. Hence `χ(γ_a, β) = 0`. For `a > p+2`, `χ(β, γ_a) = χ(γ_a, β) = 0`
+for the same reason. ∎
+
+So if two integer values `Q_L = φ_a(g_L)` and `Q_R = φ_a(g_R)` are ever nonzero and of the same sign,
+they stay so, and `|Q|` never decreases. Since `G_{a,b} = sgn(P_b)·Q_b`:
+* `G_{a,L} = σQ_L` has a fixed sign, where `σ = sgn P_L`;
+* `G_{a,R} = −σQ_R` has the opposite fixed sign;
+* `G_{a,M}` alternates;
+* the zero pattern of `G`, and hence the precedence relation, is constant from then on.
+
+**Theorem 10.1 (tail block).** Suppose that at some time `T` of a first-found run:
+* (a) positions `n−3, n−2, n−1` hold a Markov block in a mixed pattern whose alternating vector `β`
+  lies in `ker B`, and (V) of Theorem 9.3 holds for `span(block)`;
+* (b) for each prefix position `a`, either `Q_L = Q_R = 0`, or both are nonzero of the same sign;
+* (c) in the constant precedence relation, every wiggle-adjacent prefix–block pair has `G ≤ 0` forever.
+  That is: for `b = L`, `σQ_L ≤ 0`; for `b = R`, `−σQ_R ≤ 0`; for `b = M`, `Q_L + Q_R = 0`;
+* (d) no pair of prefix positions has an admissible move.
+
+Then the run never stops: from `T` on it moves only the block, and the block heights tend to `0`.
+
+*Proof.* We argue by induction on `t ≥ T`. The prefix vectors and heights are fixed, so the prefix
+pairs stay inadmissible by (d). The prefix–block pairs are non-candidates by (b), (c) and Lemma 10.0.
+The rule examines all of these before the block pairs. In a mixed `K = 0` block exactly one block move
+is admissible (`(L,R)` is not wiggle-adjacent), so the rule takes it.
+
+That move keeps (a)–(c), by Lemma 10.0. By (V) and Lemma 2.4(b),(c), `ψ` is generic and the ratios are
+irrational at the algebraic `s` and at rational `s ≠ 1`. So Prop. 9.2(b) never stops. ∎
+
+**Counterexample E** (`certify_select.py`, "ALL SELECT CHECKS PASSED").
+```
+B_E = [[ 0, 2, 1,-1,-1, 0],
+       [-2, 0, 0, 0,-2, 0],
+       [-1, 0, 0,-2, 0, 2],
+       [ 1, 0, 2, 0, 2,-2],
+       [ 1, 2, 0,-2, 0, 2],
+       [ 0, 0,-2, 2,-2, 0]]
+```
+* **NO input.** It has the BBH Markov triangle on vertices `(2,3,5)`, and `decide()` returns NO.
+* **SELECT passes.** The order is `(4,0,1,2,5,3)`, giving
+  `U = [[1,-1,-2,0,-2,2],[0,1,-2,-1,0,1],[0,0,1,0,0,0],[0,0,0,1,-2,2],[0,0,0,0,1,-2],[0,0,0,0,0,1]]`.
+* **Spectrum.** `χ_c = (x+1)²(x⁴−15x³+32x²−15x+1)`, and `ρ ≈ 12.544` is real, simple and strictly
+  dominant.
+* **`V` and genericity.** `V = ker(c+1) = ker B` has dimension 2, and `V ∩ span(e_3,e_4,e_5) = Q(e_3+e_4+e_5)`.
+  The only norm-2 vectors of `V` are `±(e_3+e_4+e_5)`, which is not a real root (mod-2 orbit of 14
+  classes).
+* **The run.** Both at the user's `s = 2^{1/14}` and at `s = 28/25`, the interval replay of the first 4
+  moves (all inside the tail block) reaches a state satisfying (a)–(d):
+  * `σ = 1`;
+  * the prefix data `(Q_L, Q_R)` are `(2,2)` for position 0, `(−3,−2)` for position 1, and `(0,0)` for
+    position 2;
+  * so `G_13 < 0` forever, and `1 ≺ 3` blocks `(0,3),(0,4),(0,5),(1,4),(1,5)`.
+
+  A further 60 replayed moves are all block moves. By Theorem 10.1, the first-found run at SELECT's
+  order never stops.
+
+`certify_select_batch.py` (log `ffh/certify_select_batch.log`) certifies **13** of the 72 kerB suspects
+at the algebraic `s`, all of rank 6, with transients of 3–7 steps. The other 59 fail limitations of
+the script, not the phenomenon:
+* the block is not at the end, or `V ∩ span(end slots)` is not the `β`-line;
+* the spectrum is complex, which `spectral()` does not handle;
+* `A|_V` is indefinite;
+* a non-tail move occurs in the transient.
+
+### 10.3 What this says
+
+* **SELECT + first-found adjacent descent does not always terminate on NO inputs.** The failure is the
+  `s`-independent mechanism of §9 (a `K = 0` Markov block forced by `ker B`). Here it sits at the end of
+  the order and is protected by sign constancy (Lemma 10.0) instead of by position.
+* **No other mechanism appeared.** In ~32 500 NO inputs from the other families no run was even
+  precision-dependent. This includes hard NO cores, mutation-cyclic subquivers, Fomin–Neville walks,
+  ranks up to 8, and near-bad `s`. In particular, nothing infinite appeared at SELECT's order in any
+  family other than `kerB`.
+* **The kerB family rarely passes SELECT:** 0 of 40 000 at `n = 5`, 71 at `n = 6`, 22 at `n = 7`, 4 at
+  `n = 8`. When it passes, most runs are infinite.
+* **Possible repair** (not implemented): before descending, compute `V ⊇ ker B` exactly. Treat a
+  Markov block whose alternating vector lies in `V` as terminal, or quotient by `V`. Every
+  non-terminating mechanism found at the algebraic `s` uses such a vector.

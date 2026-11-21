@@ -1,0 +1,1 @@
+rand 7 W 3 seed 1073 NO inputs run 806 tally {'select:sign': 9847, 'select:Lambda': 18950, 'select:type': 5527, 'select:not': 4153, 'NO(hard)': 328, ('run', 'stall', 'same'): 2476, 'NO(vortex)': 387, 'YES': 712, 'NO(subquiver)': 91} max steps 87 266s

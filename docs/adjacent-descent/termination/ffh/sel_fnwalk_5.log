@@ -1,0 +1,1 @@
+fnwalk 5 W 2 seed 3005 NO inputs run 7067 tally {'select:type': 8264, 'NO(hard)': 6892, ('run', 'stall', 'same'): 21845, 'select:sign': 3660, 'select:Lambda': 615, 'select:not': 393, 'NO(vortex)': 146, 'NO(subquiver)': 29, 'select:perron': 1} max steps 875 830s

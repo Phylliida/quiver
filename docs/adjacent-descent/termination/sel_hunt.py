@@ -33,14 +33,46 @@ def eigen(U, dps):
     rho = mp.re(E[idx[-1]])
     if abs(rho) <= 1 + mpf(10) ** -10: return None
     def vec(i):
-        v = [ER[k, i] for k in range(m)]; f = next(x for x in v if abs(x) > mpf(10) ** (-dps // 2))
+        v = [ER[k, i] for k in range(m)]; f = next(x for x in v if abs(x) > mpf(10) ** (-dps // 2) * max(abs(y) for y in v))
         return [mp.re(x / f) for x in v]
-    vp, vm = vec(idx[-1]), vec(idx[0])
+    try: vp, vm = vec(idx[-1]), vec(idx[0])
+    except Exception: return None
     w = [vp[k] + vm[k] for k in range(m)]; UiT = S.T(S.inv_unitri(U)); x = [sum(UiT[i][j] * w[j] for j in range(m)) for i in range(m)]
     wx = sum(w[i] * x[i] for i in range(m))
     if abs(wx) < mpf(10) ** (-dps // 2): return None
     if wx < 0: vm = [-t for t in vm]
     return rho, vp, vm
+
+def genericity(U):
+    """exact: V = rational kernel of lambda_+- (= ker h(c), h = chi_c / lcm(f, f*)); 'generic' if V has no
+    norm-2 vector that could be a real root (mod-2 test), 'NONGENERIC?' otherwise, 'unknown' if A|V indefinite."""
+    import sympy, itertools
+    from certify_firstfound import mod2_orbit
+    X = sympy.Symbol('x'); m = len(U); Um = sympy.Matrix(U); c = -Um.inv() * Um.T; A = Um + Um.T
+    chp = sympy.Poly(c.charpoly(X).as_expr(), X)
+    ed = eigen(U, 50); rho = ed[0]; mp.dps = 50
+    f = None
+    for fa, _ in sympy.factor_list(chp.as_expr())[1]:
+        P = sympy.Poly(fa, X)
+        if abs(sum(mpf(int(co)) * rho ** k for k, co in enumerate(reversed(P.all_coeffs())))) < mpf(10) ** -20: f = P
+    fs = sympy.Poly(sympy.expand(X ** f.degree() * f.as_expr().subs(X, 1 / X)), X)
+    L = sympy.lcm(f, fs); h = sympy.quo(chp, L)
+    hc = sympy.zeros(m)
+    for co in h.all_coeffs(): hc = hc * c + co * sympy.eye(m)
+    V = hc.nullspace()
+    if not V: return 'generic (V=0)'
+    Vm = sympy.Matrix.hstack(*V).T.rref()[0]; k = Vm.shape[0]
+    G = Vm * A * Vm.T
+    orb = mod2_orbit([[int(A[i, j]) for j in range(m)] for i in range(m)])
+    if all(G[:i, :i].det() > 0 for i in range(1, k + 1)):
+        Gi = G.inv(); box = [int(sympy.floor(sympy.sqrt(2 * Gi[i, i]))) for i in range(k)]
+        for tt_ in itertools.product(*[range(-b, b + 1) for b in box]):
+            vec = sympy.Matrix([tt_]) * Vm
+            if all(x.is_integer for x in vec) and (sympy.Matrix([tt_]) * G * sympy.Matrix([tt_]).T)[0] == 2:
+                if tuple(int(x) % 2 for x in vec) in orb: return 'NONGENERIC? norm-2 vector %s in V' % list(vec)
+        return 'generic (dim V=%d, no root in V)' % k
+    if all(G[i, i] <= 0 for i in range(k)) and (k == 1 or G.det() >= 0): return 'generic (A|V <= 0)'
+    return 'unknown (A|V indefinite, dim %d)' % k
 
 def rand_B(m, w):
     B = [[0] * m for _ in range(m)]
@@ -64,6 +96,14 @@ def gen():
     if fam == 'mcyc':
         B = rand_B(n, W); v = rng.sample(range(n), 3); a, b, c = rng.choice(TRI)
         for (i, j, x) in ((v[0], v[1], a), (v[1], v[2], b), (v[2], v[0], c)): B[i][j] = x; B[j][i] = -x
+        return B
+    if fam == 'kerB':
+        B = rand_B(n, W); v = rng.sample(range(n), 3)
+        for (i, j) in ((v[0], v[1]), (v[1], v[2]), (v[2], v[0])): B[i][j] = 2; B[j][i] = -2
+        for l in range(n):
+            if l in v: continue
+            x, y = rng.randint(-W - 1, W + 1), rng.randint(-W - 1, W + 1)
+            for (i, val) in ((v[0], x), (v[1], y), (v[2], -x - y)): B[l][i] = val; B[i][l] = -val
         return B
     if fam == 'fnwalk':
         B = M.from_upper((1, 2, -2, 0, -2, 2)) if (n == 4 and rng.random() < 0.5) else (hard_core() if n <= 5 else None)
@@ -93,7 +133,7 @@ for t in range(count):
     try: order, why = selected_order(B)
     except Exception as e: order, why = None, 'exc'
     if order is None: bump('select:' + why.split()[0]); continue
-    verdict = is_no(B) if fam not in ('mcyc', 'plant') else 'NO(planted)'
+    verdict = is_no(B) if fam not in ('mcyc', 'plant', 'kerB') else 'NO(planted)'
     bump(verdict)
     if not verdict.startswith('NO'): continue
     U = S.companion(B, list(order)); m = len(U)
@@ -118,5 +158,7 @@ for t in range(count):
             s = ff.default_s(m) if q is None else mpf(q.numerator) / q.denominator
             psi = [s * ed240[1][k] + ed240[2][k] / s for k in range(m)] if ed240 else None
             r3 = ff.ff_run(U, None, 240, CAP, psi=psi)[:2] if psi else 'noeig'
-            print('SUSPECT', fam, verdict, B, 'order', list(order), name, str(q), res, r3, flush=True)
+            try: gen_ = genericity(U)
+            except Exception as e: gen_ = 'genericity-check failed ' + type(e).__name__
+            print('SUSPECT', fam, verdict, B, 'order', list(order), name, str(q), res, r3, '|', gen_, flush=True)
 print(fam, n, 'W', W, 'seed', seed, 'NO inputs run', seen, 'tally', tally, 'max steps', maxst, '%.0fs' % (time.time() - t0), flush=True)

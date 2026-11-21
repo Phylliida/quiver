@@ -1,0 +1,1 @@
+mcyc 7 W 3 seed 2073 NO inputs run 207 tally {'select:type': 6422, 'select:not': 6097, 'select:Lambda': 20216, 'select:sign': 7057, 'NO(planted)': 207, ('run', 'stall', 'same'): 677} max steps 589 137s

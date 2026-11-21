@@ -1,0 +1,2 @@
+SUSPECT mcyc NO(planted) [[0, 2, 0, -3, -2, 3], [-2, 0, -3, -3, -1, 0], [0, 3, 0, 0, -3, 2], [3, 3, 0, 0, 3, -3], [2, 1, 3, -3, 0, -2], [-3, 0, -2, 3, 2, 0]] order [3, 4, 0, 2, 1, 5] alg None [('timeout', 6000), ('timeout', 6000)] ('timeout', 6000) | generic (V=0)
+mcyc 6 W 3 seed 2063 NO inputs run 660 tally {'select:type': 14153, 'select:not': 3867, 'NO(planted)': 660, ('run', 'stall', 'same'): 2107, 'select:sign': 9199, 'select:Lambda': 12109, 'select:perron': 2, ('run', 'timeout', 'same'): 1} max steps 6000 174s

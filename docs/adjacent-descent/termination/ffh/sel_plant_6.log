@@ -1,0 +1,1 @@
+plant 6 W 2 seed 4006 NO inputs run 633 tally {'select:type': 3064, 'select:sign': 2078, 'select:Lambda': 1772, 'select:not': 442, 'NO(planted)': 633, ('run', 'stall', 'same'): 1935, 'select:perron': 3} max steps 312 158s

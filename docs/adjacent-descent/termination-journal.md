@@ -310,3 +310,88 @@ only new files in docs/adjacent-descent/; no commits.
   forkless B1/B2 NO but SELECT 'type none'. Random n=5 passing SELECT: 137 YES, 22 hard NO, 14 filtered NO.
 - Writing termination/sel_hunt.py (families rand / mcyc / fnwalk / plant (hard-NO core inside larger
   random quiver, n 6-8)); robust eigen data via mpmath eig; s = alg, 1.12, 0.77 + near-bad s.
+- sel_hunt.py works (mcyc n=5 test: 5 NO inputs pass SELECT out of 300, all stall <= 12). Launching batch ->
+  termination/ffh/sel_*.log: rand n4-8, mcyc n4-8, fnwalk n4-5, plant n6-8.
+- sel_hunt first batch: StopIteration crashes in eigen() (eigenvector entries all below tolerance) and small
+  erratic DIFF suspects (5 vs 6 steps etc.) -> likely non-generic psi (roots in V). Fix: try/except in eigen;
+  for suspects compute exact V and classify (generic / non-generic / unknown). Killing and relaunching.
+- MISTAKE: my kill loop grepped "[s]el_hunt" and also matched my own shell (its command line contained the
+  word) -> killed my shell before the edit ran. Hunts did stop. From now on: store launch PIDs in a file.
+- Relaunched SELECT batch (26 jobs, PIDs in ffh/sel_pids.txt). fnwalk n=4 test (300): 180 NO inputs at SELECT's
+  order (112 hard NO), 542 runs, all stall, max 23 steps; earlier erratic suspects disappeared after making the
+  eigenvector normalization threshold relative (they were an artifact of my eigen routine).
+- Added family kerB (Markov triangle on 3 random vertices, other vertices with zero row-sum on the triangle, so
+  e_i+e_j+e_k in ker B) at SELECT's order; launched n = 5..8.
+- SELECT on known examples: U1 YES -> (2,0,1,3) (topological); U_a YES -> (3,2,1,0); U2 NO 'type none';
+  U_m NO -> SELECT PASSES with order (1,0,3,2,4)!; U_c, U_6 'type none'. Running first-found on B_m at (1,0,3,2,4).
+- B_m (D's quiver, NO) at SELECT's order (1,0,3,2,4): first-found stalls after 2-21 steps at alg/28/25/77/100/
+  2/1/2/1.37/1.61, identical at dps 60/120/240 (the triangle is not contiguous at the front there). So SELECT's
+  order rescues D: the user's program returns NO (correct) on B_m at SELECT's order.
+- !!! SELECT batch: kerB family at SELECT's order (n=6,7,8) gives MANY precision-dependent first-found runs at
+  alg s, 1.12, 0.77 with genericity 'generic' (dim V = 1 or 2, no root in V) -> likely D-type infinite runs at
+  SELECT's order for NO inputs. Also mcyc n=6 w3 B=[[0,2,0,-3,-2,3],[-2,0,-3,-3,-1,0],[0,3,0,0,-3,2],[3,3,0,0,3,-3],
+  [2,1,3,-3,0,-2],[-3,0,-2,3,2,0]] order [3,4,0,2,1,5] at alg s: timeout 6000 at dps 60/120/240, V = 0 (!).
+  Investigating the V=0 one first.
+- mcyc V=0 timeout = alpha=2 affine translation at (2,3), gap ~2e-5 per step (finite, ~10^5 steps). Not a
+  counterexample. Now the kerB SELECT suspects.
+- Lemma for SELECT examples: if the front block (positions 0-2) is Markov with alternating vector beta' in ker B,
+  then chi(beta', gamma_j) = chi(gamma_j, beta') = 0 for all later j (beta' in ker B makes chi symmetric against
+  it; upper-triangularity kills chi(gamma_j, beta')). So Thm 9.3's proof applies from any such state t0 (with (V)
+  and chain for the current outside vectors). Tracing kerB SELECT suspect #1 (order [4,0,1,2,5,3]).
+
+## Session 2c (resumed after usage-limit pause)
+- State: kerB SELECT suspect #1 B=[[0,2,1,-1,-1,0],[-2,0,0,0,-2,0],[-1,0,0,-2,0,2],[1,0,2,0,2,-2],[1,2,0,-2,0,2],
+  [0,0,-2,2,-2,0]], SELECT order [4,0,1,2,5,3], U = [[1,-1,-2,0,-2,2],[0,1,-2,-1,0,1],[0,0,1,0,0,0],[0,0,0,1,-2,2],
+  [0,0,0,0,1,-2],[0,0,0,0,0,1]]: K=0 Markov block at the BACK (positions 3-5, beta = e3+e4+e5 in ker B), prefix
+  0-2 never moves (311/572/1448 steps at dps 60/120/240). Danger: prefix-block pairs, e.g. (1,3) is always
+  wiggle-adjacent (2 does not precede the block since U_2j = 0), admissible sigma^-1 iff G13>0 and
+  G13*h3 < 2 h1. Measuring margins numerically. Checking background jobs first.
+- SELECT batch results (27 of 30 jobs done): only the kerB family produces precision-dependent runs at SELECT's
+  order (n=6: 71 NO inputs passed SELECT, 131 DIFF runs; n=7: 22 inputs, 50 DIFF; n=8: 4 inputs, 8 DIFF; n=5: 0
+  passed). rand/mcyc/plant/fnwalk: ~30000 NO inputs at SELECT's order, ~95000 runs, all stall/obtuse
+  precision-independently (except finite alpha=2 translations and 3 fnwalk artifacts with ~10^8 entries).
+- Next: scan kerB suspects for ones whose K=0 Markov block sits at positions 0-2 of SELECT's order and satisfies
+  (V)+(chain) -> Theorem 9.3 certifies directly.
+- sel_scan: 72 distinct kerB suspects at SELECT's order; K=0 Markov block (alternating vector in ker B) sits at
+  positions 3-5 (28), 2-4 (10), 4-6 (4), 1-3 not in ker B + 2-4 (1); 29 have NO contiguous Markov block at the
+  start. NONE at the front -> Thm 9.3 not directly applicable. Prefix-block pairs: phi_a(beta) = 0 automatically
+  (beta in ker B), but sigma^-1 moving a prefix vector is admissible iff G_ab h_b < 2 h_a (G_ab > 0, wiggle-adj).
+  Measuring the margins min G_ab h_b / (2 h_a) over candidate prefix-block pairs along long runs (dps 400).
+- sel_margin on suspect #1 (dps 400, 2500 block moves): NO pair examined before the chosen move is ever a
+  candidate (G>0 and wiggle-adjacent). Structure: phi_2 = 0 on the block; everything else is blocked iff
+  G13 != 0, and (1,3) itself is a non-candidate iff G13 < 0. Proving G13 < 0 forever needs sign control of
+  phi_1(g)psi(g) along the Euclid run (not obvious). Looking instead for a suspect whose prefix is chi-orthogonal
+  to the block (U_ab = 0 for all prefix a, block b): then prefix-block pairs are never candidates and the rest is
+  a finite check + Thm 9.3's chain argument.
+- KEY STRUCTURE (proved by hand): in the continuing K=0 Euclid pattern, write w_i = (P_i, Q_i) with P = psi(g_i),
+  Q = phi_a(g_i) for a prefix functional phi_a (phi_a(beta)=0 automatically). Then w_M = w_L + w_R, sgn P_L and
+  sgn P_R are constant (opposite), and each step is w_L <- w_L + w_R or w_R <- w_L + w_R (the far point is always an
+  outer slot). So integer Q_L, Q_R that are once same-signed and nonzero stay so forever, |Q| nondecreasing. Then
+  G_{a,L} = eps_a sgn(P_L) Q_L has constant sign. Certificate plan for suspect #1: interval replay until
+  Q^{(1)}_L, Q^{(1)}_R are same-signed with G13 < 0; then G13 < 0 forever => (1,3) never a candidate and 1 < 3
+  blocks (0,3),(0,4),(0,5),(1,4),(1,5); phi_2 = 0; prefix pairs fixed and inadmissible.
+- selm (margins at dps 300, 1500 steps, alg s) over all 72 kerB SELECT suspects: ~60 reach the 1500-step cap with
+  heights down to 1e-20..1e-135 (precision-limited) and NO candidate pair is ever examined before the chosen block
+  move ("candidates-before {}"), except S68 (candidates (2,3),(3,4) with ratios 2.07/1.61 > 1, inadmissible) and a
+  few short runs (S20, S41, S43, S44, S49, S53, S55: 7-16 steps).
+- Writing certificate tail_block(): interval replay of the transient until (iii) every prefix functional phi_a
+  has Q_L, Q_R same-signed nonzero (or phi_a = 0 on the block), (iv) every wiggle-adjacent prefix-block pair has
+  G <= 0 forever (G_aL = sigma Q_L, G_aR = -sigma Q_R fixed signs; G_aM alternating so (a,M) must be blocked),
+  (v) prefix pairs inadmissible; then induction gives an infinite run. Target: suspect #1 = S65 (block at the back).
+- CERTIFIED (certify_select.py, ALL SELECT CHECKS PASSED): B1 = [[0,2,1,-1,-1,0],[-2,0,0,0,-2,0],[-1,0,0,-2,0,2],
+  [1,0,2,0,2,-2],[1,2,0,-2,0,2],[0,0,-2,2,-2,0]] is NO (BBH Markov triangle on (2,3,5); decide NO), SELECT passes
+  with order [4,0,1,2,5,3]; at s = 2^(1/14) and 28/25 the first-found run has a 4-step transient, then the tail
+  K=0 Markov block (beta = e3+e4+e5 in ker B, V ∩ block = Q beta, dim V = 2, no root in V) runs forever; prefix
+  data Q = {0:(2,2), 1:(-3,-2), 2:(0,0)}, sigma = 1: G_13 < 0 forever, other prefix-block pairs blocked via 1<3.
+  Next: try tail_block on the other back-block suspects to show it is not a one-off.
+- certify_select_batch.py: 13 of the 72 kerB SELECT suspects CERTIFIED at s_alg by Thm 10.1 (all rank 6);
+  the rest fail certificate limitations (24 block not at end / V∩span not a line at the end slot, 20 complex
+  spectrum (spectral() needs real roots), 8 A|V indefinite, 7 transient includes a non-tail move). Log:
+  termination/ffh/certify_select_batch.log. Now tallying sel_hunt coverage for §10.
+- SELECT coverage (finished jobs): 32520 NO inputs passing SELECT, 100444 runs; precision-dependent runs ONLY in
+  the kerB family (n=6: 71 inputs/131 DIFF; n=7: 22/50; n=8: 4/8; n=5: none passed SELECT). Killed (from PID
+  file) the 3 unfinished jobs: rand n5 w2, fnwalk n4 (mutation walks reached entries ~10^8: 3 artifact suspects
+  with 'A|V indefinite'), plant n8. Writing TERMINATION.md §10.
+- TERMINATION.md §10 written (search table, Lemma 10.0, Theorem 10.1 tail block, counterexample E, 13 certified
+  instances, structural observations, repair idea); summary + §6 + §8 updated. All three certificate scripts
+  re-run: ALL PASSED. DONE with the SELECT task.
