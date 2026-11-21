@@ -97,3 +97,15 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - User: easy loop detection? Testing rank-1 triple detector (|G|=2 pairwise, product 8) on E and YES runs.
 - User: no patches to adj.sage until one is PROVED sufficient; wants minimal patch that provably ensures halting. Launched: cap agent (CAP.md: provable N(n,beta) via n*|R_H|, Liouville h_min; greedy variant), evasion hunt (EVASION.md: loops not caught by rank-1 triple detector/R1), proof agent resumed (prove detector(+R1) suffices; Question 1prime).
 - Proof agent sec 10: Lemma 10.1 triple detector never changes answer (self-contained: rank-1 triple => rank-2 translation lattice => infinite window, impossible at obtuse-ending runs). Thm 10.4: patched program halts unless infinite run w/o rank-1 triple in (i) Z empty, (ii) |Z|>=3 indefinite, (iii) semidefinite rank>=2 (needs dim V>=2). Remains: (i),(ii). Halting for all inputs only via cap.
+- User: entry cap, ideally formally proved safe. Launched Lean agent (UserImpl/AdjModel.lean: faithful adj model + capped halting for all inputs + answer preservation + EntryBoundOK def). Next after CAP.md: formalize EntryBoundOK for explicit E. Running: cap, evasion, Lean-capped.
+- User asks: dataset of mutation-acyclic quivers + adjacent descent sequences; shortest descent path vs greedy; why the beacon works. Building user-impl/dataset/gen_dataset.py (BFS shortest via set states).
+- User: algorithm that always takes shortest path? Testing rules vs BFS optimum on dataset: greedy-height, greedy-relative, depth-greedy (Pi known), 2-step lookahead.
+- Cap agent failed (API false positive). Relaunching from cap-journal.md.
+- User: optimal via backward walk / iterative repair after a descent. Testing window repair (k=2..5) on greedy paths vs BFS optimum.
+- User: explore descent graphs (energy sublevel set of Hurwitz states, both directions), mark acyclic + ST-noncrossing vertices, subgraphs. Writing user-impl/dataset/descent_graph.py. Prediction: unique acyclic vertex (Dyer).
+- descent graphs: 88..31666 vertices; exactly 1 acyclic vertex (=Pi) each; noncrossing 30-80%; start & Pi noncrossing. Now seed graph (contract crossing paths), degrees vs n, mutation check, descent path seeds.
+- Cap agent failed AGAIN (API false positive reasoning_extraction). Relaunching with model fable.
+- User: fable too expensive -> stopped fable cap agent. Will write CAP.md with default model / myself.
+- Relaunched CAP.md writer (default model) with "no conversation logs" instruction; told evasion + Lean agents the same. Memory saved.
+- Lean milestone 4 (capped adj program) done: AdjModel/AdjYes/AdjNo. Verifying.
+- Lean milestone 4 verified (adj_capped_halts etc. standard axioms). Committing. Remaining: EntryBoundOK for explicit E (needs CAP.md), genericity of alg s in Lean.

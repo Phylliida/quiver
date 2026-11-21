@@ -5,6 +5,10 @@ Status 2026-11-20: milestones 1 (model, `lean/QuiverMutation/UserImpl/Model.lean
 (c) and the window (d)) done; `lake build QuiverMutation.UserImpl.No` passes with no warnings in
 these files. Journal: `user-impl/lean-journal.md`. Summary of milestone 3 at the end of this file
 ("Milestone 3: results").
+Milestone 4 (adjacent program `is_mutation_acyclic_adj.sage` + the entry-cap patch, the part
+independent of the formula for `E`): done, `UserImpl/AdjModel.lean`, `AdjYes.lean`, `AdjNo.lean`;
+`lake build QuiverMutation.UserImpl.AdjNo` passes with no warnings in these files, standard axioms
+only. Summary at the end of this file ("Milestone 4: results").
 
 ## The code and its diffs
 
@@ -179,3 +183,76 @@ harmless: any window is sound by (Y), and zero entries do not occur at the order
 Optional, to make the user's "best class" assumption checkable: assert the `λ₊` sign test
 (`st_ok(U, sgn v_plus)` or `st_ok(U, -sgn v_plus)`, no zero entry); by `no_best_class` the program is
 then complete on mutation-acyclic wild input, with standard axioms only.
+
+## Milestone 4: results (adjacent program, entry cap `E`)
+
+### The patch and where the check sits
+Proposed (not applied): return `False` as soon as some vector has an entry of absolute value `> E`,
+checked at the top of every iteration of the main loop, so every family the loop holds is checked
+(the initial one too; for `E ≥ 1` this is the same as checking after each update):
+
+    while True:
+        if max(abs(x) for x in C_vectors.list()) > E: return False     # entry cap
+        result = descend_adjacent(C_vectors, beacon, U)
+        ...
+
+### Model (`UserImpl/AdjModel.lean`)
+* `adjGram U C` (`G = C*U*C.T`), `adjPrec U C` = `AdjDescent.Prec` of `G[x,y] != 0`
+  (`dp_table_eq_prec`: every table satisfying Sage's DP recurrence is this precedence),
+  wiggle test = `AdjDescent.WiggleAdj`.
+* `wigOrd U C a b` = `list(range(a)) + L + [a, b] + R + list(range(b+1, n))`, `wigPos` = `a + len(L)`,
+  `hurVec` = `C[moved] - al*C[pivot]`, `AdjTest`, `adjResult` (`rows[p], rows[p+1] = ...`),
+  `adjMoves n` (combinations order, `(moved,pivot) = (b,a)` then `(a,b)`), `adjStep` = first passing
+  move (`descend_adjacent`).
+* Main loop: state machine `loopBody U ψ cap mmax` on `LoopState` (`run C` / `done b`), `cap = none`
+  (as written) or `some E`; `AdjReturns U ψ mmax b`, `AdjReturnsCapped U ψ E mmax b`; `adjFinal`
+  (`all(G[a,b] <= 0 for a<b) and certify(U, C, mmax) is not None`); `Visited U ψ C`.
+* Whole program (`AdjNo.lean`): real `s` (`beaconOfR`, `AdjBeaconOK`), default
+  `sageS n = 2^(1/(2(n+1)))`, `adjWindow` (`certify_window` with the fallback 40),
+  `AdjRunsWith U s cap b`, `is_mutation_acyclic_adj U cap b`.
+
+### Faithfulness
+`adjStep_eq_some_iff` (first admissible move in Sage's order `MoveLt`), `adjStep_eq_none_iff`
+(`False` iff no move passes the tests), `wigOrd_perm` (the reordering is a permutation, a linear
+extension of the precedence, with `a, b` at `p, p+1`), `adjStep_astep` (each step is an
+`AdjDescent.AStep`, given an upper unitriangular Gram matrix), `adjStep_none_iff` (`False` iff no
+`AStep` at all), `Visited.reach` (visited families are `AStep`-reachable, Gram matrix upper
+unitriangular), `Visited.heightInv` (every vector ever held has height in `[0, max_j |ψ_j|]`).
+
+### Main statements (standard axioms only)
+* Halting, every input: `adj_capped_halts (U : Mat n) (ψ : Fin n → ℝ) (E mmax : ℕ) :
+  ∃ b, AdjReturnsCapped U ψ E mmax b` (bounded families are finitely many,
+  `totalHeight_adjStep`: `Σ ψ(C_i)` strictly decreases).
+* Answer preservation: `adjReturnsCapped_of_adjReturns (h : AdjReturns U ψ mmax b)
+  (hE : ∀ C, Visited U ψ C → EntriesLe E C) : AdjReturnsCapped U ψ E mmax b`; also
+  `adjReturnsCapped_iff_of_bounded` (`↔`), `adjReturns_exists_of_bounded` (then the uncapped program
+  halts), `adjReturns_of_capped_true` (capped `True` ⇒ uncapped `True`), `capped_false_or`.
+* (Y): `adj_yes (hU : IsUnitri U) ψ mmax (h : AdjReturns U ψ mmax true) : MutationAcyclic (Uᵀ - U)`,
+  `adj_yes_capped (hU : IsUnitri U) ψ E mmax (h : AdjReturnsCapped U ψ E mmax true) :
+  MutationAcyclic (Uᵀ - U)`, `adjRunsWith_yes`, `adj_capped_false` (non-mutation-acyclic input:
+  the capped program returns `False`). `adjFinal_gram`: the obtuse check at a visited family gives
+  `theoremA`'s hypotheses in the identity order (`adjFinal_finalTest`: the original `tri_order`
+  succeeds).
+* `EntryBoundOK E n β := EntryBoundOKAt E n β (sageS n)`, where `EntryBoundOKAt E n β s := ∀ B σ,
+  InScope β B σ → ∀ ψ, AdjBeaconOK (companionAt B σ) s ψ → VisitedBounded (companionAt B σ) ψ E`,
+  `InScope β B σ` = (`B` mutation equivalent to a connected wild acyclic upper labelled `B⁰`) ∧
+  `maxAbs B ≤ β` ∧ `InLambda B σ` ∧ `SageSelected (companionAt B σ)`.
+  Corollaries: `capped_iff_of_entryBound` (uncapped halts and `∀ b, capped b ↔ uncapped b` on all
+  inputs in scope), `is_mutation_acyclic_adj_capped_iff` (whole program, default `s`).
+* Adjacent program at the best class (rational `s`, as `no_best_class`): `theoremB_at_adj`,
+  `adj_no_at`, `adj_no_best_class` (halts, returns `True` for `mmax ≥ sageWindow s λ₊ v₊ v₋`),
+  `adj_no_best_class_capped` (same for the capped program for every `E` bounding the visited
+  entries), `adj_no_best_class_entryBoundAt` (under `EntryBoundOKAt E n β s` at the selected `s`).
+  The adjacent endpoint is the full descent's endpoint up to order (`adj_descent_correct`: after a
+  reindexing it is a `DStep`-terminal state reached from the normalized simple family, mapped by
+  `L` onto the slice simple system).
+
+### Next milestone: `EntryBoundOK` for an explicit `E`
+Needed: a bound `E(n, β)` on the entries of every visited family at the default `s`.
+Available: `Visited.heightInv` (heights of all held vectors in `[0, max_j |ψ_j|]`), `Visited.reach`
+(they are real roots, positive after transport). Missing: a quantitative step from "height
+`ψ(x) ≤ H₀`" to "entries `≤ E`" for the real roots that occur (explicit Perron-type bounds on
+`v₊`, `v₋` in terms of `n`, `β`, a lower bound on `ρ - 1`, and control of the components of `x`
+outside the `ρ^{±1}` eigenlines via `q(x) = 1`). Separately, the uncapped program's `True` at the
+DEFAULT `s` (irrational) needs a genericity lemma for `s² = 2^{1/(n+1)}` replacing
+`TF.exists_generic_s` (only the "capped = uncapped" corollary is unconditional at that `s`).

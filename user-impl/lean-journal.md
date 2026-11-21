@@ -119,3 +119,60 @@ NOW: writing beaconOK_exists.
 - + clusterModel_exists, fuKeller_gvec_mutation: no_core, no_of_eigenOK, no, no_runsWith,
   selected_plus_sameOr, selected_plus_exists, no_plus_class.
 - Window formula + Sage diff written to LEAN-PLAN.md ("Milestone 3: results").
+
+# Milestone 4: adjacent program + entry cap E (files UserImpl/AdjModel.lean, AdjYes.lean, AdjNo.lean)
+
+## 2026-11-20 start (M4 agent)
+- Read is_mutation_acyclic_adj.sage, LEAN-PLAN, journal, Model/Yes/No (statements), AdjDescent
+  Moves/Correct/AnyClass/Precedence. Key: AStep.fwd at (π,p) = Sage moved=b (new y-αx at p, x at
+  p+1); bwd = moved=a. Hurwitz uses U+Uᵀ pairing, equal to G[a,b] since lower entry of the
+  reordered Gram is 0 (needs IsUnitri (gram U C): invariant from isUnitri_gram_start/AStep.isUnitri).
+- Design (AdjModel.lean):
+  * adjGram U C = Matrix.of C * U * (Matrix.of C)ᵀ; Sage's prec table = Prec (G ≠ 0) (lemma: any table
+    satisfying the DP recurrence equals Prec); wiggle test = AdjDescent.WiggleAdj.
+  * wigOrd a b = filter(<a) ++ L ++ [a,b] ++ R ++ filter(>b); p = a + |L|; adjResult via getD.
+  * moves list = combinations order, each pair twice (σ: moved=b first, then σ⁻¹); adjStep = find?.
+  * loop = state machine LoopState.run C / .done b, body with a cap predicate (none / entries > E,
+    checked at the TOP of each iteration, so every visited state is checked);
+    AdjReturnsCapped U ψ E mmax b, AdjReturns U ψ mmax b := ∃ k, body^[k] (run init) = done b.
+  * halting: total height Σ ψ(C i) strictly decreases; bounded families finite.
+  * preservation by simulation; YES via reach_dstep + dstep_reachable + theoremA (γ = Γ∘Q).
+- (4) beacon: Sage adj uses s = AA(2)^(1/(2(n+1))) (real, not rational): new AdjBeaconOK with s : ℝ.
+  EntryBoundOK fixed at the Sage s (EntryBoundOKAt for general s). Adjacent NO at the best class
+  needs theoremB_at rerun for AStep (s from n+1 rationals); genericity of the Sage s is NOT available
+  (tu-walls; next milestone).
+NOW: writing AdjModel.lean definitions.
+- Linear-extension proof plan: wigOrd Pairwise (x ≠ y ∧ ¬ x≻y) block by block (no blk function);
+  π from exists_perm_ofFn; positions via List.getElem_of_append. NOW: writing AdjModel.lean part 1
+  (defs, machine lemmas, wigOrd combinatorics, adjResult forms, height decrease, halting).
+- AdjModel.lean part 1 written (defs, prec DP, machine, wigOrd perm, adjResult forms, heights,
+  halting, preservation, AStep faithfulness). NOW: first build.
+- AdjModel.lean builds, no warnings (halting adj_capped_halts, preservation, adjStep_astep,
+  adjStep_none_iff, Visited.reach). NOW: adjStep_eq_some_iff (first move in Sage order), then
+  AdjYes.lean.
+- adjStep_eq_some_iff (MoveLt order) compiles; AdjModel.lean 1012 lines, no warnings. NOW: AdjYes.lean
+  (adj_yes via reach_dstep + reachable_of_chain + theoremA with γ = C∘Q, π = Q⁻¹; capped YES;
+  capped program returns False on non-mutation-acyclic input).
+- AdjYes.lean builds first try (adj_yes, adj_yes_capped, adj_capped_false, adjFinal_finalTest).
+  NOW: AdjNo.lean: whole-program defs (sageS, beaconOfR, AdjBeaconOK, adjWindow, AdjRunsWith,
+  is_mutation_acyclic_adj), EntryBound defs + corollary, astep_neg, theoremB_at_adj (copy of
+  No.theoremB_at's proof, ending with adj_descent_correct instead of TF.prop_descent),
+  adj_halts_of_noInf, adj_no_at, adj_no_best_class (+ capped).
+- AdjNo.lean builds (theoremB_at_adj, astep_neg, adj_no_at, adj_no_best_class(_capped), EntryBound
+  defs + corollaries). NOW: #print axioms on all main theorems (scratch file).
+- Axioms: all 35 main theorems std only (dp_table_eq_prec: propext, Quot.sound). No forbidden tokens.
+  NOW: small stepping stone for next milestone: Visited.height_le (every vector ever held has height
+  in [0, max_j |ψ_j|]), then LEAN-PLAN.md section.
+- Visited.heightInv added; 36 theorems checked, std axioms only. Files: AdjModel 1064, AdjYes 114,
+  AdjNo 645 lines. NOW: LEAN-PLAN.md milestone-4 section + status line.
+
+## 2026-11-20 DONE (milestone 4)
+- Files: UserImpl/AdjModel.lean (1064 lines), AdjYes.lean (114), AdjNo.lean (645). `lake build
+  QuiverMutation.UserImpl.AdjNo` passes, no warnings in these files; no sorry/admit/native_decide/
+  axiom/push_neg. Axiom check (scratch file, outside the project): 36 theorems, all std axioms
+  (dp_table_eq_prec uses only propext, Quot.sound).
+- Key statements: adj_capped_halts, adjReturnsCapped_of_adjReturns / _iff_of_bounded,
+  adjReturns_of_capped_true, adj_yes, adj_yes_capped, EntryBoundOK(At), capped_iff_of_entryBound,
+  is_mutation_acyclic_adj_capped_iff, theoremB_at_adj, adj_no_best_class(_capped, _entryBoundAt).
+- Open for next milestone: explicit E (height bound → entry bound), genericity of the default
+  irrational s = 2^{1/(2(n+1))} for the uncapped True at that s. LEAN-PLAN.md updated.
