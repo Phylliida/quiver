@@ -7,8 +7,9 @@ import QuiverMutation.AxisFactsProof
 
 `TF.theoremB` is `DerivedModel.theoremB` with the model-dependent steps replaced by their
 model-free versions (`TF.transport`, `TF.exists_generic_s`, `phiU_generic'`, `TF.prop_descent`,
-`axisFacts`); the cluster category enters only through Proposition `signstable` (`TF.signstable`,
-from the axiom `clusterModel_exists`).
+`axisFacts`); Proposition `signstable` (`TF.signstable`) comes from Lemma `tau-shift`, which no
+longer uses a cluster category (axiom-removal M-A4), so `TF.theoremB` uses no axiom beyond the
+standard three.
 -/
 
 namespace QuiverMutation
@@ -19,15 +20,15 @@ variable {n : ℕ}
 
 namespace TF
 
-/-- **Proposition `signstable`**, with the cluster category of `clusterModel_exists`. -/
+-- `i0` is no longer used; the statement is kept for its users.
+set_option linter.unusedVariables false in
+/-- **Proposition `signstable`** (from Lemma `tau-shift`, no cluster category). -/
 theorem signstable {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
       (seedOf B ks').B = relabel π (seedOf B ks).B ∧
       ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) := by
-  obtain ⟨D', ⟨C'⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact D'.signstable_of_cluster C' hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd)
-    i0 ks
+  exact signstable_of_tauShift hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) ks
 
 /-- **Theorem B** (writeup Theorem `completeness`, E3 form), without a derived model. -/
 theorem theoremB {B0 B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0)

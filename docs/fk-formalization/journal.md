@@ -56,3 +56,6 @@ User memory: goal = zero axioms, no half measures.
 - M-A2 verified (122 Comb constants standard axioms; closure clean). G1 PASS. Committing; launching M-A3 (Reroot).
 - 907cf05 M-A2 committed (G1 pass); M-A3 agent launched (Comb/Reroot). Running: termination + M-A3. Pending user answer: add items 1-5 (select/finite/components/small n/asserts) to adj.sage?
 - M-A3 verified (235 Comb constants standard axioms; closure clean). Committing. G2 reached: M-A4 needs user approval to edit/delete existing cluster files.
+- USER G2 APPROVAL (16:22): proceed with M-A4+ (rewire existing files); at M-A8 move old files to a backup folder instead of deleting.
+- M-A4 agent launched (Comb/TauShift + rewire SignStable/TheoremBT2/Discharged; no deletions). Running: termination (first-found) + M-A4.
+- M-A4 verified: full lake build OK (8507), tauShift/theoremB'/TF.theoremB/TF.signstable standard axioms. Committing. Next: M-A5 (select, lambda+ side).

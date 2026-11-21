@@ -286,3 +286,35 @@ Notation: `R_j`, `Γ_j` = exchange and `C`-matrix of the root `r_j = seedOf B⁰
   `gmat_root_row_pos_iff` and `gmat_root_row_pos_iff_round` (positive row `j` at `r_j` for the seed
   `srcRound ++ ks` iff `-[P_j]` is a `d`-vector of `ks`). Also `seedOf_append_reverse_append`,
   `dvec_eq_of_seedOf_eq`, `dvec_injective`, `exists_eq_neg_projClass_of_coxeter_eq`.
+
+## Axiom removal, route U0: M-A4 `Comb/TauShift.lean` + rewire (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.3 (F3); journal `docs/axiom-removal/M-A4-journal.md`.
+`Comb/TauShift.lean` 507 lines (43 constants, standard axioms only; import closure `Comb.Reroot`,
+`ProjRoots`: 53 QuiverMutation modules, none of the object layer, `PrefixFrame` or `GenSection`).
+**First payoff: `tauShift`, `theoremB'`, `TF.theoremB`, `DerivedModel.signstable`, `TF.signstable`
+(and `DerivedModel.theoremB`, `signstable_of_cluster`) now use only `propext`, `Classical.choice`,
+`Quot.sound`.** Cumulative M-A1–M-A4 = 2579 new lines.
+* The only wildness input is **`TclassSep B⁰`** (`∀ a b i j, tclass a i ≠ -tclass b j`). From it and
+  the Weyl dichotomies: `tclass_nonneg_of_sep` (`m ≤ 0`), `tclass_nonpos_of_sep` (`m ≥ 1`),
+  `tclass_inj_of_sep` (replacing `TF.tclass_nonneg'`, `TF.tclass_nonpos'`, `tclass_inj`, which sit
+  behind `GenSection`: its closure contains the object layer and even `TauShift`/`SignStable`).
+* `tcls` (minus the class of `cT y`), `IsRegClass`; **trichotomy** `dvec_tcls_or_regClass` (and the
+  general `tcls_or_regClass`), `tcls_injective`, `tcls_not_regClass`.
+* Dynamics: `tauInvD_tcls`, `tauD_tcls`, `iterate_tauInvD_tcls`, `iterate_tauD_tcls`,
+  `tauInvD_regClass`, `tauD_regClass`, `regClass_revRound`, `regClass_srcRound`,
+  `regClass_revRep`, `regClass_srcRep`.
+* **Stabilization** `stable_dvec'`, `stable_C'` (`(srcRep' m).reverse ++ ks`, `Φ^m`), mirror
+  `stable_dvec_plus'`, `stable_C_plus'` (`srcRep' m ++ ks`, `Φ^{-m}`, for M-A5);
+  `stable_C_of_dvec'` (copy of `SelectExists.stable_C_of_dvec`); **`tauShift_of_tclassSep`**.
+* Rewired (statements byte-identical): `TauShift.lean` (imports `Comb.TauShift`, `Perron`; new
+  `tclassSep` from `spectralData_nonempty` + `pF_tclass_pos`; `tauShift := tauShift_of_tclassSep`);
+  `SignStable.lean` (new model-free `signstable_of_tauShift`, the old body of
+  `signstable_of_cluster`; `signstable_of_cluster` and `signstable` call it; explicit
+  `import ClusterCat` for `ClusterModel` in a kept statement); `TheoremBT2.lean`
+  (`TF.signstable` calls `signstable_of_tauShift`);
+  `Discharged.lean` (docstrings only: `theoremB'` was already `TF.theoremB`).
+* Side effects: `UserImpl.no`, `no_runsWith`, `no_of_eigenOK`, `no_core`, `no_best_class` are now
+  axiom-free too; `select_exists_minus'` no longer uses `fuKeller_gvec_mutation` (still
+  `clusterModel_exists`). Remaining axiom users: `select_*'`, `perronNO'` (M-A5), `select_*_minus'`,
+  `perronNO_minus'` (M-A6), `chain` (M-A7), `UserImpl.selected_plus_*`, `no_plus_class`.
+  Full `lake build` passes (8507 jobs).

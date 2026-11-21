@@ -1,4 +1,5 @@
 import QuiverMutation.TauShift
+import QuiverMutation.ClusterCat
 import QuiverMutation.Slices
 import QuiverMutation.AxisFacts
 
@@ -17,30 +18,13 @@ open Matrix Filter Topology
 
 variable {n : ℕ} {B : Mat n}
 
-namespace DerivedModel
-
-variable (D : DerivedModel B)
-
-include D in
-/-- `q` does not vanish on real roots (Lemma `perron`(e) and positivity on `T`). -/
-lemma ev_qF_ne_zero [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
-    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : Vec n}
-    (hβ : IsRealRoot (cartan B) β) : ev (qF sd) β ≠ 0 := by
-  rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
-  · exact (D.qv_tobj_pos sd hskew hup x).ne'
-  · rw [ev_neg, neg_ne_zero]; exact (D.qv_tobj_pos sd hskew hup x).ne'
-  · exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
-  · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
-
-include D in
-/-- **Proposition `signstable`**, from a cluster category `C` for `D`. -/
-theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (i0 : Fin n)
-    (ks : List (Fin n)) :
+/-- **Proposition `signstable`**, from Lemma `tau-shift` (no derived or cluster category). -/
+theorem signstable_of_tauShift (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
       (seedOf B ks').B = relabel π (seedOf B ks).B ∧
       ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) := by
-  obtain ⟨ks1, π, hB1, hshift⟩ := D.tauShift_of_cluster C hskew hup ks
+  obtain ⟨ks1, π, hB1, hshift⟩ := tauShift hskew hup hconn hwild ks
   set c' : Fin n → Vec n := (seedOf B ks1).cvec
   have hroot : ∀ a, IsRealRoot (cartan B) (c' a) :=
     ((speyerThomas B hskew hup c').1 ⟨ks1, 1, fun _ => rfl⟩).1
@@ -115,15 +99,45 @@ theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : Upp
       exact_mod_cast this
     exact ⟨fun _ => by rw [hq']; exact mul_pos hρpow hpos, fun _ i => (hv i).le⟩
 
+namespace DerivedModel
+
+variable (D : DerivedModel B)
+
 include D in
-/-- **Proposition `signstable`** (the cluster category from `clusterModel_exists`). -/
+/-- `q` does not vanish on real roots (Lemma `perron`(e) and positivity on `T`). -/
+lemma ev_qF_ne_zero [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : Vec n}
+    (hβ : IsRealRoot (cartan B) β) : ev (qF sd) β ≠ 0 := by
+  rcases D.realRoot_cases hskew hup hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨R, hR, rfl⟩ | ⟨R, hR, rfl⟩
+  · exact (D.qv_tobj_pos sd hskew hup x).ne'
+  · rw [ev_neg, neg_ne_zero]; exact (D.qv_tobj_pos sd hskew hup x).ne'
+  · exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
+  · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
+
+-- `C` and `i0` are no longer used; the statement is kept for its users.
+set_option linter.unusedVariables false in
+include D in
+/-- **Proposition `signstable`**, with a cluster category `C` for `D` (not used any more: the proof
+is `signstable_of_tauShift`). -/
+theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : UpperLabelled B)
+    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (i0 : Fin n)
+    (ks : List (Fin n)) :
+    ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
+      (seedOf B ks').B = relabel π (seedOf B ks).B ∧
+      ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) :=
+  signstable_of_tauShift hskew hup hconn hwild sd hF ks
+
+-- `D` and `i0` are no longer used; the statement is kept for its users.
+set_option linter.unusedVariables false in
+set_option linter.unusedSectionVars false in
+include D in
+/-- **Proposition `signstable`** (from Lemma `tau-shift`; the model `D` is not used). -/
 theorem signstable (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (i0 : Fin n) (ks : List (Fin n)) :
     ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
       (seedOf B ks').B = relabel π (seedOf B ks).B ∧
       ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) := by
-  obtain ⟨D', ⟨C'⟩⟩ := clusterModel_exists hskew hup hconn hwild
-  exact D'.signstable_of_cluster C' hskew hup hconn hwild sd hF i0 ks
+  exact signstable_of_tauShift hskew hup hconn hwild sd hF ks
 
 end DerivedModel
 

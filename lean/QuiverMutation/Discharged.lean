@@ -11,7 +11,9 @@ Every theorem reported as a result takes no unproven hypothesis: a derived model
 the Caldero–Keller statement enters only through an explicit axiom, so `#print axioms` shows it.
 This file discharges the hypothesis of the conditional statements that still need one:
 
-* Theorem B and Theorem `select`: the model comes from the axiom `clusterModel_exists`.
+* Theorem `select`: the model comes from the axiom `clusterModel_exists`.
+* Theorem B (`theoremB'`) no longer needs a model: it is `TF.theoremB`, whose Proposition
+  `signstable` now comes from Lemma `tau-shift` without a cluster category (axiom-removal M-A4).
 
 Theorem M is formalized in its arrow version `tu_arrow` (no axioms), which is all the algorithms
 use; with `hom_path` (now in `DerivedModel.Extra`) it gives the Hom version (`tu_lt_of_tpath`).
@@ -114,7 +116,7 @@ theorem select_unique_minus' {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0)
   exact select_unique_minus D C hskew hup hconn hwild sd i0 hB' hw hL1 hL2 hκ1 hκ2 hlm1 hlm2 heig1
     heig2 hne1 hne2 hg1 hg2 hst1 hst2 hz1 hz2
 
-/-- **Theorem B**, with the derived and cluster categories of `clusterModel_exists`. -/
+/-- **Theorem B** (`TF.theoremB`; no derived or cluster category, standard axioms only). -/
 theorem theoremB' {B0 : Mat n} {B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0)
     (hconn0 : IsConnected B0) (hwild0 : IsWild B0) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)}
     (hks : mutateSeq ks B0 = relabel π B) (sd : SpectralData B0) :
