@@ -56,3 +56,6 @@ Plan: (1) experiment vs full descent at certifying orders on random YES instance
 - Launched termination proof agent (TERMINATION.md, termination-journal.md). Data: stalls median 2 / max 23 steps (ranks 4-6), obtuse max 5 (random orders). Running agents: M-A1 + termination.
 - user-impl/is_mutation_acyclic_adj.sage: adjacent descent + single algebraic s (diff vs is_mutation_acyclic.sage). Python port test: writeup example obtuse in 2 steps; cex1/cex2 stall.
 - adj.sage: tri_order removed (obtuse check instead) + computed certify window (certify_window, mmax from beacon_vector).
+
+## 16:18 session restart
+- No agents alive (ListAgents). M-A3 finished (uncommitted): verify+commit. Termination agent died mid-review: relaunch from TERMINATION.md + termination-journal.md.

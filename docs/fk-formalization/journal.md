@@ -54,3 +54,5 @@ User memory: goal = zero axioms, no half measures.
 - c1ef6d0 M-A1 committed; M-A2 agent launched (Comb/DualSign.lean, gate G1 after). Running: termination agent + M-A2.
 - M-A2 done: F1 fully proved (DualSign 493 lines; M-A1+A2 = 960 < 2.3k) => G1 PASS. Verifying.
 - M-A2 verified (122 Comb constants standard axioms; closure clean). G1 PASS. Committing; launching M-A3 (Reroot).
+- 907cf05 M-A2 committed (G1 pass); M-A3 agent launched (Comb/Reroot). Running: termination + M-A3. Pending user answer: add items 1-5 (select/finite/components/small n/asserts) to adj.sage?
+- M-A3 verified (235 Comb constants standard axioms; closure clean). Committing. G2 reached: M-A4 needs user approval to edit/delete existing cluster files.

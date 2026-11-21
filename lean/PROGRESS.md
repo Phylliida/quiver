@@ -257,3 +257,32 @@ Notation: `c_a = (seedOf B⁰ ks).cvec a`, `d_a = dvec B⁰ ks a`, `e_a = -(Φ *
 * **(∗∗)** `cvec_eq_simple_of_dvec_eq_projClass`: at a source `k`, `d_a = [P_k] → c_a = e_k`.
 * Row `k` of `gmat` at a source: `gmat_apply_source` (`g_b(k) = d_b(k)`), `gmat_row_source_eq`
   (row `= e_aᵀ` if `d_a = [P_k]`), **`gmat_row_signCoherent_source`**, **`gmat_row_pos_iff_source`**.
+
+## Axiom removal, route U0: M-A3 `Comb/RerootA.lean`, `Comb/Reroot.lean` (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §3.2 (Theorem F2); journal
+`docs/axiom-removal/M-A3-journal.md`. 465 + 647 = 1112 lines; standard axioms only (all 113
+constants of the two modules); import closure (`Comb.DualSign`, `LeftEnd`, `NegPattern`, `ClusterAlg`,
+`Mathlib.Data.Fin.Tuple.Sort`; 51 QuiverMutation modules) avoids the object layer, `PrefixFrame` and
+`GenSection`. **Gate G2: (TS+) and (TS) are proved**, with no hypotheses beyond `IsSkew B⁰`,
+`UpperLabelled B⁰` (no connectivity or wildness). Cumulative M-A1–M-A3 = 2072 lines.
+Notation: `R_j`, `Γ_j` = exchange and `C`-matrix of the root `r_j = seedOf B⁰ (srcPrefix n j)`.
+* `RerootA`: primed copies of the model-free lemmas of `PrefixRoot` / `ClusterRound`
+  (`seedOf_relabel'`, `cvec_signCoherent_of_relabel'`, `exchange_of_relabel'`, `srcPrefix_inv'`,
+  `mutateSeq_srcRound'`, `dvec_srcRound'`, `upper_of_key'`, `rotKey'`, `upper_rot'`, `source_rot'`,
+  `companion_eq_sub'`, `prefix_UΓ_col'`, `prefix_Γ_col'`, `prefix_R_row'`; M-A8 drops the primes);
+  new `cmat_srcRound` (`Γ_n = Φ`), `gmat_transpose_mul_cmat_of_relabel`, `gmat_relabel`,
+  `gmat_row_signCoherent_of_relabel`; **F1 at the roots in `B⁰` coordinates**:
+  `gmat_root_transpose_mul_cmat`, `gmat_root_row_signCoherent` (row `j` of `gmat R_j ks`),
+  `cvec_signCoherent_root`, `exchange_root`.
+* `Reroot`: `liftD B⁰ j` (`[P_b] ↦ [I_b]` for `b < j`), `tauD` (`Φ`, except `-[P_i] ↦ [P_i]`),
+  `tauInvD` (`Φ⁻¹`, except `[P_i] ↦ -[P_i]`).
+  **`dual_at_prefix`** (class-level `lemmaD_prefix`): `(colMat (liftD j ∘ d(srcPrefix n j ++ ks)))ᵀ U₀
+  (Γ_j C^{R_j}_{ks}) = 1`, by `leftEnd` with `G ks = gmat R_j (j :: ks)`; the left-end sign from (∗)
+  (`liftD_dvec_apply`).
+  **(TS+) `dvec_srcRound_append`**: `d_a(srcRound ++ ks) = tauD (d_a(ks))`;
+  **(TS) `dvec_revRound_append`**: `d_a(srcRound.reverse ++ ks) = tauInvD (d_a(ks))`;
+  iterated `dvec_srcRep_append`, `dvec_revRep_append` (`srcRep'`), `tauD_tauInvD_dvec`,
+  `tauInvD_tauD_dvec`, `seedOf_revRep_append_B`. Left-end signs (check S9):
+  `gmat_root_row_pos_iff` and `gmat_root_row_pos_iff_round` (positive row `j` at `r_j` for the seed
+  `srcRound ++ ks` iff `-[P_j]` is a `d`-vector of `ks`). Also `seedOf_append_reverse_append`,
+  `dvec_eq_of_seedOf_eq`, `dvec_injective`, `exists_eq_neg_projClass_of_coxeter_eq`.
