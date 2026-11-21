@@ -24,15 +24,16 @@ labelled `B⁰`, and `U = U(B, σ) = companionAt B σ`.
 for every `s`-independent eigen choice): there is `σ` such that among any `n + 1` distinct positive
 rationals some `s` has: no infinite descent chain (`NoInfiniteDescent`, whatever pairs are
 chosen), the loop halts (`Halts`), and the program returns `True` for every window `mmax ≥ M`.
-Axioms: `clusterModel_exists`, `fuKeller_gvec_mutation` (through `TF.signstable`).
+No axioms beyond Lean's standard ones (since 2026-11-20; before, `clusterModel_exists` and
+`fuKeller_gvec_mutation` entered through `TF.signstable`).
 
 **Every order of the selected classes (part (c)).** `no_best_class`: the same at EVERY
 `σ ∈ Λ(B)` at which Sage's `v₊` passes the `λ₊` sign test (the class `O⁺` of Algorithm `Select`) or
 `v₋` the `λ₋` test (`O⁻`), with the explicit window `mmax ≥ sageWindow s λ₊ v₊ v₋`; no axioms
 beyond Lean's (via `theoremB_at`, `TF.theoremB`'s proof at a given transported order).
 `halts_lambda`: (T), and `tri_order` at the exit, at every `σ ∈ Λ(B)`, no test needed.
-`selected_plus_exists`, `selected_plus_sameOr`, `no_plus_class` (Theorem `select`, with the
-literature axioms): `O⁺` is nonempty and is one class (orders up to exchanges of adjacent unjoined
+`selected_plus_exists`, `selected_plus_sameOr`, `no_plus_class` (Theorem `select`; standard axioms
+only since 2026-11-20): `O⁺` is nonempty and is one class (orders up to exchanges of adjacent unjoined
 vertices).
 
 **The window (part (d)).** `WindowOK θ ρ λ₊ λ₋ M`: `θρ^{2M} > |λ₋(e_k)/λ₊(e_k)|` and

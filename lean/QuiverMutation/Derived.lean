@@ -9,8 +9,8 @@ indecomposable objects up to isomorphism, with classes in `K₀ = ℤⁿ`, the s
 Auslander–Reiten translation `τ`, and `hom X Y = dim Hom(X, Y)`. Each field is a standard fact about
 the bounded derived category of a connected wild path algebra, with the source given in its
 docstring; `AXIOMS.md` audits each field against its source (which ones are on hand, verbatim,
-redundant). A model enters only through `clusterModel_exists` (`ClusterCat.lean`), on the sign-test
-path; Theorem B′, Theorem B, Theorem D, Corollary `R2` and Lemma `gstar` are proved without it.
+redundant). No axiom asserts a model: `clusterModel_exists` (formerly `ClusterCat.lean`, archived in
+`lean/old/`) was removed on 2026-11-20, and every reported theorem is proved without a model.
 Further facts used only by older internal lemmas form the class `DerivedModel.Extra`, which no axiom
 asserts.
 
@@ -102,8 +102,8 @@ variable {B : Mat n}
 
 /-- **Further derived-category facts**, used only by internal lemmas stated for an arbitrary model
 (the older proofs through the derived category, now superseded by the model-free ports `TF.*`,
-`GenSection.lean`, `GenPSet.lean`). They are not asserted by any axiom: `clusterModel_exists`
-asserts a `DerivedModel` only, and no reported theorem uses these facts (`Tests/Axioms.lean`). -/
+`GenSection.lean`, `GenPSet.lean`). They are not asserted by any axiom (the library has none), and
+no reported theorem uses these facts (`Tests/Axioms.lean`). -/
 class Extra (D : DerivedModel B) : Prop where
   /-- The transjective component is directed and standard, with Auslander–Reiten quiver `ℤQ₀ᵒᵖ`:
   a nonzero map is a sum of composites of irreducible maps along paths [Ha88, I.5.5], [Ri84, 2.4]. -/

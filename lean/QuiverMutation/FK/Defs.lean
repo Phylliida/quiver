@@ -12,7 +12,8 @@ principal-coefficient pattern **rooted at** a seed with exchange matrix `R` is `
   [NZ]; [DWZ II, Thm 1.7] + [FZ IV, Prop 5.6] for acyclic classes).
 * `SCMutAcyclic`: sign-coherence at every seed of an acyclic mutation class (the Phase II gap).
 * `gMut`, `backFrom`: verbatim copies of `QuiverMutation.gMut` (`Axioms/FuKeller.lean`) and
-  `QuiverMutation.backFrom` (`FKChain.lean`), which cannot be imported here.
+  `QuiverMutation.backFrom` (`FKChain.lean`), which could not be imported here (both files are
+  archived in `lean/old/` since 2026-11-20).
 * `oppC R q = C_{t₀}^{-B_t;t}`: the pattern rooted at `t` (the end of `q`) with exchange matrix
   `-B_t`, evaluated at the original root `t₀` (reached from `t` by `q.reverse`).
 

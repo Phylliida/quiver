@@ -4,7 +4,7 @@ import QuiverMutation.ClusterDegree
 # The pattern of `-B⁰`
 
 For an upper labelled acyclic `B⁰`, the quiver of the cluster-tilting object `kQ` of the cluster
-category is `-B⁰` (`ClusterCat.lean`). The pattern with principal coefficients at `-B⁰` along
+category is `-B⁰` (`lean/old/ClusterCat.lean`, archived). The pattern with principal coefficients at `-B⁰` along
 `srcRound n ++ ks` is the negative of the pattern at `B⁰` along `ks`:
 * along the round `0, 1, …, n-1` (sinks of `-B⁰`), the `c`-vector of the mutated vertex is `e_k`
   and the others do not move, so `(-B⁰, I) ↦ (-B⁰, -I)` and `G = -I` (`negPrefix_inv`);

@@ -5,7 +5,15 @@ fuKeller_gvec_mutation` (`lean/QuiverMutation/Axioms/FuKeller.lean`). Binding co
 decision): reach zero axioms. No strengthening of an axiom, no axiom trading, and no unproven
 hypotheses in reported theorems.
 
-This is a planning document. No project file was edited. Files in this directory:
+**Status (2026-11-20): done.** Route U0 is complete (milestones M-A1–M-A8, journals
+`M-A1-journal.md` … `M-A8-journal.md`; summaries in `lean/PROGRESS.md`). Both axioms are gone and the
+library uses no axioms beyond Lean's standard ones. Deviation from §5 (M-A8), by user decision: the
+object layer and the two axiom files were not deleted but moved with `git mv` to `lean/old/`, outside
+the lakefile glob, together with `lean/old/ObjectLevel.lean` (the 21 declarations of surviving files
+whose statements mention a cluster model). `Derived.lean` / `DerivedModel` stays: internal lemmas
+stated for an arbitrary model still use it. Gate G4 (optional Phase II) remains open.
+
+This is a planning document. When it was written, no project file was edited. Files in this directory:
 * `journal.md`: the work log;
 * `check_dual.py`: numerical sanity checks, which support statements but never justify them (§7);
 * `fields.lean` / `fields.out`: a meta-script and its output, listing the axioms, the model fields

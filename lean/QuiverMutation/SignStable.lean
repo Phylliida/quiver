@@ -1,5 +1,4 @@
 import QuiverMutation.TauShift
-import QuiverMutation.ClusterCat
 import QuiverMutation.Slices
 import QuiverMutation.AxisFacts
 
@@ -113,19 +112,6 @@ lemma ev_qF_ne_zero [D.Extra] (hskew : IsSkew B) (hup : UpperLabelled B) (hconn 
   · rw [ev_neg, neg_ne_zero]; exact (D.qv_tobj_pos sd hskew hup x).ne'
   · exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
   · rw [ev_neg, neg_ne_zero]; exact (D.perron_regular hskew hup hconn hwild sd i0 hR).2.ne'
-
--- `C` and `i0` are no longer used; the statement is kept for its users.
-set_option linter.unusedVariables false in
-include D in
-/-- **Proposition `signstable`**, with a cluster category `C` for `D` (not used any more: the proof
-is `signstable_of_tauShift`). -/
-theorem signstable_of_cluster (C : D.ClusterModel) (hskew : IsSkew B) (hup : UpperLabelled B)
-    (hconn : IsConnected B) (hwild : IsWild B) (sd : SpectralData B) (hF : AxisFacts sd) (i0 : Fin n)
-    (ks : List (Fin n)) :
-    ∃ (ks' : List (Fin n)) (π : Equiv.Perm (Fin n)),
-      (seedOf B ks').B = relabel π (seedOf B ks).B ∧
-      ∀ a, (Nonneg ((seedOf B ks').cvec a) ↔ 0 < ev (qF sd) ((seedOf B ks').cvec a)) :=
-  signstable_of_tauShift hskew hup hconn hwild sd hF ks
 
 -- `D` and `i0` are no longer used; the statement is kept for its users.
 set_option linter.unusedVariables false in

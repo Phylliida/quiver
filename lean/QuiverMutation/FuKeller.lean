@@ -5,9 +5,9 @@ import QuiverMutation.Coxeter
 /-!
 # `g`-vectors and the dual basis of the `c`-vectors
 
-`gvec` and `dvec` are the columns of `gmat` and `dualBasis` (`GMat.lean`); `Uᵀ d = g`. Lemma D
-itself (the dual basis consists of minus the classes of the cluster-tilting summands) is a field of
-`ClusterModel` (`ClusterCat.lean`), derived there from Fu–Keller.
+`gvec` and `dvec` are the columns of `gmat` and `dualBasis` (`GMat.lean`); `Uᵀ d = g`. Lemma D in
+sign form (every `d_a` is `≤ 0` or a projective class) is proved in `Comb/DualSign.lean`; the object
+form (minus the classes of the cluster-tilting summands, from Fu–Keller) is archived in `lean/old/`.
 -/
 
 namespace QuiverMutation

@@ -122,7 +122,7 @@ theorem specOut_of_arbor {A : Mat n} (hA : IsSkew A) (hac : IsAcyclic A) (hconn 
     apply Fin.ext
     split_ifs at hvw <;> omega
   have hup2 : UpperLabelled (relabel (Tuple.sort key) A2) :=
-    upper_of_key key hinj fun v w hvw => by
+    upper_of_key' key hinj fun v w hvw => by
       by_contra hc; push Not at hc
       have hwv : 0 < A2 w v := by rw [hA2 v w]; linarith
       obtain ⟨hPw, hPv⟩ := hP w v hwv

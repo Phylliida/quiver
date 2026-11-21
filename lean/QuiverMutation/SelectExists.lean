@@ -1,5 +1,5 @@
 import QuiverMutation.SelectPass
-import QuiverMutation.ClusterStab
+import QuiverMutation.Comb.TauShift
 import QuiverMutation.ProperOrders
 import QuiverMutation.AxisFactsProof
 
@@ -12,8 +12,8 @@ classes (`dvec_srcRep_append`, Theorem F2). For `m` large the transjective ones 
 `Φ^{-m} C` stops depending on `m` (`stable_C_plus'`, `Comb/TauShift.lean`); for `m` larger still the
 `c`-vectors have the signs of `ℓ⁺` (`signstable_plus_cls`, Perron limit). At such a seed the seed
 order passes the `λ₊` test with `λ₊ = ℓ⁺ ∘ L` (`select_exists_cls`). No derived or cluster category
-is used (axiom-removal milestone M-A5); the versions in namespace `DerivedModel` with a cluster
-model keep their statements and call the class-level ones (except `stable_C_plus`, kept as it was).
+is used (axiom-removal milestone M-A5); the former versions with a cluster model are archived in
+`lean/old/ObjectLevel.lean` (M-A8).
 -/
 
 namespace QuiverMutation
@@ -108,7 +108,7 @@ theorem signstable_plus_cls (hskew : IsSkew B0) (hup : UpperLabelled B0)
   set m := M + K
   have hCm : (seedOf B0 (srcRep' n m ++ ks)).C = coxeter B0 ^ m * W := by
     have h := hM m (by omega)
-    rw [← coxPow_natCast_eq hskew hup, ← h, ← Matrix.mul_assoc, coxPow_mul_coxPow, add_neg_cancel]
+    rw [← coxPow_natCast_eq' hskew hup, ← h, ← Matrix.mul_assoc, coxPow_mul_coxPow', add_neg_cancel]
     simp [coxPow]
   have hcv : ∀ a, (seedOf B0 (srcRep' n m ++ ks)).cvec a = coxeter B0 ^ m *ᵥ w a := by
     intro a
@@ -228,32 +228,6 @@ theorem stable_C_of_dvec (hskew : IsSkew B0) (hup : UpperLabelled B0) (path : �
     _ = coxPow (companion_isUnitri B0) (e M) * (seedOf B0 (path M)).C := by
         rw [Matrix.mul_assoc, h1, Matrix.mul_one]
 
-/-- `Φ^{-m} C` at the seeds `srcRep m ++ ks` is eventually constant (with a cluster model; the
-class-level version is `stable_C_plus'`, used by `signstable_plus_cls`). -/
-theorem stable_C_plus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (ks : List (Fin n)) : ∃ M : ℕ, ∀ m, M ≤ m →
-      coxPow (companion_isUnitri B0) (-(m : ℤ)) * (seedOf B0 (srcRep n m ++ ks)).C =
-        coxPow (companion_isUnitri B0) (-(M : ℤ)) * (seedOf B0 (srcRep n M ++ ks)).C := by
-  have hcase : ∀ i, ∃ (b : ℕ) (v : Vec n), ∀ m, b ≤ m →
-      coxPow (companion_isUnitri B0) (-(m : ℤ)) *ᵥ dvec B0 (srcRep n m ++ ks) i = v := by
-    intro i
-    have hT : ∀ m, (ctOf C.complement (srcRep n m ++ ks)).1 i =
-        (D.tauC)^[m] ((ctOf C.complement ks).1 i) := by
-      intro m; rw [ctOf_srcRep_append C hskew hup, iter_tauCT_val]
-    rcases fd_cases (ctOf_fd C ks i) with ⟨y, hy⟩ | hreg
-    · refine ⟨(1 - y.1).toNat, tclass B0 (y.1 - 1) y.2, fun m hm => ?_⟩
-      rw [C.lemmaD hskew hup, hT, hy, tauC_iter_cT, cls_cT hskew hup, if_neg (by simp; omega), neg_neg,
-        coxPow_mulVec_tclass]
-      congr 1; ring
-    · refine ⟨0, -D.cls ((ctOf C.complement ks).1 i), fun m _ => ?_⟩
-      rw [C.lemmaD hskew hup, hT, (tauC_iter_regular C m hreg).2, mulVec_neg, mulVec_mulVec,
-        ← coxPow_natCast_eq hskew hup, coxPow_mul_coxPow, neg_add_cancel]
-      simp [coxPow]
-  choose b v hbv using hcase
-  exact ⟨Finset.univ.sup b, stable_C_of_dvec hskew hup (fun m => srcRep n m ++ ks)
-    (fun m => -(m : ℤ)) _ v
-    (fun m hm i => hbv i m (le_trans (Finset.le_sup (Finset.mem_univ i)) hm))⟩
-
 -- `D` is not used; the statement is kept for its users.
 set_option linter.unusedVariables false in
 set_option linter.unusedSectionVars false in
@@ -274,40 +248,6 @@ lemma eventual_sign (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConn
     (hℓne : ∀ a, ev (ellP sd) (w a) ≠ 0) : ∃ K : ℕ, ∀ k, K ≤ k → ∀ a,
       (Nonneg (coxeter B0 ^ k *ᵥ w a) ↔ 0 < ev (ellP sd) (w a)) :=
   eventual_sign_cls hskew hup hconn hwild sd i0 w hℓne
-
--- `C` is not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **`λ₊`-sign-stable seeds**, with a cluster model (not used any more: `signstable_plus_cls`). -/
-theorem signstable_plus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n)
-    (ks : List (Fin n)) : ∃ ks' : List (Fin n), (seedOf B0 ks').B = (seedOf B0 ks).B ∧
-      ∀ a, ev (ellP sd) ((seedOf B0 ks').cvec a) ≠ 0 ∧
-        (Nonneg ((seedOf B0 ks').cvec a) ↔ 0 < ev (ellP sd) ((seedOf B0 ks').cvec a)) :=
-  signstable_plus_cls hskew hup hconn hwild sd i0 ks
-
--- `C` is not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **Theorem `select`**, existence, with a cluster model (not used any more:
-`select_exists_cls`). -/
-theorem select_exists (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
-    {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
-    ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), IsTransport B0 (companionAt B' o) L ∧
-      (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) :=
-  select_exists_cls hskew hup hconn hwild sd i0 hks
-
--- `C` is not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- `select_exists`, with the passing order in `Λ(B')`, with a cluster model (not used any more:
-`select_exists_lambda_cls`). -/
-theorem select_exists_lambda (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
-    {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
-    ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), InLambda B' o ∧ IsTransport B0 (companionAt B' o) L ∧
-      (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) :=
-  select_exists_lambda_cls hskew hup hconn hwild sd i0 hks
 
 end DerivedModel
 
@@ -392,21 +332,6 @@ theorem perronNO_cls {m : ℕ} {B0 B' : Mat (m + 1)}
     · exact h
   refine ⟨hnz, o, L, hΛ, hL, hne, hst, fun v w hvw => ?_⟩
   exact perron_rule hB' hw hρ hz0 hnz hline' hzvpos hvw
-
--- `D` and `C` are not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **Corollary `perronNO`**, with a cluster model (not used any more: `perronNO_cls`). -/
-theorem perronNO {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
-    (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0)
-    (sd : SpectralData B0) (i0 : Fin (m + 1)) (hB' : IsSkew B') {ks : List (Fin (m + 1))}
-    {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks B0 = relabel π B')
-    {o0 : Equiv.Perm (Fin (m + 1))} (ho0 : InLambda B' o0) {z0 : Fin (m + 1) → ℝ}
-    (hz0 : IsPerronVec B' o0 sd.ρ z0) (hz0ne : z0 ≠ 0) :
-    (∀ x, z0 x ≠ 0) ∧ ∃ (o : Equiv.Perm (Fin (m + 1))) (L : Mat (m + 1)), InLambda B' o ∧
-      IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (ellP sd) (L *ᵥ simple a) then 1 else -1) ∧
-      ∀ v w, B' v w ≠ 0 → ((opos o0 v < opos o0 w ↔ opos o v < opos o w) ↔ 0 < z0 v * z0 w) :=
-  perronNO_cls hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne
 
 end QuiverMutation
 

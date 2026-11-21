@@ -176,7 +176,7 @@ lemma mutEquiv_relabel (X : Mat n) (τ : Equiv.Perm (Fin n)) : MutEquiv X (relab
 lemma dual_col_prefix {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) {j : ℕ} (hj : j ≤ n)
     (b : Fin n) :
     (fun i => dualBasis B (srcPrefix n j) i b) = tclass B (if (b : ℕ) < j then 1 else 0) b := by
-  rw [(srcPrefix_inv hskew hup j hj).2.2]
+  rw [(srcPrefix_inv' hskew hup j hj).2.2]
   ext i
   by_cases hb : (b : ℕ) < j
   · simp only [hb, if_true]

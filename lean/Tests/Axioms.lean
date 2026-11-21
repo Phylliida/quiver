@@ -1,4 +1,22 @@
 import QuiverMutation
+import QuiverMutation.UserImpl.No
+import QuiverMutation.AdjDescent.Correct
+import QuiverMutation.AdjDescent.AnyClass
+import QuiverMutation.AdjDescent.Wiggles
+import QuiverMutation.FK.Main
+
+/-!
+# Axioms used by the reported theorems
+
+Run from `lean/`: `lake env lean Tests/Axioms.lean`. Since 2026-11-20 (axiom-removal milestone M-A8)
+every line below should print `[propext, Classical.choice, Quot.sound]` (or no axioms at all).
+The two checks at the end fail with an error otherwise:
+* `#check_no_axioms`: no constant of a `QuiverMutation.*` module is an `axiom`, and the axioms
+  reachable from all of them together are among Lean's standard three (the imports above cover
+  every module of the library);
+* the source scan: no line of a `.lean` file under `QuiverMutation/` starts with `axiom`.
+-/
+
 open QuiverMutation
 #print axioms exchange_eq_cT_mul_mul_c
 #print axioms Certificate.Valid.mutationAcyclic
@@ -60,29 +78,29 @@ open QuiverMutation
 #print axioms QuiverMutation.gmat_transpose_mul_cmat
 #print axioms QuiverMutation.dualBasis_spec
 #print axioms QuiverMutation.seed_of_frame
-#print axioms QuiverMutation.DerivedModel.select_pass
+#print axioms QuiverMutation.select_pass_cls
 #print axioms QuiverMutation.perron_line
-#print axioms QuiverMutation.select_unique
+#print axioms QuiverMutation.select_unique_cls
 #print axioms QuiverMutation.tauShift
-#print axioms QuiverMutation.DerivedModel.select_exists
-#print axioms QuiverMutation.DerivedModel.signstable_plus
-#print axioms QuiverMutation.perronNO
+#print axioms QuiverMutation.select_exists_cls
+#print axioms QuiverMutation.signstable_plus_cls
+#print axioms QuiverMutation.perronNO_cls
 #print axioms QuiverMutation.select_exists'
 #print axioms QuiverMutation.perronNO'
 #print axioms QuiverMutation.perron_line_minus
-#print axioms QuiverMutation.DerivedModel.select_pass_minus
-#print axioms QuiverMutation.DerivedModel.select_exists_minus
-#print axioms QuiverMutation.select_unique_minus
-#print axioms QuiverMutation.perronNO_minus
+#print axioms QuiverMutation.select_pass_minus_cls
+#print axioms QuiverMutation.select_exists_minus_cls
+#print axioms QuiverMutation.select_unique_minus_cls
+#print axioms QuiverMutation.perronNO_minus_cls
 #print axioms QuiverMutation.select_exists_minus'
 #print axioms QuiverMutation.perronNO_minus'
 #print axioms QuiverMutation.isWild_of_not_psd
 #print axioms QuiverMutation.leftEnd
-#print axioms QuiverMutation.DerivedModel.lemmaD_prefix
-#print axioms QuiverMutation.DerivedModel.chain_sub
-#print axioms QuiverMutation.DerivedModel.chain_sup
-#print axioms QuiverMutation.DerivedModel.deep_ratio
-#print axioms QuiverMutation.DerivedModel.chain_minus
+#print axioms QuiverMutation.dual_at_prefix
+#print axioms QuiverMutation.chain_sub_cls
+#print axioms QuiverMutation.chain_sup_cls
+#print axioms QuiverMutation.deep_ratio_cls
+#print axioms QuiverMutation.chain_minus_cls
 #print axioms QuiverMutation.initSeg_card_le
 #print axioms QuiverMutation.slopeRef_exists
 #print axioms QuiverMutation.DerivedModel.gnon_iff_gnonI
@@ -122,14 +140,59 @@ open QuiverMutation
 #print axioms QuiverMutation.hasGVecAt_init_unique
 #print axioms QuiverMutation.hasGVecAt_init_gmat
 #print axioms QuiverMutation.coherent_neg_round
-#print axioms QuiverMutation.backFrom_neg_round
-#print axioms QuiverMutation.DerivedModel.foldl_srcRound_P
-#print axioms QuiverMutation.DerivedModel.lemmaD_of_index
-#print axioms QuiverMutation.DerivedModel.ClusterModel.lemmaD
+#print axioms QuiverMutation.dvec_sign
 #print axioms QuiverMutation.dvec_isRealRoot
 #print axioms QuiverMutation.axisFacts
-#print axioms QuiverMutation.DerivedModel.perron_regular_ct
+#print axioms QuiverMutation.perron_regClass
 #print axioms QuiverMutation.TF.theoremB
-#print axioms QuiverMutation.DerivedModel.ClusterModel.cls_inj
 #print axioms QuiverMutation.DerivedModel.T_cls_inj_of_classes
 #print axioms QuiverMutation.DerivedModel.T_ne_sh_of_classes
+
+-- headline theorems (M-A8 acceptance)
+#print axioms QuiverMutation.speyerThomas
+#print axioms QuiverMutation.decideSimpleC_iff
+#print axioms QuiverMutation.tauShift_of_tclassSep
+#print axioms QuiverMutation.UserImpl.yes
+#print axioms QuiverMutation.UserImpl.no
+#print axioms QuiverMutation.UserImpl.no_best_class
+#print axioms QuiverMutation.AdjDescent.adj_descent_correct
+#print axioms QuiverMutation.FK.fuKeller_gvec_mutation_of_SC
+
+open Lean Elab Command in
+/-- No `axiom` declaration in a `QuiverMutation.*` module, and only Lean's standard axioms are
+reachable from its constants (union over all of them, by `collectAxioms`). -/
+elab "#check_no_axioms" : command => do
+  let env ← getEnv
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut own : Array Name := #[]
+  let mut all : NameSet := {}
+  let mut count := 0
+  for (n, ci) in env.constants.map₁.toList do
+    let some idx := env.getModuleIdxFor? n | continue
+    unless (env.header.moduleNames[idx.toNat]!).getRoot == `QuiverMutation do continue
+    count := count + 1
+    if ci matches .axiomInfo _ then own := own.push n
+    for a in (← collectAxioms n) do all := all.insert a
+  unless own.isEmpty do throwError "axiom declarations in QuiverMutation: {own}"
+  let axs := all.toArray.qsort Name.lt
+  let bad := axs.filter (!std.contains ·)
+  unless bad.isEmpty do throwError "non-standard axioms reachable from QuiverMutation: {bad}"
+  logInfo m!"{count} QuiverMutation constants; axioms used by any of them: {axs.toList}"
+
+#check_no_axioms
+
+/- No line of a source file under `QuiverMutation/` starts with `axiom` (cf.
+`grep -rn '^axiom\|^\s*axiom ' QuiverMutation/`). -/
+#eval show IO Unit from do
+  let dir : System.FilePath := "QuiverMutation"
+  unless ← dir.isDir do throw <| IO.userError "run from lean/: QuiverMutation/ not found"
+  let files ← dir.walkDir
+  let mut nfiles := 0
+  let mut bad : Array String := #[]
+  for f in files do
+    if f.extension == some "lean" then
+      nfiles := nfiles + 1
+      for l in ← IO.FS.lines f do
+        if (l.dropWhile Char.isWhitespace).startsWith "axiom" then bad := bad.push s!"{f}: {l}"
+  unless bad.isEmpty do throw <| IO.userError s!"lines starting with `axiom`: {bad}"
+  IO.println s!"no line starts with `axiom` in the {nfiles} files under QuiverMutation/"

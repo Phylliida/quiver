@@ -69,3 +69,6 @@ User memory: goal = zero axioms, no half measures.
 - 26dab81 M-A6 committed; M-A7 agent launched (chain). Pending user decision on pipeline fix (subquiver filter + R1/R3, or cap).
 - M-A7 done: chain axiom-free; clusterModel_exists unused; FK axiom used only by object layer + unused leftovers. Verifying.
 - M-A7 verified (chain axiom-free). Committing; launching M-A8 (re-point leftovers, move 9 object-layer files to lean/old/, delete axioms from build, docs).
+- 6575760 M-A7 committed; M-A8 agent launched (move object layer to lean/old/, zero axioms, docs).
+- M-A8 done (9 files git mv to lean/old/, ObjectLevel.lean, docs). Verifying.
+- M-A8 verified: full build 8500 OK, no axiom decls, Tests/Axioms all standard (7396 constants). ZERO AXIOMS. Committing.

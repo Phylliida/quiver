@@ -12,12 +12,12 @@ import QuiverMutation.FK.Transition
   `hasGVecAt_init_gmat` and `hasGVecAt_init_unique` answer it. This needs sign-coherence at the
   roots `B⁰` (for `C_ks` unimodular) and `B_ks` (for the coherent path).
 * `fuKeller_gvec_mutation_of_SC`: **[FK, Thm 6.3(e)] = [FZ IV, Conj 7.12]**, with exactly the
-  statement of `fuKeller_gvec_mutation` (`Axioms/FuKeller.lean`, not imported), from `SCBoth B⁰`
+  statement of `fuKeller_gvec_mutation` (former axiom, `lean/old/Axioms/FuKeller.lean`), from `SCBoth B⁰`
   (sign-coherence at every root of the mutation classes of `B⁰` and `-B⁰`) instead of
   `IsAcyclic B⁰`. It combines `hasGVecAt_clusterVar_iff` at the seeds `ks` and `ks ++ [l]` with
   the `G`-matrix form [NZ, Prop 4.2(v)] at the root `B_ks` (`gvec_transition_seq`, M4).
 
-`gMut` is the FK copy (`FK/Defs.lean`); it is definitionally `QuiverMutation.gMut`.
+`gMut` is the FK copy (`FK/Defs.lean`), a verbatim copy of the archived `QuiverMutation.gMut`.
 
 [FK] C. Fu, B. Keller, *On cluster algebras with coefficients and 2-Calabi-Yau categories*,
 arXiv:0710.3152.

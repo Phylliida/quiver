@@ -1,4 +1,5 @@
-import QuiverMutation.PrefixRoot
+import QuiverMutation.Comb.RerootA
+import QuiverMutation.Transjective
 import QuiverMutation.SeedOrder
 import QuiverMutation.TheoremA
 
@@ -138,7 +139,7 @@ lemma rowOne_conj_apply (Y : Mat n) (k : Fin n) (g : Fin n → ℤ) (v w : Fin n
 order. -/
 theorem prefix_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
     ∀ j, j ≤ n → ((seedOf B0 (srcPrefix n j)).C)ᵀ * companion B0 * (seedOf B0 (srcPrefix n j)).C =
-      euP (seedOf B0 (srcPrefix n j)).B (rotKey j) := by
+      euP (seedOf B0 (srcPrefix n j)).B (rotKey' j) := by
   intro j
   induction j with
   | zero =>
@@ -146,7 +147,7 @@ theorem prefix_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
     have h0 : srcPrefix n 0 = [] := by simp [srcPrefix]
     rw [h0, show seedOf B0 [] = ⟨B0, 1⟩ from rfl]
     ext v w
-    simp only [transpose_one, Matrix.one_mul, Matrix.mul_one, euP, rotKey, Nat.not_lt_zero,
+    simp only [transpose_one, Matrix.one_mul, Matrix.mul_one, euP, rotKey', Nat.not_lt_zero,
       if_false, companion]
     by_cases h : v = w
     · simp [h]
@@ -158,7 +159,7 @@ theorem prefix_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
     set Γ := (seedOf B0 (srcPrefix n j)).C
     set R := (seedOf B0 (srcPrefix n j)).B
     have hsrc : srcPrefix n (j + 1) = srcPrefix n j ++ [k] := srcPrefix_succ hjn
-    have hRk : ∀ c, 0 ≤ R k c := source_rot hskew hup hjn
+    have hRk : ∀ c, 0 ≤ R k c := source_rot' hskew hup hjn
     have hRskew : IsSkew R := by simp only [R, seedOf_B]; exact mutateSeq_isSkew _ hskew
     have hRkk : R k k = 0 := by have := hRskew k k; omega
     have hF : 1 + rowE 1 k R = 1 + rowMat k (fun c => if c = k then -2 else R k c) := by
@@ -169,7 +170,7 @@ theorem prefix_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
     have hΓ' : (seedOf B0 (srcPrefix n (j + 1))).C = Γ * (1 + rowE 1 k R) := by
       rw [hsrc, seedOf_append_singleton]
       exact mutate_C_eq_mul _ k (Or.inl rfl) (fun i => by
-        rw [one_mul]; exact (srcPrefix_inv hskew hup j hjn.le).2.1 i k (le_refl j))
+        rw [one_mul]; exact (srcPrefix_inv' hskew hup j hjn.le).2.1 i k (le_refl j))
     have hR' : (seedOf B0 (srcPrefix n (j + 1))).B = mutate k R := by
       rw [hsrc, seedOf_append_singleton]; rfl
     rw [hΓ', hR', transpose_mul, show (1 + rowE 1 k R)ᵀ * Γᵀ * companion B0 * (Γ * (1 + rowE 1 k R))
@@ -177,23 +178,23 @@ theorem prefix_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) :
         simp only [Matrix.mul_assoc], ih hjn.le, hF]
     ext v w
     rw [rowOne_conj_apply]
-    have hkey_k : ∀ w, w ≠ k → rotKey j k < rotKey j w := by
+    have hkey_k : ∀ w, w ≠ k → rotKey' j k < rotKey' j w := by
       intro w hw
       have : (w : ℕ) ≠ j := fun h => hw (Fin.ext h)
-      simp only [rotKey, k, lt_irrefl, if_false]; split_ifs <;> omega
-    have hkey1_k : ∀ w, w ≠ k → rotKey (j + 1) w < rotKey (j + 1) k := by
+      simp only [rotKey', k, lt_irrefl, if_false]; split_ifs <;> omega
+    have hkey1_k : ∀ w, w ≠ k → rotKey' (j + 1) w < rotKey' (j + 1) k := by
       intro w hw
       have : (w : ℕ) ≠ j := fun h => hw (Fin.ext h)
       have := w.isLt
-      simp only [rotKey, k, Nat.lt_succ_self, if_true]; split_ifs <;> omega
-    have hkey1 : ∀ v, v ≠ k → rotKey (j + 1) v = rotKey j v := by
+      simp only [rotKey', k, Nat.lt_succ_self, if_true]; split_ifs <;> omega
+    have hkey1 : ∀ v, v ≠ k → rotKey' (j + 1) v = rotKey' j v := by
       intro v hv
       have : (v : ℕ) ≠ j := fun h => hv (Fin.ext h)
-      simp only [rotKey]; split_ifs <;> omega
-    have hYkk : euP R (rotKey j) k k = 1 := by simp [euP]
-    have hYkw : ∀ w, w ≠ k → euP R (rotKey j) k w = -R k w := fun w hw => by
+      simp only [rotKey']; split_ifs <;> omega
+    have hYkk : euP R (rotKey' j) k k = 1 := by simp [euP]
+    have hYkw : ∀ w, w ≠ k → euP R (rotKey' j) k w = -R k w := fun w hw => by
       simp only [euP, if_neg (Ne.symm hw), if_pos (hkey_k w hw)]
-    have hYvk : ∀ v, v ≠ k → euP R (rotKey j) v k = 0 := fun v hv => by
+    have hYvk : ∀ v, v ≠ k → euP R (rotKey' j) v k = 0 := fun v hv => by
       simp only [euP, if_neg hv, if_neg (not_lt.2 (hkey_k v hv).le)]
     by_cases hv : v = k <;> by_cases hw : w = k
     · subst hv hw; simp only [hYkk, if_true, euP]; norm_num
@@ -222,7 +223,7 @@ lemma bil_entry (M Q : Mat n) (a b : Fin n) :
 /-! ### The frame of the root `r_j` -/
 
 /-- The rotated order of the root `r_j`. -/
-noncomputable abbrev rotPerm (j : ℕ) : Equiv.Perm (Fin n) := Tuple.sort (rotKey j)
+noncomputable abbrev rotPerm (j : ℕ) : Equiv.Perm (Fin n) := Tuple.sort (rotKey' j)
 
 /-- The `c`-vectors of `r_j` in the rotated order, as a matrix. -/
 noncomputable def frameP (B0 : Mat n) (j : ℕ) : Mat n :=
@@ -232,7 +233,7 @@ noncomputable def frameP (B0 : Mat n) (j : ℕ) : Mat n :=
 theorem frameP_gram {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j : ℕ} (hj : j ≤ n) :
     (frameP B0 j)ᵀ * companion B0 * frameP B0 j =
       companion (relabel (rotPerm j) (seedOf B0 (srcPrefix n j)).B) := by
-  rw [companion_relabel_sort _ (rotKey_injective j), ← prefix_gram hskew hup j hj]
+  rw [companion_relabel_sort _ (rotKey'_injective j), ← prefix_gram hskew hup j hj]
   ext a b
   simp only [relabel_apply]
   rw [← bil_entry, ← bil_entry]
@@ -255,7 +256,7 @@ lemma rootQ_skew' : IsSkew (rootQ B0 j) := fun a b => by
 set_option linter.unusedVariables false in
 lemma rootQ_skew : IsSkew (rootQ B0 j) := rootQ_skew' hskew
 
-lemma rootQ_upper : UpperLabelled (rootQ B0 j) := upper_rot hskew hup hj
+lemma rootQ_upper : UpperLabelled (rootQ B0 j) := upper_rot' hskew hup hj
 
 end RootQ
 

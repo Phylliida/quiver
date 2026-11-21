@@ -1,14 +1,16 @@
 # Lean formalization of "Deciding mutation-acyclicity of quivers via the Coxeter axis"
 
-Formalization of `../writeup/acyclicity.tex`. The gnarly parts are axioms for now (`AXIOMS.md`),
-and the plan is to replace them by proofs over time (`ROADMAP.md`).
+Formalization of `../writeup/acyclicity.tex`. **Since 2026-11-20 the library uses no axioms beyond
+Lean's standard ones** (`propext`, `Classical.choice`, `Quot.sound`; `AXIOMS.md`). The former axioms
+were proved, or removed together with the files that used them; those files are archived, not built,
+in `lean/old/`.
 
 ## Build
 
 ```
 export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin:$PATH
 lake build                          # the library
-lake env lean Tests/Axioms.lean     # axioms used by the main theorems
+lake env lean Tests/Axioms.lean     # axioms used by the main theorems; no `axiom` left in QuiverMutation/
 lake env lean Tests/Sanity.lean     # numerical checks of the conventions behind the axioms
 ```
 Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
@@ -16,12 +18,30 @@ Lean v4.30.0-rc2 and Mathlib `2f9133a`. `.lake/packages` was copied from
 
 ## Main results
 
-**2026-11-20: `speyerThomas` is no longer an axiom.** Speyer–Thomas, Theorem 1.4 is proved in
+**2026-11-20: no axioms left (axiom-removal milestone M-A8).** The last two axioms,
+`fuKeller_gvec_mutation` (Fu–Keller, Thm 6.3(e)) and `clusterModel_exists` (a cluster-category
+model), are gone. Theorem B, Lemma `tau-shift`, the selection theorems and the chain theorem were
+reproved at the level of classes, with no derived or cluster category (route U0,
+`docs/axiom-removal/BLUEPRINT.md`, milestones M-A1–M-A7):
+* Lemma D in sign form (Theorem F1, `Comb/DualSign.lean`);
+* re-rooting by source rounds (F2, `Comb/RerootA.lean`, `Comb/Reroot.lean`);
+* the trichotomy and `tau-shift` (`Comb/TauShift.lean`);
+* the signs of `p` and `q` (`Comb/PerronSign.lean`, `Comb/ChainSign.lean`).
+
+The cluster-category layer and the two axiom files were moved with `git mv` to `lean/old/`, outside
+the lakefile glob, and the 21 object-level declarations that still mentioned a cluster model were
+extracted into `lean/old/ObjectLevel.lean` (see `AXIOMS.md` for the list). A scan of every constant
+of every `QuiverMutation.*` module finds only Lean's standard axioms. Every entry of the table below
+therefore uses no axiom beyond Lean's standard ones; where it says so, the last column also records
+what an entry used before.
+
+**2026-11-20 (earlier): `speyerThomas` is no longer an axiom.** Speyer–Thomas, Theorem 1.4 is proved in
 `QuiverMutation/ST/` (`speyerThomas'`, `ST/Main.lean`; plan and journals in `docs/st-formalization/`),
 and `Axioms/Literature.lean` now defines `speyerThomas` from it. In the table below, every entry that
 used to list `speyerThomas` now uses only Lean's standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`). The only remaining axioms are `clusterModel_exists` and `fuKeller_gvec_mutation`, used
-by Theorem B, the selection theorems and the chain theorem — not by any decidability theorem.
+`Quot.sound`). The only remaining axioms were then `clusterModel_exists` and `fuKeller_gvec_mutation`,
+used by Theorem B, the selection theorems and the chain theorem — not by any decidability theorem
+(both removed since, see above).
 
 
 | Lean | Writeup | Axioms used |
@@ -44,13 +64,13 @@ by Theorem B, the selection theorems and the chain theorem — not by any decida
 | `tu_arrow` | Theorem M (arrow version, which is all the algorithms use) | none |
 | `DerivedModel.slicechamber`, `intermediate_section`, `intermediate_cross` | Corollaries `slicechamber`, `intermediate` | model fields only |
 | `DerivedModel.prop_descent`, `prop_descent_terminal` | Proposition `descent` | none (no Dyer, no Kac) |
-| `theoremB'` | Theorem B (erratum E3 form) | `clusterModel_exists` (through `tauShift`) |
+| `theoremB'` | Theorem B (erratum E3 form) | none (until 2026-11-20: `clusterModel_exists`, through `tauShift`) |
 | `TF.theoremBp` | Theorem B′ (axis walk; stopping rule not formalized), without a derived model (`TheoremBpT.lean`) | none |
 | `arrow_ineq` | `docs/combinatorial-M/PROOF.md` Theorem 1: `r_k < r_l < ρ² r_k` on every arrow (`ArrowIneq.lean`) | none |
 | `secFrame_exists`, `SecFrame.sliceChamber` | PROOF.md Lemma 3.2: every section has a frame `w ∈ W` (dual basis), with the Euler matrix of a reflected quiver mutation equivalent to `Q₀` (`GenSection.lean`) | none |
 | `axis_chamber` | PROOF.md Theorem 2: for generic `u`, the chamber of `φ_u` is the slice chamber of `{u(X) < u}` | none |
 | `slice_pset'`, `posSys_phiU'`, `pq_ne_zero`, `perron_regular'` | Proposition `slice` / Lemma `axis`(b) without Kac's theorem; Corollary 2.3; `p < 0 < q` off `±T` (replaces de la Peña–Takane) (`GenPSet.lean`) | none |
-| `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom) | `clusterModel_exists` |
+| `tauShift` | Lemma `tau-shift` (proved; formerly a claim axiom), by re-rooting at source rounds (`tauShift_of_tclassSep`, `Comb/TauShift.lean`) | none (until 2026-11-20: `clusterModel_exists`) |
 | `decideME`, `decideME_iff` | Theorem D, equivalence: mutation equivalence is decidable when one quiver is mutation-acyclic, without Caldero–Keller (`RelCert.lean`: `relSeed`, `slopeRef_within`) | none |
 | `smallSeed`, `wild_small`, `smallSeed_finite` | Theorem D's certificate bound (Lemma `caps` by a different route; was an axiom) | none (wild case via the combinatorial standard chamber, `StdChamber.lean`; finite type via `weights_le_two_of_psd`; the case split uses the theorem `isWild_of_not_psd`, `WildPSD.lean`) |
 | `spectralData_nonempty`, `spectral_dominant` | (H5): simple, strictly dominant `ρ > 1` with positive eigenvectors (were axioms; Ringel 1994 + A'Campo, `SpectralExists.lean`) | none |
@@ -66,18 +86,18 @@ by Theorem B, the selection theorems and the chain theorem — not by any decida
 | `TF.anyclass` | Proposition `anyclass`, relative to a seed order, without a derived model (`PortsT.lean`) | none |
 | `thmP`, `neville_fn` | Theorem P (corollary form: seed orders lie in `Λ(B^t)`); `neville_fn` proved by Seven's chordless-cycle argument with signs (`cntA_chordless`) | none |
 | `lambda_nonempty`, `InLambda.swap` | Corollary `Lambda` (1), (2) | none |
-| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | literature |
-| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | literature |
+| `isTransport_of_inLambda'`, `DerivedModel.anyclass_lambda` | Proposition `anyclass` for every order of `Λ(B)` | none (formerly `speyerThomas`) |
+| `corR2` | Corollary `R2` (one-class NO rule, without Theorem M) | none (formerly `speyerThomas`) |
 | `lowerbound`, `lowerbound_solver`, `triK_mutationAcyclic` | Proposition `lowerbound`: on the triangle `(k+2, 2, k)` the descent takes at least `k/2` steps | none |
 | `perron_rule`, `perron_unique`, `IsPerronVec.rotO` | Lemmas `zflip`, `perronrule` (§8) | none |
 | `windingorder_sound`, `windingorder_complete` | Proposition `windingorder`, step (3) | none |
 | `TF.lemR1`, `TF.generic_of_obtuse`, `TF.depth_order` | Lemma `R1` (obtuse ends are slice chambers), the depth order, without a derived model (`PortsT.lean`) | none |
 | `gmat_transpose_mul_cmat`, `dualBasis_spec` | [NZ, Thm 1.2] `G_tᵀC_t = I`; the `χ₀`-dual basis of the `c`-vectors | none |
-| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | `fuKeller_gvec_mutation`, `clusterModel_exists` (Lemma D) |
-| `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | literature (incl. `clusterModel_exists`), no Theorem M |
-| `chain`, `initSeg_card_le`, `DerivedModel.chain_minus` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | literature (incl. `clusterModel_exists`), Theorem M |
-| `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | literature (models), Theorem M |
-| `leftEnd`, `DerivedModel.lemmaD_prefix` | [NZ, Prop 1.4] at a source (`C`-matrices under a change of initial seed); Lemma D at the partial-round roots `srcPrefix j` | none; `ClusterModel` fields only |
+| `select_pass'`, `select_unique'`, `select_pass_minus'`, `select_unique_minus'` | Theorem `select`: a passing class has a one-signed Perron vector; at most one class passes | none (until 2026-11-20: `fuKeller_gvec_mutation`, `clusterModel_exists`, through Lemma D) |
+| `select_exists'`, `perronNO'` | Theorem `select` (existence) and Corollary `perronNO` (the Perron-rule NO rules are sound) | none, no Theorem M (until 2026-11-20: `clusterModel_exists`) |
+| `chain`, `initSeg_card_le`, `chain_minus_cls` | Theorem `chain`: the classes with `G(o) ≠ ∅` are `O⁺ ⊕ cut(J)` for the initial segments `J` of `(V_tr, r)`; at most `n + 1`; `O⁻ = O⁺ ⊕ cut(V_tr)` | none (until 2026-11-20: `clusterModel_exists`, `fuKeller_gvec_mutation`) |
+| `slopeRef_exists` | every connected wild acyclic quiver is mutation equivalent to a slope reference (`u(P_a)` sorted, in one `ρ²`-window) | none |
+| `leftEnd`, `dual_at_prefix` | [NZ, Prop 1.4] at a source (`C`-matrices under a change of initial seed); Lemma D (sign form) at the partial-round roots `srcPrefix j`, class level (`Comb/Reroot.lean`; replaces `DerivedModel.lemmaD_prefix`, archived) | none |
 
 `PROGRESS.md` lists every numbered result of the writeup with its Lean name and status.
 
@@ -86,7 +106,7 @@ by Theorem B, the selection theorems and the chain theorem — not by any decida
 * `Basic.lean`: exchange matrices, mutation (an involution), relabelling, acyclic, mutation-acyclic.
 * `Seeds.lean`: extended exchange matrices `(B; C)`, `seedOf B⁰ ks`, `c`-vectors.
 * `Roots.lean`: companions `U(B, σ)`, `cartan`, reflections, real roots (`IsRealRoot`), `coxeter`.
-* `Axioms/Literature.lean`, `Axioms/FiniteType.lean`, `Derived.lean`, `Spectral.lean`, `Dominance.lean`, `ProperOrders.lean`, `ClusterCat.lean`, `ReflClass.lean`: the axioms (see `AXIOMS.md`; all are literature results).
+* `Axioms/Literature.lean`, `Axioms/FiniteType.lean`, `Derived.lean`, `Spectral.lean`, `Dominance.lean`, `ProperOrders.lean`, `ReflClass.lean`: where the former axioms were stated (see `AXIOMS.md`); they now hold theorems or definitions only.
 * `NZ.lean`: sign-coherence and `B^t = C_tᵀ B⁰ C_t` (Nakanishi–Zelevinsky induction).
 * `Certificate.lean`: certificates and Theorem A (direct form).
 * `Checker.lean`: the Boolean checker, root descent, soundness and completeness.
@@ -97,10 +117,10 @@ by Theorem B, the selection theorems and the chain theorem — not by any decida
 * `LowerBound.lean`: Proposition `lowerbound` (explicit eigenvectors in `ℚ(√2)`, combinatorial descent analysis).
 * `GMat.lean`: `G`-matrices (NZ recursion), [NZ, Thm 1.2], the dual basis of the `c`-vectors.
 * `FuKeller.lean`: `g`-vectors and the dual basis of the `c`-vectors.
-* `ClusterMut.lean`, `ClusterRound.lean`, `ClusterStab.lean`, `TauShift.lean`: mutation of cluster-tilting objects, the source round (APR), stabilization of `Φ^m C`, Lemma `tau-shift`.
-* `ClusterCat.lean`: the cluster category (lifts, `Ext¹_C`, cluster-tilting objects, mutation), index data `IndexData` (Palu, Dehy–Keller Thm 3.1, BIRS), the structure `ClusterModel` and the axiom `clusterModel_exists`.
-* `DualRoots.lean` (the dual basis of the `c`-vectors consists of real roots), `AxisFacts.lean`/`AxisFactsProof.lean` (proved facts passed to earlier files), `PerronCT.lean` (`p < 0 < q` on regular cluster-tilting summands), `TheoremBT2.lean` (Theorem B without a derived model), `FieldRedundancy.lean` (two `DerivedModel` fields follow from the others).
-* `ClusterAlg.lean`, `ClusterDegree.lean`: the concrete cluster algebra with principal coefficients, `g`-vectors [FZ IV, Def 7.10], their uniqueness at the initial seed, and the degree computation (`g`-vectors along sign-coherent paths are the columns of `gmat`). `Axioms/FuKeller.lean`: the axiom `fuKeller_gvec_mutation` (Fu–Keller Thm 6.3(e)). `NegPattern.lean`, `FKChain.lean`: the pattern of `-B⁰` and the backward chain. `ClusterIndex.lean`: **Lemma D is a theorem** (`ClusterModel.lemmaD`).
+* `TauShift.lean`: Lemma `tau-shift` (`tauShift`, from the class-level `tauShift_of_tclassSep`).
+* `Comb/`: the class-level theory of axiom-removal route U0: `Weyl.lean` (inversion sets of `Φ^{±1}`), `DualSign.lean` (Lemma D in sign form, Theorem F1), `RerootA.lean`, `Reroot.lean` (re-rooting by source rounds, F2; `dual_at_prefix`), `TauShift.lean` (trichotomy, dynamics, stabilization, `tau-shift`), `PerronSign.lean`, `ChainSign.lean` (signs of `p`, `q` on `d`-vectors).
+* `DualRoots.lean` (the dual basis of the `c`-vectors consists of real roots), `AxisFacts.lean`/`AxisFactsProof.lean` (proved facts passed to earlier files), `TheoremBT2.lean` (Theorem B without a derived model), `FieldRedundancy.lean` (two `DerivedModel` fields follow from the others).
+* `ClusterAlg.lean`, `ClusterDegree.lean`: the concrete cluster algebra with principal coefficients, `g`-vectors [FZ IV, Def 7.10], their uniqueness at the initial seed, and the degree computation (`g`-vectors along sign-coherent paths are the columns of `gmat`). `NegPattern.lean`: the pattern of `-B⁰`. `FK/`: Fu–Keller Thm 6.3(e) from sign-coherence (`FK.fuKeller_gvec_mutation_of_SC`, conditional on `SCBoth B⁰`).
 * `SelectExists.lean`: Theorem `select` (existence, via re-rooting by sink rounds) and Corollary `perronNO`.
 * `SelectPass.lean`: Lemma `seedframe` (⇐), Theorem `select` (passing ⇒ one-signed, uniqueness).
 * `PerronFlip.lean`: Lemmas `zflip` and `perronrule` (Perron vectors under flips, the Perron rule).
@@ -113,11 +133,19 @@ by Theorem B, the selection theorems and the chain theorem — not by any decida
 * `SelectMinus.lean`: Theorem `select` and Corollary `perronNO` for `λ₋`.
 * `WildPSD.lean`: an indefinite Cartan form gives a Coxeter eigenvalue `> 1` (`isWild_of_not_psd`).
 * `LeftEnd.lean`: [NZ, Prop 1.4] at a source: `C^{μ_k B}_{ks} = (J_k + [−εB]_+^{k•}) C^B_{k::ks}`.
-* `PrefixRoot.lean`: Lemma D at the partial-round roots `srcPrefix j` (`lemmaD_prefix`).
 * `PrefixFrame.lean`: Gram matrices, frames and chambers of the prefix slices.
-* `ChainCore.lean`: Theorem `chain` relative to a slope reference (`chain_sub`, `chain_sup`, `deep_ratio`, `chain_minus`, `initSeg_card_le`).
+* `ChainCore.lean`: Theorem `chain` relative to a slope reference (`chain_sub_cls`, `chain_sup_cls`, `deep_ratio_cls`, `chain_minus_cls`, `initSeg_card_le`).
 * `SlopeRef.lean`: slope references exist (`slopeRef_exists`).
 * `ChainFull.lean`: intrinsic `G(o) ≠ ∅` and Theorem `chain` (`chain`).
+
+**Archived, not built (`lean/old/`, 2026-11-20).** Moved there with `git mv`: the cluster-category
+layer and the last two axioms, `ClusterCat.lean` (cluster category, `IndexData`, `ClusterModel`,
+`clusterModel_exists`), `ClusterMut.lean`, `ClusterIndex.lean` (Lemma D in object form),
+`ClusterRound.lean`, `ClusterStab.lean`, `PerronCT.lean`, `PrefixRoot.lean` (`lemmaD_prefix`),
+`FKChain.lean`, `Axioms/FuKeller.lean` (`fuKeller_gvec_mutation`). New there: `ObjectLevel.lean` (the 21
+declarations with a cluster model taken out of `SignStable`, `SelectPass`, `SelectExists`,
+`SelectMinus`, `PrefixFrame` and `ChainCore`). None had a user left; `AXIOMS.md` says what replaced
+each file.
 
 ## Representation
 

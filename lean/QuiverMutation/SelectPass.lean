@@ -1,5 +1,3 @@
-import QuiverMutation.ClusterIndex
-import QuiverMutation.PerronCT
 import QuiverMutation.AnyClass
 import QuiverMutation.PerronFlip
 import QuiverMutation.Comb.PerronSign
@@ -15,8 +13,8 @@ import QuiverMutation.Comb.PerronSign
 * **Theorem `select`**, passing implies one-signed (`select_pass_cls`) and uniqueness
   (`select_unique_cls`), at the level of classes: the signs of `p` on `d`-vectors come from the
   trichotomy (`Comb/PerronSign.lean`), not from Lemma D and a cluster category (axiom-removal
-  milestone M-A5). The versions `DerivedModel.select_pass`, `select_unique` with a cluster model
-  keep their statements and call these.
+  milestone M-A5). The former versions with a cluster model, `DerivedModel.select_pass` and
+  `select_unique`, are archived in `lean/old/ObjectLevel.lean` (M-A8).
 -/
 
 namespace QuiverMutation
@@ -153,7 +151,7 @@ lemma ellP_coxPow_neg {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     (sd : SpectralData B0) (m : ℕ) (x : Vec n) :
     ev (ellP sd) x = sd.ρ ^ m * ev (ellP sd) (coxPow (companion_isUnitri B0) (-(m : ℤ)) *ᵥ x) := by
   have hx : x = coxeter B0 ^ m *ᵥ (coxPow (companion_isUnitri B0) (-(m : ℤ)) *ᵥ x) := by
-    rw [mulVec_mulVec, ← coxPow_natCast_eq hskew hup, coxPow_mul_coxPow, add_neg_cancel]
+    rw [mulVec_mulVec, ← coxPow_natCast_eq' hskew hup, coxPow_mul_coxPow', add_neg_cancel]
     simp [coxPow]
   conv_lhs => rw [hx]
   rw [ev_ellP_coxeter_pow hskew hup]
@@ -350,9 +348,9 @@ theorem select_pass_cls {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0
   set Ψ := coxPow (companion_isUnitri B0) (-(m : ℤ)) with hΨdef
   have hpres : ∀ x y : Vec n, bil U0 (coxeter B0 ^ m *ᵥ x) (coxeter B0 ^ m *ᵥ y) = bil U0 x y := by
     intro x y
-    rw [bil_mulVec_mulVec, ← coxPow_natCast_eq hskew hup, coxPow_preserves]
+    rw [bil_mulVec_mulVec, ← coxPow_natCast_eq' hskew hup, coxPow_preserves]
   have hΨ : coxeter B0 ^ m * Ψ = 1 := by
-    rw [← coxPow_natCast_eq hskew hup, coxPow_mul_coxPow, add_neg_cancel]; simp [coxPow]
+    rw [← coxPow_natCast_eq' hskew hup, coxPow_mul_coxPow', add_neg_cancel]; simp [coxPow]
   have hgg : g' * g' = 1 := by rcases hg' with h | h <;> rw [h] <;> norm_num
   have hdseed : ∀ a, d a = g' • (Ψ *ᵥ dvec B0 ks (ℓ a)) := by
     intro a
@@ -465,24 +463,8 @@ lemma cls_tau_symm (hskew : IsSkew B0) (hup : UpperLabelled B0) (X : D.Obj) :
     D.cls (D.tau.symm X) = coxPow (companion_isUnitri B0) (-1) *ᵥ D.cls X := by
   have h := D.cls_tau (D.tau.symm X)
   rw [Equiv.apply_symm_apply] at h
-  conv_rhs => rw [h, mulVec_mulVec, ← coxPow_one_eq hskew hup, coxPow_mul_coxPow]
+  conv_rhs => rw [h, mulVec_mulVec, ← coxPow_one_eq hskew hup, coxPow_mul_coxPow']
   simp [coxPow]
-
--- `D` and `C` are no longer used; the statement is kept for its users.
-set_option linter.unusedVariables false in
-include D in
-/-- **Theorem `select`**, passing implies one-signed, with a cluster category `C` for `D` (not
-used any more: the proof is `select_pass_cls`). -/
-theorem select_pass (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (hF : AxisFacts sd)
-    (i0 : Fin n) {B' : Mat n}
-    {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L) {κ : ℝ}
-    (hκ : κ ≠ 0) {lp : Fin n → ℝ} (hlp : ∀ v : Fin n → ℝ, lp ⬝ᵥ v = κ * (ellP sd ⬝ᵥ (toReal L *ᵥ v)))
-    (hne : ∀ a, lp a ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
-    (hst : StOk (companionAt B' o) (fun a => g * (if 0 < lp a then 1 else -1)))
-    {z : Fin n → ℝ} (hz : ∀ v : Fin n → ℝ, chiR (companionAt B' o) z v = lp ⬝ᵥ v) :
-    ∀ a, 0 < (g : ℝ) * z a :=
-  select_pass_cls hskew hup hconn hwild sd hF i0 hL hκ hlp hne hg hst hz
 
 end DerivedModel
 
@@ -639,33 +621,5 @@ theorem select_unique_cls {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew B0)
   rw [hc]; funext x; simp only [Pi.smul_apply, smul_eq_mul]
   rw [show c * (g2 : ℝ) * ((g2 : ℝ) * z2 (o2.symm x)) = c * ((g2 : ℝ) * g2) * z2 (o2.symm x) by
     ring, hgg2, mul_one]
-
--- `D` and `C` are no longer used; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **Theorem `select`**(a), uniqueness, with a cluster category `C` for `D` (not used any more:
-the proof is `select_unique_cls`). -/
-theorem select_unique {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
-    (hskew : IsSkew B0)
-    (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
-    (hF : AxisFacts sd) (i0 : Fin (m + 1)) (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))}
-    (hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w → wind B' o1 w = wind B' o2 w)
-    {L1 L2 : Mat (m + 1)} (hL1 : IsTransport B0 (companionAt B' o1) L1)
-    (hL2 : IsTransport B0 (companionAt B' o2) L2) {κ1 κ2 : ℝ} (hκ1 : κ1 ≠ 0) (hκ2 : κ2 ≠ 0)
-    {lp1 lp2 z1 z2 : Fin (m + 1) → ℝ}
-    (hlp1 : ∀ v : Fin (m + 1) → ℝ, lp1 ⬝ᵥ v = κ1 * (ellP sd ⬝ᵥ (toReal L1 *ᵥ v)))
-    (hlp2 : ∀ v : Fin (m + 1) → ℝ, lp2 ⬝ᵥ v = κ2 * (ellP sd ⬝ᵥ (toReal L2 *ᵥ v)))
-    (heig1 : ∀ v : Fin (m + 1) → ℝ, lp1 ⬝ᵥ (toReal (reflProd (companionAt B' o1 +
-      (companionAt B' o1)ᵀ) simple) *ᵥ v) = sd.ρ * (lp1 ⬝ᵥ v))
-    (heig2 : ∀ v : Fin (m + 1) → ℝ, lp2 ⬝ᵥ (toReal (reflProd (companionAt B' o2 +
-      (companionAt B' o2)ᵀ) simple) *ᵥ v) = sd.ρ * (lp2 ⬝ᵥ v))
-    (hne1 : ∀ a, lp1 a ≠ 0) (hne2 : ∀ a, lp2 a ≠ 0) {g1 g2 : ℤ} (hg1 : g1 = 1 ∨ g1 = -1)
-    (hg2 : g2 = 1 ∨ g2 = -1)
-    (hst1 : StOk (companionAt B' o1) (fun a => g1 * (if 0 < lp1 a then 1 else -1)))
-    (hst2 : StOk (companionAt B' o2) (fun a => g2 * (if 0 < lp2 a then 1 else -1)))
-    (hz1 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o1) z1 v = lp1 ⬝ᵥ v)
-    (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lp2 ⬝ᵥ v) :
-    SameOr B' o1 o2 :=
-  select_unique_cls hskew hup hconn hwild sd hF i0 hB' hw hL1 hL2 hκ1 hκ2 hlp1 hlp2 heig1 heig2
-    hne1 hne2 hg1 hg2 hst1 hst2 hz1 hz2
 
 end QuiverMutation

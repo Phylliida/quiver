@@ -1,7 +1,6 @@
 import QuiverMutation.SelectExists
 import QuiverMutation.SignStable
 import QuiverMutation.AxisFactsProof
-import QuiverMutation.PerronCT
 
 /-!
 # Theorem `select`, the `λ₋` side (writeup `sec:select`)
@@ -20,8 +19,8 @@ The `λ₋` test uses `λ₋ = κ ℓ⁻ ∘ L`, a left eigenvector of `c_U` for
   `c_U z = ρ z`;
 * uniqueness (`select_unique_minus_cls`) and the Perron rule (`perronNO_minus_cls`).
 
-No derived or cluster category is used (axiom-removal milestone M-A6); the versions with a derived
-model `D` and a cluster model `C` keep their statements and call the class-level ones.
+No derived or cluster category is used (axiom-removal milestone M-A6); the former versions with a
+cluster model `C` are archived in `lean/old/ObjectLevel.lean` (M-A8).
 -/
 
 namespace QuiverMutation
@@ -58,10 +57,10 @@ theorem frame_zpow {B0 U L : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
       rwa [cartan_eq_companion_add hskew hup]
     have hdetL := det_isUnit_of_gram (companion_isUnitri B0) hU hgramL
     have hΨΨi : coxPow (companion_isUnitri B0) k * coxPow (companion_isUnitri B0) (-k) = 1 := by
-      rw [coxPow_mul_coxPow, add_neg_cancel]; simp [coxPow]
+      rw [coxPow_mul_coxPow', add_neg_cancel]; simp [coxPow]
     have hc : coxeter B0 * coxPow (companion_isUnitri B0) k =
         coxPow (companion_isUnitri B0) k * coxeter B0 := by
-      rw [← coxPow_one_eq hskew hup, coxPow_mul_coxPow, coxPow_mul_coxPow, add_comm]
+      rw [← coxPow_one_eq hskew hup, coxPow_mul_coxPow', coxPow_mul_coxPow', add_comm]
     set P := coxPow (companion_isUnitri B0) k * L with hPdef
     set Pinv := L⁻¹ * coxPow (companion_isUnitri B0) (-k)
     have hPP : P * Pinv = 1 := by
@@ -360,7 +359,7 @@ theorem select_pass_minus_cls (hskew : IsSkew B0) (hup : UpperLabelled B0)
     rw [bil_mulVec_mulVec, coxPow_preserves]
   have hΨ : coxPow (companion_isUnitri B0) (-(m : ℤ)) * coxPow (companion_isUnitri B0) (m : ℤ) =
       1 := by
-    rw [coxPow_mul_coxPow, neg_add_cancel]; simp [coxPow]
+    rw [coxPow_mul_coxPow', neg_add_cancel]; simp [coxPow]
   have hgg : g' * g' = 1 := by rcases hg' with h | h <;> rw [h] <;> norm_num
   have hdseed : ∀ a, d a = g' • (coxPow (companion_isUnitri B0) (m : ℤ) *ᵥ dvec B0 ks (ℓ a)) := by
     intro a
@@ -504,41 +503,6 @@ lemma eventual_sign_minus (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : 
       (Nonneg (coxPow (companion_isUnitri B0) (-(k : ℤ)) *ᵥ w a) ↔ 0 < ev (qF sd) (w a)) :=
   eventual_sign_minus_cls hskew hup hconn hwild sd i0 w hqne
 
--- `D` and `C` are not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-include D in
-/-- **Theorem `select`**, `λ₋` side, passing implies one-signed, with a cluster category `C` for `D`
-(not used any more: the proof is `select_pass_minus_cls`). -/
-theorem select_pass_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
-    {o : Equiv.Perm (Fin n)} {L : Mat n} (hL : IsTransport B0 (companionAt B' o) L) {κ : ℝ}
-    (hκ : κ ≠ 0) {lm : Fin n → ℝ}
-    (hlm : ∀ v : Fin n → ℝ, lm ⬝ᵥ v = κ * (ellM sd ⬝ᵥ (toReal L *ᵥ v)))
-    (hne : ∀ a, lm a ≠ 0) {g : ℤ} (hg : g = 1 ∨ g = -1)
-    (hst : StOk (companionAt B' o) (fun a => g * (if 0 < lm a then 1 else -1)))
-    {z : Fin n → ℝ} (hz : ∀ v : Fin n → ℝ, chiR (companionAt B' o) z v = lm ⬝ᵥ v) :
-    ∀ a, 0 < (g : ℝ) * z a :=
-  select_pass_minus_cls hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hL hκ hlm
-    hne hg hst hz
-
-end DerivedModel
-
-namespace DerivedModel
-
-variable {B0 : Mat n} {D : DerivedModel B0}
-
--- `C` and `i0` are not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **Theorem `select`**, `λ₋` side, existence, with a cluster model (not used any more:
-`select_exists_minus_cls`). -/
-theorem select_exists_minus (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (i0 : Fin n) {B' : Mat n}
-    {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B') :
-    ∃ (o : Equiv.Perm (Fin n)) (L : Mat n), InLambda B' o ∧ IsTransport B0 (companionAt B' o) L ∧
-      (∀ a, ev (qF sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (qF sd) (L *ᵥ simple a) then 1 else -1) :=
-  select_exists_minus_cls hskew hup hconn hwild sd hks
-
 end DerivedModel
 
 /-- **Theorem `select`**(a), `λ₋` side, uniqueness (class level; no derived or cluster category):
@@ -581,34 +545,6 @@ theorem select_unique_minus_cls {m : ℕ} {B0 B' : Mat (m + 1)} (hskew : IsSkew 
   rw [hc]; funext x; simp only [Pi.smul_apply, smul_eq_mul]
   rw [show c * (g2 : ℝ) * ((g2 : ℝ) * z2 (o2.symm x)) = c * ((g2 : ℝ) * g2) * z2 (o2.symm x) by
     ring, hgg2, mul_one]
-
--- `D` and `C` are not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **Theorem `select`**(a), `λ₋` side, uniqueness, with a cluster category `C` for `D` (not used
-any more: the proof is `select_unique_minus_cls`). -/
-theorem select_unique_minus {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0)
-    (C : D.ClusterModel) (hskew : IsSkew B0)
-    (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0)
-    (i0 : Fin (m + 1)) (hB' : IsSkew B') {o1 o2 : Equiv.Perm (Fin (m + 1))}
-    (hw : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin (m + 1)), IsChordlessCycle B' w → wind B' o1 w = wind B' o2 w)
-    {L1 L2 : Mat (m + 1)} (hL1 : IsTransport B0 (companionAt B' o1) L1)
-    (hL2 : IsTransport B0 (companionAt B' o2) L2) {κ1 κ2 : ℝ} (hκ1 : κ1 ≠ 0) (hκ2 : κ2 ≠ 0)
-    {lm1 lm2 z1 z2 : Fin (m + 1) → ℝ}
-    (hlm1 : ∀ v : Fin (m + 1) → ℝ, lm1 ⬝ᵥ v = κ1 * (ellM sd ⬝ᵥ (toReal L1 *ᵥ v)))
-    (hlm2 : ∀ v : Fin (m + 1) → ℝ, lm2 ⬝ᵥ v = κ2 * (ellM sd ⬝ᵥ (toReal L2 *ᵥ v)))
-    (heig1 : ∀ v : Fin (m + 1) → ℝ, lm1 ⬝ᵥ (toReal (reflProd (companionAt B' o1 +
-      (companionAt B' o1)ᵀ) simple) *ᵥ v) = sd.ρ⁻¹ * (lm1 ⬝ᵥ v))
-    (heig2 : ∀ v : Fin (m + 1) → ℝ, lm2 ⬝ᵥ (toReal (reflProd (companionAt B' o2 +
-      (companionAt B' o2)ᵀ) simple) *ᵥ v) = sd.ρ⁻¹ * (lm2 ⬝ᵥ v))
-    (hne1 : ∀ a, lm1 a ≠ 0) (hne2 : ∀ a, lm2 a ≠ 0) {g1 g2 : ℤ} (hg1 : g1 = 1 ∨ g1 = -1)
-    (hg2 : g2 = 1 ∨ g2 = -1)
-    (hst1 : StOk (companionAt B' o1) (fun a => g1 * (if 0 < lm1 a then 1 else -1)))
-    (hst2 : StOk (companionAt B' o2) (fun a => g2 * (if 0 < lm2 a then 1 else -1)))
-    (hz1 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o1) z1 v = lm1 ⬝ᵥ v)
-    (hz2 : ∀ v : Fin (m + 1) → ℝ, chiR (companionAt B' o2) z2 v = lm2 ⬝ᵥ v) :
-    SameOr B' o1 o2 :=
-  select_unique_minus_cls hskew hup hconn hwild sd (axisFacts hskew hup hconn hwild sd) i0 hB' hw
-    hL1 hL2 hκ1 hκ2 hlm1 hlm2 heig1 heig2 hne1 hne2 hg1 hg2 hst1 hst2 hz1 hz2
 
 /-- **Corollary `perronNO`**, `λ₋` side. Let `B'` be in the mutation class of a connected wild
 acyclic `B⁰`, `o₀ ∈ Λ(B')`, and `z₀ ≠ 0` a Perron vector of `o₀` for `ρ⁻¹`. Then `z₀` has no zero
@@ -693,22 +629,6 @@ theorem perronNO_minus_cls {m : ℕ} {B0 B' : Mat (m + 1)}
     · exact h
   refine ⟨hnz, o, L, hΛ, hL, hne, hst, fun v w hvw => ?_⟩
   exact perron_rule hB' hw hρ hz0 hnz hline' hzvpos hvw
-
--- `D` and `C` are not used any more; the statement is kept for its users.
-set_option linter.unusedVariables false in
-/-- **Corollary `perronNO`**, `λ₋` side, with a cluster model (not used any more:
-`perronNO_minus_cls`). -/
-theorem perronNO_minus {m : ℕ} {B0 B' : Mat (m + 1)} (D : DerivedModel B0) (C : D.ClusterModel)
-    (hskew : IsSkew B0) (hup : UpperLabelled B0) (hconn : IsConnected B0) (hwild : IsWild B0)
-    (sd : SpectralData B0) (i0 : Fin (m + 1)) (hB' : IsSkew B') {ks : List (Fin (m + 1))}
-    {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks B0 = relabel π B')
-    {o0 : Equiv.Perm (Fin (m + 1))} (ho0 : InLambda B' o0) {z0 : Fin (m + 1) → ℝ}
-    (hz0 : IsPerronVec B' o0 sd.ρ⁻¹ z0) (hz0ne : z0 ≠ 0) :
-    (∀ x, z0 x ≠ 0) ∧ ∃ (o : Equiv.Perm (Fin (m + 1))) (L : Mat (m + 1)), InLambda B' o ∧
-      IsTransport B0 (companionAt B' o) L ∧ (∀ a, ev (qF sd) (L *ᵥ simple a) ≠ 0) ∧
-      StOk (companionAt B' o) (fun a => if 0 < ev (qF sd) (L *ᵥ simple a) then 1 else -1) ∧
-      ∀ v w, B' v w ≠ 0 → ((opos o0 v < opos o0 w ↔ opos o v < opos o w) ↔ 0 < z0 v * z0 w) :=
-  perronNO_minus_cls hskew hup hconn hwild sd i0 hB' hks ho0 hz0 hz0ne
 
 -- `i0` is not used any more; the statement is kept for its users.
 set_option linter.unusedVariables false in

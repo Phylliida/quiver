@@ -4,6 +4,8 @@ Status: **P** proved (from the axioms listed), **A** axiom (literature), **C** a
 removed), **S** stated only, **—** not started. Labels are the LaTeX labels of
 `../writeup/acyclicity.tex`.
 
+**Summary (2026-11-20, zero axioms).** The library uses no axioms beyond Lean's standard ones (`propext`, `Classical.choice`, `Quot.sound`): `speyerThomas` is a theorem (`ST/`), and axiom-removal route U0 (sections M-A1–M-A8 at the end of this file) reproved Theorem B, Lemma `tau-shift`, the selection theorems and Theorem `chain` at the level of classes, after which `fuKeller_gvec_mutation` and `clusterModel_exists` had no user and were taken out of the library. Their files and the cluster-category layer are archived, not built, in `lean/old/`. Every **P** below is now relative to no axiom; the older summaries are kept as history.
+
 **Summary (2026-11-14, three axioms).** `calderoKeller` is removed (Corollary `class` is the Caldero–Keller theorem itself: cited, not formalized), and `hom_path` left the cluster axiom (Theorem M is formalized in its axiom-free arrow version `tu_arrow`; the Hom version is no longer a reported result). **Axioms: `speyerThomas`, `fuKeller_gvec_mutation`, `clusterModel_exists`.** Research note: removing the last two needs either a combinatorial re-rooting/d-vector sign theory (the Φ-shift route via Speyer–Thomas fails, see journal) or another published sign-coherence statement (Nakanishi–Zelevinsky's duality needs sign-coherence at all roots, e.g. Derksen–Weyman–Zelevinsky).
 
 **Summary (2026-11-14, audit of `clusterModel_exists`).** The axiom now asserts much less. Theorem B is proved without a derived model (`TF.theoremB`; the cluster category enters only through Proposition `signstable`), Theorem M (Hom version) uses only `hom_path`, and selection/chain no longer use Kac or de la Peña–Takane: they use proved facts (`AxisFacts`) and `perron_regular_ct`, from the new theorem `dvec_isRealRoot` (the dual basis of the `c`-vectors consists of real roots, `DualRoots.lean`). Twelve derived-category fields moved to `DerivedModel.Extra` (not asserted by any axiom), `hom_self` and `tauC_surj` were deleted, `cls_inj` is a theorem from the new verbatim field `mod_rigid_inj` [Crawley-Boevey, Lectures §3 (3)], and `T_cls_inj`, `T_ne_sh` are proved redundant (`FieldRedundancy.lean`). `AXIOMS.md` has a per-field audit table (source, on hand or not, verbatim/redundant/standard).
@@ -429,3 +431,52 @@ any more** (the axiom is its own only user). Cumulative new Comb lines M-A1–M-
   `sign_at_prefix`) and `SelectExists.DerivedModel.stable_C_plus`. All 18 users of
   `fuKeller_gvec_mutation` take a `ClusterModel` argument and none is used by a reported theorem.
 * Full `lake build` passes (8509 jobs, EXIT 0; no new warnings in `ChainCore`, `ChainFull`, `Comb/`).
+
+## Axiom removal, route U0: M-A8 removal and documentation (2026-11-20)
+Blueprint `docs/axiom-removal/BLUEPRINT.md` §5 (M-A8); journal `docs/axiom-removal/M-A8-journal.md`.
+**The library has no axioms beyond `propext`, `Classical.choice`, `Quot.sound`.** By user decision
+nothing was deleted: the object layer and the two axiom files were moved with `git mv` to `lean/old/`,
+outside the lakefile glob, so they are no longer built.
+* Re-pointed leftovers (surviving code used axiom-free lemmas of the object layer): `coxPow_mul_coxPow`
+  -> `coxPow_mul_coxPow'` (PrefixFrame, SelectPass, SelectExists, SelectMinus); `coxPow_natCast_eq` ->
+  new `coxPow_natCast_eq'` (`Comb/TauShift.lean`; SelectPass, SelectExists); `srcPrefix_inv` ->
+  `srcPrefix_inv'` (PrefixFrame, CoxConj, SlopeRef, FlipMoves); `rotKey`, `rotKey_injective`,
+  `upper_of_key`, `upper_rot`, `source_rot`, `seedOf_relabel`, `exchange_of_relabel`,
+  `companion_eq_sub` -> the `Comb/RerootA.lean` primes (CoxConj, PrefixFrame, FlipMoves, Arbor,
+  ChainCore); `CoxConj.rotPerm := Tuple.sort (rotKey' j)`.
+* Extracted to `lean/old/ObjectLevel.lean` (838 lines; checked to compile against the library and
+  the object layer before the move): the 21 declarations whose statements mention a cluster model
+  or its objects, none used: `SignStable.DerivedModel.signstable_of_cluster`;
+  `SelectPass.DerivedModel.select_pass`, `select_unique`; `SelectExists.DerivedModel.{stable_C_plus,
+  signstable_plus, select_exists, select_exists_lambda}`, `perronNO`;
+  `SelectMinus.DerivedModel.{select_pass_minus, select_exists_minus}`, `select_unique_minus`,
+  `perronNO_minus`; `PrefixFrame.DerivedModel.prefix_coord_nonneg`; `ChainCore.DerivedModel.{deep_ratio,
+  prefix_sign, pF_liftP, sign_at_prefix, chain_sub, shift_ctOf, chain_sup, chain_minus}`. Lines:
+  SignStable 144 -> 130, SelectPass 671 -> 625, SelectExists 438 -> 363, SelectMinus 737 -> 657,
+  PrefixFrame 345 -> 251, ChainCore 1852 -> 1439.
+* Imports: CoxConj `PrefixRoot` -> `Comb.RerootA` + `Transjective` (keeps its non-object closure);
+  SignStable drops `ClusterCat`; SelectPass drops `ClusterIndex`, `PerronCT`; SelectExists
+  `ClusterStab` -> `Comb.TauShift`; SelectMinus, ChainCore drop `PerronCT`; `QuiverMutation.lean`
+  drops the 9 object-layer imports.
+* Moved (`git mv`, 1915 lines): `ClusterCat`, `ClusterMut`, `ClusterIndex`, `ClusterRound`,
+  `ClusterStab`, `PerronCT`, `PrefixRoot`, `FKChain` -> `lean/old/`, `Axioms/FuKeller` ->
+  `lean/old/Axioms/`. Kept: `Derived.lean` (`DerivedModel`, in statements of internal lemmas),
+  `Transjective.lean`, `FuKeller.lean` (`dvec`), `FieldRedundancy.lean`, `FK/*` (Phase I record:
+  `FK.fuKeller_gvec_mutation_of_SC`).
+* `Tests/Axioms.lean`: moved names replaced by the class-level ones (`select_pass_cls`, …,
+  `dual_at_prefix`, `deep_ratio_cls`, `chain_*_cls`, `dvec_sign`, `perron_regClass`); the
+  object-only lines dropped; headline theorems added (`speyerThomas`, `decideSimpleC_iff`,
+  `tauShift_of_tclassSep`, `UserImpl.yes`/`no`/`no_best_class`, `AdjDescent.adj_descent_correct`,
+  `FK.fuKeller_gvec_mutation_of_SC`); imports cover all 177 modules; new checks `#check_no_axioms`
+  (no `axiom` constant in a `QuiverMutation.*` module, and the union of `collectAxioms` over all
+  7396 of its constants is the standard three) and a source scan (no line under `QuiverMutation/`
+  starts with `axiom`). Result: all 137 `#print axioms` lines standard (136 the three axioms,
+  `B33_mutationAcyclic'` only `propext`, `Quot.sound`).
+* Docstrings: no line under `QuiverMutation/` starts with "axiom" (Literature.lean rewrapped);
+  stale axiom claims fixed in `Axioms/Literature`, `UserImpl/No`, `Derived`, `FieldRedundancy`,
+  `FuKeller`, `NegPattern`, `FK/{Defs,Main,Transition}`, `Discharged` (title) and the module docs of
+  SelectPass, SelectExists, SelectMinus, ChainCore.
+* Docs: `AXIOMS.md` (zero axioms; the `lean/old/` table), `README.md`, BLUEPRINT status note, writeup
+  status rows (Lemmas `tau-shift`, `dual`, Theorems B, `select`, `chain`), "What decidability rests on",
+  the final-remarks bullet; PDF rebuilt (50 pp, no overfull boxes, as before).
+* Full `lake build` passes (8500 jobs = 8509 - 9 moved modules, EXIT 0; warnings only fewer).

@@ -4,13 +4,13 @@ import QuiverMutation.Perron
 /-!
 # Two fields of `DerivedModel` are consequences of the others
 
-For `B` as in `clusterModel_exists` (skew, upper labelled, connected, wild), the fields `T_cls_inj`
+For `B` skew, upper labelled, connected and wild (as in the former axiom `clusterModel_exists`), the fields `T_cls_inj`
 (distinct transjective objects have distinct classes) and `T_ne_sh` (no preprojective object is a
 shifted preinjective one) follow from `cls_tau` and `cls_P` alone (`[τ^m P_i] = Φ^m [P_i]`):
 * `T_cls_inj`: the classes `Φ^m [P_i]` are pairwise distinct (`tclass_inj`, no axioms);
 * `T_ne_sh`: `p = -ℓ⁺` is positive on every `Φ^m [P_i]` (`pF_tclass_pos`), so `Φ^x [P_i] ≠
   -Φ^y [P_j]`.
-So these fields add nothing to the axiom: a model satisfying the other fields satisfies them. They
+So these fields add nothing: a model satisfying the other fields satisfies them. They
 stay fields because the files using them precede `GenPSet.lean` in the import order.
 -/
 

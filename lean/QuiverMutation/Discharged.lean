@@ -5,7 +5,7 @@ import QuiverMutation.ReflClass
 import QuiverMutation.TheoremBT2
 
 /-!
-# Results that use the remaining literature axioms
+# Results that used the former literature axioms
 
 Every theorem reported as a result takes no unproven hypothesis: a derived model, a cluster model or
 the Caldero–Keller statement enters only through an explicit axiom, so `#print axioms` shows it.

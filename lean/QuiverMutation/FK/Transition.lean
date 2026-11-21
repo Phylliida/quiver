@@ -19,7 +19,7 @@ At a skew root `R` with `SCBoth R` (sign-coherence at every root of the mutation
   `fuKeller_gvec_mutation`; `backFrom_neg_round_of_scMutAcyclic` takes `SCMutAcyclic` instead.
 
 `backFrom` and `gMut` below are the FK copies (`FK/Defs.lean`), not `QuiverMutation.backFrom`
-(`FKChain.lean`, not imported) and `QuiverMutation.gMut` (`Axioms/FuKeller.lean`, not imported).
+(`FKChain.lean`) and `QuiverMutation.gMut` (`Axioms/FuKeller.lean`), both archived in `lean/old/`.
 
 [NZ] T. Nakanishi, A. Zelevinsky, *On tropical dualities in cluster algebras*, arXiv:1101.3736.
 [FZ IV] S. Fomin, A. Zelevinsky, *Cluster algebras IV: coefficients*, arXiv:math/0602259.

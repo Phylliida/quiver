@@ -285,7 +285,7 @@ lemma isAcyclic_cutFlip {A : Mat n} (hA : IsSkew A) {S : Fin n → Bool} (hS : P
       apply Fin.ext
       split_ifs at h <;> omega
     exact σ.symm.injective this
-  refine ⟨Tuple.sort key, upper_of_key key hinj fun v w hvw => ?_⟩
+  refine ⟨Tuple.sort key, upper_of_key' key hinj fun v w hvw => ?_⟩
   simp only [key] at hvw
   have hv := (σ.symm v).isLt; have hw := (σ.symm w).isLt
   cases hSv : S v <;> cases hSw : S w <;> simp only [hSv, hSw, if_true, Bool.false_eq_true,
@@ -371,7 +371,7 @@ theorem coxPoly_move {A A' : Mat n} (hA : IsSkew A) (hmove : Move A A')
       split_ifs at h <;> omega
     exact σ.symm.injective this
   set τ := Tuple.sort key with hτ
-  have hup0 : UpperLabelled (relabel τ A) := upper_of_key key hinj fun v w hvw => by
+  have hup0 : UpperLabelled (relabel τ A) := upper_of_key' key hinj fun v w hvw => by
     simp only [key] at hvw
     have hv := (σ.symm v).isLt; have hw := (σ.symm w).isLt
     cases hSv : S v <;> cases hSw : S w <;> simp only [hSv, hSw, if_true, Bool.false_eq_true,
@@ -394,7 +394,7 @@ theorem coxPoly_move {A A' : Mat n} (hA : IsSkew A) (hmove : Move A A')
     have := (σ.symm (τ a)).isLt
     cases S (τ a) <;> simp <;> omega
   have hflip : (seedOf (relabel τ A) (srcPrefix n k)).B = relabel τ (cutFlip S A) := by
-    rw [(srcPrefix_inv hskew0 hup0 k hkn).1]
+    rw [(srcPrefix_inv' hskew0 hup0 k hkn).1]
     funext i j
     simp only [relabel_apply, cutFlip, flipSign]
     have hi := hSτ i; have hj := hSτ j
@@ -407,7 +407,7 @@ theorem coxPoly_move {A A' : Mat n} (hA : IsSkew A) (hmove : Move A A')
     · have hi' : S (τ i) = false := by simpa [hik] using hi
       have hj' : S (τ j) = false := by simpa [hjk] using hj
       rw [if_neg hik, if_neg hjk, if_pos (by rw [hi', hj'])]; ring
-  have hup1 := upper_rot hskew0 hup0 hkn
+  have hup1 := upper_rot' hskew0 hup0 hkn
   have hskew1 : IsSkew (relabel (rotPerm k) (seedOf (relabel τ A) (srcPrefix n k)).B) :=
     fun i j => by
       simp only [relabel_apply, seedOf_B]; exact mutateSeq_isSkew _ hskew0 _ _

@@ -6,11 +6,12 @@ import QuiverMutation.ST.Main
 /-!
 # Axioms: results from the literature
 
-**This file no longer contains axioms.** Its former axiom `speyerThomas` is now a theorem, proved in
-`ST/Main.lean`; the remaining literature axioms of the project are in `Axioms/FuKeller.lean` and
-`ClusterCat.lean`, and are not used by the decidability theorems.
+**This file no longer contains axioms**, and since 2026-11-20 neither does the library. Its former
+literature axiom `speyerThomas` is now a theorem, proved in `ST/Main.lean`. The project's last two
+literature axioms, `fuKeller_gvec_mutation` and `clusterModel_exists`, were removed on 2026-11-20;
+their files are archived, not built, in `lean/old/` (`AXIOMS.md`).
 
-Each axiom is a published theorem, stated about the concrete objects of `Basic`, `Seeds` and
+Each former axiom was a published theorem, stated about the concrete objects of `Basic`, `Seeds` and
 `Roots` (integer matrices, matrix mutation, the orbit of the simple vectors under simple
 reflections). No opaque types are introduced, so every axiom is an ordinary statement about
 integer matrices and can be compared with the source line by line. See `AXIOMS.md`.
@@ -21,8 +22,8 @@ The conventions were checked in two ways:
 * numerically: `Tests/Sanity.lean` checks the "only if" half of [ST, Thm 1.4] (and
   `realRoot_nonneg_or_nonpos` on the `c`-vectors) on 1750 random seeds of 9 quivers of ranks 2–5.
 
-The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` ([ST, Thm 7.2]; Nakanishi–Zelevinsky) is not an
-axiom: it is derived in `NZ.lean` from `speyerThomas` below.
+The exchange-matrix formula `B^t = C_tᵀ B⁰ C_t` ([ST, Thm 7.2]; Nakanishi–Zelevinsky) was never
+assumed either: it is derived in `NZ.lean` from `speyerThomas` below.
 -/
 
 namespace QuiverMutation

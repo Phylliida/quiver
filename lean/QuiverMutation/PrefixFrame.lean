@@ -188,18 +188,18 @@ theorem moveInv_prefix {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0)
     set R := (seedOf B0 (srcPrefix n j)).B
     set γ : Fin n → Vec n := fun c i => Γ i c with hγ
     have hsrc : srcPrefix n (j + 1) = srcPrefix n j ++ [k] := srcPrefix_succ hjn
-    have hRk : ∀ c, 0 ≤ R k c := source_rot hskew hup hjn
+    have hRk : ∀ c, 0 ≤ R k c := source_rot' hskew hup hjn
     have hΓ' : (seedOf B0 (srcPrefix n (j + 1))).C = Γ * (1 + rowE 1 k R) := by
       rw [hsrc, seedOf_append_singleton]
       exact mutate_C_eq_mul _ k (Or.inl rfl) (fun i => by
-        rw [one_mul]; exact (srcPrefix_inv hskew hup j hjn.le).2.1 i k (le_refl j))
-    have hgram : Γᵀ * companion B0 * Γ = euP R (rotKey j) := prefix_gram hskew hup j hjn.le
+        rw [one_mul]; exact (srcPrefix_inv' hskew hup j hjn.le).2.1 i k (le_refl j))
+    have hgram : Γᵀ * companion B0 * Γ = euP R (rotKey' j) := prefix_gram hskew hup j hjn.le
     have hbil : ∀ c, c ≠ k → bil (cartan B0) (γ k) (γ c) = -R k c := by
       intro c hc
       rw [bil_cartan hskew hup, bil_entry, bil_entry, hgram]
-      have hkc : rotKey j k < rotKey j c := by
+      have hkc : rotKey' j k < rotKey' j c := by
         have : (c : ℕ) ≠ j := fun h => hc (Fin.ext h)
-        simp only [rotKey, k, lt_irrefl, if_false]; split_ifs <;> omega
+        simp only [rotKey', k, lt_irrefl, if_false]; split_ifs <;> omega
       simp only [euP, if_neg (Ne.symm hc), if_pos hkc, if_neg hc, if_neg (not_lt.2 hkc.le),
         add_zero]
     have heq : (fun c i => (seedOf B0 (srcPrefix n (j + 1))).C i c) =
@@ -231,14 +231,14 @@ lemma prefix_coord {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j 
     (β : Vec n) (b : Fin n) :
     bil (companion B0) (fun i => dualBasis B0 (srcPrefix n j) i b) β =
       if (b : ℕ) < j then (coxPow (companion_isUnitri B0) (-1) *ᵥ β) b else β b := by
-  have hdual := (srcPrefix_inv hskew hup j hj).2.2
+  have hdual := (srcPrefix_inv' hskew hup j hj).2.2
   split_ifs with hb
   · have hcol : (fun i => dualBasis B0 (srcPrefix n j) i b) = coxeter B0 *ᵥ projClass B0 b := by
       rw [coxeter_projClass hskew hup]
       funext i; simp only [hdual, hb, if_true, Pi.neg_apply, mulVec, dotProduct, simple,
         Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ]
     have hΦ : coxeter B0 *ᵥ (coxPow (companion_isUnitri B0) (-1) *ᵥ β) = β := by
-      rw [← coxPow_one_eq hskew hup, mulVec_mulVec, coxPow_mul_coxPow]; simp [coxPow]
+      rw [← coxPow_one_eq hskew hup, mulVec_mulVec, coxPow_mul_coxPow']; simp [coxPow]
     rw [hcol]
     conv_lhs => rw [← hΦ]
     rw [bil_mulVec_mulVec, ← coxPow_one_eq hskew hup, coxPow_preserves, bil_projClass]
@@ -247,99 +247,5 @@ lemma prefix_coord {B0 : Mat n} (hskew : IsSkew B0) (hup : UpperLabelled B0) {j 
         simple, Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
         if_true]
     rw [hcol, bil_projClass]
-
-namespace DerivedModel
-
-variable {B0 : Mat n} {D : DerivedModel B0}
-
-/-- **Chamber of the slice `Σ_j`.** Let `u` lie in the window of `Σ_j`: every `u(P_b) < u`,
-`u(τP_b) < u` exactly for `b < j`, and `u(τ²P_b) > u`. Then every real root with `φ_u > 0` has
-nonnegative `Σ_j`-coordinates. -/
-theorem prefix_coord_nonneg (C : D.ClusterModel) (hskew : IsSkew B0) (hup : UpperLabelled B0)
-    (hconn : IsConnected B0) (hwild : IsWild B0) (sd : SpectralData B0) (hF : AxisFacts sd)
-    (i0 : Fin n) {j : ℕ}
-    (hj : j ≤ n) {u : ℝ} (hu : 0 < u)
-    (hsec : ∀ x : ℤ × Fin n, D.uT sd x < u ↔ x.1 ≤ (if (x.2 : ℕ) < j then 1 else 0))
-    {β : Vec n} (hβ : IsRealRoot (cartan B0) β) (hpos : 0 < ev (phiU sd u) β) (b : Fin n) :
-    0 ≤ bil (companion B0) (fun i => dualBasis B0 (srcPrefix n j) i b) β := by
-  rw [prefix_coord hskew hup hj]
-  have hΦinv : ∀ (m : ℤ) (a : Fin n), coxPow (companion_isUnitri B0) (-1) *ᵥ tclass B0 m a =
-      tclass B0 (m - 1) a := fun m a => by rw [coxPow_mulVec_tclass]; ring_nf
-  have hmod : ∀ (m : ℤ) (a : Fin n), m ≤ 0 → Nonneg (tclass B0 m a) := fun m a hm => by
-    have := D.cls_mod_nonneg _ (D.tobj_isMod (x := (m, a)) hm)
-    rwa [D.cls_tobj hskew hup] at this
-  have h0 : ∀ a c : Fin n, c < a → tclass B0 0 a c = 0 := fun a c hca => by
-    have e : tclass B0 0 a = projClass B0 a := by unfold tclass; simp [coxPow]
-    rw [e]
-    simp only [projClass, mulVec, dotProduct, transpose_apply, simple, Pi.single_apply, mul_ite,
-      mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-    exact companionInv_lower B0 hca
-  have h1 : ∀ a c : Fin n, a < c → tclass B0 1 a c = 0 := fun a c hac => by
-    have : tclass B0 1 a = coxeter B0 *ᵥ projClass B0 a := by
-      simp only [tclass]; rw [coxPow_one_eq hskew hup]
-    rw [this, coxeter_projClass hskew hup]
-    simp only [Pi.neg_apply, mulVec, dotProduct, simple, Pi.single_apply, mul_ite, mul_one,
-      mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, neg_eq_zero]
-    exact companionInv_lower B0 hac
-  rcases hF.split hskew hβ with ⟨x, rfl⟩ | ⟨x, rfl⟩ | ⟨hnn, hT1, hT2, hp, hq⟩ | ⟨-, -, -, hp, hq⟩
-  · -- a transjective class below the section
-    rw [← D.cls_tobj hskew hup x] at hpos ⊢
-    rw [D.ev_phiU_tobj hskew hup] at hpos
-    have hux : D.uT sd x < u := by nlinarith [D.qv_tobj_pos sd hskew hup x]
-    have hx := (hsec x).1 hux
-    rw [D.cls_tobj hskew hup]
-    split_ifs with hb
-    · rw [hΦinv]; exact hmod _ _ (by split_ifs at hx <;> omega) b
-    · by_cases hx0 : x.1 ≤ 0
-      · exact hmod _ _ hx0 b
-      · have hx1 : x.1 = 1 := by split_ifs at hx <;> omega
-        have hx2 : (x.2 : ℕ) < j := by by_contra hc; rw [if_neg hc] at hx; omega
-        have hlt : x.2 < b := Fin.lt_def.2 (by omega)
-        have : x = (1, x.2) := Prod.ext hx1 rfl
-        rw [this, h1 _ _ hlt]
-  · -- minus a transjective class above the section
-    rw [← D.cls_tobj hskew hup x] at hpos ⊢
-    rw [ev_neg, D.ev_phiU_tobj hskew hup] at hpos
-    have hux : u < D.uT sd x := by nlinarith [D.qv_tobj_pos sd hskew hup x]
-    have hx : ¬ x.1 ≤ (if (x.2 : ℕ) < j then 1 else 0) := fun h => by
-      have := (hsec x).2 h; linarith
-    push Not at hx
-    rw [D.cls_tobj hskew hup]
-    split_ifs with hb
-    · rw [mulVec_neg, hΦinv, Pi.neg_apply, neg_nonneg]
-      by_cases hx2 : 2 ≤ x.1
-      · exact D.tclass_nonpos hskew hup (by omega) x.2 b
-      · have hx1 : x.1 = 1 := by split_ifs at hx <;> omega
-        have hxj : ¬ (x.2 : ℕ) < j := by intro h; rw [if_pos h] at hx; omega
-        rw [show x.1 - 1 = 0 by omega, h0 _ _ (Fin.lt_def.2 (by omega))]
-    · rw [Pi.neg_apply, neg_nonneg]
-      exact D.tclass_nonpos hskew hup (by split_ifs at hx <;> omega) x.2 b
-  · -- a real root outside `±T` with `p < 0 < q`: `β ≥ 0` and `Φ⁻¹β ≥ 0`
-    split_ifs with hb
-    · set γ := coxPow (companion_isUnitri B0) (-1) *ᵥ β
-      have hγ : IsRealRoot (cartan B0) γ := by
-        have hW : IsW (cartan B0) (coxPow (companion_isUnitri B0) (-1)) := by
-          rw [cartan_eq_companion_add hskew hup]; exact isW_coxPow (companion_isUnitri B0) (-1)
-        exact hW.isRealRoot hβ
-      have hβγ : β = coxPow (companion_isUnitri B0) 1 *ᵥ γ := by
-        simp only [γ, mulVec_mulVec, coxPow_mul_coxPow]; simp [coxPow]
-      rcases hF.split hskew hγ with ⟨x, hx⟩ | ⟨x, hx⟩ | ⟨hγn, -⟩ | ⟨-, -, -, -, hγq⟩
-      · exfalso; apply hT1 (x.1 + 1, x.2)
-        rw [hβγ, hx, coxPow_mulVec_tclass]; ring_nf
-      · exfalso; apply hT2 (x.1 + 1, x.2)
-        rw [hβγ, hx, mulVec_neg, coxPow_mulVec_tclass]; ring_nf
-      · exact hγn b
-      · exfalso
-        have := ev_qF_coxPow hskew hup sd (-1) β
-        have hρ : 0 < sd.ρ ^ (-(-1 : ℤ)) := by have := sd.one_lt; positivity
-        change ev (qF sd) γ = _ at this
-        nlinarith
-    · exact hnn b
-  · -- `q < 0 < p` contradicts `φ_u > 0`
-    exfalso
-    rw [ev_phiU] at hpos
-    nlinarith
-
-end DerivedModel
 
 end QuiverMutation
