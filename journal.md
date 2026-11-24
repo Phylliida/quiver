@@ -41,3 +41,7 @@
 - 13:59 memory updated with ICC/Thm 18.3.
 - 14:01 THEOREM 20.1: Z=∅ closed under R1 (Pair+ICC, any rule) via level induction on L_rL_s. COMPLETENESS §20.
 - 14:04 final addendum; preparing report.
+- 14:30 user: continue 1 more hour. Plan: probe (2,1) |Z|=3 cascades for special psi via V0's LP-itinerary method (does a (d) evader of Pair+TS+ICC exist for general psi?), then theory.
+- 14:39 cone_dfs: (3,3,3) cyclic (1,2) gives depth 101 (TS catches). Now (2,1) blocks.
+- 14:48 cone_dfs2 works: (3,3,3) cyclic gives Markov-type cascade (TS catches). Running (2,1) blocks.
+- 14:55 (2,1) cascades exist for special psi; Pair/ICC fire mid-cascade at centroid psi (not robustly verified). §21.

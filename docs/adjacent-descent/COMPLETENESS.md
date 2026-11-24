@@ -667,3 +667,33 @@ The same is true of Counterexample B. These loops are all `|Z| = 3` blocks caugh
 lost there. Still, Theorem 20.1 covers `Z = ∅` only for Salem or quadratic `ρ`. Removing (R1) would
 need control of the χ-automorphisms on the other real eigenvalue pairs `(μ, 1/μ)`, which `ψ` cannot
 see.
+
+## 21. Round 11: Vieta cascades also exist on `(2,1)` blocks, and Pair/ICC fire on them (numerical)
+
+`v0/cone_dfs2.py` runs a cone-splitting DFS over first-found runs of a rank-3 block with an *unknown*
+functional `ψ`. Every first-found decision is a linear sign condition on `ψ`, and the search follows
+feasible branches with the number of phases as the objective. Translation runs are capped at 12 steps,
+so that near-tie `α = 2` translations do not dominate.
+
+* **Cyclic (3,3,3), signature (1,2).** A Markov-type cascade with 13 phases in 16 steps; the pairings
+  run 3, 6, 15, 87, 1299, 112998, …. This reproduces V0's cascades, and TS catches it at step 0.
+* **Signature (2,1) blocks.** U entries tried: (3,3,−3), (2,2,−2), (2,2,−3), (2,3,−4), (3,−2,4),
+  (3,3,−1), (4,3,−2), (3,4,−5). All of them admit cascades of 12–16 phases in 18–26 steps, with
+  super-exponentially growing `α` (up to about 10²⁷) and heights down to about 10⁻⁴⁰. So
+  **regime (d) with `p = 2` is realized by special `ψ`.** TS cannot fire here, because `p = 2`.
+* **Rules along these cascades.** Replayed at the centroid `ψ` of the final cone:
+
+  | block | Pair fires at step | ICC fires at step |
+  |---|---|---|
+  | (2,2,−2) | 18 | 7 |
+  | (3,3,−3) | 3–7 | 9–13 |
+  | (3,4,−5) | 11 | 16 |
+
+  The firings come mid-cascade, well before the run's end.
+  * Caveat: the final cones are far too thin to sample at 80 digits. Random points in a cone fail to
+    replay the path, so it is not verified that the firing holds for *every* `ψ` in the cone, nor for
+    the limiting cascade functional.
+* **Reading.** Consistent with the limit-set picture of §3.2. On a `(2,1)` cascade, `ψ` takes both
+  signs on the limit set, so dihedral pairs with `D < 0` exist near `v`, and the cascade's own state
+  pairs seem to reach them. A proof would need: (i) existence of the witness among state pairs, and
+  (ii) exclusion of the tangent case (an exact algebraic condition).
