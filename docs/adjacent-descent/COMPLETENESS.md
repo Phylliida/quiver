@@ -345,6 +345,44 @@ every infinite run has `sup_t max_{a<b} |G_ab(t)| = ∞`.
 **Consequence for regime (d).** Theorem 3.1 obtained "semidefinite" from bounded `Z`-Gram data.
 Lemma 10.1 shows that the whole Gram is unbounded in every infinite run.
 
+## 11. Round 7: with Pair silent, admissibility is combinatorial
+
+**Lemma 11.1 (no stuck pairs).** Suppose Pair does not fire at a state and `ψ` is generic. Then a
+wiggle-adjacent pair `(a,b)` with `G_ab > 0` always has a decreasing move.
+
+*Proof.*
+* With `α = G_ab`, having no decreasing move means `αh_a ≥ 2h_b` and `αh_b ≥ 2h_a`. That forces
+  `α ≥ 2` and `t = h_b/h_a ∈ [2/α, α/2]`.
+* `α = 2` forces `t = 1`. Then `D = (h_a − h_b)² = 0`, and Pair fires.
+* For `α ≥ 3`, `[2/α, α/2] ⊂ [1/μ₊, μ₊]`, so `D ≤ 0`, and Pair fires. ∎
+
+**Consequences.**
+* While the rules are silent, first-found picks **the first wiggle-adjacent pair with `G > 0`**. Heights
+  only decide which of the two vectors moves, and whether the move overshoots. An overshoot leaves its
+  landing pair with `G = +α` (admissible); a non-overshoot leaves `G = −α`.
+* A stall with Pair silent means every wiggle-adjacent pair has `G ≤ 0`. That is "obtuse on the Hasse
+  diagram", and it can be strictly weaker than obtuse.
+* In the `Z = ∅` regime (late moves are all overshoots), every move leaves a positive pair at its
+  landing. After an `α = 1` move that pair may never be the first positive pair, since its move would
+  lower the total by `≈ L_m`. So a positive wiggle-adjacent pair must exist lexicographically before
+  it. Sustaining this is the combinatorial core of `Z = ∅`.
+
+## 12. The `(2,1)`, `|Z| = 3` case as a three-body system (setup for a proof)
+
+Take coordinates `z_i = a_i x̂' + w_i`, with `a_i = h_i/|x'|` and `w_i` in the `(1,1)` plane `ker ψ`.
+In the isotropic basis `(v, v')` of that plane, `w_i ≈ ε_i(e^{τ_i} v + e^{−τ_i} v')`. Then:
+* `A(z_i,z_j) ≈ 2ε_iε_j cosh(τ_i − τ_j) + a_ia_j`.
+* So a positive pairing needs the same **branch** `ε`. A move has `α = 2` only when
+  `|Δτ| ≈ |a_i − a_j|`, and `α ≥ 3` otherwise.
+* **Pair silent ⇔ `|log h_i − log h_j| > |τ_i − τ_j|`** (to first order) for every same-branch pair.
+* **A move `m` through `p`** reflects the position, `τ_m ↦ 2τ_p − τ_m`. An overshoot keeps the branch;
+  a non-overshoot flips it.
+* **Conservation law (§9):** `|Σ_cyc ε_iε_j sinh(τ_i − τ_j)·h_k| = const > 0`.
+* Of the three branches, two agree (pigeonhole).
+
+What is still needed: a potential showing that this three-body system cannot run forever with
+`log h → −∞` under the first-found order. *Open.*
+
 ## 5. Summary
 
 * **Proved:**
