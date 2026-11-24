@@ -124,3 +124,63 @@ or null. **Transversal case:** `x'` is spacelike, i.e. `Q*_M(ψ|_M) ≠ 0`. Then
     occur when `d = [Q(ρ):Q] ≤ 5`.**
   * For `d ≥ 6` it is open. In this case heights near `ξ` scale like `1/‖z‖` (Dirichlet), so the
     Diophantine route does not apply, and a dynamical argument is needed.
+
+## Theorem C (`Z = ∅` with a bounded Gram): impossible when `V = 0`, with no Salem hypothesis
+
+**Theorem C.** Assume `V = 0`, so that `χ_c = f` is irreducible of degree `n` and `c` is regular
+semisimple. Take an infinite first-found run (any `s`) with `Z = ∅` whose χ-Gram takes finitely many
+values. Then a contradiction follows.
+
+*Corollary C′ (patched program).* With `V = 0`, every infinite first-found run with `Z = ∅` triggers
+Pair or ICC. Reason: with Pair and ICC silent, the Gram is bounded (COMPLETENESS Thm 20.1, steps 1–3;
+that part does not use (R1)), and Theorem C applies. **This removes (R1) from Theorem 20.1 when
+`V = 0`.**
+
+*Proof.*
+1. **Parametrization.**
+   * Fix a representative frame `C*_G` for each Gram `G` that occurs. A state with Gram `G` is
+     `C*_G·X` with `X ∈ Aut(Zⁿ, χ)`.
+   * `X` commutes with `c`, and `c` is regular with irreducible characteristic polynomial. So
+     `X = q(c)`, and `X` is determined by the unit `κ = q(ρ) ∈ K` (with `κσ(κ) = 1`).
+   * Hence `ψ_s∘X = ψ_{sκ}`, where `ψ_σ := σλ₊ + λ₋/σ`.
+   * By equivariance, the run from the state `C*_G·X` at `ψ_s` is the `X`-image of the run from
+     `C*_G` at `ψ_{sκ}`.
+   * So each time `t` gives a pair `(G(t), σ(t))` with `σ(t) = sκ(X(t))`.
+2. **Convergence.**
+   * `Z = ∅` makes every height converge. Choose a Gram `G*` that recurs at times `t_k`, with a fixed
+     assignment of positions to particles. Then `ψ_{σ_k}(C*_{G*,i}) → L_i` for every `i`.
+   * The map `σ ↦ (ψ_σ(C*_i))_i` is injective, because `λ₊ ∦ λ₋`. So `σ_k → σ∞ ∈ (0,∞)`. Pass to a
+     subsequence that converges from one side, say from below.
+3. **The limit orbit.**
+   * First-found's choice at a frame `C` and parameter `σ` is decided by the Gram together with the
+     signs of finitely many linear forms `ψ_σ(w)` (`w` integer), such as `2C_b − αC_a` and
+     `C_b − αC_a`.
+   * Each such form vanishes at no more than one `σ`, and its derivative there is
+     `λ₊(w) − λ₋(w)/σ² = 2λ₊(w) ≠ 0`, because `V = 0`.
+   * So for every `N` there is `η_N > 0` such that all runs from `C*_{G*}` with
+     `σ ∈ (σ∞ − η_N, σ∞)` follow one and the same symbolic path for `N` steps. Call the resulting
+     sequence of integer frames `C^{(0)} = C*_{G*}, C^{(1)}, …` the left-limit orbit.
+4. **Zero decrease.**
+   * The total height `L(t)` of the actual run decreases strictly to some `L∞`, so `L(t) > L∞` for all
+     `t`.
+   * The total height of the left-limit orbit at step `j` (evaluated at `σ∞`) equals
+     `lim_k L(t_k + j)`. It equals `L∞` at `j = 0` and is non-increasing in `j`, so it equals `L∞` for
+     every `j`.
+   * So every move of the limit orbit has zero decrease at `σ∞`, and therefore preserves the mover's
+     height. Each particle's height is constant along the limit orbit.
+5. **Periodicity.**
+   * Two frames of the limit orbit with the same Gram and the same height vector satisfy
+     `C' = CX` with `ψ_{σ∞κ(X)} = ψ_{σ∞}` on a basis. That gives `κ = 1`, hence `X = I`.
+   * With finitely many Grams and finitely many permutations of heights, the limit orbit takes
+     finitely many frames, so it is eventually periodic: `C^{(p₀)} = C^{(p₀+P)}`.
+   * It never stops: stopping depends only on the Gram (Lemma 11.1) and on choices that are fixed near
+     `σ∞`, so the actual run would stop too.
+6. **Contradiction.**
+   * Choose `k` with `σ_k ∈ (σ∞ − η_{p₀+P}, σ∞)`. The actual run from time `t_k` is the `X_k`-image of
+     the run from `C*_{G*}` at `σ_k`, which follows the limit orbit for `p₀ + P` steps.
+   * So the actual states at `t_k + p₀` and `t_k + p₀ + P` both equal `C^{(p₀)}X_k`. They have equal
+     total height, contradicting strict decrease. ∎
+
+**Remark.** Theorem C needs neither the Salem nor the quadratic property of `ρ`, nor the algebraic `s`.
+It replaces the unit-discreteness argument of Lemma 10.1 with a "shadowing of the limit orbit"
+argument. For the unpatched program, `Z = ∅` with an **unbounded** Gram remains open.
