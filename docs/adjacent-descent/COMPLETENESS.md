@@ -787,3 +787,34 @@ After sign changes, these are the simple roots of a hyperbolic triangle group wi
 * tangent cascades on `(2,1)` triples whose triangle group has **infinite area** (some `|A| ≥ 3` after
   sign adjustment), where the tangent point can lie outside the limit set;
 * the analogous phenomena for `|Z| ≥ 4`.
+
+## 24. A second evader: infinite-area triangle, tangent `ψ ∈ Q(√3)` (TAN′ does not apply)
+
+`v0/periodic_check3.py` (300 digits):
+* Block: `U = [[1,3,3],[0,1,−3],[0,0,1]]`, an infinite-area triangle (`|A| = 3`).
+* Functional: `ψ = (−(2−√3), −(√3−1), −1)`, with `Q*_M(ψ) = 0` and `ψ(1,1,−1) = 0`, where
+  `A(w,w) = 12`.
+* Result: first-found is **periodic** (4 Grams), with heights below `10⁻¹¹⁵` in 400 steps. Pair, ICC
+  and TS stay silent; TAN′ is not applicable. (The "Pair fires at step 100" in §22 was an artifact of
+  using the cone centroid.)
+
+**Common features of both evaders.**
+* Exact tangency `Q*_M(ψ|_M) = 0`.
+* A rational spacelike kernel vector `w` of `ψ|_M`.
+* A periodic itinerary, hence a bounded Gram, exactly as Lemma 14.1 predicts.
+
+For the user's program at `s² = 2^{1/(n+1)}`, this needs the `s`-independent degenerate coincidence on
+a rank-3 sublattice:
+* `w ∈ V`, so `V ≠ 0`;
+* `λ₊|_M ∥ λ₋|_M`, isotropic for `Q*_M`.
+
+Candidate exact rule, **not yet proven sound**: "a state triple `S` with `span(S) ∩ V ≠ 0` and
+`Q*_S(λ₊|_S) = Q*_S(λ₋|_S) = B_S(λ₊|_S, λ₋|_S) = 0`". To prove soundness, one must show that a YES run
+never has a triple on which the Perron functionals `p` and `q` are proportional and dual-isotropic.
+
+**Revised overall picture.**
+* Every known way for the fast rules to fail is an *exact `s`-independent coincidence that needs
+  `V ≠ 0`*. That was the K = 0 Markov block before R3/TS, and it is the tangent `(2,1)` blocks now.
+* For `V = 0`, the conjecture "Pair + TS + ICC are complete" stands. (`Z = ∅` is proved under (R1);
+  (d) is supported by the cascade data of §21.)
+* The cap remains the guarantee.

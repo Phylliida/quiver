@@ -50,3 +50,4 @@
 - 15:02 Evader for general psi recorded (§22): periodic (2,1) cascade, psi in Q(sqrt5), tangency + rational kernel; fast rules incomplete for general psi; for program needs degenerate V≠0 coincidence.
 - 15:03 idea: TAN' rule (finite-covolume (2,1) triple, sign-adjusted Gram in {0,-1,-2}; fire if Q*_S(psi_S) >= 0). Sound via Dyer+DHR (full limit set). Testing on YES + evader.
 - 15:04 TAN' rule: catches evader, silent on 317 YES. §23.
+- 15:05 second evader (infinite-area (3,3,-3), psi in Q(sqrt3)) recorded §24; all evaders need V≠0 s-independent coincidence.
