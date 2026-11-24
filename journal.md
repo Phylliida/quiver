@@ -16,3 +16,6 @@
 - 2026-11-24: numerics: zinf_sweep.py — random U (n=4..7, |entries|<=3), first-found at default s, cap 4000; flag long runs; classify Z=∅ vs Z≠∅; α histogram of late moves.
 - 2026-11-24: targeted construction (front_pattern.py): U with front pattern G01=0,G02∈{1,2},G12≠0; random generic psi; float run; count L≠∅ front moves, length, pair-rule firing.
 - 2026-11-24: front_pattern numerics: 100k targeted, no Z=∅; capped runs = single α=2 translations (near-ties). Lemma 8.1 bounded positive pairings. COMPLETENESS §8.
+- 13:23 user away until 15:00; continuing completeness proof autonomously. Plan: (A) witness-existence framing (dovetail), (B) Z=∅ via invariant/negative entries, (C) (d) via V0 Lemma D/Theorem V.
+- 13:27 NEW: triple signature rule TS (3 roots spanning a space with exactly one positive eigenvalue of A => NO), proof via Dyer + reverse Cauchy-Schwarz pigeonhole. Subsumes Tri, catches (1,2) blocks (V0 Thm1 regime, Vieta cascades). Testing.
+- 13:29 TS proved + data (fires on all 6 loops, never on 200 YES). COMPLETENESS §9. Next: (2,1) |Z|=3 via conservation law; Z=∅.

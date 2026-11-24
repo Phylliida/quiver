@@ -251,6 +251,62 @@ translation needs `A(r,δ) ≤ 0` for every state vector `r`.
 the run, where `h(t) = C(t)ψ` and `A(t) = C(t)A₀C(t)ᵀ`. Lemma 8.1 bounds the positive entries of
 `A(t)`, while the vectors are unbounded. So the growth has to happen in the negative entries.
 
+## 9. Round 5: the triple signature rule (TS), proved sound, catches every known loop
+
+**Theorem 9.1 (TS).** Let `x, y, z` be linearly independent real roots, for example three state
+vectors, such that `A` restricted to `span(x,y,z)` has **exactly one positive eigenvalue**. Then no
+run at this order ends obtuse. So TS is a sound NO rule.
+
+*Proof.*
+1. Suppose some run ends obtuse. By Lemma 6.1(a), `(W_U, Γ)` is a based root system and
+   `P = {ψ > 0}` is a positive system.
+2. Dyer: the reflection subgroup `W' = ⟨s_x,s_y,s_z⟩` has a canonical simple system `Ξ ⊂ P` with
+   `A(ξ,ξ') ≤ 0` for distinct `ξ, ξ'`, and `Δ(W') ⊂ cone(Ξ)`.
+3. Since `x, y, z ∈ ±cone(Ξ)` and every root of `W'` lies in `span(x,y,z)`, the set `Ξ` spans that
+   3-dimensional space. So `Ξ` contains three linearly independent roots.
+4. If the form has one positive eigenvalue, write `A(u,u) = a·u₁² − Σ_{j≥2} b_j u_j²` with `b_j ≥ 0`.
+   The vectors with `A(u,u) > 0` form two components, according to the sign of `u₁`.
+5. Within one component, `A(u,u') ≥ a·u₁u'₁ − (Σb_ju_j²)^{1/2}(Σb_ju'_j²)^{1/2} > 0` (reverse
+   Cauchy–Schwarz).
+6. Every `ξ ∈ Ξ` has `A(ξ,ξ) = 2 > 0`, and elements of `Ξ` pair `≤ 0`. So each component contains at
+   most one element of `Ξ`, giving `|Ξ| ≤ 2`. This contradicts step 3. ∎
+
+**Remarks.**
+* For three state vectors, Lemma 6.1(c) gives the same conclusion directly. An acyclic Tits form
+  `2I − N` of rank 3 has `ν₂(N) ≤ 0`, because `tr N = 0` and Perron–Frobenius gives `ν₁ ≥ |ν₃|`.
+  So it has two eigenvalues `≥ 2`.
+* TS contains Tri as the rank-one case `(1,0,2)`. It also covers the signatures `(1,2)` and `(1,1,1)`.
+* Signature (1,2) is exactly the regime of V0's Theorem 1 and of its Vieta cascades. TS stops those
+  instantly, **at any `s`**, without Schmidt's theorem.
+* The test costs `O(n³)` exact integer checks per step: count the sign changes of the characteristic
+  polynomial of each 3×3 Gram.
+
+**Data** (`triple_signature_rule.py`, default `s`, 120 digits):
+
+| loop | D | D′ | D″ | E | U8 | U10 |
+|---|---|---|---|---|---|---|
+| TS fires at step | 0 | 0 | 0 | 0 | 9 | 15 |
+
+It fires on all six known loops, including D′, which Pair misses, and U8, which Tri misses. It never
+fires on the 200 YES runs, all of which end obtuse.
+
+**What TS removes from the open list.** In regime (d), every `Z`-lattice with `p ≤ 1` now triggers
+TS on a `Z`-triple. The remaining cases are:
+* `|Z| = 3` with `M` of signature `(2,1)`;
+* `|Z| ≥ 4` with `p(M) ≥ 2`, indefinite;
+* `Z = ∅`.
+
+**First look at `(2,1)`, `|Z| = 3`.**
+* In the `H²` model, `ψ|_M` is the geodesic `g_ψ`. Small heights mean the mirrors cross `g_ψ` almost
+  perpendicularly while running off toward the endpoint `v`.
+* `det A_M` is fixed. Writing `z_i = a_i x̂' + w_i` with `w_i ∈ ker ψ`, it equals
+  `−(Σ_cyc ω(w_i,w_j) h_k / |x'|)²`. This gives the **conservation law**
+  `|Σ_cyc ω(w_i,w_j)·h_k| = |x'|·√|det A_M|`, where `ω(w_i,w_j) ≈ 2 sinh(τ_j − τ_i)`.
+* Among three orientations two agree (pigeonhole again). So some pair is nested, with
+  `A ≈ 2cosh(Δτ)`.
+* The two large terms of the conservation law cancel exactly when that nested pair has `D → 0`. So the
+  sign of `D` on the nested pair decides the case. *Unfinished.*
+
 ## 5. Summary
 
 * **Proved:**
