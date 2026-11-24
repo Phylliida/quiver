@@ -37,3 +37,4 @@
 - 13:54 verified citation Dyer arXiv:1210.5206 Thm 6.3 (Z(W') ⊆ Z(W)) via abstract; updated §1, §17.
 - 13:55 summary §5 updated through §18; PATCH-PROPOSAL mentions ICC.
 - 13:55 handoff written.
+- 13:58 validation with ICC: all 129 suspects caught; 200+117 YES silent. §19.

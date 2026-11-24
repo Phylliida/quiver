@@ -604,3 +604,14 @@ silent, infinitely many late moves have `α = 1`.
 **What is left in `Z = ∅`.** The `α = 1` moves (`b' = a − b`, pivot height `≈ 2×` mover height). They
 can carry negativity from the pivot to the mover: `A(r,b') = A(r,a) − A(r,b)`. That lowers the
 minimum by less than `K` per move, and only when `A(r,a) ≈ m` and `A(r,b) > 0`.
+
+## 19. Validation with ICC included (`allrules_check.py`, ICC added)
+
+| set | outcome |
+|---|---|
+| 129 stored suspects | **all 129 caught** (125 halted, 4 hit the cap). ICC catches the 2 that were silent before, and fires at step 0 on the run where Pair first fired at step 25 |
+| 200 YES (`data_200`) | 200 obtuse, no rule fires |
+| 117 long YES (`data_long_clean`, entries up to about 10², 250 digits, cap 20000) | 117 obtuse, **no rule fires**, including ICC, despite many large negative pairings |
+
+The long YES set is the strongest soundness check so far for ICC, because YES runs legitimately
+contain many pairs with `A ≤ −2`.
