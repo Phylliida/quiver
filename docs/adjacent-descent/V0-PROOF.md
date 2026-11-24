@@ -208,3 +208,41 @@ terminate).
 * When `|Z| = n` the `Z`-lattice is everything and `ψ` is the beacon itself.
 * The Lorentzian `(n−1,1)` subcase is already excluded, because `x'` is timelike (TERMINATION
   Prop. 1.1) and the windows are finite.
+
+## The first open case: `n = 4`, `V = 0`, `A₀` of signature `(2,2)`, `|Z| = 4` (analysis, not closed)
+
+**Structure.**
+* `V = 0` makes `f` an irreducible reciprocal quartic. Signature `(2,2)` happens exactly when its four
+  roots `ρ^{±1}, μ^{±1}` are all real; a unit-circle pair would give `(3,1)` or `(1,3)`.
+* `R⁴ = W₁ ⊕ W₂` is an `A`-orthogonal sum of hyperbolic planes (the `ρ^{±1}` and `μ^{±1}`
+  eigenplanes). Both are defined over the real quadratic field `K⁺ = Q(ρ + ρ⁻¹)` and are swapped by its
+  Galois automorphism.
+* `ψ = A(x',·)` with `x' ∈ W₁` spacelike (sign rule). So `ker ψ = W₂ ⊕ Ry'` has signature `(1,2)`.
+
+**Lemma D's structure is present.** A root with small height is `z = γx̂ + w` with `w ∈ ker ψ` and
+`A(w,w) = 2 − γ²`. So `w` lies on the two-sheeted hyperboloid `≅ H²` of `ker ψ`.
+* Pairings are `≈ ±2cosh d(w_i,w_j)`.
+* Positive pairings come from the same sheet and satisfy `α ≥ 2`.
+* An `α ≥ 3` move lowers `f = log γ + c·d(o,w)` by `δ₀` (V0 Lemma D, with `H²` in place of `H^{k−1}`).
+* An `α = 2` pair has a rational isotropic difference, as in Theorem B.
+* So the proof of Theorem B goes through **provided** there is a Diophantine lower bound
+  `ψ(v) ≥ ‖v‖^{−ε}` for roots and isotropic vectors near the limit directions.
+
+**What is missing.** The limit directions lie on the circle `ker ψ ∩ cone`, which has a whole family
+of directions. They may be transcendental, so V0's Schmidt argument does not apply.
+* The norm form gives some arithmetic. With `u = λ_ρ(z)`, the quantity `X(z) := λ_ρ(z)λ_{ρ⁻¹}(z)`
+  lies in an arithmetic progression `X₀ + Zη` (since `Tr_{K⁺/Q}(κ₁X) = A(z,z) = 2`). Then
+  `ψ(z) = (X + s²u²)/(su)`.
+* So small heights mean `s² ≈ −X/u² ∈ K`, i.e. approximating the degree-5 number `s²` by elements of
+  the quartic field `K`.
+* Schmidt's theorem on approximation by algebraic numbers only gives `ψ ≥ ‖z‖^{−C}` with a large fixed
+  `C`. Lemma D's decay `ψ ≤ ‖z‖^{−0.28}` does not contradict that.
+
+**Numerics** (`v0/n4_22.py`, unpatched first-found at `s = 2^{1/10}`): all 321 random `U` with `V = 0`
+and signature `(2,2)` (entries `≤ 4`) halt, within at most 49 steps.
+
+**Ideas still to try.**
+* (i) Exploit the `K⁺`-splitting through the arithmetic group (a Hilbert-modular-type `O(2,2)`
+  structure), where `c` acts as a pair of hyperbolic elements.
+* (ii) A projective version of Theorem C (shadowing) for `|Z| = n`.
+* (iii) For (C1), a sound rule tailored to the `H²`-projection.

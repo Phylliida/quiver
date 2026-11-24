@@ -56,3 +56,5 @@
 - 15:36 THEOREM B: (2,1) |Z|=3 transversal impossible at alg s with V=0 (any rule) — Lemma D potential + extended Thm V + minimizers can't do alpha=2 moves. Tangent case open only for d>=6.
 - 15:40 THEOREM C: Z=∅ bounded Gram impossible when V=0 (no R1) via limit-orbit shadowing; patched Z=∅ closed for V=0.
 - 15:40 status table in V0-PROOF.md.
+- 15:44 n=4 (2,2) |Z|=4 analysis: small heights project to H^2 in ker psi (sig (1,2)) => Lemma D structure; missing Diophantine lower bound (limit direction may be transcendental). Quick numeric check: n=4, V=0, sig (2,2), algebraic s.
+- 15:48 n=4 (2,2) analysis written; numerics 321/321 halt.
