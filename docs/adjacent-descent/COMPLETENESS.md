@@ -759,3 +759,31 @@ Search: cone-DFS, pruning every state where pure-integer ICC fires
 * **Revised conjecture.** Pair + TS + ICC are complete when `V = 0` (no rational kernel vectors). With
   `V ≠ 0`, the degenerate `(2,1)` tangency trap has to be handled separately, just as R3 handles
   mechanism D.
+
+## 23. Round 13: the tangency rule TAN′ catches the §22 evader (sound, silent on YES)
+
+**Rule TAN′.** Take a state triple `S` whose `A`-Gram `M_S` satisfies:
+* signature `(2,1)` (`det M_S < 0`);
+* off-diagonal entries in `{0, ±1, ±2}` with product `≤ 0`.
+
+After sign changes, these are the simple roots of a hyperbolic triangle group with angles in
+`{π/2, π/3, 0}`, which has **finite area**. Fire (NO) if `Q*_S(ψ|_S) = ψ_S M_S⁻¹ ψ_Sᵀ ≥ 0`.
+
+**Soundness.** Suppose some run at this order ends obtuse.
+1. The reflection group `W_S` is a finite-covolume Fuchsian group (Poincaré's polygon theorem), so its
+   limit set is the whole circle. Hence `Z̄(W_S) =` the closed future nappe of `span(S)`
+   (Dyer–Hohlweg–Ripoll).
+2. `Z(W_S) ⊆ Z(W)` (Dyer, Thm 6.3) and `Z(W) ⊂ cone(Γ)`, where `ψ > 0` (Lemma 6.1(a)). So `ψ > 0` on
+   the whole closed nappe minus 0.
+3. Write `ψ|_S = A(x',·)`. Then `x'` is timelike, so `Q*_S(ψ|_S) = A(x',x') < 0`. ∎
+
+**Data** (`tan_rule.py`):
+* It fires at step 0 on the §22 evader (the ideal `(2,2,2)` triangle with `ψ ∈ Q(√5)`, where
+  `Q* = 0`).
+* It never fires on the 200 + 117 YES runs (`data_200`, `data_long_clean`).
+
+**Status.** With TAN′ added, the known `(2,1)` evaders are caught. What remains possible for special
+`ψ`:
+* tangent cascades on `(2,1)` triples whose triangle group has **infinite area** (some `|A| ≥ 3` after
+  sign adjustment), where the tangent point can lie outside the limit set;
+* the analogous phenomena for `|Z| ≥ 4`.

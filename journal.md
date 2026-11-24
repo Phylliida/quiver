@@ -48,3 +48,5 @@
 - 14:57 ICC fires pure-integer (psi-independent) mid-cascade on 3/4 (2,1) cascades; recorded §21.
 - 15:01 FOUND: ICC-avoiding periodic cascades on (2,1) blocks (2,2,-2) [psi in Q(sqrt5), no rule fires 144 steps] and (3,3,-3) [psi in Q(sqrt3)]; both have psi(1,1,-1)=0 (rational kernel, tangency case). Verifying.
 - 15:02 Evader for general psi recorded (§22): periodic (2,1) cascade, psi in Q(sqrt5), tangency + rational kernel; fast rules incomplete for general psi; for program needs degenerate V≠0 coincidence.
+- 15:03 idea: TAN' rule (finite-covolume (2,1) triple, sign-adjusted Gram in {0,-1,-2}; fire if Q*_S(psi_S) >= 0). Sound via Dyer+DHR (full limit set). Testing on YES + evader.
+- 15:04 TAN' rule: catches evader, silent on 317 YES. §23.

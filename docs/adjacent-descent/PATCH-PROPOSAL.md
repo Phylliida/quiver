@@ -99,4 +99,5 @@ on their own, is tracked in COMPLETENESS.md:
   exact degenerate coincidences of Lemma 14.1;
 * **known gap for special `ψ`:** a periodic tangent cascade on a `(2,1)` block evades all three rules
   (COMPLETENESS.md §22). For the actual beacon it would need an `s`-independent coincidence with
-  `V ≠ 0`. **This is why the cap stays in the patch.**
+  `V ≠ 0`. **This is why the cap stays in the patch.** An optional fourth rule, TAN′ (COMPLETENESS.md §23),
+  catches that evader. It is sound, `O(n³)` per step, and silent on all 317 YES runs.
