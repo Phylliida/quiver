@@ -138,3 +138,4 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   - control α=1 propagation, A(r,a−b) = A(r,a) − A(r,b);
   - frontier/loaded-pair potential;
   - Markov-type compensation forced by the c-invariants (tr c = −n + ΣG² − ΣGGG + …), restricted by TS.
+- 14:05 addendum: Theorem 20.1 closes ALL of Z=∅ under R1 (Pair+ICC, any move rule). The only open regime is (d): |Z| ≥ 3 with an indefinite Z-lattice (p ≥ 2) and an unbounded Z-Gram. Observation for (d): with Z-height ratios bounded, Z-moves are not near-neutral (relative decreases are not summable). α ≥ 3 overshoots can amplify negative pairings (A(r, αp − m) = −αN − A(r,m)), and no local rule sees this. A (d) evader for special (transcendental) ψ may exist; at the algebraic s, number theory may be needed (V0 Thm V style).

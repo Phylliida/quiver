@@ -40,3 +40,4 @@
 - 13:58 validation with ICC: all 129 suspects caught; 200+117 YES silent. §19.
 - 13:59 memory updated with ICC/Thm 18.3.
 - 14:01 THEOREM 20.1: Z=∅ closed under R1 (Pair+ICC, any rule) via level induction on L_rL_s. COMPLETENESS §20.
+- 14:04 final addendum; preparing report.
