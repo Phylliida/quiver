@@ -1,0 +1,126 @@
+# CAP Lean blueprint journal
+
+Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to formalize
+`EntryBoundOK E n β` (UserImpl/AdjNo.lean) for explicit E of CAP.md.
+
+## 2026-11-21
+
+- Start. Plan: read CAP.md, AdjNo/AdjModel/AdjYes/No/Model.lean, user-impl/lean-journal.md;
+  then grep library for reusable estimates (SmallWild, SmallSeed, Liouville, tu_arrow, GenSection,
+  axis_chamber, SecFrame, prop_descent, DepthDescent, SpectralExists, Perron, Gset, Certexists).
+- Next: read CAP.md (wc first).
+- Read CAP.md. Proof chain: Step0 genericity (S + Eisenstein degree n+1 vs <= n, transport(a), perron(e));
+  Step1 particles (Lemma 1.1) + window W; Step2 counting R=H0/hmin; Step3 frame matrix M^{-1}=U^{-1}M^T V;
+  Step4 aux delta-good s' + Lemma heights + <= n wall crossings, each x(1+sqrt(2Theta)); Step5 Liouville in
+  K=Q(rho,2^{1/(n+1)}), degree d=n(n+1); Step6 Sage normalization (S) -> s~ interval; Lemma 9 closed form.
+  Frames: from Lambda(B) via Prop anyclass. Thm 2(b) is what EntryBoundOK needs.
+- Next: read AdjNo.lean (EntryBoundOK def + capped_iff_of_entryBound), then AdjModel.lean.
+- Read AdjNo.lean. EntryBoundOK E n β := EntryBoundOKAt E n β (sageS n); E : ℕ. InScope: ∃ B0 skew upper
+  connected wild, mutateSeq ks B0 = relabel π B; maxAbs B ≤ β; InLambda B σ; SageSelected.
+  AdjBeaconOK U s ψ: EigenOK + IsEchelon vp, vm + ψ = beaconOfR (sign flip via signForm).
+  VisitedBounded U ψ E := ∀ C, Visited U ψ C → EntriesLe E C. Existing transport: isTransport_of_inLambda',
+  TF.transport (κp κm with lp = -κp p∘L, lm = -κm q∘L), DerivedModel.transport_axis, phiU_generic',
+  adj_descent_correct, heights_pos_of_transport, TF.exists_generic_s (rational s only).
+- Next: read AdjModel.lean.
+- Read AdjModel.lean. Visited.reach (ReflTransGen AStep from initFamily, unitri Gram), Visited.heightInv
+  (0 ≤ ev ψ (C i) ≤ max_j |ψ j|, H0 = max|ψ_j|). EntriesLe E C: ∀ i j, |C i j| ≤ E (ℤ). adj_capped_halts,
+  adjReturnsCapped_iff_of_bounded exist. Positivity of heights needs genericity at sageS.
+- Next: grep Model.lean / No.lean for EigenOK, IsEchelon, BeaconOK, signForm, SageSelected, eigenOK_* lemmas.
+- (S) IS in the model: IsEchelon (Model.lean:296) appears in BeaconOK and AdjBeaconOK; eigenOK_unique
+  (No.lean:304) uses it; eigenOK_lambda gives lp = sd.ρ, lm = sd.ρ⁻¹; eigenOK_theoremB gives sign rule
+  via sageVm. Missing: vp ∈ Q(ρ)ⁿ with explicit adjugate row (a/a_{k0}) and conjugate bounds.
+- Next: survey lean/QuiverMutation directory and grep for Liouville / separation / chamber width.
+- Library: 180 files, ~61k lines. Bound files found: Liouville, LiouvilleEigen, LiouvillePoly, AdjBounds,
+  AdjEigen, Sizes, KBound, NuBound, PsiBound, StdChamber (wide standard chamber, etaW), SmallWild
+  (small certificates via slice frame Q1), Bounds (goods, descentbound counting). Axioms/Dyer: no axioms.
+- Next: list theorem statements of Liouville*, AdjBounds, AdjEigen, Sizes, Bounds.
+- Liouville infra: liouville (minpoly ℤ conj bound), liouville_of_root, liouville_eigen(_real) (integer
+  matrix eigenvalue, row sums), liouville_poly (f(ρ), spectral mapping roots_aeval_subset),
+  norm_adjugate_le, adjVal/adjPoly/adjVal_lower, adjugate_simple_eig, Sizes: companionInv_rowsum_le
+  (A^{n-1}), cox_abs_le, cox_eigenvalue_le (Θ), rho_sub_one_ge. All single-field Q(ρ), degree n.
+  Step 5 needs degree n(n+1) in Q(ρ, s²): new (embedding/minpoly or Kronecker spectral mapping).
+- Next: StdChamber/SmallWild/KBound statements; grep goods, heights, chamber, slice, Intermediate.
+- Bounds.lean: goods (2n+1 grid, n+1 δ-good), card_wpos_le (Lemma 2 counting in WPos B w with simple
+  heights ≥ h), descent_steps_le, DerivedModel.heights (φ_u(β)/√u ≥ min(δ,2)√|p q| at δ-good u),
+  DerivedModel.scale (|sκp| = √(|κpκm|/u)), DerivedModel.descentbound (DStep; hP : PosSys = WPos B w).
+- Next: StdChamber std_height(_simple), SmallWild wild_coords, KBound K_le/K_ge statements; grep WPos.
+- StdChamber: std_width/std_chamber (δ-good u in the STANDARD chamber with δ ≥ etaW/(2(1+etaW))),
+  std_sign, std_nonvanishing, std_height_simple, std_height (simple heights ≥ min(δ,2)√(nuLow·|ℓ⁺·y⁺|)·√u).
+  Idea: work in the frame of the slice quiver Q_Σ whose standard chamber is the chamber of φ_u; then
+  frame matrix M = transport L_Σ, g_v = L_Σ⁻¹ e_v, and hgram gives M⁻¹ = U⁻¹ Mᵀ V directly.
+- Next: SmallWild wild_coords, KBound K_le/K_ge, TheoremBp; grep slice/TheoremM/GenSection/tu_arrow.
+- SmallWild: abs_coord_le (|z_v| ≤ |φ(z)|/h for sign-coherent z, simple heights ≥ h), abs_mulVec_le,
+  coxPow_mulVec_le, weights_le, wild_coords (std chamber of slice quiver at δ-good u; Kc/nuLow).
+  WPos usages: Descent.lean:198, DescentSeed.lean:190, AdjDescent/Correct.lean:226, Slices.lean:212,
+  AnyClass.lean:43 (∃ w π, IsW w ∧ PosSys = WPos B w ∧ L Γ i = w e_{π i} at terminal).
+- Next: read those statements (Descent/DescentSeed/Correct/Slices/AnyClass).
+- Slices.lean slicechamber: generic u -> section k, w, σ with PosSys = WPos B w, slice Gram V upper unitri
+  obtuse, quiverOfGram V mutation-equiv. So frame matrix M = W⁻¹L, U = MᵀVM is pure algebra.
+- KEY RISK found: Lemma 9 slack is only ~(5.02n²+2.27n+0.61)ℓ in the bounding chain (top 4 coefficients
+  of c(n) are matched exactly). So Lean must reproduce CAP's constants (no n!c^n adjugate bounds, no
+  etaW-based chamber widths). Existing etaW/nuLow/Kc route likely too lossy -> need numeric gate.
+- Next: read nuLow, Kc, Kg, cBound definitions and K_le/K_ge, nu_lower statements to compare.
+- Compared constants: Lean nuLow (NuBound) ~ (n·n!·c^n)^{-n}: ln(1/nuLow) ≈ n³ ln(1+T), i.e. n⁴/2·ℓ for
+  T≈√(2Θ) — BETTER than CAP's ν_* (≈ n⁴ℓ). Kc, Kg ~ n³ℓ. etaW route (std_chamber width) ~ 2n³ln(1+T) ≈ n⁴ℓ:
+  too big (ln E ≈ 1.25 n⁶ ℓ > n⁶/2). weights_le uses T = n + n(1+β)^n (not sqrt) -> need sqrt refinement.
+  Plan: Route B = goods + DerivedModel.heights + nu transfer + K_le/K_ge scale + ≤ n wall crossings.
+- Next: Intermediate.lean, GenSection (tu_arrow), Swap/TauShift/MakeSource/SecFrame for wall crossing.
+- Found T-versions (no derived model): GenSection (IsSection, IsMove, SecFrame: a move at i replaces w by
+  w s_i = wall crossing!), axis_chamber, SecFrame.sliceChamber, Q1Axis.standard_axis + TheoremBpT port
+  (slice quiver's standard chamber = axis chamber at u₁ = u c₋/c₊), Intermediate (coinciding walls, (c)
+  wPos_mul_simple). Need to check whether DerivedModel/[D.Extra] is a hypothesis (Bounds.heights uses it).
+- Next: grep axiom, DerivedModel instance/Extra, T-version of heights; Print axioms of key theorem later.
+- DerivedModel is a structure that NO axiom asserts; [D.Extra] results (DerivedModel.heights, Slices.slicechamber,
+  DerivedModel.descentbound, prop_descent_terminal D-version) are conditional -> NOT usable. Must use T-versions
+  (tu, GenSection, GenPSet, DescentT, AxisFacts, TheoremBpT, StdChamber).
+- Next: grep axis_chamber, sliceChamber, slice_pset', secFrame_exists, IsMove, standard_axis T-port.
+- Analysis so far: Step 0 in Lean = prove hugen (∀ x, tu sd x ≠ u) at sageS via vp,vm ∈ Q(ρ) (echelon +
+  adjugate row) + finrank Q⟮s²⟯ = n+1 > n ≥ finrank Q⟮ρ⟯; then theoremB_at_adj-proof works at real s
+  -> bonus: uncapped program halts at best class at DEFAULT s (currently "Not covered").
+  Step 5 options: Kronecker integer matrix N = C₂⊗F(c)G(c⁻¹) + I⊗H(c)K(c⁻¹) + liouville_eigen (row sums)
+  vs Galois embeddings. Step 4: wall correspondence to slice quiver + std_height + K_le/K_ge + crossings.
+- Next: Gstar.lean (Lemma gstar, T-version heights?), Gset, Certexists, DepthDescent docstrings; kronecker grep.
+
+
+## [resume 2026-11-24, new agent] Reading journal first, then CAP.md, then pending Lean files; deliverable CAP-LEAN-BLUEPRINT.md
+- Next: read CAP.md in full (constants matter for Lemma 9 slack).
+- Read CAP.md 1-220 (setting, constants, statements, Step 0). Next: 220-450 (Steps 1-5).
+- Read CAP.md 220-430 (Steps 1-6). Next: 430-633 (Lemma 9 closed form, numerics).
+- Read CAP.md fully. Slack: ln E bound has (5.02n^2+2.27n+0.61)l slack; ln Gbar enters x(n^2+n-1), so per-unit slack in ln Gbar ~4.4l (n=3) to 5l. BUT a better leading term elsewhere (Lean nuLow n^4/2 vs CAP nu_* n^4) gives big room. Next: list lean files + sizes.
+- Next: NuBound/KBound statements + defs (nuLow, Kc, Kg, cBound) for constants.
+- NuBound: nuLow n b = 1/((max 1 (n(1+b) n! cB^n))^(n-1) n n! cB^n), cB=n(1+b)^n+(1+b)^n+1; nu_lower_of (no D.Extra, needs ellP v, ellM v != 0). ln(1/nuLow at b_Q~sqrt(2Th)) ~ n^4 l/2 vs CAP n^4 l. Next: StdChamber + KBound statements.
+- StdChamber: std_height (B slice quiver, delta-good wrt its own tu, standard chamber hlev) gives simple heights >= min d 2 sqrt(nuLow*|ellP.yp|) sqrt u. std_chamber/etaW is lossy (skip). Next: KBound statements.
+- KBound: Kc,Kg ~ exp(n^3 l) (order frame of user B, b user); K_le/K_ge no D.Extra. Next: Bounds.lean statements (goods, heights, scale).
+- Bounds: goods (pure real, no D) ok; heights/descentbound are D.Extra (skip); scale (Bounds.lean:543) is D-free: lp=kp ellP o L, lm=km ellM o L, chiR U zp zm = kp km chi(ym,yp). Next: module docstrings of NuTransport, PsiBound, Gstar, SmallWild, Q1Axis, TheoremBpT, Intermediate.
+- Gstar.lean docstring: gstar = slice-chamber simple heights >= min(d,2) sqrt(nuLow(n,T)|lP.yP|) sqrt u, T=n+n(1+b)^n (no sqrt!). NuTransport: nu invariant under slice transport. Next: Gstar/NuTransport/SmallWild statements, check D.Extra.
+- KEY: Gstar.gstar (Gstar.lean:133) is D-FREE: delta-good u for B => PosSys=WPos B w and simple heights >= min d 2 sqrt(nuLow n (wT n b)|ellP.yp|) sqrt u. wT=n+n(1+b)^n lossy (no sqrt, and uses b of B not trace of c). Need gstar variant with slice weight bound floor(sqrt(n+tr c)). Next: Liouville*, Sizes, AdjBounds statements.
+- Liouville: liouville (minpoly Z conj bound, C), liouville_of_root (monic g), liouville_eigen(_real) row sums, liouville_poly (f(M) spectral). norm_adjugate_le n! c^n (CAP uses (n-1)!(2Th)^(n-1)); companionInv_rowsum_le A^(n-1) ok; cox_eigenvalue_le nA^n; rho_sub_one_ge. Next: AdjNo EntryBoundOK/InScope defs exact text.
+- Next: read AdjNo.lean 50-180 (defs) and 560-640 (best class use).
+- EntryBoundOK quantifies all n,b: n=2 in scope (wild Kronecker b>=3) -> blueprint must cover n=2 (A>=4); CAP Lemma 9 assumes n>=3. Next: AdjNo theorems 180-640 (statement heads).
+- Next: theoremB_at_adj full statement (AdjNo 277-300) + IsTransport def + TF/exists_generic_s grep.
+- Next: IsTransport def (AnyClass:25), isTransport_of_inLambda statements, DescentT phiU_generic + exists_generic_s + main DescentT theorems.
+- Frame = IsTransport B0 U L (AnyClass:25), from isTransport_of_inLambda (ProperOrders:146, n=m+1). DescentT.transport (D-free) gives kp km. Next: axis_chamber, Intermediate, WalkT docstring, trace lemma, uval def.
+- axis_chamber (GenSection:928, D-free): generic u -> section k, tu x<u iff x.1<=k x.2, SecFrame B k w, PosSys=WPos B w. Intermediate orthogonality is D.Extra -> use GenSection moves instead. Next: GenSection statements (IsSection, IsMove, SecFrame).
+- GenSection: IsMove, exists_move_toward (secDist decreases), SecFrame.move (w -> w s_i), secQ B k = sign-flipped B (same weights!), SecFrame Gram = secE B k. So slice weights = B0 weights; gstar wT loss avoidable. Next: read gstar proof (Gstar.lean 100-208) + IsMove def.
+- gstar proof read: wT loss only from trace->weights_le on quiverOfGram G; fix = |quiverOfGram G ij| = |B ij| via SecFrame Gram secE (secQ = sign-flipped B). Plan constants: nu=nuLow n b0, b0=Nat.sqrt(n+nA^n) (B0 weights via sum_sq_le_trace + charpoly eq), xi<->Kc (K_le at (k0,k1) since |vp k0|=|vm k1|=1), kappa1=1+b0, max|V|<=b0. Step5 via Kronecker N=I(x)G(c)+C2(x)F(c). Next: write numeric gate script in scratchpad.
+- Wrote scratchpad/lean_cap_gate.py (CAP, L0 unsharpened gstar, L1 existing adj bounds, L2 sharpened minors). Next: run it.
+- Gate result: CAP chain reproduces CAP table (5,3)->14048.7. L1 (existing adj bounds + sharpened gstar) worst ratio lnE/(ceil c(n) l) = 0.828 (n=2,b=3), 0.702 (n=3), ->0.51; L0 (unsharpened gstar) FAILS n>=3 (1.06..23). So CAP E survives; gstar sharpening mandatory. Next: test lazy variant (no sqrt trick in ht) + n=2 symbolic.
+- Lazy variant (no sqrt trick in ht numerator) still passes: worst 0.934 (n=2,b=3), 0.814 (n=3). Next: find visited->real-root invariant lemma, ellM def in SpectralData, companionAt def, sum_sq_le_trace.
+- ellP = ym.U0, ellM = yp.U0 (Spectral.lean:133/136) -> K_le matches after transport. Next: reach_inv statement (AdjDescent/Correct:137), Visited.reach/heightInv statements, Trace sum_sq_le_trace.
+- reach_inv (AdjDescent/Correct:137, D-free): reachable Gamma -> L Gamma a in PosSys(phiU u) (eta>0). Next: grep EigenOK/IsEchelon/eigenOK_lambda/adjugate_simple_eig locations + Mathlib X_pow_sub_C irreducibility lemmas.
+- (find / timed out; rerun targeted, not reading .output.) Next: same grep with lean/.lake path.
+- pq_ne_zero (GenPSet:355) = Perron(e) T-version; adjugate_simple_eig in AdjEigen:79; IsEchelon Model:296; EigenOK Model:327; eigenOK_lambda No:123. Next: Mathlib grep (X_pow_sub_C irreducible, Eisenstein, adjoin.finrank, spectrum.map_polynomial_aeval, kronecker).
+- Mathlib has X_pow_sub_C_irreducible_of_prime_pow/_of_odd, IsEisensteinAt.irreducible, adjoin.finrank, spectrum.map_polynomial_aeval_of_nonempty, Kronecker. Next: grep CoxInv (c^-1 ~ c), tclass real root lemma, isConnected_of_mutateSeq_eq, IsWild def; n=2 small-b numerics.
+- CoxInv: charpoly_coxInv (46), coxInv_abs_le (78); tclass_isRealRoot ProjRoots:125; isConnected_of_mutateSeq_eq ConnMut:57; charpoly_eq_of_conj CoxConj:22. Next: n=2 small-b numerics, then CoxInv statements.
+- L1 n=2: b=1 0.915, b=2 0.853 (out of scope anyway: rank-2 wild needs |b|>=3). Next: lazy at n=2 small b.
+- Lazy fails n=2,b=1 (1.025; out of scope but would need rank-2 lemma) -> recommend sqrt-trick version. Plan b-row from adj(rho I - c^-1) (polynomial in rho, uses charpoly_coxInv/coxInv_abs_le) with cB*=2nA^n+1. Next: rerun gate with X1 from cB*.
+- cB* gate: worst 0.849 (n=2,b=3), 0.702 (n=3). Symbolic n>=3 bound derived: lnE_L <= (n^6/4+1.25n^5+6.75n^4+8.5n^3+2.98n^2+0.23n) l < c(n) l. Next: n=2 b=1,2 with cB*.
+- n=2 with cB*: b=1 0.945, b=3 0.849, b->inf 0.758; n=3 0.598..0.701. CAP E survives for all n>=2,b>=1 with recommended chain (sqrt trick + sharpened gstar + existing adj bounds). Next: write CAP-LEAN-BLUEPRINT.md.
+- Patching docs/adjacent-descent/cap/lean_cap_gate.py to add LR (recommended: cB*=2nA^n+1, sqrt trick) and LZ (lazy) variants.
+- Gate script final (cap/lean_cap_gate.py): LR worst 0.945 (n=2,b=1), 0.849 (n=2,b=3), 0.702 (n=3), ->0.511; LZ fails n=2 b<=1 (1.065), L0 fails n>=2. Next: Write CAP-LEAN-BLUEPRINT.md.
+- Wrote CAP-LEAN-BLUEPRINT.md. Next: verify remaining cited line numbers (beaconOfR, astep_neg, capped_iff alias, sliceChamber, eval_adjPoly) and fix an M10 sentence.
+- Verified: beaconOfR AdjNo:68, astep_neg 205, capped_iff alias 183, SecFrame.sliceChamber GenSection:1065, eval_adjPoly AdjBounds:35. Fixing blueprint refs.
+- DONE 2026-11-24: CAP-LEAN-BLUEPRINT.md written (M0-M11, ~3000 lines Lean est.). Verdict: CAP's E survives
+  (LR chain worst ratio 0.945 at (2,1), 0.849 at (2,3), 0.702 n=3, ->0.51); no Sage diff change. Mandatory:
+  gstar_sec (slice weights = B0 weights; wT route fails). Riskiest: M8.1 Kronecker-Liouville (fallback:
+  field embeddings). Time sink: M10 closed form. Gate script: docs/adjacent-descent/cap/lean_cap_gate.py.

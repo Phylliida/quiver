@@ -7,3 +7,4 @@
 - old agent could not be resumed (stopped); launched a fresh blueprint agent continuing from cap-lean-journal.md. Only agent running.
 - 2026-11-24: user asked to try proving 'V = 0 => first-found halts' (TERMINATION Q1 / TERMINATION-PROOF Q1'). Launching proof+probe agent; writes docs/adjacent-descent/v0/ + v0-journal.md. Two agents running (blueprint, v0).
 - 2026-11-24: pair discriminant rule D=ψx²+ψy²−A ψxψy ≤ 0 ⇒ NO (sound via Lemma 6.1); fires steps 1-15 on D,D'',E,U8,U10; never on 200 YES. PAIR-RULE.md.
+- 2026-11-24: cap blueprint done (CAP-LEAN-BLUEPRINT.md, M0-M11 ~3000 lines, E survives; gstar_sec mandatory; riskiest M8.1 Kronecker-Liouville). Next: Lean M0 when user OKs.
