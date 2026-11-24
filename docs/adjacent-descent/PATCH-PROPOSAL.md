@@ -1,7 +1,7 @@
 # Patch proposal for `user-impl/is_mutation_acyclic_adj.sage`
 
-This is a proposal only: `adj.sage` is not edited. It adds two cheap stopping rules and the entry
-cap. It is **sound**: every answer the unpatched program gives is unchanged. It **always halts**,
+This is a proposal only: `adj.sage` is not edited. It adds three cheap stopping rules (Pair, TS,
+ICC) and the entry cap. It is **sound**: every answer the unpatched program gives is unchanged. It **always halts**,
 thanks to the cap. In practice the rules stop every known loop within a few steps.
 
 ## The diff
@@ -88,11 +88,12 @@ the loop runs at most `n((2E+1)ⁿ − 1)` times (Lean: `adj_capped_halts`, for 
 | D, D′, D″, E (Markov `K = 0` loops) | triple rule, step 0 |
 | U8, U10 (tubular loops) | triple rule, steps 9 and 15 (pair rule at 10 and 15) |
 | U9 | pair rule, step 0 |
-| 129 stored suspects | every long run stopped by step 25 |
-| 200 YES instances | no rule fires; answers unchanged |
+| 129 stored suspects | all caught; ICC alone at step ≤ 13 on every long run |
+| 317 YES instances (200 short + 117 long) | no rule fires; answers unchanged |
 
-The cap has never been needed. Whether it can be dropped, i.e. whether the two rules are complete on
-their own, is the open question tracked in COMPLETENESS.md:
-* proved: complete on pair regimes, on semidefinite regimes, on `Z = ∅` with `α ≥ 3`, and on all
-  `p ≤ 1` blocks;
-* open: `Z = ∅` with `α ≤ 2`, and indefinite `Z`-blocks with `p ≥ 2`.
+The cap has never been needed. Whether it can be dropped, i.e. whether the three rules are complete
+on their own, is tracked in COMPLETENESS.md:
+* **proved:** complete on pair regimes, on semidefinite regimes, on all `p ≤ 1` blocks, and on the
+  **entire `Z = ∅` regime** when `ρ` is Salem or quadratic (Theorem 20.1);
+* **open:** `|Z| ≥ 3` with an indefinite `Z`-lattice of `p ≥ 2` and an unbounded `Z`-Gram, plus the
+  exact degenerate coincidences of Lemma 14.1.
