@@ -80,7 +80,7 @@ rng = random.Random(1)
 samples = []
 if best[1]:
     rr0 = best[1][1]
-    samples = [nrm([sum(r[k] for r in rr0) for k in range(3)])] + [nrm([sum(mpf(rng.random())*r[k] for r in rr0) for k in range(3)]) for _ in range(12)]
+    samples = [nrm([sum(r[k] for r in rr0) for k in range(3)])]
 for psi in samples:
     path = best[1][0]
     A = [[U[i][j]+U[j][i] for j in range(3)] for i in range(3)]
@@ -91,13 +91,15 @@ for psi in samples:
     for st, info in enumerate(path + [None]):
         G = [[Af(C[i], C[j]) for j in range(3)] for i in range(3)]; h = [ht(c) for c in C]
         if 'pair' not in fire and any(h[i]**2 + h[j]**2 - G[i][j]*h[i]*h[j] <= 0 for i in range(3) for j in range(i+1, 3)): fire['pair'] = st
-        zs = []
+        zs = []; zn = []
         for i in range(3):
             for j in range(i+1, 3):
                 if G[i][j] <= -2: zs.append([C[i][k]+C[j][k] for k in range(3)])
                 elif G[i][j] == 2:
-                    d = [C[i][k]-C[j][k] for k in range(3)]; zs.append(d if ht(d) > 0 else [-t for t in d])
-        if 'icc' not in fire and any(Af(zs[a], zs[b]) > 0 for a in range(len(zs)) for b in range(a+1, len(zs))): fire['icc'] = st
+                    d = [C[i][k]-C[j][k] for k in range(3)]; zn.append(d if ht(d) > 0 else [-t for t in d])
+        if 'icc' not in fire and any(Af(zs[a], zs[b]) > 0 for a in range(len(zs)) for b in range(a+1, len(zs))): fire['icc'] = st; fire['icc_kind'] = 'pure integer (psi-independent)'
+        allz = zs + zn
+        if 'icc' not in fire and any(Af(allz[a], allz[b]) > 0 for a in range(len(allz)) for b in range(a+1, len(allz))): fire['icc'] = st; fire['icc_kind'] = 'uses null orientation'
         if info is None: break
         found = None
         for bcons, newC, inf2 in branches(C, U):

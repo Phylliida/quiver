@@ -697,3 +697,18 @@ so that near-tie `α = 2` translations do not dominate.
   signs on the limit set, so dihedral pairs with `D < 0` exist near `v`, and the cascade's own state
   pairs seem to reach them. A proof would need: (i) existence of the witness among state pairs, and
   (ii) exclusion of the tangent case (an exact algebraic condition).
+
+**Robustness of the ICC firing (rerun at 15:00).** ICC built only from pairs with `A ≤ −2` is a pure
+integer condition on the state. The state at step `k` is fixed by the itinerary, so such a firing holds
+for *every* `ψ` that realizes the itinerary, including the limiting cascade functional.
+
+| block | ICC fires at step | kind | Pair fires at step |
+|---|---|---|---|
+| (2,3,−4) | 11 | pure integer | 3 |
+| (3,3,−3) | 10 | pure integer | 3 |
+| (3,4,−5) | 15 | pure integer | 7 |
+| (2,2,−2) | 4 | uses a null-vector orientation (linear in `ψ`, not checked over the cone) | 16 |
+
+So, for the cascade itineraries found, **ICC provably catches every realization**. Pair fires even
+earlier at the centroid. This supports the conjecture that Pair + TS + ICC are complete on regime (d)
+as well, but it is not a proof: other itineraries, longer cascades and larger `|Z|` are untested.

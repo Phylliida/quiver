@@ -45,3 +45,4 @@
 - 14:39 cone_dfs: (3,3,3) cyclic (1,2) gives depth 101 (TS catches). Now (2,1) blocks.
 - 14:48 cone_dfs2 works: (3,3,3) cyclic gives Markov-type cascade (TS catches). Running (2,1) blocks.
 - 14:55 (2,1) cascades exist for special psi; Pair/ICC fire mid-cascade at centroid psi (not robustly verified). §21.
+- 14:57 ICC fires pure-integer (psi-independent) mid-cascade on 3/4 (2,1) cascades; recorded §21.
