@@ -470,7 +470,8 @@ semidefinite case; here it gives tangency in the nondegenerate case.
 * Regime (d) only: `|Z| ≥ 3`, with an indefinite `Z`-lattice of `p(M) ≥ 2` and an unbounded `Z`-Gram
   (Lemma 14.1), plus the exact degenerate coincidences of Lemma 14.1. The smallest case is `(2,1)`
   with `|Z| = 3`; the orientation-parity lead is in §12.
-* `Z = ∅` when (R1) fails (`ρ` not Salem or quadratic).
+* `Z = ∅` when (R1) fails (`ρ` not Salem or quadratic). Note that (R1) fails for all known loops
+  (they are caught by TS anyway); see the caveat in §20.
 * In both cases the entry cap still guarantees halting.
 
 **Data.**
@@ -650,3 +651,19 @@ contain many pairs with `A ≤ −2`.
   (TS covers `p ≤ 1`), with an unbounded `Z`-Gram (Lemma 14.1), plus the exact degenerate
   coincidences. Separately, (R1) is needed for `Z = ∅`. Without (R1) the program can fall back on the
   cap.
+
+**Caveat on (R1) (checked 14:10).** For a reciprocal quartic `f = x²·g(x + 1/x)`, (R1) holds iff the
+second root of `g` lies in `(−2, 2)`. The known loops all have four real roots, so (R1) **fails** for
+D, D′, D″ and E:
+
+| loop | roots `y` of `g` |
+|---|---|
+| D | 23.3, 3.69 |
+| D′ | 89.4, 6.57 |
+| D″ | 61.3, 3.67 |
+| E | 12.6, 2.37 |
+
+The same is true of Counterexample B. These loops are all `|Z| = 3` blocks caught by TS, so nothing is
+lost there. Still, Theorem 20.1 covers `Z = ∅` only for Salem or quadratic `ρ`. Removing (R1) would
+need control of the χ-automorphisms on the other real eigenvalue pairs `(μ, 1/μ)`, which `ψ` cannot
+see.
