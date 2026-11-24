@@ -1,3 +1,4 @@
+# usage: python3 pair_rule.py nc_on_loops.py loops   |   python3 pair_rule.py nc_on_loops.py yes 200 80
 import sys, json
 exec(open(sys.argv[1]).read().split("STEPS =")[0])
 def Dmin(C, U, bv):
