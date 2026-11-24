@@ -19,8 +19,17 @@ def shadow_fires(C, beacon, A):
     n = C.nrows(); G = C*A*C.T; h = [C[i]*beacon for i in range(n)]
     if any(h[i]^2 + h[j]^2 - G[i,j]*h[i]*h[j] <= 0 for i in range(n) for j in range(i+1, n)):
         return True                                              # pair rule
-    return any(possig3(G.matrix_from_rows_and_columns(T, T)) <= 1
-               for T in Combinations(range(n), 3))               # triple-signature rule
+    if any(possig3(G.matrix_from_rows_and_columns(T, T)) <= 1
+           for T in Combinations(range(n), 3)):                  # triple-signature rule
+        return True
+    Z = []                                                       # imaginary-cone consistency (ICC)
+    for i in range(n):
+        for j in range(i+1, n):
+            if G[i,j] <= -2: Z.append(C[i] + C[j])
+            elif G[i,j] == 2:
+                d = C[i] - C[j]; Z.append(d if d*beacon > 0 else -d)
+    ZA = [z*A for z in Z]
+    return any(ZA[a]*Z[b] > 0 for a in range(len(Z)) for b in range(a+1, len(Z)))
 ```
 
 ```diff
@@ -60,12 +69,12 @@ the program says `True`.
   categories). CAP.md is a paper proof; its Lean formalization is planned in
   CAP-LEAN-BLUEPRINT.md, not yet started.
 
-**Optional third rule (ICC).** Fire if `A(x+y, x'+y') > 0`, or `A(x+y, δ⁺) > 0`, or
+**About the third rule (ICC).** It is now part of the diff above. Fire if `A(x+y, x'+y') > 0`, or `A(x+y, δ⁺) > 0`, or
 `A(δ⁺, δ⁺') > 0`, for state pairs with `A(x,y), A(x',y') ≤ −2` and oriented null vectors `δ⁺` of state
 pairs with `A = 2`. It is sound by Lemma 6.1(a), Dyer's canonical simple systems, Dyer arXiv:1210.5206
 Thm 6.3, and `A ≤ 0` on the imaginary cone (COMPLETENESS.md §17). It fires on all six known loops by
-step 13 and never on YES runs. It also gives the only proved progress on the open `Z = ∅` regime
-(Theorem 18.3).
+step 13 and never on YES runs. Together with Pair, it closes the whole `Z = ∅` regime (COMPLETENESS.md Theorem 20.1, when `ρ` is
+Salem or quadratic). Cost: `O(n⁵)` per step.
 
 ## Why it always halts
 
