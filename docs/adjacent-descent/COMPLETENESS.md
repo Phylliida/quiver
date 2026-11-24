@@ -444,7 +444,7 @@ semidefinite case; here it gives tangency in the nondegenerate case.
   `(2,1)`, `> |Δτ|`).
 * Negative `Z`-pairings are invisible to the pair and triple rules (§10).
 
-## 5. Summary (updated through §18, 2026-11-24 ~14:00)
+## 5. Summary (updated through §20, 2026-11-24 ~14:05)
 
 **Rules.** All are sound: they never fire if some run at the order ends obtuse.
 * **Pair** (`D ≤ 0`).
@@ -463,14 +463,15 @@ semidefinite case; here it gives tangency in the nondegenerate case.
 | semidefinite `Z` | R3 (Thm 3.1) |
 | `Z`-lattice with `p ≤ 1` | TS (§9) |
 | `Z = ∅` with infinitely many `α ≥ 3` moves | Pair (Thm 2.2) |
-| `Z = ∅` with only `α = 2` late moves | Pair + ICC + (R1) (Thm 18.3; translations have `< K + 3` steps) |
+| **all of `Z = ∅`** | Pair + ICC + (R1) (**Thm 20.1**, any move rule; via level induction on `L_rL_s` and Lemma 10.1) |
 | any regime with a bounded Gram | Lemma 10.1 (R1); with a bounded `Z`-Gram, Lemma 14.1 (tangency, exact algebraic) |
 
 **Open.**
-* `Z = ∅` with infinitely many `α = 1` moves. These carry negativity from pivot to mover:
-  `A(r, a − b) = A(r,a) − A(r,b)`.
-* Indefinite `Z` with `p(M) ≥ 2` and an unbounded `Z`-Gram. The smallest case is `(2,1)` with
-  `|Z| = 3`; the orientation-parity lead is in §12.
+* Regime (d) only: `|Z| ≥ 3`, with an indefinite `Z`-lattice of `p(M) ≥ 2` and an unbounded `Z`-Gram
+  (Lemma 14.1), plus the exact degenerate coincidences of Lemma 14.1. The smallest case is `(2,1)`
+  with `|Z| = 3`; the orientation-parity lead is in §12.
+* `Z = ∅` when (R1) fails (`ρ` not Salem or quadratic).
+* In both cases the entry cap still guarantees halting.
 
 **Data.**
 * Pair, TS and ICC never fire on the 200 YES runs.
