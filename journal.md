@@ -55,3 +55,4 @@
 - 15:21 Lemma A written (V0-PROOF.md).
 - 15:36 THEOREM B: (2,1) |Z|=3 transversal impossible at alg s with V=0 (any rule) — Lemma D potential + extended Thm V + minimizers can't do alpha=2 moves. Tangent case open only for d>=6.
 - 15:40 THEOREM C: Z=∅ bounded Gram impossible when V=0 (no R1) via limit-orbit shadowing; patched Z=∅ closed for V=0.
+- 15:40 status table in V0-PROOF.md.

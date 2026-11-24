@@ -184,3 +184,27 @@ that part does not use (R1)), and Theorem C applies. **This removes (R1) from Th
 **Remark.** Theorem C needs neither the Salem nor the quadratic property of `ρ`, nor the algebraic `s`.
 It replaces the unit-discreteness argument of Lemma 10.1 with a "shadowing of the limit orbit"
 argument. For the unpatched program, `Z = ∅` with an **unbounded** Gram remains open.
+
+## Where (C0) and (C1) stand (15:45)
+
+`V = 0` means `χ_c = f` is irreducible of degree `n`. The `s` column is the parameter each row needs.
+
+| regime | (C1) patched | (C0) unpatched | `s` | proved by |
+|---|---|---|---|---|
+| `|Z| = 2` | ✔ | ✔ | algebraic | TP Thm 2.1 |
+| semidefinite `Z` | ✔ | ✔ | algebraic | TP Cor 3.2 |
+| `Z`-lattice with `p ≤ 1` | ✔ (TS) | ✔ for `|Z| = 3` (V0 Thm 1); `|Z| ≥ 4` open | any | — |
+| `|Z| = 3`, `(2,1)`, transversal | ✔ | ✔ | algebraic | **Thm B** |
+| `|Z| = 3`, `(2,1)`, tangent | ✔ if `n ≤ 5` | ✔ if `n ≤ 5` | algebraic | Thm B remark |
+| `Z = ∅` | ✔ | open (unbounded Gram) | any | **Thm C** + level argument |
+| `|Z| ≥ 4`, `p ≥ 2` | open | open | — | — |
+
+The ✔ in the `(2,1)` tangent row for `n ≤ 5` holds because the tangent case needs `n ≥ 6`.
+
+**So (C1) is proved for `n ≤ 3`**, since `|Z| ≥ 4` needs `n ≥ 4` (and `n ≤ 3` was already known to
+terminate).
+
+**For `n = 4, 5`,** the only remaining case is `|Z| = n` or `|Z| = n − 1` with `p ≥ 2`.
+* When `|Z| = n` the `Z`-lattice is everything and `ψ` is the beacon itself.
+* The Lorentzian `(n−1,1)` subcase is already excluded, because `x'` is timelike (TERMINATION
+  Prop. 1.1) and the windows are finite.
