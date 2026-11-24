@@ -538,3 +538,37 @@ Results:
 
 No genuine evader was found. Every long run seen anywhere is a finite translation explained by a
 small `ψ(δ)`.
+
+## 17. Imaginary-cone consistency (ICC): a rule that sees negative pairings
+
+**Rule.** Collect "imaginary vectors" from the current state:
+* `z = x + y` for every state pair with `A(x,y) ≤ −2`;
+* `z = ±(x − y)`, oriented so that `ψ(z) > 0`, for every state pair with `A(x,y) = 2`.
+
+Fire (NO) if two of them satisfy `A(z,z') > 0`.
+
+**Soundness.** Conditional on one citation, still to be verified. Suppose some run at this order ends
+obtuse; Lemma 6.1(a) gives a based root system.
+1. For `A(x,y) ≤ −2`, Dyer's last clause makes `{x,y}` the canonical simple system of `⟨s_x,s_y⟩`. Then
+   `x + y` has `A(x+y, x) ≤ 0` and `A(x+y, y) ≤ 0`, so it lies in the fundamental set `K'` of that
+   dihedral subgroup, and hence in its imaginary cone `Z(W')`.
+2. For `A(x,y) = 2`, the oriented `δ` is a positive multiple of the dihedral null root `ξ₁ + ξ₂ ∈ K'`.
+3. `Z(W') ⊆ Z(W)`. *This is the citation to verify:* Dyer, imaginary cones of reflection subgroups; or
+   via limit roots, Dyer–Hohlweg–Ripoll.
+4. `A ≤ 0` on `Z(W) × Z(W)`. Write `Z = W·K`; then `A(wk, w'k') = A(k, w⁻¹w'k') ≤ 0`, because `k ∈ K`
+   pairs `≤ 0` with every simple root and `Z ⊂ cone(Π)` (Kac, Ch. 5). ∎
+
+**Data** (`icc_rule.py`, default `s`, 120 digits):
+
+| loop | D | D′ | D″ | E | U8 | U10 |
+|---|---|---|---|---|---|---|
+| ICC fires at step | 1 | 0 | 0 | 2 | 7 | 13 |
+
+It fires on all six known loops, before TS on U8 and U10 and before Pair on D′. It never fires on the
+200 YES runs.
+
+**Why it matters for the crux.** §10 showed that the open regimes run on unbounded **negative**
+pairings, which Pair and TS cannot see. ICC is a sound test built exactly from negative pairings. In
+those regimes every deep imaginary vector `x + y` (with `A(z,z) = 4 + 2A(x,y) → −∞`) must pair `≤ 0`
+with all the others. Showing that unbounded negative growth forces some `A(z,z') > 0` would close
+both open regimes. This is now the most promising route.

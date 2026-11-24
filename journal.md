@@ -31,3 +31,5 @@
 - 13:45 adversarial float search for Pair+TS evaders with general psi (no near-ties), n=4..7.
 - 13:49 evader search: 2.1M runs, no evader (capped runs = near-tie translations). COMPLETENESS §16.
 - 13:50 (2,1) lead: orientation parity flips every Z-move; D sign tied to det in far-third config. §12.
+- 13:51 testing generalized imaginary-cone rule ICC (z=x+y for A(x,y)<=-2, oriented null vectors; fire if A(z,z')>0) on YES + loops.
+- 13:52 ICC rule: fires on all 6 loops, never on YES; soundness modulo Dyer Z(W')⊆Z(W). COMPLETENESS §17.
