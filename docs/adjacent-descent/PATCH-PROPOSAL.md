@@ -1,0 +1,82 @@
+# Patch proposal for `user-impl/is_mutation_acyclic_adj.sage`
+
+This is a proposal only: `adj.sage` is not edited. It adds two cheap stopping rules and the entry
+cap. It is **sound**: every answer the unpatched program gives is unchanged. It **always halts**,
+thanks to the cap. In practice the rules stop every known loop within a few steps.
+
+## The diff
+
+```python
+# --- new helpers (anywhere above is_mutation_acyclic) ---
+def possig3(M):
+    # number of positive eigenvalues of a symmetric 3x3 integer matrix
+    # (Descartes' rule on the charpoly; exact, because the roots are real)
+    co = [c for c in M.charpoly().list()[::-1] if c != 0]
+    return sum(1 for a, b in zip(co, co[1:]) if a*b < 0)
+
+def shadow_fires(C, beacon, A):
+    # NO-certificates that cannot occur in a run ending obtuse (TERMINATION-PROOF Lemma 6.1)
+    n = C.nrows(); G = C*A*C.T; h = [C[i]*beacon for i in range(n)]
+    if any(h[i]^2 + h[j]^2 - G[i,j]*h[i]*h[j] <= 0 for i in range(n) for j in range(i+1, n)):
+        return True                                              # pair rule
+    return any(possig3(G.matrix_from_rows_and_columns(T, T)) <= 1
+               for T in Combinations(range(n), 3))               # triple-signature rule
+```
+
+```diff
+     for i in range(n):
+         C_vectors[i] = normalize(C_vectors[i], beacon)
++    E = (n*(1+max(abs(x) for x in U.list())))^ceil(n^6/2+3*n^5/2+15*n^4/2+15*n^3/4)   # CAP.md
+     while True:
++        if shadow_fires(C_vectors, beacon, A) or max(abs(x) for x in C_vectors.list()) > E:
++            return (False, None, C_vectors) if return_Cs else False
+         result = descend_adjacent(C_vectors, beacon, U)
+```
+
+Cost per step: `O(n²)` exact comparisons for the pair rule and `O(n³)` small characteristic
+polynomials for the triple rule, alongside the `O(n³)` scan the program already does. `E` is computed
+once. It has about `10⁴` digits for `n = 5`, and comparing integers against it is cheap.
+
+## Why the answers do not change (soundness)
+
+All three tests return `False` only on runs that could never end obtuse. Ending obtuse is the only way
+the program says `True`.
+
+* **Pair rule.** `D(x,y) = ψ(x)² + ψ(y)² − A(x,y)ψ(x)ψ(y) ≤ 0` for two state vectors.
+  * Suppose the run ends obtuse at `Γ`. By Lemma 6.1(c), `{x,y}` is a complete exceptional sequence in
+    a wide subcategory `≅ mod kQ_S` whose simples `σ₁, σ₂` have `ψ(σ_i) > 0` and `A(σ₁,σ₂) = −m ≤ 0`.
+  * `D` is half of `ψ·adj(A_S)·ψᵀ`, so it is invariant under `GL₂(Z)`. Computed on the simples it is
+    `ψ(σ₁)² + ψ(σ₂)² + mψ(σ₁)ψ(σ₂) > 0`.
+  * See PAIR-RULE.md, which also proves the version for all pairs of real roots, via Dyer.
+* **Triple-signature rule.** Three state vectors whose `A`-Gram has exactly one positive eigenvalue.
+  * By Lemma 6.1(c), their span carries the Tits form `2I − N` of an acyclic quiver with 3 vertices.
+  * `tr N = 0` together with Perron–Frobenius (`ν₁ ≥ |ν₃|`) gives `ν₂ ≤ 0`. So the form has two
+    eigenvalues `≥ 2`, and its signature is a congruence invariant.
+  * See COMPLETENESS.md §9, which also proves the version for all triples of real roots, via Dyer and
+    reverse Cauchy–Schwarz.
+* **Entry cap.** CAP.md: at the best class, every visited entry is `≤ E`. So the cap never cuts off a
+  run that would answer `True` there.
+* Lemma 6.1 uses Igusa–Schiffler and Crawley-Boevey/Ringel (exceptional sequences in hereditary
+  categories). CAP.md is a paper proof; its Lean formalization is planned in
+  CAP-LEAN-BLUEPRINT.md, not yet started.
+
+## Why it always halts
+
+There are finitely many integer states with entries `≤ E`, and total height strictly decreases. So
+the loop runs at most `n((2E+1)ⁿ − 1)` times (Lean: `adj_capped_halts`, for any cap).
+
+## What it does in practice
+
+| input | first `False` from |
+|---|---|
+| D, D′, D″, E (Markov `K = 0` loops) | triple rule, step 0 |
+| U8, U10 (tubular loops) | triple rule, steps 9 and 15 (pair rule at 10 and 15) |
+| U9 | pair rule, step 0 |
+| 129 stored suspects | every long run stopped by step 25 |
+| 200 YES instances | no rule fires; answers unchanged |
+
+The cap has never been needed. Whether it can be dropped, i.e. whether the two rules are complete on
+their own, is the open question tracked in COMPLETENESS.md:
+* proved: complete on pair regimes, on semidefinite regimes, on `Z = ∅` with `α ≥ 3`, and on all
+  `p ≤ 1` blocks;
+* open: `Z = ∅` with `α ≤ 2`, and indefinite `Z`-blocks with `p ≥ 2`.

@@ -22,3 +22,5 @@
 - 13:32 Lemma 10.1 (finitely many Grams => finite run, under Salem/quadratic hypothesis) written. Next: empirical all-rules check on suspects; then Z=∅ negative growth.
 - 13:34 Lemma 11.1 no-stuck-pairs + (2,1) three-body setup written. Next: all-rules empirical validation (pair+nullpair+TS) on 129 suspects + 200 YES; then final summary.
 - 13:37 allrules_check: all long suspects caught by step<=25; YES never fires. COMPLETENESS §13.
+- 13:38 writing PATCH-PROPOSAL.md (TS + Pair + cap; sound + halting), reading adj.sage main loop.
+- 13:39 PATCH-PROPOSAL.md written (TS+Pair+cap, sound+halting, adj.sage untouched).
