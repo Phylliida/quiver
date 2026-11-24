@@ -51,3 +51,5 @@
 - 15:03 idea: TAN' rule (finite-covolume (2,1) triple, sign-adjusted Gram in {0,-1,-2}; fire if Q*_S(psi_S) >= 0). Sound via Dyer+DHR (full limit set). Testing on YES + evader.
 - 15:04 TAN' rule: catches evader, silent on 317 YES. §23.
 - 15:05 second evader (infinite-area (3,3,-3), psi in Q(sqrt3)) recorded §24; all evaders need V≠0 s-independent coincidence.
+- 15:20 user: prove the V=0 conjecture. Step 1: Lemma A (|Z|=3 bounded Z-Gram impossible at alg s with V=0, any rule) via Aut(M,chi_M) contraction + field argument. Reading V0.md Lemma D / Thm V.
+- 15:21 Lemma A written (V0-PROOF.md).
