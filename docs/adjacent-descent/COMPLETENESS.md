@@ -615,3 +615,37 @@ minimum by less than `K` per move, and only when `A(r,a) ≈ m` and `A(r,b) > 0`
 
 The long YES set is the strongest soundness check so far for ICC, because YES runs legitimately
 contain many pairs with `A ≤ −2`.
+
+## 20. Round 10: `Z = ∅` is closed under (R1)
+
+**Theorem 20.1.** Assume (R1): `ρ` is Salem or quadratic. In every infinite run (any move rule) with
+`Z = ∅`, Pair or ICC eventually fires.
+
+*Proof.* Suppose Pair and ICC never fire.
+1. **Late moves.** Heights converge per particle to `L_i > 0`, and the decreases tend to 0.
+   * By Theorem 2.2, eventually every move is an overshoot with `α ∈ {1,2}`.
+   * Choose `T` so large that a late move between particles `s` (mover) and `p` (pivot) needs
+     `L_p = 2L_s` for `α = 1` and `L_p = L_s` for `α = 2`. This is possible because there are
+     finitely many pairs, and the decrease `2h_s − αh_p → 0`.
+   * The mover keeps its identity and its limit: `h_{s'} = αh_p − h_s → L_s`.
+   * By Lemma 8.1, positive pairings stay `< K` after `T`.
+2. **Levels.** Give each particle pair the level `P_rs = L_rL_s`; there are finitely many levels. A
+   move changes only the pairings `A(r, s)` of the mover `s` with the other vectors `r`:
+   * `α = 1` (`s' = p − s`): `A(r,s') = A(r,p) − A(r,s) > A(r,p) − K`, and the pair `(r,p)` has
+     level `2P_rs`.
+   * `α = 2`: `A(r,s') ≥ min(A(r,s), −2 − K)` by Lemma 18.1 (ICC). The pair `(r,s)` keeps its level.
+3. **Induction from the top level down.** Let `V_t(P)` be the least pairing at level `P` at time `t`.
+   Set `B(P) = min(V_T(P), B(2P) − K, −2 − K)`, with `B(2P) = +∞` when `2P` is not a level. Induction on
+   `t` gives `V_t(P) ≥ B(P)` for all `t ≥ T`.
+4. **Conclusion.** All pairings lie in `[min_P B(P), K)`. So only finitely many χ-Grams occur, and
+   Lemma 10.1 (which uses (R1)) makes the run finite. Contradiction. ∎
+
+**Remarks.**
+* The proof does not use the first-found order at all. It is a statement about the rules, valid for
+  any move rule.
+* It is consistent with Counterexample B (any-step, `Z = ∅`). There Pair fires on its `α ≥ 3`
+  overshoots, and (R1) fails anyway: `f = x⁴ − 7x³ + 13x² − 7x + 1` has four real roots.
+* **Updated open list:** only regime (d) remains. That is `|Z| ≥ 3` with an indefinite `Z`-lattice
+  (TS covers `p ≤ 1`), with an unbounded `Z`-Gram (Lemma 14.1), plus the exact degenerate
+  coincidences. Separately, (R1) is needed for `Z = ∅`. Without (R1) the program can fall back on the
+  cap.

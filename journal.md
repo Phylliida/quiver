@@ -38,3 +38,5 @@
 - 13:55 summary §5 updated through §18; PATCH-PROPOSAL mentions ICC.
 - 13:55 handoff written.
 - 13:58 validation with ICC: all 129 suspects caught; 200+117 YES silent. §19.
+- 13:59 memory updated with ICC/Thm 18.3.
+- 14:01 THEOREM 20.1: Z=∅ closed under R1 (Pair+ICC, any rule) via level induction on L_rL_s. COMPLETENESS §20.
