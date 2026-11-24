@@ -307,6 +307,44 @@ TS on a `Z`-triple. The remaining cases are:
 * The two large terms of the conservation law cancel exactly when that nested pair has `D → 0`. So the
   sign of `D` on the nested pair decides the case. *Unfinished.*
 
+## 10. Round 6: infinite runs have unbounded Gram matrices
+
+**Lemma 10.1 (finitely many Grams ⇒ finite run).** Hypothesis (R1): the Perron factor `f` of `χ_c` is
+irreducible and palindromic, and `ρ^{±1}` are its only roots off the unit circle (`f` is a Salem
+polynomial or has degree 2).
+
+Under (R1), a run under any rule whose states take only finitely many χ-Gram matrices is finite. So
+every infinite run has `sup_t max_{a<b} |G_ab(t)| = ∞`.
+
+*Proof.*
+1. Suppose the Gram `G*` occurs infinitely often. Two states with the same χ-Gram differ by
+   `x ↦ xX`, where `X ∈ Aut(Zⁿ, χ)`: from `C₁UC₁ᵀ = C₂UC₂ᵀ` we get `C₁ = C₂X` with `XUXᵀ = U`.
+2. Serre duality `χ(x,y) = −χ(y,Φx)` determines `Φ` from `χ`, so `X` commutes with `Φ`.
+3. Then `λ₊∘X = κλ₊` and `λ₋∘X = κ'λ₋`.
+4. `X` preserves χ, and `W_K = ker f(Φ)` is χ-orthogonal to the other isotypic parts. So
+   `X|_{W_K} = q(Φ)`, with `κ = q(ρ)` and `κ' = q(ρ⁻¹) = σ(κ) = 1/κ`.
+5. Hence `κ` is a unit of an order in `K = Q(ρ)` with `κσ(κ) = 1`. That group has rank
+   `a + c₊ = 1` under (R1). So the values `|κ|` form a discrete subset of `(0,∞)`.
+6. The heights of the state `C*X` are `sκλ₊(C*_i) + λ₋(C*_i)/(sκ) ∈ (0, H]`. As `κ → ∞` or
+   `κ → 0` some height leaves `(0, H]`, because `λ₊` and `λ₋` are nonzero on the basis `C*`. So
+   `|κ|` lies in a compact interval, and only finitely many values occur.
+7. Equal `κ` gives equal heights on `C*`, hence equal total height. Strictly decreasing total height
+   allows at most one such state.
+8. So finitely many states have Gram `G*`, contradicting step 1. ∎
+
+**Consequence for `Z = ∅`.**
+* With Pair silent, positive pairings are `< K` (Lemma 8.1). So the unbounded entries are
+  **negative pairings**, `A(γ_i,γ_j) → −∞` along a subsequence.
+* Such configurations are locally YES-like:
+  * a pair with `A(x,y) = −N` has `D = h_x² + h_y² + N h_x h_y > 0`;
+  * a triple with all pairings `≤ −N` has `det < 0` and `p = 2`.
+
+  So no pair or triple rule can see them. A proof for this regime has to use the dynamics: the
+  overshoot moves with `α ≤ 2` that create the negative growth (Cor. 6.2).
+
+**Consequence for regime (d).** Theorem 3.1 obtained "semidefinite" from bounded `Z`-Gram data.
+Lemma 10.1 shows that the whole Gram is unbounded in every infinite run.
+
 ## 5. Summary
 
 * **Proved:**

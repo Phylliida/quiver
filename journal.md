@@ -19,3 +19,4 @@
 - 13:23 user away until 15:00; continuing completeness proof autonomously. Plan: (A) witness-existence framing (dovetail), (B) Z=∅ via invariant/negative entries, (C) (d) via V0 Lemma D/Theorem V.
 - 13:27 NEW: triple signature rule TS (3 roots spanning a space with exactly one positive eigenvalue of A => NO), proof via Dyer + reverse Cauchy-Schwarz pigeonhole. Subsumes Tri, catches (1,2) blocks (V0 Thm1 regime, Vieta cascades). Testing.
 - 13:29 TS proved + data (fires on all 6 loops, never on 200 YES). COMPLETENESS §9. Next: (2,1) |Z|=3 via conservation law; Z=∅.
+- 13:32 Lemma 10.1 (finitely many Grams => finite run, under Salem/quadratic hypothesis) written. Next: empirical all-rules check on suspects; then Z=∅ negative growth.
