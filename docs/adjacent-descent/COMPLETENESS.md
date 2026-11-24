@@ -217,6 +217,40 @@ Facts established along the way:
 Both routes reduce to the same unknown: **how the vectors approach the limit direction `v`.** This
 is the point where numerics should guide the next step.
 
+## 8. Round 4: targeted numerics, then a step toward impossibility
+
+### 8.1 Targeted search (`front_pattern.py 1 100000 3000 150`, 71 s)
+
+Setup: 100 000 random `U` (n = 4–6) seeded with the front pattern (`G₀₁ = 0`, `G₀₂ ∈ {1,2}`,
+`G₁₂ ≠ 0`), random generic `ψ`, first-found, cap 3000 steps.
+
+Results:
+* 99 975 runs halted.
+* Only 29 had three or more `L ≠ ∅` front moves, and the pattern never sustained itself.
+* All 25 runs that hit the cap are **single pure `α = 2` translations**:
+  * a constant decrease `2ψ(δ)` per step, with `ψ(δ) ~ 10⁻⁴` caused by near-ties in the random `ψ`;
+  * `L = ∅` throughout;
+  * at most `H/(2ψ(δ)) ≤ 10⁵` steps left, so finite.
+* No `Z = ∅` run (infinitely many moves with decreases tending to 0) appeared.
+
+### 8.2 Bounded positive pairings (proved)
+
+**Lemma 8.1.** Late in a `Z = ∅` run in which Pair is silent, every positive pairing between state
+vectors satisfies `A(γ_i,γ_j) < K := H/L + L/H`. Here `H` is the initial maximum height and
+`L = L_min/2`.
+
+*Proof.* Heights lie in `[L, H]`, so `ψ_i/ψ_j + ψ_j/ψ_i ≤ K`. Then `A_ij ≥ K` gives
+`D_ij ≤ ψ_iψ_j(K − A_ij) ≤ 0`, which is a firing. ∎
+
+**Corollary 8.2 (translations are directed).** Consider a translation in that regime, with direction
+`δ` and pair vectors `a + kδ`. Every state vector `r` with `A(r,δ) > 0` makes `A(r, a+kδ)` exceed `K`
+within `K/A(r,δ)` steps. So such a translation is cut off after boundedly many steps. A long
+translation needs `A(r,δ) ≤ 0` for every state vector `r`.
+
+**Invariant.** If `A₀ = U + Uᵀ` is invertible, then `h(t)ᵀ A(t)⁻¹ h(t) = ψᵀ A₀⁻¹ ψ` is constant along
+the run, where `h(t) = C(t)ψ` and `A(t) = C(t)A₀C(t)ᵀ`. Lemma 8.1 bounds the positive entries of
+`A(t)`, while the vectors are unbounded. So the growth has to happen in the negative entries.
+
 ## 5. Summary
 
 * **Proved:**

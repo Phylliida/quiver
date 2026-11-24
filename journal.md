@@ -13,3 +13,6 @@
 - 2026-11-24: COMPLETENESS.md proof attempt (not complete: open Z=∅ α≤2, indefinite |Z|≥3 locating witness). Null-pair rule (A(δ,δ')>0) sound + data.
 - 2026-11-24: user: continue proving completeness. Launching completeness prover agent (2 agents: V0, completeness). Writes COMPLETENESS.md updates + completeness-journal.md.
 - 2026-11-24: V0 agent done: Thm 1 (|Z|=3 sig (1,2) excluded at user s, V=0); Vieta cascades evade state-pair rule (transcendental psi), one-reflection pairs catch them. Committed.
+- 2026-11-24: numerics: zinf_sweep.py — random U (n=4..7, |entries|<=3), first-found at default s, cap 4000; flag long runs; classify Z=∅ vs Z≠∅; α histogram of late moves.
+- 2026-11-24: targeted construction (front_pattern.py): U with front pattern G01=0,G02∈{1,2},G12≠0; random generic psi; float run; count L≠∅ front moves, length, pair-rule firing.
+- 2026-11-24: front_pattern numerics: 100k targeted, no Z=∅; capped runs = single α=2 translations (near-ties). Lemma 8.1 bounded positive pairings. COMPLETENESS §8.
