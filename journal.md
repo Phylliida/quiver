@@ -46,3 +46,5 @@
 - 14:48 cone_dfs2 works: (3,3,3) cyclic gives Markov-type cascade (TS catches). Running (2,1) blocks.
 - 14:55 (2,1) cascades exist for special psi; Pair/ICC fire mid-cascade at centroid psi (not robustly verified). §21.
 - 14:57 ICC fires pure-integer (psi-independent) mid-cascade on 3/4 (2,1) cascades; recorded §21.
+- 15:01 FOUND: ICC-avoiding periodic cascades on (2,1) blocks (2,2,-2) [psi in Q(sqrt5), no rule fires 144 steps] and (3,3,-3) [psi in Q(sqrt3)]; both have psi(1,1,-1)=0 (rational kernel, tangency case). Verifying.
+- 15:02 Evader for general psi recorded (§22): periodic (2,1) cascade, psi in Q(sqrt5), tangency + rational kernel; fast rules incomplete for general psi; for program needs degenerate V≠0 coincidence.

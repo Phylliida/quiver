@@ -712,3 +712,44 @@ for *every* `ψ` that realizes the itinerary, including the limiting cascade fun
 So, for the cascade itineraries found, **ICC provably catches every realization**. Pair fires even
 earlier at the centroid. This supports the conjecture that Pair + TS + ICC are complete on regime (d)
 as well, but it is not a proof: other itineraries, longer cascades and larger `|Z|` are untested.
+
+## 22. Round 12: an explicit evader of Pair + TS + ICC for a special `ψ` (tangency case)
+
+Search: cone-DFS, pruning every state where pure-integer ICC fires
+(`cone_dfs2.py X Y Z T 12 prune_icc`).
+* On all six `(2,1)` blocks tried, long ICC-avoiding runs remain: 45–143 phases.
+* Two of them are **periodic**, with only 2 distinct Grams, and their limiting `ψ` is quadratic.
+
+**Evader** (`v0/periodic_check.py`, 300 digits):
+* Block: `U = [[1,2,2],[0,1,−2],[0,0,1]]`, so `A = [[2,2,2],[2,2,−2],[2,−2,2]]` with signature
+  `(2,1)`. It is congruent to the acyclic `(2,2,2)` triangle, an ideal hyperbolic triangle group.
+* Functional: `ψ = (−1, φ−1, −(2−φ))`, with `φ` the golden ratio. It satisfies:
+  * `Q*_M(ψ) = 0`: tangency, Lemma 14.1;
+  * `ψ(1,1,−1) = 0`: a rational, spacelike kernel vector, `A(w,w) = 10`.
+* Result:
+  * first-found runs forever, periodically;
+  * heights fall below `10⁻⁸⁴` within 400 steps, while entries grow past `10⁸²`;
+  * **no rule fires**: Pair (`α = 2` only, so `D = (h−h')² > 0`), ICC including null-vector
+    orientations, and TS (since `p = 2`).
+* The `(3,3,−3)` block has a similar periodic ICC-avoiding cascade, with `ψ ∈ Q(√3)` and again
+  `ψ(1,1,−1) = 0`. There Pair does fire, at step 100.
+
+**What this means.**
+* The fast rules are **not complete for arbitrary `ψ`**. Regime (d) has a genuine evader in the
+  tangency case of Lemma 14.1.
+* For the user's program the block only sees `ψ|_M`. Reproducing this evader would therefore need the
+  **degenerate s-independent coincidence**: `λ₊|_M ∥ λ₋|_M`, isotropic for `Q*_M`, vanishing on a
+  rational `w ∈ V`.
+  * This is the `(2,1)` analogue of mechanism D, whose `K = 0` Markov block needs `W ∈ V`. It requires
+    `V ≠ 0`, together with `rk M = 3 ≤ [K⁺:Q]`, hence `n ≥ 6`.
+  * It is *not ruled out*. Whether it embeds in an actual NO quiver with a chain condition (as in
+    Theorem 9.3) is open.
+* **Possible fix (unproved).** A tangency rule: a state triple of signature `(2,1)` with
+  `Q*_S(ψ|_S) = 0` exactly means NO. It is sound when the triple's reflection group has full limit
+  set (finite covolume, for example the ideal `(2,2,2)` triangle), because there `ψ > 0` on the whole
+  closed nappe in a YES run. In general the tangent point could lie outside the limit set.
+  Alternatively, an R3-style exact test for the degenerate coincidence. Either way the **entry cap
+  still guarantees halting**.
+* **Revised conjecture.** Pair + TS + ICC are complete when `V = 0` (no rational kernel vectors). With
+  `V ≠ 0`, the degenerate `(2,1)` tangency trap has to be handled separately, just as R3 handles
+  mechanism D.
