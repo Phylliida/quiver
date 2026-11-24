@@ -428,18 +428,41 @@ semidefinite case; here it gives tangency in the nondegenerate case.
   `(2,1)`, `> |Δτ|`).
 * Negative `Z`-pairings are invisible to the pair and triple rules (§10).
 
-## 5. Summary
+## 5. Summary (updated through §14, 2026-11-24 afternoon)
 
-* **Proved:**
-  * all rules are sound, at any order, under any rule and at any `s`;
-  * they are complete on `|Z| = 2`, on semidefinite `Z`, and on `Z = ∅` runs with infinitely many
-    `α ≥ 3` moves;
-  * `Z = ∅` reduces to `α ≤ 2` overshoots.
-* **Open:**
-  * (i) `Z = ∅` with `α ≤ 2` (the cross terms in §3.1; the `α = 1` case);
-  * (ii) indefinite `|Z| ≥ 3`: higher rank, and locating the witness among the pairs the rule actually
-    checks.
-* **Empirically:** Pair ∪ Tri catches every long run among the 129 stored suspects, and nothing fires
-  on YES runs.
-* **Most useful next evidence:** a run in (i) or (ii) on which all rules stay silent. The V0 agent's
-  (3,3,3) probe targets (ii).
+**Rules.** All are sound: they never fire if some run at the order ends obtuse.
+* Pair (`D ≤ 0`), on state pairs or any pair of real roots.
+* Null pair (`A(δ,δ') > 0`).
+* **TS**: three roots spanning a space with one positive eigenvalue.
+* Tri ⊂ TS, and R3.
+* Entry cap (CAP.md), the only proved *complete* condition.
+* PATCH-PROPOSAL.md packages Pair + TS + cap for `adj.sage`.
+
+**Proved coverage (patched program, any `s` unless stated).**
+
+| regime | covered by |
+|---|---|
+| `|Z| = 2` | Pair (`D = 0`) |
+| semidefinite `Z` | R3 (Thm 3.1) |
+| `Z`-lattice with `p ≤ 1` (rank-one, `(1,2)`, `(1,1,1)`, …) | TS (§9) |
+| `Z = ∅` with infinitely many `α ≥ 3` moves | Pair (Thm 2.2) |
+| any regime whose (`Z`-)Gram stays bounded | Lemma 10.1 (under hypothesis (R1)), Lemma 14.1 (tangency, exact algebraic) |
+
+**Reductions of what is open.**
+* **`Z = ∅`.** Pair silent forces:
+  * only `α ≤ 2` overshoots;
+  * front moves with `L ≠ ∅` (Cor. 6.2);
+  * positive pairings `< K` (Lemma 8.1), hence unbounded **negative** pairings (Lemma 10.1).
+  * With Pair silent, admissibility is purely combinatorial (Lemma 11.1).
+* **Indefinite `Z` with `p(M) ≥ 2`.**
+  * Must have an unbounded `Z`-Gram (Lemma 14.1), unless it hits an exact degenerate coincidence.
+  * The smallest case `(2,1)`, `|Z| = 3` is set up as a three-body system with a conservation law
+    (§9, §12).
+
+**Data.** Every rule is silent on 200/200 YES runs. Every long run among the 129 stored suspects is
+caught by step 25. Targeted and random searches (about 10⁵ runs) found no run in either open regime;
+every long run was a finite `α = 2` translation caused by a near-tie in `ψ`.
+
+**The crux, in one sentence.** Negative pairings are invisible to every local (pair or triple) shadow
+test, because such configurations look YES-like. So closing the proof needs a dynamical argument that
+the first-found order cannot keep growing negative pairings forever.
