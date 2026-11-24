@@ -383,6 +383,19 @@ In the isotropic basis `(v, v')` of that plane, `w_i ≈ ε_i(e^{τ_i} v + e^{�
 What is still needed: a potential showing that this three-body system cannot run forever with
 `log h → −∞` under the first-found order. *Open.*
 
+## 13. All fast rules together (`allrules_check.py`, default `s`, 120 digits, cap 3000)
+
+The rules checked are Pair (state pairs), Null pair (archive of null vectors) and TS (state triples).
+
+| set | outcome |
+|---|---|
+| 129 stored suspects | 123 halted, a rule fired first · 4 hit the cap, caught at steps 0–25 · 2 halted, no rule fired (short runs) |
+| 200 YES runs | 200 obtuse, **no rule ever fired** |
+
+On every run of 600 steps or more, the first firing comes at step ≤ 25, and usually at step 0–2. TS is
+usually first. The exception is U9 (1177 steps), where Pair and Null pair fire at step 0 and TS only at
+1176.
+
 ## 5. Summary
 
 * **Proved:**
