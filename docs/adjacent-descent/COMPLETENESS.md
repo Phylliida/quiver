@@ -118,6 +118,76 @@ Take a rank-one (Markov) block with `K = ψ(W) ≠ 0` and `ψ` injective on the 
 So "`R_H` infinite ⇒ some witness" is false. A completeness proof must combine witnesses with the
 first-found dynamics, in line with TERMINATION-PROOF.md §7.
 
+## 6. Progress, round 2
+
+### 6.1 `Z = ∅` must be driven by `L ≠ ∅` moves at the front (proved)
+
+**Lemma 6.1 (loaded pairs).** Take an infinite first-found run with `Z = ∅` in which Pair is silent.
+After the time of Theorem 2.2, every move lands its pair at positions `(q,q+1)`, with `q = a + |L|`.
+Right after the move, that pair is **loaded**: it is admissible, and any uninterrupted continuation of
+first-found at that pair lowers the total height by `≥ L_min − o(1)`.
+
+*Proof.* Overshoot plus sign normalization makes the new Gram entry `+α`, and the two vectors are
+consecutive, so they are wiggle-adjacent.
+* **`α = 1`.** The heights are `(h_p − h_m, h_p)`, with `h_p ≈ 2h_m`. The only admissible move is "`p`
+  through `v`", with decrease `h_p − h_m ≈ L_m`.
+* **`α = 2`.** The heights are `(h_p − g, h_p)`. The admissible move continues the translation by `δ`,
+  each step lowering the total by `2g`. Run to its end, the translation lowers it by about
+  `2(h_p − g) ≥ L_min`. ∎
+
+**Corollary 6.2.** In that regime:
+* every move happens at a pair `(a',b')` with `a'` at most the first loaded position, and strictly
+  smaller when that pair came from an `α = 1` move;
+* with Lemma 4.1 (positions `< a*` frozen, pairs `(a',·)` with `a' < a*` never admissible), every late
+  move at `(a*, b)` has `L ≠ ∅`.
+
+For the second point: with `L = ∅` the move would load `(a*, a*+1)`. An `α = 1` move would then
+force a move at `a' < a*`, and an `α = 2` move would run its translation uninterrupted. Both are
+contradictions.
+
+This sharpens Lemma 4.4. Before, a `Z = ∅` regime needed "`α ≥ 3` at the front, or `L ≠ ∅`". With
+Pair silent it needs **infinitely many `L ≠ ∅` moves at `(a*, ·)` with `α ∈ {1,2}`, each sliding a new
+vector `ℓ₀` into position `a*`.** What remains is the combinatorics of these moves.
+
+### 6.2 The growth mechanism: why the data fire on "block vector × outside vector"
+
+**Lemma 6.3.**
+* Let `γ_t` be the vectors of one particle, with `|γ_t| → ∞` along a subsequence, `γ_t/|γ_t| → v`
+  (isotropic, `ψ(v) = 0`), and `ψ(γ_t) ≥ c > 0`.
+* Let `w` be any real root with `A(w,v)·ψ(w) > 0`.
+
+Then `D(w, γ_t) → −∞`. So Pair, applied to the root pair `(w, γ_t)`, eventually fires.
+
+*Proof.* `A(w,γ_t) = |γ_t|(A(w,v) + o(1))` and `ψ(γ_t) ∈ [c, H]`, so
+`D = ψ(w)² + ψ(γ_t)² − A(w,γ_t)ψ(w)ψ(γ_t) ≤ O(1) − c|γ_t|(A(w,v)ψ(w) + o(1))`. ∎
+
+**Corollary 6.4 (`Z = ∅`, conditional).** Every `Z = ∅` run has such a `γ_t`, with `c = L_min`. So
+Pair, run against a fixed finite test set of real roots (for example `±e_i` together with the vectors
+seen so far), is complete on `Z = ∅` whenever
+* (Z1) `Av ≠ 0`, and
+* (Z2) some test root `w` has `A(w,v)ψ(w) > 0`.
+
+(Z2) fails only if `ψ(w)` and `A(w,v)` have opposite signs, or one vanishes, on every test root. That
+is a "two functionals in opposite quadrants on all roots" condition. It is not excluded yet.
+
+In regime (d) the same computation gives `D(w,γ_t) ≈ ψ(w)² − |γ_t|ψ(γ_t)·A(w,v)ψ(w)`. So Pair fires
+when `|γ_t|ψ(γ_t)` grows, and may not when it stays bounded. The size of `|γ|·ψ(γ)` for roots
+approaching `v` depends on how they approach it:
+* `~ 1/|γ|` for dihedral or hyperbolic limit roots;
+* `O(1)` for conical limit points;
+* `~ |γ|` for parabolic points.
+
+### 6.3 Where this leaves the proof
+
+* **`Z = ∅`.** Two independent ways to finish:
+  * (i) the combinatorics of `L ≠ ∅` front moves (Cor. 6.2);
+  * (ii) the sign conditions (Z1)/(Z2) (Cor. 6.4).
+
+  Either one would close the regime.
+* **(d).** Lemma 6.3 plus §3.2 suggest the true dividing line is the approach type at `v`. Closing
+  this needs limit-set geometry of the reflection group of `M`, which may not be a Coxeter group for NO
+  inputs.
+
 ## 5. Summary
 
 * **Proved:**
