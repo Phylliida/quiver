@@ -444,44 +444,39 @@ semidefinite case; here it gives tangency in the nondegenerate case.
   `(2,1)`, `> |Δτ|`).
 * Negative `Z`-pairings are invisible to the pair and triple rules (§10).
 
-## 5. Summary (updated through §14, 2026-11-24 afternoon)
+## 5. Summary (updated through §18, 2026-11-24 ~14:00)
 
 **Rules.** All are sound: they never fire if some run at the order ends obtuse.
-* Pair (`D ≤ 0`), on state pairs or any pair of real roots.
-* Null pair (`A(δ,δ') > 0`).
+* **Pair** (`D ≤ 0`).
 * **TS**: three roots spanning a space with one positive eigenvalue.
-* Tri ⊂ TS, and R3.
-* Entry cap (CAP.md), the only proved *complete* condition.
-* PATCH-PROPOSAL.md packages Pair + TS + cap for `adj.sage`.
+* **ICC**: imaginary vectors `x + y` from pairs with `A ≤ −2`, and oriented null vectors from pairs with
+  `A = 2`; fire if two of them pair positively (Dyer, arXiv:1210.5206, Thm 6.3).
+* Null pair ⊂ ICC, Tri ⊂ TS, and R3.
+* Entry cap: the only proved *complete* condition. PATCH-PROPOSAL.md packages Pair + TS + cap, with
+  ICC optional.
 
-**Proved coverage (patched program, any `s` unless stated).**
+**Proved coverage** (patched program; any `s` unless stated; (R1) = Salem or quadratic `ρ`).
 
 | regime | covered by |
 |---|---|
 | `|Z| = 2` | Pair (`D = 0`) |
 | semidefinite `Z` | R3 (Thm 3.1) |
-| `Z`-lattice with `p ≤ 1` (rank-one, `(1,2)`, `(1,1,1)`, …) | TS (§9) |
+| `Z`-lattice with `p ≤ 1` | TS (§9) |
 | `Z = ∅` with infinitely many `α ≥ 3` moves | Pair (Thm 2.2) |
-| any regime whose (`Z`-)Gram stays bounded | Lemma 10.1 (under hypothesis (R1)), Lemma 14.1 (tangency, exact algebraic) |
+| `Z = ∅` with only `α = 2` late moves | Pair + ICC + (R1) (Thm 18.3; translations have `< K + 3` steps) |
+| any regime with a bounded Gram | Lemma 10.1 (R1); with a bounded `Z`-Gram, Lemma 14.1 (tangency, exact algebraic) |
 
-**Reductions of what is open.**
-* **`Z = ∅`.** Pair silent forces:
-  * only `α ≤ 2` overshoots;
-  * front moves with `L ≠ ∅` (Cor. 6.2);
-  * positive pairings `< K` (Lemma 8.1), hence unbounded **negative** pairings (Lemma 10.1).
-  * With Pair silent, admissibility is purely combinatorial (Lemma 11.1).
-* **Indefinite `Z` with `p(M) ≥ 2`.**
-  * Must have an unbounded `Z`-Gram (Lemma 14.1), unless it hits an exact degenerate coincidence.
-  * The smallest case `(2,1)`, `|Z| = 3` is set up as a three-body system with a conservation law
-    (§9, §12).
+**Open.**
+* `Z = ∅` with infinitely many `α = 1` moves. These carry negativity from pivot to mover:
+  `A(r, a − b) = A(r,a) − A(r,b)`.
+* Indefinite `Z` with `p(M) ≥ 2` and an unbounded `Z`-Gram. The smallest case is `(2,1)` with
+  `|Z| = 3`; the orientation-parity lead is in §12.
 
-**Data.** Every rule is silent on 200/200 YES runs. Every long run among the 129 stored suspects is
-caught by step 25. Targeted and random searches (about 10⁵ runs) found no run in either open regime;
-every long run was a finite `α = 2` translation caused by a near-tie in `ψ`.
-
-**The crux, in one sentence.** Negative pairings are invisible to every local (pair or triple) shadow
-test, because such configurations look YES-like. So closing the proof needs a dynamical argument that
-the first-found order cannot keep growing negative pairings forever.
+**Data.**
+* Pair, TS and ICC never fire on the 200 YES runs.
+* Every long run among the 129 stored suspects is caught by step 25. ICC and TS catch all six
+  certified loops by step 13.
+* About 2·10⁶ adversarial runs found no evader. Every long run seen is a finite near-tie translation.
 
 ## 15. Roadmap for closing the gap (written 2026-11-24, end of the autonomous session)
 

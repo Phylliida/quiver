@@ -60,6 +60,13 @@ the program says `True`.
   categories). CAP.md is a paper proof; its Lean formalization is planned in
   CAP-LEAN-BLUEPRINT.md, not yet started.
 
+**Optional third rule (ICC).** Fire if `A(x+y, x'+y') > 0`, or `A(x+y, δ⁺) > 0`, or
+`A(δ⁺, δ⁺') > 0`, for state pairs with `A(x,y), A(x',y') ≤ −2` and oriented null vectors `δ⁺` of state
+pairs with `A = 2`. It is sound by Lemma 6.1(a), Dyer's canonical simple systems, Dyer arXiv:1210.5206
+Thm 6.3, and `A ≤ 0` on the imaginary cone (COMPLETENESS.md §17). It fires on all six known loops by
+step 13 and never on YES runs. It also gives the only proved progress on the open `Z = ∅` regime
+(Theorem 18.3).
+
 ## Why it always halts
 
 There are finitely many integer states with entries `≤ E`, and total height strictly decreases. So

@@ -35,3 +35,4 @@
 - 13:52 ICC rule: fires on all 6 loops, never on YES; soundness modulo Dyer Z(W')⊆Z(W). COMPLETENESS §17.
 - 13:53 Thm 18.3: Z=∅ with only α=2 late moves impossible (ICC+Pair+R1). Translations bounded. COMPLETENESS §18.
 - 13:54 verified citation Dyer arXiv:1210.5206 Thm 6.3 (Z(W') ⊆ Z(W)) via abstract; updated §1, §17.
+- 13:55 summary §5 updated through §18; PATCH-PROPOSAL mentions ICC.
