@@ -70,3 +70,62 @@ conventions.
 
 The rule fires on states that are a block vector paired with an outside vector. The block vectors have
 small heights and growing pairings, so `A·ψ(g)` becomes comparable to `ψ(e_j)`.
+
+## Stronger form: any two real roots
+
+**Claim.** If some run at this order ends obtuse, then `D(x,y) > 0` for every two linearly independent
+real roots `x, y ∈ Δ_U`, not only for vectors of a state. So `D ≤ 0` on *any* pair of real roots
+(for example `x` and `s_z(y)` for state vectors `x, y, z`) means NO.
+
+*Proof.*
+1. By Lemma 6.1(a), `(W_U, Γ)` is a based root system with `Δ_U = W_UΓ ⊂ ±NΓ`, and
+   `P = {ψ > 0} = Δ_U ∩ NΓ` is its standard positive system.
+2. By Dyer's theorem, the reflection subgroup `⟨s_x, s_y⟩` has a canonical simple system
+   `{ξ₁, ξ₂} ⊂ P` with `A(ξ₁,ξ₂) ≤ 0`. It spans `span(x,y)`.
+3. Under a rational change of basis `P`, `adj` gains the factor `det(P)² > 0`, so the sign of `D` is
+   unchanged.
+4. Hence `sign D(x,y) = sign(ψ(ξ₁)² + ψ(ξ₂)² − A(ξ₁,ξ₂)ψ(ξ₁)ψ(ξ₂)) = +`. ∎
+
+So `D > 0` on all root pairs is a property of `(U, ψ)` alone: it is necessary for `ψ` to lie in a Tits
+cone.
+
+## Sweep of the stored suspects (`sweep_rules.py 120 3000`)
+
+The sweep covers 129 distinct `U` taken from the `termination/ffh/*.log` suspect logs and from
+`evasion/cand_*`. Each was run under first-found at the algebraic `s`, with 120 digits and a cap of
+3000 steps.
+
+| outcome | count |
+|---|---|
+| halted (stall), pair rule fired earlier | 99 |
+| halted (stall), pair rule and Tri fired | 22 |
+| halted (stall), only Tri fired | 2 |
+| halted (stall), nothing fired | 2 |
+| hit the 3000-step cap, pair rule fired (at step ≤ 25) | 4 |
+
+* Every run that hit the cap, and every run that stalled only because the precision ran out, had
+  the pair rule fire within 25 steps. This includes D, D″, U8, U9 and U10.
+* No run hit the cap without a firing.
+* The rule fired on no obtuse run (here and on 200 YES runs).
+* The one long run without Tri is the rank-4 `[[1,3,-3,2],[0,1,1,-3],[0,0,1,-2],[0,0,0,1]]`, where the
+  pair rule fires at step 25.
+
+## Completeness: a sketch, not a proof
+
+How each regime of Theorem 3.3 / T-Thm 5.1 is covered:
+* **`|Z| = 2`.** `D = 0` on the `Z`-pair. This is R1.
+* **Semidefinite `Z`.**
+  * `K = 0` gives exact ties `ψ(x) = ψ(x + kW)` between real roots with `A = 2`, so `D = 0` on such pairs.
+  * Tri and R3 also cover this regime.
+* **`Z = ∅`, late overshoots with `α ≥ 3`.** The moving pair has `D < 0` (above).
+* **`|Z| ≥ 3`, indefinite (regime (d)).** Heuristically: let `Λ` be the limit set of the reflection
+  group of `M`. `ψ|_M` vanishes at a limit direction `v ∈ Λ`.
+  * If `ψ` takes both signs on `Λ`: dihedral limit roots are dense in `Λ` (Hohlweg–Labbé–Ripoll /
+    Dyer–Hohlweg–Ripoll; to be checked). So some dihedral root pair in `M` has its two isotropic rays
+    on opposite sides of `ker ψ`, i.e. `D < 0`.
+  * If `ψ ≥ 0` on `Λ` and `v` is a dihedral limit root: `D = 0` exactly, an algebraic coincidence.
+  * If `ker ψ` is tangent to a full-sphere `Λ`: `ψ_M adj(A_M) ψ_Mᵀ = 0`, again an exact algebraic
+    condition.
+  * **Residual:** `ψ` supports a fractal `Λ` at a non-dihedral point, or `M` has a higher-signature
+    form. Separately, the argument needs a based root system on `M`, which NO inputs may lack.
+* **`Z = ∅` with every late move of `α ≤ 2`.** Not covered.
