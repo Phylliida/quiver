@@ -188,6 +188,35 @@ approaching `v` depends on how they approach it:
   this needs limit-set geometry of the reflection group of `M`, which may not be a Coxeter group for NO
   inputs.
 
+## 7. Round 3: impossibility attempt for `Z = ∅` with only `α ≤ 2` (not closed)
+
+Facts established along the way:
+* **`α = 2` moves fix the null vector.** An overshoot `(x,y) → (2y − x, y)` sends `δ = x − y` to `−δ`.
+  Every further step at that loaded pair costs exactly `2ψ(δ)`. Run to its end, the translation costs
+  `≈ 2h ≥ 2L_min`.
+* **Structure of front moves.** Take a front move at `(a*, b)` with `L ≠ ∅` and front vector `x`.
+  * Every `ℓ ∈ L` has `χ(x,ℓ) = χ(ℓ,x) = 0`.
+  * The new front vector `ℓ₀` is therefore χ-orthogonal to the old one in both directions.
+  * The front triple `(x, ℓ, y)`, with `G_{ℓy} = β ≠ 0` and `α ∈ {1,2}`, is Lorentzian unless
+    `α = |β| = 1`. Its determinant is `−2` or `−8`.
+* **Active suffix of length 3.** Here the regime is impossible.
+  * After the front move the order is `(ℓ, v, x)` with `G_{ℓx} = 0`.
+  * A front move at `(ℓ, v)` has `L = ∅`, which is excluded.
+  * `(ℓ, x)` is not wiggle-adjacent, since `ℓ ≺ v ≺ x`.
+  * So only the loaded pair is left, a contradiction (Cor. 6.2 and the fact above about `α = 2`).
+  * A general proof needs the `R` block to sustain the front.
+
+**Why the sign route (Z2) is subtle.** Write `γ = |γ|(v + ε)`, so that `A(γ,v) = 1/|γ| − |γ|·A(ε,ε)/2`.
+* A transverse approach to `v` (`ε` spacelike) makes `A(γ,v) < 0`. So the particle's own vectors,
+  and reflections `s_γ(e_k)`, satisfy `A(w,v)ψ(w) ≤ 0`, consistent with (Z2) failing.
+* (Z2) needs roots that approach `v` from the timelike side. Whether they exist is a second-order
+  property of the approach.
+* If the approach directions span the tangent space at `v`, failure of (Z2) forces
+  `ψ ∝ −A(·,v)`. That is tangency, an algebraic coincidence excluded at the algebraic `s`.
+
+Both routes reduce to the same unknown: **how the vectors approach the limit direction `v`.** This
+is the point where numerics should guide the next step.
+
 ## 5. Summary
 
 * **Proved:**
