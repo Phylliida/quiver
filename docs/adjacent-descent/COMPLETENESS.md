@@ -396,6 +396,38 @@ On every run of 600 steps or more, the first firing comes at step ≤ 25, and us
 usually first. The exception is U9 (1177 steps), where Pair and Null pair fire at step 0 and TS only at
 1176.
 
+## 14. Round 8: regime (d) with a bounded `Z`-Gram forces tangency
+
+**Lemma 14.1.** Take an infinite run (any rule, any `s`) with `|Z| = k ≥ 2`, a `Z`-lattice `M`, and
+`A_M` nondegenerate. Suppose the `Z`-Gram `G_Z(t)`, the χ-Gram of the `Z`-vectors in position order,
+takes only finitely many values. Then `Q*_M(ψ|_M) := ψ_M A_M⁻¹ ψ_Mᵀ = 0`, i.e. `ker ψ|_M` is tangent
+to the light cone of `M`.
+
+*Proof.*
+1. Some `G*` recurs at times `t_k`. Then `z(t_k) = z(t₀)·X_k` with `X_k ∈ Aut(M, χ_M)`, as in
+   Lemma 10.1.
+2. `X_k` preserves `A_M`, so it preserves `Q*_M` on `M*`.
+3. `(ψ∘X_k)(z_i(t₀)) = h_i(t_k) → 0`, so `ψ∘X_k → 0`.
+4. Hence `Q*_M(ψ|_M) = Q*_M(ψ∘X_k) → 0`. ∎
+
+This generalizes the idea of Theorem 3.1: there, a bounded Gram gave `ψ((1−c_M)M) = 0` in the
+semidefinite case; here it gives tangency in the nondegenerate case.
+
+**At the algebraic `s`.** `Q*_M(ψ_s) = s²Q*_M(λ₊) + 2B_M(λ₊,λ₋) + s⁻²Q*_M(λ₋)`. When
+`[Q(ρ,s²):Q(ρ)] ≥ 3`, its vanishing forces all three coefficients to vanish. So
+`span(λ₊|_M, λ₋|_M)` is totally `Q*_M`-isotropic.
+* If `min(p,q) ≤ 1` for `M`, this forces `λ₊|_M ∥ λ₋|_M`. The Galois involution `ρ ↦ 1/ρ` then
+  confines `λ₊(M)` to a `K⁺`-line, which needs `rk M ≤ [K⁺:Q]`. This is the degenerate case. It is
+  not excluded, but it is an exact coincidence.
+* (For the global form, `Q*(ψ) = 2B(λ₊,λ₋) > 0` by the sign rule. So tangency never happens on all of
+  `Zⁿ`.)
+
+**Reduction of (d).** An infinite run in (d) that avoids the degenerate coincidence must have an
+**unbounded `Z`-Gram**, while the `Z`-heights go to 0.
+* A positive `Z`-pairing `A_ij → +∞` makes Pair fire unless `|log(h_i/h_j)|` keeps pace with it (in
+  `(2,1)`, `> |Δτ|`).
+* Negative `Z`-pairings are invisible to the pair and triple rules (§10).
+
 ## 5. Summary
 
 * **Proved:**

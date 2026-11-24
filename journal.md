@@ -24,3 +24,4 @@
 - 13:37 allrules_check: all long suspects caught by step<=25; YES never fires. COMPLETENESS §13.
 - 13:38 writing PATCH-PROPOSAL.md (TS + Pair + cap; sound + halting), reading adj.sage main loop.
 - 13:39 PATCH-PROPOSAL.md written (TS+Pair+cap, sound+halting, adj.sage untouched).
+- 13:40 Lemma 14.1 (d with bounded Z-Gram => tangency Q*_M(psi)=0). COMPLETENESS §14.
