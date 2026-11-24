@@ -500,3 +500,25 @@ Engineering:
 * The fast rules have only ever fired early; the cap has never been reached.
 * Formalizing the soundness of Pair and TS in Lean needs Lemma 6.1 (Igusa–Schiffler + Crawley-Boevey
   + Ringel). The rest is elementary linear algebra.
+
+## 16. Adversarial search for evaders of Pair + TS (`evader_search.py`, 4 × 150 s)
+
+Setup:
+* random `U` (n = 4–7, entries up to `±4`) and random generic `ψ`;
+* near-ties `|ψ_i| ≈ |ψ_j|` or `≈ 2|ψ_j|` skipped (about 1.05·10⁶ draws);
+* first-found with float heights, cap 3000.
+
+Results:
+* About **2.1·10⁶ runs** were tested. About 2.12·10⁶ had a rule fire, and about 2.9·10⁵ halted with
+  no firing.
+* Three runs reached the cap with no firing. Rerunning them with `ψ` rounded to 4 decimals and a cap
+  of 40 000:
+  * one halts at step 4140, and the rules fire at 4137;
+  * one halts at step 6;
+  * one halts at step 3987.
+* The two long ones are single **`α = 2` translations** along a null vector `δ` with
+  `ψ(δ) ≈ 2–3·10⁻⁴`. That is a near-tie of a non-coordinate combination, so the run is finite. Pairings
+  grow linearly during the translation; the last moves have `α ≈ 3984`.
+
+No genuine evader was found. Every long run seen anywhere is a finite translation explained by a
+small `ψ(δ)`.

@@ -28,3 +28,5 @@
 - 13:41 quick probe: rank-3 (2,1) blocks with random psi (isolated block dynamics), run lengths + rules.
 - 13:42 memory updated. Continuing theory on Z=∅ (negative pairing growth) until ~14:50, final report 15:00.
 - 13:45 roadmap §15 written.
+- 13:45 adversarial float search for Pair+TS evaders with general psi (no near-ties), n=4..7.
+- 13:49 evader search: 2.1M runs, no evader (capped runs = near-tie translations). COMPLETENESS §16.
