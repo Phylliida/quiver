@@ -1,0 +1,5 @@
+N=4 strict=True  first-found: stall after 4 steps;  pair rule: (a) first D<=0 at 4, (b) one-reflection at 0, (c) min D/(hx hy) = -1291.37
+N=6 strict=True  first-found: stall after 6 steps;  pair rule: (a) first D<=0 at 6, (b) one-reflection at 0, (c) min D/(hx hy) = -1.46784e+8
+N=8 strict=True  first-found: stall after 8 steps;  pair rule: (a) first D<=0 at 8, (b) one-reflection at 0, (c) min D/(hx hy) = -2.43461e+21
+N=10 strict=True  first-found: stall after 10 steps;  pair rule: (a) first D<=0 at 10, (b) one-reflection at 0, (c) min D/(hx hy) = -9.83129e+55
+psi(N=10) = [40216655584136828025865836323067295707496352176344204852139861517551901726016126348823097306964309164662456275, 10082641524140536881700599736956118362496451762611728852920804853997902618901973495350150554121257059125413980, 60476923689574089884023939829563327949952050032833570960473498239956038325637948741820937107547665010690162136]
