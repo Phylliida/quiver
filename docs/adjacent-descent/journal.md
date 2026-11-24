@@ -117,3 +117,24 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - e4caa78 CAP.md committed; launched Lean blueprint agent for EntryBoundOK (CAP-LEAN-BLUEPRINT.md). Running: evasion, literature, cap-lean blueprint.
 - Evasion agent: CERTIFIED loop evading triple detector + R1: U8 (n=8, tubular (2,2,2,2) K=0 block, rank-4 semidefinite, P in ker B), alg s and all rational s!=1; caught by R3; SELECT rejects B8. Also numerical U10 with ker B=0 (V via (x^2+x+1)^3). At SELECT order: no evading loop (8944 planted tubular NO inputs halt; kerB loops all contain rank-1 triples). V=0: nothing in 2.8e5 runs. Bug: robust_beacon absolute threshold -> false flags; core.beacon_rel added.
 - User: pause literature agent (low tokens; save for Lean cap formalization). Asked it for status + stop.
+
+## HANDOFF 2026-11-24 15:00 (autonomous session on completeness of the stopping rules)
+- New sound rules:
+  - TS (triple signature);
+  - ICC (imaginary-cone consistency; null pair is a special case);
+  - Pair (D ≤ 0).
+  - Proofs are in COMPLETENESS.md §1, §9, §17. Code: triple_signature_rule.py, icc_rule.py, pair_rule.py, allrules_check.py.
+- PATCH-PROPOSAL.md: Pair + TS + entry cap (ICC optional). Sound and always halts. adj.sage is NOT edited (user's rule).
+- Proved coverage and the open cases: COMPLETENESS.md §5 (summary through §18).
+  - Open (A): Z=∅ with infinitely many α=1 moves.
+  - Open (B): indefinite Z with p ≥ 2 and an unbounded Z-Gram; smallest case (2,1), |Z|=3, see §12.
+- Key lemmas:
+  - 8.1: positive pairings bounded in Z=∅.
+  - 10.1: bounded Gram ⇒ finite run, under R1.
+  - 11.1: with Pair silent, admissible ⟺ positive and wiggle-adjacent.
+  - 14.1: bounded Z-Gram ⇒ tangency.
+  - 18.1/18.3: ICC blocks negative growth under α=2; Z=∅ with only α=2 moves is impossible.
+- Next ideas, see §15 + §18:
+  - control α=1 propagation, A(r,a−b) = A(r,a) − A(r,b);
+  - frontier/loaded-pair potential;
+  - Markov-type compensation forced by the c-invariants (tr c = −n + ΣG² − ΣGGG + …), restricted by TS.
