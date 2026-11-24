@@ -466,3 +466,37 @@ every long run was a finite `α = 2` translation caused by a near-tie in `ψ`.
 **The crux, in one sentence.** Negative pairings are invisible to every local (pair or triple) shadow
 test, because such configurations look YES-like. So closing the proof needs a dynamical argument that
 the first-found order cannot keep growing negative pairings forever.
+
+## 15. Roadmap for closing the gap (written 2026-11-24, end of the autonomous session)
+
+The proved reductions all land on the same object: **first-found dynamics that keep producing
+unboundedly negative pairings while every local shadow test stays silent.** Three attacks look
+viable.
+
+1. **`Z = ∅` via translations and zero-crossings.**
+   * With Pair silent, every long `α = 2` translation in direction `δ` has `A(r,δ) ≤ 0` for every state
+     vector `r` (Cor. 8.2). So all pairings with the translated vectors are non-increasing.
+   * A translation can only be interrupted when such an entry hits exactly 0. That breaks a precedence
+     chain and makes an earlier positive pair wiggle-adjacent (Lemma 11.1).
+   * Each entry crosses 0 at most once per translation. Candidate potential: the number of pairs with
+     `G ≥ 0`, which translations never increase.
+   * Missing: control of the `α = 1` moves (`b ← a − b`), which can raise pairings.
+2. **Invariants of the active suffix.** The coefficients of the characteristic polynomial of `c_M`
+   (for `M` the active suffix lattice of Lemma 4.1) are fixed polynomials in the Gram entries. One
+   example is `tr c = −m + Σ G_ij² − Σ G_ijG_jkG_ik + …`.
+   * In rank 3 this is the Markov form `x² + y² + z² − xyz`. With positive entries `< K` it forces
+     exactly two large negative entries sharing an index; TS stays silent then iff the triple invariant
+     is `≥ 4`.
+   * Missing: the analogous structure statement in rank `≥ 4`, combined with the TS and Pair
+     constraints on every sub-triple and pair.
+3. **Diophantine (V0-style).** Late null vectors `δ_t` with `ψ(δ_t) → 0` approximate an isotropic
+   direction `v ∈ ker ψ`.
+   * When `v` is quadratic over `Q`, it is badly approximable, so `ψ(δ_t) ≥ c > 0`: a contradiction.
+   * In general `v` is algebraic over `Q(ρ, s)`, and Schmidt's subspace theorem only gives
+     `ψ(δ_t) ≥ |δ_t|^{−ε}`. This is the same obstacle as in V0's Theorem V.
+
+Engineering:
+* The patch in PATCH-PROPOSAL.md is already sound and always halts.
+* The fast rules have only ever fired early; the cap has never been reached.
+* Formalizing the soundness of Pair and TS in Lean needs Lemma 6.1 (Igusa–Schiffler + Crawley-Boevey
+  + Ringel). The rest is elementary linear algebra.

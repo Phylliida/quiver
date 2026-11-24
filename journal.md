@@ -25,3 +25,6 @@
 - 13:38 writing PATCH-PROPOSAL.md (TS + Pair + cap; sound + halting), reading adj.sage main loop.
 - 13:39 PATCH-PROPOSAL.md written (TS+Pair+cap, sound+halting, adj.sage untouched).
 - 13:40 Lemma 14.1 (d with bounded Z-Gram => tangency Q*_M(psi)=0). COMPLETENESS §14.
+- 13:41 quick probe: rank-3 (2,1) blocks with random psi (isolated block dynamics), run lengths + rules.
+- 13:42 memory updated. Continuing theory on Z=∅ (negative pairing growth) until ~14:50, final report 15:00.
+- 13:45 roadmap §15 written.
