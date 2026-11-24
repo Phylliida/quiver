@@ -30,3 +30,4 @@
 - 13:45 roadmap §15 written.
 - 13:45 adversarial float search for Pair+TS evaders with general psi (no near-ties), n=4..7.
 - 13:49 evader search: 2.1M runs, no evader (capped runs = near-tie translations). COMPLETENESS §16.
+- 13:50 (2,1) lead: orientation parity flips every Z-move; D sign tied to det in far-third config. §12.

@@ -383,6 +383,22 @@ In the isotropic basis `(v, v')` of that plane, `w_i ≈ ε_i(e^{τ_i} v + e^{�
 What is still needed: a potential showing that this three-body system cannot run forever with
 `log h → −∞` under the first-found order. *Open.*
 
+**Lead for `(2,1)`, `|Z| = 3` (worked out heuristically, not rigorous).**
+* **Orientation parity.** With `S := Σ_cyc ε_iε_j sinh(τ_i − τ_j)h_k ∝ det(z₁,z₂,z₃)` (exactly, through
+  the decomposition `z = a x̂' + w`), let `Ξ := sign(det)·ε₁ε₂ε₃`. Then `Ξ` **flips at every `Z`-move**:
+  * an overshoot multiplies `det` by `−1` and keeps the mover's branch;
+  * a non-overshoot keeps `det` and flips the mover's branch (`s_p` reverses `g_ψ`).
+* **`D` is tied to `det`.** Take branches `(+,+,−)`, the same-branch pair `(1,2)` at bounded separation
+  `δ = τ₂ − τ₁`, and particle 3 far away (`τ₃ → ∞`). The conservation law forces
+  `h₁/h₂ = e^{δ} + 2e^{τ₂−τ₃}S/h₂`, and then `D₁₂ ≈ 4h₂ e^{τ₂−τ₃} S sinh δ`. So Pair silence pins
+  `sign(S) = sign(δ)` in that configuration.
+* **Only `(1,2)` can move then.** Opposite-branch pairings are negative, so every move happens inside
+  `L₁₂`, where `D₁₂` is conserved and positive and the windows are finite.
+* A branch therefore has to flip (a non-overshoot), and that flips `Ξ`. The hoped-for contradiction is
+  that the parity cannot satisfy the sign constraints of every configuration the run revisits. This
+  needs a full case analysis (branch patterns × orderings, with error terms).
+
+
 ## 13. All fast rules together (`allrules_check.py`, default `s`, 120 digits, cap 3000)
 
 The rules checked are Pair (state pairs), Null pair (archive of null vectors) and TS (state triples).
