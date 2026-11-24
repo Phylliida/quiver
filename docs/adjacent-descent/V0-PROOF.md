@@ -61,3 +61,66 @@ holds automatically unless `2[K:Q] = n + 1`. Then the `Z`-Gram is unbounded.
   **unbounded** `Z`-Gram whose heights decay **slower than every power** of `‖z‖`.
 * The two explicit evaders of COMPLETENESS §22/§24 have a bounded `Z`-Gram, and they need `V ≠ 0`
   (a rational kernel vector). This is consistent with Lemma A.
+
+## Theorem B (`|Z| = 3`, signature `(2,1)`, transversal): impossible at the algebraic `s` when `V = 0`
+
+**Setting.** An infinite run (any rule), `s² = 2^{1/(n+1)}`, `V = 0`, `|Z| = 3`, `A_M` of signature
+`(2,1)`. Write `ψ|_M = A(x',·)`. If `x'` is timelike, the window in `M` is finite; so `x'` is spacelike
+or null. **Transversal case:** `x'` is spacelike, i.e. `Q*_M(ψ|_M) ≠ 0`. Then `ker ψ ∩ M_R` is a
+`(1,1)` plane with isotropic lines `ξ, ξ'`, normalized by `A(ξ,ξ') = 1`. Put `x̂ = x'/|x'|`.
+
+**Coordinates** (as in V0 Thm V): `z = aξ + bξ' + γx̂`, so `ψ(z) = Kγ` with `K = |x'|`.
+* A root has `ab = r² := 1 − γ²/2`. For small `γ`, `a` and `b` share a sign `ε` (the branch), and
+  `|a| = re^{τ}`, `|b| = re^{−τ}`. This defines the position `τ`, and `‖z‖ ≍ e^{|τ|}`.
+* Two roots with small heights pair as `A(z_i,z_j) = 2ε_iε_j r_ir_j cosh(τ_i − τ_j) + γ_iγ_j`.
+  Consequences for late `Z`-pairs:
+  * (i) `|A| ≥ 2 − O(γ²)`, so integer pairings `0, ±1` do not occur.
+  * (ii) `A = 2` forces `|Δτ| = |γ_i − γ_j|/√2 + O(γ²)`, and then `‖z_i‖ ≍ ‖z_j‖`.
+  * (iii) `A ≥ 3` forces `|Δτ| ≥ arccosh(3/2) − o(1) = 0.9624 − o(1)`, and
+    `A ≥ e^{|Δτ|}(1 − O(γ²))`.
+
+**Extended Theorem V.** Fix `ε > 0`. Only finitely many nonzero `v ∈ M` with `A(v,v) ∈ {0, 2}` satisfy
+`ψ(v) < ‖v‖^{−ε}`.
+* *Proof.* V0's proof applies word for word. For isotropic `v` it even gives `|L₂L₃(v)| ≍ γ²`, so the
+  product is smaller still.
+* Schmidt's theorem then puts infinitely many violators in one rational plane `W`. A rational line
+  holds only `kv₀`, whose `ψ` grows.
+* In `W` the limit direction is isotropic with `ψ = 0`. That is impossible when `W` is definite;
+  gives `V ≠ 0` when `W` is degenerate; and contradicts Lemma G when `W` is Lorentzian. ∎
+
+**Theorem B.** In the transversal case, no such run exists.
+
+*Proof.* Fix `0 < ε < c < c* = 1 − log 2/arccosh(3/2) ≈ 0.2798`, and put `f(z) = log γ(z) + c|τ(z)|`.
+1. **Moves with `α ≥ 3`** (mover `m`, pivot `p`). Admissibility `αγ_p < 2γ_m` and (iii) give
+   `log γ_p < log γ_m + log 2 − |Δτ| + o(1)`. With `|τ_p| ≤ |τ_m| + |Δτ|`:
+   `f(p) ≤ f(m) − δ₀`, where `δ₀ = (1−c)·0.9624 − log 2 − o(1) > 0`.
+2. **Moves with `α = 2`.** By (ii), `f(m) − f(p) ≥ (γ_m − γ_p)/γ_m − c|γ_m − γ_p|/√2 − O(γ²) > 0`.
+   So in every move the mover is not the minimizer, and `F*(t) := min_{i∈Z} f(z_i(t))` is
+   non-increasing.
+3. **Late minimizers never make an `α = 2` move.**
+   * Suppose particle `j` with `f(z_j) = F*(t)` later moves with `α = 2` and pivot `p`. Then
+     `δ = z_j − z_p` is a rational isotropic vector with
+     `0 < ψ(δ) = K(γ_j − γ_p) < Kγ_j = K e^{F*(t) − c|τ_j|}`, and `‖δ‖ ≤ C e^{|τ_j|}` by (ii).
+   * Extended Theorem V gives `ψ(δ) ≥ ‖δ‖^{−ε} ≥ C^{−ε} e^{−ε|τ_j|}`, except for finitely many `δ`.
+     Each exceptional `δ` has a fixed `ψ(δ) > 0`, which eventually exceeds `Kγ_j → 0`.
+   * Since `F*(t) ≤ F*(T)`, this gives `e^{(c−ε)|τ_j|} < C^ε K e^{F*(T)}`. That is false once `|τ_j|`
+     is large, and all `Z`-norms tend to `∞`.
+4. **Conclusion.**
+   * Every `Z`-particle moves infinitely often (T-Thm 5.1(a)). Take the minimizer `j` at time `t`. At
+     its next move it still holds `z_j(t)`, the move has `α ≥ 3` by step 3, and its pivot has
+     `f < F*(t) − δ₀`. So `F*` drops by `δ₀` infinitely often, and `F* → −∞`.
+   * The minimizing vectors then satisfy `ψ(z) ≤ K e^{F*} e^{−c|τ|} < ‖z‖^{−c}` for all large `t`.
+     These are infinitely many distinct vectors, contradicting (Extended) Theorem V with exponent `c`. ∎
+
+**Remarks.**
+* Theorem B contains Lemma A in the transversal case, and it needs neither a bound on the Gram nor
+  the `s² ∉ KF` hypothesis.
+* It holds for **any move rule**, so it is part of (C0) itself, the unpatched conjecture.
+* **Tangent case** (`x'` null, `Q*_M(ψ|_M) = 0`). At the algebraic `s`, when `s² ∉ K`, this forces
+  `λ₊|_M ∥ λ₋|_M` with `Q*_M`-isotropic restriction.
+  * Then `ψ|_M ∝ A(ξ,·)`, where the isotropic line `ξ` is fixed by `ρ ↔ ρ^{−1}`. By Lemma G, `ξ` has
+    degree `≥ 3` over `Q`.
+  * With `V = 0`, the Galois argument forces `3 = rk M ≤ [K⁺:Q] = d/2`. So **the tangent case cannot
+    occur when `d = [Q(ρ):Q] ≤ 5`.**
+  * For `d ≥ 6` it is open. In this case heights near `ξ` scale like `1/‖z‖` (Dirichlet), so the
+    Diophantine route does not apply, and a dynamical argument is needed.

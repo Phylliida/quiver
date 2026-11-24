@@ -53,3 +53,4 @@
 - 15:05 second evader (infinite-area (3,3,-3), psi in Q(sqrt3)) recorded §24; all evaders need V≠0 s-independent coincidence.
 - 15:20 user: prove the V=0 conjecture. Step 1: Lemma A (|Z|=3 bounded Z-Gram impossible at alg s with V=0, any rule) via Aut(M,chi_M) contraction + field argument. Reading V0.md Lemma D / Thm V.
 - 15:21 Lemma A written (V0-PROOF.md).
+- 15:36 THEOREM B: (2,1) |Z|=3 transversal impossible at alg s with V=0 (any rule) — Lemma D potential + extended Thm V + minimizers can't do alpha=2 moves. Tangent case open only for d>=6.
