@@ -572,3 +572,38 @@ pairings, which Pair and TS cannot see. ICC is a sound test built exactly from n
 those regimes every deep imaginary vector `x + y` (with `A(z,z) = 4 + 2A(x,y) → −∞`) must pair `≤ 0`
 with all the others. Showing that unbounded negative growth forces some `A(z,z') > 0` would close
 both open regimes. This is now the most promising route.
+
+## 18. Round 9: ICC controls `α = 2` moves. `Z = ∅` with only `α = 2` late moves is impossible
+
+**Lemma 18.1 (ICC blocks negative growth under `α = 2`).** Take an `α = 2` move at the pair `(a,b)`
+(so `A(a,b) = 2`). Let `δ⁺ = ±(a − b)`, with `ψ(δ⁺) > 0`, so the mover becomes `mover − 2(±δ⁺)`.
+Let `r` be any other state vector, and suppose ICC and Pair are silent. Then
+`A(r, mover') ≥ min(A(r, mover), −2 − K⁺)`, where `K⁺` is the current bound on positive pairings.
+
+*Proof.* The overshoot moves the vector of larger height, and `A(r, mover') = A(r, mover) − 2A(r, δ⁺)`.
+* If `A(r,a) ≤ −2` or `A(r,b) ≤ −2`, then `z = r + a` (or `r + b`) is an imaginary vector. Also
+  `A(a,δ⁺) = A(b,δ⁺) = 0`. So ICC silence gives `A(r,δ⁺) = A(z,δ⁺) ≤ 0`, and the pairing does not
+  decrease.
+* Otherwise both pairings are `≥ −1`. Then `A(r, mover') = 2A(r,pivot) − A(r,mover) ≥ −2 − K⁺`. ∎
+
+**Corollary 18.2 (long translations trigger a rule).** During a translation in direction `δ`, every
+state vector `r` has `A(r, P + kδ)` monotone in `k`.
+* If it increases, Pair fires once it reaches `K` (in `Z = ∅`, by Lemma 8.1).
+* If it decreases, ICC fires once it reaches `−2`, using `z = r + P_k` and `δ⁺`.
+* `δ ∉ rad A`: a radical vector lies in `ker(c − 1) ⊂ V`, so `ψ(δ) = 0`, which is impossible. Hence
+  some `r` has `A(r,δ) ≠ 0`.
+
+So in `Z = ∅` with the rules silent, **every translation has fewer than `K + 3` steps.**
+
+**Theorem 18.3.** Assume (R1). In an infinite first-found run with `Z = ∅` in which Pair and ICC are
+silent, infinitely many late moves have `α = 1`.
+
+*Proof.* Suppose that from some time on every move has `α = 2` (Theorem 2.2 rules out `α ≥ 3`).
+1. Only the mover's pairings change, and the pairing between mover and pivot stays 2.
+2. By Lemma 18.1, the minimum pairing never drops below `min(m(T), −2 − K)`. By Lemma 8.1, positive
+   pairings stay `< K`.
+3. So only finitely many Grams occur, and Lemma 10.1 makes the run finite. ∎
+
+**What is left in `Z = ∅`.** The `α = 1` moves (`b' = a − b`, pivot height `≈ 2×` mover height). They
+can carry negativity from the pivot to the mover: `A(r,b') = A(r,a) − A(r,b)`. That lowers the
+minimum by less than `K` per move, and only when `A(r,a) ≈ m` and `A(r,b) > 0`.
