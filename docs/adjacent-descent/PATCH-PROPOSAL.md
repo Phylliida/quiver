@@ -96,4 +96,7 @@ on their own, is tracked in COMPLETENESS.md:
 * **proved:** complete on pair regimes, on semidefinite regimes, on all `p ≤ 1` blocks, and on the
   **entire `Z = ∅` regime** when `ρ` is Salem or quadratic (Theorem 20.1);
 * **open:** `|Z| ≥ 3` with an indefinite `Z`-lattice of `p ≥ 2` and an unbounded `Z`-Gram, plus the
-  exact degenerate coincidences of Lemma 14.1.
+  exact degenerate coincidences of Lemma 14.1;
+* **known gap for special `ψ`:** a periodic tangent cascade on a `(2,1)` block evades all three rules
+  (COMPLETENESS.md §22). For the actual beacon it would need an `s`-independent coincidence with
+  `V ≠ 0`. **This is why the cap stays in the patch.**

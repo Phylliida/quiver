@@ -444,7 +444,7 @@ semidefinite case; here it gives tangency in the nondegenerate case.
   `(2,1)`, `> |Δτ|`).
 * Negative `Z`-pairings are invisible to the pair and triple rules (§10).
 
-## 5. Summary (updated through §20, 2026-11-24 ~14:05)
+## 5. Summary (updated through §22, 2026-11-24 ~15:05)
 
 **Rules.** All are sound: they never fire if some run at the order ends obtuse.
 * **Pair** (`D ≤ 0`).
@@ -472,7 +472,13 @@ semidefinite case; here it gives tangency in the nondegenerate case.
   with `|Z| = 3`; the orientation-parity lead is in §12.
 * `Z = ∅` when (R1) fails (`ρ` not Salem or quadratic). Note that (R1) fails for all known loops
   (they are caught by TS anyway); see the caveat in §20.
-* In both cases the entry cap still guarantees halting.
+* **Not complete for arbitrary `ψ` (§22).** An explicit periodic cascade on the ideal `(2,2,2)`
+  triangle block, with `ψ ∈ Q(√5)` (tangency plus a rational kernel vector), evades Pair + TS + ICC.
+  For the user's program it would need a degenerate `s`-independent coincidence on a rank-3 block with
+  `V ≠ 0`; whether that occurs is open.
+* **Revised conjecture.** Complete when `V = 0` (with (R1) for `Z = ∅`). On the `(2,1)` cascades with
+  unbounded Gram that were found, ICC fires `ψ`-independently mid-cascade (§21).
+* In every case the entry cap still guarantees halting.
 
 **Data.**
 * Pair, TS and ICC never fire on the 200 YES runs.
