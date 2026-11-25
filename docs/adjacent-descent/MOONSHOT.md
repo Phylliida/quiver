@@ -67,6 +67,29 @@ beacon pencil ends in a `|Z| = 2` pair regime.
 * The algebraic hypothesis is there because, at Liouville-type transcendental `x`, `|Z| = 3`
   transversal runs might exist. Theorem B shows that they need beyond-Dirichlet approximation.
 
+## 3½. Lemma G: bounded directions (any `n`, any rule, any `ψ`)
+
+**Lemma G.** Fix an infinite run at a covector `ψ`. Let `B` be the set of covectors `δ` that stay
+bounded on the run, i.e. `sup_{i,t} |δ(γ_i(t))| < ∞`. Then:
+* (a) `B` is a linear subspace containing `ψ`.
+* (b) Every covector `ψ'` that reproduces the whole run (same moves, positive heights) lies in `ψ + B`,
+  and the set of such `ψ'` is convex.
+* (c) `B ⊆ D^⊥`, where `D` is the span of the accumulation directions of `γ_i(t)/‖γ_i(t)‖` over the
+  particles whose norms tend to `∞`.
+
+*Proof.* The heights at `ψ'` are positive, and their total decreases along the run, so they are bounded
+by `L₀(ψ')`. The same holds at `ψ`. Subtracting gives `|(ψ' − ψ)(γ_i(t))| ≤ L₀(ψ) + L₀(ψ')`. For (c),
+`δ ∈ B` and `‖γ‖ → ∞` give `δ(γ/‖γ‖) → 0`. ∎
+
+**On the beacon pencil.** `span(ψ_x, ∂_xψ_x) = span(λ₊, λ₋)`. So the run's parameter interval `J_∞` is
+nondegenerate iff `λ₊` and `λ₋` are both bounded on the run. When `Z ≠ ∅`, this forces the vanishing
+particles toward the `c`-invariant complement `W₁^⊥` (the special directions).
+* For `n = 4`, the discreteness of Lemma E1 then gives Lemma E4.
+* For general `n`, the special directions are a whole subspace, and a Baker/Schmidt argument on
+  `W₁`-coordinates would be needed.
+
+So "an infinite run at `s` is unstable in `s`" is equivalent to "`λ₊` is unbounded on the run".
+
 ## 4. Why pairs, heuristically: codimension of stable sets
 
 The heuristic counts how many constraints a regime puts on the beacon.
@@ -105,9 +128,16 @@ Candidates:
 * the Pfaffian invariant `u₁₂u₃₄ − u₁₃u₂₄ + u₁₄u₂₃ = ±√f(−1)`;
 * for (C1), TS-forced near-collinearity (Lemma F).
 
-**Next concrete test.** Measure the approximation exponent `log ψ / log‖z‖` achieved along the exact
-4-D cascades of `cone4x.py`. These are finite `|Z| = 4`-like cascades at special `ψ`. If it exceeds 1,
-that supports (P1).
+**Exponent test (done, `v0/cone4x_exp.py`).** I measured `e = −log(h/‖ψ‖)/log‖z‖` along the exact
+4-D cascades of `cone4x.py`, using TS + ICC pruning at the final cone's integer centroid.
+* In three `(2,2)` blocks (14, 19 and 14 phases, norms up to `10^{70000}`), the cascades turned out to
+  be **rank-3 tangent cascades**: one particle stays frozen (`|z| ≈ 1`, `10` or `10⁸`).
+* The three growing particles have `e → 1.000` exactly. This is the tangent scaling `h ~ 1/‖z‖`.
+* Two centroids have `A(x',x') < 0` (de Sitter type) and one has `A(x',x') > 0` (`H²` type). The
+  behaviour is the same.
+* So the 4-D searches have not produced a single cascade in which all four particles keep moving.
+  The `|Z| = 4` regime may be impossible for **every** `ψ`, which would make (P1) in rank 4 a purely
+  dynamical statement.
 
 ## 6. Side notes
 
@@ -116,3 +146,61 @@ that supports (P1).
 * Signature `(2,2)` also occurs with a **complex** quadruple `ρ, ρ̄, ρ⁻¹, ρ̄⁻¹`. The Sage program rejects
   such inputs (`"Eigen tie"`), so they are out of scope. The claim in V0-PROOF that "`(2,2)` iff all
   four roots are real" is false, but harmless.
+
+## 7. Conditional closure of `n = 4` (what remains, assuming four-particle runs are impossible)
+
+**Hypotheses.**
+* **H4.** No infinite first-found run at `s²` has `|Z| = 4`, for `V = 0` and signature `(2,2)` or
+  `(1,3)`.
+* **H4′.** The weaker statement for the patched program: no infinite run at `s²` with `|Z| = 4` and
+  signature `(2,2)` keeps Pair, TS and ICC silent.
+
+The case list for `n = 4`, `V = 0`, at `s²`. Valid inputs force `χ_c` irreducible: `f·f*` would give
+the eigenvalue tie `±ρ`.
+
+| regime | status |
+|---|---|
+| `|Z| = 1` | impossible (T-Thm 5.1(d)) |
+| `|Z| = 2` | impossible (T-Thm 2.1; trace proof in PROVER-PROMPT-P §3) |
+| `|Z| = 3` | impossible: Thm B (transversal), the tangent case needs `n ≥ 6`, V0 Thm 1 (`(1,2)`), semidefinite (TP Cor 3.2), Lemma A |
+| `|Z| = 4`, signature `(3,1)` | impossible (finite window, since `ρ > 1` is forced) |
+| `|Z| = 4`, `(1,3)` | (C1): TS fires at step 0. (C0): H4 |
+| `|Z| = 4`, `(2,2)` | H4 / H4′. Proved for `ρ < −1` near `γ₀` (Thm E) |
+| `Z = ∅`, bounded Gram | impossible (Thm C) |
+| `Z = ∅`, unbounded Gram | (C1): Pair or ICC fires (V0-PROOF Cor C′). (C0): **open** |
+
+**Theorem (conditional).** For `n = 4` and `V = 0`:
+* under H4′, the patched program (Pair + TS + ICC, **no cap**) halts on every input;
+* under H4, the unpatched program halts, **provided** also that `Z = ∅` runs with an unbounded Gram do
+  not occur.
+
+**The `Z = ∅`, unbounded-Gram case for (C0).** What we have so far:
+* (Z1) Eventually every move is a flip `m ↦ αp − m`.
+  * A non-flip lowers `h_m` by `αh_p ≥ L_min`, and only finitely many such drops fit in a finite total.
+  * The decreases `d_t = 2h_m − αh_p > 0` are summable, and `α ≤ 2H/L_min` is bounded.
+  * A flip preserves the pair's pairing.
+* (Z2) Two particles cannot flip forever on their own. With `α = 1` the pair spans a finite `A₂`. With
+  `α = 2` the heights form an arithmetic progression with step `ψ(z_p − z_m) ≠ 0`. With `α ≥ 3` they
+  are `c₁μ^k + c₂μ^{−k}`, which cannot stay bounded and positive.
+* (Z3) The test vectors `w_t = 2z_m − αz_p` have `0 < ψ(w_t) = d_t → 0`, `A(w_t,w_t) = 8 − 2α²`, and
+  `‖w_t‖ → ∞`.
+  * So the parameter interval shrinks to `s²` from at least one side.
+  * By Lemma G and Lemma E1, if `λ±` stay bounded on the run, the `w_t` lie in finitely many
+    `U₁`-orbits. Then Baker gives `d_t ≥ c(log‖w_t‖)^{−C}`, which is consistent with
+    `Σd_t < ∞` only if `log‖w_t‖` grows faster than `t^{1/C}`. This alone is not a contradiction.
+* (Z4) First-found's choices depend only on the heights and on a truncated Gram matrix: signs, zero
+  pattern, and the values of the entries `≤ 2H/L_min`. Larger positive entries are never admissible.
+  The truncated dynamics is not closed, though: large entries can cancel under
+  `A_{m'r} = αA_{pr} − A_{mr}`.
+
+Missing: a mechanism that bounds the Gram, replacing Pair + ICC (as in COMPLETENESS Thm 20.1), or a
+shadowing argument (Thm C) that works with unbounded but "irrelevant" large entries.
+
+**All-four cascade search** (`v0/cone4x_all.py`, exact 4-D cones, unpatched, prunes any branch in which
+some vector is older than 12 steps).
+* In 3 of 4 blocks, the best paths (21–29 steps) are rank-3 cascades on positions 1–3 whose `α`
+  exponents grow like the golden ratio. They die as soon as position 0 has to move.
+* In block `[[1,−3,1,−4],[0,1,−4,−4],[0,0,1,4],[0,0,0,1]]`, a 50-step, 13-phase path keeps all four
+  vectors moving, with entries of 10⁴–10⁶ digits. It chains pair phases with `α ≈ 10^{2893}`.
+* So all-four cascades do occur for a while at special `ψ`. Whether infinite ones exist (at special,
+  non-pencil `ψ`) is open, as it is for the rank-3 cascades.

@@ -212,3 +212,19 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   docs/adjacent-descent/PROVER-PROMPT-P.md (self-contained: setting, code, conjecture, proved pieces with sketches,
   arithmetic coordinates, evidence, heuristics, gap, asks). Note: Thm 2.1 for n=4 has a 3-line proof via traces
   (mu in K+ => alpha^2-2 = 2). n=4 V=0 with chi_c = f f* forces an eigen tie (rho, -rho) -> excluded by Sage.
+- ce9bdd8 PROVER-PROMPT-P.md committed (fixed: example pair has alpha=3, mu=(3+sqrt5)/2; open list for n=4 C0 =
+  (2,2)|Z|=4, (1,3)|Z|=4, Z=empty unbounded Gram).
+- Next (user OK): cascade exponent test on cone4x cascades: log psi / log|z| for minimizers along exact 4-D cascades.
+- cone4x_exp (exponent test): cascades found in rank-4 (2,2) blocks are RANK-3 tangent-type (one particle frozen),
+  exponent e = -log h/log|z| -> 1.000 exactly (tangent: h ~ 1/|z|); sign A(x',x') = -1 (dS type). No |Z|=4 cascade.
+- Next: cone4x_all.py = cone search pruning any branch where some vector is older than W steps (forces all four
+  particles to keep moving; kills pair/rank-3 cascades) -> does ANY psi admit a long |Z|=4 cascade?
+- MOONSHOT.md: added exponent-test result and Lemma G (bounded directions: psi' reproducing a run lies in psi + B,
+  B = covectors bounded on the run; pencil interval nondegenerate <=> lambda+- bounded on the run).
+- Waiting on cone4x_all (W=12, noprune) on 8 blocks: all_noprune.txt, all_noprune2.txt.
+- cone4x_all (W=12, noprune) results: 3 blocks: best paths 21-29 steps = rank-3 cascades on positions 1,2,3 (alpha
+  exponents grow ~ golden ratio), die when position 0 must move. Block [[1,-3,1,-4],[0,1,-4,-4],[0,0,1,4],[0,0,0,1]]:
+  50 steps, 13 phases, ALL FOUR vectors huge (10^17000..10^61000 entries), pair phases with alpha ~10^2893 repeated
+  (MAXRUN=8 cap) -> all-four cascades exist at least for 13 phases at special psi. Inconclusive about infinite ones.
+- User: try the remaining rank-4 step assuming four-particle runs impossible. Writing conditional closure:
+  C1 n=4 <= H4' (only rule-silent (2,2)|Z|=4 at s^2); C0 n=4 <= H4 ((2,2),(1,3)) + Z=empty unbounded Gram.
