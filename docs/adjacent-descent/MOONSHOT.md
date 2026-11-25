@@ -212,7 +212,7 @@ some vector is older than 12 steps).
 | block | unpatched all-four search | with TS + ICC pruning |
 |---|---|---|
 | `[[1,3,2,2],[0,1,1,−3],[0,0,1,3],[0,0,0,1]]` | 60-step, 20-phase all-four cascade. **Pair fires** (state 0, and 5 states in all) | best path 22 steps, effectively rank 3 (one vector stays at 7 digits). Pair fires on all 23 states |
-| `[[1,−3,1,−4],…]`, `[[1,−2,−1,−4],…]`, `[[1,−3,3,0],…]` | 31–50-step cascades. For `[[1,−3,1,−4],…]`, Pair fires only at state 48 of 51, so **Pair alone is late** there | **TS fires at step 0** for every start sign, so the patched program answers NO immediately |
+| `[[1,−3,1,−4],…]`, `[[1,−2,−1,−4],…]`, `[[1,−3,3,0],…]` | 31–50-step cascades. Pair fires only late: at state 48 of 51 for `[[1,−3,1,−4],…]` and at state 41 of 45 for `[[1,−2,−1,−4],…]` | **TS fires at step 0** for every start sign, so the patched program answers NO immediately |
 
 So the all-four cascades that exist off the pencil are killed by TS + ICC. Pair also fires on them,
 although in one case only late.
