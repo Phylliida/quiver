@@ -382,3 +382,42 @@ They come from a Markov or tubular block on which `ψ` is blind.
 
 Please state clearly which parts of any argument are complete and which rely on unproved claims. If you
 use the Schmidt subspace theorem or Baker's theorem, state the exact version used.
+
+---
+
+## 9. Update (later the same evening)
+
+**Two more exact invariants** (proved, and checked numerically along runs). Let `x'` be defined by
+`ψ = A(x', ·)`, put `w* = (1 − c)x'`, and let `γ` be the state's height vector. Then for every state
+of every run:
+* `γᵀ U_t⁻¹ γ = χ(w*, w*) = (2 − ρ − ρ⁻¹) A(x',x') / 2`.
+  * This is `> 0` in both signs of `ρ`, by the sign rule.
+  * Proof: `γ_i = χ(z_i, w*)`, because `χ(u, v) = A(u, (1−c)⁻¹v)`. So `γ = U_t ω`, where `ω` is the
+    coordinate vector of `w*` in the frame, and `χ(w*,w*) = ωᵀU_tω = γᵀU_t⁻¹γ`.
+* `γᵀ G_t⁻¹ γ = A(x', x')`, where `G_t = U_t + U_tᵀ`. Its sign is `−sign ρ`.
+
+For `n = 2` the first invariant is exactly the Pair quantity `D`. It is a "global Pair quantity" for
+the whole frame. In a `|Z| = 4` run all heights tend to 0, so `U_t⁻¹` must blow up along `γ` while
+keeping `γᵀU_t⁻¹γ` fixed and positive.
+
+**Lemma G** (bounded directions, any `n`, proved). The covectors `ψ'` that reproduce an entire run
+form a convex set inside `ψ + B`, where `B` is the space of covectors bounded on the run. On the beacon
+pencil this means: the run's parameter interval is nondegenerate iff `λ₊` and `λ₋` are bounded on the
+run.
+
+**Conditional closure of `n = 4`.** At `s²` with `V = 0`, every regime except the following is proved
+impossible or caught by a rule:
+* four vanishing particles in signature `(2,2)`, plus `(1,3)` for the unpatched program;
+* `Z = ∅` with an unbounded Gram, for the unpatched program only.
+
+So for the patched program (Pair + TS + ICC) it suffices to exclude `|Z| = 4` runs in `(2,2)` that
+keep all three rules silent.
+
+**Important new evidence.** Four-particle cascades **do** exist off the beacon pencil.
+* An exact search over cones of general `ψ` (no rules, every vector replaced within 12 steps) found
+  44–60-step cascades in three of eight `(2,2)` blocks, with all four vectors growing to 10⁴–10⁶
+  digits.
+* They chain pair phases with `α ≈ 10^{2600}`–`10^{2900}`.
+* So a proof of the `|Z| = 4` exclusion **must** use either the beacon-pencil structure
+  (`ψ ∈ span(λ₊, λ₋)`, so `W₂ ⊂ ker ψ`) or the stopping rules. Pure geometry of `(2,2)` is not enough.
+* On the pencil itself, 114 instances showed none.

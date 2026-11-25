@@ -228,3 +228,9 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   (MAXRUN=8 cap) -> all-four cascades exist at least for 13 phases at special psi. Inconclusive about infinite ones.
 - User: try the remaining rank-4 step assuming four-particle runs impossible. Writing conditional closure:
   C1 n=4 <= H4' (only rule-silent (2,2)|Z|=4 at s^2); C0 n=4 <= H4 ((2,2),(1,3)) + Z=empty unbounded Gram.
+- all_noprune.txt block 3 ([[1,3,2,2],...]) also: 60-step 20-phase all-four cascade (entries 10^15000-10^56000).
+- User: "i trust ur judgement" -> target H4' (patched, (2,2), |Z|=4 at s^2 with Pair/TS/ICC silent).
+  Step 1: cone4x_all in prune mode (TS+ICC) + exact Pair check along the best path at the centroid psi.
+- Verified numerically: gamma^T U_t^-1 gamma = chi(w*,w*) > 0 and gamma^T G_t^-1 gamma = A(x',x') constant along runs.
+- PROVER-PROMPT-P.md section 9 (update): invariants, Lemma G, conditional closure, all-four cascades exist OFF the
+  pencil (so a proof must use pencil structure or the rules). Waiting on all_prune.txt / all_noprune_pair.txt.
