@@ -139,3 +139,22 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   - frontier/loaded-pair potential;
   - Markov-type compensation forced by the c-invariants (tr c = −n + ΣG² − ΣGGG + …), restricted by TS.
 - 14:05 addendum: Theorem 20.1 closes ALL of Z=∅ under R1 (Pair+ICC, any move rule). The only open regime is (d): |Z| ≥ 3 with an indefinite Z-lattice (p ≥ 2) and an unbounded Z-Gram. Observation for (d): with Z-height ratios bounded, Z-moves are not near-neutral (relative decreases are not summable). α ≥ 3 overshoots can amplify negative pairings (A(r, αp − m) = −αN − A(r,m)), and no local rule sees this. A (d) evader for special (transcendental) ψ may exist; at the algebraic s, number theory may be needed (V0 Thm V style).
+
+## HANDOFF 2026-11-24 ~16:30 (V=0 conjecture work, before compaction)
+- Main file: docs/adjacent-descent/V0-PROOF.md. Proved so far:
+  - Lemma A: |Z|=3, bounded Z-Gram ⇒ impossible.
+  - Thm B: (2,1) |Z|=3 transversal ⇒ impossible, any rule. Proof: Lemma D potential + extended Schmidt Thm V + "the minimizer can't make an α=2 move".
+  - Thm C: Z=∅ with bounded Gram ⇒ impossible when V=0, no Salem needed (limit-orbit shadowing). So the patched program's Z=∅ case is closed.
+  - Status table at the end of V0-PROOF.md.
+- Open:
+  - |Z|≥4 with p≥2. Smallest case: n=4, (2,2), all heights→0. Missing piece: a Diophantine lower bound at generic limit directions.
+  - Tangent (2,1) case, n≥6.
+  - Unpatched Z=∅ with unbounded Gram.
+- Evidence:
+  - n=4 (2,2) with V=0: 321/321 runs halt.
+  - Exact 4D cone search (v0/cone4x.py): rank-4 cascades evade TS+ICC, and Pair catches every one found.
+  - Known evaders of all three rules are isolated tangent points that need V≠0 (COMPLETENESS §22/§24); TAN' catches the finite-area one.
+- Next options:
+  - (1) special limit directions via Schmidt;
+  - (2) write a clean summary of the day's results.
+- Patch proposal: PATCH-PROPOSAL.md (Pair+TS+ICC+cap, optional TAN'). adj.sage untouched.

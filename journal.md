@@ -62,3 +62,4 @@
 - 16:03 option 2 probe: inconclusive (sampler too weak); recorded.
 - 16:03 building exact 4D double-description cone DFS (cone4x.py).
 - 16:17 exact 4D probe: rank-4 cascades evade TS+ICC; Pair catches all found (exact check). Pair-heuristic pruning unreliable. Recorded.
+- 16:18 pre-compaction handoff written.
