@@ -174,3 +174,37 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Writing V0-PROOF section "Theorem E": correction; arithmetic lemmas E1-E3 (both signs); Thm E (rho<-1, bounded
   lambda+ impossible, Baker + Lemma D transfer); Lemma E4 (parameter interval => bounded lambda+, both signs);
   Lemma F (TS iff det G_T>0 in ambient (2,2); TS-silent <=> dual basis negative; rho<-1 => near-collinear in H^2).
+- ddb1485 committed Thm E etc. Next: think about (2,2)+ (rho>1, dS2). Ideas: in dS2, alpha=1 moves possible; look at
+  actual run data for rho>1 instances (n4_22 style) to see which pairings/alphas occur late in long runs.
+- Reported Thm E to user. Open next: (2,2)+ = de Sitter case (particles <-> oriented lines in H^2_-, moves = line
+  reflections, alpha=1 moves are A2 steps); (2,2)- unbounded lambda+ (generic boundary points); C1 near-collinear.
+
+## 2026-11-24 evening: de Sitter case + moonshot thinking
+- User: do (2,2)+ next; also think about a moonshot proving it all the way.
+- Moonshot candidate ("parameter rigidity"): every test is sign(psi_sigma(w)), threshold q(w) = -lambda-(w)/lambda+(w)
+  lies on the norm-one torus T1(Q) of K/K+. Conjecture R: for V=0 the set Inf = {sigma : run infinite} on the beacon
+  pencil is countable, each point an eventually-periodic (renormalization fixed point) parameter, algebraic of
+  degree | 2d over Q -> never s^2 (degree n+1). Thm C (bounded Gram) and Lemma A are instances. Opposite scenario:
+  Inf is a Cantor set (then C0 is Diophantine-deep).
+- Experiment: 1-D pencil tree search (split sigma-intervals at thresholds, follow all branches) on V=0 rank-4
+  instances (both signs of rho) and V!=0 validation (D, E). Script: v0/pencil_tree.py.
+- pencil_tree.py first run: rho>1 instance random:1:1 (U=[[1,2,2,-4],[0,1,3,0],[0,0,1,-1],[0,0,0,1]]): all branches
+  stall but long runs accumulate at ONE point x* = 0.8753377091603... (x/s^2 = 0.762); rho<-1 instance halts in 3.
+  Next: zoom at high dps, identify x* (PSLQ), check whether the run at x* is infinite/periodic.
+- x* for random:1:1: run at x* = |Z|=2 pair regime (heights of 2 particles shrink x322 per 6 steps ~ mu^2, alpha=18?),
+  other two frozen. So the accumulation point is a "pair parameter" (T-Thm 2.1 degenerate case) - algebraic, != s^2.
+  Supports moonshot R. Next: scan many instances, cluster accumulation points, classify regime at each.
+- pencil_scan rho>1 seeds 1-12: accumulation points (depth ~ log 1/width) in seeds 1,3,6,8,9; seed 2 has long FINITE
+  linear drifts (Gram entries grow linearly k,k+1,-(k+5),-(k+6), L drops linearly; length ~ 1/|x-x0|, x0 = threshold
+  of a translation vector: rank-one drift, halts) - not infinite. Next: zoom+classify accumulation points.
+- zoom_classify seeds 1,6 (rho>1): every accumulation point is a |Z|=2 pair regime (2 heights decay geometrically,
+  2 frozen) = Thm 2.1 degenerate coincidence at special x* in K(mu). Seed 3 clusters were spurious (short runs).
+  Next: batch classification over many seeds, both signs (batch_classify.py).
+- batch 1 (seeds 20-43 rho>1, 20-32 rho<-1): every classified accumulation point = |Z|=2 pair regime; others = long
+  finite linear drifts (Z=0, rate ~ -0.003/step) or misclassified ('short'). Some random_22 picks had COMPLEX rho
+  (|rho|>1 complex quadruple, sig (2,2)) -> program asserts "Eigen tie"; fixed filter. NOTE: V0-PROOF claim
+  "(2,2) iff all four roots real" is false (complex quadruples give (2,2) too) but those inputs are rejected by Sage.
+- batch 2 running (bc2_pos.txt, bc2_neg.txt; seeds 50-89, classifier uses deepest leaf directly).
+- batch 2 done: 125 accumulation points over 80 instances (40 rho>1, 40 rho<-1): ALL |Z|=2 pair regimes; 33 long
+  finite drifts; zero |Z|>=3, zero Z=empty infinite. Writing MOONSHOT.md (conjecture P: on beacon pencils with V=0
+  every infinite run ends in a pair regime; with T-Thm 2.1 => C0; Pair rule catches pair regimes => C1).

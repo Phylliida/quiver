@@ -1,0 +1,41 @@
+seed 50 rho 259.8 maxd 36 nodes 306 halts {'stall': 75} | x/s2=14.6341 d=36 Z=2 rate=-0.495
+seed 51 rho 109.8 maxd 38 nodes 3276 halts {'stall': 983} | x/s2=0.109637 d=38 Z=2 rate=-0.502 ; x/s2=5.20369 d=36 Z=2 rate=-0.495 ; x/s2=8.56394 d=36 Z=2 rate=-0.560
+seed 52 rho 11.03 maxd 1499 nodes 6000 halts {'stall': 1499} | x/s2=2.40051 d=1499 drift rate=-0.004 ; x/s2=2.40201 d=1499 drift rate=-0.000 ; x/s2=2.4005 d=1497 drift rate=-0.004 ; x/s2=2.4005 d=1495 drift rate=-0.004
+seed 53 rho 42.95 maxd 35 nodes 6000 halts {'stall': 1525} | x/s2=0.0545207 d=35 Z=2 rate=-0.547
+seed 54 rho 24.47 maxd 671 nodes 6000 halts {'stall': 669} | x/s2=0.294841 d=671 drift rate=-0.008 ; x/s2=0.29484 d=670 drift rate=-0.008 ; x/s2=0.294839 d=669 drift rate=-0.008 ; x/s2=0.294838 d=668 drift rate=-0.008
+seed 55 rho 36.62 maxd 36 nodes 2025 halts {'stall': 620} | x/s2=8.7886 d=36 Z=2 rate=-0.548 ; x/s2=8.38675 d=35 Z=2 rate=-0.527
+seed 56 rho 38.84 maxd 5 nodes 16 halts {'stall': 4} | 
+seed 57 rho 88.52 maxd 8 nodes 28 halts {'stall': 7} | 
+seed 58 rho 28.2 maxd 5 nodes 28 halts {'stall': 7} | 
+seed 59 rho 20.72 maxd 41 nodes 317 halts {'stall': 76} | x/s2=0.134531 d=41 Z=2 rate=-0.479
+seed 60 rho 47.72 maxd 54 nodes 1133 halts {'stall': 340} | x/s2=0.0684579 d=54 Z=2 rate=-0.401 ; x/s2=0.205461 d=51 Z=2 rate=-0.378 ; x/s2=3.26693 d=49 Z=2 rate=-0.383
+seed 61 rho 9.264 maxd 45 nodes 6000 halts {'stall': 1779} | x/s2=0.0866644 d=45 Z=2 rate=-0.412 ; x/s2=0.109229 d=42 Z=2 rate=-0.509 ; x/s2=0.125065 d=37 Z=2 rate=-0.599 ; x/s2=0.110286 d=36 Z=2 rate=-0.580
+seed 62 rho 29.13 maxd 31 nodes 6000 halts {'stall': 1601} | x/s2=0.054192 d=31 Z=2 rate=-0.570 ; x/s2=0.188834 d=31 Z=2 rate=-0.598 ; x/s2=0.0540021 d=26 Z=2 rate=-0.745 ; x/s2=0.0541864 d=26 Z=2 rate=-0.745
+seed 63 rho 8.069 maxd 1000 nodes 6000 halts {'stall': 999} | x/s2=2.47165 d=1000 drift rate=-0.006 ; x/s2=2.47164 d=997 drift rate=-0.006 ; x/s2=2.47224 d=997 drift rate=-0.000 ; x/s2=2.47164 d=994 drift rate=-0.006
+seed 64 rho 42.95 maxd 3001 nodes 6000 halts {'stall': 1} | x/s2=10.8743 d=3001 drift rate=0.000 ; x/s2=10.8837 d=3000 drift rate=-0.002 ; x/s2=10.8837 d=2998 drift rate=-0.002 ; x/s2=10.8837 d=2996 drift rate=-0.002
+seed 65 rho 29.81 maxd 50 nodes 6000 halts {'stall': 1737} | x/s2=0.353373 d=50 Z=2 rate=-0.377 ; x/s2=0.386176 d=38 Z=2 rate=-0.477 ; x/s2=1.24317 d=35 Z=2 rate=-0.498
+seed 66 rho 163.9 maxd 3 nodes 13 halts {'stall': 5} | 
+seed 67 rho 41.47 maxd 9 nodes 41 halts {'stall': 9} | 
+seed 68 rho 48.58 maxd 2955 nodes 6000 halts {'stall': 16} | x/s2=0.0942141 d=2955 drift rate=0.000 ; x/s2=0.0943066 d=2954 drift rate=-0.002 ; x/s2=0.0943068 d=2952 drift rate=-0.002 ; x/s2=0.0943069 d=2950 drift rate=-0.002
+seed 69 rho 34.85 maxd 6 nodes 39 halts {'stall': 8} | 
+seed 70 rho 73.34 maxd 51 nodes 6000 halts {'stall': 1728} | x/s2=0.311671 d=51 Z=2 rate=-0.369 ; x/s2=0.963996 d=36 Z=2 rate=-0.498 ; x/s2=0.301329 d=26 Z=2 rate=-0.745
+seed 71 rho 16.6 maxd 6 nodes 24 halts {'stall': 6} | 
+seed 72 rho 26.28 maxd 38 nodes 6000 halts {'stall': 1785} | x/s2=6.13577 d=38 Z=2 rate=-0.405
+seed 73 rho 49.72 maxd 49 nodes 6000 halts {'stall': 1819} | x/s2=3.08615 d=49 Z=2 rate=-0.399 ; x/s2=6.04774 d=28 Z=2 rate=-0.679 ; x/s2=9.44488 d=25 Z=2 rate=-0.753
+seed 74 rho 43.33 maxd 7 nodes 26 halts {'stall': 6} | 
+seed 75 rho 23.19 maxd 7 nodes 37 halts {'stall': 9} | 
+seed 76 rho 16.6 maxd 6 nodes 31 halts {'stall': 7} | 
+seed 77 rho 10.45 maxd 8 nodes 50 halts {'stall': 12} | 
+seed 78 rho 47.43 maxd 6 nodes 35 halts {'stall': 9} | 
+seed 79 rho 56 maxd 38 nodes 664 halts {'stall': 214} | x/s2=7.43934 d=38 Z=2 rate=-0.502 ; x/s2=5.33178 d=35 Z=2 rate=-0.527
+seed 80 rho 29.81 maxd 5 nodes 31 halts {'stall': 8} | 
+seed 81 rho 15.26 maxd 1000 nodes 6000 halts {'stall': 1001} | x/s2=1.29815 d=1000 drift rate=-0.006 ; x/s2=1.29815 d=998 drift rate=-0.006 ; x/s2=1.29853 d=998 drift rate=-0.000 ; x/s2=1.29815 d=996 drift rate=-0.006
+seed 82 rho 26.76 maxd 9 nodes 52 halts {'stall': 9} | 
+seed 83 rho 53.48 maxd 7 nodes 30 halts {'stall': 7} | 
+seed 84 rho 48.96 maxd 3 nodes 14 halts {'stall': 5} | 
+seed 85 rho 167.4 maxd 6 nodes 23 halts {'stall': 6} | 
+seed 86 rho 11.62 maxd 860 nodes 6000 halts {'stall': 857} | x/s2=2.96507 d=860 drift rate=-0.007 ; x/s2=2.96507 d=858 drift rate=-0.007 ; x/s2=2.96507 d=856 drift rate=-0.007 ; x/s2=2.96602 d=856 drift rate=-0.000
+seed 87 rho 31.78 maxd 52 nodes 6000 halts {'stall': 1764} | x/s2=9.36888 d=52 Z=2 rate=-0.372 ; x/s2=2.70809 d=40 Z=2 rate=-0.392 ; x/s2=3.15817 d=40 Z=2 rate=-0.472 ; x/s2=0.0852039 d=39 Z=2 rate=-0.531
+seed 88 rho 25.36 maxd 49 nodes 6000 halts {'stall': 1838} | x/s2=6.1542 d=49 Z=2 rate=-0.377 ; x/s2=6.46215 d=28 Z=2 rate=-0.640 ; x/s2=9.06721 d=28 Z=2 rate=-0.643
+seed 89 rho 8.069 maxd 859 nodes 6000 halts {'stall': 858} | x/s2=2.47145 d=859 drift rate=-0.007 ; x/s2=2.47144 d=857 drift rate=-0.007 ; x/s2=2.47144 d=855 drift rate=-0.007 ; x/s2=2.47214 d=855 drift rate=-0.000
+TALLY {'Z=2': 38, 'drift': 32}

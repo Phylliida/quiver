@@ -1,0 +1,13 @@
+seed 20 rho -1.449 maxd 4267 clusters 2847 | x/s2=11.1205 short rate=na ; x/s2=10.7929 short rate=na ; x/s2=11.1206 short rate=na
+seed 21 rho -0.8406 maxd 63 clusters 2 | x/s2=15.4924 short rate=na ; x/s2=0.116561 short rate=na
+seed 22 rho -24.06 maxd 34 clusters 4 | x/s2=0.0810789 Z=2 rate=-0.769 ; x/s2=0.0896837 Z=2 rate=-0.790 ; x/s2=0.0808178 Z=2 rate=-0.846
+seed 23 rho -78.87 maxd 62 clusters 15 | x/s2=0.0580974 Z=2 rate=-0.823 ; x/s2=0.0502455 Z=2 rate=-0.541 ; x/s2=0.0580974 Z=2 rate=-0.861
+seed 24 rho -23.77 maxd 40 clusters 5 | x/s2=0.0636371 Z=2 rate=-0.650 ; x/s2=0.0637772 Z=2 rate=-0.630 ; x/s2=0.0637772 Z=2 rate=-1.132
+seed 25 rho -101.8 maxd 45 clusters 1 | x/s2=11.7745 Z=2 rate=-0.552
+seed 26 rho -29.79 maxd 60 clusters 1 | x/s2=0.0528721 Z=2 rate=-0.405
+seed 27 rho -2.472 maxd 57 clusters 3 | x/s2=8.69578 short rate=na ; x/s2=10.2057 short rate=na ; x/s2=8.88555 short rate=na
+seed 28 rho -23.2 maxd 43 clusters 1 | x/s2=0.171448 Z=2 rate=-0.551
+seed 29 rho -5.434 maxd 1999 clusters 588 | x/s2=1.11535 short rate=na ; x/s2=1.11536 short rate=na ; x/s2=1.11535 short rate=na
+seed 30 rho -9.447 maxd 42 clusters 3 | x/s2=1.47058 short rate=na ; x/s2=1.62186 short rate=na ; x/s2=1.93959 short rate=na
+seed 31 rho -36.57 maxd 42 clusters 1 | x/s2=3.80841 Z=2 rate=-0.552
+seed 32 rho -6.438 maxd 41 clusters 2 | x/s2=5.1266 short rate=na ; x/s2=7.23117 short rate=na
