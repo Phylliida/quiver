@@ -39,8 +39,10 @@ uniform stroke, instead of case by case.
   precision limit (`dps` 60–400).
 * Deep leaves are clustered, and the run at each cluster is classified by its regime.
 
-**Results.** 110 random `n = 4`, `V = 0`, signature `(2,2)` instances with real `ρ`: 52 with `ρ > 1`
-(de Sitter) and 53 with `ρ < −1` (`H²`).
+**Results.** 114 random `n = 4`, `V = 0`, signature `(2,2)` instances with real `ρ`: 62 with `ρ > 1`
+(de Sitter) and 52 with `ρ < −1` (`H²`). Batch 1 also left 44 deep clusters unclassified, because
+its zoom step missed them. Batch 2 classifies the deepest leaf directly, and every one of its clusters
+was classified.
 
 | what the deep branches turned out to be | count |
 |---|---|
