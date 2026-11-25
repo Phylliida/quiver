@@ -246,3 +246,22 @@ and signature `(2,2)` (entries `≤ 4`) halt, within at most 49 steps.
   structure), where `c` acts as a pair of hyperbolic elements.
 * (ii) A projective version of Theorem C (shadowing) for `|Z| = n`.
 * (iii) For (C1), a sound rule tailored to the `H²`-projection.
+
+## Probe (option 2): rank-4 `(2,2)` blocks with a general `ψ` (`v0/cone4.py`, inconclusive)
+
+Method: cone-splitting DFS with hit-and-run samples in place of exact cones (4-D, mpmath). States where
+TS or pure-integer ICC fires are pruned, and samples where Pair fires are discarded.
+
+The four blocks are random `(2,2)` blocks with irreducible `χ_c`.
+
+| block | with pruning | without pruning (80 s) |
+|---|---|---|
+| block 1 | exhausted after 44 nodes; max 4 phases / 5 steps | ≥ 158 nodes, 6 phases |
+| block 2 | exhausted after 334 nodes; max 6 phases / 9 steps | 6 phases / 11 steps |
+| block 3 | exhausted after 169 nodes; max 3 phases / 4 steps | not run |
+| block 4 | every starting pattern pruned | not run |
+
+**Caveat.** The sampler is much weaker than the exact 3-D cone search. On the rank-3 block where the
+exact search finds 13–16-phase cascades, it reaches only 6 phases. So these numbers show that the rules
+prune heavily, but they **do not** decide whether deep silent cascades exist in rank 4. An exact 4-D
+cone search (an LP or double-description method with growing integers) would be needed.

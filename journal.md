@@ -58,3 +58,5 @@
 - 15:40 status table in V0-PROOF.md.
 - 15:44 n=4 (2,2) |Z|=4 analysis: small heights project to H^2 in ker psi (sig (1,2)) => Lemma D structure; missing Diophantine lower bound (limit direction may be transcendental). Quick numeric check: n=4, V=0, sig (2,2), algebraic s.
 - 15:48 n=4 (2,2) analysis written; numerics 321/321 halt.
+- 15:57 Option 2: cone-DFS on rank-4 (2,2) blocks with general psi via hit-and-run sampling (mpmath), prune TS/ICC(int)/Pair(samples); look for long silent cascades.
+- 16:03 option 2 probe: inconclusive (sampler too weak); recorded.
