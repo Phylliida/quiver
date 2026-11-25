@@ -208,3 +208,7 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - batch 2 done: 125 accumulation points over 80 instances (40 rho>1, 40 rho<-1): ALL |Z|=2 pair regimes; 33 long
   finite drifts; zero |Z|>=3, zero Z=empty infinite. Writing MOONSHOT.md (conjecture P: on beacon pencils with V=0
   every infinite run ends in a pair regime; with T-Thm 2.1 => C0; Pair rule catches pair regimes => C1).
+- User: write Conjecture P as a standalone prompt .md for a prover model. Writing
+  docs/adjacent-descent/PROVER-PROMPT-P.md (self-contained: setting, code, conjecture, proved pieces with sketches,
+  arithmetic coordinates, evidence, heuristics, gap, asks). Note: Thm 2.1 for n=4 has a 3-line proof via traces
+  (mu in K+ => alpha^2-2 = 2). n=4 V=0 with chi_c = f f* forces an eigen tie (rho, -rho) -> excluded by Sage.
