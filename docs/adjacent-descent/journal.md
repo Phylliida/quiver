@@ -234,3 +234,6 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Verified numerically: gamma^T U_t^-1 gamma = chi(w*,w*) > 0 and gamma^T G_t^-1 gamma = A(x',x') constant along runs.
 - PROVER-PROMPT-P.md section 9 (update): invariants, Lemma G, conditional closure, all-four cascades exist OFF the
   pencil (so a proof must use pencil structure or the rules). Waiting on all_prune.txt / all_noprune_pair.txt.
+- Pair/TS/ICC on all-four cascades: unpatched 60-step cascade -> Pair fires (state 0); with TS+ICC pruning best path is
+  rank-3-like and Pair fires on all states; 3 of 4 blocks are TS-killed at step 0. MOONSHOT section 8: structure under
+  silent rules for rho<-1 (phases of rank-3 (2,1) transversal sub-runs; ICC => contiguous sheets on g_t).

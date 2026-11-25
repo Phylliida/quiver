@@ -204,3 +204,38 @@ some vector is older than 12 steps).
   vectors moving, with entries of 10⁴–10⁶ digits. It chains pair phases with `α ≈ 10^{2893}`.
 * So all-four cascades do occur for a while at special `ψ`. Whether infinite ones exist (at special,
   non-pencil `ψ`) is open, as it is for the rank-3 cascades.
+
+## 8. Toward H4′ (patched program, `(2,2)`, `|Z| = 4`)
+
+**Evidence** (`v0/cone4x_all.py` with the exact Pair check at the final centroid).
+
+| block | unpatched all-four search | with TS + ICC pruning |
+|---|---|---|
+| `[[1,3,2,2],[0,1,1,−3],[0,0,1,3],[0,0,0,1]]` | 60-step, 20-phase all-four cascade. **Pair fires** (state 0, and 5 states in all) | best path 22 steps, effectively rank 3 (one vector stays at 7 digits). Pair fires on all 23 states |
+| `[[1,−3,1,−4],…]`, `[[1,−2,−1,−4],…]`, `[[1,−3,3,0],…]` | 31–50-step cascades | **TS fires at step 0** for every start sign, so the patched program answers NO immediately |
+
+So the all-four cascades that exist off the pencil are killed by TS + ICC, and Pair fires on them anyway.
+
+**Structure forced by silent rules when `ρ < −1`** (`H²`). Late `Z`-pairs have `|A| ≥ 2 − o(1)`.
+* **TS silent** (Lemma F). Every triple's lattice `S = span(z_j, z_k, z_l)` has signature `(2,1)`, and
+  all four particles lie within `O(γ)` of one geodesic `g_t`. Moves among three particles preserve
+  their span.
+  * So the run is a concatenation of **phases**. In each phase one particle is frozen, and the other
+    three run inside a fixed rank-3 lattice `S` of signature `(2,1)`, transversal.
+  * That is exactly Theorem B's setting, with phases that are finite but unbounded in number.
+* **ICC silent.** On `g_t`, with large distances, a particle on one sheet cannot lie between two
+  particles of the other sheet.
+  * For the cross particle `l` and the same-sheet pair `(i,j)`, the ICC inequality is
+    `cosh d_ij + 1 ≤ cosh d_il + cosh d_jl`, which fails when `l` lies between `i` and `j`.
+  * So the sheets form contiguous blocks along `g_t`.
+  * A non-flip move, which changes the mover's sheet, must jump toward the other block.
+* **Pair silent.** Same-sheet pairs satisfy `|log γ_i − log γ_j| > d_ij`. The higher particle of the
+  first positive wiggle-adjacent pair jumps over the lower one (a half-turn on `g_t`).
+
+**What a proof needs.** One of the following:
+* (a) a version of Extended Theorem V that is uniform over the rank-3 lattices `S` met along the run, so
+  that Theorem B's potential argument can be carried across phase boundaries;
+* (b) a bound on the number of phases, from the 1-D "line model" above (contiguous sheets, steep
+  heights, half-turns) together with the invariant `γᵀU⁻¹γ = χ(w*,w*) > 0`.
+
+For `ρ > 1` (de Sitter), TS is silent for generic triples, so (b) has less to work with.

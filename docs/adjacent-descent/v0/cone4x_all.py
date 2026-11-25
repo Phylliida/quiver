@@ -85,9 +85,9 @@ t0 = time.time(); best = (0, None); nodes = 0; stack = []
 for sg in itertools.product((1, -1), repeat=k):
     C0 = [[sg[i]*int(i == j) for j in range(k)] for i in range(k)]
     if int_rules(C0): continue
-    stack.append((C0, [list(r) for r in C0], [list(r) for r in C0], [], 0, 0, {tuple(r): 0 for r in C0}))
+    stack.append((C0, [list(r) for r in C0], [list(r) for r in C0], [], 0, 0, {tuple(r): 0 for r in C0}, [C0]))
 while stack and time.time() - t0 < TL:
-    C, cons, rays, path, ph, run, births = stack.pop(); nodes += 1; stp = len(path) + 1
+    C, cons, rays, path, ph, run, births, sts = stack.pop(); nodes += 1; stp = len(path) + 1
     for bcons, newC, info in branches(C):
         cs = list(cons); rr = rays; ok = True
         for c in bcons:
@@ -105,11 +105,19 @@ while stack and time.time() - t0 < TL:
         nrun = run + 1 if path and path[-1][:2] == info[:2] else 1
         if nrun > MAXRUN: continue
         npath = path + [info]
-        if nph > best[0]: best = (nph, (npath, rr, newC))
-        stack.append((newC, cs, rr, npath, nph, nrun, nb))
+        if nph > best[0]: best = (nph, (npath, rr, newC, sts + [newC]))
+        stack.append((newC, cs, rr, npath, nph, nrun, nb, sts + [newC]))
 print('U', U, 'prune' if PRUNE else 'noprune', 'nodes', nodes, 'exhausted' if not stack else 'timeout', 'max phases', best[0], 'steps', len(best[1][0]) if best[1] else 0, 'time %.0fs' % (time.time()-t0))
 if best[1]:
-    path, rr, C = best[1]
+    path, rr, C, sts = best[1]
+    cen = [sum(r[i] for r in rr) for i in range(k)]
+    pf = None; pfpairs = []
+    for st, Cs in enumerate(sts):
+        h = [dot(c, cen) for c in Cs]
+        fire = [(i, j) for i in range(k) for j in range(i+1, k) if h[i]**2 + h[j]**2 - Af(Cs[i], Cs[j])*h[i]*h[j] <= 0]
+        if fire and pf is None: pf = st; pfpairs = fire
+    nfire = sum(1 for Cs in sts if any((lambda h: h[i]**2 + h[j]**2 - Af(Cs[i], Cs[j])*h[i]*h[j] <= 0)([dot(c, cen) for c in Cs]) for i in range(k) for j in range(i+1, k)))
+    print(' Pair (exact, at centroid): first fires at state', pf, 'of', len(sts), 'pairs', pfpairs, '; fires on', nfire, 'states', flush=True)
     print(' best path: steps', len(path), 'phases', best[0], 'final log10 max entries', [len(str(max(abs(x) for x in r))) for r in C], flush=True)
     import collections
     print(' alphas (log10, last 20):', [len(str(x[2])) for x in path][-20:], flush=True)
