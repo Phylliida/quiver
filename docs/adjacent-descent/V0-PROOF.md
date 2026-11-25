@@ -265,3 +265,28 @@ The four blocks are random `(2,2)` blocks with irreducible `χ_c`.
 exact search finds 13–16-phase cascades, it reaches only 6 phases. So these numbers show that the rules
 prune heavily, but they **do not** decide whether deep silent cascades exist in rank 4. An exact 4-D
 cone search (an LP or double-description method with growing integers) would be needed.
+
+## Exact 4-D probe (`v0/cone4x.py`: double description with big-integer extreme rays)
+
+**Validation in rank 3.** With TS and ICC pruning, the `(2,2,−2)` block gives a 162-phase path, which
+is the §22 tangent-evader type. Without pruning, the search sinks into one translation branch (its rays
+grow beyond 4300 digits).
+
+**Rank-4 `(2,2)` blocks, pruning TS and pure-integer ICC, about 150–230 s each.**
+
+| block | phases / steps | largest `α` | Pair fires at step |
+|---|---|---|---|
+| `[[1,0,3,−2],[0,1,2,−3],[0,0,1,−2],[0,0,0,1]]` | 12 / 50 | about 10²⁸⁰ | 0 |
+| `[[1,1,−3,1],[0,1,−2,−3],[0,0,1,2],[0,0,0,1]]` | 15–16 / 62–74 | about 10³⁰⁰ | 13 |
+| `[[1,3,2,2],[0,1,1,−3],[0,0,1,3],[0,0,0,1]]` | 12 / 46 | about 10¹⁵⁰ | 0 |
+| `[[1,0,−2,3],[0,1,3,−3],[0,0,1,−2],[0,0,0,1]]` | every start pruned | — | — |
+
+* So **TS + ICC alone do not stop rank-4 cascades**, which exist for special `ψ`.
+* **Pair catches every one found.** It was checked exactly at an integer interior point of the final
+  cone, which is extremely thin, so effectively at the cascade's `ψ`.
+
+**A failed attempt to search for triple evaders.** I pruned wherever Pair fires at the cone's interior
+point. That is only a heuristic, because Pair is quadratic in `ψ`. The trees then exhaust at once, even
+for the rank-3 blocks that carry the known §22/§24 tangent evaders, whose `ψ` is a single exact point.
+So this heuristic search proves nothing about evaders of all three rules. What it does show is that
+those evaders are **isolated, degenerate points**: Pair fires near them, but not at them.

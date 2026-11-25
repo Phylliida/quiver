@@ -60,3 +60,5 @@
 - 15:48 n=4 (2,2) analysis written; numerics 321/321 halt.
 - 15:57 Option 2: cone-DFS on rank-4 (2,2) blocks with general psi via hit-and-run sampling (mpmath), prune TS/ICC(int)/Pair(samples); look for long silent cascades.
 - 16:03 option 2 probe: inconclusive (sampler too weak); recorded.
+- 16:03 building exact 4D double-description cone DFS (cone4x.py).
+- 16:17 exact 4D probe: rank-4 cascades evade TS+ICC; Pair catches all found (exact check). Pair-heuristic pruning unreliable. Recorded.
