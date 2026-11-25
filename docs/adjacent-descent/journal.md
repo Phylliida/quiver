@@ -158,3 +158,19 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   - (1) special limit directions via Schmidt;
   - (2) write a clean summary of the day's results.
 - Patch proposal: PATCH-PROPOSAL.md (Pair+TS+ICC+cap, optional TAN'). adj.sage untouched.
+
+## 2026-11-24 resume after compaction (option 1: special limit directions, n=4 (2,2) |Z|=4)
+- Plan: (a) arithmetic coordinates: root z <-> u in lattice I in K, X1 = lambda+ lambda- lies in a discrete set
+  (trace-1 line in a rank-2 lattice of K+), so bounded |a| => finitely many Aut-orbits; (b) on finitely many orbits
+  Baker gives psi >= c (log|z|)^-C; (c) Thm B's Lemma D argument transfers verbatim (H^2 instead of H^1) =>
+  "particles within bounded distance of gamma_0" impossible; (d) parameter-interval J_t argument: if the symbolic
+  path is shared by an interval of sigma^2, then |a| is bounded => case (c). So every infinite run pins s^2.
+- Side observation for (C1): ambient signature (2,2) => TS on a triple fires iff det G_T > 0; TS silent everywhere
+  iff all A-dual basis vectors are negative iff all triples nearly collinear in H^2.
+- 17:xx FOUND: V0-PROOF n=4 section wrongly assumed x' spacelike. A(x',x') = A(x,x)/(2-rho-1/rho) with chi(x,x)>0
+  (sign rule; = TERMINATION Prop 1.1), so x' timelike iff rho>1. Numerics: (2,2) V=0 quartics: 810 rho>1 (A(x',x')<0,
+  ker psi = (2,1), small roots on de Sitter dS2, Lemma D fails) vs 437 rho<-1 (H^2 picture, Lemma D ok).
+  f(1)=det A gives: (3,1),(1,3) => rho>0; (2,2) => sign(rho)=sign(mu). n=5 vacuous (odd rank => V!=0).
+- Writing V0-PROOF section "Theorem E": correction; arithmetic lemmas E1-E3 (both signs); Thm E (rho<-1, bounded
+  lambda+ impossible, Baker + Lemma D transfer); Lemma E4 (parameter interval => bounded lambda+, both signs);
+  Lemma F (TS iff det G_T>0 in ambient (2,2); TS-silent <=> dual basis negative; rho<-1 => near-collinear in H^2).

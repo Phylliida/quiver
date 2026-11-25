@@ -218,6 +218,8 @@ terminate).
   eigenplanes). Both are defined over the real quadratic field `K⁺ = Q(ρ + ρ⁻¹)` and are swapped by its
   Galois automorphism.
 * `ψ = A(x',·)` with `x' ∈ W₁` spacelike (sign rule). So `ker ψ = W₂ ⊕ Ry'` has signature `(1,2)`.
+  **Correction (E.0 below):** this holds only when `ρ < −1`. When `ρ > 1`, `x'` is timelike and
+  `ker ψ ≅ R^{2,1}`. The analysis in this section is then the `(2,2)⁻` case only.
 
 **Lemma D's structure is present.** A root with small height is `z = γx̂ + w` with `w ∈ ker ψ` and
 `A(w,w) = 2 − γ²`. So `w` lies on the two-sheeted hyperboloid `≅ H²` of `ker ψ`.
@@ -290,3 +292,173 @@ point. That is only a heuristic, because Pair is quadratic in `ψ`. The trees th
 for the rank-3 blocks that carry the known §22/§24 tangent evaders, whose `ψ` is a single exact point.
 So this heuristic search proves nothing about evaders of all three rules. What it does show is that
 those evaders are **isolated, degenerate points**: Pair fires near them, but not at them.
+
+## Theorem E: the special directions in the `n = 4`, `(2,2)` case (evening)
+
+### E.0 Correction: the sign of `x'` follows the sign of `ρ`
+
+The analysis "The first open case" above assumed that `x'` is spacelike. That is true only when `ρ < −1`.
+* On `W₁`, with `x = U^{−T}(λ₊ + λ₋)` and `ψ₁ = A(x',·)`, one has `x' = (1 − c⁻¹)⁻¹x`. Hence
+  `A(x',x') = A(x,x)/(2 − ρ − ρ⁻¹)`.
+* The sign rule makes `A(x,x) = 2χ(x,x) > 0`. Rescaling by `s` does not change the sign. So `x'` is
+  timelike when `ρ > 1` and spacelike when `ρ < −1`. This is the computation of TERMINATION Prop. 1.1.
+* **`(2,2)⁻`, meaning `ρ < −1`.** `ker ψ ≅ R^{1,2}`. Small-height roots lie near the two-sheeted
+  hyperboloid `H²`, and the earlier picture (Lemma D, sheets, `|A| ≥ 2` for late pairs) is correct.
+* **`(2,2)⁺`, meaning `ρ > 1`.** `ker ψ ≅ R^{2,1}`. Small-height roots lie near the one-sheeted
+  hyperboloid (de Sitter space `dS₂`). There, late pairings `0, ±1` are possible, `α = 1` moves with
+  `γ_p` up to `2γ_m` are possible, and **Lemma D fails**.
+* **Numerics** (random `U`, entries `≤ 4`, `V = 0`, signature `(2,2)`):
+  * 810 instances have `ρ > 1` and 437 have `ρ < −1`.
+  * In all 990 instances where the beacon is computable, the sign of `A(x',x')` is the opposite of
+    the sign of `ρ` (`v0/sig22.py`, `v0/sig4.py`).
+* **Signs from `f(1) = det A`.**
+  * Since `det U = 1`, `det A = det(1 − c) = f(1)`.
+  * Signature `(3,1)` or `(1,3)` means `f(1) = (2 − ρ − ρ⁻¹)(2 − 2cos θ) < 0`, which forces `ρ > 1`. So
+    `(3,1)` is excluded for `n = 4`, as the status table above claims.
+  * Signature `(2,2)` means `f(1) = (2 − ρ − ρ⁻¹)(2 − μ − μ⁻¹) > 0`, so `sign ρ = sign μ`, and both signs
+    occur.
+  * For `n = 5`, every case has `V ⊇ ker(c+1) ≠ 0`, so (C0) and (C1) are vacuous there.
+
+### E.1 Arithmetic coordinates (both signs of `ρ`)
+
+**Setup.**
+* `n = 4`, `V = 0`, so `f = χ_c` is an irreducible reciprocal quartic with real roots `ρ^{±1}, μ^{±1}`.
+* `K = Q(ρ)`, with `σ: ρ ↦ ρ⁻¹` and `K⁺ = K^σ`.
+* The Sage `λ₊` has entries in `K`. Put `u(z) := λ₊(z)`. Then `λ₋(z) = ε·σ(u(z))` with `ε = ±1`
+  (first-entry normalization plus the sign rule).
+* `u: Z⁴ → K` is injective, since `V = 0`. Its image `I` is a lattice of rank 4, on which `c` acts as
+  multiplication by `ρ`.
+* `c`-invariance and symmetry force `A(z,z') = Tr_{K/Q}(β u σ(u'))` for some `β ∈ K⁺`, so
+  `A(z,z) = 2 Tr_{K⁺/Q}(β N(u))` with `N(u) = uσ(u)`.
+* Write `ι₁, ι₂` for the two real places of `K⁺`, and put `X_j(z) := ι_j(βN(u(z)))`. Then
+  `X₁ = ι₁(β) ε · ab`, where `a = λ₊(z)` and `b = λ₋(z)`, and `X₁ + X₂ = A(z,z)/2`.
+* `U₁ := {κ ∈ O(I)^× : κσ(κ) = 1}`, where `O(I)` is the multiplier ring of `I`.
+  * Multiplication by `κ` is an integer matrix that commutes with `c` and preserves `A`, hence also
+    `χ = A(·, (1−c)⁻¹·)`. So `U₁ ⊂ Aut(Z⁴, χ)`.
+  * `U₁ ≅ {±1} × Z²`, and `κ ↦ (log|k|, log|k'|)` maps `U₁` onto a lattice in `R²`. Here `k` and `k'`
+    are the images of `κ` under `ρ ↦ ρ` and `ρ ↦ μ`.
+  * `ψ_s(κz) = s k a + b/(s k)`, which is `ψ_{sk}(z)`.
+
+**Lemma E1 (discreteness and finiteness).** For `t ∈ {0, 2}`, the values `X₁(z)` over nonzero
+`z ∈ Z⁴` with `A(z,z) = t` lie in a discrete subset of `R ∖ {0}`. In particular `|X₁| ≥ m_t > 0`. For
+each `M`, the `z` with `A(z,z) = t` and `|X₁(z)| ≤ M` form finitely many `U₁`-orbits.
+
+*Proof.*
+1. `βN(u)` lies in the lattice `L = β·(Iσ(I)) ∩ K⁺` of `K⁺ ⊂ R²`. Its points on the line
+   `Tr = t/2` form a discrete set, and each is determined by its `ι₁`-coordinate. That coordinate is
+   never 0, since `N(u) ≠ 0`.
+2. So `N(u)` takes finitely many values `ν`. For each `ν`:
+   * `uO(I) ⊂ I` has a fixed index, so there are finitely many such sublattices;
+   * two `u` with the same sublattice differ by a unit `ε ∈ O(I)^×`, and `εσ(ε) = 1` because the
+     relative norms agree. ∎
+
+**Lemma E2 (Baker on an orbit).** Fix `z₀ ≠ 0`. There are `c, C > 0` such that every `κ ∈ U₁` with
+`0 < ψ_s(κz₀) ≤ 1` satisfies `ψ_s(κz₀) ≥ c(1 + log‖κz₀‖)^{−C}`.
+
+*Proof.*
+1. If `a₀b₀ > 0`, then AM–GM gives `|ψ| ≥ 2√(a₀b₀)`. Otherwise
+   `ψ = 2√|a₀b₀| sinh x` with `x = log(s|a₀/b₀|^{1/2}) + m log|k₁| + n log|k₂|`, where
+   `κ = ±κ₁^m κ₂^n`.
+2. `x ≠ 0`: otherwise `s² ∈ K`, but `[Q(s²):Q] = 5` does not divide 4.
+3. Baker–Wüstholz gives `|x| ≥ B^{−C}` with `B = max(|m|,|n|,2)`.
+4. `ψ ≤ 1` bounds `x`, hence `log|k|`. Since the log map of `U₁` is a lattice, `|log|k'|| ≥ c₁B − C₁`.
+   So `log‖κz₀‖ ≥ c₁B − C₂`, using `a'₀, b'₀ ≠ 0`. ∎
+
+**Corollary E3.** For each `M` there are `c, C > 0` such that every nonzero `z ∈ Z⁴` with
+`A(z,z) ∈ {0,2}`, `|λ₊(z)| ≤ M` and `0 < ψ_s(z) ≤ 1` satisfies `ψ_s(z) ≥ c(1 + log‖z‖)^{−C}`.
+
+*Proof.* `|b| = |sψ − s²a| ≤ s + s²M` bounds `|X₁|`. Lemma E1 leaves finitely many orbits, and Lemma
+E2 applies to each. ∎
+
+So near `γ₀ = W₂ ∩ {A = 2}`, i.e. for bounded `λ₊`, heights decay at most **polylogarithmically**.
+This is much stronger than Schmidt's `‖z‖^{−ε}`.
+
+### E.2 Theorem E (`ρ < −1`): runs that stay near `γ₀` are impossible
+
+**Theorem E.** Let `n = 4`, `V = 0`, `A` of signature `(2,2)`, `ρ < −1`, `s² = 2^{1/5}`, and any
+adjacent-descent rule. There is no infinite run with `|Z| = 4` in which `sup_{i,t} |λ₊(z_i(t))| < ∞`.
+
+*Proof.* This is the proof of Theorem B, with `H²` in place of `H¹` and Corollary E3 in place of
+Extended Theorem V.
+1. **Geometry.** `ker ψ ≅ R^{1,2}`, by E.0. Write `z = γx̂ + w`, with `w = ±(1 − γ²/2)^{1/2}v` and `v`
+   on the upper sheet of `H² = {A = 2}`. Then
+   `A(z_i,z_j) = γ_iγ_j ± 2[(1−γ_i²/2)(1−γ_j²/2)]^{1/2} cosh d(v_i,v_j)`, which gives (i)–(iii) of
+   Theorem B. Positive late pairings come from the same sheet and have `α ≥ 2`. If `α = 2`, then
+   `d(v_m,v_p) = |γ_m − γ_p|/√2 + O(γ²)`. If `α ≥ 3`, then `d ≥ arccosh(3/2) − o(1)`. Also
+   `‖z‖ ≍ cosh d(o,v)`.
+2. **Potential.** `f = log γ + c·d(o,v)` with `0 < c < 0.42`.
+   * An `α ≥ 3` move gives `f(p) − f(m) < log(2/α) + c·arccosh(α/2) + o(1) ≤ −δ₀`.
+   * An `α = 2` move gives `f(p) < f(m)`.
+   * So `F* = min_i f(z_i)` is non-increasing.
+3. **The minimizer makes no `α = 2` move.** Otherwise `δ = z_j − z_p` is isotropic, with
+   `|λ₊(δ)| ≤ 2M` and `‖δ‖ ≲ ‖z_j‖`.
+   * Corollary E3 gives `c(1 + log‖δ‖)^{−C} ≤ ψ(δ) < Kγ_j ≤ K e^{F*(T)}‖z_j‖^{−c}`.
+   * This is false once `‖z_j‖` is large, and all norms tend to `∞`.
+4. **Conclusion.**
+   * So each next move of the minimizer has `α ≥ 3`, and `F* → −∞`.
+   * The minimizers satisfy `c(1 + log‖z‖)^{−C} ≤ ψ(z) ≤ K e^{F*}‖z‖^{−c}`. This is impossible once
+     `e^{F*}` is small. ∎
+
+### E.3 Parameter intervals (both signs of `ρ`)
+
+**Definition.**
+* For a run at `s`, let `J_t` be the set of `σ² > 0` such that the run at `ψ_σ`, from the same start,
+  makes the same first `t` moves.
+* Every test the rule makes (normalization signs, admissibility, first-found order) is the sign of
+  some `ψ_σ(w) = (σ²λ₊(w) + λ₋(w))/σ` with `w` an integer vector. So `J_t` is an interval.
+* `J_∞ := ∩J_t ∋ s²`.
+* No test is ever tight at `s`, because `V = 0` and `s² ∉ K`.
+
+**Lemma E4.** Take an infinite run at `s` with `|Z| = 4`. If `J_∞ ≠ {s²}`, then:
+* `s²` is an endpoint of `J_∞`;
+* from some time on, every `λ₊(z_i(t))` lies in a fixed interval `[a_min, M]` with `a_min > 0` (or in
+  `[−M, −a_min]`, if `s²` is the right endpoint).
+
+*Proof.*
+1. **Positivity.** For `σ² ∈ J_∞` the run at `σ` is the same sequence of frames, with positive heights
+   and a decreasing total. Writing `b_i = sγ_i − s²a_i`, this gives
+   `γ_i(σ) = (a_i(σ² − s²) + sγ_i(s))/σ > 0`, and also `γ_i(σ) ≤ L₀(σ)`.
+2. **`s²` is not interior.** If `J_∞` contained `σ₁² < s² < σ₂²`, then `|a_i| ≤ sγ_i(s)/η → 0` and
+   `b_i → 0`. So `X₁(z_i) → 0`, contradicting Lemma E1.
+3. **One-sided bounds.** If `J_∞ ⊇ [s², σ₂²]`, then `a_i ≥ −sγ_i(s)/(σ₂² − s²) → 0` and
+   `a_i ≤ σ₂L₀(σ₂)/(σ₂² − s²)`.
+4. **Bounded away from 0.** Since `|X₁| = |ι₁β|·|a_i b_i| ≈ |ι₁β| s²a_i² ≥ m₂`, we get `a_i ≥ a_min`. ∎
+
+**Corollary E5 (`ρ < −1`).** Every infinite `|Z| = 4` run in `(2,2)⁻` has `sup|λ₊(z_i(t))| = ∞` and
+`J_∞ = {s²}`. So the run's symbolic path determines `s²` exactly: **at every `σ ≠ s` the run deviates
+after finitely many steps.**
+
+### E.4 Lemma F: the triple rule in ambient signature `(2,2)`
+
+**Lemma F.** Let `A` have signature `(2,2)`.
+* (a) For three independent vectors, the Gram matrix `G_T` has signature `(2,1)` or `(1,2)`. So TS
+  fires on `T` iff `det G_T > 0`.
+* (b) TS is silent on a state iff every vector of the `A`-dual basis (`A(y_i, z_j) = δ_ij`) is
+  negative. This is because `A(y_i,y_i) = adj(G)_ii / det G` and `det G = det A > 0`.
+* (c) If `ρ < −1` and `|Z| = 4`, then late TS-silence forces near-collinearity in `H²`.
+  * `det G_T = det(G^w_T)(1 + γᵀ(G^w_T)⁻¹γ)`, with `det G^w_T = 8 sinh²d_ij sinh²h_k`, where `h_k` is
+    the distance from `v_k` to the geodesic `v_iv_j`.
+  * Take `(i,j)` to be the farthest pair; its distance tends to `∞`, since the Gram is unbounded.
+  * Then every particle is within `O(γ_max)` of the geodesic `g_t` through that pair.
+
+So **for (C1) with `ρ < −1`**, the four particles lie within `O(γ_max)` of a moving geodesic `g_t ⊂ H²`.
+This is an almost-`(2,1)` picture, and the obstruction is the same Diophantine one, at the endpoints
+of `g_t`. The endpoints are quadratic directions `z_i − μ_± z_j` with
+`μ_±² − A(z_i,z_j)μ_± + 1 = 0`, whose heights grow with the run.
+
+### E.5 Where `n = 4`, `(2,2)`, `|Z| = 4` stands
+
+| subcase | status |
+|---|---|
+| `ρ < −1`, `λ₊` bounded on the particles (special directions `e_μ, e_{μ⁻¹}`) | **impossible** (Thm E, any rule) |
+| `ρ < −1`, the symbolic path shared by an interval of `σ` | **impossible** (Cor E5) |
+| `ρ < −1`, `λ₊` unbounded (generic directions on `∂H²`) | open. For (C1): near-collinear (Lemma F) |
+| `ρ > 1` (`dS₂`; the majority, about 65%) | open. E1–E4 hold; Lemma D fails |
+
+**Why Lemma D cannot close the generic directions.** Lemma D forces `γ ≲ e^{F*}‖z‖^{−c}` with `c < 1`
+(with Pair silent, `c < 1` again, without the `log 2` loss). But near a generic point of `∂H²`, roots
+with `ψ ≈ ‖z‖^{−1}` are plentiful. Heuristically, about `h R log R` roots with `‖z‖ ≤ R` have
+`ψ < h`. So no potential of Lemma-D type can produce a contradiction there. A proof needs either
+dynamical input (for example the Pfaffian invariant `u₁₂u₃₄ − u₁₃u₂₄ + u₁₄u₂₃ = ±√f(−1)`, which at leading
+order is a Ptolemy relation between the four particles), or an argument that the run is driven toward
+`γ₀`.
