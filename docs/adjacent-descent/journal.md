@@ -303,3 +303,24 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   Thm E3 |Z|=3 bounded Z-Gram caught for any V; evaders caught by EIG@0). Reading/verifying.
 - User: read prover-logs/prover-logs-3.txt (one answer may be raw HTML).
 - J-rule YES check clean (200/200 obtuse, silent). User: do both (patch adj.sage with J + rho<0 => NO; update prompt).
+
+## HANDOFF 2026-11-28 (before compaction)
+- adj.sage PATCHED (commits f559fd6, 639356b): Pair + TS + ICC + Euler-inverse rule J (height-sorted prefixes
+  size 3..n-1 + all triples) + rho<0 => NO + entry cap by bit length. Original in user-impl/old/. Sage not
+  installed here: .sage reviewed only; Python-port checks: loops D/E/U8 caught (J at 0/0/10), 200 YES silent.
+  User should run one YES + one NO in Sage.
+- Proved/recorded (PROVER-INSIGHTS.md rounds 1-4; RANK4.md; fable/REPORT.md):
+  * n=4, V=0: patched program halts without cap (RANK4.md, end-minor formula; re-derived).
+  * Z=empty closed for ALL n, V (Pair+ICC; Fable Thm C+: Aut(chi) preserves pencil for any V).
+  * Z!=empty with internal Z-Gram bounded along a subsequence: J fires (any V) [prover log 3, 2nd/3rd answers].
+  * |Z|=2: Pair (D=0 exactly). |Z|=3 (2,1) V=0: impossible (Thm B + trace identity, round 2).
+  * rho<0 => NO (TERMINATION Prop 1.2). Conjecture P false (rank-6 counterexample at threshold x*).
+  * EIG rule sound (Fable), subsumed by J. COX3 implied by TS. Contracting return / phase rule subsumed.
+- SINGLE OPEN REGIME (*): Z!=empty, internal Z-Gram -> infinity, p(M)>=2, and (V!=0, |Z|>=3) or (|Z|>=4, n>=5 or
+  n=4 with V!=0).
+- Prompts: PROVER-PROMPT-LOOPING.md (updated, single goal, single open regime), PROVER-PROMPT-P.md (older).
+- ELEMENTARY-PROOF.md: elementary account of correctness (Thm A in full; Thm B chain mapped to axiom-free Lean;
+  scope: adj_no_best_class assumes SageSelected, s among n+1 rationals (default s NOT covered), connected wild,
+  capped version assumes entry bound).
+- Next options: user's next prover run on PROVER-PROMPT-LOOPING.md; possibly formalize default-s degree argument
+  in Lean; attack (*) (escaping-Gram blocks: path expansion of J(Z) = sum h B..B h).
