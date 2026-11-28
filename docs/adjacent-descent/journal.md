@@ -295,3 +295,7 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   Fable agent still running.)
 - User: update PROVER-PROMPT-LOOPING.md with round-2 results (subsystem-return rule, tangency exclusion, bounded
   full Gram impossible, updated open cases, new dead ends).
+- Lean-route map received (Explore agent). Key: ST proved in Lean via quiver reps over Q built from linear algebra
+  (no derived/cluster cats); adjacent no-stall also uses that rep layer; adj_yes axiom-free for any psi/s;
+  adj_no_best_class has hypotheses (SageSelected assumed, s among n+1 rationals - Sage default s NOT covered on NO
+  side, connected wild only, sigma input; capped version assumes entry bound). Filling ELEMENTARY-PROOF.md §4-6.
