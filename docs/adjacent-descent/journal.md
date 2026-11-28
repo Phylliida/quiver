@@ -354,3 +354,14 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Wrote PROVER-PROMPT-STEPBOUND.md (task: explicit T(n,M) for program as given incl. path shadow, no caps;
   lower-bound family U_k=[[1,-(k+2),k],[0,1,-2],[0,0,1]] needs k/2+1 steps; YES data <=20 steps; cap-type
   (2E+1)^{n^2} is the bound to beat; rate gaps marked in §4). adj.sage NOT yet patched with path shadow.
+- User pointed to prover-logs/prover-logs-5.txt (old looping prompt). Reading it.
+- Log 5 (old prompt): (1) quotient rule on prefixes: F=2r+tr c_E; fire if J<=0, F<r, or (r-1)^{r-1}J^2 > F^{r-1}H^2
+  (H=sum h^2). Sound: ||E0||_F^2 <= F, ||P||_2^2 <= (F/(r-1))^{r-1} (det=1 + AM-GM), J <= ||P||_2 |d|^2 <= ||P||_2 H.
+  Much tighter than log 4's w (bounded by e^{(b+1)/2} in r). (2) flip rule replacing ICC: at selected flip
+  m'=alpha p - m, alpha>=2, u=2m-alpha p; fire if exists k: A(p,k)<=-2 and A(u,p+k)>0. Soundness via rank-2
+  cone + Kac + finite inversion sets (no Dyer). (3) Z=0 completeness with Pair+flip; cleaner finish.
+  Hand-checked all: OK. Testing numerically: v0/quotient_check.py.
+- quotient_check results: YES 200+117 runs: no rule fires (quotient, J<=0, F<r, flip, path shadow) -> sound.
+  Loops: D: J<=0 step 0, flip step 4. E: J<=0 step 4, flip step 6. U8: flip 8, J<=0 14, path shadow 61; the
+  quotient main clause never fires on U8 within 250 steps (J(Z)=0 there, so J<=0 clause is the relevant one).
+  Quotient vs path shadow: complementary (quotient tighter for comparable heights, path shadow for spread heights).
