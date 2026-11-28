@@ -265,3 +265,6 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - 13-block TS+ICC cone batch done: surviving paths 13-32 steps; Pair fires at state 0-1 at the centroid in all.
 - User (mid-turn): also write a self-contained prover prompt for the broader goal (quick loop detection).
   Writing PROVER-INSIGHTS.md, then PROVER-PROMPT-LOOPING.md.
+- Wrote PROVER-PROMPT-LOOPING.md (self-contained prompt for the broader goal: sound+complete+fast loop detector;
+  includes algorithm, regimes, V, rules with soundness basis, proved coverage incl. new n=4 closure, known loops
+  D/E (V!=0), evaders, P counterexample, open problems, tools).

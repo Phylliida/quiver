@@ -1,0 +1,283 @@
+# Prover prompt: a fast, provably correct "it's looping" detector for adjacent descent
+
+You are asked to help design and prove a **stopping condition** for a short deterministic algorithm.
+The algorithm decides mutation-acyclicity of quivers. It is correct whenever it halts, but on some
+inputs it runs forever.
+
+We want a cheap test, evaluated at every step, that:
+* **(sound)** never changes an answer the algorithm would give;
+* **(complete)** eventually fires on every run that would otherwise never halt;
+* **(fast)** costs polynomial time per step, and fires within a modest number of steps in practice.
+
+This prompt is self-contained.
+* **[proved]** means we have a proof, which you should check rather than trust.
+* **[data]** means numerical evidence.
+* Complementary ideas are explicitly welcome, including changing the algorithm, provided correctness
+  is kept.
+
+**What we would value most, in order:**
+1. A **complete** set of cheap sound rules for all `n` and all inputs, with proofs. This could be a
+   proof that the existing rules (§3) are complete, possibly after adding one more rule.
+2. Completeness in a large class, e.g. all inputs with `V = 0` (§2) for every `n`, or all inputs with
+   `n ≤ 6`.
+3. A cheap sound rule that handles the "ψ-blind" mechanism behind all known loops when `V ≠ 0` (§5).
+4. A modification of the algorithm that provably halts (with a reasonable bound) and stays correct.
+5. An explicit step bound much smaller than the entry cap of §3.
+6. A counterexample: an infinite run at the algorithm's actual parameter that evades all the rules
+   of §3.
+
+---
+
+## 1. The algorithm
+
+### Data
+
+* The input is an integer **upper unitriangular** `n × n` matrix `U`, obtained from the quiver; think of
+  it as an Euler form.
+* `χ(x,y) = xᵀUy` and `A = U + Uᵀ`. So `A` is symmetric with diagonal 2, and `χ(x,x) = A(x,x)/2`.
+* `c = −U⁻¹Uᵀ` is the Coxeter transformation. It equals `s_{e₁} ⋯ s_{eₙ}`, where
+  `s_v(x) = x − A(x,v)v`, and it preserves `A`. Its characteristic polynomial `χ_c(t) = det(tU + Uᵀ)`
+  is reciprocal.
+
+### The beacon
+
+* `ρ` is the eigenvalue of `c` of largest modulus. It is assumed simple, real and strictly dominant;
+  the program asserts this.
+* `λ₊` and `λ₋` are left eigenvectors (covectors) for `ρ` and `ρ⁻¹`. Each is normalized so that its
+  first nonzero entry is 1, so the entries lie in `K = Q(ρ)`.
+* The relative sign follows the **sign rule** `χ(x,x) > 0` for `x = U^{−T}(λ₊ + λ₋)ᵀ`.
+* The beacon is `ψ = sλ₊ + λ₋/s` with **`s² = 2^{1/(n+1)}`**, which has degree `n + 1` over `Q`.
+* The **height** of an integer vector `z` is `ψ(z)`.
+
+### States, moves and the first-found rule
+
+* A **state** is an ordered basis `(γ₁, …, γₙ)` of `Zⁿ` (the "c-vectors") whose χ-Gram matrix
+  `G_ab = χ(γ_a, γ_b)` is **upper unitriangular**. Every state vector is then a real root,
+  `A(γ,γ) = 2`.
+* The start is `γ_i = ±e_i`, with signs chosen so that all heights are positive. Heights stay positive.
+* **Precedence:** `≺` is the transitive closure of the relation "`a < b` and `G_ab ≠ 0`". A pair
+  `a < b` is wiggle-adjacent if there is no `r` with `a ≺ r ≺ b`.
+* **Moves** at a wiggle-adjacent pair with `α := G_ab > 0`. Put `L = {r ∈ (a,b) : r ≺ b}` and let `R` be
+  the rest of `(a,b)`. Reorder as `[0..a) + L + [a, b] + R + (b..n)`, and put the moved pair at positions
+  `p = a + |L|` and `p + 1`. The two moves are:
+  * `σ`: `γ_b ← ±(γ_b − αγ_a)`, placed before `γ_a`;
+  * `σ⁻¹`: `γ_a ← ±(γ_a − αγ_b)`, placed after `γ_b`.
+* A move is **admissible** iff `|ψ(γ_moved − αγ_pivot)| < ψ(γ_moved)`, i.e. the replaced height strictly
+  decreases. The sign `±` makes the new height positive.
+* **First-found:** scan pairs `(a,b)` in lexicographic order, try `σ` before `σ⁻¹`, and take the first
+  admissible move.
+* **Halting:** the run halts when no admissible move exists. The output is YES iff the final χ-Gram has
+  all off-diagonal entries `≤ 0` ("obtuse") **and** a final seed-certificate check passes. Otherwise
+  the output is NO.
+
+Reference implementation (Sage):
+
+```python
+def descend_adjacent(C, beacon, U):
+    n = C.nrows(); G = C * U * C.T
+    prec = [[False]*n for _ in range(n)]
+    for a in reversed(range(n)):
+        for b in range(a+1, n):
+            prec[a][b] = G[a,b] != 0 or any(prec[a][r] and prec[r][b] for r in range(a+1, b))
+    for a, b in itertools.combinations(range(n), 2):
+        al = G[a,b]
+        if al <= 0 or any(prec[a][r] and prec[r][b] for r in range(a+1, b)): continue
+        L = [r for r in range(a+1, b) if prec[r][b]]; R = [r for r in range(a+1, b) if not prec[r][b]]
+        rows = [C[i] for i in list(range(a)) + L + [a, b] + R + list(range(b+1, n))]
+        p = a + len(L)
+        for moved, pivot in ((b, a), (a, b)):
+            r = C[moved] - al*C[pivot]
+            if abs(r*beacon) < C[moved]*beacon:
+                v = r if r*beacon > 0 else -r
+                rows[p], rows[p+1] = (v, C[a]) if moved == b else (C[b], v)
+                return (a, b), matrix(rows)
+    return False      # halt
+```
+
+### Facts [proved]
+
+* Gram matrices stay upper unitriangular, and every vector is a real root.
+* Each particle's height is non-increasing, and the **total height strictly decreases**.
+* `s_{γ₁} ⋯ s_{γₙ} = c` at every state, so `det(tG + Gᵀ) = χ_c(t)` for every state's Gram matrix `G`.
+* Answers given on halting are correct, and YES inputs halt.
+  * For mutation-acyclic quivers in the relevant setting, the run ends obtuse; this is proved, with a
+    Lean formalization.
+  * A run on a non-acyclic input can never end obtuse.
+* **The only failure mode is running forever.** This happens on some NO inputs; certified examples
+  are in §5.
+
+---
+
+## 2. Structure of infinite runs [proved]
+
+**The regime `Z`.** For an infinite run, let `L_i` be the limit height of particle `i` (a particle is
+a vector followed through the moves), and let `Z = {i : L_i = 0}`.
+* `Z`-particles move infinitely often, and their norms tend to `∞`.
+* Late `Z`-movers have `Z`-pivots.
+* `M = span{γ_i : i ∈ Z}` is eventually constant, and `ψ` vanishes on a nonzero `A`-null vector of `M_R`.
+* `|Z| ≠ 1`.
+* If `|Z| = 2`, the pair has a constant `α ≥ 3` and alternates (a "pair regime").
+
+**The blind subspace `V`.** `V` is the largest rational subspace on which `ψ_s` vanishes for **every**
+`s`. Equivalently, `V = ker h(c) ∩ Qⁿ`, where `h = χ_c / lcm(f, f*)`, `f` is the minimal polynomial of
+`ρ`, and `f*` that of `ρ⁻¹`.
+* At the algebraic `s`, a rational `β` has `ψ(β) = 0` iff `β ∈ V`.
+* `V = 0` iff `χ_c ∈ {f, f·f*}`.
+* **In odd rank `V ⊇ ker(c + 1) ≠ 0` always.** So `V ≠ 0` is common, and a complete detector must
+  handle it.
+
+**Geometry.** Write `ψ = A(x', ·)`. On the `ρ^{±1}`-eigenplane,
+`A(x',x') = A(x,x)/(2 − ρ − ρ⁻¹)`, so `x'` is timelike iff `ρ > 1`. Small-height roots lie near
+`ker ψ`, whose signature fixes the local geometry:
+* hyperbolic space, where pairings are `≈ ±2cosh d`;
+* de Sitter space;
+* a line `H¹`.
+
+**Invariants along every run** [proved].
+* `hU_t⁻¹hᵀ = χ(w*, w*) = (2 − ρ − ρ⁻¹)A(x',x')/2 > 0`, where `h` is the height row, `U_t` the state's
+  χ-Gram, and `w* = (1 − c)x'`.
+* `hG_t⁻¹hᵀ = A(x',x')`, where `G_t = U_t + U_tᵀ`.
+
+---
+
+## 3. Known sound rules [proved sound]
+
+**Soundness principle (the "obtuse shadow").** Suppose some run ends obtuse; its final basis is then the
+simples of `mod kQ` for an acyclic quiver `Q`, and `ψ > 0` on all positive roots. Then for any earlier
+state and any subset `S` of its vectors:
+* `S` is a complete exceptional sequence in a wide subcategory `≅ mod kQ_S`, for an acyclic `Q_S`
+  (Igusa–Schiffler, Crawley-Boevey–Ringel);
+* the simples of that subcategory are positive roots with `ψ > 0`.
+
+A rule that contradicts this is sound.
+
+**The rules.** Each is checked at every state.
+* **Pair.** Fire if `D = ψ(x)² + ψ(y)² − A(x,y)ψ(x)ψ(y) ≤ 0` for two state vectors.
+  * `D` is `GL₂(Z)`-invariant on the span, up to the factor `½ψ·adj(A_S)·ψᵀ`.
+  * On the simples it is `ψ(σ₁)² + ψ(σ₂)² + mψ(σ₁)ψ(σ₂) > 0`.
+* **TS (triple signature).** Fire if three state vectors have an `A`-Gram matrix with at most one
+  positive eigenvalue.
+  * The Tits form `2I − N` of an acyclic 3-vertex quiver has `tr N = 0`, and Perron–Frobenius then gives
+    two eigenvalues `≥ 2`.
+* **ICC (imaginary-cone consistency).** Collect the vectors `x + y` for state pairs with
+  `A(x,y) ≤ −2`, together with `±(x − y)`, oriented to `ψ > 0`, for pairs with `A(x,y) = 2`. Fire if two
+  collected vectors have `A > 0`.
+  * These vectors lie in the closed imaginary cone, by Dyer (arXiv:1210.5206, Thm 6.3) and
+    Dyer–Hohlweg–Ripoll; and `A ≤ 0` on the imaginary cone (Kac).
+* **R3:** a semidefinite null subset.
+* **TAN′** (optional): a finite-area `(2,1)` triple (sign-adjusted entries in `{0, ±1, ±2}`, `det < 0`)
+  with `Q*_S(ψ_S) ≥ 0`, where `Q*_S` is the dual form on that span.
+* **Entry cap** (the only rule proved complete): fire if some entry of a state vector exceeds
+  `E = (n(1 + max|U_ij|))^{⌈n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4⌉}`.
+  * It is sound because every vector of a YES run at the relevant ordering has entries `≤ E`; the bound
+    comes from a Liouville estimate on the finite window of roots of bounded height.
+  * It makes the program halt always, but `E` has about `10⁴` digits for `n = 5`, so it is useless as a
+    practical bound.
+
+**[data] What the rules catch.**
+* Pair, TS and ICC never fire on 317 YES runs.
+* They catch all 129 stored loop suspects within 25 steps, and all six certified loops within 13 steps.
+* About `2·10⁶` adversarial runs found no evader at the actual beacon.
+
+---
+
+## 4. What is proved about completeness
+
+| regime of an infinite run | caught by | conditions |
+|---|---|---|
+| `|Z| = 2` | impossible when `V = 0`; otherwise Pair (`D → 0`) | algebraic `s` |
+| semidefinite `Z`-lattice | R3 | — |
+| `Z`-lattice with at most one positive eigenvalue | TS | — |
+| `Z = ∅` with bounded Gram | impossible | `V = 0` (shadowing of a periodic limit orbit) |
+| `Z = ∅` (patched) | Pair + ICC | `V = 0`; with Pair and ICC silent the Gram is bounded |
+| `|Z| = 3`, signature `(2,1)`, transversal | impossible (Schmidt subspace theorem) | algebraic `s`, `V = 0` |
+| `|Z| = 3`, `(2,1)`, tangent | impossible if `[Q(ρ):Q] ≤ 5` | `V = 0` |
+| **`n = 4`, `V = 0`: every regime** | **Pair + TS + ICC, no cap** | new (2026-11-28); the key formula is checked numerically, the rest awaits a line-by-line check. Via the end-minor formula, TS must fire when all four heights vanish |
+
+**Two exact tools behind the `n = 4` closure.**
+* **End-minor formula.** Put `D = (1 − c)⁻¹`, so `χ(v,w) = A(v, Dw)`. For a state `(z₁, …, zₙ)` the first
+  and last `A`-dual vectors are `Dz₁` and `D*zₙ`. So the corresponding principal `(n−1)`-minors of the
+  `A`-Gram are `det A · A(Dz, Dz)`, and on each eigenplane `A(Dz, Dz) = Σ_j A(P_jz, P_jz)/(2 − t_j)`.
+* **Exact resonance for `Z = ∅`.** In a `Z = ∅` run, eventually every move is an exact flip
+  `γ'_m = αγ_p − γ_m` with `αL_p = 2L_m`. After rescaling, these are affine point reflections, and they
+  preserve alternating sums such as `p₁ − p₂ + p₃ − p₄`.
+
+---
+
+## 5. Known infinite runs and evaders
+
+**Certified loops at the actual beacon.** All have `V ≠ 0`, and all are caught early by TS or ICC.
+* `D`: `U = [[1,2,2,−2,−3],[0,1,2,0,−3],[0,0,1,2,0],[0,0,0,1,−3],[0,0,0,0,1]]`, with `n = 5`.
+* `E`: `U = [[1,−1,−2,0,−2,2],[0,1,−2,−1,0,1],[0,0,1,0,0,0],[0,0,0,1,−2,2],[0,0,0,0,1,−2],[0,0,0,0,0,1]]`,
+  with `n = 6`.
+* Further examples with `n = 8` (a tubular `(2,2,2,2)` block) and `n = 10`.
+
+The mechanism is a block whose span meets `V`, typically a Markov or tubular block. There the heights
+cannot "see" the block's translation, because it lives in the blind subspace.
+
+**Evaders of Pair + TS + ICC**, for special covectors `ψ` (not the actual beacon).
+* Rank-3 blocks with exact tangency `Q*_M(ψ|_M) = 0` and a rational kernel vector of `ψ|_M`.
+* The itinerary is periodic, so the Gram is bounded.
+* Example: block `U = [[1,3,3],[0,1,−3],[0,0,1]]` with `ψ = (−(2 − √3), −(√3 − 1), −1)`. It runs
+  periodically, with heights below `10⁻¹¹⁵` after 400 steps, and Pair, ICC and TS stay silent.
+* For the actual beacon this would need an exact coincidence with `V ≠ 0`.
+* A candidate rule for it, **not yet proved sound**: a state triple `S` with `span(S) ∩ V ≠ 0` on which
+  `λ₊|_S` and `λ₋|_S` are proportional and isotropic for the dual form `Q*_S`.
+
+**A rank-6, `V = 0` infinite run at a special parameter.**
+* `U = [[1,2,2,−7,3,5],[0,1,2,−9,3,5],[0,0,1,−1,1,5],[0,0,0,1,0,1],[0,0,0,0,1,0],[0,0,0,0,0,1]]`, at
+  `s² = x* ≈ 1.1408` instead of `2^{1/7}`.
+* The parameter is a threshold where `ψ` kills the rational vector `e₁ − e₂ + e₃`.
+* Three particles with all pairings 2 (a rank-one triple) run subtractive Euclid.
+* TS fires at step 0.
+
+---
+
+## 6. Open problems, precisely
+
+1. **`V = 0`, `n ≥ 5`.** Prove that Pair + TS + ICC are complete. The open regimes are:
+   * `|Z| ≥ 3` with a `Z`-lattice that is indefinite with `p ≥ 2` and has an unbounded `Z`-Gram;
+   * the tangent `(2,1)` case when `[Q(ρ):Q] ≥ 6`.
+2. **`V ≠ 0`.** Find a cheap sound rule, or a modified algorithm, that handles the blind blocks, and
+   prove completeness.
+   * Every beacon `sλ₊ + λ₋/s` vanishes on `V`, so changing `s` cannot help.
+   * Possible routes: work in the quotient `Zⁿ/(V ∩ Zⁿ)`; use `c`-eigen-covectors from other
+     eigenvalues; or certify blindness directly, e.g. "the span of some state subset meets `V` and the
+     subset's Gram is a Markov or tubular block".
+3. **Practical speed.** Even where completeness is proved, the proofs give no useful bound on the
+   number of steps before a rule fires. A quantitative version (rule fires within `poly(n, log max|U|)`
+   steps) would be ideal.
+
+---
+
+## 7. Tools that have worked
+
+* **Thresholds lie on a torus.** Every test is the sign of `sλ₊(w) + λ₋(w)/s` for an integer `w`. When
+  `χ_c` is irreducible and palindromic, `λ₋ = ±σ(λ₊)` with `σ: ρ ↦ ρ⁻¹`. So the threshold of `w` is
+  `−λ₋(w)/λ₊(w) = ∓σ(u)/u`, where `u = λ₊(w)`. This is a rational point of the norm-one torus of
+  `K/K⁺`.
+* **Parameter intervals (Lemma G).** The covectors that reproduce a whole run form a convex set in
+  `ψ + B`, where `B` is the space of covectors bounded on the run. On the beacon pencil, the interval of
+  `s²` reproducing the run is nondegenerate iff `λ±` stay bounded on the run.
+* **Arithmetic coordinates.** `A(z,z') = Tr_{K/Q}(β u σ(u'))`, so root norms lie on a trace-one slice of
+  a lattice in `K⁺`. The norm-one units `{κ : κσ(κ) = 1}` act as automorphisms of the χ-lattice and
+  rescale `s`.
+* **Diophantine bounds.**
+  * The Schmidt subspace theorem, applied to the field embeddings and to difference vectors living in
+    fixed rational subspaces.
+  * Baker–Wüstholz on unit orbits.
+  * `s²` has degree `n + 1`, so it lies in no field of degree prime to `n + 1` built from `K`; this kills
+    exact coincidences.
+* **Dynamics.**
+  * A potential `log ψ + c·(hyperbolic distance)` drops at large-`α` moves.
+  * With Pair silent, admissibility is purely combinatorial: a move is admissible iff the pairing is
+    positive and the pair is wiggle-adjacent.
+  * Late states with all `|G| ≥ 2` have only consecutive pairs wiggle-adjacent.
+
+Please state clearly which parts of any argument are complete and which rely on unproved claims, and
+give exact versions of any cited theorems. A new rule needs:
+* its exact definition;
+* a soundness proof from the obtuse-shadow principle, or from another argument that it never fires on a
+  run that would end obtuse;
+* its cost per step;
+* the regimes it closes.
