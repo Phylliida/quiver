@@ -498,3 +498,35 @@ Input: `PROVER-PROMPT-STEPBOUND.md`. Two answers with the same scheme. **An expl
 Coordinate propagation through the cubic `F`, pigeonhole over Gram matrices (block length
 `n!(2D + 1)^{n(n−1)/2}`), and floors from box enumeration (Liouville-small in `Y`). The prompt now lists
 these as the targets (§4b) and states the domain (inputs with a defined beacon).
+
+---
+
+# Round 8 (2026-11-28): `prover-logs/prover-logs-7.txt` (two answers)
+
+Input: `PROVER-PROMPT-STEPBOUND.md` after round 7. Both answers add **one size-calibrated orientation rule**
+and prove `T(n, M) = (nM)^{O(n⁸)}` for all runs of the augmented program. [read: correct.] **But the rule is
+the entry cap in disguise**, and the capped program already has a bound of the same class
+(`(2E + 1)^{n²}`, since states never repeat), so this says nothing about the structural rules. The prompt now
+excludes such rules (§4c and the task statement).
+
+## R8.1 The rule and the integer potential
+* `θ` = `ψ` rescaled to algebraic-integer entries in `Q(ρ, s²)`; `r = round(Qθ)` with `Q ≈ E·(nEW)^D`,
+  `E` the YES entry bound, `D = n(n+1)`.
+* Answer 1 fires if `r(p)·r(2m − αp) ≤ 0`; answer 2 fires unless `r > 0` on all particles, on the signed
+  replacement `v` and on `m − v`.
+* Soundness: in a YES run all these vectors have entries `≤ 2E` and positive `θ`, and the Liouville norm
+  bound makes `r` agree in sign.
+* Rate: `r(m)² − r(m − αp)² = α r(p) r(2m − αp)`, or directly `Σ r(γ_i)` drops by `r(m − v) ≥ 1`. So at most
+  `Σ|r(e_i)| ≈ nQW` moves.
+
+## R8.2 Lemma: one group of small simple heights (answer 2)
+In the terminal simple basis of a YES run, `d_j = t₁v_{1j} + t₂v_{2j}` with eigenrows `v₁, v₂` of bounded
+algebraic complexity. Two independent small columns would force every height to be small, contradicting
+the floor from `J` of the full set. So small simple heights form one group with ratios `≥ W^{−n}`, and `J`
+of that group's span floors it. This gives a YES entry bound with exponents polynomial in `n`
+independently of CAP.md, though with a worse exponent (roughly `M^{O(n¹⁰)}` by my count).
+
+## Takeaway
+All-runs bounds via a calibrated rule are governed by the YES-side margin (how small `ψ` is on YES-run
+vectors relative to their size), and the Liouville margin gives `(nM)^{O(n⁸)}` at best. The open question
+remains a rate for the structural rules themselves (§4b's three blow-ups).

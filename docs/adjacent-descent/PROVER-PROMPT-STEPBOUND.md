@@ -21,13 +21,18 @@ input `U` of size `n` with `max |U_ij| ≤ M` the program of §1–§2 halts wit
   For NO runs we want to know how fast the structural rules fire, and a threshold would hide exactly that.
 * You may add a new **structural** stopping rule if your proof needs one, i.e. a test on the shape of the
   current state, like the rules of §2. It must cost polynomial time per step, and you must prove it sound
-  by the principle of §3.
+  by the principle of §3. **A rule counts as structural only if its definition uses nothing but the current
+  state (and the run so far), `U` and `ψ`.** No constant derived from a size estimate may enter it: no entry
+  cap, no Liouville or norm bound, and in particular no integer or rational covector obtained by rounding
+  `ψ` at a precision chosen from such a bound. §4c explains why: such rules are the entry cap in disguise.
 * **Target.** `T` must be explicit. Polynomial in `log M` is impossible: §5 has a family of YES inputs
   that needs about `M/2` steps. So the natural goal is a pseudo-polynomial bound such as
   `T(n, M) = f(n)·M^{g(n)}`, with `f` and `g` explicit. Smaller `g` is better.
-* **The bar to beat.** Two explicit bounds are known: the cap-type count of §5, about `(nM)^{O(n⁸)}`, which
-  covers YES runs only; and the tower-type bound of §4b, which covers all runs. A new answer must beat
-  §4b in growth class. §4b ends with the three places where it blows up; removing them is the way forward.
+* **The bar to beat.** For the program of §2 the only explicit bound is the tower-type bound of §4b. A new
+  answer must beat it in growth class. §4b ends with the three places where it blows up; removing them is
+  the way forward. A bound of `(nM)^{O(n⁸)}` for all runs is already known **if** the entry cap is kept as a
+  stopping rule, or if a size-calibrated orientation rule is added (§4c). Those bounds say nothing about how
+  fast the structural rules work, so they do not answer the question.
 * If you cannot finish, report precisely how far your argument gets and exactly which step blocks it.
 
 ---
@@ -296,6 +301,33 @@ size, or a Gram bound without additive bins.
 
 ---
 
+## 4c. Size-calibrated rules reproduce the entry cap [read; from a previous prover round]
+
+A previous round added one rule and proved `T(n, M) = (nM)^{O(n⁸)}` for all runs. The argument is correct,
+and it contains two tools worth knowing, but the rule is excluded by the definition of "structural" in the task statement.
+
+* **Integer potential.** Let `r` be an integer covector. At a move `m → v` with pivot `p`, `r(m) − r(v)` is
+  an integer. If a rule forces `r > 0` on every particle and on `m − v` at every executed move, then
+  `I = Σ_i r(γ_i)` is a positive integer that drops by at least 1 per move, so there are at most
+  `Σ_i |r(e_i)|` moves. (Equivalently, `r(m)² − r(m − αp)² = α·r(p)·r(2m − αp)` for any covector.)
+* **Calibration.** Take `r = round(Qθ)`, where `θ` is `ψ` rescaled to algebraic-integer entries in
+  `Q(ρ, s²)` (degree `D ≤ n(n+1)`, conjugates at most `W`). Soundness needs `r` to have the sign of `ψ` on
+  every wall normal met in a YES run. With the YES entry bound `E` of §5 and the norm (Liouville) bound
+  `|θ(z)| ≥ (nEW)^{1−D}`, the precision `Q ≈ E·(nEW)^D` suffices. Then `T ≈ n·Q·W = (nM)^{O(n⁸)}`.
+* **Why it is excluded.** The rule fires on a NO run only once `ψ` can no longer be told apart from its
+  rounding, i.e. once heights are tiny compared with vector size at the Liouville scale: the regime where
+  the entry cap fires. Its bound is the same class as the capped program's `(2E + 1)^{n²}` (states never
+  repeat). It measures the YES-side margin, not the structural rules.
+* **A lemma from the same round** (independent calibration of `E`): in the terminal simple basis of a YES
+  run the simple heights are `d_j = t₁v_{1j} + t₂v_{2j}`, where `v₁, v₂` are eigenrows of the terminal
+  Coxeter matrix with algebraic-integer entries of bounded conjugates. If two "small" simples had
+  independent columns `(v_{1j}, v_{2j})`, every height would be small, contradicting the floor
+  `max_j d_j ≥ 1/L` from `J` of the full set. So the small simple heights form a **single group with ratios
+  at least `W^{−n}`**, and a floor for that group follows from `J` of its span. This gives a YES entry bound
+  with exponents polynomial in `n` by a route independent of §5 (with a worse exponent).
+
+---
+
 ## 5. What is known quantitatively
 
 * **Lower bound (YES runs) [data, and proved in our writeup].**
@@ -313,7 +345,8 @@ size, or a Gram bound without additive bins.
   `E = (n(1 + M))^{⌈n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4⌉}`. This comes from a Liouville lower bound on `|ψ(β)|`
   for integer `β`. Since total height strictly decreases, no state repeats, so a YES run takes at most
   `(2E + 1)^{n²}` steps. This says nothing about NO runs of the program as given, and it is absurdly
-  large. For all runs, the only explicit bound is the tower-type bound of §4b, which is far larger still.
+  large. With the cap kept as a stopping rule the same count bounds all runs; for the program of §2
+  without it, the only explicit bound is the tower-type bound of §4b, which is far larger still.
 * **Liouville.** For an integer vector `β` with `ψ(β) ≠ 0`, `|ψ(β)| ≥ c(n, M)·‖β‖^{−(D−1)}`, where `D` is
   the degree of `Q(ρ, s)` over `Q`. This is explicit but weak.
 

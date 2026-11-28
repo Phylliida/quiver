@@ -387,3 +387,18 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   pigeonhole over Grams, box-enumeration floors. Hand-checked main steps: OK. Not pseudo-polynomial.
   Domain remark: prompt should say "inputs where beacon is defined" (U=I has no beacon).
 - STEPBOUND prompt updated: domain bullet, bar-to-beat bullet, new §4b (round-7 tower bound + 3 blow-ups), §5/§6 consistency. PROVER-INSIGHTS round 7 added.
+- User: read prover-logs/prover-logs-7.txt.
+- Log 7: "bisector-side rule": g = floor(q*theta), theta = integral rescaling of psi, q ~ (2nLE)^D * 2nE
+  (E = YES entry bound, D = n(n+1)); fire if g(p) g(2m - alpha p) <= 0. Identity g(m)^2 - g(r)^2 =
+  alpha g(p) g(2m-alpha p) => integer potential sum|g(gamma_i)| drops >=1 per silent move => T = n(qL+1) ~
+  (nM)^{O(n^8)} all runs. Checked: correct. BUT calibrated by E (Liouville) = cap in disguise; same class as
+  capped program's (2E+1)^{n^2}. Takeaways: integer-potential trick; reduction of all-runs bound to the
+  YES-side margin (g only needs to be positive on the YES chamber's simples). Also independent E from shadow.
+  Plan: tighten prompt (define structural = no size-derived constants), add §4c, record round 8.
+- Log 7 answer 2 (appended): "common orientation" rule: integral r ~ Q*theta; fire unless r>0 on all particles,
+  on signed replacement v and on m - v; potential I = sum r(gamma_i) drops by r(m-v) >= 1. Same idea, T =
+  n(QW+1) ~ (nM)^{O(n^8)} with Section-5 E. Independent calibration: simple heights d_j = t1 v1j + t2 v2j
+  (2-plane of bounded complexity) => small simples form ONE group with ratio >= W^{-n} => YES entry bound with
+  poly(n) exponents (I estimate ~M^{O(n^10)}, worse than E's n^6). Verdict: both answers = calibrated cap;
+  same class as capped program. Updating prompt to exclude size-calibrated rules; record as round 8.
+- Prompt: structural := no size-derived constants; bar bullet rewritten; §4c added; §5 cap bullet. INSIGHTS round 8.
