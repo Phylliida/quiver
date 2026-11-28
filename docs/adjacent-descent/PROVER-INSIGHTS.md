@@ -469,3 +469,32 @@ The patched `adj.sage` (2026-11-28) has Pair, TS, ICC, J, path shadow and quotie
 the flip rule at each move, and "`ρ < 0` ⇒ NO". The entry cap stays as a sound backstop; halting no
 longer depends on it. **Open:** a worst-case step bound (`PROVER-PROMPT-STEPBOUND.md`), a Lean
 formalization, and a Sage run of the patched file (Sage is not installed here).
+
+---
+
+# Round 7 (2026-11-28): `prover-logs/prover-logs-6.txt`
+
+Input: `PROVER-PROMPT-STEPBOUND.md`. Two answers with the same scheme. **An explicit worst-case bound
+`T(n, M)` for the cap-free program, YES and NO runs alike, but of tower type**: the target
+`f(n)·M^{g(n)}` is not reached. [read: I followed both proofs and found no gap.]
+
+## R7.1 Effective compact case
+* With all heights `≥ l`: Pair bounds positive pairings by `⌈2H/l⌉`; additive bins of width `l/4` make
+  every move inside a constant-bin stretch a flip; Pair + Flip bound the Gram by induction on bin sums.
+* **Block estimate** (the effective form of "a bounded full Gram is impossible"): pigeonhole on (ordered
+  Euler Gram, particle order) gives a return `P` with `PEPᵀ = E`. It acts on the beacon plane by `a`,
+  `a⁻¹`, `a ≠ 1`, so the block loses at least `ηl` of total height. `η` comes from a finite enumeration,
+  or, integrally, from `q̃(P)h = 0` with `|q̃(1)| ≥ 1` (factors `X − 1` removed from the characteristic
+  polynomial). No Baker-type bound is needed.
+
+## R7.2 Recursion on order statistics
+* Split at the first time `h_[j+1] < l/3`. After it, the bottom `n − j` particles have a fixed lattice
+  (no large pivots), so their `J`, `b` are frozen, and Quotient silence gives a floor for their largest
+  height, made explicit by enumerating all entry bases in the box `[−Y, Y]`, `Y = F^a(X)`.
+* This replaces "how fast do the vanishing heights decay": one only needs the floor at the first
+  crossing, not a decay rate.
+
+## R7.3 Where it blows up
+Coordinate propagation through the cubic `F`, pigeonhole over Gram matrices (block length
+`n!(2D + 1)^{n(n−1)/2}`), and floors from box enumeration (Liouville-small in `Y`). The prompt now lists
+these as the targets (§4b) and states the domain (inputs with a defined beacon).

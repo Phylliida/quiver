@@ -2,7 +2,9 @@
 
 You are asked to prove an explicit **worst-case bound on the number of iterations** of a short
 deterministic algorithm. The algorithm decides mutation-acyclicity of quivers. It is now known to halt on
-every input, but the halting proof is by limits and gives no bound on the number of steps.
+every input. An explicit bound is also known (§4b), but it is of tower type: it comes from making the
+qualitative halting proof effective step by step, and it is far larger even than the YES-only count of §5.
+We want a much better bound.
 
 This prompt is self-contained.
 * **[proved]** means we have a proof, which you should check rather than trust.
@@ -10,7 +12,9 @@ This prompt is self-contained.
 
 **The task.** Find an explicit function `T(n, M)`, where `M = max |U_ij|`, and prove that on **every**
 input `U` of size `n` with `max |U_ij| ≤ M` the program of §1–§2 halts within `T(n, M)` iterations.
-* "Every input" means YES inputs and NO inputs, every `n`, and every `U`. Both kinds of run need a bound:
+* "Every input" means YES inputs and NO inputs, every `n`, and every `U` on which the beacon of §1 is
+  defined (`ρ` simple, real and strictly dominant, positive start heights). Other inputs stop at an
+  assertion before the loop. In the nontrivial case `ρ > 1`. Both kinds of run need a bound:
   * a YES run ends when no admissible move is left (§1);
   * a NO run ends when a stopping rule fires (§2) or no admissible move is left.
 * Bound the program **as given**. Do not add a step counter, an entry cap, or any other size threshold.
@@ -20,8 +24,10 @@ input `U` of size `n` with `max |U_ij| ≤ M` the program of §1–§2 halts wit
   by the principle of §3.
 * **Target.** `T` must be explicit. Polynomial in `log M` is impossible: §5 has a family of YES inputs
   that needs about `M/2` steps. So the natural goal is a pseudo-polynomial bound such as
-  `T(n, M) = f(n)·M^{g(n)}`, with `f` and `g` explicit. Smaller `g` is better. The only bound known today
-  is the cap-type count of §5, about `(nM)^{O(n⁸)}`; anything substantially better is progress.
+  `T(n, M) = f(n)·M^{g(n)}`, with `f` and `g` explicit. Smaller `g` is better.
+* **The bar to beat.** Two explicit bounds are known: the cap-type count of §5, about `(nM)^{O(n⁸)}`, which
+  covers YES runs only; and the tower-type bound of §4b, which covers all runs. A new answer must beat
+  §4b in growth class. §4b ends with the three places where it blows up; removing them is the way forward.
 * If you cannot finish, report precisely how far your argument gets and exactly which step blocks it.
 
 ---
@@ -233,6 +239,63 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
 
 ---
 
+## 4b. A known explicit bound, of tower type [read; from a previous prover round]
+
+This bound makes every **(rate?)** of §4 effective. It covers YES and NO runs of the program as given and
+uses only Pair, J, `b < 0`, Quotient and Flip, as inequalities at moving states. Write `H` for the largest
+start height, and `F(X) = X(1 + 2n²MX²)`: if the basis entries are at most `X`, after one move they are at
+most `F(X)` (the move coefficient is a Gram entry, at most `2n²MX²`).
+
+**Step 1: all heights at least `l` (compact case), bound `B(X, l)`.**
+* Pair silence bounds every positive pairing, hence every move coefficient, by `K = ⌈2H/l⌉`.
+* **Bins.** Give each particle the bin `⌊h/(l/4)⌋`. Bins only go down, so there are at most
+  `1 + n⌊4H/l⌋` stretches with constant bins. Inside a stretch a move loses less than `l/4`, so it is a
+  flip `m' = αp − m` (a subtraction without a sign flip loses `αh_p ≥ l`).
+* **Gram bound.** At a flip with `α ≥ 2`, either `A(p,k) ≥ −1` and `A(m',k) ≥ −2K`, or Flip silence
+  gives `A(m',k) ≥ A(m,k)`. For `α = 1`, `h_p − h_m > 3l/4`, so the pivot is in a strictly higher bin and
+  `A(m',k) ≥ A(p,k) − K`. Induction on the bin sum of a pair bounds every Gram entry inside a stretch; a
+  stretch boundary multiplies the bound by at most `1 + K`. So all Gram entries are at most an explicit
+  `D` (iterated over the stretches).
+* **Block estimate.** Among `q + 1` consecutive states, `q = n!(2D + 1)^{n(n−1)/2}`, two have the same
+  ordered Euler Gram and particle order. The integral change of basis `P` has `PEPᵀ = E` and entries at
+  most `(1 + K)^q`. It commutes with `c_E`, so it acts on the two beacon lines by reciprocal scalars `a`,
+  `a⁻¹`, and the height column `h` lies in that plane. `a = 1` would repeat the heights, so `P − I` is
+  injective there. Hence `‖h − Ph‖ ≥ η‖h‖ ≥ ηl`, where `η > 0` is the least singular value of `P − I` on
+  the plane, minimized over the finitely many admissible `(E, P)`. An integer version: remove the factors
+  `X − 1` from the characteristic polynomial of `P` to get `q̃`; then `q̃(P)h = 0`, `|q̃(1)| ≥ 1`, and
+  `‖h‖ ≤ ‖r(P)‖·‖(P − I)h‖` with `r = (q̃ − q̃(1))/(X − 1)`. Since the particle orders agree, `h − Ph ≥ 0`
+  coordinatewise, so **every block of `q + 1` states loses at least `ηl` of total height**. So
+  `B(X, l) = (q + 1)(1 + ⌊nH/(ηl)⌋)`.
+
+**Step 2: recursion on order statistics, bound `R_j(X, l)`.** Sort heights decreasingly,
+`h_[1] ≥ ⋯ ≥ h_[n]`; each order statistic is non-increasing. `R_j(X, l)` bounds a segment with
+`h_[j] ≥ l` that starts with entries at most `X`; `R_n = B`.
+* Split at the first state with `h_[j+1] < l/3`. The first part has at most `a = R_{j+1}(X, l/3)` moves;
+  the second part starts with entries at most `Y = F^a(X)`.
+* In the second part the `k = n − j` particles below `l/3` are fixed and form a height-sorted prefix, and
+  all others are at least `l`. A small particle cannot use a large pivot (`αh_p < 2h_m`), so **the small
+  lattice is constant**, and `J`, `b` of the small set keep their entry values.
+* **Height floor.** Quotient silence gives `k·max_small h² ≥ J((k − 1)/(k + b))^{(k−1)/2}`. Enumerating
+  every possible entry basis with entries in `[−Y, Y]` gives an explicit floor `t_k(Y) > 0` for the
+  largest small height. So `h_[j+1] ≥ min(l, t_k(Y))` throughout the second part, and
+  `R_j(X, l) = a + R_{j+1}(Y, min(l, t_k(Y)))`.
+* The full set gives `h_[1] ≥ t_n(1)` from the start, so `T_U = R_1(1, t_n(1))`, and `T(n, M)` is the
+  maximum over the finitely many inputs in the box.
+
+**Why it is so large.** Three blow-ups compound through the recursion:
+1. **Coordinate propagation.** `F` is cubic, so `F^a(X)` is doubly exponential in `a`, and `a` is itself a
+   previous bound.
+2. **Pigeonhole over Gram matrices.** A block has `q = n!(2D + 1)^{n(n−1)/2}` states, the return map has
+   entries up to `(1 + K)^q`, and `η` is a minimum over all such maps.
+3. **Floors from box enumeration.** `t_k(Y)` is a minimum of `J` over all bases with entries up to `Y`,
+   which in general is as small as a Liouville bound in `Y`.
+
+A better bound has to avoid at least one of these structurally: for example a per-move or per-few-moves
+height loss instead of a pigeonhole return, a lower bound on `J(S)` that does not depend on coordinate
+size, or a Gram bound without additive bins.
+
+---
+
 ## 5. What is known quantitatively
 
 * **Lower bound (YES runs) [data, and proved in our writeup].**
@@ -246,11 +309,11 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
   stopped within 13 steps, and 129 stored loop suspects within 25. Rule by rule, on three of them: the flip
   rule fires at steps 4, 6 and 8 (ranks 5, 6, 8); on the rank-8 loop J fires at step 10 and the path shadow
   alone at step 61. In all known loops the heights of the vanishing particles decay geometrically.
-* **The only explicit bound known (cap type).** Every vector of a YES run has entries at most
+* **The YES-only count (cap type).** Every vector of a YES run has entries at most
   `E = (n(1 + M))^{⌈n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4⌉}`. This comes from a Liouville lower bound on `|ψ(β)|`
   for integer `β`. Since total height strictly decreases, no state repeats, so a YES run takes at most
   `(2E + 1)^{n²}` steps. This says nothing about NO runs of the program as given, and it is absurdly
-  large. It is the bound to beat.
+  large. For all runs, the only explicit bound is the tower-type bound of §4b, which is far larger still.
 * **Liouville.** For an integer vector `β` with `ψ(β) ≠ 0`, `|ψ(β)| ≥ c(n, M)·‖β‖^{−(D−1)}`, where `D` is
   the degree of `Q(ρ, s)` over `Q`. This is explicit but weak.
 
@@ -261,6 +324,10 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
 * **The total height alone gives nothing.** A sign-flip move `γ' = αγ_p − γ_m` lowers the total height by
   `2h_m − αh_p`, which can be arbitrarily small. There is no minimum decrease per step.
 * **Counting states with bounded entries** only reproduces the cap-type bound of §5.
+* **Making the qualitative proof of §4 effective step by step** gives the tower-type bound of §4b. Its three
+  blow-ups (coordinate propagation through `F`, pigeonhole over Gram matrices, floors from box
+  enumeration) are listed there. Refining constants inside the same scheme will not reach
+  `f(n)·M^{g(n)}`; at least one of the three needs a different argument.
 * **The Schmidt subspace theorem is ineffective.** It gives no explicit constants, so it cannot give an
   explicit `T`. Some of our earlier, now-superseded impossibility proofs used it. Baker–Wüstholz is
   effective, if a lower bound for linear forms in logarithms helps.

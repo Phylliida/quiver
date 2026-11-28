@@ -375,3 +375,15 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   firings. PROVER-INSIGHTS rounds 5-6 written; STEPBOUND prompt §2/§3/§4/§5 updated to the patched program;
   LOOPING prompt marked "goal reached". Committing.
 - STEPBOUND prompt §4: added log 5's cleaner ending of the reciprocal-scaling argument.
+- User: read prover-logs/prover-logs-6.txt (step-bound prompt); partial progress; update STEPBOUND prompt.
+- Log 6 (step-bound prompt, two answers): explicit but tower-type T(n,M) for the cap-free program, YES and NO.
+  Tools: (1) compact case (all heights >= l): additive bins width l/4 => internal moves are flips; Pair+flip
+  bound Gram by bin-sum induction; pigeonhole on (ordered Euler Gram, particle order) gives a return P with
+  PEP^T=E, entries <= (1+K)^q; P acts on height column by a, 1/a (a!=1), so each block loses >= eta*l total
+  height (eta: min singular value of P-I on W_E over a finite enumeration; or integer trick q(V)h=0,
+  |q(1)|>=1 => |h| <= |r(V)| |(V-I)h|). (2) recursion on order statistics: split at first state with
+  h_[j+1] < l/3; small set has fixed lattice, J,b constant, quotient silence => max small height >= floor
+  t_k(Y) computed by enumerating entry bases with entries <= Y = F^a(X). Blowups: F^a coordinate propagation,
+  pigeonhole over Grams, box-enumeration floors. Hand-checked main steps: OK. Not pseudo-polynomial.
+  Domain remark: prompt should say "inputs where beacon is defined" (U=I has no beacon).
+- STEPBOUND prompt updated: domain bullet, bar-to-beat bullet, new §4b (round-7 tower bound + 3 blow-ups), §5/§6 consistency. PROVER-INSIGHTS round 7 added.
