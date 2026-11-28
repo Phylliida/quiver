@@ -293,3 +293,5 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   AXIOMS.md).
 - User: read prover-logs/prover-logs-2.txt and report status. (Explore agent mapping Lean route still running;
   Fable agent still running.)
+- User: update PROVER-PROMPT-LOOPING.md with round-2 results (subsystem-return rule, tangency exclusion, bounded
+  full Gram impossible, updated open cases, new dead ends).

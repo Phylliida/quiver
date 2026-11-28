@@ -168,6 +168,19 @@ A rule that contradicts this is sound.
 * **R3:** a semidefinite null subset.
 * **TAN′** (optional): a finite-area `(2,1)` triple (sign-adjusted entries in `{0, ±1, ±2}`, `det < 0`)
   with `Q*_S(ψ_S) ≥ 0`, where `Q*_S` is the dual form on that span.
+* **Subsystem return** (new, 2026-11-28; proved sound, not yet tested numerically). Monitor all pairs,
+  all triples and the full set of particles, each with a fixed label order.
+  * A *history* of a set `S` restarts whenever a particle of `S` is moved with a pivot outside `S`.
+  * Within one history, fire if an earlier tuple `B` and the current tuple `B'` satisfy
+    `H_{B'} = H_B` (labelled `A`-Gram) and `h_{B'} = q·h_B` with `0 < q < 1`.
+  * *Soundness.* The lattice spanned by `S` is unchanged within a history. The map `T: b_i ↦ b'_i`
+    preserves `A`, maps `Φ_B = ±⟨s_{b_i}⟩·{b_i}` into itself, and satisfies `ψ∘T = qψ`. So `Tᵐb₁` are
+    infinitely many real roots with positive heights `≤ ψ(b₁)`, which is impossible in a run with finite
+    windows, i.e. one that ends obtuse.
+  * *Cost.* `O(n³)` keys per step, with logarithmic lookups, exact in `Q(ρ, s²)`. Memory grows with the
+    run.
+  * It catches every regime in which a monitored subsystem returns projectively. It should catch pair
+    regimes and the periodic evaders of §5. Nothing yet forces such a return in general.
 * **Entry cap** (the only rule proved complete): fire if some entry of a state vector exceeds
   `E = (n(1 + max|U_ij|))^{⌈n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4⌉}`.
   * It is sound because every vector of a YES run at the relevant ordering has entries `≤ E`; the bound
@@ -192,16 +205,29 @@ A rule that contradicts this is sound.
 | `Z = ∅` with bounded Gram | impossible | `V = 0` (shadowing of a periodic limit orbit) |
 | `Z = ∅` (patched) | Pair + ICC | `V = 0`; with Pair and ICC silent the Gram is bounded |
 | `|Z| = 3`, signature `(2,1)`, transversal | impossible (Schmidt subspace theorem) | algebraic `s`, `V = 0` |
-| `|Z| = 3`, `(2,1)`, tangent | impossible if `[Q(ρ):Q] ≤ 5` | `V = 0` |
-| **`n = 4`, `V = 0`: every regime** | **Pair + TS + ICC, no cap** | new (2026-11-28); the key formula is checked numerically, the rest awaits a line-by-line check. Via the end-minor formula, TS must fire when all four heights vanish |
+| `|Z| = 3`, `(2,1)`, tangent | impossible in **every** degree (trace identity below) | `V = 0` |
+| any regime with a bounded `Z`-Gram on a lattice `M` where `A|_M` is nondegenerate | impossible: a bounded `Z`-Gram forces exact tangency of `ψ|_M`, and the trace identity forbids it | `V = 0` |
+| any infinite run with a **bounded full Gram** | impossible: the reciprocal-scaling argument below | any `V`, any `s` |
+| `Z = ∅` for `n = 4` | impossible, for any rule (exact resonance and the alternating sum below) | `V = 0`, `s²` |
+| **`n = 4`, `V = 0`: every regime** | **Pair + TS + ICC, no cap** | 2026-11-28, re-derived line by line. Via the end-minor formula, TS must fire when all four heights vanish |
 
-**Two exact tools behind the `n = 4` closure.**
+**Exact tools behind these results.**
 * **End-minor formula.** Put `D = (1 − c)⁻¹`, so `χ(v,w) = A(v, Dw)`. For a state `(z₁, …, zₙ)` the first
   and last `A`-dual vectors are `Dz₁` and `D*zₙ`. So the corresponding principal `(n−1)`-minors of the
   `A`-Gram are `det A · A(Dz, Dz)`, and on each eigenplane `A(Dz, Dz) = Σ_j A(P_jz, P_jz)/(2 − t_j)`.
 * **Exact resonance for `Z = ∅`.** In a `Z = ∅` run, eventually every move is an exact flip
   `γ'_m = αγ_p − γ_m` with `αL_p = 2L_m`. After rescaling, these are affine point reflections, and they
   preserve alternating sums such as `p₁ − p₂ + p₃ − p₄`.
+* **Trace identity (no tangency).** Let `M` be a rational subspace with `A|_M` nondegenerate, rational
+  basis matrix `B`, and `H = BᵀAB`. Suppose `V = 0` at `s²`.
+  * Then `[K(s²):K] = n + 1 ≥ 3`, so tangency forces `(λ₊B)H⁻¹(λ₋B)ᵀ = 0`.
+  * Galois conjugation gives `(λ_iB)H⁻¹(λ_{i*}B)ᵀ = 0` for every reciprocal pair of eigenvalues.
+  * `c`-invariance gives `A = Σ_i b_i λ_iᵀλ_{i*}`, so `tr(H⁻¹H) = 0`. But it equals `dim M`.
+* **Reciprocal scaling (bounded full Gram).** States with the same full Gram differ by a `P` that
+  preserves `U` and commutes with `c`, so `λ₊P = aλ₊` and `λ₋P = a⁻¹λ₋`.
+  * Each transition translates `log|a|` by an element of a finite list.
+  * Convergence of the total height then forces finitely many height rows, which contradicts strict
+    descent.
 
 ---
 
@@ -239,14 +265,22 @@ cannot "see" the block's translation, because it lives in the blind subspace.
 These are the cases a complete rule set must handle. They are listed only to orient you; the goal is
 still the whole task.
 
-1. **`V = 0`, `n ≥ 5`.** The regimes where the existing rules are not yet proved to fire:
-   * `|Z| ≥ 3` with a `Z`-lattice that is indefinite with `p ≥ 2` and has an unbounded `Z`-Gram;
-   * the tangent `(2,1)` case when `[Q(ρ):Q] ≥ 6`.
+1. **`V = 0`, `n ≥ 5`.** The one regime where the existing rules are not yet proved to fire: `|Z| ≥ 3`
+   with a `Z`-lattice that is indefinite with `p ≥ 2` and has an **unbounded** `Z`-Gram, while Pair,
+   TS and ICC stay silent.
+   * The tangent cases and the bounded-`Z`-Gram cases are now excluded (§4).
+   * What is missing is a way to turn the unbounded Gram into a finite witness, e.g. by forcing a
+     projective return (subsystem-return rule) or a Pair, TS or ICC witness.
 2. **`V ≠ 0`, the blind blocks.** Every beacon `sλ₊ + λ₋/s` vanishes on `V`, so heights cannot see a
    block whose span meets `V`. A rule here must detect blindness from the state.
    * The known loops are caught by TS or ICC within 13 steps, but there is no proof that this always
      happens.
    * The §5 candidate rule is not yet proved sound.
+   * Specific open sub-cases:
+     * tangency supported on the beacon-visible part of a blind block;
+     * blocks with a bounded internal Gram but unbounded **external** pairings, with particles outside
+       the block;
+     * a rule-silent `Z = ∅` run when `V ≠ 0`. For `V = 0`, `Z = ∅` is closed for the patched program.
 3. **Cost.** Each rule should be polynomial-time per step. A guarantee that the rules fire within a
    reasonable number of steps would be a welcome by-product, but it is not required.
 
@@ -389,6 +423,20 @@ at the actual beacon.
   before the trap block locks in.
 * On YES descent graphs, only 30–80% of the states are noncrossing. So "crossing ⇒ NO" is not sound as
   it stands.
+
+### 8.9 From an earlier prover round: valid but insufficient
+
+* **Full-itinerary replay rule.** At a repeated full Gram, fire if the recorded guards keep their signs
+  under the replay scaling. It is sound, but a bounded full Gram cannot occur on an infinite run (§4),
+  so it never helps with completeness.
+* **Subsystem return without a return.** The rule of §3 needs an exact projective return of a
+  subsystem. No argument yet forces one, even when the subsystem's Gram is bounded. The history reset
+  cannot be dropped from its soundness proof.
+* **A bounded block Gram does not give a bounded full Gram.** The pairings with particles outside the
+  block can grow.
+* **Tangency as a NO rule when `V ≠ 0`.** Real proportionality of two `K`-valued rows on a rational
+  triple does not give a rational kernel vector. A single row can have three `Q`-independent entries.
+  So tangency alone is not a sound NO certificate there.
 
 Please state clearly which parts of any argument are complete and which rely on unproved claims, and
 give exact versions of any cited theorems. Each new rule needs:
