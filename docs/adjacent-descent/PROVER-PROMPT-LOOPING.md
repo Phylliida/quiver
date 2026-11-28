@@ -355,9 +355,12 @@ at the actual beacon.
 
   Whether this embeds in an actual input is open.
 * **Four-particle cascades off the pencil.** For general `ψ` in rank-4 `(2,2)` blocks, cascades of
-  44–60 steps with all four vectors growing exist when no rules are applied. In those blocks TS fires at
-  step 0, and Pair fires late or early. So a proof must use the pencil structure or the rules; the
-  geometry of `(2,2)` alone is not enough.
+  44–60 steps with all four vectors growing exist when no rules are applied.
+  * In three of the four blocks tried, TS fires at step 0.
+  * In the fourth, pruning by TS + ICC leaves only short, effectively three-particle paths, and Pair
+    fires on them.
+  * So a proof must use the pencil structure or the rules; the geometry of `(2,2)` alone is not
+    enough.
 
 ### 8.6 Proof strategies that fall short
 
