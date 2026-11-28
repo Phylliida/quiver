@@ -302,3 +302,4 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Fable agent finished: fable/REPORT.md (Thm C+ bounded chi-Gram impossible any n,V; Lemma P; EIG and COX3 rules;
   Thm E3 |Z|=3 bounded Z-Gram caught for any V; evaders caught by EIG@0). Reading/verifying.
 - User: read prover-logs/prover-logs-3.txt (one answer may be raw HTML).
+- J-rule YES check clean (200/200 obtuse, silent). User: do both (patch adj.sage with J + rho<0 => NO; update prompt).

@@ -117,3 +117,27 @@ on their own, is tracked in COMPLETENESS.md:
   YES and one NO example in Sage to confirm.
 * **RANK4.md** proves that for `n = 4` with `V = 0`, Pair + TS + ICC alone stop every infinite run, so
   the cap is never needed there.
+
+## Update 2026-11-28 (later): Euler-inverse rule and `ρ < 0`, applied
+
+Two more sound, cheap checks are now in `adj.sage`.
+
+**1. `ρ < 0` ⇒ NO.** This is checked once, right after the beacon is computed.
+* A run can end obtuse only if `U` is braid equivalent to an acyclic Euler form. Then `c ∼ Φ_Q`, whose
+  dominant eigenvalue is positive (TERMINATION Prop. 1.2: Case A forces `ρ > 1`).
+* This answers NO at once on about 35% of `(2,2)` inputs.
+
+**2. Euler-inverse rule `J`** (PROVER-INSIGHTS R4.1). Inside `shadow_fires`, fire if
+`J(S) = h_S E_S⁻¹ h_Sᵀ ≤ 0`, where `E_S` is the χ-Gram of `S` in state order.
+* It is tested on height-sorted prefixes of size `3, …, n−1` and on all triples. Pairs are already the
+  Pair rule.
+* *Soundness.* `J` is basis-invariant, and in the simple basis of the wide subcategory it equals
+  `d(I − N)⁻¹dᵀ ≥ Σd_i² > 0`.
+* *Coverage.* It catches every run with vanishing heights whose vanishing block has a bounded
+  internal Gram along a subsequence, for any `V`.
+* *Python-port checks* (`v0/j_rule_check.py`):
+  * the loops D, E and U8 are caught at steps 0, 0 and 10;
+  * all 200 YES runs end obtuse with `J` silent.
+
+`shadow_fires` now takes `U` as a fourth argument. As before, the `.sage` code was reviewed but not run,
+since Sage is not installed here.

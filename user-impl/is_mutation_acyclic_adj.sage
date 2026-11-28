@@ -52,7 +52,7 @@ def possig3(M):
     co = [c for c in M.charpoly().list()[::-1] if c != 0]
     return sum(1 for a, b in zip(co, co[1:]) if a*b < 0)
 
-def shadow_fires(C, beacon, A):
+def shadow_fires(C, beacon, A, U):
     # stopping rules: NO-certificates that cannot occur in a run ending obtuse
     # (docs/adjacent-descent/PATCH-PROPOSAL.md; soundness via TERMINATION-PROOF Lemma 6.1)
     n = C.nrows(); G = C*A*C.T; h = [C[i]*beacon for i in range(n)]
@@ -68,7 +68,17 @@ def shadow_fires(C, beacon, A):
             elif G[i,j] == 2:
                 d = C[i] - C[j]; Z.append(d if d*beacon > 0 else -d)
     ZA = [z*A for z in Z]
-    return any(ZA[a]*Z[b] > 0 for a in range(len(Z)) for b in range(a+1, len(Z)))
+    if any(ZA[a]*Z[b] > 0 for a in range(len(Z)) for b in range(a+1, len(Z))):
+        return True
+    # Euler-inverse rule (docs/adjacent-descent/PROVER-INSIGHTS.md R4.1): J(S) = h_S E_S^{-1} h_S^T <= 0 for a
+    # subset S in state order, E_S its upper unitriangular chi-Gram; tested on height-sorted prefixes and triples
+    E = C*U*C.T
+    order = sorted(range(n), key=lambda i: (h[i], i))
+    for S in [sorted(order[:k]) for k in range(3, n)] + [list(T) for T in Combinations(range(n), 3)]:
+        hS = vector([h[i] for i in S])
+        if hS * E.matrix_from_rows_and_columns(S, S).inverse() * hS <= 0:
+            return True
+    return False
 
 
 def descend(C_vectors, beacon_vector, A):
@@ -141,11 +151,16 @@ def is_mutation_acyclic(U, s=None, print_reflections=False, return_Cs=False):
     beacon, mmax = beacon_vector(-U**-1 * U.T, s, U)
     for i in range(n):
         C_vectors[i] = normalize(C_vectors[i], beacon)
+    # a dominant eigenvalue rho < 0 is never braid equivalent to an acyclic Euler form (TERMINATION Prop. 1.2:
+    # that case forces rho > 1), so no run can end obtuse
+    rho = max((-U**-1 * U.T).charpoly().roots(AA, multiplicities=False), key=abs)
+    if rho < 0:
+        return (False, None, C_vectors) if return_Cs else False
     # entry cap E = (n(1+max|U|))^ceil(n^6/2+3n^5/2+15n^4/2+15n^3/4) (CAP.md). We stop only when an entry has
     # more bits than the bound 2^Ebits > E, which is still sound and avoids building the huge integer E.
     Ebits = ceil(n^6/2+3*n^5/2+15*n^4/2+15*n^3/4) * Integer(n*(1+max(abs(x) for x in U.list()))).nbits()
     while True:
-        if shadow_fires(C_vectors, beacon, A) or max(abs(x) for x in C_vectors.list()).nbits() > Ebits:
+        if shadow_fires(C_vectors, beacon, A, U) or max(abs(x) for x in C_vectors.list()).nbits() > Ebits:
             return (False, None, C_vectors) if return_Cs else False
         result = descend_adjacent(C_vectors, beacon, U)
         if print_reflections:

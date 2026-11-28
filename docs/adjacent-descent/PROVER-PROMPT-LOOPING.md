@@ -181,6 +181,22 @@ A rule that contradicts this is sound.
     run.
   * It catches every regime in which a monitored subsystem returns projectively. It should catch pair
     regimes and the periodic evaders of §5. Nothing yet forces such a return in general.
+* **Euler-inverse rule `J`** (new; proved sound; in the applied patch). For a subset `S` in state order,
+  with upper unitriangular χ-Gram `E_S` and height row `h_S`, fire if `J(S) = h_S E_S⁻¹ h_Sᵀ ≤ 0`. It is
+  tested on height-sorted prefixes and all triples, in `O(n³)` per step, with no history.
+  * For a pair, `J` is the Pair expression. For the full state, `J = χ(w*, w*) > 0` (§2), so it never
+    fires there.
+  * *Soundness.* `J` is basis-invariant on the span. In a YES run, in the simple basis of the wide
+    subcategory (topological order), `E = I − N` with `N ≥ 0`, so `J = d(I + N + ⋯)dᵀ ≥ Σd_i² > 0`.
+  * *Coverage.* If `Z ≠ ∅` and the internal `Z`-Gram is bounded along a subsequence, then `J(Z)`, a
+    constant once the span is fixed, must be 0, so the rule fires. This holds for any `V` and whatever
+    the external pairings do.
+  * Checks: it catches D, E and U8 at steps 0, 0 and 10, and is silent on 200 YES runs.
+* **EIG** (proved sound; optional). Fire if `ψ_S·c_S = νψ_S` for a subset `S` and some real `ν > 0`,
+  `ν ≠ 1`, where `c_S = −E_S⁻¹E_Sᵀ`. In a YES run, Serre duality would give `ψ(P_i)` and `ψ(I_i)`
+  opposite signs. Its regime is subsumed by `J`.
+* **`ρ < 0` ⇒ NO** (proved; in the applied patch). A YES run forces `c` to be conjugate to the Coxeter
+  matrix of an acyclic quiver, whose dominant eigenvalue is positive.
 * **Entry cap** (the only rule proved complete): fire if some entry of a state vector exceeds
   `E = (n(1 + max|U_ij|))^{⌈n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4⌉}`.
   * It is sound because every vector of a YES run at the relevant ordering has entries `≤ E`; the bound
@@ -209,6 +225,10 @@ A rule that contradicts this is sound.
 | any regime with a bounded `Z`-Gram on a lattice `M` where `A|_M` is nondegenerate | impossible: a bounded `Z`-Gram forces exact tangency of `ψ|_M`, and the trace identity forbids it | `V = 0` |
 | any infinite run with a **bounded full Gram** | impossible: the reciprocal-scaling argument below | any `V`, any `s` |
 | `Z = ∅` for `n = 4` | impossible, for any rule (exact resonance and the alternating sum below) | `V = 0`, `s²` |
+| **`Z = ∅`, all `n`** | **Pair + ICC**. With both silent the Gram is bounded, and a bounded full Gram is impossible | **any `V`** |
+| **`Z ≠ ∅`, internal `Z`-Gram bounded along a subsequence** | **`J`** | **any `V`** |
+| `|Z| = 2` | Pair, with `D = 0` exactly | any `V` |
+| `|Z| = 3`, `(2,1)`, `V = 0` | impossible: transversal by Schmidt, tangent by the trace identity | `s²` |
 | **`n = 4`, `V = 0`: every regime** | **Pair + TS + ICC, no cap** | 2026-11-28, re-derived line by line. Via the end-minor formula, TS must fire when all four heights vanish |
 
 **Exact tools behind these results.**
@@ -224,7 +244,9 @@ A rule that contradicts this is sound.
   * Galois conjugation gives `(λ_iB)H⁻¹(λ_{i*}B)ᵀ = 0` for every reciprocal pair of eigenvalues.
   * `c`-invariance gives `A = Σ_i b_i λ_iᵀλ_{i*}`, so `tr(H⁻¹H) = 0`. But it equals `dim M`.
 * **Reciprocal scaling (bounded full Gram).** States with the same full Gram differ by a `P` that
-  preserves `U` and commutes with `c`, so `λ₊P = aλ₊` and `λ₋P = a⁻¹λ₋`.
+  preserves `U` and commutes with `c`, so `λ₊P = aλ₊` and `λ₋P = a⁻¹λ₋`. This holds for **every** `V`,
+  because `ρ` is simple and `λ₊`, `λ₋` pair nondegenerately under `U⁻¹`. So the whole pencil is
+  `Aut(χ)`-stable.
   * Each transition translates `log|a|` by an element of a finite list.
   * Convergence of the total height then forces finitely many height rows, which contradicts strict
     descent.
@@ -260,29 +282,28 @@ cannot "see" the block's translation, because it lives in the blind subspace.
 
 ---
 
-## 6. What remains for full completeness
+## 6. What remains for full completeness: one regime
 
-These are the cases a complete rule set must handle. They are listed only to orient you; the goal is
-still the whole task.
+With Pair, TS, ICC and `J`, plus "`ρ < 0` ⇒ NO", every regime of an infinite run is now closed except:
 
-1. **`V = 0`, `n ≥ 5`.** The one regime where the existing rules are not yet proved to fire: `|Z| ≥ 3`
-   with a `Z`-lattice that is indefinite with `p ≥ 2` and has an **unbounded** `Z`-Gram, while Pair,
-   TS and ICC stay silent.
-   * The tangent cases and the bounded-`Z`-Gram cases are now excluded (§4).
-   * What is missing is a way to turn the unbounded Gram into a finite witness, e.g. by forcing a
-     projective return (subsystem-return rule) or a Pair, TS or ICC witness.
-2. **`V ≠ 0`, the blind blocks.** Every beacon `sλ₊ + λ₋/s` vanishes on `V`, so heights cannot see a
-   block whose span meets `V`. A rule here must detect blindness from the state.
-   * The known loops are caught by TS or ICC within 13 steps, but there is no proof that this always
-     happens.
-   * The §5 candidate rule is not yet proved sound.
-   * Specific open sub-cases:
-     * tangency supported on the beacon-visible part of a blind block;
-     * blocks with a bounded internal Gram but unbounded **external** pairings, with particles outside
-       the block;
-     * a rule-silent `Z = ∅` run when `V ≠ 0`. For `V = 0`, `Z = ∅` is closed for the patched program.
-3. **Cost.** Each rule should be polynomial-time per step. A guarantee that the rules fire within a
-   reasonable number of steps would be a welcome by-product, but it is not required.
+**Open regime (★).** `Z ≠ ∅`, the internal `Z`-Gram entries **tend to infinity**, the `Z`-lattice `M` is
+indefinite with `p(M) ≥ 2` positive directions, and one of:
+* (★a) `V ≠ 0` and `|Z| ≥ 3` (a blind block whose Gram escapes);
+* (★b) `|Z| ≥ 4` with `n ≥ 5`, or `n = 4` with `V ≠ 0`.
+
+All rules are silent along the run.
+
+What is known about (★):
+* `J(Z)` is a positive constant, while `h_Z → 0` and `E_Z⁻¹` grows. Expanding `E_Z = I + B` writes
+  `J(Z)` as a sum over increasing paths `h_{i₀}B_{i₀i₁}⋯B_{i_{ℓ−1}i_ℓ}h_{i_ℓ}`. Only the end factors
+  are known to vanish.
+* A complete rule set needs either:
+  * a dynamical reason why the escaping Gram forces a TS, ICC or `J` witness, or a projective /
+    contracting return of some subsystem; or
+  * a new structural witness for escaping blocks.
+* For `V = 0` with `|Z| = 3`, (★) cannot occur.
+* For `n = 4` and `V = 0`, (★b) cannot occur: the end-minor formula forces TS.
+* Cost: each rule should stay polynomial-time per step.
 
 ---
 
@@ -424,7 +445,13 @@ at the actual beacon.
 * On YES descent graphs, only 30–80% of the states are noncrossing. So "crossing ⇒ NO" is not sound as
   it stands.
 
-### 8.9 From an earlier prover round: valid but insufficient
+### 8.9 From earlier prover rounds: valid but insufficient
+
+* **Contracting-return rule** (sound). With histories keyed by the Euler Gram, fire when `ψ|_M Tᵏ → 0`
+  for the return map `T`. It is subsumed by `J`, which needs neither history nor cyclicity.
+* **Phase rule for a recurring full Gram** (sound). It is redundant, since a bounded full Gram never
+  occurs.
+* **COX3** (Coxeter trace `≤ −2` on an indefinite triple) is sound but implied by TS.
 
 * **Full-itinerary replay rule.** At a repeated full Gram, fire if the recorded guards keep their signs
   under the replay scaling. It is sound, but a bounded full Gram cannot occur on an infinite run (§4),
