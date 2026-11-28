@@ -324,3 +324,33 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   capped version assumes entry bound).
 - Next options: user's next prover run on PROVER-PROMPT-LOOPING.md; possibly formalize default-s degree argument
   in Lean; attack (*) (escaping-Gram blocks: path expansion of J(Z) = sum h B..B h).
+
+## 2026-11-28 (post-compaction): reading prover-logs-4.txt
+- User asked for my take on prover-logs/prover-logs-4.txt (just finished).
+- Context from this session: proposed "Pair on any root pair" (sound: D scales by det^2 to the dihedral
+  canonical simple roots) and a J-tower J_m(S) = h^T c_S^{-m} E_S^{-T} h; user pointed out both are partial
+  (only rank-3 Lorentzian existence; existence != cheap; psi-agnostic so may be incomplete for special psi).
+- Read log 4: prover proposes "path-shadow" rule: b = k - tr(E^{-1}E^T) (= k + tr c_S), fire if b<0, else
+  m=floor(sqrt b), w=m(1+m)^{k-2}, fire if sum_{i<j}(w-P_ij)h_i h_j < 0 (P=E_S^{-1}) on height-sorted prefixes
+  (sizes 2..n incl. full). Claimed: with Pair+ICC+J closes ALL regimes (Z!=0 via invariant J(Z),b(Z)).
+- My check of the proof by hand: soundness OK (b=tr(P0 N^T)>=sum N^2, path count bound w, matching d<=h);
+  completeness for Z!=0 OK (J(Z), b(Z) constant on tail, RHS->0). Next: numeric sanity check on YES runs + loops.
+- Writing v0/pathshadow_check.py: path-shadow rule (log 4) on YES runs (data_200, data_long_clean) and loops D,E,U8.
+- pathshadow results: data_200 YES runs: 200 obtuse, 0 firings (sound). U8 fires step 61 (k=7,b=4,w=486).
+  D, E: 'stall' at ~400 steps at dps=80 (likely precision underflow; J(Z)=0 there so path-shadow can't fire,
+  J catches them at step 0). Rerunning D,E at dps=300, and data_long_clean.
+- data_long_clean: 117 obtuse, 0 firings. Loops at dps=300: D, E run to 2000 steps with path-shadow silent
+  (expected: J(Z)=0 there, J catches them at step 0; earlier 'stall' was precision underflow). U8 fires step 61.
+- Verdict: log-4 path-shadow rule looks correct (sound + closes all Z!=0 incl. (★)); with Pair+ICC (Z=0) gives
+  cap-free completeness for every input, any V. Not yet written into PROVER-INSIGHTS / adj.sage (awaiting user).
+- User: (1) what would Lean formalization of path-shadow completeness take? (2) write a new prover prompt for a
+  worst-case step bound. Plan: inspect lean/ for adj_yes, adj_no, shadow/wide-subcategory content; reuse §1 of
+  PROVER-PROMPT-LOOPING.md for the algorithm; write PROVER-PROMPT-STEPBOUND.md.
+- Lean survey: AdjModel = unpatched program + cap (no stopping rules modelled). No wide-subcategory /
+  perpendicular-category theory in lean/ (ST/ has Rep, Ext1, exceptional sequences, Igusa-Schiffler for
+  c-vectors, Kac sign-coherence). So: halting proof (completeness) = pure linear algebra/analysis, feasible;
+  soundness of subset rules needs obtuse shadow for subsets (Crawley-Boevey–Ringel) + ICC needs Dyer imag. cone.
+- Next: gather YES step-count stats, then write docs/adjacent-descent/PROVER-PROMPT-STEPBOUND.md.
+- Wrote PROVER-PROMPT-STEPBOUND.md (task: explicit T(n,M) for program as given incl. path shadow, no caps;
+  lower-bound family U_k=[[1,-(k+2),k],[0,1,-2],[0,0,1]] needs k/2+1 steps; YES data <=20 steps; cap-type
+  (2E+1)^{n^2} is the bound to beat; rate gaps marked in §4). adj.sage NOT yet patched with path shadow.

@@ -1,0 +1,3 @@
+D ('cap', 2000, None)
+E ('cap', 2000, None)
+U8 ('fires:fire', 61, (7, 4, 486))
