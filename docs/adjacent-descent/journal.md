@@ -299,3 +299,5 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   (no derived/cluster cats); adjacent no-stall also uses that rep layer; adj_yes axiom-free for any psi/s;
   adj_no_best_class has hypotheses (SageSelected assumed, s among n+1 rationals - Sage default s NOT covered on NO
   side, connected wild only, sigma input; capped version assumes entry bound). Filling ELEMENTARY-PROOF.md §4-6.
+- Fable agent finished: fable/REPORT.md (Thm C+ bounded chi-Gram impossible any n,V; Lemma P; EIG and COX3 rules;
+  Thm E3 |Z|=3 bounded Z-Gram caught for any V; evaders caught by EIG@0). Reading/verifying.

@@ -248,3 +248,53 @@ For any rational subspace `M` on which `A` is nondegenerate, `Q*_M(ψ|_M) ≠ 0`
   * tangency supported on the beacon-visible part of a blind block;
   * blocks with a bounded internal Gram but unbounded **external** pairings;
   * a rule-silent `Z = ∅` run.
+
+---
+
+# Round 3 (2026-11-28): Fable subagent, `fable/REPORT.md`
+
+**Prompt:** `PROVER-PROMPT-LOOPING.md`. The goal is not reached. I checked the main proofs, as marked.
+
+* **Lemma P + Theorem C⁺** [read; correct as far as I can see]. `Aut(Zⁿ,χ)` maps the beacon pencil to
+  itself for **every** `V`, so `λ₊X = κλ₊` and `λ₋X = κ⁻¹λ₋`. Hence a first-found run whose χ-Gram
+  takes finitely many values is finite, for every `n`, `V`, `Z` and pencil parameter.
+  * The old Theorem C needed `V = 0` and `Z = ∅` only for convenience.
+  * **Corollary:** `Z = ∅` is closed by Pair + ICC for every `n` and every `V`. COMPLETENESS
+    Thm 20.1 steps 1–3, which bound the Gram, were re-checked and do not use `V`.
+* **Rule EIG** [checked; sound]. Fire if, for a state subset `S`, the height row `ψ_S` is a left
+  eigen-covector of `c_S = −U_S⁻¹U_Sᵀ` for a real eigenvalue `ν > 0`, `ν ≠ 1`.
+  * *Soundness.* In a YES run, `c_S` is the Coxeter matrix `Φ` of an acyclic `Q_S`. Serre duality gives
+    `A(y, P_i) = y_i(1 − ν⁻¹)` and `A(y, I_i) = y_i(1 − ν)`, which have opposite signs. But `P_i` and
+    `I_i` are positive roots, with `ψ > 0` on both.
+  * *Exact test, no eigen-solver needed:* `ψ_S·c_S = νψ_S` with `ν > 0`, `ν ≠ 1`.
+  * *Cost:* `O(n³)` per step for triples.
+  * It fires at **step 0 on both periodic evaders** of Pair + TS + ICC: their `ψ` is exactly an
+    eigen-covector of the block.
+* **Rule COX3** (a triple with `A_S` indefinite and nondegenerate and `tr c_S + 1 ≤ −2`) is sound, but
+  **it is subsumed by TS**. `det A_S = χ_{c_S}(1) = 2(2 − t)`, so `t ≤ −2` gives `det A_S > 0`. An
+  indefinite `3×3` matrix with positive determinant has signature `(1,2)`, so TS fires.
+* **TS for larger subsets** (any `k ≥ 3`, at most one positive eigenvalue) is sound by the same
+  Perron–Frobenius argument.
+* **Theorem E3** [read]. If `|Z| = 3` and the `Z`-Gram is bounded, one of R3, TS or EIG fires, for every
+  `V` and every `ψ`. This is Lemma A with its field step replaced by EIG.
+* **`|Z| = 2`:** Pair fires with `D = 0` exactly, for every `V`.
+
+**Combined regime table** (rounds 1–3) for the patched rules Pair + TS + ICC + EIG + R3:
+
+| regime | status |
+|---|---|
+| `Z = ∅` | closed, any `n`, any `V` (C⁺ + Thm 20.1) |
+| `|Z| = 2` | closed, any `V` (Pair) |
+| `|Z| ≥ 3`, semidefinite | R3 (any `V`). Impossible for `V = 0` |
+| `|Z| ≥ 3`, `p ≤ 1` | TS |
+| `|Z| = 3`, `(2,1)`, bounded `Z`-Gram | closed, any `V` (TS / EIG) |
+| `|Z| = 3`, `(2,1)`, unbounded, `V = 0` | closed: transversal by Thm B, tangent by the round-2 trace identity, which Fable did not know about |
+| `|Z| = 3`, `(2,1)`, unbounded, `V ≠ 0` | **open** |
+| `n = 4`, `V = 0`, `|Z| = 4` | closed (TS, RANK4.md) |
+| `|Z| ≥ 4`, `p ≥ 2`, unbounded | **open** for `n ≥ 5`, and for `n = 4` with `V ≠ 0` |
+| `|Z| ≥ 4`, `p ≥ 2`, bounded | EIG when `ψ_M` is a single eigen-covector with `ν > 0`. **Open:** mixtures of several real eigenvalues, a negative `ν`, or a non-semisimple `−1`-eigenspace |
+
+**Note on the applied patch.** The patch in `adj.sage` has Pair + TS + ICC + cap. EIG and R3 are not in
+it.
+* EIG matters only when `V ≠ 0`. For `V = 0` at `s²`, the eigen coincidence cannot occur on a block.
+* R3 matters for semidefinite blind blocks. In practice TS or ICC already catch these, as for U8.
