@@ -282,3 +282,7 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   Writing RANK4.md.
 - RANK4.md written (Theorem R4: patched program halts without cap for n=4, V=0; R4': unpatched open case = |Z|=4 in
   (2,2)/(1,3)). v0/endminor_check.py saved (reproduces 1e-49 check). Next: apply patch to adj.sage (backup first).
+- Step 2: backed up adj.sage to user-impl/old/is_mutation_acyclic_adj_unpatched_2026-11-28.sage; applying the
+  PATCH-PROPOSAL diff (Pair + TS + ICC + entry cap).
+- Patch applied to adj.sage (Pair+TS+ICC+cap by bit length). Python-port checks: loops D,E,U8 stopped at steps 0,0,7;
+  200 YES runs: {'obtuse silent': 200}; yeslong (117) running. Sage not installed: .sage reviewed only.

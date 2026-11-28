@@ -46,6 +46,30 @@ def normalize(c, beacon_vector):
         c = -c
     return c
 
+def possig3(M):
+    # number of positive eigenvalues of a symmetric 3x3 integer matrix
+    # (Descartes' rule on the charpoly; exact, because the roots are real)
+    co = [c for c in M.charpoly().list()[::-1] if c != 0]
+    return sum(1 for a, b in zip(co, co[1:]) if a*b < 0)
+
+def shadow_fires(C, beacon, A):
+    # stopping rules: NO-certificates that cannot occur in a run ending obtuse
+    # (docs/adjacent-descent/PATCH-PROPOSAL.md; soundness via TERMINATION-PROOF Lemma 6.1)
+    n = C.nrows(); G = C*A*C.T; h = [C[i]*beacon for i in range(n)]
+    if any(h[i]^2 + h[j]^2 - G[i,j]*h[i]*h[j] <= 0 for i in range(n) for j in range(i+1, n)):
+        return True                                              # pair rule
+    if any(possig3(G.matrix_from_rows_and_columns(T, T)) <= 1
+           for T in Combinations(range(n), 3)):                  # triple-signature rule
+        return True
+    Z = []                                                       # imaginary-cone consistency (ICC)
+    for i in range(n):
+        for j in range(i+1, n):
+            if G[i,j] <= -2: Z.append(C[i] + C[j])
+            elif G[i,j] == 2:
+                d = C[i] - C[j]; Z.append(d if d*beacon > 0 else -d)
+    ZA = [z*A for z in Z]
+    return any(ZA[a]*Z[b] > 0 for a in range(len(Z)) for b in range(a+1, len(Z)))
+
 
 def descend(C_vectors, beacon_vector, A):
     # Takes the given C vectors and beacon, and finds a reflection that moves the distances closer to the beacon.
@@ -117,7 +141,12 @@ def is_mutation_acyclic(U, s=None, print_reflections=False, return_Cs=False):
     beacon, mmax = beacon_vector(-U**-1 * U.T, s, U)
     for i in range(n):
         C_vectors[i] = normalize(C_vectors[i], beacon)
+    # entry cap E = (n(1+max|U|))^ceil(n^6/2+3n^5/2+15n^4/2+15n^3/4) (CAP.md). We stop only when an entry has
+    # more bits than the bound 2^Ebits > E, which is still sound and avoids building the huge integer E.
+    Ebits = ceil(n^6/2+3*n^5/2+15*n^4/2+15*n^3/4) * Integer(n*(1+max(abs(x) for x in U.list()))).nbits()
     while True:
+        if shadow_fires(C_vectors, beacon, A) or max(abs(x) for x in C_vectors.list()).nbits() > Ebits:
+            return (False, None, C_vectors) if return_Cs else False
         result = descend_adjacent(C_vectors, beacon, U)
         if print_reflections:
             print(result)

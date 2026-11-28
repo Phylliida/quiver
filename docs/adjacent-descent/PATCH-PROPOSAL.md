@@ -1,6 +1,8 @@
 # Patch proposal for `user-impl/is_mutation_acyclic_adj.sage`
 
-This is a proposal only: `adj.sage` is not edited. It adds three cheap stopping rules (Pair, TS,
+**Applied on 2026-11-28** to `user-impl/is_mutation_acyclic_adj.sage`, at the user's request. The unpatched
+original is kept in `user-impl/old/is_mutation_acyclic_adj_unpatched_2026-11-28.sage`. The cap is checked
+by bit length; see below. It adds three cheap stopping rules (Pair, TS,
 ICC) and the entry cap. It is **sound**: every answer the unpatched program gives is unchanged. It **always halts**,
 thanks to the cap. In practice the rules stop every known loop within a few steps.
 
@@ -101,3 +103,17 @@ on their own, is tracked in COMPLETENESS.md:
   (COMPLETENESS.md §22). For the actual beacon it would need an `s`-independent coincidence with
   `V ≠ 0`. **This is why the cap stays in the patch.** An optional fourth rule, TAN′ (COMPLETENESS.md §23),
   catches that evader. It is sound, `O(n³)` per step, and silent on all 317 YES runs.
+
+## Update 2026-11-28: applied, and the cap is provably unnecessary for `n = 4`
+
+* **Applied** to `adj.sage` as in the diff above, with one change. The cap test is
+  `max|entry|.nbits() > Ebits`, where `Ebits = ceil(exponent) · (n(1+max|U|)).nbits()`. Since
+  `2^{Ebits} > E`, this fires only when some entry exceeds `E`, so it is still sound. It also avoids
+  building the integer `E`, which has about `10⁶` digits at `n = 10`.
+* **Checks** (Python port, same rule definitions in `allrules_check.py`):
+  * the loops D, E and U8 are stopped at steps 0, 0 and 7;
+  * results on the YES datasets are in `v0/patch_test_yes*.txt`.
+* Sage is not installed in this environment, so the `.sage` code was checked by review only. Run one
+  YES and one NO example in Sage to confirm.
+* **RANK4.md** proves that for `n = 4` with `V = 0`, Pair + TS + ICC alone stop every infinite run, so
+  the cap is never needed there.
