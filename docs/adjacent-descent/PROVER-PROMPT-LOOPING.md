@@ -215,7 +215,6 @@ A rule that contradicts this is sound.
 
 | regime of an infinite run | caught by | conditions |
 |---|---|---|
-| `|Z| = 2` | impossible when `V = 0`; otherwise Pair (`D → 0`) | algebraic `s` |
 | semidefinite `Z`-lattice | R3 | — |
 | `Z`-lattice with at most one positive eigenvalue | TS | — |
 | `Z = ∅` with bounded Gram | impossible | `V = 0` (shadowing of a periodic limit orbit) |
@@ -227,7 +226,7 @@ A rule that contradicts this is sound.
 | `Z = ∅` for `n = 4` | impossible, for any rule (exact resonance and the alternating sum below) | `V = 0`, `s²` |
 | **`Z = ∅`, all `n`** | **Pair + ICC**. With both silent the Gram is bounded, and a bounded full Gram is impossible | **any `V`** |
 | **`Z ≠ ∅`, internal `Z`-Gram bounded along a subsequence** | **`J`** | **any `V`** |
-| `|Z| = 2` | Pair, with `D = 0` exactly | any `V` |
+| `|Z| = 2` | impossible when `V = 0` at `s²`; otherwise Pair, with `D = 0` exactly | any `V` |
 | `|Z| = 3`, `(2,1)`, `V = 0` | impossible: transversal by Schmidt, tangent by the trace identity | `s²` |
 | **`n = 4`, `V = 0`: every regime** | **Pair + TS + ICC, no cap** | 2026-11-28, re-derived line by line. Via the end-minor formula, TS must fire when all four heights vanish |
 
