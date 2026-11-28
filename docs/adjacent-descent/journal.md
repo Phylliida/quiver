@@ -374,3 +374,4 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Triple-subset YES check (quotient + path shadow on prefixes and all triples, + flip): 200 + 117 obtuse, no
   firings. PROVER-INSIGHTS rounds 5-6 written; STEPBOUND prompt §2/§3/§4/§5 updated to the patched program;
   LOOPING prompt marked "goal reached". Committing.
+- STEPBOUND prompt §4: added log 5's cleaner ending of the reciprocal-scaling argument.

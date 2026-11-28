@@ -225,9 +225,11 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
 * **A bounded full Gram is impossible.** States with equal labelled Gram matrix differ by a map that
   preserves `χ`, hence commutes with `c`, hence scales the eigencovectors as `λ₊ ↦ aλ₊`, `λ₋ ↦ a⁻¹λ₋`
   (reciprocal, because `λ₊` and `λ₋` pair nondegenerately under `U⁻¹`). So at a fixed Gram the height row
-  is `a v + a⁻¹ u` for fixed rows `u, v`. Following the transitions between recurring Grams forces only
-  finitely many height rows, contradicting strict descent. **(rate?)** This is a proof by contradiction
-  with no count.
+  is `a v + a⁻¹ u` for fixed rows `u, v`. Since the total height `βa + δ/a` converges, `a` has only
+  finitely many possible limits at each Gram. Each step multiplies `a` by one of finitely many fixed
+  factors (one per source Gram and signed move). So `log|a|` approaches a finite set with increments in a
+  finite set, hence is eventually finite-valued: only finitely many height rows occur, contradicting
+  strict descent. **(rate?)** This is a proof by contradiction with no count.
 
 ---
 
