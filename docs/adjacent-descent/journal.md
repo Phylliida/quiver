@@ -270,3 +270,15 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   D/E (V!=0), evaders, P counterexample, open problems, tools).
 - User: add to looping prompt everything tried that doesn't work + counterexamples. Gathering from TERMINATION.md,
   EVASION.md, WHY-THE-BEACON-WORKS §9-10, COMPLETENESS, journal.
+- 2026-11-28: user asked to run a Fable subagent on the prover prompt (PROVER-PROMPT-LOOPING.md). Overrides the
+  earlier "no fable" memory for this explicit request. Output folder: docs/adjacent-descent/fable/.
+- User OK'd: (1) bank rank-4 result with a clean verified proof; (2) apply the patch to adj.sage; (3) wait for
+  Fable/prover on V!=0 before attacking it.
+- Step 1 verification (in head, all checks pass): end-minor formula derivation (D=(1-c)^-1, D+D*=1, D*D=(2-T)^-1,
+  first/last dual vectors Dz1, D*z4); sign analysis via W1 = Rx' + Ry'; two-bounded-u lemma (E=u_j su_i - u_i su_j,
+  norm -> 0 => E=0 => ratio in K+ => chi symmetric => A-orthogonal => (3) => bounded Gram or impossible =>
+  contradiction with h U^-1 h = k>0); positive-pair barrier (eigenvalues -u, 1+v of S; area identity; ratio
+  argument); Z=empty proof A (resonance, components, arithmetic null-line fact, (5), barrier, alternating sum).
+  Writing RANK4.md.
+- RANK4.md written (Theorem R4: patched program halts without cap for n=4, V=0; R4': unpatched open case = |Z|=4 in
+  (2,2)/(1,3)). v0/endminor_check.py saved (reproduces 1e-49 check). Next: apply patch to adj.sage (backup first).
