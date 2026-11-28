@@ -276,6 +276,117 @@ still the whole task.
     positive and the pair is wiggle-adjacent.
   * Late states with all `|G| ≥ 2` have only consecutive pairs wiggle-adjacent.
 
+## 8. What has been tried and does not work
+
+This section is here so you do not repeat dead ends. Every item comes with its counterexample. The
+certified examples were checked with exact or outward-rounded interval arithmetic.
+
+### 8.1 Hoping the algorithm always halts: false
+
+| name | move rule | `U` | parameter | mechanism | heights |
+|---|---|---|---|---|---|
+| **A** | greedy (largest decrease); also first-found | `U1` (rank 4, `ρ ≈ 32.09`, signature `(2,2)`) | one algebraic `s* ≈ 0.6015461` | pair regime (`α = 3`) | `→ 0` geometrically |
+| **B** | some admissible sequence ("any step") | `U2` (rank 5, signature `(3,2)`) | `s = 1.12`, and an open interval of `s` | Markov (rank-one) triple doing subtractive Euclid | `→ K > 0` |
+| **C** | first-found | rank 4, `ρ = (7+3√5)/2`, `A` degenerate | `s = 2` | pair at positions `(0,1)` | `→ 0` |
+| **D** | **first-found at the default `s`** | `U_m` (rank 5) | `2^{1/12}`, every rational `s ≠ 1`, all but countably many `s` | Markov block whose alternating vector lies in `ker B = ker(c+1) ⊆ V`, so `K = 0` for every `s` | `→ 0` |
+| **E** | first-found, at a "SELECT" order | rank 6 (§5) | `2^{1/14}` and `28/25` | `K = 0` Markov block at the end of the order | `→ 0` |
+| **U8, U9, U10** | first-found at the default `s` | ranks 8, 9, 10 | default `s`, every rational `s ≠ 1` | tubular positive semidefinite block with `(1 − c_M)M ⊆ V`. `U10` has `ker B = 0`, and its `V` comes from another factor of `χ_c` | `→ 0` |
+
+```
+U1  = [[1,-3,3,-1],[0,1,0,-4],[0,0,1,-4],[0,0,0,1]]
+U2  = [[1,-2,2,0,3],[0,1,-2,-2,-2],[0,0,1,3,1],[0,0,0,1,-1],[0,0,0,0,1]]
+U_m = [[1,2,2,-2,-3],[0,1,2,0,-3],[0,0,1,2,0],[0,0,0,1,-3],[0,0,0,0,1]]          # "D"
+U8  = [[1,-2,-1,-1,-1,-1,-1,1],[0,1,1,1,1,1,1,-3],[0,0,1,0,0,0,0,-1],[0,0,0,1,0,0,0,-1],
+       [0,0,0,0,1,0,0,-1],[0,0,0,0,0,1,0,-1],[0,0,0,0,0,0,1,3],[0,0,0,0,0,0,0,1]]
+```
+
+* **Every** loop known at the default parameter lives inside the blind subspace `V`.
+* All of them are caught by TS or ICC within 13 steps.
+
+### 8.2 Changing the parameter `s`: cannot help when `V ≠ 0`
+
+* Every pencil member `sλ₊ + λ₋/s` vanishes on `V`, so D, E and U8 loop at every `s` tested.
+* Even for `V = 0`, special algebraic parameters carry infinite runs.
+  * Pair regimes occur at isolated `x* ∈ K(μ)`.
+  * The rank-6 example of §5 runs a rank-one-triple Euclid at a threshold `x* ∈ Q(ρ)`.
+  * So "every infinite run ends in a pair regime" is false at special `x`.
+
+### 8.3 Changing the move rule or the order: still loops
+
+* **Greedy** (largest decrease): loops on A. On `U_m` it is numerically infinite too.
+* **"Any admissible move"**: loops on B.
+* **Cyclic rotation** `(γ₁, …, γₙ) → (γ₂, …, γₙ, c⁻¹γ₁)` as an extra move, used lazily or greedily:
+  * the loops persist at the default `s`, on E, D and D′;
+  * the trap vector in `V` is `c`-stable, and rotation applies `c^{±1}`, so it cannot leave the blind
+    subspace.
+* **Choosing a special order first** (the "SELECT" front end): E passes SELECT and loops.
+
+### 8.4 Weaker detectors: evaded
+
+* **The rank-one-triple detector** ("three state vectors with pairwise Gram entries `±2` and product
+  `+8`"), with or without the Salem/quadratic test R1, is evaded by U8, a certified loop. The tubular
+  block is semidefinite of rank 4, not a rank-one triple. R3 or TS is needed.
+* **R1** (the test "ρ is Salem or quadratic") fails on every known loop.
+* **Pair + TS without ICC** cannot see negative pairings. Negative `Z`-pairings can grow while every
+  positive pair stays unbalanced, which is the reason ICC exists.
+* **"The root window is infinite, so some witness must exist"** is false.
+  * A rank-one Markov block with `K = ψ(W) ≠ 0` has infinitely many roots of bounded height.
+  * Yet every root pair in it has `A = ±2` and `D = (h ∓ h')² > 0`, so there is no Pair or null-pair
+    witness. (The first-found run halts there anyway.)
+  * So completeness must use the dynamics, not just the set of reachable roots.
+
+### 8.5 Evaders of Pair + TS + ICC at special covectors `ψ`
+
+These are infinite runs of rank-3 blocks at a special `ψ` that keep all three rules silent. Neither is
+at the actual beacon.
+
+* **Example 1.** `U = [[1,2,2],[0,1,−2],[0,0,1]]` (the ideal `(2,2,2)` triangle),
+  `ψ = (−1, φ − 1, −(2 − φ))`, with `φ` the golden ratio.
+  * It is periodic with 2 Grams, and its heights fall below `10⁻⁸⁴` within 400 steps.
+  * It has exact tangency, `Q*_M(ψ) = 0`, and a rational kernel vector, `ψ(1,1,−1) = 0`.
+  * The rule TAN′ catches it.
+* **Example 2.** `U = [[1,3,3],[0,1,−3],[0,0,1]]`, `ψ = (−(2 − √3), −(√3 − 1), −1)`.
+  * It is periodic with 4 Grams, with heights below `10⁻¹¹⁵`.
+  * TAN′ does not apply.
+* **Requirement at the actual beacon.** To occur there, either example needs an exact coincidence:
+  * `λ₊|_M ∥ λ₋|_M`, isotropic for the dual form;
+  * a rational kernel vector in `V`;
+  * hence `V ≠ 0` and `n ≥ 6`.
+
+  Whether this embeds in an actual input is open.
+* **Four-particle cascades off the pencil.** For general `ψ` in rank-4 `(2,2)` blocks, cascades of
+  44–60 steps with all four vectors growing exist when no rules are applied. In those blocks TS fires at
+  step 0, and Pair fires late or early. So a proof must use the pencil structure or the rules; the
+  geometry of `(2,2)` alone is not enough.
+
+### 8.6 Proof strategies that fall short
+
+* **Potentials plus single-vector Diophantine bounds.** The potential `log ψ + c·(hyperbolic distance)`
+  forces `ψ ≲ ‖z‖^{−c}` with `c < 1` (`c < 0.42` without Pair).
+  * Near generic boundary directions in signature `(2,2)`, roots with `ψ ≈ ‖z‖^{−1}` are plentiful, so
+    no such potential can give a contradiction.
+  * This worked in rank 3, where the generic exponent is 0, and near special directions, but not in
+    general.
+* **Using Pair as a pruning heuristic in cone searches**, i.e. checking it at a cone's centroid, is
+  unreliable. Pair is quadratic in `ψ`, and it misses the isolated evaders of §8.5.
+* **Shadowing or periodicity arguments** need a bounded Gram. Infinite runs with vanishing heights
+  always have an unbounded Gram.
+
+### 8.7 Perturbing the beacon off the pencil: not cheap
+
+* Taking `ψ' = ψ + εη`, with `η` rational and nonzero on `V`, makes `V` visible.
+* On the YES side, `ψ'` keeps the same chamber only for `ε < h_*/(n·E·max|η|)`, with `E` the entry cap
+  and `h_*` the Liouville height bound. That is astronomically small, and it has not been checked
+  against the formal YES proofs.
+* On the NO side, it reduces to the `V = 0` question.
+
+### 8.8 Noncrossing states: not a usable signal
+
+* The Speyer–Thomas noncrossing test (relative to `U`) holds on loop states only during the transient,
+  before the trap block locks in.
+* On YES descent graphs, only 30–80% of the states are noncrossing. So "crossing ⇒ NO" is not sound as
+  it stands.
+
 Please state clearly which parts of any argument are complete and which rely on unproved claims, and
 give exact versions of any cited theorems. Each new rule needs:
 * its exact definition;

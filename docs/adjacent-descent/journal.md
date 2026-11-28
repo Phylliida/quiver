@@ -268,3 +268,5 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Wrote PROVER-PROMPT-LOOPING.md (self-contained prompt for the broader goal: sound+complete+fast loop detector;
   includes algorithm, regimes, V, rules with soundness basis, proved coverage incl. new n=4 closure, known loops
   D/E (V!=0), evaders, P counterexample, open problems, tools).
+- User: add to looping prompt everything tried that doesn't work + counterexamples. Gathering from TERMINATION.md,
+  EVASION.md, WHY-THE-BEACON-WORKS §9-10, COMPLETENESS, journal.
