@@ -12,19 +12,20 @@ We want a cheap test, evaluated at every step, that:
 This prompt is self-contained.
 * **[proved]** means we have a proof, which you should check rather than trust.
 * **[data]** means numerical evidence.
-* Complementary ideas are explicitly welcome, including changing the algorithm, provided correctness
-  is kept.
 
-**What we would value most, in order:**
-1. A **complete** set of cheap sound rules for all `n` and all inputs, with proofs. This could be a
-   proof that the existing rules (§3) are complete, possibly after adding one more rule.
-2. Completeness in a large class, e.g. all inputs with `V = 0` (§2) for every `n`, or all inputs with
-   `n ≤ 6`.
-3. A cheap sound rule that handles the "ψ-blind" mechanism behind all known loops when `V ≠ 0` (§5).
-4. A modification of the algorithm that provably halts (with a reasonable bound) and stays correct.
-5. An explicit step bound much smaller than the entry cap of §3.
-6. A counterexample: an infinite run at the algorithm's actual parameter that evades all the rules
-   of §3.
+**The task.** Give a set of cheap, sound stopping rules that is **complete for every input**, meaning
+every `n` and every `U`, with `V = 0` or `V ≠ 0`. Prove soundness and completeness.
+* The rules may be the existing ones (§3), possibly with new rules added. They are checked at every
+  state, and they may look at the current state and at the run so far.
+* Keep the algorithm itself unchanged. The rules are an add-on that stops the run and answers NO.
+* **Size thresholds do not count.** The entry cap of §3 already makes the program halt, and so would
+  any cap on entries, norms, heights or step counts derived from Liouville-type bounds. Such caps fire
+  only after astronomically many steps. We want **structural** rules, like Pair, TS and ICC, that
+  recognise a loop from the shape of the states.
+* Please do not substitute a different goal: not a restricted input class, a modified algorithm, a step
+  bound or a counterexample search.
+* If you cannot finish, report precisely how far your argument gets toward full completeness, and
+  exactly which case blocks it.
 
 ---
 
@@ -233,20 +234,21 @@ cannot "see" the block's translation, because it lives in the blind subspace.
 
 ---
 
-## 6. Open problems, precisely
+## 6. What remains for full completeness
 
-1. **`V = 0`, `n ≥ 5`.** Prove that Pair + TS + ICC are complete. The open regimes are:
+These are the cases a complete rule set must handle. They are listed only to orient you; the goal is
+still the whole task.
+
+1. **`V = 0`, `n ≥ 5`.** The regimes where the existing rules are not yet proved to fire:
    * `|Z| ≥ 3` with a `Z`-lattice that is indefinite with `p ≥ 2` and has an unbounded `Z`-Gram;
    * the tangent `(2,1)` case when `[Q(ρ):Q] ≥ 6`.
-2. **`V ≠ 0`.** Find a cheap sound rule, or a modified algorithm, that handles the blind blocks, and
-   prove completeness.
-   * Every beacon `sλ₊ + λ₋/s` vanishes on `V`, so changing `s` cannot help.
-   * Possible routes: work in the quotient `Zⁿ/(V ∩ Zⁿ)`; use `c`-eigen-covectors from other
-     eigenvalues; or certify blindness directly, e.g. "the span of some state subset meets `V` and the
-     subset's Gram is a Markov or tubular block".
-3. **Practical speed.** Even where completeness is proved, the proofs give no useful bound on the
-   number of steps before a rule fires. A quantitative version (rule fires within `poly(n, log max|U|)`
-   steps) would be ideal.
+2. **`V ≠ 0`, the blind blocks.** Every beacon `sλ₊ + λ₋/s` vanishes on `V`, so heights cannot see a
+   block whose span meets `V`. A rule here must detect blindness from the state.
+   * The known loops are caught by TS or ICC within 13 steps, but there is no proof that this always
+     happens.
+   * The §5 candidate rule is not yet proved sound.
+3. **Cost.** Each rule should be polynomial-time per step. A guarantee that the rules fire within a
+   reasonable number of steps would be a welcome by-product, but it is not required.
 
 ---
 
@@ -275,9 +277,9 @@ cannot "see" the block's translation, because it lives in the blind subspace.
   * Late states with all `|G| ≥ 2` have only consecutive pairs wiggle-adjacent.
 
 Please state clearly which parts of any argument are complete and which rely on unproved claims, and
-give exact versions of any cited theorems. A new rule needs:
+give exact versions of any cited theorems. Each new rule needs:
 * its exact definition;
 * a soundness proof from the obtuse-shadow principle, or from another argument that it never fires on a
   run that would end obtuse;
 * its cost per step;
-* the regimes it closes.
+* the regimes it closes, and how they fit into a proof of completeness for every input.
