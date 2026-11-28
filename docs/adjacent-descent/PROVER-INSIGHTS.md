@@ -298,3 +298,83 @@ For any rational subspace `M` on which `A` is nondegenerate, `Q*_M(ψ|_M) ≠ 0`
 it.
 * EIG matters only when `V ≠ 0`. For `V = 0` at `s²`, the eigen coincidence cannot occur on a block.
 * R3 matters for semidefinite blind blocks. In practice TS or ICC already catch these, as for U8.
+
+---
+
+# Round 4 (2026-11-28): `prover-logs/prover-logs-3.txt`
+
+There are three answers; the second appears twice, as raw HTML and as plain text. The goal is still not
+reached, but the open region shrank again.
+
+## R4.1 Euler-inverse rule `J` [checked; sound]. **The key new tool.**
+
+For a subset `S` of the state, in state order, let `E_S` be its (upper unitriangular) χ-Gram and `h_S` its
+height row. **Fire if `J(S) := h_S E_S⁻¹ h_Sᵀ ≤ 0`.**
+* **What it extends.** For a pair, `J` is exactly the Pair expression `D`. For the full state,
+  `J = hU⁻¹hᵀ = χ(w*, w*) > 0`, our invariant, so it never fires there.
+* **Soundness.** `J` depends only on the span `M`, the restricted Euler form and `ψ|_M`, since
+  `(PEPᵀ, hPᵀ)` gives the same value.
+  * In a YES run, use the simples of the wide subcategory, in topological order. There
+    `E = I − N` with `N ≥ 0` strictly upper triangular, and the heights `d` are positive.
+  * So `J = d(I + N + N² + ⋯)dᵀ ≥ Σ d_i² > 0`.
+* **Coverage.** If `Z ≠ ∅` and the internal `Z`-Gram is bounded **along some subsequence**, the rule
+  fires, for any `V` and regardless of the external pairings.
+  * `J(Z)` is a constant once the span is fixed. Along the subsequence `E_Z⁻¹` is bounded and
+    `h_Z → 0`, so the constant is exactly 0.
+  * It suffices to test prefixes of the particles sorted by height: `Z` is eventually such a prefix.
+* **Cost.** `O(n³)` per step, with no history to store.
+* **Evaders.** It fires on the second evader of §8.5: `J = 5(a² − 4a + 1) = 0` with `a = 2 − √3`.
+
+**Consequence.** A run on which every rule stays silent must have `Z = ∅`, or have **internal
+`Z`-Gram entries tending to `∞`**.
+* `Z = ∅` is closed for every `V` by Pair + ICC (round 3, Theorem C⁺).
+* This subsumes O3 of round 3 (bounded mixtures) and the EIG regime.
+
+## R4.2 Contracting-return rule [read; sound]
+
+* **Rule.** Monitor sets `S` with histories, keyed by their Euler Gram. At a return, `T: b_i ↦ b'_i`.
+  Fire if `ℓ = ψ|_M` satisfies `ℓTᵏ → 0`, i.e. the minimal polynomial of `T` on `ℓ` has all its roots
+  inside the unit disk.
+* **Soundness.** `Tᵏb₁` are roots with heights tending to 0. In a YES run, root heights are bounded
+  below by the smallest simple height.
+* **Coverage.** It fires on any shrinking block with bounded internal Gram whose Coxeter operator is
+  cyclic. That includes every `(2,1)` triple.
+* It is weaker than `J`, which needs no history and no cyclicity.
+
+## R4.3 Phase rule for a recurring full Gram [read]
+
+* **Rule.** Store `b = max|λ₊(γ_i)|` at each occurrence of a full ordered Gram. Fire if
+  `u = b/b' ∈ (1, ρ]` and `uⁿ ∉ {1, ρ, …, ρⁿ}`.
+* **Soundness.** `c` inverts exactly `n` positive roots in a YES run. The threshold multiset modulo `ρ²`
+  then forces `|k|ⁿ ∈ ρ^Z`.
+* It is sound, but redundant: round 3 shows a bounded full Gram never occurs on an infinite run.
+
+## R4.4 `ρ < −1` means NO [checked; this was already known]
+
+On a YES run, `c` changes the sign of exactly `n` roots. If `ρ < −1`, the signs of `ψ(cʲr)` alternate
+forever, which gives infinitely many such roots.
+* This also follows from TERMINATION Prop. 1.2: Case A forces `ρ > 1`.
+* So **every input with `ρ < 0` can be answered NO immediately.** That covers about 35% of the `(2,2)`
+  inputs. Our earlier `(2,2)⁻` analysis (Theorem E, the `H²` picture) concerned inputs that are NO
+  outright.
+* The program does not use this yet. It asserts only that the eigenvalue is real and dominant.
+
+## R4.5 The tangent case for `V = 0`, a second proof [read]
+
+* Expand `Ω = U − Uᵀ` in wedges of eigen-covectors. Only reciprocal pairs occur.
+* Galois conjugation of `λ₊|_M ∧ λ₋|_M = 0` then gives `Ω|_M = 0`, so the subset's Euler Gram would be
+  the identity. That contradicts the signature `(2,1)`.
+* This is an independent proof of round 2's result.
+
+## Status after round 4
+
+Rules: Pair, TS, ICC, `J` (with EIG, R3 and the contracting return subsumed or optional), plus "`ρ < 0` ⇒ NO".
+
+| regime | status |
+|---|---|
+| `Z = ∅` | closed, any `V` (Pair + ICC, Theorem C⁺) |
+| `Z ≠ ∅` with internal `Z`-Gram bounded along a subsequence | closed, any `V` (`J`) |
+| `Z ≠ ∅` with internal `Z`-Gram `→ ∞`, `p(M) ≤ 1` | TS |
+| `|Z| = 3`, `(2,1)`, escaping Gram, `V = 0` | closed: transversal by Thm B; tangent impossible by the trace / wedge identity |
+| `n = 4`, `V = 0` | closed (RANK4.md) |
+| **`Z ≠ ∅` with internal `Z`-Gram `→ ∞`, `p ≥ 2`, and either `V ≠ 0` (`|Z| ≥ 3`) or `|Z| ≥ 4` (`n ≥ 5`, or `n = 4` with `V ≠ 0`)** | **the only open case** |
