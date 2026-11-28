@@ -237,3 +237,31 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Pair/TS/ICC on all-four cascades: unpatched 60-step cascade -> Pair fires (state 0); with TS+ICC pruning best path is
   rank-3-like and Pair fires on all states; 3 of 4 blocks are TS-killed at step 0. MOONSHOT section 8: structure under
   silent rules for rho<-1 (phases of rank-3 (2,1) transversal sub-runs; ICC => contiguous sheets on g_t).
+
+## 2026-11-24 night: continuing on H4' (user: "let's continue")
+- Observation: late Z-states have all |G_ab| >= 2, so precedence relates every a<b and only CONSECUTIVE positions are
+  wiggle-adjacent; first-found = first consecutive same-sheet pair; the higher particle jumps (half-turn) and the
+  pair swaps positions.
+- Exact form of TS for a triple with |G| = 2cosh(delta): TS silent <=> deltas violate the triangle inequality
+  (delta3 > delta1+delta2 or < |delta1-delta2|) since sign(G12 G23 G13) = +1 always. So TS-silent = every triple
+  "super-degenerate".
+- Plan: (A) TS+ICC-pruned all-four search on many random (2,2) V=0 blocks (bigger evidence base); (B) line model.
+- MOONSHOT 8.1 Lemma H written (exact: consecutive-only adjacency, TS <=> every triple violates triangle ineq.,
+  ICC => contiguous sheets, Pfaffian Ptolemy => sequence diagonals not the line-adjacent matching). Caveat noted
+  for myself: refined (N)/(C) cases from the collinear Pfaffian are NOT robust (corrections O(gamma^2 e^Sigma)).
+- TS+ICC-pruned batch (13 blocks) running: so far best paths 22-24 steps; Pair fires on ~all states at centroid.
+
+## 2026-11-28: user back; summarize prover-logs/prover logs.txt insights into docs
+- Plan: read the prover log fully, extract insights, verify key claims where cheap, write
+  docs/adjacent-descent/PROVER-INSIGHTS.md + pointers in MOONSHOT.md. Also record the finished TS+ICC batch results.
+- Read prover log answers (lines 868, 2135, 3211, 4441, 5451). Gems: Z=empty excluded at s^2 for n=4 (3 proofs; alternating
+  invariant p1-p2+p3-p4 after exact resonance alpha L_p = 2 L_m); end-minor formula det g_{e-hat}/det A =
+  2[d2+(d1-d2)X1(z_e)] for e=1,4 => TS fires in every |Z|=4 frame sequence on the pencil (closes H4', C1 n=4);
+  "two bounded u's => u_j/u_i in K+" lemma; one-jump/two-block structure; P false (rank-6 rank-one-triple Euclid at
+  x* in Q(rho)). Verifying end-minor formula + counterexample numerically next.
+- VERIFIED: end-minor formula (error 1e-49, both signs of rho, along runs). Counterexample to P: charpoly irreducible
+  deg 6 (V=0), psi_{x*}(e1-e2+e3)=0 to 1e-118, run at x* has 3 heights -> 0 (Euclid) and 3 frozen; TS fires on
+  triple (0,1,2) from step 0.
+- 13-block TS+ICC cone batch done: surviving paths 13-32 steps; Pair fires at state 0-1 at the centroid in all.
+- User (mid-turn): also write a self-contained prover prompt for the broader goal (quick loop detection).
+  Writing PROVER-INSIGHTS.md, then PROVER-PROMPT-LOOPING.md.

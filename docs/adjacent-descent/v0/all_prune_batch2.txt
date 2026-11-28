@@ -1,0 +1,24 @@
+U [[1, -4, 4, -1], [0, 1, -1, -4], [0, 0, 1, -2], [0, 0, 0, 1]] prune nodes 7541 timeout max phases 19 steps 24 time 150s
+ Pair (exact, at centroid): first fires at state 0 of 25 pairs [(0, 2), (1, 3)] ; fires on 24 states
+ best path: steps 24 phases 19 final log10 max entries [291, 587, 470, 180]
+ pairs used (last 20): [(1, 2), (1, 2), (2, 3), (2, 3), (0, 2), (1, 2), (1, 2), (2, 3), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (2, 3), (1, 2)]
+U [[1, -3, 0, 1], [0, 1, 1, -2], [0, 0, 1, -2], [0, 0, 0, 1]] prune nodes 749 timeout max phases 16 steps 32 time 150s
+ Pair (exact, at centroid): first fires at state 1 of 33 pairs [(0, 1)] ; fires on 31 states
+ best path: steps 32 phases 16 final log10 max entries [1173, 2793, 2349, 728]
+ pairs used (last 20): [(2, 3), (2, 3), (2, 3), (2, 3), (1, 2), (0, 1), (2, 3), (1, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (1, 2), (2, 3), (1, 2), (2, 3), (1, 2), (0, 1), (1, 2)]
+U [[1, -3, 0, 2], [0, 1, 0, 0], [0, 0, 1, -4], [0, 0, 0, 1]] prune nodes 12822 timeout max phases 16 steps 28 time 150s
+ Pair (exact, at centroid): first fires at state 0 of 29 pairs [(2, 3)] ; fires on 29 states
+ best path: steps 28 phases 16 final log10 max entries [107, 235, 250, 122]
+ pairs used (last 20): [(1, 2), (1, 2), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (1, 2), (0, 1), (1, 2)]
+U [[1, -4, 2, 3], [0, 1, -2, -2], [0, 0, 1, -2], [0, 0, 0, 1]] prune nodes 5485 timeout max phases 14 steps 22 time 150s
+ Pair (exact, at centroid): first fires at state 0 of 23 pairs [(0, 1)] ; fires on 23 states
+ best path: steps 22 phases 14 final log10 max entries [207, 657, 781, 332]
+ pairs used (last 20): [(1, 2), (1, 2), (1, 2), (1, 2), (1, 2), (1, 2), (1, 2), (0, 1), (2, 3), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (2, 3), (1, 2)]
+U [[1, 3, -3, 0], [0, 1, -1, 3], [0, 0, 1, 4], [0, 0, 0, 1]] prune nodes 9746 timeout max phases 12 steps 13 time 150s
+ Pair (exact, at centroid): first fires at state 0 of 14 pairs [(0, 1), (1, 3)] ; fires on 13 states
+ best path: steps 13 phases 12 final log10 max entries [1, 36, 57, 23]
+ pairs used (last 20): [(2, 3), (1, 2), (2, 3), (1, 2), (0, 1), (2, 3), (1, 2), (2, 3), (1, 2), (2, 3), (1, 2), (2, 3), (1, 2)]
+U [[1, -3, -1, 3], [0, 1, 4, 0], [0, 0, 1, 2], [0, 0, 0, 1]] prune nodes 17132 timeout max phases 13 steps 16 time 150s
+ Pair (exact, at centroid): first fires at state 0 of 17 pairs [(1, 2)] ; fires on 16 states
+ best path: steps 16 phases 13 final log10 max entries [104, 210, 168, 64]
+ pairs used (last 20): [(1, 2), (1, 2), (1, 2), (2, 3), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (2, 3), (1, 2)]

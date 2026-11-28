@@ -240,3 +240,57 @@ although in one case only late.
   heights, half-turns) together with the invariant `γᵀU⁻¹γ = χ(w*,w*) > 0`.
 
 For `ρ > 1` (de Sitter), TS is silent for generic triples, so (b) has less to work with.
+
+### 8.1 Lemma H: exact structure of rule-silent late states (`(2,2)`, `ρ < −1`, `|Z| = 4`)
+
+Take late states of an infinite run in which TS and ICC are silent. Write `|G_ab| = 2cosh δ_ab`
+whenever `|G_ab| ≥ 2`.
+
+* **(a) Sheets and adjacency.**
+  * All `|G_ab| ≥ 2`, and there are signs `ε_a` (sheets) with `sign G_ab = ε_a ε_b`. This follows
+    from `H²` geometry, since late pairings are `γ_aγ_b ± 2(1 − O(γ²))cosh d`.
+  * So `≺` relates every pair `a < b`, and **only consecutive positions are wiggle-adjacent**.
+  * First-found therefore moves the first consecutive same-sheet pair `(a, a+1)`. With Pair silent the
+    higher particle of that pair moves (Lemma 11.1), and the two particles swap positions.
+* **(b) TS, exactly.** `sign(G_ab G_bc G_ac) = +1`, and
+  `det G_T = 8 + 2|G_ab G_bc G_ac| − 2(G_ab² + G_bc² + G_ac²)`.
+  * Solving for the largest entry gives: `det G_T < 0` iff `δ₃ > δ₁ + δ₂` or `δ₃ < |δ₁ − δ₂|`.
+  * So **TS is silent iff in every triple the largest `δ` exceeds the sum of the other two**: every
+    triple strictly violates the triangle inequality.
+  * Because the `δ`'s are hyperbolic distances up to `O(γ²)`, all triples are nearly degenerate. Hence
+    there is a **line order** of the four particles along a geodesic.
+* **(c) ICC, exactly, given (b).** Suppose `b, d` are on one sheet and `a` on the other.
+  * The ICC inequality for the two cross pairs at `a` is `cosh δ_bd + 1 ≤ cosh δ_ab + cosh δ_ad`.
+  * If `a` lay between `b` and `d`, i.e. `δ_bd > δ_ab + δ_ad`, then
+    `cosh δ_bd − cosh δ_ab − cosh δ_ad + 1 > (cosh δ_ab − 1)(cosh δ_ad − 1) + sinh δ_ab sinh δ_ad > 0`,
+    and ICC would fire.
+  * So **the sheets are contiguous blocks in line order**. A non-flip move, which changes the mover's
+    sheet, must jump toward the other block.
+* **(d) Pfaffian, exactly.** `u₀₁u₂₃ − u₀₂u₁₃ + u₀₃u₁₂ = ±√f(−1)`, and all three products carry the same
+  sign `ε₀ε₁ε₂ε₃`. Hence
+  `|u₀₂||u₁₃| = |u₀₁||u₂₃| + |u₀₃||u₁₂| ∓ √f(−1)`.
+  * This is a Ptolemy relation: **the sequence order `0,1,2,3`, read cyclically, has the diagonals
+    `{0,2}, {1,3}`**.
+  * With `δ ≈` additive line distances, the diagonals must be the crossing or the nested pairs of the
+    line order, never the adjacent ones. This allows 16 of the 24 relative orders.
+
+So a rule-silent `|Z| = 4` run in `(2,2)⁻` is shadowed by a **1-D model**:
+* four points on a line, with contiguous sheet blocks and steep heights within each sheet
+  (`|Δ log h| > Δτ`);
+* a sequence order that is cyclically Ptolemy-compatible with the line order;
+* moves: at the first consecutive same-sheet pair in sequence order, the higher particle half-turns
+  over the lower one (`τ ↦ 2τ_p − τ`, `h ↦ |h_m − 2cosh(Δτ) h_p|`), and the two swap positions.
+
+The open question is whether this 1-D model admits a perpetual motion in which all four particles keep
+moving and all heights tend to 0. The exact searches above say no beyond about 20 steps.
+
+## 9. Update 2026-11-28: prover results (see PROVER-INSIGHTS.md)
+
+* **`Z = ∅` is excluded for `n = 4` at `s²`**, with three independent proofs.
+* **TS fires in every four-vanishing frame sequence on the pencil.** H4′ is proved, so the patched
+  program needs **no cap for `n = 4`**.
+* **Conjecture P is false** at special algebraic `x`. The counterexample is a rank-6 rank-one-triple
+  Euclid at a threshold `x* ∈ Q(ρ)`. The corrected version is P′: `x` is not a threshold of any rational
+  vector, e.g. `s²`.
+* Strong structural constraints on unpatched `|Z| = 4` runs: two blocks, scale separation, unbounded
+  `α`'s on the moves taken.
