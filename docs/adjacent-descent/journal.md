@@ -286,3 +286,10 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   PATCH-PROPOSAL diff (Pair + TS + ICC + entry cap).
 - Patch applied to adj.sage (Pair+TS+ICC+cap by bit length). Python-port checks: loops D,E,U8 stopped at steps 0,0,7;
   200 YES runs: {'obtuse silent': 200}; yeslong (117) running. Sage not installed: .sage reviewed only.
+- User Q: elementary proof that descent is correct on YES and loops on NO? (Note: NO usually stalls, not loops.)
+  Checking WHY-THE-BEACON-WORKS outline, PROOF.md, axiom-removal BLUEPRINT, Lean UserImpl.
+- User: yes, write an "elementary proof" note (Theorem A in full at linear-algebra level; Theorem B chain with each
+  non-elementary step mapped to its elementary Lean replacement). Gathering the Lean route (PROGRESS.md, BLUEPRINT,
+  AXIOMS.md).
+- User: read prover-logs/prover-logs-2.txt and report status. (Explore agent mapping Lean route still running;
+  Fable agent still running.)

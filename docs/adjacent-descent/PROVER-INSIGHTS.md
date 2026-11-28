@@ -174,3 +174,77 @@ Results proved for either sign of `ρ` and any `x` unless noted.
   constrained by §4.
 * **`n ≥ 6`:** largely open. The tangent `(2,1)` case and general `|Z| ≥ 4` remain, and P is false
   without the threshold restriction.
+
+---
+
+# Round 2 (2026-11-28): `prover-logs/prover-logs-2.txt`
+
+**Prompt:** `PROVER-PROMPT-LOOPING.md`. The file has two answers. **Neither reaches the goal** of a
+complete rule set for every input. Both add real pieces.
+
+## R2.1 A new sound rule: subsystem return [read; the soundness proof checks out]
+
+**Rule.** Monitor sets `S` of particles: all pairs, all triples, and the full set.
+* A **history** of `S` restarts whenever a particle of `S` is moved with a pivot outside `S`.
+* Within one history, **fire** if an earlier tuple `B` and the current tuple `B'` (in a fixed label
+  order) satisfy `H_{B'} = H_B` (labelled `A`-Grams) and `h_{B'} = q·h_B` with `0 < q < 1`.
+
+**Soundness.**
+* Within a history the lattice spanned by `S` is unchanged. The map `T: b_i ↦ b'_i` preserves `A`,
+  maps the root subsystem `Φ_B = ±W_B·{b_i}` into itself, and satisfies `ψ∘T = qψ`.
+* So `Tᵐ b₁` are infinitely many real roots with positive heights `≤ ψ(b₁)`.
+* A run that ends obtuse has finite windows: positive-height roots are nonnegative combinations of
+  the final simples, which have `ψ > 0`. So that run can never fire the rule.
+* The proof works for `V ≠ 0`, and it does not need the segment between the two tuples to replay.
+
+**Cost.** `O(n³)` keys per step, `O(log t)` comparisons each, exact arithmetic in `Q(ρ, s²)`. Memory
+grows with the history.
+
+**Coverage.** Every regime in which a monitored subsystem returns projectively, with the same Gram and
+a strictly scaled height row. Expected to include:
+* pair regimes;
+* the periodic tangent evaders of COMPLETENESS §22/§24. Their Gram is periodic and the heights scale
+  each period; **to be checked numerically**.
+
+## R2.2 Tangency is impossible for `V = 0`, in any degree [verified by hand]
+
+For any rational subspace `M` on which `A` is nondegenerate, `Q*_M(ψ|_M) ≠ 0` at `s²` when `V = 0`.
+
+*Proof.*
+1. `gcd(d, n+1) = 1`, so `[K(s²):K] = n + 1 ≥ 3`. Hence all three coefficients of the tangency
+   quadratic vanish, in particular `l₊H⁻¹l₋ᵀ = 0`, where `l± = λ±B` and `H = BᵀAB`.
+2. Galois conjugation gives `(λ_iB)H⁻¹(λ_{i*}B)ᵀ = 0` for every reciprocal pair `(r_i, r_i⁻¹)`.
+3. `c`-invariance gives `A = Σ_i b_i λ_iᵀλ_{i*}`, so `H = Σ_i b_i (λ_iB)ᵀ(λ_{i*}B)`.
+4. Then `tr(H⁻¹H) = 0` by step 2. But it equals `dim M > 0`. ∎
+
+**Consequences.**
+* This removes the "tangent `(2,1)` case needs `[Q(ρ):Q] ≥ 6`" gap. **For `V = 0`, `|Z| = 3` with a
+  `(2,1)` lattice is now impossible in every rank** (transversal by Theorem B, tangent by this).
+* It also kills the tangency coincidence of COMPLETENESS Lemma 14.1 (a bounded `Z`-Gram forces
+  tangency) whenever `A|_M` is nondegenerate and `V = 0`.
+
+## R2.3 A bounded full Gram is impossible on any infinite run, any `V` [read]
+
+* At a repeated full Gram `G`, the state is `B_G P_t`, where `P_t` preserves `U` and commutes with `c`.
+  So `λ₊P_t = a_tλ₊` and `λ₋P_t = a_t⁻¹λ₋`, using the pairing with matrix `U⁻¹`, which works even if
+  `A` is degenerate.
+* Bounded heights bound `a_t^{±1}`. Each transition translates `log|a_t|` by an element of a finite
+  list.
+* Convergence of the total height then forces finitely many height rows, contradicting strict
+  descent.
+
+## R2.4 A full-itinerary replay rule [sound, but not needed]
+
+* At a full Gram repeat with positive scaling `a`, fire if every recorded linear guard keeps its sign
+  under the replay scaling. This is an exact finite test.
+* It is sound, but R2.3 shows a fixed full-Gram itinerary cannot repeat forever, so it is not a route
+  to completeness.
+
+## R2.5 Remaining obstructions, as the prover states them
+
+* `V = 0`: an indefinite `Z`-lattice with `p ≥ 2` and an unbounded `Z`-Gram, with Pair, TS and ICC
+  silent. There is no way yet to force a projective return or another finite witness.
+* `V ≠ 0`:
+  * tangency supported on the beacon-visible part of a blind block;
+  * blocks with a bounded internal Gram but unbounded **external** pairings;
+  * a rule-silent `Z = ∅` run.
