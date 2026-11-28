@@ -110,23 +110,41 @@ Before the loop: if `ρ < 0`, answer NO. At every state, with `h_i = ψ(γ_i)`, 
 * **Path shadow.** For each height-sorted prefix `S` of size `k ≥ 2`, taken in state order, put
   `P = E_S⁻¹` and `b = k − tr(P E_Sᵀ)`, which is an integer. Fire if `b < 0`. Otherwise put
   `m = ⌊√b⌋` and `w = m(1 + m)^{k−2}`, and fire if
-  `Σ_{i<j} (w − P_ij) h_i h_j < 0`.
+  `Σ_{i<j} (w − P_ij) h_i h_j < 0`. Tested on height-sorted prefixes and on all triples.
+* **Quotient.** For the same subsets, with `H = Σ_{i∈S} h_i²`, fire if
+  `(k − 1)^{k−1} J(S)² > (k + b)^{k−1} H²`.
+* **Flip.** At the selected move, before it is applied: if it is a flip `m' = αp − m` (`m` the moved
+  vector, `p` the pivot) with `α ≥ 2`, put `u = 2m − αp`, and fire if some other state vector `k` has
+  `A(p,k) ≤ −2` and `A(u, p + k) > 0`.
+
+The Euler-inverse part of the program (in `shadow_fires`, after Pair, TS and ICC), and the flip rule:
 
 ```python
-def path_shadow_fires(C, h, U):
-    n = C.nrows(); E = C*U*C.T
+    E = C*U*C.T
     order = sorted(range(n), key=lambda i: (h[i], i))
-    for k in range(2, n+1):
-        S = sorted(order[:k]); ES = E.matrix_from_rows_and_columns(S, S); P = ES.inverse()
-        b = k - (P*ES.T).trace()
+    for S in [sorted(order[:k]) for k in range(2, n+1)] + [list(T) for T in Combinations(range(n), 3)]:
+        k = len(S); hS = vector([h[i] for i in S])
+        ES = E.matrix_from_rows_and_columns(S, S); P = ES.inverse()
+        J = hS * P * hS
+        if J <= 0: return True                                       # J
+        b = ZZ(k - (P * ES.T).trace())
         if b < 0: return True
-        m = isqrt(b); w = m*(1+m)^(k-2)
-        if sum((w - P[i,j])*h[S[i]]*h[S[j]] for i in range(k) for j in range(i+1, k)) < 0: return True
+        m = isqrt(b); w = m*(1+m)^(k-2); H = hS * hS
+        if sum((w - P[i,j])*hS[i]*hS[j] for i in range(k) for j in range(i+1, k)) < 0:
+            return True                                              # path shadow
+        if (k-1)^(k-1) * J^2 > (k+b)^(k-1) * H^2:
+            return True                                              # quotient
     return False
+
+def flip_fires(C, m, p, al, v, A):       # called with the selected move m -> v, pivot p, alpha = al
+    if al < 2 or v != al*p - m: return False
+    u = 2*m - al*p
+    return any(p*A*k <= -2 and u*A*(p + k) > 0 for k in C.rows() if k != m and k != p)
 ```
 
 Cost per iteration: polynomial (about `O(n⁵)` arithmetic operations, dominated by ICC), in exact
-arithmetic over `Q(ρ, s)`. Note `b = k + tr(c_S)` with `c_S = −E_S⁻¹E_Sᵀ`, the Coxeter transformation of
+arithmetic over `Q(ρ, s)`. TS, ICC and `ρ < 0` are not needed for halting (§4) but are part of the
+program, so they can only make runs shorter. Note `b = k + tr(c_S)` with `c_S = −E_S⁻¹E_Sᵀ`, the Coxeter transformation of
 the subsystem, and `J(S)` is the χ-dual norm of `ψ` restricted to `span S`. Both depend only on the
 lattice `span_Z S`, not on the basis [proved: congruence invariance].
 
@@ -160,6 +178,17 @@ shadow, the newest rule, is short:
 In words: in a YES world the heights of any subsystem are bounded below in terms of its two invariants
 `J(S)` and `b(S)`.
 
+The quotient rule has the same skeleton with a spectral bound: `‖I − N‖_F² = k + Σ N_ij² ≤ k + b`; since
+`det(I − N) = 1`, AM–GM on the `k − 1` largest singular values gives `‖P₀‖₂² ≤ ((k + b)/(k − 1))^{k−1}`;
+and `J = dᵀP₀d ≤ ‖P₀‖₂ Σd_i² ≤ ‖P₀‖₂ H`.
+
+The flip rule: `u` and `p + k` have nonpositive square and positive height, and each lies in the span of
+a state pair whose shadow simple Gram is `[[2, −b'], [−b', 2]]` with `b' ≥ 2`, inside the positive cone
+between the two null rays. The null rays are limits of positive real roots, and a Weyl word negates only
+finitely many positive roots, so every Weyl translate of `u` and of `p + k` has nonnegative simple
+coordinates. Reflecting one of them at simples with positive pairing lowers its coordinate sum until all
+its simple pairings are `≤ 0`, which gives `A(u, p + k) ≤ 0`.
+
 ---
 
 ## 4. Why every run halts [proved], and where a rate is missing
@@ -177,7 +206,8 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
   stay above `min_{i∉Z} L_i > 0`. **(rate?)**
 * From then on `J(Z)` and `b(Z)` are constant. If `J(Z) ≤ 0`, rule J fires; if `b(Z) < 0`, the path
   shadow fires. Otherwise `J(Z) > 0`, and the path shadow fires as soon as
-  `Σ_{i∈Z} h_i² + w Σ h_i h_j < J(Z)`, which happens because the `Z`-heights tend to 0.
+  `Σ_{i∈Z} h_i² + w Σ h_i h_j < J(Z)`, and the quotient rule as soon as
+  `Σ_{i∈Z} h_i² < ((k−1)/(k+b))^{(k−1)/2} J(Z)`. Both happen because the `Z`-heights tend to 0.
   **(rate?)** How fast do the `Z`-heights decay? Nothing bounds this today.
 
 **Case `Z = ∅`.** All heights stay in a compact interval of positive reals.
@@ -188,7 +218,10 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
   triples occur. Pair silence in the limit leaves only `α = 1` with `L_p = 2L_i` and `α = 2` with
   `L_p = L_i`. **(rate?)**
 * ICC silence then bounds the negative pairings from below, by a descending induction over the levels of
-  the limit heights. So the full Gram is bounded.
+  the limit heights. So the full Gram is bounded. The flip rule does the same job: at a flip with
+  `α ≥ 2`, either `A(p,k) ≥ −1` and `A(m',k) ≥ −2C`, or flip silence gives `A(u,k) ≤ 0` (as
+  `A(u,p) = 0`), so `A(m',k) ≥ A(m,k)`; for `α = 1`, `A(m',k) ≥ A(p,k) − C` with `L_p = 2L_m`, a strictly
+  higher level.
 * **A bounded full Gram is impossible.** States with equal labelled Gram matrix differ by a map that
   preserves `χ`, hence commutes with `c`, hence scales the eigencovectors as `λ₊ ↦ aλ₊`, `λ₋ ↦ a⁻¹λ₋`
   (reciprocal, because `λ₊` and `λ₋` pair nondegenerately under `U⁻¹`). So at a fixed Gram the height row
@@ -208,9 +241,9 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
   at most 12 steps, median 2. 117 inputs with 10–25 mutations and entries up to `4·10¹²`: at most 20
   steps, median 6. Step counts track the mutation distance more than the size of the entries.
 * **NO runs in practice [data].** Six certified infinite runs at the actual beacon (ranks 5–10) are all
-  stopped within 13 steps, and 129 stored loop suspects within 25. One certified loop (rank 8) is caught by
-  J at step 10 and by the path shadow alone at step 61. In all known loops the heights of the vanishing
-  particles decay geometrically.
+  stopped within 13 steps, and 129 stored loop suspects within 25. Rule by rule, on three of them: the flip
+  rule fires at steps 4, 6 and 8 (ranks 5, 6, 8); on the rank-8 loop J fires at step 10 and the path shadow
+  alone at step 61. In all known loops the heights of the vanishing particles decay geometrically.
 * **The only explicit bound known (cap type).** Every vector of a YES run has entries at most
   `E = (n(1 + M))^{⌈n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4⌉}`. This comes from a Liouville lower bound on `|ψ(β)|`
   for integer `β`. Since total height strictly decreases, no state repeats, so a YES run takes at most

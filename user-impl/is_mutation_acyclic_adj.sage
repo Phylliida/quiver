@@ -70,15 +70,36 @@ def shadow_fires(C, beacon, A, U):
     ZA = [z*A for z in Z]
     if any(ZA[a]*Z[b] > 0 for a in range(len(Z)) for b in range(a+1, len(Z))):
         return True
-    # Euler-inverse rule (docs/adjacent-descent/PROVER-INSIGHTS.md R4.1): J(S) = h_S E_S^{-1} h_S^T <= 0 for a
-    # subset S in state order, E_S its upper unitriangular chi-Gram; tested on height-sorted prefixes and triples
+    # Euler-inverse rules for a subset S in state order, E_S its upper unitriangular chi-Gram, P = E_S^{-1}
+    # (docs/adjacent-descent/PROVER-INSIGHTS.md R4.1, R5.1, R6.1). In an obtuse shadow 0 < J(S) = h_S P h_S^T,
+    # and J(S) is bounded above by the heights through the Coxeter trace b = k - tr(P E_S^T) = k + tr(c_S) >= 0:
+    # J <= sum h_i^2 + w sum_{i<j} h_i h_j with w = m(1+m)^(k-2), m = isqrt(b) (path shadow), and
+    # (k-1)^(k-1) J^2 <= (k+b)^(k-1) (sum h_i^2)^2 (quotient). Tested on height-sorted prefixes and triples.
     E = C*U*C.T
     order = sorted(range(n), key=lambda i: (h[i], i))
-    for S in [sorted(order[:k]) for k in range(3, n)] + [list(T) for T in Combinations(range(n), 3)]:
-        hS = vector([h[i] for i in S])
-        if hS * E.matrix_from_rows_and_columns(S, S).inverse() * hS <= 0:
+    for S in [sorted(order[:k]) for k in range(2, n+1)] + [list(T) for T in Combinations(range(n), 3)]:
+        k = len(S); hS = vector([h[i] for i in S])
+        ES = E.matrix_from_rows_and_columns(S, S); P = ES.inverse()
+        J = hS * P * hS
+        if J <= 0:
             return True
+        b = ZZ(k - (P * ES.T).trace())
+        if b < 0:
+            return True
+        m = isqrt(b); w = m*(1+m)^(k-2); H = hS * hS
+        if sum((w - P[i,j])*hS[i]*hS[j] for i in range(k) for j in range(i+1, k)) < 0:
+            return True                                          # path shadow
+        if (k-1)^(k-1) * J^2 > (k+b)^(k-1) * H^2:
+            return True                                          # quotient
     return False
+
+def flip_fires(C, m, p, al, v, A):
+    # flip rule (PROVER-INSIGHTS R6.2), at the selected move m -> v: if v = al*p - m with al >= 2, then
+    # u = 2m - al*p, and p + k for a state vector k with A(p,k) <= -2, lie in imaginary cones of pair shadows,
+    # so in an obtuse shadow A(u, p + k) <= 0
+    if al < 2 or v != al*p - m: return False
+    u = 2*m - al*p
+    return any(p*A*k <= -2 and u*A*(p + k) > 0 for k in C.rows() if k != m and k != p)
 
 
 def descend(C_vectors, beacon_vector, A):
@@ -114,7 +135,7 @@ def descend_adjacent(C, beacon, U):
             if abs(r*beacon) < C[moved]*beacon:
                 v = normalize(r, beacon)
                 rows[p], rows[p+1] = (v, C[a]) if moved == b else (C[b], v)
-                return (a, b), matrix(rows)
+                return (a, b), matrix(rows), (C[moved], C[pivot], al, v)
     return False
 
 
@@ -156,17 +177,21 @@ def is_mutation_acyclic(U, s=None, print_reflections=False, return_Cs=False):
     rho = max((-U**-1 * U.T).charpoly().roots(AA, multiplicities=False), key=abs)
     if rho < 0:
         return (False, None, C_vectors) if return_Cs else False
-    # entry cap E = (n(1+max|U|))^ceil(n^6/2+3n^5/2+15n^4/2+15n^3/4) (CAP.md). We stop only when an entry has
-    # more bits than the bound 2^Ebits > E, which is still sound and avoids building the huge integer E.
+    # Pair, the Euler-inverse rules on prefixes and the flip rule already stop every infinite run
+    # (PROVER-INSIGHTS R5-R6). The entry cap E = (n(1+max|U|))^ceil(n^6/2+3n^5/2+15n^4/2+15n^3/4) (CAP.md) is
+    # kept as a sound backstop. We stop only when an entry has more bits than the bound 2^Ebits > E, which is
+    # still sound and avoids building the huge integer E.
     Ebits = ceil(n^6/2+3*n^5/2+15*n^4/2+15*n^3/4) * Integer(n*(1+max(abs(x) for x in U.list()))).nbits()
     while True:
         if shadow_fires(C_vectors, beacon, A, U) or max(abs(x) for x in C_vectors.list()).nbits() > Ebits:
             return (False, None, C_vectors) if return_Cs else False
         result = descend_adjacent(C_vectors, beacon, U)
         if print_reflections:
-            print(result)
+            print(result[:2] if result else result)
         if not result:
             break
+        if flip_fires(C_vectors, *result[2], A):
+            return (False, None, C_vectors) if return_Cs else False
         C_vectors = result[1]
     B = U.T - U
     R = ClusterQuiver(matrix([[C_vectors[i] * B * C_vectors[j] for i in range(n)] for j in range(n)]))

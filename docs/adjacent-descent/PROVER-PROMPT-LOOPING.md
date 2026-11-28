@@ -1,5 +1,11 @@
 # Prover prompt: a fast, provably correct "it's looping" detector for adjacent descent
 
+> **Status (2026-11-28): goal reached.** Rounds 5 and 6 (`PROVER-INSIGHTS.md` R5.1, R6.1, R6.2) closed the
+> open regime of §6: the path-shadow and quotient rules catch every run with vanishing heights, and the
+> flip rule can replace ICC. The patched `user-impl/is_mutation_acyclic_adj.sage` has these rules. The
+> follow-up question, a worst-case step bound, is in `PROVER-PROMPT-STEPBOUND.md`. This prompt is kept
+> for the record.
+
 You are asked to help design and prove a **stopping condition** for a short deterministic algorithm.
 The algorithm decides mutation-acyclicity of quivers. It is correct whenever it halts, but on some
 inputs it runs forever.

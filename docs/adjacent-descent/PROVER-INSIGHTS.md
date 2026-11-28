@@ -378,3 +378,94 @@ Rules: Pair, TS, ICC, `J` (with EIG, R3 and the contracting return subsumed or o
 | `|Z| = 3`, `(2,1)`, escaping Gram, `V = 0` | closed: transversal by Thm B; tangent impossible by the trace / wedge identity |
 | `n = 4`, `V = 0` | closed (RANK4.md) |
 | **`Z ≠ ∅` with internal `Z`-Gram `→ ∞`, `p ≥ 2`, and either `V ≠ 0` (`|Z| ≥ 3`) or `|Z| ≥ 4` (`n ≥ 5`, or `n = 4` with `V ≠ 0`)** | **the only open case** |
+
+---
+
+# Round 5 (2026-11-28): `prover-logs/prover-logs-4.txt`
+
+Input: `PROVER-PROMPT-LOOPING.md` (single goal: complete structural rules for every input). **Goal
+reached**: together with round 6, the open regime (★) is closed and every infinite run is caught by cheap
+structural rules, for every `n`, `U` and `V`, with no cap.
+
+## R5.1 Path-shadow rule [checked by hand line by line; numerically sound]. **Closes (★).**
+
+For a height-sorted prefix `S` of size `k ≥ 2`, in state order, put `E = E_S`, `P = E⁻¹`, `h = h_S` and
+`b = k − tr(PEᵀ) = k + tr(c_S)`, an integer.
+* **Rule.** Fire if `b < 0`. Otherwise put `m = ⌊√b⌋`, `w = m(1 + m)^{k−2}` and fire if
+  `Σ_{i<j}(w − P_ij)h_i h_j < 0`.
+* **Soundness.** In the obtuse shadow `E = C(I − N)Cᵀ` with `C` nonnegative integral invertible (rows are
+  dimension vectors in the wide simples, positive because of positive height) and `h = Cd`, `d > 0`.
+  * `E⁻¹Eᵀ` is similar to `P₀(I − N)ᵀ` with `P₀ = (I − N)⁻¹`, so `b = tr(P₀Nᵀ) ≥ Σ N_ij²` and each
+    `N_ij ≤ m`.
+  * Path count: `(P₀)_ij ≤ Σ_ℓ C(k−2, ℓ−1) m^ℓ = w`.
+  * A nonzero monomial of `det C` gives a permutation `π` with `d_{π(i)} ≤ h_i`.
+  * So `J = dᵀP₀d ≤ Σd² + wΣd_id_j ≤ Σh² + wΣh_ih_j`, while `J = Σh² + Σ P_ij h_i h_j` in state order.
+* **Coverage.** Eventually `Z` is a height-sorted prefix with a fixed lattice, so `J(Z)` and `b(Z)` are
+  constant. If `J(Z) ≤ 0`, rule J fires; if `b(Z) < 0`, this rule fires; otherwise the right side
+  `Σh² + wΣhh → 0` while `J(Z) > 0` is fixed, so the rule fires. **No bound on any growing pairing is
+  needed**, so escaping and bounded `Z`-Grams are handled alike, for any `V`. The `Z`-part of the proof
+  never uses the beacon.
+* **Cost.** `O(n⁴)` per step, no history.
+* The answer also re-derives `Z = ∅` (Pair + ICC ⇒ bounded full Gram ⇒ contradiction by reciprocal
+  scaling) in detail; it agrees with round 3.
+* **Data** (`v0/pathshadow_check.py`): silent on all 317 YES runs; fires on U8 at step 61 (`k = 7`,
+  `b = 4`, `w = 486`). On D and E it stays silent (there `J(Z) = 0`, and J fires at step 0).
+
+---
+
+# Round 6 (2026-11-28): `prover-logs/prover-logs-5.txt`
+
+Input: the old `PROVER-PROMPT-LOOPING.md`. An **independent rediscovery** of the round-5 idea (invariant
+`J(Z)` against vanishing heights, controlled by the Coxeter trace), with a different bound, plus a cheaper
+replacement for ICC.
+
+## R6.1 Inverse-Euler quotient rule [checked by hand; numerically sound]
+
+For a height-sorted prefix `S` of size `r`, in state order: `F = 2r + tr c_E` (so `F = r + b`), `J` as
+before, `H = Σ h_i²`.
+* **Rule.** Fire if `J ≤ 0` or `F < r`; for `r ≥ 2` also if `(r − 1)^{r−1} J² > F^{r−1} H²`.
+* **Soundness.** In the shadow simple basis `‖I − N‖_F² = r + Σ N_ij² ≤ F`. Since `det(I − N) = 1`, the
+  largest singular value of `P₀` is the product of the `r − 1` largest singular values of `I − N`, so by
+  AM–GM `‖P₀‖₂² ≤ (F/(r − 1))^{r−1}`. With the same matching, `Σd² ≤ H`, so
+  `J = dᵀP₀d ≤ ‖P₀‖₂ H`.
+* **Coverage.** As for R5.1: `J(Z)`, `F(Z)` constant, `H → 0`.
+* **Compared with R5.1.** Neither dominates. The quotient bound `≤ e^{(b+1)/2}·H` stays bounded in `r` for
+  fixed `b`, so it is much tighter when heights are comparable; R5.1 is tighter when heights are spread
+  over many scales, as Pair silence tends to force. Both are in the patch.
+
+## R6.2 Flip rule, replacing ICC [checked by hand; numerically sound]
+
+* **Rule.** At the selected move, if it is a flip `m' = αp − m` with `α ≥ 2`, put `u = 2m − αp`. Fire if
+  some other state vector `k` has `A(p,k) ≤ −2` and `A(u, p + k) > 0`. Cost `O(n)` per step (ICC is
+  `O(n⁵)`).
+* **Soundness, self-contained.** `u` and `p + k` have nonpositive square and positive height, and each
+  lies in the span of a state pair whose shadow simple Gram is `[[2, −b], [−b, 2]]`, `b ≥ 2`; there they
+  lie in the positive cone between the null rays. The null rays are limits of positive real roots of that
+  rank-two system, and every Weyl word negates only finitely many positive roots, so every Weyl translate
+  of `u` and of `p + k` has nonnegative simple coordinates. For two integral vectors with this property,
+  reflecting one at simples with positive pairing lowers its coordinate sum until all its simple
+  pairings are `≤ 0`, which gives `A ≤ 0`. **No appeal to Dyer's imaginary-cone theorem**: only Kac
+  sign-coherence and finiteness of inversion sets, both already in Lean.
+* **`Z = ∅` with Pair + flip only.** At a flip with `α ≥ 2`, either `A(p,k) ≥ −1` and
+  `A(m',k) ≥ −2C`, or silence gives `A(u,k) ≤ 0` (as `A(u,p) = 0`), so `A(m',k) ≥ A(m,k)`. For `α = 1`,
+  `A(m',k) ≥ A(p,k) − C` with `L_p = 2L_m`, a strictly higher limit sum. Descending induction bounds the
+  full Gram, and reciprocal scaling gives the contradiction. The answer gives a cleaner ending: `log|a|`
+  approaches a finite set with increments in a finite set, so it is eventually finite-valued.
+* **Data** (`v0/quotient_check.py`): all rules silent on 317 YES runs. D: J-clause step 0, flip step 4.
+  E: J-clause step 4, flip step 6. U8: flip step 8, J-clause step 14, path shadow step 61. The main
+  quotient clause never fires on known loops, as expected (`J(Z) = 0` there).
+
+## Status after round 6
+
+**Every infinite run is caught.** A minimal complete rule set is Pair + the quotient rule (with its
+`J ≤ 0` and `F < r` clauses) on prefixes + the flip rule; equally Pair + ICC + J + path shadow.
+
+| regime | closed by |
+|---|---|
+| `Z = ∅` | Pair + ICC (round 3), or Pair + flip (R6.2) |
+| `Z ≠ ∅`, any Gram behaviour, any `V` | J, path shadow (R5.1), quotient (R6.1) |
+
+The patched `adj.sage` (2026-11-28) has Pair, TS, ICC, J, path shadow and quotient on prefixes and triples,
+the flip rule at each move, and "`ρ < 0` ⇒ NO". The entry cap stays as a sound backstop; halting no
+longer depends on it. **Open:** a worst-case step bound (`PROVER-PROMPT-STEPBOUND.md`), a Lean
+formalization, and a Sage run of the patched file (Sage is not installed here).

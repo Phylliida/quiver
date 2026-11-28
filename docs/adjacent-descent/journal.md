@@ -365,3 +365,12 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   Loops: D: J<=0 step 0, flip step 4. E: J<=0 step 4, flip step 6. U8: flip 8, J<=0 14, path shadow 61; the
   quotient main clause never fires on U8 within 250 steps (J(Z)=0 there, so J<=0 clause is the relevant one).
   Quotient vs path shadow: complementary (quotient tighter for comparable heights, path shadow for spread heights).
+- User approved: (a) patch adj.sage with path shadow + quotient test + flip rule (J prefixes 2..n), backup first
+  to user-impl/old/is_mutation_acyclic_adj_patch1_2026-11-28.sage; (b) update STEPBOUND prompt §2;
+  (c) record logs 4-5 in PROVER-INSIGHTS; (d) status note on PROVER-PROMPT-LOOPING.md (goal reached).
+- adj.sage patched (backup old/is_mutation_acyclic_adj_patch1_2026-11-28.sage): J/path shadow/quotient on
+  prefixes 2..n and triples; flip_fires at selected move (descend_adjacent now returns move info as 3rd elt);
+  print_reflections prints result[:2]. Python-syntax check passes (^ -> **). Running triple-subset YES check.
+- Triple-subset YES check (quotient + path shadow on prefixes and all triples, + flip): 200 + 117 obtuse, no
+  firings. PROVER-INSIGHTS rounds 5-6 written; STEPBOUND prompt §2/§3/§4/§5 updated to the patched program;
+  LOOPING prompt marked "goal reached". Committing.
