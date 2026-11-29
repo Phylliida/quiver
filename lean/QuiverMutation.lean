@@ -169,3 +169,6 @@ import QuiverMutation.Affine.SpecF
 import QuiverMutation.CapsClosed
 import QuiverMutation.SeedRun
 import QuiverMutation.CertStage
+import QuiverMutation.SelectStage
+import QuiverMutation.SelectSigns
+import QuiverMutation.SelectLambda

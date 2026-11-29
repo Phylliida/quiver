@@ -186,6 +186,7 @@ open QuiverMutation
 #print axioms QuiverMutation.CertStage.cert_stage
 #print axioms QuiverMutation.CertStage.cert_stage_plus
 #print axioms QuiverMutation.CertStage.cert_stage_minus
+#print axioms QuiverMutation.select_stage
 #print axioms QuiverMutation.Affine.cost_affMacroF_le_poly
 #print axioms QuiverMutation.Affine.affMacroF_affSpecH_le
 #print axioms QuiverMutation.psiF_phiU

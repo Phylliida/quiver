@@ -341,3 +341,20 @@ Note `η√u = κ√A`, which does not depend on `j`.
     * stop when entries exceed that cap;
     * the permutation `τ` and the sign `g'` are existential in `cert_stage`, so the algorithm must compute them,
       e.g. order by sign pattern and try both `g'`. This still needs a lemma.
+* **SELECT done (2026-11-29, helper, `SelectLambda/SelectSigns/SelectStage.lean`, standard axioms):**
+  `select_stage`.
+  * `candidates B'` is computable, with length `≤ 1`. It computes:
+    * `o₀ = Sel.lambdaOrder B' 0 ∈ Λ(B')`, by winding step (2) (`kap_period`) and Bellman–Ford;
+    * the exact Perron signs `Sel.perronSign`, via `Exact.signOf`;
+    * the Perron-rule linear extension `Sel.perronExt`.
+  * For skew connected `B'` mutation equivalent to a connected wild acyclic `B⁰`, that order is a seed order
+    (`SeedHyps`, the hypotheses of `seed_run` / `cert_stage`) and passes the `λ₊` test (`PassPlus`).
+  * Theorem M and Theorem 2 are not used.
+  * Every linear extension of a passing orientation works (`isTransport_sameOr`, `stOk_sameOr`).
+* **Remaining for the top level:**
+  * computing the certificate's `τ`, `g′`, and the capped doubling search over `m`;
+  * the `ρ = 1` UNIT branch (finite/affine; Seven) and non-connected inputs (componentwise);
+  * `decideP` assembly: SELECT, then sign/row/grid loops (`4·n²·(2n+1)` runs), then ACCEL with `mkOracle`, then the
+    certificate and `checkC`;
+  * correctness: soundness from the checker, completeness from `select_stage` + `cert_stage`;
+  * total polynomial cost.

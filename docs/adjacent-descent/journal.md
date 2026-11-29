@@ -674,3 +674,6 @@ journal before tool calls; commit only specific files.
   (lean/QuiverMutation/Select*.lean new files, docs/lean-ug/SELECT-LEAN-NOTES.md) are UNVERIFIED and uncommitted.
   Next: inspect them, build, scan for sorry/axiom, then resume or restart the SELECT task (prompt idea in this
   journal entry above). Last verified commit: 347ed07 (CertStage) + 6b32e37 (journal).
+- RESUMED. Inspecting SELECT helper's WIP files (SelectLambda/SelectSigns/SelectStage) before deciding resume/restart.
+- SELECT helper's files were complete (select_stage, std axioms, unconditional; candidates length ≤ 1). Verified,
+  registered, full build OK. Committing.
