@@ -689,3 +689,4 @@ journal before tool calls; commit only specific files.
   value-linear). Open: poly real-root test, costed SELECT, UNIT branch, components assembly.
 - Wrote docs/adjacent-descent/PROVER-PROMPT-REALROOT.md (poly-time real-root test for acyclic quivers) for the
   user's prover runs. Status: decidePW sound+complete; open: poly real-root test, costed SELECT, components, UNIT.
+- Started Opus helper on costed SELECT (SelectCost.lean, notes SELECTC-LEAN-NOTES.md).
