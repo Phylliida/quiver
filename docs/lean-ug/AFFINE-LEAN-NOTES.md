@@ -83,3 +83,41 @@ UGFinitePlay.card_le); (b) shear identity; (c) uniqueness of sorting action; (d)
 - Next: item 4 (cost). Plan: structural cost bound of affMacro in terms of parameters (oracle cost cO,
   height exponents K, bisection lengths, shear word lengths, rounding exponents), under the hypothesis that
   phase 1 reaches the end; list the completeness lemmas (fast path never fails; parameters polynomial).
+- 2026-11-29 (resumed): coordinator committed Affine/ through affMacro_affSpec (4cc477f). NEW GOAL:
+  Affine/Transport.lean: (affMacro A O S y (Accel.tr T Γ) P).val = Accel.tr T (affMacro A' O' S y Γ P).val
+  under Accel.FrameChange A A' T φ ψ η (no inverse of T). Then item 4 (cost on capped inputs).
+  Plan: compM_tr/posV_tr (pairings), flagC_tr, simP_tr, ExpOK/heightExpC_tr (Nat.find congr),
+  stateOf_tr (linear), bisectC/blockC congruence, fastC_tr, compOf/compRun/phase1/endC/naiveFinish_tr.
+- DONE: Affine/Transport.lean (builds, standard axioms): compM_tr, posV_tr, flagC_tr, simP_tr, expOK_tr,
+  heightExpC_tr (Nat.find_congr'), stateOf_tr, bisectC_congr, blockC_tr, fastC_tr, compOf_tr,
+  compRun_tr, phase1_tr, endC_tr, naiveFinish_tr, **affMacro_tr**:
+    FrameChange A A' T φ ψ η → (affMacro A O S y (tr T Γ) P).val = tr T (affMacro A' O' S y Γ P).val.
+  No inverse of T needed; no barrier (all decisions via pairings, integer combinations, oracle signs).
+- DONE (structural cost): Affine/Cost.lean (builds, standard axioms). With hO : ∀ v, (O.lin v).cost ≤ Co:
+  cost_tposC_le', cost_flagC_le, cost_simP_le, cost_heightExpC_le (linear in K), cost_blockC_le,
+  cost_bisectC_le, raCostT/raCost_le_T, **cost_fastC_le** (cost ≤ fastBound: preCost + 2 flag tests +
+  height search + (nb+1) random accesses + block, explicit in K, U, bisectLen U, shear words, cv),
+  cost_compRun_le, cost_phase1_le', cost_naiveFinish_of_end, **cost_affMacro_le'**: if phase 1 reaches
+  the end and every component run from a reachable state costs <= C, then
+  cost(affMacro) <= n (n^3 + n^2 + C) + cTp n Co + n^3.
+
+## What remains for a polynomial cost bound (item 4)
+(R1) Completeness: EndP (phase1 ... (nodesOf P) Γ).val on valid inputs. Needs:
+  (a) compOf saturates to a connected component of P, components do not interact;
+  (b) PD components: simP with (m+1)^3+1 fuel completes (UGFinite.play_length on compM, PD from PSD+proper);
+  (c) affine components: fastC returns some: kernelVec passes nullCheck/connCheck; rootBFS finds a
+      discrepancy within classBound+1 rounds (card_classes_le + infinite positive play at positive level);
+      orbit images give m-1 independent d_j; shear words act as translations (shear + conjugation of
+      reflection words); tail completes within tailFuel (|eta_j| <= 1/2, coordinate bound 1+2M on
+      representatives of root images); flag at U when l >= 0 (roots z + l D delta, N from heightExpC) /
+      exhaustion at U = 1/|l|; final block within classBound+1 letters (separation 1/H^2, H = sepBound)
+      and reaches a flag (uniqueness: completing the block gives the flagged state at tR).
+(R2) Parameter bounds: K <= log2(h/h_min)+1; bisectLen, word lengths, log2(U |cv_j|) (Cramer), tailFuel
+  polynomial in n, X and input bits.
+(R3) Oracle cost: hO is uniform over all vectors; queried vectors (2^k Γσ - Γy, end states) have large
+  entries, so a size-dependent oracle cost needs entry bounds on them.
+(R4) BARRIER for a bound "on every capped input, whatever the oracle answers" (AccelCost style): the
+  height search (Nat.find) and the naive fallback are unbounded for arbitrary oracles/height ratios, and
+  h/h_min is not bounded by the cap E alone. Options: (a) a search bound from a Liouville-type lower bound
+  on h_min (X = poly(log E)) passed as a parameter; (b) relax AffSpec to allow returning a reachable state
+  failing the cap (reduceC aborts on it anyway). Either way a bounded fallback then needs (R1) for AffSpec.

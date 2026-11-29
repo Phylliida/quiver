@@ -640,3 +640,6 @@ journal before tool calls; commit only specific files.
   adj_coxeter_inv (ρ⁻¹ adjugate rank one along ℓ⁻ via ρ⁻¹I−Φ = (−ρ⁻¹Φ)(ρI−Φ⁻¹)), psiF_phiU (σψ_j = t^j κ φ_{A/t^{2j}}∘L).
 - DONE: PsiLink.psiF_phiU (σψ_j = t^j κ φ_{A/t^{2j}}∘L for one of 4 sign choices). Builds, std axioms.
 - DONE: Grid.exists_good_grid (q = 2n+1, some j ≤ 2n is δ-good, δ = log ρ/(2(2n+1))). Builds, std axioms.
+- Helper done: Affine/Transport.lean (affMacro_tr, no inverse needed), Affine/Cost.lean (cost under R1–R4). Verified,
+  committed. accel_input_affine now has NO macro hypothesis. Open for the macro: R1 completeness, R2 parameter
+  bounds, R3 oracle entry bounds, R4 (needs fuel/search bound for cost on every input) — see AFFINE-LEAN-NOTES.md.

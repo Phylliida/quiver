@@ -175,6 +175,7 @@ open QuiverMutation
 #print axioms QuiverMutation.Exact.cost_lin_le
 #print axioms QuiverMutation.Exact.cost_quad_le
 #print axioms QuiverMutation.Affine.affMacro_affSpec
+#print axioms QuiverMutation.Affine.affMacro_tr
 #print axioms QuiverMutation.Accel.accel_input_affine
 #print axioms QuiverMutation.psiF_phiU
 #print axioms QuiverMutation.exists_good_grid

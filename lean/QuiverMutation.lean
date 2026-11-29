@@ -154,6 +154,8 @@ import QuiverMutation.AccelInput
 import QuiverMutation.AccelCost
 import QuiverMutation.ExactCost
 import QuiverMutation.Affine.Spec
+import QuiverMutation.Affine.Transport
+import QuiverMutation.Affine.Cost
 import QuiverMutation.AccelAffine
 import QuiverMutation.PsiLink
 import QuiverMutation.Grid
