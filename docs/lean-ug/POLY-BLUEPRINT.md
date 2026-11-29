@@ -113,3 +113,18 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
     run.
   * At the good run the charge is `c + #episodes`. Counting the episodes is `cost_le` with `U ≡ 1`, on a copy
     of the system whose reductions count `1`, so `#episodes ≤ n(B + 1)`.
+* **Stages C/D done (2026-11-29).**
+  * `AccelLoop.accelC`: the main loop.
+  * `AccelLoopProof.accel_impl`: the loop follows a run of `sysUG2`.
+  * `accel_impl_poly`: with any budget `≥ c`, `c ≤ nX + Σ(ubd(r,B)+1)(nX+1)`, the computable loop returns the
+    simple system `Π_φ`.
+  * Hypotheses still to discharge:
+    1. `hcap`: entries `≤ E` and `DivOK` at the good run (Lemma `caps`(a), entries via `w₀ = ±adj C`);
+    2. `hAff`: `AffSpec` for the affine macro (the helper is formalizing it in `lean/QuiverMutation/Affine/`);
+    3. a concrete exact oracle from `ExactSign`, `ExactRoot`, `ExactSearch` and the `LinAlg` charpoly/adjugate;
+    4. cost bounds: `accelC`/`reduceC` cost `≤ poly × budget`.
+  * After that: the outer algorithm (SELECT, grid values `s_j`, certificate stage, UNIT branch) and the
+    top-level theorem.
+* **LinAlg kit (helper, done):** `LinAlg/` gives the Berkowitz charpoly, the adjugate polynomial matrix
+  `adj(XI − A)` and the determinant, equal to Mathlib's, with cost `O((n+1)⁸ (bits E + 1)²)` and explicit bit
+  bounds.
