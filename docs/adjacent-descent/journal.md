@@ -570,3 +570,5 @@ journal before tool calls; commit only specific files.
   4. Caps closed form: `h, H', H₀` via `AccelCaps` and `KBound`, `log₂` of them polynomial.
   5. Outer algorithm: SELECT, grid `s_j`, certificate stage (least `m` + checker; powering bit sizes), UNIT branch
      (one-vertex extension + Seven's companions), top-level theorem.
+- 08:48:40 ExactOracle part 1 (rootTest_iff, bracket_spec) committed; evals ok. Next part 2: query polynomials G_v, threshold oracle, Oracle instance.
+- 08:54:05 ExactOracle: linOracle + linOracle_spec PROVED (std axioms): exact sign of psi(v) from rational bisection + threshold rule.

@@ -224,6 +224,178 @@ lemma eval_Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun a _ => by ring
 
+/-! ### The linear oracle -/
+
+lemma bisect_bounds (test : ℚ → Bool) : ∀ (k : ℕ) (lo hi : ℚ), lo ≤ hi →
+    lo ≤ (bisect test lo hi k).1 ∧ (bisect test lo hi k).2 ≤ hi := by
+  intro k
+  induction k with
+  | zero => intro lo hi _; simp [bisect]
+  | succ k ih =>
+    intro lo hi h
+    simp only [bisect]
+    split_ifs
+    · obtain ⟨h1, h2⟩ := ih lo ((lo + hi) / 2) (by linarith); exact ⟨h1, by linarith⟩
+    · obtain ⟨h1, h2⟩ := ih ((lo + hi) / 2) hi (by linarith); exact ⟨by linarith, h2⟩
+
+lemma eval_cast (a : ℚ) : ∀ l : List ℤ, ((LP.eval a l : ℚ) : ℝ) = LP.eval (a : ℝ) l
+  | [] => by simp [LP.eval]
+  | b :: l => by simp [LP.eval, eval_cast a l]
+
+lemma eval_eq_zero_of_all (x : ℝ) : ∀ l : List ℤ, l.all (· == 0) = true → LP.eval x l = 0
+  | [] => fun _ => by simp [LP.eval]
+  | b :: l => fun h => by
+    simp only [List.all_cons, Bool.and_eq_true, beq_iff_eq] at h
+    simp [LP.eval, h.1, eval_eq_zero_of_all x l h.2]
+
+lemma toPoly_ne_zero_of_not_all : ∀ l : List ℤ, l.all (· == 0) = false → LP.toPoly l ≠ 0
+  | [] => fun h => by simp at h
+  | b :: l => fun h hz => by
+    have h0 : (LP.toPoly (b :: l)).coeff 0 = b := by rw [LP.coeff_toPoly]; simp
+    have hsucc : ∀ k, (LP.toPoly l).coeff k = (LP.toPoly (b :: l)).coeff (k + 1) := fun k => by
+      rw [LP.coeff_toPoly, LP.coeff_toPoly]; simp
+    rw [hz] at h0 hsucc
+    simp only [List.all_cons, Bool.and_eq_false_iff, beq_eq_false_iff_ne, ne_eq] at h
+    rcases h with hb | hl
+    · exact hb (by simpa using h0.symm)
+    · exact toPoly_ne_zero_of_not_all l hl (Polynomial.ext fun k => by simpa using hsucc k)
+
+/-- **The linear oracle**: the exact sign of `ψ(v)`. `fch` is the characteristic polynomial (degree `d`),
+`[lo, hi] ∋ t` a bracket, `S` a bound for `|t|` and the row sums, `m = q·n − 1`. -/
+def linOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List (Matrix (Fin n) (Fin n) ℤ))
+    (r : Fin n) (j : ℕ) (v : Fin n → ℤ) : SignType :=
+  let G := Gv Bs r q j v
+  if G.all (· == 0) then 0
+  else
+    let X : ℚ := (lnorm G : ℚ) * S ^ G.length
+    let L : ℚ := 1 / X ^ m
+    let k := Nat.size ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat) + 1
+    let a := (bisect (rootTest fch d q) lo hi k).1
+    let y : ℚ := LP.eval a G
+    if |y| < L / 2 then 0 else if 0 < y then 1 else -1
+
+/-- **The linear oracle is exact.** -/
+theorem linOracle_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
+    (hdeg : (realPoly fch).natDegree = d) {ρ : ℝ} (hρ : (realPoly fch).IsRoot ρ)
+    (hdom : ∀ μ : ℂ, aeval μ (realPoly fch) = 0 → μ.re ≤ ρ) {t : ℝ} (ht : 0 < t) (htq : t ^ q = ρ)
+    (c : Matrix (Fin n) (Fin n) ℤ) {w : Fin n → ℝ} (hw0 : w ≠ 0)
+    (hw : (c.map (algebraMap ℤ ℝ)) *ᵥ w = ρ • w) {S lo hi : ℚ} (hS : 1 ≤ S)
+    (hc : ∀ k, ∑ l, (|c k l| : ℝ) ≤ S) (hlo0 : 0 ≤ lo) (hlo : (lo : ℝ) ≤ t) (hhi : t < hi) (hhiS : hi ≤ S)
+    (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (j : ℕ) (v : Fin n → ℤ) :
+    linOracle fch d q S lo hi (q * n - 1) Bs r j v = SignType.sign (ev (psiF Bs r q j t) v) := by
+  unfold linOracle
+  set G := Gv Bs r q j v with hG
+  have hGt := eval_Gv Bs r q j v ht
+  rw [← hG] at hGt
+  have htN : 0 < t ^ Nsh Bs.length q j := pow_pos ht _
+  by_cases hall : G.all (· == 0) = true
+  · rw [if_pos hall]
+    have h0 := eval_eq_zero_of_all t G hall
+    rw [h0] at hGt
+    have : ev (psiF Bs r q j t) v = 0 := by
+      rcases mul_eq_zero.1 hGt.symm with h | h
+      · exact absurd h htN.ne'
+      · exact h
+    rw [this, sign_zero]
+  rw [if_neg hall]
+  have hGne := toPoly_ne_zero_of_not_all G (by simpa using hall)
+  -- the bounds and the precision
+  set X : ℚ := (lnorm G : ℚ) * S ^ G.length with hX
+  set L : ℚ := 1 / X ^ (q * n - 1) with hL
+  set k := Nat.size ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat) + 1 with hk
+  have hSR : (1 : ℝ) ≤ S := by exact_mod_cast hS
+  have hXR : norm1 (LP.toPoly G) * (S : ℝ) ^ (LP.toPoly G).natDegree ≤ (X : ℝ) := by
+    rw [hX]; push_cast
+    exact mul_le_mul (norm1_toPoly_le G) (pow_le_pow_right₀ hSR (natDegree_toPoly_le G))
+      (by positivity) (by have : (0 : ℤ) ≤ lnorm G := List.sum_nonneg (by simp); exact_mod_cast this)
+  have hX1 : (1 : ℝ) ≤ X := by
+    have := one_le_mul_of_one_le_of_one_le (norm1_ge_one hGne) (one_le_pow₀ hSR (n := (LP.toPoly G).natDegree))
+    linarith
+  have hXq : (0 : ℚ) < X := by exact_mod_cast (lt_of_lt_of_le one_pos hX1)
+  have hLq : (0 : ℚ) < L := by rw [hL]; positivity
+  obtain ⟨h1, h2, h3⟩ := bracket_spec hq hmon hdeg hρ hdom ht htq k hlo hhi
+  set a := (bisect (rootTest fch d q) lo hi k).1
+  set b := (bisect (rootTest fch d q) lo hi k).2
+  have hat : |(a : ℝ) - t| ≤ (hi - lo) / 2 ^ k := by
+    have : ((b : ℝ) - a) = ((hi - lo) / 2 ^ k : ℚ) := by rw [← h3]; push_cast; ring
+    rw [abs_le]; push_cast at this; constructor <;> linarith
+  have hprec : (G.length : ℝ) * X * |(a : ℝ) - t| < (1 / (X : ℝ) ^ (q * n - 1)) / 4 := by
+    have hpow : ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat : ℝ) < 2 ^ k := by
+      have := Nat.lt_size_self ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat)
+      have h2k : 2 ^ Nat.size ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat) < 2 ^ k := by
+        rw [hk]; exact Nat.pow_lt_pow_right (by norm_num) (Nat.lt_succ_self _)
+      exact_mod_cast this.trans h2k
+    have hceil : ((hi - lo) * 4 * G.length * X / L : ℚ) ≤ (⌈(hi - lo) * 4 * G.length * X / L⌉).toNat := by
+      have := Int.le_ceil ((hi - lo) * 4 * G.length * X / L)
+      exact_mod_cast (this.trans (by exact_mod_cast (Int.self_le_toNat _)))
+    have hq' : ((hi - lo) * 4 * G.length * X / L : ℝ) < 2 ^ k := by
+      have := (show (((hi - lo) * 4 * G.length * X / L : ℚ) : ℝ) ≤
+        ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat : ℝ) by exact_mod_cast hceil).trans_lt hpow
+      push_cast at this ⊢; exact this
+    have hL' : ((L : ℚ) : ℝ) = 1 / (X : ℝ) ^ (q * n - 1) := by rw [hL]; push_cast; ring
+    have hLR : (0 : ℝ) < L := by exact_mod_cast hLq
+    have h2k : (0 : ℝ) < 2 ^ k := by positivity
+    have hlen : (0 : ℝ) ≤ G.length := Nat.cast_nonneg _
+    have hXR0 : (0 : ℝ) ≤ X := by linarith
+    calc (G.length : ℝ) * X * |(a : ℝ) - t| ≤ G.length * X * ((hi - lo) / 2 ^ k) :=
+          mul_le_mul_of_nonneg_left hat (by positivity)
+      _ < L / 4 := by
+          rw [div_lt_iff₀ hLR] at hq'
+          rw [mul_div_assoc', div_lt_iff₀ h2k]
+          nlinarith
+      _ = (1 / (X : ℝ) ^ (q * n - 1)) / 4 := by rw [hL']
+  have haS : |(a : ℝ)| ≤ S := by
+    have hlohi : lo ≤ hi := by exact_mod_cast (hlo.trans hhi.le)
+    have ha0 : (0 : ℝ) ≤ a := by
+      have := (bisect_bounds (rootTest fch d q) k lo hi hlohi).1
+      exact_mod_cast hlo0.trans this
+    rw [abs_of_nonneg ha0]
+    have : (hi : ℝ) ≤ S := by exact_mod_cast hhiS
+    linarith
+  have htS : |t| ≤ S := by
+    rw [abs_of_pos ht]; have : (hi : ℝ) ≤ S := by exact_mod_cast hhiS
+    linarith
+  obtain ⟨hz, hs⟩ := sign_oracle_bd q hq c htq hw0 hw hSR hc (LP.toPoly G) hGne hXR
+    (show ((LP.toPoly G).natDegree : ℝ) ≤ G.length by exact_mod_cast natDegree_toPoly_le G) haS htS hprec
+  have hya : ((LP.eval a G : ℚ) : ℝ) = aeval (a : ℝ) (LP.toPoly G) := by
+    rw [eval_cast, LP.eval_eq]
+  have hyt : aeval t (LP.toPoly G) = t ^ Nsh Bs.length q j * ev (psiF Bs r q j t) v := by
+    rw [← LP.eval_eq]; exact hGt
+  have hLR' : (((L / 2 : ℚ)) : ℝ) = (1 / (X : ℝ) ^ (q * n - 1)) / 2 := by rw [hL]; push_cast; ring
+  by_cases hsmall : |LP.eval a G| < L / 2
+  · rw [if_pos hsmall]
+    have hsR : |aeval (a : ℝ) (LP.toPoly G)| < (1 / (X : ℝ) ^ (q * n - 1)) / 2 := by
+      rw [← hya, ← hLR']; exact_mod_cast hsmall
+    have h0 := hz.2 hsR
+    rw [hyt] at h0
+    have : ev (psiF Bs r q j t) v = 0 := by
+      rcases mul_eq_zero.1 h0 with h | h
+      · exact absurd h htN.ne'
+      · exact h
+    rw [this, sign_zero]
+  · rw [if_neg hsmall]
+    have hnz : aeval t (LP.toPoly G) ≠ 0 := by
+      intro h0
+      apply hsmall
+      have := hz.1 h0
+      rw [← hya, ← hLR'] at this
+      exact_mod_cast this
+    have hsgn := hs hnz
+    rw [hyt] at hnz hsgn
+    have hpsi0 : ev (psiF Bs r q j t) v ≠ 0 := fun h => hnz (by rw [h, mul_zero])
+    have hpos_iff : 0 < ev (psiF Bs r q j t) v ↔ 0 < t ^ Nsh Bs.length q j * ev (psiF Bs r q j t) v :=
+      ⟨fun h => mul_pos htN h, fun h => pos_of_mul_pos_right h htN.le⟩
+    by_cases hy : 0 < LP.eval a G
+    · rw [if_pos hy]
+      have hyR : 0 < aeval (a : ℝ) (LP.toPoly G) := by rw [← hya]; exact_mod_cast hy
+      have : 0 < ev (psiF Bs r q j t) v := hpos_iff.2 (hsgn.1 hyR)
+      rw [sign_pos this]
+    · rw [if_neg hy]
+      have hyR : ¬ 0 < aeval (a : ℝ) (LP.toPoly G) := by rw [← hya]; exact_mod_cast hy
+      have : ¬ 0 < ev (psiF Bs r q j t) v := fun h => hyR (hsgn.2 (hpos_iff.1 h))
+      have hneg : ev (psiF Bs r q j t) v < 0 := lt_of_le_of_ne (not_lt.1 this) hpsi0
+      rw [sign_neg hneg]
+
 end Exact
 
 end QuiverMutation
