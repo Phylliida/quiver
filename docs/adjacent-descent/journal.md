@@ -515,3 +515,4 @@ journal before tool calls; commit only specific files.
 - 07:22:38 Round 13 recorded (RATIONAL solved, endpoint hyp holds via lem:gset; AFFINE-MACRO solved elementarily, audit pending). Prompts marked.
 - 07:29:47 AccelCaps.lean: ratio_le, accel_caps, K_transport compile. Next r_eq (r_a = |λ-(e_a)|/(s^2|λ+(e_a)|)).
 - 07:33:25 AccelCaps: accel_input (caps from input bounds lo<=|λ±(e_a)|<=hi, s∈[1,R], K<=Kc n β') std axioms. Commit.
+- 07:37:24 ExactRoot.lean: coeff_pos_of_re_neg, dominance_test (std axioms). Next: sign oracle soundness.
