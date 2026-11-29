@@ -660,3 +660,4 @@ journal before tool calls; commit only specific files.
 - Helper done: CapsClosed (caps_closed_height, BnC, size_BnC ≤ 103(n+1)^5(size β+1)). Verified, full build OK.
   NEXT (me): compose end-to-end seed theorem (rows, signs, grid j, oracle, caps, fueled macro) → computable run
   returns T⁻¹Π_φ with polynomial budget and explicit E, Ub, X.
+- DONE: SeedRun.seed_run (end-to-end at a seed order: rows/signs/j exist; any oracle; explicit E, Ub, X, budget).

@@ -305,3 +305,18 @@ Note `η√u = κ√A`, which does not depend on `j`.
     * `cC^{1−n} ≤ |λ±(e_a)| ≤ cC` (`adj_rows`, `adjVal_lower`);
     * `ρ − 1 ≥ (Λ+1)^{1−n}`, which gives `δ`;
     * `inv_nuLow_le`.
+* **End to end at a seed order (2026-11-29, `SeedRun.lean`, standard axioms):** `seed_run`.
+  * Setting: seed data of an acyclic connected wild quiver, `L`, `U` with `|U| ≤ βin`, the adjugate data from
+    `LinAlg.adjC`, and `t^{2n+1} = ρ`.
+  * Conclusion: there exist rows `r±`, signs `σ, ε` and `j ≤ 2n` such that, for any exact oracle of `σψ_j`, fuel
+    `X` (`BnC ≤ 2^X`), cap `E ≥ BnC·n!·max(1,BnC)ⁿ` and `Ub ≥ ubd(r, BnC)`, the computable input-frame loop with
+    `affMacroF` returns `Γ''` with `LΓ'' = w₀Δ` within `n log₂BnC + n(ubd(n,BnC)+1)(n log₂BnC + 1)` charged
+    steps.
+  * `log₂ BnC = O((n+1)⁵ log βin)`.
+  * Its cost on every input is `cost_accelC_affF`.
+  * Remaining for the top level:
+    * the certificate stage, i.e. a quantitative least `m`;
+    * SELECT, i.e. getting from the input to a seed order;
+    * the UNIT branch;
+    * assembling `decideP`, including instantiating the oracle (`seed_oracle_inputs` + `mkOracle`/`Oracle.neg`)
+      and its polynomial cost.
