@@ -847,3 +847,39 @@ The provers keep stopping there. A narrower prompt on the descent stage alone ma
   reaches Lehmer's number via `Y_{2,3,7} = E₁₀`.
   * `ν(E₁₀) ≈ 2.00659`, just above our proved `2.00433`.
   * A classification-free `ν ≥ ν(E₁₀)` would give Lehmer exactly.
+
+---
+
+# Round 17 (2026-11-29): `prover-logs/prover-logs-16.txt` (three partial answers to `PROVER-PROMPT-DESCENT.md`)
+
+## R17.1 Charging a reduction to its own drop in `Ψ` is impossible (answers 1 and 3) [checked by hand]
+* **Example.** `A = [[2,−3,−1],[−3,2,−1],[−1,−1,2]]`. Let `w⁻¹` be an alternating word of length `L` in
+  `s₁, s₂`, let `λ = (1, 1, M)` on the simple roots, and put `φ = λ∘w⁻¹`.
+* **Reachability.** Normalizing the first two positions (rank-2 descent) gives `S = {we₁, we₂}`, while `y = e₃`
+  is untouched.
+* **Forced reduction.** In `w⁻¹`-coordinates the reduction runs `v_L → v₀`. At each step the only positive
+  pairing undoes the last reflection: the pairings are `a₁ = 1`, `a₂ = 4`, `a_{k+1} = 3a_k − a_{k−1}`, with the
+  other node at `−a_{k+1}`. No T-position is reached early, since `p·h(σ) ≤ 4^L ≪ M`. There is no affine jump
+  (the two-node determinant is `−5`). So the reduction is exactly `L` firings.
+* **Tiny drop.** `ΔΨ = log₂(1 + (c₁+c₂)/M)`. With `M = 16^L` this is `< 4^{−L}`, and `X ≈ 4L`.
+* **Variant (answer 3).** This can be the first episode of ACCEL-R itself: the rank-2 normalization happens
+  through thick steps, and `M` large keeps the pairs involving `e₃` thin.
+* **Consequence.** Any linear bound must carry credit from earlier work. Here the earlier rank-2 thick steps
+  "already did" the dihedral word that the reduction undoes on `y`. It is not a counterexample to
+  `c·n³(X+1)`.
+
+## R17.2 A weighted potential bounds most firings globally (answer 2) [checked by hand]
+* **Potential.** Weights `b_i ∈ ℤ_{≥1}` (initially 1), `F = Σ b_i h_i`, and
+  `𝓛 = n·log₂(F/(n h_min)) + nΨ − Σ log₂ b_i`. AM–GM gives `𝓛 ≥ (n+1)Ψ ≥ 0`, and initially `𝓛 ≤ n(n+1)X`.
+* **Firing** of `i` at `j` with pairing `p`: update `b_j += p·b_i`. Then `F` is exactly unchanged, and `𝓛` drops
+  by `n·log₂(h_i/(h_i − p h_j)) + log₂(1 + p·b_i/b_j)`.
+* **The other steps never raise `𝓛`.**
+  * Euclidean step without sign flip: the same update as a firing.
+  * With a sign flip (`t = h_i′/h_i ≤ 1/2`): `F′ = F + 2b_i h_i′ ≤ F(1+2t) ≤ F/t`, which is paid for by the
+    drop `n·log₂(1/t)` in `nΨ`.
+  * Affine macro-firing: the aggregated update, read off the endpoint.
+  * Dihedral compression: weights unchanged; both new heights are below both old heights.
+* **Global bound.** At most `n²(n+1)X` firings, across the whole descent, satisfy `p·b_i/b_j ≥ 1/n` or
+  `p·h_j/h_i ≥ 1/n²`.
+* **Open.** Firings with `b_j > n·p·b_i` and `h_i > n²·p·h_j`. Inherited large `b_j/b_i` can make even
+  exponential growth of the fired values earn little, which is the R17.1 phenomenon.

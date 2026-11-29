@@ -121,6 +121,33 @@ macro-steps, with `U₁ = 1` and `U₂(X) = 2X + 3`.
 
 Together these give about `n¹³X²` macro-steps for ACCEL-R. This is the bound to beat.
 
+**[proved] Per-reduction charging is impossible.** Take
+`A = [[2,−3,−1],[−3,2,−1],[−1,−1,2]]`, an alternating word `w⁻¹` of length `L` in `s₁, s₂`, the covector
+`λ = (1, 1, 16^L)` on the simple roots, and `φ = λ∘w⁻¹`.
+* Normalizing the first two positions by the rank-2 descent gives `S = {we₁, we₂}`. This can happen inside
+  ACCEL-R's own thick steps. Then `y = e₃` is the top vector.
+* Reducing `y` modulo `S` is forced: at each step the only positive pairing undoes the last reflection. It
+  takes exactly `L` firings, and no affine jump is possible.
+* The whole reduction lowers `Ψ` by less than `4^{−L}`, while `X ≈ 4L`.
+
+So no bound of the form "each reduction costs `O(1 + its own drop in Ψ)`" holds. A linear bound must use credit
+from earlier steps: here the earlier rank-2 thick steps did the dihedral word that the reduction undoes on `y`.
+
+**[proved] A weighted potential bounds most firings globally.**
+* **Definition.** Attach weights `b_i ∈ ℤ_{≥1}` to the positions (initially `1`). Put `F = Σ_i b_i h(γ_i)` and
+  $$\mathcal L=n\log_2rac{F}{n\,h_{\min}}+n\Psi-\sum_i\log_2 b_i .$$
+  Then `𝓛 ≥ (n+1)Ψ ≥ 0` by AM–GM, and initially `𝓛 ≤ n(n+1)X`.
+* **Firing** of position `i` at position `j`, with pairing `p`: update `b_j ← b_j + p·b_i`. This leaves `F`
+  unchanged and lowers `𝓛` by `n·log₂(h_i/(h_i − p·h_j)) + log₂(1 + p·b_i/b_j)`.
+* **The other macro-steps never raise `𝓛`.**
+  * Euclidean step without sign flip: the same update.
+  * Euclidean step with sign flip: `F` grows by at most the factor `1/t ≤ 2`, where `t = h_i′/h_i`, which is
+    paid for by `nΨ`.
+  * Affine macro-firing: the aggregated update.
+  * Dihedral compression: weights unchanged.
+* **Consequence.** Over the whole descent, at most `n²(n+1)X` firings satisfy `p·b_i/b_j ≥ 1/n` or
+  `p·h_j/h_i ≥ 1/n²`.
+
 ## 5. Data
 
 * **[data] Accelerated descent.** In about 33,000 exact ACCEL-R descents with `n = 4` (log-heights `X` up to
@@ -135,19 +162,27 @@ Together these give about `n¹³X²` macro-steps for ACCEL-R. This is the bound 
 ## 6. Barriers
 
 1. **The `X²`.** The count multiplies the number of episodes (`≤ 1 + nX`) by the worst-case reduction length
-   (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, not charged to the global potential `Ψ`. A linear
-   bound needs reductions whose firings are paid for by `Ψ`, or by a second potential that ACCEL-R's other
-   steps do not raise.
-2. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
+   (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, and the example above shows that no reduction can
+   be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, for
+   example the weights of the potential `𝓛`.
+2. **The doubly small firings.** The firings not covered by `𝓛` have both `b_j > n·p·b_i` and
+   `h_i > n²·p·h_j`.
+   * Within one reduction, the weight charge at `j` telescopes to `log₂(1 + a_j·b_i/b_j^{start})`, where
+     `a_j` is the total value fired at `j`.
+   * When `b_j^{start}/b_i` is already large from earlier reductions, even exponential growth of `a_j`
+     initially earns little.
+   * A proof must show that this inherited ratio cannot be paid for repeatedly, or choose a strategy, or other
+     weights, that avoids it.
+3. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
    `Ψ` changes by `log₂` of the ratio, so single firings need not lower `Ψ` by a constant. The uniform-growth
    argument handles this per reduction by charging phases to witnesses. Its union bound over all
    `(r+1)^{10}` witnesses, and the ratio `232/231`, produce the large factors.
-3. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
+4. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
    firings. They must be jumped by affine macro-firings, and a jump can stop partway (at a T-position).
-4. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
+5. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
    step is another episode. The consecutive-episode lemma pays for this through `h(y_e) < h(y_s)/2`, not
    through a thick step.
-5. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
+6. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
    Cartan matrices are not available in general rank. The pattern lemma above is classification-free.
-6. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
+7. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
    real numbers with ratios bounded only through `X`.

@@ -828,3 +828,10 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Wrote PROVER-PROMPT-DESCENT.md: goal c·n³(X+1) macro-steps for some descent strategy (current proved ~n^13 X², data ~1.62(X+1)); setting, moves, 4 macro-step types, ACCEL-R + proved counts + UG charging, data, barriers.
 - Helper (reused) on cleanup: lints in new files, split Tests/Axioms into <90s parts + scripts/check_axioms.sh, dedupe glue lemmas via corollaries. Base-field oracle deferred (quad queries need √Δ, degree 2n). Writing a fun 'field guide' for the user.
 - Read McMullen (IHES 2002) §5: Thm 5.1 classification-free λ(Coxeter elt) ≥ β, β+1/β+2 = α². With ν ≥ 2+1/231 ⇒ ρ ≥ 1.1406 (vs 1.001). One step to verify (w+w⁻¹ not nonneg). Noted in insights (R15 addendum).
+- User: prover-logs-16 (DESCENT prompt presumably). Reading.
+- prover-logs-16 (DESCENT prompt): 3 partial answers. Checked: (R17.1, A1/A3) rank-3 reachable example
+  A = [[2,-3,-1],[-3,2,-1],[-1,-1,2]], φ = λ∘w⁻¹, λ = (1,1,16^L): forced L-firing reduction with ΔΨ < 4^{-L}
+  ⇒ per-reduction charging impossible (global credit needed; X ≈ 4L so not a counterexample). (R17.2, A2)
+  weighted potential 𝓛 = n log(F/(n hmin)) + nΨ − Σ log b_i, F = Σ b_i h_i, firing update b_j += p b_i keeps F;
+  other steps don't raise 𝓛; ≤ n²(n+1)X firings with p b_i/b_j ≥ 1/n or p h_j/h_i ≥ 1/n². Open: doubly-small
+  firings. Recording R17; DESCENT prompt v2.
