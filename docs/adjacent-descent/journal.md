@@ -644,3 +644,4 @@ journal before tool calls; commit only specific files.
   committed. accel_input_affine now has NO macro hypothesis. Open for the macro: R1 completeness, R2 parameter
   bounds, R3 oracle entry bounds, R4 (needs fuel/search bound for cost on every input) — see AFFINE-LEAN-NOTES.md.
 - Status block appended to POLY-BLUEPRINT.md ("Status and next steps"). Helper running: fueled affMacroF (R1/R2/R4).
+- DONE: AdjEval.adjugate_scalar_sub_eq (LinAlg adjC coefficients evaluate to adj(μI − A): hBs of psiF_phiU).
