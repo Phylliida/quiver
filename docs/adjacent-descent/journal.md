@@ -805,3 +805,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   decideP_iff, cost closed form; register DecideConn/Comp/Top + UnitAlgo in root; full build + axioms scan.
 - DONE ec14ba7 UnitGlue (messaged helper w/ signatures + target interface shapes). NOW DecideP.lean: FADecider bundle, decideP, decideP_iff, cost closed form (n+s+3)^(K+3), headline theorem.
 - DONE f81a152 DecideP (FADecider bundle, decideP_iff, cost_decideP_le ≤ (n+s+3)^(K+3), mutationAcyclic_poly). Helper told: needs only decideUnitC + 4 theorems + PU closed form. After helper: build FADecider instance, register DecideConn/Comp/Top/P + UnitGlue + UnitAlgo in root + Axioms.lean, full build, axiom scan.
+- User: write a self-contained prover prompt to make the algorithm more practical (constants/exponents large). Gathering the pipeline structure + cost sources first.
+- Target chosen by user: explicit low-degree bound Õ(n^a L^b), a≤8, b≤2, whole procedure. Reading PROVER-PROMPT-RATIONAL.md for self-contained pipeline statements.
+- Writing docs/adjacent-descent/PROVER-PROMPT-PRACTICAL.md (goal Õ(n^8 L^2) bit ops, whole procedure; known pipeline + proved facts + barriers; self-contained).
