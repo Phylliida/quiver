@@ -451,3 +451,5 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - User: prover-logs-10.txt (mixed results). Reading.
 - Log 10 = round 11 recorded; rewriting FINITE-AFFINE prompt v2 with the barriers (v1 kept in old/).
 - Prompts FINITE-AFFINE (v2), RATIONAL, AFFINE-MACRO: removed all fallback/alternative clauses per user (single precise goal).
+- Lean next (user: more Lean work): (1) refactor UGFinitePlay to Fintype index; (2) strategy semantics + invariant + phase cost; (3) UG theorem modulo pattern lemma; (4) pattern library + structural lemma.
+- Refactored UGCharge + UGFinitePlay to Fintype index ι (evenness via local linear order). Build OK, std axioms.

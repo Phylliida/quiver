@@ -17,17 +17,19 @@ namespace QuiverMutation
 
 namespace UGCharge
 
-variable {r : ℕ}
+set_option linter.unusedSectionVars false
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- Firing node `j`: `p i ↦ p i - A i j * p j` (so `p j ↦ -p j` when `A j j = 2`). -/
-def fire (A : Matrix (Fin r) (Fin r) ℤ) (p : Fin r → ℤ) (j : Fin r) : Fin r → ℤ :=
+def fire (A : Matrix (ι) (ι) ℤ) (p : ι → ℤ) (j : ι) : ι → ℤ :=
   fun i => p i - A i j * p j
 
 /-- The charging scalar of a witness `(K, v)`. -/
-def L (K : Finset (Fin r)) (v : Fin r → ℤ) (p : Fin r → ℤ) : ℤ :=
+def L (K : Finset (ι)) (v : ι → ℤ) (p : ι → ℤ) : ℤ :=
   ∑ i ∈ K, v i * p i
 
-lemma L_fire (A : Matrix (Fin r) (Fin r) ℤ) (K : Finset (Fin r)) (v p : Fin r → ℤ) (j : Fin r) :
+lemma L_fire (A : Matrix (ι) (ι) ℤ) (K : Finset (ι)) (v p : ι → ℤ) (j : ι) :
     L K v (fire A p j) = L K v p - p j * ∑ i ∈ K, v i * A i j := by
   simp only [L, fire, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
   congr 1
@@ -35,17 +37,17 @@ lemma L_fire (A : Matrix (Fin r) (Fin r) ℤ) (K : Finset (Fin r)) (v p : Fin r 
   ring
 
 /-- Hypotheses on the matrix: nonpositive off the diagonal. -/
-def OffNonpos (A : Matrix (Fin r) (Fin r) ℤ) : Prop := ∀ i j, i ≠ j → A i j ≤ 0
+def OffNonpos (A : Matrix (ι) (ι) ℤ) : Prop := ∀ i j, i ≠ j → A i j ≤ 0
 
 /-- A witness: `1 ≤ v i ≤ M` on `K`, and `∑_{i ∈ K} v i * A i j ≤ -1` for `j ∈ K`. -/
-structure Witness (A : Matrix (Fin r) (Fin r) ℤ) (K : Finset (Fin r)) (v : Fin r → ℤ) (M : ℤ) :
+structure Witness (A : Matrix (ι) (ι) ℤ) (K : Finset (ι)) (v : ι → ℤ) (M : ℤ) :
     Prop where
   pos : ∀ i ∈ K, 1 ≤ v i
   le : ∀ i ∈ K, v i ≤ M
   col : ∀ j ∈ K, ∑ i ∈ K, v i * A i j ≤ -1
 
-lemma col_nonpos {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset (Fin r)}
-    {v : Fin r → ℤ} {M : ℤ} (hW : Witness A K v M) (j : Fin r) :
+lemma col_nonpos {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) {K : Finset (ι)}
+    {v : ι → ℤ} {M : ℤ} (hW : Witness A K v M) (j : ι) :
     ∑ i ∈ K, v i * A i j ≤ 0 := by
   by_cases hj : j ∈ K
   · linarith [hW.col j hj]
@@ -54,16 +56,16 @@ lemma col_nonpos {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset
     exact mul_nonpos_of_nonneg_of_nonpos (by linarith [hW.pos i hi]) (hA i j hij)
 
 /-- `L` never decreases at a legal firing. -/
-lemma L_fire_ge {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset (Fin r)}
-    {v : Fin r → ℤ} {M : ℤ} (hW : Witness A K v M) {p : Fin r → ℤ} {j : Fin r} (hp : 0 < p j) :
+lemma L_fire_ge {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) {K : Finset (ι)}
+    {v : ι → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ι → ℤ} {j : ι} (hp : 0 < p j) :
     L K v p ≤ L K v (fire A p j) := by
   rw [L_fire]
   have := col_nonpos hA hW j
   nlinarith
 
 /-- At a legal firing of a node of `K`, `L` grows by at least the fired value. -/
-lemma L_fire_ge_add {A : Matrix (Fin r) (Fin r) ℤ} {K : Finset (Fin r)}
-    {v : Fin r → ℤ} {M : ℤ} (hW : Witness A K v M) {p : Fin r → ℤ} {j : Fin r} (hj : j ∈ K)
+lemma L_fire_ge_add {A : Matrix (ι) (ι) ℤ} {K : Finset (ι)}
+    {v : ι → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ι → ℤ} {j : ι} (hj : j ∈ K)
     (hp : 0 < p j) : L K v p + p j ≤ L K v (fire A p j) := by
   rw [L_fire]
   have := hW.col j hj
@@ -72,21 +74,21 @@ lemma L_fire_ge_add {A : Matrix (Fin r) (Fin r) ℤ} {K : Finset (Fin r)}
 /-! ### Plays -/
 
 /-- A play on `[s, e)`: `p (t+1) = fire A (p t) (j t)` with `p t (j t) > 0`. -/
-structure Play (A : Matrix (Fin r) (Fin r) ℤ) (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (s e : ℕ) : Prop where
+structure Play (A : Matrix (ι) (ι) ℤ) (p : ℕ → ι → ℤ) (j : ℕ → ι) (s e : ℕ) : Prop where
   step : ∀ t, s ≤ t → t < e → p (t + 1) = fire A (p t) (j t)
   legal : ∀ t, s ≤ t → t < e → 0 < p t (j t)
 
-lemma Play.mono {A : Matrix (Fin r) (Fin r) ℤ} {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {s e s' e' : ℕ}
+lemma Play.mono {A : Matrix (ι) (ι) ℤ} {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e s' e' : ℕ}
     (h : Play A p j s e) (hs : s ≤ s') (he : e' ≤ e) : Play A p j s' e' :=
   ⟨fun t h1 h2 => h.step t (hs.trans h1) (lt_of_lt_of_le h2 he),
    fun t h1 h2 => h.legal t (hs.trans h1) (lt_of_lt_of_le h2 he)⟩
 
 /-- The sum of the values fired at node `i` during `[s, e)`. -/
-def Dn (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (i : Fin r) (s e : ℕ) : ℤ :=
+def Dn (p : ℕ → ι → ℤ) (j : ℕ → ι) (i : ι) (s e : ℕ) : ℤ :=
   ∑ t ∈ (Finset.Ico s e).filter (fun t => j t = i), p t (j t)
 
 /-- The sum of the values fired at nodes of `K` during `[s, e)`. -/
-def DK (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (K : Finset (Fin r)) (s e : ℕ) : ℤ :=
+def DK (p : ℕ → ι → ℤ) (j : ℕ → ι) (K : Finset (ι)) (s e : ℕ) : ℤ :=
   ∑ i ∈ K, Dn p j i s e
 
 lemma Ico_succ_right' {s e : ℕ} (h : s ≤ e) : Finset.Ico s (e + 1) = insert e (Finset.Ico s e) := by
@@ -95,7 +97,7 @@ lemma Ico_succ_right' {s e : ℕ} (h : s ≤ e) : Finset.Ico s (e + 1) = insert 
 lemma Ico_left' {s e : ℕ} (h : s < e) : Finset.Ico s e = insert s (Finset.Ico (s + 1) e) := by
   ext x; simp only [Finset.mem_Ico, Finset.mem_insert]; omega
 
-lemma Dn_succ (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (i : Fin r) {s e : ℕ} (h : s ≤ e) :
+lemma Dn_succ (p : ℕ → ι → ℤ) (j : ℕ → ι) (i : ι) {s e : ℕ} (h : s ≤ e) :
     Dn p j i s (e + 1) = Dn p j i s e + if j e = i then p e (j e) else 0 := by
   unfold Dn
   rw [Ico_succ_right' h, Finset.filter_insert]
@@ -103,7 +105,7 @@ lemma Dn_succ (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (i : Fin r) {s e :
   · rw [Finset.sum_insert (by simp)]; ring
   · simp
 
-lemma Dn_left (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (i : Fin r) {s e : ℕ} (h : s < e) :
+lemma Dn_left (p : ℕ → ι → ℤ) (j : ℕ → ι) (i : ι) {s e : ℕ} (h : s < e) :
     Dn p j i s e = (if j s = i then p s (j s) else 0) + Dn p j i (s + 1) e := by
   unfold Dn
   rw [Ico_left' h, Finset.filter_insert]
@@ -111,13 +113,13 @@ lemma Dn_left (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (i : Fin r) {s e :
   · rw [Finset.sum_insert (by simp)]
   · simp
 
-lemma Dn_nonneg {A : Matrix (Fin r) (Fin r) ℤ} {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {s e : ℕ}
-    (h : Play A p j s e) (i : Fin r) : 0 ≤ Dn p j i s e :=
+lemma Dn_nonneg {A : Matrix (ι) (ι) ℤ} {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e : ℕ}
+    (h : Play A p j s e) (i : ι) : 0 ≤ Dn p j i s e :=
   Finset.sum_nonneg fun t ht => by
     simp only [Finset.mem_filter, Finset.mem_Ico] at ht
     exact (h.legal t ht.1.1 ht.1.2).le
 
-lemma DK_succ (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (K : Finset (Fin r)) {s e : ℕ} (h : s ≤ e) :
+lemma DK_succ (p : ℕ → ι → ℤ) (j : ℕ → ι) (K : Finset (ι)) {s e : ℕ} (h : s ≤ e) :
     DK p j K s (e + 1) = DK p j K s e + if j e ∈ K then p e (j e) else 0 := by
   unfold DK
   simp only [Dn_succ p j _ h, Finset.sum_add_distrib]
@@ -125,8 +127,8 @@ lemma DK_succ (p : ℕ → Fin r → ℤ) (j : ℕ → Fin r) (K : Finset (Fin r
   rw [Finset.sum_ite_eq]
 
 /-- `L` grows by at least the value fired in `K`. -/
-lemma L_gain {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset (Fin r)}
-    {v : Fin r → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {s e : ℕ}
+lemma L_gain {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) {K : Finset (ι)}
+    {v : ι → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e : ℕ}
     (h : Play A p j s e) (hse : s ≤ e) : L K v (p s) + DK p j K s e ≤ L K v (p e) := by
   induction e, hse using Nat.le_induction with
   | base => simp [DK, Dn]
@@ -139,15 +141,15 @@ lemma L_gain {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset (Fi
     · linarith [L_fire_ge hA hW hl]
 
 /-- A node's position only increases while it is not fired. -/
-lemma pos_step_ge {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {p : Fin r → ℤ} {i j : Fin r}
+lemma pos_step_ge {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) {p : ι → ℤ} {i j : ι}
     (hij : j ≠ i) (hp : 0 < p j) : p i ≤ fire A p j i := by
   have := hA i j (Ne.symm hij)
   simp only [fire]
   nlinarith
 
 /-- Before the first firing of `i`: `p s i` is at most the value fired at `i` in `[s, e)`. -/
-lemma pos_le_Dn {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {p : ℕ → Fin r → ℤ}
-    {j : ℕ → Fin r} (i : Fin r) : ∀ (n s e : ℕ), e = s + n → Play A p j s e →
+lemma pos_le_Dn {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) {p : ℕ → ι → ℤ}
+    {j : ℕ → ι} (i : ι) : ∀ (n s e : ℕ), e = s + n → Play A p j s e →
     (∃ t, s ≤ t ∧ t < e ∧ j t = i) → p s i ≤ Dn p j i s e := by
   intro n
   induction n with
@@ -175,8 +177,8 @@ lemma pos_le_Dn {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {p : ℕ →
         ⟨t, ht', h2, ht⟩)
 
 /-- After the last firing of `i`: `p e i ≥ -(value fired at i in [s, e))`. -/
-lemma neg_Dn_le_pos {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
-    {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} (i : Fin r) (s : ℕ) : ∀ e, s ≤ e → Play A p j s e →
+lemma neg_Dn_le_pos {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {p : ℕ → ι → ℤ} {j : ℕ → ι} (i : ι) (s : ℕ) : ∀ e, s ≤ e → Play A p j s e →
     (∃ t, s ≤ t ∧ t < e ∧ j t = i) → -Dn p j i s e ≤ p e i := by
   intro e hse
   induction e, hse using Nat.le_induction with
@@ -201,8 +203,8 @@ lemma neg_Dn_le_pos {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag :
 
 /-- **Two-sided estimate.** If every node of `K` fires during `[s, e)`, with `D = DK`:
 `L (p s) ≤ M·D` and `-(M·D) ≤ L (p e)`. -/
-lemma L_start_le {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset (Fin r)}
-    {v : Fin r → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {s e : ℕ}
+lemma L_start_le {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) {K : Finset (ι)}
+    {v : ι → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e : ℕ}
     (h : Play A p j s e) (hall : ∀ i ∈ K, ∃ t, s ≤ t ∧ t < e ∧ j t = i) :
     L K v (p s) ≤ M * DK p j K s e := by
   unfold L DK
@@ -214,9 +216,9 @@ lemma L_start_le {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) {K : Finset
   have h4 := hW.le i hi
   nlinarith
 
-lemma neg_le_L_end {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
-    {K : Finset (Fin r)} {v : Fin r → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ℕ → Fin r → ℤ}
-    {j : ℕ → Fin r} {s e : ℕ} (h : Play A p j s e) (hse : s ≤ e)
+lemma neg_le_L_end {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {K : Finset (ι)} {v : ι → ℤ} {M : ℤ} (hW : Witness A K v M) {p : ℕ → ι → ℤ}
+    {j : ℕ → ι} {s e : ℕ} (h : Play A p j s e) (hse : s ≤ e)
     (hall : ∀ i ∈ K, ∃ t, s ≤ t ∧ t < e ∧ j t = i) :
     -(M * DK p j K s e) ≤ L K v (p e) := by
   unfold L DK
@@ -342,12 +344,12 @@ theorem count_bound {M Bn : ℤ} (hM : 1 ≤ M) {N : ℕ} {a b d : ℕ → ℤ}
 
 /-! ### The charging theorem for plays -/
 
-lemma DK_nonneg {A : Matrix (Fin r) (Fin r) ℤ} {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {s e : ℕ}
-    (h : Play A p j s e) (K : Finset (Fin r)) : 0 ≤ DK p j K s e :=
+lemma DK_nonneg {A : Matrix (ι) (ι) ℤ} {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e : ℕ}
+    (h : Play A p j s e) (K : Finset (ι)) : 0 ≤ DK p j K s e :=
   Finset.sum_nonneg fun i _ => Dn_nonneg h i
 
-lemma one_le_DK {A : Matrix (Fin r) (Fin r) ℤ} {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {s e : ℕ}
-    (h : Play A p j s e) {K : Finset (Fin r)} {i : Fin r} (hi : i ∈ K)
+lemma one_le_DK {A : Matrix (ι) (ι) ℤ} {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e : ℕ}
+    (h : Play A p j s e) {K : Finset (ι)} {i : ι} (hi : i ∈ K)
     (hfire : ∃ t, s ≤ t ∧ t < e ∧ j t = i) : 1 ≤ DK p j K s e := by
   obtain ⟨t, h1, h2, ht⟩ := hfire
   have hterm : p t (j t) ≤ Dn p j i s e := by
@@ -364,9 +366,9 @@ lemma one_le_DK {A : Matrix (Fin r) (Fin r) ℤ} {p : ℕ → Fin r → ℤ} {j 
 /-- **Charging theorem (round 9).** In a legal play on `[0, T)`, let `[s k, e k)`, `k < N`, be disjoint
 intervals in increasing order in each of which every node of the witness `K` fires, and suppose each
 carries at most `Bn` of fired value at nodes of `K`. If `M^(m+1)·Bn < (M+1)^m`, then `N ≤ 2m + 2`. -/
-theorem charge_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
-    {K : Finset (Fin r)} (hK : K.Nonempty) {v : Fin r → ℤ} {M : ℤ} (hM : 1 ≤ M)
-    (hW : Witness A K v M) {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+theorem charge_count {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {K : Finset (ι)} (hK : K.Nonempty) {v : ι → ℤ} {M : ℤ} (hM : 1 ≤ M)
+    (hW : Witness A K v M) {p : ℕ → ι → ℤ} {j : ℕ → ι} {T : ℕ} (hplay : Play A p j 0 T)
     {N : ℕ} {s e : ℕ → ℕ} (hse : ∀ k < N, s k ≤ e k) (hT : ∀ k < N, e k ≤ T)
     (hord : ∀ k, k + 1 < N → e k ≤ s (k + 1))
     (hall : ∀ k < N, ∀ i ∈ K, ∃ t, s k ≤ t ∧ t < e k ∧ j t = i)
@@ -396,9 +398,9 @@ theorem charge_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag 
 
 /-- Phases charged to one witness: if the phases `k ∈ S` (with `k + 1 < R`) all fire every node of `K`,
 there are at most `2m + 2` of them. -/
-lemma card_charged {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
-    {K : Finset (Fin r)} (hK : K.Nonempty) {v : Fin r → ℤ} {M : ℤ} (hM : 1 ≤ M)
-    (hW : Witness A K v M) {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+lemma card_charged {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {K : Finset (ι)} (hK : K.Nonempty) {v : ι → ℤ} {M : ℤ} (hM : 1 ≤ M)
+    (hW : Witness A K v M) {p : ℕ → ι → ℤ} {j : ℕ → ι} {T : ℕ} (hplay : Play A p j 0 T)
     {R : ℕ} {q : ℕ → ℕ} (hq : Monotone q) (hqT : q R ≤ T) {S : Finset ℕ}
     (hS : ∀ k ∈ S, k + 1 < R)
     (hfire : ∀ k ∈ S, ∀ i ∈ K, ∃ t, q k ≤ t ∧ t < q (k + 1) ∧ j t = i)
@@ -429,12 +431,12 @@ lemma card_charged {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : 
 but the last is charged to a witness `w k ∈ W`, all of whose nodes fire in that phase. All witnesses
 share the bound `M`, and each phase carries at most `Bn` of fired value at the nodes of any witness.
 If `M^(m+1)·Bn < (M+1)^m`, then `R ≤ |W|·(2m + 2) + 1`. -/
-theorem phase_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
-    {M : ℤ} (hM : 1 ≤ M) {W : Finset (Finset (Fin r))} (vW : Finset (Fin r) → Fin r → ℤ)
+theorem phase_count {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {M : ℤ} (hM : 1 ≤ M) {W : Finset (Finset (ι))} (vW : Finset (ι) → ι → ℤ)
     (hWit : ∀ K ∈ W, K.Nonempty ∧ Witness A K (vW K) M)
-    {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+    {p : ℕ → ι → ℤ} {j : ℕ → ι} {T : ℕ} (hplay : Play A p j 0 T)
     {R : ℕ} {q : ℕ → ℕ} (hq : Monotone q) (hqT : q R ≤ T)
-    (w : ℕ → Finset (Fin r)) (hw : ∀ k, k + 1 < R → w k ∈ W)
+    (w : ℕ → Finset (ι)) (hw : ∀ k, k + 1 < R → w k ∈ W)
     (hfire : ∀ k, k + 1 < R → ∀ i ∈ w k, ∃ t, q k ≤ t ∧ t < q (k + 1) ∧ j t = i)
     {Bn : ℤ} (hB : ∀ k, k + 1 < R → ∀ K ∈ W, DK p j K (q k) (q (k + 1)) ≤ Bn)
     {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) :
@@ -459,13 +461,13 @@ theorem phase_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag :
 
 /-- **Step count.** If moreover every phase has at most `P` steps (`q (k+1) ≤ q k + P`), `q 0 = 0` and
 `q R = T`, then the play has at most `(|W|·(2m + 2) + 1)·P` steps. -/
-theorem step_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
-    {M : ℤ} (hM : 1 ≤ M) {W : Finset (Finset (Fin r))} (vW : Finset (Fin r) → Fin r → ℤ)
+theorem step_count {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {M : ℤ} (hM : 1 ≤ M) {W : Finset (Finset (ι))} (vW : Finset (ι) → ι → ℤ)
     (hWit : ∀ K ∈ W, K.Nonempty ∧ Witness A K (vW K) M)
-    {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+    {p : ℕ → ι → ℤ} {j : ℕ → ι} {T : ℕ} (hplay : Play A p j 0 T)
     {R : ℕ} {q : ℕ → ℕ} (hq : Monotone q) (hq0 : q 0 = 0) (hqT : q R = T)
     {P : ℕ} (hP : ∀ k < R, q (k + 1) ≤ q k + P)
-    (w : ℕ → Finset (Fin r)) (hw : ∀ k, k + 1 < R → w k ∈ W)
+    (w : ℕ → Finset (ι)) (hw : ∀ k, k + 1 < R → w k ∈ W)
     (hfire : ∀ k, k + 1 < R → ∀ i ∈ w k, ∃ t, q k ≤ t ∧ t < q (k + 1) ∧ j t = i)
     {Bn : ℤ} (hB : ∀ k, k + 1 < R → ∀ K ∈ W, DK p j K (q k) (q (k + 1)) ≤ Bn)
     {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) :
