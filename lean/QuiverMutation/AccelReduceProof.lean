@@ -294,6 +294,155 @@ lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : 
         · rw [h4, hR1, PRun.sel_snoc, if_neg hns]; rfl
         · rw [hval]; exact h6
 
+/-! ### The main loop -/
+
+variable (S y Γ0) in
+/-- **The specification of the affine macro**: on a PSD set `P`, it returns the end state of a legal play
+inside `P` that stops at its first T-position or when `P` is exhausted. -/
+def AffSpec (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) : Prop :=
+  ∀ (Γ : St B φ) (P : Finset (Fin n)), P ⊆ S → SameS (S := S) (Γ0 := Γ0) Γ →
+    UGStrategy.PSDon (gram Γ0 S) (P.subtype (· ∈ S)) →
+    ∃ (L : ℕ) (G : ℕ → St B φ) (σs : ℕ → Fin n), G 0 = Γ ∧ (G L).1 = (affM Γ.1 P).val ∧
+      (∀ t < L, ¬ TPos B φ S y (G t) ∧ σs t ∈ P ∧ 0 < posR B (G t).1 y (σs t) ∧
+        (G (t + 1)).1 = fireAt B (G t).1 y (σs t)) ∧
+      (TPos B φ S y (G L) ∨ ∀ σ ∈ P, posR B (G L).1 y σ ≤ 0)
+
+lemma subtype_insert' {i : Fin n} (hi : i ∈ S) (P : Finset (Fin n)) :
+    (insert i P).subtype (· ∈ S) = insert ⟨i, hi⟩ (P.subtype (· ∈ S)) := by
+  ext ⟨τ, hτ⟩
+  simp [Finset.mem_subtype, Finset.mem_insert, Subtype.ext_iff]
+
+lemma psd_iff (hA : UGFinite.GCM (gram Γ0 S)) {Γ : St B φ} (hsame : SameS (S := S) (Γ0 := Γ0) Γ)
+    {i : Fin n} (hi : i ∈ S) (P : Finset (Fin n)) :
+    UGTest.psdTest (gramR B Γ.1 S) ((insert i P).subtype (· ∈ S)) = true ↔
+      UGStrategy.PSDon (gram Γ0 S) (insert ⟨i, hi⟩ (P.subtype (· ∈ S))) := by
+  have hg : gramR B Γ.1 S = gram Γ0 S := by
+    funext σ τ; simp only [gramR, gram, hsame σ σ.2, hsame τ τ.2]
+  rw [hg, subtype_insert' hi]
+  exact UGTest.psdTest_iff hA _
+
+/-- **The main loop of REDUCE.** If the budget runs out, some partial run has at least `R.sel + b`
+selections. If it returns `(Γ', k')`, some run ends at the T-position `Γ'` with `k' − k` new selections. -/
+theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
+    (hA : UGFinite.GCM (gram Γ0 S))
+    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM) :
+    ∀ (b : ℕ) (R : PRun S y Γ0) (P : Finset (Fin n)) (k : ℕ), P ⊆ S →
+      R.PP R.L = P.subtype (· ∈ S) → R.mm R.L = decide P.Nonempty →
+      SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
+      (TPos B φ S y (R.G R.L) ∨ ∀ σ ∈ P, posR B (R.G R.L).1 y σ ≤ 0) →
+      ((reduceC O B affM S y b P (R.G R.L).1 k).val = none → ∃ R' : PRun S y Γ0, R.sel + b ≤ R'.sel) ∧
+      (∀ Γ' k', (reduceC O B affM S y b P (R.G R.L).1 k).val = some (Γ', k') →
+        ∃ R' : PRun S y Γ0, (R'.G R'.L).1 = Γ' ∧ TPos B φ S y (R'.G R'.L) ∧ R'.sel + k = R.sel + k') := by
+  have hSc := isCartanLike_cartan hB
+  intro b
+  induction b with
+  | zero =>
+    intro R P k _ _ _ _ _
+    exact ⟨fun _ => ⟨R, by simp⟩, fun Γ' k' h => by simp [reduceC] at h⟩
+  | succ b ih =>
+    intro R P k hPS hPP hmm hsame hend
+    have htp := val_tposC O S y (R.G R.L)
+    by_cases hT : TPos B φ S y (R.G R.L)
+    · have ht : (tposC O B S y (R.G R.L).1).val = true := htp.2 hT
+      have hval : (reduceC O B affM S y (b + 1) P (R.G R.L).1 k).val = some ((R.G R.L).1, k) := by
+        simp [reduceC, Costed.val_bind, ht]
+      rw [hval]
+      refine ⟨fun h => by simp at h, fun Γ' k' h => ?_⟩
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨R, rfl, hT, rfl⟩
+    have ht : (tposC O B S y (R.G R.L).1).val = false := by
+      rcases h : (tposC O B S y (R.G R.L).1).val with _ | _
+      · rfl
+      · exact absurd (htp.1 h) hT
+    have hexh := hend.resolve_left hT
+    -- the selection
+    rcases hs : selC B S y (R.G R.L).1 with _ | i
+    · exact absurd (Or.inl (selC_none hs)) hT
+    obtain ⟨hiS, hp⟩ := selC_some hs
+    obtain ⟨Γ1, hΓ1, -⟩ := fire_st hB hgen (R.G R.L) hyS hiS hT hp
+    have hsel : UGStrategy.isSel (cfgOf (R.G R.L) S y (R.PP R.L) (R.mm R.L)) := by
+      unfold UGStrategy.isSel
+      rintro ⟨hm, j, hj, hjp⟩
+      have hj' : j ∈ R.PP R.L := hj
+      rw [hPP, Finset.mem_subtype] at hj'
+      exact absurd (hexh j hj') (not_le.2 hjp)
+    have hsame1 : SameS (S := S) (Γ0 := Γ0) Γ1 := sameS_fireAt hyS hsame hΓ1
+    by_cases hpsd : UGTest.psdTest (gramR B (R.G R.L).1 S) ((insert i P).subtype (· ∈ S)) = true
+    · -- selection into a PSD set, then the block
+      have hpsd' := (psd_iff hA hsame hiS P).1 hpsd
+      have hst := step_of_fire hSc hyS hsame hiS hT hp hΓ1 (P := R.PP R.L)
+        (P' := insert ⟨i, hiS⟩ (R.PP R.L)) (m := R.mm R.L) (m' := true)
+        (fun _ => ⟨fun _ => ⟨rfl, rfl⟩, fun h => absurd (by rw [hPP]; exact hpsd') h⟩)
+        (fun h => absurd hsel h)
+      set R1 := R.snoc Γ1 ⟨i, hiS⟩ _ true hst hΓ1 with hR1
+      have hR1G : R1.G R1.L = Γ1 := by simp [hR1]
+      have hR1P : R1.PP R1.L = (insert i P).subtype (· ∈ S) := by
+        simp [hR1, hPP, subtype_insert' hiS]
+      have hR1sel : R1.sel = R.sel + 1 := by rw [hR1, PRun.sel_snoc, if_pos hsel]
+      have hP'S : insert i P ⊆ S := Finset.insert_subset hiS hPS
+      obtain ⟨R2, h21, h22, h23, h24, h25, h26⟩ := simBlock_spec O hB hgen hyS (insert i P) hP'S
+        ((S.card + 1) ^ 3 + 1) R1 hR1P (by simp [hR1]) (by rw [hR1G]; exact hsame1)
+      set r := (simBlock O B S (insert i P) y ((S.card + 1) ^ 3 + 1) (R1.G R1.L).1).val with hr
+      -- the end of the block (simulated, or finished by the affine macro)
+      obtain ⟨R3, hG3, hP3, hm3, hsel3, hsame3, hend3⟩ : ∃ R3 : PRun S y Γ0,
+          (R3.G R3.L).1 = (if r.2 then (pure r.1 : Costed (Fin n → Vec n)) else affM r.1 (insert i P)).val ∧
+          R3.PP R3.L = (insert i P).subtype (· ∈ S) ∧ R3.mm R3.L = true ∧ R3.sel = R2.sel ∧
+          SameS (S := S) (Γ0 := Γ0) (R3.G R3.L) ∧
+          (TPos B φ S y (R3.G R3.L) ∨ ∀ σ ∈ insert i P, posR B (R3.G R3.L).1 y σ ≤ 0) := by
+        by_cases hfin : r.2 = true
+        · refine ⟨R2, ?_, h22, h23, rfl, h25, h26 hfin⟩
+          rw [if_pos hfin]; exact h21
+        · have hpsdP : UGStrategy.PSDon (gram Γ0 S) ((insert i P).subtype (· ∈ S)) := by
+            rw [subtype_insert' hiS]; exact hpsd'
+          obtain ⟨L', G', σs, hG0', hGL', hplay, hendA⟩ := hAff (R2.G R2.L) (insert i P) hP'S h25 hpsdP
+          obtain ⟨R3, h31, h32, h33, h34, h35⟩ := append_block hSc hyS (insert i P) hP'S L' R2 G' σs
+            h22 h23 h25 hG0' hplay
+          refine ⟨R3, ?_, h32, h33, h34, h35, ?_⟩
+          · rw [if_neg hfin, h31, hGL', h21]
+          · rw [h31]; exact hendA
+      have hr' : r = (simBlock O B S (insert i P) y ((S.card + 1) ^ 3 + 1)
+          (fireAt B (R.G R.L).1 y i)).val := by rw [hr, hR1G, hΓ1]
+      have hval : (reduceC O B affM S y (b + 1) P (R.G R.L).1 k).val =
+          (reduceC O B affM S y b (insert i P) (R3.G R3.L).1 (k + 1)).val := by
+        rw [hG3, hr']
+        simp only [reduceC, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false, if_pos hpsd]
+        by_cases hc : (simBlock O B S (insert i P) y ((S.card + 1) ^ 3 + 1)
+            (fireAt B (R.G R.L).1 y i)).val.2 = true
+        · simp [hc, Costed.val_bind]
+        · simp [hc, Costed.val_bind]
+      obtain ⟨hnone, hsome⟩ := ih R3 (insert i P) (k + 1) hP'S hP3
+        (by rw [hm3]; simp) hsame3 hend3
+      rw [hval]
+      refine ⟨fun h => ?_, fun Γ' k' h => ?_⟩
+      · obtain ⟨R', hR'⟩ := hnone h
+        exact ⟨R', by rw [hsel3, h24, hR1sel] at hR'; omega⟩
+      · obtain ⟨R', h1, h2, h3⟩ := hsome Γ' k' h
+        exact ⟨R', h1, h2, by rw [hsel3, h24, hR1sel] at h3; omega⟩
+    · -- a reset
+      have hnpsd : ¬ UGStrategy.PSDon (gram Γ0 S) (insert ⟨i, hiS⟩ (P.subtype (· ∈ S))) :=
+        fun h => hpsd ((psd_iff hA hsame hiS P).2 h)
+      have hst := step_of_fire hSc hyS hsame hiS hT hp hΓ1 (P := R.PP R.L) (P' := ∅)
+        (m := R.mm R.L) (m' := false)
+        (fun _ => ⟨fun h => absurd (by rw [hPP] at h; exact h) hnpsd, fun _ => ⟨rfl, rfl⟩⟩)
+        (fun h => absurd hsel h)
+      set R1 := R.snoc Γ1 ⟨i, hiS⟩ ∅ false hst hΓ1 with hR1
+      have hR1G : R1.G R1.L = Γ1 := by simp [hR1]
+      have hR1sel : R1.sel = R.sel + 1 := by rw [hR1, PRun.sel_snoc, if_pos hsel]
+      have hval : (reduceC O B affM S y (b + 1) P (R.G R.L).1 k).val =
+          (reduceC O B affM S y b ∅ (R1.G R1.L).1 (k + 1)).val := by
+        simp only [reduceC, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false]
+        rw [if_neg hpsd, hR1G, hΓ1]
+      obtain ⟨hnone, hsome⟩ := ih R1 ∅ (k + 1) (Finset.empty_subset _)
+        (by simp only [hR1, PRun.snoc_L, PRun.snoc_PP_end]; ext x; simp [Finset.mem_subtype])
+        (by simp [hR1]) (by rw [hR1G]; exact hsame1) (Or.inr fun σ hσ => absurd hσ (Finset.notMem_empty σ))
+      rw [hval]
+      refine ⟨fun h => ?_, fun Γ' k' h => ?_⟩
+      · obtain ⟨R', hR'⟩ := hnone h
+        exact ⟨R', by rw [hR1sel] at hR'; omega⟩
+      · obtain ⟨R', h1, h2, h3⟩ := hsome Γ' k' h
+        exact ⟨R', h1, h2, by rw [hR1sel] at h3; omega⟩
+
 end Accel
 
 end QuiverMutation
