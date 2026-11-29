@@ -2,6 +2,7 @@ import QuiverMutation.ListPoly
 import QuiverMutation.ExactRoot
 import QuiverMutation.ExactSearch
 import QuiverMutation.ExactSign
+import QuiverMutation.Functional
 
 /-!
 # The concrete exact oracle, part 1: bracketing `t = ρ^{1/q}`
@@ -146,6 +147,82 @@ theorem sign_oracle_bd (q : ℕ) (hq : 0 < q) (c : Matrix (Fin n) (Fin n) ℤ) {
     have : (G.natDegree : ℝ) * (norm1 G * S ^ G.natDegree) ≤ D * X :=
       mul_le_mul hD hX (by positivity) (hD0.trans hD)
     nlinarith
+
+/-! ### The descent functional and its query polynomials -/
+
+/-- The descent functional from the adjugate data `B_k`, row `r`, at `t`:
+`ψ(e_a) = Σ_k (B_k)_{ra} (t^{qk+j} + t^{-(qk+j)})`. -/
+noncomputable def psiF (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (t : ℝ) : Fin n → ℝ :=
+  fun a => ∑ k ∈ Finset.range Bs.length,
+    ((Bs.getD k 0) r a : ℝ) * (t ^ (q * k + j) + (t ^ (q * k + j))⁻¹)
+
+/-- The integer weight `w_k = Σ_a v_a (B_k)_{ra}`. -/
+def wt (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (v : Fin n → ℤ) (k : ℕ) : ℤ :=
+  ∑ a, v a * (Bs.getD k 0) r a
+
+/-- The monomial `c X^e`. -/
+def mono (e : ℕ) (c : ℤ) : List ℤ := List.replicate e 0 ++ [c]
+
+lemma eval_mono {S : Type*} [CommRing S] [Algebra ℤ S] (x : S) (c : ℤ) :
+    ∀ e : ℕ, LP.eval x (mono e c) = algebraMap ℤ S c * x ^ e
+  | 0 => by simp [mono, LP.eval]
+  | e + 1 => by
+    have := eval_mono x c e
+    simp only [mono, List.replicate_succ, List.cons_append] at this ⊢
+    simp only [LP.eval, map_zero, zero_add] at this ⊢
+    rw [this]; ring
+
+lemma eval_add {S : Type*} [CommRing S] [Algebra ℤ S] (x : S) (l m : List ℤ) :
+    LP.eval x (LP.add l m) = LP.eval x l + LP.eval x m := by
+  rw [LP.eval_eq, LP.eval_eq, LP.eval_eq, LP.toPoly_add, map_add]
+
+/-- Sums of lists. -/
+def sumL (F : ℕ → List ℤ) : ℕ → List ℤ
+  | 0 => []
+  | m + 1 => LP.add (F m) (sumL F m)
+
+lemma eval_sumL {S : Type*} [CommRing S] [Algebra ℤ S] (x : S) (F : ℕ → List ℤ) :
+    ∀ m, LP.eval x (sumL F m) = ∑ k ∈ Finset.range m, LP.eval x (F k)
+  | 0 => by simp [sumL, LP.eval]
+  | m + 1 => by rw [sumL, eval_add, eval_sumL x F m, Finset.sum_range_succ, add_comm]
+
+/-- The exponent shift `N = q (len − 1) + j`. -/
+def Nsh (len q j : ℕ) : ℕ := q * (len - 1) + j
+
+/-- **The query polynomial** `G_v = Σ_k w_k (X^{N + qk + j} + X^{N − (qk + j)})`, with `G_v(t) = t^N ψ(v)`. -/
+def Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (v : Fin n → ℤ) : List ℤ :=
+  sumL (fun k => LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs r v k))
+    (mono (Nsh Bs.length q j - (q * k + j)) (wt Bs r v k))) Bs.length
+
+lemma eval_Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (v : Fin n → ℤ) {t : ℝ}
+    (ht : 0 < t) : LP.eval t (Gv Bs r q j v) = t ^ Nsh Bs.length q j * ev (psiF Bs r q j t) v := by
+  unfold Gv
+  rw [eval_sumL]
+  have hterm : ∀ k ∈ Finset.range Bs.length,
+      LP.eval t (LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs r v k))
+        (mono (Nsh Bs.length q j - (q * k + j)) (wt Bs r v k))) =
+      t ^ Nsh Bs.length q j * ((wt Bs r v k : ℝ) * (t ^ (q * k + j) + (t ^ (q * k + j))⁻¹)) := by
+    intro k hk
+    simp only [Finset.mem_range] at hk
+    have hle : q * k + j ≤ Nsh Bs.length q j := by
+      unfold Nsh; have : k ≤ Bs.length - 1 := by omega
+      nlinarith
+    rw [eval_add, eval_mono, eval_mono]
+    have htp : t ^ (q * k + j) ≠ 0 := pow_ne_zero _ ht.ne'
+    have e1 : t ^ (Nsh Bs.length q j - (q * k + j)) = t ^ Nsh Bs.length q j * (t ^ (q * k + j))⁻¹ := by
+      rw [eq_mul_inv_iff_mul_eq₀ htp, ← pow_add, Nat.sub_add_cancel hle]
+    rw [pow_add, e1]
+    simp only [algebraMap_int_eq, eq_intCast]
+    ring
+  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  congr 1
+  unfold ev psiF wt
+  simp only [Finset.sum_mul, Finset.mul_sum]
+  push_cast
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Finset.sum_mul]
+  exact Finset.sum_congr rfl fun a _ => by ring
 
 end Exact
 
