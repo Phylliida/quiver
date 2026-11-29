@@ -499,3 +499,8 @@ journal before tool calls; commit only specific files.
 - Resuming UGStrategy.lean: apply phase_count at reset times (see handoff above).
 - 03:41:13 reset_count/sel_count/block_count compile, std axioms. Now: ug_strategy (explicit m, W from hPat, |W|<=(n+1)^d).
 - 03:42:14 ug_strategy PROVED (std axioms), hyp = pattern lemma (d=16,M=231). Next: root imports, then pattern lemma plan.
+- 03:50:53 Spawned Opus helper: UGPattern.lean per docs/lean-ug/PATTERN-PLAN.md (d=10, M=231). Me: ACCEL-R -> UG bridge design.
+- 03:54:05 Bridge design: new AccelUG.lean; MacroUG = play inside PSD subset to first T-pos/exhaustion; sysUG; red via UG strategy segments; accel_exists_ug; poly count. Current accel_exists counts whole reductions as 1 (U=1) — not a complexity statement.
+- 03:58:17 AccelUG part1 (defs, call_map, group_steps) compiles. Writing red_ug.
+- 03:59:42 red_ug PROVED (std axioms). Next: accel_exists_ug + accel_run_ug.
+- 04:01:53 AccelUG DONE: red_ug, accel_exists_ug, accel_run_ug (std axioms), hyp = pattern lemma for Gram matrices. Committing.
