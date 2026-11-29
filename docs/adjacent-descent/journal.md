@@ -687,3 +687,5 @@ journal before tool calls; commit only specific files.
   capped doubling m-search inside. Remaining after: components reduction, UNIT branch (BGZ/Seven).
 - Helper done: decidePW sound + complete (std axioms); cost poly except checker's real-root descent (exponential:
   value-linear). Open: poly real-root test, costed SELECT, UNIT branch, components assembly.
+- Wrote docs/adjacent-descent/PROVER-PROMPT-REALROOT.md (poly-time real-root test for acyclic quivers) for the
+  user's prover runs. Status: decidePW sound+complete; open: poly real-root test, costed SELECT, components, UNIT.
