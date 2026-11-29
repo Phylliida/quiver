@@ -241,3 +241,9 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
   `affMacro_affSpec` (`AffSpec` at `cartan B`). `accelC` passes `affM (I.erase y) y` to `reduceC`.
   `AccelAffine.accel_input_affine` plugs the macro in; its only remaining hypothesis is the macro's frame change
   (helper working on it).
+* **Grid done (2026-11-29, `Grid.lean`):** `exists_good_grid`.
+  * With `t^{2n+1} = ρ`, i.e. `q = 2n+1`, and any `A > 0`, some `j ≤ 2n` makes `u_j = A/t^{2j}` `δ`-good, with
+    `δ = log ρ/(2(2n+1))`.
+  * Proof: Lemma `goods` and `tu(m,i) = ρ^{2m} tu(0,i)`.
+  * With `psiF_phiU`, this gives `hgood` and `hψ` of `accel_input_good` at one of `4·(2n+1)` (sign, grid)
+    choices.

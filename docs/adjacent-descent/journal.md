@@ -639,3 +639,4 @@ journal before tool calls; commit only specific files.
 - Commit 8fc45e7 (affM S y interface + AccelAffine). NOW: `PsiLink.lean`: adjugate_conj, conj_rank_one_apply,
   adj_coxeter_inv (ρ⁻¹ adjugate rank one along ℓ⁻ via ρ⁻¹I−Φ = (−ρ⁻¹Φ)(ρI−Φ⁻¹)), psiF_phiU (σψ_j = t^j κ φ_{A/t^{2j}}∘L).
 - DONE: PsiLink.psiF_phiU (σψ_j = t^j κ φ_{A/t^{2j}}∘L for one of 4 sign choices). Builds, std axioms.
+- DONE: Grid.exists_good_grid (q = 2n+1, some j ≤ 2n is δ-good, δ = log ρ/(2(2n+1))). Builds, std axioms.
