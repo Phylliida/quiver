@@ -711,3 +711,5 @@ journal before tool calls; commit only specific files.
 - Commit dfc82b1 (UnitSource). NOW: UnitUnique.lean — (A) wsum_even_of_chordless (adapt wsum_eta_cwTgt),
   (B) coboundary mod 2 via BFS walks, (C) admissible companions unique up to ±1 diagonal congruence.
 - DONE: UnitUnique (wsum_even_of_chordless, coboundary_mod2, admissible_unique). Std axioms. Not in root yet.
+- Commit 7b86351 (UnitUnique). NOW: UnitSourceGame.lean (mixed_play_count via N/N_fire/N_le; source_game_count ≤ n³).
+- DONE: UnitSourceGame (mixed_play_count, source_game_count ≤ n³). Std axioms. Not in root yet.
