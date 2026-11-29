@@ -696,3 +696,8 @@ journal before tool calls; commit only specific files.
 - prover-logs-13: poly real-root test (phases with relative-pairing selection T, folds on PSD components, log
   potential). Checked; classification-free gap via pattern_lemma. Recorded R14 in PROVER-INSIGHTS. Next: helper.
 - Started Opus helper on the poly real-root test (RootTest.lean, notes ROOTTEST-LEAN-NOTES.md) → checkC', decidePW'.
+- UNIT: Seven's admissibility is derivable from Lean's thmP (seed order ∈ Λ) + seedOrder Gram identity (positive
+  Gram entries = backward arrows = nonzero eta terms; wind parity). No prover prompt needed for it. Writing
+  UnitAdmissible.lean (cGram, Admissible, cGram_admissible). Root-test helper still running (1 helper limit).
+- DONE: UnitAdmissible.cGram_admissible (Seven's admissibility from thmP + seedOrder). Not yet in root imports
+  (helper may be editing QuiverMutation.lean); register after the helper finishes.
