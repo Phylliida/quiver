@@ -446,3 +446,5 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - Wrote 3 self-contained prover prompts: FINITE-AFFINE, RATIONAL, AFFINE-MACRO.
 - Lean: starting UGFinitePlay.lean (sign-coherence, pairing in {-1,0,1}, card<= (s+1)^3 via rank, count drops by 1 per firing).
 - UGFinitePlay.lean: play_length (<= (s+1)^3), card_le, sign_coherent, N_fire proved; standard axioms.
+- Lean next: explicit integral witness vectors on round-10 patterns (monotone under extra edges) to avoid LP/Perron; computing them.
+- Witness vectors for all round-10 patterns found (max 231 -> M=231); saved docs/lean-ug/. Plan updated: remaining = structural pattern lemma (graph theory).

@@ -34,3 +34,18 @@ Goal (user, 2026-11-28): everything proved in Lean with only `propext`, `Classic
   norm-2 vectors (no root systems; only `x ≠ 0 → xᵀAx > 0` on integer vectors is needed).
 Plan: formalize item 2 first (cleanest), then the graph lemma of item 1, then the charging vectors (LP vertex,
 or `v = ±adj(A_K)·1` if `A_K⁻¹ ≤ 0` can be shown).
+
+## Progress 2026-11-28 (night)
+* `UGFinitePlay.lean`: **item 2 done** (`play_length`: at most `(s+1)³` firings; standard axioms only).
+* **Witness vectors without LP/Perron.** The inequality `Σ_{i∈K} v_i a_ij ≤ −1` (with `v ≥ 0`) survives adding
+  edges or heavier weights. So it suffices to give explicit integral vectors on the *patterns* that the round-10
+  case analysis produces. All patterns have one, verified exactly, with **largest entry 231** (so `M = 231`):
+  pair of weight `≥ 3`; weight-2 pair plus a pendant; `C_g` plus a pendant (`g = 3..8`); `K_{1,5}`; `K_{1,4}` plus
+  a pendant at a leaf; the trees `T(1,2,6)`, `T(1,3,4)`, `T(2,2,3)`; `D̃_{d+4}` plus a pendant (`d = 1..9`, at a
+  leaf or an interior path vertex). Data: `docs/lean-ug/witvecs.json` (script `witvec2.py`).
+  (In the one-branch-vertex case, a non-PSD `T(a,b,c)` contains `T(1,2,6)`, `T(1,3,4)` or `T(2,2,3)`, by the
+  inequality `Σ 1/(arm+1) < 1`; the PSD ones get explicit `u > 0` with `Au ≥ 0`.)
+* **Remaining for item 1:** the structural lemma "a connected non-PSD GCM contains one of the patterns (as a
+  subgraph with weights at least the pattern's)". It is elementary graph theory (shortest cycles, trees,
+  branch vertices, arm lengths), likely to be done via Mathlib's `SimpleGraph`, and it is the largest piece
+  left in UG.
