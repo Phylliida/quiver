@@ -126,9 +126,22 @@ Together these give about `n¹³X²` macro-steps for ACCEL-R. This is the bound 
 `λ = (1, 1, 16^L)` on the simple roots, and `φ = λ∘w⁻¹`.
 * Normalizing the first two positions by the rank-2 descent gives `S = {we₁, we₂}`. This can happen inside
   ACCEL-R's own thick steps. Then `y = e₃` is the top vector.
-* Reducing `y` modulo `S` is forced: at each step the only positive pairing undoes the last reflection. It
-  takes exactly `L` firings, and no affine jump is possible.
-* The whole reduction lowers `Ψ` by less than `4^{−L}`, while `X ≈ 4L`.
+* **The forced reduction.** Work in `w⁻¹`-coordinates, so `S` becomes `{e₁, e₂}`. Let `i₁, i₂, …` be the
+  alternating letters, put `v₀ = e₃` and `v_k = s_{i_k}v_{k−1}`. Then `y` sits at `v_L`.
+  * **Pairings.** `v_k` pairs to `a_k > 0` with `e_{i_k}` and to `−a_{k+1} < 0` with the other node, where
+    `a₁ = 1`, `a₂ = 4` and `a_{k+1} = 3a_k − a_{k−1}`. For example `v₁ = e₃ + e_{i₁}` has pairings `1` and
+    `−4`.
+  * **Each step.** At `v_k` the only positive pairing is `a_k`, and firing it gives `v_{k−1}`. The firing is
+    allowed, since `h(v_{k−1}) ≥ 16^L`. The position is not a T-position, since `a_k·h(e_{i_k}) = a_k < 4^L`.
+  * **No jump.** No affine macro-firing exists: the two-node Gram determinant is `4 − 9 = −5`.
+  * So the reduction is exactly `L` firings, ending at `v₀` with both pairings `−1`.
+* **Bookkeeping.**
+  * `h(v_L) = 16^L + Σ_{k≤L} a_k`, with `Σ a_k < 4^L`.
+  * The two other starting heights are `< 4^L`, and `h_min = 1`. So `4L ≤ X < 4L + 1`.
+  * The reduction lowers `Ψ` by `log₂(1 + Σ a_k/16^L) < 4^{−L}/ln 2`.
+* **Inside ACCEL-R.** For `16^L` large, the pair at positions 1, 2 has thick Euclidean macro-moves until it
+  reaches `S`, and every pair involving `e₃` stays thin. So this forced reduction is the first episode of
+  ACCEL-R.
 
 So no bound of the form "each reduction costs `O(1 + its own drop in Ψ)`" holds. A linear bound must use credit
 from earlier steps: here the earlier rank-2 thick steps did the dihedral word that the reduction undoes on `y`.
@@ -140,11 +153,17 @@ from earlier steps: here the earlier rank-2 thick steps did the dihedral word th
 * **Firing** of position `i` at position `j`, with pairing `p`: update `b_j ← b_j + p·b_i`. This leaves `F`
   unchanged and lowers `𝓛` by `n·log₂(h_i/(h_i − p·h_j)) + log₂(1 + p·b_i/b_j)`.
 * **The other macro-steps never raise `𝓛`.**
-  * Euclidean step without sign flip: the same update.
-  * Euclidean step with sign flip: `F` grows by at most the factor `1/t ≤ 2`, where `t = h_i′/h_i`, which is
-    paid for by `nΨ`.
-  * Affine macro-firing: the aggregated update.
-  * Dihedral compression: weights unchanged.
+  * **Euclidean step without sign flip** (`γ_i ↦ γ_i − αγ_j` with `h_i − αh_j > 0`): use the firing update
+    `b_j ← b_j + α·b_i`. Then `F` is unchanged.
+  * **Euclidean step with sign flip** (`γ_i ↦ αγ_j − γ_i`, new height `h_i′ = αh_j − h_i > 0`): use the same
+    update. Then `F′ = F + 2b_i h_i′`, and with `t = h_i′/h_i ≤ 1/2` (by (F2)) we get
+    `F′/F ≤ 1 + 2t ≤ 1/t`.
+    * So `n·log₂F` rises by at most `n·log₂(1/t)`, which is exactly the drop of `nΨ`.
+    * `−Σ log₂ b_i` does not rise.
+  * **Affine macro-firing** of `y = γ_i` over `J`: for each `j ∈ J`, add `b_i·c_j` to `b_j`, where `c_j` is the
+    coefficient of `γ_j` in `γ_i − γ_i′` (the total value fired at `j`). Then `F` is unchanged.
+  * **Dihedral compression:** weights unchanged. Both new heights are below both old heights, so neither `F`
+    nor `Ψ` rises.
 * **Consequence.** Over the whole descent, at most `n²(n+1)X` firings satisfy `p·b_i/b_j ≥ 1/n` or
   `p·h_j/h_i ≥ 1/n²`.
 
