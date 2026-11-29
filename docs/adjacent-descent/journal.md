@@ -434,3 +434,4 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 ## 2026-11-28 night — drafting three prover prompts (user request)
 Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG without rank<=10 hyperbolic classification, (3) lighter affine macro. Reading STOPPING-CONDITION.md, PROVER-PROMPT-UG.md, prover-logs-8 first. Output: docs/adjacent-descent/PROVER-PROMPT-{FINITE,UG-ELEM,AFFINE}.md.
 - UGCharge.lean: card_charged, phase_count, step_count proved. Remaining for full UG: witness vectors (|K|<=10 + bound M), finite-play bound (|Phi+|), concrete strategy. Checking Mathlib for Dynkin/Smith classification.
+- Audit: certificate size general n OK (argument of Thm rank4 is n-independent; m may be exponential, repeated squaring keeps poly bits). Surface uniqueness: needed only for the 4 acyclic classes; FST cite still to pin down. Wrote docs/LEAN-UG-PLAN.md.
