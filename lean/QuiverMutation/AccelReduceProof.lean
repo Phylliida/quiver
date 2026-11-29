@@ -155,6 +155,92 @@ lemma PRun.sel_snoc (R : PRun S y Γ0) (Γ' : St B φ) (i : S) (P' : Finset S) (
   · rw [Finset.card_insert_of_notMem (by simp)]
   · rfl
 
+/-! ### Steps of the strategy from firings -/
+
+/-- The vectors of `S` agree with those of `Γ₀`. -/
+def SameS (Γ : St B φ) : Prop := ∀ σ ∈ S, Γ.1 σ = Γ0.1 σ
+
+lemma sameS_fireAt {Γ Γ' : St B φ} (hyS : y ∉ S) (h : SameS (S := S) (Γ0 := Γ0) Γ) {σ : Fin n}
+    (hfi : Γ'.1 = fireAt B Γ.1 y σ) : SameS (S := S) (Γ0 := Γ0) Γ' := by
+  intro τ hτ
+  have hτy : τ ≠ y := fun e => hyS (e ▸ hτ)
+  rw [hfi, fireAt, Function.update_of_ne hτy]; exact h τ hτ
+
+lemma tpos_iff {Γ : St B φ} (h : SameS (S := S) (Γ0 := Γ0) Γ) (P : Finset S) (m : Bool) :
+    TPos B φ S y Γ ↔ UGStrategy.TPos (hgt Γ0 S) (cfgOf Γ S y P m).p (cfgOf Γ S y P m).h := by
+  have hα : ∀ σ : S, hgt Γ0 S σ = ev φ (Γ.1 σ) := fun σ => by simp only [hgt, h σ σ.2]
+  unfold TPos UGStrategy.TPos
+  constructor
+  · rintro (h1 | ⟨σ, hσ, h1, h2⟩)
+    · exact Or.inl fun σ => h1 σ σ.2
+    · exact Or.inr ⟨⟨σ, hσ⟩, h1, by rw [hα]; exact h2⟩
+  · rintro (h1 | ⟨σ, h1, h2⟩)
+    · exact Or.inl fun σ hσ => h1 ⟨σ, hσ⟩
+    · refine Or.inr ⟨σ, σ.2, h1, ?_⟩
+      rw [hα] at h2; exact h2
+
+/-- **A legal firing is a step of the strategy**, given the bookkeeping of the set and the mode. -/
+lemma step_of_fire {Γ Γ' : St B φ} (hSc : IsCartanLike (cartan B)) (hyS : y ∉ S)
+    (hsame : SameS (S := S) (Γ0 := Γ0) Γ) {σ : Fin n} (hσ : σ ∈ S) (hT : ¬ TPos B φ S y Γ)
+    (hp : 0 < posR B Γ.1 y σ) (hfi : Γ'.1 = fireAt B Γ.1 y σ) {P P' : Finset S} {m m' : Bool}
+    (hsel : UGStrategy.isSel (cfgOf Γ S y P m) →
+      (UGStrategy.PSDon (gram Γ0 S) (insert ⟨σ, hσ⟩ P) → P' = insert ⟨σ, hσ⟩ P ∧ m' = true) ∧
+      (¬ UGStrategy.PSDon (gram Γ0 S) (insert ⟨σ, hσ⟩ P) → P' = ∅ ∧ m' = false))
+    (hmac : ¬ UGStrategy.isSel (cfgOf Γ S y P m) → ⟨σ, hσ⟩ ∈ P ∧ P' = P ∧ m' = true) :
+    UGRel.Step (gram Γ0 S) (hgt Γ0 S) (cfgOf Γ S y P m) ⟨σ, hσ⟩ (cfgOf Γ' S y P' m') := by
+  have hσy : ∀ τ : S, (τ : Fin n) ≠ y := fun τ e => hyS (e ▸ τ.2)
+  refine ⟨fun h => hT ((tpos_iff hsame P m).2 h), hp, ?_, ?_, hsel, hmac⟩
+  · funext τ
+    simp only [cfgOf, UGCharge.fire, gram]
+    rw [hfi, fireAt, Function.update_self, Function.update_of_ne (hσy τ), bil_sub_smul_left,
+      ← hsame τ τ.2, ← hsame σ hσ, bil_comm hSc (Γ.1 τ)]
+    simp only [posR]; ring
+  · simp only [cfgOf, hgt]
+    rw [hfi, fireAt, Function.update_self, ← hsame σ hσ]
+    simp only [sub_eq_add_neg, ev_add, ev_neg, ev_smul, posR]
+
+/-! ### Appending a block -/
+
+/-- A block step: the mode is on and the fired node is positive in `P`, so the step is not a selection. -/
+lemma not_sel_of_block {Γ : St B φ} {P : Finset S} {σ : S} (hσ : σ ∈ P)
+    (hp : 0 < posR B Γ.1 y σ) : ¬ UGStrategy.isSel (cfgOf Γ S y P true) := by
+  unfold UGStrategy.isSel; push Not; exact ⟨rfl, σ, hσ, hp⟩
+
+lemma mem_subtype_iff {P : Finset (Fin n)} {σ : Fin n} (hσ : σ ∈ S) :
+    (⟨σ, hσ⟩ : S) ∈ P.subtype (· ∈ S) ↔ σ ∈ P := by simp [Finset.mem_subtype]
+
+/-- **Appending a played block** to a partial run: no selections are added. -/
+lemma append_block (hSc : IsCartanLike (cartan B)) (hyS : y ∉ S) (P' : Finset (Fin n)) (hP'S : P' ⊆ S) :
+    ∀ (L' : ℕ) (R : PRun S y Γ0) (G' : ℕ → St B φ) (σs : ℕ → Fin n),
+      R.PP R.L = P'.subtype (· ∈ S) → R.mm R.L = true → SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
+      G' 0 = R.G R.L →
+      (∀ t < L', ¬ TPos B φ S y (G' t) ∧ σs t ∈ P' ∧ 0 < posR B (G' t).1 y (σs t) ∧
+        (G' (t + 1)).1 = fireAt B (G' t).1 y (σs t)) →
+      ∃ R' : PRun S y Γ0, R'.G R'.L = G' L' ∧ R'.PP R'.L = P'.subtype (· ∈ S) ∧ R'.mm R'.L = true ∧
+        R'.sel = R.sel ∧ SameS (S := S) (Γ0 := Γ0) (R'.G R'.L) := by
+  intro L'
+  induction L' with
+  | zero => intro R G' σs hPP hmm hsame hG0 _; exact ⟨R, hG0.symm, hPP, hmm, rfl, hsame⟩
+  | succ L ih =>
+    intro R G' σs hPP hmm hsame hG0 hplay
+    obtain ⟨R1, hG1, hPP1, hmm1, hsel1, hsame1⟩ :=
+      ih R G' σs hPP hmm hsame hG0 (fun t ht => hplay t (by omega))
+    obtain ⟨hT, hmem, hp, hfi⟩ := hplay L (by omega)
+    have hσS := hP'S hmem
+    rw [← hG1] at hT hp hfi
+    have hmemS : (⟨σs L, hσS⟩ : S) ∈ R1.PP R1.L := by rw [hPP1, mem_subtype_iff]; exact hmem
+    have hns : ¬ UGStrategy.isSel (cfgOf (R1.G R1.L) S y (R1.PP R1.L) (R1.mm R1.L)) := by
+      rw [hmm1]; exact not_sel_of_block hmemS hp
+    have hst := step_of_fire hSc hyS hsame1 hσS hT hp hfi (P := R1.PP R1.L) (P' := R1.PP R1.L)
+      (m := R1.mm R1.L) (m' := true) (fun h => absurd h hns) (fun _ => ⟨hmemS, rfl, rfl⟩)
+    refine ⟨R1.snoc (G' (L + 1)) ⟨σs L, hσS⟩ (R1.PP R1.L) true hst hfi, ?_, ?_, ?_, ?_, ?_⟩
+    · simp
+    · simp [hPP1]
+    · simp
+    · rw [PRun.sel_snoc, if_neg hns, hsel1]; rfl
+    · simp only [PRun.snoc_L, PRun.snoc_G_end]
+      exact sameS_fireAt hyS hsame1 hfi
+
 end Accel
 
 end QuiverMutation
