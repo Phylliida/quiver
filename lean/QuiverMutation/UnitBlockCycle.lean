@@ -62,24 +62,21 @@ lemma rank_lt (h : IsPathIn B H f k) {r : Fin n → ℕ} (hr : ∀ a b, H a → 
 
 end IsPathIn
 
-/-- **The blocking graph lemma.** -/
-theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin n} (hv : ¬ H v)
+/-- **The ancestor cycle.** A vertex `p` with `z_p > 0` and a strict `H`-ancestor with `z ≠ 0` lies on a
+non-oriented chordless cycle through `v`, made of `v` and a shortest path `q ⇝ p` from a nonzero vertex; the
+cycle vertices with `z ≠ 0` are `p` and `q`. -/
+theorem ancestor_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin n} (hv : ¬ H v)
     (r : Fin n → ℕ) (hr : ∀ a b, H a → H b → 0 < B a b → r a < r b) (hzp : 0 < B v p)
-    (hanc : ∀ k f, IsPathIn B H f k → 0 < k → f k = p → B v (f 0) ≤ 0)
-    (hblk : ∃ k f, IsPathIn B H f k ∧ f k = p ∧ B v (f 0) < 0) :
+    (hblk : ∃ k f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ B v (f 0) ≠ 0) :
     ∃ (ℓ : ℕ) (w : Fin ℓ → Fin n), IsChordlessCycle B w ∧ ¬ (IsFwd B w ∨ IsBwd B w) ∧
       (∀ i, w i = v ∨ H (w i)) ∧ (∃ i, w i = v) ∧ (∃ i, w i = p) ∧
-      ∀ i, 0 < B v (w i) → w i = p := by
+      ∃ k f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ ∀ i, B v (w i) ≠ 0 → w i = p ∨ w i = f 0 := by
   classical
-  let P : ℕ → Prop := fun k => ∃ f, IsPathIn B H f k ∧ f k = p ∧ B v (f 0) < 0
+  let P : ℕ → Prop := fun k => ∃ f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ B v (f 0) ≠ 0
   have hP : ∃ k, P k := hblk
-  obtain ⟨f, hf, hfk, hf0⟩ := Nat.find_spec hP
+  obtain ⟨f, hf, hk1, hfk, hf0⟩ := Nat.find_spec hP
   set k := Nat.find hP with hk
   have hmin : ∀ k' < k, ¬ P k' := fun k' h => Nat.find_min hP h
-  have hk1 : 1 ≤ k := by
-    by_contra h0
-    have : k = 0 := by omega
-    rw [this] at hfk; rw [hfk] at hf0; exact absurd hf0 (not_lt.2 hzp.le)
   have hvv : B v v = 0 := by have := hB v v; omega
   -- the ranking increases along `f`, so `f` is injective on `[0, k]`
   have hinj : ∀ i j, i ≤ k → j ≤ k → f i = f j → i = j := fun i j hi hj he => by
@@ -91,11 +88,8 @@ theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin 
   have hint : ∀ i, 0 < i → i < k → B v (f i) = 0 := fun i hi0 hik => by
     have ht := hf.tail (i := i) (by omega)
     have hend : (fun m => f (m + i)) (k - i) = p := by simp only; rw [Nat.sub_add_cancel (by omega)]; exact hfk
-    have hle := hanc _ _ ht (by omega) hend
-    simp only [zero_add] at hle
-    rcases lt_or_eq_of_le hle with hlt | heq
-    · exact absurd ⟨_, ht, hend, by simpa using hlt⟩ (hmin (k - i) (by omega))
-    · exact heq
+    by_contra hne
+    exact hmin (k - i) (by omega) ⟨_, ht, by omega, hend, by simpa using hne⟩
   -- no chords along the path
   have hchord : ∀ i j, i + 2 ≤ j → j ≤ k → B (f i) (f j) = 0 := fun i j hij hj => by
     rcases lt_trichotomy (B (f i) (f j)) 0 with hneg | h0 | hpos
@@ -104,7 +98,7 @@ theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin 
       omega
     · exact h0
     · have hs := hf.shortcut (show i < j by omega) hj hpos
-      refine absurd ⟨_, hs, ?_, ?_⟩ (hmin (k - (j - i - 1)) (by omega))
+      refine absurd ⟨_, hs, by omega, ?_, ?_⟩ (hmin (k - (j - i - 1)) (by omega))
       · rw [if_neg (by omega), show k - (j - i - 1) + (j - i - 1) = k by omega]; exact hfk
       · rw [if_pos (Nat.zero_le _)]; exact hf0
   -- the cycle `f 0, …, f k, v`
@@ -131,7 +125,7 @@ theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin 
       · rw [if_neg (by omega)] at hr'
         rw [hw_le i (by omega), hw_last _ (by omega), h2, hfk]; exact hpv.ne
       · rw [if_pos (by have := i.isLt; omega)] at hr'
-        rw [hw_last i (by omega), hw_le _ (by omega), hr']; exact hf0.ne
+        rw [hw_last i (by omega), hw_le _ (by omega), hr']; exact hf0
     · have hri := hrot i; have hrj := hrot j
       have hij' : i.val ≠ j.val := fun h => hij (Fin.ext h)
       have hj' : j.val ≠ (finRotate _ i).val := fun h => hj (Fin.ext h)
@@ -152,7 +146,7 @@ theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin 
         exact hint _ (by omega) (by omega)
       · have := i.isLt; have := j.isLt; omega
   refine ⟨_, w, hcyc, ?_, fun i => ?_, ⟨Fin.last _, hw_last _ (by simp; omega)⟩,
-    ⟨⟨k, by omega⟩, by rw [hw_le _ le_rfl]; exact hfk⟩, fun i hi => ?_⟩
+    ⟨⟨k, by omega⟩, by rw [hw_le _ le_rfl]; exact hfk⟩, k, f, hf, hk1, hfk, fun i hi => ?_⟩
   · rintro (hfw | hbw)
     · have h := hfw ⟨k, by omega⟩
       have hr' := hrot ⟨k, by omega⟩
@@ -172,11 +166,31 @@ theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin 
   · by_cases h : i.val ≤ k
     · rw [hw_le i h] at hi ⊢
       rcases Nat.eq_zero_or_pos i.val with h0 | h0
-      · rw [h0] at hi; exact absurd hf0 (not_lt.2 hi.le)
+      · rw [h0]; exact Or.inr rfl
       rcases lt_or_eq_of_le h with hlt | heq
-      · rw [hint _ h0 hlt] at hi; exact absurd hi (lt_irrefl 0)
-      · rw [heq]; exact hfk
-    · rw [hw_last i h] at hi; rw [hvv] at hi; exact absurd hi (lt_irrefl 0)
+      · exact absurd (hint _ h0 hlt) hi
+      · rw [heq]; exact Or.inl hfk
+    · rw [hw_last i h] at hi; exact absurd hvv hi
+
+/-- **The blocking graph lemma.** If moreover no strict `H`-ancestor of `p` has `z > 0`, the only cycle vertex
+with `z > 0` is `p`. -/
+theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin n} (hv : ¬ H v)
+    (r : Fin n → ℕ) (hr : ∀ a b, H a → H b → 0 < B a b → r a < r b) (hzp : 0 < B v p)
+    (hanc : ∀ k f, IsPathIn B H f k → 0 < k → f k = p → B v (f 0) ≤ 0)
+    (hblk : ∃ k f, IsPathIn B H f k ∧ f k = p ∧ B v (f 0) < 0) :
+    ∃ (ℓ : ℕ) (w : Fin ℓ → Fin n), IsChordlessCycle B w ∧ ¬ (IsFwd B w ∨ IsBwd B w) ∧
+      (∀ i, w i = v ∨ H (w i)) ∧ (∃ i, w i = v) ∧ (∃ i, w i = p) ∧
+      ∀ i, 0 < B v (w i) → w i = p := by
+  obtain ⟨k, f, hf, hfk, hf0⟩ := hblk
+  have hk : 0 < k := by
+    by_contra h0
+    rw [show k = 0 by omega] at hfk; rw [hfk] at hf0; exact absurd hf0 (not_lt.2 hzp.le)
+  obtain ⟨ℓ, w, hw, hno, hmem, hv', hp', k', f', hf', hk', hfk', hz⟩ :=
+    ancestor_cycle hB hv r hr hzp ⟨k, f, hf, hk, hfk, hf0.ne⟩
+  refine ⟨ℓ, w, hw, hno, hmem, hv', hp', fun i hi => ?_⟩
+  rcases hz i hi.ne' with h | h
+  · exact h
+  · rw [h] at hi; exact absurd (hanc k' f' hf' hk' hfk') (not_le.2 hi)
 
 /-- **A block in a positive semidefinite admissible companion.** The cycle of `block_cycle` supports an
 isotropic vector `x ≠ 0` with `x_v ≠ 0`, `x_p ≠ 0`, support in `{v} ∪ H`, and `p` the only support vertex
@@ -193,5 +207,18 @@ theorem block_radical {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S i
   refine ⟨x, hx, hq, (hsupp v).2 ⟨iv, hiv⟩, (hsupp p).2 ⟨ip, hip⟩, fun j hj => ?_, fun j hj hz => ?_⟩
   · obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi]; exact hmem i
   · obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi] at hz ⊢; exact hpos i hz
+
+/-- **The ancestor radical.** In a positive semidefinite admissible companion, a vertex `p` with `z_p > 0` and a
+strict `H`-ancestor with `z ≠ 0` lies in the support of an isotropic vector `x ≠ 0` with `x_v ≠ 0` and support
+in `{v} ∪ H`. -/
+theorem ancestor_radical {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S i j = S j i) (hB : IsSkew B)
+    (hpsd : ∀ x : Vec n, 0 ≤ bil S x x) {H : Fin n → Prop} {v p : Fin n} (hv : ¬ H v)
+    (r : Fin n → ℕ) (hr : ∀ a b, H a → H b → 0 < B a b → r a < r b) (hzp : 0 < B v p)
+    (hblk : ∃ k f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ B v (f 0) ≠ 0) :
+    ∃ x : Vec n, x ≠ 0 ∧ bil S x x = 0 ∧ x v ≠ 0 ∧ x p ≠ 0 ∧ ∀ j, x j ≠ 0 → j = v ∨ H j := by
+  obtain ⟨ℓ, w, hw, hno, hmem, ⟨iv, hiv⟩, ⟨ip, hip⟩, -⟩ := ancestor_cycle hB hv r hr hzp hblk
+  obtain ⟨x, hx, hq, hsupp⟩ := blocking_radical hadm hsym hB hpsd hw hno
+  refine ⟨x, hx, hq, (hsupp v).2 ⟨iv, hiv⟩, (hsupp p).2 ⟨ip, hip⟩, fun j hj => ?_⟩
+  obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi]; exact hmem i
 
 end QuiverMutation
