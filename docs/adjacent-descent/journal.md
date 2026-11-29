@@ -406,3 +406,15 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - Found: writeup Appendix (poly): ACCEL-R + Conjecture UG (uniform growth in numbers game) => descent poly in log beta for fixed n; UG proved r<=2, r=3 condensed (unaudited) => n<=4 poly; Lorentzian general r partial; >=2 negative directions open. Theorem D: (n(1+beta))^{6n^4} decision (Lean). Plan: answer user + propose/write UG prover prompt.
 - Read moonshots ug/ugr REPORTs. Writing docs/adjacent-descent/PROVER-PROMPT-UG.md (goal: UG for all r, all signatures, explicit c(r), poly c(r) = full target).
 - Wrote PROVER-PROMPT-UG.md.
+- User: write .md with precise stopping condition in pseudocode; check most recent prover logs ('they proved it').
+- Log 8 (UG prompt): claims UG with polynomial c(r) = (r+1)(r^2+122)[1+10M(1+ln M)(r+1)^10], M=10!3^10.
+  Strategy: phases; S=empty; select positive node, fire, add to S; if A_S not PSD -> reset phase; else play
+  component of i in S to exhaustion (finite: single firings <= |Phi+|; affine: one closed-form macro).
+  Charging: each reset phase -> a witness K (minimal non-PSD principal subset; hyperbolic => |K|<=10),
+  integral v (1<=v<=M, -A_K v>=1), L = sum_K v_i p_i nondecreasing, +>= fired value on K; two-sided
+  estimates a<=M D*, b>=-M D*, D*<B => geometric growth => O(M log(MB)) phases per witness.
+  Hand-checked all steps: CORRECT (modulo affine-macro implementation details, plausible).
+  => UG proved with poly c(r) => poly-time decision via ACCEL-R. Now: find explicit X/R*/E* constants in
+  writeup for a pseudocode stopping-condition doc.
+- Writing docs/STOPPING-CONDITION.md: poly-time DECIDE (Select + ACCEL-R + log-8 REDUCE) with caps T_cap, E_*; appendix adj.sage rules.
+- Wrote docs/STOPPING-CONDITION.md (Part A poly-time DECIDE + caps; Part B adj.sage rules); INSIGHTS round 9; UG prompt status. Caveat flagged: FiniteSearch exponential in n.

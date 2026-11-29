@@ -1,5 +1,8 @@
 # Prover prompt: uniform growth in the height-bounded numbers game (Conjecture UG)
 
+> **Status (2026-11-28): proved** with a polynomial `c(r)` by round 9 (`PROVER-INSIGHTS.md`), pending an
+> audit of the closed-form affine macro. Pseudocode of the resulting procedure: `docs/STOPPING-CONDITION.md`.
+
 You are asked to prove a statement about the **numbers game** on a symmetric generalized Cartan matrix. It is
 the one missing piece of a decision procedure for mutation-acyclicity of quivers that runs in time
 polynomial in the bit size of the input. Everything else in that procedure is proved (some parts on paper

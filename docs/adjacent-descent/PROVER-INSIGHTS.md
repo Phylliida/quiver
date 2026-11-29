@@ -530,3 +530,31 @@ independently of CAP.md, though with a worse exponent (roughly `M^{O(n¹⁰)}` b
 All-runs bounds via a calibrated rule are governed by the YES-side margin (how small `ψ` is on YES-run
 vectors relative to their size), and the Liouville margin gives `(nM)^{O(n⁸)}` at best. The open question
 remains a rate for the structural rules themselves (§4b's three blow-ups).
+
+---
+
+# Round 9 (2026-11-28): `prover-logs/prover-logs-8.txt`
+
+Input: `PROVER-PROMPT-UG.md`. **Conjecture UG proved with a polynomial `c(r)`**, for every rank and signature
+[checked by hand: the strategy, the witness bound, the charging scalar and the count; the closed-form
+affine macro is specified but not implemented or audited].
+
+* **Bound.** `U_r(X) ≤ c(r)(1 + max(0, X))`, `c(r) = (r+1)(r² + 122)[1 + 10M(1 + ln M)(r+1)^{10}]`,
+  `M = 10!·3^{10}`. (For `X < 0` the start is already a T-position.)
+* **Strategy (phases).** Start with `P = ∅`. Fire the least positive node `i` and add it to `P`. If `A_P` is
+  not PSD, end the phase. Otherwise play the component of `i` in `P` until it has no positive position:
+  single firings on a finite component (reduced word, at most `|Φ⁺|`), one closed-form macro on an affine
+  component. T-positions take precedence.
+* **Charging.** A reset phase contains a minimal non-PSD subset `K`. It is connected and hyperbolic, so
+  `|K| ≤ 10` (classification of hyperbolic diagrams), and every node of `K` fired in the phase. `K` has an
+  integral `v`, `1 ≤ v ≤ M`, `−A_K v ≥ 1` (LP vertex + Cramer, after truncating weights at 3).
+  `L = Σ_K v_i p_i` never decreases, and grows by at least the fired value on `K`.
+* **Count.** Over a phase with all of `K` firing: `L_start ≤ M·D`, `L_end ≥ −M·D` (first and last firings),
+  `D < 2^X`. So `|L|` moves geometrically, by `1 + 1/M`, inside `[1, M·2^X]`, giving at most
+  `10M(1 + ln M)(X + 1)` phases per `K`. Multiply by `(r+1)^{10}` witnesses and the phase cost.
+* **No geometry is used.** No signature restriction and no phase theorem for the straight line are needed.
+  The two-sided estimate is what handles the cases that were open.
+
+**Consequence.** With Theorem `accelr` (Lean), the writeup's SELECT and Lemmas `heights`/`caps`, the decision
+procedure is polynomial in `n` and `log β` on the wild branch. The finite-type branch (`FiniteSearch`) is
+still exponential in `n`. Precise pseudocode with the caps: `docs/STOPPING-CONDITION.md`.
