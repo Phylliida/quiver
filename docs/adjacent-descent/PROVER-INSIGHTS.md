@@ -617,3 +617,47 @@ Input: `PROVER-PROMPT-FINITE-AFFINE.md` (v1). [checked the counterexamples by ha
 chamber by the axis functionals `sλ₊ + s⁻¹λ₋`, whose chambers are slice chambers and hence Euler-adapted
 (Theorem M). The finite/affine branch needs analogues of both. Fallback in both answers: an exponential BFS
 over quivers with `|b_ij| ≤ 2`. Prompt v2 states both barriers.
+
+---
+
+# Round 12 (2026-11-28): `prover-logs/prover-logs-11.txt` (two answers)
+
+Input: `PROVER-PROMPT-FINITE-AFFINE.md` v2. **Both give polynomial-time algorithms for the finite/affine branch with
+explicit mutation sequences as certificates.** Answer 1 is classification-free and Lean-friendly [main argument
+checked by hand]; answer 2 uses cluster categories and Caldero–Keller connectivity (heavier).
+
+## R12.1 Answer 1: the one-vertex extension algorithm
+* **Companion facts** (Seven, *Cluster algebras and symmetric matrices*, Thms 1.3–1.4): along the mutation class
+  of an acyclic quiver, the Gram matrix of the `c`-vectors in the initial symmetric form is a companion
+  (`|S_ij| = |b_ij|`) and is **admissible** (on every chordless cycle, an odd number of positive `S`-entries iff
+  the cycle is oriented). Admissible companions are unique up to simultaneous sign changes (the edge ratio is a
+  coboundary). Mutation acts by partial reflections. Restricted to a vertex set `I`, mutations inside `I` change
+  the companion on `I` by unimodular congruence. In our setting the first fact is close to Theorem P plus the
+  seed-order Gram identity (`Prop seedorder`), both in Lean.
+* **Source game.** `H` acyclic with positive definite Cartan matrix (so a forest), a distinguished vertex `v`
+  with row `z_i = b_vi`. Repeatedly pick a positive `i` whose strict ancestors all have `z = 0`; mutate those
+  ancestors (sources, no change to `z`), then `i`. This is exactly the numbers game on the Cartan matrix of `H`
+  (`z'_k = −z_k`, `z'_j = z_j + |b_kj| z_k`), so it has at most `2·C(n+3,3)` positive firings (Fact 5). It finishes
+  when `v` is a sink.
+* **Blocking analysis.** If blocked, each positive `p` gives a chordless **non-oriented** cycle (`v`, a path in
+  `H` from the last nonzero ancestor to `p`). In a PSD admissible companion such a cycle supports a radical
+  vector (sign the vertices so the cycle pairings are negative; the form is `2ℓ − 2Σ|b| ≤ 0`). So blocking is
+  impossible in definite type, and in corank 1 there is exactly one positive `p`.
+* **Pivot.** Distinguish `p` instead (`J` = the rest is a forest, `v` is a sink in it, and the companion on `J`
+  is positive definite). The explicit companion `D` (Cartan on `J`, `D_pi = b_pi`) is admissible, hence true by
+  uniqueness, and keeps this exact form during the game. A block would give a non-oriented chordless cycle with
+  a negative sign product, contradicting admissibility. So the second game finishes.
+* **Algorithm.** For each `v`: make the deletion acyclic by inserting vertices one at a time (each insertion a
+  source game, which never blocks since the restricted companion is positive definite); then insert `v`, with at
+  most one pivot. Guard: abandon on multiplicity `> 2` (on YES inputs every companion is PSD, so `|b| ≤ 2`).
+  Completeness: in definite type any `v` works, and in corank 1 any `v` in the radical support. Time: `O(n⁶)`
+  mutations. YES certificate: the mutation sequence (soundness needs no theorem).
+* Optional: replaying the sequence on `c`-vectors gives a seed order and chamber with (C1)–(C4) at `m = 0`.
+
+## R12.2 Answer 2 (alternative)
+Deletion recursion plus a quotient breadth-first search over source/sink flips with at most 8 marked vertices
+(`O(n^16)` keys). It is proved with the cluster category (BMRRT), an anchor argument and Caldero–Keller acyclic-seed
+connectivity. It is correct in outline, but much heavier to formalize.
+
+**Status:** the finite/affine branch now has a polynomial, classification-free algorithm (R12.1), modulo
+checking Seven's statements against our c-vector setting.

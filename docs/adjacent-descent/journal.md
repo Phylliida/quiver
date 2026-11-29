@@ -455,3 +455,4 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - Refactored UGCharge + UGFinitePlay to Fintype index ι (evenness via local linear order). Build OK, std axioms.
 - UGStrategy.lean design: macro = legal play inside PSD set P until exhausted/T (parallel component plays). Strategy: select (fire positive i, P:=insert i P; reset if not PSD) else macro-fire in P. Cost = selections + macro starts <= 2*selections <= 2r*(phases).
 - UGStrategy.lean: strategy defs, termination, invariants, fired_of_mem, sum_val_le, sel_le compile. Remaining: phase_count application + final theorem. Pausing to read prover-logs-11.
+- Log 11 = round 12: one-vertex extension algorithm solves finite/affine branch (classification-free; Seven companions). STOPPING-CONDITION A.2b replaced; prompt marked solved.

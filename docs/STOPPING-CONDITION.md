@@ -12,8 +12,7 @@ adjacent-descent program `user-impl/is_mutation_acyclic_adj.sage`, which is a di
   provably finishes within the caps, so stopping there never turns a YES into a NO.
 * **What made this possible.** Conjecture UG with a polynomial `c(r)` (round 9) turns the old step count,
   which was only polynomial at each fixed `n`, into one polynomial in `n` as well. The finite/affine branch
-  is polynomial by the classification of mutation-finite quivers and Gu's block-decomposition algorithm
-  (A.2b). So the whole procedure is polynomial in `n` and `log β`, modulo the checks in A.6.
+  is polynomial by the one-vertex extension algorithm (A.2b, classification-free). So the whole procedure is polynomial in `n` and `log β`, modulo the checks in A.6.
 
 Notation: `B` is an integer skew-symmetric `n × n` matrix, `β = max |b_ij|`, `A = 1 + β`, `Θ = n·Aⁿ`,
 `lg = ln(nA)`. "Writeup" means `writeup/acyclicity.tex`.
@@ -78,31 +77,52 @@ procedure DECIDE(B):
 ### A.2b The finite-type branch (polynomial in `n`)
 
 `SPECTRAL` returns UNIT only when the Coxeter polynomial is cyclotomic. A wild mutation-acyclic quiver never
-gets here (writeup Theorem `selectdecide`), so the question is: is `B` mutation-equivalent to an acyclic
-quiver of Dynkin type (`A_n`, `D_n`, `E_{6,7,8}`) or affine type (`Ã_{p,q}`, `D̃_n`, `Ẽ_{6,7,8}`)? All these
-classes are mutation-finite.
+gets here (writeup Theorem `selectdecide`), so the question is whether `B` is mutation-equivalent to an acyclic
+quiver whose symmetric form is positive semidefinite (Dynkin or affine). This branch uses the
+**one-vertex extension algorithm** (PROVER-INSIGHTS round 12). It is classification-free, and its YES
+certificate is an explicit mutation sequence.
 
 ```
 procedure FINITE_TYPE_CASE(B):              # B connected, n ≥ 3
-    if some |b_ij| ≥ 3: return NO           # rank ≥ 3 mutation-finite classes have all |b_ij| ≤ 2 [FST]
-    if n ≤ 10: return FINITE_SEARCH(B)      # bounded size: breadth-first search of the class (writeup);
-                                            # covers E, Ẽ (≤ 9 vertices) and small surface coincidences
-    # n ≥ 11: the only Dynkin/affine classes are surface types, and a mutation-finite quiver of rank ≥ 11
-    # is block-decomposable [FST: the exceptional finite-mutation classes have ≤ 10 vertices]
-    D := BLOCK_DECOMPOSITION(B)             # Gu's algorithm, linear time; NONE if B is not block-decomposable
-    if D = NONE: return NO
-    S := SURFACE(D)                         # glue the blocks: genus, boundary components with their numbers of
-                                            # marked points, punctures; linear time
-    return YES iff S is one of
-        a disk                                      (A_n)
-        a once-punctured disk                       (D_n)
-        an annulus, marked points on both boundaries (Ã_{p,q})
-        a twice-punctured disk                      (D̃_n)
+    U := U(B, λ0);  A := U + Uᵀ
+    if A is not PSD or corank(A) > 1: return NO        # a YES input has a PSD acyclic form of corank ≤ 1
+    for v in vertices:                                  # try every distinguished vertex
+        (B', seq) := (B, [])
+        # 1. make the deletion of v acyclic, one vertex at a time
+        H := []                                         # current acyclic prefix (vertex list)
+        for w in vertices \ {v}:
+            ok := SOURCE_GAME(B', seq, H, w, allow_block = false)
+            if not ok: abandon this v
+            H := H + [w]
+        # 2. insert v, with at most one pivot
+        r := SOURCE_GAME(B', seq, H, v, allow_block = true)
+        if r = BLOCKED(p):                              # exactly one positive vertex p
+            r := SOURCE_GAME(B', seq, (H + [v]) \ {p}, p, allow_block = false)
+        if r = FINISHED and B' is acyclic: return YES with certificate seq
+    return NO
+
+procedure SOURCE_GAME(B', seq, H, v, allow_block):
+    # precondition (checked): the quiver induced on H is acyclic with positive definite Cartan matrix
+    # (K_ii = 2, K_ij = −|b_ij|); z_i := b'_vi for i ∈ H
+    loop:
+        if some |b'_xy| > 2: return FAIL               # guard; never fires on a YES input
+        if no i ∈ H has z_i > 0: return FINISHED       # v is a sink over H
+        find i ∈ H with z_i > 0 whose strict ancestors in H all have z = 0
+        if none: return BLOCKED(p) if allow_block and exactly one p ∈ H has z_p > 0 else FAIL
+        mutate (in B', appending to seq) the strict ancestors of i in topological order, then i
+        # one positive firing of the numbers game on K: at most 2·C(n+3,3) per game
 ```
 
-For a certified YES, one can follow an explicit flip sequence from the triangulation read off from `D`
-to a standard triangulation of that surface whose quiver is acyclic. Each such sequence is short
-(`O(n)` to `O(n²)` flips); this is optional, since the answer itself rests on the classification.
+Why it is correct: in the true companion (the Gram matrix of the `c`-vectors) every chordless cycle obeys
+Seven's admissibility rule.
+* **No blocking in definite type.** A block exhibits a chordless non-oriented cycle supporting a radical
+  vector, which a positive definite form cannot have.
+* **Corank 1.** A block determines the unique positive vertex `p`, and the game from `p` cannot block.
+* **Completeness.** In definite type any `v` works; in corank 1, any `v` in the support of the radical.
+* **Cost.** `O(n⁶)` mutations, with all entries `≤ 2`.
+
+The block-decomposition route (classification of mutation-finite quivers plus Gu's linear-time algorithm) is
+an alternative for the algorithm, but much harder to formalize.
 
 ### A.3 One accelerated descent, with the caps
 
@@ -228,12 +248,9 @@ Every input is covered by A.2–A.4. These are verification items, not uncovered
    An implementation and tests are in progress in `docs/moonshots/polytime/`.
 2. **Polynomial size of the certificate step for general `n`.** The writeup argues it for `n = 4` (proof of
    Theorem `rank4`). The argument does not use `n = 4`, but it should be written out for general `n`.
-3. **Finite-type branch.**
-   * Confirm that for `n ≥ 11` a block decomposition determines the surface of the mutation class, so that no
-     quiver of an `A/D/Ã/D̃` class decomposes as a different surface. Gu (arXiv:1112.1008) treats non-unique
-     decompositions, and FST list the coincidences of mutation classes between surfaces; all known cases are
-     small.
-   * Confirm the linear-time claim for Gu's algorithm (Electron. J. Combin. 18 (2011) #P91).
+3. **Finite-type branch.** Check Seven's companion statements (Thms 1.3–1.4) against our `c`-vector setting:
+   admissibility, uniqueness up to signing, and mutation acting by partial reflections. They are close to
+   Theorem P and the seed-order Gram identity, both in Lean.
 
 ---
 

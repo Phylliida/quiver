@@ -1,5 +1,7 @@
 # Prover prompt: certificates for mutation-acyclicity in finite and affine type, without classifications
 
+> **Status (2026-11-28): solved** by round 12 (`PROVER-INSIGHTS.md`), via the one-vertex extension algorithm.
+
 You are asked to complete a **polynomial-time** decision procedure for one branch of a mutation-acyclicity
 algorithm, with a proof that **avoids the classification of mutation-finite quivers, of Dynkin and affine
 diagrams, and any block-decomposition algorithm**. The goal is a proof that can be formalized in the Lean proof
