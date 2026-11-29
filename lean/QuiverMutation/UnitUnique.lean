@@ -6,8 +6,8 @@ import QuiverMutation.UnitAdmissible
 
 * `wsum_even_of_chordless`: a symmetric integer cochain whose sum along every chordless cycle is even has even sum
   along every closed walk (split at repeated vertices and chords, as in `SelectLambda.wsum_eta_cwTgt`).
-* `coboundary_mod2`: on a connected quiver such a cochain is a coboundary mod 2 (potential along BFS walks).
-* `admissible_unique`: two admissible companions `S`, `S'` of a connected `B` satisfy `S' = ε S ε` for some
+* `coboundary_mod2`: such a cochain is a coboundary mod 2 (potential along walks from the least vertex of each component).
+* `admissible_unique`: two admissible companions `S`, `S'` of `B` satisfy `S' = ε S ε` for some
   `ε : Fin n → {±1}` (Seven's uniqueness, used by the pivot of the one-vertex extension algorithm).
 -/
 
@@ -150,28 +150,46 @@ lemma wsum_reverse_symm (f : Fin n → Fin n → ℤ) (hf : ∀ v w, f w v = f v
       List.getLast_reverse, List.head_cons, wsum_cons_cons, hf]
     ring
 
-/-- **A coboundary mod 2.** On a connected quiver, a symmetric cochain with even sums on chordless cycles is
-`φ u + φ v` mod 2 on every edge. -/
-theorem coboundary_mod2 {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B) (r : Fin n → Fin n → ℤ)
+/-- **A coboundary mod 2.** A symmetric cochain with even sums on chordless cycles is `φ u + φ v` mod 2 on every
+edge. (`φ v` is the sum along a walk to `v` from the least vertex of its component.) -/
+theorem coboundary_mod2 {B : Mat n} (hB : IsSkew B) (r : Fin n → Fin n → ℤ)
     (hr : ∀ u v, r u v = r v u)
     (hcyc : ∀ (ℓ : ℕ) (w : Fin ℓ → Fin n), IsChordlessCycle B w → Even (∑ i, r (w i) (w (finRotate ℓ i)))) :
     ∃ φ : Fin n → ℤ, ∀ u v, B u v ≠ 0 → Even (r u v + φ u + φ v) := by
-  rcases Nat.eq_zero_or_pos n with hn | hn
-  · exact ⟨fun _ => 0, fun u => absurd u.2 (by omega)⟩
-  set r0 : Fin n := ⟨0, hn⟩
-  refine ⟨fun v => wsum r (r0 :: walk B r0 v), fun u v huv => ?_⟩
-  obtain ⟨⟨hcu, hlu⟩, -⟩ := walk_spec B r0 hconn u
-  obtain ⟨⟨hcv, hlv⟩, -⟩ := walk_spec B r0 hconn v
-  set Pu := r0 :: walk B r0 u with hPu
-  set Pv := r0 :: walk B r0 v with hPv
+  classical
+  set R : Fin n → Fin n → Prop := fun a b => B a b ≠ 0 with hRdef
   have hRs : ∀ a b, B a b ≠ 0 → B b a ≠ 0 := fun a b h => by rw [hB]; exact neg_ne_zero.2 h
+  have hne : ∀ u, (Finset.univ.filter fun w => Relation.ReflTransGen R w u).Nonempty :=
+    fun u => ⟨u, by simp [Relation.ReflTransGen.refl]⟩
+  set root : Fin n → Fin n := fun u => (Finset.univ.filter fun w => Relation.ReflTransGen R w u).min' (hne u)
+  have hroot : ∀ u, Relation.ReflTransGen R (root u) u := fun u =>
+    (Finset.mem_filter.1 (Finset.min'_mem _ (hne u))).2
+  have hmin_congr : ∀ (s t : Finset (Fin n)) (hs : s.Nonempty) (ht : t.Nonempty), s = t → s.min' hs = t.min' ht := by
+    rintro s t hs ht rfl; rfl
+  have hroot_eq : ∀ u v, B u v ≠ 0 → root v = root u := fun u v huv => by
+    refine hmin_congr _ _ _ _ ?_
+    ext w
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨fun h => h.tail (hRs u v huv), fun h => h.tail huv⟩
+  have hwalk : ∀ u, ∃ l, (root u :: l).IsChain R ∧ (root u :: l).getLast (List.cons_ne_nil _ _) = u :=
+    fun u => List.exists_isChain_cons_of_relationReflTransGen (hroot u)
+  choose lw hlw using hwalk
+  refine ⟨fun v => wsum r (root v :: lw v), fun u v huv => ?_⟩
+  obtain ⟨hcu, hlu⟩ := hlw u
+  obtain ⟨hcv, hlv⟩ := hlw v
+  have e := hroot_eq u v huv
+  show Even (r u v + wsum r (root u :: lw u) + wsum r (root v :: lw v))
+  rw [e] at hcv hlv ⊢
+  set r0 := root u
+  set Pu := r0 :: lw u with hPu
+  set Pv := r0 :: lw v with hPv
   have hPvne : Pv ≠ [] := List.cons_ne_nil _ _
   have hrev : Pv.reverse = v :: Pv.dropLast.reverse := by
     conv_lhs => rw [← List.dropLast_append_getLast hPvne]
     rw [List.reverse_append, hlv]; rfl
   -- the closed walk `Pu ++ Pv.reverse` from `r0` back to `r0`
   have hW : Even (wsum r (Pu ++ Pv.reverse)) := by
-    have hcons : Pu ++ Pv.reverse = r0 :: (walk B r0 u ++ Pv.reverse) := rfl
+    have hcons : Pu ++ Pv.reverse = r0 :: (lw u ++ Pv.reverse) := rfl
     rw [hcons]
     refine wsum_even_of_chordless hB r hr hcyc _ r0 ?_ (Or.inr ?_)
     · rw [← hcons, List.isChain_append]
@@ -188,7 +206,6 @@ theorem coboundary_mod2 {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B) (r :
     rw [hrev, wsum_split, wsum_append_single r v Pu (List.cons_ne_nil _ _), hlu, ← hrev,
       wsum_reverse_symm r (fun a b => hr b a)]
   rw [hsplit] at hW
-  show Even (r u v + wsum r Pu + wsum r Pv)
   rw [show r u v + wsum r Pu + wsum r Pv = wsum r Pu + r u v + wsum r Pv by ring]
   exact hW
 
@@ -202,7 +219,7 @@ lemma sgnDiff_eq (S S' : Mat n) (u v : Fin n) :
   unfold sgnDiff; split_ifs <;> simp_all
 
 /-- **Admissible companions are unique up to simultaneous sign changes.** -/
-theorem admissible_unique {S S' B : Mat n} (hB : IsSkew B) (hconn : IsConnected B)
+theorem admissible_unique {S S' B : Mat n} (hB : IsSkew B)
     (hS : Admissible S B) (hS' : Admissible S' B) (hsym : ∀ i j, S i j = S j i)
     (hsym' : ∀ i j, S' i j = S' j i) :
     ∃ ε : Fin n → ℤ, (∀ i, ε i = 1 ∨ ε i = -1) ∧ ∀ i j, S' i j = ε i * ε j * S i j := by
@@ -231,7 +248,7 @@ theorem admissible_unique {S S' B : Mat n} (hB : IsSkew B) (hconn : IsConnected 
       exact (Int.even_coe_nat _ |>.2 he).add (Int.even_coe_nat _ |>.2 he')
     · have ho' : Odd P'.card := hpar.1 ho
       exact (Int.odd_coe_nat _ |>.2 ho).add_odd (Int.odd_coe_nat _ |>.2 ho')
-  obtain ⟨φ, hφ⟩ := coboundary_mod2 hB hconn r hr hcycr
+  obtain ⟨φ, hφ⟩ := coboundary_mod2 hB r hr hcycr
   refine ⟨fun i => if Even (φ i) then 1 else -1, fun i => by dsimp only; split_ifs <;> simp, fun i j => ?_⟩
   by_cases hij : i = j
   · subst hij; rw [hd, hd']; dsimp only; split_ifs <;> norm_num

@@ -140,12 +140,12 @@ theorem pivot_admissible {S B : Mat n} (hB : IsSkew B) (hadm : Admissible S B) (
     rw [hF, Finset.card_empty]; exact Nat.not_odd_zero
 
 /-- **The true companion is the pivot companion up to simultaneous sign changes.** -/
-theorem pivot_aT {S B : Mat n} (hB : IsSkew B) (hconn : IsConnected B) (hadm : Admissible S B)
+theorem pivot_aT {S B : Mat n} (hB : IsSkew B) (hadm : Admissible S B)
     (hsym : ∀ i j, S i j = S j i) (hpsd : ∀ x : Vec n, 0 ≤ bil S x x) {π : Fin n} (hrad : RadAt S π)
     (r : Fin n → ℕ) (hr : ∀ a b, a ≠ π → b ≠ π → 0 < B a b → r a < r b)
     {x0 : Vec n} (hx0 : x0 ≠ 0) (hq0 : bil S x0 x0 = 0) (hsink : ∀ j, x0 j ≠ 0 → B π j ≤ 0) :
     ∃ ε : Fin n → ℤ, (∀ i, ε i = 1 ∨ ε i = -1) ∧ ∀ i j, S i j = ε i * ε j * Dmat B π i j :=
-  admissible_unique hB hconn (pivot_admissible hB hadm hsym hpsd hrad r hr hx0 hq0 hsink) hadm
+  admissible_unique hB (pivot_admissible hB hadm hsym hpsd hrad r hr hx0 hq0 hsink) hadm
     (Dmat_symm hB π) hsym
 
 end QuiverMutation
