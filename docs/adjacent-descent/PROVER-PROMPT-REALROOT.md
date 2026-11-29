@@ -30,22 +30,51 @@ must use a number of arithmetic operations on integers of bit size `poly(n, log 
    * Long runs need not stay inside one rank-2 subsystem.
    * A potential function is needed that each accelerated step decreases by a constant factor or a constant
      amount on a logarithmic scale.
-2. **Choice of descent direction.** Greedy descent (largest `(v, e_i)`, or any rule) may not be accelerable. An
-   allowed alternative is to reflect in non-simple real roots that the algorithm has already certified, or to
-   descend with respect to a generic linear functional `φ` instead of the height.
+2. **Choice of descent direction.** Greedy descent (largest `(v, e_i)`, or any fixed rule) may not be accelerable.
+   The algorithm may reflect in any real root it has already certified, not only in simple ones. It may also
+   order its steps by a generic linear functional `φ : ℤⁿ → ℝ` (one with `φ(x) ≠ 0` for every real root `x`) in
+   place of the height.
 3. **Imaginary and non-root vectors.** Vectors with `(v, v) = 2` need not be roots, so the algorithm must also reject
    correctly within the time bound. Kac's fundamental set gives the obstruction: `v` with connected support and
    `(v, e_i) ≤ 0` for all `i` is an imaginary root.
 4. **Bit sizes.** Intermediate vectors must stay of polynomial bit size. Descent keeps `v` positive and lowers
    height, which helps; accelerated jumps must preserve this.
 
-## Possibly useful
-In the companion project, an accelerated descent for *bases* (families of real roots) with respect to a generic
-functional `φ` runs in polynomially many macro-steps. Its charging argument puts `log` of heights into a
-potential. The macro-steps are:
-* thick pair moves, a Euclidean quotient computed by binary search;
-* reductions of one vector modulo a set `S` with pairwise nonpositive pairings, by plays of `y` against `S` with a
-  positive-semidefinite/affine macro.
+## A technique that works for a related problem (stated in full; use it or not)
+**Related problem.** Let `φ : ℤⁿ → ℝ` be linear with `φ(x) ≠ 0` for every real root `x`. Call a real root
+*`φ`-positive* if `φ(x) > 0`.
 
-A single-vector analogue, for example a reduction of `v` against the simple roots of its support with macro-steps
-on positive-semidefinite and affine sub-supports, is a natural candidate. Proving its potential bound is the task.
+The *simple system* of `φ` is the unique `n`-tuple of `φ`-positive real roots `π_1, …, π_n` such that every
+`φ`-positive real root is a nonnegative integer combination of the `π_i`. It is `w(e_1), …, w(e_n)` for some
+`w ∈ W`, up to order.
+
+Consider tuples `(x_1, …, x_n)` of `φ`-positive real roots of the form `x_i = u(e_{τ(i)})` up to sign, for some
+`u ∈ W` and permutation `τ`. The basic move picks `i ≠ j` with `(x_i, x_j) > 0` and replaces `x_j` by
+`±s_{x_i}(x_j) = ±(x_j − (x_j, x_i) x_i)`, with the sign chosen so the result is `φ`-positive, provided that
+lowers `φ(x_j)`.
+
+**Acceleration** groups basic moves into two kinds of macro-steps.
+* **Pair macro-step.** All consecutive moves inside the rank-2 lattice `ℤx_i + ℤx_j` form one macro-step. They act
+  by a `2 × 2` integer matrix whose power can be found by binary search on `φ`-values, as in the Euclidean
+  algorithm.
+* **Reduction macro-step.** Take a vector `y` and a set `S` of tuple members with pairwise pairings `≤ 0`. Reduce
+  `y` by reflections in members of `S` until `(y, s) ≤ 0` for all `s ∈ S` or no further `φ`-decrease is
+  possible. Consecutive reflections in a subset `P ⊆ S` on which the form is positive semidefinite are simulated
+  in closed form: a positive-definite `P` allows only boundedly many steps, and an affine `P` is handled through
+  its null root.
+
+**Proved fact for the related problem.** Suppose every `φ`-positive real root has `φ ≥ h > 0`, and the initial
+tuple has all `φ(x_i) ≤ H`. Then the accelerated descent reaches the simple system of `φ` in `poly(n, log(H/h))`
+macro-steps.
+
+The proof uses a potential `Ψ = Σ_i log₂(φ(x_i)/h)`:
+* each pair macro-step lowers `Ψ` by a constant;
+* each reduction is charged to the drop of `log₂ φ(y)`;
+* a combinatorial lemma bounds the number of reduction macro-steps that make little progress in a phase by
+  `poly(n)·log(H/h)`.
+
+**For the present goal**, the open question is whether a single-vector analogue of this technique decides
+real-rootness of one vector `v` in polynomial time. An example would be a reduction of `v` against the simple
+roots of its support, with closed-form macro-steps on positive-semidefinite and affine sub-supports and a
+logarithmic potential. You must prove its correctness, including correct rejection of non-roots, and its
+polynomial bound.
