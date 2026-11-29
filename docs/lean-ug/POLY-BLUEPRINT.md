@@ -10,7 +10,7 @@ Status 2026-11-29. Everything below must use only the standard axioms.
 * The exact SELECT theory (Theorems `select`, `chain`, P), Theorem A (certificates), the checker, and
   `decideC` (exponential, unit-cost).
 
-## Item 1. Caps in log form (in progress)
+## Item 1. Caps in log form (done up to closed-form constants)
 Goal: at a δ-good grid value, an explicit natural `BN n β` with `log₂ BN = poly(n, log β)` such that the
 hypothesis `max_a |ψ(e_a)| ≤ η·h_*·BN` of `accel_at_good'` holds.
 1. `ratio_le` (real algebra, Q-frame). For a real root `x` with `ℓ^±(x) ≠ 0`:
@@ -21,13 +21,25 @@ hypothesis `max_a |ψ(e_a)| ≤ η·h_*·BN` of `accel_at_good'` holds.
 4. `δ ≥ δ_*` (Lemma `goods` with `lower`(a), in `Sizes`); `nuLow` closed form.
 5. Closed form `BN` and `log₂ BN ≤ poly`. Model it on `SimpleComputable.XN` / `closed_le_XN`.
 
+**Done (`AccelCaps.lean`, standard axioms):** `ratio_le`, `accel_caps` (caps via `K_a`, `r_a`), `K_transport`
+(`K_a ≤ Kc n β'`), `r_eq` (`r_a = |λ₋(e_a)|/(s²|λ₊(e_a)|)`), `accel_input` (caps from `lo ≤ |λ±(e_a)| ≤ hi`,
+`1 ≤ s ≤ R`). What remains, with the algorithm: the bounds `lo, hi` for adjugate-row `λ±` (`AdjBounds`,
+`liouville_poly`), and the closed form with its log bound.
+
 ## Item 2. Affine macro
 The math is done (round 13, R13.2: elementary, via negative-level sorting, shears and a prefix family). An
 empirical audit is running (`docs/moonshots/polytime/affine-elem/`). Lean comes later: its correctness proof
 is elementary but long (finite root list modulo δ, shears, uniqueness of the sorting action, prefix family).
 
 ## Item 3. Exact arithmetic
-The math is done (round 13, R13.1). The pieces to formalize:
+The math is done (round 13, R13.1). **Done in Lean:**
+* `ExactRoot.dominance_test`: `CoeffPos f(a+X) ↔ a > ρ`;
+* `ExactSign.sign_oracle`: exact sign, including zero, of `G(t)` from a rational `a` near `t`. Liouville goes
+  through the block-cyclic matrix `cyc`.
+* `ExactSearch.bisect_spec`, `floorSearch_log`.
+
+Remaining: the least-exponent certificate search and the bit size of `c^u` (poly + `u log ρ`; the exponent
+may be exponential, so `‖c‖^u` is not enough). The pieces to formalize were:
 * `D(a) ⟺ a > ρ`: positivity of the coefficients of `f(a+X)`, using dominance over real parts. Mathlib has
   polynomial factorization over ℝ into linear and quadratic factors.
 * The sign oracle: Liouville for algebraic integers `F(t)` of degree `≤ nq` (`Liouville.lean`,
@@ -53,6 +65,10 @@ The math is done (round 13, R13.1). The pieces to formalize:
   * YES: by the checker (existing).
   * NO: at the good grid value the exact run equals the real-number run (the sign oracle is exact), which ends
     within the caps (items 1 and 2 with `accel_at_good'`) and certifies (Theorems `selectdecide`, `certexists`).
+* **PSD tests without elimination.** By the pattern lemma, `A_P` is not PSD iff `P` contains an image of one
+  of the 17 patterns, i.e. an injective map from at most 10 nodes dominating a pattern. Searching all such maps
+  costs `O(r¹⁰)` per test, which is polynomial, and the correctness proof is already in hand. To use it,
+  `UGPattern` must export the pattern-image form; `pattern_lemma` currently states only the witness form.
 * **Order of work:**
   1. item 1;
   2. the sign oracle and root isolation (item 3);
