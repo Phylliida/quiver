@@ -692,3 +692,6 @@ journal before tool calls; commit only specific files.
 - Started Opus helper on costed SELECT (SelectCost.lean, notes SELECTC-LEAN-NOTES.md).
 - Helper done: SelectCost (candidatesC cost ≤ 2^19(n+1)^18(s+1)^3; decidePWS). Verified, committed. Only non-poly
   cost left in wild branch: checker's real-root descent. Open: real-root test (prover), components, UNIT.
+- User: "check logs 13" — locating prover-logs-13 and reading it.
+- prover-logs-13: poly real-root test (phases with relative-pairing selection T, folds on PSD components, log
+  potential). Checked; classification-free gap via pattern_lemma. Recorded R14 in PROVER-INSIGHTS. Next: helper.

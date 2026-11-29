@@ -733,3 +733,30 @@ audit pending]
 * Cost is `~X` to `~X²`, maximal bit size `≤ 3.1·X`, while play lengths are `2^{~X}`.
 * The prefix family is the round-9 straight-line-play ray with base point `g = b/b(δ)`; the final block handles
   simultaneous crossings.
+
+## R14. Polynomial-time real-root test (prover-logs-13, two runs; checked by hand 2026-11-29)
+Input: a symmetric GCM `A` (`B = 2I − A ≥ 0`) and `v ∈ ℤⁿ` with entries of bit size `s`.
+* **Algorithm.**
+  * Reject zero or mixed-sign `v`; negate a nonpositive `v`; reject unless `(v,v) = 2`.
+  * Each phase, with `x ≥ 0` and support `D`:
+    1. Reject if `D` is disconnected.
+    2. Let `T = {i ∈ D : (Bx)_i ≤ (2+ε)x_i}`. If `T = D`, accept: the support is PSD and connected.
+    3. Otherwise **fold** each component `C` of `T`: fire `i ∈ C` while `(x,e_i) > 0`.
+       * Positive definite `C`: execute the firings, at most `(|C|+1)³` of them (`pd_play_length`).
+       * Affine `C`: `L = −(x,δ) > 0` is invariant; round the finite-root coefficients mod `L`, fold into the
+         alcove in `O(n³)` steps, and lift via the norm.
+    4. Reject if the result has a negative coordinate.
+* **Progress.** If no coordinate drops below `x_i/(1+ε)`, then every excluded pairing stays negative, every folded
+  pairing is `≤ 0`, so `(y,y) ≤ 0`, a contradiction. So `Σ log(1+x_i)` drops by `≥ ε/4` per phase, giving
+  `O(n(s+1)/ε)` phases.
+* **Terminal acceptance (classification-free).** On a connected PSD support, a nonnegative integral norm-2 vector
+  is a real root: mixed-sign vectors have norm `≥ 4`, so positive-pairing descent stays nonnegative and reaches a
+  simple root.
+* **Gap (our classification-free version).** `UGPattern.pattern_lemma` gives, for non-PSD `T`, a witness
+  `K ⊆ T`, `|K| ≤ 10`, `1 ≤ w ≤ 231`, with `(Aw)_j ≤ −1` on `K`, i.e. `(Bw)_j ≥ (2 + 1/231) w_j`.
+  * With `x > 0` on `T` and `(Bx)_i ≤ (2+ε)x_i` (`ε < 1/231`), take `t = min_K x_j/w_j`, attained at `j₀`.
+  * Then `0 ≤ (B(x − tw))_{j₀} ≤ (ε − 1/231) t w_{j₀} < 0`, a contradiction. So every component of `T` is PSD,
+    i.e. finite or affine.
+  * The constant `ε` makes the phase count `O(n(s+1))`.
+* **Status:** correct as checked. This removes the only exponential term in `decidePW`'s cost. The prover's own gap
+  proofs use the ADE classification; ours does not.

@@ -387,3 +387,10 @@ Note `η√u = κ√A`, which does not depend on `j`.
   * `decidePWS` is `decidePW` with SELECT charged (`val_decidePWS`, `cost_decidePWS_le`).
   * So for connected wild inputs the only non-polynomial cost left is the checker's real-root descent
     (`PROVER-PROMPT-REALROOT.md`).
+* **Real-root test solved mathematically (R14, prover-logs-13).**
+  * Plan: a classification-free formalization.
+    * gap from `pattern_lemma`, with constant `ε < 1/231`;
+    * positive definite folds from `pd_play_length`;
+    * affine folds, reusing the fueled affine macro or a direct alcove fold;
+    * terminal acceptance by the mixed-sign norm argument.
+  * Then `checkC′` with the new test, value equal to `checkC`, and `decidePW′` with polynomial cost.
