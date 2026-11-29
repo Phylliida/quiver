@@ -265,3 +265,4 @@ elab "#check_no_axioms" : command => do
 #print axioms QuiverMutation.cartan_restrict_pd
 #print axioms QuiverMutation.posDefZ_cartanOff_of
 #print axioms QuiverMutation.restrictM_mutateSeq
+#print axioms QuiverMutation.compSys_of
