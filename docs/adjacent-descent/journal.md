@@ -402,3 +402,7 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   poly(n) exponents (I estimate ~M^{O(n^10)}, worse than E's n^6). Verdict: both answers = calibrated cap;
   same class as capped program. Updating prompt to exclude size-calibrated rules; record as round 8.
 - Prompt: structural := no size-derived constants; bar bullet rewritten; §4c added; §5 cap bullet. INSIGHTS round 8.
+- User: yes prompt updated? + wants a POLY-TIME algorithm for mutation-acyclicity. Surveying existing accel/decide-cost work.
+- Found: writeup Appendix (poly): ACCEL-R + Conjecture UG (uniform growth in numbers game) => descent poly in log beta for fixed n; UG proved r<=2, r=3 condensed (unaudited) => n<=4 poly; Lorentzian general r partial; >=2 negative directions open. Theorem D: (n(1+beta))^{6n^4} decision (Lean). Plan: answer user + propose/write UG prover prompt.
+- Read moonshots ug/ugr REPORTs. Writing docs/adjacent-descent/PROVER-PROMPT-UG.md (goal: UG for all r, all signatures, explicit c(r), poly c(r) = full target).
+- Wrote PROVER-PROMPT-UG.md.
