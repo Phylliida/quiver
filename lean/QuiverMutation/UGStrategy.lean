@@ -249,6 +249,82 @@ lemma fired_of_mem (h0 : c0.P = ∅) (t : ℕ) :
 
 end Run
 
+/-! ### Explicit constants -/
+
+section Explicit
+
+lemma bern (M n : ℕ) : M ^ n * (M + n) ≤ M * (M + 1) ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have e : M ^ n * (M + n) * (M + 1) = M ^ (n + 1) * (M + (n + 1)) + M ^ n * n := by ring
+    calc M ^ (n + 1) * (M + (n + 1)) ≤ M ^ n * (M + n) * (M + 1) := by rw [e]; exact Nat.le_add_right _ _
+      _ ≤ M * (M + 1) ^ n * (M + 1) := Nat.mul_le_mul_right _ ih
+      _ = M * (M + 1) ^ (n + 1) := by ring
+
+lemma two_pow_le (M k : ℕ) (hM : 1 ≤ M) : 2 ^ k * M ^ (M * k) ≤ (M + 1) ^ (M * k) := by
+  have h1 : 2 * M ^ M ≤ (M + 1) ^ M := by
+    have h : M * (2 * M ^ M) ≤ M * (M + 1) ^ M :=
+      calc M * (2 * M ^ M) = M ^ M * (M + M) := by ring
+        _ ≤ _ := bern M M
+    exact Nat.le_of_mul_le_mul_left h (by omega)
+  calc 2 ^ k * M ^ (M * k) = (2 * M ^ M) ^ k := by rw [mul_pow, pow_mul]
+    _ ≤ ((M + 1) ^ M) ^ k := Nat.pow_le_pow_left h1 k
+    _ = (M + 1) ^ (M * k) := by rw [pow_mul]
+
+/-- The exponent `m = M·(⌊log₂(M·B)⌋ + 1)`. -/
+def mexp (M B : ℕ) : ℕ := M * (Nat.log 2 (M * B) + 1)
+
+lemma mexp_spec (M B : ℕ) (hM : 1 ≤ M) : M ^ (mexp M B + 1) * B < (M + 1) ^ mexp M B := by
+  obtain ⟨k, hkd⟩ : ∃ k, k = Nat.log 2 (M * B) + 1 := ⟨_, rfl⟩
+  have hk : M * B < 2 ^ k := hkd ▸ Nat.lt_pow_succ_log_self (by norm_num) _
+  have hmk : mexp M B = M * k := by rw [hkd]; rfl
+  have hpos : 0 < M ^ (M * k) := Nat.pow_pos (by omega)
+  rw [hmk]
+  calc M ^ (M * k + 1) * B = M ^ (M * k) * (M * B) := by ring
+    _ < M ^ (M * k) * 2 ^ k := Nat.mul_lt_mul_of_pos_left hk hpos
+    _ = 2 ^ k * M ^ (M * k) := by ring
+    _ ≤ (M + 1) ^ (M * k) := two_pow_le M k hM
+
+/-- There are at most `(n + 1)^d` sets of at most `d` nodes. -/
+lemma card_small (d : ℕ) :
+    ((Finset.univ : Finset (Finset ι)).filter fun K => K.card ≤ d).card ≤ (Fintype.card ι + 1) ^ d := by
+  classical
+  have hsub : ((Finset.univ : Finset (Finset ι)).filter fun K => K.card ≤ d) ⊆
+      (Finset.univ : Finset (Fin d → Option ι)).image
+        fun f => Finset.eraseNone (Finset.univ.image f) := by
+    intro K hK
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hK
+    simp only [Finset.mem_image, Finset.mem_univ, true_and]
+    refine ⟨fun k => K.toList[k.1]?, ?_⟩
+    ext x
+    simp only [Finset.mem_eraseNone, Finset.mem_image, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨k, hk⟩
+      exact Finset.mem_toList.1 (List.mem_of_getElem? hk)
+    · intro hx
+      obtain ⟨k, hk, hkx⟩ := List.getElem_of_mem (Finset.mem_toList.2 hx)
+      refine ⟨⟨k, lt_of_lt_of_le hk (by rw [Finset.length_toList]; exact hK)⟩, ?_⟩
+      simp only [List.getElem?_eq_getElem hk, hkx]
+  calc _ ≤ _ := Finset.card_le_card hsub
+    _ ≤ (Finset.univ : Finset (Fin d → Option ι)).card := Finset.card_image_le
+    _ = _ := by simp [Finset.card_univ, Fintype.card_option]
+
+variable (A : Matrix ι ι ℤ)
+
+open Classical in
+/-- The witness family: nonempty sets of at most `d` nodes that carry a witness with bound `M`. -/
+noncomputable def Wd (d : ℕ) (M : ℤ) : Finset (Finset ι) :=
+  (Finset.univ : Finset (Finset ι)).filter fun K =>
+    K.Nonempty ∧ K.card ≤ d ∧ ∃ v, UGCharge.Witness A K v M
+
+open Classical in
+/-- A chosen witness vector. -/
+noncomputable def vWd (M : ℤ) (K : Finset ι) : ι → ℤ :=
+  if h : ∃ v, UGCharge.Witness A K v M then Classical.choose h else 0
+
+end Explicit
+
 /-! ### Counting -/
 
 section Count
@@ -292,7 +368,7 @@ lemma sum_val_le {m : ℝ} (hmin : ∀ i, m ≤ hα i) (hc0 : 0 < c0.h) {T : ℕ
   linarith
 
 /-- **Selections versus resets**, via the size of `P`. -/
-lemma sel_le (hg : Good A c0) (h0 : c0.P = ∅) {T : ℕ}
+lemma sel_le (hg : Good A c0) {T : ℕ}
     (hT : ∀ t < T, ¬ TPos hα (run A hα c0 t).p (run A hα c0 t).h) :
     ((Finset.range T).filter fun t => isSel (run A hα c0 t) ∧ ¬ IsReset A hα (run A hα c0 t)).card ≤
       (run A hα c0 T).P.card +
@@ -322,6 +398,200 @@ lemma sel_le (hg : Good A c0) (h0 : c0.P = ∅) {T : ℕ}
         nlinarith
     · rw [if_neg (fun h => hs h.1), if_neg (fun h => hs h.2.1), (step_nonsel A hα hTc hs).1]
       exact ih
+
+/-! ### Phases and resets -/
+
+/-- Reset times before `T`. -/
+noncomputable def resets (T : ℕ) : Finset ℕ :=
+  (Finset.range T).filter fun t => IsReset A hα (run A hα c0 t)
+
+/-- Start of the phase containing `t`: one past the last reset before `t` (or `0`). -/
+noncomputable def g (T t : ℕ) : ℕ := ((resets A hα c0 T).filter (· < t)).sup (· + 1)
+
+lemma g_mono (T : ℕ) : Monotone (g A hα c0 T) := by
+  intro t t' h
+  refine Finset.sup_mono fun u hu => ?_
+  simp only [Finset.mem_filter] at hu ⊢
+  exact ⟨hu.1, lt_of_lt_of_le hu.2 h⟩
+
+lemma g_le_of {T t s : ℕ} (h : ∀ u ∈ resets A hα c0 T, u < t → u < s) : g A hα c0 T t ≤ s := by
+  unfold g
+  refine Finset.sup_le fun u hu => ?_
+  simp only [Finset.mem_filter] at hu
+  exact h u hu.1 hu.2
+
+lemma g_le (T t : ℕ) : g A hα c0 T t ≤ t := g_le_of A hα c0 fun _ _ h => h
+
+lemma g_succ {T t : ℕ} (ht : t ∈ resets A hα c0 T) : g A hα c0 T (t + 1) = t + 1 := by
+  refine le_antisymm (g_le A hα c0 T _) ?_
+  unfold g
+  exact Finset.le_sup (f := (· + 1)) (by simp only [Finset.mem_filter]; exact ⟨ht, by omega⟩)
+
+lemma g_end (T : ℕ) : g A hα c0 T (T + 1) ≤ T :=
+  g_le_of A hα c0 fun u hu _ => by
+    simp only [resets, Finset.mem_filter, Finset.mem_range] at hu; exact hu.1
+
+/-- **Reset count.** If every non-PSD set contains a witness of `W` (all with bound `M`), and the run
+fires a total value of at most `Bn` before its first T-position, then there are at most `|W|·(2m + 2)`
+resets, for any `m` with `M^(m+1)·Bn < (M+1)^m`. -/
+theorem reset_count (hA : UGCharge.OffNonpos A) (hdiag : ∀ i, A i i = 2) {M : ℤ} (hM : 1 ≤ M)
+    {W : Finset (Finset ι)} (vW : Finset ι → ι → ℤ)
+    (hWit : ∀ K ∈ W, K.Nonempty ∧ UGCharge.Witness A K (vW K) M)
+    (hPat : ∀ P, ¬ PSDon A P → ∃ K ∈ W, K ⊆ P) (h0 : c0.P = ∅) {T : ℕ}
+    (hT : ∀ t < T, ¬ TPos hα (run A hα c0 t).p (run A hα c0 t).h)
+    {Bn : ℤ} (hB : ∑ t ∈ Finset.range T, val A hα c0 t ≤ Bn)
+    {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) :
+    (resets A hα c0 T).card ≤ W.card * (2 * m + 2) := by
+  have hplay := play_run A hα c0 hT
+  let w : ℕ → Finset ι := fun t =>
+    if h : IsReset A hα (run A hα c0 t) then Classical.choose (hPat _ h.2.2) else ∅
+  have hw : ∀ t ∈ resets A hα c0 T, w t ∈ W ∧ w t ⊆ insert (j A hα c0 t) (run A hα c0 t).P := by
+    intro t ht
+    simp only [resets, Finset.mem_filter] at ht
+    simp only [w, dif_pos ht.2]
+    exact Classical.choose_spec (hPat _ ht.2.2.2)
+  have hcard : (resets A hα c0 T).card =
+      ∑ K ∈ W, ((resets A hα c0 T).filter (fun t => w t = K)).card :=
+    Finset.card_eq_sum_card_fiberwise fun t ht => (hw t ht).1
+  have hle : ∀ K ∈ W, ((resets A hα c0 T).filter (fun t => w t = K)).card ≤ 2 * m + 2 := by
+    intro K hK
+    obtain ⟨hne, hWK⟩ := hWit K hK
+    refine UGCharge.card_charged hA hdiag hne hM hWK hplay (R := T + 1) (g_mono A hα c0 T)
+      (g_end A hα c0 T) ?_ ?_ ?_ hm
+    · intro t ht
+      simp only [Finset.mem_filter, resets, Finset.mem_range] at ht
+      have := ht.1.1
+      omega
+    · intro t ht i hi
+      simp only [Finset.mem_filter] at ht
+      obtain ⟨htr, rfl⟩ := ht
+      rw [g_succ A hα c0 htr]
+      have hsub := (hw t htr).2 hi
+      rw [Finset.mem_insert] at hsub
+      rcases hsub with rfl | hiP
+      · exact ⟨t, g_le A hα c0 T t, Nat.lt_succ_self t, rfl⟩
+      · obtain ⟨s, hst, hjs, hno⟩ := fired_of_mem A hα c0 h0 t i hiP
+        refine ⟨s, g_le_of A hα c0 fun u hu hut => ?_, by omega, hjs⟩
+        by_contra hus; push Not at hus
+        simp only [resets, Finset.mem_filter] at hu
+        exact hno u hus hut hu.2
+    · intro t ht
+      have htT : t < T := by
+        simp only [Finset.mem_filter, resets, Finset.mem_range] at ht; exact ht.1.1
+      have h2 : g A hα c0 T (t + 1) ≤ T :=
+        (g_mono A hα c0 T (show t + 1 ≤ T + 1 by omega)).trans (g_end A hα c0 T)
+      refine (UGCharge.DK_le_sum (hplay.mono (Nat.zero_le _) h2) K).trans (le_trans ?_ hB)
+      refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
+      · intro u hu
+        simp only [Finset.mem_Ico, Finset.mem_range] at hu ⊢
+        omega
+      · intro u hu _
+        simp only [Finset.mem_range] at hu
+        exact (node_pos hα (hT u hu)).le
+  have hsum := Finset.sum_le_sum hle
+  rw [← hcard, Finset.sum_const, smul_eq_mul] at hsum
+  exact hsum
+
+lemma isSel_zero (h0 : c0.P = ∅) : isSel (run A hα c0 0) := by
+  simp [isSel, run, h0]
+
+/-- **Selection count.** -/
+theorem sel_count (hA : UGCharge.OffNonpos A) (hdiag : ∀ i, A i i = 2) {M : ℤ} (hM : 1 ≤ M)
+    {W : Finset (Finset ι)} (vW : Finset ι → ι → ℤ)
+    (hWit : ∀ K ∈ W, K.Nonempty ∧ UGCharge.Witness A K (vW K) M)
+    (hPat : ∀ P, ¬ PSDon A P → ∃ K ∈ W, K ⊆ P) (h0 : c0.P = ∅) {T : ℕ}
+    (hT : ∀ t < T, ¬ TPos hα (run A hα c0 t).p (run A hα c0 t).h)
+    {Bn : ℤ} (hB : ∑ t ∈ Finset.range T, val A hα c0 t ≤ Bn)
+    {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) :
+    ((Finset.range T).filter fun t => isSel (run A hα c0 t)).card ≤
+      Fintype.card ι + (Fintype.card ι + 1) * (W.card * (2 * m + 2)) := by
+  have hR := reset_count A hα c0 hA hdiag hM vW hWit hPat h0 hT hB hm
+  have hg : Good A c0 := ⟨fun _ => h0, fun _ x hx => by
+    have : x = 0 := funext fun i => hx i (by simp [h0])
+    subst this; simp [Q]⟩
+  have hS := sel_le A hα c0 hg hT
+  have hP := Finset.card_le_univ (run A hα c0 T).P
+  have hsub : ((Finset.range T).filter fun t => isSel (run A hα c0 t)) ⊆
+      ((Finset.range T).filter fun t => isSel (run A hα c0 t) ∧ ¬ IsReset A hα (run A hα c0 t)) ∪
+        resets A hα c0 T := by
+    intro t ht
+    simp only [Finset.mem_filter, Finset.mem_union, resets] at ht ⊢
+    by_cases hr : IsReset A hα (run A hα c0 t)
+    · exact Or.inr ⟨ht.1, hr⟩
+    · exact Or.inl ⟨ht.1, ht.2, hr⟩
+  have h1 := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+  have h2 : ((Finset.range T).filter fun t => IsReset A hα (run A hα c0 t)).card =
+      (resets A hα c0 T).card := rfl
+  rw [h2] at hS
+  nlinarith
+
+/-- **Macro blocks.** A macro block starts at a non-selection step whose predecessor is a selection;
+there are at most as many blocks as selections. -/
+theorem block_count (h0 : c0.P = ∅) (T : ℕ) :
+    ((Finset.range T).filter fun t =>
+        ¬ isSel (run A hα c0 t) ∧ (t = 0 ∨ isSel (run A hα c0 (t - 1)))).card ≤
+      ((Finset.range T).filter fun t => isSel (run A hα c0 t)).card := by
+  have hpos : ∀ t ∈ ((Finset.range T).filter fun t =>
+      ¬ isSel (run A hα c0 t) ∧ (t = 0 ∨ isSel (run A hα c0 (t - 1)))), 0 < t ∧ t < T ∧
+        isSel (run A hα c0 (t - 1)) := by
+    intro t ht
+    simp only [Finset.mem_filter, Finset.mem_range] at ht
+    rcases ht.2.2 with h | h
+    · subst h; exact absurd (isSel_zero A hα c0 h0) ht.2.1
+    · refine ⟨Nat.pos_of_ne_zero fun h' => ?_, ht.1, h⟩
+      subst h'; exact ht.2.1 (isSel_zero A hα c0 h0)
+  refine Finset.card_le_card_of_injOn (fun t => t - 1) ?_ ?_
+  · intro t ht
+    obtain ⟨h1, h2, h3⟩ := hpos t ht
+    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
+    exact ⟨by omega, h3⟩
+  · intro t ht t' ht' he
+    have := (hpos t ht).1; have := (hpos t' ht').1
+    simp only at he
+    omega
+
+/-- **Uniform growth, strategy form.** Suppose every set `P` with `A_P` not PSD contains a nonempty set
+of at most `d` nodes carrying a witness with bound `M`. From a configuration with `P = ∅`, height
+`h₀ ≤ μ·B` and node heights at least `μ > 0`, the strategy reaches a T-position at some time `T`. Before
+`T` it makes at most `n + (n+1)·(n+1)^d·(2m+2)` selections, where `m = M·(⌊log₂(M·B)⌋+1)`, and at most
+as many macro blocks as selections. -/
+theorem ug_strategy (hA : UGCharge.OffNonpos A) (hdiag : ∀ i, A i i = 2) {μ : ℝ} (hμ : 0 < μ)
+    (hmin : ∀ i, μ ≤ hα i) {d M : ℕ} (hM : 1 ≤ M)
+    (hPat : ∀ P, ¬ PSDon A P → ∃ K ⊆ P, K.Nonempty ∧ K.card ≤ d ∧ ∃ v, UGCharge.Witness A K v M)
+    (h0 : c0.P = ∅) (hc0 : 0 < c0.h) {B : ℕ} (hB : c0.h ≤ μ * B) :
+    ∃ T, TPos hα (run A hα c0 T).p (run A hα c0 T).h ∧
+      (∀ t < T, ¬ TPos hα (run A hα c0 t).p (run A hα c0 t).h) ∧
+      ((Finset.range T).filter fun t => isSel (run A hα c0 t)).card ≤
+        Fintype.card ι + (Fintype.card ι + 1) * ((Fintype.card ι + 1) ^ d * (2 * mexp M B + 2)) ∧
+      ((Finset.range T).filter fun t =>
+          ¬ isSel (run A hα c0 t) ∧ (t = 0 ∨ isSel (run A hα c0 (t - 1)))).card ≤
+        ((Finset.range T).filter fun t => isSel (run A hα c0 t)).card := by
+  obtain ⟨T, -, hTT, hT⟩ := run_terminates A hα hμ hmin c0 hc0
+  refine ⟨T, hTT, hT, ?_, block_count A hα c0 h0 T⟩
+  have hWit : ∀ K ∈ Wd A d M, K.Nonempty ∧ UGCharge.Witness A K (vWd A M K) M := by
+    intro K hK
+    simp only [Wd, Finset.mem_filter, Finset.mem_univ, true_and] at hK
+    refine ⟨hK.1, ?_⟩
+    simp only [vWd, dif_pos hK.2.2]
+    exact Classical.choose_spec hK.2.2
+  have hPat' : ∀ P, ¬ PSDon A P → ∃ K ∈ Wd A d M, K ⊆ P := by
+    intro P hP
+    obtain ⟨K, hKP, h1, h2, h3⟩ := hPat P hP
+    exact ⟨K, by simp only [Wd, Finset.mem_filter, Finset.mem_univ, true_and]; exact ⟨h1, h2, h3⟩, hKP⟩
+  have hsum : ∑ t ∈ Finset.range T, val A hα c0 t ≤ (B : ℤ) := by
+    have h := sum_val_le A hα c0 hmin hc0 hT
+    have : ((∑ t ∈ Finset.range T, val A hα c0 t : ℤ) : ℝ) ≤ (B : ℝ) := by
+      by_contra hc; push Not at hc; nlinarith
+    exact_mod_cast this
+  have hm : (M : ℤ) ^ (mexp M B + 1) * (B : ℤ) < ((M : ℤ) + 1) ^ mexp M B := by
+    exact_mod_cast mexp_spec M B hM
+  have hS := sel_count A hα c0 hA hdiag (by exact_mod_cast hM) (vWd A M) hWit hPat' h0 hT hsum hm
+  have hW : (Wd A d M).card ≤ (Fintype.card ι + 1) ^ d := by
+    refine le_trans (Finset.card_le_card fun K hK => ?_) (card_small d)
+    simp only [Wd, Finset.mem_filter, Finset.mem_univ, true_and] at hK ⊢
+    exact hK.2.1
+  calc _ ≤ _ := hS
+    _ ≤ _ := by gcongr
 
 end Count
 

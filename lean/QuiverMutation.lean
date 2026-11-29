@@ -126,3 +126,6 @@ import QuiverMutation.AxisFacts
 import QuiverMutation.AxisFactsProof
 import QuiverMutation.TheoremBT2
 import QuiverMutation.FieldRedundancy
+import QuiverMutation.UGCharge
+import QuiverMutation.UGFinitePlay
+import QuiverMutation.UGStrategy

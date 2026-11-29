@@ -494,3 +494,8 @@ FINITE-AFFINE v2 (solved), RATIONAL (pending), AFFINE-MACRO (pending), STEPBOUND
 **Docs:** PROVER-INSIGHTS rounds 1–12; STOPPING-CONDITION.md (Part A poly-time procedure, Part B adj.sage rules).
 **Standing:** max 2 agents (user said 1 helper, must be opus); agents must not read ~/.claude; back up not delete;
 journal before tool calls; commit only specific files.
+
+## 2026-11-29T03:36:10Z post-compact resume
+- Resuming UGStrategy.lean: apply phase_count at reset times (see handoff above).
+- 03:41:13 reset_count/sel_count/block_count compile, std axioms. Now: ug_strategy (explicit m, W from hPat, |W|<=(n+1)^d).
+- 03:42:14 ug_strategy PROVED (std axioms), hyp = pattern lemma (d=16,M=231). Next: root imports, then pattern lemma plan.
