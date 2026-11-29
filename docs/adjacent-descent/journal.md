@@ -556,3 +556,17 @@ journal before tool calls; commit only specific files.
 - 08:36:10 accel_impl PROVED (std axioms). Next: accel_impl_poly assembly (pot_le via call_map2, cost_le, accel_end).
 - 08:37:10 accel_impl_poly PROVED (std axioms): computable ACCEL-R with budget >= c (c <= nX + usum(ubd+1)(nX+1)) returns Pi_phi. Hyps: oracle exact, hcap (entries<=E & DivOK at good run), hAff (AffSpec), hUb.
 - 08:43:29 AccelEntry.lean: coord_le, w0_entry_le, entry_bound, euclid_root, divOK_of_entries, hcap_of (std axioms) — discharges hcap of accel_impl given h (simple heights) and H' (std basis heights).
+- HANDOFF 2026-11-29 (late): computable ACCEL-R correctness DONE (accel_impl_poly) with hcap discharged
+  (AccelEntry.hcap_of).
+  Remaining hypotheses / tasks:
+  1. AffSpec: the helper is running (`lean/QuiverMutation/Affine/`, `docs/lean-ug/AFFINE-LEAN-NOTES.md`).
+  2. A concrete exact Oracle: an approximation of `t` by bisection with the dominance test (`LinAlg` charpoly);
+     queries as polynomials in `t` via the `LinAlg` adjugate; `ExactSign.sign_oracle`.
+  3. Cost bounds:
+     * `accelC` cost `≤ C(b+1)(m+1)²` (two-part induction: successful runs by consumed budget, failing runs by
+       budget);
+     * `reduceC` cost `≤ (Ub+1)·segment cost`;
+     * oracle and affM costs bounded through the bit sizes of capped vectors.
+  4. Caps closed form: `h, H', H₀` via `AccelCaps` and `KBound`, `log₂` of them polynomial.
+  5. Outer algorithm: SELECT, grid `s_j`, certificate stage (least `m` + checker; powering bit sizes), UNIT branch
+     (one-vertex extension + Seven's companions), top-level theorem.
