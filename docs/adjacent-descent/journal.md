@@ -442,3 +442,5 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - Finding: Lean lacks descent-side Lemma heights/caps (has std_height for standard chamber; EntryBoundOK assumed in AdjNo). Item 1 = (i) bridge ACCEL reductions -> UGCharge game, (ii) conditional macro count, (iii) heights/caps at frames via slice chambers (big).
 - User: prover finished, prover-logs-9.txt. Reading (pausing bridge work).
 - Log 9 = round 10: |K|<=16 and plays <= C(s+3,3), classification-free; checked; recorded; LEAN plan updated; prompt marked solved.
+- User OK: write prover prompts 1 (finite/affine branch via descent), 2 (all-integer arithmetic), 3 (simpler affine macro). Gathering definitions from writeup.
+- Wrote 3 self-contained prover prompts: FINITE-AFFINE, RATIONAL, AFFINE-MACRO.
