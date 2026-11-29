@@ -89,7 +89,7 @@ def topC (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Costed (Option (Fin n)) :
 def capOK (E : ℕ) (Γ : Fin n → Vec n) : Bool := decide (∀ i j, |Γ i j| ≤ (E : ℤ))
 
 /-- **The main loop of ACCEL-R** with a budget. -/
-def accelC (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+def accelC (affM : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
     (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ) :
     (budget : ℕ) → (I : Finset (Fin n)) → (Γ : Fin n → Vec n) →
       Costed (Option {p : (Fin n → Vec n) × ℕ // p.2 ≤ budget})
@@ -116,7 +116,7 @@ def accelC (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Ve
             match r1 with
             | none => pure none
             | some ⟨(Γ1, b1), hb1⟩ => do
-              let r2 ← reduceC O A affM cap (I.erase y) y (Ub + 1) ∅ Γ1 0
+              let r2 ← reduceC O A (affM (I.erase y) y) cap (I.erase y) y (Ub + 1) ∅ Γ1 0
               match r2 with
               | none => pure none
               | some (Γ2, k) =>

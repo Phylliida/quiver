@@ -206,12 +206,14 @@ lemma topC_tr (I : Finset (Fin n)) (Γ : Fin n → Vec n) : (topC O I (tr L Γ))
   · rfl
   · simp only [Costed.val_bind, Costed.val_pure, tr_apply, ltC_tr O O' hF]
 
-include haff hcap in
+include hcap in
 /-- **The main loop commutes with the frame change.** Run in the input frame from `Γ`, it returns `Γ'` with
 `b` budget left exactly when the run in the seed frame from `L ∘ Γ` returns `L ∘ Γ'` with `b` left. -/
-theorem accelC_tr (E Ub : ℕ) (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) :
-    (accelC O A affM cap E Ub budget I (tr L Γ)).val.map Subtype.val =
-      (accelC O' A' affM' cap' E Ub budget I Γ).val.map (fun p => (tr L p.1.1, p.1.2)) := by
+theorem accelC_tr {affA affA' : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
+    (haffA : ∀ S y Γ P, (affA S y (tr L Γ) P).val = tr L (affA' S y Γ P).val)
+    (E Ub : ℕ) (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) :
+    (accelC O A affA cap E Ub budget I (tr L Γ)).val.map Subtype.val =
+      (accelC O' A' affA' cap' E Ub budget I Γ).val.map (fun p => (tr L p.1.1, p.1.2)) := by
   induction budget using Nat.strong_induction_on generalizing I Γ with
   | _ b ihb =>
   induction hI : I.card using Nat.strong_induction_on generalizing I Γ with
@@ -228,7 +230,7 @@ theorem accelC_tr (E Ub : ℕ) (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n �
         split_ifs with hy
         · have h1 := ihI (I.erase y).card (by rw [← hI]; exact Finset.card_erase_lt_of_mem hy) (I.erase y) Γ rfl
           simp only [Costed.val_bind]
-          rcases hr1 : (accelC O' A' affM' cap' E Ub b (I.erase y) Γ).val with _ | ⟨⟨Γ1, b1⟩, hb1⟩
+          rcases hr1 : (accelC O' A' affA' cap' E Ub b (I.erase y) Γ).val with _ | ⟨⟨Γ1, b1⟩, hb1⟩
           · rw [hr1, Option.map_none, Option.map_eq_none_iff] at h1
             rw [h1]; rfl
           · rw [hr1, Option.map_some, Option.map_eq_some_iff] at h1
@@ -238,8 +240,8 @@ theorem accelC_tr (E Ub : ℕ) (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n �
             subst Γq bq
             rw [hq]
             dsimp only
-            simp only [Costed.val_bind, reduceC_tr O O' hF haff hcap]
-            rcases (reduceC O' A' affM' cap' (I.erase y) y (Ub + 1) ∅ Γ1 0).val with _ | ⟨Γ2, k⟩
+            simp only [Costed.val_bind, reduceC_tr O O' hF (haffA (I.erase y) y) hcap]
+            rcases (reduceC O' A' (affA' (I.erase y) y) cap' (I.erase y) y (Ub + 1) ∅ Γ1 0).val with _ | ⟨Γ2, k⟩
             · rfl
             · dsimp only [Option.map_some, Prod.map, id]
               split_ifs with hk

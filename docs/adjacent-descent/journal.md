@@ -631,3 +631,8 @@ journal before tool calls; commit only specific files.
   and docs/lean-ug/AFFINE-LEAN-NOTES.md; resume it with SendMessage. NEXT for me: the hψ lemma (some ε, ±,
   ev(±psiF_ε) = η·φ_u∘T, η > 0) per the "Outer algorithm: plan" in POLY-BLUEPRINT.md; then grid/hgood,
   certificate stage, log-size bounds, top-level decideP.
+- RESUMED after limit reset. Plan: resume affine helper (SendMessage), then hψ lemma.
+- Committed helper's Affine/ (4cc477f): affMacro A O S y, affMacro_affSpec (AffSpec at cartan B). Resumed helper on
+  affMacro_tr (frame change), then cost. NOW (me): accelC takes affM S y; reduceC gets affM (I.erase y) y.
+- DONE: accelC takes affM S y (reduceC gets affM (I.erase y) y); AccelAffine.accel_input_affine: input-frame run with
+  Affine.affMacro, hAff discharged by affMacro_affSpec; only haff (macro frame change; helper) left as hypothesis.

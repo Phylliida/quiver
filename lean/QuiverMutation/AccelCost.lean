@@ -502,16 +502,17 @@ lemma ar_ep3 {b b1 k m p : ℕ} (h1 : b1 ≤ b) (h2 : k + 1 ≤ b1) (h3 : p ≤ 
 def cIter (n Co E Ca Ub : ℕ) : ℕ :=
   n * n * n + cFind n Co E + cMac n Co E + cTop n Co + (Ub + 1) * cRedStep n Co Ca
 
-include hquad hA hcapE haffC in
+include hquad hA hcapE in
 /-- **The cost of the main loop on every input.** With budget `b` on `I`, the loop costs at most
 `cIter · ((b + 1)(|I| + 1) + |I|)`; when it returns with `b'` budget left, at most
 `cIter · ((b − b')(|I| + 1) + |I|)`. -/
-theorem cost_accelC_le (hV : qV n a E ≤ V) (Ub : ℕ) :
+theorem cost_accelC_le {affA : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
+    (haffA : ∀ S y Γ P, cap Γ = true → (affA S y Γ P).cost ≤ Ca) (hV : qV n a E ≤ V) (Ub : ℕ) :
     ∀ (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n),
-      (accelC O A affM cap E Ub budget I Γ).cost ≤
+      (accelC O A affA cap E Ub budget I Γ).cost ≤
           cIter n Co E Ca Ub * ((budget + 1) * (I.card + 1) + I.card) ∧
-        ∀ p, (accelC O A affM cap E Ub budget I Γ).val = some p →
-          (accelC O A affM cap E Ub budget I Γ).cost ≤
+        ∀ p, (accelC O A affA cap E Ub budget I Γ).val = some p →
+          (accelC O A affA cap E Ub budget I Γ).cost ≤
             cIter n Co E Ca Ub * ((budget - p.1.2) * (I.card + 1) + I.card) := by
   set K := cIter n Co E Ca Ub with hK
   intro budget
@@ -547,7 +548,7 @@ theorem cost_accelC_le (hV : qV n a E ≤ V) (Ub : ℕ) :
     have hcard : (I.erase y).card = m' := by rw [Finset.card_erase_of_mem hy, hI]; rfl
     obtain ⟨hany1, hsucc1⟩ := ihI m' (by omega) (I.erase y) hcard Γ
     simp only [Costed.cost_bind, Costed.val_bind]
-    rcases hr1 : (accelC O A affM cap E Ub b (I.erase y) Γ).val with _ | ⟨⟨Γ1, b1⟩, hb1⟩
+    rcases hr1 : (accelC O A affA cap E Ub b (I.erase y) Γ).val with _ | ⟨⟨Γ1, b1⟩, hb1⟩
     · refine ⟨?_, fun p hp => by simp at hp⟩
       simp only [Costed.cost_pure, add_zero]
       have := K_add (c := n * n * n + ((findThickC O A E I Γ).cost + (topC O I Γ).cost)) (by omega) hany1
@@ -557,11 +558,11 @@ theorem cost_accelC_le (hV : qV n a E ≤ V) (Ub : ℕ) :
     have hb1' : b1 ≤ b := hb1
     dsimp only
     simp only [Costed.cost_bind, Costed.val_bind]
-    have hred := cost_reduceC_le O hlin hA hcapE haffC hV (I.erase y) y (Ub + 1) ∅ Γ1 0
+    have hred := cost_reduceC_le O hlin hA hcapE (haffA (I.erase y) y) hV (I.erase y) y (Ub + 1) ∅ Γ1 0
     have hc1 : n * n * n + ((findThickC O A E I Γ).cost + (topC O I Γ).cost) +
-        (reduceC O A affM cap (I.erase y) y (Ub + 1) ∅ Γ1 0).cost ≤ K := by
+        (reduceC O A (affA (I.erase y) y) cap (I.erase y) y (Ub + 1) ∅ Γ1 0).cost ≤ K := by
       simp only [hK, cIter]; omega
-    rcases hr2 : (reduceC O A affM cap (I.erase y) y (Ub + 1) ∅ Γ1 0).val with _ | ⟨Γ2, k⟩
+    rcases hr2 : (reduceC O A (affA (I.erase y) y) cap (I.erase y) y (Ub + 1) ∅ Γ1 0).val with _ | ⟨Γ2, k⟩
     · refine ⟨?_, fun p hp => by simp at hp⟩
       simp only [Costed.cost_pure, add_zero]
       have := K_add hc1 hs1 (ar_ep1 hb1')

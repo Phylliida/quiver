@@ -220,12 +220,12 @@ variable {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ) 
   (hw0 : IsW (cartan B) w0) (hP : PosSys B φ = WPos B w0) {hmin : ℝ} (hm : 0 < hmin)
   (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (H0 : ℝ) {Bn : ℕ} (hBn : H0 ≤ hmin * Bn)
   {A' T Tinv : Mat n} {ψ : Fin n → ℝ} {η : ℝ} (hF : FrameChange (cartan B) A' T φ ψ η) (hTinv : Tinv * T = 1)
-  (O' : Oracle ψ) {affM affM' : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
-  (haff : ∀ Γ P, (affM (tr T Γ) P).val = tr T (affM' Γ P).val) (E Ub : ℕ)
+  (O' : Oracle ψ) {affM affM' : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
+  (haff : ∀ S y Γ P, (affM S y (tr T Γ) P).val = tr T (affM' S y Γ P).val) (E Ub : ℕ)
   (hcap : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ H0) → capOK E (tr Tinv Γ.1) = true ∧ DivOK B φ E Γ.1)
   (hAff : ∀ (Γ0 : St B φ) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
     (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → (∀ i, ev φ (Γ0.1 i) ≤ H0) →
-    AffSpec S y Γ0 affM)
+    AffSpec S y Γ0 (affM S y))
   (hUb : ∀ r < n, ubd r Bn ≤ Ub)
 
 include hB hgen hw0 hP hm hmle hBn hF hTinv haff hcap hAff hUb
@@ -250,7 +250,7 @@ theorem accel_input_run (Γ0 : St B φ) (hH : ∀ i, ev φ (Γ0.1 i) ≤ H0) (Γ
     intro budget hb
     have h := himpl budget hb
     unfold accelV at h
-    rw [← h0, accelC_tr (Oracle.ofSpec φ) O' hF haff hcap'] at h
+    rw [← h0, accelC_tr (Oracle.ofSpec φ) O' hF hcap' haff] at h
     obtain ⟨p, hp, hp'⟩ := Option.map_eq_some_iff.1 h
     simp only [Prod.mk.injEq] at hp'
     refine ⟨p.1.1, hp'.1, ?_⟩
@@ -289,10 +289,10 @@ theorem accel_input_good {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) 
     (hψ : ∀ v : Vec n, ev ψ v = η * ev (phiU sd u) (T *ᵥ v))
     {H : ℝ} (hHpos : 0 < H) (hH : ∀ a, |ev ψ (simple a)| ≤ H) {Bn : ℕ}
     (hBn : H ≤ η * (Real.sqrt u * (min δ 2 * Real.sqrt (nuLow n (wT n β) * |ellP sd ⬝ᵥ sd.yp|))) * Bn)
-    (O' : Oracle ψ) {affM affM' : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
-    (haff : ∀ Γ P, (affM (tr T Γ) P).val = tr T (affM' Γ P).val)
+    (O' : Oracle ψ) {affM affM' : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
+    (haff : ∀ S y Γ P, (affM S y (tr T Γ) P).val = tr T (affM' S y Γ P).val)
     (hAff : ∀ (Γ0 : St B (phiU sd u)) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
-      (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → AffSpec S y Γ0 affM)
+      (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → AffSpec S y Γ0 (affM S y))
     {E Ub : ℕ} (hE : Bn * (n.factorial * (max 1 Bn) ^ n) ≤ E) (hUb : ∀ r < n, ubd r Bn ≤ Ub) :
     ∃ (w0 : Mat n) (Γ'' : Fin n → Vec n) (c : ℕ),
       (∃ π : Equiv.Perm (Fin n), ∀ i, T *ᵥ Γ'' i = w0 *ᵥ simple (π i)) ∧

@@ -223,7 +223,7 @@ lemma msteps_strict {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ,
 
 section Unfold
 
-variable (B) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+variable (B) (affM : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
   (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ)
 
 /-- The value of the loop, forgetting the bound on the remaining budget. -/
@@ -250,7 +250,7 @@ lemma accelV_episode {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
     (hcap : cap Γ = true) (hth : (findThickC O (cartan B) E I Γ).val = none) {y : Fin n}
     (hy : (topC O I Γ).val = some y) (hyI : y ∈ I) {Γ1 Γ2 : Fin n → Vec n} {b1 k : ℕ}
     (h1 : accelV B O affM cap E Ub budget (I.erase y) Γ = some (Γ1, b1))
-    (h2 : (reduceC O (cartan B) affM cap (I.erase y) y (Ub + 1) ∅ Γ1 0).val = some (Γ2, k)) (hk : k + 1 ≤ b1) :
+    (h2 : (reduceC O (cartan B) (affM (I.erase y) y) cap (I.erase y) y (Ub + 1) ∅ Γ1 0).val = some (Γ2, k)) (hk : k + 1 ≤ b1) :
     accelV B O affM cap E Ub budget I Γ = accelV B O affM cap E Ub (b1 - k - 1) I Γ2 := by
   unfold accelV at h1 ⊢
   rw [accelC.eq_1, if_neg (not_not.2 hpos), dif_neg hb, if_neg (by simp [hcap])]
@@ -271,12 +271,12 @@ section Impl
 variable {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ) {w0 : Mat n}
   (hw0 : IsW (cartan B) w0) (hP : PosSys B φ = WPos B w0) {hmin : ℝ} (hm : 0 < hmin)
   (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (H0 : ℝ) {Bn : ℕ} (hBn : H0 ≤ hmin * Bn)
-  (O : Oracle φ) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+  (O : Oracle φ) (affM : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
   (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ)
   (hcap : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ H0) → cap Γ.1 = true ∧ DivOK B φ E Γ.1)
   (hAff : ∀ (Γ0 : St B φ) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
     (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → (∀ i, ev φ (Γ0.1 i) ≤ H0) →
-    AffSpec S y Γ0 affM)
+    AffSpec S y Γ0 (affM S y))
   (hUb : ∀ r < n, ubd r Bn ≤ Ub)
 
 include hB hgen hw0 hP hm hmle hBn hcap hAff hUb
@@ -374,7 +374,7 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
     have hcardS : (I.erase y).card < n := by
       have := Finset.card_le_univ I
       rw [Finset.card_erase_of_mem hy]; simp at this; omega
-    obtain ⟨Γ2, kr, hres, hks, hT, hkr⟩ := reduce_correct O hB hgen hm hmle hyS hSnp affM
+    obtain ⟨Γ2, kr, hres, hks, hT, hkr⟩ := reduce_correct O hB hgen hm hmle hyS hSnp (affM (I.erase y) y)
       (hAff Γ1 (I.erase y) y hyS hSnp hH1) (fun Γ' hΓ' => (hcap Γ' fun k => (hΓ' k).trans (hH1 k)).1)
       ((hH1 y).trans hBn)
       (b := Ub + 1) (by have := hUb _ hcardS; omega)
