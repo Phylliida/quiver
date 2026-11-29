@@ -816,3 +816,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   [H^{−2(n−1)}, H^n], endpoints ≤ H^{3n}, m ≤ 1+1502 n⌈log₂H⌉ = O(n²(L+log n)), c^m entries O(n²(L+log n)) bits.
   Recording R15; updating PRACTICAL prompt (v2) with these as proved, barrier 5 removed.
 - UNIT helper DONE: decideUnitC sound/complete(CompSys)/cost ≤ PU = 64(n+2)^9(s+1) ≤ (n+s+3)^14. Verifying + hookup (DecideFinal: FADecider instance, K = 269).
+- DONE 6afc763: mutationAcyclic_in_P (decidePoly, cost ≤ (n+s+3)^272, std axioms). Prompt PRACTICAL v2 (0743e7c). Full Tests/Axioms scan running in background.

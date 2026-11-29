@@ -438,3 +438,18 @@ Note `η√u = κ√A`, which does not depend on `j`.
 * A helper is writing the computable algorithm `decideUnitC`, with soundness, completeness from `CompSys`, and
   a cost bound.
 * Then the final assembly: `decideP := decideCompC decideUnitC` and a closed-form cost bound.
+
+## DONE: mutation-acyclicity is in P (2026-11-29, commit 6afc763, standard axioms)
+
+`DecideFinal.mutationAcyclic_in_P`. For every skew-symmetric `B : Mat n`:
+* `(decidePoly B).val = true ↔ MutationAcyclic B`;
+* `(decidePoly B).cost ≤ (n + size(maxAbs B) + 3)^272`.
+
+How the procedure is assembled:
+* `decidePoly = decideP unitDecider` recurses over connected components (`decideCompC`).
+* On each component it runs `decideUnitC`, the one-vertex extension algorithm (helper, `UnitAlgo*.lean`).
+  Its cost is `64(n+2)^9(s+1)`.
+* If that rejects, it runs the wild decider `decidePW'`.
+
+The exponent 272 comes from loose bounds in the wild branch. `PROVER-PROMPT-PRACTICAL.md` (v2, after R15)
+asks for an `Õ(n⁸L²)` algorithm.
