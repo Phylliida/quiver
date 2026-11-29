@@ -670,3 +670,7 @@ journal before tool calls; commit only specific files.
 - Commit 347ed07 (CertStage). Started Opus helper on SELECT (SelectStage.lean, notes SELECT-LEAN-NOTES.md):
   candidates list (poly length) containing a seed order passing λ± test; winding step (2); class→order; check use
   of Theorem M / Lemma D.
+- HANDOFF (usage limit, 2026-11-29 late): SELECT helper stopped by the rate limit mid-work; any files it wrote
+  (lean/QuiverMutation/Select*.lean new files, docs/lean-ug/SELECT-LEAN-NOTES.md) are UNVERIFIED and uncommitted.
+  Next: inspect them, build, scan for sorry/axiom, then resume or restart the SELECT task (prompt idea in this
+  journal entry above). Last verified commit: 347ed07 (CertStage) + 6b32e37 (journal).
