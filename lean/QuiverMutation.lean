@@ -141,3 +141,4 @@ import QuiverMutation.UGRel
 import QuiverMutation.AccelRel
 import QuiverMutation.AccelImpl
 import QuiverMutation.UGTest
+import QuiverMutation.AccelReduce

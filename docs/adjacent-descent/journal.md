@@ -527,3 +527,4 @@ journal before tool calls; commit only specific files.
 - 08:08:09 Blueprint: item 4 step 3 design (oracle, entry cap E*, REDUCE, budgeted loop, assembly).
 - 08:10:42 AccelImpl.lean stage A: Oracle, normPosC, ltC, floorSearchC, divKC, macroNewC, thickC with exactness lemmas (std axioms).
 - 08:14:13 UGTest.lean (B1): computable psdTest via bounded witness search, psdTest_iff (std axioms); #eval sanity ok.
+- 08:15:54 AccelReduce.lean: REDUCE implementation (tposC, selC, fireAt, simBlock, reduceC w/ affM param) compiles. Next: B7 correctness via partial-run record + append + red_rel.
