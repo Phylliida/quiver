@@ -286,3 +286,11 @@ Note `η√u = κ√A`, which does not depend on `j`.
     `T⁻¹Π_φ` within the polynomial budget.
   * Still to do for the macro: tie `Vq n a E X` to the oracle size used by `ExactCost`, and combine its cost with
     `cost_accelC_le`.
+* **Oracle inputs done (2026-11-29, `OracleData.lean`):** `seed_oracle_inputs`.
+  * `fch = berk n Φ_in` is monic of degree `n`, with root `ρ`, and dominates its complex roots (`sd.maximal`).
+  * `c = Φ_in` has eigenvector `L⁻¹y⁺`.
+  * `S = rowS Φ_in` (`eig_le_rowS`: `ρ ≤ rowS − 1`).
+  * Together these give all hypotheses of `mkOracle` with bracket `[0, S]`.
+* **Combined cost (`AccelCostF.cost_accelC_affF`):** the loop with `affMacroF` costs at most
+  `cIter n Co E (CFP n a (size E) X Co) Ub · ((b+1)(|I|+1)+|I|)` on every input.
+* Helper running: closed-form caps (`CapsClosed.lean`).

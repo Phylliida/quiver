@@ -654,3 +654,5 @@ journal before tool calls; commit only specific files.
   (compiles). Waiting for axioms scan before rebuild. Next helper task: closed-form constants feeding caps_height.
 - Started fresh Opus helper on closed-form caps (CapsClosed.lean, notes CAPS-LEAN-NOTES.md). DONE (me):
   AccelCostF.cost_accelC_affF (whole loop with fueled macro, cost on every input).
+- NOW (me): OracleData.lean: realPoly_berk, rowS, eig_le_rowS, seed_oracle_inputs (mkOracle hypotheses from seed data).
+- DONE: OracleData.seed_oracle_inputs (mkOracle hypotheses from seed data). Builds, std axioms.

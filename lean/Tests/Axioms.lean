@@ -179,6 +179,7 @@ open QuiverMutation
 #print axioms QuiverMutation.Accel.accel_input_affine
 #print axioms QuiverMutation.Accel.accel_input_affineF
 #print axioms QuiverMutation.Accel.cost_accelC_affF
+#print axioms QuiverMutation.seed_oracle_inputs
 #print axioms QuiverMutation.Affine.cost_affMacroF_le_poly
 #print axioms QuiverMutation.Affine.affMacroF_affSpecH_le
 #print axioms QuiverMutation.psiF_phiU

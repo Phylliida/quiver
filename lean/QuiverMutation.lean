@@ -162,6 +162,7 @@ import QuiverMutation.Grid
 import QuiverMutation.AdjEval
 import QuiverMutation.AccelAffineF
 import QuiverMutation.AccelCostF
+import QuiverMutation.OracleData
 import QuiverMutation.Affine.CostPoly
 import QuiverMutation.Affine.TransportF
 import QuiverMutation.Affine.SpecF
