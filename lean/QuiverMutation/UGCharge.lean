@@ -392,6 +392,96 @@ theorem charge_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag 
     simp only
     linarith
 
+/-! ### Counting phases -/
+
+/-- Phases charged to one witness: if the phases `k ∈ S` (with `k + 1 < R`) all fire every node of `K`,
+there are at most `2m + 2` of them. -/
+lemma card_charged {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {K : Finset (Fin r)} (hK : K.Nonempty) {v : Fin r → ℤ} {M : ℤ} (hM : 1 ≤ M)
+    (hW : Witness A K v M) {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+    {R : ℕ} {q : ℕ → ℕ} (hq : Monotone q) (hqT : q R ≤ T) {S : Finset ℕ}
+    (hS : ∀ k ∈ S, k + 1 < R)
+    (hfire : ∀ k ∈ S, ∀ i ∈ K, ∃ t, q k ≤ t ∧ t < q (k + 1) ∧ j t = i)
+    {Bn : ℤ} (hB : ∀ k ∈ S, DK p j K (q k) (q (k + 1)) ≤ Bn)
+    {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) : S.card ≤ 2 * m + 2 := by
+  set n := S.card
+  let emb := S.orderEmbOfFin rfl
+  let f : ℕ → ℕ := fun k => if h : k < n then emb ⟨k, h⟩ else 0
+  have fmem : ∀ k (h : k < n), f k ∈ S := by
+    intro k h; simp only [f, dif_pos h]; exact S.orderEmbOfFin_mem rfl _
+  have fmono : ∀ k, k + 1 < n → f k + 1 ≤ f (k + 1) := by
+    intro k h
+    simp only [f, dif_pos h, dif_pos (show k < n by omega)]
+    have : emb ⟨k, by omega⟩ < emb ⟨k + 1, h⟩ := emb.strictMono (Fin.mk_lt_mk.2 (Nat.lt_succ_self k))
+    omega
+  refine charge_count hA hdiag hK hM hW hplay (N := n) (s := fun k => q (f k))
+    (e := fun k => q (f k + 1)) (fun k _ => hq (Nat.le_succ _)) ?_ ?_ ?_ ?_ hm
+  · intro k hk
+    exact (hq (show f k + 1 ≤ R by have := hS _ (fmem k hk); omega)).trans hqT
+  · intro k hk
+    exact hq (fmono k hk)
+  · intro k hk
+    exact hfire _ (fmem k hk)
+  · intro k hk
+    exact hB _ (fmem k hk)
+
+/-- **Phase count.** A legal play on `[0, T)` is cut into phases `[q k, q (k+1))`, `k < R`. Every phase
+but the last is charged to a witness `w k ∈ W`, all of whose nodes fire in that phase. All witnesses
+share the bound `M`, and each phase carries at most `Bn` of fired value at the nodes of any witness.
+If `M^(m+1)·Bn < (M+1)^m`, then `R ≤ |W|·(2m + 2) + 1`. -/
+theorem phase_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {M : ℤ} (hM : 1 ≤ M) {W : Finset (Finset (Fin r))} (vW : Finset (Fin r) → Fin r → ℤ)
+    (hWit : ∀ K ∈ W, K.Nonempty ∧ Witness A K (vW K) M)
+    {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+    {R : ℕ} {q : ℕ → ℕ} (hq : Monotone q) (hqT : q R ≤ T)
+    (w : ℕ → Finset (Fin r)) (hw : ∀ k, k + 1 < R → w k ∈ W)
+    (hfire : ∀ k, k + 1 < R → ∀ i ∈ w k, ∃ t, q k ≤ t ∧ t < q (k + 1) ∧ j t = i)
+    {Bn : ℤ} (hB : ∀ k, k + 1 < R → ∀ K ∈ W, DK p j K (q k) (q (k + 1)) ≤ Bn)
+    {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) :
+    R ≤ W.card * (2 * m + 2) + 1 := by
+  have hcard : (Finset.range (R - 1)).card =
+      ∑ K ∈ W, ((Finset.range (R - 1)).filter (fun k => w k = K)).card :=
+    Finset.card_eq_sum_card_fiberwise fun k hk => hw k (by simp at hk; omega)
+  have hle : ∀ K ∈ W, ((Finset.range (R - 1)).filter (fun k => w k = K)).card ≤ 2 * m + 2 := by
+    intro K hK
+    obtain ⟨hne, hWK⟩ := hWit K hK
+    refine card_charged hA hdiag hne hM hWK hplay hq hqT ?_ ?_ ?_ hm
+    · intro k hk; simp only [Finset.mem_filter, Finset.mem_range] at hk; omega
+    · intro k hk
+      simp only [Finset.mem_filter, Finset.mem_range] at hk
+      exact hk.2 ▸ hfire k (by omega)
+    · intro k hk
+      simp only [Finset.mem_filter, Finset.mem_range] at hk
+      exact hB k (by omega) K hK
+  have hsum := Finset.sum_le_sum hle
+  rw [← hcard, Finset.card_range, Finset.sum_const, smul_eq_mul] at hsum
+  omega
+
+/-- **Step count.** If moreover every phase has at most `P` steps (`q (k+1) ≤ q k + P`), `q 0 = 0` and
+`q R = T`, then the play has at most `(|W|·(2m + 2) + 1)·P` steps. -/
+theorem step_count {A : Matrix (Fin r) (Fin r) ℤ} (hA : OffNonpos A) (hdiag : ∀ i, A i i = 2)
+    {M : ℤ} (hM : 1 ≤ M) {W : Finset (Finset (Fin r))} (vW : Finset (Fin r) → Fin r → ℤ)
+    (hWit : ∀ K ∈ W, K.Nonempty ∧ Witness A K (vW K) M)
+    {p : ℕ → Fin r → ℤ} {j : ℕ → Fin r} {T : ℕ} (hplay : Play A p j 0 T)
+    {R : ℕ} {q : ℕ → ℕ} (hq : Monotone q) (hq0 : q 0 = 0) (hqT : q R = T)
+    {P : ℕ} (hP : ∀ k < R, q (k + 1) ≤ q k + P)
+    (w : ℕ → Finset (Fin r)) (hw : ∀ k, k + 1 < R → w k ∈ W)
+    (hfire : ∀ k, k + 1 < R → ∀ i ∈ w k, ∃ t, q k ≤ t ∧ t < q (k + 1) ∧ j t = i)
+    {Bn : ℤ} (hB : ∀ k, k + 1 < R → ∀ K ∈ W, DK p j K (q k) (q (k + 1)) ≤ Bn)
+    {m : ℕ} (hm : M ^ (m + 1) * Bn < (M + 1) ^ m) :
+    T ≤ (W.card * (2 * m + 2) + 1) * P := by
+  have hR := phase_count hA hdiag hM vW hWit hplay hq hqT.le w hw hfire hB hm
+  have hqk : ∀ k ≤ R, q k ≤ k * P := by
+    intro k hk
+    induction k with
+    | zero => simp [hq0]
+    | succ k ih =>
+      have := hP k (by omega); have := ih (by omega)
+      nlinarith
+  calc T = q R := hqT.symm
+    _ ≤ R * P := hqk R le_rfl
+    _ ≤ (W.card * (2 * m + 2) + 1) * P := Nat.mul_le_mul_right P hR
+
 end UGCharge
 
 end QuiverMutation

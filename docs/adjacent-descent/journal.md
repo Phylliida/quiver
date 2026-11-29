@@ -430,3 +430,7 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
 - User: Lean goal = everything proved with only standard axioms (no axiom decls; hypotheses must be discharged eventually).
 - UGCharge.lean: defs, L monotonicity, Play, Dn/DK, L_gain, two-sided estimate compile. Adding counting lemma.
 - UGCharge.lean: charge_count + count_bound proved, axioms = standard 3. Next: abstract phase count (grouping phases by witness via orderEmbOfFin).
+
+## 2026-11-28 night — drafting three prover prompts (user request)
+Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG without rank<=10 hyperbolic classification, (3) lighter affine macro. Reading STOPPING-CONDITION.md, PROVER-PROMPT-UG.md, prover-logs-8 first. Output: docs/adjacent-descent/PROVER-PROMPT-{FINITE,UG-ELEM,AFFINE}.md.
+- UGCharge.lean: card_charged, phase_count, step_count proved. Remaining for full UG: witness vectors (|K|<=10 + bound M), finite-play bound (|Phi+|), concrete strategy. Checking Mathlib for Dynkin/Smith classification.
