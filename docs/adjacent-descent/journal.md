@@ -643,3 +643,4 @@ journal before tool calls; commit only specific files.
 - Helper done: Affine/Transport.lean (affMacro_tr, no inverse needed), Affine/Cost.lean (cost under R1–R4). Verified,
   committed. accel_input_affine now has NO macro hypothesis. Open for the macro: R1 completeness, R2 parameter
   bounds, R3 oracle entry bounds, R4 (needs fuel/search bound for cost on every input) — see AFFINE-LEAN-NOTES.md.
+- Status block appended to POLY-BLUEPRINT.md ("Status and next steps"). Helper running: fueled affMacroF (R1/R2/R4).

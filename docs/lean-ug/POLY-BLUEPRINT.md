@@ -247,3 +247,29 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
   * Proof: Lemma `goods` and `tu(m,i) = ρ^{2m} tu(0,i)`.
   * With `psiF_phiU`, this gives `hgood` and `hψ` of `accel_input_good` at one of `4·(2n+1)` (sign, grid)
     choices.
+
+## Status and next steps (2026-11-29, evening)
+**Correctness chain in Lean** (all with standard axioms):
+1. `candidate` / `seedOrder` give the order `σ` and `L` (`hgram`, `hcox`, roots, generation).
+2. `psiF_phiU` gives the signs and `σψ_j = t^jκ φ_{A/t^{2j}}∘L`.
+3. `exists_good_grid` gives a `δ`-good `j ≤ 2n` with `q = 2n+1`.
+4. `accel_input_affine`: the computable input-frame loop with `Affine.affMacro` returns `T⁻¹ Π_φ` within the
+   polynomial budget.
+
+Note `η√u = κ√A`, which does not depend on `j`.
+
+**Cost:** `cost_accelC_le` on every input, plus `oracleCost`. The affine macro's cost on every input is still open.
+
+**Open, in order:**
+1. **(helper, running)** A fueled affine macro `affMacroF A O X S y`. It needs a cost bound on every input and
+   `AffSpec` under heights `≤ hmin·2^X`. This needs R1 (completeness of the fast path) and R2 (polynomial
+   parameters).
+2. **Closed-form constants.** `Bn` (from `accel_input`'s `hBn`): `Kc(n,β')`, `ν_low`, `lo/hi` for the adjugate rows
+   (`AdjBounds`, `liouville_poly`), `R ≥ s = t^j`, a lower bound on `log ρ` for `δ`, and `β` from `candidate`
+   (`Σ b² ≤ n + tr Φ_in`). Then `E`, `Ub`, the budget, and `log₂` of each bounded polynomially.
+3. **SELECT.** Polynomially many candidate orders `σ` (check `WindingOrder.lean` and the select/chain/P theorems).
+4. **mkOracle inputs.** The `LinAlg` charpoly and adjugate (`Bs` with `hBs`), the bracket of `t`, the matrix `c` with
+   eigenvector `w` (Liouville), and the rows `r±` by exact zero tests.
+5. **Certificate stage.** The least `m` (`certexists_plus/minus`) and `checkC`.
+6. **UNIT branch** (`ρ = 1`: finite/affine). This needs Seven's companions.
+7. **Top level:** `decideP_correct`, `decideP_cost`.
