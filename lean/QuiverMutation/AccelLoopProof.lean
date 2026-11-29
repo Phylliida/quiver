@@ -219,6 +219,50 @@ lemma msteps_strict {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ,
     have h2 := (msteps_frame hrest).2
     linarith
 
+/-! ### Unfolding the loop -/
+
+section Unfold
+
+variable (B) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (E Ub : ℕ)
+
+/-- The value of the loop, forgetting the bound on the remaining budget. -/
+def accelV (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Option ((Fin n → Vec n) × ℕ) :=
+  (accelC O B affM E Ub budget I Γ).val.map Subtype.val
+
+lemma accelV_done {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
+    (h : ¬ ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j)) :
+    accelV B O affM E Ub budget I Γ = some (Γ, budget) := by
+  unfold accelV; rw [accelC.eq_1, if_pos h]; rfl
+
+lemma accelV_thick {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
+    (hpos : ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j)) (hb : budget ≠ 0)
+    (hcap : capOK E Γ = true) {i j : Fin n} (hth : (findThickC O B E I Γ).val = some (i, j)) :
+    accelV B O affM E Ub budget I Γ = accelV B O affM E Ub (budget - 1) I
+      (Function.update (Function.update Γ i (macroNewC O B E (Γ i) (Γ j)).val.1) j
+        (macroNewC O B E (Γ i) (Γ j)).val.2) := by
+  unfold accelV
+  rw [accelC.eq_1, if_neg (not_not.2 hpos), dif_neg hb, if_neg (by simp [hcap])]
+  simp only [Costed.val_bind, hth, Costed.val_pure, Option.map_map]; rfl
+
+lemma accelV_episode {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
+    (hpos : ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j)) (hb : budget ≠ 0)
+    (hcap : capOK E Γ = true) (hth : (findThickC O B E I Γ).val = none) {y : Fin n}
+    (hy : (topC O I Γ).val = some y) (hyI : y ∈ I) {Γ1 Γ2 : Fin n → Vec n} {b1 k : ℕ}
+    (h1 : accelV B O affM E Ub budget (I.erase y) Γ = some (Γ1, b1))
+    (h2 : (reduceC O B affM (I.erase y) y (Ub + 1) ∅ Γ1 0).val = some (Γ2, k)) (hk : k + 1 ≤ b1) :
+    accelV B O affM E Ub budget I Γ = accelV B O affM E Ub (b1 - k - 1) I Γ2 := by
+  unfold accelV at h1 ⊢
+  rw [accelC.eq_1, if_neg (not_not.2 hpos), dif_neg hb, if_neg (by simp [hcap])]
+  simp only [Costed.val_bind, hth, hy, dif_pos hyI]
+  rcases hr1 : (accelC O B affM E Ub budget (I.erase y) Γ).val with _ | ⟨⟨Γ1', b1'⟩, hb1'⟩
+  · rw [hr1] at h1; simp at h1
+  · rw [hr1] at h1
+    simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at h1
+    obtain ⟨rfl, rfl⟩ := h1
+    simp only [Costed.val_bind, h2, dif_pos hk, Costed.val_pure, Option.map_map]; rfl
+
+end Unfold
+
 end Accel
 
 end QuiverMutation
