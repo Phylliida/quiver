@@ -667,3 +667,6 @@ journal before tool calls; commit only specific files.
   decideP assembly (oracle instantiation, costs).
 - Helper done: CertStage (cert_stage[_plus/_minus], mStar, Rc, accel_input_*_at with chamber frame). Found that
   seed_run-style ∃ w0 was vacuous (caveats added). Algorithm: capped doubling search over m; τ/g' computation lemma TODO.
+- Commit 347ed07 (CertStage). Started Opus helper on SELECT (SelectStage.lean, notes SELECT-LEAN-NOTES.md):
+  candidates list (poly length) containing a seed order passing λ± test; winding step (2); class→order; check use
+  of Theorem M / Lemma D.
