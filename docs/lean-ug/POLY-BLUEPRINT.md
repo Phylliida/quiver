@@ -358,3 +358,26 @@ Note `η√u = κ√A`, which does not depend on `j`.
     certificate and `checkC`;
   * correctness: soundness from the checker, completeness from `select_stage` + `cert_stage`;
   * total polynomial cost.
+
+## decidePW: the procedure for connected wild inputs (2026-11-29, helpers, standard axioms)
+* `RawO` refactor (d57e2bd): the loop and the fueled macro run on a spec-free oracle.
+* `DecideWild*.lean`:
+  * `decidePW_sound`: `true` implies `MutationAcyclic`, through the checker.
+  * `decidePW_complete`: for connected `B'` mutation equivalent to a connected wild acyclic seed, the answer is
+    `true`.
+  * Steps of `decidePW`:
+    1. SELECT, then the Berkowitz charpoly and adjugate;
+    2. `4n²(2n+1)` (rows, signs, `j`) runs of `accelC` with `Exact.rawOracle`;
+    3. the triangular order (`tri_order`), the Neumann-series inverse, and the capped doubling search over `m`;
+    4. `τ` = the stable sign partition, then `checkC`.
+* **Cost:** `cost ≤ (n+s+3)^269 + (n+s+3)^23 · 2^((n+s+3)^14)`, with `s = size(maxAbs B')`.
+  * The exponential term is the checker's real-root test (`isRealRootC`, descent with fuel = height).
+  * Certificate entries have polynomial *bit size* but exponential *value*, and plain descent can take that many
+    steps (Kronecker-type components).
+  * **Open: a polynomial-time real-root test** for certificate rows. Options:
+    * an accelerated descent, in the spirit of ACCEL-R (Euclid-like jumps on rank-2 blocks);
+    * a soundness proof that skips the root test, because the rows come from the run's reflections.
+  * SELECT is not charged yet (no costed `candidates`).
+* **Other open items:**
+  * the UNIT branch (Dynkin/Euclidean seeds; BGZ/Seven);
+  * disconnected inputs (componentwise, as in `decideSimpleC`; `disconnected_split`, `mutationAcyclic_glue`).

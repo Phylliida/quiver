@@ -685,3 +685,5 @@ journal before tool calls; commit only specific files.
 - Commit d57e2bd (RawO). Started Opus helper on decidePW assembly (DecideWild.lean, notes DECIDEW-LEAN-NOTES.md):
   soundness via checker, completeness for connected wild (select_stage + cert_stage), poly cost; τ computation and
   capped doubling m-search inside. Remaining after: components reduction, UNIT branch (BGZ/Seven).
+- Helper done: decidePW sound + complete (std axioms); cost poly except checker's real-root descent (exponential:
+  value-linear). Open: poly real-root test, costed SELECT, UNIT branch, components assembly.

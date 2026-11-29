@@ -172,3 +172,7 @@ import QuiverMutation.CertStage
 import QuiverMutation.SelectStage
 import QuiverMutation.SelectSigns
 import QuiverMutation.SelectLambda
+import QuiverMutation.DecideWildCert
+import QuiverMutation.DecideWild
+import QuiverMutation.DecideWildCost
+import QuiverMutation.DecideWildPoly
