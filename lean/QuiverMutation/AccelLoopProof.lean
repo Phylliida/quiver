@@ -276,7 +276,7 @@ variable {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ) 
   (hcap : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ H0) → cap Γ.1 = true ∧ DivOK B φ E Γ.1)
   (hAff : ∀ (Γ0 : St B φ) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
     (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → (∀ i, ev φ (Γ0.1 i) ≤ H0) →
-    AffSpec S y Γ0 (affM S y))
+    AffSpecH S y Γ0 (ev φ (Γ0.1 y)) (affM S y))
   (hUb : ∀ r < n, ubd r Bn ≤ Ub)
 
 include hB hgen hw0 hP hm hmle hBn hcap hAff hUb

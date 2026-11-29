@@ -273,3 +273,16 @@ Note `η√u = κ√A`, which does not depend on `j`.
 5. **Certificate stage.** The least `m` (`certexists_plus/minus`) and `checkC`.
 6. **UNIT branch** (`ρ = 1`: finite/affine). This needs Seven's companions.
 7. **Top level:** `decideP_correct`, `decideP_cost`.
+* **Fueled affine macro done (2026-11-29, helper + coordinator, standard axioms).**
+  * `Affine.affMacroF A O S y X`:
+    * cost on every input `≤ CFP n a (size E) X Co`, an explicit polynomial (`cost_affMacroF_le_poly`), for
+      oracle calls on vectors `≤ Vq n a E X` costing `≤ Co`;
+    * frame change: `affMacroF_tr`;
+    * correctness: `affMacroF_affSpecH_le` (`AffSpecH` at `H = φ(Γ₀ y)` under heights `≤ h_min 2^X`), proved
+      through R1, the completeness of the fast path (`Complete1–7`).
+  * `reduce_spec`, `reduce_correct` and `accel_impl` now need only `AffSpecH S y Γ₀ (φ(Γ₀ y))`, because partial-run
+    heights only drop.
+  * **`AccelAffineF.accel_input_affineF`**: the input-frame loop with `affMacroF` and fuel `X` (`B ≤ 2^X`) returns
+    `T⁻¹Π_φ` within the polynomial budget.
+  * Still to do for the macro: tie `Vq n a E X` to the oracle size used by `ExactCost`, and combine its cost with
+    `cost_accelC_le`.

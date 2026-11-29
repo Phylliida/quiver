@@ -121,3 +121,123 @@ UGFinitePlay.card_le); (b) shear identity; (c) uniqueness of sorting action; (d)
   h/h_min is not bounded by the cap E alone. Options: (a) a search bound from a Liouville-type lower bound
   on h_min (X = poly(log E)) passed as a parameter; (b) relax AffSpec to allow returning a reachable state
   failing the cap (reduceC aborts on it anyway). Either way a bounded fallback then needs (R1) for AffSpec.
+
+## 2026-11-29 NEW GOAL: fueled macro affMacroF A O X S y
+(a) cost on every input with entries <= E, any oracle (Small V v -> cost <= Co), explicit poly C;
+(b) correctness under height hypothesis; frame change for affMacroF.
+
+KEY ISSUE: AffSpec quantifies over ALL valid Γ with SameS (Γ y arbitrary height). A fuel-bounded macro
+cannot satisfy that literally (height of Γ y unbounded). Plan: prove AffSpecH = AffSpec restricted to
+Γ with ev φ (Γ.1 y) ≤ hmin * 2^X (states reachable from Γ0 satisfy it; reduce_spec only applies hAff to
+PRun states, whose y-height is ≤ Γ0's). Report to coordinator.
+
+Design of affMacroF (no Nat.find, no unbounded fallback):
+* VS := maxEntry(input) * (2^X + 2): states over cap are treated as flagged (flagF) / stop simulation.
+  Valid plays stay under cap: fired total ≤ 2^X (each unit costs ≥ hmin height).
+* Fast path fastF per component (list cs, m = |cs|):
+  - discrepancy WITHOUT δ: positive play from q0 = (1..1) for M+1 = classBound m + 1 steps; inversion
+    roots z_j = rootW (w.take j) e_{w_j}; first pair j<j' with Q(z_j - z_j') = 0; δ := ±(z_j' - z_j)
+    oriented positive (so k = 1, |δ| ≤ 2(1+2M) by |(z,e_i)| ≤ 2); check nullCheck, δ cap.
+  - shear words: T_base = wu.rev ++ W ++ wu (functional row au of M), path words π_c from au to c
+    (step [p,c] if M p c = -1, [p] if -2), T_c = π_c ++ T_base ++ π_c.rev, functional = row c.
+  - coefficients cv: verified Gaussian solve (gsolve, recursive elimination, correct when injective)
+    on the principal submatrix without the last index; cap |cv_i| ≤ Cramer bound (else none).
+  - U = 1/|l| (l<0) or (2 + N)/|v_i0| with N = 2^X + 1 (no oracle search).
+  - tail fuel classBound*(m*bδ+1)+1 (per class, b(z) determines z, b(z) ≤ (m-1) bδ);
+    block fuel classBound+1; bisectLen U with sepBound.
+Completeness (b) plan: inversion roots distinct; pigeonhole with card_classes_le; descent (every
+nonneg norm-2 vector is rootW g e_a); stabilization => representatives with |coords| ≤ 1+2M;
+separation via b(z') - b(z) = j bδ ∈ Z; counting lemma (per-class bound K => |T| ≤ M K);
+flag at U via ≥ N letters and heights; components saturate, PD components finish (play_length).
+- DESIGN CHANGE: entry caps (maxEntry) break frame-change equivariance (raw coordinates). Replace by a
+  FIRED-TOTAL BUDGET 2^X (frame independent: pairings only): legal plays from heights ≤ hmin 2^X fire
+  a total < 2^X. simPB/fastB/blockB/phase1B thread the remaining budget; a state whose fired total
+  exceeds the budget counts as flagged / stops. Queried states are Γ_in with y-vector
+  Γ_in y − Σ F_σ Γ_in σ, Σ|F| ≤ 2^X, so entries ≤ E (1 + 2^X) (R3).
+- DONE: MacroF.lean (affMacroF with budget: simPB, firedSum, discF/playList/invRoot/findPair,
+  stepWord/pathsStep/pathWords, ShearF/shearF, gsolve, emb, coeffF, cvB, bvBound, shearPreF, raF,
+  raCostF, Uf, tailFuelF, blockB, flagX, fastB, compRunB, phase1B, affMacroF). CorrectF.lean:
+  flagX_false, simPB_reach, blockB_sound, shearPreF_word, raF_sound, fastB_sound, compRunB_reach,
+  phase1B_reach, **affMacroF_reach**. TransportF.lean: **affMacroF_tr**. All build.
+- Next: CostF.lean (a), then completeness (b).
+- DONE (a): CostF.lean: SmallV, Vw/Vq, cost_tposC_small, cost_flagC_small, WB (budget invariant),
+  WB.fire/endState/small/init, parameter bounds (bdel, lev, Uf, sepBound, bisectLen, bvBound, cvB,
+  raCostF, tailFuelF, word lengths), cost_simPB_le', cost_flagX_le, cost_blockB_le', cost_fastB_le',
+  cost_compRunB_le', cost_phase1B_le', **cost_affMacroF_le**: (hO : ∀ v, SmallV V v → cost ≤ Co)
+  (hA : |A i j| ≤ a) (hV : Vq n a E X ≤ V) (hΓ : entries ≤ E) → cost ≤ CF n a E X Co, any oracle.
+  Macro changes for robustness: guard `y ∈ P → return Γ`; block fires only positive positions;
+  over-budget block step returns the current state; honest ticks (preCostF, raCostF 5m³ products).
+- NEXT: (b) completeness (AffSpecH under height hypothesis).
+- DONE: Affine/Solve.lean: Inj, gsolve_spec (Gaussian elimination exact on injective systems),
+  Inj.unique, cramer_bound (|x_i| ≤ k! B^k via Matrix.cramer + det_le).
+- NEXT: Affine/Words.lean: rootW isometry/linearity/inverse, reflection words, shear words act as
+  x ↦ x − (e_c, x) δ (shearF_words_spec), path words; then discrepancy existence, counting, completeness.
+- DONE: Affine/Words.lean: refl/rootW linearity, isometry (rootW_isom), inverse (rootW_reverse),
+  rootW_delta, rootW_reflWord, rootW_conj, rootW_shear, rootW_base, pathsStep_some', step_spec,
+  pathWords_spec, discF_spec, **shearF_words_spec** (words act as x ↦ x − (e_c,x) δ).
+- NEXT: Affine/Exist.lean: playList full length (positive level), inversion roots in Nset and distinct,
+  pigeonhole (card_classes_le) => findPair/discF succeed, pathWords total (connectivity) => shearF some.
+- DONE: Affine/Exist.lean: playList_spec (positive level), invRoot_mem, invRoot_injective,
+  exists_cong_pair (pigeonhole), findPair_mem/isSome, discF_isSome, pathWords_total, **shearF_isSome**.
+- NEXT: Affine/Count.lean: counting lemma (maximal incongruent subset), per-class injectivity of b,
+  descent (every nonneg norm-2 vector is rootW g e_a), stabilization (representatives with |g| ≤ M),
+  coordinate bound 1+2|g|, separation (block roots one per class).
+- DONE: Affine/Count.lean: cong_trans, card_le_classes_mul (counting by classes), eq_of_cong_of_eval_eq,
+  descent, exists_short_rep (stabilization, |g| ≤ classBound), abs_Q_e_le, abs_rootW_le.
+- PLAN (b) remaining: Complete1 (solver matrix injective, cv Cramer bound, v = Σ cv_i row_i, shear word of
+  shearPreF acts as x ↦ x + Σ e_i (e_{emb i},x) δ, tail count => raF some), Complete2 (discF null+cap,
+  separation, bisection width, fastB completeness), Complete3 (components saturate/non-interacting,
+  connCheck/gcmCheck complete, PD components finish, phase1B EndP, AffSpecH).
+  Key simplification: at ℓ ≥ 0 the U-state is flagged because its fired total ≥ N = 2^X+1 > budget.
+- DONE: Affine/Complete1.lean: solver_inj, coeffF_spec, vvec_decomp, coeffF_bound (Cramer cap),
+  powWord/shearWordF/mats_shearWordF, rootW_shearWordF (x ↦ x + Σ e_i (e_{emb i},x) δ), tail_b_bound,
+  tailSort_isSome, ncard_le_of_b_bound (counting with bounded b-values), **raF_isSome**.
+- NEXT: Complete2 (helpers: regG ≥ 0 & ≥ length, height along runW, separation |N(tR)\N(tL)| ≤ M,
+  N(Qfam U) ≥ 2^X+1 at ℓ ≥ 0, bisection width, blockB_complete, fastB_complete).
+- DONE: Affine/Complete2.lean: regG_pos, firedSum_mats, Dfun_delta/Dfun_cong, Qfam_mem_iff,
+  Dfun_lt_sep (via short reps), **sep_ncard** (≤ classBound roots cross between tL,tR), ncard_Qfam_ge.
+  Pitfall: push_cast pushes casts into sums and breaks linarith atoms; use Int.cast_sub etc.
+- NEXT: Complete3 (height_runW, bisectC_width, connCheck_of_conn, gcmCheck_of_frame, discF_null/cap,
+  blockB_complete), Complete4 (fastB_complete), Complete5 (components, phase1B EndP, AffSpecH).
+- DONE: Complete3.lean: bisectC_width, connCheck_of_conn, length_playList', discF_null, shearF_null,
+  ev_sub_sum, height_runW, **blockB_complete**. fastB gained a check "no positive node of cs → return Γ"
+  (needed: after simPB runs out of fuel the state may have p = 0 on cs, where v = 0 for every b);
+  CorrectF/TransportF/CostF updated, all build.
+- NEXT: Complete4: helpers (lexF/playG, chooseB_v_ne, gcmCheck_of_frame, two_le_of_aff, bisectC_isSome) and
+  fastB_complete.
+- DONE: Complete4.lean: fireG_lexF/playG_lexF/playG_cast/playG_smul, two_le_of_aff, chooseB_spec,
+  chooseB_v_ne, bisectC_isSome, qfam_at_U, gcmCheck_of_frame, **fastB_complete** (on an affine component:
+  fastB returns some r with EndP for cs, positive height, budget ev(r.1 y) ≤ hmin (bud − r.2), r.2 ≤ bud).
+- NEXT: Complete5: components (compOf saturated & connected, non-interaction), PD components finish in
+  simPB fuel, compRunB EndP, phase1B EndP (TPos or P exhausted), affMacroF_affSpecH.
+- DONE: Complete5.lean (part): AdjP, cstep, compOf_eq, iter_sub/reach/closed, mem_compOf, mem_compOf_iff,
+  adjP_symm. NEXT: conn_compM, compOf_congr (depends only on P-vectors), proper_of_conn, affdata_of_not_pd,
+  simPB_PD (N-count), simPB_inv (budget), compRunB_complete, phase1B_complete, affMacroF_affSpecH.
+- DONE: Complete5: nodup_compOf, compOf_sub', conn_compM, compOf_congr. Complete6: proper_of_conn,
+  affData_of_not_pd, step_budget, simPB_inv, simPB_PD. NEXT: compRunB_complete (needs reading compRunB def).
+- PLAN Complete7: gcm_compM_frame, compRunB_complete (simPB; PD ⇒ finishes via N_le; else affData_of_not_pd +
+  fastB_complete), posR_reach_out (non-interaction), inv_step, phase1B_complete (invariant TPosR ∨ D ≤ 0),
+  affMacroF_spec (Reach ∧ EndP under ev(Γ y) ≤ hmin 2^X). Then SpecF.lean: AffSpecH + theorem at cartan B.
+- DONE Complete7 (compRunB_complete, posR_reach_out, inv_step, phase1B_complete, affMacroF_spec). NEXT SpecF.lean.
+- DONE SpecF.lean (AffSpecH, affMacroF_affSpecH, affMacroF_affSpecH_le, ev_reach_le); all axioms standard. NEXT: CostPoly.lean: CF ≤ CFP n a (Nat.size E) X Co explicit polynomial (Z=2^W, W=n+a+s+X+1).
+
+## Fueled macro: final status (2026-11-29)
+
+All files build (`lake build QuiverMutation.Affine.SpecF QuiverMutation.Affine.CostPoly QuiverMutation.Affine.TransportF`);
+no sorry/axiom/native_decide/admit in `Affine/`; `#print axioms` = [propext, Classical.choice, Quot.sound] for
+every headline theorem.
+
+- (a) cost: `cost_affMacroF_le` (CostF.lean, bound `CF n a E X Co`) and `cost_affMacroF_le_poly`
+  (CostPoly.lean, explicit polynomial `CFP n a (Nat.size E) X Co`; `CF_le_CFP` via `bits_le`: the two bit lengths
+  are ≤ (19n+12)W and 62W+2, W = n+a+size E+X+1). Hypotheses: inputs entries ≤ E, |A_ij| ≤ a, oracle cost ≤ Co on
+  vectors with entries ≤ V, Vq n a E X ≤ V. Holds whatever the oracle answers.
+- (b) correctness: `affMacroF_spec` (generic A; Reach ∧ EndP when ev φ (Γ y) ≤ hmin·2^X),
+  `affMacroF_affSpecH` (cartan B; AffSpecH S y Γ0 (hmin·2^X)), `affMacroF_affSpecH_le` (coordinator's hypothesis
+  form ∀ i, ev φ (Γ0 i) ≤ hmin·2^X ⇒ AffSpecH S y Γ0 (ev φ (Γ0 y))), `ev_reach_le` (plays lower y-height).
+  Literal `AffSpec` is NOT provable for a fueled macro: it quantifies over every valid Γ agreeing with Γ0 on S,
+  so ev φ (Γ y) is unbounded while the cost is bounded independently of heights. `AffSpecH` adds the
+  hypothesis `ev φ (Γ.1 y) ≤ H`; reduce_spec only calls the macro on states reached by legal plays from Γ0,
+  whose y-height is ≤ ev φ (Γ0 y) (ev_reach_le), so weakening its AffSpec hypothesis to AffSpecH S y Γ0
+  (ev φ (Γ0.1 y)) should suffice (not done: AccelReduceProof is off limits).
+- transport: `affMacroF_tr` (TransportF.lean).
+- the unfueled `affMacro` and all its lemmas are unchanged.

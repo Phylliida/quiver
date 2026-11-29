@@ -329,6 +329,21 @@ def AffSpec (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → V
         (G (t + 1)).1 = fireAt (cartan B) (G t).1 y (σs t)) ∧
       (TPos B φ S y (G L) ∨ ∀ σ ∈ P, posR (cartan B) (G L).1 y σ ≤ 0)
 
+variable (S y Γ0) in
+/-- `AffSpec` on the states whose `y`-height is at most `H`. REDUCE calls the affine macro only on ends of partial
+runs, whose heights only drop (`PRun.height_le`), so `H = φ(Γ₀ y)` suffices (`reduce_spec`). -/
+def AffSpecH (H : ℝ) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) : Prop :=
+  ∀ (Γ : St B φ) (P : Finset (Fin n)), P ⊆ S → SameS (S := S) (Γ0 := Γ0) Γ →
+    UGStrategy.PSDon (gram Γ0 S) (P.subtype (· ∈ S)) → ev φ (Γ.1 y) ≤ H →
+    ∃ (L : ℕ) (G : ℕ → St B φ) (σs : ℕ → Fin n), G 0 = Γ ∧ (G L).1 = (affM Γ.1 P).val ∧
+      (∀ t < L, ¬ TPos B φ S y (G t) ∧ σs t ∈ P ∧ 0 < posR (cartan B) (G t).1 y (σs t) ∧
+        (G (t + 1)).1 = fireAt (cartan B) (G t).1 y (σs t)) ∧
+      (TPos B φ S y (G L) ∨ ∀ σ ∈ P, posR (cartan B) (G L).1 y σ ≤ 0)
+
+lemma AffSpec.toH {affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
+    (h : AffSpec S y Γ0 affM) (H : ℝ) : AffSpecH S y Γ0 H affM :=
+  fun Γ P hPS hsame hpsd _ => h Γ P hPS hsame hpsd
+
 lemma subtype_insert' {i : Fin n} (hi : i ∈ S) (P : Finset (Fin n)) :
     (insert i P).subtype (· ∈ S) = insert ⟨i, hi⟩ (P.subtype (· ∈ S)) := by
   ext ⟨τ, hτ⟩
@@ -347,8 +362,8 @@ lemma psd_iff (hA : UGFinite.GCM (gram Γ0 S)) {Γ : St B φ} (hsame : SameS (S 
 selections. If it returns `(Γ', k')`, some run ends at the T-position `Γ'` with `k' − k` new selections. -/
 theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
     (hA : UGFinite.GCM (gram Γ0 S))
-    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM)
-    (hcapR : ∀ R : PRun S y Γ0, cap (R.G R.L).1 = true) :
+    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+    (hAff : AffSpecH S y Γ0 (ev φ (Γ0.1 y)) affM) (hcapR : ∀ R : PRun S y Γ0, cap (R.G R.L).1 = true) :
     ∀ (b : ℕ) (R : PRun S y Γ0) (P : Finset (Fin n)) (k : ℕ), P ⊆ S →
       R.PP R.L = P.subtype (· ∈ S) → R.mm R.L = decide P.Nonempty →
       SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
@@ -420,6 +435,7 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
         · have hpsdP : UGStrategy.PSDon (gram Γ0 S) ((insert i P).subtype (· ∈ S)) := by
             rw [subtype_insert' hiS]; exact hpsd'
           obtain ⟨L', G', σs, hG0', hGL', hplay, hendA⟩ := hAff (R2.G R2.L) (insert i P) hP'S h25 hpsdP
+            (R2.height_le R2.L le_rfl y)
           obtain ⟨R3, h31, h32, h33, h34, h35⟩ := append_block hSc hyS (insert i P) hP'S L' R2 G' σs
             h22 h23 h25 hG0' hplay
           refine ⟨R3, ?_, h32, h33, h34, h35, ?_⟩
@@ -490,7 +506,8 @@ reduction of `sysUG`. -/
 theorem reduce_correct (hB : IsSkew B) (hgen : Generic B φ) {hmin : ℝ} (hm : 0 < hmin)
     (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (hyS : y ∉ S)
     (hS : ∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0)
-    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM)
+    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+    (hAff : AffSpecH S y Γ0 (ev φ (Γ0.1 y)) affM)
     (hcapH : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ ev φ (Γ0.1 i)) → cap Γ.1 = true)
     {Bn : ℕ} (hBn : ev φ (Γ0.1 y) ≤ hmin * Bn) {b : ℕ} (hb : ubd S.card Bn < b) :
     ∃ (Γ' : St B φ) (k : ℕ), (reduceC O (cartan B) affM cap S y b ∅ Γ0.1 0).val = some (Γ'.1, k) ∧

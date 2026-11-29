@@ -225,7 +225,7 @@ variable {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ) 
   (hcap : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ H0) → capOK E (tr Tinv Γ.1) = true ∧ DivOK B φ E Γ.1)
   (hAff : ∀ (Γ0 : St B φ) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
     (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → (∀ i, ev φ (Γ0.1 i) ≤ H0) →
-    AffSpec S y Γ0 (affM S y))
+    AffSpecH S y Γ0 (ev φ (Γ0.1 y)) (affM S y))
   (hUb : ∀ r < n, ubd r Bn ≤ Ub)
 
 include hB hgen hw0 hP hm hmle hBn hF hTinv haff hcap hAff hUb
@@ -291,8 +291,10 @@ theorem accel_input_good {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) 
     (hBn : H ≤ η * (Real.sqrt u * (min δ 2 * Real.sqrt (nuLow n (wT n β) * |ellP sd ⬝ᵥ sd.yp|))) * Bn)
     (O' : Oracle ψ) {affM affM' : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)}
     (haff : ∀ S y Γ P, (affM S y (tr T Γ) P).val = tr T (affM' S y Γ P).val)
-    (hAff : ∀ (Γ0 : St B (phiU sd u)) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
-      (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → AffSpec S y Γ0 (affM S y))
+    (hAff : ∀ hmin : ℝ, 0 < hmin → (∀ β ∈ PosSys B (phiU sd u), hmin ≤ ev (phiU sd u) β) →
+      ∀ (Γ0 : St B (phiU sd u)) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
+      (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) →
+      (∀ i, ev (phiU sd u) (Γ0.1 i) ≤ hmin * Bn) → AffSpecH S y Γ0 (ev (phiU sd u) (Γ0.1 y)) (affM S y))
     {E Ub : ℕ} (hE : Bn * (n.factorial * (max 1 Bn) ^ n) ≤ E) (hUb : ∀ r < n, ubd r Bn ≤ Ub) :
     ∃ (w0 : Mat n) (Γ'' : Fin n → Vec n) (c : ℕ),
       (∃ π : Equiv.Perm (Fin n), ∀ i, T *ᵥ Γ'' i = w0 *ᵥ simple (π i)) ∧
@@ -357,7 +359,8 @@ theorem accel_input_good {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) 
       _ ≤ E := by exact_mod_cast hE
   have hcap := hcap_in hskew hgen hw hP hh hsimple' hTinv hroots hH' E hE'
   obtain ⟨Γ'', c, hπ, hc, hrun⟩ := accel_input_run hskew hgen hw hP hh hmle (H / η) hBn' hF hTinv O' haff E Ub
-    hcap (fun Γ S y hy hS _ => hAff Γ S y hy hS) hUb Γ0 hH0 (fun a => normPos ψ (simple a)) rfl
+    hcap (fun Γ S y hy hS hH => hAff h hh hmle Γ S y hy hS fun i => (hH i).trans hBn') hUb Γ0 hH0
+    (fun a => normPos ψ (simple a)) rfl
   refine ⟨w, Γ'', c, hπ, hc.trans ?_, hrun⟩
   -- the bound in terms of `B`
   have hL : L h (H / η) ≤ Real.logb 2 Bn := by

@@ -44,7 +44,7 @@ theorem accel_input_affine {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B
     Affine.affMacro_tr (Oracle.ofSpec (phiU sd u)) O' (frame_of hskew hup hgram hη hψ)
   exact accel_input_good hskew hup hconn hwild sd i0 hβ hgram hU hroots hgenL hη hu hδ hgood hψ hHpos hH hBn
     O' (affM := fun S y => Affine.affMacro (cartan B) (Oracle.ofSpec (phiU sd u)) S y) haff
-    (fun Γ0 S y hy hS => Affine.affMacro_affSpec _ hskew hgen Γ0 hy hS) hE hUb
+    (fun _ _ _ Γ0 S y hy hS _ => (Affine.affMacro_affSpec _ hskew hgen Γ0 hy hS).toH _) hE hUb
 
 end Accel
 
