@@ -613,3 +613,8 @@ journal before tool calls; commit only specific files.
   reduction on bad inputs (wrong s / non-acyclic). FIX in progress: `cap` param in simBlock/reduceC, checked
   every step; specs get `hcapR` (cap at every PRun end), `reduce_correct` gets `hcapH` via new `PRun.height_le`
   (heights only drop along partial runs, from Step.h' + pos). Waiting for axioms run before rebuilding oleans.
+- Commit 5cfd1b8 (transport + REDUCE caps). Then simBlock fuel-0 case returns (Γ, !cap Γ) so affM only sees
+  capped states (builds).
+- NOW: `AccelCost.lean`: Small V v; query vectors from capped states are ≤ qV = (n²a+8)(E+1)³; primitive costs;
+  simBlock ≤ f·step, reduceC ≤ b·step; accelC ≤ K((b+1)(m+1)+m) by two-part induction (success: K((b−b')(m+1)+m)).
+- DONE: `AccelCost.lean` (cost_accelC_le on every input, cost_reduceC_le, primitives); builds, std axioms.

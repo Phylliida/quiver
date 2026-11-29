@@ -280,7 +280,7 @@ lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : 
   induction fuel with
   | zero =>
     intro R hPP hmm hsame
-    exact ⟨R, rfl, hPP, hmm, rfl, hsame, fun h => by simp [simBlock] at h⟩
+    exact ⟨R, rfl, hPP, hmm, rfl, hsame, fun h => by simp [simBlock, hcapR R] at h⟩
   | succ f ih =>
     intro R hPP hmm hsame
     have hcR : (!cap (R.G R.L).1) = false := by simp [hcapR R]

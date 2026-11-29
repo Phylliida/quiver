@@ -69,10 +69,11 @@ def psdCost (r : ℕ) : ℕ := (r + 1) ^ 12 * 231 ^ 10
 
 /-- The macro block, simulated: fire positive nodes of `P` until none is left or a T-position. Returns the
 state and whether the block finished within the fuel. On a state failing the cap test it stops at once and
-reports completion; the next cap test of `reduceC` then aborts. -/
+reports completion; the next cap test of `reduceC` then aborts. So the affine macro only receives capped
+states. -/
 def simBlock (cap : (Fin n → Vec n) → Bool) (S P : Finset (Fin n)) (y : Fin n) :
     ℕ → (Fin n → Vec n) → Costed ((Fin n → Vec n) × Bool)
-  | 0, Γ => pure (Γ, false)
+  | 0, Γ => pure (Γ, !cap Γ)
   | f + 1, Γ =>
     if !cap Γ then pure (Γ, true)
     else do

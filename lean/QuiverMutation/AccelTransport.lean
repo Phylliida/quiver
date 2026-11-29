@@ -123,7 +123,7 @@ lemma simBlock_tr (S P : Finset (Fin n)) (y : Fin n) :
       (simBlock O A cap S P y f (tr L Γ)).val = Prod.map (tr L) id (simBlock O' A' cap' S P y f Γ).val := by
   intro f
   induction f with
-  | zero => intro Γ; rfl
+  | zero => intro Γ; simp [simBlock, hcap]
   | succ f ih =>
     intro Γ
     simp only [simBlock, hcap]

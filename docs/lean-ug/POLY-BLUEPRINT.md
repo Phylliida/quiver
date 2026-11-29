@@ -168,3 +168,20 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
   * Still open in this layer:
     * the affine macro must be generic over `A` and come with its equivariance lemma (`haff`);
     * `hψ` for `mkOracle`'s functional `psiF`.
+* **Caps inside REDUCE and the cost of the loop (2026-11-29, standard axioms).**
+  * `simBlock` and `reduceC` test `cap` at every step. When `simBlock` runs out of fuel it reports completion on
+    a state that fails the cap, so the affine macro only receives capped states. The good run is unaffected:
+    heights only drop along partial runs (`PRun.height_le`).
+  * `AccelCost.lean`:
+    * Every oracle query made from a capped state has entries `≤ qV = (n²a + 8)(E+1)³`, with `|A_ij| ≤ a`.
+    * Per-primitive costs.
+    * `cost_reduceC_le`: `≤ b · cRedStep`.
+    * `cost_accelC_le`: on **every input**, the loop with budget `b` on `I` costs
+      `≤ cIter · ((b+1)(|I|+1) + |I|)`, by a two-part induction (successful calls `≤ cIter·((b−b')(|I|+1)+|I|)`).
+    * Hypotheses: oracle calls on `qV`-small vectors cost `≤ C_o`, and the affine macro on capped states costs
+      `≤ C_a`.
+  * Not charged, as noted in the module doc: the done-test and the cap test cost `O(n⁴)` per call.
+  * Remaining cost inputs:
+    * `C_o` for `mkOracle` on `qV`-small vectors (`signCost` with the bit sizes);
+    * `C_a` for the affine macro (helper);
+    * closed forms for `E`, `Ub` and the budget, and `a` from `U + Uᵀ`.
