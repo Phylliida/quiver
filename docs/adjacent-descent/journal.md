@@ -713,3 +713,22 @@ journal before tool calls; commit only specific files.
 - DONE: UnitUnique (wsum_even_of_chordless, coboundary_mod2, admissible_unique). Std axioms. Not in root yet.
 - Commit 7b86351 (UnitUnique). NOW: UnitSourceGame.lean (mixed_play_count via N/N_fire/N_le; source_game_count ≤ n³).
 - DONE: UnitSourceGame (mixed_play_count, source_game_count ≤ n³). Std axioms. Not in root yet.
+
+## HANDOFF (pre-compaction, 2026-11-29 late) — last commit 240ff64
+- Wild branch: decidePW sound+complete (be3b3bb), costed SELECT (0ef44fe); RawO refactor (d57e2bd).
+  Cost polynomial except checker's real-root descent → R14 poly real-root test (prover-logs-13, checked;
+  classification-free gap via pattern_lemma, ε < 1/231). **Helper RUNNING** (agent for RootTest.lean →
+  rootTestC, checkC', decidePW'); notes docs/lean-ug/ROOTTEST-LEAN-NOTES.md. On completion: verify (grep
+  sorry/axiom, lake build QuiverMutation, #print axioms), commit.
+- UNIT branch files (committed, std axioms, NOT YET in lean/QuiverMutation.lean root imports — add after helper):
+  UnitAdmissible (cGram_admissible), UnitBlock (blocking_vector/radical), UnitPSD (cGram_psd, abs_B_le_two),
+  UnitSource (mutate_source_row/abs), UnitUnique (wsum_even_of_chordless, coboundary_mod2, admissible_unique),
+  UnitSourceGame (mixed_play_count, source_game_count ≤ n³). Also add #print axioms lines to Tests/Axioms.lean.
+- UNIT remaining (R12.1 in PROVER-INSIGHTS.md): (1) blocking graph lemma: blocked ⇒ minimal positive p has
+  ancestor q with z_q<0; shortest H-path q→p (interior z=0) closes through v into a non-oriented chordless cycle
+  → blocking_radical ⇒ impossible in PD, unique p in corank 1; (2) pivot: explicit companion D (Cartan on J,
+  D_pi = b_pi) admissible ⇒ = true companion up to signs (admissible_unique); (3) computable one-vertex
+  extension algorithm (insert vertices by source games, ≤1 pivot, guard |b|≤2), soundness via final acyclicity
+  check, completeness (finite: any v; affine: v in radical support), cost O(n⁶); (4) top-level decideP:
+  components (disconnected_split, mutationAcyclic_glue, pattern of decideSimpleC) × (UNIT ∨ decidePW').
+- Memory note: prover prompts must be fully self-contained (memory prover-prompt-style updated).
