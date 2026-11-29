@@ -695,3 +695,4 @@ journal before tool calls; commit only specific files.
 - User: "check logs 13" — locating prover-logs-13 and reading it.
 - prover-logs-13: poly real-root test (phases with relative-pairing selection T, folds on PSD components, log
   potential). Checked; classification-free gap via pattern_lemma. Recorded R14 in PROVER-INSIGHTS. Next: helper.
+- Started Opus helper on the poly real-root test (RootTest.lean, notes ROOTTEST-LEAN-NOTES.md) → checkC', decidePW'.
