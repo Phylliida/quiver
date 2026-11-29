@@ -652,3 +652,5 @@ journal before tool calls; commit only specific files.
   AccelAffineF.accel_input_affineF (fueled macro). Full lib builds (8568 jobs), std axioms.
 - Extracted AccelCaps.caps_height (H := η√u·min(δ,2)·√(ν_low|ℓ⁺y⁺|)·B with 0<H, |ψ(e_a)| ≤ H) from accel_caps
   (compiles). Waiting for axioms scan before rebuild. Next helper task: closed-form constants feeding caps_height.
+- Started fresh Opus helper on closed-form caps (CapsClosed.lean, notes CAPS-LEAN-NOTES.md). DONE (me):
+  AccelCostF.cost_accelC_affF (whole loop with fueled macro, cost on every input).
