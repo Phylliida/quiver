@@ -65,10 +65,11 @@ may be exponential, so `‖c‖^u` is not enough). The pieces to formalize were:
   * YES: by the checker (existing).
   * NO: at the good grid value the exact run equals the real-number run (the sign oracle is exact), which ends
     within the caps (items 1 and 2 with `accel_at_good'`) and certifies (Theorems `selectdecide`, `certexists`).
-* **PSD tests without elimination.** By the pattern lemma, `A_P` is not PSD iff `P` contains an image of one
-  of the 17 patterns, i.e. an injective map from at most 10 nodes dominating a pattern. Searching all such maps
-  costs `O(r¹⁰)` per test, which is polynomial, and the correctness proof is already in hand. To use it,
-  `UGPattern` must export the pattern-image form; `pattern_lemma` currently states only the witness form.
+* **PSD tests without elimination.** `A_P` is PSD iff no `K ⊆ P` with `|K| ≤ 10` carries a witness
+  `v ∈ [1, 231]^K`. One direction is `UGPattern.pattern_lemma`; the other holds because a witness gives
+  `vᵀAv < 0`. The search is polynomial (`O(r¹⁰)` sets times a constant `231¹⁰` vectors) and needs no new
+  proof. A practical implementation would use fraction-free elimination instead, which would need its own
+  correctness proof.
 * **Order of work:**
   1. item 1;
   2. the sign oracle and root isolation (item 3);
