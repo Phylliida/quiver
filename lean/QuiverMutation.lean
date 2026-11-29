@@ -144,3 +144,5 @@ import QuiverMutation.UGTest
 import QuiverMutation.AccelReduce
 import QuiverMutation.AccelReduceProof
 import QuiverMutation.AccelLoop
+import QuiverMutation.LinAlg.CharpolyCost
+import QuiverMutation.AccelLoopProof

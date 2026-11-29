@@ -551,3 +551,5 @@ journal before tool calls; commit only specific files.
   * bound: `t + d ≤ nX` (`pot_le` via the map to `sys`), `c ≤ nX + usum(U+1)(nX+1)` (`cost_le`).
   Helper running: LinAlg kit (`lean/QuiverMutation/LinAlg/`, `docs/lean-ug/LINALG-NOTES.md`).
 - 08:27:42 AccelLoop.lean (stage C): accelC main loop (WF on (budget,|I|)), findC/findThickC/topC/capOK compile. Next: stage D proof (accel_impl) adapting accel_exists_ug.
+- 08:29:19 AccelLoopProof part 1 (findThickC/topC specs) committed. Next: sysUG2 + call_map2 + accel_impl (double induction).
+- 08:31:01 LinAlg kit verified (helper): Berkowitz charpoly/adjugate/det = Mathlib, cost O((n+1)^8 (bits E+1)^2), std axioms. AccelLoopProof: sysUG2, call_map2, macro-chain frame/strict lemmas.

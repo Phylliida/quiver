@@ -160,6 +160,65 @@ lemma topC_spec {I : Finset (Fin n)} (hI : I.Nonempty) (Γ : Fin n → Vec n) :
   obtain ⟨h1, h2, -⟩ := foldl_top_spec Γ I l _ hl (fun y h => by simp at h) y hy
   refine ⟨y, hy, h1, fun j hj => h2 j (by simp [l, hj])⟩
 
+/-! ### The charged system -/
+
+variable (B φ) in
+/-- ACCEL-R whose episodes are charged `k + 1` (one more than the number of PSD macros). -/
+noncomputable def sysUG2 : Sys (St B φ) (Fin n) where
+  pos := (sys B φ).pos
+  hasThick := (sys B φ).hasThick
+  thick := (sys B φ).thick
+  top := (sys B φ).top
+  red S y Γ Γ' k := ∃ k0, k = k0 + 1 ∧ (sysUG B φ).red S y Γ Γ' k0
+
+/-- Runs of `sysUG2` are runs of `sys` with the same numbers of thick steps and episodes. -/
+lemma call_map2 {U : ℕ → ℕ} {I : Finset (Fin n)} {Γ Γ' : St B φ} {c t d : ℕ} {s : Bool}
+    (h : Call (sysUG2 B φ) U I Γ Γ' c t d s) : ∃ c', Call (sys B φ) U I Γ Γ' c' t d s := by
+  induction h with
+  | done hp => exact ⟨0, .done hp⟩
+  | thick hth _ ih => obtain ⟨c', h'⟩ := ih; exact ⟨c' + 1, .thick hth h'⟩
+  | episode hp hnt htop hy hcard _ hr hk _ ih1 ih2 =>
+    obtain ⟨c1', h1⟩ := ih1
+    obtain ⟨c2', h2⟩ := ih2
+    obtain ⟨k0, rfl, hred⟩ := hr
+    exact ⟨_, .episode hp hnt htop hy hcard h1 ⟨steps_mono (fun _ _ => macroUG_tg) hred.1, hred.2⟩
+      (by omega) h2⟩
+
+lemma call2_end_done {U : ℕ → ℕ} {I : Finset (Fin n)} {Γ Γ' : St B φ} {c t d : ℕ} {s : Bool}
+    (h : Call (sysUG2 B φ) U I Γ Γ' c t d s) : ¬ (sys B φ).pos I Γ' := h.end_done
+
+/-! ### Chains of PSD macros -/
+
+lemma macro_frame {S : Finset (Fin n)} {y : Fin n} {Γ Γ' : St B φ} (h : MacroUG S y Γ Γ') :
+    (∀ k, k ≠ y → Γ'.1 k = Γ.1 k) ∧ ev φ (Γ'.1 y) ≤ ev φ (Γ.1 y) := tg_frame (macroUG_tg h)
+
+lemma msteps_frame {S : Finset (Fin n)} {y : Fin n} {k : ℕ} {Γ Γ' : St B φ}
+    (h : Steps (MacroUG S y) k Γ Γ') :
+    (∀ i, i ≠ y → Γ'.1 i = Γ.1 i) ∧ ev φ (Γ'.1 y) ≤ ev φ (Γ.1 y) := by
+  induction h with
+  | zero a => exact ⟨fun _ _ => rfl, le_rfl⟩
+  | succ hab _ ih =>
+    obtain ⟨f1, f2⟩ := macro_frame hab
+    obtain ⟨g1, g2⟩ := ih
+    exact ⟨fun i hi => (g1 i hi).trans (f1 i hi), g2.trans f2⟩
+
+lemma tg_strict {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β)
+    {S : Finset (Fin n)} {y : Fin n} {Γ Γ' : St B φ} (h : Relation.TransGen (Fire B φ S y) Γ Γ') :
+    ev φ (Γ'.1 y) < ev φ (Γ.1 y) := by
+  induction h with
+  | single h => have := fire_drop hmle h; linarith
+  | tail _ hbc ih => have := (fire_frame hbc).2; linarith
+
+lemma msteps_strict {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β)
+    {S : Finset (Fin n)} {y : Fin n} {k : ℕ} {Γ Γ' : St B φ} (h : Steps (MacroUG S y) k Γ Γ')
+    (hk : 1 ≤ k) : ev φ (Γ'.1 y) < ev φ (Γ.1 y) := by
+  cases h with
+  | zero => omega
+  | succ hab hrest =>
+    have h1 := tg_strict hm hmle (macroUG_tg hab)
+    have h2 := (msteps_frame hrest).2
+    linarith
+
 end Accel
 
 end QuiverMutation
