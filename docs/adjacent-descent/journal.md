@@ -764,3 +764,42 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - NEXT (resume): pivot start lemma (D admissible at block time ⇒ aT = εDε; add "p is a sink of the block cycle"
   to block_cycle), D-form preservation in game 2 (aT_mutate + green_out/red_in), static base ∃v RadAt (C_t
   invertible + connected PSD Cartan kernel has full support), algorithm + cost, top-level decideP.
+
+## 2026-11-29 (resumed after usage reset) — pivot start
+- Adding "p is a sink of the cycle" (∀ i, B p (w i) ≤ 0) to ancestor_cycle/block_cycle/block_radical; then
+  UnitPivot.lean: Dmat B π, pivot_admissible (ranking on V∖{π}, RadAt S π, isotropic x0 with π sink on supp),
+  pivot_aT (admissible_unique ⇒ aT = εDε).
+- DONE a4182ea: UnitPivot (Dmat, pivot_admissible, pivot_aT); block_cycle/radical report p is a sink.
+- NEXT: dform_mutate — k ≠ π source of J (∀ j ≠ π, B j k ≤ 0), B π k ≥ 0, D-form at ks ⇒ D-form at ks++[k].
+  Hand-checked: green ⇒ ε' = ε (green_out forces ε_k = ε_j on out-neighbours); red ⇒ ε' = ε with k flipped
+  (red_in forces ε_k = -ε_π when B π k > 0). Then no block in game 2 (#pos_D on block cycle = 1, odd).
+- DONE b56df54: UnitPivotGame (DForm, dform_mutate [green keeps ε, red flips k], parity_conj, admissible_conj,
+  game2_noblock). NEXT: static base ∃ v, RadAt (cGram Q0 ks) v: need C_t invertible (grep) + connected PSD
+  Cartan ⇒ isotropic vectors have full support.
+- DONE b977069: UnitBase (cvec_comb_mutate, cvec_indep, isotropic_full_support, rad_base). All math pieces for
+  UNIT completeness are in. NEXT: algorithm design — check MutationAcyclic def + how decidePW_complete handles
+  relabelling, then define source game / extension algorithm against an abstract companion interface.
+- DONE 8c0f792: coboundary_mod2/admissible_unique connectivity-free (pivot_aT lost hconn).
+- NEXT UnitRestrict: restrictM/restrictC, restrict∘mutate commute (k ∈ I), admissible transfer, cartan(B_I)
+  admissible (ranking), cartan_pd_restrict (S PD on I ⇒ cartan(B_I) PD) ⇒ PosDefZ for intermediate games
+  (run source_game_count on restrictM B (I∪{u})). Then: abstract companion interface + helper for algorithm.
+- DONE caab1db: UnitRestrict (restrictM/C, restrictM_mutate(Seq), admissible_restrict, cartan_restrict_admissible,
+  cartan_restrict_pd, posDefZ_cartanOff_of). NEXT: UnitCompSys — abstract interface (S along mutation seqs from B:
+  adm, sym, psd, rad, dform, base) + instance from mutateSeq ks Q0 = relabel π B via relabelling cGram.
+- DONE 7218b99: UnitCompSys (CompSys interface, relabel transport, compSys_of). NEXT: check IsWild/SpectralData
+  defs for the top-level dichotomy (wild ⇒ decidePW' complete; else PSD ⇒ UNIT complete), then algorithm.
+- Dichotomy available: isWild_of_not_psd (Axioms/FiniteType.lean, a theorem via WildPSD.isWild_of_bil_neg).
+  Components: Glue.lean (mutationAcyclic_glue, disconnected_split); need computable component extraction later.
+- Plan: helper (Opus) on UNIT algorithm (UnitAlgo*.lean: computable decideUnitC, soundness via final ranking
+  check, completeness from CompSys, poly cost with |b|≤2 guard). Me in parallel: top-level assembly design.
+- Launching Opus helper: UNIT algorithm (prompt in scratchpad unitalgo_prompt.md; notes docs/lean-ug/UNITALGO-LEAN-NOTES.md).
+- DONE: DecideConn (decideConnC_iff, cost_decideConnC_le), parametrized by D. Not in root imports yet (helper may edit root). NEXT: components layer DecideComp (computable components, Fin m submatrices, MutationAcyclic B ↔ ∀ components).
+- DecideComp plan: vlist C = C.sort, emb, subM B C : Mat (vlist C).length, idx/projL; Closed B C (symmetric);
+  closed_mutate(Seq), subM_mutate_in/out, subM_mutateSeq, M1 (MA B → MA subM), M2 (MA subM C ∧ MA subM Cᶜ → MA B,
+  heights 2f1 / 2f2+1). Then comp0 (iterated closure of vertex 0), connectivity of subM on the component,
+  recursive decideCompC (termination: |Cᶜ| < n), correctness by strong induction, cost.
+- DONE fc69991: DecideComp (split lemma). NOW DecideTop.lean: closure (iterated step), closed + subM connected, decideCompC (wf recursion on n, tick (n+1)^4 per level), correctness by strong induction, cost ≤ n((n+1)^4 + PD + PolW').
+- DONE d26bd57 DecideConn, fc69991 DecideComp, ac15698 DecideTop: decideCompC_iff (any skew input; D sound +
+  complete on CompSys), cost_decideCompC_le (n((n+1)^4 + PD + PolW')). NOT in root imports yet (helper editing).
+- REMAINING: helper's decideUnitC (sound, CompSys-complete, cost P) → final decideP := decideCompC decideUnitC,
+  decideP_iff, cost closed form; register DecideConn/Comp/Top + UnitAlgo in root; full build + axioms scan.

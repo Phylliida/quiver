@@ -394,3 +394,47 @@ Note `η√u = κ√A`, which does not depend on `j`.
     * affine folds, reusing the fueled affine macro or a direct alcove fold;
     * terminal acceptance by the mixed-sign norm argument.
   * Then `checkC′` with the new test, value equal to `checkC`, and `decidePW′` with polynomial cost.
+
+## The finite/affine branch and the top level (2026-11-29, late; standard axioms)
+
+**Wild branch, now polynomial.** The root-test helper replaced the exponential descent in the checker
+(`RootTest.lean`, `CheckRoot.lean`, `DecideWildRoot.lean`).
+* `rootTestC_iff`: the test accepts exactly the real roots.
+* `cost_decidePW'_poly`: the cost is at most `PolW' n s = 2^19(n+1)^18(s+1)^3 + (n+s+3)^269 + (n+s+3)^122`.
+
+**UNIT branch: the mathematics is complete** (R12.1, Seven's companions, all from `thmP`/`seedOrder`):
+* **Companion facts.**
+  * `UnitAdmissible.cGram_admissible`: the c-vector companion is admissible.
+  * `UnitPSD`: it is positive semidefinite when the Cartan form is, and every seed has `|b| ≤ 2`.
+  * `UnitUnique.admissible_unique`: admissible companions are unique up to signs (no connectivity needed).
+* **Blocking.**
+  * `UnitBlockCycle`: a blocked source game closes a non-oriented chordless cycle through `v` (`block_cycle`).
+  * `ancestor_cycle`: every positive vertex with a nonzero strict ancestor lies on such a cycle. This closes a
+    gap in the round-12 claim that the positive vertex is unique.
+  * `UnitBlock.blocking_radical`: such a cycle carries an isotropic vector.
+* **The isotropic invariant** `RadAt S v` (`UnitRad`).
+  * It survives every mutation away from `v`.
+  * It gives positive definiteness off `v`, corank at most 1, and the transfer to the pivot.
+  * `UnitBase.rad_base`: it holds at some vertex of every seed of finite or affine type.
+* **The pivot.**
+  * `UnitPivot.pivot_aT`: the explicit companion `Dmat` is the true one up to signs.
+  * `UnitPivotGame.dform_mutate`: the pivot form survives the second game (green keeps the signs, red flips
+    `k`).
+  * `game2_noblock`: the second game never blocks.
+* **Restriction** (`UnitRestrict`). Intermediate games on proper vertex sets reduce to full games on
+  `restrictM`. `cartan_restrict_pd` makes the Cartan form of the acyclic part positive definite.
+* **Interface** (`UnitCompSys`).
+  * `CompSys B` packages the invariants the algorithm needs.
+  * `compSys_of` builds it for every input of finite or affine type, by relabelling the c-vector companions.
+
+**Top level** (`DecideConn`, `DecideComp`, `DecideTop`), parametrized by a finite/affine decider `D`:
+* **Connected inputs.** `decideConnC_iff` runs `D` and `decidePW'`. An acyclic seed is either positive
+  semidefinite (`compSys_of`) or wild (`isWild_of_not_psd`).
+* **Splitting.** `mutationAcyclic_iff_split` splits along a closed vertex set, using computable submatrices.
+* **Components.** `decideCompC_iff` decides any skew input by recursing over connected components.
+  `cost_decideCompC_le` bounds the cost by `n((n+1)^4 + PD + PolW')`.
+
+**Remaining.**
+* A helper is writing the computable algorithm `decideUnitC`, with soundness, completeness from `CompSys`, and
+  a cost bound.
+* Then the final assembly: `decideP := decideCompC decideUnitC` and a closed-form cost bound.
