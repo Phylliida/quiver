@@ -133,3 +133,4 @@ import QuiverMutation.AccelUG
 import QuiverMutation.AccelGood
 import QuiverMutation.UGPattern
 import QuiverMutation.AccelPoly
+import QuiverMutation.AccelCaps
