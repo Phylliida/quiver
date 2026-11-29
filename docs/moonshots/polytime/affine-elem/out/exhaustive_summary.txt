@@ -1,0 +1,15 @@
+files ['out/exhaustive.jsonl']
+instances 17263  errors 0  timeouts 0  failing 0
+end {'dom': 2007, 'exhaust': 1590, 'T': 13666}
+naive_end {'dom': 2007, 'exhaust': 1590, 'T': 13666}
+(a) exhaust/dom state == naive: 3597  random-order naive same: 3597
+(b) replay {'ok': 17263}  replay_ev {'ok': 17263}
+(ra) comparisons 167595
+(cl) closed {None: 15601, 'same': 864, 'packet': 798}
+level {None: 17263}  nout {'w1': 4687, 'w2x2': 3870, 'two': 4715, 'none': 3991}
+hmode {'equal': 9653, 'unequal': 7610}  Hmode {None: 17263}
+typ {'A1t1': 566, 'At2': 1419, 'At3': 7308, 'At4': 3238, 'At5': 136, 'At6': 136, 'At7': 136, 'At8': 136, 'Dt4': 3236, 'Dt5': 136, 'Dt6': 136, 'Dt7': 136, 'Dt8': 136, 'E6t6': 136, 'E7t7': 136, 'E8t8': 136}
+ties: tL at an event 3353 | bisection/endpoint queries at an event (instances) 14048 | final block > 1 letter 4113 | critical event with > 1 root 8061
+max block 22  max block_full 36  max event block (replay_ev) 36
+T located {None: 13666}  T with equality p_s h_s == H: 0
+max letters 854  letters>=1e4: 0

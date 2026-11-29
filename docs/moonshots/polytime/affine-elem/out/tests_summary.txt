@@ -1,0 +1,15 @@
+files ['out/std_0_4000.jsonl', 'out/std_10000.jsonl', 'out/std2_4000.jsonl', 'out/ties_5000.jsonl', 'out/eqT_3000.jsonl', 'out/closed_3000.jsonl', 'out/bigX_1500.jsonl', 'out/heavy_2000.jsonl']
+instances 32500  errors 0  timeouts 0  failing 0
+end {'T': 26655, 'exhaust': 3212, 'init-T': 228, 'dom': 2405}
+naive_end {'T': 26881, 'exhaust': 3212, 'dom': 2405, 'cap': 2}
+(a) exhaust/dom state == naive: 5617  random-order naive same: 4944
+(b) replay {'ok': 32267, None: 228, 'skip': 5}  replay_ev {None: 4191, 'ok': 28270, 'skip': 39}
+(ra) comparisons 355898
+(cl) closed {None: 25985, 'same': 4407, 'packet': 2108}
+level {'pos': 10672, 'neg': 10946, 'zero': 10882}  nout {1: 10120, 0: 10047, 3: 5767, 2: 5235, 5: 652, 4: 679}
+hmode {'small': 8304, 'rand': 6053, 'equal': 10349, 'frac': 5794, None: 2000}  Hmode {'pow2': 22380, 'eqT': 8120, None: 2000}
+typ {'A1t1': 2037, 'At2': 2048, 'At3': 1990, 'At4': 2061, 'At5': 2004, 'At6': 2184, 'At7': 2058, 'At8': 1984, 'Dt4': 1963, 'Dt5': 1981, 'Dt6': 2039, 'Dt7': 2075, 'Dt8': 2026, 'E6t6': 2025, 'E7t7': 1950, 'E8t8': 2075}
+ties: tL at an event 3890 | bisection/endpoint queries at an event (instances) 25078 | final block > 1 letter 6787 | critical event with > 1 root 10741
+max block 46  max block_full 63  max event block (replay_ev) 120
+T located {None: 15332, 'out': 7042, 'in': 3599, 'both': 682}  T with equality p_s h_s == H: 1555
+max letters 2467237  letters>=1e4: 636

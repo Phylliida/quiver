@@ -721,5 +721,15 @@ audit pending]
 * Everything is integer/rational matrix arithmetic with polynomial bit size. Heights must be given as rationals
   (or one counts operations on abstract reals).
 
-**Status:** the affine macro has an elementary polynomial algorithm (item 2 of the road to P). An implementation
-and test against brute force is the next check.
+**Status:** the affine macro has an elementary polynomial algorithm (item 2 of the road to P).
+
+**Empirical audit (2026-11-29, `docs/moonshots/polytime/affine-elem/`): no bug, no gap.**
+* Implemented literally with exact arithmetic and tested on 49,763 instances (Ã1–Ã8, D̃4–D̃8, Ẽ6–Ẽ8, all level
+  signs, outside nodes, ties, exact equality T-positions) with 0 failures.
+* Endpoints at exhaustion equal the naive macro. Endpoints at a T-position were confirmed by letter-by-letter
+  replay (up to 851k letters).
+* Random access equals direct sorting (523k comparisons). The macro agrees with the round-9 closed macro on all
+  5,271 checks where the latter does not raise a packet.
+* Cost is `~X` to `~X²`, maximal bit size `≤ 3.1·X`, while play lengths are `2^{~X}`.
+* The prefix family is the round-9 straight-line-play ray with base point `g = b/b(δ)`; the final block handles
+  simultaneous crossings.

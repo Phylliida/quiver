@@ -1,0 +1,59 @@
+case zero (l=0, H = min h * 2^X); E8~ and A1~; columns: power X log2(play length) bisections ra-calls composes bigint-mults maxbits sec closed-check
+A1t1  matrix X=   25 len=2^19.98    bis=   31 ra=   32 comp=    821 mult=     13184 bits=   51 sec=    0.0 same
+A1t1  matrix X=   50 len=2^45.46    bis=   56 ra=   57 comp=   3347 mult=     53600 bits=  102 sec=    0.1 same
+A1t1  matrix X=  100 len=2^96.78    bis=  105 ra=  106 comp=  13583 mult=    217368 bits=  201 sec=    0.3 same
+A1t1  matrix X=  200 len=2^195.73   bis=  206 ra=  207 comp=  50722 mult=    811592 bits=  401 sec=    0.6 same
+A1t1  closed X=  100 len=2^96.78    bis=  105 ra=  106 comp=    106 mult=      3432 bits=  201 sec=    0.0 same
+A1t1  closed X=  200 len=2^195.73   bis=  206 ra=  207 comp=    207 mult=      6664 bits=  401 sec=    0.0 same
+A1t1  closed X=  400 len=2^396.75   bis=  404 ra=  405 comp=    405 mult=     12984 bits=  801 sec=    0.1 same
+A1t1  closed X=  800 len=2^796.0    bis=  806 ra=  807 comp=    807 mult=     25856 bits= 1601 sec=    0.2 same
+A1t1  closed X= 1600 len=2^1595.22  bis= 1606 ra= 1607 comp=   1607 mult=     51456 bits= 3201 sec=    0.5 same
+At8   matrix X=   25 len=2^18.23    bis=   37 ra=   38 comp=   6399 mult=   9415278 bits=   54 sec=    2.7 same
+At8   matrix X=   50 len=2^43.88    bis=   63 ra=   64 comp=  29992 mult=  43895196 bits=  104 sec=   13.2 same
+At8   matrix X=  100 len=2^93.52    bis=  111 ra=  112 comp= 118955 mult= 173725236 bits=  203 sec=   57.9 same
+At8   matrix X=  200 len=2^194.83   bis=  211 ra=  212 comp= 473503 mult= 690910074 bits=  403 sec=  264.8 packet
+At8   closed X=  100 len=2^93.52    bis=  111 ra=  112 comp=    896 mult=   1885518 bits=  203 sec=    1.0 same
+At8   closed X=  200 len=2^194.83   bis=  211 ra=  212 comp=   1696 mult=   3564972 bits=  403 sec=    2.2 packet
+At8   closed X=  400 len=2^394.46   bis=  411 ra=  412 comp=   3296 mult=   6893424 bits=  802 sec=    5.3 same
+At8   closed X=  800 len=2^795.08   bis=  809 ra=  810 comp=   6480 mult=  13605894 bits= 1601 sec=   18.2 same
+At8   closed X= 1600 len=2^1595.8   bis= 1610 ra= 1611 comp=  12888 mult=  27250830 bits= 3203 sec=   90.3 packet
+Dt8   matrix X=   25 len=2^17.77    bis=   43 ra=   44 comp=   5884 mult=   8684010 bits=   61 sec=    2.5 same
+Dt8   matrix X=   50 len=2^43.94    bis=   64 ra=   65 comp=  25595 mult=  37414548 bits=  106 sec=   10.9 same
+Dt8   matrix X=  100 len=2^93.95    bis=  113 ra=  114 comp= 103359 mult= 150801588 bits=  204 sec=   53.5 same
+Dt8   matrix X=  200 len=2^194.04   bis=  215 ra=  216 comp= 452294 mult= 659999178 bits=  406 sec=  252.7 packet
+Dt8   closed X=  100 len=2^93.95    bis=  113 ra=  114 comp=    912 mult=   1729350 bits=  204 sec=    1.0 same
+Dt8   closed X=  200 len=2^194.04   bis=  215 ra=  216 comp=   1728 mult=   3633822 bits=  406 sec=    2.3 packet
+Dt8   closed X=  400 len=2^393.55   bis=  416 ra=  417 comp=   3336 mult=   7011684 bits=  808 sec=    5.8 same
+Dt8   closed X=  800 len=2^794.19   bis=  815 ra=  816 comp=   6528 mult=  11711142 bits= 1607 sec=   19.3 same
+Dt8   closed X= 1600 len=2^1594.96  bis= 1613 ra= 1614 comp=  12912 mult=  30675996 bits= 3204 sec=  102.0 same
+E8t8  matrix X=   25 len=2^18.1     bis=   45 ra=   46 comp=   6127 mult=   9141660 bits=   63 sec=    2.8 packet
+E8t8  matrix X=   50 len=2^44.24    bis=   66 ra=   67 comp=  26441 mult=  38740680 bits=  109 sec=   12.3 packet
+E8t8  matrix X=  100 len=2^94.27    bis=  115 ra=  116 comp= 103328 mult= 150884208 bits=  207 sec=   51.2 packet
+E8t8  matrix X=  200 len=2^192.67   bis=  220 ra=  221 comp= 453987 mult= 663350472 bits=  412 sec=  221.7 packet
+E8t8  closed X=  100 len=2^94.27    bis=  115 ra=  116 comp=    928 mult=   1885680 bits=  207 sec=    1.1 packet
+E8t8  closed X=  200 len=2^192.67   bis=  220 ra=  221 comp=   1768 mult=   4588002 bits=  412 sec=    2.6 packet
+E8t8  closed X=  400 len=2^392.88   bis=  420 ra=  421 comp=   3368 mult=   8085258 bits=  812 sec=    5.7 same
+E8t8  closed X=  800 len=2^793.47   bis=  819 ra=  820 comp=   6560 mult=  11807694 bits= 1611 sec=   14.8 same
+E8t8  closed X= 1600 len=2^1594.5   bis= 1616 ra= 1617 comp=  12936 mult=  33914862 bits= 3208 sec=   78.4 same
+
+case negT (l=-1, |p_i| ~ 2^X, H = 2^(2X)):
+E8t8  matrix X=   25 len=2^20.65    bis=   64 ra=   65 comp=  10890 mult=  16566120 bits=   83 sec=    4.8 same T
+E8t8  matrix X=   50 len=2^45.82    bis=  114 ra=  115 comp=  53623 mult=  79394742 bits=  157 sec=   24.8 same T
+E8t8  matrix X=  100 len=2^96.4     bis=  215 ra=  216 comp= 231688 mult= 339720156 bits=  309 sec=  121.6 same T
+E8t8  matrix X=  200 len=2^194.2    bis=  417 ra=  418 comp= 950342 mult=1388444166 bits=  610 sec=  443.1 same T
+E8t8  closed X=  100 len=2^96.4     bis=  215 ra=  216 comp=   1728 mult=   4998348 bits=  309 sec=    2.6 same T
+E8t8  closed X=  200 len=2^194.2    bis=  417 ra=  418 comp=   3344 mult=   8804538 bits=  610 sec=    5.1 same T
+E8t8  closed X=  400 len=2^395.48   bis=  816 ra=  817 comp=   6536 mult=  19059624 bits= 1210 sec=   14.1 same T
+E8t8  closed X=  800 len=2^796.0    bis= 1616 ra= 1617 comp=  12936 mult=  37198764 bits= 2410 sec=   45.7 same T
+
+precomputation per type (root list, shear words): ops
+A1t1  n=2 M=2 k=-1 shear_wordlen=4 letters=8 mult=64 pre_sec=0.001
+At2   n=3 M=6 k=-1 shear_wordlen=8 letters=28 mult=504 pre_sec=0.002
+At4   n=5 M=20 k=-1 shear_wordlen=12 letters=92 mult=4600 pre_sec=0.005
+Dt4   n=5 M=24 k=-1 shear_wordlen=14 letters=108 mult=5400 pre_sec=0.009
+Dt6   n=7 M=60 k=-1 shear_wordlen=22 letters=260 mult=25480 pre_sec=0.019
+E6t6  n=7 M=72 k=-1 shear_wordlen=28 letters=312 mult=30576 pre_sec=0.024
+E7t7  n=8 M=126 k=-1 shear_wordlen=40 letters=536 mult=68608 pre_sec=0.052
+At8   n=9 M=72 k=-1 shear_wordlen=22 letters=328 mult=53136 pre_sec=0.042
+Dt8   n=9 M=112 k=-1 shear_wordlen=32 letters=484 mult=78408 pre_sec=0.054
+E8t8  n=9 M=240 k=-1 shear_wordlen=64 letters=1004 mult=162648 pre_sec=0.113
