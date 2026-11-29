@@ -15,7 +15,8 @@ the frame change `T` (`AccelTransport.accelC_tr`) it follows the loop in the fra
   `c`. It needs the entry cap in input coordinates.
 * `hcap_in`: that entry cap, `(H₀/h)·n!·max(1, H'/h)ⁿ` (`entry_bound_in`, through the input-frame chamber basis
   `T⁻¹ w₀ = ±adj(w₀⁻¹ T)`).
-* `accel_input_good`: at a good value of the axis parameter, the input-frame loop from `normPos ψ e_a` returns
+* `accel_input_good` (its `∃ w₀` is unconstrained; see `accel_input_good_at` in `CertStage.lean` for the
+  chamber-frame version): at a good value of the axis parameter, the input-frame loop from `normPos ψ e_a` returns
   `T⁻¹ Π_φ` within `n·log₂ B + n·(ubd(n, B) + 1)·(n·log₂ B + 1)` charged steps, for the cap
   `E ≥ B·n!·max(1, B)ⁿ`.
 -/

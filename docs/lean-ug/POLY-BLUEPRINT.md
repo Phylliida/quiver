@@ -320,3 +320,24 @@ Note `η√u = κ√A`, which does not depend on `j`.
     * the UNIT branch;
     * assembling `decideP`, including instantiating the oracle (`seed_oracle_inputs` + `mkOracle`/`Oracle.neg`)
       and its polynomial cost.
+* **Certificate stage done (2026-11-29, helper, `CertStage.lean`, standard axioms).**
+  * The `∃ w₀` of `accel_input_good` / `accel_input_affine(F)` / `seed_run` is unconstrained, so those
+    conclusions are weak. `accel_input_good_at` / `accel_input_affineF_at` pin `w₀` to `gstar`'s chamber frame.
+  * `CertStage.cert_stage` (setting of `seed_run`) gives:
+    * the full run conclusion;
+    * a triangular obtuse chamber order `π'`;
+    * entries of `P⁻¹c^m e_k` at most `ρ^{|m|}·BnC` for every `m`;
+    * the `λ₊` test: at every `m` with `cCⁿρ² < ρ^{2m}` the certificate `cert U P hU g' m τ` passes
+      `Certificate.check (Uᵀ − U)`;
+    * the `λ₋` test: the same at `−m`.
+  * `cert_stage_plus/minus`: the check passes at `mStar` and at some `m₀ ≤ mStar` with entries `≤ Rc`.
+  * Sizes: `Nat.size mStar ≤ 11(n+1)³(size β+1)` and `Nat.size Rc ≤ 113(n+1)⁵(size β+1)`.
+  * `Reachable` is not needed: `gset_core` and `check_of_signs` use only that the `r_k` are real roots
+    (`chamber_order`).
+  * Entries at `mStar` itself are not polynomial (e.g. Kronecker with `b ≥ 3`).
+  * **Algorithm design:**
+    * a capped doubling search `m = 1, 2, 4, …`: compute `c^m e_k` by repeated squaring, then `checkC`. The first
+      success has `m ≤ 2m₀`, so entries are `≤ ρ^{2m₀}BnC ≤ (Λ²cCⁿ)²BnC`;
+    * stop when entries exceed that cap;
+    * the permutation `τ` and the sign `g'` are existential in `cert_stage`, so the algorithm must compute them,
+      e.g. order by sign pattern and try both `g'`. This still needs a lemma.

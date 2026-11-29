@@ -12,6 +12,10 @@ by `LinAlg.adjC` and `t = ρ^{1/(2n+1)}`: there are adjugate rows `r±`, signs `
 `Ub ≥ ubd(r, BnC)`, the computable input-frame loop with the fueled affine macro returns vectors whose `L`-images
 are the simple system `w₀ Δ`, within `n log₂ BnC + n (ubd(n, BnC) + 1)(n log₂ BnC + 1)` charged steps
 (`seed_run`). All constants are explicit, and `log₂ BnC = O((n+1)⁵ log βin)` (`Caps.size_BnC`).
+
+Caveat: `w0` is existentially quantified without constraint here, so the conclusion `T Γ'' = w₀ Δ` carries no
+information by itself; the chamber-frame versions are `accel_input_good_at` / `accel_input_affineF_at` and
+`CertStage.cert_stage` (in `CertStage.lean`).
 -/
 
 namespace QuiverMutation

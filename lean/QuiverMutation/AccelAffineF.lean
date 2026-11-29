@@ -9,6 +9,10 @@ import QuiverMutation.Affine.CostPoly
 `accel_input_good` with the fueled macro `Affine.affMacroF … X` in both frames, for fuel `X` with `B ≤ 2^X`. Its
 seed-frame specification is `Affine.affMacroF_affSpecH_le` (heights `≤ h_min · 2^X`), its frame change is
 `Affine.affMacroF_tr`, and its cost is bounded on every input (`Affine.cost_affMacroF_le_poly`).
+
+Caveat: `w0` is existentially quantified without constraint here, so the conclusion `T Γ'' = w₀ Δ` carries no
+information by itself; the chamber-frame versions are `accel_input_good_at` / `accel_input_affineF_at` and
+`CertStage.cert_stage` (in `CertStage.lean`).
 -/
 
 namespace QuiverMutation

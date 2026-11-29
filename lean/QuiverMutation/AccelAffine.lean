@@ -7,6 +7,10 @@ import QuiverMutation.Affine.Transport
 
 `accel_input_good` with the affine macro `Affine.affMacro` in both frames: its seed-frame specification is
 `Affine.affMacro_affSpec` and its frame change is `Affine.affMacro_tr`. No hypothesis on the macro remains.
+
+Caveat: `w0` is existentially quantified without constraint here, so the conclusion `T Γ'' = w₀ Δ` carries no
+information by itself; the chamber-frame versions are `accel_input_good_at` / `accel_input_affineF_at` and
+`CertStage.cert_stage` (in `CertStage.lean`).
 -/
 
 namespace QuiverMutation
