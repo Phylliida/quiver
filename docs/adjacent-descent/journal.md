@@ -732,3 +732,35 @@ journal before tool calls; commit only specific files.
   check, completeness (finite: any v; affine: v in radical support), cost O(n⁶); (4) top-level decideP:
   components (disconnected_split, mutationAcyclic_glue, pattern of decideSimpleC) × (UNIT ∨ decidePW').
 - Memory note: prover prompts must be fully self-contained (memory prover-prompt-style updated).
+
+## 2026-11-29 (post-compaction) — UNIT step 1: blocking graph lemma
+RootTest helper still running (sanity #evals of rootTestC). Starting the blocking graph lemma myself:
+re-reading UnitBlock (blocking_vector/blocking_radical), UnitSource, UnitSourceGame to fix the exact
+statement shape (what "blocked" means in the source game, what cycle data blocking_radical consumes).
+- messaged RootTest helper (user request): commands ≤1-2 min, drop slow #evals, refactor if builds are slow. Helper already has rootTestC_iff + cost_rootTestC_le (std axioms).
+- PLAN (UNIT completeness, refined):
+  * block_cycle (pure graph theory, new file UnitBlockCycle.lean): H acyclic via ranking r, v ∉ H, p with
+    B v p > 0 and no positive strict ancestor, some negative strict ancestor ⇒ shortest such path + v is a
+    chordless non-oriented cycle; its only vertex with B v · > 0 is p. Also add support info to blocking_vector.
+  * Invariant Rad(t,v): ∀ x ≠ 0, q_A(C_t x) = 0 → x_v ≠ 0. Preserved by mutation at k ≠ v (C_{t+1}x = C_t y,
+    y differs from x only at k; y = 0 ⇒ x = 0) — no corank theory needed during games. Gives PD on V∖{v} and
+    corank ≤ 1. Static base needs: C_t invertible + connected PSD Cartan ⇒ kernel vectors have full support.
+  * Pivot invariant: ∃ ε = ±1, aT_t = ε D_t ε (D_t = Cartan on J, D_πj = b_πj); preservation via aT_mutate,
+    aT_mutate_k, green_out, red_in (SevenCycles); start via "unique non-oriented chordless cycle" + admissible_unique.
+- DONE dfb6226: UnitBlockCycle (block_cycle, block_radical; blocking_vector now reports support = cycle).
+- GAP in R12.1 "exactly one positive p in corank 1": a positive p' BELOW p is not covered. Fix: generalize
+  block_cycle to ancestor_cycle — any positive p' with a nonzero strict ancestor closes a non-oriented chordless
+  cycle through v,p' (nearest nonzero ancestor q, either sign; v→q,v→p' or q→v→p'). Then corank ≤ 1 (from Rad v)
+  ⇒ supp equal ⇒ p' = p. Generalizing now (minimize over nonzero starts; interior zero needs no hanc).
+- DONE 5ee0bd4 (ancestor_cycle/radical), 98b55d0 (UnitRad: RadAt, rad_mutateSeq, pos/prop/supp/transfer).
+- NEXT: pivot start. D(π) := Cartan on J=V∖{π}, D_πj = b_πj. Admissible at block time: cycles in J impossible
+  (J acyclic ⇒ non-oriented ⇒ isotropic ⇒ RadAt π forces π ∈ cycle); cycles through π: oriented ⇒ #pos=1;
+  non-oriented ⇒ supp = supp x0 (RadAt.supp) and π is a SINK of the block cycle ⇒ #pos = 0. Then
+  admissible_unique ⇒ aT = εDε. Need block_cycle to also report ∀ i, B p (w i) ≤ 0.
+- RootTest helper DONE: rootTestC (iff IsRealRoot, cost ≤ (n+2)^57 (n+s+2)^3), checkC', decidePW' (sound,
+  complete, cost ≤ PolW' = 2^19(n+1)^18(s+1)^3 + (n+s+3)^269 + (n+s+3)^122). Verifying + committing now.
+- Verified RootTest helper work (grep clean, full lake build QuiverMutation OK, axioms std). Registered 8 UNIT
+  files in root imports; Axioms.lean lines added. Committing. Usage limit reached after this.
+- NEXT (resume): pivot start lemma (D admissible at block time ⇒ aT = εDε; add "p is a sink of the block cycle"
+  to block_cycle), D-form preservation in game 2 (aT_mutate + green_out/red_in), static base ∃v RadAt (C_t
+  invertible + connected PSD Cartan kernel has full support), algorithm + cost, top-level decideP.

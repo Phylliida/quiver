@@ -235,3 +235,22 @@ elab "#check_no_axioms" : command => do
         if (l.dropWhile Char.isWhitespace).startsWith "axiom" then bad := bad.push s!"{f}: {l}"
   unless bad.isEmpty do throw <| IO.userError s!"lines starting with `axiom`: {bad}"
   IO.println s!"no line starts with `axiom` in the {nfiles} files under QuiverMutation/"
+#print axioms QuiverMutation.RootTest.rootTestC_iff
+#print axioms QuiverMutation.RootTest.cost_rootTestC_le
+#print axioms QuiverMutation.RootTest.RP_le
+#print axioms QuiverMutation.val_checkC'
+#print axioms QuiverMutation.cost_checkC'_le
+#print axioms QuiverMutation.decidePW'_sound
+#print axioms QuiverMutation.decidePW'_complete
+#print axioms QuiverMutation.cGram_admissible
+#print axioms QuiverMutation.blocking_radical
+#print axioms QuiverMutation.abs_B_le_two
+#print axioms QuiverMutation.mutate_source_row
+#print axioms QuiverMutation.admissible_unique
+#print axioms QuiverMutation.source_game_count
+#print axioms QuiverMutation.ancestor_cycle
+#print axioms QuiverMutation.block_cycle
+#print axioms QuiverMutation.ancestor_radical
+#print axioms QuiverMutation.rad_mutateSeq
+#print axioms QuiverMutation.RadAt.transfer
+#print axioms QuiverMutation.cost_decidePW'_poly
