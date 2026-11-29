@@ -442,6 +442,14 @@ def signCost (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (G : List ℤ) : ℕ :=
 variable (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n)
   (ε : ℤ) (j : ℕ)
 
+/-- **The raw exact oracle**: the two costed sign procedures of `mkOracle`, with no hypotheses. It is defined on
+every input; `mkOracle` adds the specification (`mkOracle_toRawO`). -/
+def rawOracle : Accel.RawO n where
+  lin v := ⟨linOracle fch d q S lo hi (q * n - 1) Bs rp rm ε j v,
+    signCost d q S lo hi (q * n - 1) (Gv Bs rp rm ε q j v)⟩
+  quad x y a b := ⟨quadOracle fch d q S lo hi (q * n - 1) Bs rp rm ε j x y a b,
+    signCost d q S lo hi (q * n - 1) (Gquad Bs rp rm ε q j x y a b)⟩
+
 /-- **The exact oracle for `ψ = psiF Bs rp rm ε q j t`.** -/
 def mkOracle {t : ℝ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
     (hdeg : (realPoly fch).natDegree = d) {ρ : ℝ} (hρ : (realPoly fch).IsRoot ρ)
@@ -458,6 +466,17 @@ def mkOracle {t : ℝ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
     (eval_Gv Bs rp rm ε q j v ht)
   quad_spec x y a b := signOf_spec hq hmon hdeg hρ hdom ht htq c hw0 hw hS hc hlo0 hlo hhi hhiS _
     (eval_Gquad Bs rp rm ε q j x y a b ht)
+
+/-- The raw part of `mkOracle` is `rawOracle`. -/
+lemma mkOracle_toRawO {t : ℝ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
+    (hdeg : (realPoly fch).natDegree = d) {ρ : ℝ} (hρ : (realPoly fch).IsRoot ρ)
+    (hdom : ∀ μ : ℂ, aeval μ (realPoly fch) = 0 → μ.re ≤ ρ) (ht : 0 < t) (htq : t ^ q = ρ)
+    (c : Matrix (Fin n) (Fin n) ℤ) {w : Fin n → ℝ} (hw0 : w ≠ 0)
+    (hw : (c.map (algebraMap ℤ ℝ)) *ᵥ w = ρ • w) (hS : 1 ≤ S)
+    (hc : ∀ k, ∑ l, (|c k l| : ℝ) ≤ S) (hlo0 : 0 ≤ lo) (hlo : (lo : ℝ) ≤ t) (hhi : t < hi)
+    (hhiS : hi ≤ S) :
+    (mkOracle fch d q S lo hi Bs rp rm ε j hq hmon hdeg hρ hdom ht htq c hw0 hw hS hc hlo0 hlo hhi
+      hhiS).toRawO = rawOracle fch d q S lo hi Bs rp rm ε j := rfl
 
 end Exact
 

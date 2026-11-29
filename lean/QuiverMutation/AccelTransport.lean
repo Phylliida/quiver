@@ -157,7 +157,7 @@ lemma reduceC_tr (S : Finset (Fin n)) (y : Fin n) :
         · simp only [Costed.val_bind, fireAt_tr hF, gramR_tr hF]
           split_ifs
           · simp only [Costed.val_bind, simBlock_tr O O' hF hcap]
-            rcases (simBlock O' A' cap' S (insert i P) y ((S.card + 1) ^ 3 + 1) (fireAt A' Γ y i)).val
+            rcases (simBlock O'.toRawO A' cap' S (insert i P) y ((S.card + 1) ^ 3 + 1) (fireAt A' Γ y i)).val
               with ⟨Γ2, d⟩
             cases d
             · simp only [Prod.map, id, Bool.false_eq_true, if_false, Costed.val_bind, haff, ih]
@@ -222,15 +222,15 @@ theorem accelC_tr {affA affA' : Finset (Fin n) → Fin n → (Fin n → Vec n) �
   simp only [tr_apply, hF.bil, hcap]
   split_ifs with h0 hb hc <;> try rfl
   · simp only [Costed.val_bind, findThickC_tr O O' hF]
-    rcases (findThickC O' A' E I Γ).val with _ | ⟨i, j⟩
+    rcases (findThickC O'.toRawO A' E I Γ).val with _ | ⟨i, j⟩
     · simp only [Costed.val_bind, topC_tr O O' hF]
-      rcases (topC O' I Γ).val with _ | y
+      rcases (topC O'.toRawO I Γ).val with _ | y
       · rfl
       · dsimp only
         split_ifs with hy
         · have h1 := ihI (I.erase y).card (by rw [← hI]; exact Finset.card_erase_lt_of_mem hy) (I.erase y) Γ rfl
           simp only [Costed.val_bind]
-          rcases hr1 : (accelC O' A' affA' cap' E Ub b (I.erase y) Γ).val with _ | ⟨⟨Γ1, b1⟩, hb1⟩
+          rcases hr1 : (accelC O'.toRawO A' affA' cap' E Ub b (I.erase y) Γ).val with _ | ⟨⟨Γ1, b1⟩, hb1⟩
           · rw [hr1, Option.map_none, Option.map_eq_none_iff] at h1
             rw [h1]; rfl
           · rw [hr1, Option.map_some, Option.map_eq_some_iff] at h1
@@ -241,7 +241,7 @@ theorem accelC_tr {affA affA' : Finset (Fin n) → Fin n → (Fin n → Vec n) �
             rw [hq]
             dsimp only
             simp only [Costed.val_bind, reduceC_tr O O' hF (haffA (I.erase y) y) hcap]
-            rcases (reduceC O' A' (affA' (I.erase y) y) cap' (I.erase y) y (Ub + 1) ∅ Γ1 0).val with _ | ⟨Γ2, k⟩
+            rcases (reduceC O'.toRawO A' (affA' (I.erase y) y) cap' (I.erase y) y (Ub + 1) ∅ Γ1 0).val with _ | ⟨Γ2, k⟩
             · rfl
             · dsimp only [Option.map_some, Prod.map, id]
               split_ifs with hk
@@ -259,12 +259,21 @@ omit hF in
 lemma ev_neg_fun (φ : Fin n → ℝ) (v : Vec n) : ev (-φ) v = -ev φ v := by
   simp [ev, Finset.sum_neg_distrib]
 
+/-- The raw oracle with the linear answers negated, at the same cost. -/
+def RawO.neg (O : RawO n) : RawO n where
+  lin v := ⟨-(O.lin v).val, (O.lin v).cost⟩
+  quad x y a b := O.quad x y a b
+
 /-- The oracle of `−φ` from an oracle of `φ`, at the same cost. -/
 def Oracle.neg {φ : Fin n → ℝ} (O : Oracle φ) : Oracle (-φ) where
   lin v := ⟨-(O.lin v).val, (O.lin v).cost⟩
   quad x y a b := O.quad x y a b
   lin_spec v := by simp only [O.lin_spec, ev_neg_fun, Left.sign_neg]
   quad_spec x y a b := by rw [O.quad_spec]; simp only [ev_neg_fun]; ring_nf
+
+omit hF in
+/-- The raw part of `Oracle.neg` is `RawO.neg`. -/
+lemma Oracle.neg_toRawO {φ : Fin n → ℝ} (O : Oracle φ) : (Oracle.neg O).toRawO = RawO.neg O.toRawO := rfl
 
 end Accel
 

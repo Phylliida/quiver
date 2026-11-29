@@ -227,7 +227,10 @@ variable (B) (affM : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (
   (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ)
 
 /-- The value of the loop, forgetting the bound on the remaining budget. -/
-def accelV (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Option ((Fin n → Vec n) × ℕ) :=
+def accelV (B : Mat n) (O : RawO n)
+    (affM : Finset (Fin n) → Fin n → (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+    (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ) (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) :
+    Option ((Fin n → Vec n) × ℕ) :=
   (accelC O (cartan B) affM cap E Ub budget I Γ).val.map Subtype.val
 
 lemma accelV_done {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
@@ -255,7 +258,7 @@ lemma accelV_episode {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
   unfold accelV at h1 ⊢
   rw [accelC.eq_1, if_neg (not_not.2 hpos), dif_neg hb, if_neg (by simp [hcap])]
   simp only [Costed.val_bind, hth, hy, dif_pos hyI]
-  rcases hr1 : (accelC O (cartan B) affM cap E Ub budget (I.erase y) Γ).val with _ | ⟨⟨Γ1', b1'⟩, hb1'⟩
+  rcases hr1 : (accelC O.toRawO (cartan B) affM cap E Ub budget (I.erase y) Γ).val with _ | ⟨⟨Γ1', b1'⟩, hb1'⟩
   · rw [hr1] at h1; simp at h1
   · rw [hr1] at h1
     simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at h1
@@ -303,7 +306,7 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
   swap
   · exact ⟨Γ, 0, 0, 0, false, .done hpos, Or.inl rfl, fun budget _ => by
       rw [accelV_done B O affM cap E Ub hpos]; simp⟩
-  rcases hth : (findThickC O (cartan B) E I Γ.1).val with _ | ⟨i, j⟩
+  rcases hth : (findThickC O.toRawO (cartan B) E I Γ.1).val with _ | ⟨i, j⟩
   swap
   · -- a thick macro-move, at the pair found by the search
     obtain ⟨hi, hj, hpp, ht⟩ := findThickC_some O hdiv hth

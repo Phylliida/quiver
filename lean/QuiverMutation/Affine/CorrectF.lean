@@ -19,6 +19,15 @@ set_option linter.unusedSectionVars false
 
 variable {n : ℕ} (A : Mat n) {φ : Fin n → ℝ} (O : Oracle φ) {S : Finset (Fin n)} {y : Fin n}
 
+/-- The budget part of `flagX_false`, for any raw oracle. -/
+lemma flagX_false_fired (O : RawO n) {bud : ℕ} {Γ : Fin n → Vec n} {cs : List (Fin n)}
+    {X : EMat (Fin cs.length)} (h : (flagX A O S y bud Γ cs X).val = false) :
+    firedSum X (posV A Γ y cs) ≤ bud := by
+  unfold flagX at h
+  simp only [Costed.val_bind] at h
+  by_contra hc
+  rw [if_neg hc] at h; simp at h
+
 lemma flagX_false {bud : ℕ} {Γ : Fin n → Vec n} {cs : List (Fin n)} {X : EMat (Fin cs.length)}
     (h : (flagX A O S y bud Γ cs X).val = false) :
     ¬ Flag A φ S y (stateOf A Γ y cs X) ∧ firedSum X (posV A Γ y cs) ≤ bud := by
@@ -43,7 +52,7 @@ lemma simPB_reach {P : Finset (Fin n)} :
       simp only [ht, if_true, Costed.val_pure]
       exact ⟨.refl _, fun _ => Or.inl hT⟩
     · have ht : (tposC O A S y Γ).val = false := by
-        rcases h : (tposC O A S y Γ).val with _ | _
+        rcases h : (tposC O.toRawO A S y Γ).val with _ | _
         · rfl
         · exact absurd ((val_tposC_raw A O S y Γ).1 h) hT
       simp only [ht, Bool.false_eq_true, if_false]

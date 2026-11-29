@@ -42,7 +42,7 @@ lemma bil_abs_le' {A : Mat n} {a : ℕ} (hA : ∀ i j, |A i j| ≤ (a : ℤ)) {E
         rw [abs_mul]; exact mul_le_mul (hx i) (hrow i) (abs_nonneg _) (by positivity)
     _ = ((n * n * a * E * E : ℕ) : ℤ) := by simp [Finset.sum_const, Finset.card_univ]; ring
 
-variable (A : Mat n) {φ : Fin n → ℝ} (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n) {Co V a : ℕ}
+variable (A : Mat n) (O : RawO n) (S : Finset (Fin n)) (y : Fin n) {Co V a : ℕ}
   (hO : ∀ v : Vec n, SmallV V v → (O.lin v).cost ≤ Co) (hA : ∀ i j, |A i j| ≤ (a : ℤ))
 
 /-- The bound on queried vectors from states with entries `≤ W`. -/
@@ -735,7 +735,7 @@ lemma cost_fastB_le' {bud : ℕ} {Γ : Fin n → Vec n} (h : WB y Γin E X Γ bu
     split_ifs at hr
     simp only [Option.some.injEq] at hr
     subst hr
-    have hfs := (flagX_false A O hfa).2
+    have hfs := flagX_false_fired A O hfa
     exact ⟨WB.endState A y hin h hcs hfs, hfs⟩
   simp only [hfU', Bool.not_true, Bool.false_eq_true, if_false, Costed.cost_bind, Costed.val_bind]
   have hbis := cost_bisectC_le
@@ -749,7 +749,7 @@ lemma cost_fastB_le' {bud : ℕ} {Γ : Fin n → Vec n} (h : WB y Γin E X Γ bu
       (tailFuelF cs.length (bdel b sd.δ)) t (Qfam (posV A Γ y cs) b sd.δ t))
     (raCostF sd.words (coeffF (compM A Γ cs) (vvec (posV A Γ y cs) b sd.δ)) (tailFuelF cs.length (bdel b sd.δ)))
     (flagX A O S y bud Γ cs) (fun _ XL _ => firedSum XL (posV A Γ y cs) ≤ bud)
-    (fun _ _ _ _ hI _ _ => hI) (fun _ _ _ _ _ _ hf => (flagX_false A O hf).2)
+    (fun _ _ _ _ hI _ _ => hI) (fun _ _ _ _ _ _ hf => flagX_false_fired A O hf)
   have hnbX : bisectLen U (posV A Γ y cs) b sd.δ * (RBnd n a E X + 4 + cXBnd n Co) ≤
       nbBnd n a E X * (RBnd n a E X + 4 + cXBnd n Co) := Nat.mul_le_mul_right _ hnb
   split

@@ -290,7 +290,7 @@ lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : 
       refine ⟨R, ?_, hPP, hmm, rfl, hsame, fun _ => Or.inl hT⟩
       simp [simBlock, Costed.val_bind, ht, hcR]
     · have ht : (tposC O (cartan B) S y (R.G R.L).1).val = false := by
-        rcases h : (tposC O (cartan B) S y (R.G R.L).1).val with _ | _
+        rcases h : (tposC O.toRawO (cartan B) S y (R.G R.L).1).val with _ | _
         · rfl
         · exact absurd (htp.1 h) hT
       rcases hs : selC (cartan B) P' y (R.G R.L).1 with _ | σ
@@ -391,7 +391,7 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
       obtain ⟨rfl, rfl⟩ := h
       exact ⟨R, rfl, hT, rfl⟩
     have ht : (tposC O (cartan B) S y (R.G R.L).1).val = false := by
-      rcases h : (tposC O (cartan B) S y (R.G R.L).1).val with _ | _
+      rcases h : (tposC O.toRawO (cartan B) S y (R.G R.L).1).val with _ | _
       · rfl
       · exact absurd (htp.1 h) hT
     have hexh := hend.resolve_left hT
@@ -531,7 +531,7 @@ theorem reduce_correct (hB : IsSkew B) (hgen : Generic B φ) {hmin : ℝ} (hm : 
     (Finset.empty_subset _) (by ext x; simp [hR0, PRun.nil, Finset.mem_subtype]) (by simp [hR0, PRun.nil])
     (fun σ _ => rfl) (Or.inr fun σ hσ => absurd hσ (Finset.notMem_empty σ))
   rw [hR0L] at hnone hsome
-  rcases hres : (reduceC O (cartan B) affM cap S y (b + 1) ∅ Γ0.1 0).val with _ | ⟨Γ', k⟩
+  rcases hres : (reduceC O.toRawO (cartan B) affM cap S y (b + 1) ∅ Γ0.1 0).val with _ | ⟨Γ', k⟩
   · obtain ⟨R', hR'⟩ := hnone hres
     have := PRun.sel_le hB hm hmle hA hBn R'
     rw [hR0, PRun.sel_nil] at hR'

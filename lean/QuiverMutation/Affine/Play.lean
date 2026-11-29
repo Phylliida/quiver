@@ -67,7 +67,7 @@ lemma val_tposC_raw (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n) (Γ : Fin n
       · exact ⟨σ, ⟨h1, h2⟩, h3⟩
 
 /-- The flag test: the T-test and one sign query for the height. -/
-def flagC (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n) (Γ : Fin n → Vec n) : Costed Bool := do
+def flagC (O : RawO n) (S : Finset (Fin n)) (y : Fin n) (Γ : Fin n → Vec n) : Costed Bool := do
   let t ← tposC O A S y Γ
   let s ← O.lin (Γ y)
   pure (t || decide (s ≠ SignType.pos))
@@ -171,7 +171,7 @@ theorem flag_fire {Γ : Fin n → Vec n} (hF : Frame A φ S y Γ) {σ : Fin n} (
 
 /-- Simulation of a play inside `P`: fire the least positive node of `P` until none is left or a
 T-position is met. Returns the state and whether it finished within the fuel. -/
-def simP (O : Oracle φ) (S P : Finset (Fin n)) (y : Fin n) :
+def simP (O : RawO n) (S P : Finset (Fin n)) (y : Fin n) :
     ℕ → (Fin n → Vec n) → Costed ((Fin n → Vec n) × Bool)
   | 0, Γ => pure (Γ, false)
   | f + 1, Γ => do
@@ -211,7 +211,7 @@ theorem simP_reach (O : Oracle φ) :
         simp [simP, Costed.val_bind, ht]
       rw [hv]; exact ⟨.refl _, fun _ => Or.inl hT⟩
     · have ht : (tposC O A S y Γ).val = false := by
-        rcases h : (tposC O A S y Γ).val with _ | _
+        rcases h : (tposC O.toRawO A S y Γ).val with _ | _
         · rfl
         · exact absurd ((val_tposC_raw A O S y Γ).1 h) hT
       rcases hs : selC A P y Γ with _ | σ
@@ -239,7 +239,7 @@ theorem simP_complete (O : Oracle φ) {hmin : ℝ} (hm : 0 < hmin) (hPS : P ⊆ 
     · have ht : (tposC O A S y Γ).val = true := (val_tposC_raw A O S y Γ).2 hT
       simp [simP, Costed.val_bind, ht]
     · have ht : (tposC O A S y Γ).val = false := by
-        rcases h : (tposC O A S y Γ).val with _ | _
+        rcases h : (tposC O.toRawO A S y Γ).val with _ | _
         · rfl
         · exact absurd ((val_tposC_raw A O S y Γ).1 h) hT
       rcases hs : selC A P y Γ with _ | σ

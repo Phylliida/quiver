@@ -24,7 +24,7 @@ variable {n : ℕ}
 
 namespace Accel
 
-variable {φ : Fin n → ℝ} (O : Oracle φ) (A : Mat n)
+variable (O : RawO n) (A : Mat n)
 
 /-- The pairing of `y` with `σ`. -/
 def posR (Γ : Fin n → Vec n) (y σ : Fin n) : ℤ := bil A (Γ y) (Γ σ)

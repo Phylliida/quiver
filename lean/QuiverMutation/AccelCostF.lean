@@ -19,7 +19,7 @@ variable {n : ℕ}
 namespace Accel
 
 /-- **The cost of ACCEL-R with the fueled affine macro, on every input.** -/
-theorem cost_accelC_affF {φ : Fin n → ℝ} (O : Oracle φ) {A : Mat n} {a Co V E X : ℕ}
+theorem cost_accelC_affF (O : RawO n) {A : Mat n} {a Co V E X : ℕ}
     (hA : ∀ i j, |A i j| ≤ (a : ℤ)) (hlin : ∀ v : Vec n, Small V v → (O.lin v).cost ≤ Co)
     (hquad : ∀ x y p q : Vec n, Small V x → Small V y → Small V p → Small V q → (O.quad x y p q).cost ≤ Co)
     (hV1 : qV n a E ≤ V) (hV2 : Affine.Vq n a E X ≤ V) (Ub budget : ℕ) (I : Finset (Fin n))

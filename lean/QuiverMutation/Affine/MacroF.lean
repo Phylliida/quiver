@@ -29,7 +29,7 @@ open Matrix Accel UGFinite
 
 set_option linter.unusedSectionVars false
 
-variable {n : ℕ} (A : Mat n) {φ : Fin n → ℝ} (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n)
+variable {n : ℕ} (A : Mat n) (O : RawO n) (S : Finset (Fin n)) (y : Fin n)
 
 /-! ### The fired-total budget -/
 

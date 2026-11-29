@@ -119,7 +119,7 @@ lemma floorSearchC_mem (P : ℤ → Costed Bool) :
 
 /-! ### The primitives -/
 
-variable {φ : Fin n → ℝ} (O : Oracle φ) {Co V : ℕ}
+variable (O : RawO n) {Co V : ℕ}
 
 lemma divKC_mem (E : ℕ) (x y : Vec n) : 0 ≤ (divKC O E x y).val ∧ (divKC O E x y).val ≤ 2 * E + 1 :=
   floorSearchC_mem _ _ _ _ (by positivity)

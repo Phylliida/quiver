@@ -29,8 +29,13 @@ open Matrix Accel
 
 set_option linter.unusedSectionVars false
 
-variable {n : ℕ} (A : Mat n) {φ : Fin n → ℝ} (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n) {Co : ℕ}
-  (hO : ∀ v : Vec n, (O.lin v).cost ≤ Co)
+variable {n : ℕ} (A : Mat n)
+
+/-! ### Queries of the raw oracle (no specification needed) -/
+
+section Raw
+
+variable (O : RawO n) (S : Finset (Fin n)) (y : Fin n) {Co : ℕ} (hO : ∀ v : Vec n, (O.lin v).cost ≤ Co)
 
 /-- The cost of the T-test. -/
 def cTp (n Co : ℕ) : ℕ := 2 * n * n * n + n * (Co + 2 * n)
@@ -93,6 +98,32 @@ lemma cost_simP_le (P : Finset (Fin n)) :
         have := ih (fireAt A Γ y σ)
         omega
 
+lemma cost_blockC_le {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ) (c : Fin m → Fin n) :
+    ∀ (R : Fin m → LQ) (Γc : Fin n → Vec n) (f : ℕ),
+      (blockC A O S y M c R Γc f).cost ≤ f * (2 * n * n + 4 * n + 4 * m + cFl n Co) := by
+  intro R Γc f
+  induction f generalizing R Γc with
+  | zero => simp [blockC]
+  | succ f ih =>
+    simp only [blockC]
+    rcases firstPos R with _ | a
+    · simp
+    · simp only [Costed.cost_bind, cost_tick]
+      have h1 := cost_flagC_le A O S y hO (fireAt A Γc y (c a))
+      have hs : (f + 1) * (2 * n * n + 4 * n + 4 * m + cFl n Co) = f * (2 * n * n + 4 * n + 4 * m + cFl n Co) + (2 * n * n + 4 * n + 4 * m + cFl n Co) := by ring
+      split_ifs
+      · simp only [Costed.cost_pure]; omega
+      · have := ih (fireG M R a) (fireAt A Γc y (c a)); omega
+
+end Raw
+
+/-! ### The unfueled macro (its height search needs the oracle specification) -/
+
+variable {φ : Fin n → ℝ} (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n) {Co : ℕ}
+  (hO : ∀ v : Vec n, (O.lin v).cost ≤ Co)
+
+include hO
+
 lemma cost_heightExpC_le (cs : List (Fin n)) (Γ : Fin n → Vec n) :
     (heightExpC O y cs Γ).cost ≤
       cs.length * Co + ((heightExpC O y cs Γ).val + 1) * (cs.length * (Co + 3 * n)) := by
@@ -116,23 +147,6 @@ lemma cost_heightExpC_le (cs : List (Fin n)) (Γ : Fin n → Vec n) :
         _ = _ := by simp
     omega
   · simp only; omega
-
-lemma cost_blockC_le {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ) (c : Fin m → Fin n) :
-    ∀ (R : Fin m → LQ) (Γc : Fin n → Vec n) (f : ℕ),
-      (blockC A O S y M c R Γc f).cost ≤ f * (2 * n * n + 4 * n + 4 * m + cFl n Co) := by
-  intro R Γc f
-  induction f generalizing R Γc with
-  | zero => simp [blockC]
-  | succ f ih =>
-    simp only [blockC]
-    rcases firstPos R with _ | a
-    · simp
-    · simp only [Costed.cost_bind, cost_tick]
-      have h1 := cost_flagC_le A O S y hO (fireAt A Γc y (c a))
-      have hs : (f + 1) * (2 * n * n + 4 * n + 4 * m + cFl n Co) = f * (2 * n * n + 4 * n + 4 * m + cFl n Co) + (2 * n * n + 4 * n + 4 * m + cFl n Co) := by ring
-      split_ifs
-      · simp only [Costed.cost_pure]; omega
-      · have := ih (fireG M R a) (fireAt A Γc y (c a)); omega
 
 omit hO in
 lemma cost_bisectC_le {m : ℕ} (ra : ℚ → Option (EMat (Fin m))) (rc : ℚ → ℕ)

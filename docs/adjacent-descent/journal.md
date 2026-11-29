@@ -680,3 +680,5 @@ journal before tool calls; commit only specific files.
 - Commit 0e02744 (SELECT). Found design gap for decideP: accelC takes `Oracle φ` (bundled specs) — the algorithm
   must run on raw sign procedures for all inputs. Started Opus helper: RawO refactor (Oracle extends RawO; defs take
   RawO; Exact.rawOracle; RawO.neg). Notes RAWO-LEAN-NOTES.md. I must not edit Accel*/Affine/* meanwhile.
+- Helper done: RawO refactor (Oracle extends RawO; all computable defs incl. affMacroF chain on RawO;
+  Exact.rawOracle, RawO.neg; only unfueled affMacro chain still on Oracle). Build OK, scan 11561 constants std.

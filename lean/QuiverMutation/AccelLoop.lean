@@ -24,7 +24,7 @@ variable {n : ℕ}
 
 namespace Accel
 
-variable {φ : Fin n → ℝ} (O : Oracle φ) (A : Mat n)
+variable (O : RawO n) (A : Mat n)
 
 /-- The first element of `l` passing the costed test `p`. -/
 def findC {α : Type} : List α → (α → Costed Bool) → Costed (Option α)

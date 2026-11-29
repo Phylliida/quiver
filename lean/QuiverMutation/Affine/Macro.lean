@@ -56,10 +56,11 @@ lemma chooseB_pos {m : ℕ} (p δ : Fin m → ℤ) (i : Fin m) : 0 < chooseB p �
 /-! ### The height exponent -/
 
 /-- `2^k φ(Γ c_a) > φ(Γ y)` for every node of the component. -/
-def ExpOK (cs : List (Fin n)) (Γ : Fin n → Vec n) (k : ℕ) : Prop :=
+def ExpOK (O : RawO n) (y : Fin n) (cs : List (Fin n)) (Γ : Fin n → Vec n) (k : ℕ) : Prop :=
   ∀ a : Fin cs.length, (O.lin ((2 ^ k : ℤ) • Γ (cs.get a) - Γ y)).val = SignType.pos
 
-instance (cs : List (Fin n)) (Γ : Fin n → Vec n) : DecidablePred (ExpOK O y cs Γ) := fun k => by
+instance (O : RawO n) (y : Fin n) (cs : List (Fin n)) (Γ : Fin n → Vec n) :
+    DecidablePred (ExpOK O y cs Γ) := fun k => by
   unfold ExpOK; infer_instance
 
 lemma exists_expOK (cs : List (Fin n)) (Γ : Fin n → Vec n)
@@ -152,7 +153,7 @@ def bisectC {m : ℕ} (ra : ℚ → Option (EMat (Fin m))) (rc : ℚ → ℕ) (f
 
 /-- The final block: sort `R` letter by letter, applying each move to the actual state, and stop at the first
 flagged state. -/
-def blockC {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ) (c : Fin m → Fin n) :
+def blockC (A : Mat n) (O : RawO n) (S : Finset (Fin n)) (y : Fin n) {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ) (c : Fin m → Fin n) :
     (Fin m → LQ) → (Fin n → Vec n) → ℕ → Costed (Option (Fin n → Vec n))
   | _, _, 0 => pure none
   | R, Γc, f + 1 => match firstPos R with
@@ -161,7 +162,7 @@ def blockC {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ) (c : Fin m → Fin n) :
       tick (2 * n * n + 4 * n + 4 * m)
       let Γ' := fireAt A Γc y (c a)
       let fl ← flagC A O S y Γ'
-      if fl then pure (some Γ') else blockC M c (fireG M R a) Γ' f
+      if fl then pure (some Γ') else blockC A O S y M c (fireG M R a) Γ' f
 
 /-! ### The fast path on one component -/
 
@@ -236,7 +237,7 @@ def phase1 (P : Finset (Fin n)) : List (Fin n) → (Fin n → Vec n) → Costed 
     phase1 P l Γ'
 
 /-- The end test: a T-position, or no node of `P` positive. -/
-def endC (P : Finset (Fin n)) (Γ : Fin n → Vec n) : Costed Bool := do
+def endC (A : Mat n) (O : RawO n) (S : Finset (Fin n)) (y : Fin n) (P : Finset (Fin n)) (Γ : Fin n → Vec n) : Costed Bool := do
   let t ← tposC O A S y Γ
   tick (n * n * n)
   pure (t || decide (∀ σ ∈ P, posR A Γ y σ ≤ 0))

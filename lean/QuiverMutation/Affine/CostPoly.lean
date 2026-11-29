@@ -141,7 +141,7 @@ lemma CF_le_CFP (n a E X Co : ℕ) : CF n a E X Co ≤ CFP n a (Nat.size E) X Co
   unfold CF CFP compBnd compP fastBnd fastP
   gcongr
 
-variable {n : ℕ} (A : Mat n) {φ : Fin n → ℝ} (O : Oracle φ) (S : Finset (Fin n)) (y : Fin n)
+variable {n : ℕ} (A : Mat n) (O : RawO n) (S : Finset (Fin n)) (y : Fin n)
 
 /-- **The cost of the fueled macro is polynomial.** On inputs with entries `≤ E`, with `|A i j| ≤ a` and an
 oracle whose calls on vectors with entries `≤ V` cost `≤ Co`, with `Vq n a E X ≤ V`: whatever the oracle
