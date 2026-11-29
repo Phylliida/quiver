@@ -510,3 +510,6 @@ journal before tool calls; commit only specific files.
 - 04:10:42 Writing pd_play_length (St-level: plays against PD Gram set ≤ (|P|+1)^3 firings).
 - 04:21:34 Helper reports UGPattern.lean done (pattern_lemma, ug_strategy_uncond). Verifying.
 - 04:27:20 Verified UGPattern (no sorry/axiom; std axioms). AccelPoly.lean: unconditional accel_run_poly / accel_poly' / accel_at_good'. Tests/Axioms updated; library scan clean. Committing.
+
+## 2026-11-29T07:21:21Z user: read prover-logs-12; then do items 1-4 (caps log form, affine macro, exact arithmetic, bit-cost)
+- 07:22:38 Round 13 recorded (RATIONAL solved, endpoint hyp holds via lem:gset; AFFINE-MACRO solved elementarily, audit pending). Prompts marked.

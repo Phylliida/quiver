@@ -1,5 +1,8 @@
 # Prover prompt: computing long plays on an affine component in polynomial time, elementarily
 
+> **Status (2026-11-29): SOLVED** in round 13 (`prover-logs/prover-logs-12.txt`, R13.2 of `PROVER-INSIGHTS.md`): elementary macro via negative-level sorting, shears and a prefix family. Empirical audit pending.
+
+
 A polynomial-time algorithm needs one primitive operation: jumping to the end of a possibly very long play
 of the numbers game on an **affine** component. A correct method exists, but it uses the structure theory
 of affine Weyl groups: alcoves, the finite root system obtained by deleting an extending node, the highest

@@ -1,5 +1,8 @@
 # Prover prompt: an all-integer version of a polynomial-time algorithm that uses irrational parameters
 
+> **Status (2026-11-29): SOLVED** in round 13 (`prover-logs/prover-logs-12.txt`, R13.1 of `PROVER-INSIGHTS.md`). The endpoint-size hypothesis holds for `G(σ)` by `lem:gset`.
+
+
 A decision procedure for mutation-acyclicity of quivers runs in polynomial time, but it compares real
 algebraic numbers: it uses a real eigenvalue `ρ` of an integer matrix, eigenvectors over `Q(ρ)`, and
 parameters `s = ρ^{j/(2n+1)}`. We want a version that uses **only integer and rational arithmetic with

@@ -661,3 +661,65 @@ connectivity. It is correct in outline, but much heavier to formalize.
 
 **Status:** the finite/affine branch now has a polynomial, classification-free algorithm (R12.1), modulo
 checking Seven's statements against our c-vector setting.
+
+---
+
+# Round 13 (2026-11-29): `prover-logs/prover-logs-12.txt` (two RATIONAL answers, one AFFINE-MACRO answer, pasted twice)
+
+## R13.1 Exact integer arithmetic (input `PROVER-PROMPT-RATIONAL.md`) [checked by hand]
+* **Root isolation without Sturm.** `D(a)`: every coefficient of `f(a+X)` is strictly positive (`f = det(XI−c)`).
+  Then `D(a) ⟺ a > ρ`. The forward direction uses dominance over real parts (a translated real or conjugate-pair
+  factor has positive coefficients); the converse holds because `ρ − a ≥ 0` would be a root. Bisect on `[1, Θ+1]`.
+  For `t = ρ^{1/q}` (`q = 2n+1`), test `D(a^q)`. There is no rational tie, since rational roots of `f` are `±1`.
+* **Exact sign oracle.** A query is an integer Laurent polynomial `F(t)` with exponents in `[−k, k]` and `‖F‖₁ ≤ B`.
+  `t^{±1}` are algebraic integers of degree `≤ d = nq` with conjugates `≤ S = Θ+2`. So a nonzero `F(t)` has
+  `|F(t)| ≥ X^{1−d}`, with `X = B·S^k` (Liouville). Evaluate at a dyadic `a` with `|a − t| ≤ 2^{−P}`, where
+  `P = 3 + d⌈log₂X⌉ + ⌈log₂(k+1)⌉`. **Return 0 if `|F(a)| < X^{1−d}/2`**, else the sign of `F(a)`. The oracle
+  **certifies zero**; a run is never skipped on detecting a zero. The threshold applies to the query itself, not
+  entrywise to a rounded covector.
+* **Descent decisions** are sign tests on integer combinations (`|u| < v` as `v−u > 0` and `v+u > 0`; stopping by
+  subtraction). Precision is set per query from its actual entry bound.
+* **Euclidean floor** by binary search for the largest `b` with `ψ(x − bδ) ≥ 0`, on `[−M, M]` with
+  `M = X₀^d + 2`, after a zero test on the denominator. An integral quotient comes out exactly. Genericity of
+  `x − bδ` is not needed.
+* **Certificate stage: the least `m`, exactly.** It needs the endpoint-size hypothesis: endpoints `N(ρ)/D(ρ)` with
+  polynomial-size integer `N, D`. **This holds for the actual `G(σ)`.** By `lem:gset` the endpoints are
+  `−λ₋(e_k)/λ₊(e_k)` with `λ±` adjugate rows, polynomials of degree `< n` in `ρ^{±1}` with coefficients
+  `≤ (n−1)!(1+max|c|)^{n−1}`.
+  * Doubling search for the cutoff `H`, with `H·log ρ ≤ log R`.
+  * A binary search per interval, by monotonicity of `v(m) = t^{2j}ρ^{2m}`.
+  * Powers reduced modulo `f` before testing: `T^{2j} r_u(T^q)² D(T^q) − N(T^q)` with `r_u = Y^u mod f`.
+  * Bit sizes of `c^u` and `r_u` are `poly + O(u log ρ)`, via `Σ K^u Z^u = adj(I−ZK)/det(I−ZK)`.
+* The prover's caveat (abstract endpoint data such as `(2^{2^n}, ∞)` would break the bit bound) does not apply,
+  since our endpoints have the formula above.
+
+**Status:** the all-integer polynomial-time procedure is complete mathematically (item 3 of the road to P).
+
+## R13.2 Elementary affine macro (input `PROVER-PROMPT-AFFINE-MACRO.md`) [main steps checked by hand; empirical
+audit pending]
+* **Finite root list modulo `δ`.** There are `M = O((n+1)³)` root images in the Euclidean quotient (cubic
+  interpolation, as in the PD bound). BFS gives lifts with coordinates `≤ 1 + 2M`; other lifts differ by integer
+  multiples of `δ`.
+* **Shears without affine Weyl theory.** A discrepancy `u, u + kδ` among lifts must exist (otherwise a finite group
+  would leave invariant a functional with value 1 on `δ`, contradicting `s_i`-invariance). Then
+  `s_u s_{u+kδ} : x ↦ x − k(u,x)δ` (direct check, using `Aδ = 0`). Conjugates give `n−1` independent shear
+  functionals `d_j`.
+* **Random access to negative-level sorting.**
+  * At level `q(δ) = −1`, a play is finite, and the sorting action (fire positives to exhaustion, ties broken by
+    `q − εb`) is unique, including the per-node fired totals (registers).
+  * The proof: commuting / braid exchange, and `−2` couplings cannot both be positive at negative level.
+  * A signed preliminary word followed by sorting gives the same action.
+  * Rounding the coefficients of `q + b/b(δ)` in the `d_j`, and applying shear powers by matrix powering, leaves a
+    polynomial sorting tail.
+* **Prefix family.** `q(t) = −b/b(δ) + t·v`, `v = p − ℓb/b(δ)`. The sorting plays for increasing `t` are nested
+  prefixes. Each appended letter fires a root `z` with `v(z) > 0`, hence `p(z) > 0` for the actual `p`, so the
+  prefixes are allowed plays of the actual game. Blocks at an event use a proper subset, so they have length
+  `≤ C(n+3,3)` by the PD bound.
+* **First stop.** T-position flags are monotone along the play, so bisect on `t`. Event times are
+  `(b(z₀) + l·b(δ))/(b(δ)v(z₀))`, with separation `≥ 1/H²`. The last step sorts the right auxiliary input from
+  the left prefix, testing after every move.
+* Everything is integer/rational matrix arithmetic with polynomial bit size. Heights must be given as rationals
+  (or one counts operations on abstract reals).
+
+**Status:** the affine macro has an elementary polynomial algorithm (item 2 of the road to P). An implementation
+and test against brute force is the next check.
