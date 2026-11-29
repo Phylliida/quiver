@@ -31,7 +31,7 @@ E_star := n! · R_star^n              # entry cap; log E_* ≤ 6n⁵·lg
 
 B_star := 2^X_star                    # H₀/h_min ≤ B_star at a δ-good grid value
 
-# UG bound, proved in Lean (`AccelUG.ubd`, `UGStrategy.ug_strategy`, standard axioms modulo the pattern lemma):
+# UG bound, proved in Lean (`AccelUG.ubd`, `UGPattern.ug_strategy_uncond`, `Accel.accel_run_poly`; standard axioms only):
 # a reduction modulo r vectors takes at most U(r) PSD macros
 m(B)   := 231 · (floor(log2(231·B)) + 1)
 U(r)   := r + (r+1)^11 · (2·m(B_star) + 2)
@@ -226,8 +226,8 @@ Each call is polynomial in `r`, `X` and the bit sizes.
   `#selections ≤ r + (r+1)·#phases` (Lean `sel_count`).
 * **Charging a phase.** A phase that ends because `G|_P` is not PSD contains a set `K` of at most 10 nodes
   carrying a witness, every node of which fired during the phase.
-  * `K` is one of 17 explicit patterns, possibly with extra edges and heavier weights (the pattern lemma,
-    `docs/lean-ug/PATTERN-PLAN.md`). So there are at most `(r+1)^{10}` such sets (Lean `card_small`).
+  * `K` is one of 17 explicit patterns, possibly with extra edges and heavier weights (the pattern lemma, Lean
+    `UGPattern.pattern_lemma`). So there are at most `(r+1)^{10}` such sets (Lean `card_small`).
   * Each has an integral `v` with `1 ≤ v_i ≤ M = 231` and `Σ_{i∈K} v_i G_ij ≤ −1` for `j ∈ K`.
 * **The charging scalar.** `L = Σ_{i∈K} v_i p_i` never decreases, and grows by at least the fired value at
   each firing in `K` (Lean `L_fire_ge`, `L_fire_ge_add`).

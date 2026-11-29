@@ -157,6 +157,15 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.no_best_class
 #print axioms QuiverMutation.AdjDescent.adj_descent_correct
 #print axioms QuiverMutation.FK.fuKeller_gvec_mutation_of_SC
+-- polynomial-time track (2026-11-28): Conjecture UG and ACCEL-R with honest macro-steps
+#print axioms QuiverMutation.UGPattern.pattern_lemma
+#print axioms QuiverMutation.UGPattern.ug_strategy_uncond
+#print axioms QuiverMutation.UGFinite.play_length
+#print axioms QuiverMutation.Accel.red_ug
+#print axioms QuiverMutation.Accel.pd_play_length
+#print axioms QuiverMutation.Accel.accel_run_poly
+#print axioms QuiverMutation.Accel.accel_poly'
+#print axioms QuiverMutation.Accel.accel_at_good'
 
 open Lean Elab Command in
 /-- No `axiom` declaration in a `QuiverMutation.*` module, and only Lean's standard axioms are

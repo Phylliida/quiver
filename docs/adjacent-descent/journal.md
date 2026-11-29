@@ -508,3 +508,5 @@ journal before tool calls; commit only specific files.
 - 04:08:25 AccelGood.lean: accel_at_good (std axioms): ACCEL-R from the transported standard basis at δ-good u, poly count with Bn ≥ H/(η h_*). Remaining for caps: log2 Bn ≤ poly(n, log β) (bounds on H, η√u√(ℓ⁺y⁺) [normalization-free ξ], δ, nuLow).
 - 04:09:59 STOPPING-CONDITION.md A.1/A.4 updated to Lean constants (M=231, |K|<=10, U(r)); backup docs/old/STOPPING-CONDITION_2026-11-28_pre-lean-constants.md
 - 04:10:42 Writing pd_play_length (St-level: plays against PD Gram set ≤ (|P|+1)^3 firings).
+- 04:21:34 Helper reports UGPattern.lean done (pattern_lemma, ug_strategy_uncond). Verifying.
+- 04:27:20 Verified UGPattern (no sorry/axiom; std axioms). AccelPoly.lean: unconditional accel_run_poly / accel_poly' / accel_at_good'. Tests/Axioms updated; library scan clean. Committing.

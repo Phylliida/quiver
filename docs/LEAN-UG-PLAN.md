@@ -78,3 +78,13 @@ or `v = ±adj(A_K)·1` if `A_K⁻¹ ≤ 0` can be shown).
    `PROVER-PROMPT-RATIONAL.md` (pending).
 4. **Cost-model theorem** in the style of `DecideCost.lean`, but with bit sizes: a `Costed` procedure that is
    correct and polynomial. `DecideCost` is unit-cost RAM with an exponential bound, so it does not suffice.
+
+## Update: pattern lemma done; UG and the ACCEL-R count are unconditional (2026-11-28)
+* `UGPattern.lean` (1481 lines, by the helper): `pattern_lemma`. Every non-PSD principal subset of a symmetric
+  GCM contains a nonempty set of `≤ 10` nodes with a witness of bound `231`. `ug_strategy_uncond` is UG with no
+  hypothesis beyond `GCM`. The plan's step 5 (global acyclicity) turned out to be unnecessary; see
+  `docs/lean-ug/PATTERN-NOTES.md`.
+* `AccelPoly.lean`: `pat_gram`, `accel_run_poly`, `accel_poly'`, `accel_at_good'`, with no pattern hypothesis.
+* `AccelUG.pd_play_length`: a play against a positive definite set has at most `(|P|+1)³` firings.
+* `Tests/Axioms.lean` lists these. Scan of the whole library: 8378 constants, standard axioms only.
+* Next on the road to P: items 1–4 above. Item 1 (caps in log form) is the next one that can be done now.
