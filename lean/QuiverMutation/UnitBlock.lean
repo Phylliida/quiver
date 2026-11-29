@@ -96,7 +96,8 @@ lemma bil_simple_simple' (S : Mat n) (p q : Fin n) : bil S (simple p) (simple q)
 /-- **The blocking lemma.** -/
 theorem blocking_vector {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S i j = S j i)
     (hBskew : IsSkew B) {ℓ : ℕ} {w : Fin ℓ → Fin n} (hw : IsChordlessCycle B w)
-    (hno : ¬ (IsFwd B w ∨ IsBwd B w)) : ∃ x : Vec n, x ≠ 0 ∧ bil S x x ≤ 0 := by
+    (hno : ¬ (IsFwd B w ∨ IsBwd B w)) :
+    ∃ x : Vec n, x ≠ 0 ∧ bil S x x ≤ 0 ∧ ∀ j, x j ≠ 0 ↔ ∃ i, w i = j := by
   obtain ⟨hdiag, habs, hcyc⟩ := hadm
   have hprod : ∏ j, edgeSgn S w j = 1 := by
     rw [prod_edgeSgn]
@@ -162,7 +163,19 @@ theorem blocking_vector {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S
     rw [bil_simple_simple']; ring
   have hx0 : x (w 0) = s 0 := by
     simp [x, simple, Pi.single_apply, hw.inj.eq_iff]
-  refine ⟨x, fun h0 => ?_, ?_⟩
+  refine ⟨x, fun h0 => ?_, ?_, fun j => ⟨fun hj => ?_, ?_⟩⟩
+  rotate_left 2
+  · by_contra hnot
+    push Not at hnot
+    apply hj
+    simp only [x, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, simple]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [Pi.single_apply, if_neg (Ne.symm (hnot i)), mul_zero]
+  · rintro ⟨i, rfl⟩
+    have hxi : x (w i) = s i := by simp [x, simple, Pi.single_apply, hw.inj.eq_iff]
+    rw [hxi]; intro h0
+    have h1 : s i * s i = 1 := cycSgn_sq S w i
+    rw [h0] at h1; simp at h1
   · have h1 : s 0 * s 0 = 1 := cycSgn_sq S w 0
     rw [show s 0 = 0 by rw [← hx0, h0]; rfl] at h1; simp at h1
   · rw [hbil]
@@ -199,8 +212,8 @@ theorem blocking_vector {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S
 theorem blocking_radical {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S i j = S j i)
     (hBskew : IsSkew B) (hpsd : ∀ x : Vec n, 0 ≤ bil S x x) {ℓ : ℕ} {w : Fin ℓ → Fin n}
     (hw : IsChordlessCycle B w) (hno : ¬ (IsFwd B w ∨ IsBwd B w)) :
-    ∃ x : Vec n, x ≠ 0 ∧ bil S x x = 0 := by
-  obtain ⟨x, hx, hle⟩ := blocking_vector hadm hsym hBskew hw hno
-  exact ⟨x, hx, le_antisymm hle (hpsd x)⟩
+    ∃ x : Vec n, x ≠ 0 ∧ bil S x x = 0 ∧ ∀ j, x j ≠ 0 ↔ ∃ i, w i = j := by
+  obtain ⟨x, hx, hle, hsupp⟩ := blocking_vector hadm hsym hBskew hw hno
+  exact ⟨x, hx, le_antisymm hle (hpsd x), hsupp⟩
 
 end QuiverMutation
