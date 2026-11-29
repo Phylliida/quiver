@@ -259,3 +259,6 @@ elab "#check_no_axioms" : command => do
 #print axioms QuiverMutation.dform_mutate
 #print axioms QuiverMutation.game2_noblock
 #print axioms QuiverMutation.admissible_conj
+#print axioms QuiverMutation.rad_base
+#print axioms QuiverMutation.cvec_indep
+#print axioms QuiverMutation.isotropic_full_support
