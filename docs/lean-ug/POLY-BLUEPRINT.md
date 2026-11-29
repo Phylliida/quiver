@@ -381,3 +381,9 @@ Note `η√u = κ√A`, which does not depend on `j`.
 * **Other open items:**
   * the UNIT branch (Dynkin/Euclidean seeds; BGZ/Seven);
   * disconnected inputs (componentwise, as in `decideSimpleC`; `disconnected_split`, `mutationAcyclic_glue`).
+* **Costed SELECT done (2026-11-29, helper, `SelectCost.lean`):**
+  * `candidatesC` (value equal to `candidates`), with cost `≤ 2^19 (n+1)^18 (size β+1)^3`;
+  * every integer handled has `≤ 4(n+1)³(size β+1) + 1` bits (`select_bits`);
+  * `decidePWS` is `decidePW` with SELECT charged (`val_decidePWS`, `cost_decidePWS_le`).
+  * So for connected wild inputs the only non-polynomial cost left is the checker's real-root descent
+    (`PROVER-PROMPT-REALROOT.md`).

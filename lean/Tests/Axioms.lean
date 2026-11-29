@@ -190,6 +190,8 @@ open QuiverMutation
 #print axioms QuiverMutation.DecideW.decidePW_sound
 #print axioms QuiverMutation.DecideW.decidePW_complete
 #print axioms QuiverMutation.DecideW.cost_decidePW_poly
+#print axioms QuiverMutation.SelC.cost_candidatesC_le_monomial
+#print axioms QuiverMutation.SelC.cost_decidePWS_le
 #print axioms QuiverMutation.Affine.cost_affMacroF_le_poly
 #print axioms QuiverMutation.Affine.affMacroF_affSpecH_le
 #print axioms QuiverMutation.psiF_phiU
