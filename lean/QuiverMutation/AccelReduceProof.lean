@@ -241,6 +241,59 @@ lemma append_block (hSc : IsCartanLike (cartan B)) (hyS : y ∉ S) (P' : Finset 
     · simp only [PRun.snoc_L, PRun.snoc_G_end]
       exact sameS_fireAt hyS hsame1 hfi
 
+/-! ### The simulated block -/
+
+/-- **The simulated block extends the run** by block steps; when it reports completion, the end is a
+T-position or exhausts `P'`. -/
+lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : Finset (Fin n))
+    (hP'S : P' ⊆ S) :
+    ∀ (fuel : ℕ) (R : PRun S y Γ0), R.PP R.L = P'.subtype (· ∈ S) → R.mm R.L = true →
+      SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
+      ∃ R' : PRun S y Γ0, (R'.G R'.L).1 = (simBlock O B S P' y fuel (R.G R.L).1).val.1 ∧
+        R'.PP R'.L = P'.subtype (· ∈ S) ∧ R'.mm R'.L = true ∧ R'.sel = R.sel ∧
+        SameS (S := S) (Γ0 := Γ0) (R'.G R'.L) ∧
+        ((simBlock O B S P' y fuel (R.G R.L).1).val.2 = true →
+          TPos B φ S y (R'.G R'.L) ∨ ∀ σ ∈ P', posR B (R'.G R'.L).1 y σ ≤ 0) := by
+  have hSc := isCartanLike_cartan hB
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro R hPP hmm hsame
+    exact ⟨R, rfl, hPP, hmm, rfl, hsame, fun h => by simp [simBlock] at h⟩
+  | succ f ih =>
+    intro R hPP hmm hsame
+    have htp := val_tposC O S y (R.G R.L)
+    by_cases hT : TPos B φ S y (R.G R.L)
+    · have ht : (tposC O B S y (R.G R.L).1).val = true := htp.2 hT
+      refine ⟨R, ?_, hPP, hmm, rfl, hsame, fun _ => Or.inl hT⟩
+      simp [simBlock, Costed.val_bind, ht]
+    · have ht : (tposC O B S y (R.G R.L).1).val = false := by
+        rcases h : (tposC O B S y (R.G R.L).1).val with _ | _
+        · rfl
+        · exact absurd (htp.1 h) hT
+      rcases hs : selC B P' y (R.G R.L).1 with _ | σ
+      · refine ⟨R, ?_, hPP, hmm, rfl, hsame, fun _ => Or.inr (selC_none hs)⟩
+        simp [simBlock, Costed.val_bind, ht, hs]
+      · obtain ⟨hσP, hp⟩ := selC_some hs
+        have hσS := hP'S hσP
+        obtain ⟨Γ', hΓ', -⟩ := fire_st hB hgen (R.G R.L) hyS hσS hT hp
+        have hmemS : (⟨σ, hσS⟩ : S) ∈ R.PP R.L := by rw [hPP, mem_subtype_iff]; exact hσP
+        have hns : ¬ UGStrategy.isSel (cfgOf (R.G R.L) S y (R.PP R.L) (R.mm R.L)) := by
+          rw [hmm]; exact not_sel_of_block hmemS hp
+        have hst := step_of_fire hSc hyS hsame hσS hT hp hΓ' (P := R.PP R.L) (P' := R.PP R.L)
+          (m := R.mm R.L) (m' := true) (fun h => absurd h hns) (fun _ => ⟨hmemS, rfl, rfl⟩)
+        set R1 := R.snoc Γ' ⟨σ, hσS⟩ (R.PP R.L) true hst hΓ' with hR1
+        have hR1G : R1.G R1.L = Γ' := by simp [hR1]
+        obtain ⟨R', h1, h2, h3, h4, h5, h6⟩ := ih R1 (by simp [hR1, hPP]) (by simp [hR1])
+          (by rw [hR1G]; exact sameS_fireAt hyS hsame hΓ')
+        have hval : (simBlock O B S P' y (f + 1) (R.G R.L).1).val =
+            (simBlock O B S P' y f (R1.G R1.L).1).val := by
+          simp only [simBlock, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false, hR1G, hΓ']
+        refine ⟨R', ?_, h2, h3, ?_, h5, ?_⟩
+        · rw [hval]; exact h1
+        · rw [h4, hR1, PRun.sel_snoc, if_neg hns]; rfl
+        · rw [hval]; exact h6
+
 end Accel
 
 end QuiverMutation
