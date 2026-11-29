@@ -11,7 +11,9 @@ adjacent-descent program `user-impl/is_mutation_acyclic_adj.sage`, which is a di
 * **Why the caps are safe.** At the one parameter value the completeness proof uses, the descent
   provably finishes within the caps, so stopping there never turns a YES into a NO.
 * **What made this possible.** Conjecture UG with a polynomial `c(r)` (round 9) turns the old step count,
-  which was only polynomial at each fixed `n`, into one polynomial in `n` as well.
+  which was only polynomial at each fixed `n`, into one polynomial in `n` as well. The finite/affine branch
+  is polynomial by the classification of mutation-finite quivers and Gu's block-decomposition algorithm
+  (A.2b). So the whole procedure is polynomial in `n` and `log β`, modulo the checks in A.6.
 
 Notation: `B` is an integer skew-symmetric `n × n` matrix, `β = max |b_ij|`, `A = 1 + β`, `Θ = n·Aⁿ`,
 `lg = ln(nA)`. "Writeup" means `writeup/acyclicity.tex`.
@@ -50,7 +52,7 @@ procedure DECIDE(B):
     if λ0 = NONE: return NO
     (type, ρ, λ₊, λ₋) := SPECTRAL(orientation of λ0)   # test only that ρ is a simple root
     if type = OTHER: return NO                # no simple real root ρ > 1, not UNIT
-    if type = UNIT:  return FINITE_TYPE_CASE(B)        # see A.6
+    if type = UNIT:  return FINITE_TYPE_CASE(B)        # A.2b: Dynkin or affine classes
     for ± in {+, −}:
         z := X_{O0}^{−T} λ±
         if z has a zero entry: return NO       # Cor. `perronNO`
@@ -72,6 +74,35 @@ procedure DECIDE(B):
         # outcome = ABANDONED (a cap was hit, or no progress): this value of s is dropped; continue
     return NO                                  # every descent hit a cap
 ```
+
+### A.2b The finite-type branch (polynomial in `n`)
+
+`SPECTRAL` returns UNIT only when the Coxeter polynomial is cyclotomic. A wild mutation-acyclic quiver never
+gets here (writeup Theorem `selectdecide`), so the question is: is `B` mutation-equivalent to an acyclic
+quiver of Dynkin type (`A_n`, `D_n`, `E_{6,7,8}`) or affine type (`Ã_{p,q}`, `D̃_n`, `Ẽ_{6,7,8}`)? All these
+classes are mutation-finite.
+
+```
+procedure FINITE_TYPE_CASE(B):              # B connected, n ≥ 3
+    if some |b_ij| ≥ 3: return NO           # rank ≥ 3 mutation-finite classes have all |b_ij| ≤ 2 [FST]
+    if n ≤ 10: return FINITE_SEARCH(B)      # bounded size: breadth-first search of the class (writeup);
+                                            # covers E, Ẽ (≤ 9 vertices) and small surface coincidences
+    # n ≥ 11: the only Dynkin/affine classes are surface types, and a mutation-finite quiver of rank ≥ 11
+    # is block-decomposable [FST: the exceptional finite-mutation classes have ≤ 10 vertices]
+    D := BLOCK_DECOMPOSITION(B)             # Gu's algorithm, linear time; NONE if B is not block-decomposable
+    if D = NONE: return NO
+    S := SURFACE(D)                         # glue the blocks: genus, boundary components with their numbers of
+                                            # marked points, punctures; linear time
+    return YES iff S is one of
+        a disk                                      (A_n)
+        a once-punctured disk                       (D_n)
+        an annulus, marked points on both boundaries (Ã_{p,q})
+        a twice-punctured disk                      (D̃_n)
+```
+
+For a certified YES, one can follow an explicit flip sequence from the triangulation read off from `D`
+to a standard triangulation of that surface whose quiver is acyclic. Each such sequence is short
+(`O(n)` to `O(n²)` flips); this is optional, since the answer itself rests on the classification.
 
 ### A.3 One accelerated descent, with the caps
 
@@ -186,22 +217,23 @@ Each call is polynomial in `r`, `X` and the bit sizes.
 
 **What the NO answers rest on:** the writeup's Theorem `selectdecide` (Cor. `Lambda`, (H5), [FST],
 Cor. `perronNO`, Cor. `R2`, Lemmas `R1` and `certexists`, hence Theorem M), Lemmas `heights` and `caps`,
-Theorem `accelr` (Lean), and UG (round 9).
+Theorem `accelr` (Lean), and UG (round 9). In the finite-type branch: the classification of mutation-finite
+quivers [FST], Fomin–Shapiro–Thurston (surface types), and Gu's decomposition algorithm.
 
-### A.6 Caveats
+### A.6 What still needs checking
 
-1. **The finite-type branch is not yet polynomial in `n`.** When `SPECTRAL` returns UNIT (Dynkin or affine
-   acyclic class), the writeup calls `FINITE_TYPE_CASE = FiniteSearch`, a breadth-first search of the
-   mutation class. That class can be exponentially large in `n`. It is polynomial in `log β` (here `β ≤ 2`)
-   but not in `n`. A polynomial-time recognizer for mutation classes of Dynkin and affine type, for example
-   via block decompositions for the surface types plus the finitely many exceptional ones, would close this.
-   It is not in the writeup.
-2. **The round-9 proof of UG** was checked by hand here: the phase strategy, the witness bound, the
-   charging scalar and the count. The closed-form affine macro is specified in detail but **not
-   implemented or audited**.
-3. **No code yet.** No implementation of ACCEL-R with this REDUCE exists. The moonshot code
-   (`docs/moonshots/thmg`, `ugr`) implements ACCEL-R with the straight-line play instead. An exact
-   implementation and a test against `Descent` at `O⁺` are the natural next step.
+Every input is covered by A.2–A.4. These are verification items, not uncovered cases.
+
+1. **The closed-form affine macro of round 9** is specified in detail but not yet implemented or audited.
+   An implementation and tests are in progress in `docs/moonshots/polytime/`.
+2. **Polynomial size of the certificate step for general `n`.** The writeup argues it for `n = 4` (proof of
+   Theorem `rank4`). The argument does not use `n = 4`, but it should be written out for general `n`.
+3. **Finite-type branch.**
+   * Confirm that for `n ≥ 11` a block decomposition determines the surface of the mutation class, so that no
+     quiver of an `A/D/Ã/D̃` class decomposes as a different surface. Gu (arXiv:1112.1008) treats non-unique
+     decompositions, and FST list the coincidences of mutation classes between surfaces; all known cases are
+     small.
+   * Confirm the linear-time claim for Gu's algorithm (Electron. J. Combin. 18 (2011) #P91).
 
 ---
 

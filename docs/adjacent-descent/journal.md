@@ -418,3 +418,11 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   writeup for a pseudocode stopping-condition doc.
 - Writing docs/STOPPING-CONDITION.md: poly-time DECIDE (Select + ACCEL-R + log-8 REDUCE) with caps T_cap, E_*; appendix adj.sage rules.
 - Wrote docs/STOPPING-CONDITION.md (Part A poly-time DECIDE + caps; Part B adj.sage rules); INSIGHTS round 9; UG prompt status. Caveat flagged: FiniteSearch exponential in n.
+
+## 2026-11-28 night: poly-time follow-through (user approved all 4 steps; 1 Opus helper agent)
+- Plan: (A) agent (opus, background): implement ACCEL-R + round-9 REDUCE (+ affine macro), test vs Descent/ACCEL
+  on datasets and random games -> docs/moonshots/polytime/. (B) me: update STOPPING-CONDITION.md finite-type
+  branch (FST + Gu); audits (affine jump math, surface-uniqueness exceptions, general-n certificate size);
+  (C) Lean: formalize the UG charging argument.
+- Launched opus agent (implementation+tests -> docs/moonshots/polytime/). Now: STOPPING-CONDITION.md finite-type branch.
+- STOPPING-CONDITION.md: added A.2b FINITE_TYPE_CASE (FST + Gu), rewrote A.6 as verification items.
