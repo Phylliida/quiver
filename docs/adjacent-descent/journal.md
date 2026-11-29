@@ -657,3 +657,6 @@ journal before tool calls; commit only specific files.
 - NOW (me): OracleData.lean: realPoly_berk, rowS, eig_le_rowS, seed_oracle_inputs (mkOracle hypotheses from seed data).
 - DONE: OracleData.seed_oracle_inputs (mkOracle hypotheses from seed data). Builds, std axioms.
 - DONE: PsiLink.exists_nonzero_rows (+ adj_coxeter_inv constant ≠ 0). Builds, std axioms.
+- Helper done: CapsClosed (caps_closed_height, BnC, size_BnC ≤ 103(n+1)^5(size β+1)). Verified, full build OK.
+  NEXT (me): compose end-to-end seed theorem (rows, signs, grid j, oracle, caps, fueled macro) → computable run
+  returns T⁻¹Π_φ with polynomial budget and explicit E, Ub, X.

@@ -294,3 +294,14 @@ Note `η√u = κ√A`, which does not depend on `j`.
 * **Combined cost (`AccelCostF.cost_accelC_affF`):** the loop with `affMacroF` costs at most
   `cIter n Co E (CFP n a (size E) X Co) Ub · ((b+1)(|I|+1)+|I|)` on every input.
 * Helper running: closed-form caps (`CapsClosed.lean`).
+* **Closed-form caps done (2026-11-29, helper, `CapsClosed.lean`, standard axioms).**
+  * `Caps.caps_closed_height`:
+    * takes the seed data, `hroots`, and `|U i k| ≤ βin` for the companion at the selected order;
+    * gives, at `psiF_phiU`'s signs and `exists_good_grid`'s `j`, the cap `|σψ_j(e_a)| ≤ H` with `H` exactly the
+      `caps_height` expression at `Bn = BnC n βin`;
+    * also gives the seed weight bound `wT n βin`.
+  * `size_BnC`: `Nat.size (BnC n β) ≤ 103 (n+1)⁵ (size β + 1)`.
+  * Ingredients:
+    * `cC^{1−n} ≤ |λ±(e_a)| ≤ cC` (`adj_rows`, `adjVal_lower`);
+    * `ρ − 1 ≥ (Λ+1)^{1−n}`, which gives `δ`;
+    * `inv_nuLow_le`.

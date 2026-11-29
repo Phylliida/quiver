@@ -166,3 +166,4 @@ import QuiverMutation.OracleData
 import QuiverMutation.Affine.CostPoly
 import QuiverMutation.Affine.TransportF
 import QuiverMutation.Affine.SpecF
+import QuiverMutation.CapsClosed
