@@ -444,3 +444,5 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - Log 9 = round 10: |K|<=16 and plays <= C(s+3,3), classification-free; checked; recorded; LEAN plan updated; prompt marked solved.
 - User OK: write prover prompts 1 (finite/affine branch via descent), 2 (all-integer arithmetic), 3 (simpler affine macro). Gathering definitions from writeup.
 - Wrote 3 self-contained prover prompts: FINITE-AFFINE, RATIONAL, AFFINE-MACRO.
+- Lean: starting UGFinitePlay.lean (sign-coherence, pairing in {-1,0,1}, card<= (s+1)^3 via rank, count drops by 1 per firing).
+- UGFinitePlay.lean: play_length (<= (s+1)^3), card_le, sign_coherent, N_fire proved; standard axioms.
