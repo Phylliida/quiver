@@ -650,3 +650,5 @@ journal before tool calls; commit only specific files.
   new AccelAffineF.accel_input_affineF (Bn ≤ 2^X).
 - DONE: AffSpecH in AccelReduceProof (reduce_spec needs AffSpecH at φ(Γ0 y)); accel_input_good hAff with hmin/hmle;
   AccelAffineF.accel_input_affineF (fueled macro). Full lib builds (8568 jobs), std axioms.
+- Extracted AccelCaps.caps_height (H := η√u·min(δ,2)·√(ν_low|ℓ⁺y⁺|)·B with 0<H, |ψ(e_a)| ≤ H) from accel_caps
+  (compiles). Waiting for axioms scan before rebuild. Next helper task: closed-form constants feeding caps_height.

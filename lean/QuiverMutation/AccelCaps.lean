@@ -46,11 +46,10 @@ lemma ratio_le {a b u E : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (hu : 0 < u) (hE : 
   calc |a - u * b| ≤ |a| + |u * b| := abs_sub _ _
     _ = |a| + u * |b| := by rw [abs_mul, abs_of_pos hu]
 
-/-- **ACCEL-R at a good value, with the caps in normalization-free form.** If every transported basis vector
-`x_a = L e_a` has adjugate ratio `K_a ≤ Kmax` and wall ratio `r_a ∈ [rlo, rhi]`, then ACCEL-R reaches the
-simple system within `n·log₂ B + n·ubd(n, B)·(n·log₂ B + 1)` macro-steps for every natural `B` with
-`√Kmax·(1/√rlo + √rhi) ≤ min(δ, 2)·√(νlow)·B`. -/
-theorem accel_caps (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+/-- **The height cap from the normalization-free quantities**: with `H = η √u min(δ,2) √(ν_low |ℓ⁺y⁺|) B`,
+`0 < H` and `|ψ(e_a)| ≤ H` (the hypotheses `hHpos`, `hH`, `hBn` of `accel_at_good'`, the last one with
+equality). -/
+theorem caps_height (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : ℕ} (hβ : ∀ i j, |B i j| ≤ β)
     {L U : Mat n} (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
@@ -66,13 +65,8 @@ theorem accel_caps (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnect
     {Bn : ℕ}
     (hBn : Real.sqrt Kmax * (1 / Real.sqrt rlo + Real.sqrt rhi) ≤
       min δ 2 * Real.sqrt (nuLow n (wT n β)) * Bn) :
-    ∃ (w0 : Mat n) (Γ' : St B (phiU sd u)) (c t d : ℕ) (s : Bool),
-      Call (sysUG B (phiU sd u)) (fun r => ubd r Bn) Finset.univ
-        ⟨fun a => L *ᵥ normPos ψ (simple a), TF.descent_start_inv hskew hup hconn hwild sd i0 hgram hU
-          hroots hgenL hη hu (fun x hx => by have := hgood x; rw [hx, sub_self, abs_zero] at this; linarith)
-          hψ⟩ Γ' c t d s ∧
-      (∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i)) ∧
-      (c : ℝ) ≤ n * Real.logb 2 Bn + n * ubd n Bn * (n * Real.logb 2 Bn + 1) := by
+    0 < η * (Real.sqrt u * (min δ 2 * Real.sqrt (nuLow n (wT n β) * |ellP sd ⬝ᵥ sd.yp|))) * Bn ∧
+      ∀ a, |ev ψ (simple a)| ≤ η * (Real.sqrt u * (min δ 2 * Real.sqrt (nuLow n (wT n β) * |ellP sd ⬝ᵥ sd.yp|))) * Bn := by
   set E := |ellP sd ⬝ᵥ sd.yp| with hEdef
   have hE : 0 < E := abs_pos.2 (ellP_yp_pos_comb hskew hup hconn hwild sd).ne'
   have hsu : 0 < Real.sqrt u := Real.sqrt_pos.2 hu
@@ -136,6 +130,37 @@ theorem accel_caps (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnect
         η * (Real.sqrt u * Real.sqrt E * (min δ 2 * Real.sqrt (nuLow n (wT n β)) * Bn)) := by ring
     rw [e]
     exact mul_le_mul_of_nonneg_left this hη.le
+  exact ⟨hHpos, hH⟩
+
+/-- **ACCEL-R at a good value, with the caps in normalization-free form.** If every transported basis vector
+`x_a = L e_a` has adjugate ratio `K_a ≤ Kmax` and wall ratio `r_a ∈ [rlo, rhi]`, then ACCEL-R reaches the
+simple system within `n·log₂ B + n·ubd(n, B)·(n·log₂ B + 1)` macro-steps for every natural `B` with
+`√Kmax·(1/√rlo + √rhi) ≤ min(δ, 2)·√(νlow)·B`. -/
+theorem accel_caps (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {β : ℕ} (hβ : ∀ i j, |B i j| ≤ β)
+    {L U : Mat n} (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
+    (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
+    (hgenL : ∀ k, IsWgen (cartan B) (fun a => L *ᵥ simple a) (reflMat (cartan B) (simple k)))
+    {ψ : Fin n → ℝ} {η u δ : ℝ} (hη : 0 < η) (hu : 0 < u) (hδ : 0 < δ)
+    (hgood : ∀ x, δ ≤ |Real.log u - Real.log (tu sd x)|)
+    (hψ : ∀ v : Vec n, ev ψ v = η * ev (phiU sd u) (L *ᵥ v))
+    (hne : ∀ a, ev (ellP sd) (L *ᵥ simple a) ≠ 0 ∧ ev (ellM sd) (L *ᵥ simple a) ≠ 0)
+    {Kmax rlo rhi : ℝ} (hrlo : 0 < rlo)
+    (hK : ∀ a, |ev (ellP sd) (L *ᵥ simple a) * ev (ellM sd) (L *ᵥ simple a)| / |ellP sd ⬝ᵥ sd.yp| ≤ Kmax)
+    (hr : ∀ a, rlo ≤ u * |ev (ellM sd) (L *ᵥ simple a)| / |ev (ellP sd) (L *ᵥ simple a)| ∧
+      u * |ev (ellM sd) (L *ᵥ simple a)| / |ev (ellP sd) (L *ᵥ simple a)| ≤ rhi)
+    {Bn : ℕ}
+    (hBn : Real.sqrt Kmax * (1 / Real.sqrt rlo + Real.sqrt rhi) ≤
+      min δ 2 * Real.sqrt (nuLow n (wT n β)) * Bn) :
+    ∃ (w0 : Mat n) (Γ' : St B (phiU sd u)) (c t d : ℕ) (s : Bool),
+      Call (sysUG B (phiU sd u)) (fun r => ubd r Bn) Finset.univ
+        ⟨fun a => L *ᵥ normPos ψ (simple a), TF.descent_start_inv hskew hup hconn hwild sd i0 hgram hU
+          hroots hgenL hη hu (fun x hx => by have := hgood x; rw [hx, sub_self, abs_zero] at this; linarith)
+          hψ⟩ Γ' c t d s ∧
+      (∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i)) ∧
+      (c : ℝ) ≤ n * Real.logb 2 Bn + n * ubd n Bn * (n * Real.logb 2 Bn + 1) := by
+  obtain ⟨hHpos, hH⟩ := caps_height hskew hup hconn hwild sd i0 hβ hgram hU hroots hgenL hη hu hδ hgood hψ hne
+    hrlo hK hr hBn
   exact accel_at_good' hskew hup hconn hwild sd i0 hβ hgram hU hroots hgenL hη hu hδ hgood hψ hHpos hH
     le_rfl
 
