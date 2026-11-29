@@ -803,3 +803,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   complete on CompSys), cost_decideCompC_le (n((n+1)^4 + PD + PolW')). NOT in root imports yet (helper editing).
 - REMAINING: helper's decideUnitC (sound, CompSys-complete, cost P) → final decideP := decideCompC decideUnitC,
   decideP_iff, cost closed form; register DecideConn/Comp/Top + UnitAlgo in root; full build + axioms scan.
+- DONE ec14ba7 UnitGlue (messaged helper w/ signatures + target interface shapes). NOW DecideP.lean: FADecider bundle, decideP, decideP_iff, cost closed form (n+s+3)^(K+3), headline theorem.
+- DONE f81a152 DecideP (FADecider bundle, decideP_iff, cost_decideP_le ≤ (n+s+3)^(K+3), mutationAcyclic_poly). Helper told: needs only decideUnitC + 4 theorems + PU closed form. After helper: build FADecider instance, register DecideConn/Comp/Top/P + UnitGlue + UnitAlgo in root + Axioms.lean, full build, axiom scan.
