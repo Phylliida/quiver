@@ -505,3 +505,4 @@ journal before tool calls; commit only specific files.
 - 03:59:42 red_ug PROVED (std axioms). Next: accel_exists_ug + accel_run_ug.
 - 04:01:53 AccelUG DONE: red_ug, accel_exists_ug, accel_run_ug (std axioms), hyp = pattern lemma for Gram matrices. Committing.
 - 04:04:00 Updated LEAN-UG-PLAN.md with progress + road to P. Next: poly descent count (accel_run_ug at good u).
+- 04:08:25 AccelGood.lean: accel_at_good (std axioms): ACCEL-R from the transported standard basis at δ-good u, poly count with Bn ≥ H/(η h_*). Remaining for caps: log2 Bn ≤ poly(n, log β) (bounds on H, η√u√(ℓ⁺y⁺) [normalization-free ξ], δ, nuLow).
