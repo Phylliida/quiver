@@ -518,3 +518,7 @@ journal before tool calls; commit only specific files.
 - 07:37:24 ExactRoot.lean: coeff_pos_of_re_neg, dominance_test (std axioms). Next: sign oracle soundness.
 - 07:42:26 ExactSign.lean: sign_decide, eval_sub_le, cyc/cyc_eigen, liouville_t, sign_oracle (std axioms).
 - 07:44:08 ExactSearch.lean: bisect_spec, floorSearch_spec, floorSearch_log (std axioms).
+
+## 2026-11-29T07:58:41Z user: go ahead with item 4 (cost model + computable ACCEL-R)
+- Design: UG over relational runs (any legal choices; affine macro order) -> UGRel.lean; then computable ACCEL-R w/ abstract exact oracle; helper later: verified poly charpoly/adjugate (Berkowitz/Bareiss) w/ bit bounds.
+- 08:02:41 UGRel.lean: ug_rel (UG bound for every legal relational run) std axioms.
