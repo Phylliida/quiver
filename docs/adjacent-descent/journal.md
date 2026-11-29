@@ -704,3 +704,7 @@ journal before tool calls; commit only specific files.
 - In parallel with root-test helper: UnitBlock.lean (blocking lemma: non-oriented chordless cycle in a symmetric
   admissible companion supports x ≠ 0 with xᵀSx ≤ 0; radical if PSD). Not touching root imports.
 - DONE: UnitBlock.blocking_vector / blocking_radical (std axioms). Not yet in root imports.
+- Commit a1f6263 (UnitPSD). Next parallel piece: UnitSource.lean (mutation at a source of H = numbers-game firing
+  on v's row; H's Cartan unchanged) → with UGFinite.play_length bounds the source game.
+- DONE: UnitSource (mutate_source_row: source mutation = numbers-game fire on v's row; mutate_source_abs). Not in
+  root imports yet. Composition with UGFinite.play_length (subsequence of positive firings) left for UNIT helper.
