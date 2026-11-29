@@ -701,3 +701,6 @@ journal before tool calls; commit only specific files.
   UnitAdmissible.lean (cGram, Admissible, cGram_admissible). Root-test helper still running (1 helper limit).
 - DONE: UnitAdmissible.cGram_admissible (Seven's admissibility from thmP + seedOrder). Not yet in root imports
   (helper may be editing QuiverMutation.lean); register after the helper finishes.
+- In parallel with root-test helper: UnitBlock.lean (blocking lemma: non-oriented chordless cycle in a symmetric
+  admissible companion supports x ≠ 0 with xᵀSx ≤ 0; radical if PSD). Not touching root imports.
+- DONE: UnitBlock.blocking_vector / blocking_radical (std axioms). Not yet in root imports.
