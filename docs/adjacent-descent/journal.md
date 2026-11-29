@@ -677,3 +677,6 @@ journal before tool calls; commit only specific files.
 - RESUMED. Inspecting SELECT helper's WIP files (SelectLambda/SelectSigns/SelectStage) before deciding resume/restart.
 - SELECT helper's files were complete (select_stage, std axioms, unconditional; candidates length ≤ 1). Verified,
   registered, full build OK. Committing.
+- Commit 0e02744 (SELECT). Found design gap for decideP: accelC takes `Oracle φ` (bundled specs) — the algorithm
+  must run on raw sign procedures for all inputs. Started Opus helper: RawO refactor (Oracle extends RawO; defs take
+  RawO; Exact.rawOracle; RawO.neg). Notes RAWO-LEAN-NOTES.md. I must not edit Accel*/Affine/* meanwhile.
