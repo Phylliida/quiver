@@ -531,3 +531,22 @@ journal before tool calls; commit only specific files.
 - 08:18:21 AccelReduceProof part 1 committed (val_tposC, selC specs, fire_st, PRun, snoc, sel_snoc).
 - 08:22:44 reduce_spec PROVED (std axioms).
 - 08:24:14 reduce_correct PROVED (std axioms): computable REDUCE with budget > ubd returns a sysUG reduction with k <= ubd PSD macros (modulo AffSpec for the affine macro).
+- HANDOFF (stage C/D of computable ACCEL-R), 2026-11-29:
+  Done (std axioms): UGRel.ug_rel, AccelRel.red_rel, AccelImpl (oracle + basic queries), UGTest.psdTest_iff,
+  AccelReduce (impl) + AccelReduceProof.reduce_correct (REDUCE correct with budget > ubd, given AffSpec).
+  NEXT stage C (`AccelLoop.lean`):
+  * `accelC affM E Ub budget I Γ : Costed (Option {p // p.2 ≤ budget})`:
+    * no positive pair → done;
+    * budget 0 → none;
+    * an entry > E → none;
+    * findThick (first PosPair with thickC) → macro, budget − 1;
+    * else topC y (with `y ∈ I` check) → sub-call on `I.erase y` with the same budget, reduceC (Ub+1) on
+      (I.erase y, y), then continue with `b1 − k − 1` (none if `b1 < k+1`).
+    * `termination_by (budget, I.card)`.
+  NEXT stage D:
+  * `sysUG2` (red counts `k0 + 1`, U2 = U + 1);
+  * generic `call_map'`: changes `k`, keeps `t d s`;
+  * theorem: `∀ I Γ`, `∃` Call sysUG2 U2 with cost `c` such that `∀ budget ≥ c`, accelC returns `(Γ', budget − c)`
+    (double induction (`I.card`, `meas`) as in `accel_exists_ug`, with the implementation's choices);
+  * bound: `t + d ≤ nX` (`pot_le` via the map to `sys`), `c ≤ nX + usum(U+1)(nX+1)` (`cost_le`).
+  Helper running: LinAlg kit (`lean/QuiverMutation/LinAlg/`, `docs/lean-ug/LINALG-NOTES.md`).

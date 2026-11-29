@@ -104,3 +104,12 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
 * **D. Assembly.** At the good parameter with `budget ≥ T_cap`, the implementation follows a `Call` of
   `sysUG` (double induction, as in `accel_exists_ug`). So it succeeds, ends at `Π_φ` (`accel_end`), and uses
   `≤ T_cap` macro-steps (`accelr` via `call_map`). At every parameter its cost is `poly × budget`.
+* **Progress (2026-11-29).** Stage A (`AccelImpl`) and stage B (`AccelReduce`, `AccelReduceProof.reduce_correct`)
+  are done. The PSD test is `UGTest.psdTest_iff`.
+* **Stage C design.**
+  * `accelC budget I Γ` charges 1 per thick move and `k + 1` per episode, by well-founded recursion on
+    `(budget, |I|)`. Sub-calls return their remaining budget as a subtype.
+  * Entry cap `E`: abort if an entry exceeds `E`. This gives the bit sizes, and `divK ∈ [0, 2E+1]` at the good
+    run.
+  * At the good run the charge is `c + #episodes`. Counting the episodes is `cost_le` with `U ≡ 1`, on a copy
+    of the system whose reductions count `1`, so `#episodes ≤ n(B + 1)`.
