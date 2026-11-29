@@ -174,6 +174,7 @@ open QuiverMutation
 #print axioms QuiverMutation.Accel.cost_accelC_le
 #print axioms QuiverMutation.Exact.cost_lin_le
 #print axioms QuiverMutation.Exact.cost_quad_le
+#print axioms QuiverMutation.Affine.affMacro_affSpec
 
 open Lean Elab Command in
 /-- No `axiom` declaration in a `QuiverMutation.*` module, and only Lean's standard axioms are
