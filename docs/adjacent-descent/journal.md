@@ -426,3 +426,7 @@ finite search for rho=1, components, n<=2, asserts->NO, optional rank-1 triple d
   (C) Lean: formalize the UG charging argument.
 - Launched opus agent (implementation+tests -> docs/moonshots/polytime/). Now: STOPPING-CONDITION.md finite-type branch.
 - STOPPING-CONDITION.md: added A.2b FINITE_TYPE_CASE (FST + Gu), rewrote A.6 as verification items.
+- Lean plan: new file QuiverMutation/UGCharge.lean: fire/L lemmas, two-sided estimate, interval count; full UG conditional on finite-play bound + witness hypotheses.
+- User: Lean goal = everything proved with only standard axioms (no axiom decls; hypotheses must be discharged eventually).
+- UGCharge.lean: defs, L monotonicity, Play, Dn/DK, L_gain, two-sided estimate compile. Adding counting lemma.
+- UGCharge.lean: charge_count + count_bound proved, axioms = standard 3. Next: abstract phase count (grouping phases by witness via orderEmbOfFin).
