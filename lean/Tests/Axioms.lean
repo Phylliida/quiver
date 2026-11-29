@@ -262,3 +262,6 @@ elab "#check_no_axioms" : command => do
 #print axioms QuiverMutation.rad_base
 #print axioms QuiverMutation.cvec_indep
 #print axioms QuiverMutation.isotropic_full_support
+#print axioms QuiverMutation.cartan_restrict_pd
+#print axioms QuiverMutation.posDefZ_cartanOff_of
+#print axioms QuiverMutation.restrictM_mutateSeq
