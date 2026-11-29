@@ -553,3 +553,5 @@ journal before tool calls; commit only specific files.
 - 08:27:42 AccelLoop.lean (stage C): accelC main loop (WF on (budget,|I|)), findC/findThickC/topC/capOK compile. Next: stage D proof (accel_impl) adapting accel_exists_ug.
 - 08:29:19 AccelLoopProof part 1 (findThickC/topC specs) committed. Next: sysUG2 + call_map2 + accel_impl (double induction).
 - 08:31:01 LinAlg kit verified (helper): Berkowitz charpoly/adjugate/det = Mathlib, cost O((n+1)^8 (bits E+1)^2), std axioms. AccelLoopProof: sysUG2, call_map2, macro-chain frame/strict lemmas.
+- 08:36:10 accel_impl PROVED (std axioms). Next: accel_impl_poly assembly (pot_le via call_map2, cost_le, accel_end).
+- 08:37:10 accel_impl_poly PROVED (std axioms): computable ACCEL-R with budget >= c (c <= nX + usum(ubd+1)(nX+1)) returns Pi_phi. Hyps: oracle exact, hcap (entries<=E & DivOK at good run), hAff (AffSpec), hUb.

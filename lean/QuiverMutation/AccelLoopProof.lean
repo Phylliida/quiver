@@ -441,6 +441,42 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
         himpl2 _ (by omega)]
       congr 2; omega
 
+/-- **The computable ACCEL-R in polynomially many charged steps.** From a valid state with heights `≤ H₀`, the
+loop with any budget `≥ c` returns the simple system `Π_φ`, where
+`c ≤ nX + Σ_{r=1}^{n-1} (ubd(r, B) + 1)·(nX + 1)`, `X = log₂(H₀/h_min)`. -/
+theorem accel_impl_poly (Γ : St B φ) (hH : ∀ i, ev φ (Γ.1 i) ≤ H0) :
+    ∃ (Γ' : St B φ) (c : ℕ), (∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i)) ∧
+      (c : ℝ) ≤ n * L hmin H0 + usum (fun r => ubd r Bn + 1) n * (n * L hmin H0 + 1) ∧
+      ∀ budget, c ≤ budget → accelV B O affM E Ub budget Finset.univ Γ.1 = some (Γ'.1, budget - c) := by
+  obtain ⟨Γ', c, t, d, s, hcall, -, himpl⟩ := accel_impl hB hgen hw0 hP hm hmle H0 hBn O affM E Ub
+    hcap hAff hUb (finite_low hw0 hP H0) Finset.univ Γ hH
+  obtain ⟨c', hsys⟩ := call_map2 hcall
+  refine ⟨Γ', c, accel_end hB hw0 hP hsys, ?_, himpl⟩
+  have hpot := pot_le (Psi B φ hmin) (fun I Γ Γ1 h => psi_thick hm h)
+    (fun S y Γ Γ1 k h => psi_red hm h)
+    (fun I Γ y Γ1 Γ2 k c1 t1 d1 s1 htop hy hsub hr hp hnt =>
+      consecutive hB hgen hw0 hP hm htop hy hsub hr hp hnt) hsys
+  have hΨ' : 0 ≤ Psi B φ hmin Γ' := Finset.sum_nonneg fun i _ => L_nonneg hm (hmle _ (Γ'.2.pos i))
+  have hΨ : Psi B φ hmin Γ ≤ n * L hmin H0 := by
+    unfold Psi
+    calc ∑ i, L hmin (ev φ (Γ.1 i)) ≤ ∑ _i : Fin n, L hmin H0 :=
+          Finset.sum_le_sum fun i _ => L_mono hm (Γ.2.pos i).2 (hH i)
+      _ = n * L hmin H0 := by simp
+  have hc := cost_le hcall
+  rw [Finset.card_univ, Fintype.card_fin] at hc
+  have htd : ((t + d : ℕ) : ℝ) ≤ n * L hmin H0 := by linarith
+  have hb := bool_le_one s
+  have hcR : (c : ℝ) ≤ t + usum (fun r => ubd r Bn + 1) n * (t + d + (if s then 1 else 0 : ℕ)) := by
+    exact_mod_cast hc
+  have hU : (0 : ℝ) ≤ usum (fun r => ubd r Bn + 1) n := Nat.cast_nonneg _
+  have hs : ((if s then 1 else 0 : ℕ) : ℝ) ≤ 1 := by exact_mod_cast hb
+  push_cast at htd
+  have ht : (t : ℝ) ≤ n * L hmin H0 := by linarith [(Nat.cast_nonneg d : (0 : ℝ) ≤ d)]
+  calc (c : ℝ) ≤ t + usum (fun r => ubd r Bn + 1) n * (t + d + (if s then 1 else 0 : ℕ)) := hcR
+    _ ≤ n * L hmin H0 + usum (fun r => ubd r Bn + 1) n * (n * L hmin H0 + 1) := by
+        have : (t : ℝ) + d + ((if s then 1 else 0 : ℕ) : ℝ) ≤ n * L hmin H0 + 1 := by linarith
+        nlinarith
+
 end Impl
 
 end Accel
