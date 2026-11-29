@@ -708,3 +708,6 @@ journal before tool calls; commit only specific files.
   on v's row; H's Cartan unchanged) → with UGFinite.play_length bounds the source game.
 - DONE: UnitSource (mutate_source_row: source mutation = numbers-game fire on v's row; mutate_source_abs). Not in
   root imports yet. Composition with UGFinite.play_length (subsequence of positive firings) left for UNIT helper.
+- Commit dfc82b1 (UnitSource). NOW: UnitUnique.lean — (A) wsum_even_of_chordless (adapt wsum_eta_cwTgt),
+  (B) coboundary mod 2 via BFS walks, (C) admissible companions unique up to ±1 diagonal congruence.
+- DONE: UnitUnique (wsum_even_of_chordless, coboundary_mod2, admissible_unique). Std axioms. Not in root yet.
