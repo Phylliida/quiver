@@ -636,3 +636,6 @@ journal before tool calls; commit only specific files.
   affMacro_tr (frame change), then cost. NOW (me): accelC takes affM S y; reduceC gets affM (I.erase y) y.
 - DONE: accelC takes affM S y (reduceC gets affM (I.erase y) y); AccelAffine.accel_input_affine: input-frame run with
   Affine.affMacro, hAff discharged by affMacro_affSpec; only haff (macro frame change; helper) left as hypothesis.
+- Commit 8fc45e7 (affM S y interface + AccelAffine). NOW: `PsiLink.lean`: adjugate_conj, conj_rank_one_apply,
+  adj_coxeter_inv (ρ⁻¹ adjugate rank one along ℓ⁻ via ρ⁻¹I−Φ = (−ρ⁻¹Φ)(ρI−Φ⁻¹)), psiF_phiU (σψ_j = t^j κ φ_{A/t^{2j}}∘L).
+- DONE: PsiLink.psiF_phiU (σψ_j = t^j κ φ_{A/t^{2j}}∘L for one of 4 sign choices). Builds, std axioms.

@@ -226,3 +226,18 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
 6. **Top level.** `decideP_correct : (decideP B).val = true ↔ MutationAcyclic B` and
    `decideP_cost ≤ poly(n, log β)`. The cost needs log-size bounds for `Bn`, `E`, the Liouville data and
    `oracleCost` (`Nat.size` estimates).
+* **ψ link done (2026-11-29, `PsiLink.lean`, standard axioms).**
+  * `adj_coxeter_inv`: `adj(ρ⁻¹I − Φ)` is rank one along `y⁻ℓ⁻ᵀ`, from `ρ⁻¹I − Φ = (−ρ⁻¹Φ)(ρI − Φ⁻¹)` and
+    `adj_coxInv`.
+  * `adjugate_conj`, `conj_rank_one_apply`.
+  * **`psiF_phiU`**:
+    * Hypotheses: `hgram`, `hcox`, adjugate data `Bs` with `adj(μI − Φ_in) = Σ_m B_m μ^m`, `t^q = ρ`, and
+      nonzero `ρ`/`ρ⁻¹` rows `r₊`, `r₋`.
+    * Conclusion: signs `σ, ε ∈ {±1}` and `κ, A > 0`, independent of `j`, with
+      `σψ_j = t^j κ · φ_{A/t^{2j}} ∘ L` for every grid index `j`.
+  * So one of the four sign choices satisfies `hψ` of `accel_input_good`, with `η = t^jκ` and `u = A/t^{2j}`.
+  * The oracle for `σψ` is `mkOracle`, or `Oracle.neg` of it.
+* **Affine macro (helper) committed:** `Affine.affMacro A O S y`, generic over `A`, with
+  `affMacro_affSpec` (`AffSpec` at `cartan B`). `accelC` passes `affM (I.erase y) y` to `reduceC`.
+  `AccelAffine.accel_input_affine` plugs the macro in; its only remaining hypothesis is the macro's frame change
+  (helper working on it).
