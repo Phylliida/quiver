@@ -78,3 +78,29 @@ may be exponential, so `‖c‖^u` is not enough). The pieces to formalize were:
   5. the certificate stage;
   6. SELECT;
   7. the UNIT branch (Seven).
+
+## Item 4, step 3: computable ACCEL-R (design, 2026-11-29)
+Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any legal REDUCE run is a chain of
+`≤ ubd` PSD macros).
+* **A. Oracle and basic queries** (`AccelImpl.lean`).
+  * `Oracle φ`: exact `sign φ(v)` and `sign(φ(x)φ(y) − 2φ(a)φ(b))` (the thick test), with costs. It is
+    instantiated later by `ExactSign.sign_oracle`.
+  * Computable `normPos`, comparisons, top, positive pairs, `macroNew`. The Euclidean quotient comes from
+    `floorSearch` on `[0, 2E*+1]`, with predicate `φ(x − bδ) ≥ 0`.
+* **Entry cap `E*`.**
+  * The implementation aborts when an entry exceeds `E*`, which bounds all bit sizes at every parameter.
+  * At the good parameter, Lemma `caps`(a) applies: with `C` the coordinates of the `e_a` in the chamber basis,
+    `|C| ≤ R = H₀/h` and `det C = ±1`, so `w₀ = ±adj C` has entries `≤ (n−1)! R^{n−1}`. Every positive root of
+    height `≤ H₀` then has entries `≤ n! Rⁿ`. The true quotient lies in `[0, 2E*]`.
+* **B. REDUCE.**
+  * The selection fires the least positive node.
+  * The PSD test is the witness search.
+  * Blocks are simulated with fuel `(r+1)³ + 1` (`pd_play_length`). If the fuel runs out, `P` is singular: call
+    the affine macro on the component of the selected node. Its spec: the endpoint of a legal play inside `C`,
+    stopping at the first T-position or at exhaustion, given as an existence statement.
+  * The output is a legal relational run, so `red_rel` gives `≤ ubd` macros.
+* **C. Main loop** with a macro-step budget, by well-founded recursion on `(budget, |I|)`. Sub-calls return
+  `{b // b ≤ budget}`. NoProgress aborts.
+* **D. Assembly.** At the good parameter with `budget ≥ T_cap`, the implementation follows a `Call` of
+  `sysUG` (double induction, as in `accel_exists_ug`). So it succeeds, ends at `Π_φ` (`accel_end`), and uses
+  `≤ T_cap` macro-steps (`accelr` via `call_map`). At every parameter its cost is `poly × budget`.
