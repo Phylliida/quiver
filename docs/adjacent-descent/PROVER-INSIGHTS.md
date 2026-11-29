@@ -802,3 +802,28 @@ Neither reaches `Õ(n⁸L²)`. Both remove barrier 5, the possibly exponential c
 
 **Still open** (both answers say so): the macro-step count, entry sizes in the changing basis, the cost of
 order selection, and the field degree of the grid.
+
+# Round 16 (2026-11-29): `prover-logs/prover-logs-15.txt` (two partial answers to PRACTICAL v2)
+
+## R16.1 Sign tests in the base field [checked by hand]
+* **The reduction.** Multiply `ψ_j(z) = s_jλ₊(z) + εs_j⁻¹λ₋(z)`, where `s_j = ρ^{j/q}` and `q = 2n+1`, by
+  `s_jρ^{n−1} > 0`. This gives `u + v` with `u = ρ^{2j/q}A(ρ)` and `v = D(ρ)`, where `A`, `D` are integer
+  polynomials of degree `≤ 2n−2` built from the adjugate rows.
+* **Why it is exact.** For odd `q`, `sgn(u+v) = sgn(u^q + v^q)`, ties included, because `x ↦ x^q` is strictly
+  increasing. So the query is `sgn F(ρ)` with `F = X^{2j}A(X)^q + D(X)^q ∈ ℤ[X]`. The field degree is `≤ n`,
+  and no bracket for `ρ^{1/q}` is needed.
+* **Zero threshold.** `|F(ρ)| ≥ ‖F‖₁^{−(n−1)}H^{−deg F}` when `F(ρ) ≠ 0`. This uses the Mahler bound
+  `Π max(1,|α|) ≤ H` and the norm `≥ 1`.
+* **No asymptotic gain.** `log‖F‖₁ ≈ q·log C`, so the precision is still about `n²·s`; the field degree has
+  moved into the coefficients. It simplifies implementation and formalization (no `t`-bracketing), not
+  complexity.
+
+## R16.2 Error in the PRACTICAL prompt (caught by answer 1)
+* The prompt's summary of the real-root test left out the precheck "reject unless `x` is nonzero,
+  sign-coherent and `(x,x) = 2`" (R14 has it).
+* Counterexample: the quiver `1 ⇉ 2 → 3` with `x = (1,1,0)`. The test accepts, since `B_D x = 2x` on the
+  Kronecker pair, but `(x,x) = 0`.
+* The Lean `rootTestC` includes the check, so `rootTestC_iff` is unaffected. The prompt is fixed in v3.
+
+**Still open** (both answers): descent progress and sizes in the obtuse basis, and the cost of order selection.
+The provers keep stopping there. A narrower prompt on the descent stage alone may work better.

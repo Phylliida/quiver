@@ -817,3 +817,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   Recording R15; updating PRACTICAL prompt (v2) with these as proved, barrier 5 removed.
 - UNIT helper DONE: decideUnitC sound/complete(CompSys)/cost ≤ PU = 64(n+2)^9(s+1) ≤ (n+s+3)^14. Verifying + hookup (DecideFinal: FADecider instance, K = 269).
 - DONE 6afc763: mutationAcyclic_in_P (decidePoly, cost ≤ (n+s+3)^272, std axioms). Prompt PRACTICAL v2 (0743e7c). Full Tests/Axioms scan running in background.
+- User: prover-logs-15 (PRACTICAL v2 presumably). Reading.
+- prover-logs-15: two partial answers, same idea (R16): odd-power reduction sgn(u+v) = sgn(u^q+v^q), q = 2n+1
+  odd ⇒ every sign test is sgn F(ρ), F = X^{2j}A^q + D^q ∈ ℤ[X], base field degree ≤ n; threshold via Mahler.
+  No asymptotic gain (coeffs grow by q; precision still ~n²s). Answer 1 caught a PROMPT ERROR: the real-root
+  test summary omitted the (x,x)=2 precheck (counterexample 1⇉2→3, x=(1,1,0)). Lean rootTestC has it. Fixing
+  the prompt (v3) + recording R16.

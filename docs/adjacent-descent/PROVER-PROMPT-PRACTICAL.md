@@ -140,6 +140,12 @@ or an exact integer comparison.
   `≥ X^{1−d}`. So evaluating at a dyadic approximation of `t` with `P = O(d log X)` bits decides the sign.
   The test certifies zero by a threshold.
 * **Euclidean floors.** `⌊ψ(x)/ψ(δ)⌋` is found by binary search.
+* **[proved] Base-field form.** Multiply the query by `s_jρ^{n−1} > 0`. Its sign is then `sgn F(ρ)` for the
+  integer polynomial `F = X^{2j}A(X)^q + D(X)^q`, where `q = 2n+1` and `A`, `D` come from the adjugate rows.
+  * This holds because `sgn(u+v) = sgn(u^q + v^q)` for odd `q`, ties included.
+  * The threshold is `|F(ρ)| ≥ ‖F‖₁^{−(n−1)}H^{−deg F}` when `F(ρ) ≠ 0`.
+  * This removes the extension field but not the cost: `log‖F‖₁ ≈ q·log C`, so the precision is still about
+    `n²` times the query's bit size.
 
 **3.5 The certificate.**
 * **[proved] Speyer–Thomas test.** Let `B⁰` be acyclic and upper labelled. Suppose there are vectors
@@ -177,7 +183,11 @@ or an exact integer comparison.
   * So `c^m` costs `Õ(n⁵L)` bit operations by binary powering.
   * On other candidates the powering stage is aborted at these caps.
 * **[proved] Real-root test.** The test for `r_a` is polynomial: `O(n(s+1))` phases, where `s` is the bit size
-  of `r_a`. The vector `x ≥ 0` has support `D`, and `B_D = 2I − cartan` restricted to `D`. Each phase:
+  of `r_a`.
+  * **Precheck.** Reject unless `x` is nonzero, has all entries of one sign (negate it if they are all
+    `≤ 0`), and has `(x, x) = 2`. Real roots have norm `2`, and the phases below can accept norm-`0`
+    vectors, e.g. `(1,1,0)` on `1 ⇉ 2 → 3`.
+  * Then `x ≥ 0` has support `D`, and `B_D = 2I − cartan` is restricted to `D`. Each phase:
   1. Reject if `D` is disconnected.
   2. Let `T = {i ∈ D : (B_D x)_i ≤ (2 + 1/1000) x_i}`. Every component of `T` is positive semidefinite. If
      `T = D`, accept.
@@ -197,7 +207,8 @@ or an exact integer comparison.
 
 1. **Field degree.** The grid `s_j = ρ^{j/(2n+1)}` puts every sign test in a field of degree up to
    `n(2n+1)`.
-   * The Liouville precision is therefore about `n²` times the bit size of each query.
+   * The Liouville precision is therefore about `n²` times the bit size of each query. Reducing to the base
+     field (§3.4) does not change this, because the coefficients grow by the factor `q` instead.
    * The grid exists because only one of `2n+1` parameters is guaranteed to be good. Goodness is a margin
      `δ = log ρ/(2(2n+1))` in the parameter `u = A/t^{2j}`.
    * The `4` sign choices exist because the relative normalization of `λ₊`, `λ₋` is not determined.
