@@ -109,7 +109,8 @@ end Runs
 lemma le_sup_rank (r : Fin n → ℕ) (a : Fin n) : r a ≤ Finset.univ.sup r :=
   Finset.le_sup (f := r) (Finset.mem_univ a)
 
-/-- A source mutation inside `H` keeps `H` acyclic (the mutated vertex goes on top). -/
+/-- A source mutation inside `H` keeps `H` acyclic (the mutated vertex goes on top). `rank_mutate_source`
+(`UnitGlue.lean`, predicate form) is proved from this. -/
 lemma rankOn_mutate_src {M : Mat n} (hM : IsSkew M) {H : Finset (Fin n)} {r : Fin n → ℕ} (hr : RankIn M H r)
     {k : Fin n} (hk : ∀ j ∈ H, 0 ≤ M k j) :
     RankIn (mutate k M) H (Function.update r k (Finset.univ.sup r + 1)) := by
@@ -124,7 +125,8 @@ lemma rankOn_mutate_src {M : Mat n} (hM : IsSkew M) {H : Finset (Fin n)} {r : Fi
   rw [mutate_src_H hM hk ha hb hak hbk] at h
   exact hr a b ha hb h
 
-/-- A sink of `H ∪ {d}` extends a ranking of `H` (on top). -/
+/-- A sink of `H ∪ {d}` extends a ranking of `H` (on top). `rank_insert_sink` (`UnitGlue.lean`, predicate form)
+is proved from this. -/
 lemma rankOn_insert_sink {M : Mat n} (hM : IsSkew M) {H : Finset (Fin n)} {r : Fin n → ℕ} (hr : RankIn M H r)
     {d : Fin n} (hd : d ∉ H) (hz : ∀ j ∈ H, M d j ≤ 0) :
     RankIn M (insert d H) (Function.update r d (Finset.univ.sup r + 1)) := by
@@ -158,7 +160,8 @@ lemma bil_eq_of_agree {A A' : Mat n} {d : Fin n} (h : ∀ i j, i ≠ d → j ≠
   rw [h i j hi hj]
 
 /-- **The Cartan matrix of an acyclic `H` is positive definite** when an admissible companion is positive definite
-on vectors supported in `H`; in the form needed by `posCount_le`. -/
+on vectors supported in `H`; in the form needed by `posCount_le`. `posDefZ_game` and `posDefZ_final`
+(`UnitGlue.lean`) are proved from this. -/
 lemma posDefZ_start {S M : Mat n} (hM : IsSkew M) (hadm : Admissible S M) (hsym : ∀ i j, S i j = S j i)
     {H : Finset (Fin n)} {d : Fin n} {r : Fin n → ℕ} (hr : RankIn M H r)
     (hpd : ∀ x : Vec n, x ≠ 0 → (∀ i, i ∉ H → x i = 0) → 0 < bil S x x) :

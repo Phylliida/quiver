@@ -1,0 +1,110 @@
+import QuiverMutation
+import QuiverMutation.UserImpl.No
+import QuiverMutation.AdjDescent.Correct
+import QuiverMutation.AdjDescent.AnyClass
+import QuiverMutation.AdjDescent.Wiggles
+import QuiverMutation.FK.Main
+
+/-!
+# Axioms used by the reported theorems, part 2 of 3
+
+Split of `Tests/Axioms.lean` (kept unchanged) into parts that each run in well under 90 s;
+run all parts with `scripts/check_axioms.sh` from `lean/`. Every line below should print
+`[propext, Classical.choice, Quot.sound]` (or a subset, or no axioms at all).
+This part: headline theorems, the polynomial-time track and the later additions.
+-/
+
+open QuiverMutation
+
+-- headline theorems (M-A8 acceptance)
+#print axioms QuiverMutation.speyerThomas
+#print axioms QuiverMutation.decideSimpleC_iff
+#print axioms QuiverMutation.tauShift_of_tclassSep
+#print axioms QuiverMutation.UserImpl.yes
+#print axioms QuiverMutation.UserImpl.no
+#print axioms QuiverMutation.UserImpl.no_best_class
+#print axioms QuiverMutation.AdjDescent.adj_descent_correct
+#print axioms QuiverMutation.FK.fuKeller_gvec_mutation_of_SC
+-- polynomial-time track (2026-11-28): Conjecture UG and ACCEL-R with honest macro-steps
+#print axioms QuiverMutation.UGPattern.pattern_lemma
+#print axioms QuiverMutation.UGPattern.ug_strategy_uncond
+#print axioms QuiverMutation.UGFinite.play_length
+#print axioms QuiverMutation.Accel.red_ug
+#print axioms QuiverMutation.Accel.pd_play_length
+#print axioms QuiverMutation.Accel.accel_run_poly
+#print axioms QuiverMutation.Accel.accel_poly'
+#print axioms QuiverMutation.Accel.accel_at_good'
+#print axioms QuiverMutation.Accel.accelC_tr
+#print axioms QuiverMutation.Accel.accel_input_run
+#print axioms QuiverMutation.Accel.hcap_in
+#print axioms QuiverMutation.Accel.accel_input_good
+#print axioms QuiverMutation.Accel.cost_reduceC_le
+#print axioms QuiverMutation.Accel.cost_accelC_le
+#print axioms QuiverMutation.Exact.cost_lin_le
+#print axioms QuiverMutation.Exact.cost_quad_le
+#print axioms QuiverMutation.Affine.affMacro_affSpec
+#print axioms QuiverMutation.Affine.affMacro_tr
+#print axioms QuiverMutation.Accel.accel_input_affine
+#print axioms QuiverMutation.Accel.accel_input_affineF
+#print axioms QuiverMutation.Accel.cost_accelC_affF
+#print axioms QuiverMutation.seed_oracle_inputs
+#print axioms QuiverMutation.Caps.caps_closed_height
+#print axioms QuiverMutation.Caps.size_BnC
+#print axioms QuiverMutation.seed_run
+#print axioms QuiverMutation.CertStage.cert_stage
+#print axioms QuiverMutation.CertStage.cert_stage_plus
+#print axioms QuiverMutation.CertStage.cert_stage_minus
+#print axioms QuiverMutation.select_stage
+#print axioms QuiverMutation.DecideW.decidePW_sound
+#print axioms QuiverMutation.DecideW.decidePW_complete
+#print axioms QuiverMutation.DecideW.cost_decidePW_poly
+#print axioms QuiverMutation.SelC.cost_candidatesC_le_monomial
+#print axioms QuiverMutation.SelC.cost_decidePWS_le
+#print axioms QuiverMutation.Affine.cost_affMacroF_le_poly
+#print axioms QuiverMutation.Affine.affMacroF_affSpecH_le
+#print axioms QuiverMutation.psiF_phiU
+#print axioms QuiverMutation.exists_good_grid
+#print axioms QuiverMutation.RootTest.rootTestC_iff
+#print axioms QuiverMutation.RootTest.cost_rootTestC_le
+#print axioms QuiverMutation.RootTest.RP_le
+#print axioms QuiverMutation.val_checkC'
+#print axioms QuiverMutation.cost_checkC'_le
+#print axioms QuiverMutation.decidePW'_sound
+#print axioms QuiverMutation.decidePW'_complete
+#print axioms QuiverMutation.cGram_admissible
+#print axioms QuiverMutation.blocking_radical
+#print axioms QuiverMutation.abs_B_le_two
+#print axioms QuiverMutation.mutate_source_row
+#print axioms QuiverMutation.admissible_unique
+#print axioms QuiverMutation.source_game_count
+#print axioms QuiverMutation.ancestor_cycle
+#print axioms QuiverMutation.block_cycle
+#print axioms QuiverMutation.ancestor_radical
+#print axioms QuiverMutation.rad_mutateSeq
+#print axioms QuiverMutation.RadAt.transfer
+#print axioms QuiverMutation.cost_decidePW'_poly
+#print axioms QuiverMutation.pivot_admissible
+#print axioms QuiverMutation.pivot_aT
+#print axioms QuiverMutation.dform_mutate
+#print axioms QuiverMutation.game2_noblock
+#print axioms QuiverMutation.admissible_conj
+#print axioms QuiverMutation.rad_base
+#print axioms QuiverMutation.cvec_indep
+#print axioms QuiverMutation.isotropic_full_support
+#print axioms QuiverMutation.cartan_restrict_pd
+#print axioms QuiverMutation.posDefZ_cartanOff_of
+#print axioms QuiverMutation.restrictM_mutateSeq
+#print axioms QuiverMutation.compSys_of
+#print axioms QuiverMutation.decideUnitC_sound
+#print axioms QuiverMutation.decideUnitC_complete
+#print axioms QuiverMutation.cost_decideUnitC_le
+#print axioms QuiverMutation.PU_mono
+#print axioms QuiverMutation.PU_le
+#print axioms QuiverMutation.decideConnC_iff
+#print axioms QuiverMutation.Comp.mutationAcyclic_iff_split
+#print axioms QuiverMutation.Comp.decideCompC_iff
+#print axioms QuiverMutation.Comp.cost_decideCompC_le
+#print axioms QuiverMutation.final_block
+#print axioms QuiverMutation.decidePoly_iff
+#print axioms QuiverMutation.cost_decidePoly_le
+#print axioms QuiverMutation.mutationAcyclic_in_P

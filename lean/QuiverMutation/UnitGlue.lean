@@ -1,4 +1,5 @@
 import QuiverMutation.UnitCompSys
+import QuiverMutation.UnitAlgoRun
 
 /-!
 # Glue for the correctness proof of the one-vertex extension algorithm
@@ -25,41 +26,29 @@ def RankOn (B : Mat n) (H : Fin n → Prop) (r : Fin n → ℕ) : Prop :=
 
 lemma le_sup_univ (r : Fin n → ℕ) (x : Fin n) : r x ≤ Finset.univ.sup r := Finset.le_sup (Finset.mem_univ x)
 
-/-- Mutating at a source of `H` keeps `H` acyclic (the source moves to the top). -/
+/-- Mutating at a source of `H` keeps `H` acyclic (the source moves to the top). Corollary of
+`UnitAlgo.rankOn_mutate_src` (`UnitAlgoRun.lean`), where the proof lives. -/
 theorem rank_mutate_source {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {r : Fin n → ℕ} (hr : RankOn B H r)
     {k : Fin n} (hsrc : ∀ j, H j → B j k ≤ 0) : ∃ r', RankOn (mutate k B) H r' := by
-  refine ⟨fun x => if x = k then Finset.univ.sup r + 1 else r x, fun a b ha hb hab => ?_⟩
-  by_cases hak : a = k
-  · exfalso
-    rw [hak] at hab
-    simp only [mutate, true_or, if_true] at hab
-    have h1 := hsrc b hb; have h2 := hB k b; linarith
-  · by_cases hbk : b = k
-    · simp only [if_neg hak, if_pos hbk]; have := le_sup_univ r a; omega
-    · simp only [if_neg hak, if_neg hbk]
-      apply hr a b ha hb
-      simp only [mutate, hak, hbk, or_self, if_false] at hab
-      rw [show pos (B a k) = 0 from max_eq_right (hsrc a ha),
-        show pos (-B k b) = 0 from max_eq_right (by have := hsrc b hb; have := hB k b; linarith)] at hab
-      linarith
+  classical
+  have h := UnitAlgo.rankOn_mutate_src (H := Finset.univ.filter H) hB
+    (fun a b ha hb => hr a b (Finset.mem_filter.1 ha).2 (Finset.mem_filter.1 hb).2)
+    (fun j hj => by have := hsrc j (Finset.mem_filter.1 hj).2; have := hB k j; linarith)
+  exact ⟨_, fun a b ha hb => h a b (by simpa using ha) (by simpa using hb)⟩
 
-/-- A vertex that is a sink towards `H` extends a ranking on `H`. -/
+/-- A vertex that is a sink towards `H` extends a ranking on `H`. Corollary of `UnitAlgo.rankOn_insert_sink`
+(`UnitAlgoRun.lean`, applied to `H ∖ {d}`), where the proof lives. -/
 theorem rank_insert_sink {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {r : Fin n → ℕ} (hr : RankOn B H r)
     {d : Fin n} (hd : ∀ i, H i → B d i ≤ 0) : ∃ r', RankOn B (fun x => x = d ∨ H x) r' := by
-  refine ⟨fun x => if x = d then Finset.univ.sup r + 1 else r x, fun a b ha hb hab => ?_⟩
-  by_cases had : a = d
-  · exfalso
-    rw [had] at hab
-    rcases hb with hb | hb
-    · rw [hb] at hab; have := hB d d; linarith
-    · have := hd b hb; linarith
-  · rcases ha with ha | ha
-    · exact absurd ha had
-    by_cases hbd : b = d
-    · simp only [if_neg had, if_pos hbd]; have := le_sup_univ r a; omega
-    · rcases hb with hb | hb
-      · exact absurd hb hbd
-      · simp only [if_neg had, if_neg hbd]; exact hr a b ha hb hab
+  classical
+  have h := UnitAlgo.rankOn_insert_sink (H := Finset.univ.filter fun x => H x ∧ x ≠ d) hB
+    (fun a b ha hb => hr a b (Finset.mem_filter.1 ha).2.1 (Finset.mem_filter.1 hb).2.1) (by simp)
+    (fun j hj => hd j (Finset.mem_filter.1 hj).2.1)
+  have hmem : ∀ x, (x = d ∨ H x) → x ∈ insert d (Finset.univ.filter fun x => H x ∧ x ≠ d) := fun x hx => by
+    by_cases hxd : x = d
+    · exact Finset.mem_insert.2 (Or.inl hxd)
+    · exact Finset.mem_insert_of_mem (Finset.mem_filter.2 ⟨Finset.mem_univ _, hx.resolve_left hxd, hxd⟩)
+  exact ⟨_, fun a b ha hb => h a b (hmem a ha) (hmem b hb)⟩
 
 section Companion
 
@@ -68,15 +57,11 @@ variable {S B : Mat n} (hB : IsSkew B) (hadm : Admissible S B) (hsym : ∀ i j, 
 
 include hB hadm hsym hpsd
 
-/-- **The count hypothesis of an intermediate game** on `insert u I`. -/
+/-- **The count hypothesis of an intermediate game** on `insert u I`. Corollary of `UnitAlgo.posDefZ_start`
+(`UnitAlgoRun.lean`), where the proof lives. -/
 theorem posDefZ_game {w : Fin n} (hrad : RadAt S w) {I : Finset (Fin n)} (hwI : w ∉ I) {r : Fin n → ℕ}
-    (hr : RankOn B (· ∈ I) r) {u : Fin n} : UGFinite.PosDefZ (cartanOff (restrictM B (insert u I)) u) := by
-  have heq : cartanOff (restrictM B (insert u I)) u = cartanOff (restrictM B I) u := by
-    funext a b
-    simp only [cartanOff, cartan, restrictM, Finset.mem_insert, a.2, b.2, false_or]
-  rw [heq]
-  exact posDefZ_cartanOff_of fun y hy _ =>
-    cartan_restrict_pd hB hadm hsym r hr (fun x hx hxI => RadAt.pos hpsd hrad hx (hxI w hwI)) y hy
+    (hr : RankOn B (· ∈ I) r) {u : Fin n} : UGFinite.PosDefZ (cartanOff (restrictM B (insert u I)) u) :=
+  UnitAlgo.posDefZ_start hB hadm hsym hr (UnitAlgo.pd_of_radAt hpsd hrad hwI)
 
 /-- **The count hypothesis of the final (or pivot) game.** -/
 theorem posDefZ_final {v : Fin n} (hrad : RadAt S v) {r : Fin n → ℕ} (hr : RankOn B (· ≠ v) r) :
