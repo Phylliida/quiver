@@ -618,3 +618,7 @@ journal before tool calls; commit only specific files.
 - NOW: `AccelCost.lean`: Small V v; query vectors from capped states are ≤ qV = (n²a+8)(E+1)³; primitive costs;
   simBlock ≤ f·step, reduceC ≤ b·step; accelC ≤ K((b+1)(m+1)+m) by two-part induction (success: K((b−b')(m+1)+m)).
 - DONE: `AccelCost.lean` (cost_accelC_le on every input, cost_reduceC_le, primitives); builds, std axioms.
+- Commit 555275e (AccelCost). Helper alive (Affine/Macro.lean, Correct.lean).
+- NOW: `ExactCost.lean`: sizes of LP ops, lnorm/length of Gv (≤ W=2·len·n·V·βB, ≤ 2N+1) and Gquad (≤ 3W², 4N+2),
+  signCost ≤ signCostB(ℓ,λ) monotone → oracle cost bound C_o for mkOracle on qV-small vectors.
+- DONE: `ExactCost.lean` (oracle cost ≤ oracleCost on V-small vectors). Builds, std axioms.

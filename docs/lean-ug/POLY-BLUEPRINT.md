@@ -185,3 +185,12 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
     * `C_o` for `mkOracle` on `qV`-small vectors (`signCost` with the bit sizes);
     * `C_a` for the affine macro (helper);
     * closed forms for `E`, `Ub` and the budget, and `a` from `U + Uᵀ`.
+* **Oracle cost on small vectors (2026-11-29, `ExactCost.lean`, standard axioms).**
+  * Sizes of list-polynomial operations.
+  * `G_v` has length `≤ 2N+1` and norm `≤ W = 2·len·n·V·β`. `G_xG_y − 2G_aG_b` has length `≤ 4N+2` and norm
+    `≤ 3W²`.
+  * `signCost_le`: the charge is monotone in length and norm.
+  * `cost_lin_le` / `cost_quad_le`: every `mkOracle` query on vectors with entries `≤ V` costs
+    `≤ oracleCost = signCostB … (4N+2) (3W²)`.
+  * With `V = qV(n, a, E)`, this discharges `hlin`/`hquad` of `cost_accelC_le`.
+  * Still to do: an explicit polynomial bound on `signCostB` in the bit sizes, which needs `Nat.size` estimates.
