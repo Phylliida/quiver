@@ -823,3 +823,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   No asymptotic gain (coeffs grow by q; precision still ~n²s). Answer 1 caught a PROMPT ERROR: the real-root
   test summary omitted the (x,x)=2 precheck (counterexample 1⇉2→3, x=(1,1,0)). Lean rootTestC has it. Fixing
   the prompt (v3) + recording R16.
+- User: implementation simplification is valuable (TODO: consider base-field sign tests F(ρ) in Lean instead of
+  t-bracketing). Now: focused descent-stage prover prompt (PROVER-PROMPT-DESCENT.md). Locating ACCEL-R writeup.
+- Wrote PROVER-PROMPT-DESCENT.md: goal c·n³(X+1) macro-steps for some descent strategy (current proved ~n^13 X², data ~1.62(X+1)); setting, moves, 4 macro-step types, ACCEL-R + proved counts + UG charging, data, barriers.

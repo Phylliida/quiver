@@ -1,0 +1,153 @@
+# Prover prompt: a linear-in-X macro-step bound for accelerated root descent
+
+This prompt is self-contained. **[proved]** marks a statement with a complete proof, which you may use.
+**[data]** marks numerical evidence.
+
+## 0. The goal
+
+In the setting of §1–§3, give a deterministic descent strategy and prove the following. From any start
+state, it reaches the simple system `Π_φ` after at most
+$$c\cdot n^3\,(X+1)$$
+macro-steps, where:
+* `c` is an explicit absolute constant;
+* `X = log₂(H₀/h_min)`, with `H₀` the largest starting height and `h_min` the least height of a simple root;
+* every macro-step is one of the four types of §3 and is computable in time polynomial in `n` and the bit
+  size of the current state.
+
+You may choose the strategy freely: which pair or vector to act on, the recursion, and how reductions are
+played. The known strategy (§4) has a proved bound of order `n¹³X²`, while the data (§5) shows about
+`1.6(X+1)` macro-steps.
+
+## 1. Setting
+
+* **Form and roots.** `A` is a connected symmetric generalized Cartan matrix of size `n`: integers with
+  `a_ii = 2` and `a_ij = a_ji ≤ 0`, of any type (wild included).
+  * The form on `ℤⁿ` is `⟨x,y⟩ = xᵀAy`, with simple reflections `s_i(x) = x − ⟨x,e_i⟩e_i`.
+  * The Weyl group is `W = ⟨s_i⟩`, and the real roots are `Δ_re = W·{e_1,…,e_n}`. Each real root is positive
+    or negative, and `s_β(x) = x − ⟨x,β⟩β` for `β ∈ Δ_re`.
+* **The functional.** `φ : ℤⁿ → ℝ` is linear with two properties:
+  * **generic**: `φ(β) ≠ 0` for every `β ∈ Δ_re`;
+  * **finite inversion set**: `{β ∈ Δ_re^+ : φ(β) < 0}` is finite.
+
+  The height is `h = φ`, and `P = {β ∈ Δ_re : φ(β) > 0}`.
+* **[proved] Tits cone.**
+  * There is `w ∈ W` with `P = wΔ_re^+`, and `Π_φ = {we_1,…,we_n}` is the simple system.
+  * Every element of `P` is a nonnegative integer combination of `Π_φ`.
+  * For each `C`, only finitely many elements of `P` have height `≤ C`.
+  * Consequently every root of `P` has height `≥ h_min = min_{π∈Π_φ} φ(π) > 0`.
+* **[proved] Positive pairs.** If `x, y ∈ P` with `⟨x,y⟩ > 0`, then `h(x) ≠ h(y)`.
+
+## 2. States and moves
+
+* **States.** A state is a basis `(γ₁,…,γₙ)` of `ℤⁿ` of roots in `P`, obtained from the start
+  `γ_i = ±e_i` (the sign makes it lie in `P`) by moves.
+* **Moves.** A move picks `i ≠ j` with `α = ⟨γ_i,γ_j⟩ > 0` and replaces `γ_i` by `ε(γ_i − αγ_j) ∈ P`, with
+  the sign `ε = ±1` chosen so the result is in `P`. It is admissible iff the height of position `i` strictly
+  decreases.
+* **[proved] States stay states.** Moves keep states as bases of roots in `P`.
+* **[proved] Obtuse states.** A state reached by moves in which all pairings `⟨γ_i,γ_j⟩`, `i ≠ j`, are `≤ 0` is
+  `Π_φ` up to order.
+* **[proved] Depth.** The run that always makes the admissible move of largest decrease terminates. The total
+  depth `Σ_i dp(γ_i)` drops at each of its moves, where `dp(β)` is the least length of `w` with `w(β) ∉ P`.
+  But plain runs can take about `2^X` moves, e.g. on a pair with `⟨x,y⟩ = −2` (an affine `Ã₁` piece).
+
+## 3. Macro-steps (the four allowed types)
+
+Let `x, y` be state vectors with `α = ⟨x,y⟩ > 0` and `h(x) < h(y)`.
+
+1. **Move.** A single admissible move.
+2. **Euclidean macro-move** on the pair.
+   * If `α = 2` and `h(y) < 2h(x)`, replace `(x,y)` by the canonical roots of the infinite dihedral group
+     `⟨s_x, s_y⟩`, in closed form.
+   * Otherwise, replace `y` by `±(y − αx)`.
+   * It is **thick** if it at least halves the product of the two moved heights.
+   * **[proved] (F2)** If `h(y) − αh(x) < 0`, it is thick.
+   * **[proved] (F3)** If it is not thick, then `αh(x) < h(y)/2`.
+
+Now let `S` be a set of state vectors with pairwise pairings `≤ 0`, and `y` a further state vector. Put
+`p_σ = ⟨y,σ⟩` for `σ ∈ S`.
+
+3. **Firing** at `σ ∈ S`: `y ↦ s_σ(y) = y − p_σσ`. It is allowed iff `p_σ > 0` and `h(y) − p_σh(σ) > 0`.
+   * Allowed firings are moves.
+   * In coordinates: `p_σ ↦ −p_σ`, `p_τ ↦ p_τ − ⟨σ,τ⟩p_σ` for `τ ≠ σ`, and `h(y) ↦ h(y) − p_σh(σ)`.
+   * This is the height-bounded numbers game on the Gram matrix of `S`.
+4. **Affine macro-firing.** For `J ⊆ S` whose Gram matrix is connected, positive semidefinite and of corank
+   one (affine), replace `y` in one step by the endpoint of a maximal allowed play that fires only nodes of
+   `J`. It is computable in closed form: reduce modulo the null root, then fold into the alcove.
+
+**Reductions.**
+* A position is a **T-position** if either:
+  * `p_σ ≤ 0` for all `σ ∈ S`, or
+  * some `σ` has `p_σ > 0` and `p_σh(σ) ≥ h(y)`.
+* A **reduction of `y` modulo `S`** is a sequence of firings and affine macro-firings ending at a T-position.
+
+## 4. The known strategy and its proved counts
+
+**ACCEL-R(I)**, for a set `I` of indices, repeats the following:
+* If `I` has no positive pair, return.
+* Else, if some positive pair in `I` has a thick Euclidean macro-move, perform one: a **thick step**.
+* Else, take `y ∈ I` of maximal height, call ACCEL-R(`I ∖ {y}`), then reduce `y` modulo `S = I ∖ {y}`: an
+  **episode**.
+
+**[proved] Potential.** Put `Ψ = Σ_i log₂(h(γ_i)/h_min) ≥ 0`. Initially `Ψ ≤ nX`. A thick step lowers `Ψ` by
+`≥ 1`.
+
+**[proved] Consecutive episodes.** Suppose an episode of a call ACCEL-R(`I`) has top vector `y_s` at its
+start, `y_e` at the end of its reduction, and the call's next step is again an episode. Then some `σ ∈ S` has
+`p = ⟨y_e,σ⟩ > 0` and `2p·h(y_e) < h(σ) ≤ h(y_s)`. In particular `h(y_e) < h(y_s)/2`.
+
+**[proved] Accelerated descent count.** Assume reductions modulo `r` vectors use at most `U_r(X)`
+macro-firings. Then ACCEL-R(`{1,…,n}`) ends at `Π_φ` after at most
+$$nX+(nX+1)\sum_{r=1}^{n-1}U_r(X)$$
+macro-steps, with `U₁ = 1` and `U₂(X) = 2X + 3`.
+* The thick steps `T` and the reductions directly followed by another episode `D` satisfy `T + D ≤ nX`, by
+  the potential.
+* At each recursion level, the calls of that level make at most `1 + T + D ≤ 1 + nX` episodes in total.
+* An episode at recursion level `ℓ` reduces modulo `n − 1 − ℓ` vectors.
+
+**[proved] Reductions in general rank (uniform growth).** There is a polynomial-time reduction strategy with
+`U_r(X) ≤ 2(r + (r+1)^{11}(2m(X) + 2))`, where `m(X)` is the least `m` with `231^{m+1}·2^X < 232^m`, so
+`m(X) ≈ 161X`. Ingredients:
+* **Pattern lemma.** Every principal subset `P` of `S` whose Gram matrix is not positive semidefinite contains
+  a set `K` with `|K| ≤ 10` and integer weights `1 ≤ v_i ≤ 231` such that `Σ_{i∈K} v_i⟨σ_i,σ_j⟩ ≤ −1` for
+  `j ∈ K` (a witness).
+* **Charging.** The play is cut into phases.
+  * In every phase but the last, all nodes of some witness fire.
+  * Across such a phase the scalar `Σ_{i∈K} v_i·(fired value at i)` grows by a factor `≥ 232/231`, and it is
+    bounded by `2^X`.
+  * So each of the at most `(r+1)^{10}` witnesses is charged `O(m(X))` times.
+* **Phases.** Inside a phase the support is positive semidefinite: positive definite parts have at most
+  `(|C|+1)³` firings, and affine parts are one affine macro-firing each.
+
+Together these give about `n¹³X²` macro-steps for ACCEL-R. This is the bound to beat.
+
+## 5. Data
+
+* **[data] Accelerated descent.** In about 33,000 exact ACCEL-R descents with `n = 4` (log-heights `X` up to
+  2,567, including adversarial families), every descent took at most 654 macro-steps, at most `1.62(X+1)`.
+  Every reduction modulo three vectors took at most 3 macro-steps, and at most 3 consecutive episodes
+  occurred.
+* **[data] Numbers game.** In 6,000 random height-bounded numbers games of ranks 2 to 7, with adversarial slow
+  starts, at most `6.33(log₂max_i|p_i| + 1)` steps were needed.
+* **[data] `n = 5`.** With affine macro-firings, reductions modulo four vectors took at most 4 macro-steps in
+  17,650 descents. Without them, they took up to 952 steps.
+
+## 6. Barriers
+
+1. **The `X²`.** The count multiplies the number of episodes (`≤ 1 + nX`) by the worst-case reduction length
+   (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, not charged to the global potential `Ψ`. A linear
+   bound needs reductions whose firings are paid for by `Ψ`, or by a second potential that ACCEL-R's other
+   steps do not raise.
+2. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
+   `Ψ` changes by `log₂` of the ratio, so single firings need not lower `Ψ` by a constant. The uniform-growth
+   argument handles this per reduction by charging phases to witnesses. Its union bound over all
+   `(r+1)^{10}` witnesses, and the ratio `232/231`, produce the large factors.
+3. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
+   firings. They must be jumped by affine macro-firings, and a jump can stop partway (at a T-position).
+4. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
+   step is another episode. The consecutive-episode lemma pays for this through `h(y_e) < h(y_s)/2`, not
+   through a thick step.
+5. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
+   Cartan matrices are not available in general rank. The pattern lemma above is classification-free.
+6. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
+   real numbers with ratios bounded only through `X`.
