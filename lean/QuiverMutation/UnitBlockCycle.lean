@@ -69,7 +69,7 @@ theorem ancestor_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : F
     (r : Fin n → ℕ) (hr : ∀ a b, H a → H b → 0 < B a b → r a < r b) (hzp : 0 < B v p)
     (hblk : ∃ k f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ B v (f 0) ≠ 0) :
     ∃ (ℓ : ℕ) (w : Fin ℓ → Fin n), IsChordlessCycle B w ∧ ¬ (IsFwd B w ∨ IsBwd B w) ∧
-      (∀ i, w i = v ∨ H (w i)) ∧ (∃ i, w i = v) ∧ (∃ i, w i = p) ∧
+      (∀ i, w i = v ∨ H (w i)) ∧ (∃ i, w i = v) ∧ (∃ i, w i = p) ∧ (∀ i, B p (w i) ≤ 0) ∧
       ∃ k f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ ∀ i, B v (w i) ≠ 0 → w i = p ∨ w i = f 0 := by
   classical
   let P : ℕ → Prop := fun k => ∃ f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ B v (f 0) ≠ 0
@@ -146,7 +146,7 @@ theorem ancestor_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : F
         exact hint _ (by omega) (by omega)
       · have := i.isLt; have := j.isLt; omega
   refine ⟨_, w, hcyc, ?_, fun i => ?_, ⟨Fin.last _, hw_last _ (by simp; omega)⟩,
-    ⟨⟨k, by omega⟩, by rw [hw_le _ le_rfl]; exact hfk⟩, k, f, hf, hk1, hfk, fun i hi => ?_⟩
+    ⟨⟨k, by omega⟩, by rw [hw_le _ le_rfl]; exact hfk⟩, fun i => ?_, k, f, hf, hk1, hfk, fun i hi => ?_⟩
   · rintro (hfw | hbw)
     · have h := hfw ⟨k, by omega⟩
       have hr' := hrot ⟨k, by omega⟩
@@ -164,6 +164,15 @@ theorem ancestor_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : F
     · rw [hw_le i h]; exact Or.inr (hf.1 _ h)
     · exact Or.inl (hw_last i h)
   · by_cases h : i.val ≤ k
+    · rw [hw_le i h]
+      rcases lt_or_eq_of_le h with hlt | heq
+      · rw [hB]
+        by_cases h1 : i.val + 1 = k
+        · have := hf.2 i.val (by omega); rw [h1, hfk] at this; linarith
+        · rw [← hfk, hchord _ _ (by omega) le_rfl, neg_zero]
+      · rw [heq, hfk]; have := hB p p; omega
+    · rw [hw_last i h]; exact hpv.le
+  · by_cases h : i.val ≤ k
     · rw [hw_le i h] at hi ⊢
       rcases Nat.eq_zero_or_pos i.val with h0 | h0
       · rw [h0]; exact Or.inr rfl
@@ -179,33 +188,35 @@ theorem block_cycle {B : Mat n} (hB : IsSkew B) {H : Fin n → Prop} {v p : Fin 
     (hanc : ∀ k f, IsPathIn B H f k → 0 < k → f k = p → B v (f 0) ≤ 0)
     (hblk : ∃ k f, IsPathIn B H f k ∧ f k = p ∧ B v (f 0) < 0) :
     ∃ (ℓ : ℕ) (w : Fin ℓ → Fin n), IsChordlessCycle B w ∧ ¬ (IsFwd B w ∨ IsBwd B w) ∧
-      (∀ i, w i = v ∨ H (w i)) ∧ (∃ i, w i = v) ∧ (∃ i, w i = p) ∧
+      (∀ i, w i = v ∨ H (w i)) ∧ (∃ i, w i = v) ∧ (∃ i, w i = p) ∧ (∀ i, B p (w i) ≤ 0) ∧
       ∀ i, 0 < B v (w i) → w i = p := by
   obtain ⟨k, f, hf, hfk, hf0⟩ := hblk
   have hk : 0 < k := by
     by_contra h0
     rw [show k = 0 by omega] at hfk; rw [hfk] at hf0; exact absurd hf0 (not_lt.2 hzp.le)
-  obtain ⟨ℓ, w, hw, hno, hmem, hv', hp', k', f', hf', hk', hfk', hz⟩ :=
+  obtain ⟨ℓ, w, hw, hno, hmem, hv', hp', hsink, k', f', hf', hk', hfk', hz⟩ :=
     ancestor_cycle hB hv r hr hzp ⟨k, f, hf, hk, hfk, hf0.ne⟩
-  refine ⟨ℓ, w, hw, hno, hmem, hv', hp', fun i hi => ?_⟩
+  refine ⟨ℓ, w, hw, hno, hmem, hv', hp', hsink, fun i hi => ?_⟩
   rcases hz i hi.ne' with h | h
   · exact h
   · rw [h] at hi; exact absurd (hanc k' f' hf' hk' hfk') (not_le.2 hi)
 
 /-- **A block in a positive semidefinite admissible companion.** The cycle of `block_cycle` supports an
 isotropic vector `x ≠ 0` with `x_v ≠ 0`, `x_p ≠ 0`, support in `{v} ∪ H`, and `p` the only support vertex
-with `z > 0`. -/
+with `z > 0`; `p` is a sink on the support. -/
 theorem block_radical {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, S i j = S j i) (hB : IsSkew B)
     (hpsd : ∀ x : Vec n, 0 ≤ bil S x x) {H : Fin n → Prop} {v p : Fin n} (hv : ¬ H v)
     (r : Fin n → ℕ) (hr : ∀ a b, H a → H b → 0 < B a b → r a < r b) (hzp : 0 < B v p)
     (hanc : ∀ k f, IsPathIn B H f k → 0 < k → f k = p → B v (f 0) ≤ 0)
     (hblk : ∃ k f, IsPathIn B H f k ∧ f k = p ∧ B v (f 0) < 0) :
     ∃ x : Vec n, x ≠ 0 ∧ bil S x x = 0 ∧ x v ≠ 0 ∧ x p ≠ 0 ∧ (∀ j, x j ≠ 0 → j = v ∨ H j) ∧
-      ∀ j, x j ≠ 0 → 0 < B v j → j = p := by
-  obtain ⟨ℓ, w, hw, hno, hmem, ⟨iv, hiv⟩, ⟨ip, hip⟩, hpos⟩ := block_cycle hB hv r hr hzp hanc hblk
+      (∀ j, x j ≠ 0 → B p j ≤ 0) ∧ ∀ j, x j ≠ 0 → 0 < B v j → j = p := by
+  obtain ⟨ℓ, w, hw, hno, hmem, ⟨iv, hiv⟩, ⟨ip, hip⟩, hsink, hpos⟩ := block_cycle hB hv r hr hzp hanc hblk
   obtain ⟨x, hx, hq, hsupp⟩ := blocking_radical hadm hsym hB hpsd hw hno
-  refine ⟨x, hx, hq, (hsupp v).2 ⟨iv, hiv⟩, (hsupp p).2 ⟨ip, hip⟩, fun j hj => ?_, fun j hj hz => ?_⟩
+  refine ⟨x, hx, hq, (hsupp v).2 ⟨iv, hiv⟩, (hsupp p).2 ⟨ip, hip⟩, fun j hj => ?_, fun j hj => ?_,
+    fun j hj hz => ?_⟩
   · obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi]; exact hmem i
+  · obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi]; exact hsink i
   · obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi] at hz ⊢; exact hpos i hz
 
 /-- **The ancestor radical.** In a positive semidefinite admissible companion, a vertex `p` with `z_p > 0` and a
@@ -216,7 +227,7 @@ theorem ancestor_radical {S B : Mat n} (hadm : Admissible S B) (hsym : ∀ i j, 
     (r : Fin n → ℕ) (hr : ∀ a b, H a → H b → 0 < B a b → r a < r b) (hzp : 0 < B v p)
     (hblk : ∃ k f, IsPathIn B H f k ∧ 0 < k ∧ f k = p ∧ B v (f 0) ≠ 0) :
     ∃ x : Vec n, x ≠ 0 ∧ bil S x x = 0 ∧ x v ≠ 0 ∧ x p ≠ 0 ∧ ∀ j, x j ≠ 0 → j = v ∨ H j := by
-  obtain ⟨ℓ, w, hw, hno, hmem, ⟨iv, hiv⟩, ⟨ip, hip⟩, -⟩ := ancestor_cycle hB hv r hr hzp hblk
+  obtain ⟨ℓ, w, hw, hno, hmem, ⟨iv, hiv⟩, ⟨ip, hip⟩, -, -⟩ := ancestor_cycle hB hv r hr hzp hblk
   obtain ⟨x, hx, hq, hsupp⟩ := blocking_radical hadm hsym hB hpsd hw hno
   refine ⟨x, hx, hq, (hsupp v).2 ⟨iv, hiv⟩, (hsupp p).2 ⟨ip, hip⟩, fun j hj => ?_⟩
   obtain ⟨i, hi⟩ := (hsupp j).1 hj; rw [← hi]; exact hmem i

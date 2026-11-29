@@ -254,3 +254,5 @@ elab "#check_no_axioms" : command => do
 #print axioms QuiverMutation.rad_mutateSeq
 #print axioms QuiverMutation.RadAt.transfer
 #print axioms QuiverMutation.cost_decidePW'_poly
+#print axioms QuiverMutation.pivot_admissible
+#print axioms QuiverMutation.pivot_aT
