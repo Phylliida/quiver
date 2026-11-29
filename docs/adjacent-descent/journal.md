@@ -572,3 +572,4 @@ journal before tool calls; commit only specific files.
      (one-vertex extension + Seven's companions), top-level theorem.
 - 08:48:40 ExactOracle part 1 (rootTest_iff, bracket_spec) committed; evals ok. Next part 2: query polynomials G_v, threshold oracle, Oracle instance.
 - 08:54:05 ExactOracle: linOracle + linOracle_spec PROVED (std axioms): exact sign of psi(v) from rational bisection + threshold rule.
+- 08:56:21 ExactOracle complete: signOf_spec, linOracle/quadOracle, mkOracle (Accel.Oracle instance) std axioms; evals ok.

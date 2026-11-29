@@ -3,6 +3,7 @@ import QuiverMutation.ExactRoot
 import QuiverMutation.ExactSearch
 import QuiverMutation.ExactSign
 import QuiverMutation.Functional
+import QuiverMutation.AccelImpl
 
 /-!
 # The concrete exact oracle, part 1: bracketing `t = ρ^{1/q}`
@@ -260,11 +261,9 @@ lemma toPoly_ne_zero_of_not_all : ∀ l : List ℤ, l.all (· == 0) = false → 
     · exact hb (by simpa using h0.symm)
     · exact toPoly_ne_zero_of_not_all l hl (Polynomial.ext fun k => by simpa using hsucc k)
 
-/-- **The linear oracle**: the exact sign of `ψ(v)`. `fch` is the characteristic polynomial (degree `d`),
-`[lo, hi] ∋ t` a bracket, `S` a bound for `|t|` and the row sums, `m = q·n − 1`. -/
-def linOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List (Matrix (Fin n) (Fin n) ℤ))
-    (r : Fin n) (j : ℕ) (v : Fin n → ℤ) : SignType :=
-  let G := Gv Bs r q j v
+/-- **The exact sign of `G(t)`**, for an integer coefficient list `G`. `fch` is the characteristic polynomial
+(degree `d`), `[lo, hi] ∋ t` a bracket, `S` a bound for `|t|` and the row sums, `m = q·n − 1`. -/
+def signOf (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (G : List ℤ) : SignType :=
   if G.all (· == 0) then 0
   else
     let X : ℚ := (lnorm G : ℚ) * S ^ G.length
@@ -274,25 +273,22 @@ def linOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List 
     let y : ℚ := LP.eval a G
     if |y| < L / 2 then 0 else if 0 < y then 1 else -1
 
-/-- **The linear oracle is exact.** -/
-theorem linOracle_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
+/-- **`signOf` is exact**: if `G(t) = t^M · V`, it returns the sign of `V`. -/
+theorem signOf_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
     (hdeg : (realPoly fch).natDegree = d) {ρ : ℝ} (hρ : (realPoly fch).IsRoot ρ)
     (hdom : ∀ μ : ℂ, aeval μ (realPoly fch) = 0 → μ.re ≤ ρ) {t : ℝ} (ht : 0 < t) (htq : t ^ q = ρ)
     (c : Matrix (Fin n) (Fin n) ℤ) {w : Fin n → ℝ} (hw0 : w ≠ 0)
     (hw : (c.map (algebraMap ℤ ℝ)) *ᵥ w = ρ • w) {S lo hi : ℚ} (hS : 1 ≤ S)
     (hc : ∀ k, ∑ l, (|c k l| : ℝ) ≤ S) (hlo0 : 0 ≤ lo) (hlo : (lo : ℝ) ≤ t) (hhi : t < hi) (hhiS : hi ≤ S)
-    (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (j : ℕ) (v : Fin n → ℤ) :
-    linOracle fch d q S lo hi (q * n - 1) Bs r j v = SignType.sign (ev (psiF Bs r q j t) v) := by
-  unfold linOracle
-  set G := Gv Bs r q j v with hG
-  have hGt := eval_Gv Bs r q j v ht
-  rw [← hG] at hGt
-  have htN : 0 < t ^ Nsh Bs.length q j := pow_pos ht _
+    (G : List ℤ) {M : ℕ} {V : ℝ} (hGt : LP.eval t G = t ^ M * V) :
+    signOf fch d q S lo hi (q * n - 1) G = SignType.sign V := by
+  unfold signOf
+  have htN : 0 < t ^ M := pow_pos ht _
   by_cases hall : G.all (· == 0) = true
   · rw [if_pos hall]
     have h0 := eval_eq_zero_of_all t G hall
     rw [h0] at hGt
-    have : ev (psiF Bs r q j t) v = 0 := by
+    have : V = 0 := by
       rcases mul_eq_zero.1 hGt.symm with h | h
       · exact absurd h htN.ne'
       · exact h
@@ -359,7 +355,7 @@ theorem linOracle_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPo
     (show ((LP.toPoly G).natDegree : ℝ) ≤ G.length by exact_mod_cast natDegree_toPoly_le G) haS htS hprec
   have hya : ((LP.eval a G : ℚ) : ℝ) = aeval (a : ℝ) (LP.toPoly G) := by
     rw [eval_cast, LP.eval_eq]
-  have hyt : aeval t (LP.toPoly G) = t ^ Nsh Bs.length q j * ev (psiF Bs r q j t) v := by
+  have hyt : aeval t (LP.toPoly G) = t ^ M * V := by
     rw [← LP.eval_eq]; exact hGt
   have hLR' : (((L / 2 : ℚ)) : ℝ) = (1 / (X : ℝ) ^ (q * n - 1)) / 2 := by rw [hL]; push_cast; ring
   by_cases hsmall : |LP.eval a G| < L / 2
@@ -368,7 +364,7 @@ theorem linOracle_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPo
       rw [← hya, ← hLR']; exact_mod_cast hsmall
     have h0 := hz.2 hsR
     rw [hyt] at h0
-    have : ev (psiF Bs r q j t) v = 0 := by
+    have : V = 0 := by
       rcases mul_eq_zero.1 h0 with h | h
       · exact absurd h htN.ne'
       · exact h
@@ -382,19 +378,79 @@ theorem linOracle_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPo
       exact_mod_cast this
     have hsgn := hs hnz
     rw [hyt] at hnz hsgn
-    have hpsi0 : ev (psiF Bs r q j t) v ≠ 0 := fun h => hnz (by rw [h, mul_zero])
-    have hpos_iff : 0 < ev (psiF Bs r q j t) v ↔ 0 < t ^ Nsh Bs.length q j * ev (psiF Bs r q j t) v :=
+    have hpsi0 : V ≠ 0 := fun h => hnz (by rw [h, mul_zero])
+    have hpos_iff : 0 < V ↔ 0 < t ^ M * V :=
       ⟨fun h => mul_pos htN h, fun h => pos_of_mul_pos_right h htN.le⟩
     by_cases hy : 0 < LP.eval a G
     · rw [if_pos hy]
       have hyR : 0 < aeval (a : ℝ) (LP.toPoly G) := by rw [← hya]; exact_mod_cast hy
-      have : 0 < ev (psiF Bs r q j t) v := hpos_iff.2 (hsgn.1 hyR)
+      have : 0 < V := hpos_iff.2 (hsgn.1 hyR)
       rw [sign_pos this]
     · rw [if_neg hy]
       have hyR : ¬ 0 < aeval (a : ℝ) (LP.toPoly G) := by rw [← hya]; exact_mod_cast hy
-      have : ¬ 0 < ev (psiF Bs r q j t) v := fun h => hyR (hsgn.2 (hpos_iff.1 h))
-      have hneg : ev (psiF Bs r q j t) v < 0 := lt_of_le_of_ne (not_lt.1 this) hpsi0
+      have : ¬ 0 < V := fun h => hyR (hsgn.2 (hpos_iff.1 h))
+      have hneg : V < 0 := lt_of_le_of_ne (not_lt.1 this) hpsi0
       rw [sign_neg hneg]
+
+
+/-- **The linear oracle**: the exact sign of `ψ(v)`. -/
+def linOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List (Matrix (Fin n) (Fin n) ℤ))
+    (r : Fin n) (j : ℕ) (v : Fin n → ℤ) : SignType :=
+  signOf fch d q S lo hi m (Gv Bs r q j v)
+
+/-- The query polynomial of the thick test: `G_x G_y − 2 G_a G_b`. -/
+def Gquad (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (x y a b : Fin n → ℤ) : List ℤ :=
+  LP.add (LP.mul (Gv Bs r q j x) (Gv Bs r q j y)) (LP.scale (-2) (LP.mul (Gv Bs r q j a) (Gv Bs r q j b)))
+
+/-- **The quadratic oracle**: the exact sign of `ψ(x)ψ(y) − 2ψ(a)ψ(b)`. -/
+def quadOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List (Matrix (Fin n) (Fin n) ℤ))
+    (r : Fin n) (j : ℕ) (x y a b : Fin n → ℤ) : SignType :=
+  signOf fch d q S lo hi m (Gquad Bs r q j x y a b)
+
+lemma eval_Gquad (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (x y a b : Fin n → ℤ)
+    {t : ℝ} (ht : 0 < t) :
+    LP.eval t (Gquad Bs r q j x y a b) = t ^ (2 * Nsh Bs.length q j) *
+      (ev (psiF Bs r q j t) x * ev (psiF Bs r q j t) y -
+        2 * (ev (psiF Bs r q j t) a * ev (psiF Bs r q j t) b)) := by
+  have hm : ∀ l m : List ℤ, LP.eval t (LP.mul l m) = LP.eval t l * LP.eval t m := fun l m => by
+    rw [LP.eval_eq, LP.eval_eq, LP.eval_eq, LP.toPoly_mul, map_mul]
+  have hs : ∀ (c : ℤ) (l : List ℤ), LP.eval t (LP.scale c l) = c * LP.eval t l := fun c l => by
+    rw [LP.eval_eq, LP.eval_eq, LP.toPoly_scale, map_mul, aeval_C]; simp
+  unfold Gquad
+  rw [eval_add, hm, hs, hm, eval_Gv _ _ _ _ _ ht, eval_Gv _ _ _ _ _ ht, eval_Gv _ _ _ _ _ ht,
+    eval_Gv _ _ _ _ _ ht]
+  push_cast; ring
+
+/-! ### The oracle of the computable ACCEL-R -/
+
+/-- The steps charged for one call of `signOf` on `G` (tick convention of `DecideCost`): `k` bisection steps,
+each a Taylor shift of the degree-`d` polynomial at a rational of `O(q(k + log S))` bits, plus the evaluation
+of `G` at a rational of `O(k + log S)` bits. -/
+def signCost (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (G : List ℤ) : ℕ :=
+  let X : ℚ := (lnorm G : ℚ) * S ^ G.length
+  let L : ℚ := 1 / X ^ m
+  let k := Nat.size ((⌈(hi - lo) * 4 * G.length * X / L⌉).toNat) + 1
+  let b := k + Nat.size ((⌈S⌉).toNat) + Nat.size (lnorm G).toNat + 2
+  (k + 1) * (d + 2) ^ 2 * (q * (d + 1) * b) ^ 2 + (G.length + 1) ^ 2 * (G.length * b) ^ 2
+
+variable (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (j : ℕ)
+
+/-- **The exact oracle for `ψ = psiF Bs r q j t`.** -/
+def mkOracle {t : ℝ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
+    (hdeg : (realPoly fch).natDegree = d) {ρ : ℝ} (hρ : (realPoly fch).IsRoot ρ)
+    (hdom : ∀ μ : ℂ, aeval μ (realPoly fch) = 0 → μ.re ≤ ρ) (ht : 0 < t) (htq : t ^ q = ρ)
+    (c : Matrix (Fin n) (Fin n) ℤ) {w : Fin n → ℝ} (hw0 : w ≠ 0)
+    (hw : (c.map (algebraMap ℤ ℝ)) *ᵥ w = ρ • w) (hS : 1 ≤ S)
+    (hc : ∀ k, ∑ l, (|c k l| : ℝ) ≤ S) (hlo0 : 0 ≤ lo) (hlo : (lo : ℝ) ≤ t) (hhi : t < hi)
+    (hhiS : hi ≤ S) : Accel.Oracle (psiF Bs r q j t) where
+  lin v := ⟨linOracle fch d q S lo hi (q * n - 1) Bs r j v,
+    signCost d q S lo hi (q * n - 1) (Gv Bs r q j v)⟩
+  quad x y a b := ⟨quadOracle fch d q S lo hi (q * n - 1) Bs r j x y a b,
+    signCost d q S lo hi (q * n - 1) (Gquad Bs r q j x y a b)⟩
+  lin_spec v := signOf_spec hq hmon hdeg hρ hdom ht htq c hw0 hw hS hc hlo0 hlo hhi hhiS _
+    (eval_Gv Bs r q j v ht)
+  quad_spec x y a b := signOf_spec hq hmon hdeg hρ hdom ht htq c hw0 hw hS hc hlo0 hlo hhi hhiS _
+    (eval_Gquad Bs r q j x y a b ht)
 
 end Exact
 

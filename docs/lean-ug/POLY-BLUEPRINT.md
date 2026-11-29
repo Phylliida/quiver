@@ -145,3 +145,10 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
   * `ψ(v)·t^{N}` as an integer polynomial `G_v(t)`.
   * `t` approximated by bisection with `D(a^q)` (Taylor shift of the `LinAlg` charpoly), then
     `ExactSign.sign_oracle`.
+* **Concrete oracle done (2026-11-29, `ExactOracle.lean`, standard axioms).**
+  * `rootTest_iff` and `bracket_spec`: exact bracketing of `t = ρ^{1/q}` from the integer charpoly.
+  * `signOf_spec`: the exact sign of `V` from any integer coefficient list `G` with `G(t) = t^M V`.
+  * `psiF` (descent functional from the adjugate data `B_k`, row `r`) with `eval_Gv`, `eval_Gquad`.
+  * `mkOracle`: an `Accel.Oracle (psiF Bs r q j t)`, with costs `signCost`.
+  * Still to connect: `psiF` equals `s λ₊ + s⁻¹ λ₋` with `λ±` adjugate rows (left eigenvectors), and through
+    `L` it is `η φ_u` (proportionality to `ℓ±∘L`). That connection is part of the transport layer.
