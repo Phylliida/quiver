@@ -523,3 +523,4 @@ journal before tool calls; commit only specific files.
 - Design: UG over relational runs (any legal choices; affine macro order) -> UGRel.lean; then computable ACCEL-R w/ abstract exact oracle; helper later: verified poly charpoly/adjugate (Berkowitz/Bareiss) w/ bit bounds.
 - 08:02:41 UGRel.lean: ug_rel (UG bound for every legal relational run) std axioms.
 - 08:04:10 Affine-elem audit: 49,763 tests 0 failures; recorded in PROVER-INSIGHTS R13.2.
+- 08:06:29 AccelRel.lean: red_rel (any legal REDUCE run = chain of <= ubd PSD macros) std axioms.
