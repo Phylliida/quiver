@@ -128,3 +128,20 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
 * **LinAlg kit (helper, done):** `LinAlg/` gives the Berkowitz charpoly, the adjugate polynomial matrix
   `adj(XI − A)` and the determinant, equal to Mathlib's, with cost `O((n+1)⁸ (bits E + 1)²)` and explicit bit
   bounds.
+* **Transport layer (found 2026-11-29).**
+  * The proofs run ACCEL-R in Q-coordinates (acyclic `Q`, functional `φ_u`). The algorithm knows only the
+    input: the companion `U` at the selected order, with Gram `U + Uᵀ` (quasi-Cartan, not a GCM), and
+    `ψ = sλ₊ + s⁻¹λ₋`.
+  * We need **equivariance**: for an isometry `L` (`Lᵀ cartan(Q) L = U + Uᵀ`) with `ψ = η φ_u ∘ L`, `η > 0`,
+    every piece of the computable loop commutes with `L`:
+    * pairings, firings, `macroNew`/`divK`, the thick test, the T-test, the PSD test (equal Gram matrices);
+    * the oracle answers: `sign ψ(v) = sign φ_u(Lv)`.
+  * So `accelV` in input coordinates equals `L⁻¹ ∘ accelV(Q, L·Γ)`.
+  * Entry caps must hold for input-frame entries. Use the same `w₀ = ±adj` argument with the chamber basis in
+    input coordinates (`L⁻¹w₀`).
+* **Concrete oracle.**
+  * List polynomials over ℤ with `eval` matching `Polynomial.aeval`.
+  * `λ±(e_a)` as polynomials in `ρ^{±1} = t^{±q}` (`LinAlg` adjugate).
+  * `ψ(v)·t^{N}` as an integer polynomial `G_v(t)`.
+  * `t` approximated by bisection with `D(a^q)` (Taylor shift of the `LinAlg` charpoly), then
+    `ExactSign.sign_oracle`.
