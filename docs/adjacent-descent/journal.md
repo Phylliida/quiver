@@ -528,3 +528,6 @@ journal before tool calls; commit only specific files.
 - 08:10:42 AccelImpl.lean stage A: Oracle, normPosC, ltC, floorSearchC, divKC, macroNewC, thickC with exactness lemmas (std axioms).
 - 08:14:13 UGTest.lean (B1): computable psdTest via bounded witness search, psdTest_iff (std axioms); #eval sanity ok.
 - 08:15:54 AccelReduce.lean: REDUCE implementation (tposC, selC, fireAt, simBlock, reduceC w/ affM param) compiles. Next: B7 correctness via partial-run record + append + red_rel.
+- 08:18:21 AccelReduceProof part 1 committed (val_tposC, selC specs, fire_st, PRun, snoc, sel_snoc).
+- 08:22:44 reduce_spec PROVED (std axioms).
+- 08:24:14 reduce_correct PROVED (std axioms): computable REDUCE with budget > ubd returns a sysUG reduction with k <= ubd PSD macros (modulo AffSpec for the affine macro).

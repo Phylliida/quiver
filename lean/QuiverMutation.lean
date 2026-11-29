@@ -142,3 +142,4 @@ import QuiverMutation.AccelRel
 import QuiverMutation.AccelImpl
 import QuiverMutation.UGTest
 import QuiverMutation.AccelReduce
+import QuiverMutation.AccelReduceProof

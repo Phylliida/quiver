@@ -443,6 +443,73 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
       · obtain ⟨R', h1, h2, h3⟩ := hsome Γ' k' h
         exact ⟨R', h1, h2, by rw [hR1sel] at h3; omega⟩
 
+/-! ### The packaged theorem -/
+
+/-- Every partial run makes at most `ubd |S| B` selections (Conjecture UG, relational form). -/
+lemma PRun.sel_le (hB : IsSkew B) {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β)
+    (hA : UGFinite.GCM (gram Γ0 S)) {Bn : ℕ} (hBn : ev φ (Γ0.1 y) ≤ hmin * Bn) (R : PRun S y Γ0) :
+    R.sel ≤ ubd S.card Bn := by
+  have hr : UGRel.Run (gram Γ0 S) (hgt Γ0 S) (fun t => cfgOf (R.G t) S y (R.PP t) (R.mm t)) R.jj R.L :=
+    R.step
+  have h0 : (cfgOf (R.G 0) S y (R.PP 0) (R.mm 0)).P = ∅ := R.p0
+  have hc0 : 0 < (cfgOf (R.G 0) S y (R.PP 0) (R.mm 0)).h := by
+    show 0 < ev φ ((R.G 0).1 y); rw [R.g0]; exact (Γ0.2.pos y).2
+  have hB0 : (cfgOf (R.G 0) S y (R.PP 0) (R.mm 0)).h ≤ hmin * Bn := by
+    show ev φ ((R.G 0).1 y) ≤ _; rw [R.g0]; exact hBn
+  have := UGRel.ug_rel hr hA hm (fun σ => hmle _ (Γ0.2.pos σ)) h0 hc0 hB0
+  unfold PRun.sel
+  simpa [ubd, Fintype.card_coe] using this
+
+/-- **The computable REDUCE is correct.** With a budget above `ubd |S| B`, it returns `(Γ', k)` such that `y`
+is reduced modulo `S` from `Γ₀` to `Γ'` by a chain of `k ≤ ubd |S| B` PSD macros ending at a T-position: a
+reduction of `sysUG`. -/
+theorem reduce_correct (hB : IsSkew B) (hgen : Generic B φ) {hmin : ℝ} (hm : 0 < hmin)
+    (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (hyS : y ∉ S)
+    (hS : ∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0)
+    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM)
+    {Bn : ℕ} (hBn : ev φ (Γ0.1 y) ≤ hmin * Bn) {b : ℕ} (hb : ubd S.card Bn < b) :
+    ∃ (Γ' : St B φ) (k : ℕ), (reduceC O B affM S y b ∅ Γ0.1 0).val = some (Γ'.1, k) ∧
+      Steps (MacroUG S y) k Γ0 Γ' ∧ TPos B φ S y Γ' ∧ k ≤ ubd S.card Bn := by
+  have hSc := isCartanLike_cartan hB
+  obtain ⟨b, rfl⟩ : ∃ b', b = b' + 1 := ⟨b - 1, by omega⟩
+  rcases S.eq_empty_or_nonempty with hSe | ⟨s0, hs0⟩
+  · subst hSe
+    have hT : TPos B φ ∅ y Γ0 := Or.inl fun σ hσ => absurd hσ (Finset.notMem_empty σ)
+    have ht : (tposC O B ∅ y Γ0.1).val = true := (val_tposC O ∅ y Γ0).2 hT
+    refine ⟨Γ0, 0, ?_, .zero _, hT, Nat.zero_le _⟩
+    simp [reduceC, Costed.val_bind, ht]
+  have hA : UGFinite.GCM (gram Γ0 S) :=
+    ⟨fun σ => (Γ0.2.pos σ).1.bil_self hSc,
+     fun σ τ hστ => hS σ σ.2 τ τ.2 (fun h => hστ (Subtype.ext h)),
+     fun σ τ => bil_comm hSc _ _⟩
+  set R0 : PRun S y Γ0 := PRun.nil ⟨s0, hs0⟩ with hR0
+  have hR0L : R0.G R0.L = Γ0 := rfl
+  obtain ⟨hnone, hsome⟩ := reduce_spec O hB hgen hyS hA affM hAff (b + 1) R0 ∅ 0
+    (Finset.empty_subset _) (by ext x; simp [hR0, PRun.nil, Finset.mem_subtype]) (by simp [hR0, PRun.nil])
+    (fun σ _ => rfl) (Or.inr fun σ hσ => absurd hσ (Finset.notMem_empty σ))
+  rw [hR0L] at hnone hsome
+  rcases hres : (reduceC O B affM S y (b + 1) ∅ Γ0.1 0).val with _ | ⟨Γ', k⟩
+  · obtain ⟨R', hR'⟩ := hnone hres
+    have := PRun.sel_le hB hm hmle hA hBn R'
+    rw [hR0, PRun.sel_nil] at hR'
+    omega
+  · obtain ⟨R', hG', hT', hk⟩ := hsome Γ' k hres
+    rw [hR0, PRun.sel_nil] at hk
+    -- `red_rel` on the run `R'`
+    have hS' : ∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) ((R'.G 0).1 σ) ((R'.G 0).1 τ) ≤ 0 := by
+      rw [R'.g0]; exact hS
+    have hstep' : ∀ t < R'.L, UGRel.Step (gram (R'.G 0) S) (hgt (R'.G 0) S)
+        (cfgOf (R'.G t) S y (R'.PP t) (R'.mm t)) (R'.jj t)
+        (cfgOf (R'.G (t + 1)) S y (R'.PP (t + 1)) (R'.mm (t + 1))) := by
+      rw [R'.g0]; exact R'.step
+    obtain ⟨hsteps, hcount⟩ := red_rel hB hm hmle S y hyS R'.G R'.jj R'.PP R'.mm hS' R'.p0 hstep'
+      R'.fire hT' (Bn := Bn) (by rw [R'.g0]; exact hBn)
+    have hk' : R'.sel = k := by omega
+    rw [R'.g0] at hsteps
+    refine ⟨R'.G R'.L, k, by rw [hG'], ?_, hT', ?_⟩
+    · rw [← hk']; exact hsteps
+    · rw [← hk']; exact hcount
+
 end Accel
 
 end QuiverMutation
