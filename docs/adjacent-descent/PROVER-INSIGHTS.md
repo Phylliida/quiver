@@ -827,3 +827,23 @@ order selection, and the field degree of the grid.
 
 **Still open** (both answers): descent progress and sizes in the obtuse basis, and the cost of order selection.
 The provers keep stopping there. A narrower prompt on the descent stage alone may work better.
+
+## R15 addendum (2026-11-29): McMullen's bicolored bound sharpens the spectral gap [read; one step to verify]
+* **Source.** C. McMullen, *Coxeter groups, Salem numbers and the Hilbert metric*, Publ. IHÉS 95 (2002), §5,
+  Thm 5.1.
+* **Statement.** Every Coxeter element `w` (any order of the simple reflections) has `λ(w) ≥ β`, where
+  `β + β⁻¹ + 2 = α²` and `α` is the Perron eigenvalue of `A`, for `B = 2I − A`, `A ≥ 0` symmetric.
+* **Proof.** Elementary and classification-free.
+  * With the Perron vector `v` and `s_k` changing only coordinate `k` (`v_k ↦ (Av)_k − v_k`), coordinate-wise
+    induction gives `(w + w⁻¹)v ≥ (α² − 2)v`.
+  * It uses only `A ≥ 0`, so it covers weighted quivers (`A_ij = |b_ij|`).
+  * The step from that inequality to `λ(w) + λ(w)⁻¹ ≥ α² − 2` needs checking, because `w + w⁻¹` is not
+    nonnegative; `B`-self-adjointness should give it.
+* **For us.** With `ν ≥ 2 + 1/231` (pattern lemma): `β + β⁻¹ ≥ (2 + 1/231)² − 2 ≈ 2.01733`, so
+  `ρ ≥ 1.1406` and `log₂ρ ≥ 0.19`.
+  * This replaces R15.1's `1.001`.
+  * The certificate exponent cap becomes about `1 + 8n⌈log₂H⌉`.
+* **Classification.** The paper's only classification step is Thm 1.5 (38 minimal hyperbolic diagrams), which
+  reaches Lehmer's number via `Y_{2,3,7} = E₁₀`.
+  * `ν(E₁₀) ≈ 2.00659`, just above our proved `2.00433`.
+  * A classification-free `ν ≥ ν(E₁₀)` would give Lehmer exactly.

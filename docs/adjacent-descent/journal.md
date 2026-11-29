@@ -826,3 +826,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - User: implementation simplification is valuable (TODO: consider base-field sign tests F(ρ) in Lean instead of
   t-bracketing). Now: focused descent-stage prover prompt (PROVER-PROMPT-DESCENT.md). Locating ACCEL-R writeup.
 - Wrote PROVER-PROMPT-DESCENT.md: goal c·n³(X+1) macro-steps for some descent strategy (current proved ~n^13 X², data ~1.62(X+1)); setting, moves, 4 macro-step types, ACCEL-R + proved counts + UG charging, data, barriers.
+- Helper (reused) on cleanup: lints in new files, split Tests/Axioms into <90s parts + scripts/check_axioms.sh, dedupe glue lemmas via corollaries. Base-field oracle deferred (quad queries need √Δ, degree 2n). Writing a fun 'field guide' for the user.
+- Read McMullen (IHES 2002) §5: Thm 5.1 classification-free λ(Coxeter elt) ≥ β, β+1/β+2 = α². With ν ≥ 2+1/231 ⇒ ρ ≥ 1.1406 (vs 1.001). One step to verify (w+w⁻¹ not nonneg). Noted in insights (R15 addendum).
