@@ -587,3 +587,33 @@ would each have norm `≥ 2` and pair `≤ 0`). Distinct `v, w ∈ S` have `⟨v
 ## R10.3 Result
 `c(r) = (C(r+1)^{16} + 1)·r(1 + C(r+3,3))`, `C = 6 + 2(M+1)(ln M + 1)`, `M = 16!·3^16`, i.e. `O(r^20)`, with
 no classification of finite, affine or hyperbolic diagrams. This is the version to formalize in Lean.
+
+---
+
+# Round 11 (2026-11-28): `prover-logs/prover-logs-10.txt` (two answers, partial)
+
+Input: `PROVER-PROMPT-FINITE-AFFINE.md` (v1). [checked the counterexamples by hand]
+
+## R11.1 Positive results
+* **Sound rejections:** NO if `A = U + Uᵀ` is not PSD or has corank `> 1` (a YES input in this branch has a
+  connected Dynkin/affine acyclic representative; corank `≤ 1` by Perron–Frobenius).
+* **The good-order transfer works in every type:** a rotation replaces the basis by
+  `s_{v_1}v_2, …, s_{v_1}v_n, v_1` (`s_{v_1}v_i = v_i − U_{1i}v_1`), which preserves roots, generation and the
+  Euler form in the new order. No wildness is needed.
+* **Polynomial descent, no acceleration, no classification.** Definite case: `ψ(x) = Σ N^{i−1}x_i` with `N`
+  above twice a coordinate bound of norm-2 vectors; at most `2n·C(n+3,3)` moves. Corank 1: with radical `d`
+  and a coordinate `j` (`d_j ≠ 0`), a height that is essentially `M·x_j` plus a lexicographic correction; at most
+  `O(n⁴)` moves (the slab contains at most `6·C(n+2,3)` norm-2 vectors). Never stuck; on a YES input, with the
+  right sign, the terminal basis is a simple system.
+
+## R11.2 Two certificate obstructions (rank 3)
+1. **(C1) can fail for the chamber reached.** Path `1→2→3`, topological order, simple system
+   `s_{e_2}(e_1, e_2, e_3) = (e_1+e_2, −e_2, e_2+e_3)`: `χ(x,z) = −1`, `χ(z,x) = 1`, so no order makes the Euler
+   Gram triangular. No `m, g` rescue it, so "try more Coxeter powers" fails.
+2. **(C3) can be impossible at the order.** Same path, reverse order `(3,2,1)`: `U_12 = U_23 = +1`, so StOk would
+   need `ε_2 = −` and `ε_2 = +`. This order satisfies all the stated guarantees of the good-order procedure.
+
+**Diagnosis:** in the wild branch, the order is fixed by Select's `λ₊` sign test (StOk-compatible), and the
+chamber by the axis functionals `sλ₊ + s⁻¹λ₋`, whose chambers are slice chambers and hence Euler-adapted
+(Theorem M). The finite/affine branch needs analogues of both. Fallback in both answers: an exponential BFS
+over quivers with `|b_ij| ≤ 2`. Prompt v2 states both barriers.

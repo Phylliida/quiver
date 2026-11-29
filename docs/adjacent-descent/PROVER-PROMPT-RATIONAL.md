@@ -78,9 +78,9 @@ Specifically:
    `log ρ` can be about `Θ^{−n}`.
 5. **Bit sizes.** Show that every number computed has polynomially many bits.
 
-If you find a cleaner route, for example a family of rational functionals for which the completeness proof
-still works, explain exactly which properties of `ψ_j = s_jλ₊ + s_j⁻¹λ₋` the completeness proof needs,
-and why your family has them. The relevant properties are listed in §3.
+You may replace `ψ_j` by any family of rational functionals, provided you prove that the completeness proof
+still applies to it. The properties of `ψ_j = s_jλ₊ + s_j⁻¹λ₋` that the completeness proof uses are listed in
+§3.
 
 ## 3. What the completeness proof uses about `ψ_j` (for reference)
 
@@ -93,6 +93,5 @@ and why your family has them. The relevant properties are listed in §3.
 
 ## 4. What to report
 
-The variant, exactly; the precision and bit-size bounds; and complete proofs, stating clearly which parts are
-complete and which rely on unproved claims. If something cannot be made elementary, say exactly what and
-why.
+The variant, exactly; the precision and bit-size bounds; and complete, elementary proofs of all five items of
+§2. State clearly which parts are complete and which rely on unproved claims.

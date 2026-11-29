@@ -448,3 +448,6 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - UGFinitePlay.lean: play_length (<= (s+1)^3), card_le, sign_coherent, N_fire proved; standard axioms.
 - Lean next: explicit integral witness vectors on round-10 patterns (monotone under extra edges) to avoid LP/Perron; computing them.
 - Witness vectors for all round-10 patterns found (max 231 -> M=231); saved docs/lean-ug/. Plan updated: remaining = structural pattern lemma (graph theory).
+- User: prover-logs-10.txt (mixed results). Reading.
+- Log 10 = round 11 recorded; rewriting FINITE-AFFINE prompt v2 with the barriers (v1 kept in old/).
+- Prompts FINITE-AFFINE (v2), RATIONAL, AFFINE-MACRO: removed all fallback/alternative clauses per user (single precise goal).
