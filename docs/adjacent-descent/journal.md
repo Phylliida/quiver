@@ -457,3 +457,40 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - UGStrategy.lean: strategy defs, termination, invariants, fired_of_mem, sum_val_le, sel_le compile. Remaining: phase_count application + final theorem. Pausing to read prover-logs-11.
 - Log 11 = round 12: one-vertex extension algorithm solves finite/affine branch (classification-free; Seven companions). STOPPING-CONDITION A.2b replaced; prompt marked solved.
 - Agent finished: REDUCE + closed affine macro implemented & tested (no discrepancies; 205k exact ACCEL-R descents n=4..8). Saved REPORT.md. Committing polytime folder (check out/ size first).
+
+## HANDOFF (pre-compaction, 2026-11-28 late night)
+**Goal now:** Lean-formalize "mutation-acyclicity ∈ P", axiom-free (only propext/Classical.choice/Quot.sound).
+
+**Math status (all branches have proofs):**
+- Wild branch: SELECT + ACCEL-R at O+, caps T_cap/E_*; UG proved with poly c(r): round 9 (phases + witness
+  charging), classification-free by round 10 (|K|<=16 patterns; PD plays <= C(s+3,3)). Witness vectors explicit
+  for all round-10 patterns, max entry 231 (docs/lean-ug/witvecs.json).
+- Finite/affine branch: round 12 one-vertex extension algorithm (source game + pivot; Seven companions), poly,
+  mutation-sequence certificate. Pseudocode: docs/STOPPING-CONDITION.md (A.2b).
+- Agent (polytime): REDUCE + closed affine macro implemented/tested, no discrepancies
+  (docs/moonshots/polytime/REPORT.md).
+- Open: audit closed affine macro; check Seven's statements vs our c-vector setting (≈ Theorem P + seed-order Gram);
+  phi^2 phase bound (data only); rational/all-integer arithmetic (PROVER-PROMPT-RATIONAL.md, not yet run);
+  simpler affine macro (PROVER-PROMPT-AFFINE-MACRO.md, not yet run).
+
+**Lean status (lean/QuiverMutation/):**
+- UGCharge.lean (Fintype ι): charging scalar, two-sided estimate, count_bound, charge_count, card_charged,
+  phase_count, step_count, DK_le_sum. Standard axioms.
+- UGFinitePlay.lean (Fintype ι): sign coherence, pairing {-1,0,1}, card_le <= (card+1)^3, N_fire, play_length.
+- UGStrategy.lean (IN PROGRESS): Cfg (p,h,P,mac), node/isSel/step/run, run_terminates, IsReset, Good invariant,
+  node_not_mem_of_sel, fired_of_mem, val, play_run, sum_val_le, sel_le. All compile.
+  NEXT: apply phase_count with phase boundaries q from reset times (orderEmbOfFin), w k from hypothesis
+  hPat : ∀ P, ¬PSDon A P → ∃ K ∈ W, K ⊆ P; Bn from sum_val_le; get #resets <= |W|(2m+2) and
+  #selections <= (card ι+1)(|W|(2m+2)+1); macro steps <= #selections (macro = legal play inside PSD set P until
+  exhausted/T; design choice, documented). Then: explicit m (Bernoulli), |W| <= (card+1)^16.
+- After UG: pattern lemma (structural graph theory, round 10) using explicit witness patterns; bridge ACCEL-R
+  reductions -> UG game; quantitative heights/caps at frames (Lean has std_height, LiouvilleEigen, KBound;
+  missing descent-side Lemma heights/caps); finite/affine algorithm (Seven companions); complexity layer.
+- Plan doc: docs/LEAN-UG-PLAN.md. Build: export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin:$PATH;
+  lake env lean <file> / lake build QuiverMutation.<Mod>.
+
+**Prompts (self-contained, single goal, no fallbacks; memory prover-prompt-style.md):** UG-ELEMENTARY (solved),
+FINITE-AFFINE v2 (solved), RATIONAL (pending), AFFINE-MACRO (pending), STEPBOUND (structural program; pending).
+**Docs:** PROVER-INSIGHTS rounds 1–12; STOPPING-CONDITION.md (Part A poly-time procedure, Part B adj.sage rules).
+**Standing:** max 2 agents (user said 1 helper, must be opus); agents must not read ~/.claude; back up not delete;
+journal before tool calls; commit only specific files.
