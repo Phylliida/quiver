@@ -573,3 +573,23 @@ journal before tool calls; commit only specific files.
 - 08:48:40 ExactOracle part 1 (rootTest_iff, bracket_spec) committed; evals ok. Next part 2: query polynomials G_v, threshold oracle, Oracle instance.
 - 08:54:05 ExactOracle: linOracle + linOracle_spec PROVED (std axioms): exact sign of psi(v) from rational bisection + threshold rule.
 - 08:56:21 ExactOracle complete: signOf_spec, linOracle/quadOracle, mkOracle (Accel.Oracle instance) std axioms; evals ok.
+- HANDOFF (pre-compaction, 2026-11-29 night):
+  * DONE today (all standard axioms, committed):
+    * Round 13 recorded. Affine-macro audit: 49,763 tests, 0 failures.
+    * `UGRel.ug_rel`, `AccelRel.red_rel`.
+    * `AccelImpl` (oracle interface + queries), `UGTest.psdTest_iff`, `AccelReduce` + `AccelReduceProof.reduce_correct`.
+    * `AccelLoop.accelC` + `AccelLoopProof.accel_impl` / `accel_impl_poly`.
+    * `AccelEntry.hcap_of`, `AccelCaps.accel_input`.
+    * `ExactRoot`, `ExactSign`, `ExactSearch`, `ListPoly`, `ExactOracle` (`signOf_spec`, `mkOracle`).
+    * `LinAlg/` kit (helper).
+  * RUNNING: helper formalizing the affine macro (`lean/QuiverMutation/Affine/`,
+    `docs/lean-ug/AFFINE-LEAN-NOTES.md`). Target: `AccelReduceProof.AffSpec`.
+  * NEXT (me): the transport layer.
+    1. Refactor the computable defs (`AccelImpl`, `AccelReduce`, `AccelLoop`) to be generic over the pairing
+       matrix `A` (now `cartan B`).
+    2. Equivariance: the run in input coordinates (`A' = Lᵀ cartan(Q) L = U+Uᵀ`, oracle `ψ = η φ_u∘L`) is `L⁻¹` of
+       the Q-frame run; caps for input-frame entries.
+    3. `psiF = sλ₊ + s⁻¹λ₋` with `λ±` adjugate rows ∝ `ℓ±∘L`.
+  * Then: cost bounds (`accelC` `≤ C(b+1)(m+1)²`, `reduceC`, oracle/affM costs via bit sizes); caps closed form;
+    the outer algorithm (SELECT, grid, certificate stage, UNIT branch); the top-level theorem. Plan:
+    `docs/lean-ug/POLY-BLUEPRINT.md`.
