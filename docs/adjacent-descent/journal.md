@@ -622,3 +622,5 @@ journal before tool calls; commit only specific files.
 - NOW: `ExactCost.lean`: sizes of LP ops, lnorm/length of Gv (≤ W=2·len·n·V·βB, ≤ 2N+1) and Gquad (≤ 3W², 4N+2),
   signCost ≤ signCostB(ℓ,λ) monotone → oracle cost bound C_o for mkOracle on qV-small vectors.
 - DONE: `ExactCost.lean` (oracle cost ≤ oracleCost on V-small vectors). Builds, std axioms.
+- Commit 7cf4458 (ExactCost). Wrote the outer-algorithm plan into POLY-BLUEPRINT.md (sign choices ε, ±ψ; psiF with
+  two rows; hψ lemma; grid; certificate stage; top level). NEXT: psiF sign/rows extension + negated oracle, then hψ.

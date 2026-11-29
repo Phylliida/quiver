@@ -194,3 +194,35 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
     `≤ oracleCost = signCostB … (4N+2) (3W²)`.
   * With `V = qV(n, a, E)`, this discharges `hlin`/`hquad` of `cost_accelC_le`.
   * Still to do: an explicit polynomial bound on `signCostB` in the bit sizes, which needs `Nat.size` estimates.
+
+## Outer algorithm: plan (2026-11-29)
+`decideP B`: polynomial-time, sound through the existing checker (`checkC` / `Certificate.check`, as in
+`decideC_correct`). For each candidate order `σ` (SELECT):
+1. **Spectral data.**
+   * `U = companionAt B σ`, `Φ = reflProd (U+Uᵀ) simple`, `f = charpoly Φ` (`LinAlg` Berkowitz), and the adjugate
+     coefficients `Bs` of `adj(XI − Φ)` (`LinAlg.adjC`).
+   * Bracket `ρ` and `t = ρ^{1/q}` (`Exact.bracket_spec`).
+   * Unit branch (`ρ = 1`, finite/affine): Seven's companions, still missing in Lean.
+2. **Functional.**
+   * `λ₊` = row `r₊` of `adj(ρI − Φ) = Σ_k B_k ρ^k`, and `λ₋` = row `r₋` of `adj(ρ⁻¹I − Φ)`, with rows chosen
+     nonzero by exact zero tests.
+   * Every row is a multiple of the left eigenvector (`AdjEigen.adjugate_simple_eig`), but the relative sign of
+     `λ₊`, `λ₋` against the normalization of `Transport.transport` (`lp + lm = χ(x₀,·)`, `χ(x₀,x₀) > 0`) is
+     unknown. **Try `ε ∈ {±1}` (`ψ = s λ₊ + ε s⁻¹ λ₋`) and the overall sign `±ψ`** (`TheoremBpT` already uses
+     `−ψ`). That costs a factor 4.
+   * Needed: `psiF` with two rows `r₊ ≠ r₋` allowed and the sign `ε` (extend `Gv`: `mono(N+e) w ± mono(N−e) w`),
+     plus an oracle for `−ψ` (negate `lin`; `quad` is unchanged).
+   * **`hψ` lemma:** for some `ε`, sign `±` and `κ`, `ev(±psiF_ε) v = η·ev (phiU sd u) (T v)` with `η > 0` and
+     `u = −κ₋/(κ₊ s²)`. Ingredients: `adjugate_simple_eig`, `Transport.transport`, `DerivedModel.transport_axis`.
+3. **Grid.** `s_j = t^j`, `j < J = poly`. The select/chain theory gives a δ-good `u(s_j)` at the right order
+   (Theorems `select`, `chain`, P; check which Lean statements give `hgood` with explicit `δ`).
+4. **ACCEL-R.** `accelC O' (U+Uᵀ) affM' (capOK E) E Ub budget univ (normPosC-start)` with the closed-form `E`,
+   `Ub`, budget (`accel_input_good`). The cost on every input is `cost_accelC_le` plus `ExactCost.oracleCost`.
+5. **Certificate.**
+   * From the returned `Γ''` (`T Γ'' = w₀ Δ` up to order), compute the least `m` with sign-coherent
+     `Γ''`-coordinates of `c^m e_k` (`Certexists.certexists_plus/minus`; round-13 least-`m` search, sizes via
+     `adj(I−ZK)/det(I−ZK)`).
+   * Then `checkC`. Soundness is the checker; completeness is `accel_input_good` + `certexists`.
+6. **Top level.** `decideP_correct : (decideP B).val = true ↔ MutationAcyclic B` and
+   `decideP_cost ≤ poly(n, log β)`. The cost needs log-size bounds for `Bn`, `E`, the Liouville data and
+   `oracleCost` (`Nat.size` estimates).
