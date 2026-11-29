@@ -550,3 +550,4 @@ journal before tool calls; commit only specific files.
     (double induction (`I.card`, `meas`) as in `accel_exists_ug`, with the implementation's choices);
   * bound: `t + d ≤ nX` (`pot_le` via the map to `sys`), `c ≤ nX + usum(U+1)(nX+1)` (`cost_le`).
   Helper running: LinAlg kit (`lean/QuiverMutation/LinAlg/`, `docs/lean-ug/LINALG-NOTES.md`).
+- 08:27:42 AccelLoop.lean (stage C): accelC main loop (WF on (budget,|I|)), findC/findThickC/topC/capOK compile. Next: stage D proof (accel_impl) adapting accel_exists_ug.
