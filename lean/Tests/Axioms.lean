@@ -256,3 +256,6 @@ elab "#check_no_axioms" : command => do
 #print axioms QuiverMutation.cost_decidePW'_poly
 #print axioms QuiverMutation.pivot_admissible
 #print axioms QuiverMutation.pivot_aT
+#print axioms QuiverMutation.dform_mutate
+#print axioms QuiverMutation.game2_noblock
+#print axioms QuiverMutation.admissible_conj
