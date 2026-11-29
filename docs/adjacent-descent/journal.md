@@ -661,3 +661,7 @@ journal before tool calls; commit only specific files.
   NEXT (me): compose end-to-end seed theorem (rows, signs, grid j, oracle, caps, fueled macro) → computable run
   returns T⁻¹Π_φ with polynomial budget and explicit E, Ub, X.
 - DONE: SeedRun.seed_run (end-to-end at a seed order: rows/signs/j exist; any oracle; explicit E, Ub, X, budget).
+- Commit 9b4b9d4 (seed_run). Started Opus helper on the certificate stage (CertStage.lean, notes CERT-LEAN-NOTES.md):
+  gset for Γ'', θ = s², quantitative m*, certificate construction + bit bounds, checker form.
+  Remaining after that: SELECT (polynomially many candidate orders; WindingOrder step (2)), UNIT branch (Seven),
+  decideP assembly (oracle instantiation, costs).
