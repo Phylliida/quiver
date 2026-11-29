@@ -517,3 +517,4 @@ journal before tool calls; commit only specific files.
 - 07:33:25 AccelCaps: accel_input (caps from input bounds lo<=|λ±(e_a)|<=hi, s∈[1,R], K<=Kc n β') std axioms. Commit.
 - 07:37:24 ExactRoot.lean: coeff_pos_of_re_neg, dominance_test (std axioms). Next: sign oracle soundness.
 - 07:42:26 ExactSign.lean: sign_decide, eval_sub_le, cyc/cyc_eigen, liouville_t, sign_oracle (std axioms).
+- 07:44:08 ExactSearch.lean: bisect_spec, floorSearch_spec, floorSearch_log (std axioms).
