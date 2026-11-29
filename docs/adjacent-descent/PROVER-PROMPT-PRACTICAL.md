@@ -155,10 +155,27 @@ or an exact integer comparison.
   `a < b`. The rows `r_k` are the coordinates in `Γ` of `g·c^m e_k`, for a fixed integer matrix `g` and an
   exponent `m ≥ 0`. For all sufficiently large `m` they are nonzero and sign-coherent with sign pattern
   `± sgn λ₊`, and the test passes.
-* **Choice of `m`.** The algorithm takes the least `m` with `s_j²ρ^{2m}` in a union of at most `n` intervals.
-  The endpoints are `−λ₋(e_k)/λ₊(e_k)`. Then `m` can be exponential, since `log ρ ≥ Θ^{−n}` is all we know.
-  * `c^m` is computed by repeated squaring, with powers reduced modulo `f`.
-  * Bit sizes are `poly + O(m log ρ)`, controlled by `Σ_u Kᵘ Zᵘ = adj(I − ZK)/det(I − ZK)`.
+* **Choice of `m`.** The algorithm takes the least `m` with `s_j²ρ^{2m}` in a union of at most `n` intervals
+  whose endpoints are `−λ₋(e_k)/λ₊(e_k)`.
+* **[proved] Spectral gap.** If `B` is mutation-acyclic and wild, then `ρ ≥ 1 + 1/1000`.
+  * Let `Q₀` have companion `I − N`, and let `ν` be the adjacency spectral radius of `N + Nᵀ`. Then
+    `ν ≥ 2 + 1/1000`: otherwise a positive integer approximation `x` of the Perron vector has `T = D` in the
+    real-root test below, which would make the Cartan form positive semidefinite.
+  * The function `p(r) = spr((rN + Nᵀ)/(r+1))` is `≥ 1` at `r = 1.001` and tends to `0` as `r → ∞`.
+  * At the crossing `r*`, Perron–Frobenius gives `det(r*(I − N) + (I − N)ᵀ) = 0`, so `r* ≥ 1.001` is a
+    Coxeter eigenvalue.
+* **[proved] Endpoint sizes.**
+  * The identity `adj(c − xI) = (−1)^{n−1} adj(Uᵀ + xU) U` holds, using `det U = 1`.
+  * The entries of the adjugate, and `f = det(xU + Uᵀ)`, have coefficient `ℓ₁`-norm `≤ H = n!(2(M+1))^n`.
+  * For a nonzero entry `P`, `H^{−2(n−1)} ≤ |P(ρ^{±1})| ≤ H^n`, by the Mahler measure `≤ ‖f‖₁` and the norm
+    `≥ 1`. So every finite endpoint is `≤ H^{3n}`.
+* **[proved] Exponent and powers.**
+  * The least valid `m` satisfies `(m − 1)log₂ρ ≤ (3/2)n⌈log₂H⌉`, hence
+    `m ≤ m_max = 1 + 1502n⌈log₂H⌉ = O(n²(L + log n))`.
+  * By `Σ_k Zᵏcᵏ = adj(U + ZUᵀ)U / det(I − Zc)`, every entry of `cᵏ` for `k ≤ m` is
+    `≤ H(m_max + n)ⁿ ρ^m`, i.e. it has `O(n²(L + log n))` bits.
+  * So `c^m` costs `Õ(n⁵L)` bit operations by binary powering.
+  * On other candidates the powering stage is aborted at these caps.
 * **[proved] Real-root test.** The test for `r_a` is polynomial: `O(n(s+1))` phases, where `s` is the bit size
   of `r_a`. The vector `x ≥ 0` has support `D`, and `B_D = 2I − cartan` restricted to `D`. Each phase:
   1. Reject if `D` is disconnected.
@@ -189,16 +206,15 @@ or an exact integer comparison.
    * Liouville estimates in the degree-`n(2n+1)` field;
    * closed-form caps for the chamber geometry of `ψ_j ∘ L⁻¹`.
 
-   They are not known to be tight. A run with `6n⁵L`-bit entries alone exceeds the goal.
+   They are not known to be tight. A run with `6n⁵L`-bit entries alone exceeds the goal. They were derived
+   before the spectral gap `ρ ≥ 1 + 1/1000` of §3.5 was known; they use only `ρ − 1 ≥ (Θ+1)^{1−n}`.
 4. **Macro-step count.** The count is `poly(n)·log(H/h)` with an unoptimized `poly(n)`. Each macro-step costs
    `O(n²)` arithmetic operations plus sign tests.
-5. **The exponent `m`.** It can be about `Θ^{n}`. Repeated squaring takes `O(n²L)` squarings of `n × n`
-   matrices with entries of bit size `poly + O(m log ρ)`.
-6. **Root tests.** The checker runs `n` real-root tests on vectors whose bit size is that of `c^m` in the
+5. **Root tests.** The checker runs `n` real-root tests on vectors whose bit size is that of `c^m` in the
    basis `Γ`.
-7. **Plain descent is too slow.** Without acceleration a run can take about `M/2` basic moves, e.g. on rank-2
+6. **Plain descent is too slow.** Without acceleration a run can take about `M/2` basic moves, e.g. on rank-2
    Kronecker-type pieces. Any algorithm must group moves or certify differently.
-8. **NO answers.** A NO answer has no certificate. The bound must hold on NO inputs too. Caps derived from
+7. **NO answers.** A NO answer has no certificate. The bound must hold on NO inputs too. Caps derived from
    size estimates are allowed for that purpose.
 
 ## 5. What to deliver
