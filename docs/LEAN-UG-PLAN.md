@@ -26,6 +26,11 @@ Goal (user, 2026-11-28): everything proved in Lean with only `propext`, `Classic
 5. **Complexity statement** (optional, larger): a cost-model theorem in the style of `DecideCost.lean`, which
    would also need the closed-form affine macro.
 
-## Option to shorten 1–2
-Ask the prover for classification-free arguments: a direct proof that minimal non-PSD sets have bounded size
-(any explicit constant suffices for polynomiality), and a direct polynomial bound on finite-type plays.
+## Update (round 10): items 1–2 now have elementary proofs
+`docs/adjacent-descent/PROVER-INSIGHTS.md` round 10:
+* item 1: minimal non-PSD sets have at most 16 nodes, by explicit test vectors on a few subgraphs (a 1-2-6
+  tripod, cycles, the star `(2;1,1,1,1)`, a `D̃` tree); charging vectors with `M = 16!·3^16`;
+* item 2: positive definite plays have at most `C(s+3,3)` firings, by degree-3 interpolation on the integral
+  norm-2 vectors (no root systems; only `x ≠ 0 → xᵀAx > 0` on integer vectors is needed).
+Plan: formalize item 2 first (cleanest), then the graph lemma of item 1, then the charging vectors (LP vertex,
+or `v = ±adj(A_K)·1` if `A_K⁻¹ ≤ 0` can be shown).

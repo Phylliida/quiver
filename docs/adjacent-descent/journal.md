@@ -437,3 +437,8 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - Audit: certificate size general n OK (argument of Thm rank4 is n-independent; m may be exponential, repeated squaring keeps poly bits). Surface uniqueness: needed only for the 4 acyclic classes; FST cite still to pin down. Wrote docs/LEAN-UG-PLAN.md.
 - Wrote PROVER-PROMPT-UG-ELEMENTARY.md (classification-free UG for Lean).
 - Prompts: made UG-ELEMENTARY fully explicit (strategy invariant, witness existence, counting); removed 'previous round'/'writeup' references in STEPBOUND (prover has no files, no memory).
+- User: what else to formalize toward 'mutation-acyclicity ∈ P'? Surveying Lean coverage of SELECT/caps/heights/gset/certificate/ACCEL.
+- User OK'd Lean item 1 (integration theorem). Prover running on something (user will report). Reading Accel* statements.
+- Finding: Lean lacks descent-side Lemma heights/caps (has std_height for standard chamber; EntryBoundOK assumed in AdjNo). Item 1 = (i) bridge ACCEL reductions -> UGCharge game, (ii) conditional macro count, (iii) heights/caps at frames via slice chambers (big).
+- User: prover finished, prover-logs-9.txt. Reading (pausing bridge work).
+- Log 9 = round 10: |K|<=16 and plays <= C(s+3,3), classification-free; checked; recorded; LEAN plan updated; prompt marked solved.

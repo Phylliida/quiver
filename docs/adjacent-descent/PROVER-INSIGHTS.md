@@ -558,3 +558,32 @@ affine macro is specified but not implemented or audited].
 **Consequence.** With Theorem `accelr` (Lean), the writeup's SELECT and Lemmas `heights`/`caps`, the decision
 procedure is polynomial in `n` and `log β` on the wild branch. The finite-type branch (`FiniteSearch`) is
 still exponential in `n`. Precise pseudocode with the caps: `docs/STOPPING-CONDITION.md`.
+
+---
+
+# Round 10 (2026-11-28): `prover-logs/prover-logs-9.txt` (two answers)
+
+Input: `PROVER-PROMPT-UG-ELEMENTARY.md`. **Both classification inputs of round 9 removed** [checked by hand,
+every step]. Answer 2 is the cleaner one; answer 1 has the same ideas with a cruder size bound (6144).
+
+## R10.1 Every minimal non-PSD set has at most 16 nodes (no diagram classification)
+Tools: (1) a nonnegative test vector with negative form certifies non-PSD even with edges missing;
+(2) a subgraph with a strictly positive null vector plus one adjacent vertex is non-PSD (`2ε² − 2bε < 0`);
+(3) a connected graph with `u > 0`, `Au ≥ 0` is PSD. The one negative test tree is the tripod with arms
+`1, 2, 6` (linear values to 0 past the tips; centre value `−1 + 1/2 + 1/3 + 1/7 < 0`), on 10 vertices.
+* Weight `≥ 3`: a pair. Weight 2: the pair `(1,1)` is null, so a third vertex finishes.
+* Shortest cycle (induced, all-ones null): length `≤ 8` plus one vertex (`≤ 9`), else the tripod.
+* Trees: degree `≥ 4` gives the null star `(2;1,1,1,1)` plus one vertex (`≤ 6`). One degree-3 vertex: arms
+  `≤ 5` (`≤ 16` vertices), or the tripod, or arms `(1,1,c)` which are PSD. Two degree-3 vertices at distance
+  `d`: the null `D̃` tree on `d + 5` vertices plus one vertex (`d ≤ 9`), else the tripod.
+* Integral charging vectors: `M = 16!·3^16` (LP vertex + Cramer after truncation at weight 3).
+
+## R10.2 Positive definite plays have at most `C(s+3, 3)` firings (no root systems)
+`S = {v ∈ Z^s_{≥0} : ⟨v,v⟩ = 2}`. Every integral norm-2 vector is in `S` or `−S` (positive and negative parts
+would each have norm `≥ 2` and pair `≤ 0`). Distinct `v, w ∈ S` have `⟨v,w⟩ ∈ {−1, 0, 1}`. The cubics
+`F_v(x) = ⟨v,x⟩(⟨v,x⟩−1)(⟨v,x⟩+1)` satisfy `F_v(w) = 6δ_vw` on `S`, so `|S| ≤ C(s+3,3)`. Firing `i` maps
+`p ↦ p∘s_i`; `s_i` permutes `S \ {e_i}` and sends `e_i ↦ −e_i`, so `#{v ∈ S : p(v) > 0}` drops by exactly 1.
+
+## R10.3 Result
+`c(r) = (C(r+1)^{16} + 1)·r(1 + C(r+3,3))`, `C = 6 + 2(M+1)(ln M + 1)`, `M = 16!·3^16`, i.e. `O(r^20)`, with
+no classification of finite, affine or hyperbolic diagrams. This is the version to formalize in Lean.

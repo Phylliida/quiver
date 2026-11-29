@@ -1,5 +1,7 @@
 # Prover prompt: a classification-free proof of uniform growth (Conjecture UG)
 
+> **Status (2026-11-28): solved** by round 10 (`PROVER-INSIGHTS.md`).
+
 There is a proof (§2) that the height-bounded numbers game can be played to a stopping position in
 `c(r)(X + 1)` steps with `c(r)` polynomial. It is being formalized in the Lean proof assistant with no
 axioms beyond Lean's standard ones, and the counting core is already formalized. The proof also uses **two classification results**
