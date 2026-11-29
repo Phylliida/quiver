@@ -78,7 +78,7 @@ Let `B` be connected and `Θ = n(1 + M)ⁿ`; every eigenvalue `μ` of every comp
 `Θ⁻¹ ≤ |μ| ≤ Θ`.
 
 **3.1 Order selection** [proved]. A polynomial procedure computes at most one linear order `σ` of the
-vertices. It uses `O(n²)` exact sign tests on polynomial-size elements of a real number field of degree
+vertices. It uses polynomially many exact sign tests on polynomial-size elements of a real number field of degree
 `≤ n`; its internals are not needed here. If `B` is mutation-acyclic and wild, then at the companion `U` of
 `σ`:
 * there is an integer isometry `L : (ℤⁿ, χ) → (ℤⁿ, χ_{Q₀})` onto the lattice of an acyclic wild quiver `Q₀`,
