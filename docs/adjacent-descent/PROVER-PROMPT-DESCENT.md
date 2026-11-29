@@ -135,7 +135,7 @@ from earlier steps: here the earlier rank-2 thick steps did the dihedral word th
 
 **[proved] A weighted potential bounds most firings globally.**
 * **Definition.** Attach weights `b_i ∈ ℤ_{≥1}` to the positions (initially `1`). Put `F = Σ_i b_i h(γ_i)` and
-  $$\mathcal L=n\log_2rac{F}{n\,h_{\min}}+n\Psi-\sum_i\log_2 b_i .$$
+  $$\mathcal L=n\log_2\frac{F}{n\,h_{\min}}+n\Psi-\sum_i\log_2 b_i .$$
   Then `𝓛 ≥ (n+1)Ψ ≥ 0` by AM–GM, and initially `𝓛 ≤ n(n+1)X`.
 * **Firing** of position `i` at position `j`, with pairing `p`: update `b_j ← b_j + p·b_i`. This leaves `F`
   unchanged and lowers `𝓛` by `n·log₂(h_i/(h_i − p·h_j)) + log₂(1 + p·b_i/b_j)`.
