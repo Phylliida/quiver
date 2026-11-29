@@ -49,3 +49,32 @@ or `v = ±adj(A_K)·1` if `A_K⁻¹ ≤ 0` can be shown).
   subgraph with weights at least the pattern's)". It is elementary graph theory (shortest cycles, trees,
   branch vertices, arm lengths), likely to be done via Mathlib's `SimpleGraph`, and it is the largest piece
   left in UG.
+
+## Progress 2026-11-28 (late night, after compaction)
+* `UGStrategy.lean`: **UG strategy theorem done** (`ug_strategy`, standard axioms). From `P = ∅`, height
+  `h₀ ≤ μ·B`, node heights `≥ μ`: the phase strategy reaches a T-position with at most
+  `n + (n+1)·(n+1)^d·(2m+2)` selections, `m = M·(⌊log₂(M·B)⌋+1)` (`mexp`, via `(M+1)^M ≥ 2M^M`), and at
+  most as many macro blocks. Hypothesis: every non-PSD set contains a nonempty set of `≤ d` nodes with a
+  witness of bound `M` (the pattern lemma, `d = 10`, `M = 231`). `|W| ≤ (n+1)^d` by `card_small`.
+* `AccelUG.lean`: **bridge done** (standard axioms, modulo the pattern lemma).
+  * `MacroUG` is an honest macro-step: a nonempty play against a PSD subset `P ⊆ S`, stopping at the first
+    T-position or when `P` is exhausted. The old `sys` counted any whole play as one macro-firing.
+  * `sysUG` / `call_map`: runs with these reductions are runs of `sys`, so `accelr` applies.
+  * `red_ug`: the strategy on `↥S` with the Gram matrix reduces `y` with `≤ ubd |S| B` PSD macros. The
+    segment from one selection to the next is one PSD macro (`group_steps`).
+  * `accel_run_ug`: from every valid state with heights `≤ H₀`, a complete run that ends at `Π_φ`, with
+    `c ≤ nX + Σ_{r<n} ubd(r,B)(nX+1)` macro-steps, `X = log₂(H₀/h_min)`, `H₀ ≤ h_min·B`.
+* `UGPattern.lean`: the pattern lemma, being formalized by the helper per `docs/lean-ug/PATTERN-PLAN.md`
+  (classification-free case analysis, 17 patterns, `≤ 10` nodes, `M = 231`).
+
+## Road to "mutation-acyclicity is in P" in Lean (after the pattern lemma)
+1. **Polynomial descent count at a good value.** Instantiate `accel_run_ug` with `B := Q` (wild acyclic),
+   `φ := φ_u` (`u` δ-good), `h_min :=` the simple-root lower bound of `Gstar.heights`, and `H₀ :=` the initial
+   height bound. Prove `log(H₀/h_min) ≤ poly(n, log β)` (Lemma `caps` in log form, from `Sizes`, `NuBound`,
+   `Liouville`). Result: the number of macro-steps is polynomial.
+2. **Macro computability.** PD components: `UGFinite.play_length` (`≤ (r+1)³` firings). Affine components:
+   the closed-form macro (prover prompt `PROVER-PROMPT-AFFINE-MACRO.md`, pending).
+3. **Exact arithmetic.** The heights are in `ℚ(ρ^{1/(2n+1)})`; the all-integer version is the prompt
+   `PROVER-PROMPT-RATIONAL.md` (pending).
+4. **Cost-model theorem** in the style of `DecideCost.lean`, but with bit sizes: a `Costed` procedure that is
+   correct and polynomial. `DecideCost` is unit-cost RAM with an exponential bound, so it does not suffice.

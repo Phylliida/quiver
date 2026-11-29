@@ -504,3 +504,4 @@ journal before tool calls; commit only specific files.
 - 03:58:17 AccelUG part1 (defs, call_map, group_steps) compiles. Writing red_ug.
 - 03:59:42 red_ug PROVED (std axioms). Next: accel_exists_ug + accel_run_ug.
 - 04:01:53 AccelUG DONE: red_ug, accel_exists_ug, accel_run_ug (std axioms), hyp = pattern lemma for Gram matrices. Committing.
+- 04:04:00 Updated LEAN-UG-PLAN.md with progress + road to P. Next: poly descent count (accel_run_ug at good u).

@@ -529,6 +529,87 @@ theorem accel_run_ug (Γ : St B φ) (hH : ∀ i, ev φ (Γ.1 i) ≤ H0) :
 
 end Term
 
+/-! ### The polynomial count from simple-root heights -/
+
+section Poly
+
+variable {B : Mat n}
+
+/-- Positive roots of `wΔ⁺` have height at least the least simple-root height. -/
+lemma height_ge_of_simple (hB : IsSkew B) {w : Mat n} {φ : Fin n → ℝ} {h : ℝ} (hh : 0 ≤ h)
+    (hsimple : ∀ i, h ≤ ev φ (w *ᵥ simple i)) : ∀ β ∈ WPos B w, h ≤ ev φ β := by
+  rintro β ⟨u, ⟨hr, hu⟩, rfl⟩
+  have hne := realRoot_ne_zero hB hr
+  obtain ⟨i0, hi0⟩ : ∃ i, u i ≠ 0 := by
+    by_contra hc; push Not at hc; exact hne (funext hc)
+  have hi1 : (1 : ℝ) ≤ u i0 := by
+    have := hu i0; exact_mod_cast (show (1 : ℤ) ≤ u i0 by omega)
+  rw [mulVec_eq_sum_simple, ev_sum_smul]
+  calc h ≤ (u i0 : ℝ) * h := by nlinarith
+    _ ≤ (u i0 : ℝ) * ev φ (w *ᵥ simple i0) :=
+        mul_le_mul_of_nonneg_left (hsimple i0) (by linarith)
+    _ ≤ ∑ i, (u i : ℝ) * ev φ (w *ᵥ simple i) :=
+        Finset.single_le_sum (f := fun i => (u i : ℝ) * ev φ (w *ᵥ simple i))
+          (fun i _ => mul_nonneg (by exact_mod_cast hu i) (hh.trans (hsimple i))) (Finset.mem_univ i0)
+
+lemma ubd_mono {r r' : ℕ} (h : r ≤ r') (Bn : ℕ) : ubd r Bn ≤ ubd r' Bn := by
+  unfold ubd; gcongr
+
+lemma usum_ubd_le (m Bn : ℕ) : usum (fun r => ubd r Bn) m ≤ m * ubd m Bn := by
+  unfold usum
+  calc ∑ r ∈ Finset.Ico 1 m, ubd r Bn ≤ ∑ _r ∈ Finset.Ico 1 m, ubd m Bn :=
+        Finset.sum_le_sum fun r hr => ubd_mono (Finset.mem_Ico.1 hr).2.le Bn
+    _ = (m - 1) * ubd m Bn := by simp
+    _ ≤ m * ubd m Bn := Nat.mul_le_mul_right _ (Nat.sub_le m 1)
+
+variable {φ : Fin n → ℝ} {w0 : Mat n}
+
+/-- **ACCEL-R in polynomially many macro-steps.** Suppose the simple roots `w₀ e_i` of the chamber of `φ`
+have heights `≥ h > 0`, and the initial heights are in `(0, H₀]` with `H₀ ≤ h·B`. Then ACCEL-R with PSD-macro
+reductions reaches `Π_φ` within `n·log₂ B + n·ubd(n, B)·(n·log₂ B + 1)` macro-steps, where
+`ubd(n, B) = n + (n+1)^11·(462·(⌊log₂(231·B)⌋ + 1) + 2)` is polynomial in `n` and `log B`. The hypothesis
+`hPat` is the pattern lemma. -/
+theorem accel_poly (hB : IsSkew B) (hgen : Generic B φ) (hw0 : IsW (cartan B) w0)
+    (hP : PosSys B φ = WPos B w0) {h : ℝ} (hh : 0 < h) (hsimple : ∀ i, h ≤ ev φ (w0 *ᵥ simple i))
+    {H0 : ℝ} (hH0 : 0 < H0) {Bn : ℕ} (hBn : H0 ≤ h * Bn)
+    (hPat : ∀ (Γ : St B φ) (S : Finset (Fin n)),
+      (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ.1 σ) (Γ.1 τ) ≤ 0) →
+      ∀ P, ¬ UGStrategy.PSDon (gram Γ S) P →
+        ∃ K ⊆ P, K.Nonempty ∧ K.card ≤ 10 ∧ ∃ v, UGCharge.Witness (gram Γ S) K v ((231 : ℕ) : ℤ))
+    (Γ : St B φ) (hH : ∀ i, ev φ (Γ.1 i) ≤ H0) :
+    ∃ (Γ' : St B φ) (c t d : ℕ) (s : Bool),
+      Call (sysUG B φ) (fun r => ubd r Bn) Finset.univ Γ Γ' c t d s ∧
+      (∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i)) ∧
+      (c : ℝ) ≤ n * Real.logb 2 Bn + n * ubd n Bn * (n * Real.logb 2 Bn + 1) := by
+  have hmle : ∀ β ∈ PosSys B φ, h ≤ ev φ β := by
+    rw [hP]; exact height_ge_of_simple hB hh.le hsimple
+  obtain ⟨Γ', c, t, d, s, hcall, hend, hc⟩ :=
+    accel_run_ug hB hgen hw0 hP hh hmle H0 hBn hPat Γ hH
+  refine ⟨Γ', c, t, d, s, hcall, hend, hc.trans ?_⟩
+  have hL : L h H0 ≤ Real.logb 2 Bn := by
+    unfold L
+    have hq : 0 < H0 / h := div_pos hH0 hh
+    exact Real.logb_le_logb_of_le (by norm_num) hq ((div_le_iff₀ hh).2 (by linarith))
+  have hU : (usum (fun r => ubd r Bn) n : ℝ) ≤ n * ubd n Bn := by exact_mod_cast usum_ubd_le n Bn
+  have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have hU0 : (0 : ℝ) ≤ usum (fun r => ubd r Bn) n := Nat.cast_nonneg _
+  have h1 : (n : ℝ) * L h H0 ≤ n * Real.logb 2 Bn := mul_le_mul_of_nonneg_left hL hn
+  have h2 : (n : ℝ) * L h H0 + 1 ≤ n * Real.logb 2 Bn + 1 := by linarith
+  have hLnn : 0 ≤ (n : ℝ) * L h H0 + 1 := by
+    rcases Nat.eq_zero_or_pos n with hn0 | hnpos
+    · simp [hn0]
+    · obtain ⟨i⟩ : Nonempty (Fin n) := ⟨⟨0, hnpos⟩⟩
+      have hγ := hmle _ (Γ.2.pos i)
+      have : 0 ≤ L h H0 := L_nonneg hh (hγ.trans (hH i))
+      positivity
+  calc (n : ℝ) * L h H0 + usum (fun r => ubd r Bn) n * (n * L h H0 + 1)
+      ≤ n * Real.logb 2 Bn + n * ubd n Bn * (n * L h H0 + 1) := by
+        gcongr
+    _ ≤ n * Real.logb 2 Bn + n * ubd n Bn * (n * Real.logb 2 Bn + 1) := by
+        gcongr
+
+end Poly
+
 end Accel
 
 end QuiverMutation
