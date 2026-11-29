@@ -484,6 +484,19 @@ theorem step_count {A : Matrix (ι) (ι) ℤ} (hA : OffNonpos A) (hdiag : ∀ i,
     _ ≤ R * P := hqk R le_rfl
     _ ≤ (W.card * (2 * m + 2) + 1) * P := Nat.mul_le_mul_right P hR
 
+/-- The value fired at `K` during `[s, e)` is at most the total value fired during `[s, e)`. -/
+lemma DK_le_sum {A : Matrix ι ι ℤ} {p : ℕ → ι → ℤ} {j : ℕ → ι} {s e : ℕ} (h : Play A p j s e)
+    (K : Finset ι) : DK p j K s e ≤ ∑ t ∈ Finset.Ico s e, p t (j t) := by
+  classical
+  unfold DK Dn
+  simp_rw [Finset.sum_filter]
+  rw [Finset.sum_comm]
+  refine Finset.sum_le_sum fun t ht => ?_
+  rw [Finset.sum_ite_eq]
+  simp only [Finset.mem_Ico] at ht
+  have := (h.legal t ht.1 ht.2).le
+  split_ifs <;> linarith
+
 end UGCharge
 
 end QuiverMutation

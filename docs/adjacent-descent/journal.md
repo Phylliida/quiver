@@ -453,3 +453,5 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - Prompts FINITE-AFFINE (v2), RATIONAL, AFFINE-MACRO: removed all fallback/alternative clauses per user (single precise goal).
 - Lean next (user: more Lean work): (1) refactor UGFinitePlay to Fintype index; (2) strategy semantics + invariant + phase cost; (3) UG theorem modulo pattern lemma; (4) pattern library + structural lemma.
 - Refactored UGCharge + UGFinitePlay to Fintype index ι (evenness via local linear order). Build OK, std axioms.
+- UGStrategy.lean design: macro = legal play inside PSD set P until exhausted/T (parallel component plays). Strategy: select (fire positive i, P:=insert i P; reset if not PSD) else macro-fire in P. Cost = selections + macro starts <= 2*selections <= 2r*(phases).
+- UGStrategy.lean: strategy defs, termination, invariants, fired_of_mem, sum_val_le, sel_le compile. Remaining: phase_count application + final theorem. Pausing to read prover-logs-11.
