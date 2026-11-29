@@ -1,0 +1,13 @@
+{'inst': 50, 'runs': 0, 'ok': 0, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 0, 'maxep': 0, 'maxq': 0.0} 0
+{'inst': 100, 'runs': 96, 'ok': 96, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 280, 'maxep': 5, 'maxq': 0.507} 3
+{'inst': 150, 'runs': 276, 'ok': 276, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 429, 'maxep': 5, 'maxq': 0.77} 4
+{'inst': 200, 'runs': 528, 'ok': 528, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 545, 'maxep': 6, 'maxq': 0.843} 7
+{'inst': 250, 'runs': 744, 'ok': 744, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 545, 'maxep': 6, 'maxq': 0.843} 8
+{'inst': 300, 'runs': 1032, 'ok': 1032, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.843} 10
+{'inst': 350, 'runs': 1296, 'ok': 1296, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.843} 13
+{'inst': 400, 'runs': 1560, 'ok': 1560, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.843} 15
+{'inst': 450, 'runs': 1740, 'ok': 1740, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.89} 16
+{'inst': 500, 'runs': 1968, 'ok': 1968, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.89} 18
+{'inst': 550, 'runs': 2268, 'ok': 2268, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.89} 21
+{'inst': 600, 'runs': 2868, 'ok': 2868, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.89} 28
+final {'inst': 600, 'runs': 2868, 'ok': 2868, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 648, 'maxep': 6, 'maxq': 0.89} 28

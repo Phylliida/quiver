@@ -1,0 +1,25 @@
+worst phases/(X+1) 0.623 seed 1000 r 9 X 60 {'X': 60, 'steps': 222, 'phases': 38, 'resets': 37, 'single': 150, 'fin': 72, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst steps/(X+1) 3.639 seed 1000 r 9 X 60 {'X': 60, 'steps': 222, 'phases': 38, 'resets': 37, 'single': 150, 'fin': 72, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst phases/(X+1) 0.628 seed 1000 r 9 X 120 {'X': 120, 'steps': 450, 'phases': 76, 'resets': 75, 'single': 302, 'fin': 148, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst steps/(X+1) 3.719 seed 1000 r 9 X 120 {'X': 120, 'steps': 450, 'phases': 76, 'resets': 75, 'single': 302, 'fin': 148, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst phases/(X+1) 0.635 seed 1000 r 9 X 240 {'X': 240, 'steps': 911, 'phases': 153, 'resets': 152, 'single': 609, 'fin': 302, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst steps/(X+1) 3.780 seed 1000 r 9 X 240 {'X': 240, 'steps': 911, 'phases': 153, 'resets': 152, 'single': 609, 'fin': 302, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst phases/(X+1) 0.636 seed 1000 r 9 X 480 {'X': 480, 'steps': 1829, 'phases': 306, 'resets': 305, 'single': 1221, 'fin': 608, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst steps/(X+1) 3.802 seed 1000 r 9 X 480 {'X': 480, 'steps': 1829, 'phases': 306, 'resets': 305, 'single': 1221, 'fin': 608, 'aff': 0, 'maxsel': 4, 'maxfin': 1, 'end': 'T'}
+worst phases/(X+1) 0.656 seed 1001 r 10 X 60 {'X': 60, 'steps': 120, 'phases': 40, 'resets': 39, 'single': 119, 'fin': 0, 'aff': 1, 'maxsel': 4, 'maxfin': 0, 'end': 'T'}
+worst phases/(X+1) 0.686 seed 1001 r 10 X 120 {'X': 120, 'steps': 249, 'phases': 83, 'resets': 82, 'single': 248, 'fin': 0, 'aff': 1, 'maxsel': 4, 'maxfin': 0, 'end': 'T'}
+worst phases/(X+1) 0.705 seed 1001 r 10 X 240 {'X': 240, 'steps': 510, 'phases': 170, 'resets': 169, 'single': 509, 'fin': 0, 'aff': 1, 'maxsel': 4, 'maxfin': 0, 'end': 'T'}
+worst phases/(X+1) 0.713 seed 1001 r 10 X 480 {'X': 480, 'steps': 1028, 'phases': 343, 'resets': 342, 'single': 1027, 'fin': 0, 'aff': 1, 'maxsel': 4, 'maxfin': 0, 'end': 'T'}
+worst phases/(X+1) 0.714 seed 1007 r 10 X 240 {'X': 240, 'steps': 515, 'phases': 172, 'resets': 171, 'single': 514, 'fin': 1, 'aff': 0, 'maxsel': 3, 'maxfin': 1, 'end': 'T'}
+worst phases/(X+1) 0.717 seed 1007 r 10 X 480 {'X': 480, 'steps': 1034, 'phases': 345, 'resets': 344, 'single': 1033, 'fin': 1, 'aff': 0, 'maxsel': 3, 'maxfin': 1, 'end': 'T'}
+worst steps/(X+1) 5.672 seed 1008 r 7 X 60 {'X': 60, 'steps': 346, 'phases': 30, 'resets': 29, 'single': 177, 'fin': 169, 'aff': 0, 'maxsel': 6, 'maxfin': 4, 'end': 'T'}
+worst steps/(X+1) 6.463 seed 1008 r 7 X 120 {'X': 120, 'steps': 782, 'phases': 67, 'resets': 66, 'single': 394, 'fin': 388, 'aff': 0, 'maxsel': 6, 'maxfin': 4, 'end': 'T'}
+worst steps/(X+1) 6.880 seed 1008 r 7 X 240 {'X': 240, 'steps': 1658, 'phases': 140, 'resets': 139, 'single': 832, 'fin': 826, 'aff': 0, 'maxsel': 6, 'maxfin': 4, 'end': 'T'}
+worst steps/(X+1) 7.081 seed 1008 r 7 X 480 {'X': 480, 'steps': 3406, 'phases': 285, 'resets': 284, 'single': 1707, 'fin': 1699, 'aff': 0, 'maxsel': 6, 'maxfin': 4, 'end': 'T'}
+worst phases/(X+1) 0.787 seed 1011 r 6 X 60 {'X': 60, 'steps': 157, 'phases': 48, 'resets': 47, 'single': 149, 'fin': 8, 'aff': 0, 'maxsel': 4, 'maxfin': 2, 'end': 'T'}
+worst steps/(X+1) 7.504 seed 1045 r 10 X 120 {'X': 120, 'steps': 908, 'phases': 58, 'resets': 57, 'single': 344, 'fin': 564, 'aff': 0, 'maxsel': 6, 'maxfin': 5, 'end': 'T'}
+worst steps/(X+1) 7.967 seed 1045 r 10 X 240 {'X': 240, 'steps': 1920, 'phases': 121, 'resets': 120, 'single': 723, 'fin': 1197, 'aff': 0, 'maxsel': 6, 'maxfin': 5, 'end': 'T'}
+worst steps/(X+1) 8.200 seed 1045 r 10 X 480 {'X': 480, 'steps': 3944, 'phases': 248, 'resets': 247, 'single': 1481, 'fin': 2463, 'aff': 0, 'maxsel': 6, 'maxfin': 5, 'end': 'T'}
+worst phases/(X+1) 0.820 seed 1075 r 4 X 60 {'X': 60, 'steps': 149, 'phases': 50, 'resets': 49, 'single': 149, 'fin': 0, 'aff': 0, 'maxsel': 3, 'maxfin': 0, 'end': 'T'}
+done 100 63
+final 93

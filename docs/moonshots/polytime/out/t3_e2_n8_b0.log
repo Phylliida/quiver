@@ -1,0 +1,7 @@
+{'inst': 50, 'runs': 800, 'ok': 800, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 67, 'maxep': 7, 'maxq': 3.126} 7
+{'inst': 100, 'runs': 1600, 'ok': 1600, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 69, 'maxep': 8, 'maxq': 3.126} 11
+{'inst': 150, 'runs': 2400, 'ok': 2400, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 69, 'maxep': 8, 'maxq': 3.126} 16
+{'inst': 200, 'runs': 3200, 'ok': 3200, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 74, 'maxep': 10, 'maxq': 3.126} 20
+{'inst': 250, 'runs': 4000, 'ok': 4000, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 80, 'maxep': 10, 'maxq': 3.126} 26
+{'inst': 300, 'runs': 4800, 'ok': 4800, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 80, 'maxep': 10, 'maxq': 3.126} 40
+final {'inst': 300, 'runs': 4800, 'ok': 4800, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 80, 'maxep': 10, 'maxq': 3.126} 40

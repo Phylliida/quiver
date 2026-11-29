@@ -1,0 +1,44 @@
+worst steps/(X+1) 0.002 seed 20 r 4 X 400 steps 1 phases 1 resets 0
+worst steps/(X+1) 0.268 seed 21 r 5 X 40 steps 11 phases 6 resets 5
+worst steps/(X+1) 0.703 seed 36 r 2 X 100 steps 71 phases 36 resets 35
+worst steps/(X+1) 0.721 seed 5 r 4 X 400 steps 289 phases 145 resets 144
+worst steps/(X+1) 1.228 seed 12 r 4 X 100 steps 124 phases 32 resets 31
+worst steps/(X+1) 2.238 seed 54 r 5 X 100 steps 226 phases 33 resets 32
+worst steps/(X+1) 2.756 seed 19 r 8 X 40 steps 113 phases 10 resets 9
+worst steps/(X+1) 2.805 seed 85 r 7 X 40 steps 115 phases 17 resets 16
+worst steps/(X+1) 3.662 seed 107 r 6 X 200 steps 736 phases 124 resets 123
+worst steps/(X+1) 5.264 seed 336 r 8 X 200 steps 1058 phases 118 resets 117
+worst steps/(X+1) 5.433 seed 259 r 8 X 200 steps 1092 phases 122 resets 121
+worst steps/(X+1) 11.509 seed 89 r 8 X 400 steps 4615 phases 97 resets 96
+{'n': 1000, 'err': 0, 'to': 0, 'bad': 0} 3
+{'n': 2000, 'err': 0, 'to': 0, 'bad': 0} 9
+{'n': 3000, 'err': 0, 'to': 0, 'bad': 0} 15
+{'n': 4000, 'err': 0, 'to': 0, 'bad': 0} 33
+{'n': 5000, 'err': 0, 'to': 0, 'bad': 0} 51
+worst steps/(X+1) 18.190 seed 5161 r 8 X 400 steps 7294 phases 171 resets 170
+{'n': 6000, 'err': 0, 'to': 0, 'bad': 0} 66
+{'n': 7000, 'err': 0, 'to': 0, 'bad': 0} 100
+{'n': 8000, 'err': 0, 'to': 0, 'bad': 0} 132
+{'n': 9000, 'err': 0, 'to': 0, 'bad': 0} 163
+{'n': 10000, 'err': 0, 'to': 0, 'bad': 0} 182
+{'n': 11000, 'err': 0, 'to': 0, 'bad': 0} 199
+{'n': 12000, 'err': 0, 'to': 0, 'bad': 0} 218
+{'n': 13000, 'err': 0, 'to': 0, 'bad': 0} 275
+{'n': 14000, 'err': 0, 'to': 0, 'bad': 0} 311
+{'n': 15000, 'err': 0, 'to': 0, 'bad': 0} 331
+{'n': 16000, 'err': 0, 'to': 0, 'bad': 0} 351
+{'n': 17000, 'err': 0, 'to': 0, 'bad': 0} 383
+{'n': 18000, 'err': 0, 'to': 0, 'bad': 0} 407
+{'n': 19000, 'err': 0, 'to': 0, 'bad': 0} 419
+{'n': 20000, 'err': 0, 'to': 0, 'bad': 0} 429
+{'n': 21000, 'err': 0, 'to': 0, 'bad': 0} 447
+{'n': 22000, 'err': 0, 'to': 0, 'bad': 0} 456
+{'n': 23000, 'err': 0, 'to': 0, 'bad': 0} 470
+{'n': 24000, 'err': 0, 'to': 0, 'bad': 0} 483
+{'n': 25000, 'err': 0, 'to': 0, 'bad': 0} 505
+{'n': 26000, 'err': 0, 'to': 0, 'bad': 0} 528
+{'n': 27000, 'err': 0, 'to': 0, 'bad': 0} 550
+{'n': 28000, 'err': 0, 'to': 0, 'bad': 0} 571
+{'n': 29000, 'err': 0, 'to': 0, 'bad': 0} 589
+{'n': 30000, 'err': 0, 'to': 0, 'bad': 0} 746
+final {'n': 30000, 'err': 0, 'to': 0, 'bad': 0} 746

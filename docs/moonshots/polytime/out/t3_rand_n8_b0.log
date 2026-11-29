@@ -1,0 +1,5 @@
+{'inst': 50, 'runs': 752, 'ok': 752, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 90, 'maxep': 8, 'maxq': 0.556} 8
+{'inst': 100, 'runs': 1536, 'ok': 1536, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 90, 'maxep': 8, 'maxq': 0.556} 15
+{'inst': 150, 'runs': 2288, 'ok': 2288, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 105, 'maxep': 8, 'maxq': 0.556} 20
+{'inst': 200, 'runs': 3088, 'ok': 3088, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 105, 'maxep': 9, 'maxq': 0.556} 26
+final {'inst': 200, 'runs': 3088, 'ok': 3088, 'bad': 0, 'err': 0, 'noprog': 0, 'to': 0, 'maxmac': 105, 'maxep': 9, 'maxq': 0.556} 26
