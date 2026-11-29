@@ -624,3 +624,5 @@ journal before tool calls; commit only specific files.
 - DONE: `ExactCost.lean` (oracle cost ≤ oracleCost on V-small vectors). Builds, std axioms.
 - Commit 7cf4458 (ExactCost). Wrote the outer-algorithm plan into POLY-BLUEPRINT.md (sign choices ε, ±ψ; psiF with
   two rows; hψ lemma; grid; certificate stage; top level). NEXT: psiF sign/rows extension + negated oracle, then hψ.
+- DONE: psiF/Gv generalized to rows r₊, r₋ and relative sign ε (ψ = sλ₊ + ε s⁻¹λ₋); ExactCost updated (|ε| ≤ 1,
+  entries of all rows ≤ β); `Oracle.neg` (oracle of −φ at the same cost). All build.

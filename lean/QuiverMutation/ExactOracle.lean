@@ -151,11 +151,13 @@ theorem sign_oracle_bd (q : ℕ) (hq : 0 < q) (c : Matrix (Fin n) (Fin n) ℤ) {
 
 /-! ### The descent functional and its query polynomials -/
 
-/-- The descent functional from the adjugate data `B_k`, row `r`, at `t`:
-`ψ(e_a) = Σ_k (B_k)_{ra} (t^{qk+j} + t^{-(qk+j)})`. -/
-noncomputable def psiF (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (t : ℝ) : Fin n → ℝ :=
+/-- The descent functional from the adjugate data `B_k`, rows `r₊`, `r₋` and relative sign `ε`, at `t`:
+`ψ(e_a) = Σ_k ((B_k)_{r₊a} t^{qk+j} + ε (B_k)_{r₋a} t^{-(qk+j)})`, that is `s λ₊ + ε s⁻¹ λ₋` with `s = t^j`,
+`ρ = t^q` and `λ±` rows of `adj(ρ^{±1} I − Φ)`. -/
+noncomputable def psiF (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (t : ℝ) :
+    Fin n → ℝ :=
   fun a => ∑ k ∈ Finset.range Bs.length,
-    ((Bs.getD k 0) r a : ℝ) * (t ^ (q * k + j) + (t ^ (q * k + j))⁻¹)
+    (((Bs.getD k 0) rp a : ℝ) * t ^ (q * k + j) + (ε : ℝ) * ((Bs.getD k 0) rm a : ℝ) * (t ^ (q * k + j))⁻¹)
 
 /-- The integer weight `w_k = Σ_a v_a (B_k)_{ra}`. -/
 def wt (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (v : Fin n → ℤ) (k : ℕ) : ℤ :=
@@ -190,19 +192,22 @@ lemma eval_sumL {S : Type*} [CommRing S] [Algebra ℤ S] (x : S) (F : ℕ → Li
 /-- The exponent shift `N = q (len − 1) + j`. -/
 def Nsh (len q j : ℕ) : ℕ := q * (len - 1) + j
 
-/-- **The query polynomial** `G_v = Σ_k w_k (X^{N + qk + j} + X^{N − (qk + j)})`, with `G_v(t) = t^N ψ(v)`. -/
-def Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (v : Fin n → ℤ) : List ℤ :=
-  sumL (fun k => LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs r v k))
-    (mono (Nsh Bs.length q j - (q * k + j)) (wt Bs r v k))) Bs.length
+/-- **The query polynomial** `G_v = Σ_k (w⁺_k X^{N + qk + j} + ε w⁻_k X^{N − (qk + j)})`, with
+`G_v(t) = t^N ψ(v)`. -/
+def Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (v : Fin n → ℤ) : List ℤ :=
+  sumL (fun k => LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs rp v k))
+    (mono (Nsh Bs.length q j - (q * k + j)) (ε * wt Bs rm v k))) Bs.length
 
-lemma eval_Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (v : Fin n → ℤ) {t : ℝ}
-    (ht : 0 < t) : LP.eval t (Gv Bs r q j v) = t ^ Nsh Bs.length q j * ev (psiF Bs r q j t) v := by
+lemma eval_Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (v : Fin n → ℤ)
+    {t : ℝ} (ht : 0 < t) :
+    LP.eval t (Gv Bs rp rm ε q j v) = t ^ Nsh Bs.length q j * ev (psiF Bs rp rm ε q j t) v := by
   unfold Gv
   rw [eval_sumL]
   have hterm : ∀ k ∈ Finset.range Bs.length,
-      LP.eval t (LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs r v k))
-        (mono (Nsh Bs.length q j - (q * k + j)) (wt Bs r v k))) =
-      t ^ Nsh Bs.length q j * ((wt Bs r v k : ℝ) * (t ^ (q * k + j) + (t ^ (q * k + j))⁻¹)) := by
+      LP.eval t (LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs rp v k))
+        (mono (Nsh Bs.length q j - (q * k + j)) (ε * wt Bs rm v k))) =
+      t ^ Nsh Bs.length q j * ((wt Bs rp v k : ℝ) * t ^ (q * k + j) +
+        (ε : ℝ) * (wt Bs rm v k : ℝ) * (t ^ (q * k + j))⁻¹) := by
     intro k hk
     simp only [Finset.mem_range] at hk
     have hle : q * k + j ≤ Nsh Bs.length q j := by
@@ -214,16 +219,17 @@ lemma eval_Gv (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (
       rw [eq_mul_inv_iff_mul_eq₀ htp, ← pow_add, Nat.sub_add_cancel hle]
     rw [pow_add, e1]
     simp only [algebraMap_int_eq, eq_intCast]
+    push_cast
     ring
   rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
   congr 1
   unfold ev psiF wt
-  simp only [Finset.sum_mul, Finset.mul_sum]
   push_cast
+  simp only [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.sum_mul]
-  exact Finset.sum_congr rfl fun a _ => by ring
+  refine Finset.sum_congr rfl fun a _ => ?_
+  ring
 
 /-! ### The linear oracle -/
 
@@ -395,30 +401,30 @@ theorem signOf_spec {fch : List ℤ} {d q : ℕ} (hq : 0 < q) (hmon : (realPoly 
 
 /-- **The linear oracle**: the exact sign of `ψ(v)`. -/
 def linOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List (Matrix (Fin n) (Fin n) ℤ))
-    (r : Fin n) (j : ℕ) (v : Fin n → ℤ) : SignType :=
-  signOf fch d q S lo hi m (Gv Bs r q j v)
+    (rp rm : Fin n) (ε : ℤ) (j : ℕ) (v : Fin n → ℤ) : SignType :=
+  signOf fch d q S lo hi m (Gv Bs rp rm ε q j v)
 
 /-- The query polynomial of the thick test: `G_x G_y − 2 G_a G_b`. -/
-def Gquad (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (x y a b : Fin n → ℤ) : List ℤ :=
-  LP.add (LP.mul (Gv Bs r q j x) (Gv Bs r q j y)) (LP.scale (-2) (LP.mul (Gv Bs r q j a) (Gv Bs r q j b)))
+def Gquad (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (x y a b : Fin n → ℤ) : List ℤ :=
+  LP.add (LP.mul (Gv Bs rp rm ε q j x) (Gv Bs rp rm ε q j y)) (LP.scale (-2) (LP.mul (Gv Bs rp rm ε q j a) (Gv Bs rp rm ε q j b)))
 
 /-- **The quadratic oracle**: the exact sign of `ψ(x)ψ(y) − 2ψ(a)ψ(b)`. -/
 def quadOracle (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (Bs : List (Matrix (Fin n) (Fin n) ℤ))
-    (r : Fin n) (j : ℕ) (x y a b : Fin n → ℤ) : SignType :=
-  signOf fch d q S lo hi m (Gquad Bs r q j x y a b)
+    (rp rm : Fin n) (ε : ℤ) (j : ℕ) (x y a b : Fin n → ℤ) : SignType :=
+  signOf fch d q S lo hi m (Gquad Bs rp rm ε q j x y a b)
 
-lemma eval_Gquad (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (x y a b : Fin n → ℤ)
+lemma eval_Gquad (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (x y a b : Fin n → ℤ)
     {t : ℝ} (ht : 0 < t) :
-    LP.eval t (Gquad Bs r q j x y a b) = t ^ (2 * Nsh Bs.length q j) *
-      (ev (psiF Bs r q j t) x * ev (psiF Bs r q j t) y -
-        2 * (ev (psiF Bs r q j t) a * ev (psiF Bs r q j t) b)) := by
+    LP.eval t (Gquad Bs rp rm ε q j x y a b) = t ^ (2 * Nsh Bs.length q j) *
+      (ev (psiF Bs rp rm ε q j t) x * ev (psiF Bs rp rm ε q j t) y -
+        2 * (ev (psiF Bs rp rm ε q j t) a * ev (psiF Bs rp rm ε q j t) b)) := by
   have hm : ∀ l m : List ℤ, LP.eval t (LP.mul l m) = LP.eval t l * LP.eval t m := fun l m => by
     rw [LP.eval_eq, LP.eval_eq, LP.eval_eq, LP.toPoly_mul, map_mul]
   have hs : ∀ (c : ℤ) (l : List ℤ), LP.eval t (LP.scale c l) = c * LP.eval t l := fun c l => by
     rw [LP.eval_eq, LP.eval_eq, LP.toPoly_scale, map_mul, aeval_C]; simp
   unfold Gquad
-  rw [eval_add, hm, hs, hm, eval_Gv _ _ _ _ _ ht, eval_Gv _ _ _ _ _ ht, eval_Gv _ _ _ _ _ ht,
-    eval_Gv _ _ _ _ _ ht]
+  rw [eval_add, hm, hs, hm, eval_Gv _ _ _ _ _ _ _ ht, eval_Gv _ _ _ _ _ _ _ ht, eval_Gv _ _ _ _ _ _ _ ht,
+    eval_Gv _ _ _ _ _ _ _ ht]
   push_cast; ring
 
 /-! ### The oracle of the computable ACCEL-R -/
@@ -433,24 +439,25 @@ def signCost (d q : ℕ) (S lo hi : ℚ) (m : ℕ) (G : List ℤ) : ℕ :=
   let b := k + Nat.size ((⌈S⌉).toNat) + Nat.size (lnorm G).toNat + 2
   (k + 1) * (d + 2) ^ 2 * (q * (d + 1) * b) ^ 2 + (G.length + 1) ^ 2 * (G.length * b) ^ 2
 
-variable (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (j : ℕ)
+variable (fch : List ℤ) (d q : ℕ) (S lo hi : ℚ) (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n)
+  (ε : ℤ) (j : ℕ)
 
-/-- **The exact oracle for `ψ = psiF Bs r q j t`.** -/
+/-- **The exact oracle for `ψ = psiF Bs rp rm ε q j t`.** -/
 def mkOracle {t : ℝ} (hq : 0 < q) (hmon : (realPoly fch).Monic)
     (hdeg : (realPoly fch).natDegree = d) {ρ : ℝ} (hρ : (realPoly fch).IsRoot ρ)
     (hdom : ∀ μ : ℂ, aeval μ (realPoly fch) = 0 → μ.re ≤ ρ) (ht : 0 < t) (htq : t ^ q = ρ)
     (c : Matrix (Fin n) (Fin n) ℤ) {w : Fin n → ℝ} (hw0 : w ≠ 0)
     (hw : (c.map (algebraMap ℤ ℝ)) *ᵥ w = ρ • w) (hS : 1 ≤ S)
     (hc : ∀ k, ∑ l, (|c k l| : ℝ) ≤ S) (hlo0 : 0 ≤ lo) (hlo : (lo : ℝ) ≤ t) (hhi : t < hi)
-    (hhiS : hi ≤ S) : Accel.Oracle (psiF Bs r q j t) where
-  lin v := ⟨linOracle fch d q S lo hi (q * n - 1) Bs r j v,
-    signCost d q S lo hi (q * n - 1) (Gv Bs r q j v)⟩
-  quad x y a b := ⟨quadOracle fch d q S lo hi (q * n - 1) Bs r j x y a b,
-    signCost d q S lo hi (q * n - 1) (Gquad Bs r q j x y a b)⟩
+    (hhiS : hi ≤ S) : Accel.Oracle (psiF Bs rp rm ε q j t) where
+  lin v := ⟨linOracle fch d q S lo hi (q * n - 1) Bs rp rm ε j v,
+    signCost d q S lo hi (q * n - 1) (Gv Bs rp rm ε q j v)⟩
+  quad x y a b := ⟨quadOracle fch d q S lo hi (q * n - 1) Bs rp rm ε j x y a b,
+    signCost d q S lo hi (q * n - 1) (Gquad Bs rp rm ε q j x y a b)⟩
   lin_spec v := signOf_spec hq hmon hdeg hρ hdom ht htq c hw0 hw hS hc hlo0 hlo hhi hhiS _
-    (eval_Gv Bs r q j v ht)
+    (eval_Gv Bs rp rm ε q j v ht)
   quad_spec x y a b := signOf_spec hq hmon hdeg hρ hdom ht htq c hw0 hw hS hc hlo0 hlo hhi hhiS _
-    (eval_Gquad Bs r q j x y a b ht)
+    (eval_Gquad Bs rp rm ε q j x y a b ht)
 
 end Exact
 

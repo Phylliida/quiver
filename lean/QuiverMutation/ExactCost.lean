@@ -91,8 +91,8 @@ lemma lnorm_sumL (F : ℕ → List ℤ) : ∀ m, lnorm (sumL F m) ≤ ∑ k ∈ 
 
 variable {n : ℕ}
 
-lemma Gv_length (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (v : Fin n → ℤ) :
-    (Gv Bs r q j v).length ≤ 2 * Nsh Bs.length q j + 1 := by
+lemma Gv_length (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (v : Fin n → ℤ) :
+    (Gv Bs rp rm ε q j v).length ≤ 2 * Nsh Bs.length q j + 1 := by
   unfold Gv
   refine length_sumL _ _ fun k hk => ?_
   rw [length_add, length_mono, length_mono]
@@ -112,42 +112,45 @@ lemma wt_abs_le (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) {V β : ℕ
 /-- The norm bound for `G_v`. -/
 def gW (len n V β : ℕ) : ℕ := 2 * len * (n * V * β)
 
-lemma Gv_lnorm (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) {V β : ℕ} {v : Fin n → ℤ}
-    (hv : ∀ a, |v a| ≤ V) (hB : ∀ k a, |(Bs.getD k 0) r a| ≤ β) :
-    lnorm (Gv Bs r q j v) ≤ (gW Bs.length n V β : ℤ) := by
+lemma Gv_lnorm (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) {V β : ℕ} {v : Fin n → ℤ}
+    (hv : ∀ a, |v a| ≤ V) (hB : ∀ k r a, |(Bs.getD k 0) r a| ≤ β) (hε : |ε| ≤ 1) :
+    lnorm (Gv Bs rp rm ε q j v) ≤ (gW Bs.length n V β : ℤ) := by
   unfold Gv gW
   refine (lnorm_sumL _ _).trans ?_
-  calc ∑ k ∈ Finset.range Bs.length, lnorm (LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs r v k))
-          (mono (Nsh Bs.length q j - (q * k + j)) (wt Bs r v k)))
+  calc ∑ k ∈ Finset.range Bs.length, lnorm (LP.add (mono (Nsh Bs.length q j + (q * k + j)) (wt Bs rp v k))
+          (mono (Nsh Bs.length q j - (q * k + j)) (ε * wt Bs rm v k)))
       ≤ ∑ _k ∈ Finset.range Bs.length, (2 * (n * V * β : ℕ) : ℤ) := Finset.sum_le_sum fun k _ => by
         refine (lnorm_add _ _).trans ?_
-        rw [lnorm_mono, lnorm_mono]
-        have := wt_abs_le Bs r hv hB k
+        rw [lnorm_mono, lnorm_mono, abs_mul]
+        have h1 := wt_abs_le Bs rp hv (fun k a => hB k rp a) k
+        have h2 := wt_abs_le Bs rm hv (fun k a => hB k rm a) k
+        have h3 : |ε| * |wt Bs rm v k| ≤ |wt Bs rm v k| := by
+          nlinarith [abs_nonneg (wt Bs rm v k), abs_nonneg ε]
         linarith
     _ = ((2 * Bs.length * (n * V * β) : ℕ) : ℤ) := by simp [Finset.sum_const]; ring
 
-lemma Gquad_length (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) (x y a b : Fin n → ℤ) :
-    (Gquad Bs r q j x y a b).length ≤ 4 * Nsh Bs.length q j + 2 := by
+lemma Gquad_length (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) (x y a b : Fin n → ℤ) :
+    (Gquad Bs rp rm ε q j x y a b).length ≤ 4 * Nsh Bs.length q j + 2 := by
   unfold Gquad
   rw [length_add, length_scale]
-  have h1 := (length_mul (Gv Bs r q j x) (Gv Bs r q j y)).trans
-    (add_le_add (Gv_length Bs r q j x) (Gv_length Bs r q j y))
-  have h2 := (length_mul (Gv Bs r q j a) (Gv Bs r q j b)).trans
-    (add_le_add (Gv_length Bs r q j a) (Gv_length Bs r q j b))
+  have h1 := (length_mul (Gv Bs rp rm ε q j x) (Gv Bs rp rm ε q j y)).trans
+    (add_le_add (Gv_length Bs rp rm ε q j x) (Gv_length Bs rp rm ε q j y))
+  have h2 := (length_mul (Gv Bs rp rm ε q j a) (Gv Bs rp rm ε q j b)).trans
+    (add_le_add (Gv_length Bs rp rm ε q j a) (Gv_length Bs rp rm ε q j b))
   omega
 
-lemma Gquad_lnorm (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (q j : ℕ) {V β : ℕ}
+lemma Gquad_lnorm (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ) (q j : ℕ) {V β : ℕ}
     {x y a b : Fin n → ℤ} (hx : ∀ i, |x i| ≤ V) (hy : ∀ i, |y i| ≤ V) (ha : ∀ i, |a i| ≤ V)
-    (hb : ∀ i, |b i| ≤ V) (hB : ∀ k a, |(Bs.getD k 0) r a| ≤ β) :
-    lnorm (Gquad Bs r q j x y a b) ≤ 3 * (gW Bs.length n V β : ℤ) ^ 2 := by
+    (hb : ∀ i, |b i| ≤ V) (hB : ∀ k r a, |(Bs.getD k 0) r a| ≤ β) (hε : |ε| ≤ 1) :
+    lnorm (Gquad Bs rp rm ε q j x y a b) ≤ 3 * (gW Bs.length n V β : ℤ) ^ 2 := by
   unfold Gquad
-  have hx' := Gv_lnorm Bs r q j hx hB
-  have hy' := Gv_lnorm Bs r q j hy hB
-  have ha' := Gv_lnorm Bs r q j ha hB
-  have hb' := Gv_lnorm Bs r q j hb hB
-  have h1 := (lnorm_mul (Gv Bs r q j x) (Gv Bs r q j y)).trans
+  have hx' := Gv_lnorm Bs rp rm ε q j hx hB hε
+  have hy' := Gv_lnorm Bs rp rm ε q j hy hB hε
+  have ha' := Gv_lnorm Bs rp rm ε q j ha hB hε
+  have hb' := Gv_lnorm Bs rp rm ε q j hb hB hε
+  have h1 := (lnorm_mul (Gv Bs rp rm ε q j x) (Gv Bs rp rm ε q j y)).trans
     (mul_le_mul hx' hy' (lnorm_nonneg _) (by positivity))
-  have h2 := (lnorm_mul (Gv Bs r q j a) (Gv Bs r q j b)).trans
+  have h2 := (lnorm_mul (Gv Bs rp rm ε q j a) (Gv Bs rp rm ε q j b)).trans
     (mul_le_mul ha' hb' (lnorm_nonneg _) (by positivity))
   refine (lnorm_add _ _).trans ?_
   rw [lnorm_scale]
@@ -209,12 +212,13 @@ lemma signCost_le (d q : ℕ) {S lo hi : ℚ} (m : ℕ) (G : List ℤ) {ℓ lam 
 def oracleCost (d q : ℕ) (S lo hi : ℚ) (n len j V β : ℕ) : ℕ :=
   signCostB d q S lo hi (q * n - 1) (4 * Nsh len q j + 2) (3 * gW len n V β ^ 2)
 
-lemma cost_lin_le (d q : ℕ) {S lo hi : ℚ} (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (j : ℕ)
-    {V β : ℕ} (hS : 1 ≤ S) (hlh : lo ≤ hi) (hB : ∀ k a, |(Bs.getD k 0) r a| ≤ β) {v : Fin n → ℤ}
+lemma cost_lin_le (d q : ℕ) {S lo hi : ℚ} (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ)
+    (j : ℕ) {V β : ℕ} (hS : 1 ≤ S) (hlh : lo ≤ hi) (hB : ∀ k r a, |(Bs.getD k 0) r a| ≤ β) (hε : |ε| ≤ 1)
+    {v : Fin n → ℤ}
     (hv : ∀ a, |v a| ≤ V) :
-    signCost d q S lo hi (q * n - 1) (Gv Bs r q j v) ≤ oracleCost d q S lo hi n Bs.length j V β := by
-  refine signCost_le d q _ _ hS hlh ((Gv_length Bs r q j v).trans (by omega)) ?_
-  have h := Gv_lnorm Bs r q j hv hB
+    signCost d q S lo hi (q * n - 1) (Gv Bs rp rm ε q j v) ≤ oracleCost d q S lo hi n Bs.length j V β := by
+  refine signCost_le d q _ _ hS hlh ((Gv_length Bs rp rm ε q j v).trans (by omega)) ?_
+  have h := Gv_lnorm Bs rp rm ε q j hv hB hε
   have hW : (gW Bs.length n V β : ℤ) ≤ 3 * gW Bs.length n V β ^ 2 := by
     rcases Nat.eq_zero_or_pos (gW Bs.length n V β) with h0 | h0
     · simp [h0]
@@ -223,12 +227,13 @@ lemma cost_lin_le (d q : ℕ) {S lo hi : ℚ} (Bs : List (Matrix (Fin n) (Fin n)
   push_cast
   linarith
 
-lemma cost_quad_le (d q : ℕ) {S lo hi : ℚ} (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (r : Fin n) (j : ℕ)
-    {V β : ℕ} (hS : 1 ≤ S) (hlh : lo ≤ hi) (hB : ∀ k a, |(Bs.getD k 0) r a| ≤ β) {x y a b : Fin n → ℤ}
+lemma cost_quad_le (d q : ℕ) {S lo hi : ℚ} (Bs : List (Matrix (Fin n) (Fin n) ℤ)) (rp rm : Fin n) (ε : ℤ)
+    (j : ℕ) {V β : ℕ} (hS : 1 ≤ S) (hlh : lo ≤ hi) (hB : ∀ k r a, |(Bs.getD k 0) r a| ≤ β) (hε : |ε| ≤ 1)
+    {x y a b : Fin n → ℤ}
     (hx : ∀ i, |x i| ≤ V) (hy : ∀ i, |y i| ≤ V) (ha : ∀ i, |a i| ≤ V) (hb : ∀ i, |b i| ≤ V) :
-    signCost d q S lo hi (q * n - 1) (Gquad Bs r q j x y a b) ≤ oracleCost d q S lo hi n Bs.length j V β := by
-  refine signCost_le d q _ _ hS hlh (Gquad_length Bs r q j x y a b) ?_
-  have := Gquad_lnorm Bs r q j hx hy ha hb hB
+    signCost d q S lo hi (q * n - 1) (Gquad Bs rp rm ε q j x y a b) ≤ oracleCost d q S lo hi n Bs.length j V β := by
+  refine signCost_le d q _ _ hS hlh (Gquad_length Bs rp rm ε q j x y a b) ?_
+  have := Gquad_lnorm Bs rp rm ε q j hx hy ha hb hB hε
   push_cast
   exact this
 

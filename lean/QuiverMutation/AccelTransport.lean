@@ -251,6 +251,19 @@ theorem accelC_tr (E Ub : ℕ) (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n �
         Prod.map_snd, ← tr_update]
       exact ihb (b - 1) (by omega) I _
 
+/-! ### The opposite functional -/
+
+omit hF in
+lemma ev_neg_fun (φ : Fin n → ℝ) (v : Vec n) : ev (-φ) v = -ev φ v := by
+  simp [ev, Finset.sum_neg_distrib]
+
+/-- The oracle of `−φ` from an oracle of `φ`, at the same cost. -/
+def Oracle.neg {φ : Fin n → ℝ} (O : Oracle φ) : Oracle (-φ) where
+  lin v := ⟨-(O.lin v).val, (O.lin v).cost⟩
+  quad x y a b := O.quad x y a b
+  lin_spec v := by simp only [O.lin_spec, ev_neg_fun, Left.sign_neg]
+  quad_spec x y a b := by rw [O.quad_spec]; simp only [ev_neg_fun]; ring_nf
+
 end Accel
 
 end QuiverMutation
