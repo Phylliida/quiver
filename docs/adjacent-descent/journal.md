@@ -656,3 +656,4 @@ journal before tool calls; commit only specific files.
   AccelCostF.cost_accelC_affF (whole loop with fueled macro, cost on every input).
 - NOW (me): OracleData.lean: realPoly_berk, rowS, eig_le_rowS, seed_oracle_inputs (mkOracle hypotheses from seed data).
 - DONE: OracleData.seed_oracle_inputs (mkOracle hypotheses from seed data). Builds, std axioms.
+- DONE: PsiLink.exists_nonzero_rows (+ adj_coxeter_inv constant ≠ 0). Builds, std axioms.

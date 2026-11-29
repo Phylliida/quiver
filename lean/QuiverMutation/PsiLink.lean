@@ -56,7 +56,7 @@ variable {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConne
 include hskew hup hconn hwild
 
 /-- **The adjugate of `ρ⁻¹I − Φ` is rank one along `y⁻ ℓ⁻ᵀ`.** -/
-lemma adj_coxeter_inv : ∃ c : ℝ, ∀ i j,
+lemma adj_coxeter_inv : ∃ c : ℝ, c ≠ 0 ∧ ∀ i j,
     adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (coxeter B)) i j = c * sd.ym i * ellM sd j := by
   have hρ : sd.ρ ≠ 0 := by linarith [sd.one_lt]
   have hPhiPsi : toReal (coxeter B) * coxInvR B = 1 := by
@@ -86,8 +86,21 @@ lemma adj_coxeter_inv : ∃ c : ℝ, ∀ i j,
     abel
   have hPsiEll : (coxInvR B)ᵀ *ᵥ ellM sd = sd.ρ • ellM sd :=
     transpose_mulVec_eq_of_left (ellM_coxInv hskew hup sd)
+  have hcp : (coxInvR B).charpoly = (toReal (coxeter B)).charpoly := by
+    rw [coxInvR, show toReal (coxPow (companion_isUnitri B) (-1)) =
+        (coxPow (companion_isUnitri B) (-1)).map (Int.castRingHom ℝ) from rfl,
+      show toReal (coxeter B) = (coxeter B).map (Int.castRingHom ℝ) from rfl,
+      Matrix.charpoly_map, Matrix.charpoly_map, charpoly_coxInv hskew hup]
+  have hC : eval sd.ρ (derivative (coxInvR B).charpoly) / (ellM sd ⬝ᵥ sd.ym) ≠ 0 :=
+    div_ne_zero (eval_derivative_ne_zero_of_simple (by rw [hcp, charpoly_toReal_coxeter]; exact sd.simple))
+      (ellM_ym_ne_zero hskew hup hconn hwild sd)
+  have hdetM : M.det ≠ 0 := by
+    intro h0
+    have := congrArg det hMN
+    rw [det_mul, h0, zero_mul, det_one] at this
+    exact zero_ne_one this
   refine ⟨eval sd.ρ (derivative (coxInvR B).charpoly) / (ellM sd ⬝ᵥ sd.ym) * M.det * (-sd.ρ * sd.ρ),
-    fun i j => ?_⟩
+    mul_ne_zero (mul_ne_zero hC hdetM) (by nlinarith [hρ, mul_self_pos.2 hρ]), fun i j => ?_⟩
   rw [hid, adjugate_mul_distrib, hadjM, Matrix.mul_smul, Matrix.smul_apply, mul_apply]
   simp only [adj_coxInv hskew hup hconn hwild sd, N, Matrix.smul_apply, smul_eq_mul]
   have hrow : ∑ k, ellM sd k * coxInvR B k j = sd.ρ * ellM sd j := by
@@ -146,7 +159,7 @@ theorem psiF_phiU {L U : Mat n} (hgram : Lᵀ * companion B * L = U) (hU : IsUni
   have hsc : ∀ μ : ℝ, scalar (Fin n) μ - Φin = Q * (scalar (Fin n) μ - toReal (coxeter B)) * P := fun μ => by
     rw [hconj, Matrix.mul_sub, Matrix.sub_mul, scalar_eq_smul_one, Matrix.mul_smul, Matrix.mul_one,
       Matrix.smul_mul, hQP]
-  obtain ⟨cm, hadjm⟩ := adj_coxeter_inv hskew hup hconn hwild sd
+  obtain ⟨cm, -, hadjm⟩ := adj_coxeter_inv hskew hup hconn hwild sd
   set cp := eval sd.ρ (derivative (toReal (coxeter B)).charpoly) / (ellP sd ⬝ᵥ sd.yp)
   have hlp : ∀ a, adjugate (scalar (Fin n) sd.ρ - Φin) rp a =
       cp * (Q *ᵥ sd.yp) rp * (Pᵀ *ᵥ ellP sd) a := fun a => by
@@ -209,6 +222,54 @@ theorem psiF_phiU {L U : Mat n} (hgram : Lᵀ * companion B * L = U) (hU : IsUni
     field_simp; push_cast; ring
   · rw [if_pos ha, if_pos (mul_pos ha hb), abs_of_pos ha, abs_of_pos hb]
     field_simp; push_cast; ring
+
+/-- **Rows with nonzero adjugate rows exist** (the algorithm finds them by exact zero tests). -/
+theorem exists_nonzero_rows {L U : Mat n} (hgram : Lᵀ * companion B * L = U) (hU : IsUnitri U)
+    (hcox : coxeter B * L = L * reflProd (U + Uᵀ) simple) :
+    (∃ rp a, adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp a ≠ 0) ∧
+      (∃ rm a, adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm a ≠ 0) := by
+  set Φin := toReal (reflProd (U + Uᵀ) simple)
+  set P := toReal L with hPdef
+  have hdetL : IsUnit L.det := by
+    have h1 : U.det = 1 := det_eq_one_of_unitri hU
+    rw [← hgram, det_mul, det_mul, det_transpose, det_eq_one_of_unitri (companion_isUnitri B),
+      mul_one] at h1
+    exact IsUnit.of_mul_eq_one _ h1
+  have hdetP : IsUnit P.det := by
+    rw [hPdef, show (toReal L).det = ((L.det : ℤ) : ℝ) from (RingHom.map_det _ _).symm]
+    exact hdetL.map (Int.castRingHom ℝ)
+  set Q := P⁻¹
+  have hPQ : P * Q = 1 := mul_nonsing_inv P hdetP
+  have hQP : Q * P = 1 := nonsing_inv_mul P hdetP
+  have hconj : Φin = Q * toReal (coxeter B) * P := by
+    have h := congrArg toReal hcox
+    rw [toReal_mul, toReal_mul] at h
+    calc Φin = Q * (P * Φin) := by rw [← Matrix.mul_assoc, hQP, Matrix.one_mul]
+      _ = Q * toReal (coxeter B) * P := by rw [← h, Matrix.mul_assoc]
+  have hsc : ∀ μ : ℝ, scalar (Fin n) μ - Φin = Q * (scalar (Fin n) μ - toReal (coxeter B)) * P := fun μ => by
+    rw [hconj, Matrix.mul_sub, Matrix.sub_mul, scalar_eq_smul_one, Matrix.mul_smul, Matrix.mul_one,
+      Matrix.smul_mul, hQP]
+  obtain ⟨cm, hcm, hadjm⟩ := adj_coxeter_inv hskew hup hconn hwild sd
+  have hcp : eval sd.ρ (derivative (toReal (coxeter B)).charpoly) / (ellP sd ⬝ᵥ sd.yp) ≠ 0 :=
+    div_ne_zero (eval_derivative_ne_zero_of_simple (by rw [charpoly_toReal_coxeter]; exact sd.simple))
+      (ellP_yp_ne_zero hskew hup hconn hwild sd)
+  have hQv : ∀ v : Fin n → ℝ, v ≠ 0 → Q *ᵥ v ≠ 0 := fun v hv h =>
+    hv (by rw [← one_mulVec v, ← hPQ, ← mulVec_mulVec, h, mulVec_zero])
+  have hQPt : Qᵀ * Pᵀ = 1 := by rw [← transpose_mul, hPQ, transpose_one]
+  have hPv : ∀ v : Fin n → ℝ, v ≠ 0 → Pᵀ *ᵥ v ≠ 0 := fun v hv h =>
+    hv (by rw [← one_mulVec v, ← hQPt, ← mulVec_mulVec, h, mulVec_zero])
+  have hex : ∀ v : Fin n → ℝ, v ≠ 0 → ∃ i, v i ≠ 0 := fun v hv => by
+    by_contra h; push Not at h; exact hv (funext h)
+  obtain ⟨r1, hr1⟩ := hex _ (hQv _ (vec_ne_zero_of_pos (pos_of_spectralData sd) sd.yp_pos))
+  obtain ⟨a1, ha1⟩ := hex _ (hPv _ (ellP_ne_zero sd))
+  obtain ⟨r2, hr2⟩ := hex _ (hQv _ (vec_ne_zero_of_pos (pos_of_spectralData sd) sd.ym_pos))
+  obtain ⟨a2, ha2⟩ := hex _ (hPv _ (ellM_ne_zero sd))
+  refine ⟨⟨r1, a1, ?_⟩, ⟨r2, a2, ?_⟩⟩
+  · rw [hsc, adjugate_conj hPQ hQP,
+      conj_rank_one_apply (fun i k => adj_coxeter hskew hup hconn hwild sd i k)]
+    exact mul_ne_zero (mul_ne_zero hcp hr1) ha1
+  · rw [hsc, adjugate_conj hPQ hQP, conj_rank_one_apply hadjm]
+    exact mul_ne_zero (mul_ne_zero hcm hr2) ha2
 
 end Input
 
