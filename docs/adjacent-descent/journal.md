@@ -436,3 +436,4 @@ Task: self-contained prompts for (1) finite/affine branch without FST/Gu, (2) UG
 - UGCharge.lean: card_charged, phase_count, step_count proved. Remaining for full UG: witness vectors (|K|<=10 + bound M), finite-play bound (|Phi+|), concrete strategy. Checking Mathlib for Dynkin/Smith classification.
 - Audit: certificate size general n OK (argument of Thm rank4 is n-independent; m may be exponential, repeated squaring keeps poly bits). Surface uniqueness: needed only for the 4 acyclic classes; FST cite still to pin down. Wrote docs/LEAN-UG-PLAN.md.
 - Wrote PROVER-PROMPT-UG-ELEMENTARY.md (classification-free UG for Lean).
+- Prompts: made UG-ELEMENTARY fully explicit (strategy invariant, witness existence, counting); removed 'previous round'/'writeup' references in STEPBOUND (prover has no files, no memory).

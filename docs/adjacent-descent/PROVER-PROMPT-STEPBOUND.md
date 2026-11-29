@@ -244,7 +244,7 @@ moves) has a limit height `L_i ≥ 0`. Let `Z = {i : L_i = 0}`. Suppose the run 
 
 ---
 
-## 4b. A known explicit bound, of tower type [read; from a previous prover round]
+## 4b. A known explicit bound, of tower type [read]
 
 This bound makes every **(rate?)** of §4 effective. It covers YES and NO runs of the program as given and
 uses only Pair, J, `b < 0`, Quotient and Flip, as inequalities at moving states. Write `H` for the largest
@@ -301,9 +301,9 @@ size, or a Gram bound without additive bins.
 
 ---
 
-## 4c. Size-calibrated rules reproduce the entry cap [read; from a previous prover round]
+## 4c. Size-calibrated rules reproduce the entry cap [read]
 
-A previous round added one rule and proved `T(n, M) = (nM)^{O(n⁸)}` for all runs. The argument is correct,
+An earlier argument added one rule and proved `T(n, M) = (nM)^{O(n⁸)}` for all runs. The argument is correct,
 and it contains two tools worth knowing, but the rule is excluded by the definition of "structural" in the task statement.
 
 * **Integer potential.** Let `r` be an integer covector. At a move `m → v` with pivot `p`, `r(m) − r(v)` is
@@ -318,7 +318,7 @@ and it contains two tools worth knowing, but the rule is excluded by the definit
   rounding, i.e. once heights are tiny compared with vector size at the Liouville scale: the regime where
   the entry cap fires. Its bound is the same class as the capped program's `(2E + 1)^{n²}` (states never
   repeat). It measures the YES-side margin, not the structural rules.
-* **A lemma from the same round** (independent calibration of `E`): in the terminal simple basis of a YES
+* **A lemma from the same argument** (independent calibration of `E`): in the terminal simple basis of a YES
   run the simple heights are `d_j = t₁v_{1j} + t₂v_{2j}`, where `v₁, v₂` are eigenrows of the terminal
   Coxeter matrix with algebraic-integer entries of bounded conjugates. If two "small" simples had
   independent columns `(v_{1j}, v_{2j})`, every height would be small, contradicting the floor
@@ -330,7 +330,7 @@ and it contains two tools worth knowing, but the rule is excluded by the definit
 
 ## 5. What is known quantitatively
 
-* **Lower bound (YES runs) [data, and proved in our writeup].**
+* **Lower bound (YES runs) [data, and proved].**
   `U_k = [[1, −(k+2), k], [0, 1, −2], [0, 0, 1]]`, for even `k`, is mutation-acyclic and needs `k/2 + 1`
   steps under first-found, greedy and the shortest possible move sequence alike. So `T(3, M) ≥ M/2`
   roughly, and no bound polynomial in `log M` exists.
