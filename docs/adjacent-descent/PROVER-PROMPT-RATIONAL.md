@@ -33,7 +33,7 @@ has `Θ⁻¹ ≤ |μ| ≤ Θ`.
 
   Each descent is cut off after `T_cap` macro-steps or when an entry exceeds `E_*`.
 * **Certificate.** After a descent ends at an "obtuse" basis `Γ`, the algorithm needs an exponent `m ≥ 0`
-  such that an integer check on `C = ±(c^m)ᵀ G⁻¹` passes (the check is exact). The writeup takes the least
+  such that an integer check on `C = ±(c^m)ᵀ G⁻¹` passes (the check is exact). The algorithm takes the least
   `m` with `s_j² ρ^{2m} ∈ G(O)`, a finite union of at most `n` intervals whose endpoints are explicit ratios
   of elements of `Q(ρ)`. The check passes for all sufficiently large `m`, so any slightly larger `m` also
   works.
