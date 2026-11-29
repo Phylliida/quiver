@@ -626,3 +626,8 @@ journal before tool calls; commit only specific files.
   two rows; hψ lemma; grid; certificate stage; top level). NEXT: psiF sign/rows extension + negated oracle, then hψ.
 - DONE: psiF/Gv generalized to rows r₊, r₋ and relative sign ε (ψ = sλ₊ + ε s⁻¹λ₋); ExactCost updated (|ε| ≤ 1,
   entries of all rows ≤ β); `Oracle.neg` (oracle of −φ at the same cost). All build.
+- HANDOFF (usage limit, 2026-11-29): last commit 393beea. Affine helper (abbdf2cdb7b4b3929) STOPPED mid-work;
+  its uncommitted WIP is in lean/QuiverMutation/Affine/ (Macro.lean, Correct.lean, Play.lean has build errors)
+  and docs/lean-ug/AFFINE-LEAN-NOTES.md; resume it with SendMessage. NEXT for me: the hψ lemma (some ε, ±,
+  ev(±psiF_ε) = η·φ_u∘T, η > 0) per the "Outer algorithm: plan" in POLY-BLUEPRINT.md; then grid/hgood,
+  certificate stage, log-size bounds, top-level decideP.
