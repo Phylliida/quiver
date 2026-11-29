@@ -337,6 +337,64 @@ theorem red_ug {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ, hmin
 
 end Bridge
 
+/-! ### Positive definite macros are short -/
+
+section PD
+
+variable {B : Mat n} {φ : Fin n → ℝ}
+
+/-- **Positive definite macros are short.** Every play of `y` against a set `P` of vectors with pairwise
+nonpositive pairings and positive definite Gram matrix has at most `(|P|+1)³` firings. So a PSD macro on a
+positive definite set is computed by simulation (`UGFinite.play_length`). -/
+theorem pd_play_length (hB : IsSkew B) {P : Finset (Fin n)} {y : Fin n} (hyP : y ∉ P)
+    {L : ℕ} {g : ℕ → St B φ} (hplay : ∀ t < L, Fire B φ P y (g t) (g (t + 1)))
+    (hnp : ∀ σ ∈ P, ∀ τ ∈ P, σ ≠ τ → bil (cartan B) ((g 0).1 σ) ((g 0).1 τ) ≤ 0)
+    (hpd : UGFinite.PosDefZ (gram (g 0) P)) : L ≤ (P.card + 1) ^ 3 := by
+  classical
+  have hSc := isCartanLike_cartan hB
+  have hfr : ∀ t ≤ L, ∀ k, k ≠ y → (g t).1 k = (g 0).1 k := by
+    intro t
+    induction t with
+    | zero => intro _ _ _; rfl
+    | succ t ih =>
+      intro ht k hk
+      rw [(fire_frame (hplay t (by omega))).1 k hk, ih (by omega) k hk]
+  rcases P.eq_empty_or_nonempty with hPe | hPne
+  · subst hPe
+    rcases Nat.eq_zero_or_pos L with hL | hL
+    · rw [hL]; exact Nat.zero_le _
+    · obtain ⟨σ, hσ, -⟩ := hplay 0 hL; simp at hσ
+  haveI : Nonempty P := ⟨⟨_, hPne.choose_spec⟩⟩
+  have hσy : ∀ σ : P, (σ : Fin n) ≠ y := fun σ h => hyP (h ▸ σ.2)
+  set A := gram (g 0) P with hA
+  let j : ℕ → P := fun t => if h : t < L then
+    ⟨Classical.choose (hplay t h), (Classical.choose_spec (hplay t h)).1⟩ else Classical.arbitrary _
+  have hj : ∀ t (h : t < L), 0 < bil (cartan B) ((g t).1 y) ((g t).1 (j t)) ∧
+      (g (t + 1)).1 = Function.update (g t).1 y
+        ((g t).1 y - bil (cartan B) ((g t).1 y) ((g t).1 (j t)) • (g t).1 (j t)) := by
+    intro t h
+    have hs := Classical.choose_spec (hplay t h)
+    simp only [j, dif_pos h]
+    exact ⟨hs.2.1, hs.2.2.2⟩
+  let p : ℕ → P → ℤ := fun t σ => bil (cartan B) ((g t).1 y) ((g t).1 σ)
+  have hGCM : UGFinite.GCM A :=
+    ⟨fun σ => ((g 0).2.pos σ).1.bil_self hSc,
+     fun σ τ hστ => hnp σ σ.2 τ τ.2 (fun h => hστ (Subtype.ext h)),
+     fun σ τ => bil_comm hSc _ _⟩
+  have hstep : ∀ t < L, p (t + 1) = UGCharge.fire A (p t) (j t) := by
+    intro t ht
+    funext τ
+    obtain ⟨-, he⟩ := hj t ht
+    simp only [p, UGCharge.fire, hA, gram]
+    rw [he, Function.update_self, Function.update_of_ne (hσy τ), bil_sub_smul_left,
+      hfr t ht.le τ (hσy τ), hfr t ht.le (j t) (hσy (j t)), bil_comm hSc ((g 0).1 (j t))]
+    ring
+  have hleg : ∀ t < L, 0 < p t (j t) := fun t ht => (hj t ht).1
+  have := UGFinite.play_length hGCM hpd hstep hleg
+  simpa [Fintype.card_coe] using this
+
+end PD
+
 /-! ### Termination and the polynomial count -/
 
 section Term

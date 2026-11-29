@@ -507,3 +507,4 @@ journal before tool calls; commit only specific files.
 - 04:04:00 Updated LEAN-UG-PLAN.md with progress + road to P. Next: poly descent count (accel_run_ug at good u).
 - 04:08:25 AccelGood.lean: accel_at_good (std axioms): ACCEL-R from the transported standard basis at δ-good u, poly count with Bn ≥ H/(η h_*). Remaining for caps: log2 Bn ≤ poly(n, log β) (bounds on H, η√u√(ℓ⁺y⁺) [normalization-free ξ], δ, nuLow).
 - 04:09:59 STOPPING-CONDITION.md A.1/A.4 updated to Lean constants (M=231, |K|<=10, U(r)); backup docs/old/STOPPING-CONDITION_2026-11-28_pre-lean-constants.md
+- 04:10:42 Writing pd_play_length (St-level: plays against PD Gram set ≤ (|P|+1)^3 firings).
