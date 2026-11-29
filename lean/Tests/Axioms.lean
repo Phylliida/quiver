@@ -266,3 +266,16 @@ elab "#check_no_axioms" : command => do
 #print axioms QuiverMutation.posDefZ_cartanOff_of
 #print axioms QuiverMutation.restrictM_mutateSeq
 #print axioms QuiverMutation.compSys_of
+#print axioms QuiverMutation.decideUnitC_sound
+#print axioms QuiverMutation.decideUnitC_complete
+#print axioms QuiverMutation.cost_decideUnitC_le
+#print axioms QuiverMutation.PU_mono
+#print axioms QuiverMutation.PU_le
+#print axioms QuiverMutation.decideConnC_iff
+#print axioms QuiverMutation.Comp.mutationAcyclic_iff_split
+#print axioms QuiverMutation.Comp.decideCompC_iff
+#print axioms QuiverMutation.Comp.cost_decideCompC_le
+#print axioms QuiverMutation.final_block
+#print axioms QuiverMutation.decidePoly_iff
+#print axioms QuiverMutation.cost_decidePoly_le
+#print axioms QuiverMutation.mutationAcyclic_in_P

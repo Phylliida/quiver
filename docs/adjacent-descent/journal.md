@@ -808,3 +808,11 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - User: write a self-contained prover prompt to make the algorithm more practical (constants/exponents large). Gathering the pipeline structure + cost sources first.
 - Target chosen by user: explicit low-degree bound Õ(n^a L^b), a≤8, b≤2, whole procedure. Reading PROVER-PROMPT-RATIONAL.md for self-contained pipeline statements.
 - Writing docs/adjacent-descent/PROVER-PROMPT-PRACTICAL.md (goal Õ(n^8 L^2) bit ops, whole procedure; known pipeline + proved facts + barriers; self-contained).
+- User: results in prover-logs-14 (PRACTICAL prompt presumably). Reading.
+- prover-logs-14 (PRACTICAL prompt): two partial answers, both on barrier 5 (exponent m). Checked by hand:
+  (A2) ρ ≥ 1+1/1000 for wild (Perron vector + PSD-component gap ⇒ ν ≥ 2.001; deformation spr((rN+Nᵀ)/(r+1))
+  ⇒ Coxeter eigenvalue r* ≥ 1.001). (A1) log₂ρ ≥ 1/(18n²) general (Dobrowolski-style Vandermonde/Frobenius).
+  Both: adj(c−xI) = (−1)^{n−1} adj(Uᵀ+xU) U, coefficients ≤ H = n!(2(M+1))^n, Mahler ⇒ |P(ρ^{±1})| ∈
+  [H^{−2(n−1)}, H^n], endpoints ≤ H^{3n}, m ≤ 1+1502 n⌈log₂H⌉ = O(n²(L+log n)), c^m entries O(n²(L+log n)) bits.
+  Recording R15; updating PRACTICAL prompt (v2) with these as proved, barrier 5 removed.
+- UNIT helper DONE: decideUnitC sound/complete(CompSys)/cost ≤ PU = 64(n+2)^9(s+1) ≤ (n+s+3)^14. Verifying + hookup (DecideFinal: FADecider instance, K = 269).

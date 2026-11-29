@@ -760,3 +760,45 @@ Input: a symmetric GCM `A` (`B = 2I − A ≥ 0`) and `v ∈ ℤⁿ` with entrie
   * The constant `ε` makes the phase count `O(n(s+1))`.
 * **Status:** correct as checked. This removes the only exponential term in `decidePW`'s cost. The prover's own gap
   proofs use the ADE classification; ours does not.
+
+---
+
+# Round 15 (2026-11-29): `prover-logs/prover-logs-14.txt` (two partial answers to `PROVER-PROMPT-PRACTICAL.md`)
+
+Neither reaches `Õ(n⁸L²)`. Both remove barrier 5, the possibly exponential certificate exponent `m`.
+[checked by hand]
+
+## R15.1 A uniform spectral gap for wild quivers (answer 2)
+* **Claim.** For a connected acyclic wild `Q₀`, the Coxeter spectral radius satisfies `ρ ≥ 1 + 1/1000`.
+* **Step 1: adjacency gap.** The adjacency spectral radius `ν` of `D = N + Nᵀ` (companion `I − N`) is
+  `≥ 2 + 1/1000`.
+  * Otherwise, round the Perron vector to a positive integer `x` with `(Dx)_i < (2 + 1/1000)x_i` for every `i`.
+  * Then the PSD-component gap lemma makes the Cartan form PSD, contradicting wildness. Our version of the
+    gap, `UGPattern.pattern_lemma`, gives `ν ≥ 2 + 1/231`.
+* **Step 2: deformation.** Let `p(r) = spr((rN + Nᵀ)/(r+1))`.
+  * `p(1.001) ≥ ν/2.001 ≥ 1`, and `p(r) → spr(N) = 0` as `r → ∞`.
+  * At the crossing `r*`, Perron–Frobenius gives `det(r*U + Uᵀ) = 0`, so `r* ≥ 1.001` is a Coxeter eigenvalue.
+* Classification-free. It is the quantitative form of `WildPSD.isWild_of_bil_neg`; the true minimum is
+  Lehmer's number, about 1.176.
+
+## R15.2 A general Perron gap (answer 1)
+* **Claim.** `log₂ρ ≥ 1/(18n²)` for any simple, strictly dominant real root `ρ > 1` of a monic integer
+  polynomial of degree `n`.
+* **Vandermonde.** Use the roots `α_i` and `α_i^p`, for a prime `p ∈ [4d, 8d]`.
+  * Dominance gives `Q(ρ^p) = Q(ρ)`, and the two blocks are disjoint.
+  * The within-block discriminants are `≥ 1`.
+  * The cross-block product is `|N(F(ρ^p))| ≥ p^d`, since `F(ρ^p) ≡ F(ρ)^p ≡ 0 (mod p)`.
+* **Hadamard.** The Vandermonde determinant is `≤ (2d)^d ρ^{d(p+1)(2d−1)}`, which gives the claim.
+
+## R15.3 Endpoint, exponent and power bounds (both answers)
+* **Adjugate identity.** `adj(c − xI) = (−1)^{n−1} adj(Uᵀ + xU) U` (uses `det U = 1`). Entry coefficients and
+  `f = det(xU + Uᵀ)` have `ℓ₁`-norm `≤ H = n!(2(M+1))^n`.
+* **Value bounds (Mahler measure ≤ `‖f‖₁`).** A nonzero entry value at `ρ^{±1}` lies in
+  `[H^{−2(n−1)}, H^n]`, so the endpoints `−λ₋(e_k)/λ₊(e_k)` are `≤ H^{3n}`.
+* **Exponent.** The previous sample lies below a finite endpoint, so `(m−1)log₂ρ ≤ (3/2)n⌈log₂H⌉`. With R15.1:
+  `m ≤ 1 + 1502n⌈log₂H⌉ = O(n²(L + log n))`.
+* **Powers.** `Σ Z^k c^k = adj(U + ZUᵀ)U / det(I − Zc)` gives `|(c^k)_{ij}| ≤ H(K+n)^n ρ^m`, i.e.
+  `O(n²(L + log n))` bits. Computing `c^m` costs `Õ(n⁵L)` bit operations.
+
+**Still open** (both answers say so): the macro-step count, entry sizes in the changing basis, the cost of
+order selection, and the field degree of the grid.
