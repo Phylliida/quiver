@@ -682,3 +682,6 @@ journal before tool calls; commit only specific files.
   RawO; Exact.rawOracle; RawO.neg). Notes RAWO-LEAN-NOTES.md. I must not edit Accel*/Affine/* meanwhile.
 - Helper done: RawO refactor (Oracle extends RawO; all computable defs incl. affMacroF chain on RawO;
   Exact.rawOracle, RawO.neg; only unfueled affMacro chain still on Oracle). Build OK, scan 11561 constants std.
+- Commit d57e2bd (RawO). Started Opus helper on decidePW assembly (DecideWild.lean, notes DECIDEW-LEAN-NOTES.md):
+  soundness via checker, completeness for connected wild (select_stage + cert_stage), poly cost; τ computation and
+  capped doubling m-search inside. Remaining after: components reduction, UNIT branch (BGZ/Seven).
