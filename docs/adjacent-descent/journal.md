@@ -593,3 +593,23 @@ journal before tool calls; commit only specific files.
   * Then: cost bounds (`accelC` `≤ C(b+1)(m+1)²`, `reduceC`, oracle/affM costs via bit sizes); caps closed form;
     the outer algorithm (SELECT, grid, certificate stage, UNIT branch); the top-level theorem. Plan:
     `docs/lean-ug/POLY-BLUEPRINT.md`.
+
+## 2026-11-29 (post-compaction) — transport layer start
+- Resuming after compaction. Plan: (1) survey how `cartan B` is used in AccelImpl/AccelReduce/AccelLoop
+  (+ proofs) to decide the generic-pairing refactor shape; (2) check affine helper status.
+- Transport design: defs generic over pairing `A` (Q-frame proofs use `A := cartan B`); `accelC` takes a cap
+  predicate `cap` (algorithm: `capOK E` in its own frame); Q-frame `accel_impl` needs `cap Γ = true` on good run.
+  Equivariance needs no inverse of L: all primitives commute with Γ ↦ L∘Γ given `Lᵀ A L = A'`,
+  `ev φ' v = η ev φ (Lv)`, `cap' Γ = cap (L∘Γ)`, `affM (L∘Γ) = L∘affM' Γ`. Messaged helper: make its macro generic.
+- DONE: generic refactor (builds), `AccelTransport.lean` (`accelC_tr`, `reduceC_tr`, primitives; compiles).
+- NOW: `AccelInput.lean`: `Oracle.ofSpec`, `frame_of`, `accel_input_run` (input-frame loop returns T⁻¹Π_φ in
+  poly budget; cap hypothesis `capOK E (tr Linv Γ)` on good run). Then input-frame entry bound via Linv=±adj T.
+- DONE (builds, full lib): `AccelInput.lean`: `Oracle.ofSpec`, `frame_of`, `accel_input_run`, caps in input
+  coordinates (`inv_entry_le`, `coord_root_le`, `entry_bound_in`, `divOK_of_entries_in`, `hcap_in`),
+  `accel_input_good` (input-frame loop from normPos ψ e_a returns T⁻¹Π_φ in poly budget, cap E ≥ B·n!·max(1,B)ⁿ).
+  `Frame` renamed `FrameChange` (clash with AccelSteps). Axioms run in progress.
+- NEXT: commit; then psiF ↔ η φ_u∘T link (hψ for mkOracle's functional), then cost bounds.
+- GAP FOUND: reduceC/simBlock never check the cap between firings → entries (bit sizes) can blow up inside a
+  reduction on bad inputs (wrong s / non-acyclic). FIX in progress: `cap` param in simBlock/reduceC, checked
+  every step; specs get `hcapR` (cap at every PRun end), `reduce_correct` gets `hcapH` via new `PRun.height_le`
+  (heights only drop along partial runs, from Step.h' + pos). Waiting for axioms run before rebuilding oleans.

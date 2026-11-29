@@ -18,13 +18,13 @@ variable {n : ℕ}
 
 namespace Accel
 
-variable {B : Mat n} {φ : Fin n → ℝ} (O : Oracle φ)
+variable {B : Mat n} {φ : Fin n → ℝ} (O : Oracle φ) {cap : (Fin n → Vec n) → Bool}
 
 lemma val_tposC (S : Finset (Fin n)) (y : Fin n) (Γ : St B φ) :
-    (tposC O B S y Γ.1).val = true ↔ TPos B φ S y Γ := by
+    (tposC O (cartan B) S y Γ.1).val = true ↔ TPos B φ S y Γ := by
   unfold tposC
   simp only [Costed.val_bind]
-  by_cases hall : ∀ σ ∈ S, posR B Γ.1 y σ ≤ 0
+  by_cases hall : ∀ σ ∈ S, posR (cartan B) Γ.1 y σ ≤ 0
   · rw [if_pos hall]; simp only [Costed.val_pure, true_iff]; exact Or.inl hall
   · rw [if_neg hall, val_anyC, List.any_eq_true]
     simp only [List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq, Costed.val_bind,
@@ -37,12 +37,12 @@ lemma val_tposC (S : Finset (Fin n)) (y : Fin n) (Γ : St B φ) :
       · exact ⟨σ, ⟨h1, h2⟩, h3⟩
 
 lemma selC_some {T : Finset (Fin n)} {y : Fin n} {Γ : Fin n → Vec n} {σ : Fin n}
-    (h : selC B T y Γ = some σ) : σ ∈ T ∧ 0 < posR B Γ y σ := by
+    (h : selC (cartan B) T y Γ = some σ) : σ ∈ T ∧ 0 < posR (cartan B) Γ y σ := by
   have := List.find?_some h
   simpa using this
 
 lemma selC_none {T : Finset (Fin n)} {y : Fin n} {Γ : Fin n → Vec n}
-    (h : selC B T y Γ = none) : ∀ σ ∈ T, posR B Γ y σ ≤ 0 := by
+    (h : selC (cartan B) T y Γ = none) : ∀ σ ∈ T, posR (cartan B) Γ y σ ≤ 0 := by
   intro σ hσ
   have := List.find?_eq_none.1 h σ (List.mem_finRange σ)
   simp only [decide_eq_true_eq, not_and, not_lt] at this
@@ -50,8 +50,8 @@ lemma selC_none {T : Finset (Fin n)} {y : Fin n} {Γ : Fin n → Vec n}
 
 /-- A firing at a non-T-position with positive pairing is a valid firing. -/
 lemma fire_st (hB : IsSkew B) (hgen : Generic B φ) (Γ : St B φ) {S : Finset (Fin n)} {y σ : Fin n}
-    (hyS : y ∉ S) (hσ : σ ∈ S) (hT : ¬ TPos B φ S y Γ) (hp : 0 < posR B Γ.1 y σ) :
-    ∃ Γ' : St B φ, Γ'.1 = fireAt B Γ.1 y σ ∧ ∀ J : Finset (Fin n), σ ∈ J → Fire B φ J y Γ Γ' := by
+    (hyS : y ∉ S) (hσ : σ ∈ S) (hT : ¬ TPos B φ S y Γ) (hp : 0 < posR (cartan B) Γ.1 y σ) :
+    ∃ Γ' : St B φ, Γ'.1 = fireAt (cartan B) Γ.1 y σ ∧ ∀ J : Finset (Fin n), σ ∈ J → Fire B φ J y Γ Γ' := by
   have hσy : σ ≠ y := fun h => hyS (h ▸ hσ)
   have hh : (bil (cartan B) (Γ.1 y) (Γ.1 σ) : ℝ) * ev φ (Γ.1 σ) < ev φ (Γ.1 y) := by
     by_contra hc; push Not at hc
@@ -161,7 +161,7 @@ lemma PRun.sel_snoc (R : PRun S y Γ0) (Γ' : St B φ) (i : S) (P' : Finset S) (
 def SameS (Γ : St B φ) : Prop := ∀ σ ∈ S, Γ.1 σ = Γ0.1 σ
 
 lemma sameS_fireAt {Γ Γ' : St B φ} (hyS : y ∉ S) (h : SameS (S := S) (Γ0 := Γ0) Γ) {σ : Fin n}
-    (hfi : Γ'.1 = fireAt B Γ.1 y σ) : SameS (S := S) (Γ0 := Γ0) Γ' := by
+    (hfi : Γ'.1 = fireAt (cartan B) Γ.1 y σ) : SameS (S := S) (Γ0 := Γ0) Γ' := by
   intro τ hτ
   have hτy : τ ≠ y := fun e => hyS (e ▸ hτ)
   rw [hfi, fireAt, Function.update_of_ne hτy]; exact h τ hτ
@@ -182,7 +182,7 @@ lemma tpos_iff {Γ : St B φ} (h : SameS (S := S) (Γ0 := Γ0) Γ) (P : Finset S
 /-- **A legal firing is a step of the strategy**, given the bookkeeping of the set and the mode. -/
 lemma step_of_fire {Γ Γ' : St B φ} (hSc : IsCartanLike (cartan B)) (hyS : y ∉ S)
     (hsame : SameS (S := S) (Γ0 := Γ0) Γ) {σ : Fin n} (hσ : σ ∈ S) (hT : ¬ TPos B φ S y Γ)
-    (hp : 0 < posR B Γ.1 y σ) (hfi : Γ'.1 = fireAt B Γ.1 y σ) {P P' : Finset S} {m m' : Bool}
+    (hp : 0 < posR (cartan B) Γ.1 y σ) (hfi : Γ'.1 = fireAt (cartan B) Γ.1 y σ) {P P' : Finset S} {m m' : Bool}
     (hsel : UGStrategy.isSel (cfgOf Γ S y P m) →
       (UGStrategy.PSDon (gram Γ0 S) (insert ⟨σ, hσ⟩ P) → P' = insert ⟨σ, hσ⟩ P ∧ m' = true) ∧
       (¬ UGStrategy.PSDon (gram Γ0 S) (insert ⟨σ, hσ⟩ P) → P' = ∅ ∧ m' = false))
@@ -203,7 +203,7 @@ lemma step_of_fire {Γ Γ' : St B φ} (hSc : IsCartanLike (cartan B)) (hyS : y �
 
 /-- A block step: the mode is on and the fired node is positive in `P`, so the step is not a selection. -/
 lemma not_sel_of_block {Γ : St B φ} {P : Finset S} {σ : S} (hσ : σ ∈ P)
-    (hp : 0 < posR B Γ.1 y σ) : ¬ UGStrategy.isSel (cfgOf Γ S y P true) := by
+    (hp : 0 < posR (cartan B) Γ.1 y σ) : ¬ UGStrategy.isSel (cfgOf Γ S y P true) := by
   unfold UGStrategy.isSel; push Not; exact ⟨rfl, σ, hσ, hp⟩
 
 lemma mem_subtype_iff {P : Finset (Fin n)} {σ : Fin n} (hσ : σ ∈ S) :
@@ -214,8 +214,8 @@ lemma append_block (hSc : IsCartanLike (cartan B)) (hyS : y ∉ S) (P' : Finset 
     ∀ (L' : ℕ) (R : PRun S y Γ0) (G' : ℕ → St B φ) (σs : ℕ → Fin n),
       R.PP R.L = P'.subtype (· ∈ S) → R.mm R.L = true → SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
       G' 0 = R.G R.L →
-      (∀ t < L', ¬ TPos B φ S y (G' t) ∧ σs t ∈ P' ∧ 0 < posR B (G' t).1 y (σs t) ∧
-        (G' (t + 1)).1 = fireAt B (G' t).1 y (σs t)) →
+      (∀ t < L', ¬ TPos B φ S y (G' t) ∧ σs t ∈ P' ∧ 0 < posR (cartan B) (G' t).1 y (σs t) ∧
+        (G' (t + 1)).1 = fireAt (cartan B) (G' t).1 y (σs t)) →
       ∃ R' : PRun S y Γ0, R'.G R'.L = G' L' ∧ R'.PP R'.L = P'.subtype (· ∈ S) ∧ R'.mm R'.L = true ∧
         R'.sel = R.sel ∧ SameS (S := S) (Γ0 := Γ0) (R'.G R'.L) := by
   intro L'
@@ -241,19 +241,40 @@ lemma append_block (hSc : IsCartanLike (cartan B)) (hyS : y ∉ S) (P' : Finset 
     · simp only [PRun.snoc_L, PRun.snoc_G_end]
       exact sameS_fireAt hyS hsame1 hfi
 
+/-- Heights only drop along a partial run. -/
+lemma PRun.height_le (R : PRun S y Γ0) : ∀ t ≤ R.L, ∀ i, ev φ ((R.G t).1 i) ≤ ev φ (Γ0.1 i) := by
+  intro t
+  induction t with
+  | zero => intro _ i; rw [R.g0]
+  | succ t ih =>
+    intro ht i
+    have hst := R.step t (by omega)
+    have hfi := R.fire t (by omega)
+    by_cases hi : i = y
+    · rw [hi]
+      have hh := hst.h'
+      have hp := hst.pos
+      simp only [cfgOf] at hh hp
+      have hpos : 0 < hgt Γ0 S (R.jj t) := (Γ0.2.pos _).2
+      have hp' : (0 : ℝ) < (bil (cartan B) ((R.G t).1 y) ((R.G t).1 (R.jj t)) : ℝ) := by exact_mod_cast hp
+      have := ih (by omega) y
+      rw [hh]
+      nlinarith
+    · rw [hfi, Function.update_of_ne hi]; exact ih (by omega) i
+
 /-! ### The simulated block -/
 
 /-- **The simulated block extends the run** by block steps; when it reports completion, the end is a
 T-position or exhausts `P'`. -/
 lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : Finset (Fin n))
-    (hP'S : P' ⊆ S) :
+    (hP'S : P' ⊆ S) (hcapR : ∀ R : PRun S y Γ0, cap (R.G R.L).1 = true) :
     ∀ (fuel : ℕ) (R : PRun S y Γ0), R.PP R.L = P'.subtype (· ∈ S) → R.mm R.L = true →
       SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
-      ∃ R' : PRun S y Γ0, (R'.G R'.L).1 = (simBlock O B S P' y fuel (R.G R.L).1).val.1 ∧
+      ∃ R' : PRun S y Γ0, (R'.G R'.L).1 = (simBlock O (cartan B) cap S P' y fuel (R.G R.L).1).val.1 ∧
         R'.PP R'.L = P'.subtype (· ∈ S) ∧ R'.mm R'.L = true ∧ R'.sel = R.sel ∧
         SameS (S := S) (Γ0 := Γ0) (R'.G R'.L) ∧
-        ((simBlock O B S P' y fuel (R.G R.L).1).val.2 = true →
-          TPos B φ S y (R'.G R'.L) ∨ ∀ σ ∈ P', posR B (R'.G R'.L).1 y σ ≤ 0) := by
+        ((simBlock O (cartan B) cap S P' y fuel (R.G R.L).1).val.2 = true →
+          TPos B φ S y (R'.G R'.L) ∨ ∀ σ ∈ P', posR (cartan B) (R'.G R'.L).1 y σ ≤ 0) := by
   have hSc := isCartanLike_cartan hB
   intro fuel
   induction fuel with
@@ -262,18 +283,19 @@ lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : 
     exact ⟨R, rfl, hPP, hmm, rfl, hsame, fun h => by simp [simBlock] at h⟩
   | succ f ih =>
     intro R hPP hmm hsame
+    have hcR : (!cap (R.G R.L).1) = false := by simp [hcapR R]
     have htp := val_tposC O S y (R.G R.L)
     by_cases hT : TPos B φ S y (R.G R.L)
-    · have ht : (tposC O B S y (R.G R.L).1).val = true := htp.2 hT
+    · have ht : (tposC O (cartan B) S y (R.G R.L).1).val = true := htp.2 hT
       refine ⟨R, ?_, hPP, hmm, rfl, hsame, fun _ => Or.inl hT⟩
-      simp [simBlock, Costed.val_bind, ht]
-    · have ht : (tposC O B S y (R.G R.L).1).val = false := by
-        rcases h : (tposC O B S y (R.G R.L).1).val with _ | _
+      simp [simBlock, Costed.val_bind, ht, hcR]
+    · have ht : (tposC O (cartan B) S y (R.G R.L).1).val = false := by
+        rcases h : (tposC O (cartan B) S y (R.G R.L).1).val with _ | _
         · rfl
         · exact absurd (htp.1 h) hT
-      rcases hs : selC B P' y (R.G R.L).1 with _ | σ
+      rcases hs : selC (cartan B) P' y (R.G R.L).1 with _ | σ
       · refine ⟨R, ?_, hPP, hmm, rfl, hsame, fun _ => Or.inr (selC_none hs)⟩
-        simp [simBlock, Costed.val_bind, ht, hs]
+        simp [simBlock, Costed.val_bind, ht, hs, hcR]
       · obtain ⟨hσP, hp⟩ := selC_some hs
         have hσS := hP'S hσP
         obtain ⟨Γ', hΓ', -⟩ := fire_st hB hgen (R.G R.L) hyS hσS hT hp
@@ -286,9 +308,9 @@ lemma simBlock_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S) (P' : 
         have hR1G : R1.G R1.L = Γ' := by simp [hR1]
         obtain ⟨R', h1, h2, h3, h4, h5, h6⟩ := ih R1 (by simp [hR1, hPP]) (by simp [hR1])
           (by rw [hR1G]; exact sameS_fireAt hyS hsame hΓ')
-        have hval : (simBlock O B S P' y (f + 1) (R.G R.L).1).val =
-            (simBlock O B S P' y f (R1.G R1.L).1).val := by
-          simp only [simBlock, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false, hR1G, hΓ']
+        have hval : (simBlock O (cartan B) cap S P' y (f + 1) (R.G R.L).1).val =
+            (simBlock O (cartan B) cap S P' y f (R1.G R1.L).1).val := by
+          simp only [simBlock, hcR, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false, hR1G, hΓ']
         refine ⟨R', ?_, h2, h3, ?_, h5, ?_⟩
         · rw [hval]; exact h1
         · rw [h4, hR1, PRun.sel_snoc, if_neg hns]; rfl
@@ -303,9 +325,9 @@ def AffSpec (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → V
   ∀ (Γ : St B φ) (P : Finset (Fin n)), P ⊆ S → SameS (S := S) (Γ0 := Γ0) Γ →
     UGStrategy.PSDon (gram Γ0 S) (P.subtype (· ∈ S)) →
     ∃ (L : ℕ) (G : ℕ → St B φ) (σs : ℕ → Fin n), G 0 = Γ ∧ (G L).1 = (affM Γ.1 P).val ∧
-      (∀ t < L, ¬ TPos B φ S y (G t) ∧ σs t ∈ P ∧ 0 < posR B (G t).1 y (σs t) ∧
-        (G (t + 1)).1 = fireAt B (G t).1 y (σs t)) ∧
-      (TPos B φ S y (G L) ∨ ∀ σ ∈ P, posR B (G L).1 y σ ≤ 0)
+      (∀ t < L, ¬ TPos B φ S y (G t) ∧ σs t ∈ P ∧ 0 < posR (cartan B) (G t).1 y (σs t) ∧
+        (G (t + 1)).1 = fireAt (cartan B) (G t).1 y (σs t)) ∧
+      (TPos B φ S y (G L) ∨ ∀ σ ∈ P, posR (cartan B) (G L).1 y σ ≤ 0)
 
 lemma subtype_insert' {i : Fin n} (hi : i ∈ S) (P : Finset (Fin n)) :
     (insert i P).subtype (· ∈ S) = insert ⟨i, hi⟩ (P.subtype (· ∈ S)) := by
@@ -314,9 +336,9 @@ lemma subtype_insert' {i : Fin n} (hi : i ∈ S) (P : Finset (Fin n)) :
 
 lemma psd_iff (hA : UGFinite.GCM (gram Γ0 S)) {Γ : St B φ} (hsame : SameS (S := S) (Γ0 := Γ0) Γ)
     {i : Fin n} (hi : i ∈ S) (P : Finset (Fin n)) :
-    UGTest.psdTest (gramR B Γ.1 S) ((insert i P).subtype (· ∈ S)) = true ↔
+    UGTest.psdTest (gramR (cartan B) Γ.1 S) ((insert i P).subtype (· ∈ S)) = true ↔
       UGStrategy.PSDon (gram Γ0 S) (insert ⟨i, hi⟩ (P.subtype (· ∈ S))) := by
-  have hg : gramR B Γ.1 S = gram Γ0 S := by
+  have hg : gramR (cartan B) Γ.1 S = gram Γ0 S := by
     funext σ τ; simp only [gramR, gram, hsame σ σ.2, hsame τ τ.2]
   rw [hg, subtype_insert' hi]
   exact UGTest.psdTest_iff hA _
@@ -325,13 +347,14 @@ lemma psd_iff (hA : UGFinite.GCM (gram Γ0 S)) {Γ : St B φ} (hsame : SameS (S 
 selections. If it returns `(Γ', k')`, some run ends at the T-position `Γ'` with `k' − k` new selections. -/
 theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
     (hA : UGFinite.GCM (gram Γ0 S))
-    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM) :
+    (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM)
+    (hcapR : ∀ R : PRun S y Γ0, cap (R.G R.L).1 = true) :
     ∀ (b : ℕ) (R : PRun S y Γ0) (P : Finset (Fin n)) (k : ℕ), P ⊆ S →
       R.PP R.L = P.subtype (· ∈ S) → R.mm R.L = decide P.Nonempty →
       SameS (S := S) (Γ0 := Γ0) (R.G R.L) →
-      (TPos B φ S y (R.G R.L) ∨ ∀ σ ∈ P, posR B (R.G R.L).1 y σ ≤ 0) →
-      ((reduceC O B affM S y b P (R.G R.L).1 k).val = none → ∃ R' : PRun S y Γ0, R.sel + b ≤ R'.sel) ∧
-      (∀ Γ' k', (reduceC O B affM S y b P (R.G R.L).1 k).val = some (Γ', k') →
+      (TPos B φ S y (R.G R.L) ∨ ∀ σ ∈ P, posR (cartan B) (R.G R.L).1 y σ ≤ 0) →
+      ((reduceC O (cartan B) affM cap S y b P (R.G R.L).1 k).val = none → ∃ R' : PRun S y Γ0, R.sel + b ≤ R'.sel) ∧
+      (∀ Γ' k', (reduceC O (cartan B) affM cap S y b P (R.G R.L).1 k).val = some (Γ', k') →
         ∃ R' : PRun S y Γ0, (R'.G R'.L).1 = Γ' ∧ TPos B φ S y (R'.G R'.L) ∧ R'.sel + k = R.sel + k') := by
   have hSc := isCartanLike_cartan hB
   intro b
@@ -341,23 +364,24 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
     exact ⟨fun _ => ⟨R, by simp⟩, fun Γ' k' h => by simp [reduceC] at h⟩
   | succ b ih =>
     intro R P k hPS hPP hmm hsame hend
+    have hcR : (!cap (R.G R.L).1) = false := by simp [hcapR R]
     have htp := val_tposC O S y (R.G R.L)
     by_cases hT : TPos B φ S y (R.G R.L)
-    · have ht : (tposC O B S y (R.G R.L).1).val = true := htp.2 hT
-      have hval : (reduceC O B affM S y (b + 1) P (R.G R.L).1 k).val = some ((R.G R.L).1, k) := by
-        simp [reduceC, Costed.val_bind, ht]
+    · have ht : (tposC O (cartan B) S y (R.G R.L).1).val = true := htp.2 hT
+      have hval : (reduceC O (cartan B) affM cap S y (b + 1) P (R.G R.L).1 k).val = some ((R.G R.L).1, k) := by
+        simp [reduceC, Costed.val_bind, ht, hcR]
       rw [hval]
       refine ⟨fun h => by simp at h, fun Γ' k' h => ?_⟩
       simp only [Option.some.injEq, Prod.mk.injEq] at h
       obtain ⟨rfl, rfl⟩ := h
       exact ⟨R, rfl, hT, rfl⟩
-    have ht : (tposC O B S y (R.G R.L).1).val = false := by
-      rcases h : (tposC O B S y (R.G R.L).1).val with _ | _
+    have ht : (tposC O (cartan B) S y (R.G R.L).1).val = false := by
+      rcases h : (tposC O (cartan B) S y (R.G R.L).1).val with _ | _
       · rfl
       · exact absurd (htp.1 h) hT
     have hexh := hend.resolve_left hT
     -- the selection
-    rcases hs : selC B S y (R.G R.L).1 with _ | i
+    rcases hs : selC (cartan B) S y (R.G R.L).1 with _ | i
     · exact absurd (Or.inl (selC_none hs)) hT
     obtain ⟨hiS, hp⟩ := selC_some hs
     obtain ⟨Γ1, hΓ1, -⟩ := fire_st hB hgen (R.G R.L) hyS hiS hT hp
@@ -368,7 +392,7 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
       rw [hPP, Finset.mem_subtype] at hj'
       exact absurd (hexh j hj') (not_le.2 hjp)
     have hsame1 : SameS (S := S) (Γ0 := Γ0) Γ1 := sameS_fireAt hyS hsame hΓ1
-    by_cases hpsd : UGTest.psdTest (gramR B (R.G R.L).1 S) ((insert i P).subtype (· ∈ S)) = true
+    by_cases hpsd : UGTest.psdTest (gramR (cartan B) (R.G R.L).1 S) ((insert i P).subtype (· ∈ S)) = true
     · -- selection into a PSD set, then the block
       have hpsd' := (psd_iff hA hsame hiS P).1 hpsd
       have hst := step_of_fire hSc hyS hsame hiS hT hp hΓ1 (P := R.PP R.L)
@@ -381,15 +405,15 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
         simp [hR1, hPP, subtype_insert' hiS]
       have hR1sel : R1.sel = R.sel + 1 := by rw [hR1, PRun.sel_snoc, if_pos hsel]
       have hP'S : insert i P ⊆ S := Finset.insert_subset hiS hPS
-      obtain ⟨R2, h21, h22, h23, h24, h25, h26⟩ := simBlock_spec O hB hgen hyS (insert i P) hP'S
+      obtain ⟨R2, h21, h22, h23, h24, h25, h26⟩ := simBlock_spec O hB hgen hyS (insert i P) hP'S hcapR
         ((S.card + 1) ^ 3 + 1) R1 hR1P (by simp [hR1]) (by rw [hR1G]; exact hsame1)
-      set r := (simBlock O B S (insert i P) y ((S.card + 1) ^ 3 + 1) (R1.G R1.L).1).val with hr
+      set r := (simBlock O (cartan B) cap S (insert i P) y ((S.card + 1) ^ 3 + 1) (R1.G R1.L).1).val with hr
       -- the end of the block (simulated, or finished by the affine macro)
       obtain ⟨R3, hG3, hP3, hm3, hsel3, hsame3, hend3⟩ : ∃ R3 : PRun S y Γ0,
           (R3.G R3.L).1 = (if r.2 then (pure r.1 : Costed (Fin n → Vec n)) else affM r.1 (insert i P)).val ∧
           R3.PP R3.L = (insert i P).subtype (· ∈ S) ∧ R3.mm R3.L = true ∧ R3.sel = R2.sel ∧
           SameS (S := S) (Γ0 := Γ0) (R3.G R3.L) ∧
-          (TPos B φ S y (R3.G R3.L) ∨ ∀ σ ∈ insert i P, posR B (R3.G R3.L).1 y σ ≤ 0) := by
+          (TPos B φ S y (R3.G R3.L) ∨ ∀ σ ∈ insert i P, posR (cartan B) (R3.G R3.L).1 y σ ≤ 0) := by
         by_cases hfin : r.2 = true
         · refine ⟨R2, ?_, h22, h23, rfl, h25, h26 hfin⟩
           rw [if_pos hfin]; exact h21
@@ -401,14 +425,14 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
           refine ⟨R3, ?_, h32, h33, h34, h35, ?_⟩
           · rw [if_neg hfin, h31, hGL', h21]
           · rw [h31]; exact hendA
-      have hr' : r = (simBlock O B S (insert i P) y ((S.card + 1) ^ 3 + 1)
-          (fireAt B (R.G R.L).1 y i)).val := by rw [hr, hR1G, hΓ1]
-      have hval : (reduceC O B affM S y (b + 1) P (R.G R.L).1 k).val =
-          (reduceC O B affM S y b (insert i P) (R3.G R3.L).1 (k + 1)).val := by
+      have hr' : r = (simBlock O (cartan B) cap S (insert i P) y ((S.card + 1) ^ 3 + 1)
+          (fireAt (cartan B) (R.G R.L).1 y i)).val := by rw [hr, hR1G, hΓ1]
+      have hval : (reduceC O (cartan B) affM cap S y (b + 1) P (R.G R.L).1 k).val =
+          (reduceC O (cartan B) affM cap S y b (insert i P) (R3.G R3.L).1 (k + 1)).val := by
         rw [hG3, hr']
-        simp only [reduceC, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false, if_pos hpsd]
-        by_cases hc : (simBlock O B S (insert i P) y ((S.card + 1) ^ 3 + 1)
-            (fireAt B (R.G R.L).1 y i)).val.2 = true
+        simp only [reduceC, hcR, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false, if_pos hpsd]
+        by_cases hc : (simBlock O (cartan B) cap S (insert i P) y ((S.card + 1) ^ 3 + 1)
+            (fireAt (cartan B) (R.G R.L).1 y i)).val.2 = true
         · simp [hc, Costed.val_bind]
         · simp [hc, Costed.val_bind]
       obtain ⟨hnone, hsome⟩ := ih R3 (insert i P) (k + 1) hP'S hP3
@@ -429,9 +453,9 @@ theorem reduce_spec (hB : IsSkew B) (hgen : Generic B φ) (hyS : y ∉ S)
       set R1 := R.snoc Γ1 ⟨i, hiS⟩ ∅ false hst hΓ1 with hR1
       have hR1G : R1.G R1.L = Γ1 := by simp [hR1]
       have hR1sel : R1.sel = R.sel + 1 := by rw [hR1, PRun.sel_snoc, if_pos hsel]
-      have hval : (reduceC O B affM S y (b + 1) P (R.G R.L).1 k).val =
-          (reduceC O B affM S y b ∅ (R1.G R1.L).1 (k + 1)).val := by
-        simp only [reduceC, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false]
+      have hval : (reduceC O (cartan B) affM cap S y (b + 1) P (R.G R.L).1 k).val =
+          (reduceC O (cartan B) affM cap S y b ∅ (R1.G R1.L).1 (k + 1)).val := by
+        simp only [reduceC, hcR, Costed.val_bind, ht, hs, Bool.false_eq_true, if_false]
         rw [if_neg hpsd, hR1G, hΓ1]
       obtain ⟨hnone, hsome⟩ := ih R1 ∅ (k + 1) (Finset.empty_subset _)
         (by simp only [hR1, PRun.snoc_L, PRun.snoc_PP_end]; ext x; simp [Finset.mem_subtype])
@@ -467,28 +491,30 @@ theorem reduce_correct (hB : IsSkew B) (hgen : Generic B φ) {hmin : ℝ} (hm : 
     (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (hyS : y ∉ S)
     (hS : ∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0)
     (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (hAff : AffSpec S y Γ0 affM)
+    (hcapH : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ ev φ (Γ0.1 i)) → cap Γ.1 = true)
     {Bn : ℕ} (hBn : ev φ (Γ0.1 y) ≤ hmin * Bn) {b : ℕ} (hb : ubd S.card Bn < b) :
-    ∃ (Γ' : St B φ) (k : ℕ), (reduceC O B affM S y b ∅ Γ0.1 0).val = some (Γ'.1, k) ∧
+    ∃ (Γ' : St B φ) (k : ℕ), (reduceC O (cartan B) affM cap S y b ∅ Γ0.1 0).val = some (Γ'.1, k) ∧
       Steps (MacroUG S y) k Γ0 Γ' ∧ TPos B φ S y Γ' ∧ k ≤ ubd S.card Bn := by
   have hSc := isCartanLike_cartan hB
   obtain ⟨b, rfl⟩ : ∃ b', b = b' + 1 := ⟨b - 1, by omega⟩
   rcases S.eq_empty_or_nonempty with hSe | ⟨s0, hs0⟩
   · subst hSe
     have hT : TPos B φ ∅ y Γ0 := Or.inl fun σ hσ => absurd hσ (Finset.notMem_empty σ)
-    have ht : (tposC O B ∅ y Γ0.1).val = true := (val_tposC O ∅ y Γ0).2 hT
+    have ht : (tposC O (cartan B) ∅ y Γ0.1).val = true := (val_tposC O ∅ y Γ0).2 hT
     refine ⟨Γ0, 0, ?_, .zero _, hT, Nat.zero_le _⟩
-    simp [reduceC, Costed.val_bind, ht]
+    simp [reduceC, Costed.val_bind, ht, hcapH Γ0 fun _ => le_rfl]
   have hA : UGFinite.GCM (gram Γ0 S) :=
     ⟨fun σ => (Γ0.2.pos σ).1.bil_self hSc,
      fun σ τ hστ => hS σ σ.2 τ τ.2 (fun h => hστ (Subtype.ext h)),
      fun σ τ => bil_comm hSc _ _⟩
   set R0 : PRun S y Γ0 := PRun.nil ⟨s0, hs0⟩ with hR0
   have hR0L : R0.G R0.L = Γ0 := rfl
-  obtain ⟨hnone, hsome⟩ := reduce_spec O hB hgen hyS hA affM hAff (b + 1) R0 ∅ 0
+  have hcapR : ∀ R : PRun S y Γ0, cap (R.G R.L).1 = true := fun R => hcapH _ (R.height_le R.L le_rfl)
+  obtain ⟨hnone, hsome⟩ := reduce_spec O hB hgen hyS hA affM hAff hcapR (b + 1) R0 ∅ 0
     (Finset.empty_subset _) (by ext x; simp [hR0, PRun.nil, Finset.mem_subtype]) (by simp [hR0, PRun.nil])
     (fun σ _ => rfl) (Or.inr fun σ hσ => absurd hσ (Finset.notMem_empty σ))
   rw [hR0L] at hnone hsome
-  rcases hres : (reduceC O B affM S y (b + 1) ∅ Γ0.1 0).val with _ | ⟨Γ', k⟩
+  rcases hres : (reduceC O (cartan B) affM cap S y (b + 1) ∅ Γ0.1 0).val with _ | ⟨Γ', k⟩
   · obtain ⟨R', hR'⟩ := hnone hres
     have := PRun.sel_le hB hm hmle hA hBn R'
     rw [hR0, PRun.sel_nil] at hR'

@@ -152,3 +152,19 @@ Done so far: `UGRel.ug_rel` (UG for every legal run) and `AccelRel.red_rel` (any
   * `mkOracle`: an `Accel.Oracle (psiF Bs r q j t)`, with costs `signCost`.
   * Still to connect: `psiF` equals `s λ₊ + s⁻¹ λ₋` with `λ±` adjugate rows (left eigenvectors), and through
     `L` it is `η φ_u` (proportionality to `ℓ±∘L`). That connection is part of the transport layer.
+* **Transport layer done (2026-11-29, standard axioms).**
+  * The computable defs are generic over the pairing `A`: `macroNewC O A`, `thickC O A`, `posR A`, `fireAt A`,
+    `tposC O A`, `reduceC O A`, `accelC O A affM cap E Ub`. The cap test `cap` is a parameter; the algorithm uses
+    `capOK E` in its own frame. The Q-frame proofs instantiate `A := cartan B`.
+  * `AccelTransport.lean`: `FrameChange A A' T φ ψ η` (`Tᵀ A T = A'`, `ψ = η φ∘T`, `η > 0`). Every primitive commutes
+    with `Γ ↦ T∘Γ`, and so does the loop: `accelC_tr`. This needs `cap (T∘Γ) = cap' Γ` and
+    `affM (T∘Γ) = T∘affM' Γ`, but no inverse of `T`.
+  * `AccelInput.lean`:
+    * `accel_input_run`: the input-frame loop follows `accel_impl_poly`.
+    * `hcap_in`: the entry cap in input coordinates, through the chamber basis `T⁻¹w₀ = ±adj(w₀⁻¹T)`.
+    * `accel_input_good`: at a good `u`, the input-frame loop `accelC O' (U+Uᵀ) affM' (capOK E) E Ub` from
+      `normPos ψ e_a` returns `T⁻¹Π_φ` within `n log₂B + n(ubd(n,B)+1)(n log₂B+1)` charged steps, for
+      `E ≥ B·n!·max(1,B)ⁿ`.
+  * Still open in this layer:
+    * the affine macro must be generic over `A` and come with its equivariance lemma (`haff`);
+    * `hψ` for `mkOracle`'s functional `psiF`.

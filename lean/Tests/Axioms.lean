@@ -166,6 +166,10 @@ open QuiverMutation
 #print axioms QuiverMutation.Accel.accel_run_poly
 #print axioms QuiverMutation.Accel.accel_poly'
 #print axioms QuiverMutation.Accel.accel_at_good'
+#print axioms QuiverMutation.Accel.accelC_tr
+#print axioms QuiverMutation.Accel.accel_input_run
+#print axioms QuiverMutation.Accel.hcap_in
+#print axioms QuiverMutation.Accel.accel_input_good
 
 open Lean Elab Command in
 /-- No `axiom` declaration in a `QuiverMutation.*` module, and only Lean's standard axioms are

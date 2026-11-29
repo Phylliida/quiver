@@ -29,7 +29,7 @@ def DivOK (E : ℕ) (Γ : Fin n → Vec n) : Prop :=
 open Classical in
 lemma val_thickPairC {E : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n} (hdiv : DivOK B φ E Γ)
     (p : Fin n × Fin n) :
-    (thickPairC O B E I Γ p).val = true ↔
+    (thickPairC O (cartan B) E I Γ p).val = true ↔
       p.1 ∈ I ∧ p.2 ∈ I ∧ PosPair B φ Γ p.1 p.2 ∧ IsThick B φ (Γ p.1) (Γ p.2) := by
   unfold thickPairC
   by_cases hc : p.1 ∈ I ∧ p.2 ∈ I ∧ p.1 ≠ p.2 ∧ 0 < bil (cartan B) (Γ p.1) (Γ p.2)
@@ -49,12 +49,12 @@ lemma val_thickPairC {E : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n} (hdiv
     exact hc ⟨h1, h2, h3, h4⟩
 
 lemma findThickC_some {E : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n} (hdiv : DivOK B φ E Γ)
-    {i j : Fin n} (h : (findThickC O B E I Γ).val = some (i, j)) :
+    {i j : Fin n} (h : (findThickC O (cartan B) E I Γ).val = some (i, j)) :
     i ∈ I ∧ j ∈ I ∧ PosPair B φ Γ i j ∧ IsThick B φ (Γ i) (Γ j) :=
   (val_thickPairC O hdiv (i, j)).1 (findC_some _ _ h).2
 
 lemma findThickC_none {E : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n} (hdiv : DivOK B φ E Γ)
-    (h : (findThickC O B E I Γ).val = none) :
+    (h : (findThickC O (cartan B) E I Γ).val = none) :
     ¬ ∃ i ∈ I, ∃ j ∈ I, PosPair B φ Γ i j ∧ IsThick B φ (Γ i) (Γ j) := by
   rintro ⟨i, hi, j, hj, hp, ht⟩
   have := findC_none _ _ h (i, j) (mem_allPairs _)
@@ -223,38 +223,39 @@ lemma msteps_strict {hmin : ℝ} (hm : 0 < hmin) (hmle : ∀ β ∈ PosSys B φ,
 
 section Unfold
 
-variable (B) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (E Ub : ℕ)
+variable (B) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+  (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ)
 
 /-- The value of the loop, forgetting the bound on the remaining budget. -/
 def accelV (budget : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Option ((Fin n → Vec n) × ℕ) :=
-  (accelC O B affM E Ub budget I Γ).val.map Subtype.val
+  (accelC O (cartan B) affM cap E Ub budget I Γ).val.map Subtype.val
 
 lemma accelV_done {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
     (h : ¬ ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j)) :
-    accelV B O affM E Ub budget I Γ = some (Γ, budget) := by
+    accelV B O affM cap E Ub budget I Γ = some (Γ, budget) := by
   unfold accelV; rw [accelC.eq_1, if_pos h]; rfl
 
 lemma accelV_thick {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
     (hpos : ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j)) (hb : budget ≠ 0)
-    (hcap : capOK E Γ = true) {i j : Fin n} (hth : (findThickC O B E I Γ).val = some (i, j)) :
-    accelV B O affM E Ub budget I Γ = accelV B O affM E Ub (budget - 1) I
-      (Function.update (Function.update Γ i (macroNewC O B E (Γ i) (Γ j)).val.1) j
-        (macroNewC O B E (Γ i) (Γ j)).val.2) := by
+    (hcap : cap Γ = true) {i j : Fin n} (hth : (findThickC O (cartan B) E I Γ).val = some (i, j)) :
+    accelV B O affM cap E Ub budget I Γ = accelV B O affM cap E Ub (budget - 1) I
+      (Function.update (Function.update Γ i (macroNewC O (cartan B) E (Γ i) (Γ j)).val.1) j
+        (macroNewC O (cartan B) E (Γ i) (Γ j)).val.2) := by
   unfold accelV
   rw [accelC.eq_1, if_neg (not_not.2 hpos), dif_neg hb, if_neg (by simp [hcap])]
   simp only [Costed.val_bind, hth, Costed.val_pure, Option.map_map]; rfl
 
 lemma accelV_episode {budget : ℕ} {I : Finset (Fin n)} {Γ : Fin n → Vec n}
     (hpos : ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j)) (hb : budget ≠ 0)
-    (hcap : capOK E Γ = true) (hth : (findThickC O B E I Γ).val = none) {y : Fin n}
+    (hcap : cap Γ = true) (hth : (findThickC O (cartan B) E I Γ).val = none) {y : Fin n}
     (hy : (topC O I Γ).val = some y) (hyI : y ∈ I) {Γ1 Γ2 : Fin n → Vec n} {b1 k : ℕ}
-    (h1 : accelV B O affM E Ub budget (I.erase y) Γ = some (Γ1, b1))
-    (h2 : (reduceC O B affM (I.erase y) y (Ub + 1) ∅ Γ1 0).val = some (Γ2, k)) (hk : k + 1 ≤ b1) :
-    accelV B O affM E Ub budget I Γ = accelV B O affM E Ub (b1 - k - 1) I Γ2 := by
+    (h1 : accelV B O affM cap E Ub budget (I.erase y) Γ = some (Γ1, b1))
+    (h2 : (reduceC O (cartan B) affM cap (I.erase y) y (Ub + 1) ∅ Γ1 0).val = some (Γ2, k)) (hk : k + 1 ≤ b1) :
+    accelV B O affM cap E Ub budget I Γ = accelV B O affM cap E Ub (b1 - k - 1) I Γ2 := by
   unfold accelV at h1 ⊢
   rw [accelC.eq_1, if_neg (not_not.2 hpos), dif_neg hb, if_neg (by simp [hcap])]
   simp only [Costed.val_bind, hth, hy, dif_pos hyI]
-  rcases hr1 : (accelC O B affM E Ub budget (I.erase y) Γ).val with _ | ⟨⟨Γ1', b1'⟩, hb1'⟩
+  rcases hr1 : (accelC O (cartan B) affM cap E Ub budget (I.erase y) Γ).val with _ | ⟨⟨Γ1', b1'⟩, hb1'⟩
   · rw [hr1] at h1; simp at h1
   · rw [hr1] at h1
     simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at h1
@@ -270,8 +271,9 @@ section Impl
 variable {B : Mat n} (hB : IsSkew B) {φ : Fin n → ℝ} (hgen : Generic B φ) {w0 : Mat n}
   (hw0 : IsW (cartan B) w0) (hP : PosSys B φ = WPos B w0) {hmin : ℝ} (hm : 0 < hmin)
   (hmle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β) (H0 : ℝ) {Bn : ℕ} (hBn : H0 ≤ hmin * Bn)
-  (O : Oracle φ) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (E Ub : ℕ)
-  (hcap : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ H0) → capOK E Γ.1 = true ∧ DivOK B φ E Γ.1)
+  (O : Oracle φ) (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+  (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ)
+  (hcap : ∀ Γ : St B φ, (∀ i, ev φ (Γ.1 i) ≤ H0) → cap Γ.1 = true ∧ DivOK B φ E Γ.1)
   (hAff : ∀ (Γ0 : St B φ) (S : Finset (Fin n)) (y : Fin n), y ∉ S →
     (∀ σ ∈ S, ∀ τ ∈ S, σ ≠ τ → bil (cartan B) (Γ0.1 σ) (Γ0.1 τ) ≤ 0) → (∀ i, ev φ (Γ0.1 i) ≤ H0) →
     AffSpec S y Γ0 affM)
@@ -287,7 +289,7 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
       ∃ (Γ' : St B φ) (c t d : ℕ) (s : Bool),
         Call (sysUG2 B φ) (fun r => ubd r Bn + 1) I Γ Γ' c t d s ∧
         (Γ' = Γ ∨ meas H0 hF Γ' < meas H0 hF Γ) ∧
-        ∀ budget, c ≤ budget → accelV B O affM E Ub budget I Γ.1 = some (Γ'.1, budget - c) := by
+        ∀ budget, c ≤ budget → accelV B O affM cap E Ub budget I Γ.1 = some (Γ'.1, budget - c) := by
   have hS := isCartanLike_cartan hB
   intro I
   induction hI : I.card using Nat.strong_induction_on generalizing I with
@@ -300,8 +302,8 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
   by_cases hpos : (sys B φ).pos I Γ
   swap
   · exact ⟨Γ, 0, 0, 0, false, .done hpos, Or.inl rfl, fun budget _ => by
-      rw [accelV_done B O affM E Ub hpos]; simp⟩
-  rcases hth : (findThickC O B E I Γ.1).val with _ | ⟨i, j⟩
+      rw [accelV_done B O affM cap E Ub hpos]; simp⟩
+  rcases hth : (findThickC O (cartan B) E I Γ.1).val with _ | ⟨i, j⟩
   swap
   · -- a thick macro-move, at the pair found by the search
     obtain ⟨hi, hj, hpp, ht⟩ := findThickC_some O hdiv hth
@@ -309,7 +311,7 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
     have hpp' := hpp
     obtain ⟨hij, hα, hlt⟩ := hpp
     have hd : 0 < ev φ (Γ.1 j - Γ.1 i) := by rw [ev_sub']; linarith
-    have hmn : (macroNewC O B E (Γ.1 i) (Γ.1 j)).val = macroNew B φ (Γ.1 i) (Γ.1 j) :=
+    have hmn : (macroNewC O (cartan B) E (Γ.1 i) (Γ.1 j)).val = macroNew B φ (Γ.1 i) (Γ.1 j) :=
       val_macroNewC O B E hd (hdiv i j hpp')
     have hne : Γ.1 i ≠ Γ.1 j := ne_of_unimod Γ.2.unimod hij
     have hα' : 0 < bil (cartan B) (Γ.1 j) (Γ.1 i) := by rw [bil_comm hS]; exact hα
@@ -347,7 +349,7 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
     obtain ⟨c', hrun'⟩ := call_map2 hrun
     refine ⟨Γ', c + 1, t + 1, d, false, .thick hthick hrun, Or.inr ?_, fun budget hb => ?_⟩
     · exact lt_of_le_of_lt (meas_le H0 hF (call_frame hB hgen hw0 hP hrun').2) (hN ▸ hlt1)
-    · rw [accelV_thick B O affM E Ub hpos (by omega) hcapΓ hth, hmn, ← hi1, ← hj1]
+    · rw [accelV_thick B O affM cap E Ub hpos (by omega) hcapΓ hth, hmn, ← hi1, ← hj1]
       have hΓ1 : Function.update (Function.update Γ.1 i (Γ1.1 i)) j (Γ1.1 j) = Γ1.1 := by
         rw [hi1, hj1]
       rw [hΓ1, himpl (budget - 1) (by omega)]
@@ -373,7 +375,8 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
       have := Finset.card_le_univ I
       rw [Finset.card_erase_of_mem hy]; simp at this; omega
     obtain ⟨Γ2, kr, hres, hks, hT, hkr⟩ := reduce_correct O hB hgen hm hmle hyS hSnp affM
-      (hAff Γ1 (I.erase y) y hyS hSnp hH1) ((hH1 y).trans hBn)
+      (hAff Γ1 (I.erase y) y hyS hSnp hH1) (fun Γ' hΓ' => (hcap Γ' fun k => (hΓ' k).trans (hH1 k)).1)
+      ((hH1 y).trans hBn)
       (b := Ub + 1) (by have := hUb _ hcardS; omega)
     have hred : (sysUG2 B φ).red (I.erase y) y Γ1 Γ2 (kr + 1) := ⟨kr, rfl, hks, hT⟩
     have hkk : kr + 1 ≤ ubd (I.card - 1) Bn + 1 := by
@@ -437,7 +440,7 @@ theorem accel_impl (hF : {v | v ∈ PosSys B φ ∧ ev φ v ≤ H0}.Finite) :
       .episode hpos hnth htop hy hcard hsub hred hkk hrest, Or.inr ?_, fun budget hb => ?_⟩
     · exact lt_of_le_of_lt (meas_le H0 hF (call_frame hB hgen hw0 hP hrest').2) (hN ▸ hprog2)
     · have h1 := himpl1 budget (by omega)
-      rw [accelV_episode B O affM E Ub hpos (by omega) hcapΓ hth hyv hy h1 hres (by omega),
+      rw [accelV_episode B O affM cap E Ub hpos (by omega) hcapΓ hth hyv hy h1 hres (by omega),
         himpl2 _ (by omega)]
       congr 2; omega
 
@@ -447,8 +450,8 @@ loop with any budget `≥ c` returns the simple system `Π_φ`, where
 theorem accel_impl_poly (Γ : St B φ) (hH : ∀ i, ev φ (Γ.1 i) ≤ H0) :
     ∃ (Γ' : St B φ) (c : ℕ), (∃ π : Equiv.Perm (Fin n), ∀ i, Γ'.1 i = w0 *ᵥ simple (π i)) ∧
       (c : ℝ) ≤ n * L hmin H0 + usum (fun r => ubd r Bn + 1) n * (n * L hmin H0 + 1) ∧
-      ∀ budget, c ≤ budget → accelV B O affM E Ub budget Finset.univ Γ.1 = some (Γ'.1, budget - c) := by
-  obtain ⟨Γ', c, t, d, s, hcall, -, himpl⟩ := accel_impl hB hgen hw0 hP hm hmle H0 hBn O affM E Ub
+      ∀ budget, c ≤ budget → accelV B O affM cap E Ub budget Finset.univ Γ.1 = some (Γ'.1, budget - c) := by
+  obtain ⟨Γ', c, t, d, s, hcall, -, himpl⟩ := accel_impl hB hgen hw0 hP hm hmle H0 hBn O affM cap E Ub
     hcap hAff hUb (finite_low hw0 hP H0) Finset.univ Γ hH
   obtain ⟨c', hsys⟩ := call_map2 hcall
   refine ⟨Γ', c, accel_end hB hw0 hP hsys, ?_, himpl⟩

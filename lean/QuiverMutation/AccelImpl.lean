@@ -135,9 +135,9 @@ lemma val_divKC (E : ℕ) {x y : Vec n} (hd : 0 < ev φ (y - x))
 /-! ### The macro-move and the thick test -/
 
 /-- The macro-move of a positive pair `(x, y)`. -/
-def macroNewC (B : Mat n) (E : ℕ) (x y : Vec n) : Costed (Vec n × Vec n) := do
+def macroNewC (A : Mat n) (E : ℕ) (x y : Vec n) : Costed (Vec n × Vec n) := do
   tick (2 * n * n)
-  let α := bil (cartan B) y x
+  let α := bil A y x
   let s ← O.lin ((2 : ℤ) • x - y)
   if α = 2 ∧ s = SignType.pos then do
     let k ← divKC O E x y
@@ -151,7 +151,7 @@ def macroNewC (B : Mat n) (E : ℕ) (x y : Vec n) : Costed (Vec n × Vec n) := d
 /-- **The macro-move is exact** when the Euclidean quotient lies in `[0, 2E+1]`. -/
 lemma val_macroNewC (B : Mat n) (E : ℕ) {x y : Vec n} (hd : 0 < ev φ (y - x))
     (hk : bil (cartan B) y x = 2 ∧ ev φ y < 2 * ev φ x → 0 ≤ divK φ x y ∧ divK φ x y ≤ 2 * E + 1) :
-    (macroNewC O B E x y).val = macroNew B φ x y := by
+    (macroNewC O (cartan B) E x y).val = macroNew B φ x y := by
   have hs : (O.lin ((2 : ℤ) • x - y)).val = SignType.pos ↔ ev φ y < 2 * ev φ x := by
     rw [O.lin_spec, sign_eq_pos_iff', ev_sub', ev_smul]; push_cast; constructor <;> intro h <;> linarith
   unfold macroNewC macroNew
@@ -169,15 +169,15 @@ lemma val_macroNewC (B : Mat n) (E : ℕ) {x y : Vec n} (hd : 0 < ev φ (y - x))
     simp only [Costed.val_bind, Costed.val_pure, val_normPosC]
 
 /-- The thick test. -/
-def thickC (B : Mat n) (E : ℕ) (x y : Vec n) : Costed Bool := do
-  let p ← macroNewC O B E x y
+def thickC (A : Mat n) (E : ℕ) (x y : Vec n) : Costed Bool := do
+  let p ← macroNewC O A E x y
   let s ← O.quad x y p.1 p.2
   pure (decide (s ≠ SignType.neg))
 
 open Classical in
 lemma val_thickC (B : Mat n) (E : ℕ) {x y : Vec n} (hd : 0 < ev φ (y - x))
     (hk : bil (cartan B) y x = 2 ∧ ev φ y < 2 * ev φ x → 0 ≤ divK φ x y ∧ divK φ x y ≤ 2 * E + 1) :
-    (thickC O B E x y).val = decide (IsThick B φ x y) := by
+    (thickC O (cartan B) E x y).val = decide (IsThick B φ x y) := by
   unfold thickC IsThick
   simp only [Costed.val_bind, Costed.val_pure, O.quad_spec, val_macroNewC O B E hd hk, ne_eq,
     sign_eq_neg_iff', not_lt]

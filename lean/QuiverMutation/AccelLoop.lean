@@ -6,7 +6,7 @@ import QuiverMutation.AccelReduceProof
 `accelC` runs ACCEL-R on the index set `I` with a budget. A thick macro-move costs `1`, and an episode whose
 reduction uses `k` PSD macros costs `k + 1`. It stops with `none` when
 * the budget runs out, or
-* an entry exceeds the cap `E`, or
+* the state fails the cap test `cap` (in the algorithm `capOK E`: an entry exceeds `E`), or
 * a reduction does not finish within `Ub + 1` macros.
 
 The recursion is well founded on `(budget, |I|)`: sub-calls of episodes keep the budget but shrink `I`, and
@@ -24,7 +24,7 @@ variable {n : ℕ}
 
 namespace Accel
 
-variable {φ : Fin n → ℝ} (O : Oracle φ) (B : Mat n)
+variable {φ : Fin n → ℝ} (O : Oracle φ) (A : Mat n)
 
 /-- The first element of `l` passing the costed test `p`. -/
 def findC {α : Type} : List α → (α → Costed Bool) → Costed (Option α)
@@ -66,14 +66,14 @@ lemma mem_allPairs (p : Fin n × Fin n) : p ∈ allPairs n := by
 
 /-- The test for a thick ordered positive pair `(i, j)` of `I`. -/
 def thickPairC (E : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) (p : Fin n × Fin n) : Costed Bool :=
-  if p.1 ∈ I ∧ p.2 ∈ I ∧ p.1 ≠ p.2 ∧ 0 < bil (cartan B) (Γ p.1) (Γ p.2) then do
+  if p.1 ∈ I ∧ p.2 ∈ I ∧ p.1 ≠ p.2 ∧ 0 < bil A (Γ p.1) (Γ p.2) then do
     let lt ← ltC O (Γ p.1) (Γ p.2)
-    if lt then thickC O B E (Γ p.1) (Γ p.2) else pure false
+    if lt then thickC O A E (Γ p.1) (Γ p.2) else pure false
   else pure false
 
 /-- The first thick ordered positive pair of `I`. -/
 def findThickC (E : ℕ) (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Costed (Option (Fin n × Fin n)) :=
-  findC (allPairs n) (thickPairC O B E I Γ)
+  findC (allPairs n) (thickPairC O A E I Γ)
 
 /-- An element of `I` of maximal height (`none` iff `I` is empty). -/
 def topC (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Costed (Option (Fin n)) :=
@@ -85,25 +85,26 @@ def topC (I : Finset (Fin n)) (Γ : Fin n → Vec n) : Costed (Option (Fin n)) :
       let lt ← ltC O (Γ y) (Γ j)
       pure (some (if lt then j else y))) (pure none)
 
-/-- The entry cap. -/
+/-- The entry cap, in the frame of computation. -/
 def capOK (E : ℕ) (Γ : Fin n → Vec n) : Bool := decide (∀ i j, |Γ i j| ≤ (E : ℤ))
 
 /-- **The main loop of ACCEL-R** with a budget. -/
-def accelC (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n)) (E Ub : ℕ) :
+def accelC (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Vec n))
+    (cap : (Fin n → Vec n) → Bool) (E Ub : ℕ) :
     (budget : ℕ) → (I : Finset (Fin n)) → (Γ : Fin n → Vec n) →
       Costed (Option {p : (Fin n → Vec n) × ℕ // p.2 ≤ budget})
   | budget, I, Γ =>
-    if ¬ ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil (cartan B) (Γ i) (Γ j) then pure (some ⟨(Γ, budget), le_rfl⟩)
+    if ¬ ∃ i ∈ I, ∃ j ∈ I, i ≠ j ∧ 0 < bil A (Γ i) (Γ j) then pure (some ⟨(Γ, budget), le_rfl⟩)
     else if hb : budget = 0 then pure none
-    else if !capOK E Γ then pure none
+    else if !cap Γ then pure none
     else do
       tick (n * n * n)
-      let th ← findThickC O B E I Γ
+      let th ← findThickC O A E I Γ
       match th with
       | some (i, j) => do
-        let mn ← macroNewC O B E (Γ i) (Γ j)
+        let mn ← macroNewC O A E (Γ i) (Γ j)
         let Γ1 := Function.update (Function.update Γ i mn.1) j mn.2
-        let r ← accelC affM E Ub (budget - 1) I Γ1
+        let r ← accelC affM cap E Ub (budget - 1) I Γ1
         pure (r.map fun p => ⟨p.1, by have := p.2; omega⟩)
       | none => do
         let oy ← topC O I Γ
@@ -111,16 +112,16 @@ def accelC (affM : (Fin n → Vec n) → Finset (Fin n) → Costed (Fin n → Ve
         | none => pure none
         | some y =>
           if hy : y ∈ I then do
-            let r1 ← accelC affM E Ub budget (I.erase y) Γ
+            let r1 ← accelC affM cap E Ub budget (I.erase y) Γ
             match r1 with
             | none => pure none
             | some ⟨(Γ1, b1), hb1⟩ => do
-              let r2 ← reduceC O B affM (I.erase y) y (Ub + 1) ∅ Γ1 0
+              let r2 ← reduceC O A affM cap (I.erase y) y (Ub + 1) ∅ Γ1 0
               match r2 with
               | none => pure none
               | some (Γ2, k) =>
                 if hk : k + 1 ≤ b1 then do
-                  let r3 ← accelC affM E Ub (b1 - k - 1) I Γ2
+                  let r3 ← accelC affM cap E Ub (b1 - k - 1) I Γ2
                   pure (r3.map fun p => ⟨p.1, by have := p.2; omega⟩)
                 else pure none
           else pure none
