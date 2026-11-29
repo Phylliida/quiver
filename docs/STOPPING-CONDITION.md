@@ -29,16 +29,30 @@ R_star := H_star / h_star            # writeup Lemma caps (H* = 2ΘX₁, h* from
 X_star := ceil(log2(R_star))         # simple valid choice: ceil(5 · n^4 · log2(n·A))
 E_star := n! · R_star^n              # entry cap; log E_* ≤ 6n⁵·lg
 
-M      := 10! · 3^10                                      # = 214,277,011,200
-c(r)   := (r+1)·(r²+122)·(1 + ceil(10·M·(1 + ln M))·(r+1)^10)   # UG bound per unit of X (round 9)
+B_star := 2^X_star                    # H₀/h_min ≤ B_star at a δ-good grid value
 
-T_cap  := n·X_star + (n·X_star + 1) · Σ_{r=1}^{n−1} c(r)·(X_star + 1)    # macro-step cap
+# UG bound, proved in Lean (`AccelUG.ubd`, `UGStrategy.ug_strategy`, standard axioms modulo the pattern lemma):
+# a reduction modulo r vectors takes at most U(r) PSD macros
+m(B)   := 231 · (floor(log2(231·B)) + 1)
+U(r)   := r + (r+1)^11 · (2·m(B_star) + 2)
+
+T_cap  := n·X_star + (n·X_star + 1) · Σ_{r=1}^{n−1} U(r)    # macro-step cap (Lean `accel_run_ug`)
 ```
 
-`T_cap` is the count of Theorem `accelr` (writeup; formalized in Lean as `accel_count`), with
-`U_r(X) = c(r)(X + 1)` from UG and `X ≤ X_star` at a δ-good grid value (writeup Lemmas `heights`, `caps`).
-For fixed `r` it is `O(r¹³)` with a constant near `10¹³`, so `T_cap = O(n¹⁵ X_star²)`: polynomial, but
-far from practical. In experiments ACCEL-R needed at most 654 macro-steps for `n = 4`.
+`T_cap` is the count of Theorem `accelr` (writeup; Lean `accel_count`, and `accel_run_ug` / `accel_poly` for
+the version with honest macro-steps). Here `U(r)` comes from UG, and `X ≤ X_star` holds at a δ-good grid value
+(writeup Lemmas `heights`, `caps`).
+* **The constants** (all classification-free):
+  * `231` is the largest entry of the explicit witness vectors of the 17 patterns;
+  * `11 = 10 + 1` comes from the pattern size `|K| ≤ 10`, which bounds the number of witness sets by
+    `(r+1)^10`.
+* **What one macro-step is.** It is a thick move, or a **PSD macro**: a nonempty play against a set `P ⊆ S`
+  whose Gram matrix is positive semidefinite, stopping at the first T-position or when `P` is exhausted.
+  * If `P` is positive definite, the macro is at most `(|P|+1)³` single firings (Lean `UGFinite.play_length`).
+  * If `P` is affine, the macro is one closed-form `AFFINE_MACRO`.
+  * Counted in single firings plus affine macros, multiply `U(r)` by at most `(r+1)³ + 1`.
+* **Size.** `U(r) = O(r¹¹·(X_star + 1))`, so `T_cap = O(n¹³·X_star²)`. It is polynomial and smaller than the
+  round-9 constant (`M = 10!·3^10`, `O(r¹³)`, constant near `10¹³`), but still far from practical. In experiments ACCEL-R needed at most 654 macro-steps for `n = 4`.
 
 ### A.2 Top level
 
@@ -204,19 +218,26 @@ The method (round 9, §4):
 
 Each call is polynomial in `r`, `X` and the bit sizes.
 
-**Why REDUCE uses at most `c(r)(X + 1)` macro-steps** (round 9, checked by hand here):
-* **Cost of a phase.** At most `r` selections, each followed by at most `max(r², 120)` finite firings or
-  one affine macro. So a phase costs at most `(r+1)(r²+122)` steps.
-* **Charging a phase.** A phase that ends because `G|_P` is not PSD contains a minimal non-PSD subset
-  `K`, every node of which fired during the phase.
-  * `G|_K` is connected and hyperbolic, so `|K| ≤ 10`, and there are at most `(r+1)^{10}` such `K`.
-  * Each has an integral `v` with `1 ≤ v_i ≤ M` and `−G_K v ≥ 1`.
+**Why REDUCE uses at most `U(r)` macro-steps** (round 9 with the round-10 constants; formalized in Lean as
+`UGStrategy.ug_strategy`, with one PSD macro per selection, `AccelUG.red_ug`):
+* **Cost of a phase.** A phase consists of selections, each followed by a macro block inside the current
+  PSD set. A selection together with its block is one PSD macro. So the cost is the number of selections.
+  Selections that do not end a phase are at most `r` per phase, because each enlarges `P`. Hence
+  `#selections ≤ r + (r+1)·#phases` (Lean `sel_count`).
+* **Charging a phase.** A phase that ends because `G|_P` is not PSD contains a set `K` of at most 10 nodes
+  carrying a witness, every node of which fired during the phase.
+  * `K` is one of 17 explicit patterns, possibly with extra edges and heavier weights (the pattern lemma,
+    `docs/lean-ug/PATTERN-PLAN.md`). So there are at most `(r+1)^{10}` such sets (Lean `card_small`).
+  * Each has an integral `v` with `1 ≤ v_i ≤ M = 231` and `Σ_{i∈K} v_i G_ij ≤ −1` for `j ∈ K`.
 * **The charging scalar.** `L = Σ_{i∈K} v_i p_i` never decreases, and grows by at least the fired value at
-  each firing in `K`.
+  each firing in `K` (Lean `L_fire_ge`, `L_fire_ge_add`).
 * **Two-sided estimate.** Over a phase in which all of `K` fires, with `D` the sum of fired values on `K`:
-  `L_start ≤ M·D` (first firings) and `L_end ≥ −M·D` (last firings), with `D < 2^X`.
-* **Count per witness.** So the phases charged to one `K` push `|L|` geometrically, by a factor
-  `1 + 1/M`, within `[1, M·2^X]`. That allows at most `10M(1 + ln M)(X + 1)` of them.
+  `L_start ≤ M·D` (first firings) and `L_end ≥ −M·D` (last firings), with `D ≤ B` (Lean `L_start_le`,
+  `neg_le_L_end`).
+* **Count per witness.** The phases charged to one `K` push `|L|` geometrically, by a factor `1 + 1/M`. So
+  there are at most `2m + 2` of them, where `m = M·(⌊log₂(M·B)⌋ + 1)` satisfies `M^{m+1}B < (M+1)^m` (Lean
+  `count_bound`, `charge_count`, `mexp_spec`). Altogether `#resets ≤ (r+1)^{10}(2m+2)` (`reset_count`), which
+  gives `U(r)`.
 
 ### A.5 What the stopping condition guarantees
 
