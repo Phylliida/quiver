@@ -39,3 +39,14 @@
   compactness bounds, distinctness, one-sided extraction).
 - **Theorem C⁺ proved**: ZEmptyCPlus.lean `cplus` (and `cplus_core`), axioms [propext, Classical.choice, Quot.sound].
 - Next: root imports, Tests/Axioms5.lean, check_axioms.sh, commit, checkpoint report.
+- Committed 6660b39 (4 ZEmpty files, 891 lines; Tests/Axioms5.lean OK, 12 reports, standard axioms).
+- CHECKPOINT reached; Step 1 plan (for after the checkpoint):
+  1. ZEmptyChain.lean: from the adjStep run, particle chain Φ t = Γ t ∘ Q t with
+     Φ (t+1) = update (Φ t) (s t) (normalize ψ (Φ s − α Φ p)), pivot particle, α = A(Φ s, Φ p);
+     Pair/Flip silence transported to particle language (uses adjResult_update with pivot position). ~250 lines.
+  2. ZEmptyLate.lean: limits L_q of particle heights, δ_t → 0, late-move classification (α ∈ {1,2}, flip,
+     α=1 ⇒ L_s < L_p), positive pairing bound K. ~350 lines.
+  3. ZEmptyBound.lean: α=1 / α=2 pairing inequalities, induction A_t(r,s) ≥ β − K(N r + N s), finitely many
+     Grams. ~300 lines.
+  4. ZEmptyMain.lean: combine with `cplus`. ~80 lines. Total estimate ~900–1100 lines.
+  Needs from the assembly: the successor relation adjStep U ψ (Γ t) = some (_, Γ (t+1)).
