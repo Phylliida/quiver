@@ -238,3 +238,7 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.linearIndependent_of_gram
 #print axioms QuiverMutation.UserImpl.nonhalt_run
 #print axioms QuiverMutation.UserImpl.nonhalt_Zempty
+-- Termination WP4 part 1: J and b sound from an obtuse shadow (2026-11-29)
+#print axioms QuiverMutation.UserImpl.Shadow.inv_props
+#print axioms QuiverMutation.UserImpl.Shadow.jval_pos
+#print axioms QuiverMutation.UserImpl.Shadow.bval_ge

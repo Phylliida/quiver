@@ -992,3 +992,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP8 part 1: TermMain.lean (linearIndependent_of_gram, nonhalt_run: nonhalting full program ⇒ silent infinite run with all WP6/WP7 hypotheses).
 - nonhalt_Zempty: nonhalting ⇒ Z=∅ regime with Pair+Flip silent (= WP7's input). T1 = this + WP7.
 - Route A checkpoint (Steps A–C, ~1100 lines, Wide/Basic,Simple,Proj,Reflect,Lattice; sanity script 52 cases). Approved simple-system route for Step D (Fitting, Cover, SimpleSystem, Generate, TheoremW, S2 + S0). Next checkpoint after SimpleSystem.
+- WP4 (me): UserImpl/ShadowSound.lean — Shadow structure (σ, N, C) for subFam; prove jval>0 (back-substitution x ≥ d), bval ≥ ΣN² ≥ 0 (P=(I−N)⁻¹ ≥ I+N), then path-shadow inequality (path counts + det C matching).
+- WP4 part 1: ShadowSound.lean (Shadow structure; inv_props of (1−N)⁻¹; jval_pos; bval_ge ≥ ΣN²). Next: path-shadow inequality.
