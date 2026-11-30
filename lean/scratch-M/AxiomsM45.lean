@@ -1,0 +1,31 @@
+import QuiverMutation.Exec.PerProgramM
+open Tang QuiverMutation Exec
+#print axioms gMutEquiv_M7G2_iff_M
+#print axioms rowHypM_DM
+#print axioms Kstar_even
+#print axioms eMg
+#print axioms quiverOfMm
+#print axioms quiverOfMm_skew
+#print axioms rowOrbit_iff_mutEquivMm
+#print axioms refl_iff_mutEquivMm
+#print axioms quiverOfM
+#print axioms quiverOfM_skew
+#print axioms isTrivial_iff_mutEquivM
+#print axioms isTrivial_iff_mutEquivMN
+#print axioms NM_eq
+#print axioms NM_eq'
+#print axioms NMof_eq
+#print axioms isTrivial_iff_mutEquivM2
+#print axioms NM_twoGen
+#print axioms std_halts_iff_mutEquivM
+#print axioms NStdM_eq
+#print axioms NStdM_eq_quads
+#print axioms antihydraMM_halts_iff
+#print axioms antihydraMM_N
+#print axioms antihydra_halts_iffMM
+#print axioms k211MM_halts_iff
+#print axioms k211MM_N
+#print axioms zf_halts_iffMM
+#print axioms k215MM_halts_iff
+#print axioms k215MM_N
+#print axioms zf215_halts_iffMM

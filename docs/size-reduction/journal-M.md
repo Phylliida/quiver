@@ -1,0 +1,77 @@
+
+## 2026-11-30T14:51:53-08:00 session start
+- Reading MIRROR.md, then relevant Lean files.
+- Read MIRROR.md. Now surveying Lean files (sizes, GMat).
+- Read GMat. Next: InstanceT, InstanceS2 (top-level chain).
+- Read InstanceT/S2. Next: Q6Shared.lean
+- Read Q6Shared. Next: Q6Gen (RowHyp), MutEquivFixG def
+- Read Q6Gen: RowHyp.fr needs ACTIVE entry ±2 in frozen rows. Next: MainComp, Core.
+- Read MainComp. Markers are ±4 so no active ±2 entries in frozen rows. Next: UnfreezeShared (what unfreeze_forward2 needs).
+- UnfreezeShared: unfreeze_forward2 needs only skew/even/c>0 even/W; RowHyp.fr only used for frozen rowGcd = 4p_f. Plan: own frozen-gcd lemma via F=±2 entries + p consecutive + Q odd. Next: Core.lean
+- Core read. Design: generic D(B,F) on (α⊕α)⊕β; projection via KpAgree relation to M6; decompNeg via negation; frozen gcd: markers pinned by ±4 entry + Q odd, data rows by F=±2 data×data pattern (12 nonzeros). Next: Gadget.lean (KpConn, BD)
+- Gadget read: will use BD.gmutateSeq for gad entries, own connectivity on target. Next: Normalize/PairMove signatures
+- Read Normalize/PairMove sigs. Next: Kstar, frame_iff, Emat, LetterRep APIs
+- Next: numbering helpers eKpTm/eFrTm, LetterRep API
+- Plan settled (see below in journal end). Checking rowGcd API, gmutateSeq_submatrix
+### Plan (2026-11-30)
+- M1 Mirror.lean (generic α β): `mirror B F` on (α⊕α)⊕β (ignores B's ff block), `ActAgree` (agree on active rows/cols),
+  `gmutate_mirror` (cancellation, any B,F), `dbl`, `gmutateSeq_mirror_dbl`, `grelabel_mirror`, `mutEquivFixG_mirror`,
+  `NoCross` invariant, `projO` (orig copy ⊕ frozen) + `projO_gmutateSeq`, copies lemma (π preserves/swaps given
+  connectivity of target copies).
+- M2 MirrorSep.lean: `gmutate_neg`, Good.neg, `decompNeg`, `not_shape_neg_reach` (Shape E (-G) impossible).
+- M3 MirrorReach.lean: eO : Kp⊕Fr ↪ I6, `O E d := (M6 E d).submatrix eO eO`, `DM E d F := mirror (O E d) F`,
+  `mutEquivFixG_DM_iff`.
+- M4 InstanceM.lean: RowHypM (fr: marker |entry|=4 or two ff ±2 entries to consecutive-p partners) + Q odd;
+  F = 2·sign pattern on data×data only (12 nonzeros); QM odd.
+- Writing Tang/Mirror.lean (M1) first draft
+- Simplified copies_of_noCross; first build of Mirror
+- fix round 1 Mirror
+- fix round 2 Mirror (skew)
+- M1 Mirror.lean BUILDS (no warnings). Writing M2 MirrorSep.lean
+- build MirrorSep first try
+- M2 MirrorSep builds; fixed linter. Now M3 MirrorReach.lean
+- writing M3 MirrorReach.lean
+- build MirrorReach first try
+- M3 MirrorReach builds. Axiom check M1-M3 in scratch-M/AxiomsM3.lean
+- Axioms M1-M3 OK. Starting M4 InstanceM.lean; checking scale/attach2 defs
+- writing InstanceM.lean draft
+- build InstanceM first try
+- InstanceM fixes round 1 (dvd rewrite, FM_partner decide, DecidableEq I7M instance)
+- M4 InstanceM builds. Axiom check + smoke test (scratch-M/AxiomsM4.lean)
+- waiting on smoke test; reading PerProgramS/C for M5
+- writing Exec/PerProgramM.lean (N = 480(nQ+1)(nS+1)+190; Antihydra 10270, K211 306910, K215 312670 expected)
+- M5 PerProgramM builds. Checking smoke test output.
+- (pkill killed own shell; rerunning axioms check)
+- axioms M4/M5 OK (propext, Classical.choice, Quot.sound). One-row smoke test in background
+- waiting for smoke test via background until-loop
+- smoke: Kstar=2248 even, QTm=2273 odd. Rerun with Mat 50
+
+## Status 2026-11-30: M1–M5 all build (targeted `lake build`), no sorry/axiom/native_decide
+Files (new): Tang/Mirror.lean (361), Tang/MirrorSep.lean (237), Tang/MirrorReach.lean (216),
+Tang/InstanceM.lean (374), Exec/PerProgramM.lean (131). Axioms: all main theorems on
+[propext, Classical.choice, Quot.sound] (scratch-M/AxiomsM3.lean, scratch-M/AxiomsM45.lean).
+
+### Notes on MIRROR.md statements (nothing false found; precisions)
+1. Cancellation theorem: holds for EVERY B, F (no skewness needed); B's own ff block is ignored by `mirror`.
+2. "Check which RowHyp field needs the ±2 entry, and supply it from F": RowHyp.fr asks for an ACTIVE ±2 entry,
+   so it cannot be supplied from F. Q6 is restated (`gMutEquiv_M7G2_iff_M`, structure `RowHypM`): the frozen
+   row gcd in M7G2 is 4 p_f provided Q is odd and each frozen row has an active ±4 entry (markers) or two ff
+   entries ±2 to partners g,h with p_h = p_g + 1 (data rows).
+3. Gcd pinning precision: with the dense pattern F_fg = 2 sign(g−f) the frozen row gcd is 4 p_f · gcd(2, Q)
+   (data-independent, so it works for any Q, given two partners with coprime scales); "gcd of cross terms is 1"
+   alone does not give 4 p_f — the factor 2 of F meets the anchor entry 4 p_f Q. Implemented: Q odd (the trimmed
+   QTm is odd since K* is even, `Kstar_even`) and a SPARSE F: ±2 only among the 4 data rows (12 nonzeros);
+   markers are pinned by their own ±4 entries.
+4. (⟹) component argument: done with connectivity of the TARGET's two copies (B0, −B0) and NoCross of the
+   mutated source, no need for KpConn along the path.
+5. Exact sizes: N = 10 mTP + 10 = 10(2K+2)(r+1) + 10: ⟨a⟩ 50, ℤ² 130, S₃ 250. Per program (mirror + T1 + B + C):
+   N = 480 (Q+1)(nS+1) + 190 = 240 q + 190: Antihydra 10,270, K211 306,910, K215 312,670.
+- appended axiom-check comments to Mirror/MirrorSep/MirrorReach/PerProgramM
+- waiting for smoke test before rebuilding (comment-only changes)
+- smoke still running (each #eval recomputes 2500 entries); waiting on monitor
+- Coordinator: report mirror, then switch to SELF-CANCEL stage 1. Checking smoke result first.
+- killed slow smoke; rebuilding 5 modules after comment additions
+- sending mirror report (M1–M5 done) to main via SendMessage
+
+## 2026-11-30T15:27:04-08:00 Switch to SELF-CANCEL stage 1
+- Reading SELF-CANCEL.md and numerics/selfcancel_check.py
