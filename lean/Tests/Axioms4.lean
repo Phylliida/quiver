@@ -67,3 +67,7 @@ open QuiverMutation.ST
 #print axioms perp_props
 #print axioms exists_moveFront
 #print axioms theoremW
+-- S0: lifting visited families
+#print axioms IsExcSeq.comp_perm
+#print axioms liftP_of_astep
+#print axioms visited_lift
