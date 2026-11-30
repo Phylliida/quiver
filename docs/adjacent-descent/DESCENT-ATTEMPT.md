@@ -118,3 +118,22 @@ phenomenon as the "triply small firings" of the prompt, seen on the target side.
 * **Next experiment idea.** For small wild matrices with affine sub-diagrams, compute `Π_φ`, the auxiliary-descent
   macro-word of the top vector, and the block containing each fired `σ` along ACCEL-R reductions. Check whether
   blocks alternate.
+
+## (8) Experiment (macrodepth_exp.py, 2026-11-29)
+* **Setup.** ACCEL-R with single firings, run on four small wild GCMs with affine sub-diagrams: `Ã₁` plus a vertex,
+  two `Ã₁`, `Ã₂` plus a vertex, and `Ã₁` inside a 5-cycle. Take `φ = λ∘w⁻¹` with random words `w` of length up to 90
+  and `λ ∈ [1, 10⁴]`.
+* **Labels.** A firing's block is that of the step at which `σ` turns negative in the top vector's greedy
+  auxiliary macro-word (maximal PSD runs; affine components as one letter).
+
+| Run | Result |
+|---|---|
+| words ≤ 40, `λ ≤ 10³`, 60 trials | longest affine run without a single-letter hit 5–8; at most 30 switches between affine letters per family; reductions ≤ 14 firings |
+| words ≤ 60, `λ ≤ 5000`, 25 trials | proxy `U = Σ` (greedy letters) never goes more than **6 macro-steps without a strict drop** |
+
+* `U` is only an upper bound for `md`, and it occasionally increases (up to 56 times per family), which `md` itself
+  cannot do by (M2)–(M3).
+* **Reading.** The key statement, a polynomially bounded number of macro-steps between strict drops of `Σ md`,
+  looks true in practice, with a small constant. Alternation between affine letters occurs but stays short.
+* **Caveats:** small `n` (3–5), a recomputed greedy proxy rather than tracked optimal macro-words, and single
+  firings with no affine jumps.
