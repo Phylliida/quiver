@@ -58,8 +58,7 @@ letters.
 2. **Strategy property.** The reduction strategy must fire every run inside a PSD subset of `S` with `O(1)`
    macro-steps. That is, process PSD components with jumps, as the PSD-case strategy in the prompt does. It
    must also stay within the uniform-growth framework for non-PSD stretches.
-3. **Sign-flipped Euclidean steps and dihedral compressions.** Prove weak monotonicity of `md` for them (an
-   analogue of the rays lemma for macro-words).
+3. ~~**Sign-flipped Euclidean steps and dihedral compressions.**~~ **Closed** (see (5)).
 4. **Assembly.** With (1)–(3) and gaps 1–3: total macro-steps
    `≤ Σ_i md(γ_i)` (strict drops) `+ (#runs)·O(n + C(n+3,3))` `+` (thick steps and repairs, `O(nX)` by `Ψ`).
    This would be `O(n⁷X)` or similar.
@@ -67,3 +66,36 @@ letters.
 ## Status
 (1) and (2) are proved here; (3) is a clean observation. Gap 1 is the real difficulty: it is the same
 phenomenon as the "triply small firings" of the prompt, seen on the target side.
+
+## (5) Proved: weak monotonicity for sign-flipped steps and compressions (closes gap 3)
+* **Ray fact (writeup, proof of the rays lemma).** In an infinite dihedral reflection subgroup `⟨s_x, s_y⟩`, with
+  canonical roots `β₁, β₂`, the positive roots form two rays `a_k`, `b_k` on which `φ` increases. For every
+  `w ∈ W`, the roots of a ray sent out of `P` by `w` form an initial segment. So
+  **`md` is nondecreasing along each ray** (the same `w` works for every earlier root).
+* **Sign flip** `y ↦ y′ = αx − y` (`α ≥ 2`, `h(y′) < h(y)`). `x`, `y`, `y′` lie on one ray with `y′` before `y`,
+  so `md(y′) ≤ md(y)`.
+* **Compression** (`α = 2`, `h(y) < 2h(x)`; affine dihedral, `δ = y − x = β₁ + β₂`, `x = β₁ + kδ = a_k`,
+  `y = a_{k+1}`). The outputs are `β₁ = a₀` and `β₂ = b₀`. Match `x ↦ β₁` and `y ↦ β₂`.
+  * `md(β₁) ≤ md(x)`, by the ray fact.
+  * `β₂ = a₁ − 2β₁` and `⟨a₁, β₁⟩ = 2`, so `β₂` is a firing of `a₁`. By (2), `md(β₂) ≤ md(a₁) ≤ md(a_{k+1}) = md(y)`,
+    the last step by the ray fact (`k + 1 ≥ 1`).
+* So **every macro-step of the prompt's §3 weakly decreases `Σ_i md(γ_i)`**, for a suitable matching of
+  positions in compressions.
+
+## (6) Gap 1, refined
+* **Transported play.** With the macro-word `w = A·g_i·u` of `y` and a firing at `σ` deleting inside `g_i`, we
+  have `w s_σ = A·(g_i s_r)·u` with `r = u(σ) ∈ Φ_J`. So the letter becomes `g_i ↦ g_i s_r`, with
+  `ℓ_J(g_i s_r) < ℓ_J(g_i)`, i.e. `g_i(r) < 0`. A run inside `g_i` is a descent of `g_i` by reflections `s_r` with
+  `r ∈ u(S_run) ⊂ Φ_J`.
+* **State side.** `S_run` is PSD (observation (3)), so the state strategy processes it as finite components plus
+  affine macro-firings over an affine `J′ ⊆ S`. `u(J′)` is an obtuse set of roots of `Φ_J`, the simple system of a
+  reflection subgroup `W′ ⊆ W_J`.
+* **What is missing.** A maximal affine play over `J′` makes `u(y)` antidominant for `W′`. This shortens `g_i` by a
+  large amount when `W′` has full rank and finite index in `W_J`, but not obviously otherwise (`W′` of lower rank,
+  or a proper translation sublattice).
+  * **Needed:** a cost on affine letters, e.g. `1 + log₂(1 + ‖translation part‖)`, that each maximal state
+    affine play lowers by `≥ 1`.
+  * **And:** a bound on how often runs can switch between letters without a strict drop.
+* **Gap 2 ties in.** The uniform-growth (REDUCE) strategy already processes PSD phases with jumps (finite
+  components bounded, affine components one macro-firing). What must be shown is that its phase count is paid
+  for by drops of the refined `md`, not by a per-reduction witness count.
