@@ -27,3 +27,6 @@
 - SearchCong builds (cand_conj, cand_charpoly, cand_trace, cand_N_le). Next SearchConn.lean (C3).
 - SearchConn builds (cand_eigline_p/m, cand_wild, cand_rho, cand_connected via masks + J). Committing.
 - Next: SearchFin.lean (C4: Cand 0 finite), then SearchHalt.lean (C5, C6, end-to-end).
+- Writing SearchFin.lean (C4). Representation: columns F k = S *ᵥ Γ0 k (family box), S = colMat F * P0⁻¹;
+  row j of T = fun k => (S *ᵥ Γ0 k) j; d = G(d·y) with G z = (z/L)ℓ₊⁰ + (z/L)⁻¹ℓ₋⁰; d·y from (j, q).
+- SearchFin builds (C4: candS_finite, cand0_finite). Committing. Next: SearchHalt.lean (C5, C6, end-to-end).

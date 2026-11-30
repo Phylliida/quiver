@@ -262,3 +262,4 @@ import QuiverMutation.UserImpl.SearchDefs
 import QuiverMutation.UserImpl.SearchSound
 import QuiverMutation.UserImpl.SearchCong
 import QuiverMutation.UserImpl.SearchConn
+import QuiverMutation.UserImpl.SearchFin

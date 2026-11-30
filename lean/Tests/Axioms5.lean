@@ -48,3 +48,5 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.cand_wild
 #print axioms QuiverMutation.UserImpl.cand_rho
 #print axioms QuiverMutation.UserImpl.cand_connected
+#print axioms QuiverMutation.UserImpl.candS_finite
+#print axioms QuiverMutation.UserImpl.cand0_finite
