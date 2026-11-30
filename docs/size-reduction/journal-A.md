@@ -12,3 +12,19 @@
 - 2026-11-30T00:50:33-08:00 A2 builds cleanly; axiom check scratch-SA/AxiomsA2.lean; also rebuild SlimMarker (axiom note appended)
 - 2026-11-30T00:50:52-08:00 A2 axioms standard; appending axiom note, final rebuild of both modules, sorry grep
 - 2026-11-30T00:51:04-08:00 A1+A2 done, both build cleanly (no warnings, no sorry); reporting to coordinator. Next would be A3 (SlimGadget.lean).
+- 2026-11-30T00:53:33-08:00 start A3: writing lean/QuiverMutation/Tang/SlimGadget.lean (SlimData, eAct, embS, M6S, sh_swap, slimWord, ff_correct_slim, zeroFF_shape, mutEquivFixS_of_rowOrbit); checking grelabel_apply / Embedding.sumMap names
+- 2026-11-30T00:54:32-08:00 A3: first build of SlimGadget
+- 2026-11-30T00:54:56-08:00 A3: fixing elaboration of B + c•sh (use set B'), DecidableEq P, stray rfl
+- 2026-11-30T00:55:08-08:00 A3: inspecting remaining goal at line 221 (hLmap simp)
+- 2026-11-30T00:55:25-08:00 A3: re-add closing rfl (unfold M6S), wrap long line, rebuild
+- 2026-11-30T00:55:39-08:00 A3 builds cleanly; axiom check scratch-SA/AxiomsA3.lean
+- 2026-11-30T00:56:43-08:00 A3 axioms standard; appending note to SlimGadget.lean; start A4 SlimLift.lean (helpers not_mem_range_embS, gmutateSeq_slim_outside, outside_row_eq first)
+- 2026-11-30T00:57:33-08:00 A4: first build of SlimLift (also rebuilds SlimGadget with note)
+- 2026-11-30T00:57:49-08:00 A4: close double negation with neg_neg, rebuild
+- 2026-11-30T00:58:04-08:00 A4 builds; checking line lengths and axioms (scratch-SA/AxiomsA4.lean)
+- 2026-11-30T00:58:15-08:00 checking true (character) line lengths with python
+- 2026-11-30T00:58:22-08:00 rewrapping >100-char lines in SlimGadget/SlimLift (uncommitted A3/A4 only)
+- 2026-11-30T00:58:37-08:00 applying rewraps
+- 2026-11-30T00:58:45-08:00 fix one more wrapped docstring line in SlimLift, rebuild A3+A4
+- 2026-11-30T00:59:03-08:00 A3+A4 build cleanly; appending A4 axiom note, final rebuild, sorry grep
+- 2026-11-30T00:59:17-08:00 A3+A4 done (clean builds, standard axioms). Reporting. Next would be A5 InstanceS.lean.

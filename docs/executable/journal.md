@@ -70,3 +70,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   (= BLUEPRINT-S C3), K3 bridge, K4 final theorem. Needs user: licence request to Patel; approval to install Lean 4.32.1
   locally. Committed docs only; lean/scratch-K211/ (copies of unlicensed files + 106 MB build) NOT committed.
   No leftover lean processes. Next free slot: C1 (standard-TM semantics) + C3/K2 (stdToTM0_halts_iff) via exporter agent.
+- 2026-11-30: dispatched S-C1 (StdTM.lean) + S-C3 (StdBridge.lean, stdToTM0_halts_iff = K211-port K2) to the exporter agent; told not to copy unlicensed K211 code.
+- 2026-11-30: A3 (Tang/SlimGadget.lean 271: SlimData, M6S, ff_correct_slim, mutEquivFixS_of_rowOrbit) + A4 (Tang/SlimLift.lean 212: lift slim → full, mutEquivFixS_iff_rowOrbit, slim intermediate theorem rowOrbit_iff_mutEquivS) reviewed and committed. Next: A5 (InstanceS, NTS = 50m+52).
