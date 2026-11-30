@@ -1065,3 +1065,15 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - Remaining piece: certifying "bad order" at an obtuse ending (certificate exponent / axis walk).
   - Writing DECIDABILITY-OUTLINE.md and PROVER-PROMPT-NO.md.
 - Wrote DECIDABILITY-OUTLINE.md and PROVER-PROMPT-NO.md. Insight: axis-walk stopping test at seed orders via one-switch property of τ-orbits (directedness).
+- User: formalize the readable proof, then write up. Surveying existing Lean for: slice chamber (exists_axis, window), certificates at axis quivers (shift_cert, small_cert_axis), seed orders, descent at seed order.
+- Readable algorithm v2 (no axis walk). Per wild order σ:
+  - spectral check;
+  - sign test StOk(U, ±sgn λ₊) (or λ₋);
+  - descent + search; reject if search fires / stuck / non-triangular;
+  - if obtuse and triangular ⇒ YES (Perron convergence gives an m with sign-coherent rows; certexists works at ANY order with obtuse triangular connected Γ).
+
+  Completeness needs a sign-stable seed order (τ-shift) + slice chamber (Theorem M) + no-stuck.
+  Finite/affine: BFS in box |b| ≤ 2 when no order is wild.
+  Spawning Explore (opus) to map the existing Lean declarations.
+- Survey done: theoremA, certexists_plus/minus, seedOrder, axis_chamber (GenSection:928), adj_descent_correct(_lambda), select_exists(_lambda)_cls, weights_le_two_of_psd, isWild_of_not_psd, cand0_finite/cand_dies all exist and are light. Search files import TermCorrect (heavy closure) but their proofs are light; cand_of_obtuse uses visited_lift. Designing blueprint.
+- Wrote docs/lean-ug/READABLE-DECIDE-BLUEPRINT.md (R0–R6, ~1000 lines). Launching helper (reuse a6cb7dae).
