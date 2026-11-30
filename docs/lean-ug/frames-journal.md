@@ -14,3 +14,8 @@
 - Frames/Defs.lean builds: IsFrame, cpow, phiPow, frameRow, RowsOK, OrbitCertifies; (S) orbitCertifies_sound;
   (C) seed_frame; shift: IsFrame.conj (coxPow_conj from SmallWild), isFrame_shift (coxPow_preserves),
   frameRow_shift, orbitCertifies_shift, frameRow_isRealRoot. Next: Window.lean (W), then Finite.lean (F).
+- Frames/Window.lean builds: lamP/lamM (ℓ±∘L), eigen relations, nonvanishing (pq_ne_zero), rowsOK_iff_of_coherent,
+  `window`, `orbitCertifies_iff_window`.
+- (F) plan: Normalized via S⁺(L) = Σ_k |ℓ⁺(L e_k)| ∈ (ρ⁻¹, 1] (fixed sd := Nonempty.some). Compare frames L, L₀:
+  N = L L₀⁻¹ ∈ Aut(V), ΦN = NΦ, ℓ⁺∘N = aℓ⁺, ℓ⁻∘N = bℓ⁻ (left_eig_eq_smul_ellP/M), ab = 1 via χ(N y⁻, N y⁺) =
+  χ(y⁻, y⁺) = ℓ⁺(y⁺) ≠ 0 with nondegeneracy of χ. (F1) roots with |φ_u| ≤ H finite via axis_chamber + abs_coord_le.
