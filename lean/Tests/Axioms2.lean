@@ -222,3 +222,11 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.aut_comm
 #print axioms QuiverMutation.UserImpl.bform_aut
 #print axioms QuiverMutation.UserImpl.lemmaP
+-- Tier 2 rule Flip (WP2, R6.2) (2026-11-29)
+#print axioms QuiverMutation.UserImpl.rec_noninc
+#print axioms QuiverMutation.UserImpl.rec_heights
+#print axioms QuiverMutation.UserImpl.biChain_noninc
+#print axioms QuiverMutation.UserImpl.wnn_bil_nonpos
+#print axioms QuiverMutation.UserImpl.flip_core
+#print axioms QuiverMutation.UserImpl.obtuse_frame
+#print axioms QuiverMutation.UserImpl.flipFires_contra

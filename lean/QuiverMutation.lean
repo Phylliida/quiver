@@ -244,3 +244,4 @@ import QuiverMutation.Wide
 import QuiverMutation.UserImpl.Cap.CapFinal
 import QuiverMutation.UserImpl.RulesGen
 import QuiverMutation.UserImpl.LemmaP
+import QuiverMutation.UserImpl.RulesFlip
