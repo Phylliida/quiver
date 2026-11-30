@@ -271,8 +271,10 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
 * **Short stretches.** Without affine principal submatrices, every PSD stretch of the block bound is positive
   definite. It has at most `(|D|+1)³ ≤ (n+1)³` firings (or `2n²`, using finite positive-root counts).
 * **Gallery distance.** Let `d(z)` be the least length of a gallery from the chamber of `Π_φ` to a chamber
-  where `z` is negative. The auxiliary descent gives `d(z) ≤ B + 2n²(B+1) + 1`.
-* **Each move lowers `Σ_i d(γ_i)`.**
+  where `z` is negative; this is `dp(z)` of §2. **Only without affine principal submatrices** does the auxiliary
+  descent give `d(z) ≤ B + 2n²(B+1) + 1`. With affine pieces `d` can be exponential in `X` (see the depth
+  certificate's counterexample).
+* **Each move of this strategy lowers `Σ_i d(γ_i)`, for any `A`.**
   * Without a sign flip, a shortest gallery inverting `y` crosses the wall of `x` or inverts `z` earlier.
     Reflecting its suffix gives `d(z) < d(y)`.
   * With a sign flip (`p ≥ 2`), the positive dihedral roots `t_{k+1}y − t_kz` force the wall of `z` to be
