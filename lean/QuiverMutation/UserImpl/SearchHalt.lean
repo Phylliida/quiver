@@ -71,7 +71,7 @@ end Loop
 /-- **Theorem C: the loop with the search rule halts** on every input in the program's domain, with any extra
 rule `R` and any window. -/
 theorem sRunsTo_halts {U : Mat n} (hU : IsUnitri U) {lp lm : ℝ} {vp vm : Fin n → ℝ}
-    (he : EigenOK U lp lm vp vm) (hchk : EigenCheck U lp lm vp vm) {s : ℝ} (hs : 0 < s) {ψ : Fin n → ℝ}
+    (he : EigenOK U lp lm vp vm) (hchk : EigenLines U lp lm vp vm) {s : ℝ} (hs : 0 < s) {ψ : Fin n → ℝ}
     (hψ : ψ = beaconOfR U s vp vm) (mmax : ℕ) (R : (Fin n → Vec n) → Prop) : ∃ b, SRunsTo U ψ mmax R b := by
   classical
   by_contra hno
@@ -118,7 +118,7 @@ theorem sRunsTo_halts {U : Mat n} (hU : IsUnitri U) {lp lm : ℝ} {vp vm : Fin n
 
 /-- **The program with the search rule halts** on every input in the program's domain (any extra rule `R`). -/
 theorem adjS_halts {U : Mat n} (hU : IsUnitri U) {s : ℝ} (hs : 0 < s) {lp lm : ℝ} {vp vm : Fin n → ℝ}
-    (he : EigenOK U lp lm vp vm) (ep : IsEchelon vp) (em : IsEchelon vm) (hchk : EigenCheck U lp lm vp vm)
+    (he : EigenOK U lp lm vp vm) (ep : IsEchelon vp) (em : IsEchelon vm) (hchk : EigenLines U lp lm vp vm)
     (hw : AdjWindowReturns s lp vp vm) (R : (Fin n → ℝ) → (Fin n → Vec n) → Prop) :
     ∃ b, AdjSRunsWith U s R b := by
   obtain ⟨b, hb⟩ := sRunsTo_halts hU he hchk hs rfl (adjWindow s lp vp vm) (R (beaconOfR U s vp vm))
@@ -126,7 +126,7 @@ theorem adjS_halts {U : Mat n} (hU : IsUnitri U) {s : ℝ} (hs : 0 < s) {lp lm :
 
 /-- **The program with the search rule halts and its `True` answers are correct.** -/
 theorem adjS_correct {U : Mat n} (hU : IsUnitri U) {s : ℝ} (hs : 0 < s) {lp lm : ℝ} {vp vm : Fin n → ℝ}
-    (he : EigenOK U lp lm vp vm) (ep : IsEchelon vp) (em : IsEchelon vm) (hchk : EigenCheck U lp lm vp vm)
+    (he : EigenOK U lp lm vp vm) (ep : IsEchelon vp) (em : IsEchelon vm) (hchk : EigenLines U lp lm vp vm)
     (hw : AdjWindowReturns s lp vp vm) (R : (Fin n → ℝ) → (Fin n → Vec n) → Prop) :
     (∃ b, AdjSRunsWith U s R b) ∧ (AdjSRunsWith U s R true → MutationAcyclic (Uᵀ - U)) :=
   ⟨adjS_halts hU hs he ep em hchk hw R, adjSRunsWith_yes hU⟩
@@ -134,7 +134,7 @@ theorem adjS_correct {U : Mat n} (hU : IsUnitri U) {s : ℝ} (hs : 0 < s) {lp lm
 /-- **On a mutation-cyclic input the program with the search rule answers `False`** (and never `True`). -/
 theorem adjS_false_of_cyclic {U : Mat n} (hU : IsUnitri U) {s : ℝ} (hs : 0 < s) {lp lm : ℝ}
     {vp vm : Fin n → ℝ} (he : EigenOK U lp lm vp vm) (ep : IsEchelon vp) (em : IsEchelon vm)
-    (hchk : EigenCheck U lp lm vp vm) (hw : AdjWindowReturns s lp vp vm)
+    (hchk : EigenLines U lp lm vp vm) (hw : AdjWindowReturns s lp vp vm)
     (R : (Fin n → ℝ) → (Fin n → Vec n) → Prop) (hcyc : ¬ MutationAcyclic (Uᵀ - U)) :
     AdjSRunsWith U s R false ∧ ¬ AdjSRunsWith U s R true := by
   have hno : ¬ AdjSRunsWith U s R true := fun h => hcyc (adjSRunsWith_yes hU h)
@@ -143,24 +143,5 @@ theorem adjS_false_of_cyclic {U : Mat n} (hU : IsUnitri U) {s : ℝ} (hs : 0 < s
   | false => exact ⟨hb, hno⟩
   | true => exact absurd hb hno
 
-section Best
-
-variable {B0 B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0) (hconn0 : IsConnected B0)
-  (hwild0 : IsWild B0) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B)
-  {σ : Equiv.Perm (Fin n)} (hσ : InLambda B σ) (hsel : SageSelected (companionAt B σ))
-
-include hskew0 hup0 hconn0 hwild0 hks hσ hsel
-
-/-- **End to end at the best class** (search rule alone): the input is mutation-acyclic, and the program halts with
-`True` and never answers `False`. -/
-theorem adjS_correct_best :
-    MutationAcyclic ((companionAt B σ)ᵀ - companionAt B σ) ∧
-      AdjSRunsWith (companionAt B σ) (sageS n) (fun _ _ => False) true ∧
-      ¬ AdjSRunsWith (companionAt B σ) (sageS n) (fun _ _ => False) false :=
-  ⟨adjSRunsWith_yes (companion_isUnitri _) (adjSRunsWith_sage_true hskew0 hup0 hconn0 hwild0 hks hσ hsel),
-    adjSRunsWith_sage_true hskew0 hup0 hconn0 hwild0 hks hσ hsel,
-    adjSRunsWith_sage_not_false hskew0 hup0 hconn0 hwild0 hks hσ hsel⟩
-
-end Best
 
 end QuiverMutation.UserImpl

@@ -1,4 +1,4 @@
-import QuiverMutation.UserImpl.SearchSound
+import QuiverMutation.UserImpl.SearchDefs
 
 /-!
 # Invariants along a candidate congruence; the bound on `N` (SEARCH-RULE-BLUEPRINT C1, C2)

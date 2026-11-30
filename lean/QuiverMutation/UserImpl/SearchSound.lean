@@ -1,4 +1,5 @@
-import QuiverMutation.UserImpl.SearchDefs
+import QuiverMutation.UserImpl.SearchHalt
+import QuiverMutation.UserImpl.TermCorrect
 
 /-!
 # Soundness of the search rule (SEARCH-RULE-BLUEPRINT §1, S2)
@@ -121,5 +122,25 @@ theorem adjSRunsWith_all_sage_not_false :
     lp lm vp vm he ep em).2 hr
 
 end Best
+
+section BestEnd
+
+variable {B0 B : Mat n} (hskew0 : IsSkew B0) (hup0 : UpperLabelled B0) (hconn0 : IsConnected B0)
+  (hwild0 : IsWild B0) {ks : List (Fin n)} {π : Equiv.Perm (Fin n)} (hks : mutateSeq ks B0 = relabel π B)
+  {σ : Equiv.Perm (Fin n)} (hσ : InLambda B σ) (hsel : SageSelected (companionAt B σ))
+
+include hskew0 hup0 hconn0 hwild0 hks hσ hsel
+
+/-- **End to end at the best class** (search rule alone): the input is mutation-acyclic, and the program halts with
+`True` and never answers `False`. -/
+theorem adjS_correct_best :
+    MutationAcyclic ((companionAt B σ)ᵀ - companionAt B σ) ∧
+      AdjSRunsWith (companionAt B σ) (sageS n) (fun _ _ => False) true ∧
+      ¬ AdjSRunsWith (companionAt B σ) (sageS n) (fun _ _ => False) false :=
+  ⟨adjSRunsWith_yes (companion_isUnitri _) (adjSRunsWith_sage_true hskew0 hup0 hconn0 hwild0 hks hσ hsel),
+    adjSRunsWith_sage_true hskew0 hup0 hconn0 hwild0 hks hσ hsel,
+    adjSRunsWith_sage_not_false hskew0 hup0 hconn0 hwild0 hks hσ hsel⟩
+
+end BestEnd
 
 end QuiverMutation.UserImpl

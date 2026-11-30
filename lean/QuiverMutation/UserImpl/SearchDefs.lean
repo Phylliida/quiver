@@ -1,4 +1,7 @@
-import QuiverMutation.UserImpl.TermCorrect
+import QuiverMutation.UserImpl.ZEmptyCPlus
+import QuiverMutation.UserImpl.EigenBounds
+import QuiverMutation.SpectralExists
+import QuiverMutation.DominantLimit
 
 /-!
 # The simple-basis search rule: definitions and the augmented loop (SEARCH-RULE-BLUEPRINT S1)
@@ -23,6 +26,11 @@ namespace QuiverMutation.UserImpl
 open Matrix
 
 variable {n : ℕ}
+
+/-- The eigenspace check of the program: the left `λ₊`- and `λ₋`-eigenspaces of `c` are the lines of `v₊`, `v₋`
+(the same proposition as `EigenCheck` of `TermMain.lean`, restated here to keep this file's imports light). -/
+def EigenLines (U : Mat n) (lp lm : ℝ) (vp vm : Fin n → ℝ) : Prop :=
+  (∀ w, w ᵥ* coxR U = lp • w → ∃ a : ℝ, w = a • vp) ∧ (∀ w, w ᵥ* coxR U = lm • w → ∃ a : ℝ, w = a • vm)
 
 /-- A **candidate** `(N, S)`. -/
 def IsCand (U : Mat n) (ψ : Fin n → ℝ) (N S : Mat n) : Prop :=
@@ -67,7 +75,7 @@ returns `b`: Sage's beacon with its asserts and the eigenspace check, the main l
 no entry cap. `R = fun _ _ => False` is the search rule alone; `R = AllRules U` adds all structural rules. -/
 def AdjSRunsWith (U : Mat n) (s : ℝ) (R : (Fin n → ℝ) → (Fin n → Vec n) → Prop) (b : Bool) : Prop :=
   0 < s ∧ ∃ (lp lm : ℝ) (vp vm : Fin n → ℝ), EigenOK U lp lm vp vm ∧ IsEchelon vp ∧ IsEchelon vm ∧
-    EigenCheck U lp lm vp vm ∧ AdjWindowReturns s lp vp vm ∧
+    EigenLines U lp lm vp vm ∧ AdjWindowReturns s lp vp vm ∧
     SRunsTo U (beaconOfR U s vp vm) (adjWindow s lp vp vm) (R (beaconOfR U s vp vm)) b
 
 section Loop

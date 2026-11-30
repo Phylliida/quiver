@@ -63,14 +63,14 @@ lemma cand_line {w v : Fin n → ℝ} {a : ℝ} (h : IsCand U ψ N S) (hw : w �
 
 /-- **The `λ₊`-eigenline of `c_B`.** -/
 theorem cand_eigline_p (hU : IsUnitri U) (h : IsCand U ψ N S) {lp lm : ℝ} {vp vm : Fin n → ℝ}
-    (hchk : EigenCheck U lp lm vp vm) {w : Fin n → ℝ} (hw : w ᵥ* toReal (coxeter (quivN N)) = lp • w) :
+    (hchk : EigenLines U lp lm vp vm) {w : Fin n → ℝ} (hw : w ᵥ* toReal (coxeter (quivN N)) = lp • w) :
     ∃ a : ℝ, w = a • (vp ᵥ* toReal S⁻¹) := by
   obtain ⟨a, ha⟩ := hchk.1 _ (cand_left_eig_back hU h hw)
   exact ⟨a, cand_line h ha⟩
 
 /-- **The `λ₋`-eigenline of `c_B`.** -/
 theorem cand_eigline_m (hU : IsUnitri U) (h : IsCand U ψ N S) {lp lm : ℝ} {vp vm : Fin n → ℝ}
-    (hchk : EigenCheck U lp lm vp vm) {w : Fin n → ℝ} (hw : w ᵥ* toReal (coxeter (quivN N)) = lm • w) :
+    (hchk : EigenLines U lp lm vp vm) {w : Fin n → ℝ} (hw : w ᵥ* toReal (coxeter (quivN N)) = lm • w) :
     ∃ a : ℝ, w = a • (vmS U vp vm ᵥ* toReal S⁻¹) := by
   obtain ⟨a, ha⟩ := hchk.2 _ (cand_left_eig_back hU h hw)
   rcases vmS_cases U vp vm with e | e
@@ -212,7 +212,7 @@ lemma jForm_iso (hU : IsUnitri U) {v : Fin n → ℝ} {l : ℝ} (hv : v ᵥ* cox
 
 /-- **Candidates are connected.** -/
 theorem cand_connected (hU : IsUnitri U) {lp lm : ℝ} {vp vm : Fin n → ℝ} (he : EigenOK U lp lm vp vm)
-    (hchk : EigenCheck U lp lm vp vm) {s : ℝ} (hs : 0 < s) (hψ : ψ = beaconOfR U s vp vm)
+    (hchk : EigenLines U lp lm vp vm) {s : ℝ} (hs : 0 < s) (hψ : ψ = beaconOfR U s vp vm)
     (h : IsCand U ψ N S) : IsConnected (quivN N) := by
   classical
   by_contra hc

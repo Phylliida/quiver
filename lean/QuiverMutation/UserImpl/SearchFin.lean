@@ -118,7 +118,7 @@ lemma cand_J_le {N S : Mat n} (h : IsCand U ψ N S) {j : Fin n}
   nlinarith
 
 /-- **For fixed `N`, finitely many candidates are compatible with the start family.** -/
-theorem candS_finite (hU : IsUnitri U) (he : EigenOK U lp lm vp vm) (hchk : EigenCheck U lp lm vp vm)
+theorem candS_finite (hU : IsUnitri U) (he : EigenOK U lp lm vp vm) (hchk : EigenLines U lp lm vp vm)
     (hs : 0 < s) (hψ : ψ = beaconOfR U s vp vm) (N : Mat n) :
     {S : Mat n | IsCand U ψ N S ∧ CandOK S (initFamily ψ)}.Finite := by
   classical
@@ -293,7 +293,7 @@ theorem candS_finite (hU : IsUnitri U) (he : EigenOK U lp lm vp vm) (hchk : Eige
     rw [colMat_mulVec_fam, Matrix.mul_assoc, mul_nonsing_inv _ hP0, Matrix.mul_one]
 
 /-- **C4: finitely many candidates are compatible with the start family.** -/
-theorem cand0_finite (hU : IsUnitri U) (he : EigenOK U lp lm vp vm) (hchk : EigenCheck U lp lm vp vm)
+theorem cand0_finite (hU : IsUnitri U) (he : EigenOK U lp lm vp vm) (hchk : EigenLines U lp lm vp vm)
     (hs : 0 < s) (hψ : ψ = beaconOfR U s vp vm) :
     {p : Mat n × Mat n | IsCand U ψ p.1 p.2 ∧ CandOK p.2 (initFamily ψ)}.Finite := by
   refine ((matbox_finite (n + trace (coxU U))).biUnion fun N _ =>
