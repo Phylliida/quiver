@@ -835,3 +835,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   weighted potential 𝓛 = n log(F/(n hmin)) + nΨ − Σ log b_i, F = Σ b_i h_i, firing update b_j += p b_i keeps F;
   other steps don't raise 𝓛; ≤ n²(n+1)X firings with p b_i/b_j ≥ 1/n or p h_j/h_i ≥ 1/n². Open: doubly-small
   firings. Recording R17; DESCENT prompt v2.
+- User: wants (1) poly-time version close to their adjacent program, (2) can the grid become a single parameter. Idea: single algebraic beacon is δ-good with δ ≥ 2^{-poly} (Liouville) — may suffice if caps depend on log(1/δ). Reading δ-good/goods/caps in writeup.
+- Cleanup helper DONE 3c6bc67 (no lints needed; Axioms split into 3 parts ~20s via hoisting #check_no_axioms; scripts/check_axioms.sh; UnitGlue lemmas now corollaries of UnitAlgoRun). Verified OK.
+- Wrote PROVER-PROMPT-SINGLE.md: goal = single input-computable parameter s with log(1/δ) ≤ poly(n,L); facts: walls (n residues mod 2logρ), transport κ±, beacon never on a wall (deg s² > n), δ enters only via log(1/δ); barriers: L unknown (best bound doubly exp in n), walls not listed, fixed beacon no 1/poly margin, sign choices.
