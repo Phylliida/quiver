@@ -211,3 +211,7 @@ import QuiverMutation.DecideFinal
 import QuiverMutation.UnitGlue
 import QuiverMutation.WildGap
 import QuiverMutation.WildGapCert
+import QuiverMutation.UserImpl.RulesRoots
+import QuiverMutation.UserImpl.RulesR1
+import QuiverMutation.UserImpl.RulesTri
+import QuiverMutation.UserImpl.RulesProgram

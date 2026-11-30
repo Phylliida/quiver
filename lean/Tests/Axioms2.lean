@@ -119,3 +119,18 @@ open QuiverMutation
 #print axioms QuiverMutation.WildGap.least_thr_le_mGap
 #print axioms QuiverMutation.WildGap.cert_thr_gap
 #print axioms QuiverMutation.WildGap.mGap_le
+-- loop-detection rules, Tier 1 (2026-11-29)
+#print axioms QuiverMutation.UserImpl.psiFinite_of_obtuse
+#print axioms QuiverMutation.UserImpl.psiFinite_of_astep_obtuse
+#print axioms QuiverMutation.UserImpl.not_psiFinite_of_r1
+#print axioms QuiverMutation.UserImpl.not_psiFinite_of_r1Fires
+#print axioms QuiverMutation.UserImpl.not_psiFinite_of_tri
+#print axioms QuiverMutation.UserImpl.not_psiFinite_of_triFires
+#print axioms QuiverMutation.UserImpl.not_psiFinite_of_ruleFires
+#print axioms QuiverMutation.UserImpl.adjRules_true
+#print axioms QuiverMutation.UserImpl.adjRules_of_adjRunsTo
+#print axioms QuiverMutation.UserImpl.adjRules_of_adjRunsTo_generic
+#print axioms QuiverMutation.UserImpl.adjRunsWithRules_yes
+#print axioms QuiverMutation.UserImpl.adjRunsWithRules_of_adjRunsWith
+#print axioms QuiverMutation.UserImpl.adjRules_no_best_class
+#print axioms QuiverMutation.UserImpl.adjRules_no_best_class_capped
