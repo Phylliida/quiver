@@ -22,3 +22,14 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.pchain_bounded
 #print axioms QuiverMutation.UserImpl.zempty_gram_finite
 #print axioms QuiverMutation.UserImpl.zempty_caught
+#print axioms QuiverMutation.UserImpl.adjFull_correct
+#print axioms QuiverMutation.UserImpl.adjFull_false_of_cyclic
+#print axioms QuiverMutation.UserImpl.eigenCheck_sage
+#print axioms QuiverMutation.UserImpl.allRules_sage_noFire
+#print axioms QuiverMutation.UserImpl.adjFull_sage_run
+#print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_true
+#print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_not_false
+#print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_iff
+#print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_iff_adj
+#print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_iff_capE
+#print axioms QuiverMutation.UserImpl.adjFull_correct_best
