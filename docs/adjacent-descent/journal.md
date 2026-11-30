@@ -1168,3 +1168,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   (ii) U has a root frame to an acyclic V. (⇐): lem:shift at large m (sgn Φ^m Le_k = sgn ℓ⁺ = sgn a·sgn λ₊).
   (⇒): τ-shift lemma. Sanity test vs FN impostor: does an FN order with braid-orbit congruence pass (i)?
 - Two-test criterion: 0/24 mismatches on batch quivers; FN Q passes (i) but no acyclic braid form (≤16). Plan in SIMPLE-POLY-PLAN.md.
+- 2026-11-30 (Fable 5.2 descent run, overnight): v9d-without-J⁺ strategy (computable), matching closure, global firing, lemma PE, SA shown false (E6, dynamic (v) harmless), K-v reduction; open K-v/LR/BK/(i)/labelled structure. See prover-runs/STATUS-2026-11-30-morning.md.
+- USER: go. Starting experiment helper (accelerated braid descent) + Lean helper a7d68ae6 (two-test criterion).
+- Spawned experiment helper af563a20 (accelerated braid descent, REPORT in simple-poly/); sent TwoTest.lean task to a7d68ae6. Waiting.
