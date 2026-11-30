@@ -1311,3 +1311,22 @@ The prover read the draft of the readable decidability paper and proposes a rest
 * **Dependencies:** Speyer–Thomas + Nakanishi–Zelevinsky, Kac, Ringel, and the slice theorem (or Krammer).
 * **The one risk:** Krammer's theorem is stated for the standard geometric realization. Using our own slice theorem
   for a single `u` avoids that risk.
+
+## R33 Theorem S needs the normalization in the bound (prover-logs/logs-33.txt, 2026-11-30)
+
+**Claim (VERIFIED).** Theorem S v1 (macro-steps ≤ p(n, log β) for *any* nonzero λ±) is false.
+* **Example:** n = 4, β = 3, U = [[1,−1,−3,2],[0,1,0,−1],[0,0,1,−1],[0,0,0,1]], identity order in O⁺.
+  * λ₊ = L(ρ) and λ₋ = −εL(ρ⁻¹), with L(t) = (t³+t²+t+1, t²−2t−1, −t²−2t−3, 2−2t²).
+  * J = ε(144(ρ+ρ⁻¹)+192).
+* **At ε = 0** first-found descent is periodic: 9 moves per period, 6 of them with g ≠ 2, heights scaled by θ per
+  period.
+* **ε = 2^{−30M−30}** gives at least 6M macro-steps.
+* **Our check** (`docs/adjacent-descent/simple-poly`, ExactOrder at the identity order):
+  * the eigenvector identity, J₀ ≈ 978.83, Λ-membership and the sign test all confirmed;
+  * macro-steps ≈ 1.25·log₂(normalization ratio): 4 with the adjugate rows, 300 at ratio 2^240.
+* **Consequence.**
+  * The step count scales with the distance along the Coxeter axis between the start frame and the slice selected
+    by u. That distance is |log u| / log ρ² periods, which is natural.
+  * The prompt is now v2 (v1 is in `old/`): the bound is p(n, log β, h), where h is the coefficient bit height of
+    λ± ∈ ℤ[ρ]ⁿ. The adjugate rows have polynomial h.
+  * J/‖ψ‖² is not the controlling parameter: a deep instance had 10^{−90} and took 15 macro-steps.

@@ -1178,3 +1178,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Experiment helper DONE (c0b70bc): 0 wrong on 1401; (a) suffices, (b) never needed; ≤53 macros, ~log X; P3=Πh drops const factor per n-window (worst ×0.62); stalls exist; one-direction rules incomplete; forward-first+fallback & best-drop complete. Saving REPORT.md.
 - Saved simple-poly/REPORT.md; reproduced U_k j=50 (1 macro) and deep n=5 X~350 (13-16 macros). Plan §6 added. Next: prover prompt.
 - Wrote PROVER-PROMPT-SIMPLEPOLY.md (Theorem S: first-found descent at O⁺ stops within poly macro-steps; [proved] P1-P7 incl. CAP, completeness adjFull_correct_best; data; barriers). Style grep clean. J>0 ⇔ κ₊κ₋<0 ⇔ u>0 checked.
+- USER: rephrase beacon statements in spth.tex language. Reading spth.tex.
+- USER: pointed to prover-logs/logs-33.txt. Reading.
+- logs-33 (prover): counterexample to Theorem S v1 with unrestricted λ± normalization (n=4, β=3; ψ→λ₊ limit has periodic
+  9-move descent; ε=2^{-30M} gives ≥6M macros). VERIFIED with our engine: macros ≈1.25·log₂(s²) (4 default; 300 at s²=2^240).
+  ‖ψ‖²/J not the controlling parameter (deep X=248: 15 macros at 10^90). Fix: v2 bounds macros by poly(n, log β, h),
+  h = coefficient bit height of λ± ∈ ℤ[ρ]^n (adjugate rows have h = poly). v1 backed up in old/.

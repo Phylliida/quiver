@@ -10,7 +10,7 @@ This prompt is self-contained.
 **Prove Theorem S (§2).**
 
 **Only a complete proof is wanted.** It must cover every rank `n`, every connected mutation-acyclic quiver of wild
-type, and every order in the class `O⁺`, with an explicit polynomial.
+type, every order in the class `O⁺`, and every admissible choice of `λ±` (§1), with an explicit polynomial.
 
 **Not wanted:**
 * bounds for special families (fixed rank, small entries, trees, the families in §4);
@@ -49,7 +49,10 @@ Put `β = max |b_ij|`.
 **Spectral data.** Assume:
 * **(Sp)** `c` has a simple real eigenvalue `ρ > 1` with `|μ| < ρ` for all other eigenvalues `μ`.
 
-Let `λ₊`, `λ₋` be nonzero left eigenvectors, `λ±c = ρ^{±1}λ±`, with entries in `ℚ(ρ)`.
+Let `λ₊`, `λ₋` be nonzero left eigenvectors, `λ±c = ρ^{±1}λ±`, whose entries lie in `ℤ[ρ]`. Write each entry as
+`Σ_{k<n} a_k ρ^k` with `a_k ∈ ℤ`, and let `h ≥ 1` be such that every coefficient `a_k` occurring has `|a_k| ≤ 2^h`
+(the *bit height* of the normalization). Such `λ±` are *admissible*. An example: the first nonzero rows of the
+adjugates of `c − ρ^{±1}I`, whose bit height is polynomial in `n` and `log(1 + β)`.
 * Then `λ₊U⁻¹λ₊ᵀ = λ₋U⁻¹λ₋ᵀ = 0`.
 * `J := λ₊U⁻¹λ₋ᵀ + λ₋U⁻¹λ₊ᵀ = (1 − ρ⁻¹)·λ₊U⁻¹λ₋ᵀ`.
 * **Normalize the relative sign:** replace `λ₋` by `−λ₋` if necessary so that `J > 0`.
@@ -100,10 +103,12 @@ after the first acts on the two vectors produced by the previous move.
 
 ## 2. Theorem S (the goal)
 
-> There is a polynomial `p` such that for every connected mutation-acyclic quiver `B` of wild type and every
-> `σ ∈ O⁺`, first-found descent at `U(B, σ)` stops after at most `p(n, log₂(1 + β))` macro-steps.
+> There is a polynomial `p` such that for every connected mutation-acyclic quiver `B` of wild type, every
+> `σ ∈ O⁺`, and every admissible `λ±` of bit height `h` with `J > 0`, first-found descent at `U(B, σ)` stops after
+> at most `p(n, log₂(1 + β), h)` macro-steps.
 
-By (P2) below, it then stops at an acyclic Gram matrix.
+For the adjugate rows, `h` is polynomial in `n` and `log(1 + β)`, and by (P2) below the descent then stops at an
+acyclic Gram matrix. The dependence on `h` cannot be dropped (§5).
 
 ## 3. Known results
 
@@ -221,6 +226,23 @@ only reorders the pair. Within the next `n` macro-steps `Πh` always dropped by 
 * **Higher-rank affine blocks.** `Ã₂` has no pair with `g = 2`. Stretches built inside `Ã₂`, `Ã₃` and `D̃₄` blocks
   were nevertheless always entered through a `g = 2` pair (§4). A proof must either explain why first-found descent
   does this, or bound such blocks another way.
+
+* **The normalization matters, so the bound must depend on `h`.** Take `n = 4`, `β = 3` and the identity order, with
+  `U = [[1, −1, −3, 2], [0, 1, 0, −1], [0, 0, 1, −1], [0, 0, 0, 1]]`.
+  * This quiver is mutation-acyclic: mutating at 4 and then at 2 gives an acyclic quiver. The identity order lies in
+    `O⁺`.
+  * The Coxeter polynomial is `t⁴ − 4t³ − 6t² − 4t + 1`, with `ρ ≈ 5.2745`. Put
+    `L(t) = (t³+t²+t+1, t²−2t−1, −t²−2t−3, 2−2t²)`. Then `λ₊ = L(ρ)` and `λ₋ = −ε·L(ρ⁻¹)` are left eigenvectors, and
+    `J = ε(144(ρ+ρ⁻¹) + 192) > 0`.
+  * **At `ε = 0`** (the boundary `J = 0`), first-found descent is exactly periodic: a block of 9 moves, 6 of them with
+    `g ≠ 2`, repeats forever, with all heights multiplied by some `θ ∈ (1/16, 1)` per period.
+  * **For `ε = 2^{−30M−30}`** the descent follows at least `M` periods, so it takes at least `6M` macro-steps, while
+    the bit height of the normalization is about `30M`.
+  * Measured on the same quiver: the number of macro-steps grows linearly in `log₂` of the normalization ratio,
+    about 1.25 macro-steps per bit. It is 4 for the adjugate rows and 300 at ratio `2^{240}`.
+* **`J/‖ψ‖²` alone does not control the count.** It tends to 0 in the example above, but deep instances with
+  `J/‖ψ‖²_∞ ≈ 10^{−90}` finished in 15 macro-steps. An arbitrary real normalization could also place the beacon
+  extremely close to a wall. Bit height rules out both effects, through Liouville-type lower bounds.
 
 ## 6. What to report
 
