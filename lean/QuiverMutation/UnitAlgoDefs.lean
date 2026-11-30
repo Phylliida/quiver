@@ -1,4 +1,5 @@
 import QuiverMutation.UnitAlgoRun
+import QuiverMutation.MatArr
 
 /-!
 # The one-vertex extension algorithm (computable, with a step counter)
@@ -73,6 +74,18 @@ def fuel (n : ℕ) : ℕ := n ^ 3 + 1
 /-- Mutate at `k` and check the guard (`none`: abandon). -/
 def mutG (k : Fin n) (M : Mat n) (ms : List (Fin n)) : Costed (Option (Mat n × List (Fin n))) :=
   tick (cMut n) >>= fun _ => pure (if guardOK (mutate k M) then some (mutate k M, ms ++ [k]) else none)
+
+/-- `mutG` for compiled code: the mutated matrix is materialized once (`MatArr.lean`), so the states of the games
+are array reads instead of nested closures. -/
+def mutGFast (k : Fin n) (M : Mat n) (ms : List (Fin n)) : Costed (Option (Mat n × List (Fin n))) :=
+  tick (cMut n) >>= fun _ =>
+    let M' : Mat n := arrMat (matArr (mutate k M))
+    pure (if guardOK M' then some (M', ms ++ [k]) else none)
+
+/-- Compiled code runs `mutGFast` (a proved equation). -/
+@[csimp] theorem mutG_eq_mutGFast : @mutG = @mutGFast := by
+  funext n k M ms
+  simp only [mutG, mutGFast, arrMat_matArr]
 
 /-- `a` is a source of `H`. -/
 def isSrcB (M : Mat n) (H : Finset (Fin n)) (a : Fin n) : Bool := decide (∀ j ∈ H, 0 ≤ M a j)

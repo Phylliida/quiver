@@ -134,3 +134,6 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjRunsWithRules_of_adjRunsWith
 #print axioms QuiverMutation.UserImpl.adjRules_no_best_class
 #print axioms QuiverMutation.UserImpl.adjRules_no_best_class_capped
+-- runnable decidePoly (2026-11-29)
+#print axioms QuiverMutation.arrMat_matArr
+#print axioms QuiverMutation.UnitAlgo.mutG_eq_mutGFast

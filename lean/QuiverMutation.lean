@@ -215,3 +215,4 @@ import QuiverMutation.UserImpl.RulesRoots
 import QuiverMutation.UserImpl.RulesR1
 import QuiverMutation.UserImpl.RulesTri
 import QuiverMutation.UserImpl.RulesProgram
+import QuiverMutation.MatArr
