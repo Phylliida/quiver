@@ -1000,3 +1000,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Insight: beacon not generic on all inputs (ψ-null real roots, e.g. V≠0/disconnected); zero heights are inert and J fires (J=0) ⇒ NO, sound. Relax WP5/WP6/WP8 to heights ≥ 0 ⇒ T1 needs NO genericity. Program check (a) = λ± simple roots (algebraic), implies 1-dim eigenlines.
 - 2026-11-29: Fable 5.2 main-thread prover run on DESCENT v7.3 in progress; journal at prover-runs/fable52-descent-v7.1-journal.md (no result yet).
 - Relaxed to nonneg heights (InfRun, RuleInv, RulesGen, TermMain); nonhalt_run/nonhalt_Zempty no longer need genericity or 2 ≤ n.
+- Route A checkpoint 2: Fitting, Cover, SimpleSystem done (~1800 lines; exists_simpleSystem). Approved rest (Generate, TheoremW, S0 backward induction, S2 → ∀ S, Nonempty (Shadow U ψ (subFam C S rfl))).
