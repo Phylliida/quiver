@@ -994,3 +994,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Route A checkpoint (Steps A–C, ~1100 lines, Wide/Basic,Simple,Proj,Reflect,Lattice; sanity script 52 cases). Approved simple-system route for Step D (Fitting, Cover, SimpleSystem, Generate, TheoremW, S2 + S0). Next checkpoint after SimpleSystem.
 - WP4 (me): UserImpl/ShadowSound.lean — Shadow structure (σ, N, C) for subFam; prove jval>0 (back-substitution x ≥ d), bval ≥ ΣN² ≥ 0 (P=(I−N)⁻¹ ≥ I+N), then path-shadow inequality (path counts + det C matching).
 - WP4 part 1: ShadowSound.lean (Shadow structure; inv_props of (1−N)⁻¹; jval_pos; bval_ge ≥ ΣN²). Next: path-shadow inequality.
+- WP4 DONE: ShadowSound.lean (N_le_m, P_le_paths, jval_le_psLhs, prefix_silent_of_shadow). Correctness T2 now needs only Statement S (Route A S2+S0).

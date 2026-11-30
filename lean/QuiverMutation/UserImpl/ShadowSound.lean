@@ -176,6 +176,212 @@ theorem bval_ge : ∑ a, ∑ b, sh.Nr a b ^ 2 ≤ bval U v := by
   rw [sq]
   exact mul_le_mul_of_nonneg_right ((sh.inv_props a).2.2.2 b) (sh.Nr_nonneg a b)
 
+/-! ### Path shadow -/
+
+/-- `m = ⌊√b⌋` bounds every entry of `N`. -/
+lemma N_le_m (a b : Fin k) : sh.Nr a b ≤ (Nat.sqrt ⌊bval U v⌋.toNat : ℝ) := by
+  have hb := sh.bval_ge
+  have hsq : sh.Nr a b ^ 2 ≤ bval U v := by
+    refine le_trans ?_ hb
+    have h1 : sh.Nr a b ^ 2 ≤ ∑ b', sh.Nr a b' ^ 2 :=
+      Finset.single_le_sum (f := fun b' => sh.Nr a b' ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ b)
+    have h2 : ∑ b', sh.Nr a b' ^ 2 ≤ ∑ a', ∑ b', sh.Nr a' b' ^ 2 :=
+      Finset.single_le_sum (f := fun a' => ∑ b', sh.Nr a' b' ^ 2)
+        (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+    linarith
+  have hN : sh.Nr a b = (sh.N a b : ℝ) := rfl
+  rw [hN] at hsq ⊢
+  have hNn := sh.N_nonneg a b
+  have hz : (sh.N a b) ^ 2 ≤ ⌊bval U v⌋ := by
+    rw [Int.le_floor]; push_cast; exact hsq
+  have hz' : (sh.N a b).toNat ^ 2 ≤ ⌊bval U v⌋.toNat := by
+    have : ((sh.N a b).toNat : ℤ) = sh.N a b := Int.toNat_of_nonneg hNn
+    zify [Int.toNat_of_nonneg (le_trans (sq_nonneg _) hz)]
+    rw [this]; exact hz
+  have := Nat.le_sqrt'.2 hz'
+  have hc : (sh.N a b : ℝ) = ((sh.N a b).toNat : ℝ) := by
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg hNn]
+  rw [hc]; exact_mod_cast this
+
+/-- **Path counts**: `P_ab ≤ m(1+m)^{(b−a)−1}` for `a < b`, when every entry of `N` is `≤ m`. -/
+lemma P_le_paths {m : ℝ} (hm0 : 0 ≤ m) (hm : ∀ a b, sh.Nr a b ≤ m) :
+    ∀ a b : Fin k, a < b → sh.P a b ≤ m * (1 + m) ^ (b.val - a.val - 1) := by
+  intro a b hab
+  induction hd : b.val - a.val using Nat.strong_induction_on generalizing a with
+  | _ d ih =>
+    rw [sh.P_rec, if_neg (ne_of_lt hab), zero_add]
+    -- split the sum: `c ≤ a` (zero), `c = b`, `a < c < b`, `c > b` (zero)
+    have hsplit : ∑ c, sh.Nr a c * sh.P c b ≤
+        m * 1 + ∑ c ∈ Finset.univ.filter (fun c => a < c ∧ c < b), m * (m * (1 + m) ^ (b.val - c.val - 1)) := by
+      have hb1 : sh.P b b = 1 := (sh.inv_props b).2.2.1
+      rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun c => a < c ∧ c < b)]
+      have hrest : ∑ c ∈ Finset.univ.filter (fun c => ¬ (a < c ∧ c < b)), sh.Nr a c * sh.P c b ≤ m * 1 := by
+        rw [← Finset.sum_erase_add _ _ (show b ∈ Finset.univ.filter (fun c => ¬ (a < c ∧ c < b)) by simp)]
+        have hz : ∑ c ∈ (Finset.univ.filter (fun c => ¬ (a < c ∧ c < b))).erase b,
+            sh.Nr a c * sh.P c b = 0 := by
+          refine Finset.sum_eq_zero fun c hc => ?_
+          simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and, not_and,
+            not_lt] at hc
+          by_cases hac : a < c
+          · have hcb : b < c := lt_of_le_of_ne (hc.2 hac) (Ne.symm hc.1)
+            rw [(sh.inv_props c).2.1 b hcb, mul_zero]
+          · rw [sh.Nr_upper a c (not_lt.1 hac), zero_mul]
+        rw [hz, zero_add, hb1, mul_one, mul_one]; exact hm a b
+      have hmid : ∑ c ∈ Finset.univ.filter (fun c => a < c ∧ c < b), sh.Nr a c * sh.P c b ≤
+          ∑ c ∈ Finset.univ.filter (fun c => a < c ∧ c < b), m * (m * (1 + m) ^ (b.val - c.val - 1)) := by
+        refine Finset.sum_le_sum fun c hc => ?_
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hc
+        have hlt : b.val - c.val < d := by
+          have := Fin.lt_def.1 hc.1; have := Fin.lt_def.1 hc.2; omega
+        have hPc := ih _ hlt c hc.2 rfl
+        exact mul_le_mul (hm a c) hPc ((sh.inv_props c).1 b) hm0
+      linarith
+    refine le_trans hsplit ?_
+    -- `m + Σ_{a<c<b} m·m(1+m)^{b-c-1} ≤ m(1+m)^{b-a-1}`: geometric sum over `j = b - c ∈ [1, d-1]`
+    have hgeo : ∀ e : ℕ, m + ∑ j ∈ Finset.range e, m * (m * (1 + m) ^ j) = m * (1 + m) ^ e := by
+      intro e
+      induction e with
+      | zero => simp
+      | succ e ihe => rw [Finset.sum_range_succ, ← add_assoc, ihe]; ring
+    have hinj : ∑ c ∈ Finset.univ.filter (fun c => a < c ∧ c < b), m * (m * (1 + m) ^ (b.val - c.val - 1)) ≤
+        ∑ j ∈ Finset.range (b.val - a.val - 1), m * (m * (1 + m) ^ j) := by
+      set F := Finset.univ.filter (fun c : Fin k => a < c ∧ c < b)
+      set φ : Fin k → ℕ := fun c => b.val - c.val - 1
+      have hφ : ∀ x ∈ F, ∀ y ∈ F, φ x = φ y → x = y := by
+        intro x hx y hy he
+        simp only [F, Finset.mem_filter, Finset.mem_univ, true_and] at hx hy
+        have := Fin.lt_def.1 hx.2; have := Fin.lt_def.1 hy.2
+        exact Fin.ext (by simp only [φ] at he; omega)
+      rw [← Finset.sum_image (f := fun j => m * (m * (1 + m) ^ j)) hφ]
+      refine Finset.sum_le_sum_of_subset_of_nonneg (fun j hj => ?_) (fun j _ _ => by positivity)
+      obtain ⟨c, hc, rfl⟩ := Finset.mem_image.1 hj
+      simp only [F, Finset.mem_filter, Finset.mem_univ, true_and] at hc
+      simp only [Finset.mem_range, φ]
+      have := Fin.lt_def.1 hc.1; have := Fin.lt_def.1 hc.2; omega
+    have := hgeo (b.val - a.val - 1)
+    rw [hd] at this hinj
+    linarith
+
+/-- `Σ_{a<b} x_a x_b = ½ Σ_{a≠b} x_a x_b`. -/
+lemma sum_lt_eq_half (x : Fin k → ℝ) :
+    ∑ a, ∑ b, (if a < b then x a * x b else 0) = (∑ a, ∑ b, (if a ≠ b then x a * x b else 0)) / 2 := by
+  have hsplit : ∀ a b, (if a ≠ b then x a * x b else 0) =
+      (if a < b then x a * x b else 0) + (if b < a then x a * x b else 0) := by
+    intro a b
+    rcases lt_trichotomy a b with h | rfl | h
+    · simp [h, ne_of_lt h, not_lt.2 h.le]
+    · simp
+    · simp [h, ne_of_gt h, not_lt.2 h.le]
+  have hswap : ∑ a, ∑ b, (if b < a then x a * x b else 0) = ∑ a, ∑ b, (if a < b then x a * x b else 0) := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+    split_ifs <;> ring
+  simp only [hsplit, Finset.sum_add_distrib, hswap]; ring
+
+/-- A nonzero monomial of `det C`: `C (π i) i ≥ 1` for all `i`. -/
+lemma exists_perm_C : ∃ π : Equiv.Perm (Fin k), ∀ i, 1 ≤ sh.C (π i) i := by
+  have hdet : sh.C.det ≠ 0 := sh.C_unit.ne_zero
+  rw [Matrix.det_apply] at hdet
+  obtain ⟨π, -, hπ⟩ := Finset.exists_ne_zero_of_sum_ne_zero hdet
+  refine ⟨π, fun i => ?_⟩
+  have hprod : ∏ j, sh.C (π j) j ≠ 0 := by
+    intro h; apply hπ; rw [h, smul_zero]
+  have hi : sh.C (π i) i ≠ 0 := fun h => hprod (Finset.prod_eq_zero (Finset.mem_univ i) h)
+  have := sh.C_nonneg (π i) i
+  omega
+
+include sh in
+/-- **Path shadow is sound**: `J(v) ≤ Σh² + w Σ_{a<b} h_a h_b` with `w = m(1+m)^{k-2}`, `m = ⌊√b(v)⌋`. -/
+theorem jval_le_psLhs : jval U ψ v ≤ psLhs ψ v (psW (bval U v) k) := by
+  set m : ℝ := (Nat.sqrt ⌊bval U v⌋.toNat : ℝ)
+  have hm0 : 0 ≤ m := by positivity
+  set w := psW (bval U v) k
+  have hw : w = m * (1 + m) ^ (k - 2) := rfl
+  have hw0 : 0 ≤ w := psW_nonneg _ _
+  set d := hts ψ sh.σ
+  have hd : ∀ a, 0 < d a := fun a => by simp only [d]; rw [hts_apply]; exact sh.ht_pos a
+  -- `P_ab ≤ w` above the diagonal
+  have hPw : ∀ a b : Fin k, a < b → sh.P a b ≤ w := by
+    intro a b hab
+    refine (sh.P_le_paths hm0 sh.N_le_m a b hab).trans ?_
+    rw [hw]
+    refine mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) ?_) hm0
+    have := b.isLt; have := Fin.lt_def.1 hab; omega
+  -- step 1: `J(σ) ≤ Σ d² + w Σ_{a<b} d_a d_b`
+  have hJσ : jval U ψ sh.σ ≤ ∑ a, d a ^ 2 + w * ∑ a, ∑ b, (if a < b then d a * d b else 0) := by
+    unfold jval
+    change d ⬝ᵥ (sh.P *ᵥ d) ≤ _
+    simp only [dotProduct, mulVec, Finset.mul_sum, Finset.mul_sum]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun a _ => ?_
+    have hsq : d a ^ 2 = ∑ b, (if a = b then d a * d b else 0) := by
+      rw [Finset.sum_ite_eq]; simp [sq]
+    rw [hsq, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun b _ => ?_
+    rcases lt_trichotomy a b with h | rfl | h
+    · rw [if_neg (ne_of_lt h), if_pos h, zero_add]
+      have := hPw a b h
+      have hab := mul_pos (hd a) (hd b)
+      nlinarith
+    · rw [if_pos rfl, if_neg (lt_irrefl a), (sh.inv_props a).2.2.1]; ring_nf; rfl
+    · rw [if_neg (ne_of_gt h), if_neg (not_lt.2 h.le), (sh.inv_props a).2.1 b h]; simp
+  -- step 2: heights of `v` dominate those of `σ` through a permutation
+  have hhv : hts ψ v = sh.C.map (Int.cast : ℤ → ℝ) *ᵥ d := by
+    have := hts_change ψ sh.σ sh.C; rw [← sh.v_eq] at this; exact this
+  obtain ⟨π, hπ⟩ := sh.exists_perm_C
+  have hdh : ∀ i, d i ≤ hts ψ v (π i) := by
+    intro i
+    rw [hhv]
+    simp only [mulVec, dotProduct, map_apply]
+    have := Finset.single_le_sum (f := fun b => (sh.C (π i) b : ℝ) * d b)
+      (fun b _ => mul_nonneg (by exact_mod_cast sh.C_nonneg (π i) b) (hd b).le) (Finset.mem_univ i)
+    have h1 : (1 : ℝ) ≤ sh.C (π i) i := by exact_mod_cast hπ i
+    nlinarith [hd i]
+  set h := hts ψ v
+  have hdpos : ∀ i, 0 ≤ d i := fun i => (hd i).le
+  have hsq : ∑ a, d a ^ 2 ≤ ∑ a, h a ^ 2 := by
+    calc ∑ a, d a ^ 2 ≤ ∑ a, h (π a) ^ 2 :=
+          Finset.sum_le_sum fun a _ => pow_le_pow_left₀ (hdpos a) (hdh a) 2
+      _ = ∑ a, h a ^ 2 := Equiv.sum_comp π (fun a => h a ^ 2)
+  have hcross : ∑ a, ∑ b, (if a < b then d a * d b else 0) ≤
+      ∑ a, ∑ b, (if a < b then h a * h b else 0) := by
+    rw [sum_lt_eq_half, sum_lt_eq_half]
+    refine div_le_div_of_nonneg_right ?_ (by norm_num)
+    calc ∑ a, ∑ b, (if a ≠ b then d a * d b else 0)
+        ≤ ∑ a, ∑ b, (if a ≠ b then h (π a) * h (π b) else 0) := by
+          refine Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => ?_
+          split_ifs
+          · exact mul_le_mul (hdh a) (hdh b) (hdpos b) ((hdpos a).trans (hdh a))
+          · exact le_rfl
+      _ = ∑ a, ∑ b, (if a ≠ b then h a * h b else 0) := by
+          rw [← Equiv.sum_comp π (fun a => ∑ b, (if a ≠ b then h a * h b else 0))]
+          refine Finset.sum_congr rfl fun a _ => ?_
+          rw [← Equiv.sum_comp π (fun b => if π a ≠ b then h (π a) * h b else 0)]
+          simp only [π.injective.ne_iff]
+  calc jval U ψ v = jval U ψ sh.σ := sh.jval_eq
+    _ ≤ ∑ a, d a ^ 2 + w * ∑ a, ∑ b, (if a < b then d a * d b else 0) := hJσ
+    _ ≤ ∑ a, h a ^ 2 + w * ∑ a, ∑ b, (if a < b then h a * h b else 0) := by
+        have := mul_le_mul_of_nonneg_left hcross hw0; linarith
+    _ = psLhs ψ v w := rfl
+
 end Shadow
+
+/-- **The prefix rules are silent at a family all of whose subsets have obtuse shadows.** Combined with
+Statement S (WP3) this discharges the `hprefix` hypothesis of `allRules_contra`. -/
+theorem prefix_silent_of_shadow {U : Mat n} {ψ : Fin n → ℝ} {C : Fin n → Vec n}
+    (hsh : ∀ S : Finset (Fin n), Nonempty (Shadow U ψ (subFam C S rfl))) :
+    ¬ JFires U ψ C ∧ ¬ BFires U ψ C ∧ ¬ PSFires U ψ C := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨S, -, hne, hJ⟩
+    obtain ⟨sh⟩ := hsh S
+    exact absurd hJ (not_le.2 (sh.jval_pos (Finset.card_pos.2 hne)))
+  · rintro ⟨S, -, hb⟩
+    obtain ⟨sh⟩ := hsh S
+    have h1 := sh.bval_ge
+    have h2 : 0 ≤ ∑ a, ∑ b, sh.Nr a b ^ 2 := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+    linarith
+  · rintro ⟨S, -, -, -, hps⟩
+    obtain ⟨sh⟩ := hsh S
+    exact absurd hps (not_lt.2 sh.jval_le_psLhs)
 
 end QuiverMutation.UserImpl

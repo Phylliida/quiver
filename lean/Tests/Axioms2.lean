@@ -242,3 +242,6 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.Shadow.inv_props
 #print axioms QuiverMutation.UserImpl.Shadow.jval_pos
 #print axioms QuiverMutation.UserImpl.Shadow.bval_ge
+#print axioms QuiverMutation.UserImpl.Shadow.P_le_paths
+#print axioms QuiverMutation.UserImpl.Shadow.jval_le_psLhs
+#print axioms QuiverMutation.UserImpl.prefix_silent_of_shadow
