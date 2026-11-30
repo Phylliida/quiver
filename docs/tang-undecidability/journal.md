@@ -112,3 +112,10 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   A–C §1 cross-check: matches BLUEPRINT-N §2.3; A–C assume blank-tape halting via ref [18]; our virgin/blank digits
   replace that citation. Mention the A–C PDF in N3/N6 prompts.
 - 2026-11-29: N5 reported done (HNN.lean 178, Tower.lean 225). Reviewing: grep sorry/axiom, rebuild, axioms, statements.
+- 2026-11-29: N5 reviewed (no sorry, build clean, std axioms, statements = blueprint) and committed. Next: N2 via the same agent (SendMessage).
+- 2026-11-29: BLUEPRINT-Q.md done (Q0–Q12, ≈13.6k lines, crit path Q0→Q2→Q4→Q6→Q11→Q12; intermediate rowOrbit_iff_mutEquiv in Q6). Reviewing deviations from paper (§2 perm reps, 5.1 invariant, §6 shift, §7 scales).
+- 2026-11-29: BLUEPRINT-Q review: §0.3 deviations sensible; §2.8 checked by hand (coset-reversal T_a: a^jρ ↦ a^{-j}ρ,
+  (T_a L_a)²=1, χ∘subst = left regular rep, N ≤ ker χ, isTrivial_iff_mem_N both ways; mem_N_iff_mem_M both ways incl.
+  conjugation by Δ(θ g⁻¹); faithfulness both cases incl. C E01 = 0 ⇒ det C = 0); §2.5.4 gcds (≤K*, 4p_f, 4p_f²) + P1–P3 +
+  p_f = Pb + idx ✓; row gcd invariance ✓. Prop 5.1 / Lemma 4.1 / §6 details to be checked at milestone review.
+  Committed. Q0 -> continue the Q blueprint agent (user rule: reuse finished helpers). Q order: Q0..Q6, Q7..Q12.
