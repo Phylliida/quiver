@@ -1,5 +1,6 @@
 import QuiverMutation.UserImpl.RulesProgram
 import QuiverMutation.UserImpl.RuleInv
+import QuiverMutation.UserImpl.RulesFlip
 
 /-!
 # A rule-parameterized program, and the prefix rules J, b and path shadow (WP1 and WP6)
@@ -273,5 +274,31 @@ theorem silent_no_vanishing {S : Mat n} {ψ : Fin n → ℝ} (U : Mat n) {Γ : �
     rw [hε2] at hbound
     have : (K : ℝ) * (J₀ / (2 * K)) = J₀ / 2 := by field_simp
     nlinarith
+
+/-! ### The full rule set -/
+
+/-- All stopping rules: R1, Tri, Pair (`RuleFires`), Flip, J, the `b < 0` clause and path shadow. -/
+def AllRules (U : Mat n) (ψ : Fin n → ℝ) (C : Fin n → Vec n) : Prop :=
+  RuleFires U ψ C ∨ FlipFires U ψ C ∨ JFires U ψ C ∨ BFires U ψ C ∨ PSFires U ψ C
+
+/-- **YES soundness of the full program.** -/
+theorem allRules_true {U : Mat n} {ψ : Fin n → ℝ} {cap : Option ℕ} {mmax : ℕ}
+    (h : AdjGRunsTo U ψ cap mmax (AllRules U ψ) true) : AdjRunsTo U ψ cap mmax true :=
+  adjG_true h
+
+/-- **Soundness of the full rule set at a run ending obtuse**, given the soundness of the prefix rules (WP4,
+from the obtuse shadow): no rule fires at a visited family of a run that ends at an obtuse visited family with
+positive heights. -/
+theorem allRules_contra {U : Mat n} (hU : IsUnitri U) {ψ : Fin n → ℝ} {C CT : Fin n → Vec n}
+    (hv : Visited U ψ C) (hr : AllRules U ψ C) (hvT : Visited U ψ CT)
+    (hgT : IsUnitri (QuiverMutation.AdjDescent.gram U CT))
+    (hobT : ∀ a b, a < b → bil U (CT a) (CT b) ≤ 0) (hposT : ∀ a, 0 < ev ψ (CT a))
+    (hprefix : ¬ JFires U ψ C ∧ ¬ BFires U ψ C ∧ ¬ PSFires U ψ C) : False := by
+  rcases hr with h | h | h | h | h
+  · exact ruleFires_contra hU hv h hvT hgT hobT hposT
+  · exact flipFires_contra hU hv h hvT hgT hobT hposT
+  · exact hprefix.1 h
+  · exact hprefix.2.1 h
+  · exact hprefix.2.2 h
 
 end QuiverMutation.UserImpl

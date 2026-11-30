@@ -984,3 +984,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP7 (me): Lemma P + Theorem C⁺ first (fable/REPORT.md §3.1–3.2).
 - WP7: writing UserImpl/LemmaP.lean (Aut(χ) commutes with c via mul_reflProd_simple; eigenlines preserved under explicit simplicity hyp; κκ'=1 via signForm + isotropy (|lp|,|lm| ≠ 1 from det)).
 - WP7 Lemma P done: LemmaP.lean (aut_comm, aut_eig, bform_aut, bform_isotropic, lemmaP with explicit eigenline-simplicity + l²≠1 hyps).
+- WP2 DONE by helper 1 (e78affb, RulesFlip.lean: FlipFires, flipFires_contra). Verified. Helper 1 context near full → retire; spawn fresh helper for WP7 C⁺ + bounded Gram.
+- Flip wired into RulesGen (AllRules, allRules_true, allRules_contra modulo prefix-rule soundness). User chose (a): add eigenspace-simplicity check to program (WP8; ask before adj.sage edit). Fresh helper on WP7 C⁺ + Gram bound (ZEmpty*.lean, Axioms5).

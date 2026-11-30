@@ -158,6 +158,9 @@ The Sage program does not check the first. Two identical disconnected rank-2 com
   asserts, so that it is part of the program's definition rather than an explicit hypothesis;
 * **(b)** restrict the halting theorem to inputs where it holds.
 
+**Decision (user, 2026-11-29): option (a).** Add the eigenspace-simplicity check to the program model in WP8, and
+ask before editing `adj.sage` itself.
+
 `λ±² ≠ 1` should follow from `EigenOK` and `det c = ±1` (product of roots).
 
 ### WP8 Assembly (~300 lines)

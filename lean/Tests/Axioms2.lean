@@ -230,3 +230,5 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.flip_core
 #print axioms QuiverMutation.UserImpl.obtuse_frame
 #print axioms QuiverMutation.UserImpl.flipFires_contra
+#print axioms QuiverMutation.UserImpl.allRules_true
+#print axioms QuiverMutation.UserImpl.allRules_contra
