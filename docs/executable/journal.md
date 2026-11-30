@@ -32,3 +32,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   lines compiles. Lit: rank 3 = BBH; Grabowski grading; Booker-Price Alg 4.3.3/Thm 4.3.16; no rank ≥ 4 statement found;
   Hindmarch 2026 thesis unread. Milestones K1–K5 (~1.5k), K7 recommended. Perf pitfall: store matrices as data after each step.
   Slot B now free -> per user order (1 then 2): fresh agent for E0 + group→quiver tool; K-series after (K agent kept).
+- 2026-11-29: slot B: fresh E0 agent launched (PerProgram.lean: halts_iff_mutEquiv for any UnivTable, closed-form sizes, toy + Antihydra tables). Next for it: group→quiver tool. Slot A: E4 (Supports). K agent parked for K1–K5.
+- 2026-11-29: E4 reviewed (Supports.lean 357; list supports = Mathlib supports; computable DecEq (compile_inductive% for TM2/TM1 Stmt); nQ(univCodeE) = 416,006 in ~45 s; one deliberate dedup on TM2 labels) and committed. Next slot A: E5 (same agent). Note: δℕ evaluation through idxOf is infeasible (slow equality) — E7 sizes use lengths only.
