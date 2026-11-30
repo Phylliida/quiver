@@ -23,3 +23,7 @@
   class for R = no rule and R = AllRules).
 - SearchDefs + SearchSound build (Theorem S `cand_of_obtuse`, best class true/not false for search alone and
   search + AllRules). Committing.
+- Writing SearchCong.lean: quivN (N − Nᵀ), companion = 1 − N, S c_U = c_B S, charpoly/trace equal, N bound.
+- SearchCong builds (cand_conj, cand_charpoly, cand_trace, cand_N_le). Next SearchConn.lean (C3).
+- SearchConn builds (cand_eigline_p/m, cand_wild, cand_rho, cand_connected via masks + J). Committing.
+- Next: SearchFin.lean (C4: Cand 0 finite), then SearchHalt.lean (C5, C6, end-to-end).

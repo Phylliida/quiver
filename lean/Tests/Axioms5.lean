@@ -41,3 +41,10 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjSRunsWith_sage_not_false
 #print axioms QuiverMutation.UserImpl.adjSRunsWith_all_sage_true
 #print axioms QuiverMutation.UserImpl.adjSRunsWith_all_sage_not_false
+#print axioms QuiverMutation.UserImpl.cand_conj
+#print axioms QuiverMutation.UserImpl.cand_charpoly
+#print axioms QuiverMutation.UserImpl.cand_N_le
+#print axioms QuiverMutation.UserImpl.cand_eigline_p
+#print axioms QuiverMutation.UserImpl.cand_wild
+#print axioms QuiverMutation.UserImpl.cand_rho
+#print axioms QuiverMutation.UserImpl.cand_connected
