@@ -157,3 +157,5 @@ open QuiverMutation
 #print axioms QuiverMutation.gstar_sec
 #print axioms QuiverMutation.weights_le_sqrt
 #print axioms QuiverMutation.secE_abs_le
+#print axioms QuiverMutation.Kron.cyc_pow
+#print axioms QuiverMutation.kron_liouville

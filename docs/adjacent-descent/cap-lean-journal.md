@@ -163,3 +163,10 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
 - M4: GstarSec.lean = gstar copy with |quiverOfGram G i j| ≤ β from sliceChamber's second conjunct (quiverOfGram G = relabel σs (secQ B k), secQ entries ±B); returns k, cut, SecFrame.
 - M4 GstarSec (gstar_sec) and M3.1 CapCoords (weights_le_sqrt, secE_abs_le) compile. Next M8.1 kron_liouville (CapKron.lean).
 - M4 + M3.1 registered (root, Axioms2), check part 2 OK. Committing; then M8.1.
+- M8.1 design: N = Cm ⊗ F(c) + 1 ⊗ G(c) over ℤ, Cm i j = 1 if j = i+1, 2 if (i,j) = (m,0); Cm^{m+1} = 2 via action on vectors; ζ eigenvalue (w⊗y, w_i = t^i); conjugates via K^{m+1} = 2(1⊗F^{m+1}), 1⊗h_z(c) singular, det_kronecker, spectrum.map_polynomial_aeval_of_nonempty, Matrix.mem_spectrum_iff_isRoot_charpoly; then liouville_of_root.
+- CapKron helpers compile (cyc, cyc_mulVec, cyc_pow_mulVec, cyc_pow, aeval_mulVec_eig, kron_mulVec_tensor). Writing kron_liouville (generalizing cyc to a ring R).
+- CHECKPOINT: M8.1 kron_liouville DONE (Cap/CapKron.lean, std axioms), by the blueprint's Kronecker route (no
+  fallback needed): N = cyc ⊗ F(c) + 1 ⊗ G(c), cyc_pow (C^{m+1} = 2), eigenvector w ⊗ y, conjugates via
+  1 ⊗ h_z(c) singular + det_kronecker + spectrum.map_polynomial_aeval_of_nonempty + mem_spectrum_iff_isRoot_charpoly,
+  then liouville_of_root. Note: `lake build QuiverMutation` (library glob) currently fails on an untracked foreign
+  file BraidCompanion.lean; the root module (`lake build +QuiverMutation`) builds.
