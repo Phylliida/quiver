@@ -246,3 +246,6 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.Shadow.jval_le_psLhs
 #print axioms QuiverMutation.UserImpl.prefix_silent_of_shadow
 #print axioms QuiverMutation.UserImpl.adjFullRunsWith_yes
+-- TERMINATION THEOREM T1 (2026-11-29): the full program halts on every input
+#print axioms QuiverMutation.UserImpl.adjG_allRules_halts
+#print axioms QuiverMutation.UserImpl.adjFull_halts
