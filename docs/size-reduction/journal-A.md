@@ -1,0 +1,14 @@
+# journal-A (A track implementation)
+- 2026-11-30T00:46:52-08:00 start A1: writing lean/QuiverMutation/Tang/SlimMarker.lean (mm_pairMove from scratch-S/Probe3 + reach5MM_of_rowOrbit); checking git status first
+- 2026-11-30T00:47:29-08:00 A1: targeted lake build QuiverMutation.Tang.SlimMarker
+- 2026-11-30T00:47:41-08:00 A1 built cleanly; axiom check scratch-SA/AxiomsA1.lean
+- 2026-11-30T00:47:51-08:00 A1 axioms standard; appending axiom note to SlimMarker.lean; then reading QuiverReduction lines 140-386 again for A2
+- 2026-11-30T00:48:33-08:00 A2: checking variable context of unfreeze_forward/backward and rowGcd lemmas
+- 2026-11-30T00:49:28-08:00 A2: first build of QuiverMutation.Tang.Q6Gen
+- 2026-11-30T00:49:41-08:00 A2 builds; listing its linter warnings to clean up
+- 2026-11-30T00:49:54-08:00 A2: adding omit clauses for the 4 linter warnings, rebuild
+- 2026-11-30T00:50:07-08:00 A2: one more linter warning (rowGcd_M7G_tri)
+- 2026-11-30T00:50:19-08:00 A2: omit DecidableEq α in rowGcd_M7G_tri, rebuild
+- 2026-11-30T00:50:33-08:00 A2 builds cleanly; axiom check scratch-SA/AxiomsA2.lean; also rebuild SlimMarker (axiom note appended)
+- 2026-11-30T00:50:52-08:00 A2 axioms standard; appending axiom note, final rebuild of both modules, sorry grep
+- 2026-11-30T00:51:04-08:00 A1+A2 done, both build cleanly (no warnings, no sorry); reporting to coordinator. Next would be A3 (SlimGadget.lean).
