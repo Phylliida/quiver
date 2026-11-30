@@ -990,3 +990,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - EigenBounds.lean: eig_bounds (1<|lp|, |lm|<1), eig_sq_ne_one — discharges Lemma P's λ²≠1 hyps.
 - WP8 (me): TermMain.lean skeleton — EigenSimple check, full program predicate, nonhalting ⇒ IsRun + pos + indep + diag + silent rules.
 - WP8 part 1: TermMain.lean (linearIndependent_of_gram, nonhalt_run: nonhalting full program ⇒ silent infinite run with all WP6/WP7 hypotheses).
+- nonhalt_Zempty: nonhalting ⇒ Z=∅ regime with Pair+Flip silent (= WP7's input). T1 = this + WP7.

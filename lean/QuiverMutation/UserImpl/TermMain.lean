@@ -78,4 +78,20 @@ theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n →
   · have := (hgram t).diag k
     simpa [QuiverMutation.AdjDescent.gram] using this
 
+/-- **Non-halting ⇒ the `Z = ∅` regime with Pair and Flip silent.** Combining `nonhalt_run` with WP6
+(`silent_no_vanishing`). With WP7 (no such run exists), the full program halts. -/
+theorem nonhalt_Zempty {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n → ℝ} {mmax : ℕ}
+    (hgen : ∀ β, IsRealRoot (U + Uᵀ) β → ev ψ β ≠ 0)
+    (hno : ∀ k, ∃ C, (loopBodyG U ψ none mmax (AllRules U ψ))^[k] (.run (initFamily ψ)) = .run C) :
+    ∃ Γ : ℕ → Fin n → Vec n, IsRun (U + Uᵀ) ψ Γ ∧ (∀ t, Visited U ψ (Γ t)) ∧
+      (∀ t k, 0 < ev ψ (Γ t k)) ∧ (∃ c : ℝ, 0 < c ∧ ∃ T, ∀ t, T ≤ t → ∀ k, c ≤ ev ψ (Γ t k)) ∧
+      (∀ t, ¬ PairFires U ψ (Γ t) ∧ ¬ FlipFires U ψ (Γ t)) := by
+  obtain ⟨Γ, hrun, hvis, hpos, hind, hdiag, hsil⟩ := nonhalt_run hU hn hgen hno
+  have hpre : ∀ t, ¬ JFires U ψ (Γ t) ∧ ¬ BFires U ψ (Γ t) ∧ ¬ PSFires U ψ (Γ t) := fun t =>
+    ⟨fun h => hsil t (Or.inr (Or.inr (Or.inl h))), fun h => hsil t (Or.inr (Or.inr (Or.inr (Or.inl h)))),
+      fun h => hsil t (Or.inr (Or.inr (Or.inr (Or.inr h))))⟩
+  refine ⟨Γ, hrun, hvis, hpos, silent_no_vanishing U hrun hpos hind hdiag hpre, fun t => ⟨?_, ?_⟩⟩
+  · exact fun h => hsil t (Or.inl (Or.inr h))
+  · exact fun h => hsil t (Or.inr (Or.inl h))
+
 end QuiverMutation.UserImpl

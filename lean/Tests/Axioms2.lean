@@ -237,3 +237,4 @@ open QuiverMutation
 -- Termination WP8 part 1 (2026-11-29)
 #print axioms QuiverMutation.UserImpl.linearIndependent_of_gram
 #print axioms QuiverMutation.UserImpl.nonhalt_run
+#print axioms QuiverMutation.UserImpl.nonhalt_Zempty
