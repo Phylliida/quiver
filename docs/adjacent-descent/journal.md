@@ -975,3 +975,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - User OK: second helper. Plan: helper 2 (Opus) = Route A Steps A→E in lean/QuiverMutation/Wide/ (aggregator Wide.lean, tests Tests/Axioms4.lean); helper 1 continues CAP; me = WP5 (infinite-run structure).
 - WP5 (me): lean/QuiverMutation/UserImpl/InfRun.lean — counting-function approach (cnt t c nondecreasing ⇒ eventually constant; z = small-threshold limit; gap c0; movers in Z pivot in Z; span of Z positions constant).
 - WP5 core done: UserImpl/InfRun.lean (IsRun, cnt monotone, run_structure, step_after_gap, run_span), std axioms; committed.
+- WP6 (me): UserImpl/RuleInv.lean — vmat/gramR/hts/Jval/bval via real matrices; invariance under change of basis W = V Pᵀ (P unimodular); same ℤ-span + independence ⇒ such P; then constancy along the run via run_span.
+- WP6 linear algebra done: RuleInv.lean (jval/bval invariance, exists_change_of_span_eq, jval_bval_eq_of_span_eq). CAP helper checkpoint 2 (M8.2, M9, M10; 720e2ed) verified via full build/axioms.

@@ -199,3 +199,8 @@ open QuiverMutation
 #print axioms QuiverMutation.capEL_le_two
 #print axioms QuiverMutation.UserImpl.capEL_le
 #print axioms QuiverMutation.UserImpl.inScope_bounds
+-- Termination WP6: J and b depend only on the lattice (2026-11-29)
+#print axioms QuiverMutation.InfRun.jval_change
+#print axioms QuiverMutation.InfRun.bval_change
+#print axioms QuiverMutation.InfRun.exists_change_of_span_eq
+#print axioms QuiverMutation.InfRun.jval_bval_eq_of_span_eq
