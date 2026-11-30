@@ -57,3 +57,11 @@ Added for the kernel-descent blueprint (`docs/kernel-descent/`, 2026-11-29):
 | `booker-price-thesis-2017` | J. Booker-Price, PhD thesis (Lancaster 2017), arXiv 1803.02341 | minimal representatives / positive degrees (Alg. 4.3.3, Thm 4.3.16) |
 
 Not obtained: E. Hindmarch, *Degree growth in graded cluster algebras*, PhD thesis (Lancaster 2026), eprints.lancs.ac.uk/id/eprint/235220 — to read before any novelty claim.
+
+Added for the ZF/ZFC machine instance (`docs/executable/ZF-MACHINES.md`, 2026-11-29; provenance, hashes there):
+
+| Directory | Source | Used for |
+|---|---|---|
+| `k211-patel` | S. Patel, K211 review packet (bbchallenge wiki), 211-state TM, blank halting ⟺ ZFC ⊢ ⊥ (Lean 4.32.1; PA in Metamath Zero) | `Exec/ZFMachine.lean` (`zfTable`, `zf_halts_iff`) |
+| `k215` | V. Reshetnikov, ProveIt @c9dc7932, 215-state TM (Lean 4.32.0, Rocq 9.1; PA proof by E. Glazer) | `zfTable215`, `zf215_halts_iff` |
+| `jamesyc-BusyBeaver` | J. Chang, ZF192 (independence only; rejected); 71 MB clone, only `ZF192/` inspected | — |
