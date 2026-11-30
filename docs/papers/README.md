@@ -47,3 +47,13 @@ Not fetched: Stillwell, Bull. AMS 6 (1982) 33–56 (ams.org bot check); Aanderaa
 
 Also on disk (not copied, 22 MB): D. E. Cohen, *Combinatorial Group Theory: A Topological Approach*,
 `~/math/priorgroupforms/tactus-group-theory/Combinatorial Group Theory_ A Topological Approach.pdf`.
+
+Added for the kernel-descent blueprint (`docs/kernel-descent/`, 2026-11-29):
+
+| Directory | Paper | Used for |
+|---|---|---|
+| `beineke-bruestle-hille-math0612213` | A. Beineke, T. Brüstle, L. Hille, *Cluster-cyclic quivers with three vertices and the Markov equation*, arXiv math/0612213 | rank-3 case of kernel-vector descent (Lemma 2.1(a), Thm 1.2(5)) |
+| `grabowski-graded-1309.6170` | J. Grabowski, *Graded cluster algebras*, arXiv 1309.6170 | transported kernel vector = grading (Def. 3.1, Lemma 3.7) |
+| `booker-price-thesis-2017` | J. Booker-Price, PhD thesis (Lancaster 2017), arXiv 1803.02341 | minimal representatives / positive degrees (Alg. 4.3.3, Thm 4.3.16) |
+
+Not obtained: E. Hindmarch, *Degree growth in graded cluster algebras*, PhD thesis (Lancaster 2026), eprints.lancs.ac.uk/id/eprint/235220 — to read before any novelty claim.

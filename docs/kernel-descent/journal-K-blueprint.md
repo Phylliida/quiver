@@ -1,0 +1,75 @@
+# Journal: BLUEPRINT-K (kernel-vector descent)
+
+- 2026-11-29: start. Reading NOTE.md, kdesc.py, GMat.lean, Normalize.lean, Basic.lean, ReflClass.lean.
+- reading GMat.lean
+- reading Normalize.lean
+- reading Basic.lean, ReflClass.lean, Tang/Computability.lean head
+- searching Mathlib for adjugate/rank/minor lemmas
+- math check done mentally: (A) via pull_last induction OK; plan adjugate kernel + bridge. Now literature: check fetch.sh
+- downloading BBH math/0612213, Grabowski 1309.6170, Booker-Price thesis into docs/papers/<name>/
+- Lean probe 1: #eval adjugate/det on Fin 3/5 int matrices, decide ∃ perm
+- Lean probe 1 OK: Mathlib det/adjugate #eval fine; decide ∃ perm fine. Next: python search for matrix-level (B) counterexample in ker dim 2
+- Booker-Price download failed; retry with curl -w http_code, max-time 100
+- retry: curl -v to see connection status for eprints.lancs.ac.uk
+- curl to lancs.ac.uk times out; trying WebFetch on the PDF URL
+- WebFetch ECONNREFUSED for lancs; web search for alternative copies / arXiv versions of Booker-Price results
+- Booker-Price thesis is arXiv 1803.02341; downloading. Also note Hindmarch 2026 thesis 'Degree growth in graded cluster algebras' (lancs 235220) - look for arXiv version
+- converting PDFs to text with pdftotext (nix shell poppler-utils)
+- reading BBH text
+- BBH Thm 1.2(5): unique element x'>=y'>=z', y'z'-x'>=x' in orbit (non-strict, all weights). Reading sec 5-6
+- reading BBH Lemma 2.1
+- BBH Lemma 2.1(a) (Markov/ABBS): unique (M1) triple; argument = rank-3 crit pair. Now Grabowski 1309.6170
+- reading Grabowski Def 3.1-Cor 3.9
+- Grabowski Def 3.1/Lemma 3.7 noted. Now Booker-Price thesis (arXiv 1803.02341) sec 4.3
+- reading Booker-Price 4.1 (degree vector) and 4.3 (algorithm, minimal matrix)
+- Booker-Price: rank 3 only (Alg 4.3.3 minimal mutation representative; Remark 4.1.5 grading (b,c,a)). Check for higher-rank remarks; then search Hindmarch
+- web search Hindmarch degree growth graded cluster algebras arXiv; and higher-rank minimal degree seed results
+- Hindmarch 2026 thesis: no arXiv version; lancs server unreachable -> flag as unchecked. One more search for higher-rank analogues
+- literature done (rank 3 known: BBH L2.1/Thm1.2(5), ABBS, Booker-Price Alg 4.3.3; Grabowski = grading; no higher rank found; Hindmarch unchecked). Now python exp1: adj=pp^T, decision proc sanity, matrix-level (B) counterexample search for ker dim 2
+- exp1 ok (adj=pp^T, w=gcd*prim, decision proc agrees, random orders same L). Now exp2: matrix-level uniqueness counterexample search, n=4 ker dim 2
+- exp2: FOUND counterexample to matrix-level (B) in ker dim 2: S=((0,6,-6,0),(-6,0,4,2),(6,-4,0,-2),(0,-2,2,0)) v=(5,6,6,3); T=mu_4 S v'=(7,6,6,3), T not iso S. Verified by hand. Next: Lean probe 2 (defs+statements with sorry, Mathlib names, #eval kdDecide)
+- probe2 OK: all statements typecheck; not_unique_dim2 proved by decide; #eval kdSource/kdDecide work n=3,5. Next: timing n=7
+- timing probe n=7 in Lean (#eval kdDecide on 7x7 with 10-digit entries)
+- n=7 #eval timed out (>600s). Diagnose: time Mathlib det on 6x6 vs perm decide on 7x7 separately
+- diagnosis: det/perm fast; blowup is closure recomputation (St.v / gmutate are functions; nested Function.update & mutate closures recompute exponentially). Test memo via Array.ofFn with proof memo = id
+- running Probe5 (memoized) with 300s timeout; first kill old background probe
+- rerun Probe5 (pkill had killed own shell)
+- Probe5 produced nothing with ~0 CPU: check for stuck lean/lake processes
+- rerun Probe5 in background writing to scratch-K/probe5.out
+- while Probe5 runs: exp3 growth numerics (L vs log2 sum w on random strict ascending walks)
+- check Probe5 status
+- Probe5 slow: Mathlib det on 7x7 in interpreter (Perm finset + sign) is the bottleneck. Kill it; test Laplace detL + memo
+- Probe6 timed out with no output (buffered). Test pieces separately: Probe7 = detL only
+- even detL-only probe hangs; suspect elaboration of T7 literal. Test minimal file
+- bisect: test memo defs alone
+- bisect: Probe7 without #eval
+- detL eval hang: test growth on n=3,5,6
+- test detL 7 on B7 (small entries) vs T7
+- detL hangs at n=6: memoMat's let probably floated into lambda (rebuild per access). Test noinline-argument memo variant
+- even no-memo Laplace hangs?? isolate: file with only detN and #eval detN 4
+- n=4,5 fast; test n=6 alone
+- detN 6 fast. Test noinline-memo detL n=6,7 without theorems
+- Probe16 hangs; test variants A: only detN 7 eval; B: only detL 6 eval
+- diagnosis: Lean eta-expands Mat-valued defs, so memo via def doesn't work; closures recompute. Plan: array refinement. Quick unproven array impl timing test (Probe19)
+- array version fast (~1s for T7). Design: loop state as Vector-materialized CSt; test final-form defs (Probe20)
+- Probe20: final-form defs FAST (T7 decided in seconds); fix toSt_ofSt proof
+- toSt_ofSt: finish with rfl/simp after unfolding
+- computational layer validated (toSt_cdescend, detN_eq, adjEntry_eq proved). De-risk: probe ker_inj (updateRow trick) and adjugate_gmutate
+- small fixes to Probe22
+- ker_line, adjugate_gmutate PROVED in probe. Now probe bridge KerDimOne <-> adjugate ≠ 0 (Probe23)
+- bridge hard direction compiled 1st try; fix easy direction
+- bridge fully PROVED in probe (Probe23). Next: probe core of (A): desc_exchange, noDesc_iff, kd_descent (Probe24)
+- Probe24: 2 small errors, fixing
+- Theorem (A) + (B-state) PROVED in probe (Probe24, general act). Now consolidate Probe21+22+23+24 into scratch-K/KDescKit.lean (single compiling kit)
+- kit compiles (334 lines, std axioms). Append counterexample theorem + evals to kit and recompile
+- kit eval hung: closure-heavy INPUT (mutateSeq ... B7). Use literal T7 in test; note: kdSource should materialize its input
+- kit OK incl. tests (13s). Cross-check kdMem(2*T7)=true in python
+- python cross-check ok (2*T7 is itself strict). Check for name collisions (KDesc) and repo conventions (PROGRESS.md/AXIOMS.md mention), then write blueprint
+- grep Booker-Price 4.3 for the positivity/finiteness theorem numbers
+- read BP Thm 4.3.16 and Prop 4.3.11 statements
+- align kit with blueprint defs: kerCol via decide-∃, input materialization (matOf/ofVec/kdSourceV). recompile
+- kit final OK (input materialization works even for mutateSeq input). Writing BLUEPRINT-K.md now
+- writing BLUEPRINT-K.md (sections 0-10)
+- blueprint written; verifying citations (BBH refs, Grabowski journal) and Mathlib names
+- names verified; fixing small blueprint issues (journal refs, garbled c=0 line, findSome lemma names)
+- DONE: BLUEPRINT-K.md written (kit lean/scratch-K/KDescKit.lean compiles, std axioms). Literature in docs/papers/{beineke-bruestle-hille-math0612213,grabowski-graded-1309.6170,booker-price-thesis-2017}

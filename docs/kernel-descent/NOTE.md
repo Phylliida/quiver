@@ -45,3 +45,9 @@ Lean: a few hundred lines on top of Q0/Q1 would give a verified decision procedu
   variables in arbitrary types* (eprints.lancs.ac.uk/88866): mutation-cyclic matrices give gradings with all
   degrees positive and finitely many cluster variables per degree (mostly rank 3?). TO READ before claiming novelty.
 - No higher-rank "unique minimal-degree seed / greedy descent" statement found yet.
+
+## Correction (BLUEPRINT-K, 2026-11-29)
+(A) holds for any kernel dimension; (B) holds per (matrix, vector) state; at the matrix level uniqueness of the strict
+source needs dim ker = 1. Counterexample (rank 2): S = (0,6,−6,0 / −6,0,4,2 / 6,−4,0,−2 / 0,−2,2,0), v = (5,6,6,3);
+T = μ₄S (b₂₃: 4 → 8) is a strict source with kernel vector (7,6,6,3) (checked by hand and by `decide`). (C) holds.
+Lean plan: BLUEPRINT-K.md (K1–K5 core ≈ 1.5k lines, ≈ 330 already in lean/scratch-K/KDescKit.lean; K7 frozen rows).

@@ -1,0 +1,5 @@
+Terminated                 timeout 900 lake env lean scratch-K/Probe5.lean
+
+real	2m15.924s
+user	0m0.293s
+sys	0m0.521s

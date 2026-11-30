@@ -27,3 +27,8 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-29: E1 reviewed (TPLib.lean 761; codes much smaller than estimated: pairC 99, unpairC 92, sqrtC 38 nodes; fix_eval_machine for E3; build clean) and committed. Next slot A: E2 via the E1 agent (then E3).
 - 2026-11-29: E2 reviewed (PCMachine.lean 445; eval_step_eval_halt; prec frame stores remaining count d (blueprint's y=t test would loop for y>t — fixed); build clean) and committed. Next slot A: E3 via the same agent.
 - 2026-11-29: E3 reviewed (UnivCode.lean 432; univCodeE computable, csize 1199 (est. 2000–6000); univCodeE_eval matches Universal.univCode_eval statement (scratch-E3/Swap.lean); std axioms) and committed. Slot B still on item-2 blueprint, so slot A continues: E4 → E5 → E6 (same agent).
+- 2026-11-29: BLUEPRINT-K.md done (item 2): (A) any kernel dim; (B) per state only, matrix-level needs dim ker 1
+  (counterexample verified by coordinator by hand); (C) holds (dim 1, scale-invariant descent). Kit KDescKit.lean 369
+  lines compiles. Lit: rank 3 = BBH; Grabowski grading; Booker-Price Alg 4.3.3/Thm 4.3.16; no rank ≥ 4 statement found;
+  Hindmarch 2026 thesis unread. Milestones K1–K5 (~1.5k), K7 recommended. Perf pitfall: store matrices as data after each step.
+  Slot B now free -> per user order (1 then 2): fresh agent for E0 + group→quiver tool; K-series after (K agent kept).
