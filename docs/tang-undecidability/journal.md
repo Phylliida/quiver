@@ -132,3 +132,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
 - 2026-11-29: N6 reviewed (AanderaaCohen.lean 192; ac_main = blueprint statement, std axioms) and committed. Next: N7 via N agent.
 - 2026-11-29: Q1 reviewed (Normalize.lean 476; normalize/normalize_strict/pull_last statements = Lemma 4.1 as needed by 5.1/7.1; build clean) and committed. Next: Q2 via Q agent.
 - 2026-11-29: N7 reviewed (Presentation.lean 415; isTrivial_commWord for every modular machine, presRels computable, std axioms) and committed. Next: N3 via N agent, then N1, N8.
+- 2026-11-29: Q2 reviewed (MainComp 216 + PairMove 245; shape_pairMove, reach5_of_rowOrbit; build clean) and committed. Next: Q3 via Q agent (context ~540k; still reusing per user rule).
