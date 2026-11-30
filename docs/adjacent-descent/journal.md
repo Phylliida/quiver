@@ -1106,3 +1106,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Wrote PROVER-PROMPT-IMPOSTOR.md (Conjecture I: proper order + positive model ⇒ mutation-acyclic). Batch results placeholder pending.
 - Reading prover-logs-26.txt.
 - Round 26 read and recorded: frames modulo Coxeter shift + orbit test; removes beacon/models/test/tau-shift. Slice theorem (one u) gives d; growth argument replaces Kannan-Lipton. Two valid corrections.
+- User: write v4 (frames modulo Coxeter shift) as a NEW .tex (writeup/frames-decidability.tex); let tau helper finish.
+- User: Lean-formalize v4 first. Wrote docs/lean-ug/FRAMES-DECIDE-BLUEPRINT.md. Reusing Readable helper (a7d68) for Frames/.
