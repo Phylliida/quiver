@@ -1,0 +1,173 @@
+# Quiver mutation: results
+
+As of 2026-11-29. One short entry per noteworthy result. Lean names are in `lean/QuiverMutation/`; prover rounds
+(R1–R20) are in `docs/adjacent-descent/PROVER-INSIGHTS.md`.
+
+## Headline
+
+**Mutation-acyclicity is decidable in polynomial time, and the proof is verified in Lean.** For every
+skew-symmetric integer matrix B with n vertices and largest entry of bit size s, `decidePoly B` returns true
+exactly when B is mutation-acyclic, at cost at most (n + s + 3)^272 (`mutationAcyclic_in_P`, DecideFinal.lean,
+commit 6afc763).
+
+- **Axioms:** only propext, Classical.choice and Quot.sound. `lean/scripts/check_axioms.sh` passes (229
+  checks, 290 files).
+- **Structure:** split into connected components; on each, run the one-vertex extension algorithm (finite/affine
+  type, cost 64(n+2)^9(s+1)), otherwise the wild decider `decidePW'`.
+- **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
+  Z^6), not the certificate stage.
+
+## Wild branch
+
+**Connected inputs whose acyclic seed is wild are decided by `decidePW'` in polynomial time, sound and complete
+(Lean).** Its cost is at most 2^19(n+1)^18(s+1)^3 + (n+s+3)^269 + (n+s+3)^122.
+
+- **Order selection (SELECT).** At most one candidate order; cost ≤ 2^19(n+1)^18(s+1)^3, and every integer
+  handled has ≤ 4(n+1)^3(s+1)+1 bits (SelectCost.lean).
+- **Spectral data and grid.** Eigen-covectors λ± come from adjugate rows. The functionals
+  ψ_j = s_jλ₊ + s_j⁻¹λ₋ with s_j = ρ^{j/(2n+1)}, times 4 sign choices, give 4(2n+1) runs. One run is
+  guaranteed good (`psiF_phiU`, `exists_good_grid`).
+- **Accelerated descent (ACCEL-R).** Pair and reduction macro-steps reach the simple system in
+  nX + (nX+1)Σ_r U_r(X) macro-steps. Computable with exact sign oracles, with cost bounded on every input.
+- **Uniform growth, classification-free.** Every non-PSD principal subset contains a witness with ≤ 10 nodes and
+  weights ≤ 231 (`pattern_lemma`). That gives a polynomial reduction strategy without the Dynkin/affine
+  classification.
+- **Fueled affine macro.** Closed-form jumps through affine parabolics (alcove folding), with cost on every input.
+- **Certificate stage.** The least exponent m with Coxeter-power sign coherence, then the exact Speyer–Thomas
+  check (CertStage.lean).
+- **Polynomial real-root test (R14).** It replaces the exponential descent in the checker.
+  - Phases: T = {i : (Bx)_i ≤ (2+ε)x_i}, fold each PSD component of T, log potential.
+  - The gap ε < 1/231 comes from the pattern lemma, so no classification is needed.
+  - Cost ≤ (n+2)^57(n+s+2)^3 (`rootTestC_iff`, `cost_rootTestC_le`, RootTest*.lean).
+
+## Finite/affine branch
+
+**The one-vertex extension algorithm decides inputs of finite or affine type in at most 64(n+2)^9(s+1) steps,
+with a classification-free proof (Lean, `decideUnitC`).** Soundness needs no theorem: a final acyclicity check
+certifies YES.
+
+- **Seven's companion facts, from Theorem P.** The c-vector Gram matrix is an admissible quasi-Cartan companion
+  (`cGram_admissible`). It is PSD in finite/affine type, so every seed has |b_ij| ≤ 2 (`abs_B_le_two`).
+- **Uniqueness without connectivity.** Admissible companions agree up to simultaneous sign changes
+  (`admissible_unique`), via a mod-2 coboundary with one root per component.
+- **Blocking cycles.** A positive vertex with a nonzero strict ancestor closes a non-oriented chordless cycle
+  through the inserted vertex (`ancestor_cycle`). That cycle carries an isotropic vector (`blocking_radical`).
+  This also fixed a gap in the original sketch: positive vertices below the blocking vertex.
+- **Isotropic invariant.** "Every nonzero isotropic vector has nonzero v-coordinate" survives every mutation away
+  from v (`rad_mutateSeq`). It gives PD off v, corank ≤ 1, and transfer to the pivot. It holds at some vertex of
+  every finite/affine seed (`rad_base`).
+- **Pivot.** At a block, the explicit companion Dmat is the true one up to signs (`pivot_aT`). This form survives
+  the second source game (green keeps signs, red flips), which never blocks (`dform_mutate`, `game2_noblock`).
+- **Restriction.** Intermediate games on proper vertex sets reduce to full games on restricted matrices. There
+  the Cartan form of the acyclic part is PD (`cartan_restrict_pd`).
+- **Linear independence of c-vectors** (`cvec_indep`), and full support of isotropic vectors of a connected PSD
+  Cartan form (`isotropic_full_support`).
+
+## Spectral and arithmetic results
+
+**Every wild Coxeter transformation has spectral radius ρ ≥ 1 + 1/231, with a classification-free proof (Lean,
+`SpectralData.rho_ge_gap`, WildGap.lean).** The pattern-lemma witness serves as a not-positive certificate for
+A(t) = tU + Uᵀ at t = 1 + 1/231.
+
+- **Polynomial certificate exponent.** The least exponent is ≤ 820(n+1)^3(size β + 1); before, it was
+  exponential (`least_thr_le_mGap`, WildGapCert.lean). On paper: m ≤ 1 + 241n⌈log₂H⌉ with H = n!(2(M+1))^n.
+- **Endpoint bounds (R15).**
+  - adj(c − xI) = (−1)^{n−1}adj(Uᵀ + xU)U, so adjugate coefficients are ≤ H.
+  - Nonzero values at ρ^{±1} lie in [H^{−2(n−1)}, H^n] (Mahler measure).
+  - Entries of c^m have O(n²(L + log n)) bits.
+- **General Perron gap (R15.2).** log₂ρ ≥ 1/(18n²) for any simple, strictly dominant real root ρ > 1 of a monic
+  integer polynomial (Vandermonde and Frobenius argument).
+- **Base-field sign tests (R16).** For odd q, sgn(u+v) = sgn(u^q + v^q), so every linear sign query is
+  sgn F(ρ) for an integer polynomial F, in a field of degree ≤ n. The precision is unchanged; quadratic queries
+  need a square root.
+- **McMullen's bicolored bound** (Publ. IHÉS 2002, Thm 5.1). Combined with ν ≥ 2 + 1/231 it should give
+  ρ ≥ 1.1406. One step is still to be verified.
+
+## Descent analysis
+
+**Accelerated root descent is linear in X = log₂(H₀/h_min) on four large classes; the general case is open (paper
+proofs, R17–R20).** The proved general bound is about n^13 X^2, while the data show at most 1.62(X+1)
+macro-steps.
+
+- **Multiplicities in {0} ∪ ℤ_{≥3}:** plain largest-decrease descent takes ≤ n²(X+1) moves, by a depth
+  certificate in which coordinates double.
+- **No affine principal submatrix:** "first positive pair, reflect the taller vector" takes ≈ 355n⁴X single moves
+  (gallery distance). This is close to the adjacent program's own rule.
+- **Rank 3, affine included:** ≤ 62X + 11 macro-steps, using a repair move after each blocked reduction.
+- **Positive semidefinite forms:** ≤ 6n³(X+1), via the finite-component lemma (≤ 4d⟨u_C,u_C⟩ firings per
+  definite component).
+- **Block bound (any form):** a simple-root descent has O(nX/log(513/512)) PSD stretches, with no factor for the
+  number of witnesses.
+- **Three global potentials:** height Ψ, weighted 𝓛 (firings keep F = Σb_ih_i fixed), and coordinate Q (no
+  macro-step raises a coordinate). Together they pay for all but the triply small firings.
+- **Lower bound for local charging:** a rank-3 forced reduction of L firings lowers Ψ by < 4^{−L}. So
+  reductions must use credit from earlier steps.
+- **Kronecker lower bound:** a rank-3 quiver needs ≈ M/2 single moves, so acceleration is unavoidable on affine
+  pieces.
+
+## The adjacent-descent program
+
+**The user's first-found adjacent descent is proved sound on YES answers and correct at the best order class
+(Lean). It is fast in practice but cannot be polynomial as written.**
+
+- **Lean (UserImpl/, AdjDescent/).**
+  - The capped program always halts (`adj_capped_halts`).
+  - Its YES answers are always correct (`adj_yes_capped`).
+  - The descent at the best class reaches the slice chamber (`adj_descent_correct`, `theoremB_at_adj`).
+  - It decides correctly under the cap hypothesis `EntryBoundOK` (`is_mutation_acyclic_adj_capped_iff`).
+- **Halting with structural rules (paper).** With the pair, triple-signature, ICC/flip, J and path-shadow rules,
+  it halts on every known non-terminating mechanism. The only explicit bound is tower-type.
+- **Loop rules in practice.** Tri stops the Markov-type loops at step 0. The six certified infinite runs (ranks
+  5–10) stop within 13 steps, and the 129 loop suspects within 25. The rules never fire on the 317 YES runs tested.
+- **Rule soundness by dependency** (`docs/adjacent-descent/LOOP-RULES-LEAN-SCOPE.md`).
+  - Tier 1 is self-contained: Lemma 6.1(a), R1, Tri, R2.
+  - Tier 2 is elementary: the pair rule D ≤ 0, and the flip rule.
+  - Tier 3 needs wide subcategories: J, path shadow, R3.
+  - Tier 1 is being formalized (RulesRoots/R1/Tri.lean).
+- **Lower bound.** U_k = [[1, −(k+2), k], [0, 1, −2], [0, 0, 1]] needs k/2 + 1 moves under any move rule. So no
+  move-by-move algorithm is polynomial in log M.
+- **Practice.** ≤ 20 steps on random inputs with entries up to 4·10^12. Step counts track mutation distance, not
+  entry size.
+- **Beacon genericity.** s² = 2^{1/(n+1)} has degree n+1 > [ℚ(ρ):ℚ], so the beacon never lies on a wall.
+
+## Structural theorems from earlier work
+
+**The polynomial algorithm rests on a monotonicity theorem for the transjective component (Theorem M) and on
+exact Speyer–Thomas certificates (Theorem A).** Details are in `writeup/acyclicity.tex`.
+
+- **Theorem M (monotonicity).** For a connected wild acyclic Q₀ with Perron-functional ratio u = p/q: if X ≇ Y
+  in the transjective component and Hom(X,Y) ≠ 0, then u(X) > u(Y). Hence every axis chamber is a slice chamber.
+- **Theorem A (certificates).** A YES answer exhibits an acyclic Q_Γ with an exact integer certificate. Its
+  validity rests only on Speyer–Thomas and the c-vector formula for exchange matrices. Formalized, with
+  Speyer–Thomas itself in ST/.
+- **Theorem B/B′ (completeness).** The idealized algorithm, and the axis walk, answer YES on every connected
+  mutation-acyclic input.
+- **Theorem P (proper orders suffice).** The closure of every seed order is the totally proper cyclic ordering
+  of Fomin–Neville. So one order per class of Λ(B) suffices; this was formerly an axiom, now a Lean theorem.
+- **Seven's signed cycle count.** On every chordless cycle the signed count of positive companion entries is 1,
+  −1 or 0 for forward, backward or non-oriented cycles (`cntA_chordless`).
+- **Selection.** For wild inputs exactly one class O⁺ of Λ(B) passes the λ₊ sign test, computable in
+  polynomial time. Its failures are NO certificates that do not use Theorem M.
+- **Theorem D (decidability).** A bounded axis walk decides in (n(1+β))^{8n^5} operations, improved to
+  (n(1+β))^{6n^4} by a depth potential. Mutation equivalence is decidable when one quiver is mutation-acyclic
+  (`decideME`).
+- **Small seeds.** A mutation-acyclic B has an acyclic seed with entries ≤ n + n(1+β)^n (`smallSeed`).
+- **Indefinite implies wild.** If the Cartan form is not PSD, the Coxeter polynomial has a root > 1, with no
+  Perron–Frobenius needed (`isWild_of_bil_neg`).
+- **Connectivity** is mutation-invariant (`isConnected_of_mutateSeq_eq`), and mutation-acyclicity splits over
+  components (`mutationAcyclic_iff_split`).
+
+## Open questions
+
+**The main open question is a macro-step bound linear in X for the descent in every rank and type, which would
+cut the exponent 272.** Prompts are in `docs/adjacent-descent/`.
+
+| Question | Prompt | State |
+| --- | --- | --- |
+| Some descent strategy reaches Π_φ in c·n^k(X+1) macro-steps for every A | PROVER-PROMPT-DESCENT.md (v5) | Four classes settled; the triply small firings remain |
+| A single input-computable parameter with log(1/δ) ≤ poly(n, L) replaces the grid | PROVER-PROMPT-SINGLE.md | Beacon is generic; margin open (transport L unknown) |
+| The whole procedure in Õ(n^8 L^2) bit operations | PROVER-PROMPT-PRACTICAL.md (v3) | Exponent m and sign tests done; descent and entry sizes open |
+| First-found adjacent descent with affine jumps is polynomial | not yet written | Linear in X without affine pieces (descent results) |
+| Entry sizes along the descent: O(n²L) bits in place of 6n^5 L | not yet written | Bounds predate the spectral gap |
+| Mutation equivalence in polynomial time (labelled), or via graph isomorphism (unlabelled) | paper planned | Reduction to certificates, reflection classes and GI |
+| A classification-free ν ≥ ν(E₁₀) would give Lehmer's number as the exact gap | none | Proved: ν ≥ 2 + 1/231 |
