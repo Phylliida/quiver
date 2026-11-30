@@ -1,4 +1,5 @@
 import QuiverMutation.Wide.Basic
+import QuiverMutation.Wide.Simple
 
 /-!
 # Wide subcategories of an acyclic quiver's representation category (Route A)
