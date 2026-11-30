@@ -63,3 +63,10 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: K7 reviewed (KDesc/Frozen.lean 550 + FrozenTests.lean 69; kdMemFr_iff, kdDecideFr_iff, kdDecideFrS_iff (frozen permuted), strictSourceFr_unique via extended state; whole matrix incl. frozen block recovered) and committed. Next free slot: (3) generic quiver→group-word theorem (exporter agent).
 - 2026-11-30: (3) reviewed (Exec/QuiverToGroup.lean 106; mutEquiv_to_word for every N, rePred_mutEquiv₂) and committed. Note: agent's remark that nbWord is noncomputable is outdated (E6 made it computable); explicit f needs an explicit Nat.Partrec.Code for the search (~1–2k lines). Next: size-reduction A1 via the S-blueprint agent.
 - 2026-11-30: A1 (Tang/SlimMarker.lean 102: mm_pairMove, reach5MM_of_rowOrbit) + A2 (Tang/Q6Gen.lean 285: generic gMutEquiv_M7G_iff under RowHyp; committed M7 recovered) reviewed and committed. Next: A3 (same agent).
+- 2026-11-30: K211-PORT.md done: K211 Lean dev = 364 files, ~47k lines, Init/Std only, Lean 4.32.1; BProv ZFCax_s [] fBot
+  reviewed as faithful "ZFC ⊢ ⊥". On our 4.30.0-rc2: 358/364 modules compile unchanged; AXCompose.through_gate kernel
+  check blows up (173 GB; likely toolchain kernel difference) blocking 5 modules incl. endpoint. Plan K0 licence (Patel's
+  K211-specific files unlicensed -> must not commit them), K1 vendor+fix (0.5–2 days), K2 generic stdToTM0_halts_iff
+  (= BLUEPRINT-S C3), K3 bridge, K4 final theorem. Needs user: licence request to Patel; approval to install Lean 4.32.1
+  locally. Committed docs only; lean/scratch-K211/ (copies of unlicensed files + 106 MB build) NOT committed.
+  No leftover lean processes. Next free slot: C1 (standard-TM semantics) + C3/K2 (stdToTM0_halts_iff) via exporter agent.
