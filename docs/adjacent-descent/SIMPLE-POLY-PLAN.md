@@ -115,3 +115,19 @@ complete.
   * affine (Ã/D̃/Ẽ) episodes need a fast-forward. This matches ACCEL-R's PD and PSD macros.
 * P4 is at most poly(bits) at the start and at least −poly at the YES endpoint (slice-simple heights; J bound).
 * Together these would bound the number of macro-steps by a polynomial.
+
+## 6. Experiment results (2026-11-30, `simple-poly/REPORT.md`, commit c0b70bc)
+
+* **Correctness:** the two-test procedure gave no wrong answer on 1401 instances with known truth (1146 YES,
+  255 NO). There were no criterion failures, and O⁺ is the only λ₊-passing order that reaches acyclic.
+* **Euclid steps (a) suffice on every family; fast-forward (b) is never needed.** Inside every affine stretch (Ã₂,
+  Ã₃, D̃₄, Kronecker), the first-found descent reaches a pair with G = 2, and one Euclid jump takes the whole stretch.
+* **Macro-steps:** at most 53 at X up to 3454, growing like log X.
+* **Relative sign:** rel=+1, i.e. J = ψU⁻¹ψᵀ > 0, is needed. With rel=−1 the descent gets STUCK on YES instances.
+* **Potential:** P3 = Πh_a never rises, and it drops by a constant factor over every window of n macro-steps (worst
+  ×0.62). Endpoint heights are ≥ 10^(−2X). This suggests about n²X macro-steps.
+* **Single steps can stall** (near-swaps with a tiny pivot), so no per-step potential works. One-direction and
+  Lovász-type rules are incomplete. The forward-first rule with inverse fallback, and the best-relative-drop rule, are
+  complete.
+* **Next:** a prover prompt for the window lemma (P3 drops by a constant factor per n macro-steps) and the endpoint
+  lower bound.

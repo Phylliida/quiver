@@ -1175,3 +1175,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED TwoTest: std axioms, no sorry, closure strict OK. Plan doc updated.
 - USER: go for potential search. Sent addendum to experiment helper af563a20: log candidate potentials per macro-step (ratios by move type), endpoint lower bounds.
 - Added §5 anticipated potential (P4 LLL-weights; |g|>=2 constant drop; obstacles: |g|=1 episodes, inverse moves).
+- Experiment helper DONE (c0b70bc): 0 wrong on 1401; (a) suffices, (b) never needed; ≤53 macros, ~log X; P3=Πh drops const factor per n-window (worst ×0.62); stalls exist; one-direction rules incomplete; forward-first+fallback & best-drop complete. Saving REPORT.md.
+- Saved simple-poly/REPORT.md; reproduced U_k j=50 (1 macro) and deep n=5 X~350 (13-16 macros). Plan §6 added. Next: prover prompt.
