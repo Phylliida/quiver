@@ -163,3 +163,9 @@ open QuiverMutation
 #print axioms QuiverMutation.braidRun_simple
 #print axioms QuiverMutation.tau_companion
 #print axioms QuiverMutation.upper_rot_mutate_zero
+-- Canonical companions L2: reflection paths = section moves, section slopes, slope references in a reflection class (2026-11-29)
+#print axioms QuiverMutation.reflPath_eq_secQ
+#print axioms QuiverMutation.secQ_ratY
+#print axioms QuiverMutation.ratY_relabel_upper
+#print axioms QuiverMutation.window_levels
+#print axioms QuiverMutation.slopeRef_refl_initial

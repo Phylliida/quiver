@@ -934,3 +934,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - New Opus helper launched for CAP M1–M11 (checkpoints after M5–M7 and M10). Me: L2 (window-cut uniqueness in a reflection class) — inventory GenSection/ReflClass.
 - User asked why fresh helper: answered (old helper said context near full, asked for fresh session; journal hand-off). Offered to switch back. Continuing L2 scoping: SecFrame.sliceChamber (GenSection:1065).
 - Wrote docs/lean-ug/CANON-COMPANION-BLUEPRINT.md (L2a–d, L2 main, L3; ~700–1200 lines; CK-free reflection-class formulation).
+- L2b done: lean/QuiverMutation/SecRefl.lean (exists_move_of_sinkSource, secQ_of_reflPath, reflPath_eq_secQ), std axioms. Next L2a (section slopes via ratY_transport).
+- L2a done: SecSlope.lean (secQ_upper, secFrame_gram_companion, secFrame_projClass, secQ_ratY). Next L2c window arithmetic.
+- L2 done (SecRefl, SecSlope, SlopeRefRot: slopeRef_refl_initial), committed. Remaining: L2d (secQ R 1_S = rotations at sources in slope order) + L3 (CK-free canonical statement via relSeed).
