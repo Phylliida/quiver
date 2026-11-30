@@ -1108,3 +1108,23 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Round 26 read and recorded: frames modulo Coxeter shift + orbit test; removes beacon/models/test/tau-shift. Slice theorem (one u) gives d; growth argument replaces Kannan-Lipton. Two valid corrections.
 - User: write v4 (frames modulo Coxeter shift) as a NEW .tex (writeup/frames-decidability.tex); let tau helper finish.
 - User: Lean-formalize v4 first. Wrote docs/lean-ug/FRAMES-DECIDE-BLUEPRINT.md. Reusing Readable helper (a7d68) for Frames/.
+- PRE-COMPACTION STATE (2026-11-29 late):
+  * Lean done:
+    - T1 + T2 (TermFinal, TermCorrect);
+    - search rule (UserImpl/Search*);
+    - readable v3 decider (Readable/: readableYesAll_iff, light closure).
+  * Running:
+    - helper a7d68 → Frames/ (v4: frames modulo Coxeter shift; blueprint docs/lean-ug/FRAMES-DECIDE-BLUEPRINT.md);
+    - helper ae390 → writeup/readable-tau-shift.tex (τ-shift section; keep for reuse);
+    - impostor batches (docs/adjacent-descent/impostor/batch{1,2}.log; waiter task bliih4c8j).
+  * Papers:
+    - writeup/readable-decidability.tex (v3, 10pp; τ-shift \input pending);
+    - NEXT: write the NEW writeup/frames-decidability.tex (v4) after the Frames Lean lands.
+  * Prompts ready:
+    - PROVER-PROMPT-IMPOSTOR.md (fill §4 RESULTS_PLACEHOLDER from the batch logs);
+    - PROVER-PROMPT-NO.md;
+    - PROVER-PROMPT-TIMEBOUND.md.
+  * Fixes to carry into v4 tex:
+    - det(tU+U^T) constant term is 1;
+    - the root test rejects when an iterate leaves the nonnegative cone;
+    - Tang is cited as Hexagon hexagon:2611.00163v1.
