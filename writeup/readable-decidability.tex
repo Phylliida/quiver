@@ -54,7 +54,7 @@ Decidability of mutation-acyclicity was first proved by Tang~\cite{Ta}, for all 
 
 Quivers of finite or affine type are handled by a search inside the box $|b_{ij}|\le2$. Completeness (some model passes whenever $B$ is mutation-acyclic of wild type) is Theorem~\ref{thm:complete}.
 
-\emph{Dependencies.} We use as black boxes: the Speyer--Thomas characterization of $c$-vectors~\cite{ST} with the Nakanishi--Zelevinsky formula for exchange matrices~\cite{NZ}; Kac's theorem that real roots are positive or negative~\cite{Kac}; Ringel's theorem on the spectral radius of Coxeter transformations~\cite{Ri94}, with ``indefinite implies wild''~\cite{How,Ri94}; and, for the $\tau$-shift of seeds (Section~\ref{sec:tau}), the duality between $c$- and $g$-vectors of Nakanishi--Zelevinsky. Everything else is proved here. All cited results are also proved in the Lean development without axioms.
+\emph{Dependencies.} We use as black boxes: the Speyer--Thomas characterization of $c$-vectors~\cite{ST} with the Nakanishi--Zelevinsky formula for exchange matrices~\cite{NZ}; Kac's theorem that real roots are positive or negative~\cite{Kac}; Ringel's theorem on the spectral radius of Coxeter transformations~\cite{Ri94}, with ``indefinite implies wild''~\cite{How,Ri94}. The $\tau$-shift of seeds (Section~\ref{sec:tau}) uses nothing beyond these. Everything else is proved here. All cited results are also proved in the Lean development without axioms.
 
 \section{Setup}\label{sec:setup}
 
@@ -69,7 +69,7 @@ Let $U$ be upper unitriangular.
 \item $c_U$ is the unique linear map with $\chi_U(x,y)=-\chi_U(y,c_Ux)$ for all $x,y$; it preserves $\chi_U$ and $\ip{\,}{}_U$.
 \item If $w_1,\dots,w_n$ is a basis of $\Z^n$ whose Gram matrix $V=(\chi_U(w_a,w_b))_{a,b}$ is upper unitriangular, then $s_{w_1}\cdots s_{w_n}=c_U$, and the matrix of $c_U$ in the basis $(w_a)$ is $c_V$. In particular $c_U=s_{e_1}\cdots s_{e_n}$.
 \item If $S\in GL_n(\Z)$ and $S^TVS=U$ with $V$ upper unitriangular, then $Sc_U=c_VS$.
-\item The characteristic polynomial of $c_U$ is $\det(tU+U^T)$; it is monic, reciprocal, with constant term $(-1)^n$.
+\item The characteristic polynomial of $c_U$ is $\det(tU+U^T)$; it is monic and reciprocal, with constant term $\det U^T=1$.
 \end{enumerate}
 \end{lemma}
 
@@ -408,7 +408,7 @@ Quivers on $n\le2$ vertices are acyclic, and disconnected quivers are decided co
 The procedure and its correctness are formalized in \lean{lean/QuiverMutation/Readable/} (namespace \lean{QuiverMutation.Readable}; 678 lines on top of the library), using only Lean's standard axioms. The import closure of the final module contains no file on wide subcategories, on the entry cap, or on the termination of the adjacent program (checked by \lean{scripts/check\_closure.py}). The statements are relational: the individual finite checks (the eigen data, real-root membership; the latter is decided in the library by \lean{rootTestC\_iff}) are not re-implemented there.
 
 \medskip
-\begin{tabular}{@{}ll@{}}
+{\small\begin{tabular}{@{}ll@{}}
 paper & Lean \\ \hline
 Theorem~\ref{thm:ST} & \lean{speyerThomas} (proved in \lean{ST/}) \\
 Proposition~\ref{prop:cert}, Lemma~\ref{lem:shift} & \lean{Certificate.Valid.exists\_seed}, \lean{theoremA\_core} \\
@@ -416,7 +416,7 @@ Definition~\ref{def:model} & \lean{IsCand}, \lean{CandOK}, \lean{Cand0} \\
 Lemma~\ref{lem:Nconn} & \lean{cand\_conj}, \lean{cand\_connected}, \lean{cand\_wild}, \lean{cand\_rho} \\
 Theorem~\ref{thm:ringel} & \lean{spectralData\_nonempty} \\
 Theorem~\ref{thm:finite} & \lean{cand0\_finite}, \lean{cand0\_finite'} \\
-Definition~\ref{def:test}, existence of $m^*$ & \lean{IsFirstCoherent}, \lean{RowsCertify}, \lean{exists\_firstCoherent} (\lean{window\_plus}) \\
+Def.~\ref{def:test}, $m^*$ & \lean{IsFirstCoherent}, \lean{RowsCertify}, \lean{exists\_firstCoherent}, \lean{window\_plus} \\
 Proposition~\ref{prop:sound} & \lean{orderCertifies\_sound} \\
 Theorem~\ref{thm:arrow} & \lean{arrow\_ineq} \\
 Theorem~\ref{thm:slice} & \lean{axis\_chamber}, \lean{SecFrame.sliceChamber} \\
@@ -427,7 +427,7 @@ Theorem~\ref{thm:indef} & \lean{isWild\_of\_not\_psd} \\
 Main Theorem (connected) & \lean{readableYes\_iff} \\
 Main Theorem (general) & \lean{readableYesAll\_iff} \\
 Halting & \lean{readable\_halts} \\
-\end{tabular}
+\end{tabular}}
 
 \medskip
 The Lean procedure uses the beacon at $s^2=2^{1/(n+1)}$ with Sage's sign normalization of $\lambda_-$ instead of trying both relative signs.

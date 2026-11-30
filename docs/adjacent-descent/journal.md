@@ -1128,3 +1128,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
     - det(tU+U^T) constant term is 1;
     - the root test rejects when an iterate leaves the nonnegative cone;
     - Tang is cited as Hexagon hexagon:2611.00163v1.
+
+## 2026-11-29 post-compaction
+- tau-shift helper (ae390dcf) DONE: writeup/readable-tau-shift.tex (~5.3pp, committed). Concerns: (1) intro deps para still
+  says NZ duality used -> fix; (2) thm:NZ credits B^t=C^TBC to NZ, tau-mut reproves it; (3) relabelling informal; (4) length.
+- Next: compile readable-decidability.tex with it, fix coxeter (d) constant term 1, fix deps paragraph. Frames helper still running.
