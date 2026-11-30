@@ -39,3 +39,42 @@
 - **Remaining WPs:** R1 defs (`OrderAccepts`, fires/ends, `ReadableYes`), R2, R3, R4, R5 (box: `reach`,
   `mem_reach`, `exists_seq_of_mem_reach` in DecideExp.lean; `weights_le_two_of_psd` SmallFinite.lean:109;
   `isWild_of_not_psd` Axioms/FiniteType.lean:30), R6 (`mutationAcyclic_iff_split` DecideComp.lean:174).
+
+## 2026-11-29 (helper 2) start — R1–R6
+- Decision (a) from coordinator: may import UserImpl/CapGeneric, CapGenericB, CapSage (genericity only).
+  New rule: closure has no `QuiverMutation.Wide*`, no `QuiverMutation.UserImpl.Cap.` (directory, with dot),
+  no `QuiverMutation.UserImpl.Term*`. Adjust scripts/check_closure.py accordingly (old behaviour via flag).
+- Plan: survey cited lemmas (statements), then write Readable/Decide.lean incrementally: R1 defs, R5 (easy),
+  R2, R3, R4, R6.
+- Survey done (before course correction): (S) via certexists_plus+theoremA mapped; for (C) `adj_descent_correct_lambda`
+  picks its own L (from isTransport_of_inLambda), so the plan was the underlying `adj_descent_correct` with select's L
+  (or −L when κ₊<0). `eigenCheck_sage` lives in TermCorrect (forbidden) — must be re-proved locally (short).
+  Useful: `selected_plus_exists` (No.lean:1310) = select + Sage eigen data + SignTest vp;
+  `beaconOK_exists`, `vp_eq_transport` (No.lean); `reach_inv` (AdjDescent/Correct.lean:137) gives L Γ ∈ PosSys.
+  scripts/check_closure.py rewritten: default rule = no Wide*, no UserImpl.Cap.*, no UserImpl.Term*; `--strict`
+  = old rule (also no UserImpl.Cap*); `--list` prints the closure.
+- **COURSE CORRECTION (coordinator, v3): drop the descent.** No descent pieces were built yet. New algorithm:
+  box BFS (R5) ∨ ∃ σ with spectral data, ∃ candidate (N,S) ∈ Cand0 := {IsCand ∧ CandOK S (initFamily ψ)} (finite,
+  cand0_finite), at m* (first m with all γ-rows of c^m e_k strictly sign-coherent with ±sgn vp) some g=±1 gives rows
+  satisfying theoremA_core (TheoremA.lean:178). (S) via theoremA_core + Certificate.Valid.exists_seed. (C) via
+  select_exists_lambda_cls, eigen data, genericity, axis_chamber (GenSection.lean:928) slice candidate, certexists_plus.
+
+### v3 plan (2026-11-29, helper 2)
+Files (namespace QuiverMutation.Readable):
+1. `Readable/Defs.lean` — R1 defs: SpecData, beacon (= beaconOfR U (sageS n)), Cand0, rowsAt U S m k = S c_U^m e_k,
+   Coherent (∃ s=±1, all rows strictly sign-coherent with s·sgn vp), IsFirstCoherent (m*), RowsCertify (hyps of
+   theoremA_core for g•rows), CandCertifies, OrderCertifies, BoxYes (∃ M ∈ reach 2 B acyclic), ReadableYes.
+   (S) via theoremA_core (γ = cols of S⁻¹, π = 1, G = 1−N) + Certificate.Valid.exists_seed.
+   (H) Cand0 finite (cand0_finite); m* exists for every candidate (window_plus + cand_connected/cand_wild/cand_rho,
+   quiverOfGram (1−N) = quivN N).
+2. `Readable/Complete.lean` — (C): select_exists_lambda_cls → o, L, StOk; theoremB_at → charpoly; beaconOK_exists +
+   vp_eq_transport → eigen data + SignTest vp; EigenLines re-proved (copy of eigenCheck_sage, TermCorrect is
+   forbidden); genericity (sage_rows_mem, sage_hgen + copy of the hsgen block of theoremB_at_adj_s); L' = ±L so η>0;
+   axis_chamber + sliceChamber → slice basis Γ_a = L'⁻¹ w e_{π a}; candidate (1 − gram, (colMat Γ)⁻¹) ∈ Cand0
+   (start family: L'(init k) ∈ PosSys = WPos w ⇒ coordinates x∘π ≥ 0); rows real roots (S x = (w⁻¹ L' x)∘π,
+   L' c^m = Φ^m L', isRealRoot_reindex, cartan_relabel_secQ); at m*: g = g0·s gives StOk from SignTest (sign_facts).
+   certexists_plus is NOT needed (only window_plus for m*).
+3. `Readable/Decide.lean` — (F) entries ≤ 2 (weights_le_two_of_psd), BoxReach, box soundness; (D) connected iff;
+   general B by component recursion (DecideTop closure/closed_closure/isConnected_subM_closure); halting.
+- Defs.lean builds (R1 defs, (S) `orderCertifies_sound`, `boxYes_sound`, `readableYes_sound`, (H) `cand0_finite'`,
+  `exists_firstCoherent`). Committing; next Complete.lean ((C)).
