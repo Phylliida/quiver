@@ -734,3 +734,102 @@ Contents:
 * `Probe24.lean` — Theorem A and B (state level).
 * `Probe3–19` — performance diagnosis (closure blowup, Mathlib `det`, eta-expanded memo).
 * `exp1.py` – `exp4.py` — numerics (§3). `gen7.py` — the 7×7 test instance.
+
+---------------------------------------------------------------------------------------------------------
+
+## K7. Frozen rows (design, 2026-11-30; implemented in `lean/QuiverMutation/KDesc/Frozen.lean`)
+
+**Setting.** `XMat n m := Matrix (Fin n ⊕ Fin m) (Fin n ⊕ Fin m) ℤ`, with `n` mutable indices `Sum.inl i`
+and `m` frozen indices `Sum.inr f`. This is a full square matrix, as in Tang (`Tang/MainComp.lean`,
+`I6 = Act ⊕ Fr`).
+
+* The frozen rows/columns (`b_{f,i}`, `b_{i,f}`) and the frozen–frozen block (`b_{f,g}`) are part of the
+  data.
+* Only active mutations `gmutate (Sum.inl k)` are allowed. They change every block, including the
+  frozen–frozen entries, by `corr(b_{f,k}, b_{k,g})`.
+* `actBlock B := B.submatrix Sum.inl Sum.inl : Mat n`. By `gmutate_submatrix` (GMat T7),
+  `actBlock (gmutate (inl k) B) = mutate k (actBlock B)`, so the active block evolves on its own and the
+  frozen rows ride along.
+
+**Equivalence.** The main notion is Tang's `MutEquivFix`, with frozen indices fixed pointwise:
+```lean
+def MutEquivFr (B B' : XMat n m) : Prop :=
+  ∃ (ks : List (Fin n)) (π : Equiv.Perm (Fin n)),
+    gmutateSeq (ks.map Sum.inl) B = grelabel (π.sumCongr 1) B'
+```
+The variant `MutEquivFrS` allows the frozen indices to be permuted among themselves: it uses `π.sumCongr σ`
+with `σ : Equiv.Perm (Fin m)`. Both notions compare the **whole** matrix: active block, frozen rows and
+frozen–frozen block.
+
+**Class.** `InKDFr B :⇔ ∃ S v, GIsSkew S ∧ IsStrictSource (actBlock S) v ∧ KerDimOne (actBlock S) ∧
+MutEquivFr S B`. In words: the active block of the source is a strict source with a one-dimensional kernel,
+and the frozen rows and the frozen–frozen block are arbitrary integers (skew overall).
+
+The vector lives on the active indices only. On the extended state it is `Sum.elim v 0`, which is Tang's
+`frz` convention, and it is transported by the active block alone.
+
+**Procedure.**
+```lean
+def kdSourceFr (B : XMat n m) : Option (XMat n m)
+```
+1. Store `B` as data (via `finSumFinEquiv`).
+2. Check `GIsSkew B`, `IsSkew (actBlock B)` and `AllEven (actBlock B)`.
+3. Compute `p := posKer (actBlock B)`.
+4. Run the greedy descent on the active block, applying the same active mutation to the whole stored
+   matrix at each step (`xdescend`, fuel `Σp`).
+5. Accept iff the final active block with its vector is a strict source; return the whole final matrix.
+
+`kdDecideFr B B'` compares the two sources with `∃ π, grelabel (π.sumCongr 1) S' = S` (brute force over
+`n!`). `kdDecideFrS` compares with `∃ π σ, grelabel (π.sumCongr σ) S' = S` (brute force over `n!·m!`).
+
+**Theorems** (all unconditional):
+```lean
+theorem kdMemFr_iff (B : XMat n m) : kdMemFr B = true ↔ InKDFr B
+theorem kdDecideFr_iff (B B' : XMat n m) : kdDecideFr B B' = true ↔ InKDFr B ∧ MutEquivFr B B'
+theorem kdDecideFrS_iff (B B' : XMat n m) : kdDecideFrS B B' = true ↔ InKDFr B ∧ MutEquivFrS B B'
+theorem strictSourceFr_unique (hS : GIsSkew S) (hv : IsStrictSource (actBlock S) v)
+    (hk : KerDimOne (actBlock S)) (hS' : GIsSkew S') (hv' : IsStrictSource (actBlock S') v')
+    (h : MutEquivFr S S') : ∃ π : Equiv.Perm (Fin n), grelabel (π.sumCongr 1) S' = S
+```
+
+**Proof plan.**
+
+* **Matrix part of soundness.** Mutation is an involution on every matrix (`gmutate_gmutate`), so
+  `gmutateSeq (ds.map inl).reverse S = B`, and `MutEquivFr S B` holds with `π = 1`.
+* **Active part.** `kdSourceFr B = some S` implies `kdSource (actBlock B) = some (actBlock S)`, with
+  `S = gmutateSeq ((descWord f ⟨actBlock B, p⟩).map inl) B`. So K4's soundness and completeness apply to the
+  active block.
+* **Uniqueness needs the full extended state.** K4's matrix-level theorem only identifies the active blocks.
+  1. As in K4, get positive integers `a, b` with `a • w = b • (v' ∘ π)` on the active block.
+  2. Apply the general-`act` Theorem B (`strictSource_unique_state`, active set `Sum.isLeft`) to the extended
+     state `⟨S, Sum.elim (a • v) 0⟩`.
+  3. Its run along `ws.map inl` is `⟨T, Sum.elim (b • (v' ∘ π)) 0⟩`, a strict extended state. Hence it equals
+     the source, so `T = S` **including frozen rows and the frozen–frozen block**.
+* **Bridge lemmas** (extended ↔ active): budget, kernel rows, transport, `St.mut`, `St.run`, `Good`, `SInc`
+  for `⟨B, Sum.elim v 0⟩`.
+* **Variant `σ`.** Put `S'' := grelabel (1.sumCongr σ) S'`. Its active block is that of `S'`, and
+  `(π.sumCongr 1).trans (1.sumCongr σ) = π.sumCongr σ`. So `MutEquivFrS S S'` reduces to `MutEquivFr S S''`.
+
+**Consequence.** Mutation equivalence of ice quivers (frozen vertices fixed, or permuted among themselves)
+is decidable when the mutable part lies in 𝒦, i.e. is in the class of a strict source with a one-dimensional
+kernel. This is the decidable counterpart of Tang's construction: there, the active kernel is
+multi-dimensional, and the transported vector is not determined by the matrix.
+
+**Implementation notes (K7 done, 2026-11-30).**
+
+* `Frozen.lean` (550 lines) and `FrozenTests.lean` (69 lines) build with standard axioms only.
+* The pair "`GIsSkew S` and the active block is a strict source" is packaged as
+  `structure IsStrictSourceFr S v`. `strictSourceFr_unique` takes this structure, not the separate
+  hypotheses shown above.
+* Extra exports:
+  - `MutEquivFr.refl/symm/trans`, `InKDFr.of_mutEquivFr`, `inKDFr_normal_form`;
+  - the `σ` machinery (`frz σ`, `mutEquivFrS_iff : MutEquivFrS B B' ↔ ∃ σ, MutEquivFr B (frz σ B')`);
+  - the specifications `xdescend_spec` and `kdSourceFr_eq_some`.
+* Tests (`#guard`):
+  - an `X : XMat 3 2` with frozen rows and a frozen–frozen entry;
+  - a variant `X'` that differs only in the frozen–frozen entry and is correctly rejected as inequivalent;
+  - a frozen-swapped variant `X''` that is `MutEquivFrS`- but not `MutEquivFr`-equivalent;
+  - a Markov active block, rejected;
+  - a 7+2 example.
+* Measured times: about 6.4 s for `kdSourceFr` on the 7+2 example (including materializing a 9-letter
+  closure input) and 8.4 s for `kdDecideFr`.

@@ -60,3 +60,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   ABC: N = 3200(Q+1)(nS+1) + 1252: Antihydra 68,452; K211 2,046,052; K215 2,084,452; universal (AB) 2.5e12.
   13 milestones ≈ 2,960 lines (core 9 ≈ 2,120). Caveat: main block dense (~8 mT²) and entries 1e5–1e7 bits.
   Committed. Free slot -> K7 (K agent) as promised; then (3) and size-reduction A-track.
+- 2026-11-30: K7 reviewed (KDesc/Frozen.lean 550 + FrozenTests.lean 69; kdMemFr_iff, kdDecideFr_iff, kdDecideFrS_iff (frozen permuted), strictSourceFr_unique via extended state; whole matrix incl. frozen block recovered) and committed. Next free slot: (3) generic quiver→group-word theorem (exporter agent).
