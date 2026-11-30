@@ -876,3 +876,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Helper (reused) on task (1): runnable decidePoly via @[csimp] fast array implementations (proved equations,
   may be added right after defs in existing files), timings, differential tests vs Lean exp deciders / Python /
   Sage if available. Task (3) (Tier 2 rules + CAP) queued after.
+- User: no explicit hypotheses + axiom-free. Headline mutationAcyclic_in_P already unconditional (only IsSkew). Adjacent-program results carry EntryBoundOK, positive heights, rational s → task (3) = discharge all three (genericity at Sage's beacon via degree, CAP M0–M9). Told helper; memory lean-no-hypotheses saved.
