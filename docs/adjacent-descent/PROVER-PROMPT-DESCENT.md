@@ -280,6 +280,50 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
   * With a sign flip (`p ≥ 2`), the positive dihedral roots `t_{k+1}y − t_kz` force the wall of `z` to be
     crossed before that of `y`.
 
+## 4b. Macro-depth: a potential that discounts affine stretches (all proved, any `A`)
+
+* **Definitions.** Use `(W, S_Π)` with `S_Π = {s_π : π ∈ Π_φ}`.
+  * An **affine parabolic** is a set `J ⊆ Π_φ` whose Gram matrix is connected, PSD and of corank 1.
+  * A **macro-word** is a product `g_1⋯g_m`, each **letter** either some `s_π` (`π ∈ Π_φ`) or an arbitrary
+    element of some `W_J` with `J` an affine parabolic. `mℓ(w)` is the least number of letters of a macro-word
+    equal to `w`.
+  * For `β ∈ P`, `md(β) = min{mℓ(w) : w(β) ∉ P}`. Always `md ≤ dp`.
+* **[proved] (M1) Polynomial bound.** `md(β) ≤ B_β + (B_β+1)(n + C(n+3,3)) + 1`, with
+  `B_β = n(1 + ⌊log₂(h(β)/h_min)/log₂(513/512)⌋)`. So initially `Σ_i md(γ_i) = O(n⁵(X+1))`.
+  * Take the auxiliary descent of `β` (§4, block bound). Its product `w_aux` has `w_aux(β) ∉ P`.
+  * Between bin changes the fired set `D` is PSD. Its product lies in `W_D = Π_c W_{D_c}` (commuting connected
+    components).
+  * Each affine component is one letter. The firings of a finite component within a stretch form a legal
+    numbers-game play on that positive definite component, so there are at most `C(|D_c|+3,3)` of them
+    (classification-free play bound).
+* **[proved] (M2) Firings do not increase `md`.** If `y, σ ∈ P`, `p = ⟨y,σ⟩ > 0` and `y′ = y − pσ ∈ P`, then
+  `md(y′) ≤ md(y)`.
+  * Take an optimal macro-word `w`, expanded into simple letters `s_{π_1}⋯s_{π_N}`.
+  * Either `w(y′) ∉ P`, or `w(σ) ∉ P`. In the second case, let `t` be maximal with `s_{π_t}⋯s_{π_N}(σ) ∉ P` and
+    put `v = s_{π_{t+1}}⋯s_{π_N}`. Then `v(σ) = π_t`, and `w s_σ` is `w` with the letter `s_{π_t}` deleted.
+  * Deleting a simple letter inside an affine letter keeps it an element of the same `W_J`, so `mℓ(w s_σ) ≤ m`.
+    And `(w s_σ)(y′) = w(y) ∉ P`.
+  * **Strict decrease** happens when the deleted simple letter is a single-letter `g_i = s_π`.
+* **[proved] (M3) The other macro-steps do not increase `Σ_i md(γ_i)`.**
+  * **Ray fact.** In an infinite dihedral reflection subgroup, with positive roots on two rays along which `φ`
+    increases, every `w ∈ W` sends an initial segment of each ray out of `P`. So `md` is nondecreasing along
+    each ray.
+  * **Sign-flipped Euclidean step** `y ↦ αx − y`: it moves `y` to an earlier root of its ray.
+  * **Dihedral compression** (`α = 2`, `x = β₁ + kδ`, `y = x + δ`, outputs `β₁, β₂`): `md(β₁) ≤ md(x)` by the ray
+    fact. And `md(β₂) ≤ md(β₁ + δ) ≤ md(y)`, since `β₂` is a firing of `β₁ + δ` (pairing 2), using (M2) and the
+    ray fact.
+  * **Affine macro-firings** are compositions of firings.
+* **[proved] (M4) Runs inside one affine letter come from a PSD set of state vectors.**
+  * Track a macro-word for `y`, updated by deletion at each firing. Suppose consecutive firings at
+    `σ₁, σ₂, …` all delete inside the same affine letter `g_i ∈ W_J`. The macro-suffix `u = g_{i+1}⋯g_m` stays
+    fixed during the run.
+  * Each `u(σ_k)` lies in the root system `Φ_J ⊂ span J`, where the form is PSD. **So the Gram matrix of the
+    fired vectors is PSD.**
+  * **Transported form.** The letter evolves as `g_i ↦ g_i s_{u(σ)}`, with `ℓ_J` decreasing.
+* **Consequence.** `Σ_i md(γ_i)` is a nonincreasing potential with initial value `O(n⁵(X+1))`. **A linear
+  bound follows from one statement:** for some strategy, the number of macro-steps between consecutive strict
+  decreases of `Σ_i md` is bounded by a polynomial in `n`.
+
 ## 5. Data
 
 * **[data] Accelerated descent.** In about 33,000 exact ACCEL-R descents with `n = 4` (log-heights `X` up to
@@ -297,12 +341,25 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
    (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, and the example above shows that no reduction can
    be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, such as
    the weights of `𝓛` or the coordinates of `Q`, neither of which resets between episodes.
-2. **Affine blocks — the remaining case.** The block bound gives at most `B + 1` PSD stretches for any `A`. Only
+2. **The remaining step for the macro-depth route (§4b).** The non-strict firings are those whose deletion
+   falls inside an affine letter.
+   * By (M4), a maximal run of them inside one letter is a play of `y` inside a PSD set of state vectors. A
+     strategy that processes PSD sets with affine macro-firings pays `O(n + C(n+3,3))` macro-steps for it.
+   * **The obstacle:** runs could switch between different affine letters, or return to a letter, without any
+     strict decrease of `md`. Two attempted fixes fail.
+     * Costing an affine letter by `1 + log₂(1 + ‖translation part‖)` makes jumps pay, but raises the initial
+       bound in (M1) to order `X²`.
+     * A maximal state affine play over `J′ ⊆ S` makes `u(y)` antidominant only for the reflection subgroup
+       `W′ ⊆ W_J` generated by `u(J′)`. That consumes the letter when `W′` has full rank and finite index, but
+       not obviously otherwise.
+   * A proof must control how the deletion position moves across the macro-word (it is determined by the last
+     point at which `σ` turns negative), or find a different refinement of `md`.
+3. **Affine blocks.** The block bound gives at most `B + 1` PSD stretches for any `A`. Only
    affine stretches can be long, about `2^X` firings. They are not directly compressible: their nodes are
    target simple roots, which need not be state vectors, so no affine macro-firing of the state applies to
    them. A proof needs a quantity that discounts affine stretches, as gallery length does not, and that
    provably decreases under macro-steps available in the current state.
-3. **The triply small firings.** The firings paid for by neither `𝓛` nor `Q` satisfy all of `b_j > n·p·b_i`,
+4. **The triply small firings.** The firings paid for by neither `𝓛` nor `Q` satisfy all of `b_j > n·p·b_i`,
    `h_i > n²·p·h_j` and `c_ik > n·p·c_jk` for every `k` with `c_ik > 0`. The block bound does not apply to them
    directly: it concerns reflections in target simple roots (single-coordinate updates), whereas such a firing
    subtracts the whole row `p·γ_j`. The firings of an affine macro-firing need the same treatment.
@@ -312,16 +369,16 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
      initially earns little.
    * A proof must show that this inherited ratio cannot be paid for repeatedly, or choose a strategy, or other
      weights, that avoids it.
-4. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
+5. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
    `Ψ` changes by `log₂` of the ratio, so single firings need not lower `Ψ` by a constant. The uniform-growth
    argument handles this per reduction by charging phases to witnesses. Its union bound over all
    `(r+1)^{10}` witnesses, and the ratio `232/231`, produce the large factors.
-5. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
+6. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
    firings. They must be jumped by affine macro-firings, and a jump can stop partway (at a T-position).
-6. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
+7. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
    step is another episode. The consecutive-episode lemma pays for this through `h(y_e) < h(y_s)/2`, not
    through a thick step.
-7. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
+8. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
    Cartan matrices are not available in general rank. The pattern lemma above is classification-free.
-8. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
+9. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
    real numbers with ratios bounded only through `X`.
