@@ -28,3 +28,8 @@ for pair in nakanishi-zelevinsky-1101.3736:1101.3736 dwz-0904.0676:0904.0676; do
   curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
   curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
 done
+# Added 2026-11-29 (Tang undecidability): Tang source (zip with Quiver_Mutation.tex) and Simpson's notes.
+mkdir -p tang-2611.00158v2 simpson-2005-slick-word-problem
+curl -sL -A "Mozilla/5.0" -o tang-2611.00158v2/src.zip "https://hexagonmath.org/src/2611.00158v2"
+curl -sL -A "Mozilla/5.0" -o tang-2611.00158v2/paper.pdf "https://hexagonmath.org/pdf/2611.00158v2"
+curl -sL -A "Mozilla/5.0" -o simpson-2005-slick-word-problem/paper.pdf "https://sgslogic.net/t20/logic/seminar/050517.pdf"

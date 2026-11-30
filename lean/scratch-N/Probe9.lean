@@ -1,0 +1,13 @@
+import Mathlib
+#check @Nat.bit_bodd_div2
+#check @Nat.div2_val
+#check @Nat.bodd
+#check @Primrec.nat_bodd
+#check @Primrec.nat_div2
+#check @Part.assert
+#check @Nat.unpair_pair
+#check @Denumerable.ofNat_encode
+#check @Turing.TM0.step
+#check @Relation.ReflTransGen.head_induction_on
+#check @List.mem_iff_getElem
+#check @Subgroup.centralizer

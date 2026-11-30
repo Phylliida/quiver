@@ -1,0 +1,69 @@
+import Mathlib
+
+deriving instance Fintype for Turing.PartrecToTM2.K'
+example : Fintype (Turing.TM2to1.Γ' Turing.PartrecToTM2.K' (fun _ => Turing.PartrecToTM2.Γ')) := inferInstance
+example : DecidableEq (Turing.TM2to1.Γ' Turing.PartrecToTM2.K' (fun _ => Turing.PartrecToTM2.Γ')) := inferInstance
+
+#check @Primrec.list_range
+#check @FreeGroup.mk
+#check @FreeGroup.of
+#check @FreeGroup.lift
+#check @FreeGroup.map
+#check @FreeGroup.freeGroupCongr
+#check @FreeGroup.ext_hom
+#check @FreeGroup.Red.sublist
+#check @FreeGroup.map_injective
+#check @FreeGroup.toWord
+#check @FreeGroup.of_injective
+#check @FreeGroup.lift_mk
+#check @FreeGroup.mk_of_single
+example (k : ℕ) (i : Fin k) : FreeGroup.of i = FreeGroup.mk [(i, true)] := rfl
+#check @PresentedGroup
+#check @PresentedGroup.toGroup
+#check @PresentedGroup.of
+#check @PresentedGroup.ext
+#check @PresentedGroup.mk
+#check @PresentedGroup.toGroup.of
+#check @PresentedGroup.toGroup.unique
+#check @QuotientGroup.eq_one_iff
+#check @Subgroup.normalClosure
+#check @SemidirectProduct.inl
+#check @SemidirectProduct.inr
+#check @SemidirectProduct.lift
+#check @SemidirectProduct.map
+#check @SemidirectProduct.hom_ext
+#check @SemidirectProduct.inl_aut
+#check @SemidirectProduct.rightHom
+#check @SemidirectProduct.range_inl_eq_ker_rightHom
+#check @SemidirectProduct.inl_injective
+#check @SemidirectProduct.mul_def
+#check @SemidirectProduct.ext
+#check @SemidirectProduct.map_left
+#check @SemidirectProduct.map_right
+#check @SemidirectProduct.lift_inl
+#check @SemidirectProduct.lift_inr
+#check @MonoidHom.ofInjective
+#check @MonoidHom.ofInjective_apply
+#check @Subgroup.equivMapOfInjective
+#check @Subgroup.closure_induction
+#check @Subgroup.map_closure
+#check @Subgroup.closure_le
+#check @MonoidHom.eqLocus
+#check @HNNExtension.of_injective
+#check @HNNExtension.NormalWord.ReducedWord.toList_eq_nil_of_mem_of_range
+#check @HNNExtension.NormalWord.ReducedWord.prod
+#check @HNNExtension.NormalWord.ReducedWord
+#check @HNNExtension.toSubgroup
+#check @HNNExtension.lift
+#check @HNNExtension.hom_ext
+#check @MulDistribMulAction.toMulAut
+#check @Function.invFun_comp
+#check @Int.emod_emod_of_dvd
+#check @Int.add_mul_emod_self_left
+#check @Int.add_mul_ediv_left
+#check @Int.ediv_add_emod
+#check @FreeGroup.freeGroupCongr_trans
+#check @FreeGroup.map.comp
+#check @FreeGroup.map_comp
+#check @FreeGroup.lift_of
+#check @FreeGroup.lift.of

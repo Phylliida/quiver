@@ -33,3 +33,12 @@ Added for the FK blueprint (`docs/fk-formalization/`, 2026-11-20):
 |---|---|---|
 | `nakanishi-zelevinsky-1101.3736` | T. Nakanishi, A. Zelevinsky, *On tropical dualities in cluster algebras*, Contemp. Math. 565 (2012), arXiv:1101.3736 (`main.tex`) | `G`-matrices (`GMat.lean`: Prop 1.3, Thm 1.2), left-end formula (`LeftEnd.lean`: Prop 1.4); FK blueprint `docs/fk-formalization/BLUEPRINT.md` (Thm 1.2, Prop 1.4, Prop 4.2(v) = FZ Conj 7.12, proofs in §3–4) |
 | `dwz-0904.0676` | H. Derksen, J. Weyman, A. Zelevinsky, *Quivers with potentials and their representations II: applications to cluster algebras*, J. AMS 23 (2010), arXiv:0904.0676 (`main.tex`) | FK blueprint: Thm 1.7 (`th:fg-conjectures`) proves FZ IV Conj 5.4, 5.5, 6.13, 7.10, 7.12 for skew-symmetric `B`; with FZ IV Prop 5.6 this is sign-coherence of `c`-vectors for every initial seed |
+
+Added for the Tang undecidability formalization (`docs/tang-undecidability/`, 2026-11-29):
+
+| Directory | Paper | Used for |
+|---|---|---|
+| `tang-2611.00158v2` | Tang, *Undecidability of quiver mutation equivalence*, arXiv:2611.00158v2 (`Quiver_Mutation.tex`, `paper.pdf`, from hexagonmath.org) | the whole reduction (Track Q, `BLUEPRINT-Q.md`) |
+| `simpson-2005-slick-word-problem` | S. G. Simpson, *A slick proof of the unsolvability of the word problem for finitely presented groups* (seminar notes, 2005; Aanderaa–Cohen modular machines) (`paper.pdf`, `paper.txt`) | Novikov–Boone (Track N, `BLUEPRINT-N.md`) |
+
+Not fetched: Stillwell, Bull. AMS 6 (1982) 33–56 (ams.org bot check); Aanderaa–Cohen, *Modular machines I, II*, Word Problems II (1980) (not online).
