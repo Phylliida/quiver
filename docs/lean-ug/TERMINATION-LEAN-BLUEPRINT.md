@@ -146,7 +146,15 @@ separate, simpler path: halting by an explicit entry cap.
 * **In progress.**
   * WP2 Flip (CAP helper).
   * WP3 Route A (Route A helper).
-* **Remaining for me.** WP7 Theorem C⁺ and the bounded-Gram induction, then WP4 and WP8.
+* **Update.**
+  * Also done: WP2 (`RulesFlip.lean`), the full rule set (`AllRules`), Lemma P's `λ±² ≠ 1` (`EigenBounds.lean`),
+    WP4 (`ShadowSound.lean`: `prefix_silent_of_shadow`), and WP8 part 1 (`TermMain.lean`: `nonhalt_run`,
+    `nonhalt_Zempty`).
+  * **(T1) halting** = `nonhalt_Zempty` + WP7 (helper).
+  * **(T2) correctness** = `allRules_contra` + `prefix_silent_of_shadow` + Statement S (Route A S2 + S0) + YES
+    soundness.
+  * Final glue still to do: the eigenspace check in the program definition, and genericity of Sage's beacon for
+    every input that passes it.
 
 **Open point for WP8: simplicity of `ρ`.** Lemma P is proved with two local hypotheses:
 * the left `λ₊`- and `λ₋`-eigenspaces of `c` are one-dimensional;
