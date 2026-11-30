@@ -335,6 +335,12 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
 * **[data] `n = 5`.** With affine macro-firings, reductions modulo four vectors took at most 4 macro-steps in
   17,650 descents. Without them, they took up to 952 steps.
 
+* **[data] Macro-depth proxy.**
+  * Setup: ACCEL-R with single firings, run on small wild matrices with affine sub-diagrams (`Ã₁` plus a vertex,
+    two `Ã₁`, `Ã₂` plus a vertex, `Ã₁` in a 5-cycle). Take `φ = λ∘w⁻¹` with random words of length up to 60–90.
+  * Result: the greedy upper bound for `Σ_i md(γ_i)` never went more than 6 macro-steps without a strict drop.
+  * Runs of firings inside affine letters were at most 8 long, and switches between affine letters stayed short.
+
 ## 6. Barriers
 
 1. **The `X²`.** The count multiplies the number of episodes (`≤ 1 + nX`) by the worst-case reduction length
