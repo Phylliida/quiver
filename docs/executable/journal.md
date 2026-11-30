@@ -72,3 +72,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   No leftover lean processes. Next free slot: C1 (standard-TM semantics) + C3/K2 (stdToTM0_halts_iff) via exporter agent.
 - 2026-11-30: dispatched S-C1 (StdTM.lean) + S-C3 (StdBridge.lean, stdToTM0_halts_iff = K211-port K2) to the exporter agent; told not to copy unlicensed K211 code.
 - 2026-11-30: A3 (Tang/SlimGadget.lean 271: SlimData, M6S, ff_correct_slim, mutEquivFixS_of_rowOrbit) + A4 (Tang/SlimLift.lean 212: lift slim → full, mutEquivFixS_iff_rowOrbit, slim intermediate theorem rowOrbit_iff_mutEquivS) reviewed and committed. Next: A5 (InstanceS, NTS = 50m+52).
+- 2026-11-30: S-C1 (WordProblem/StdTM.lean 128) + S-C3 (WordProblem/StdBridge.lean 191: stdToTM0_halts_iff) + Exec/StdMachines.lean 79 (antihydra/k211/k215 std ⟺ TM0 table ⟺ MutEquiv) reviewed and committed: docstring gap closed. Next: S-C2 (SimulateStd) same agent; S-B1 after.
