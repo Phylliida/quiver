@@ -141,3 +141,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   verbatim typecheck against nbWord_spec / nbWord_computable / novikovBoone; IsTrivial = interface def by Iff.rfl; no sorry in
   WordProblem/; all three: [propext, Classical.choice, Quot.sound]. Track N = 11 files, 2713 lines (est. 4.5–7k).
   Only noncomputable data: univTable (list in Universal.lean header). Next: N agent -> Q7 (Frame.lean, §3).
+- 2026-11-29: Q5 reviewed (Unfreeze.lean 658; unfreeze_forward/backward = Prop 7.1, hyps hold/hfr to come from gcds in Q6; build clean) and committed. Next: Q6 via Q agent.
