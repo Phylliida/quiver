@@ -1,0 +1,106 @@
+# Journal: bit-size blueprint (2026-11-30)
+- start: exploring repo layout (docs, lean files)
+- reading docs/size-reduction/BLUEPRINT-S.md, NOTE.md
+- reading BLUEPRINT-S.md
+- grep BLUEPRINT-S for entry/bit discussion
+- BLUEPRINT-S lines 280-390
+- wc of key Lean files
+- reading Exec/PerProgramS.lean
+- reading WordProblem/Defs.lean
+- reading WordProblem/Presentation.lean
+- reading WordProblem/SimulateStd.lean (M, quads)
+- reading Tang/PingPong.lean
+- reading Tang/Words.lean
+- reading Tang/Frame.lean (defs)
+- reading QuiverReduction.lean defs (M6, M7, pT, Kstar)
+- reading QuiverReduction.lean lines 1-60,140-380
+- reading InstanceS.lean, Instance.lean (pT, XT, YT)
+- reading Gadget.lean M6 defs + SlimGadget M6S
+- reading Core.lean M6 def, RowOrbit fRow
+- grep def M6, mkRow, B0, gadP
+- reading MainComp.lean 1-110
+- reading Membership.lean header + LT def
+- reading TwoGen.lean defs
+- reading TwoGen wW def lines 88-112
+- reading Group2QuiverS.lean (options)
+- grep stats output code in Group2QuiverS
+- running group2quiverS --tm 1RA--- --stats --count in background (scratchpad output)
+- reading StdTM / Exec stdOfBB (to reimplement in Python)
+- reading ModMachine.lean quads def
+- reading Unfreeze attach + SlimLift M7S + InstanceS slimG
+- writing Python reimplementation scratch-BITS/pipeline.py
+- running measure.py on 1RA--- (allpairs)
+- binary stats for 1RA--- done; reading
+- measure.py on Antihydra (no allpairs)
+- Antihydra allpairs run (background); note A_ij = tr(g_i^-1 g_j), cancellation between related normals
+- reading BaseGroup.lean (G, shiftAut, tt)
+- grep uses of phi/gmat/genSL/idx outside PingPong
+- reading Membership.lean 560-685 (faithful, isTrivial_iff_refl)
+- reading Frame.lean 60-215 (Lodd usage)
+- Antihydra allpairs done; reading
+- reading Frame.lean 425-670 (inv_core, x0) for Lodd dependence
+- reading Q6Gen.lean statements (RowHyp, gMutEquiv_M7G_iff)
+- check EHyp definition
+- KEY FINDINGS so far: per-pair L_ij=|A|/2+4 OK (Frame uses Lodd only via <=-3, odd, symmetric, col sums); RowHyp Kst=4 -> p_f tiny; Nielsen trick phi(a)=gmat0, phi(t)=gmat1 (Membership uses phi abstractly). Writing variants.py
+- variants.py validation run on 1RA--- (committed config) + first variants
+- fix digit counting (use bit_length*log10(2))
+- rerun validation
+- power compression variants on 1RA---
+- Antihydra variant runs (background)
+- check Lhat/Lhat_gen phi-dependence in Membership
+- skim ExportS.lean / Export.lean structure for exporter cost
+- check Antihydra variant results
+- bits of two-gen words w_i under letter choices
+- add variants: order=append, pow=binM (binary + dedicated x^M, x^{M^2})
+- editing variants.py for binM/append
+- waiting on Antihydra variants; check file
+- reading Presentation.lean 200-415 (psi/chi, isTrivial iff)
+- idea: half-spaced family gmat'(j)=U'^j V U'^-j, U'=[[1,2],[0,1]], in Gamma(4), same shear coords pc'=v0-2j v1; tr(gmat'0 gmat'1)=-62. Add letters g01h
+- check Antihydra variants file again
+- second Antihydra run (fast configs, unbuffered)
+- per-class breakdown for best config (Antihydra, bin/append/g01h)
+- test binM and orders for Antihydra with g01h
+- read BLUEPRINT-S C+ pruning note and section 8
+- check entries vs trace (cyclic rotation potential)
+- test binM+committed order, NAF digits
+- first Antihydra variants run completed; reading
+- grep all Lodd / Dmat_sum / x0 uses across Tang + Exec
+- reading InstanceS.lean 125-202 and InstanceIff
+- writing Lean probes: Probe1 (half-spaced ping-pong generic + Nielsen involution)
+- compiling Probe1.lean
+- lake not on PATH; locating
+- searching for lake binary
+- check toolchain version and how others invoked lake
+- locate ~/.elan toolchain v4.30.0-rc2
+- compiling Probe1 with ~/.elan v4.30.0-rc2 lake
+- fix universe (ι : Type) in Probe1
+- Probe1 compiles; extending with fixed x/pad indices, gamma4, span
+- fix gamma4 lemma statement
+- compiling Probe2.lean (per-pair D)
+- fix EmatP_four case split
+- Probe2 compiles. Writing Probe3 (generic Tietze lemma); reading TwoGen helper lemmas 113-160
+- compiling Probe3 (Tietze)
+- rename Π' -> Pm in Probe3
+- rewrite Probe3 proof without set
+- Probe3 compiles. Check Mathlib Nat.bitIndices API
+- read BitIndices.lean statements
+- look for K211/K215 machine files for estimates
+- running table.py for 1RA and Antihydra (background, Antihydra slow)
+- Antihydra table in background
+- which Dmat lemmas are used in Frame.lean 216-827
+- estimate K211-size (random 212-state machine) final config via normal bits
+- check table-AH progress
+- skim ExportS.lean 100-268 and Export.lean prep (for exporter milestone)
+- check background jobs (table-AH, estimate_big)
+- kill slow estimate_big; rerun only new configs
+- rerun estimate_big (pkill killed shell?)
+- Antihydra table complete; reading
+- check ModMachine structure fields (bound on c?)
+- all measurements done (table-1RA.txt, table-AH.txt). Writing BLUEPRINT-BITS.md
+- fix estimate_big config list properly and rerun in background
+- K211-size estimate rerun (background)
+- drafting BLUEPRINT-BITS.md now (sections 0-7)
+- blueprint written; K211-size estimate finished, reading
+- polishing doc: p_f bits, base-M row, heading, copy-lines, K211 estimate
+- final skim of doc
+- DONE: BLUEPRINT-BITS.md written (615 lines); probes 1-3 compile; tables in scratch-BITS

@@ -87,3 +87,10 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: typical-group sizes table given to user (scratchpad groups/*.txt via group2quiverS --stats). Gadget search (2-vertex words≤8, 3-vertex words≤6, small weights): no gadget smaller than Tang's 4-vertex one. Marker–data entries change by −16 d_g(s) per pair move (path-dependent) ⇒ gadgets needed; markers needed for equal mates. User approved trims: T1 drop padding generators, T2 one triangle per frozen vertex -> A-agent (docs/size-reduction/TRIM.md first). Bit-size blueprint running.
 - 2026-11-30: TRIM.md: T2 = two SHARED anchor triangles for all frozen vertices (weights ±c_f, c_f = 4 p_f Q, cycle 4Q, Q > K*; invariant frozen rows on anchors = c_f ρ, so frozen–frozen unchanged) ⇒ N = 38 mT + 34; single triangle impossible (counterexample w(f)=1). T1 = reuse pads as t₀,s₀ (K = k+1 gens) ⇒ mT = (2K+2)(r+1). Combined: ⟨a⟩ 186, Z² 490, S3 946, Antihydra 39,022, K211 1,166,254, universal 1.42e12. Coordinator checked T2 argument (kernel/charge/gcd). Committed; agent proceeds (T2 first, ~1,650 lines total).
 - 2026-11-30: trim M1 reviewed (Tang/UnfreezeShared.lean 586: attach2, AncShape invariant, unfreeze_forward2/backward2) and committed. Agent context ~673k — watch; continuing to M2 (Q6Shared).
+- 2026-11-30: BLUEPRINT-BITS.md done. Measured: main block entries all ≈ Lodd ± A/2 (51k bits; Lodd global),
+  normals 8.5 bits/letter (hyperbolic letters), relators with y^121, scales p_f > K* copy 51k bits, triangle 4p_f² max.
+  Reductions: R1 per-pair offset |A_ij|/2+4 (Frame uses its matrix via 7 local facts), R2 small scales p_f = 2mT+5+idx
+  (every main row has ±4 after R1 ⇒ gcd ≤ 4), R3 parabolic letters a ↦ [[1,0],[4,1]], t ↦ [[9,-16],[4,-7]],
+  R4 Tietze power compression (only after R3). Antihydra: 234 GB → 46.8 (R1+R2) → 9.7 (R3) → 2.04 GB (R4); max entry
+  102,820 → 2,196 bits; N 68,452 → 74,852 (R4 adds ~800 log M² vertices). Probes compile. Milestones F1,F2 / L1–L3 /
+  W1,W2 → I1 → E1–E3 (~2,700 lines). Interaction: trim T2 uses Q > K*; after R1 Kst can be 4 — keep generic.
