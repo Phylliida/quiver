@@ -36,11 +36,14 @@ Novikov–Boone (`lean/QuiverMutation/WordProblem/Main.lean`, namespace `WordPro
 - Simpson/Aanderaa–Cohen assume the TM halts on a blank tape → virgin/blank digit split + cleanup phase (N3).
 - Unnecessary in Tang: primality in §7, relators q², θ-invariance, extra C₂ factors, amalgamated products.
 
-## Noncomputable data (for the later "compile programs into quivers" goal)
-Only `WordProblem.univTable` (Mathlib's `exists_code`, `Fintype.equivFin`, classical supports; list in the header
-of `Universal.lean`); hence `nbGens/nbRels/nbWord` and `tangN/tangB0/tangQuiver` are `noncomputable def`.
-Everything else is computable (`quiverOf` for the trivial presentation is 1160×1160 and evaluates instantly).
-Replacing `univTable` by an explicit table + proof of `univTable_spec` makes the whole pipeline executable.
+## Computability (updated 2026-11-29, milestone E6)
+Everything is computable: `univTable := Exec.univTableE` (explicit universal ToPartrec program `univCodeE`,
+1199 nodes, compiled to 416,006 TM0 states × 1250 symbols; `docs/executable/BLUEPRINT-E.md`, files
+`lean/QuiverMutation/Exec/`), so `nbGens/nbRels/nbWord` and `tangN/tangB0/tangQuiver` are plain `def`s
+(check: `lean/scratch-coord/CheckComputable.lean`). The universal instance is astronomically large
+(tangN ≈ 10⁴⁰), so only closed-form sizes are evaluable; per-program instances: `Exec/PerProgram.lean`
+(e.g. `antihydra_halts_iff`, 882,867,421,892 vertices). The old classical version of `Universal.lean` is kept in
+`lean/old/WordProblem/Universal.classical.lean`.
 
 ## Follow-up ideas (not started)
 Con(ZFC)/Gödel quiver; NP-complete bounded variant via Tang §9; kernel-vector descent algorithm

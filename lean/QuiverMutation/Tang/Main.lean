@@ -7,10 +7,9 @@ import QuiverMutation.WordProblem.Main
 /-!
 # Track Q exports: mutation equivalence of quivers is undecidable (Tang)
 
-The statements are those of `docs/tang-undecidability/INTERFACE.md` (Track Q), with `tangN`, `tangB0`,
-`tangQuiver` as `noncomputable def` (the refinement accepted for Track N: the only noncomputable
-ingredient is Track N's universal table; every construction here is a computable function of the
-presentation and the word). Proofs follow `BLUEPRINT-Q.md` §2.9.5.
+The statements are those of `docs/tang-undecidability/INTERFACE.md` (Track Q). All data are computable
+(`tangN`, `tangB0`, `tangQuiver` are plain `def`s since milestone E6 of `docs/executable/BLUEPRINT-E.md`
+made Track N's universal table explicit). Proofs follow `BLUEPRINT-Q.md` §2.9.5.
 
 * `tangQuiver c n` is mutation equivalent to the fixed quiver `tangB0` iff program `c` halts on `n`
   (Track N's `nbWord_spec` + Tang's reduction `isTrivial_iff_mutEquiv`);
@@ -23,13 +22,13 @@ namespace Tang
 open QuiverMutation
 
 /-- The size of the fixed quiver. -/
-noncomputable def tangN : ℕ := NT WordProblem.nbRels
+def tangN : ℕ := NT WordProblem.nbRels
 
 /-- The fixed source quiver. -/
-noncomputable def tangB0 : Mat tangN := quiverOf WordProblem.nbRels (XT _)
+def tangB0 : Mat tangN := quiverOf WordProblem.nbRels (XT _)
 
 /-- The quiver encoding "program `c` halts on input `n`". -/
-noncomputable def tangQuiver (c : Nat.Partrec.Code) (n : ℕ) : Mat tangN :=
+def tangQuiver (c : Nat.Partrec.Code) (n : ℕ) : Mat tangN :=
   quiverOf WordProblem.nbRels (YT _ (WordProblem.nbWord c n))
 
 theorem tangB0_skew : IsSkew tangB0 :=

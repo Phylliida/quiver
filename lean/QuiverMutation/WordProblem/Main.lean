@@ -7,8 +7,8 @@ import QuiverMutation.WordProblem.Computability
 # Track N exports: the Novikov–Boone theorem in many-one complete form
 
 Milestone N8 (second half) of `docs/tang-undecidability/BLUEPRINT-N.md`; the statements are those of
-`docs/tang-undecidability/INTERFACE.md` (with `nbGens`, `nbRels`, `nbWord` as `noncomputable def`,
-the refinement allowed there: the only noncomputable ingredient is `univTable`).
+`docs/tang-undecidability/INTERFACE.md`. All data are computable: `univTable` is the explicit table of
+`Exec.univTableE` (milestones E1–E6 of `docs/executable/BLUEPRINT-E.md`).
 
 Chain: `(c.eval n).Dom`
 `↔ univTable halts on the input tape of ⟨c, n⟩` (`univTable_spec`, N1)
@@ -19,16 +19,16 @@ Chain: `(c.eval n).Dom`
 namespace WordProblem
 
 /-- The modular machine simulating the universal table. -/
-noncomputable def univMM : ModMachine := simMachine univTable
+def univMM : ModMachine := simMachine univTable
 
 /-- Number of generators of the fixed finite presentation. -/
-noncomputable def nbGens : ℕ := univMM.quads.length + 4
+def nbGens : ℕ := univMM.quads.length + 4
 
 /-- The fixed finite relator list. -/
-noncomputable def nbRels : List (Word nbGens) := presRels univMM
+def nbRels : List (Word nbGens) := presRels univMM
 
 /-- The word `[k, t(α, β)]` for the configuration encoding program `c` on input `n`. -/
-noncomputable def nbWord (c : Nat.Partrec.Code) (n : ℕ) : Word nbGens :=
+def nbWord (c : Nat.Partrec.Code) (n : ℕ) : Word nbGens :=
   commWord univMM.quads.length (stD univTable 0)
     (tapeVal univTable (univTable.input (Nat.pair (Encodable.encode c) n)))
 
