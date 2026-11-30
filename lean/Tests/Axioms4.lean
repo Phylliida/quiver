@@ -60,3 +60,10 @@ open QuiverMutation.ST
 #print axioms linIndep_wSimple
 #print axioms exists_wSimple_reps
 #print axioms exists_simpleSystem
+-- Steps D′–E: one-step lemma, generation, Theorem W
+#print axioms IsSat.inf_rperp
+#print axioms wRank_inf_rperp
+#print axioms generate
+#print axioms perp_props
+#print axioms exists_moveFront
+#print axioms theoremW

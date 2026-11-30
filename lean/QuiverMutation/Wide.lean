@@ -7,6 +7,7 @@ import QuiverMutation.Wide.Fitting
 import QuiverMutation.Wide.Cover
 import QuiverMutation.Wide.SimpleSystem
 import QuiverMutation.Wide.Generate
+import QuiverMutation.Wide.TheoremW
 
 /-!
 # Wide subcategories of an acyclic quiver's representation category (Route A)
