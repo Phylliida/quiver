@@ -1,0 +1,225 @@
+\section{The \texorpdfstring{$\tau$}{tau}-shift}\label{sec:tau}
+
+This section proves Lemma~\ref{lem:tau}(ii); part (i) is Lemma~\ref{lem:transport}(a). Re-rooting the cluster pattern at the seed reached by one round of mutations at sources keeps the exchange matrices, and acts on the dual basis of the $c$-vectors by $\Phi$, except at the classes $-P_i$ (Proposition~\ref{prop:tau-reroot}). After finitely many rounds the exceptions stop; from then on each round multiplies the $c$-vectors by $\Phi$, so their signs become those of $\ell^+$. Throughout, $B^0$ is upper labelled and acyclic; connectivity and wildness are used only in \S\ref{ss:tau-stab}.
+
+\subsection{Conventions and cited results}\label{ss:tau-cite}
+
+\emph{Notation.} Inequalities between vectors are entrywise; $x$ is \emph{sign-coherent} if $x\ge0$ or $x\le0$, and then $\sgn x\in\{\pm1\}$ if $x\ne0$. $J_k$ is the identity matrix with $(k,k)$ entry $-1$; $X^{k\bullet}$ keeps row $k$ of $X$ and replaces the other rows by $0$; $[X]_+$ is taken entrywise. Put $N^0=1-U_0$ (so $N^0_{ab}=b^0_{ab}$ for $a<b$, else $0$), and as in Lemma~\ref{lem:perron}, $P_i=U_0^{-T}e_i$, $I_i=U_0^{-1}e_i=-\Phi P_i$. As $U_0^{-1}=\sum_{r\ge0}(N^0)^r\ge0$ is upper unitriangular, $I_i,P_i\ge0$, $(I_i)_i=(P_i)_i=1$, $(I_i)_j=0$ for $j>i$ and $(P_i)_j=0$ for $j<i$; the $P_i$ are distinct, and so are the $I_i$. By Lemmas~\ref{lem:coxeter}(a) and \ref{lem:perron}(a), $\Phi^TU_0\Phi=U_0$, $\chi_0(x,-\Phi y)=\chi_0(y,x)$, and $\Phi x=\mu x$ iff $-U_0^Tx=\mu U_0x$; also $B^0=U_0^T-U_0$. For $x\in\Dl$, $\chi_0(x,x)=\frac12\ip xx_0=1$, and $s_x=us_iu^{-1}\in W$ if $x=ue_i$, $u\in W$. Real roots are nonzero and sign-coherent (Theorem~\ref{thm:kac}).
+
+\emph{Seed patterns.} Let $\mathbb T$ be the $n$-regular tree of \S\ref{sec:setup}, with initial vertex $t_0$; for a word $\omega=(k_1,\dots,k_r)$, $t\cdot\omega$ is the vertex reached from $t$ along the edges labelled $k_1,\dots,k_r$. For skew-symmetric $B$ and $s\in\mathbb T$, the pattern $\Sigma(s,B)$ assigns to each $t$ an extended matrix $\binom{B^t}{C^{s,B}_t}$, equal to $\binom B1$ at $s$ and related by matrix mutation along edges; the columns $c^t_a$ of $C^{s,B}_t$ are its $c$-vectors. The seeds of \S\ref{sec:setup} form $\Sigma(t_0,B^0)$, with $C_t=C^{t_0,B^0}_t$. Since $C^{s,B}_{s\cdot\omega}$ is computed from $\binom B1$ by the mutations along $\omega$, $C^{s,B}_{s\cdot\omega}=C^{s',B}_{s'\cdot\omega}$ for all $s,s'$. Everything is equivariant under simultaneous relabelling of the indices of $B$, of $C$ and of the edge labels, so the results of \S\ref{sec:setup}, stated for an upper labelled root, apply to $\Sigma(s,B)$ for every acyclic $B$.
+
+\emph{Cited results.} Theorem~\ref{thm:ST} \cite[Thm.~1.4]{ST}, only ``only if'' and only condition (1): $c$-vectors are real roots; with Theorem~\ref{thm:kac} and equivariance, all $c$-vectors of $\Sigma(s,B)$ are sign-coherent for every acyclic $B$. Theorem~\ref{thm:NZ} \cite[Thms.~1.1, 7.2]{ST}, through Lemma~\ref{lem:transport}. Theorems~\ref{thm:kac} \cite{Kac} and \ref{thm:ringel} \cite{Ri94}. From this paper: Lemmas~\ref{lem:coxeter}, \ref{lem:transport}, \ref{lem:perron} and Theorems~\ref{thm:arrow}, \ref{thm:slice}. No result of \cite{NZ} is used: Lemma~\ref{lem:tau-mut} reproves the $C$-part of \cite[Prop.~1.3]{NZ} and the identity $B^t=C_t^TBC_t$ of \cite[Remark~2.1]{NZ} for every acyclic root $B$, from sign-coherence of the given pattern (the hypothesis used there); the $G$-matrix is defined as $C_t^{-T}$, so the duality \cite[Thm.~1.2]{NZ} is not needed; and the left-end formula \cite[Prop.~1.4]{NZ} assumes sign-coherence for every root, which Theorem~\ref{thm:ST} does not give, so we prove the case we need (a source of an acyclic root) in Lemma~\ref{lem:tau-leftend}.
+
+\subsection{\texorpdfstring{$C$}{C}-matrices and dual vectors}
+
+\begin{lemma}\label{lem:tau-mut}
+Let $B$ be skew-symmetric, $s\in\mathbb T$, and assume all $c$-vectors of $\Sigma(s,B)$ are sign-coherent; write $C_t=C^{s,B}_t$. Let $t,t'$ be joined by an edge labelled $k$, $\varepsilon=\sgn c^t_k$ and $F=J_k+[\varepsilon B^t]_+^{k\bullet}$. Then $C_{t'}=C_tF$, $F^2=1$ and $B^{t'}=F^TB^tF$. Consequently $C_t\in GL_n(\Z)$ and $B^t=C_t^TBC_t$ for all $t$.
+\end{lemma}
+
+\begin{proof}
+Write $b=B^t$, $c_j=c^t_j$. Matrix mutation gives $c^{t'}_k=-c_k$ and, for $j\ne k$, $c^{t'}_j=c_j+[c_k]_+[b_{kj}]_+-[-c_k]_+[-b_{kj}]_+=c_j+[\varepsilon b_{kj}]_+c_k$, as $c_k$ has sign $\varepsilon$; this is $C_{t'}=C_tF$. $F$ differs from $1$ only in row $k$, and $F_{kk}=-1$, so $F^2=1$. For $i,j\ne k$,
+\[
+(F^TbF)_{ij}=b_{ij}+[\varepsilon b_{ki}]_+b_{kj}+b_{ik}[\varepsilon b_{kj}]_+=b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+
+\]
+by $b_{ki}=-b_{ik}$ and the identity $x[\varepsilon y]_++[-\varepsilon x]_+y=[x]_+[y]_+-[-x]_+[-y]_+$ (from $[z]_+-[-z]_+=z$). Column $k$ of $F$ is $-e_k$, so $(F^TbF)_{kj}=-b_{kj}$ and $(F^TbF)_{ik}=-b_{ik}$. Thus $F^TbF=\mu_k(b)=B^{t'}$. Induction from $C_s=1$ gives the rest.
+\end{proof}
+
+\begin{definition}[$G$-matrices and $d$-vectors]\label{def:tau-d}
+Under the hypothesis of Lemma~\ref{lem:tau-mut} put $G^{s,B}_t=(C^{s,B}_t)^{-T}$. For $\Sigma(t_0,B^0)$ write $G_t=C_t^{-T}$ and $D_t=U_0^{-T}G_t$; its columns $d^t_1,\dots,d^t_n$, the \emph{$d$-vectors} of $t$, are the unique vectors with $\chi_0(d^t_a,c^t_b)=\delta_{ab}$, i.e.\ $D_t^TU_0C_t=1$. Along an edge as in Lemma~\ref{lem:tau-mut}, $G_{t'}=G_tF^T$ and $D_{t'}=D_tF^T$: $d^{t'}_a=d^t_a$ for $a\ne k$, and $d^{t'}_k=-d^t_k+\sum_{c\ne k}[\varepsilon b^t_{kc}]_+d^t_c$.
+\end{definition}
+
+\begin{lemma}[positive-first orders]\label{lem:tau-order}
+Let $t\in\mathbb T$, $\sigma=\sigma_t$, and let $\sigma^+$ list first the indices of the positive $c$-vectors, then those of the negative ones, each group in the order of $\sigma$. Put $w_a=c^t_{\sigma^+(a)}$ and $K=(\chi_0(w_a,w_b))_{a,b}$. Then
+\begin{enumerate}[label=(NC\arabic*)]
+\item $K$ is upper unitriangular, and $K_{ab}\le0$ for $a<b$ whenever $w_a,w_b$ have the same sign;
+\item for some $p$, $w_1,\dots,w_p$ are positive and $w_{p+1},\dots,w_n$ are negative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:transport}, $(\chi_0(c^t_{\sigma(a)},c^t_{\sigma(b)}))_{a,b}=U(B^t,\sigma)$ is upper unitriangular and satisfies $\StOk$ for the signs of the $c$-vectors. So for $a<b$ with $c^t_{\sigma(a)}$ negative and $c^t_{\sigma(b)}$ positive, $\chi_0$ vanishes on this pair in both orders; these are exactly the pairs whose relative order differs between $\sigma$ and $\sigma^+$. Same-sign pairs keep their order, and their entries are $\le0$ by $\StOk$.
+\end{proof}
+
+\begin{lemma}[$d$-vectors are real roots]\label{lem:tau-dreal}
+With $\sigma^+$, $w_a$ as in Lemma~\ref{lem:tau-order}, $d^t_{\sigma^+(a)}=s_{w_n}\cdots s_{w_{a+1}}(w_a)$ ($s_{w_{a+1}}$ applied first). In particular every $d$-vector lies in $\Dl$.
+\end{lemma}
+
+\begin{proof}
+Let $r_m=s_{w_m}\cdots s_{w_{a+1}}(w_a)$ for $a\le m\le n$. By induction on $m$, $r_m\in w_a+\operatorname{span}(w_{a+1},\dots,w_m)$ and $\chi_0(r_m,w_b)=0$ for $a<b\le m$: by (NC1), $\chi_0(w_{m+1},r_m)=0$, so $r_{m+1}=r_m-\chi_0(r_m,w_{m+1})w_{m+1}$; hence $\chi_0(r_{m+1},w_{m+1})=0$, and $\chi_0(r_{m+1},w_b)=-\chi_0(r_m,w_{m+1})\chi_0(w_{m+1},w_b)=0$ for $a<b\le m$. For $b\le a$, (NC1) and $\chi_0(w_a,w_a)=1$ give $\chi_0(r_n,w_b)=\delta_{ab}$. So $r_n=d^t_{\sigma^+(a)}$, and $r_n\in\Dl$ as each $s_{w_b}\in W$.
+\end{proof}
+
+\subsection{Dual signs}
+
+\begin{lemma}[the inversion set of $\Phi^{-1}$]\label{lem:tau-weyl}
+For $\beta\in\Dl^+$: $\Phi^{-1}\beta\in-\Dl^+$ iff $\beta=I_m$ for some $m$. Moreover $I_m\in\Dl^+$ and $\Phi^{-1}I_m=-P_m$.
+\end{lemma}
+
+\begin{proof}
+If $\beta\in\Dl^+\setminus\{e_i\}$, then $\beta$ is not a multiple of $e_i$ (as $\ip\beta\beta_0=2$), so $\beta_j>0$ for some $j\ne i$; then $(s_i\beta)_j=\beta_j>0$ and $s_i\beta\in\Dl^+$ by Theorem~\ref{thm:kac}. Now $\Phi^{-1}=s_n\cdots s_1$ (Lemma~\ref{lem:coxeter}(b)). If $\beta\in\Dl^+$ and $\Phi^{-1}\beta\notin\Dl^+$, let $m$ be the first index with $s_m\cdots s_1\beta\notin\Dl^+$; then $s_{m-1}\cdots s_1\beta=e_m$, i.e.\ $\beta=s_1\cdots s_{m-1}e_m$. This equals $I_m$: let $v=I_m$ and let $v^{(k)}$ keep the coordinates $\ge k$ of $v$, so $v^{(m)}=e_m$, $v^{(1)}=v$. For $k<m$, $v^{(k+1)}$ is supported on $\{k+1,\dots,m\}$, so, as $U_0$ is upper triangular and $(U_0v)_k=0$,
+\[
+\ip{v^{(k+1)}}{e_k}_0=(U_0v^{(k+1)})_k+(U_0^Tv^{(k+1)})_k=\textstyle\sum_{i>k}(U_0)_{ki}v_i=-v_k ,
+\]
+i.e.\ $s_kv^{(k+1)}=v^{(k)}$. In particular $I_m\in\Dl^+$, and $\Phi^{-1}I_m=-P_m\in-\Dl^+$ as $I_m=-\Phi P_m$.
+\end{proof}
+
+\begin{proposition}[dual signs]\label{prop:tau-dual}
+Let $t\in\mathbb T$, $c_a=c^t_a$, $d_a=d^t_a$, $G=G_t$.
+\begin{enumerate}[label=(\alph*)]
+\item If $c_a\le0$ then $d_a\le0$.
+\item If $c_a\ge0$ then $-\Phi d_a\ge c_a$.
+\item Either $d_a\le0$, or $d_a=P_i$ for some $i$.
+\item Let $k$ be a source of $B^0$. If $d_a=P_k$ then $c_a=e_k$. Row $k$ of $G$ is sign-coherent: it is $e_a^T$ if some $d_a=P_k$, and $\le0$ otherwise.
+\item For every acyclic $B$ with a source $k$ and every $s\in\mathbb T$, row $k$ of $G^{s,B}_t$ is sign-coherent for all $t$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\sigma^+,w_a,K,p$ be as in Lemma~\ref{lem:tau-order} and $L=(w_1\cdots w_n)$, so $K=L^TU_0L$. $K$ is block upper triangular for $\{1,\dots,p\}\sqcup\{p+1,\dots,n\}$, with diagonal blocks $K_\pm$ upper unitriangular with off-diagonal entries $\le0$; so $K_\pm^{-1}=\sum_{r\ge0}(1-K_\pm)^r\ge0$, and $X=K^{-1}$ is upper unitriangular with $X_{ab}\ge0$ when $a,b$ lie in the same block. Put $d'_a=d_{\sigma^+(a)}$ and $e'_a=-\Phi d'_a$. Then $(d'_1\cdots d'_n)=LX^T$, as $(LX^T)^TU_0L=XK=1$; and $\chi_0(w_b,e'_a)=\chi_0(d'_a,w_b)=\delta_{ab}$, so $(e'_1\cdots e'_n)=LX$.
+
+(a) For $a>p$: $d'_a=w_a+\sum_{b>a}X_{ab}w_b\le w_a\le0$, all $b>a$ lying in the second block.
+(b) For $a\le p$: $e'_a=w_a+\sum_{b<a}X_{ba}w_b\ge w_a\ge0$, all $b<a$ lying in the first block.
+(c) If $c_a\le0$, use (a). If $c_a\ge0$, then $\beta=-\Phi d_a\ge c_a\ge0$ lies in $\Dl$ (Lemma~\ref{lem:tau-dreal}), so $\beta\in\Dl^+$. By Theorem~\ref{thm:kac}, either $\Phi^{-1}\beta\in\Dl^+$ and $d_a=-\Phi^{-1}\beta\le0$, or $\Phi^{-1}\beta\in-\Dl^+$, $\beta=I_i$ (Lemma~\ref{lem:tau-weyl}) and $d_a=P_i$.
+(d) As $k$ is a source and $B^0$ is upper labelled, $b^0_{ik}=0$ for $i<k$, so $U_0e_k=e_k$, $I_k=e_k$ and $(P_i)_k=(U_0^{-1})_{ik}=\delta_{ik}$. If $d_a=P_k$, then $d_a\not\le0$, so $c_a\ge0$ by (a) and sign-coherence, and (b) gives $e_k=-\Phi P_k\ge c_a\ge0$; hence $c_a=e_k$. Next $G_{kb}=(U_0e_k)^Td_b=(d_b)_k$, which by (c) is $\le0$ unless $d_b=P_i$, when it is $\delta_{ik}$. If some $d_a=P_k$, then $c_a=e_k$ and $G^TC_t=1$ give $G_{kb}=\delta_{ba}$; otherwise row $k$ is $\le0$.
+(e) Relabel $B$ to be upper labelled and apply (d).
+\end{proof}
+
+\subsection{The left-end formula at a source}
+
+\begin{lemma}\label{lem:tau-leftend}
+Let $B$ be skew-symmetric with a source $k$ ($b_{kj}\ge0$ for all $j$), let $s,s'\in\mathbb T$ be joined by an edge labelled $k$, and write $C_t=C^{s,B}_t$, $C'_t=C^{s',\mu_kB}_t$, $G_t=C_t^{-T}$; the two patterns have the same exchange matrices $B^t$. Assume that all $c$-vectors of both patterns, and row $k$ of every $G_t$, are sign-coherent. Then for every $t\in\mathbb T$
+\[
+C'_t=E(\varepsilon_t)\,C_t,\qquad E(1)=J_k,\quad E(-1)=J_k+B^{k\bullet},
+\]
+where $\varepsilon_t$ is the sign of row $k$ of $G_t$ (nonzero, as $G_t$ is invertible).
+\end{lemma}
+
+Thus $E(\varepsilon)=J_k+[-\varepsilon B]_+^{k\bullet}$, as in \cite[Prop.~1.4]{NZ}. Both $E(\pm1)$ are involutions with column $k$ equal to $-e_k$, and left multiplication by $E(\varepsilon)$ changes only row $k$: $(E(\varepsilon)Y)_{kj}=-Y_{kj}+[\varepsilon=-1]\,(e_k^TBY)_j$.
+
+\begin{proof}
+Induction on the distance from $s'$ to $t$. For $t=s'$, Lemma~\ref{lem:tau-mut} (with $c^s_k=e_k$ and $b_{kj}\ge0$) gives $C_{s'}=E(-1)$, so $C'_{s'}=1=E(-1)C_{s'}$, and row $k$ of $G_{s'}=E(-1)^T$ is $-e_k^T$, so $\varepsilon_{s'}=-1$.
+
+Let $t,t'$ be joined by an edge labelled $\ell$, and assume the claim at $t$: $C'=C'_t=E(\varepsilon)C$ with $C=C_t$, $\varepsilon=\varepsilon_t$. Write $G=G_t$, $b=B^t$, let $\varsigma,\varsigma'$ be the signs of column $\ell$ of $C$ and $C'$, and $F(\pm)=J_\ell+[\pm b]_+^{\ell\bullet}$. By Lemma~\ref{lem:tau-mut}, $C_{t'}=CF(\varsigma)$, $C'_{t'}=C'F(\varsigma')$ and $G_{t'}=GF(\varsigma)^T$; so row $k$ of $G_{t'}$ agrees with row $k$ of $G$ outside column $\ell$.
+
+\emph{Case A: column $\ell$ of $C$ is not $\pm e_k$.} It has a nonzero entry outside row $k$, shared by column $\ell$ of $C'$; so $\varsigma'=\varsigma$ and $C'_{t'}=E(\varepsilon)CF(\varsigma)=E(\varepsilon)C_{t'}$. Row $k$ of $G$ has a nonzero entry in some column $b\ne\ell$, since otherwise $CG^T=1$ gives $C_{i\ell}G_{k\ell}=\delta_{ik}$ and column $\ell$ of $C$ would be $\pm e_k$; that entry persists in $G_{t'}$, so $\varepsilon_{t'}=\varepsilon$.
+
+\emph{Case B: column $\ell$ of $C$ is $\varsigma e_k$.} Then $(G^TC)_{b\ell}=\varsigma G_{kb}=\delta_{b\ell}$, so row $k$ of $G$ is $\varsigma e_\ell^T$ and $\varepsilon=\varsigma$. Column $\ell$ of $C'$ is $\varsigma E(\varsigma)e_k=-\varsigma e_k$, so $\varsigma'=-\varsigma$; row $k$ of $G_{t'}$ is $\varsigma e_\ell^TF(\varsigma)^T=-\varsigma e_\ell^T$, so $\varepsilon_{t'}=-\varsigma$. It remains to show
+\begin{equation}\label{eq:tau-flip}
+E(\varsigma)\,C\,F(-\varsigma)=E(-\varsigma)\,C\,F(\varsigma).
+\end{equation}
+Let $r=e_k^TBC$. By Lemma~\ref{lem:tau-mut}, row $\ell$ of $b$ is $(Ce_\ell)^TBC=\varsigma r$, and $r_\ell=\varsigma b_{kk}=0$. For $\pi=\pm1$, $CF(\pi)$ agrees with $C$ outside row $k$ (column $\ell$ of $C$ vanishes there), its row $k$ is $C_{kj}+\varsigma[\pi\varsigma r_j]_+$ for $j\ne\ell$ and $-\varsigma$ at $j=\ell$, and $e_k^TB\,CF(\pi)=r$ as $b_{kk}=0$. By the row formula for $E$, both sides of \eqref{eq:tau-flip} agree outside row $k$ and have entry $\varsigma$ at $(k,\ell)$; at $(k,j)$, $j\ne\ell$, their difference is
+\[
+\big({-\varsigma[-r_j]_+}+[\varsigma=-1]r_j\big)-\big({-\varsigma[r_j]_+}+[\varsigma=1]r_j\big)=\varsigma\big([r_j]_+-[-r_j]_+\big)-\varsigma r_j=0.
+\]
+So $C'_{t'}=E(\varsigma)CF(-\varsigma)=E(-\varsigma)C_{t'}=E(\varepsilon_{t'})C_{t'}$.
+\end{proof}
+
+\subsection{Re-rooting by a source round}
+
+Let $\varpi=(1,2,\dots,n)$ and, for $0\le j\le n$, $r_j=t_0\cdot(1,\dots,j)$, $R_j=B^{r_j}$, $\Gamma_j=C_{r_j}$.
+
+\begin{lemma}[the source round]\label{lem:tau-round}
+\begin{enumerate}[label=(\alph*)]
+\item $(R_j)_{ab}=-b^0_{ab}$ if exactly one of $a,b$ is $\le j$, and $(R_j)_{ab}=b^0_{ab}$ otherwise. So $R_j$ is upper labelled for the order $j+1,\dots,n,1,\dots,j$, the vertex $j+1$ is a source of $R_j$ ($j<n$), and $R_n=B^0$.
+\item $d^{r_j}_b=-I_b$ for $b\le j$ and $d^{r_j}_b=P_b$ for $b>j$; $\Gamma_je_{j+1}=I_{j+1}$ ($j<n$); and $\Gamma_n=\Phi$.
+\item For $j<n$, row $j+1$ of $R_j$ is $I_{j+1}^TB^0\Gamma_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induction on $j$; for $j=0$, $D_{t_0}=U_0^{-T}$. Let $j<n$ and $k=j+1$. By (a), the arrows of $R_j$ at $k$ are $k\to a$ for $a<k$ (reversed) and $k\to b$ for $b>k$, so $k$ is a source; and mutation at a source only negates row and column $k$, as $[b_{ik}]_+=0=[-b_{kj}]_+$. This gives (a) for $j+1$. By (b) for $j$, $\chi_0(d^{r_j}_a,I_k)=(d^{r_j}_a)_k=\delta_{ak}$ (using $(I_a)_k=0$ for $a<k$ and $(P_a)_k=\delta_{ak}$ for $a\ge k$), so $c^{r_j}_k=I_k\ge0$ by uniqueness of the dual basis. Row $k$ of $R_j$ is $(b^0_{1k},\dots,b^0_{k-1,k},0,b^0_{k,k+1},\dots,b^0_{kn})\ge0$, so by Definition~\ref{def:tau-d} (with $\varepsilon=1$) and Lemma~\ref{lem:perron}(c), only $d_k$ changes, to
+\[
+d^{r_{j+1}}_k=-P_k-\textstyle\sum_{c<k}b^0_{ck}I_c+\sum_{c>k}b^0_{kc}P_c=-P_k-(I_k-e_k)+(P_k-e_k)=-I_k .
+\]
+At $j=n$, $D_{r_n}=-U_0^{-1}$, so $\Gamma_n=U_0^{-1}D_{r_n}^{-T}=-U_0^{-1}U_0^T=\Phi$. (c) is row $k$ of $R_j=\Gamma_j^TB^0\Gamma_j$ (Lemma~\ref{lem:tau-mut}), as $\Gamma_je_k=I_k$.
+\end{proof}
+
+Define $\tau_D\colon\Z^n\to\Z^n$ by $\tau_D(-P_i)=P_i$ for each $i$, and $\tau_D(v)=\Phi v$ for all other $v$.
+
+\begin{proposition}[re-rooting by a source round]\label{prop:tau-reroot}
+For every word $\omega$ and every $a$: $d^{\,t_0\cdot(\varpi,\omega)}_a=\tau_D\big(d^{\,t_0\cdot\omega}_a\big)$.
+\end{proposition}
+
+\begin{proof}
+Let $C^{(j)}_t=C^{r_j,R_j}_t$ (the pattern re-rooted at $r_j$; $C^{(0)}_t=C_t$), and $\lambda_j(v)=I_b$ if $v=P_b$ with $b\le j$, $\lambda_j(v)=v$ otherwise. We prove by induction on $j$:
+\begin{quote}
+$P(j)$: for every $t$, the vectors $\lambda_j(d^t_1),\dots,\lambda_j(d^t_n)$ are the $\chi_0$-dual basis of the columns of $\Gamma_jC^{(j)}_t$.
+\end{quote}
+$P(0)$ is the definition. Assume $P(j)$, $j<n$, put $k=j+1$, and fix $t$. By Lemma~\ref{lem:tau-round}(a), $R_j$ and $R_{j+1}=\mu_kR_j$ are acyclic and $k$ is a source of $R_j$, so Lemma~\ref{lem:tau-leftend} applies ($B=R_j$, $s=r_j$, $s'=r_{j+1}$; hypotheses by Theorem~\ref{thm:ST} and Proposition~\ref{prop:tau-dual}(e)): $C^{(j+1)}_t=E(\varepsilon)C^{(j)}_t$, with $\varepsilon$ the sign of row $k$ of $G^{(j)}_t=(C^{(j)}_t)^{-T}$ and $E$ formed with $R_j$. As $c^{r_j}_k=I_k\ge0$ and row $k$ of $R_j$ is $\ge0$, Lemma~\ref{lem:tau-mut} gives $\Gamma_{j+1}=\Gamma_jE(-1)$. So
+\[
+\Gamma_{j+1}C^{(j+1)}_t=\Gamma_j\,E(-1)E(\varepsilon)\,C^{(j)}_t .
+\]
+Let $M=\Gamma_jC^{(j)}_t$, with dual basis $d'_a=\lambda_j(d^t_a)$ by $P(j)$, and $D'=(d'_1\cdots d'_n)=U_0^{-T}M^{-T}$.
+
+\emph{Row $k$ of $G^{(j)}_t$ is $((d'_1)_k,\dots,(d'_n)_k)$}, since $G^{(j)}_t=\Gamma_j^TU_0^TD'$ and $e_k^T\Gamma_j^TU_0^T=(U_0I_k)^T=e_k^T$.
+
+\emph{$(d'_a)_k=1$ if $d^t_a=P_k$, and $(d'_a)_k\le0$ otherwise.} By Proposition~\ref{prop:tau-dual}(c), either $d^t_a\le0$, so $d'_a=d^t_a\le0$; or $d^t_a=P_b$, and then $d'_a=I_b$ with $(I_b)_k=0$ if $b<k$, while $d'_a=P_b$ with $(P_b)_k=\delta_{bk}$ if $b\ge k$.
+
+\emph{Case $\varepsilon=-1$.} As $E(-1)^2=1$, the matrix is $M$, with dual basis $(d'_a)$; row $k$ is $\le0$, so no $d^t_a$ equals $P_k$, and $\lambda_{j+1}(d^t_a)=d'_a$.
+
+\emph{Case $\varepsilon=1$.} Row $k$ is $\ge0$, so $(d'_a)_k\in\{0,1\}$, with $(d'_a)_k=1$ iff $d^t_a=P_k$, and then $d'_a=P_k$. As $(R_j)_{kk}=0$, $E(-1)J_k=1+R_j^{k\bullet}$, and by Lemma~\ref{lem:tau-round}(b),(c), $\Gamma_j(1+R_j^{k\bullet})=T\Gamma_j$ with $Tx=x+(I_k^TB^0x)\,I_k$. So the matrix is $TM$. We claim its dual basis is $d''_a=d'_a+(d'_a)_k\,(I_k-P_k)$. For $x,m\in\Z^n$: $\chi_0(x,I_k)=x_k$, $\chi_0(P_k,m)=m_k$, $I_k^TB^0m=(U_0I_k)^Tm-\chi_0(I_k,m)=m_k-\chi_0(I_k,m)$, hence $\chi_0(I_k-P_k,m)=-I_k^TB^0m$; and $(I_k-P_k)_k=0$. So for every column $m$ of $M$,
+\[
+\chi_0(d''_a,Tm)=\chi_0(d'_a,m)+(I_k^TB^0m)(d'_a)_k+(d'_a)_k\big({-I_k^TB^0m}+0\big)=\chi_0(d'_a,m).
+\]
+Thus $d''_a=I_k=\lambda_{j+1}(P_k)$ if $d^t_a=P_k$, and $d''_a=d'_a=\lambda_{j+1}(d^t_a)$ otherwise: $P(j+1)$ holds.
+
+Apply $P(n)$ to $t=r_n\cdot\omega=t_0\cdot(\varpi,\omega)$. As $R_n=B^0$, $C^{(n)}_t=C_{t_0\cdot\omega}$, and $\Gamma_n=\Phi$ preserves $\chi_0$; so $\lambda_n(v)=\Phi u$ for $v=d^t_a$, $u=d^{t_0\cdot\omega}_a$. If $\Phi u=I_b$ for some $b$, then $u=-P_b$ (Lemma~\ref{lem:tau-weyl}) and $v\in\{P_b,I_b\}$; and $v=I_b$ would be a $d$-vector that is $\ge0$, nonzero and not a $P_c$ (else $\lambda_n(v)=I_c\ne I_b$), contradicting Proposition~\ref{prop:tau-dual}(c). So $v=P_b=\tau_D(u)$. Otherwise $v$ is not a $P_c$, so $v=\Phi u$, and $u\ne-P_i$ since $\Phi(-P_i)=I_i$; hence $v=\tau_D(u)$.
+\end{proof}
+
+\subsection{Stabilization and signs}\label{ss:tau-stab}
+
+From now on $B^0$ is connected and wild; $\rho,y^\pm,\ell^\pm,p,q,\varphi_u,t_{j,i}$ are as in \S\ref{sec:complete}.
+
+\begin{lemma}[stabilization]\label{lem:tau-stab}
+Let $\omega$ be a word and $t^{(m)}=t_0\cdot(\varpi^m,\omega)$, where $\varpi^m$ is $\varpi$ repeated $m$ times. Then $B^{t^{(m)}}=B^{t_0\cdot\omega}$ for all $m$, and there is $M$ with $C_{t^{(m)}}=\Phi^{m-M}C_{t^{(M)}}$ for all $m\ge M$.
+\end{lemma}
+
+\begin{proof}
+Mutation along $\varpi$ returns $B^0$ (Lemma~\ref{lem:tau-round}(a)), so $B^{t^{(m)}}=B^{t_0\cdot\omega}$. By Proposition~\ref{prop:tau-reroot} for the word $(\varpi^m,\omega)$, $d^{t^{(m+1)}}_a=\tau_D(d^{t^{(m)}}_a)$. Fix $a$; we claim $d^{t^{(m)}}_a\in\{-P_1,\dots,-P_n\}$ for at most one $m\ge0$. Otherwise, for consecutive such $m_1<m_2$, $d^{t^{(m_1+1)}}_a=P_i$, $\tau_D$ acts as $\Phi$ in between, and $d^{t^{(m_2)}}_a=\Phi^{m_2-m_1-1}P_i=-P_{i'}$; impossible, as $p(\Phi^{j}P_i)=\rho^{j-1}y^-_i>0$ while $p(-P_{i'})=-\rho^{-1}y^-_{i'}<0$ (Lemma~\ref{lem:perron}(b)). Hence there is $M$ with $D_{t^{(m+1)}}=\Phi D_{t^{(m)}}$ for $m\ge M$; as $C_t=U_0^{-1}D_t^{-T}$ and $U_0^{-1}\Phi^{-T}=\Phi U_0^{-1}$, also $C_{t^{(m+1)}}=\Phi C_{t^{(m)}}$.
+\end{proof}
+
+\begin{lemma}[Perron signs]\label{lem:tau-perron}
+\begin{enumerate}[label=(\alph*)]
+\item $\ell^+(y^+)>0$.
+\item $\ell^+(x)\ne0$ for every $x\in\Dl$.
+\item If $x\in\R^n$ and $\ell^+(x)\ne0$, then for all large $m$ every entry of $\Phi^mx$ is nonzero with the sign of $\ell^+(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $a=y^+$, $c=y^-$. The eigen-equation $-U_0^Ta=\rho U_0a$ reads $(1+\rho)a=(\rho N^0+(N^0)^T)a$; pairing it with $c$ gives $(1+\rho)c^Ta=\rho\,c^TN^0a+a^TN^0c$. Hence
+\[
+\ell^+(y^+)=c^T(1-N^0)a=\frac{a^TN^0c-c^TN^0a}{1+\rho}=\frac1{1+\rho}\sum_{k<l}b^0_{kl}\,a_ka_l\,(\theta_l-\theta_k),
+\]
+and each term with $b^0_{kl}\ne0$, an arrow $k\to l$, is positive by Theorem~\ref{thm:arrow}. There is an arrow, as $B^0$ is connected and $n\ge2$ ($B^0$ is wild).
+
+(b) The $t_{j,i}$ are countably many, so there is $u>0$ with $u\ne t_{j,i}$ for all $j,i$. Let $\Gamma=(\gamma_a)$, $\theta_\Gamma$ and $Q_\kappa$ be as in Theorem~\ref{thm:slice}, and $h=\min_a\varphi_u(\gamma_a)>0$ (part (a)). For $x\in\Dl$, $z=\theta_\Gamma(x)\in\Dl(Q_\kappa)$ (part (c)), so $\pm z\in\N^n\setminus\{0\}$ by Theorem~\ref{thm:kac}, and $|\varphi_u(x)|=\sum_a|z_a|\,\varphi_u(\gamma_a)\ge h$. Applied to $\Phi^mx\in\Dl$, with Lemma~\ref{lem:perron}(a): $|u\rho^{-m}q(x)-\rho^mp(x)|\ge h$ for all $m\ge0$. If $p(x)=0$, the left side tends to $0$. So $\ell^+(x)=-p(x)\ne0$.
+
+(c) By Theorem~\ref{thm:ringel}, $\rho$ is a simple eigenvalue and the others have modulus $<\rho$. Write $x=\alpha y^++v$ with $v$ in the sum $V$ of the other generalized eigenspaces, so $\rho^{-m}\Phi^mv\to0$. The left eigenvector $\ell^+$ vanishes on $V$ (if $(\Phi-\mu)^rv=0$ then $(\rho-\mu)^r\ell^+(v)=0$), so $\alpha=\ell^+(x)/\ell^+(y^+)$ and $\rho^{-m}\Phi^mx\to(\ell^+(x)/\ell^+(y^+))\,y^+$. As $y^+>0$, (a) gives the claim.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:tau}(ii)}
+
+Choose a word $\omega$ with $B^{t_0\cdot\omega}$ a relabelling of $B$, and let $t^{(m)}$, $M$ be as in Lemma~\ref{lem:tau-stab}. The $c$-vectors $\tilde w_a=c^{t^{(M)}}_a$ are real roots (Theorem~\ref{thm:ST}), so $\ell^+(\tilde w_a)\ne0$ by Lemma~\ref{lem:tau-perron}(b), and by Lemma~\ref{lem:tau-perron}(c) there is $m_0$ such that, for every $a$, all entries of $\Phi^{m_0}\tilde w_a$ are nonzero with the sign of $\ell^+(\tilde w_a)$. Let $t=t^{(M+m_0)}$. Then $B^t=B^{t_0\cdot\omega}$ is a relabelling of $B$, $c^t_a=\Phi^{m_0}\tilde w_a$ (Lemma~\ref{lem:tau-stab}), and $\ell^+(c^t_a)=\rho^{m_0}\ell^+(\tilde w_a)$ (Lemma~\ref{lem:perron}(a)). Hence, for every $a$,
+\[
+\ell^+(c^t_a)\ne0\qquad\text{and}\qquad\sgn\ell^+(c^t_a)=\sgn c^t_a .
+\]
+With $\sigma=\sigma_t$ and $w_a=c^t_{\sigma(a)}=Le_a$, this says $\ell^+(w_a)\ne0$ and $\sgn(\ell^+\circ L)=\sgn w$. So $\StOk\big(U(B,\sigma),\sgn(\ell^+\circ L)\big)$ is $\StOk(U(B,\sigma),\sgn w)$, which is Lemma~\ref{lem:transport}(b); and $t$ satisfies (i) by Lemma~\ref{lem:transport}(a).\qed
+
+\begin{remark}
+Reversed source rounds act on $d$-vectors by $\tau_D^{-1}$ ($\Phi^{-1}$, except $P_i\mapsto-P_i$), and the same argument with $q$ in place of $p$ gives the version of Lemma~\ref{lem:tau} with $\ell^-$ in place of $\ell^+$.
+\end{remark}
+
+\begin{remark}[Lean]\label{rem:tau-lean}
+{\raggedright Axiom-free declarations of \lean{lean/QuiverMutation/}.
+Lemma~\ref{lem:tau-mut}: \lean{mutate\_C\_eq\_mul}, \lean{one\_add\_rowE\_sq}, \lean{mutate\_eq\_transpose\_mul\_mul}, \lean{exchange\_eq\_cT\_mul\_mul\_c}; Definition~\ref{def:tau-d}: \lean{dualBasis}, \lean{dvec}, \lean{dualBasis\_spec} (Lean defines $G$ by the recursion of \cite[Prop.~1.3]{NZ} and proves $G^TC=1$, \lean{gmat\_transpose\_mul\_cmat}).
+Lemma~\ref{lem:tau-order}: \lean{seedGram}, \lean{seedOrder}.
+Lemma~\ref{lem:tau-dreal}: \lean{bil\_reflSeq}, \lean{dvec\_isRealRoot}.
+Lemma~\ref{lem:tau-weyl}: \lean{reflMat\_simple\_nonneg}, \lean{eq\_of\_word\_not\_nonneg}, \lean{prefix\_refl\_simple}, \lean{coxeter\_inv\_nonpos\_iff} (\lean{Comb/Weyl.lean}).
+Proposition~\ref{prop:tau-dual}: \lean{dvec\_eq\_cmat\_gram}, \lean{unitri\_block\_inv\_nonneg}, \lean{leftDual\_neg\_coxeter}, \lean{dvec\_nonpos\_of\_cvec\_nonpos}, \lean{cvec\_le\_neg\_coxeter\_dvec}, \lean{dvec\_sign}, \lean{cvec\_eq\_simple\_of\_dvec\_eq\_projClass}, \lean{gmat\_row\_signCoherent\_source} (\lean{Comb/DualSign.lean}); (e) \lean{gmat\_row\_signCoherent\_of\_relabel}, \lean{gmat\_root\_row\_signCoherent}.
+Lemma~\ref{lem:tau-leftend}: \lean{leftEnd}, with \eqref{eq:tau-flip} \lean{leftE\_flip} (\lean{LeftEnd.lean}).
+Lemma~\ref{lem:tau-round}: \lean{srcPrefix\_inv'}, \lean{mutateSeq\_srcRound'}, \lean{cmat\_srcRound}, \lean{upper\_rot'}, \lean{source\_rot'}, \lean{prefix\_R\_row'} (\lean{Comb/RerootA.lean}).
+Proposition~\ref{prop:tau-reroot}: \lean{dual\_at\_prefix} ($P(j)$; $\lambda_j$ is \lean{liftD}), \lean{gmat\_root\_row\_of\_dual}, \lean{liftD\_dvec\_apply}, \lean{dvec\_srcRound\_append} ($\tau_D$ is \lean{tauD}), \lean{dvec\_srcRep\_append} (\lean{Comb/Reroot.lean}).
+Lemma~\ref{lem:tau-stab}: \lean{tclassSep}, \lean{stable\_dvec\_plus'}, \lean{stable\_C\_of\_dvec'}, \lean{stable\_C\_plus'} (\lean{Comb/TauShift.lean}); the Lean proof classifies $d$-vectors as transjective or regular (\lean{dvec\_tcls\_or\_regClass}), for which the ``at most one visit to $-P$'' argument above is a shortcut.
+Lemma~\ref{lem:tau-perron}: \lean{ellP\_yp\_pos\_comb}, \lean{pq\_ne\_zero}, \lean{perron\_limit\_plus}, \lean{eventual\_sign\_cls}.
+Lemma~\ref{lem:tau}: \lean{signstable\_plus\_cls}, \lean{select\_exists\_cls}, \lean{select\_exists\_lambda\_cls} (\lean{SelectExists.lean}).\par}
+\end{remark}
