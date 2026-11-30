@@ -44,7 +44,8 @@ theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n →
     (hno : ∀ k, ∃ C, (loopBodyG U ψ none mmax (AllRules U ψ))^[k] (.run (initFamily ψ)) = .run C) :
     ∃ Γ : ℕ → Fin n → Vec n, IsRun (U + Uᵀ) ψ Γ ∧ (∀ t, Visited U ψ (Γ t)) ∧
       (∀ t k, 0 < ev ψ (Γ t k)) ∧ (∀ t, LinearIndependent ℤ (Γ t)) ∧
-      (∀ t k, bil U (Γ t k) (Γ t k) = 1) ∧ (∀ t, ¬ AllRules U ψ (Γ t)) := by
+      (∀ t k, bil U (Γ t k) (Γ t k) = 1) ∧ (∀ t, ¬ AllRules U ψ (Γ t)) ∧
+      (∀ t, ∃ ab, adjStep U ψ (Γ t) = some (ab, Γ (t + 1))) := by
   choose Γ hΓ using hno
   -- the families are visited
   have hvis : ∀ t, Visited U ψ (Γ t) := by
@@ -67,7 +68,7 @@ theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n →
       | some r => rw [ha] at h; exact ⟨r, rfl, LoopState.run.inj h⟩
   have hgram : ∀ t, IsUnitri (QuiverMutation.AdjDescent.gram U (Γ t)) := fun t => ((hvis t).reach hU).2
   refine ⟨Γ, fun t => ?_, hvis, fun t k => ?_, fun t => linearIndependent_of_gram hU (hgram t),
-    fun t k => ?_, fun t => (hstep t).1⟩
+    fun t k => ?_, fun t => (hstep t).1, fun t => ?_⟩
   · obtain ⟨-, r, hr, hr2⟩ := hstep t
     have := adjStep_astep (hgram t) hr
     rw [hr2] at this
@@ -77,6 +78,8 @@ theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n →
     exact lt_of_le_of_ne h0 (Ne.symm hne)
   · have := (hgram t).diag k
     simpa [QuiverMutation.AdjDescent.gram] using this
+  · obtain ⟨-, r, hr, hr2⟩ := hstep t
+    exact ⟨r.1, by rw [hr, ← hr2]⟩
 
 /-- **Non-halting ⇒ the `Z = ∅` regime with Pair and Flip silent.** Combining `nonhalt_run` with WP6
 (`silent_no_vanishing`). With WP7 (no such run exists), the full program halts. -/
@@ -85,12 +88,13 @@ theorem nonhalt_Zempty {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n 
     (hno : ∀ k, ∃ C, (loopBodyG U ψ none mmax (AllRules U ψ))^[k] (.run (initFamily ψ)) = .run C) :
     ∃ Γ : ℕ → Fin n → Vec n, IsRun (U + Uᵀ) ψ Γ ∧ (∀ t, Visited U ψ (Γ t)) ∧
       (∀ t k, 0 < ev ψ (Γ t k)) ∧ (∃ c : ℝ, 0 < c ∧ ∃ T, ∀ t, T ≤ t → ∀ k, c ≤ ev ψ (Γ t k)) ∧
-      (∀ t, ¬ PairFires U ψ (Γ t) ∧ ¬ FlipFires U ψ (Γ t)) := by
-  obtain ⟨Γ, hrun, hvis, hpos, hind, hdiag, hsil⟩ := nonhalt_run hU hn hgen hno
+      (∀ t, ¬ PairFires U ψ (Γ t) ∧ ¬ FlipFires U ψ (Γ t)) ∧
+      (∀ t, ∃ ab, adjStep U ψ (Γ t) = some (ab, Γ (t + 1))) := by
+  obtain ⟨Γ, hrun, hvis, hpos, hind, hdiag, hsil, hsucc⟩ := nonhalt_run hU hn hgen hno
   have hpre : ∀ t, ¬ JFires U ψ (Γ t) ∧ ¬ BFires U ψ (Γ t) ∧ ¬ PSFires U ψ (Γ t) := fun t =>
     ⟨fun h => hsil t (Or.inr (Or.inr (Or.inl h))), fun h => hsil t (Or.inr (Or.inr (Or.inr (Or.inl h)))),
       fun h => hsil t (Or.inr (Or.inr (Or.inr (Or.inr h))))⟩
-  refine ⟨Γ, hrun, hvis, hpos, silent_no_vanishing U hrun hpos hind hdiag hpre, fun t => ⟨?_, ?_⟩⟩
+  refine ⟨Γ, hrun, hvis, hpos, silent_no_vanishing U hrun hpos hind hdiag hpre, fun t => ⟨?_, ?_⟩, hsucc⟩
   · exact fun h => hsil t (Or.inl (Or.inr h))
   · exact fun h => hsil t (Or.inr (Or.inl h))
 

@@ -995,3 +995,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP4 (me): UserImpl/ShadowSound.lean — Shadow structure (σ, N, C) for subFam; prove jval>0 (back-substitution x ≥ d), bval ≥ ΣN² ≥ 0 (P=(I−N)⁻¹ ≥ I+N), then path-shadow inequality (path counts + det C matching).
 - WP4 part 1: ShadowSound.lean (Shadow structure; inv_props of (1−N)⁻¹; jval_pos; bval_ge ≥ ΣN²). Next: path-shadow inequality.
 - WP4 DONE: ShadowSound.lean (N_le_m, P_le_paths, jval_le_psLhs, prefix_silent_of_shadow). Correctness T2 now needs only Statement S (Route A S2+S0).
+- WP7 helper: Theorem C⁺ DONE (cplus, ZEmptyCPlus.lean:242; 891 lines; 6660b39). Added successor relation to nonhalt_run/nonhalt_Zempty. Resuming helper for Step 1 (bounded Gram, ~900–1100 lines).
