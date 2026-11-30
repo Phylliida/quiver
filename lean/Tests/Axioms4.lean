@@ -71,3 +71,6 @@ open QuiverMutation.ST
 #print axioms IsExcSeq.comp_perm
 #print axioms liftP_of_astep
 #print axioms visited_lift
+-- S2: Statement S (obtuse shadow) and soundness of J, b < 0, path shadow
+#print axioms shadow_of_visited
+#print axioms prefix_silent_of_visited
