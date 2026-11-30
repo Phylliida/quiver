@@ -1048,3 +1048,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - Bound: X^{p^{20p}}, all inputs.
   - Checked the main steps: correct.
   - Spirit: a dovetailed exhaustive certificate search, not a rate for the existing rules. The prompt's "run so far" allowance permitted it. Recording as R25.
+- User: prove soundness + completeness of the R25 search rule. Plan: blueprint (paper, Lean-ready), then Lean. Scoping: Mathlib Perron–Frobenius? existing positivity of c_B eigenvectors (SpectralData)?
+- 2026-11-29 (later): Fable 5.2 run — per-block state-level gallery scheme; proved p≥2 preferred-move admissibility, collision pairing ∈ {0,1}, block count ≤ 2t+1, clean induction under the cover condition; cover can fail (D̃4 pendant path, Ẽ8 pendant), lazy steps fix all observed cases but unproved. Summary: prover-runs/fable52-descent-v7.3-findings.md. NOT a complete proof.
+- Scoped: SpectralData (Ringel, Lean) has positive right eigenvectors yp, ym ⇒ full support, no Mathlib Perron–Frobenius needed. Set version of the rule (surviving candidates) is state-carried; soundness via visited_lift; completeness via finiteness (b bounds N, J bounds the argmax row, recovery fixes d) + holding. Writing SEARCH-RULE-BLUEPRINT.md.
+- Wrote docs/lean-ug/SEARCH-RULE-BLUEPRINT.md (set version; Thm S via visited_lift; Thm C via C1–C6; WP S1–S7 ~1800 lines). Launching helper a6cb7dae (reuse).
