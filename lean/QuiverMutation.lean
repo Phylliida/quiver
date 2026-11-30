@@ -233,3 +233,4 @@ import QuiverMutation.UserImpl.Cap.CapWindow
 import QuiverMutation.UserImpl.Cap.CapWalls
 import QuiverMutation.UserImpl.Cap.CapAux
 import QuiverMutation.UserImpl.Cap.CapFrame
+import QuiverMutation.UserImpl.InfRun

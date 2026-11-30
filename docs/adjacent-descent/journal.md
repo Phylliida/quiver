@@ -972,3 +972,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   reblock has p=1 and strictly enlarges supp(η) ⇒ < n reblocks. Open: installation for inherited INSIDE images.
 - Writing Route A theorem (wide subcategory / shadow) in detail; checking ST/ object-level lemmas (Braid, Ext1, LES, SubRep).
 - Wrote docs/lean-ug/ROUTE-A-WIDE-SUBCATEGORIES.md: S0 (visited families = exceptional sequences of modules over kQ_Σ via braid lifting; NOT Hom-orthogonal), Theorem W (W1–W4), why naive constructions fail (bad mutation case; tube quasi-simples; non-monotone simples), Steps A–E (perp categories wide; length facts; Geigle–Lenzing reflection ℓ; one-step E^⊥ ≅ Rep(Q_E) main risk; induction via completion = full state), S2. ~3000–5000 lines.
+- User OK: second helper. Plan: helper 2 (Opus) = Route A Steps A→E in lean/QuiverMutation/Wide/ (aggregator Wide.lean, tests Tests/Axioms4.lean); helper 1 continues CAP; me = WP5 (infinite-run structure).
+- WP5 (me): lean/QuiverMutation/UserImpl/InfRun.lean — counting-function approach (cnt t c nondecreasing ⇒ eventually constant; z = small-threshold limit; gap c0; movers in Z pivot in Z; span of Z positions constant).
+- WP5 core done: UserImpl/InfRun.lean (IsRun, cnt monotone, run_structure, step_after_gap, run_span), std axioms; committed.

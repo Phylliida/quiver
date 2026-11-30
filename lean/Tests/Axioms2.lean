@@ -187,3 +187,7 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.CapSetup.coord_aux_le
 #print axioms QuiverMutation.UserImpl.CapSetup.frame_coords_le
 #print axioms QuiverMutation.UserImpl.CapSetup.gvec_le
+-- Termination WP5: structure of an infinite run (2026-11-29)
+#print axioms QuiverMutation.InfRun.run_structure
+#print axioms QuiverMutation.InfRun.step_after_gap
+#print axioms QuiverMutation.InfRun.run_span
