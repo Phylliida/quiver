@@ -70,3 +70,27 @@ Plan: `ROUTE-A-WIDE-SUBCATEGORIES.md`. Lean files under `lean/QuiverMutation/Wid
     front with `IsExcSeq.rmut_block` (k block moves) → (X, Z'); W° = Z'^⊥ has rank k, contains X, so
     W° = C(X); SST on W° gives Y; (W4) via Gram(X) = C Gram(Y) Cᵀ, det = 1.
   Estimate D'+E': ~1500 lines; S2 ~150.
+
+## 2026-11-29 (cont.) — Step D' approved
+* Coordinator approved the simple-system route. Order: Fitting → Cover → SimpleSystem (CHECKPOINT) →
+  OneStep + Generate → TheoremW → S0 → S2 (state S2 via `subFam C S rfl` of UserImpl/RuleInv.lean for
+  JFires/BFires/PSFires in RulesGen.lean). Avoid UserImpl/ZEmpty*.lean and Tests/Axioms5.lean.
+* Now: add zero objects to `wideSpan` (Basic.lean), then Wide/Fitting.lean:
+  `HomSp.npow`, `IsIndec`, Fitting (`IsIndec.nilpotent_or_bijective`, uniform exponent from
+  `LinearMap.eventually_isCompl_ker_pow_range_pow` + `Filter.eventually_all`, projection
+  `Submodule.linearProjOfIsCompl` onto range along ker is an idempotent morphism),
+  `exists_indec_cover` (W-projective G with nonzero G → S ⇒ indecomposable W-projective P with nonzero P → S).
+* Done Fitting.lean (+ wideSpan zero objects). Next: Cover.lean.
+* Done Cover.lean (8d0ad87). SimpleSystem.lean part 1 builds: endSub (End S as k-subalgebra), IsWSimple.homDim_dvd (dim End S | dim S_i via DivisionRing.ofIsUnitOrEqZero + Module.finrank_mul_finrank). Next: chiG, IsSat, IsSimpleSystem, Filt.dimv_eq_sum, linIndep via covers, maximal family (Nat.findGreatest), sort by -tdim(cover) (Tuple.sort), End=k via saturation.
+* Done SimpleSystem.lean (106368d): exists_simpleSystem. Axioms all parts OK (396 lines). CHECKPOINT 2.
+  Looking at RuleInv.lean / RulesGen.lean to estimate S0/S2 before reporting.
+* S0/S2 scoping (for the estimate): consumer `allRules_contra` (RulesGen.lean:292) has U unitriangular, C and CT
+  visited, CT obtuse with unitriangular Gram and positive heights. Plan for S0 (backward, no speyerThomas):
+  B_Σ from gram U CT (skew, upper labelled), M = colMat CT; CT is final (no AdjTest passes at an obtuse
+  family), so C = adjIter k, CT = adjIter K, k ≤ K; induct backward along adjStep: ∃ E exceptional over
+  kQ_Σ with C a = ±M [E a]. Steps: inverse Hurwitz letter (root level), braid lifting with signs
+  (cls_braidAct; reflMat_mul_transport turns U+Uᵀ into cartan B_Σ), reorder lemma (E exceptional, Gram of
+  E∘τ unitriangular ⇒ E∘τ exceptional, by hom_eq_zero_or_ext_eq_zero + χ = 0), signs fixed by
+  Visited.heightInv + hposT. S2: subsequence via orderEmbOfFin, Theorem W, σ_a = M[Y_a], N_ab = ext(Y_a,Y_b),
+  M injective since det(gram U CT) = 1.
+* Revised remaining estimate: OneStep+Generate ~250, TheoremW ~400, S0 ~400, S2 ~150 (≈1,200 lines).
