@@ -137,3 +137,7 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
 - 2026-11-29: Q3 reviewed (Core.lean 315; reach5_iff_rowOrbit = Prop 5.1; build clean) and committed. Next: Q4 via Q agent.
 - 2026-11-29: N1 reviewed (Universal.lean 309; univTable_spec; noncomputable confined to univTable + list in header; AllN smoke test compiles) and committed. Next: N8 via N agent.
 - 2026-11-29: Q4 reviewed (Gadget.lean 764; mutEquivFix_iff_reach5; decide only; build clean) and committed. Next: Q5 via Q agent (context ~630k).
+- 2026-11-29: N8 done -> TRACK N COMPLETE. Coordinator check (lean/scratch-coord/CheckN.lean): INTERFACE statements restated
+  verbatim typecheck against nbWord_spec / nbWord_computable / novikovBoone; IsTrivial = interface def by Iff.rfl; no sorry in
+  WordProblem/; all three: [propext, Classical.choice, Quot.sound]. Track N = 11 files, 2713 lines (est. 4.5–7k).
+  Only noncomputable data: univTable (list in Universal.lean header). Next: N agent -> Q7 (Frame.lean, §3).
