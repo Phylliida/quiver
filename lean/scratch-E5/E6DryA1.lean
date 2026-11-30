@@ -1,0 +1,23 @@
+import Mathlib.Computability.Halting
+import Mathlib.Computability.Reduce
+import QuiverMutation.WordProblem.Simulate
+import QuiverMutation.WordProblem.Presentation
+import QuiverMutation.WordProblem.Computability
+import QuiverMutation.Tang.InstanceIff
+import QuiverMutation.Tang.Computability
+import QuiverMutation.Exec.Table
+
+/-! Dry run of E6: the bodies of WordProblem/Main.lean and Tang/Main.lean with
+`univTable := Exec.univTableE` and without `noncomputable`. -/
+
+namespace E6Dry
+open WordProblem
+
+def univTable : UnivTable := Exec.univTableE
+theorem univTable_spec (c : Nat.Partrec.Code) (n : ℕ) :
+    (c.eval n).Dom ↔ univTable.Halts (univTable.input (Nat.pair (Encodable.encode c) n)) :=
+  Exec.univTableE_spec c n
+
+def univMM : ModMachine := simMachine univTable
+def nbGens : ℕ := univMM.quads.length + 4
+end E6Dry
