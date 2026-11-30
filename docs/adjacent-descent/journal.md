@@ -865,3 +865,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   6n³(X+1) via finite-component lemma (firings at a PD component ≤ 4d⟨u_C,u_C⟩, any ambient form); PSD budget 2
   fails in wild case. User: demand full resolution only. Doing: R20 insights; DESCENT v5 (complete-resolution
   requirement, target c·n^k(X+1), R20 tools); same requirement in SINGLE/PRACTICAL; memory update.
+- Helper (reused) on Tier 1 loop rules: Lemma 6.1(a), R1 as |A|≥3 ∧ D=0, Tri via Lemma 10.1 (pigeonhole), rule-augmented program (same answers, YES/NO soundness). User picked DESCENT v5 as next prover prompt (SINGLE second).
