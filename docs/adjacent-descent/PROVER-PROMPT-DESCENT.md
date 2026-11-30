@@ -65,8 +65,14 @@ played. The known strategy (§4) has a proved bound of order `n¹³X²`, while t
 * **[proved] States stay states.** Moves keep states as bases of roots in `P`.
 * **[proved] Obtuse states.** A state reached by moves in which all pairings `⟨γ_i,γ_j⟩`, `i ≠ j`, are `≤ 0` is
   `Π_φ` up to order.
-* **[proved] Depth.** The run that always makes the admissible move of largest decrease terminates. The total
-  depth `Σ_i dp(γ_i)` drops at each of its moves, where `dp(β)` is the least length of `w` with `w(β) ∉ P`.
+* **[proved] Depth.** Let `ℓ_Π` be the length function of `W` with respect to the reflections
+  `{s_π : π ∈ Π_φ}` in the **target** simple roots, not the standard generators `s_i`. `(W, {s_π})` is a Coxeter
+  system, since `P = wΔ_re^+` and `s_π = w s_i w⁻¹`. For `β ∈ P` put `dp(β) = min{ℓ_Π(w) : w(β) ∉ P}`. So
+  `dp(π) = 1` for `π ∈ Π_φ`, and `dp(β) ≤ ht_Π(β)`, the coefficient sum of `β` in `Π_φ`.
+  * The run that always makes the admissible move of largest decrease terminates: the total depth
+    `Σ_i dp(γ_i)` drops by at least one at each of its moves.
+  * With this definition the starting total is not `n` in general. For example, in type `A₂` with
+    `φ(e₁) = −1`, `φ(e₂) = 2`, we have `Π_φ = {−e₁, e₁+e₂}`, and the starting vector `e₂` has depth 2.
   But plain runs can take about `2^X` moves, e.g. on a pair with `⟨x,y⟩ = −2` (an affine `Ã₁` piece).
 
 ## 3. Macro-steps (the four allowed types)
@@ -246,7 +252,8 @@ an `i` exists because `2 = Σ_i c_i⟨β, π_i⟩`.)
   count, there is no factor for the number of witnesses.
 
 **[proved] Multiplicities in `{0} ∪ ℤ_{≥3}`: the largest-decrease descent takes at most `n²(X+1)` moves.**
-* **Depth certificate.** For `β ∈ P` with coordinates `c`, `dp(β) ≤ Σ_{c_i>0}(1 + log₂c_i) ≤ n(1 + log₂(h(β)/h_min))`.
+* **Depth certificate.** For `β ∈ P` with coordinates `c` in `Π_φ` (and `dp` defined with `Π_φ`-length as in
+  §2), `dp(β) ≤ Σ_{c_i>0}(1 + log₂c_i) ≤ n(1 + log₂(h(β)/h_min))`.
   * Build `β` from a simple root by the reversed auxiliary descent.
   * Along it, every index that can increase has a neighbour with coordinate at least as large.
   * With all nonzero `|a_ij| ≥ 3`, an increase at `i` gives `c_i′ ≥ 3M − c_i ≥ 2M ≥ 2c_i`, where `M` is the
