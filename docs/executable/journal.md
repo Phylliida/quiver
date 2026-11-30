@@ -47,3 +47,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   Size-reduction ideas (A) gadgets only for marker–data/data–data pairs, (B) 2-generator embedding, (C) direct
   standard-TM compiler: K215 1.2e18 → ~4e6 (estimate); offered a blueprint, not yet approved.
   Slot B -> item 2: K agent resumes with K1.
+- 2026-11-29: user approved size reduction. docs/size-reduction/NOTE.md + markers.py (A confirmed numerically: marker–marker entries never change over 3600 pair moves). Universal instance N ≈ 6.08e39 (closed forms). ZF agent told to stop after ZF machine; size-reduction blueprint agent goes in that slot.
