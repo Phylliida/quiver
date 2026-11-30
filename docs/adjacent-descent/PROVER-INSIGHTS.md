@@ -1219,3 +1219,55 @@ common gallery would require height increases.
 * **Open (the inside case).** An inherited `η ∈ Φ_J` is shallow there, but its reflection need not be among the
   actual generators. The anchor `e_d` may be absent, and distinct unit coordinates are not guaranteed. Installation
   for inherited inside images is the remaining step of this route. A strategy that does not use `g` is also open.
+
+---
+
+# Round 25 (2026-11-29): `prover-logs/prover-logs-25 adjacent salem.txt`
+
+**Input:** `PROVER-PROMPT-TIMEBOUND.md` (non-Salem time bound).
+
+**Answer:** a bound `f(n)·M^{g(n)}` for **all** inputs, with `g(n) = p^{20p}` and `p = (10(n+1))^{10(n+1)}`.
+It is obtained by adding a new **search rule**, not by bounding the existing rules.
+[checked by me: the necessity of every pruning test, the recovery of `d` from one row, the holding bound and the
+finiteness of the search. The budget constants were not recounted.]
+
+## R25.1 The search rule
+* **What is searched for.** The common simple basis of a run that ends obtuse:
+  * a connected nonnegative strictly upper `N`, with `B = I − N`;
+  * a unimodular `T ≥ 0` (reference coordinates to simple coordinates);
+  * a row `d > 0`;
+  * with `E = TᵀBT` and `h = dT`.
+
+  If the run ends obtuse, the final simples give one candidate with `TV ≥ 0` at every visited state `V`.
+* **The search.** It is a depth-first search advanced by one action per iteration, a pausable iterator rather
+  than a counter. The rule fires when the search is exhausted.
+  * **`N` entries:** the trace identity `b(E) = Σ_{i<j} N_ij((I − N)⁻¹)_ij`, with a monotone residual; each
+    entry is `≤ √b`.
+  * **One row `q` of `T`,** at an index `j` of largest simple height. The residual test asks for a real `d*`
+    in the pencil with `d* > 0`, maximum at `j`, `d*B⁻¹d*ᵀ = J` and `h − d*_j q ≥ 0`. It is monotone, and
+    `J ≤ n²P*d_j²` makes it finite.
+  * **Key trick: `d` is recovered from `q`.** `Tc_E = c_BT` gives `Tv_{E,±} = a_±v_{B,±}`, and
+    `a_± = qv_{E,±}/(v_{B,±})_j`. Then `dv_{B,±} = (hv_{E,±})(v_{B,±})_j/(qv_{E,±})` fixes both pencil
+    coefficients. This needs right eigenvectors of `c_B` with full support (next bullet).
+  * **Full support** (checked): put `L(t) = (tN + Nᵀ)/(1+t)`. Then `L(ρ)v = v`; the spectral radius of `L(ρ)`
+    is `≤ 1` by continuity to `L(∞) = N` (nilpotent) and dominance of `ρ`; Perron–Frobenius then gives
+    `v > 0`. Also `L(1/ρ) = L(ρ)ᵀ`.
+  * **The other rows of `T`:** decompose `h − d_jq` with weights `d_i`, using a monotone residual.
+* **Holding.** A candidate passing every static test is held while `TV ≥ 0`. Its entries satisfy
+  `(TV)_ik ≤ H/d_i`, and visited states are distinct, so it is held for at most `(1 + H/min d)^{n²}` iterations.
+* **Size.** Budget arithmetic (denominator and house, with inversion through the norm) bounds every multiplicity
+  and every `1/d_i` by `R = X^{p^{10p}}`. No unit or log-form theorem is used, and the run's coordinates play
+  no role.
+
+## Assessment
+* **Letter vs. spirit.** It satisfies the letter of the prompt's structural-rule clause (current state, run so
+  far, `U`, `ψ`; exact tests; no size constant). But it is a dovetailed exhaustive search for a NO
+  certificate, so the bound comes from the search, not from how fast the existing rules fire. The prompt's
+  allowance of "the run so far" admitted it.
+* **Open question unchanged.** The question for the program as given, in the non-Salem case, is still open.
+* **Worth keeping:**
+  * the one-row recovery of the simple height row;
+  * the full-support lemma;
+  * size-free monotone residual pruning.
+
+  As a size-free replacement for the entry cap, it may be useful elsewhere.

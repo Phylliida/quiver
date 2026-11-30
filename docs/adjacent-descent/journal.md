@@ -1042,3 +1042,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - CORRECTION: the floor recursion compounds over all earlier splits in time (2^n of them), not n ⇒ exponent n^{O(2^n)}, not n^{O(n)}. Still f(n)M^{g(n)}.
   - Updating TIME-BOUND §2 and prompt §4.
 - Salem check done: items 1,2,4 OK; item 3 OK with corrected exponent n^{O(2^n)}; H ≤ (nM)^{O(n²)}. Prompt + TIME-BOUND updated.
+- Reading prover-logs-25 adjacent salem.txt (TIMEBOUND prompt results).
+- Round 25 (logs-25): the prover adds a SEARCH rule (pausable DFS for the common simple basis (N, T), pruned by exact monotone residual tests, candidates held while TV ≥ 0; fires on exhaustion).
+  - Key trick: d is determined by (N, j, q = row j of T) via eigenvectors (full support by Perron–Frobenius on L(t) = (tN + Nᵀ)/(1+t)).
+  - Bound: X^{p^{20p}}, all inputs.
+  - Checked the main steps: correct.
+  - Spirit: a dovetailed exhaustive certificate search, not a rate for the existing rules. The prompt's "run so far" allowance permitted it. Recording as R25.
