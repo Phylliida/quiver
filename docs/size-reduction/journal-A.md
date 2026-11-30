@@ -28,3 +28,14 @@
 - 2026-11-30T00:58:45-08:00 fix one more wrapped docstring line in SlimLift, rebuild A3+A4
 - 2026-11-30T00:59:03-08:00 A3+A4 build cleanly; appending A4 axiom note, final rebuild, sorry grep
 - 2026-11-30T00:59:17-08:00 A3+A4 done (clean builds, standard axioms). Reporting. Next would be A5 InstanceS.lean.
+- 2026-11-30T01:00:44-08:00 start A5: InstanceS.lean (PG, dPair, endsG, slimG, numbering eTSg, NTSof, slimT, NTS, quiverOfS, skew, isTrivial_iff_mutEquivS, #eval NTS trivial/S3). Checking IsSkew def and eV4T
+- 2026-11-30T01:01:23-08:00 A5: first build of InstanceS
+- 2026-11-30T01:01:42-08:00 A5: fix isTrivial_iff_refl namespace, drop unused simp arg, rebuild
+- 2026-11-30T01:02:07-08:00 A5 builds; smoke test entries + axioms in scratch-SA/SmokeA5.lean, AxiomsA5.lean
+- 2026-11-30T01:12:24-08:00 smoke test too slow (whole-matrix check); inspect output so far
+- 2026-11-30T01:12:32-08:00 axioms OK; killing slow smoke; rewrite smoke with only single entries + one row
+- 2026-11-30T01:12:39-08:00 rerun reduced smoke (previous pkill matched own shell)
+- 2026-11-30T01:12:57-08:00 smoke: main entries match old instance (8198); checking a few gadget/frozen entries
+- 2026-11-30T01:13:14-08:00 smoke b: fix marker literal (Fin (mT []) OfNat)
+- 2026-11-30T01:13:39-08:00 smoke entries correct (gadP 2, -4p_f to marker, 0 to unattached); appending notes to InstanceS, line-length check, final build
+- 2026-11-30T01:13:55-08:00 A5 done: clean build (only #eval infos), standard axioms. Reporting. Did not touch WordProblem/StdTM.lean, StdBridge.lean.
