@@ -16,7 +16,24 @@ That is what the decider uses.
   `gramSeq`), `braidRun_simple`, **`tau_companion`** (rotation = `ρ_{n−1}σ_{n−2}⋯σ_0` on companions), and
   `upper_rot_mutate_zero`.
 
-## L2: slope references in one reflection class are rotations (planned)
+## Status (2026-11-29)
+**Done, standard axioms.** About 450 lines in `SecRefl.lean`, `SecSlope.lean` and `SlopeRefRot.lean`.
+* `reflPath_eq_secQ` (L2b).
+* `secQ_ratY` (L2a).
+* `window_levels` (L2c).
+* `ratY_relabel_upper`.
+* `slopeRef_refl_initial` (L2 main).
+* `reflect_sorted` and **`slopeRef_refl_rotations`** (L2d): if two slope references are reflection-equivalent,
+  one is a relabelling of the other after source reflections at a lower slope segment, taken in increasing slope
+  order. These are iterated rotations, and each one acts on companions as `τ` (`tau_companion`).
+* With `slopeRef_within`, which gives existence within `n²` reflections, this is the canonical-companion theorem
+  restricted to a reflection class.
+
+**Not in Lean:** the passage from a reflection class to the whole mutation class. That step is Caldero–Keller,
+which here exists only as a hypothesis. A CK-free criterion through `relSeed` would be vacuous: "some acyclic
+quiver in both classes". So L3 stays in the paper.
+
+## L2: slope references in one reflection class are rotations (plan, now done)
 
 Existing pieces:
 * `IsSection` (`Derived.lean:39`), `secQ`, `secE`, `SecFrame`, `secFrame_exists`, `IsMove`, `IsMove.secQ_mutate`,

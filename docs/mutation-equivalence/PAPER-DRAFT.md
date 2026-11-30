@@ -111,6 +111,12 @@ ordered quivers* (`spth.tex`, unpublished, shared with permission; ask Scott bef
   and consecutive cuts differ by rotations at the minimal-slope source) together with the Lemma. Conclusions 2–4
   are as cited.
 
+**Lean status.**
+* `tau_companion` (`BraidCompanion.lean`) is the Lemma.
+* `slopeRef_refl_rotations` (`SlopeRefRot.lean`) is conclusion 1 of the Theorem within a reflection class.
+* Both use standard axioms only.
+* The step from the reflection class to the mutation class is Caldero–Keller, which is not formalized.
+
 **Remark (relation to NT).**
 * NT write (l.993) that no algorithm or canonical representative is known for the signed braid orbit of a
   companion. For connected wild mutation-acyclic quivers, the theorem gives canonical representatives of the
