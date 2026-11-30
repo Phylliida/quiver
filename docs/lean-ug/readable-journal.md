@@ -78,3 +78,9 @@ Files (namespace QuiverMutation.Readable):
    general B by component recursion (DecideTop closure/closed_closure/isConnected_subM_closure); halting.
 - Defs.lean builds (R1 defs, (S) `orderCertifies_sound`, `boxYes_sound`, `readableYes_sound`, (H) `cand0_finite'`,
   `exists_firstCoherent`). Committing; next Complete.lean ((C)).
+- Complete.lean builds: (C) `wild_complete` via `select_exists_lambda_cls`, `theoremB_at` (charpoly), `beaconOK_exists`,
+  `vp_eq_transport`, `eigenLines_of_charpoly` (local copy of eigenCheck_sage's proof), `sage_transport` (genericity
+  block of theoremB_at_adj_s + sage_hgen; L' = ±L), `slice_candidate` (axis_chamber + sliceChamber), then m* from
+  `exists_firstCoherent` and g = sgn κ · s. Deviation from blueprint: `adj_descent_correct_lambda` and
+  `certexists_plus` are not used (descent dropped per coordinator; m* existence comes from `window_plus`).
+  Committing; next Decide.lean ((F), (D)).
