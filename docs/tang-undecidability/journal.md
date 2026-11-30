@@ -134,3 +134,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
 - 2026-11-29: N7 reviewed (Presentation.lean 415; isTrivial_commWord for every modular machine, presRels computable, std axioms) and committed. Next: N3 via N agent, then N1, N8.
 - 2026-11-29: Q2 reviewed (MainComp 216 + PairMove 245; shape_pairMove, reach5_of_rowOrbit; build clean) and committed. Next: Q3 via Q agent (context ~540k; still reusing per user rule).
 - 2026-11-29: N3 reviewed (Simulate.lean 460; sim_halts_iff vs UnivTable.Halts = TM0 eval Dom; std axioms; toy #eval trajectory ends at (0,0)) and committed. Next: N1 via N agent.
+- 2026-11-29: Q3 reviewed (Core.lean 315; reach5_iff_rowOrbit = Prop 5.1; build clean) and committed. Next: Q4 via Q agent.
