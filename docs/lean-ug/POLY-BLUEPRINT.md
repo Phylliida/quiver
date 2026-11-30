@@ -453,3 +453,33 @@ How the procedure is assembled:
 
 The exponent 272 comes from loose bounds in the wild branch. `PROVER-PROMPT-PRACTICAL.md` (v2, after R15)
 asks for an `Õ(n⁸L²)` algorithm.
+
+## Spectral gap in Lean (2026-11-29, commits 2124349, 3bb0027)
+
+**Phase A: the gap** (`WildGap.lean`).
+* `SpectralData.rho_ge_gap`: `ρ ≥ 1 + 1/231`. The certificate is the pattern-lemma witness, used as a
+  `WildPSD` not-positive certificate.
+* `wild_gap` and `coxRoot_ge_of_not_psd` are the corresponding statements for wild and non-PSD quivers.
+
+**Phase B: the exponent cap** (`WildGapCert.lean`).
+* `least_thr_le_mGap`: the least certificate exponent is at most
+  `mGap ≤ 820(n+1)³(size β + 1)`, a polynomial value (`mStar` is exponential).
+* `cert_thr_gap`: the certificate-stage threshold holds at `mGap`.
+
+**Effect on cost, once wired in (estimate).**
+
+| Term | Now | With the cap |
+|---|---|---|
+| certificate search | `Z^25` | `Z^18` |
+| root-test term of `PolW'` | `Z^122` | `Z^115` |
+
+The headline `272` stays: `costP ≤ Z^269` is set by the ACCEL-R run.
+
+| Factor of `costP` | Bound |
+|---|---|
+| iteration (`cIter`) | `Z^201` |
+| budget | `Z^59` |
+| choices | `Z^6` |
+
+**Next lever for 272.** The ACCEL-R run itself: oracle cost, iteration cost and budget. This is where the
+DESCENT-prompt results (linear macro-step bounds) would enter.

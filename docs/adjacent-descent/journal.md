@@ -854,3 +854,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   Recording R19; DESCENT prompt v4.
 - Scoping pass: loop-rule formalization (Lemma 6.1 vs ST/).
 - Wrote LOOP-RULES-LEAN-SCOPE.md: Tier 1 (6.1(a), R1, Tri, R2: self-contained), Tier 2 (Pair, Flip: rank-2 Dyer + Kac + finite inversion), Tier 3 (J, path shadow, R3: wide subcategories CB93/Ri94, absent in ST/). Runtime: no worst-case gain; big practical NO speedup.
+- Gap helper DONE: 2124349 WildGap (coxRoot_ge_of_not_psd, SpectralData.rho_ge_gap: ρ ≥ 1+1/231 from spectral
+  data alone, wild_gap), 3bb0027 WildGapCert (mGap = 116 n size(cCN)+2 ≤ 820(n+1)³(size β+1) caps the least cert
+  exponent; cert_thr_gap). Verified: grep clean, check_axioms 129/100/OK. Estimate: cert search Z^25→Z^18,
+  root-test term Z^122→Z^115, but headline 272 unchanged (costP Z^269 = ACCEL-R run: cIter Z^201 × budget Z^59 ×
+  choices Z^6). Plan for wiring the cap into decidePW recorded in GAP-LEAN-NOTES.md.
