@@ -15,3 +15,6 @@ lean_lib «QuiverMutation» where
 
 lean_exe group2quiver where
   root := `QuiverMutation.Exec.Group2Quiver
+
+lean_exe group2quiverS where
+  root := `QuiverMutation.Exec.Group2QuiverS

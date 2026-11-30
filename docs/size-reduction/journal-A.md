@@ -39,3 +39,19 @@
 - 2026-11-30T01:13:14-08:00 smoke b: fix marker literal (Fin (mT []) OfNat)
 - 2026-11-30T01:13:39-08:00 smoke entries correct (gadP 2, -4p_f to marker, 0 to unattached); appending notes to InstanceS, line-length check, final build
 - 2026-11-30T01:13:55-08:00 A5 done: clean build (only #eval infos), standard axioms. Reporting. Did not touch WordProblem/StdTM.lean, StdBridge.lean.
+- 2026-11-30T01:14:37-08:00 start A6: reading Export.lean sec 4-5, Group2Quiver.lean, docs/executable/examples
+- 2026-11-30T01:14:44-08:00 A6: reading example presentations and how they were generated
+- 2026-11-30T01:16:23-08:00 A6: writing lean/QuiverMutation/Exec/ExportS.lean (slimIdx, unembS, emb7, M7S_apply_emb7, candS via committed cand, rowGS/dumpGS, PrepS, prepS_M7S, dumpS/B/X + soundness/completeness)
+- 2026-11-30T01:17:10-08:00 A6: first build of Exec.ExportS
+- 2026-11-30T01:17:29-08:00 A6: ExportS builds clean; line-length check; then Group2QuiverS.lean
+- 2026-11-30T01:17:36-08:00 A6: wrap 2 long lines in ExportS; write Group2QuiverS.lean
+- 2026-11-30T01:18:15-08:00 A6: appending lean_exe group2quiverS stanza to lean/lakefile.lean (the one allowed committed-file edit); then lake build ExportS, Group2QuiverS module, group2quiverS exe
+- 2026-11-30T01:18:43-08:00 A6: modules build clean; lake build group2quiverS (exe, background)
+- 2026-11-30T01:19:20-08:00 exe built (28 s); checking log for warnings in new files; running demo into lean/scratch-SA/out
+- 2026-11-30T01:19:26-08:00 no /usr/bin/time; using bash time builtin
+- 2026-11-30T01:19:55-08:00 A6 demo done; old outputs vs committed examples (cmp) and python cross-check slim == principal submatrix of old via index embedding
+- 2026-11-30T01:20:05-08:00 cross-check ALL OK; s4 stats, format checks (sorted, no dupes), stdout mode, hooks
+- 2026-11-30T01:20:16-08:00 collecting --stats (bits) for the four examples, slim and old
+- 2026-11-30T01:20:26-08:00 axiom check scratch-SA/AxiomsA6.lean
+- 2026-11-30T01:20:44-08:00 appending demo table + axiom note to ExportS.lean; final targeted builds (modules + exe)
+- 2026-11-30T01:21:05-08:00 A6 done: ExportS + Group2QuiverS build clean, exe built, demo + cross-check OK, std axioms. Reporting.
