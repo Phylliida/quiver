@@ -1,4 +1,5 @@
 import QuiverMutation.UserImpl.RulesGen
+import QuiverMutation.UserImpl.EigenBounds
 
 /-!
 # Assembly of the termination theorem (WP8 of `TERMINATION-LEAN-BLUEPRINT.md`), part 1
@@ -93,5 +94,26 @@ theorem nonhalt_Zempty {U : Mat n} (hU : IsUnitri U) {ψ : Fin n → ℝ} {mmax 
   refine ⟨Γ, hrun, hvis, hpos, silent_no_vanishing U hrun hpos hind hdiag hpre, fun t => ⟨?_, ?_⟩, hsucc⟩
   · exact fun h => hsil t (Or.inl (Or.inr h))
   · exact fun h => hsil t (Or.inr (Or.inl h))
+
+/-! ### The full program (stopping rules, no cap, eigenspace check) -/
+
+/-- **The eigenspace check** (user's option (a), 2026-11-29): the left eigenspaces of `c` for `λ₊` and `λ₋` are
+one-dimensional, spanned by Sage's `v₊` and `v₋`. It sits with the program's other asserts, so it is part of the
+program, not a hypothesis. -/
+def EigenCheck (U : Mat n) (lp lm : ℝ) (vp vm : Fin n → ℝ) : Prop :=
+  (∀ w, w ᵥ* coxR U = lp • w → ∃ a : ℝ, w = a • vp) ∧ (∀ w, w ᵥ* coxR U = lm • w → ∃ a : ℝ, w = a • vm)
+
+/-- **The full program** at parameter `s` returns `b`: Sage's beacon (with its asserts and the eigenspace check),
+the main loop with all stopping rules (R1, Tri, Pair, Flip, J, `b < 0`, path shadow), and no entry cap. -/
+def AdjFullRunsWith (U : Mat n) (s : ℝ) (b : Bool) : Prop :=
+  0 < s ∧ ∃ (lp lm : ℝ) (vp vm : Fin n → ℝ), EigenOK U lp lm vp vm ∧ IsEchelon vp ∧ IsEchelon vm ∧
+    EigenCheck U lp lm vp vm ∧ AdjWindowReturns s lp vp vm ∧
+    AdjGRunsTo U (beaconOfR U s vp vm) none (adjWindow s lp vp vm) (AllRules U (beaconOfR U s vp vm)) b
+
+/-- **YES soundness of the full program.** -/
+theorem adjFullRunsWith_yes {U : Mat n} (hU : IsUnitri U) {s : ℝ} (h : AdjFullRunsWith U s true) :
+    MutationAcyclic (Uᵀ - U) := by
+  obtain ⟨hs, lp, lm, vp, vm, he, ep, em, -, hw, hr⟩ := h
+  exact adjRunsWith_yes hU ⟨hs, lp, lm, vp, vm, he, ep, em, hw, allRules_true hr⟩
 
 end QuiverMutation.UserImpl

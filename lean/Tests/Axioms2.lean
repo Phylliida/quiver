@@ -245,3 +245,4 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.Shadow.P_le_paths
 #print axioms QuiverMutation.UserImpl.Shadow.jval_le_psLhs
 #print axioms QuiverMutation.UserImpl.prefix_silent_of_shadow
+#print axioms QuiverMutation.UserImpl.adjFullRunsWith_yes
