@@ -48,8 +48,8 @@ separate, simpler path: halting by an explicit entry cap.
   predicate on the selected move. Flip needs `adjStep`'s pair, mover, pivot and `α`.
 * Extend `loopBodyR`/`RuleFires`, and carry `rules_sim`, `adjRules_iff_of_noFire` and the best-class corollaries
   through.
-* **To check first:** the family's χ-Gram stays upper unitriangular in state order along the run (Hurwitz moves).
-  The prefix Gram `E_S` must be unitriangular for `J` and `b`.
+* **Checked:** `Visited.reach` (`AdjModel.lean`) gives that every visited family is `AStep`-reachable with
+  unitriangular Gram `gram U C`. A subset in state order is a principal submatrix, so `E_S` is unitriangular.
 
 ### WP2 Flip soundness (R6.2; elementary; ~600–1000 lines; previously queued)
 * **Steps:**
@@ -138,4 +138,3 @@ separate, simpler path: halting by an explicit entry cap.
 * **Risks:**
   * WP3 (route).
   * WP7's descending induction (paper proof spread over three rounds; re-derive cleanly before Lean).
-  * The unitriangularity of prefix Grams in state order (WP1 check).
