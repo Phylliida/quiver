@@ -64,3 +64,5 @@
 - Writing ZEmptyBound.lean: nAbove, descending induction `pchain_bounded`.
 - ZEmptyBound builds (`pchain_bounded`). Writing ZEmptyMain.lean: `zempty_gram_finite`, `zempty_caught`.
 - **ZEmptyMain builds**: `zempty_gram_finite`, `zempty_caught`. Next: imports, Axioms5, root build, commit.
+- Committed b6033de: Step 1 + main theorem `zempty_caught` (ZEmptyMain.lean); 1413 lines total in ZEmpty*.
+  Axioms5: 20 reports, all standard. No gap found in the paper argument (only L_s < L_p is needed at α = 1).
