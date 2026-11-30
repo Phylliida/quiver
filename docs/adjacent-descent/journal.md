@@ -1090,3 +1090,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Draft writeup/readable-decidability.tex (7 pp) compiles. Lean table pending.
 - Readable Lean DONE (f076a0d, 51913e8, fee0be1): readableYes_iff, readableYesAll_iff, readable_halts, orderCertifies_sound, wild_complete; 678 lines. Verifying.
 - Verified readable Lean (453 axioms ok, closure clean). Paper Appendix B filled; RESULTS updated.
+- User: compile pdf + add Tang citation.
+- User: make the paper properly self-contained (cite only existing papers). Plan: full slice-chamber proof (rotation lemma + reachability + window lemma via projective/injective resolutions + Kac); full τ-shift proof (F1–F3). Reading acyclicity.tex sec:tauproof and the Lean LeftEnd docstrings.
+- Tang citation fixed to Hexagon (hexagon:2611.00163v1) in both tex files; memory saved.
+- Helper launched: writeup/readable-tau-shift.tex (full τ-shift proof from ST+NZ+Kac). Me: full slice-chamber section (rotation lemma, sections/reachability, window lemma via projective/injective resolutions, Kac).
+- Writing: Lemma coxeter full proof, ST rep theorem + Lemma transport (seed orders, StOk via noncrossing), root-test lemma, full Completeness section (Perron lemma w/ resolutions, rotations, sections/reachability, window lemma, slice theorem), Lemma tau statement → Section tau (helper).
+- Completeness section rewritten self-contained (Perron lemma, arrow ineq w/ PSD lemma, rotations, sections, window, slice thm, tau stmt). 10pp. Waiting for helper's tau section.
