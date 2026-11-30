@@ -2,6 +2,7 @@ import QuiverMutation.Wide.Basic
 import QuiverMutation.Wide.Simple
 import QuiverMutation.Wide.Proj
 import QuiverMutation.Wide.Reflect
+import QuiverMutation.Wide.Lattice
 
 /-!
 # Wide subcategories of an acyclic quiver's representation category (Route A)
