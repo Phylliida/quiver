@@ -108,3 +108,10 @@ open QuiverMutation
 #print axioms QuiverMutation.decidePoly_iff
 #print axioms QuiverMutation.cost_decidePoly_le
 #print axioms QuiverMutation.mutationAcyclic_in_P
+-- wild spectral gap (2026-11-29)
+#print axioms QuiverMutation.coxRoot_ge_of_not_psd
+#print axioms QuiverMutation.isWild_gap_of_not_psd
+#print axioms QuiverMutation.not_psd_of_spectralData
+#print axioms QuiverMutation.SpectralData.rho_ge_gap
+#print axioms QuiverMutation.spectral_exists_gap
+#print axioms QuiverMutation.wild_gap
