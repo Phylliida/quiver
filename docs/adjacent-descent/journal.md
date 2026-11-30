@@ -970,3 +970,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   ξ∈Φ_J or supp⊆J^⊥; no-collision via ξ=s_{η_k}s_{η_j}e_d. (R24.2) exact transport criterion for inherited
   β=η+pe_d, η⊥J: unblocked iff pλ(ue_d) > −λ(η). (R24.3) reblock invariant (*) η_i≥2⇒λ(e_i)>0: each outside
   reblock has p=1 and strictly enlarges supp(η) ⇒ < n reblocks. Open: installation for inherited INSIDE images.
+- Writing Route A theorem (wide subcategory / shadow) in detail; checking ST/ object-level lemmas (Braid, Ext1, LES, SubRep).
+- Wrote docs/lean-ug/ROUTE-A-WIDE-SUBCATEGORIES.md: S0 (visited families = exceptional sequences of modules over kQ_Σ via braid lifting; NOT Hom-orthogonal), Theorem W (W1–W4), why naive constructions fail (bad mutation case; tube quasi-simples; non-monotone simples), Steps A–E (perp categories wide; length facts; Geigle–Lenzing reflection ℓ; one-step E^⊥ ≅ Rep(Q_E) main risk; induction via completion = full state), S2. ~3000–5000 lines.

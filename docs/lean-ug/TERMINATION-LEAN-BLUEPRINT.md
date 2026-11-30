@@ -89,6 +89,7 @@ separate, simpler path: halting by an explicit entry cap.
 * **Route C.** Prove `J(S) > 0`, `b(S) ≥ 0` and the path-shadow inequality directly, without a basis. No idea yet.
 * **Decision (user, 2026-11-29): Route A.** Formalizing wide subcategories is worth having in its own right. Route
   B stays a possible shortcut if it turns up, but nothing waits on it.
+* **Route A, written out in full:** `docs/lean-ug/ROUTE-A-WIDE-SUBCATEGORIES.md`. Summary below.
 * **Route A sub-plan, on top of `ST/`.**
   * For an exceptional sequence of modules `(X_1,…,X_k)` (`IsExcSeq`, shift 0), define the wide subcategory
     `W(X)`: the smallest full subcategory closed under kernels, cokernels and extensions. Alternatively use the
