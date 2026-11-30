@@ -1136,3 +1136,23 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - DONE 1a9fbb8: readable-decidability.pdf 15pp clean (tau section in, coxeter (d) const term 1, deps para no NZ duality, Lean table small).
 - Impostor: batch2 finished (8 NO all 0 models at Λ, 3 YES all have models at Λ, 2 timeouts); batch1 still running (3 lines).
 - Waiting: Frames v4 Lean helper a7d68ae6; batch1.
+- Frames v4 helper DONE (b0ada8e): framesYesAll_iff, frames_halts; closure 123 modules, no Wide/Cap/Term/SelectExists, but
+  TauShift+Comb in via imports (GenSection chain; CoxConj). Now verifying build/axioms/closure + checking LOGICAL const deps.
+- VERIFIED Frames v4: build OK; #print axioms framesYesAll_iff/framesYes_iff/frames_halts/normalized_frames_finite = std 3;
+  no sorry; check_closure (default+strict) 123 modules none forbidden. LOGICAL const deps (scratchpad LogDeps.lean): 77 QM
+  modules, NO TauShift/SelectExists/SignStable/Comb except Comb.RerootA rotation lemmas (upper_rot', source_rot').
+- NEXT: write writeup/frames-decidability.tex from readable-decidability.tex (keep setup, Perron, arrow, slice thm;
+  drop models/beacon/tau; add frames, normalization (ρ⁻¹<Σ|ℓ⁺(Le_k)|≤1), ab const, window, trivial completeness).
+- Effectivity gap: Lean (F) uses reference frame L0, (W) gives ∃M non-effectively. Paper fix:
+  (E1) pairing: (ℓ⁺L)U⁻¹(ℓ⁻L)ᵀ = ℓ⁺V⁻¹ℓ⁻ᵀ = χ_Q(y⁺,y⁻) = −ρ ℓ⁺(y⁺) ≠ 0 ⇒ ab = κ(U,Q) explicit; bound |φ_u(Le_k)| explicit.
+  (E2) sign stability: x>0 real root, p(x)<0 ⇒ Φx>0 (inversion set of Φ = {P_m}, p(P_m)>0); x>0, q(x)>0 ⇒ Φ⁻¹x>0
+       (q(I_m)<0). So M₊ = first m≥0 with sgn Φ^m Le_k = sgn ℓ⁺(Le_k) ∀k is a valid window end; same for M₋.
+  Sending (E1),(E2) to Frames helper a7d68ae6 for Lean; I write writeup/frames-decidability.tex meanwhile.
+- Numeric check (scratchpad signcheck2.py, exact ints): sign stability (a),(b) and both limit signs hold, 0 violations.
+- USER: reference original suggestion prover-logs-26.txt in the paper -> intro paragraph crediting it (+ Krammer, Kannan–Lipton
+  as its original deps, which we replace), and credit its 2 corrections.
+- Writing writeup/frames-decidability.tex by splicing readable segments (setup, Perron..slice, finite/affine) + new parts.
+- DRAFT writeup/frames-decidability.tex (11pp, clean compile): intro credits prover-logs-26 (+Kr, KL); §3 slice + new
+  root test (reject step), Cor height, Lemma psigns, Lemma inv, Lemma stable; §4 frames/targets/ab/normalization/Thm finite
+  (explicit H_k); §5 orbit test, soundness, window (effective M±), completeness; appendix Lean table with \LEAN* placeholders
+  for (E1)/(E2) names pending helper.

@@ -1,0 +1,498 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Dl}{\Delta}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\YES}{\textup{\textsc{yes}}}
+\newcommand{\NO}{\textup{\textsc{no}}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\StOk}{StOk}
+
+% Lean names of the effective lemmas (filled in when the formalization lands)
+\newcommand{\LEANPSIGNS}{}\newcommand{\LEANSTABLE}{}\newcommand{\LEANAB}{}\newcommand{\LEANFIN}{}\newcommand{\LEANWIN}{}
+
+\title[Mutation-acyclicity is decidable]{Mutation-acyclicity is decidable:\\ frames modulo the Coxeter shift}
+\author{Research notes (draft, 30 November 2026)}
+\thanks{Written with the assistance of Claude (Anthropic). Not refereed. Every numbered statement corresponds to a declaration of the Lean development \lean{lean/QuiverMutation/} (table in Appendix~\ref{app:lean}).}
+
+\begin{document}
+
+\begin{abstract}
+A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. Decidability was first proved by Tang~\cite{Ta} for all skew-symmetrizable matrices. We give a short proof for quivers. For each linear order of the vertices, a trace bound leaves finitely many acyclic \emph{targets} $Q$. The integral changes of basis that carry the Euler form of $Q$ to the companion of the quiver and the standard basis to real roots of $Q$ (\emph{frames}) fall into finitely many orbits under the Coxeter transformation, and each orbit is tested with the Speyer--Thomas criterion at finitely many shifts. Completeness is immediate: the $c$-vectors of a seed form a frame that passes at shift $0$. Finiteness rests on a height functional built from Ringel's Perron eigenvectors, which is positive on the simple roots of an acyclic quiver reached by sink and source mutations; the shifts to be tested are bounded by the fact that, under the Coxeter transformation, only the projective classes change sign.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Decidability of mutation-acyclicity was first proved by Tang~\cite{Ta}, for all skew-symmetrizable matrices, by bounding the size of a tilted algebra whose relation extension has the given quiver and testing the finitely many rigid candidates for quasitiltedness. Our aim is a short and elementary proof for quivers. Breadth-first search over mutation sequences halts on every mutation-acyclic quiver, so mutation-acyclicity is semi-decidable; the content of decidability is a procedure that recognizes the other quivers. Our procedure, for a connected quiver $B$ of wild type, is:
+
+\begin{enumerate}[label=(\arabic*)]
+\item for each linear order $\sigma$ of the vertices, form the unipotent companion $U=U(B,\sigma)$ and its Coxeter matrix $c=-U^{-1}U^T$, and list the \emph{targets}: the connected wild acyclic quivers $Q$, labelled compatibly with their arrows, with the Coxeter polynomial of $c$ and $\sum_{i<j}b_{ij}^2\le n+\tr c$. There are finitely many;
+\item for each target, list the \emph{normalized frames}: the integer matrices $L$ with $L^TU(Q)L=U$ whose columns are real roots of $Q$, normalized by a Perron functional. Every frame is a Coxeter shift $\Phi^jL$ of exactly one normalized frame, and there are finitely many normalized frames, which can be listed (Theorem~\ref{thm:finite});
+\item test each normalized frame on its whole Coxeter orbit: do the vectors $g\,\Phi^mLe_k$ pass the Speyer--Thomas test for some $m\in\Z$ and sign $g$? Only finitely many $m$ matter, and they are found by iterating $\Phi$ (Proposition~\ref{prop:window}). A passing frame proves mutation-acyclicity (Proposition~\ref{prop:sound}).
+\end{enumerate}
+
+Quivers of finite or affine type are handled by a search inside the box $|b_{ij}|\le2$. Completeness (Theorem~\ref{thm:complete}) is immediate: if $B$ is mutation equivalent to an acyclic $B^0$, the $c$-vectors of a seed with exchange matrix $B$, in their Speyer--Thomas order, form a frame that passes at $m=0$, and the normalized frame in its orbit is listed in step (2).
+
+\emph{Origin of the approach.} The idea of fixing the target, bounding root frames modulo the Coxeter shift instead of acyclic models, and testing the entire shift orbit instead of one prescribed shift was suggested by an AI prover run (log \texttt{prover-logs/prover-logs-26.txt} of the project repository). That suggestion obtained a height functional from Krammer's theorem that the plane of the expanding and contracting eigendirections of a Coxeter element meets the interior of the Tits cone~\cite[Thm.~6.5.14]{Kr}, and located the sign changes along an orbit with the Kannan--Lipton orbit algorithm~\cite{KL}. Here the slice chamber theorem (Theorem~\ref{thm:slice}) supplies the height functional, and the sign stability lemma (Lemma~\ref{lem:stable}) bounds the shifts by direct iteration. The same run pointed out two corrections incorporated below: the constant term in Lemma~\ref{lem:coxeter}(d), and the rejection step in the root test (Lemma~\ref{lem:roottest}). Compared with our earlier procedure through acyclic models of a beacon functional, the present one needs no beacon, no positivity conditions on models, and no $\tau$-shift of seeds.
+
+\emph{Dependencies.} We use as black boxes: the Speyer--Thomas characterization of $c$-vectors and their description by noncrossing exceptional sequences~\cite{ST}; Kac's theorem that real roots are positive or negative~\cite{Kac}; Ringel's theorem on the spectral radius of Coxeter transformations~\cite{Ri94}, with ``indefinite implies wild''~\cite{How,Ri94}. Everything else is proved here. All cited results are also proved in the Lean development without axioms.
+
+\section{Setup}\label{sec:setup}
+
+\subsection{Companions and Coxeter matrices}
+A \emph{quiver} on $n$ vertices is a skew-symmetric $B\in\Z^{n\times n}$, with $b_{ij}$ arrows $i\to j$ when $b_{ij}>0$. Mutation $\mu_k$ is the usual matrix mutation. $B$ is \emph{upper labelled} if $b_{ij}\ge0$ for $i<j$, \emph{acyclic} if some relabelling is upper labelled, and \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. Mutation-acyclicity is invariant under relabelling and splits over connected components, since a mutation at a vertex changes only the entries within its connected component and preserves the components.
+
+For a linear order $\sigma$ (position $a$ holds vertex $\sigma(a)$) the \emph{companion} $U=U(B,\sigma)$ is upper unitriangular with $U_{ab}=-b_{\sigma(a)\sigma(b)}$ for $a<b$. Put $\chi_U(x,y)=x^TUy$, $\ip xy_U=\chi_U(x,y)+\chi_U(y,x)$, $s_v(x)=x-\ip xv_Uv$ for $\ip vv_U=2$, and $c_U=-U^{-1}U^T$.
+
+\begin{lemma}\label{lem:coxeter}
+Let $U$ be upper unitriangular.
+\begin{enumerate}[label=(\alph*)]
+\item $c_U$ is the unique linear map with $\chi_U(x,y)=-\chi_U(y,c_Ux)$ for all $x,y$; it preserves $\chi_U$ and $\ip{\,}{}_U$.
+\item If $w_1,\dots,w_n$ is a basis of $\Z^n$ whose Gram matrix $V=(\chi_U(w_a,w_b))_{a,b}$ is upper unitriangular, then $s_{w_1}\cdots s_{w_n}=c_U$, and the matrix of $c_U$ in the basis $(w_a)$ is $c_V$. In particular $c_U=s_{e_1}\cdots s_{e_n}$.
+\item If $S\in GL_n(\Z)$ and $S^TVS=U$ with $V$ upper unitriangular, then $Sc_U=c_VS$.
+\item The characteristic polynomial of $c_U$ is $\det(tU+U^T)$; it is monic and reciprocal, with constant term $\det U^T=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\chi_U(y,c_Ux)=-y^TUU^{-1}U^Tx=-x^TUy$; uniqueness holds as $\det U=1$; then $\chi_U(c_Ux,c_Uy)=-\chi_U(y,c_Ux)=\chi_U(x,y)$.
+(b) In the coordinates of $(w_a)$ the Gram matrix is $V$. Put $x^{(n)}=x$, $x^{(k-1)}=s_{w_k}x^{(k)}$ and $y=x^{(0)}$. The reflection $s_{w_k}$ changes only coordinate $k$, replacing $z_k$ by $-z_k-\sum_{j\neq k}(V_{kj}+V_{jk})z_j$; when it is applied, the coordinates $j>k$ already have their final values $y_j$ and the coordinates $j<k$ still have their initial values $x_j$. As $V_{kj}=0$ for $j<k$ and $V_{jk}=0$ for $j>k$, this reads $y_k+\sum_{j>k}V_{kj}y_j=-x_k-\sum_{j<k}V_{jk}x_j$, i.e.\ $Vy=-V^Tx$. So $s_{w_1}\cdots s_{w_n}$ has matrix $c_V$ in these coordinates; this matrix satisfies the identity of (a) for the Gram matrix $V$, so the map is $c_U$.
+(c) $c_U=-S^{-1}V^{-1}S^{-T}S^TV^TS=S^{-1}c_VS$.
+(d) $\det(tI-c_U)=\det(U^{-1})\det(tU+U^T)$; and $t^n\det(t^{-1}U+U^T)=\det(U+tU^T)=\det(U^T+tU)$.
+\end{proof}
+
+For an upper labelled acyclic $B^0$ write $U_0=U(B^0,\mathrm{id})$ (the Euler matrix of $kQ_0$ in the basis of simple modules), $\ip{\,}{}_0$ for $\ip{\,}{}_{U_0}$ (the symmetric Cartan form), $s_i=s_{e_i}$, $W=\langle s_1,\dots,s_n\rangle$, $\Dl=W\cdot\{e_1,\dots,e_n\}$ (real roots), $\Dl^+=\Dl\cap\N^n$, and $\Phi=c_{U_0}$.
+
+\begin{theorem}[Kac~\cite{Kac}]\label{thm:kac}
+$\Dl=\Dl^+\sqcup(-\Dl^+)$.
+\end{theorem}
+
+\subsection{\texorpdfstring{$c$}{c}-vectors}
+Seeds are attached to the vertices of the $n$-regular tree, starting from $\binom{B^0}{I}$; the $c$-vectors of a seed $t$ are the columns $c^t_1,\dots,c^t_n$ of the bottom half, $C_t$ the matrix they form.
+
+\begin{theorem}[Speyer--Thomas {\cite[Thm.~1.4]{ST}}]\label{thm:ST}
+Vectors $v_1,\dots,v_n\in\Z^n$ are the $c$-vectors of some seed if and only if: (1) each $v_i\in\Dl$; (2) $\ip{v_i}{v_j}_0\le0$ whenever $v_i,v_j$ are both positive or both negative; (3) the $v_i$ can be ordered with the positive ones first so that the product of the corresponding reflections is $s_1\cdots s_n$.
+\end{theorem}
+
+\begin{theorem}[{Speyer--Thomas \cite[Thms.~1.1, 7.2]{ST}}; \cite{NZ}]\label{thm:NZ}
+Let $t$ be a seed. There is a complete exceptional sequence $(V_1,\dots,V_n)$ in the bounded derived category of $\mathrm{mod}\,kQ_0$ ($Q_0$ the quiver of $B^0$, $k$ algebraically closed), with every $V_a$ in $\mathrm{mod}\,kQ_0$ or in $(\mathrm{mod}\,kQ_0)[-1]$ and $\mathrm{Hom}(V_a,V_b)=0=\mathrm{Hom}(V_a,V_b[-1])$ for $a\neq b$ (\emph{noncrossing}), whose classes in $K_0\cong\Z^n$ (basis of simple modules) are the $c$-vectors of $t$: $[V_a]=c^t_{\ell(a)}$ for a bijection $\ell$. The class $[V_a]$ is positive iff $V_a$ is a module. Moreover $b^t_{\ell(a)\ell(b)}=\chi_0([V_b],[V_a])-\chi_0([V_a],[V_b])$ for all $a,b$; equivalently $B^t=C_t^TB^0C_t$.
+\end{theorem}
+
+Here $\chi_0$ is the Euler form $\sum_i(-1)^i\dim\mathrm{Hom}(X,Y[i])$ of $kQ_0$, whose Gram matrix in the basis of simples is $U_0$; exceptionality means $\chi_0([V_a],[V_a])=1$ and $\mathrm{Hom}(V_b,V_a[i])=0$ for $a<b$ and all $i$. The order $\sigma_t:=\ell$ is the \emph{seed order} of $t$.
+
+\begin{lemma}[transport at seed orders]\label{lem:transport}
+Let $t$ be a seed, $\sigma=\sigma_t$, $w_a=c^t_{\sigma(a)}=[V_a]$ and $L=(w_1\cdots w_n)$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $L^TU_0L=U(B^t,\sigma)$; hence $L\in GL_n(\Z)$, $s_{w_1}\cdots s_{w_n}=\Phi$ and $\Phi L=Lc_{U(B^t,\sigma)}$;
+\item $\StOk\big(U(B^t,\sigma),\sgn w\big)$, where $\sgn w_a=\pm1$ is the sign of the real root $w_a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The diagonal entries are $\chi_0(w_a,w_a)=1$, and $\chi_0(w_a,w_b)=0$ for $a>b$ by exceptionality. For $a<b$, Theorem~\ref{thm:NZ} gives $b^t_{\sigma(a)\sigma(b)}=-\chi_0(w_a,w_b)$, i.e.\ $\chi_0(w_a,w_b)=U(B^t,\sigma)_{ab}$. Taking determinants, $\det(L)^2=1$. The rest is Lemma~\ref{lem:coxeter}(b),(c).
+(b) Let $a<b$. If $V_a,V_b$ are both modules or both shifted modules, $\chi_0(V_a,V_b)=\dim\mathrm{Hom}(V_a,V_b)-\dim\mathrm{Hom}(V_a,V_b[1])=-\dim\mathrm{Hom}(V_a,V_b[1])\le0$ by noncrossing (hereditary: no higher terms). If $V_a=M[-1]$ and $V_b=N$ with modules $M,N$, then $\chi_0(V_a,V_b)=-\dim\mathrm{Hom}(M,N)+\dim\mathrm{Ext}^1(M,N)$, and both terms vanish by noncrossing ($\mathrm{Hom}(V_a,V_b[-1])=\mathrm{Hom}(M,N)$, $\mathrm{Hom}(V_a,V_b)=\mathrm{Ext}^1(M,N)$). By (a) these are the entries $U(B^t,\sigma)_{ab}$.
+\end{proof}
+
+\begin{definition}[certificate]\label{def:cert}
+A \emph{certificate} for a quiver $B$ is a triple $(B^0,r,\sigma)$: an upper labelled acyclic $B^0$, vectors $r_1,\dots,r_n\in\Dl$ satisfying (2) of Theorem~\ref{thm:ST}, with no $a<b$ such that $r_a$ is negative and $r_b$ positive, with $s_{r_1}\cdots s_{r_n}=s_1\cdots s_n$, and with $b_{\sigma(a)\sigma(b)}=r_a^TB^0r_b$ for all $a,b$.
+\end{definition}
+
+\begin{proposition}\label{prop:cert}
+If $B$ has a certificate $(B^0,r,\sigma)$, then $B$ is mutation equivalent to $B^0$; in particular $B$ is mutation-acyclic.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:ST} there are a seed $t$ and a bijection $\ell$ with $c^t_{\ell(a)}=r_a$, and by Theorem~\ref{thm:NZ} $b^t_{\ell(a)\ell(b)}=r_a^TB^0r_b=b_{\sigma(a)\sigma(b)}$. So $B^t$ is a relabelling of $B$.
+\end{proof}
+
+For an upper unitriangular $U$ and signs $\varepsilon\in\{\pm1\}^n$, write $\StOk(U,\varepsilon)$ if for all $a<b$: $U_{ab}\le0$ when $\varepsilon_a=\varepsilon_b$, and $U_{ab}=0$ when $\varepsilon_a=-1,\varepsilon_b=+1$.
+
+\begin{lemma}[shifted certificates]\label{lem:shift}
+Let $U=U(B,\sigma)$, let $N\ge0$ be integral strictly upper triangular with quiver $B^0$ (so $b^0_{ab}=N_{ab}$ for $a<b$ and $U_0=1-N$), and let $S\in GL_n(\Z)$ with $S^T(1-N)S=U$. Let $m\in\Z$, $g=\pm1$, and $r_k=g\,Sc_U^me_k$. If every $r_k\in\Dl$ and $\StOk(U,\sgn r)$, then a reordering of $(B^0,r,\sigma)$ is a certificate for $B$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:coxeter}, $Sc_U=\Phi S$ and $c_U$ preserves $\chi_U$, so $\chi_0(r_a,r_b)=\chi_U(c^m_Ue_a,c^m_Ue_b)=U_{ab}$. For same-sign $a<b$, $\ip{r_a}{r_b}_0=U_{ab}+U_{ba}=U_{ab}\le0$. Transporting reflections along $S$, $s_{r_1}\cdots s_{r_n}=S c_U^m(s_{e_1}\cdots s_{e_n})c_U^{-m}S^{-1}=Sc_US^{-1}=\Phi$. Moving the positive $r_b$ in front of the negative $r_a$ ($a<b$) only swaps reflections with $U_{ab}=0$, hence $\ip{r_a}{r_b}_0=0$ and commuting reflections. Finally $r_a^TB^0r_b=\chi_0(r_b,r_a)-\chi_0(r_a,r_b)=U_{ba}-U_{ab}=b_{\sigma(a)\sigma(b)}$.
+\end{proof}
+
+\section{Perron data and slice chambers}\label{sec:slice}
+
+\begin{theorem}[Ringel~\cite{Ri94}]\label{thm:ringel}
+For a connected wild acyclic quiver, the Coxeter matrix $\Phi$ has a simple real eigenvalue $\rho>1$ with $|\mu|<\rho$ for all other eigenvalues $\mu$, and right eigenvectors $y^\pm$ for $\rho^{\pm1}$ with all entries positive.
+\end{theorem}
+
+Throughout this section $B^0$ is connected, wild and upper labelled; $U_0=1-N^0$ with $N^0_{kl}=b^0_{kl}$ for $k<l$; $(\rho,y^\pm)$ are the spectral data of $\Phi=c_{U_0}$ (Theorem~\ref{thm:ringel}), $\Phi y^\pm=\rho^{\pm1}y^\pm$, $y^\pm>0$. As $U_0^{-1}=\sum_{r\ge0}(N^0)^r$, it is entrywise nonnegative and upper unitriangular.
+
+\subsection{Perron functionals}
+Put $\ell^+=\chi_0(y^-,-)$, $\ell^-=\chi_0(y^+,-)$, $p=-\ell^+$, $q=-\ell^-$ (the \emph{Perron functionals}), $\varphi_u=u\,q-p$ for $u>0$, $\theta_i=y^-_i/y^+_i$, and $P_i=U_0^{-T}e_i$, so that $\chi_0(P_i,x)=x_i$. The classes $\Phi^jP_i$ ($j\in\Z$, $1\le i\le n$) are the \emph{transjective classes}.
+
+\begin{lemma}\label{lem:perron}
+\begin{enumerate}[label=(\alph*)]
+\item $\chi_0(y,x)=-\chi_0(x,\Phi y)$ for all $x,y$; $\ell^\pm$ are left eigenvectors of $\Phi$ for $\rho^{\pm1}$, i.e.\ $p(\Phi x)=\rho\,p(x)$ and $q(\Phi x)=\rho^{-1}q(x)$.
+\item $p(\Phi^jP_i)=\rho^{j-1}y^-_i>0$ and $q(\Phi^jP_i)=\rho^{1-j}y^+_i>0$. Hence $t(x):=p(x)/q(x)$ satisfies $t(\Phi x)=\rho^2t(x)$ and $t_{j,i}:=t(\Phi^jP_i)=\rho^{2j-2}\theta_i$.
+\item With $I_k:=-\Phi P_k=U_0^{-1}e_k$: $\ e_k=P_k-\sum_lN^0_{kl}P_l\ $ and $\ e_k=I_k-\sum_lN^0_{lk}I_l$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\chi_0(x,\Phi y)=x^TU_0\Phi y=-x^TU_0^Ty=-\chi_0(y,x)$; and $\ell^+(\Phi x)=\chi_0(y^-,\Phi x)=\chi_0(\Phi^{-1}y^-,x)=\rho\,\ell^+(x)$ by Lemma~\ref{lem:coxeter}(a), similarly for $\ell^-$. (b) By (a), $\ell^+(P_i)=\chi_0(y^-,P_i)=-\chi_0(P_i,\Phi y^-)=-\rho^{-1}y^-_i$ and $\ell^-(P_i)=-\rho y^+_i$; then use (a) again. (c) $I_k=U_0^{-1}U_0^TU_0^{-T}e_k$. Applying $U_0^T$ to the first identity gives $U_0^Te_k=e_k-\sum_lN^0_{kl}e_l$ (row $k$ of $U_0$), and applying $U_0$ to the second gives $U_0e_k=e_k-\sum_lN^0_{lk}e_l$ (column $k$).
+\end{proof}
+
+\subsection{The arrow inequality}
+
+\begin{theorem}[arrow inequality]\label{thm:arrow}
+For every arrow $k\to l$ of $B^0$: $\theta_k<\theta_l<\rho^2\theta_k$. Equivalently, $t_{j,k}<t_{j,l}<t_{j+1,k}$ for all $j\in\Z$.
+\end{theorem}
+
+\begin{proof}
+Write $a=y^+$, $c=y^-$, $H=\rho N^0+(N^0)^T$ and $g(k,l)=c_kH_{kl}a_l\ge0$. Written out, the eigen-equations $U_0\Phi y^\pm=-U_0^Ty^\pm$ read $(1+\rho)a_k=\sum_jN^0_{jk}a_j+\rho\sum_jN^0_{kj}a_j$ and $(1+\rho^{-1})c_k=\sum_jN^0_{jk}c_j+\rho^{-1}\sum_jN^0_{kj}c_j$; multiplying by $c_k$, resp.\ by $\rho a_k$, they give $\sum_lg(l,i)=\sum_lg(i,l)=(1+\rho)a_ic_i$. For an arrow $k\to l$ of multiplicity $b$, $g(k,l)=\rho bc_ka_l$ and $g(l,k)=bc_la_k$, so $g(k,l)g(l,k)=\rho b^2a_kc_ka_lc_l$, and the claim says $g(l,k)<\rho\, g(k,l)$ and $g(k,l)<\rho\, g(l,k)$. Let $T$ be the maximum of $g(j,i)/g(i,j)$ over ordered pairs with $b^0_{ij}\ne0$, attained at $(i,j)$ with multiplicity $b$, and suppose $T\ge\rho$. At $i$ the ratio $T>1$ is maximal, so conservation gives $g(i,j)+g(j,i)\le(1+\rho)a_ic_i$, with equality only if every other edge at $i$ has ratio $1/T$; likewise at $j$. Multiplying, $(1+T)^2g(i,j)^2\le(1+\rho)^2a_ic_ia_jc_j$, and with $Tg(i,j)^2=\rho b^2a_ic_ia_jc_j$ this gives $(1+T)^2\rho b^2\le T(1+\rho)^2$. As $(1+T)^2/T$ increases for $T\ge1$ and $b\ge1$, this forces $T=\rho$, $b=1$ and equality throughout: $a_ic_i=a_jc_j$ and every edge at $i$ and $j$ is extremal. By connectivity every edge is extremal with $b=1$ and $G:=a_kc_k$ is constant; then each $g(k,l)\in\{G,\rho G\}$, and the two conservation laws at $k$ force exactly one term of each kind, so every vertex has exactly two neighbours, each joined by a single edge, and the underlying graph is a cycle. Its Cartan form $\ip xx_0=\sum_{\text{edges }\{i,j\}}(x_i-x_j)^2$ is positive semidefinite, so all eigenvalues of $\Phi$ have modulus $1$ (Lemma~\ref{lem:psdcox}), contradicting wildness. The second formulation follows from Lemma~\ref{lem:perron}(b).
+\end{proof}
+
+\subsection{Exceptional bases and rotations}
+
+\begin{definition}
+Let $Q$ be an upper labelled acyclic quiver on $\{1,\dots,n\}$. A basis $\Gamma=(\gamma_1,\dots,\gamma_n)$ of $\Z^n$ is \emph{exceptional of type $Q$} if $\big(\chi_0(\gamma_a,\gamma_b)\big)_{a,b}=U(Q,\mathrm{id})$. Its \emph{projective classes} $\pi_1,\dots,\pi_n$ form the basis with $\chi_0(\pi_a,\gamma_b)=\delta_{ab}$. We write $\theta_\Gamma:\Z^n\to\Z^n$ for the coordinate map in the basis $\Gamma$.
+\end{definition}
+
+The standard basis is exceptional of type $B^0$ with projective classes $P_1,\dots,P_n$. If $\Gamma$ is exceptional of type $Q$ and $\tau$ is another linear order in which $Q$ is upper labelled, then $(\gamma_{\tau(a)})_a$ is exceptional of type $Q$ relabelled by $\tau$: entries between vertices that change their relative order vanish in both directions. In particular a sink of $Q$ may be moved to the last position and a source to the first.
+
+\begin{lemma}[rotation]\label{lem:rotation}
+Let $\Gamma$ be exceptional of type $Q$ with projective classes $\pi_a$; then $n$ is a sink and $\pi_n=\gamma_n$. The basis
+\[
+\Gamma'=\big(-\gamma_n,\ s_{\gamma_n}\gamma_1,\ \dots,\ s_{\gamma_n}\gamma_{n-1}\big)
+\]
+is exceptional of type $\mu_n(Q)$ relabelled by $(n,1,\dots,n-1)$, with projective classes $(\Phi^{-1}\pi_n,\pi_1,\dots,\pi_{n-1})$. Symmetrically, $1$ is a source, and $\big(s_{\gamma_1}\gamma_2,\dots,s_{\gamma_1}\gamma_n,-\gamma_1\big)$ is exceptional of type $\mu_1(Q)$ relabelled by $(2,\dots,n,1)$, with projective classes $(\pi_2,\dots,\pi_n,\Phi\pi_1)$.
+\end{lemma}
+
+\begin{proof}
+Write $U=U(Q,\mathrm{id})$. Row $n$ of $U$ is $e_n^T$, so $\chi_0(\gamma_n,\gamma_b)=\delta_{nb}$ and $\pi_n=\gamma_n$. For $i<n$, $\ip{\gamma_i}{\gamma_n}_0=U_{in}$, so $s_{\gamma_n}\gamma_i=\gamma_i-U_{in}\gamma_n$. For $i,j<n$:
+$\chi_0(s\gamma_i,s\gamma_j)=U_{ij}-U_{jn}U_{in}-U_{in}\cdot0+U_{in}U_{jn}=U_{ij}$; $\chi_0(-\gamma_n,s\gamma_i)=-(0-U_{in})=U_{in}$; $\chi_0(s\gamma_i,-\gamma_n)=-(U_{in}-U_{in})=0$. So the new Gram matrix is upper unitriangular, with the old entries among $\{1,\dots,n-1\}$ and the entries $U_{in}=-b_{in}$ moved to the row of $n$: this is $U(\mu_n(Q))$ in the order $(n,1,\dots,n-1)$, as mutation at the sink $n$ only reverses the arrows at $n$. For the projective classes, $\chi_0(\pi_i,s\gamma_j)=\delta_{ij}$ and $\chi_0(\pi_i,-\gamma_n)=0$ for $i,j<n$; and by Lemma~\ref{lem:perron}(a), $\chi_0(\Phi^{-1}\pi_n,x)=-\chi_0(x,\pi_n)=-\chi_0(x,\gamma_n)$, which is $-(U_{jn}-U_{jn})=0$ for $x=s\gamma_j$ and $1$ for $x=-\gamma_n$. The second statement is proved in the same way (or by inverting the first).
+\end{proof}
+
+\begin{lemma}\label{lem:rootcoords}
+Let $\Gamma$ be obtained from the standard basis by rotations and reorderings, exceptional of type $Q$. Then $\theta_\Gamma\Phi\theta_\Gamma^{-1}=c_{U(Q)}$, $\theta_\Gamma(\Dl)=\Dl(Q)$ (the real roots of $Q$), and each $\pi_a$ is a transjective class.
+\end{lemma}
+
+\begin{proof}
+The first claim is Lemma~\ref{lem:coxeter}(c). The coordinate map $\theta_\Gamma$ carries $\ip{\,}{}_0$ to the Cartan form of $Q$, hence $s_\gamma$ ($\gamma\in\Gamma$) to the simple reflections of $Q$. Each step replaces vectors by $\pm s_\gamma\gamma'$ with $\gamma,\gamma'$ in the current basis, and $s_{\pm s_\gamma\gamma'}=s_\gamma s_{\gamma'}s_\gamma$; so by induction every $\gamma\in\Gamma$ is a real root, the reflections $s_\gamma$ ($\gamma\in\Gamma$) generate $W$, and $e_i\in W\cdot\Gamma$ (reverse the steps). Hence $\Dl=W\cdot\Gamma$ and $\theta_\Gamma(\Dl)=W(Q)\cdot\{e_a\}=\Dl(Q)$. The last claim follows from Lemma~\ref{lem:rotation} by induction.
+\end{proof}
+
+\subsection{Sections}
+A function $\kappa:\{1,\dots,n\}\to\Z$ is \emph{admissible} if $\kappa_l-\kappa_k\in\{-1,0\}$ for every arrow $k\to l$ of $B^0$. Let $Q_\kappa$ be the quiver with the same edges and multiplicities as $B^0$, where an arrow $k\to l$ of $B^0$ is kept as $k\to l$ if $\kappa_l=\kappa_k$ and reversed to $l\to k$ if $\kappa_l=\kappa_k-1$. Then $Q_\kappa$ is acyclic: $f(v)=n\kappa_v+v$ increases along every arrow (for $l\to k$ with $k<l$: $n\kappa_l+l<n(\kappa_l+1)+k$). $Q_1=B^0$.
+
+\begin{lemma}\label{lem:sections}
+For every admissible $\kappa$ there is a basis $\Gamma^\kappa$, obtained from the standard basis by rotations and reorderings, exceptional of type $Q_\kappa$ (in a topological order), whose projective class at vertex $i$ is $\Phi^{\kappa_i-1}P_i$.
+\end{lemma}
+
+\begin{proof}
+Induction on $\sum_i|\kappa_i-1|$; for $\kappa\equiv1$ take the standard basis. Otherwise suppose some $\kappa_i>1$ (the case $\kappa_i<1$ is symmetric, with sources and raising $\kappa$). Let $d=\max\kappa$ and $J=\{v:\kappa_v=d\}$. If $B^0$ has an arrow $i\to j$ with $i\in J$, $j\notin J$, then $\kappa_j=d-1$ and $Q_\kappa$ has the arrow $j\to i$; an arrow $j\to i$ of $B^0$ with $j\notin J$, $i\in J$ would force $\kappa_i\le\kappa_j<d$. So all edges between $J$ and its complement point into $J$ in $Q_\kappa$, and a sink $v$ of the full subquiver on $J$ is a sink of $Q_\kappa$. Let $\kappa'$ agree with $\kappa$ except $\kappa'_v=d-1$; it is admissible, and $Q_{\kappa'}=\mu_v(Q_\kappa)$ (all arrows at $v$ reversed). Apply the induction hypothesis to $\kappa'$, then move the source $v$ of $Q_{\kappa'}$ to the front and apply the inverse rotation of Lemma~\ref{lem:rotation}: it produces a basis of type $\mu_v(Q_{\kappa'})=Q_\kappa$ whose projective class at $v$ is $\Phi\cdot\Phi^{\kappa'_v-1}P_v=\Phi^{\kappa_v-1}P_v$, the others unchanged.
+\end{proof}
+
+\subsection{The window lemma}
+
+\begin{lemma}[positivity on a section]\label{lem:secpos}
+Let $\Gamma$ be as in Lemma~\ref{lem:rootcoords}, of connected type $Q$ with $n\ge2$ and projective classes $\pi_a$, and assume $t(\pi_a)<t(\pi_b)$ for every arrow $a\to b$ of $Q$. If $u>0$ satisfies $t(\pi_a)<u<t(\Phi\pi_a)$ for all $a$, then $\varphi_u(\gamma_a)>0$ for all $a$.
+\end{lemma}
+
+\begin{proof}
+Write $U(Q)=1-N^Q$. Applying Lemma~\ref{lem:perron}(c) to $Q$ in the coordinates $\theta_\Gamma$ (Lemma~\ref{lem:rootcoords}) gives $\gamma_a=\pi_a-\sum_bN^Q_{ab}\pi_b$ and $\gamma_a=\iota_a-\sum_bN^Q_{ba}\iota_b$ with $\iota_a=-\Phi\pi_a$. By Lemma~\ref{lem:perron}(b) and Lemma~\ref{lem:rootcoords}, $q(\pi_b)>0$, and $\varphi_u(\pi_b)=q(\pi_b)\,(u-t(\pi_b))$, $\varphi_u(\iota_b)=q(\Phi\pi_b)\,(t(\Phi\pi_b)-u)$. The function $f(u)=\varphi_u(\gamma_a)$ is affine. At $u=t(\pi_a)$ the first identity gives $f=\sum_bN^Q_{ab}\,q(\pi_b)\,(t(\pi_b)-t(\pi_a))\ge0$, and at $u=t(\Phi\pi_a)$ the second gives $f=\sum_bN^Q_{ba}\,q(\Phi\pi_b)\,\rho^2(t(\pi_a)-t(\pi_b))\ge0$, by the hypothesis on arrows. Since $a$ has a neighbour, one of these sums has a positive term. As $t(\pi_a)<t(\Phi\pi_a)=\rho^2t(\pi_a)$, $f>0$ on the open interval between them.
+\end{proof}
+
+\subsection{Slice chambers}
+
+\begin{theorem}[every axis chamber is a slice chamber]\label{thm:slice}
+Let $u>0$ with $u\ne t_{j,i}$ for all $j,i$. Let $\kappa_i$ be the least $j$ with $t_{j,i}>u$, and $\Gamma=\Gamma^\kappa$ (Lemma~\ref{lem:sections}). Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\varphi_u(\gamma_a)>0$ for all $a$;
+\item every real root $x$ has $\varphi_u(x)\ne0$, and $\varphi_u(x)>0$ iff $\theta_\Gamma(x)\ge0$;
+\item $\Gamma$ is exceptional of type $Q_\kappa$, a connected acyclic quiver obtained from $B^0$ by mutations at sinks and sources; and $\theta_\Gamma(\Dl)=\Dl(Q_\kappa)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:arrow}, for an arrow $k\to l$ of $B^0$, $t_{\kappa_k,l}>t_{\kappa_k,k}>u$ and $t_{\kappa_k-2,l}<t_{\kappa_k-1,k}<u$, so $\kappa_l\in\{\kappa_k-1,\kappa_k\}$: $\kappa$ is admissible. The projective classes $\pi_i=\Phi^{\kappa_i-1}P_i$ satisfy $t(\pi_i)=t_{\kappa_i-1,i}<u<t_{\kappa_i,i}=t(\Phi\pi_i)$. For the arrows of $Q_\kappa$: an arrow $k\to l$ with $\kappa_l=\kappa_k$ has $t(\pi_k)=t_{\kappa_k-1,k}<t_{\kappa_k-1,l}=t(\pi_l)$, and an arrow $l\to k$ (from $k\to l$ in $B^0$ with $\kappa_l=\kappa_k-1$) has $t(\pi_l)=t_{\kappa_k-2,l}<t_{\kappa_k-1,k}=t(\pi_k)$, both by Theorem~\ref{thm:arrow}. $Q_\kappa$ has the underlying graph of $B^0$, so it is connected, and $n\ge2$ as $B^0$ is wild. Lemma~\ref{lem:secpos} gives (a). (c) is Lemma~\ref{lem:sections} and Lemma~\ref{lem:rootcoords}, mutation at a sink or source being the reversal of its arrows. For (b): $\theta_\Gamma(x)\in\Dl(Q_\kappa)$ is positive or negative by Theorem~\ref{thm:kac}, so $x$ is $\pm$ a nonzero nonnegative combination of $\Gamma$, and (a) gives the sign of $\varphi_u(x)$.
+\end{proof}
+
+
+\subsection{Consequences: heights, Perron signs, sign stability}
+
+\begin{lemma}[root test]\label{lem:roottest}
+Let $Q$ be an acyclic quiver with Cartan form $\ip{\,}{}_Q$ and simple reflections $s_i$. For $v\in\Z^n$ run the following loop: while $v$ is not a unit vector, reject if $v\notin\N^n$; otherwise choose $i$ with $\ip{v}{e_i}_Q>0$ (reject if there is none) and replace $v$ by $s_iv$. The loop halts after at most $\sum_i|v_i|$ steps, and $v$ is a real root of $Q$ iff the loop started at $v$ or at $-v$ ends at a unit vector.
+\end{lemma}
+
+\begin{proof}
+While $v\in\N^n$, a step lowers the coordinate sum by $\ip{v}{e_i}_Q\ge1$, which gives the bound. If the loop ends at a unit vector, $\pm v$ is a $W$-image of it. Conversely let $v\in\Dl^+$ be not a unit vector. Since $2=\ip vv_Q=\sum_iv_i\ip{v}{e_i}_Q$, some $\ip{v}{e_i}_Q>0$. The vector $s_iv$ differs from $v$ only in coordinate $i$, and $v$ has a positive coordinate $j\neq i$ (otherwise $v=v_ie_i$ and $2v_i^2=2$), so $s_iv$ is not negative, hence positive by Theorem~\ref{thm:kac}. So from a positive root the loop never rejects, whichever $i$ are chosen, and it ends at a unit vector. Real roots are positive or negative (Theorem~\ref{thm:kac}), so one of $\pm v$ is in $\Dl^+$.
+\end{proof}
+
+\begin{corollary}[roots of bounded height]\label{cor:height}
+Let $u>0$ with $u\neq t_{j,i}$ for all $j,i$, let $\Gamma$ and $Q_\kappa$ be as in Theorem~\ref{thm:slice}, and $h=\min_a\varphi_u(\gamma_a)>0$. Every real root $x$ is $\pm\sum_az_a\gamma_a$ with $z\in\N^n\setminus\{0\}$, and $|\varphi_u(x)|=\sum_az_a\varphi_u(\gamma_a)\ge h\sum_az_a$. In particular $|\varphi_u(x)|\ge h$ on $\Dl$, and the real roots with $|\varphi_u(x)|\le H$ are among the vectors $\pm\theta_\Gamma^{-1}(z)$ with $z\in\N^n$, $\sum_az_a\le H/h$ and $z\in\Dl(Q_\kappa)$; this finite list can be computed with Lemma~\ref{lem:roottest}.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:slice}(c), $\theta_\Gamma(x)\in\Dl(Q_\kappa)$, which is $\pm z$ with $z\in\N^n\setminus\{0\}$ by Theorem~\ref{thm:kac}; apply Theorem~\ref{thm:slice}(a). Conversely every $z\in\Dl(Q_\kappa)$ gives $\theta_\Gamma^{-1}(z)\in\Dl$.
+\end{proof}
+
+\begin{lemma}[Perron signs]\label{lem:psigns}
+\begin{enumerate}[label=(\alph*)]
+\item $\ell^+(y^+)>0$, and $\chi_0(y^+,y^-)=-\rho\,\ell^+(y^+)<0$.
+\item $\ell^+(x)\ne0$ and $\ell^-(x)\ne0$ for every $x\in\Dl$.
+\item Let $x\in\R^n$. If $\ell^+(x)\neq0$, then for all large $m$ every entry of $\Phi^mx$ is nonzero with the sign of $\ell^+(x)$. If $\ell^-(x)\ne0$, then for all large $m$ every entry of $\Phi^{-m}x$ is nonzero with the sign of $q(x)=-\ell^-(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $a=y^+$, $c=y^-$. The eigen-equation $-U_0^Ta=\rho U_0a$ reads $(1+\rho)a=(\rho N^0+(N^0)^T)a$; pairing it with $c$ gives $(1+\rho)c^Ta=\rho\,c^TN^0a+a^TN^0c$. Hence
+\[
+\ell^+(y^+)=c^T(1-N^0)a=\frac{a^TN^0c-c^TN^0a}{1+\rho}=\frac1{1+\rho}\sum_{k<l}b^0_{kl}\,a_ka_l\,(\theta_l-\theta_k),
+\]
+and each term with $b^0_{kl}\ne0$, an arrow $k\to l$, is positive by Theorem~\ref{thm:arrow}. There is an arrow, as $B^0$ is connected and $n\ge2$. By Lemma~\ref{lem:perron}(a), $\chi_0(y^+,y^-)=-\chi_0(y^-,\Phi y^+)=-\rho\,\chi_0(y^-,y^+)=-\rho\,\ell^+(y^+)$.
+
+(b) Choose $u>0$ with $u\ne t_{j,i}$ for all $j,i$ (they are countably many) and let $h$ be as in Corollary~\ref{cor:height}. For $x\in\Dl$ and $m\in\Z$, $\Phi^mx\in\Dl$, so by Lemma~\ref{lem:perron}(a), $|u\rho^{-m}q(x)-\rho^mp(x)|=|\varphi_u(\Phi^mx)|\ge h$. If $p(x)=0$, the left side tends to $0$ as $m\to\infty$; if $q(x)=0$, as $m\to-\infty$. So $\ell^+(x)=-p(x)\ne0$ and $\ell^-(x)=-q(x)\ne0$.
+
+(c) By Theorem~\ref{thm:ringel}, $\rho$ is a simple eigenvalue of $\Phi$ and the others have modulus $<\rho$. Write $x=\alpha y^++v$ with $v$ in the sum $V$ of the other generalized eigenspaces, so $\rho^{-m}\Phi^mv\to0$. The left eigenvector $\ell^+$ vanishes on $V$ (if $(\Phi-\mu)^rv=0$ then $(\rho-\mu)^r\ell^+(v)=0$), so $\alpha=\ell^+(x)/\ell^+(y^+)$ and $\rho^{-m}\Phi^mx\to(\ell^+(x)/\ell^+(y^+))\,y^+$. As $y^+>0$, (a) gives the first claim. The characteristic polynomial of $\Phi$ is reciprocal (Lemma~\ref{lem:coxeter}(d)), so $\Phi^{-1}$ has the same eigenvalues with the same multiplicities; $\rho$ is simple and strictly dominant for $\Phi^{-1}$, with right eigenvector $y^-$ and left eigenvector $\ell^-$ (Lemma~\ref{lem:perron}(a)). The same argument gives $\rho^{-m}\Phi^{-m}x\to(\ell^-(x)/\ell^-(y^-))\,y^-$, and $\ell^-(y^-)=\chi_0(y^+,y^-)<0$ by (a).
+\end{proof}
+
+\begin{lemma}[inversion sets]\label{lem:inv}
+Let $P_i=U_0^{-T}e_i$ and $I_i=U_0^{-1}e_i=-\Phi P_i$ (Lemma~\ref{lem:perron}). For $\beta\in\Dl^+$: $\Phi^{-1}\beta\in-\Dl^+$ iff $\beta=I_m$ for some $m$; and $\Phi\beta\in-\Dl^+$ iff $\beta=P_m$ for some $m$. Moreover $I_m,P_m\in\Dl^+$.
+\end{lemma}
+
+\begin{proof}
+If $\beta\in\Dl^+\setminus\{e_i\}$, then $\beta$ is not a multiple of $e_i$ (as $\ip\beta\beta_0=2$), so $\beta_j>0$ for some $j\ne i$; then $(s_i\beta)_j=\beta_j>0$ and $s_i\beta\in\Dl^+$ by Theorem~\ref{thm:kac}. Now $\Phi^{-1}=s_n\cdots s_1$ (Lemma~\ref{lem:coxeter}(b)). If $\beta\in\Dl^+$ and $\Phi^{-1}\beta\notin\Dl^+$, let $m$ be the first index with $s_m\cdots s_1\beta\notin\Dl^+$; then $s_{m-1}\cdots s_1\beta=e_m$, i.e.\ $\beta=s_1\cdots s_{m-1}e_m$. This equals $I_m$: let $v=I_m$, which is $\ge0$ with $v_m=1$ and $v_j=0$ for $j>m$, and let $v^{(k)}$ keep the coordinates $\ge k$ of $v$, so $v^{(m)}=e_m$, $v^{(1)}=v$. For $k<m$, $v^{(k+1)}$ is supported on $\{k+1,\dots,m\}$, so, as $U_0$ is upper triangular and $(U_0v)_k=0$,
+\[
+\ip{v^{(k+1)}}{e_k}_0=(U_0v^{(k+1)})_k+(U_0^Tv^{(k+1)})_k=\textstyle\sum_{i>k}(U_0)_{ki}v_i=-v_k ,
+\]
+i.e.\ $s_kv^{(k+1)}=v^{(k)}$. Hence $I_m=s_1\cdots s_{m-1}e_m\in\Dl^+$. Conversely $\Phi^{-1}I_m=-P_m$, and $P_m=U_0^{-T}e_m\ge0$ is nonzero, so $\Phi^{-1}I_m\in-\Dl^+$ and $P_m\in\Dl^+$. For the second statement: if $\beta\in\Dl^+$ and $\Phi\beta=-\beta'$ with $\beta'\in\Dl^+$, then $\Phi^{-1}\beta'=-\beta\in-\Dl^+$, so $\beta'=I_m$ and $\beta=-\Phi^{-1}I_m=P_m$; and $\Phi P_m=-I_m\in-\Dl^+$.
+\end{proof}
+
+\begin{lemma}[sign stability]\label{lem:stable}
+Let $x\in\Dl$ with sign $\varepsilon=\pm1$ (Theorem~\ref{thm:kac}).
+\begin{enumerate}[label=(\alph*)]
+\item If $\varepsilon\,p(x)<0$, then $\Phi x$ has sign $\varepsilon$ and $\varepsilon\,p(\Phi x)<0$.
+\item If $\varepsilon\,q(x)>0$, then $\Phi^{-1}x$ has sign $\varepsilon$ and $\varepsilon\,q(\Phi^{-1}x)>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Replacing $x$ by $-x$ we may assume $\varepsilon=1$. (a) If $\Phi x$ were negative, then $x=P_m$ for some $m$ by Lemma~\ref{lem:inv}; but $p(P_m)=\rho^{-1}y^-_m>0$ (Lemma~\ref{lem:perron}(b) with $j=0$). So $\Phi x\in\Dl^+$, and $p(\Phi x)=\rho\,p(x)<0$. (b) If $\Phi^{-1}x$ were negative, then $x=I_m=-\Phi P_m$; but $q(I_m)=-q(\Phi P_m)=-y^+_m<0$ (Lemma~\ref{lem:perron}(b) with $j=1$). So $\Phi^{-1}x\in\Dl^+$, and $q(\Phi^{-1}x)=\rho\,q(x)>0$.
+\end{proof}
+
+\section{Frames modulo the Coxeter shift}\label{sec:frames}
+
+Fix a quiver $B$ on $n$ vertices and a linear order $\sigma$; put $U=U(B,\sigma)$ and $c=c_U$.
+
+\begin{definition}[targets and frames]\label{def:frame}
+A \emph{target} for $(B,\sigma)$ is an upper labelled, connected, wild quiver $Q$ with $\det(tU(Q)+U(Q)^T)=\det(tU+U^T)$ and $\sum_{i<j}(b^Q_{ij})^2\le n+\tr c$. A \emph{frame} of $(U,Q)$ is a matrix $L\in\Z^{n\times n}$ with $L^TU(Q)L=U$ whose columns $Le_k$ are real roots of $Q$.
+\end{definition}
+
+In this section and the next, $Q$ is upper labelled, connected and wild, $V=U(Q)$, and we use Section~\ref{sec:slice} with $B^0=Q$: $\Phi=c_V$, $\Dl=\Dl(Q)$, $\chi_V$, $y^\pm$, $\ell^\pm$, $p$, $q$, $\varphi_u$, $P_i$, $t_{j,i}$. The Perron vectors $y^\pm$ are fixed once for each $Q$.
+
+\begin{lemma}\label{lem:frame}
+Let $L$ be a frame of $(U,Q)$.
+\begin{enumerate}[label=(\alph*)]
+\item $L\in GL_n(\Z)$ and $\Phi L=Lc$.
+\item $\Phi^jL$ is a frame of $(U,Q)$ for every $j\in\Z$.
+\item The Coxeter polynomials of $c$ and $\Phi$ agree, and $\sum_{i<j}(b^Q_{ij})^2\le n+\tr c$. So $Q$ is a target for $(B,\sigma)$.
+\item There are finitely many targets for $(B,\sigma)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\det(L)^2=1$ by taking determinants, and $\Phi L=Lc$ is Lemma~\ref{lem:coxeter}(c). (b) $\Phi$ preserves $\chi_V$ (Lemma~\ref{lem:coxeter}(a)), so $(\Phi^jL)^TV\Phi^jL=L^TVL$; and $\Phi=s_1\cdots s_n$ lies in the Weyl group (Lemma~\ref{lem:coxeter}(b)), so $\Phi^j$ maps $\Dl$ to $\Dl$. (c) By (a), $c=L^{-1}\Phi L$, so the characteristic polynomials and traces agree. Write $V=1-N$; then $V^{-1}=\sum_{r\ge0}N^r\ge1+N$ entrywise, and
+\[
+\tr\Phi=-\tr\big(V^{-1}(1-N^T)\big)=-n+\sum_{i<j}(V^{-1})_{ij}N_{ij}\ge-n+\sum_{i<j}N_{ij}^2 .
+\]
+(d) The entries of a target are bounded by $(n+\tr c)^{1/2}$.
+\end{proof}
+
+\subsection{Normalization}
+If $Q$ is a target, the Coxeter polynomials of $c$ and $\Phi$ agree, so by Theorem~\ref{thm:ringel} and Lemma~\ref{lem:coxeter}(d) $\rho^{\pm1}$ are simple roots of $\det(tU+U^T)$ and $\rho$ is the largest modulus of its roots; in particular $\rho$ depends only on $U$. Fix nonzero left eigenvectors $\lambda_\pm$ of $c$, $\lambda_\pm c=\rho^{\pm1}\lambda_\pm$, with entries in $\Q(\rho)$; they depend only on $U$. Write $\|\lambda_+\|_1=\sum_k|\lambda_+(e_k)|$.
+
+\begin{lemma}[the two Perron coefficients]\label{lem:ab}
+Let $L$ be a frame of $(U,Q)$. There are real $a,b\neq0$ with $\ell^+\circ L=a\lambda_+$ and $\ell^-\circ L=b\lambda_-$, and
+\[
+ab\cdot\lambda_+U^{-1}\lambda_-^T=\chi_V(y^+,y^-)\neq0 .
+\]
+In particular $\lambda_+U^{-1}\lambda_-^T\ne0$, and $ab=\kappa_Q:=\chi_V(y^+,y^-)/(\lambda_+U^{-1}\lambda_-^T)$ does not depend on $L$. The frame $\Phi^jL$ has coefficients $\rho^ja$ and $\rho^{-j}b$.
+\end{lemma}
+
+\begin{proof}
+The covector $\ell^+$ is the row $(y^-)^TV$. By Lemma~\ref{lem:frame}(a) and Lemma~\ref{lem:perron}(a), $(\ell^+L)c=\ell^+\Phi L=\rho\,\ell^+L$, and $\ell^+L\neq0$ since $L$ is invertible. The left $\rho$-eigenspace of $c$ is a line, so $\ell^+L=a\lambda_+$ with $a\ne0$; likewise $\ell^-L=b\lambda_-$. From $U=L^TVL$ we get $LU^{-1}L^T=V^{-1}$, hence
+\[
+ab\,\lambda_+U^{-1}\lambda_-^T=(\ell^+L)\,U^{-1}(\ell^-L)^T=\ell^+V^{-1}(\ell^-)^T=(y^-)^TVV^{-1}V^Ty^+=\chi_V(y^+,y^-),
+\]
+which is nonzero by Lemma~\ref{lem:psigns}(a). Finally $\ell^\pm(\Phi^jx)=\rho^{\pm j}\ell^\pm(x)$.
+\end{proof}
+
+\begin{definition}[normalized frames]
+For a frame $L$ put $S(L)=\sum_k|\ell^+(Le_k)|=|a|\,\|\lambda_+\|_1>0$. The frame is \emph{normalized} if $\rho^{-1}<S(L)\le1$.
+\end{definition}
+
+Since $S(\Phi^jL)=\rho^jS(L)$, every frame is $\Phi^j$ of exactly one normalized frame.
+
+\begin{theorem}[finitely many normalized frames]\label{thm:finite}
+Fix $u>0$ with $u\ne t_{j,i}$ for all $j,i$, and let $\Gamma$, $h$ be as in Corollary~\ref{cor:height}. Every normalized frame $L$ of $(U,Q)$ satisfies, for each $k$,
+\[
+|\varphi_u(Le_k)|\le H_k:=1+u\,\rho\,|\kappa_Q|\,\|\lambda_+\|_1\,|\lambda_-(e_k)| .
+\]
+Hence its columns lie in the finite list of Corollary~\ref{cor:height} with $H=\max_kH_k$, and the normalized frames of $(U,Q)$ are finitely many and can be listed.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:ab}, $|\ell^+(Le_k)|\le S(L)\le1$, and $|a|=S(L)/\|\lambda_+\|_1>\rho^{-1}/\|\lambda_+\|_1$, so
+\[
+|\ell^-(Le_k)|=|b|\,|\lambda_-(e_k)|=\frac{|\kappa_Q|}{|a|}\,|\lambda_-(e_k)|<\rho\,|\kappa_Q|\,\|\lambda_+\|_1\,|\lambda_-(e_k)| .
+\]
+As $\varphi_u=uq-p=\ell^+-u\,\ell^-$, the bound follows. To list the normalized frames, choose each column from the list of Corollary~\ref{cor:height} and keep the matrices $L$ with $L^TVL=U$ and $\rho^{-1}<S(L)\le1$.
+\end{proof}
+
+\begin{remark}[effectivity]\label{rem:effective}
+All numbers involved lie in the real number field $\Q(\rho)$, or are rational: $\rho$ is a root of the integer polynomial $\det(tU+U^T)$, and $y^\pm$, $\lambda_\pm$, $\theta_i=y^-_i/y^+_i$ and $\kappa_Q$ are obtained by linear algebra over $\Q(\rho)$. Arithmetic and sign determination in $\Q(\rho)$ are effective once $\rho$ is isolated by an interval with rational endpoints. Since $t_{j,i}=\rho^{2j-2}\theta_i$, only finitely many $t_{j,i}$ lie in $[1,2]$, so a rational $u\in(1,2)$ with $u\ne t_{j,i}$ for all $j,i$ can be found; then each $\kappa_i$ is found by finitely many comparisons, and $\Gamma=\Gamma^\kappa$ by the explicit induction of Lemma~\ref{lem:sections}.
+\end{remark}
+
+\section{Testing an orbit}\label{sec:test}
+
+\begin{definition}[the orbit test]\label{def:test}
+A frame $L$ of $(U,Q)$ \emph{passes at} $(m,g)$, where $m\in\Z$ and $g=\pm1$, if $\StOk(U,\sgn r)$ for $r_k=g\,\Phi^mLe_k$. (Each $r_k$ is a real root by Lemma~\ref{lem:frame}(b), so it has a sign by Theorem~\ref{thm:kac}.) The \emph{orbit} of $L$ passes if $L$ passes at some $(m,g)$.
+\end{definition}
+
+Since $\Phi^m(\Phi^jL)=\Phi^{m+j}L$, the orbit of $L$ passes iff the orbit of $\Phi^jL$ passes.
+
+\begin{proposition}[soundness]\label{prop:sound}
+If a frame of $(U(B,\sigma),Q)$ passes at some $(m,g)$, then $B$ is mutation equivalent to $Q$; in particular $B$ is mutation-acyclic.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:shift} with $S=L$ and $1-N=V$: by Lemma~\ref{lem:frame}(a), $Lc^me_k=\Phi^mLe_k$, so $r_k=g\,Sc_U^me_k$ is a real root and $\StOk(U,\sgn r)$ holds. This gives a certificate, and Proposition~\ref{prop:cert} concludes.
+\end{proof}
+
+\begin{proposition}[the window]\label{prop:window}
+Let $L$ be a frame of $(U,Q)$, $x_k=Le_k$, $\varepsilon_k=\sgn\ell^+(x_k)$ and $\delta_k=\sgn q(x_k)$ (nonzero by Lemma~\ref{lem:psigns}(b)).
+\begin{enumerate}[label=(\alph*)]
+\item There are integers $M_+,M_-\ge0$ with $\sgn\Phi^{M_+}x_k=\varepsilon_k$ and $\sgn\Phi^{-M_-}x_k=\delta_k$ for all $k$.
+\item For any such $M_\pm$: $\sgn\Phi^mx_k=\varepsilon_k$ for all $m\ge M_+$, and $\sgn\Phi^mx_k=\delta_k$ for all $m\le-M_-$.
+\item Hence the orbit of $L$ passes iff $L$ passes at some $(m,g)$ with $-M_-\le m\le M_+$. The least $M_\pm$ are found by computing $\Phi^{\pm m}x_k$ for $m=0,1,2,\dots$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:psigns}(c) applied to each $x_k$. (b) Induction on $m\ge M_+$: let $z=\Phi^mx_k$ have sign $\varepsilon_k$. As $\ell^+(z)=\rho^m\ell^+(x_k)$ has sign $\varepsilon_k$, $\varepsilon_kp(z)=-\varepsilon_k\ell^+(z)<0$, and Lemma~\ref{lem:stable}(a) shows that $\Phi z$ has sign $\varepsilon_k$. For $m\le-M_-$ use $q(\Phi^mx_k)=\rho^{-m}q(x_k)$ and Lemma~\ref{lem:stable}(b) in the same way. (c) Whether $L$ passes at $(m,g)$ depends only on $g$ and the signs of $\Phi^mx_1,\dots,\Phi^mx_n$, and by (b) these are the same for all $m\ge M_+$, and the same for all $m\le-M_-$.
+\end{proof}
+
+\begin{theorem}[completeness]\label{thm:complete}
+Let $B$ be mutation equivalent to an upper labelled, connected, wild quiver $B^0$. Then for some order $\sigma$, $B^0$ is a target for $(B,\sigma)$ and some normalized frame of $(U(B,\sigma),B^0)$ has a passing orbit.
+\end{theorem}
+
+\begin{proof}
+Let $t$ be a seed whose exchange matrix is a relabelling of $B$, say $b^t_{ij}=b_{\pi(i)\pi(j)}$, let $\sigma_t$ be its seed order and $L=(c^t_{\sigma_t(1)}\cdots c^t_{\sigma_t(n)})$. By Lemma~\ref{lem:transport}, $L^TU_0L=U(B^t,\sigma_t)=U(B,\pi\circ\sigma_t)$ and $\StOk\big(U(B,\pi\circ\sigma_t),\sgn(Le_k)_k\big)$; the columns of $L$ are $c$-vectors, hence real roots (Theorem~\ref{thm:ST}). So with $\sigma=\pi\circ\sigma_t$, $L$ is a frame of $(U(B,\sigma),B^0)$ that passes at $(0,1)$, and $B^0$ is a target by Lemma~\ref{lem:frame}(c). If $\Phi^jL$ is the normalized frame in its orbit, it passes at $(-j,1)$.
+\end{proof}
+
+\section{Finite and affine type}\label{sec:finite}
+
+\begin{lemma}\label{lem:psdcox}
+If the Cartan form $\ip{\,}{}_0$ of an acyclic quiver is positive semidefinite, every eigenvalue of $\Phi$ has modulus $1$.
+\end{lemma}
+
+\begin{proof}
+Each $s_i$ fixes the radical $R$ of $\ip{\,}{}_0$ pointwise, as $\ip{x}{e_i}_0=0$ for $x\in R$; so $\Phi$ does. On $\R^n/R$ the form is positive definite and preserved by $\Phi$, so $\Phi$ acts there by an orthogonal map. Hence all eigenvalues of $\Phi$ have modulus $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:psd}
+If $B^0$ is upper labelled and its Cartan form $\ip{\,}{}_0$ is positive semidefinite, then every quiver mutation equivalent to $B^0$ has all $|b_{ij}|\le2$.
+\end{lemma}
+
+\begin{proof}
+Let $t$ be a seed with noncrossing order $\sigma$ and $x_a=c^t_{\sigma(a)}$. By Lemma~\ref{lem:transport}(a), $\ip{x_a}{x_b}_0=U(B^t,\sigma)_{ab}=-b^t_{\sigma(a)\sigma(b)}$ for $a<b$, and $0\le\ip{x_a\pm x_b}{x_a\pm x_b}_0=4\pm2\ip{x_a}{x_b}_0$.
+\end{proof}
+
+\begin{theorem}[\cite{How,Ri94}]\label{thm:indef}
+If the Cartan form of a connected acyclic quiver is not positive semidefinite, the quiver is wild (its Coxeter matrix has an eigenvalue of modulus $>1$).
+\end{theorem}
+
+\section{The algorithm}\label{sec:alg}
+
+\begin{maintheorem}
+For a connected quiver $B$ on $n\ge3$ vertices the following procedure halts and answers \YES{} exactly when $B$ is mutation-acyclic.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Box search.} If the breadth-first search over quivers reachable from $B$ by mutations inside the box $|b_{ij}|\le2$ reaches an acyclic quiver, answer \YES.
+\item \emph{Frames.} For every linear order $\sigma$ such that $\det(tU+U^T)$, $U=U(B,\sigma)$, has a root of modulus $>1$, every target $Q$ for $(B,\sigma)$, and every normalized frame $L$ of $(U,Q)$ (Theorem~\ref{thm:finite}): compute $M_\pm$ (Proposition~\ref{prop:window}) and test whether $L$ passes at some $(m,g)$ with $-M_-\le m\le M_+$. If one passes, answer \YES.
+\item Otherwise answer \NO.
+\end{enumerate}
+Quivers on $n\le2$ vertices are acyclic, and disconnected quivers are decided componentwise.
+\end{maintheorem}
+
+\begin{proof}
+\emph{Halting.} The box is finite. There are finitely many orders and targets (Lemma~\ref{lem:frame}(d)); a target is recognized by checking connectivity, an equality of polynomials and a sum of squares (wildness of $Q$ is then the hypothesis on $\det(tU+U^T)$). Each target has finitely many normalized frames, which can be listed (Theorem~\ref{thm:finite}, Remark~\ref{rem:effective}); the search for $M_\pm$ terminates (Proposition~\ref{prop:window}(a)); and each test is a finite sign check.
+
+\emph{Soundness.} Step (1) exhibits mutations to an acyclic quiver; step (2) is Proposition~\ref{prop:sound}.
+
+\emph{Completeness.} Let $B$ be mutation equivalent to an acyclic quiver, and relabel it to an upper labelled $B^0$; it is connected, since mutation and relabelling preserve connectivity. If the Cartan form of $B^0$ is positive semidefinite, every quiver on a mutation path from $B$ to $B^0$ lies in the box by Lemma~\ref{lem:psd}, so step (1) answers \YES. Otherwise $B^0$ is wild by Theorem~\ref{thm:indef}. Theorem~\ref{thm:complete} gives an order $\sigma$, for which $\det(tU+U^T)$ is the Coxeter polynomial of $B^0$ and so has a root of modulus $>1$, and a normalized frame whose orbit passes; by Proposition~\ref{prop:window}(c) it passes at some $m\in[-M_-,M_+]$, so step (2) answers \YES.
+\end{proof}
+
+\appendix
+
+\section{Correspondence with the Lean development}\label{app:lean}
+The procedure and its correctness are formalized in \lean{lean/QuiverMutation/Frames/} (namespace \lean{QuiverMutation.Frames}; about 870 lines on top of the library), using only Lean's standard axioms. The import closure of the final module contains no file on wide subcategories, on the entry cap, on the termination of the adjacent program, or on the selection of sign-stable seeds (checked by \lean{scripts/check\_closure.py}). The constants on which the final theorem depends come from 77 library modules; none of them belongs to the $\tau$-shift development except a few elementary rotation lemmas for acyclic quivers. The statements are relational: the individual finite checks (the Perron data, real-root membership; the latter is decided in the library by \lean{rootTestC\_iff}) are not re-implemented there.
+
+\medskip
+{\small\begin{tabular}{@{}ll@{}}
+paper & Lean \\ \hline
+Theorem~\ref{thm:ST} & \lean{speyerThomas} (proved in \lean{ST/}) \\
+Proposition~\ref{prop:cert}, Lemma~\ref{lem:shift} & \lean{Certificate.Valid.exists\_seed}, \lean{theoremA\_core} \\
+Lemma~\ref{lem:transport} & \lean{seedOrder} \\
+Theorem~\ref{thm:ringel} & \lean{spectralData\_nonempty} \\
+Theorem~\ref{thm:arrow} & \lean{arrow\_ineq} \\
+Theorem~\ref{thm:slice}, Corollary~\ref{cor:height} & \lean{axis\_chamber}, \lean{roots\_bounded\_finite} \\
+Lemma~\ref{lem:roottest} & \lean{rootTestC\_iff} \\
+Lemma~\ref{lem:psigns} & \lean{ellP\_yp\_pos\_comb}, \lean{pq\_ne\_zero}, \lean{perron\_limit\_plus} \LEANPSIGNS \\
+Lemmas~\ref{lem:inv}, \ref{lem:stable} & \lean{coxeter\_inv\_nonpos\_iff} \LEANSTABLE \\
+Definitions~\ref{def:frame}, \ref{def:test} & \lean{Target}, \lean{IsFrame}, \lean{frameRow}, \lean{RowsOK}, \lean{OrbitCertifies} \\
+Lemma~\ref{lem:frame} & \lean{IsFrame.conj}, \lean{isFrame\_shift}, \lean{target\_of\_frame}, \lean{targets\_finite} \\
+Lemma~\ref{lem:ab} & \lean{frame\_compare} \LEANAB \\
+normalization & \lean{sP}, \lean{NormalizedBy}, \lean{sP\_shift}, \lean{exists\_normalized\_shift} \\
+Theorem~\ref{thm:finite} & \lean{normalized\_frames\_finite} \LEANFIN \\
+Proposition~\ref{prop:sound} & \lean{orbitCertifies\_sound} \\
+Proposition~\ref{prop:window} & \lean{window}, \lean{orbitCertifies\_iff\_window} \LEANWIN \\
+Theorem~\ref{thm:complete} & \lean{seed\_frame}, \lean{orbitCertifies\_shift} \\
+Lemma~\ref{lem:psd} & \lean{entries\_le\_two}, \lean{boxYes\_of\_le\_two} \\
+Theorem~\ref{thm:indef} & \lean{isWild\_of\_not\_psd} \\
+Main Theorem (connected) & \lean{framesYes\_iff} \\
+Main Theorem (general) & \lean{framesYesAll\_iff} \\
+Halting & \lean{frames\_halts} \\
+\end{tabular}}
+
+\begin{thebibliography}{99}
+\bibitem{How} R.~B.~Howlett, \emph{Coxeter groups and M-matrices}, Bull.\ LMS 14 (1982).
+\bibitem{Kac} V.~G.~Kac, \emph{Infinite dimensional Lie algebras}, 3rd ed., Cambridge (1990).
+\bibitem{KL} R.~Kannan, R.~J.~Lipton, \emph{Polynomial-time algorithm for the orbit problem}, J.\ ACM 33 (1986).
+\bibitem{Kr} D.~Krammer, \emph{The conjugacy problem for Coxeter groups}, Groups Geom.\ Dyn.\ 3 (2009).
+\bibitem{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ 565 (2012).
+\bibitem{Ri94} C.~M.~Ringel, \emph{The spectral radius of the Coxeter transformations for a generalized Cartan matrix}, Math.\ Ann.\ 300 (1994).
+\bibitem{ST} D.~Speyer, H.~Thomas, \emph{Acyclic cluster algebras revisited}, in: Algebras, quivers and representations, Abel Symp.\ 8 (2013).
+\bibitem{Ta} Q.~Tang, \emph{Decidability of mutation-acyclicity}, Hexagon preprint hexagon:2611.00163v1 (2026), \url{https://hexagonmath.org/2611.00163v1}.
+\end{thebibliography}
+
+\end{document}
