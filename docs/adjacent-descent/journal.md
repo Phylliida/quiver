@@ -1173,3 +1173,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Spawned experiment helper af563a20 (accelerated braid descent, REPORT in simple-poly/); sent TwoTest.lean task to a7d68ae6. Waiting.
 - Lean helper DONE TwoTest.lean (dd475a9): two_test_sound/complete/iff/iff_U, sign_test_from_U, two_test_complete_U. Verifying.
 - VERIFIED TwoTest: std axioms, no sorry, closure strict OK. Plan doc updated.
+- USER: go for potential search. Sent addendum to experiment helper af563a20: log candidate potentials per macro-step (ratios by move type), endpoint lower bounds.
+- Added §5 anticipated potential (P4 LLL-weights; |g|>=2 constant drop; obstacles: |g|=1 episodes, inverse moves).

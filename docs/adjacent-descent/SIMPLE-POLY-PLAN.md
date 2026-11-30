@@ -83,3 +83,35 @@ question is whether simple macros keep a polynomial count.
    * built Ã₂/D̃₄ stretches;
    * the NO quivers (how they get stuck).
 3. **Poly bound.** Prove it, or write a prover prompt with the measured data, then formalize in Lean.
+
+## 5. Anticipated potential (LLL analogy) [mine, on paper, 2026-11-30; to be tested]
+
+**Setting.** The basis is w_1..w_n with heights h_a > 0. A move at (a,a+1) on the pair (x,y) with g = G_{a,a+1} is
+* **forward:** (x,y) ↦ (y, x'), with x' = ±(x − g y);
+* **inverse:** (x,y) ↦ (y', x), with y' = ±(y − g x).
+
+**Position-weighted product.** Take P4 = Σ_a c_a log h_a with weights decreasing in position (c_a − c_{a+1} = 1), the
+analogue of LLL's product of prefix Gram determinants.
+
+**Forward descending moves.** Put α = h_y/h_x and β = h_{x'}/h_x < 1. Then ΔP4 = (c_a − c_{a+1}) log α + c_{a+1} log β.
+* **g ≥ 2, x' = x − gy positive:** α < 1/g ≤ 1/2, so ΔP4 ≤ −log 2, a constant-factor drop.
+* **g ≥ 3, sign-flipped x':** α < 2/g ≤ 2/3, so ΔP4 ≤ −log(3/2).
+* **g = 2, flipped:** α can be close to 1. This is exactly the affine arithmetic progression x' = 2y − x.
+  * A Euclid jump compresses the whole run, and the jumped height is < min(h(δ), H − h(δ)) ≤ H/2. So it halves.
+  * Check that the weighted form still drops when the jump is counted as one step.
+* **|g| = 1 (finite pairs):** α can lie in (1,2). Then ΔP4 ≈ (c_a − c_{a+1}) log α > 0 is possible, so the potential can
+  rise.
+
+**Inverse moves are the wrong direction for these weights.** ΔP4 = c_a log β − (c_a − c_{a+1}) log α with α = h_x/h_y < 1,
+so P4 can increase. Either restrict the move rule to one direction (as LLL only makes swaps satisfying the Lovász
+condition), or use weights that depend on the direction. Experiments must show whether one-direction descent stays
+complete.
+
+**Expected shape of the speed proof.**
+* Every macro-step with |g| ≥ 2 (including Euclid jumps) lowers P4 by at least a constant.
+* Moves with |g| = 1 group into simply-laced episodes:
+  * finite (Dynkin) episodes have polynomially many moves (at most the number of positive roots), with a bounded rise
+    in P4;
+  * affine (Ã/D̃/Ẽ) episodes need a fast-forward. This matches ACCEL-R's PD and PSD macros.
+* P4 is at most poly(bits) at the start and at least −poly at the YES endpoint (slice-simple heights; J bound).
+* Together these would bound the number of macro-steps by a polynomial.
