@@ -1021,3 +1021,15 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - Writing TIME-BOUND.md.
 - T2 DONE by helper (TermCorrect.lean, 91cd294): adjFull_correct_best, adjFullRunsWith_sage_iff_adj, adjFull_false_of_cyclic. Verifying.
 - Wrote TIME-BOUND.md (§0 impossibility, §2 Lorentzian route G/O/C/F, §3 general blocker, §4 poly-time later).
+- User: try general-signature time bound myself; if stuck, prover prompt. Insight: (c) only needs f=minpoly(ρ) Salem (other factors act in ker a). Floors need arithmetic size of μ (blind coords). Reading cplus_core mechanism.
+- KEY: floors in the Salem-f case need no definite R. With ν = ετ(μ) and μν = Π(E), every circle-place conjugate satisfies |σ_i(μ)|² = εσ_i(Π(E)), so J(M_B) = F_E(μ) has bounded house ⇒ Liouville floor.
+  ⇒ Theorem extends to every input whose f = minpoly(ρ) is Salem/quadratic (all of rank 3).
+  Open: non-Salem f (≥ 2 off-circle pairs; first in rank 4, (2,2)) ⇒ prover prompt.
+- More: the run modulo Aut(χ) is an orbit of a deterministic piecewise-translation map on (Gram E, u = log|μ|), with poly(n) thresholds per E and strictly decreasing Lyapunov F_E(u) = A e^u + B e^{−u}.
+  - Each threshold is crossed ≤ 1×/branch ⇒ T ≤ poly(N_G·P)·W/c_min, with c_min = min |log κ| over short symbolic cycles.
+  - Salem: c_min ≥ log a₀.
+  - Non-Salem: Liouville gives only exp(D^{O(n²)}); floors degrade too ⇒ open ⇒ prover.
+  - Salem-type ⇒ f reciprocal (circle roots shared with f*).
+  - Writing TIME-BOUND.md v2 and PROVER-PROMPT-TIMEBOUND.md.
+- Writing PROVER-PROMPT-TIMEBOUND.md (non-Salem case; §1 copied from STEPBOUND).
+- PROVER-PROMPT-TIMEBOUND.md ready (~3.9k words): goal = f(n)M^{g(n)} for all inputs; Salem-type settled as [proved; check] tools; open = non-Salem f_ρ; barriers B1–B4; dynamical picture.
