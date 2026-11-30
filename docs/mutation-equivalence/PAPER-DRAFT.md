@@ -85,3 +85,22 @@ stating).
   of `decidePoly`, `relSeed` and `slopeRef_within`.
 * **Structure-preserving isomorphisms.** Is there a version of the problem where the relabelling must preserve
   a given structure?
+
+## References to verify (from memory)
+* **Caldero–Keller**, *From triangulated categories to cluster algebras II*, Ann. Sci. ÉNS 39 (2006), Thm 4.
+* **Bernstein–Gelfand–Ponomarev**, *Coxeter functors and Gabriel's theorem* (1973): reflection functors; all
+  orientations of a tree are reflection equivalent.
+* **Auslander–Platzeck–Reiten** (1979): APR tilting. **Happel**, *Triangulated categories in the
+  representation theory of finite-dimensional algebras* (1988): slices in `ℤQ`, and derived equivalences moving
+  slices.
+* **Assem–Simson–Skowroński**, *Elements of the Representation Theory of Associative Algebras*, vol. 1, ch. VIII
+  (sections in translation quivers).
+* **Booth–Colbourn**, *Problems polynomially equivalent to graph isomorphism* (1979): directed and multigraph
+  variants.
+* **Babai**, *Graph isomorphism in quasipolynomial time* (2016).
+
+## Note on the single-parameter question (2026-11-29)
+Slope references do not directly give the walls of the input's descent. They live in the class's acyclic seeds,
+which are only found after a successful descent. The barrier of `PROVER-PROMPT-SINGLE.md` (the transport `L`, and
+so the heights of `|κ₋/κ₊|`, is unknown) remains. A rational `s` makes the field degree `n`, but its margin
+needs the same heights.
