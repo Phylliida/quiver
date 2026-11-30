@@ -49,3 +49,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   Slot B -> item 2: K agent resumes with K1.
 - 2026-11-29: user approved size reduction. docs/size-reduction/NOTE.md + markers.py (A confirmed numerically: marker–marker entries never change over 3600 pair moves). Universal instance N ≈ 6.08e39 (closed forms). ZF agent told to stop after ZF machine; size-reduction blueprint agent goes in that slot.
 - 2026-11-29: K1 reviewed (KDesc/Descent.lean 481; descent_theorem = (A), strictSource_unique_state' = (B) state level; std axioms; adds a few Tang.St.* lemmas from the new file) and committed. Next: K2 (same agent).
+- 2026-11-29: K2 reviewed (KDesc/Kernel.lean 305; adjugate_gmutate, kerDimOne_iff, invariance, pos_ker_proportional; build clean) and committed. Next: K3 (same agent).
