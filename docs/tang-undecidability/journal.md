@@ -120,3 +120,11 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   p_f = Pb + idx ✓; row gcd invariance ✓. Prop 5.1 / Lemma 4.1 / §6 details to be checked at milestone review.
   Committed. Q0 -> continue the Q blueprint agent (user rule: reuse finished helpers). Q order: Q0..Q6, Q7..Q12.
 - 2026-11-29: N2 reviewed (no sorry/noncomputable, IsTrivial verbatim, build clean, std axioms, #eval sanity) and committed. Next: N4 via the N agent.
+- 2026-11-29: side idea (user: "consistency of zfc would be fun"): follow-ups after the main theorem —
+  (a) Con quiver: X ~ tangB0 ⟺ ZFC ⊢ ⊥ (needs ZFC syntax + decidable proof checker as a Nat.Partrec.Code);
+  (b) "unprovable inequivalence": via G2 would need ZFC to prove our whole reduction internally (impractical);
+      Gödel-sentence variant instead: Kleene fixed point (Mathlib Nat.Partrec.Code.fixed_point) gives c with
+      X_c ~ B0 ⟺ T ⊢ "X_c ≁ B0"; Σ₁-completeness of T + Con(T) ⇒ X_c ≁ B0 true but T-unprovable. Feasible for
+      arithmetic T via Foundation (LO.*, Σ₁-completeness, G2 for Δ₁ theories ⊇ IΣ₁); ZFC needs arithmetic interpreted.
+  Not started; user hasn't asked for it yet.
+- 2026-11-29: N4 reviewed (BaseGroup.lean 351, no sorry, build clean, std axioms) and committed. Next: N6 via N agent.
