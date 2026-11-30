@@ -1020,3 +1020,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
     - General signature is blocked by blind hyperbolic directions.
   - Writing TIME-BOUND.md.
 - T2 DONE by helper (TermCorrect.lean, 91cd294): adjFull_correct_best, adjFullRunsWith_sage_iff_adj, adjFull_false_of_cyclic. Verifying.
+- Wrote TIME-BOUND.md (§0 impossibility, §2 Lorentzian route G/O/C/F, §3 general blocker, §4 poly-time later).
