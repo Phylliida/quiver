@@ -166,4 +166,142 @@ theorem slopeRef_refl_initial {R R' : Mat n} (hskew : IsSkew R) (hup : UpperLabe
     have ha' := ha0 a; have hb' := ha0 b
     by_cases hA : k a = k a0 <;> by_cases hB : k b = k a0 <;> simp [hA, hB] <;> omega
 
+/-! ### L2d: reflecting an initial slope segment is a run of source reflections -/
+
+/-- The indicator section of a set of vertices. -/
+def indS (T : Finset (Fin n)) : Fin n → ℤ := fun a => if a ∈ T then 1 else 0
+
+lemma isSection_indS {R : Mat n} (hskew : IsSkew R) (hup : UpperLabelled R) (hconn : IsConnected R)
+    (hwild : IsWild R) (sd : SpectralData R) {T : Finset (Fin n)}
+    (hT : ∀ a ∈ T, ∀ b ∉ T, ratY sd a ≤ ratY sd b) : IsSection R (indS T) := by
+  intro a b hab
+  have harr : ratY sd a < ratY sd b := (arrow_ineq hskew hup hconn hwild sd hab).1
+  simp only [indS]
+  by_cases ha : a ∈ T <;> by_cases hb : b ∈ T <;> simp [ha, hb]
+  have := hT b hb a ha; linarith
+
+/-- **Source reflections in increasing slope order.** If `T` is a lower set of slopes and `l` lists further
+vertices in increasing slope, with `T ∪ l` again a lower set, then reflecting at the vertices of `l` in turn is a
+legal source-reflection path from `secQ R 1_T`, ending at `secQ R 1_{T ∪ l}`. -/
+theorem reflect_sorted {R : Mat n} (hskew : IsSkew R) (hup : UpperLabelled R) (hconn : IsConnected R)
+    (hwild : IsWild R) (sd : SpectralData R) :
+    ∀ (l : List (Fin n)) (T : Finset (Fin n)), l.Pairwise (fun a b => ratY sd a ≤ ratY sd b) →
+      (∀ v ∈ l, v ∉ T) → l.Nodup → (∀ a ∈ T, ∀ b ∉ T, ratY sd a ≤ ratY sd b) →
+      (∀ a, (a ∈ T ∨ a ∈ l) → ∀ b, ¬ (b ∈ T ∨ b ∈ l) → ratY sd a ≤ ratY sd b) →
+      reflPathOK (secQ R (indS T)) l = true ∧
+        mutateSeq l (secQ R (indS T)) = secQ R (indS (T ∪ l.toFinset))
+  | [], T, _, _, _, _, _ => ⟨rfl, by simp [mutateSeq]⟩
+  | v :: rest, T, hpw, hdisj, hnd, hT, hTl => by
+    rw [List.pairwise_cons] at hpw
+    rw [List.nodup_cons] at hnd
+    have hvT : v ∉ T := hdisj v List.mem_cons_self
+    have hsrc : ∀ w, 0 ≤ secQ R (indS T) v w := by
+      intro w
+      simp only [secQ, indS, if_neg hvT]
+      rcases lt_trichotomy (R v w) 0 with hneg | hzero | hpos
+      · have hwv : 0 < R w v := by have := hskew v w; omega
+        have harr : ratY sd w < ratY sd v := (arrow_ineq hskew hup hconn hwild sd hwv).1
+        by_cases hwT : w ∈ T
+        · simp [hwT]; omega
+        · exfalso
+          by_cases hwr : w ∈ rest
+          · have := hpw.1 w hwr; linarith
+          · have hwl : ¬ (w ∈ T ∨ w ∈ v :: rest) := by
+              rintro (h | h)
+              · exact hwT h
+              · rcases List.mem_cons.1 h with h | h
+                · subst h; omega
+                · exact hwr h
+            have := hTl v (Or.inr List.mem_cons_self) w hwl; linarith
+      · simp [hzero]
+      · have harr : ratY sd v < ratY sd w := (arrow_ineq hskew hup hconn hwild sd hpos).1
+        by_cases hwT : w ∈ T
+        · have := hT w hwT v hvT; linarith
+        · simp [hwT]; omega
+    have hT' : ∀ a ∈ insert v T, ∀ b ∉ insert v T, ratY sd a ≤ ratY sd b := by
+      intro a ha b hb
+      rw [Finset.mem_insert] at ha hb
+      push Not at hb
+      rcases ha with rfl | ha
+      · by_cases hbr : b ∈ rest
+        · exact hpw.1 b hbr
+        · apply hTl a (Or.inr List.mem_cons_self) b
+          rintro (h | h)
+          · exact hb.2 h
+          · rcases List.mem_cons.1 h with h | h
+            · exact hb.1 h
+            · exact hbr h
+      · exact hT a ha b hb.2
+    have hupd : indS (insert v T) = Function.update (indS T) v (indS T v + 1) := by
+      ext a
+      by_cases hav : a = v
+      · subst hav; simp [indS, hvT]
+      · simp [indS, Function.update_of_ne hav, Finset.mem_insert, hav]
+    have hmove : IsMove R (indS T) (indS (insert v T)) v :=
+      ⟨isSection_indS hskew hup hconn hwild sd hT, isSection_indS hskew hup hconn hwild sd hT',
+        Or.inl hupd⟩
+    have hq := hmove.secQ_mutate hskew
+    have hrec := reflect_sorted hskew hup hconn hwild sd rest (insert v T) hpw.2
+      (fun x hx => by
+        rw [Finset.mem_insert]; push Not
+        exact ⟨fun h => hnd.1 (h ▸ hx), hdisj x (List.mem_cons_of_mem v hx)⟩) hnd.2 hT'
+      (fun a ha b hb => by
+        apply hTl a
+        · rcases ha with ha | ha
+          · rw [Finset.mem_insert] at ha
+            rcases ha with rfl | ha
+            · exact Or.inr List.mem_cons_self
+            · exact Or.inl ha
+          · exact Or.inr (List.mem_cons_of_mem v ha)
+        · rintro (h | h)
+          · exact hb (Or.inl (Finset.mem_insert_of_mem h))
+          · rcases List.mem_cons.1 h with h | h
+            · exact hb (Or.inl (h ▸ Finset.mem_insert_self v T))
+            · exact hb (Or.inr h))
+    obtain ⟨h1, h2⟩ := hrec
+    refine ⟨?_, ?_⟩
+    · simp only [reflPathOK, Bool.and_eq_true, decide_eq_true_eq]
+      exact ⟨Or.inl hsrc, by rw [← hq]; exact h1⟩
+    · rw [mutateSeq_cons, ← hq, h2]
+      congr 2
+      ext a
+      simp [Finset.mem_union, Finset.mem_insert, List.mem_toFinset, or_left_comm]
+
+/-- **Slope references in one reflection class are rotations.** In the setting of `slopeRef_refl_initial`,
+`R'` is a relabelling of the quiver obtained from `R` by source reflections at the vertices of a lower slope
+segment, taken in increasing slope order; each step reflects the current vertex of least slope, i.e. it is a
+rotation (on companions, `τ`: `tau_companion`). -/
+theorem slopeRef_refl_rotations {R R' : Mat n} (hskew : IsSkew R) (hup : UpperLabelled R)
+    (hconn : IsConnected R) (hwild : IsWild R) (sd : SpectralData R)
+    (hwin : ∀ a b, ratY sd b < sd.ρ ^ 2 * ratY sd a)
+    (hup' : UpperLabelled R') (sd' : SpectralData R') (hwin' : ∀ a b, ratY sd' b < sd'.ρ ^ 2 * ratY sd' a)
+    {L : ℕ} (hrefl : ReflWithin L R R') :
+    ∃ l : List (Fin n), l.Pairwise (fun a b => ratY sd a ≤ ratY sd b) ∧ reflPathOK R l = true ∧
+      (∀ a ∈ l, ∀ b, b ∉ l → ratY sd a < ratY sd b) ∧
+      ∃ π : Equiv.Perm (Fin n), R' = relabel π (mutateSeq l R) := by
+  obtain ⟨S, hS, hsep, π, hR'⟩ := slopeRef_refl_initial hskew hup hconn hwild sd hwin hup' sd' hwin' hrefl
+  set σ := Tuple.sort (ratY sd)
+  set l := ((List.finRange n).map σ).filter (fun a => decide (S a))
+  have hmem : ∀ a, a ∈ l ↔ S a := by
+    intro a
+    simp only [l, List.mem_filter, List.mem_map, List.mem_finRange, true_and, decide_eq_true_eq]
+    exact ⟨fun h => h.2, fun h => ⟨⟨σ.symm a, by simp⟩, h⟩⟩
+  have hpw : l.Pairwise (fun a b => ratY sd a ≤ ratY sd b) := by
+    apply List.Pairwise.filter
+    rw [List.pairwise_map]
+    exact (List.pairwise_lt_finRange n).imp fun hxy => Tuple.monotone_sort (ratY sd) hxy.le
+  have hnd : l.Nodup := ((List.nodup_finRange n).map σ.injective).filter _
+  have hrun := reflect_sorted hskew hup hconn hwild sd l ∅ hpw (fun _ _ => Finset.notMem_empty _) hnd
+    (fun a ha => absurd ha (Finset.notMem_empty a))
+    (fun a ha b hb => by
+      simp only [Finset.notMem_empty, false_or] at ha hb
+      exact (hsep a b ((hmem a).1 ha) (fun h => hb ((hmem b).2 h))).le)
+  have h0 : indS (∅ : Finset (Fin n)) = 0 := by ext a; simp [indS]
+  rw [h0, secQ_zero] at hrun
+  refine ⟨l, hpw, hrun.1, fun a ha b hb => hsep a b ((hmem a).1 ha) (fun h => hb ((hmem b).2 h)), π, ?_⟩
+  rw [hR', hrun.2]
+  congr 2
+  ext a
+  simp [indS, hmem]
+
 end QuiverMutation

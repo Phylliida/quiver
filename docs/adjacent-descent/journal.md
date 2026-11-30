@@ -937,3 +937,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - L2b done: lean/QuiverMutation/SecRefl.lean (exists_move_of_sinkSource, secQ_of_reflPath, reflPath_eq_secQ), std axioms. Next L2a (section slopes via ratY_transport).
 - L2a done: SecSlope.lean (secQ_upper, secFrame_gram_companion, secFrame_projClass, secQ_ratY). Next L2c window arithmetic.
 - L2 done (SecRefl, SecSlope, SlopeRefRot: slopeRef_refl_initial), committed. Remaining: L2d (secQ R 1_S = rotations at sources in slope order) + L3 (CK-free canonical statement via relSeed).
+- L2d done: reflect_sorted, slopeRef_refl_rotations (slope refs in one reflection class = rotation iterates). Committing. Remaining for paper-level statement: CK (not in Lean).

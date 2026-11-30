@@ -169,3 +169,5 @@ open QuiverMutation
 #print axioms QuiverMutation.ratY_relabel_upper
 #print axioms QuiverMutation.window_levels
 #print axioms QuiverMutation.slopeRef_refl_initial
+#print axioms QuiverMutation.reflect_sorted
+#print axioms QuiverMutation.slopeRef_refl_rotations
