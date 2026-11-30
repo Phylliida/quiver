@@ -114,7 +114,12 @@ macro-steps.
   - The capped program always halts (`adj_capped_halts`).
   - Its YES answers are always correct (`adj_yes_capped`).
   - The descent at the best class reaches the slice chamber (`adj_descent_correct`, `theoremB_at_adj`).
-  - It decides correctly under the cap hypothesis `EntryBoundOK` (`is_mutation_acyclic_adj_capped_iff`).
+  - **The entry bound is now proved** (CAP M0–M11, 2026-11-29, `UserImpl/Cap/CapFinal.lean`):
+    `entryBoundOK_capE` is unconditional, with `capE n β = (n(1+β))^⌈c(n)⌉`.
+  - At Sage's default `s`, the capped program, with or without stopping rules, returns `True` and never `False`
+    at the best class. The only hypotheses are definitional (`adjRunsWithRules_sage_capE_true`, `…_not_false`).
+  - Termination without a cap, by the stopping rules, is in progress (`docs/lean-ug/TERMINATION-LEAN-BLUEPRINT.md`).
+    WP5 (`InfRun.lean`) and WP6's invariants (`RuleInv.lean`) are done.
 - **Halting with structural rules (paper, insight rounds 3, 5, 6).** Every run halts on every input, with no cap.
   - Minimal complete set: Pair + the quotient rule on prefixes (with its `J ≤ 0`, `F < r` clauses) + Flip.
   - Equivalent set: Pair + ICC + J + path shadow.

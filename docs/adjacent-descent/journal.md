@@ -978,3 +978,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP6 (me): UserImpl/RuleInv.lean — vmat/gramR/hts/Jval/bval via real matrices; invariance under change of basis W = V Pᵀ (P unimodular); same ℤ-span + independence ⇒ such P; then constancy along the run via run_span.
 - WP6 linear algebra done: RuleInv.lean (jval/bval invariance, exists_change_of_span_eq, jval_bval_eq_of_span_eq). CAP helper checkpoint 2 (M8.2, M9, M10; 720e2ed) verified via full build/axioms.
 - WP6 run statement done: run_jval_bval_const (J, b of vanishing prefix eventually constant; heights → 0).
+- WP1 (me): new file UserImpl/RulesGen.lean — generic rule-parameterized loop (loopBodyG), generic sim lemmas; rules JFires/BFires/PSFires on strict height-lower sets via subFam/jval/bval; FlipFires at the selected move.
+- CAP COMPLETE (87de0ad): entryBoundOK_capE unconditional; capped sageS theorems (CapFinal.lean). Verified (+QuiverMutation build, axioms 183). Helper 1 → WP2 Flip (RulesFlip.lean: FlipFires, flipFires_contra). RESULTS.md updated.
