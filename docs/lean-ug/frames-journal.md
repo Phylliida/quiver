@@ -19,3 +19,6 @@
 - (F) plan: Normalized via S⁺(L) = Σ_k |ℓ⁺(L e_k)| ∈ (ρ⁻¹, 1] (fixed sd := Nonempty.some). Compare frames L, L₀:
   N = L L₀⁻¹ ∈ Aut(V), ΦN = NΦ, ℓ⁺∘N = aℓ⁺, ℓ⁻∘N = bℓ⁻ (left_eig_eq_smul_ellP/M), ab = 1 via χ(N y⁻, N y⁺) =
   χ(y⁻, y⁺) = ℓ⁺(y⁺) ≠ 0 with nondegeneracy of χ. (F1) roots with |φ_u| ≤ H finite via axis_chamber + abs_coord_le.
+- Frames/Finite.lean builds: (F1) roots_bounded_finite (axis_chamber + abs_coord_le), chiR_nondeg, chiR_aut,
+  (F3) frame_compare (a b = 1), sP, NormalizedBy, ev_ellP_phiPow, sP_shift, exists_normalized_shift,
+  (F) normalized_frames_finite. Next: Frames/Decide.lean ((D), all-B, halting).
