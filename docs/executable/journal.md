@@ -95,3 +95,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   102,820 → 2,196 bits; N 68,452 → 74,852 (R4 adds ~800 log M² vertices). Probes compile. Milestones F1,F2 / L1–L3 /
   W1,W2 → I1 → E1–E3 (~2,700 lines). Interaction: trim T2 uses Q > K*; after R1 Kst can be 4 — keep generic.
 - 2026-11-30: trim M2 reviewed (Tang/Q6Shared.lean 195: gMutEquiv_M7G2_iff with generic Kst, no p_f ≠ p_g² needed; slim rowOrbit_iff_mutEquivS2) and committed with TRIM.md handoff section. M3 by same agent; M4–M6 to a fresh agent from the handoff.
+- 2026-11-30: trim M3 reviewed (Tang/InstanceS2.lean 128: N = 38 mT + 34, isTrivial_iff_mutEquivS2; ⟨a⟩ 262, S3 1250) and committed. Trim agent retired (context ~708k). Plan: fresh agent L does bit-size track L (PingPongN, LetterRep, MembershipN) then T1 on top; bit agent does F then W; final combined instance at the end.

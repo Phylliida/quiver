@@ -106,7 +106,7 @@ Risks: the proportionality invariant needs `∃ ρ` bookkeeping (the T2 proofs f
 line). T1's Membership copy is long but mechanical. The private lemmas of `Membership.lean` must be copied,
 since `private` is not importable.
 
-## Handoff (2026-11-30, after milestone 2)
+## Handoff (2026-11-30, after milestone 3)
 
 **Done (committed or ready):**
 - `Tang/UnfreezeShared.lean` (milestone 1, committed 6f12e5d). It contains `Anc`, `attach2 B c W`,
@@ -120,26 +120,24 @@ since `private` is not importable.
   - `rowOrbit_iff_mutEquivS2`, **generic in `Kst`** via `hrow : ∀ d, RowHyp (M6S S E d) Kst`. This is
     what the coordinator asked for, so that the bit-size track can plug in `Kst = 4`. There is also
     `rowOrbit_iff_mutEquivS2_Kstar` with `Kst = Kstar E`.
+- `Tang/InstanceS2.lean` (milestone 3; it was planned as "InstanceT part 1" and is a separate file so
+  that part 2 can be the new file `Tang/InstanceT.lean`):
+  - `I7S2 K R P = I6S K R P ⊕ Anc`, `eAnc`;
+  - generic in `m`: `NTTof m`, `NTTof_eq : NTTof m = 38 m + 34`, and the numbering
+    `eTTg m : I7S2 (Fin m × Bool) V4 (PG m) ≃ Fin (NTTof m)`;
+  - `QT rels = Kstar (ET rels) + 2(2mT+4) + 1`, `QT_gt`, `pT_ne_QT`;
+  - `NTS2`, `NTS2_eq`, `eTS2`, the computable `quiverOfS2`, `quiverOfS2_skew`, and
+    **`isTrivial_iff_mutEquivS2`** (T2 for every presentation);
+  - checks: `NTS2 [] = 262` and `NTS2 s3Rels = 1250`, by `rfl` and `#eval`. A smoke test of anchor
+    entries is noted at the end of the file. Anchors are the last 6 indices: `(false, i)` at `N − 6 + i`,
+    `(true, i)` at `N − 3 + i`.
 
-**Next steps (exact):**
-1. **`Tang/InstanceT.lean`, part 1 (T2 only, any presentation).**
-   - Numbering `eTTg m : I6S (Fin m × Bool) V4 (PG m) ⊕ Anc ≃ Fin (NTTof m)`, with
-     `NTTof m = ((m*2*2 + (m*2*(2*2)+6)*4) + (m*2+2*2)) + 2*3`. Copy `eTSg` from `Tang/InstanceS.lean`
-     (`eKpTm`, `eGadSm`, `eFrTm`) and replace the triangle factor by
-     `eAnc : Anc ≃ Fin (2*3) := (Equiv.prodCongr finTwoEquiv.symm (Equiv.refl _)).trans finProdFinEquiv`.
-     Prove `NTTof_eq : NTTof m = 38*m + 34` by `unfold; ring`.
-   - Instance: `QT rels := Kstar (ET rels) + 2*(2*mT rels + 4) + 1`, the integer just above the range
-     `[Pb, Pb + 2mT + 4)` of `pT`, with `Pb = Kstar + (2mT+4) + 1`.
-     - `QT_gt : Kstar (ET rels) < QT rels`;
-     - `pT_ne_QT : ∀ f, pT rels f ≠ QT rels`, from `idxFr_lt` (`idxFr < 2mT+4`) and `omega`;
-     - `pT` injective and `Kstar < pT f`: these are the fields `inj`/`big` of `phyp_pT rels`.
-   - `quiverOfS2 rels d := reindex (eTTg (mT rels)) (eTTg (mT rels)) (M7S2 (slimT rels) (ET rels) (pT rels) (QT rels) d)`.
-   - `quiverOfS2_skew`: use `attach2_skew (scale_skew h6 _)`.
-   - `isTrivial_iff_mutEquivS2`: copy `isTrivial_iff_mutEquivS` (InstanceS) and use
-     `rowOrbit_iff_mutEquivS2_Kstar (slimT rels) (ehyp_Emat …) (phyp_pT rels).inj (phyp_pT rels).big
-     (QT_gt rels) (pT_ne_QT rels) (eTTg _)`.
-   - `#eval` checks (T2 only): `NTS2 [] = 262`, `NTS2 s3Rels = 1250`.
-2. **`Tang/WordsNP.lean` + `Tang/MembershipNP.lean` (T1).** Presentations `rels : List (Word (k+1))` on
+**Next steps (exact)** for milestones 4–6 (fresh agent):
+
+4. **`Tang/WordsNP.lean` + `Tang/MembershipNP.lean` (T1, milestone 4).** Before starting, check the
+   bit-size track's new files (`Tang/FrameG.lean`, `FrameP.lean`, `PingPongN.lean`, `LetterRep.lean`,
+   `MembershipN.lean`, by another agent). They may already generalise Membership, in which case T1
+   should build on them instead of copying `Membership.lean`. Presentations `rels : List (Word (k+1))` on
    Tang's `Gen k`, with `substWP : a₀ ↦ pad₀ pad₁, a_{i+1} ↦ t_i s_i`. Define `TWP rels` as
    `(allGens k).map … ++ rels.map substWP ++ allGens × substWP rels`, and `gListP = [] :: TWP`.
    - `frameHyp_vTP` is a copy of `frameHyp_vT`: positions 0–3 are again `[], x, pad₀, pad₁`.
@@ -152,11 +150,14 @@ since `private` is not importable.
      The matrix part (`Lhat`, `faithful_A/B`, `Smat`, `refl_vec2`) is public; reuse it.
      The goal is `isTrivial_iff_reflP`, plus `LTP rels u := Lam (wmat (commWP u)) 1` with
      `LTP_mul_inv` and `LTP_inv_mul`.
-3. **`Tang/InstanceT.lean`, part 2.** Instantiate with `KTP`, `ETP`, `XTP`, `YTP`, `pTP`, `QTP` (copies of
-   `Instance.lean`'s with `vTP`/`mTP`), define `quiverOfT`, prove **`isTrivial_iff_mutEquivT`**, then
+5. **`Tang/InstanceT.lean` (new file, milestone 5).** Reuse the numbering `eTTg (mTP rels)` and `NTTof` of `InstanceS2.lean`.
+   Instantiate with `KTP`, `ETP`, `XTP`, `YTP`, `pTP`, `QTP` (copies of
+   `Instance.lean`'s with `vTP`/`mTP`; `QTP` as `QT` in `InstanceS2.lean`), define `quiverOfT`, prove **`isTrivial_iff_mutEquivT`** (as `isTrivial_iff_mutEquivS2`, with
+   `rowOrbit_iff_mutEquivS2_Kstar (slimG (mTP rels) _) (ehyp_Emat (vTP rels) (frameHyp_vTP rels)) …`, or the
+   generic-`Kst` version), then
    `NTT_eq : NTT rels = 38 * mTP rels + 34` and `mTP = (2(k+1)+2)(r+1)`.
    `#eval` for ⟨a⟩ (186), ℤ² (490), S₃ (946).
-4. **`Exec/PerProgramT.lean`.** `twoGenRels` produces `Word 2 = Word (1+1)`, so T1 applies directly.
+6. **`Exec/PerProgramT.lean` (milestone 6).** `twoGenRels` produces `Word 2 = Word (1+1)`, so T1 applies directly.
    Closed form `N = 912 q + 718`. Antihydra 39,022, K211 1,166,254, K215 1,188,142 as theorems via
    `quads_length`/`simStd_quads_length` and `presRels_length`, in the style of `PerProgramS`.
 

@@ -23,3 +23,9 @@
 - 2026-11-30T14:21:00-08:00 appending axiom note to Q6Shared; final rebuild; milestone 2 done
 - 2026-11-30T14:21:35-08:00 writing handoff section in TRIM.md (context large)
 - 2026-11-30T14:21:43-08:00 milestone 2 done + handoff written; reporting
+- 2026-11-30T14:22:34-08:00 milestone 3: writing Tang/InstanceS2.lean (separate file so part 2 can be a new file InstanceT.lean)
+- 2026-11-30T14:22:59-08:00 first build of InstanceS2
+- 2026-11-30T14:23:21-08:00 InstanceS2 builds; axioms + smoke entries
+- 2026-11-30T14:23:42-08:00 smoke OK (anchor (false,0)=idx 256: -4p_fQ; (true,0)=259: +4p_fQ; W=4Q=41124); wrapping 3 long lines
+- 2026-11-30T14:24:24-08:00 milestone 3 done; updating TRIM.md handoff
+- 2026-11-30T14:24:37-08:00 handoff updated; DONE (stopping after milestone 3 as instructed)
