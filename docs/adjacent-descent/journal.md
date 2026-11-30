@@ -1079,3 +1079,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Wrote docs/lean-ug/READABLE-DECIDE-BLUEPRINT.md (R0–R6, ~1000 lines). Launching helper (reuse a6cb7dae).
 - R0 done (06eb0a0; light Search chain, check_closure.py). Gap: genericity lemmas live in UserImpl/CapSage/CapGeneric/CapGenericB (genericity, not CAP). Checking their closures; plan option (a) + fresh helper for R1–R6.
 - Decision (a): allow CapGeneric/CapGenericB/CapSage (genericity; closures light). Forbidden = Wide/, UserImpl/Cap/ dir, UserImpl/Term*. Fresh helper launched for R1–R6.
+- v3 SIMPLIFICATION (user's question led to it): no descent needed.
+  - Decide = box BFS ∨ ∃σ ∃ candidate ∈ Cand0(σ) (finite) certifying at m* (first m with rows sign-coherent with ±sgn λ₊).
+  - Completeness: select_exists + axis_chamber slice candidate + certexists_plus.
+  - Soundness: theoremA_core.
+  - Helper redirected.

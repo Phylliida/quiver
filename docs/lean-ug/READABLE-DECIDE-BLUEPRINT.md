@@ -1,5 +1,15 @@
 # Blueprint: a readable decidability proof, formalized (2026-11-29)
 
+> **v3 update (same day): the descent is not needed.** `cand0_finite` makes the candidate set at each order finite.
+> So the algorithm is: box breadth-first search ∨ ∃ order σ ∃ candidate `(N, S) ∈ Cand0(σ)` whose rows
+> (`S`-coordinates of `c_U^m e_k`, at the first `m` where they are sign-coherent with `±sgn λ₊`) form a
+> Speyer–Thomas certificate (`theoremA_core`).
+> * **Completeness:** `select_exists_lambda_cls`, then the slice candidate from `axis_chamber` (its start family
+>   is nonnegative because `PosSys = WPos w`), then `certexists_plus`.
+> * **What it removes:** the descent, its halting, the no-stuck lemma and `cand_dies`.
+>
+> Sections 1–4 below describe the earlier v2, which went through the descent.
+
 **Goal (user).** Formalize the readable proof that mutation-acyclicity is decidable
 (`docs/adjacent-descent/DECIDABILITY-OUTLINE.md`), then write it up. The Lean proof should mirror the paper step by
 step, with a **light dependency footprint**: no `Wide/` (Route A), no `UserImpl/Cap*`, no `UserImpl/Term*`, no
