@@ -1,0 +1,9 @@
+import Mathlib
+#check @finProdFinEquiv
+#check @finSumFinEquiv
+#check @finTwoEquiv
+#check @List.prod_eq_foldl
+#check @List.foldl_map
+#check @Matrix.reindex_apply
+#check @Matrix.matrix_eq_sum_single
+#check @Bool.toNat_le
