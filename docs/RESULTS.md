@@ -17,6 +17,27 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Decidability via frames modulo the Coxeter shift (2026-11-30, Lean + draft)
+
+**Mutation-acyclicity is decidable by testing finitely many root frames on their whole Coxeter orbits**
+(`framesYesAll_iff`, `Frames/DecideAll.lean`; draft `writeup/frames-decidability.tex`, 11 pp). The idea came from
+prover round 26 (`prover-logs/prover-logs-26.txt`).
+- **The procedure.** Box search with `|b_ij| ≤ 2`. Otherwise, for each order σ:
+  - list the targets Q: upper labelled, connected and wild, with the same Coxeter polynomial, and with
+    `Σ b² ≤ n + tr c` (the trace bound);
+  - list the normalized frames L: `LᵀU(Q)L = U`, columns real roots, `ρ⁻¹ < Σ|ℓ⁺(Le_k)| ≤ 1`;
+  - test whether some `gΦ^mL` passes Speyer–Thomas.
+- **Proof.**
+  - Soundness is `theoremA_core`.
+  - **Completeness is trivial:** the seed's c-vector frame passes at m = 0 (`seed_frame`). There is no τ-shift.
+  - Finiteness uses the slice-chamber height `φ_u` (`axis_chamber`) together with `ab = κ_Q` (`lemma_ab`).
+  - **The window is effective:** the inversion set of Φ is {P_m} (`lemma_inv`, `lemma_stable`), so once the signs
+    reach their eventual pattern they stay (`prop_window`).
+- **Explicit bounds** are in `Frames/Effective.lean`: `thm_finite`, `cor_height` and `prop_window`, matching the paper
+  one to one.
+- **Dependencies.** 1,660 lines in total. All standard axioms. The closure contains no Select*, Wide, CAP or Term
+  files. The logical dependencies exclude the τ-shift development (77 modules).
+
 ## A readable decidability proof (2026-11-29, Lean + draft)
 
 **Mutation-acyclicity is decidable by testing finitely many "acyclic models"** (`readableYesAll_iff`,

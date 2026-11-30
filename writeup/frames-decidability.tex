@@ -30,9 +30,6 @@
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\StOk}{StOk}
 
-% Lean names of the effective lemmas (filled in when the formalization lands)
-\newcommand{\LEANPSIGNS}{}\newcommand{\LEANSTABLE}{}\newcommand{\LEANAB}{}\newcommand{\LEANFIN}{}\newcommand{\LEANWIN}{}
-
 \title[Mutation-acyclicity is decidable]{Mutation-acyclicity is decidable:\\ frames modulo the Coxeter shift}
 \author{Research notes (draft, 30 November 2026)}
 \thanks{Written with the assistance of Claude (Anthropic). Not refereed. Every numbered statement corresponds to a declaration of the Lean development \lean{lean/QuiverMutation/} (table in Appendix~\ref{app:lean}).}
@@ -455,7 +452,7 @@ Quivers on $n\le2$ vertices are acyclic, and disconnected quivers are decided co
 \appendix
 
 \section{Correspondence with the Lean development}\label{app:lean}
-The procedure and its correctness are formalized in \lean{lean/QuiverMutation/Frames/} (namespace \lean{QuiverMutation.Frames}; about 870 lines on top of the library), using only Lean's standard axioms. The import closure of the final module contains no file on wide subcategories, on the entry cap, on the termination of the adjacent program, or on the selection of sign-stable seeds (checked by \lean{scripts/check\_closure.py}). The constants on which the final theorem depends come from 77 library modules; none of them belongs to the $\tau$-shift development except a few elementary rotation lemmas for acyclic quivers. The statements are relational: the individual finite checks (the Perron data, real-root membership; the latter is decided in the library by \lean{rootTestC\_iff}) are not re-implemented there.
+The procedure and its correctness are formalized in \lean{lean/QuiverMutation/Frames/} (namespace \lean{QuiverMutation.Frames}; about 1660 lines on top of the library, of which \lean{Effective.lean} holds the explicit bounds of Lemma~\ref{lem:ab}, Corollary~\ref{cor:height}, Theorem~\ref{thm:finite} and Proposition~\ref{prop:window}), using only Lean's standard axioms. The import closure of the final module contains no file on wide subcategories, on the entry cap, on the termination of the adjacent program, or on the selection of sign-stable seeds (checked by \lean{scripts/check\_closure.py}). The constants on which the final theorem depends come from 77 library modules; none of them belongs to the $\tau$-shift development except a few elementary rotation lemmas for acyclic quivers. The decision theorems \lean{framesYes\_iff}, \lean{framesYesAll\_iff} and \lean{frames\_halts} need only the finiteness of the normalized frames and of the window; \lean{Effective.lean} proves the explicit forms used by the algorithm, with the same standard axioms and an import closure of 108 modules. The statements are relational: the individual finite checks (the Perron data, real-root membership; the latter is decided in the library by \lean{rootTestC\_iff}) are not re-implemented there.
 
 \medskip
 {\small\begin{tabular}{@{}ll@{}}
@@ -465,17 +462,18 @@ Proposition~\ref{prop:cert}, Lemma~\ref{lem:shift} & \lean{Certificate.Valid.exi
 Lemma~\ref{lem:transport} & \lean{seedOrder} \\
 Theorem~\ref{thm:ringel} & \lean{spectralData\_nonempty} \\
 Theorem~\ref{thm:arrow} & \lean{arrow\_ineq} \\
-Theorem~\ref{thm:slice}, Corollary~\ref{cor:height} & \lean{axis\_chamber}, \lean{roots\_bounded\_finite} \\
+Theorem~\ref{thm:slice} & \lean{axis\_chamber} \\
+Corollary~\ref{cor:height} & \lean{cor\_height}, \lean{roots\_bounded\_finite} \\
 Lemma~\ref{lem:roottest} & \lean{rootTestC\_iff} \\
-Lemma~\ref{lem:psigns} & \lean{ellP\_yp\_pos\_comb}, \lean{pq\_ne\_zero}, \lean{perron\_limit\_plus} \LEANPSIGNS \\
-Lemmas~\ref{lem:inv}, \ref{lem:stable} & \lean{coxeter\_inv\_nonpos\_iff} \LEANSTABLE \\
+Lemma~\ref{lem:psigns} & \lean{ellP\_yp\_pos\_comb}, \lean{chiV\_yp\_ym}, \lean{pq\_ne\_zero}, \lean{perron\_limit\_plus} \\
+Lemmas~\ref{lem:inv}, \ref{lem:stable} & \lean{lemma\_inv} (\lean{coxeter\_inv\_nonpos\_iff}), \lean{lemma\_stable} \\
 Definitions~\ref{def:frame}, \ref{def:test} & \lean{Target}, \lean{IsFrame}, \lean{frameRow}, \lean{RowsOK}, \lean{OrbitCertifies} \\
 Lemma~\ref{lem:frame} & \lean{IsFrame.conj}, \lean{isFrame\_shift}, \lean{target\_of\_frame}, \lean{targets\_finite} \\
-Lemma~\ref{lem:ab} & \lean{frame\_compare} \LEANAB \\
+Lemma~\ref{lem:ab} & \lean{lemma\_ab}, \lean{kappaQ}, \lean{frame\_pairing} \\
 normalization & \lean{sP}, \lean{NormalizedBy}, \lean{sP\_shift}, \lean{exists\_normalized\_shift} \\
-Theorem~\ref{thm:finite} & \lean{normalized\_frames\_finite} \LEANFIN \\
+Theorem~\ref{thm:finite} & \lean{thm\_finite} (\lean{normalized\_bound}) \\
 Proposition~\ref{prop:sound} & \lean{orbitCertifies\_sound} \\
-Proposition~\ref{prop:window} & \lean{window}, \lean{orbitCertifies\_iff\_window} \LEANWIN \\
+Proposition~\ref{prop:window} & \lean{prop\_window}, \lean{GoodPlus}, \lean{GoodMinus}, \lean{orbitCertifies\_iff\_good} \\
 Theorem~\ref{thm:complete} & \lean{seed\_frame}, \lean{orbitCertifies\_shift} \\
 Lemma~\ref{lem:psd} & \lean{entries\_le\_two}, \lean{boxYes\_of\_le\_two} \\
 Theorem~\ref{thm:indef} & \lean{isWild\_of\_not\_psd} \\

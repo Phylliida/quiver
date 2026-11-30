@@ -1157,3 +1157,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   (explicit H_k); §5 orbit test, soundness, window (effective M±), completeness; appendix Lean table with \LEAN* placeholders
   for (E1)/(E2) names pending helper.
 - Impostor batches done: 18 NO (12 with Λ≠∅, 0 models at Λ), 6 YES (models at Λ), 11 timeouts. Filled §4 of PROVER-PROMPT-IMPOSTOR.md.
+- USER: formalize the paper's explicit bound -> already (E1); sent helper exact Thm finite / Cor height / Prop window statements from frames-decidability.tex to match 1:1.
+- Helper DONE E1/E2: Frames/Effective.lean (792 lines; 2a97a6a, b06359a): chiV_yp_ym, lemma_ab, thm_finite, cor_height, lemma_inv, lemma_stable, prop_window. Verifying.
+- VERIFIED E1/E2 (std axioms, statements match paper, closure strict OK 108/123). Paper table filled; RESULTS.md entry added.
