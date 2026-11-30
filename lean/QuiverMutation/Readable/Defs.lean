@@ -1,7 +1,7 @@
 import QuiverMutation.UserImpl.SearchHalt
 import QuiverMutation.Certexists
 import QuiverMutation.TheoremA
-import QuiverMutation.DecideExp
+import QuiverMutation.Readable.Box
 
 /-!
 # A readable decision procedure for mutation-acyclicity: definitions, soundness, halting
@@ -79,9 +79,6 @@ def OrderCertifies (B : Mat n) (σ : Equiv.Perm (Fin n)) : Prop :=
   ∃ (lp lm : ℝ) (vp vm : Fin n → ℝ), SpecData (companionAt B σ) lp lm vp vm ∧
     ∃ p ∈ Cand0 (companionAt B σ) (beacon (companionAt B σ) vp vm), CandCertifies (companionAt B σ) vp p
 
-/-- **The box search succeeds**: the breadth-first search inside `|b_ij| ≤ 2` reaches an acyclic quiver. -/
-def BoxYes (B : Mat n) : Prop := ∃ M ∈ reach 2 B, IsAcyclic M
-
 /-- **The answer YES** of the readable procedure (connected case). -/
 def ReadableYes (B : Mat n) : Prop := BoxYes B ∨ ∃ σ, OrderCertifies B σ
 
@@ -153,12 +150,6 @@ theorem orderCertifies_sound {B : Mat n} (hB : IsSkew B) {σ : Equiv.Perm (Fin n
     (h : OrderCertifies B σ) : MutationAcyclic B := by
   obtain ⟨lp, lm, vp, vm, hd, p, hp, hc⟩ := h
   exact candCertifies_sound hB hp.1 hc
-
-/-- **A successful box search proves mutation-acyclicity** (every element of `reach` is a mutation of `B`). -/
-theorem boxYes_sound {B : Mat n} (h : BoxYes B) : MutationAcyclic B := by
-  obtain ⟨M, hM, hac⟩ := h
-  obtain ⟨l, rfl⟩ := exists_seq_of_mem_reach hM
-  exact ⟨l, hac⟩
 
 /-- **Soundness of the readable procedure.** -/
 theorem readableYes_sound {B : Mat n} (hB : IsSkew B) (h : ReadableYes B) : MutationAcyclic B := by
