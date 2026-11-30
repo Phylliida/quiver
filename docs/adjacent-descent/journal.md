@@ -921,3 +921,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   interval with total traffic ≤ r2^{r−1}a_j (identity Σ m_kℓ·traffic_ℓ = u+v between consecutive k-firings,
   spanning tree from j). Checked: correct. Localized uniform growth ⇒ central part O((r+1)^{14} log(1+a_j)).
   Unpaid: omitted-node intervals. Recording R22.3/22.4, prompt v7.1 (C9, C10).
+- Helper done: Part A (sageS versions, CapGeneric/CapGenericB/CapSage, 0d93df7) + Pair rule (RulesPair, f50326e); Flip not done (needs imaginary-cone arg, ~600-1000 lines). Verifying build + axioms.
+- Verified helper A + Pair (build OK, axioms 1-3 OK, theorems in Axioms2). Sent Part C (CAP M1–M11 → EntryBoundOK; checkpoint after M8.1). Flip queued.
+- User explicitly asked: run a fable subagent on DESCENT v7.1 (bcd0120). Output → docs/adjacent-descent/prover-runs/fable-descent-v7.1.md. Opus helper still on Part C (2 agents total).
+- Fable prover launched (background). Now: plan 2.1 — canonical companion section in PAPER-DRAFT.md (dictionary rotation = μ⁺ at slope-first source = ρ_nσ_{n-1}⋯σ_1; τ-orbit of slope-reference companions; up to wiggles/iso; links to NT remark l.993).
+- User will run Fable 5.2 themselves; stopped my fable agent (had only opened the file). Continuing 2.1.
+- 2.1 done: PAPER-DRAFT.md canonical-forms section (Lemma rotation=τ=ρ_nσ_{n-1}⋯σ_1 with direct c-vector check; Theorem canonical companions (1)-(4); remark vs NT l.993; NT citation needs Scott's OK).

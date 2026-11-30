@@ -66,6 +66,63 @@ stating).
 * Caldero–Keller is used only in (⇒). A CK-free alternative: Lean's `relSeed` gives reflection proximity for
   certified quivers. Check whether it applies directly to acyclic inputs.
 
+## Canonical forms in companion language (2026-11-29)
+Source for the braid-group facts: Neville–Thomas, *A skew-symmetrizable extension of the theory of cyclically
+ordered quivers* (`spth.tex`, unpublished, shared with permission; ask Scott before citing). Notes are in
+`docs/spth-notes.md`.
+
+**Setting.**
+* A linearly ordered quiver `(B, ≺)` has the companion `U_{(B,≺)}`: upper unitriangular in the order `≺`, with
+  `U_ij = −b_ij` for `i ≺ j`.
+* It is the Gram matrix of the exceptional sequence `(e_1,…,e_n)` for the form `⟨e_i,e_j⟩ = U_ij`.
+* The signed braid group acts on such sequences, and so on companions:
+  * `σ_i` swaps entries `i, i+1` and reflects the moved one;
+  * `ρ_i` negates entry `i`.
+* NT, Thm "proper mutation braid group": if `(+)_{i_k}` holds with partner `i_j`, then
+  `U_{μ⁺_{i_k}(B)} = ρ_j σ_{j−1}⋯σ_k U_B`. NT, Prop "wiggles": a wiggle acts as `σ_k`, by conjugation with a
+  transposition.
+
+**Lemma (rotation = τ).**
+* **Hypotheses.** `R` is connected, acyclic and upper labelled, and vertex `1` is a source.
+* **Conclusion.** `(+)_1` holds with partner `n`. The proper mutation `μ⁺_1` is the source reflection with the new
+  order `2 ≺ ⋯ ≺ n ≺ 1`, and
+  $$U_{(\mu_1R,\;2\prec\cdots\prec n\prec 1)} = \tau(U_R),\qquad \tau := \rho_n\sigma_{n-1}\cdots\sigma_1 .$$
+* **Direct check.** Braiding `e_1` past `e_2,…,e_n` gives `(s_{e_1}e_2, …, s_{e_1}e_n, e_1)`, and `ρ_n` turns the
+  last entry into `−e_1`. These are the c-vectors after the source mutation, `c_k = e_k + b_{1k}e_1` and
+  `c_1 = −e_1`, in the new order.
+* **Reading.** `τ` is a cyclic shift followed by one sign (NT, Prop "cyclic shifts").
+
+**Theorem (canonical companions).**
+* **Hypotheses.** `B` is skew-symmetric, connected, wild and mutation-acyclic. `𝒮(B)` is the set of slope
+  references in its class, each listed by increasing slope. That listing is an upper labelling, so `U_R` is
+  defined.
+* **Conclusion.**
+  1. Up to relabelling, `{U_R : R ∈ 𝒮(B)}` is a single orbit of `⟨τ⟩` acting modulo wiggles, with at most `n`
+     members. Wiggles account for ties in slope: tied vertices carry no arrows between them, and their
+     simultaneous rotation is a product of `τ` with wiggles.
+  2. One member is computable in polynomial time (`SLOPEREF-PROOF.md`, Step 4).
+  3. For `B, B′` both of this kind: `B ~ B′` iff a slope reference of `B′` is isomorphic, as a weighted digraph, to
+     a member of the orbit. That is at most `n` isomorphism tests.
+  4. The slope order is a linear extension of the acyclic `R`, hence totally linearly proper (NT, main theorem;
+     [Ne] in the skew-symmetric case). Rotations are proper mutations. So the orbit lies in the proper mutation
+     class of `(B, ≺_B)`, where `≺_B` is the totally proper order of `B` (unique up to wiggles and cyclic
+     shifts, [FN, Thm 2.16]).
+* **Proof.** Conclusion 1 follows from `SLOPEREF-PROOF.md` (Steps 2–3: the slope references are the window cuts,
+  and consecutive cuts differ by rotations at the minimal-slope source) together with the Lemma. Conclusions 2–4
+  are as cited.
+
+**Remark (relation to NT).**
+* NT write (l.993) that no algorithm or canonical representative is known for the signed braid orbit of a
+  companion. For connected wild mutation-acyclic quivers, the theorem gives canonical representatives of the
+  *proper mutation class*: the `τ`-orbit of slope-reference companions.
+* Fixing labels needs a canonical labelling of a weighted digraph. That is quasi-polynomial (Babai's canonical
+  forms), and our lower bound shows it is GI-hard.
+* **Open.** This does not decide equality of braid orbits, which contain companions of all complete exceptional
+  sequences. Whether the braid orbit of an acyclic companion determines the mutation class is plan item 2.2
+  (`docs/skew-symmetrizable/PLAN.md`).
+* **Finite/affine components.** Trees: all orientations, canonical up to isomorphism. `Ã_n`: the class is fixed
+  by `{p, q}`; take the orientation with the `p` clockwise arrows consecutive.
+
 ## Points to check
 1. **Weighted DAG isomorphism to GI.** Cite the standard reduction, with gadgets for arrow multiplicity and
    direction.
@@ -76,7 +133,9 @@ stating).
 3. **Certificate output.** Make `decidePoly` return the acyclic quiver, and state its polynomial size bound.
    Entries are bounded via `smallSeed` (`|q_ij| ≤ n + n(1+M)^n`, i.e. polynomial bit size).
 4. **The slope-reference citations** (`SLOPEREF-PROOF.md`, points 2–3).
-5. **Is the problem in GI even without the promise that `B` is mutation-acyclic?** No: the general problem is
+5. **NT citation.** The canonical-forms section cites the unpublished Neville–Thomas paper. Ask Scott before
+   citing, and check its theorem numbers in the final version.
+6. **Is the problem in GI even without the promise that `B` is mutation-acyclic?** No: the general problem is
    not known to be decidable. Our statement keeps the promise, and checking it is part of the algorithm
    (`decidePoly` on `B`).
 
