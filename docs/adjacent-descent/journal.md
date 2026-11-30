@@ -981,3 +981,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP1 (me): new file UserImpl/RulesGen.lean — generic rule-parameterized loop (loopBodyG), generic sim lemmas; rules JFires/BFires/PSFires on strict height-lower sets via subFam/jval/bval; FlipFires at the selected move.
 - CAP COMPLETE (87de0ad): entryBoundOK_capE unconditional; capped sageS theorems (CapFinal.lean). Verified (+QuiverMutation build, axioms 183). Helper 1 → WP2 Flip (RulesFlip.lean: FlipFires, flipFires_contra). RESULTS.md updated.
 - WP1 (prefix rules + generic loop) and WP6 (silent_no_vanishing: silent J/b/PS ⇒ Z = ∅) done in RulesGen.lean.
+- WP7 (me): Lemma P + Theorem C⁺ first (fable/REPORT.md §3.1–3.2).
+- WP7: writing UserImpl/LemmaP.lean (Aut(χ) commutes with c via mul_reflProd_simple; eigenlines preserved under explicit simplicity hyp; κκ'=1 via signForm + isotropy (|lp|,|lm| ≠ 1 from det)).
+- WP7 Lemma P done: LemmaP.lean (aut_comm, aut_eig, bform_aut, bform_isotropic, lemmaP with explicit eigenline-simplicity + l²≠1 hyps).

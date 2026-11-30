@@ -218,3 +218,7 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjG_true
 #print axioms QuiverMutation.UserImpl.adjG_iff_of_noFire
 #print axioms QuiverMutation.UserImpl.silent_no_vanishing
+-- Termination WP7: Lemma P (2026-11-29)
+#print axioms QuiverMutation.UserImpl.aut_comm
+#print axioms QuiverMutation.UserImpl.bform_aut
+#print axioms QuiverMutation.UserImpl.lemmaP
