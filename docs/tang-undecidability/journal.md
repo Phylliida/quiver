@@ -119,3 +119,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   conjugation by Δ(θ g⁻¹); faithfulness both cases incl. C E01 = 0 ⇒ det C = 0); §2.5.4 gcds (≤K*, 4p_f, 4p_f²) + P1–P3 +
   p_f = Pb + idx ✓; row gcd invariance ✓. Prop 5.1 / Lemma 4.1 / §6 details to be checked at milestone review.
   Committed. Q0 -> continue the Q blueprint agent (user rule: reuse finished helpers). Q order: Q0..Q6, Q7..Q12.
+- 2026-11-29: N2 reviewed (no sorry/noncomputable, IsTrivial verbatim, build clean, std axioms, #eval sanity) and committed. Next: N4 via the N agent.
