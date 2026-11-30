@@ -103,3 +103,18 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user shared prover-logs/improved-gadget.txt — reading.
 - 2026-11-30: improved-gadget.txt = MIRROR construction (arrow-reversed copy of the main component, paired mutations cancel frozen–frozen corrections exactly). Coordinator checked cancellation theorem + soundness (projection, components, orientation separation via sign-generalized Shape). N = 10 mT + 10 (S3 ≈ 250, Antihydra ≈ 10.3k, K211 ≈ 307k) but nonzeros ≈ ×2 (two dense main blocks). User: formalize as a VARIANT, keep gadget-min running. docs/size-reduction/MIRROR.md written; queued for next free slot.
 - 2026-11-30: bit-size tracks F+W reviewed (Tang/FrameG 468: frame_iffG for any D with DHyp; FrameP 266: per-pair offsets, entries ±4/±6 vs 8198; WordProblem/Tietze 125; PowerPres 556: isTrivial_presRelsP_iff, isTrivial_commWordP (Antihydra longest relator 20 vs 134 letters); PowerPresStd 105; Tang/SlimBound 93 (bound 4); Tang/InstancePair 81: isTrivial_iff_mutEquivP, gadget–marker entry −68 vs −41060) and committed. Remaining bit-size: B-I1 generic instance, B-E1 per-program, B-E2/E3 exporter. Next slot: MIRROR variant (bit agent at 565k context → fresh agent).
+- 2026-11-30: fresh agent launched for MIRROR variant M1–M5 (journal docs/size-reduction/journal-M.md, scratch lean/scratch-M/). Queue after next free slot: final combined instance (B-I1 generic over letter rep + all reductions), B-E1 per-program, B-E2/E3 exporter.
+- 2026-11-30: user added more to prover-logs/improved-gadget.txt — reading all.
+- 2026-11-30: improved-gadget.txt (extended) read in full. New claims: (1) full 4-vertex syllables (i,+,0/1),(i,−,0/1)
+  cancel ALL data–data frozen corrections (rows (d,d,−d,−d), nonadjacent block) — correct; (2) 2 global markers
+  M1=(c,−c,c,−c), M2=(c,−c,−c,c) per block (c_i = 4i) also cancel and are invisible to pair moves; equal mates from an
+  INVERTIBLE E (sign choice; Pf argument) instead of per-pair markers — plausible; constructive invertible E needed for
+  Lean (idea: block-pair dominance via per-pair offsets); (3) single guard vertex h → all frozen (source) freezes them
+  using the computational kernel vector 1 — correct (guard mutations don't change F: corr(−λ_f, λ_g) = 0); N = 4m+7;
+  (4) 4m+4: no markers (distinct per-pair L_ij identify blocks; global ± swap excluded mod 4) + self-freezing via
+  QP = 0, rank Q = 4 (QQᵀ invertible) — plausible, more intricate; (5) single-vector orbit (reflection level only;
+  quiver lifting open); (6) dropping q² relators — already done in our BLUEPRINT-Q; (7) Ol'shanskii CEP ⇒ m ≤ 3r+3 —
+  deep, not formalizable cheaply; KLR arXiv 2609.10461: 3-gen 9-relator undecidable group with Lean formalization
+  reported ⇒ potential explicit ~250–330-vertex undecidable quiver with our pipeline. Mirror agent told to pause.
+- 2026-11-30: numeric check sc2.py: with Tang-structured E (|E| = L ∓ A/2), full 4-vertex moves + 2 global markers: frozen–frozen block unchanged 320/320, markers invisible (random E breaks antisymmetry — structure needed). User added more to improved-gadget.txt — reading lines 1594+.
+- 2026-11-30: user chose staged SC (stage 1 4m+7, stage 2 4m+4, stage 3 4m+2) + KLR check. SELF-CANCEL.md written (+ numerics/selfcancel_check.py). Mirror agent → stage 1 after its current milestone.
