@@ -870,3 +870,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - User prefers .md files over Claude Docs (not greppable). Wrote docs/RESULTS.md (same content as the doc, all 8 sections). Memory md-files-not-docs saved. Tier 1 helper in progress (RulesRoots done: psiFinite_of_obtuse; R1, Tri next).
 - Started docs/mutation-equivalence/PAPER-PLAN.md: route via decidePoly certificates + RelCert slope references (relSeed, slopeRef_within: CK-free, ≤ n² reflections) + flip classes; main open point: slope references enumerable/canonical up to rotation; labelled poly, unlabelled → acyclic-quiver isomorphism (GI, quasi-poly).
 - Wrote PROVER-PROMPT-SLOPEREF.md: goal = slope references unique up to rotation (≤ n up to relabel) + poly computation; facts: sorted⇒upper, source_step, existence ≤ n², slope transport, Theorem M, CK [known], reflection–slice [known], exact sign tests; barriers: window cuts, every reference arises, ties, poly time. Complete-resolution block included.
+- Tier 1 DONE ed2c154 (verified): psiFinite_of_obtuse (6.1(a), positive heights as hypothesis), R1/Tri soundness
+  (not_psiFinite_of_r1Fires/triFires), AdjRunsWithRules (adjRules_true, adjRunsWithRules_of_adjRunsWith,
+  adjRules_no_best_class at good rational s). Sage's irrational s not covered (as before).
+- Helper (reused) on task (1): runnable decidePoly via @[csimp] fast array implementations (proved equations,
+  may be added right after defs in existing files), timings, differential tests vs Lean exp deciders / Python /
+  Sage if available. Task (3) (Tier 2 rules + CAP) queued after.

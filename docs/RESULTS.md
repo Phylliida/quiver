@@ -171,3 +171,13 @@ cut the exponent 272.** Prompts are in `docs/adjacent-descent/`.
 | Entry sizes along the descent: O(n²L) bits in place of 6n^5 L | not yet written | Bounds predate the spectral gap |
 | Mutation equivalence in polynomial time (labelled), or via graph isomorphism (unlabelled) | paper planned | Reduction to certificates, reflection classes and GI |
 | A classification-free ν ≥ ν(E₁₀) would give Lehmer's number as the exact gap | none | Proved: ν ≥ 2 + 1/231 |
+
+## Update: loop rules in Lean (2026-11-29, commit ed2c154)
+
+**The adjacent program's loop-detection rules R1 (isotropic pair) and Tri (rank-one triple) are proved sound in
+Lean.**
+* Lemma 6.1(a): an obtuse end makes ψ generic with finitely many real roots of bounded height
+  (`psiFinite_of_obtuse`).
+* The rule-augmented program `AdjRunsWithRules` returns the original answer whenever the original halts, and its
+  YES answers are sound.
+* At the best class and a good rational `s`, no rule fires on mutation-acyclic inputs.
