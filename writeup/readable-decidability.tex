@@ -37,14 +37,14 @@
 \begin{document}
 
 \begin{abstract}
-A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. Decidability was first proved by Tang for all skew-symmetrizable matrices. We give a short proof for quivers whose idea fits in one sentence: for each linear order of the vertices, the unipotent companion of the quiver has only finitely many ``acyclic models'' on which a Coxeter-beacon functional is positive, and the quiver is mutation-acyclic exactly when one of them passes a Speyer--Thomas sign test. Finiteness uses a trace (Markov) bound and Ringel's positive Perron eigenvectors; completeness uses a monotonicity property of the Perron eigenvectors (the arrow inequality) and the $\tau$-shift of seeds. No step bounds, descent arguments or explicit size estimates are needed.
+A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. Decidability was first proved by Tang~\cite{Ta} for all skew-symmetrizable matrices. We give a short proof for quivers whose idea fits in one sentence: for each linear order of the vertices, the unipotent companion of the quiver has only finitely many ``acyclic models'' on which a Coxeter-beacon functional is positive, and the quiver is mutation-acyclic exactly when one of them passes a Speyer--Thomas sign test. Finiteness uses a trace (Markov) bound and Ringel's positive Perron eigenvectors; completeness uses a monotonicity property of the Perron eigenvectors (the arrow inequality) and the $\tau$-shift of seeds. No step bounds, descent arguments or explicit size estimates are needed.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Breadth-first search over mutation sequences halts on every mutation-acyclic quiver, so mutation-acyclicity is semi-decidable; the content of decidability is a procedure that recognizes the other quivers. Our procedure, for a connected quiver $B$ of wild type, is:
+Decidability of mutation-acyclicity was first proved by Tang~\cite{Ta}, for all skew-symmetrizable matrices, by bounding the size of a tilted algebra whose relation extension has the given quiver and testing the finitely many rigid candidates for quasitiltedness. Our aim is a short and elementary proof for quivers. Breadth-first search over mutation sequences halts on every mutation-acyclic quiver, so mutation-acyclicity is semi-decidable; the content of decidability is a procedure that recognizes the other quivers. Our procedure, for a connected quiver $B$ of wild type, is:
 
 \begin{enumerate}[label=(\arabic*)]
 \item for each linear order $\sigma$ of the vertices, form the unipotent companion $U=U(B,\sigma)$, its Coxeter matrix $c=-U^{-1}U^T$, and a \emph{beacon} $\psi$ built from the two eigencovectors of $c$ at its dominant eigenvalue $\rho^{\pm1}$;
@@ -346,7 +346,7 @@ The Lean procedure uses the beacon at $s^2=2^{1/(n+1)}$ with Sage's sign normali
 \bibitem{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ 565 (2012).
 \bibitem{Ri94} C.~M.~Ringel, \emph{The spectral radius of the Coxeter transformations for a generalized Cartan matrix}, Math.\ Ann.\ 300 (1994).
 \bibitem{ST} D.~Speyer, H.~Thomas, \emph{Acyclic cluster algebras revisited}, in: Algebras, quivers and representations, Abel Symp.\ 8 (2013).
-\bibitem{Ta} Tang, \emph{decidability of mutation-acyclicity} (reference to be completed).
+\bibitem{Ta} Q.~Tang, \emph{Decidability of mutation-acyclicity}, arXiv:2611.00163 (2026).
 \end{thebibliography}
 
 \end{document}
