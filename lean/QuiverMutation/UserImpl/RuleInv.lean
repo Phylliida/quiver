@@ -140,4 +140,39 @@ lemma jval_bval_eq_of_span_eq (U : Mat n) (ψ : Fin n → ℝ) {v w : Fin k → 
   obtain ⟨P, hP, rfl⟩ := exists_change_of_span_eq hv hspan
   exact ⟨jval_change U ψ v P hP, bval_change U v P hP⟩
 
+/-! ### Along an infinite run -/
+
+/-- The vectors at the positions of a finite set, in increasing position order (state order). -/
+noncomputable def subFam (Δ : Fin n → Vec n) (s : Finset (Fin n)) {z : ℕ} (h : s.card = z) :
+    Fin z → Vec n := fun a => Δ (s.orderEmbOfFin h a)
+
+lemma range_subFam (Δ : Fin n → Vec n) (s : Finset (Fin n)) {z : ℕ} (h : s.card = z) :
+    Set.range (subFam Δ s h) = Δ '' (s : Set (Fin n)) := by
+  rw [show subFam Δ s h = Δ ∘ (s.orderEmbOfFin h) from rfl, Set.range_comp,
+    Finset.range_orderEmbOfFin]
+
+lemma linearIndependent_subFam {Δ : Fin n → Vec n} (hΔ : LinearIndependent ℤ Δ) (s : Finset (Fin n))
+    {z : ℕ} (h : s.card = z) : LinearIndependent ℤ (subFam Δ s h) :=
+  hΔ.comp _ (s.orderEmbOfFin h).injective
+
+/-- **`J` and `b` of the vanishing prefix are eventually constant** along an infinite run of linearly
+independent families with positive heights, and the vanishing heights tend to `0`. -/
+theorem run_jval_bval_const {S : Mat n} {φ : Fin n → ℝ} (U : Mat n) {Γ : ℕ → Fin n → Vec n}
+    (hrun : IsRun S φ Γ) (hpos : ∀ t k, 0 < ev φ (Γ t k)) (hind : ∀ t, LinearIndependent ℤ (Γ t)) :
+    ∃ (z : ℕ) (c₀ : ℝ) (T : ℕ) (hT : (Zset φ (Γ T) c₀).card = z), 0 < c₀ ∧
+      (∀ t, T ≤ t → ∃ ht : (Zset φ (Γ t) c₀).card = z,
+        (∀ k, ev φ (Γ t k) < c₀ → ev φ (Γ t k) < c₀ / 2) ∧
+        jval U φ (subFam (Γ t) _ ht) = jval U φ (subFam (Γ T) _ hT) ∧
+        bval U (subFam (Γ t) _ ht) = bval U (subFam (Γ T) _ hT)) ∧
+      (∀ ε, 0 < ε → ∃ T', ∀ t, T' ≤ t → ∀ k, ev φ (Γ t k) < c₀ → ev φ (Γ t k) < ε) := by
+  obtain ⟨z, c₀, T, hc₀, hT, hvan⟩ := run_span hrun hpos
+  obtain ⟨hTc, -, -⟩ := hT T le_rfl
+  refine ⟨z, c₀, T, hTc, hc₀, fun t ht => ?_, hvan⟩
+  obtain ⟨htc, hhalf, hspan⟩ := hT t ht
+  refine ⟨htc, hhalf, ?_⟩
+  have hsp : Submodule.span ℤ (Set.range (subFam (Γ t) _ htc)) =
+      Submodule.span ℤ (Set.range (subFam (Γ T) _ hTc)) := by
+    rw [range_subFam, range_subFam, hspan]
+  exact jval_bval_eq_of_span_eq U φ (linearIndependent_subFam (hind T) _ hTc) hsp
+
 end QuiverMutation.InfRun

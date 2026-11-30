@@ -977,3 +977,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP5 core done: UserImpl/InfRun.lean (IsRun, cnt monotone, run_structure, step_after_gap, run_span), std axioms; committed.
 - WP6 (me): UserImpl/RuleInv.lean — vmat/gramR/hts/Jval/bval via real matrices; invariance under change of basis W = V Pᵀ (P unimodular); same ℤ-span + independence ⇒ such P; then constancy along the run via run_span.
 - WP6 linear algebra done: RuleInv.lean (jval/bval invariance, exists_change_of_span_eq, jval_bval_eq_of_span_eq). CAP helper checkpoint 2 (M8.2, M9, M10; 720e2ed) verified via full build/axioms.
+- WP6 run statement done: run_jval_bval_const (J, b of vanishing prefix eventually constant; heights → 0).

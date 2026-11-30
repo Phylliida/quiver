@@ -204,3 +204,4 @@ open QuiverMutation
 #print axioms QuiverMutation.InfRun.bval_change
 #print axioms QuiverMutation.InfRun.exists_change_of_span_eq
 #print axioms QuiverMutation.InfRun.jval_bval_eq_of_span_eq
+#print axioms QuiverMutation.InfRun.run_jval_bval_const
