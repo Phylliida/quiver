@@ -1271,3 +1271,43 @@ finiteness of the search. The budget constants were not recounted.]
   * size-free monotone residual pruning.
 
   As a size-free replacement for the entry cap, it may be useful elsewhere.
+
+---
+
+# Round 26 (2026-11-29): `prover-logs/prover-logs-26.txt`
+
+The prover read the draft of the readable decidability paper and proposes a restructuring
+(**"frames modulo Coxeter shift"**). [checked by me; see the assessment below]
+
+## R26.1 Finitely many root frames modulo Coxeter shift
+* **Statement.** Fix `U` and a connected wild acyclic `V`. The integral `L` with `LᵀVL = U` and real-root columns
+  form finitely many orbits under `L ↦ ΦL`.
+* **Ingredients:**
+  * a covector `d ∈ span(ℓ₊, ℓ₋)` positive on a simple system, so only finitely many real roots have `|d| ≤ H`.
+    The prover cites Krammer, Thm 6.5.14: the eigenplane of an essential element meets the interior of the Tits
+    cone. Our slice-chamber theorem gives this too, for any generic `u`, and in our realization;
+  * normalization: `ℓ₊L = aλ₊` and `ℓ₋L = bλ₋`, with `ab` fixed by pairing invariance and `Φ`-shifts
+    multiplying `a` by `ρ`. Take `1 ≤ |a| < ρ`.
+* **What it removes:** the beacon, `s`, the start signs, positivity (M3)/(M4) and the one-row recovery.
+
+## R26.2 Testing a whole Φ-orbit
+* **Only signs change with `m`.** Pairings, the exchange matrix and the reflection product (up to conjugation) are
+  constant, so test every positive-first order.
+* **Sign changes are rare.** The sign of `Φ^m x` changes only when `Φ^m x ∈ ±F`, where
+  `F = {β > 0 : Φβ < 0} = {P_1, …, P_n}` (the projective classes).
+* **Locating the changes.** The prover uses Kannan–Lipton's orbit algorithm. A simpler route: `d` positive on a
+  simple system forces `ℓ±(x) ≠ 0` for every real root, so `|d(Φ^m x)|` grows exponentially in `|m|` and the sign
+  changes lie in a computable window. In fact there is at most one change per column.
+* **Completeness becomes trivial.** The actual seed's frame is enumerated up to shift and passes at its own `m`.
+  **No τ-shift and no sign test are needed.**
+
+## R26.3 Corrections (both valid)
+* `det(tU + Uᵀ)` has constant term 1.
+* The root test must reject when an iterate leaves the nonnegative cone, so that it terminates on non-roots.
+
+## Assessment
+* **A major simplification.** The paper becomes: trace bound to finitely many targets; finite frames modulo shift;
+  orbit test; box search.
+* **Dependencies:** Speyer–Thomas + Nakanishi–Zelevinsky, Kac, Ringel, and the slice theorem (or Krammer).
+* **The one risk:** Krammer's theorem is stated for the standard geometric realization. Using our own slice theorem
+  for a single `u` avoids that risk.

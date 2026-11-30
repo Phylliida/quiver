@@ -1096,3 +1096,13 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Helper launched: writeup/readable-tau-shift.tex (full τ-shift proof from ST+NZ+Kac). Me: full slice-chamber section (rotation lemma, sections/reachability, window lemma via projective/injective resolutions, Kac).
 - Writing: Lemma coxeter full proof, ST rep theorem + Lemma transport (seed orders, StOk via noncrossing), root-test lemma, full Completeness section (Perron lemma w/ resolutions, rotations, sections/reachability, window lemma, slice theorem), Lemma tau statement → Section tau (helper).
 - Completeness section rewritten self-contained (Perron lemma, arrow ineq w/ PSD lemma, rotations, sections, window, slice thm, tau stmt). 10pp. Waiting for helper's tau section.
+- User: write self-contained prover prompt for the impostor problem. Looking up the definition of proper orders / Λ(B).
+- KEY: writeup l.115/467: Fomin–Neville pair Q=(1,2,-2,0,-2,2) (NO) has a PROPER cyclic order whose companion is in the braid orbit of an acyclic companion (Q'). Must test whether Q has a beacon-positive model (would refute the impostor conjecture) before writing the prompt.
+- models.py sanity: Q' (acyclic) finds trivial T=I models at topological orders. Now Q (FN NO quiver).
+- RESULT: FN NO quiver Q=(1,2,-2,0,-2,2) HAS beacon-positive acyclic models at 12 of 48 (order,sign) pairs, e.g. sigma=(0,1,3,2) with T=I (signed companion is acyclic Euler form: sign-twist impostor). Naive impostor conjecture FALSE. Checking which orders are in Lambda(Q) and whether models pass the certificate.
+- At the 8 proper orders Lambda(Q) of the FN NO quiver: 0 models. Refined conjecture (proper orders) survives. Checking Q' and rank-3 cases.
+- Rank-3 NO (Markov-type) have no spectral data at Lambda orders; YES (2,-2,3) has models at all Lambda orders. Refined conjecture consistent. Looking for ground-truth rank-4 data for a batch test.
+- batch.py: random connected non-acyclic rank-4 quivers (entries |b|<=2), exact decider + models at Lambda orders. Running seeds 1,2 in background.
+- Wrote PROVER-PROMPT-IMPOSTOR.md (Conjecture I: proper order + positive model ⇒ mutation-acyclic). Batch results placeholder pending.
+- Reading prover-logs-26.txt.
+- Round 26 read and recorded: frames modulo Coxeter shift + orbit test; removes beacon/models/test/tau-shift. Slice theorem (one u) gives d; growth argument replaces Kannan-Lipton. Two valid corrections.
