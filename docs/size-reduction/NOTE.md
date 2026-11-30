@@ -19,3 +19,15 @@ Three independent reductions:
   split, no back states): K215 quads 5,811 → ≈ 1,300.
 Estimates for K215: (A) ≈ 2e10, (A)+(C) ≈ 1e9, (A)+(B)+(C) ≈ 4e6.
 Next: blueprint agent (when a slot frees): verify (A) rigorously, design (B)/(C), Lean plan + estimates.
+
+## Results (2026-11-30; all standard axioms only)
+- (A) slim gadgets: `Tang/SlimMarker.lean`, `Q6Gen.lean`, `SlimGadget.lean`, `SlimLift.lean`, `InstanceS.lean`
+  (`isTrivial_iff_mutEquivS`, N = 50 mT + 52), exporter `Exec/ExportS.lean` + `lake exe group2quiverS`.
+- (B) two generators: `WordProblem/TwoGen.lean` (`isTrivial_twoGen_iff`).
+- (C) standard TMs: `WordProblem/StdTM.lean`, `StdBridge.lean` (`stdToTM0_halts_iff`), `SimulateStd.lean`
+  (`simStd_halts_iff`), `Exec/StdMachines.lean`, `Exec/PerProgramC.lean`.
+- Combined: `Exec/PerProgramS.lean`: `std_halts_iff_mutEquiv`, N = 3200(Q+1)(nS+1) + 1252; Antihydra 68,452;
+  K211 2,046,052; K215 2,084,452 (proved exact sizes).
+- Universal slim + two-generator instance: `Tang/MainS.lean` (`mutEquiv_undecidableS`, `exists_undecidable_sourceS`,
+  `tangQuiverS_computable`); size `tangNS = 6004800·nQ + 4004452` (theorem) = 2,498,036,833,252 given nQ = 416,006
+  (`tangNS_of_nQ`; nQ checked by #eval only — kernel `decide` too slow).

@@ -55,3 +55,23 @@
 - 2026-11-30T01:20:26-08:00 axiom check scratch-SA/AxiomsA6.lean
 - 2026-11-30T01:20:44-08:00 appending demo table + axiom note to ExportS.lean; final targeted builds (modules + exe)
 - 2026-11-30T01:21:05-08:00 A6 done: ExportS + Group2QuiverS build clean, exe built, demo + cross-check OK, std axioms. Reporting.
+- 2026-11-30T01:22:12-08:00 start A7: reading Tang/Computability.lean, WordProblem/Main.lean, TwoGen.lean interface
+- 2026-11-30T01:22:18-08:00 A7: reading TwoGen defs (wW, twoGenWord), isTrivial_twoGen_iff statement; PerProgramS sizes theorems; primrec helpers in WordProblem/Computability
+- 2026-11-30T01:22:25-08:00 A7: searching for a theorem fixing univTable nQ/nS (416006/1250)
+- 2026-11-30T01:22:50-08:00 A7: exact universal size needs univTable.nQ = 416006; checking Supports.lean for S₀L and any length theorem
+- 2026-11-30T01:23:33-08:00 A7: probing Primrec.list_flatMap name and primrec helper locations
+- 2026-11-30T01:23:43-08:00 A7: writing lean/QuiverMutation/Tang/ComputabilityS.lean (M7S_eq_M7_emb, M7S_affine, quiverOfS_affine, primrec_quiverOfS_YT)
+- 2026-11-30T01:24:09-08:00 A7: building Tang.ComputabilityS
+- 2026-11-30T01:25:14-08:00 A7: ComputabilityS builds clean. Background feasibility test: kernel decide of (S₀L univCodeE).length = 416006 (timeout 20 min), plus #eval check
+- 2026-11-30T01:25:19-08:00 A7: writing lean/QuiverMutation/Tang/MainS.lean (slim universal + slim two-generator universal statements, sizes)
+- 2026-11-30T01:25:54-08:00 A7: building Tang.MainS
+- 2026-11-30T01:26:13-08:00 A7: MainS builds clean; axiom check scratch-SA/AxiomsA7.lean
+- 2026-11-30T01:26:24-08:00 A7 axioms standard; waiting for nQ eval/kernel tests
+- 2026-11-30T01:26:32-08:00 kernel decide test at 26 GB RSS after ~1 min; checking memory, likely killing it (infeasible)
+- 2026-11-30T01:26:59-08:00 (1 TB RAM, letting kernel test run to its 20-min timeout) line-length check on A7 files
+- 2026-11-30T01:27:05-08:00 wrap one long line in MainS
+- 2026-11-30T01:31:23-08:00 rebuild MainS after wrap; append axiom notes to ComputabilityS/MainS
+- 2026-11-30T01:32:01-08:00 waiting for kernel decide test to finish/time out
+- 2026-11-30T01:42:42-08:00 waiting (background) for kernel test exit; meanwhile listing A7 files
+- 2026-11-30T01:45:47-08:00 kernel decide of nQ = 416006 timed out at 20 min (26 GB RSS); #eval gives 416006 in 52 s. Appending note to MainS, final build
+- 2026-11-30T01:45:58-08:00 A7 done; reporting

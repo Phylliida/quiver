@@ -81,3 +81,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   Committed. A6 reviewed (Exec/ExportS.lean 268 + Group2QuiverS.lean 185 + lakefile group2quiverS; slim output = submatrix
   of old, 0 mismatches; S3 1652 vertices 11,732 nnz in 58 ms) and committed. Remaining: A7 (primrec + universal slim
   statements), wiring --twogen/--tm in group2quiverS; K211 port waits on user (licence, Lean 4.32.1).
+- 2026-11-30: A7 reviewed (Tang/ComputabilityS.lean 127: primrec_quiverOfS_YT; Tang/MainS.lean 148: slim+2gen universal statements, mutEquiv_undecidableS; tangNS = 6004800 nQ + 4004452, exact 2.498e12 conditional on nQ = 416006 (#eval only)) and committed. A track complete. Results summary appended to docs/size-reduction/NOTE.md.
