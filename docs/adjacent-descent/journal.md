@@ -897,3 +897,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   (R21.4) additive lifting M + (n−r)U_r + 2nd; (R21.5) signed witness potential (gap: downward drift). Open:
   state-level transfer. Recording R21; DESCENT v7.
 - DESCENT v7 written: §4c chamber-level tools C1–C7 (R21 + cone picture), settled list += near-parabolic targets, not-wanted += chamber-only statements, barrier 2 += chamber form + gallery-following failure. 6.0k words, ff 0.
+- User: prover-logs-21 has two minor things to check before running v7. Reading.
+- logs-21: (1) two-sided sweep lemma (G = <Σu_iγ_i, Σv_jγ_j>, cross firings both directions, sides obtuse,
+  witness ineq at reducing node ⇒ #sweeps ≤ 2log(1+2V²n2^X)/log(1+1/(V+1))). Checked all steps: correct
+  (p_ij negated only by its own edge, raised otherwise by obtuseness; A_* ≤ V·D; clip at 2H). Generalizes R21.5.
+  (2) no-proof answer: gallery block after prefix g lives on {ge_j}, not state vectors; iterating C6 pays ordinary
+  distance. Adding C8 + this sentence to barrier 2 of v7.

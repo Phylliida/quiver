@@ -328,7 +328,7 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
   bound follows from one statement:** for some strategy, the number of macro-steps between consecutive strict
   decreases of `Σ_i md` is bounded by a polynomial in `n`.
 
-## 4c. Chamber-level tools (all proved)
+## 4c. Chamber-level and sweep tools (all proved)
 
 Notation for this section:
 * For `I ⊆ {1,…,n}`, `W_I = ⟨s_i : i ∈ I⟩` is a standard parabolic subgroup and `A_I` the principal submatrix.
@@ -399,6 +399,28 @@ Notation for this section:
     If `A_I` is positive semidefinite, the count is `≤ 6r³(X+1) + 2r²(n−r) + 2nd`.
   * **Proof:** a blocked endpoint `y` has `dp(y) ≤ ℓ_Π(s_σ) ≤ 2d+1`, where `σ = ue_i`. An unblocked endpoint is
     `ue_j`, as in (C5).
+* **[proved] (C8) Two-sided sweep lemma.**
+  * **Hypotheses:**
+    * `I, J` are disjoint sets of positions, with fixed integer weights `1 ≤ u_i, v_j ≤ V`, and
+      `G = ⟨Σ_{i∈I}u_iγ_i, Σ_{j∈J}v_jγ_j⟩`.
+    * A stretch consists only of allowed firings across the cut: `γ_i` fired at `γ_j` (written `i←j`), or
+      `j←i`.
+    * Throughout the stretch, `{γ_i : i ∈ I}` and `{γ_j : j ∈ J}` are each obtuse.
+    * At each firing `i←j`, `⟨γ_j, Σ_{ℓ∈J}v_ℓγ_ℓ⟩ ≤ −1`. At each firing `j←i`, `⟨γ_i, Σ_{k∈I}u_kγ_k⟩ ≤ −1`.
+    * A **sweep** is a subinterval in which every cross pair `{i,j}` whose pairing is `> 0` at the sweep's
+      start or `< 0` at its end fires at least once, in either direction.
+  * **Conclusion:** `G` is nondecreasing on the stretch, and the stretch contains at most
+    `2log₂(1 + 2V²n2^X)/log₂(1 + 1/(V+1))` disjoint sweeps. There is no factor for changes of direction.
+  * **Proof:**
+    * A firing `i←j` of value `p` raises `G` by `≥ u_ip`.
+    * Firing the pair `{i,j}` (either direction) negates `p_ij = ⟨γ_i,γ_j⟩`. Every other firing leaves it
+      unchanged or raises it, by obtuseness of the sides. So over a sweep with endpoint values `G_0, G_1` and
+      edge totals `a_ij`: `G_0 ≤ A_*` and `−G_1 ≤ A_*`, where `A_* = Σu_iv_ja_ij`.
+    * `A_* ≤ V(G_1 − G_0)`, and `A_* ≤ H = V²n2^X` since heights only decrease.
+    * Then `L(G) = sgn(G)log₂(1 + min(|G|, 2H))` gains `≥ log₂(1 + 1/(V+1))` per sweep.
+  * **Limitation:** the case `I = {i}` (one moving root, no reverse firings) needs no hypothesis on `I`. A
+    general repair, such as a reverse firing from an isolated top position, need not satisfy the witness
+    hypotheses.
 * **[proved] (C7) Cone picture.**
   * **Hypotheses:** `Γ` is a state, `K(Γ) = ℝ_{≥0}Γ`, and `K(Γ)^* = {f : f(γ) ≥ 0 ∀γ ∈ Γ}` in the dual.
     `D_φ = {f : f(π) > 0 ∀π ∈ Π_φ}` is the dual chamber of `φ`.
@@ -450,6 +472,10 @@ Notation for this section:
      change, for every reduced word. Stripping left descents of any kind keeps the stripped word a subword, so
      the block count never increases, as in (C3). The gap is again a strict decrease: deletions can fall inside
      blocks without emptying one.
+   * **Gallery blocks are not state blocks.** A block of (C2) supported on `I_a` after the prefix `g` involves
+     the roots `{ge_j : j ∈ I_a}`. An affine macro-firing needs its firing roots to be state vectors, and the
+     factorization does not provide them. Iterating (C6) handles the first block but pays ordinary gallery
+     distance for the remaining suffix.
    * **Literal gallery-following fails.** Following a gallery with signed simple systems needs height increases.
      If `ge_i, ge_j` are both target-negative with `a_ij < 0`, crossing the `i`-wall turns the positive
      representative `−ge_j` into `−ge_j + |a_ij|(−ge_i)`, which is taller.

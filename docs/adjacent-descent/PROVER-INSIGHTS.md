@@ -1034,3 +1034,23 @@ needs multiplicities `≥ 3` (fixed in v5.2). The five new results below were ch
 
 **Open:** a state-level transfer from these geometric certificates to admissible moves. Literally following the
 common gallery would require height increases.
+
+---
+
+# Round 22 (2026-11-29): `prover-logs/prover-logs-21.txt` (two answers to DESCENT v6)
+
+## R22.1 Two-sided sweep lemma (checked)
+* **Statement.** Take weighted sides `I, J` and `G = ⟨Σu_iγ_i, Σv_jγ_j⟩`, under these conditions:
+  * the stretch has only cross firings, in either direction;
+  * both sides stay obtuse;
+  * at each firing, the reducing node satisfies the witness inequality on its own side.
+
+  Then `#sweeps ≤ 2log₂(1 + 2V²n2^X)/log₂(1 + 1/(V+1))`.
+* **Key facts.** `p_ij` is negated only by its own edge and raised otherwise. `A_* ≤ V·D` (not `V²D`).
+* **Relation to R21.5.** It generalizes R21.5 (`I = {i}`).
+* **Limitation.** It does not cover arbitrary repairs. Added to DESCENT v7 as (C8).
+
+## R22.2 No proof
+* **What it notes.** A gallery block on `J` after the prefix `g` lives on `{ge_j}`, which are not state vectors.
+  Iterating additive lifting pays ordinary distance for the suffix.
+* **Action.** Added to barrier 2 of v7.
