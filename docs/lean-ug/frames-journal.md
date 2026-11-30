@@ -11,3 +11,6 @@
 - Refactor (my Readable files): BoxYes, boxYes_sound, acyclic_seed, entries_le_two, boxReach_of_le_two,
   boxYes_of_le_two moved to new light `Readable/Box.lean` (imports DecideExp, SmallFinite, Axioms.FiniteType;
   no SelectExists). Readable.Decide still builds.
+- Frames/Defs.lean builds: IsFrame, cpow, phiPow, frameRow, RowsOK, OrbitCertifies; (S) orbitCertifies_sound;
+  (C) seed_frame; shift: IsFrame.conj (coxPow_conj from SmallWild), isFrame_shift (coxPow_preserves),
+  frameRow_shift, orbitCertifies_shift, frameRow_isRealRoot. Next: Window.lean (W), then Finite.lean (F).
