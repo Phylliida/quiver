@@ -903,3 +903,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   (p_ij negated only by its own edge, raised otherwise by obtuseness; A_* ≤ V·D; clip at 2H). Generalizes R21.5.
   (2) no-proof answer: gallery block after prefix g lives on {ge_j}, not state vectors; iterating C6 pays ordinary
   distance. Adding C8 + this sentence to barrier 2 of v7.
+- User OK: reuse helper for task (3) (adjacent-program hypotheses (i)-(iii) + Tier 2 rules). Gathering pointers for the message.
+- Sending helper task (3): part A = CAP M0 (genericity at sageS) + positive heights at Sage's s (removes rational-s restriction in adjRules_no_best_class); part B = Tier 2 rules Pair/Flip; report after A+B; part C (CAP M1–M11 → EntryBoundOK) next message.
+- User shared spth.tex (Scott Neville's new paper, permission to share). Reading for useful material.
+- User: read spth.tex in full. Our Lean already has neville_fn / Theorem P / Λ(B) (ProperOrders.lean, Wiggle.lean) = skew-symmetric case of this paper. Reading lines 245-2371 in chunks.
+- spth.tex read to line 1910 (core: braid action, companion U_B non-unipotent, Thm acyclic ⇒ totally linearly proper via ST non-crossing exceptional sequences, c-vectors = classes). Reading 1910-2371.
+- spth.tex read in full. Checked: B_n/C_n Alexander poly = t^n+(-1)^n (paper says t^n-1); F4, G2 OK. Lemma run-of-sigmas sign/denominator typo (paper's own σ_2 example gives e3+8e2 = v_i + b_ki v_k). Main proof ΣX_i should be Σ^{-1}. Writing docs/spth-notes.md.
