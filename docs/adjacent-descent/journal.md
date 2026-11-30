@@ -1177,3 +1177,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Added §5 anticipated potential (P4 LLL-weights; |g|>=2 constant drop; obstacles: |g|=1 episodes, inverse moves).
 - Experiment helper DONE (c0b70bc): 0 wrong on 1401; (a) suffices, (b) never needed; ≤53 macros, ~log X; P3=Πh drops const factor per n-window (worst ×0.62); stalls exist; one-direction rules incomplete; forward-first+fallback & best-drop complete. Saving REPORT.md.
 - Saved simple-poly/REPORT.md; reproduced U_k j=50 (1 macro) and deep n=5 X~350 (13-16 macros). Plan §6 added. Next: prover prompt.
+- Wrote PROVER-PROMPT-SIMPLEPOLY.md (Theorem S: first-found descent at O⁺ stops within poly macro-steps; [proved] P1-P7 incl. CAP, completeness adjFull_correct_best; data; barriers). Style grep clean. J>0 ⇔ κ₊κ₋<0 ⇔ u>0 checked.
