@@ -26,3 +26,19 @@
   (D) framesYes_iff (connected), (H) frames_halts. Closure: no Wide/Cap./Term, no SelectExists (TauShift and
   Comb.* present, unavoidable: GenSection/SpectralExists). Next: DecideAll.lean (component recursion via DecideTop,
   which brings SelectExists through DecideComp → DecideConn).
+
+## Final state (2026-11-30) — v4 done
+- Files: Frames/{Defs (181), Window (167), Finite (285), Decide (149), DecideAll (86)}.lean = 868 lines;
+  plus Readable/Box.lean (75, moved from Readable/Defs+Decide).
+- Final: `framesYes_iff` (connected), `framesYesAll_iff` (all skew B; split via Glue's disconnected_split /
+  eq_glue_of_split / mutationAcyclic_glue + new converse `mutationAcyclic_glue_of`; FramesYesAll is an inductive
+  predicate: connected → FramesYes, or a split into two nonempty glued blocks), `frames_halts`.
+- Closure of Frames.DecideAll: 123 modules; no Wide*, no UserImpl.Cap* (even --strict passes), no UserImpl.Term*,
+  no SelectExists/SelectPass/SelectLambda. Present (unavoidable): QuiverMutation.TauShift + Comb.TauShift via
+  GenSection → StdChamber → PsiBound → NuBound → SignStable → TauShift (axis_chamber for (F1)); Comb.Weyl/DualSign/
+  RerootA/Reroot via CoxConj (TheoremB, SpectralExists).
+- Axioms: `lake build +QuiverMutation` OK; check_axioms.sh 454 reports, 0 problems (Axioms5 has framesYesAll_iff);
+  scratch check of 17 Frames/Readable theorems: standard axioms only.
+- Blueprint notes: (C) needs only B0 skew+upper (no wildness); normalization uses S⁺(L) = Σ|ℓ⁺(L e_k)| ∈ (ρ⁻¹,1]
+  with the fixed Perron data `Nonempty.some` instead of λ₊-relative |a|; ab = 1 proved via χ(N y⁻, N y⁺) (no LemmaP,
+  which would bring SelectExists through No.lean). Component split uses Glue instead of DecideComp/DecideTop.
