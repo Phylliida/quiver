@@ -94,3 +94,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   R4 Tietze power compression (only after R3). Antihydra: 234 GB → 46.8 (R1+R2) → 9.7 (R3) → 2.04 GB (R4); max entry
   102,820 → 2,196 bits; N 68,452 → 74,852 (R4 adds ~800 log M² vertices). Probes compile. Milestones F1,F2 / L1–L3 /
   W1,W2 → I1 → E1–E3 (~2,700 lines). Interaction: trim T2 uses Q > K*; after R1 Kst can be 4 — keep generic.
+- 2026-11-30: trim M2 reviewed (Tang/Q6Shared.lean 195: gMutEquiv_M7G2_iff with generic Kst, no p_f ≠ p_g² needed; slim rowOrbit_iff_mutEquivS2) and committed with TRIM.md handoff section. M3 by same agent; M4–M6 to a fresh agent from the handoff.

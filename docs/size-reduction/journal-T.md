@@ -15,3 +15,11 @@
 - 2026-11-30T14:17:52-08:00 wrap line 8 docstring, append axiom note, rebuild
 - 2026-11-30T14:18:02-08:00 repairing docstring wrap (restore T₊)
 - 2026-11-30T14:18:15-08:00 milestone UnfreezeShared done (clean, std axioms); reporting
+- 2026-11-30T14:19:03-08:00 milestone 2: writing lean/QuiverMutation/Tang/Q6Shared.lean
+- 2026-11-30T14:19:40-08:00 first build of Q6Shared
+- 2026-11-30T14:19:57-08:00 fix positivity + omits in Q6Shared
+- 2026-11-30T14:20:27-08:00 coordinator note: make slim Q6Shared statements generic in Kst (hrow : ∀ d, RowHyp (M6S S E d) Kst); keep Kstar corollary
+- 2026-11-30T14:20:42-08:00 Q6Shared clean; axioms + line lengths
+- 2026-11-30T14:21:00-08:00 appending axiom note to Q6Shared; final rebuild; milestone 2 done
+- 2026-11-30T14:21:35-08:00 writing handoff section in TRIM.md (context large)
+- 2026-11-30T14:21:43-08:00 milestone 2 done + handoff written; reporting
