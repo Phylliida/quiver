@@ -167,6 +167,41 @@ from earlier steps: here the earlier rank-2 thick steps did the dihedral word th
 * **Consequence.** Over the whole descent, at most `n²(n+1)X` firings satisfy `p·b_i/b_j ≥ 1/n` or
   `p·h_j/h_i ≥ 1/n²`.
 
+**[proved] Block bound (any `A`).** Write a root `β ∈ P` in coordinates `c` with respect to `Π_φ`. Consider an
+auxiliary descent: repeatedly reflect `β` in some `π_i ∈ Π_φ` with `⟨β, π_i⟩ > 0`, until `β` is simple. (Such
+an `i` exists because `2 = Σ_i c_i⟨β, π_i⟩`.)
+* **Bins.** Put `q = 513/512`, and put coordinate `c_i > 0` in bin `⌊log_q c_i⌋` (zero has its own bin).
+  Coordinates never increase, so at most `B = n(1 + ⌊X/log₂q⌋)` steps change a bin.
+* **Stretches.** Every stretch of steps without a bin change fires a positive semidefinite set `D` of nodes.
+  * Let `u_i` be the lower end of node `i`'s bin. At a firing of `i`, `c_i + c_i′ = Σ_{j≠i}(−a_ij)c_j` with
+    both `c_i, c_i′ < q·u_i`. So `(A_D u)_i > −2(q−1)u_i` for all `i ∈ D`.
+  * If `D` were not PSD, a witness `K ⊆ D` with weights `1 ≤ v ≤ 231` (pattern lemma) gives
+    `−Σ_K u_i ≥ vᵀA_K u_K > −2(q−1)·231·Σ_K u_i = −(462/512)Σ_K u_i`, a contradiction.
+* So the auxiliary descent has at most `B` bin changes and `B + 1` PSD stretches. Unlike the uniform-growth
+  count, there is no factor for the number of witnesses.
+
+**[proved] Multiplicities in `{0} ∪ ℤ_{≥3}`: the largest-decrease descent takes at most `n²(X+1)` moves.**
+* **Depth certificate.** For `β ∈ P` with coordinates `c`, `dp(β) ≤ Σ_{c_i>0}(1 + log₂c_i) ≤ n(1 + log₂(h(β)/h_min))`.
+  * Build `β` from a simple root by the reversed auxiliary descent.
+  * Along it, every index that can increase has a neighbour with coordinate at least as large.
+  * With all nonzero `|a_ij| ≥ 3`, an increase at `i` gives `c_i′ ≥ 3M − c_i ≥ 2M ≥ 2c_i`, where `M` is the
+    largest neighbour coordinate, and the invariant persists.
+  * So each step creates a coordinate or at least doubles one.
+* **Count.** Each move of the largest-decrease rule lowers total depth by at least one.
+
+**[proved] No affine principal submatrix: the first-positive-pair descent takes at most
+`n(B + 2n²(B+1) + 1)` single moves** (`≈ 355 n⁴X`). The strategy: take the lexicographically first positive
+pair and reflect its taller vector in its shorter one, keeping the result in `P`.
+* **Short stretches.** Without affine principal submatrices, every PSD stretch of the block bound is positive
+  definite. It has at most `(|D|+1)³ ≤ (n+1)³` firings (or `2n²`, using finite positive-root counts).
+* **Gallery distance.** Let `d(z)` be the least length of a gallery from the chamber of `Π_φ` to a chamber
+  where `z` is negative. The auxiliary descent gives `d(z) ≤ B + 2n²(B+1) + 1`.
+* **Each move lowers `Σ_i d(γ_i)`.**
+  * Without a sign flip, a shortest gallery inverting `y` crosses the wall of `x` or inverts `z` earlier.
+    Reflecting its suffix gives `d(z) < d(y)`.
+  * With a sign flip (`p ≥ 2`), the positive dihedral roots `t_{k+1}y − t_kz` force the wall of `z` to be
+    crossed before that of `y`.
+
 ## 5. Data
 
 * **[data] Accelerated descent.** In about 33,000 exact ACCEL-R descents with `n = 4` (log-heights `X` up to
@@ -184,7 +219,12 @@ from earlier steps: here the earlier rank-2 thick steps did the dihedral word th
    (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, and the example above shows that no reduction can
    be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, for
    example the weights of the potential `𝓛`.
-2. **The doubly small firings.** The firings not covered by `𝓛` have both `b_j > n·p·b_i` and
+2. **Affine blocks — the remaining case.** The block bound gives at most `B + 1` PSD stretches for any `A`. Only
+   affine stretches can be long, about `2^X` firings. They are not directly compressible: their nodes are
+   target simple roots, which need not be state vectors, so no affine macro-firing of the state applies to
+   them. A proof needs a quantity that discounts affine stretches, as gallery length does not, and that
+   provably decreases under macro-steps available in the current state.
+3. **The doubly small firings.** The firings not covered by `𝓛` have both `b_j > n·p·b_i` and
    `h_i > n²·p·h_j`.
    * Within one reduction, the weight charge at `j` telescopes to `log₂(1 + a_j·b_i/b_j^{start})`, where
      `a_j` is the total value fired at `j`.
@@ -192,16 +232,16 @@ from earlier steps: here the earlier rank-2 thick steps did the dihedral word th
      initially earns little.
    * A proof must show that this inherited ratio cannot be paid for repeatedly, or choose a strategy, or other
      weights, that avoids it.
-3. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
+4. **Low-progress firings.** A firing lowers `h(y)` by `p_σh(σ)`, which can be a tiny fraction of `h(y)`.
    `Ψ` changes by `log₂` of the ratio, so single firings need not lower `Ψ` by a constant. The uniform-growth
    argument handles this per reduction by charging phases to witnesses. Its union bound over all
    `(r+1)^{10}` witnesses, and the ratio `232/231`, produce the large factors.
-4. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
+5. **Affine pieces.** Inside affine parabolic subgroups, plays of length about `2^X` are unavoidable as single
    firings. They must be jumped by affine macro-firings, and a jump can stop partway (at a T-position).
-5. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
+6. **Reductions can follow each other.** A reduction can end with `y` below a partner `σ`. Then the call's next
    step is another episode. The consecutive-episode lemma pays for this through `h(y_e) < h(y_s)/2`, not
    through a thick step.
-6. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
+7. **Wild type.** `A` is typically indefinite (hyperbolic or worse). Arguments by classification of rank-`r`
    Cartan matrices are not available in general rank. The pattern lemma above is classification-free.
-7. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
+8. **Genericity only.** `φ` is generic with finite inversion set; nothing else is known about it. Heights are
    real numbers with ratios bounded only through `X`.

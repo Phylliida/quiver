@@ -883,3 +883,43 @@ The provers keep stopping there. A narrower prompt on the descent stage alone ma
   `p·h_j/h_i ≥ 1/n²`.
 * **Open.** Firings with `b_j > n·p·b_i` and `h_i > n²·p·h_j`. Inherited large `b_j/b_i` can make even
   exponential growth of the fired values earn little, which is the R17.1 phenomenon.
+
+---
+
+# Round 18 (2026-11-29): `prover-logs/prover-logs-17.txt` (two partial answers to DESCENT v2.1)
+
+## R18.1 Multiplicities in `{0} ∪ ℤ_{≥3}`: plain descent is linear [checked by hand]
+* **Depth certificate.** Use coordinates `c` in `Π_φ`. Every positive real root is reached from a simple root
+  by increasing simple reflections, i.e. the reversed coordinate descent.
+  * **Invariant:** every increasable index has a neighbour with coordinate `≥` its own.
+  * With all multiplicities `≥ 3`, an increase gives `c_i′ ≥ 3M − c_i ≥ 2M ≥ 2c_i`, and the invariant
+    persists.
+  * So `Q(c) = Σ_{c_i>0}(1 + log₂c_i)` rises by `≥ 1` per step, and
+    `dp(β) ≤ Q(c) ≤ n(1 + log₂(h(β)/h_min))`.
+* **Count.** The largest-decrease rule, with lexicographic ties, drops total depth by `≥ 1` per move (proved
+  depth theorem). So the number of moves is `≤ n²(X+1)`.
+
+## R18.2 No affine principal submatrix: first-positive-pair descent is linear [main steps checked]
+* **General block bound (any `A`).**
+  * Put `q = 513/512` and run the auxiliary simple-root descent of a root `β` (reflect at a positive
+    pairing).
+  * Bin the coordinates by `⌊log_q c_i⌋`. There are at most `B = n(1 + ⌊X/log₂q⌋)` bin changes.
+  * A stretch without a bin change fires a PSD set `D`: there `c_i + c_i′ < 2q·u_i` gives
+    `(A_D u)_i > −2(q−1)u_i`, while a pattern witness (`|K| ≤ 10`, `v ≤ 231`) gives
+    `vᵀA_K u_K ≤ −Σu`. Since `2(q−1)·231 = 462/512 < 1`, this is a contradiction.
+  * So there are at most `B + 1` PSD blocks, with **no factor for the number of witnesses**.
+* **Without affine pieces**, each PSD block is positive definite of length `≤ 2n²`. The answer used finite
+  positive-root counts, which rest on the classification; the classification-free `(|C|+1)³` works instead.
+* **Gallery distance.** `d(z)` is the shortest gallery from the `Π_φ` chamber to one where `z` is negative.
+  The auxiliary descent gives `d(z) ≤ B + 2n²(B+1) + 1`.
+* **Strategy:** take the lexicographically first positive pair, and reflect the taller vector in the shorter.
+  * Without a sign flip, a gallery-reflection argument gives `d(z) < d(y)`.
+  * With a sign flip, the dihedral roots `t_{k+1}y − t_kz` show that the wall of `z` is crossed earlier.
+  * So `Σd` drops at every move, and the number of moves is `≤ n(B + 2n²(B+1) + 1) ≈ 355 n⁴ X`.
+* **For the user's program.** This strategy is essentially first-found with single moves. So on quivers with no
+  affine sub-diagram, plain first-found-style descent is provably linear in `X`. The Kronecker lower bound
+  (`U_k`) comes from an affine `Ã₁` piece.
+
+**Open:** affine blocks. Their auxiliary-gallery length can be exponential, and the target simple roots of an
+affine block are not state vectors, so a state macro-step cannot compress them directly. A quantity is needed
+that discounts affine blocks and decreases under the macro-steps available in the state.
