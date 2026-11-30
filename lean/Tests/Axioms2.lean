@@ -149,3 +149,7 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjRules_sage_noFire
 #print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_true
 #print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_not_false
+-- Tier 2 rule Pair (2026-11-29)
+#print axioms QuiverMutation.UserImpl.pair_pos_of_obtuse
+#print axioms QuiverMutation.UserImpl.pairFires_contra
+#print axioms QuiverMutation.UserImpl.ruleFires_contra

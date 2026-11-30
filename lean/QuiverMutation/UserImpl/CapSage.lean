@@ -243,8 +243,7 @@ theorem adjRules_sage_noFire (lp lm : ℝ) (vp vm : Fin n → ℝ) (he : EigenOK
   have hU : IsUnitri (companionAt B σ) := companion_isUnitri _
   intro C hv hr
   obtain ⟨CT, hvT, hgT, hobT⟩ := exists_final_of_true hU hret
-  exact not_psiFinite_of_ruleFires hU hv hr
-    (psiFinite_of_astep_obtuse hU (two_le_of_ruleFires hr) (hvT.reach hU).1 hgT hobT (hheights CT hvT))
+  exact ruleFires_contra hU hv hr hvT hgT hobT (hheights CT hvT)
 
 /-- **The rule-augmented program at Sage's `s` returns `True` at the best class** (no cap). -/
 theorem adjRunsWithRules_sage_true : AdjRunsWithRules (companionAt B σ) (sageS n) none true := by

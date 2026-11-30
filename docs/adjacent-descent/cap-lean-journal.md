@@ -144,3 +144,16 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
   adj_no_at_sage, adj_no_best_class_sage, adj_sage_run, is_mutation_acyclic_adj_sage_true/_not_false,
   adjRules_sage_noFire, adjRunsWithRules_sage_true/_not_false). Axiom checks 1–3 OK. Capped sageS versions still need
   VisitedBounded (Part C). Next: commit; then Part B (Pair, Flip).
+- Part A committed 0d93df7. Part B: reading PAIR-RULE.md and the Flip rule source.
+- Part B plan. Pair: at an obtuse end with positive heights, for state vectors x ≠ y (heights > 0), D(x,y) > 0.
+  Proof: transport to Γ-coordinates (B0 = quiverOfGram G, φ_a = ψ(γ_a) > 0, PosSys B0 φ = WPos B0 1 by Kac); if
+  α = A(x,y) ≥ 2 and D ≤ 0, the ψ-values of both chains (Accel.chain) satisfy p_{k+2} = α p_{k+1} − p_k with the
+  invariant p_k² + p_{k+1}² − α p_k p_{k+1} = D ≤ 0, so they stay > 0 (rec_pos), contradicting
+  Accel.chain_not_allpos; α ≤ 1 gives D > 0 directly. Flip: needs imaginary-cone facts (R6.2) — assess after Pair.
+  RuleFires will become RuleFires1 (R1 ∨ Tri) ∨ Pair ∨ Flip; program proofs switch to ruleFires_contra.
+- RulesPair.lean compiles (rec_pos, pair_pos_of_obtuse, ne_of_basis, pairFires_contra). Integrating into RulesProgram (RuleFires1 = R1 ∨ Tri; RuleFires = RuleFires1 ∨ Pair; ruleFires_contra). Flip deferred (imaginary-cone argument, large).
+- Pair DONE and integrated: RuleFires = (R1 ∨ Tri) ∨ Pair; loopBodyR, adjRules_*, adjRunsWithRules_sage_* now cover
+  Pair. Axiom checks 1–3 OK (129 / 130 / 13675 constants). Flip NOT done: its soundness (R6.2) needs the
+  imaginary-cone argument (u = 2m − αp and p + k lie in the positive cone of a rank-2 shadow system; every Weyl
+  translate has nonnegative simple coordinates via finite inversion sets and a limit of positive real roots; then a
+  coordinate-sum descent gives A ≤ 0), estimated 600–1000 lines; deferred.

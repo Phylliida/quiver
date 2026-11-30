@@ -219,3 +219,4 @@ import QuiverMutation.MatArr
 import QuiverMutation.UserImpl.CapGeneric
 import QuiverMutation.UserImpl.CapGenericB
 import QuiverMutation.UserImpl.CapSage
+import QuiverMutation.UserImpl.RulesPair

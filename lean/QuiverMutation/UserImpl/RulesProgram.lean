@@ -1,4 +1,5 @@
 import QuiverMutation.UserImpl.RulesTri
+import QuiverMutation.UserImpl.RulesPair
 import QuiverMutation.UserImpl.AdjNo
 
 /-!
@@ -32,12 +33,16 @@ open Matrix Polynomial QuiverMutation.AdjDescent
 
 variable {n : ℕ}
 
-/-- **A stopping rule fires** at the family `C`: R1 (isotropic pair) or Tri (rank-one triple). -/
-def RuleFires (U : Mat n) (ψ : Fin n → ℝ) (C : Fin n → Vec n) : Prop := R1Fires U ψ C ∨ TriFires U C
+/-- **A Tier 1 stopping rule fires** at the family `C`: R1 (isotropic pair) or Tri (rank-one triple). -/
+def RuleFires1 (U : Mat n) (ψ : Fin n → ℝ) (C : Fin n → Vec n) : Prop := R1Fires U ψ C ∨ TriFires U C
+
+/-- **A stopping rule fires** at the family `C`: R1, Tri (Tier 1) or Pair (Tier 2). -/
+def RuleFires (U : Mat n) (ψ : Fin n → ℝ) (C : Fin n → Vec n) : Prop := RuleFires1 U ψ C ∨ PairFires U ψ C
 
 lemma two_le_of_ruleFires {U : Mat n} {ψ : Fin n → ℝ} {C : Fin n → Vec n} (h : RuleFires U ψ C) : 2 ≤ n := by
   have hne : ∃ i j : Fin n, i ≠ j := by
-    rcases h with ⟨i, j, hij, -⟩ | ⟨i, j, -, hij, -⟩
+    rcases h with (⟨i, j, hij, -⟩ | ⟨i, j, -, hij, -⟩) | ⟨i, j, hij, -⟩
+    · exact ⟨i, j, hij⟩
     · exact ⟨i, j, hij⟩
     · exact ⟨i, j, hij⟩
   obtain ⟨i, j, hij⟩ := hne
@@ -45,13 +50,22 @@ lemma two_le_of_ruleFires {U : Mat n} {ψ : Fin n → ℝ} {C : Fin n → Vec n}
   push Not at hn
   exact hij (Fin.ext (by have := i.isLt; have := j.isLt; omega))
 
-/-- **A firing rule rules out Lemma 6.1(a)'s conclusion** at every visited family. -/
+/-- **A firing Tier 1 rule rules out Lemma 6.1(a)'s conclusion** at every visited family. -/
 theorem not_psiFinite_of_ruleFires {U : Mat n} (hU : IsUnitri U) {ψ : Fin n → ℝ} {C : Fin n → Vec n}
-    (hv : Visited U ψ C) (h : RuleFires U ψ C) : ¬ PsiFinite (U + Uᵀ) ψ := by
+    (hv : Visited U ψ C) (h : RuleFires1 U ψ C) : ¬ PsiFinite (U + Uᵀ) ψ := by
   obtain ⟨hreach, hgram⟩ := hv.reach hU
   rcases h with h | h
   · exact not_psiFinite_of_r1Fires hU hreach h
   · exact not_psiFinite_of_triFires hU hreach hgram h
+
+/-- **No rule fires on a run that reaches an obtuse visited family with positive heights.** -/
+theorem ruleFires_contra {U : Mat n} (hU : IsUnitri U) {ψ : Fin n → ℝ} {C CT : Fin n → Vec n}
+    (hv : Visited U ψ C) (h : RuleFires U ψ C) (hvT : Visited U ψ CT) (hgT : IsUnitri (gram U CT))
+    (hobT : ∀ a b, a < b → bil U (CT a) (CT b) ≤ 0) (hposT : ∀ a, 0 < ev ψ (CT a)) : False := by
+  rcases h with h1 | hp
+  · exact not_psiFinite_of_ruleFires hU hv h1
+      (psiFinite_of_astep_obtuse hU (two_le_of_ruleFires (Or.inl h1)) (hvT.reach hU).1 hgT hobT hposT)
+  · exact pairFires_contra hU hv hp hvT hgT hobT hposT
 
 /-! ### The augmented program -/
 
@@ -148,9 +162,8 @@ theorem adjRules_of_adjRunsTo (hU : IsUnitri U) {b : Bool} (h : AdjRunsTo U ψ c
       exfalso
       obtain ⟨CT, hvT, hgT, hobT⟩ := exists_final_of_true hU ⟨k, hk⟩
       have hhT := hvT.heightInv
-      have hPF := psiFinite_of_astep_obtuse hU (two_le_of_ruleFires hr) (hvT.reach hU).1 hgT hobT
+      exact ruleFires_contra hU hv hr hvT hgT hobT
         (fun i => lt_of_le_of_ne (hhT i).1 (hpos CT hvT i).symm)
-      exact not_psiFinite_of_ruleFires hU hv hr hPF
 
 /-- **Same answers** for a beacon that vanishes on no real root of `U + Uᵀ`. -/
 theorem adjRules_of_adjRunsTo_generic (hU : IsUnitri U) {b : Bool} (h : AdjRunsTo U ψ cap mmax b)
@@ -165,10 +178,9 @@ theorem adjRules_of_adjRunsTo_generic (hU : IsUnitri U) {b : Bool} (h : AdjRunsT
       have hn := two_le_of_ruleFires hr
       obtain ⟨CT, hvT, hgT, hobT⟩ := exists_final_of_true hU ⟨k, hk⟩
       have hhT := hvT.heightInv
-      have hPF := psiFinite_of_astep_obtuse hU hn (hvT.reach hU).1 hgT hobT
+      exact ruleFires_contra hU hv hr hvT hgT hobT
         (fun i => lt_of_le_of_ne (hhT i).1
           (hgen _ (isRealRoot_of_astep hU hn (hvT.reach hU).1 i)).symm)
-      exact not_psiFinite_of_ruleFires hU hv hr hPF
 
 /-- When no rule fires at a visited family, the augmented program is the original one. -/
 theorem adjRules_iff_of_noFire (hno : ∀ C, Visited U ψ C → ¬ RuleFires U ψ C) (b : Bool) :
@@ -339,8 +351,7 @@ theorem adjRules_no_best_class {B0 B : Mat n} (hskew0 : IsSkew B0) (hup0 : Upper
   have hnofire : ∀ C, Visited U (beaconOf U s vp vm) C → ¬ RuleFires U (beaconOf U s vp vm) C := by
     intro C hv hr
     obtain ⟨CT, hvT, hgT, hobT⟩ := exists_final_of_true hU (hret _ le_rfl)
-    exact not_psiFinite_of_ruleFires hU hv hr
-      (psiFinite_of_astep_obtuse hU (two_le_of_ruleFires hr) (hvT.reach hU).1 hgT hobT (hheights CT hvT))
+    exact ruleFires_contra hU hv hr hvT hgT hobT (hheights CT hvT)
   exact ⟨hnofire, fun mmax hm => (adjRules_iff_of_noFire hnofire true).2 (hret mmax hm)⟩
 
 /-- **NO soundness of the rules at the best class, capped program**: the same `s` works for the augmented capped
