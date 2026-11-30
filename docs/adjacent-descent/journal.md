@@ -1133,3 +1133,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - tau-shift helper (ae390dcf) DONE: writeup/readable-tau-shift.tex (~5.3pp, committed). Concerns: (1) intro deps para still
   says NZ duality used -> fix; (2) thm:NZ credits B^t=C^TBC to NZ, tau-mut reproves it; (3) relabelling informal; (4) length.
 - Next: compile readable-decidability.tex with it, fix coxeter (d) constant term 1, fix deps paragraph. Frames helper still running.
+- DONE 1a9fbb8: readable-decidability.pdf 15pp clean (tau section in, coxeter (d) const term 1, deps para no NZ duality, Lean table small).
+- Impostor: batch2 finished (8 NO all 0 models at Λ, 3 YES all have models at Λ, 2 timeouts); batch1 still running (3 lines).
+- Waiting: Frames v4 Lean helper a7d68ae6; batch1.
