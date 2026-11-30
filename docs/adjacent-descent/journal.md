@@ -980,3 +980,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP6 run statement done: run_jval_bval_const (J, b of vanishing prefix eventually constant; heights → 0).
 - WP1 (me): new file UserImpl/RulesGen.lean — generic rule-parameterized loop (loopBodyG), generic sim lemmas; rules JFires/BFires/PSFires on strict height-lower sets via subFam/jval/bval; FlipFires at the selected move.
 - CAP COMPLETE (87de0ad): entryBoundOK_capE unconditional; capped sageS theorems (CapFinal.lean). Verified (+QuiverMutation build, axioms 183). Helper 1 → WP2 Flip (RulesFlip.lean: FlipFires, flipFires_contra). RESULTS.md updated.
+- WP1 (prefix rules + generic loop) and WP6 (silent_no_vanishing: silent J/b/PS ⇒ Z = ∅) done in RulesGen.lean.

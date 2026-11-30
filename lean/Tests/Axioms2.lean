@@ -214,3 +214,7 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjRulesRunsTo_sage_capE
 #print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_capE_true
 #print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_capE_not_false
+-- Termination WP1/WP6: generic rule loop, prefix rules J/b/path shadow, silent rules exclude vanishing (2026-11-29)
+#print axioms QuiverMutation.UserImpl.adjG_true
+#print axioms QuiverMutation.UserImpl.adjG_iff_of_noFire
+#print axioms QuiverMutation.UserImpl.silent_no_vanishing
