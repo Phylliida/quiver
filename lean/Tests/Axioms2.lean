@@ -153,3 +153,7 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.pair_pos_of_obtuse
 #print axioms QuiverMutation.UserImpl.pairFires_contra
 #print axioms QuiverMutation.UserImpl.ruleFires_contra
+-- CAP M4, M3.1 (2026-11-29)
+#print axioms QuiverMutation.gstar_sec
+#print axioms QuiverMutation.weights_le_sqrt
+#print axioms QuiverMutation.secE_abs_le

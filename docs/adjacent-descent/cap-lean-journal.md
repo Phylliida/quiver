@@ -157,3 +157,9 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
   imaginary-cone argument (u = 2m − αp and p + k lie in the positive cone of a rank-2 shadow system; every Weyl
   translate has nonnegative simple coordinates via finite inversion sets and a limit of positive real roots; then a
   coordinate-sum descent gives A ≤ 0), estimated 600–1000 lines; deferred.
+
+## 2026-11-29 Part C: EntryBoundOK (CAP M1–M11). Order: M4, M3.1, M8.1, checkpoint.
+- Start: reading blueprint M4 (GstarSec), M3.1, M8.1.
+- M4: GstarSec.lean = gstar copy with |quiverOfGram G i j| ≤ β from sliceChamber's second conjunct (quiverOfGram G = relabel σs (secQ B k), secQ entries ±B); returns k, cut, SecFrame.
+- M4 GstarSec (gstar_sec) and M3.1 CapCoords (weights_le_sqrt, secE_abs_le) compile. Next M8.1 kron_liouville (CapKron.lean).
+- M4 + M3.1 registered (root, Axioms2), check part 2 OK. Committing; then M8.1.

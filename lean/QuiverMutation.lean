@@ -220,3 +220,5 @@ import QuiverMutation.UserImpl.CapGeneric
 import QuiverMutation.UserImpl.CapGenericB
 import QuiverMutation.UserImpl.CapSage
 import QuiverMutation.UserImpl.RulesPair
+import QuiverMutation.UserImpl.Cap.GstarSec
+import QuiverMutation.UserImpl.Cap.CapCoords
