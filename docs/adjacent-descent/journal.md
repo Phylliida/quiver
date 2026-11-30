@@ -1084,3 +1084,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - Completeness: select_exists + axis_chamber slice candidate + certexists_plus.
   - Soundness: theoremA_core.
   - Helper redirected.
+- User OK: investigate the τ-shift lemma (paper length of the combinatorial proof; can completeness avoid it?).
+- τ-shift assessment written (outline §5): combinatorial proof ~3–4 pages; unavoidable within certificate approach (impostors); recommend citation paragraph + appendix.

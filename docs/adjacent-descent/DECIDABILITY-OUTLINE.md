@@ -78,3 +78,36 @@ It replaces Theorem D's runtime bounds.
 
 Prover question (`PROVER-PROMPT-NO.md`): is there a route that avoids (SC) and certificate completeness, using
 only standard citations?
+
+## 5. The τ-shift lemma: paper length, and can it be avoided? (2026-11-29)
+
+**Role.** Completeness needs a seed order that passes the sign test. The test passes with the `λ₋` pattern at
+`σ_t` when no c-vector of `t` is ± a preinjective class. (The Perron functional `q` is positive on preprojective
+and regular modules and negative on preinjective ones.) τ-shift pushes any seed `t` with `B^t ≅ B` into that
+position: re-root by Coxeter mutation rounds, which multiplies the C-matrix by `Φ^{-k}`.
+
+**Our combinatorial proof** (`docs/axiom-removal/BLUEPRINT.md` §3; Lean `Comb/`, about 2.4k lines), from
+Speyer–Thomas and Kac only. On paper, about 3–4 pages:
+* (F1) the sign form of the dual-basis lemma (half a page, a Neumann-series argument);
+* (F2) re-rooting by a source round (left-end formula; about 1.5 pages);
+* (F3) class-level dynamics: the transjective/regular dichotomy and stabilization (about 1 page);
+* the sign-stable order from stabilization plus the Perron signs (half a page).
+
+**Alternatively**, cite the cluster-category argument in one paragraph:
+* BMRRT: seeds correspond to cluster-tilting objects;
+* Keller: `τ_C` is an autoequivalence;
+* BMR: the exchange matrix is the endomorphism quiver;
+* Dehy–Keller / Fu–Keller with Nakanishi–Zelevinsky: `C = G⁻ᵀ`, and g-vectors are indices.
+
+**Avoiding it: not within the certificate approach.**
+* Certificates are needed because congruence plus positivity cannot rule out "impostor" companions: exceptional
+  sequences that are not seeds, by the Neville–Thomas caveat. Impostors pass every model condition, and only the
+  Speyer–Thomas test rejects them.
+* Certificate completeness needs a genuine model with the right sign pattern. The alternatives need the same
+  ingredient or equivalent machinery:
+  * adapting the slice to `s` needs a change of initial seed (re-rooting);
+  * the axis walk needs Theorem B′ plus a sign-switch stopping rule, which in turn needs the
+    transjective/regular dichotomy.
+
+**Recommendation for the paper.** State τ-shift as a lemma; prove it in the main text by the cluster-category
+paragraph; put the combinatorial proof, from Speyer–Thomas alone and Lean-verified, in an appendix.
