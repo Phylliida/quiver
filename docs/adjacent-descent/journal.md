@@ -866,3 +866,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   fails in wild case. User: demand full resolution only. Doing: R20 insights; DESCENT v5 (complete-resolution
   requirement, target c·n^k(X+1), R20 tools); same requirement in SINGLE/PRACTICAL; memory update.
 - Helper (reused) on Tier 1 loop rules: Lemma 6.1(a), R1 as |A|≥3 ∧ D=0, Tri via Lemma 10.1 (pigeonhole), rule-augmented program (same answers, YES/NO soundness). User picked DESCENT v5 as next prover prompt (SINGLE second).
+- Results doc (Claude Doc) https://claude.ai/artifact/4icCgy6o1QedURPnzdh6QY: filled Headline, Wild, Finite/affine, Spectral, Descent; LEFT pending: adjacent program, earlier structural theorems, open questions. Usage limit hit. Queued for helper after Tier 1: (1) executable cache + differential tests, (3) Tier 2 rules + CAP. Paper (4) mutation equivalence: not started.
