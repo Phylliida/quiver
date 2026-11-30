@@ -241,3 +241,4 @@ import QuiverMutation.UserImpl.Cap.CapClosed2
 import QuiverMutation.UserImpl.Cap.CapClosed
 import QuiverMutation.UserImpl.RuleInv
 import QuiverMutation.Wide
+import QuiverMutation.UserImpl.Cap.CapFinal

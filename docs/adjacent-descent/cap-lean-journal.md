@@ -212,3 +212,10 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
   Lesson: never let `ring` see (1+β)^k for large k (binomial expansion; first build > 2 min, killed) — generalize
   A = 1+β first. Cap/CapClosed.lean: capEL_le (n ≥ 2, β ≥ 1: capEL ≤ capE), inScope_bounds. Registered 5 modules +
   7 #print axioms; check_axioms 1,2,3 OK. Committing; CHECKPOINT 2 (after M10). Remaining: M11 (~80 lines).
+- Checkpoint 2 accepted (720e2ed). M11: entryBoundOK_capE, capped corollaries at sageS (true / never false /
+  is_mutation_acyclic_adj_capE_iff), rule-augmented capped version. Full lake build broken by foreign Wide/Basic.lean
+  — build my modules by name. Next: read RulesProgram defs (AdjRunsWithRules, capped rules run).
+- M11 DONE: Cap/CapFinal.lean: entryBoundOK_capE (unconditional), is_mutation_acyclic_adj_capE_iff (InScope),
+  and at the best class with only the CapSage hypotheses (β = maxAbs B): adj_sage_run_capE (AdjRunsTo … (some capE)
+  … true), is_mutation_acyclic_adj_capE_true/_not_false, adjRulesRunsTo_sage_capE, adjRunsWithRules_sage_capE_true/
+  _not_false. check_axioms 1,2,3 OK (14261 constants, standard axioms). TASK COMPLETE (M1–M11).

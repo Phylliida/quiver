@@ -205,3 +205,12 @@ open QuiverMutation
 #print axioms QuiverMutation.InfRun.exists_change_of_span_eq
 #print axioms QuiverMutation.InfRun.jval_bval_eq_of_span_eq
 #print axioms QuiverMutation.InfRun.run_jval_bval_const
+-- CAP M11: EntryBoundOK for CAP's cap; capped programs at sageS (2026-11-29)
+#print axioms QuiverMutation.UserImpl.entryBoundOK_capE
+#print axioms QuiverMutation.UserImpl.is_mutation_acyclic_adj_capE_iff
+#print axioms QuiverMutation.UserImpl.adj_sage_run_capE
+#print axioms QuiverMutation.UserImpl.is_mutation_acyclic_adj_capE_true
+#print axioms QuiverMutation.UserImpl.is_mutation_acyclic_adj_capE_not_false
+#print axioms QuiverMutation.UserImpl.adjRulesRunsTo_sage_capE
+#print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_capE_true
+#print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_capE_not_false
