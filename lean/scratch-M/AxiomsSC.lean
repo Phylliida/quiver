@@ -1,0 +1,35 @@
+import QuiverMutation.Exec.PerProgramSC
+open Tang QuiverMutation Exec
+#print axioms zmod2_mulVec_inj
+#print axioms EmatP_mulVec_inj
+#print axioms Emat_mulVec_inj
+#print axioms shape_pairMoveSC
+#print axioms fullMove_ff
+#print axioms decompSC
+#print axioms rowOrbit_of_mutEquivFixG_MSC
+#print axioms mutEquivFixG_MSC_of_pairs
+#print axioms unfreeze_forwardG
+#print axioms unfreeze_backwardG
+#print axioms gMutEquiv_guard_iff
+#print axioms quiverOfSC1m
+#print axioms quiverOfSC1m_skew
+#print axioms refl_iff_mutEquivSC1m
+#print axioms quiverOfSC1
+#print axioms quiverOfSC1_skew
+#print axioms isTrivial_iff_mutEquivSC1
+#print axioms isTrivial_iff_mutEquivSC1N
+#print axioms NSC1_eq
+#print axioms NSC1_eq'
+#print axioms isTrivial_iff_mutEquivSC2
+#print axioms NSC1_twoGen
+#print axioms std_halts_iff_mutEquivSC1
+#print axioms NStdSC1_eq
+#print axioms antihydraSC_halts_iff
+#print axioms antihydraSC_N
+#print axioms antihydra_halts_iffSC
+#print axioms k211SC_halts_iff
+#print axioms k211SC_N
+#print axioms zf_halts_iffSC
+#print axioms k215SC_halts_iff
+#print axioms k215SC_N
+#print axioms zf215_halts_iffSC

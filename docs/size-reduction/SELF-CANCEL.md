@@ -132,3 +132,10 @@ Claim: m ≤ r + 10 normals instead of ≈ 3r (or our ≈ 6(r+1)). Each relator 
   3. The claimed bound of 78 vertices also relies on stage 3 (two rows) and on KLR being formalized.
 - Possible later direction: an elementary (Britton/HNN- or retraction-based) proof of the needed CEP/freeness facts for
   a θ-compatible pair `H, H'`.
+
+**Status (2026-11-30): stage 1 implemented and verified** (targeted `lake build`, no sorry/axiom/native_decide,
+axioms propext/Classical.choice/Quot.sound): `Tang/SCInv.lean`, `Tang/SCMat.lean`, `Tang/SCCore.lean`,
+`Tang/SCGuard.lean`, `Tang/InstanceSC1.lean` (`isTrivial_iff_mutEquivSC1`, `NSC1_eq : NSC1 = 4·mTP + 7`;
+⟨a⟩ 23, ℤ² 55, S₃ 103), `Exec/PerProgramSC.lean` (`std_halts_iff_mutEquivSC1`,
+`NStdSC1_eq : N = 192(Q+1)(nS+1) + 79`; Antihydra 4111, K211 122767, K215 125071). Notes in
+`docs/size-reduction/journal-M.md`.

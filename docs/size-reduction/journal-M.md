@@ -75,3 +75,44 @@ Tang/InstanceM.lean (374), Exec/PerProgramM.lean (131). Axioms: all main theorem
 
 ## 2026-11-30T15:27:04-08:00 Switch to SELF-CANCEL stage 1
 - Reading SELF-CANCEL.md and numerics/selfcancel_check.py
+- Read SELF-CANCEL.md. Key finding to verify: for EVEN m, E/2 mod 2 has permutation 2x2 off-diagonal blocks -> det(E/2) odd -> E invertible automatically (Emat or EmatP). Checking fRow, DHyp, frame_iffG structure.
+- Design for SC stage 1 drafted (see plan to be appended to SELF-CANCEL.md). Reading shape_pairMove proof to adapt.
+- numeric check: det(E/2) odd for even m with ±A/2 structure (scratchpad script)
+- det check confirmed (m even -> det(E/2) odd, 123/123; m odd -> even 77/77). Checking FrameP API (EmatP_four etc.)
+- appended Lean plan to SELF-CANCEL.md; starting SC1 SCInv.lean
+- build SCInv first try
+- SCInv fixes round 1
+- SC1 SCInv builds. Writing SC2 SCMat.lean (MSC, ShapeSC, pair move, gmutateSeq_indep, corr4, full-move ff preservation)
+- build SCMat first try
+- SCMat fixes round 1
+- SCMat fix round 2 (pairwise via pairwise_of_forall_mem_list)
+- SC2 SCMat builds. Writing SC3 SCCore.lean
+- build SCCore first try
+- SCCore fixes round 1
+- SCCore linter fixes; SC3 builds
+- SC3 SCCore builds (decompSC, rowOrbit_of_mutEquivFixG_MSC, mutEquivFixG_MSC_of_pairs). Next SC4 SCGuard.lean; checking normalize/exists_first API
+- build SCGuard first try
+- SCGuard fixes round 1
+- SCGuard fix round 2
+- SC4 SCGuard builds (guard unfreezing + gcd identification). Writing SC5 InstanceSC1.lean
+- build InstanceSC1 first try
+- InstanceSC1 fixes round 1
+- InstanceSC1 fixes round 2 (namespaces Frame./FrameG.)
+- SC5 InstanceSC1 builds: isTrivial_iff_mutEquivSC1, N = 4 mTP + 7, (23,55,103). Writing SC6 PerProgramSC.lean
+- SC6 PerProgramSC builds. Axioms + smoke test (scratch-M/AxiomsSC.lean, SmokeSC.lean)
+- axioms SC OK; smoke 23x23 OK. Appended axiom comments. Final rebuild of all new modules.
+
+## Status 2026-11-30 (SELF-CANCEL stage 1): SC1–SC6 all build, axioms clean
+Files: Tang/SCInv.lean, SCMat.lean, SCCore.lean, SCGuard.lean, InstanceSC1.lean, Exec/PerProgramSC.lean.
+Findings / corrections to SELF-CANCEL.md:
+1. Claim 3 "Lean needs a constructive choice (dominant block matching)": NOT needed. For even m, every even E with
+   Dof E = D, DHyp v D has det(E/2) odd (each off-diagonal 2x2 block of E/2 is a permutation matrix mod 2, since
+   the two magnitudes differ by A ≡ 2 mod 4; F2 kernel argument with m−1 odd). For odd m, det(E/2) is always even
+   (block-matrix-over-F2[S]/(S²−1) argument), so the mod-2 route fails exactly there; mTP is always even. The
+   committed EmatP (and Emat) are used unchanged (`EmatP_mulVec_inj`, `Emat_mulVec_inj`).
+2. Claim 4 details that the Lean proof needed: v_h (guard coordinate) stays 0 along prefixes without frozen
+   letters (guard budget = 0 since v_frozen = 0); frozen rows stay nonzero on main (involution argument); the
+   first-frozen-letter contradiction uses the kernel equation of f against positive main coordinates.
+3. Data entries 2d (not 4d) and markers c_i = 2(i+1) suffice; F = ±2 pattern among the data rows pins their
+   row gcd (as in the mirror variant); guard weights 4 p_f Q with Q = 11 odd; p ∈ {5..10}; K* = 4 (EmatP_four).
+4. Size: N = 4m + 7 exactly as claimed.
