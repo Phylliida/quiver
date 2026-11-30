@@ -1,0 +1,2 @@
+# the infinite cyclic group <a> (free group of rank 1, no relators)
+1

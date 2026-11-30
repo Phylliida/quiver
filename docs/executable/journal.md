@@ -39,3 +39,11 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-29: E6 start: backing up QuiverMutation/WordProblem/Universal.lean -> lean/old/WordProblem/Universal.classical.lean; then swap + remove noncomputable in WordProblem/Main.lean, Tang/Main.lean.
 - 2026-11-29: E6 DONE by coordinator: Universal.lean swapped (old -> lean/old/WordProblem/Universal.classical.lean), noncomputable removed from univMM/nbGens/nbRels/nbWord/tangN/tangB0/tangQuiver; build 20 s; CheckComputable compiles; CheckFinal/CheckN axioms unchanged (std only). README updated.
 - 2026-11-29: user asked whether Antihydra's quiver is mutation-acyclic. Answer: no, for every Tang instance: §7 attached triangles are full oriented 3-cycles with equal weights 4p_f² (BBH: C=3w²−w³<0 ≤ 4 ⇒ mutation-cyclic; BMR: full subquivers of mutation-acyclic quivers are mutation-acyclic). Demo: ⟨a⟩ instance (N=1160) last 6 vertices = two triangles w = 422,713,600 = 4·10280² (scratch-coord/Triangle.lean); mutation_acyclic.decide → NO (H5) in 0.06 s.
+- 2026-11-29: user: use Riebel's machine (or a newer smaller one) for 'quivers equivalent ⟺ ZF(C) inconsistent'. Web: K215 (Glazer, ZFC, PA proof in MM0, Oct 2026), jeff87654 335 (ZF, Coq), tiny-zf 308, Riebel 748. Closed-form N: K215 1.17e18, 308 4.9e18, 335 6.9e18, 748 1.7e20. Dispatched E7a to the E-agent (find table, transcribe into Exec/ZFMachine.lean, zf_halts_iff, exact size; provenance in docs/executable/ZF-MACHINES.md).
+- 2026-11-29: group→quiver exporter reviewed and committed: Exec/Export.lean (532; toMat_w4, prep_M7, fastEntry_eq,
+  mem_cand_of_ne (sparsity), mem_dump/B/X: dump sound+complete) + Exec/Group2Quiver.lean (170, main) + lakefile
+  `lean_exe group2quiver` (only change). Demo: ⟨a⟩ 1160 (0.1 s), Z/2 3380, Z² 5500, S3 19100 (54,944 nnz, 0.3 s per
+  matrix), S4 84,232. 47 sampled entries agree with quiverOf. Examples in docs/executable/examples/.
+  Size-reduction ideas (A) gadgets only for marker–data/data–data pairs, (B) 2-generator embedding, (C) direct
+  standard-TM compiler: K215 1.2e18 → ~4e6 (estimate); offered a blueprint, not yet approved.
+  Slot B -> item 2: K agent resumes with K1.
