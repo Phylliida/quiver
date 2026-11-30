@@ -37,6 +37,8 @@ for k in $parts; do
   [ -f "$f" ] || { echo "missing $f"; fail=1; continue; }
   start=$(date +%s)
   out=$(lake env lean "$f" 2>&1); rc=$?
+  # join wrapped axiom lists (continuation lines start with a space)
+  out=$(printf '%s' "$out" | command sed ':a;N;$!ba;s/\n / /g')
   secs=$(( $(date +%s) - start ))
   nprint=$(command grep -c '^#print axioms' "$f")
   nres=$(printf '%s\n' "$out" | command grep -c 'depends on axioms: \[\|does not depend on any axioms')

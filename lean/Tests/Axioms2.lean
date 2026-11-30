@@ -137,3 +137,15 @@ open QuiverMutation
 -- runnable decidePoly (2026-11-29)
 #print axioms QuiverMutation.arrMat_matArr
 #print axioms QuiverMutation.UnitAlgo.mutG_eq_mutGFast
+-- genericity at Sage's s (CAP M0), 2026-11-29
+#print axioms QuiverMutation.UserImpl.eigvec_mem_adjoin
+#print axioms QuiverMutation.UserImpl.finrank_adjoin_two_rpow
+#print axioms QuiverMutation.UserImpl.sageS_sq_not_mem
+#print axioms QuiverMutation.UserImpl.theoremB_at_adj_s
+#print axioms QuiverMutation.UserImpl.sage_hgen
+#print axioms QuiverMutation.UserImpl.adj_no_best_class_sage
+#print axioms QuiverMutation.UserImpl.is_mutation_acyclic_adj_sage_true
+#print axioms QuiverMutation.UserImpl.is_mutation_acyclic_adj_sage_not_false
+#print axioms QuiverMutation.UserImpl.adjRules_sage_noFire
+#print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_true
+#print axioms QuiverMutation.UserImpl.adjRunsWithRules_sage_not_false

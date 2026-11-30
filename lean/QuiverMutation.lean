@@ -216,3 +216,6 @@ import QuiverMutation.UserImpl.RulesR1
 import QuiverMutation.UserImpl.RulesTri
 import QuiverMutation.UserImpl.RulesProgram
 import QuiverMutation.MatArr
+import QuiverMutation.UserImpl.CapGeneric
+import QuiverMutation.UserImpl.CapGenericB
+import QuiverMutation.UserImpl.CapSage

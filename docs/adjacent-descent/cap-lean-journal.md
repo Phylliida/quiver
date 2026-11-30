@@ -124,3 +124,23 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
   (LR chain worst ratio 0.945 at (2,1), 0.849 at (2,3), 0.702 n=3, ->0.51); no Sage diff change. Mandatory:
   gstar_sec (slice weights = B0 weights; wT route fails). Riskiest: M8.1 Kronecker-Liouville (fallback:
   field embeddings). Time sink: M10 closed form. Gate script: docs/adjacent-descent/cap/lean_cap_gate.py.
+
+## 2026-11-29 Task 3 (parts A, B): genericity at sageS (M0) + Tier 2 rules (Pair, Flip)
+- Start. Plan: read theoremB_at_adj proof (AdjNo:277) to find where rational s enters (TF.exists_generic_s),
+  then M0.1 (echelon = adjugate row, entries in Q(ρ)), M0.2 (degrees), M0.3 (tu x ≠ u at sageS) in
+  UserImpl/CapGeneric.lean; then sageS versions of adj_no_best_class_heights / adjRules_no_best_class(_capped).
+- theoremB_at_adj uses rational s only through TF.exists_generic_s giving hsgen : ∀ x, tu sd x ≠ A/s²
+  (A = −κm/κp from TF.transport). Plan: generic version theoremB_at_adj_s at a fixed real s > 0 with
+  hgen : ∀ β : Vec n, lp·β ≠ 0 → s²·(lp·β) + lm·β ≠ 0 (derive hsgen via β = L⁻¹ tclass, pq_ne).
+  M0.1 via K-linear algebra: det(Nᵀ − ρ) = 0 over K = ℚ⟮ρ⟯ → K-kernel vector w → eq_smul_of_eigvec → echelon v = w/w_k0.
+  M0.2: X^{n+1} − 2 Eisenstein at 2 ⇒ finrank ℚ⟮2^{1/(n+1)}⟯ = n+1 > n ≥ finrank ℚ⟮ρ⟯.
+- M0.1 (eigvec_mem_adjoin) and M0.2 (finrank_adjoin_two_rpow, finrank_adjoin_root_le, sageS_sq_not_mem) compile in
+  UserImpl/CapGeneric.lean. Next: CapGenericB.lean = theoremB_at_adj copy at a fixed real s with hgen, hsgen derived
+  via β = L⁻¹ tclass; then sage_rows_mem + sage_generic, adj_no_at_sage, best-class sageS theorems.
+- CapGenericB.lean: theoremB_at_adj_s compiles. Next: CapSage.lean: sage_rows_mem, sage_hgen, beaconOfR_eq,
+  adj_no_at_sage / adj_no_best_class_sage (copies at s = sageS n), whole-program + rules corollaries.
+- PART A DONE: CapGeneric (M0.1 eigvec_mem_adjoin, M0.2 finrank_adjoin_two_rpow / finrank_adjoin_root_le /
+  sageS_sq_not_mem), CapGenericB (theoremB_at_adj_s: fixed real s + hgen), CapSage (sage_rows_mem, sage_hgen = M0.3,
+  adj_no_at_sage, adj_no_best_class_sage, adj_sage_run, is_mutation_acyclic_adj_sage_true/_not_false,
+  adjRules_sage_noFire, adjRunsWithRules_sage_true/_not_false). Axiom checks 1–3 OK. Capped sageS versions still need
+  VisitedBounded (Part C). Next: commit; then Part B (Pair, Flip).
