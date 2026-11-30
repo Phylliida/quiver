@@ -1088,3 +1088,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - τ-shift assessment written (outline §5): combinatorial proof ~3–4 pages; unavoidable within certificate approach (impostors); recommend citation paragraph + appendix.
 - User approves τ-shift recommendation (cite paragraph + appendix). Starting LaTeX draft writeup/readable-decidability.tex in parallel with Lean v3 (Lean names to be filled after).
 - Draft writeup/readable-decidability.tex (7 pp) compiles. Lean table pending.
+- Readable Lean DONE (f076a0d, 51913e8, fee0be1): readableYes_iff, readableYesAll_iff, readable_halts, orderCertifies_sound, wild_complete; 678 lines. Verifying.
+- Verified readable Lean (453 axioms ok, closure clean). Paper Appendix B filled; RESULTS updated.

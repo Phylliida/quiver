@@ -17,6 +17,18 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## A readable decidability proof (2026-11-29, Lean + draft)
+
+**Mutation-acyclicity is decidable by testing finitely many "acyclic models"** (`readableYesAll_iff`,
+`Readable/Decide.lean`; draft `writeup/readable-decidability.tex`).
+- **The procedure.** Box search with `|b_ij| ≤ 2`, or: for some order σ, some candidate `(N, S)` compatible with the
+  start family (a finite set, by `cand0_finite`) passes the Speyer–Thomas test at the first coherent Coxeter time
+  `m*`.
+- **Proof.** Soundness is `theoremA_core`. Completeness uses `select_exists_lambda_cls` (τ-shift), `axis_chamber`
+  (the slice chamber, via the arrow inequality) and `window_plus`. Halting is `readable_halts`.
+- **Light dependencies.** 678 new lines. No descent is used, and the import closure contains no Route A, CAP or
+  termination files (`scripts/check_closure.py`).
+
 ## The simple-basis search rule (2026-11-29, Lean)
 
 **A constant-free stopping rule that alone makes the adjacent program halt with correct answers.** The rule came from

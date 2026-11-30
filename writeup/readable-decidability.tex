@@ -307,7 +307,32 @@ Quivers on $n\le2$ vertices are acyclic, and disconnected quivers are decided co
 Together with $\StOk$ for the actual $c$-vector signs (Speyer--Thomas condition (2) in the noncrossing order), this gives Lemma~\ref{lem:tau}(ii). On paper this is about three to four pages.
 
 \section{Correspondence with the Lean development}\label{app:lean}
-To be completed when the formalization (\lean{Readable/}) is finished. Ingredients already in Lean: Theorem~\ref{thm:ST} (\lean{speyerThomas}), Proposition~\ref{prop:cert} (\lean{Certificate.Valid.exists\_seed}), Lemma~\ref{lem:shift} (\lean{theoremA\_core}, \lean{shift\_cert}), Theorem~\ref{thm:ringel} (\lean{spectralData\_nonempty}), Theorem~\ref{thm:finite} (\lean{cand0\_finite}), Section~\ref{sec:test} (\lean{window\_plus}, \lean{certexists\_plus}), Theorem~\ref{thm:arrow} (\lean{arrow\_ineq}), Theorem~\ref{thm:slice} (\lean{axis\_chamber}), Lemma~\ref{lem:tau} (\lean{select\_exists\_lambda\_cls}), Lemma~\ref{lem:psd} (\lean{weights\_le\_two\_of\_psd}), Theorem~\ref{thm:indef} (\lean{isWild\_of\_not\_psd}).
+The procedure and its correctness are formalized in \lean{lean/QuiverMutation/Readable/} (namespace \lean{QuiverMutation.Readable}; 678 lines on top of the library), using only Lean's standard axioms. The import closure of the final module contains no file on wide subcategories, on the entry cap, or on the termination of the adjacent program (checked by \lean{scripts/check\_closure.py}). The statements are relational: the individual finite checks (the eigen data, real-root membership; the latter is decided in the library by \lean{rootTestC\_iff}) are not re-implemented there.
+
+\medskip
+\begin{tabular}{@{}ll@{}}
+paper & Lean \\ \hline
+Theorem~\ref{thm:ST} & \lean{speyerThomas} (proved in \lean{ST/}) \\
+Proposition~\ref{prop:cert}, Lemma~\ref{lem:shift} & \lean{Certificate.Valid.exists\_seed}, \lean{theoremA\_core} \\
+Definition~\ref{def:model} & \lean{IsCand}, \lean{CandOK}, \lean{Cand0} \\
+Lemma~\ref{lem:Nconn} & \lean{cand\_conj}, \lean{cand\_connected}, \lean{cand\_wild}, \lean{cand\_rho} \\
+Theorem~\ref{thm:ringel} & \lean{spectralData\_nonempty} \\
+Theorem~\ref{thm:finite} & \lean{cand0\_finite}, \lean{cand0\_finite'} \\
+Definition~\ref{def:test}, existence of $m^*$ & \lean{IsFirstCoherent}, \lean{RowsCertify}, \lean{exists\_firstCoherent} (\lean{window\_plus}) \\
+Proposition~\ref{prop:sound} & \lean{orderCertifies\_sound} \\
+Theorem~\ref{thm:arrow} & \lean{arrow\_ineq} \\
+Theorem~\ref{thm:slice} & \lean{axis\_chamber}, \lean{SecFrame.sliceChamber} \\
+Lemma~\ref{lem:tau} & \lean{select\_exists\_lambda\_cls} (via \lean{tauShift}) \\
+Theorem~\ref{thm:complete} & \lean{wild\_complete}, \lean{slice\_candidate}, \lean{sage\_transport} \\
+Lemma~\ref{lem:psd} & \lean{entries\_le\_two} (\lean{weights\_le\_two\_of\_psd}) \\
+Theorem~\ref{thm:indef} & \lean{isWild\_of\_not\_psd} \\
+Main Theorem (connected) & \lean{readableYes\_iff} \\
+Main Theorem (general) & \lean{readableYesAll\_iff} \\
+Halting & \lean{readable\_halts} \\
+\end{tabular}
+
+\medskip
+The Lean procedure uses the beacon at $s^2=2^{1/(n+1)}$ with Sage's sign normalization of $\lambda_-$ instead of trying both relative signs.
 
 \begin{thebibliography}{99}
 \bibitem{AC} Research notes, \emph{Mutation-acyclicity in polynomial time} (writeup \texttt{acyclicity.tex}).
