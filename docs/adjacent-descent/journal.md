@@ -1057,3 +1057,11 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - KEY REALIZATION: the YES side (Theorem B) = Theorem M + no-stuck (Dyer) + Speyer–Thomas transport. Per-order NO certificate: stuck / search fires / obtuse but m=0 check fails. The search rule replaces Theorem D's explicit bounds. Checking writeup/simple-decidability.tex.
 - User: may use anything from spth.tex (Neville–Thomas) as a dependency. Also found writeup/simple-decidability.tex (existing simple decidability proof). Reading both.
 - SEARCH RULE IN LEAN DONE (helper): cand_of_obtuse, sRunsTo_halts, adjS_correct, adjS_correct_best; 1234 lines; commits 2f380e1..e901a31. Verifying.
+- 2026-11-29 (later): Fable 5.2 run — new strategy v7 (cone invariant K(Γ) ⊇ K_g, zero-cost free advances, complete-inside blocks); empirically ≤1 block per greedy PSD segment (linear), no cleanup needed; proof still open (state invariant + block-count mechanism). See prover-runs/fable52-descent-v7.3-findings.md §5.
+- Analysis for the dependency-light NO proof:
+  - With the beacon, the true candidate needs an acyclic seed whose positive roots are exactly the ψ-positive ones (= slice chamber = Theorem M). This is unavoidable with ψ-normalization; without it the candidates aren't finite.
+  - Theorem M has a short elementary form: the arrow inequality (flow argument, writeup Thm arrow, Lean arrow_ineq) plus sink/source reflections.
+  - NT gives the c-vector transport (reproves ST) but not M.
+  - Remaining piece: certifying "bad order" at an obtuse ending (certificate exponent / axis walk).
+  - Writing DECIDABILITY-OUTLINE.md and PROVER-PROMPT-NO.md.
+- Wrote DECIDABILITY-OUTLINE.md and PROVER-PROMPT-NO.md. Insight: axis-walk stopping test at seed orders via one-switch property of τ-orbits (directedness).
