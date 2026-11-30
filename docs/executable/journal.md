@@ -76,3 +76,8 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: S-C2 (WordProblem/SimulateStd.lean 467: simStd, simStd_halts_iff, quads (2nQ+2)(nS+1)) + Exec/PerProgramC.lean 110 (C-only quivers: Antihydra 4.3e9, K211 2.76e15, K215 2.97e15) reviewed and committed. Next: S-B1 (two-generator embedding) via the C agent.
 - 2026-11-30: A5 reviewed (Tang/InstanceS.lean 202: slimG, eTSg, quiverOfS computable, NTS = 50 mT + 52, isTrivial_iff_mutEquivS; ⟨a⟩ 1160→352, S3 19100→1652) and committed. Next: A6 (slim exporter + group2quiverS, one more lakefile line) same agent.
 - 2026-11-30: S-B1 reviewed (WordProblem/TwoGen.lean 273: twoGenRels/twoGenWord computable, fA_inj/fB_inj via map to WordProblem.G, HNN, isTrivial_twoGen_iff) and committed. Next: S-E1 (combined A+B+C per-program theorems) same agent; A6 running.
+- 2026-11-30: S-E1 reviewed + coordinator check (scratch-coord/CheckS.lean): antihydraM_halts_iff/antihydraM_N = 68452,
+  k211M_halts_iff/k211M_N = 2046052 (k215: 2084452), std_halts_iff_mutEquiv, NStd_eq = 3200(Q+1)(nS+1)+1252 — std axioms.
+  Committed. A6 reviewed (Exec/ExportS.lean 268 + Group2QuiverS.lean 185 + lakefile group2quiverS; slim output = submatrix
+  of old, 0 mismatches; S3 1652 vertices 11,732 nnz in 58 ms) and committed. Remaining: A7 (primrec + universal slim
+  statements), wiring --twogen/--tm in group2quiverS; K211 port waits on user (licence, Lean 4.32.1).

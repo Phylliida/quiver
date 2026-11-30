@@ -1,0 +1,19 @@
+import QuiverMutation.Exec.PerProgramS
+#print axioms Exec.isTrivial_iff_mutEquivB
+#print axioms Exec.isTrivial_iff_mutEquiv2
+#print axioms Exec.NTS_twoGen
+#print axioms Exec.halts_iff_mutEquivS
+#print axioms Exec.NS_eq
+#print axioms Exec.halts_iff_mutEquivAB
+#print axioms Exec.NAB_eq
+#print axioms Exec.std_halts_iff_mutEquiv
+#print axioms Exec.NStd_eq
+#print axioms Exec.antihydraM_halts_iff
+#print axioms Exec.antihydraM_N
+#print axioms Exec.antihydra_halts_iffM
+#print axioms Exec.k211M_halts_iff
+#print axioms Exec.k211M_N
+#print axioms Exec.zf_halts_iffM
+#print axioms Exec.k215M_halts_iff
+#print axioms Exec.k215M_N
+#print axioms Exec.zf215_halts_iffM
