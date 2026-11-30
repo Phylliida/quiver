@@ -234,3 +234,6 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.allRules_contra
 #print axioms QuiverMutation.UserImpl.eig_bounds
 #print axioms QuiverMutation.UserImpl.eig_sq_ne_one
+-- Termination WP8 part 1 (2026-11-29)
+#print axioms QuiverMutation.UserImpl.linearIndependent_of_gram
+#print axioms QuiverMutation.UserImpl.nonhalt_run

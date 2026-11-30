@@ -246,3 +246,4 @@ import QuiverMutation.UserImpl.RulesGen
 import QuiverMutation.UserImpl.LemmaP
 import QuiverMutation.UserImpl.RulesFlip
 import QuiverMutation.UserImpl.EigenBounds
+import QuiverMutation.UserImpl.TermMain

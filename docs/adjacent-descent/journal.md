@@ -988,3 +988,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Flip wired into RulesGen (AllRules, allRules_true, allRules_contra modulo prefix-rule soundness). User chose (a): add eigenspace-simplicity check to program (WP8; ask before adj.sage edit). Fresh helper on WP7 C⁺ + Gram bound (ZEmpty*.lean, Axioms5).
 - Writing UserImpl/EigenBounds.lean: 1<|lp| and |lm|<1 from EigenOK + det c = ±1 (product of roots).
 - EigenBounds.lean: eig_bounds (1<|lp|, |lm|<1), eig_sq_ne_one — discharges Lemma P's λ²≠1 hyps.
+- WP8 (me): TermMain.lean skeleton — EigenSimple check, full program predicate, nonhalting ⇒ IsRun + pos + indep + diag + silent rules.
+- WP8 part 1: TermMain.lean (linearIndependent_of_gram, nonhalt_run: nonhalting full program ⇒ silent infinite run with all WP6/WP7 hypotheses).
