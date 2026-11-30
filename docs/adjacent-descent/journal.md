@@ -1160,3 +1160,11 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: formalize the paper's explicit bound -> already (E1); sent helper exact Thm finite / Cor height / Prop window statements from frames-decidability.tex to match 1:1.
 - Helper DONE E1/E2: Frames/Effective.lean (792 lines; 2a97a6a, b06359a): chiV_yp_ym, lemma_ab, thm_finite, cor_height, lemma_inv, lemma_stable, prop_window. Verifying.
 - VERIFIED E1/E2 (std axioms, statements match paper, closure strict OK 108/123). Paper table filled; RESULTS.md entry added.
+
+## 2026-11-30 new task: simple poly-time algorithm
+- USER: work toward a simple poly-time algorithm for mutation-acyclicity. Step 1: survey existing decidePoly, TIME-BOUND.md.
+- Survey: decidePoly complex parts = ACCEL-R macros (affine alcove/Kac), grid, caps, exact Z[ρ]. SELECT Perron rule is simple.
+- IDEA (mine, unverified): two-test criterion at one order: B wild connected YES ⟺ ∃σ: (i) StOk(U, ±sgn λ₊), λ₊ no zeros;
+  (ii) U has a root frame to an acyclic V. (⇐): lem:shift at large m (sgn Φ^m Le_k = sgn ℓ⁺ = sgn a·sgn λ₊).
+  (⇒): τ-shift lemma. Sanity test vs FN impostor: does an FN order with braid-orbit congruence pass (i)?
+- Two-test criterion: 0/24 mismatches on batch quivers; FN Q passes (i) but no acyclic braid form (≤16). Plan in SIMPLE-POLY-PLAN.md.
