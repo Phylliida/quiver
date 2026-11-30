@@ -87,7 +87,21 @@ separate, simpler path: halting by an explicit entry cap.
     gives `C ≥ 0`.
   * Unknown whether an elementary proof exists: **a good single-goal prover target.**
 * **Route C.** Prove `J(S) > 0`, `b(S) ≥ 0` and the path-shadow inequality directly, without a basis. No idea yet.
-* **Plan:** attempt B first (me, then a prover prompt if needed), and fall back to A.
+* **Decision (user, 2026-11-29): Route A.** Formalizing wide subcategories is worth having in its own right. Route
+  B stays a possible shortcut if it turns up, but nothing waits on it.
+* **Route A sub-plan, on top of `ST/`.**
+  * For an exceptional sequence of modules `(X_1,…,X_k)` (`IsExcSeq`, shift 0), define the wide subcategory
+    `W(X)`: the smallest full subcategory closed under kernels, cokernels and extensions. Alternatively use the
+    perpendicular-category description `W(X) = (X_{k+1},…,X_n)^⊥` for a completion.
+  * Prove that `W(X)` has exactly `k` simples `σ_1,…,σ_k`, forming a Hom-orthogonal exceptional sequence whose
+    `Ext¹` pattern is acyclic. So the Euler Gram is `I − N`, `N ≥ 0`, in a topological order.
+  * Prove that their classes form a basis of `ℤ{[X_i]}`, and that each `X_i` has a filtration by the `σ`, so
+    `C ≥ 0`.
+  * Connect to the run: visited families are c-vectors of seeds of the final acyclic `Q_Σ` (transport), and
+    positive heights mean modules (`speyerThomas'`, only if).
+  * Plausible references: Ringel, *The braid group action on the set of exceptional sequences of a hereditary
+    Artin algebra* (1994); Crawley-Boevey (1993); Schofield, *Semi-invariants of quivers* (1991, perpendicular
+    categories); Ingalls–Thomas (2009).
 
 ### WP4 Path-shadow and J soundness given S (~400 lines)
 * R5.1 verbatim:

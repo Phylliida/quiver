@@ -963,3 +963,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - CORRECTION: rule-based halting WAS proved on paper (insight rounds 3,5,6; STOPPING-CONDITION Part B). Fixed stale TERMINATION-PROOF.md status + RESULTS.md. Next: scope Lean formalization (Flip, quotient rule soundness via shadow, infinite-run structure T-Thm 5.1, Z=∅ via Pair+Flip, Z≠∅ via quotient).
 - User: write termination blueprint; helper finishes CAP (separate simpler path). Checking ST/Main.lean (what's proved) + rules integration in AdjModel/RulesProgram.
 - Wrote docs/lean-ug/TERMINATION-LEAN-BLUEPRINT.md (rule set Pair+Flip+J+path shadow; WP1–WP8; key risk WP3 shadow existence: route B root-level braid descent preferred, route A wide subcategories on ST/). Next: check WP1 unitriangularity, then attempt WP3 route B.
+- CAP helper checkpoint: M1, M2, M3.2, M5–M7 done (70c6a69, 1225 lines). Verifying build+axioms, then resume for M8.2, M9, M10.
+- Resumed CAP helper (M8.2, M9, M10). User chose Route A (wide subcategories) for WP3; blueprint updated. User: prover-logs-23 available — reading.
