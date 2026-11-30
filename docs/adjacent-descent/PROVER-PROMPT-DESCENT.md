@@ -34,7 +34,11 @@ played. The known strategy (§4) has a proved bound of order `n¹³X²`, while t
   * no affine principal submatrix;
   * rank `n = 3`;
   * positive semidefinite `A`;
+  * target chambers inside, or within ordinary gallery distance `poly(n)(X+1)` of, a proper standard parabolic
+    subgroup (§4c, (C5)–(C6));
   * the impossibility of charging each reduction to its own drop in `Ψ`.
+* Chamber-level statements alone (block decompositions of the chamber change `w`, as in §4c) are also not
+  wanted. §4c already contains the strongest one known; what is missing is the transfer to state macro-steps.
 
 ## 1. Setting
 
@@ -324,6 +328,88 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
   bound follows from one statement:** for some strategy, the number of macro-steps between consecutive strict
   decreases of `Σ_i md` is bounded by a polynomial in `n`.
 
+## 4c. Chamber-level tools (all proved)
+
+Notation for this section:
+* For `I ⊆ {1,…,n}`, `W_I = ⟨s_i : i ∈ I⟩` is a standard parabolic subgroup and `A_I` the principal submatrix.
+* `ℓ` is the length in the standard generators `s_i`. `w` is the element with `P = wΔ_re^+` (§1). A
+  factorization `w = g_1⋯g_t` is **reduced** if `ℓ(w) = Σ_a ℓ(g_a)`.
+* For an obtuse set `S` of state vectors, `W_S = ⟨s_σ : σ ∈ S⟩`. It is a Coxeter system with simple system `S`,
+  since `S` is linearly independent with pairwise pairings `≤ 0`. A vector `z` is **antidominant on `S`** if
+  `⟨z,σ⟩ ≤ 0` for all `σ ∈ S`.
+
+* **[proved] (C1) Antidominant vector.**
+  * **Hypotheses:** `A` is connected and not positive semidefinite. `K ⊆ {1,…,n}` and weights `1 ≤ v_i ≤ 231`
+    satisfy `Σ_{i∈K} a_{ji}v_i ≤ −1` for `j ∈ K` (such `K` exist by the pattern lemma).
+  * **Construction:** put `b_j = 3ⁿv_j` for `j ∈ K`, and `b_j = 3^{n−d(j,K)}` otherwise, where `d` is graph
+    distance in the graph of nonzero off-diagonal entries.
+  * **Conclusion:** `⟨b,e_j⟩ < 0` for every `j`. Hence `⟨b,β⟩ < 0` for every positive real root `β`, and
+    `⟨gb,e_i⟩ > 0 ⟺ ℓ(s_ig) < ℓ(g)` for every `g ∈ W`.
+  * **Proof:** on `K` the extra terms are `≤ 0`. Off `K`, a neighbour one step nearer `K` has coefficient
+    `≥ 3b_j`.
+* **[proved] (C2) Common gallery.**
+  * **Hypotheses:** `A` is connected and not positive semidefinite, `P = wΔ_re^+`, and `X` is as in §0.
+  * **Conclusion:** every reduced expression of `w` can be cut into at most
+    $$t\le 2n\Bigl(1+\frac{(n-1)X+\log_2(231\,n\,3^n(n-1)!)}{\log_2(513/512)}\Bigr)+1$$
+    consecutive blocks, each block using only letters from a set `I_a` with `A_{I_a}` positive semidefinite.
+    So `w = g_1⋯g_t` reduced, with `g_a ∈ W_{I_a}`.
+  * **Proof:**
+    * Walk from `wb` to `b` along the reduced expression. By (C1) each step fires a positive pairing, so
+      exactly one standard coordinate strictly decreases. All coordinates stay `≥ b_j ≥ 1`.
+    * The columns of `w⁻¹` are target coordinates of `±e_j`, so they are bounded by `2^X`. Cofactors bound the
+      entries of `w` by `(n−1)!·2^{(n−1)X}`, so the coordinates on the path are `≤ 231n3ⁿ(n−1)!2^{(n−1)X}`.
+    * Bin the coordinates by `⌊log_{513/512}⌋`. A bin-stable stretch fires a positive semidefinite set, by the
+      pattern-lemma argument of the block bound (§4).
+  * The blocks hold simultaneously for all positions. They are chamber-level: consecutive block endpoints need
+    not be reachable by admissible moves (see the transfer barrier, §6).
+* **[proved] (C3) Word transfer.**
+  * **Hypotheses:** `S` is an obtuse set of state vectors, and `y ∈ P` is a further state vector with `y = vz`.
+    Here `z` is antidominant on `S`, and `v = u_1⋯u_m` with `u_k ∈ W_{J_k}`, `J_k ⊆ S`, and each Gram matrix of
+    `J_k` positive semidefinite. The factorization need not be reduced.
+  * **Conclusion:** fold `y` on `J_1`, then on `J_2`, and so on. Fold each finite component by ordinary
+    firings (at most `C(d+3,3)` for rank `d`) and each affine component by one affine macro-firing. This
+    reaches a T-position in at most `m(|S|+1)³` macro-steps. If no firing is ever blocked, the endpoint is
+    `z`.
+  * **Proof:** folding `vz` on `J = J_1` gives `v_*z`, with `v_*` the minimal representative of
+    `W_Jv = W_J(u_2⋯u_m)`. This is because `v_*z` is antidominant on `J` and the antidominant point of a
+    `W_J`-orbit is unique. By the deletion and exchange conditions, `v_*` is a subword of the concatenated words
+    of `u_2,…,u_m`, so it still factors over `J_2,…,J_m`. Overshoot past `u_1` is therefore harmless.
+* **[proved] (C4) Certificates from a play.**
+  * **Hypotheses:** `S` is obtuse with Gram matrix `G`. An ordinary firing play from `y` ends at `z` antidominant
+    on `S`. `a_i` is the total value fired at node `i`.
+  * **Conclusion:** the firing word, read so that `y = vz`, has a positive semidefinite block decomposition
+    with at most `1 + 2Σ_{a_i>0}(1 + ⌊log_{513/512} a_i⌋)` blocks.
+  * **Proof:** let `c_i` be the value still to be fired at `i`. Then `c_i + c_i′ ≥ Σ_{j≠i}(−G_ij)c_j`, by
+    antidominance of `z`. Then bin as in (C2).
+* **[proved] (C5) Parabolic lifting.**
+  * **Hypotheses:** `I ⊊ {1,…,n}` is nonempty with `|I| = r`, and `Π_φ = w{e_i}` with `w ∈ W_I`. Positions in
+    `I` are normalized in `M` macro-steps.
+  * **Conclusion:** the full descent takes at most `M + (n−r)U_r(X)` macro-steps. Each outside position starts
+    at `+e_j`, and its one reduction modulo `S = {we_i : i ∈ I}` is never blocked and ends exactly at `we_j`.
+  * **Proof:** in target coordinates the `j`-coordinate stays 1. A norm identity (`⟨z,d⟩ + ⟨e_j,d⟩ = 0`, with
+    both terms `≤ 0`) and connected support of real roots force the endpoint.
+* **[proved] (C6) Additive parabolic lifting.**
+  * **Hypotheses:** `I` and `r` are as in (C5), with no condition on `w`. `u ∈ W_I` is the element with
+    restricted target system `S = {ue_i : i ∈ I}`, and `d = ℓ(u⁻¹w)`.
+  * **Conclusion:** the following strategy takes at most `M + (n−r)U_r(X) + 2nd` macro-steps:
+    1. normalize `I`;
+    2. reduce each outside `+e_j` once modulo `S`, leaving each `−e_j` untouched;
+    3. take largest-decrease single moves.
+
+    If `A_I` is positive semidefinite, the count is `≤ 6r³(X+1) + 2r²(n−r) + 2nd`.
+  * **Proof:** a blocked endpoint `y` has `dp(y) ≤ ℓ_Π(s_σ) ≤ 2d+1`, where `σ = ue_i`. An unblocked endpoint is
+    `ue_j`, as in (C5).
+* **[proved] (C7) Cone picture.**
+  * **Hypotheses:** `Γ` is a state, `K(Γ) = ℝ_{≥0}Γ`, and `K(Γ)^* = {f : f(γ) ≥ 0 ∀γ ∈ Γ}` in the dual.
+    `D_φ = {f : f(π) > 0 ∀π ∈ Π_φ}` is the dual chamber of `φ`.
+  * **Conclusion:**
+    * `D_φ ⊆ K(Γ)^*`, with equality of closures exactly at the end.
+    * An allowed firing `y ↦ y′ = y − pσ` (`y′ ∈ P`) shrinks `K(Γ)^*`, since `y = y′ + pσ`.
+    * `md(γ) = min{mℓ(u) : (φ∘u)(γ) < 0}` (§4b). This is the macro-distance from `φ` to the far side of the
+      hyperplane `{f : f(γ) = 0}`, which carries a facet of `K(Γ)^*`.
+  * **Reading:** the descent moves the facets of a simplicial cone inward onto the walls of `D_φ`. Gap 2 of §6
+    is that a facet can move inward without crossing the boundary of a macro-letter.
+
 ## 5. Data
 
 * **[data] Accelerated descent.** In about 33,000 exact ACCEL-R descents with `n = 4` (log-heights `X` up to
@@ -360,6 +446,13 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
        not obviously otherwise.
    * A proof must control how the deletion position moves across the macro-word (it is determined by the last
      point at which `σ` turns negative), or find a different refinement of `md`.
+   * **Chamber form of the same gap.** (C2) gives `O(n²X)` positive semidefinite blocks for the whole chamber
+     change, for every reduced word. Stripping left descents of any kind keeps the stripped word a subword, so
+     the block count never increases, as in (C3). The gap is again a strict decrease: deletions can fall inside
+     blocks without emptying one.
+   * **Literal gallery-following fails.** Following a gallery with signed simple systems needs height increases.
+     If `ge_i, ge_j` are both target-negative with `a_ij < 0`, crossing the `i`-wall turns the positive
+     representative `−ge_j` into `−ge_j + |a_ij|(−ge_i)`, which is taller.
 3. **Affine blocks.** The block bound gives at most `B + 1` PSD stretches for any `A`. Only
    affine stretches can be long, about `2^X` firings. They are not directly compressible: their nodes are
    target simple roots, which need not be state vectors, so no affine macro-firing of the state applies to

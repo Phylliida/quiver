@@ -889,3 +889,11 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - DESCENT v6: §4b macro-depth (M1–M4 proved, with arguments), barrier 2 = run switching between affine letters (precise). Ready for the user's prover run.
 - Experiment: docs/adjacent-descent/macrodepth_exp.py — ACCEL-R on small wild GCMs with affine sub-diagrams, φ = λ∘w⁻¹; label each reduction firing by the macro-word block (single/affine#k/none) of the top vector's auxiliary descent; look for affine-letter alternation without single hits.
 - Experiment results: max 6 macro-steps without strict drop of the md proxy (4 families, words ≤ 60–90); affine alternation rare/short. Supports the key statement. Recorded in DESCENT-ATTEMPT.md §8; script committed.
+- User: prover-logs-20 available (likely DESCENT v5/v6). Reading.
+- prover-logs-20 (DESCENT v5.x): 7 answers. Two = depth/certificate catches (fixed). New, checked: (R21.1) common
+  gallery: w has reduced factorization into ≤ ~2n(1+((n−1)X+O(n log n))/log₂q) PSD-parabolic blocks (antidominant
+  integral b from witness + 3^{n−dist}); (R21.2) word-transfer lemma (y = wz, w over PSD J_t ⊆ S ⇒ reduction ≤
+  m(|S|+1)³ macro-steps; overshoot OK); (R21.3) parabolic lifting (one unblocked reduction per outside position);
+  (R21.4) additive lifting M + (n−r)U_r + 2nd; (R21.5) signed witness potential (gap: downward drift). Open:
+  state-level transfer. Recording R21; DESCENT v7.
+- DESCENT v7 written: §4c chamber-level tools C1–C7 (R21 + cone picture), settled list += near-parabolic targets, not-wanted += chamber-only statements, barrier 2 += chamber form + gallery-following failure. 6.0k words, ff 0.

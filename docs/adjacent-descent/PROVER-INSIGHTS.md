@@ -986,3 +986,51 @@ subtracts a whole coordinate row, not a single-coordinate simple-reflection upda
 * **PSD ambient.** `Σ_C⟨u_C,u_C⟩ ≤ ⟨y,y⟩ = 2`, so `U_r ≤ 9r`, and ACCEL-R takes `≤ 6n³(X+1)`.
 * **Wild ambient.** The remainder `y − Σu_C` can have negative square, so there is no budget; and indefinite
   components admit neither count.
+
+---
+
+# Round 21 (2026-11-29): `prover-logs/prover-logs-20.txt` (seven answers to DESCENT v5.x)
+Two answers caught prompt errors: the depth length was ambiguous (fixed in v5.1), and the depth certificate
+needs multiplicities `≥ 3` (fixed in v5.2). The five new results below were checked by hand.
+
+## R21.1 Common-gallery theorem
+* **Statement.** For connected indefinite `A` and `P = wΔ⁺`, `w` has a **reduced** factorization `g_1⋯g_t`,
+  each `g_a` in a standard parabolic with PSD Gram matrix, with
+  `t ≤ 2n(1 + ((n−1)X + log₂(231n3^n(n−1)!))/log₂(513/512)) + 1`.
+* **Antidominant vector.** `b_j = 3^n v_j` on the witness `K`, and `b_j = 3^{n−d(j,K)}` off it. Then `⟨b,e_j⟩ < 0`
+  for all `j` (`≤ −3^n` on `K`, `≤ −3^{n−d}` off `K`).
+* **Descents.** `⟨gb, e_i⟩ > 0` iff `ℓ(s_i g) < ℓ(g)`.
+* **Path.** Walking `wb → b` along a reduced word lowers one coordinate per step. Coordinates are
+  `≤ 231n3^n(n−1)!·2^{(n−1)X}` (cofactor bound on `w`).
+* **Blocks.** The block-bound bin argument gives PSD stretches.
+
+## R21.2 Word-transfer lemma
+* **Statement.** Let `y = wz` with `z` antidominant on an obtuse `S`, and `w = u_1⋯u_m`, `u_t ∈ W_{J_t}`, each
+  `J_t ⊆ S` PSD. Folding `y` successively on `J_1, J_2, …` reaches a T-position or `z` in `≤ m(|S|+1)³`
+  macro-steps.
+* **Why the rest survives.** Folding on `J` gives `v_*z` with `v_*` the minimal coset representative of
+  `W_J v`. By deletion and exchange, `v_*` still factors over `J_2, …, J_m`, so overshoot is allowed.
+* **Corollary.** A single unblocked reduction yields a reusable block certificate with
+  `≤ 1 + 2Σ_i(1 + log_q a_i)` blocks (from its firing totals).
+
+## R21.3 Parabolic lifting
+* **Statement.** If `Π_φ = w{e_i}` with `w ∈ W_I`, then the cost is `M + (n−r)U_r(X)`. Each outside `e_j` needs one
+  reduction modulo `S = w{e_i : i ∈ I}`.
+* **Never blocked.** Its `j`-coordinate stays 1, so heights stay positive.
+* **Endpoint is `we_j`.** The norm argument: `⟨z,d⟩ + ⟨e_j,d⟩ = 0`, both terms are `≤ 0`, and a real root has
+  connected support.
+
+## R21.4 Additive parabolic lifting
+* **Statement.** With reference chamber `uC₀` (the restricted target on `I`) and `d = ℓ(u⁻¹w)`, the cost is
+  `M + (n−r)U_r(X) + 2nd`.
+* **Blocked.** A blocked reduction ends at depth `≤ 2d+1`, since `ℓ_Π(s_σ) ≤ 2d+1` for `σ = ue_i`.
+* **Unblocked.** An unblocked reduction ends at `ue_j`.
+
+## R21.5 Signed witness potential
+* **Statement.** `g = Σ_{j∈K} v_j⟨γ_i,γ_j⟩`. Every complete sweep raises `L(g) = sgn(g)·log₂(1 + min(|g|, M))` by
+  `≥ log₂(233/232)`, whose range width is `< 2(X+9)`.
+* **Count.** `N_sweeps·log₂(233/232) ≤ 2(X+9) + V⁻`, where `V⁻` is the total downward drift in the gaps.
+* **Gap:** `V⁻` is unbounded.
+
+**Open:** a state-level transfer from these geometric certificates to admissible moves. Literally following the
+common gallery would require height increases.
