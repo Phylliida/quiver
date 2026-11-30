@@ -67,3 +67,11 @@ import QuiverMutation
 #print axioms QuiverMutation.Frames.prop_window
 #print axioms QuiverMutation.Frames.normalized_bound
 #print axioms QuiverMutation.Frames.orbitCertifies_iff_good
+#print axioms QuiverMutation.Frames.two_test_sound
+#print axioms QuiverMutation.Frames.two_test_mutationAcyclic
+#print axioms QuiverMutation.Frames.two_test_complete
+#print axioms QuiverMutation.Frames.two_test_complete_U
+#print axioms QuiverMutation.Frames.two_test_iff
+#print axioms QuiverMutation.Frames.two_test_iff_U
+#print axioms QuiverMutation.Frames.sign_test_from_U
+#print axioms QuiverMutation.Frames.signTest_iff

@@ -65,3 +65,14 @@
 - Signs confirmed in Lean: χ_V(y⁺,y⁻) = ℓ⁻(y⁻) = −ρ ℓ⁺(y⁺) < 0; jU V ℓ⁺ ℓ⁻ = χ_V(y⁺,y⁻); m → −∞ rows have sign
   of q = −ℓ⁻. Root imports Frames.Effective; Axioms5 gained 9 lines; check_axioms 463 reports, 0 problems;
   closure of Frames.Effective 108 modules, --strict clean, no Select*.
+
+## 2026-11-30 Two-test criterion (Frames/TwoTest.lean)
+- Plan: two_test_sound (good forward time → RowsOK with g = η → orbitCertifies_sound), two_test_complete
+  (select_exists_lambda_cls: o, L transport, ℓ⁺(L e_a) ≠ 0, StOk with sgn ℓ⁺∘L; IsTransport ⇒ IsFrame),
+  two_test_iff, sign_test_from_U (lamP_line).
+- TwoTest.lean done (235 lines, builds): orbitCertifies_seed :36, pattern_of_signed :58, rowsOK_of_goodPlus :84,
+  two_test_sound :104 (gives mutateSeq ks Q = relabel π B), two_test_mutationAcyclic :113, sign_test_from_U :123,
+  signTest_iff :139, two_test_complete :165 (σ ∈ Λ(B)), two_test_complete_U :178 (every left ρ-eigenvector passes,
+  so σ ∈ O⁺), two_test_iff :193, two_test_iff_U :211. Final iffs take only IsSkew B (connectivity of B not needed).
+  Closure 132 modules, --strict clean; contains SelectExists, SelectPass, TauShift, Comb.* (expected).
+  check_axioms 471 reports, 0 problems.
