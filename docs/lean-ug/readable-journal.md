@@ -84,3 +84,23 @@ Files (namespace QuiverMutation.Readable):
   `exists_firstCoherent` and g = sgn κ · s. Deviation from blueprint: `adj_descent_correct_lambda` and
   `certexists_plus` are not used (descent dropped per coordinator; m* existence comes from `window_plus`).
   Committing; next Decide.lean ((F), (D)).
+- Decide.lean builds ((F) `entries_le_two`, `boxYes_of_le_two`; (D) `readableYes_iff`, `readableYesAll_iff`;
+  (H) `readable_halts`). Closure check: 276 modules, forbidden [] (default rule); strict rule lists only
+  CapGeneric/CapGenericB/CapSage (allowed by decision (a)). Appended import to QuiverMutation.lean and
+  `#print axioms ...readableYesAll_iff` to Tests/Axioms5.lean. Next: `lake build +QuiverMutation`, check_axioms.
+
+## Final state (2026-11-29, helper 2) — R1–R6 done (v3, no descent)
+- Files: `lean/QuiverMutation/Readable/{Defs,Complete,Decide}.lean` (213 + 304 + 155 lines).
+- Final statements: `readableYes_iff` (connected: ReadableYes B ↔ MutationAcyclic B), `readableYesAll_iff`
+  (all skew B, component recursion), `readable_halts` (Cand0 finite, unique m* per candidate), plus
+  `orderCertifies_sound` (S), `wild_complete` (C), `entries_le_two`/`boxYes_of_le_two` (F).
+- Closure check `python3 scripts/check_closure.py QuiverMutation.Readable.Decide`: 276 modules, forbidden [] ;
+  `--strict` flags only CapGeneric, CapGenericB, CapSage (allowed by decision (a)).
+- `lake build +QuiverMutation` OK; `bash scripts/check_axioms.sh`: 453 reports, 0 problems (part 5 now includes
+  readableYesAll_iff); scratch check of all 14 Readable theorems: standard axioms only.
+- Blueprint deviations (recorded): no descent (coordinator v3); `adj_descent_correct_lambda`, `certexists_plus`,
+  `cand_of_seed` unused — the slice candidate is built directly from `axis_chamber`/`sliceChamber` with the
+  transport from `select_exists_lambda_cls` (adj_descent_correct_lambda picks its own L, which would not match the
+  sign test's L); `eigenCheck_sage` (TermCorrect, forbidden) re-proved as `eigenLines_of_charpoly`; the genericity
+  block of `theoremB_at_adj_s` (not exported) copied into `sage_transport`. `mutationAcyclic_iff_split` lives in
+  DecideComp, whose closure (via DecideConn) is large but clean.

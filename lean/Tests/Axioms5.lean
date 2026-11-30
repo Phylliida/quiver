@@ -56,3 +56,4 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjS_correct
 #print axioms QuiverMutation.UserImpl.adjS_false_of_cyclic
 #print axioms QuiverMutation.UserImpl.adjS_correct_best
+#print axioms QuiverMutation.Readable.readableYesAll_iff
