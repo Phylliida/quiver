@@ -252,8 +252,12 @@ an `i` exists because `2 = Σ_i c_i⟨β, π_i⟩`.)
   count, there is no factor for the number of witnesses.
 
 **[proved] Multiplicities in `{0} ∪ ℤ_{≥3}`: the largest-decrease descent takes at most `n²(X+1)` moves.**
-* **Depth certificate.** For `β ∈ P` with coordinates `c` in `Π_φ` (and `dp` defined with `Π_φ`-length as in
-  §2), `dp(β) ≤ Σ_{c_i>0}(1 + log₂c_i) ≤ n(1 + log₂(h(β)/h_min))`.
+* **Depth certificate (only when every nonzero `|a_ij| ≥ 3`).** Under that hypothesis, for `β ∈ P` with
+  coordinates `c` in `Π_φ` (and `dp` defined with `Π_φ`-length as in §2),
+  `dp(β) ≤ Σ_{c_i>0}(1 + log₂c_i) ≤ n(1 + log₂(h(β)/h_min))`. **It is false in general:** for the affine matrix
+  `[[2,−2],[−2,2]]`, `φ(e₁) = φ(e₂) = 1`, `δ = e₁ + e₂`, the root `e₁ + mδ` has depth exactly `m + 1`. So depth
+  can be exponential in `X` once multiplicity-2 (affine) pieces occur. That is why macro-steps must jump affine
+  plays.
   * Build `β` from a simple root by the reversed auxiliary descent.
   * Along it, every index that can increase has a neighbour with coordinate at least as large.
   * With all nonzero `|a_ij| ≥ 3`, an increase at `i` gives `c_i′ ≥ 3M − c_i ≥ 2M ≥ 2c_i`, where `M` is the
