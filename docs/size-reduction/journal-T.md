@@ -5,3 +5,13 @@
 - 2026-11-30T14:11:24-08:00 T1: reading Membership.lean 140-685 structure, Lam.lean
 - 2026-11-30T14:12:12-08:00 analysis complete: T2 via two SHARED triangles (all frozen attached, proportional weights c_f = 4 p_f Q) -> N = 38 mT + 34; T1 via 'pads play t0/s0' (K = k+1 generators on Gen k) -> mT = (2K+2)(r+1). Writing TRIM.md; computing sizes
 - 2026-11-30T14:12:59-08:00 TRIM.md written; brief report to coordinator; next: implement T2 (UnfreezeShared, Q6Shared, InstanceT part 1), then T1
+- 2026-11-30T14:13:44-08:00 start UnfreezeShared: reading Normalize.lean API
+- 2026-11-30T14:14:36-08:00 writing lean/QuiverMutation/Tang/UnfreezeShared.lean
+- 2026-11-30T14:16:29-08:00 first build of UnfreezeShared
+- 2026-11-30T14:16:53-08:00 fixing UnfreezeShared (beta in prop, omit, ChargeInv.mut arg order, lints)
+- 2026-11-30T14:17:09-08:00 UnfreezeShared builds; inspecting ring fallback at line 333
+- 2026-11-30T14:17:24-08:00 replacing ring fallback with explicit hcorr
+- 2026-11-30T14:17:42-08:00 UnfreezeShared clean; axioms scratch-ST/AxiomsT1.lean; line lengths
+- 2026-11-30T14:17:52-08:00 wrap line 8 docstring, append axiom note, rebuild
+- 2026-11-30T14:18:02-08:00 repairing docstring wrap (restore T₊)
+- 2026-11-30T14:18:15-08:00 milestone UnfreezeShared done (clean, std axioms); reporting
