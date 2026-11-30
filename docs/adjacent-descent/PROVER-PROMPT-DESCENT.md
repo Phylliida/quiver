@@ -234,8 +234,8 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
 
 1. **The `X²`.** The count multiplies the number of episodes (`≤ 1 + nX`) by the worst-case reduction length
    (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, and the example above shows that no reduction can
-   be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, for
-   example the weights of the potential `𝓛`.
+   be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, such as
+   the weights of `𝓛` or the coordinates of `Q`, neither of which resets between episodes.
 2. **Affine blocks — the remaining case.** The block bound gives at most `B + 1` PSD stretches for any `A`. Only
    affine stretches can be long, about `2^X` firings. They are not directly compressible: their nodes are
    target simple roots, which need not be state vectors, so no affine macro-firing of the state applies to
