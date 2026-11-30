@@ -17,6 +17,24 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## The simple-basis search rule (2026-11-29, Lean)
+
+**A constant-free stopping rule that alone makes the adjacent program halt with correct answers.** The rule came from
+prover round 25 and is formalized in `UserImpl/Search*.lean` (1,234 lines; blueprint `docs/lean-ug/SEARCH-RULE-BLUEPRINT.md`).
+- **The rule.** It keeps the set of surviving candidates `(N, S)`: integral `S` with `Sᵀ(1−N)S = U`, where `N ≥ 0`
+  is strictly upper triangular and `ψS⁻¹ > 0`, and every visited vector so far is nonnegative in the basis given by
+  `S`. It answers NO when the set is empty.
+- **Soundness:** `cand_of_obtuse`. The final simples survive, by `visited_lift`.
+- **Halting:** `sRunsTo_halts`.
+  - Finitely many candidates exist, by `cand0_finite`: the trace bound limits `N`, connectivity and wildness come
+    from `EigenCheck`, and `d` is recovered from one row via Ringel's positive eigenvectors.
+  - Each candidate dies on an infinite run (`cand_dies`).
+- **End to end:**
+  - `adjS_correct`: the program halts, and every YES answer is correct;
+  - `adjS_false_of_cyclic`: on a mutation-cyclic input it answers NO;
+  - `adjS_correct_best`: at the best class it answers YES and never NO, with the search rule alone or together
+    with all the structural rules.
+
 ## Wild branch
 
 **Connected inputs whose acyclic seed is wild are decided by `decidePW'` in polynomial time, sound and complete
