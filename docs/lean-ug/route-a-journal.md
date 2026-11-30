@@ -94,3 +94,22 @@ Plan: `ROUTE-A-WIDE-SUBCATEGORIES.md`. Lean files under `lean/QuiverMutation/Wid
   Visited.heightInv + hposT. S2: subsequence via orderEmbOfFin, Theorem W, σ_a = M[Y_a], N_ab = ext(Y_a,Y_b),
   M injective since det(gram U CT) = 1.
 * Revised remaining estimate: OneStep+Generate ~250, TheoremW ~400, S0 ~400, S2 ~150 (≈1,200 lines).
+
+## Checkpoint 2 approved — continuing to S2
+* Exact S2 target: `∀ S, Nonempty (Shadow U ψ (subFam C S rfl))` with `Shadow` from UserImpl/ShadowSound.lean
+  (fields σ, N, C, N_nonneg, N_upper (b ≤ a → N a b = 0), gram, C_nonneg, C_unit (IsUnit C.det), v_eq, ht_pos),
+  hypotheses as in `allRules_contra`. Do not edit ShadowSound/RulesGen/TermMain/ZEmpty*/Axioms5.
+* Now: Wide/Generate.lean: `IsSat.inf_rperp`, rank := finrank ℤ (classLat W), `finrank_classLat_inf_rperp`
+  (rank drops by 1, via Fin.snoc family (S', E) independent + spanning), `generate` (induction on m).
+* Done Generate.lean (32a23b4) and TheoremW.lean: theoremW proved. Next: S0 (Wide/RunLift.lean).
+* Done TheoremW.lean (f6cf88c) and RunLift.lean (S0, `visited_lift`): backward induction along adjIter,
+  liftP_of_astep (inverse braid letter + IsExcSeq.comp_perm), signs via Visited.heightInv + hposT.
+  Note: full `lake build QuiverMutation` currently fails in another session's WordProblem/Simulate.lean.
+* Next: S2 in Wide/Shadow.lean: `shadow_of_visited : ∀ S, Nonempty (Shadow U ψ (subFam C S rfl))`
+  (k := ℚ): X := E ∘ S.orderEmbOfFin, theoremW, σ = M[Y], N = ext, C from (W4).
+* DONE S2 (commit e6fa2e2): `Wide/Shadow.lean`: `shadow_of_visited` (∀ S, Nonempty (Shadow U ψ (subFam C S rfl)))
+  under the hypotheses of `allRules_contra`, and `prefix_silent_of_visited` (¬JFires ∧ ¬BFires ∧ ¬PSFires,
+  via WP4's `prefix_silent_of_shadow`). Full build OK; axiom check all parts OK (418 lines, part 4: 57).
+* Route A complete: Theorem W (`theoremW`, TheoremW.lean:159), S0 (`visited_lift`, RunLift.lean:266),
+  S2 (`shadow_of_visited`, Shadow.lean:50). Wide/ total 2,557 lines.
+* Possible follow-ups (not done): span form of (W4); the equivalence Rep(Q_E) ≃ E^⊥ (not needed for WP3).
