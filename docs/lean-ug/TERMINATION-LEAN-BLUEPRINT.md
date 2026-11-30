@@ -137,6 +137,29 @@ separate, simpler path: halting by an explicit entry cap.
   Its scaling `κ ≠ 1` contradicts the positive limit heights (reciprocal scaling).
 * **Uses:** `coxeter_conj_of_gram`, spectral uniqueness.
 
+### Progress (2026-11-29)
+* **Done.**
+  * WP5 (`InfRun.lean`).
+  * WP6 (`RuleInv.lean`, and `RulesGen.lean`: `silent_no_vanishing`).
+  * WP1 prefix rules and the generic loop (`RulesGen.lean`).
+  * WP7 Lemma P (`LemmaP.lean`).
+* **In progress.**
+  * WP2 Flip (CAP helper).
+  * WP3 Route A (Route A helper).
+* **Remaining for me.** WP7 Theorem C⁺ and the bounded-Gram induction, then WP4 and WP8.
+
+**Open point for WP8: simplicity of `ρ`.** Lemma P is proved with two local hypotheses:
+* the left `λ₊`- and `λ₋`-eigenspaces of `c` are one-dimensional;
+* `λ±² ≠ 1`.
+
+The Sage program does not check the first. Two identical disconnected rank-2 components already give a double
+`ρ` with a two-dimensional eigenspace, which makes the beacon depend on Sage's basis choice. Options:
+* **(a)** add a check "the `λ₊` and `λ₋` eigenspaces are one-dimensional" to the program, next to its other
+  asserts, so that it is part of the program's definition rather than an explicit hypothesis;
+* **(b)** restrict the halting theorem to inputs where it holds.
+
+`λ±² ≠ 1` should follow from `EigenOK` and `det c = ±1` (product of roots).
+
 ### WP8 Assembly (~300 lines)
 * (T1): an infinite run would contradict WP5 together with WP6 or WP7.
 * (T2): YES soundness, plus rules sound at the best class (Pair; Flip by WP2; J and path shadow by WP3 + WP4).
