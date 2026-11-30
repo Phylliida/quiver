@@ -1086,3 +1086,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - Helper redirected.
 - User OK: investigate the τ-shift lemma (paper length of the combinatorial proof; can completeness avoid it?).
 - τ-shift assessment written (outline §5): combinatorial proof ~3–4 pages; unavoidable within certificate approach (impostors); recommend citation paragraph + appendix.
+- User approves τ-shift recommendation (cite paragraph + appendix). Starting LaTeX draft writeup/readable-decidability.tex in parallel with Lean v3 (Lean names to be filled after).
+- Draft writeup/readable-decidability.tex (7 pp) compiles. Lean table pending.

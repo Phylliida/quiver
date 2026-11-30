@@ -1,0 +1,327 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Dl}{\Delta}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\YES}{\textup{\textsc{yes}}}
+\newcommand{\NO}{\textup{\textsc{no}}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\StOk}{StOk}
+
+\title[Mutation-acyclicity is decidable]{Mutation-acyclicity is decidable:\\ finitely many acyclic models and one test each}
+\author{Research notes (draft, 29 November 2026)}
+\thanks{Written with the assistance of Claude (Anthropic). Not refereed. Every numbered statement is meant to correspond to a declaration of the Lean development \lean{lean/QuiverMutation/} (table in Appendix~\ref{app:lean}, to be completed).}
+
+\begin{document}
+
+\begin{abstract}
+A quiver is mutation-acyclic if some sequence of mutations makes it acyclic. Decidability was first proved by Tang for all skew-symmetrizable matrices. We give a short proof for quivers whose idea fits in one sentence: for each linear order of the vertices, the unipotent companion of the quiver has only finitely many ``acyclic models'' on which a Coxeter-beacon functional is positive, and the quiver is mutation-acyclic exactly when one of them passes a Speyer--Thomas sign test. Finiteness uses a trace (Markov) bound and Ringel's positive Perron eigenvectors; completeness uses a monotonicity property of the Perron eigenvectors (the arrow inequality) and the $\tau$-shift of seeds. No step bounds, descent arguments or explicit size estimates are needed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Breadth-first search over mutation sequences halts on every mutation-acyclic quiver, so mutation-acyclicity is semi-decidable; the content of decidability is a procedure that recognizes the other quivers. Our procedure, for a connected quiver $B$ of wild type, is:
+
+\begin{enumerate}[label=(\arabic*)]
+\item for each linear order $\sigma$ of the vertices, form the unipotent companion $U=U(B,\sigma)$, its Coxeter matrix $c=-U^{-1}U^T$, and a \emph{beacon} $\psi$ built from the two eigencovectors of $c$ at its dominant eigenvalue $\rho^{\pm1}$;
+\item list the \emph{acyclic models} of $U$: integral changes of basis $S$ carrying $U$ to the Euler matrix $1-N$ of an acyclic quiver, such that $\psi$ is positive on the new basis and the old basis vectors have nonnegative new coordinates. There are finitely many (Theorem~\ref{thm:finite}), and they can be listed;
+\item test each model: shift by a power of $c$ until its rows become sign-coherent, and check the Speyer--Thomas conditions (Definition~\ref{def:test}). A passing model proves mutation-acyclicity (Proposition~\ref{prop:sound}).
+\end{enumerate}
+
+Quivers of finite or affine type are handled by a search inside the box $|b_{ij}|\le2$. Completeness (some model passes whenever $B$ is mutation-acyclic of wild type) is Theorem~\ref{thm:complete}.
+
+\emph{Dependencies.} We use as black boxes: the Speyer--Thomas characterization of $c$-vectors~\cite{ST} with the Nakanishi--Zelevinsky formula for exchange matrices~\cite{NZ}; Kac's theorem that real roots are positive or negative~\cite{Kac}; Ringel's theorem on the spectral radius of Coxeter transformations~\cite{Ri94}, with ``indefinite implies wild''~\cite{How,Ri94}; and the $\tau$-shift of seeds (Lemma~\ref{lem:tau}), which we derive in one paragraph from standard cluster-category results and for which Appendix~\ref{app:tau} outlines a self-contained proof from Speyer--Thomas alone. Everything else is proved here. All cited results are also proved in the Lean development without axioms.
+
+\section{Setup}\label{sec:setup}
+
+\subsection{Companions and Coxeter matrices}
+A \emph{quiver} on $n$ vertices is a skew-symmetric $B\in\Z^{n\times n}$, with $b_{ij}$ arrows $i\to j$ when $b_{ij}>0$. Mutation $\mu_k$ is the usual matrix mutation. $B$ is \emph{upper labelled} if $b_{ij}\ge0$ for $i<j$, \emph{acyclic} if some relabelling is upper labelled, and \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. Mutation-acyclicity is invariant under relabelling and splits over connected components.
+
+For a linear order $\sigma$ (position $a$ holds vertex $\sigma(a)$) the \emph{companion} $U=U(B,\sigma)$ is upper unitriangular with $U_{ab}=-b_{\sigma(a)\sigma(b)}$ for $a<b$. Put $\chi_U(x,y)=x^TUy$, $\ip xy_U=\chi_U(x,y)+\chi_U(y,x)$, $s_v(x)=x-\ip xv_Uv$ for $\ip vv_U=2$, and $c_U=-U^{-1}U^T$.
+
+\begin{lemma}\label{lem:coxeter}
+$c_U=s_{e_1}\cdots s_{e_n}$, and $c_U$ preserves $\chi_U$. If $S\in GL_n(\Z)$ and $S^TVS=U$ for another upper unitriangular $V$, then $Sc_U=c_VS$. The characteristic polynomial of $c_U$ is $\det(tU+U^T)$, which is reciprocal.
+\end{lemma}
+
+\begin{proof}
+Standard: $U(s_{e_1}\cdots s_{e_n})=-U^T$ by induction on $n$; $c_U^TUc_U=U$ follows from $Uc_U=-U^T$; $c_U=-S^{-1}V^{-1}S^{-T}S^TV^TS=S^{-1}c_VS$; and $t^n\det(t^{-1}U+U^T)=\det(U+tU^T)=\det(U^T+tU)$.
+\end{proof}
+
+For an upper labelled acyclic $B^0$ write $U_0=U(B^0,\mathrm{id})$ (the Euler matrix of $kQ_0$ in the basis of simple modules), $\ip{\,}{}_0$ for $\ip{\,}{}_{U_0}$ (the symmetric Cartan form), $s_i=s_{e_i}$, $W=\langle s_1,\dots,s_n\rangle$, $\Dl=W\cdot\{e_1,\dots,e_n\}$ (real roots), $\Dl^+=\Dl\cap\N^n$, and $\Phi=c_{U_0}$.
+
+\begin{theorem}[Kac~\cite{Kac}]\label{thm:kac}
+$\Dl=\Dl^+\sqcup(-\Dl^+)$.
+\end{theorem}
+
+\subsection{\texorpdfstring{$c$}{c}-vectors}
+Seeds are attached to the vertices of the $n$-regular tree, starting from $\binom{B^0}{I}$; the $c$-vectors of a seed $t$ are the columns $c^t_1,\dots,c^t_n$ of the bottom half, $C_t$ the matrix they form.
+
+\begin{theorem}[Speyer--Thomas {\cite[Thm.~1.4]{ST}}]\label{thm:ST}
+Vectors $v_1,\dots,v_n\in\Z^n$ are the $c$-vectors of some seed if and only if: (1) each $v_i\in\Dl$; (2) $\ip{v_i}{v_j}_0\le0$ whenever $v_i,v_j$ are both positive or both negative; (3) the $v_i$ can be ordered with the positive ones first so that the product of the corresponding reflections is $s_1\cdots s_n$.
+\end{theorem}
+
+\begin{theorem}[{\cite[Thm.~7.2]{ST}}, \cite{NZ}]\label{thm:NZ}
+$B^t=C_t^TB^0C_t$.
+\end{theorem}
+
+\begin{definition}[certificate]\label{def:cert}
+A \emph{certificate} for a quiver $B$ is a triple $(B^0,r,\sigma)$: an upper labelled acyclic $B^0$, vectors $r_1,\dots,r_n\in\Dl$ satisfying (2) of Theorem~\ref{thm:ST}, with no $a<b$ such that $r_a$ is negative and $r_b$ positive, with $s_{r_1}\cdots s_{r_n}=s_1\cdots s_n$, and with $b_{\sigma(a)\sigma(b)}=r_a^TB^0r_b$ for all $a,b$.
+\end{definition}
+
+\begin{proposition}\label{prop:cert}
+If $B$ has a certificate $(B^0,r,\sigma)$, then $B$ is mutation equivalent to $B^0$; in particular $B$ is mutation-acyclic.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:ST} there are a seed $t$ and a bijection $\ell$ with $c^t_{\ell(a)}=r_a$, and by Theorem~\ref{thm:NZ} $b^t_{\ell(a)\ell(b)}=r_a^TB^0r_b=b_{\sigma(a)\sigma(b)}$. So $B^t$ is a relabelling of $B$.
+\end{proof}
+
+For an upper unitriangular $U$ and signs $\varepsilon\in\{\pm1\}^n$, write $\StOk(U,\varepsilon)$ if for all $a<b$: $U_{ab}\le0$ when $\varepsilon_a=\varepsilon_b$, and $U_{ab}=0$ when $\varepsilon_a=-1,\varepsilon_b=+1$.
+
+\begin{lemma}[shifted certificates]\label{lem:shift}
+Let $U=U(B,\sigma)$, let $N\ge0$ be integral strictly upper triangular with quiver $B^0$ (so $b^0_{ab}=N_{ab}$ for $a<b$ and $U_0=1-N$), and let $S\in GL_n(\Z)$ with $S^T(1-N)S=U$. Let $m\in\Z$, $g=\pm1$, and $r_k=g\,Sc_U^me_k$. If every $r_k\in\Dl$ and $\StOk(U,\sgn r)$, then a reordering of $(B^0,r,\sigma)$ is a certificate for $B$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:coxeter}, $Sc_U=\Phi S$ and $c_U$ preserves $\chi_U$, so $\chi_0(r_a,r_b)=\chi_U(c^m_Ue_a,c^m_Ue_b)=U_{ab}$. For same-sign $a<b$, $\ip{r_a}{r_b}_0=U_{ab}+U_{ba}=U_{ab}\le0$. Transporting reflections along $S$, $s_{r_1}\cdots s_{r_n}=S c_U^m(s_{e_1}\cdots s_{e_n})c_U^{-m}S^{-1}=Sc_US^{-1}=\Phi$. Moving the positive $r_b$ in front of the negative $r_a$ ($a<b$) only swaps reflections with $U_{ab}=0$, hence $\ip{r_a}{r_b}_0=0$ and commuting reflections. Finally $r_a^TB^0r_b=\chi_0(r_b,r_a)-\chi_0(r_a,r_b)=U_{ba}-U_{ab}=b_{\sigma(a)\sigma(b)}$.
+\end{proof}
+
+\section{The beacon and the acyclic models}\label{sec:models}
+
+Fix $B$ and $\sigma$, $U=U(B,\sigma)$, $c=c_U$. Assume:
+\begin{enumerate}[label=(Sp)]
+\item $c$ has a simple real eigenvalue $\rho$ with $|\rho|>1$ and $|\mu|<|\rho|$ for every other complex eigenvalue $\mu$.
+\end{enumerate}
+By Lemma~\ref{lem:coxeter}, $\rho^{-1}$ is also a simple eigenvalue. Let $\lambda_\pm$ be left eigenvectors ($\lambda_\pm c=\rho^{\pm1}\lambda_\pm$) with entries in $\Q(\rho)$, fix $s>0$ with $s^2\notin\Q(\rho)$ (for instance $s^2=2^{1/(n+1)}$), and put
+\[
+\psi=s\lambda_++s^{-1}\lambda_-\qquad\text{(the beacon; both relative signs of }\lambda_-\text{ are tried).}
+\]
+If $\psi(x)=0$ for some $x\in\Z^n$ then $\lambda_+(x)=\lambda_-(x)=0$, since otherwise $s^2=-\lambda_-(x)/\lambda_+(x)\in\Q(\rho)$. We assume $\lambda_+(e_a)\ne0$ for all $a$; then $\varepsilon_a:=\sgn\psi(e_a)$ is defined. Put $C_0=\mathrm{diag}(\varepsilon)$ and $h=\psi C_0$, the row of \emph{start heights} $h_a=|\psi(e_a)|>0$.
+
+\begin{definition}[acyclic model]\label{def:model}
+An \emph{acyclic model} of $(U,\psi)$ is a pair $(N,S)$ of integer matrices with
+\begin{enumerate}[label=(M\arabic*)]
+\item $N\ge0$ entrywise and strictly upper triangular;
+\item $S\in GL_n(\Z)$ and $S^T(1-N)S=U$;
+\item $d:=\psi S^{-1}$ has all entries $>0$;
+\item $T:=SC_0$ has all entries $\ge0$.
+\end{enumerate}
+\end{definition}
+
+The columns of $S^{-1}$ are the would-be simple roots, $d$ their heights, and (M4) says each start vector $\varepsilon_ae_a$ is a nonnegative combination of them: $h=dT$.
+
+\begin{lemma}\label{lem:Nconn}
+For an acyclic model $(N,S)$ put $c_N=-(1-N)^{-1}(1-N)^T$ and $J=\psi U^{-1}\psi^T$. Then $Sc=c_NS$; $J=d(1-N)^{-1}d^T\ge\sum_id_i^2>0$; the quiver $B^0$ of $N$ is connected and wild; $\rho>0$; and $c_N$ has right eigenvectors $y^\pm$ for $\rho^{\pm1}$ with all entries positive.
+\end{lemma}
+
+\begin{proof}
+$Sc=c_NS$ is Lemma~\ref{lem:coxeter}. Since $\psi=dS$, $J=dS\,S^{-1}(1-N)^{-1}S^{-T}S^Td^T=d(1-N)^{-1}d^T$, and $(1-N)^{-1}=\sum_{k<n}N^k$ is entrywise nonnegative with unit diagonal. The left eigenvectors of $c_N$ for $\rho^{\pm1}$ are $\ell_\pm\propto\lambda_\pm S^{-1}$, and $d\in\mathrm{span}(\ell_+,\ell_-)$. If $B^0$ were disconnected, with vertex set $P\sqcup Q$ and no arrows between, then $c_N$ and $(1-N)^{-1}$ are block diagonal and each $\ell_\pm$, spanning a line, is supported on one block. If both lie on the same block, say $P$, then $d_Q=0$. Otherwise, say $\ell_+$ on $P$ and $\ell_-$ on $Q$, the cross terms of $J=d(1-N)^{-1}d^T$ vanish by block-diagonality, and each remaining term vanishes: from $c_N^T(1-N)c_N=1-N$ we get $c_N(1-N)^{-1}c_N^T=(1-N)^{-1}$, so $\ell(1-N)^{-1}\ell^T=\mu^2\,\ell(1-N)^{-1}\ell^T$ for a left eigenvector $\ell$ of eigenvalue $\mu=\rho^{\pm1}$, and $\mu^2\ne1$. So $J=0$. Both cases contradict $d>0$ and $J>0$. The characteristic polynomials of $c$ and $c_N$ agree, so $c_N$ has an eigenvalue of modulus $>1$ and $B^0$ is wild. Ringel's theorem (Theorem~\ref{thm:ringel}) gives a simple real eigenvalue $\rho_0>1$ of $c_N$ of maximal modulus with positive right eigenvectors $y^\pm$; by (Sp) $\rho_0=\rho$.
+\end{proof}
+
+\begin{theorem}[Ringel~\cite{Ri94}]\label{thm:ringel}
+For a connected wild acyclic quiver, the Coxeter matrix $\Phi$ has a simple real eigenvalue $\rho>1$ with $|\mu|<\rho$ for all other eigenvalues $\mu$, and right eigenvectors $y^\pm$ for $\rho^{\pm1}$ with all entries positive.
+\end{theorem}
+
+\begin{theorem}[finitely many models]\label{thm:finite}
+$(U,\psi)$ has only finitely many acyclic models, and they can be listed.
+\end{theorem}
+
+\begin{proof}
+Let $(N,S)$ be a model.
+
+\emph{Step 1: $N$ is bounded (trace bound).} By Lemma~\ref{lem:Nconn}, $\tr c_N=\tr c$. As $(1-N)^{-1}\ge1+N$ entrywise,
+\[
+\tr\big((1-N)^{-1}(1-N)^T\big)=n-\sum_{i<j}\big((1-N)^{-1}\big)_{ij}N_{ij}\le n-\sum_{i<j}N_{ij}^2,
+\]
+so $\sum_{i<j}N_{ij}^2\le n+\tr c$. Let $P_N\ge1$ be the largest entry of $(1-N)^{-1}$.
+
+\emph{Step 2: the largest simple height is bounded below.} By Lemma~\ref{lem:Nconn}, $J\le n^2P_N\,d_{\max}^2$, so $d_{\max}\ge(J/(n^2P_N))^{1/2}$.
+
+\emph{Step 3: its row is bounded.} Let $d_j=d_{\max}$. Since $h=dT$ with $T\ge0$, $h_k\ge d_jT_{jk}$, so $0\le T_{jk}\le h_k/d_{\max}$. Hence there are finitely many possibilities for $(N,j,T_j)$, and $S_j=T_jC_0$.
+
+\emph{Step 4: one row determines all heights.} Let $v,w$ be right eigenvectors of $c$ for $\rho,\rho^{-1}$, and normalize $\ell_\pm$ by $\ell_\pm y^\pm=1$. From $Sc=c_NS$, $Sv=a\,y^+$ with $a=(S_j\cdot v)/y^+_j\ne0$, so $\lambda_+S^{-1}y^+=\lambda_+(v)/a$ and $\lambda_+S^{-1}=a_+\ell_+$ with $a_+=\lambda_+(v)\,y^+_j/(S_j\cdot v)$; likewise $\lambda_-S^{-1}=a_-\ell_-$ with $a_-=\lambda_-(w)\,y^-_j/(S_j\cdot w)$. Hence
+\[
+d=s\,a_+\ell_++s^{-1}a_-\ell_-
+\]
+is determined by $(N,j,S_j)$.
+
+\emph{Step 5: all other rows are bounded.} With $d>0$ known, $h=dT$ and $T\ge0$ give $0\le T_{ik}\le h_k/d_i$ for all $i,k$. So $T$, and $S=TC_0$, range over a finite set.
+
+Every bound is computable from $U$, $\psi$ and the earlier choices, so the models can be listed by enumeration in exact arithmetic over $\Q(\rho,s)$.
+\end{proof}
+
+\begin{remark}
+Intuitively: the start heights are fixed, and each start vector is a nonnegative integer combination of the model's simple roots, so once the simple heights $d$ are known only finitely many models remain. The beacon sees only the two Perron directions, so $d$ moves on a single curve (the hyperbola $a_+a_-=$ const, swept out by Coxeter powers), and the row of the largest simple pins the point on that curve.
+\end{remark}
+
+\section{The test}\label{sec:test}
+
+Let $(N,S)$ be an acyclic model. Since $Sc^m e_k=c_N^mSe_k$ and $\ell_+(Se_k)=\lambda_+(e_k)/a_+\ne0$, Theorem~\ref{thm:ringel} (simple, strictly dominant $\rho>1$, $y^+>0$) gives
+\[
+\rho^{-m}Sc^me_k\longrightarrow \frac{\lambda_+(e_k)}{a_+}\,y^+\qquad(m\to\infty).
+\]
+So for all large $m$ every row $Sc^me_k$ is strictly sign-coherent, with sign $\sgn(\lambda_+(e_k)/a_+)$.
+
+\begin{definition}[the test]\label{def:test}
+Let $m^*\ge0$ be the least $m$ at which every vector $Sc^me_k$ is strictly sign-coherent with sign $g_0\,\sgn\lambda_+(e_k)$ for a common $g_0=\pm1$. The model \emph{passes} if for some $g=\pm1$ the vectors $r_k=g\,Sc^{m^*}e_k$ are real roots of $B^0$ and $\StOk(U,\sgn r)$ holds.
+\end{definition}
+
+The search for $m^*$ terminates by the displayed limit; real roots are recognized by Kac's descent (a positive integer vector is a real root iff repeatedly applying simple reflections $s_i$ with $\ip{v}{e_i}_0>0$ reaches a unit vector).
+
+\begin{proposition}[soundness]\label{prop:sound}
+If some acyclic model of $(U(B,\sigma),\psi)$ passes, then $B$ is mutation-acyclic.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:shift} and Proposition~\ref{prop:cert}.
+\end{proof}
+
+\section{Completeness}\label{sec:complete}
+
+Let $B^0$ be connected, wild and upper labelled, with spectral data $(\rho,y^\pm)$ (Theorem~\ref{thm:ringel}). Put $\ell^+=\chi_0(y^-,-)$, $\ell^-=\chi_0(y^+,-)$, the \emph{Perron functionals} $p=-\ell^+$, $q=-\ell^-$, and $\varphi_u=u\,q-p$ for $u>0$. The classes $\Phi^jP_i$ ($j\in\Z$) of the \emph{transjective} objects, where $P_i=U_0^{-T}e_i$, satisfy $p(\Phi^jP_i)=\rho^{j-1}y^-_i>0$ and $q(\Phi^jP_i)=\rho^{1-j}y^+_i>0$. Put $\theta_i=y^-_i/y^+_i$.
+
+\begin{theorem}[arrow inequality]\label{thm:arrow}
+For every arrow $k\to l$ of $B^0$: $\theta_k<\theta_l<\rho^2\theta_k$.
+\end{theorem}
+
+\begin{proof}
+Write $a=y^+$, $c=y^-$, $N_{kl}=[b^0_{kl}]_+$, $H=\rho N+N^T$ and $g(k,l)=c_kH_{kl}a_l\ge0$. The eigen-equations of $y^\pm$ give $\sum_lg(l,i)=\sum_lg(i,l)=(1+\rho)a_ic_i$. For an arrow $k\to l$ of multiplicity $b$, $g(k,l)=\rho bc_ka_l$ and $g(l,k)=bc_la_k$, so $g(k,l)g(l,k)=\rho b^2a_kc_ka_lc_l$, and the claim says $g(l,k)<\rho g(k,l)$ and $g(k,l)<\rho g(l,k)$. Let $T$ be the maximum of $g(j,i)/g(i,j)$ over pairs with $b^0_{ij}\ne0$, attained at $(i,j)$, and suppose $T\ge\rho$. Conservation at $i$ and at $j$ gives $g(i,j)+g(j,i)\le(1+\rho)a_ic_i$ and likewise at $j$; multiplying and using $Tg(i,j)^2=\rho b^2a_ic_ia_jc_j$ yields $(1+T)^2\rho b^2\le T(1+\rho)^2$. Since $(1+T)^2/T$ increases for $T\ge1$, this forces $T=\rho$, $b=1$ and equality throughout; by connectivity every edge is then extremal with multiplicity $1$ and $a_kc_k$ is constant, so every vertex has total degree $2$, which is not wild.
+\end{proof}
+
+The arrow inequality says that $u(x)=p(x)/q(x)$ strictly decreases along the arrows of the translation quiver $\Z Q_0^{\mathrm{op}}$ of transjective classes. Cutting this quiver at a generic level $u$ gives a section, and hence:
+
+\begin{theorem}[every axis chamber is a slice chamber]\label{thm:slice}
+Let $u>0$ with $\varphi_u(x)\ne0$ for every real root $x$. There are $w\in W$ and an order $\pi$ such that
+\begin{enumerate}[label=(\alph*)]
+\item $\varphi_u(we_i)>0$ for all $i$;
+\item a real root $x$ has $\varphi_u(x)>0$ iff $x\in w\Dl^+$, i.e.\ iff $x$ is a nonnegative combination of $we_1,\dots,we_n$;
+\item $\big(\chi_0(we_{\pi a},we_{\pi b})\big)_{a,b}$ is upper unitriangular with nonpositive off-diagonal entries, and its quiver $Q_\Sigma$ is connected and obtained from $B^0$ by reflections at sinks and sources (hence is mutation equivalent to it).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By Theorem~\ref{thm:arrow} the set of transjective classes $x$ with $u(x)<u$ is closed under successors in $\Z Q_0^{\mathrm{op}}$ and meets each $\Phi$-orbit in a nonempty proper tail (because $u(\Phi^{-m}P_i)=\rho^{-2m}u(P_i)$), so its boundary is a section $\Sigma$. A section is reached from $\{P_i\}$ by moves at sinks and sources, i.e.\ by reflections, which produces $w$ and $Q_\Sigma$ and gives (c). In the coordinates of $Q_\Sigma$ the level $u$ lies in the window $\max_it_{0,i}<u<\min_jt_{1,j}$ (here $t_{j,i}=u(\Phi^jP_i)$ for $Q_\Sigma$), and the eigen-equations then give $\varphi_u(we_k)>0$, which is (a). (b) follows from (a) by Kac's theorem. Full details: \cite[Thm.~M, Cor.~``every axis chamber is a slice chamber'']{AC}, and the model-free Lean proof \lean{axis\_chamber}.
+\end{proof}
+
+\begin{lemma}[$\tau$-shift and sign-stable orders]\label{lem:tau}
+If $B$ is mutation equivalent to $B^0$, there are a seed $t$ with $B^t$ a relabelling of $B$, and the corresponding order $\sigma$ (the noncrossing order of the $c$-vectors $w_a=c^t_{\sigma(a)}$ of $t$), such that, with $L=(w_1\cdots w_n)$:
+\begin{enumerate}[label=(\roman*)]
+\item $L^TU_0L=U(B,\sigma)$ (hence $\Phi L=Lc_U$, and $Le_a$ is a real root);
+\item $\ell^+(w_a)\ne0$ for all $a$, and $\StOk\big(U(B,\sigma),\sgn(\ell^+\circ L)\big)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Theorem~\ref{thm:NZ} in the noncrossing order of~\cite[Thm.~7.2]{ST}, where $\chi_0(w_b,w_a)=0$ for $a<b$. For (ii): seeds correspond to cluster-tilting objects of the cluster category~\cite{BMRRT}, the exchange matrix is read off from the quiver of the endomorphism algebra~\cite{BMR}, and $\tau_{\mathcal C}$ is an autoequivalence~\cite{Ke}; for seeds whose cluster-tilting object is a module, $C_t=(G_t^T)^{-1}$~\cite{NZ} with $g$-vectors given by the index~\cite{DK,FK}, so applying $\tau_{\mathcal C}^{\pm k}$ multiplies $C_t$ by $\Phi^{\mp k}$ and keeps $B^t$. For $k$ large every $c$-vector is then a $\Phi$-shift far into the transjective end, where $\ell^+$ has the sign of the root, and $\StOk$ holds for the actual signs of $c$-vectors in the noncrossing order~\cite[\S7]{ST}. A self-contained proof from Theorem~\ref{thm:ST} alone is outlined in Appendix~\ref{app:tau}.
+\end{proof}
+
+\begin{theorem}[completeness]\label{thm:complete}
+Let $B$ be mutation equivalent to a connected wild acyclic $B^0$. Then for some order $\sigma$ and one of the two relative signs of $\lambda_-$, condition (Sp) holds, $\lambda_+$ has no zero entry, and some acyclic model of $(U(B,\sigma),\psi)$ passes.
+\end{theorem}
+
+\begin{proof}
+Take $t,\sigma,L$ from Lemma~\ref{lem:tau}. By (i), $c_U=L^{-1}\Phi L$, so (Sp) holds by Theorem~\ref{thm:ringel}, and $\lambda_\pm L^{-1}=\kappa_\pm\ell^\pm$ for real $\kappa_\pm\ne0$ (eigenlines). Hence $\lambda_+(e_a)=\kappa_+\ell^+(w_a)\ne0$, and $\StOk(U,\sgn(\kappa_+)\sgn\lambda_+)$ by (ii). Choose the relative sign of $\lambda_-$ with $\kappa_+\kappa_-<0$, so that $u:=-\kappa_-/(s^2\kappa_+)>0$. Since $\ell^\pm=-p,-q$, we get
+\[
+\psi\circ L^{-1}=s\kappa_+\ell^++s^{-1}\kappa_-\ell^-=s\kappa_+\,\varphi_u .
+\]
+If $\varphi_u(x)=0$ for a real root $x$ then $\psi(L^{-1}x)=0$, so $p(x)=q(x)=0$, which is impossible for real roots (Remark~\ref{rem:pq}); so Theorem~\ref{thm:slice} applies. Let $\eta=\sgn\kappa_+$, $\Gamma_a=\eta L^{-1}we_{\pi a}\in\Z^n$, $S=(\Gamma_1\cdots\Gamma_n)^{-1}$ and $1-N=\big(\chi_U(\Gamma_a,\Gamma_b)\big)$, which by (c) and (i) is upper unitriangular with $N\ge0$. Then:
+\begin{itemize}
+\item (M2) holds by construction, and (M3): $d_a=\psi(\Gamma_a)=s|\kappa_+|\varphi_u(we_{\pi a})>0$ by (a);
+\item (M4): $L(\varepsilon_ae_a)$ is a real root with $\eta\varphi_u>0$, so $\eta L(\varepsilon_ae_a)\in w\Dl^+$ by (b), i.e.\ $S(\varepsilon_ae_a)\ge0$.
+\end{itemize}
+So $(N,S)$ is an acyclic model. At $m^*$ the rows $Sc^{m^*}e_k$ have sign pattern $g_0\sgn\lambda_+$; choose $g$ with $gg_0=\eta$, so that $\sgn r=\eta\,\sgn\lambda_+$ and $\StOk(U,\sgn r)$ holds. Each $r_k=g\,Sc^{m^*}e_k$ is, up to sign, the coordinate vector in the basis $we_{\pi1},\dots,we_{\pi n}$ of the real root $\Phi^{m^*}w_k$; since $w\in W$ preserves $\ip{\,}{}_0$, these coordinates identify $\Dl$ with the real roots of $Q_\Sigma$. So the model passes.
+\end{proof}
+
+\begin{remark}\label{rem:pq}
+For a real root $x$ of a connected wild $B^0$, $(p(x),q(x))\ne(0,0)$: otherwise $\varphi_u(\Phi^jx)=0$ for all $j$ and $u$, while every real root is positive or negative and the transjective classes are separated from $0$ by $p,q>0$; see Lean \lean{phiU\_generic'} and \cite[Lemma~perron]{AC}.
+\end{remark}
+
+\section{Finite and affine type}\label{sec:finite}
+
+\begin{lemma}\label{lem:psd}
+If $B^0$ is upper labelled and its Cartan form $\ip{\,}{}_0$ is positive semidefinite, then every quiver mutation equivalent to $B^0$ has all $|b_{ij}|\le2$.
+\end{lemma}
+
+\begin{proof}
+Let $t$ be a seed with noncrossing order $\sigma$ and $x_a=c^t_{\sigma(a)}$. By Lemma~\ref{lem:tau}(i), $\ip{x_a}{x_b}_0=U(B^t,\sigma)_{ab}=-b^t_{\sigma(a)\sigma(b)}$ for $a<b$, and $0\le\ip{x_a\pm x_b}{x_a\pm x_b}_0=4\pm2\ip{x_a}{x_b}_0$.
+\end{proof}
+
+\begin{theorem}[\cite{How,Ri94}]\label{thm:indef}
+If the Cartan form of a connected acyclic quiver is not positive semidefinite, the quiver is wild (its Coxeter matrix has an eigenvalue of modulus $>1$).
+\end{theorem}
+
+\section{The algorithm}\label{sec:alg}
+
+\begin{maintheorem}
+For a connected quiver $B$ on $n\ge3$ vertices the following procedure halts and answers \YES{} exactly when $B$ is mutation-acyclic.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Box search.} If the breadth-first search over quivers reachable from $B$ by mutations inside the box $|b_{ij}|\le2$ reaches an acyclic quiver, answer \YES.
+\item \emph{Models.} For every linear order $\sigma$ satisfying (Sp) with $\lambda_+$ free of zero entries, and both relative signs of $\lambda_-$: list the acyclic models of $(U(B,\sigma),\psi)$ (Theorem~\ref{thm:finite}) and test each (Definition~\ref{def:test}). If one passes, answer \YES.
+\item Otherwise answer \NO.
+\end{enumerate}
+Quivers on $n\le2$ vertices are acyclic, and disconnected quivers are decided componentwise.
+\end{maintheorem}
+
+\begin{proof}
+\emph{Halting.} The box is finite; there are finitely many orders, models (Theorem~\ref{thm:finite}) and tests, and each search for $m^*$ terminates (Section~\ref{sec:test}).
+
+\emph{Soundness.} Step (1) exhibits mutations to an acyclic quiver; step (2) is Proposition~\ref{prop:sound}.
+
+\emph{Completeness.} Let $B$ be mutation equivalent to a connected acyclic $B^0$. If the Cartan form of $B^0$ is positive semidefinite, every quiver on a mutation path from $B$ to $B^0$ lies in the box by Lemma~\ref{lem:psd}, so step (1) answers \YES. Otherwise $B^0$ is wild by Theorem~\ref{thm:indef}, and Theorem~\ref{thm:complete} gives an order and a passing model in step (2).
+\end{proof}
+
+\appendix
+
+\section{The \texorpdfstring{$\tau$}{tau}-shift from Speyer--Thomas alone}\label{app:tau}
+
+\emph{(Outline; Lean: \lean{Comb/TauShift.lean}, \lean{tauShift}, \lean{select\_exists\_lambda\_cls}.)} For a seed $t$ let $d_1,\dots,d_n$ be the basis dual to its $c$-vectors with respect to $\chi_0$, i.e.\ $\chi_0(d_a,c^t_b)=\delta_{ab}$.
+\begin{enumerate}[label=(F\arabic*)]
+\item \emph{Dual signs.} If $c_a\le0$ then $d_a\le0$; if $c_a\ge0$ then $-\Phi d_a\ge0$; and $d_a\le0$ or $d_a=P_i$ for some $i$. (Neumann series for the block triangular Gram matrix in the noncrossing order, and the fact that the only positive real roots made negative by $\Phi^{-1}$ are the injective classes.)
+\item \emph{Re-rooting by a source round.} Re-rooting the cluster pattern at the seed obtained from $B^0$ by mutating at its vertices in source order (which returns $B^0$) transforms the dual vectors by $\Phi$, except that the classes $\pm P_i$ are exchanged.
+\item \emph{Dynamics and stabilization.} Every dual vector is either transjective ($\pm\Phi^jP_i$, with a unique index) or regular; along the orbits of (F2) the boundary is crossed at most once, so after enough rounds all signs stabilize, and $\ell^+$ (or $q$, for the opposite direction) has the sign of each $c$-vector.
+\end{enumerate}
+Together with $\StOk$ for the actual $c$-vector signs (Speyer--Thomas condition (2) in the noncrossing order), this gives Lemma~\ref{lem:tau}(ii). On paper this is about three to four pages.
+
+\section{Correspondence with the Lean development}\label{app:lean}
+To be completed when the formalization (\lean{Readable/}) is finished. Ingredients already in Lean: Theorem~\ref{thm:ST} (\lean{speyerThomas}), Proposition~\ref{prop:cert} (\lean{Certificate.Valid.exists\_seed}), Lemma~\ref{lem:shift} (\lean{theoremA\_core}, \lean{shift\_cert}), Theorem~\ref{thm:ringel} (\lean{spectralData\_nonempty}), Theorem~\ref{thm:finite} (\lean{cand0\_finite}), Section~\ref{sec:test} (\lean{window\_plus}, \lean{certexists\_plus}), Theorem~\ref{thm:arrow} (\lean{arrow\_ineq}), Theorem~\ref{thm:slice} (\lean{axis\_chamber}), Lemma~\ref{lem:tau} (\lean{select\_exists\_lambda\_cls}), Lemma~\ref{lem:psd} (\lean{weights\_le\_two\_of\_psd}), Theorem~\ref{thm:indef} (\lean{isWild\_of\_not\_psd}).
+
+\begin{thebibliography}{99}
+\bibitem{AC} Research notes, \emph{Mutation-acyclicity in polynomial time} (writeup \texttt{acyclicity.tex}).
+\bibitem{BMRRT} A.~B.~Buan, R.~Marsh, M.~Reineke, I.~Reiten, G.~Todorov, \emph{Tilting theory and cluster combinatorics}, Adv.\ Math.\ 204 (2006).
+\bibitem{BMR} A.~B.~Buan, R.~Marsh, I.~Reiten, \emph{Cluster mutation via quiver representations}, Comment.\ Math.\ Helv.\ 83 (2008).
+\bibitem{DK} R.~Dehy, B.~Keller, \emph{On the combinatorics of rigid objects in 2-Calabi--Yau categories}, IMRN (2008).
+\bibitem{FK} C.~Fu, B.~Keller, \emph{On cluster algebras with coefficients and 2-Calabi--Yau categories}, Trans.\ AMS 362 (2010).
+\bibitem{How} R.~B.~Howlett, \emph{Coxeter groups and M-matrices}, Bull.\ LMS 14 (1982).
+\bibitem{Kac} V.~G.~Kac, \emph{Infinite dimensional Lie algebras}, 3rd ed., Cambridge (1990).
+\bibitem{Ke} B.~Keller, \emph{On triangulated orbit categories}, Doc.\ Math.\ 10 (2005).
+\bibitem{NZ} T.~Nakanishi, A.~Zelevinsky, \emph{On tropical dualities in cluster algebras}, Contemp.\ Math.\ 565 (2012).
+\bibitem{Ri94} C.~M.~Ringel, \emph{The spectral radius of the Coxeter transformations for a generalized Cartan matrix}, Math.\ Ann.\ 300 (1994).
+\bibitem{ST} D.~Speyer, H.~Thomas, \emph{Acyclic cluster algebras revisited}, in: Algebras, quivers and representations, Abel Symp.\ 8 (2013).
+\bibitem{Ta} Tang, \emph{decidability of mutation-acyclicity} (reference to be completed).
+\end{thebibliography}
+
+\end{document}
