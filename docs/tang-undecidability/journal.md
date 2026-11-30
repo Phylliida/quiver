@@ -154,3 +154,5 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   q, controls reversed; length 2K+5, l.1160) holds for every subset S — not yet checked. Lean: §9 core ≈5–9k lines reusing
   Q0/Q1; P/NP framework not in Mathlib.
 - 2026-11-29: Q10 reviewed (IntPrimrec 179 + REMutEquiv 151; instPrimcodableMat, rePred_mutEquiv; build clean) and committed.
+- 2026-11-29: plan: former-N agent idles until Q8 lands; then Q agent -> Q9, former-N agent -> Q11 data defs (KT..quiverOf, phyp_pT, quiverOf_skew; need only Q6,Q7,Q8) + Q12 Computability.lean; then Q11 isTrivial_iff_mutEquiv (needs Q9) + Q12 Main.lean.
+- 2026-11-29: Q8 reviewed (PingPong 250 + Words 193; phi_injective, phi_mem_gamma4, wmat_eq_phi, frameHyp_vT; build clean) and committed. Dispatch: Q agent -> Q9 (incl. wmat_invW); former-N agent -> Instance.lean data part + Computability.lean.
