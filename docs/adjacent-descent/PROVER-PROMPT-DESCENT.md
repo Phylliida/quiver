@@ -167,6 +167,23 @@ from earlier steps: here the earlier rank-2 thick steps did the dihedral word th
 * **Consequence.** Over the whole descent, at most `n²(n+1)X` firings satisfy `p·b_i/b_j ≥ 1/n` or
   `p·h_j/h_i ≥ 1/n²`.
 
+**[proved] Coordinate potential.** Let `c_ik` be the coefficient of `π_k ∈ Π_φ` in the state vector `γ_i`, and
+put `Q = Σ_{i,k} log₂(1 + c_ik)`. Initially `Q ≤ n²(X+1)`, since `c_ik·h_min ≤ h(γ_i)`.
+* **No macro-step of §3 increases any `c_ik`.** The two outputs of a dihedral compression may be matched to the
+  two inputs in either order.
+  * Let `𝓒` be the open cone of functionals positive on `Π_φ`. Every `λ ∈ 𝓒` has the same positive roots as
+    `φ`.
+  * The ordering inside a positive pair is constant on `𝓒`, by connectedness and the positive-pairs lemma. So
+    is the branch of each macro-step, because `y − αx` is a real root.
+  * Firings, plain Euclidean steps and affine macro-firings subtract nonnegative vectors.
+  * A sign-flipped step has `λ(αx − y) ≤ λ(y)/2` for all `λ ∈ 𝓒`, by (F2).
+  * A compression has outputs independent of `λ`, each of height `≤` both inputs for all `λ ∈ 𝓒`.
+  * Letting `λ` tend to the coordinate functional of `π_k` gives each inequality coordinatewise.
+* **Count.** Over the whole run, at most `2ln2·n³(X+1)` macro-steps take some coordinate from `c ≥ 1` to at
+  most `(1 − 1/n)c`. Each lowers `Q` by `≥ 1/(2n·ln 2)`, and `Q` never rises.
+* In particular a firing of `i` at `j` with value `p` is paid for whenever `p·c_jk ≥ c_ik/n` for some `k` with
+  `c_ik > 0`. This covers every firing of the forced reduction above.
+
 **[proved] Block bound (any `A`).** Write a root `β ∈ P` in coordinates `c` with respect to `Π_φ`. Consider an
 auxiliary descent: repeatedly reflect `β` in some `π_i ∈ Π_φ` with `⟨β, π_i⟩ > 0`, until `β` is simple. (Such
 an `i` exists because `2 = Σ_i c_i⟨β, π_i⟩`.)
@@ -224,8 +241,10 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
    target simple roots, which need not be state vectors, so no affine macro-firing of the state applies to
    them. A proof needs a quantity that discounts affine stretches, as gallery length does not, and that
    provably decreases under macro-steps available in the current state.
-3. **The doubly small firings.** The firings not covered by `𝓛` have both `b_j > n·p·b_i` and
-   `h_i > n²·p·h_j`.
+3. **The triply small firings.** The firings paid for by neither `𝓛` nor `Q` satisfy all of `b_j > n·p·b_i`,
+   `h_i > n²·p·h_j` and `c_ik > n·p·c_jk` for every `k` with `c_ik > 0`. The block bound does not apply to them
+   directly: it concerns reflections in target simple roots (single-coordinate updates), whereas such a firing
+   subtracts the whole row `p·γ_j`. The firings of an affine macro-firing need the same treatment.
    * Within one reduction, the weight charge at `j` telescopes to `log₂(1 + a_j·b_i/b_j^{start})`, where
      `a_j` is the total value fired at `j`.
    * When `b_j^{start}/b_i` is already large from earlier reductions, even exponential growth of `a_j`

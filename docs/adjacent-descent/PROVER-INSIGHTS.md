@@ -934,3 +934,30 @@ that discounts affine blocks and decreases under the macro-steps available in th
   Coxeter root `≥ 1 + 1/231`. Then `log₂ρ > 1/161`, and the exponent cap becomes
   `m_max = 1 + 241n⌈log₂H⌉`.
 * **Lean.** Helper task `WildGap.lean` (Phase A: the gap; Phase B: exponent cap feasibility).
+
+---
+
+# Round 19 (2026-11-29): `prover-logs/prover-logs-18.txt` (two answers to DESCENT v3, same idea) [checked by hand]
+
+## R19.1 The coordinate potential
+* **Definition.** `c_ik` is the coefficient of `π_k ∈ Π_φ` in the state vector `γ_i`, and
+  `Q = Σ_{i,k} log₂(1 + c_ik)`. Since `c_ik·h_min ≤ h(γ_i) ≤ H₀`, initially `Q ≤ n²(X+1)`.
+* **Coordinate monotonicity: no ACCEL-R macro-step increases any `c_ik`** (the two outputs of a dihedral
+  compression may be matched to the inputs in either order).
+  * Let `𝓒` be the open cone of functionals positive on `Π_φ`. Every `λ ∈ 𝓒` has the same positive roots,
+    so it is generic with the same finite inversion set.
+  * The ordering in each positive pair is constant on `𝓒`, by connectedness and the positive-pairs lemma.
+    So is the branch of each macro-step, since `y − αx` is a real root.
+  * Firings, plain Euclidean steps and affine macro-firings subtract nonnegative vectors.
+  * A sign-flipped step gives `λ(αx − y) ≤ λ(y)/2` for all `λ ∈ 𝓒`, by (F2).
+  * A compression has `λ`-independent outputs, each `≤` both inputs for all `λ ∈ 𝓒`.
+  * Taking `λ` to the boundary, `λ → π_k^*`, gives the inequalities coordinatewise.
+* **Count.** A step taking some `c ≥ 1` to `c′ ≤ (1 − 1/n)c` lowers `Q` by `≥ 1/(2n·ln 2)`. So over the whole
+  run at most `2ln2·n³(X+1)` such steps occur. In particular a firing of `i` at `j` with value `p` is covered
+  when `p·c_jk ≥ c_ik/n` for some `k` with `c_ik > 0`.
+* **The forced example (R17.1).** Every firing removes `a_k` from a coordinate `d + a_k` with `d < a_k`, so it
+  lowers `Q` by `≥ 1`.
+
+**Remaining** (with `𝓛` from R17.2): firings with `p·b_i < b_j/n`, `p·h_j < h_i/n²`, and `p·c_jk < c_ik/n` for
+every `k` in the support. The block bound does not apply directly: firing at a nonsimple state vector
+subtracts a whole coordinate row, not a single-coordinate simple-reflection update.

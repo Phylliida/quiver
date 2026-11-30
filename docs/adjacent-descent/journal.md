@@ -845,3 +845,10 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   log_{513/512}, no-bin-change stretches fire PSD sets via pattern lemma, ≤ B+1 blocks, no witness factor;
   gallery distance d decreases). Open: affine blocks. Recording R18; DESCENT prompt v3.
 - Helper (reused) on WildGap.lean: Phase A ρ ≥ 1+1/231 via pattern-lemma witness as WildPSD certificate at t₀ (simplified proof, no Perron/deformation); Phase B m_max = 1+241 n⌈log₂H⌉ feasibility + cost estimate. Recorded R15 addendum 2.
+- User asks: did we formalize the adjacent-descent loop detection (structural stopping rules)? Checking Lean + lean-journal.
+- User: scoping pass for loop-rule formalization (Lemma 6.1) + runtime question; prover-logs-18 available. Reading logs first.
+- prover-logs-18 (DESCENT v3): 2 answers, same idea, checked by hand (R19): coordinate potential
+  Q = Σ log₂(1+c_ik) (coords of state vectors in Π_φ); coordinate monotonicity of all ACCEL-R macro-steps (vary
+  functional over the cone positive on Π_φ, limit to coordinate functionals); ≤ 2ln2·n³(X+1) firings cutting
+  some coordinate by (1−1/n); pays for every firing of the forced example. Remaining: triply small firings.
+  Recording R19; DESCENT prompt v4.
