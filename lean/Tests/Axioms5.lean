@@ -58,3 +58,12 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjS_correct_best
 #print axioms QuiverMutation.Readable.readableYesAll_iff
 #print axioms QuiverMutation.Frames.framesYesAll_iff
+#print axioms QuiverMutation.Frames.chiV_yp_ym
+#print axioms QuiverMutation.Frames.lemma_ab
+#print axioms QuiverMutation.Frames.thm_finite
+#print axioms QuiverMutation.Frames.cor_height
+#print axioms QuiverMutation.Frames.lemma_inv
+#print axioms QuiverMutation.Frames.lemma_stable
+#print axioms QuiverMutation.Frames.prop_window
+#print axioms QuiverMutation.Frames.normalized_bound
+#print axioms QuiverMutation.Frames.orbitCertifies_iff_good

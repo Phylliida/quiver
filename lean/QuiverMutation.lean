@@ -266,3 +266,4 @@ import QuiverMutation.UserImpl.SearchFin
 import QuiverMutation.UserImpl.SearchHalt
 import QuiverMutation.Readable.Decide
 import QuiverMutation.Frames.DecideAll
+import QuiverMutation.Frames.Effective

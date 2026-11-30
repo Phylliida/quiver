@@ -52,3 +52,16 @@
   (L U⁻¹ Lᵀ = V⁻¹), jU_frame, jU_ell (jU V ℓ⁺ ℓ⁻ = −ρ ℓ⁺(y⁺), coordinator's sign confirmed), lamP_line, lamM_line,
   normalized_bound (jU U λ₊ λ₋ ≠ 0 and explicit H(k)), normalized_frames_explicit (subset + finite for generic u).
   Next: E2 (sign stability, GoodPlus/GoodMinus, effective window) appended to Effective.lean.
+- E2 done (builds): qF_injClass, phi_nonneg_of_p_neg, phi_nonpos_of_p_pos, phiInv_nonneg_of_q_pos,
+  phiInv_nonpos_of_q_neg, ev_phiPow_of_eig, frameRow_succ/pred, SignedAs, GoodPlus, GoodMinus, signedP_succ,
+  signedM_pred, goodPlus_stable, goodMinus_stable, exists_goodPlus, exists_goodMinus (Perron limits; minus side uses
+  ℓ⁻(y⁻) = −ρℓ⁺(y⁺) < 0, coordinator's sign confirmed), rowsOK_iff_of_signs, orbitCertifies_iff_good.
+- Addendum: paper names. Adding lemma_ab (lem:ab), thm_finite (thm:finite, per-column H_k with κ_Q),
+  cor_height, lemma_inv, lemma_stable, prop_window, chiV_yp_ym (lem:psigns(a)); replacing
+  normalized_frames_explicit by thm_finite.
+- Paper-named statements done in Frames/Effective.lean (792 lines): chiV_yp_ym (lem:psigns(a)) :597, lemma_ab :622,
+  thm_finite :659, cor_height :693, lemma_inv :742, lemma_stable :756, prop_window :777; underlying normalized_bound
+  :168, orbitCertifies_iff_good :568. normalized_frames_explicit removed (superseded by thm_finite, per-column H_k).
+- Signs confirmed in Lean: χ_V(y⁺,y⁻) = ℓ⁻(y⁻) = −ρ ℓ⁺(y⁺) < 0; jU V ℓ⁺ ℓ⁻ = χ_V(y⁺,y⁻); m → −∞ rows have sign
+  of q = −ℓ⁻. Root imports Frames.Effective; Axioms5 gained 9 lines; check_axioms 463 reports, 0 problems;
+  closure of Frames.Effective 108 modules, --strict clean, no Select*.
