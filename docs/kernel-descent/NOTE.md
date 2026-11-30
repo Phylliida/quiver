@@ -33,3 +33,15 @@ returned exactly to (B, v) in 1500/1500 runs.
 **Open:** literature check (higher-rank Vieta/Markov descent may be known); running time (L can be exponential
 in bit size; Euclid-style acceleration?); strict class with kernel dimension ≥ 2 — decidable or not?
 Lean: a few hundred lines on top of Q0/Q1 would give a verified decision procedure for the class.
+
+## Literature check (2026-11-29, preliminary, web search only)
+- The transported kernel vector is exactly a **grading** in the sense of Grabowski, *Graded cluster algebras*
+  (arXiv 1309.6170; with Launois, arXiv 1301.2133, Proc. LMS 2014): degrees of initial cluster variables with
+  B·deg = 0, extended by mutation, deg x'_k = Σ_i [b_ik]_+ deg x_i − deg x_k. So greedy descent = lowering the
+  degree of a cluster variable; a strict source = a seed where every exchange raises the degree.
+- Rank 3: Beineke–Brüstle–Hille (arXiv math/0612213) unique minimal element of mutation-cyclic classes;
+  Felikson–Shapiro–Tumarkin (arXiv 0811.1703) cite it; Felikson–Tumarkin (arXiv 1609.08828) geometric realization.
+- Closest prior work found: Booker-Price, PhD thesis (Lancaster 2017), *Applications of graded methods to cluster
+  variables in arbitrary types* (eprints.lancs.ac.uk/88866): mutation-cyclic matrices give gradings with all
+  degrees positive and finitely many cluster variables per degree (mostly rank 3?). TO READ before claiming novelty.
+- No higher-rank "unique minimal-degree seed / greedy descent" statement found yet.

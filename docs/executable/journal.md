@@ -1,0 +1,22 @@
+# Journal: executable compiler (follow-up 1) and kernel-vector descent (follow-up 2)
+
+## 2026-11-29 — start
+User: "Sure let's do 1 and then 2" (1 = make univTable explicit → executable program → quiver compiler, print
+Collatz/Con(ZFC) quiver or at least its size; 2 = kernel-vector descent: literature check + Lean).
+Facts: only noncomputable data is WordProblem.univTable (Universal.lean header): univCode (Classical.choose of
+ToPartrec.Code.exists_code — Prop-level, so an explicit universal program must be WRITTEN and verified), Inhabited UΛ
+(→ M₁, M₀), S₁/S₀ (classical decidability), eΓ (Fintype.equivFin), encS/decS (classical membership).
+Size warning: Tang's N grows ~ m² with m ≈ |allGens|·|rels| (TW includes allGens × rels).
+Plan: (1) blueprint agent (former-N agent, author of Universal.lean) → docs/executable/BLUEPRINT-E.md: routes for an
+explicit universal code, computable supports/enumerations, size estimates, per-program variant, Collatz demo;
+(2) meanwhile coordinator: light literature check for kernel-vector descent.
+- 2026-11-29: item-2 lit check (prelim): kernel transport = Grabowski grading mutation; rank 3 = BBH; closest: Booker-Price thesis 2017 (to read). Added to docs/kernel-descent/NOTE.md.
+- 2026-11-29: user asked for an item-2 blueprint agent now: launched fresh agent (Q agent's context ~840k, too full) -> docs/kernel-descent/BLUEPRINT-K.md (journal-K-blueprint.md, probes lean/scratch-K/). Running in parallel with item-1 blueprint (former-N agent).
+- 2026-11-29: BLUEPRINT-E.md done (E0–E7, 4.2–6.2k lines; route: Nat.Partrec.Code self-interpreter in ToPartrec via an
+  expression compiler + continuation machine). Sizes: tangN ≈ 16·mT² ≈ 1024·quads⁴; universal instance tangN ~ 10^41
+  (only closed-form sizes feasible); per-program: toy 3-state TM 1.8e9, Antihydra 8.8e11, Collatz searcher ~2.6e19,
+  ZF searcher (Riebel 748 states) 1.7e20. E6 edits committed files -> needs user approval.
+- 2026-11-29: user asked for a Lean program group → quiver. Coordinator measured (scratch-coord/Sizes.lean): N for ⟨a⟩ 1160,
+  F2 1772, Z/2 3380, Z² 5500, S3 & Z/2×Z/2 19100 (N = 16 mT² + O(mT), mT ≈ (2k+4)(m+1)). Timing (scratch-coord/Timing.lean):
+  interpreter ~10 s per row for N = 1160 (each entry recomputes global constants); rows have 23–25 nonzeros (sparse).
+  => need memoised fast evaluator proved equal to quiverOf + compiled exe + sparse output.
