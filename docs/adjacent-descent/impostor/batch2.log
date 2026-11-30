@@ -1,0 +1,12 @@
+[0, 2, -1, 2, -2, 2] NO lam 8 models_at_lam []
+[2, 2, -1, 1, 1, 2] YES lam 4 models_at_lam [((0, 1, 2, 3), 1, 2), ((1, 2, 3, 0), 1, 2), ((2, 3, 0, 1), -1, 2)]
+[-1, -2, 2, -1, 0, -1] YES lam 4 models_at_lam [((0, 3, 2, 1), -1, 4), ((1, 0, 3, 2), 1, 4), ((2, 1, 0, 3), 1, 4)]
+[-1, -2, 1, -2, -2, 0] NO lam 8 models_at_lam []
+[-1, -1, -1, 2, -2, 1] NO lam 0 models_at_lam []
+[0, 1, 2, -1, 1, -1] YES lam 8 models_at_lam [((0, 1, 3, 2), 1, 1), ((0, 3, 2, 1), -1, 1), ((1, 0, 3, 2), 1, 1)]
+[-2, 0, -2, -2, 1, -1] NO lam 8 models_at_lam []
+[-2, 2, -1, -2, 0, -2] NO lam 8 models_at_lam []
+[-1, -1, -1, -2, 1, -1] NO lam 0 models_at_lam []
+[-1, 1, 1, 2, -2, 2] NO lam 4 models_at_lam []
+[2, -2, 1, 2, 2, -1] NO lam 4 models_at_lam []
+STATS {'NO': 8, 'YES': 3, 'NOwithModelAtLambda': 0, 'YESnoModelAtLambda': 0, 'timeout': 2}

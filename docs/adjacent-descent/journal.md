@@ -1156,3 +1156,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   root test (reject step), Cor height, Lemma psigns, Lemma inv, Lemma stable; §4 frames/targets/ab/normalization/Thm finite
   (explicit H_k); §5 orbit test, soundness, window (effective M±), completeness; appendix Lean table with \LEAN* placeholders
   for (E1)/(E2) names pending helper.
+- Impostor batches done: 18 NO (12 with Λ≠∅, 0 models at Λ), 6 YES (models at Λ), 11 timeouts. Filled §4 of PROVER-PROMPT-IMPOSTOR.md.
