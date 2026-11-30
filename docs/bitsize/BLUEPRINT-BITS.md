@@ -613,3 +613,49 @@ of `letterN4`, `toMat_letterN4 : (letterN4 q).toMat = (repN k).wletter q`). Opti
 
 Probes were compiled with `lake env lean scratch-BITS/ProbeN.lean`. The toolchain is
 `~/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin`, which is not on the default `PATH`.
+
+---
+
+## Status and handoff (2026-11-30, implementation agent for tracks F and W)
+
+Journal: `docs/bitsize/journal-F.md`. Scratch: `lean/scratch-BF/` (axiom checks, smoke tests).
+All files are new and uncommitted. None contains `sorry`, `axiom` or `native_decide`. Every exported theorem
+depends only on `[propext, Classical.choice, Quot.sound]` (or a subset). Each file was checked with a targeted
+`lake build <module>`.
+
+| milestone | file | lines | main results | status |
+|---|---|---|---|---|
+| **B-F1** | `Tang/FrameG.lean` | 468 | `DHyp` (the 7 facts), `dhyp_Dmat`, `rowAct_eq_sylG`, `adjointG`, **`frame_iffG`**, plus an `example` re-deriving the committed `frame_iff` | done |
+| **B-F2** | `Tang/FrameP.lean` | 266 | `Lp`, `DmatP`, `EmatP`, **`dhyp_DmatP`**, `DmatP_eq_Dof`, `ehyp_EmatP`, **`EmatP_four`**, `abs_EmatP_le`, **`frame_iffP`**, `frame_iffP'` (with `Dof EmatP`) | done |
+| **B-W1** | `WordProblem/Tietze.lean` | 125 | `substGen`, `evalW_substGen`, `isTrivial_iff_evalW_of`, **`isTrivial_tietze`**, `substGen_single`, `substGen_invWord` | done |
+| **B-W2** | `WordProblem/PowerPres.lean` | 556 | `cmax`, `nE`, `kP`, `liftP`, `liftWP`, `levX`/`levY`, `gXM`…`gYM2`, `powW`, `tWordP`, `presRelsP`, `presRelsP_length`, `PowCons`, `quad_corr`, `piP`, **`isTrivial_presRelsP_iff`**, **`isTrivial_commWordP`** | done |
+| part of B-E1 | `WordProblem/PowerPresStd.lean` | 105 | `simStd_c_lt`, `cmax_simStd`, `nE_simStd`, **`presRelsP_simStd_length`** (`4(2Q+2)(nS+1) + 2⌊log₂(nS+Q+3)²⌋ + 6`), `isTrivial_commWordP_std` | done |
+| part of B-I1 | `Tang/SlimBound.lean` | 93 | **`rowHyp_M6S_le`** / **`rowOrbit_iff_mutEquivS_le`** (any bound `Kst ≥ 2` instead of `K*`, scales `p_f > Kst`), `rowHyp_M6S_EmatP`, `rowOrbit_iff_mutEquivS_EmatP` (bound 4) | done |
+| R1+R2 intermediate | `Tang/InstancePair.lean` | 81 | `ETP`, `pTP` (`= 2mT+5+idx`, `≤ 4mT+8`), `quiverOfP`, `quiverOfP_skew`, **`isTrivial_iff_mutEquivP`**, all with the committed letters | done |
+
+Deviations from the plan above:
+* **Renaming.** `liftG`/`liftW` became `liftP`/`liftWP`, because `WordProblem.liftG` already exists (`BaseGroup`).
+* **`cmax` is used instead of `M²`.** `nE = log₂ cmax` with `cmax = max M² (max c)`, so `PowerPres` needs no
+  hypotheses on `mm`. For standard machines `cmax = MS²` (`cmax_simStd`).
+* **`defRelsP` order.** Levels come first, then `X_M, X_{M²}, Y_M, Y_{M²}`.
+* **Extra relator.** `presRelsP` starts with `liftWP xyComm`.
+* **Input word.** It is `liftWP (commWord …)`, not compressed (§2.4).
+* **Smoke tests.** Antihydra has `kP = 62` generators and 186 relators, and its longest relator has 20 letters
+  (was 134). These numbers match `variants.py` (`binM, append`). `quiverOfP []` has main entries `±4, ±6`
+  (committed: 8198).
+* **`Tang/PingPongN.lean` (B-L1, 197 lines, compiles, axioms standard).** I created it before the coordinator moved
+  track L to another agent. I have not touched it since. It is Probe1 with a docstring: `gmatH`,
+  `genH_injective`, `nielsen`, `nielsen_injective`, `idxN`, `phiN`, `phiN_injective`, `phiN_ts`,
+  `phiN_mem_gamma4`, `spanH`. The track-L agent may adopt it or retire it to `old/`.
+
+Remaining (per §4):
+* B-L2, B-L3 (track-L agent).
+* B-I1 proper, i.e. `InstancePair` generic in `ρ : LetterRep k`. It is a copy of `InstancePair.lean` with `vT` →
+  `ρ.vT`, `isTrivial_iff_refl` → `ρ.isTrivial_iff_refl`, `LT` → `ρ.LT`. Everything else (`frame_iffP`,
+  `rowOrbit_iff_mutEquivS_EmatP`, `pTP`) is ready.
+* B-E1 per-program theorem: `isTrivial_commWordP_std` + `isTrivial_twoGen_iff` + B-I1. The size formula
+  follows from `presRelsP_simStd_length`, `mT_eq`, `twoGenRels_length`, `NTS_eq`.
+* B-E2, B-E3 exporter.
+
+For the trims agent: `rowOrbit_iff_mutEquivS_le` and `rowHyp_M6S_le` take the bound as a parameter. With
+R1, `EmatP_row_four` gives the bound 4, so `Q > K*` in TRIM.md can become `Q > 4`.

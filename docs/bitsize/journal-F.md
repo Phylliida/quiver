@@ -1,0 +1,45 @@
+# Journal F: tracks F (FrameG, FrameP) and L (2026-11-30)
+- start: check name clashes in Tang/ (DHyp, DmatP, gmatH, LetterRep, nielsen) and read Frame.lean fully
+- reading Frame.lean 255-410
+- reading Frame.lean 668-735
+- reading Frame.lean 1-30 header + RowOrbit lemma names (rowRefl_rowRefl, rowRefl_comm, rowAct_reverse_rowAct, fRow_sum...)
+- writing Tang/FrameG.lean (B-F1): DHyp + generic copy of Frame.lean 216-827
+- compile FrameG via lake env lean (targeted)
+- FrameG compiles; fix unused-var warning; targeted lake build + axioms
+- B-F1 done (FrameG.lean, axioms std). Writing Tang/FrameP.lean (B-F2)
+- compile FrameP
+- FrameP compiles; build + axioms
+- smoke test EmatP on vT of empty presentation
+- smoke test fix (explicit Fin)
+- B-F2 done (FrameP.lean; smoke: EmatP row 0 = 4/6 vs Emat 8198). Next: track L (B-L1 PingPongN)
+- writing Tang/PingPongN.lean from Probe1
+- B-L1 done (PingPongN.lean). Next B-L2 LetterRep: check Lam_mul/Lam_one/bil_self_vec locations
+- PLAN CHANGE (coordinator): track L goes to fresh agent; do NOT touch PingPongN/LetterRep/MembershipN. NOTE: PingPongN.lean was already created by me (B-L1, compiled) before the message; leaving it untouched. Now track W: B-W1 Tietze.lean
+- compile Tietze.lean
+- fix substGen_invWord proof
+- Tietze compiles; build + axioms
+- B-W1 done. Fix axiom comment. Next B-W2 PowerPres: read Presentation psi/relators_hold + Defs builders (seen)
+- designing PowerPres (PowCons approach: one evaluation lemma used for h1 and h2). Check Mathlib names: Nat.pow_le_iff_le_log, bitIndices lemmas
+- compile PowerPres.lean (first attempt)
+- name clash liftG (BaseGroup); rename to liftP/liftWP; check other names
+- renamed liftG->liftP, liftW->liftWP; recompile
+- fixing PowerPres errors (c_le_cmax, M_le_cmax explicit, piP_gXM.., powCons_piP, hM)
+- python patch failed on assert (piP_liftG not renamed); redo with consistent rename
+- fix quad_corr extra rfl, unused simp args, h2 defining relators via piP lemmas
+- PowerPres compiles! build, axioms, smoke (antihydra: expect nE=6, |presRelsP|=186)
+- B-W2 done (smoke matches Python: 186 relators, kP 62). Next: L-independent pieces: SlimFour (generic bound), simStd cmax lemma
+- writing Tang/SlimBound.lean (rowHyp_M6S_le generic bound, rowOrbit_iff_mutEquivS_le, four-instances for EmatP)
+- compile SlimBound
+- add DecidableEq variables
+- SlimBound compiles; build + axioms
+- SlimBound done. Next: Tang/InstancePair.lean (R1+R2 with committed letters; pTB small scales)
+- compile InstancePair
+- InstancePair compiles; build, axioms, smoke (max entry over all of quiverOfP [] vs quiverOfS [])
+- smoke slow (full matrix); meanwhile check partial output
+- lighter smoke: axioms + entries of row 0 and one gadget row
+- InstancePair done (smoke: main 4/6 vs 8198; gadget-marker -68 vs -41060). Next: WordProblem/PowerPresStd.lean (cmax simStd = MS^2, length formula)
+- compile PowerPresStd
+- fix hMS proof
+- PowerPresStd compiles; build + axioms + antihydra length check
+- PowerPresStd done. Writing status/handoff section into BLUEPRINT-BITS.md
+- handoff section appended to BLUEPRINT-BITS.md; DONE for this session
