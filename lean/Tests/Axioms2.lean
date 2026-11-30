@@ -232,3 +232,5 @@ open QuiverMutation
 #print axioms QuiverMutation.UserImpl.flipFires_contra
 #print axioms QuiverMutation.UserImpl.allRules_true
 #print axioms QuiverMutation.UserImpl.allRules_contra
+#print axioms QuiverMutation.UserImpl.eig_bounds
+#print axioms QuiverMutation.UserImpl.eig_sq_ne_one

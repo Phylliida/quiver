@@ -986,3 +986,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP7 Lemma P done: LemmaP.lean (aut_comm, aut_eig, bform_aut, bform_isotropic, lemmaP with explicit eigenline-simplicity + l²≠1 hyps).
 - WP2 DONE by helper 1 (e78affb, RulesFlip.lean: FlipFires, flipFires_contra). Verified. Helper 1 context near full → retire; spawn fresh helper for WP7 C⁺ + bounded Gram.
 - Flip wired into RulesGen (AllRules, allRules_true, allRules_contra modulo prefix-rule soundness). User chose (a): add eigenspace-simplicity check to program (WP8; ask before adj.sage edit). Fresh helper on WP7 C⁺ + Gram bound (ZEmpty*.lean, Axioms5).
+- Writing UserImpl/EigenBounds.lean: 1<|lp| and |lm|<1 from EigenOK + det c = ±1 (product of roots).
+- EigenBounds.lean: eig_bounds (1<|lp|, |lm|<1), eig_sq_ne_one — discharges Lemma P's λ²≠1 hyps.
