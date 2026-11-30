@@ -852,3 +852,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   functional over the cone positive on Π_φ, limit to coordinate functionals); ≤ 2ln2·n³(X+1) firings cutting
   some coordinate by (1−1/n); pays for every firing of the forced example. Remaining: triply small firings.
   Recording R19; DESCENT prompt v4.
+- Scoping pass: loop-rule formalization (Lemma 6.1 vs ST/).
+- Wrote LOOP-RULES-LEAN-SCOPE.md: Tier 1 (6.1(a), R1, Tri, R2: self-contained), Tier 2 (Pair, Flip: rank-2 Dyer + Kac + finite inversion), Tier 3 (J, path shadow, R3: wide subcategories CB93/Ri94, absent in ST/). Runtime: no worst-case gain; big practical NO speedup.
