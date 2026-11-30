@@ -1033,3 +1033,12 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   - Writing TIME-BOUND.md v2 and PROVER-PROMPT-TIMEBOUND.md.
 - Writing PROVER-PROMPT-TIMEBOUND.md (non-Salem case; §1 copied from STEPBOUND).
 - PROVER-PROMPT-TIMEBOUND.md ready (~3.9k words): goal = f(n)M^{g(n)} for all inputs; Salem-type settled as [proved; check] tools; open = non-Salem f_ρ; barriers B1–B4; dynamical picture.
+- Checking the Salem sketch (items 1–4):
+  - window OK (case split on the sign of α_i);
+  - discreteness OK (aτ(a) = 1 from Lemma P + λ₋ = ετ(λ₊); a(G) ∩ [½, 2] finite; gap via a(g²));
+  - Liouville via N(A)/N(B) OK;
+  - |B| = 1 handled by J({b}) = h_b²;
+  - zero heights make J fire at once, so running states have h > 0.
+  - CORRECTION: the floor recursion compounds over all earlier splits in time (2^n of them), not n ⇒ exponent n^{O(2^n)}, not n^{O(n)}. Still f(n)M^{g(n)}.
+  - Updating TIME-BOUND §2 and prompt §4.
+- Salem check done: items 1,2,4 OK; item 3 OK with corrected exponent n^{O(2^n)}; H ≤ (nM)^{O(n²)}. Prompt + TIME-BOUND updated.

@@ -202,7 +202,7 @@ the χ-dual norm of `ψ` restricted to the span, and `b = k + tr(c_S)` with `c_S
   than `ρ^{±1}` lies on the unit circle.
 * For a state at time `t`, `Λ(t)` is its least height. Since heights never increase, `Λ(t)` is also the least
   height on `[0, t]`.
-* `H` is the largest start height; `H ≤ (nM)^{O(n)}` (adjugate bounds).
+* `H` is the largest start height; `H ≤ (nM)^{O(n²)}` (adjugate entries at `ρ^{±1}`, divided by the normalizing entry, which is bounded below by its norm).
 * `D` is the largest absolute value of an off-diagonal Gram entry.
 
 ### 4.1 Lemma G (Gram bound; every input)
@@ -251,7 +251,7 @@ So the Gram matrix is polynomial in `H/Λ`, and nothing compounds over time.
   * Heights depend on `(E, μ)` alone, and total height strictly decreases, so **at most one visited state
     has a given `(E, μ)`**.
 * **Window.** Positivity of all heights, together with `h ≤ H`, confines `log|μ|` to an interval of length
-  `W = O(log H + n³ log(nD))`, which does not depend on `Λ`.
+  `W = O(log(2 + H) + n³ log(nDM))`, which does not depend on `Λ`.
   * For the upper end, use any `i` with `e₊_i ≠ 0`; for the lower end, any `j` with `e₋_j ≠ 0`.
   * Nonzero entries of `e±(E)` are `≥ (nD)^{−O(n²)}`, since they are ratios of adjugate entries of an integer
     matrix of size `(nD)^{O(n)}`.
@@ -288,17 +288,23 @@ So the Gram matrix is polynomial in `H/Λ`, and nothing compounds over time.
   * Path-shadow silence then gives `max_B h² ≥ J(M_B)/(k(1 + wk))`.
   * A single frozen particle has constant height `h_b(μ)`, and Liouville applies to it directly.
 * **Gram at the split.** `D_{t_s}` is controlled by Lemma G at `t_s − 1`, plus one move (factor `1 + K`).
-* **Recursion.** Split on order statistics, as follows:
-  * `R_j(l)` covers stretches with `h_[j] ≥ l`;
-  * split where `h_[j+1] < l/3`;
-  * the first part is an `R_{j+1}(l/3)` stretch, and the second part is an `R_{j+1}(min(l, floor))` stretch.
+* **Recursion.**
+  * **Stretches.** A `(j, l)`-stretch has `h_[j] ≥ l` throughout and a pre-floor `λ₀ ≤ Λ(t₀ − 1)` (with
+    `λ₀ = Λ(0)` when `t₀ = 0`). Split it at the first `t_s` with `h_[j+1] < l/3`:
+    * the first part is a `(j+1, l/3)`-stretch with the same pre-floor;
+    * the second part is a `(j+1, φ(λ'))`-stretch with pre-floor `λ' = min(λ₀, floor of the first part)`.
 
-  The least height of the whole run is `Λ ≥ (nMH)^{−n^{O(n)}}`, since each level raises the exponent by a
-  factor `poly(n)`.
+    Here `φ(λ)` is the floor computed with `D` taken from Lemma G at `λ`.
+  * **Growth.** With `L(λ) = log(nMH/λ)` we have `L(φ(λ)) ≤ cn⁵·L(λ)`.
+  * **Compounding.** Floors compound over every earlier split in time, and there are up to `2ⁿ` of them. So the
+    least height of the whole run is `Λ ≥ (nMH)^{−n^{O(2ⁿ)}}`.
+  * **Top level.** Path shadow on the full set gives `h_[1] ≥ (nM)^{−O(n³)}`.
+  * **Positive heights.** Running states have all heights `> 0`: a zero height makes J fire on the set of
+    zero-height particles.
 
 ### 4.5 Theorem [proved; check]
 
-On Salem-type inputs the program halts within `(nM)^{n^{O(n)}}` iterations, on YES and NO inputs alike.
+On Salem-type inputs the program halts within `(nM)^{n^{O(2ⁿ)}}` iterations, on YES and NO inputs alike.
 * Lemma F gives `Λ`.
 * Lemma G gives `D = O(M + (H/Λ)³)`.
 * Lemma O counts the states.
