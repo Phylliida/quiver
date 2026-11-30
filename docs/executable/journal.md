@@ -61,3 +61,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   13 milestones ≈ 2,960 lines (core 9 ≈ 2,120). Caveat: main block dense (~8 mT²) and entries 1e5–1e7 bits.
   Committed. Free slot -> K7 (K agent) as promised; then (3) and size-reduction A-track.
 - 2026-11-30: K7 reviewed (KDesc/Frozen.lean 550 + FrozenTests.lean 69; kdMemFr_iff, kdDecideFr_iff, kdDecideFrS_iff (frozen permuted), strictSourceFr_unique via extended state; whole matrix incl. frozen block recovered) and committed. Next free slot: (3) generic quiver→group-word theorem (exporter agent).
+- 2026-11-30: (3) reviewed (Exec/QuiverToGroup.lean 106; mutEquiv_to_word for every N, rePred_mutEquiv₂) and committed. Note: agent's remark that nbWord is noncomputable is outdated (E6 made it computable); explicit f needs an explicit Nat.Partrec.Code for the search (~1–2k lines). Next: size-reduction A1 via the S-blueprint agent.
