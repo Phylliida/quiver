@@ -25,3 +25,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   Slot B (after item-2 blueprint finishes): E0 → group→quiver tool (memoised evaluator = quiverOf, lake exe, sparse output)
   → E2 → E4 → E5 → E7. Then slot A: E3 → E6. Item-2 milestones after/interleaved.
 - 2026-11-29: E1 reviewed (TPLib.lean 761; codes much smaller than estimated: pairC 99, unpairC 92, sqrtC 38 nodes; fix_eval_machine for E3; build clean) and committed. Next slot A: E2 via the E1 agent (then E3).
+- 2026-11-29: E2 reviewed (PCMachine.lean 445; eval_step_eval_halt; prec frame stores remaining count d (blueprint's y=t test would loop for y>t — fixed); build clean) and committed. Next slot A: E3 via the same agent.
