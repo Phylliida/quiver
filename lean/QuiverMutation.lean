@@ -258,3 +258,5 @@ import QuiverMutation.UserImpl.ZEmptyBound
 import QuiverMutation.UserImpl.ZEmptyMain
 import QuiverMutation.UserImpl.TermFinal
 import QuiverMutation.UserImpl.TermCorrect
+import QuiverMutation.UserImpl.SearchDefs
+import QuiverMutation.UserImpl.SearchSound

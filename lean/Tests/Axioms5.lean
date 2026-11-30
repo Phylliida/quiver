@@ -33,3 +33,11 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_iff_adj
 #print axioms QuiverMutation.UserImpl.adjFullRunsWith_sage_iff_capE
 #print axioms QuiverMutation.UserImpl.adjFull_correct_best
+#print axioms QuiverMutation.UserImpl.sRunsTo_true
+#print axioms QuiverMutation.UserImpl.adjSRunsWith_yes
+#print axioms QuiverMutation.UserImpl.cand_of_obtuse
+#print axioms QuiverMutation.UserImpl.cand_of_true
+#print axioms QuiverMutation.UserImpl.adjSRunsWith_sage_true
+#print axioms QuiverMutation.UserImpl.adjSRunsWith_sage_not_false
+#print axioms QuiverMutation.UserImpl.adjSRunsWith_all_sage_true
+#print axioms QuiverMutation.UserImpl.adjSRunsWith_all_sage_not_false
