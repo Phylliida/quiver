@@ -118,8 +118,17 @@ macro-steps.
     `entryBoundOK_capE` is unconditional, with `capE n β = (n(1+β))^⌈c(n)⌉`.
   - At Sage's default `s`, the capped program, with or without stopping rules, returns `True` and never `False`
     at the best class. The only hypotheses are definitional (`adjRunsWithRules_sage_capE_true`, `…_not_false`).
-  - Termination without a cap, by the stopping rules, is in progress (`docs/lean-ug/TERMINATION-LEAN-BLUEPRINT.md`).
-    WP5 (`InfRun.lean`) and WP6's invariants (`RuleInv.lean`) are done.
+  - **Termination without a cap, proved in Lean (2026-11-29).** `adjFull_halts` (`UserImpl/TermFinal.lean`).
+    * **Statement:** the program with all stopping rules (R1, Tri, Pair, Flip, J, `b < 0`, path shadow), no
+      entry cap, and the eigenspace check halts for every `s > 0` and every eigen data Sage can return.
+    * **Ingredients:**
+      * the structure of infinite runs (WP5);
+      * silent prefix rules exclude vanishing heights (WP6);
+      * Flip soundness (WP2);
+      * Lemma P, `|λ₊| > 1 > |λ₋|`, and Theorem C⁺ with the bounded-Gram induction (WP7).
+    * **Hypotheses:** none on the beacon (no genericity needed).
+    * **Correctness of every answer (T2)** awaits Statement S (wide subcategories, Route A, in progress). WP4
+      (prefix-rule soundness from the obtuse shadow) is done.
 - **Halting with structural rules (paper, insight rounds 3, 5, 6).** Every run halts on every input, with no cap.
   - Minimal complete set: Pair + the quotient rule on prefixes (with its `J ≤ 0`, `F < r` clauses) + Flip.
   - Equivalent set: Pair + ICC + J + path shadow.

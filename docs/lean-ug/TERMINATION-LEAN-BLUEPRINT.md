@@ -4,6 +4,10 @@
 `docs/STOPPING-CONDITION.md` Part B. The CAP route (`CAP-LEAN-BLUEPRINT.md`, helper in progress) stays as a
 separate, simpler path: halting by an explicit entry cap.
 
+## Status: T1 PROVED (2026-11-29)
+`adjFull_halts` (`UserImpl/TermFinal.lean`, commit fe00d06), with no genericity needed. Only T2 remains, waiting on
+Statement S (Route A).
+
 ## Target theorems
 * **(T1) Halting.** For every input in the program's domain, at Sage's beacon, the uncapped rule-augmented loop
   reaches `done b`. "In the program's domain" means the beacon is defined: `EigenOK`, echelon eigenvectors, and
