@@ -1,0 +1,81 @@
+{"id": "deep n=3 X>=8 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 9, "lam": "pass", "n_pass": 1, "outs": [[[0, 1, 2], "YES", 4]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=8 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 9, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 4]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=8 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 8, "lam": "pass", "n_pass": 1, "outs": [[[1, 0, 2], "YES", 4]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=16 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 19, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 5]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=16 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 23, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 0], "YES", 6]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=16 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 20, "lam": "pass", "n_pass": 1, "outs": [[[1, 2, 0], "YES", 6]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=32 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 33, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 8]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=32 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 36, "lam": "pass", "n_pass": 1, "outs": [[[0, 1, 2], "YES", 7]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=32 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 45, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 0], "YES", 7]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=64 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 84, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 8]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=64 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 76, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 0], "YES", 9]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=64 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 98, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 9]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=128 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 135, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 9]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=128 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 131, "lam": "pass", "n_pass": 1, "outs": [[[0, 1, 2], "YES", 11]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=128 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 170, "lam": "pass", "n_pass": 1, "outs": [[[1, 2, 0], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=256 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 267, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 14]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=256 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 343, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 0], "YES", 13]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=256 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 363, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 1], "YES", 12]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=512 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 569, "lam": "pass", "n_pass": 1, "outs": [[[1, 0, 2], "YES", 17]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=512 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 537, "lam": "pass", "n_pass": 1, "outs": [[[1, 0, 2], "YES", 15]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=512 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 719, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 1], "YES", 13]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=1024 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 1049, "lam": "pass", "n_pass": 1, "outs": [[[1, 2, 0], "YES", 19]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=1024 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 1367, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 1], "YES", 16]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=1024 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 1129, "lam": "pass", "n_pass": 1, "outs": [[[0, 1, 2], "YES", 14]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=2048 t=0", "family": "deep", "truth": "YES", "n": 3, "X": 2076, "lam": "pass", "n_pass": 1, "outs": [[[1, 0, 2], "YES", 20]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=2048 t=1", "family": "deep", "truth": "YES", "n": 3, "X": 2193, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1], "YES", 19]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=3 X>=2048 t=2", "family": "deep", "truth": "YES", "n": 3, "X": 3290, "lam": "pass", "n_pass": 1, "outs": [[[0, 1, 2], "YES", 17]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=8 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 9, "lam": "pass", "n_pass": 1, "outs": [[[1, 3, 0, 2], "YES", 9]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=8 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 9, "lam": "pass", "n_pass": 1, "outs": [[[1, 2, 0, 3], "YES", 3]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=8 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 10, "lam": "pass", "n_pass": 1, "outs": [[[3, 1, 2, 0], "YES", 4]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=16 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 23, "lam": "pass", "n_pass": 1, "outs": [[[2, 3, 1, 0], "YES", 11]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=16 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 21, "lam": "pass", "n_pass": 1, "outs": [[[0, 3, 1, 2], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=16 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 22, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 1, 3], "YES", 12]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=32 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 33, "lam": "pass", "n_pass": 1, "outs": [[[2, 3, 1, 0], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=32 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 41, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 0, 3], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=32 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 50, "lam": "pass", "n_pass": 1, "outs": [[[3, 1, 2, 0], "YES", 13]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=64 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 65, "lam": "pass", "n_pass": 1, "outs": [[[3, 2, 1, 0], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=64 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 93, "lam": "pass", "n_pass": 1, "outs": [[[1, 3, 2, 0], "YES", 8]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=64 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 65, "lam": "pass", "n_pass": 1, "outs": [[[3, 2, 0, 1], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=128 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 146, "lam": "pass", "n_pass": 1, "outs": [[[3, 0, 2, 1], "YES", 21]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=128 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 153, "lam": "pass", "n_pass": 1, "outs": [[[3, 0, 2, 1], "YES", 17]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=128 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 183, "lam": "pass", "n_pass": 1, "outs": [[[1, 2, 0, 3], "YES", 13]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=256 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 306, "lam": "pass", "n_pass": 1, "outs": [[[1, 3, 0, 2], "YES", 19]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=256 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 339, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 3, 0], "YES", 15]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=256 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 320, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 3, 1], "YES", 14]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=512 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 565, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 3, 1], "YES", 22]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=512 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 831, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 1, 3], "YES", 21]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=512 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 668, "lam": "pass", "n_pass": 1, "outs": [[[2, 3, 0, 1], "YES", 19]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=1024 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 1229, "lam": "pass", "n_pass": 1, "outs": [[[3, 0, 2, 1], "YES", 27]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=1024 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 1255, "lam": "pass", "n_pass": 1, "outs": [[[3, 1, 2, 0], "YES", 23]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=1024 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 1080, "lam": "pass", "n_pass": 1, "outs": [[[3, 0, 2, 1], "YES", 14]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=2048 t=0", "family": "deep", "truth": "YES", "n": 4, "X": 2062, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 3, 1], "YES", 30]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=2048 t=1", "family": "deep", "truth": "YES", "n": 4, "X": 2064, "lam": "pass", "n_pass": 1, "outs": [[[0, 3, 2, 1], "YES", 21]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=4 X>=2048 t=2", "family": "deep", "truth": "YES", "n": 4, "X": 2171, "lam": "pass", "n_pass": 1, "outs": [[[3, 1, 2, 0], "YES", 20]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=8 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 8, "lam": "pass", "n_pass": 1, "outs": [[[4, 2, 0, 1, 3], "YES", 8]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=8 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 10, "lam": "pass", "n_pass": 1, "outs": [[[1, 0, 2, 3, 4], "YES", 6]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=8 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 11, "lam": "pass", "n_pass": 1, "outs": [[[4, 3, 1, 0, 2], "YES", 12]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=16 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 18, "lam": "pass", "n_pass": 1, "outs": [[[2, 0, 3, 1, 4], "YES", 6]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=16 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 19, "lam": "pass", "n_pass": 1, "outs": [[[2, 1, 0, 3, 4], "YES", 5]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=16 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 21, "lam": "pass", "n_pass": 1, "outs": [[[1, 3, 4, 2, 0], "YES", 7]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=32 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 34, "lam": "pass", "n_pass": 1, "outs": [[[3, 4, 1, 2, 0], "YES", 12]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=32 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 35, "lam": "pass", "n_pass": 1, "outs": [[[1, 2, 4, 0, 3], "YES", 13]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=32 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 36, "lam": "pass", "n_pass": 1, "outs": [[[4, 1, 3, 2, 0], "YES", 14]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=64 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 72, "lam": "pass", "n_pass": 1, "outs": [[[3, 2, 0, 4, 1], "YES", 13]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=64 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 86, "lam": "pass", "n_pass": 1, "outs": [[[3, 4, 1, 0, 2], "YES", 19]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=64 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 85, "lam": "pass", "n_pass": 1, "outs": [[[4, 0, 2, 1, 3], "YES", 10]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=128 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 173, "lam": "pass", "n_pass": 1, "outs": [[[3, 1, 4, 2, 0], "YES", 23]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=128 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 189, "lam": "pass", "n_pass": 1, "outs": [[[0, 4, 1, 3, 2], "YES", 20]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=128 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 203, "lam": "pass", "n_pass": 1, "outs": [[[4, 1, 2, 3, 0], "YES", 14]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=256 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 307, "lam": "pass", "n_pass": 1, "outs": [[[1, 0, 3, 4, 2], "YES", 24]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=256 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 303, "lam": "pass", "n_pass": 1, "outs": [[[0, 3, 4, 1, 2], "YES", 24]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=256 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 339, "lam": "pass", "n_pass": 1, "outs": [[[4, 3, 0, 2, 1], "YES", 15]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=512 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 633, "lam": "pass", "n_pass": 1, "outs": [[[0, 4, 1, 2, 3], "YES", 25]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=512 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 591, "lam": "pass", "n_pass": 1, "outs": [[[3, 2, 4, 0, 1], "YES", 22]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=512 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 645, "lam": "pass", "n_pass": 1, "outs": [[[3, 4, 2, 0, 1], "YES", 21]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=1024 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 1337, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 4, 1, 3], "YES", 23]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=1024 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 1179, "lam": "pass", "n_pass": 1, "outs": [[[4, 1, 2, 3, 0], "YES", 23]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=1024 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 1072, "lam": "pass", "n_pass": 1, "outs": [[[0, 4, 2, 1, 3], "YES", 23]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=2048 t=0", "family": "deep", "truth": "YES", "n": 5, "X": 2301, "lam": "pass", "n_pass": 1, "outs": [[[0, 2, 1, 4, 3], "YES", 31]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=2048 t=1", "family": "deep", "truth": "YES", "n": 5, "X": 2215, "lam": "pass", "n_pass": 1, "outs": [[[3, 4, 2, 0, 1], "YES", 24]], "Oplus_in_passing": true, "Oplus_unique": true}
+{"id": "deep n=5 X>=2048 t=2", "family": "deep", "truth": "YES", "n": 5, "X": 3237, "lam": "pass", "n_pass": 1, "outs": [[[1, 4, 2, 3, 0], "YES", 27]], "Oplus_in_passing": true, "Oplus_unique": true}

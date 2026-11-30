@@ -1,0 +1,31 @@
+ms K2-v-K2 r=12 j=8 t=0      X=   28 stretches= 4 a YES macros=5 euclid=2 ff=0 plain=1005 t=0.00s
+ms K2-v-K2 r=12 j=8 t=0      X=   28 stretches= 4 ab YES macros=5 euclid=2 ff=0 plain=1005 t=0.00s
+ms K2-v-K2 r=12 j=16 t=0     X=  400 stretches= 2 a YES macros=20 euclid=1 ff=0 plain=219674 t=0.01s
+ms K2-v-K2 r=12 j=16 t=0     X=  400 stretches= 2 ab YES macros=20 euclid=1 ff=0 plain=219674 t=0.01s
+ms K2-v-K2 r=24 j=8 t=0      X=  204 stretches= 1 a YES macros=20 euclid=1 ff=0 plain=478 t=0.01s
+ms K2-v-K2 r=24 j=8 t=0      X=  204 stretches= 1 ab YES macros=20 euclid=1 ff=0 plain=478 t=0.01s
+ms K2-v-K2 r=24 j=16 t=0     X= 1059 stretches=11 a YES macros=21 euclid=3 ff=0 plain=768432 t=0.01s
+ms K2-v-K2 r=24 j=16 t=0     X= 1059 stretches=11 ab YES macros=21 euclid=3 ff=1 plain=768432 t=0.07s
+ms K2-v-K2 r=48 j=8 t=0 skip X>20000
+ms K2-v-K2 r=48 j=16 t=0 skip X>20000
+ms K2-A2~ r=12 j=8 t=0       X=  284 stretches= 5 a YES macros=32 euclid=1 ff=0 plain=324 t=0.01s
+ms K2-A2~ r=12 j=8 t=0       X=  284 stretches= 5 ab YES macros=32 euclid=1 ff=0 plain=324 t=0.01s
+ms K2-A2~ r=12 j=16 t=0      X=  470 stretches= 1 a YES macros=24 euclid=1 ff=0 plain=130047 t=0.01s
+ms K2-A2~ r=12 j=16 t=0      X=  470 stretches= 1 ab YES macros=24 euclid=1 ff=0 plain=130047 t=0.01s
+ms K2-A2~ r=24 j=8 t=0       X=  316 stretches= 1 a YES macros=20 euclid=1 ff=0 plain=531 t=0.01s
+ms K2-A2~ r=24 j=8 t=0       X=  316 stretches= 1 ab YES macros=20 euclid=1 ff=0 plain=531 t=0.01s
+ms K2-A2~ r=24 j=16 t=0      X=  202 stretches= 5 a YES macros=17 euclid=1 ff=0 plain=37589 t=0.01s
+ms K2-A2~ r=24 j=16 t=0      X=  202 stretches= 5 ab YES macros=17 euclid=1 ff=0 plain=37589 t=0.01s
+ms K2-A2~ r=48 j=8 t=0       X=  995 stretches= 2 a YES macros=27 euclid=2 ff=0 plain=779 t=0.01s
+ms K2-A2~ r=48 j=8 t=0       X=  995 stretches= 2 ab YES macros=27 euclid=2 ff=0 plain=779 t=0.01s
+ms K2-A2~ r=48 j=16 t=0 skip X>20000
+ms K2x3 r=12 j=8 t=0         X=   92 stretches= 7 a YES macros=14 euclid=4 ff=0 plain=2159 t=0.01s
+ms K2x3 r=12 j=8 t=0         X=   92 stretches= 7 ab YES macros=14 euclid=4 ff=0 plain=2159 t=0.01s
+ms K2x3 r=12 j=16 t=0        X=  242 stretches=10 a YES macros=13 euclid=4 ff=0 plain=306753 t=0.01s
+ms K2x3 r=12 j=16 t=0        X=  242 stretches=10 ab YES macros=13 euclid=4 ff=0 plain=306753 t=0.01s
+ms K2x3 r=24 j=8 t=0         X= 1412 stretches= 4 a YES macros=35 euclid=2 ff=0 plain=1558 t=0.02s
+ms K2x3 r=24 j=8 t=0         X= 1412 stretches= 4 ab YES macros=35 euclid=2 ff=0 plain=1558 t=0.02s
+ms K2x3 r=24 j=16 t=0        X=   81 stretches=11 a YES macros=6 euclid=2 ff=0 plain=273581 t=0.01s
+ms K2x3 r=24 j=16 t=0        X=   81 stretches=11 ab YES macros=6 euclid=2 ff=1 plain=273581 t=0.01s
+ms K2x3 r=48 j=8 t=0 skip X>20000
+ms K2x3 r=48 j=16 t=0 skip X>20000

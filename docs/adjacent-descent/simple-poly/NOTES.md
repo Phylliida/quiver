@@ -1,0 +1,69 @@
+- 2026-11-30 13:13:06 [accel-descent helper] start: reading plan, braid_bfs.py, select_lib, decider, adj.sage to set up accelerated descent experiments
+- 13:17:35 read plan/braid_bfs/select_lib/decider; adj.sage = user-impl/is_mutation_acyclic_adj.sage (wiggle-adjacent first-found, positive-entry pairs only). Now: smoke-test select() and decide() on U_k and FN Q
+- 13:20:59 select OK (U_k: O+ = identity order, rho=3+2sqrt2 for all k). Writing accel_descent.py: exact-int state, mpmath heights (dps=60+2*digits), adj.sage move rule, Euclid runs w/ exact breakpoint interference check, periodic FF w/ exp-search+bisection replay check
+- 13:23:16 first run: U_k plain=k/2, (a) never fires, (b) fires L=1 on affine2 block; tracing why
+- 13:23:30 bug: continuing Euclid moves have sg=-1 (v=-r), fixed want; rerun U_k
+- 13:24:19 fixed: (a) makes U_k 1 macro (plain = k/2). Next: U_k up to j=60 quick timing, then write families.py + runner.py
+- 13:24:26 U_k j<=60: (a) = 1 macro, ~1ms, plain=k/2 (rel=+1). rel=-1 gets STUCK after k/2-1 (strategy failure; note). Writing families.py (instance generators)
+- 13:25:11 wrote families.py; generating instance files into data/
+- 13:27:55 fam2 generation blew up: greedy/no-backtrack mutation makes bit sizes grow exponentially in L (Fibonacci on bits). Fix: stop each sequence at a target X (8..2048 bits) or L=300, record L
+- 13:28:32 wrote runner.py (forked per-instance workers, SIGALRM decide timeout). Checking generation progress; smoke-test runner on fam1
+- 13:29:51 fam1 done: (a) 1 macro all j<=60; decider TIMEOUT(60s) for j>=23. Inspect generated fam2-4 X ranges
+- 13:30:03 fam3 closed-form stretches all rejected; debugging affine_repeat (Coxeter of A~_{2,1} has eigenvalue -1 -> need doubled word)
+- 13:30:14 doubled word fixes closed-form stretch (linear growth verified); regenerating fam3
+- 13:30:27 fam3: 864 stretch instances (too many); sampling a few instances per family through process() for timing first
+- 13:31:09 A2~/D4~ stretches: (a) fires (descent finds a Kronecker pair inside the affine block), ab-1 STUCK. decide 28s at X=14. Sampling fam2/fam4
+- 13:31:52 deep samples: plain already small (13-29 steps at X up to 2000); 'zero' flag too loose (relative), switching to absolute tol 10^(-dps/2-20). Found YES instance 'deep n=4 X>=1024 t=2' STUCK with rel=+1 but YES with rel=-1 -> investigate
+- 13:32:31 PRECISION BUG: heights reach 1e-200 (cancellation) while dps was tied to |W| only; rel=+1 'STUCK' was an artifact (YES with +1000 digits). Rewriting with certified comparisons: error bound errh = n*max|w|*10^(6-dps), fresh fdot heights, auto-doubling dps when a comparison is within 100x of the bound
+- 13:32:55 backed up v1 to old/accel_descent_v1_uncertified.py; rewriting accel_descent.py
+- 13:34:13 v2 engine written (certified signs). Testing U_k and the n=4 X=1080 instance
+- 13:34:27 v2 OK: n=4 X=1080 instance now YES with rel=+1 (earlier STUCK was precision). Subsampling fam3 and launching batches fam4+fam2 (30 workers each, decide timeout 60s, cap 60s) in background
+- 13:34:44 launched fam1 rerun (4 workers). Writing verify_endstates.py (check=True runs, compare final W/outcome/plain count of a, ab vs 0)
+- 13:34:51 verify fam4 X<=3: 28 compared, 0 mismatch (no accel fired). Launching verify on fam3s (X<=20) and fam2 (X<=40), both rels, background
+- 13:35:27 fam2, fam4 batches finished; quick look at outcomes
+- 13:36:06 2 NOdeep runs hit MAXDPS: genuine exact ties psi(u)=0 (lam+(u)=lam-(u)=0 possible when Coxeter poly is reducible). Adding exact zero test via od.R.is_zero on lam+-(u); exact tie d=0 -> not descending; zero new height -> outcome ZERO
+- 13:36:38 exact-tie fix works (both NOdeep now STUCK). Checking verify logs of previous engine, then rerun all batches with final engine
+- 13:36:49 moved pre-fix results to old/res_v2pre; relaunching fam4, fam2, fam3s, fam1 with final engine
+- 13:37:36 wrote analysis.py; polling batches
+- 13:38:16 partial analysis: deep family plain moves ~ log X (X doubly-exp in L), affine stretches plain ~ 2^j, (a) handles all so far, (b) fired only on hyperbolic 2-blocks. Next: braid-built A2~/D4~ window stretches (U' = W V W^T with W = T^K on block) to look for cases (a) misses
+- 13:39:07 wrote braid_built.py (family 3b); patching runner to also descend at the built U' (identity order)
+- 13:39:20 fam3b generated (504; X up to ~300 from mix moves). Launching fam3b batch (24 workers)
+- 13:39:52 fam3s partial: (a) makes A2~/D4~ stretches 3-17 macros independent of j (plain=3K+c), ff never fires there. Writing verify_prec.py (rerun at dps0=3000, compare final W)
+- 13:40:18 verify: fam3s 131 compared 0 mismatches (a fired 122); precision check 50 runs 0 diffs. Looking at fam3b
+- 13:41:08 fam3b partial: at the built order U', (a) undoes window stretches in 2-17 macros (1 Euclid run); 22 NO quivers (decide) whose built order reaches an acyclic form but fails lam+ there (consistent with criterion: (ii) alone not enough). (b) never fires on affine blocks. Writing svariants.py (other s values, rel=+1, mode a)
+- 13:41:40 designing adversarial family 5 (multi-stretch): V acyclic with Kronecker pairs, compose r braid powers sigma_a^(+-K_i) (closed form via 2-step matrix power) interleaved with single random braid moves; descend at U' and at O+
+- 13:43:46 fam5 generated (240). samples: up to 8 composed stretches undone in <=9 macros. Launching fam5 batch
+- 13:44:14 s-variants: 6 values of s, all outcomes identical (fam1 60, fam2 90, fam3s 294, fam4 47 instances). Extending analysis.py with fam3b/fam5 and built-order (U') runs + criterion check
+- 13:44:24 analysis extended: 0 criterion failures; end states identical in all compared runs so far. Waiting for fam1/fam3s/fam3b/fam5
+- 13:44:42 writing orders_check.py: for rank<=5 fam4 instances enumerate all n! orders, exact lam+ test, run descent (mode a) at EVERY passing order (criterion check beyond O+), compare with select's O+
+- 13:45:59 all-orders check fam4: 0 criterion failures; FN Q' has 2 lam+-passing orientations, descent YES at one (O+) and STUCK at the other -> checking flip-class membership
+- 13:46:22 FN Q' (YES): lam+ also passes at 4 non-Lambda orders (rho=phi^4, FN congruence, different flip class from O+); descent STUCK there, BFS(12) finds no acyclic form; at O+ (3,1,0,2) U is acyclic already. => must use Perron O+, not 'any passing order'. Running orders_check on fam2 n<=5 in background
+- 13:46:48 fam1/fam3b done, fam5 ~done, fam3s 273/396. Adding X-bucket table to analysis.py
+- 13:47:13 analysis mismatch section now separates baseline CAPs
+- 13:47:39 probing many composed stretches (r=16,32,64) at built order: macros vs r and X
+- 13:51:03 fam3s done. many-stretch probe: macros ~20 at X~1000 with 11 stretches; crashed on an exact zero initial height (psi(e_a)=0 at a non-O+ order). Fixing Engine init (exact zero -> outcome ZERO); checking for ERROR runs in results
+- 13:51:17 all batches done; summarizing orders_fam2 and rerunning analysis
+- 13:51:37 probe still hits MAXDPS at init although zero() says nonzero: debugging
+- 13:52:53 not a bug: that probe instance has X=307094 bits (mix moves exploded entries); psi components span 10^-68177..1, beyond MAXDPS=40000. Probe now skips X>20000
+- 13:53:05 verify_endstates: added U mode (built order); running on fam3b/fam5 X<=30 in background
+- 13:53:49 correctness summary: lam pass & mode a: 1146/1146 known-YES -> YES, 31/31 known-NO -> STUCK; 224 known-NO rejected before descent; 64 YES answers with decide TIMEOUT. Launching decide with 600s timeout on those 64 (background)
+- 13:54:04 copied probe script to manystretch_probe.py; drafting REPORT.md
+- 13:55:32 REPORT.md write was blocked by the harness (subagent may not write report files); report content goes into the final message instead. Checking git status and remaining background jobs
+- 13:55:56 verify at U' too slow at X<=30 (baseline caps); relaunched with X<=16
+- 13:56:11 final analysis regenerated: end states identical in 980 (O+) + 484 (U') baseline-finished runs per accelerated mode; (b) fires only on indefinite2 L=1
+- 13:56:34 built-order check=True verification done: end-state check data/fam3b.jsonl rel=+1: 262 compared, 0 mismatches, 0 skipped (baseline CAP); runs where (a) fired 231, / end-state check data/fam5.jsonl rel=+1: 90 compared, 0 mismatches, 0 skipped (baseline CAP); runs where (a) fired 81, (b
+- 13:57:51 ADDENDUM (coordinator): LLL-style potential search. Plan: add potlog (per-macro heights/G/W stats + move type) and an optional Lovasz-type variant rule (|h_new| <= c*h_m for non-affine moves) to Engine; pot_runner.py reruns all families (a, ab; O+ and U'); potential_analysis.py computes worst ratios per type/windows, endpoint vs J
+- 13:57:57 coordinator hint: read SIMPLE-POLY-PLAN.md section 5; classify by direction (forward moved=first / inverse moved=second) and |g|; test one-direction rules; record |g|=1 episodes
+- 13:59:10 engine: rule=(dirs,lov) + potlog added (default behaviour unchanged; U_k smoke test OK). Writing pot_runner.py
+- 13:59:16 pot_runner test OK (J invariant to 1e-58; variants fwd/inv/lov STUCK on a sample). Launching full potential run (48 workers) -> data/pot_fam*.jsonl
+- 14:00:22 wrote potential_analysis.py; polling pot run
+- 14:01:26 first potential results: P4f claim holds for adjacent forward |g|>=2 (worst -0.41 dec) but wiggled forward moves raise P4f up to +17.8 dec; P3 over windows of n macro-steps worst ratio 0.622 (!); one-direction and Lovasz rules lose completeness (~50% STUCK). J drift 4.6 => J computed at too low precision; fixing. Adding gmask + (alpha,beta) of the first move to potrec, rerun
+- 14:01:59 analysis: added wiggle-invariant P4f* (max/min over linear extensions, subset DP), per-n windows, stall detection
+- 14:02:19 wrote stall_examples.py
+- 14:03:07 results: no step where ALL height potentials stall (P4f/P4r always move with position changes); best direction-neutral candidate P3 drops by const factor over every window of n macro-steps (worst 0.622 at n=5; 0.024 n=7). Redefining stall = P3 drops <1% in one step; also P3&P4f, P3&P4r joint stalls
+- 14:04:00 J now precise (J>0 on all YES runs, drift 3e-33). P3 stalls = tiny pivot (median h_p/h_m=1e-5.8), mostly |g|=1; P3 always recovers >=1.74 dec within n steps. Adding two more variant rules: fwdfirst (forward moves first, then inverse) and best (max relative drop) to test completeness
+- 14:04:33 stall examples: P3 stalls are near-swaps (|g| h_p << h_m) that reorder before a big drop (Euclid or hyperbolic); extra-rule run in progress
+- 14:05:02 fwdfirst rule: complete on all YES (1159 O+, 744 U'); 'best' rule had a return bug -> fixed, rerunning best only (data/potb_*)
+- 14:05:51 potential.md regenerated with fwdfirst/best
+- 14:06:46 variants: fwdfirst (forward priority, inverse fallback) and best (max relative drop) are complete on all YES runs; fwd/inv-only and Lovasz c=1/2,3/4 lose ~50%. Waiting for decide_long, then commit
+- 14:24:14 decide_long (900s) on the 64 unknown-truth YES answers: 18 YES, 46 TIMEOUT, 0 NO. Committing own files (old/pot_v1 superseded data kept on disk, not committed)
