@@ -162,3 +162,19 @@ Notation: for modules `Z`, put `Z^⊥ = {M : Hom(Z,M) = 0 = Ext¹(Z,M)}` and
   braids `X` within itself to the canonical simple roots. Those are obtuse and positive, which is Statement S
   directly. This would replace Steps C–E, but proving the Coxeter-element property is itself the wide-subcategory
   theorem at root level (HK). Keep it as an option, not the plan.
+
+## Status (2026-11-29, checkpoint 1)
+* **Steps A–C are in Lean** (`lean/QuiverMutation/Wide/`, about 1,100 lines).
+* **Sanity check of the Step D claims** (`docs/lean-ug/route_a_sanity.py`): 52 cases pass.
+* **Step D route changed (approved) to the simple-system route.** Wide subcategories of the fixed `Rep(Q)`
+  satisfying:
+  * (H1) a projective generator (`IsWProjGen.refl`);
+  * (H2) a saturated class lattice.
+
+  The steps are Fitting's lemma, projective covers, and the simple system:
+  * finitely many simples, whose classes form a basis;
+  * `End = k` by divisibility plus saturation;
+  * `Ext` acyclic via dimensions of projective covers.
+
+  The base case uses `Generate`, and Theorem W follows via `rmut_block`. This avoids building `Q_E` and a functor.
+  Estimate: about 1,650 more lines.

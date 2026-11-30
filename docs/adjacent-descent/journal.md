@@ -991,3 +991,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP8 (me): TermMain.lean skeleton — EigenSimple check, full program predicate, nonhalting ⇒ IsRun + pos + indep + diag + silent rules.
 - WP8 part 1: TermMain.lean (linearIndependent_of_gram, nonhalt_run: nonhalting full program ⇒ silent infinite run with all WP6/WP7 hypotheses).
 - nonhalt_Zempty: nonhalting ⇒ Z=∅ regime with Pair+Flip silent (= WP7's input). T1 = this + WP7.
+- Route A checkpoint (Steps A–C, ~1100 lines, Wide/Basic,Simple,Proj,Reflect,Lattice; sanity script 52 cases). Approved simple-system route for Step D (Fitting, Cover, SimpleSystem, Generate, TheoremW, S2 + S0). Next checkpoint after SimpleSystem.
