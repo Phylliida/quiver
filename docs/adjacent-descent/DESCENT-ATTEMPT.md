@@ -99,3 +99,22 @@ phenomenon as the "triply small firings" of the prompt, seen on the target side.
 * **Gap 2 ties in.** The uniform-growth (REDUCE) strategy already processes PSD phases with jumps (finite
   components bounded, affine components one macro-firing). What must be shown is that its phase count is paid
   for by drops of the refined `md`, not by a per-reduction witness count.
+
+## (7) Reformulation of gap 1 via inversion sets (heuristic, assumes reduced expansions)
+* **Positions are inversions.** For a reduced expansion `w = s_{π_1}⋯s_{π_N}`, position `t` corresponds to the
+  inversion `β_t = s_{π_N}⋯s_{π_{t+1}}(π_t) ∈ N(w) = {β > 0 : w(β) < 0}`. The fold argument deletes exactly the
+  position with `β_t = σ`. So a firing at `σ` (in the case `w(y − pσ) ∈ P`) removes `σ` from `N(w)`, and it
+  needs `σ ∈ N(w)`.
+* **Letters partition the inversions.** The letters split `N(w)` into blocks: a single letter at slot `i`
+  contributes the singleton `{u_i⁻¹(π)}`, and an affine letter `g_i` contributes `u_i⁻¹(N(g_i))`, a subset of
+  `u_i⁻¹(Φ_J^+)`. Here `u_i = g_{i+1}⋯g_m`. Then `md` = number of blocks for an optimal `w`.
+* **The firing deletes inside the block that contains `σ`.** So gap 1 asks: as `y` moves, can state vectors
+  `σ ∈ S` keep landing in large affine blocks of different letters, alternately, without ever emptying a block or
+  hitting a singleton? Within one reduction `S` is fixed, but `w` changes by `w ↦ w s_σ`. That changes the
+  blocks by the action of `s_σ` on the inversion sets.
+* **Caveat.** The concatenation of reduced words for the letters of an optimal macro-word need not be reduced
+  overall. Then a reflection may correspond to several positions. A rigorous version must handle this, e.g. by
+  choosing `w` minimizing `(mℓ, ℓ)` lexicographically.
+* **Next experiment idea.** For small wild matrices with affine sub-diagrams, compute `Π_φ`, the auxiliary-descent
+  macro-word of the top vector, and the block containing each fired `σ` along ACCEL-R reductions. Check whether
+  blocks alternate.
