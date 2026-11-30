@@ -136,3 +136,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
 - 2026-11-29: N3 reviewed (Simulate.lean 460; sim_halts_iff vs UnivTable.Halts = TM0 eval Dom; std axioms; toy #eval trajectory ends at (0,0)) and committed. Next: N1 via N agent.
 - 2026-11-29: Q3 reviewed (Core.lean 315; reach5_iff_rowOrbit = Prop 5.1; build clean) and committed. Next: Q4 via Q agent.
 - 2026-11-29: N1 reviewed (Universal.lean 309; univTable_spec; noncomputable confined to univTable + list in header; AllN smoke test compiles) and committed. Next: N8 via N agent.
+- 2026-11-29: Q4 reviewed (Gadget.lean 764; mutEquivFix_iff_reach5; decide only; build clean) and committed. Next: Q5 via Q agent (context ~630k).
