@@ -42,3 +42,13 @@
 - Blueprint notes: (C) needs only B0 skew+upper (no wildness); normalization uses S⁺(L) = Σ|ℓ⁺(L e_k)| ∈ (ρ⁻¹,1]
   with the fixed Perron data `Nonempty.some` instead of λ₊-relative |a|; ab = 1 proved via χ(N y⁻, N y⁺) (no LemmaP,
   which would bring SelectExists through No.lean). Component split uses Glue instead of DecideComp/DecideTop.
+
+## 2026-11-30 follow-up: effective lemmas (E1) explicit bound, (E2) sign stability + effective window
+- Plan E1: pairing L U⁻¹ Lᵀ = V⁻¹; J_V(ℓ⁺,ℓ⁻) = χ(y⁺,y⁻) = −ρ ℓ⁺(y⁺) (check in Lean); ℓ±∘L = a λ₊, b λ₋ via
+  left eigenlines of c_U (transport by L to Φ); explicit H; subset version of normalized_frames_finite.
+- Plan E2: inversion sets of Φ, Φ⁻¹ ({P_m}, {I_m}); sign stability; GoodPlus/GoodMinus; existence via Perron
+  limits (window_plus only gives ∃ s0); constancy by induction; OrbitCertifies ↔ ∃ m ∈ [−M₋, M₊].
+- E1 done in Frames/Effective.lean (builds): ellM_ym (ℓ⁻(y⁻) = −ρ ℓ⁺(y⁺), confirmed), jU, frame_pairing
+  (L U⁻¹ Lᵀ = V⁻¹), jU_frame, jU_ell (jU V ℓ⁺ ℓ⁻ = −ρ ℓ⁺(y⁺), coordinator's sign confirmed), lamP_line, lamM_line,
+  normalized_bound (jU U λ₊ λ₋ ≠ 0 and explicit H(k)), normalized_frames_explicit (subset + finite for generic u).
+  Next: E2 (sign stability, GoodPlus/GoodMinus, effective window) appended to Effective.lean.
