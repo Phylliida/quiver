@@ -159,3 +159,7 @@ open QuiverMutation
 #print axioms QuiverMutation.secE_abs_le
 #print axioms QuiverMutation.Kron.cyc_pow
 #print axioms QuiverMutation.kron_liouville
+-- Braid action on companions: rotation = tau (2026-11-29)
+#print axioms QuiverMutation.braidRun_simple
+#print axioms QuiverMutation.tau_companion
+#print axioms QuiverMutation.upper_rot_mutate_zero

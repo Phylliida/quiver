@@ -223,3 +223,4 @@ import QuiverMutation.UserImpl.RulesPair
 import QuiverMutation.UserImpl.Cap.GstarSec
 import QuiverMutation.UserImpl.Cap.CapCoords
 import QuiverMutation.UserImpl.Cap.CapKron
+import QuiverMutation.BraidCompanion
