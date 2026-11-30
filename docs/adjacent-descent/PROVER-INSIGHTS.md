@@ -923,3 +923,14 @@ The provers keep stopping there. A narrower prompt on the descent stage alone ma
 **Open:** affine blocks. Their auxiliary-gallery length can be exponential, and the target simple roots of an
 affine block are not state vectors, so a state macro-step cannot compress them directly. A quantity is needed
 that discounts affine blocks and decreases under the macro-steps available in the state.
+
+## R15 addendum 2: a simpler gap proof, `ρ ≥ 1 + 1/231` [checked by hand]
+* **No Perron vector or deformation is needed.** Take the pattern-lemma witness `v` on `K`
+  (`1 ≤ v ≤ 231`, `Σ_{i∈K} v_i a_ij ≤ −1`). It gives `(Dv)_j ≥ 2v_j + 1 ≥ (2 + 1/231)v_j` on `K`, where
+  `D = N + Nᵀ` and `U = I − N`.
+* **Certificate at `t₀ = 1 + 1/231`.** `A(t₀) = t₀U + Uᵀ` satisfies `A(t₀)ᵀv ≤ 0` everywhere: on `K` because
+  `(t₀+1)v_j − (Dv)_j ≤ 0`, and off `K` because `N ≥ 0`.
+* **Conclusion.** This is the "not positive" certificate of `WildPSD`, so the sup/singularity argument gives a
+  Coxeter root `≥ 1 + 1/231`. Then `log₂ρ > 1/161`, and the exponent cap becomes
+  `m_max = 1 + 241n⌈log₂H⌉`.
+* **Lean.** Helper task `WildGap.lean` (Phase A: the gap; Phase B: exponent cap feasibility).

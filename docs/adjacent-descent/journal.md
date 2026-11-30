@@ -844,3 +844,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   principal submatrix ⇒ lexicographic-first-positive-pair single moves ≤ ~355 n⁴ X (general block bound: bins
   log_{513/512}, no-bin-change stretches fire PSD sets via pattern lemma, ≤ B+1 blocks, no witness factor;
   gallery distance d decreases). Open: affine blocks. Recording R18; DESCENT prompt v3.
+- Helper (reused) on WildGap.lean: Phase A ρ ≥ 1+1/231 via pattern-lemma witness as WildPSD certificate at t₀ (simplified proof, no Perron/deformation); Phase B m_max = 1+241 n⌈log₂H⌉ feasibility + cost estimate. Recorded R15 addendum 2.
