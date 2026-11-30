@@ -146,3 +146,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   (EHyp E, PHyp E p, e : I7 ≃ Fin N): RowOrbit (Dof E) X Y ↔ MutEquiv (reindex e e (M7 E p X)) (reindex e e (M7 E p Y));
   std axioms (scratch-coord/CheckQ6.lean). Blueprint error fixed by agent: mutEquivFix_scale_iff needs PHyp (p_f = 0 kills
   row f). Plan: Q agent Q8 → Q9; other agent Q7 → Q10; then Q11, Q12.
+- 2026-11-29: Q7 reviewed (Frame.lean 827; frame_iff = eq. (frame); build clean, std axioms) and committed. Next: Q10 via the former-N agent.
