@@ -1184,3 +1184,11 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   9-move descent; ε=2^{-30M} gives ≥6M macros). VERIFIED with our engine: macros ≈1.25·log₂(s²) (4 default; 300 at s²=2^240).
   ‖ψ‖²/J not the controlling parameter (deep X=248: 15 macros at 10^90). Fix: v2 bounds macros by poly(n, log β, h),
   h = coefficient bit height of λ± ∈ ℤ[ρ]^n (adjugate rows have h = poly). v1 backed up in old/.
+- USER: pointed to prover-logs-28.txt. Reading.
+- USER: spin up agents to formalize log 28 while I check §6–§8. Surveying Lean infra (pattern_lemma, Accel, folds, PE).
+- Spawned global-layer agent aeb78d17 (Causal/Strategy/Count/Final); a7d68ae6 does blueprint + Local*.
+- HAND CHECK of log 28 §6–§8: all correct. §6 partner ≤ 2× modified (firing: pivot shorter; sign reversal: dominance
+  h(x) ≤ h(y)/μ_p; compression k≥1: h(y)=h(x)+h(δ) ≤ 2h(x), k=0 is a plain move); chain telescopes via h¹_parent ≤ 2h⁰_child.
+  §7: outside S ⇒ h ≥ h(y)/2 (bins); B ≤ E₀ (ℓ folded once/epoch, fold only changes y). §8: y above K's bins between
+  resets; P_K integer ≤ 2309 (no clamping); exceptional ops ≤ E₀; ΣC ≤ X; O(n²X) per (ℓ,K). Implicit: same-bin
+  pairs have p ∈ {1,2} (p≥3 ⇒ h(y) ≥ μ₃h(x) > 2h(x)).

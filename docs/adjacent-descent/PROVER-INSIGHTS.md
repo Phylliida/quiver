@@ -1330,3 +1330,22 @@ The prover read the draft of the readable decidability paper and proposes a rest
   * The prompt is now v2 (v1 is in `old/`): the bound is p(n, log β, h), where h is the coefficient bit height of
     λ± ∈ ℤ[ρ]ⁿ. The adjugate rows have polynomial h.
   * J/‖ψ‖² is not the controlling parameter: a deep instance had 10^{−90} and took 15 macro-steps.
+
+## R28 Linear accelerated descent, 10¹³n¹⁷(X+1) macro-steps (prover-logs-28.txt; checked by hand 2026-11-30)
+
+**The strategy.** Height bins, processed from low to high. Each root is folded over the lower bins by witnessed
+folding (UG phases); Euclid moves handle blocked pairs. Within-bin pairs are resolved only after the bin has been
+folded over everything below it. The epoch restarts whenever a bin drops, so there are at most nX+1 epochs.
+
+**New tools.**
+* **Amplitude propagation:** within a pure-firing stretch with 2r−1 resets, the pattern deficit is controlled by the
+  tallest pattern member: F_K ≤ 21 + log₂(h(y)/max_K h). The local inequality is a ≤ b₋ + b₊.
+* **Causal-chain charging:** a change inside an obtuse set must originate outside it, and is paid for by log-height
+  losses: log₂(H/h_i(t₁)) ≤ n + 1 + L(t₀) − L(t₁).
+
+**Status.**
+* I checked §1, §3, §4, §5.3 and §6–§8 by hand and found no gap.
+* It depends on (P) `pattern_lemma` (in Lean), (F) fold costs, Lemma PE and the dominance lemma (V12 §6.10, §6.18).
+* Lean formalization started 2026-11-30, in `lean/QuiverMutation/Lin28/`.
+* It improves ACCEL-R's n¹³X² (Lean) to linear in X.
+* X = log₂(H₀/h_min) includes the normalization, consistent with R33.
