@@ -22,3 +22,7 @@
 - Frames/Finite.lean builds: (F1) roots_bounded_finite (axis_chamber + abs_coord_le), chiR_nondeg, chiR_aut,
   (F3) frame_compare (a b = 1), sP, NormalizedBy, ev_ellP_phiPow, sP_shift, exists_normalized_shift,
   (F) normalized_frames_finite. Next: Frames/Decide.lean ((D), all-B, halting).
+- Frames/Decide.lean builds: Target, Normalized, FramesYes, abs_le_trace, target_of_frame, targets_finite,
+  (D) framesYes_iff (connected), (H) frames_halts. Closure: no Wide/Cap./Term, no SelectExists (TauShift and
+  Comb.* present, unavoidable: GenSection/SpectralExists). Next: DecideAll.lean (component recursion via DecideTop,
+  which brings SelectExists through DecideComp → DecideConn).
