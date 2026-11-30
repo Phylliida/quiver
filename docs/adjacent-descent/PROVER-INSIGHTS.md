@@ -1178,3 +1178,44 @@ common gallery would require height increases.
   * the accumulation of outside discrepancies;
   * a strategy that does not use the virtual chamber `g`;
   * the stretches without causal feedback in R23.3.
+
+---
+
+# Round 24 (2026-11-29): `prover-logs/prover-logs-23.txt` (Fable 5.2, three answers, all checked)
+
+## R24.1 Simultaneous transfer theorem
+* **Setting.** Virtual chamber coordinates after normalizing `I`. Each outside position is either synchronized or
+  holds a blocked `β_l ∈ W_Ie_l`, with `η_l = β_l − p_le_{d_l}` target-negative. There is no bound on the number of
+  blocked positions or on their depths. The next `L > 32n²+4` crossings use a connected affine `J` with
+  `J ⊄ I`.
+* **Conclusion 1.** In `≤ |J∖I|` admissible moves, install a lattice basis of the `J`-subsystem generating `W_J`,
+  without spending any position of `I ∩ J`.
+* **Conclusion 2.** For each blocked `l ∉ J`, `supp(η_l)` is disjoint from `J` and nonadjacent to it.
+* **Key steps.**
+  * **Small-coordinate test.** If `ξ_b ≤ 1` for some `b ∈ J`, the fold of `ξ` on `J` fires `b` at most once, so
+    `ℓ(v) ≤ 8n²+1`. With (C12)(1), a standard-positive target-negative root with one `J`-coordinate `≤ 1` lies
+    in `Φ_J` or has support in `J^⊥`.
+  * **Generators.** `W_Ie_j ∩ Φ_J ⊆ W_{I∩J}e_j`.
+  * **Moves.** For `p ≥ 2` use the preferred move: install `−η` at `j`. For `p = 1` it works if
+    `λ(e_d) + 2λ(η) > 0`; otherwise spend `d`.
+  * **No collision.** Two spend-repairs at one `d` give `ξ = s_{η_k}s_{η_j}e_d = e_d + η_j + (1−a)η_k`, where
+    `a = ⟨η_j,η_k⟩ ≤ 0` by mixed signs. Then `λ(ξ) ≤ 0`, contradicting (7) since `ℓ ≤ 16n²+2`.
+
+## R24.2 Exact transport criterion
+* **Setting.** An inherited `β = η + pe_d` with `η ⊥ J`, `d ∉ J`, and `S = u{e_i : i ∈ J}` normalized.
+* **Statement.** The fold on `S` is unblocked iff `pλ(ue_d) > −λ(η)`. It then ends at `η + pue_d`: the same image,
+  coefficient and node in the new coordinates.
+* **Simultaneous version.** It holds for all images at one `d` when `λ(ue_d)` exceeds every threshold.
+
+## R24.3 Reblocking invariant: fewer than `n` outside reblocks
+* **Invariant.** `(*)`: `η_i ≥ 2 ⇒ λ(e_i) > 0`. Fresh discrepancies satisfy it.
+* **Dichotomy.** For a long affine block (`L > 16n²+1`), the first crossing `b` has `λ(e_b) < 0`, so `η_b ≤ 1`, so
+  `η ∈ Φ_J` or `supp(η) ⊆ J^⊥`.
+* **Outside case.** An unblocked fold keeps `η + pe_d`. A blocked one forces:
+  * `p = 1`: the pairing `⟨η, η+pe_d⟩ = 2 − p²` would otherwise give infinitely many inversions;
+  * `d` adjacent to `J`;
+  * a new image `η′ = η + ve_d` with `v ∈ W_J`, whose support is strictly larger, and `(*)` is preserved.
+* **Consequence.** Fewer than `n` reblocks per discrepancy, and one affine fold per disjoint block.
+* **Open (the inside case).** An inherited `η ∈ Φ_J` is shallow there, but its reflection need not be among the
+  actual generators. The anchor `e_d` may be absent, and distinct unit coordinates are not guaranteed. Installation
+  for inherited inside images is the remaining step of this route. A strategy that does not use `g` is also open.

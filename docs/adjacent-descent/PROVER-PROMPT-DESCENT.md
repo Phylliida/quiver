@@ -509,6 +509,38 @@ Notation for this section:
       or by ACCEL-R on the zero-grade set, which has polynomial log-height.
     * Enlarge it: one affine macro-firing brings any nonorthogonal outside vector to height `≤ 2` (it must end
       blocked), then make the set obtuse in `≤ D(r+2)` moves.
+* **[proved] (C16) Simultaneous transfer.**
+  * **Hypotheses:**
+    * Virtual chamber coordinates after normalizing `I`, with `λ(e_d) > 0` for `d ∈ I`.
+    * Each outside position `l` is synchronized, or holds a positive `β_l ∈ W_Ie_l` whose fold on `I` blocked at
+      `d_l ∈ I`, with `p_l = ⟨β_l,e_{d_l}⟩ > 0` and `η_l = β_l − p_le_{d_l}` target-negative. There is no bound on
+      the number of such `l` or on their depths.
+    * The next `L > 32n²+4` crossings use a connected affine `J` with `J ⊄ I`.
+  * **Conclusion:**
+    * In `≤ |J∖I|` admissible moves, the state contains a lattice basis of the `J`-subsystem generating `W_J`, with
+      no position of `I ∩ J` spent.
+    * For each blocked `l ∉ J`, `supp(η_l)` is disjoint from `J` and nonadjacent to it.
+  * **Proof:**
+    * **Small-coordinate test.** If a standard-positive, target-negative `ξ` has `ξ_b ≤ 1` at some `b ∈ J`, its
+      fold on `J` fires `b` at most once, so `ℓ(v) ≤ 8n²+1`. By (C12)(1), `ξ ∈ Φ_J` or `supp ξ ⊆ J^⊥`.
+    * **Generators.** `W_Ie_j ∩ Φ_J ⊆ W_{I∩J}e_j`.
+    * **No collision.** Two repairs needing the same outside node `d` give the root
+      `ξ = s_{η_k}s_{η_j}e_d = e_d + η_j + (1−a)η_k`, where `a = ⟨η_j,η_k⟩ ≤ 0`. Its height is `≤ 0`, but it is
+      positive by (C12)(1), since `ℓ ≤ 16n²+2`.
+* **[proved] (C17) Exact transport and the reblocking invariant.**
+  * **Hypotheses:**
+    * Virtual chamber coordinates. A positive state vector `β = η + pe_d` with `η` standard-positive real,
+      `λ(η) < 0`, `⟨η,e_d⟩ = −p`, `p ≥ 1`.
+    * Invariant `(*)`: `η_i ≥ 2 ⇒ λ(e_i) > 0`.
+    * A reduced advance starting with `L > 16n²+1` crossings on a connected affine `J`, whose actual generators
+      have been normalized to `S = u{e_i : i ∈ J}`.
+  * **Conclusion:**
+    * `η ∈ Φ_J`, or `supp η ⊆ J^⊥`.
+    * In the second case, folding `β` on `S` is unblocked iff `pλ(ue_d) > −λ(η)`, and then it ends at `η + pe_d`
+      in the new coordinates.
+    * If it blocks, then `p = 1`, `d` is adjacent to `J`, and the new image `η′ = η + ve_d` (`v ∈ W_J`) satisfies
+      `(*)` with `supp η′ ⊋ supp η`. So a discrepancy reblocks fewer than `n` times while its image stays outside
+      the blocks.
 * **[proved] (C7) Cone picture.**
   * **Hypotheses:** `Γ` is a state, `K(Γ) = ℝ_{≥0}Γ`, and `K(Γ)^* = {f : f(γ) ≥ 0 ∀γ ∈ Γ}` in the dual.
     `D_φ = {f : f(π) > 0 ∀π ∈ Π_φ}` is the dual chamber of `φ`.
@@ -577,7 +609,11 @@ Notation for this section:
        affine block.
      * By (C14) and (C15), a single discrepancy entering a long affine block costs polynomially many macro-steps to
        recover that block's target simple system.
+     * By (C16), any number of fresh discrepancies is installed on the next long affine block, at one move per
+       missing node. By (C17), inherited discrepancies whose images stay outside reblock fewer than `n` times.
      * **Still open on this route:**
+       * **installation for inherited images inside the incoming affine subsystem.** Their anchor `e_d` may be
+         gone, and distinct unit coordinates are not guaranteed;
        * how many outside discrepancies can accumulate across blocks, given that installation may spend an outside
          node;
        * a strategy that does not use the virtual chamber `g`, which the algorithm does not know. In a synchronized

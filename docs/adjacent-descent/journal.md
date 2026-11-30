@@ -965,3 +965,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Wrote docs/lean-ug/TERMINATION-LEAN-BLUEPRINT.md (rule set Pair+Flip+J+path shadow; WP1–WP8; key risk WP3 shadow existence: route B root-level braid descent preferred, route A wide subcategories on ST/). Next: check WP1 unitriangularity, then attempt WP3 route B.
 - CAP helper checkpoint: M1, M2, M3.2, M5–M7 done (70c6a69, 1225 lines). Verifying build+axioms, then resume for M8.2, M9, M10.
 - Resumed CAP helper (M8.2, M9, M10). User chose Route A (wide subcategories) for WP3; blueprint updated. User: prover-logs-23 available — reading.
+- logs-23 (3 answers, all checked): (R24.1) simultaneous transfer: all fresh discrepancies of one parabolic fold
+  installed on next long affine J (L>32n²+4) in ≤|J∖I| moves; small-coordinate test ℓ(v)≤8n²+1 ⇒ dichotomy
+  ξ∈Φ_J or supp⊆J^⊥; no-collision via ξ=s_{η_k}s_{η_j}e_d. (R24.2) exact transport criterion for inherited
+  β=η+pe_d, η⊥J: unblocked iff pλ(ue_d) > −λ(η). (R24.3) reblock invariant (*) η_i≥2⇒λ(e_i)>0: each outside
+  reblock has p=1 and strictly enlarges supp(η) ⇒ < n reblocks. Open: installation for inherited INSIDE images.
