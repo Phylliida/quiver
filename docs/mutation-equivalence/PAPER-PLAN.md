@@ -45,7 +45,9 @@ Given skew-symmetric `B, B'` (n vertices, entries of bit size `≤ s`), with `B`
 * **Labels in Caldero–Keller.** Does reflection equivalence hold without relabelling when the mutation
   equivalence has none? Is the relabelling in `ReflWithin` forced? (Relevant only to the labelled version.)
 * **Slope references.** Uniqueness up to rotation, and the enumeration bound (step 2). This is the main new
-  mathematics.
+  mathematics. **Drafted in `SLOPEREF-PROOF.md`** (window cuts are slices by Theorem M; every slope reference is
+  a window cut via Caldero–Keller, the reflection–slice correspondence and the transport constant). Remaining:
+  citations for the section characterization and the reflection–slice correspondence.
 * **Isomorphism.** Is the unlabelled problem GI-hard (reduction from graph isomorphism via suitable acyclic
   quivers)? And is it GI-complete, i.e. does canonical form plus enumeration give a GI reduction?
 * **Components.** Matching under relabelling is a bipartite matching of isomorphic components. Polynomial

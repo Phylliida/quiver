@@ -67,8 +67,10 @@ For `c > 0` let `W(c) = {X ∈ 𝒯 : c ≤ u(X) < ρ²c}`.
 * **Total.** Polynomial in `n` and `s`. **This proves (b).**
 
 ## Points to double-check
-1. `u(τX) = ρ²u(X)` on all of `𝒯`, including across the boundary between preprojectives and shifted
-   preinjectives (`[τX] = Φ[X]` in `K₀` of the derived category; the sign conventions of `p, q`).
+1. ~~`u(τX) = ρ²u(X)` on all of `𝒯`.~~ **Checked.** The writeup's Lemma `axis`(c),
+   `φ_{ρ⁻²u} = ρ⁻¹φ_u∘Φ`, gives `q(Φx) = ρ⁻¹q(x)` and `p(Φx) = ρp(x)` by comparing coefficients of `u`. So
+   `u(Φx) = ρ²u(x)` for every class. This also covers the junction `τP_i = I_i[−1]`, since `u` is a ratio and
+   is unchanged by the sign of the class.
 2. The section characterization in `ℤQ^op`: "one per orbit plus the arrow property" implies a section, and its
    opposite quiver is the reflected quiver. This is standard, but cite precisely (e.g. Happel, ASS IX.5 or
    VIII.1).
