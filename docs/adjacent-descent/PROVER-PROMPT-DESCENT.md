@@ -614,8 +614,8 @@ Notation for this section:
      * **Still open on this route:**
        * **installation for inherited images inside the incoming affine subsystem.** Their anchor `e_d` may be
          gone, and distinct unit coordinates are not guaranteed;
-       * how many outside discrepancies can accumulate across blocks, given that installation may spend an outside
-         node;
+       * short blocks: (C12) and (C16)–(C17) need long affine blocks (`L > 32n²+4`). Blocks below that length cost
+         `poly(n)` ordinary steps each, but their effect on discrepancies is not yet bounded;
        * a strategy that does not use the virtual chamber `g`, which the algorithm does not know. In a synchronized
          state the pairing signs determine `D(g)` up to complement on each component.
    * **Literal gallery-following fails.** Following a gallery with signed simple systems needs height increases.
