@@ -190,3 +190,25 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
   register modules, axiom check, commit, CHECKPOINT report.
 - CapFrame.lean: frame_coords_le (CAP Lemma 4: user-chamber coordinates ≤ capRfr) and gvec_le (|g_v| ≤ capG).
   Registered 6 modules (root) + 15 #print axioms (Axioms2). check_axioms 1,2,3 OK. Committing; CHECKPOINT (after M5–M7).
+- Checkpoint 1 accepted by coordinator (70c6a69). Continue M8.2, M9, M10; stop at M10 checkpoint (report n = 2 small β
+  LR reproduction + M11 estimate).
+- M8.2 plan (Cap/CapRatio.lean): rowW r x weights; ζ(x) = s a0 b0 ψ(x) = t·A(x)b0 + ε·B(x)a0 with t = s², F = adjPoly c Wx ·
+  adjPoly c⁻¹ e_{r'k1}, G = ε'·adjPoly c⁻¹ Wx' · adjPoly c e_{rk0}; kron_liouville (m = n), conjugates ≤ 3nG·X1²
+  (‖ω‖ ≤ 2, norm_adjVal_le with capCB), numerator ≤ 3X1². G ≥ 1 assumed (M9: g_v nonzero integer vector).
+- M8.2 DONE: Cap/CapRatio.lean (rowW, eval_adjPoly_real, zeta_eq, ratio_le via kron_liouville m = n).
+- M9 DONE: Cap/CapMain.lean (gvec_ne_zero, visited_entries_le, entryBoundOK_of_le : capEL n β ≤ E → EntryBoundOK E n β).
+- M10 plan: log-form chain. n ≥ 3, A ≥ 2 generous integer-ish exponents (n! ≤ nⁿ, 3n ≤ N², ...) give
+  e(n) = n⁶/4+1.25n⁵+6.75n⁴+10n³+7.25n²+3n−1 vs c(n): margin 61.75ℓ at n = 3. n = 2 needs near-exact constants
+  (margin 17 nats at β = 1). Next: python check of exact ln capEL(2,β) per Lean defs.
+- Numerics (scratchpad n2.py, exact Lean defs): ln capEL vs capExp·ln(nA): n = 2: β=1 margin 21.6 nats (ratio 0.932),
+  β=2 54.7, β=3 76.2; n = 3: ≥ 1044 nats. Plan n = 2 by polynomial bounds exact at A = 2 (b0 ≤ 1.59A,
+  1+b0 ≤ 2.09A, 2^{1/6} ≤ 1.1225): capEL ≤ C·A^174, ln C = 178.67 ≤ 286 ln 2 = 198.24 (margin 19.6 nats).
+  n ≥ 3: log chain (capN = n(1+β), capL = log capN), files Cap/CapClosed3.lean, Cap/CapClosed2.lean.
+- M10 n ≥ 3 DONE: Cap/CapClosed3.lean (capN, capL, log chain lemmas log_capCB … log_capEL, capEL_le_big:
+  capEL n β ≤ capN n β ^ capExp n for n ≥ 3, β ≥ 1; exponent 4e = n⁶+5n⁵+27n⁴+40n³+29n²+12n−4). Next: n = 2
+  (Cap/CapClosed2.lean): capHt² formula, factor bounds exact at A = 2, C ≤ 2^286 by norm_num.
+- M10 n = 2 DONE: Cap/CapClosed2.lean (two_rpow_sixth_le, capHt_sq, factor bounds exact at A = 2, K2, C2,
+  C2_le : C2 ≤ 2^286 (norm_num needs 2^286 = (2^143)^2: norm_num/ring do not evaluate 2^286), capEL_le_two).
+  Lesson: never let `ring` see (1+β)^k for large k (binomial expansion; first build > 2 min, killed) — generalize
+  A = 1+β first. Cap/CapClosed.lean: capEL_le (n ≥ 2, β ≥ 1: capEL ≤ capE), inScope_bounds. Registered 5 modules +
+  7 #print axioms; check_axioms 1,2,3 OK. Committing; CHECKPOINT 2 (after M10). Remaining: M11 (~80 lines).

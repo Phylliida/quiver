@@ -234,3 +234,8 @@ import QuiverMutation.UserImpl.Cap.CapWalls
 import QuiverMutation.UserImpl.Cap.CapAux
 import QuiverMutation.UserImpl.Cap.CapFrame
 import QuiverMutation.UserImpl.InfRun
+import QuiverMutation.UserImpl.Cap.CapRatio
+import QuiverMutation.UserImpl.Cap.CapMain
+import QuiverMutation.UserImpl.Cap.CapClosed3
+import QuiverMutation.UserImpl.Cap.CapClosed2
+import QuiverMutation.UserImpl.Cap.CapClosed

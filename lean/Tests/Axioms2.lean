@@ -191,3 +191,11 @@ open QuiverMutation
 #print axioms QuiverMutation.InfRun.run_structure
 #print axioms QuiverMutation.InfRun.step_after_gap
 #print axioms QuiverMutation.InfRun.run_span
+-- CAP M8.2, M9, M10 (2026-11-29)
+#print axioms QuiverMutation.UserImpl.CapSetup.ratio_le
+#print axioms QuiverMutation.UserImpl.CapSetup.visited_entries_le
+#print axioms QuiverMutation.UserImpl.entryBoundOK_of_le
+#print axioms QuiverMutation.capEL_le_big
+#print axioms QuiverMutation.capEL_le_two
+#print axioms QuiverMutation.UserImpl.capEL_le
+#print axioms QuiverMutation.UserImpl.inScope_bounds
