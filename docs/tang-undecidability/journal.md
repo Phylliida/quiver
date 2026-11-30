@@ -128,3 +128,4 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
       arithmetic T via Foundation (LO.*, Σ₁-completeness, G2 for Δ₁ theories ⊇ IΣ₁); ZFC needs arithmetic interpreted.
   Not started; user hasn't asked for it yet.
 - 2026-11-29: N4 reviewed (BaseGroup.lean 351, no sorry, build clean, std axioms) and committed. Next: N6 via N agent.
+- 2026-11-29: Q0 reviewed (RowOrbit 237 + GMat 542, no sorry/noncomputable, build clean, std axioms) and committed. Next: Q1 via Q agent. Plan: when Track N frees its agent, it takes Q7–Q10 (independent of Q1–Q6).
