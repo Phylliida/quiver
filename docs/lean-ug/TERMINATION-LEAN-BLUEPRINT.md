@@ -8,6 +8,24 @@ separate, simpler path: halting by an explicit entry cap.
 `adjFull_halts` (`UserImpl/TermFinal.lean`, commit fe00d06), with no genericity needed. Only T2 remains, waiting on
 Statement S (Route A).
 
+## T2 assembly recipe (do this when Route A's S2 lands)
+* **Statement.** At the best class: `B` is mutation-equivalent to a connected wild acyclic upper-labelled `B0`,
+  with `σ ∈ Λ(B)`, `SageSelected`, and `s = sageS n`. Then `AdjFullRunsWith (companionAt B σ) (sageS n) true`, and
+  never `false`.
+* **Pieces.**
+  * **(a) The original loop returns `true`** with positive heights at visited families: `adj_sage_run`
+    (`CapSage.lean`; see the proof of `adjRules_sage_noFire`).
+  * **(b) No rule fires at a visited `C`.**
+    * Use `allRules_contra` (`RulesGen.lean`), with `CT` the final obtuse family from `exists_final_of_true`.
+    * `hprefix` is `prefix_silent_of_shadow` (`ShadowSound.lean`) applied to Route A's S2
+      (`∀ S, Nonempty (Shadow U ψ (subFam C S rfl))`).
+  * **(c)** `adjG_iff_of_noFire` turns the original `true` into `AdjGRunsTo … (AllRules …) true`.
+  * **(d) `EigenCheck` at the best class** (one-dimensional `λ±` eigenlines). Derive it from the spectral data:
+    `ρ` is simple. Check `eigenOK_unique`/`eigenOK_lambda` in `CapSage.lean`/`No.lean`; a small lemma may be
+    needed.
+  * **(e) "Never false".** The loop is deterministic, so it cannot return both answers.
+  * **(f) Window.** `AdjWindowReturns` comes from `adj_sage_run`'s window part.
+
 ## Target theorems
 * **(T1) Halting.** For every input in the program's domain, at Sage's beacon, the uncapped rule-augmented loop
   reaches `done b`. "In the program's domain" means the beacon is defined: `EigenOK`, echelon eigenvectors, and

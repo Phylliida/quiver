@@ -1004,3 +1004,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Program glue: EigenCheck (option (a)), AdjFullRunsWith (full rules, no cap), adjFullRunsWith_yes. Told WP7 helper: real s, beaconOfR.
 - WP7 DONE (zempty_caught, ZEmptyMain.lean:65; b6033de; 1413 lines total). Assembling T1 in TermFinal.lean.
 - *** T1 PROVED: adjFull_halts / adjG_allRules_halts (TermFinal.lean): full program (all rules, no cap, eigenspace check) halts on every input, any s>0, no genericity. ***
+- Pre-compaction: wrote T2 assembly recipe into TERMINATION-LEAN-BLUEPRINT.md. Route A helper still running (Generate → TheoremW → S0 → S2). Queued for me after: braid-orbit question (plan 2.2), descent experiment, skew-symm audit.
