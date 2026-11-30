@@ -14,3 +14,11 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.pen_inj
 #print axioms QuiverMutation.UserImpl.cplus_core
 #print axioms QuiverMutation.UserImpl.cplus
+#print axioms QuiverMutation.UserImpl.step_data
+#print axioms QuiverMutation.UserImpl.particle_chain
+#print axioms QuiverMutation.UserImpl.late_move
+#print axioms QuiverMutation.UserImpl.pchain_late
+#print axioms QuiverMutation.UserImpl.pair_bound
+#print axioms QuiverMutation.UserImpl.pchain_bounded
+#print axioms QuiverMutation.UserImpl.zempty_gram_finite
+#print axioms QuiverMutation.UserImpl.zempty_caught

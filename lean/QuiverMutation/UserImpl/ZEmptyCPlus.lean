@@ -4,7 +4,7 @@ import QuiverMutation.UserImpl.ZEmptyFrame
 # Theorem C⁺: a run whose Gram matrices take finitely many values is finite (WP7)
 
 `docs/adjacent-descent/fable/REPORT.md` §3.2. Let `Γ` be an infinite run of the adjacent program at the beacon
-`ψ = pen v₊ v₋' s`, with unitriangular Gram matrices (visited families) and nonnegative heights. If the Gram
+`ψ = beaconOfR U s v₊ v₋ = pen v₊ v₋' s` (`s > 0` real), with unitriangular Gram matrices (visited families) and nonnegative heights. If the Gram
 matrices `gram U (Γ t)` take only finitely many values, we reach a contradiction (`cplus`).
 
 * `cplus_core`: the steps 3–7 of the paper proof, for a sequence of times `τ k` at which `Γ (τ k) = M_k Γ(τ 0)`,
@@ -243,13 +243,13 @@ theorem cplus {U : Mat n} (hU : IsUnitri U) {lp lm : ℝ} {vp vm : Fin n → ℝ
     (he : EigenOK U lp lm vp vm)
     (hsp : ∀ w, w ᵥ* coxR U = lp • w → ∃ a : ℝ, w = a • vp)
     (hsm : ∀ w, w ᵥ* coxR U = lm • w → ∃ a : ℝ, w = a • vm)
-    (hlp : lp ^ 2 ≠ 1) (hlm : lm ^ 2 ≠ 1) {s : ℚ} (hs : 0 < s) {ψ : Fin n → ℝ}
-    (hψ : ψ = beaconOf U s vp vm) {Γ : ℕ → Fin n → Vec n}
+    (hlp : lp ^ 2 ≠ 1) (hlm : lm ^ 2 ≠ 1) {s : ℝ} (hs : 0 < s) {ψ : Fin n → ℝ}
+    (hψ : ψ = beaconOfR U s vp vm) {Γ : ℕ → Fin n → Vec n}
     (hrun : ∀ t, ∃ ab, adjStep U ψ (Γ t) = some (ab, Γ (t + 1)))
     (hgram : ∀ t, IsUnitri (gram U (Γ t))) (hnn : ∀ t i, 0 ≤ ev ψ (Γ t i))
     (hfin : (Set.range fun t => gram U (Γ t)).Finite) : False := by
   set w := vmS U vp vm
-  have hψp : ψ = pen vp w (s : ℝ) := by rw [hψ, beaconOf_eq_pen]
+  have hψp : ψ = pen vp w s := by rw [hψ, beaconOfR_eq_pen]
   have hpenAut : ∀ Y, IsAut U Y → ∃ κ : ℝ, κ ≠ 0 ∧ ∀ σ, precomp (pen vp w σ) Y = pen vp w (σ * κ) :=
     fun Y hY => pen_aut hU hY he hsp hsm hlp hlm
   have hpenInj : ∀ σ τ, pen vp w σ = pen vp w τ → σ = τ := fun σ τ h => pen_inj he h
@@ -267,10 +267,9 @@ theorem cplus {U : Mat n} (hU : IsUnitri U) {lp lm : ℝ} {vp vm : Fin n → ℝ
     frame_aut hU (hgram (τ 0)) ((hτG k).trans (hτG 0).symm)
   choose M hM hΓM using hframe
   choose κ hκ0 hκ using fun k => hpenAut (M k) (hM k)
-  set σ : ℕ → ℝ := fun k => (s : ℝ) * κ k
+  set σ : ℕ → ℝ := fun k => s * κ k
   have hσ : ∀ k, precomp ψ (M k) = pen vp w (σ k) := fun k => by rw [hψp, hκ]
-  have hs' : (0 : ℝ) < s := by exact_mod_cast hs
-  have hσ0 : ∀ k, σ k ≠ 0 := fun k => mul_ne_zero hs'.ne' (hκ0 k)
+  have hσ0 : ∀ k, σ k ≠ 0 := fun k => mul_ne_zero hs.ne' (hκ0 k)
   -- heights at the recurring times
   have hht : ∀ k i, ev ψ (Γ (τ k) i) = σ k * ev vp (Cs i) + (σ k)⁻¹ * ev w (Cs i) := by
     intro k i; rw [hΓM, act_apply, ← ev_precomp, hσ, ev_pen]

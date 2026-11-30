@@ -1,4 +1,5 @@
 import QuiverMutation.UserImpl.ZEmptyGerm
+import QuiverMutation.UserImpl.AdjNo
 
 /-!
 # Frames, automorphisms and the pencil (WP7, Theorem C⁺ steps 1, 6)
@@ -128,6 +129,10 @@ noncomputable def vmS (U : Mat n) (vp vm : Fin n → ℝ) : Fin n → ℝ :=
 lemma beaconOf_eq_pen (U : Mat n) (s : ℚ) (vp vm : Fin n → ℝ) :
     beaconOf U s vp vm = pen vp (vmS U vp vm) (s : ℝ) := by
   rw [beaconOf, pen, vmS, one_div]
+
+lemma beaconOfR_eq_pen (U : Mat n) (s : ℝ) (vp vm : Fin n → ℝ) :
+    beaconOfR U s vp vm = pen vp (vmS U vp vm) s := by
+  rw [beaconOfR, pen, vmS, one_div]
 
 lemma vmS_cases (U : Mat n) (vp vm : Fin n → ℝ) : vmS U vp vm = vm ∨ vmS U vp vm = -vm := by
   unfold vmS; split_ifs <;> simp

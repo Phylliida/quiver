@@ -50,3 +50,17 @@
      Grams. ~300 lines.
   4. ZEmptyMain.lean: combine with `cplus`. ~80 lines. Total estimate ~900–1100 lines.
   Needs from the assembly: the successor relation adjStep U ψ (Γ t) = some (_, Γ (t+1)).
+
+## Step 1 (after checkpoint; coordinator: successor relation now in nonhalt_Zempty, commit 8ef0bde)
+- Writing ZEmptyChain.lean: `PChain` structure (particle chain), `step_data` (one adjStep in particle-ready
+  form with Flip silence), `particle_chain` (Q t, s t, p t from the run).
+- ZEmptyChain.lean builds (PChain, step_data, particle_chain, pair_particles).
+- Writing ZEmptyLate.lean: particle heights antitone, limits `plim`, closeness, `late_move` (real arithmetic,
+  α ≥ 3 excluded by Pair), `pchain_late`, `pair_bound` (A < K = 2H²/c² + 1).
+- Coordinator: nonhalt_Zempty now gives heights ≥ 0 (not > 0), no genericity, no 2 ≤ n; beacon is
+  `beaconOfR U s vp vm` with real s > 0 (AdjNo.lean:68). => switch Late/Bound/Main to `0 ≤` heights and
+  generalize `cplus` to real s.
+- ZEmptyLate builds (heights ≥ 0 now). cplus generalized to real s, ψ = beaconOfR U s vp vm (builds).
+- Writing ZEmptyBound.lean: nAbove, descending induction `pchain_bounded`.
+- ZEmptyBound builds (`pchain_bounded`). Writing ZEmptyMain.lean: `zempty_gram_finite`, `zempty_caught`.
+- **ZEmptyMain builds**: `zempty_gram_finite`, `zempty_caught`. Next: imports, Axioms5, root build, commit.
