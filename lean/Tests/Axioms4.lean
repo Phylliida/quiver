@@ -46,3 +46,17 @@ open QuiverMutation.ST
 #print axioms classLat_inf_rperp
 #print axioms classLat_rperp
 #print axioms isCompl_classLat_rperp
+-- Step D′: Fitting, covers, simple systems
+#print axioms IsIndec.nilpotent_or_bijective
+#print axioms exists_indec_cover
+#print axioms exists_cover
+#print axioms IsIndec.cover_factor
+#print axioms IsIndec.homDim_cover_of_not_iso
+#print axioms IsIndec.homDim_cover_self
+#print axioms IsIndec.tdim_le_of_cover
+#print axioms tdim_lt_of_ext
+#print axioms IsWSimple.homDim_dvd
+#print axioms Filt.dimv_eq_sum
+#print axioms linIndep_wSimple
+#print axioms exists_wSimple_reps
+#print axioms exists_simpleSystem
