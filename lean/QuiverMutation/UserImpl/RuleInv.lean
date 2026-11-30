@@ -158,7 +158,7 @@ lemma linearIndependent_subFam {Δ : Fin n → Vec n} (hΔ : LinearIndependent �
 /-- **`J` and `b` of the vanishing prefix are eventually constant** along an infinite run of linearly
 independent families with positive heights, and the vanishing heights tend to `0`. -/
 theorem run_jval_bval_const {S : Mat n} {φ : Fin n → ℝ} (U : Mat n) {Γ : ℕ → Fin n → Vec n}
-    (hrun : IsRun S φ Γ) (hpos : ∀ t k, 0 < ev φ (Γ t k)) (hind : ∀ t, LinearIndependent ℤ (Γ t)) :
+    (hrun : IsRun S φ Γ) (hpos : ∀ t k, 0 ≤ ev φ (Γ t k)) (hind : ∀ t, LinearIndependent ℤ (Γ t)) :
     ∃ (z : ℕ) (c₀ : ℝ) (T : ℕ) (hT : (Zset φ (Γ T) c₀).card = z), 0 < c₀ ∧
       (∀ t, T ≤ t → ∃ ht : (Zset φ (Γ t) c₀).card = z,
         (∀ k, ev φ (Γ t k) < c₀ → ev φ (Γ t k) < c₀ / 2) ∧

@@ -996,3 +996,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP4 part 1: ShadowSound.lean (Shadow structure; inv_props of (1−N)⁻¹; jval_pos; bval_ge ≥ ΣN²). Next: path-shadow inequality.
 - WP4 DONE: ShadowSound.lean (N_le_m, P_le_paths, jval_le_psLhs, prefix_silent_of_shadow). Correctness T2 now needs only Statement S (Route A S2+S0).
 - WP7 helper: Theorem C⁺ DONE (cplus, ZEmptyCPlus.lean:242; 891 lines; 6660b39). Added successor relation to nonhalt_run/nonhalt_Zempty. Resuming helper for Step 1 (bounded Gram, ~900–1100 lines).
+- Final glue (me): EigenSimple check + full program predicate; genericity at sageS for all inputs passing the check (check sage_hgen hypotheses).
+- Insight: beacon not generic on all inputs (ψ-null real roots, e.g. V≠0/disconnected); zero heights are inert and J fires (J=0) ⇒ NO, sound. Relax WP5/WP6/WP8 to heights ≥ 0 ⇒ T1 needs NO genericity. Program check (a) = λ± simple roots (algebraic), implies 1-dim eigenlines.
+- 2026-11-29: Fable 5.2 main-thread prover run on DESCENT v7.3 in progress; journal at prover-runs/fable52-descent-v7.1-journal.md (no result yet).
+- Relaxed to nonneg heights (InfRun, RuleInv, RulesGen, TermMain); nonhalt_run/nonhalt_Zempty no longer need genericity or 2 ≤ n.

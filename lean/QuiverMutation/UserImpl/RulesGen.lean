@@ -144,18 +144,18 @@ lemma psLhs_subFam_eq (ψ : Fin n → ℝ) (C : Fin n → Vec n) (S : Finset (Fi
 
 /-- A bound on the path-shadow quantity when all heights are in `(0, ε]`. -/
 lemma psLhs_le {k : ℕ} (ψ : Fin n → ℝ) (v : Fin k → Vec n) {w ε : ℝ} (hw : 0 ≤ w)
-    (hpos : ∀ a, 0 < hts ψ v a) (hε : ∀ a, hts ψ v a ≤ ε) :
+    (hpos : ∀ a, 0 ≤ hts ψ v a) (hε : ∀ a, hts ψ v a ≤ ε) :
     psLhs ψ v w ≤ (k + w * k ^ 2) * ε ^ 2 := by
   unfold psLhs
   have h1 : ∑ a, hts ψ v a ^ 2 ≤ k * ε ^ 2 := by
     calc ∑ a, hts ψ v a ^ 2 ≤ ∑ _a : Fin k, ε ^ 2 :=
-          Finset.sum_le_sum fun a _ => pow_le_pow_left₀ (hpos a).le (hε a) 2
+          Finset.sum_le_sum fun a _ => pow_le_pow_left₀ (hpos a) (hε a) 2
       _ = k * ε ^ 2 := by simp
   have h2 : ∑ a, ∑ b, (if a < b then hts ψ v a * hts ψ v b else 0) ≤ (k : ℝ) ^ 2 * ε ^ 2 := by
     calc ∑ a, ∑ b, (if a < b then hts ψ v a * hts ψ v b else 0) ≤ ∑ _a : Fin k, ∑ _b : Fin k, ε ^ 2 := by
           refine Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => ?_
           split_ifs
-          · rw [sq]; exact mul_le_mul (hε a) (hε b) (hpos b).le ((hpos a).le.trans (hε a))
+          · rw [sq]; exact mul_le_mul (hε a) (hε b) (hpos b) ((hpos a).trans (hε a))
           · positivity
       _ = (k : ℝ) ^ 2 * ε ^ 2 := by simp; ring
   nlinarith [mul_le_mul_of_nonneg_left h2 hw]
@@ -174,7 +174,7 @@ lemma jval_single (U : Mat n) (ψ : Fin n → ℝ) (v : Fin 1 → Vec n) (h1 : b
 /-- **WP6.** Along an infinite run with positive heights, linearly independent families and `χ(γ, γ) = 1`, if
 the rules J, b and path shadow never fire then the heights stay bounded away from `0`. -/
 theorem silent_no_vanishing {S : Mat n} {ψ : Fin n → ℝ} (U : Mat n) {Γ : ℕ → Fin n → Vec n}
-    (hrun : IsRun S ψ Γ) (hpos : ∀ t k, 0 < ev ψ (Γ t k)) (hind : ∀ t, LinearIndependent ℤ (Γ t))
+    (hrun : IsRun S ψ Γ) (hpos : ∀ t k, 0 ≤ ev ψ (Γ t k)) (hind : ∀ t, LinearIndependent ℤ (Γ t))
     (hdiag : ∀ t k, bil U (Γ t k) (Γ t k) = 1)
     (hsil : ∀ t, ¬ JFires U ψ (Γ t) ∧ ¬ BFires U ψ (Γ t) ∧ ¬ PSFires U ψ (Γ t)) :
     ∃ c : ℝ, 0 < c ∧ ∃ T, ∀ t, T ≤ t → ∀ k, c ≤ ev ψ (Γ t k) := by
@@ -245,7 +245,7 @@ theorem silent_no_vanishing {S : Mat n} {ψ : Fin n → ℝ} (U : Mat n) {Γ : �
     have hsmall := hT' t (le_max_right _ _) k0 hk0
     have hp := hpos t k0
     have : ev ψ (Γ t k0) ^ 2 < J₀ / 2 := by
-      calc ev ψ (Γ t k0) ^ 2 < Real.sqrt (J₀ / 2) ^ 2 := pow_lt_pow_left₀ hsmall hp.le (by norm_num)
+      calc ev ψ (Γ t k0) ^ 2 < Real.sqrt (J₀ / 2) ^ 2 := pow_lt_pow_left₀ hsmall hp (by norm_num)
         _ = J₀ / 2 := Real.sq_sqrt (by positivity)
     simp only [subFam] at hJ
     linarith

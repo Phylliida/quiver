@@ -162,7 +162,7 @@ positive, and the vanishing positions of `Δ` are all below `c₀ / 2`, then the
 a replaced vanishing vector pivots on a vanishing vector, and the `ℤ`-span of the vanishing vectors is
 unchanged. -/
 lemma step_after_gap {Δ Δ' : Fin n → Vec n} (h : DStep S φ Δ Δ') {c₀ : ℝ}
-    (hpos : ∀ k, 0 < ev φ (Δ k)) (hcnt : cnt φ Δ' c₀ = cnt φ Δ c₀)
+    (hpos : ∀ k, 0 ≤ ev φ (Δ k)) (hcnt : cnt φ Δ' c₀ = cnt φ Δ c₀)
     (hhalf : ∀ k, ev φ (Δ k) < c₀ → ev φ (Δ k) < c₀ / 2) :
     Zset φ Δ' c₀ = Zset φ Δ c₀ ∧
       Submodule.span ℤ (Δ' '' (Zset φ Δ' c₀ : Set (Fin n))) =
@@ -260,7 +260,7 @@ lemma span_Zset_comp_perm (Δ : Fin n → Vec n) (ρ : Equiv.Perm (Fin n)) (c : 
 
 /-- **The span of the vanishing vectors is eventually constant**, and from then on the vanishing heights are
 exactly the `z` smallest ones (below `c₀ / 2`, all others `≥ c₀`) and tend to `0`. -/
-theorem run_span {Γ : ℕ → Fin n → Vec n} (hrun : IsRun S φ Γ) (hpos : ∀ t k, 0 < ev φ (Γ t k)) :
+theorem run_span {Γ : ℕ → Fin n → Vec n} (hrun : IsRun S φ Γ) (hpos : ∀ t k, 0 ≤ ev φ (Γ t k)) :
     ∃ (z : ℕ) (c₀ : ℝ) (T : ℕ), 0 < c₀ ∧
       (∀ t, T ≤ t → (Zset φ (Γ t) c₀).card = z ∧
         (∀ k, ev φ (Γ t k) < c₀ → ev φ (Γ t k) < c₀ / 2) ∧

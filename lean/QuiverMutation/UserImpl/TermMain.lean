@@ -6,7 +6,7 @@ import QuiverMutation.UserImpl.RulesGen
 * `linearIndependent_of_gram`: a family with unitriangular `χ`-Gram matrix (for unitriangular `U`) is
   `ℤ`-linearly independent (`det(colMat C)² = 1`).
 * `nonhalt_run`: if the program with the full rule set never returns, its families form an infinite descent run
-  (`InfRun.IsRun` for `U + Uᵀ`) of visited, linearly independent families with positive heights and
+  (`InfRun.IsRun` for `U + Uᵀ`) of visited, linearly independent families with nonnegative heights and
   `χ(γ, γ) = 1`, on which no rule ever fires. These are the hypotheses of `silent_no_vanishing` (WP6) and of the
   `Z = ∅` theorem (WP7).
 -/
@@ -39,11 +39,10 @@ lemma linearIndependent_of_gram {U : Mat n} (hU : IsUnitri U) {C : Fin n → Vec
   exact fun i => congrFun (eq_zero_of_mulVec_eq_zero hdet hv) i
 
 /-- **A program that never returns gives an infinite silent descent run.** -/
-theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n → ℝ} {mmax : ℕ}
-    (hgen : ∀ β, IsRealRoot (U + Uᵀ) β → ev ψ β ≠ 0)
+theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) {ψ : Fin n → ℝ} {mmax : ℕ}
     (hno : ∀ k, ∃ C, (loopBodyG U ψ none mmax (AllRules U ψ))^[k] (.run (initFamily ψ)) = .run C) :
     ∃ Γ : ℕ → Fin n → Vec n, IsRun (U + Uᵀ) ψ Γ ∧ (∀ t, Visited U ψ (Γ t)) ∧
-      (∀ t k, 0 < ev ψ (Γ t k)) ∧ (∀ t, LinearIndependent ℤ (Γ t)) ∧
+      (∀ t k, 0 ≤ ev ψ (Γ t k)) ∧ (∀ t, LinearIndependent ℤ (Γ t)) ∧
       (∀ t k, bil U (Γ t k) (Γ t k) = 1) ∧ (∀ t, ¬ AllRules U ψ (Γ t)) ∧
       (∀ t, ∃ ab, adjStep U ψ (Γ t) = some (ab, Γ (t + 1))) := by
   choose Γ hΓ using hno
@@ -73,9 +72,7 @@ theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n →
     have := adjStep_astep (hgram t) hr
     rw [hr2] at this
     exact this.exists_dstep
-  · have h0 := ((hvis t).heightInv k).1
-    have hne := hgen _ (isRealRoot_of_astep hU hn ((hvis t).reach hU).1 k)
-    exact lt_of_le_of_ne h0 (Ne.symm hne)
+  · exact ((hvis t).heightInv k).1
   · have := (hgram t).diag k
     simpa [QuiverMutation.AdjDescent.gram] using this
   · obtain ⟨-, r, hr, hr2⟩ := hstep t
@@ -83,14 +80,13 @@ theorem nonhalt_run {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n →
 
 /-- **Non-halting ⇒ the `Z = ∅` regime with Pair and Flip silent.** Combining `nonhalt_run` with WP6
 (`silent_no_vanishing`). With WP7 (no such run exists), the full program halts. -/
-theorem nonhalt_Zempty {U : Mat n} (hU : IsUnitri U) (hn : 2 ≤ n) {ψ : Fin n → ℝ} {mmax : ℕ}
-    (hgen : ∀ β, IsRealRoot (U + Uᵀ) β → ev ψ β ≠ 0)
+theorem nonhalt_Zempty {U : Mat n} (hU : IsUnitri U) {ψ : Fin n → ℝ} {mmax : ℕ}
     (hno : ∀ k, ∃ C, (loopBodyG U ψ none mmax (AllRules U ψ))^[k] (.run (initFamily ψ)) = .run C) :
     ∃ Γ : ℕ → Fin n → Vec n, IsRun (U + Uᵀ) ψ Γ ∧ (∀ t, Visited U ψ (Γ t)) ∧
-      (∀ t k, 0 < ev ψ (Γ t k)) ∧ (∃ c : ℝ, 0 < c ∧ ∃ T, ∀ t, T ≤ t → ∀ k, c ≤ ev ψ (Γ t k)) ∧
+      (∀ t k, 0 ≤ ev ψ (Γ t k)) ∧ (∃ c : ℝ, 0 < c ∧ ∃ T, ∀ t, T ≤ t → ∀ k, c ≤ ev ψ (Γ t k)) ∧
       (∀ t, ¬ PairFires U ψ (Γ t) ∧ ¬ FlipFires U ψ (Γ t)) ∧
       (∀ t, ∃ ab, adjStep U ψ (Γ t) = some (ab, Γ (t + 1))) := by
-  obtain ⟨Γ, hrun, hvis, hpos, hind, hdiag, hsil, hsucc⟩ := nonhalt_run hU hn hgen hno
+  obtain ⟨Γ, hrun, hvis, hpos, hind, hdiag, hsil, hsucc⟩ := nonhalt_run hU hno
   have hpre : ∀ t, ¬ JFires U ψ (Γ t) ∧ ¬ BFires U ψ (Γ t) ∧ ¬ PSFires U ψ (Γ t) := fun t =>
     ⟨fun h => hsil t (Or.inr (Or.inr (Or.inl h))), fun h => hsil t (Or.inr (Or.inr (Or.inr (Or.inl h)))),
       fun h => hsil t (Or.inr (Or.inr (Or.inr (Or.inr h))))⟩
