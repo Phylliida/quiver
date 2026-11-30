@@ -5,6 +5,15 @@
 
 ## Status
 
+> **Superseded (note added 2026-11-29).** The open regimes below were closed on 2026-11-28 by insight rounds 3, 5
+> and 6 (`PROVER-INSIGHTS.md`). With structural rules every run halts, with no cap, for every `n`, `U` and `V`.
+> * Minimal complete set: Pair + the quotient rule on height-sorted prefixes (with its `J ≤ 0` and `F < r`
+>   clauses) + Flip.
+> * Equivalent set: Pair + ICC + J + path shadow.
+> * See `docs/STOPPING-CONDITION.md` Part B.
+>
+> The text below is the pre-round-5 analysis.
+
 The question was whether `descend_adjacent` (user-impl/is_mutation_acyclic_adj.sage) always stops,
 first at the algebraic default `s = 2^{1/(2(n+1))}`, and later (orchestrator's refocus) at the order
 picked by SELECT.

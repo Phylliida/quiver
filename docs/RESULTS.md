@@ -115,8 +115,11 @@ macro-steps.
   - Its YES answers are always correct (`adj_yes_capped`).
   - The descent at the best class reaches the slice chamber (`adj_descent_correct`, `theoremB_at_adj`).
   - It decides correctly under the cap hypothesis `EntryBoundOK` (`is_mutation_acyclic_adj_capped_iff`).
-- **Halting with structural rules (paper).** With the pair, triple-signature, ICC/flip, J and path-shadow rules,
-  it halts on every known non-terminating mechanism. The only explicit bound is tower-type.
+- **Halting with structural rules (paper, insight rounds 3, 5, 6).** Every run halts on every input, with no cap.
+  - Minimal complete set: Pair + the quotient rule on prefixes (with its `J ≤ 0`, `F < r` clauses) + Flip.
+  - Equivalent set: Pair + ICC + J + path shadow.
+  - The rules never change an answer of a halting run.
+  - The only explicit step bound is tower-type.
 - **Loop rules in practice.** Tri stops the Markov-type loops at step 0. The six certified infinite runs (ranks
   5–10) stop within 13 steps, and the 129 loop suspects within 25. The rules never fire on the 317 YES runs tested.
 - **Rule soundness by dependency** (`docs/adjacent-descent/LOOP-RULES-LEAN-SCOPE.md`).

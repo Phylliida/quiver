@@ -958,3 +958,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   < 3K; then enlarge: one affine fold brings any outside y to h ≤ 2 (blocked, Cauchy–Schwarz), then D(r+2) moves.
   Correct. Combined with R23.4: inside obstruction of next affine block removed; open = accumulation of outside
   discrepancies + g-oblivious strategy.
+- User asks: is 'adjacent descent always terminates (with NO stopping rules)' Lean-formalized? Checking TERMINATION-PROOF.md + Lean coverage.
+- User says rule-based termination was proved on paper with prover. Searching docs/insights.
+- CORRECTION: rule-based halting WAS proved on paper (insight rounds 3,5,6; STOPPING-CONDITION Part B). Fixed stale TERMINATION-PROOF.md status + RESULTS.md. Next: scope Lean formalization (Flip, quotient rule soundness via shadow, infinite-run structure T-Thm 5.1, Z=∅ via Pair+Flip, Z≠∅ via quotient).
