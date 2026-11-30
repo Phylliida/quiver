@@ -1,0 +1,40 @@
+# journal-S-blueprint
+- 2026-11-29T23:53:37-08:00 start: reading NOTE.md and listing size-reduction dir
+- 2026-11-29T23:53:40-08:00 reading NOTE.md, markers.py, PerProgram.lean, Instance.lean
+- 2026-11-29T23:53:46-08:00 reading MainComp.lean, PairMove.lean, Core.lean
+- 2026-11-29T23:53:58-08:00 reading Gadget.lean
+- 2026-11-29T23:54:33-08:00 reading Unfreeze.lean, QuiverReduction.lean (Q5/Q6)
+- 2026-11-29T23:55:39-08:00 line counts; reading InstanceIff, Main, Frame headers
+- 2026-11-29T23:55:44-08:00 reading Words.lean, Frame.lean decls
+- 2026-11-29T23:55:52-08:00 reading Membership.lean header + paper §2
+- 2026-11-29T23:56:57-08:00 reading WordProblem HNN.lean, Tower.lean, Presentation.lean headers
+- 2026-11-29T23:59:24-08:00 reading ModMachine.lean, Simulate.lean, Defs.lean
+- 2026-11-30T00:01:38-08:00 reading Export.lean
+- 2026-11-30T00:01:47-08:00 reading Group2Quiver, Universal, Defs (UnivTable)
+- 2026-11-30T00:02:21-08:00 searching for K215 table outside forbidden dirs
+- 2026-11-30T00:02:27-08:00 checking K215Codes.lean for machine table
+- 2026-11-30T00:02:56-08:00 reading Defs.lean (IsTrivial, evalW), Presentation tail (isTrivial_commWord)
+- 2026-11-30T00:03:05-08:00 probe 1: Mathlib API names (HNN of_injective, Coprod, viaFintypeEmbedding, FreeGroup.map)
+- 2026-11-30T00:03:43-08:00 probe 2: (B) freeness of the associated subgroups via BaseGroup.G
+- 2026-11-30T00:04:00-08:00 probe 2b: fix ext usage
+- 2026-11-30T00:04:19-08:00 probe 2c: Coprod lemma names
+- 2026-11-30T00:06:52-08:00 checking role of pad generators (Membership/PingPong)
+- 2026-11-30T00:07:14-08:00 checking lakefile + root import file
+- 2026-11-30T00:07:27-08:00 grepping GMat/RowOrbit/Frame signatures
+- 2026-11-30T00:08:01-08:00 writing check_A.py: end-to-end numeric check of slim-gadget (<=) direction
+- 2026-11-30T00:13:33-08:00 rewriting check_A.py with sparse in-place mutation
+- 2026-11-30T00:18:26-08:00 instrumenting check_A.py (entry sizes)
+- 2026-11-30T00:18:58-08:00 writing check_C.py: std TM -> modular machine simulation check
+- 2026-11-30T00:19:29-08:00 checking Tang/Computability.lean structure; free-group check of w_i
+- 2026-11-30T00:20:14-08:00 writing sizes.py: exact size table for all (A)/(B)/(C) combinations
+- 2026-11-30T00:20:59-08:00 reading unfreeze_forward signature
+- 2026-11-30T00:21:14-08:00 read-only grep of ZFMachine.lean for its interface (stdToTM0/StdEntry usage)
+- 2026-11-30T00:21:43-08:00 sizes.py: K215 as committed (216 states incl. halt label), add K211 (212)
+- 2026-11-30T00:21:54-08:00 check_B.py: free-group reduction of the HNN words w_i
+- 2026-11-30T00:22:18-08:00 probe 3: marker-marker invariance under pair moves + slim index types (Lean)
+- 2026-11-30T00:22:41-08:00 probe 3b: fix case split
+- 2026-11-30T00:23:05-08:00 probe 4: generic Q6 defs, M7 = M7G rfl check
+- 2026-11-30T00:23:27-08:00 probe 4b: add DecidableEq α
+- 2026-11-30T00:26:44-08:00 all probes compile (Probe2 B-freeness, Probe3 mm_pairMove+slim types, Probe4 M7=M7G); numerics pass (check_A 120/120, check_C BB2/3/4+Antihydra, check_B). K215 committed = 216 states (zfTable215_N verified). Now writing BLUEPRINT-S.md
+- 2026-11-30T00:30:44-08:00 blueprint written; fixing small errors (orders of magnitude, milestone count, stD clash note)
+- 2026-11-30T00:30:50-08:00 DONE: BLUEPRINT-S.md complete; reporting back
