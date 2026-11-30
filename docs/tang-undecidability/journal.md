@@ -100,3 +100,15 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
 - 2026-11-29: Q blueprint agent died of an API safeguard error (reasoning_extraction) just before writing; journal had
   all decisions -> resumed it via SendMessage. Launched N5 milestone agent (HNN.lean + Tower.lean) in the other slot.
   Serial order for Track N (one slot per track once Q milestones start): N5 → N2 → N4 → N6 → N7 → N1 → N3 → N8.
+- 2026-11-29: user pointed to ~/math/priorgroupforms/ (their earlier Britton's lemma + related formalization). Inventorying for Track N reuse (N5 running).
+- 2026-11-29: ~/math/priorgroupforms inventory: NOT Lean/Mathlib — Bend (Britton), Verus (Z3) and Tactus (Verus → Lean
+  backend) group/computability crates. Tactus-group-theory AGENDA: Britton verified; Aanderaa–Cohen Theorem 1
+  ([k,t(α,β)]=1 ⟺ (α,β)∈H₀(M)) machine-checked ("LAYER 1 COMPLETE"); Higman layer in progress (goal: explicit ZFC group).
+  Code not importable (own word/group model, different toolchain; Mathlib already has Britton). Useful: A–C original
+  paper (copied to docs/papers/aanderaa-cohen-1980-modular-machines), Miller CGT notes, Cohen's book (path in README);
+  their docs = fallback design reference for N4/N6 (T-freeness + faithfulness were their expensive parts:
+  docs/t-freeness-scope.md, e2c-property-ii-design.md, e2d-tower-peel-plan.md, aanderaa-cohen-construction.md).
+  Our blueprint makes T-freeness free (semidirect model) and faithfulness = one-letter good lemma + retraction.
+  A–C §1 cross-check: matches BLUEPRINT-N §2.3; A–C assume blank-tape halting via ref [18]; our virgin/blank digits
+  replace that citation. Mention the A–C PDF in N3/N6 prompts.
+- 2026-11-29: N5 reported done (HNN.lean 178, Tower.lean 225). Reviewing: grep sorry/axiom, rebuild, axioms, statements.

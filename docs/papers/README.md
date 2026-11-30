@@ -42,3 +42,8 @@ Added for the Tang undecidability formalization (`docs/tang-undecidability/`, 20
 | `simpson-2005-slick-word-problem` | S. G. Simpson, *A slick proof of the unsolvability of the word problem for finitely presented groups* (seminar notes, 2005; Aanderaa–Cohen modular machines) (`paper.pdf`, `paper.txt`) | Novikov–Boone (Track N, `BLUEPRINT-N.md`) |
 
 Not fetched: Stillwell, Bull. AMS 6 (1982) 33–56 (ams.org bot check); Aanderaa–Cohen, *Modular machines I, II*, Word Problems II (1980) (not online).
+| `aanderaa-cohen-1980-modular-machines` | S. Aanderaa, D. E. Cohen, *Modular machines, the word problem for finitely presented groups and Collins' theorem*, Word Problems II (1980) 1–16 (`paper.pdf`, `paper.txt`; copied from the user's `~/math/priorgroupforms/tactus-group-theory/`) | primary source for Track N: §1 TM → modular machine (two pairs per configuration, two quadruples per quintuple; halting on a blank tape is assumed via their ref. [18]), §2 Theorem A |
+| `miller-cgt-notes` | C. F. Miller III, *Combinatorial group theory* (lecture notes) (`paper.pdf`, `paper.txt`; copied from `~/math/priorgroupforms/verus-group-theory/CGTMiller.pdf`) | HNN extensions, Britton's lemma, background |
+
+Also on disk (not copied, 22 MB): D. E. Cohen, *Combinatorial Group Theory: A Topological Approach*,
+`~/math/priorgroupforms/tactus-group-theory/Combinatorial Group Theory_ A Topological Approach.pdf`.
