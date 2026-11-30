@@ -1091,3 +1091,90 @@ common gallery would require height increases.
   interval costs `O((r+1)^{14}·log(1 + r2^{r−1}a_j))`. For a blocked reduction this is paid by the repair credit
   `log(1 + a_j)`.
 * **Unpaid:** the omitted-node intervals (plays on proper subsets, with no blocking node of their own).
+
+---
+
+# Round 23 (2026-11-29): `prover-logs/prover-logs-22.txt` (Fable 5.2 on DESCENT v7.1; four answers, all checked)
+
+## R23.1 Spherical descent sets and longest-element advances
+* **Spherical descent sets.** At a chamber `g`, `D(g) = {i : φ(ge_i) < 0}` is spherical. Every positive root of
+  `Δ_{D(g)}` maps to a target-negative root, and there are only finitely many of those (`ℓ(g⁻¹w)` of them).
+* **Advance.** Advance by the longest element `w_D`. On the positions in `D`, the new walls `gw_De_i = −ge_{i*}` are
+  already present.
+* **Outside positions.** For `j ∉ D`, `gw_De_j` is the antidominant point of the orbit of `ge_j` on
+  `S = {−ge_i : i ∈ D}`. So folding gives the exact new wall unless the fold is blocked.
+
+## R23.2 Negative outside wall lemma
+* **Statement.** At a virtual chamber `g`, let a reduced gallery toward the target next take `L` steps inside a
+  connected affine `I` of rank `r`. Let `j ∉ I` be adjacent to `I` with `φ(ge_j) < 0`. Then `L ≤ 8(r−1)²`.
+* **Proof.**
+  * Two standard-positive, target-negative roots have pairing `≥ −1`; otherwise their dihedral subsystem would
+    give infinitely many inversions.
+  * So every crossed root has `c_a ∈ {0, 1}` at a neighbour `a` of `j`.
+  * Modulo `ℤδ` there are `≤ 4(r−1)²` norm-two classes (ADE count), with `≤ 2` lifts each.
+* **Blocked folds.** A blocked outside fold on `D` makes the new wall `gw_De_j` target-negative: continue the fold
+  virtually, and heights keep falling. So discrepancies arise only in the last `8(r−1)²` crossings of an
+  interacting affine block (a boundary layer).
+
+## R23.3 Delayed-return lemma
+* **Transfers.** A transfer `k → l` is a weight update `b_l += ≥ b_k`.
+* **Statement.** For each selected reduction `E` of `i`, take a node `j` and a time-ordered transfer path from `j`
+  back to `i`. If, for each `i`, these intervals overlap at most `d` times, then
+  `Σ log₂(1 + a_j(E)) ≤ nd(log₂n + (n+1)X)`.
+* **Proof.** `b_i` gains `≥ a_j(E)·b_i^{start}`. And `F2^Ψ` is nonincreasing, so `b_i ≤ n2^{(n+1)X}`.
+* **Corollary.** Use the busiest node `j(E)` and (C10)'s localized count. Reductions whose busiest nodes return
+  with polynomial overlap cost `poly(n)(X+1)` in total, node-omitting intervals included.
+* **Reduction of the problem.** Failure of a return gives at most `n−1` stretches with a fixed one-way cut. The
+  `X²` is reduced to expensive traffic without timely causal feedback across one-way cuts.
+
+## R23.4 One-move repair before a long affine block
+* **Setting.** After a longest-element advance on `D`, a single discrepancy sits at `j ∉ D`. The next
+  `L > 16n²+2` crossings use a connected affine `J ∋ j`.
+* **Statement.** At most one admissible move yields `|J|` state vectors in `gΦ_J` generating `gW_Jg⁻¹`. These are
+  the exact walls if `D ∩ J = ∅`.
+* **Key bound (1).** If a standard-positive, `λ`-negative root `ξ ∉ Φ_J` has an outside node adjacent to `J` in its
+  support, then `L ≤ dp(ξ) + 8(|J|−1)²`. Fold `ξ` on `J`; `⟨ζ, δ_J⟩ < 0`; there are at most `ℓ(v)` exceptional
+  crossed roots, and the rest have `α′_a ≤ 1`.
+* **Consequence.** The first forbidden image `η = s_dβ` lies in `Φ_J`.
+* **Repair.**
+  * If `p = 1`, reflect `ge_d` at `gβ`, which gives `−gη`.
+  * If `p ≥ 2`, reflect `gβ` at `ge_d` with the sign flip. This is admissible because `ξ = e_d + pη` is
+    target-positive by (1), and `β + η = (p − 2/p)e_d + (2/p)ξ`.
+* **Generation.** `θ ∈ W_{D∩J}e_j`, because a virtual fold cannot leave `J`.
+* **Open.** A generating set that is not obtuse (one wall replaced by `±ue_j`, with `u ∈ W_{D∩J}` and
+  `ℓ(u) ≤ 4n²`) must be processed at additive polynomial cost over an affine block. Global assembly is also open.
+  The strategy must not use `g`. Note that in a synchronized state, the pairing signs determine `D(g)` up to
+  complement on each component.
+
+## R23.5 Affine normalization lemma (checked; fifth answer in logs-22)
+* **Statement.** Let `J` be connected affine of rank `r`. Suppose `r` target-positive state vectors form a lattice
+  basis of `ℤ^J` and generate `W_J` by reflections. Then they normalize to the target simple system of `Φ_J` in
+  `≤ 10⁶(r+1)^{12}` macro-steps, using only these positions. The count does not depend on translation length or
+  height.
+* **Balanced height.** `h` is `1/D` on the target affine simple roots, with `D = Σ` marks `≤ 6r`. It has the same
+  signs as `φ` on `Φ_J`, so pair orderings, compression tests and legality agree.
+* **Grading.**
+  * Choose `h₀` with `h₀(δ) = 1` and `|h₀(γ_i)| ≤ 1` on the start (via `δ = Σ b_iγ_i`).
+  * `f = h − h₀` descends to the finite quotient.
+  * Grade 1 means the finite simple roots with `f > T = 3^{K+2}`, where `K = 100(r+1)⁶`.
+  * While `|h₀| < T`: positive roots have grade `≥ 0`, and zero-grade roots have `h ≤ (C+1)T`, where `C = 4r²`.
+* **Finding an affine subset.** Let `Z` be the set of zero-grade positions.
+  * **Independent projections.** Run rounds: make `Z` obtuse, fold the positive-grade vectors on `Z` (no blocking,
+    since grade is preserved), then take a positive pair.
+    * At pairing 1, the grade sum drops.
+    * At pairing 2, `y − x = δ` (lattice basis), and compression gives an affine pair.
+    * The step count is `< K`, so `|h₀|` stays `< T`.
+  * **Dependent projections.** Run ACCEL-R on `Z`, with log height ratio `< 3K`. The reductions are PSD, with cost
+    `≤ C + r`. The final Gram matrix is singular, so it contains an affine component.
+* **Enlarging.**
+  * For an affine `S`, the null root is exactly `δ`, so `h(σ) ≤ 1`.
+  * A nonorthogonal outside `y` exists.
+  * One affine macro-firing ends blocked, because the pairings with `S` are not all zero and their weighted sum
+    `⟨y,δ⟩` is 0. So `h(y) ≤ ⟨y,σ⟩h(σ) ≤ 2`.
+  * Then `≤ D(r+2)` moves make `S ∪ {y}` obtuse. Repeat.
+* **Consequence (with R23.4).** After a single discrepancy, the next affine block's target simple system is
+  recovered at polynomial cost.
+* **Still open.**
+  * the accumulation of outside discrepancies;
+  * a strategy that does not use the virtual chamber `g`;
+  * the stretches without causal feedback in R23.3.

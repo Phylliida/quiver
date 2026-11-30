@@ -938,3 +938,23 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - L2a done: SecSlope.lean (secQ_upper, secFrame_gram_companion, secFrame_projClass, secQ_ratY). Next L2c window arithmetic.
 - L2 done (SecRefl, SecSlope, SlopeRefRot: slopeRef_refl_initial), committed. Remaining: L2d (secQ R 1_S = rotations at sources in slope order) + L3 (CK-free canonical statement via relSeed).
 - L2d done: reflect_sorted, slopeRef_refl_rotations (slope refs in one reflection class = rotation iterates). Committing. Remaining for paper-level statement: CK (not in Lean).
+- User: prover-logs-22 available (likely Fable 5.2 on DESCENT v7.1). Reading.
+- logs-22 (Fable 5.2 on v7.1): 4 answers, all checked correct. (R23.1) D(g) = {i: φ(ge_i)<0} is spherical; advance by
+  w_{D(g)}; internal positions free, outside fold on S={-ge_i} gives exact g w_D e_j unless blocked. (R23.2) Negative
+  outside wall lemma: j∉I attached to connected affine I with φ(ge_j)<0 ⇒ ≤ 8(r−1)² crossings of I remain
+  (pairing ≥ −1 for two target-negative positive roots; c_a∈{0,1}; ADE count mod δ). Blocked fold ⇒ new wall
+  negative ⇒ discrepancies only in boundary layers. (R23.3) Delayed-return lemma: Σ log(1+a_j(E)) ≤ nd(log n +
+  (n+1)X) when busiest nodes have time-ordered transfer paths back with overlap d; X² reduced to traffic without
+  timely causal feedback across one-way cuts. (R23.4) One-move repair: single discrepancy entering next long
+  affine block J (L > 16n²+2) fixed by ≤ 1 admissible move restoring generators of W_J (exact walls if D∩J=∅).
+  Open: processing a generating (non-obtuse) set over an affine block; global assembly; strategy must not know g.
+- logs-22 updated by user (more results); reading lines 247+.
+- logs-22 5th answer checked: (R23.5) Affine normalization lemma: r target-positive state vectors forming a lattice
+  basis of Z^J (J connected affine) and generating W_J normalize to the target affine simple system in
+  ≤ 10^6(r+1)^12 macro-steps, independent of translation length. Balanced height (1/D on target affine simples,
+  same signs on Φ_J ⇒ same admissibility); auxiliary h_0 with h_0(δ)=1, |h_0(γ_i)|≤1; grade from large finite
+  simple roots of f=h−h_0 (threshold T=3^{K+2}); zero-grade set Z: independent projections ⇒ finite rounds with
+  grade-sum decrease, pairing-2 compression gives affine pair with sum δ; dependent ⇒ ACCEL-R with log ratio
+  < 3K; then enlarge: one affine fold brings any outside y to h ≤ 2 (blocked, Cauchy–Schwarz), then D(r+2) moves.
+  Correct. Combined with R23.4: inside obstruction of next affine block removed; open = accumulation of outside
+  discrepancies + g-oblivious strategy.

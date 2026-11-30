@@ -329,7 +329,7 @@ pair and reflect its taller vector in its shorter one, keeping the result in `P`
   bound follows from one statement:** for some strategy, the number of macro-steps between consecutive strict
   decreases of `Σ_i md` is bounded by a polynomial in `n`.
 
-## 4c. Chamber-level and sweep tools (all proved)
+## 4c. Chamber-level, sweep and transfer tools (all proved)
 
 Notation for this section:
 * For `I ⊆ {1,…,n}`, `W_I = ⟨s_i : i ∈ I⟩` is a standard parabolic subgroup and `A_I` the principal submatrix.
@@ -452,6 +452,63 @@ Notation for this section:
     macro-steps. So the macro-steps inside the central interval number
     `O((r+1)^{14}·log(1 + r2^{r−1}a_j))`, with no `X`.
   * **Limitation:** the omitted-node intervals are not paid by this.
+* **[proved] (C11) Spherical descent sets and longest-element advances.**
+  * **Hypotheses:** `g ∈ W`, and `D(g) = {i : φ(ge_i) < 0}`.
+  * **Conclusion:** `W_{D(g)}` is finite. Let `w_D` be its longest element.
+    * The new walls `gw_De_i` (`i ∈ D`) are, up to sign and order, the old walls `ge_i` (`i ∈ D`).
+    * For `j ∉ D`, `gw_De_j` is the antidominant point on `S = {−ge_i : i ∈ D}` of the `W_S`-orbit of `ge_j`. So
+      folding `ge_j` on `S` produces `gw_De_j` unless it blocks.
+    * If it blocks, then `φ(gw_De_j) < 0`. Continuing the fold virtually only lowers the height.
+  * **Proof:** positive roots of `Δ_{D(g)}` map to target-negative roots, and there are only `ℓ(g⁻¹w)` of those.
+* **[proved] (C12) Negative outside wall lemma.**
+  * **Hypotheses:** `g ∈ W`, and a reduced gallery from `g` toward the target next takes `L` steps with indices in a
+    connected affine `I` of rank `r`. `j ∉ I` is adjacent to `I`, with `φ(ge_j) < 0`.
+  * **Conclusion:** `L ≤ 8(r−1)²`. More generally (bound (1)): if a standard-positive root `ξ ∉ Φ_I` with
+    `φ(gξ) < 0` has in its support a node outside `I` adjacent to `I`, then `L ≤ dp(ξ) + 8(r−1)²`. Here
+    `dp(ξ)` is the ordinary depth in `g`-coordinates.
+  * **Proof:**
+    * Two standard-positive roots that are both target-negative have pairing `≥ −1`; otherwise their dihedral
+      subsystem gives infinitely many inversions.
+    * So every crossed root `α` has `α′_a ≤ 1` at a node `a` (fold `ξ` on `I`).
+    * Modulo `ℤδ` there are `≤ 4(r−1)²` norm-two classes, with `≤ 2` lifts each.
+* **[proved] (C13) Delayed-return lemma.**
+  * **Hypotheses:**
+    * The weights `b` are those of the weighted potential of §4. A transfer `k → l` is an update adding `≥ b_k` to
+      `b_l`; firing position `k` at position `l` is one.
+    * For each selected reduction `E` of position `i`, a node `j` with `a_j(E) > 0` (the total fired at `j`) has a
+      time-ordered transfer path from `j` back to `i` after `E`.
+    * The intervals from the start of `E` to the end of its path overlap at most `d` times for each fixed `i`.
+  * **Conclusion:** `Σ_E log₂(1 + a_j(E)) ≤ nd(log₂n + (n+1)X)`. With `j` the busiest node and the localized count
+    of (C10), these reductions cost `poly(n)·d·(X+1)` macro-steps in total.
+  * **Proof:** `b_i` grows by a factor `≥ 1 + a_j(E)` over the interval. `F·2^Ψ` is nonincreasing, so
+    `b_i ≤ n2^{(n+1)X}`.
+  * **When no return exists:** the interval splits into `≤ n−1` stretches, each with a fixed cut separating `j` from
+    `i`, across which no transfer goes from `j`'s side to `i`'s side.
+* **[proved] (C14) One-move installation before a long affine block.**
+  * **Hypotheses:**
+    * `g` is the chamber after a longest-element advance on `D`.
+    * Every position except `j ∉ D` holds the target-positive representative of its wall at `g`, and `j` holds the
+      root `gβ` at which its fold on `D` blocked, with blocker `ge_d`.
+    * The next `L > 16n² + 2` gallery steps use a connected affine `J ∋ j`.
+  * **Conclusion:** at most one admissible move yields `|J|` state vectors in `gΦ_J` whose reflections generate
+    `gW_Jg⁻¹`. If `D ∩ J = ∅`, they are exactly the target-positive walls `ge_k`, `k ∈ J`.
+  * **Proof:**
+    * `η = s_dβ ∈ Φ_J`, by (C12)(1) with `dp(η) ≤ ℓ(w_D) + 1`.
+    * If `p = ⟨β,e_d⟩ = 1`, reflect `ge_d` at `gβ`. If `p ≥ 2`, flip `gβ` at `ge_d`. This is admissible because
+      `ξ = e_d + pη` is target-positive by (C12)(1), and `β + η = (p − 2/p)e_d + (2/p)ξ`.
+    * Generation: `θ ∈ W_{D∩J}e_j`, since a virtual fold cannot leave `J`.
+* **[proved] (C15) Affine normalization.**
+  * **Hypotheses:** `J` is connected affine of rank `r` (in chamber coordinates). `r` target-positive state vectors
+    form a lattice basis of `ℤ^J` and generate `W_J` by reflections.
+  * **Conclusion:** using only these positions, they reach the target simple system of `Φ_J` in `≤ 10⁶(r+1)^{12}`
+    macro-steps, independently of heights and translation lengths.
+  * **Proof:**
+    * Use the balanced height (`1/D` on the target affine simple roots; the same signs as `φ` on `Φ_J`).
+    * Grade by the large finite simple roots of `h − h₀`, where `h₀(δ) = 1` and `|h₀| ≤ 1` on the start.
+    * Find an affine obtuse subset: either by grade-decreasing rounds (pairing 2 gives `y − x = δ`, then compress),
+      or by ACCEL-R on the zero-grade set, which has polynomial log-height.
+    * Enlarge it: one affine macro-firing brings any nonorthogonal outside vector to height `≤ 2` (it must end
+      blocked), then make the set obtuse in `≤ D(r+2)` moves.
 * **[proved] (C7) Cone picture.**
   * **Hypotheses:** `Γ` is a state, `K(Γ) = ℝ_{≥0}Γ`, and `K(Γ)^* = {f : f(γ) ≥ 0 ∀γ ∈ Γ}` in the dual.
     `D_φ = {f : f(π) > 0 ∀π ∈ Π_φ}` is the dual chamber of `φ`.
@@ -486,6 +543,9 @@ Notation for this section:
    (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, and the example above shows that no reduction can
    be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, such as
    the weights of `𝓛` or the coordinates of `Q`, neither of which resets between episodes.
+   * **By (C13),** reductions whose busiest nodes have timely transfer paths back to the moving position are paid
+     for. The unpaid case is repeated expensive traffic across a fixed one-way cut of transfers, without causal
+     feedback.
    * **By (C10),** the middle of a blocked reduction costs `O(poly(r)·log(1 + a_j))` for the blocking node `j`,
      and the repair credit pays for that. What remains unpaid are the at most `2r` node-omitting intervals.
      These are plays on proper subsets of `S`, and they have no blocking node of their own.
@@ -510,6 +570,18 @@ Notation for this section:
      the roots `{ge_j : j ∈ I_a}`. An affine macro-firing needs its firing roots to be state vectors, and the
      factorization does not provide them. Iterating (C6) handles the first block but pays ordinary gallery
      distance for the remaining suffix.
+   * **Gallery-following with discrepancies (route of (C11)–(C15)).** Follow a virtual reduced gallery by
+     longest-element advances on the spherical descent sets.
+     * Unblocked outside positions transfer exactly.
+     * Blocked ones become discrepancies. By (C12) they arise only in the last `8(r−1)²` steps of an interacting
+       affine block.
+     * By (C14) and (C15), a single discrepancy entering a long affine block costs polynomially many macro-steps to
+       recover that block's target simple system.
+     * **Still open on this route:**
+       * how many outside discrepancies can accumulate across blocks, given that installation may spend an outside
+         node;
+       * a strategy that does not use the virtual chamber `g`, which the algorithm does not know. In a synchronized
+         state the pairing signs determine `D(g)` up to complement on each component.
    * **Literal gallery-following fails.** Following a gallery with signed simple systems needs height increases.
      If `ge_i, ge_j` are both target-negative with `a_ij < 0`, crossing the `i`-wall turns the positive
      representative `−ge_j` into `−ge_j + |a_ij|(−ge_i)`, which is taller.
