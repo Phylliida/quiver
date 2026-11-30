@@ -19,7 +19,7 @@ acceleration machinery:
 3. **Coxeter windows.** The number of shifts until signs stabilize. This only matters for frame-type tests and is
    avoided below.
 
-## 2. A two-test criterion at one order [mine; proof sketch from existing pieces; needs checking]
+## 2. A two-test criterion at one order [PROVED in Lean: `Frames/TwoTest.lean`, `two_test_iff_U` (commit dd475a9)]
 
 **Claim.** For connected B of wild type, B is mutation-acyclic ⟺ there is an order σ such that, with U = U(B,σ) and
 λ₊ the left ρ-eigenvector of c_U:
@@ -74,8 +74,9 @@ question is whether simple macros keep a polynomial count.
 
 ## 4. Proposed phases
 
-1. **Write up and formalize the two-test criterion.** Mostly existing Lean: `theoremA_core`, the Perron limits
-   (`prop_window` pieces) and `select_exists_lambda_cls`.
+1. **DONE: the two-test criterion is in Lean** (`two_test_sound`, `two_test_complete`, `two_test_iff_U`, `sign_test_from_U`,
+   `two_test_complete_U`, which puts σ in Λ(B) and passes the λ₊ test for every left ρ-eigenvector). Standard axioms only;
+   the closure check passes with `--strict`.
 2. **Experiments.** Implement ψ-descent at O⁺ with (a), then (a)+(b). Measure macro counts against bit size on:
    * the `U_k` family;
    * deep mutations of random wild acyclic quivers (large entries);

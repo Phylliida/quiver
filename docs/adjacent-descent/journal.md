@@ -1171,3 +1171,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - 2026-11-30 (Fable 5.2 descent run, overnight): v9d-without-J⁺ strategy (computable), matching closure, global firing, lemma PE, SA shown false (E6, dynamic (v) harmless), K-v reduction; open K-v/LR/BK/(i)/labelled structure. See prover-runs/STATUS-2026-11-30-morning.md.
 - USER: go. Starting experiment helper (accelerated braid descent) + Lean helper a7d68ae6 (two-test criterion).
 - Spawned experiment helper af563a20 (accelerated braid descent, REPORT in simple-poly/); sent TwoTest.lean task to a7d68ae6. Waiting.
+- Lean helper DONE TwoTest.lean (dd475a9): two_test_sound/complete/iff/iff_U, sign_test_from_U, two_test_complete_U. Verifying.
+- VERIFIED TwoTest: std axioms, no sorry, closure strict OK. Plan doc updated.
