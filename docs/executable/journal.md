@@ -20,3 +20,8 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
   F2 1772, Z/2 3380, Z² 5500, S3 & Z/2×Z/2 19100 (N = 16 mT² + O(mT), mT ≈ (2k+4)(m+1)). Timing (scratch-coord/Timing.lean):
   interpreter ~10 s per row for N = 1160 (each entry recomputes global constants); rows have 23–25 nonzeros (sparse).
   => need memoised fast evaluator proved equal to quiverOf + compiled exe + sparse output.
+- 2026-11-29: user chose "Full plan E0–E7 + tool" (approves E6 edits to committed files: Universal.lean, WordProblem/Main.lean,
+  Tang/Main.lean; statements unchanged). Former-N agent retired (context ~800k). Slot A: fresh E1 agent launched (TPLib.lean).
+  Slot B (after item-2 blueprint finishes): E0 → group→quiver tool (memoised evaluator = quiverOf, lake exe, sparse output)
+  → E2 → E4 → E5 → E7. Then slot A: E3 → E6. Item-2 milestones after/interleaved.
+- 2026-11-29: E1 reviewed (TPLib.lean 761; codes much smaller than estimated: pairC 99, unpairC 92, sqrtC 38 nodes; fix_eval_machine for E3; build clean) and committed. Next slot A: E2 via the E1 agent (then E3).
