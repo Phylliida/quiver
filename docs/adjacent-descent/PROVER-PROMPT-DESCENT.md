@@ -36,6 +36,7 @@ played. The known strategy (§4) has a proved bound of order `n¹³X²`, while t
   * positive semidefinite `A`;
   * target chambers inside, or within ordinary gallery distance `poly(n)(X+1)` of, a proper standard parabolic
     subgroup (§4c, (C5)–(C6));
+  * chamber changes `w = uv` with disjoint supports, when the strategy is given the supports (§4c, (C9));
   * the impossibility of charging each reduction to its own drop in `Ψ`.
 * Chamber-level statements alone (block decompositions of the chamber change `w`, as in §4c) are also not
   wanted. §4c already contains the strongest one known; what is missing is the transfer to state macro-steps.
@@ -421,6 +422,36 @@ Notation for this section:
   * **Limitation:** the case `I = {i}` (one moving root, no reverse firings) needs no hypothesis on `I`. A
     general repair, such as a reverse firing from an isolated top position, need not satisfy the witness
     hypotheses.
+* **[proved] (C9) Disjoint-factor transfer.**
+  * **Hypotheses:**
+    * `w = uv` with `u ∈ W_I`, `v ∈ W_J`, `I ∩ J = ∅` (edges between `I` and `J` allowed), `r = |I|`, `s = |J|`.
+    * The restricted problems on `I` (functional `φ`) and on `J` (functional `φ∘u`) are normalized in `M_I` and
+      `M_J` macro-steps.
+    * The strategy is given `I` and `J`, but no words for `u, v`.
+  * **Conclusion:** cost `≤ M_I + M_J + (n−r)U_r(X) + (n−s)U_s(X) + n((n+1)³ + 2)`. If `A_I` and `A_J` are
+    positive semidefinite, the cost is `≤ 40n⁴(X+1)`.
+  * **Proof:**
+    * In `u`-coordinates, a target-negative root of `W_Ie_j` is exactly `e_j`. So after normalizing `I` and
+      reducing each outside position once, every blocked position is `s_ie_j` and every negative one is `−e_j`.
+    * The set `N` of these `j` gives a finite `W_N`, since `Δ_N^+` lies in the inversion set.
+    * On `K = J^c ∪ N`, the target signs are those of the longest element `t` of `W_N`. Largest-decrease single
+      moves on `K` reach `t{e_k}` in `≤ |K|(ℓ(t)+2)` moves.
+    * The state on `J` is then the signed simple start of the `J`-problem. Normalize it, then reduce each `te_i`
+      (`i ∉ J`) once, unblocked.
+* **[proved] (C10) Trimming lemma and localized count.**
+  * **Hypotheses:** `S` is a connected obtuse set of state vectors, `|S| = r ≥ 2`. `w` is any legal word of
+    ordinary firings on `S`, `j ∈ S`, and `a_j` is the total value fired at `j`.
+  * **Conclusion:** `w` splits into at most `2r` intervals each omitting some node of `S`, at most `2r` single
+    firings, and one central interval in which the total value fired at all nodes is `≤ r2^{r−1}a_j`.
+  * **Proof:** between consecutive firings of `k` with values `u, v`, the identity
+    `Σ_{ℓ≠k}(−⟨σ_k,σ_ℓ⟩)·(value fired at ℓ in between) = u + v` holds exactly. Trim along a spanning tree rooted
+    at `j`.
+  * **Localized count:** consider the phase strategy (grow a PSD support `D`, exhaust it with firings and affine
+    macro-firings, and close the phase at the first firing that breaks PSD). In any interval with total traffic
+    `M`, each witness is charged at most `1 + 2log_{232/231}(1 + 231M)` times, and a phase costs `≤ 2(r+1)⁴`
+    macro-steps. So the macro-steps inside the central interval number
+    `O((r+1)^{14}·log(1 + r2^{r−1}a_j))`, with no `X`.
+  * **Limitation:** the omitted-node intervals are not paid by this.
 * **[proved] (C7) Cone picture.**
   * **Hypotheses:** `Γ` is a state, `K(Γ) = ℝ_{≥0}Γ`, and `K(Γ)^* = {f : f(γ) ≥ 0 ∀γ ∈ Γ}` in the dual.
     `D_φ = {f : f(π) > 0 ∀π ∈ Π_φ}` is the dual chamber of `φ`.
@@ -455,6 +486,9 @@ Notation for this section:
    (`U_r(X) = Θ(X)`). Each reduction is bounded on its own, and the example above shows that no reduction can
    be paid for by its own drop in `Ψ`. A linear bound must charge reductions to credit built up earlier, such as
    the weights of `𝓛` or the coordinates of `Q`, neither of which resets between episodes.
+   * **By (C10),** the middle of a blocked reduction costs `O(poly(r)·log(1 + a_j))` for the blocking node `j`,
+     and the repair credit pays for that. What remains unpaid are the at most `2r` node-omitting intervals.
+     These are plays on proper subsets of `S`, and they have no blocking node of their own.
 2. **The remaining step for the macro-depth route (§4b).** The non-strict firings are those whose deletion
    falls inside an affine letter.
    * By (M4), a maximal run of them inside one letter is a play of `y` inside a PSD set of state vectors. A

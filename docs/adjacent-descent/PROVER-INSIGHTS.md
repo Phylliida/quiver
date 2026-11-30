@@ -1054,3 +1054,40 @@ common gallery would require height increases.
 * **What it notes.** A gallery block on `J` after the prefix `g` lives on `{ge_j}`, which are not state vectors.
   Iterating additive lifting pays ordinary distance for the suffix.
 * **Action.** Added to barrier 2 of v7.
+
+## R22.3 Disjoint-factor transfer (checked; answer to v7)
+* **Statement.** Suppose `w = uv` with `u ∈ W_I`, `v ∈ W_J`, `I ∩ J = ∅` (edges between `I` and `J` allowed), and the
+  restricted problems take `M_I` and `M_J` macro-steps. Then the cost is
+  `≤ M_I + M_J + (n−r)U_r(X) + (n−s)U_s(X) + n((n+1)³+2)`. When `A_I` and `A_J` are PSD this is `≤ 40n⁴(X+1)`.
+  The strategy must be given `I` and `J`.
+* **Key fact.** In `u`-coordinates, a target-negative root in `W_Ie_j` is exactly `e_j`. Its coefficients outside
+  `J` are unchanged by `v`, and `β − e_j` is supported on `I`, which is disjoint from `J`.
+  * So every blocked outside position is the one-reflection defect `s_ie_j`.
+  * Every negative position is `−e_j`.
+  * The set `N` of such `j` is detected by the algorithm.
+* **Repair.** `W_N` is finite, since `Δ_N^+ ⊆ N(v⁻¹)`. On `K = J^c ∪ N` the target signs equal the chamber `t` (the
+  longest element of `W_N`). Single moves on `K` reach `t{e_k}` in `≤ |K|(ℓ(t)+2)` moves.
+  * Each move lowers depth.
+  * The endpoint is identified because the start generates `Δ_K` by reflections, and an obtuse basis spans the
+    same cone.
+* **Then.** The state on `J` is exactly the signed simple start of the `J`-problem. Normalize it. Then each
+  `te_i` (`i ∉ J`) needs one unblocked reduction, since its `i`-coefficient stays 1.
+* **Caveats.**
+  * Knowing `I, J` is needed (not an oblivious strategy).
+  * The depth decrease is stated in the prompt for the largest-decrease rule; use that rule.
+
+## R22.4 Trimming lemma (checked; answer to v7)
+* **Statement.** Let `S` be connected obtuse with `|S| = r ≥ 2`. Take any legal firing word on `S` and any `j`
+  with total `a_j`. The word splits into:
+  * `≤ 2r` intervals, each omitting some node;
+  * `≤ 2r` single firings;
+  * a central interval with total traffic `≤ r2^{r−1}a_j`.
+* **Proof.**
+  * Between consecutive firings of `k` with values `u, v`, `Σ_ℓ m_kℓ·(traffic at ℓ) = u + v` exactly. So each
+    neighbour has `≤ 2b` traffic strictly between the first and last of `k`'s firings (total `b`).
+  * Trim along a spanning tree rooted at `j`.
+* **Localized uniform growth.** In any interval of total traffic `M`, each witness is charged at most
+  `1 + 2log_{232/231}(1 + 231M)` times, and each PSD-support phase costs `≤ 2(r+1)⁴` macro-steps. So the central
+  interval costs `O((r+1)^{14}·log(1 + r2^{r−1}a_j))`. For a blocked reduction this is paid by the repair credit
+  `log(1 + a_j)`.
+* **Unpaid:** the omitted-node intervals (plays on proper subsets, with no blocking node of their own).

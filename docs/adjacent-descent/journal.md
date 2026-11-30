@@ -911,3 +911,13 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - spth.tex read in full. Checked: B_n/C_n Alexander poly = t^n+(-1)^n (paper says t^n-1); F4, G2 OK. Lemma run-of-sigmas sign/denominator typo (paper's own σ_2 example gives e3+8e2 = v_i + b_ki v_k). Main proof ΣX_i should be Σ^{-1}. Writing docs/spth-notes.md.
 - User: pursue (2) canonical companion / braid orbit vs mutation class, and (3) skew-symmetrizable extension of P-time theorem; wants a plan. Scoping Lean dependence on IsSkew + Python decider structure.
 - Wrote docs/skew-symmetrizable/PLAN.md (track 2: dictionary rotation=ρ_nσ_{n-1}⋯σ_1, canonical companion, braid orbit vs mutation class experiment; track 3: audit G/S/N/L, Python prototype + oracles (Akagi rank 3, FST, BFS, unfoldings), written proof, Lean optional).
+- User: prover-logs-21 has new interesting results (file updated?). Reading in full.
+- logs-21 grew: 2 new answers (to v7). (R22.3) Disjoint-factor transfer: w = uv, u∈W_I, v∈W_J, I∩J=∅ ⇒ cost
+  M_I+M_J+(n−r)U_r+(n−s)U_s+n((n+1)³+2); PSD ⇒ ≤ 40n⁴(X+1). Key: target-negative root in W_I e_j must be e_j,
+  so blocks are one-reflection defects s_i e_j, repaired at once in finite W_N (N = blocked/negative set).
+  Checked all steps: correct. Caveats: algorithm must know I,J (not a general strategy); uses first-positive-pair
+  depth decrease (prompt states it for largest-decrease; switch rule, same bound). (R22.4) Trimming lemma: any
+  firing word on connected obtuse S splits into ≤2r node-omitting intervals, ≤2r single firings, and a central
+  interval with total traffic ≤ r2^{r−1}a_j (identity Σ m_kℓ·traffic_ℓ = u+v between consecutive k-firings,
+  spanning tree from j). Checked: correct. Localized uniform growth ⇒ central part O((r+1)^{14} log(1+a_j)).
+  Unpaid: omitted-node intervals. Recording R22.3/22.4, prompt v7.1 (C9, C10).
