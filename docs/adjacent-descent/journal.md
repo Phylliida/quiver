@@ -859,3 +859,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   exponent; cert_thr_gap). Verified: grep clean, check_axioms 129/100/OK. Estimate: cert search Z^25→Z^18,
   root-test term Z^122→Z^115, but headline 272 unchanged (costP Z^269 = ACCEL-R run: cIter Z^201 × budget Z^59 ×
   choices Z^6). Plan for wiring the cap into decidePW recorded in GAP-LEAN-NOTES.md.
+- User: logs 19; prover keeps returning partials — tweak prompt to demand full resolution, nothing partial. Reading logs 19.
+- prover-logs-19 (DESCENT v4): partial again. R20: (A1) n = 3 full linear bound ≤ 62X+11 via a "repair" move after
+  a blocked reduction (weight transfer pays log₂(1+a_j) regardless of inherited ratio); gap rank ≥ 4. (A2) PSD A:
+  6n³(X+1) via finite-component lemma (firings at a PD component ≤ 4d⟨u_C,u_C⟩, any ambient form); PSD budget 2
+  fails in wild case. User: demand full resolution only. Doing: R20 insights; DESCENT v5 (complete-resolution
+  requirement, target c·n^k(X+1), R20 tools); same requirement in SINGLE/PRACTICAL; memory update.

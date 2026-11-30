@@ -14,6 +14,16 @@ for an explicit polynomial `p`.
   size together with an isolating interval.
 * The parameter must not depend on the unknown transport `L` of §2 or on the unknown seed `Q₀`.
 
+**Only a complete answer is wanted.**
+* The answer must specify the parameter and prove `log(1/δ) ≤ p(n, L)` for **every** mutation-acyclic wild
+  input, with `p` explicit and polynomial in both `n` and `L`.
+* The following are **not wanted**, and an answer consisting of them will not be used:
+  * bounds that are polynomial in `L` but exponential in `n` (these are already known);
+  * results for special classes of inputs (fixed rank, small entries, and the like);
+  * arguments that some particular candidate parameter fails;
+  * descriptions of where an argument stops.
+* If a case remains open, keep working on it until it is closed, and then write up the complete proof.
+
 **Why this matters.**
 * The known polynomial-time algorithm runs its accelerated descent at `2n+1` parameters
   `s_j = ρ^{j/(2n+1)}`. Pigeonhole guarantees only that one of them is good, with margin

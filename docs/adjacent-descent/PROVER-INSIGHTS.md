@@ -961,3 +961,28 @@ that discounts affine blocks and decreases under the macro-steps available in th
 **Remaining** (with `𝓛` from R17.2): firings with `p·b_i < b_j/n`, `p·h_j < h_i/n²`, and `p·c_jk < c_ik/n` for
 every `k` in the support. The block bound does not apply directly: firing at a nonsimple state vector
 subtracts a whole coordinate row, not a single-coordinate simple-reflection update.
+
+---
+
+# Round 20 (2026-11-29): `prover-logs/prover-logs-19.txt` (two partial answers to DESCENT v4) [key steps checked]
+
+## R20.1 Rank 3, including affine pieces: at most `62X + 11` macro-steps (answer 1)
+* **Repair after a blocked reduction.** A reduction at `i` blocked at `j` adds `a_j b_i` to `b_j`. Then at most
+  two Euclidean macro-moves on the pair `(i,j)` lower `𝓛` by `≥ log₂(1 + b_j/b_i) ≥ log₂(1 + a_j)`. The
+  update adds `b_j` to `b_i`; for a compression the bookkeeping is modified, which stays sound by (F2).
+* **Rank-2 reductions.** An alternating play `u_{t+1} = ku_t − u_{t−1}` (`k ≥ 3`) of length `L` has
+  `L ≤ 8 + 2log₂(1 + a_j)` for either node. So a blocked rank-2 reduction costs at most `8 + 2δ`, where `δ` is
+  the drop of its subsequent repair.
+* **Rank-3 strategy:** set aside a tallest vector, normalize the other pair, reduce, then repair. Failed
+  episodes drop `Ψ` by `≥ 1`, using (F3). Total `≤ 11E + 29X ≤ 62X + 11`.
+* **Gap in rank `≥ 4`.** A long subplay can omit the eventual blocker, so its `a_j` gets no estimate.
+
+## R20.2 Positive semidefinite `A`: at most `6n³(X+1)` macro-steps (answer 2)
+* **Finite-component lemma (any ambient form).** Let `C` be a positive definite connected component of rank
+  `d` of an obtuse `S`, and `u_C` the projection of `y` onto `span C`. Then a reduction makes at most
+  `4d⟨u_C,u_C⟩` firings at `C`.
+  * The count `#{β ∈ R_C^+ : ⟨y,β⟩ > 0}` drops by exactly one per firing.
+  * Its initial value is `≤ Σ⟨u_C,β⟩² = (2|R_C^+|/d)⟨u_C,u_C⟩`. The operator `Σ ββᵀ` is scalar on `span C`.
+* **PSD ambient.** `Σ_C⟨u_C,u_C⟩ ≤ ⟨y,y⟩ = 2`, so `U_r ≤ 9r`, and ACCEL-R takes `≤ 6n³(X+1)`.
+* **Wild ambient.** The remainder `y − Σu_C` can have negative square, so there is no budget; and indefinite
+  components admit neither count.

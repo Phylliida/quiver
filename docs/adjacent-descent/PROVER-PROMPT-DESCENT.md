@@ -7,9 +7,9 @@ This prompt is self-contained. **[proved]** marks a statement with a complete pr
 
 In the setting of §1–§3, give a deterministic descent strategy and prove the following. From any start
 state, it reaches the simple system `Π_φ` after at most
-$$c\cdot n^3\,(X+1)$$
+$$c\cdot n^k\,(X+1)$$
 macro-steps, where:
-* `c` is an explicit absolute constant;
+* `c` and `k` are explicit absolute constants (any fixed `k`; the essential requirement is linearity in `X`);
 * `X = log₂(H₀/h_min)`, with `H₀` the largest starting height and `h_min` the least height of a simple root;
 * every macro-step is one of the four types of §3 and is computable in time polynomial in `n` and the bit
   size of the current state.
@@ -17,6 +17,24 @@ macro-steps, where:
 You may choose the strategy freely: which pair or vector to act on, the recursion, and how reductions are
 played. The known strategy (§4) has a proved bound of order `n¹³X²`, while the data (§5) shows about
 `1.6(X+1)` macro-steps.
+
+**Only a complete proof is wanted.**
+* The answer must prove the theorem above for **every** connected symmetric generalized Cartan matrix `A`:
+  every rank `n`, every type, wild and indefinite included. It must give explicit `c` and `k`.
+* The following are **not wanted**, and an answer consisting of them will not be used:
+  * proofs for special classes of `A` (fixed or small rank, restricted multiplicities, positive semidefinite
+    `A`, no affine principal submatrix, and the like);
+  * additional potentials or charges that pay for only some of the steps;
+  * lower-bound examples;
+  * descriptions of where an argument stops.
+* If your argument leaves a case open, keep working on that case until it is closed, and then write up the
+  complete proof.
+* **Already settled** (§4), so do not resubmit them:
+  * multiplicities in `{0} ∪ ℤ_{≥3}`;
+  * no affine principal submatrix;
+  * rank `n = 3`;
+  * positive semidefinite `A`;
+  * the impossibility of charging each reduction to its own drop in `Ψ`.
 
 ## 1. Setting
 
@@ -183,6 +201,36 @@ put `Q = Σ_{i,k} log₂(1 + c_ik)`. Initially `Q ≤ n²(X+1)`, since `c_ik·h_
   most `(1 − 1/n)c`. Each lowers `Q` by `≥ 1/(2n·ln 2)`, and `Q` never rises.
 * In particular a firing of `i` at `j` with value `p` is paid for whenever `p·c_jk ≥ c_ik/n` for some `k` with
   `c_ik > 0`. This covers every firing of the forced reduction above.
+
+**[proved] Repair after a blocked reduction (any rank).** Suppose a reduction of the vector at position `i`
+ends at a T-position blocked by position `j` (`p = ⟨y,σ_j⟩ > 0` and `p·h_j ≥ h_i`). Let `a_j` be the total
+value fired at `j` in that reduction.
+* **Weights.** With the weight update of `𝓛` for each firing, the reduction leaves `b_j = b_j^0 + a_j b_i^0`
+  and `b_i = b_i^0`.
+* **The repair.** At most two Euclidean macro-moves on the pair `(i, j)`, with the update "add `b_j` to `b_i`",
+  lower `𝓛` by at least `log₂(1 + b_j/b_i) ≥ log₂(1 + a_j)`. The bound does not depend on the inherited ratio
+  `b_j^0/b_i^0`.
+  * If `j` is the taller vector, take the Euclidean step on `j`.
+  * Otherwise the blocking inequality forces a sign flip or a compression. A flip with `p ≥ 3` leaves the new
+    `h_i′ < h_j`; then take the step on `j`.
+  * For a compression, add `b_j` to `b_i` in the bookkeeping: `F′ ≤ 2F`, and by (F2) the compression pays for
+    it.
+* **Rank 2.** In a reduction modulo two vectors with pairing `−k`, `k ≥ 3`, an alternating play of length `L`
+  satisfies `L ≤ 8 + 2log₂(1 + a_j)` for **either** node `j`. So a blocked rank-2 reduction is paid for by its
+  repair.
+* **The obstacle in rank `≥ 4`.** A long subplay of a reduction modulo `≥ 3` vectors can avoid the node that
+  eventually blocks, so its `a_j` is not controlled by the length of the play.
+
+**[proved] Finite-component lemma (any ambient form).** Let `C` be a connected positive definite component, of
+rank `d`, of an obtuse set `S` of state vectors. Let `u_C` be the `⟨,⟩`-orthogonal projection of `y` onto
+`span C`. Then any reduction of `y` modulo `S` makes at most `4d·⟨u_C,u_C⟩` firings at nodes of `C`.
+* Firing at `σ ∈ C` lowers `#{β ∈ R_C^+ : ⟨y,β⟩ > 0}` by exactly one.
+* Initially this count is `≤ Σ_{β∈R_C^+}⟨u_C,β⟩² = (2|R_C^+|/d)⟨u_C,u_C⟩`, since `Σ ββᵀ` is scalar on
+  `span C`.
+* When the ambient form is positive semidefinite, `Σ_C⟨u_C,u_C⟩ ≤ ⟨y,y⟩ = 2`. That gives `U_r ≤ 9r` and
+  `≤ 6n³(X+1)`.
+* In wild type the remainder `y − Σ_C u_C` can have negative square, so there is no such budget, and
+  indefinite components of `S` admit neither count.
 
 **[proved] Block bound (any `A`).** Write a root `β ∈ P` in coordinates `c` with respect to `Π_φ`. Consider an
 auxiliary descent: repeatedly reflect `β` in some `π_i ∈ Π_φ` with `⟨β, π_i⟩ > 0`, until `β` is simple. (Such

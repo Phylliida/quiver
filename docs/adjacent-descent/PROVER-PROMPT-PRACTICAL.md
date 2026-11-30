@@ -16,6 +16,16 @@ correct on every input and that it uses `Õ(n⁸ L²)` bit operations on every i
 * All constants in the bound must be explicit, and every bit size the algorithm handles must be bounded
   explicitly.
 
+**Only a complete answer is wanted.**
+* The answer must give the full algorithm, prove it correct on every input, and prove the `Õ(n⁸L²)` bound
+  on every input.
+* The following are **not wanted**, and an answer consisting of them will not be used:
+  * improvements to individual stages without the full bound;
+  * results for special classes of inputs;
+  * descriptions of where an argument stops.
+* If a stage remains above the bound, keep working on it until it fits, and then write up the complete
+  algorithm and proof.
+
 A polynomial-time algorithm is already known and proved (§3). Its proved bounds are far above `n⁸ L²`: it
 handles integers of up to `6n⁵ L` bits and evaluates signs in a number field of degree about `4n²`. The task is
 an algorithm and analysis that reach the stated degree. You may keep, change or replace any stage of §3.
