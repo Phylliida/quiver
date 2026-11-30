@@ -50,3 +50,9 @@ import QuiverMutation
 #print axioms QuiverMutation.UserImpl.cand_connected
 #print axioms QuiverMutation.UserImpl.candS_finite
 #print axioms QuiverMutation.UserImpl.cand0_finite
+#print axioms QuiverMutation.UserImpl.cand_dies
+#print axioms QuiverMutation.UserImpl.sRunsTo_halts
+#print axioms QuiverMutation.UserImpl.adjS_halts
+#print axioms QuiverMutation.UserImpl.adjS_correct
+#print axioms QuiverMutation.UserImpl.adjS_false_of_cyclic
+#print axioms QuiverMutation.UserImpl.adjS_correct_best

@@ -30,3 +30,6 @@
 - Writing SearchFin.lean (C4). Representation: columns F k = S *ᵥ Γ0 k (family box), S = colMat F * P0⁻¹;
   row j of T = fun k => (S *ᵥ Γ0 k) j; d = G(d·y) with G z = (z/L)ℓ₊⁰ + (z/L)⁻¹ℓ₋⁰; d·y from (j, q).
 - SearchFin builds (C4: candS_finite, cand0_finite). Committing. Next: SearchHalt.lean (C5, C6, end-to-end).
+- SearchHalt builds (cand_dies, sRunsTo_halts = Theorem C, adjS_halts/correct/false_of_cyclic/correct_best).
+  +QuiverMutation builds; check_axioms all parts OK (452 reports). DONE. No blueprint gap found; deviations:
+  connectedness via masks + J (no charpoly block factorization), recovery via pen_aut (no y⁻, no J-isotropy in B).
