@@ -170,3 +170,23 @@ Task: produce docs/adjacent-descent/CAP-LEAN-BLUEPRINT.md — milestone plan to 
   1 ⊗ h_z(c) singular + det_kronecker + spectrum.map_polynomial_aeval_of_nonempty + mem_spectrum_iff_isRoot_charpoly,
   then liouville_of_root. Note: `lake build QuiverMutation` (library glob) currently fails on an untracked foreign
   file BraidCompanion.lean; the root module (`lake build +QuiverMutation`) builds.
+
+## 2026-11-29 [resume, new agent] Part C continued: M1, M2, M3.2, M5–M7 (checkpoint), M8.2, M9, M10 (checkpoint), M11
+- Read journal + blueprint. Next: read existing Cap files (CapSage, CapGenericB, GstarSec, CapCoords, CapKron) and
+  the key defs (AdjNo InScope/EntryBoundOKAt, AdjModel Visited) to design CapSetup (M1).
+- API survey done (Visited/HeightInv, reach_inv, axis_chamber, SecFrame(.unique GenPSet:31, .move), exists_move_toward,
+  abs_coord_le, K_le, adjVal_lower/norm_adjVal_le, adjugate_simple_eig, ellM_ym_ne_zero, companionInv_rowsum_le).
+  Design: Cap/CapConst.lean (defs of blueprint §2), Cap/CapSetup.lean (M1: structure CapSetup with B0 sd L vp vm κ±
+  k0 k1 rows r r' ε; adjugate-row form via adjugate_simple_eig with y = L⁻¹y⁺ (c) and y = L⁻¹y⁻ (c⁻¹ at ρ)).
+  Next: write CapConst.lean + CapSetup.lean.
+- M1 DONE: Cap/CapConst.lean (defs), Cap/CapSetup.lean (CapSetup, capSetup_exists, echelon_adj_ratio, u η hu hψφ hcox
+  hcp, rho_le, rho_sub_one, weights = M3.1 cap_weights). M2 + M3.2 DONE: Cap/CapWindow.lean (gvec, gvec_pos,
+  visited_coords, U_gvec_apply, frame_G_le). Next: Cap/CapWalls.lean (M5 exists_good_aux, M7 sections_close,
+  coord_move_le, coords_after_moves), then Cap/CapAux.lean (M6).
+- M5 + M7 DONE: Cap/CapWalls.lean (coord_move_le, secDist_eq_zero, coords_after_moves, sections_close, capDelta_le,
+  exists_good_aux). M6 DONE: Cap/CapAux.lean (adjR_ratio_le, term_plus_le/term_minus_le (sqrt trick), sum_abs_mul_le,
+  vp_le/vm_le (sage_entry_le), K_bound, coord_aux_le). Added field hvT to CapSetup.
+  Next: combine M4–M7 into `frame_coords_le` (user chamber coordinates ≤ capRfr) + `gvec_le` (≤ capG) in CapFrame.lean,
+  register modules, axiom check, commit, CHECKPOINT report.
+- CapFrame.lean: frame_coords_le (CAP Lemma 4: user-chamber coordinates ≤ capRfr) and gvec_le (|g_v| ≤ capG).
+  Registered 6 modules (root) + 15 #print axioms (Axioms2). check_axioms 1,2,3 OK. Committing; CHECKPOINT (after M5–M7).

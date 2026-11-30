@@ -171,3 +171,19 @@ open QuiverMutation
 #print axioms QuiverMutation.slopeRef_refl_initial
 #print axioms QuiverMutation.reflect_sorted
 #print axioms QuiverMutation.slopeRef_refl_rotations
+-- CAP M1, M2, M3.2, M5-M7 (2026-11-29)
+#print axioms QuiverMutation.UserImpl.capSetup_exists
+#print axioms QuiverMutation.UserImpl.CapSetup.weights
+#print axioms QuiverMutation.UserImpl.CapSetup.visited_coords
+#print axioms QuiverMutation.UserImpl.CapSetup.gvec_pos
+#print axioms QuiverMutation.UserImpl.CapSetup.frame_G_le
+#print axioms QuiverMutation.UserImpl.CapSetup.exists_good_aux
+#print axioms QuiverMutation.UserImpl.sections_close
+#print axioms QuiverMutation.UserImpl.coord_move_le
+#print axioms QuiverMutation.UserImpl.coords_after_moves
+#print axioms QuiverMutation.UserImpl.CapSetup.vp_le
+#print axioms QuiverMutation.UserImpl.CapSetup.vm_le
+#print axioms QuiverMutation.UserImpl.CapSetup.K_bound
+#print axioms QuiverMutation.UserImpl.CapSetup.coord_aux_le
+#print axioms QuiverMutation.UserImpl.CapSetup.frame_coords_le
+#print axioms QuiverMutation.UserImpl.CapSetup.gvec_le

@@ -227,3 +227,9 @@ import QuiverMutation.BraidCompanion
 import QuiverMutation.SecRefl
 import QuiverMutation.SecSlope
 import QuiverMutation.SlopeRefRot
+import QuiverMutation.UserImpl.Cap.CapConst
+import QuiverMutation.UserImpl.Cap.CapSetup
+import QuiverMutation.UserImpl.Cap.CapWindow
+import QuiverMutation.UserImpl.Cap.CapWalls
+import QuiverMutation.UserImpl.Cap.CapAux
+import QuiverMutation.UserImpl.Cap.CapFrame
