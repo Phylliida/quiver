@@ -115,3 +115,7 @@ open QuiverMutation
 #print axioms QuiverMutation.SpectralData.rho_ge_gap
 #print axioms QuiverMutation.spectral_exists_gap
 #print axioms QuiverMutation.wild_gap
+#print axioms QuiverMutation.WildGap.thr_of_gap
+#print axioms QuiverMutation.WildGap.least_thr_le_mGap
+#print axioms QuiverMutation.WildGap.cert_thr_gap
+#print axioms QuiverMutation.WildGap.mGap_le
