@@ -1005,3 +1005,18 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - WP7 DONE (zempty_caught, ZEmptyMain.lean:65; b6033de; 1413 lines total). Assembling T1 in TermFinal.lean.
 - *** T1 PROVED: adjFull_halts / adjG_allRules_halts (TermFinal.lean): full program (all rules, no cap, eigenspace check) halts on every input, any s>0, no genericity. ***
 - Pre-compaction: wrote T2 assembly recipe into TERMINATION-LEAN-BLUEPRINT.md. Route A helper still running (Generate → TheoremW → S0 → S2). Queued for me after: braid-orbit question (plan 2.2), descent experiment, skew-symm audit.
+- 2026-11-29 (post-compaction): user asks for a paper bound on running time of adjacent descent (YES/NO), ideally poly. Gathering: descent prompt status (YES side), termination proof (NO side, quantitative?), CAP bound.
+- Route A DONE: shadow_of_visited (Wide/Shadow.lean:50), prefix_silent_of_visited (:97), theoremW, visited_lift; e6fa2e2. Plan: verify build/axioms, hand T2 assembly to WP7 helper (reuse), I continue on time bound.
+- Sent T2 assembly to WP7 helper (TermCorrect.lean). Now reading STEPBOUND §4-§6 for the time-bound question.
+- Time bound analysis (2026-11-29):
+  - Plain program can't be poly in log M (STEPBOUND §5: U_k needs ~M/2 moves by ANY move sequence).
+  - Known: YES (nM)^{O(n^8)} (no repeats + CAP); NO only tower (R7).
+  - NEW sketch:
+    - (G) additive-depth Gram bound |A| ≤ M + O((H/Λ)^3), Λ = current min height; uses only Pair + Flip silence, no compounding.
+    - (O) states with the same Gram form an Aut(χ)-torsor; a visited state is fixed by (Gram, pencil scale a). For Lorentzian A, a(G) is discrete (Perron gap), so the count per Gram is poly.
+    - (C) coordinates bounded by the Gram.
+    - (F) floors via frozen lattices + J/PS + Liouville.
+    - ⇒ T ≤ (nM)^{n^{O(n)}} for Lorentzian inputs.
+    - General signature is blocked by blind hyperbolic directions.
+  - Writing TIME-BOUND.md.
+- T2 DONE by helper (TermCorrect.lean, 91cd294): adjFull_correct_best, adjFullRunsWith_sage_iff_adj, adjFull_false_of_cyclic. Verifying.

@@ -127,8 +127,14 @@ macro-steps.
       * Flip soundness (WP2);
       * Lemma P, `|λ₊| > 1 > |λ₋|`, and Theorem C⁺ with the bounded-Gram induction (WP7).
     * **Hypotheses:** none on the beacon (no genericity needed).
-    * **Correctness of every answer (T2)** awaits Statement S (wide subcategories, Route A, in progress). WP4
-      (prefix-rule soundness from the obtuse shadow) is done.
+    * **Correctness (T2), proved in Lean (2026-11-29)** (`UserImpl/TermCorrect.lean`):
+      * `adjFull_correct`: on every input, the program halts, and every YES answer is correct.
+      * `adjFull_false_of_cyclic`: on a mutation-cyclic input it answers NO.
+      * `adjFull_correct_best`: at the best class (Sage's `s`, all rules, no cap) it answers YES and never NO.
+      * `adjFullRunsWith_sage_iff_adj`: the answers agree with the original program.
+      * The key input is Statement S, via wide subcategories (`Wide/`, about 2,550 lines; Theorem W,
+        `visited_lift`, `shadow_of_visited`). With WP4, it makes J, `b < 0` and path shadow sound at every visited
+        family.
 - **Halting with structural rules (paper, insight rounds 3, 5, 6).** Every run halts on every input, with no cap.
   - Minimal complete set: Pair + the quotient rule on prefixes (with its `J ≤ 0`, `F < r` clauses) + Flip.
   - Equivalent set: Pair + ICC + J + path shadow.

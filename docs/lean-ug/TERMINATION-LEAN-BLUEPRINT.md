@@ -4,7 +4,11 @@
 `docs/STOPPING-CONDITION.md` Part B. The CAP route (`CAP-LEAN-BLUEPRINT.md`, helper in progress) stays as a
 separate, simpler path: halting by an explicit entry cap.
 
-## Status: T1 PROVED (2026-11-29)
+## Status: T1 AND T2 PROVED (2026-11-29)
+T2 is `adjFull_correct`, `adjFull_false_of_cyclic` and `adjFull_correct_best` (`UserImpl/TermCorrect.lean`, commit
+91cd294).
+
+### T1
 `adjFull_halts` (`UserImpl/TermFinal.lean`, commit fe00d06), with no genericity needed. Only T2 remains, waiting on
 Statement S (Route A).
 
