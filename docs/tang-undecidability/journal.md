@@ -147,3 +147,10 @@ Plan: (1) fetch sources into docs/papers/{tang-2611.00158v2,stillwell-1982-word-
   std axioms (scratch-coord/CheckQ6.lean). Blueprint error fixed by agent: mutEquivFix_scale_iff needs PHyp (p_f = 0 kills
   row f). Plan: Q agent Q8 → Q9; other agent Q7 → Q10; then Q11, Q12.
 - 2026-11-29: Q7 reviewed (Frame.lean 827; frame_iff = eq. (frame); build clean, std axioms) and committed. Next: Q10 via the former-N agent.
+- 2026-11-29: user asked about an NP-complete quiver problem. Answer: Tang Thm 1.2 = strong NP-hardness (X3C, §9), not
+  NP-membership (unbounded problem is r.e.-complete). Natural NP-complete variant: BOUNDED mutation equivalence
+  (Q, Q', L unary, entry bound B): ∃ word of length ≤ L, all intermediate entries ≤ B, + permutation. In NP trivially;
+  NP-hard via §9 IF an a-priori polynomial bound on intermediate entries along Tang's YES word (controls of S, 4 copies,
+  q, controls reversed; length 2K+5, l.1160) holds for every subset S — not yet checked. Lean: §9 core ≈5–9k lines reusing
+  Q0/Q1; P/NP framework not in Mathlib.
+- 2026-11-29: Q10 reviewed (IntPrimrec 179 + REMutEquiv 151; instPrimcodableMat, rePred_mutEquiv; build clean) and committed.
