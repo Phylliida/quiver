@@ -29,3 +29,22 @@
   Lin28.LocalHeights; Axioms5 +14 lines; part 5: 87 reports, 0 problems.
 - Next (coordinator order): I1 dominance and I3 dihedral rescaled limit; then survey Lean for I2 (imaginary cone /
   reflection subgroups) and estimate.
+- I1/I3 plan (found existing infrastructure!): AccelRoots.lean (namespace QuiverMutation.Accel, section vars
+  (hB : IsSkew B) {φ} {w0} (hw0 : IsW (cartan B) w0) (hP : PosSys B φ = WPos B w0)) has `chain α y x`
+  (f0 = y, f1 = x, f(k+2) = α f(k+1) − f k), `useq`, `chain_props` (real roots, pairing α), `chain_not_allpos`
+  (the two chains through a positive pair cannot both stay in P — replaces Dyer), `f2_bound` (= log 28 §1 sign
+  reversal, h(αx − y) ≤ h(y)/4, no dominance needed), `heights_ne`.
+  * I1 (dominance in heights, μ_α h(x) ≤ h(y)): discrete proof — if μ c₁ > c₀ for heights c_k of chain α y x then
+    c_{k+1} > μ⁻¹ c_k > 0 for all k (c_{k+2} = α c_{k+1} − c_k > (α − μ)c_{k+1} = μ⁻¹c_{k+1}), so chain α y x ⊆ P;
+    chain α x y ⊆ P anyway (heights increase); contradiction with chain_not_allpos.
+  * I3: chain α v u (k+1) = useq(k+1)•u − useq k•v; eventually ∉ P, then −(·) ∈ P with heights ≥ some g>0
+    increasing; useq(k+1)/useq k → μ (E_k = useq(k+1) − μ useq k = μ^{-k}); apply limit_pairing_nonpos with the
+    PE bound (I2) for z = z_K.
+  * I2 survey: Axioms/Dyer.lean (no axioms; canonical simple systems for bases, `dyer_simple_system`), NoStuck
+    `posSys_inv_finite`; no imaginary-cone theory in Lean ("imaginary" only in comments). Estimate below.
+- Lin28/LocalDihedral.lean builds (closure 42 modules, --strict clean): useq_ge, muP_pos, useq_err
+  (useq(k+1) − μ useq k = μ^{-k}), useq_ratio (→ μ), chain_eq_useq, dominance_height (I1), imaginary_direction
+  (I3, from the PE bound for z). Hypotheses are the Accel framework's standing ones (IsSkew B, target chamber
+  hw0/hP, Generic B φ for I3). Root import switched to Lin28.LocalDihedral; Axioms5 +3; part 5: 90 reports, 0 problems.
+- Remaining: I2 (PE bound, imaginary-cone form h(s_ρ z_K) > 0) — survey: no imaginary-cone theory in Lean;
+  Axioms/Dyer.lean has canonical simple systems only for bases (dyer_simple_system); NoStuck.posSys_inv_finite.

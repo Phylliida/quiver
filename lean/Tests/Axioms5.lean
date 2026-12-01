@@ -89,3 +89,6 @@ import QuiverMutation
 #print axioms QuiverMutation.Lin28.FK_sign_reversal
 #print axioms QuiverMutation.Lin28.FK_compression_short
 #print axioms QuiverMutation.Lin28.FK_compression_tall
+#print axioms QuiverMutation.Lin28.dominance_height
+#print axioms QuiverMutation.Lin28.imaginary_direction
+#print axioms QuiverMutation.Lin28.useq_ratio

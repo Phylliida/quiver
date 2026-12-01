@@ -268,4 +268,4 @@ import QuiverMutation.Readable.Decide
 import QuiverMutation.Frames.DecideAll
 import QuiverMutation.Frames.Effective
 import QuiverMutation.Frames.TwoTest
-import QuiverMutation.Lin28.LocalHeights
+import QuiverMutation.Lin28.LocalDihedral
