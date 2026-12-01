@@ -139,3 +139,19 @@ axioms propext/Classical.choice/Quot.sound): `Tang/SCInv.lean`, `Tang/SCMat.lean
 ⟨a⟩ 23, ℤ² 55, S₃ 103), `Exec/PerProgramSC.lean` (`std_halts_iff_mutEquivSC1`,
 `NStdSC1_eq : N = 192(Q+1)(nS+1) + 79`; Antihydra 4111, K211 122767, K215 125071). Notes in
 `docs/size-reduction/journal-M.md`.
+
+### Addendum (improved-gadget-3.txt, later part) — recorded, not scheduled
+- **Periodic conjugation: 3 shared normals instead of 7.**
+  - Set `d = ab` and `d_i = a^i d a^{-i}`. Then `θ(d_i) = d_{−i−1}^{-1}` (checked).
+  - Shared normals `{ba⁴, aC, bC}` with `C = [d₀, d_{−1}^{-1}]`: `a⁴` and `C` become central, so all cross-commutators
+    between `H = ⟨d₀,d₂⟩` and `H' = ⟨d₃,d₁⟩` are central.
+  - This gives m = r + 6 and N = 4r + 26 (62 for KLR's r = 9).
+  - Relies again on Ol'shanskii's CEP theorem (in `H₀ ⋊ (C₂×C₂)`), and on the structure claim
+    `⟨a,b | a⁴, C⟩ ≅ (F(d₀,d₂) × F(d₁,d₃)) ⋊ C₄`, which needs a Reidemeister–Schreier proof.
+- **Obstruction: reflection count ⇒ relator count.**
+  - A k-generated `M ≤ F×F` with undecidable membership gives an undecidable group with ≤ k−2 relators, via Goursat and
+    `Q = H₁/φ₁(ker φ₂)`.
+  - So N < 50 in the 4m+2 architecture by list compression alone would give an undecidable 8-relator group.
+  - Plausible; would need care.
+- **Obstruction to signed doubling:** reflections with all Gram entries ≤ −2 generate a free product of involutions,
+  which contains no ℤ², while Tang's group contains `(h,1), (1,h)`. Plausible.
