@@ -59,7 +59,7 @@ Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/
 | **3-relator universal group** (Ren 2026) | **35** = 4·3 + 23 | Ren's preprint, CEP **once**, selector soundness; prompt `docs/size-reduction/PROVER-PROMPT-CEPFREE-35.md` |
 | four-batch baseline + 3 helpers | 31 (target) | **open**: the new helpers impose θ(g)g and θ(h_g)h_g with h_g = α(g)⁻¹Gα(g)⁻¹, which don't force centrality |
 | 27-vertex platform (two dual-purpose helpers) | 27 (target) | F₂×F₂ in the common quotient proved; **open**: encode an undecidable presentation by centralizations of involutive norm words |
-| **selector-free norm architecture** | 4r + 26 (**38** with Ren) | (r+3)-norm presentation theorem (CEP once) + Tang soundness incl. two-row batch argument; no selector. **For our verified SC2 layer:** 4r + 28 → Collatz 56 / KLR 64 / Ren 40 once CEP is replaced by a window certificate |
+| **selector-free norm architecture** | 4r + 26 (**38** with Ren) | (r+3)-norm presentation theorem (CEP once) + Tang soundness incl. two-row batch argument; no selector. **For our verified SC2 layer:** 4r + 28, rounded up to even m (SC2 parity), giving Collatz 60 / KLR 68 / Ren 44 once CEP is replaced by a window certificate (in progress) |
 
 **For our verified pipeline:** importing Ren's 2-generator 3-relator group would give **100 vertices** with SC2 (no
 new theory), and ~52 with small cancellation. A Ren-import investigation is queued.

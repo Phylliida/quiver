@@ -27,7 +27,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | **31 vertices**: choose g₁, g₂, g₃ so that ⟨T, G \| [T², G], θ(g_i)g_i, θ(h_{g_i})h_{g_i}⟩ is undecidable (four-batch baseline) | the old centralization argument fails (counterexample in C₂ * C₂); the prover suggests adapting Ren's construction |
 | **27/31 vertices: norm-relation presentations** | find an undecidable (or universal) group presented by relators of the forms θ(w)w or [x,y] with θ(x) = x⁻¹, θ(y) = y⁻¹, embeddable in the 27-vertex platform's programming kernel |
 | five-norm presentation | saving one infrastructure norm gives a selector-free 34 (the prover's next target) |
-| **CEP-free (r+3)-norm theorem** (in progress, `docs/size-reduction/NORM-ROUTE-BRIEF.md`) | explicit H ⊆ ⟨cd, dc⟩ with a small-cancellation certificate in F(c,d) ⋊ ⟨σ, ι⟩ (⊇ C₂*C₂*C₂). Would put our *verified* quivers at Collatz 56, KLR 64, Ren 40 via the existing SC2 layer |
+| **CEP-free (r+3)-norm theorem** (in progress, `docs/size-reduction/NORM-ROUTE-BRIEF.md`) | explicit H ⊆ ⟨cd, dc⟩ with a small-cancellation certificate in F(c,d) ⋊ ⟨σ, ι⟩ (⊇ C₂*C₂*C₂). Would put our *verified* quivers at Collatz 60, KLR 68, Ren 44 via the existing SC2 layer (even-m parity) |
 | stage-3 re-audit of the flag argument | queued; if valid, 4m + 2 (KLR 242, Collatz 194) |
 | ~~small cancellation formalized (Collatz 100, KLR 124)~~ | **done** (2026-12-01): `SmallCancel.QuiverJ.collatz_quiverJ_iff` (Mat 100) and `klrSourceJ_undecidable` (Mat 124), standard axioms |
 | an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |

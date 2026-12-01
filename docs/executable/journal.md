@@ -290,3 +290,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: distance agent finished §8a (Britton, CUses, KStruct, BandSplit). Verifying.
 - 2026-12-01: §8a VERIFIED (c_uses_ge, side_cost_ge, hlen3_bx_ge, bandLower_of_ts; std axioms). Committing; relaying to SC agent.
 - 2026-12-01: USER chose norm route for free slot. Brief docs/size-reduction/NORM-ROUTE-BRIEF.md; distance agent reassigned (N1 sym CEP + words in <cd,dc>, N2 norm theorem, N3 Mat 56/64). Ren port still queued.
+- 2026-12-01: norm route: SC2 layer needs Even m (mod-2 injectivity of E). m = r+6 odd for Collatz/KLR -> pad one trivial-norm normal (e.g. palindrome TGT): targets 60 / 68 (Ren 44). Approved (a).

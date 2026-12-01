@@ -5,6 +5,10 @@ presentations and the selector-free architecture". The prover's argument is in `
 lines ~23250–23976.
 
 ## Goal
+**Update (2026-12-01).** The SC2 layer requires `Even m` (mod-2 injectivity of the pairing matrix E). Since m = r + 6
+is odd for Collatz (r = 7) and KLR (r = 9), pad with one trivial-norm normal, e.g. a palindrome such as TGT. **Targets
+are now Mat 60 and Mat 68**; Ren's group gives 44.
+
 Lean theorems, standard axioms only:
 - `collatz_quiverN_iff (n) : (∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceN (collatzTargetN n)` on **`Mat 56`**;
 - `klrSourceN_undecidable : IsSkew klrSourceN ∧ ¬ ComputablePred (fun B : Mat 64 => MutEquiv klrSourceN B)`.

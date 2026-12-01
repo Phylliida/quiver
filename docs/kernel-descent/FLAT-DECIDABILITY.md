@@ -533,6 +533,8 @@ The escape lemma only needs weights ≥ 2; the minimum here is 12.
 - Our Tang/SC2 layer (`TWP`) uses (2k+4)(r+1) normals, which is 6(r+1) for two generators. Theorem J uses 3(r+1).
 - The (r + 3)-norm theorem needs **r + 6** normals. In SC2 (4m + 4, with verified batch control) that gives
   **4r + 28**: Collatz **56** (now 100), KLR **64** (now 124), Ren **40** (now 52).
+  - **Correction (the distance agent):** SC2 needs `Even m`, and m = r + 6 is odd for r = 7, 9, 3. Padding with a
+    trivial-norm normal gives **Collatz 60, KLR 68, Ren 44**.
 - Missing piece: replace the CEP choice of H ⊆ R = ⟨cd, dc⟩ by an explicit small-cancellation certificate.
   F(c,d) ⋊ ⟨inversion⟩ ≅ C₂*C₂*C₂, exactly the setting of our window certificates, with the exchange symmetry σ as an
   extra outer C₂ to handle, as θ was handled in Theorem J. **Candidate next target.**
