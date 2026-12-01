@@ -1277,3 +1277,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: do more careful accounting. Plan: (1) replace certStageC (Z^110) by two-test certificate (acyclic end Gram + λ₊ sign test; two_test_sound) → descent dominant (~Z^88); (2) audit/sharpen per-macro-step cost (oracle charge Z^33 on size Z^7 queries; affine jump). Spawning 2 agents.
 - Spawned A_Two a96cd676 (two-test certificate, decidePolyN2, k2) and A_Sharp a11d6522 (cost audit + sharper per-step/run bounds).
 - A_Sharp phase 1: cost_jumpC_sharp ≤ 6e15 Z^42 (was Z^63), cRunD ≤ 241e23 Z^53 (was Z^88), generic decidePWG certF with cost ≤ 217e24 Z^56 + 9 Z^3 Cc. Relayed to A_Two (target k2 ≈ 58).
+- A_Sharp DONE (5a45b06f, b29663f8): CoN ≤ 64011000 Z^33, size EW ≤ 6Z^7, NN+2 ≤ 1.4e8 Z^11, jumpC ≤ 8.4e10 Z^42, run ≤ 1.2e19 Z^53, decidePWG ≤ 1.06e20 Z^56 + 9Z^3 Cc. Relayed to A_Two.
