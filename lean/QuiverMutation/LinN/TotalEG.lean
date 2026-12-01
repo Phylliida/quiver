@@ -7,7 +7,7 @@ import QuiverMutation.LinN.BudgetWire
 the group data (`Resets`), the firing data (`SegData`) and the budget data (`BudData`) of `GroupsN.lean` and
 `BudgetWire.lean`, plus the three global counts of the run: `Σ_ℓ |Lst_ℓ| ≤ |ι|·E` (one fold call per position and
 epoch), `Σ_ℓ |Ex_ℓ| ≤ 2E` (an exceptional operation ends an epoch and modifies two positions),
-`Σ_ℓ log₂(Q_ℓ(T)/Q_ℓ(0)) ≤ E + |ι|X` (reduce-n-power (4.1)), with `E ≤ |ι|X + 1` epochs.
+`Σ_ℓ log₂(Q_ℓ(T)/Q_ℓ(0)) ≤ 2E + |ι|X` (reduce-n-power (4.1), with the discount doubled at every exceptional step), with `E ≤ |ι|X + 1` epochs.
 
 * `total_resets`: `Σ_ℓ |Rs_ℓ| ≤ 4·10⁶ n³(X+1)` (n⁵ §7: groups `≤ 2n²(X+1)`, `Σ log₂ M_G ≤ 6n²(X+1)`,
   `Σ q_G ≤ 2n²(X+1)`, segments `≤ 4n²(X+1)`, then `reset_total_n5`).
@@ -31,7 +31,7 @@ structure RunDataN (ι α : Type*) [Fintype ι] [DecidableEq ι] where
   E_le : (E : ℝ) ≤ Fintype.card ι * C.X + 1
   Lst_le : ∑ ℓ, ((D ℓ).Lst.card : ℝ) ≤ Fintype.card ι * E
   Ex_le : ∑ ℓ, ((S ℓ).Ex.card : ℝ) ≤ 2 * E
-  Q_le : ∑ ℓ, (Real.logb 2 ((B ℓ).Q C.T) - Real.logb 2 ((B ℓ).Q 0)) ≤ E + Fintype.card ι * C.X
+  Q_le : ∑ ℓ, (Real.logb 2 ((B ℓ).Q C.T) - Real.logb 2 ((B ℓ).Q 0)) ≤ 2 * E + Fintype.card ι * C.X
 
 namespace RunDataN
 
@@ -70,7 +70,7 @@ theorem total_resets (hn : 1 ≤ Fintype.card ι) :
     nlinarith
   have hL0 : W.C.L 0 ≤ n * X := W.C.L_zero_le
   have hLT : 0 ≤ W.C.L W.C.T := W.C.L_nonneg le_rfl
-  have hM : sumM ≤ 6 * n ^ 2 * (X + 1) := by
+  have hM : sumM ≤ g + 3 * n ^ 2 * X + n * X := by
     have h1 : sumM ≤ ∑ ℓ, (((W.D ℓ).grps.card : ℝ) + n * (W.C.fpos ℓ 0 - W.C.fpos ℓ W.C.T) +
         2 * (W.C.L 0 - W.C.L W.C.T) + X) := sum_le_sum fun ℓ _ => (W.D ℓ).sum_logM
     have h2 : ∑ ℓ, (((W.D ℓ).grps.card : ℝ) + n * (W.C.fpos ℓ 0 - W.C.fpos ℓ W.C.T) +
@@ -82,12 +82,13 @@ theorem total_resets (hn : 1 ≤ Fintype.card ι) :
     rw [h2] at h1
     have h3 : n * (W.C.L 0 - W.C.L W.C.T) ≤ n * (n * X) := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
     nlinarith
-  have hq : sumq ≤ 2 * n ^ 2 * (X + 1) := by
+  have hq : sumq ≤ 3 * n ^ 2 * X + 2 * n := by
     have h1 : sumq ≤ ∑ ℓ, n * (Real.logb 2 ((W.B ℓ).Q W.C.T) - Real.logb 2 ((W.B ℓ).Q 0)) :=
       sum_le_sum fun ℓ _ => (W.B ℓ).sum_qG
     rw [← mul_sum] at h1
-    have h2 : n * ∑ ℓ, (Real.logb 2 ((W.B ℓ).Q W.C.T) - Real.logb 2 ((W.B ℓ).Q 0)) ≤ n * (W.E + n * X) :=
+    have h2 : n * ∑ ℓ, (Real.logb 2 ((W.B ℓ).Q W.C.T) - Real.logb 2 ((W.B ℓ).Q 0)) ≤ n * (2 * W.E + n * X) :=
       mul_le_mul_of_nonneg_left W.Q_le (by linarith)
+    have : n * W.E ≤ n * (n * X + 1) := mul_le_mul_of_nonneg_left hE (by linarith)
     nlinarith
   have hs : s ≤ 4 * n ^ 2 * (X + 1) := by
     have h1 : s ≤ ∑ ℓ, (((W.D ℓ).grps.card : ℝ) + n * (W.S ℓ).Ex.card) := by
@@ -110,7 +111,19 @@ theorem total_resets (hn : 1 ≤ Fintype.card ι) :
     exact h
   have hs0 : 0 ≤ s := sum_nonneg fun ℓ _ => sum_nonneg fun G _ => Nat.cast_nonneg _
   have hbad : (10 * n + 10) * s ≤ 20 * n * s := by nlinarith
-  have := reset_total_n5 hn1 hX hg hM hq hs (le_refl (300000 * n * (g + sumM + sumq))) hbad
+  have hgl : g ≤ n ^ 2 * X + 2 * n := by
+    have : g ≤ n * W.E + n := W.ng_le
+    have : n * W.E ≤ n * (n * X + 1) := mul_le_mul_of_nonneg_left hE (by linarith)
+    nlinarith
+  have htot : g + sumM + sumq ≤ 10 * n ^ 2 * (X + 1) := by nlinarith
+  have hX1 : 0 ≤ X + 1 := by linarith
+  have h1 : 300000 * n * (g + sumM + sumq) ≤ 3000000 * n ^ 3 * (X + 1) := by
+    calc 300000 * n * (g + sumM + sumq) ≤ 300000 * n * (10 * n ^ 2 * (X + 1)) := by gcongr
+      _ = 3000000 * n ^ 3 * (X + 1) := by ring
+  have h2 : 20 * n * s ≤ 80 * n ^ 3 * (X + 1) := by
+    calc 20 * n * s ≤ 20 * n * (4 * n ^ 2 * (X + 1)) := by gcongr
+      _ = 80 * n ^ 3 * (X + 1) := by ring
+  have : (0 : ℝ) ≤ n ^ 3 * (X + 1) := by positivity
   linarith
 
 end RunDataN
