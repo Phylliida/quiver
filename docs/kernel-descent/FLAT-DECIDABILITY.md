@@ -258,6 +258,7 @@ Numerics: `register5_check.py`, all pass.
 2. **Tropical orbit undecidability** for the cluster modular group acting on frozen (coefficient) rows of rectangular
    extended matrices, plus the "not computably bounded" twin. Reuses `Reach5` / `RowOrbit` and Tang's chain.
 3. **Polygon-area invariant** for rank-2 quivers, after the novelty check.
+4. **Stage-3 re-audit** of the two-row flag argument (see the 18-vertex section). If it holds, formalize stage 3 (4m + 2).
 
 Held:
 - the cone theorem (perhaps its t = 1 case first);
@@ -267,3 +268,23 @@ Held:
     so Q_P is a mutation-invariant quadratic function of the grading), Casals' δ-invariant, Seven's quadratic forms
     over F₂, and Chen–Li's rank-2 cluster algebras (2 mutable vertices, a different meaning of "rank 2").
   - It's plausibly new, but cite these, and ideally ask an expert before claiming novelty.
+
+## 18-vertex ordinary quiver; rank-4 batch obstruction (`improved-gadget-3.txt` lines 11971–12467), review 2026-11-30
+- **Verified** (`register18_check.py`). det E = 429981696; corank P 8; full rank 12; v = (𝟏₁₆, 0, 0) ∈ ker B;
+  minimum budget 72; all even.
+  - 𝒜ℬ𝒜ℬ restores everything, data rows included (identity).
+  - 𝒟𝒜ℬ𝒞 restores the principal and data–data blocks and sends the data rows to exactly the claimed
+    pure-left-multiplication rows, (2,−2,4,−4,0,0,−10,10) and (4,−4,10,−10,2,−2,−24,24).
+  - ℬ𝒜𝒟𝒞 also restores.
+- **Paper-level:**
+  - the rank-4 batch obstruction (m ≥ 5 normals impossible at rank 4, mod-2 types);
+  - the **two-row rigidity lemma** (the flag argument);
+  - self-freezing of the two data rows.
+- **Coordinator note: re-audit the stage-3 flag argument.**
+  - The lemma is the same flag argument our stage-3 agent rejected ("only works in dimension 4").
+  - Re-reading it: if τ (+1 on W, −1 on V) is an isometry of an invariant form, W ⊥ V, the form is nondegenerate on
+    V, and L ⊂ V ∩ h⁻¹V is maximal isotropic in both, then L^⊥ = W ⊕ L = h⁻¹W ⊕ L. Both τ and τ′ = h⁻¹τh then act as
+    −1 on L, +1 on L^⊥/L and −1 on the top quotient, so g = τ′τ is unipotent *regardless of the dimension of W*.
+  - If that is right in the stage-3 setting (U = Sym ⊕ f(V) with B = Λ⁻¹ ⊕ 2·bil), the stage-3 objection may have
+    been mistaken. The remaining gap would be whether the two-row hypothesis really gives hL ⊆ S there.
+  - **Queued: a careful re-audit** (could unblock 4m + 2).

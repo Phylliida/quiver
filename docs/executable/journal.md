@@ -206,3 +206,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user wants wiki pages: DESCENT zoo, CONSTRUCTIONS zoo, OBSTRUCTIONS, RESULTS, OPEN-PROBLEMS. Surveying repo docs (incl. other session's adjacent-descent / acyclicity / writeups).
 - 2026-11-30: user: split results into topic pages. Plan: wiki/{undecidability, decidability-descent (zoo), collatz, gadgets-size, restoring-groups, executable, constructions, obstructions, open-problems, invariants}.md
 - 2026-11-30: wiki written: README, INVARIANTS, DESCENT, CONSTRUCTIONS, OBSTRUCTIONS, OPEN-PROBLEMS + topic results pages UNDECIDABILITY, DECIDABILITY, COLLATZ, RESTORING-GROUPS. Committed.
+- 2026-11-30: user: new stuff in logs; checking.
+- 2026-11-30: reviewed ig3 11971–12467 (18-vertex quiver VERIFIED exactly; two-row rigidity flag lemma — coordinator re-analysis suggests the flag argument is valid generally ⇒ QUEUE stage-3 re-audit) and Collatz 8530–9798 (4-coordinate weighted controller identities VERIFIED; memory lower bound paper).

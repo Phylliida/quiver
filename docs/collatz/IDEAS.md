@@ -143,3 +143,14 @@
     relabelling details.
   
   So for the Collatz distance project, the upper bound reduces to a purely group-theoretic bound on ℓ_refl.
+
+## Twelfth batch (`collatz quiver.txt` lines 8530–9798), coordinator review 2026-11-30
+- **Four-coordinate weighted controller, verified.** h = (1,3,2,4), u = (6,−2,6,−3), v = (1,3,−1,−2).
+  - h·u = h·v = u·v = Σu|v| = Σ|u|v = 0.
+  - The weighted control (1, 9, −2, −8) has no zero-sum proper subset.
+  - T symmetric with T·u = u and T·v = 0.
+  - The B_fg correction cancels.
+  - 8 mutations per reflection; 4 coordinates is optimal with weights (5 with uniform weights). 34-vertex
+    demonstration with a 16-mutation certificate (the prover's).
+- **Memory lower bound** (paper): an alternating-quadruple invariant on a relative-position graph, the Bass–Serre
+  tree, and a memory-preserving finite-coordinate embedding. Transfer to one fixed quiver claimed. Unverified.
