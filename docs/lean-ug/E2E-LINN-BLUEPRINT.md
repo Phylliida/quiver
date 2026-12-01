@@ -671,6 +671,43 @@ Proof reuse: correctness copies the (A5) pattern (`cert_seed`, `certTwoC_congr`,
 `cost_validC_le`, `cost_certTwoC_le`, `cost_runWildC2_le`, `cJumpS_eq`, `CFPS_affine`, `coefCF_le21`, `PH.sumC`,
 `PH.coefJ_leC`, `NN_le_C`, `cost_rowsC_le`, `cRows_le`, `PH.CoSNC`, `PH.certTwoC'`, `PH.cParCB`, `PH.sLamC`.
 
+### (A8) N5 at exponent 40 — owned by helper "A_Comp" (file `E2E/A_CompN5.lean`)
+
+Updated 2026-12-01. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_Comp agent"). `A_CompN5.lean` (507 lines, of which
+~170 adapted from `A_ClosedRunCost.lean`) builds, standard axioms only (15 lines in `Tests/Axioms5.lean`), no
+sorry/native_decide/new axioms, strict closure clean (328 modules). The procedure `decidePolyN5` is unchanged; only its
+bound is sharper. No term exceeds the target exponents.
+
+**Result.** `QuiverMutation.mutationAcyclic_in_P_N5_sharp40` (`A_CompN5.lean:496`): for every skew `B`,
+`((decidePolyN5 B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN5 B).cost ≤ 536016·10¹⁵ (n + s + 3)^40`;
+`mutationAcyclic_in_P_N5_pow67` (`:502`): the same with `cost ≤ (n + s + 3)^67` (`536016·10¹⁵ ≤ 6²⁷` for `n ≥ 3`;
+for `n ≤ 2` every component costs nothing, `cost_decideCompN5_small` `:455`). Was `165387·10¹³ Z⁴⁴` / `Z⁶⁸` (A6).
+
+| term | (A6) bound | (A8) bound | declaration |
+|---|---|---|---|
+| `CFPS₀` (oracle-free affine jump) | `≤ Z³⁰` | `≤ 5344001 Z²⁰` (`≤ 4 Z²⁸`) | `CFPS0_le20` :38 |
+| `constJ` (oracle-free macro-step) | `≤ 1419959762 Z³¹` | `≤ 3068·10⁸ Z²⁸` (PSD `2(n+1)¹² 231¹⁰ ≤ 306711308257 Z²⁸`, rest `≤ Z¹⁴`) | `PH.constJ28` :153 |
+| queries of a macro-step | `≤ 54583334 Z³¹` | `1310 Z⁹ · 9·10⁶ Z¹⁹ = 1179·10⁷ Z²⁸` | inside `PH.cJumpA28` |
+| **one macro-step** | `≤ 1474543097 Z³¹` | **`≤ 3186·10⁸ Z²⁸`** | `PH.cJumpA28` :225 |
+| descent of a run `(NN+2)(n² + cJumpS) + n(CoAN+n)` | `Z⁴²` | `≤ 44667·10¹⁵ Z³⁹` (`140197561 Z¹¹ × 318600000001 Z²⁸`) | `PH.cRunA39` :249 |
+| run extras: validity checks / certificate / start check | `≤ 106·10⁶ Z⁴²` | `6308892488160976 Z³²` / `3288131 Z³⁴` / `9·10⁶ Z¹⁹`, together `≤ 226·10⁸ Z³⁹` | `PH.cXA39` :279 |
+| basis values `cBasN` | `≤ Z³⁹` | `≤ Z³⁹` (`PH.cBasC`; really `≤ 844358418 Z²⁷`) | — |
+| **one run** | `≤ 20673·10¹³ Z⁴²` | **`≤ 44668·10¹⁵ Z³⁹`** | `PH.run39` :297 |
+| candidate order | `4(2n+1)·R + 577·10⁶ Z³³` | same split, `R = 44668·10¹⁵ Z³⁹` | `PH.cSeedA_split39` :310 |
+| one component (global `Z`) | — | `(2m+1)·178672·10¹⁵ Z³⁹ + 579·10⁶ Z³³` | `cost_decideConnN5_comp` :372 |
+| **whole procedure** | `165387·10¹³ Z⁴⁴`, `Z⁶⁸` | **`536016·10¹⁵ Z⁴⁰`, `Z⁶⁷`** | `cost_decideCompN5_sharp40` :427 |
+
+Breakdown of `40`: macro-step `Z²⁸` (96% of its constant is the PSD test of the view, `2·231¹⁰/6¹⁶ ≈ 3.07·10¹¹`; the
+cheap queries are `1.18·10¹⁰`) × `NN + 2 ≤ 140197561 Z¹¹` = run `Z³⁹`; per component `4(2m+1)` runs, i.e.
+`F = 4R = 178672·10¹⁵ Z³⁹`, and `G = 579·10⁶ Z³³` (the two root points `CoSN + setupA ≤ 576099000 Z³³`, row search,
+parameters, SELECT, unit test); `cost_compRec_le` (A7) sums to `3n F + n G + n(n+1)⁴ ≤ 3Z·F = 536016·10¹⁵ Z⁴⁰`
+(`decideCompN5_eq_compRec` :415). The larger constant (vs `165387·10¹³`) is the price of four fewer powers: at `Z = 6`
+the new bound is `≈ 7.2·10⁵¹`, the old `≈ 2.9·10⁵²`.
+
+Where the next power would come from: the PSD test `2 psdCost n = 2(n+1)¹² 231¹⁰` per macro-step is a constant times
+`Z¹²`; the `Z²⁸` comes from the queries (`1310 Z⁹` of them at `CoAN ≤ 9·10⁶ Z¹⁹`), so a lower macro-step exponent
+needs fewer queries per macro-step or a cheaper query, not a better count of the oracle-free part.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)

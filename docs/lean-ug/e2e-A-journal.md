@@ -358,3 +358,15 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - check_axioms 5 OK (531/531). Writing blueprint (A6).
 - Journal: moved my phase-3 heading below the A_Comp section (A_Comp lines had been appended after it). Committing: 5 A_Closed files, 5 imports, 56 axiom lines, blueprint (A6), this section.
 - DONE phase 3: committed f02c9026. mutationAcyclic_in_P_N5_sharp (K = 165387e13, Z^44), mutationAcyclic_in_P_N5 (Z^68); per-component cost_decidePWN5_split. Stopping.
+- New task (N5 at Z^40): reading A_Closed* files (A_ClosedFinal, A_ClosedRunCost, A_ClosedCost) and blueprint (A6).
+- Reading A_ClosedRunCost.lean (CFPS0_le30, constJ31, cJumpA, cRunA, cXA, runAC, cSeedA_split).
+- Read A_ClosedRunCost fully. Plan: CFPS0_le20 (copy, stop at 5344001 Z^20), constJ28 (PSD 2*231^10*Z^12/6^16), cJumpA28, cRunA39, cXA39, run39, cSeedA_split39, cost_decidePWN5_split39, conn/comp via compRec. Checking cJumpS_eq, CFPS_affine, certTwoC', cBasC, CoANC statements.
+- Constants: constJ28 <= 3068e8 Z^28 (PSD 2*231^10 <= 306711308257*6^16), cJumpA28 <= 3186e8 Z^28, cRunA39 <= 44667e15 Z^39, cXA39 <= 226e8 Z^39, run39 <= 44668e15 Z^39, F = 178672e15 Z^39, G = 579e6 Z^33, K = 536016e15 (Z^40), k = 67.
+- Checking cBasN definition and PH.cBasC proof (per-run basis values).
+- cBasN true size 844358418 Z^27 (stated as Z^39). Writing E2E/A_CompN5.lean.
+- A_CompN5.lean assembled (507 lines). Building A_ClosedFinal + A_Comp oleans, compiling A_CompN5.
+- A_CompN5 compiles cleanly. Module build, scratch axioms, strict closure.
+- Axioms OK (15/15), strict closure 328 clean. Appended import + 15 axiom lines; root build + check_axioms 5 (bg).
+- Writing blueprint (A8) section while build runs.
+- Blueprint (A8) inserted and numbers corrected.
+- Full library build OK (lib exit 0); check_axioms 5 OK (546/546). Committing.
