@@ -1320,3 +1320,12 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Verified A_Cache phase 1 axioms; sent phase 2 (target mutationAcyclic_in_P_N4_sharp, K·Z^48, incl. psdCost constJ bound) to the same agent.
 - A_Cache phase 2 DONE (4f031ad6): mutationAcyclic_in_P_N4_sharp 487547e15·Z^48, k=75. Verifying axioms + decider computability.
 - Verified N4 axioms + computable defs. RESULTS headline update 4 (k=75 / Z^48).
+- USER: more formalizing overnight (back noon 2026-12-02). Investigating Z^9 queries/macro-step and the n-components factor for exponent cuts.
+- Plan overnight (formalization-only exponent cuts):
+  (a) closed-form searches: divKC (floorSearch over [0,2E+1], divFuel ≈ Z⁷ steps of linear queries φ(x) − kφ(y−x)) and the
+      affine-jump amplitude search (nbPS ≈ Z⁷ capped-flag steps) → compute threshold from the cached point a₀ (y(m) = y₀ + m·y₁
+      is linear; signAt = sign with dead zone, exact on Small ⇒ rational threshold within ±1) + 2–3 exact checks.
+      Queries/macro-step Z⁹ → ~Z⁵ (T-tests d²((d+1)³+1)), macro-step ~Z³¹, run ~Z⁴², total ~Z⁴⁴. → A_Cache agent (files A_Closed*).
+  (b) components: per-component wild cost has factor 4(2n_i+1) (n-only); Σ_i(2n_i+1) ≤ 3n ⇒ drop one Z: N4 Z⁴⁸ → Z⁴⁷,
+      later N5 Z⁴⁴ → Z⁴³. → A_Rows agent (files A_Comp*), generic lemma.
+- Sent phase 3 (closed-form searches → decidePolyN5, Z^44) to A_Cache agent and components task (generic lemma, N4 Z^47) to A_Rows agent.
