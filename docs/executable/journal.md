@@ -289,3 +289,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: user: what would formalizing Ol'shanskii's CEP take / existing formalization? Searching + checking whether our SC Embed.subst_mem_iff already is a CEP statement.
 - 2026-12-01: distance agent finished §8a (Britton, CUses, KStruct, BandSplit). Verifying.
 - 2026-12-01: §8a VERIFIED (c_uses_ge, side_cost_ge, hlen3_bx_ge, bandLower_of_ts; std axioms). Committing; relaying to SC agent.
+- 2026-12-01: USER chose norm route for free slot. Brief docs/size-reduction/NORM-ROUTE-BRIEF.md; distance agent reassigned (N1 sym CEP + words in <cd,dc>, N2 norm theorem, N3 Mat 56/64). Ren port still queued.
