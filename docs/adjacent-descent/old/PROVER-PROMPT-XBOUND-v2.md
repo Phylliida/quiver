@@ -1,0 +1,248 @@
+# Prover prompt: an a-priori bound O(n·s) on the beacon's height range (end-to-end polynomial bound)
+
+This prompt is self-contained.
+* **[cited]** marks a published theorem you may use without proof.
+* **[proved]** marks a statement whose proof is complete and machine-checked; use it freely and do not re-derive it.
+* **[data]** marks computations.
+
+Everything in §3 is already established. The only new mathematics needed is Theorem X (§2).
+
+## 0. The task
+
+**Prove Theorem X (§2).**
+
+**Only a complete proof is wanted.** It must cover every rank n and every connected mutation-acyclic quiver of wild
+type, with an explicit absolute constant C.
+
+**Not wanted:**
+* bounds for special families (fixed rank, small entries, trees, paths, bounded seeds);
+* bounds worse than n·(s+1), or not linear in s for fixed n;
+* numerical evidence;
+* reformulations;
+* re-proofs of §3;
+* descriptions of where an argument stops.
+
+If an approach leaves a case open, keep working on that case, then write up the complete argument.
+
+**Why it matters (§3.1).** A decision procedure for mutation-acyclicity is proved correct. On wild inputs it runs a
+descent that makes at most 3·10⁷·n⁵·(X̂+1) steps, where X̂ is any proved a-priori upper bound on the height range X of
+§1.
+* The bound is needed because a NO input has no chamber, so its descent need not stop: the procedure stops after the
+  budget and answers NO.
+* The only proved bound so far is X̂ = 103(n+1)⁵(s+1). It comes from worst-case Liouville estimates and makes the
+  procedure O(n¹⁰·s) steps.
+* Theorem X makes it O(n⁶·s). The data (§4) show X ≤ 2.3·s on all tested families.
+
+## 1. Definitions
+
+**Quivers.** A quiver on n vertices is a skew-symmetric B ∈ ℤ^{n×n}. Put β = max|b_ij| and s = ⌈log₂(1+β)⌉.
+* Mutation μ_k: b′_ij = −b_ij if k ∈ {i,j}, and otherwise b′_ij = b_ij + [b_ik]₊[b_kj]₊ − [−b_ik]₊[−b_kj]₊.
+* B is *acyclic* if some relabelling is upper triangular with nonnegative entries (*upper labelled*), and
+  *mutation-acyclic* if some mutation sequence makes it acyclic.
+* A connected mutation-acyclic B is *of wild type* if the Coxeter matrix of an acyclic quiver in its class has an
+  eigenvalue of modulus > 1.
+
+**Companion, form, roots, Coxeter matrix.** For a linear order σ of the vertices, U = U(B,σ) is upper unitriangular
+with U_ab = −b_{σ(a)σ(b)} for a < b.
+* χ_U(x,y) = xᵀUy and ⟨x,y⟩_U = χ_U(x,y) + χ_U(y,x).
+* s_v(x) = x − ⟨x,v⟩_U·v for ⟨v,v⟩_U = 2; W_U = ⟨s_{e_1}, …, s_{e_n}⟩.
+* The *roots* of U are Δ_U = W_U·{e_a}.
+* c = −U⁻¹Uᵀ = s_{e_1}⋯s_{e_n}. Its characteristic polynomial det(tU+Uᵀ) is reciprocal. In the wild cases below,
+  c has a simple real eigenvalue ρ > 1 of maximal modulus.
+
+**The Perron order class O⁺.**
+* Λ(B) is the set of orders in which every chordless cycle has winding number 1 if it is oriented and 0 otherwise.
+  The winding number of w_0 − ⋯ − w_k = w_0 under < is #{i : w_i → w_{i+1}, w_i > w_{i+1}} − #{i : w_i ← w_{i+1}, w_i < w_{i+1}}.
+* O⁺ is the set of σ ∈ Λ(B) such that some left ρ-eigenvector λ of c has no zero entry and StOk(U, ±sgn λ) holds.
+  StOk(U,ε) means: for a < b, U_ab ≤ 0 if ε_a = ε_b, and U_ab = 0 if (ε_a, ε_b) = (−1, +1).
+
+**The beacon grid.**
+* λ₊^{(r)} is row r of adj(ρI − c), and λ₋^{(r)} is row r of adj(ρ⁻¹I − c). Nonzero rows are left eigenvectors
+  for ρ^{±1}.
+* For rows r₊, r₋, signs g, ε ∈ {±1}, and j ∈ {0, …, 2n}, put s_j = ρ^{j/(2n+1)} and
+  ψ = g·(s_j·λ₊^{(r₊)} + ε·s_j⁻¹·λ₋^{(r₋)}).
+* These 4n²(2n+1) functionals form the *grid*.
+
+**Admissibility, simple system, height range.** ψ is *admissible* if ψ(x) ≠ 0 for all x ∈ Δ_U and
+Δ_U^ψ = {x ∈ Δ_U : ψ(x) > 0} has a simple system Π_ψ = (γ_1, …, γ_n): a ℤ-basis inside Δ_U^ψ such that Δ_U^ψ lies
+in the nonnegative integer span of Π_ψ. Then
+X(U,ψ) = log₂( max_a |ψ(e_a)| / min_k ψ(γ_k) ),
+which is invariant under positive rescaling of ψ.
+
+## 2. Theorem X (the goal)
+
+> There is an absolute constant C such that, for every connected mutation-acyclic quiver B of wild type and every
+> σ ∈ O⁺, some grid functional ψ for U = U(B,σ) is admissible, with ψ∘L⁻¹ a positive multiple of a δ-good φ_u (§3.8),
+> and X(U,ψ) ≤ C·n·(s+1).
+
+The clause "with ψ∘L⁻¹ a positive multiple of a δ-good φ_u" is satisfied by the grid point of §3.8. You may also prove
+the bound for that specific grid point.
+
+## 3. Established results
+
+### 3.1 The end-to-end procedure and its step bound [proved]
+
+**The procedure YesN(B):**
+* Split B into connected components. Mutation-acyclicity is the conjunction over components.
+* A connected component is accepted if it is empty, or if a separate polynomial finite/affine-type decider accepts it.
+* Otherwise (wild case) it is accepted iff, for some σ in a computable candidate list that meets O⁺ whenever B is
+  mutation-acyclic of wild type, some grid ψ, a halted run of the batched descent (§3.2) from the start basis
+  (±e_a, signed so ψ > 0) uses at most N counted steps and ends at a basis passing a certificate check.
+
+**Theorems.**
+* **Correctness:** YesN(B) ⟺ B is mutation-acyclic, for every skew-symmetric B.
+* **Soundness:** uses only the certificate check, so it holds for any N.
+* **Completeness:** for B mutation-acyclic, connected, of wild type, there are σ ∈ O⁺ and a grid ψ such that every
+  descent run from the start basis makes ≤ 3·10⁷·n⁵·(X̂+1) counted steps and every halted run certifies. Here X̂ is
+  any number with X(U,ψ) ≤ X̂ that is used to set the bin reference h_min = Σ_a|ψ(e_a)|/(n·2^{X̂}).
+* With X̂ = log₂(n·BnC) ≤ 103(n+1)⁵(s+1) (§3.9), this gives N = O(n¹⁰·s).
+
+**Consequence of Theorem X:** take X̂ = C·n·(s+1) + log₂ n. This is valid because
+max_a|ψ(e_a)|/2^X ≥ Σ_a|ψ(e_a)|/(n·2^{X̂}), and it gives N = O(n⁶·s).
+
+### 3.2 The descent and its n⁵ bound [proved]
+
+**States.** Bases (γ_1, …, γ_n) of ℤⁿ consisting of roots with positive ψ-height (in the acyclic seed's coordinates:
+real roots in the φ-positive system whose reflections generate W).
+
+**The strategy.**
+* Height bins B_i = ⌊log₂(h(γ_i)/h_min)⌋, processed from low to high.
+* Each root of the current bin is folded over the obtuse set of lower-bin roots by *batched witnessed folding*: each
+  round fires every currently positive pivot; if the fired set stays PSD, the set grows; otherwise there is a reset.
+* Finite components fire one root at a time; affine components fire as a single closed-form macro.
+* Blocked pairs and positive within-bin pairs get Euclidean macro-moves: a pair with pairing 2 is compressed in
+  closed form; otherwise y ↦ ±(y − p·x).
+* The epoch restarts whenever a bin drops.
+
+**Theorem N (n⁵).** In the descent setting (a skew B, a functional φ in the open Tits cone, i.e. generic with finite
+inversion set, and 0 < h_min ≤ φ on all φ-positive real roots), from any valid start state with heights ≤ H₀:
+* every run makes at most 3·10⁷·n⁵·(log₂(H₀/h_min) + 1) counted steps;
+* some run halts, and it halts exactly at the simple system Π_φ.
+
+The strategy compares bins only with each other and detects bin drops. So the count depends on height *ratios*, and
+with potentials measured relative to their final values it holds with X = log₂(H₀/min φ(Π_φ)).
+
+### 3.3 Frames, transport, sign-stable seeds [proved]
+
+Let B be mutation-acyclic, connected, of wild type, and σ ∈ O⁺. Then there are an upper-labelled, connected, wild
+acyclic B⁰ in the class and L ∈ GL_n(ℤ) (the c-vector matrix of a seed, in its noncrossing order) with:
+* **Transport.** LᵀU₀L = U, with U₀ = U(B⁰, id). The columns of L are real roots of B⁰, and their reflections
+  generate W. L c L⁻¹ = Φ, the Coxeter matrix of B⁰, and L maps Δ_U bijectively onto the real roots Δ₀ of B⁰.
+* **Sign stability.** StOk(U, sgn(ℓ⁺∘L)), where ℓ⁺ = χ₀(y⁻, ·), χ₀(x,y) = xᵀU₀y, and y^± are Ringel's positive
+  eigenvectors.
+* **The two Perron coefficients.** For nonzero left eigenvectors λ± of c, λ±∘L⁻¹ = κ±·ℓ^± with κ± ≠ 0, where
+  ℓ⁻ = χ₀(y⁺, ·).
+  * κ₊κ₋·χ₀(y⁺,y⁻) = λ₊U⁻¹λ₋ᵀ, and χ₀(y⁺,y⁻) = −ρ·ℓ⁺(y⁺) < 0.
+  * Hence J := ψU⁻¹ψᵀ > 0 ⟺ κ₊κ₋ < 0 ⟺ ψ∘L⁻¹ = κ·φ_u with u > 0.
+* **Two-test criterion.** B is mutation-acyclic of wild type ⟺ for some σ, the λ₊ sign test holds and U = LᵀVL for
+  some acyclic V and L with real-root columns.
+
+### 3.4 Slice chambers [proved]
+
+Put p = −ℓ⁺, q = −ℓ⁻, φ_u = u·q − p for u > 0, θ_i = y⁻_i/y⁺_i, P_i = U₀^{−T}e_i (projective classes), and
+t_{j,i} = ρ^{2j−2}θ_i. For u ∉ {t_{j,i}}:
+* κ_i := min{j : t_{j,i} > u} is admissible: κ_l − κ_k ∈ {−1, 0} for each arrow k → l.
+* There is a basis Γ = Γ^κ, obtained from the standard basis by sink/source rotations and reorderings. It is
+  exceptional of the type of an acyclic quiver Q_κ (B⁰ with the arrows k → l having κ_l = κ_k − 1 reversed), and its
+  projective classes are Φ^{κ_i−1}P_i.
+* φ_u(γ) > 0 on Γ, and the φ_u-positive real roots are exactly the nonzero nonnegative combinations of Γ that are
+  roots. Moreover θ_Γ(Δ₀) = Δ(Q_κ).
+* **Rotation lemma.** If Γ is exceptional of type Q with projective classes π_a, then (−γ_n, s_{γ_n}γ_1, …,
+  s_{γ_n}γ_{n−1}) is exceptional of type μ_n(Q), with projective classes (Φ⁻¹π_n, π_1, …, π_{n−1}).
+* **Positivity on a section.** With Γ as above, ordered so that t(π_a) < t(π_b) along arrows: if
+  t(π_a) < u < t(Φπ_a) for all a, then φ_u(γ_a) > 0. The proof uses γ_a = π_a − Σ_b N^Q_ab π_b and
+  γ_a = ι_a − Σ_b N^Q_ba ι_b, with ι_a = −Φπ_a.
+* **Consequently:** if ψ∘L⁻¹ = κ·φ_u with κ > 0, then ψ is admissible and Π_ψ = L⁻¹Γ, with ψ(L⁻¹γ) = κ·φ_u(γ).
+  So X(U,ψ) = log₂( max_a |φ_u(L e_a)| / min_k φ_u(γ_k) ).
+
+### 3.5 Perron facts [proved]
+
+* p(Φx) = ρ·p(x) and q(Φx) = ρ⁻¹·q(x); p(Φ^jP_i) = ρ^{j−1}y⁻_i and q(Φ^jP_i) = ρ^{1−j}y⁺_i.
+* **Arrow inequality.** θ_k < θ_l < ρ²θ_k for each arrow k → l of B⁰.
+* ℓ⁺(y⁺) > 0, and ℓ^± ≠ 0 on every real root.
+* **Classification by signs:** on positive real roots, p > 0 < q for preprojective classes, p < 0 < q for regular
+  classes, and p < 0, q < 0 for preinjective classes.
+* **Inversion sets:** for β ∈ Δ₀⁺, Φβ < 0 iff β = P_m, and Φ⁻¹β < 0 iff β = U₀⁻¹e_m.
+* **Sign stability:** if x ∈ Δ₀ has sign ε and ε·p(x) < 0, then Φx has sign ε.
+* **Perron limits:** ρ^{−m}Φ^m x → (ℓ⁺(x)/ℓ⁺(y⁺))·y⁺, and similarly for Φ⁻¹ with y⁻.
+
+### 3.6 Frames modulo shift and an explicit height bound [proved]
+
+A *frame* of (U, Q) is L with LᵀU(Q)L = U and real-root columns; Φ^jL is again a frame. For a frame, ℓ⁺∘L = a·λ₊
+and ℓ⁻∘L = b·λ₋ with ab = κ_Q := χ_Q(y⁺,y⁻)/(λ₊U⁻¹λ₋ᵀ), independent of L. Call a frame *normalized* if
+ρ⁻¹ < Σ_k|ℓ⁺(Le_k)| ≤ 1; every frame has exactly one normalized shift. Normalized frames satisfy
+|φ_u(Le_k)| ≤ 1 + u·ρ·|κ_Q|·‖λ₊‖₁·|λ₋(e_k)|.
+
+### 3.7 Roots of bounded height [proved]
+
+With Γ as in §3.4 and h = min_a φ_u(γ_a) > 0, every real root is ±Σ_a z_aγ_a with z ∈ ℕⁿ ∖ {0}, and
+|φ_u(x)| ≥ h·Σ_a z_a. In particular |φ_u| ≥ h on Δ₀.
+
+### 3.8 A good grid point [proved]
+
+With t = ρ^{1/(2n+1)}, the grid values u_j = A/t^{2j} (j = 0, …, 2n) step through one wall period ρ² in equal
+logarithmic steps. Some j makes u_j *δ-good*: |log u_j − log t_{m,i}| ≥ δ := log ρ/(2(2n+1)) for all m and i. For
+σ ∈ O⁺, a grid ψ realizes ψ∘L⁻¹ = κ·φ_u with κ > 0 and u δ-good.
+
+### 3.9 The current caps: X ≤ 103(n+1)⁵(s+1) [proved]
+
+* **Ratio inequality.** For real a, b ≠ 0, u > 0, E > 0:
+  |a − u·b| ≤ √u·√E·√(|ab|/E)·(r^{−1/2} + r^{1/2}), with r = u·|b|/|a|.
+  Applied with a = ℓ⁺(x), b = ℓ⁻(x), E = ℓ⁺(y⁺), this bounds |φ_u(x)|.
+* **The invariant K.** K(x) = |ℓ⁺(x)ℓ⁻(x)|/ℓ⁺(y⁺) is transported exactly: K(L e_a) = K_U(e_a), computed with U's
+  eigenvectors. It is bounded: |λ(a)·(y·U)(b)|/|λ·y| ≤ Kc(n,β) for the left/right ρ-eigenvectors of c, with
+  Kc ≤ KcN = n(1+β)·cCN·(1 + n·cCN)^{n−1}.
+* **Here** cBN = n(1+β)ⁿ + (1+β)ⁿ + 1 and cCN = n!·cBNⁿ.
+* **r in input terms:** r_a = |λ₋(e_a)|/(s²|λ₊(e_a)|). For adjugate rows, |λ±(e_a)| ≤ X₁ := n(1+β)ⁿ, and nonzero
+  entries are ≥ X₁^{1−n} (Liouville).
+* **Lower bounds** on min_k φ_u(γ_k) use the δ-goodness margin through KgInvN = (1 + n(1+β)·cCN)^{n−1}·(n·cCN).
+* **The closed form:**
+  BnC = (KcN+1)·(LamN²·cCNⁿ + cCNⁿ + 2)·(2(2n+1)·LamN·(LamN+1)^{n−1})·(KgInvN(n, wT(n, wT(n,β))) + 1),
+  with LamN = n(1+β)ⁿ and wT(n,β) = n + n(1+β)ⁿ. So max_a|ψ(e_a)| ≤ n·BnC·min_k ψ(γ_k), i.e.
+  X ≤ log₂(n·BnC) ≤ 103(n+1)⁵(s+1).
+
+### 3.10 Other bounds [proved]
+
+* **CAP.** In the descent from the start basis at σ ∈ O⁺ (adjugate beacon, s² = 2^{1/(n+1)}), every vector has integer
+  entries of absolute value ≤ (n(1+β))^{⌈c(n)⌉}, with c(n) = n⁶/2 + 3n⁵/2 + 15n⁴/2 + 15n³/4.
+* **Trace bound.** The target B⁰ (any upper-labelled acyclic quiver with a frame to U) satisfies
+  Σ_{i<j} (b⁰_ij)² ≤ n + tr c.
+* **Dominance.** If x, y are positive roots with h(y) > h(x) and ⟨x,y⟩ = p ≥ 2, then y ≥ μ_p·x in target
+  coordinates, with μ_p = (p + √(p²−4))/2. Every descent step leaves target coordinates nonincreasing.
+* **Root count.** A positive definite symmetric generalized Cartan matrix of rank r has ≤ 4r² positive roots.
+
+## 4. Data [data]
+
+All data use exact or adaptive-precision arithmetic, at O⁺, with the grid point closest to s² = 2^{1/(n+1)}, the
+adjugate normalization, and J > 0. X was measured at the end of a descent reaching Π_ψ.
+
+| family | runs | n | s range | max X/s | mean X/s |
+|---|---|---|---|---|---|
+| deep random mutations of random connected wild acyclic quivers (multiplicities 1–3) | 6,832 | 3–8 | 2–275 | 1.69 | 0.70 |
+| deep mutations of paths (multiplicities 1–3) | 390 | 6, 8, 10, 12 | 16–257 | 1.17, 1.54, 1.89, 2.23 | 0.75–0.92 |
+| U_k = [[1, −(k+2), k], [0, 1, −2], [0, 0, 1]], k = 2^j | 6 | 3 | 5–101 | 1.42 | X ≈ s + 2 |
+
+* Random families show no growth in n.
+* On paths the maximum ratio grows mildly with n. This is consistent with an additive term of order n, or with an n·s
+  term from long paths with large multiplicities.
+
+## 5. Barriers and dead ends
+
+* **Liouville is too weak.** Separation bounds for individual adjugate entries are the source of the n⁵ in §3.9. A
+  proof must control heights of Π_ψ relative to the start vectors more directly. Promising handles:
+  * the explicit structure of Γ^κ (§3.4: projective classes Φ^{κ_i−1}P_i, the rotation lemma);
+  * the Perron slopes t_{j,i} and the arrow inequality;
+  * the frame-invariant K;
+  * the normalized-frame bound of §3.6.
+* **Normalization matters.** Rescaling λ₋ against λ₊ by 2^{−h} moves u, and hence the target slice, about h/(2·log₂ρ)
+  wall periods along the axis, which changes X by up to a multiple of h. The grid (s_j ∈ [1, ρ], adjugate rows) is
+  part of the statement, and a proof must use it.
+* **u near a wall.** As u → t_{m,i}, some γ ∈ Γ has φ_u(γ) → 0, so X → ∞. δ-goodness (§3.8) is essential.
+* **Long paths.** For path-like B⁰ with large multiplicities, the Perron entry ratios y^±_i/y^±_j can be exponential in
+  n, so an n·s term may be genuine. This is why the target is C·n·(s+1).
+* **Frames do not enter X.** X(U,ψ) is intrinsic to (U,ψ): Coxeter shifts of the frame are absorbed into κ and u.
+  Bounds that track c-vector sizes (exponential in the shift) or CAP-type entry bounds (n⁶) are the wrong route.
+
+## 6. What to report
+
+A complete proof of Theorem X, with the constant C explicit. Say exactly which results of §3 you use, and where.

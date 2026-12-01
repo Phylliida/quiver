@@ -1289,3 +1289,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: computer died; resume; look at reduce-n-power.txt for useful maths. Checking state (git, stale tasks, log size).
 - reduce-n-power grew to 9387 lines: many partial n^4 rounds (multiscale potentials, reservoirs, determinant contraction, entrance work). Reading sections relevant to entry caps / X bound / n^4.
 - Read new reduce-n-power material: n^4 still open (E_tot = O(n^3 X) needed). Checked: polynomial global witness (b ≤ 231 r²), entrance-work inequality (N ≤ 16 r N_B). Low relevance to Z^57; suggested Perron-ratio handle for Theorem X. Recorded in PROVER-INSIGHTS.
+- USER: do option 1 (XBOUND v3 with Perron-ratio hint + global witness). Checking whether ρ is polynomial in (n,β) numerically.
+- ρ grows like β^(n-1) on complete DAGs (log ρ = Θ(n s)), so Perron-ratio route gives only O(n² s); but measured X on large-entry complete seeds: X/s ≈ 1.1–1.4, no n growth. Writing XBOUND v3 (v2 backed up).
+- XBOUND v3 written: §3.11 (polynomial global witness with proof; per-arrow Perron ratios + caution ρ ~ β^(n-1)),
+  data row (complete large-entry seeds X/s ≈ 1.1) + spectral-radius note, barrier "Perron ratios alone too lossy".

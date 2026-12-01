@@ -211,6 +211,25 @@ logarithmic steps. Some j makes u_j *δ-good*: |log u_j − log t_{m,i}| ≥ δ 
   coordinates, with μ_p = (p + √(p²−4))/2. Every descent step leaves target coordinates nonincreasing.
 * **Root count.** A positive definite symmetric generalized Cartan matrix of rank r has ≤ 4r² positive roots.
 
+### 3.11 Two further tools [proved]
+
+* **Polynomial global imaginary witness.** Let G be a connected, not positive semidefinite, symmetric generalized
+  Cartan matrix of rank r. There is an integer vector b with 1 ≤ b_i ≤ 231r² and (Gb)_i ≤ −1 for every i.
+  * Proof. Take a connected pattern K with weights v as in the pattern lemma (|K| ≤ 10, 1 ≤ v_i ≤ 231,
+    (G_K v)_j ≤ −1 on K).
+  * For each vertex u, pick a shortest path K ∋ i₀, i₁, …, i_d = u. Put b^{(u)} = (d+1)²·v on K, (d−j+1)² at i_j,
+    and 0 elsewhere. Interior path vertices pair to ≤ 2m² − (m+1)² − (m−1)² = −2, the endpoint to ≤ 2 − 4 = −2,
+    pattern vertices to ≤ −(d+1)², and vertices outside the support to ≤ 0.
+  * The entrywise maximum b of the b^{(u)} again satisfies Gb ≤ −1, since at each i a maximizing b^{(u)} dominates.
+  * **Consequence:** for an obtuse set S of roots in P whose Gram matrix is connected and not PSD, z = Σ b_i σ_i lies in
+    the imaginary cone. So φ(s_y z) > 0 for every real root y, i.e. ⟨y,z⟩·h(y) < h(z) ≤ 231r²·Σ_i h(σ_i).
+* **Per-arrow Perron ratios.** With a = y⁺ and c = y⁻ (positive), the eigen-equations read
+  (1+ρ)a_k = Σ_j N⁰_jk a_j + ρ·Σ_j N⁰_kj a_j and (1+ρ⁻¹)c_k = Σ_j N⁰_jk c_j + ρ⁻¹·Σ_j N⁰_kj c_j.
+  For an arrow k → l (N⁰_kl ≥ 1) they give a_l ≤ 2a_k, a_k ≤ (1+ρ)a_l, c_k ≤ 2c_l and c_l ≤ (1+ρ)c_k.
+  * **Caution:** ρ is not polynomial in (n, β). On complete acyclic quivers with all multiplicities β it grows like
+    β^{n−1} (§4), so log ρ = Θ(n·s). Chaining these ratios along paths therefore gives only log(y_max/y_min) = O(n²·s),
+    which is too weak for Theorem X on its own (§5).
+
 ## 4. Data [data]
 
 All data use exact or adaptive-precision arithmetic, at O⁺, with the grid point closest to s² = 2^{1/(n+1)}, the
@@ -221,8 +240,12 @@ adjugate normalization, and J > 0. X was measured at the end of a descent reachi
 | deep random mutations of random connected wild acyclic quivers (multiplicities 1–3) | 6,832 | 3–8 | 2–275 | 1.69 | 0.70 |
 | deep mutations of paths (multiplicities 1–3) | 390 | 6, 8, 10, 12 | 16–257 | 1.17, 1.54, 1.89, 2.23 | 0.75–0.92 |
 | U_k = [[1, −(k+2), k], [0, 1, −2], [0, 0, 1]], k = 2^j | 6 | 3 | 5–101 | 1.42 | X ≈ s + 2 |
+| complete acyclic seeds, multiplicities in [β/2, β] with β = 4 to 256, then 3 mutations | 60 | 4–8 | 6–40 | 1.42 | X/s ≈ 1.1, no growth in n |
 
 * Random families show no growth in n.
+* **Spectral radius vs. X.** On complete acyclic quivers with all multiplicities β, ρ ≈ β^{n−1}: for example ρ ≈ 1.1·10²³
+  at n = 10, β = 200, and log ρ/log(nβ) rises from 1.8 at n = 3 to 7.0 at n = 10. Yet on such seeds X stays at about
+  1.1·s. Huge ρ does not produce a large height range.
 * On paths the maximum ratio grows mildly with n. This is consistent with an additive term of order n, or with an n·s
   term from long paths with large multiplicities.
 
@@ -240,6 +263,10 @@ adjugate normalization, and J > 0. X was measured at the end of a descent reachi
 * **u near a wall.** As u → t_{m,i}, some γ ∈ Γ has φ_u(γ) → 0, so X → ∞. δ-goodness (§3.8) is essential.
 * **Long paths.** For path-like B⁰ with large multiplicities, the Perron entry ratios y^±_i/y^±_j can be exponential in
   n, so an n·s term may be genuine. This is why the target is C·n·(s+1).
+* **Perron ratios alone are too lossy.** Bounding X through y_max/y_min ≤ (1+ρ)^{n−1} (§3.11) gives O(n²·s), because
+  log ρ can be Θ(n·s), while the data show X ≈ s even when ρ ≈ β^{n−1}. A proof must exploit cancellation between the
+  start heights and the slice heights, not bound them separately through Perron-vector entries. The δ-good slice
+  (§3.4), the frame-invariant K (§3.9) and the global witness (§3.11) are the natural tools.
 * **Frames do not enter X.** X(U,ψ) is intrinsic to (U,ψ): Coxeter shifts of the frame are absorbed into κ and u.
   Bounds that track c-vector sizes (exponential in the shift) or CAP-type entry bounds (n⁶) are the wrong route.
 
