@@ -213,3 +213,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: 128k output-limit failures come from long thinking, not tool size → corrected agent instruction; memory saved.
 - 2026-11-30: user: check most recent outputs + update wiki.
 - 2026-11-30: wiki updated with latest batches (18/19/23-vertex selectors, controllers, ReLU gate, capacity generator, selector obstructions, linear-channel obstruction, programmable-selector open problem, stage-3 re-audit note); register23_check.py verified.
+- 2026-11-30: running selector-stabilizer BFS check (9-state claim) for the 23-vertex quiver.
+- 2026-11-30: selector stabilizer VERIFIED (8-state core, C2*C2*C2*Z; prover's 9 likely counts reject state).

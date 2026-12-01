@@ -288,3 +288,12 @@ Held:
   - If that is right in the stage-3 setting (U = Sym ⊕ f(V) with B = Λ⁻¹ ⊕ 2·bil), the stage-3 objection may have
     been mistaken. The remaining gap would be whether the two-row hypothesis really gives hL ⊆ S there.
   - **Queued: a careful re-audit** (could unblock 4m + 2).
+
+## Selector stabilizer check (23-vertex quiver), coordinator 2026-11-30 (`selector_graph_check.py`)
+- **Convention.** Under the row action (q S_i)_j = q_j − q_i H_ij, DABC sends (q,0) to (−q, 1034), matching the
+  extension lemma, so (DABC)² fixes the selector.
+- **Core.** The Stallings core of the orbit Schreier graph of q* = (0,−1480,77,3,0), truncated at |entries| ≤ 10⁷
+  then leaf-pruned, has 8 vertices, 8 edges, 3 loops and cycle rank 1. So the normalized stabilizer is
+  **C₂ * C₂ * C₂ * ℤ**, as claimed.
+- **8 versus 9 states.** The prover's "nine states" likely counts a recognizer's reject state; the group structure
+  agrees.
