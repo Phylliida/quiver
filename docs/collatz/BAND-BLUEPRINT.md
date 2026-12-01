@@ -32,6 +32,7 @@ check files are `lean/scratch-DIST/AxiomsT1.lean`, `AxiomsT2.lean`, `AxiomsB2.le
 | B4 | `Collatz/Tern/Transfer.lean` (ternary instance) | `tern_transfer` |
 | B2 | `Collatz/Tern/Lambda.lean` | `lam3_le_log`, `lam3_ge_log`, `cdist_le_deltaW`, `exists_wwithin_iff` |
 | B5 | `Collatz/Tern/DistanceMain.lean` | `BandLower`, `tern_distance_lower_of_band`, `tern_distance_lower_stop_of_band` |
+| B5 | `Collatz/Tern/Digits.lean` | `phi_le_deltaW`, `digits_le_deltaW` (`𝒮(n) ≤ Δ(n) + 6`), `tern_distance_digits_of_band` (`8 𝒮(n) ≤ d + 44`) |
 
 * **Input for the band count:** `Collatz/Tern/ExtWalk.lean` proves **`deltaW_le_ext`**.
   - Setting: a weighted walk `EWWithin wt w x` in the extended graph on `ℤ[1/3]`, where the edge `y → Cext y`

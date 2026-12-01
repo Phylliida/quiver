@@ -156,3 +156,7 @@ Axioms standard (scratch-DIST/Axioms196.lean, AxiomsU196.lean). Blueprint §7 up
 - wrote Tern/Lambda.lean; building
 - Tern/Lambda.lean builds (lam3_ge_log, lam3_le_log, cdist_le_deltaW, exists_wwithin_iff). Next: Tern/ExtWalk.lean (extended weighted walks ≥ DeltaW via first-integer projection) for band agent; then Tern/DistanceMain.lean (conditional on BandLower Prop).
 - ExtWalk.lean (deltaW_le_ext) + Tern/DistanceMain.lean (conditional assembly) build. Blueprint §0 status added. Next: Tern/Digits.lean (Δ ≥ 𝒮 − 8 via separating-edge potential; d = Ω(𝒮) conditional).
+## DIST SIDE COMPLETE except unconditional assembly (blocked on band_lower). Tern/Digits.lean: Phi potential
+(hitting time of {1,2,4}) ≤ every weighted walk ⇒ Φ ≤ Δ; wtI m ≥ 1 + log₃ m (m ≥ 3) ⇒ 𝒮(n) ≤ Δ(n) + 6;
+tern_distance_digits_of_band: 8𝒮 ≤ d + 44. All std axioms (scratch-DIST/AxiomsB5.lean). Total new: 2610 lines
+(Tern/*.lean + AreaTransfer.lean). Exact λ formula not done (bounds λ = Θ(log) suffice); offered as optional.

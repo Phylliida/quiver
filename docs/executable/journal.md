@@ -279,3 +279,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: B4 transfer VERIFIED (area_of_mutateSeq, tern_transfer; std axioms). Committing.
 - 2026-12-01: distance agent: Lambda, ExtWalk, conditional DistanceMain (BandLower). Verifying.
 - 2026-12-01: Lambda/ExtWalk/conditional assembly VERIFIED (std axioms). Committing (assembly conditional on BandLower = scaffolding).
+- 2026-12-01: distance agent idle (waiting band_lower); offers exact λ or porting D3 to ternary. Checking band blueprint + SC agent progress; verifying Digits.lean.
+- 2026-12-01: Digits.lean VERIFIED. Committing; reassigning diagram-free band parts (c-uses affine bound, |b_n|_H ternary, K-structure algebra) to distance agent.
