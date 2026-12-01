@@ -13,3 +13,7 @@
 - Walk.lean written; building
 ## S1 DONE: Block, Checkpoint, Letter (letter_step), Walk (escB_eq, escB_t_four, frozen_neg, not_signCoherent', reduced/balanced); std axioms scratch-ESC/AxiomsS1.lean. Next S2: Kernel.lean (mutPart, ck16, kernel=block-const, budgets), Descent.lean.
 - Kernel.lean part 1 (mutPart, ck16, letter16, sums); building
+- ker_blockConst PROVED (KerLemma.lean, 46s). Adding budget_blockConst, strict source
+- KerLemma: budget_blockConst + isStrictSource_B0 PROVED. Writing Descent.lean (normalize_len, desc_len, descPath_indep, block_path, shortest_block)
+## S2 DONE: Kernel.lean, KerLemma.lean (ker_blockConst, budget_blockConst, isStrictSource_B0), Descent.lean (normalize_len, desc_len, descPath_indep, block_path, shortest_block). std axioms scratch-ESC/AxiomsS2.lean. Next S3: Group.lean (F-invariance, G∩G^T, mod 8, alt reduction, C powers), Main.lean.
+- S3: writing Group.lean (prodR, F-invariance, mod4/mod8, GGt, red2, altW, C/D growth, length bound)
