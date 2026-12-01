@@ -59,7 +59,8 @@
   - **Upper bound verified** (`distance18_check.py`): the word `(K^{m−1} H A₀^{m−1})^n B₀^n` (16mn mutations) reaches
     the target exactly, with no relabelling, for (m, n) = (1,1), (1,2), (2,1), (2,2), (3,2).
   - **Lower bound** has two halves:
-    - a group half, the lattice-area count (≥ 4mn reflections), brute-forced for small cases;
+    - a group half, the lattice-area count (≥ 4mn reflections). **Confirmed by BFS**: the shortest reflection word is
+      exactly 4, 8, 8 for (m, n) = (1,1), (1,2), (2,1); (2,2) is too large to brute-force;
     - the *metric extraction theorem* (any mutation word yields a reflection word of a quarter of its length). This
       rests on the two-data-row "isotropic-plane rigidity", which is exactly the step our stage-3 audit found
       unproven (the flag argument fails; see SELF-CANCEL.md, stage 3).

@@ -47,7 +47,7 @@ for (m,n) in [(1,1),(1,2),(2,1),(2,2),(3,2)]:
 # r_g r_h = (g h^-1, g^-1 h); BFS over distinct pairs.
 def key(a,b): return (tuple(map(tuple,a)),tuple(map(tuple,b)))
 steps=[(mm(g,adj(h)), mm(adj(g),h)) for g in G for h in G]
-for (m,n) in [(1,1),(1,2),(2,1),(2,2)]:
+for (m,n) in [(1,1),(1,2),(2,1)]:   # (2,2) needs 8 BFS layers; too large
     target=key(comm(m,n),I); frontier={key(I,I):(I,I)}; seen=set(frontier); L=0; found=None
     while found is None and L<4*m*n:
         L+=2; new={}
