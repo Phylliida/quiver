@@ -285,3 +285,10 @@ import QuiverMutation.LinN.StrategyN
 import QuiverMutation.LinN.ProjectN
 import QuiverMutation.LinN.EpochN
 import QuiverMutation.LinN.CausalWire
+import QuiverMutation.LinN.GroupsN
+import QuiverMutation.LinN.BudgetWire
+import QuiverMutation.LinN.TotalEG
+import QuiverMutation.LinN.WireCoreEG
+import QuiverMutation.LinN.WireSegEG
+import QuiverMutation.LinN.WireBudEG
+import QuiverMutation.LinN.FinalN

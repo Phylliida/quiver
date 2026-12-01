@@ -140,10 +140,11 @@ abstract lemmas (§5–§7) take, as named hypotheses bundled in a structure (`S
 
 ### Assembly: exact status and next steps (handoff, 2026-11-30)
 
-**Status:** steps **A–D are done** (agent A–D, 2026-11-30; files `LinN/StrategyN.lean`, `ProjectN.lean`,
-`EpochN.lean`, `CausalWire.lean`, ~1900 lines). They build, have no sorry, use only the standard axioms (17 checks in
-`Tests/Axioms5.lean`), and pass the strict closure check. Steps E–G belong to the second agent. Once E–F prove
-`N_reset ≤ 4·10⁶ n³ (X+1)`, `linN_main` follows from `exists_haltN`, `halt_piN` and `EpochN.counted_total`.
+**Status:** **all steps A–G are done** (2026-11-30). A–D: agent A–D (`StrategyN`, `ProjectN`, `EpochN`,
+`CausalWire`, ~1900 lines). E–G: agent E–G (`GroupsN`, `BudgetWire`, `TotalEG`, `WireCoreEG`, `WireSegEG`,
+`WireBudEG`, `FinalN`, ~2700 lines). **`linN_main` and `linN_main_simple` are proved** (`LinN/FinalN.lean`), with
+exactly the target shape below, no hypotheses beyond the descent setting, standard axioms only (17 + 19 assembly checks
+in `Tests/Axioms5.lean`), strict closure clean (153 modules, no forbidden module).
 Target (coordinator): `linN_main` with the same shape as
 `Lin28.lin28_main` (Final.lean:1410), i.e.
 
@@ -235,13 +236,36 @@ step facts (lower set obtuse, `clean_obtuse`; within-bin pivots folded), `anchor
 (`h(y)` drops by `amp·h(anchor)` per anchor firing), BFS data from `Lin28.exists_conn_witness`/`ConnData`
 (Strategy.lean:842–892). Then `cert_count`: `≤ 20n` bad resets per segment.
 
+**Done** (agent E–G). Abstract layer `GroupsN.lean` (`RunCore`, `Resets`, `SegData`): `fail` (first failure of a
+pattern member at a step `≥ st R`, failures = change or bin crossing, `FailPos`), `anc`, `ref`, `key` (`none` =
+terminal), `ref_mem_Lst`, `card_grps` (`≤ |Lst|+1`), `overlap_le` (first-anchor injectivity; no "strictness" needed
+with the convention "ref = last reset end `≤ fail`" and validity from the phase start), `overlap_lam`,
+`anchor_ratio` (`log₂ M_G = 1 + d_G + 2λ_G` via `causal_chain_N` at `t_G`; bin-crossing case `≤ 1 + λ_G`; terminal
+`M_G = H₀/h_min`), `sum_overlap`, `sum_dG`, `sum_lamG`, `sum_logM`, `card_segs`, `sum_segs` (segments indexed by the
+number of exceptional steps before the phase), `segHyp` (the `SegHyp` instance of a segment; `M = ⌊M_G⌋`),
+`seg_bad` (`≤ 10n+10`). Wiring: `WireCoreEG.lean` (`coreN`, `resetsN` from `reset_data`; `Lst` = resets not followed
+quietly by a further completed reset, `Lst_card_le` `≤ #non-calm + 1` via `never_returnN`; `ExN` = steps changing
+`ℓ` that are not fold steps of `ℓ`, `sum_ExN_le` `≤ 2·#non-calm`), `WireSegEG.lean` (`segN`).
+
 **F. Budget.** Per good reset `R ∈ G` charged to `j` (max `T_j`): `UK_end_le` on the `KRun` of its phase,
 discount `Q_ℓ` (`×2` at sign reversals: `UK_sign_reversal_wired`; `×h_old/h_new` at compressions:
 `UK_compression_short_wired`/`UK_compression_tall` with `k+1 ≤ h(y)/h(b)` from `compression_height`), positive
 steps via `UK_step`, telescoped by `future_budget`: `Σ_{r>k} u_r ≤ 9240 u_k`. `geometric_count'` gives
 `m ≤ 300000(1 + log₂ M_G + q_G)`; `Σ log₂ Q_ℓ ≤ E + nX` (`overlap_telescope`).
 
+**Done** (agent E–G). Abstract: `BudgetWire.lean` (`BudData`, `tail` = n⁵ (6.1) via `disc_telescope`,
+`good_count` via `geometric_count'`, `sum_qG`, `bad_group`, `good_group`, `resets_pos`). Wiring: `WireBudEG.lean`.
+Deviation: the discount is multiplied by `2·h_old/h_new` at **every** Euclidean step on `ℓ` (not only `×2` at sign
+reversals and `×h_old/h_new` at compressions), so `Σ_ℓ log₂ Q_ℓ ≤ 2E + nX` instead of `E + nX`; the final
+arithmetic (`TotalEG.total_resets`) still gives `4·10⁶ n³(X+1)`. `UK_move` (after `Lin28.pot_step`) handles all
+Euclidean steps; `krunN` is the `KRun` of a phase (for `UK_end_le`); `budN` is the instance; `sum_logQ`.
+
 **G. Final.** `good_sum`, `reset_total_n5`, `macro_total_n5`, then `linN_main` from `exists_haltN`, `halt_piN`.
+
+**Done** (agent E–G). `TotalEG.lean`: `RunDataN`, `total_resets` (`Σ_ℓ |Rs_ℓ| ≤ 4·10⁶ n³ (X+1)`; groups
+`≤ n²X + 2n`, `Σ log₂ M_G ≤ g + 3n²X + nX`, `Σ q_G ≤ 3n²X + 2n`, segments `≤ 4n²(X+1)`, bad resets `≤ (10n+10)` per
+segment). `FinalN.lean`: `runDataN`, `resets_le` (the reset bound for runs from `cur = none`), `linN_main`,
+`linN_main_simple`. Nothing conditional remains.
 
 Size estimate: Lin28's global layer is ~3300 lines; this assembly needs a comparable strategy/termination layer
 (A, C) plus groups and wiring (B, D–F), so roughly 4000–6000 lines.

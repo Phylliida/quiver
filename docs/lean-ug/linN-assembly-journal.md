@@ -70,3 +70,13 @@
   Next: WireSegEG (SegData from FiresAt/firesAt_data/clean_obtuse/fairness).
 * WireSegEG.lean compiles: firedN/ampN, segN (all SegData fields). Committing. Next: WireBudEG (QN, UN, U_end via
   KRun of the phase, U_step: firing/move cases after Lin28.pot_step, U_nonneg via UK_ge_wired).
+* WireBudEG part 1 compiles: PK_member/PK_obtuse/PK_pivot/PK_sub_smul, UK_move (Euclidean step on ℓ:
+  U' ≤ 2(h/h')U; compression tall/short, sign reversal, plain, after Lin28.pot_step). Next: ExN_cases, QN, UN,
+  krunN, budN fields, sum_logQ.
+* WireBudEG + FinalN compile. **linN_main and linN_main_simple proved** (FinalN.lean), via runDataN →
+  RunDataN.total_resets → resets_le → EpochN.counted_total. Axioms: 19 checks, standard only (propext,
+  Classical.choice, Quot.sound). Strict closure: 153 modules, forbidden []. Full library build running; then commit
+  and update the blueprint assembly section.
+* Library root `QuiverMutation` builds with the new imports (`lake build QuiverMutation` reports a failure only in
+  the untracked, unimported `SmallCancel/Certificate.lean` of another agent, picked up by the lib glob).
+  `check_axioms.sh 5`: 196 reports, 0 problems. Blueprint assembly section updated (E–G done). Committing.
