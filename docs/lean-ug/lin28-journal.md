@@ -23,3 +23,9 @@
   (§3), amp_le_neighbors, PropData, amplitude_propagation, defK_after_central, FK_after_central (§4).
   Note coordinator's labels: I1 = dominance, I2 = PE (imaginary-cone form), I3 = dihedral limit (my blueprint used
   I1 = PE, I2 = dominance; to be harmonized in the blueprint).
+- Lin28/LocalHeights.lean builds: muP, muP_ge, muP_mul, sign_reversal_height, same_bin_pairing, within_bin_halving,
+  compression_height (§1), limit_pairing_nonpos (§5.2 analytic), defK_anti, FK_anti, FK_sign_reversal (§5.3),
+  FK_compression_short, defK_mul_le, FK_compression_tall (§5.4). Closure 3 modules. Root imports
+  Lin28.LocalHeights; Axioms5 +14 lines; part 5: 87 reports, 0 problems.
+- Next (coordinator order): I1 dominance and I3 dihedral rescaled limit; then survey Lean for I2 (imaginary cone /
+  reflection subgroups) and estimate.

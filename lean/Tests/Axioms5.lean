@@ -75,3 +75,17 @@ import QuiverMutation
 #print axioms QuiverMutation.Frames.two_test_iff_U
 #print axioms QuiverMutation.Frames.sign_test_from_U
 #print axioms QuiverMutation.Frames.signTest_iff
+#print axioms QuiverMutation.Lin28.PK_run
+#print axioms QuiverMutation.Lin28.phase_reset_contraction
+#print axioms QuiverMutation.Lin28.reset_contraction
+#print axioms QuiverMutation.Lin28.amp_le_neighbors
+#print axioms QuiverMutation.Lin28.amplitude_propagation
+#print axioms QuiverMutation.Lin28.defK_after_central
+#print axioms QuiverMutation.Lin28.FK_after_central
+#print axioms QuiverMutation.Lin28.sign_reversal_height
+#print axioms QuiverMutation.Lin28.compression_height
+#print axioms QuiverMutation.Lin28.same_bin_pairing
+#print axioms QuiverMutation.Lin28.limit_pairing_nonpos
+#print axioms QuiverMutation.Lin28.FK_sign_reversal
+#print axioms QuiverMutation.Lin28.FK_compression_short
+#print axioms QuiverMutation.Lin28.FK_compression_tall
