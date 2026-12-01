@@ -68,3 +68,25 @@ mutation-acyclic, and the hypothesis is a **certificate of non-mutation-acyclici
   3-vertex quivers there is a complete dichotomy: mutation-acyclic, or covered by Theorem 3.
 - **Even n:** corank 1 is impossible, so Theorem 3 covers nothing. Theorem 4 needs a singular matrix, which is rare.
 - **Odd n:** coverage decays roughly like the chance that the kernel generator has constant sign.
+
+## Corank and restoring groups (`improved-gadget-3.txt` lines 3148–4300), coordinator review 2026-11-30
+Numerics: `corank_checks.py`, all pass.
+- **Flat directed cycles.** For n = 5–9 the flat orbit sizes are 11, 18, 29, 47, 76, the Lucas numbers, as claimed.
+  The 4-cycle has 6 states, restoring flat words are powers of Tang's word T = 1324, and the pair-sum matrix
+  `[[3,2],[−2,−1]]` is right.
+  - The zero-charge invariant `H_M` checks out (3000 random rows).
+  - The drift is right too: Tang's rows give F_fg = 8n (40 after T⁵).
+- **Markov register.** Anchor-row decidability, with the stabilizer of a nonzero row trivial or cyclic (uses the
+  GadgetMin plateau classification). Plausible.
+- **Initially flat systems.** The components are weight-2 directed cycles; flat-only reachability is decidable via
+  integer lattice membership. Plausible.
+- **Kernel determination (strict).** Restoring words that agree on v agree on every frozen extension, by strict
+  normalization. Plausible; it's the same mechanism as KDesc. Hence the restoring group embeds in GL_r(ℤ), r = corank.
+- **Corank 2: virtually cyclic restoring groups**, via the pointed orbit cone with two boundary rays. Plausible. The
+  weight-4 4-cycle example is checked: `R_T = [[−1,4],[−4,15]]`, (1,1) → (3,11) → (41,153) → (571,2131) → (7953,29681).
+- **Corank 3.** The Sym² representation of ⟨[[1,4],[0,1]], [[1,0],[4,1]]⟩ keeps `R_g v ≥ (1,1,2)` on 3000 random
+  words. Context (coordinator): F₂ × F₂ needs GL₄. Subgroup membership is undecidable in SL(4,ℤ) (Mikhailova) and a
+  long-standing open problem in SL(3,ℤ). So corank 3 sits exactly at a famous open problem.
+- **Caveat.** These are statements about restoring words for a *fixed* principal matrix under strict or flat
+  hypotheses, not about unrestricted mutation equivalence. The new facts are now in `PROVER-PROMPT-DECIDE.md`
+  (F9–F11, D6).

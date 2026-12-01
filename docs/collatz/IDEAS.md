@@ -43,3 +43,13 @@
   Use: pure-left relator macros, hence **linear** certificates O(𝒮). The prover gets 494 vertices for this, using
   Ol'shanskii. Our pipeline without Ol'shanskii would give 11 generators, 40 relators, 24·40 + 28 = 988 vertices.
   Not a priority; only relevant if we build certificates.
+
+## Fifth batch (`collatz quiver.txt` lines 2696–3041), coordinator review 2026-11-30
+- **Macro library.** 36 cross-commutation macros and 10 lifted relator macros, implemented by the prover in Python,
+  for a 494-vertex quiver; 5.7·10¹⁰ mutations for n = 27. Unverified by us. The 134-vertex compiler is still shorter
+  in practice.
+- **The commutator identity** `[UA,VB]k⁻¹ = U[A,V]U⁻¹·[UV,k]·k[U,VB]k⁻¹`, with k = [A,B], U = [Y,A], V = [Y,B], holds
+  in the free group, and its inverse is [[A,B],Y]. Checked in `docs/kernel-descent/corank_checks.py`.
+- **Improved lifting.** Embed G in [K,K] for a 2-generator K with r relators, then add 6 relations, giving 4
+  generators and r + 6 relators, so N ≤ 12r + 86 (206 for ternary Collatz). This needs Ol'shanskii's CEP for the first
+  step, so it's out of scope for our verified pipeline.

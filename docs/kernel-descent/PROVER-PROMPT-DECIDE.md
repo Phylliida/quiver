@@ -104,6 +104,37 @@ arrow has a source vertex, whose row is ≥ 0 and nonzero, so it has no positive
   - n = 9: 0.4%.
 - For even n, corank 1 is impossible.
 
+**F9 (kernel determination, strict case; paper proof).** Let P be all-even with v > 0, `Pv = 0` and strict budgets.
+If two words w₁, w₂ both restore P (labelled) and transport v to the same vector, they act identically on every
+extension of P by frozen rows, including the frozen–frozen block.
+- *Proof:* w₁w₂⁻¹ restores P and fixes v. Strict normalization (F3) leaves no surviving step, so the word reduces to
+  the empty word by cancellations and commutations.
+- So the group of restoring transformations embeds in GL_r(ℤ), where r = corank P.
+
+**F10 (corank 2; paper proof).** Under the hypotheses of F9 with corank 2, the restoring group is virtually cyclic.
+- The orbit of v spans a pointed invariant cone in the 2-dimensional kernel. The subgroup fixing both boundary rays
+  has index ≤ 2 and acts diagonally with eigenvalues λ, λ⁻¹, which gives a discrete subgroup of ℝ.
+- For a fixed such P, reachability with the same target principal matrix is decidable whenever some frozen row has
+  nonzero restriction to the kernel.
+- More generally, if the orbit cone is polyhedral of dimension d, the restoring group is virtually ℤ^k with k ≤ d − 1.
+- **Example.** The weight-4 directed 4-cycle with v = 𝟏 is a strict source of corank 2. The word 1324 restores it
+  and acts on kernel coordinates (a, b, a, b) by `[[−1,4],[−4,15]]`: (1,1) ↦ (3,11) ↦ (41,153) ↦ (571,2131).
+  So one endpoint matrix carries infinitely many transported primitive kernel vectors.
+
+**F11 (flat directed cycles; paper proofs, formulas checked numerically).** Take a directed cycle of weight-2 edges
+with v = 𝟏, and allow arbitrary frozen rows.
+- **Length n ≥ 5.** Every flat word reduces to mutating an independent set once. The labelled flat orbit has size
+  F_{n−1} + F_{n+1} (Lucas numbers 11, 18, 29, …), and restoring flat words act trivially on the full matrix.
+- **Length 4.** The flat orbit has 6 principal matrices, and restoring flat words are powers of T = 1324.
+  - With q = (a, b, c, d), the pair sums (a+c, b+d) evolve by `[[3,2],[−2,−1]]` under T.
+  - For zero charge, with M = |a+c|, s = sign(a+c), u = a−c and v′ = −s(b−d), the quantity
+    `max(|u − v′|, |u + v′| − 2M)` is invariant, so zero-charge rows are periodic.
+  - The frozen–frozen block can still drift linearly; for Tang's rows (2,−2,2,−2) and (0,2,−2,0), `F_fg(n) = 8n`.
+- **Length 3 (Markov register).** Simultaneous reachability of any number of frozen rows is decidable. The stabilizer
+  of a nonzero row is trivial or cyclic.
+- **Consequence.** If every vertex of a positive-kernel all-even P is flat, the components are weight-2 directed
+  cycles. Flat-only reachability is then decidable, via integer lattice membership for the drifts.
+
 ## 3. Barriers and known dead ends
 
 **D1 (undecidability; Tang 2026, machine-checked).** There is a fixed all-even, fully mutable B₀ (no frozen vertices)
@@ -141,11 +172,21 @@ isomorphism, which is GI-hard. So polynomial time is meant modulo that test (Tar
 **D5 (evenness).** F2, and with it F3–F7, uses `|b_kj| ≥ 2` for nonzero entries, which only evenness guarantees along
 a whole mutation class. The targets keep the all-even hypothesis.
 
+**D6 (corank 3 is where the linear obstruction ends).**
+- `U = [[1,4],[0,1]]` and `V = [[1,0],[4,1]]` freely generate F₂. Acting on symmetric 2×2 matrices by X ↦ gXgᵀ, in
+  coordinates (x, z, x+2y+z), they give an action on ℤ³ in which v = (1,1,2) satisfies R_g v ≥ v for every g, and the
+  stabilizer of v is trivial.
+- So nothing like F10 holds in corank 3 at the level of linear algebra. Realizing this action by mutations is open.
+- Restoring groups embed in GL_r(ℤ) (F9). F₂ × F₂ first appears at r = 4, and Tang-style undecidability goes through
+  membership in F₂ × F₂.
+
 ## 4. Already settled (do not resubmit)
 - Corank 1 with a weak source, arbitrary target: decidable (F6).
 - Corank 1 with a strict source: decidable, with a unique strict source (F4).
 - Any corank, under the target condition of F7: decidable.
 - n = 3: decidability is classical (Beineke–Brüstle–Hille).
+- Corank 2, strict, fixed principal matrix, target with the same principal matrix: decidable (F10).
+- Flat-only reachability when every vertex is initially flat: decidable (F11).
 
 ## 5. The targets
 
