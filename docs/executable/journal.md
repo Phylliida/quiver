@@ -329,3 +329,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: N4 reported (Mat 54/62 via Stage3). Verifying.
 - 2026-12-01: N4 VERIFIED: collatz_quiverN3_iff Mat 54, exists_undecidable_quiver_62. Committing. Distance agent finished.
 - 2026-12-01: distance agent finished -> reuse it (SendMessage) for ESC Lean formalization (brief docs/sign-coherence/ESC-LEAN-BRIEF.md).
+- 2026-12-01: Ren R1 reported (Higman cone, 106 modules 24.7k lines). Verifying.
+- 2026-12-01: ESC S1 reported. Verifying R1 axioms + S1.
+- 2026-12-01: ESC S1 VERIFIED; Ren R1 VERIFIED (higman_embedding etc std axioms). Committing S1 + R1 cone.
