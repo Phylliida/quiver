@@ -297,3 +297,20 @@ Held:
   **C₂ * C₂ * C₂ * ℤ**, as claimed.
 - **8 versus 9 states.** The prover's "nine states" likely counts a recognizer's reject state; the group structure
   agrees.
+
+## Undecidable selector architecture: 59 → 47 vertices (`improved-gadget-3.txt` lines 15191–18325), review 2026-11-30
+- **Shared-cycle selector.** Each helper batch A_g adds a selector-preserving cycle (DA_gBC)², which imposes
+  [g, G₋₁] = [g, G₀] = [g, G₁] = 1 and θ(g) = g⁻¹ in the common quotient. With helpers g_i = R̃_i, an undecidable
+  presentation gives **N = 4r + 23 (59 for r = 9)**.
+- **Relator packing.** Use t commuting copies (infrastructure a^{2t}, [b, aⁱ b a⁻ⁱ]), with each helper carrying
+  t conjugated relators: **N(r,t) = 23 + 4(t + ⌈r/t⌉), giving 47 for r = 9, t = 3**. Asymptotically 23 + 8√r.
+- **Dependencies (all unverified):**
+  - Ol'shanskii's CEP, used **twice** (free subgroups with CEP in virtually free groups);
+  - the selector soundness chain: dynamic freezing of 3 data vertices, pair extraction, the two-row flag argument,
+    internal correction loops, relabelling;
+  - the numerical hard-group matrix was not materialized.
+  
+  The prover's sample instances (with generic normals, not real relators) check selector cores of 44 and 32 states.
+- **Route to verification:** replace both CEP uses by explicit free-product C′(1/6) small cancellation (our
+  `SmallCancel/` target), and re-audit the two-row flag argument (queued). Prover prompt:
+  `docs/size-reduction/PROVER-PROMPT-CEPFREE-47.md`.

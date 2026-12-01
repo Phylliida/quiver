@@ -217,3 +217,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: selector stabilizer VERIFIED (8-state core, C2*C2*C2*Z; prover's 9 likely counts reject state).
 - 2026-11-30: SC GATE reported (letter_not_mem_normalClosure, Diagram/ 9 files 2912 lines). Verifying.
 - 2026-11-30: SC GATE VERIFIED (letter_not_mem_normalClosure, no_monogon, vanKampen std axioms; 2912 lines, low end of estimate). Committed. Agent → free products (est 1.5–2.5k) → M5 → M6.
+- 2026-11-30: user: write programmable-selector prover prompt + check updated logs.
+- 2026-11-30: reviewed ig3 15191–18325: shared-cycle selector (59) and relator packing N=23+4(t+⌈r/t⌉)=47 for KLR — relies on Ol'shanskii CEP twice + unverified selector soundness. Collatz 12600–14222: direct quiver computer with scale detector + scheduler (outline only). Writing CEP-free prover prompt.
+- 2026-11-30: wrote docs/size-reduction/PROVER-PROMPT-CEPFREE-47.md (lint clean); wiki updated (47-vertex claim, open problem now CEP-free).

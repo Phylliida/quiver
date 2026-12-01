@@ -19,7 +19,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 |---|---|
 | **x₀-isotropy conjecture** (would unlock stage 3, 4m + 2): bil(z_h, z_h) ≥ 0, with equality iff h ∈ C | numerically supported (37k words); `SELF-CANCEL.md` stage 3 |
 | synchronization: replace ℤ in the 16-vertex register's F₃ ×_ℤ F₃ by an undecidable quotient | the main route below 50 vertices |
-| **programmable selector**: make one selector's stabilizer graph encode several independent relators (target: an undecidable presentation) | 23-vertex version already gives the nonabelian ℤ * C₂ |
+| ~~programmable selector~~: done by the prover (shared-cycle selector **59**, relator packing **47** vertices for KLR) [paper] | now open: **make it CEP-free** (prompt `docs/size-reduction/PROVER-PROMPT-CEPFREE-47.md`) and audit the selector soundness |
 | stage-3 re-audit of the flag argument | queued; if valid, 4m + 2 (KLR 242, Collatz 194) |
 | small cancellation formalized (Collatz 100, KLR 124) | in progress (`SmallCancel/`) |
 | an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |

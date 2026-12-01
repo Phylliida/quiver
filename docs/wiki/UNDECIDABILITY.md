@@ -51,4 +51,5 @@ Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/
 |---|---|---|
 | shared centralization | 78 | the CEP for C′(1/12) and stage 3 |
 | periodic conjugation | 62 | Ol'shanskii's CEP and stage 3 |
-| sub-50 targets | 46–49 | open; partly obstructed (OBSTRUCTIONS.md §3) |
+| shared-cycle selector | 59 = 4r + 23 | Ol'shanskii's CEP and selector soundness |
+| **relator packing** | **47** = 23 + 4(t + ⌈r/t⌉), r = 9, t = 3 | Ol'shanskii's CEP (twice) and selector soundness; CEP-free prompt written |
