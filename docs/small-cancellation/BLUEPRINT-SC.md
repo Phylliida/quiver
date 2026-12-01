@@ -377,7 +377,7 @@ Variant B (§1.4) replaces SC-M6 by ~800–1,200 lines (no generic-layer copy, n
 1. SC-M0, SC-M1 (cheap, independent, de-risk the certificate and the exact definitions).
 2. **Gate:** SC-M2 + SC-M3 + SC-M4 **for free groups only** (all factors `ℤ`, no merging, no `i`-vertices): the
    classical Greendlinger lemma, ≈ 6–8k lines. Decide at the end of this step whether to continue (budget overrun
-   > 1.5× ⟹ stop and keep the 196/244 instances).
+   > 1.5× ⟹ stop and keep the 196/244 instances). **User 2026-11-30: tolerance raised to 3×.**
 3. Generalize M2–M4 to free products (corner merging, `i`-vertices, split syllables): +1.5–3k.
 4. SC-M5, SC-M6; final theorems `collatz_quiverJ_iff : (∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceJ
    (collatzTargetJ n)` with `NSC2 = 100`, and the KLR analogue (`124`), standard axioms only.
