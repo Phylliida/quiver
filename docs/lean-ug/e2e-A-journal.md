@@ -157,3 +157,4 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
   cost_decidePolyN_le, **mutationAcyclic_in_P_N with k = 118**. Axiom check of 30 new declarations OK (standard
   only); strict closure 303 modules, clean. Imports + 30 #print axioms lines appended; library build + check_axioms 5
   running in background.
+- Library build OK (lake build QuiverMutation); check_axioms 5 OK (296/296). Committed c926dadd, 9cb8758b. Stopping.
