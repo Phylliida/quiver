@@ -18,3 +18,7 @@ Plan:
 
 Out of scope: Ol'shanskii's hyperbolic-group CEP; the 62-vertex periodic-conjugation route (needs CEP in F₂ ⋊ (C₂×C₂),
 which is not a free product).
+
+**Blueprint written 2026-11-30: [`BLUEPRINT-SC.md`](BLUEPRINT-SC.md)** (audit: the compression is sound given
+LS Cor. V.9.4 for `C₂*C₂*C₂*K`; flags in §1.3; estimate 11–21k lines, diagram layer 7–13k; gate = free-group
+Greendlinger first). Numerical check of the window certificate: `window_experiment.py`.
