@@ -1209,6 +1209,186 @@ lemma macro_class {g : ℕ → Cfg B φ} {t : ℕ} (h : IsMacro hmin (g t) (g (t
     · exact Or.inl fun hc => hb (hc y)
   · exact Or.inl (move_not_calm hs ⟨⟨hij, hp, hlt⟩, hth, hst⟩)
 
+
+open Classical in
+/-- **The completed resets of a run**: at most `10⁷(n+1)¹³(X+1)` (log 28 §9). -/
+theorem resets_bound {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 : (g 0).cur = none) {H0 : ℝ}
+    (hH0 : ∀ k, ev φ ((g 0).st.1 k) ≤ H0) (hn : 1 ≤ n) :
+    ((((range T).filter fun t => ∃ y σ, ResetAt hmin g t y σ).card : ℕ) : ℝ) ≤
+      10 ^ 7 * ((n : ℝ) + 1) ^ 13 * (Real.logb 2 (H0 / hmin) + 1) := by
+  set X := Real.logb 2 (H0 / hmin)
+  have hmH : hmin ≤ H0 := (hmin_le hs (g 0).st ⟨0, hn⟩).trans (hH0 _)
+  have hX : 0 ≤ X := Real.logb_nonneg one_lt_two (by rw [le_div_iff₀ hs.hm]; linarith)
+  set Pat := (univ : Finset (Finset (Fin n))).filter fun K => 1 ≤ K.card ∧ K.card ≤ 10 with hPat
+  have hsub : ((range T).filter fun t => ∃ y σ, ResetAt hmin g t y σ) ⊆
+      ((univ : Finset (Fin n)) ×ˢ Pat).biUnion fun p => (range T).filter fun t => Charged hmin g t p.1 p.2 := by
+    intro t ht
+    obtain ⟨htT, y, σ, hr⟩ := mem_filter.1 ht
+    set P := insert σ (I0 (g t) y)
+    have hpp := pattAt_props hs hr.1.1.2.1 hr.2.2.1
+    obtain ⟨-, -, hne, h10, -, -⟩ := hpp
+    refine mem_biUnion.2 ⟨(y, pattAt (g t).st hmin y P), mem_product.2 ⟨mem_univ _, ?_⟩, ?_⟩
+    · exact mem_filter.2 ⟨mem_univ _, card_pos.2 hne, h10⟩
+    · exact mem_filter.2 ⟨htT, σ, hr, rfl⟩
+  have h1 := card_le_card hsub
+  have h2 := card_biUnion_le (s := (univ : Finset (Fin n)) ×ˢ Pat)
+    (t := fun p => (range T).filter fun t => Charged hmin g t p.1 p.2)
+  have h3 : ((((univ : Finset (Fin n)) ×ˢ Pat).biUnion fun p =>
+      (range T).filter fun t => Charged hmin g t p.1 p.2).card : ℝ) ≤
+      ∑ p ∈ (univ : Finset (Fin n)) ×ˢ Pat, (10 ^ 6 * ((n : ℝ) + 1) ^ 2 * (X + 1)) := by
+    calc _ ≤ (∑ p ∈ (univ : Finset (Fin n)) ×ˢ Pat,
+          ((range T).filter fun t => Charged hmin g t p.1 p.2).card : ℝ) := by
+          exact_mod_cast h2
+      _ ≤ _ := sum_le_sum fun p _ => pair_bound hs hrun h0 hH0 hn p.1 p.2
+  rw [sum_const, card_product, card_univ, Fintype.card_fin, nsmul_eq_mul] at h3
+  have hPc : (Pat.card : ℝ) ≤ 10 * (n : ℝ) ^ 10 := by
+    have := card_patterns_le (ι := Fin n)
+    rw [Fintype.card_fin] at this
+    exact_mod_cast this
+  have hM : 0 ≤ 10 ^ 6 * ((n : ℝ) + 1) ^ 2 * (X + 1) := by positivity
+  have h4 : ((n * Pat.card : ℕ) : ℝ) * (10 ^ 6 * ((n : ℝ) + 1) ^ 2 * (X + 1)) ≤
+      (n : ℝ) * (10 * (n : ℝ) ^ 10) * (10 ^ 6 * ((n : ℝ) + 1) ^ 2 * (X + 1)) := by
+    push_cast
+    apply mul_le_mul_of_nonneg_right _ hM
+    exact mul_le_mul_of_nonneg_left hPc (Nat.cast_nonneg n)
+  have h5 := reset_total_bound (n := n) hX
+  have h1' : ((((range T).filter fun t => ∃ y σ, ResetAt hmin g t y σ).card : ℕ) : ℝ) ≤
+      ((((univ : Finset (Fin n)) ×ˢ Pat).biUnion fun p =>
+        (range T).filter fun t => Charged hmin g t p.1 p.2).card : ℝ) := by
+    exact_mod_cast h1
+  linarith
+
+open Classical in
+/-- **The macro-step count of every run** (log 28 §9): every run of the strategy from a configuration without
+PSD set, with initial heights `≤ H₀`, makes at most `10¹³ n¹⁷ (X+1)` macro-steps (PSD-macro selections and
+Euclidean macro-moves), `X = log₂(H₀/h_min)`. -/
+theorem macro_count {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 : (g 0).cur = none) {H0 : ℝ}
+    (hH0 : ∀ k, ev φ ((g 0).st.1 k) ≤ H0) (hn : 1 ≤ n) :
+    ((((range T).filter fun t => IsMacro hmin (g t) (g (t + 1))).card : ℕ) : ℝ) ≤
+      10 ^ 13 * (n : ℝ) ^ 17 * (Real.logb 2 (H0 / hmin) + 1) := by
+  set X := Real.logb 2 (H0 / hmin) with hXdef
+  have hmH : hmin ≤ H0 := (hmin_le hs (g 0).st ⟨0, hn⟩).trans (hH0 _)
+  have hX : 0 ≤ X := Real.logb_nonneg one_lt_two (by rw [le_div_iff₀ hs.hm]; linarith)
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  set NC := (range T).filter fun t => ¬ Calm hmin g t
+  set Rs := (range T).filter fun t => ∃ y σ, ResetAt hmin g t y σ
+  set Us := (range T).filter fun t => (g (t + 1)).I.card = (g t).I.card + 1
+  set Fs := (range T).filter fun t => ∃ y, FreshSel hmin g t y
+  set Ds := (range T).filter fun t => (g (t + 1)).I.card < (g t).I.card
+  set Ms := (range T).filter fun t => IsMacro hmin (g t) (g (t + 1))
+  have hNC : (NC.card : ℝ) ≤ n * X := noncalm_le hs hrun hH0
+  have hRs : (Rs.card : ℝ) ≤ 10 ^ 7 * ((n : ℝ) + 1) ^ 13 * (X + 1) := resets_bound hs hrun h0 hH0 hn
+  -- the macro-steps
+  have hMs : Ms.card ≤ NC.card + Rs.card + Us.card + Fs.card := by
+    have hsub : Ms ⊆ NC ∪ Rs ∪ Us ∪ Fs := by
+      intro t ht
+      obtain ⟨htT, hm⟩ := mem_filter.1 ht
+      rcases macro_class hs hm with h | h | h | h
+      · exact mem_union_left _ (mem_union_left _ (mem_union_left _ (mem_filter.2 ⟨htT, h⟩)))
+      · exact mem_union_left _ (mem_union_left _ (mem_union_right _ (mem_filter.2 ⟨htT, h⟩)))
+      · exact mem_union_left _ (mem_union_right _ (mem_filter.2 ⟨htT, h⟩))
+      · exact mem_union_right _ (mem_filter.2 ⟨htT, h⟩)
+    calc Ms.card ≤ (NC ∪ Rs ∪ Us ∪ Fs).card := card_le_card hsub
+      _ ≤ (NC ∪ Rs ∪ Us).card + Fs.card := card_union_le _ _
+      _ ≤ (NC ∪ Rs).card + Us.card + Fs.card := by have := card_union_le (NC ∪ Rs) Us; omega
+      _ ≤ NC.card + Rs.card + Us.card + Fs.card := by have := card_union_le NC Rs; omega
+  -- the growth steps of the PSD set
+  have hDs : Ds.card ≤ NC.card + Rs.card + Fs.card := by
+    have hsub : Ds ⊆ NC ∪ Rs ∪ Fs := by
+      intro t ht
+      obtain ⟨htT, hlt⟩ := mem_filter.1 ht
+      rcases (psi_step hs (hrun t (mem_range.1 htT))).2 hlt with h | h | h
+      · exact mem_union_left _ (mem_union_left _ (mem_filter.2 ⟨htT, h⟩))
+      · exact mem_union_left _ (mem_union_right _ (mem_filter.2 ⟨htT, h⟩))
+      · exact mem_union_right _ (mem_filter.2 ⟨htT, h⟩)
+    calc Ds.card ≤ (NC ∪ Rs ∪ Fs).card := card_le_card hsub
+      _ ≤ (NC ∪ Rs).card + Fs.card := card_union_le _ _
+      _ ≤ NC.card + Rs.card + Fs.card := by have := card_union_le NC Rs; omega
+  have hUs : (Us.card : ℝ) ≤ n + n * Ds.card := by
+    have hpt : ∀ t ∈ range T, ((if t ∈ Us then 1 else 0 : ℝ) - if t ∈ Ds then (n : ℝ) else 0) ≤
+        ((g (t + 1)).I.card : ℝ) - (g t).I.card := by
+      intro t ht
+      have hle := (psi_step hs (hrun t (mem_range.1 ht))).1
+      have hcard : (g t).I.card ≤ n := by
+        have := card_le_univ (g t).I; rwa [Fintype.card_fin] at this
+      have hle' : ((g (t + 1)).I.card : ℝ) ≤ (g t).I.card + 1 := by exact_mod_cast hle
+      have hcard' : ((g t).I.card : ℝ) ≤ n := by exact_mod_cast hcard
+      by_cases hU : t ∈ Us
+      · have hU' : ((g (t + 1)).I.card : ℝ) = (g t).I.card + 1 := by exact_mod_cast (mem_filter.1 hU).2
+        have hD : t ∉ Ds := fun hD => by have := (mem_filter.1 hD).2; have := (mem_filter.1 hU).2; omega
+        rw [if_pos hU, if_neg hD]; linarith
+      · by_cases hD : t ∈ Ds
+        · rw [if_neg hU, if_pos hD]
+          have : (0 : ℝ) ≤ (g (t + 1)).I.card := Nat.cast_nonneg _
+          linarith
+        · rw [if_neg hU, if_neg hD]
+          have h1 : ¬ (g (t + 1)).I.card = (g t).I.card + 1 := fun h => hU (mem_filter.2 ⟨ht, h⟩)
+          have h2 : ¬ (g (t + 1)).I.card < (g t).I.card := fun h => hD (mem_filter.2 ⟨ht, h⟩)
+          have : (g (t + 1)).I.card = (g t).I.card := by omega
+          rw [this]; simp
+    have hsum := sum_le_sum hpt
+    have htel : ∑ t ∈ range T, (((g (t + 1)).I.card : ℝ) - (g t).I.card) = (g T).I.card - (g 0).I.card := by
+      have := sum_range_telescope (fun t => -(((g t).I.card : ℝ))) T
+      simp only [neg_sub_neg] at this
+      linarith
+    rw [htel, sum_sub_distrib, sum_ite_mem, sum_ite_mem, sum_const, sum_const,
+      inter_eq_right.2 (filter_subset _ _), inter_eq_right.2 (filter_subset _ _)] at hsum
+    simp only [nsmul_eq_mul, mul_one] at hsum
+    have hT : ((g T).I.card : ℝ) ≤ n := by
+      have := card_le_univ (g T).I; rw [Fintype.card_fin] at this; exact_mod_cast this
+    have h0' : (0 : ℝ) ≤ (g 0).I.card := Nat.cast_nonneg _
+    linarith
+  -- fresh selections
+  have hFs : (Fs.card : ℝ) ≤ n * (NC.card + 1) := by
+    have hsub : Fs ⊆ univ.biUnion fun y => (range T).filter fun t => FreshSel hmin g t y := by
+      intro t ht
+      obtain ⟨htT, y, hy⟩ := mem_filter.1 ht
+      exact mem_biUnion.2 ⟨y, mem_univ _, mem_filter.2 ⟨htT, hy⟩⟩
+    have hy : ∀ y, ((range T).filter fun t => FreshSel hmin g t y).card ≤ NC.card + 1 := by
+      intro y
+      set A := (range T).filter fun t => FreshSel hmin g t y
+      by_cases hA : A.Nonempty
+      · have h := sep_card A NC (fun t ht t' ht' hlt => by
+          obtain ⟨u, h1, h2, h3⟩ := fresh_sep hs hrun hlt (mem_range.1 (mem_filter.1 ht').1)
+            (mem_filter.1 ht).2 (mem_filter.1 ht').2
+          exact ⟨u, mem_filter.2 ⟨mem_range.2 (lt_trans h2 (mem_range.1 (mem_filter.1 ht').1)), h3⟩, h1, h2⟩) hA
+        have := card_le_card (filter_subset (· < A.max' hA) NC)
+        omega
+      · rw [not_nonempty_iff_eq_empty.1 hA]; simp
+    have h1 := card_le_card hsub
+    have h2 := card_biUnion_le (s := univ) (t := fun y => (range T).filter fun t => FreshSel hmin g t y)
+    have h3 : ∑ y ∈ (univ : Finset (Fin n)), ((range T).filter fun t => FreshSel hmin g t y).card ≤
+        ∑ _y ∈ (univ : Finset (Fin n)), (NC.card + 1) := sum_le_sum fun y _ => hy y
+    rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h3
+    have : Fs.card ≤ n * (NC.card + 1) := by omega
+    exact_mod_cast this
+  -- the final arithmetic
+  have hMs' : (Ms.card : ℝ) ≤ NC.card + Rs.card + Us.card + Fs.card := by exact_mod_cast hMs
+  have hDs' : (Ds.card : ℝ) ≤ NC.card + Rs.card + Fs.card := by exact_mod_cast hDs
+  set E0 : ℝ := NC.card + 1 with hE0
+  have hE0le : E0 ≤ n * X + 1 := by linarith
+  have hE0nn : 0 ≤ E0 := by positivity
+  have hR0 : (0 : ℝ) ≤ Rs.card := Nat.cast_nonneg _
+  have hNC0 : (0 : ℝ) ≤ NC.card := Nat.cast_nonneg _
+  have hNm : (Ms.card : ℝ) ≤ 2 * ((n : ℝ) + 1) ^ 4 * (Rs.card + n * E0) + E0 := by
+    have hA : (Ms.card : ℝ) ≤ ((n : ℝ) + 1) * Rs.card + ((n : ℝ) + 1) ^ 2 * E0 := by
+      have h1 : (Fs.card : ℝ) ≤ n * E0 := by rw [hE0]; exact hFs
+      have e1 : (n : ℝ) * Ds.card ≤ n * (NC.card + Rs.card + Fs.card) :=
+        mul_le_mul_of_nonneg_left hDs' (by positivity)
+      have e2 : ((n : ℝ) + 1) * Fs.card ≤ ((n : ℝ) + 1) * (n * E0) :=
+        mul_le_mul_of_nonneg_left h1 (by positivity)
+      have e3 : (NC.card : ℝ) = E0 - 1 := by rw [hE0]; ring
+      rw [e3] at e1 hMs'
+      nlinarith
+    have hp24 : ((n : ℝ) + 1) ^ 2 ≤ ((n : ℝ) + 1) ^ 4 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    have hp14 : ((n : ℝ) + 1) ≤ ((n : ℝ) + 1) ^ 2 := by nlinarith
+    have hB1 : ((n : ℝ) + 1) ≤ 2 * ((n : ℝ) + 1) ^ 4 := by nlinarith
+    have hB2 : ((n : ℝ) + 1) ^ 2 ≤ 2 * ((n : ℝ) + 1) ^ 4 * n := by nlinarith
+    have f1 := mul_le_mul_of_nonneg_right hB1 hR0
+    have f2 := mul_le_mul_of_nonneg_right hB2 hE0nn
+    nlinarith
+  exact macro_bound hn hX hRs hE0le hE0nn hNm
+
 end Global
 
 
