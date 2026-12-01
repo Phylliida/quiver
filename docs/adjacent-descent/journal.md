@@ -1275,3 +1275,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 
 ## 2026-11-30 careful accounting
 - USER: do more careful accounting. Plan: (1) replace certStageC (Z^110) by two-test certificate (acyclic end Gram + λ₊ sign test; two_test_sound) → descent dominant (~Z^88); (2) audit/sharpen per-macro-step cost (oracle charge Z^33 on size Z^7 queries; affine jump). Spawning 2 agents.
+- Spawned A_Two a96cd676 (two-test certificate, decidePolyN2, k2) and A_Sharp a11d6522 (cost audit + sharper per-step/run bounds).
