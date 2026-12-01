@@ -264,3 +264,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: prover ESC counterexample: 16 mutable vertices, two panels L/R, X coupling, X -> R_i X / X R_i^T; monotone via strict source + block gathering + G∩G^T={I}. Verifying numerically.
 - 2026-11-30: ESC counterexample VERIFIED (numerics + logic); C-entries grow. NOTE/wiki updated. Committing.
 - 2026-11-30: wrote docs/sign-coherence/ESC-COUNTEREXAMPLE-PROOF.md (full proof; fixed F+adj(F)=4I step). Committing.
+- 2026-11-30: distance agent: 196 transfer (collatz196_distance_lower/upper, _fin). Verifying.
+- 2026-11-30: 196 transfer VERIFIED (build OK, std axioms). Committing; resuming agent on stretch.

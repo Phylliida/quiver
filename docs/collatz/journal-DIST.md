@@ -96,3 +96,29 @@ Axioms standard (scratch-DIST/AxiomsD4.lean). Next: D5 Collatz/DistanceMain.lean
 - New files: Tang/ForwardLen (U1), Tang/MCost (U2), Tang/CompileN (U3), Collatz/Derivation (U4),
   Collatz/DistanceUpper (U5); 1079 lines. Axioms standard (scratch-DIST/AxiomsU.lean). No sorry.
 - Remaining: 196-vertex transfer (both bounds), then the digit-weighted stretch (blueprint first).
+- (coordinator: upper bound committed 7ee6cea9; next 196 transfer). Reading WordProblem/TwoGen.lean coding
+- 196 lower bound: needs extending the affine action through the HNN overgroup + symmetric cocycle for the involution split of the stable letter — new construction (report). Doing 196 UPPER bound now (derivations map through twoGenWord, length ×30).
+- build DistanceUpper196.lean
+## 196 UPPER BOUND DONE: Collatz/DistanceUpper196.lean — collatz196_distance_upper (≤ 374 400 · S(n)²) and
+collatz196_distance_upper' (≤ 10 820 160 000 ((T+1)(M+1))⁴) for collatzSourceSC2 / collatzTargetBinSC2 n.
+Derivation mapped through twoGenWord (length ×30). Axioms standard (scratch-DIST/AxiomsU196.lean).
+## 196 LOWER BOUND: statement change needed (see report). Obstacle: the discrepancy argument needs an affine
+isometric action of Tang's free group on the 2-generator T1 letters with involutive letters. Through the HNN
+coding a_j ↦ w_{j+1}(a, t): extend ρ_5 (an action of P₀ = K₀ * ⟨c⟩) to K = HNN(P₀ * F(a,b)) — possible
+(permutation part by HNN intertwiner on cosets; cocycle τ(t) = θ solving (1 − L_{y_i})θ = τ(y_i) on free B-orbits),
+but the T1 involution split of the stable letter needs θ ∘ φ_t = θ ∘ t (symmetry under t's coset reversal), which
+the B-orbit construction does not give. Plan options listed in the report.
+- blueprint §7 (196 transfer plan) written. Reporting to coordinator (upper done; lower needs decision).
+- 196 lower bound: attempting after all (statement unchanged). Plan: Ω = K (TwoGen HNN group over KP), ψ(a)=L_a, ψ(t)=(L_t,θ), θ(x)=c(ζ_x)(x) (Shapiro coboundary on free Z-orbits). Reading TwoGen.lean structure + AffineAction.lean + Discrepancy.lean API.
+- 196 lower design (refined): Ω = K2 = HNN(KP ∗ F(a,b); y_i=b^{-i}ab^i ↦ z_i=g_i a^{-i}ba^i, i ≤ 5), g = (1,a,b,t,s,1).
+  ψ(a)=L_α, ψ(t)=gT=trP θ ∘ L_τ. θ(x) = Φ(ζ_x)(0)(x), Φ = lift(e_i ↦ L_{z_i}, e_5 ↦ trP F ∘ L_{z_5}) on F6, ζ_x from
+  free Z-orbits (fB_inj + of_injective) ⇒ θ − L_{z_i}θ = δ_{i5}F. Generic lemma evalW_wW_of ⇒ ψ(w_{j+1}) = gP5 j.
+  Letters: x↦−id, pad↦J_α, J_α L_α; t₀↦U = (z↦−z∘φ_τ + u), s₀↦U·gT; u(τ^n r) = Σ_{i<|n|}(θ(τ^{i+1}r) − θ(τ^{−i}r)).
+  τ infinite order via HNN lift to ℤ. Writing Collatz/AffineTwoGen.lean.
+- wrote Collatz/AffineTwoGen.lean (~560 lines); building
+- AffineTwoGen builds (refl_len_ge_collatz2). Next: DistanceMain196.lean headline
+- wrote Collatz/DistanceMain196.lean; building
+## 196 TRANSFER DONE (2026-11-30): Collatz/AffineTwoGen.lean (711 lines, refl_len_ge_collatz2),
+Collatz/DistanceMain196.lean (collatz196_distance_lower: 8T ≤ d + 4; collatz196_distance both bounds;
+collatz196_distance_fin + collatz196_iff on Fin 196), Collatz/DistanceUpper196.lean (≤ 374400 S(n)²).
+Axioms standard (scratch-DIST/Axioms196.lean, AxiomsU196.lean). Blueprint §7 updated. Next: digit-weighted stretch blueprint.

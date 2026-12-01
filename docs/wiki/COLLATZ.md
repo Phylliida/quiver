@@ -42,7 +42,13 @@ Done in Lean:
   - This is polynomial in the trajectory *values*, not their bit lengths. The binary group's odd step
     s a^{6k} s⁻¹ = a^{2k} is only derivable in unary; the ternary group (IDEAS batch 3) would fix it.
 
-Next: transfer both bounds to the 196-vertex family, then the digit-weighted stretch.
+- **196-vertex transfer:** `collatz196_distance_fin` (`Collatz/DistanceMain196.lean`). On the exported family
+  `src196` / `tgt196 n` (the matrices that `lake exe collatzquiver` prints):
+  - every path has length ≥ 8·T(n) − 4;
+  - some path has length ≤ 374,400·S(n)² ≤ 1.08·10¹⁰·((T+1)(M+1))⁴.
+  - `collatz196_iff` confirms it is the same family as `collatz_quiverBinSC2_iff`.
+
+Next: the digit-weighted stretch, blueprinted first.
 
 ## Prover claims (unverified, numerically spot-checked where noted)
 

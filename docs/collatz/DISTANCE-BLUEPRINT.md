@@ -221,3 +221,31 @@ fix this). The bound is honest about this.
 **Cost / risk.** About 1500–2000 lines. Steps 1–2 low risk; step 3 medium (bookkeeping of free-group identities);
 step 4 medium-high (explicit identities with words, best done with a small "derivation" datatype and `simp`-checked
 identities per step).
+
+## 7. Transfer to the 196-vertex exported family (2026-11-30)
+
+**Upper bound: done** (`Collatz/DistanceUpper196.lean`, `collatz196_distance_upper`: `≤ 374 400 · S(n)²`). The derivation
+of §6 maps letter by letter through `twoGenWord` (`a_j ↦ w_{j+1}(a, t)`, length `≤ 30`).
+
+**Lower bound: done** (`Collatz/AffineTwoGen.lean`, `Collatz/DistanceMain196.lean`; standard axioms, scratch check
+`lean/scratch-DIST/Axioms196.lean`). The statement is the same as for 388 vertices:
+`collatz196_distance_lower : 8 · collatzStop n ≤ ks.length + 4`. `collatz196_distance` gives both bounds on the exported
+type `Fin (NSC2 (twoGenRels collatzRels))`, and `collatz196_distance_fin` gives them on `Fin 196` (`src196`, `tgt196 n`,
+with `collatz196_iff`). Only D4 changes (`refl_len_ge_collatz2`). D1 is generic, and D2/D3 are about `K`. The construction:
+
+1. *Space.* `KH2 = HNN(K ∗ F(a, b); y_i ↦ z_i)`, where `y_i = b^{-i} a b^{i}`, `z_i = g_i a^{-i} b a^{i}`, `i ≤ 5`, and
+   `g = (1, a, b, t, s, 1)` (`c ↦ 1`). This is `TwoGen.lean`'s construction over `K` instead of the presented group;
+   `fA_inj`/`fB_inj` are generic. Coordinates are `ℤ^{KH2}` with left translations (`Lp2`, generic in the group), and
+   `ι2 : K ↪ KH2`.
+2. *Weight.* `F2 = |·|_H` on `ι2 K` and `0` elsewhere. It is still 1-Lipschitz for the `H`-generators (`F2_lip`).
+3. *Cocycle.* `θ2 x = Φ2(ζ_x)(0)(x)`, where `Φ2 : F₆ → Aff` sends `e_i ↦ L_{z_i}` and `e_5 ↦ trP F2 ∘ L_{z_5}`, and
+   `x = ζ(ζ_x) · rep(x)` on the free left orbits of `Z = ⟨z_i⟩ ≅ F₆`. Then `θ2 − L_{z_i}θ2 = δ_{i5} F2`
+   (`θ2_sub`, a two-line computation with `zw_mul`).
+4. *Two generators.* `a ↦ L_α` and `t ↦ trP θ2 ∘ L_τ`. The conjugation formula `conj_aff` and the pure group identity
+   `evalW_wW_of` give `w_{j+1}(a, t) ↦ L_{a_j}` (`j < 4`) and `w_5(a, t) ↦ trP F2`. So `twoGenWord r` acts exactly as
+   `r` does in D4 (`evalW_two`).
+5. *Involutions.* `x ↦ −id`, `pad₀ ↦ J_α`, `pad₁ ↦ J_α L_α`, `t₀ ↦ U2`, `s₀ ↦ U2 · tAct`, where
+   `U2 z = −z∘φ_τ + u2` and `u2(τ^n r) = Σ_{i<|n|} (θ2(τ^{i+1} r) − θ2(τ^{−i} r))`. Here `τ` has infinite order, via the
+   HNN lift to `ℤ`. Then `U2² = 1` (`u2∘φ_τ = u2`), and `(U2 · tAct)² = 1` follows from the one-step recursion `u2_key`.
+6. Relators act as translations bounded by `1`, normals have `ψ(g)²` bounded by `2`, and the target is
+   `trP(−2(F2 − F2(ι b_n⁻¹ ·)))` with value `−2|b_n|_H` at `ι b_n`. These are the D4 arguments verbatim.
