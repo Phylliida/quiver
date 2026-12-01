@@ -56,3 +56,4 @@
   the subtype low(y). (B) phase_inv: InPhase g y s t (all steps in [s,t) are calm firings of y keeping
   cur = some y, I ≠ ∅) and every node of I_t fired in [s,t). ResetAt includes cur' = some y, I' = ∅.
 - Message from main: local layer now input-free: LocalPE.lean (pe_bound, PK_lt_of_tall), LocalWired.lean (wired versions: phase_reset_contraction_wired, imaginary_direction_wired, FK_sign_reversal_wired, FK_compression_short_wired). FK_compression_tall not wired (my P_K(x) ≤ 0). generic_of_chamber. Will consume wired versions so the final theorem is hypothesis-free.
+- Strategy part 4 builds: phase_inv, ResetAt, select_reset, reset_phase. Committing. Next: reset_pattern + Final.lean per-pair analysis using LocalWired.

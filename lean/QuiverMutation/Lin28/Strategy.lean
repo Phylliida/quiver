@@ -955,4 +955,156 @@ theorem exists_conn_witness (G : Matrix κ κ ℤ) {K : Finset κ} {v : κ → �
 
 end Conn
 
+/-! ### Phases and resets -/
+
+section Phase
+
+variable {B : Mat n} {φ : Fin n → ℝ} {w0 : Mat n} {hmin : ℝ}
+
+/-- The PSD set inherited by a selection for `y`. -/
+def I0 (c : Cfg B φ) (y : Fin n) : Finset (Fin n) := if c.cur = some y then c.I else ∅
+
+/-- Step `u` fires the fold root `y` at the lower position `σ`. -/
+def FireAt (hmin : ℝ) (g : ℕ → Cfg B φ) (u : ℕ) (y σ : Fin n) : Prop :=
+  FoldRoot hmin (g u).st y ∧ bin hmin (g u).st σ < bin hmin (g u).st y ∧ FireStep (g u) (g (u + 1)) y σ
+
+/-- `[s, t)` is part of one phase of `y`: calm firings of `y` that keep a nonempty PSD set of `y`. -/
+def InPhase (hmin : ℝ) (g : ℕ → Cfg B φ) (y : Fin n) (s t : ℕ) : Prop :=
+  s ≤ t ∧ ∀ u, s ≤ u → u < t → (∃ σ, FireAt hmin g u y σ) ∧ Calm hmin g u ∧ (g (u + 1)).cur = some y ∧
+    (g (u + 1)).I.Nonempty
+
+/-- **A completed reset** at step `t`: a calm selection for `y` at `σ` whose PSD test on `I₀ ∪ {σ}` fails. -/
+def ResetAt (hmin : ℝ) (g : ℕ → Cfg B φ) (t : ℕ) (y σ : Fin n) : Prop :=
+  FireAt hmin g t y σ ∧ Calm hmin g t ∧ ¬ PSDsel hmin (g t).st y (insert σ (I0 (g t) y)) ∧
+    (g (t + 1)).cur = some y ∧ (g (t + 1)).I = ∅
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+/-- A firing that keeps the bin of the fired root is calm. -/
+lemma calm_of_fire {g : ℕ → Cfg B φ} {t : ℕ} {y σ : Fin n} (hf : FireStep (g t) (g (t + 1)) y σ)
+    (hb : bin hmin (g (t + 1)).st y = bin hmin (g t).st y) : Calm hmin g t := by
+  intro k
+  by_cases hk : k = y
+  · rw [hk, hb]
+  · unfold bin; rw [hf.2.2.2, fireV_of_ne _ hk]
+
+/-- **The phase invariant**: whenever the PSD set belongs to `y`, it was built in a phase of `y`, every node of
+it having been fired in that phase. -/
+theorem phase_inv {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 : (g 0).cur = none) :
+    ∀ t ≤ T, ∀ y, (g t).cur = some y →
+      ∃ s, InPhase hmin g y s t ∧ ∀ σ ∈ (g t).I, ∃ u, s ≤ u ∧ u < t ∧ FireAt hmin g u y σ := by
+  intro t
+  induction t with
+  | zero => intro _ y hy; rw [h0] at hy; exact absurd hy (by simp)
+  | succ t ih =>
+    intro ht y hy
+    have hstep := hrun t (by omega)
+    rcases hstep with ⟨-, -, -, -, hcur, -⟩ | ⟨hfr, hnb, hcur, hσI, hbin, hp, hst, hctl⟩ |
+      ⟨hfr, hnb, hsel, hbin, hp, hmin', hst, hctl⟩ | ⟨-, -, -, -, -, -, -, -, hcur, -⟩
+    · rw [hcur] at hy; exact absurd hy (by simp)
+    · -- macro firing
+      rename_i y' σ
+      have hf := fire_of_noblock hs hnb hbin hp hst
+      unfold macNext at hctl
+      split_ifs at hctl with hb
+      · obtain ⟨hc1, hc2⟩ := Prod.mk.inj hctl
+        rw [hc1] at hy; cases hy
+        obtain ⟨s, ⟨hst', hph⟩, hfired⟩ := ih (by omega) y hcur
+        refine ⟨s, ⟨by omega, fun u hu1 hu2 => ?_⟩, fun τ hτ => ?_⟩
+        · rcases Nat.lt_or_ge u t with hlt | hge
+          · exact hph u hu1 hlt
+          · have hut : u = t := by omega
+            subst hut
+            exact ⟨⟨σ, hfr, hbin, hf⟩, calm_of_fire hs hf hb, hc1, by rw [hc2]; exact ⟨σ, hσI⟩⟩
+        · rw [hc2] at hτ
+          obtain ⟨u, hu1, hu2, hu3⟩ := hfired τ hτ
+          exact ⟨u, hu1, by omega, hu3⟩
+      · obtain ⟨hc1, -⟩ := Prod.mk.inj hctl
+        rw [hc1] at hy; exact absurd hy (by simp)
+    · -- selection
+      rename_i y' σ
+      have hf := fire_of_noblock hs hnb hbin hp hst
+      unfold selNext at hctl
+      by_cases hb : bin hmin (g (t + 1)).st y' = bin hmin (g t).st y'
+      · rw [if_neg (not_not.mpr hb)] at hctl
+        have hcalm := calm_of_fire hs hf hb
+        by_cases hpsd : PSDsel hmin (g t).st y' (insert σ (if (g t).cur = some y' then (g t).I else ∅))
+        · rw [if_pos hpsd] at hctl
+          obtain ⟨hc1, hc2⟩ := Prod.mk.inj hctl
+          rw [hc1] at hy; cases hy
+          by_cases hcy : (g t).cur = some y
+          · obtain ⟨s, ⟨hst', hph⟩, hfired⟩ := ih (by omega) y hcy
+            refine ⟨s, ⟨by omega, fun u hu1 hu2 => ?_⟩, fun τ hτ => ?_⟩
+            · rcases Nat.lt_or_ge u t with hlt | hge
+              · exact hph u hu1 hlt
+              · have hut : u = t := by omega
+                subst hut
+                exact ⟨⟨σ, hfr, hbin, hf⟩, hcalm, hc1, by rw [hc2]; exact insert_nonempty _ _⟩
+            · rw [hc2, mem_insert] at hτ
+              rcases hτ with rfl | hτ
+              · exact ⟨t, by omega, by omega, hfr, hbin, hf⟩
+              · rw [if_pos hcy] at hτ
+                obtain ⟨u, hu1, hu2, hu3⟩ := hfired τ hτ
+                exact ⟨u, hu1, by omega, hu3⟩
+          · refine ⟨t, ⟨by omega, fun u hu1 hu2 => ?_⟩, fun τ hτ => ?_⟩
+            · have hut : u = t := by omega
+              subst hut
+              exact ⟨⟨σ, hfr, hbin, hf⟩, hcalm, hc1, by rw [hc2]; exact insert_nonempty _ _⟩
+            · rw [hc2, mem_insert] at hτ
+              rcases hτ with rfl | hτ
+              · exact ⟨t, le_rfl, by omega, hfr, hbin, hf⟩
+              · rw [if_neg hcy] at hτ; simp at hτ
+        · rw [if_neg hpsd] at hctl
+          obtain ⟨hc1, hc2⟩ := Prod.mk.inj hctl
+          rw [hc1] at hy; cases hy
+          refine ⟨t + 1, ⟨le_rfl, fun u hu1 hu2 => absurd hu2 (by omega)⟩, fun τ hτ => ?_⟩
+          rw [hc2] at hτ; simp at hτ
+      · rw [if_pos hb] at hctl
+        obtain ⟨hc1, -⟩ := Prod.mk.inj hctl
+        rw [hc1] at hy; exact absurd hy (by simp)
+    · rw [hcur] at hy; exact absurd hy (by simp)
+
+/-- **Every selection with a failed PSD test and no bin change is a completed reset.** -/
+lemma select_reset {g : ℕ → Cfg B φ} {t : ℕ} {y σ : Fin n} (hfr : FoldRoot hmin (g t).st y)
+    (hnb : ∀ τ, ¬ Blocked hmin (g t).st y τ) (hbin : bin hmin (g t).st σ < bin hmin (g t).st y)
+    (hp : 0 < pr (g t).st y σ) (hst : (g (t + 1)).st.1 = fireV (g t).st y σ)
+    (hctl : ((g (t + 1)).cur, (g (t + 1)).I) = selNext hmin (g t).st (g (t + 1)).st (g t).cur (g t).I y σ)
+    (hb : bin hmin (g (t + 1)).st y = bin hmin (g t).st y)
+    (hpsd : ¬ PSDsel hmin (g t).st y (insert σ (I0 (g t) y))) : ResetAt hmin g t y σ := by
+  have hf := fire_of_noblock hs hnb hbin hp hst
+  unfold selNext at hctl
+  rw [if_neg (by simp [hb]), if_neg (by unfold I0 at hpsd; exact hpsd)] at hctl
+  obtain ⟨hc1, hc2⟩ := Prod.mk.inj hctl
+  exact ⟨⟨hfr, hbin, hf⟩, calm_of_fire hs hf hb, hpsd, hc1, hc2⟩
+
+/-- **The phase of a reset**: a completed reset at `t` ends a phase `[s, t+1)` of calm firings of `y`, during
+which every node of the tested set `I₀ ∪ {σ}` fired, and which contains no earlier reset. -/
+theorem reset_phase {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 : (g 0).cur = none) {t : ℕ}
+    (ht : t < T) {y σ : Fin n} (hr : ResetAt hmin g t y σ) :
+    ∃ s ≤ t, (∀ u, s ≤ u → u < t + 1 → (∃ τ, FireAt hmin g u y τ) ∧ Calm hmin g u) ∧
+      (∀ u, s ≤ u → u < t → (g (u + 1)).I.Nonempty) ∧
+      ∀ τ ∈ insert σ (I0 (g t) y), ∃ u, s ≤ u ∧ u < t + 1 ∧ FireAt hmin g u y τ := by
+  obtain ⟨hfa, hcalm, -, -, -⟩ := hr
+  by_cases hcy : (g t).cur = some y
+  · obtain ⟨s, ⟨hst, hph⟩, hfired⟩ := phase_inv hs hrun h0 t ht.le y hcy
+    refine ⟨s, hst, fun u hu1 hu2 => ?_, fun u hu1 hu2 => (hph u hu1 hu2).2.2.2, fun τ hτ => ?_⟩
+    · rcases Nat.lt_or_ge u t with hlt | hge
+      · exact ⟨(hph u hu1 hlt).1, (hph u hu1 hlt).2.1⟩
+      · have : u = t := by omega
+        subst this; exact ⟨⟨σ, hfa⟩, hcalm⟩
+    · rw [mem_insert] at hτ
+      rcases hτ with rfl | hτ
+      · exact ⟨t, hst, by omega, hfa⟩
+      · unfold I0 at hτ; rw [if_pos hcy] at hτ
+        obtain ⟨u, hu1, hu2, hu3⟩ := hfired τ hτ
+        exact ⟨u, hu1, by omega, hu3⟩
+  · refine ⟨t, le_rfl, fun u hu1 hu2 => ?_, fun u hu1 hu2 => absurd hu2 (by omega), fun τ hτ => ?_⟩
+    · have : u = t := by omega
+      subst this; exact ⟨⟨σ, hfa⟩, hcalm⟩
+    · unfold I0 at hτ; rw [if_neg hcy, insert_empty, mem_singleton] at hτ
+      subst hτ; exact ⟨t, le_rfl, by omega, hfa⟩
+
+end Phase
+
 end QuiverMutation.Lin28
