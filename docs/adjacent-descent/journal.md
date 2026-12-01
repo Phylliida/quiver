@@ -1246,3 +1246,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - E2E blueprint committed (d25eb6e1). Plan (B): generic GStep over form A + transport along L (φ_t = η•φ_u ⇒ exact match); rule YesN = components/decideUnitC/wild (∃ cand order, ∃ choice, halted run ≤ NN = 4e9 (n+1)^10 (s+2) counted steps, certStageC passes). yesN_iff + wild_every_run. ~1300 lines. (A) decidePolyN ~2500–3500 lines, exponent ≈185 vs 272.
 - USER: target (A), (B) first. Told B agent to make GStep A-friendly (step function) and send names. Spawned (A) agent ae8687a5 on independent pieces in E2E/A_*.lean: affine block closed form (affCont), entry/bit caps, costed step primitives.
 - B agent: E2E/Strategy.lean interface (GCfg, ginit, GStep, GCounted, GRun, GHalted, gcount, gtrace/StepSpec/HaltSpec, raw bridge); planned Decide.lean names (NN, startU, hminU, rhoU, beaconN, wild_every_run). Forwarded to A agent.
+- B agent DONE (29aee0a5): yesN_iff, every_run_of_yes, wild_every_run. Verifying + checking YesN is non-circular.
+- VERIFIED (B): yesN_iff (IsSkew B → YesN ↔ MutationAcyclic), every_run_of_yes, wild_every_run; std axioms; no sorry;
+  closure strict 288. YesN non-circular: components → n=0 ∨ decideUnitC ∨ ∃σ∈candidates ∃ch∈choices, halted GRun from
+  ginit(startU ψ) with ≤ NN = 4e9 (n+1)^10 (s+2) counted steps and certStageC passing.

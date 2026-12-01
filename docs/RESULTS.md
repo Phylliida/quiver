@@ -25,6 +25,14 @@ commit 6afc763).
 - **The reset bound** (`resets_le`, ≤ 4·10⁶n³(X+1)) and **`counted_total`** hold for every run, not only the one produced.
 - **Size:** about 8,000 lines in `LinN/`.
 - **Uses** the R28 local layer (`Lin28/Local*`) and the R28 strategy and termination files.
+- **End to end, step level (B), PROVED** (`lean/QuiverMutation/E2E/Decide.lean` `yesN_iff`, standard axioms).
+  - For every skew B: YesN B ↔ MutationAcyclic B.
+  - The rule YesN splits into components and handles finite/affine type with `decideUnitC`. A wild component is
+    accepted when, for some SELECT candidate order and beacon grid point, a halted run of the n⁵ strategy from the
+    start basis uses ≤ NN = 4·10⁹(n+1)¹⁰(s+2) counted steps and passes the existing certificate stage.
+  - `every_run_of_yes`: on YES inputs, every run stays within NN and every halted run certifies.
+  - Remaining for the costed version (A): a computable step function with exact arithmetic, a bound on the steps
+    inside affine blocks, bit-size caps, and cost wiring (expected exponent about 185, versus 272).
 
 **Update (same day):** the same algorithm is shown to take 3·10⁷·n⁵·(X+1) macro-steps, by grouping resets by reference time with overlap ≤ n (`PROVER-INSIGHTS.md` RN5). The n⁶ account below remains valid.
 
