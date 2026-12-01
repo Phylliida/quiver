@@ -1404,3 +1404,25 @@ in X.
 with Gv ≤ 0 satisfies Gb ≤ 0 (and ≤ −1 on the union of supports), with b ≤ 231.
 
 **Remaining factors.** epochs n × positions n × charge positions n × phase n².
+
+## RN4-partial Toward n⁴: persistent folding (reduce-n-power.txt, third part; partial, 2026-11-30)
+
+**Not a proof of n⁴.** It reduces n⁴ to a bound on the total core work: C_tot = O(n³(X+1)) would give
+N_macro ≤ 21n⁴(X+1) + (16n+1)·C_tot.
+
+**Lemmas spot-checked as correct.**
+* *Safe absorption.* With core C(F) the union of all non-PSD pattern supports inside the fired set F, and T(F) the
+  rest: if J ⊆ F is PSD, so is J ∪ T(F). This needs C(F) to contain *every* pattern in F.
+* *Historical PSD.* The union of all sets that were ever safe during a fold is PSD.
+* *Linear reactivation.* For a connected finite Q and an external pivot u with Q ∪ {u} PSD:
+  Σ_{β∈Φ_Q⁺} |⟨u,β⟩| ≤ 16r. The proof: Σβ⊗β = (2|Φ⁺|/r)·I by Schur (the scalar is the Coxeter number), and the
+  projection of u has norm ≤ 2.
+* *Historical root budget* (plausible): ≤ 16n² root insertions into the persistent inversion potential per fold.
+* *Persistent folding theorem:* N_fold ≤ 20n² + (16n+1)·(core work).
+
+**Further results.**
+* *Bounded-amplitude core budget:* with an amplitude ceiling A, the core firing amplitude totals ≤ 4621nA per fold.
+* *Clipped potential:* at most 160,000n² firings of amplitude ≥ A/2.
+
+**Open.** A multiscale core-work bound with logarithmic dependence on amplitude. The difficulty is that large
+firings can reactivate small ones.

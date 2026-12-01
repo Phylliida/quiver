@@ -1220,3 +1220,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: 'reduce n target.txt' claims n^5. Reading.
 - reduce-n-power.txt now also has the n^5 proof (same algorithm; reference-time grouping; overlap ≤ n; common causal
   chain from t_G; multi-anchor certificates). HAND CHECK: OK. RN5 entry. Telling LinN agent to target n^5 assembly.
+- reduce-n-power part 3 (partial n^4): safe absorption, historical PSD, linear reactivation (Σβ⊗β = hI) checked OK; reduction N ≤ 21n^4(X+1) + (16n+1)C_tot; open: C_tot = O(n^3(X+1)). Recorded RN4-partial.
