@@ -50,7 +50,7 @@ Non-descent deciders for comparison: frames modulo the Coxeter shift (`framesYes
 
 | algorithm | idea | status |
 |---|---|---|
-| selector-stabilizer graph | for a rational hidden covector q, stabilizing words have bounded intermediate covectors (Morse lemma in the hyperbolic hidden space, or a uniform escape condition). A finite graph then recognizes them, and a finite generating set of the labelled stabilizer is computable | [paper]; **[num]** for the 23-vertex quiver: core with 8 states, 3 loops and 1 cycle, giving C₂*C₂*C₂*ℤ (`selector_graph_check.py`) |
+| selector-stabilizer graph | for a rational hidden covector q, stabilizing words have bounded intermediate covectors (Morse lemma in the hyperbolic hidden space, or a uniform escape condition). A finite graph then recognizes them, and a finite generating set of the labelled stabilizer is computable | [paper]; **[num]** for the 23-vertex quiver: core with 8 states, 3 loops and 1 cycle, giving C₂*C₂*C₂*ℤ (`selector_graph_check.py`). Prover certificates [paper]: the 35-vertex shared-cycle selector has 20 states, 840 symbolic escape inequalities (s > 3401/162) and stabilizer (∗₉C₂)*F₄; the 43-vertex one has 28 states and (∗₁₃C₂)*F₆ |
 | rank-2 subgroup membership | Stallings folding on the graph of states and panels | [paper] |
 
 ## 4. Lower bounds on descent

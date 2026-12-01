@@ -54,7 +54,7 @@ unchanged. This is Grabowski's degree map in graded cluster algebras.
 | C7 | **mutation-count parity vector** in (ℤ/2)ⁿ, invariant under commutations and cancellations | [paper] | rules out hyperplane inversions in the cube complex |
 | C8 | **gadget shift** δ ≡ 0 (mod 4), and independence of G_fg | [Lean] `GadgetMin/` | |
 | C9 | **reflection products mod 4** are ≡ I or ≡ Smat by parity of length | [Lean] `neg_not_prod_refl` (`Tang/SC2Mod4.lean`) | excludes the "−L" case in stage 2 (corrects a prover claim) |
-| C10 | **hidden batch reflections are ≡ I (mod 2)**, so selector orbits under one word have period ≤ 2, and even-batch stabilizers are closed under roots | [paper] (period-two rigidity) | the level-4 congruence subgroup is torsion-free |
+| C10 | **hidden batch reflections are ≡ I (mod 2)**, so selector orbits under one word have period ≤ 2, and even-batch stabilizers are closed under roots | [paper], argument checked (Minkowski) | the level-4 congruence subgroup is torsion-free |
 
 ## D. Group-level invariants used in the reductions
 

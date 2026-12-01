@@ -324,7 +324,8 @@ Held:
   commuting copies, since the auxiliary quotient is (F₂)³ ⋊ S₄, a RAAG on K₂,₂,₂.
   - It's blocked: S₄ doesn't embed in J = (ℤ * C₂) ⋊ C₂, whose finite subgroups have order ≤ 4.
   - Also proved [paper]: cyclic initializers need ≥ t − 1 commutation helpers.
-- **Period-two rigidity [paper].** The hidden reflections are ≡ I (mod 2). So any selector orbit under a fixed word
+- **Period-two rigidity [checked by me: it's Minkowski's lemma].** The proof is sound: L = U ∩ ℤ^m is saturated, so
+  S_w ≡ I (mod 2) on L, and Γ(4) is torsion-free. The hidden reflections are ≡ I (mod 2). So any selector orbit under a fixed word
   w has period 1 or 2, and for even-batch words a stabilizer is closed under roots.
 - **35 vertices via a 3-relator universal group.** Ren's November 2026 preprint (hexagonmath 2611.00112, "Three-Relator
   Universal Group, Four-Relator Adian–Rabin Family, …") reportedly has 2 generators, 3 relators and a Lean
@@ -333,7 +334,7 @@ Held:
   - The prover corrected a transcription error in its own earlier transition table.
   - Its 20-state selector certificate has 840 symbolic escape inequalities (s > 3401/162).
   - A 35-vertex sample was checked by the prover: ranks, QP = 0, 4 correction loops.
-- **Consequence for OUR verified pipeline.** If Ren's group can be imported as KLR was, SC2 gives
-  N = 4·((2·2+2)(3+1)) + 4 = **100 vertices with no new theory**, and ~**52** with small cancellation (3(r+1) = 12
-  normals). **Queued: a Ren-import investigation.** The KLR repo is unchanged at fb4a401, so the Lean code must live
+- **Consequence for OUR verified pipeline.** If Ren's group can be imported as KLR was, SC2 uses m = 6(r+1)
+  reflections (KLR: 60 → 244, Collatz: 48 → 196). For r = 3, that's m = 24 and N = 4m + 4 = **100 vertices with no new
+  theory**. With small cancellation it's 3(r+1) = 12 normals, giving **52**; stage 3 (4m + 2) would give 98. **Queued: a Ren-import investigation.** The KLR repo is unchanged at fb4a401, so the Lean code must live
   elsewhere.

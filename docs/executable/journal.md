@@ -223,3 +223,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: read new logs in full. Reading ig3 15191–18325 and Collatz 12600–14222.
 - 2026-11-30: read ig3 15191–18325 + Collatz 12600–14222 in full. Key: 43 (recursive packing), 39 (octahedral, conditional), 35 via Ren 3-relator universal group (hexagon 2611.00112); period-two rigidity; Collatz direct computer (composable ReLU, capacity detector, scheduler, all-mutable, Θ(T)/Θ(S)). Checking Ren repo.
 - 2026-11-30: notes/wiki updated (43/39/35, period-two rigidity, Ren import queued, Collatz direct computer); prompt retargeted to 35 (47 version moved to old/).
+- 2026-11-30: resumed distance agent (a2a1ec8) on D2–stretch; fixed Ren estimate notation (m = 6(r+1)); period-two rigidity argument checked.
