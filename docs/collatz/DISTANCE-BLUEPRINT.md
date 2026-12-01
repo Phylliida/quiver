@@ -1,0 +1,191 @@
+# Collatz mutation distance ≥ stopping time: blueprint (Phase 0)
+
+Sources: prover log `prover-logs/collatz quiver.txt` lines 3042–3403 (metric extraction, 18-vertex exact
+distance) and 3404–3806 (stopping-time lower bound); `docs/collatz/IDEAS.md` batches 6–7; committed Lean.
+Journal: `docs/collatz/journal-DIST.md`. Nothing here relies on the prover's two-data-row rigidity: everything runs
+on the verified four-row SC2 architecture.
+
+## 0. Headline (proposed)
+
+Family **(a)**: the direct five-generator SC2 quiver of `collatzRels` with letters `repNP 4`, binary targets:
+
+* `src5 := quiverOfSC2 (repNP 4) collatzRels (XTP (repNP 4) collatzRels) : Mat 388`
+  (`NSC2 collatzRels = 4·96 + 4 = 388`, `mTP = (2·5 + 2)(7 + 1) = 96`);
+* `tgt5 n := quiverOfSC2 (repNP 4) collatzRels (YTP (repNP 4) collatzRels (collatzWordBin n))`
+  (entries of O(log n) bits; the unary `collatzWord n` works verbatim too).
+
+```lean
+theorem collatz_distance_lower (n : ℕ) (h : ∃ k, collatz^[k] n = 1) (ks : List (Fin 388))
+    (π : Equiv.Perm (Fin 388)) (hw : mutateSeq ks src5 = relabel π (tgt5 n)) :
+    8 * collatzStop n ≤ ks.length + 4
+```
+
+with `collatzStop n := Nat.find h`. The proof chain is
+`ks.length ≥ 4 ℓ_refl ≥ 4 |b_n|_H = 4 (2 δ(n) + 1) ≥ 8 (T(n) − 1) + 4`. Intermediate statements
+`8 * δ n + 4 ≤ ks.length` and `ℓ ≥ 2 δ(n) + 1` are exported too.
+
+## 1. Metric extraction (audit of the committed SC2 soundness)
+
+**Target statement** (generic in `ρ`, `rels`, `u`; `Tang/MetricSC2.lean`):
+
+```lean
+theorem refl_len_of_mutateSeq (u) (ks : List (Fin (NSC2 rels))) (π)
+    (h : mutateSeq ks (quiverOfSC2 ρ rels (XTP ρ rels)) = relabel π (quiverOfSC2 ρ rels (YTP ρ rels u))) :
+    ∃ l : List (Fin (mTP rels)), (l.map fun i => refl (ρ.vTP rels i)).prod = ρ.LTP rels u ∧
+      4 * l.length ≤ ks.length
+```
+
+**Audit, step by step** (the ⟹ direction of `refl_iff_mutEquivSC2m`). No step loses the word; lengths never grow.
+
+| Step | Lean | Effect on the word | Length |
+|---|---|---|---|
+| reindex | `mutEquiv_reindex_iff` | letters mapped by `e` | `=` |
+| gcd identification | `gMutEquiv_self_iff`, `rowGcd_of_gmutateSeq_eq` | only about `π` | `=` |
+| self-freezing | `unfreeze_self`: `normalize` with `vS`, then frozen letters absent, `filterMap getLeft?` | deletions only | `≤` |
+| unscaling | `mutEquivFixG_scale_iff` | same word | `=` |
+| strict normal form | `reach_of_shapeGen`: `normalize_strict` | deletions (`bubble` makes `(pre' ++ post).length < n`) | `≤` |
+| pair extraction | `decompGen` + `pull_last` (`ks''.length + 1 = ks.length`) | two letters per site letter | `2·|sites| ≤ |word|` |
+| base case | `base_pm`, `aut_B0` (`d₀ = ±X`) | only the permutation `σ₀` | — |
+| `−L` exclusion | `neg_not_prod_refl` (mod 4) | — | — |
+| sites → reflections | `frame_iffG`: `l = (sylStack ks).reverse.map fst`, all syllables full | syllable normal form | `2·|l| ≤ |sites|` |
+
+* `normalize`: strong induction on length; the step replaces `pre ++ k :: post` by the strictly shorter
+  `pre' ++ post`. Adding `ks'.length ≤ ks.length` is a two-line change to a copy.
+* `decompGen`: strong induction; the last letter and its mate are removed (`pull_last` exact length) and one site
+  letter is appended. A copy with the invariant `2 * l.length ≤ ks.length` is mechanical (about 130 lines).
+* `frame_iffG`: needs one new lemma, `sylWeight (sylStack ks) ≤ ks.length`, where a syllable `(i,(p,q))` weighs
+  `[p] + [q]` (`sylPush` changes the total weight by at most `+1`). Full syllables weigh 2.
+* Hence `4 ℓ_refl ≤ d`, the same constant as the prover's, for **every** SC2 family (generic in the normals).
+  Lean cost: copies with length conjuncts of `normalize`, `decompGen`, `reach_of_*`, `rowOrbit_pm_*`,
+  `unfreeze_self`, `gMutEquiv_self_iff`, `frame_iffG`, plus the weight lemma. **About 500–600 lines, low risk.**
+  Committed files stay untouched.
+
+## 2. Group-level lower bound
+
+### 2.1 Reflections → pairs (Tang's `Membership.lean`)
+
+`refl (v_g)` acts on `M₂(ℤ) ≅ ℤ⁴` as `r_g(X) = −g adj(X) g` (`refl_vec2`); `r_h r_g = (h g⁻¹, h⁻¹ g)` acting by
+`X ↦ A X B⁻¹` (`Lam_mul`). An identity `∏ r_{g_i} = L_u` forces an even length and the pair
+`(A, B) = (W, 1)`, with `W = [x, subst u]` in the free group `F = F(Gen k)`. This uses `det refl = −1`, the faithful
+`Γ(4)` letter representation (`LetterRep`), and `−I ∉ Γ(4)` (`faithful_A`, `faithful_B`, `mod 4`).
+
+### 2.2 The discrepancy invariant (generic)
+
+For a factor `(g h⁻¹, g⁻¹ h)` one has `A θ(B)⁻¹ = g (θ(h) h)⁻¹ g⁻¹ · g θ(g)`, and
+`A₁A₂ θ(B₁B₂)⁻¹ = A₁ (A₂ θ(B₂)⁻¹) A₁⁻¹ · A₁ θ(B₁)⁻¹`. So for an `ℓ`-reflection word, `A θ(B)⁻¹` is a product of
+`ℓ` conjugates of `g θ(g)` or `(θ(g) g)⁻¹` over normals `g`.
+
+**Affine group without analysis.** Let `Aff K` be the maps `z ↦ ε·(z ∘ π) + w` on `ℤ^K` (`ε = ±1`, `π` a
+permutation of `K`, `w : K → ℤ` arbitrary, unbounded). Translations by `w` with `∀ k, |w k| ≤ C` are closed under
+conjugation by `Aff K`, and their products add the bounds. No sup norms or truncation `D` are needed: we only
+evaluate one coordinate.
+
+**Generic lemma.** If `ρ : F →* Aff K` satisfies:
+* `ρ ∘ θ = ρ` (every letter acts as an involution);
+* `ρ(g)²` is a translation with coordinates bounded by `C` for every normal `g ∈ gListP rels`;
+
+then `∏ r_{g_i} = L_u` with `ℓ` reflections gives `|w(k)| ≤ C ℓ` for the translation `w` of `ρ([x, subst u])`.
+
+### 2.3 The Collatz action (family (a))
+
+`K = collatzTower.P` (generated by `a, b, t, s`); `H = tGen = ⟨b₁, t, s⟩`; `f(k) = |k|_H` on `H`, `0` off `H`.
+Letters of `Gen 4`, substitution `a ↦ pad₀ pad₁`, `a_{i+1} ↦ t_i s_i`:
+
+| letter | `ρ` |
+|---|---|
+| `x` | `N : z ↦ −z` |
+| `pad₀`, `pad₁` | `J_a`, `J_a ∘ L_a` |
+| `t_i`, `s_i` (`a_{i+1} ∈ {b, t, s}`) | `J_{a_{i+1}}`, `J_{a_{i+1}} ∘ L_{a_{i+1}}` |
+| `t_3`, `s_3` (`a_4 = c`) | `N`, `N ∘ τ_f` (`τ_f : z ↦ z + f`) |
+
+* `L_g z = z ∘ (g⁻¹ ·)` is the left regular action of `K`.
+* `J_g` is a **coset-reversing involution**: on each orbit `⟨g⟩k₀`, `g^j k₀ ↦ g^{−j} k₀`. Then `J_g L_g J_g = L_g⁻¹`,
+  so `ρ(s_i)² = 1`. Membership.lean's `χ` already uses this device (`T_a`).
+
+Checks:
+* `ρ ∘ θ = ρ`.
+* Arithmetic relators 1–4 act trivially (`L` is an action of `K`).
+* The acceptance relators `[c, t], [c, s], [c, b₁]` act as translations by `±(f − L_h f)`, with
+  `|f(k) − f(h⁻¹ k)| ≤ 1` (word metric; `H` is closed under `h⁻¹·`).
+* For every normal `g ∈ {1} ∪ letters ∪ subst(R) ∪ q·subst(R)`, `ρ(g)²` is `1` or `(conj τ)·τ`, so `C = 2`.
+* `ρ([x, subst [c, b_n]]) = τ_{−2(f − L_{b_n} f)}`; its value at `k = 1` is `2 f(b_n⁻¹) = 2 |b_n|_H`.
+* Hence **`ℓ_refl ≥ |b_n|_H`**, for the unary and the binary spelling alike (they agree modulo relator 1).
+
+### 2.4 `|b_n|_H ≥ 2 δ(n) + 1` (quantitative Britton)
+
+Let `S_ρ = {j ∈ ℤ : undirected CStep-distance(j, 1) ≤ ρ}`.
+
+**Claim.** If `g₀ x₁ g₁ ⋯ x_m g_m ∈ B` with `x_i ∈ {t^±, s^±}` and all `g_i ∈ TS(S_ρ)`, then the product lies in
+`TS(S_{ρ + ⌊m/2⌋})`.
+
+Proof by strong induction on `m`:
+* Britton (outer letter `s`, then inner `t`) gives a pinch `x U x⁻¹` with `U` in an associated subgroup `⊆ B`.
+* By IH, `U ∈ TS(S_{ρ + m_U/2})`.
+* `φ^{±1}(U) ∈ TS(S_{ρ + m_U/2 + 1})`. The affine index maps `j ↦ 2j`, `j ↦ j/2`, `6k+4 ↔ 2k+1` are CStep edges;
+  use `θ_mem_TS_iff`.
+* Merging gives `m − m_U − 2` letters at radius `ρ + m_U/2 + 1`.
+
+For an `H`-word of length `r` for `b_n`: group the `b₁^±` into `g_i ∈ TS(S₀)`. Then `n ∈ S_{m/2}`, so
+`m ≥ 2δ(n)`, and `r ≥ m + 1`. Britton is available as `KLR/GroupTheory/MultipleHNN` (`ReducedWord`,
+`eval_not_mem_base`, on Mathlib's `HNNExtension`), or Mathlib's normal words. `collatzTower` is a two-stage tower
+of Mathlib HNN extensions (`WordProblem` `tower`). **The main cost and risk.**
+
+### 2.5 Choice of family: **(a), the direct five-generator family (388 vertices)**
+
+* (a): letters map straight to `G_C`'s generators; `ρ` is defined on `F(Gen 4)` by the table above. The metric
+  extraction is generic, so (a) costs nothing extra there.
+* (b) TwoGen (196): the letters are those of the 2-generator HNN overgroup `Ĝ ⊃ G_C` (`twoGenWord`). One would need
+  an affine isometric action of `Ĝ` extending the one of `G_C * ⟨…⟩`, e.g. an induced action through the HNN
+  embedding. The coset-reversing trick, the Lipschitz bound and the Britton count would all have to be redone for
+  `Ĝ`, with no gain except `N`.
+* Recommend (a). (b) can be a later corollary if an action-extension lemma for HNN extensions is ever built.
+
+## 3. Stopping time
+
+* `collatzStop n (h : ∃ k, collatz^[k] n = 1) := Nat.find h` (`T(n)`).
+* `δ n := Nat.find (∃ ℓ, path of length ℓ in EqvGen CStep from n to 1)` via an explicit
+  `Relation.ReflTransGen`-with-length (`SymmGen CStep` chains).
+* `δ(n) ≤ T(n)`: the trajectory is a path (`cstep_collatz`).
+* `δ(n) ≥ T(n) − 1`: on `ℤ` the CStep graph is the functional graph `j — C(j)`. The component of 1 lies in
+  `ℕ⁺` (`C` preserves signs; `0` is a fixed point; `zero_not_mem_compOne`), and its only cycle is `{1, 4, 2}`.
+  A shortest undirected path from `n` must descend the in-tree to the cycle and then reach 1 inside the cycle
+  (≤ 1 step), while `T(n)` = tree part + forward cycle part (≤ 2). Proof by induction on path length with
+  "the first backward step must be undone". **About 200 lines.**
+
+## 4. Upper bound (feasibility; after the lower bound)
+
+* A constructive derivation is needed: `[c, b_n] = ∏ wᵢ Rᵢ^± wᵢ⁻¹` from the trajectory, with conjugators of length
+  O(bits) under the binary spelling.
+  - The `2δ + 1` acceptance relators come from `b_n = v⁻¹ b₁ v`.
+  - Transporting `b_j` costs arithmetic relators: `t b_j t⁻¹ = b_{2j}` needs `j` uses of relator 1 in unary, or
+    O(log j) with the binary spelling and `t a t⁻¹ = a²`.
+* This must be compiled through Tang's forward direction. `mem_M_iff_refl` and `isTrivial_iff_refl` are existential
+  (closure induction). A length-tracking forward compiler would be about four reflections per relator conjugate,
+  plus O(|w_i|) per conjugator letter, giving `d ≤ C · Σ_i (bits(n_i) + 1)²`-type bounds.
+* Cost: a free-group identity generator with proof (large), a quantitative `isTrivial → refl word` compiler, and the
+  four-mutations-per-reflection count (`mutEquivFixG_MSC_of_pairs` with lengths, easy).
+* Estimate **1500–2500 lines**, high effort. Recommend after D1–D5, possibly only as a checked certificate for
+  small n.
+
+## 5. Milestones, sizes, risks
+
+| # | File (new) | Content | Lines | Risk |
+|---|---|---|---|---|
+| D1 | `Tang/MetricSC2.lean` | length-tracking extraction: `refl_len_of_mutateSeq` (`4ℓ ≤ d`) | 500–600 | low |
+| D2 | `Collatz/Distance.lean` | `CPath`, `δ`, `S_ρ`, `collatzStop`, `δ ≤ T`, `T − 1 ≤ δ` | 200–300 | low–medium |
+| D3 | `Collatz/BrittonCount.lean` | the claim of 2.4, `bLen_ge : 2δ(n) + 1 ≤ |b_n|_H` (word length on `tGen`) | 500–800 | **high** (tower bridging, Britton) |
+| D4 | `Tang/Discrepancy.lean`, `Collatz/AffineAction.lean` | 2.1–2.3: pairs, `Aff K`, `J_g`, `ρ`, `C = 2`, `ℓ ≥ |b_n|_H` | 500–700 | medium |
+| D5 | `Collatz/DistanceMain.lean` | `src5`, `tgt5`, **`collatz_distance_lower`** (`c = 8`, `c′ = 4`), `#print axioms` | 150 | low |
+| (D6) | — | upper bound (section 4) | 1500–2500 | high |
+
+**Main risks.**
+1. D3: Britton across the two-letter tower with base elements in `TS(S_ρ)`, and bridging `WordProblem`'s `tower`
+   to `ReducedWord`.
+   - Fallback: prove `|b_n|_H ≥ δ(n)`, or any linear bound; the headline constants become `4δ`.
+   - Second fallback: do the induction on Mathlib's `HNNExtension.NormalWord` directly.
+2. D4: the pair formula in our `Lam`/`fRow` coordinates. `refl_vec2` and `Lam_mul` exist; `−I` exclusion is reused
+   from the SC2 proof.
+3. D1: volume only.
+
+**Constants.** `d ≥ 4ℓ`, `ℓ ≥ |b_n|_H ≥ 2δ(n) + 1`, `δ ≥ T − 1`, hence `d ≥ 8T(n) − 4`. For example
+`n = 27` (`T = 111`): `d ≥ 884`, matching the prover's figure for its 134-vertex family. For `n = 1`: `d ≥ 4`.
