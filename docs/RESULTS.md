@@ -17,6 +17,19 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 4 (2026-12-01): cost (n+s+3)⁷⁵, or 4.88·10²⁰·(n+s+3)⁴⁸, in Lean
+
+**`lean/QuiverMutation/E2E/A_CacheFinal.lean`, standard axioms only, strict closure 322 modules.** For every skew B:
+* `mutationAcyclic_in_P_N4`: `(decidePolyN4 B).val = true ↔ MutationAcyclic B` and cost ≤ (n+s+3)^75;
+* `mutationAcyclic_in_P_N4_sharp`: the same with cost ≤ 487547·10¹⁵·(n+s+3)^48.
+
+**Change from decidePolyN3:** the root t is bisected once per candidate order, at a precision covering every runner
+query (`rootN`). Runner queries are then answered by one evaluation at the cached point, and all other queries fall
+back to the exact `signOf`. Answers are proved equal to the exact oracle's (`oracle_data_cache`, `rawOC_seed_val`).
+* Per-query cost: 3.3·10⁸·Z²⁶, down from 6.4·10⁷·Z³³.
+* The PSD-test constant is rebounded as `PH.constJ35`.
+* Breakdown: macro-step 4.3·10¹¹·Z³⁵ × budget 1.4·10⁸·Z¹¹ = run 6.1·10¹⁹·Z⁴⁶; × 8Z choices × n components.
+
 ## Headline update 3 (2026-12-01): cost (n+s+3)⁸¹, or 9.41·10¹⁹·(n+s+3)⁵⁵, in Lean
 
 **`lean/QuiverMutation/E2E/A_RowsFinal.lean`, standard axioms only, strict closure 318 modules.** For every skew B:

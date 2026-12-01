@@ -1317,3 +1317,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Verified A_Rows: axioms standard (own #print), decider computable (rowsC via SelC.sgnC). Updating RESULTS.md.
 - RESULTS.md headline update 3 (k=81/55).
 - A_Cache phase 1 DONE (f2c3e1cd): cached oracle exact (rawOC_seed_val, oracle_data_cache), hit cost CoEN ≤ 3.3e8 Z^26; blocker psdCost Z^42 term in cJumpCoC. Verifying + sending phase 2.
+- Verified A_Cache phase 1 axioms; sent phase 2 (target mutationAcyclic_in_P_N4_sharp, K·Z^48, incl. psdCost constJ bound) to the same agent.
+- A_Cache phase 2 DONE (4f031ad6): mutationAcyclic_in_P_N4_sharp 487547e15·Z^48, k=75. Verifying axioms + decider computability.
+- Verified N4 axioms + computable defs. RESULTS headline update 4 (k=75 / Z^48).
