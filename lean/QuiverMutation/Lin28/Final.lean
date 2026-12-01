@@ -1126,4 +1126,90 @@ theorem pair_bound {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 : 
   exact pair_final (n := (n : ℝ)) hn' hX hab hba hmain hρfirst hρstart hLmono hL0 hLnn hB hEle hE0 hI hCX
 end PairBound
 
+
+/-! ### The global count (log 28 §9) and the main theorem (§10) -/
+
+section Global
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+/-- The size of the PSD set never grows by more than one per step, and it only shrinks at a bin change, a
+completed reset, or a fresh selection. -/
+lemma psi_step {g : ℕ → Cfg B φ} {t : ℕ} (h : LStep hmin (g t) (g (t + 1))) :
+    (g (t + 1)).I.card ≤ (g t).I.card + 1 ∧
+      ((g (t + 1)).I.card < (g t).I.card →
+        ¬ Calm hmin g t ∨ (∃ y σ, ResetAt hmin g t y σ) ∨ ∃ y, FreshSel hmin g t y) := by
+  rcases h with ⟨-, hb, hth, hst, -, hI⟩ | ⟨hfr, hnb, hcur, hσI, hbin, hp, hst, hctl⟩ |
+    ⟨hfr, hnb, hsel, hbin, hp, hmin', hst, hctl⟩ | ⟨-, -, hij, -, hp, hlt, hth, hst, -, hI⟩
+  · rw [hI]; simp only [card_empty]
+    exact ⟨by omega, fun _ => Or.inl (move_not_calm hs (blocked_move hs hb hth hst))⟩
+  · rename_i y σ
+    have hf := fire_of_noblock hs hnb hbin hp hst
+    unfold macNext at hctl
+    by_cases hb : bin hmin (g (t + 1)).st y = bin hmin (g t).st y
+    · rw [if_pos hb] at hctl
+      rw [(Prod.mk.inj hctl).2]
+      exact ⟨by omega, fun h => absurd h (lt_irrefl _)⟩
+    · rw [if_neg hb] at hctl
+      rw [(Prod.mk.inj hctl).2]; simp only [card_empty]
+      exact ⟨by omega, fun _ => Or.inl fun hc => hb (hc y)⟩
+  · rename_i y σ
+    have hf := fire_of_noblock hs hnb hbin hp hst
+    unfold selNext at hctl
+    by_cases hb : bin hmin (g (t + 1)).st y = bin hmin (g t).st y
+    · rw [if_neg (not_not.mpr hb)] at hctl
+      have hcalm := calm_of_fire hs hf hb
+      by_cases hpsd : PSDsel hmin (g t).st y (insert σ (if (g t).cur = some y then (g t).I else ∅))
+      · rw [if_pos hpsd] at hctl
+        obtain ⟨hc1, hc2⟩ := Prod.mk.inj hctl
+        rw [hc2]
+        refine ⟨?_, fun hlt => ?_⟩
+        · refine (card_insert_le _ _).trans ?_
+          split_ifs <;> simp
+        · right; right
+          refine ⟨y, hfr, fun hcy => ?_, fun _ => hc1⟩
+          rw [if_pos hcy] at hlt
+          have hσ : σ ∉ (g t).I := fun hσ => hsel ⟨hcy, σ, hσ, hbin, hp⟩
+          rw [card_insert_of_notMem hσ] at hlt; omega
+      · rw [if_neg hpsd] at hctl
+        rw [(Prod.mk.inj hctl).2]; simp only [card_empty]
+        exact ⟨by omega, fun _ => Or.inr (Or.inl ⟨y, σ, select_reset hs hfr hnb hbin hp hst (by
+          unfold selNext; rw [if_neg (not_not.mpr hb), if_neg hpsd]; exact hctl) hb (by unfold I0; exact hpsd)⟩)⟩
+    · rw [if_pos hb] at hctl
+      rw [(Prod.mk.inj hctl).2]; simp only [card_empty]
+      exact ⟨by omega, fun _ => Or.inl fun hc => hb (hc y)⟩
+  · rw [hI]; simp only [card_empty]
+    exact ⟨by omega, fun _ => Or.inl (move_not_calm hs ⟨⟨hij, hp, hlt⟩, hth, hst⟩)⟩
+
+/-- Every macro-step is a bin change, a completed reset, a growth of the PSD set, or a fresh selection. -/
+lemma macro_class {g : ℕ → Cfg B φ} {t : ℕ} (h : IsMacro hmin (g t) (g (t + 1))) :
+    ¬ Calm hmin g t ∨ (∃ y σ, ResetAt hmin g t y σ) ∨ (g (t + 1)).I.card = (g t).I.card + 1 ∨
+      ∃ y, FreshSel hmin g t y := by
+  rcases h with ⟨-, hb, hth, hst, -, -⟩ | ⟨hfr, hnb, hsel, hbin, hp, hmin', hst, hctl⟩ |
+    ⟨-, -, hij, -, hp, hlt, hth, hst, -, -⟩
+  · exact Or.inl (move_not_calm hs (blocked_move hs hb hth hst))
+  · rename_i y σ
+    have hf := fire_of_noblock hs hnb hbin hp hst
+    by_cases hb : bin hmin (g (t + 1)).st y = bin hmin (g t).st y
+    · have hcalm := calm_of_fire hs hf hb
+      by_cases hpsd : PSDsel hmin (g t).st y (insert σ (if (g t).cur = some y then (g t).I else ∅))
+      · have hctl' := hctl
+        unfold selNext at hctl'
+        rw [if_neg (not_not.mpr hb), if_pos hpsd] at hctl'
+        obtain ⟨hc1, hc2⟩ := Prod.mk.inj hctl'
+        by_cases hcy : (g t).cur = some y
+        · right; right; left
+          rw [hc2, if_pos hcy]
+          have hσ : σ ∉ (g t).I := fun hσ => hsel ⟨hcy, σ, hσ, hbin, hp⟩
+          exact card_insert_of_notMem hσ
+        · right; right; right
+          exact ⟨y, hfr, hcy, fun _ => hc1⟩
+      · exact Or.inr (Or.inl ⟨y, σ, select_reset hs hfr hnb hbin hp hst hctl hb (by unfold I0; exact hpsd)⟩)
+    · exact Or.inl fun hc => hb (hc y)
+  · exact Or.inl (move_not_calm hs ⟨⟨hij, hp, hlt⟩, hth, hst⟩)
+
+end Global
+
+
 end QuiverMutation.Lin28
