@@ -14,7 +14,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 git clone -q --no-local --single-branch --branch master "$REPO" "$WORK/x"
 cd "$WORK/x"
-git-filter-repo --force --quiet --invert-paths \
+"$(command -v git-filter-repo || echo "$HOME/.venv/bin/git-filter-repo")" --force --quiet --invert-paths \
   --path video/voices/ --path video/audio/ --path video/mediadirs/ \
   --path-glob 'rust/target*' --path docs/moonshots/forks/lit/
 git fetch -q "$REMOTE" main:refs/remotes/pub/main
