@@ -60,3 +60,36 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
   Now: library build + check_axioms 5 in background.
 - Library build OK (lake build QuiverMutation); check_axioms 5 OK (242/242). Blueprint (A) item 1 marked DONE.
   Committing A_Wild.lean + my lines in QuiverMutation.lean, Tests/Axioms5.lean, blueprint, journal.
+
+## A_Step agent (2026-11-30)
+- Task: item 2 of remaining (A): computable jumpC with (jumpC …).val = jumpN … and a polynomial cost bound per call.
+  Files: E2E/A_Step*.lean only. Read blueprint + journal. Next: read A_Jump.lean (jumpN def), A_Prims.lean,
+  A_Fold (fixCfg), A_Ext (affJump), Strategy.lean (GStep defs).
+- Read A_Jump (jumpN), A_Prims, A_Fold (fixCfg/contCfg/endCfg/cont_spec), A_Ext (affJump), Strategy, Batched
+  (BStep/Good), PSDComp (compOf/PDon/pd_of_proper), UGTest (psdTest), AccelImpl/AccelCost (macroNewC/thickC/
+  divKC, cost lemmas with E = entry cap = divK range), Affine/CostF (WB invariant).
+- Design: A_Step.lean = combinatorial tests: compOfC (closure iterated n times, = compOf), pdTest (play from the
+  indicator of C for 4n² firings; = PDon on connected PSD C: PD => play_length_sq on subM; not PD => null vector
+  z > 0 on C (pd_of_proper) gives an invariant Σ z_i p_i > 0), goodNB (= GoodN under GCM), findC val.
+  A_StepJ.lean = jumpC (bins, fold root, blocked scan/move, view control, batch/fold/affStart/round, contC =
+  affJump + fixC, within search) with val_jumpC under JHyp, Inv and GDivOK (divK range, like ACCEL-R's DivOK:
+  needed because divKC is a bounded search; holds along runs by the entry caps). A_StepCost.lean = cost bound.
+- A_Step.lean compiles (compOfC_eq, pdTest_iff, goodNB_iff, firstOf_eq, firstPair_eq, val_findC). A_StepJ.lean
+  definitions compile (jumpC, restC, contC, fixC, fireOutC, withinC, blockedMoveC, ctlOf, rndCtl, batCtl).
+  Next: val lemmas piece by piece (moves, scans, fireOutC, noBlkC, fixC, contC, restC, jumpC).
+- A_StepJ: val_blockedMoveC, val_withinC, val_fireOutC, val_noBlkC, TReach.ht, cont_reach, val_fixC, val_contC
+  compile. Next: gbcfg_eq, restN (copy of jumpN's no-blocked branch) + jumpN_eq (rfl), start_block (BlockData
+  after an affine start, copy of afterStart_case), val_restC, val_jumpC.
+- A_StepJ.lean: val_restC and **val_jumpC** compile ((jumpC A O D w X E c).val = jumpN A φ hmin O D w X c under
+  JHyp, Inv c, GDivOK A φ E c.st). Committing A_Step + A_StepJ. Next: A_StepCost.lean (cost per call).
+- Cost plan (A_StepCost.lean): entry bounds E1 = E + n²aE³ (fired vectors), Ee = max E1 1·(2^(X+1)+1) (affine jump
+  output, from the WB invariant of affMacroF), E2 = Ee + n²aEe³; one query bound VJ n a E X D W ≤ V; per-call cost
+  cJump n a E X Co = bins + fold root + blocked branch + rest branch (cCtl + fire + CFP(n+2) affine jump + fixC)
+  + within branch, on every input with state entries ≤ E.
+- A_StepCost.lean compiles: cost_jumpC_le (every input with state entries ≤ E: cost ≤ cJump n a E X Co, query
+  bound VJ n a E X D W ≤ V). fixC refactored with fixTail (val proofs unchanged in substance).
+  Next: imports, Axioms5 lines, full build (background), check_axioms 5, strict closure, commit, blueprint status.
+- DONE: full lake build OK; check_axioms 5 OK (258/258); strict closure clean (211 modules) for A_Step, A_StepJ,
+  A_StepCost. Imports appended to QuiverMutation.lean, 16 #print axioms lines to Tests/Axioms5.lean. Blueprint (A)
+  item 2 marked DONE with the GDivOK caveat and the item-3 handoff (discharge GDivOK along runs; instantiate
+  cost_jumpC_le with E = n!·DW^n, D = DW, W = 1, X = XW).

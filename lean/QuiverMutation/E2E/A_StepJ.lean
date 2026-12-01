@@ -113,14 +113,10 @@ def noBlkC (S : Finset (Fin n)) (y : Fin n) (Γ : Fin n → Vec n) : Costed Bool
       pure (decide (s = SignType.pos))
     else pure true
 
-/-- The end of a block continuation (`fixCfg`) with the bins `bn` of the block start. -/
-def fixC (bn : Fin n → ℤ) (y : Fin n) (I : Finset (Fin n)) (rst : Bool) (C P : Finset (Fin n))
-    (Γe : Fin n → Vec n) : Costed (GCfg n) := do
-  let t1 ← binTest O D w (Γe y) (bn y)
-  let e : GCfg n := if t1 then ⟨Γe, some y, I, ∅, rst, if ∃ τ ∈ C, 0 < pSB A bn Γe y τ then some C else none⟩
-    else ⟨Γe, none, ∅, ∅, false, none⟩
-  let nb ← noBlkC A O (lowB bn y) y Γe
-  tick (8 * n ^ 4 + 1)
+/-- The boundary firing at the end of a block continuation (when the block is still open and no pair is
+blocked). -/
+def fixTail (bn : Fin n → ℤ) (y : Fin n) (C P : Finset (Fin n)) (Γe : Fin n → Vec n) (e : GCfg n) (nb : Bool) :
+    Costed (GCfg n) :=
   if e.aff = some C ∧ nb = true then
     match selC A P y Γe with
     | some σ => do
@@ -130,6 +126,16 @@ def fixC (bn : Fin n → ℤ) (y : Fin n) (I : Finset (Fin n)) (rst : Bool) (C P
         else ⟨gfireV A Γe y σ, none, ∅, ∅, false, none⟩)
     | none => pure e
   else pure e
+
+/-- The end of a block continuation (`fixCfg`) with the bins `bn` of the block start. -/
+def fixC (bn : Fin n → ℤ) (y : Fin n) (I : Finset (Fin n)) (rst : Bool) (C P : Finset (Fin n))
+    (Γe : Fin n → Vec n) : Costed (GCfg n) := do
+  let t1 ← binTest O D w (Γe y) (bn y)
+  let e : GCfg n := if t1 then ⟨Γe, some y, I, ∅, rst, if ∃ τ ∈ C, 0 < pSB A bn Γe y τ then some C else none⟩
+    else ⟨Γe, none, ∅, ∅, false, none⟩
+  let nb ← noBlkC A O (lowB bn y) y Γe
+  tick (8 * n ^ 4 + 1)
+  fixTail A O D w bn y C P Γe e nb
 
 /-- **The continuation of an open block**: the affine jump with floor `2^b h_min`, then `fixC`. -/
 def contC (bn : Fin n → ℤ) (Γ0 : Fin n → Vec n) (y : Fin n) (I : Finset (Fin n)) (rst : Bool)
@@ -477,7 +483,7 @@ theorem val_fixC (hD : 0 < D) (hmw : hmin = ev φ w / D) (hm : 0 < hmin) {Γ0 Γ
   have hlow : lowB (gbin φ hmin Γ0) y = glow φ hmin Γ0 y := rfl
   unfold fixC
   simp only [Costed.val_bind, hend, hlow, val_noBlkC]
-  unfold fixCfg
+  unfold fixTail fixCfg
   set e := endCfg A φ hmin Γ0 y I rst C Γe with he
   by_cases hc : e.aff = some C ∧ NoBlk A φ (glow φ hmin Γ0 y) y Γe
   · rw [if_pos ⟨hc.1, decide_eq_true hc.2⟩, if_pos hc]

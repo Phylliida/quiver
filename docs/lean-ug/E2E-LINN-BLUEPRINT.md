@@ -184,8 +184,7 @@ lowB/ASB/pSB` (decidable, equal to the relational ones at `bn = gbin` by `rfl`: 
 (`val_blockedC = decide GBlocked`, cost `≤ Co + 2n`), `val_gmacroNewC`/`val_gthickC` (ACCEL-R's `macroNewC`/
 `thickC` compute `gmacroNew`/`GIsThick` for any form; costs: generic `Accel.cost_macroNewC/cost_thickC`),
 `psdTest_gAS` (the round's PSD test is exact: `UGTest.psdTest_iff` + `gcm_gAS`).
-Not yet: the PD test of a component (plan in item 2 below), computable `compOf`, `GoodN` decision, the within
-search (`withinOKC`), and the assembled `jumpC` with `(jumpC …).val = jumpN …`.
+The rest of the computable step (PD test, `compOf`, `GoodN`, within search, `jumpC`): item 2 below, DONE.
 
 **What remains for `decidePolyN` (exact list).**
 1. *Validity along input-frame runs*: **DONE** (2026-11-30, `E2E/A_Wild.lean`, 705 lines, ~300 copied from
@@ -199,14 +198,35 @@ search (`withinOKC`), and the assembled `jumpC` with `(jumpC …).val = jumpN �
    `frame_runs`, `runsValid_of_frame`, `wildRunFacts_of_frame`, `wild_core_valid`, `wild_every_run_valid`,
    **`every_run_of_yes'`** = conclusion of `every_run_of_yes` `∧ RunsValid (companionAt B' σ) (betaW B')
    (beaconN (companionAt B' σ) ch)`.
-2. *Costed implementation* `jumpC O … : GCfg n → Costed (Option (GCfg n))` with `(jumpC …).val = jumpN …` under
-   `Inv` and the entry caps: bins (`gbin` via ≤ `X+1` sign queries `D·ψ(γ) − 2^j ψ(w)` each, or a binary search),
-   `GFoldRoot`/`GBlocked`/`WithinOK` scans (integer pairings `bil A`, one sign query per comparison), thick test
-   and move (`Accel.thickC`/`macroNewC` re-proved for a generic `A`: their proofs only use `bil`), `GoodN` of the
-   view (`UGTest.psdTest_iff` needs `GCM` = `gcm_gAS`; `PDon` of a PSD component: simulate `(r+1)^3+1` positive
-   firings from `(1,…,1)` — finishes iff PD, by `UGFinite.play_length` / `affData_of_not_pd`), `compOf`
-   (iterate adjacency `n` times), round/batch/fold outputs (integer), `affJump` (computable already; cost
-   `cost_affJump_le`), `fixCfg` (one `selC` + one sign query). ~1000–1400 lines.
+2. *Costed implementation*: **DONE** (2026-11-30, `E2E/A_Step.lean` 424 lines, `A_StepJ.lean` 837,
+   `A_StepCost.lean` 384; builds, standard axioms (`Tests/Axioms5.lean`), strict closure clean, 211 modules).
+   * `A_Step.lean`: `compOfC` (closure iterated `n` times), **`compOfC_eq`** (`= LinN.compOf`, no hypothesis);
+     `pdTest M C` (play from the indicator of `C`, least positive node, `4n²` firings), **`pdTest_iff`** (`GCM M`,
+     `Conn M C`, `PSDon M C` ⇒ `pdTest = true ↔ PDon M C`; PD: `play_length_sq` on `subM`; not PD: null vector
+     `z > 0` on `C` via `pd_of_proper`, invariant `Σ z_i p_i > 0`); `goodNB`, **`goodNB_iff`** (= `GoodN`, for a GCM).
+   * `A_StepJ.lean`: **`jumpC A O D w X E : GCfg n → Costed (Option (GCfg n))`** (`O : RawO n`; `E` = range of the
+     Euclidean quotients, as ACCEL-R) = `binsC`, `foldRootC`, blocked scan, `blockedMoveC` / `restC` (view control
+     `ctlOf` via `goodNB`; batch / continuation `contC` = `affJump` + `fixC` / finite-component (`pdTest`) /
+     affine start + `afterStartC` / round (`psdTest`) with `fireOutC` = firing + one bin test) / `withinC`.
+     **`val_jumpC`**: `(jumpC A O D w X E c).val = jumpN A φ hmin O D w X c` under `JHyp`, `Inv c` and
+     **`GDivOK A φ E c.st`** (Euclidean quotients of positive pairs in `[0, 2E+1]`: the analogue of ACCEL-R's
+     `Accel.DivOK`, needed because `divKC` is a bounded search; not implied by `Inv`). Pieces: `val_blockedMoveC`,
+     `val_withinC`, `val_fireOutC`, `val_noBlkC`, `cont_reach`, `val_fixC`, `val_contC`, `gbcfg_eq`,
+     `start_block`, `restN`/`jumpN_eq` (`rfl`), `val_restC`.
+   * `A_StepCost.lean`: **`cost_jumpC_le`**: on every input with `|c.st i a| ≤ E`, `|A i j| ≤ a`, `|w i| ≤ W`,
+     oracle calls (`lin`, `quad`) on vectors with entries `≤ V` costing `≤ Co`, and `VJ n a E X D W ≤ V`:
+     `(jumpC A O D w X E c).cost ≤ cJump n a E X Co` = `cBins` (`n(size X+1)(Co+2n)`) + `4n³(n²+1)` + `cBlk`
+     (`n(Co+2n) + n(Co+2n+cMac n Co E+Co) + cMac`) + `cRest` (`cCtl n` (two `psdCost n` + `O(n⁴)`) + `cFire` +
+     `CFP (n+2) (max a 2) (size (max E1 1)) (X+1) Co + cFix`) + `cWithin` (`n²(cWB n + Co+n + cMac+Co) + cMac`).
+     Entry bounds inside a call: `E1 = E + n²aE³` (fired), `Ee = max E1 1·(2^{X+1}+1)` (affine-jump output,
+     `small_affJump` from `Affine.WB`), `E2 = Ee + n²aEe³`; `VJ = D·E2 + 2^X W + qV n a E + E2 + 2D·V1 + 2V1·2^X W`,
+     `V1 = Vq (n+2) (max a 2) (max E1 1) (X+1)`.
+   * Left for item 3: (a) discharge `GDivOK (U+Uᵀ) ψ E (g T).st` along runs (Euclid remainder
+     `x − k(y−x)` is a positive root of height `≤ h(x)`: `Accel.euclid_root` in the `B₀` frame, transported with
+     `Transport.divK_tr`; it lies in the cone, so its entries are `≤ n!·DW^n` like `RunsValid.entry_cap`, and
+     `|k|·1 ≤ 2E` as in `Accel.divOK_of_entries`); (b) instantiate `cost_jumpC_le` with `E = n!·DW n β ^ n`
+     (`RunsValid.entry_cap`), `D = DW`, `W = 1` (`wU ψ`), `X = XW`, `a` = entry bound of `U+Uᵀ`, the exact
+     oracle's cost on entries `≤ VJ`; (c) total `≤ (NN+2)·cJump` (`jtrace_halts`) + `certStageC`.
 3. *Cost per jump*: entries `≤ E = n!·(n BnC)^n` (item 2), so pairings `≤ n²aE²`; oracle queries on vectors with
    entries `≤ 2V(D+W)`, `V = Vq (n+2) (max a 2) (max E 1) (X+1)`; per jump `≤ CFP (n+2) … + O(n^4·Co + psdCost n)`.
    Exponent: `CFP` is the `Z^≈160` term of ACCEL-R; with `NN + 2 ≤ Z^12` jumps and the `Z^6` grid, the wild
