@@ -139,7 +139,9 @@ Numerics: `register5_check.py`, all pass.
 - **Formalization target (not scheduled).** A companion to `kdDecide_iff`:
   `∃ B₀ v, AllEven B₀ ∧ (∀ i, 0 < v i) ∧ B₀ *ᵥ v = 0 ∧ (∀ k, 2 v k < budget B₀ v k) ∧ ¬ ComputablePred (MutEquiv B₀ ·)`,
   built on SC2:
-  - add negative copies of the 4 data rows (SC2's data–data block is zero);
+  - add negative copies of the 4 data rows. SC2's data–data block F is nonzero (entries ≈ 1.7·10⁸), so the copies
+    need a compatible block, e.g. `[[F, −F], [−F, F]]`, which keeps the coefficient row sums at zero. Check that the
+    SC2 soundness proof tolerates this;
   - add prime scaling, plus one or two heavy triangles per coefficient;
   - prove the triangle-exclusion lemma.
   This gives roughly 260–280 vertices for KLR.
