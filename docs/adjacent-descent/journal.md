@@ -1200,3 +1200,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED Lin28 local layer: builds, no sorry, std axioms (reset_contraction, amplitude_propagation, FK_after_central, FK_sign_reversal, sign_reversal_height, compression_height). Deviation P_end ≥ −2310T (weaker than −231T, since Σa_i ≤ T) harmless: log2(1+1/9240) ≈ 1/6405 ≥ 1/7200. Helper now on I1 (dominance), I3 (dihedral limit), then I2 survey. Global agent still running.
 - a7d68ae6: I1 dominance_height + I3 imaginary_direction done (LocalDihedral.lean, c4176fd). I2 elementary route (pullback μ=h∘s_ρ along L; induction on inversion set; μ(v) > μ∘s_i(v)) — checked, correct, no Dyer. Helper stopped (context). Spawning fresh agent for I2 + wiring.
 - VERIFIED LocalDihedral (I1 dominance_height, I3 imaginary_direction): builds, no sorry, std axioms. Running: global agent aeb78d17, I2 agent a290e565.
+- I2 agent DONE (b6548c53): LocalPE.lean pe_bound, LocalWired.lean wired local lemmas. Verifying.
+- VERIFIED I2 (pe_bound, std axioms, closure strict 44). Updated blueprint status: local layer free of I1–I3.
