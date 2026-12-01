@@ -1,0 +1,21 @@
+# Sign coherence
+
+Status tags as in [INVARIANTS.md](INVARIANTS.md). The full note is `docs/sign-coherence/NOTE.md`.
+
+## Counterexample to Gekhtman–Nakanishi's asymptotic sign coherence conjecture (2026-11-30)
+
+| item | statement | status |
+|---|---|---|
+| example | B = directed 4-cycle with all weights 4; μ = (1,3,2,4)^∞; frozen rows a = (1,2,1,2) and −a | |
+| rows stay negatives | opposite-column pairs make pair-constant frozen rows evolve linearly, so a⁽ⁿ⁾ = −(−a)⁽ⁿ⁾ ≠ 0 at every even n; no common sign vector exists | [num] + pair formula |
+| μ is monotone | uses the grading v = 𝟏 (a strict source), KDesc Theorem A (heights are well defined), mod-4 parity (no flat steps, so every step changes h by ±1), h(W_k) = k along μ, and charge conservation with invertible C at the walk's seeds (lift to the exchange graph) | Theorem A **[Lean]** (`KDesc.descent_theorem`); rest [paper] + [num] (`gn_counterexample_check.py`) |
+| eventual version | Burcroff–Neville Conj. 7.2 fails too, for Q′ = principal framing + rows a, −a; the "eventual ⇒ asymptotic" direction of their equivalence needs care | [paper] |
+| what survives | GN Remark 2.4(3) variant ("all C-entries → ∞"): here C stays block-diagonal with zero entries; the 8-vertex dense test also keeps zeros | open |
+
+## Related notions in our work
+- **Frozen rows are c-vectors.** Every frozen-row computation in the Tang, Collatz and selector work is tropical
+  c-vector dynamics.
+- **Escape states.** The escape-state lemma for covectors is a linear analogue of Warkentin's fork tree lemma: once in
+  an escape state, the sign pattern is "−ε at the last mutated vertex, ε elsewhere", with orientation ε invariant.
+- **Gradings and monotone sequences.** In a strict-source class, strictly ascending sequences are exchange-graph
+  geodesics whenever no step is flat (Theorem A plus parity). This is a general way to certify monotone sequences.

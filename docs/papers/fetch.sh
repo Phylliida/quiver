@@ -38,3 +38,10 @@ mkdir -p ren-3rel
 curl -sL -A "Mozilla/5.0" -o ren-3rel/ren-3rel.pdf "https://hexagonmath.org/pdf/2611.00112v1"
 curl -sL -A "Mozilla/5.0" -o ren-3rel/src.bin "https://hexagonmath.org/src/2611.00112v1"
 git clone -q https://github.com/32805433/Small-Groups.git ren-3rel/Small-Groups && git -C ren-3rel/Small-Groups checkout -q 4a302a9
+# Added 2026-11-30 (sign coherence): Burcroff-Neville "Eventual sign coherence" and Gekhtman-Nakanishi.
+for pair in burcroff-neville-2605.12865:2605.12865 gekhtman-nakanishi-1904.00971:1904.00971v2; do
+  dir=${pair%%:*}; id=${pair#*:}
+  mkdir -p "$dir"
+  curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
+  curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
+done

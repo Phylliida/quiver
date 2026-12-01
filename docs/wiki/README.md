@@ -17,6 +17,7 @@ Status tags used throughout:
 | [DECIDABILITY.md](DECIDABILITY.md) | mutation-acyclicity in P, kernel descent, weak sources, the corank frontier |
 | [COLLATZ.md](COLLATZ.md) | the verified 196-vertex Collatz quiver, finite-quotient blindness, the distance project, prover claims |
 | [RESTORING-GROUPS.md](RESTORING-GROUPS.md) | what groups mutation loops can form: rank, corank and vertex laws; the verified registers |
+| [SIGN-COHERENCE.md](SIGN-COHERENCE.md) | a counterexample to the Gekhtman–Nakanishi asymptotic sign coherence conjecture (4-cycle of weight 4, pair moves), and links to our frozen-row work |
 
 ## Zoos
 
@@ -36,4 +37,5 @@ The pages link to these:
 - `docs/kernel-descent/` (NOTE, FLAT-DECIDABILITY, prover prompt, check scripts)
 - `docs/collatz/` (README, IDEAS, DISTANCE-BLUEPRINT)
 - `docs/small-cancellation/`
+- `docs/sign-coherence/` (NOTE and check scripts)
 - `docs/RESULTS.md` (the mutation-acyclicity project)

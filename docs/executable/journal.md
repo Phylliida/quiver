@@ -247,3 +247,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: PROOF PLAN for GN counterexample: C4 (4-cycle weight 4), mu=(1324)^inf, rows a=(1,2,1,2),-a. Monotone via KDesc Theorem A (state-level, any corank) + mod-4 no-flat (entries ≡0 mod 4, v odd) + grading map exchange graph -> graded graph (v_k = g_k·v0). Verifying numerically.
 - 2026-11-30: sign-coherence checks all pass (e=4, R=9). Distance agent reports D4+D5: collatz_distance_lower (8T <= d+4, 388 vertices). Verifying.
 - 2026-11-30: D4+D5 VERIFIED (build OK; std axioms). Committing; resuming agent on upper bound.
+- 2026-11-30: 4-cycle C-matrix stays block-diagonal (zeros) => GN Remark 2.4(3) variant (all C entries -> inf) not refuted by it. Testing dense 8-vertex opposite-pair quiver.
+- 2026-11-30: sign-coherence NOTE + wiki page written; committing.
