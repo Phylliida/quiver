@@ -21,3 +21,17 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
   with >= k counted steps), AgreeOff transfer lemmas (glow/gAS/ghαS/GClean/GFoldRoot frozen while only y moves),
   gpS_fire, affCont_step (one GFoldStep affCont), affCont_chain (TReach -> GPath), cont_spec (macro + boundary
   fix firing + maximality: no affCont step from the end config).
+- A_Fold.lean compiles (affCont_step, affCont_chain, cont_spec, NoCont); committed d676c2da.
+- B final: EveryRunOK (every GRun from start: gcount <= N, halted => certStage). It does NOT export validity of
+  run states (heights >= hminU etc.), which the macro preconditions need. Plan: jumpN (noncomputable spec of the
+  macro-step function) with JumpSpec under Inv (Diag2, hmin <= heights <= hmin 2^X), HaltSpec unconditional,
+  trace theorem (jumps <= gcount + 1 via GPath unfolding). Validity along YES runs = wiring item (copy of
+  Wild.wild_core every-run part exporting DInv of trC L (g t)). File A_Jump.lean.
+- A_Jump.lean compiles, committed 3fe8d3f5: jumpN (macro-step), jumpN_halt (unconditional HaltSpec), jumpN_spec
+  (GPath, >=1 counted step from NoCont configs, NoCont at the end; under Inv + JHyp), jtrace_run, jtrace_halts
+  (halts within N+2 jumps given every-run gcount <= N). Axioms standard.
+- Next: A_Bits.lean (coordinate caps via cofactors), then blueprint status, then costed primitives.
+- A_Bits.lean compiles (coord_bound, cone_coord_bound, tuple_coord_bound). Imports appended to QuiverMutation.lean,
+  12 #print axioms lines to Tests/Axioms5.lean; full lake build OK; check_axioms 5 OK (222/222); strict closure
+  clean (A_Jump 205 modules, A_Bits 185). Blueprint (A) status section written.
+- Next (if context allows): costed primitives (A_Prims.lean): generic macroNewC/thickC val lemmas, bin computation.

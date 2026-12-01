@@ -212,3 +212,15 @@ import QuiverMutation
 #print axioms QuiverMutation.E2E.connYesN_iff
 #print axioms QuiverMutation.E2E.yesN_iff
 #print axioms QuiverMutation.E2E.every_run_of_yes
+#print axioms QuiverMutation.E2E.A.affJump_spec
+#print axioms QuiverMutation.E2E.A.cost_affJump_le
+#print axioms QuiverMutation.E2E.A.affCont_step
+#print axioms QuiverMutation.E2E.A.affCont_chain
+#print axioms QuiverMutation.E2E.A.cont_spec
+#print axioms QuiverMutation.E2E.A.jumpN_halt
+#print axioms QuiverMutation.E2E.A.jumpN_spec
+#print axioms QuiverMutation.E2E.A.jtrace_run
+#print axioms QuiverMutation.E2E.A.jtrace_halts
+#print axioms QuiverMutation.E2E.A.coord_bound
+#print axioms QuiverMutation.E2E.A.cone_coord_bound
+#print axioms QuiverMutation.E2E.A.tuple_coord_bound

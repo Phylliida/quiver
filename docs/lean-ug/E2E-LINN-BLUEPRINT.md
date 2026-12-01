@@ -139,6 +139,67 @@ Exponent estimate (`Z = n + size β + 2 ≤ n+s+3`): per counted step ≤ `Z^161
 (vs `Z^262·Z^6` now), root tests `Z^122` unchanged. Expected `cost ≤ (n+s+3)^{≈185}` vs `272`. Total (A)
 ≈ 2500–3500 lines; the uncounted-step bound is the only new mathematics.
 
+### (A) status — owned by helper "A" (files `E2E/A_*.lean`, namespace `QuiverMutation.E2E.A`)
+
+Updated 2026-11-30 (session 1). Journal: `docs/lean-ug/e2e-A-journal.md`. All declarations below build, use only
+standard axioms (`Tests/Axioms5.lean`), no sorry.
+
+**Item 3 (uncounted affine steps): solved by a closed-form jump, not by a count.** `affCont` chains are genuinely
+exponential (positive level: ~`2^b` firings inside one bin), and the relational block also ends at a **bin drop**
+of `y`, which `affMacroF` does not know. Solution (`A_Ext.lean`): a *phantom node*. In dimension `n+2`, lift
+`y ↦ (Γy,1,1)`, `k ↦ (Γk,0,0)`, form `extA A = A ⊕ [[2,0],[0,0]]`, functional `extφ = (φ, θ/2, −θ/2)` and add
+`ζ = (0,1,0)` to `S`: pairings/heights of real positions are unchanged, `⟨y,ζ⟩ = 2` is invariant, so the T-test at
+`ζ` is exactly `h(y) ≤ θ`. With `θ = 2^b h_min = ev φ w / D` the extended oracle costs one original query.
+* `A_Ext.lean`: `affJump` (= `affMacroF` on the lifted state), **`affJump_spec`** (returns the end of a floored
+  legal play `TReach` stopping at a blocked pair, `h(y) ≤ θ`, or exhaustion: `EndT`), **`cost_affJump_le`**
+  (`≤ CFP (n+2) (max a 2) (size (max E 1)) (X+1) Co`, oracle queries on entries `≤ 2V(D+W)`), `reach_back`,
+  `extOracle`.
+* `A_Fold.lean`: `GPath c c' k` (paths of `GStep` with `≥ k` counted steps), frozen-data lemmas
+  (`glow_agree`, `gAS_agree`, `gfoldRoot_agree`, `gpS_fire`), `affCont_step`, `affCont_chain`,
+  **`cont_spec`**: affine jump + at most one boundary firing (`fixCfg`) = a path of `affCont` steps to a
+  configuration admitting **no** `affCont` step (`NoCont`), i.e. the endpoint of a maximal continuation.
+
+**Deterministic macro-step and the total step bound (`A_Jump.lean`).** `jumpN A φ h_min O D w X : GCfg n →
+Option (GCfg n)` (noncomputable spec; classical decisions, deterministic choices `firstOf`/`firstPair`): blocked or
+within move; batch firing; round + first batch firing; fold firing; `affStart` + continuation; continuation.
+* **`jumpN_halt`** (no hypotheses): `jumpN c = none → GHalted c` (the HaltSpec).
+* **`jumpN_spec`** (under `JHyp`: symmetric form, `0 < h_min = ev φ w / D`; and `Inv c`: `⟨γ_k,γ_k⟩ = 2`,
+  `h_min ≤ h(γ_k) ≤ h_min 2^X`): `jumpN c = some c'` ⇒ `GPath c c' k`, `k ≥ 1` if `NoCont c`, `NoCont c'`.
+* **`jtrace_run`, `jtrace_halts`**: `gtrace jumpN c₀` unfolds into a `GRun` from `c₀` with `#jumps ≤ gcount + 1`;
+  if every run from `c₀` has `gcount ≤ N` (`EveryRunOK`) and the ends of runs from `c₀` satisfy `Inv`, the trace
+  halts (`GHalted`) after `T ≤ N + 1` jumps, at the end of a run from `c₀` (so `certStageC` passes there).
+  So **total jumps ≤ NN + 2**, each jump = O(1) primitive operations + at most one affine jump.
+
+**Item 2 (entry caps, `A_Bits.lean`).** `coord_bound`, **`cone_coord_bound`**, `tuple_coord_bound`: if
+`P (M_a) = s_a e_a` (`s_a = ±1`, `M ≥ 0`; `π_k = P e_k` the chamber simple roots in run coordinates,
+`φ(π_k) ≥ h_min`, `φ(s_a e_a) ≤ H₀`), every nonnegative combination `x = P c` with `φ(x) ≤ H` has
+`|x_a| ≤ n!·B^n` for `H₀, H ≤ h_min B` (Cramer via `Affine.cramer_bound`). With `B = n·BnC` (caps:
+`log₂(H₀/hminU) = log₂(n BnC)`) this is `size ≤ n·size(n·BnC) + n log n`, polynomial.
+
+**What remains for `decidePolyN` (exact list).**
+1. *Validity along input-frame runs* (needed for `Inv` and for the cone hypotheses of `cone_coord_bound`):
+   `Wild.wild_core` proves `DInv B φt (trC L (gU t)).st` for every run inside its proof but does not export it.
+   Copy its every-run part into `A_Wild.lean` exporting, for every `GRun` from `ginit (startU ψ)`: valid
+   transported states, hence `⟨γ,γ⟩ = 2`, `hminU ≤ ψ(γ_k) ≤ H₀ = Σ_a |ψ(e_a)|` (heights nonincreasing:
+   `LinN.step_ht_leN`), and the cone data `P = L⁻¹ w0`, `M` from `startU ψ` in `PosSys`. Then an
+   `every_run_of_yes'` adding these facts (copy of `Decide.every_run_of_yes`/`wild_every_run`). ~300–450 lines.
+   `X := size (n·BnC n β) + 1` gives `H₀ ≤ hminU 2^X`; `w = Σ_a sign(ψ e_a) e_a`, `D = n·BnC n β`.
+2. *Costed implementation* `jumpC O … : GCfg n → Costed (Option (GCfg n))` with `(jumpC …).val = jumpN …` under
+   `Inv` and the entry caps: bins (`gbin` via ≤ `X+1` sign queries `D·ψ(γ) − 2^j ψ(w)` each, or a binary search),
+   `GFoldRoot`/`GBlocked`/`WithinOK` scans (integer pairings `bil A`, one sign query per comparison), thick test
+   and move (`Accel.thickC`/`macroNewC` re-proved for a generic `A`: their proofs only use `bil`), `GoodN` of the
+   view (`UGTest.psdTest_iff` needs `GCM` = `gcm_gAS`; `PDon` of a PSD component: simulate `(r+1)^3+1` positive
+   firings from `(1,…,1)` — finishes iff PD, by `UGFinite.play_length` / `affData_of_not_pd`), `compOf`
+   (iterate adjacency `n` times), round/batch/fold outputs (integer), `affJump` (computable already; cost
+   `cost_affJump_le`), `fixCfg` (one `selC` + one sign query). ~1000–1400 lines.
+3. *Cost per jump*: entries `≤ E = n!·(n BnC)^n` (item 2), so pairings `≤ n²aE²`; oracle queries on vectors with
+   entries `≤ 2V(D+W)`, `V = Vq (n+2) (max a 2) (max E 1) (X+1)`; per jump `≤ CFP (n+2) … + O(n^4·Co + psdCost n)`.
+   Exponent: `CFP` is the `Z^≈160` term of ACCEL-R; with `NN + 2 ≤ Z^12` jumps and the `Z^6` grid, the wild
+   branch stays ≈ `Z^179` as estimated in §2.
+4. *Wiring*: `decidePWN'` = SELECT × grid × `runOneN` (`gtrace (jumpC…)` with fuel `NN+2`, accept iff it halted and
+   `certStageC` passes); soundness from `certStageC_sound` (run-independent); completeness from
+   `every_run_of_yes'` + `jtrace_halts` + `jumpN_halt`; then `decideP` as `DecideFinal`.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)
