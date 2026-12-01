@@ -14,3 +14,15 @@
     U = P (A) or U = P + {u}, u ~ p_1 (D); embed into Z^(|U|+1) by b_k = f_{k+1} - f_k (and f_1 + f_0 for u);
     norm-2 vectors of Z^N number <= 2N(N-1) <= 4r^2.
 * Next: write LINN-BLUEPRINT.md and commit.
+* Blueprint committed (f773e185). Starting LinN/RootBasic.lean: RS, mod-2 bound, split, induction skeleton.
+* RootBasic.lean and RootConfig.lean build (mod 2, split, induction skeleton; path/chord/cycle/D~ lemmas,
+  config_false with decide for E~ null vectors). Writing RootStruct.lean (longest path, case analysis).
+* Coordinator message: Lin28 global layer complete (lin28_main hypothesis-free). IsMacro counts PSD-macro
+  selections only; firings inside PSD blocks are uncounted and (F) is not formalized. => Lemma 2.2 must bound
+  ALL steps of a phase (batch firings + finite-component firings + one per affine macro-firing).
+* Coordinator message 2: reduce-n-power.txt now has an n^5 proof (line ~981, INSIGHTS "RN5"). Priorities 1-4
+  unchanged. Certificate lemma: anchors may vary per reset; each reset's anchor gets depth 0 given an M bound
+  (<= 10 improvements per position, <= 20n bad resets per segment). Final assembly target: 3e7 n^5 (X+1).
+* **Lemma 2.1 done**: RootBasic (175) + RootConfig (225) + RootStruct (343) + RootCount (353) = ~1100 lines.
+  `card_S_le` (|S A| <= 4 r^2), `play_length_sq` (plays <= 4 r^2), standard axioms only. Committing.
+* Next: Batched.lean (§1.1 model, Lemma 1.1) then PhaseCost.lean (Lemma 2.2, bound ALL steps of a phase).
