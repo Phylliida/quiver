@@ -62,4 +62,4 @@ Non-descent deciders for comparison: frames modulo the Coxeter shift (`framesYes
 | Local charging | a forced rank-3 reduction of L firings lowers Ψ by < 4^{−L} | [paper] |
 | Kernel descent | Θ(max entry) steps can be needed (5-vertex example above) | [num] |
 | **No computable bound in general** | from an undecidable class, mutation distance isn't bounded by any computable function of the target | [Lean] `klr_mutation_distance_not_computably_bounded` |
-| Collatz distance | every path from the Collatz source to target(n) has length ≥ 8·T(n) − 4 (388-vertex family) | Lean in progress (D1 metric extraction done) |
+| Collatz distance | every path from the Collatz source to target(n) has length ≥ 8·T(n) − 4 (388-vertex family) | Lean in progress: D1 (metric extraction, 4ℓ ≤ d), D2 (T − 1 ≤ δ ≤ T) and D3 (quantitative Britton: every word in b₁, t, s for b_n has length ≥ 2δ(n) + 1, `hlen_bb_ge`) done |

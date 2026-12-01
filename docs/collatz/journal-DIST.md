@@ -25,3 +25,26 @@ milestones D1–D5 ≈ 1850–2550 lines, D3 highest risk). Waiting for coordina
 ## D1 DONE: Tang/MetricSC2.lean (654 lines), refl_len_of_mutateSeq: 4ℓ ≤ d for every SC2 presentation instance.
 Standard axioms (scratch-DIST/AxiomsD1.lean). No sorry. Next: D2 (Collatz/Distance.lean: δ, collatzStop, T−1 ≤ δ ≤ T).
 Remaining scope after D5: upper bound (388), transfer to 196 family, stretch digit-weighted bound.
+- (coordinator: carry on through milestones; message at D3 or if a statement changes.)
+- D2: writing Collatz/Distance.lean (CAdj, Within ℓ n, cdist, collatzStop, cdist ≤ T, T ≤ cdist + 1 via invariant
+  "∃ p, ∃ k ≤ ℓ+1, C^k p = 1" — simpler than the tree argument).
+- build D2 Distance.lean
+## D2 DONE: Collatz/Distance.lean (CAdj, Within, ball, cdist δ, collatzStop T, δ ≤ T, T ≤ δ+1). Builds.
+- D3: studying WordProblem Tower API (tower, closure, goodness lemma) for the quantitative Britton claim.
+- D3: checking Mathlib HNN Britton (ReducedWord.toList_eq_nil_of_mem_of_range) + of_mem_closure_iff_of_good
+- D3 approach: graded copy of WordProblem/HNN.lean bprod/pinch argument; tower levels: outer=t, inner=s
+- D3 plan refined: (1) Collatz/GradedHNN.lean: graded copy of HNNGood.mem_of_bprod_eq with cost predicate
+  C x ρ m (mono, mul, pinch: C g ρ m → C (φ g) (ρ+m/2+1) 0); conclusion 2ρ'+m' ≤ 2ρ + cost. (2) BrittonCount.lean:
+  levels C₀ = TS(S_ρ), C₁ = inner (s) normal forms, outer (t) graded lemma; H-words, hlen; #stable ≥ 2δ and
+  #b₁ ≥ 1 via tower_good with A = ⊥ ⇒ hlen(b_n) ≥ 2δ+1 (full constant, headline +4 kept).
+- build D3 part 1 GradedHNN.lean
+- GradedHNN builds (axioms std). Next: BrittonCount.lean; reading Tower.ext/transport API
+- BrittonCount design: generic TC cost on tower by induction on ds (like tower_good); datum_graded via θ_mem_TS_iff + adjacency
+- build D3 BrittonCount.lean (try 1)
+- BrittonCount fix round 1
+- D3 BrittonCount BUILDS. axioms check
+## D3 DONE (full constant, no fallback): Collatz/GradedHNN.lean (141 lines: graded Britton for one HNN letter),
+Collatz/BrittonCount.lean (429 lines): TC tower cost, TC_claim (graded Britton over the tower by induction on data),
+Aρ = T_{ball ρ}, datum_graded, heval/nStable/nB, two_mul_cdist_le_nStable, one_le_nB (tower_good with ⊥),
+hlen, **hlen_bb_ge : 2 δ(n) + 1 ≤ |b_n|_H**, Lipschitz hlen_gen_mul_bound. Axioms standard (scratch-DIST/AxiomsD3.lean).
+Headline constants unchanged (8T ≤ d + 4 still the target). Next: D4 (pairs + affine action ⇒ ℓ ≥ |b_n|_H).

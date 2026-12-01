@@ -234,3 +234,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: Ren import plan written (docs/size-reduction/REN.md); fetch.sh/README updated; wiki open problem updated. Committing.
 - 2026-11-30: user wants Higman embedding formalized anyway → full cone port approved. Checking for a standalone Higman statement; preparing port brief.
 - 2026-11-30: wrote docs/size-reduction/REN-PORT-BRIEF.md; Ren port queued at front (both agent slots busy).
+- 2026-11-30: distance agent reports D2 (Distance.lean) + D3 (GradedHNN, BrittonCount: hlen_bb_ge 2δ+1). Verifying: grep, statements, build, axioms.
+- 2026-11-30: D2+D3 VERIFIED (build OK, 6 thms std axioms). Committing; resuming agent on D4.

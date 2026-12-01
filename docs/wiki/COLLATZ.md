@@ -20,6 +20,13 @@ Status tags as in [INVARIANTS.md](INVARIANTS.md). The full notes are in `docs/co
 source to target(n) has length ≥ 8·T(n) − 4, where T(n) is the stopping time. Then a matching upper bound, transfer
 to the 196-vertex family, and a digit-weighted stretch. Blueprint: `docs/collatz/DISTANCE-BLUEPRINT.md`.
 
+Done in Lean:
+- **D1:** metric extraction, `refl_len_of_mutateSeq`.
+- **D2:** `cdist_le_collatzStop` and `collatzStop_le_cdist_succ` (`Collatz/Distance.lean`).
+- **D3:** `hlen_bb_ge : 2 * cdist n + 1 ≤ hlen (b_n)`, a graded Britton count over the HNN tower (`Collatz/GradedHNN.lean`, `BrittonCount.lean`).
+
+Next: D4 (the affine action, ℓ ≥ \|b_n\|_H) and D5 (assembly).
+
 ## Prover claims (unverified, numerically spot-checked where noted)
 
 - **Small-cancellation versions** at 98 and 134 vertices, which need the C′(1/6) embedding. Our formalization of
