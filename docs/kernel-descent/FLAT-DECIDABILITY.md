@@ -194,3 +194,9 @@ Numerics: `register5_check.py`, all pass.
   - Undecidability therefore has to come from a *non-faithful* action on data rows: an invisible kernel. That is what
     Tang's construction and the Target-A construction do, so it's consistent.
 - **Connected minimum.** n_min^connected(F₂^t) = 5t + 1 for t ≥ 2.
+
+## Busy-Beaver corollary — FORMALIZED (2026-11-30, `KDesc/BusyBeaver.lean`, `KLR/BusyBeaver.lean`)
+`not_computable_length_bound` / `not_computable_weight_bound` (generic, any B₀ with undecidable class);
+`klr_mutation_distance_not_computably_bounded`, `klr_mutation_weight_not_computably_bounded` (klrSource, 244);
+`strictSource_264_not_computably_bounded` (strict source, 264). Proof: bounded-length search is computable
+(`computablePred_within`); boxed paths shorten to length ≤ (2M+1)^(n²) by pigeonhole (`shorten`, `within_of_bounded`).
