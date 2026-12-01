@@ -17,6 +17,28 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update (2026-11-30): mutation-acyclicity in cost (n+s+3)¹¹⁸, in Lean
+
+**`lean/QuiverMutation/E2E/A_DecideFinal.lean` `mutationAcyclic_in_P_N`, standard axioms only, strict closure 303
+modules.** For every skew-symmetric B, `(decidePolyN B).val = true ↔ MutationAcyclic B` and
+`(decidePolyN B).cost ≤ (n + size(maxAbs B) + 3)^118`. The previous `decidePoly` had exponent 272.
+- **The algorithm:**
+  - split into components, answering YES directly when n ≤ 2;
+  - try the finite/affine decider;
+  - otherwise, for each SELECT candidate order and beacon grid point, run the n⁵ batched descent computably
+    (`jumpC`: affine blocks as one closed-form "phantom node" jump), checking the entry cap at every step, with fuel
+    NN+2 = O(n¹⁰·s);
+  - finally, run the certificate stage on the final basis.
+- **Soundness** comes from the certificate alone.
+- **Completeness:** on YES inputs every run stays inside its invariants (`every_run_of_yes''`: valid states, cone
+  caps, bounded Euclidean quotients), and `jumpC` computes `jumpN`, which halts within NN+2 macro-steps at a
+  certifying basis.
+- **Where the exponent sits:**
+  - one descent run costs ≤ Z⁸⁸ (Z = n+s+3);
+  - the certificate stage dominates, at ≤ 37·Z¹¹⁰, through the existing root-test bound `RP_capW_le`;
+  - a sharper bit-size bound for `capW` should give k ≈ 100;
+  - Theorem X (`PROVER-PROMPT-XBOUND.md`) would also cut the descent budget from O(n¹⁰·s) to O(n⁶·s).
+
 ## Accelerated root descent in 3·10⁷·n⁵·(X+1) macro-steps (2026-11-30, PROVED IN LEAN)
 
 **`lean/QuiverMutation/LinN/FinalN.lean` `linN_main`, standard axioms only, strict closure 153 modules.**

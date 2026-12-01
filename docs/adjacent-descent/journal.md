@@ -1267,3 +1267,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - A_Div: RunsDiv (extends RunsValid with gdivok, E = n!·DW^n) + every_run_of_yes'' build; forwarded to A_Decide agent.
 - A_Div DONE (dad2d4f5): RunsDiv, every_run_of_yes'', gdivok_of_frame etc. Verifying.
 - VERIFIED A_Div (every_run_of_yes'', gdivok_of_frame std axioms, no sorry). A_Decide agent running (full lib build temporarily red from its in-progress A_Decide.lean).
+- A_Decide agent DONE (c926dadd, 9cb8758b, 72a99402): mutationAcyclic_in_P_N with exponent 118. Verifying.
+- VERIFIED mutationAcyclic_in_P_N: decidePolyN correct, cost ≤ (n+s+3)^118 (vs 272); std axioms; no sorry; closure 303.
+  decidePolyN = genuine Costed pipeline (decideCompN → decideConnN (n≤2 true / decideUnitC / decidePWN' = candidates ×
+  choices × runOneN = runWildC jumpC with entry cap & fuel NN+2, then certStageC')). Dominant: cert stage Z^110.
+  Agent fixed cost_jumpC_le non-polynomial in a (cost_jumpC_leS). RESULTS headline updated.
