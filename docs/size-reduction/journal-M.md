@@ -158,3 +158,37 @@ Corrections / precisions to SELF-CANCEL.md claims 5–6:
 5. Base case: σ ∈ Aut(B0) ⇒ (σa).1 = a.1 for all a, or (σa).1 = exch(a.1) for all a (needs m ≥ 3); gives
    d = X or d = −X; decompGen carries a generic source Shape.
 - appended axioms/status. Final rebuild of all stage-2 modules
+
+## 2026-11-30T16:32:51-08:00 Stage 3 (N = 4m+2) started
+- Reading SELF-CANCEL claim 7 context and our Membership/MembershipNP (Msub, theta, faithful_A/B) to check claims at paper level.
+- Paper-level analysis started (see journal notes below). Getting concrete normals vTP for rels=[] and z2Rels via #eval for numeric rigidity experiments
+  Notes so far (stage 3 claim 7):
+  * W_D ≅ free product of m Klein groups ⟨ρ_(i,f), ρ_(i,t)⟩ (off-block D ≤ −4 ⇒ m_st = ∞); C = ⟨π_i⟩ ≅ *Z/2;
+    centralizer of the mate swap τ is C by free-product normal form (no Steinberg needed).
+  * On Anti (τ = −1) D acts as the Gram matrix A of the normals (rank 4) ⇒ D singular for m > 4; the
+    row-space invariant form is degenerate. The claimed flag argument "0 ⊂ L ⊂ L^⊥ ⊂ V ⇒ h⁻¹τhτ unipotent"
+    only works in a 4-dim space where L^⊥ = L; in the 2m-dim row space g = h⁻¹τhτ fixes L pointwise but
+    need not act trivially on L^⊥/L. Suspected GAP. Weaker statement suffices for the reduction:
+    h L ⊆ S ⇒ ∃ c ∈ C, c|_L = h|_L.
+  * Membership part: adjugate-type excluded (families) OK; Lam case gives a = w, b ∈ P = Stab(e₁ᵀ);
+    ab(M) ⊆ {ab x + ab y = 0}, ab(w) = 0 ⇒ ab(b) = 0; P cyclic = ⟨p⟩ — need ab(p) ≠ 0 (check repNP).
+- python rigidity experiment (scratchpad/rigid.py): BFS over free-product normal forms of W_D, test h L ⊆ Anti / ⊆ S for h ∉ C
+  * Numerics (scratchpad/rigid.py, D = DmatQ, real repNP normals): reduced words of W_D up to 6 syllables (m=4,
+    797k words) and 4 syllables (m=12, 1.33M words): NO h ∉ C with h L ⊆ Anti. Statement plausible.
+  * Found an invariant nondegenerate form on U = Sym ⊕ f(V)⊗Q (B = Λ⁻¹ ⊕ 2·bil∘f⁻¹, Λ = sym parts of D rows),
+    τ = +1 on Sym, −1 on f(V). With τ' = h⁻¹τh, g = τ'τ fixes L; generic linear algebra on W = f(V)+h⁻¹f(V)
+    (dim 6) gives g on W/L with matrix [[−1,2],[2,−5]]⊗I (eigenvalues −3±2√2): NOT unipotent. So the
+    "flag ⇒ unipotent" step of claim 7 is invalid; rigidity would need a discrete (ping-pong) argument.
+- Checking repNP letters for the parabolic-stabilizer claim.
+  * repNP: a₀ ↦ pad₀·pad₁ ↦ gmatH 0 = [[1,0],[4,1]] (first row e₁ᵀ). P := {b : e₁ᵀφ(b) = e₁ᵀ} is abelian
+    (φ(P) ⊆ lower unipotent ≅ ℤ) ⇒ P ⊆ C_F(pad₀pad₁) = ⟨pad₀pad₁⟩ (primitive), ab(pad₀pad₁) ≠ 0 ✓.
+    Membership part OK at paper level (needs a free-group centralizer / ping-pong lemma in Lean).
+  * Gcd with 2 rows: no F-partners needed: distinct primes p₁ ≠ p₂ > K*/4 and source rows with a unit entry
+    ⇒ source frozen gcd = 4p_c, target gcd = 4p_{c'}·g ⇒ p_{c'} | p_c ⇒ c' = c. OK.
+  * Reduction of rigidity to x0: for g = h⁻¹ with g f(wL₀) = f(L₀), D-adjointness gives
+    anti(h x0) = f(z_h) with z_h ∈ wL₀ (isotropic). U = Sym ⊕ f(V) is W_D-invariant so anti(hx0) ∈ f(V) always.
+    Need: h ∉ C ⇒ z_h not in wL₀ / not isotropic. Testing numerically.
+- numerics: anti(hx0) ∈ f(V) always; z_h never isotropic for 18k random non-C words (m=4,12). Checking sign of bil(z_h,z_h)
+- numerics: bil(z_h,z_h) > 0 for ALL 37k random non-C words (m=4,12). Candidate lemma: bil(z_h,z_h) ≥ 0, = 0 iff h ∈ C. Reading FrameG faithfulness lemmas (inv_coreG etc.)
+- Appended stage-3 paper-level check + decision (STOP: rigidity proof invalid; corrected route needs unproven x0-isotropy conjecture) to SELF-CANCEL.md. Stage 3 Lean not started.
+- copying numeric scripts to lean/scratch-M/ for reproducibility; fixing path in my appended section
