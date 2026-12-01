@@ -1,0 +1,16 @@
+# LinN journal (Theorem N formalization helper) — started 2026-11-30
+
+## Session 1
+* Read sources: prover-logs/reduce-n-power.txt, PROVER-PROMPT-NEXPONENT.md, INSIGHTS RN, LIN28-BLUEPRINT.md.
+* Next: read Lin28/Local*.lean, Strategy.lean, Causal.lean, UGPattern/UGRel/UGFinite to learn definitions.
+* Read Lin28/Local.lean, Strategy.lean (LStep, phases, ResetAt), Causal.lean, UGStrategy/UGRel (pairing-level
+  UG model), UGFinitePlay (S A, N_fire, play_length with (s+1)^3: the firing half of Lemma 2.1 already exists),
+  Affine/Classes + Complete6 (Q_eq_zero_of_psd, proper_of_conn, affData_of_not_pd).
+* Lemma 2.1 plan (no classification-free O(r^2) bound found; chose a "classification-light" route):
+  - |U| <= 8: distinct positive roots are distinct mod 2 => |R(U)| <= 2^|U| - 1 <= 4|U|^2 (255 <= 256 at 8).
+    This removes E6/E7/E8 root counting (no E8 lattice).
+  - U disconnected: split, strong induction on |U| (Finset-supported roots inside a fixed ι).
+  - U connected, |U| >= 9: longest path P; forbidden configs (cycle/chord, D~4, D~m, E~6, E~7, E~8) force
+    U = P (A) or U = P + {u}, u ~ p_1 (D); embed into Z^(|U|+1) by b_k = f_{k+1} - f_k (and f_1 + f_0 for u);
+    norm-2 vectors of Z^N number <= 2N(N-1) <= 4r^2.
+* Next: write LINN-BLUEPRINT.md and commit.
