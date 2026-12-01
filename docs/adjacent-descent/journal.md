@@ -1333,3 +1333,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Verified A_Comp (axioms standard). RESULTS headline update 5 (k=74/Z^47).
 - A_Closed DONE (f02c9026): decidePolyN5 165387e13·Z^44, k=68 — deviated: cheap oracle (basis values precomputed per run, CoAN 9e6 Z^19) instead of closed-form search (affine states not affine in t). Verifying.
 - Verified N5 (axioms, computable, CoAN itemized). RESULTS headline 6 (k=68/Z^44). Sent A_Comp agent: N5 rebound macro Z^28, run Z^39 + compRec → target Z^40.
+- A_CompN5 DONE (d7f858d0): mutationAcyclic_in_P_N5_sharp40 536016e15·Z^40, k=67. Verifying.
+- Verified N5 sharp40 (axioms). RESULTS headline 7 (k=67/Z^40). Note: Theorem X would also shrink entry cap (DW = n·BnC ~ 2^X̂) ⇒ bigger lever than estimated (≈Z^40 → ~Z^28, to be checked).

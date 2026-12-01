@@ -17,6 +17,20 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 7 (2026-12-01): cost (n+s+3)⁶⁷, or 5.36·10²⁰·(n+s+3)⁴⁰, in Lean
+
+**`lean/QuiverMutation/E2E/A_CompN5.lean`, standard axioms only, strict closure 328 modules, full library build OK.**
+The decider is the same `decidePolyN5`; only the bound is sharper:
+* `mutationAcyclic_in_P_N5_pow67`: cost ≤ (n+s+3)^67;
+* `mutationAcyclic_in_P_N5_sharp40`: cost ≤ 536016·10¹⁵·(n+s+3)^40.
+
+**Breakdown: 40 = 1 + 11 + 9 + 19.**
+* 1: the components lemma gives Σ(2m+1) ≤ 3n grid choices in all.
+* 11: budget NN ≤ 1.4·10⁸·Z¹¹ macro-steps per run.
+* 9: 1310·Z⁹ queries per macro-step. This is the affine-jump bisection, about Z⁷ steps, the bit size of the entry cap.
+* 19: each query costs 9·10⁶·Z¹⁹.
+* The PSD test is a constant times Z¹² (≈ 3.07·10¹¹·Z²⁸ as bounded) and is not the bottleneck.
+
 ## Headline update 6 (2026-12-01): cost (n+s+3)⁶⁸, or 1.65·10¹⁸·(n+s+3)⁴⁴, in Lean
 
 **`lean/QuiverMutation/E2E/A_ClosedFinal.lean`, standard axioms only, strict closure 326 modules.** For every skew B:
