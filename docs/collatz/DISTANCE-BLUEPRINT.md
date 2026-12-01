@@ -189,3 +189,6 @@ of Mathlib HNN extensions (`WordProblem` `tower`). **The main cost and risk.**
 
 **Constants.** `d ≥ 4ℓ`, `ℓ ≥ |b_n|_H ≥ 2δ(n) + 1`, `δ ≥ T − 1`, hence `d ≥ 8T(n) − 4`. For example
 `n = 27` (`T = 111`): `d ≥ 884`, matching the prover's figure for its 134-vertex family. For `n = 1`: `d ≥ 4`.
+
+## Decisions (2026-11-30)
+User: go with family (a), the 388-vertex five-generator family; the upper bound comes after the lower bound. User: "most ambitious": after both 388-vertex bounds, transfer them to the 196-vertex family, then attempt the digit-weighted Ω(S) as a stretch.
