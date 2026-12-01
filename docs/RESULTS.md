@@ -33,7 +33,19 @@ bound of 10¹³·n¹⁷·(X+1) and ACCEL-R's n¹³X², which is in Lean.
   - The macro-steps counted are PSD-macro selections plus Euclidean moves, the ACCEL-R unit. The firings inside a PSD
     block are not counted.
   - Converting to the four primitive step types needs the fold-cost tool (F), which is not formalized.
-- **Formalization of n⁶:** R28's local layer (`lean/QuiverMutation/Lin28/Local*`, hypothesis-free) carries over. The n⁶ proof
+- **Formalization of n⁵/n⁶** (`lean/QuiverMutation/LinN/`, standard axioms):
+  - **Proved:**
+    - the ADE root count `card_S_le` (|Φ⁺| ≤ 4r² for positive definite matrices; a mod-2 argument for r ≤ 8 and an
+      A/D structure theorem for r ≥ 9, so no E₈ count);
+    - batched folding with `fairness`;
+    - `phase_cost_six`;
+    - the discounted budget;
+    - `geometric_count`.
+  - **Conditional on bundled interface hypotheses** that the strategy must supply: certificate propagation
+    (`cert_count`) and the strengthened causal chain (`causal_chain_N`).
+  - **Abstract totals:** `macro_total_n5`.
+  - **Missing:** the state-level batched strategy and the group lemmas (assembly).
+  - R28's local layer (`lean/QuiverMutation/Lin28/Local*`, hypothesis-free) carries over. The n⁶ proof
   additionally needs the ADE root count |Φ⁺| ≤ 4r².
 
 ## Decidability via frames modulo the Coxeter shift (2026-11-30, Lean + draft)

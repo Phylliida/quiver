@@ -1221,3 +1221,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - reduce-n-power.txt now also has the n^5 proof (same algorithm; reference-time grouping; overlap ≤ n; common causal
   chain from t_G; multi-anchor certificates). HAND CHECK: OK. RN5 entry. Telling LinN agent to target n^5 assembly.
 - reduce-n-power part 3 (partial n^4): safe absorption, historical PSD, linear reactivation (Σβ⊗β = hI) checked OK; reduction N ≤ 21n^4(X+1) + (16n+1)C_tot; open: C_tot = O(n^3(X+1)). Recorded RN4-partial.
+- LinN agent DONE: 13 files ~3430 lines; RootCount (card_S_le via mod-2 trick r≤8 + A/D structure r≥9), Batched fairness, phase_cost_six, cert_count (SegHyp), geometric_count, Budget, causal_chain_N (CausalHypN), Count totals n^5/n^6; assembly missing. Verifying.
+- VERIFIED LinN: 12 modules build, no sorry, std axioms (card_S_le |S A| ≤ 4r² for PD GCM; play_length_sq; phase_cost_six;
+  fairness; cert_count [SegHyp]; geometric_count; causal_chain_N [CausalHypN]; macro_total_n5); strict closure clean.
+  Next: assembly (state-level batched strategy → discharge SegHyp/CausalHypN; group lemmas; final n^5 theorem). Reusing LinN agent.
