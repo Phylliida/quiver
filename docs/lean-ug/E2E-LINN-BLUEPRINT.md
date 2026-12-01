@@ -188,13 +188,17 @@ Not yet: the PD test of a component (plan in item 2 below), computable `compOf`,
 search (`withinOKC`), and the assembled `jumpC` with `(jumpC …).val = jumpN …`.
 
 **What remains for `decidePolyN` (exact list).**
-1. *Validity along input-frame runs* (needed for `Inv` and for the cone hypotheses of `cone_coord_bound`):
-   `Wild.wild_core` proves `DInv B φt (trC L (gU t)).st` for every run inside its proof but does not export it.
-   Copy its every-run part into `A_Wild.lean` exporting, for every `GRun` from `ginit (startU ψ)`: valid
-   transported states, hence `⟨γ,γ⟩ = 2`, `hminU ≤ ψ(γ_k) ≤ H₀ = Σ_a |ψ(e_a)|` (heights nonincreasing:
-   `LinN.step_ht_leN`), and the cone data `P = L⁻¹ w0`, `M` from `startU ψ` in `PosSys`. Then an
-   `every_run_of_yes'` adding these facts (copy of `Decide.every_run_of_yes`/`wild_every_run`). ~300–450 lines.
-   `X := size (n·BnC n β) + 1` gives `H₀ ≤ hminU 2^X`; `w = Σ_a sign(ψ e_a) e_a`, `D = n·BnC n β`.
+1. *Validity along input-frame runs*: **DONE** (2026-11-30, `E2E/A_Wild.lean`, 705 lines, ~300 copied from
+   `wild_core`; builds, standard axioms (`Tests/Axioms5.lean`), strict closure clean). `wU ψ` (sign vector,
+   `wU ψ a • e_a = normPos ψ e_a`), `DW n β = n·BnC n β`, `XW n β = size (DW n β) + 1`; structure
+   **`RunsValid U β ψ`**: `jhyp : JHyp (U+Uᵀ) ψ (hminU n β ψ) (DW n β) (wU ψ)`; `inv`: `Inv … (XW n β) (g T)` for
+   every `GRun g T` from `ginit (startU ψ)`; `cone`: `P = L⁻¹ w₀`, `M ≥ 0`, `P M_a = wU ψ a • e_a`,
+   `hminU ≤ ψ(P e_k)`, `ψ(wU ψ a • e_a) ≤ hminU·DW`, every run state in the cone with heights `≤ hminU·DW`
+   (exactly the hypotheses of `tuple_coord_bound` with `B = DW n β`). Corollaries `RunsValid.inv_all`,
+   `RunsValid.entry_cap` (`|(g T).st i a| ≤ n!·DW^n`). Proof: `wild_frame` (first half of `wild_core`),
+   `frame_runs`, `runsValid_of_frame`, `wildRunFacts_of_frame`, `wild_core_valid`, `wild_every_run_valid`,
+   **`every_run_of_yes'`** = conclusion of `every_run_of_yes` `∧ RunsValid (companionAt B' σ) (betaW B')
+   (beaconN (companionAt B' σ) ch)`.
 2. *Costed implementation* `jumpC O … : GCfg n → Costed (Option (GCfg n))` with `(jumpC …).val = jumpN …` under
    `Inv` and the entry caps: bins (`gbin` via ≤ `X+1` sign queries `D·ψ(γ) − 2^j ψ(w)` each, or a binary search),
    `GFoldRoot`/`GBlocked`/`WithinOK` scans (integer pairings `bil A`, one sign query per comparison), thick test

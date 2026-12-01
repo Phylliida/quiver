@@ -38,3 +38,25 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - A_Prims.lean compiles: bins (binC/binsC val+cost), bin-parametrized predicates, foldRootC, blockedC,
   generic macroNewC/thickC val lemmas, psdTest_gAS. Library build OK, axioms part 5 OK (230), strict closure clean.
 - Stopping here (context). Status written to E2E-LINN-BLUEPRINT.md (A) section.
+
+## A_Wild agent (2026-11-30)
+- Task: item 1 of remaining (A): validity along input-frame runs. New file E2E/A_Wild.lean exporting, for every
+  GRun from ginit (startU ψ) on YES inputs at the good (σ, ch): Inv (norm 2, hminU ≤ heights ≤ hminU·2^X) and
+  cone data for cone_coord_bound; then every_run_of_yes'. Read blueprint + journal. Next: read Wild.lean,
+  Decide.lean, A_Jump (Inv/JHyp), A_Bits (cone_coord_bound).
+- Read Wild.lean, Decide.lean, A_Jump (Inv/JHyp/jtrace_halts), A_Bits (cone/tuple_coord_bound). Design:
+  `wU ψ` (sign vector, also the signs s), `DW n β = n·BnC`, `XW n β = size(DW)+1`; structure `RunsValid U β ψ`
+  (JHyp at D = DW, w = wU; Inv at XW for end states of runs from ginit (startU ψ); cone data P = L⁻¹w0, M, with
+  run states in the cone and heights ≤ hminU·DW). Proof split: `wild_frame` (copy of wild_core up to Setting,
+  start DInv, hcert), `frame_runs` (validity + heights nonincreasing), `runsValid_of_frame`,
+  `wildRunFacts_of_frame` (copy of wild_core's tail), `wild_core_valid`, `wild_every_run_valid`,
+  `every_run_of_yes'`. Writing A_Wild.lean now.
+- A_Wild.lean drafted (~700 lines: ~300 copied from wild_core for `wild_frame`). First compile in background
+  (`lake env lean`), log in scratchpad.
+- A_Wild.lean compiles cleanly (`lake env lean`, ~30 s, no warnings). Next: append import + #print axioms lines,
+  lake build the module, check_axioms part 5, strict closure check, commit.
+- lake build QuiverMutation.E2E.A_Wild OK; axiom check on the 12 new declarations OK (standard only); strict
+  closure clean (293 modules). Import appended to QuiverMutation.lean, 12 #print axioms lines to Tests/Axioms5.lean.
+  Now: library build + check_axioms 5 in background.
+- Library build OK (lake build QuiverMutation); check_axioms 5 OK (242/242). Blueprint (A) item 1 marked DONE.
+  Committing A_Wild.lean + my lines in QuiverMutation.lean, Tests/Axioms5.lean, blueprint, journal.

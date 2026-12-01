@@ -232,3 +232,15 @@ import QuiverMutation
 #print axioms QuiverMutation.E2E.A.val_foldRootC
 #print axioms QuiverMutation.E2E.A.val_blockedC
 #print axioms QuiverMutation.E2E.A.psdTest_gAS
+#print axioms QuiverMutation.E2E.A.ev_wU
+#print axioms QuiverMutation.E2E.A.hminU_facts
+#print axioms QuiverMutation.E2E.A.RunsValid.inv_all
+#print axioms QuiverMutation.E2E.A.RunsValid.entry_cap
+#print axioms QuiverMutation.E2E.A.frame_runs
+#print axioms QuiverMutation.E2E.A.runsValid_of_frame
+#print axioms QuiverMutation.E2E.A.wildRunFacts_of_frame
+#print axioms QuiverMutation.E2E.A.wild_frame
+#print axioms QuiverMutation.E2E.A.frame_change
+#print axioms QuiverMutation.E2E.A.wild_core_valid
+#print axioms QuiverMutation.E2E.A.wild_every_run_valid
+#print axioms QuiverMutation.E2E.A.every_run_of_yes'
