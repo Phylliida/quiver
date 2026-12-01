@@ -35,7 +35,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | problem | notes |
 |---|---|
 | Lean: distance ≥ 8T(n) − 4, then an upper bound, the 196-vertex transfer, digit-weighted | in progress |
-| exact Θ(digit complexity) distance on one fixed verified family | prover claims at 206 vertices, conditional |
+| exact Θ(digit complexity) distance on one fixed verified family | prover claims at 206 vertices, conditional. Binary family: impossible by our method (area ceiling, `DISTANCE-BLUEPRINT.md` §8). **In progress:** ternary group plus van Kampen band argument on top of `SmallCancel/Diagram` (`docs/collatz/BAND-BLUEPRINT.md`); no external formalization of corridors found |
 | shortest mutation certificates; distance vs stopping time vs proof area | research questions |
 | composable quiver arithmetic: chain ReLU-type gates inside one fixed principal block | the linear average channel is the obstruction; idea: reconfigurable opposite-column pairs |
 | compress the direct quiver computer further (now 36,241 vertices for one push, down from 5.9·10⁸) | next ideas: reusable subroutines, a binary instruction pointer; which transition graphs admit affine legality tests? |

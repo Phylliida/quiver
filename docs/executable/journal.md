@@ -269,3 +269,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: SC-M5 VERIFIED (window certs, Embed/Tietze, Twist, Collatz+KLR instances; std axioms). Committing. Agent continuing to M6.
 - 2026-12-01: user: try formalizing the van Kampen band argument (+ ternary Collatz group); search online for existing formalizations. Also verifying SC-M6 (SC agent finished: collatz_quiverJ_iff Mat 100, klrSourceJ_undecidable Mat 124).
 - 2026-12-01: SC-M6 VERIFIED (build OK; collatz_quiverJ_iff Mat 100, klrSourceJ_undecidable Mat 124; std axioms). Committing.
+- 2026-12-01: band project launched: SC agent = generic corridors on Diagram/ + A_joint bound; distance agent = G_tern, family, transfer (area <= c·d), assembly. Shared docs/collatz/BAND-BLUEPRINT.md. Ren port waits for a free slot.
