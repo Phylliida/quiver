@@ -1,8 +1,8 @@
-# Deciding quiver mutation equivalence by kernel transport: beyond corank one, or in polynomial time
+# Deciding quiver mutation equivalence by kernel transport: corank two, or polynomial time
 
 ## 0. The task, and what counts as an answer
 
-Section 5 states two targets, **Target A** (decidability beyond corank one) and **Target B** (polynomial time). A
+Section 5 states two targets, **Target A** (decidability in corank two) and **Target B** (polynomial time). A
 **complete** resolution of either one is what is wanted. Only a complete, rigorous proof counts.
 
 Not wanted:
@@ -146,9 +146,7 @@ such that `{B : B ~ B₀}` is undecidable; versions with 244 vertices are verifi
   a large prime.
 - The transported vector at a target is therefore not determined by the target matrix, and it is exactly what
   carries the encoded group element.
-- So zeros in v together with large corank are enough for undecidability. Any decision procedure for Target A must
-  use strict positivity of v in an essential way. Any undecidability proof for Target A must produce strictly positive
-  weak-budget kernel vectors.
+- Zeros in v are not essential, though; see D7.
 
 **D2 (non-uniqueness in corank 2).** Let `S = [[0,6,−6,0],[−6,0,4,2],[6,−4,0,−2],[0,−2,2,0]]` with `v = (5,6,6,3)`, a
 strict source of corank 2. Then `T = μ_4(S) = [[0,6,−6,0],[−6,0,8,−2],[6,−8,0,2],[0,2,−2,0]]` is also a strict source,
@@ -191,6 +189,22 @@ a whole mutation class. The targets keep the all-even hypothesis.
 - Restoring groups embed in GL_r(ℤ) (F9). F₂ × F₂ first appears at r = 4, and Tang-style undecidability goes through
   membership in F₂ × F₂.
 
+**D7 (strictly positive vectors do not save decidability in large corank; paper proof, mechanics checked
+numerically).** There is a fixed all-even B with a strictly positive integer kernel vector and **strict** budgets at
+every vertex such that `{B* : B* ~ B}` is undecidable. The construction:
+- **Controls and coefficients.** Take Tang's construction on "control" vertices (two controls per site with opposite
+  rows) and "coefficient" vertices: four frame rows, two marker rows per block, and a negative copy of every
+  coefficient row. All row sums are then zero.
+- **Positivity.** Scale each coefficient f by a distinct prime p_f, via `C ↦ ΛCΛ`. Attach to f two oriented triangles
+  `f → a → b → f` of weight `2 p_f q_{fh}`, with private vertices and distinct primes q_{fh}.
+- **The vector.** It is `x = Λ⁻¹𝟏`, extended by `x_f` on the triangle vertices. All budgets are strict.
+- **Rigidity.** Row gcds (mutation invariants) pin every coefficient and triangle. During a normalized reverse word the
+  kernel equations at the private vertices force `y_f = y_a = y_b`, so triangle and coefficient vertices have budget
+  ≥ H·y > 2y and never mutate. This reduces to Tang's restricted problem.
+- **Corank.** It is large: at least 2m for m blocks.
+- **The frontier.** Corank 1 is decidable (F4, F6). Large corank is undecidable even with strict positive vectors.
+  Corank 2 is the first open case; F10 gives the restoring-group structure there.
+
 ## 4. Already settled (do not resubmit)
 - Corank 1 with a weak source, arbitrary target: decidable (F6).
 - Corank 1 with a strict source: decidable, with a unique strict source (F4).
@@ -198,22 +212,26 @@ a whole mutation class. The targets keep the all-even hypothesis.
 - n = 3: decidability is classical (Beineke–Brüstle–Hille).
 - Corank 2, strict, fixed principal matrix, target with the same principal matrix: decidable (F10).
 - Flat-only reachability when every vertex is initially flat: decidable (F11).
+- Any corank with a strictly positive kernel vector, even with strict budgets: undecidable in general (D7).
 
 ## 5. The targets
 
-**Target A (decidability for every corank).** Consider the problem:
+**Target A (corank two).** Consider the problem:
 
-> **Input:** an all-even skew-symmetric integer matrix B together with a strictly positive integer vector v such
-> that `Bv = 0` and `S_k(B, v) ≥ 2v_k` for every k (any corank), and an arbitrary skew-symmetric integer matrix B* of
-> the same size.
+> **Input:** an all-even skew-symmetric integer matrix B of **corank exactly 2**, together with a strictly positive
+> integer vector v such that `Bv = 0` and `S_k(B, v) ≥ 2v_k` for every k, and an arbitrary skew-symmetric integer
+> matrix B* of the same size.
 > **Question:** is `B ~ B*`?
 
 Determine whether this problem is decidable. A complete answer is one of:
 - an algorithm, with a proof that it always terminates and is correct; or
-- a proof that for some fixed such pair (B, v) the set `{B* : B* ~ B}` is undecidable.
+- a proof that for some fixed such pair (B, v) with corank B = 2, the set `{B* : B* ~ B}` is undecidable.
 
-Results restricted to corank 2, to bounded n, to strict sources, or to targets with extra hypotheses (as in F7) are not
-answers.
+Not answers:
+- results only for strict budgets;
+- results only for targets with the same principal matrix (F10);
+- results only for bounded n;
+- results only for targets with extra hypotheses (as in F7).
 
 **Target B (polynomial time for the corank-one weak-source class).** Let 𝒲 be the set of all-even skew-symmetric
 integer matrices T of corank 1 whose mutation class contains a weak source. Give an algorithm that, for an all-even

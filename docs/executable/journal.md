@@ -162,3 +162,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: reviewed ig3 lines 3148–4300 (flat cycles/Lucas, 4-cycle T=1324 invariant, Markov anchors, kernel determination, corank-2 virtually cyclic, corank-3 Sym2 rep; all checkable claims verified in corank_checks.py) and Collatz 2696–3041 (macros; commutator identity verified; lifting r+6 needs Ol'shanskii). Added F9–F11, D6 + settled items to PROVER-PROMPT-DECIDE.md.
 - 2026-11-30: user added more to improved-gadget-3 (was 4300); reading.
 - 2026-11-30: reviewed ig3 lines 4301–4797: 5-vertex corank-3 strict F2 register verified (register5_check.py); prompt D6 updated (realized by mutations; F2×F2 at corank 6 by disjoint union).
+- 2026-11-30: user says Target A is undecidable, see 'prover logs 33.txt'; reading.
+- 2026-11-30: 'prover logs 33.txt' = Target A undecidable (strict positive kernel vector) via Tang controls/markers/frames + negative copies + prime-scaled coefficient vertices with two heavy triangles each. Checking mechanics numerically (targetA_check.py).
+- 2026-11-30: Target A resolved (undecidable, strict positive vector) — reviewed, mechanics verified (targetA_check.py); prompt: D7 added, Target A → corank exactly 2 (fixed a duplication bug during edit). Formalization target noted.

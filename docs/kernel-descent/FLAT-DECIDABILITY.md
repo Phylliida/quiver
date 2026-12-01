@@ -109,3 +109,37 @@ Numerics: `register5_check.py`, all pass.
   achieved with 5 vertices. Two disjoint copies give F₂ × F₂ at 10 vertices, corank 6.
 - **Relevance.** This makes the undecidable direction of Target A in `PROVER-PROMPT-DECIDE.md` look more plausible.
   The prompt's D6 is updated.
+
+## Target A resolved: undecidable even with strictly positive kernel vectors (`prover logs 33.txt`), review 2026-11-30
+- **Claim.** There is a fixed all-even B with a strictly positive kernel vector and strict budgets at every vertex such
+  that `{B* : B* ~ B}` is undecidable.
+- **Construction.**
+  - Tang's controls (two per site, opposite rows), with frame, marker and negative-copy coefficient rows, so all row
+    sums are zero.
+  - Scale each coefficient f by a distinct prime p_f.
+  - Attach two heavy oriented triangles to each f, of weight 2p_f q_{fh}.
+  - The kernel vector is `Λ⁻¹𝟏`, extended to the triangles.
+- **Soundness.**
+  - Row gcds fix every coefficient and each triangle's private pair.
+  - In the normalized reverse word, the private-vertex kernel equations give `y_f = y_a = y_b`, so those vertices have
+    budget ≥ H·y > 2y and never decrease: only controls mutate.
+  - What's left is Tang's site extraction (markers) and the row lemma (Novikov–Boone → involution generators →
+    Mikhailova subgroup → reflections on M₂ → block moves).
+- **Checks (`targetA_check.py`, 40 random instances, all pass).**
+  - Zero row sums.
+  - A block move restores P, the markers, the negative copies and the coefficient block, and moves the frames by
+    σ_{i+}σ_{i−}.
+  - The scaled matrix with triangles has a positive integer kernel vector, strict budgets, and is all-even.
+  - Coefficient gcds are exactly 2p_f.
+  - Block moves lift with the triangles intact.
+  - The paper argument mirrors our formalized Tang proof (Normalize, Prop 5.1 extraction, Frame/RowOrbit). Plausible.
+- **Consequences.**
+  - The frontier is corank: corank 1 is decidable (KDesc, Theorem 3); large corank is undecidable.
+  - `PROVER-PROMPT-DECIDE.md` is updated: D7 records this, and Target A is now corank exactly 2.
+- **Formalization target (not scheduled).** A companion to `kdDecide_iff`:
+  `∃ B₀ v, AllEven B₀ ∧ (∀ i, 0 < v i) ∧ B₀ *ᵥ v = 0 ∧ (∀ k, 2 v k < budget B₀ v k) ∧ ¬ ComputablePred (MutEquiv B₀ ·)`,
+  built on SC2:
+  - add negative copies of the 4 data rows (SC2's data–data block is zero);
+  - add prime scaling, plus one or two heavy triangles per coefficient;
+  - prove the triangle-exclusion lemma.
+  This gives roughly 260–280 vertices for KLR.
