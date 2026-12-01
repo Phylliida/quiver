@@ -1426,3 +1426,22 @@ N_macro ≤ 21n⁴(X+1) + (16n+1)·C_tot.
 
 **Open.** A multiscale core-work bound with logarithmic dependence on amplitude. The difficulty is that large
 firings can reactivate small ones.
+
+### RN4-partial, update (reduce-n-power.txt, fourth part; spot-checked 2026-11-30)
+* **Persistent witness budgets (correct).** The budget is B_i = min over valid patterns K ∋ i, inside the certified
+  set, of D_K = (6930 − P_K)/Q.
+  * It is nonincreasing, and a firing at i lowers it by ≥ a/Q.
+  * It is ≥ 4621/Q(t_G), and ≤ 9240·4⁹M_G/Q(s_G) at certification.
+  * So its log-variation is ≤ 19 + log M_G + q_G, whatever the history of the minimizing witness.
+* **Significant firings (correct):** firings with a/Q ≥ ε·B_i, where ε = 1/50000. There are at most
+  2.3·10⁶·n³(X+1) of them.
+* **Weak-set PSD (correct, key).** Within a segment Q is constant, and a weak firing that stays in the same dyadic
+  level has a_i/Q ≤ 2ε·B_i ≤ 2ε·D_K. So a non-PSD pattern of weak vertices would give D_K ≤ 18480ε·D_K, which is
+  impossible.
+* **Forced significant neighbours; pruned weak set; PSD restoration.** External certified firings reactivate
+  ≤ 16n roots each, and there are O(n³X) of them, so O(n⁴X) in total.
+* **Open:**
+  * finite-root insertions when weak components merge (quadratic per merge);
+  * uncertified and affine weak work.
+  * Idea (mine): a historical-PSD analogue for a *monotone* variant of the weak set would bound insertions by
+    8n² per segment, i.e. O(n⁴X) in total.

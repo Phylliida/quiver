@@ -1225,3 +1225,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED LinN: 12 modules build, no sorry, std axioms (card_S_le |S A| ≤ 4r² for PD GCM; play_length_sq; phase_cost_six;
   fairness; cert_count [SegHyp]; geometric_count; causal_chain_N [CausalHypN]; macro_total_n5); strict closure clean.
   Next: assembly (state-level batched strategy → discharge SegHyp/CausalHypN; group lemmas; final n^5 theorem). Reusing LinN agent.
+- USER: 'some more stuff' — checking logs.
+- reduce-n-power part 4 (n^4 partial): budget envelope, significant firings O(n^3X), weak-set PSD, forced neighbours, external reactivation O(n^4X) checked OK. Open: merge insertions, uncertified/affine weak. Recorded.
