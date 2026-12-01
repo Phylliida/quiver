@@ -124,3 +124,22 @@
   via free filling length O(S) of the machine's acceptance words. Unverified.
 - **30-vertex numerical demonstration** (the prover's). Applied to Collatz this gives an upper-bound architecture; the
   matching Ω(S(n)) is open there.
+
+## Eleventh batch (`collatz quiver.txt` lines 7938–8529), coordinator review 2026-11-30
+- **Five-coordinate self-cancelling control block.** u = (2,−3,−1,4,−2) is the data channel, v = (−6,−4,2,3,5) the
+  control channel.
+  - **Verified:** Σu = Σv = u·v = Σu|v| = Σ|u|v = 0, and no proper subset of v sums to zero.
+  - **Verified:** T (symmetric) satisfies T·u = u and T·v = 0.
+  - **Verified:** the B_fg correction from a complete block cancels for every x and every control sign, so no repair
+    gadget is needed.
+  - Paper-level: 5 coordinates are the minimum, since with 4 the cancellations force opposite entries in v.
+- **Architecture:** 10m + 2 vertices. Interaction blocks D_ij = −H_ij 𝟏𝟏ᵀ + 2I + (A_ij − 2)T; the escape invariant
+  excludes incomplete blocks; the distinct entries of v identify the pairs.
+- **Claimed exact distance theorem:** d_μ(B(X), B(Y)) = 10·ℓ_even(X, Y), with a 42-vertex example. Unverified.
+- **Coordinator remark.** Our *verified* SC2 architecture should already give an exact metric correspondence with
+  factor 4:
+  - `MetricSC2.refl_len_of_mutateSeq` gives d ≥ 4ℓ (formalized);
+  - SC2 completeness implements each reflection as one full 4-mutation move, giving d ≤ 4ℓ up to parity and
+    relabelling details.
+  
+  So for the Collatz distance project, the upper bound reduces to a purely group-theoretic bound on ℓ_refl.

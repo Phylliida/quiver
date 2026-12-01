@@ -198,3 +198,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: reviewed ig3 9947–10970 (14-vertex register verified exactly; parity-rank, anisotropy obstructions) and Collatz 6714–7247 (bounded reachability PSPACE-complete at fixed order: membership easy, hardness unverified).
 - 2026-11-30: user: more material; checking.
 - 2026-11-30: reviewed ig3 10971–11970 (16-vertex invisible-relation quiver + 24-vertex data version VERIFIED exactly; F3×_Z F3 visible image) and Collatz 7248–7937 (triple-control rigidity v=(1,-2,1); PSPACE with fixed source; unverified).
+- 2026-11-30: user: a little more in logs; checking.
+- 2026-11-30: reviewed Collatz 7938–8529 (5-coordinate self-cancelling block verified algebraically; 10m+2 architecture; exact distance 10·ℓ claimed). Remark: SC2 gives exact factor-4 metric (D1 + completeness).
