@@ -198,3 +198,6 @@ import QuiverMutation
 #print axioms QuiverMutation.LinN.resets_le
 #print axioms QuiverMutation.LinN.linN_main
 #print axioms QuiverMutation.LinN.linN_main_simple
+#print axioms QuiverMutation.LinN.linN_every_run
+#print axioms QuiverMutation.LinN.linN_every_run_init
+#print axioms QuiverMutation.LinN.setting_exists

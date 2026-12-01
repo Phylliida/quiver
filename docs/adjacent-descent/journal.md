@@ -1237,3 +1237,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED linN_main (FinalN.lean:99): std axioms, no sorry in LinN/, closure strict 153. Theorem N (n^5) fully in Lean.
   Departure: Q_ℓ ×2·h_old/h_new at every Euclidean step (Σlog Q ≤ 2E+nX), direct calc still 4e6 n^3(X+1).
   Note: lake build QuiverMutation glob fails only on untracked SmallCancel/Certificate.lean (another agent's, unimported).
+- USER asks: are linN_main assumptions safe? Auditing Setting, St, cartan, ∃-run vs ∀-run, hmin.
+- Added LinN/EveryRun.lean: linN_every_run (∀ runs), linN_every_run_init, setting_exists (Setting ⇐ skew + generic + finite inversion set, via tits). Std axioms, closure 154.
