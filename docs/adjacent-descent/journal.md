@@ -1211,3 +1211,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - HAND CHECK Theorem N proof: all lemmas OK (fairness; nested-PSD phase cost; causal chain strengthened; groups
   disjoint ≤2 failure events/epoch/pair; discounted budget; certificate propagation 4C_d; geometric count). RN entry added.
   Lean note: Lemma 2.1 needs ADE classification + root counts (else n^7).
+- USER: go for second agent on n^6 pieces. Spawning LinN agent (blueprint, ADE root count, batched folding+fairness, phase cost, certificates, geometric count).
+- Global agent DONE (f9a3a8ff): lin28_main hypothesis-free; counts PSD-macro selections + Euclidean moves (ACCEL-R unit), (F) not formalized. Verifying.
+- VERIFIED lin28_main (Lin28/Final.lean): std axioms, no sorry, closure strict 130. Statement: Setting + n≥1 + start
+  heights ≤ H0 ⇒ ∃ halting run ending at Π_φ with #IsMacro ≤ 10^13 n^17 (log2(H0/hmin)+1). CAVEAT: IsMacro counts
+  PSD-macro selections + Euclidean moves (ACCEL-R unit); individual firings inside PSD blocks (macroFire) are uncounted
+  — converting to the four primitive types needs (F) (not formalized).

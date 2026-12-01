@@ -26,7 +26,12 @@ bound of 10¹³·n¹⁷·(X+1) and ACCEL-R's n¹³X², which is in Lean.
   positive pivots) and Euclid moves on blocked pairs. It is deterministic and polynomial-time per step.
 - **The proof:** a strengthened causal chain, groups indexed by (position, anchor, failure event), a discounted
   position-wise budget, and certificate propagation driven by fairness. Details in `PROVER-INSIGHTS.md` RN.
-- **Formalization:** R28's local layer (`lean/QuiverMutation/Lin28/Local*`, hypothesis-free) carries over. The n⁶ proof
+- **R28 in Lean:** `Lin28/Final.lean` `lin28_main`, with standard axioms only and no hypotheses beyond the setting.
+  Every start state has a halting run that ends at Π_φ and uses at most 10¹³n¹⁷(X+1) macro-steps.
+  - The macro-steps counted are PSD-macro selections plus Euclidean moves, the ACCEL-R unit. The firings inside a PSD
+    block are not counted.
+  - Converting to the four primitive step types needs the fold-cost tool (F), which is not formalized.
+- **Formalization of n⁶:** R28's local layer (`lean/QuiverMutation/Lin28/Local*`, hypothesis-free) carries over. The n⁶ proof
   additionally needs the ADE root count |Φ⁺| ≤ 4r².
 
 ## Decidability via frames modulo the Coxeter shift (2026-11-30, Lean + draft)
