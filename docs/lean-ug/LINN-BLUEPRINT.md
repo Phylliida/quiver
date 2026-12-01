@@ -140,8 +140,11 @@ abstract lemmas (§5–§7) take, as named hypotheses bundled in a structure (`S
 
 ### Assembly: exact status and next steps (handoff, 2026-11-30)
 
-**Status:** steps A–G below are **not started**. Nothing of the state-level assembly exists. All the abstract
-pieces it needs are done (table above). Target (coordinator): `linN_main` with the same shape as
+**Status:** steps **A–D are done** (agent A–D, 2026-11-30; files `LinN/StrategyN.lean`, `ProjectN.lean`,
+`EpochN.lean`, `CausalWire.lean`, ~1900 lines). They build, have no sorry, use only the standard axioms (17 checks in
+`Tests/Axioms5.lean`), and pass the strict closure check. Steps E–G belong to the second agent. Once E–F prove
+`N_reset ≤ 4·10⁶ n³ (X+1)`, `linN_main` follows from `exists_haltN`, `halt_piN` and `EpochN.counted_total`.
+Target (coordinator): `linN_main` with the same shape as
 `Lin28.lin28_main` (Final.lean:1410), i.e.
 
 ```
@@ -173,22 +176,54 @@ rounds (no state change) and `affCont` (inside an affine macro-firing), matching
 * Termination/halting: port `progress` (Strategy.lean:520), `halt_pi` (:631), `exists_halt` (:646). Rounds keep
   `meas` but are followed by a batch firing (the batch is nonempty: not a T-position), so use the measure
   `2·meas + [B = ∅]` or prove "no two consecutive rounds".
+* **Done** (`StrategyN.lean`). What was built differs from the plan above in four ways.
+  * The batch field is `bat`.
+  * There are no subtypes: the nodes are all of `Fin n`. `AS Γ y` is the Gram matrix on `S` extended by the
+    identity (`AS_gcm`), `pS Γ y` is the pairings extended by 0 (`pS_fire`), and `hαS Γ y` is the heights (1
+    outside `S`).
+  * The view is `bcfg c y`: the control if `cur = some y` and `GoodN` holds, fresh otherwise. Along runs it is
+    always the actual control (`bcfg_of_fold`).
+  * A fold step is `FoldStep c c' y k σ`, and `LStepN` has the constructors `blocked | within | fold`.
+  Also defined: `CountedN`, `RunN`, `CalmN`, `epochN`, `CalmFold`, `FiresAt`, `PhaseStart`, `ResetDone`,
+  `CallStart`, `phStart`, `lastRound`, `testSet` and `resetPat`. The ported results are `step_shapeN`,
+  `step_ht_leN`, `step_bin_leN`, `noncalm_cardN`, `noncalm_leN`, `frozenN`, `never_returnN`, `calmFold_of_cur`,
+  `call_sepN` (from `fresh_sep`), `progressN`, `halt_piN`, `no_round_round` and `exists_haltN`.
 
 **B. Projection (`LinN/ProjectN.lean`).** In a calm window where `y` is the fold root, `S = low y` is frozen
 (`frozen`), so the images form a `LinN.BRun` (model: `Lin28.krun_of_firings`, Final.lean:415;
 `AccelReduceProof.step_of_fire`). Deduce: `Good` along the run; `phase_cost_six` per phase; `fairness`,
 `fired_inv` (pattern members fired). The pattern of a completed reset: `pattern_lemma` on `I ∪ J` (adapt
 `Lin28.reset_pattern`/`pattAt`/`charged_props`, Final.lean:296–386).
+**Done** (`ProjectN.lean`).
+* `brun_window`: a window of calm fold steps of `ℓ` is a `BRun` with the matrix `AS (g s).st ℓ` fixed. The
+  supporting lemmas are `window_frozen`, `fold_kind_unique` and `counted_kind`.
+* `phase_costN`: a phase has `≤ 6n²` counted steps.
+* `phase_back` and `phStart_eq`: every calm fold step lies in a phase.
+* `reset_data`: every `ResetDone` at step `t` yields `ResetData` for `s = phStart` and `r = lastRound`. This gives
+  the phase `[s, t+1)` with frozen lower roots, the reset round with `¬PSDsel` on `testSet`, the pattern
+  `resetPat` (`Lin28.PattProps`), every tested node fired (`FiresAt`), and fairness.
+* `firesAt_unique` and `firesAt_data`.
 
 **C. Epochs and phases.** `E ≤ nX + 1` (`noncalm_card` + `binsum_le`); `blocked`/`within` steps are not calm
 (`move_binsum_lt`), so `≤ E` of them; at most `n` fold calls per epoch (`never_return`/`fresh_sep` analogue), so
 `N_phase ≤ N_reset + nE`; `phase_cost_six` gives `N_counted ≤ 6n² N_phase + E` (`macro_total_n5` input).
+**Done** (`EpochN.lean`).
+* `counted_le`: `#CountedN ≤ 6n²·#PhaseStart + #non-calm`.
+* `phases_le`: `#PhaseStart ≤ #ResetDone + n(#non-calm + 1)`.
+* `noncalm_leN` (in StrategyN): `#non-calm ≤ nX`.
+* `counted_total`: for runs with `(g 0).cur = none`, the bound `#ResetDone ≤ 4·10⁶ n³ (X+1)` implies
+  `#CountedN ≤ 3·10⁷ n⁵ (X+1)`.
 
 **D. `CausalHypN` from the strategy.** `Pos = (0 < pr)`, `Comp t` = step `t` is a compression (the `α = 2`,
 `h(y) < 2h(x)` branch of `macroNew`). Partner: fire pivots are shorter (`FireStep`: `p·h(σ) < h(y)`, `p ≥ 1`); a
 sign reversal or `p = 1` move changes only the taller root (partner shorter); a compression changes both, the
 shorter one with the taller partner (`< 2h`). `comp_drop` from `Lin28.compression_height` (LocalHeights).
 Apply `causal_chain_N` from `t_G` (n⁵ Lemma 4.2).
+**Done** (`CausalWire.lean`).
+* `CompN g t`: a `MoveStep` with `⟨γ_j, γ_i⟩ = 2` and `h(j) < 2h(i)`.
+* `step_partnerN` and `comp_dropN`.
+* `causalHypN_of_run`: `CausalHypN (rootsN g) (ev φ) (0 < bil ·  ·) (CompN g) t₀ t₁` on every window of a run.
+* `causal_chain_stateN`: `log₂(H/h_i(t₀)) ≤ 1 + 2(L(t₀) − L(t₁))`.
 
 **E. Groups (n⁵ §3–§5, `LinN/GroupsN.lean`).** Per tracked `ℓ` and completed reset `R` (pattern `K_R`): failure
 event `f_R` (first change of a member of `K_R` or bin crossing); reference time `t_G` = end of the last completed
