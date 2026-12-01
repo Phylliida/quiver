@@ -48,3 +48,28 @@ Collatz/BrittonCount.lean (429 lines): TC tower cost, TC_claim (graded Britton o
 Aρ = T_{ball ρ}, datum_graded, heval/nStable/nB, two_mul_cdist_le_nStable, one_le_nB (tower_good with ⊥),
 hlen, **hlen_bb_ge : 2 δ(n) + 1 ≤ |b_n|_H**, Lipschitz hlen_gen_mul_bound. Axioms standard (scratch-DIST/AxiomsD3.lean).
 Headline constants unchanged (8T ≤ d + 4 still the target). Next: D4 (pairs + affine action ⇒ ℓ ≥ |b_n|_H).
+- (coordinator: D2/D3 committed 703a671a; continue; message only at D5 or statement change.)
+- D4: reading Membership.lean (refl_vec2, Lam_mul, faithful_A/B, mem_M_iff_refl) and LetterRep API.
+- D4 design: abstract discrepancy lemma (pairs via prod_mem_OmegaL recursion m' = (g,g⁻¹)·m.swap; D(A,B)=ψA ψB⁻¹,
+  D(m') = ψg D(m)⁻¹ ψg) in Perm (K → ℤ) with IsTr/IsAI predicates; J_g = orbit reflection via Quotient.out.
+  Need generator images in K and relator checks: reading Presentation.lean (gensCG, evalW lemmas).
+- D4 refined: D(A,B) := ψA·ψB⁻¹ recursion D' = (ψg D⁻¹ ψg⁻¹)(ψg)² — no θ needed explicitly; needs ψ(g)² small for
+  normals and conj-invariance (letters = involutive affine isometries). Files: Tang/Discrepancy.lean (generic),
+  Collatz/AffineAction.lean (instance). Checking Gen/allGens/invW/evalW/Binary API.
+- build D4 generic Tang/Discrepancy.lean (try 1)
+- D4 generic Discrepancy builds. Writing Collatz/AffineAction.lean (Lp, Jp orbit reflection, ψ on Gen 4, relators, normals, target)
+- build D4 AffineAction.lean (try 1)
+- D4 BUILDS (Tang/Discrepancy.lean + Collatz/AffineAction.lean). axioms
+## D4 DONE: Tang/Discrepancy.lean (211 lines: IsTr/IsAI/CP, pairsOf, prod_refl_eq, pairsOf_eq_of_prod,
+refl_len_discrepancy) + Collatz/AffineAction.lean (433 lines: Lp, Jp (orbit reflection orefl), gP/jP/letterP, ψA,
+ψA_substWP, relator_isTr, normal_isTr (C = 2), ψA_target = trP(−2(f − L f)), **refl_len_ge_collatz : 2δ+1 ≤ ℓ**).
+Axioms standard (scratch-DIST/AxiomsD4.lean). Next: D5 Collatz/DistanceMain.lean.
+- build D5 DistanceMain.lean
+## D5 DONE (headline as approved, constants c = 8, c′ = 4): Collatz/DistanceMain.lean
+- src5, tgt5 n : Mat 388 (computable; casts along collatz5_size), collatz5_size : NSC2 collatzRels = 388,
+  collatz5_iff : (∃ k, collatz^[k] n = 1) ↔ MutEquiv src5 (tgt5 n),
+  collatz_distance_lower_cdist : 8 δ(n) + 4 ≤ ks.length, **collatz_distance_lower : 8 * collatzStop n ≤ ks.length + 4**.
+- Axioms standard (scratch-DIST/AxiomsD5.lean). New files in Phase 1 so far: Tang/MetricSC2, Collatz/Distance,
+  Collatz/GradedHNN, Collatz/BrittonCount, Tang/Discrepancy, Collatz/AffineAction, Collatz/DistanceMain.
+- NEXT (upper bound on 388 family): blueprint section in DISTANCE-BLUEPRINT.md first (constructive identity for
+  [c, b_n] from the trajectory + length-tracking forward compilation through Tang's membership and full moves).

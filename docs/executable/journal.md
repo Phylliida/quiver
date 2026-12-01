@@ -239,3 +239,11 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: check logs for new content.
 - 2026-11-30: new: ig3 18326–18890 (19-vertex 4-batch baseline, E4=<T,G|[T^2,G]>, lattice 64Zx16Z; 31 open), Collatz 14223–15057 reading.
 - 2026-11-30: new batches recorded (ig3 18326–18890 4-batch baseline VERIFIED static via baseline19_check.py; Collatz batches 14+15 in IDEAS.md); wiki updated. Committing.
+- 2026-11-30: user asks: asymptotic sign coherence conjecture (Neville–Burcroff) — does our work apply? Searching repo + papers.
+- 2026-11-30: fetched Burcroff–Neville 2605.12865 'Eventual sign coherence' (TeX 2215 lines). Reading statements.
+- 2026-11-30: sign coherence: idea = opposite-column pairs make pair-constant frozen rows linear => a, -a stay negatives (permanent incoherence). Crux: are pair-move sequences monotone in the principal exchange graph? BFS test on 4-cycle weight e (docs/sign-coherence/).
+- 2026-11-30: pair-move walk geodesic through step 9 (e=2,3). Running R=12 e=2 in background.
+- 2026-11-30: GN conj (1904.00971 Conj 2.3) confirmed: monotone = exchange-graph geodesic, balanced. 4-cycle pair walk geodesic through 12 (principal) / 10 (frozen a,-a). Proof idea: grading v=1 (strict for e>=3), graded-seed graph is a quotient of exchange graph; need greedy confluence with equal run lengths (KDesc) in corank 2.
+- 2026-11-30: PROOF PLAN for GN counterexample: C4 (4-cycle weight 4), mu=(1324)^inf, rows a=(1,2,1,2),-a. Monotone via KDesc Theorem A (state-level, any corank) + mod-4 no-flat (entries ≡0 mod 4, v odd) + grading map exchange graph -> graded graph (v_k = g_k·v0). Verifying numerically.
+- 2026-11-30: sign-coherence checks all pass (e=4, R=9). Distance agent reports D4+D5: collatz_distance_lower (8T <= d+4, 388 vertices). Verifying.
+- 2026-11-30: D4+D5 VERIFIED (build OK; std axioms). Committing; resuming agent on upper bound.

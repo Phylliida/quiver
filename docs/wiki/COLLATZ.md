@@ -25,7 +25,18 @@ Done in Lean:
 - **D2:** `cdist_le_collatzStop` and `collatzStop_le_cdist_succ` (`Collatz/Distance.lean`).
 - **D3:** `hlen_bb_ge : 2 * cdist n + 1 ≤ hlen (b_n)`, a graded Britton count over the HNN tower (`Collatz/GradedHNN.lean`, `BrittonCount.lean`).
 
-Next: D4 (the affine action, ℓ ≥ \|b_n\|_H) and D5 (assembly).
+- **D4:** ℓ ≥ \|b_n\|_H, via a discrepancy bound on an affine action (`Tang/Discrepancy.lean`, `Collatz/AffineAction.lean`).
+- **D5, the headline:**
+  ```lean
+  theorem collatz_distance_lower (n : ℕ) (h : ∃ k, collatz^[k] n = 1) (ks : List (Fin 388))
+      (π : Equiv.Perm (Fin 388)) (hw : mutateSeq ks src5 = relabel π (tgt5 n)) :
+      8 * collatzStop n ≤ ks.length + 4
+  ```
+  This is in `Collatz/DistanceMain.lean`, alongside `collatz5_iff : (∃ k, collatz^[k] n = 1) ↔ MutEquiv src5 (tgt5 n)`.
+  Mutation distance is at least 8·T(n) − 4, while the targets have only O(log n)-digit entries; for n = 27 that is
+  ≥ 884 mutations.
+
+Next: the matching upper bound, then the 196-vertex transfer, then the digit-weighted stretch.
 
 ## Prover claims (unverified, numerically spot-checked where noted)
 
