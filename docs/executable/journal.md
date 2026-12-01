@@ -266,3 +266,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: wrote docs/sign-coherence/ESC-COUNTEREXAMPLE-PROOF.md (full proof; fixed F+adj(F)=4I step). Committing.
 - 2026-11-30: distance agent: 196 transfer (collatz196_distance_lower/upper, _fin). Verifying.
 - 2026-11-30: 196 transfer VERIFIED (build OK, std axioms). Committing; resuming agent on stretch.
+- 2026-11-30: SC-M5 VERIFIED (window certs, Embed/Tietze, Twist, Collatz+KLR instances; std axioms). Committing. Agent continuing to M6.

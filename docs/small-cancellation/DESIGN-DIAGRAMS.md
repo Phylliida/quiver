@@ -180,3 +180,17 @@ Specialised to `C₂ * C₂ * C₂ * K` and the Lemma W relators `rⱼ = t_{hⱼ
   3. leaf → `move_leaf`; 4. degree-2 vertex inside a `K`-run → `move_kk`; 5. cancelling `t`-edge → `move_merge_inner`;
   6. otherwise `FinalFP`, and `count_false` + `corners_seven_FP` give the contradiction.
 * `embed_K` = `vanKampen` (y₀ := the `K`-letter `k`) + `no_valid`; `embed_K_relW` restates it for `prodW (relW ..)`.
+
+## §9. SC-M5 as implemented (2026-11-30)
+* `Embed.lean` (generic): `J = CoprodI (Fin 3 → C₂)`, `subst h : F(Fin k) → J` (`g_j ↦ t_{h j}`),
+  `QJ = J/⟨⟨subst h '' relSet rels⟩⟩`, `kToQ : ⟨Fin k | rels⟩ → QJ`. `kToQ_injective` from `embed_K_relW` through
+  `psi : QJ → P = (C₂*C₂*C₂*K)/⟨⟨relW⟩⟩` (identity on the `tᵢ`, `psi ∘ kToQ = mk ∘ ofK`); `tietze : QJ ≃* P`;
+  `subst_mem_iff : subst h w ∈ ⟨⟨subst h '' R⟩⟩ ↔ w ∈ ⟨⟨R⟩⟩`.
+* `K = G * ⟨x⟩` is `⟨Fin (k+1) | liftRels rels⟩` (relators along `castSucc`; `x = last`).
+* Nontriviality of the generators: Collatz directly (`a`: affine rep on `ZMod 5`, `a ↦ x+1`, `t, s ↦ 2x`; `b,t,s,c`:
+  exponent sum mod 2; `x`: exponent sum). KLR: the generator `S` is not detected by any abelian quotient (Thue rule
+  `00101 → 100` under `η` forces `S = 1` there), and a nonabelian rep would depend on the huge rule `U₃ → V₃`.
+  **Twist instead**: present `K` on `y_j = g_j x` and `x` (`twistRels`: `g_j ↦ y_j x⁻¹`), assign the certificate
+  words to `y_j, x`; then every generator maps to the transposition under the constant map to `C₂`, so all are
+  nontrivial for any `G`. The effective images are `h_{g_j} = h_j h_x⁻¹` (only matrix entries grow, not the quiver).
+  The M6 Theorem J takes a general hom `ψ : F(Fin (k+1)) → J` with `ψ w ∈ ⟨⟨ψ '' R⟩⟩ ↔ w ∈ ⟨⟨R⟩⟩`.

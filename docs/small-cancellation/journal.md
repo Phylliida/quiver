@@ -280,3 +280,32 @@ gives `ε = !ε` directly from window injectivity.
   generators (Collatz: HNN model `Collatz/Group.lean`; `x`: free factor).
 * M6 per BLUEPRINT §5.1/§5.4 (rank-2 layer copy or Variant B).
 - appending DESIGN §8 addendum (trivial faces, move list); grep for axiom/native_decide
+
+## 2026-11-30 — coordinator: FP verified+committed. Next: WinHyp from certificates, SC-M5 (message when builds), SC-M6 Variant A.
+- reading Window.lean C6_of_windows2 + Certificate statements
+- writing FreeProd/Cert.lean (winHyp_of_windows2, collatz/klr WinHyp, embed theorems)
+- Cert.lean builds (winHyp_collatz, winHyp_klr, embed_collatz, embed_klr). Reading BLUEPRINT §1.2/§5 for M5
+- M5 design: Embed.lean generic: J=CoprodI C2^3, subst h, QJ=J/<<subst rels>>, kToQ : PresentedGroup rels ->* QJ injective (via Psi: QJ -> P and embed_K_relW), plus Tietze MulEquiv QJ = P. hg1 via concrete homs (perm reps) in M6 files.
+- writing Embed.lean
+- Embed.lean builds (kToQ_injective, subst_mem_iff). Adding Tietze MulEquiv.
+- Tietze MulEquiv builds. Next: hg1 nontriviality via perm reps; evaluating klrRels to find reps (scratch)
+- klrRels eval running in bg; meanwhile Python search for Collatz perm rep detecting a
+- Collatz a-rep: p=5, a=x+1, t=s=2x, b=c=1. Writing SmallCancel/Instances.lean (liftRels, gen_ne_one_of_hom, collatz nontriviality, M5 instances)
+- Instances.lean Collatz part builds (collatz_kToQ_injective). Checking KLR eval
+- KLR: host gens D=0,S=1,Z=2. Z detected by exponent sum (C2). D: rep with S->1 (relators independent of F,E,P). S: depends on F_i,E_i data; investigating encodedF/encodedE
+- KLR S-nontriviality is data dependent (rule 00101->100 kills abelian reps). Decision: for KLR use twisted generators y_j = g_j x (assign h to y_j and x, so g_j -> h_j h_x^-1); y_j, x != 1 via const-swap rep, generic, no data. Recorded in DESIGN. Killing klrRels eval.
+- DESIGN §9 written. Writing twist part (generic) in Instances.lean
+- writing SmallCancel/Twist.lean
+- Twist.lean builds (twist_mem_iff, generic). Dedup Instances.lean, add KLR instance file
+
+## 2026-11-30 — SC-M5 BUILDS
+* `FreeProd/Cert.lean` (48): `winInj_of_windows2`, `winHyp_collatz : WinHyp hCollatz 66 10`, `winHyp_klr : WinHyp hKLR 54 8`,
+  `embed_collatz`, `embed_klr`.
+* `Embed.lean` (209): `kToQ_injective` (Theorem J's hypothesis, generic), `tietze : QJ ≃* P`, `subst_mem_iff`.
+* `Twist.lean` (146): `liftRels`, `x_ne_one`, `twistRels`, `twist_gen_ne_one`, `tau` (automorphism), `twist_mem_iff`
+  (for ψ = subst h ∘ tau: ψ w ∈ ⟨⟨ψ '' R⟩⟩ ↔ w ∈ ⟨⟨R⟩⟩, any G).
+* `Instances.lean` (58): Collatz generators nontrivial (decide on perm reps), `collatz_kToQ_injective`,
+  `collatz_subst_mem_iff`, `collatz_twist_mem_iff`. `InstanceKLR.lean` (23): `klr_twist_mem_iff`.
+* Axioms: standard three (`scratch-SC2/Axioms5.lean`). Total M5 ≈ 484 lines.
+* Next: message coordinator, then M6 (Tang side, Variant A).
+- M5 reported to coordinator via SendMessage. Starting M6: reading BLUEPRINT §5 + Tang generic layer
