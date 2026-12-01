@@ -51,3 +51,8 @@
   peel off the first episode by strong induction; gives N ≤ 20(E + B) + 7200(21B + Σ_starts ρ + Σ inc).
   Then `pair_final` with causal-chain telescoping over episode starts.
 - Count.lean: pair_total, single_episode, phase_or_gap, pair_final build. Committing. Next: Strategy phase invariant + pattern selection (connected witness, distance fn).
+- Next (Strategy part 4): (A) exists_conn_witness: minimal-card sub-witness is connected, BFS reach sets give
+  the distance fn d ≤ |K|−1 and neighbours nb required by Local.PropData; reset_pattern via Accel.pat_gram on
+  the subtype low(y). (B) phase_inv: InPhase g y s t (all steps in [s,t) are calm firings of y keeping
+  cur = some y, I ≠ ∅) and every node of I_t fired in [s,t). ResetAt includes cur' = some y, I' = ∅.
+- Message from main: local layer now input-free: LocalPE.lean (pe_bound, PK_lt_of_tall), LocalWired.lean (wired versions: phase_reset_contraction_wired, imaginary_direction_wired, FK_sign_reversal_wired, FK_compression_short_wired). FK_compression_tall not wired (my P_K(x) ≤ 0). generic_of_chamber. Will consume wired versions so the final theorem is hypothesis-free.

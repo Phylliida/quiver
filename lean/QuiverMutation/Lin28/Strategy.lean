@@ -803,4 +803,156 @@ lemma binsum_le (Γ : St B φ) {H0 : ℝ} (hH : ∀ k, ev φ (Γ.1 k) ≤ H0) :
 
 end Runs
 
+/-! ### Connected patterns (log 28 §2: "we may require `K` to be connected") -/
+
+section Conn
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+/-- The nodes of `K` within `m` steps of `i0` (steps along entries `≤ -1`). -/
+def reachSet (G : Matrix κ κ ℤ) (K : Finset κ) (i0 : κ) : ℕ → Finset κ
+  | 0 => {i0}
+  | m + 1 => reachSet G K i0 m ∪ K.filter fun i => ∃ j ∈ reachSet G K i0 m, G j i ≤ -1
+
+lemma reach_succ_sub (G : Matrix κ κ ℤ) (K : Finset κ) (i0 : κ) (m : ℕ) :
+    reachSet G K i0 m ⊆ reachSet G K i0 (m + 1) := subset_union_left
+
+lemma reach_succ_eq (G : Matrix κ κ ℤ) (K : Finset κ) (i0 : κ) (m : ℕ) :
+    reachSet G K i0 (m + 1) = reachSet G K i0 m ∪ K.filter fun i => ∃ j ∈ reachSet G K i0 m, G j i ≤ -1 := rfl
+
+lemma reach_stable (G : Matrix κ κ ℤ) (K : Finset κ) (i0 : κ) {m : ℕ}
+    (h : reachSet G K i0 (m + 1) = reachSet G K i0 m) : ∀ m', m ≤ m' → reachSet G K i0 m' = reachSet G K i0 m := by
+  intro m' hm'
+  induction m', hm' using Nat.le_induction with
+  | base => rfl
+  | succ m' _ ih => rw [reach_succ_eq, ih, ← reach_succ_eq, h]
+
+lemma reach_mono (G : Matrix κ κ ℤ) (K : Finset κ) (i0 : κ) {m m' : ℕ} (h : m ≤ m') :
+    reachSet G K i0 m ⊆ reachSet G K i0 m' := by
+  induction m', h using Nat.le_induction with
+  | base => exact subset_rfl
+  | succ m' _ ih => exact ih.trans (reach_succ_sub G K i0 m')
+
+lemma reach_sub (G : Matrix κ κ ℤ) {K : Finset κ} {i0 : κ} (hi0 : i0 ∈ K) (m : ℕ) : reachSet G K i0 m ⊆ K := by
+  induction m with
+  | zero => simpa [reachSet] using hi0
+  | succ m ih => exact union_subset ih (filter_subset _ _)
+
+/-- The distance data required by the amplitude propagation lemma (`Local.PropData`). -/
+structure ConnData (G : Matrix κ κ ℤ) (K : Finset κ) (istar : κ) (d : κ → ℕ) (nb : κ → κ) : Prop where
+  d0 : ∀ i ∈ K, d i = 0 → i = istar
+  dR : ∀ i ∈ K, d i ≤ K.card - 1
+  nbr : ∀ i ∈ K, 0 < d i → nb i ∈ K ∧ nb i ≠ i ∧ d (nb i) + 1 = d i ∧ G (nb i) i ≤ -1
+
+/-- If the reach set covers `K`, the BFS distance gives `ConnData`. -/
+lemma connData_of_cover (G : Matrix κ κ ℤ) {K : Finset κ} {istar : κ} (hist : istar ∈ K)
+    (hcov : reachSet G K istar (K.card - 1) = K) : ∃ d nb, ConnData G K istar d nb := by
+  classical
+  have hex : ∀ i ∈ K, ∃ m, i ∈ reachSet G K istar m := fun i hi => ⟨K.card - 1, by rw [hcov]; exact hi⟩
+  let d : κ → ℕ := fun i => if h : ∃ m, i ∈ reachSet G K istar m then Nat.find h else 0
+  have hd : ∀ i ∈ K, i ∈ reachSet G K istar (d i) := by
+    intro i hi; simp only [d, dif_pos (hex i hi)]; exact Nat.find_spec (hex i hi)
+  have hdmin : ∀ i ∈ K, ∀ m < d i, i ∉ reachSet G K istar m := by
+    intro i hi m hm
+    simp only [d, dif_pos (hex i hi)] at hm
+    exact Nat.find_min (hex i hi) hm
+  have hdle : ∀ i ∈ K, ∀ m, i ∈ reachSet G K istar m → d i ≤ m := by
+    intro i hi m hm
+    by_contra hc; push Not at hc
+    exact hdmin i hi m hc hm
+  let nb : κ → κ := fun i =>
+    if h : ∃ j ∈ reachSet G K istar (d i - 1), G j i ≤ -1 then Classical.choose h else i
+  refine ⟨d, nb, ⟨fun i hi h0 => ?_, fun i hi => ?_, fun i hi hpos => ?_⟩⟩
+  · have := hd i hi; rw [h0] at this; simpa [reachSet] using this
+  · have : i ∈ reachSet G K istar (K.card - 1) := by rw [hcov]; exact hi
+    exact hdle i hi _ this
+  · have hi1 := hd i hi
+    have hi0 := hdmin i hi (d i - 1) (by omega)
+    have hsucc : d i = (d i - 1) + 1 := by omega
+    rw [hsucc] at hi1
+    simp only [reachSet, mem_union, mem_filter] at hi1
+    rcases hi1 with h | ⟨-, hex'⟩
+    · exact absurd h hi0
+    · have hnb : nb i = Classical.choose hex' := by simp only [nb, dif_pos hex']
+      obtain ⟨hjR, hG⟩ := Classical.choose_spec hex'
+      rw [← hnb] at hjR hG
+      have hjK : nb i ∈ K := reach_sub G hist _ hjR
+      refine ⟨hjK, fun h => by have h' := hjR; rw [h] at h'; exact hi0 h', ?_, hG⟩
+      -- `d (nb i) = d i - 1`
+      have hle : d (nb i) ≤ d i - 1 := hdle _ hjK _ hjR
+      by_contra hne
+      have hlt : d (nb i) + 1 ≤ d i - 1 := by omega
+      have h1 : i ∈ reachSet G K istar (d (nb i) + 1) := by
+        simp only [reachSet, mem_union, mem_filter]
+        exact Or.inr ⟨hi, nb i, hd _ hjK, hG⟩
+      exact hi0 (reach_mono G K istar hlt h1)
+
+/-- **Connected witnesses.** A witness `(K, v)` contains a nonempty connected witness `(K', v)`: take one of
+least cardinality; the reach set of any of its nodes is again a witness, hence all of `K'`. -/
+theorem exists_conn_witness (G : Matrix κ κ ℤ) {K : Finset κ} {v : κ → ℤ} {M : ℤ}
+    (hsym : ∀ i ∈ K, ∀ j ∈ K, G i j = G j i) (hoff : ∀ i ∈ K, ∀ j ∈ K, i ≠ j → G i j ≤ 0)
+    (hw : UGCharge.Witness G K v M) (hne : K.Nonempty) :
+    ∃ K' ⊆ K, K'.Nonempty ∧ UGCharge.Witness G K' v M ∧ ∀ istar ∈ K', ∃ d nb, ConnData G K' istar d nb := by
+  classical
+  set 𝒮 := K.powerset.filter fun S => S.Nonempty ∧ UGCharge.Witness G S v M with h𝒮
+  have h𝒮ne : 𝒮.Nonempty := ⟨K, mem_filter.2 ⟨mem_powerset_self K, hne, hw⟩⟩
+  obtain ⟨K', hK'mem, hmin⟩ := 𝒮.exists_min_image Finset.card h𝒮ne
+  obtain ⟨hK'sub, hK'ne, hK'w⟩ := by simpa only [h𝒮, mem_filter, mem_powerset] using hK'mem
+  refine ⟨K', hK'sub, hK'ne, hK'w, fun istar hist => connData_of_cover G hist ?_⟩
+  -- the union of the reach sets
+  set U := K'.filter fun i => ∃ m, i ∈ reachSet G K' istar m with hU
+  have hUsub : U ⊆ K' := filter_subset _ _
+  have hclosed : ∀ j ∈ U, ∀ i ∈ K', G j i ≤ -1 → i ∈ U := by
+    intro j hj i hi hG
+    obtain ⟨m, hm⟩ := (mem_filter.1 hj).2
+    exact mem_filter.2 ⟨hi, m + 1, by
+      rw [reach_succ_eq, mem_union, mem_filter]; exact Or.inr ⟨hi, j, hm, hG⟩⟩
+  have hUw : UGCharge.Witness G U v M := by
+    refine ⟨fun i hi => hK'w.pos i (hUsub hi), fun i hi => hK'w.le i (hUsub hi), fun j hj => ?_⟩
+    have hjK : j ∈ K' := hUsub hj
+    have hsum : ∑ i ∈ U, v i * G i j = ∑ i ∈ K', v i * G i j := by
+      refine sum_subset hUsub fun i hi hiU => ?_
+      have hij : i ≠ j := fun h => hiU (h ▸ hj)
+      have h1 : G i j ≤ 0 := hoff i (hK'sub hi) j (hK'sub hjK) hij
+      have h2 : ¬ G j i ≤ -1 := fun h => hiU (hclosed j hj i hi h)
+      have : G i j = 0 := by rw [hsym i (hK'sub hi) j (hK'sub hjK)] at h1 ⊢; omega
+      rw [this, mul_zero]
+    rw [hsum]; exact hK'w.col j hjK
+  have hUne : U.Nonempty := ⟨istar, mem_filter.2 ⟨hist, 0, by simp [reachSet]⟩⟩
+  have hUeq : U = K' := by
+    refine eq_of_subset_of_card_le hUsub ?_
+    exact hmin U (mem_filter.2 ⟨mem_powerset.2 (hUsub.trans hK'sub), hUne, hUw⟩)
+  -- the reach sets grow until they cover `K'`
+  have hgrow : ∀ m, reachSet G K' istar m = K' ∨ m + 1 ≤ (reachSet G K' istar m).card := by
+    intro m
+    induction m with
+    | zero => right; simp [reachSet]
+    | succ m ih =>
+      by_cases hfull : reachSet G K' istar (m + 1) = K'
+      · exact Or.inl hfull
+      right
+      rcases ih with h | h
+      · exfalso; apply hfull
+        exact subset_antisymm (reach_sub G hist _) ((Eq.subset h.symm).trans (reach_succ_sub G K' istar m))
+      · by_cases hst : reachSet G K' istar (m + 1) = reachSet G K' istar m
+        · exfalso; apply hfull
+          have hcl := reach_stable G K' istar hst
+          apply subset_antisymm (reach_sub G hist _)
+          intro i hi
+          have hiU : i ∈ U := by rw [hUeq]; exact hi
+          obtain ⟨m', hm'⟩ := (mem_filter.1 hiU).2
+          rw [hst]
+          rcases le_total m' m with h' | h'
+          · exact reach_mono G K' istar h' hm'
+          · rw [← hcl m' h']; exact hm'
+        · have hss : reachSet G K' istar m ⊂ reachSet G K' istar (m + 1) :=
+            ssubset_of_subset_of_ne (reach_succ_sub G K' istar m) (Ne.symm hst)
+          have := card_lt_card hss
+          omega
+  rcases hgrow (K'.card - 1) with h | h
+  · exact h
+  · exact eq_of_subset_of_card_le (reach_sub G hist _) (by have := card_pos.2 hK'ne; omega)
+
+end Conn
+
 end QuiverMutation.Lin28
