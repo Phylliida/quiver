@@ -196,3 +196,87 @@ Free products — what changes (DESIGN-DIAGRAMS §7), with findings from the ana
 6. `SCHyp.self` for the Lemma W relators: from window injectivity with `ε₁ ≠ ε₂`.
 Estimate for free products: 1.5–2.5k lines (more than the 1.2–1.8k guessed earlier; the subdivision special cases
 and items 4–5 are the bulk). Then M5 (~300–500), M6 (~1.5–2.5k, or Variant B ~1k).
+
+## 2026-11-30 — free products started
+- Design analysis: subdivision-merges have a termination problem when the merged dart is a bridge of the face; chosen instead: pinch (connect_diag split, product-1 K-runs cut off as K-faces), K-faces absorbed into relator faces (subdivided K-runs), block-level window corner count specialised to the Lemma W certificate. Details -> DESIGN §8.
+- DESIGN §8 written. Writing SmallCancel/FreeProd/Labels.lean (Lbl, word, RelGood, KFace, innermost-pair lemma).
+- build FreeProd.Labels
+- Labels.lean builds (incl. pattern_of_mem_K). Corner count plan revised: minimal diagrams have no degree-2 vertex between consecutive K-darts (unsubdivide by removeEdge+relabel), so dart-level windows work (W = L). Writing FreeProd/Blocks.lean (word symbols vs strW windows, block-aligned values).
+- build FreeProd.Blocks
+- Blocks.lean builds (sym_window, val_rotate_block, rinv_rotate). Writing FreeProd/Corners.lean: FinalFP, run_bound_FP (window match -> same face contradiction or cancel data), corners >= 7.
+- build Corners part 1
+- writing window_match
+- window_match builds. Writing cancel_of_match + no_long_run.
+- helpers build; writing no_long_run (with cancel computation)
+- no_long_run builds (window match + cancel computation). Writing corners_seven_FP.
+- corners_seven_FP builds (FreeProd/Corners.lean): FinalFP (no K-faces, outer all-K, no leaf, no degree-2 vertex
+  between consecutive K-darts (kdeg), no cancel along t-edges (red)) ⇒ every relator face has ≥ 7 corners.
+  FreeProd so far: Labels 297, Blocks 248, Corners ~480 lines, no sorry.
+### FP handoff checkpoint (remaining for the free-product milestone)
+Main induction (on live darts) still to write, with reduction cases, in this order:
+ C1 outer face has a t-letter: `pattern_of_mem_K` on the outer reading → pinch `Y` (split swap, `connect_diag`) +
+    fold `t t` (`fold_outer`).
+ C2 a K-face `Z`: across one of its edges is (a) a relator face → `deleteEdge_inv` + segment replacement (RelGood),
+    (b) another K-face → merge, (c) the outer face → needs a `deleteEdge` variant into the outer face,
+    (d) only `Z` itself → destroy by repeated `removeEdge` (new op).
+ C3 leaf: spur fold (outer: `fold_outer`; relator: removeEdge/fold + segment replacement with `Q' = []`).
+ C4 degree-2 vertex between consecutive K-darts `d₁ d₂` of a relator face: `removeEdge d₂` + relabel
+    `d₁ := y₁y₂` (segment replacement in both faces at that vertex).
+ C5 cancel along a t-edge: `deleteEdge_inv`, then shut the merged face (value 1) by pinch + fold until all-K
+    (then it is a K-face).
+ C6 otherwise `FinalFP` ⇒ `count_false` with `corners_seven_FP`.
+New generic pieces needed: `removeEdge` (3 swaps: `swap a (φ a)`, `swap (rev a) (φ₁ (rev a))` — both φ-splits —
+then `swap a (rev a)`, φ-merge of two fixed points with `σ₂ a = rev a`, type B), and the segment-replacement lemma
+`RelGood (Q ++ S) → Q, Q' all-K → kval Q' = kval Q → RelGood (Q' ++ S)` (proof via the K-run-first rotation of
+`word`; the rotation amount must be ≤ |κ| since `Q` starts with a K-letter and the t-block is nonempty).
+- build FreeProd.Replace
+- relGood_replace builds (FreeProd/Replace.lean). Writing Diagram/Remove.lean (removeEdge_spec, generic).
+- removeEdge_spec builds (Diagram/Remove.lean). Writing FreeProd/Moves.lean part A (Valid, outer t t fold with pinch).
+- writing split_face (generic split of an exempt face, with ghost preservation)
+- Moves part A builds: outer_fold, split_face, move_outer_t (C1). FreeProd total ~1700 lines incl. Remove.
+- writing Moves part B: rebase of all-K outer face, no t t in relator faces, C3 (leaves)
+- rebase, relGood_no_tt build; writing move_leaf (C3)
+- Moves.lean builds: outer_fold, split_face, move_outer_t (C1), rebase, relGood_no_tt (needs h reduced),
+  inv_of_remove, live_remove, move_leaf (C3). Remaining: C4 move_kk (removeEdge d₂ + relabel d₁ := y₁y₂; cases
+  g ≠ f / g = f (two replacements) / g = outer (rebase)), C2 K-face elimination, C5 cancel (deleteEdge_inv + shut
+  via split_face/fold_inner), main induction + count_false.
+- writing move_kk (C4)
+- move_kk setup builds; writing cases
+- move_kk case B builds; writing case A
+- move_kk (C4) builds completely. Next: C2 (K-faces), C5 (cancel), main.
+- Refactor: KFace := nonempty with value 1 (any letters) ("trivial face"), so a cancelling pair just leaves a trivial face; C2 eliminates trivial faces one step at a time (pinch+fold if a t-letter, else absorb/merge/destroy).
+- refactor builds. Writing C2i inner_tt (t t inside a trivial face: pinch+fold_inner+unexempt)
+- move_inner_t (C2i) builds. Next: C2ii absorb (relator / trivial / outer), destroy closed, then C5 + main.
+- writing absorb moves (inner via deleteEdge_inv+unexempt, outer via new deleteEdge_outer)
+- absorb moves build. Writing destroy (closed trivial face) + main induction no_valid.
+- destroy_closed builds. Writing FreeProd/Main.lean (no_valid main induction + SC-Embed statement).
+- Main.lean no_valid builds (weak Greendlinger over C2*C2*C2*K). Next: embed_K via vanKampen, then M5.
+- writing embed_K, embed_K_relW
+
+## 2026-11-30 — FREE-PRODUCT MILESTONE REACHED: report
+**Result.** `SmallCancel/FreeProd/Main.lean`: **`embed_K_relW`** — for any group `K`, words `h : Fin W → List (Fin 3)`
+satisfying the window certificate in the form `WinHyp h n L` (lengths `n > 0`, `L ≥ 2`, window injectivity as in
+`C6_of_windowInj`, `6(L+1) < n+1`), `h j` reduced (`IsChain (· ≠ ·)`) and `g j ≠ 1`:
+`ofK k ∈ normalClosure (range fun j => prodW (relW (h j) (g j))) → k = 1` in `CoprodI (Fac K)` (= C₂*C₂*C₂*K).
+Also `embed_K` (relator readings), `no_valid` (weak Greendlinger). Axioms: propext, Classical.choice, Quot.sound
+(`scratch-SC2/Axioms4.lean`). No sorry/axiom/native_decide.
+**Files (new, uncommitted):** FreeProd/{Labels 297, Blocks 248, Corners 463, Replace 137, Moves 1088, Main 183},
+Diagram/Remove 148 (removeEdge, generic). **Total 2,564 lines** (estimate was 1.5–2.5k).
+**Design as built** (DESIGN §8): labels `t i | k y`; faces are relator readings (`K`-run subdivided) or trivial faces
+(value 1); no subdivision operation — `t`-letters are cancelled by pinching the innermost trivial `K`-run
+(`pattern_of_mem_K`, CoprodI normal forms) and folding; corner count at dart level using window injectivity directly
+(`window_match`, `no_long_run`, `corners_seven_FP`), which needs minimal diagrams without degree-2 vertices inside
+`K`-runs (`move_kk`: removeEdge + relabel). Reductions (each lowers the live-dart count): `move_outer_t`,
+`move_inner_t`, `move_absorb_outer`, `move_merge_inner`, `destroy_closed`, `move_leaf`, `move_kk`.
+**Note:** the hypothesis "no relator is a rotation of its own inverse" is not needed in this route: the same-face case
+gives `ε = !ε` directly from window injectivity.
+
+### Handoff for SC-M5 / SC-M6
+* WinHyp for the certificates: `hCollatz_windows` gives pairwise `Nodup` of `winList2`; the injectivity statement is
+  derived inside the proof of `C6_of_windows2` (Window.lean) — re-derive it as a lemma (copy ~10 lines) to build
+  `WinHyp hCollatz 66 10` and `WinHyp hKLR 54 8`; `hCollatz_reduced`, `hKLR_reduced` give `hred`.
+* M5 = Theorem J's hypothesis: the map `K → (C₂*C₂*C₂*K)/⟨⟨relW⟩⟩` is injective (from `embed_K_relW`), plus the Tietze
+  identification with `J/⟨⟨r_j(h)⟩⟩` (BLUEPRINT §1.2). `g j ≠ 1` in `K = G * ⟨x⟩` must be proved for the Collatz/KLR
+  generators (Collatz: HNN model `Collatz/Group.lean`; `x`: free factor).
+* M6 per BLUEPRINT §5.1/§5.4 (rank-2 layer copy or Variant B).
+- appending DESIGN §8 addendum (trivial faces, move list); grep for axiom/native_decide

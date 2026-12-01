@@ -26,7 +26,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | a baseline quotient containing ℤ * S₄ | would enable the octahedral initializer (39) |
 | **31 vertices**: choose g₁, g₂, g₃ so that ⟨T, G \| [T², G], θ(g_i)g_i, θ(h_{g_i})h_{g_i}⟩ is undecidable (four-batch baseline) | the old centralization argument fails (counterexample in C₂ * C₂); the prover suggests adapting Ren's construction |
 | stage-3 re-audit of the flag argument | queued; if valid, 4m + 2 (KLR 242, Collatz 194) |
-| small cancellation formalized (Collatz 100, KLR 124) | in progress (`SmallCancel/`) |
+| small cancellation formalized (Collatz 100, KLR 124) | in progress (`SmallCancel/`). Free-product embedding done: `SmallCancel.FP.embed_K_relW`, K ↪ (C₂*C₂*C₂*K)/⟨⟨h_j g_j⁻¹⟩⟩ under the window certificate (Lean). Next: SC-M5 (Tietze), SC-M6 (Tang side) |
 | an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |
 | a shorter KLR long relator (currently ~5·10²¹ letters) | would make `klrSource` printable |
 

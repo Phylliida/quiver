@@ -258,3 +258,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: LRU balanced ascent rays: 360/360 coherent; slow rule unbalanced. Prover prompt PROVER-PROMPT-ESC.md done (lint clean). Committing.
 - 2026-11-30: distance agent: upper bound collatz_distance_upper (416*sizeBound^2; closed form 12,022,400((T+1)(M+1))^4). Verifying.
 - 2026-11-30: upper bound VERIFIED (build OK, std axioms). Committing; resuming agent on 196 transfer.
+- 2026-11-30: SC agent: free-products milestone (embed_K_relW, 2564 lines). Verifying.
+- 2026-11-30: SC free-products VERIFIED (build OK, std axioms). Committing; go-ahead SC-M5.

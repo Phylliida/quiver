@@ -141,3 +141,42 @@ the inverse `inv` and the face predicate `Good`). Labels `A := Syl G`, `inv ⟨i
   `C6` of `Words.lean`), or lies on the outer monogon, or yields a cancelling pair / a self-inverse relator; then
   `|r| ≤ Σ |cons sᵢ| < corners · |r|/6`. A face with no corner is one closed run (whole relator shared).
 * `SCHyp.self` for the Lemma W relators follows from the window injectivity with `ε₁ ≠ ε₂`.
+
+## 8. Free products as implemented (supersedes §7 where they differ)
+
+Specialised to `C₂ * C₂ * C₂ * K` and the Lemma W relators `rⱼ = t_{hⱼ} gⱼ⁻¹` (`gⱼ ≠ 1`).
+* Labels `Lbl K := t i | k y` (`t i` an involution, `k y` a `K`-letter, possibly `y = 1`). A **relator face** reads,
+  up to rotation, `word (h j) ε κ` = `t_{h j} ++ κ` (`ε = true`, `∏κ = (g j)⁻¹`) or `κ ++ t_{(h j).reverse}`
+  (`ε = false`, `∏κ = g j`): exactly one `K`-run, arbitrarily subdivided. A **K-face** reads only `K`-letters with
+  product 1. Diagrams use `Good' = relator ∨ K-face`; final diagrams have no K-faces.
+* No subdivision operation (merging by subdivision has a termination problem when the dart is a bridge of the
+  face). Instead **pinch**: a `K`-run `Y` with `∏Y = 1` between two equal letters `t i … t i` of a face is cut off as
+  its own K-face by one φ-splitting swap (`connect_diag`), then `t i t i` is folded. The "innermost pair" lemma
+  (free-product normal forms, `CoprodI.Word`): a word whose value lies in `K` and that contains a `t`-letter has
+  such a pattern.
+* Outer face: all `K`-letters, value `≠ 1` (from `k ≠ 1`); it may be long — runs adjacent to it lie inside one
+  `K`-run, so they meet one block.
+* Reductions, all decreasing the number of live darts (plain induction): `t`-letter in the outer face (pinch +
+  fold); K-face (absorb into the face across one of its edges: relator face → its `K`-run gets longer, K-face →
+  merge, outer face → outer grows; a K-face closed under `rev` is a whole component, destroyed by splitting it
+  into monogons and pairing them into ghosts); leaf (spur fold); matched window (cancelling pair: delete a shared
+  `t`-edge, the merged face has value 1, pinch/fold it down to a K-face).
+* Corner count at the level of **blocks** (the `n+1` symbols of `strW`): every `L+1` consecutive blocks of a relator
+  face contain a corner dart, else the run through them has `L` interior full blocks that appear reversed in the
+  neighbouring face, and window injectivity (`hinj`, with `strW h (!ε) = (strW h ε).reverse`) gives the same relator
+  at the same phase with opposite orientation: a cancelling pair, or (same face) `ε = !ε`. Covering: `7(L+1) > …`,
+  i.e. `corners ≥ ⌈(n+1)/(L+1)⌉ ≥ 7` since `6(L+1) < n+1`.
+
+### §8 addendum (as finished, 2026-11-30)
+* `KFace` is now the **trivial face**: nonempty reading of value 1 (any letters). A cancelling pair (C5) or a merge
+  therefore leaves a `Good'` face directly; trivial faces are then removed one step at a time.
+* Main induction `no_valid` (FreeProd/Main.lean), on live darts, case order:
+  1. `t`-letter on the outer face → `move_outer_t`;
+  2. a non-relator (hence trivial) inner face: contains a `t` → `move_inner_t` (innermost pattern, pinch via
+     `split_face` with the face exempt, `fold_inner`, `unexempt`); all-`K` with an edge to another face → outer
+     neighbour: `move_absorb_outer` (`deleteEdge_outer`, merged face becomes outer, `rebase`), relator neighbour:
+     `move_merge_inner` + `relGood_replace`, trivial neighbour: `move_merge_inner` (value 1); face closed under `rev`
+     → `destroy_closed` (repeated `removeEdge_spec`, strong induction on face length);
+  3. leaf → `move_leaf`; 4. degree-2 vertex inside a `K`-run → `move_kk`; 5. cancelling `t`-edge → `move_merge_inner`;
+  6. otherwise `FinalFP`, and `count_false` + `corners_seven_FP` give the contradiction.
+* `embed_K` = `vanKampen` (y₀ := the `K`-letter `k`) + `no_valid`; `embed_K_relW` restates it for `prodW (relW ..)`.
