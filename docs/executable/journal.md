@@ -190,3 +190,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: USER: Collatz distance GO (388 family; upper bound after) + 'happy to do the most ambitious thing' → extended scope: D1–D5 (388 lower) → upper bound (388) → transfer both to 196 family (TwoGen) → stretch: digit-weighted Ω(S). Sent to SC/KLR agent.
 - 2026-11-30: small-cancellation M0+M1 reported (Words, Window, Certificate; 516 lines). Verifying.
 - 2026-11-30: SMALL-CANCELLATION M0+M1 VERIFIED (build clean; collatz_C6, klr_C6, C6_of_windowInj, normalClosure_prodW_symmClosure std axioms). Committed. Agent → gate (free-group Greendlinger).
+- 2026-11-30: DISTANCE D1 (metric extraction) reported: Tang/MetricSC2.lean refl_len_of_mutateSeq (4ℓ ≤ d). Verifying.
+- 2026-11-30: DISTANCE D1 VERIFIED (build clean, 6 thms std axioms). Committed.

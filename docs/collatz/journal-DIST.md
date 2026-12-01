@@ -17,3 +17,11 @@ Collatz/ Lean files, SC2 soundness chain (audit for length tracking).
 group bound via ℤ^K affine action with coset-reversing involutions, C = 2, ℓ ≥ |b_n|_H; quantitative Britton claim
 for |b_n|_H ≥ 2δ+1; δ ≥ T−1 via functional graph; family (a) 388 recommended; headline 8T(n) ≤ d + 4;
 milestones D1–D5 ≈ 1850–2550 lines, D3 highest risk). Waiting for coordinator go before Phase 1.
+## Phase 1 (go received). D1: Tang/MetricSC2.lean (length-tracking copies). Reading decompGen fully.
+- checking privates, full_of_symG statement, reach_of_shapeGen header, Q6Gen scale proof, reindex proof
+- writing MetricSC2.lean via python extraction (decompGen, unfreeze_self, gMutEquiv_self_iff ⟹, frame_iffG ⟹)
+- build D1 MetricSC2.lean (try 1)
+- D1 BUILDS (Tang/MetricSC2.lean). axioms check scratch-DIST/AxiomsD1.lean
+## D1 DONE: Tang/MetricSC2.lean (654 lines), refl_len_of_mutateSeq: 4ℓ ≤ d for every SC2 presentation instance.
+Standard axioms (scratch-DIST/AxiomsD1.lean). No sorry. Next: D2 (Collatz/Distance.lean: δ, collatzStop, T−1 ≤ δ ≤ T).
+Remaining scope after D5: upper bound (388), transfer to 196 family, stretch digit-weighted bound.
