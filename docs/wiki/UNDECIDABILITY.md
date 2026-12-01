@@ -81,4 +81,12 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
     and Tang positivity does the rest.
   - **Vertex formula on the norm route: 4(r + 6) + 2.** Collatz 54, KLR 62, Ren 38. A six-relator Collatz encoding
     would give 50 (`docs/size-reduction/PROVER-PROMPT-COLLATZ-6REL.md`).
+- **NEW RECORDS (Lean, 2026-12-01): Collatz Mat 56, undecidable Mat 64** via the norm route (`NormRoute/`).
+  - `collatz_quiverN_iff (n) : (∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceN (collatzTargetN n)` on Mat 56
+    (was 100).
+  - `klrSourceN_undecidable` / `exists_undecidable_quiver_64` (was 124).
+  - E-injectivity for odd m is proved in general: `NormRoute/OddInj.lean`, `EmatS_tri_inj`, by a 2-adic corank-2
+    descent with the triangle sign pattern. A computed certificate is impossible for KLR (its relators have about
+    10²¹ letters).
+  - Next: the stage-3 assembly gives Collatz 54, KLR 62.
 

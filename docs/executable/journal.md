@@ -324,3 +324,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: wrote Stage3/Member2.lean (two-row membership, no centralizer lemma). Compiling.
 - 2026-12-01: Stage3/Member2.lean VERIFIED (mem_NJ_iff_refl2). Committing. Remaining: (b) 2-row quiver instance (InstanceSC2E analogue, R=Fin 2, distinct-prime gcds).
 - 2026-12-01: Stage3/Freeze3 + Instance3 VERIFIED (refl2_iff_mutEquivSC3E: 4m+2 quiver; std axioms). Stage 3 generic layer COMPLETE. Committing; then hand assembly (norm route 4m+2: Collatz 54, KLR 62) to distance agent after its N3.
+- 2026-12-01: N3 reported (Mat 56/64, OddInj general injectivity). Verifying.
+- 2026-12-01: N3 VERIFIED: collatz_quiverN_iff on Mat 56, klrSourceN_undecidable on Mat 64 (OddInj general). Committing.

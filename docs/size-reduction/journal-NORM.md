@@ -13,3 +13,16 @@
 - NormRev builds (norm_rev). Wrote NormFwd.lean (forward + normThm); building
 ## N2 DONE: NormDefs (TLN without padding: T,G,T⁴G,acd,adc,q_rT; length r+5), NormRev (Ev into (C×C)⋊ℤ; norm_rev), NormFwd (norm_fwd; normThm : IsTrivial rels u ↔ mk (zW ξ u) ∈ NsubJ (TLN rels ξ)). Std axioms (scratch-NORM/AxiomsN2.lean). Next N3 via InstanceSC2E.
 - N3 start: reading InstanceSC2E, QuiverJ, brief Update 2
+- N3: surveying existing Collatz/KLR J instances
+- N3 finding: KLR q-normals ~1e21 letters => E-cert impossible. Idea: general 2-adic corank-2 proof, sigma=(-1)^b on blocks of triangle (I,T,G) (all A>0 => odd K-sum). Testing numerically.
+- numerics: tri-sigma E invertible in 300/300 random odd-m trials, v2(det)=2m+2 as predicted. Plan: general theorem OddInj (2-adic corank-2 argument) + N3 instance. Reading ComputJ for computability.
+- Writing NormRoute/OddInj.lean: inj_of_corank2 (abstract) + EmatS_tri_inj (sigma on triangle 0,1,2; needs A01,A02,A12>0, m odd)
+- inj_of_corank2 builds. Now the sigma-tri instance section.
+- OddInj: mod-2 rows done; adding ker2, Qp/q12, final EmatS_tri_inj
+- coordinator: N4 after N3 (Stage3 two-row layer, 54/62). Fixing Qp explicit v.
+- OddInj builds (std axioms). Wrote QuiverN.lean; building
+- CollatzN.lean written; building
+- ComputN.lean written; building
+- KLRN.lean written; building
+## N3 DONE: collatz_quiverN_iff (Mat 56), klrSourceN_undecidable (Mat 64), std axioms (scratch-NORM/AxiomsN3.lean). Files OddInj, QuiverN, CollatzN, ComputN, KLRN. Next N4 (Stage3, 54/62).
+- N4 start: reading Stage3 Member2/Instance3
