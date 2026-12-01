@@ -1255,3 +1255,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   Path seeds n=6..12: max X/s 1.17→2.23 (mild n growth) ⇒ truth ≈ O(s+n) maybe O(ns). Proven: X ≤ log2(n·BnC) ≤ 103(n+1)^5(s+1).
 - Wrote PROVER-PROMPT-XBOUND.md: Theorem X: some grid ψ at σ∈O⁺ admissible with X(U,ψ) ≤ C·n·(s+1) (X intrinsic to (U,ψ));
   would make E2E budget O(n^6 s) (from n^10 s). Data table; barriers (Liouville, normalization, walls, paths, frames).
+- A agent DONE partial (d676c2da..9c46241d): affJump (phantom node), jumpN + jtrace_halts, cone_coord_bound, prims. Missing: A_Wild validity export, jumpC computable step, cost wiring. Verifying.
+- VERIFIED A pieces (affJump_spec, jumpN_spec, jtrace_halts, cone_coord_bound, cont_spec: std axioms; 'admit' hit is the word 'admits' in a docstring). Spawning A2 agents: A_Wild export (validity/Inv along input-frame runs) and jumpC computable step.
