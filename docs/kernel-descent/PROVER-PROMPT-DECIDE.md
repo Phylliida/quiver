@@ -145,6 +145,10 @@ with v = 𝟏, and allow arbitrary frozen rows.
   dimension ≥ 3t;
 - if the rank is 2, the restoring group is free (the fundamental group of a graph of states and commuting panels);
 - disjoint copies of the 5-vertex register in D6 attain n = 5t for F₂^t.
+- rank 4: hyperplane stabilizers and centralizers of non-virtually-abelian finitely generated subgroups are free, and
+  two commuting copies of F₂ can be moved to symplectically orthogonal disjoint supports. A connected example with
+  F₂ × F₂ needs 11 vertices, attained by joining two 5-vertex registers through one vertex with row (0,0,6,6,−6) to
+  each.
 
 ## 3. Barriers and known dead ends
 

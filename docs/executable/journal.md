@@ -168,3 +168,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user added more to prover logs; checking which changed.
 - 2026-11-30: USER DECISION: queue formalization of 'undecidable strict source with positive kernel vector' (SC2 + negative copies + prime scaling + heavy triangles; companion to kdDecide_iff) AFTER the KLR seed. Queue now: [running] KLR phase B → strict-positive undecidability → small-cancellation blueprint.
 - 2026-11-30: reviewed ig3 4798–6185 (cone theorem corank≥3t, rank-2 free, CAT(0) torsion-free, rank theorem → n_min(F2^t)=5t) and Collatz 3042–4222 (18-vertex exact distance: upper bound replayed exactly; lower bound conditional on two-row rigidity; stopping-time/weighted proof-complexity bounds). Prompt: F10 line + F12. BFS of shortest reflection words running (bxqcfc8ia).
+- 2026-11-30: user: more results in logs; checking.
+- 2026-11-30: reviewed ig3 6186–7206 (rank-4: free hyperplane stabilizers, support separation, label trees, connected minimum 11, free centralizers); 11-vertex register verified (register11_check.py); prompt F12 +1 bullet.

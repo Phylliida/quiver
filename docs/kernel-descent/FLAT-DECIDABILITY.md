@@ -160,3 +160,23 @@ Numerics: `register5_check.py`, all pass.
   Hence n_min(F₂^t) = 5t, attained by disjoint 5-vertex registers.
 - The 5-vertex register words and kernel matrices were rechecked in `register5_check.py`. Added to
   `PROVER-PROMPT-DECIDE.md` as F12 and as a line in F10.
+
+## Rank-four structure (`improved-gadget-3.txt` lines 6186–7206), review 2026-11-30
+- **Connected 11-vertex F₂ × F₂ register, verified** (`register11_check.py`). Two copies of P₅ joined by a vertex with
+  row r = (0,0,6,6,−6) to each. Rank 4, corank 7, connected.
+  - v = (1,2,2,2,4,1,2,2,2,4,1) with strict budgets.
+  - All four words (12351235, 12451245 and their shifted copies) restore P₁₁.
+  - The kernel transport of U₁ is the expected R_U.
+- **Paper-level, plausible:**
+  - **Hyperplanes.** Rank-4 hyperplane stabilizers are free: motion along a k-hyperplane stays inside z_k^⊥, which
+    has rank ≤ 2, so the rank-2 panel graph applies.
+  - **ℤ² separation.** ℤ² subgroups separate onto orthogonal rank-2 supports, each restoring independently (a Schur
+    complement argument).
+  - **Local corank.** r_T ≥ 3 for a faithful F₂ supported on T.
+  - **Label trees.** Collapse every hyperplane not labelled k to get a tree T_k. Edge stabilizers are free, so two
+    commuting F₂ factors cannot both act hyperbolically on one T_k. A simultaneous reduction then gives a convex
+    product with orthogonal supports.
+  - **Consequences:** the connected minimum for F₂ × F₂ is exactly 11, and centralizers of finitely generated
+    non-virtually-abelian subgroups are free.
+- None of this changes the undecidability bounds; the prover lists "synchronization" (enforcing an undecidable
+  subgroup) as still open.
