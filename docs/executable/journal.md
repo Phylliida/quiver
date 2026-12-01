@@ -296,3 +296,9 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: user: more logs. Checking sizes.
 - 2026-12-01: read ig3 23977–24385 (quadratic-norm obstruction, cubic candidate fails, helpers G,G^-1) + Collatz 19543–19988 (21,341-vertex 12-rule machine, matching-sign kernel certificate). Checking perm certificates.
 - 2026-12-01: batch recorded; certificates exact. Committing.
+- 2026-12-01: USER away 8h; goal: ~50-vertex Collatz quiver formalized. Idea: norm route needs r+6 even; Collatz r=7 -> 60; a 6-relator presentation (Tietze-eliminate a generator) -> m=12 -> 52. Reading collatzRels.
+- 2026-12-01: PLAN for ~50 Collatz: (1) norm route -> 60 direct; (2) Ren port + universality composition (G_C embeds in Ren's 3-relator universal group) + norm route -> m=10 -> 44. Ren port starts when band slot frees. Checking band progress; probing Ren port (module syntax on 4.30).
+- 2026-12-01: locating which '~50-vertex Collatz' construction the user means (grep notes/wiki).
+- 2026-12-01: analysis: Collatz r=7 ⇒ m=13 odd ⇒ pad. Options for 52: r=6 encoding (H_2 bound: r ≥ d+2 for G_C^c), 5-norm infra (open), or odd-m SC2 variant. Reading SC2 Even-m usage.
+- 2026-12-01: distance agent N1 done (SymCEP, Words, Cert: winHyp_col 146/23). Verifying.
+- 2026-12-01: N1 VERIFIED (std axioms). Committing.

@@ -63,3 +63,7 @@ Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/
 
 **For our verified pipeline:** importing Ren's 2-generator 3-relator group would give **100 vertices** with SC2 (no
 new theory), and ~52 with small cancellation. A Ren-import investigation is queued.
+
+- **Norm route, N1 done (Lean, 2026-12-01):** the σ-symmetric explicit CEP `symm_twist_mem_iff` (`NormRoute/SymCEP.lean`)
+  plus the certified words inside R = ⟨cd, dc⟩: `winHyp_col : WinHyp (hh hCol) 146 23` (6 words, so 12 J₀-words) and
+  `winHyp_klrN` (`NormRoute/Cert.lean`, merge-sort certificate). Next: N2 (the norm theorem), then N3 (Mat 60 / Mat 68).
