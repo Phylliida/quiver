@@ -232,3 +232,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: Ren repo: threePresentation Q 101 with Q from three_source (Higman-based); has IsUniversal.wordProblem_undecidable. Computing import cone + our Bridge interface.
 - 2026-11-30: three_packing needs Q:FP 2 84 Normalized+CentrallyClosed+Noncyclic; universal_conversion works for any P:FP 2 13 with Ab≅ℤ (hP unused). Measuring cones Seed vs StructuralObligations.
 - 2026-11-30: Ren import plan written (docs/size-reduction/REN.md); fetch.sh/README updated; wiki open problem updated. Committing.
+- 2026-11-30: user wants Higman embedding formalized anyway → full cone port approved. Checking for a standalone Higman statement; preparing port brief.
+- 2026-11-30: wrote docs/size-reduction/REN-PORT-BRIEF.md; Ren port queued at front (both agent slots busy).

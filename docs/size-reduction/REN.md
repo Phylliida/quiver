@@ -50,4 +50,8 @@ This is about 3× the KLR backport (30k lines incl. bridge and explicit seed), a
 of 3. The approach is the same as KLR: a downward backport into `lean/QuiverMutation/Ren/`, then the bridge.
 
 ## Status
-Queued; it needs an agent slot. Proposed position: front of the queue, ahead of the C-matrix dichotomy.
+- The user approved the full port, including the Higman embedding (wanted in its own right).
+- The repo states it standalone as `UniversalGroup.higman_embedding (R : RecursivePresentation (Fin n)) : ∃ a b,
+  ∃ P : FP a b, Nonempty (GroupEmbedding R.Group P.Group)`. Here `RecursivePresentation` has an `REPred` relator set.
+- **Agent brief ready:** `docs/size-reduction/REN-PORT-BRIEF.md`. It is queued at the front of the queue and starts
+  when an agent slot frees.
