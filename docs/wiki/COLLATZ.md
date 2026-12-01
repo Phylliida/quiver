@@ -35,6 +35,13 @@ to the 196-vertex family, and a digit-weighted stretch. Blueprint: `docs/collatz
 - **Time / space / universality.** Mutation distance tracks time, peak weight tracks space; bounded reachability is
   PSPACE-complete at fixed order; a universal complexity-preserving quiver; triple-control and five-coordinate
   self-cancelling blocks ([num] identities).
+- **Controllers:** five-coordinate (10m+2) and four-coordinate weighted (8 mutations per reflection) self-cancelling
+  controllers; identities [num] verified.
+- **Time-and-space compiler:** bounded-label decoders and central-extension lifting claim both time and memory
+  preserved. **410-vertex Collatz** construction (not instantiated). A memory lower bound via an alternating-quadruple
+  invariant and Bass–Serre trees.
+- **Toward a direct quiver computer:** an 11-vertex ReLU gate and a 5-vertex exponential capacity generator. Chaining
+  gates is blocked by the linear average channel (open).
 
 ## Not progress on Collatz itself
 

@@ -33,6 +33,17 @@ examples are [num] checked; scripts are in `docs/kernel-descent/`.
 | amplified register | 14 | repeated visible eigenvalue 49 + 20√6 | `register14_check.py` |
 | four-batch register | 16 | an **invisible relation** (𝒜ℬ)² = 1 visibly but not on the hidden space; visible image F₃ ×_ℤ F₃ | `register16_check.py` |
 | with data and marker rows | 24 | as above, as an ordinary quiver | `register16_check.py` |
+| invertible E, two data rows | 18 | the same register with no markers (two-row rigidity by the flag argument [paper]) | `register18_check.py` |
+| **five-batch selector quiver** | 23 | visible group is a fiber product over the nonabelian ℤ * C₂ = ⟨T, G \| G²⟩; selector stabilizer F₇; invisible history counters | `register23_check.py` |
 
 The open step toward small undecidable quivers is replacing ℤ in F₃ ×_ℤ F₃ by a group with undecidable word problem
 (OPEN-PROBLEMS.md).
+
+**Update (2026-11-30).** At 23 vertices the common quotient is already **nonabelian** (ℤ * C₂). The open step is
+now to make one selector's finite-state stabilizer graph encode *several independent* relators, ideally an
+undecidable presentation, without adding a batch per relator. Selector theorems [paper]:
+- a single hidden direction: all nonzero hidden selector restrictions are proportional to one spacelike covector;
+- saturated subgroup selection is impossible;
+- zero-mean markers can't record history;
+- the stabilizer of any rational hidden covector is computable (a Morse-lemma argument; also a complete finite
+  search).

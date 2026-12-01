@@ -19,6 +19,8 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 |---|---|
 | **x₀-isotropy conjecture** (would unlock stage 3, 4m + 2): bil(z_h, z_h) ≥ 0, with equality iff h ∈ C | numerically supported (37k words); `SELF-CANCEL.md` stage 3 |
 | synchronization: replace ℤ in the 16-vertex register's F₃ ×_ℤ F₃ by an undecidable quotient | the main route below 50 vertices |
+| **programmable selector**: make one selector's stabilizer graph encode several independent relators (target: an undecidable presentation) | 23-vertex version already gives the nonabelian ℤ * C₂ |
+| stage-3 re-audit of the flag argument | queued; if valid, 4m + 2 (KLR 242, Collatz 194) |
 | small cancellation formalized (Collatz 100, KLR 124) | in progress (`SmallCancel/`) |
 | an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |
 | a shorter KLR long relator (currently ~5·10²¹ letters) | would make `klrSource` printable |
@@ -30,6 +32,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | Lean: distance ≥ 8T(n) − 4, then an upper bound, the 196-vertex transfer, digit-weighted | in progress |
 | exact Θ(digit complexity) distance on one fixed verified family | prover claims at 206 vertices, conditional |
 | shortest mutation certificates; distance vs stopping time vs proof area | research questions |
+| composable quiver arithmetic: chain ReLU-type gates inside one fixed principal block | the linear average channel is the obstruction; idea: reconfigurable opposite-column pairs |
 
 ## Structure
 

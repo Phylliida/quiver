@@ -25,6 +25,9 @@ Explicit quivers, gadgets and words that do something interesting. Status tags a
 | universal 4-vertex lock | weight-4 4-cycle, attachments λ_f(1,−1,1,−1); k = (1,0,1,0) gives Σλ_f v_f = 0 | [paper] + [num] |
 | triple control | per block, control row (1,−2,1): every incomplete syllable is detected | [paper] |
 | **five-coordinate self-cancelling block** | u = (2,−3,−1,4,−2), v = (−6,−4,2,3,5): complete blocks leave b_fg unchanged and incomplete ones escape forever | [num] identities; [paper] architecture (10m+2) |
+| **four-coordinate weighted controller** | h = (1,3,2,4), u = (6,−2,6,−3), v = (1,3,−1,−2): weighted control (1,9,−2,−8) has no zero-sum subset; 8 mutations per reflection | [num] identities; [paper] architecture (34-vertex demo) |
+| ReLU mutation gate | 11 vertices; conditional counter addition d ↦ d + max(λ, 0) in 8 mutations | [paper] (the prover checked 126 cases, up to 10²⁰⁰) |
+| exponential capacity generator | 5 vertices (two pairs with weight 4 plus a frozen row): (M, N) ↦ (15M − 4N, 4M − N) | [paper] (follows from the linear pair-move rule) |
 
 ## Registers (store and compute)
 
@@ -39,6 +42,9 @@ Explicit quivers, gadgets and words that do something interesting. Status tags a
 | rank-4 P₃ | 12 | 3 expanding eigenvalues; negative expanding eigenvalues | [num] `rank4_spectral_check.py` |
 | amplified register | 14 | repeated visible eigenvalue | [num] `register14_check.py` |
 | **four-batch register** | 16 / 24 | deliberately invisible relations; independent left and right multiplication on 2×2 matrices | [num] `register16_check.py` |
+| invertible-E register with two data rows | 18 | the same computation with no markers (det E = 429981696); ABAB = identity, DABC = left multiplication by [[1,2],[2,5]] | [num] `register18_check.py` |
+| **selector quiver** (five batches + 2 data rows + 1 selector row) | 23 | four instruction words fix the selector and restore the principal block. Visible group: a fiber product over the **nonabelian** quotient ⟨T, G \| G² = 1⟩ ≅ ℤ * C₂ [paper]. Selector stabilizer F₇ (labelled) [paper] | [num] `register23_check.py` (det E₁₀, kernel vector (3,3,57,17,17), restoration, selector fixed) |
+| 19-vertex subgroup selector | 19 | exact selection of a subgroup by one signed hidden covector | [paper] |
 
 ## Undecidable and encoding quivers
 

@@ -35,7 +35,10 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | **fiber product can't be the whole restoring group** | at any rank; undecidability needs an invisible kernel | [paper] |
 | invisible-kernel dimension | a positive lift of the irreducible fiber-product action needs a faithful hidden part, giving 7 dimensions abstractly | [paper] |
 | rank 2 and rank 4 | rank-2 transports have ≤ 1 expanding eigenvalue (polygon invariant); two orthogonal rank-2 supports can't realize the quotient | [paper] |
-| stage-3 rigidity | the flag argument for two data rows fails for m > 4 (L^⊥/L has dimension m); the statement is open | coordinator audit (`SELF-CANCEL.md`) |
+| stage-3 rigidity | the stage-3 agent rejected the two-row flag argument for m > 4. The coordinator's re-reading suggests the flag argument *is* valid when the τ-eigenspaces are orthogonal and V is nondegenerate, so the remaining gap is whether the hypothesis gives hL ⊆ V. **Re-audit queued** | `SELF-CANCEL.md`, FLAT-DECIDABILITY (18-vertex section) |
+| rank-4 batch obstruction | at rank 4 with integral det-1 normals, at most 4 reflection normals (mod-2 types) | [paper] |
+| selector restrictions | single hidden direction; saturated selection impossible; zero-mean markers carry no history | [paper] |
+| linear average channel | in opposite-column architectures, averages evolve linearly and independently of differences, so nonlinear gates can't be chained by linear copying | [paper] (Collatz batch 13) |
 
 ## 4. Restoring-group resource laws
 
