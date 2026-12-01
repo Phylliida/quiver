@@ -1260,3 +1260,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Spawned A_Wild agent af5d99ef (validity/Inv export, every_run_of_yes') and A_Step agent aa367bab (jumpC computable step, val = jumpN, cost). Item 3 (cost wiring, decidePolyN) after both.
 - USER: comprehensive prover prompt for E2E bounds (Theorem X v2) with all proved facts. Gathering cap statements.
 - Rewrote PROVER-PROMPT-XBOUND.md as comprehensive v2 (all proved facts §3.1–3.10: E2E procedure+step bound, Theorem N, frames/transport/two-test, slice chambers+rotation+section positivity, Perron facts, frames-mod-shift bound, bounded heights, good grid, current caps with BnC formula, CAP/trace/dominance/root count); v1 in old/.
+- A_Wild agent DONE (d2b13dc1): every_run_of_yes' with RunsValid (jhyp, inv, cone). Verifying.
+- VERIFIED A_Wild: every_run_of_yes' and entry_cap std axioms, no sorry. Waiting on A_Step (jumpC); then item 3 cost wiring.
