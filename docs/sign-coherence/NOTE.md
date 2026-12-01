@@ -4,6 +4,49 @@
 (`KDesc.descent_theorem`) is proved in Lean. Please have Scott Neville / Amanda Burcroff check it before anything
 public.
 
+## UPDATE: counterexample to the mutable-part version (external prover, verified 2026-11-30)
+Source: `prover-prompt-esc-response.txt`, answering `PROVER-PROMPT-ESC.md`. Checks: `esc_counterexample_check.py`.
+
+**Construction.**
+- 16 mutable vertices (P, i, σ, ε) with P ∈ {L, R}, i ∈ {1, 2} and σ, ε = ±1.
+- Within a panel, b = εη·E_{iσ,jτ}, with E = [[0,H],[−H,0]] and H = [[8,4],[4,8]].
+- Across panels, b_{(L,i,σ,ε),(R,j,τ,η)} = στ·X_{ij} with X = 4I.
+- Frozen rows: a (equal to σ on the left panel, 0 on the right) and −a.
+- Sequence: ((L,1)(L,2)(R,1)(R,2))^∞, where each block letter mutates the 4 vertices of that block.
+
+**Mechanism.**
+- A block letter maps checkpoints to checkpoints, acting by X ↦ R_iX (left panel) or X ↦ XR_iᵀ (right panel), with
+  R₁ = [[−1,0],[4,1]] and R₂ = [[1,4],[0,−1]]. After N periods the coupling is X_N = 4Cᴺ(Cᵀ)ᴺ with C = R₂R₁, so
+  **the mutable part moves off to infinity**.
+- The frozen rows a and −a evolve linearly (the ε-pairs cancel the nonlinearity), so they are exact nonzero negatives at
+  every block endpoint.
+
+**Monotone on the mutable part (proof, which I checked).**
+1. (𝟏) is a strict source: corank 4, every budget 20 > 2, entries ≡ 0 (mod 4) and v odd, so there are no flat steps.
+2. The shortest word from the source is all-ascending (Tang-style normalization). Distinct decreases at a positive
+   state are nonadjacent, and reachable states stay positive (`KDesc.run_ge`, Lean).
+3. At a checkpoint, kernel vectors are constant on blocks and budgets are equal within a block. So the reverse word can
+   be gathered into whole block letters without changing its length.
+4. Hence a shortest word has the form X ↦ 4gh with g ∈ G = ⟨R₁, R₂⟩ and h ∈ Gᵀ. Since G ∩ Gᵀ = {I} (the forms
+   [[2,4],[4,2]] and its inverse, diagonal mod 4, and C^m ≠ −I since tr C = 14), we get g = Cᴺ and h = (Cᵀ)ᴺ.
+5. That needs ≥ 2N + 2N block letters, i.e. 16N mutations, which equals the length of the walk.
+
+**Numerical checks, all exact** (`esc_counterexample_check.py`):
+- all-ones in the kernel, budgets 20, entries ≡ 0 (mod 4), corank 4 at the source and at the 3-period checkpoint;
+- every block endpoint has the checkpoint form, with X evolving exactly as predicted (3 periods), and
+  X = 4C³(Cᵀ)³;
+- a and −a are exact nonzero negatives at every block endpoint;
+- every mutation is a strict ascent.
+
+**Bonus.**
+- The principal C-matrix has no zero entries from period 2 on, with min |entry| = 1.3·10⁸, then 3.1·10²¹, then
+  2.6·10³⁹.
+- So the example appears to meet even GN's Remark 2.4(3) condition ("all C-entries → ∞"), numerically.
+
+**Verdict.** (ESC) is false: reduced, balanced and monotone on the mutable part, rank 16. This also refutes GN Conj. 2.3
+and BN Conj. 7.2 in their mutable-part reading. Still open: the smallest rank of a counterexample (B–N's rank-3 theorem
+and GN's rank 2 are untouched), and a Lean formalization (our pair-extraction machinery is close).
+
 ## The conjecture (Gekhtman–Nakanishi, arXiv:1904.00971, Conjecture 2.3)
 Setup:
 - B is irreducible (N × N), and a ∈ ℤᴺ is a frozen row appended to B.

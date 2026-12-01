@@ -260,3 +260,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: upper bound VERIFIED (build OK, std axioms). Committing; resuming agent on 196 transfer.
 - 2026-11-30: SC agent: free-products milestone (embed_K_relW, 2564 lines). Verifying.
 - 2026-11-30: SC free-products VERIFIED (build OK, std axioms). Committing; go-ahead SC-M5.
+- 2026-11-30: user: prover found a counterexample for ESC (mutable-monotone): docs/sign-coherence/prover-prompt-esc-response.txt. Reading.
+- 2026-11-30: prover ESC counterexample: 16 mutable vertices, two panels L/R, X coupling, X -> R_i X / X R_i^T; monotone via strict source + block gathering + G∩G^T={I}. Verifying numerically.
+- 2026-11-30: ESC counterexample VERIFIED (numerics + logic); C-entries grow. NOTE/wiki updated. Committing.

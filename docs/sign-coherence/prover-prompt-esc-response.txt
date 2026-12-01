@@ -1,0 +1,96 @@
+**(C) Conjecture (ESC) is false.** The counterexample has 16 mutable vertices and two frozen rows. It uses two panels of mutable vertices: a block mutation in the left panel acts on a \(2\times2\) coupling matrix by left multiplication, and one in the right panel acts by right multiplication. The two actions allow us to certify distance in the mutable graph itself.
+
+### The quiver and the word
+
+Index the mutable vertices by
+\[
+ (P,i,\sigma,\epsilon),\qquad
+ P\in\{L,R\},\quad i\in\{1,2\},\quad \sigma,\epsilon\in\{+1,-1\}.
+\]
+Call the four vertices with fixed \(P,i\) a **block**, and the two with fixed \(P,i,\sigma\) a **site**.
+
+For sites within a panel use the order \(1+,1-,2+,2-\). Define
+\[
+ H=\begin{pmatrix}8&4\\4&8\end{pmatrix},
+ \qquad E=\begin{pmatrix}0&H\\-H&0\end{pmatrix}.
+\]
+The entries within either panel are
+\[
+ b_{(P,i,\sigma,\epsilon),(P,j,\tau,\eta)}
+   =\epsilon\eta\, E_{i\sigma,j\tau}.
+\]
+The entries from the left panel to the right one are
+\[
+ b_{(L,i,\sigma,\epsilon),(R,j,\tau,\eta)}=\sigma\tau X_{ij},
+ \qquad X=4I_2,
+\]
+and the reverse entries are given by skew symmetry.
+
+The frozen rows are \(a,-a\), where
+\[
+ a_{L,i,\sigma,\epsilon}=\sigma,\qquad a_{R,j,\tau,\eta}=0.
+\]
+The two blocks within each panel are completely joined to each other, and \(X\ne0\) joins the panels. Both frozen rows are nonzero, so the quiver is connected.
+
+A block letter means mutating its four vertices in the order
+\((\sigma,\epsilon)=(+,+),(+,-),(-,+),(-,-)\). Use the sequence
+\[
+ \bigl((L,1)\ (L,2)\ (R,1)\ (R,2)\bigr)^\infty .
+\]
+Each period contains every vertex exactly once. In particular the sequence is reduced and weakly balanced.
+
+### Action of a block letter
+
+We will call a mutable matrix of the displayed form a **checkpoint** also when \(X\) is any invertible integral \(2\times2\) matrix and the within-panel site matrices are \(E^P=D_P E D_P\), for diagonal sign matrices \(D_P\). The four vertices in each block are pairwise nonadjacent.
+
+Put
+\[
+ R_1=\begin{pmatrix}-1&0\\4&1\end{pmatrix},\qquad
+ R_2=\begin{pmatrix}1&4\\0&-1\end{pmatrix}.
+\]
+A block letter takes a checkpoint to a checkpoint, with coupling update
+\[
+ (L,i):\ X\longmapsto R_i X,\qquad
+ (R,i):\ X\longmapsto X R_i^{\mathsf T}.                       \tag{1}
+\]
+Here no permutation is performed.
+
+To verify this, write the mutation correction as \(h(x,y)=(|x|y+x|y|)/2\). Since the four selected vertices are nonadjacent, their corrections to an outside entry simply add. Within the active panel the two paths through a site's opposite \(\epsilon\)'s give simultaneously negated arguments to \(h\), so their corrections cancel. The incidences of the fired block reverse, which just changes the diagonal signs at its two sites in \(E^P\). Within the other panel the corrections cancel between \(\sigma=+\) and \(\sigma=-\), again because both arguments negate.
+
+For the mixed entries, consider a row on the active panel having values \(\sigma y_i\) independent of \(\epsilon\). Firing one site \(i\sigma\) adds \(|E^P_{i\sigma,j\tau}|\,\sigma y_i\) at each outside control of \(j\tau\), by \(h(x,b)+h(x,-b)=x|b|\). Thus firing both sites in block \(i\) negates \(y_i\) and adds \((8-4)y_i=4y_i\) to the other block value \(y_j\). The resulting pattern is still antisymmetric in the site sign and independent of the control sign. This is \(y\mapsto R_i y\) on columns. Applied to the rows of incidences from the opposite panel, it gives exactly (1). Invertibility of \(X\) persists.
+
+The same calculation describes the frozen rows. A row supported on the left with entries \(\sigma y_i\) there stays of that form. At a left block letter, its corrections on the right cancel between the two site signs, since both its entry at the fired control and that control's entry to the right change sign with \(\sigma\). Its left values evolve by \(R_i\). At a right block letter the row does not change, since its entries at the fired controls are zero. It follows that **at every block endpoint the frozen rows are nonzero and negatives of each other**. Some column therefore has opposite signs. This proves infinitely many failures of sign coherence.
+
+### Why a shortest mutable word must use whole blocks
+
+The following argument concerns only the mutable matrices. First note a kernel property of every checkpoint: **every kernel vector is constant on each four-vertex block**. In fact, subtract the kernel equations at the two \(\epsilon\)'s of each site in panel \(P\). The other panel drops out, and the within-site differences in \(P\) form a vector annihilated by \(E^P\). This matrix is invertible, so the differences vanish. With the two coordinates equal in each site, all within-panel contributions to the kernel equations vanish. The left-panel equations now say that \(X\) annihilates the column of differences between the \(+\) and \(-\) site values in the two right blocks. The right-panel equations give the analogous assertion using \(X^{\mathsf T}\). Both columns of differences vanish.
+
+For such a kernel vector the four budgets in any block are equal. In left block \(i\), for instance, the within-panel contribution is \(12\) times the coordinate on the other left block, and the cross contribution is the sum over \(j\) of \(2|X_{ij}|\) times the coordinate on right block \(j\). Neither depends on \(\sigma,\epsilon\). The right-panel computation is identical with transposed coupling. At the initial matrix the all-ones vector is in the kernel by the row patterns, and each budget is \(12+8=20\). It is a strict source.
+
+We give the shortest-word argument explicitly because the distance required is ungraded. Transport the ones vector along a shortest mutable word from the initial matrix to a chosen checkpoint on our walk. All matrix entries remain divisible by four, and the transported coordinates remain odd, so there are no flat directions. At a nonnegative state two distinct decreases cannot be adjacent: an edge of magnitude \(c\ge2\) between them would give \(S_k\ge c v_j\) and \(S_j\ge c v_k\), using the equal positive and negative sides of each kernel budget. The two strict decrease inequalities would then give both \(v_k>v_j\) and \(v_j>v_k\). Mutations at a zero entry commute on the matrix and the vector, and each keeps the other's step type.
+
+If the shortest word had a first decrease, the state just before it would be positive, reached by strict increases. The inverse of the preceding increase is a decrease at that state. Unless the letters coincide, the zero-entry rule commutes the first decrease one step earlier. Continuing through the increasing prefix, it must meet an equal letter and cancel, since there is no initial decrease. This contradicts shortest length even on matrices alone. Thus the reverse of the shortest word consists entirely of strict decreases through positive states.
+
+At the checkpoint, let \(k\) be the first reverse letter. All four controls in its block are decreases, by the kernel property and equality of budgets. They are nonadjacent. After firing \(k\), any as-yet-unfired companion \(j\) remains a decrease. Until \(j\) occurs, every scheduled reverse letter is another decrease and hence has zero incidence to \(j\), preserving its decrease. The letter \(j\) must occur, since otherwise it is still a decrease at the original strict source. We can commute its first occurrence back to the fired part of the block. The interchanged steps retain their types and the coordinate values reached by the decreases stay positive. Repeating this gathers all four letters at the front of the reverse word.
+
+After these four mutations we are again at a checkpoint by (1), and the remaining reverse word still consists of strict decreases ending at the original source. Iterating exhausts the word. Consequently a shortest mutable word to any checkpoint on our walk can be rearranged, **without changing length**, into complete block letters.
+
+### Distance at the period endpoints
+
+Let \(G=\langle R_1,R_2\rangle\), \(G^{\mathsf T}=\{g^{\mathsf T}:g\in G\}\), and \(C=R_2R_1\). We need the elementary fact
+\[
+ G\cap G^{\mathsf T}=\{I\}.
+\]
+Indeed \(G\) preserves \(\begin{pmatrix}2&4\\4&2\end{pmatrix}\) by direct multiplication. Its transpose group preserves the inverse form, proportional to \(\begin{pmatrix}2&-4\\-4&2\end{pmatrix}\). An element of both preserves the sum of the two displayed forms and hence is integral orthogonal. It is diagonal modulo four, as are the generators of \(G\), so it must actually be diagonal with entries \(\pm1\). Preservation of the nonzero off-diagonal form entry leaves just \(I,-I\). But \(R_1,R_2\) are involutions of determinant \(-1\), so any determinant-one word, after equal-letter cancellations, is a power of \(C\). The matrix \(C\) has determinant one and trace \(14\), so no power is \(-I\). This proves the fact. The same alternating-word calculation shows that representing \(C^N\) takes at least \(2N\) generators for \(N\ge1\), since \(C\) has infinite order.
+
+After \(N\) periods our coupling is
+\[
+ X_N=4 C^N(C^{\mathsf T})^N .
+\]
+By the shortest-word argument, any shortest path to that labelled mutable matrix can use block letters. Its coupling therefore has the form \(4g h\) with \(g\in G\) supplied by the left letters and \(h\in G^{\mathsf T}\) by the right letters. Equality to \(X_N\) puts
+\[
+ C^{-N}g=(C^{\mathsf T})^N h^{-1}\ \in\ G\cap G^{\mathsf T}.
+\]
+Hence \(g=C^N\) and \(h=(C^{\mathsf T})^N\). This costs at least \(2N\) left block letters and \(2N\) right block letters, each of length four. The mutable distance is therefore at least \(16N\), exactly the length used by our sequence.
+
+Every prefix is shortest as well: a shortcut to any prefix could be followed by the remaining letters to a period endpoint, contradicting that endpoint distance. This proves monotonicity on the labelled **mutable-part** graph and completes the counterexample.

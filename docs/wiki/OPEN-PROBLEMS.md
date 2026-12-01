@@ -12,8 +12,8 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | C-matrix dichotomy: which half fails for the 244-vertex B₀ (seed membership vs C-matrix growth)? | queued for Lean as the dichotomy itself |
 | linear-in-X descent for mutation-acyclicity in every rank and type (would cut the exponent 272) | `docs/RESULTS.md`, `docs/adjacent-descent/` prompts |
 | mutation equivalence in polynomial time when one side is mutation-acyclic (labelled), or via GI (unlabelled) | RESULTS |
-| asymptotic sign coherence with GN's "all C-entries → ∞" hypothesis (Remark 2.4(3)) | our counterexample to Conj. 2.3 (`SIGN-COHERENCE.md`) keeps zero C-entries |
-| Lean: formalize ¬(GN Conjecture 2.3) via the C₄ counterexample | elementary on top of `KDesc.descent_theorem` |
+| smallest rank of a counterexample to (mutable-part) eventual sign coherence | the 16-vertex example is known; rank 3 abundant is true (B–N); ranks 4–15 open. Also: prove that the example's C-entries all → ∞ (GN Remark 2.4(3)) |
+| Lean: formalize the 16-vertex (ESC) counterexample | Theorem A / `run_ge` plus block gathering (close to our pair extraction) and G ∩ Gᵀ = {I} |
 
 ## Size of undecidable quivers
 
