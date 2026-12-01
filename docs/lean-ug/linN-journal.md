@@ -55,3 +55,6 @@
 * Count.lean (overlap_telescope, good_sum, n^5/n^6 totals) committed. Imports appended to QuiverMutation.lean,
   33 #print axioms lines appended to Tests/Axioms5.lean. Full library build OK; check_axioms.sh: 558 reports, 0
   problems; check_closure --strict clean on all final LinN modules. Blueprint status + assembly checklist written.
+* Coordinator asked for the full assembly (state-level batched strategy -> linN_main, n^5). Context is long, so
+  per the coordinator's fallback I wrote an exact handoff (blueprint "Assembly: exact status and next steps",
+  steps A-G with the Lin28 declarations to reuse) and stopped. Assembly steps A-G not started.

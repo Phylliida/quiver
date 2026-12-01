@@ -138,20 +138,75 @@ abstract lemmas (§5–§7) take, as named hypotheses bundled in a structure (`S
   by `≥ 4` (the paper: `> 4`).
 * No mathematical gap found in the formalized lemmas.
 
-### Assembly checklist (what remains for an unconditional Theorem N, n⁵ form)
-1. **State-level batched strategy**: replace `Lin28.LStep`'s `select`/`macroFire` by the batched round / batch
-   firing / finite-component firing / affine block steps (keep `blocked`, `within`, bins, epochs). Reuse
-   `Lin28.progress`, `halt_pi`, `exists_halt`, `frozen`.
-2. **Projection to `BStep`**: during a fold of `y` over `S = low y` (fixed in an epoch), the pairings of `y` with `S`
-   and its height form a `BRun` (as `Lin28.krun_of_firings`, `AccelReduceProof.step_of_fire`). Then `phase_cost_six`
-   bounds each phase, and `fairness`/`fired_inv` give `SegHyp.fair`/`pat_fired`.
-3. **Groups and segments** (n⁵ §3–§5): reference times, failure events, anchors; `g ≤ 2n²(X+1)`, overlap `≤ n`,
-   `log₂ M_G = 1 + d_G + 2λ_G` via `causal_chain_N` at `t_G`, segment count `s ≤ 4n²(X+1)`; sums by
-   `overlap_telescope`.
-4. **`CausalHypN` from the strategy**: refine `Lin28.step_partner` (partner not taller except at compressions) and
-   use `compression_height` for `comp_drop`.
-5. **`SegHyp` per segment**: `self_fire`/`other`/`nbr` from the step facts (pivots obtuse to certified roots),
-   `anchor` from `M_G`.
-6. **Tail inequality for Lemma 7.1**: `UK_end_le` at each good reset plus `future_budget` along the group interval
-   (discount `Q_ℓ` with `UK_sign_reversal_wired`, `UK_compression_*`).
-7. **Totals**: `good_sum`, `cert_count`, `reset_total_n5`, `macro_total_n5`.
+### Assembly: exact status and next steps (handoff, 2026-11-30)
+
+**Status:** steps A–G below are **not started**. Nothing of the state-level assembly exists. All the abstract
+pieces it needs are done (table above). Target (coordinator): `linN_main` with the same shape as
+`Lin28.lin28_main` (Final.lean:1410), i.e.
+
+```
+theorem linN_main (hs : Setting B φ w0 hmin) (hn : 1 ≤ n) (Γ₀ : St B φ) {H0 : ℝ} (hH0 : ∀ k, ev φ (Γ₀.1 k) ≤ H0) :
+    ∃ (T : ℕ) (g : ℕ → CfgN B φ), g 0 = initN Γ₀ ∧ RunN hmin g T ∧ (∀ c', ¬ LStepN hmin (g T) c') ∧
+      (∃ π : Equiv.Perm (Fin n), ∀ i, (g T).st.1 i = w0 *ᵥ simple (π i)) ∧
+      ((((range T).filter fun t => CountedN hmin (g t) (g (t + 1))).card : ℕ) : ℝ) ≤
+        3 * 10 ^ 7 * (n : ℝ) ^ 5 * (Real.logb 2 (H0 / hmin) + 1)
+```
+plus a `linN_main_simple` wrapper as `lin28_main_simple` (Final.lean:1426). `CountedN` = batch firings,
+finite-component firings, `affStart` (one per affine block), `blocked`, `within` — every primitive step except
+rounds (no state change) and `affCont` (inside an affine macro-firing), matching `LinN.IsMacro`.
+
+**A. `LinN/StrategyN.lean` — the batched strategy on Accel states.**
+* `CfgN B φ`: `st : St B φ`, `cur : Option (Fin n)`, `I B : Finset (Fin n)`, `rst : Bool`, `aff : Option (Finset (Fin n))`.
+* Reuse unchanged from `Lin28/Strategy.lean`: `pr`, `lg`, `bin`, `Bad`, `WBad`, `Clean`, `FoldRoot`, `Blocked`,
+  `low`, `PSDsel` (PSD test on `gram Γ (low y)`), `fireV`, `moveV`, `Setting`, `FireStep`, `MoveStep`,
+  `blocked_move`, `fire_of_noblock`, `fire_ht_le`, `fire_ht_lt`, `move_ht_le`, `move_binsum_lt`, `clean_obtuse`,
+  the bin lemmas (`lt_of_floor_lt`, `half_lt_of_floor_le`, `floor_sum_lt`, …), `binsum`, `binsum_le`.
+* `LStepN` constructors: `blocked`, `within` (as in `LStep`, clearing `cur/I/B/aff`), and the fold steps of `y`
+  (`FoldRoot y`, no blocked pair), each the image of a `LinN.BStep` constructor on the nodes `S = low y`
+  (subtype), `A = gram Γ S`, `p σ = pr Γ y σ`, `h = ev φ (Γ.1 y)`, `hα σ = ev φ (Γ.1 σ)`: `round` (state
+  unchanged; `B := posSet`, `I := I ∪ J` or reset flag), `batch`, `fold`, `affStart`, `affCont`. A fold step that
+  lowers a bin clears `cur/I/B/aff` (as `selNext`/`macNext`); a step for a new root (`cur ≠ some y`) starts from
+  `I = B = ∅`.
+* Prove `step_shapeN` (every non-round step is a `FireStep` of a fold root at a lower position, or a `MoveStep`;
+  rounds keep `st`). Then port `step_ht_le`, `step_bin_le`, `step_partner`, `noncalm_binsum`, `noncalm_card`,
+  `frozen`, `never_return`, `fresh_sep` (their Lin28 proofs only use `step_shape`, plus the control facts).
+* Termination/halting: port `progress` (Strategy.lean:520), `halt_pi` (:631), `exists_halt` (:646). Rounds keep
+  `meas` but are followed by a batch firing (the batch is nonempty: not a T-position), so use the measure
+  `2·meas + [B = ∅]` or prove "no two consecutive rounds".
+
+**B. Projection (`LinN/ProjectN.lean`).** In a calm window where `y` is the fold root, `S = low y` is frozen
+(`frozen`), so the images form a `LinN.BRun` (model: `Lin28.krun_of_firings`, Final.lean:415;
+`AccelReduceProof.step_of_fire`). Deduce: `Good` along the run; `phase_cost_six` per phase; `fairness`,
+`fired_inv` (pattern members fired). The pattern of a completed reset: `pattern_lemma` on `I ∪ J` (adapt
+`Lin28.reset_pattern`/`pattAt`/`charged_props`, Final.lean:296–386).
+
+**C. Epochs and phases.** `E ≤ nX + 1` (`noncalm_card` + `binsum_le`); `blocked`/`within` steps are not calm
+(`move_binsum_lt`), so `≤ E` of them; at most `n` fold calls per epoch (`never_return`/`fresh_sep` analogue), so
+`N_phase ≤ N_reset + nE`; `phase_cost_six` gives `N_counted ≤ 6n² N_phase + E` (`macro_total_n5` input).
+
+**D. `CausalHypN` from the strategy.** `Pos = (0 < pr)`, `Comp t` = step `t` is a compression (the `α = 2`,
+`h(y) < 2h(x)` branch of `macroNew`). Partner: fire pivots are shorter (`FireStep`: `p·h(σ) < h(y)`, `p ≥ 1`); a
+sign reversal or `p = 1` move changes only the taller root (partner shorter); a compression changes both, the
+shorter one with the taller partner (`< 2h`). `comp_drop` from `Lin28.compression_height` (LocalHeights).
+Apply `causal_chain_N` from `t_G` (n⁵ Lemma 4.2).
+
+**E. Groups (n⁵ §3–§5, `LinN/GroupsN.lean`).** Per tracked `ℓ` and completed reset `R` (pattern `K_R`): failure
+event `f_R` (first change of a member of `K_R` or bin crossing); reference time `t_G` = end of the last completed
+reset of `ℓ` before `f_R` (terminal group otherwise); anchor `i_R`. Prove: `≤ E + 1` groups per `ℓ` (a valid
+witness cannot fail between two completed resets of one fold call: `frozen`); overlap `≤ n` (distinct first
+anchors); `log₂ M_G = 1 + d_G + 2λ_G`; sums by `LinN.overlap_telescope`; segments (split at sign reversals /
+compressions of `ℓ`) `s ≤ 4n²(X+1)`. Instantiate `LinN.SegHyp` per segment: `self_fire`/`other`/`nbr` from the
+step facts (lower set obtuse, `clean_obtuse`; within-bin pivots folded), `anchor` from `M_G`
+(`h(y)` drops by `amp·h(anchor)` per anchor firing), BFS data from `Lin28.exists_conn_witness`/`ConnData`
+(Strategy.lean:842–892). Then `cert_count`: `≤ 20n` bad resets per segment.
+
+**F. Budget.** Per good reset `R ∈ G` charged to `j` (max `T_j`): `UK_end_le` on the `KRun` of its phase,
+discount `Q_ℓ` (`×2` at sign reversals: `UK_sign_reversal_wired`; `×h_old/h_new` at compressions:
+`UK_compression_short_wired`/`UK_compression_tall` with `k+1 ≤ h(y)/h(b)` from `compression_height`), positive
+steps via `UK_step`, telescoped by `future_budget`: `Σ_{r>k} u_r ≤ 9240 u_k`. `geometric_count'` gives
+`m ≤ 300000(1 + log₂ M_G + q_G)`; `Σ log₂ Q_ℓ ≤ E + nX` (`overlap_telescope`).
+
+**G. Final.** `good_sum`, `reset_total_n5`, `macro_total_n5`, then `linN_main` from `exists_haltN`, `halt_piN`.
+
+Size estimate: Lin28's global layer is ~3300 lines; this assembly needs a comparable strategy/termination layer
+(A, C) plus groups and wiring (B, D–F), so roughly 4000–6000 lines.
