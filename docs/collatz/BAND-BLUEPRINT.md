@@ -202,6 +202,89 @@ Corollaries: `8 T(n) − 4 ≤ …` (`Δ ≥ δ`), and with B2's `lam3_ge`, `d =
 
 ---
 
+## 8a. Interface for the diagram-free half (DIST; coordinator split of 2026-12-01)
+
+DIST proves the items below and the diagram half targets them. All of them are in namespace `Collatz.Tern`, with
+`open WordProblem Multiplicative Collatz`. Names and signatures are fixed; arguments may be added only if the
+diagram half asks.
+
+### (I) `|b_n|_H ≥ 2δ(n) + 1` on the ternary tower — `Collatz/Tern/Britton.lean`
+
+This is the D3 graded-Britton argument (`Collatz/BrittonCount.lean`, `GradedHNN.lean`, which are generic) instantiated
+at `tern3Tower`. The radius sets are level-0 extended balls; extended distance is compared with `cdist` by the
+first-integer projection.
+
+```lean
+noncomputable def hgen3 : Fin 3 → tern3Tower.P := ![tern3Tower.emb (bx 1), tL3, sL3]   -- b₁, t, s
+noncomputable def heval3 (w : List (Fin 3 × Bool)) : tern3Tower.P :=
+  (w.map fun p => if p.2 then hgen3 p.1 else (hgen3 p.1)⁻¹).prod
+noncomputable def hlen3 (k : tern3Tower.P) : ℕ          -- least length of a heval3-word for k; 0 off tGen3
+theorem heval3_length_ge {n : ℤ} {w : List (Fin 3 × Bool)} (hw : heval3 w = tern3Tower.emb (bx n)) :
+    2 * cdist n + 1 ≤ w.length
+theorem hlen3_bx_ge {n : ℤ} (hn : n ∈ compOne) : 2 * cdist n + 1 ≤ hlen3 (tern3Tower.emb (bx n))
+theorem hlen3_gen_mul_bound (p : Fin 3 × Bool) (k : tern3Tower.P) :
+    hlen3 ((if p.2 then hgen3 p.1 else (hgen3 p.1)⁻¹) * k) ≤ hlen3 k + 1 ∧
+      hlen3 k ≤ hlen3 ((if p.2 then hgen3 p.1 else (hgen3 p.1)⁻¹) * k) + 1
+```
+
+The file also contains the unweighted extended ball `EWithin` and `cdist_le_ext` (an extended walk of length `ℓ`
+from the integer `n` gives `cdist n ≤ ℓ`).
+
+### (II) c-uses `≥ 2δ(n) + 1`, diagram-free — `Collatz/Tern/CUses.lean`
+
+The proof uses an affine action of `F(a,b,t,s,c,p)` on `ℤ^{tern3Tower.P}`: `a, b, t, s, p` act by left translation and
+`c` by translation by `hlen3`. The carry, the `t,s`-relators and `[p,t]`, `[p,s]` act trivially; a `c`-relator is a
+translation bounded by `1`; and `[c, b_n]` translates the coordinate `b_n` by `hlen3 b_n`.
+
+```lean
+def cRels3 : List (Word 6) :=
+  [liftW (commC [(gt, true)]), liftW (commC [(gs, true)]), liftW (commC (bnWord 1))]  -- [c,t], [c,s], [c,b₁]
+def isCRel (r : Word 6) : Bool := decide (r ∈ cRels3)
+theorem isCRel_charged {r : Word 6} (h : isCRel r = true) : charged r = true
+theorem c_uses_ge (n : ℕ) (hn : ∃ k, collatz^[k] n = 1) (D : List (Word 6 × Word 6 × Bool))
+    (hD : ∀ q ∈ D, q.2.1 ∈ ternRels) (hv : Tang.dval D = FreeGroup.mk (ternWord n)) :
+    2 * cdist n + 1 ≤ D.countP (fun q => isCRel q.2.1)
+```
+
+So `band_lower` reduces to the `t,s`-count: `2 * DeltaW n ≤ D.countP (fun q => charged q.2.1 && !isCRel q.2.1)`.
+
+### (III) The `K`-structure — `Collatz/Tern/KStruct.lean`
+
+Everything here is in the model `B3 = FreeGroup Γ ⋊ Γ ≅ BS(1,3) ∗ ⟨b⟩` (`Collatz/Tern/Base.lean`). A word over
+`a, b, p` maps there by `evalW`, and `ternHom` followed by projection carries `G_tern`-equalities of base words.
+
+```lean
+-- K = ker(B3 → Γ) is inl (FreeGroup Γ): free on the letters b_γ = bb3 γ
+def K3 : Subgroup B3 := SemidirectProduct.rightHom.ker
+theorem mem_K3_iff (x : B3) : x ∈ K3 ↔ x.right = 1
+theorem mem_K3_iff' (x : B3) : x ∈ K3 ↔ ∃ f : FreeGroup Γ, x = SemidirectProduct.inl f
+-- reduced forms: letters of a product come from the factors (signs kept)
+theorem mem_toWord_mul {x y : FreeGroup Γ} {q : Γ × Bool} (h : q ∈ (x * y).toWord) :
+    q ∈ x.toWord ∨ q ∈ y.toWord
+theorem mem_toWord_prod (l : List (FreeGroup Γ)) {q : Γ × Bool} (h : q ∈ l.prod.toWord) :
+    ∃ x ∈ l, q ∈ x.toWord
+-- the associated subgroups act on K-letters by the index maps eaff (p-exponent preserved: eaff_right;
+-- on level 0, x ↦ M x + c: eaff_inl); reduced-letter descent through θ3:
+theorem toWord_map_of_injective {e : Γ → Γ} (he : Function.Injective e) (f : FreeGroup Γ) :
+    (FreeGroup.map e f).toWord = f.toWord.map (fun q => (e q.1, q.2))
+theorem mem_toWord_θ3 {M : ℤ} (c : ℤ) (hM : M ≠ 0) (g : B3) (γ : Γ) (s : Bool) :
+    (γ, s) ∈ (θ3 M c g).left.toWord ↔ ∃ δ, eaff M c δ = γ ∧ (δ, s) ∈ g.left.toWord
+-- corridor sides: words in the generators (a^M, p, b_c) of the associated subgroup θ3 M c (B3);
+-- (M, c) = (1,0), (2,0) for t and (2,1), (6,4) for s
+noncomputable def sideGen (M c : ℤ) : Fin 3 → B3 := ![A3 ^ M, P3, bb3 (cΓ c)]
+theorem sideGen_eq (M c : ℤ) (j : Fin 3) : sideGen M c j = θ3 M c (![A3, P3, b3] j)
+-- the cost bound: placing the level-0 letter b_{Mk+c} and returning to K costs ≥ 2 λ(k) + 1
+theorem side_cost_ge {M : ℤ} (c : ℤ) (hM : M ≠ 0) (w : List (Fin 3 × Bool)) (k : ℤ) (s : Bool)
+    (hK : (evalW (sideGen M c) w).right = 1)
+    (hb : (SemidirectProduct.inl (ofAdd (((M * k + c : ℤ)) : Z3)), s) ∈ (evalW (sideGen M c) w).left.toWord) :
+    2 * lam3 k + 1 ≤ w.length
+```
+
+For the integer edge `m → C(m)`, the weight `wtI m = 2 lam3 (m/2) + 1` used in `deltaW_le_ext` is exactly the bound
+of `side_cost_ge`: take `k = m/2`, with `(M, c) = (1,0)/(2,0)` for even `m` and `(2,1)/(6,4)` for odd `m`.
+
+---
+
 ## 8. The band theorem `band_lower` (small-cancellation agent): plan, estimate, risks
 
 Target: `Collatz.Tern.band_lower` exactly as in §1. Notation: `B = BS(1,3)`, `A' = B * ⟨b⟩`, `G₁` = the `c`-free
