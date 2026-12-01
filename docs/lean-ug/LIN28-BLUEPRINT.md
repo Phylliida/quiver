@@ -26,8 +26,8 @@ Namespace: `QuiverMutation.Lin28`. Journals: `docs/lean-ug/lin28-journal.md` (lo
 | `P_K(y) = ⟨y, z_K⟩` | `UGCharge.L K v p` (`p` = pairings of `y` with the nodes) | `L_fire_ge`, `L_fire_ge_add`: monotone, gain `≥` amplitude |
 | `Π_φ`, obtuse state | `AccelRun.halts_at_pi` (obtuse ⇒ `Π_φ`) | |
 | bins `⌊log₂(h/h_min)⌋`, `L(t)` | none | new, global layer |
-| **dominance lemma** (V12 §6.18: `y ≥ μ_p x` in target coordinates) | **not in Lean** | input (I2) below |
-| **Lemma PE(i)** (V12 §6.10) | **not in Lean** | input (I1) below |
+| **dominance lemma** (V12 §6.18: `y ≥ μ_p x` in target coordinates) | **not in Lean** | input (I1) below |
+| **Lemma PE(i)** (V12 §6.10) | **not in Lean** | input (I2) below |
 | **dihedral rescaled limit** (log 28 §5.2) | **not in Lean** | input (I3) below |
 
 ### Framework mismatches (noted, none fatal)
@@ -41,21 +41,19 @@ Namespace: `QuiverMutation.Lin28`. Journals: `docs/lean-ug/lin28-journal.md` (lo
   `h(σ_i) ≤ h(y)` are `λ`-negative, so the statement as written does not apply. The conclusion
   `h(s_ρ z_K) > 0` still holds by the imaginary-cone form of the same theory: `K` is a simple system of `W_K`
   (Dyer), `z_K` is `W_K`-antidominant, so `s_ρ z_K` lies in the imaginary cone, where `h > 0` (V12 §1). This is a
-  citation mismatch, not a gap; it is input (I1).
+  citation mismatch, not a gap; it is input (I2).
 * **Within-bin pairings.** Two roots in one bin have pairing `1` or `2` (pairing `≥ 3` gives
   `h(y) ≥ μ_3 h(x) > 2h(x)` by dominance). Local lemma `same_bin_pairing_le_two`.
 
-### Inputs not in Lean (stated as hypotheses of the local lemmas; to be discharged or kept as named inputs)
-* **(I1) PE bound.** For a pattern `K` (obtuse, witness `v`) and every target-positive real root `ρ`:
-  `⟨ρ, z_K⟩ · h(ρ) < h(z_K)`. In particular, if `h(y) ≥ max_K h(σ_i)` then `P_K(y) < Σ_K v_i ≤ 2310`, so
-  `P_K(y) ≤ 2309` (integers).
-* **(I2) Dominance.** For target-positive independent roots `x, y` with `h(x) < h(y)` and `p = ⟨x,y⟩ ≥ 2`:
-  `y ≥ μ_p x` coordinatewise in `Π_φ`; used through heights: `μ_p h(x) ≤ h(y)`, and `y − μ_p x` has nonnegative
-  target coordinates.
-* **(I3) Imaginary direction.** With `(I1)`: for such `u, v` (`h(v) > h(u)`, `q = ⟨u,v⟩ ≥ 2`),
-  `⟨v − μ_q u, z_K⟩ ≤ 0`. The local layer proves the real-analysis step (`limit_pairing_nonpos`: a sequence of
-  target-positive roots `ρ_m` with `ρ_m/B_m → d`, `B_m → ∞`, `h(ρ_m) > 0` and the PE bound gives `⟨d, z_K⟩ ≤ 0`);
-  the existence of the dihedral sequence is part of (I2)'s proof.
+### Inputs not in Lean (stated as hypotheses of the local lemmas; labels as used by the coordinator)
+* **(I1) Dominance.** For target-positive independent roots `x, y` with `h(x) < h(y)` and `p = ⟨x,y⟩ ≥ 2`:
+  `y ≥ μ_p x` coordinatewise in `Π_φ`; used through heights: `μ_p h(x) ≤ h(y)`.
+* **(I2) PE bound (imaginary-cone form).** For a pattern `K` (obtuse, witness `v`) and every target-positive real
+  root `ρ`: `h(s_ρ z_K) > 0`, i.e. `⟨ρ, z_K⟩ · h(ρ) < h(z_K)`. In particular, if `h(y) ≥ max_K h(σ_i)` then
+  `P_K(y) < Σ_K v_i ≤ 2310`, so `P_K(y) ≤ 2309` (integers).
+* **(I3) Imaginary direction.** With (I2): for `u, v` as in (I1) (`h(v) > h(u)`, `q = ⟨u,v⟩ ≥ 2`),
+  `⟨v − μ_q u, z_K⟩ ≤ 0`. The local layer proves the analytic step (`limit_pairing_nonpos`); the dihedral
+  sequence of positive roots `ρ_m` with `ρ_m/B_m → v − μ_q u` is part of (I1)'s proof.
 
 ## 1. Local layer (`Lin28/Local*.lean`) — the interface
 
@@ -78,10 +76,11 @@ Interface statements (names final unless noted; `[§]` = log 28 section):
    amplitude `a` gives `PK K v p + a ≤ PK K v p'`. Consequently `FK` is nonincreasing along `KStep` runs
    (`FK_mono`).
 2. **[§3] `reset_contraction`** (deficit contraction per completed reset):
-   `1 ≤ T → P_s + T ≤ P_e → −231 * T ≤ P_e → P_e < 2310 → FK P_s − FK P_e ≥ 1/7200`.
+   `1 ≤ T → P_s + T ≤ P_e → −2310 * T ≤ P_e → P_e < 2310 → 1/7200 ≤ FK P_s − FK P_e` (the coarser `−2310 T`
+   suffices: factor `1 + 1/9240`).
    **`phase_reset_contraction`**: for a `KStep` run on `[s, e)` in which every node of `K` fires, with `T` the total
    amplitude of firings at `K`, the three run hypotheses hold (`P_e ≥ −Σ_K v_i a_i^{last} ≥ −231 T`), so with
-   the PE bound `P_e < 2310` (from (I1)) the contraction follows.
+   the PE bound `P_e < 2310` (from (I2)) the contraction follows.
 3. **[§4] `amp_le_neighbors`**: in a `KStep` run, a firing at `i` (amplitude `a`) at time `t`, a neighbour `j`
    (`G j i ≤ −1`), the last firing at `j` before `t` (amplitude `b₋`) and the first after `t` (amplitude `b₊`):
    `a ≤ b₋ + b₊`.
@@ -104,6 +103,18 @@ Interface statements (names final unless noted; `[§]` = log 28 section):
    **`FK_compression_tall`**: `P_K(x) ≤ 0` (the pivot is obtuse to `K`), `0 ≤ k`, `(k+1) ≤ h(y)/h(b)` ⇒
    `FK ((k+1) P_K y − (k+2) P_K x) − FK (P_K y) ≤ log₂ (h(y)/h(b))` (via `defK_b ≤ (k+1)·defK_y`).
 7. **[§5.2] `limit_pairing_nonpos`** (analytic step of the imaginary-direction comparison), as described in (I3).
+
+### Status (2026-11-30): implemented and committed
+* `Lin28/Local.lean`: `PatOK`, `PK`, `defK`, `FK`, `KRun` (fields `pos`, `fireK`, `out`), `ampK`, `PK_step`,
+  `PK_run`, `pair_fire_self`, `pair_step_ge`, `pair_mono`, `pair_ge_last`, `reset_contraction`,
+  `phase_reset_contraction` (hyps: `PatOK`, `KRun` on `[s,e)`, every node of `K` fires, `K` nonempty,
+  `PK (p e) < 2310`), `amp_le_neighbors`, `PropData` (phases `b`, distance `d`, neighbours `nb`, bound `C` at `i*`),
+  `amplitude_propagation`, `defK_after_central`, `FK_after_central` (`R ≤ 9`, `1 ≤ C`).
+* `Lin28/LocalHeights.lean`: `muP`, `sign_reversal_height`, `same_bin_pairing`, `within_bin_halving`,
+  `compression_height` (returns `0 ≤ h(a)`, `0 < h(b)`, `4h(a)h(b) < h(x)h(y)`, `1 ≤ k`, `(k+1)h(b) ≤ h(y)`),
+  `limit_pairing_nonpos`, `FK_anti`, `FK_sign_reversal` (`1 ≤ μ`, `P ≤ μ P'`), `FK_compression_short`,
+  `FK_compression_tall` (`P_K(x) ≤ 0`, `k + 1 ≤ ratio`).
+* The global layer must supply `PropData` from connectivity of `K` (a BFS distance function to `i*`).
 
 ## 2. Global layer (other agent) — what it consumes and must build
 
