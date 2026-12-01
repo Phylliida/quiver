@@ -80,3 +80,4 @@
 * Library root `QuiverMutation` builds with the new imports (`lake build QuiverMutation` reports a failure only in
   the untracked, unimported `SmallCancel/Certificate.lean` of another agent, picked up by the lib glob).
   `check_axioms.sh 5`: 196 reports, 0 problems. Blueprint assembly section updated (E–G done). Committing.
+* Full `check_axioms.sh`: 594 reports, 0 problems. Agent E–G done; final report sent.
