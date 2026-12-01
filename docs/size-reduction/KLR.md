@@ -228,3 +228,17 @@ recommended, given the MIT licence.
 
 ## Decision (2026-11-30)
 User chose **backport + explicit seed** (plan a2 followed by b). Queued for the next free agent slot.
+
+## Status (2026-11-30)
+- **A1** (backport) and **A2** (`klr_undecidable_quiver : ∃ B₀ : Mat 244, …`) are verified and committed.
+- **B (explicit seed), verified.** `KLR/Explicit/` has 5 files and 724 lines. `klrRels : List (Word 3)` (9 relators)
+  with `klrRels_undecidable`, and `klrSource : Mat 244` with `klrSource_undecidable : IsSkew klrSource ∧ ¬ ComputablePred
+  (MutEquiv klrSource ·)`. Standard axioms only; the definitions are computable, and choice occurs only in proof
+  arguments.
+  - The seed is our universal program `Exec.univCodeE`.
+  - The choice-based code, support, alphabet and rule set are replaced by explicit lists, with equality proofs.
+- **Relator sizes** (corrects the earlier 10⁹–10¹¹ guess).
+  - Seven fixed relators: 7, 77, 12, 343, 343, 8, 30.
+  - The long relator has 106 + (869n + 3289)·t letters, where n ≈ 6.6·10⁸ is the alphabet and t = 2³³. That is about
+    5·10²¹ letters, plausibly in the range 5·10²⁰–5·10²¹.
+  - So `klrSource` is explicitly defined, but its entries run to roughly 10²¹ bits: not printable.

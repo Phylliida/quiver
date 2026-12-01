@@ -171,3 +171,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: more results in logs; checking.
 - 2026-11-30: reviewed ig3 6186–7206 (rank-4: free hyperplane stabilizers, support separation, label trees, connected minimum 11, free centralizers); 11-vertex register verified (register11_check.py); prompt F12 +1 bullet.
 - 2026-11-30: distance18 BFS: shortest reflection words 4,8,8 for (1,1),(1,2),(2,1) = 4mn (group-side lower bound confirmed for small cases).
+- 2026-11-30: KLR milestone B reported (Explicit/ Code, Support, Rules, Seed, Datum; klrRels, klrSource : Mat 244; long relator ~5e21 letters). Verifying.
+- 2026-11-30: KLR B VERIFIED (Datum builds; AxiomsB std axioms; computable defs). Committed. Next: launch queued strict-positive undecidability formalization (reuse SC/KLR agent) + small-cancellation blueprint (reuse Collatz agent).
