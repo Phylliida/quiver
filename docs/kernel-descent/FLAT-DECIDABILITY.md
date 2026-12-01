@@ -136,7 +136,7 @@ Numerics: `register5_check.py`, all pass.
 - **Consequences.**
   - The frontier is corank: corank 1 is decidable (KDesc, Theorem 3); large corank is undecidable.
   - `PROVER-PROMPT-DECIDE.md` is updated: D7 records this, and Target A is now corank exactly 2.
-- **Formalization target (queued after the KLR seed, user 2026-11-30).** A companion to `kdDecide_iff`:
+- **FORMALIZED (2026-11-30, `KLR/StrictPos.lean`, `Tang/StrictPos*.lean`): `strictPos_undecidable` at N = 264 (one triangle per coefficient, weight 16p_f), `strictSource_undecidable` in KDesc language.** Original plan — a companion to `kdDecide_iff`:
   `∃ B₀ v, AllEven B₀ ∧ (∀ i, 0 < v i) ∧ B₀ *ᵥ v = 0 ∧ (∀ k, 2 v k < budget B₀ v k) ∧ ¬ ComputablePred (MutEquiv B₀ ·)`,
   built on SC2:
   - add negative copies of the 4 data rows. SC2's data–data block F is nonzero (entries ≈ 1.7·10⁸), so the copies
