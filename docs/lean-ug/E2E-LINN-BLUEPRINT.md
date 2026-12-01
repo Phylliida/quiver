@@ -176,6 +176,17 @@ within move; batch firing; round + first batch firing; fold firing; `affStart` +
 `|x_a| ≤ n!·B^n` for `H₀, H ≤ h_min B` (Cramer via `Affine.cramer_bound`). With `B = n·BnC` (caps:
 `log₂(H₀/hminU) = log₂(n BnC)`) this is `size ≤ n·size(n·BnC) + n log n`, polynomial.
 
+**Item 1 (costed primitives, partial, `A_Prims.lean`).** `binC`/`binsC` (bins by binary search, one sign query
+`D ψ(v) − 2^j ψ(w)` per step; **`val_binC`**, `val_binsC` = `gbin` for heights in `[h_min, h_min 2^{K+1})`;
+`cost_binC_le ≤ (size K + 1)(Co + 2n)`), `tabC` (costed tables), bin-parametrized `BadB/WBadB/CleanB/FoldRootB/
+lowB/ASB/pSB` (decidable, equal to the relational ones at `bn = gbin` by `rfl`: `gFoldRoot_iff`, `gAS_eq`,
+`gpS_eq`), `foldRootC` (`val_foldRootC = firstOf GFoldRoot`, cost `4n³(n²+1)`), `blockedC`
+(`val_blockedC = decide GBlocked`, cost `≤ Co + 2n`), `val_gmacroNewC`/`val_gthickC` (ACCEL-R's `macroNewC`/
+`thickC` compute `gmacroNew`/`GIsThick` for any form; costs: generic `Accel.cost_macroNewC/cost_thickC`),
+`psdTest_gAS` (the round's PSD test is exact: `UGTest.psdTest_iff` + `gcm_gAS`).
+Not yet: the PD test of a component (plan in item 2 below), computable `compOf`, `GoodN` decision, the within
+search (`withinOKC`), and the assembled `jumpC` with `(jumpC …).val = jumpN …`.
+
 **What remains for `decidePolyN` (exact list).**
 1. *Validity along input-frame runs* (needed for `Inv` and for the cone hypotheses of `cone_coord_bound`):
    `Wild.wild_core` proves `DInv B φt (trC L (gU t)).st` for every run inside its proof but does not export it.

@@ -224,3 +224,11 @@ import QuiverMutation
 #print axioms QuiverMutation.E2E.A.coord_bound
 #print axioms QuiverMutation.E2E.A.cone_coord_bound
 #print axioms QuiverMutation.E2E.A.tuple_coord_bound
+#print axioms QuiverMutation.E2E.A.val_gmacroNewC
+#print axioms QuiverMutation.E2E.A.val_gthickC
+#print axioms QuiverMutation.E2E.A.val_binC
+#print axioms QuiverMutation.E2E.A.cost_binC_le
+#print axioms QuiverMutation.E2E.A.val_binsC
+#print axioms QuiverMutation.E2E.A.val_foldRootC
+#print axioms QuiverMutation.E2E.A.val_blockedC
+#print axioms QuiverMutation.E2E.A.psdTest_gAS
