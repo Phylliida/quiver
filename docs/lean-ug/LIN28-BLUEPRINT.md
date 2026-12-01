@@ -116,6 +116,13 @@ Interface statements (names final unless noted; `[§]` = log 28 section):
   `FK_compression_tall` (`P_K(x) ≤ 0`, `k + 1 ≤ ratio`).
 * The global layer must supply `PropData` from connectivity of `K` (a BFS distance function to `i*`).
 
+### Inputs, status (2026-11-30)
+* (I1) dominance: **done**, `Lin28/LocalDihedral.lean` `dominance_height` (Accel chains, `chain_not_allpos`).
+* (I3) imaginary direction: **done**, `imaginary_direction` (hypothesis: the PE bound for `z`, i.e. I2).
+* (I2) PE bound: **open**; elementary route (numbers-game induction on the inversion set of `h∘s_ρ` pulled back to
+  the Gram matrix of `K`, plus `posSys_inv_finite`) described in `docs/lean-ug/lin28-journal.md`, est. 300–400 lines.
+* Note: `Accel.f2_bound` (existing) already gives log 28 §1's sign-reversal bound `h(αx − y) ≤ h(y)/4` for states.
+
 ## 2. Global layer (other agent) — what it consumes and must build
 
 * **States and the strategy (§1, §2)** — `Lin28/Strategy.lean`: bins `B_i = ⌊log₂(h(γ_i)/h_min)⌋`, epochs (end

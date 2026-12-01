@@ -48,3 +48,23 @@
   hw0/hP, Generic B φ for I3). Root import switched to Lin28.LocalDihedral; Axioms5 +3; part 5: 90 reports, 0 problems.
 - Remaining: I2 (PE bound, imaginary-cone form h(s_ρ z_K) > 0) — survey: no imaginary-cone theory in Lean;
   Axioms/Dyer.lean has canonical simple systems only for bases (dyer_simple_system); NoStuck.posSys_inv_finite.
+
+### I2 elementary route (proposed; not started) — estimate 300–400 lines
+Goal (our use): K ⊆ P obtuse, linearly independent (part of a state basis), Gram G (GCM), witness v ≥ 1 with
+Gv ≤ −1; z_K = Σ v_i σ_i. For every ρ ∈ P: h(s_ρ z_K) > 0, i.e. ⟨ρ, z_K⟩ h(ρ) < h(z_K) (hypothesis hPE of
+`imaginary_direction`; for §3 take ρ = y with h(y) ≥ max_K h to get P_K(y) < Σ v_i ≤ 2310).
+1. Abstract lemma (★) for a symmetric GCM G on Fin r (write G = cartan B_K): if μ : ℝ-functional on ℤ^r is generic on
+   IsRealRoot G and I(μ) = {α real root of G, α ≥ 0, μ α < 0} is finite, and v ≥ 0, v ≠ 0, Gv ≤ −1 (or ≤ 0 with
+   connected support — not needed), then μ(v) > 0.
+   Proof by induction on |I(μ)|: if I(μ) = ∅ all simple roots are μ-positive, so μ(v) > 0. Otherwise some simple α_i
+   has μ(α_i) < 0; μ' = μ∘s_i has I(μ') = s_i(I(μ) ∖ {α_i}) (s_i permutes positive real roots ≠ α_i: such β has a
+   positive coordinate j ≠ i, kept by s_i, then sign coherence `Kac.realRoot_sign`), so |I(μ')| = |I(μ)| − 1; and
+   μ(v) = μ'(s_i v) = μ'(v) + |(Gv)_i|·(−μ(α_i)) > μ'(v) > 0 (same v!).
+2. Transfer: L : ℤ^K → ℤⁿ, α_i ↦ σ_i, is injective (K independent), preserves forms, intertwines reflections, so it
+   maps real roots of G to real roots, and positive ones to nonneg combinations of K ⊆ P, hence into P (h > 0).
+   With μ = h ∘ s_ρ ∘ L: genericity from genericity of h; I(μ) injects into {β ∈ P : s_ρ β ∉ P}, finite by
+   `NoStuck.posSys_inv_finite` (needs the target chamber hw0/hP and IsW s_ρ = `IsRealRoot.reflMat_isW`).
+3. Conclude h(s_ρ z_K) = μ(v) > 0, i.e. h(z_K) − ⟨ρ,z_K⟩h(ρ) > 0.
+Existing Lean: Kac.realRoot_sign (sign coherence for IsCartanLike with nonpositive off-diagonal), IsRealRoot.reflMat_isW,
+posSys_inv_finite, Axioms/Dyer.lean (bases only), no imaginary cone. The Dyer/imaginary-cone route would be
+1500–3000 lines; the route above avoids it.
