@@ -363,3 +363,22 @@ bounds add.
   the extended functional graph. DIST's `Cext` and `ext_comp_iff` are the inputs.
 - Order: the generic layer first (weights → genus → corridors → cutting → converse van Kampen → CL), then the
   instantiation against `Collatz/Tern/Defs.lean`.
+
+### 8.9 Status (small-cancellation agent, 2026-12-01): DONE
+
+`band_lower : BandLower` is proved, sorry-free, axioms `propext, Classical.choice, Quot.sound`
+(`lean/scratch-SC2/AxiomsBand.lean`). Files (new, uncommitted): `lean/QuiverMutation/SmallCancel/Corridor/*`
+(generic corridor layer, 2399 lines) and `lean/QuiverMutation/SmallCancel/Band/*` (instance, 1800 lines):
+
+* `Band/Top.lean`: **`ts_bound`** (`2 * DeltaW n ≤ D.countP (fun q => charged q.2.1 && !isCRel q.2.1)` for
+  every derivation of `ternWord n`, no convergence hypothesis needed), **`band_lower := bandLower_of_ts …`**,
+  **`tern_distance_lower`** (`8 Δ(n) + 8 δ(n) + 4 ≤ d`), **`tern_distance_lower_stop`** (`16 T(n) ≤ d + 12`).
+* Route: `ternWord n` is reduced (`CCut.isReduced_ternWord`); diagram by `bouquet_tok` + `fold_reduce_tok`;
+  `cut_corridor` along the `c`-corridor (side pieces `t^±, s^±, a b^± a⁻¹`, table `cface_table`, decided);
+  killing `c` (`ckill`, `region_word`) leaves two regions with `c`-free relators, boundaries `sideB · b_n` and
+  `b_n⁻¹ · sideA`; `region_bound` (Loop.lean, induction on the number of `t,s`-letters) pinches an innermost
+  `t,s`-corridor after the first segment (`pinch_linear`), values the pinched arc in the tower via `gT6`
+  (`valB_eq_one`), certifies the new side letters (`cert_side`: `side_cost_ge` pays the extended edge weight
+  `wtE`), keeps `SegOK (Cert R) β` (`segOK_replace`, `segOK_red`), and pays the corridor length out of the token
+  count (`PinchTok`, `sum_le_costL`); at the end `β ∈ KC (Cert N)`, so `n` has an extended walk of weight `≤ N`
+  and `deltaW_le_ext` gives `Δ(n) ≤ N`. The two regions use disjoint face tokens, so `N₁ + N₂ ≤ #t,s-uses`.

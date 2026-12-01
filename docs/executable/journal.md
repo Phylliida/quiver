@@ -310,3 +310,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: messaged distance agent (targets 56/64 via SC2E). Next idea: drop frame normal G (HasGensJ) since T, T^4G generate -> m=r+5 -> Collatz 52. Reading MembershipJ HasGensJ usage.
 - 2026-12-01: frame normals I,T,G all needed (Smat; diag). m=r+6 minimal w/o five-norm. Checking Ren packing statement (embed arbitrary normalized FP 2 R into 3-relator group?) -> explicit Collatz 40.
 - 2026-12-01: Ren three_packing needs Q : FP 2 84 Normalized + CentrallyClosed + Noncyclic -> Collatz 40 needs full conversion pipeline (multi-day). Writing prover prompt for <=6-relator Collatz group (-> 52/48/44).
+- 2026-12-01: SC agent: band_lower PROVED (Band/ 7 files 1800 lines). Verifying.
+- 2026-12-01: band VERIFIED + tern_distance_digits (unconditional, 8·digitsSum ≤ d+44). Committing.

@@ -63,6 +63,12 @@ Done in Lean:
       gives 8Δ + 8δ + 4 ≤ d and 16·T(n) ≤ d + 12.
     - `digits_le_deltaW`: 𝒮(n) ≤ Δ(n) + 6, where 𝒮 is the total ternary digit count. So **8·𝒮(n) ≤ d + 44**, once
       `band_lower` lands.
+  - **DONE (2026-12-01): unconditional digit-weighted distance bound on the 620-vertex family** (Lean, standard axioms).
+    - `SmallCancel.Band.tern_distance_digits`: 8·Σ_{i≤T(n)} (⌊log₃ collatzⁱ(n)⌋ + 1) ≤ d + 44.
+    - `tern_distance_lower`: 8Δ(n) + 8δ(n) + 4 ≤ d.
+    - `tern_distance_lower_stop`: 16T(n) ≤ d + 12.
+    - The band bound `band_lower` (`SmallCancel/Band/`, 1.8k lines) sits on the corridor layer: cut along the
+      c-corridor, kill c, then pinch innermost t,s-corridors with certified-letter bookkeeping.
   - **Generic corridor layer done** (`SmallCancel/Corridor/`, 2.4k lines, Lean): genus, token van Kampen and its converse,
     cutting, and the corridor lemma `pinch_linear`. Remaining: the excursion-tree instantiation giving the t,s count.
   - Split of the remaining band work: the distance agent does the diagram-free parts (c-use bound, |b_n|_H on the

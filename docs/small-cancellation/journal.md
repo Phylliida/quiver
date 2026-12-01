@@ -388,3 +388,49 @@ gives `ε = !ε` directly from window injectivity.
 - final_split builds. Writing Corridor/Pinch.lean (pinch_linear)
 - pinch_linear skeleton builds; filling token bookkeeping (case A then B)
 - Pinch.lean builds: pinch_linear (corridor lemma, linear form) sorry-free.
+- Corridor-lemma milestone reported to coordinator (SendMessage).
+- INSTANCE PLAN (Band/*.lean):
+  Basic: c-free relators, stable st = t/s, wt, B3-value `valB` of base words, DIST-derivation → lollipop list, cost.
+  Faces: syntactic rotation table (decide) ⇒ each corridor face side = sideGen letters; corridor sides lemma:
+    val sideA = evalW (sideGen M c) w, val sideB = (evalW (sideGen M' c') w)⁻¹, |w| = #faces,
+    with (M,c,M',c') ∈ {(2,0,1,0),(1,0,2,0),(2,1,6,4),(6,4,2,1)} by entry letter t⁻¹,t,s⁻¹,s.
+  Seg: segs (split at stable letters), SegOK C β ω (middle segs ∈ ⟨C⟩, wrap ∈ ⟨C⟩β⟨C⟩), preserved by
+    Red.Step and by pinch replacement.
+  Region: loop on stable count using pinch_linear; Cert R = {level-0 γ | EWWithin wt w γ, w ≤ R};
+    conclusion DeltaW n ≤ R + cost L via deltaW_le_ext.
+  Top: c-cut (cut_corridor, st = c) on u_n, c-kill, two regions ⇒ ts-count ≥ 2·DeltaW.
+- writing Band/Basic.lean
+- Band/Basic builds. Writing Band/Faces.lean (rotation table by decide, side values)
+- face_table passes by decide (15s). Writing face_struct + corridor_sides
+- Band/Faces builds (face_struct, corridor_sides). Next Band/Seg.lean; checking Mathlib splitOnP lemmas
+- writing Band/Seg.lean (segs, segs_join, KC/SpOK/SpOKc, SegV, transitions)
+- Seg foundations build. Writing segV_replace, segOK under Red
+- segV_replace builds. Adding SegOK, Red preservation, word-level replacement
+- Band/Seg builds (SegOK, replacement, Red). Next Band/Region.lean; checking Graph.lean (Cext, parity)
+- writing Band/Region.lean helpers (wtE, Cert, cert_step per datum, integrality)
+- Region: wtE needs classical decidability; fixing
+- reviewing Faces.lean statements for cert step
+- checking cRels3 / gT6 / evalW_gT6_rel to settle valuation of inner faces
+- plan: inner faces valued via gT6 (kills c-free rels); reading theta3/eaff/side_cost_ge/EWWithin defs
+- reading PinchTok/TokOK defs and ExtWalk mono lemma
+- adding cert lemmas (KC_transfer, wt_le, cert_side) to Region.lean
+- cert_side builds. Region loop design: induction on stable count; reading bouquet_tok/fold_reduce_tok/TD signatures
+- checking Mathlib names (Subperm sum, subperm_of_subset, rotate split, countP_rotated)
+- writing Band/Loop.lean part 1 (FaceR facts, gT6 kills, cost lemma, chain_ts, segOK_mid)
+- Loop part1 fixes (rename FaceR.rinv->flip, IsRotated.rinv explicit, nil rotation)
+- Loop part1 builds. Checking FreeGroup.IsReduced/reduce lemma names for region loop
+- writing region_bound (Loop.lean part 2)
+- region_bound builds! Next: Top.lean (c-cut on ternWord n). Reading cut_corridor statement + Tang.dval
+- Top design: c-cut, CPiece table, c-kill filter, region_bound x2; grepping ternWord/ternBn/dval/aΓ
+- reading bandLower_of_ts hypothesis + DeltaW + bb3_aΓ_pow statements
+- writing Band/CCut.lean part 1: ternWord reduced
+- CCut part1 (ternWord reduced) builds. Writing part 2: cface_table, c_chain, segs_pieces, init SegOK, c-kill
+- CCut part2 builds. Next part 3: c-kill (kappa), cost lemmas; then Top
+- writing CCut part 3 (kappa kill, cost lemmas)
+- CCut builds fully. Writing Band/Top.lean (lol0, split_unique, ts_bound headline)
+- Top.lean written; building
+- Top.lean BUILDS (ts_bound, band_lower, tern_distance_lower). Checking sorry/axioms
+- axioms OK (propext, choice, Quot.sound). Adding stop-time corollary
+- appending status to BAND-BLUEPRINT §8, then message coordinator
+- BAND-BLUEPRINT 8.9 status appended. Loading SendMessage to report milestone
+- DONE: area-bound milestone reported to coordinator (band_lower, tern_distance_lower, _stop)
