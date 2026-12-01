@@ -61,6 +61,11 @@ Done in Lean:
     - the separating-edge projection `deltaW_le_ext`;
     - the assembly `tern_distance_lower_of_band`, *conditional on `BandLower`* until the band agent delivers it. It
       gives 8Δ + 8δ + 4 ≤ d and 16·T(n) ≤ d + 12.
+    - `digits_le_deltaW`: 𝒮(n) ≤ Δ(n) + 6, where 𝒮 is the total ternary digit count. So **8·𝒮(n) ≤ d + 44**, once
+      `band_lower` lands.
+  - Split of the remaining band work: the distance agent does the diagram-free parts (c-use bound, |b_n|_H on the
+    ternary tower, K-structure algebra); the small-cancellation agent does the corridors, the corridor lemma and the
+    excursion trees.
 
 ## Prover claims (unverified, numerically spot-checked where noted)
 
