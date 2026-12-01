@@ -1,0 +1,54 @@
+# Undecidability of mutation equivalence: results
+
+Tang (hexagonmath 2611.00158) proved that quiver mutation equivalence is undecidable. Everything below is
+machine-checked with only Lean's standard axioms (propext, Classical.choice, Quot.sound) unless tagged otherwise.
+The details are in `docs/tang-undecidability/README.md`, `docs/size-reduction/NOTE.md` and `docs/executable/`.
+
+## Core theorems
+
+| theorem | statement | file |
+|---|---|---|
+| `Tang.mutEquiv_undecidable` | for a fixed explicit B₀, `MutEquiv B₀ ·` is not computable (fully mutable, no frozen vertices) | `Tang/Main.lean` |
+| `Tang.mutEquiv_reComplete` | the mutation class is RE-complete | `Tang/` |
+| `WordProblem.novikovBoone` | a finitely presented group with undecidable word problem, via Aanderaa–Cohen modular machines | `WordProblem/Main.lean` |
+| `Exec.mutEquiv_to_word` | generic converse direction: a quiver pair gives a group word | `Exec/QuiverToGroup.lean` |
+| `klrSource_undecidable` | an **explicit 244-vertex** quiver with undecidable class | `KLR/Explicit/Datum.lean` |
+| `klr_undecidable_quiver` | an existential 244-vertex version | `KLR/Bridge.lean` |
+| `strictPos_undecidable` | a 264-vertex all-even quiver with a strictly positive kernel vector and **strict budgets** whose class is undecidable (contrast: `KDesc.kdDecide_iff`) | `KLR/StrictPos.lean` |
+| `klr_mutation_distance_not_computably_bounded`, `…_weight_…` | Busy-Beaver: neither mutation distance nor peak arrow weight is computably bounded | `KLR/BusyBeaver.lean`, `KDesc/BusyBeaver.lean` |
+
+## Size of an undecidable quiver
+
+| architecture | vertices | ⟨a⟩ instance | file |
+|---|---|---|---|
+| Tang's original instance (universal) | ≈10⁴⁰ (`tangN`) | — | `Tang/Main.lean` |
+| slim gadgets + two generators + standard TMs | 2.5·10¹² (universal) | — | `Tang/MainS.lean` |
+| trimmed, gadget-based (T1) | gadget-based (see `Tang/InstanceT.lean`) | 186 | `Tang/InstanceT.lean` |
+| mirror (no frozen–frozen gadgets) | 10m + 10 | 50 | `Tang/InstanceM.lean` |
+| self-cancelling, stage 1 | 4m + 7 | 23 | `Tang/InstanceSC1.lean` |
+| **self-cancelling, stage 2** | **4m + 4** | **20** | `Tang/InstanceSC2.lean` |
+| stage 3 (two data rows) | 4m + 2 | — | **blocked** on the x₀-isotropy conjecture (`SELF-CANCEL.md`) |
+| KLR 3/9 group + TwoGen + SC2 | **244** | — | `KLR/` |
+| small-cancellation compression | ~124 (KLR), ~100 (Collatz) | — | in progress (`SmallCancel/`) |
+
+Per-program instances (SC2, standard TMs, N = 192(Q+1)(nS+1) + 76), each a theorem
+"machine halts ⟺ two explicit quivers are mutation equivalent":
+- **Antihydra** (a Collatz-like cryptid): 4,108 vertices;
+- **K211** (halts iff ZFC is inconsistent): 122,764 vertices;
+- **K215**: 125,068 vertices.
+
+Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/ZFMachine.lean`).
+
+## Executable side
+
+- Compiler from groups and programs to quivers, with exporters `group2quiver` and `group2quiverS`
+  (`--twogen`/`--tm`), plus `collatzquiver` (COLLATZ.md).
+- Explicit universal ToPartrec program `univCodeE` (1199 nodes; 416,006 TM0 states).
+
+## Not verified (prover proposals)
+
+| proposal | size | depends on |
+|---|---|---|
+| shared centralization | 78 | the CEP for C′(1/12) and stage 3 |
+| periodic conjugation | 62 | Ol'shanskii's CEP and stage 3 |
+| sub-50 targets | 46–49 | open; partly obstructed (OBSTRUCTIONS.md §3) |

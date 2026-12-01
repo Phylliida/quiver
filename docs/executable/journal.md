@@ -203,3 +203,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: USER approved queue: (1) C-matrix dichotomy (~300–500 lines), (2) tropical orbit undecidability for the cluster modular group + not-computably-bounded twin (~0.5–1k; reuse Reach5/RowOrbit chain), (3) polygon-area invariant (after novelty check). Held: cone theorem (t=1 first?), RACG embedding. Start when a slot frees (distance or small-cancellation agent).
 - 2026-11-30: polygon-invariant novelty check: no hit (closest: BBH, Grabowski gradings, Casals, Seven, Chen–Li). Recorded.
 - 2026-11-30: user wants a wiki collecting invariants; writing docs/wiki/INVARIANTS.md + README index.
+- 2026-11-30: user wants wiki pages: DESCENT zoo, CONSTRUCTIONS zoo, OBSTRUCTIONS, RESULTS, OPEN-PROBLEMS. Surveying repo docs (incl. other session's adjacent-descent / acyclicity / writeups).
+- 2026-11-30: user: split results into topic pages. Plan: wiki/{undecidability, decidability-descent (zoo), collatz, gadgets-size, restoring-groups, executable, constructions, obstructions, open-problems, invariants}.md
+- 2026-11-30: wiki written: README, INVARIANTS, DESCENT, CONSTRUCTIONS, OBSTRUCTIONS, OPEN-PROBLEMS + topic results pages UNDECIDABILITY, DECIDABILITY, COLLATZ, RESTORING-GROUPS. Committed.

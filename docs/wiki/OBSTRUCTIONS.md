@@ -1,0 +1,59 @@
+# Obstructions zoo
+
+Theorems saying something can't be done, or can't be done cheaply. Status tags as in [INVARIANTS.md](INVARIANTS.md).
+The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`, `GADGET-MIN.md` and
+`docs/kernel-descent/FLAT-DECIDABILITY.md`.
+
+## 1. Gadget size and local architectures
+
+| obstruction | statement | status |
+|---|---|---|
+| **minimum gadget size** | no active block with ≤ 3 vertices and even entries can shift G_fg, whatever the frozen data | [Lean] `no_small_gadget`, `min_gadget_size` |
+| radical reflections need 4 vertices | with P𝟏 = 0, strict budgets and zero-charge rows (radical or not), a ≤ 3-vertex word can't change any outside coordinate | [paper] |
+| locked pairs | two equal-coordinate vertices joined by an even edge can't start a strictly decreasing reverse word; kills the 48-vertex ZᵀEZ family | [paper] |
+| R\|_{K_T} = −I | a radical reflection must negate both local kernel directions (LP test) | [paper] |
+| minimum control block | self-cancellation plus a no-zero-subset control vector needs ≥ 5 coordinates | [paper] |
+| neutral dimensions | effective kernel dimensions need opposite-column pairs | [paper] |
+
+## 2. Encodings and simulations
+
+| obstruction | statement | status |
+|---|---|---|
+| no nonlinear re-encoding of pair moves | averages evolve linearly onto rowspan(D), a free product of C₂'s with no ℤ², but Tang's group contains ℤ² | [paper] |
+| signed doubling can't be removed | all Gram entries ≤ −2 ⇒ free product of involutions; and a parity-rank theorem mod 2 | [paper] |
+| polynomial encodings can't halve | no polynomial B(n) implements B(2n) → B(n) with bounded-length words | [paper] |
+| passive controller | a never-mutated controller only accumulates *additive* records | [paper] |
+| anisotropic visible form | no unipotent isometries, so the intended computation is impossible (repaired by redesign) | [paper] |
+| frozen block holds no memory | it is determined by the rest (Schur complement; for Markov registers even with charge) | [Lean] gadget form; [paper] general |
+| 7-vertex Collatz simulator | admits the shortcut "pop everything, push 1" | [paper] (motivates the HNN layer) |
+
+## 3. Size barriers for undecidability
+
+| obstruction | statement | status |
+|---|---|---|
+| reflection count ⇒ relator count | a k-generated undecidable M ≤ F×F gives an undecidable group with ≤ k − 2 relators, so N < 50 in the 4m+2 architecture would beat the 9-relator record | [paper] |
+| **fiber product can't be the whole restoring group** | at any rank; undecidability needs an invisible kernel | [paper] |
+| invisible-kernel dimension | a positive lift of the irreducible fiber-product action needs a faithful hidden part, giving 7 dimensions abstractly | [paper] |
+| rank 2 and rank 4 | rank-2 transports have ≤ 1 expanding eigenvalue (polygon invariant); two orthogonal rank-2 supports can't realize the quotient | [paper] |
+| stage-3 rigidity | the flag argument for two data rows fails for m > 4 (L^⊥/L has dimension m); the statement is open | coordinator audit (`SELF-CANCEL.md`) |
+
+## 4. Restoring-group resource laws
+
+All [paper]; see [RESTORING-GROUPS.md](RESTORING-GROUPS.md).
+- corank ≥ 3t for F₂^t;
+- rank ≥ 2t for ℤ^t;
+- 5t vertices (5t + 1 connected);
+- corank 2 is trivial or ℤ;
+- rank 2 is free;
+- torsion-free.
+
+## 5. Decidability and complexity
+
+| obstruction | statement | status |
+|---|---|---|
+| undecidability | general, strict positive-kernel, explicit 244 / 264 vertices | [Lean] |
+| **no computable bound** on mutation distance or peak weight | Busy-Beaver | [Lean] |
+| finite-quotient blindness | finite and linear invariants can't detect Collatz counterexamples in G_C | [Lean] |
+| descent lower bounds | Kronecker M/2, U_k k/2+1, kernel descent Θ(max entry) | [paper] / [num] |
+| corank-2 non-uniqueness | a class can contain two inequivalent strict sources | [num] (`PROVER-PROMPT-DECIDE.md` D2) |
+| one endpoint, infinitely many transported vectors | weight-4 4-cycle (corank 2) | [num] |

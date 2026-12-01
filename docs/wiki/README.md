@@ -1,16 +1,39 @@
 # Quiver-mutation wiki
 
-Index of results collected while formalizing Tang's undecidability of quiver mutation equivalence and its follow-ups.
+Results from formalizing Tang's undecidability of quiver mutation equivalence and its follow-ups, together with the
+mutation-acyclicity decision project, organized by topic.
 
-| page | contents | status |
-|---|---|---|
-| [INVARIANTS.md](INVARIANTS.md) | the zoo of mutation invariants (matrix-level, graded, local, group-level, structural, and "non-invariants") | started 2026-11-30 |
+Status tags used throughout:
+- **[Lean]**: machine-checked with only Lean's standard axioms; theorem names are given.
+- **[num]**: exact integer check; the script is named.
+- **[paper]**: proof sketch, mostly from an external AI prover; not refereed.
+- **[classical]**: standard, or from the literature.
 
-Status tags used throughout: **[Lean]** machine-checked, **[num]** exact integer check, **[paper]** proof sketch
-(unrefereed), **[classical]** standard.
+## Results by topic
 
-Existing material to fold in later:
-- verified theorems: `docs/tang-undecidability/README.md`, `docs/size-reduction/NOTE.md`;
-- decidability frontier: `docs/kernel-descent/FLAT-DECIDABILITY.md`;
-- obstructions: `docs/size-reduction/OBSTRUCTIONS.md`;
-- Collatz: `docs/collatz/README.md`, `docs/collatz/IDEAS.md`.
+| page | contents |
+|---|---|
+| [UNDECIDABILITY.md](UNDECIDABILITY.md) | Tang's theorem in Lean, the shrinking sizes (10⁴⁰ → 244), per-program quivers (ZFC, Antihydra), strict sources, Busy-Beaver |
+| [DECIDABILITY.md](DECIDABILITY.md) | mutation-acyclicity in P, kernel descent, weak sources, the corank frontier |
+| [COLLATZ.md](COLLATZ.md) | the verified 196-vertex Collatz quiver, finite-quotient blindness, the distance project, prover claims |
+| [RESTORING-GROUPS.md](RESTORING-GROUPS.md) | what groups mutation loops can form: rank, corank and vertex laws; the verified registers |
+
+## Zoos
+
+| page | contents |
+|---|---|
+| [INVARIANTS.md](INVARIANTS.md) | invariants and non-invariants (matrix-level, graded, local, group-level, structural) |
+| [DESCENT.md](DESCENT.md) | descent algorithms (kernel, flat, height, Coxeter-axis, accelerated, adjacent) and their lower bounds |
+| [CONSTRUCTIONS.md](CONSTRUCTIONS.md) | gadgets, freezing and locking devices, registers, undecidable quivers, certificates |
+| [OBSTRUCTIONS.md](OBSTRUCTIONS.md) | impossibility theorems: gadget size, encodings, size barriers, resource laws, complexity |
+| [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | open questions by topic, with pointers to prover prompts |
+
+## Source notes
+
+The pages link to these:
+- `docs/tang-undecidability/README.md`
+- `docs/size-reduction/` (NOTE, SELF-CANCEL, OBSTRUCTIONS, KLR, GADGET-MIN)
+- `docs/kernel-descent/` (NOTE, FLAT-DECIDABILITY, prover prompt, check scripts)
+- `docs/collatz/` (README, IDEAS, DISTANCE-BLUEPRINT)
+- `docs/small-cancellation/`
+- `docs/RESULTS.md` (the mutation-acyclicity project)

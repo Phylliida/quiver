@@ -1,0 +1,42 @@
+# Collatz in quiver mutation
+
+Status tags as in [INVARIANTS.md](INVARIANTS.md). The full notes are in `docs/collatz/README.md` (verified) and
+`docs/collatz/IDEAS.md` (prover batches 1–11).
+
+## Verified
+
+| result | statement | file |
+|---|---|---|
+| Collatz group | G_C = ⟨a, b, t, s, c \| 7 relators⟩, with [c, aⁿbaⁿ⁻¹] = 1 ⟺ n reaches 1 | `Collatz/Group.lean`, `Presentation.lean` (`isTrivial_collatz_iff`) |
+| **Collatz quiver** | a fixed source and computable targets on **196 vertices**: `(∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceSC2 (collatzTargetBinSC2 n)` | `Collatz/Fast2.lean` (`collatz_quiverBinSC2_iff`) |
+| variants | 199 (SC1), 391 (direct five-generator SC1); the binary spelling keeps entries at O(log n) digits | `Collatz/Quiver.lean`, `Binary.lean` |
+| **finite-quotient blindness** | every hom to a finite group kills [c, b_n] for every n; G_C is not residually finite | `Collatz/FiniteQuotients.lean` |
+| exporter | `lake exe collatzquiver <n>` writes matrices proven equal to the definitions (n = 10⁹: 7,626-digit entries, 4.3 s) | `Exec/ExportCollatz.lean` |
+| metric extraction | any path of length d gives a reflection word of length ≤ d/4 | `Tang/MetricSC2.lean` |
+
+## In progress
+
+**Mutation distance vs stopping time.** Target theorem on the 388-vertex direct family: every path from the
+source to target(n) has length ≥ 8·T(n) − 4, where T(n) is the stopping time. Then a matching upper bound, transfer
+to the 196-vertex family, and a digit-weighted stretch. Blueprint: `docs/collatz/DISTANCE-BLUEPRINT.md`.
+
+## Prover claims (unverified, numerically spot-checked where noted)
+
+- **Small-cancellation versions** at 98 and 134 vertices, which need the C′(1/6) embedding. Our formalization of
+  that is in progress, with target 100 vertices.
+- **Mutation certificates.** Straight-line programs; 1,728 mutations for n = 1. For n = 27: 10¹³, then 3.4·10¹¹
+  (binary), then 4.1·10⁹ (local-edge compiler).
+- **Ternary group** (p a p⁻¹ = a³): certificates of length O(Σ digits²), and O(Σ digits) with central-extension
+  lifting.
+- **Stopping-time lower bounds** at the group level: |b_n|_H = 2δ(n)+1, exact acceptance cost, a digit-weighted
+  version Δ(n).
+- **18-vertex exact distance 16mn** for [U^m, V^n]. Upper bound [num] replayed; lower bound conditional on two-row
+  extraction.
+- **Time / space / universality.** Mutation distance tracks time, peak weight tracks space; bounded reachability is
+  PSPACE-complete at fixed order; a universal complexity-preserving quiver; triple-control and five-coordinate
+  self-cancelling blocks ([num] identities).
+
+## Not progress on Collatz itself
+
+The encoding turns Collatz into a statement about one fixed mutation class. It doesn't by itself predict stopping
+times.

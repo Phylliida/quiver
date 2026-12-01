@@ -1,0 +1,42 @@
+# Open problems
+
+Grouped by topic. "Prompt" means a self-contained prover prompt exists in the repo.
+
+## Decidability
+
+| problem | notes |
+|---|---|
+| **Corank 2**: decide B ~ B* for all-even B of corank 2 with a positive weak-budget kernel vector | prompt: `docs/kernel-descent/PROVER-PROMPT-DECIDE.md` Target A. Corank 1 is decidable and large corank undecidable; restoring groups in corank 2 are trivial or ℤ [paper] |
+| **Polynomial time** for corank-1 weak-source classes, modulo graph isomorphism | same prompt, Target B; plain descent is exponential, so acceleration is needed |
+| minimum corank for undecidability | between 2 and the corank of the 264-vertex construction |
+| C-matrix dichotomy: which half fails for the 244-vertex B₀ (seed membership vs C-matrix growth)? | queued for Lean as the dichotomy itself |
+| linear-in-X descent for mutation-acyclicity in every rank and type (would cut the exponent 272) | `docs/RESULTS.md`, `docs/adjacent-descent/` prompts |
+| mutation equivalence in polynomial time when one side is mutation-acyclic (labelled), or via GI (unlabelled) | RESULTS |
+
+## Size of undecidable quivers
+
+| problem | notes |
+|---|---|
+| **x₀-isotropy conjecture** (would unlock stage 3, 4m + 2): bil(z_h, z_h) ≥ 0, with equality iff h ∈ C | numerically supported (37k words); `SELF-CANCEL.md` stage 3 |
+| synchronization: replace ℤ in the 16-vertex register's F₃ ×_ℤ F₃ by an undecidable quotient | the main route below 50 vertices |
+| small cancellation formalized (Collatz 100, KLR 124) | in progress (`SmallCancel/`) |
+| an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |
+| a shorter KLR long relator (currently ~5·10²¹ letters) | would make `klrSource` printable |
+
+## Collatz
+
+| problem | notes |
+|---|---|
+| Lean: distance ≥ 8T(n) − 4, then an upper bound, the 196-vertex transfer, digit-weighted | in progress |
+| exact Θ(digit complexity) distance on one fixed verified family | prover claims at 206 vertices, conditional |
+| shortest mutation certificates; distance vs stopping time vs proof area | research questions |
+
+## Structure
+
+| problem | notes |
+|---|---|
+| is the polygon-area invariant new? | no hit in a quick search; ask an expert |
+| classify rank-4 restoring groups | free hyperplane stabilizers, separation [paper] |
+| cone theorem in Lean (t = 1 first) | needs representation-theory infrastructure |
+| RACG embedding in Lean | via Tits' word problem rather than CAT(0) |
+| two-data-row rigidity | needed for the prover's distance claims and stage 3 |
