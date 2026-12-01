@@ -112,3 +112,40 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - lake build QuiverMutation: root module + A_Div built; lib target fails only in the other agent's in-progress A_Decide.lean (glob). Running check_axioms 5.
 - check_axioms 5 OK (266/266). Blueprint (A): item 3(a) GDivOK line added (DONE). Committing A_Div.lean,
   my import/axiom lines, blueprint line and my journal lines only.
+
+## A_Decide agent (2026-11-30)
+- Task: item 3/4 of remaining (A): runner runWildC (jumpC iterated ≤ NN+2 times from ginit (startU ψ), entry
+  check ≤ E each step, certStageC at the end), decidePolyN (as decidePoly), correctness iff, cost ≤ (n+s+3)^k.
+  Files E2E/A_Decide*.lean. Read blueprint + journal. Next: read DecideFinal, DecideP*, DecideWildRoot, A_StepJ
+  (jumpC, val_jumpC, GDivOK), A_StepCost (cost_jumpC_le, cJump, VJ), A_Jump (jtrace_halts), A_Wild, Decide.lean.
+- Read DecideFinal/DecideP/DecideTop/DecideComp/DecideConn/DecideWildRoot/DecideWildPoly, E2E/Decide, A_Jump,
+  A_Wild, A_StepJ, A_StepCost. A_Div landed (RunsDiv, every_run_of_yes'', wild_core_div). Problem: completeness
+  needs an exact `Accel.Oracle (beaconN U ch)` whose raw part is `rawO …` at the SAME (σ, ch); every_run_of_yes''
+  is existential, so I copy `wild_every_run_div` and add the oracle construction of `decidePW_complete`
+  (`seed_oracle_inputs`, `Exact.mkOracle`, `exists_oracle`). Design: own decideCompN/decideConnN (DecideTop's are
+  hard-wired to decidePW'), decidePWN' = candidatesC × runSeedN (berk/adj as runSeed') × choices × runOneN
+  (normPosC start, w = diag of start, runWildC with fuel NN+2, certStageC'). Oracle cost on general V: CoV
+  (copy of cost_rawO_lin with lam = 3 gW n n V betaB²).
+- A_Decide.lean compiles (no errors): runWildC (+ sound/cost/complete), wild_every_run_oracle,
+  every_run_of_yes_oracle, EW, cParamN, runOneN, runSeedN, decidePWN', decideConnN, decideCompN,
+  decidePWN'_sound/complete, decideConnN_iff, decideCompN_iff. GDivOK discharged by A_Div's RunsDiv (no hypothesis
+  left). Next: cost file A_DecideCost.lean (CoV oracle cost for general V, cost chain, polynomial bound).
+- Found: cost_jumpC_le's cJump contains CFP (n+2) (max a 2) … which is LINEAR in a = 2β (exponential in the
+  input size). Fix in my file: cost_affJump_leS via Affine.cost_affMacroF_le + CF_le_CFPS (size a), and copies
+  cost_contC_leS / cost_restC_leS / cost_jumpC_leS with cJumpS (CFPS (n+2) (size (max a 2)) …).
+- decideConnN now answers true for n ≤ 2 (mutationAcyclic_of_le_two), so the wild branch only runs for n ≥ 3
+  (Z = n+s+3 ≥ 6 makes the constants cheaper). A_Decide.lean compiles.
+- Next: A_DecideCost.lean part 1 (cost chain), then the polynomial bound with coefficient tracking.
+- lake build showed errors hidden by a silent `timeout` (careful: always check exit codes). Split: A_Decide.lean
+  (runner, algorithm, soundness, n ≤ 2 lemma) and A_DecideYes.lean (oracle, completeness, iff). Fixing: kernel deep
+  recursion in decidePWN'_sound, n = 2 lemma (simp_all looped on IsSkew), `set` duplicates in completeness.
+  Background check script: scratchpad/adec/chk.sh (logs in scratchpad/adec/).
+- Cost plan (A_DecidePoly.lean): Z = n+s+3 ≥ 6 (n ≥ 3); bit sizes via `x < 2^k` calculus; size VN ≤ ~1015 Z^7;
+  CoN ≤ 2.77e11 Z^33; cJumpS ≤ 20700 (C+3) Z^42; total wild ≈ 1.84e26 Z^89 ≤ Z^123; cert stage via RP_capW_le
+  ≤ Z^117; expected final k ≈ 125.
+- Root cause of the 190 s kernel "deep recursion": the kernel reduced the structural recursion of runWildC on the
+  fuel `NN n s + 2` and unfolded `4·10⁹ * …` by Nat.add recursion. Fix: `irreducible_def fuelN n s := NN n s + 2`
+  (tested: 6 s); runWildC_complete now takes any fuel `f ≥ N + 2`.
+- A_Decide (6 s), A_DecideYes (5 s), A_DecideCost build. A_DecidePoly part 1 compiles: PH (n ≥ 3, β ≥ 1,
+  n + size β + 2 ≤ Z), t2-calculus, PH.sVN (size VN ≤ 1030 Z^7), PH.CoN_le (CoN ≤ 289·10^9 Z^33). Next: CFPS in
+  dim n+2, cJumpS, cRunN, cSeedN, cost_decidePWN'_poly ≤ Z^123, final assembly (A_DecideFinal.lean).
