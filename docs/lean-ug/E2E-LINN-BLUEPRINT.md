@@ -481,6 +481,75 @@ What phase 2 needs from the existing runner and cost chain:
   is `≤ Z¹⁴`, `CFPS₀ ≤ Z³³`). Then macro-step `≈ 1310·331822656 Z³⁵ ≈ 4.35·10¹¹ Z³⁵`, run `≈ 6.1·10¹⁹ Z⁴⁶`
   (`NN_le_C`), validity checks `(NN+2)·cValid(CoEN) ≈ Z³⁹` per run, setup once per seed.
 
+### (A5) cached root, phase 2 — owned by helper "A_Cache" (files `E2E/A_CacheRun.lean`, `E2E/A_CacheRunCost.lean`, `E2E/A_CacheFinal.lean`)
+
+Updated 2026-12-01. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_Cache agent", "A_Cache phase 2"). All three files
+build (`lake build QuiverMutation`, 9049 jobs), standard axioms only (35 lines in `Tests/Axioms5.lean`;
+`check_axioms.sh 5` OK, 464/464), no sorry/native_decide/new axioms, strict closure clean (322 modules). Line counts:
+`A_CacheRun` 309, `A_CacheRunCost` 551, `A_CacheFinal` 109. No existing file was edited (imports and axiom lines
+appended only).
+
+**Result.** `QuiverMutation.mutationAcyclic_in_P_N4_sharp` (`A_CacheFinal.lean:98`): for every skew `B`,
+`((decidePolyN4 B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN4 B).cost ≤ 487547·10¹⁵ (n + s + 3)^48`;
+`mutationAcyclic_in_P_N4` (`:104`): the same with `cost ≤ (n + s + 3)^75` (`487546·10¹⁵ ≤ 6²⁷`). No hypothesis besides
+skewness.
+
+| term | `decidePolyN3` (A4) | `decidePolyN4` (cached) |
+|---|---|---|
+| one query on `Small (VN n β)` | `CoN ≤ 64011000 Z³³` | `CoEN ≤ 331822656 Z²⁶` (`PH.CoENC`) |
+| oracle-free part of a macro-step `constJ` | `≤ 5 Z⁴²` (`A_Sharp.PH.constJ_le`) | `≤ 1095649 Z³⁵` (`PH.constJ35`) |
+| one macro-step `cJumpS` | `≤ 8386·10⁷ Z⁴²` | `≤ 434688775010 Z³⁵` (`PH.cJumpCache`) |
+| one run (descent + extras) | `Z⁵³` | `cRunC ≤ 60942306050619948172 Z⁴⁶`, `cXC ≤ 832·10⁹ Z⁴⁶`, sum `≤ 60943·10¹⁵ Z⁴⁶` (`PH.runCC`) |
+| one-time setup per seed | — | `CoSN ≤ 64011000 Z³³` (`PH.CoSNC`), parameters `cParC ≤ 984064 Z¹⁴` (`PH.cParCB`) |
+| candidate order | `Z⁵⁴` | `cSeedC ≤ 487545·10¹⁵ Z⁴⁷` (`PH.cSeedCC`) |
+| wild branch | `9406·10¹⁶ Z⁵⁴` | `≤ 487546·10¹⁵ Z⁴⁷` (`cost_decidePWN4_sharp`) |
+| whole procedure | `9407·10¹⁶ Z⁵⁵`, `Z⁸¹` | **`487547·10¹⁵ Z⁴⁸`, `Z⁷⁵`** |
+
+Breakdown of `48`: macro-step `Z³⁵` = `1310 Z⁹` queries (`A_SharpC`: `coefCF ≤ 1303 Z⁹`, `coefJ ≤ 7 Z⁹`) ×
+`331822656 Z²⁶`, plus `constJ`; × `NN + 2 ≤ 140197561 Z¹¹` = run `Z⁴⁶`; × `4(2n+1) ≤ 8Z` choices = `Z⁴⁷`; × `n`
+components = `Z⁴⁸`. The constant is almost entirely `8 · 140197561 · 1310 · 331822656 ≈ 4.875·10²⁰`. The
+`constJ` split: its `Z⁴²` was `2·psdCost n = 2 (n+1)¹² 231¹⁰` bounded by `Z¹²·Z³⁰`; with `2·231¹⁰ ≤ 1095648·6²³` it is
+`≤ 1095648 Z³⁵`, about `2.5·10⁻⁶` of the macro-step constant, so no other split of it lowers `K` noticeably. The
+validity checks are `≈ Z³⁹` per run and the certificate (`n` queries, PSD test `≤ 3286944 Z³⁴`) is `≤ 3288131 Z³⁴`.
+
+**The procedure** (`A_CacheRun.lean`). `lamOC` :33 (the cached `λ₊` oracle, `rawOC … a₀ r r 1 0 0`); `runOneN4` :37
+(`runOneN2` with `rawON fch Bs β a₀ ch` and `lamOC … a₀ ch.1`); `runRowsC` :48; `cParC` :55 (the steps of the cache
+parameter `λ₀ = lamV n β (VN n β)`); `runSeedN4` :59 (`runSeedN3` plus `a₀ ← rootN fch n β` once, after the row
+search); `decidePWN4` :69, `decideConnN4` :73, `decideCompN4` :78.
+
+**Soundness.** `cert_seed` :91: an accepting `certTwoC` (any `λ₊` oracle) gives `Q`, `L = P⁻¹`, `SpectralData Q` with
+`Lᵀ (companion Q) L = U` (first half of `certTwo_sound`). `certTwoC_congr` :114: the certificate depends on the `λ₊`
+oracle only through its answers on `e_k`. `lamOC_seed` :127: at a seed, `lamOC` answers as `lamO`
+(`rawOC_seed_val`). `runOneN4_sound` :143: the cached certificate also accepts with `lamO`, so `certTwo_sound`
+applies; its run hypothesis is `traceV_RR` with the exact cached oracle from `oracle_data_cache`. `runRowsC_sound`
+:178, `decidePWN4_sound` :188.
+
+**Completeness.** `seed_of_runOneN2` :198 (an accepting exact run gives a seed at its order, via `cert_seed`).
+`runOneN4_complete` :208: from the hypotheses of `A_RowsDecide.runOneN2_complete` (every-run property, `RunsDiv`, exact
+oracle `O` with raw part `rawO`), the exact run accepts, which gives a seed; `rawOC_seed_val` then gives equal answers,
+`oracleOfVal O (rawON …)` is an exact oracle with raw part `rawON`, and `runWildC2_complete` runs with it (halted
+certificates transfer by `certTwoC_congr`). `decidePWN4_complete` :262 uses `every_run_of_yes_rows` (A4) unchanged;
+`decideConnN4_iff` :273, `decideCompN4_iff` :292.
+
+**Cost** (`A_CacheRunCost.lean`). `PH.constJ35` :47, `PH.cJumpCache` :120, `PH.sLamC` :134 (`size λ₀ ≤ 123 Z⁷`),
+`PH.cParCB` :162; `cRunC` :178, `cXC` :183, **`cost_runOneN4_le`** :186 (`≤ cRunC + cXC` for every cached point: all
+queries hit, `cost_rawOC_lin_hit` / `cost_rawOC_quad_hit`), `cSeedC` :243, `cost_runSeedN4_le` :249,
+`cost_decidePWN4_le` :282; `PH.cRunCC` :301, `PH.cValidC` :328, `PH.certTwoC'` :351, `PH.cXCB` :390, `PH.runCC` :408,
+`PH.cSeedCC` :415, **`cost_decidePWN4_sharp`** :475, `cost_decideConnN4_le` :501, `cost_decideCompN4_le` :512.
+`A_CacheFinal.lean`: `decidePolyN4` :25, `decidePolyN4_iff` :28, `cost_decidePolyN4_sharp` :33, `cost_decidePolyN4_le`
+:60, **`mutationAcyclic_in_P_N4_sharp`** :98, **`mutationAcyclic_in_P_N4`** :104.
+
+Reused unchanged: `A_RowsDecide` (`rowsC`, `choicesR`, `every_run_of_yes_rows`, `runOneN2_complete`), `A_RowsCost`
+(`cost_rowsC_le`, `cRows_le`), `A_TwoRun` (`runWildC2_sound/complete`, `traceV_RR`, `cost_runWildC2_le`,
+`cost_validC_le`), `A_TwoCert` (`certTwoC_facts`, `certTwo_sound`), `A_TwoDecide` (`DW_pos`, `pos_of_sign`,
+`jhyp_of_pos`, `start_RR`), `A_TwoCost` (`cost_certTwoC_le`, `small_simple_VN`), `A_Sharp`/`A_SharpC` (`cJumpS_eq`,
+`CFPS_sharpC`, `PH.sumC`, `PH.coefJ_leC`, `NN_le_C`, `PH.CoNC`), `A_DecideCost` (`cost_jumpC_leS`).
+
+Remaining slack (not implemented): the `Z²⁶` query charge is `(ℓ+1)² (ℓ·bitsB)²` with `ℓ ≈ 8n²` and `bitsB ≈ 253 Z⁹`.
+A linear query needs only half the bits (the lin/quad split of (A3)), and evaluating the `j`-dependent part once per
+grid point would shorten `ℓ`; both change only the constant. `NN` and the `Z⁷` query size are fixed by the descent theory
+and by Cramer's entry cap.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)

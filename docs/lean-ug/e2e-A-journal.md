@@ -297,3 +297,20 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Blueprint section (A5) written. Next: commit my files only.
 - Journal: moved two A_Rows lines (appended after my heading) back into the A_Rows section. Committing my files: A_Cache.lean, A_CacheCost.lean, 2 import lines, 48 axiom lines, blueprint (A5), this section (staged blob = HEAD + my section; A_Rows' 3 uncommitted journal lines left unstaged).
 - DONE: committed f2c3e1cd (A_Cache.lean 581 lines, A_CacheCost.lean 379 lines, imports, 48 axiom lines, blueprint (A5), this section). Stopping phase 1; phase 2 waits for the coordinator.
+
+### A_Cache phase 2 (2026-12-01)
+
+- Start phase 2: decidePolyN4 = decidePolyN3 with cached oracle; target cost K*Z^48. Reading A_Rows* (Decide, Cost, Final), A_TwoDecide/Run/Cost/Cert for structure.
+- Plan: soundness/completeness via cert_seed (seed data from an accepting certTwoC) + rawOC_seed_val + certTwoC_congr; completeness gets seed data from the exact run acceptance (runOneN2_complete). Reading A_TwoCost and A_RowsCost.
+- Read A_TwoCost (cost_runOneN2_le = cRunD + cXTwo, PH.cValidTwo, PH.certTwoB, PH.cXTwoB) and A_RowsCost (cSeedR, PH.cSeedRC, cost_decidePWN3_sharp, comps). Reading A_RowsFinal + cRunD def.
+- Read A_RowsFinal, cRunD/cRunDC. Cost plan: cRunC/cXC/cSeedC with Co = CoEN; constJ re-bound (psd 2*231^10 Z^12 <= 1095648 Z^35); expected K ~ 4.9e20, k = 75. Reading A_TwoRun statements.
+- Constants: cJumpS(CoEN) <= 434688775010 Z^35 (constJ <= 1095649 Z^35), run <= 60943e15 Z^46, seed <= 487545e15 Z^47, K = 487546e15, k = 75. Writing A_CacheRun.lean (runOneN4, runSeedN4, decidePWN4, cert_seed, certTwoC_congr, soundness, completeness).
+- A_CacheRun.lean drafted (~330 lines). Compiling.
+- A_CacheRun.lean compiles (exit 0). Writing A_CacheRunCost.lean (PH.constJ35, PH.cJumpCache, PH.sLamC, cRunC/cXC/cSeedC, cost_runOneN4_le, cost_runSeedN4_le, cost_decidePWN4_le, Z-bounds, conn/comp cost).
+- A_CacheRunCost.lean drafted. Building A_CacheRun olean, then compiling A_CacheRunCost.
+- A_CacheRunCost.lean compiles first try (exit 0). Writing A_CacheFinal.lean (decidePolyN4, iff, sharp K = 487547e15 at Z^48, single power Z^75).
+- Scratch axiom check: 35/35 standard. Strict closure, then imports + axiom lines, full build, check_axioms 5.
+- Imports (3) and 35 axiom lines appended. Full library build running.
+- Full library build OK (9049 jobs). Running check_axioms 5.
+- check_axioms 5 OK (464/464). Writing blueprint (A5) phase 2 section.
+- Blueprint (A5) phase 2 written. Committing: A_CacheRun/A_CacheRunCost/A_CacheFinal, 3 import lines, 35 axiom lines, blueprint section, this journal section.
