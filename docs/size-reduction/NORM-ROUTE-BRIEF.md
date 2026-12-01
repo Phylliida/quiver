@@ -5,6 +5,17 @@ presentations and the selector-free architecture". The prover's argument is in `
 lines ~23250–23976.
 
 ## Goal
+**Update 2 (2026-12-01): no padding needed. Targets are back to Mat 56 and Mat 64.**
+- The coordinator added `Tang/InstanceSC2E.lean`: **`refl_iff_mutEquivSC2E`** is `refl_iff_mutEquivSC2m` for any
+  parity of m.
+  - It replaces `EmatQ v` by any skew E with |E| = |EmatQ v| (`AdmE`), e.g. `EmatS v σ` for a symmetric ±1 pattern
+    σ (`admE_EmatS`).
+  - It replaces `Even m` by injectivity of E, which a mod-p left inverse supplies (`mulVec_inj_of_modInv`, checked
+    by `modInvCheck_spec`).
+- **Why EmatQ fails for odd m:** with block-constant signs, E splits into two m × m skew systems, both singular for odd
+  m. Random σ makes E invertible for every odd m ≥ 5 tested (`oddm_det_check.py`).
+- For N3, use `quiverOfSC2E` with m = r + 6 (Collatz 13, KLR 15) and drop TGT.
+
 **Update (2026-12-01).** The SC2 layer requires `Even m` (mod-2 injectivity of the pairing matrix E). Since m = r + 6
 is odd for Collatz (r = 7) and KLR (r = 9), pad with one trivial-norm normal, e.g. a palindrome such as TGT. **Targets
 are now Mat 60 and Mat 68**; Ren's group gives 44.

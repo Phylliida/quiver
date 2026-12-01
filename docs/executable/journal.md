@@ -302,3 +302,8 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: analysis: Collatz r=7 ⇒ m=13 odd ⇒ pad. Options for 52: r=6 encoding (H_2 bound: r ≥ d+2 for G_C^c), 5-norm infra (open), or odd-m SC2 variant. Reading SC2 Even-m usage.
 - 2026-12-01: distance agent N1 done (SymCEP, Words, Cert: winHyp_col 146/23). Verifying.
 - 2026-12-01: N1 VERIFIED (std axioms). Committing.
+- 2026-12-01: N1 committed c202d283. Now reading SC2 frame to see if odd m can avoid a full padding normal.
+- 2026-12-01: IDEA: Even m only used for EmatQ injectivity (mod-2 det argument). For odd m (Collatz m=13), injectivity over Z may still hold -> certify det mod p for the fixed normal list -> 56 instead of 60. Checking EmatQ formula.
+- 2026-12-01: FOUND: odd m: block-constant signs => E singular (decouples into two m×m skew). But Dof uses only |E|; random symmetric sign pattern sigma makes E invertible for m>=5 (0/20 zero dets). => Collatz 56, KLR 64 possible w/o padding. Checking how Even m threads through J-layer.
+- 2026-12-01: writing Tang/InstanceSC2E.lean (AdmE: skew + |E|=|EmatQ|; refl_iff_mutEquivSC2E with hinj; mulVec_inj_of_modInv). Coordinator-written, new file.
+- 2026-12-01: InstanceSC2E.lean VERIFIED (refl_iff_mutEquivSC2E: any parity; mulVec_inj_of_modInv; modInvCheck). Targets back to Mat 56/64. Committing + messaging distance agent.

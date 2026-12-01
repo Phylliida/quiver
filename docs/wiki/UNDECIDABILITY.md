@@ -67,3 +67,6 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
 - **Norm route, N1 done (Lean, 2026-12-01):** the σ-symmetric explicit CEP `symm_twist_mem_iff` (`NormRoute/SymCEP.lean`)
   plus the certified words inside R = ⟨cd, dc⟩: `winHyp_col : WinHyp (hh hCol) 146 23` (6 words, so 12 J₀-words) and
   `winHyp_klrN` (`NormRoute/Cert.lean`, merge-sort certificate). Next: N2 (the norm theorem), then N3 (Mat 60 / Mat 68).
+- **Odd normal counts, no padding (Lean, 2026-12-01):** `Tang/InstanceSC2E.lean` proves `refl_iff_mutEquivSC2E`, the SC2
+  instance for any parity of m. It uses a signed pairing matrix (same magnitudes as `EmatQ`) plus a mod-p
+  injectivity certificate. This saves 4 vertices whenever m is odd: the norm route goes back to Collatz **56**, KLR 64.
