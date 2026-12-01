@@ -17,3 +17,5 @@
 - Coordinator: (A) is final target; design GStep for deterministic implementations (step-function interface); message main with exact names/types when stable. A_* files belong to another agent.
 - Strategy.lean compiles (generic GStep, bridge, gstep_lift, gtrace interface). Sent names/types to main. Next: Transport.lean.
 - Transport.lean compiles (gstep_tr_iff, gcounted_tr_iff). Committing. Next: Wild.lean core (copy of cert_stage_alg with LinN).
+- Writing Wild.lean via script (segments copied from cert_stage_alg).
+- Wild.lean compiles (wild_core, WildRunFacts; maxHeartbeats 1.6M for the one big proof). Next: Decide.lean.
