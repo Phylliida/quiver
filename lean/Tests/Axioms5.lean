@@ -201,3 +201,14 @@ import QuiverMutation
 #print axioms QuiverMutation.LinN.linN_every_run
 #print axioms QuiverMutation.LinN.linN_every_run_init
 #print axioms QuiverMutation.LinN.setting_exists
+#print axioms QuiverMutation.E2E.gstep_raw_iff
+#print axioms QuiverMutation.E2E.gstep_lift
+#print axioms QuiverMutation.E2E.gtrace_run
+#print axioms QuiverMutation.E2E.gstep_tr_iff
+#print axioms QuiverMutation.E2E.gcounted_tr_iff
+#print axioms QuiverMutation.E2E.wild_core
+#print axioms QuiverMutation.E2E.wild_every_run
+#print axioms QuiverMutation.E2E.wildYesN_complete
+#print axioms QuiverMutation.E2E.connYesN_iff
+#print axioms QuiverMutation.E2E.yesN_iff
+#print axioms QuiverMutation.E2E.every_run_of_yes

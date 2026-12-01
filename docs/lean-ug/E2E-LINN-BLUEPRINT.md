@@ -143,4 +143,27 @@ Exponent estimate (`Z = n + size β + 2 ≤ n+s+3`): per counted step ≤ `Z^161
 
 (updated at the end of each session; see `e2e-journal.md`)
 
-- 2026-11-30: survey and blueprint done. Implementing (B).
+- 2026-11-30: survey and blueprint done.
+- 2026-11-30: **(B) done.** Files `E2E/Strategy.lean` (generic `GStep`/`GCounted`/`GRun`/`GHalted`/`gcount`,
+  `ginit`, bridge `gstep_raw_iff`/`gcounted_raw_iff`, `gstep_valid`/`gstep_lift`, implementation interface
+  `gtrace`/`StepSpec`/`HaltSpec`/`gtrace_run`/`gtrace_halted`), `E2E/Transport.lean` (`trC`, `gstep_tr_iff`,
+  `gcounted_tr_iff`), `E2E/Wild.lean` (`startU`, `hminU`, `WildRunFacts`, `wild_core`; one proof with
+  `maxHeartbeats 1600000`), `E2E/Decide.lean` (`NN`, `rhoU`, `tU`, `beaconN`, `RunAcceptsN`, `EveryRunOK`,
+  `WildYesN`, `ConnYesN`, `YesN`; `wildYesN_sound`, `le_NN`, `certStage_of_facts`, `rhoU_eq`, `wild_every_run`,
+  `wildYesN_complete`, `connYesN_iff`, **`yesN_iff`**, `every_run_of_yes`). All build; `#print axioms` lines in
+  `Tests/Axioms5.lean` (check_axioms part 5: OK, standard axioms only); strict closure check: 288 modules, no
+  forbidden module.
+- Deviation from §1 plan: none in substance. `hminU` uses the sum `Σ_a |ψ(e_a)|` (so `log₂(H₀/h_min) = log₂(n·BnC)`),
+  and `NN n s = 4·10⁹ (n+1)¹⁰ (s+2)` bounds `3·10⁷ n⁵ (log₂(n·BnC n β) + 1)` with `size β ≤ s + 1`.
+- Not done (optional for (B), useful for (A)): every run is finite (`T ≤ 2·meas(start)+1` via `LinN.meas_lt`,
+  `step_ht_ltN`, `no_round_round`, transported like the ∀-part of `wild_core`). (A) needs an explicit bound
+  on uncounted steps anyway (second agent, `A_*` files).
+
+### Interface for (A)
+
+A costed `decidePWN'` should, for `σ ∈ candidates B'` and `ch ∈ choices n`, run a deterministic `next` with
+`StepSpec (U+Uᵀ) (beaconN U ch) (hminU n β (beaconN U ch)) next` from `ginit (startU ψ)`, stop when
+`next` answers `none` (then `gtrace_halted` gives `GHalted`) or when the counted budget `NN n s` is exceeded, and run
+`certStageC'` on the final state. Soundness: `certStageC_sound` (as `wildYesN_sound`). Completeness:
+`every_run_of_yes` / `wild_every_run` + `gtrace_run` (the trace is a `GRun`, so its counted steps are `≤ NN`
+and the halted state certifies); the implementation must also prove it halts (uncounted-step bound).

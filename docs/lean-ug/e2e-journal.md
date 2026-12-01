@@ -19,3 +19,5 @@
 - Transport.lean compiles (gstep_tr_iff, gcounted_tr_iff). Committing. Next: Wild.lean core (copy of cert_stage_alg with LinN).
 - Writing Wild.lean via script (segments copied from cert_stage_alg).
 - Wild.lean compiles (wild_core, WildRunFacts; maxHeartbeats 1.6M for the one big proof). Next: Decide.lean.
+- Decide.lean written (YesN, yesN_iff, wild_every_run, le_NN, certStage_of_facts, rhoU_eq). Compiling.
+- (B) complete: all E2E files build, axioms OK (part 5), strict closure OK. Blueprint status updated. Committing.
