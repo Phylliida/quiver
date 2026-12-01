@@ -40,4 +40,4 @@ The pages link to these:
 - `docs/sign-coherence/` (NOTE and check scripts)
 - `docs/RESULTS.md` (the mutation-acyclicity project)
 
-**Current verified records (2026-12-01):** Collatz quiver **56** vertices (`NormRoute.collatz_quiverN_iff`); undecidable mutation equivalence on **64** vertices (`NormRoute.exists_undecidable_quiver_64`). Stage 3 (54/62) is in assembly.
+**Current verified records (2026-12-01):** Collatz quiver on **54** vertices (`NormRoute.collatz_quiverN3_iff`) and undecidable mutation equivalence on **62** vertices (`NormRoute.exists_undecidable_quiver_62`), both Lean with standard axioms. Earlier: 56/64 (four data rows) and 100/124 (Theorem J).

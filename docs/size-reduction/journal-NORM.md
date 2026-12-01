@@ -26,3 +26,6 @@
 - KLRN.lean written; building
 ## N3 DONE: collatz_quiverN_iff (Mat 56), klrSourceN_undecidable (Mat 64), std axioms (scratch-NORM/AxiomsN3.lean). Files OddInj, QuiverN, CollatzN, ComputN, KLRN. Next N4 (Stage3, 54/62).
 - N4 start: reading Stage3 Member2/Instance3
+- N4: QuiverN3.lean written (iso, expQ, instance, computability); building
+- InstancesN3.lean (54/62) written; building
+## N4 DONE: collatz_quiverN3_iff (Mat 54), klrSourceN3_undecidable (Mat 62), std axioms (scratch-NORM/AxiomsN4.lean). Files QuiverN3, InstancesN3.

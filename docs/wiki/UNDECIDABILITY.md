@@ -89,4 +89,11 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
     descent with the triangle sign pattern. A computed certificate is impossible for KLR (its relators have about
     10²¹ letters).
   - Next: the stage-3 assembly gives Collatz 54, KLR 62.
+- **NEW RECORDS (Lean, 2026-12-01, later): Collatz Mat 54, undecidable Mat 62.** The stage-3 two-row layer is assembled
+  on the norm route (`NormRoute/QuiverN3.lean`, `InstancesN3.lean`).
+  - `collatz_quiverN3_iff (n) : (∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceN3 (collatzTargetN3 n)` on Mat 54.
+  - `exists_undecidable_quiver_62`.
+  - Formula: 4(r + 6) + 2.
+  - Next levers: a six-relator Collatz group (giving 50), the five-norm infrastructure, and Ren's packing (Collatz 38
+    in principle).
 
