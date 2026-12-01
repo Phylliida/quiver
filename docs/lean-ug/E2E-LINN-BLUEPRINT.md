@@ -368,6 +368,49 @@ Declarations: `A_TwoRR`: `RR`, `RR.refl_mem`, `RR.mono`, `fire_RR`, `move_RR`, `
 `cost_decidePWN2_sharp`, `cost_decideCompN2_le`; `A_TwoFinal`: `decidePolyN2`, `decidePolyN2_iff`,
 `cost_decidePolyN2_sharp`, `cost_decidePolyN2_le`, `mutationAcyclic_in_P_N2`, `mutationAcyclic_in_P_N2_sharp`.
 
+### (A4) row-free grid — owned by helper "A_Rows" (files `E2E/A_Rows*.lean`)
+
+Updated 2026-12-01. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_Rows agent"). All four files build, standard axioms only
+(24 lines in `Tests/Axioms5.lean`), no sorry/native_decide/new axioms, strict closure clean (318 modules). Line counts:
+`A_RowsFrame` 349 (of which ~320 copied from `A_Wild.wild_frame`), `A_RowsDecide` 403, `A_RowsCost` 309, `A_RowsFinal` 109.
+
+**Result.** `QuiverMutation.mutationAcyclic_in_P_N3_sharp` (`A_RowsFinal.lean:98`): for every skew `B`,
+`((decidePolyN3 B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN3 B).cost ≤ 9407·10¹⁶ (n + s + 3)^55`;
+`mutationAcyclic_in_P_N3` (`:104`): the same with `cost ≤ (n + s + 3)^81`. No hypothesis besides skewness.
+Breakdown of `55`: macro-step `Z⁴²` (`A_SharpC.PH.cJumpC`) × budget `NN + 2 ≤ 140197561 Z¹¹` = one run `Z⁵³`
+(`PH.cRunDC`); × `4(2n+1) ≤ 8Z` choices = `Z⁵⁴` per wild branch (`cost_decidePWN3_sharp`: `≤ 9406·10¹⁶ Z⁵⁴`); × `n`
+components = `Z⁵⁵`. Lower order: row search `≤ 262156 Z²¹` (`cRows_le`), validity checks and certificate `8Z·cXTwo ≤
+1283·10⁹ Z⁵⁴` (`A_TwoCost.PH.cXTwoB`). `81 = 55 + 26` (`9406·10¹⁶ ≤ 6²⁶`, `Z ≥ 6` on the wild branch).
+
+**The change.** `decidePolyN3 = decideCompN3` is `decidePolyN2` except at a candidate order (`runSeedN3`,
+`A_RowsDecide.lean:143`): after Berkowitz and the adjugate coefficients `Bs` of `Φ = phiIn B' σ`, `rowsC` (`:95`) computes
+the exact signs (`SelC.sgnC` = `Sel.sgnAt`, i.e. `Exact.signOf` at `t = ρ`, `q = 1`, bracket `[0, rowS Φ]`) of all
+entries of `adj(ρI − Φ)` (`Sel.adjEntry`) and of `ρ^{n−1} adj(ρ⁻¹I − Φ)` (`adjEntryM` `:35`, reversed coefficient lists;
+`eval_adjEntryM` `:38`), `2n²` queries, and takes the first nonzero row of each table (`pickRow` `:67`, `pairRows` `:85`).
+Then `runRows` (`:138`) runs `runOneN2` (unchanged: checked runner + two-test certificate at row `ch.1 = r₊`) over
+`choicesR n r₊ r₋` (`:114`, the `4(2n+1)` tuples `(r₊, r₋, σ, ε, j)`, `length_choicesR` `:131`); if a table has no
+nonzero row the order answers `false`.
+
+**Proofs.**
+* Soundness (`decidePWN3_sound` `:181`): `choicesR_sub` (`:118`, `choicesR n r₊ r₋ ⊆ choices n`) + `runOneN2_sound`
+  verbatim (soundness never looked at which grid point accepted).
+* Completeness (`wild_every_run_rows` `:192`, `every_run_of_yes_rows` `:304`, `decidePWN3_complete` `:356`): at the order
+  of `select_stage`, `Sel.sgnAt_spec` makes both tables exact; `exists_nonzero_rows` gives a nonzero row in each, so
+  `pickRow_isSome` (`:76`) / `pickRow_spec` (`:70`) give computed rows with nonzero adjugate rows. **`wild_frame_rows`**
+  (`A_RowsFrame.lean:27`) is `A.wild_frame` with the rows and their nonzero-ness as hypotheses (the proof is the old one
+  minus the `obtain … := exists_nonzero_rows`); the rest is `wild_every_run_two` at the computed rows.
+  `runOneN2_complete` (`:327`) factors out the tail of `decidePWN2_complete`.
+* Cost (`A_RowsCost.lean`): `cost_rowsC_le` (`:35`, `≤ cRows n s = rowTick + 2n²(adjTick + sigP n s) + 2n²`, charges as
+  in `SelC.perronSignC`), `cRows_le` (`:136`, `≤ 262156 Z²¹` from `SelC.sigP_le`), `cost_runSeedN3_le` (`:86`,
+  `≤ cSeedR n β s (cXTwo n β s)`: `A_Sharp.cSeedG` with `4(2n+1)` runs in place of `4n²(2n+1)` plus `cRows`),
+  `cost_decidePWN3_le` (`:118`), `PH.cSeedRC` (`:167`, `≤ 94057·10¹⁵ Z⁵⁴ + 8Z·Cc`), `cost_decidePWN3_sharp` (`:223`),
+  `cost_decideConnN3_le` (`:259`), `cost_decideCompN3_le` (`:270`); `A_RowsFinal`: `cost_decidePolyN3_sharp` (`:33`),
+  `cost_decidePolyN3_le` (`:60`). One run's cost lemma `A_TwoCost.cost_runOneN2_le` is reused through `choicesR_sub`.
+
+Build: `lake build QuiverMutation` builds the root module (the lib glob fails only in another agent's untracked
+`Collatz/Tern/Britton.lean`, not imported); `check_axioms.sh 5` OK (381/381). Remaining factor of the grid: the
+`4(2n+1)` choices `(σ, ε, j)` (one power of `Z`); per run, the root-approximation cache of (A3) would give `Z⁴⁶`.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)

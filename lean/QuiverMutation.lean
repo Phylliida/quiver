@@ -320,3 +320,7 @@ import QuiverMutation.E2E.A_TwoRun
 import QuiverMutation.E2E.A_TwoDecide
 import QuiverMutation.E2E.A_TwoCost
 import QuiverMutation.E2E.A_TwoFinal
+import QuiverMutation.E2E.A_RowsFrame
+import QuiverMutation.E2E.A_RowsDecide
+import QuiverMutation.E2E.A_RowsCost
+import QuiverMutation.E2E.A_RowsFinal

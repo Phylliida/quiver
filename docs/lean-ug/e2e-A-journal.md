@@ -233,3 +233,37 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Library build OK (an earlier failure was another agent's untracked Tang/CompileN.lean, transiently imported);
   check_axioms 5 OK (357/357). Commits dc5eecce, 1cf…(decide), 6354ebfa (cost/final), ceb7d385 (imports, axioms,
   blueprint). Journal left uncommitted (shared with the A_Sharp agent's section). Stopping.
+
+## A_Rows agent (2026-12-01)
+
+- Start: reading blueprint (sections 2, A, A2, A3, Interface) and journal head for build/axiom commands.
+- Reading A_TwoFinal/A_TwoDecide/A_TwoCost and line counts of relevant files.
+- Reading wild_frame / exists_nonzero_rows in DecideWildCert and choices in DecideWild.
+- Reading Exact.psiF, rawO, signOf, lamO, lamO_exact to see how to test lambda- rows.
+- Reading A_TwoCost.lean (cost chain to reuse).
+- Reading cSeedG (A_Sharp) and PH.cSeedGC, cost_decidePWG_sharpC (A_SharpC).
+- Searching existing uses of signOf / adjugate_scalar_sub_eq / psiF_split for a lambda- oracle.
+- Found Sel.sgnAt/adjEntry/goodRow (SelectSigns). Reading SelectCost costed versions (signOfC, goodRowC?).
+- Plan: files A_RowsFrame (wild_frame_rows copy), A_RowsDecide (rowsC via Sel.sgnC/adjEntry + reversed adjEntryM, choicesR, decidePWN3, sound/complete), A_RowsCost, A_RowsFinal. Checking journal for build/axiom/closure commands.
+- Creating E2E/A_RowsFrame.lean: wild_frame_rows = copy of A_Wild.wild_frame (lines 286-613) with rows as parameters.
+- Editing statement of wild_frame_rows (rows as params, drop rp-nonzero conjunct).
+- Compiling A_RowsFrame.lean (lake env lean, background).
+- lake not on PATH; using ~/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin. Recompiling A_RowsFrame (bg).
+- A_RowsFrame compiles (exit 0, no output). Building its olean (lake build module, bg) while writing A_RowsDecide.
+- Checking signatures: cost_tupG_le, cost_anyL_le, PH, rowS_Phi_le, abs_adjC_le, sign lemmas.
+- A_RowsFrame olean built. Writing A_RowsDecide.lean (adjEntryM, pickRow/pairRows, rowsC, choicesR, runRows, runSeedN3, decidePWN3 ... decideCompN3_iff).
+- Compiling A_RowsDecide.lean (bg).
+- A_RowsDecide compiles (one unused simp arg, removed). Building its olean (bg); writing A_RowsCost.lean.
+- Writing A_RowsCost.lean (cRows, cost_rowsC_le, cSeedR, cost_runSeedN3_le, cost_decidePWN3_le, cRows_le, PH.cSeedRC, cost_decidePWN3_sharp 9406e16 Z^54, Conn/Comp costs).
+- A_RowsDecide olean built. Compiling A_RowsCost.lean.
+- A_RowsCost compiles cleanly. Building its olean (bg) and writing A_RowsFinal.lean (K = 9407e16, exponent 55; k = 81).
+- A_RowsCost olean built. Wrote A_RowsFinal.lean; compiling.
+- A_RowsFinal compiles. Appending imports to QuiverMutation.lean and #print axioms lines to Tests/Axioms5.lean; checking git state of these files first.
+- Imports (4) and 24 #print axioms lines appended. Building A_RowsFinal module, then scratch axiom check (lean/Tests/AxiomsRowsScratch.lean, moved to old/ afterwards).
+- Scratch axiom check OK (24/24 standard); main theorems [propext, Classical.choice, Quot.sound]. Moving scratch file to old/, running strict closure.
+- Strict closure 318 modules, forbidden []; no sorry/native_decide/axiom in A_Rows*. Running full library build + check_axioms 5 (bg).
+- Lib build running. Drafting blueprint section (A4) row-free grid (insert before "## 3. Status").
+- Lib build: root QuiverMutation built OK; lib target fails only in another agent untracked Collatz/Tern/Britton.lean (not imported). check_axioms 5 OK (381/381). Removing unused rowsTick def from A_RowsDecide, rebuilding.
+- Blueprint (A4) line numbers updated after removal. Rebuilding root module + check_axioms 5 again.
+- Blueprint (A4) build line added. Checking git diffs of shared files before committing.
+- Journal reorganized: A_Rows lines moved out of the A_Cache section (they had been appended after its heading).
