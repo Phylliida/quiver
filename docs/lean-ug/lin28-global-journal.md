@@ -68,3 +68,21 @@
   connData_congr, episode_start_ratio (causal_chain_L' on g(min t T)), break/Euclid counts via noncalm steps.
 - pair_bound first half compiles (indexing, phases, hph/hgap/hcontr/hamp). Writing second half.
 - pair_bound COMPLETE (no sorry). Committing. Next: Strategy part 5 (never_return, fresh-select separation), then Final macro count + main theorem.
+- Strategy part 5 builds (never_return, FreshSel, fresh_sep). Committed. Next: Final macro count.
+- psi_step, macro_class build. Next: macro_count + lin28_main.
+- resets_bound and macro_count build (no sorry). Committed. Next: lin28_main (existence + Π_φ + bound) and axioms check.
+- lin28_main builds; #print axioms: propext, Classical.choice, Quot.sound only. Committed. Next: derive Generic from chamber (drop Setting.gen), variant with hsimple, imports + Tests/Axioms5.
+- Setting no longer carries genericity (Setting.gen := generic_of_chamber; Strategy imports LocalPE, PSDsel now
+  uses Accel.gram explicitly to avoid the Lin28.gram name clash). Added lin28_main_simple (h_min from target
+  simple roots via Accel.height_ge_of_simple). Final.lean header rewritten.
+- Appended 4 imports to lean/QuiverMutation.lean and 24 #print axioms lines to Tests/Axioms5.lean; root build
+  running in background. check_closure on my modules: clean (130 modules, nothing forbidden).
+
+## Status summary (2026-11-30)
+- lin28_main / lin28_main_simple: UNCONDITIONAL (standard axioms only). Count is in PSD-macro selections +
+  Euclidean macro-moves (the Accel.MacroUG currency); (F) for executing a PSD macro is not formalized.
+- Log 28 §6–§9: no mathematical gap. Made explicit: chain has distinct positions (n, not n+1); B−1 ≤ #bin-change
+  steps (frozen lower bins); within an epoch the fold never returns to a root (never_return), which is what
+  "each position is folded at most once per epoch" needs; macro count via |I|-potential + fresh-selection
+  separation instead of "≤ 2(n+1)^4 per phase".
+- Root module built (unrelated untracked KLR/Explicit/Support.lean fails, not imported by the root). Tests/Axioms5: all 24 Lin28 global lines report [propext, Classical.choice, Quot.sound]. Final commit.

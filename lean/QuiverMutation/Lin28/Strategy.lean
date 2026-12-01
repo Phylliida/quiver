@@ -1,6 +1,7 @@
 import QuiverMutation.AccelPoly
 import QuiverMutation.Lin28.Causal
 import QuiverMutation.Lin28.LocalHeights
+import QuiverMutation.Lin28.LocalPE
 
 /-!
 # Lin28 §1: the bin-ordered witnessed descent strategy
@@ -82,7 +83,7 @@ noncomputable def low (Γ : St B φ) (y : Fin n) : Finset (Fin n) :=
 
 /-- The PSD test of the witnessed folding of `y`, on the Gram matrix of `S = low y`. -/
 def PSDsel (Γ : St B φ) (y : Fin n) (P : Finset (Fin n)) : Prop :=
-  UGStrategy.PSDon (gram Γ (low hmin Γ y)) (P.subtype (· ∈ low hmin Γ y))
+  UGStrategy.PSDon (Accel.gram Γ (low hmin Γ y)) (P.subtype (· ∈ low hmin Γ y))
 
 end Defs
 
@@ -242,14 +243,17 @@ section Facts
 
 variable {B : Mat n} {φ : Fin n → ℝ} {w0 : Mat n} {hmin : ℝ}
 
-/-- The descent setting: `B` skew, `φ` generic with positive system `P = w₀Δ⁺`, and `0 < h_min ≤ h` on `P`. -/
+/-- The descent setting: `B` skew, a target chamber `w₀` with positive system `P_φ = w₀Δ⁺`, and
+`0 < h_min ≤ h` on `P_φ`. (Genericity of `φ` follows, `Setting.gen`.) -/
 structure Setting (B : Mat n) (φ : Fin n → ℝ) (w0 : Mat n) (hmin : ℝ) : Prop where
   skew : IsSkew B
-  gen : Generic B φ
   w : IsW (cartan B) w0
   pos : PosSys B φ = WPos B w0
   hm : 0 < hmin
   hle : ∀ β ∈ PosSys B φ, hmin ≤ ev φ β
+
+/-- A functional with a target chamber is generic. -/
+lemma Setting.gen (hs : Setting B φ w0 hmin) : Generic B φ := generic_of_chamber hs.skew hs.w hs.pos
 
 lemma ev_pos (Γ : St B φ) (k : Fin n) : 0 < ev φ (Γ.1 k) := (Γ.2.pos k).2
 

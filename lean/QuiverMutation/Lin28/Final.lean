@@ -5,17 +5,29 @@ import QuiverMutation.Lin28.LocalWired
 /-!
 # Lin28 §5–§10: the pattern potential along a run, and the final count
 
-Prover log 28 §5–§10 on runs of the strategy of `Lin28/Strategy.lean`, with the local layer
-(`Lin28/Local*.lean`, the wired versions in `LocalWired.lean`).
+Prover log 28 §5–§10 on runs of the strategy of `Lin28/Strategy.lean`, using the local layer (`Lin28/Local*.lean`,
+in its wired form `LocalWired.lean`, which needs no inputs beyond the descent setting).
 
-**The potential of a pair** `(ℓ, K)` at a state `Γ`: `F = F_K(P_K(γ_ℓ))` (`Fpot`), with the witness weights
-`v` chosen from the Gram matrix of the roots at `K` (`vK`), so that `F` is a function of the state.
+**The potential of a pair** `(ℓ, K)` at a state `Γ`: `F = F_K(P_K(γ_ℓ))` (`Fpot`), with the witness weights `v`
+chosen from the Gram matrix of the roots at `K` (`vK`), so that `F` is a function of the state.
 
-* `pivot_unique`: a firing determines its pivot.
-* `step_obtuse`: the pivot of a Euclidean step is obtuse to every position of a lower bin.
-* `pot_step` (§5.1, §5.3, §5.4): if the roots at `K` do not move, `K` lies in lower bins than `ℓ`, and `ℓ ∉ K`,
-  then one step raises `F` by at most `incE`: `0` for a firing, and `12 + log₂(h_old/h_new)` for a Euclidean
-  step.
+* `pot_step` (§5.1, §5.3, §5.4): if the roots at `K` do not move, `K` lies in lower bins than `ℓ ∉ K`, one step
+  raises `F` by at most `incE`: `0` for a firing, `12 + log₂(h_old/h_new)` for a Euclidean step.
+* `reset_pattern`, `pattAt`, `Charged`, `charged_props` (§2): the connected pattern charged with a reset.
+* `krun_of_firings`: a stretch of firings, seen from a fixed pattern, is a `KRun` of the local layer.
+* `phase_contract` (§3): along the phase of a reset, `F` drops by `1/7200`.
+* `window_amp` (§4): after the central phase of `2|K|−1` consecutive resets without breaks or Euclidean steps,
+  `F ≤ 21 + log₂ R`.
+* `episode_start_ratio` (§6–§7): the causal chain bounds the episode ratio at every episode start.
+* `pair_bound` (§7–§8): at most `10⁶(n+1)²(X+1)` resets are charged to one pair.
+* `resets_bound`, `macro_count` (§9): at most `10⁷(n+1)¹³(X+1)` completed resets, and at most
+  `10¹³ n¹⁷ (X+1)` macro-steps (PSD-macro selections and Euclidean macro-moves) in every run.
+* `lin28_main`, `lin28_main_simple` (§10): from every state the strategy halts at `Π_φ` within that many
+  macro-steps.
+
+A *macro-step* here is a selection step (which with the following `macroFire` steps forms one PSD macro,
+`Accel.MacroUG`) or a Euclidean macro-move: the currency of `Accel.accel_run_poly`. Executing a PSD macro with the
+four primitive macro-step types is the PSD folding tool (F) of the prompt, not formalized here.
 -/
 
 namespace QuiverMutation.Lin28
@@ -1406,6 +1418,20 @@ theorem lin28_main (hn : 1 ≤ n) (Γ₀ : St B φ) {H0 : ℝ} (hH0 : ∀ k, ev 
   exact ⟨T, g, hg0, hrun, hstop, halt_pi hs (g T) hstop, macro_count hs hrun h0 hH0' hn⟩
 
 end Global
+
+open Classical in
+/-- **The linear accelerated descent theorem**, with `h_min` given by the target simple roots: for `B` skew, a
+target chamber `w₀` (`P_φ = w₀Δ⁺`) and `0 < h ≤ φ(w₀ e_i)` for all `i`, from every state `Γ₀` with heights `≤ H₀`
+the strategy halts at `Π_φ` after at most `10¹³ n¹⁷ (log₂(H₀/h) + 1)` macro-steps. -/
+theorem lin28_main_simple {B : Mat n} {φ : Fin n → ℝ} {w0 : Mat n} (hB : IsSkew B) (hw0 : IsW (cartan B) w0)
+    (hP : PosSys B φ = WPos B w0) {h : ℝ} (hh : 0 < h) (hsimple : ∀ i, h ≤ ev φ (w0 *ᵥ simple i))
+    (hn : 1 ≤ n) (Γ₀ : St B φ) {H0 : ℝ} (hH0 : ∀ k, ev φ (Γ₀.1 k) ≤ H0) :
+    ∃ (T : ℕ) (g : ℕ → Cfg B φ), g 0 = ⟨Γ₀, none, ∅⟩ ∧ Run h g T ∧ (∀ c', ¬ LStep h (g T) c') ∧
+      (∃ π : Equiv.Perm (Fin n), ∀ i, (g T).st.1 i = w0 *ᵥ simple (π i)) ∧
+      ((((range T).filter fun t => IsMacro h (g t) (g (t + 1))).card : ℕ) : ℝ) ≤
+        10 ^ 13 * (n : ℝ) ^ 17 * (Real.logb 2 (H0 / h) + 1) := by
+  have hs : Setting B φ w0 h := ⟨hB, hw0, hP, hh, by rw [hP]; exact height_ge_of_simple hB hh.le hsimple⟩
+  exact lin28_main hs hn Γ₀ hH0
 
 
 end QuiverMutation.Lin28
