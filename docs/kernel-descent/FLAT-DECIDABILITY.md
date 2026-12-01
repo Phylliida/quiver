@@ -235,3 +235,20 @@ Numerics: `register5_check.py`, all pass.
     has no unipotent isometries. The prover then gives a repaired 14-vertex quiver whose visible space is 2×2 matrices.
 - **Still open:** the repeated eigenvalue has to be *negative* inside the invariant quotient. So no new
   undecidability bound yet.
+
+## Deliberate invisible relations (`improved-gadget-3.txt` lines 10971–11970), review 2026-11-30
+- **14-vertex three-batch quiver:** labelled restoring group exactly F₃, acting faithfully on the visible
+  determinant-form space (paper-level).
+- **16-vertex four-batch quiver, verified** (`register16_check.py`). P = E ⊗ [[1,−1],[−1,1]], where E is built from
+  the rank-2 matrices A and B; rank 4, corank 12, P𝟏 = 0, minimum budget 24.
+  - The word (1..8)(1..8) = 𝒜ℬ𝒜ℬ restores P, acts as the **identity on the visible space**, and sends hidden
+    (1,1,1,1) to (5161, 61513, 1, 1), exactly as claimed. That's a genuine invisible relation, (𝒜ℬ)² = 1 visibly but
+    not on the hidden space.
+  - Paper-level:
+    - independent left and right multiplication on 2×2 matrices;
+    - hidden stabilizer F₉;
+    - exact visible image F₃ ×_ℤ F₃, a fiber product over the abelian quotient ℤ, so still decidable.
+- **24-vertex ordinary-quiver version** (4 data + 4 marker rows), verified: QP = 0, Q𝟏 = 0, full corank 4.
+  Self-freezing argument as in SC2.
+- **Significance.** This is the first compact mutation system that "forgets" relations in the way the
+  undecidability strategy needs. What's missing is replacing the quotient ℤ by a group with undecidable word problem.

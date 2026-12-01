@@ -114,3 +114,13 @@
     statement, since unrestricted reachability is undecidable.
 - **Related, already formalized:** bounded reachability is *decidable* (`KDesc/BusyBeaver.lean`,
   `computablePred_within`, `within_of_bounded`), and the needed bound isn't computable from an undecidable source.
+
+## Tenth batch (`collatz quiver.txt` lines 7248–7937), coordinator review 2026-11-30 (paper-level)
+- **Triple-control architecture** (3 coordinates per block plus a control channel; 6m+6 vertices with one Tang
+  gadget). The control row v = (1,−2,1) has nonzero sum on every nonempty proper subset, so any *incomplete* reflection
+  syllable is detected and pushes the row permanently away ("incomplete operations cannot return"). That's a clean
+  rigidity mechanism for one-row designs.
+- **PSPACE-completeness with one fixed source:** bounded-weight reachability to B(C), with polynomial weight bounds,
+  via free filling length O(S) of the machine's acceptance words. Unverified.
+- **30-vertex numerical demonstration** (the prover's). Applied to Collatz this gives an upper-bound architecture; the
+  matching Ω(S(n)) is open there.
