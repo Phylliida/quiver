@@ -77,6 +77,11 @@ work for both a and −a, and the conjecture fails.
   - |Δh| = 1 on every edge, and h ≤ dist;
   - h(W_k) = dist(W_k) = k;
   - a and −a are exact negatives after each of 40 pair moves.
+- `unlabelled_check.py`: GN define monotonicity with *labelled* seeds (exact framed-matrix distance), which is what
+  the other checks compute. As a stricter test, with seeds identified up to simultaneous relabelling (B ↦ σBσ⁻¹,
+  C ↦ Cσ), the walk is still a geodesic through step 10 (67,223 seed classes).
+  - The proof extends to this case. Height is relabelling-invariant, and charge conservation gives v_w = σ⁻¹v_walk for
+    a path ending at the σ-relabelled seed.
 - `dense_pair_check.py`: an 8-vertex opposite-pair quiver (a weight-4 tournament E) behaves the same way: strict
   ascents for 80 steps, and a and −a stay negatives.
 

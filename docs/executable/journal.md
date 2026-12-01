@@ -249,3 +249,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: D4+D5 VERIFIED (build OK; std axioms). Committing; resuming agent on upper bound.
 - 2026-11-30: 4-cycle C-matrix stays block-diagonal (zeros) => GN Remark 2.4(3) variant (all C entries -> inf) not refuted by it. Testing dense 8-vertex opposite-pair quiver.
 - 2026-11-30: sign-coherence NOTE + wiki page written; committing.
+- 2026-11-30: user asks 'sure it's a counterexample?' — re-deriving each step; extra checks: e=4 BFS R=12, det C along walk.
+- 2026-11-30: user: check monotonicity definition. GN: labelled framed-matrix distance (matches BFS). Robustness: unlabelled (seeds up to permutation) BFS.
