@@ -14,3 +14,12 @@
 - Citation note: log 28 §3 applies PE(i) with λ = h∘s_y, but members σ_i of K with ⟨y,σ_i⟩ > 0 are λ-negative,
   so V12's PE(i) hypothesis "all σ positive at the current frame" fails as stated; the conclusion holds via the
   imaginary-cone form (z_K antidominant for W_K, so s_y z_K is in the imaginary cone, h > 0 there).
+- Blueprint committed (6fb5467), main messaged. Now writing Lin28/Local.lean (KRun, PK monotonicity, reset
+  contraction, amp_le_neighbors, amplitude_propagation) and Lin28/LocalHeights.lean (§1, §5.2 analytic, §5.3,
+  §5.4). Simplification: P_end ≥ −2310·T (|K| ≤ 10, v ≤ 231, last amplitude ≤ T) instead of −231T; contraction
+  factor 1 + 1/9240 still gives ≥ 1/7200 (log(1+1/9240) ≥ 1/9241 > log 2/7200).
+- Lin28/Local.lean builds: PatOK, PK, defK, FK, KRun, ampK, exists_last/first, PK_sub_smul, PK_step, PK_run (§5.1),
+  pair_fire_self, pair_step_ge, pair_mono, pair_ge_last, logb_ratio_ge, reset_contraction, phase_reset_contraction
+  (§3), amp_le_neighbors, PropData, amplitude_propagation, defK_after_central, FK_after_central (§4).
+  Note coordinator's labels: I1 = dominance, I2 = PE (imaginary-cone form), I3 = dihedral limit (my blueprint used
+  I1 = PE, I2 = dominance; to be harmonized in the blueprint).
