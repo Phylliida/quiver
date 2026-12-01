@@ -1272,3 +1272,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   decidePolyN = genuine Costed pipeline (decideCompN → decideConnN (n≤2 true / decideUnitC / decidePWN' = candidates ×
   choices × runOneN = runWildC jumpC with entry cap & fuel NN+2, then certStageC')). Dominant: cert stage Z^110.
   Agent fixed cost_jumpC_le non-polynomial in a (cost_jumpC_leS). RESULTS headline updated.
+
+## 2026-11-30 careful accounting
+- USER: do more careful accounting. Plan: (1) replace certStageC (Z^110) by two-test certificate (acyclic end Gram + λ₊ sign test; two_test_sound) → descent dominant (~Z^88); (2) audit/sharpen per-macro-step cost (oracle charge Z^33 on size Z^7 queries; affine jump). Spawning 2 agents.
