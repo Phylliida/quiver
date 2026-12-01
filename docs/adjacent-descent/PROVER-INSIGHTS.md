@@ -1382,3 +1382,25 @@ in X.
   (`imaginary_direction`).
 * **Lean note:** Lemma 2.1 needs the ADE classification and root counts (E₈: 240 roots). The current library is
   classification-free here. Without Lemma 2.1, the (F) bound gives n⁷.
+
+## RN5 Theorem N improved to 3·10⁷·n⁵·(X+1) (appended to prover-logs/reduce-n-power.txt; checked by hand 2026-11-30)
+
+**Same algorithm as RN.** Only the analysis is new.
+* **Grouping by reference time.** For each tracked position ℓ, group the resets by the end of the last completed
+  reset of ℓ before the witness fails.
+  * That time is always the last completed reset of some fold call: lower bins are frozen within a fold, a bin drop
+    ends the fold, and failure cannot happen inside a completed phase.
+  * Hence each position has ≤ E + 1 groups, and g ≤ 2n²(X+1). Groups no longer share an anchor.
+* **Overlap ≤ n.** Overlapping groups have distinct first-reset anchors. If two shared an anchor, the earlier group's
+  failure (strictly before t₂, since failures avoid completed phases) would invalidate the later group's witness.
+* **Common height bound.** Apply the causal chain from the common reference time t_G: log M_G = 1 + d_G + 2λ_G, where
+  d_G is the tracked root's own loss over [s_G, t_G] (counted ≤ n times by overlap) and λ_G is L's loss up to the
+  next completed reset (disjoint intervals). So Σ log M_G ≤ 6n²(X+1).
+* **Multi-anchor certificates.** Each reset's anchor gets a depth-0 certificate through M_G, and certificates persist
+  across anchor changes. At most 20n bad resets per segment, with s ≤ 4n²(X+1) segments.
+* **Totals.** N_reset ≤ 4·10⁶·n³(X+1), times 6n² per phase, gives n⁵.
+
+**Lead toward n⁴ (correct, not yet used).** The maximum-witness lemma: the entrywise max b of nonnegative witnesses
+with Gv ≤ 0 satisfies Gb ≤ 0 (and ≤ −1 on the union of supports), with b ≤ 231.
+
+**Remaining factors.** epochs n × positions n × charge positions n × phase n².

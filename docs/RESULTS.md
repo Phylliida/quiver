@@ -17,7 +17,9 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
-## Accelerated root descent in 3·10⁷·n⁶·(X+1) macro-steps (2026-11-30, proof checked by hand; Lean in progress)
+## Accelerated root descent in 3·10⁷·n⁵·(X+1) macro-steps (2026-11-30, proof checked by hand; Lean in progress)
+
+**Update (same day):** the same algorithm is shown to take 3·10⁷·n⁵·(X+1) macro-steps, by grouping resets by reference time with overlap ≤ n (`PROVER-INSIGHTS.md` RN5). The n⁶ account below remains valid.
 
 **The descent step of the polynomial-time algorithm takes O(n⁶·X) macro-steps** (prover proof in
 `prover-logs/reduce-n-power.txt`, answering `docs/adjacent-descent/PROVER-PROMPT-NEXPONENT.md`). It improves the R28

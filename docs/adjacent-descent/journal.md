@@ -1217,3 +1217,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   heights ≤ H0 ⇒ ∃ halting run ending at Π_φ with #IsMacro ≤ 10^13 n^17 (log2(H0/hmin)+1). CAVEAT: IsMacro counts
   PSD-macro selections + Euclidean moves (ACCEL-R unit); individual firings inside PSD blocks (macroFire) are uncounted
   — converting to the four primitive types needs (F) (not formalized).
+- USER: 'reduce n target.txt' claims n^5. Reading.
+- reduce-n-power.txt now also has the n^5 proof (same algorithm; reference-time grouping; overlap ≤ n; common causal
+  chain from t_G; multi-anchor certificates). HAND CHECK: OK. RN5 entry. Telling LinN agent to target n^5 assembly.
