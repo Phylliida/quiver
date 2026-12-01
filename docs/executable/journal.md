@@ -251,3 +251,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: sign-coherence NOTE + wiki page written; committing.
 - 2026-11-30: user asks 'sure it's a counterexample?' — re-deriving each step; extra checks: e=4 BFS R=12, det C along walk.
 - 2026-11-30: user: check monotonicity definition. GN: labelled framed-matrix distance (matches BFS). Robustness: unlabelled (seeds up to permutation) BFS.
+- 2026-11-30: user: interested in monotone on the MUTABLE part -> C4 example not monotone there (mutable part periodic). Testing mutable-monotone version on certified ascent rays from a corank-1 strict source (regular 5-tournament weight 4).
+- 2026-11-30: NOTE/wiki: counterexample scope = framed-graph monotone only; mutable-part version untouched. Experiment mutable_monotone_test.py running (backgrounded by user).

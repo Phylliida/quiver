@@ -86,6 +86,12 @@ work for both a and −a, and the conjecture fails.
   ascents for 80 steps, and a and −a stay negatives.
 
 ## Limits
+- **Monotone on the mutable part (the version the experts care about): not refuted.**
+  - The mutable part along μ goes B → μ₁B → −B → μ₂(−B) → B, so μ is not even simple in the mutable mutation graph.
+  - Opposite-column pair moves only visit finitely many labelled mutable quivers, so the mechanism can never satisfy
+    mutable-part monotonicity.
+  - What the example shows is that the formulations *as written* (GN Conj. 2.3 and BN Conj. 7.2, with monotonicity in
+    the framed exchange graph) are too weak, and should require monotonicity on the mutable part.
 - GN's Remark 2.4(3) suggests replacing the hypotheses by "every C-matrix entry tends to infinity". This example does
   **not** satisfy that:
   - C stays block-diagonal (entries exactly 0) in both the 4-vertex and 8-vertex examples.

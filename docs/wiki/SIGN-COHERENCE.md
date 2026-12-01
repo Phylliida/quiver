@@ -10,6 +10,7 @@ Status tags as in [INVARIANTS.md](INVARIANTS.md). The full note is `docs/sign-co
 | rows stay negatives | opposite-column pairs make pair-constant frozen rows evolve linearly, so a⁽ⁿ⁾ = −(−a)⁽ⁿ⁾ ≠ 0 at every even n; no common sign vector exists | [num] + pair formula |
 | μ is monotone | uses the grading v = 𝟏 (a strict source), KDesc Theorem A (heights are well defined), mod-4 parity (no flat steps, so every step changes h by ±1), h(W_k) = k along μ, and charge conservation with invertible C at the walk's seeds (lift to the exchange graph) | Theorem A **[Lean]** (`KDesc.descent_theorem`); rest [paper] + [num] (`gn_counterexample_check.py`) |
 | eventual version | Burcroff–Neville Conj. 7.2 fails too, for Q′ = principal framing + rows a, −a; the "eventual ⇒ asymptotic" direction of their equivalence needs care | [paper] |
+| scope | the example is NOT monotone on the mutable part (B → −B → B every 4 steps). So it refutes the conjectures only as literally written (monotone in the framed/principal exchange graph). The mutable-part version is untouched | |
 | what survives | GN Remark 2.4(3) variant ("all C-entries → ∞"): here C stays block-diagonal with zero entries; the 8-vertex dense test also keeps zeros | open |
 
 ## Related notions in our work
