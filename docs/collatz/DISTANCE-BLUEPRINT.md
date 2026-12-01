@@ -192,3 +192,32 @@ of Mathlib HNN extensions (`WordProblem` `tower`). **The main cost and risk.**
 
 ## Decisions (2026-11-30)
 User: go with family (a), the 388-vertex five-generator family; the upper bound comes after the lower bound. User: "most ambitious": after both 388-vertex bounds, transfer them to the 196-vertex family, then attempt the digit-weighted Ω(S) as a stretch.
+
+## 6. Upper bound on the 388-vertex family (Phase 1 addendum, 2026-11-30)
+
+**Statement (target).** For `n` reaching `1` there is a word `ks` with `mutateSeq ks src5 = relabel π (tgt5 n)` and
+`ks.length ≤ 8 K · S(n)²`, where `S(n)` is the size of an explicit relator derivation of `[c, W(n) b W(n)⁻¹] = 1`
+built from the trajectory (`S(n) = O(Σᵢ (nᵢ + 1)(nᵢ + T(n)))`, so `d = O(T(n)² M(n)⁴)` with `M(n)` the largest
+trajectory value). A bound polynomial in `T(n)` and the *bit lengths* is not available for our binary group: the odd
+step `s a^{6k} s⁻¹ = a^{2k}` is derived through `(a²)^k`, i.e. in unary (the ternary group of IDEAS batch 3 would
+fix this). The bound is honest about this.
+
+**Chain.**
+1. *Full moves with lengths* (`Tang/ForwardLen.lean`): a word of `ℓ` reflections with product `L` gives a mutation
+   word of length `4ℓ` (`mutEquivFixG_MSC_of_pairs`: `fullWord σ i` has length 4; reindex/scale keep the word).
+2. *M-cost* (`Tang/MCost.lean`): `(w, 1)` written with `c` generators `(g, g⁻¹)^{±1}` of `M` gives a reflection
+   word of length `2c` with product `Λ(w, 1)` (`Lhat_gen'`, `Lhat_gen_inv`: two reflections per generator).
+   Calculus: `(θ(g)g, 1)` costs `|g| + 1` (`(θ g, g)` via letters, then `(g, g⁻¹)`); conjugation by a word `d`
+   costs `2|d|` (`(d, θ d)`); products add.
+3. *Compile* (Tang's centrality, quantitatively): if `mk u = ∏ⱼ cⱼ rⱼ^{±} cⱼ⁻¹` with size
+   `S = Σ (2|cⱼ| + |rⱼ|)`, then `(wOf u, 1)` has M-cost `≤ K S²`. Uses `[x, ∏ yⱼ] = ∏ Pⱼ [x, yⱼ] Pⱼ⁻¹`,
+   `C Z C⁻¹ = [C, Z] Z`, `[q, Z] ∈ N` at cost `O(|Z|)` from `θ(Z)Z` and `θ(qZ)qZ`, `[x, n] = (x n x⁻¹) n⁻¹`.
+4. *Collatz derivation* (`Collatz/Derivation.lean`): along the trajectory, unary transport
+   `b_{2j} = t b_j t⁻¹` (`j` uses of relator 1, one of relator 2), `b_{2k+1} = s b_{6k+4} s⁻¹` (`k` uses of relator 3,
+   one of relator 4), the conversion `W(n) → aⁿ` (`O(n)` uses of relator 1), and the acceptance part
+   `[c, v⁻¹ b₁ v]` (`2T + 1` uses of relators 5–7). Gives `S(n)` explicitly.
+5. *Assembly* (`Collatz/DistanceUpper.lean`): `collatz_distance_upper`.
+
+**Cost / risk.** About 1500–2000 lines. Steps 1–2 low risk; step 3 medium (bookkeeping of free-group identities);
+step 4 medium-high (explicit identities with words, best done with a small "derivation" datatype and `simp`-checked
+identities per step).

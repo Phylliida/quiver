@@ -256,3 +256,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: write prover prompt for mutable-part monotone eventual sign coherence. Drafting docs/sign-coherence/PROVER-PROMPT-ESC.md.
 - 2026-11-30: mutable-monotone test: random 18 steps mostly coherent; slow rule 400 steps often incoherent but min vertex freq 0 (unbalanced). Analyzing per-run balance; adding LRU-ascent rule.
 - 2026-11-30: LRU balanced ascent rays: 360/360 coherent; slow rule unbalanced. Prover prompt PROVER-PROMPT-ESC.md done (lint clean). Committing.
+- 2026-11-30: distance agent: upper bound collatz_distance_upper (416*sizeBound^2; closed form 12,022,400((T+1)(M+1))^4). Verifying.
+- 2026-11-30: upper bound VERIFIED (build OK, std axioms). Committing; resuming agent on 196 transfer.

@@ -73,3 +73,26 @@ Axioms standard (scratch-DIST/AxiomsD4.lean). Next: D5 Collatz/DistanceMain.lean
   Collatz/GradedHNN, Collatz/BrittonCount, Tang/Discrepancy, Collatz/AffineAction, Collatz/DistanceMain.
 - NEXT (upper bound on 388 family): blueprint section in DISTANCE-BLUEPRINT.md first (constructive identity for
   [c, b_n] from the trajectory + length-tracking forward compilation through Tang's membership and full moves).
+- (coordinator: D5 committed 7e43f4e1; continue: upper-bound blueprint, then prove; message when upper bound done)
+- blueprint §6 (upper bound) written. Starting U1 Tang/ForwardLen.lean
+- build U1 ForwardLen.lean
+- U1 DONE: Tang/ForwardLen.lean (mutate_len_of_refl: ≤ 4ℓ mutations). Next U2 Tang/MCost.lean (M-word cost → refl length; NC calculus)
+- build U2 MCost.lean
+- U2 DONE: Tang/MCost.lean (mval/MC/NC calculus, NC.conj, NC_gen, refl_len_of_NC: ≤ 2c reflections). Next U3 Tang/CompileN.lean (relator derivation in F_{k+1} ⇒ NC(commWP u) ≤ 108 S²)
+- build U3 CompileN.lean (try 1)
+- U3 DONE: Tang/CompileN.lean (dval/dsize, NC_comm_letter/word/conj/dval, NC_commWP_of_dval ≤ 52 S²,
+  refl_len_of_dval ≤ 104 S²). Next U4 Collatz/Derivation.lean: RD x A S (terms A, size S) calculus with additive
+  conj cost (S + |d|·A, avoids 2^T blowup); X_h (t a^h t⁻¹ ≡ a^{2h}), Y, Z_k, Q; even/odd steps; path; binary Δ;
+  acceptance via relators 5–7.
+- build U4 part 1 (RD calculus, X, Y, Z, Q)
+- U4 part 1 builds (RD calculus, X, Y, Z, Q). Writing part 2 (steps, path, binary, acceptance, final)
+- build U4 part 2
+- U4 DONE: Collatz/Derivation.lean builds (RD calculus, X/Y/Z/Q, even/odd steps, path, binary, acceptance, RD_collatzWordBin). Next U5 Collatz/DistanceUpper.lean (assembly)
+- build U5 DistanceUpper.lean
+## UPPER BOUND DONE (388 family): Collatz/DistanceUpper.lean
+- collatz_distance_upper : ∃ ks π, mutateSeq ks src5 = relabel π (tgt5 n) ∧ ks.length ≤ 416 · sizeBound n ²,
+  sizeBound n = explicit polynomial in n, T = collatzStop n, M = trajMax n (largest trajectory value);
+  sizeBound_le : sizeBound n ≤ 170 ((T+1)(M+1))²; collatz_distance_upper' : ≤ 12 022 400 ((T+1)(M+1))⁴.
+- New files: Tang/ForwardLen (U1), Tang/MCost (U2), Tang/CompileN (U3), Collatz/Derivation (U4),
+  Collatz/DistanceUpper (U5); 1079 lines. Axioms standard (scratch-DIST/AxiomsU.lean). No sorry.
+- Remaining: 196-vertex transfer (both bounds), then the digit-weighted stretch (blueprint first).

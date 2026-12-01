@@ -36,7 +36,13 @@ Done in Lean:
   Mutation distance is at least 8·T(n) − 4, while the targets have only O(log n)-digit entries; for n = 27 that is
   ≥ 884 mutations.
 
-Next: the matching upper bound, then the 196-vertex transfer, then the digit-weighted stretch.
+- **Upper bound:** `collatz_distance_upper` (`Collatz/DistanceUpper.lean`). The source reaches target(n) in at most
+  416·S(n)² mutations, and `collatz_distance_upper'` gives ≤ 12,022,400·((T(n)+1)(M(n)+1))⁴, where M(n) is the largest
+  trajectory value. So **8T(n) − 4 ≤ d(n) ≤ O(T(n)⁴M(n)⁴)**.
+  - This is polynomial in the trajectory *values*, not their bit lengths. The binary group's odd step
+    s a^{6k} s⁻¹ = a^{2k} is only derivable in unary; the ternary group (IDEAS batch 3) would fix it.
+
+Next: transfer both bounds to the 196-vertex family, then the digit-weighted stretch.
 
 ## Prover claims (unverified, numerically spot-checked where noted)
 
