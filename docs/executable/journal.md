@@ -334,3 +334,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: ESC S1 VERIFIED; Ren R1 VERIFIED (higman_embedding etc std axioms). Committing S1 + R1 cone.
 - 2026-12-01: ESC S2 reported. Export slow: wmat on function-matrices is exponential in #eval; need tuple-based wmatT. Verifying S2.
 - 2026-12-01: ESC S2 VERIFIED (shortest_block via Theorem A). Committing.
+- 2026-12-01: ESC S3 reported (esc_counterexample). Verifying.
+- 2026-12-01: ESC S3 VERIFIED: esc_counterexample (std axioms). Committing. Distance agent idle.

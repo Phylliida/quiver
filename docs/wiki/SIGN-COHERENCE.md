@@ -22,3 +22,21 @@ Status tags as in [INVARIANTS.md](INVARIANTS.md). The full note is `docs/sign-co
   an escape state, the sign pattern is "−ε at the last mutated vertex, ε elsewhere", with orientation ε invariant.
 - **Gradings and monotone sequences.** In a strict-source class, strictly ascending sequences are exchange-graph
   geodesics whenever no step is flat (Theorem A plus parity). This is a general way to certify monotone sequences.
+
+## Formalized (Lean, 2026-12-01)
+**`SignCoherence.esc_counterexample`** (`lean/QuiverMutation/SignCoherence/Main.lean`), standard axioms only. It is
+about the explicit 18 × 18 matrix `escB` (16 mutable vertices, 2 frozen) and the sequence (1..16)^∞:
+- **monotone on the mutable part:** every word reaching the labelled B^(t) has at least t letters, and the walk itself
+  has exactly t (so d(B₀, B^(t)) = t);
+- **never sign-coherent at block endpoints:** the two frozen rows are exact nonzero negatives;
+- reduced and balanced.
+
+**Proof route.**
+- Symbolic checkpoint dynamics (`letter_step`).
+- KDesc Theorem A in place of the commutation/regrouping steps: a shortest word regroups into block letters
+  (`shortest_block`).
+- G ∩ Gᵀ = {I} (`GGt`, with −I ∉ G via G mod 8), and a free-reduction length bound.
+
+So the mutable-part version of eventual sign coherence (Gekhtman–Nakanishi Conj. 2.3 / Burcroff–Neville Conj. 7.2,
+monotonicity read on the mutable part) is **refuted in Lean**.
+

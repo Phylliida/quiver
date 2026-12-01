@@ -17,3 +17,5 @@
 - KerLemma: budget_blockConst + isStrictSource_B0 PROVED. Writing Descent.lean (normalize_len, desc_len, descPath_indep, block_path, shortest_block)
 ## S2 DONE: Kernel.lean, KerLemma.lean (ker_blockConst, budget_blockConst, isStrictSource_B0), Descent.lean (normalize_len, desc_len, descPath_indep, block_path, shortest_block). std axioms scratch-ESC/AxiomsS2.lean. Next S3: Group.lean (F-invariance, G∩G^T, mod 8, alt reduction, C powers), Main.lean.
 - S3: writing Group.lean (prodR, F-invariance, mod4/mod8, GGt, red2, altW, C/D growth, length bound)
+- Group.lean builds (GGt, length_of_prodR_eq_Dpow). Writing Main.lean (applyB_X, par_X, lower_16N, theorem1, headline)
+## S3 DONE: Group.lean (GGt, length_of_prodR_eq_Dpow), Main.lean (applyB_X, par_X, lower_16N, monotone, walk_reaches, esc_counterexample). std axioms scratch-ESC/AxiomsS3.lean. All SignCoherence files: Block, Checkpoint, Letter, Walk, Kernel, KerLemma, Descent, Group, Main.
