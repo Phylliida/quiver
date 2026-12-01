@@ -50,7 +50,12 @@ Done in Lean:
   - some path has length ≤ 374,400·S(n)² ≤ 1.08·10¹⁰·((T+1)(M+1))⁴.
   - `collatz196_iff` confirms it is the same family as `collatz_quiverBinSC2_iff`.
 
-Next: the digit-weighted stretch, blueprinted first.
+- **Band project** (digit-weighted distance), in progress:
+  - G_tern and its 620-vertex family are done (`tern_iff`).
+  - **Transfer:** `area_of_mutateSeq` (generic) and `tern_transfer` show that a mutation word of length d yields a
+    relator derivation of the target with at most d/4 terms, so area ≤ d/4.
+  - Remaining: the band area lower bound A(u_n) ≥ 2Δ(n) + 2δ(n) + 1 (small-cancellation agent, corridors on
+    `SmallCancel/Diagram`). Then d ≥ 8Δ + 8δ + 4 is a one-line assembly.
 
 ## Prover claims (unverified, numerically spot-checked where noted)
 

@@ -117,7 +117,7 @@ The target entries have `O(log n)` bits, because `ternA` has length `O(log₃ n)
 
 ## 5. B4: the transfer, mutation words to derivations (DIST)
 
-`Tang/AreaTransfer.lean`, generic in the presentation. The statement:
+`Collatz/AreaTransfer.lean` (**done**, 577 lines; instantiated in `Collatz/Tern/Transfer.lean` as `tern_transfer`), generic in the presentation. The statement:
 
 ```lean
 theorem area_of_mutateSeq (ρ : LetterRep k) (rels : List (Word (k+1))) (u : Word (k+1))

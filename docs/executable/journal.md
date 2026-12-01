@@ -275,3 +275,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: new batches recorded (FLAT-DECIDABILITY 27/31 section, IDEAS batch 16, wiki rows); perm_certificates_check.py exact. Committing.
 - 2026-12-01: distance agent: G_tern + 620-vertex family (Collatz/Tern/). Verifying.
 - 2026-12-01: G_tern milestone VERIFIED (tern_iff Mat 620; std axioms). Committing.
+- 2026-12-01: distance agent: B4 transfer (area_of_mutateSeq, tern_transfer). Verifying.
+- 2026-12-01: B4 transfer VERIFIED (area_of_mutateSeq, tern_transfer; std axioms). Committing.

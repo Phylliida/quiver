@@ -148,3 +148,7 @@ Axioms standard (scratch-DIST/Axioms196.lean, AxiomsU196.lean). Blueprint §7 up
 - Tern/Group.lean builds (collatz3_ac). Wrote Tern/Presentation.lean; building.
 - Tern/Presentation.lean builds: isTrivial_ternWord_iff, gens3_inf (standard axioms). Next: Tern/Quiver.lean (620-vertex family).
 ## MILESTONE B1+B3 (G_tern + 620 family) DONE: Tern/{Defs,Graph,Base,Group,Presentation,Quiver}.lean; tern_iff, isTrivial_ternWord_iff, collatz3_ac, gens3_inf standard axioms (scratch-DIST/AxiomsT1/T2). Next: B4 transfer Tang/AreaTransfer.lean.
+- B4 design: file Collatz/AreaTransfer.lean (namespace Collatz; reuses generic orep2/oexp2/orefl2 from AffineTwoGen). wr y σ wreath perms, IsW, Cheap (AreaLE budgets per sheet), disc recursion, letters JJ/AA/X, read-off. Writing.
+- wrote Collatz/AreaTransfer.lean (~560 lines); building
+- AreaTransfer.lean builds: area_of_mutateSeq (577 lines, std axioms). Wrote Tern/Transfer.lean (tern_transfer).
+## MILESTONE B4 (transfer) DONE: Collatz/AreaTransfer.lean area_of_mutateSeq (generic) + Tern/Transfer.lean tern_transfer (std axioms). Blueprint §5 file name: Collatz/AreaTransfer.lean (not Tang/).
