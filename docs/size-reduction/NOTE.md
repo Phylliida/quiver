@@ -36,3 +36,6 @@ Next: blueprint agent (when a slot frees): verify (A) rigorously, design (B)/(C)
   (`Exec/PerProgramSC2.lean`): N = 192(Q+1)(nS+1) + 76; Antihydra 4,108; K211 122,764; K215 125,068 (theorems).
   Correction to claim 6 of SELF-CANCEL.md: reflection-group elements are ≡ I or ≡ Smat (mod 4) by parity of length,
   not ≡ I; −L_w ≡ −I is neither, so the conclusion stands.
+- **Smallest verified undecidable mutation class: 244 vertices** (`KLR/Bridge.lean`): `klr_undecidable_quiver :
+  ∃ B₀ : Mat 244, IsSkew B₀ ∧ ¬ ComputablePred (MutEquiv B₀ ·)`. Kegel–Li–Ren's 3/9 group (backported, `KLR/`) +
+  TwoGen + SC2 (24·9 + 28); reduction computable by `Tang/ComputabilitySC2.lean`. Existential seed (explicit seed: phase B).

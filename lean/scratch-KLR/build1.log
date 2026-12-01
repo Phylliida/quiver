@@ -1,0 +1,72 @@
+✖ [1164/1226] Building QuiverMutation.KLR.Machine.FixedTuringMachine (2.0s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/KLR/Machine/FixedTuringMachine.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/Machine/FixedTuringMachine.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/Machine/FixedTuringMachine.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/Machine/FixedTuringMachine.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/Machine/FixedTuringMachine.setup.json --json
+error: QuiverMutation/KLR/Machine/FixedTuringMachine.lean:187:28: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+error: QuiverMutation/KLR/Machine/FixedTuringMachine.lean:187:39: Expected type must not contain metavariables
+  1 < ?m.389
+error: Lean exited with code 1
+✔ [1165/1226] Built QuiverMutation.KLR.Machine.TM1BinaryAdapter (2.2s)
+✔ [1166/1226] Built QuiverMutation.KLR.Presentation (2.3s)
+✔ [1167/1226] Built QuiverMutation.KLR.GroupTheory.MultipleHNN (2.4s)
+✔ [1168/1226] Built QuiverMutation.KLR.GroupTheory.CoprodILemmas (2.8s)
+✔ [1169/1226] Built QuiverMutation.KLR.Computability (1.8s)
+✖ [1170/1226] Building QuiverMutation.KLR.Borisov.Model.HNNModel (2.5s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/KLR/Borisov/Model/HNNModel.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/Borisov/Model/HNNModel.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/Borisov/Model/HNNModel.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/Borisov/Model/HNNModel.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/Borisov/Model/HNNModel.setup.json --json
+error: QuiverMutation/KLR/Borisov/Model/HNNModel.lean:72:58: unsolved goals
+case a
+⊢ (FreeGroup.of 1 ^ 4).sum = (FreeGroup.of 1 ^ 4).sum
+error: Lean exited with code 1
+✔ [1171/1226] Built QuiverMutation.KLR.Thue.Core (1.8s)
+✔ [1172/1226] Built QuiverMutation.KLR.GroupTheory.MultipleHNN.Flat (3.6s)
+✔ [1173/1226] Built QuiverMutation.KLR.GroupTheory.HNNLemmas (6.5s)
+✔ [1174/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.Reduction (1.9s)
+✔ [1175/1226] Built QuiverMutation.KLR.Machine.ThueBridge (1.0s)
+✔ [1176/1226] Built QuiverMutation.KLR.GroupTheory.MultipleHNN.FlatUniqueness (3.3s)
+✔ [1177/1226] Built QuiverMutation.KLR.Thue.FiniteReindex (2.0s)
+✔ [1178/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.FinalStage (2.3s)
+✔ [1179/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.Padding (2.4s)
+⚠ [1180/1226] Built QuiverMutation.KLR.Machine.PostMachineThue (2.7s)
+warning: QuiverMutation/KLR/Machine/PostMachineThue.lean:373:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1181/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.BinaryStage (2.3s)
+✔ [1182/1226] Built QuiverMutation.KLR.Machine.TM0PostAdapter (2.1s)
+✔ [1183/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.PriorityStage (2.7s)
+✔ [1184/1226] Built QuiverMutation.KLR.Machine.SupportedTM1Thue (1.0s)
+✔ [1186/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.Compression (2.3s)
+✔ [1187/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.RowSelection (3.9s)
+⚠ [1188/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.PriorityForward (2.5s)
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:205:13: This simp argument is unused:
+  leftBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵l̵e̵f̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:219:13: This simp argument is unused:
+  rightBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵i̵g̵h̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:204:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:218:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [1189/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.ContextualSelection (2.6s)
+✔ [1190/1226] Built QuiverMutation.KLR.Thue.Matiyasevich.PriorityReflection (2.3s)
+Some required targets logged failures:
+- QuiverMutation.KLR.Machine.FixedTuringMachine
+- QuiverMutation.KLR.Borisov.Model.HNNModel
+error: build failed
+
+real	0m22.732s
+user	1m27.209s
+sys	0m19.701s

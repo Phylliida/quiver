@@ -1,0 +1,80 @@
+⚠ [1111/1227] Replayed QuiverMutation.KLR.AdianRabin.MillerTancer.Amalgam
+warning: QuiverMutation/KLR/AdianRabin/MillerTancer/Amalgam.lean:163:4: 'simp [Function.comp_def, FP.evalWord]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/AdianRabin/MillerTancer/Amalgam.lean:163:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1167/1227] Replayed QuiverMutation.KLR.Machine.PostMachineThue
+warning: QuiverMutation/KLR/Machine/PostMachineThue.lean:373:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1180/1227] Replayed QuiverMutation.KLR.Thue.Matiyasevich.PriorityForward
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:205:13: This simp argument is unused:
+  leftBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵l̵e̵f̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:219:13: This simp argument is unused:
+  rightBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵i̵g̵h̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:204:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:218:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1205/1227] Replayed QuiverMutation.KLR.Borisov.Assertions.AssertionIV
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:618:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:618:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:630:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:630:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [1297/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.LeftNormalForm (3.7s)
+✔ [1298/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.LeftSplit (2.5s)
+⚠ [1299/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.LeftNormalForm (4.3s)
+warning: QuiverMutation/KLR/AdianRabin/Gordon/LeftNormalForm.lean:151:61: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/AdianRabin/Gordon/LeftNormalForm.lean:151:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/KLR/AdianRabin/Gordon/LeftNormalForm.lean:159:60: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/AdianRabin/Gordon/LeftNormalForm.lean:159:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/KLR/AdianRabin/Gordon/LeftNormalForm.lean:420:8: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [1300/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.Embedding (2.5s)
+✔ [1301/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.LeftInjective (5.1s)
+✔ [1302/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.Family (2.4s)
+✔ [1303/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.Embedding (3.6s)
+✔ [1304/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.Compressed (3.3s)
+✔ [1305/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.Family (1.9s)
+✔ [1306/1307] Built QuiverMutation.KLR.AdianRabin (2.4s)
+✔ [1307/1307] Built QuiverMutation.KLR.Main (2.3s)
+Build completed successfully (1307 jobs).
+
+real	0m26.110s
+user	0m42.058s
+sys	0m9.162s

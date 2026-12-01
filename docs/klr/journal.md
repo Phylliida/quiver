@@ -27,3 +27,15 @@
 
 ## A2 start
 - Reading Tang/Computability.lean, ComputabilityS.lean, MainS.lean to model SC2 computability
+- writing Tang/ComputabilitySC2.lean (primrec u ↦ quiverOfSC2 ρ rels (YTP ρ rels u)); checking needed names
+- build Tang.ComputabilitySC2 first try
+- fix: mul_add before ih
+- ComputabilitySC2 builds. Writing KLR/Bridge.lean
+- KLR/Bridge builds first try. Axiom check A2
+## A2 DONE
+- New Tang/ComputabilitySC2.lean (primrec_quiverOfSC2_YTP, any letter rep), new KLR/Bridge.lean:
+  wordProblem_iff_isTrivial, klr_isTrivial_undecidable, tgtQSC2two_computable, undecidable_quiver_of_rels,
+  klr_undecidable_quiver : ∃ B₀ : Mat 244, IsSkew B₀ ∧ ¬ ComputablePred (MutEquiv B₀ ·). Axioms standard (scratch-KLR/AxiomsA2.lean).
+
+## Phase B start
+- Reading their machine pipeline (FixedTuringMachine rest, SupportedTM1Thue, TM1BinaryAdapter, FiniteReindex) to locate choice/noncomputability

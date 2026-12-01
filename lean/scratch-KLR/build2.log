@@ -1,0 +1,122 @@
+⚠ [912/979] Replayed QuiverMutation.KLR.Machine.PostMachineThue
+warning: QuiverMutation/KLR/Machine/PostMachineThue.lean:373:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [925/979] Replayed QuiverMutation.KLR.Thue.Matiyasevich.PriorityForward
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:205:13: This simp argument is unused:
+  leftBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵l̵e̵f̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:219:13: This simp argument is unused:
+  rightBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵i̵g̵h̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:204:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:218:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [1188/1226] Built QuiverMutation.KLR.Machine.FixedTuringMachine (2.0s)
+✔ [1189/1226] Built QuiverMutation.KLR.Borisov.Model.HNNModel (2.7s)
+✔ [1190/1226] Built QuiverMutation.KLR.Thue.FixedSeed (1.9s)
+✔ [1191/1226] Built QuiverMutation.KLR.Thue.StandingDatum (2.8s)
+✔ [1192/1226] Built QuiverMutation.KLR.Thue (1.8s)
+✔ [1193/1226] Built QuiverMutation.KLR.Host.Presentation (2.1s)
+✔ [1194/1226] Built QuiverMutation.KLR.Borisov.Model.Intersections (2.1s)
+✔ [1195/1226] Built QuiverMutation.KLR.Borisov.Construction (3.1s)
+✔ [1196/1226] Built QuiverMutation.KLR.Borisov.Model.CStage (3.1s)
+✔ [1197/1226] Built QuiverMutation.KLR.Borisov.Assertions.AssertionIVBoundary (2.6s)
+✔ [1198/1226] Built QuiverMutation.KLR.Borisov.Model.G0HNN (2.0s)
+✔ [1199/1226] Built QuiverMutation.KLR.Borisov.Model.ContextNormalForm (2.6s)
+✔ [1200/1226] Built QuiverMutation.KLR.Borisov.Assertions.Lemma4Pinch (4.7s)
+✔ [1201/1226] Built QuiverMutation.KLR.Borisov.Model.G0NormalForm (2.7s)
+✔ [1202/1226] Built QuiverMutation.KLR.Borisov.Model.ConverseCore (2.2s)
+✔ [1203/1226] Built QuiverMutation.KLR.Borisov.Assertions.PinchCoefficientClassification (2.7s)
+⚠ [1204/1226] Built QuiverMutation.KLR.Borisov.Assertions.AssertionIV (2.0s)
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:618:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:618:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:630:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:630:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [1205/1226] Built QuiverMutation.KLR.Borisov.Assertions.CoefficientShapes (2.2s)
+✔ [1206/1226] Built QuiverMutation.KLR.Borisov.Model.FinalModel (5.3s)
+✔ [1207/1226] Built QuiverMutation.KLR.Borisov.Assertions.AssertionV (2.5s)
+✔ [1208/1226] Built QuiverMutation.KLR.Host.Compression (11s)
+✔ [1209/1226] Built QuiverMutation.KLR.Borisov.Assertions.InputsBridge (2.2s)
+✔ [1210/1226] Built QuiverMutation.KLR.Borisov.Model.FinalModelInjective (4.4s)
+✔ [1211/1226] Built QuiverMutation.KLR.Borisov.Assertions.CoefficientSigns (2.3s)
+✔ [1212/1226] Built QuiverMutation.KLR.Host.ZBaseIntersections (2.4s)
+✔ [1213/1226] Built QuiverMutation.KLR.Borisov.Assertions.ConditionalConverse (2.1s)
+✔ [1214/1226] Built QuiverMutation.KLR.Borisov.Mod5.Quotient (2.6s)
+✔ [1215/1226] Built QuiverMutation.KLR.Borisov.Mod5.BaseWords (2.5s)
+✔ [1216/1226] Built QuiverMutation.KLR.Host.YStage (9.5s)
+✔ [1217/1226] Built QuiverMutation.KLR.Borisov.Mod5.WordLength (2.3s)
+✖ [1218/1226] Building QuiverMutation.KLR.Borisov.Mod5.Sparsity (2.2s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/KLR/Borisov/Mod5/Sparsity.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/Borisov/Mod5/Sparsity.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/Borisov/Mod5/Sparsity.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/Borisov/Mod5/Sparsity.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/Borisov/Mod5/Sparsity.setup.json --json
+error: QuiverMutation/KLR/Borisov/Mod5/Sparsity.lean:220:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CoprodI.Word.equiv (letterProd (baseLetters ?rules ?letters))).toList.length
+in the target expression
+  (fun x => (CoprodI.Word.equiv x).toList.length) (letterProd (baseLetters datum.F (List.map Prod.fst w.toWord))) =
+    (fun x => (CoprodI.Word.equiv x).toList.length) (modD ^ f * (invertFactors ^ Q.length) (modE ^ r))
+
+datum : Thue.StandingDatum
+Q : List (Fin 2)
+f r : ℤ
+w : FreeGroup Basis
+heval : (uLift datum) w = d3 ^ f * positive3 Q * e3 ^ r
+hpositive : AllPositive w.toWord
+hquot : quotientEval datum.F (List.map Prod.fst w.toWord) = gamma3ToQuotient (d3 ^ f * positive3 Q * e3 ^ r)
+hleft : letterProd (baseLetters datum.F (List.map Prod.fst w.toWord)) = modD ^ f * (invertFactors ^ Q.length) (modE ^ r)
+hlength :
+  (fun x => (CoprodI.Word.equiv x).toList.length) (letterProd (baseLetters datum.F (List.map Prod.fst w.toWord))) =
+    (fun x => (CoprodI.Word.equiv x).toList.length) (modD ^ f * (invertFactors ^ Q.length) (modE ^ r))
+⊢ ruleCount w.toWord ≤ 1
+error: QuiverMutation/KLR/Borisov/Mod5/Sparsity.lean:239:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CoprodI.Word.equiv (letterProd (baseLetters ?rules ?letters))).toList.length
+in the target expression
+  (fun x => (CoprodI.Word.equiv x).toList.length) (letterProd (baseLetters datum.E (List.map Prod.fst w.toWord))) =
+    (fun x => (CoprodI.Word.equiv x).toList.length) (modD ^ f * (invertFactors ^ Q.length) (modE ^ r))
+
+datum : Thue.StandingDatum
+Q : List (Fin 2)
+f r : ℤ
+w : FreeGroup Basis
+heval : (vLift datum) w = d3 ^ f * positive3 Q * e3 ^ r
+hpositive : AllPositive w.toWord
+hquot : quotientEval datum.E (List.map Prod.fst w.toWord) = gamma3ToQuotient (d3 ^ f * positive3 Q * e3 ^ r)
+hleft : letterProd (baseLetters datum.E (List.map Prod.fst w.toWord)) = modD ^ f * (invertFactors ^ Q.length) (modE ^ r)
+hlength :
+  (fun x => (CoprodI.Word.equiv x).toList.length) (letterProd (baseLetters datum.E (List.map Prod.fst w.toWord))) =
+    (fun x => (CoprodI.Word.equiv x).toList.length) (modD ^ f * (invertFactors ^ Q.length) (modE ^ r))
+⊢ ruleCount w.toWord ≤ 1
+error: Lean exited with code 1
+✔ [1220/1226] Built QuiverMutation.KLR.Host.ZIntersections (3.5s)
+✔ [1221/1226] Built QuiverMutation.KLR.Host.KcModel (3.7s)
+✔ [1222/1226] Built QuiverMutation.KLR.Host.ThetaCT (3.0s)
+✔ [1223/1226] Built QuiverMutation.KLR.Host.ZStage (14s)
+✔ [1224/1226] Built QuiverMutation.KLR.Host.CompressionInjective (8.0s)
+Some required targets logged failures:
+- QuiverMutation.KLR.Borisov.Mod5.Sparsity
+error: build failed
+
+real	1m8.193s
+user	3m28.640s
+sys	0m30.403s

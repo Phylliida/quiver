@@ -1,0 +1,92 @@
+⚠ [1165/1307] Replayed QuiverMutation.KLR.Machine.PostMachineThue
+warning: QuiverMutation/KLR/Machine/PostMachineThue.lean:373:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1178/1307] Replayed QuiverMutation.KLR.Thue.Matiyasevich.PriorityForward
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:205:13: This simp argument is unused:
+  leftBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵l̵e̵f̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:219:13: This simp argument is unused:
+  rightBlock
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵i̵g̵h̵t̵B̵l̵o̵c̵k̵,̵ ̵e̵n̵c̵o̵d̵e̵,̵[̲e̲n̲c̲o̲d̲e̲,̲ liftBinary_append, liftBit, a, liftBinary_nil, List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:204:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuiverMutation/KLR/Thue/Matiyasevich/PriorityForward.lean:218:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1203/1307] Replayed QuiverMutation.KLR.Borisov.Assertions.AssertionIV
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:618:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:618:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:630:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/Borisov/Assertions/AssertionIV.lean:630:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [1288/1307] Built QuiverMutation.KLR.Host (2.2s)
+✔ [1289/1307] Built QuiverMutation.KLR.Host.Abelianization (2.5s)
+✔ [1290/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.Construction (2.0s)
+✖ [1291/1307] Building QuiverMutation.KLR.AdianRabin.MillerTancer.LeftNormalForm (3.4s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.setup.json --json
+error: QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.lean:180:53: unsolved goals
+G : Type
+inst✝ : Group G
+z : G
+h : (old z * beta)⁻¹ * beta⁻¹ = 1
+⊢ (FreeGroup.of () ^ 2)⁻¹ = (FreeGroup.of ())⁻¹ * (FreeGroup.of ())⁻¹
+warning: QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.lean:181:26: This simp argument is unused:
+  pow_two
+
+Hint: Omit it from the simp argument list.
+  simp [zpow_neg,̵ ̵p̵o̵w̵_̵t̵w̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QuiverMutation/KLR/AdianRabin/MillerTancer/LeftNormalForm.lean:204:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CoprodI.NeWord.singleton w hw).prod
+in the target expression
+  (CoprodI.of w)⁻¹ * ((CoprodI.of (FreeGroup.of ()))⁻¹ * (CoprodI.of w * CoprodI.of (FreeGroup.of ()))) =
+    (CoprodI.of w)⁻¹ * (CoprodI.of (FreeGroup.of ()))⁻¹ * CoprodI.of w * CoprodI.of (FreeGroup.of ())
+
+G : Type
+inst✝ : Group G
+w : G
+hw : w ≠ 1
+⊢ (CoprodI.of w)⁻¹ * ((CoprodI.of (FreeGroup.of ()))⁻¹ * (CoprodI.of w * CoprodI.of (FreeGroup.of ()))) =
+    (CoprodI.of w)⁻¹ * (CoprodI.of (FreeGroup.of ()))⁻¹ * CoprodI.of w * CoprodI.of (FreeGroup.of ())
+error: Lean exited with code 1
+✔ [1295/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.Condition (2.1s)
+✔ [1296/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.Construction (5.4s)
+✔ [1297/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.Amalgam (3.3s)
+✔ [1298/1307] Built QuiverMutation.KLR.AdianRabin.Gordon.RightNormalForm (5.1s)
+⚠ [1301/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.Amalgam (3.4s)
+warning: QuiverMutation/KLR/AdianRabin/MillerTancer/Amalgam.lean:163:4: 'simp [Function.comp_def, FP.evalWord]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/KLR/AdianRabin/MillerTancer/Amalgam.lean:163:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [1302/1307] Built QuiverMutation.KLR.AdianRabin.MillerTancer.RightNormalForm (4.7s)
+Some required targets logged failures:
+- QuiverMutation.KLR.AdianRabin.MillerTancer.LeftNormalForm
+error: build failed
+
+real	0m11.310s
+user	0m44.218s
+sys	0m8.192s

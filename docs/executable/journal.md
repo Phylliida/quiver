@@ -146,3 +146,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: SC STAGE 3 STOPPED by agent before Lean: claim-7 rigidity proof invalid (L^⊥/L has dim m, not 0); route to 4m+2 needs x₀-isotropy conjecture (bil(z_h,z_h) ≥ 0, = 0 iff h ∈ C), numerically supported (37k words), unproved. Membership/adjugate/self-freezing/gcd parts OK. Stage 2 = verified endpoint for now.
 - 2026-11-30: KLR A1 reported (89 files backported, 6 drift edits, headline thm std axioms). Verifying.
 - 2026-11-30: KLR A1 VERIFIED (89 files, 29k lines, every file has fb4a401 provenance header, LICENSE present, no sorry/axiom/native_decide; KLR.Main builds; 5 headline thms std axioms; wordProblem = Mathlib PresentedGroup.mk relSet (FreeGroup.mk w) = 1). Committed.
+- 2026-11-30: KLR A2 reported (ComputabilitySC2, KLR/Bridge, klr_undecidable_quiver : ∃ B₀ : Mat 244 ...). Verifying.
+- 2026-11-30: KLR A2 VERIFIED (build clean, AxiomsA2 std axioms, MutEquiv = QuiverMutation.MutEquiv all-mutable). Committed. Phase B (explicit seed) in progress.
