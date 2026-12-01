@@ -316,3 +316,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: N2 VERIFIED. Committing.
 - 2026-12-01: band agent done -> slot free. Updated REN-PORT-BRIEF (R5: Mat 40 via norm route). Launching Ren port agent.
 - 2026-12-01: launched Ren port agent. Drafting x0-isotropy (stage 3, 4m+2 -> Collatz 54) prover prompt; reading fRow + iso.py.
+- 2026-12-01: x0-isotropy: candidate PROOF: r_(j,e) changes bil(z,z) by x_(j,0)x_(j,1)/2; full syllable net 0; single syllable >0 by Vinberg/Tang positivity => bil>=0, =0 iff h in C. Verifying reduction (R') in journal-M + numerics.
+- 2026-12-01: x0-isotropy proof steps verified numerically (23.6k steps, 0 failures). Checking Lean positivity invariant (inv_stackG/inv_coreG) for reuse.
