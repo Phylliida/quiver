@@ -309,3 +309,27 @@ gives `ε = !ε` directly from window injectivity.
 * Axioms: standard three (`scratch-SC2/Axioms5.lean`). Total M5 ≈ 484 lines.
 * Next: message coordinator, then M6 (Tang side, Variant A).
 - M5 reported to coordinator via SendMessage. Starting M6: reading BLUEPRINT §5 + Tang generic layer
+- M6 plan: Tang/MembershipJ.lean (alphabet-generic copy of MembershipN, RepJ w/o span), SmallCancel/TheoremJ.lean (F2=FreeGroup(Fin 2), iota: alpha->t1t0, beta->t2t0, pairW, Theorem J generic in psi with Emb), span via z0=(1,0,1,-1): need W11-W01-W00 != 0 for one relator normal (Python check first)
+- writing Tang/MembershipJ.lean (alphabet-generic copy of MembershipN + RepJ)
+- MembershipJ builds first try. Writing SmallCancel/TheoremJ.lean (iota, pairW, substJ, TLJ, commJW, comm_last free-product lemma, theoremJ)
+- TheoremJ: fixing forward direction, writing backward direction
+- TheoremJ.lean builds sorry-free (theoremJ generic). Next: Tang/InstanceJ.lean: RepJ for F2 (gmatH 0, gmatH 1), generic instance theorem isTrivial_iff_mutEquivJ given span hyp; span check via I4 fold.
+- writing SmallCancel/QuiverJ.lean (repF2, I4 fold, span_TLJ, twisted hF, isTrivial_iff_mutEquivJ)
+- span_TLJ builds. Adding hFtw, iota_hFtw, main isTrivial_iff_mutEquivJ
+- QuiverJ.lean builds (isTrivial_iff_mutEquivJ generic). Next: CollatzJ.lean: span check by decide +kernel on w4 (test speed), final collatz_quiverJ_iff with N=100
+- writing CollatzJ.lean
+- CollatzJ builds: collatz_quiverJ_iff N=100, std axioms. Testing klrRels.head? kernel reduction (scratch)
+- klrRels.head? reduces by decide +kernel in ~5s. Writing SmallCancel/ComputJ.lean (primrec tgtJ, undecidable_quiverJ), then KLRJ.lean
+- ComputJ builds (primrec_tgtJ, undecidable_quiverJ). Writing KLRJ.lean
+- KLRJ.lean written; building
+
+## 2026-12-01 — SC-M6 DONE (Variant A): Collatz 100, KLR 124
+* `Tang/MembershipJ.lean` (379), `SmallCancel/{TheoremJ 297, QuiverJ 171, ComputJ 118, CollatzJ 45, KLRJ 72}` —
+  1,082 lines (estimate 1.5–2.5k).
+* `collatz_quiverJ_iff (n) : (∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceJ (collatzTargetJ n)` (`Mat 100`).
+* `klr_quiverJ_iff`, `klrSourceJ_undecidable : IsSkew klrSourceJ ∧ ¬ ComputablePred (MutEquiv klrSourceJ ·)`
+  (`Mat 124`), `exists_undecidable_quiver_124`.
+* Axioms: propext, Classical.choice, Quot.sound only (`scratch-SC2/Axioms7.lean`); no sorry/axiom/native_decide.
+* Both instances use the twisted generators (`h_{g_j} = h_j h_x⁻¹`), so no nontriviality facts about G are needed.
+* Span check: one `decide +kernel` per instance on the first relator normal (mod nothing; integers ~330 digits),
+  builds in seconds.

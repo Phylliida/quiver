@@ -52,6 +52,7 @@ Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/
 | shared centralization | 78 | the CEP for C′(1/12) and stage 3 |
 | periodic conjugation | 62 | Ol'shanskii's CEP and stage 3 |
 | shared-cycle selector | 59 = 4r + 23 | Ol'shanskii's CEP and selector soundness |
+| **small cancellation (Theorem J), verified** | **124** (KLR), Collatz **100** | **[Lean]** `SmallCancel.QuiverJ.klrSourceJ_undecidable`, `collatz_quiverJ_iff` (window certificates plus free-product C′(1/6) embedding plus Tang) |
 | **relator packing** | **47** = 23 + 4(t + ⌈r/t⌉), r = 9, t = 3 | Ol'shanskii's CEP (twice) and selector soundness; CEP-free prompt written |
 | recursive packing | **43** = 35 + 4⌈log₂log₂ r⌉ | CEP at 3 levels and selector soundness |
 | octahedral initializer | 39 | needs S₄ in the baseline quotient (impossible in the current baseline) |

@@ -9,6 +9,7 @@ Status tags as in [INVARIANTS.md](INVARIANTS.md). The full notes are in `docs/co
 |---|---|---|
 | Collatz group | G_C = ⟨a, b, t, s, c \| 7 relators⟩, with [c, aⁿbaⁿ⁻¹] = 1 ⟺ n reaches 1 | `Collatz/Group.lean`, `Presentation.lean` (`isTrivial_collatz_iff`) |
 | **Collatz quiver** | a fixed source and computable targets on **196 vertices**: `(∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceSC2 (collatzTargetBinSC2 n)` | `Collatz/Fast2.lean` (`collatz_quiverBinSC2_iff`) |
+| **Collatz quiver, 100 vertices** | `(∃ k, collatz^[k] n = 1) ↔ MutEquiv collatzSourceJ (collatzTargetJ n)` on `Mat 100`, via free-product small cancellation | `SmallCancel/CollatzJ.lean` (`collatz_quiverJ_iff`) |
 | variants | 199 (SC1), 391 (direct five-generator SC1); the binary spelling keeps entries at O(log n) digits | `Collatz/Quiver.lean`, `Binary.lean` |
 | **finite-quotient blindness** | every hom to a finite group kills [c, b_n] for every n; G_C is not residually finite | `Collatz/FiniteQuotients.lean` |
 | exporter | `lake exe collatzquiver <n>` writes matrices proven equal to the definitions (n = 10⁹: 7,626-digit entries, 4.3 s) | `Exec/ExportCollatz.lean` |

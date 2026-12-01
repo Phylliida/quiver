@@ -194,3 +194,17 @@ Specialised to `C₂ * C₂ * C₂ * K` and the Lemma W relators `rⱼ = t_{hⱼ
   words to `y_j, x`; then every generator maps to the transposition under the constant map to `C₂`, so all are
   nontrivial for any `G`. The effective images are `h_{g_j} = h_j h_x⁻¹` (only matrix entries grow, not the quiver).
   The M6 Theorem J takes a general hom `ψ : F(Fin (k+1)) → J` with `ψ w ∈ ⟨⟨ψ '' R⟩⟩ ↔ w ∈ ⟨⟨R⟩⟩`.
+
+## §10. SC-M6 as implemented (2026-12-01, Variant A)
+* `Tang/MembershipJ.lean`: the generic layer of `MembershipN`/`LetterRep` over an arbitrary alphabet `A`
+  (`thetaA`, `TsetJ`, `NsubJ`, `MsubJ`, `HasGensJ`, `RepJ` without a span field, `mem_NJ_iff_refl`, `frameHyp_vJ`
+  given the span, `vJ_mod4`, `lamJ_mod4`).
+* `SmallCancel/TheoremJ.lean`: `F₂ = FreeGroup (Fin 2)`, `iota : α ↦ t₁t₀, β ↦ t₂t₀`, `iota_theta` (conjugation by
+  `t₀` is `θ`), `pairW` (`t_a t_b = e_a e_b⁻¹`), `TLJ = [α, β, R'_j, αR'_j, βR'_j]`, `commJW`, the free-product
+  lemma `isTrivial_of_comm` (permutation rep on `Bool × G`), **`theoremJ`** for any `ψ` with the embedding property.
+* `SmallCancel/QuiverJ.lean`: `repF2` (`gmatH 0`, `gmatH 1`; `genH_injective`), the spanning condition `span_TLJ`
+  (`z ⊥ 1, α, β ⇒ z ∈ ℤ(1,0,1,−1)`, so one relator normal with `W₁₁ − W₀₁ − W₀₀ ≠ 0` suffices; checked by
+  `decide +kernel` on the data fold `w4`, `toMat_w4`), twisted images `hFtw`, **`isTrivial_iff_mutEquivJ`**
+  (`12 (r+1) + 4` vertices). `ComputJ.lean`: `primrec_tgtJ`, `undecidable_quiverJ`.
+* `CollatzJ.lean`: **`collatz_quiverJ_iff`** (`Mat 100`). `KLRJ.lean`: `klr_head` (lazy kernel reduction of
+  `klrRels.head?` to `S⁻¹D⁴SD⁻¹`, ~5 s), **`klr_quiverJ_iff`**, **`klrSourceJ_undecidable`** (`Mat 124`).
