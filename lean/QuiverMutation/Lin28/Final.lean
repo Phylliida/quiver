@@ -288,4 +288,173 @@ theorem pot_step {c c' : Cfg B φ} (h : LStep hmin c c') {ℓ : Fin n} {K : Fins
 
 end Steps
 
+/-! ### The pattern charged with a reset -/
+
+section Pattern
+
+/-- The properties of the pattern charged with a reset of `y` with tested set `P`. -/
+def PattProps (Γ : St B φ) (hmin : ℝ) (y : Fin n) (P K : Finset (Fin n)) : Prop :=
+  K ⊆ P ∧ K ⊆ low hmin Γ y ∧ K.Nonempty ∧ K.card ≤ 10 ∧ (∃ v, UGCharge.Witness (gramF Γ) K v 231) ∧
+    ∀ istar ∈ K, ∃ d nb, ConnData (gramF Γ) K istar d nb
+
+open Classical in
+/-- **The pattern charged with a reset** (log 28 §2): a connected witness `K ⊆ I₀ ∪ {σ}` given by the pattern
+lemma. -/
+noncomputable def pattAt (Γ : St B φ) (hmin : ℝ) (y : Fin n) (P : Finset (Fin n)) : Finset (Fin n) :=
+  if h : ∃ K, PattProps Γ hmin y P K then Classical.choose h else ∅
+
+/-- A completed reset at `t` is charged to the pair `(ℓ, K)`. -/
+def Charged (hmin : ℝ) (g : ℕ → Cfg B φ) (t : ℕ) (ℓ : Fin n) (K : Finset (Fin n)) : Prop :=
+  ∃ σ, ResetAt hmin g t ℓ σ ∧ pattAt (g t).st hmin ℓ (insert σ (I0 (g t) ℓ)) = K
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+/-- **The pattern lemma at a reset**, with a connected witness. -/
+theorem reset_pattern (Γ : St B φ) (y : Fin n) (hcl : Clean hmin Γ (bin hmin Γ y)) (P : Finset (Fin n))
+    (hP : ¬ PSDsel hmin Γ y P) : ∃ K, PattProps Γ hmin y P K := by
+  classical
+  set S := low hmin Γ y with hSdef
+  have hSob : ∀ a ∈ S, ∀ b ∈ S, a ≠ b → bil (cartan B) (Γ.1 a) (Γ.1 b) ≤ 0 := fun a ha b hb hab =>
+    clean_obtuse hs Γ hcl (mem_filter.1 ha).2 (mem_filter.1 hb).2 hab
+  obtain ⟨K₀, hK₀P, hK₀ne, hK₀card, v₀, hv₀⟩ := pat_gram hs.skew Γ S hSob (P.subtype (· ∈ S)) hP
+  set K₁ : Finset (Fin n) := K₀.map (Function.Embedding.subtype _) with hK₁
+  let v₁ : Fin n → ℤ := fun i => if h : i ∈ S then v₀ ⟨i, h⟩ else 0
+  have hK₁S : K₁ ⊆ S := by
+    intro i hi; obtain ⟨k, -, rfl⟩ := mem_map.1 hi; exact k.2
+  have hK₁P : K₁ ⊆ P := by
+    intro i hi; obtain ⟨k, hk, rfl⟩ := mem_map.1 hi
+    exact (mem_subtype.1 (hK₀P hk))
+  have hv₁ : ∀ k : S, v₁ k = v₀ k := fun k => by simp [v₁, k.2]
+  have hw₁ : UGCharge.Witness (gramF Γ) K₁ v₁ 231 := by
+    refine ⟨fun i hi => ?_, fun i hi => ?_, fun j hj => ?_⟩
+    · obtain ⟨k, hk, rfl⟩ := mem_map.1 hi; rw [Function.Embedding.coe_subtype, hv₁]; exact hv₀.pos k hk
+    · obtain ⟨k, hk, rfl⟩ := mem_map.1 hi; rw [Function.Embedding.coe_subtype, hv₁]; exact hv₀.le k hk
+    · obtain ⟨k', hk', rfl⟩ := mem_map.1 hj
+      rw [hK₁, sum_map]
+      have := hv₀.col k' hk'
+      convert this using 2 with k hk
+      rw [Function.Embedding.coe_subtype, hv₁]; rfl
+  obtain ⟨K, hKK₁, hKne, hKw, hKconn⟩ := exists_conn_witness (gramF Γ) (K := K₁)
+    (fun i _ j _ => pr_comm hs Γ i j)
+    (fun i hi j hj hij => clean_obtuse hs Γ hcl (mem_filter.1 (hK₁S hi)).2 (mem_filter.1 (hK₁S hj)).2 hij)
+    hw₁ (hK₀ne.map)
+  refine ⟨K, hKK₁.trans hK₁P, hKK₁.trans hK₁S, hKne, ?_, ⟨v₁, hKw⟩, hKconn⟩
+  calc K.card ≤ K₁.card := card_le_card hKK₁
+    _ = K₀.card := card_map _
+    _ ≤ 10 := hK₀card
+
+lemma pattAt_props {Γ : St B φ} {y : Fin n} (hcl : Clean hmin Γ (bin hmin Γ y)) {P : Finset (Fin n)}
+    (hP : ¬ PSDsel hmin Γ y P) : PattProps Γ hmin y P (pattAt Γ hmin y P) := by
+  have h := reset_pattern hs Γ y hcl P hP
+  unfold pattAt; rw [dif_pos h]; exact Classical.choose_spec h
+
+/-- `PatOK` for the chosen weights, from any witness of an obtuse pattern of state roots. -/
+lemma patOK_vK {Γ : St B φ} {K : Finset (Fin n)} (hK10 : K.card ≤ 10)
+    (hw : ∃ v, UGCharge.Witness (gramF Γ) K v 231) (hob : ∀ i ∈ K, ∀ j ∈ K, i ≠ j → pr Γ i j ≤ 0) :
+    PatOK (gK Γ K) K (vK Γ K) := by
+  have hex : ∃ v, PatOK (gK Γ K) K v := by
+    obtain ⟨v, hv⟩ := hw
+    refine ⟨v, patOK_congr (G := gramF Γ) (fun i hi j hj => by simp [gK, gramF, hi, hj])
+      ⟨fun i _ => bil_self_two hs Γ i, hob, hv, hK10⟩⟩
+  unfold vK; rw [dif_pos hex]; exact Classical.choose_spec hex
+
+/-- **The facts at a charged reset.** -/
+theorem charged_props {g : ℕ → Cfg B φ} {t : ℕ} {ℓ : Fin n} {K : Finset (Fin n)}
+    (hc : Charged hmin g t ℓ K) :
+    ∃ σ, ResetAt hmin g t ℓ σ ∧ K ⊆ insert σ (I0 (g t) ℓ) ∧ (∀ k ∈ K, bin hmin (g t).st k < bin hmin (g t).st ℓ) ∧
+      K.Nonempty ∧ K.card ≤ 10 ∧ ℓ ∉ K ∧ PatOK (gK (g t).st K) K (vK (g t).st K) ∧
+      ∀ istar ∈ K, ∃ d nb, ConnData (gramF (g t).st) K istar d nb := by
+  obtain ⟨σ, hr, hK⟩ := hc
+  have hcl := hr.1.1.2.1
+  have hpp := pattAt_props hs hcl hr.2.2.1
+  rw [hK] at hpp
+  obtain ⟨hKP, hKlow, hKne, hK10, hw, hconn⟩ := hpp
+  have hlow : ∀ k ∈ K, bin hmin (g t).st k < bin hmin (g t).st ℓ := fun k hk => (mem_filter.1 (hKlow hk)).2
+  refine ⟨σ, hr, hKP, hlow, hKne, hK10, fun h => lt_irrefl _ (hlow ℓ h), ?_, hconn⟩
+  exact patOK_vK hs hK10 hw fun i hi j hj hij => clean_obtuse hs _ hcl (hlow i hi) (hlow j hj) hij
+
+end Pattern
+
+/-! ### Runs of firings seen from a pattern -/
+
+section KRunSec
+
+open Classical
+
+/-- The pairings of the tracked root with a fixed family `σ₀`. -/
+noncomputable def ppair (g : ℕ → Cfg B φ) (σ₀ : Fin n → Vec n) (ℓ : Fin n) (u : ℕ) : Fin n → ℤ :=
+  pairs B σ₀ ((g u).st.1 ℓ)
+
+/-- The pattern node fired at step `u`, if any. -/
+noncomputable def jjK (hmin : ℝ) (g : ℕ → Cfg B φ) (ℓ : Fin n) (K : Finset (Fin n)) (u : ℕ) : Option (Fin n) :=
+  if h : ∃ σ ∈ K, FireAt hmin g u ℓ σ then some (Classical.choose h) else none
+
+/-- The amplitude of step `u` (`1` if `ℓ` does not fire). -/
+noncomputable def aaK (hmin : ℝ) (g : ℕ → Cfg B φ) (ℓ : Fin n) (u : ℕ) : ℤ :=
+  if h : ∃ σ, FireAt hmin g u ℓ σ then pr (g u).st ℓ (Classical.choose h) else 1
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+lemma jjK_of_fire {g : ℕ → Cfg B φ} {u : ℕ} {ℓ : Fin n} {K : Finset (Fin n)} {τ : Fin n} (hτK : τ ∈ K)
+    (hf : FireAt hmin g u ℓ τ) : jjK hmin g ℓ K u = some τ := by
+  have h : ∃ σ ∈ K, FireAt hmin g u ℓ σ := ⟨τ, hτK, hf⟩
+  unfold jjK; rw [dif_pos h]
+  congr 1
+  exact pivot_unique hs (Classical.choose_spec h).2.2.2 hf.2.2
+
+lemma aaK_of_fire {g : ℕ → Cfg B φ} {u : ℕ} {ℓ : Fin n} {τ : Fin n} (hf : FireAt hmin g u ℓ τ) :
+    aaK hmin g ℓ u = pr (g u).st ℓ τ := by
+  have h : ∃ σ, FireAt hmin g u ℓ σ := ⟨τ, hf⟩
+  unfold aaK; rw [dif_pos h]
+  rw [pivot_unique hs (Classical.choose_spec h).2.2 hf.2.2]
+
+/-- **A stretch of firings, seen from a fixed pattern, is a `KRun`.** Every step of `[s, e)` fires some fold
+root; the roots at `K` equal `σ₀` throughout; `K` lies in lower bins than `ℓ ∉ K`. -/
+theorem krun_of_firings {g : ℕ → Cfg B φ} {s e : ℕ} {ℓ : Fin n} {K : Finset (Fin n)} {σ₀ : Fin n → Vec n}
+    (hfix : ∀ u, s ≤ u → u ≤ e → ∀ k ∈ K, (g u).st.1 k = σ₀ k)
+    (hfire : ∀ u, s ≤ u → u < e → ∃ y σ, FoldRoot hmin (g u).st y ∧ bin hmin (g u).st σ < bin hmin (g u).st y ∧
+      FireStep (g u) (g (u + 1)) y σ)
+    (hlow : ∀ u, s ≤ u → u < e → ∀ k ∈ K, bin hmin (g u).st k < bin hmin (g u).st ℓ) (hℓK : ℓ ∉ K) :
+    KRun (fun i j => bil (cartan B) (σ₀ i) (σ₀ j)) K (ppair g σ₀ ℓ) (jjK hmin g ℓ K) (aaK hmin g ℓ) s e := by
+  have hS := isCartanLike_cartan hs.skew
+  refine ⟨fun u h1 h2 => ?_, fun u h1 h2 j hj => ?_, fun u h1 h2 hj => ?_⟩
+  · by_cases hex : ∃ σ, FireAt hmin g u ℓ σ
+    · obtain ⟨τ, hτ⟩ := hex
+      rw [aaK_of_fire hs hτ]; exact hτ.2.2.2.1
+    · unfold aaK; rw [dif_neg hex]; exact one_pos
+  · unfold jjK at hj
+    split_ifs at hj with hex
+    obtain ⟨hjK, hfj⟩ : j ∈ K ∧ FireAt hmin g u ℓ j := by
+      cases hj; exact Classical.choose_spec hex
+    refine ⟨hjK, ?_, ?_⟩
+    · rw [aaK_of_fire hs hfj]; unfold ppair pairs pr; rw [hfix u h1 h2.le j hjK]
+    · funext i
+      have hst := hfj.2.2.2.2.2
+      unfold ppair pairs UGCharge.fire
+      rw [hst, fireV_self, bil_sub_smul_left, hfix u h1 h2.le j hjK]
+      unfold pr; rw [hfix u h1 h2.le j hjK, bil_comm hS (σ₀ j) (σ₀ i)]; ring
+  · by_cases hex : ∃ σ, FireAt hmin g u ℓ σ
+    · obtain ⟨τ, hτ⟩ := hex
+      have hτK : τ ∉ K := fun h => by rw [jjK_of_fire hs h hτ] at hj; exact absurd hj (by simp)
+      refine ⟨fun i => bil (cartan B) ((g u).st.1 τ) (σ₀ i), fun i hi => ?_, ?_⟩
+      · show bil (cartan B) ((g u).st.1 τ) (σ₀ i) ≤ 0
+        rw [← hfix u h1 h2.le i hi]
+        exact clean_obtuse hs _ hτ.1.2.1 hτ.2.1 (hlow u h1 h2 i hi) (fun h => hτK (h ▸ hi))
+      · funext i
+        rw [aaK_of_fire hs hτ]
+        unfold ppair pairs
+        rw [hτ.2.2.2.2.2, fireV_self, bil_sub_smul_left]
+        simp [pr]
+    · refine ⟨0, fun i _ => le_rfl, ?_⟩
+      obtain ⟨y, σ, hfr, hbin, hf⟩ := hfire u h1 h2
+      have hyℓ : y ≠ ℓ := fun h => hex ⟨σ, h ▸ hfr, h ▸ hbin, h ▸ hf⟩
+      funext i
+      unfold ppair
+      rw [hf.2.2.2, fireV_of_ne _ (Ne.symm hyℓ)]
+      simp
+
+end KRunSec
+
 end QuiverMutation.Lin28

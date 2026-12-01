@@ -59,3 +59,5 @@
 - Strategy part 4 builds: phase_inv, ResetAt, select_reset, reset_phase. Committing. Next: reset_pattern + Final.lean per-pair analysis using LocalWired.
 - Final.lean part 1 written (Fpot, vK, incE, pivot_unique, step_cases, PK_pivot_nonpos, pot_step using FK_sign_reversal_wired / FK_compression_short_wired / FK_compression_tall). Building (background; LocalWired deps may need building).
 - Final part 1 builds (pot_step: one-step potential bound, fully wired, no inputs). Committing.
+- Final part 2a: reset_pattern/pattAt/Charged/charged_props, krun_of_firings (KRun from a firing-only stretch with K fixed), phase_contract (Q2) via phase_reset_contraction_wired.
+- Final 2a builds (reset_pattern, pattAt, Charged, charged_props, krun_of_firings). Committing; next 2b: phase_contract, window_amp.
