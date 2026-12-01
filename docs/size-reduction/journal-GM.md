@@ -1,0 +1,55 @@
+
+## 2026-11-30 14:44 session start (min gadget size task)
+- read PROVER-PROMPT-GADGET.md and prover-logs/min-gadget-size.txt
+- reading prover log 1-300
+- reading prover log 300-570
+- read Tang/GMat.lean API
+- read GMat gmutate defs + key lemmas
+- read GMat API + prover log fully; math analysis done in head; test omega capabilities (abs/max/ite)
+- omega: no abs (use max), max+ite ok. Python sanity checks of local lemmas (Markov M1/P1/P2, H-L1, type preservation)
+- python: Markov (M1)/(P1)/(P2) and H-(L1) hold on boxes (0 bad). Writing GADGET-MIN.md
+- GADGET-MIN.md written. Start GM1 Defs.lean; check pos def + corr lemmas
+- writing GadgetMin/Defs.lean (GM1)
+- build Defs
+- fix Defs errors (even_zero, delta lemma, conj rfl, act_succ2)
+- wrote TwoIndex.lean; build
+- fix TwoIndex errors
+- GM1 Defs + GM2 TwoIndex build clean. Design change for GM3: abstract walk lemma as integer-sequence lemma seq_const (phi periodic, phi(t+2)<phi(t+1) -> phi(t+1)<phi t => const); gadget walk sseq with sseq(t+L)=sseq t + delta sh. Writing Walk.lean
+- wrote Walk.lean (no sorry); build
+- rewrite IsGadget.shorten via two cases (inner adjacent pair -> cancel; wrap -> conj)
+- fix hlast in shorten
+- GM3 Walk builds clean. Writing GM4 Height.lean (emut/Hgt/Conn/Cyc/Markov arithmetic + walk_H_const)
+- replace sloppy conn_emut; complete Height.lean
+- fix Height errors
+- GM4 Height builds (Conn not needed for walk_H_const; to remove). Test omega brute force for Markov in scratch-GM/MarkovTest.lean
+- rerun MarkovTest2 (pkill killed own shell)
+- created MarkovTest2; run
+- MarkovTest2 hit 200k heartbeats at 26s; rerun with 20M heartbeats to measure
+- full brute force >10min. Try simp (disch := omega) to resolve max/ite before omega
+- fin_cases left Fin.mk forms; switch to explicit vector qm0/qm1/qm2 and literal pairs
+- one M1 pair ~7s with sign-split + simp(disch:=omega). Plan: avoidP index with (A1),(A2). Python-check avoidP first
+- python: avoidP (A1)(A2)(M1) 0 bad. Remove unused Conn hyp from walk_H_const; write Markov.lean
+- wrote Markov.lean brute-force part (12 lemmas); build + time
+- A2 lemmas fail; debug one case
+- cause: goals 'P -> True' after simp; add implies_true cleanup in macro
+- Markov brute force compiles (67s wall). Writing Markov matrix-level part + markov_zero
+- fix Markov matrix-part errors
+- fix markovP/N_gmutate simp (unfold def)
+- GM5 Markov builds (markov_zero). Writing GM6 Acyclic.lean: Src/Snk, adjacency rules, propagation, energy
+- wrote Acyclic.lean part 1 (rules + energy); build
+- fix le_or_lt and hC branch
+- Acyclic part 1 (energy) builds. Writing part 2: snk rules, adj lemmas, shorten_aba, propagation, acyclic_zero
+- redo Acyclic part 2 with symmetric Adj e k l := k ≠ l ∧ e (-k-l) ≠ 0 (no sorry)
+- Fin negation not normalized; use third index 2*(k+l)
+- fix act_succ implicit + length goal
+- GM6 Acyclic builds (no sorry anywhere). Test decide on Tang's gadget (scratch-GM/TangTest.lean)
+- decide works for Tang gadget (4s). Writing GM7 Main.lean
+- wrote Main.lean; build
+- fix Main: isolated_of_not_conn branches; pre/ext don't take hn
+- use simp for eq_iff under ite
+- Main builds? confirm + warnings + axioms
+- ALL GM files build; axioms std. Fix linter warning; full lake build
+- linter fix attempt 2 (norm_num [hP', corr_two])
+- FULL lake build OK (8791 jobs). Counting lines; update GADGET-MIN.md status
+- appending implementation status to GADGET-MIN.md
+- GADGET-MIN.md status appended. DONE.
