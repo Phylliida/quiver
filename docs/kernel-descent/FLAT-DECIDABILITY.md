@@ -220,3 +220,18 @@ Numerics: `register5_check.py`, all pass.
     expanding eigenvalue. Hence rank-2 supports (and two orthogonal ones at rank 4) can't realize the fiber-product
     quotient.
   - The family P_m (4m vertices, rank 4) has m expanding eigenvalues, so spectral complexity is not bounded by rank.
+
+## Toward a compact invisible-kernel register (`improved-gadget-3.txt` lines 9947–10970), review 2026-11-30
+- **14-vertex amplified register, verified** (`register14_check.py`). P = [[0, A⊗D], [−Aᵀ⊗D, 0]] with
+  A = [[0,−10,6,8],[10,0,−6,−8],[−10,10,0,0]]: rank 4, corank 10, all even, P𝟏 = 0, minimum budget 12.
+  - The word 1..14 restores P.
+  - On the 7-dimensional pair-constant space its characteristic polynomial is (λ+1)(λ²−398λ+1)(λ²−98λ+1)², exactly as
+    claimed: a dominant "hidden" mode and a repeated "visible" expanding eigenvalue 49 + 20√6.
+- **Paper-level:**
+  - **Neutral-dimension obstruction:** effective dimensions need opposite-column pairs.
+  - **Parity-rank theorem:** Tang's signed doubling can't be compressed (mod 2).
+  - **Finite-index irreducibility.**
+  - **Anisotropy obstruction.** The register's visible quadratic form is anisotropic over ℚ (infinite descent), so it
+    has no unipotent isometries. The prover then gives a repaired 14-vertex quiver whose visible space is 2×2 matrices.
+- **Still open:** the repeated eigenvalue has to be *negative* inside the invariant quotient. So no new
+  undecidability bound yet.

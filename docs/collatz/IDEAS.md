@@ -103,3 +103,14 @@
   - a memory-protection theorem (bounded firing ⇒ bounded data displacement);
   - an unconditional special case (at most one block uses both signed generators).
 - None of it is needed for our formal distance project, which uses the verified 4-row SC2 architecture.
+
+## Ninth batch (`collatz quiver.txt` lines 6714–7247), coordinator review 2026-11-30
+- **Claim: bounded mutation reachability is PSPACE-complete at fixed quiver order.** Given B, B′ and a weight bound M
+  in binary, decide whether some connecting path keeps every |entry| ≤ M.
+  - **Membership in PSPACE is easy and correct:** nondeterministic walk through matrices of poly(log M) bits, and
+    Savitch's theorem.
+  - **Hardness** uses the prover's memory-protection mechanism (bounded weights forbid incomplete reflection blocks)
+    and a direct two-generator embedding with no central-extension overhead. It's unverified. Plausible as a
+    statement, since unrestricted reachability is undecidable.
+- **Related, already formalized:** bounded reachability is *decidable* (`KDesc/BusyBeaver.lean`,
+  `computablePred_within`, `within_of_bounded`), and the needed bound isn't computable from an undecidable source.

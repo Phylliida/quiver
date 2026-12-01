@@ -194,3 +194,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: DISTANCE D1 VERIFIED (build clean, 6 thms std axioms). Committed.
 - 2026-11-30: small-cancellation agent out of context before gate; found simplification (weak form via global Euler count, gate re-estimated 2.9–5.3k). Euler.lean verified (euler_count_false std axioms) + DESIGN-DIAGRAMS.md committed. Spawning FRESH agent for the gate (old one exhausted).
 - 2026-11-30: spawned FRESH small-cancellation agent for gate→free products→M5→M6 (handoff via BLUEPRINT-SC, DESIGN-DIAGRAMS, journal). Running: distance agent (D2+) + new SC agent.
+- 2026-11-30: user: more progress in logs; checking.
+- 2026-11-30: reviewed ig3 9947–10970 (14-vertex register verified exactly; parity-rank, anisotropy obstructions) and Collatz 6714–7247 (bounded reachability PSPACE-complete at fixed order: membership easy, hardness unverified).
