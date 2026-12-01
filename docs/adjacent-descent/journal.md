@@ -1192,3 +1192,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   §7: outside S ⇒ h ≥ h(y)/2 (bins); B ≤ E₀ (ℓ folded once/epoch, fold only changes y). §8: y above K's bins between
   resets; P_K integer ≤ 2309 (no clamping); exceptional ops ≤ E₀; ΣC ≤ X; O(n²X) per (ℓ,K). Implicit: same-bin
   pairs have p ∈ {1,2} (p≥3 ⇒ h(y) ≥ μ₃h(x) > 2h(x)).
+- USER: prover prompt to lower the n-exponent of the poly-time algorithm, incl. log 28. Reading V12 defs.
+- Wrote PROVER-PROMPT-NEXPONENT.md (Theorem N: c·n⁶·(X+1); restates V12 framework + log 28 proof; exponent ledger
+  n^11·n²·n⁴; barriers). Fixed PE: log 28 applies PE(i) to φ∘s_y (hypothesis fails); use imaginary-cone form (helper's catch).
+- Blueprint committed by a7d68ae6 (6fb5467). Not in Lean: dominance (V12 §6.18), PE(i), dihedral limit (§5.2) → inputs I1–I3.
