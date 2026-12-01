@@ -16,3 +16,17 @@
   are 1 or 2 only. Agrees with my first pass. Proceeding to write Causal.lean.
 - Wrote Causal.lean draft; building QuiverMutation.Lin28.Causal (background).
 - Causal.lean builds clean (causal_chain_mul/log/L/L'). Committing; checking for blueprint.
+- Blueprint LIN28-BLUEPRINT.md appeared (commit 6fb5467). Local interface: PK/defK/FK on pairings, KStep,
+  reset_contraction, amplitude_propagation (FK ≤ 21 + log₂ C), FK_sign_reversal (≤12), FK_compression_*.
+  Inputs I1–I3 (PE, dominance, imaginary direction) are hypotheses of local lemmas.
+- Now: survey existing Accel strategy infra (AccelPoly, AccelConcrete, AccelRun, AccelRel) for reuse in Strategy.lean.
+- Existing infra: Accel.St/macroNew/Fire/TPos (AccelConcrete), UGStrategy/UGRel (pairing-level witnessed
+  folding), red_rel (concrete reduction → PSD macros ≤ ubd). Log 28's strategy (bin order) is new.
+- Decision: three levels. (A) Count.lean: abstract counting lemmas (episode-ratio telescoping, per-episode reset
+  bound from a potential with contraction/amplitude/increase hypotheses, sums, final arithmetic). (B) trace
+  model of the strategy on concrete states. (C) concrete strategy + termination. Start with (A).
+- Per-episode bound plan: windows of 2r−1 consecutive resets; "dirty" = contains an exceptional op; each op
+  makes ≤ 2r−1 windows dirty ⇒ first clean window m₀ ≤ (2r−1)E; then G(t) = F(t) − Σ inc telescopes.
+  Gives N ≤ (2r−1)E + 2r + (M+I)/c ≤ 20(E+1) + 7200(M+I) (needs M, I ≥ 0; M = 21 + log₂R_ε, R_ε > 1).
+- Wrote Count.lean part 1 (episode_ratio_sum, dirty_card, episode_reset_bound(')); building.
+- Count.lean level A builds: episode_ratio_sum, episode_reset_bound('), pair_reset_bound, card_patterns_le, reset_total_bound, macro_bound. Committing.
