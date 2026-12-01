@@ -262,3 +262,8 @@ Numerics: `register5_check.py`, all pass.
 Held:
 - the cone theorem (perhaps its t = 1 case first);
 - the RACG embedding (via Tits' word-problem solution rather than CAT(0)).
+- **Novelty check for the polygon invariant** (2026-11-30, two quick web searches): no hit.
+  - The closest work is the BBH Markov invariant (3 vertices), Grabowski's gradings (our kernel vector *is* a grading,
+    so Q_P is a mutation-invariant quadratic function of the grading), Casals' δ-invariant, Seven's quadratic forms
+    over F₂, and Chen–Li's rank-2 cluster algebras (2 mutable vertices, a different meaning of "rank 2").
+  - It's plausibly new, but cite these, and ideally ask an expert before claiming novelty.
