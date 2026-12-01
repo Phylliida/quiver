@@ -314,3 +314,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: band VERIFIED + tern_distance_digits (unconditional, 8·digitsSum ≤ d+44). Committing.
 - 2026-12-01: N2 reported done (normThm). Verifying.
 - 2026-12-01: N2 VERIFIED. Committing.
+- 2026-12-01: band agent done -> slot free. Updated REN-PORT-BRIEF (R5: Mat 40 via norm route). Launching Ren port agent.

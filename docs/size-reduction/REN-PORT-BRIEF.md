@@ -50,6 +50,18 @@ The port must also deliver Higman's embedding theorem as a first-class result
 5. Also state `ren_torsionfree_undecidable_quiver : ∃ B₀ : Mat 124, …` from
    `exists_torsion_free_two_four_with_abelianization` (4 relators). This is one extra line through the same bridge.
 
+## Update (2026-12-01): the 40-vertex target
+The norm route now exists in Lean (`lean/QuiverMutation/NormRoute/`, committed). `NormRoute.normThm` reduces the word
+problem of **any** finite presentation (with window-certified words ξ; the committed `ξCol` family has 6 words, and
+any prefix works as `ξKLR` does with 4) to membership in a norm subgroup with r + 6 normals. `Tang/InstanceSC2E.lean`
+turns that into mutation equivalence on 4(r + 6) + 4 vertices for any parity.
+- The norm agent is currently building the N3 layer (Collatz Mat 56, KLR Mat 64). Once its generic quiver theorem is
+  committed, Ren's 3-relator group gives **Mat 40**. This adds a milestone **R5**: `ren_undecidable_quiver40 :
+  ∃ B₀ : Mat 40, IsSkew B₀ ∧ ¬ ComputablePred (MutEquiv B₀ ·)`, built in the style of `NormRoute`'s KLR instance
+  using 3 of the `ξCol` words (k + 1 = 3).
+- R5 needs only the bridge plus the generic N3 theorem. Don't start it before the port (R1–R2) builds; check
+  `lean/QuiverMutation/NormRoute/` for the generic theorem when you get there.
+
 ## Milestones
 Report each one in the journal when it builds.
 - **R1:** the Higman cone builds, i.e. `QuiverMutation/Ren/UniversalGroup/Higman/Theorem.lean` and everything it
