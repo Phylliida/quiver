@@ -39,3 +39,9 @@
   (<= 6n^2 for n >= 2). `fairness` (first-batch firing with amplitude >= initial pairing), `fired_inv`,
   `round_disjoint`, `step_pos`, `good_step`. Standard axioms. Committing.
 * Next: Lemma 6.2 (certificates; anchors may vary per reset — read the n^5 part first), then 7.1, 4.1-4.3.
+* Read n^5 part (lines 981-1530). Lemma 5.2 (multi-anchor) = Lemma 6.2 with anchor i_b per reset, depth-0
+  certificate from "anchor total amplitude on [s_b, T) <= M"; <= 10 improvements per position; discard final
+  10 resets; <= 10n + 10 exceptions (also <= 20n, covers n^6 version). Writing LinN/Certificate.lean
+  (abstract SegHyp, propagation lemma 4C_d, certificate state by recursion, potential sum (10 - depth)).
+* **Lemma 6.2 / 5.2 (multi-anchor) done**: Certificate.lean `cert_count` (<= 10n + 10 bad resets per segment),
+  `propagate` (4C_d). Standard axioms. Next: Geometric.lean (Lemma 7.1), Budget.lean (4.1-4.3).
