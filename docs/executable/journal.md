@@ -307,3 +307,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: FOUND: odd m: block-constant signs => E singular (decouples into two m×m skew). But Dof uses only |E|; random symmetric sign pattern sigma makes E invertible for m>=5 (0/20 zero dets). => Collatz 56, KLR 64 possible w/o padding. Checking how Even m threads through J-layer.
 - 2026-12-01: writing Tang/InstanceSC2E.lean (AdmE: skew + |E|=|EmatQ|; refl_iff_mutEquivSC2E with hinj; mulVec_inj_of_modInv). Coordinator-written, new file.
 - 2026-12-01: InstanceSC2E.lean VERIFIED (refl_iff_mutEquivSC2E: any parity; mulVec_inj_of_modInv; modInvCheck). Targets back to Mat 56/64. Committing + messaging distance agent.
+- 2026-12-01: messaged distance agent (targets 56/64 via SC2E). Next idea: drop frame normal G (HasGensJ) since T, T^4G generate -> m=r+5 -> Collatz 52. Reading MembershipJ HasGensJ usage.
+- 2026-12-01: frame normals I,T,G all needed (Smat; diag). m=r+6 minimal w/o five-norm. Checking Ren packing statement (embed arbitrary normalized FP 2 R into 3-relator group?) -> explicit Collatz 40.
+- 2026-12-01: Ren three_packing needs Q : FP 2 84 Normalized + CentrallyClosed + Noncyclic -> Collatz 40 needs full conversion pipeline (multi-day). Writing prover prompt for <=6-relator Collatz group (-> 52/48/44).
