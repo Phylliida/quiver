@@ -227,6 +227,13 @@ The rest of the computable step (PD test, `compOf`, `GoodN`, within search, `jum
      `|k|·1 ≤ 2E` as in `Accel.divOK_of_entries`); (b) instantiate `cost_jumpC_le` with `E = n!·DW n β ^ n`
      (`RunsValid.entry_cap`), `D = DW`, `W = 1` (`wU ψ`), `X = XW`, `a` = entry bound of `U+Uᵀ`, the exact
      oracle's cost on entries `≤ VJ`; (c) total `≤ (NN+2)·cJump` (`jtrace_halts`) + `certStageC`.
+   * Item 3(a) **DONE** (2026-11-30, `E2E/A_Div.lean`, 227 lines; builds, standard axioms (`Tests/Axioms5.lean`),
+     strict closure clean, 297 modules). `GDivOK` does not follow from `RunsValid` alone (the remainder is not a run
+     state), so the structure **`RunsDiv U β ψ`** extends `RunsValid` with the field **`RunsDiv.gdivok`**:
+     `∀ T g, g 0 = ginit (startU ψ) → GRun (U+Uᵀ) ψ (hminU n β ψ) g T → ∀ t ≤ T, GDivOK (U+Uᵀ) ψ
+     (n.factorial * DW n β ^ n) (g t).st` (the same `E` as `RunsValid.entry_cap`). Pieces: `gdiv_of_caps`,
+     `frame_entry` (cone `L⁻¹w₀`), `gdivok_of_frame`, `runsDiv_of_frame`, copies `wild_core_div`,
+     `wild_every_run_div`, **`every_run_of_yes''`** (= `every_run_of_yes'` with `RunsDiv` in place of `RunsValid`).
 3. *Cost per jump*: entries `≤ E = n!·(n BnC)^n` (item 2), so pairings `≤ n²aE²`; oracle queries on vectors with
    entries `≤ 2V(D+W)`, `V = Vq (n+2) (max a 2) (max E 1) (X+1)`; per jump `≤ CFP (n+2) … + O(n^4·Co + psdCost n)`.
    Exponent: `CFP` is the `Z^≈160` term of ACCEL-R; with `NN + 2 ≤ Z^12` jumps and the `Z^6` grid, the wild

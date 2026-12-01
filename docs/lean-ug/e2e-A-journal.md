@@ -93,3 +93,22 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
   A_StepCost. Imports appended to QuiverMutation.lean, 16 #print axioms lines to Tests/Axioms5.lean. Blueprint (A)
   item 2 marked DONE with the GDivOK caveat and the item-3 handoff (discharge GDivOK along runs; instantiate
   cost_jumpC_le with E = n!·DW^n, D = DW, W = 1, X = XW).
+
+## A_Div agent (2026-11-30)
+- Task: GDivOK along runs (E = n!·DW^n). New file E2E/A_Div.lean: RunsValid.gdivok, every_run_of_yes''.
+  Read blueprint §(A) + status, then A_StepJ (GDivOK), A_Wild (RunsValid/frame_runs/entry_cap), Accel.divOK_of_entries,
+  Accel.euclid_root, Transport.divK_tr.
+- Read A_Wild, A_StepJ (GDivOK), AccelEntry (euclid_root, divOK_of_entries), A_Bits (cone_coord_bound). GDivOK is
+  NOT derivable from RunsValid alone (the remainder x − k(y−x) is not a run state; its cone membership needs the
+  frame). Design: `frame_entry` (explicit cone P = L⁻¹w₀: every x with L x ∈ PosSys, ψ(x) ≤ hminU·DW has entries
+  ≤ n!·DW^n), `gdiv_of_caps` (|k| ≤ 2E from entry caps of x and r), `gdivok_of_frame`; structure
+  `RunsDiv U β ψ extends RunsValid` with field `gdivok`; copies `wild_core_div`, `wild_every_run_div`,
+  `every_run_of_yes''` (EveryRunOK ∧ RunsDiv). Writing E2E/A_Div.lean.
+- A_Div.lean drafted (~230 lines). First compile (lake env lean) in background.
+- A_Div.lean compiles cleanly first try (no warnings). Messaging main with the statements; next: import, axioms lines, lake build module, check_axioms, strict closure.
+- Appended import + 8 #print axioms lines (Axioms5). Strict closure checked. Building module in background.
+- lake build QuiverMutation.E2E.A_Div OK (no warnings in A_Div). Running check_axioms on scratch file with the 8 new lines.
+- Axioms of the 8 new decls standard (scratch check). Full library build (lake build QuiverMutation) in background, then check_axioms 5.
+- lake build QuiverMutation: root module + A_Div built; lib target fails only in the other agent's in-progress A_Decide.lean (glob). Running check_axioms 5.
+- check_axioms 5 OK (266/266). Blueprint (A): item 3(a) GDivOK line added (DONE). Committing A_Div.lean,
+  my import/axiom lines, blueprint line and my journal lines only.

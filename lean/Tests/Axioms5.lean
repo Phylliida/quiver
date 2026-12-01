@@ -260,3 +260,11 @@ import QuiverMutation
 #print axioms QuiverMutation.E2E.A.cost_contC_le
 #print axioms QuiverMutation.E2E.A.cost_restC_le
 #print axioms QuiverMutation.E2E.A.cost_jumpC_le
+#print axioms QuiverMutation.E2E.A.RunsDiv.gdivok
+#print axioms QuiverMutation.E2E.A.gdiv_of_caps
+#print axioms QuiverMutation.E2E.A.frame_entry
+#print axioms QuiverMutation.E2E.A.gdivok_of_frame
+#print axioms QuiverMutation.E2E.A.runsDiv_of_frame
+#print axioms QuiverMutation.E2E.A.wild_core_div
+#print axioms QuiverMutation.E2E.A.wild_every_run_div
+#print axioms QuiverMutation.E2E.A.every_run_of_yes''
