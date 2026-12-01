@@ -1196,3 +1196,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Wrote PROVER-PROMPT-NEXPONENT.md (Theorem N: c·n⁶·(X+1); restates V12 framework + log 28 proof; exponent ledger
   n^11·n²·n⁴; barriers). Fixed PE: log 28 applies PE(i) to φ∘s_y (hypothesis fails); use imaginary-cone form (helper's catch).
 - Blueprint committed by a7d68ae6 (6fb5467). Not in Lean: dominance (V12 §6.18), PE(i), dihedral limit (§5.2) → inputs I1–I3.
+- Local layer committed by a7d68ae6 (6c04c51, 10f31cc, 518f21a). Verifying.
+- VERIFIED Lin28 local layer: builds, no sorry, std axioms (reset_contraction, amplitude_propagation, FK_after_central, FK_sign_reversal, sign_reversal_height, compression_height). Deviation P_end ≥ −2310T (weaker than −231T, since Σa_i ≤ T) harmless: log2(1+1/9240) ≈ 1/6405 ≥ 1/7200. Helper now on I1 (dominance), I3 (dihedral limit), then I2 survey. Global agent still running.
