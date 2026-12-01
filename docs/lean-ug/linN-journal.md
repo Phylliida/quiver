@@ -26,3 +26,16 @@
 * **Lemma 2.1 done**: RootBasic (175) + RootConfig (225) + RootStruct (343) + RootCount (353) = ~1100 lines.
   `card_S_le` (|S A| <= 4 r^2), `play_length_sq` (plays <= 4 r^2), standard axioms only. Committing.
 * Next: Batched.lean (§1.1 model, Lemma 1.1) then PhaseCost.lean (Lemma 2.2, bound ALL steps of a phase).
+* Design for §1.1/2.2 (firing-level model so it matches Lin28's LStep style): BCfg = p, h, I, B (batch),
+  rst, aff (affine block in progress). Steps: round (J = positive nodes; I := I ∪ J if PSD else reset batch),
+  batch (fire min B; completed reset empties I), fold (fire positive σ whose component in I is PD),
+  affStart/affCont (firings inside a non-PD component of I; one block = one macro-step).
+  Macro-steps = batch + fold + affStart. Lemma 2.2 counts per component of the final PSD set F
+  (stutter plays on D, or on D ∩ I(t_c) for affine D), with the affine facts proved for Finset supports.
+* Writing LinN/PSDComp.lean (PDon, components, proper subsets of connected PSD non-PD sets are PD,
+  stutter_play).
+* **§1.1 / Lemma 1.1 / Lemma 2.2 done**: PSDComp.lean, Batched.lean, PhaseCost.lean. `phase_cost`:
+  macro-steps (batch + finite-component firings + affine blocks) of a phase <= 4n^2 + 3n; `phase_cost_six`
+  (<= 6n^2 for n >= 2). `fairness` (first-batch firing with amplitude >= initial pairing), `fired_inv`,
+  `round_disjoint`, `step_pos`, `good_step`. Standard axioms. Committing.
+* Next: Lemma 6.2 (certificates; anchors may vary per reset — read the n^5 part first), then 7.1, 4.1-4.3.
