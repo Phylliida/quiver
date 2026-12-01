@@ -1,0 +1,159 @@
+⚠ [1804/1814] Replayed QuiverMutation.Ren.UniversalGroup.Simulator.Core.FreeBasis
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:625:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:625:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:637:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:637:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1821/1900] Replayed QuiverMutation.Ren.UniversalGroup.Computability.Machine.PostMachineThue
+warning: QuiverMutation/Ren/UniversalGroup/Computability/Machine/PostMachineThue.lean:380:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1846/1900] Replayed QuiverMutation.Ren.Compat
+warning: QuiverMutation/Ren/Compat.lean:371:41: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1851/1900] Replayed QuiverMutation.Ren.UniversalGroup.Coding.Thue.PriorityForward
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:123:4: 'all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:136:4: 'all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:123:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:136:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1892/1900] Replayed QuiverMutation.Ren.AdianRabin.Gordon.LeftNormalForm
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:165:61: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:165:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:173:60: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:173:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:434:8: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1925/1956] Replayed QuiverMutation.Ren.PermutationCycles
+warning: QuiverMutation/Ren/PermutationCycles.lean:68:8: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/PermutationCycles.lean:76:8: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1932/1956] Replayed QuiverMutation.Ren.SmallCancellationGeometryRibbonCounts
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:107:40: This simp argument is unused:
+  faceOf
+
+Hint: Omit it from the simp argument list.
+  simp only [incidenceDegree, vertexOf,̵ ̵f̵a̵c̵e̵O̵f̵] at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:129:30: This simp argument is unused:
+  vertexOf
+
+Hint: Omit it from the simp argument list.
+  simp only [incidenceDegree, v̵e̵r̵t̵e̵x̵O̵f̵,̵ ̵faceOf] at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:178:15: This simp argument is unused:
+  incidenceDegree
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵n̵c̵i̵d̵e̵n̵c̵e̵D̵e̵g̵r̵e̵e̵,̵ ̵e̵d̵g̵e̵O̵f̵]̵[̲e̲d̲g̲e̲O̲f̲]̲ at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1945/1956] Replayed QuiverMutation.Ren.IdentitySequences
+warning: QuiverMutation/Ren/IdentitySequences.lean:60:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1957/2140] Replayed QuiverMutation.Ren.SmallCancellationGeometryCorridorRelabel
+warning: QuiverMutation/Ren/SmallCancellationGeometryCorridorRelabel.lean:42:43: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryCorridorRelabel.lean:43:18: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1963/2140] Replayed QuiverMutation.Ren.SmallCancellationGeometryEulerDual
+warning: QuiverMutation/Ren/SmallCancellationGeometryEulerDual.lean:49:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1997/2140] Replayed QuiverMutation.Ren.RelationDerivativeSplitting
+warning: QuiverMutation/Ren/RelationDerivativeSplitting.lean:159:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2053/2140] Replayed QuiverMutation.Ren.SmallCancellationAugmentationWords
+warning: QuiverMutation/Ren/SmallCancellationAugmentationWords.lean:48:12: This simp argument is unused:
+  Fin.neg_def
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵F̵i̵n̵.̵n̵e̵g̵_̵d̵e̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2118/2140] Replayed QuiverMutation.Ren.SmallCancellationGeometryMatchedVertices
+warning: QuiverMutation/Ren/SmallCancellationGeometryMatchedVertices.lean:79:4: 'all_goals rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryMatchedVertices.lean:79:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [2120/2140] Replayed QuiverMutation.Ren.SmallCancellationDipolePairFactorDiscs
+warning: QuiverMutation/Ren/SmallCancellationDipolePairFactorDiscs.lean:80:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/SmallCancellationDipolePairFactorDiscs.lean:120:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2217/2272] Replayed QuiverMutation.Ren.Compat.TorsionAdd
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:52:37: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:52:42: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:52:44: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:58:30: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:58:35: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:58:37: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2321/2367] Replayed QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.Free
+warning: QuiverMutation/Ren/UniversalGroup/Higman/EffectiveEmbedding/Free.lean:104:2: 'beta_reduce  at hs' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [2341/2367] Built QuiverMutation.Ren.SignedTietze (4.3s)
+✔ [2342/2367] Built QuiverMutation.Ren.SignedCentralComparison (4.1s)
+✔ [2343/2367] Built QuiverMutation.Ren.FourPacking (5.5s)
+✔ [2344/2367] Built QuiverMutation.Ren.SignedRelationBasis (3.1s)
+✔ [2345/2367] Built QuiverMutation.Ren.FourHostMap (3.0s)
+✔ [2346/2367] Built QuiverMutation.Ren.PackingCentralProduct (2.9s)
+✔ [2347/2367] Built QuiverMutation.Ren.FourCentralWords (5.8s)
+✔ [2348/2367] Built QuiverMutation.Ren.PackingRelationBasis (8.6s)
+✔ [2349/2367] Built QuiverMutation.Ren.FourCentralModel (4.8s)
+✔ [2350/2367] Built QuiverMutation.Ren.FourCentralTorsion (55s)
+✔ [2351/2367] Built QuiverMutation.Ren.FourPackingKernel (4.0s)
+✔ [2352/2367] Built QuiverMutation.Ren.StructuralObligations (4.2s)

@@ -1,0 +1,21 @@
+'Ren.UniversalGroup.higman_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ren.UniversalGroup.effective_two_generator_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ren.UniversalGroup.exists_finitely_presented_universal_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ren.SmallPresentationStatements.exists_two_three_universal_with_abelianization_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ren.SmallPresentationStatements.exists_two_four_universal_adian_rabin_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ren.SmallPresentationStatements.exists_torsion_free_two_four_with_abelianization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ren.SmallPresentationStatements.exists_torsion_free_two_five_adian_rabin_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Tang.ren_undecidable_quiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tang.ren_torsionfree_undecidable_quiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormRoute.ren_undecidable_quiver40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormRoute.ren_undecidable_quiver38' depends on axioms: [propext, Classical.choice, Quot.sound]

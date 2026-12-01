@@ -96,4 +96,13 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
   - Formula: 4(r + 6) + 2.
   - Next levers: a six-relator Collatz group (giving 50), the five-norm infrastructure, and Ren's packing (Collatz 38
     in principle).
+- **Ren's library ported (Lean, 2026-12-01):** 578 modules, about 98k lines, in `lean/QuiverMutation/Ren/`, namespace
+  `Ren`. Standard axioms only (`lean/scratch-REN/Axioms.lean`).
+  - Higman's embedding theorem (`Ren.UniversalGroup.higman_embedding`).
+  - The 2-generator 3-relator universal group (`Ren.SmallPresentationStatements.exists_two_three_universal_with_abelianization_Z`).
+  - The torsion-free and Adian–Rabin families.
+  - **Bridges** (`Ren/Bridge.lean`, `Ren/QuiverN.lean`): undecidable quivers on 100 and 124 (old SC2 route), and on
+    **40** and **38** via the norm route.
+  - **NEW RECORD: undecidable mutation equivalence on 38 vertices**, `NormRoute.ren_undecidable_quiver38`. It is
+    existential, since Ren's presentation comes from Higman's embedding.
 

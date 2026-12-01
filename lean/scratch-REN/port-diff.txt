@@ -1,0 +1,1478 @@
+--- SmallPresentation/UniversalGroup/Foundations/Coproduct.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/Coproduct.lean
+@@ -11,2 +11,3 @@
+ namespace Monoid.CoprodI
++open _root_.Monoid _root_.Monoid.CoprodI -- port: names resolve past the `Ren` wrapper
+ variable {ι : Type*} {M N : ι → Type*}
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/PowerHNNModel.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.lean
+@@ -18,3 +18,3 @@
+ open Function
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ namespace UniversalGroup.BorisovHNNModel
+@@ -48,2 +48,3 @@
+     FreeGroup.equivIntOfUnique]
++  all_goals rfl -- port: `simp` leaves a goal closed by `rfl` here
+ def componentA : (i : Fin 2) → FreeGroup Unit →* FreeGroup Unit
+
+--- SmallPresentation/UniversalGroup/Foundations/HNN/NormalForms.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/HNN/NormalForms.lean
+@@ -480,2 +480,3 @@
+       (HNNExtension.of g₁ * HNNExtension.t ^ (u : ℤ))⁻¹ * x) heq
++  beta_reduce at heq' -- port: Lean > v4.30 beta-reduces `have` types
+   simp only [mul_inv_rev] at heq'
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/CStage.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/CStage.lean
+@@ -116,2 +116,3 @@
+   have hc := congrArg (fun x => c datum hfree * x) h
++  beta_reduce at hc -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [mul_assoc] using hc
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/BoundaryPinch.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/BoundaryPinch.lean
+@@ -53,2 +53,3 @@
+   have hm := congrArg (fun z => Multiplicative.toAdd (eExponent z)) hx
++  beta_reduce at hm -- port: Lean > v4.30 beta-reduces `have` types
+   refine ⟨Multiplicative.toAdd (eExponent x), ?_⟩
+@@ -58,2 +59,3 @@
+   have hm := congrArg (fun z => Multiplicative.toAdd (dExponent z)) hx
++  beta_reduce at hm -- port: Lean > v4.30 beta-reduces `have` types
+   refine ⟨Multiplicative.toAdd (dExponent x), ?_⟩
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/CoefficientSigns.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/CoefficientSigns.lean
+@@ -49,2 +49,3 @@
+       (List.dropLast_append_getLast hQ)
++    beta_reduce at hsplit -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [List.map_append] using hsplit
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/Mod5/BaseWords.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/Mod5/BaseWords.lean
+@@ -11,3 +11,3 @@
+ namespace BorisovModFiveBaseWords
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ open BorisovHNNModel
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/Mod5/WordLength.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/Mod5/WordLength.lean
+@@ -11,3 +11,3 @@
+ namespace UniversalGroup
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ namespace CoprodIWordLength
+
+--- SmallPresentation/UniversalGroup/Simulator/Core/Mod5/Sparsity.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Core/Mod5/Sparsity.lean
+@@ -104,3 +104,3 @@
+ namespace BorisovModFiveSparsity
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ open BorisovHNNModel
+@@ -180,2 +180,3 @@
+       (CoprodI.Word.equiv x).toList.length) hleft
++  beta_reduce at hlength -- port: Lean > v4.30 beta-reduces `have` types
+   rw [normalForm_letterProd_length, basisRuleCount_map_fst] at hlength
+@@ -198,2 +199,3 @@
+       (CoprodI.Word.equiv x).toList.length) hleft
++  beta_reduce at hlength -- port: Lean > v4.30 beta-reduces `have` types
+   rw [normalForm_letterProd_length, basisRuleCount_map_fst] at hlength
+
+--- SmallPresentation/UniversalGroup/Computability/Machine/PartialRecursiveMachine.lean
++++ QuiverMutation/Ren/UniversalGroup/Computability/Machine/PartialRecursiveMachine.lean
+@@ -16,3 +16,3 @@
+ abbrev Stack := PartrecToTM2.K'
+-set_option backward.isDefEq.respectTransparency.types false in
++-- port: dropped `set_option backward.isDefEq.respectTransparency.types false in` (option absent on v4.30)
+ deriving instance Fintype for PartrecToTM2.K'
+@@ -123,4 +123,5 @@
+     | succ n =>
+-      have hlt : (n + 1).div2 < n + 1 :=
+-        Nat.div_lt_self (by omega) (by decide)
++      have hlt : (n + 1).div2 < n + 1 := by
++        rw [Nat.div2_val] -- port: `Nat.div2` is not reducible to `/ 2` here
++        exact Nat.div_lt_self (by omega) (by decide)
+       have hb : (n + 1).bodd = true ∨ (n + 1).div2 ≠ 0 := by
+
+--- SmallPresentation/UniversalGroup/Coding/Thue/PriorityForward.lean
++++ QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean
+@@ -95,3 +95,3 @@
+     convert h using 1
+-    simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]
++    all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc] -- port: `convert` may already close the goal
+   have hrightDer : FirstEq
+@@ -108,3 +108,3 @@
+     convert h using 1
+-    simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]
++    all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc] -- port: `convert` may already close the goal
+   have hlong : ThueEq (stage₂System (liftBinary (transpose p leftRows)) (liftBinary (transpose q rightRows)))
+
+--- SmallPresentation/UniversalGroup/Simulator/Codes/Free.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Codes/Free.lean
+@@ -70,3 +70,3 @@
+     induction w using FreeGroup.induction_on with
+-    | one => simpa only [map_one] using (actsAs_one (H := FreeGroup ι))
++    | C1 => simpa only [map_one] using (actsAs_one (H := FreeGroup ι))
+     | of i => exact hφ i
+@@ -76,2 +76,3 @@
+   have h := congrArg (fun p : Equiv.Perm (State (FreeGroup ι)) => p (0, 1)) huv
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hacts u 1, hacts v 1] at h
+
+--- SmallPresentation/UniversalGroup/Simulator/Relations.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Relations.lean
+@@ -71,2 +71,3 @@
+     (fun z => (c D)⁻¹ * d D ^ (i.val + 1) * z * e D ^ (i.val + 1)) (rewriting D i)
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [mul_assoc] using h.symm
+@@ -88,2 +89,3 @@
+   have h := congrArg (fun z => z * (f D)⁻¹) (e_t D)
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [q, mul_assoc] using h
+
+--- SmallPresentation/UniversalGroup/Simulator/Model.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Model.lean
+@@ -108,2 +108,3 @@
+     (e D hF hE ^ (i.val + 1))⁻¹) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [mul_assoc, mul_inv_cancel_left, inv_mul_cancel_left, mul_inv_cancel_right,
+
+--- SmallPresentation/UniversalGroup/Foundations/HNN/AdjoinFree.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/HNN/AdjoinFree.lean
+@@ -68,5 +68,5 @@
+     · simp [freeToRestricted, hom, centralizerStable]
+-      exact restrictedEmbedding_t σ.range (fun _ => Iff.rfl)
++      -- port: `simp` already closes this goal here (upstream: `exact restrictedEmbedding_t σ.range (fun _ => Iff.rfl)`)
+     · simp [freeToRestricted, hom, baseGenerator, centralizerOf]
+-      exact restrictedEmbedding_of σ.range (fun _ => Iff.rfl) (baseGenerator σ j)
++      -- port: `simp` already closes this goal here (upstream: `exact restrictedEmbedding_of …`)
+   rw [← h]
+
+--- SmallPresentation/UniversalGroup/Simulator/Recognition/Forward.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Recognition/Forward.lean
+@@ -193,2 +193,3 @@
+   have h := congrArg (fun z => (d D ^ I)⁻¹ * z * (e D ^ J)⁻¹) hh
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [mul_assoc] using h.symm
+
+--- SmallPresentation/AdianRabin/Borisov/Construction.lean
++++ QuiverMutation/Ren/AdianRabin/Borisov/Construction.lean
+@@ -49,2 +49,3 @@
+   have hh := congrArg (fun x => c⁻¹ * A⁻¹ * x * A * c) hct
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [mul_inv_rev, inv_inv, mul_assoc] using hh
+
+--- SmallPresentation/AdianRabin/Borisov/Model/ConverseCore.lean
++++ QuiverMutation/Ren/AdianRabin/Borisov/Model/ConverseCore.lean
+@@ -99,3 +99,3 @@
+     ThueEq (Thue.systemOf R.F R.E) u v := by
+-  apply Relation.ReflTransGen.mono (r := PositiveStep R.rules) _ u v h
++  apply Relation.ReflTransGen.mono (r := PositiveStep R.rules) _ h -- port: `a b` are implicit here
+   intro a b hab
+
+--- SmallPresentation/Gordon.lean
++++ QuiverMutation/Ren/Gordon.lean
+@@ -38,2 +38,3 @@
+     have h := congrArg (fun x ↦ eval f beta ^ 3 * x * (eval f beta ^ 3)⁻¹) hdet
++    beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+     have hinv : (f 1)⁻¹ = 1 := by
+
+--- SmallPresentation/AdianRabin/Gordon/Construction.lean
++++ QuiverMutation/Ren/AdianRabin/Gordon/Construction.lean
+@@ -256,3 +256,3 @@
+     induction r using FreeGroup.induction_on with
+-    | one => exact ⟨0, by simp⟩
++    | C1 => exact ⟨0, by simp⟩
+     | of i =>
+
+--- SmallPresentation/AdianRabin/Gordon/Amalgam.lean
++++ QuiverMutation/Ren/AdianRabin/Gordon/Amalgam.lean
+@@ -10,3 +10,3 @@
+ namespace UniversalGroup.Gordon.Amalgam
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ abbrev LeftFactor (P : FP n m) :=
+
+--- SmallPresentation/AdianRabin/GroupTheory/CoprodILemmas.lean
++++ QuiverMutation/Ren/AdianRabin/GroupTheory/CoprodILemmas.lean
+@@ -17,2 +17,3 @@
+ namespace Monoid.CoprodI
++open _root_.Monoid _root_.Monoid.CoprodI -- port: names resolve past the `Ren` wrapper
+ variable {ι : Type*} {M N : ι → Type*}
+@@ -44,2 +45,3 @@
+ namespace NeWord
++open _root_.Monoid.CoprodI.NeWord -- port: names resolve past the `Ren` wrapper
+ variable {I : Type*} {H : I → Type*} [∀ i, Group (H i)]
+@@ -139,2 +141,3 @@
+ namespace FreeGroup
++open _root_.FreeGroup -- port: names resolve past the `Ren` wrapper
+ /-- A nonzero power of the canonical generator of the rank-one free group is
+
+--- SmallPresentation/AdianRabin/MillerTancer/LeftNormalForm.lean
++++ QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.lean
+@@ -10,3 +10,3 @@
+ namespace UniversalGroup.MillerTancer.LeftNormalForm
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ theorem FreeGroup.lift_injective_of_coprodI_neWord
+@@ -151,3 +151,3 @@
+         (FreeGroup.of ())⁻¹ * (FreeGroup.of ())⁻¹ := by
+-          simp [zpow_neg, pow_two]
++          rw [zpow_neg, zpow_two, mul_inv_rev] -- port (as in the KLR backport): was `simp [zpow_neg, pow_two]`
+     _ = 1 := by simpa using congrArg betaProjection h
+@@ -171,6 +171,7 @@
+     of_inv (G := G) (i := LeftIndex.beta) (FreeGroup.of ()), old, beta]
+-  rw [CoprodI.NeWord.prod_singleton (M := LeftFactor G) (i := LeftIndex.old) w hw,
++  -- port (as in the KLR backport): the previous `simp` may already have done these rewrites
++  try rw [CoprodI.NeWord.prod_singleton (M := LeftFactor G) (i := LeftIndex.old) w hw,
+     CoprodI.NeWord.prod_singleton (M := LeftFactor G) (i := LeftIndex.beta)
+       (FreeGroup.of ()) freeGenerator_ne_one]
+-  simp only [mul_assoc]
++  try simp only [mul_assoc]
+ /-!
+
+--- SmallPresentation/AdianRabin/Gordon/LeftNormalForm.lean
++++ QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean
+@@ -16,3 +16,3 @@
+ namespace UniversalGroup.Gordon.LeftNormalForm
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ open UniversalGroup.MillerTancer.LeftNormalForm
+
+--- SmallPresentation/AdianRabin/Gordon/RightNormalForm.lean
++++ QuiverMutation/Ren/AdianRabin/Gordon/RightNormalForm.lean
+@@ -17,3 +17,3 @@
+ namespace UniversalGroup.Gordon
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ abbrev RightFactor := FreeGroup (Fin 2)
+@@ -33,3 +33,3 @@
+ namespace RightNormalForm
+-open Monoid.CoprodI
++open Monoid.CoprodI _root_.Monoid.CoprodI -- port: also open the root namespace (see `Ren` wrapper)
+ abbrev ZMul := Multiplicative ℤ
+
+--- SmallPresentation/AdianRabin/Gordon/Embedding.lean
++++ QuiverMutation/Ren/AdianRabin/Gordon/Embedding.lean
+@@ -11,3 +11,3 @@
+ namespace LeftBridge
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ def oldToSplit (P : FP n m) :
+
+--- SmallPresentation/AmalgamNormalForm.lean
++++ QuiverMutation/Ren/AmalgamNormalForm.lean
+@@ -4,3 +4,3 @@
+ namespace SmallPresentationStatements.AmalgamNormalForm
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ variable {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)] {H : Type*} [Group H]
+
+--- SmallPresentation/ExternalAmalgam.lean
++++ QuiverMutation/Ren/ExternalAmalgam.lean
+@@ -43,3 +43,3 @@
+   let : ∀ b, IsMulTorsionFree (F b) :=
+-    fun b ↦ by cases b <;> dsimp [F] <;> infer_instance
++    fun b ↦ by cases b <;> dsimp [F] <;> assumption -- port: was `infer_instance`
+   let φ : ∀ b, PUnit.{1} →* F b := fun _ ↦ 1
+@@ -61,3 +61,4 @@
+     apply Monoid.Coprod.hom_ext <;> ext x <;>
+-      simp [backward, forward, family, MonoidHom.comp_apply]
++      simp [backward, forward, family, MonoidHom.comp_apply] <;>
++      erw [Monoid.PushoutI.lift_of] -- port: `simp` does not use `lift_of` through the `let` instances here
+   have hinj : Function.Injective forward := by
+@@ -67,3 +68,3 @@
+     exact hx.symm.trans ((congrArg backward h).trans hy)
+-  exact hinj.isMulTorsionFree forward
++  exact isMulTorsionFree_of_injective (hf := hinj) forward
+ end SmallPresentationStatements.ExternalAmalgam
+
+--- SmallPresentation/GordonTorsion.lean
++++ QuiverMutation/Ren/GordonTorsion.lean
+@@ -55,4 +55,5 @@
+   | old i =>
++    -- port: exclude `targetLeft_old` so that `targetLeft_old_generator` fires (simp lemma order differs here)
+     fin_cases i <;>
+-      simp [leftBasis, rightBasis, targetRight, bRight, betaRight, rightConjugate,
++      simp [-targetLeft_old, leftBasis, rightBasis, targetRight, bRight, betaRight, rightConjugate,
+         sourceImages, sourceB, sourceS, degreeData, mul_assoc]
+@@ -139,3 +140,6 @@
+     intro s
+-    cases s <;> dsimp [UniversalGroup.Gordon.Amalgam.Factor] <;> infer_instance
++    -- port: instance search does not see through `factorGroup` here; give the instances explicitly
++    cases s
++    · exact (inferInstance : IsMulTorsionFree (UniversalGroup.Gordon.Amalgam.LeftFactor U))
++    · exact (inferInstance : IsMulTorsionFree UniversalGroup.Gordon.Amalgam.RightFactor)
+   let : Nonempty UniversalGroup.Gordon.Amalgam.Side := ⟨.left⟩
+@@ -143,3 +147,3 @@
+     ExternalAmalgam.pushout_torsionFree _ hdiagram
+-  exact (UpstreamBridge.witnessHom_injective P hAb w).isMulTorsionFree
++  exact isMulTorsionFree_of_injective (hf := (UpstreamBridge.witnessHom_injective P hAb w))
+     (UpstreamBridge.witnessHom P hAb w)
+
+--- SmallPresentation/HostPartition.lean
++++ QuiverMutation/Ren/HostPartition.lean
+@@ -21,6 +21,6 @@
+   induction a using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of a =>
+     induction b using FreeGroup.induction_on with
+-    | one => simp
++    | C1 => simp
+     | of b => exact h a b
+@@ -84,3 +84,3 @@
+ theorem torsionFree : IsMulTorsionFree (Group π) :=
+-  (productEquiv π).injective.isMulTorsionFree (productEquiv π).toMonoidHom
++  isMulTorsionFree_of_injective (hf := (productEquiv π).injective) (productEquiv π).toMonoidHom
+ end Finite
+
+--- SmallPresentation/PackingAlgebra.lean
++++ QuiverMutation/Ren/PackingAlgebra.lean
+@@ -25,2 +25,3 @@
+     have h' := congrArg (fun z ↦ s * z) h
++    beta_reduce at h' -- port: Lean > v4.30 beta-reduces `have` types
+     change a * s = s * a
+@@ -37,2 +38,3 @@
+     have h' := congrArg (fun x ↦ a * x) h
++    beta_reduce at h' -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [Elimination.commutator, conjugate, mul_assoc] using h'
+
+--- SmallPresentation/ConversionWords.lean
++++ QuiverMutation/Ren/ConversionWords.lean
+@@ -65,5 +65,9 @@
+   rw [perfectCode, exponent_blocks]
+-  norm_num [List.range', List.sum_cons, Nat.cast_add, Nat.cast_mul]
+-  ring_nf
+-  simp
++  -- port: the upstream `norm_num [List.range', ...]; ring_nf; simp` times out here
++  have hr : List.range' 1 32 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32] := rfl
++  rw [hr]
++  simp only [List.map_cons, List.map_nil, List.length_cons, List.length_nil, List.sum_cons,
++    List.sum_nil]
++  push_cast
++  ring
+ theorem dummyExponents₁_length_sum :
+
+--- SmallPresentation/PermutationCycles.lean
++++ QuiverMutation/Ren/PermutationCycles.lean
+@@ -43,2 +43,3 @@
+     · exact sameCycle_map_of_step σ τ e (fun d ↦ by
++        beta_reduce
+         rw [he]; exact Equiv.Perm.sameCycle_apply_right.mpr (.refl _ _))
+@@ -50,2 +51,3 @@
+       have hh := sameCycle_map_of_step τ σ e.symm (fun x ↦ by
++        beta_reduce
+         rw [hi]; exact Equiv.Perm.sameCycle_apply_right.mpr (.refl _ _)) h
+
+--- SmallPresentation/SmallCancellationGeometryRibbonCounts.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean
+@@ -74,3 +74,5 @@
+     rw [hset, List.toFinset_card_of_nodup (P.vertexBoundary_nodup d)]
+-  simpa only [incidenceDegree, vertexOf, faceOf] using hcard
++  -- port: the decidability instances differ syntactically here; `convert` closes the gap
++  simp only [incidenceDegree, vertexOf, faceOf] at hcard ⊢
++  convert hcard
+ set_option backward.isDefEq.respectTransparency false in
+@@ -93,3 +95,5 @@
+     rw [hset, List.toFinset_card_of_nodup (P.faceBoundary_nodup d)]
+-  simpa only [incidenceDegree, vertexOf, faceOf] using hcard
++  -- port: the decidability instances differ syntactically here; `convert` closes the gap
++  simp only [incidenceDegree, vertexOf, faceOf] at hcard ⊢
++  convert hcard
+ /-- The cycle of a dart under edge reversal consists of exactly that dart and its mate. -/
+@@ -137,3 +141,5 @@
+     unfold incidenceDegree
+-    simpa only [incidenceDegree, edgeOf] using hcard
++    -- port: the decidability instances differ syntactically here; `convert` closes the gap
++    simp only [incidenceDegree, edgeOf] at hcard ⊢
++    convert hcard
+ /-- The actual edge quotient has half as many elements as the dart type. -/
+
+--- SmallPresentation/SmallCancellationGeometryEulerGradients.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryEulerGradients.lean
+@@ -40,2 +40,3 @@
+     have hh := congrArg (fun g : P.edgeSpace ↦ g.val d) h
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     exact sub_eq_zero.mp hh
+
+--- SmallPresentation/IdentitySequences.lean
++++ QuiverMutation/Ren/IdentitySequences.lean
+@@ -36,2 +36,3 @@
+   (conjugateEvaluation rel).codRestrict (Relations rel) (fun w ↦ by
++    beta_reduce
+     rw [← conjugateEvaluation_range]
+
+--- SmallPresentation/SmallCancellationGeometryCorridorRelabel.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryCorridorRelabel.lean
+@@ -20,4 +20,4 @@
+   constructor
+-  · exact P.map_components Q e (fun d ↦ by rw [he]; exact Q.component_edge _)
+-      (fun d ↦ by rw [hr]; exact Q.component_rotation _)
++  · exact P.map_components Q e (fun d ↦ by beta_reduce; rw [he]; exact Q.component_edge _)
++      (fun d ↦ by beta_reduce; rw [hr]; exact Q.component_rotation _)
+   · intro h
+
+--- SmallPresentation/SmallCancellationGeometryPairingFaces.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.lean
+@@ -279,2 +279,3 @@
+       simp
++      all_goals rfl -- port: `simp` leaves `1 = ↑((Equiv.refl (Fin 2)) 1)` here
+ /-- The empty ribbon has no dart-defined faces; its ambient empty-disc region is not a cycle. -/
+
+--- SmallPresentation/SmallCancellationGeometryPairingFacesCounts.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryPairingFacesCounts.lean
+@@ -42,6 +42,7 @@
+         have h := old.twice_arcs_length
+-        simp only [List.nil_append, List.length_nil] at h
++        -- port: `simp only [List.nil_append, ...] at h` also rewrote the implicit index of `old.arcs` here
++        simp only [List.length_append, List.length_nil, Nat.add_zero] at h
+         omega
+       rw [card_initial_faces]
+-      simp [arcs, harcs]
++      simp only [arcs, List.length_cons, List.length_map, harcs] -- port: was `simp [arcs, harcs]`
+     · have hpos : 0 < (before ++ after).length := Nat.pos_of_ne_zero hzero
+
+--- SmallPresentation/SmallCancellationGeometryEulerDual.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryEulerDual.lean
+@@ -24,2 +24,3 @@
+   PermutationCycles.conjugateEquiv P.dual.face P.rotation P.edge (fun d ↦ by
++    beta_reduce
+     rw [P.dual_face_apply, P.edge_involutive])
+
+--- SmallPresentation/FreeGroupCentralizer.lean
++++ QuiverMutation/Ren/FreeGroupCentralizer.lean
+@@ -23,3 +23,3 @@
+       induction w using FreeGroup.induction_on with
+-      | one => rfl
++      | C1 => rfl
+       | of x => exact isEmptyElim x
+@@ -56,3 +56,7 @@
+     all_goals first | exact Commute.refl _ | exact hxy | exact hxy.symm
+-  let := Subgroup.isMulCommutative_closure hcomm
++  -- port: here `Subgroup.isMulCommutative_closure` takes elementwise commutation, not `Set.Pairwise Commute`
++  let := Subgroup.isMulCommutative_closure (k := ({x, y} : Set G)) fun a ha b hb ↦ by
++    by_cases hab : a = b
++    · rw [hab]
++    · exact hcomm ha hb hab
+   exact isCyclic_of_commutative _
+@@ -84,2 +88,3 @@
+   have hh := congrArg (fun t : H ↦ t * y) hx
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [MulAut.conj_apply, mul_assoc, inv_mul_cancel, mul_one] using hh.symm
+
+--- SmallPresentation/FreeGroupCentralizerRoots.lean
++++ QuiverMutation/Ren/FreeGroupCentralizerRoots.lean
+@@ -68,2 +68,3 @@
+     have he := congrArg (fun t : G ↦ v⁻¹ * t * u) h
++    beta_reduce at he -- port: Lean > v4.30 beta-reduces `have` types
+     simpa only [mul_assoc, inv_mul_cancel_right, inv_mul_cancel_left,
+
+--- SmallPresentation/FreeGroupCentralizerWords.lean
++++ QuiverMutation/Ren/FreeGroupCentralizerWords.lean
+@@ -5,3 +5,3 @@
+ namespace SmallPresentationStatements.FreeGroupCentralizer
+-open FreeGroup
++open FreeGroup _root_.FreeGroup -- port: also open the root namespace (see `Ren` wrapper)
+ variable {X : Type*}
+
+--- SmallPresentation/RelationDerivative.lean
++++ QuiverMutation/Ren/RelationDerivative.lean
+@@ -85,3 +85,3 @@
+   induction w using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of x => simp
+
+--- SmallPresentation/RelationDerivativeExact.lean
++++ QuiverMutation/Ren/RelationDerivativeExact.lean
+@@ -48,3 +48,3 @@
+   induction w using FreeGroup.induction_on generalizing h with
+-  | one => simp
++  | C1 => simp
+   | of x => simp
+@@ -107,3 +107,5 @@
+ /-- Sum of the coefficients of a vertex chain. -/
+-def augmentation : Vertices H →+ ℤ := FreeAbelianGroup.lift (fun _ ↦ 1)
++-- port: the binder `{H : Type}` shadows the section variable, so that (as upstream, where newer Lean drops
++-- unused instance variables from definitions) `augmentation` does not take `[Group H]`.
++def augmentation {H : Type} : Vertices H →+ ℤ := FreeAbelianGroup.lift (fun _ ↦ 1)
+ omit [Group H] in
+@@ -137,3 +139,3 @@
+   refine ⟨n • FreeAbelianGroup.of (1 : H), ?_⟩
+-  simp
++  simp only [map_zsmul, augmentation_of, smul_eq_mul, mul_one] -- port: `simp` prefers `zsmul_eq_mul` here
+ /-- The complete presentation exact sequence, with the specified derivative and boundary. -/
+
+--- SmallPresentation/RelationDerivativeNaturality.lean
++++ QuiverMutation/Ren/RelationDerivativeNaturality.lean
+@@ -53,3 +53,3 @@
+   induction w using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of x => simp
+
+--- SmallPresentation/RelationDerivativeSplitting.lean
++++ QuiverMutation/Ren/RelationDerivativeSplitting.lean
+@@ -124,2 +124,3 @@
+   (cosetSum X G p new φ compat C).codRestrict _ (fun z ↦ by
++    beta_reduce
+     rw [← cosetSum_range_eq_oldMap_range X G p new φ compat C hp]
+
+--- SmallPresentation/SmallCancellationRoots.lean
++++ QuiverMutation/Ren/SmallCancellationRoots.lean
+@@ -6,3 +6,3 @@
+ namespace SmallPresentationStatements.FreeGroupCentralizer
+-open FreeGroup
++open FreeGroup _root_.FreeGroup -- port: also open the root namespace (see `Ren` wrapper)
+ variable {X : Type*}
+@@ -49,2 +49,3 @@
+     have h := congrArg (fun l : List (Syllable G) ↦ l[t]?) he
++    beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+     rw [List.getElem?_rotate (by simpa using ht)] at h
+@@ -60,2 +61,3 @@
+   have hpos := congrArg (fun o : Origin length ↦ o.position.val) heq
++  beta_reduce at hpos -- port: Lean > v4.30 beta-reduces `have` types
+   change 0 = k at hpos
+
+--- SmallPresentation/SmallCancellationGeometrySprayEdgeWeights.lean
++++ QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.lean
+@@ -68,3 +68,3 @@
+   have hp := B.endpoint_potential (fun x ↦ q (letterValue x))
+-    (fun x ↦ by rw [letterValue_reverse, map_inv]) (dartPotential paths rows q s)
++    (fun x ↦ by beta_reduce; rw [letterValue_reverse, map_inv]) (dartPotential paths rows q s)
+     (capIdentification_potential paths rows q s h)
+
+--- SmallPresentation/SmallCancellationDipoleWeights.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleWeights.lean
+@@ -63,2 +63,3 @@
+   have hv := congrArg (fun w ↦ q (prefixValue w D.secondCorner.val)) D.inverse_rows
++  beta_reduce at hv -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hv, hi] at hp
+
+--- SmallPresentation/SmallCancellationDipoleRibbon.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleRibbon.lean
+@@ -65,2 +65,3 @@
+     (inverseCorner D.inverse_words D.anchor).val)) D.inverse_words
++  beta_reduce at hv -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hv, inverse_prefix_quotient q _ (P.row_killed D.first), inverseCorner_val] at hp
+@@ -81,2 +82,3 @@
+     (inverseCorner D.inverse_words d).val)) D.inverse_words
++  beta_reduce at hv -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hv, inverse_prefix_quotient q _ (P.row_killed D.first), inverseCorner_val]
+
+--- SmallPresentation/SmallCancellationGeometryRelativeCornerLabels.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryRelativeCornerLabels.lean
+@@ -62,2 +62,3 @@
+     (fun e ↦ [marker (L.arc e) * coefficient (L.corner e)]) d)
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simp only [List.flatMap_def, List.prod_flatten, List.map_map, Function.comp_def, List.prod_cons, List.prod_nil, mul_one] at hh
+
+--- SmallPresentation/SmallCancellationGeometryCornerCancellationFaces.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryCornerCancellationFaces.lean
+@@ -44,2 +44,3 @@
+   have h := congrArg (fun Q : RibbonMap D ↦ Q.face d.val) (C.reconnected_eq_of_loop hn)
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   exact h
+
+--- SmallPresentation/SmallCancellationDipoleAugmentedOrigins.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleAugmentedOrigins.lean
+@@ -35,2 +35,3 @@
+     have hh := congrArg (fun a : Origin length ↦ (⟨a.row, a.position⟩ : Σ i, Fin (length i))) h
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     exact eq_of_heq (Sigma.mk.inj_iff.mp hh).2
+
+--- SmallPresentation/SmallCancellationAugmentationQuotient.lean
++++ QuiverMutation/Ren/SmallCancellationAugmentationQuotient.lean
+@@ -149,2 +149,3 @@
+     quotientEquiv G rel (Monoid.Coprod.inl z)) hgk
++  beta_reduce at he -- port: Lean > v4.30 beta-reduces `have` types
+   change quotientEquiv G rel
+
+--- SmallPresentation/SmallCancellationAugmentationWords.lean
++++ QuiverMutation/Ren/SmallCancellationAugmentationWords.lean
+@@ -19,2 +19,3 @@
+     have he := congrArg (fun a : Origin length ↦ a.forward) h
++    beta_reduce at he -- port: Lean > v4.30 beta-reduces `have` types
+     contradiction
+
+--- SmallPresentation/SmallCancellationGeometryRelativeOriginalBands.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryRelativeOriginalBands.lean
+@@ -37,3 +37,4 @@
+   rw [(R.block_prefix P d).getElem hk]
+-  simp [RibbonMap.vertexBoundary, Equiv.Perm.coe_pow]
++  -- port: the upstream `simp [RibbonMap.vertexBoundary, Equiv.Perm.coe_pow]` loops here
++  simp only [RibbonMap.vertexBoundary, List.getElem_ofFn, Equiv.Perm.coe_pow]
+ omit [Finite D] in
+
+--- SmallPresentation/SmallCancellationBandPieces.lean
++++ QuiverMutation/Ren/SmallCancellationBandPieces.lean
+@@ -67,4 +67,7 @@
+       List.ofFn (fun i : Fin (2 * length a.row) ↦ Augmentation.entry G length rows a i.val) := by
+-    simpa [RibbonLabelling.vertexWord, RibbonMap.vertexBoundary, List.map_ofFn,
+-      hp, Augmentation.word, Equiv.Perm.coe_pow, Function.comp_def] using hword
++    -- port: the one-shot `simpa [..., hp, Equiv.Perm.coe_pow, ...]` hits the recursion limit here
++    simp only [RibbonLabelling.vertexWord, RibbonMap.vertexBoundary, List.map_ofFn,
++      Augmentation.word, Function.comp_def] at hword
++    simp only [hp] at hword
++    simpa only [Equiv.Perm.coe_pow] using hword
+   exact congrFun (List.ofFn_inj.mp hh) ⟨k, hk⟩
+
+--- SmallPresentation/SmallCancellationGeometryRelativeMetric.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryRelativeMetric.lean
+@@ -53,2 +53,3 @@
+     have hsign := congrArg (fun p ↦ p.1.2) hh
++    beta_reduce at hsign -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [Augmentation.entry, hs] using hsign
+@@ -62,2 +63,3 @@
+       have hsign := congrArg (fun p ↦ p.1.2) hh
++      beta_reduce at hsign -- port: Lean > v4.30 beta-reduces `have` types
+       simp [Augmentation.entry, reverseLetter, hs] at hsign
+
+--- SmallPresentation/SmallCancellationDipoleAugmentedRotation.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleAugmentedRotation.lean
+@@ -82,2 +82,3 @@
+     have hb := congrArg (fun d : Darts length labels ↦ d.2.2) hreturn
++    beta_reduce at hb -- port: Lean > v4.30 beta-reduces `have` types
+     rw [rotation_phase] at hb
+
+--- SmallPresentation/SmallCancellationGeometryAugmentedLocal.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryAugmentedLocal.lean
+@@ -19,2 +19,3 @@
+     have hh := congrArg (fun d : Darts length labels ↦ d.2.2) h
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     cases b <;> cases hh
+
+--- SmallPresentation/SmallCancellationGeometryRelativeCornerProducts.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryRelativeCornerProducts.lean
+@@ -103,2 +103,3 @@
+     have he := congrArg (fun x ↦ w b * x * (w b)⁻¹) hh.symm
++    beta_reduce at he -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [mul_assoc] using he
+
+--- SmallPresentation/SmallCancellationGeometryBoundaryTheorem.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryBoundaryTheorem.lean
+@@ -44,2 +44,3 @@
+         · intro d
++          beta_reduce -- port: goal not beta-reduced here
+           rw [P.contractEdge_edge_val]
+
+--- SmallPresentation/SmallCancellationGeometryMarkedRealization.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryMarkedRealization.lean
+@@ -173,2 +173,3 @@
+     (marked_disc_reading G length rows a g s hs paths)
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   change ((ordinary G length rows a g s hs paths).vertexBoundary
+
+--- SmallPresentation/SmallCancellationGeometryMarkedReadings.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryMarkedReadings.lean
+@@ -48,2 +48,3 @@
+       have hsign := congrArg (fun p ↦ p.1.2) hh
++      beta_reduce at hsign -- port: Lean > v4.30 beta-reduces `have` types
+       simp [Augmentation.entry, reverseLetter, hs] at hsign
+
+--- SmallPresentation/SmallCancellationGeometryRelativeReadingReduction.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryRelativeReadingReduction.lean
+@@ -78,3 +78,5 @@
+   have ht0 := congrArg (fun x ↦ x.1.1) h0
++  beta_reduce at ht0 -- port: Lean > v4.30 beta-reduces `have` types
+   have ht1 := congrArg (fun x ↦ x.1.1) h1
++  beta_reduce at ht1 -- port: Lean > v4.30 beta-reduces `have` types
+   have hn := syllableAt_zero_tag_ne_one hreduced (Q.origin p)
+
+--- SmallPresentation/SmallCancellationGeometryMarkedCurvature.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryMarkedCurvature.lean
+@@ -109,3 +109,5 @@
+   have ht0 := congrArg (fun x ↦ x.1.1) h0
++  beta_reduce at ht0 -- port: Lean > v4.30 beta-reduces `have` types
+   have ht1 := congrArg (fun x ↦ x.1.1) h1
++  beta_reduce at ht1 -- port: Lean > v4.30 beta-reduces `have` types
+   have htags := syllableAt_zero_tag_ne_one hreduced (Q.origin p)
+
+--- SmallPresentation/SmallCancellationDipoleRelativeWeights.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleRelativeWeights.lean
+@@ -150,2 +150,3 @@
+     (l.val + 1))) hlabel.symm
++  beta_reduce at hrow -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hrow, hsign, coefficientPrefix_not length G rows q _ _
+@@ -168,2 +169,3 @@
+     (l.val + 1))) hlabel.symm
++  beta_reduce at hrow -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hrow, hsign, coefficientPrefix_not length G rows q _ _
+
+--- SmallPresentation/SmallCancellationDipoleRelativeFactorFaces.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleRelativeFactorFaces.lean
+@@ -35,2 +35,3 @@
+     (fun a ↦ F.value (P.rotation a)) (fun a ↦ q ((L.corner a)⁻¹)) (fun a ↦ by
++      beta_reduce
+       rw [RibbonMap.face_apply, Equiv.apply_symm_apply, F.edge, F.rotation, map_inv,
+
+--- SmallPresentation/SmallCancellationDipoleDeletion.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleDeletion.lean
+@@ -118,3 +118,3 @@
+   have hh := D.deletionBands.endpoint_potential (fun x ↦ q (letterValue x))
+-    (fun x ↦ by rw [letterValue_reverse, map_inv]) D.potential D.cap_potential
++    (fun x ↦ by beta_reduce; rw [letterValue_reverse, map_inv]) D.potential D.cap_potential
+     D.corridor_potential (D.retainedEndpoints d)
+
+--- SmallPresentation/SmallCancellationDipoleRelativePotentials.lean
++++ QuiverMutation/Ren/SmallCancellationDipoleRelativePotentials.lean
+@@ -29,4 +29,4 @@
+   have hh := B.endpoint_potential (fun _ ↦ (1 : Q)) (fun _ ↦ (inv_one).symm)
+-    F.value (fun d ↦ by rw [hcap, F.edge, mul_one])
+-    (fun d hd ↦ by rw [hcorridor d hd, mul_one]) d
++    F.value (fun d ↦ by beta_reduce; rw [hcap, F.edge, mul_one])
++    (fun d hd ↦ by beta_reduce; rw [hcorridor d hd, mul_one]) d
+   simpa only [mul_one] using hh
+@@ -46,4 +46,4 @@
+   have hh := B.endpoint_potential (fun _ ↦ (1 : Q)) (fun _ ↦ inv_one.symm) f
+-    (fun d ↦ by rw [hcapValue, mul_one])
+-    (fun d hd ↦ by rw [hcorridorValue d hd, mul_one]) d
++    (fun d ↦ by beta_reduce; rw [hcapValue, mul_one])
++    (fun d hd ↦ by beta_reduce; rw [hcorridorValue d hd, mul_one]) d
+   simpa only [mul_one] using hh
+
+--- SmallPresentation/SmallCancellationGeometryMatchedVertices.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryMatchedVertices.lean
+@@ -49,3 +49,3 @@
+       abel
+-    · rfl
++    all_goals rfl -- port: this `convert` already closes the second goal
+ include hword in
+@@ -98,2 +98,3 @@
+   have hphase := congrArg (fun x ↦ x.1.2) hentry
++  beta_reduce at hphase -- port: Lean > v4.30 beta-reduces `have` types
+   rw [hk, hnegative] at hphase
+
+--- SmallPresentation/SmallCancellationDipolePairFactorDiscs.lean
++++ QuiverMutation/Ren/SmallCancellationDipolePairFactorDiscs.lean
+@@ -51,2 +51,3 @@
+   have hi : ∀ e, index (P.rotation e) = index e := fun e ↦ by
++    beta_reduce
+     rw [hrotation]; exact index_next anchor e
+@@ -88,2 +89,3 @@
+   have hi : ∀ e, index (pairFactorRotation anchor e) = index e := fun e ↦ by
++    beta_reduce
+     rw [pairFactorRotation_apply]; exact index_next anchor e
+
+--- SmallPresentation/SmallCancellationGeometryCanonicalNewDarts.lean
++++ QuiverMutation/Ren/SmallCancellationGeometryCanonicalNewDarts.lean
+@@ -43,2 +43,3 @@
+   have ho := congrArg (fun d ↦ discOccurrence (words G length rows) s d.1) h
++  beta_reduce at ho -- port: Lean > v4.30 beta-reduces `have` types
+   simp only [newDart_occurrence] at ho
+
+--- SmallPresentation/RelationDerivativeCyclicOld.lean
++++ QuiverMutation/Ren/RelationDerivativeCyclicOld.lean
+@@ -41,3 +41,3 @@
+         (hstep a b ((finRotate (n + 1)).symm j)).symm
+-    convert! (quotientAction_cosetSum_of X G p new φ compat
++    convert (quotientAction_cosetSum_of X G p new φ compat -- port: upstream `convert!` (= this Mathlib's `convert`)
+       (cyclicCosets X G p new φ B n rep hrep) q a (b, j)
+
+--- SmallPresentation/CyclicModuleGroupOrbit.lean
++++ QuiverMutation/Ren/CyclicModuleGroupOrbit.lean
+@@ -22,2 +22,3 @@
+       have hm := congrArg (fun g : G ↦ (QuotientGroup.mk g : G ⧸ H)) he'
++      beta_reduce at hm -- port: Lean > v4.30 beta-reduces `have` types
+       simpa only [QuotientGroup.mk_mul_of_mem _ h.property,
+
+--- SmallPresentation/CyclicModuleAdaptedCosets.lean
++++ QuiverMutation/Ren/CyclicModuleAdaptedCosets.lean
+@@ -20,3 +20,3 @@
+         _ = DoubleCoset.mk C H b.out := by
+-          apply (DoubleCoset.eq).mpr
++          apply (DoubleCoset.eq _ _ _ _).mpr -- port: explicit arguments here
+           exact ⟨(c : Q)⁻¹, C.inv_mem c.property, (h : Q)⁻¹, H.inv_mem h.property,
+@@ -31,2 +31,3 @@
+       have hh := congrArg (fun q : Q ↦ (QuotientGroup.mk q : Q ⧸ H)) he
++      beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+       simpa only [doubleCosetAssembly, QuotientGroup.mk_mul_of_mem _ h.property,
+@@ -40,3 +41,3 @@
+     have hr : DoubleCoset.mk C H b.out = DoubleCoset.mk C H q := Quotient.out_eq' b
+-    obtain ⟨c, hc, h, hh, he⟩ := DoubleCoset.eq.mp hr
++    obtain ⟨c, hc, h, hh, he⟩ := (DoubleCoset.eq _ _ _ _).mp hr -- port: explicit arguments here
+     exact ⟨(b, ⟨c, hc⟩, ⟨h, hh⟩), he.symm⟩
+@@ -85,3 +86,3 @@
+     (hn : orderOf c = n + 1) : RelationDerivative.CosetData φ := by
+-  letI : IsMulTorsionFree φ.range := Function.Injective.isMulTorsionFree
++  letI : IsMulTorsionFree φ.range := isMulTorsionFree_of_injective
+     (MonoidHom.ofInjective hφ).symm.toMonoidHom (MonoidHom.ofInjective hφ).symm.injective
+
+--- SmallPresentation/RelationTorsionRows.lean
++++ QuiverMutation/Ren/RelationTorsionRows.lean
+@@ -20,3 +20,3 @@
+     (fun a ↦ (presentationEquiv G new).injective.comp (hfactors a)) hbalanced
+-  exact Function.Injective.isMulTorsionFree (presentationEquiv G new).toMonoidHom
++  exact isMulTorsionFree_of_injective (presentationEquiv G new).toMonoidHom
+     (presentationEquiv G new).injective
+
+--- SmallPresentation/PerfectificationData.lean
++++ QuiverMutation/Ren/PerfectificationData.lean
+@@ -10,3 +10,5 @@
+ instance factorGroup {k μ : ℕ} (T : FP k μ) (a : Factor) : Group (FactorGroup T a) := by
+-  cases a <;> dsimp [FactorGroup] <;> infer_instance
++  -- port: upstream `cases a <;> dsimp [FactorGroup] <;> infer_instance`; here `dsimp` leaves an `id` in the
++  -- instance term that blocks instance-transparency unfolding downstream
++  cases a <;> infer_instance
+ def markerList {k : ℕ} : Row k → List ℕ
+
+--- SmallPresentation/PositiveMarkerOverlap.lean
++++ QuiverMutation/Ren/PositiveMarkerOverlap.lean
+@@ -75,2 +75,3 @@
+   have hpos := congrArg (fun a : Σ i, Fin (F.blocks i) ↦ a.2.val) hm
++  beta_reduce at hpos -- port: Lean > v4.30 beta-reduces `have` types
+   cases hij
+
+--- SmallPresentation/MitosisModel.lean
++++ QuiverMutation/Ren/MitosisModel.lean
+@@ -288,3 +288,3 @@
+   let := model_torsionFree P.Group
+-  exact (presentationEquiv P).injective.isMulTorsionFree (presentationEquiv P).toMonoidHom
++  exact isMulTorsionFree_of_injective (hf := (presentationEquiv P).injective) (presentationEquiv P).toMonoidHom
+ end SmallPresentationStatements.MitosisModel
+
+--- SmallPresentation/DetectorModel.lean
++++ QuiverMutation/Ren/DetectorModel.lean
+@@ -181,3 +181,3 @@
+   let : IsMulTorsionFree (Model P) := HNNTorsion.torsionFree (MulEquiv.refl (D P))
+-  exact (toModel_injective P).isMulTorsionFree (toModel P)
++  exact isMulTorsionFree_of_injective (hf := (toModel_injective P)) (toModel P)
+ theorem reduction_correct (w : Word 2) :
+
+--- SmallPresentation/PerfectificationConsequences.lean
++++ QuiverMutation/Ren/PerfectificationConsequences.lean
+@@ -17,3 +17,3 @@
+   let : IsMulTorsionFree (Relative.RelativeGroup T) := Relative.relativeGroup_torsionfree T hT
+-  exact (Relative.equivPerfectification T).symm.injective.isMulTorsionFree
++  exact isMulTorsionFree_of_injective (hf := (Relative.equivPerfectification T).symm.injective)
+     (Relative.equivPerfectification T).symm.toMonoidHom
+
+--- SmallPresentation/HNNCentralLifting.lean
++++ QuiverMutation/Ren/HNNCentralLifting.lean
+@@ -109,2 +109,3 @@
+     have hh := congrArg (fun z : E ↦ z * σ (r i a)) hd.symm
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh
+
+--- SmallPresentation/CentralExtensionSplitting.lean
++++ QuiverMutation/Ren/CentralExtensionSplitting.lean
+@@ -121,2 +121,3 @@
+     intro x y
++    beta_reduce -- port: goal not beta-reduced here
+     rw [map_mul,map_mul]
+
+--- SmallPresentation/HNNCentralExtension.lean
++++ QuiverMutation/Ren/HNNCentralExtension.lean
+@@ -58,2 +58,3 @@
+         have hh := congrArg (fun x : L ↦ T.stable i * x) h
++        beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+         simpa only [← mul_assoc, mul_inv_cancel, one_mul] using hh
+@@ -66,2 +67,3 @@
+   have hh := congrArg (fun y : L ↦ y * T.base z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh.symm
+
+--- SmallPresentation/HNNFamilyTwo.lean
++++ QuiverMutation/Ren/HNNFamilyTwo.lean
+@@ -67,3 +67,3 @@
+     simp only [twoBase, MonoidHom.comp_apply, IdentifyingHNN.lift_of]
+-    exact IdentifyingHNN.lift_of l₁ r₁ hl₁ hr₁ f (t false) (h false) g
++    try exact IdentifyingHNN.lift_of l₁ r₁ hl₁ hr₁ f (t false) (h false) g  -- port: the preceding tactic already closes the goal here
+   lift_stable := by
+@@ -71,3 +71,3 @@
+     cases b <;> simp only [twoStable, IdentifyingHNN.lift_of, IdentifyingHNN.lift_stable]
+-    exact IdentifyingHNN.lift_stable l₁ r₁ hl₁ hr₁ f (t false) (h false)
++    try exact IdentifyingHNN.lift_stable l₁ r₁ hl₁ hr₁ f (t false) (h false)  -- port: the preceding tactic already closes the goal here
+   hom_ext := by
+
+--- SmallPresentation/CentralExtensionComparison.lean
++++ QuiverMutation/Ren/CentralExtensionComparison.lean
+@@ -68,2 +68,3 @@
+     intro x y
++    beta_reduce -- port: goal not beta-reduced here
+     rw [map_mul,map_mul]
+
+--- SmallPresentation/MitosisSchur.lean
++++ QuiverMutation/Ren/MitosisSchur.lean
+@@ -88,3 +88,3 @@
+   obtain ⟨e⟩ := schur_tensor_equiv J
+-  exact e.toMultiplicative.injective.isMulTorsionFree e.toMultiplicative.toMonoidHom
++  exact isMulTorsionFree_of_injective (hf := e.toMultiplicative.injective) e.toMultiplicative.toMonoidHom
+ theorem finite_h₁_free {n r : ℕ} (P : FP n r) : Module.Free ℤ (H₁ (MitosisWords.presentation P).Group) := by
+@@ -100,3 +100,3 @@
+   let e := schurEquiv (presentationEquiv (MitosisWords.presentation P))
+-  exact e.injective.isMulTorsionFree e.toMonoidHom
++  exact isMulTorsionFree_of_injective (hf := e.injective) e.toMonoidHom
+ end SmallPresentationStatements.MitosisModel
+
+--- SmallPresentation/HomologySC.lean
++++ QuiverMutation/Ren/HomologySC.lean
+@@ -31,3 +31,3 @@
+   let e := schurEquiv (FreeGroup.mulEquivIntOfUnique (α := Unit))
+-  exact e.symm.injective.isMulTorsionFree e.symm.toMonoidHom
++  exact isMulTorsionFree_of_injective (hf := e.symm.injective) e.symm.toMonoidHom
+ /-- The elementary torsion argument for an exact sequence of abelian groups. -/
+@@ -54,3 +54,3 @@
+       map_add' := fun _ _ ↦ rfl }
+-  exact Function.Injective.hasUniqueDiv c (fun x y h ↦ DFinsupp.ext (fun a ↦ congrFun h a))
++  exact _root_.Function.Injective.isAddTorsionFree c (fun x y h ↦ DFinsupp.ext (fun a ↦ congrFun h a))
+ theorem freeAbelian_uniqueDiv (I : Type) : HasUniqueDiv (FreeAbelianGroup I) := by
+@@ -61,3 +61,3 @@
+       map_add' := fun x y ↦ by funext i; exact congrFun (congrArg DFunLike.coe (e.map_add x y)) i }
+-  apply Function.Injective.hasUniqueDiv c
++  apply _root_.Function.Injective.isAddTorsionFree c
+   intro x y h
+
+--- SmallPresentation/PerfectificationSchur.lean
++++ QuiverMutation/Ren/PerfectificationSchur.lean
+@@ -20,3 +20,3 @@
+   let e := Homology.schurEquiv (equivPerfectification T)
+-  exact e.symm.injective.isMulTorsionFree e.symm.toMonoidHom
++  exact isMulTorsionFree_of_injective (hf := e.symm.injective) e.symm.toMonoidHom
+ end SmallPresentationStatements.Conversion.Relative
+
+--- SmallPresentation/HomologyConversion.lean
++++ QuiverMutation/Ren/HomologyConversion.lean
+@@ -20,4 +20,4 @@
+   let : IsMulTorsionFree (Homology.PresentationKernel (perfectificationRelations T)) :=
+-    e.injective.isMulTorsionFree e.toMonoidHom
+-  exact (normalizedKernelToHopf_injective T).isMulTorsionFree (normalizedKernelToHopf T)
++    isMulTorsionFree_of_injective (hf := e.injective) e.toMonoidHom
++  exact isMulTorsionFree_of_injective (hf := (normalizedKernelToHopf_injective T)) (normalizedKernelToHopf T)
+ /-- The actual normalized conversion after two finite mitoses has torsion-free
+
+--- SmallPresentation/HostInverse.lean
++++ QuiverMutation/Ren/HostInverse.lean
+@@ -62,2 +62,3 @@
+   have h' := congrArg (fun z ↦ finiteT p * z * (finiteT p)⁻¹) h
++  beta_reduce at h' -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [finiteLamp, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h'.symm
+@@ -76,2 +77,3 @@
+   have h' := congrArg (fun z ↦ finiteS p * z * (finiteS p)⁻¹) h
++  beta_reduce at h' -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [finiteLamp, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h'.symm
+@@ -95,2 +97,3 @@
+     have h := congrArg (fun z ↦ (g a)⁻¹ * z * g a) (ha ((φ a)⁻¹ x))
++    beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+     simpa only [map_inv, MulAut.apply_inv_self, inv_inv, mul_assoc,
+@@ -189,3 +192,3 @@
+   let := model_torsionFree p u hu
+-  exact (presentationEquiv p hp ho u hu).injective.isMulTorsionFree
++  exact isMulTorsionFree_of_injective (hf := (presentationEquiv p hp ho u hu).injective)
+     (presentationEquiv p hp ho u hu).toMonoidHom
+
+--- SmallPresentation/SignedRelative.lean
++++ QuiverMutation/Ren/SignedRelative.lean
+@@ -12,3 +12,5 @@
+ instance factorGroup {L d : ℕ} (Q : FP 2 L) (a : Factor d) : Group (FactorGroup Q a) := by
+-  cases a <;> dsimp [FactorGroup] <;> infer_instance
++  -- port: upstream `cases a <;> dsimp [FactorGroup] <;> infer_instance`; here `dsimp` leaves an `id` in the
++  -- instance term that blocks instance-transparency unfolding downstream
++  cases a <;> infer_instance
+ abbrev rowLength {d : ℕ} (_ : Row d) := 33
+
+--- SmallPresentation/SignedTietze.lean
++++ QuiverMutation/Ren/SignedTietze.lean
+@@ -55,3 +55,4 @@
+   fin_cases j <;>
+-    simp [code₁, code₂, codePowers, eval_natBlocks, List.map_map, Function.comp_def, zpow_neg]
++    simp [code₁, code₂, codePowers, eval_natBlocks, List.map_map, Function.comp_def, zpow_neg] <;>
++    (rw [← zpow_natCast]; rfl) -- port: `simp` leaves goals `y ^ (150 : ℕ) = y ^ (150 : ℤ)` here
+ /-- The generic free-product relator is the literal equation identifying the chosen
+@@ -190,3 +191,3 @@
+   let : IsMulTorsionFree (Group Q (d := d)) := group_torsionfree Q hQ hT
+-  exact (codedToRelative_left_inverse Q).injective.isMulTorsionFree (codedToRelative Q)
++  exact isMulTorsionFree_of_injective (hf := (codedToRelative_left_inverse Q).injective) (codedToRelative Q)
+ end Relative
+
+--- SmallPresentation/FourPacking.lean
++++ QuiverMutation/Ren/FourPacking.lean
+@@ -266,7 +266,7 @@
+   let : ∀ c : ZMod p, IsMulTorsionFree (PackingBaseProduct.FiberGroup Q (Host.residue p) c) :=
+-    fun c ↦ (PackingBaseProduct.fiberCodeEquiv Q (Host.residue p) c
+-      (Host.fiberEquiv p c)).injective.isMulTorsionFree
++    fun c ↦ isMulTorsionFree_of_injective (hf := (PackingBaseProduct.fiberCodeEquiv Q (Host.residue p) c
++      (Host.fiberEquiv p c)).injective)
+         (PackingBaseProduct.fiberCodeEquiv Q (Host.residue p) c
+         (Host.fiberEquiv p c)).toMonoidHom
+-  exact (PackingBaseProduct.productEquiv Q (Host.residue p)).injective.isMulTorsionFree
++  exact isMulTorsionFree_of_injective (hf := (PackingBaseProduct.productEquiv Q (Host.residue p)).injective)
+     (PackingBaseProduct.productEquiv Q (Host.residue p)).toMonoidHom
+
+--- SmallPresentation/FourCentralModel.lean
++++ QuiverMutation/Ren/FourCentralModel.lean
+@@ -69,3 +69,3 @@
+     IsMulTorsionFree (fourPresentation Q p).Group :=
+-  (toPacked_injective Q p hp ho hL u hu).isMulTorsionFree (toPacked Q p u hu)
++  isMulTorsionFree_of_injective (hf := (toPacked_injective Q p hp ho hL u hu)) (toPacked Q p u hu)
+ end SmallPresentationStatements.FourCentral
+
+--- SmallPresentation/FourCentralTorsion.lean
++++ QuiverMutation/Ren/FourCentralTorsion.lean
+@@ -46,3 +46,3 @@
+     Host.semidirect_torsionFree _
+-  exact (SemidirectOrbit.quotientEquiv (action Q p u hu) (packed Q p)).injective.isMulTorsionFree
++  exact isMulTorsionFree_of_injective (hf := (SemidirectOrbit.quotientEquiv (action Q p u hu) (packed Q p)).injective)
+     (SemidirectOrbit.quotientEquiv (action Q p u hu) (packed Q p)).toMonoidHom
+
+--- SmallPresentation/BipartiteKernel.lean
++++ QuiverMutation/Ren/BipartiteKernel.lean
+@@ -74,3 +74,3 @@
+   let e := (quotientEquiv C L R l₀ r₀).trans (FreeAbelianGroup.equivFinsupp C)
+-  exact e.injective.isAddTorsionFree e.toAddMonoidHom
++  exact isAddTorsionFree_of_injective (hf := e.injective) e.toAddMonoidHom
+ end SmallPresentationStatements.BipartiteKernel
+
+--- SmallPresentation/BipartiteGraphKernel.lean
++++ QuiverMutation/Ren/BipartiteGraphKernel.lean
+@@ -70,3 +70,3 @@
+   let e := (quotientEquiv E).trans (FreeAbelianGroup.equivFinsupp (Component E))
+-  exact e.injective.isAddTorsionFree e.toAddMonoidHom
++  exact isAddTorsionFree_of_injective (hf := e.injective) e.toAddMonoidHom
+ end SmallPresentationStatements.BipartiteGraphKernel
+
+--- SmallPresentation/CentralGraphQuotient.lean
++++ QuiverMutation/Ren/CentralGraphQuotient.lean
+@@ -65,3 +65,3 @@
+   have hf : Function.Injective f := (QuotientGroup.injective_lift_iff _ _ _).mpr hker
+-  exact hf.isMulTorsionFree f
++  exact isMulTorsionFree_of_injective (hf := hf) f
+ /-- If every imposed central relation is an edge sum, choose the graph of all
+
+--- SmallPresentation/UniversalGroup/Embedding/PositiveHost/Recovery.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Recovery.lean
+@@ -126,2 +126,3 @@
+     have hh := congrArg (fun z => x2 D * z * x2 D) hx
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [mul_assoc] using hh.symm
+
+--- SmallPresentation/UniversalGroup/Simulator/Symmetry/Equivalence.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Symmetry/Equivalence.lean
+@@ -312,7 +312,6 @@
+     apply Subtype.ext
++    rw [MulEquiv.subgroupCongr_apply]
+     exact (minusHom_parameters D hF hE i).symm
+-  change ((subgroupEquiv D hF hE
+-    ((MulEquiv.subgroupCongr (range_minusHom D hF hE).symm) (minusElement D i)) :
+-      (plusHom D hF hE).range) : (simulatorL D).Group) = _
+-  rw [ha]
++  -- port: the upstream `change` here made the kernel time out (deterministic timeout); rewrite instead
++  rw [equiv, MulEquiv.trans_apply, MulEquiv.trans_apply, MulEquiv.subgroupCongr_apply, ha]
+   exact subgroupEquiv_apply D hF hE _
+
+--- SmallPresentation/UniversalGroup/Simulator/Codes/LeftIntersection.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Codes/LeftIntersection.lean
+@@ -45,3 +45,3 @@
+   induction w using FreeGroup.induction_on with
+-  | one => simpa only [map_one] using (actsAs_one (H := FreeGroup (Fin 5)))
++  | C1 => simpa only [map_one] using (actsAs_one (H := FreeGroup (Fin 5)))
+   | of i => simpa [aFreeLift] using aRep_actions D r hcode i
+
+--- SmallPresentation/UniversalGroup/Simulator/Codes/RightAction.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Codes/RightAction.lean
+@@ -226,3 +226,3 @@
+   induction w using FreeGroup.induction_on with
+-  | one => intro z; simp
++  | C1 => intro z; simp
+   | of i => simpa [newLift] using generator_actions D r hcode p ht i
+
+--- SmallPresentation/UniversalGroup/Host/EllStage.lean
++++ QuiverMutation/Ren/UniversalGroup/Host/EllStage.lean
+@@ -245,2 +245,3 @@
+   have hh := congrArg (fun z => ell G D hintersections * z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [commute_iff_eq, mul_assoc] using hh.symm
+@@ -255,2 +256,3 @@
+   have hh := congrArg (fun z => ell G D hintersections * z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   fin_cases i <;> simpa [rawRightA, EllAlgebra.diagonal, a, mul_assoc] using hh
+@@ -262,2 +264,3 @@
+   have hh := congrArg (fun z => ell G D hintersections * z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   fin_cases j <;>
+
+--- SmallPresentation/UniversalGroup/Embedding/PositiveHost/Symmetry.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Symmetry.lean
+@@ -60,7 +60,6 @@
+     apply Subtype.ext
++    rw [MulEquiv.subgroupCongr_apply]
+     exact (minusHom_parameters D hF hE i).symm
+-  change ((subgroupEquiv D hF hE
+-    ((MulEquiv.subgroupCongr (range_minusHom D hF hE).symm) (minusElement D i)) :
+-      (plusHom D hF hE).range) : (simulatorL D).Group) = _
+-  rw [ha]
++  -- port: the upstream `change` here made the kernel time out (deterministic timeout); rewrite instead
++  rw [equiv, MulEquiv.trans_apply, MulEquiv.trans_apply, MulEquiv.subgroupCongr_apply, ha]
+   exact subgroupEquiv_apply D hF hE _
+
+--- SmallPresentation/UniversalGroup/Host/SymmetrySubgroups.lean
++++ QuiverMutation/Ren/UniversalGroup/Host/SymmetrySubgroups.lean
+@@ -193,2 +193,4 @@
+     ext x
++    -- port: unfold the coercions first; checking the upstream `exact` made the kernel time out here
++    rw [MonoidHom.comp_apply, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.coe_toMonoidHom]
+     exact amalgamEquiv_base G D hintersections x
+
+--- SmallPresentation/UniversalGroup/Embedding/PositiveHost/HStage.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/HStage.lean
+@@ -49,2 +49,4 @@
+     ext x
++    -- port: unfold the coercions first; checking the upstream `exact` made the kernel time out here
++    rw [MonoidHom.comp_apply, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.coe_toMonoidHom]
+     exact amalgamEquiv_base G D hintersections x
+@@ -91,4 +93,6 @@
+       (EllStage.simulatorEmbedding G D hintersections).hom (symmetryK G D x) := by
+-  simp only [right, base, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+-    extensionEquiv_of, amalgamEquiv_base, intoEll_of, intoM_base, EllStage.simulatorEmbedding]
++  -- port: the upstream one-shot `simp only` produced a proof the kernel times out on; rewrite step by step
++  rw [right, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, base, extensionEquiv_of, amalgamEquiv_base,
++    intoEll_of]
++  simp only [intoM_base, EllStage.simulatorEmbedding, MonoidHom.comp_apply]
+ @[simp] theorem left_input (x : G.presentation.Group) :
+@@ -98,4 +102,6 @@
+     right G D hintersections (input G D x) = (EllStage.inputEmbedding G D hintersections).hom x := by
+-  simp only [right, input, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+-    extensionEquiv_of, amalgamEquiv_input, intoEll_of, intoM_input, EllStage.inputEmbedding]
++  -- port: the upstream one-shot `simp only` produced a proof the kernel times out on; rewrite step by step
++  rw [right, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, input, extensionEquiv_of, amalgamEquiv_input,
++    intoEll_of]
++  simp only [intoM_input, EllStage.inputEmbedding, MonoidHom.comp_apply]
+ @[simp] theorem left_ellParameter :
+@@ -133,2 +139,3 @@
+   have hh := congrArg (fun z => stable G D hintersections * z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [commute_iff_eq, inputEmbedding, mul_assoc] using hh.symm
+@@ -139,2 +146,3 @@
+   have hh := congrArg (fun z => stable G D hintersections * z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [commute_iff_eq, mul_assoc] using hh.symm
+@@ -173,2 +181,3 @@
+   have hh := congrArg (fun z => stable G D hintersections * z) hc
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [commute_iff_eq, mul_assoc] using hh.symm
+@@ -183,2 +192,3 @@
+   have hh := congrArg (fun z => stable G D hintersections ^ 2 * z) he
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [pow_two, mul_assoc] using hh
+
+--- SmallPresentation/UniversalGroup/Simulator/Grid.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Grid.lean
+@@ -62,3 +62,3 @@
+       SimulatorRelations.f, Fin.append, Fin.addCases]
+-    rfl
++    try rfl  -- port: the preceding tactic already closes the goal here
+   · change simulatorRetraction D (simulatorInclusion D
+
+--- SmallPresentation/UniversalGroup/Host/EllGrid.lean
++++ QuiverMutation/Ren/UniversalGroup/Host/EllGrid.lean
+@@ -81,2 +81,3 @@
+       (right G D hintersections v')⁻¹) h
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [mul_assoc] using hh.symm
+
+--- SmallPresentation/UniversalGroup/Foundations/HNN/ProductGridHNN.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/HNN/ProductGridHNN.lean
+@@ -90,2 +90,3 @@
+   have hh := congrArg (fun z => stable U * z) h'
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   change input U u * stable U = stable U * input U u
+@@ -94,3 +95,3 @@
+   induction w using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of i =>
+
+--- SmallPresentation/UniversalGroup/Host/AStage.lean
++++ QuiverMutation/Ren/UniversalGroup/Host/AStage.lean
+@@ -160,3 +160,3 @@
+   induction w using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of i =>
+
+--- SmallPresentation/UniversalGroup/Host/BStage.lean
++++ QuiverMutation/Ren/UniversalGroup/Host/BStage.lean
+@@ -54,2 +54,3 @@
+   have hh := congrArg (fun z => b G grid hgrid * z) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [embeddedGrid, commute_iff_eq, mul_assoc] using hh.symm
+
+--- SmallPresentation/UniversalGroup/Embedding/PositiveHost/Model.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean
+@@ -16,4 +16,6 @@
+ abbrev AStage := ShiftCompression.Stage (U G) (HGrid.product G D hi) (HGrid.product_injective G D hi)
++-- port: elaborate the body before unifying with the stated type (`(e :)`); against the expected type the
++-- unifier times out here
+ abbrev aGrid : U G × FreeGroup (Fin 2) →* AStage G D hi :=
+-  ShiftCompression.productEmbedding (U G) (HGrid.product G D hi) (HGrid.product_injective G D hi)
++  (ShiftCompression.productEmbedding (U G) (HGrid.product G D hi) (HGrid.product_injective G D hi) :)
+ theorem aGrid_injective : Function.Injective (aGrid G D hi) :=
+
+--- SmallPresentation/UniversalGroup/Preparation/FreeProduct.lean
++++ QuiverMutation/Ren/UniversalGroup/Preparation/FreeProduct.lean
+@@ -86,3 +86,3 @@
+     induction g using FreeGroup.induction_on with
+-    | one => simpa only [map_one] using (actsAs_one (H := FreeGroup (Fin 2)))
++    | C1 => simpa only [map_one] using (actsAs_one (H := FreeGroup (Fin 2)))
+     | of i =>
+@@ -95,2 +95,3 @@
+   have hs := congrArg (fun p => ρ p (0,false,false,1)) he
++  beta_reduce at hs -- port: Lean > v4.30 beta-reduces `have` types
+   rw [ha,ha] at hs
+@@ -170,3 +171,3 @@
+     induction g using FreeGroup.induction_on with
+-    | one => simpa only [map_one] using actsAs_one n
++    | C1 => simpa only [map_one] using actsAs_one n
+     | of i => exact generator_action n i
+@@ -176,2 +177,3 @@
+   have hs := congrArg (fun p => representation n p (0,1)) he
++  beta_reduce at hs -- port: Lean > v4.30 beta-reduces `have` types
+   rw [ha,ha] at hs
+
+--- SmallPresentation/UniversalGroup/Embedding/PositiveHost/SourceFree.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/SourceFree.lean
+@@ -40,3 +40,3 @@
+   induction g using FreeGroup.induction_on with
+-  | one => simpa only [map_one] using actsAs_one
++  | C1 => simpa only [map_one] using actsAs_one
+   | of i =>
+@@ -50,2 +50,3 @@
+   have he := congrArg (fun g => representation g (false,1)) huv
++  beta_reduce at he -- port: Lean > v4.30 beta-reduces `have` types
+   rw [schreier_action,schreier_action] at he
+
+--- SmallPresentation/UniversalGroup/Simulator/Subgroups.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Subgroups.lean
+@@ -58,3 +58,3 @@
+     induction w using FreeGroup.induction_on with
+-    | one => simp
++    | C1 => simp
+     | of j => simpa using h i j
+@@ -63,3 +63,3 @@
+   induction u using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of i => simpa using hgen i v
+
+--- SmallPresentation/UniversalGroup/Embedding/PositiveHost/Source.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Source.lean
+@@ -56,3 +56,3 @@
+     induction w using FreeGroup.induction_on with
+-    | one => simp
++    | C1 => simp
+     | of j => exact generator_commute G D hi i j
+@@ -61,3 +61,3 @@
+   induction u using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of i => exact hgen i v
+
+--- SmallPresentation/UniversalGroup/Embedding/ProtectedInput/RowProduct.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/ProtectedInput/RowProduct.lean
+@@ -141,2 +141,3 @@
+     have hh := congrArg (fun z => z * (columns G grid hgrid v)⁻¹) h
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     simpa [product, mul_assoc] using hh
+
+--- SmallPresentation/UniversalGroup/Embedding/AttachingMaps.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/AttachingMaps.lean
+@@ -83,3 +83,3 @@
+     induction w using FreeGroup.induction_on with
+-    | one => simp
++    | C1 => simp
+     | of j => simpa using h i j
+@@ -88,3 +88,3 @@
+   induction u using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of i => simpa using hgen i v
+
+--- SmallPresentation/UniversalGroup/Preparation/Reflections.lean
++++ QuiverMutation/Ren/UniversalGroup/Preparation/Reflections.lean
+@@ -49,2 +49,3 @@
+   have h := congrArg (fun p : Equiv.Perm H => p 1) hab
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [regular_apply, mul_one] using h
+@@ -58,2 +59,3 @@
+   have h := congrArg (fun p : Equiv.Perm H => p g) (reflection_squared x)
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   exact h
+
+--- SmallPresentation/UniversalGroup/Foundations/FinitePresentation/Extensions.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.lean
+@@ -9,3 +9,3 @@
+ namespace UniversalGroup.PreparationFinite
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ variable {G : Type*} [Group G]
+
+--- SmallPresentation/UniversalGroup/Preparation/Conjugations.lean
++++ QuiverMutation/Ren/UniversalGroup/Preparation/Conjugations.lean
+@@ -5,3 +5,3 @@
+ noncomputable section
+-open Monoid PreparationCyclic
++open Monoid PreparationCyclic _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ set_option maxHeartbeats 1200000
+@@ -130,3 +130,3 @@
+     induction w using FreeGroup.induction_on with
+-    | one => simpa only [map_one] using S.one_mem
++    | C1 => simpa only [map_one] using S.one_mem
+     | of i => exact ht i
+
+--- SmallPresentation/UniversalGroup/Foundations/FinitePresentation/Products.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Products.lean
+@@ -8,3 +8,3 @@
+ namespace UniversalGroup.PreparationFinite
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ open scoped commutatorElement
+
+--- SmallPresentation/UniversalGroup/Preparation/TwoGenerators.lean
++++ QuiverMutation/Ren/UniversalGroup/Preparation/TwoGenerators.lean
+@@ -6,3 +6,3 @@
+ set_option backward.isDefEq.respectTransparency false
+-open Monoid PreparationFreeProduct
++open Monoid PreparationFreeProduct _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ structure Input (P : Type) [Group P] (n : ℕ) where
+
+--- SmallPresentation/UniversalGroup/Embedding/ProtectedInput/ProtectedAction.lean
++++ QuiverMutation/Ren/UniversalGroup/Embedding/ProtectedInput/ProtectedAction.lean
+@@ -130,2 +130,3 @@
+     have h := congrArg (fun z => z * w) cancel_zero
++    beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+     simpa only [one_mul, mul_assoc] using congrArg (Prod.mk (0 : Fin 4)) h
+@@ -134,2 +135,3 @@
+     have h := congrArg (fun z => z * w) cancel_one
++    beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+     simpa only [one_mul, mul_assoc] using congrArg (Prod.mk (1 : Fin 4)) h
+@@ -169,3 +171,3 @@
+     induction g using FreeGroup.induction_on with
+-    | one => simpa only [map_one] using actsAs_one
++    | C1 => simpa only [map_one] using actsAs_one
+     | of i => exact triple_of_action i
+@@ -176,2 +178,3 @@
+   have hh := congrArg (fun p => p (1,1)) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   rw [ha, ha] at hh
+
+--- SmallPresentation/UniversalGroup/Simulator/Recognition/FiniteRank/Coefficients.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Recognition/FiniteRank/Coefficients.lean
+@@ -164,2 +164,3 @@
+   have hh := congrArg (fun x => (f D)⁻¹ * x * f D) hg
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] using hh
+
+--- SmallPresentation/UniversalGroup/Foundations/HNN/TwistedCentralizer.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/HNN/TwistedCentralizer.lean
+@@ -35,2 +35,3 @@
+   have hh := congrArg (fun z => centralizerOf C (f⁻¹ * P) * z * centralizerOf C (P⁻¹ * f)) hc
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   simpa [target, mul_assoc] using hh
+@@ -48,2 +49,3 @@
+   have h := congrArg (fun z => of C P f P⁻¹ * stable C P f * z * of C P f (f⁻¹ * P)) hh
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   rw [commute_iff_eq]
+@@ -136,2 +138,3 @@
+   have h := congrArg (fun S : Subgroup (Model C P f) => S.map (toAmbient C P f)) hh
++  beta_reduce at h -- port: Lean > v4.30 beta-reduces `have` types
+   rw [Subgroup.map_inf _ _ _ (equiv C P f).injective, map_rebasedSubgroup,
+
+--- SmallPresentation/UniversalGroup/Foundations/HNN/ReducedWordPeel.lean
++++ QuiverMutation/Ren/UniversalGroup/Foundations/HNN/ReducedWordPeel.lean
+@@ -63,2 +63,3 @@
+       (HNNExtension.of_mul_t (φ := φ) c)
++    beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+     simpa only [c, map_mul, map_inv, mul_assoc, mul_inv_cancel_left] using hh
+
+--- SmallPresentation/UniversalGroup/Simulator/Codes/Cancellation.lean
++++ QuiverMutation/Ren/UniversalGroup/Simulator/Codes/Cancellation.lean
+@@ -627,2 +627,3 @@
+           (codeLift D.r g)⁻¹ * positiveFree D.P) he
++        beta_reduce at he' -- port: Lean > v4.30 beta-reduces `have` types
+         group at he'
+
+--- SmallPresentation/UniversalGroup/Higman/EffectiveEmbedding/Free.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/EffectiveEmbedding/Free.lean
+@@ -66,3 +66,3 @@
+     induction g using FreeGroup.induction_on with
+-    | one => simpa only [map_one] using actsAs_one
++    | C1 => simpa only [map_one] using actsAs_one
+     | of i => exact generator_action i
+@@ -72,2 +72,4 @@
+   have hs := congrArg (fun p => representation p (0,1)) he
++  beta_reduce at hs -- port: Lean > v4.30 beta-reduces `have` types
++  beta_reduce at hs -- port: older Lean does not beta-reduce `congrArg` here
+   rw [ha,ha] at hs
+
+--- SmallPresentation/UniversalGroup/Higman/EffectiveEmbedding/HNN.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/EffectiveEmbedding/HNN.lean
+@@ -6,3 +6,3 @@
+ set_option backward.isDefEq.respectTransparency false
+-open Monoid
++open Monoid _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ variable (R : RecursivePresentation ℕ)
+@@ -88,3 +88,3 @@
+     induction z using FreeGroup.induction_on with
+-    | one => simp
++    | C1 => simp
+     | of i => fin_cases i <;> assumption
+
+--- SmallPresentation/UniversalGroup/Higman/EffectiveEmbedding/Presentation.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/EffectiveEmbedding/Presentation.lean
+@@ -6,3 +6,3 @@
+ set_option backward.isDefEq.respectTransparency false
+-open Monoid EffectiveEmbeddingWords EffectiveEmbeddingHNN
++open Monoid EffectiveEmbeddingWords EffectiveEmbeddingHNN _root_.Monoid -- port: also open the root namespace (see `Ren` wrapper)
+ def relations (R : RecursivePresentation ℕ) : Set RawWord :=
+@@ -86,3 +86,3 @@
+   induction z using FreeGroup.induction_on with
+-  | one => simp
++  | C1 => simp
+   | of i => exact conjugation_generator R i
+
+--- SmallPresentation/UniversalGroup/Higman/Benign.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/Benign.lean
+@@ -205,2 +205,3 @@
+       have hh := congrArg (fun z => t * z) hxy
++      beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+       simpa only [← mul_assoc, mul_inv_cancel, one_mul] using hh
+
+--- SmallPresentation/UniversalGroup/Higman/PositiveKernel.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/PositiveKernel.lean
+@@ -85,3 +85,3 @@
+     induction c using FreeGroup.induction_on with
+-    | one => intro g hg; simpa using hg
++    | C1 => intro g hg; simpa using hg
+     | of i => exact (conjugation_generators π hpos i).1
+@@ -103,3 +103,3 @@
+     induction g using FreeGroup.induction_on with
+-    | one => exact ⟨[], rfl⟩
++    | C1 => exact ⟨[], rfl⟩
+     | of i => exact ⟨[i], by simp⟩
+
+--- SmallPresentation/UniversalGroup/Higman/Diagonal.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/Diagonal.lean
+@@ -34,2 +34,3 @@
+   have hh := congrArg (fun z => z * (quotient W (letter 0))⁻¹ * quotient W (of (w : F))) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   have he : quotient W (of (w : F)) * (quotient W (letter 0))⁻¹ =
+
+--- SmallPresentation/UniversalGroup/Higman/Simulator/Embedding.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/Simulator/Embedding.lean
+@@ -121,3 +121,3 @@
+     induction g using FreeGroup.induction_on with
+-    | one => simp
++    | C1 => simp
+     | of i =>
+
+--- SmallPresentation/UniversalGroup/Higman/Recognizer/FiniteAlphabet.lean
++++ QuiverMutation/Ren/UniversalGroup/Higman/Recognizer/FiniteAlphabet.lean
+@@ -21,2 +21,3 @@
+   have hh := congrArg (fun w : List Bool => w[i.val]?) h
++  beta_reduce at hh -- port: Lean > v4.30 beta-reduces `have` types
+   unfold bitBlock at hh
+

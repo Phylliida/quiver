@@ -1,0 +1,281 @@
+[Elab.async] [0.020051] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.020031] ✅️ running linters
+[Elab.async] [9.229255] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.embeddedGrid_left
+  [Elab.definition.value] [9.218497] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.embeddedGrid_left
+    [Elab.step] [9.211625] ✅️ 
+          change ofA G D hi (aGrid G D hi (v, 1)) = _
+          rw [ShiftCompression.productEmbedding_u, HGrid.product_left]
+          rfl
+      [Elab.step] [9.211523] ✅️ 
+            change ofA G D hi (aGrid G D hi (v, 1)) = _
+            rw [ShiftCompression.productEmbedding_u, HGrid.product_left]
+            rfl
+        [Elab.step] [9.047726] ✅️ rw [ShiftCompression.productEmbedding_u, HGrid.product_left]
+          [Elab.step] [9.041469] ✅️ (rewrite [ShiftCompression.productEmbedding_u, HGrid.product_left];
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [9.041421] ✅️ rewrite [ShiftCompression.productEmbedding_u, HGrid.product_left];
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [9.041348] ✅️ rewrite [ShiftCompression.productEmbedding_u, HGrid.product_left];
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [9.031324] ✅️ rewrite [ShiftCompression.productEmbedding_u, HGrid.product_left]
+[Elab.async] [11.568936] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.embeddedGrid_x
+  [Elab.definition.value] [11.556761] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.embeddedGrid_x
+    [Elab.step] [11.552006] ✅️ 
+          change ofA G D hi (aGrid G D hi (1, FreeGroup.of 1)) = _
+          rw [ShiftCompression.productEmbedding_x, HGrid.product_x0]
+          simp [ofH, sim, k, f, simulatorGridValues, mul_assoc]
+      [Elab.step] [11.551863] ✅️ 
+            change ofA G D hi (aGrid G D hi (1, FreeGroup.of 1)) = _
+            rw [ShiftCompression.productEmbedding_x, HGrid.product_x0]
+            simp [ofH, sim, k, f, simulatorGridValues, mul_assoc]
+        [Elab.step] [8.574813] ✅️ rw [ShiftCompression.productEmbedding_x, HGrid.product_x0]
+          [Elab.step] [8.570355] ✅️ (rewrite [ShiftCompression.productEmbedding_x, HGrid.product_x0];
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [8.570330] ✅️ rewrite [ShiftCompression.productEmbedding_x, HGrid.product_x0];
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [8.570294] ✅️ rewrite [ShiftCompression.productEmbedding_x, HGrid.product_x0];
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [8.563870] ✅️ rewrite [ShiftCompression.productEmbedding_x, HGrid.product_x0]
+[Elab.async] [13.521744] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.old_column
+  [Elab.definition.value] [13.510835] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.old_column
+    [Elab.step] [13.502775] ✅️ 
+          have hh := embeddedGrid_columns G D hi 1 (FreeGroup.of i)
+          change pair G D hi (ShiftCompression.columns (FreeGroup.of i)) = _ at hh
+          simpa only [ShiftCompression.columns, FreeGroup.lift_apply_of, map_mul, map_pow, map_inv, pair_a, pair_x,
+            inv_pow] using hh.symm
+      [Elab.step] [13.502720] ✅️ 
+            have hh := embeddedGrid_columns G D hi 1 (FreeGroup.of i)
+            change pair G D hi (ShiftCompression.columns (FreeGroup.of i)) = _ at hh
+            simpa only [ShiftCompression.columns, FreeGroup.lift_apply_of, map_mul, map_pow, map_inv, pair_a, pair_x,
+              inv_pow] using hh.symm
+        [Elab.step] [13.368333] ✅️ simpa only [ShiftCompression.columns, FreeGroup.lift_apply_of, map_mul, map_pow,
+              map_inv, pair_a, pair_x, inv_pow] using hh.symm
+[Elab.async] [26.903118] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.column_one
+  [Elab.definition.value] [26.892089] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.column_one
+    [Elab.step] [26.885277] ✅️ 
+          have hh := old_column G D hi 1
+          rw [HGrid.product_x1] at hh
+          simpa [sim, ofH, simulatorGridValues, FP.evalWord, SimulatorWords.x, simulatorLWords, simulatorInclusion,
+            generators, f, s1, mul_assoc] using hh.symm
+      [Elab.step] [26.885213] ✅️ 
+            have hh := old_column G D hi 1
+            rw [HGrid.product_x1] at hh
+            simpa [sim, ofH, simulatorGridValues, FP.evalWord, SimulatorWords.x, simulatorLWords, simulatorInclusion,
+              generators, f, s1, mul_assoc] using hh.symm
+        [Elab.step] [21.948282] ✅️ rw [HGrid.product_x1] at hh
+          [Elab.step] [21.948212] ✅️ (rewrite [HGrid.product_x1] at hh;
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [21.948190] ✅️ rewrite [HGrid.product_x1] at hh;
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [21.948159] ✅️ rewrite [HGrid.product_x1] at hh;
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [21.941146] ✅️ rewrite [HGrid.product_x1] at hh
+        [Elab.step] [4.923928] ✅️ simpa [sim, ofH, simulatorGridValues, FP.evalWord, SimulatorWords.x, simulatorLWords,
+              simulatorInclusion, generators, f, s1, mul_assoc] using hh.symm
+[Elab.async] [21.553724] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.column_two
+  [Elab.definition.value] [21.546932] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.column_two
+    [Elab.step] [21.542487] ✅️ 
+          have hh := old_column G D hi 2
+          rw [HGrid.product_h] at hh
+          exact hh.symm
+      [Elab.step] [21.542440] ✅️ 
+            have hh := old_column G D hi 2
+            rw [HGrid.product_h] at hh
+            exact hh.symm
+        [Elab.step] [21.520855] ✅️ rw [HGrid.product_h] at hh
+          [Elab.step] [21.520800] ✅️ (rewrite [HGrid.product_h] at hh;
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [21.520780] ✅️ rewrite [HGrid.product_h] at hh;
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [21.520753] ✅️ rewrite [HGrid.product_h] at hh;
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [21.514249] ✅️ rewrite [HGrid.product_h] at hh
+[Elab.async] [55.576744] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.column_three
+  [Elab.definition.value] [55.562037] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.column_three
+    [Elab.step] [55.550987] ✅️ 
+          have hh := old_column G D hi 3
+          rw [HGrid.product_x3] at hh
+          change
+            sim G D hi
+                (simulatorInclusion D.toCodeWords
+                  ((simulatorL D.toCodeWords).evalWord
+                    (Word.product [simulatorLWords.positive D.P, simulatorLWords.t]))) =
+              _ at hh
+          have heval :
+            (simulatorL D.toCodeWords).evalWord (Word.product [simulatorLWords.positive D.P, simulatorLWords.t]) =
+              (simulatorL D.toCodeWords).evalWord (simulatorLWords.positive D.P) *
+                generators (simulatorL D.toCodeWords) 6 :=
+            by simp [FP.evalWord, simulatorLWords, generators]
+          rw [heval, map_mul, map_mul, sim_positive] at hh
+          simpa [simulatorInclusion, generators, t] using hh
+      [Elab.step] [55.550925] ✅️ 
+            have hh := old_column G D hi 3
+            rw [HGrid.product_x3] at hh
+            change
+              sim G D hi
+                  (simulatorInclusion D.toCodeWords
+                    ((simulatorL D.toCodeWords).evalWord
+                      (Word.product [simulatorLWords.positive D.P, simulatorLWords.t]))) =
+                _ at hh
+            have heval :
+              (simulatorL D.toCodeWords).evalWord (Word.product [simulatorLWords.positive D.P, simulatorLWords.t]) =
+                (simulatorL D.toCodeWords).evalWord (simulatorLWords.positive D.P) *
+                  generators (simulatorL D.toCodeWords) 6 :=
+              by simp [FP.evalWord, simulatorLWords, generators]
+            rw [heval, map_mul, map_mul, sim_positive] at hh
+            simpa [simulatorInclusion, generators, t] using hh
+        [Elab.step] [23.988658] ✅️ rw [HGrid.product_x3] at hh
+          [Elab.step] [23.988579] ✅️ (rewrite [HGrid.product_x3] at hh;
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [23.988554] ✅️ rewrite [HGrid.product_x3] at hh;
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [23.988513] ✅️ rewrite [HGrid.product_x3] at hh;
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [23.980025] ✅️ rewrite [HGrid.product_x3] at hh
+        [Elab.step] [29.844247] ✅️ rw [heval, map_mul, map_mul, sim_positive] at hh
+          [Elab.step] [29.844154] ✅️ (rewrite [heval, map_mul, map_mul, sim_positive] at hh;
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [29.844128] ✅️ rewrite [heval, map_mul, map_mul, sim_positive] at hh;
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [29.844101] ✅️ rewrite [heval, map_mul, map_mul, sim_positive] at hh;
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [29.833196] ✅️ rewrite [heval, map_mul, map_mul, sim_positive] at hh
+[Elab.async] [3.921556] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.h_d
+  [Elab.definition.value] [3.905528] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.h_d
+    [Elab.step] [3.892538] ✅️ 
+          have hh := congrArg (ofH G D hi) (HStage.conjugates_d G D hi)
+          simpa [h, d, e, f, sim, HStage.ofL, SimulatorSymmetry.e0, SimulatorRelations.d, SimulatorRelations.e,
+            SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+      [Elab.step] [3.892495] ✅️ 
+            have hh := congrArg (ofH G D hi) (HStage.conjugates_d G D hi)
+            simpa [h, d, e, f, sim, HStage.ofL, SimulatorSymmetry.e0, SimulatorRelations.d, SimulatorRelations.e,
+              SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+        [Elab.step] [3.819124] ✅️ simpa [h, d, e, f, sim, HStage.ofL, SimulatorSymmetry.e0, SimulatorRelations.d,
+              SimulatorRelations.e, SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+[Elab.async] [3.837251] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.h_f
+  [Elab.definition.value] [3.812872] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.h_f
+    [Elab.step] [3.799916] ✅️ 
+          have hh := congrArg (ofH G D hi) (HStage.conjugates_f G D hi)
+          simpa [h, f, t, sim, HStage.ofL, SimulatorSymmetry.q0, SimulatorRelations.q, SimulatorRelations.t,
+            SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+      [Elab.step] [3.799842] ✅️ 
+            have hh := congrArg (ofH G D hi) (HStage.conjugates_f G D hi)
+            simpa [h, f, t, sim, HStage.ofL, SimulatorSymmetry.q0, SimulatorRelations.q, SimulatorRelations.t,
+              SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+        [Elab.step] [3.693281] ✅️ simpa [h, f, t, sim, HStage.ofL, SimulatorSymmetry.q0, SimulatorRelations.q,
+              SimulatorRelations.t, SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+[Elab.async] [4.195690] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.h_x1
+  [Elab.definition.value] [4.185925] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.h_x1
+    [Elab.step] [4.177152] ✅️ 
+          have hh := congrArg (ofH G D hi) (HStage.conjugates_x1 G D hi)
+          simpa [h, f, s1, s2, sim, HStage.ofL, SimulatorSymmetry.x, SimulatorWords.x, FP.evalWord, simulatorLWords,
+            SimulatorRelations.s, SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+      [Elab.step] [4.177089] ✅️ 
+            have hh := congrArg (ofH G D hi) (HStage.conjugates_x1 G D hi)
+            simpa [h, f, s1, s2, sim, HStage.ofL, SimulatorSymmetry.x, SimulatorWords.x, FP.evalWord, simulatorLWords,
+              SimulatorRelations.s, SimulatorRelations.f, simulatorInclusion, generators, mul_assoc] using hh
+        [Elab.step] [4.116773] ✅️ simpa [h, f, s1, s2, sim, HStage.ofL, SimulatorSymmetry.x, SimulatorWords.x,
+              FP.evalWord, simulatorLWords, SimulatorRelations.s, SimulatorRelations.f, simulatorInclusion, generators,
+              mul_assoc] using hh
+[Elab.async] [3.580054] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.attachment
+  [Elab.definition.value] [3.562433] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.attachment
+    [Elab.step] [3.552624] ✅️ 
+          have hh := congrArg (ofEll G D hi) (EllStage.attachment G D hi i)
+          have hp :
+            ofEll G D hi (EllStage.ofM G D hi (EllStage.a G D i.castSucc.castSucc.castSucc)) =
+              positive G D hi (D.code i) :=
+            by
+            change
+              sim G D hi
+                  (simulatorInclusion D.toCodeWords
+                    (CodeSubgroups.aValues D.toCodeWords i.castSucc.castSucc.castSucc)) =
+                _
+            have hv :
+              CodeSubgroups.aValues D.toCodeWords i.castSucc.castSucc.castSucc =
+                (simulatorL D.toCodeWords).evalWord (simulatorLWords.positive (D.code i)) :=
+              by fin_cases i <;> rfl
+            rw [hv, sim_positive]
+          have hf : ofEll G D hi (EllStage.ofM G D hi (EllStage.f G D)) = f G D hi :=
+            by
+            change sim G D hi (simulatorInclusion D.toCodeWords (SimulatorRelations.f D.toCodeWords)) = _
+            simp [SimulatorRelations.f, simulatorInclusion, generators, f]
+          have hu : ofEll G D hi (EllStage.ofM G D hi (EllStage.u G D i)) = u G D hi i := rfl
+          simpa only [map_mul, map_inv, hp, hf, hu, ell, mul_assoc] using hh
+      [Elab.step] [3.552584] ✅️ 
+            have hh := congrArg (ofEll G D hi) (EllStage.attachment G D hi i)
+            have hp :
+              ofEll G D hi (EllStage.ofM G D hi (EllStage.a G D i.castSucc.castSucc.castSucc)) =
+                positive G D hi (D.code i) :=
+              by
+              change
+                sim G D hi
+                    (simulatorInclusion D.toCodeWords
+                      (CodeSubgroups.aValues D.toCodeWords i.castSucc.castSucc.castSucc)) =
+                  _
+              have hv :
+                CodeSubgroups.aValues D.toCodeWords i.castSucc.castSucc.castSucc =
+                  (simulatorL D.toCodeWords).evalWord (simulatorLWords.positive (D.code i)) :=
+                by fin_cases i <;> rfl
+              rw [hv, sim_positive]
+            have hf : ofEll G D hi (EllStage.ofM G D hi (EllStage.f G D)) = f G D hi :=
+              by
+              change sim G D hi (simulatorInclusion D.toCodeWords (SimulatorRelations.f D.toCodeWords)) = _
+              simp [SimulatorRelations.f, simulatorInclusion, generators, f]
+            have hu : ofEll G D hi (EllStage.ofM G D hi (EllStage.u G D i)) = u G D hi i := rfl
+            simpa only [map_mul, map_inv, hp, hf, hu, ell, mul_assoc] using hh
+[Elab.async] [10.980954] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.substitutions
+  [Elab.definition.value] [10.974454] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.substitutions
+    [Elab.step] [10.959814] ✅️ simpa only [show
+                BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+            b, embeddedGrid_ell, embeddedGrid_c, embeddedGrid_input] using
+            BCompression.substitutions G (aGrid G D hi) (aGrid_injective G D hi)
+      [Elab.step] [10.959755] ✅️ simpa only [show
+                  BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+              b, embeddedGrid_ell, embeddedGrid_c, embeddedGrid_input] using
+              BCompression.substitutions G (aGrid G D hi) (aGrid_injective G D hi)
+        [Elab.step] [10.959691] ✅️ simpa only [show
+                  BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+              b, embeddedGrid_ell, embeddedGrid_c, embeddedGrid_input] using
+              BCompression.substitutions G (aGrid G D hi) (aGrid_injective G D hi)
+[Elab.async] [6.877661] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.c_a
+  [Elab.definition.value] [6.874102] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.c_a
+    [Elab.step] [6.871944] ✅️ 
+          have hh :=
+            (MonoidHom.commute_inl_inr (M := U G) (N := FreeGroup (Fin 2)) (InputTriples.c G) (FreeGroup.of 0)).map
+              (embeddedGrid G D hi)
+          simpa only [MonoidHom.inl_apply, MonoidHom.inr_apply, embeddedGrid_c, embeddedGrid_a] using hh
+      [Elab.step] [6.871874] ✅️ 
+            have hh :=
+              (MonoidHom.commute_inl_inr (M := U G) (N := FreeGroup (Fin 2)) (InputTriples.c G) (FreeGroup.of 0)).map
+                (embeddedGrid G D hi)
+            simpa only [MonoidHom.inl_apply, MonoidHom.inr_apply, embeddedGrid_c, embeddedGrid_a] using hh
+        [Elab.step] [6.450887] ✅️ simpa only [MonoidHom.inl_apply, MonoidHom.inr_apply, embeddedGrid_c,
+              embeddedGrid_a] using hh
+[Elab.async] [3.565044] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.a_b
+  [Elab.definition.value] [3.561836] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.a_b
+    [Elab.step] [3.554377] ✅️ simpa only [show
+                BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+            b, embeddedGrid_a] using
+            (BCompression.commutes_columns G (aGrid G D hi) (aGrid_injective G D hi) (FreeGroup.of 0)).symm
+      [Elab.step] [3.554321] ✅️ simpa only [show
+                  BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+              b, embeddedGrid_a] using
+              (BCompression.commutes_columns G (aGrid G D hi) (aGrid_injective G D hi) (FreeGroup.of 0)).symm
+        [Elab.step] [3.554241] ✅️ simpa only [show
+                  BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+              b, embeddedGrid_a] using
+              (BCompression.commutes_columns G (aGrid G D hi) (aGrid_injective G D hi) (FreeGroup.of 0)).symm
+[Elab.async] [4.972134] ✅️ elaborating proof of Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.b_x
+  [Elab.definition.value] [4.966823] ✅️ Ren.UniversalGroup.Embedding.PositiveHost.BaseModel.b_x
+    [Elab.step] [4.957580] ✅️ simpa only [show
+                BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+            b, embeddedGrid_x] using
+            BCompression.commutes_columns G (aGrid G D hi) (aGrid_injective G D hi) (FreeGroup.of 1)
+      [Elab.step] [4.957514] ✅️ simpa only [show
+                  BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+              b, embeddedGrid_x] using
+              BCompression.commutes_columns G (aGrid G D hi) (aGrid_injective G D hi) (FreeGroup.of 1)
+        [Elab.step] [4.957386] ✅️ simpa only [show
+                  BCompression.embeddedGrid G (aGrid G D hi) (aGrid_injective G D hi) = embeddedGrid G D hi from rfl,
+              b, embeddedGrid_x] using
+              BCompression.commutes_columns G (aGrid G D hi) (aGrid_injective G D hi) (FreeGroup.of 1)

@@ -1,0 +1,28 @@
+[Elab.async] [0.022779] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.022761] ✅️ running linters
+scratch-REN/try/SS.lean:238:8: error: (kernel) deterministic timeout
+[Elab.async] [246.862084] 💥️ Lean.addDecl
+  [Kernel] [246.861983] 💥️ typechecking declarations [Ren.UniversalGroup.SymmetrySubgroups.associated_map]
+scratch-REN/try/SS.lean:250:4: error: (kernel) unknown constant 'Ren.UniversalGroup.SymmetrySubgroups.associated_map'
+scratch-REN/try/SS.lean:255:4: error: (kernel) application type mismatch
+  HNNLemmas.congr (amalgamEquiv G D hintersections) (associatedEquiv G D hintersections)
+    (associatedEquiv G D hintersections) (extensionEquiv._proof_1 G D hintersections)
+argument has type
+  ∀ (x : ↥(associated G D (minusH G D))),
+    ↑((associatedEquiv G D hintersections) x) = ↑((associatedEquiv G D hintersections) x)
+but function has type
+  (∀ (b : ↥(associated G D (minusH G D))),
+      ↑((associatedEquiv G D hintersections) b) =
+        @DFunLike.coe (M G D (minusH G D) ≃* M G D (plusH G D)) (M G D (minusH G D)) (fun x => M G D (plusH G D))
+          EquivLike.toFunLike (amalgamEquiv G D hintersections) ↑b) →
+    (∀ (b : ↥(associated G D (minusH G D))),
+        ↑((associatedEquiv G D hintersections) b) =
+          @DFunLike.coe (M G D (minusH G D) ≃* M G D (plusH G D)) (M G D (minusH G D)) (fun x => M G D (plusH G D))
+            EquivLike.toFunLike (amalgamEquiv G D hintersections) ↑b) →
+      (∀ (a : ↥(associated G D (minusH G D))),
+          (associatedEquiv G D hintersections) ((MulEquiv.refl ↥(associated G D (minusH G D))) a) =
+            (MulEquiv.refl ↥(associated G D (plusH G D))) ((associatedEquiv G D hintersections) a)) →
+        HNNExtension (M G D (minusH G D)) (associated G D (minusH G D)) (associated G D (minusH G D))
+            (MulEquiv.refl ↥(associated G D (minusH G D))) ≃*
+          HNNExtension (M G D (plusH G D)) (associated G D (plusH G D)) (associated G D (plusH G D))
+            (MulEquiv.refl ↥(associated G D (plusH G D)))

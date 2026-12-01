@@ -1,0 +1,569 @@
+✔ [1770/2350] Built QuiverMutation.Ren.Compat.Torsion (2.5s)
+✔ [1771/2350] Built QuiverMutation.Ren.Compat.Imports (3.3s)
+✔ [1772/2350] Built QuiverMutation.Ren.PermutationCycles (4.2s)
+✔ [1773/2350] Built QuiverMutation.Ren.CyclicModuleCosets (4.4s)
+⚠ [1774/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.Free (4.4s)
+warning: QuiverMutation/Ren/UniversalGroup/Higman/EffectiveEmbedding/Free.lean:104:2: 'beta_reduce  at hs' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [1775/2350] Built QuiverMutation.Ren.QuotientKernelTorsion (4.4s)
+✔ [1776/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.Identifying (4.7s)
+✔ [1777/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.Amalgam.Centralizing (4.6s)
+✔ [1778/2350] Built QuiverMutation.Ren.SmallCancellationData (4.8s)
+✔ [1779/2350] Built QuiverMutation.Ren.AmalgamNormalForm (4.9s)
+✔ [1780/2350] Built QuiverMutation.Ren.Arithmetic (4.8s)
+✔ [1781/2350] Built QuiverMutation.Ren.CyclicModuleObstruction (4.9s)
+✔ [1782/2350] Built QuiverMutation.Ren.FreeGroupCentralizer (5.1s)
+✔ [1783/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCounts (5.2s)
+✔ [1784/2350] Built QuiverMutation.Ren.FreeAbelianProduct (5.3s)
+✔ [1785/2350] Built QuiverMutation.Ren.HostPartition (5.5s)
+✔ [1786/2350] Built QuiverMutation.Ren.SemidirectOrbit (5.8s)
+✔ [1787/2350] Built QuiverMutation.Ren.BipartiteKernel (6.0s)
+✔ [1788/2350] Built QuiverMutation.Ren.MitosisHomology (6.2s)
+✔ [1789/2350] Built QuiverMutation.Ren.RelationDerivative (6.4s)
+✔ [1790/2350] Built QuiverMutation.Ren.Elimination (6.5s)
+✔ [1791/2350] Built QuiverMutation.Ren.HNNTorsion (6.9s)
+✔ [1792/2350] Built QuiverMutation.Ren.UniversalGroup.Preparation.FreeProduct (6.0s)
+✔ [1793/2350] Built QuiverMutation.Ren.Basic (3.8s)
+✔ [1794/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.Conjugation (3.8s)
+✔ [1795/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.Core (3.8s)
+✔ [1796/2350] Built QuiverMutation.Ren.NormalGeneration (4.0s)
+✔ [1797/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Machine.PartialRecursiveMachine (4.0s)
+✔ [1798/2350] Built QuiverMutation.Ren.PermutationCycleCounts (4.0s)
+✔ [1799/2350] Built QuiverMutation.Ren.PermutationCycleDeletion (4.0s)
+✔ [1800/2350] Built QuiverMutation.Ren.Compat (4.1s)
+✔ [1801/2350] Built QuiverMutation.Ren.PermutationCyclePartition (4.2s)
+✔ [1802/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Machine.TM1BinaryAdapter (4.4s)
+✔ [1803/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Enumerable (4.4s)
+✔ [1804/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.Presentation (4.6s)
+✔ [1805/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.Multiple (4.8s)
+✔ [1806/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.Coproduct (4.9s)
+✔ [1807/2350] Built QuiverMutation.Ren.CyclicModuleRegular (4.2s)
+✔ [1808/2350] Built QuiverMutation.Ren.CyclicModuleExactSequence (4.3s)
+✖ [1809/2350] Building QuiverMutation.Ren.ExternalAmalgam (4.6s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/ExternalAmalgam.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/ExternalAmalgam.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/ExternalAmalgam.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/ExternalAmalgam.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/ExternalAmalgam.setup.json --json
+error: QuiverMutation/Ren/ExternalAmalgam.lean:65:41: failed to synthesize instance of type class
+  IsMulTorsionFree A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QuiverMutation/Ren/ExternalAmalgam.lean:65:41: failed to synthesize instance of type class
+  IsMulTorsionFree B
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QuiverMutation/Ren/ExternalAmalgam.lean:81:57: unsolved goals
+case h₁.h
+A B : Type u
+inst✝³ : Group A
+inst✝² : Group B
+inst✝¹ : IsMulTorsionFree A
+inst✝ : IsMulTorsionFree B
+F : Bool → Type u := fun b => if b = true then B else A
+this✝¹ : (b : Bool) → Group (F b) :=
+  fun b =>
+    Bool.casesOn (motive := fun t => b = t → Group (F b)) b (fun h => ⋯ ▸ id inferInstance)
+      (fun h => ⋯ ▸ id inferInstance) ⋯
+this✝ : ∀ (b : Bool), IsMulTorsionFree (F b) :=
+  fun b =>
+    Bool.casesOn (motive := fun t => b = t → IsMulTorsionFree (F b)) b (fun h => Eq.symm h ▸ id sorry)
+      (fun h => Eq.symm h ▸ id sorry) (Eq.refl b)
+φ : (b : Bool) → PUnit.{1} →* F b := fun x => 1
+hφ : ∀ (b : Bool), Function.Injective ⇑(φ b)
+this : IsMulTorsionFree (Monoid.PushoutI φ) := pushout_torsionFree φ hφ
+forward : Monoid.Coprod A B →* Monoid.PushoutI φ :=
+  Monoid.Coprod.lift (Monoid.PushoutI.of false) (Monoid.PushoutI.of true)
+family : (b : Bool) → F b →* Monoid.Coprod A B :=
+  fun b =>
+    match b with
+    | false => Monoid.Coprod.inl
+    | true => Monoid.Coprod.inr
+hfamily : ∀ (b : Bool), (family b).comp (φ b) = 1
+backward : Monoid.PushoutI φ →* Monoid.Coprod A B := Monoid.PushoutI.lift family 1 hfamily
+x : A
+⊢ (Monoid.PushoutI.lift
+        (fun b =>
+          match b with
+          | false => Monoid.Coprod.inl
+          | true => Monoid.Coprod.inr)
+        1 hfamily)
+      ((Monoid.PushoutI.of false) x) =
+    Monoid.Coprod.inl x
+
+case h₂.h
+A B : Type u
+inst✝³ : Group A
+inst✝² : Group B
+inst✝¹ : IsMulTorsionFree A
+inst✝ : IsMulTorsionFree B
+F : Bool → Type u := fun b => if b = true then B else A
+this✝¹ : (b : Bool) → Group (F b) :=
+  fun b =>
+    Bool.casesOn (motive := fun t => b = t → Group (F b)) b (fun h => ⋯ ▸ id inferInstance)
+      (fun h => ⋯ ▸ id inferInstance) ⋯
+this✝ : ∀ (b : Bool), IsMulTorsionFree (F b) :=
+  fun b =>
+    Bool.casesOn (motive := fun t => b = t → IsMulTorsionFree (F b)) b (fun h => Eq.symm h ▸ id sorry)
+      (fun h => Eq.symm h ▸ id sorry) (Eq.refl b)
+φ : (b : Bool) → PUnit.{1} →* F b := fun x => 1
+hφ : ∀ (b : Bool), Function.Injective ⇑(φ b)
+this : IsMulTorsionFree (Monoid.PushoutI φ) := pushout_torsionFree φ hφ
+forward : Monoid.Coprod A B →* Monoid.PushoutI φ :=
+  Monoid.Coprod.lift (Monoid.PushoutI.of false) (Monoid.PushoutI.of true)
+family : (b : Bool) → F b →* Monoid.Coprod A B :=
+  fun b =>
+    match b with
+    | false => Monoid.Coprod.inl
+    | true => Monoid.Coprod.inr
+hfamily : ∀ (b : Bool), (family b).comp (φ b) = 1
+backward : Monoid.PushoutI φ →* Monoid.Coprod A B := Monoid.PushoutI.lift family 1 hfamily
+x : B
+⊢ (Monoid.PushoutI.lift
+        (fun b =>
+          match b with
+          | false => Monoid.Coprod.inl
+          | true => Monoid.Coprod.inr)
+        1 hfamily)
+      ((Monoid.PushoutI.of true) x) =
+    Monoid.Coprod.inr x
+error: Lean exited with code 1
+✔ [1810/2350] Built QuiverMutation.Ren.SmallCancellationAugmentation (4.7s)
+✔ [1811/2350] Built QuiverMutation.Ren.SmallCancellationGeometryRibbon (4.5s)
+✔ [1812/2350] Built QuiverMutation.Ren.FreeGroupCentralizerRoots (4.5s)
+✔ [1813/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.Map (4.9s)
+✔ [1814/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.ProductGridHNN (5.7s)
+✔ [1815/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.Amalgam.Restriction (6.4s)
+✔ [1816/2350] Built QuiverMutation.Ren.Extensions (3.4s)
+✔ [1817/2350] Built QuiverMutation.Ren.StructuralDefinitions (3.5s)
+✔ [1818/2350] Built QuiverMutation.Ren.BipartiteGraphKernel (5.5s)
+✔ [1819/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Machine.ThueBridge (3.7s)
+✔ [1820/2350] Built QuiverMutation.Ren.HostBaumslagSolitar (4.8s)
+✔ [1821/2350] Built QuiverMutation.Ren.Seed.Interface (3.1s)
+✔ [1822/2350] Built QuiverMutation.Ren.Words (3.9s)
+✔ [1823/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.FinalStage (3.9s)
+✔ [1824/2350] Built QuiverMutation.Ren.AdianRabin.Presentation (3.2s)
+✔ [1825/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Words (3.4s)
+✔ [1826/2350] Built QuiverMutation.Ren.PermutationCycleRemoval (3.6s)
+✔ [1827/2350] Built QuiverMutation.Ren.UniversalGroup.Host.Words (3.4s)
+✔ [1828/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.BinaryStage (4.1s)
+✔ [1829/2350] Built QuiverMutation.Ren.CyclicModuleDirectSum (3.1s)
+✖ [1830/2350] Building QuiverMutation.Ren.RelationDerivativeExact (5.9s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/RelationDerivativeExact.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/RelationDerivativeExact.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/RelationDerivativeExact.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/RelationDerivativeExact.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/RelationDerivativeExact.setup.json --json
+error: QuiverMutation/Ren/RelationDerivativeExact.lean:143:49: unexpected token 'omit'; expected 'lemma'
+error: QuiverMutation/Ren/RelationDerivativeExact.lean:148:0: cannot omit referenced section variable `inst✝`
+error: QuiverMutation/Ren/RelationDerivativeExact.lean:153:50: unsolved goals
+case H
+X H : Type
+inst✝ : Group H
+p : FreeGroup X →* H
+c : Chains H X
+h : H
+x : X
+⊢ augmentation (FreeAbelianGroup.of (h * p (FreeGroup.of x))) - augmentation (FreeAbelianGroup.of h) = 0
+error: QuiverMutation/Ren/RelationDerivativeExact.lean:163:9: unsolved goals
+case of
+X H : Type
+inst✝ : Group H
+p : FreeGroup X →* H
+s : Section p
+h : H
+⊢ FreeAbelianGroup.of 1 = ↑(augmentation (FreeAbelianGroup.of h)) * FreeAbelianGroup.of 1
+error: QuiverMutation/Ren/RelationDerivativeExact.lean:177:81: unsolved goals
+H : Type
+inst✝ : Group H
+n : ℤ
+⊢ augmentation (↑n * FreeAbelianGroup.of 1) = n
+error: Lean exited with code 1
+✔ [1835/2350] Built QuiverMutation.Ren.UniversalGroup.Host.AStage (7.6s)
+✔ [1836/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.ProtectedInput.ProtectedAction (7.6s)
+✔ [1837/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.Recognizer.MachineInput (4.1s)
+✔ [1838/2350] Built QuiverMutation.Ren.PermutationCycleIntervalSplit (4.2s)
+✔ [1839/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.CompressionIdentities (4.7s)
+✔ [1840/2350] Built QuiverMutation.Ren.FreeGroupCentralizerWords (3.1s)
+✔ [1841/2350] Built QuiverMutation.Ren.AdianRabin.GroupTheory.CoprodILemmas (3.8s)
+⚠ [1842/2350] Built QuiverMutation.Ren.SmallCancellationGeometryRibbonCounts (3.5s)
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:105:40: This simp argument is unused:
+  faceOf
+
+Hint: Omit it from the simp argument list.
+  simp only [incidenceDegree, vertexOf,̵ ̵f̵a̵c̵e̵O̵f̵] at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:127:30: This simp argument is unused:
+  vertexOf
+
+Hint: Omit it from the simp argument list.
+  simp only [incidenceDegree, v̵e̵r̵t̵e̵x̵O̵f̵,̵ ̵faceOf] at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:176:15: This simp argument is unused:
+  incidenceDegree
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵n̵c̵i̵d̵e̵n̵c̵e̵D̵e̵g̵r̵e̵e̵,̵ ̵e̵d̵g̵e̵O̵f̵]̵[̲e̲d̲g̲e̲O̲f̲]̲ at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1843/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.PositiveKernel (4.5s)
+✖ [1844/2350] Building QuiverMutation.Ren.UniversalGroup.Simulator.Core.PowerHNNModel (4.3s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.setup.json --json
+error: QuiverMutation/Ren/UniversalGroup/Simulator/Core/PowerHNNModel.lean:81:58: unsolved goals
+case a
+⊢ (FreeGroup.of 1 ^ 4).sum = (FreeGroup.of 1 ^ 4).sum
+error: Lean exited with code 1
+✔ [1845/2350] Built QuiverMutation.Ren.SmallCancellationGeometryPairing (3.8s)
+✖ [1846/2350] Building QuiverMutation.Ren.UniversalGroup.Foundations.FinitePresentation.Extensions (5.1s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.setup.json --json
+error: QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.lean:93:8: failed to synthesize instance of type class
+  Group.IsFinitelyPresented P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QuiverMutation/Ren/UniversalGroup/Foundations/FinitePresentation/Extensions.lean:180:8: failed to synthesize instance of type class
+  Group.IsFinitelyPresented P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+✔ [1849/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.NormalForms (9.5s)
+✔ [1850/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.Enumeration (5.1s)
+✔ [1851/2350] Built QuiverMutation.Ren.SmallCancellationAugmentationQuotient (4.6s)
+✔ [1852/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.Multiple.Flat (6.1s)
+✔ [1853/2350] Built QuiverMutation.Ren.AdianRabin.Computability (3.5s)
+✔ [1854/2350] Built QuiverMutation.Ren.DetectorWords (3.6s)
+✔ [1855/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Data (3.5s)
+✔ [1856/2350] Built QuiverMutation.Ren.Computability (3.0s)
+✔ [1857/2350] Built QuiverMutation.Ren.MitosisWords (3.0s)
+✔ [1858/2350] Built QuiverMutation.Ren.CentralGraphQuotient (4.4s)
+⚠ [1859/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Machine.PostMachineThue (4.6s)
+warning: QuiverMutation/Ren/UniversalGroup/Computability/Machine/PostMachineThue.lean:380:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1860/2350] Built QuiverMutation.Ren.SmallCancellationGeometryComponents (3.2s)
+✔ [1861/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.PriorityStage (4.7s)
+✔ [1862/2350] Built QuiverMutation.Ren.SmallCancellationGeometryReduction (3.6s)
+✔ [1863/2350] Built QuiverMutation.Ren.CyclicModuleFiniteOrder (4.5s)
+✖ [1864/2350] Building QuiverMutation.Ren.SmallCancellationGeometryBigon (3.7s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/SmallCancellationGeometryBigon.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationGeometryBigon.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationGeometryBigon.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationGeometryBigon.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationGeometryBigon.setup.json --json
+error: QuiverMutation/Ren/SmallCancellationGeometryBigon.lean:182:8: failed to synthesize instance of type class
+  Decidable (↑B.secondRemoved = B.right)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+✔ [1877/2350] Built QuiverMutation.Ren.PermutationCycleCut (4.5s)
+✔ [1878/2350] Built QuiverMutation.Ren.PackingWords (5.4s)
+⚠ [1879/2350] Built QuiverMutation.Ren.SmallCancellationAugmentationWords (3.5s)
+warning: QuiverMutation/Ren/SmallCancellationAugmentationWords.lean:48:12: This simp argument is unused:
+  Fin.neg_def
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵F̵i̵n̵.̵n̵e̵g̵_̵d̵e̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [1880/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.CentralizerMap (3.0s)
+✔ [1881/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.WordProblem (3.0s)
+✔ [1882/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Core (2.6s)
+✔ [1883/2350] Built QuiverMutation.Ren.AdianRabin.Machine.TM1BinaryAdapter (2.7s)
+✔ [1884/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.CentralizerIntoHNN (4.4s)
+✔ [1885/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.Presentations (5.5s)
+✔ [1886/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.ReducedWordPeel (4.7s)
+✔ [1887/2350] Built QuiverMutation.Ren.AdianRabin.Machine.FixedTuringMachine (2.0s)
+✔ [1888/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.AdjoinFree (4.7s)
+✔ [1889/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Core.SupportedRules (2.9s)
+✔ [1899/2350] Built QuiverMutation.Ren.SmallCancellationGeometryPairingRibbon (5.4s)
+✔ [1900/2350] Built QuiverMutation.Ren.GordonWords (3.0s)
+✔ [1901/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.HNN (5.0s)
+✔ [1902/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Data (3.5s)
+✔ [1903/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.SourceMarker (3.4s)
+✔ [1904/2350] Built QuiverMutation.Ren.FiberProduct (3.3s)
+✔ [1905/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Words (3.6s)
+✖ [1906/2350] Building QuiverMutation.Ren.AdianRabin.MillerTancer.LeftNormalForm (6.4s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.setup.json --json
+error: QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.lean:195:53: unsolved goals
+G : Type
+inst✝ : Group G
+z : G
+h : (old z * beta)⁻¹ * beta⁻¹ = 1
+⊢ (FreeGroup.of () ^ 2)⁻¹ = (FreeGroup.of ())⁻¹ * (FreeGroup.of ())⁻¹
+warning: QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.lean:196:26: This simp argument is unused:
+  pow_two
+
+Hint: Omit it from the simp argument list.
+  simp [zpow_neg,̵ ̵p̵o̵w̵_̵t̵w̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QuiverMutation/Ren/AdianRabin/MillerTancer/LeftNormalForm.lean:219:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CoprodI.NeWord.singleton w hw).prod
+in the target expression
+  (CoprodI.of w)⁻¹ * ((CoprodI.of (FreeGroup.of ()))⁻¹ * (CoprodI.of w * CoprodI.of (FreeGroup.of ()))) =
+    (CoprodI.of w)⁻¹ * (CoprodI.of (FreeGroup.of ()))⁻¹ * CoprodI.of w * CoprodI.of (FreeGroup.of ())
+
+G : Type
+inst✝ : Group G
+w : G
+hw : w ≠ 1
+⊢ (CoprodI.of w)⁻¹ * ((CoprodI.of (FreeGroup.of ()))⁻¹ * (CoprodI.of w * CoprodI.of (FreeGroup.of ()))) =
+    (CoprodI.of w)⁻¹ * (CoprodI.of (FreeGroup.of ()))⁻¹ * CoprodI.of w * CoprodI.of (FreeGroup.of ())
+error: Lean exited with code 1
+✔ [1907/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.ProtectedInput (3.7s)
+✔ [1908/2350] Built QuiverMutation.Ren.SmallCancellationGeometryEulerSpaces (3.1s)
+✔ [1909/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Machine.TM0PostAdapter (3.4s)
+✔ [1910/2350] Built QuiverMutation.Ren.UniversalGroup.Preparation.Reflections (3.0s)
+✔ [1911/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.TwistedCentralizer (5.8s)
+✔ [1912/2350] Built QuiverMutation.Ren.CyclicModuleRotation (3.0s)
+✔ [1913/2350] Built QuiverMutation.Ren.UniversalGroup.Preparation.Positive (4.3s)
+✔ [1914/2350] Built QuiverMutation.Ren.SmallCancellationGeometryVertexCut (2.9s)
+✔ [1915/2350] Built QuiverMutation.Ren.SignedCoding (3.1s)
+✔ [1916/2350] Built QuiverMutation.Ren.PackingAlgebra (3.1s)
+✔ [1917/2350] Built QuiverMutation.Ren.AdianRabin.GroupTheory.HNNLemmas (6.9s)
+✔ [1918/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.HNN.Multiple.FlatUniqueness (5.8s)
+✔ [1919/2350] Built QuiverMutation.Ren.SmallCancellationGeometryRelativeBands (3.4s)
+✖ [1921/2350] Building QuiverMutation.Ren.MitosisModel (5.1s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/MitosisModel.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/MitosisModel.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/MitosisModel.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/MitosisModel.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/MitosisModel.setup.json --json
+error: QuiverMutation/Ren/MitosisModel.lean:362:38: failed to synthesize instance of type class
+  IsMulTorsionFree (J × J)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+✔ [1925/2350] Built QuiverMutation.Ren.PackingConsequences (3.8s)
+✔ [1926/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.Reduction (3.0s)
+✔ [1927/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Generators (3.4s)
+✔ [1928/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorCycleCuts (4.5s)
+✔ [1932/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.SourceFree (4.6s)
+✔ [1933/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Core.IntersectionData (4.2s)
+✔ [1949/2350] Built QuiverMutation.Ren.UniversalGroup.Host.PositiveEvaluation (3.9s)
+✔ [1950/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.RowSelection (6.5s)
+✔ [1951/2350] Built QuiverMutation.Ren.HostModel (7.2s)
+✔ [1952/2350] Built QuiverMutation.Ren.UniversalGroup.Computability.Machine.SupportedTM1Thue (3.7s)
+✔ [1953/2350] Built QuiverMutation.Ren.UniversalGroup.Host.InputAmalgam (4.1s)
+✔ [1954/2350] Built QuiverMutation.Ren.Gordon (4.5s)
+✔ [1955/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Boundary (4.3s)
+✔ [1956/2350] Built QuiverMutation.Ren.SmallCancellationGeometryEulerGradients (4.2s)
+✔ [1957/2350] Built QuiverMutation.Ren.SmallCancellationGeometrySprayBoundary (4.7s)
+✔ [1958/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Triangular (4.6s)
+✔ [1959/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Decoder (4.4s)
+✔ [1960/2350] Built QuiverMutation.Ren.UniversalGroup.Preparation.Cyclic (4.2s)
+✔ [1967/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.Words (4.8s)
+✔ [1968/2350] Built QuiverMutation.Ren.PackingKernel (3.6s)
+✔ [1969/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Relations (4.9s)
+✔ [1974/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorComponents (4.1s)
+✖ [1975/2350] Building QuiverMutation.Ren.SmallCancellationGeometryPairingFaces (5.4s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.setup.json --json
+error: QuiverMutation/Ren/SmallCancellationGeometryPairingFaces.lean:328:4: unsolved goals
+case H.inr.true.h
+X : Type u_1
+x : X
+sign : Bool
+old : BoundaryPairing []
+⊢ 1 = ↑((Equiv.refl (Fin 2)) 1)
+error: Lean exited with code 1
+✔ [1977/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.Recognizer.Triangular (5.3s)
+✔ [1978/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Centralizer (5.5s)
+✔ [1980/2350] Built QuiverMutation.Ren.CyclicModulePermutation (4.0s)
+✔ [1981/2350] Built QuiverMutation.Ren.AdianRabin.Thue.FiniteReindex (3.8s)
+✔ [1982/2350] Built QuiverMutation.Ren.HostAlgebra (4.8s)
+✔ [1983/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorMergeCycles (3.6s)
+✔ [1984/2350] Built QuiverMutation.Ren.Seed.Abelianization (4.3s)
+✖ [1985/2350] Building QuiverMutation.Ren.SmallCancellationBandPieces (4.4s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/SmallCancellationBandPieces.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationBandPieces.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationBandPieces.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationBandPieces.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationBandPieces.setup.json --json
+error: QuiverMutation/Ren/SmallCancellationBandPieces.lean:103:4: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: Lean exited with code 1
+✔ [1991/2350] Built QuiverMutation.Ren.CentralDefects (4.6s)
+✔ [1992/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.FinalStage (4.6s)
+✔ [1993/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.Padding (4.7s)
+✔ [1994/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.FactorSwap (7.8s)
+⚠ [1995/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.PriorityForward (3.5s)
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:123:4: 'all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:136:4: 'all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:123:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:136:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [1996/2350] Built QuiverMutation.Ren.HostFiber (3.4s)
+✔ [1997/2350] Built QuiverMutation.Ren.Families (3.2s)
+✔ [1998/2350] Built QuiverMutation.Ren.AdianRabin.Gordon.Construction (5.4s)
+✔ [2000/2350] Built QuiverMutation.Ren.AdianRabin.Machine.SupportedTM1Thue (3.5s)
+✔ [2001/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.Recognizer.Binary (3.6s)
+✔ [2002/2350] Built QuiverMutation.Ren.PackingBase (3.0s)
+✔ [2003/2350] Built QuiverMutation.Ren.SmallCancellationGeometryEuler (3.4s)
+✔ [2004/2350] Built QuiverMutation.Ren.UniversalGroup.Foundations.Amalgam.Conjugated (13s)
+✔ [2005/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.NormalForm (3.4s)
+✔ [2009/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.FiniteSource (3.5s)
+✔ [2010/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Transpose (3.7s)
+✔ [2011/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.ContextualSelection (4.4s)
+✔ [2012/2350] Built QuiverMutation.Ren.CyclicModuleGroupOrbit (3.6s)
+✔ [2015/2350] Built QuiverMutation.Ren.HostArithmetic (3.7s)
+✔ [2016/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.Presentation (4.0s)
+✔ [2017/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Codes.Free (10s)
+✔ [2041/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.PriorityStage (3.9s)
+✔ [2042/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.BinaryStage (3.8s)
+✔ [2043/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.Recovery (10s)
+✔ [2044/2350] Built QuiverMutation.Ren.Noncyclic (3.8s)
+✔ [2045/2350] Built QuiverMutation.Ren.AdianRabin.Thue.FixedSeed (3.8s)
+✔ [2046/2350] Built QuiverMutation.Ren.CentralLifting (5.1s)
+✔ [2047/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.Recognizer.FiniteAlphabet (3.7s)
+✔ [2048/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorCuts (3.9s)
+✔ [2049/2350] Built QuiverMutation.Ren.SmallCancellationGeometryEulerDual (3.8s)
+✔ [2051/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Thue.PriorityReflection (3.6s)
+✔ [2052/2350] Built QuiverMutation.Ren.SmallCancellationGeometryEulerRestriction (4.1s)
+✔ [2056/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.ModelLaws (6.6s)
+✔ [2057/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Core.RecognitionGeometry (4.2s)
+✖ [2064/2350] Building QuiverMutation.Ren.PackingBaseProduct (4.9s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/PackingBaseProduct.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/PackingBaseProduct.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/PackingBaseProduct.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/PackingBaseProduct.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/PackingBaseProduct.setup.json --json
+error: QuiverMutation/Ren/PackingBaseProduct.lean:79:2: Unknown constant `MonoidHom.pi`
+error: QuiverMutation/Ren/PackingBaseProduct.lean:88:2: unsolved goals
+case pos
+L : ℕ
+Q : FP 2 L
+V C : Type
+π : V → C
+inst✝ : DecidableEq C
+c : C
+x : FreeGroup (Fiber π c)
+⊢ (sorry ()) (Pi.mulSingle c x) c = (PresentedGroup.mk (fiberRelators Q π c)) x
+error: QuiverMutation/Ren/PackingBaseProduct.lean:90:2: unsolved goals
+case neg
+L : ℕ
+Q : FP 2 L
+V C : Type
+π : V → C
+inst✝ : DecidableEq C
+c : C
+x : FreeGroup (Fiber π c)
+d : C
+h : ¬c = d
+⊢ (sorry ()) (Pi.mulSingle c x) d = 1
+warning: QuiverMutation/Ren/PackingBaseProduct.lean:89:10: declaration uses `sorry`
+error: Lean exited with code 1
+✔ [2065/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.Recursive (3.5s)
+✔ [2066/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.RowSelection (3.2s)
+✔ [2067/2350] Built QuiverMutation.Ren.AdianRabin.Gordon.Amalgam (6.1s)
+✔ [2068/2350] Built QuiverMutation.Ren.HostAffine (4.4s)
+✔ [2069/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Codes.LeftIntersection (4.1s)
+✔ [2070/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.Compression (4.3s)
+✔ [2071/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorRelabel (3.4s)
+✔ [2072/2350] Built QuiverMutation.Ren.UniversalGroup.Higman.Recognizer.MarkedSource (3.7s)
+✔ [2073/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Reflection (3.3s)
+✔ [2074/2350] Built QuiverMutation.Ren.RelationExtension (3.8s)
+✔ [2075/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorRefinement (3.7s)
+✔ [2076/2350] Built QuiverMutation.Ren.KernelSandwich (3.0s)
+✔ [2077/2350] Built QuiverMutation.Ren.CentralPullbackMaps (4.1s)
+✔ [2078/2350] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.InputRelators (4.9s)
+✔ [2079/2350] Built QuiverMutation.Ren.HostInverse (7.2s)
+✔ [2080/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.ContextualSelection (3.3s)
+✔ [2081/2350] Built QuiverMutation.Ren.SlotIsolation (3.6s)
+✔ [2082/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.PriorityForward (3.2s)
+✔ [2083/2350] Built QuiverMutation.Ren.AdianRabin.Gordon.RightNormalForm (10s)
+✔ [2087/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Compiler (3.4s)
+✔ [2088/2350] Built QuiverMutation.Ren.PackingReduction (3.2s)
+✔ [2089/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorNested (3.4s)
+✖ [2090/2350] Building QuiverMutation.Ren.UniversalCentralExtension (4.1s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/UniversalCentralExtension.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalCentralExtension.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalCentralExtension.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalCentralExtension.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalCentralExtension.setup.json --json
+error: QuiverMutation/Ren/UniversalCentralExtension.lean:51:55: Unknown constant `Subgroup.commutator_center_left`
+error: QuiverMutation/Ren/UniversalCentralExtension.lean:61:8: Unknown constant `Subgroup.commutator_sup_right`
+error: QuiverMutation/Ren/UniversalCentralExtension.lean:67:39: Unknown constant `Subgroup.map_top`
+error: QuiverMutation/Ren/UniversalCentralExtension.lean:56:37: unsolved goals
+case a
+E Q : Type
+inst✝¹ : Group E
+inst✝ : Group Q
+π : E →* Q
+hπ : Function.Surjective ⇑π
+hc : Central π
+hQ : commutator Q = ⊤
+hs : commutator E ⊔ π.ker = ⊤
+this : (commutator E ⊔ π.ker).Normal := Subgroup.Normal.of_commutator_le E le_sup_left
+heq : ⁅⊤, ⊤⁆ = ⁅commutator E, commutator E⁆
+⊢ ⁅commutator E, commutator E⁆ = Subgroup.map (commutator E).subtype ⊤
+error: QuiverMutation/Ren/UniversalCentralExtension.lean:87:8: Unknown constant `Subgroup.commutator_top_right_eq_bot_iff_le_center.mp`
+error: QuiverMutation/Ren/UniversalCentralExtension.lean:88:6: No goals to be solved
+error: Lean exited with code 1
+✔ [2123/2350] Built QuiverMutation.Ren.RelationCoordinates (5.6s)
+✔ [2127/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Codes.RightAction (7.0s)
+✔ [2128/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Forward (3.7s)
+✔ [2129/2350] Built QuiverMutation.Ren.AdianRabin.Thue.Matiyasevich.PriorityReflection (4.4s)
+✔ [2130/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Long (4.3s)
+✔ [2131/2350] Built QuiverMutation.Ren.IdentitySequences (3.9s)
+✔ [2133/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Rules (6.1s)
+✔ [2134/2350] Built QuiverMutation.Ren.RelationAbelianization (4.0s)
+✔ [2137/2350] Built QuiverMutation.Ren.AdianRabin.Thue.StandingDatum (4.3s)
+✔ [2143/2350] Built QuiverMutation.Ren.UniversalGroup.Simulator.Codes.RightIntersection (5.6s)
+✔ [2158/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.BooneCollins.Theorem (4.0s)
+✔ [2161/2350] Built QuiverMutation.Ren.QuotientRelatorLifts (4.7s)
+✔ [2162/2350] Built QuiverMutation.Ren.SignedOverlap (28s)
+✔ [2163/2350] Built QuiverMutation.Ren.UniversalGroup.Coding.Valiev (3.5s)
+✔ [2167/2350] Built QuiverMutation.Ren.WeightedIdentitySequences (6.1s)
+✖ [2168/2350] Building QuiverMutation.Ren.ConversionWords (34s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/ConversionWords.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/ConversionWords.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/ConversionWords.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/ConversionWords.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/ConversionWords.setup.json --json
+error: QuiverMutation/Ren/ConversionWords.lean:100:2: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+✔ [2175/2350] Built QuiverMutation.Ren.WeightedNaturality (3.2s)
+✔ [2176/2350] Built QuiverMutation.Ren.WeightedRelationBasis (3.4s)
+✔ [2177/2350] Built QuiverMutation.Ren.PeifferIdentities (4.0s)
+✔ [2178/2350] Built QuiverMutation.Ren.AbsorbedPacking (18s)
+✔ [2180/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityBoundary (2.8s)
+✔ [2181/2350] Built QuiverMutation.Ren.RelativeWeightedSplitting (4.6s)
+✔ [2183/2350] Built QuiverMutation.Ren.BasedIdentityReduction (3.2s)
+✔ [2184/2350] Built QuiverMutation.Ren.WeightedEquivariance (3.3s)
+✔ [2196/2350] Built QuiverMutation.Ren.RelativeIdentityDescent (3.6s)
+✔ [2197/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityCorridors (4.7s)
+✔ [2198/2350] Built QuiverMutation.Ren.RelativeRelationDescent (3.1s)
+✔ [2200/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityDarts (4.3s)
+✔ [2201/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityBands (3.2s)
+✔ [2202/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorBlock (4.1s)
+✔ [2203/2350] Built QuiverMutation.Ren.SmallCancellationDipoleCoordinates (3.5s)
+✔ [2204/2350] Built QuiverMutation.Ren.SmallCancellationGeometrySprayPotentials (3.7s)
+✔ [2205/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorEndpoints (3.8s)
+✔ [2222/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityRibbon (4.9s)
+✔ [2223/2350] Built QuiverMutation.Ren.SmallCancellationGeometryCorridorRotation (3.7s)
+✔ [2225/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityVertices (4.8s)
+✔ [2229/2350] Built QuiverMutation.Ren.SmallCancellationGeometryIdentityBasedPaths (3.6s)
+✔ [2230/2350] Built QuiverMutation.Ren.SmallCancellationGeometrySprayCorridors (3.1s)
+✖ [2231/2350] Building QuiverMutation.Ren.SmallCancellationGeometrySprayEdgeWeights (4.6s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.setup.json --json
+error: QuiverMutation/Ren/SmallCancellationGeometrySprayEdgeWeights.lean:97:20: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  letterValue (reverseLetter ?x)
+in the target expression
+  (fun x => q (letterValue x)) (reverseLetter x) = ((fun x => q (letterValue x)) x)⁻¹
+
+X I Q : Type
+inst✝ : Group Q
+paths : WordSection X
+rows : I → List (SignedLetter X)
+q : FreeGroup X →* Q
+hkill : ∀ (i : I), q (FreeGroup.mk (rows i)) = 1
+s : Peiffer.Sequence (FreeGroup X) I
+h : Peiffer.evaluation (fun i => FreeGroup.mk (rows i)) s = 1
+d : DiscDarts rows s
+B : BandSystem (Darts paths rows s) X := bands paths rows s h
+x : SignedLetter X
+⊢ (fun x => q (letterValue x)) (reverseLetter x) = ((fun x => q (letterValue x)) x)⁻¹
+error: Lean exited with code 1
+Some required targets logged failures:
+- QuiverMutation.Ren.ExternalAmalgam
+- QuiverMutation.Ren.RelationDerivativeExact
+- QuiverMutation.Ren.UniversalGroup.Simulator.Core.PowerHNNModel
+- QuiverMutation.Ren.UniversalGroup.Foundations.FinitePresentation.Extensions
+- QuiverMutation.Ren.SmallCancellationGeometryBigon
+- QuiverMutation.Ren.AdianRabin.MillerTancer.LeftNormalForm
+- QuiverMutation.Ren.MitosisModel
+- QuiverMutation.Ren.SmallCancellationGeometryPairingFaces
+- QuiverMutation.Ren.SmallCancellationBandPieces
+- QuiverMutation.Ren.PackingBaseProduct
+- QuiverMutation.Ren.UniversalCentralExtension
+- QuiverMutation.Ren.ConversionWords
+- QuiverMutation.Ren.SmallCancellationGeometrySprayEdgeWeights
+error: build failed

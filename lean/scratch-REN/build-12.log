@@ -1,0 +1,537 @@
+⚠ [1804/2079] Replayed QuiverMutation.Ren.UniversalGroup.Simulator.Core.FreeBasis
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:625:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:625:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:637:26: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Simulator/Core/FreeBasis.lean:637:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1821/2079] Replayed QuiverMutation.Ren.UniversalGroup.Computability.Machine.PostMachineThue
+warning: QuiverMutation/Ren/UniversalGroup/Computability/Machine/PostMachineThue.lean:380:20: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  simp [stateCount, L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵isState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1846/2079] Replayed QuiverMutation.Ren.Compat
+warning: QuiverMutation/Ren/Compat.lean:371:41: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1851/2079] Replayed QuiverMutation.Ren.UniversalGroup.Coding.Thue.PriorityForward
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:123:4: 'all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:136:4: 'all_goals simp [encodeWith, liftBinary_append, liftBit, liftBinary_nil, List.append_assoc]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:123:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Coding/Thue/PriorityForward.lean:136:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [1892/2079] Replayed QuiverMutation.Ren.AdianRabin.Gordon.LeftNormalForm
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:165:61: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:165:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:173:60: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:173:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/AdianRabin/Gordon/LeftNormalForm.lean:434:8: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1925/2079] Replayed QuiverMutation.Ren.PermutationCycles
+warning: QuiverMutation/Ren/PermutationCycles.lean:68:8: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/PermutationCycles.lean:76:8: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1932/2079] Replayed QuiverMutation.Ren.SmallCancellationGeometryRibbonCounts
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:107:40: This simp argument is unused:
+  faceOf
+
+Hint: Omit it from the simp argument list.
+  simp only [incidenceDegree, vertexOf,̵ ̵f̵a̵c̵e̵O̵f̵] at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:129:30: This simp argument is unused:
+  vertexOf
+
+Hint: Omit it from the simp argument list.
+  simp only [incidenceDegree, v̵e̵r̵t̵e̵x̵O̵f̵,̵ ̵faceOf] at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryRibbonCounts.lean:178:15: This simp argument is unused:
+  incidenceDegree
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵n̵c̵i̵d̵e̵n̵c̵e̵D̵e̵g̵r̵e̵e̵,̵ ̵e̵d̵g̵e̵O̵f̵]̵[̲e̲d̲g̲e̲O̲f̲]̲ at hcard ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1945/2079] Replayed QuiverMutation.Ren.IdentitySequences
+warning: QuiverMutation/Ren/IdentitySequences.lean:60:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1957/2079] Replayed QuiverMutation.Ren.SmallCancellationGeometryCorridorRelabel
+warning: QuiverMutation/Ren/SmallCancellationGeometryCorridorRelabel.lean:42:43: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryCorridorRelabel.lean:43:18: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1963/2079] Replayed QuiverMutation.Ren.SmallCancellationGeometryEulerDual
+warning: QuiverMutation/Ren/SmallCancellationGeometryEulerDual.lean:49:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [1997/2079] Replayed QuiverMutation.Ren.RelationDerivativeSplitting
+warning: QuiverMutation/Ren/RelationDerivativeSplitting.lean:159:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2053/2079] Replayed QuiverMutation.Ren.SmallCancellationAugmentationWords
+warning: QuiverMutation/Ren/SmallCancellationAugmentationWords.lean:48:12: This simp argument is unused:
+  Fin.neg_def
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵F̵i̵n̵.̵n̵e̵g̵_̵d̵e̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2119/2367] Replayed QuiverMutation.Ren.SmallCancellationGeometryMatchedVertices
+warning: QuiverMutation/Ren/SmallCancellationGeometryMatchedVertices.lean:79:4: 'all_goals rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/SmallCancellationGeometryMatchedVertices.lean:79:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [2121/2367] Replayed QuiverMutation.Ren.SmallCancellationDipolePairFactorDiscs
+warning: QuiverMutation/Ren/SmallCancellationDipolePairFactorDiscs.lean:80:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/SmallCancellationDipolePairFactorDiscs.lean:120:4: 'beta_reduce' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2218/2367] Replayed QuiverMutation.Ren.Compat.TorsionAdd
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:52:37: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:52:42: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:52:44: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:58:30: unused variable `n`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:58:35: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Ren/Compat/TorsionAdd.lean:58:37: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2333/2367] Replayed QuiverMutation.Ren.UniversalGroup.Higman.EffectiveEmbedding.Free
+warning: QuiverMutation/Ren/UniversalGroup/Higman/EffectiveEmbedding/Free.lean:104:2: 'beta_reduce  at hs' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [2353/2367] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.HStage (6.3s)
+✔ [2354/2367] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.HStageGrid (3.4s)
+✔ [2355/2367] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.SourceQuotient (8.4s)
+✔ [2356/2367] Built QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.HGrid (21s)
+✖ [2357/2367] Building QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.Model (529s)
+trace: .> LEAN_PATH=/home/bepis/math/quiver-mutation/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean /home/bepis/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean /home/bepis/math/quiver-mutation/lean/QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean -o /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.olean -i /home/bepis/math/quiver-mutation/lean/.lake/build/lib/lean/QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.ilean -c /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.c --setup /home/bepis/math/quiver-mutation/lean/.lake/build/ir/QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.setup.json --json
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:40:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:41:46: Function expected at
+  aGrid
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  G
+
+Hint: The identifier `aGrid` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:44:38: Unknown identifier `aGrid`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:44:53: Unknown identifier `aGrid_injective`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:45:27: Function expected at
+  Model G
+but this term has type
+  Type ?u.52459
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:46:33: Function expected at
+  Model G
+but this term has type
+  Type ?u.55523
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:48:37: Function expected at
+  Model G
+but this term has type
+  Type ?u.56211
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:50:46: Function expected at
+  Model G
+but this term has type
+  Type ?u.56897
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:54:42: typeclass instance problem is stuck
+  Group ?m.16
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Group` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:55:36: Function expected at
+  Model G
+but this term has type
+  Type ?u.60103
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:59:3: Unknown identifier `ofH_injective`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:61:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.60832
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:62:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.60929
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:63:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61026
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:64:9: Function expected at
+  Model G
+but this term has type
+  Type ?u.61123
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:65:9: Function expected at
+  Model G
+but this term has type
+  Type ?u.61220
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:66:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61317
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:67:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61414
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:68:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61511
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:69:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61608
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:70:10: Function expected at
+  Model G
+but this term has type
+  Type ?u.61705
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:71:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61802
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:72:8: Function expected at
+  Model G
+but this term has type
+  Type ?u.61899
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:73:20: Function expected at
+  Model G
+but this term has type
+  Type ?u.62795
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:74:34: Function expected at
+  Model G
+but this term has type
+  Type ?u.62902
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:76:46: Function expected at
+  Model G
+but this term has type
+  Type ?u.63129
+
+Note: Expected a function because this term is being applied to the argument
+  D
+warning: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:81:2: 'change ofA G D hi (aGrid G D hi (v, 1)) = _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:82:2: 'rw [ShiftCompression.productEmbedding_u, HGrid.product_left]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:83:2: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:82:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:83:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:86:6: Unknown identifier `embeddedGrid_left`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:85:80: unsolved goals
+⊢ sorry = sorry
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:91:55: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  Fin 2
+in the application
+  u G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:92:6: Unknown identifier `embeddedGrid_left`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:91:67: unsolved goals
+i : Fin 2
+⊢ sorry = sorry
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:97:6: Unknown identifier `embeddedGrid_left`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:96:86: unsolved goals
+⊢ sorry = sorry
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:101:31: typeclass instance problem is stuck
+  Group ?m.14
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Group` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:104:4: typeclass instance problem is stuck
+  Inv ?m.10
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:109:32: Function expected at
+  Model G
+but this term has type
+  Type ?u.68467
+
+Note: Expected a function because this term is being applied to the argument
+  D
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:112:60: Unknown identifier `embeddedGrid_a`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:114:4: typeclass instance problem is stuck
+  Inv ?m.10
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:119:31: typeclass instance problem is stuck
+  Group ?m.17
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Group` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:123:30: typeclass instance problem is stuck
+  Inv ?m.24
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:130:4: typeclass instance problem is stuck
+  Inv ?m.28
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:138:5: typeclass instance problem is stuck
+  HPow ?m.7 ℕ ?m.32
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `HPow` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:145:85: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  PositiveWord
+in the application
+  positive G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:151:13: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  PositiveWord
+in the application
+  positive G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:153:13: Unknown identifier `old_column`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:152:80: unsolved goals
+⊢ sorry * sorry = (sorry ^ 3)⁻¹ * (sorry⁻¹ * sorry * sorry) * sorry ^ 3
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:167:4: typeclass instance problem is stuck
+  Inv ?m.15
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:174:4: typeclass instance problem is stuck
+  Inv ?m.13
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:181:4: typeclass instance problem is stuck
+  Inv ?m.38
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:190:13: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  PositiveWord
+in the application
+  positive G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:191:28: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  PositiveWord
+in the application
+  positive G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:191:61: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  Fin 2
+in the application
+  u G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:192:58: Unknown identifier `G`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:192:60: Unknown identifier `D`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:192:62: Unknown identifier `hi`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:191:88: unsolved goals
+i : Fin 2
+⊢ sorry * sorry = sorry * sorry * sorry * sorry * sorry⁻¹
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:209:50: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  PositiveWord
+in the application
+  positive G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:210:21: Unknown identifier `D.toCodeWords`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:211:27: Unknown identifier `D.toCodeWords`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:212:33: Unknown identifier `D.toCodeWords`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:213:66: Unknown identifier `D.toCodeWords`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:214:45: Unknown identifier `G`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:214:47: Unknown identifier `D`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:214:49: Unknown identifier `hi`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:214:52: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:229:6: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  Fin 2
+in the application
+  u G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:230:6: Application type mismatch: The argument
+  G
+has type
+  PreparedInput
+but is expected to have type
+  Fin 2
+in the application
+  u G
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:231:122: Unknown identifier `embeddedGrid_ell`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:231:140: Unknown identifier `embeddedGrid_c`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:231:156: Unknown identifier `embeddedGrid_input`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:232:37: Unknown identifier `G`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:232:40: Unknown identifier `aGrid`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:232:55: Unknown identifier `aGrid_injective`
+warning: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:231:119: declaration uses `sorry`
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:234:14: typeclass instance problem is stuck
+  Mul ?m.1
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Mul` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:239:14: typeclass instance problem is stuck
+  Mul ?m.1
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Mul` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:243:34: typeclass instance problem is stuck
+  Inv ?m.11
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Inv` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QuiverMutation/Ren/UniversalGroup/Embedding/PositiveHost/Model.lean:247:41: typeclass instance problem is stuck
+  HPow ?m.8 ℕ ?m.1
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `HPow` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Lean exited with code 1
+Some required targets logged failures:
+- QuiverMutation.Ren.UniversalGroup.Embedding.PositiveHost.Model
+error: build failed

@@ -336,3 +336,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: ESC S2 VERIFIED (shortest_block via Theorem A). Committing.
 - 2026-12-01: ESC S3 reported (esc_counterexample). Verifying.
 - 2026-12-01: ESC S3 VERIFIED: esc_counterexample (std axioms). Committing. Distance agent idle.
+- 2026-12-01: Ren R2-R5 reported (578 modules, Mat 100/124/40/38). Verifying.
+- 2026-12-01: Ren R2-R5 VERIFIED: full cone (578 modules), Bridge Mat 100/124, NormRoute Mat 40/38; 11 results std axioms. Committing. Ren agent finished.
