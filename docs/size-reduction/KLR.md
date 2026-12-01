@@ -225,3 +225,6 @@ recommended, given the MIT licence.
   word problem with unchanged `r`.
 - The paper (§1.5–1.6, "Note on AI use", "Lean autoformalization") reports AI-generated proofs with manual checking of the statements only. After
   a port, our own `#print axioms` and build would be the check of record.
+
+## Decision (2026-11-30)
+User chose **backport + explicit seed** (plan a2 followed by b). Queued for the next free agent slot.
