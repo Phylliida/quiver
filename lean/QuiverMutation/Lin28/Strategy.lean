@@ -1107,4 +1107,123 @@ theorem reset_phase {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 :
 
 end Phase
 
+/-! ### Fold roots inside an epoch -/
+
+section FoldOrder
+
+variable {B : Mat n} {φ : Fin n → ℝ} {w0 : Mat n} {hmin : ℝ} (hs : Setting B φ w0 hmin)
+include hs
+
+/-- **Inside an epoch the fold never returns to a root it has left.** -/
+theorem never_return {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {t₁ t₂ t₃ : ℕ} (h12 : t₁ < t₂)
+    (h23 : t₂ < t₃) (h3T : t₃ ≤ T) (hcalm : ∀ u, t₁ ≤ u → u < t₃ → Calm hmin g u) {y y'' : Fin n}
+    (hy1 : FoldRoot hmin (g t₁).st y) (hy2 : FoldRoot hmin (g t₂).st y'') (hy3 : FoldRoot hmin (g t₃).st y)
+    (hne : y'' ≠ y) : False := by
+  set b := bin hmin (g t₁).st y with hb
+  have hfz := frozen hs hrun (by omega) h3T hy1.2.1 hcalm
+  have hbin : ∀ u, t₁ ≤ u → u ≤ t₃ → ∀ k, bin hmin (g u).st k = bin hmin (g t₁).st k := fun u h1 h2 =>
+    (hfz u h1 h2).1
+  -- `Bad` of a position of bin `b` depends only on its own root
+  have hbad_iff : ∀ u u', t₁ ≤ u → u ≤ t₃ → t₁ ≤ u' → u' ≤ t₃ → ∀ k, (g u).st.1 k = (g u').st.1 k →
+      bin hmin (g t₁).st k = b → (Bad hmin (g u).st k ↔ Bad hmin (g u').st k) := by
+    intro u u' h1 h2 h1' h2' k hk hkb
+    have hlowfix : ∀ j, bin hmin (g t₁).st j < b → (g u).st.1 j = (g u').st.1 j := fun j hj =>
+      ((hfz u h1 h2).2.1 j hj).trans ((hfz u' h1' h2').2.1 j hj).symm
+    constructor
+    · rintro ⟨j, hj1, hj2⟩
+      rw [hbin u h1 h2, hbin u h1 h2] at hj1
+      refine ⟨j, by rw [hbin u' h1' h2', hbin u' h1' h2']; exact hj1, ?_⟩
+      unfold pr at hj2 ⊢; rw [← hk, ← hlowfix j (hkb ▸ hj1)]; exact hj2
+    · rintro ⟨j, hj1, hj2⟩
+      rw [hbin u' h1' h2', hbin u' h1' h2'] at hj1
+      refine ⟨j, by rw [hbin u h1 h2, hbin u h1 h2]; exact hj1, ?_⟩
+      unfold pr at hj2 ⊢; rw [hk, hlowfix j (hkb ▸ hj1)]; exact hj2
+  -- a position of bin `b` that is not bad stays so, and does not move
+  have hpersist : ∀ k, bin hmin (g t₁).st k = b → ∀ u, t₁ ≤ u → u ≤ t₃ → ¬ Bad hmin (g u).st k →
+      ∀ u', u ≤ u' → u' ≤ t₃ → ¬ Bad hmin (g u').st k ∧ (g u').st.1 k = (g u).st.1 k := by
+    intro k hkb u hu1 hu2 hnb u' huu hu'
+    induction u', huu using Nat.le_induction with
+    | base => exact ⟨hnb, rfl⟩
+    | succ v hv ih =>
+      obtain ⟨ihb, ihf⟩ := ih (by omega)
+      have hstep := hrun v (by omega)
+      rcases step_shape hs hstep with ⟨y', σ, hfr, -, hf⟩ | ⟨i, j, hmv⟩
+      · have hky : k ≠ y' := fun h => ihb (h ▸ hfr.1)
+        have hfix : (g (v + 1)).st.1 k = (g v).st.1 k := by rw [hf.2.2.2, fireV_of_ne _ hky]
+        refine ⟨fun hbad => ihb ((hbad_iff (v + 1) v (by omega) (by omega) (by omega) (by omega) k hfix hkb).1
+          hbad), hfix.trans ihf⟩
+      · exact absurd (hcalm v (by omega) (by omega)) (move_not_calm hs hmv)
+  have hb2 : bin hmin (g t₂).st y'' = bin hmin (g t₁).st y'' := hbin t₂ (by omega) (by omega) y''
+  have hb2y : bin hmin (g t₂).st y = b := hbin t₂ (by omega) (by omega) y
+  have hb3y : bin hmin (g t₃).st y = b := hbin t₃ (by omega) le_rfl y
+  rcases lt_trichotomy (bin hmin (g t₁).st y'') b with hlt | heq | hgt
+  · exact ((hfz t₂ (by omega) (by omega)).2.2 y'' (by rw [hb2]; exact hlt)).1 hy2.1
+  · -- the same bin
+    have hyBad2 : Bad hmin (g t₂).st y := by
+      by_contra hnb
+      exact (hpersist y rfl t₂ (by omega) (by omega) hnb t₃ (by omega) le_rfl).1 hy3.1
+    have hle1 : y'' ≤ y := hy2.2.2 y (by rw [hb2y, hb2, heq]) hyBad2
+    have hy''Bad1 : Bad hmin (g t₁).st y'' := by
+      by_contra hnb
+      exact (hpersist y'' heq t₁ le_rfl (by omega) hnb t₂ (by omega) (by omega)).1 hy2.1
+    have hle2 : y ≤ y'' := hy1.2.2 y'' heq hy''Bad1
+    exact hne (le_antisymm hle1 hle2)
+  · -- a higher bin
+    have hnb : ¬ Bad hmin (g t₂).st y := (hy2.2.1 y (by rw [hb2y, hb2]; exact hgt)).1
+    exact (hpersist y rfl t₂ (by omega) (by omega) hnb t₃ (by omega) le_rfl).1 hy3.1
+
+/-- A *fresh* selection for `y` at `t`: the PSD set does not belong to `y`. -/
+def FreshSel (hmin : ℝ) (g : ℕ → Cfg B φ) (t : ℕ) (y : Fin n) : Prop :=
+  FoldRoot hmin (g t).st y ∧ (g t).cur ≠ some y ∧ (Calm hmin g t → (g (t + 1)).cur = some y)
+
+/-- **Two fresh selections for the same root are separated by a bin change.** -/
+theorem fresh_sep {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {y : Fin n} {t t' : ℕ} (htt : t < t')
+    (ht'T : t' < T) (h1 : FreshSel hmin g t y) (h2 : FreshSel hmin g t' y) :
+    ∃ u, t ≤ u ∧ u < t' ∧ ¬ Calm hmin g u := by
+  classical
+  by_contra hno
+  push Not at hno
+  have hcur1 : (g (t + 1)).cur = some y := h1.2.2 (hno t le_rfl htt)
+  have hex : ∃ u, t + 1 ≤ u ∧ u ≤ t' ∧ (g u).cur ≠ some y := ⟨t', htt, le_rfl, h2.2.1⟩
+  let u0 := Nat.find hex
+  have hu0 : t + 1 ≤ u0 ∧ u0 ≤ t' ∧ (g u0).cur ≠ some y := Nat.find_spec hex
+  have hu0t : t + 1 < u0 := by
+    rcases eq_or_lt_of_le hu0.1 with h | h
+    · exact absurd (h ▸ hcur1) hu0.2.2
+    · exact h
+  have hprev : (g (u0 - 1)).cur = some y := by
+    by_contra hc
+    exact Nat.find_min hex (show u0 - 1 < u0 by omega) ⟨by omega, by omega, hc⟩
+  have hstep := hrun (u0 - 1) (by omega)
+  rw [show u0 - 1 + 1 = u0 by omega] at hstep
+  have hcalm : Calm hmin g (u0 - 1) := hno (u0 - 1) (by omega) (by omega)
+  have hcalm' : ∀ k, bin hmin (g u0).st k = bin hmin (g (u0 - 1)).st k := by
+    intro k; have := hcalm k; rwa [show u0 - 1 + 1 = u0 by omega] at this
+  -- the step `u0 - 1` is a selection for another root
+  rcases hstep with ⟨-, hb, hth, hst, -, -⟩ | ⟨hfr, -, hcur0, -, -, -, -, hctl⟩ |
+    ⟨hfr, -, -, hbin, hp, -, hst, hctl⟩ | ⟨-, -, hij, -, hp, hlt, hth, hst, -, -⟩
+  · exact absurd hcalm (move_not_calm hs (g := g) (t := u0 - 1)
+      (by rw [show u0 - 1 + 1 = u0 by omega]; exact blocked_move hs hb hth hst))
+  · rename_i y' σ
+    rw [hprev] at hcur0
+    cases hcur0
+    unfold macNext at hctl
+    rw [if_pos (hcalm' y)] at hctl
+    exact hu0.2.2 (Prod.mk.inj hctl).1
+  · rename_i y' σ
+    unfold selNext at hctl
+    rw [if_neg (not_not.mpr (hcalm' y'))] at hctl
+    have hcur' : (g u0).cur = some y' := by
+      by_cases hpsd : PSDsel hmin (g (u0 - 1)).st y'
+          (insert σ (if (g (u0 - 1)).cur = some y' then (g (u0 - 1)).I else ∅))
+      · rw [if_pos hpsd] at hctl; exact (Prod.mk.inj hctl).1
+      · rw [if_neg hpsd] at hctl; exact (Prod.mk.inj hctl).1
+    have hy' : y' ≠ y := fun h => hu0.2.2 (h ▸ hcur')
+    exact never_return hs hrun (t₁ := t) (t₂ := u0 - 1) (t₃ := t') (by omega) (by omega) ht'T.le
+      (fun u h1 h2 => hno u h1 h2) h1.1 hfr h2.1 hy'
+  · exact absurd hcalm (move_not_calm hs (g := g) (t := u0 - 1)
+      (by rw [show u0 - 1 + 1 = u0 by omega]; exact ⟨⟨hij, hp, hlt⟩, hth, hst⟩))
+
+end FoldOrder
+
 end QuiverMutation.Lin28
