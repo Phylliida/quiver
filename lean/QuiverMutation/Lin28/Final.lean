@@ -659,4 +659,113 @@ theorem window_amp {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {ℓ :
 
 end Windows
 
+/-! ### Helpers for one pair -/
+
+section PairHelpers
+
+lemma FK_nonneg (P : ℤ) : 0 ≤ FK P := by
+  unfold FK
+  apply Real.logb_nonneg one_lt_two
+  have : (1 : ℝ) ≤ defK P := by exact_mod_cast le_max_left 1 (2310 - P)
+  linarith
+
+lemma connData_congr {G G' : Matrix (Fin n) (Fin n) ℤ} {K : Finset (Fin n)} {istar : Fin n} {d : Fin n → ℕ}
+    {nb : Fin n → Fin n} (h : ∀ i ∈ K, ∀ j ∈ K, G i j = G' i j) (hc : ConnData G K istar d nb) :
+    ConnData G' K istar d nb := by
+  refine ⟨hc.d0, hc.dR, fun i hi hdi => ?_⟩
+  obtain ⟨h1, h2, h3, h4⟩ := hc.nbr i hi hdi
+  exact ⟨h1, h2, h3, h (nb i) h1 i hi ▸ h4⟩
+
+/-- A step that does not move the roots at `K`. -/
+def NoMove (g : ℕ → Cfg B φ) (K : Finset (Fin n)) (t : ℕ) : Prop := ∀ k ∈ K, (g (t + 1)).st.1 k = (g t).st.1 k
+
+lemma fixed_of_nomove {g : ℕ → Cfg B φ} {K : Finset (Fin n)} {u w : ℕ}
+    (h : ∀ t, u ≤ t → t < w → NoMove g K t) : ∀ t, u ≤ t → t ≤ w → ∀ k ∈ K, (g t).st.1 k = (g u).st.1 k := by
+  intro t h1 h2 k hk
+  induction t, h1 using Nat.le_induction with
+  | base => rfl
+  | succ t ht ih => rw [h t ht (by omega) k hk, ih (by omega)]
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+lemma nomove_of_fire {g : ℕ → Cfg B φ} {K : Finset (Fin n)} {ℓ τ : Fin n} {t : ℕ} (hℓK : ℓ ∉ K)
+    (hf : FireAt hmin g t ℓ τ) : NoMove g K t := fun k hk => by
+  have hkℓ : k ≠ ℓ := fun h => hℓK (h ▸ hk)
+  rw [hf.2.2.2.2.2, fireV_of_ne _ hkℓ]
+
+/-- `K` lies below `ℓ` at `t` if it does at a later `t'` and the roots at `K` do not move in between. -/
+lemma low_of_fixed {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {K : Finset (Fin n)} {ℓ : Fin n} {t t' : ℕ}
+    (htt : t ≤ t') (ht' : t' ≤ T) (hfix : ∀ k ∈ K, (g t').st.1 k = (g t).st.1 k)
+    (hlow : ∀ k ∈ K, bin hmin (g t').st k < bin hmin (g t').st ℓ) :
+    ∀ k ∈ K, bin hmin (g t).st k < bin hmin (g t).st ℓ := by
+  intro k hk
+  have h1 : bin hmin (g t).st k = bin hmin (g t').st k := by unfold bin; rw [hfix k hk]
+  rw [h1]
+  exact lt_of_lt_of_le (hlow k hk) (run_bin_anti hs hrun htt ht' ℓ)
+
+/-- **The causal-chain bound at the start of an episode** (log 28 §7). -/
+theorem episode_start_ratio {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {ℓ : Fin n} {K : Finset (Fin n)}
+    (hKne : K.Nonempty) {t₀ t₁ : ℕ} (h01 : t₀ ≤ t₁) (h1T : t₁ ≤ T)
+    (hcl : Clean hmin (g t₀).st (bin hmin (g t₀).st ℓ))
+    (hKlow : ∀ k ∈ K, bin hmin (g t₀).st k < bin hmin (g t₀).st ℓ)
+    (hch : ∃ t, t₀ ≤ t ∧ t < t₁ ∧ ∃ k ∈ K, (g (t + 1)).st.1 k ≠ (g t).st.1 k) :
+    Real.logb 2 (ev φ ((g t₁).st.1 ℓ) / K.sup' hKne fun k => ev φ ((g t₁).st.1 k)) ≤
+      n + 1 + heightPot (fun t => (g (min t T)).st.1) (ev φ) hmin t₀ -
+        heightPot (fun t => (g (min t T)).st.1) (ev φ) hmin t₁ := by
+  classical
+  set g' : ℕ → Fin n → Vec n := fun t => (g (min t T)).st.1 with hg'
+  have hg't : ∀ t, t ≤ T → g' t = (g t).st.1 := fun t ht => by simp only [hg', min_eq_left ht]
+  have hc : CausalHyp g' (ev φ) (fun a b => 0 < bil (cartan B) a b) t₀ t₁ := by
+    refine ⟨fun t _ _ k => ev_pos _ k, fun t h1 h2 k => ?_, fun t h1 h2 i hi => ?_⟩
+    · rw [hg't t (by omega), hg't (t + 1) (by omega)]; exact step_ht_le hs (hrun t (by omega)) k
+    · rw [hg't t (by omega), hg't (t + 1) (by omega)] at hi
+      rw [hg't t (by omega)]
+      exact step_partner hs (hrun t (by omega)) i hi
+  set S := low hmin (g t₀).st ℓ with hS
+  have hSob : ∀ a ∈ S, ∀ b ∈ S, a ≠ b → ¬ (0 < bil (cartan B) (g' t₀ a) (g' t₀ b)) := by
+    intro a ha b hb hab
+    rw [hg't t₀ (by omega)]; push Not
+    exact clean_obtuse hs _ hcl (mem_filter.1 ha).2 (mem_filter.1 hb).2 hab
+  set H := ev φ ((g t₀).st.1 ℓ) with hH
+  have hHpos : 0 < H := ev_pos _ ℓ
+  have hout : ∀ k ∉ S, H / 2 ≤ ev φ (g' t₀ k) := by
+    intro k hk
+    rw [hg't t₀ (by omega)]
+    have hb : bin hmin (g t₀).st ℓ ≤ bin hmin (g t₀).st k := by
+      by_contra hc'; push Not at hc'; exact hk (mem_filter.2 ⟨mem_univ _, hc'⟩)
+    exact (bin_ge_half hs _ hb).le
+  obtain ⟨t, ht0, ht1, i, hiK, hich⟩ := hch
+  have hiS : i ∈ S := mem_filter.2 ⟨mem_univ _, hKlow i hiK⟩
+  have hich' : ∃ t, t₀ ≤ t ∧ t < t₁ ∧ g' (t + 1) i ≠ g' t i :=
+    ⟨t, ht0, ht1, by rw [hg't t (by omega), hg't (t + 1) (by omega)]; exact hich⟩
+  have key := causal_chain_L' hc S hSob H hHpos hout i hiS hich' hmin hs.hm
+  rw [Fintype.card_fin, hg't t₁ h1T] at key
+  -- compare with the episode ratio
+  have hiPos : 0 < ev φ ((g t₁).st.1 i) := ev_pos _ i
+  have hsup : ev φ ((g t₁).st.1 i) ≤ K.sup' hKne fun k => ev φ ((g t₁).st.1 k) :=
+    le_sup' (fun k => ev φ ((g t₁).st.1 k)) hiK
+  have hℓle : ev φ ((g t₁).st.1 ℓ) ≤ H := run_ht_anti hs hrun h01 h1T ℓ
+  have hmono : ev φ ((g t₁).st.1 ℓ) / (K.sup' hKne fun k => ev φ ((g t₁).st.1 k)) ≤
+      H / ev φ ((g t₁).st.1 i) :=
+    div_le_div₀ hHpos.le hℓle hiPos hsup
+  have := Real.logb_le_logb_of_le one_lt_two (div_pos (ev_pos _ ℓ) (hiPos.trans_le hsup)) hmono
+  linarith
+
+/-- Every break of an episode contains a step that changes a bin. -/
+lemma break_noncalm {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {ℓ : Fin n} {K : Finset (Fin n)}
+    {r r' : ℕ} (hrr : r ≤ r') (hr'T : r' ≤ T) (hcl : Clean hmin (g r).st (bin hmin (g r).st ℓ))
+    (hKlow : ∀ k ∈ K, bin hmin (g r).st k < bin hmin (g r).st ℓ)
+    (hbrk : ∃ t, r ≤ t ∧ t < r' ∧ ∃ k ∈ K, (g (t + 1)).st.1 k ≠ (g t).st.1 k) :
+    ∃ t, r ≤ t ∧ t < r' ∧ ¬ Calm hmin g t := by
+  by_contra hno
+  push Not at hno
+  obtain ⟨t, h1, h2, k, hk, hne⟩ := hbrk
+  have hfz := frozen hs hrun hrr hr'T hcl hno
+  have e1 := (hfz (t + 1) (by omega) (by omega)).2.1 k (hKlow k hk)
+  have e2 := (hfz t h1 (by omega)).2.1 k (hKlow k hk)
+  exact hne (e1.trans e2.symm)
+
+end PairHelpers
+
 end QuiverMutation.Lin28
