@@ -1335,3 +1335,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Verified N5 (axioms, computable, CoAN itemized). RESULTS headline 6 (k=68/Z^44). Sent A_Comp agent: N5 rebound macro Z^28, run Z^39 + compRec → target Z^40.
 - A_CompN5 DONE (d7f858d0): mutationAcyclic_in_P_N5_sharp40 536016e15·Z^40, k=67. Verifying.
 - Verified N5 sharp40 (axioms). RESULTS headline 7 (k=67/Z^40). Note: Theorem X would also shrink entry cap (DW = n·BnC ~ 2^X̂) ⇒ bigger lever than estimated (≈Z^40 → ~Z^28, to be checked).
+- Checked Lean: DW = n·BnC is the height-floor denominator (hminU = ψ(wU)/DW), EW = n!·DW^n. So X̂ sets all bit sizes:
+  with X̂ ~ n²(s+log n): size EW Z⁷→Z⁴, NN Z¹¹→Z⁸, queries/macro Z⁹→Z⁶, query cost Z¹⁹→Z¹³ ⇒ total Z⁴⁰ → ~Z²⁸.
+  Earlier "only 3 powers" estimate was wrong. XBOUND v5 motivation updated (v5 copy in old/).

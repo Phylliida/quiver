@@ -33,6 +33,9 @@ descent that makes at most 3·10⁷·n⁵·(X̂+1) steps, where X̂ is any prove
 * The only proved bound so far is X̂ = 103(n+1)⁵(s+1). It comes from worst-case Liouville estimates and makes the
   procedure O(n¹⁰·s) steps.
 * Theorem X, together with log₂ρ ≤ n·(½log₂n + s) (§3.10), makes it O(n⁷·(s + log n)) steps.
+* X̂ also sets every bit size. The height floor is Σ_a|ψ(e_a)|/DW with DW = n·2^{X̂}, and the vector entries are capped by
+  EW = n!·DWⁿ, so query sizes, oracle precision and bisection lengths all scale with n·X̂. The current machine-checked
+  cost is about (n+s+3)⁴⁰, and with Theorem X it would drop to about (n+s+3)²⁸.
 * The target's shape matches the data: X ≈ ½·L·log₂ρ on families with a tail of length L, and X ≈ s + 2 on a family
   with constant ρ (§4, §5).
 
