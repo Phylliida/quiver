@@ -1329,3 +1329,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   (b) components: per-component wild cost has factor 4(2n_i+1) (n-only); Σ_i(2n_i+1) ≤ 3n ⇒ drop one Z: N4 Z⁴⁸ → Z⁴⁷,
       later N5 Z⁴⁴ → Z⁴³. → A_Rows agent (files A_Comp*), generic lemma.
 - Sent phase 3 (closed-form searches → decidePolyN5, Z^44) to A_Cache agent and components task (generic lemma, N4 Z^47) to A_Rows agent.
+- A_Comp DONE (933e81eb): mutationAcyclic_in_P_N4_sharp47 731316e15·Z^47, k=74; generic compRec/cost_compRec_le. Verifying.
+- Verified A_Comp (axioms standard). RESULTS headline update 5 (k=74/Z^47).

@@ -339,3 +339,4 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Blueprint (A7) inserted before "## 3. Status".
 - Root QuiverMutation built; lib glob fails only in untracked SmallCancel/Band/Faces.lean (another agent, not imported). check_axioms 5 OK (475/475). Staging only my lines and committing.
 - DONE (pending commit): A_Comp + A_CompN4; mutationAcyclic_in_P_N4_sharp47 731316e15 Z^47, mutationAcyclic_in_P_N4_pow74 Z^74.
+- Committed 933e81eb (A_Comp.lean, A_CompN4.lean, 2 imports, 11 axiom lines, blueprint (A7), this section). Stopping.

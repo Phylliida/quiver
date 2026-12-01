@@ -17,6 +17,17 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 5 (2026-12-01): cost (n+s+3)⁷⁴, or 7.32·10²⁰·(n+s+3)⁴⁷, in Lean
+
+**`lean/QuiverMutation/E2E/A_CompN4.lean`, standard axioms only, strict closure 324 modules.** The decider is the same
+`decidePolyN4`; only the bound is sharper:
+* `mutationAcyclic_in_P_N4_pow74`: cost ≤ (n+s+3)^74;
+* `mutationAcyclic_in_P_N4_sharp47`: cost ≤ 731316·10¹⁵·(n+s+3)^47.
+
+**Why one factor goes:** a component of size m costs ≤ (2m+1)·F + G, since the grid has 4(2m+1) choices. Summing over
+the components gives Σ(2m+1) ≤ 3n instead of n·(2n+1). The generic lemma `cost_compRec_le` (`E2E/A_Comp.lean`) is
+parametric in the per-component decider, together with `compRec_iff` for correctness.
+
 ## Headline update 4 (2026-12-01): cost (n+s+3)⁷⁵, or 4.88·10²⁰·(n+s+3)⁴⁸, in Lean
 
 **`lean/QuiverMutation/E2E/A_CacheFinal.lean`, standard axioms only, strict closure 322 modules.** For every skew B:
