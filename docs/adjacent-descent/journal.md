@@ -1239,3 +1239,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
   Note: lake build QuiverMutation glob fails only on untracked SmallCancel/Certificate.lean (another agent's, unimported).
 - USER asks: are linN_main assumptions safe? Auditing Setting, St, cartan, ∃-run vs ∀-run, hmin.
 - Added LinN/EveryRun.lean: linN_every_run (∀ runs), linN_every_run_init, setting_exists (Setting ⇐ skew + generic + finite inversion set, via tits). Std axioms, closure 154.
+
+## 2026-11-30 end-to-end LinN formalization
+- USER: formalize end-to-end statement (decision procedure with LinN strategy + budget + poly bound on X). Surveying decidePoly.
+- Spawned E2E agent ac312ac8: survey decidePoly (transport/chamber/caps/budget), blueprint E2E-LINN-BLUEPRINT.md with (B) step-level and (A) costed targets, then implement (B).
