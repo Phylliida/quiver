@@ -538,3 +538,25 @@ The escape lemma only needs weights ≥ 2; the minimum here is 12.
 - Missing piece: replace the CEP choice of H ⊆ R = ⟨cd, dc⟩ by an explicit small-cancellation certificate.
   F(c,d) ⋊ ⟨inversion⟩ ≅ C₂*C₂*C₂, exactly the setting of our window certificates, with the exchange symmetry σ as an
   extra outer C₂ to handle, as θ was handled in Theorem J. **Candidate next target.**
+
+## The five-norm problem (`improved-gadget-3.txt` lines 23977–24385), review 2026-12-01 (read in full)
+- **No infrastructure norm can be dropped.** S₅/S₄ countermodels for each of the three deletions.
+  **[num, mine: `five_norm_certificates_check.py`, exact, right-to-left composition]** All retained relations hold,
+  the deleted one fails, and [cd, ab] matches the claimed permutation.
+- **Quadratic-norm obstruction** [paper; free class-3 Lie algebra argument].
+  - Keep periodicity and add one norm compatible with 𝒜.
+  - If that norm's degree-2 component is nonzero, it can't force [D₀,[D₁,D₁]] = [D₁,[D₀,D₀]] = 1.
+  - Reason: the cyclic translates span W of dimension ≤ 3, and for dim W = 1, 2, 3 at least 4, 4, 2 cubic directions
+    survive, against only 3, 2, 1 available constraints.
+- **Cubic candidate** w = [c,[d,a]]. Its norm's leading term is −[a,[c,d]] by Jacobi, so it gives derived
+  centralization in every class-3 nilpotent model. **But it fails in the actual group:** with T = (1234),
+  G = (243), θ(w)w = 1 but [a,[c,d]] = (12)(34). **[num, mine: exact]**
+- **Improved two-helper platform.**
+  - Helpers G and G⁻¹ (instead of G, G²) give [a, cd] = [a, dc] = 1, hence [⟨a,b⟩, ⟨cd,dc⟩] = 1.
+  - η exchanges the two groups, so this gives exactly the involution-compatible infrastructure the single-norm encoding
+    needs.
+  - Not re-tested numerically by the prover.
+- **Why Ren's periodicity trick doesn't transfer:** norms have zero exponent sums, so T^n = (packed product) can't be
+  imposed directly.
+- The five-norm (34) and 31/27 targets remain open. 35 stays the conditional bound; our verified target is 60/68 via
+  the norm route.

@@ -49,6 +49,7 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | reflection-coordinate enabling | with all-even weights, two instructions can't each disable the other by zeroing a reflection coordinate (gcd parity) | [paper] |
 | derived-subgroup helpers (period 2t, t odd) | an 8-point permutation model satisfies every norm relation of every helper in [H_∞, H_∞] but not the cross-copy centralization | [paper] + **[num]** (`perm_certificates_check.py`) |
 | norm relations never force exact commutation | compatible norm relators lift trivially to central extensions of the packing product | [paper] |
+| quadratic norms (five-norm problem) | with periodicity kept, one compatible norm with nonzero degree-2 component can't force raw derived centralization (class-3 Lie dimension count); a cubic norm succeeds in class 3 but fails in the actual group | [paper] + **[num]** (`five_norm_certificates_check.py`) |
 | variable multiplication | no fixed finite set of mutation words multiplies two unbounded registers under an affine encoding (Lipschitz) | [paper] |
 
 ## 4. Restoring-group resource laws

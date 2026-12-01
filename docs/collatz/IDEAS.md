@@ -349,3 +349,21 @@ Controller compression continued: 2,824 → 2,273 → 2,053 → 1,889 → 1,758 
   extraction. Stage C: scheduled instructions recovered.
 - Both 1,598-vertex endpoints were instantiated, with a 720/720 augmented rank certificate. The full certificate was
   not replayed densely, and global soundness is still an unaudited paper argument.
+
+## Eighteenth batch (`collatz quiver.txt` lines 19543–19988), coordinator review 2026-12-01 (read in full)
+**First complete multi-instruction quiver computer** [paper + the prover's checks]: a two-stack eraser with 12 rules
+and 5 states.
+- **Size and structure.** 21,341 vertices, all mutable, with explicit factored entries (a dense matrix would have
+  4.5·10⁸ entries).
+- **Controller.** 615 blocks and 5,033 phase states. Legality functions from sparse interpolation: 222,598 → 12,597
+  character incidences, 3.1M phase/gate checks.
+- **Global factored routing** R_ij = −2(V_iZ_jᵀ + Z_iV_jᵀ − Z_iWZ_jᵀ).
+- **Matching-sign kernel certificate** (nice, elementary): match auxiliary coordinates across blocks and flip the
+  matching edges.
+  - With one weighted block-sum marker per block, the kernel equation reduces to −2H·D_h·J·D_h·x + Rx = 0.
+  - The max-coordinate argument then forces x = 0 once H > N_aux·R_max.
+  - This needs 1,105 marker rows instead of about 10⁴, with no dense rank computation.
+- **Certificate.** 458,296 mutations for the input (q₀, 10, 01), replayed by the prover in factored form.
+  4,048 elementary mutations checked on 800 restrictions. Nonaccepting inputs are correctly separated.
+- A consolidated soundness checklist for this explicit machine. Still paper-level; no formal proof.
+- **Next (the prover's):** a stack-equality machine B(u,v) ~ B* ⟺ u = v, then a direct binary Collatz program.

@@ -116,6 +116,9 @@ Done in Lean:
     and a rank-6 correction lattice. One push is now **1,598** vertices and 12k mutations, with both endpoints
     instantiated. There is also a shared 12-rule machine (an eraser) on one 122-block arithmetic network, and an
     explicit extraction-audit checklist.
+  - **Batch 18:** the first complete multi-instruction quiver computer, a 12-rule eraser on **21,341 vertices** with
+    explicit entries and a 458k-mutation accepting certificate that separates nonaccepting inputs. Kernel pinning is
+    certified by a matching argument. Next (the prover's): a stack-equality machine, then direct binary Collatz.
 
 ## Not progress on Collatz itself
 

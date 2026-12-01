@@ -293,3 +293,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: norm route: SC2 layer needs Even m (mod-2 injectivity of E). m = r+6 odd for Collatz/KLR -> pad one trivial-norm normal (e.g. palindrome TGT): targets 60 / 68 (Ren 44). Approved (a).
 - 2026-12-01: SC agent: corridor layer done (pinch_linear, 10 files). Verifying.
 - 2026-12-01: corridor layer VERIFIED (pinch_linear etc.; std axioms). Committing.
+- 2026-12-01: user: more logs. Checking sizes.
+- 2026-12-01: read ig3 23977–24385 (quadratic-norm obstruction, cubic candidate fails, helpers G,G^-1) + Collatz 19543–19988 (21,341-vertex 12-rule machine, matching-sign kernel certificate). Checking perm certificates.
+- 2026-12-01: batch recorded; certificates exact. Committing.
