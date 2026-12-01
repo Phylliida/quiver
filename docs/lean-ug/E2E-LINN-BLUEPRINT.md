@@ -263,6 +263,64 @@ The rest of the computable step (PD test, `compOf`, `GoodN`, within search, `jum
        (`RP_capW_le : RP ≤ Z¹⁰⁵`, i.e. `cCert' ≤ 37 Z¹¹⁰`). A sharp bit-size bound for `capW` (instead of the
        `2^(Z^14)` style of `DecideWildPoly.capW_le`) would bring `k` to about 100.
 
+### (A3) cost audit — owned by helper "A_Sharp" (files `E2E/A_Sharp.lean`, `E2E/A_SharpC.lean`)
+
+Updated 2026-11-30. The code of `decidePolyN` is unchanged; only its cost bounds are sharpened. `Z = n + s + 3`, `n ≥ 3`
+(so `Z ≥ 6`), `s = size (maxAbs B')`, `N = n + 1`, `S = size β + 1 ≤ s + 2`. Both files build, use only standard
+axioms (34 lines in `Tests/Axioms5.lean`; `check_axioms 5` OK) and pass the strict closure check (303 modules). A pure
+power `c·Z^k ≤ Z^{k + ⌈log₆ c⌉}` (because `Z ≥ 6`), so at small `Z` the constants matter as much as the exponents.
+
+| term | where the exponent comes from | before | sharp (proved) |
+|---|---|---|---|
+| entry cap `size EW` | Cramer: `EW = n!·DW^n`, so `size ≈ n·size BnC` with `size BnC ≤ 103 N⁵S` (from `KgInvN`) | `104 Z⁷` | `6 Z⁷` (`PH.ewC`, AM-GM `N⁶S ≤ 6⁶/7⁷ Z⁷`). Exponent 7 is honest without new math |
+| query size `σ_V = size VN` | `9·size EW + 4·XW`: pairings are cubic (`E1 = E + n²aE³`; affine jump `Vq = (n+2)²a·EsB³`) | `1030 Z⁷` | `61 Z⁷` (`PH.sVNC`) |
+| bisection steps `k` per query | `(m+1)·log X` with `m = qn−1 ≈ 2n²` (Liouville degree of `t = ρ^{1/(2n+1)}`), `log X ≈ 2σ_V` (quad bound) | `4125 Z⁹` | `249 Z⁹` |
+| oracle charge `Co = CoN` | `(k+1)(d+2)²(q(d+1)b)²` with `b ≈ k`: k Taylor shifts at `q(d+1)b` bits, quadratic multiplication, so `≈ 4n⁶k³ ≈ 256 n¹²σ_V³` | `289·10⁹ Z³³` | `64011000 Z³³` (`PH.CoNC`). Exponent 33 honest |
+| queries per macro-step | affine jump: `d` components × (`nbPS ≤ 62·Σbits` bisection steps × `d+1` queries + `(d+1)³` T-tests × `d`); within: `(n²+n+2)·divFuel` | (hidden: `Co ≤ Z⁴⁸` used) | `coefCF ≤ 1303 Z⁹`, `coefJ ≤ 7 Z⁹`, so `≤ 1310 Z⁹` (`PH.cJumpCoC`) |
+| affine jump `CFPS` | affine in `Co`: `CFPS = CFPS₀ + coefCF·Co` (`CFPS_affine`); `CFPS₀ ≤ Z³³` | `7 Z⁶³` (`CFPS_le'`, `Co ≤ Z⁴⁸`) | `1303 Z⁹ Co + Z³³` (`CFPS_sharpC`) |
+| **one macro-step** `cJumpS` | `Z⁹` queries × `Z³³` | `9 Z⁶³` (`PH.cJump`) | **`8386·10⁷ Z⁴²`** (`PH.cJumpC`, `cost_jumpC_sharpC`) |
+| counted budget `NN + 2` | `3·10⁷ n⁵ log(n BnC)`, `log BnC ≈ n⁵s` | `4·10⁹ Z¹¹` | `140197561 Z¹¹` (`NN_le_C`, AM-GM `N¹⁰(s+2)`) |
+| **one descent run** `cRunD` | `NN × cJumpS` | `Z⁸⁸` (inside `PH.cRun`) | **`11757·10¹⁵ Z⁵³ ≤ Z⁷⁸`** (`PH.cRunDC`) |
+| wild branch, descent part | grid `≤ 9Z³` × run, plus SELECT and seed | `Z¹¹⁷` with the certificate | **`10583·10¹⁶ Z⁵⁶ + 9Z³·Cc ≤ Z⁸² + 9Z³·Cc`** (`cost_decidePWG_powC`) |
+
+Declarations. In `E2E/A_Sharp.lean` (constants of `A_DecidePoly`):
+* `CFPS_affine` :43, `CFPS_sharp` :180, `cJumpS_eq` :203, `PH.cJumpCo` :331 (`20758 Z⁹ Co + 6 Z⁴²`);
+* `PH.cJumpSharp` :343 (`6·10¹⁵ Z⁴²`), `cost_jumpC_sharp` :358;
+* `cRunD` :378, `cRunN_eq` :381 (`cRunN = cRunD + cCert'`), `PH.cRunD_le` :385 (`241·10²³ Z⁵³`);
+* the run with the certificate as a parameter: `runOneG` :425, `certN` :432, `runOneN_eq` :435 (`rfl`),
+  `cost_runOneG_le` :439 (`≤ cRunD + Cc`), `cost_runOneG_sharp` :477, `cost_runOneN_sharp` :488;
+* the wild branch with a certificate family: `runSeedG` :499, `decidePWG` :508, `decidePWN'_eq` :511 (`rfl`),
+  `cSeedG` :514, `cost_decidePWG_le` :538, `cost_decidePWG_sharp` :612 (`217·10²⁴ Z⁵⁶ + 9Z³Cc`), `cost_decidePWG_pow` :639
+  (`Z⁹⁰ + 9Z³Cc`).
+
+In `E2E/A_SharpC.lean` (AM-GM constants):
+* `amgm5` :35, `amgm6` :46, `amgm10` :57: `k^k(a+b)^{k+1} − (k+1)^{k+1}a^k b = (a−kb)²·G` with `G` of positive coefficients;
+* `PH.bsC` :82, `PH.ewC` :110, `PH.sVNC` :140, `PH.CoNC` :198;
+* `CFPS_sharpC` :309, `PH.cJumpCoC` :367, `PH.cJumpC` :378, `cost_jumpC_sharpC` :389, `NN_le_C` :409, `PH.cRunDC` :419;
+* `cost_runOneG_sharpC` :449 (`11757·10¹⁵ Z⁵³ + Cc`), `cost_runOneG_powC` :460 (`Z⁷⁸ + Cc`), `PH.cSeedGC` :475;
+* `cost_decidePWG_sharpC` :535, `cost_decidePWG_powC` :562.
+
+To use with the replaced certificate stage (A_Two): define the new wild branch as `decidePWG certF` (or prove it
+equal by `rfl`). Then `cost_decidePWG_powC` gives `≤ Z⁸² + 9Z³·Cc`, where `Cc` bounds the new certificate on frames
+with entries `≤ betaW B'`.
+
+Slack that remains, and what it would take to remove it (not implemented):
+* **Cache the root approximation.** The oracle repeats the `k ≈ 249 Z⁹` bisection steps for `t` on every query;
+  bisection is the `(k+1)(d+2)²(q(d+1)b)²` term. If `t` were approximated once per run at the precision needed for
+  the largest query (`ℓ ≤ ellW`, `λ ≤ 3gW(VN)²`), with the full `signOf` kept as a fallback for queries outside
+  `Small VN` so the oracle stays exact everywhere, a query would cost only the evaluation `(ℓ+1)²(ℓb)² ≈ Z²⁶`. That
+  gives macro-step `Z³⁵` and run `Z⁴⁶` (about `6⁸` less at `Z = 6`). It needs a new `RawO`, its exactness proof
+  (a variant of `signOf_spec`), and new copies of the runner, completeness and cost chain (≈ 700 lines). Not cheap.
+* **Separate costs for linear and quadratic queries.** `CoV` charges every query at the quadratic norm `3gW²`.
+  Linear queries (all affine-jump and bin queries) need half the bits, which is `Co/8`. This changes constants only
+  and needs a two-charge version of `cost_jumpC_leS`.
+* **`nbBnd` in place of `nbPS`.** The bisection length is really `≈ 4·size E1 + 5X`, while `nbPS = 62·Σbits` is
+  about 17× larger. Using it saves about `6^1.6` in the constant.
+* **Entry cap.** `σ_V ≈ 9·size EW` because intermediate vectors are bounded syntactically (cubic growth). Showing
+  they are run states would give `≈ size EW` (constant only). An entry cap of `poly(n)·DW` instead of Cramer's
+  `n!·DW^n` would lower every `Z⁷` to `Z⁶`, but that needs new mathematics.
+* `NN` (`3·10⁷ n⁵ log`) and `size BnC ≈ 103 N⁵S` are fixed by the descent theory and by `Caps`.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)
