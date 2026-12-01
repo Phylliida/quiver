@@ -1250,3 +1250,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED (B): yesN_iff (IsSkew B → YesN ↔ MutationAcyclic), every_run_of_yes, wild_every_run; std axioms; no sorry;
   closure strict 288. YesN non-circular: components → n=0 ∨ decideUnitC ∨ ∃σ∈candidates ∃ch∈choices, halted GRun from
   ginit(startU ψ) with ≤ NN = 4e9 (n+1)^10 (s+2) counted steps and certStageC passing.
+- USER: prove n^5 X next too. Plan: (1) end-to-end with budget 3e7 n^5 (X+1), X = log2(H0/hminU) explicit (from Wild.lean internals); (2) better X bound (research/prover; data suggests X = O(s)).
+- X_true experiments: random deep mutations n=3..8 (6.8k runs): X/s ≤ 1.69 (mean 0.7), no n growth. U_k: X ≈ s+2.
+  Path seeds n=6..12: max X/s 1.17→2.23 (mild n growth) ⇒ truth ≈ O(s+n) maybe O(ns). Proven: X ≤ log2(n·BnC) ≤ 103(n+1)^5(s+1).
+- Wrote PROVER-PROMPT-XBOUND.md: Theorem X: some grid ψ at σ∈O⁺ admissible with X(U,ψ) ≤ C·n·(s+1) (X intrinsic to (U,ψ));
+  would make E2E budget O(n^6 s) (from n^10 s). Data table; barriers (Liouville, normalization, walls, paths, frames).
