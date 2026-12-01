@@ -50,3 +50,4 @@
   resets of a pair in time order (a m < b m ≤ a(m+1)), break predicate brk (K changed between m and m+1);
   peel off the first episode by strong induction; gives N ≤ 20(E + B) + 7200(21B + Σ_starts ρ + Σ inc).
   Then `pair_final` with causal-chain telescoping over episode starts.
+- Count.lean: pair_total, single_episode, phase_or_gap, pair_final build. Committing. Next: Strategy phase invariant + pattern selection (connected witness, distance fn).

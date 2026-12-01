@@ -347,4 +347,294 @@ theorem macro_bound {n : ℕ} (hn : 1 ≤ n) {X Nr Nm E0 : ℝ} (hX : 0 ≤ X)
   have hn17 : (0 : ℝ) ≤ (n : ℝ) ^ 17 * (X + 1) := by positivity
   nlinarith
 
+/-! ### §8: all resets of one pair, episode by episode -/
+
+section Pair
+
+open Classical
+
+/-- Episode starts among `Ntot` resets: the first reset, and every reset right after a break. -/
+noncomputable def starts (Ntot : ℕ) (brk : ℕ → Prop) : Finset ℕ :=
+  (range Ntot).filter fun m => m = 0 ∨ brk (m - 1)
+
+/-- Every time of the span `[a 0, b (N−1))` lies in a phase `[a m, b m)` or in a gap `[b m, a (m+1))`. -/
+lemma phase_or_gap {N : ℕ} {a b : ℕ → ℕ} (hN : 0 < N) {t : ℕ} (h0 : a 0 ≤ t)
+    (h1 : t < b (N - 1)) :
+    ∃ m < N, (a m ≤ t ∧ t < b m) ∨ (m + 1 < N ∧ b m ≤ t ∧ t < a (m + 1)) := by
+  let m := Nat.findGreatest (fun m => a m ≤ t) (N - 1)
+  have hm : a m ≤ t := Nat.findGreatest_spec (P := fun m => a m ≤ t) (Nat.zero_le _) h0
+  have hmN : m ≤ N - 1 := Nat.findGreatest_le _
+  refine ⟨m, by omega, ?_⟩
+  by_cases ht : t < b m
+  · exact Or.inl ⟨hm, ht⟩
+  · push Not at ht
+    right
+    have hm1 : m + 1 < N := by
+      by_contra hc
+      have : m = N - 1 := by omega
+      rw [this] at ht; omega
+    refine ⟨hm1, ht, ?_⟩
+    by_contra hc; push Not at hc
+    have := Nat.le_findGreatest (P := fun m => a m ≤ t) (show m + 1 ≤ N - 1 by omega) hc
+    omega
+
+/-- One episode (no break): `N ≤ 20(E + 1) + 7200(21 + ρ₀ + I)`. -/
+lemma single_episode {r : ℕ} (hr1 : 1 ≤ r) (hr10 : r ≤ 10) {F inc : ℕ → ℝ} {Ex : Finset ℕ}
+    (hinc : ∀ t, 0 ≤ inc t) {N : ℕ} {a b : ℕ → ℕ} {ρ : ℕ → ℝ} {brk : ℕ → Prop}
+    (hab : ∀ m < N, a m < b m) (hba : ∀ m, m + 1 < N → b m ≤ a (m + 1))
+    (hcontr : ∀ m < N, F (b m) + 1 / 7200 ≤ F (a m))
+    (hph : ∀ m < N, ∀ t, a m ≤ t → t < b m → F (t + 1) ≤ F t + inc t)
+    (hgap : ∀ m, m + 1 < N → ¬ brk m → ∀ t, b m ≤ t → t < a (m + 1) → F (t + 1) ≤ F t + inc t)
+    (hF0 : ∀ m < N, 0 ≤ F (b m))
+    (hamp : ∀ m₀, m₀ + 2 * r - 1 ≤ N → (∀ m, m₀ ≤ m → m < m₀ + 2 * r - 2 → ¬ brk m) →
+      ¬ Dirty r a b Ex m₀ → F (b (m₀ + r - 1)) ≤ 21 + ρ m₀)
+    (hρm : ∀ m, m + 1 < N → ¬ brk m → ρ (m + 1) ≤ ρ m) (hρ0 : ∀ m < N, 0 ≤ ρ m)
+    (hnb : ∀ m, m + 1 < N → ¬ brk m) (hN : 0 < N) :
+    (N : ℝ) ≤ 20 * ((Ex.filter (· ∈ Ico (a 0) (b (N - 1)))).card + 1) +
+      7200 * (21 + ρ 0 + ∑ t ∈ Ico (a 0) (b (N - 1)), inc t) := by
+  have hI0 : 0 ≤ ∑ t ∈ Ico (a 0) (b (N - 1)), inc t := sum_nonneg fun t _ => hinc t
+  have hρanti : ∀ m < N, ρ m ≤ ρ 0 := by
+    intro m hm
+    induction m with
+    | zero => exact le_rfl
+    | succ m ih => exact (hρm m hm (hnb m hm)).trans (ih (by omega))
+  have hbmono : ∀ m < N, b m ≤ b (N - 1) := by
+    intro m hm
+    rcases Nat.lt_or_ge m (N - 1) with h | h
+    · have := a_mono hab hba (m + 1) (N - 1) (by omega) (by omega)
+      have := hba m (by omega); have := hab (N - 1) (by omega); omega
+    · rw [show m = N - 1 by omega]
+  have hM : 0 ≤ 21 + ρ 0 := by linarith [hρ0 0 hN]
+  refine episode_reset_bound' (Ex := Ex.filter (· ∈ Ico (a 0) (b (N - 1)))) hr1 hr10 hM hI0 hab hba hcontr
+    ?_ hinc le_rfl hF0 ?_
+  · intro t h0 h1
+    obtain ⟨m, hm, h | ⟨hm1, h2, h3⟩⟩ := phase_or_gap hN h0 h1
+    · exact hph m hm t h.1 h.2
+    · exact hgap m hm1 (hnb m hm1) t h2 h3
+  · intro m₀ hm₀ hcl
+    have hcl' : ¬ Dirty r a b Ex m₀ := by
+      rintro ⟨t, htE, h1, h2⟩
+      apply hcl
+      refine ⟨t, mem_filter.2 ⟨htE, mem_Ico.2 ⟨?_, ?_⟩⟩, h1, h2⟩
+      · exact (a_mono hab hba 0 m₀ (Nat.zero_le _) (by omega)).trans h1
+      · exact lt_of_lt_of_le h2 (hbmono _ (by omega))
+    have := hamp m₀ hm₀ (fun m _ h2 => hnb m (by omega)) hcl'
+    linarith [hρanti m₀ (by omega)]
+
+/-- **All resets of one pair** (log 28 §8 summed over episodes):
+`N ≤ 20(E + B) + 7200(21B + Σ_{episode starts} ρ + Σ inc)`, where `B` is the number of episodes. -/
+theorem pair_total {r : ℕ} (hr1 : 1 ≤ r) (hr10 : r ≤ 10) (F inc : ℕ → ℝ) (Ex : Finset ℕ)
+    (hinc : ∀ t, 0 ≤ inc t) :
+    ∀ (Ntot : ℕ) (a b : ℕ → ℕ) (ρ : ℕ → ℝ) (brk : ℕ → Prop),
+      (∀ m < Ntot, a m < b m) → (∀ m, m + 1 < Ntot → b m ≤ a (m + 1)) →
+      (∀ m < Ntot, F (b m) + 1 / 7200 ≤ F (a m)) →
+      (∀ m < Ntot, ∀ t, a m ≤ t → t < b m → F (t + 1) ≤ F t + inc t) →
+      (∀ m, m + 1 < Ntot → ¬ brk m → ∀ t, b m ≤ t → t < a (m + 1) → F (t + 1) ≤ F t + inc t) →
+      (∀ m < Ntot, 0 ≤ F (b m)) →
+      (∀ m₀, m₀ + 2 * r - 1 ≤ Ntot → (∀ m, m₀ ≤ m → m < m₀ + 2 * r - 2 → ¬ brk m) →
+        ¬ Dirty r a b Ex m₀ → F (b (m₀ + r - 1)) ≤ 21 + ρ m₀) →
+      (∀ m, m + 1 < Ntot → ¬ brk m → ρ (m + 1) ≤ ρ m) →
+      (∀ m < Ntot, 0 ≤ ρ m) →
+      (Ntot : ℝ) ≤ 20 * ((Ex.filter (· ∈ Ico (a 0) (b (Ntot - 1)))).card + (starts Ntot brk).card) +
+        7200 * (21 * (starts Ntot brk).card + ∑ m ∈ starts Ntot brk, ρ m +
+          ∑ t ∈ Ico (a 0) (b (Ntot - 1)), inc t) := by
+  intro Ntot
+  induction Ntot using Nat.strong_induction_on with
+  | _ Ntot ih =>
+  intro a b ρ brk hab hba hcontr hph hgap hF0 hamp hρm hρ0
+  have hI0 : ∀ u v : ℕ, 0 ≤ ∑ t ∈ Ico u v, inc t := fun u v => sum_nonneg fun t _ => hinc t
+  rcases Nat.eq_zero_or_pos Ntot with rfl | hN
+  · have h1 := hI0 (a 0) (b (0 - 1))
+    have h2 : starts 0 brk = ∅ := by simp [starts]
+    rw [h2]
+    simp only [card_empty, sum_empty, Nat.cast_zero]
+    have h3 : (0 : ℝ) ≤ (Ex.filter (· ∈ Ico (a 0) (b (0 - 1)))).card := Nat.cast_nonneg _
+    linarith
+  by_cases hbrk : ∃ m, m + 1 < Ntot ∧ brk m
+  · -- peel off the first episode `[0, k0]`
+    let k0 := Nat.find hbrk
+    have hk0 : k0 + 1 < Ntot ∧ brk k0 := Nat.find_spec hbrk
+    have hk0min : ∀ m < k0, ¬ brk m := fun m hm h => Nat.find_min hbrk hm ⟨by omega, h⟩
+    set k := k0 + 1 with hk
+    -- the first episode
+    have h1 := single_episode (N := k) (a := a) (b := b) (ρ := ρ) (brk := brk) (Ex := Ex) hr1 hr10 hinc
+      (fun m hm => hab m (by omega)) (fun m hm => hba m (by omega)) (fun m hm => hcontr m (by omega))
+      (fun m hm => hph m (by omega)) (fun m hm hb => hgap m (by omega) hb) (fun m hm => hF0 m (by omega))
+      (fun m₀ hm₀ hnb hcl => hamp m₀ (by omega) hnb hcl) (fun m hm hb => hρm m (by omega) hb)
+      (fun m hm => hρ0 m (by omega)) (fun m hm => hk0min m (by omega)) (by omega)
+    -- the rest, shifted by `k`
+    have h2 := ih (Ntot - k) (by omega) (fun m => a (m + k)) (fun m => b (m + k)) (fun m => ρ (m + k))
+      (fun m => brk (m + k)) (fun m hm => hab _ (by omega))
+      (fun m hm => by have := hba (m + k) (by omega); rwa [show m + k + 1 = m + 1 + k by ring] at this)
+      (fun m hm => hcontr _ (by omega)) (fun m hm => hph _ (by omega))
+      (fun m hm hb t ht1 ht2 => hgap (m + k) (by omega) hb t ht1 (by rwa [show m + k + 1 = m + 1 + k by ring]))
+      (fun m hm => hF0 _ (by omega))
+      (fun m₀ hm₀ hnb hcl => by
+        have := hamp (m₀ + k) (by omega) (fun m h1 h2 => by
+          have := hnb (m - k) (by omega) (by omega)
+          simp only [Nat.sub_add_cancel (show k ≤ m by omega)] at this; exact this)
+          (by
+            rintro ⟨t, htE, h1, h2⟩
+            exact hcl ⟨t, htE, h1, by
+              show t < b (m₀ + 2 * r - 2 + k)
+              rwa [show m₀ + 2 * r - 2 + k = m₀ + k + 2 * r - 2 by omega]⟩)
+        rwa [show m₀ + k + r - 1 = m₀ + r - 1 + k by omega] at this)
+      (fun m hm hb => by have := hρm (m + k) (by omega) hb; rwa [show m + k + 1 = m + 1 + k by ring] at this)
+      (fun m hm => hρ0 _ (by omega))
+    simp only [show Ntot - k - 1 + k = Ntot - 1 by omega, zero_add] at h2
+    -- the episode starts
+    have hstarts : starts Ntot brk =
+        insert 0 ((starts (Ntot - k) fun m => brk (m + k)).map ⟨(· + k), add_left_injective k⟩) := by
+      ext m
+      simp only [starts, mem_insert, mem_map, mem_filter, mem_range, Function.Embedding.coeFn_mk]
+      constructor
+      · rintro ⟨hm, h0 | hb⟩
+        · exact Or.inl h0
+        · by_cases hm0 : m = 0
+          · exact Or.inl hm0
+          right
+          have hmk : k ≤ m := by
+            by_contra hc; push Not at hc
+            exact hk0min (m - 1) (by omega) hb
+          refine ⟨m - k, ⟨by omega, ?_⟩, by omega⟩
+          by_cases hmk' : m = k
+          · left; omega
+          · right; rwa [show m - k - 1 + k = m - 1 by omega]
+      · rintro (rfl | ⟨m', ⟨hm', h0 | hb⟩, rfl⟩)
+        · exact ⟨hN, Or.inl rfl⟩
+        · refine ⟨by omega, Or.inr ?_⟩
+          rw [h0, zero_add, show k - 1 = k0 by omega]; exact hk0.2
+        · refine ⟨by omega, Or.inr ?_⟩
+          by_cases hm'0 : m' = 0
+          · rw [hm'0, zero_add, show k - 1 = k0 by omega]; exact hk0.2
+          · rwa [show m' + k - 1 = m' - 1 + k by omega]
+    have h0notin : (0 : ℕ) ∉ (starts (Ntot - k) fun m => brk (m + k)).map ⟨(· + k), add_left_injective k⟩ := by
+      simp only [mem_map, Function.Embedding.coeFn_mk, not_exists, not_and]
+      intro x _ hx; omega
+    rw [hstarts, card_insert_of_notMem h0notin, sum_insert h0notin, card_map, sum_map]
+    simp only [Function.Embedding.coeFn_mk]
+    -- the spans are disjoint
+    have hspan_sub1 : Ico (a 0) (b (k - 1)) ⊆ Ico (a 0) (b (Ntot - 1)) := by
+      apply Ico_subset_Ico le_rfl
+      have := a_mono hab hba k (Ntot - 1) (by omega) (by omega)
+      have := hba (k - 1) (by omega); have := hab (Ntot - 1) (by omega)
+      rw [show k - 1 + 1 = k by omega] at *; omega
+    have hspan_sub2 : Ico (a k) (b (Ntot - 1)) ⊆ Ico (a 0) (b (Ntot - 1)) :=
+      Ico_subset_Ico (a_mono hab hba 0 k (Nat.zero_le _) (by omega)) le_rfl
+    have hdisj : Disjoint (Ico (a 0) (b (k - 1))) (Ico (a k) (b (Ntot - 1))) := by
+      rw [disjoint_left]
+      intro t h1 h2
+      have := hba (k - 1) (by omega)
+      rw [show k - 1 + 1 = k by omega] at this
+      simp only [mem_Ico] at h1 h2; omega
+    have hsumI : ∑ t ∈ Ico (a 0) (b (k - 1)), inc t + ∑ t ∈ Ico (a k) (b (Ntot - 1)), inc t ≤
+        ∑ t ∈ Ico (a 0) (b (Ntot - 1)), inc t := by
+      rw [← sum_union hdisj]
+      exact sum_le_sum_of_subset_of_nonneg (union_subset hspan_sub1 hspan_sub2) fun t _ _ => hinc t
+    have hcardE : (Ex.filter (· ∈ Ico (a 0) (b (k - 1)))).card + (Ex.filter (· ∈ Ico (a k) (b (Ntot - 1)))).card ≤
+        (Ex.filter (· ∈ Ico (a 0) (b (Ntot - 1)))).card := by
+      rw [← card_union_of_disjoint]
+      · apply card_le_card
+        intro t ht
+        rcases mem_union.1 ht with h | h
+        · exact mem_filter.2 ⟨(mem_filter.1 h).1, hspan_sub1 (mem_filter.1 h).2⟩
+        · exact mem_filter.2 ⟨(mem_filter.1 h).1, hspan_sub2 (mem_filter.1 h).2⟩
+      · rw [disjoint_left]
+        intro t h1 h2
+        exact disjoint_left.1 hdisj (mem_filter.1 h1).2 (mem_filter.1 h2).2
+    have hcardE' : ((Ex.filter (· ∈ Ico (a 0) (b (k - 1)))).card : ℝ) +
+        (Ex.filter (· ∈ Ico (a k) (b (Ntot - 1)))).card ≤ (Ex.filter (· ∈ Ico (a 0) (b (Ntot - 1)))).card := by
+      exact_mod_cast hcardE
+    have hNk : (Ntot : ℝ) = (k : ℝ) + ((Ntot - k : ℕ) : ℝ) := by
+      rw [Nat.cast_sub (by omega)]; ring
+    rw [hNk]
+    push_cast
+    nlinarith [h1, h2, hsumI, hcardE']
+  · -- a single episode
+    push Not at hbrk
+    have h1 := single_episode hr1 hr10 hinc hab hba hcontr hph hgap hF0 hamp hρm hρ0
+      (fun m hm => hbrk m hm) hN
+    have hst : starts Ntot brk = {0} := by
+      ext m
+      simp only [starts, mem_filter, mem_range, mem_singleton]
+      constructor
+      · rintro ⟨hm, h0 | hb⟩
+        · exact h0
+        · by_contra hm0
+          exact hbrk (m - 1) (by omega) hb
+      · rintro rfl; exact ⟨hN, Or.inl rfl⟩
+    rw [hst, card_singleton, sum_singleton]
+    push_cast
+    linarith
+
+/-- **The reset count of one pair** (log 28 §8): with the episode-ratio inputs (causal chain at every episode
+start), `B ≤ nX + 1`, `E ≤ nX + 1` and `Σ inc ≤ 12E + C`, `C ≤ X`, the pair has at most `10⁶(n+1)²(X+1)`
+resets. -/
+theorem pair_final {Ntot : ℕ} {a b : ℕ → ℕ} {ρ : ℕ → ℝ} {brk : ℕ → Prop} {E I : ℝ} {L : ℕ → ℝ} {n X C : ℝ}
+    (hn : 1 ≤ n) (hX : 0 ≤ X) (hab : ∀ m < Ntot, a m < b m) (hba : ∀ m, m + 1 < Ntot → b m ≤ a (m + 1))
+    (hmain : (Ntot : ℝ) ≤ 20 * (E + (starts Ntot brk).card) +
+        7200 * (21 * (starts Ntot brk).card + ∑ m ∈ starts Ntot brk, ρ m + I))
+    (hρ0 : 0 < Ntot → ρ 0 ≤ X)
+    (hρ : ∀ m, 0 < m → m < Ntot → brk (m - 1) → ρ m ≤ n + 1 + L (b (m - 1)) - L (a m))
+    (hLmono : ∀ t t', t ≤ t' → L t' ≤ L t) (hL0 : L 0 ≤ n * X) (hLnn : ∀ t, 0 ≤ L t)
+    (hB : ((starts Ntot brk).card : ℝ) ≤ n * X + 1) (hE : E ≤ n * X + 1) (hE0 : 0 ≤ E)
+    (hI : I ≤ 12 * E + C) (hC : C ≤ X) :
+    (Ntot : ℝ) ≤ 10 ^ 6 * (n + 1) ^ 2 * (X + 1) := by
+  set Bn := (starts Ntot brk).card with hBn
+  -- the episode-ratio sum
+  have hρsum : ∑ m ∈ starts Ntot brk, ρ m ≤ (n + 1) * X + (n + 1) * Bn := by
+    rcases Nat.eq_zero_or_pos Ntot with rfl | hN
+    · simp only [starts, range_zero, filter_empty, sum_empty, card_empty, Nat.cast_zero, mul_zero, add_zero]
+      nlinarith
+    have h0mem : 0 ∈ starts Ntot brk := by simp [starts, hN]
+    rw [← add_sum_erase _ _ h0mem]
+    have hterm : ∀ m ∈ (starts Ntot brk).erase 0, ρ m ≤ n + 1 + (L (b (m - 1)) - L (a m)) := by
+      intro m hm
+      obtain ⟨hm0, hm'⟩ := mem_erase.1 hm
+      obtain ⟨hmN, h0 | hb⟩ := (mem_filter.1 hm')
+      · exact absurd h0 hm0
+      · have := hρ m (Nat.pos_of_ne_zero hm0) (mem_range.1 hmN) hb; linarith
+    have hsum1 := sum_le_sum hterm
+    rw [sum_add_distrib, sum_const, card_erase_of_mem h0mem, nsmul_eq_mul] at hsum1
+    -- the decreases of `L` over disjoint intervals
+    have htel : ∑ m ∈ (starts Ntot brk).erase 0, (L (b (m - 1)) - L (a m)) ≤ n * X := by
+      have hsub : (starts Ntot brk).erase 0 ⊆ Ico 1 Ntot := by
+        intro m hm
+        obtain ⟨hm0, hm'⟩ := mem_erase.1 hm
+        exact mem_Ico.2 ⟨Nat.pos_of_ne_zero hm0, mem_range.1 (mem_filter.1 hm').1⟩
+      have hnn : ∀ m ∈ Ico 1 Ntot, 0 ≤ L (b (m - 1)) - L (a m) := by
+        intro m hm
+        have := hba (m - 1) (by simp only [mem_Ico] at hm; omega)
+        rw [show m - 1 + 1 = m by simp only [mem_Ico] at hm; omega] at this
+        linarith [hLmono _ _ this]
+      calc ∑ m ∈ (starts Ntot brk).erase 0, (L (b (m - 1)) - L (a m))
+          ≤ ∑ m ∈ Ico 1 Ntot, (L (b (m - 1)) - L (a m)) :=
+            sum_le_sum_of_subset_of_nonneg hsub fun m hm _ => hnn m hm
+        _ ≤ ∑ m ∈ Ico 1 Ntot, (L (a (m - 1)) - L (a m)) := by
+            refine sum_le_sum fun m hm => ?_
+            have := hab (m - 1) (by simp only [mem_Ico] at hm; omega)
+            linarith [hLmono _ _ this.le]
+        _ = L (a 0) - L (a (Ntot - 1)) := by
+            have key : ∀ M, 1 ≤ M → ∑ m ∈ Ico 1 M, (L (a (m - 1)) - L (a m)) = L (a 0) - L (a (M - 1)) := by
+              intro M hM
+              induction M, hM using Nat.le_induction with
+              | base => simp
+              | succ M hM ih => rw [sum_Ico_succ_top hM, ih]; simp only [Nat.add_sub_cancel]; ring
+            exact key Ntot hN
+        _ ≤ n * X := by linarith [hLmono 0 (a 0) (Nat.zero_le _), hLnn (a (Ntot - 1))]
+    have hB1 : (((starts Ntot brk).card - 1 : ℕ) : ℝ) = Bn - 1 := by
+      rw [Nat.cast_sub (card_pos.2 ⟨0, h0mem⟩)]; simp [hBn]
+    rw [hB1] at hsum1
+    have := hρ0 hN
+    nlinarith
+  have hBn0 : (0 : ℝ) ≤ Bn := Nat.cast_nonneg _
+  have hQ : n * X + 1 ≤ (n + 1) * (X + 1) := by nlinarith
+  have hQ2 : (n + 1) * (X + 1) ≤ (n + 1) ^ 2 * (X + 1) := by nlinarith
+  have h3 : (n + 1) * X + (n + 1) * Bn ≤ 2 * ((n + 1) ^ 2 * (X + 1)) := by
+    have : (n + 1) * (Bn : ℝ) ≤ (n + 1) * (n * X + 1) := by gcongr
+    nlinarith
+  nlinarith
+
+end Pair
+
 end QuiverMutation.Lin28
