@@ -90,3 +90,22 @@ Numerics: `corank_checks.py`, all pass.
 - **Caveat.** These are statements about restoring words for a *fixed* principal matrix under strict or flat
   hypotheses, not about unrestricted mutation equivalence. The new facts are now in `PROVER-PROMPT-DECIDE.md`
   (F9–F11, D6).
+
+## Corank-3 free-group register (`improved-gadget-3.txt` lines 4301–4797), coordinator review 2026-11-30
+Numerics: `register5_check.py`, all pass.
+- **The quiver.** `P = [[0,0,6,6,−6],[0,0,−6,−6,6],[−6,6,0,0,0],[−6,6,0,0,0],[6,−6,0,0,0]]`: corank 3, kernel
+  `(x,x,y,z,y+z)`, `v₀ = (1,1,1,1,2)`, strict budgets.
+- **The moves.** The pair moves A = 12, B = 35, C = 45, each followed by its swap, restore P. The labelled words
+  `w_U = 12351235` and `w_V = 12451245` restore P and give exactly the `R_U`, `R_V` claimed, both of determinant 1.
+  - Transported v₀: (379,379,2209,1,2210) and (379,379,1,2209,2210).
+  - The Gram matrix of A, BAB, CAC is 2 on the diagonal and −34 off it.
+  - The invariant form takes the value −16 at (1,1,1).
+  - No identity among 3000 random reduced words.
+- **Paper-level, plausible:**
+  - freeness, by ping-pong on `p_i = α_iᵀDt`;
+  - the full classification `𝒢(P) ≅ F₂` (labelled), with `(C₂*C₂*C₂) ⋊ S₃` when relabelling is allowed;
+  - the family with k + 3 vertices, corank k + 1, realizing F_k.
+- **Threshold.** Nonabelian strict restoring dynamics needs corank ≥ 3 (by the corank-2 theorem), and corank 3 is
+  achieved with 5 vertices. Two disjoint copies give F₂ × F₂ at 10 vertices, corank 6.
+- **Relevance.** This makes the undecidable direction of Target A in `PROVER-PROMPT-DECIDE.md` look more plausible.
+  The prompt's D6 is updated.

@@ -176,7 +176,18 @@ a whole mutation class. The targets keep the all-even hypothesis.
 - `U = [[1,4],[0,1]]` and `V = [[1,0],[4,1]]` freely generate F₂. Acting on symmetric 2×2 matrices by X ↦ gXgᵀ, in
   coordinates (x, z, x+2y+z), they give an action on ℤ³ in which v = (1,1,2) satisfies R_g v ≥ v for every g, and the
   stabilizer of v is trivial.
-- So nothing like F10 holds in corank 3 at the level of linear algebra. Realizing this action by mutations is open.
+- So nothing like F10 holds in corank 3 at the level of linear algebra.
+- **It is realized by mutations (paper proof, formulas checked numerically).** Take
+  `P = [[0,0,6,6,−6],[0,0,−6,−6,6],[−6,6,0,0,0],[−6,6,0,0,0],[6,−6,0,0,0]]`. It has rank 2, corank 3, kernel
+  `(x, x, y, z, y+z)`, and `v₀ = (1,1,1,1,2)` with strict budgets (12,12,6,6,6).
+  - Pair moves `A = 12·(1 2)`, `B = 35·(3 5)`, `C = 45·(4 5)` (mutations, then relabel) restore P.
+  - The labelled words `12351235` and `12451245` restore P and act on (x, y, z) by
+    `[[−35,204,210],[−204,1189,1224],[0,0,1]]` and `[[−35,210,204],[0,1,0],[−204,1224,1189]]`. These generate F₂:
+    the conjugated reflections A, BAB, CAC have Gram matrix with off-diagonal −34 under the invariant form
+    `[[2,−6,−6],[−6,2,1],[−6,1,2]]`.
+  - The labelled restoring group of P is exactly F₂.
+  - Two disjoint copies (10 vertices, corank 6, still strict and positive) have restoring group F₂ × F₂, the ambient
+    group of Tang-style undecidability. Restricting it to a subgroup with undecidable membership is open.
 - Restoring groups embed in GL_r(ℤ) (F9). F₂ × F₂ first appears at r = 4, and Tang-style undecidability goes through
   membership in F₂ × F₂.
 
