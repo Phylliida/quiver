@@ -49,3 +49,6 @@
   (`UK_ge(_wired)`, `UK_step`, `UK_end_le`, `UK_sign_reversal(_wired)`, `UK_compression_short(_wired)`,
   `UK_compression_tall`, `disc_step`, `disc_telescope`, `future_budget`). Standard axioms. Committing.
 * Next: Lemma 3.1 (causal chain 1 + 2ΔL), then counting arithmetic for n^5 (§3-§8 of the n^5 part).
+* **Lemma 3.1 done**: CausalN.lean `causal_chain_N` (log2(H/h_i(t0)) <= 1 + 2ΔL), abstract over CausalHypN
+  (partner not taller except at compressions, compression divides the height product by 4). Committing.
+* Next: update blueprint status; then counting arithmetic for the n^5 assembly (§3-§8 of the n^5 part).
