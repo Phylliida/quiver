@@ -208,3 +208,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: wiki written: README, INVARIANTS, DESCENT, CONSTRUCTIONS, OBSTRUCTIONS, OPEN-PROBLEMS + topic results pages UNDECIDABILITY, DECIDABILITY, COLLATZ, RESTORING-GROUPS. Committed.
 - 2026-11-30: user: new stuff in logs; checking.
 - 2026-11-30: reviewed ig3 11971–12467 (18-vertex quiver VERIFIED exactly; two-row rigidity flag lemma — coordinator re-analysis suggests the flag argument is valid generally ⇒ QUEUE stage-3 re-audit) and Collatz 8530–9798 (4-coordinate weighted controller identities VERIFIED; memory lower bound paper).
+- 2026-11-30: SC gate agent FAILED (max_output_tokens: single response > 128k). Checking state, resuming with chunking advice.
+- 2026-11-30: resumed SC gate agent with output-size limits (≤600 Lean lines per call, split Diagram/ modules, short responses).
