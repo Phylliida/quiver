@@ -200,3 +200,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: reviewed ig3 10971–11970 (16-vertex invisible-relation quiver + 24-vertex data version VERIFIED exactly; F3×_Z F3 visible image) and Collatz 7248–7937 (triple-control rigidity v=(1,-2,1); PSPACE with fixed source; unverified).
 - 2026-11-30: user: a little more in logs; checking.
 - 2026-11-30: reviewed Collatz 7938–8529 (5-coordinate self-cancelling block verified algebraically; 10m+2 architecture; exact distance 10·ℓ claimed). Remark: SC2 gives exact factor-4 metric (D1 + completeness).
+- 2026-11-30: USER approved queue: (1) C-matrix dichotomy (~300–500 lines), (2) tropical orbit undecidability for the cluster modular group + not-computably-bounded twin (~0.5–1k; reuse Reach5/RowOrbit chain), (3) polygon-area invariant (after novelty check). Held: cone theorem (t=1 first?), RACG embedding. Start when a slot frees (distance or small-cancellation agent).

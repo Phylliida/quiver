@@ -252,3 +252,13 @@ Numerics: `register5_check.py`, all pass.
   Self-freezing argument as in SC2.
 - **Significance.** This is the first compact mutation system that "forgets" relations in the way the
   undecidability strategy needs. What's missing is replacing the quotient ℤ by a group with undecidable word problem.
+
+## Queue (user-approved 2026-11-30), in order
+1. **C-matrix dichotomy.** For klrSource: ¬(seed membership decidable ∧ C-matrices computably bounded).
+2. **Tropical orbit undecidability** for the cluster modular group acting on frozen (coefficient) rows of rectangular
+   extended matrices, plus the "not computably bounded" twin. Reuses `Reach5` / `RowOrbit` and Tang's chain.
+3. **Polygon-area invariant** for rank-2 quivers, after the novelty check.
+
+Held:
+- the cone theorem (perhaps its t = 1 case first);
+- the RACG embedding (via Tits' word-problem solution rather than CAT(0)).
