@@ -130,3 +130,18 @@ Done in Lean:
 
 The encoding turns Collatz into a statement about one fixed mutation class. It doesn't by itself predict stopping
 times.
+
+## Collatz quivers, verified sizes (Lean, standard axioms; 2026-12-01)
+| theorem | vertices | form |
+|---|---|---|
+| `NormRoute.collatz_quiverN3_iff` | **54** | explicit source and target family (two data rows, norm route, 7 relators) |
+| `NormRoute.collatz_quiverN_iff` | 56 | explicit (four data rows) |
+| `SmallCancel.QuiverJ.collatz_quiverJ_iff` | 100 | explicit (Theorem J) |
+| `NormRoute.collatz_quiver38` | **38** | **existential** source with a **computable** target family, via Ren's 3-relator universal group |
+
+The 38 statement is `∃ src tgt, IsSkew src ∧ Computable tgt ∧ ∀ n, (reaches 1) ↔ MutEquiv src (tgt n)`.
+Computability is essential: without it the statement is trivial.
+
+An explicit Collatz quiver below 54 needs a Collatz group with ≤ 6 relators (giving 50; see
+`docs/size-reduction/PROVER-PROMPT-COLLATZ-6REL.md`), or fewer infrastructure normals.
+

@@ -1,0 +1,7 @@
+NormRoute.collatz_quiver38 : ∃ src tgt,
+  QuiverMutation.IsSkew src ∧
+    Computable tgt ∧ ∀ (n : ℕ), (∃ k, Collatz.collatz^[k] n = 1) ↔ QuiverMutation.MutEquiv src (tgt n)
+'NormRoute.collatz_quiver38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormRoute.collatz_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormRoute.primrec_collatzWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormRoute.primrec_substW' depends on axioms: [propext, Classical.choice, Quot.sound]
