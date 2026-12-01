@@ -17,6 +17,18 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Accelerated root descent in 3·10⁷·n⁶·(X+1) macro-steps (2026-11-30, proof checked by hand; Lean in progress)
+
+**The descent step of the polynomial-time algorithm takes O(n⁶·X) macro-steps** (prover proof in
+`prover-logs/reduce-n-power.txt`, answering `docs/adjacent-descent/PROVER-PROMPT-NEXPONENT.md`). It improves the R28
+bound of 10¹³·n¹⁷·(X+1) and ACCEL-R's n¹³X², which is in Lean.
+- **The strategy:** height bins processed from low to high, with batched witnessed folding (each round fires all
+  positive pivots) and Euclid moves on blocked pairs. It is deterministic and polynomial-time per step.
+- **The proof:** a strengthened causal chain, groups indexed by (position, anchor, failure event), a discounted
+  position-wise budget, and certificate propagation driven by fairness. Details in `PROVER-INSIGHTS.md` RN.
+- **Formalization:** R28's local layer (`lean/QuiverMutation/Lin28/Local*`, hypothesis-free) carries over. The n⁶ proof
+  additionally needs the ADE root count |Φ⁺| ≤ 4r².
+
 ## Decidability via frames modulo the Coxeter shift (2026-11-30, Lean + draft)
 
 **Mutation-acyclicity is decidable by testing finitely many root frames on their whole Coxeter orbits**
