@@ -1229,3 +1229,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - reduce-n-power part 4 (n^4 partial): budget envelope, significant firings O(n^3X), weak-set PSD, forced neighbours, external reactivation O(n^4X) checked OK. Open: merge insertions, uncertified/affine weak. Recorded.
 - LinN agent stopped (context) with handoff A–G in LINN-BLUEPRINT (70e8fc31). Spawning 2 fresh agents: A–D (strategy/projection/epochs/causal) and E–G (groups/budget/final, abstract first).
 - Spawned assembly agents: A–D ae5d9a97 (StrategyN/ProjectN/EpochN/CausalWire), E–G a2b73b59 (GroupsN/BudgetWire/FinalN). A–D will message main with step-A names; relay to E–G.
+- A–D agent committed StrategyN step-A defs (CfgN, LStepN, RunN, CountedN, FoldStep, ResetDone, phStart, resetPat, CallStart, epochN); relayed to E–G agent.
