@@ -270,3 +270,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: user: try formalizing the van Kampen band argument (+ ternary Collatz group); search online for existing formalizations. Also verifying SC-M6 (SC agent finished: collatz_quiverJ_iff Mat 100, klrSourceJ_undecidable Mat 124).
 - 2026-12-01: SC-M6 VERIFIED (build OK; collatz_quiverJ_iff Mat 100, klrSourceJ_undecidable Mat 124; std axioms). Committing.
 - 2026-12-01: band project launched: SC agent = generic corridors on Diagram/ + A_joint bound; distance agent = G_tern, family, transfer (area <= c·d), assembly. Shared docs/collatz/BAND-BLUEPRINT.md. Ren port waits for a free slot.
+- 2026-12-01: user: thoughts on recent log updates. Checking sizes.
+- 2026-12-01: read ig3 18891–22951 + Collatz 15058–17756 in full. Checking 8-point model + 4-point dual-helper certificate.
+- 2026-12-01: new batches recorded (FLAT-DECIDABILITY 27/31 section, IDEAS batch 16, wiki rows); perm_certificates_check.py exact. Committing.

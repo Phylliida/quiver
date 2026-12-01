@@ -454,3 +454,52 @@ The escape lemma only needs weights ≥ 2; the minimum here is 12.
 - **Gap (the prover's own):** these relations don't force g to be central. For example, g = TGT⁻¹ in the further
   quotient T² = G² = 1 satisfies both relations but doesn't commute with G. So the 35-vertex reduction doesn't
   transfer, and **31 is open**: can some g₁, g₂, g₃ make E(g₁, g₂, g₃) undecidable?
+
+## 31 → 27 vertices: programmable norm relations (`improved-gadget-3.txt` lines 18891–22951), review 2026-12-01 (read in full)
+**Mutation side** [paper + the prover's exact checks].
+- *Selector theorem for k helpers on the four-batch baseline.* k + 2 states and Stab ≅ ∗_{2k}C₂. With scale s (p = 12s,
+  q = 30s, f = 12s, tagged c_ij), arbitrarily large helper normals are fine.
+- *Correction lattice at large scale.* The five loops have exact linear-in-s shifts. With s ≡ 1 mod 2·Res(D₁₂, D₂₃),
+  they still generate 64ℤ × 16ℤ, and every helper's corrections lie in that lattice.
+- *Full-rank correction lemma.* A full-rank lattice suffices, since finitely many target classes give a
+  finite-query (truth-table) reduction, and that is enough for undecidability.
+- *Conditional theorem.* If E(g₁,g₂,g₃) = ⟨T,G | [T²,G], θ(g_i)g_i, θ(h_i)h_i⟩ is undecidable, then there is a
+  31-vertex undecidable class. Since E_ab = ℤ², the target frame wX₁, wX₂ works directly.
+- *Adjustable period.* Baseline normals I, JTʲ, −(JTʲ)⁻¹G(JTʲ)⁻¹, T give E_j = ⟨T,G | [T^{2j+2}, G]⟩ at no vertex
+  cost. Period 4/6/12 correction loops were verified on 31-vertex samples.
+
+**Obstructions** [paper; certificates checked by me in `perm_certificates_check.py`].
+- *8-point model* T ↦ (78), G ↦ (1237)(4568). Every helper in [H_∞, H_∞] satisfies both norm relations, yet
+  [G₁,[G₀,G_t]] ≠ 1 for period 2t with t odd. So derived-subgroup helpers can't build the raw packing positions.
+  **[num, mine: exact]**
+- *Degree-3 truncated algebra over 𝔽₅* (period 12, helpers G and [G₀,G_d]) with a 3-term functional certificate:
+  [G₂,[G₀,G₆]] ≠ 1, extended to every helper in N_par.
+- *Central extension.* Norm relators compatible with 𝒜_t lift trivially to central extensions, so norm relations can
+  never force exact cross-copy commutation; only centrality is possible.
+- *Infinite countermodel* K = ⟨x,y | [xy, yx]⟩ (an HNN of ℤ²; surjects onto a group containing F₂×F₂; contains no
+  F₂×F₂ itself). The obstruction survives every finite derived depth.
+
+**Positive results.**
+- *Involution-separated packing* [paper]. η = Int(T)∘θ pairs the positions i ↔ 1−i, so a single helper g = pT packs
+  r relators at period 4r, given the commuting-position infrastructure. A CEP auxiliary quotient makes the reverse
+  direction work, conditionally.
+- **27-vertex platform** [paper; algebra checked by me].
+  - The period-4 baseline plus helpers G and G² impose [G_i, G_{i+1}^k G_{i−1}^k] = 1 for k = 1, 2.
+  - Then L = ⟨a, c²bc⁻²⟩ and R = ⟨cd, c·cd·c⁻¹⟩ commute: a commutes with u₀, u₁; b′ commutes with
+    c²u_{−1}c⁻² = u₁ and c²u_{−2}c⁻² = u₀.
+  - Both are free, by mapping onto (F(a,b) × F(c,d)) ⋊ C₄. So **F₂ × F₂ sits in the common quotient**.
+  - Prover's checks: a 27-vertex matrix, a 6-state selector, and full-rank corrections.
+- *Helper decoupling* [paper]. The leaf depends on g only through α(g) mod N. So g ↦ g·r with r ∈ N′ = α(N) changes
+  the root but not the leaf.
+  - The achievable (root, leaf) pairs form a fiber product over S = F/(NN′), where ⟨a,b,c,d⟩_S ≅ F₃ × ℤ.
+  - Dual-purpose helper g₁ = G·w·θ(w)⁻¹, with the 4-point certificate that its root relation is new **[num, mine]**.
+- *Intersection theorem* [paper].
+  - γ₃(R) ⊆ K, where K is the leaf-invisible image of N′.
+  - Exactly, R/(K∩R) ≅ H₂ = ⟨u,v,z | z = [u,v] central, z² = 1⟩. Prover's certificates: a char-0 truncated algebra
+    with an 8-term functional, and char-2 Gaussian elimination (rank 1154 → 1155).
+  - Anti-invariant free generators exist, so one root imposes two centralizations: [x,y] ∈ Z(L) and [s,t] ∈ Z(R).
+
+**Open (the prover's own).**
+- Encode an undecidable presentation by centralizations of involutive norm words, keeping a hard-group embedding.
+  That would give 27 (with the two infrastructure helpers alone) or 31.
+- 35 remains the conditional bound, and everything still uses Ol'shanskii's CEP.

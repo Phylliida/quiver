@@ -47,6 +47,9 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | bounded averages | with bounded average coordinates, no injective constant-cost binary push exists (O(k^d) states vs 2^k stacks) | [paper] (Collatz batch 13) |
 | Lipschitz obstruction | a fixed mutation word acts on frozen rows as a Lipschitz PL map, so it can't make an unbounded update conditional on a bounded state coordinate | [paper] (Collatz batch 13) |
 | reflection-coordinate enabling | with all-even weights, two instructions can't each disable the other by zeroing a reflection coordinate (gcd parity) | [paper] |
+| derived-subgroup helpers (period 2t, t odd) | an 8-point permutation model satisfies every norm relation of every helper in [H_∞, H_∞] but not the cross-copy centralization | [paper] + **[num]** (`perm_certificates_check.py`) |
+| norm relations never force exact commutation | compatible norm relators lift trivially to central extensions of the packing product | [paper] |
+| variable multiplication | no fixed finite set of mutation words multiplies two unbounded registers under an affine encoding (Lipschitz) | [paper] |
 
 ## 4. Restoring-group resource laws
 

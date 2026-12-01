@@ -285,3 +285,39 @@ replayed forward, inverse and raw.
 **Open (the prover's):**
 - reusable subroutines and a binary instruction pointer;
 - which transition graphs admit purely affine legality tests.
+
+## Sixteenth batch (`collatz quiver.txt` lines 15058–17756, plus controller notes in `improved-gadget-3.txt` ~19770–20060), coordinator review 2026-12-01 (read in full)
+Controller compression for one guarded push, continued. Projected size went 36,241 → 21,457 → 9,946 → 5,324 → 3,913 →
+3,213 → **2,824** vertices; compiled length 132,976 → **23,408** mutations per push. All [paper + the prover's checks].
+1. **Reusable subroutines.**
+   - The compiled word factors literally as UVU⁻¹WUVU⁻¹.
+   - Open-path routines carry caller bits, so control can't return to the wrong caller.
+   - Projection theorem: variable selection is a hitting set over legal/forbidden difference sets.
+   - A Gray-code clock has fewer gates but heavier blocks.
+2. **Vector-output gates.**
+   - z += 64·d·ψ_a(ℓ(z)), reversible when ℓ(d) = 0, with coefficients a_ij = ℓ_j(d_i) (fan-out lemma).
+   - Load/Output crossbar with p + 2q + 2 blocks; fused guard masks; only d − rank(R) readouts needed.
+   - **Lipschitz obstruction:** a fixed finite set of words can't multiply two unbounded registers under an affine
+     encoding.
+3. **Mirror removal by deferred repair.**
+   - Correction formula ΔB_qr = x·M(u,v) − u·M(x,y) + y·Φ(u,v) − v·Φ(x,y).
+   - **Logarithmic correction theorem:** a fixed 18-vertex ice quiver (16 active vertices) shifts B_fg by 8n using
+     O(log n) mutations and O(log n) peak bits. Denominations D_{k+1} = 4D_k − D_{k−1}: 1, 2, 7, 26, 97, …
+     The prover did n = 10²⁰⁰ + 1 in 5,608 mutations. This is relevant to our original gadget question and worth
+     verifying.
+   - Shared correction rack (8r + 8 active vertices); 27 directions for the push.
+   - Deferred repair preserves time O(T + S) and space O(S), because log T = O(S).
+4. **Orthogonal character packing.**
+   - u_{r+1} = (k_r, −1), norms 2, 3, 7, 43, 1807, …
+   - Isotropic lower bound: d ≥ 2r if all norms share a prime.
+   - Rectangular routing R^(S) = −2(u z′ᵀ + z u′ᵀ − n·z z′ᵀ).
+5. **Reachable-phase compression.**
+   - Merge characters by their legal firing signature; disagreement detector r_G = N_G·z_G − u_G.
+   - Routing R = D Z′ᵀ + Z D′ᵀ − Z(UᵀD)Z′ᵀ, valid under the compatibility condition (checked by hand).
+6. **Gram lifting.**
+   - V = ZCᵀW + (U − ZG)D gives VC = U and UᵀV = CᵀW (checked by hand).
+   - Legality is recovered with one extra coordinate.
+   - Lower bound d ≥ r + 2 per block. Total 560 against a bound of 510; all 81 rank-2 blocks are optimal.
+
+The demos shrink accordingly: 650 → 424 → 369 → 328 → 317 vertices, all replayed by the prover. The global
+unrestricted soundness theorem is still unaudited.

@@ -91,6 +91,9 @@ Next: the digit-weighted stretch, blueprinted first.
     shared scale with a 4-block macro, Pfaffian marker reduction, one shared freezing guard, a sliding instruction
     pointer and sparse affine legality tests. One push goes 5.9·10⁸ → **36,241** vertices and 133k mutations. The
     prover replayed a 358-vertex demo.
+  - **Further compression** (batch 16): subroutines, vector-output gates, mirror removal via a logarithmic
+    correction rack, character packing, reachable-phase compression and Gram lifting. One push is now **2,824**
+    vertices and 23k mutations, with a 317-vertex demo.
 
 ## Not progress on Collatz itself
 

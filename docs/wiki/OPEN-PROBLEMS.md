@@ -25,6 +25,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | **import Ren's 3-relator universal group** (as was done for KLR) | gives 100 vertices in our verified SC2 pipeline, ~52 with small cancellation. Lean code located (`32805433/Small-Groups`, Lean 4.35, 89k-line cone); plan in `docs/size-reduction/REN.md`; queued |
 | a baseline quotient containing ℤ * S₄ | would enable the octahedral initializer (39) |
 | **31 vertices**: choose g₁, g₂, g₃ so that ⟨T, G \| [T², G], θ(g_i)g_i, θ(h_{g_i})h_{g_i}⟩ is undecidable (four-batch baseline) | the old centralization argument fails (counterexample in C₂ * C₂); the prover suggests adapting Ren's construction |
+| **27/31 vertices: norm-relation presentations** | find an undecidable (or universal) group presented by relators of the forms θ(w)w or [x,y] with θ(x) = x⁻¹, θ(y) = y⁻¹, embeddable in the 27-vertex platform's programming kernel |
 | stage-3 re-audit of the flag argument | queued; if valid, 4m + 2 (KLR 242, Collatz 194) |
 | ~~small cancellation formalized (Collatz 100, KLR 124)~~ | **done** (2026-12-01): `SmallCancel.QuiverJ.collatz_quiverJ_iff` (Mat 100) and `klrSourceJ_undecidable` (Mat 124), standard axioms |
 | an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |
