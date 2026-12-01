@@ -1,0 +1,43 @@
+# Flat mutations and weak-source decidability (prover log `improved-gadget-3.txt` lines 2192–3147)
+
+Coordinator review, 2026-11-30. These results extend our formal kernel-descent theorem (`KDesc.kdDecide_iff`), which
+decides mutation equivalence on the class of quivers equivalent to a **strict** source with one-dimensional kernel.
+Our `Tang/Normalize.lean` already proves the **non-strict** Lemma 4.1 (`normalize`, weak budgets `Inc`), which is
+the key input below.
+
+**Setting.** All-even skew-symmetric P with a positive kernel vector v. A mutation at k is **flat** if
+`S_k(P,v) = Σ_j [P_kj]₊ v_j = 2v_k`; the transported vector is then unchanged.
+
+## Claims (paper-level: plausible)
+1. **Invariant parity graph Γ.** Edges are the entries ≡ 2 (mod 4). Γ is mutation invariant: corrections are ≡ 0
+   (mod 4), and negation preserves residues mod 4 of even numbers.
+2. **Flat vertices cannot point up.** If `P_kj ≠ 0` then `v_j ≤ v_k`, with `|P_kj| = 2` when `v_j = v_k`.
+   Consequences:
+   - flat mutations at different weights commute (Theorem 1: block decomposition by weight);
+   - within a weight level, the flat-eligible vertices form paths and cycles.
+3. **Finite flat orbits (Theorem 2).** `|P′_ij| ≤ max(|P_ij|, C) + nC²` with `C = ⌈2v_max / v_min⌉`.
+   For v = 𝟏 this is the sharper `max(|P⁰_ij|, 2) + 4c_ij`.
+4. **Decidability for weak sources, corank one (Theorem 3).** Take P of corank 1 with primitive positive kernel
+   generator v and `S_k(P,v) ≥ 2v_k` for all k. Then `P ~ P*` is decidable for an arbitrary P*:
+   - normalize (non-strict Lemma 4.1);
+   - the target's primitive positive kernel generator u bounds the number of strict steps by `Σu − Σv`;
+   - between strict steps, the flat orbits are finite.
+
+   This generalizes `KDesc` from strict to weak sources, and allows the source and target to have different kernel
+   vectors.
+5. **Higher corank (Theorem 4).** Suppose the source has a positive kernel vector with weak budgets, and the target is
+   "universally nondecreasing on its nonnegative kernel" (an LP-checkable condition). Then a shortest connecting word is
+   nondecreasing both forwards and backwards, so it is flat, and a finite search decides equivalence.
+6. **Generalized Schur invariant.** If `Q = XP`, then `F − XPXᵀ` is invariant under active mutation. This is the same
+   invariant as GadgetMin's `F + QP⁻¹Qᵀ`. Consequence: the frozen–frozen block cannot synchronize zero-charge Markov
+   registers.
+
+## Verified numerically (`docs/size-reduction/numerics/ig3_check3.py`)
+- **Nonuniform register.** The 5-vertex P with `v = (2,2,1,1,1)` has budgets (4,4,6,6,2), so vertices 1, 2 and 5 are
+  flat. Repeating the word `12` restores P and sends `q₀ = (2,0,−2,−2,0)` to `q_t = (2+4t, −4t, −2, −2, 0)`.
+- Its labelled flat principal orbit has exactly 4 matrices.
+
+## Formalization target (not scheduled)
+Theorem 3, and then Theorem 4, on top of `Tang/Normalize.lean` (`normalize`) and `KDesc/`. The new ingredients are the
+mod-4 invariance and the flat-orbit bound, then a bounded search with a soundness/completeness proof, in the style of
+`kdDecide_iff`. Rough size: 1.5–3k lines.

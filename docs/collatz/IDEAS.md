@@ -28,3 +28,18 @@
   - The point is short **certificates**: `O(𝒮²)` mutations, where 𝒮 is the total digit count along the trajectory. Entry size doesn't need it: our binary spelling already gives O(log n)-digit entries without extra relators.
   - Cost for us: N = 24·10 + 28 = **268** (the prover's count is 134).
 - **Certificate compiler (prover, unverified quiver):** 1.1·10¹⁰ mutations for n = 27. A Lean-checked compiler and verifier for our verified quiver remains a possible project.
+
+## Fourth batch (`collatz quiver.txt` lines 2298–2695), coordinator review 2026-11-30
+- **Telescoping identity** `E_i = D_i · g_i E_{i+1} g_i⁻¹ · [g_i, R]`, with `E_i = u_{n_i}R⁻¹` and
+  `D_i = u_{n_i}(g_i u_{n_{i+1}} g_i⁻¹)⁻¹`. Checked: it is a free-group identity. It gives local-edge certificates of
+  size O(Σ L_i²); for n = 27 the count is 4.1·10⁹, on the prover's 134-vertex quiver.
+- **Central-extension lifting lemma.** Every G = ⟨d | r⟩ embeds in some P = ⟨d+5 | r+5d⟩ so that the embedding lifts
+  to every central extension of P. Construction:
+  - HNN with `e⁻¹z_i e = g_i z_i` puts G in [K,K];
+  - a commuting copy G′ via stable letters y and d₀;
+  - lift `f(g) = d̃₀⁻¹ g̃ d̃₀ (ỹ⁻¹ g̃ ỹ)⁻¹`.
+
+  The proof checks out: lifted commutators with a fixed g′ give a homomorphism K → (central kernel) that kills [K,K].
+  Use: pure-left relator macros, hence **linear** certificates O(𝒮). The prover gets 494 vertices for this, using
+  Ol'shanskii. Our pipeline without Ol'shanskii would give 11 generators, 40 relators, 24·40 + 28 = 988 vertices.
+  Not a priority; only relevant if we build certificates.
