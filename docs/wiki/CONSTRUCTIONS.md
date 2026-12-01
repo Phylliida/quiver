@@ -28,6 +28,10 @@ Explicit quivers, gadgets and words that do something interesting. Status tags a
 | **four-coordinate weighted controller** | h = (1,3,2,4), u = (6,−2,6,−3), v = (1,3,−1,−2): weighted control (1,9,−2,−8) has no zero-sum subset; 8 mutations per reflection | [num] identities; [paper] architecture (34-vertex demo) |
 | ReLU mutation gate | 11 vertices; conditional counter addition d ↦ d + max(λ, 0) in 8 mutations | [paper] (the prover checked 126 cases, up to 10²⁰⁰) |
 | exponential capacity generator | 5 vertices (two pairs with weight 4 plus a frozen row): (M, N) ↦ (15M − 4N, 4M − N) | [paper] (follows from the linear pair-move rule) |
+| directed counter network | 16m + 1 vertices; r_j += ε·C_ij·sgn(r_i) in 16 mutations, for any C_ij ∈ {−1, 0, 1} | [paper]; Lv = −2v checked by hand |
+| constant-cost zero test | 49 vertices, 32 mutations, any counter size | [paper] (the prover tested to 10²⁰⁰) |
+| clipped-shear stack | P₀(x,y) = (x, y+16x), P₁(x,y) = (x+16y, y), so Enc(2n+b) = P_b·Enc(n); conditional transfer by three clipped shears; two-push digits make bit-length Θ(k) | [paper] |
+| tensor lanes | Z = abᵀ of the two stack vectors, one 4-coordinate lane per program state; guards have margin ∝ the whole configuration, which defeats the Lipschitz obstruction | [paper] (circuit level) |
 
 ## Registers (store and compute)
 
@@ -45,6 +49,7 @@ Explicit quivers, gadgets and words that do something interesting. Status tags a
 | invertible-E register with two data rows | 18 | the same computation with no markers (det E = 429981696); ABAB = identity, DABC = left multiplication by [[1,2],[2,5]] | [num] `register18_check.py` |
 | **selector quiver** (five batches + 2 data rows + 1 selector row) | 23 | four instruction words fix the selector and restore the principal block. Visible group: a fiber product over the **nonabelian** quotient ⟨T, G \| G² = 1⟩ ≅ ℤ * C₂ [paper]. Selector stabilizer F₇ (labelled) [paper] | [num] `register23_check.py` (det E₁₀, kernel vector (3,3,57,17,17), restoration, selector fixed) |
 | 19-vertex subgroup selector | 19 | exact selection of a subgroup by one signed hidden covector | [paper] |
+| **Pfaffian-engineered selector** | 19 | hidden weights with c_DA c_BC − c_DB c_AC + c_DC c_AB = 0 (18² + 24² = 30²) give DABC a 2-dim (−1)-eigenspace. Selector (0, −1480, 77, 3); visible group {X ↦ GᵃXGᵇ : a ≡ b mod 2} ≅ ℤ² | **[num]** char polys and selector (`pfaffian_selector_check.py`) |
 | **shared-cycle selector** | 4k + 4 core states, k helpers | each helper adds one cycle (DA_iBC)² and imposes [g_i, G_j] = 1 (j = −1, 0, 1) and θ(g_i) = g_i⁻¹. Basis of the 59/47/43/35-vertex undecidable proposals | [paper]; prover samples (44 / 32 / 28 / 20 states) |
 | octahedral initializer | — | K = ⟨b⟩ * S₄ with two helpers gives (F₂)³ ⋊ S₄ | [paper] |
 

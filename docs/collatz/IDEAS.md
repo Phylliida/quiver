@@ -154,3 +154,73 @@
     demonstration with a 16-mutation certificate (the prover's).
 - **Memory lower bound** (paper): an alternating-quadruple invariant on a relative-position graph, the Bass–Serre
   tree, and a memory-preserving finite-coordinate embedding. Transfer to one fixed quiver claimed. Unverified.
+
+## Thirteenth batch (`collatz quiver.txt` lines 9799–12599), coordinator review 2026-11-30 (read in full)
+These lines had been summarized in the wiki only; this is the full review.
+
+**Time-and-space group compiler** [paper].
+- *Bounded-label decoding.* Large powers in the two-generator code are replaced by step functions R_i, with
+  [[P, Q], R_i] supported at two coordinates.
+  - Each compiler letter then puts O(1) original letters on any coordinate.
+  - So decoding preserves relator count O(L) and word length O(S).
+  - The prover ran 14,553 coordinate tests.
+- *Lifting.* Combined with central-extension lifting (six relations, f(g) = d₀⁻¹gd₀(y⁻¹gy)⁻¹, using G ↪ [K, K]).
+- *Result.* A general compiler on N = 24r + 170 vertices with:
+  - d_μ = Ω(1 + |w| + A_G(w));
+  - σ_μ = Θ(1 + FFL_G(w));
+  - upper bounds achieved on one path.
+  - Input padding ω_w = ŵ·z^{k_w} protects the |w| term.
+- *Collatz.* **410 vertices**, with d = Θ(Σ digits) (cumulative storage) and σ = Θ(log max n_i).
+- *Time vs memory.* A binary countdown gives d = 2^Θ(k) with σ = Θ(k).
+
+**The nonlinear difference channel.**
+- On opposite-column pairs, write q_{i,0} = x_i + y_i and q_{i,1} = x_i − y_i. Then
+  y_j' = y_j + E_ij·Φ(x_i, y_i), with Φ(x, y) = sgn x · sgn y · min(|x|, |y|), and x evolves linearly.
+- **[num, mine: `docs/collatz/checks/relu_gate_check.py`, 300 random cases, exact]**.
+
+**Counter machine** [paper + the prover's checks].
+- A 16m + 1 vertex directed conditional-counter network: r_j += ε·C_ij·sgn(r_i), 16 mutations per gate.
+  **[mine, by hand]:** Lv = −2v and Sv₀ = Sᵀv₀ = 2·𝟏.
+- Zero test in 32 mutations on 49 vertices, independent of the counter's size (tested to 10²⁰⁰).
+- Guarded instructions from sign-shears: at most 18 shears, with one-hot state swap via F(g, b).
+- **Phase controller:**
+  - each instruction has a private cycle of phase bits;
+  - legality polynomials χ_i·F_i are stored as phase monomials with η = (1, −1, 0), weights (3,1,2)/(2,2,2), and
+    M₀ = [[0,0,1],[0,0,1],[1,1,−1]];
+  - a complete-block control row prevents partial firings, and permanent escape applies.
+- A *parity obstruction* rules out the simpler design where each instruction is enabled by a nonzero reflection
+  coordinate.
+- **All-mutable** via named markers 4(e_{s₀} − e_{s₁}), an arrow-reversed mirror, prime row gcds and freezing
+  triangles: 11mb + 21 vertices.
+- Claimed for counter machines: d_μ = Θ(T) and σ_μ = Θ(S) (339-vertex demo replayed by the prover).
+
+**Obstructions** [paper; both arguments are sound as stated].
+- *Bounded averages.* With bounded average coordinates, every gate moves difference coordinates by O(1), so no
+  injective constant-cost binary push exists (O(k^d) states vs 2^k stacks).
+- *Lipschitz.* A fixed mutation word acts on frozen rows as a Lipschitz PL map. It can't apply an unbounded conditional
+  update when the program state differs only by a bounded coordinate.
+
+**Clipped shears and stacks** [paper + the prover's checks].
+- With average M, Φ(M, y) = clip_M(y).
+- *Routing.* E = Hee^T + 2af𝟏^T + 2b𝟏f^T routes arbitrary coefficients a, b in fixed dimension, and J annihilates 𝟏
+  and f (identity checked by hand).
+- *Stacks.* P₀(x,y) = (x, y + 16x) and P₁(x,y) = (x + 16y, y), with Enc(2n + b) = P_b·Enc(n).
+  - Conditional transfer: by = clip(y + M(1−b)) + clip(y − M(1−b)) − clip(y) (checked).
+  - The two-push digit code 0 ↦ 01, 1 ↦ 10 makes bit-length Θ(k).
+- *Capacity-bounded tape simulation:* d = Θ(T), σ = O(log M), on a capacity-dependent family.
+
+**Tensor lanes (capacity-free, at circuit level)** [paper + the prover's checks].
+- Logical pushes T₀ = [[257,16],[16,1]] and T₁ = [[1,16],[16,257]] keep x/y ∈ (16, 17).
+- Storing Z = abᵀ gives every entry ≥ R/324. Guards like (x − 2y)(u + v) have margin ≥ (14/17)R; both bounds checked
+  by hand.
+- Each program state has its own 4-coordinate lane. This defeats the Lipschitz obstruction: changing state moves the
+  data.
+- G(Z) = clip(Z, H(Z)) is capacity-free; ReLU-shear counts are 208/220/216. The prover ran 10,830 tests with stacks up
+  to 160 bits.
+
+**Gates.**
+- **11-vertex ReLU gate:** (d, ε) ↦ (d + ε·ReLU(λ), −ε) in 8 mutations.
+  **[num, mine: 32 cases forward and inverse, |λ| up to 10²⁰⁰]**.
+- **5-vertex capacity generator:** (M, N) ↦ (15M − 4N, 4M − N); follows from the pair formula.
+- The **linear average-channel obstruction** blocks composition. Batch 14 (lines 12600+, recorded in the wiki
+  COLLATZ page) resolves it with per-gate adaptive scales.

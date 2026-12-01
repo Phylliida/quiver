@@ -224,3 +224,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: read ig3 15191–18325 + Collatz 12600–14222 in full. Key: 43 (recursive packing), 39 (octahedral, conditional), 35 via Ren 3-relator universal group (hexagon 2611.00112); period-two rigidity; Collatz direct computer (composable ReLU, capacity detector, scheduler, all-mutable, Θ(T)/Θ(S)). Checking Ren repo.
 - 2026-11-30: notes/wiki updated (43/39/35, period-two rigidity, Ren import queued, Collatz direct computer); prompt retargeted to 35 (47 version moved to old/).
 - 2026-11-30: resumed distance agent (a2a1ec8) on D2–stretch; fixed Ren estimate notation (m = 6(r+1)); period-two rigidity argument checked.
+- 2026-11-30: user asked for re-read after compaction; rereading ig3 15191–17000 in full (Collatz 12600–14222 and ig3 17000–18325 were read after compaction).
+- 2026-11-30: ig3 12468–15190 and Collatz 9799–12599 only had wiki-level coverage; reading both in full now, then adding FLAT-DECIDABILITY / IDEAS sections.
+- 2026-11-30: full read of ig3 12468–15190 + Collatz 9799–12599 done; checks: relu_gate_check.py (32 cases + 300 pair-formula cases), pfaffian_selector_check.py (char polys, selector, 400/400 Pfaffian) all pass; notes sections + wiki rows added.

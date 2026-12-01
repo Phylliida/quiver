@@ -43,6 +43,10 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | cyclic initializers | three commuting copies by cyclic conjugation need ≥ t − 1 commutation helpers (a RAAG argument) | [paper] |
 | no octahedral symmetry in the baseline | finite subgroups of (ℤ * C₂) ⋊ C₂ have order ≤ 4, so S₄ doesn't embed | [paper] (elementary) |
 | period-two rigidity | selector orbits under a fixed word have period ≤ 2 | [paper] |
+| one-sided selector words | a word acting as (g, 1) visibly can be accepted by some selector only if it uses all four batch labels, each an even number of times (mod-3 argument); none exist through length 18 (145M words), so any such word has length ≥ 20 | [paper] + [num] (the prover's) |
+| bounded averages | with bounded average coordinates, no injective constant-cost binary push exists (O(k^d) states vs 2^k stacks) | [paper] (Collatz batch 13) |
+| Lipschitz obstruction | a fixed mutation word acts on frozen rows as a Lipschitz PL map, so it can't make an unbounded update conditional on a bounded state coordinate | [paper] (Collatz batch 13) |
+| reflection-coordinate enabling | with all-even weights, two instructions can't each disable the other by zeroing a reflection coordinate (gcd parity) | [paper] |
 
 ## 4. Restoring-group resource laws
 

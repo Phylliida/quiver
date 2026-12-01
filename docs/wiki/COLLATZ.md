@@ -40,8 +40,13 @@ to the 196-vertex family, and a digit-weighted stretch. Blueprint: `docs/collatz
 - **Time-and-space compiler:** bounded-label decoders and central-extension lifting claim both time and memory
   preserved. **410-vertex Collatz** construction (not instantiated). A memory lower bound via an alternating-quadruple
   invariant and Bass–Serre trees.
-- **Toward a direct quiver computer:** an 11-vertex ReLU gate and a 5-vertex exponential capacity generator. Chaining
-  gates is blocked by the linear average channel (open).
+- **Toward a direct quiver computer** (batch 13).
+  - The difference channel of opposite-column pairs is nonlinear, Φ(x, y) = sgn x·sgn y·min(|x|, |y|) **[num]**.
+  - Counter network (16m + 1 vertices) with a 32-mutation zero test.
+  - A phase controller giving counter machines with Θ(T) time.
+  - Clipped-shear stacks with a supplied capacity, then capacity-free tensor-lane circuits.
+  - An 11-vertex ReLU gate **[num]** and a 5-vertex exponential capacity generator.
+  - Chaining gates was blocked by the linear average channel; batch 14 resolves this.
 - **Direct quiver computer** (latest batch, read in full).
   - **Arithmetic.** Composable 6-block ReLU macros with per-gate adaptive scales (routing identities |E| = L, E f =
     8b𝟏, …). An exact capacity detector: the output is either 0 or the full scale, never partial. Scale-safe guarded

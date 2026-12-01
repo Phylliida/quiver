@@ -55,6 +55,8 @@ unchanged. This is Grabowski's degree map in graded cluster algebras.
 | C8 | **gadget shift** δ ≡ 0 (mod 4), and independence of G_fg | [Lean] `GadgetMin/` | |
 | C9 | **reflection products mod 4** are ≡ I or ≡ Smat by parity of length | [Lean] `neg_not_prod_refl` (`Tang/SC2Mod4.lean`) | excludes the "−L" case in stage 2 (corrects a prover claim) |
 | C10 | **hidden batch reflections are ≡ I (mod 2)**, so selector orbits under one word have period ≤ 2, and even-batch stabilizers are closed under roots | [paper], argument checked (Minkowski) | the level-4 congruence subgroup is torsion-free |
+| C11 | **zero-mean markers telescope**: a frozen row (c, −c) on each pair has frozen corrections F_final − F_init = (d_final − d_init)·b, with b = H_v⁻¹k and k_i = \|c_{i,+}\| − \|c_{i,−}\|. So a marker can't distinguish computations with the same visible endpoint | [paper] (the prover: 200 exact tests) | the corrections cancel within each batch |
+| C12 | **history lattice**: in the 19-vertex selector quiver, the invisible shifts of the two data–selector entries form exactly 32ℤ × 16ℤ (16ℤ² in the 23–59-vertex selectors) | [paper] + the prover's exact checks | mod-4 commutation of the hidden and visible reflections |
 
 ## D. Group-level invariants used in the reductions
 

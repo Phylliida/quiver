@@ -46,3 +46,4 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | cone theorem in Lean (t = 1 first) | needs representation-theory infrastructure |
 | RACG embedding in Lean | via Tits' word problem rather than CAT(0) |
 | two-data-row rigidity | needed for the prover's distance claims and stage 3 |
+| single-selector rigidity (original 18-vertex weights): every selector's visible stabilizer image has an injective or abelian projection | 17,580 selectors and all one-sided words through length 18 support it [num]; equivalent to "no selected F₂ × F₂". False for redesigned weights (the 23-vertex selector) |
