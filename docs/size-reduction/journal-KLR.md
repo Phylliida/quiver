@@ -1,0 +1,30 @@
+
+## 2026-11-30T16:22:21-08:00 KLR assessment start
+- Step 1: clone Adian-Rabin repo (depth 1) into docs/papers/klr-adian-rabin; fetch arXiv 2609.10461.
+- docs/papers/*/ ignored. Cloning.
+- cloned OK. Reading LICENSE, toolchain, lakefile, manifest, README, AXIOM_AUDIT, Challenge
+- MIT licence (Qiuyu Ren 2026); toolchain v4.33.0, mathlib db584cd (tag v4.33.0). Checking installed toolchains; reading README etc.
+- v4.33.0 NOT installed -> cannot build (per rules). Main theorem is EXISTENTIAL (∃ P : FP 3 9). Reading audit/challenge/outline/root
+- presentation = Host.presentationOf datum, datum from Thue.exists_standingDatum. Listing files + scanning for sorry/axiom/native_decide/admit/opaque/unsafe
+- scan: no axiom/sorry/admit/native_decide/opaque/unsafe/implemented_by/extern hits. Reading Machine/FixedTuringMachine.lean, Computability.lean
+- base undecidability: from Mathlib Nat.Partrec.Code.eval (halting) via ToPartrec.Code.exists_code (EXISTENTIAL code c) -> PartrecToTM2 -> TM1 -> TM0 Post machine -> Thue. Reading Thue/Core, FixedSeed, StandingDatum
+- datum is choice-based (noncomputable Thue system, Fintype.ofFinite, seed via existential). Checking base: oneTape_halting_not_computable; and our WordProblem ComputablePred theorems
+- our Tang/Main: mutEquiv_undecidable for tangB0 (nbRels, explicit). Checking WordProblem/Main, Universal for nbRels and its sizes
+- our nbRels (explicit universal via Aanderaa-Cohen). Checking its gen/rel counts
+- our univTable: nQ=416006, nS=1250 -> fixed-source universal quiver ~1.5e11 via SC2+TwoGen; KLR would give 244/324. Reading Host/Presentation.lean and StandingDatum
+- Host.presentation F E P is an explicit computable def; only StandingDatum existence is non-explicit. Inspecting exists_standingDatum + FiniteReindex + Matiyasevich chain for choice
+- seed via enumeratedF (Set.Finite enumeration, choice). Fetching arXiv abs/PDF/source into docs/papers/klr-2609.10461/
+- abstract fetched; src is gzip; extracting into src/ (data only)
+- reading adian_rabin.tex (group, Thue system, lengths)
+- paper: F3,E3,P not explicit even in paper (faithful encoding eta of Matiyasevich eq.(6)). Checking our Word/IsTrivial defs and twoGen computability
+- writing lean/scratch-KLR/KLRSizes.lean: parametric transcription of the 9 relators, #eval NSC2 direct/twoGen
+- sizes: NSC2 324 direct / 244 twoGen; NSC1 327/247; NM 810/610; NTT 3074/2314; mTP 80/60. Checking noncomputable defs and Classical usage in their chain
+- compression is constructive: U₃ F E, V₃ F E explicit defs. Checking padding growth (powerCount/exponent)
+- padding polynomial (powerCount ≤ 2r). Reading formalization.yaml review status + comparator.json
+- checking Mathlib file paths used by KLR exist in our Mathlib (backport feasibility)
+- all 39 Mathlib imports exist in our Mathlib (2026-04-21). Static scan for metaprogramming/IO before any probe compile
+- no #eval/IO/macros: probe-compiling 4 leaf files (concatenated) with OUR toolchain in lean/scratch-KLR/probe (backport estimate)
+- probe: Probe1 (496 lines) 0 errors; Probe2 (299 lines, TM compilers) 2 errors at one spot
+- adding docs/papers/README.md entries; then writing KLR.md
+- verifying counts quoted in KLR.md (files, noncomputable)
+- KLR.md written and counts corrected (88 files, 92 noncomputable). Done.

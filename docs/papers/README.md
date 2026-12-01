@@ -65,3 +65,5 @@ Added for the ZF/ZFC machine instance (`docs/executable/ZF-MACHINES.md`, 2026-11
 | `k211-patel` | S. Patel, K211 review packet (bbchallenge wiki), 211-state TM, blank halting ⟺ ZFC ⊢ ⊥ (Lean 4.32.1; PA in Metamath Zero) | `Exec/ZFMachine.lean` (`zfTable`, `zf_halts_iff`) |
 | `k215` | V. Reshetnikov, ProveIt @c9dc7932, 215-state TM (Lean 4.32.0, Rocq 9.1; PA proof by E. Glazer) | `zfTable215`, `zf215_halts_iff` |
 | `jamesyc-BusyBeaver` | J. Chang, ZF192 (independence only; rejected); 71 MB clone, only `ZF192/` inspected | — |
+| `klr-adian-rabin` | M. Kegel, S. Y. Li, Q. Ren, Lean 4 formalization `32805433/Adian-Rabin` @fb4a401 (MIT, Lean/Mathlib v4.33.0, 28.3k lines): `∃ P : FP 3 9, ¬ ComputablePred P.wordProblem` and two Adian–Rabin families | assessment `docs/size-reduction/KLR.md` |
+| `klr-2609.10461` | M. Kegel, S. Y. Li, Q. Ren, *Small undecidable groups and unrecognizable 4-manifolds*, arXiv:2609.10461v1 (abstract, PDF, TeX source) | assessment `docs/size-reduction/KLR.md` |
