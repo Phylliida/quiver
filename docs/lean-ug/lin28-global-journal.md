@@ -30,3 +30,16 @@
   Gives N ≤ (2r−1)E + 2r + (M+I)/c ≤ 20(E+1) + 7200(M+I) (needs M, I ≥ 0; M = 21 + log₂R_ε, R_ε > 1).
 - Wrote Count.lean part 1 (episode_ratio_sum, dirty_card, episode_reset_bound(')); building.
 - Count.lean level A builds: episode_ratio_sum, episode_reset_bound('), pair_reset_bound, card_patterns_le, reset_total_bound, macro_bound. Committing.
+- Local layer is in (Local.lean, LocalHeights.lean): KRun, phase_reset_contraction, FK_after_central
+  (PropData needs distance fn d / neighbour nb on K ⇒ K connected), FK_sign_reversal, FK_compression_*.
+- Design of the concrete strategy (Strategy.lean): Cfg = (Γ : St B φ, ℓ : Option (Fin n), I : Finset (Fin n)).
+  LStep constructors: blocked (Euclid on blocking pair), macroFire (σ ∈ I), select (least σ in low(y); PSD test
+  via gram Γ (low y); reset clears I), within (Euclid on within-bin pair when bin has no Bad root).
+  FoldRoot y = Bad y ∧ Clean(bin y) ∧ y least Bad in its bin. Observations: thickness of all Euclid steps from
+  Accel.f3 (αh(x) ≥ h(y)/2 in both cases); every Euclid step changes the bin vector (thick single-root move
+  halves the height; compression: 4h(a)h(b) < h(x)h(y)); so dominance (I2) is NOT needed globally; inputs
+  needed: (I1) PE and (I3) imaginary direction only.
+- Now writing Strategy.lean part 1 (defs + per-step facts).
+- Strategy.lean part 1 (defs, LStep, IsMacro, bin arithmetic) written; building.
+- Strategy part 1 builds. Writing part 2: Setting structure, FireStep/MoveStep, step_shape, heights, partner, bins, binsum decrease.
+- Strategy part 2 builds (step_shape, step_ht_le, step_partner, step_bin_le, move_binsum_lt, clean_obtuse). Committing. Next: part 3 = runs, calm steps, frozen lemma, progress/termination, Π_φ at halt.
