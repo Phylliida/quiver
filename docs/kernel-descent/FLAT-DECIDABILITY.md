@@ -41,3 +41,30 @@ the key input below.
 Theorem 3, and then Theorem 4, on top of `Tang/Normalize.lean` (`normalize`) and `KDesc/`. The new ingredients are the
 mod-4 invariance and the flat-orbit bound, then a bounded search with a soundness/completeness proof, in the style of
 `kdDecide_iff`. Rough size: 1.5–3k lines.
+
+## Coverage (coordinator, 2026-11-30; `flat_coverage.py`)
+**Never mutation-acyclic.** A positive kernel vector with weak budgets survives every mutation: normalization gives
+a nondecreasing representative with the same endpoint column. An acyclic quiver with at least one arrow has a source
+vertex, whose row is ≥ 0 and nonzero, so it has no positive kernel vector. Hence Theorem 3/4 classes are never
+mutation-acyclic, and the hypothesis is a **certificate of non-mutation-acyclicity**.
+
+**Membership test.**
+- Necessary condition: in a covered corank-1 class, every member's primitive kernel generator is positive.
+- Descent: mutate at any k with `S_k < 2v_k` and transport v. The class is covered iff no coordinate ever drops to
+  ≤ 0; descent then ends at a weak source.
+
+**Measured coverage** (all-even entries):
+
+| n | entries | covered |
+|---|---|---|
+| 3 | exhaustive, \|b\| ≤ 12 | 282/2196 = 12.8% |
+| 5 | {0,±2,±4} | 1.4% |
+| 5 | {±2,…,±8} | 5.1% |
+| 7 | {0,±2,±4} | 0.7% |
+| 7 | {±2,…,±8} | 1.7% |
+| 9 | {±2,…,±8} | 0.4% |
+
+- **n = 3:** covered ⇔ mutation-cyclic (BBH: weights ≥ 2 and C ≤ 4), which agrees on all 2196 quivers. So for even
+  3-vertex quivers there is a complete dichotomy: mutation-acyclic, or covered by Theorem 3.
+- **Even n:** corank 1 is impossible, so Theorem 3 covers nothing. Theorem 4 needs a singular matrix, which is rare.
+- **Odd n:** coverage decays roughly like the chance that the kernel generator has constant sign.
