@@ -52,3 +52,6 @@
 * **Lemma 3.1 done**: CausalN.lean `causal_chain_N` (log2(H/h_i(t0)) <= 1 + 2ΔL), abstract over CausalHypN
   (partner not taller except at compressions, compression divides the height product by 4). Committing.
 * Next: update blueprint status; then counting arithmetic for the n^5 assembly (§3-§8 of the n^5 part).
+* Count.lean (overlap_telescope, good_sum, n^5/n^6 totals) committed. Imports appended to QuiverMutation.lean,
+  33 #print axioms lines appended to Tests/Axioms5.lean. Full library build OK; check_axioms.sh: 558 reports, 0
+  problems; check_closure --strict clean on all final LinN modules. Blueprint status + assembly checklist written.

@@ -106,7 +106,52 @@ Real lemma: `u_1 … u_m > 0`, `Σ_{r>k} u_r ≤ 9240 u_k`, `u_1 ≤ 4⁹M/Q₀`
 * 5.1–5.3, 6.1, §8, §9: counting arithmetic (`g ≤ 3n³(X+1)`, `Σ log₂ M_G ≤ 6n³(X+1)`, `Σ q_G ≤ 2n²(X+1)`,
   `N_reset ≤ 4·10⁶n⁴(X+1)`, `N_macro ≤ 3·10⁷n⁶(X+1)`).
 
-## Status
+## Status (2026-11-30): priorities 1–5 formalized, standard axioms, strict closure clean
 
-(updated as work proceeds)
-* 2026-11-30: blueprint written.
+All files: `lean/QuiverMutation/LinN/`. Every theorem below is hypothesis-free in the sense of the rules: the
+abstract lemmas (§5–§7) take, as named hypotheses bundled in a structure (`SegHyp`, `CausalHypN`, `Portion`,
+`KRun`), exactly the properties the strategy must supply; nothing is assumed beyond that. Total: 13 files, ~3430 lines (Lemma 2.1: ~1100).
+
+| item | declarations (file) | status |
+|---|---|---|
+| Lemma 2.1 count | `card_S_le`, `card_RS_le`, `card_RS_of_conn`, `card_le_two_pow`, `split_mem` (`RootBasic`, `RootCount`); `structure_AD`, `main_case`, `e6_false`/`e7_false`/`e8_false` (`RootStruct`); `chord_false`, `cycle_u_false`, `dtilde_false`, `config_false` (`RootConfig`); `card_le_of_emb`, `card_typeA`, `card_typeD` (`RootCount`) | done, unconditional |
+| Lemma 2.1 firing bound | `play_length_sq` (`RootCount`), `stutter_play` (`PSDComp`) | done, unconditional |
+| §1.1 model | `BCfg`, `Kind`, `BStep`, `BRun`, `IsMacro`, `Good` (`Batched`) | done |
+| Lemma 1.1 | `good_step`, `step_pos`, `round_disjoint`, `batch_fires`, `fairness`, `fired_inv` (`Batched`) | done |
+| PSD facts | `PDon`, `pd_of_proper`, `pdOn_of_ssubset`, `compOf*` (`PSDComp`) | done |
+| Lemma 2.2 | `phase_cost` (`4n² + 3n`), `phase_cost_six` (`6n²`, `n ≥ 2`), `Portion.cost_comp`, `Portion.cost`, `firings_le` (`PhaseCost`) | done; counts **every macro-step of a phase** (batch firings, finite-component firings, one per affine block) |
+| Lemmas 4.1–4.3 | `UK`, `UK_ge(_wired)`, `UK_step`, `UK_end_le`, `UK_sign_reversal(_wired)`, `UK_compression_short(_wired)`, `UK_compression_tall`, `disc_step`, `disc_telescope`, `future_budget` (`Budget`) | done (geometric inputs via Lin28 `PK_lt_wired`, `imaginary_direction_wired`) |
+| Lemma 6.2 / n⁵ Lemma 5.2 | `SegHyp`, `propagate` (`4C_d`), `cert_count` (`≤ 10n + 10` bad resets per segment; anchors may vary per reset) (`Certificate`) | done (abstract) |
+| Lemma 7.1 / n⁵ §6 | `geometric_count`, `geometric_count'` (`Geometric`) | done |
+| Lemma 3.1 | `CausalHypN`, `causal_chain_auxN`, `prod_drop`, `causal_chain_N` (`CausalN`) | done (abstract; reuses `Lin28.heightPot`) |
+| §5, §7–§9 arithmetic | `overlap_telescope`, `good_sum`, `reset_total_n5`, `macro_total_n5` (`3·10⁷n⁵(X+1)`), `reset_total_n6`, `macro_total_n6` (`Count`) | done |
+
+### Deviations from reduce-n-power (all harmless)
+* Lemma 2.1: classification-light route (mod 2 for `r ≤ 8`, types A/D for `r ≥ 9`); no E₈ lattice count.
+  The bound `4r²` is the paper's.
+* §1.1 model: a batch fires its members in any order (the paper: index order), and fold firings may use any positive
+  node of a finite component (the paper: least index). Both are generalizations. A round puts `J` into `I` before
+  firing the batch (the paper fires, then sets `I ← I ∪ J`); the sets are the same at every round.
+* Lemma 6.2: the formalized statement is the multi-anchor one of the n⁵ part (bound `10n + 10`), which implies the
+  n⁶ one (`9n + 11`), both `≤ 20n`.
+* Lemma 3.1: the proof gives `1 + (3/2)ΔL`; stated as `1 + 2ΔL`. Compression is assumed to divide the height product
+  by `≥ 4` (the paper: `> 4`).
+* No mathematical gap found in the formalized lemmas.
+
+### Assembly checklist (what remains for an unconditional Theorem N, n⁵ form)
+1. **State-level batched strategy**: replace `Lin28.LStep`'s `select`/`macroFire` by the batched round / batch
+   firing / finite-component firing / affine block steps (keep `blocked`, `within`, bins, epochs). Reuse
+   `Lin28.progress`, `halt_pi`, `exists_halt`, `frozen`.
+2. **Projection to `BStep`**: during a fold of `y` over `S = low y` (fixed in an epoch), the pairings of `y` with `S`
+   and its height form a `BRun` (as `Lin28.krun_of_firings`, `AccelReduceProof.step_of_fire`). Then `phase_cost_six`
+   bounds each phase, and `fairness`/`fired_inv` give `SegHyp.fair`/`pat_fired`.
+3. **Groups and segments** (n⁵ §3–§5): reference times, failure events, anchors; `g ≤ 2n²(X+1)`, overlap `≤ n`,
+   `log₂ M_G = 1 + d_G + 2λ_G` via `causal_chain_N` at `t_G`, segment count `s ≤ 4n²(X+1)`; sums by
+   `overlap_telescope`.
+4. **`CausalHypN` from the strategy**: refine `Lin28.step_partner` (partner not taller except at compressions) and
+   use `compression_height` for `comp_drop`.
+5. **`SegHyp` per segment**: `self_fire`/`other`/`nbr` from the step facts (pivots obtuse to certified roots),
+   `anchor` from `M_G`.
+6. **Tail inequality for Lemma 7.1**: `UK_end_le` at each good reset plus `future_budget` along the group interval
+   (discount `Q_ℓ` with `UK_sign_reversal_wired`, `UK_compression_*`).
+7. **Totals**: `good_sum`, `cert_count`, `reset_total_n5`, `macro_total_n5`.
