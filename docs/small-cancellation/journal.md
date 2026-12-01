@@ -333,3 +333,58 @@ gives `ε = !ε` directly from window injectivity.
 * Both instances use the twisted generators (`h_{g_j} = h_j h_x⁻¹`), so no nontriviality facts about G are needed.
 * Span check: one `decide +kernel` per instance on the first relator normal (mod nothing; integers ~330 digits),
   builds in seconds.
+
+## 2026-12-01 — NEW TASK: van Kampen band/corridor argument (A_joint(u_n) >= 2Delta+2delta+1 for G_tern)
+- reading prover-logs/collatz quiver.txt (~3042-4222) and docs/collatz/IDEAS.md
+- read prover argument (lines 3400-3990). Writing my part of docs/collatz/BAND-BLUEPRINT.md
+- blueprint written. Next: generic corridor layer. First: face-weight functional + monotonicity through vanKampen; corridor orbits.
+- worked out a rigorous region-bound proof (excursion tree + free-kernel letter tracking; fixes a double-crossing gap in the log). Updating blueprint.
+- appended §8 to BAND-BLUEPRINT.md (DIST agent had created the file with the interface). Starting generic layer: Corridor/Weight.lean
+- writing Corridor/Genus.lean (Qv, A/B swaps nondecreasing, isolate, genus Qv<=0, Euler => Qv=0)
+- Genus.lean builds: Qv_nonpos (genus>=0), Qv_eq_zero_of_euler. Next: bridge lemma (same face both sides => deletion disconnects).
+- writing Corridor/Split.lean (comp helpers, split_spec: same-face deletion disconnects, via Qv)
+- Split.lean builds (split_spec: bridge deletion disconnects). Next: converse van Kampen (Corridor/Converse.lean).
+- Design decision (face counting): token invariant tok : darts → ℕ (constant on inner faces, injective across inner
+  faces, face reading ~ entry tok). The vK diagram's tokens come from running the existing `bouquet` on a tagged
+  alphabet `A × Option (ℕ × ℕ)` (relator letter p of entry i tagged (i,p)). A dart-counting argument shows that each
+  tag occurs on exactly one inner dart (outer has one, tag classes are rev-closed hence even, inner darts total
+  Σ|ρ_i|), so inner faces ↔ entries. This needs no change to VanKampen.lean.
+- writing Corridor/Tok.lean (Inner, TokInv) and Corridor/VKTok.lean (tagged bouquet + counting)
+- Tok.lean builds. Writing VKTok.lean part 1 (tagged lists + list counting lemmas)
+- VKTok list lemmas build. Writing tag_count (dart counting => inner darts have distinct tags)
+- tag_count builds. Writing bouquet_tok (assembly: tagged bouquet + counting + untag)
+- VKTok.lean builds: bouquet_tok (van Kampen with face tokens) sorry-free. Next: folding the boundary with tokens.
+- writing Corridor/FoldTok.lean (fold_outer_tok, fold_reduce_tok)
+- fold_outer_tok builds. Writing fold_reduce_tok
+- FoldTok.lean builds (fold_reduce_tok). Next: converse van Kampen with tokens (Converse.lean).
+- writing Corridor/Converse.lean part 1: tree_trivial (rev-closed face reads 1)
+- tree_trivial builds. Writing converse_tok (merge-induction)
+- coordinator: DIST agent takes diagram-free parts (affine c-bound, |b_n|_H, K-structure + descent + l_X bound, deltaW_le_ext); interface will be §8a in BAND-BLUEPRINT.md. I keep: weights, genus, corridors, cutting, converse vK, CL, excursion tree, final assembly.
+- Converse.lean builds (converse_tok). Next: Corridor/Cut.lean: outer_merge_tok, split_pieces_tok, then cut_corridor (walk: merge corridor faces into outer, split at the end).
+- outer_merge_tok builds. Writing comptok_of + split_pieces_tok
+- §8a interface published (Collatz/Tern/{Britton,CUses,KStruct}.lean). My target: 2*DeltaW n <= D.countP (charged && !isCRel). Continue corridor layer.
+- Cut.lean part 2 builds (split_pieces_tok). Next: cut_corridor (the walk).
+- KEY DESIGN for the region bound (resolves the descent formalization): keep the special segment s = B_n fixed and
+  only pinch inside τ (linear innermost pinch). Invariant: every τ-segment lies in K and every K-letter b_γ of its
+  reduced form satisfies Area(w) + dist_ext(γ,1) ≤ Area(w₀). A pinch step adds ≤ edge weight ≤ |v| to the letters of
+  θ(v) while Area drops by |v|. At the end τ_f = B_n⁻¹ forces Area(w₀) ≥ dist_ext(n,1) ≥ DeltaW n. No double counting
+  (a max-type bound per letter, never summed).
+- Generic tools still needed: cut_corridor (walk + pieces), reglue identity, linear innermost pinch CL.
+- writing cut_corridor in Cut.lean
+- cut_corridor builds (walk + pieces as derivations).
+- Region-bound recursion refined: state = reduced word ω starting at the special segment Sp; invariant: every
+  non-special segment lies in ⟨b_γ : γ ∈ Cert⟩, Sp ∈ ⟨Cert⟩ b_{a^n} ⟨Cert⟩, where
+  Cert = {γ | dist(γ,1) + Area(ω) ≤ Area(w₀)}. Free reduction is harmless, so each round rebuilds the diagram by
+  vK + fold.
+- CL_linear needs a recursion into the Z₁ piece *diagram* (exact boundary sideB ++ P₁). To get a clean TD for the
+  piece: destroy the other component (isolate swaps keep Euler; S closed under φ and rev). Then reglue
+  algebraically.
+- writing Corridor/Destroy.lean (destroy_set)
+- destroy_set builds. DIST done: bandLower_of_ts in Collatz/Tern/BandSplit.lean; my target: ts-count >= 2*DeltaW n. Reading §8a.
+- §8a read: side_cost_ge counts sideGen letters (a^M, p, b_c); corridor faces give one sideGen letter each. Plan: walk_corridor (merge phase, returns final diagram), reglue, pinch_linear, CL_alg, RC, top-level.
+- writing Corridor/Walk.lean (walk_corridor)
+- walk_corridor builds. Writing reglue + final_split (Walk.lean)
+- reglue builds. Writing tokinv_of, Cyc.of_agree, final_split
+- final_split builds. Writing Corridor/Pinch.lean (pinch_linear)
+- pinch_linear skeleton builds; filling token bookkeeping (case A then B)
+- Pinch.lean builds: pinch_linear (corridor lemma, linear form) sorry-free.

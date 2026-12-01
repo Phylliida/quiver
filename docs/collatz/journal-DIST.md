@@ -166,3 +166,4 @@ tern_distance_digits_of_band: 8𝒮 ≤ d + 44. All std axioms (scratch-DIST/Axi
 - Tern/Britton.lean builds (hlen3_bx_ge, heval3_length_ge, hlen3_gen_mul_bound). Writing Tern/CUses.lean.
 - Tern/CUses.lean builds (c_uses_ge). Writing Tern/KStruct.lean.
 ## §8a ITEMS DONE: Tern/Britton.lean (hlen3_bx_ge, heval3_length_ge, hlen3_gen_mul_bound, cdist_le_ext), Tern/CUses.lean (c_uses_ge), Tern/KStruct.lean (K3, reduced-letter lemmas, mem_toWord_θ3, side_cost_ge), Tern/BandSplit.lean (bandLower_of_ts). Std axioms (scratch-DIST/Axioms8a.lean).
+## NORM ROUTE (2026-12-01): coordinator task — 56 (Collatz) / 64 (KLR) vertices. Reading docs/size-reduction/NORM-ROUTE-BRIEF.md.
