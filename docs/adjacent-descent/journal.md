@@ -1308,3 +1308,8 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - U_k gadget + tail: X ≈ s + (L/2)·log2ρ (X=X_lb). v5 target: X ≤ C n (log2(2+ρ) + s + 1); corollary via Mahler/Hadamard log2ρ ≤ n(½log2 n + s + 1). Reading prompt to revise.
 - Writing XBOUND v5 (v4 backed up): target X ≤ C n (log2(1+ρ) + s); data/barriers corrected (n(s+1) false: star+path, core+tail; s term: U_k).
 - XBOUND v5 done; RX2 in PROVER-INSIGHTS.
+- USER: what else to formalize while waiting? Checking blueprint lever list.
+- Found: completeness uses exists_nonzero_rows (any nonzero rows work) ⇒ grid row loop (n² factor) removable: compute first nonzero rows, 4(2n+1) choices; Z^57 → Z^55. Cache lever: run Z^53 → Z^46 (validity checks also Z^46) ⇒ ~Z^50. Proposing menu to user.
+- USER: start agents for (1) drop grid row loop, (2) cache root approximation. Gathering pointers for prompts.
+- Launching agents: A_Rows (drop row loop → Z^55) and A_Cache phase 1 (cached-root oracle + exactness + per-query cost).
+- Launched A_Rows (target mutationAcyclic_in_P_N3_sharp, Z^55, files E2E/A_Rows*) and A_Cache phase 1 (cached-root oracle, files E2E/A_Cache*; phase 2 via SendMessage after A_Rows). Both journal in docs/lean-ug/e2e-A-journal.md.
