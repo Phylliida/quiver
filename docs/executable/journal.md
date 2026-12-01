@@ -312,3 +312,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: Ren three_packing needs Q : FP 2 84 Normalized + CentrallyClosed + Noncyclic -> Collatz 40 needs full conversion pipeline (multi-day). Writing prover prompt for <=6-relator Collatz group (-> 52/48/44).
 - 2026-12-01: SC agent: band_lower PROVED (Band/ 7 files 1800 lines). Verifying.
 - 2026-12-01: band VERIFIED + tern_distance_digits (unconditional, 8·digitsSum ≤ d+44). Committing.
+- 2026-12-01: N2 reported done (normThm). Verifying.
+- 2026-12-01: N2 VERIFIED. Committing.

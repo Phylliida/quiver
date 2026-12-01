@@ -70,3 +70,8 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
 - **Odd normal counts, no padding (Lean, 2026-12-01):** `Tang/InstanceSC2E.lean` proves `refl_iff_mutEquivSC2E`, the SC2
   instance for any parity of m. It uses a signed pairing matrix (same magnitudes as `EmatQ`) plus a mod-p
   injectivity certificate. This saves 4 vertices whenever m is odd: the norm route goes back to Collatz **56**, KLR 64.
+- **Norm route, N2 done (Lean, 2026-12-01):** `NormRoute.normThm`: for any finite presentation and window-certified words,
+  `IsTrivial rels u ↔ z_u ∈ ⟨⟨θ(g)g : g ∈ TLN⟩⟩`, where TLN = [T, G, T⁴G, acd, adc] ++ [q_r T] (r + 5 words, so m = r + 6).
+  - Reverse: evaluate into (C × C) ⋊ ℤ with C = J₀/⟨⟨ψR ∪ σψR⟩⟩.
+  - Forward: [L, R] = 1 in V and centrality of the q_r.
+  - No Ol'shanskii. Next: N3, the quivers (Mat 56 / Mat 64 via `InstanceSC2E`).

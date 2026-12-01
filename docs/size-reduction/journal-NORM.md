@@ -6,3 +6,10 @@
 - wrote NormRoute/Words.lean; building
 - wrote NormRoute/Cert.lean (msort cert + Collatz family 146/23); timing build
 ## N1 DONE: NormRoute/SymCEP.lean (symm_twist_mem_iff), Words.lean (XY words in R, iota_cdW, jred), Cert.lean (msortF certificate; winHyp_col / winHyp_klrN : 146/23, σ-closed 12/8 words; KLR = 4 of the Collatz words). Std axioms (scratch-NORM/AxiomsN1.lean). Cert build ~3 min.
+- N2 start: NormRoute/NormDefs.lean (κ/tgW, hFn, TLN, iota∘sigma=ψ), NormRev.lean (Ev into (C×C)⋊ℤ), NormFwd.lean (V-centralizer).
+- wrote NormRev.lean part 1 (C, σC, ρC, AN, Ev, Ev_κ, Ev_θκ); building
+- NormRev part 1 builds. Adding Ev_norm, N_le_ker, norm_rev.
+- coordinator: drop TGT padding; N3 targets 56/64 via Tang/InstanceSC2E (refl_iff_mutEquivSC2E with E-injectivity cert). Removing tgtW from TLN; fixing NormRev.
+- NormRev builds (norm_rev). Wrote NormFwd.lean (forward + normThm); building
+## N2 DONE: NormDefs (TLN without padding: T,G,T⁴G,acd,adc,q_rT; length r+5), NormRev (Ev into (C×C)⋊ℤ; norm_rev), NormFwd (norm_fwd; normThm : IsTrivial rels u ↔ mk (zW ξ u) ∈ NsubJ (TLN rels ξ)). Std axioms (scratch-NORM/AxiomsN2.lean). Next N3 via InstanceSC2E.
+- N3 start: reading InstanceSC2E, QuiverJ, brief Update 2
