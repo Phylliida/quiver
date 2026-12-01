@@ -56,6 +56,7 @@ Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/
 | recursive packing | **43** = 35 + 4⌈log₂log₂ r⌉ | CEP at 3 levels and selector soundness |
 | octahedral initializer | 39 | needs S₄ in the baseline quotient (impossible in the current baseline) |
 | **3-relator universal group** (Ren 2026) | **35** = 4·3 + 23 | Ren's preprint, CEP **once**, selector soundness; prompt `docs/size-reduction/PROVER-PROMPT-CEPFREE-35.md` |
+| four-batch baseline + 3 helpers | 31 (target) | **open**: the new helpers impose θ(g)g and θ(h_g)h_g with h_g = α(g)⁻¹Gα(g)⁻¹, which don't force centrality |
 
 **For our verified pipeline:** importing Ren's 2-generator 3-relator group would give **100 vertices** with SC2 (no
 new theory), and ~52 with small cancellation. A Ren-import investigation is queued.

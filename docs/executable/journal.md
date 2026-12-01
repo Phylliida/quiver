@@ -236,3 +236,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: wrote docs/size-reduction/REN-PORT-BRIEF.md; Ren port queued at front (both agent slots busy).
 - 2026-11-30: distance agent reports D2 (Distance.lean) + D3 (GradedHNN, BrittonCount: hlen_bb_ge 2δ+1). Verifying: grep, statements, build, axioms.
 - 2026-11-30: D2+D3 VERIFIED (build OK, 6 thms std axioms). Committing; resuming agent on D4.
+- 2026-11-30: user: check logs for new content.
+- 2026-11-30: new: ig3 18326–18890 (19-vertex 4-batch baseline, E4=<T,G|[T^2,G]>, lattice 64Zx16Z; 31 open), Collatz 14223–15057 reading.
+- 2026-11-30: new batches recorded (ig3 18326–18890 4-batch baseline VERIFIED static via baseline19_check.py; Collatz batches 14+15 in IDEAS.md); wiki updated. Committing.

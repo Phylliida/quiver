@@ -63,6 +63,10 @@ Next: D4 (the affine action, ℓ ≥ \|b_n\|_H) and D5 (assembly).
   - **Claim:** for a fixed two-stack machine, d_μ = Θ(T(C)) and peak bits Θ(S_max), on one fixed quiver.
   - **Size and checks:** enormous (~6·10⁸ vertices for one push's scheduler). The prover replayed 185/291/813-vertex
     demos. Unverified by us.
+  - **Controller compression** (batch 15): selector and busy bit, unequal-sized blocks via a four-square norm fix, a
+    shared scale with a 4-block macro, Pfaffian marker reduction, one shared freezing guard, a sliding instruction
+    pointer and sparse affine legality tests. One push goes 5.9·10⁸ → **36,241** vertices and 133k mutations. The
+    prover replayed a 358-vertex demo.
 
 ## Not progress on Collatz itself
 

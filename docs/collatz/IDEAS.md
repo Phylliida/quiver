@@ -224,3 +224,64 @@ These lines had been summarized in the wiki only; this is the full review.
 - **5-vertex capacity generator:** (M, N) ↦ (15M − 4N, 4M − N); follows from the pair formula.
 - The **linear average-channel obstruction** blocks composition. Batch 14 (lines 12600+, recorded in the wiki
   COLLATZ page) resolves it with per-gate adaptive scales.
+
+## Fourteenth batch (`collatz quiver.txt` lines 12600–14222), coordinator review 2026-11-30 (read in full)
+**Composable arithmetic.**
+- *Re-pairing obstruction:* within-class differences stay linear under any re-pairing of duplicate columns.
+- *Routing:* L = H𝟏𝟏ᵀ + 2cffᵀ + 2akeᵀ + 2bekᵀ with E = (eeᵀ) ⊙ L gives |E| = L, Lf = 8cf, Eᵀf = 8a𝟏 and Ef = 8b𝟏
+  (identities checked by hand).
+- *Per-gate adaptive scales:* helper blocks with invariant A_i − 4A_u = 0 and growth 55M ≤ M′ ≤ 63M.
+- *Six-block ReLU macro* (Load, Read, Evaluate, Load, Evaluate, Read) gives z_j += 64k·ReLU(ℓ(z)) and restores all
+  scratch registers. With insufficient scale it computes 64k·min(a, ReLU) instead.
+- *Mutation count:* 48L + 16k(6G + 2) mutations, so time O(T + S_max) and peak bits O(S_max).
+- *Guarded instructions:* compute–update–uncompute with D = 64⁴ and D(z) = (F(z) − z)/D, using that F is an involution.
+- *Prover's checks:* a 185-vertex replay of two chained gates, (6, −2, 4) → (6, 382, 23300).
+
+**Capacity-safe stacks.**
+- Length witness (M_n, N_n) = A^{2n}(8, 8) with A = [[t²−1, −t],[t, −1]], plus a digit register s += D·d·M.
+- **Capacity detector** M_a(τ) = ψ_a(2(a − Lτ)) ∈ {0, a}: there is no partial case.
+- Scale-safe guarded circuit G_j = Kψ_a(V_j − ΣP_i − Ka + M). It tests the *larger* endpoint, so F_a² = id.
+- Negative scale levels are safe: JAJ = A⁻¹ gives M_{−k} = N_k.
+- Prover: 15,668 cases, 0 errors.
+
+**Scheduler.**
+- Private occurrence tags t₁i₁t₂t₁i₂…, which give simple cycles in the phase hypercube.
+- Degree-3 legality polynomials, with the 5-coordinate M₅ correction keeping arithmetic routing intact.
+- Permanent-escape soundness; all-mutable via markers, mirror, prime gcds and freezing triangles.
+
+**Claimed theorem.** For a fixed deterministic two-stack machine: B* ~ B(C) iff C accepts, with d_μ = Θ(T(C)) and
+σ_μ = Θ(S_max + 1). The space lower bound is via deletion of repeated matrices and the increment-preserving
+normalization. Size: ~5.9·10⁸ vertices for one push.
+
+**Status:** [paper] plus the prover's demos (185 / 291 / 813 vertices). Not audited by us.
+
+## Fifteenth batch (`collatz quiver.txt` lines 14223–15057), coordinator review 2026-11-30 (read in full)
+Controller compression for one guarded push. Projected size went 5.9·10⁸ → 174,214 → **36,241** vertices, and
+compiled length went 2.2·10⁸ → 536,928 → 132,976 mutations per push.
+
+**Techniques** [paper; the two identities checked by hand].
+1. **Selector + busy bit:** at most 91 phase terms per block, down from 5,053.
+2. **Merged phase characters:** 2 coordinates each, with weights (W ± a). The coefficient lives in the weights.
+3. **Unequal-sized blocks.**
+   - Compatibility needs ‖c_i‖² = ‖c_j‖², which needs at most 4 extra coordinates (Lagrange four squares).
+   - Anchor correction U = R + p_i e_jᵀ + e_i p_jᵀ − d·e_i e_jᵀ, with p_i = −2c_i − Rc_j and d = c_iᵀp_i. It gives
+     Uc_j = −2c_i and Uᵀc_i = −2c_j (checked by hand; needs equal norms).
+4. **Shared scale and reservoir:** the ReLU macro shrinks to 4 blocks (L V L V), giving 64k·ψ_a(λ) (checked case by
+   case).
+5. **Markers:** only enough to kill ker E (Pfaffian perfect matching among auxiliary coordinates), plus one dense label
+   row: 757 + 1 markers.
+6. **One shared freezing guard** replaces all freezing triangles.
+   - Its kernel equation Σ 2Rp_f·v_f = 0 forces v_f = 0.
+   - A mutation at the guard doesn't change the f–f entries (its arrows to the f's all have the same sign, so the
+     corrections cancel) and commutes with everything else.
+7. **Sliding instruction pointer** A B t_{j+1} A B t_j: L + 1 tags instead of 4L.
+8. **Sparse phase separation.** A linear legality test exists iff no forbidden feature vector lies in the span of the
+   allowed ones (a finite union of proper hyperplanes can't cover ℚⁿ). Result: 57 constant, 334 affine and 2 quadratic
+   tests.
+
+**Prover's checks:** 472,779 phase/gate checks with 0 errors; a 358-vertex all-mutable demo, (2,0,0) → (2,0,64),
+replayed forward, inverse and raw.
+
+**Open (the prover's):**
+- reusable subroutines and a binary instruction pointer;
+- which transition graphs admit purely affine legality tests.
