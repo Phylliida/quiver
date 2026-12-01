@@ -324,3 +324,5 @@ import QuiverMutation.E2E.A_RowsFrame
 import QuiverMutation.E2E.A_RowsDecide
 import QuiverMutation.E2E.A_RowsCost
 import QuiverMutation.E2E.A_RowsFinal
+import QuiverMutation.E2E.A_Cache
+import QuiverMutation.E2E.A_CacheCost

@@ -267,3 +267,28 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Blueprint (A4) line numbers updated after removal. Rebuilding root module + check_axioms 5 again.
 - Blueprint (A4) build line added. Checking git diffs of shared files before committing.
 - Journal reorganized: A_Rows lines moved out of the A_Cache section (they had been appended after its heading).
+
+
+## A_Cache agent (2026-12-01)
+
+- Start: reading blueprint (A),(A3), RAWO notes, ExactOracle, SelectCost, A_Sharp/A_SharpC to design cached-root oracle.
+- Read blueprint (A3) + journal. Now reading ExactOracle.lean in full.
+- Read ExactOracle (signOf = bisect k(G) steps then signAt; plan: split signOf into bracket + evaluation-at-a). Next: AccelImpl RawO, SelectCost signOfC, rawO def.
+- Read ExactCost (signCostB, signCost_le, Gv/Gquad length/lnorm), A_DecideCost (CoV, cost_rawO_lin_V). Next: how completeness builds the Oracle from rawO (exists_oracle, oracle_data).
+- Design: signAt (decision at a point), precK/precKB, signCacheC (hit test len<=l0 & lnorm<=lam0 -> eval at cached a0, charge evalCostB; else signOf/signCost), rawOC (sg twist), rootCacheC setup (charge = bisection term of signCostB). Reading A_SharpC PH.CoNC for constants style.
+- Read A_SharpC PH.CoNC (T2 = eval term <= 331822656 Z^26 already inside), A_DecidePoly PH/t2 calculus, runOneN2. Note: t depends only on the seed (fch), so phase 2 can cache once per seed. Checking PH.cJumpCoC statement.
+- Finding: PH.cJumpCoC has a Co-free term 6 Z^42 (constJ: 2 psdCost = 2(n+1)^12 231^10 bounded by Z^42); phase 2 must re-bound constJ (~1.1e6 Z^35) to reach macro-step Z^35.
+- Writing lean/QuiverMutation/E2E/A_Cache.lean (precK/precKB, signAt, signAt_spec, signCache, rootCache, cacheRaw, rawOC, val equalities, oracleOfVal, seed-level oracle_data_cache).
+- A_Cache.lean drafted (~430 lines). Compiling with lake env lean (log in scratchpad/cache/).
+- Fixes: h2k rewrite, mkCacheOracle noncomputable. Recompiling.
+- A_Cache.lean compiles (exit 0, no warnings). Writing A_CacheCost.lean (lamV, CoS/CoE split of CoV, rootV/rootN, rawON, hit/miss/max/V cost lemmas, PH.CoENC <= 331822656 Z^26 by copying PH.CoNC bit calculus).
+- A_CacheCost.lean drafted. Building A_Cache olean (lake build module) then compiling A_CacheCost.
+- A_CacheCost.lean compiles (exit 0, no warnings). Next: build module olean, scratch axiom check of new decls, then append import + #print axioms lines.
+- Both modules build (lake build). Writing scratch axiom file with the new declarations.
+- Scratch axiom check: 48/48 standard. Running strict closure check.
+- Strict closure: 313 modules, clean; no sorry/native_decide/axiom. Appending imports to QuiverMutation.lean and 48 #print axioms lines to Tests/Axioms5.lean.
+- Full library build (lake build QuiverMutation) running, log scratchpad/cache/full.log.
+- Full library build OK (9042 jobs). Running check_axioms 5.
+- check_axioms 5 OK (429/429). Writing blueprint section (A5).
+- Blueprint section (A5) written. Next: commit my files only.
+- Journal: moved two A_Rows lines (appended after my heading) back into the A_Rows section. Committing my files: A_Cache.lean, A_CacheCost.lean, 2 import lines, 48 axiom lines, blueprint (A5), this section (staged blob = HEAD + my section; A_Rows' 3 uncommitted journal lines left unstaged).

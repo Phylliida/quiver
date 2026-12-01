@@ -411,6 +411,76 @@ Build: `lake build QuiverMutation` builds the root module (the lib glob fails on
 `Collatz/Tern/Britton.lean`, not imported); `check_axioms.sh 5` OK (381/381). Remaining factor of the grid: the
 `4(2n+1)` choices `(σ, ε, j)` (one power of `Z`); per run, the root-approximation cache of (A3) would give `Z⁴⁶`.
 
+### (A5) cached root, phase 1 — owned by helper "A_Cache" (files `E2E/A_Cache.lean`, `E2E/A_CacheCost.lean`)
+
+Updated 2026-12-01. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_Cache agent"). Oracle level only (no runner change yet).
+Both files build (`lake build QuiverMutation`, 9042 jobs), standard axioms only (48 lines in `Tests/Axioms5.lean`;
+`check_axioms.sh 5` OK, 429/429), no sorry/native_decide/new axioms, strict closure clean (313 modules). Line counts:
+`A_Cache` 581, `A_CacheCost` 379.
+
+**Idea.** `Exact.signOf G` = bisection for `t` to the depth `precK G`, then a decision by the value of `G` at the
+bracket end (`signOf_eq_signAt`, `rfl`). The old charge splits the same way: `signCostB = setupCost + evalCostB`
+(`signCostB_split`, `rfl`), so `CoV n β V = CoS n β V + CoE n β V` (`CoV_split`, `rfl`) and `CoN = CoSN + CoEN`. The
+cache does the bisection once, at the depth `precKB ℓ₀ λ₀` that `signCostB` charges for all polynomials of length `≤ ℓ₀`
+and norm `≤ λ₀`; a query whose polynomial passes the syntactic test `cacheHit ℓ₀ λ₀ G` (length `≤ ℓ₀`, `lnorm ≤ λ₀`) is
+decided at the cached point and charged `evalCostB` only; any other query falls back to the full `signOf`, charged
+`signCost` exactly as before. `t` depends only on the characteristic polynomial, so one cache serves a whole seed.
+
+| charge | old (`rawO`) | cached (`rawOC`, cache built for `VN n β`) |
+|---|---|---|
+| one-time setup | — | `CoSN n β ≤ CoN n β ≤ 64011000 Z³³` (`PH.CoSNC`) |
+| query on `Small (VN n β)` | `CoN n β ≤ 64011000 Z³³` | **`CoEN n β ≤ 331822656 Z²⁶`** (`PH.CoENC`; `≤ Z³⁷`, `PH.CoENpow`) |
+| query on `Small V`, `V ≥ VN` | `CoV n β V` | `≤ CoV n β V` (`cost_rawOC_lin_V`, `cost_rawOC_quad_V`) |
+| any query | `c` | `≤ max (evalCostB ℓ₀ λ₀) c`; `= c` on a miss (`cost_rawOC_*_le`, `cost_rawOC_*_miss`) |
+
+Declarations, `E2E/A_Cache.lean` (exactness):
+* `precK` :41, `precKB` :46, `signAt` :50, `signOf_eq_signAt` :58, `precK_le_precKB` :62, `precKB_mono` :93;
+* **`signAt_spec`** :111: for every rational `a` with `|a| ≤ S`, `|a − t| ≤ (hi − lo)/2^{precK G}`, `t ≤ S` and
+  `G(t) = t^M V`: `signAt S (q n − 1) a G = sign V` (the proof of `signOf_spec` with the bisection point replaced by
+  `a`; only the Liouville data `c, w` are used);
+* `rootCache` :217 (left end after `precKB ℓ₀ λ₀` bisection steps), `rootCache_spec` :221 (`|a₀| ≤ S`,
+  `|a₀ − t| ≤ (hi − lo)/2^{precKB}`), `cacheHit` :245, `signCache` :250;
+* `signCache_eq_signOf_of` :254 (any good cached point), **`signCache_eq_signOf`** :281: under the hypotheses of
+  `Exact.mkOracle`, `signCache … (rootCache …) G = signOf … G` for every `G`;
+* charges: `bitsB` :296, `setupCost` :301, `evalCostB` :306, `signCostB_split` :310, monotonicity in `λ` :313–333;
+  `rootCacheC` :341 (the setup, `cost = setupCost`), `signCacheC` :352, `val_signCacheC` :356, `cost_signCacheC` :360;
+* **`cacheRaw`** :369 (an `Accel.RawO n`, counterpart of `Exact.rawOracle`), **`cacheRaw_lin_val`** :382,
+  **`cacheRaw_quad_val`** :395: `((cacheRaw … (rootCache …) …).lin v).val = ((rawOracle …).lin v).val` (and `quad`);
+* `oracleOfVal` :412 (an `Oracle φ` with raw part `R` from an exact `O : Oracle φ` and equal answers),
+  `mkCacheOracle` :424 / `mkCacheOracle_toRawO` :437 (raw part `cacheRaw`, `rfl`);
+* **`rawOC`** :451 (counterpart of `DecideW.rawO`, sign `sg`, bracket `[0, S]`), `rootS` :458, `rootSC` :462 (setup of a
+  seed), **`rawOC_lin_val`** :469, **`rawOC_quad_val`** :487: equal answers to `rawO` on every query;
+* at a seed (`SpectralData Q`, `hgram`, `hU`, `hcox`, `hβ`, as `A_TwoCert.oracle_data`): `seed_hyps` :507,
+  **`rawOC_seed_val`** :542 (equal answers to `rawO` at every grid point, every query), **`oracle_data_cache`** :561
+  (one `t`, and for every grid point with `sg = ±1` an `O : Oracle (sg • ψ)` with `O.toRawO = rawOC … (rootS …) …`).
+
+Declarations, `E2E/A_CacheCost.lean` (charges): `lamV` :37 (`3 gW(V)²`), `CoS` :40, `CoE` :44, `CoV_split` :48,
+`CoV_mono` :62, `CoSN` :67, `CoEN` :70, `CoN_split` :72, `rootV` :78 / `cost_rootV` :84 (`= CoS n β V`), `rootN` :91 /
+`cost_rootN` :93 (`= CoSN n β`), **`rawON fch Bs β a₀ ch`** :96 (the runner's cached oracle at grid point `ch`);
+`cost_rawOC_lin_eq` :105 / `cost_rawOC_quad_eq` :120 (hit: `evalCostB`, miss: the `rawO` charge), `cost_rawOC_lin_miss`
+:138, `cost_rawOC_quad_miss` :143, `cost_rawOC_lin_le` :149, `cost_rawOC_quad_le` :157; `hit_Gv` :174, `hit_Gquad` :193
+(queries on `Small V₀` are hits for the cache built for `V₀`); **`cost_rawOC_lin_hit`** :211 / **`cost_rawOC_quad_hit`**
+:218 (`= CoE n β V₀`, any cached point), **`cost_rawOC_lin_V`** :227 / **`cost_rawOC_quad_V`** :237 (`≤ CoV n β V` for
+`V ≥ V₀`); `evalCostB_nat` :250, **`PH.CoENC`** :268 (`CoEN ≤ 331822656 Z²⁶ = 81·64·253² Z²⁶`: `ℓ + 1 ≤ 9Z²`, `ℓ ≤ 8Z²`,
+`bitsB ≤ 253 Z⁹`, the bit calculus of `PH.CoNC`), `PH.CoENpow` :344, `PH.CoSNC` :351, **`cost_rawON_sharp`** :361 (for
+`ch ∈ choices n` and every `a₀`: all linear and quadratic queries on `Small (VN n β)` cost `≤ 331822656 Z²⁶`).
+
+What phase 2 needs from the existing runner and cost chain:
+* **Runner.** Compute `a₀ := (rootN fch n β).val` once per seed (after `berkC`; charged `CoSN ≤ 64011000 Z³³` once per
+  seed, not per run) and use `rawON fch Bs β a₀ ch` in place of `rawO fch (Sb n β) Bs ch…` in `runOneN2` (start,
+  `ψ(w) > 0`, `runWildC2`), and `rawOC fch (Sb n β) Bs (ellW n) (lamV n β (VN n β)) a₀ r r 1 0 0` for `lamO`.
+* **Soundness and completeness.** Wherever `oracle_data` / `exists_oracle` produce `O'` with `O'.toRawO = rawO …`
+  (`runOneN2_sound`, `wild_every_run_two`, `decidePWN2_complete`, `lamO_exact`), use `oracle_data_cache` (same
+  hypotheses) or `oracleOfVal O' (rawON …) (rawOC_seed_val …).1 (rawOC_seed_val …).2`; every run lemma stated for
+  `O : Oracle φ` then applies unchanged. `lamO_exact` transfers by `rawOC_seed_val` (equal answers).
+* **Cost.** All runner queries are already charged through hypotheses `∀ v, Small (VN n β) v → cost ≤ Co`
+  (`cost_jumpC_leS`, `cost_validC_le`, start, certificate), so `cost_rawON_sharp` supplies them with
+  `Co = CoEN n β`. But `A_SharpC.PH.cJumpCoC` (`cJumpS ≤ 1310 Z⁹ Co + 6 Z⁴²`) has a `Co`-free term `constJ ≤ 5 Z⁴²`
+  (`A_Sharp.PH.constJ_le`) whose `Z⁴²` is `2·psdCost n = 2 (n+1)¹² 231¹⁰`, bounded crudely by `Z¹²·Z³⁰`. To reach the
+  macro-step `Z³⁵`, phase 2 must re-bound it: `2·231¹⁰ (n+1)¹² ≤ (2·231¹⁰/6²³) Z³⁵ ≈ 1.1·10⁶ Z³⁵` (the rest of `constJ`
+  is `≤ Z¹⁴`, `CFPS₀ ≤ Z³³`). Then macro-step `≈ 1310·331822656 Z³⁵ ≈ 4.35·10¹¹ Z³⁵`, run `≈ 6.1·10¹⁹ Z⁴⁶`
+  (`NN_le_C`), validity checks `(NN+2)·cValid(CoEN) ≈ Z³⁹` per run, setup once per seed.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)
