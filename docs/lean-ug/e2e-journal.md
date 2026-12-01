@@ -13,3 +13,7 @@
   eta = 1 by using target functional eta • phiU. hmin_U := (sum_a |psi e_a|)/(n*BnC) is intrinsic.
 - Acceptance: certStageC on the run's end state (reaching acyclic Gram alone is not a certificate).
 - Blueprint written (docs/lean-ug/E2E-LINN-BLUEPRINT.md). Committing blueprint+journal, then messaging main.
+- Step 3 start: writing E2E/Strategy.lean (generic GStep, bridge raw, lift).
+- Coordinator: (A) is final target; design GStep for deterministic implementations (step-function interface); message main with exact names/types when stable. A_* files belong to another agent.
+- Strategy.lean compiles (generic GStep, bridge, gstep_lift, gtrace interface). Sent names/types to main. Next: Transport.lean.
+- Transport.lean compiles (gstep_tr_iff, gcounted_tr_iff). Committing. Next: Wild.lean core (copy of cert_stage_alg with LinN).
