@@ -155,3 +155,35 @@ axioms propext/Classical.choice/Quot.sound): `Tang/SCInv.lean`, `Tang/SCMat.lean
   - Plausible; would need care.
 - **Obstruction to signed doubling:** reflections with all Gram entries ≤ −2 generate a free product of involutions,
   which contains no ℤ², while Tang's group contains `(h,1), (1,h)`. Plausible.
+
+## Lean plan, stage 2 (implementing agent, 2026-11-30)
+**N = 4m + 4** (main `4m`, data rows `4`): ⟨a⟩ 20, ℤ² 52, S₃ 100; per program `N = 96q + 76 = 192(Q+1)(nS+1) + 76`
+(Antihydra 4,108, K211 122,764, K215 125,068).
+
+Design decisions:
+- **Offsets** `L_ij = |A_ij|/2 + 4 + 2κ(i,j)`, `κ(i,j) = m·min(i,j) + max(i,j)` (injective on unordered pairs, so the
+  smaller block-pair weight `4 + 2κ` identifies the pair). The matrix still satisfies `DHyp` (`FrameG.lean`), so
+  `frame_iffG` applies and `det(E/2)` is odd for even `m` by the stage-1 argument (`mulVec_inj_of_dhyp`), with no change.
+- **Base case** (`Aut(B0)`): an automorphism `σ` of `B0` maps mates to mates (opposite rows; the two members of a block
+  have different weight rows since `A_ij ≠ 0`), induces a weight-preserving `τ` on `K` mapping blocks to blocks, fixes
+  every block pair (smallest weight), hence every block (`m ≥ 3`), and flips all blocks or none. So the source Shape
+  gives data `d = X` or `d = −X`. `decompGen` (Prop 5.1 without a base case) then yields `RowOrbit X Y ∨ RowOrbit (−X) Y`.
+- **Mod-4 exclusion.** Correction to claim 6: products of reflections are `≡ I` *or* `≡ Smat` (`X ↦ −adj X`) mod 4
+  (each `refl(vec g)` with `g ∈ Γ(4)` is `≡ Smat`, `Smat² = 1`), not always `≡ I`. `−L_w ≡ −I` is neither, so the
+  `−X` case is excluded.
+- **Self-freezing** (no guard): at the endpoint the main kernel equations give `Q P w_A − Q Qᵀ w_F = 0`, `QP = 0` for
+  mate-constant rows, and the target data rows `f(L e_c)` are linearly independent, so `w_F = 0`; then as in stage 1
+  (monotonicity, first-frozen-letter contradiction).
+- **Gcd identification** of the 4 data vertices: scales `p_c = P, P+2, P+4, P+6` (odd, `P > K*/4`), F = ±2 among data
+  rows, so each frozen row gcd is `4p_c` or `8p_c` (parity of the data), and these sets are disjoint for odd distinct `p`.
+
+Files: `Tang/FrameQ.lean` (offsets, DHyp, EHyp, weight facts), `Tang/SC2Core.lean` (`decompGen`, `Aut(B0)`, ± base case),
+`Tang/SC2Freeze.lean` (self-freezing, gcd identification), `Tang/SC2Mod4.lean` (mod-4 exclusion),
+`Tang/InstanceSC2.lean` (`isTrivial_iff_mutEquivSC2`, `NSC2 = 4·mTP + 4`), `Exec/PerProgramSC2.lean`. (~1300 lines)
+
+**Status (2026-11-30): stage 2 implemented and verified** (targeted `lake build`, no sorry/axiom/native_decide, axioms
+propext/Classical.choice/Quot.sound): `Tang/FrameQ.lean`, `Tang/SC2Core.lean`, `Tang/SC2Freeze.lean`,
+`Tang/SC2Mod4.lean`, `Tang/InstanceSC2.lean` (`isTrivial_iff_mutEquivSC2`, `NSC2_eq : NSC2 = 4·mTP + 4`; ⟨a⟩ 20,
+ℤ² 52, S₃ 100), `Exec/PerProgramSC2.lean` (`std_halts_iff_mutEquivSC2`, `N = 192(Q+1)(nS+1) + 76`; Antihydra 4108,
+K211 122764, K215 125068). Correction to claim 6: reflection products are `≡ I` or `≡ Smat` mod 4 (not always `≡ I`);
+`−L_w ≡ −I` is neither, so the exclusion stands. Details in `journal-M.md`.

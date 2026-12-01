@@ -372,3 +372,13 @@ example : NM s3Rels = 250 := rfl
 #eval (NM ([] : List (WordProblem.Word 1)), NM z2Rels, NM s3Rels)
 
 end Tang
+
+/-
+Axiom check (`lean/scratch-M/AxiomsM45.lean`, 2026-11-30): `gMutEquiv_M7G2_iff_M`, `rowHypM_DM`, `Kstar_even`,
+`eMg`, `quiverOfMm`, `quiverOfMm_skew`, `rowOrbit_iff_mutEquivMm`, `refl_iff_mutEquivMm`, `quiverOfM`,
+`quiverOfM_skew`, `isTrivial_iff_mutEquivM`, `isTrivial_iff_mutEquivMN` depend on
+[propext, Classical.choice, Quot.sound]; `NM_eq`, `NM_eq'` on [propext, Quot.sound]; `NMof_eq` on [propext].
+Smoke test (`lean/scratch-M/SmokeM1.lean`): row 0 of `quiverOf M (repNP 0) [] (XTP _ _)` (`N = 50`) is
+`0,0,0,0,1798,−1798,1800,−1800,…` on the original copy (as `quiverOfT`), `0` on the mirror copy (indices
+16–31), `−18088` at the marker 32 (`2 p_f · 4`, `p_f = 2261`); `K* = 2248` (even), `QTm = 2273` (odd).
+-/

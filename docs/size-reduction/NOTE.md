@@ -31,3 +31,8 @@ Next: blueprint agent (when a slot frees): verify (A) rigorously, design (B)/(C)
 - Universal slim + two-generator instance: `Tang/MainS.lean` (`mutEquiv_undecidableS`, `exists_undecidable_sourceS`,
   `tangQuiverS_computable`); size `tangNS = 6004800·nQ + 4004452` (theorem) = 2,498,036,833,252 given nQ = 416,006
   (`tangNS_of_nQ`; nQ checked by #eval only — kernel `decide` too slow).
+- Self-cancelling stage 2 (no global markers; `Tang/FrameQ`, `SC2Core`, `SC2Freeze`, `SC2Mod4`, `InstanceSC2`):
+  `isTrivial_iff_mutEquivSC2`, N = 4·mTP + 4 (`NSC2_eq'`); ⟨a⟩ 20, ℤ² 52, S₃ 100. Per program
+  (`Exec/PerProgramSC2.lean`): N = 192(Q+1)(nS+1) + 76; Antihydra 4,108; K211 122,764; K215 125,068 (theorems).
+  Correction to claim 6 of SELF-CANCEL.md: reflection-group elements are ≡ I or ≡ Smat (mod 4) by parity of length,
+  not ≡ I; −L_w ≡ −I is neither, so the conclusion stands.

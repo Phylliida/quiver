@@ -116,3 +116,45 @@ Findings / corrections to SELF-CANCEL.md:
 3. Data entries 2d (not 4d) and markers c_i = 2(i+1) suffice; F = ±2 pattern among the data rows pins their
    row gcd (as in the mirror variant); guard weights 4 p_f Q with Q = 11 odd; p ∈ {5..10}; K* = 4 (EmatP_four).
 4. Size: N = 4m + 7 exactly as claimed.
+
+## 2026-11-30T16:04:10-08:00 Stage 2 (N = 4m+4) started
+- Math plan: new FrameQ (offsets Lq = |A|/2+4+2κ(i,j), κ = m·min+max injective) keeps DHyp (so det(E/2) odd via SCInv);
+  decompGen (no base case) + Aut(B0) lemma => base case d = ±X; mod-4 exclusion of -L (products of refl ≡ I or Jm=-adj mod 4,
+  NOTE: SELF-CANCEL says 'everything ≡ I mod 4' -> false for odd-length products, corrected: ≡ I or ≡ (X↦-adj X));
+  self-freezing via QQᵀw_F=0 (QP=0 automatic for mate-constant rows, target rows independent);
+  gcd: data rows G_c ∈ {4p_c, 8p_c}, p odd consecutive-odd -> disjoint. Checking Lam/vec2/wmat_gamma4.
+- appended stage-2 plan to SELF-CANCEL.md; reading FrameP.lean fully to adapt into FrameQ
+- FrameQ.lean drafted (removed placeholder); building
+- FrameQ fixes round 1
+- FrameQ builds. Writing SC2Core.lean (decompGen, aut_B0, base case, rowOrbit_pm)
+- build SC2Core first try
+- SC2Core fixes round 1
+- SC2Core builds (aut_B0 done). Writing SC2Freeze.lean (self-freezing + data-only gcd identification)
+- build SC2Freeze first try
+- SC2Freeze: renamed IsOF->IsFrS (clash)
+- SC2Freeze builds. Writing SC2Mod4.lean
+- build SC2Mod4 first try
+- SC2Mod4 builds. Writing InstanceSC2.lean
+- build InstanceSC2 first try
+- InstanceSC2 fixes round 1
+- InstanceSC2 builds: isTrivial_iff_mutEquivSC2, N = 4 mTP + 4, (20,52,100). Writing PerProgramSC2
+- PerProgramSC2 builds. Axioms + smoke (scratch-M/AxiomsSC2.lean, SmokeSC2.lean)
+
+## Status 2026-11-30 (SELF-CANCEL stage 2): all build, axioms clean, smoke 20x20 OK
+Files: Tang/FrameQ.lean, SC2Core.lean, SC2Freeze.lean, SC2Mod4.lean, InstanceSC2.lean, Exec/PerProgramSC2.lean.
+isTrivial_iff_mutEquivSC2, NSC2 = 4·mTP + 4 (⟨a⟩ 20, ℤ² 52, S₃ 100); per program 192(Q+1)(nS+1)+76
+(Antihydra 4108, K211 122764, K215 125068).
+Corrections / precisions to SELF-CANCEL.md claims 5–6:
+1. FALSE as stated: "everything in the reflection group is ≡ I mod 4". Each refl(vec g), g ∈ Γ(4), is ≡ Smat
+   (X ↦ −adj X) mod 4, so products are ≡ I (even length) or ≡ Smat (odd length). Corrected statement used:
+   −L_w ≡ −I is ≢ I and ≢ Smat mod 4 (entry (00,00): −1 vs 1 vs 0), so −L_w is still excluded.
+2. Distinct offsets: disjoint weight ranges are not needed; it suffices that the smaller weight 4+2κ(i,j)
+   is injective on unordered pairs (κ = m·min+max). The pair identification then uses min over the 4 edges.
+   DHyp is kept, so det(E/2) odd (even m) holds by the stage-1 argument unchanged.
+3. Self-freezing needs no nonnegativity: Σ_a (Qᵀw_F)_a² = 0 from QP = 0 (automatic for mate-constant rows)
+   and the main kernel equations; independence of the *target* data rows f(L e_c) (L invertible).
+4. Gcd identification without any odd anchor: data-row gcds are only pinned to {4p_c, 8p_c} (parity of the
+   data); taking odd scales p_c = 2m²+5+2·idx makes these sets disjoint, and F-partners need p_h = p_g + 2.
+5. Base case: σ ∈ Aut(B0) ⇒ (σa).1 = a.1 for all a, or (σa).1 = exch(a.1) for all a (needs m ≥ 3); gives
+   d = X or d = −X; decompGen carries a generic source Shape.
+- appended axioms/status. Final rebuild of all stage-2 modules
