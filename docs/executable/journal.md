@@ -220,3 +220,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: write programmable-selector prover prompt + check updated logs.
 - 2026-11-30: reviewed ig3 15191–18325: shared-cycle selector (59) and relator packing N=23+4(t+⌈r/t⌉)=47 for KLR — relies on Ol'shanskii CEP twice + unverified selector soundness. Collatz 12600–14222: direct quiver computer with scale detector + scheduler (outline only). Writing CEP-free prover prompt.
 - 2026-11-30: wrote docs/size-reduction/PROVER-PROMPT-CEPFREE-47.md (lint clean); wiki updated (47-vertex claim, open problem now CEP-free).
+- 2026-11-30: user: read new logs in full. Reading ig3 15191–18325 and Collatz 12600–14222.
+- 2026-11-30: read ig3 15191–18325 + Collatz 12600–14222 in full. Key: 43 (recursive packing), 39 (octahedral, conditional), 35 via Ren 3-relator universal group (hexagon 2611.00112); period-two rigidity; Collatz direct computer (composable ReLU, capacity detector, scheduler, all-mutable, Θ(T)/Θ(S)). Checking Ren repo.
+- 2026-11-30: notes/wiki updated (43/39/35, period-two rigidity, Ren import queued, Collatz direct computer); prompt retargeted to 35 (47 version moved to old/).

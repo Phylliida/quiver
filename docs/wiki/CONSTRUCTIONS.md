@@ -45,6 +45,8 @@ Explicit quivers, gadgets and words that do something interesting. Status tags a
 | invertible-E register with two data rows | 18 | the same computation with no markers (det E = 429981696); ABAB = identity, DABC = left multiplication by [[1,2],[2,5]] | [num] `register18_check.py` |
 | **selector quiver** (five batches + 2 data rows + 1 selector row) | 23 | four instruction words fix the selector and restore the principal block. Visible group: a fiber product over the **nonabelian** quotient ⟨T, G \| G² = 1⟩ ≅ ℤ * C₂ [paper]. Selector stabilizer F₇ (labelled) [paper] | [num] `register23_check.py` (det E₁₀, kernel vector (3,3,57,17,17), restoration, selector fixed) |
 | 19-vertex subgroup selector | 19 | exact selection of a subgroup by one signed hidden covector | [paper] |
+| **shared-cycle selector** | 4k + 4 core states, k helpers | each helper adds one cycle (DA_iBC)² and imposes [g_i, G_j] = 1 (j = −1, 0, 1) and θ(g_i) = g_i⁻¹. Basis of the 59/47/43/35-vertex undecidable proposals | [paper]; prover samples (44 / 32 / 28 / 20 states) |
+| octahedral initializer | — | K = ⟨b⟩ * S₄ with two helpers gives (F₂)³ ⋊ S₄ | [paper] |
 
 ## Undecidable and encoding quivers
 

@@ -313,4 +313,27 @@ Held:
   The prover's sample instances (with generic normals, not real relators) check selector cores of 44 and 32 states.
 - **Route to verification:** replace both CEP uses by explicit free-product C′(1/6) small cancellation (our
   `SmallCancel/` target), and re-audit the two-row flag argument (queued). Prover prompt:
-  `docs/size-reduction/PROVER-PROMPT-CEPFREE-47.md`.
+  `docs/size-reduction/PROVER-PROMPT-CEPFREE-35.md` (the 47 version is in `old/`).
+
+### Continued (read in full, 2026-11-30)
+- **Recursive packing → 43.** A packed helper can carry the *infrastructure* relators of the next layer, so the
+  capacity squares per helper (M ↦ M²). N(r) = 35 + 4⌈log₂log₂ r⌉, which is 43 for r = 9.
+  - Uses CEP at 3 nested levels.
+  - The prover's 43-vertex sample: selector core of 28 states, (∗₁₃C₂) * F₆; 4 correction loops verified.
+- **Octahedral initializer → 39 (conditional).** With K = ⟨b⟩ * S₄, two helpers [h, b] and [b, rbr⁻¹] give three
+  commuting copies, since the auxiliary quotient is (F₂)³ ⋊ S₄, a RAAG on K₂,₂,₂.
+  - It's blocked: S₄ doesn't embed in J = (ℤ * C₂) ⋊ C₂, whose finite subgroups have order ≤ 4.
+  - Also proved [paper]: cyclic initializers need ≥ t − 1 commutation helpers.
+- **Period-two rigidity [paper].** The hidden reflections are ≡ I (mod 2). So any selector orbit under a fixed word
+  w has period 1 or 2, and for even-batch words a stabilizer is closed under roots.
+- **35 vertices via a 3-relator universal group.** Ren's November 2026 preprint (hexagonmath 2611.00112, "Three-Relator
+  Universal Group, Four-Relator Adian–Rabin Family, …") reportedly has 2 generators, 3 relators and a Lean
+  formalization. The shared-cycle construction then needs only 3 relator helpers: N = 4·3 + 23 = **35**, with a
+  **single** CEP use and no packing.
+  - The prover corrected a transcription error in its own earlier transition table.
+  - Its 20-state selector certificate has 840 symbolic escape inequalities (s > 3401/162).
+  - A 35-vertex sample was checked by the prover: ranks, QP = 0, 4 correction loops.
+- **Consequence for OUR verified pipeline.** If Ren's group can be imported as KLR was, SC2 gives
+  N = 4·((2·2+2)(3+1)) + 4 = **100 vertices with no new theory**, and ~**52** with small cancellation (3(r+1) = 12
+  normals). **Queued: a Ren-import investigation.** The KLR repo is unchanged at fb4a401, so the Lean code must live
+  elsewhere.

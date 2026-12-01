@@ -42,6 +42,15 @@ to the 196-vertex family, and a digit-weighted stretch. Blueprint: `docs/collatz
   invariant and Bass–Serre trees.
 - **Toward a direct quiver computer:** an 11-vertex ReLU gate and a 5-vertex exponential capacity generator. Chaining
   gates is blocked by the linear average channel (open).
+- **Direct quiver computer** (latest batch, read in full).
+  - **Arithmetic.** Composable 6-block ReLU macros with per-gate adaptive scales (routing identities |E| = L, E f =
+    8b𝟏, …). An exact capacity detector: the output is either 0 or the full scale, never partial. Scale-safe guarded
+    stack instructions: insufficient or negative capacity means identity.
+  - **Control.** A private-tag scheduler with degree-3 legality polynomials, made all-mutable via markers, mirror,
+    prime gcds and freezing triangles.
+  - **Claim:** for a fixed two-stack machine, d_μ = Θ(T(C)) and peak bits Θ(S_max), on one fixed quiver.
+  - **Size and checks:** enormous (~6·10⁸ vertices for one push's scheduler). The prover replayed 185/291/813-vertex
+    demos. Unverified by us.
 
 ## Not progress on Collatz itself
 

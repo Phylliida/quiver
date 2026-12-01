@@ -19,7 +19,9 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 |---|---|
 | **x₀-isotropy conjecture** (would unlock stage 3, 4m + 2): bil(z_h, z_h) ≥ 0, with equality iff h ∈ C | numerically supported (37k words); `SELF-CANCEL.md` stage 3 |
 | synchronization: replace ℤ in the 16-vertex register's F₃ ×_ℤ F₃ by an undecidable quotient | the main route below 50 vertices |
-| ~~programmable selector~~: done by the prover (shared-cycle selector **59**, relator packing **47** vertices for KLR) [paper] | now open: **make it CEP-free** (prompt `docs/size-reduction/PROVER-PROMPT-CEPFREE-47.md`) and audit the selector soundness |
+| ~~programmable selector~~: done by the prover (59 → 47 → 43; **35** with Ren's 3-relator universal group) [paper] | now open: **make the 35-vertex reduction CEP-free** (prompt `docs/size-reduction/PROVER-PROMPT-CEPFREE-35.md`) and audit the selector soundness |
+| **import Ren's 3-relator universal group** (as was done for KLR) | gives 100 vertices in our verified SC2 pipeline, ~52 with small cancellation; locate the Lean code first |
+| a baseline quotient containing ℤ * S₄ | would enable the octahedral initializer (39) |
 | stage-3 re-audit of the flag argument | queued; if valid, 4m + 2 (KLR 242, Collatz 194) |
 | small cancellation formalized (Collatz 100, KLR 124) | in progress (`SmallCancel/`) |
 | an 8-relator group with undecidable word problem | would push the 4m+2 architecture below 50 |
@@ -33,6 +35,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 | exact Θ(digit complexity) distance on one fixed verified family | prover claims at 206 vertices, conditional |
 | shortest mutation certificates; distance vs stopping time vs proof area | research questions |
 | composable quiver arithmetic: chain ReLU-type gates inside one fixed principal block | the linear average channel is the obstruction; idea: reconfigurable opposite-column pairs |
+| compress the direct quiver computer's phase controller (currently ~6·10⁸ vertices for one push) | the prover's latest architecture; audit pending |
 
 ## Structure
 

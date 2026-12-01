@@ -53,3 +53,9 @@ Files: `Exec/PerProgramSC2.lean`. Earlier versions: K211 at 1.1·10¹⁸ (`Exec/
 | periodic conjugation | 62 | Ol'shanskii's CEP and stage 3 |
 | shared-cycle selector | 59 = 4r + 23 | Ol'shanskii's CEP and selector soundness |
 | **relator packing** | **47** = 23 + 4(t + ⌈r/t⌉), r = 9, t = 3 | Ol'shanskii's CEP (twice) and selector soundness; CEP-free prompt written |
+| recursive packing | **43** = 35 + 4⌈log₂log₂ r⌉ | CEP at 3 levels and selector soundness |
+| octahedral initializer | 39 | needs S₄ in the baseline quotient (impossible in the current baseline) |
+| **3-relator universal group** (Ren 2026) | **35** = 4·3 + 23 | Ren's preprint, CEP **once**, selector soundness; prompt `docs/size-reduction/PROVER-PROMPT-CEPFREE-35.md` |
+
+**For our verified pipeline:** importing Ren's 2-generator 3-relator group would give **100 vertices** with SC2 (no
+new theory), and ~52 with small cancellation. A Ren-import investigation is queued.

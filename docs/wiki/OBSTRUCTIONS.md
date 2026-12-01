@@ -39,6 +39,10 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | rank-4 batch obstruction | at rank 4 with integral det-1 normals, at most 4 reflection normals (mod-2 types) | [paper] |
 | selector restrictions | single hidden direction; saturated selection impossible; zero-mean markers carry no history | [paper] |
 | linear average channel | in opposite-column architectures, averages evolve linearly and independently of differences, so nonlinear gates can't be chained by linear copying | [paper] (Collatz batch 13) |
+| re-pairing duplicates doesn't help | within-class differences evolve linearly however opposite columns are re-paired | [paper] |
+| cyclic initializers | three commuting copies by cyclic conjugation need ≥ t − 1 commutation helpers (a RAAG argument) | [paper] |
+| no octahedral symmetry in the baseline | finite subgroups of (ℤ * C₂) ⋊ C₂ have order ≤ 4, so S₄ doesn't embed | [paper] (elementary) |
+| period-two rigidity | selector orbits under a fixed word have period ≤ 2 | [paper] |
 
 ## 4. Restoring-group resource laws
 
