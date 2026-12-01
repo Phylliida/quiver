@@ -466,3 +466,14 @@ import QuiverMutation
 #print axioms QuiverMutation.cost_decidePolyN4_le
 #print axioms QuiverMutation.mutationAcyclic_in_P_N4_sharp
 #print axioms QuiverMutation.mutationAcyclic_in_P_N4
+#print axioms QuiverMutation.E2E.A.compRec_iff
+#print axioms QuiverMutation.E2E.A.cost_compRec_le
+#print axioms QuiverMutation.E2E.A.decideCompN4_eq_compRec
+#print axioms QuiverMutation.E2E.A.PH.cSeedC_split
+#print axioms QuiverMutation.E2E.A.cost_decideConnN4_comp
+#print axioms QuiverMutation.E2E.A.cost_decideCompN4_sharp47
+#print axioms QuiverMutation.E2E.A.cost_decideCompN4_small
+#print axioms QuiverMutation.cost_decidePolyN4_sharp47
+#print axioms QuiverMutation.cost_decidePolyN4_pow74
+#print axioms QuiverMutation.mutationAcyclic_in_P_N4_sharp47
+#print axioms QuiverMutation.mutationAcyclic_in_P_N4_pow74

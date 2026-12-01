@@ -550,6 +550,47 @@ A linear query needs only half the bits (the lin/quad split of (A3)), and evalua
 grid point would shorten `ℓ`; both change only the constant. `NN` and the `Z⁷` query size are fixed by the descent theory
 and by Cramer's entry cap.
 
+### (A7) components factor — owned by helper "A_Comp" (files `E2E/A_Comp.lean`, `E2E/A_CompN4.lean`)
+
+Updated 2026-12-01. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_Comp agent"). Both files build, standard axioms only
+(11 lines in `Tests/Axioms5.lean`), no sorry/native_decide/new axioms, strict closure clean (324 modules). Line counts:
+`A_Comp` 97, `A_CompN4` 219. The procedure `decidePolyN4` is unchanged; only its bound is sharper.
+
+**Result.** `QuiverMutation.mutationAcyclic_in_P_N4_sharp47` (`A_CompN4.lean:208`): for every skew `B`,
+`((decidePolyN4 B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN4 B).cost ≤ 731316·10¹⁵ (n + s + 3)^47`;
+`mutationAcyclic_in_P_N4_pow74` (`:214`): the same with `cost ≤ (n + s + 3)^74` (`731316·10¹⁵ ≤ 6²⁷` for `n ≥ 3`; for
+`n ≤ 2` every component costs nothing, `cost_decideCompN4_small` `:167`). Was `487547·10¹⁵ Z⁴⁸` / `Z⁷⁵` (A5 phase 2).
+
+**Why.** The old bound charged every one of the `≤ n` components the cost of the largest (`4(2n+1) ≤ 8Z` cached runs).
+The choice count `4(2nᵢ+1)` of a component depends only on its size `nᵢ ≥ 1`, and `Σᵢ (2nᵢ+1) ≤ 3n`. Each component is
+measured with the GLOBAL `Z = n + s + 3` (sizes `nᵢ ≤ n`, entries `≤ maxAbs B` by `Comp.maxAbs_subM_le`; `PH nᵢ βᵢ Z`
+holds because `nᵢ + size βᵢ + 2 ≤ nᵢ + sᵢ + 3 ≤ Z`), so `PH.runCC` bounds every run by the same `R = 60943·10¹⁵ Z⁴⁶`.
+
+**The generic lemma** (`A_Comp.lean`, reusable for a later `decidePolyN5` with the same recursion):
+```lean
+def compRec (D : (m : ℕ) → Mat m → Costed Bool) : (n : ℕ) → Mat n → Costed Bool   -- :29
+  | 0, _ => pure true
+  | n + 1, B => tick ((n + 2) ^ 4) >>= fun _ => D _ (Comp.subM B (Comp.closure B 0)) >>= fun a =>
+      compRec D _ (Comp.subM B (Comp.closure B 0)ᶜ) >>= fun b => pure (a && b)
+theorem compRec_iff (D : (m : ℕ) → Mat m → Costed Bool)                            -- :40
+    (hD : ∀ {m : ℕ} (B : Mat m), IsSkew B → IsConnected B → ((D m B).val = true ↔ MutationAcyclic B)) :
+    ∀ (n : ℕ) (B : Mat n), IsSkew B → ((compRec D n B).val = true ↔ MutationAcyclic B)
+theorem cost_compRec_le (D : (m : ℕ) → Mat m → Costed Bool) {N M F G : ℕ}          -- :61
+    (hD : ∀ {m : ℕ} (B : Mat m), m ≤ N → maxAbs B ≤ M → (D m B).cost ≤ (2 * m + 1) * F + G) :
+    ∀ (n : ℕ) (B : Mat n), n ≤ N → maxAbs B ≤ M →
+      (compRec D n B).cost ≤ 3 * n * F + n * G + n * (n + 1) ^ 4
+```
+To reuse: define `decideCompN5 := compRec (fun _ B => decideConnN5 B)` (or prove it equal by strong induction, as
+`decideCompN4_eq_compRec` `A_CompN4.lean:31`, a 6-line proof), get correctness from `compRec_iff` + `decideConnN5_iff`,
+and instantiate `cost_compRec_le` with `N = n`, `M = maxAbs B` and `F`, `G` functions of the global `Z`.
+
+**The application** (`A_CompN4.lean`): `PH.cSeedC_split` (`:43`): `cSeedC ≤ 64011001 Z³³ + 4(2n+1)·R` (setup and
+SELECT-free part bounded, runs kept as a factor); `cost_decideConnN4_comp` (`:99`): `decideConnN4 B' ≤ (2m+1)·F + G`
+with `F = 243772·10¹⁵ Z⁴⁶ = 4R`, `G = 64011002 Z³³` (unit test, SELECT, setup); `cost_decideCompN4_sharp47` (`:139`):
+`3n F + n G + n(n+1)⁴ ≤ 3Z·F = 731316·10¹⁵ Z⁴⁷` (`3n + 9 ≤ 3Z`, and `9F` absorbs `nG + n(n+1)⁴ ≤ 64011003 Z³⁴`);
+`cost_decidePolyN4_sharp47` (`:184`), `cost_decidePolyN4_pow74` (`:189`). The constant could drop by using that only
+components of size `≥ 3` reach the wild branch (`Σ (2nᵢ+1) ≤ 7n/3` over those), a factor `9/7`; not done.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)

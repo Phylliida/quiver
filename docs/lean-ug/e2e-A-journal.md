@@ -315,3 +315,27 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - check_axioms 5 OK (464/464). Writing blueprint (A5) phase 2 section.
 - Blueprint (A5) phase 2 written. Committing: A_CacheRun/A_CacheRunCost/A_CacheFinal, 3 import lines, 35 axiom lines, blueprint section, this journal section.
 - DONE phase 2: committed 4f031ad6. mutationAcyclic_in_P_N4_sharp (K = 487547e15, Z^48), mutationAcyclic_in_P_N4 (Z^75). Stopping.
+
+
+## A_Comp agent (2026-12-01)
+
+- Start: reading A_CacheFinal/A_CacheRunCost (decidePolyN4, decideCompN4, cost lemmas) and blueprint (A5).
+
+### A_Closed phase 3 (2026-12-01)
+
+- Start phase 3: decidePolyN5 = decidePolyN4 with closed-form divKC and affine-jump amplitude search; target K*Z^44. Reading AccelImpl (divKC, floorSearchC), Affine/Play (flagC), Affine/CostF, CorrectF, CFPS/coefCF.
+- Read A_CacheFinal and cost_decideCompN4_le. Reading cSeedC, cost_runSeedN4_le, decideConnN4/decideCompN4 defs.
+- Plan: A_Comp.lean = generic compRec D (same recursion), compRec_iff, cost_compRec_le (3nF + nG + n(n+1)^4); A_CompN4.lean = decideCompN4 = compRec, per-component bound F = 243772e15 Z^46 (4*runCC), G = 64011002 Z^33, K = 731316e15 at Z^47, k = 74 (case n<=2 separately).
+- Writing E2E/A_Comp.lean (generic compRec, compRec_iff, cost_compRec_le).
+- A_Comp: omega atom mismatch (set-bound c unfolded). Fix: generalize the two costs, clear_value c c'.
+- A_Comp: restructure step without set (generalize costs, then lengths).
+- A_Comp compiles. Checking pw6, PH fields; then writing A_CompN4.lean.
+- Writing E2E/A_CompN4.lean (decideCompN4_eq_compRec, PH.cSeedC_split, cost_decideConnN4_comp, cost_decideCompN4_sharp47, final theorems K=731316e15 Z^47, k=74).
+- Building A_Comp olean then compiling A_CompN4.
+- A_CompN4 compiles cleanly. Building module; checking git state of aggregator/Axioms5 before appending.
+- Scratch axiom check of 11 new decls (lean/Tests/AxiomsCompScratch.lean, then retired to old/), strict closure.
+- Axioms OK (11/11), strict closure 324 clean. Appended 2 imports + 11 axiom lines; root build + check_axioms 5 (bg).
+- Drafting blueprint (A7) section while the build runs.
+- Blueprint (A7) inserted before "## 3. Status".
+- Root QuiverMutation built; lib glob fails only in untracked SmallCancel/Band/Faces.lean (another agent, not imported). check_axioms 5 OK (475/475). Staging only my lines and committing.
+- DONE (pending commit): A_Comp + A_CompN4; mutationAcyclic_in_P_N4_sharp47 731316e15 Z^47, mutationAcyclic_in_P_N4_pow74 Z^74.

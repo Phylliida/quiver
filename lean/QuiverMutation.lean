@@ -329,3 +329,5 @@ import QuiverMutation.E2E.A_CacheCost
 import QuiverMutation.E2E.A_CacheRun
 import QuiverMutation.E2E.A_CacheRunCost
 import QuiverMutation.E2E.A_CacheFinal
+import QuiverMutation.E2E.A_Comp
+import QuiverMutation.E2E.A_CompN4
