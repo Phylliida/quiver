@@ -149,3 +149,11 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - A_Decide (6 s), A_DecideYes (5 s), A_DecideCost build. A_DecidePoly part 1 compiles: PH (n ≥ 3, β ≥ 1,
   n + size β + 2 ≤ Z), t2-calculus, PH.sVN (size VN ≤ 1030 Z^7), PH.CoN_le (CoN ≤ 289·10^9 Z^33). Next: CFPS in
   dim n+2, cJumpS, cRunN, cSeedN, cost_decidePWN'_poly ≤ Z^123, final assembly (A_DecideFinal.lean).
+- CFPS_le' (dim d, d+1 ≤ Z, Co ≤ Z^48): CFPS ≤ 7 Z^63 compiles. Correction to estimate: cJumpS ≈ Z^63 (Co's Z^33
+  is inside); the certificate stage (RP_capW_le: Z^105) now dominates: cCert' ≤ 61 Z^110, grid ×8Z³ → decidePWN'
+  ≤ 498 Z^113 ≤ Z^117, final k = 118. (A sharper size bound for capW would lower this to ~100.)
+- DONE (pending library build): A_DecidePoly (PH.cJump ≤ 9 Z^63, PH.cCert ≤ 37 Z^110, PH.cRun, PH.cSeed,
+  cost_decidePWN'_poly ≤ (n+s+3)^117 for n ≥ 3), A_DecideFinal: decidePolyN, decidePolyN_iff,
+  cost_decidePolyN_le, **mutationAcyclic_in_P_N with k = 118**. Axiom check of 30 new declarations OK (standard
+  only); strict closure 303 modules, clean. Imports + 30 #print axioms lines appended; library build + check_axioms 5
+  running in background.

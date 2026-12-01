@@ -241,6 +241,27 @@ The rest of the computable step (PD test, `compOf`, `GoodN`, within search, `jum
 4. *Wiring*: `decidePWN'` = SELECT × grid × `runOneN` (`gtrace (jumpC…)` with fuel `NN+2`, accept iff it halted and
    `certStageC` passes); soundness from `certStageC_sound` (run-independent); completeness from
    `every_run_of_yes'` + `jtrace_halts` + `jumpN_halt`; then `decideP` as `DecideFinal`.
+   * Items 3(b), 3(c), 4 **DONE** (2026-11-30, A_Decide agent; files `E2E/A_Decide.lean`, `A_DecideYes.lean`,
+     `A_DecideCost.lean`, `A_DecidePoly.lean`, `A_DecideFinal.lean`; build, standard axioms (30 lines in
+     `Tests/Axioms5.lean`), strict closure clean (303 modules)). **`QuiverMutation.mutationAcyclic_in_P_N`**:
+     `((decidePolyN B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN B).cost ≤ (n + size (maxAbs B) + 3)^118`
+     for every skew `B`, no other hypothesis (`GDivOK` discharged by `RunsDiv`). Pieces:
+     - `runWildC` (fuel `fuelN n s = NN n s + 2`, an `irreducible_def`: otherwise the kernel unfolds the literal
+       `4·10⁹` of `NN` through `runWildC`'s structural recursion, "deep recursion"); entry check `≤ EW = n!·DW^n`
+       before every `jumpC`, so `cost_jumpC_le`-type bounds hold on every input; `runWildC_sound` (run-independent),
+       `runWildC_complete` (`val_jumpC` + `jtrace_halts`), `cost_runWildC_le`;
+     - `runOneN` (start `normPosC`, `w` = diagonal of the start = `wU ψ`, `certStageC'`), `runSeedN`, `decidePWN'`,
+       `decideConnN` (answers `true` for `n ≤ 2`: `mutationAcyclic_of_le_two`; so the wild branch runs only for
+       `n ≥ 3`), `decideCompN`; `wild_every_run_oracle` (copy of `wild_every_run_div` + the exact oracle of
+       `decidePW_complete` at the same `(σ, ch)`), `decidePWN'_complete`, `decideConnN_iff`, `decideCompN_iff`;
+     - cost: `cost_jumpC_le` charges the affine jump with `CFP (n+2) (max a 2) …`, **linear in `a = 2β`**
+       (exponential in the input size); `cost_affJump_leS`/`cost_jumpC_leS` re-derive it with
+       `CFPS (n+2) (size (max a 2)) …` (`Affine.CF_le_CFPS`). Oracle on bigger vectors: `CoV n β V`.
+     - bounds (`Z = n + s + 3 ≥ 6`, coefficients tracked, `pw6`): `size VN ≤ 1030 Z⁷`, `CoN ≤ 289·10⁹ Z³³`,
+       `CFPS (n+2) … ≤ 7 Z⁶³`, `cJumpS ≤ 9 Z⁶³`, one run `≤ 38 Z¹¹⁰`, `cost_decidePWN'_poly ≤ Z¹¹⁷` (`n ≥ 3`), total
+       `Z¹¹⁸`. The descent itself costs `≤ Z⁸⁸` per run; the dominant term is now the certificate stage
+       (`RP_capW_le : RP ≤ Z¹⁰⁵`, i.e. `cCert' ≤ 37 Z¹¹⁰`). A sharp bit-size bound for `capW` (instead of the
+       `2^(Z^14)` style of `DecideWildPoly.capW_le`) would bring `k` to about 100.
 
 ## 3. Status
 
