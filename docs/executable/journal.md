@@ -133,3 +133,7 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: scripts/push-public.sh written + dry-run verified deterministic (re-filter → 0 new commits vs export). Export ready at scratchpad/public-export (79 MB, merge 8451571 FF of remote main). Waiting for user GitHub auth (gh not logged in, no ssh key/credential helper).
 - 2026-11-30: SC stage 2 agent reports done (FrameQ, SC2Core, SC2Freeze, SC2Mod4, InstanceSC2, PerProgramSC2; N=4mTP+4; ⟨a⟩ 20). Verifying.
 - 2026-11-30: SC STAGE 2 verified (build clean, scratch-coord/CheckSC2.lean: std axioms; NSC2 [] = 20) and committed. Next: KLR investigation agent.
+- 2026-11-30: KLR investigation → reusing the finished SC agent via SendMessage (deliverable docs/size-reduction/KLR.md; static inspection first, no toolchain installs). Stage 3 (4m+2) queued after KLR.
+- 2026-11-30: user pushed (remote main b598346, 792 commits); user will push manually every so often. Memory saved.
+- 2026-11-30: Collatz agent reports C1–C5 done (Map, Base, Group, Presentation, FiniteQuotients, Quiver; N=199 SC1, 391 direct). Verifying.
+- 2026-11-30: COLLATZ verified (build clean; scratch-coord/CheckCZ.lean std axioms) + coordinator added Collatz/QuiverSC2.lean (196 vertices). docs/collatz/README.md. Committed. prover-logs/ left untracked (user's files; repo is public).
