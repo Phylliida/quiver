@@ -92,3 +92,16 @@ import QuiverMutation
 #print axioms QuiverMutation.Lin28.dominance_height
 #print axioms QuiverMutation.Lin28.imaginary_direction
 #print axioms QuiverMutation.Lin28.useq_ratio
+#print axioms QuiverMutation.Lin28.generic_of_chamber
+#print axioms QuiverMutation.Lin28.ev_pos_of_antidominant
+#print axioms QuiverMutation.Lin28.pe_core
+#print axioms QuiverMutation.Lin28.pe_bound_W
+#print axioms QuiverMutation.Lin28.pe_bound
+#print axioms QuiverMutation.Lin28.PK_lt_of_tall
+#print axioms QuiverMutation.Lin28.sign_reversal_height_wired
+#print axioms QuiverMutation.Lin28.same_bin_pairing_wired
+#print axioms QuiverMutation.Lin28.PK_lt_wired
+#print axioms QuiverMutation.Lin28.phase_reset_contraction_wired
+#print axioms QuiverMutation.Lin28.imaginary_direction_wired
+#print axioms QuiverMutation.Lin28.FK_sign_reversal_wired
+#print axioms QuiverMutation.Lin28.FK_compression_short_wired

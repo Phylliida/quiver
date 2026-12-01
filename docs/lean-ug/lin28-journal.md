@@ -68,3 +68,28 @@ Gv ≤ −1; z_K = Σ v_i σ_i. For every ρ ∈ P: h(s_ρ z_K) > 0, i.e. ⟨ρ,
 Existing Lean: Kac.realRoot_sign (sign coherence for IsCartanLike with nonpositive off-diagonal), IsRealRoot.reflMat_isW,
 posSys_inv_finite, Axioms/Dyer.lean (bases only), no imaginary cone. The Dyer/imaginary-cone route would be
 1500–3000 lines; the route above avoids it.
+
+## I2 agent (2026-11-30)
+- Task: formalize I2 (PE bound, h(g z_K) > 0) in new Lin28/LocalPE.lean, then Lin28/LocalWired.lean with the local
+  lemmas' I1–I3 hypotheses discharged. Own only Lin28/LocalPE.lean, Lin28/LocalWired.lean (+ new Local*.lean).
+- Read blueprint, journal, LocalDihedral/Local/LocalHeights, log 28 §3, §5.2–5.4, Functional.lean (`tits`,
+  `invSet_precomp`, `posSys_eq_of_invSet_empty`, `generic_precomp`), NoStuck.posSys_inv_finite, Weyl.lean.
+- Plan / simplifications vs. the route:
+  * Abstract lemma reuses Functional.lean's InvSet machinery by writing the Gram matrix G' as `cartan B'` with the
+    skew `B' = skewOf G'` (any symmetric GCM is `cartan` of a skew matrix); induction exactly as in `tits`.
+    Needs only `G'v ≤ 0`, `v ≥ 0`, `v ≠ 0` (so `K` nonempty is required: for `K = ∅` the bound `0 < 0` fails).
+  * L injectivity / linear independence of K NOT needed: InvSet(μ∘L) ⊆ {α ≥ 0 : L α ∈ F}, F finite
+    (posSys_inv_finite), and α ≥ 0 with h(Lα) ≤ C lies in a box (h(σ_i) > 0).
+  * Statement generalized from s_ρ to any g ∈ W: h(g z_K) > 0. Genericity derived from the chamber (hP).
+- Lin28/LocalPE.lean compiles clean (no warnings): generic_of_chamber, ev_pos_of_antidominant (abstract lemma),
+  skewOf/skewOf_isSkew/cartan_skewOf, comb/gram (transfer), comb_isRealRoot, pe_core (Fin r, any g ∈ W),
+  zK, pairs, PK_pairs, ev_zK, pe_bound_W, pe_bound (I2), PK_lt_of_tall (§3: P_K(y) < 2310).
+- Next: Lin28/LocalWired.lean — PatRoots (pattern realized by roots), PK_lt_wired, phase_reset_contraction_wired,
+  imaginary_direction_wired (PK form), sign_reversal_height_wired, same_bin_pairing_wired (I1),
+  FK_sign_reversal_wired (I3 with q = p²−2), FK_compression_short_wired (I3 with q = 2).
+- Lin28/LocalWired.lean compiles clean (first try after instance cleanup). Next: rebuild via lake, root import
+  (QuiverMutation.lean: + Lin28.LocalWired), Axioms5 lines, check_axioms.sh, check_closure --strict, commit.
+- Verified: `lake build QuiverMutation` OK (root imports Lin28.LocalWired); check_axioms.sh all parts OK
+  (part 5: 103 reports, 0 problems; +13 lines); check_closure --strict Lin28.LocalWired: 44 modules, forbidden [].
+- I2 is DONE; no Local/LocalHeights/LocalDihedral edits were needed. Committing LocalPE, LocalWired, root import,
+  Axioms5 lines, this journal section.
