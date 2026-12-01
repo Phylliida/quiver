@@ -321,3 +321,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: writing Tang/Stage3/Iso.lean (lifted action, increment identity, x0_isotropy generalizing full_of_symG).
 - 2026-12-01: Stage3/Iso.lean compiles (x0_isotropy). Next: generic 2-row frame theorem Stage3/Frame2.lean.
 - 2026-12-01: Stage3/Iso.lean + Frame2.lean VERIFIED (x0_isotropy, frame2_iff; std axioms). Committing. Remaining stage 3: 2-row membership (J-layer, parabolic stabilizer) + 2-row quiver instance.
+- 2026-12-01: wrote Stage3/Member2.lean (two-row membership, no centralizer lemma). Compiling.
+- 2026-12-01: Stage3/Member2.lean VERIFIED (mem_NJ_iff_refl2). Committing. Remaining: (b) 2-row quiver instance (InstanceSC2E analogue, R=Fin 2, distinct-prime gcds).

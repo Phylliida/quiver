@@ -294,7 +294,7 @@ m = 12: 0 failures.
 Both use standard axioms only (`lean/scratch-S3/AxiomsS3.lean`).
 
 Remaining for N = 4m + 2:
-- **(a) Two-row membership** for the J/norm layer: M = L on L₀ ⇒ w ∈ N.
+- **(a) Two-row membership: DONE** (`Tang/Stage3/Member2.lean`, `RepJ.mem_NJ_iff_refl2`; it needs only level 4 plus faithfulness, no centralizer lemma). Original plan: M = L on L₀ ⇒ w ∈ N.
   - Use `prod_mem_OmegaJ`; the case Lhat(m)·Smat is excluded by the families argument.
   - For the case Lhat(m) = Lam(ρm₁, ρm₂): agreement on L₀ gives ρm₁ = ρw and ρm₂ ∈ Stab(e₁ᵀ). Then
     ab(m₁) + ab(m₂) = 0 and ab(w) = 0 give m₂ = 1, provided Stab(e₁ᵀ) ∩ ρ(F) = ⟨α⟩ for `repF2`.
