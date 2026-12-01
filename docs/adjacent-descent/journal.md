@@ -1284,3 +1284,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED decidePolyN2: mutationAcyclic_in_P_N2 (Z^83) and _sharp (10585e16·Z^57); std axioms; no sorry; closure 315.
   Genuine pipeline (runWildC2 with validC each step; certTwoC = tri_order → Q, connected, wild, λ₊ sign test).
   RESULTS headline 2 added.
+
+## 2026-12-01 resume after computer restart
+- USER: computer died; resume; look at reduce-n-power.txt for useful maths. Checking state (git, stale tasks, log size).
