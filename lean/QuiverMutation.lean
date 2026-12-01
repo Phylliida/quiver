@@ -331,3 +331,8 @@ import QuiverMutation.E2E.A_CacheRunCost
 import QuiverMutation.E2E.A_CacheFinal
 import QuiverMutation.E2E.A_Comp
 import QuiverMutation.E2E.A_CompN4
+import QuiverMutation.E2E.A_ClosedOracle
+import QuiverMutation.E2E.A_ClosedCost
+import QuiverMutation.E2E.A_ClosedRun
+import QuiverMutation.E2E.A_ClosedRunCost
+import QuiverMutation.E2E.A_ClosedFinal

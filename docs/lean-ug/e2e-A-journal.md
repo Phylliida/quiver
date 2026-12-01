@@ -320,10 +320,6 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 ## A_Comp agent (2026-12-01)
 
 - Start: reading A_CacheFinal/A_CacheRunCost (decidePolyN4, decideCompN4, cost lemmas) and blueprint (A5).
-
-### A_Closed phase 3 (2026-12-01)
-
-- Start phase 3: decidePolyN5 = decidePolyN4 with closed-form divKC and affine-jump amplitude search; target K*Z^44. Reading AccelImpl (divKC, floorSearchC), Affine/Play (flagC), Affine/CostF, CorrectF, CFPS/coefCF.
 - Read A_CacheFinal and cost_decideCompN4_le. Reading cSeedC, cost_runSeedN4_le, decideConnN4/decideCompN4 defs.
 - Plan: A_Comp.lean = generic compRec D (same recursion), compRec_iff, cost_compRec_le (3nF + nG + n(n+1)^4); A_CompN4.lean = decideCompN4 = compRec, per-component bound F = 243772e15 Z^46 (4*runCC), G = 64011002 Z^33, K = 731316e15 at Z^47, k = 74 (case n<=2 separately).
 - Writing E2E/A_Comp.lean (generic compRec, compRec_iff, cost_compRec_le).
@@ -340,3 +336,24 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Root QuiverMutation built; lib glob fails only in untracked SmallCancel/Band/Faces.lean (another agent, not imported). check_axioms 5 OK (475/475). Staging only my lines and committing.
 - DONE (pending commit): A_Comp + A_CompN4; mutationAcyclic_in_P_N4_sharp47 731316e15 Z^47, mutationAcyclic_in_P_N4_pow74 Z^74.
 - Committed 933e81eb (A_Comp.lean, A_CompN4.lean, 2 imports, 11 axiom lines, blueprint (A7), this section). Stopping.
+
+### A_Closed phase 3 (2026-12-01)
+
+- Start phase 3: decidePolyN5 = decidePolyN4 with closed-form divKC and affine-jump amplitude search; target K*Z^44. Reading AccelImpl (divKC, floorSearchC), Affine/Play (flagC), Affine/CostF, CorrectF, CFPS/coefCF.
+- Analysis: amplitude search is bisectC over a RATIONAL shear parameter t with raF (per-coordinate rounding + tailSort); the state is not affine in t, so the prescribed closed form has no direct implementation. CFPS0 true size ~6e6 Z^20 (A_Sharp bound Z^33 is crude). Plan (F): keep both searches, make every cached query cheap: per run precompute rounded basis values c_b ~ eval(a1, Gv e_b) at precision P ~ 250 Z^9 bits; lin query y = sum v_b c_b, quad via products; decision signY with error <= L/8 + bisection L/8 (a1 one bit finer). Per query ~1e7 Z^19 => macro-step dominated by constJ (psd 2*231^10*Z^12 <= 1.42e9 Z^31) => Z^31/step, Z^44 total, k ~ 68. Reading ListPoly.
+- Writing lean/QuiverMutation/E2E/A_ClosedOracle.lean (rnd, signY, signY_spec, linearity of eval in v, quad eval, eval bound, apxRaw/rawOA, exactness, rootA, seed-level).
+- A_ClosedOracle.lean drafted (~560 lines). Compiling.
+- A_ClosedOracle.lean compiles (exit 0). Writing A_ClosedCost.lean (X0N, apxP, bA, CoAN charge, rootAN setup, cBasN, rawOAN, cost lemmas, PH bounds CoAN <= 9e6 Z^19).
+- A_ClosedCost.lean drafted. Building A_ClosedOracle olean then compiling.
+- A_ClosedCost.lean compiles (CoAN <= 9e6 Z^19, apxP <= 250 Z^9, setupA <= 512088000 Z^33, cBasN <= Z^39). Next: A_ClosedRun.lean (runOneN5 with rawOAN + lamOC, soundness, completeness).
+- A_ClosedRun.lean drafted. Building A_ClosedCost olean, compiling A_ClosedRun.
+- A_ClosedRun.lean compiles. Writing A_ClosedRunCost.lean: CFPS0_le30, PH.constJ31 (1419959762 Z^31), PH.cJumpA (1474543097 Z^31), cRunA/cXA/cSeedA, run <= 20673e13 Z^42, seed <= 165385e13 Z^43, wild <= 165386e13 Z^43; final K = 165387e13, k = 68.
+- A_ClosedRunCost.lean drafted. Building A_ClosedRun olean and compiling.
+- A_ClosedRunCost.lean compiles. Writing A_ClosedFinal.lean (decidePolyN5, K = 165387e13 at Z^44, k = 68).
+- A_ClosedFinal.lean generated. Building A_ClosedRunCost olean and compiling final.
+- Added PH.cSeedA_split and cost_decidePWN5_split (per-component form for the A_Rows components lemma). Recompiling.
+- Split lemmas compile. Building final module, scratch axiom check, strict closure.
+- Scratch axioms 56/56 standard; strict closure 326 clean. Appending 5 imports + 56 axiom lines; full build.
+- Full build: root module QuiverMutation built (9067/9069); lib glob fails only in untracked Tang/InstanceSC2E.lean of another agent (not imported). Running check_axioms 5.
+- check_axioms 5 OK (531/531). Writing blueprint (A6).
+- Journal: moved my phase-3 heading below the A_Comp section (A_Comp lines had been appended after it). Committing: 5 A_Closed files, 5 imports, 56 axiom lines, blueprint (A6), this section.

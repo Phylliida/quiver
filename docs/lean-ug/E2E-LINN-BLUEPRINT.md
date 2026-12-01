@@ -591,6 +591,86 @@ with `F = 243772·10¹⁵ Z⁴⁶ = 4R`, `G = 64011002 Z³³` (unit test, SELECT
 `cost_decidePolyN4_sharp47` (`:184`), `cost_decidePolyN4_pow74` (`:189`). The constant could drop by using that only
 components of size `≥ 3` reach the wild branch (`Σ (2nᵢ+1) ≤ 7n/3` over those), a factor `9/7`; not done.
 
+### (A6) closed-form searches — owned by helper "A_Cache" (files `E2E/A_Closed*.lean`)
+
+Updated 2026-12-01. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_Closed phase 3"). All five files build (root module
+`QuiverMutation` built; the lib glob fails only in another agent's untracked `Tang/InstanceSC2E.lean`), standard axioms
+only (56 lines in `Tests/Axioms5.lean`; `check_axioms.sh 5` OK, 531/531), no sorry/native_decide/new axioms, strict
+closure clean (326 modules). Line counts: `A_ClosedOracle` 661, `A_ClosedCost` 388, `A_ClosedRun` 243,
+`A_ClosedRunCost` 689, `A_ClosedFinal` 109. No existing file edited.
+
+**Result.** `QuiverMutation.mutationAcyclic_in_P_N5_sharp` (`A_ClosedFinal.lean:98`): for every skew `B`,
+`((decidePolyN5 B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN5 B).cost ≤ 165387·10¹³ (n + s + 3)^44`;
+`mutationAcyclic_in_P_N5` (`:104`): the same with `cost ≤ (n + s + 3)^68` (`165386·10¹³ ≤ 6²⁴`). No hypothesis besides
+skewness; `decidePolyN5` is computable.
+
+**Deviation from the requested method (reported).** The request was to replace the two bisection searches of a
+macro-step by closed-form thresholds. For the Euclidean quotient (`divKC`) that is possible, but the affine-jump
+amplitude search is `Affine.bisectC` over a *rational* shear parameter `t ∈ [0, U]`, and its states come from random
+access `raF` (shear prefix with a separate rounding `round(t·cv_i)` for each coordinate, then the sorting tail
+`tailSort`). The state, hence each flag query, is not affine in `t` or in any integer period count, so the closed form
+has no direct counterpart in this implementation; it would need a new affine macro with its own correctness proof
+(`Affine/CorrectF`, `Complete*`, thousands of lines). Instead `decidePolyN5` keeps both searches (same queries, same
+values) and makes **every query cheap**, which reaches the same `Z³¹` per macro-step:
+
+* the query polynomials are linear in the query vector, `G_v(a) = Σ_b v_b G_{e_b}(a)` (`eval_Gv_lin` `:229`), and the
+  quadratic ones are products (`eval_Gquad_q` `:242`). Per run the `n` values `G_{e_b}(a₁)` are computed once at a point
+  `a₁` one bisection step finer than the (A5) root (`rootA`, `rootAN`) and **rounded** to `P ≈ 250 Z⁹` bits (`bvec`,
+  `rnd`, `apxP`); a query is answered by `O(n)` products of `≤ 256 Z⁹`-bit numbers (`yL`, `signY`);
+* exactness (`signY_spec` `:67`): the bisection error at `a₁` is `< L/8`, the rounding error `≤ n V₀ 2^{−P}` (linear,
+  `yL_err`) or `≤ 3ε(2X₀+1)` (quadratic, `|G_v(a)| ≤ ‖G_v‖₁ S^ℓ`, `abs_eval_le`), together `< L/4`, so the dead-zone
+  decision is the sign of `G(t)` (`24 n V₀ (2X₀+1) X₀^m ≤ 2^P`, `apxP_spec`);
+* the per-query charge drops from `CoEN ≤ 331822656 Z²⁶` to **`CoAN ≤ 9·10⁶ Z¹⁹`** (`PH.CoANC`), so the `1310 Z⁹`
+  queries of a macro-step cost `≤ 54583334 Z³¹`. The macro-step is then dominated by the oracle-free PSD test of the view
+  (`2 (n+1)¹² 231¹⁰`, inside `constJ`), as predicted.
+
+| term | `decidePolyN4` (A5) | `decidePolyN5` (A6) |
+|---|---|---|
+| one query on `Small (VN n β)` | `CoEN ≤ 331822656 Z²⁶` | `CoAN ≤ 9·10⁶ Z¹⁹` (`PH.CoANC`) |
+| oracle-free part of the affine jump `CFPS₀` | `≤ Z³³` (`A_Sharp.CFPS0_le`, crude) | `≤ Z³⁰` (`CFPS0_le30`; true size `≈ 5.4·10⁶ Z²⁰`) |
+| oracle-free part `constJ` (PSD test) | `≤ 1095649 Z³⁵` | `≤ 1419959762 Z³¹` (`PH.constJ31`) |
+| one macro-step | `≤ 434688775010 Z³⁵` | `≤ 1474543097 Z³¹` (`PH.cJumpA`) |
+| one run | `≤ 60943·10¹⁵ Z⁴⁶` | `≤ 20673·10¹³ Z⁴²` (`PH.runAC`: descent `PH.cRunAC`, extras `PH.cXAB ≤ 106·10⁶ Z⁴²`, basis values `PH.cBasC ≤ Z³⁹`) |
+| per seed, once | `CoSN ≤ 64011000 Z³³` | `CoSN + setupA ≤ 576099000 Z³³` (`PH.setupAC`) |
+| candidate order | `≤ 487545·10¹⁵ Z⁴⁷` | `≤ 165385·10¹³ Z⁴³` (`PH.cSeedAC`) |
+| wild branch | `≤ 487546·10¹⁵ Z⁴⁷` | `≤ 165386·10¹³ Z⁴³` (`cost_decidePWN5_sharp`) |
+| whole procedure | `487547·10¹⁵ Z⁴⁸`, `Z⁷⁵` | **`165387·10¹³ Z⁴⁴`, `Z⁶⁸`** |
+
+Breakdown of `44`: macro-step `Z³¹` (constant `≈ 1.47·10⁹`, 96% of it the PSD test `2·231¹⁰/6¹⁹`) × `NN + 2 ≤
+140197561 Z¹¹` = run `Z⁴²`; × `4(2n+1) ≤ 8Z` choices = `Z⁴³`; × `n` components = `Z⁴⁴`. With the cheap queries the
+query part of a macro-step is only `≈ 1.2·10¹⁰ Z²⁸`; the remaining `Z³¹` comes from `constJ` (a constant times `Z¹²`) and
+from writing everything at one exponent, so the same construction gives lower exponents with larger constants.
+
+**Per-component form (for the components lemma of (A7)).** `PH.cSeedA_split` (`A_ClosedRunCost.lean:548`):
+`cSeedA ≤ 4(2n+1) · 20673·10¹³ Z⁴² + 577·10⁶ Z³³`; **`cost_decidePWN5_split`** (`:610`): for `n ≥ 3`,
+`(decidePWN5 B').cost ≤ 2·(2·(2n+1)) · (20673·10¹³ Z⁴²) + 578·10⁶ Z³³` (SELECT included), i.e. `F = 4R` with
+`R = 20673·10¹³ Z⁴²` per run (`PH.runAC`), `G = 578·10⁶ Z³³` (plus the unit test in `decideConnN5`). `decideCompN5`
+has the recursion of `compRec` (`A_Comp.lean:29`).
+
+Declarations. `A_ClosedOracle.lean`: `rnd` :38, `rnd_err` :40, `signY` :57, `signAt_eq_signY` :63, **`signY_spec`** :67,
+`eval_Gv_eq` :210, `wt_simple` :223, `eval_Gv_lin` :229, `eval_Gquad_q` :242, `abs_eval_le` :255, `yL` :277, `bvec`
+:280, `yL_err` :284, `hitL` :302, `hitQ` :308, **`apxRaw`** :323, `err_budget` :338, `one_le_lnorm` :343, `hit_X0` :350,
+**`apxRaw_lin_val`** :359, **`apxRaw_quad_val`** :408 (equal answers to `Exact.rawOracle` on every query), `rootA` :521,
+`rootA_spec` :524, **`rawOA`** :551, `rootAS` :557, `bvecS` :561, `rawOA_lin_val` :565, `rawOA_quad_val` :589,
+**`rawOA_seed_val`** :614, **`oracle_data_apx`** :638. `A_ClosedCost.lean`: `X0N` :35, `apxP` :38, `apxP_spec` :42, `bA`
+:53, **`CoAN`** :56, `setupCost1` :63, `setupA` :67, `rootAN` :71, `bitsBN` :80, `cBasN` :85, **`rawOAN`** :89,
+`cost_rawOA_lin` :102, `cost_rawOA_quad` :119, `cost_rawOAN` :140, `precKB_nat` :155, `bitsB_nat` :162, `PH.bitsC` :176,
+`PH.apxPC` :248, `PH.bAC` :272, **`PH.CoANC`** :287, `PH.setupAC` :337, `PH.cBasC` :359. `A_ClosedRun.lean`: `runOneN5`
+:31, `runRowsA` :43, `runSeedN5` :50, `decidePWN5` :62, `decideConnN5` :66, `decideCompN5` :71, `runOneN5_sound` :83,
+`decidePWN5_sound` :130, `runOneN5_complete` :140, `decidePWN5_complete` :196, `decideConnN5_iff` :207,
+`decideCompN5_iff` :226. `A_ClosedRunCost.lean`: `CFPS0_le30` :38, `PH.constJ31` :154, **`PH.cJumpA`** :224, `cRunA`
+:251, `cXA` :256, `cost_runOneN5_le` :259, `cSeedA` :316, `cost_runSeedN5_le` :322, `cost_decidePWN5_le` :360,
+`PH.cRunAC` :379, `PH.cValidA` :406, `PH.cXAB` :430, **`PH.runAC`** :448, `PH.cSeedAC` :459, **`cost_decidePWN5_sharp`**
+:522, `PH.cSeedA_split` :548, **`cost_decidePWN5_split`** :610, `cost_decideConnN5_le` :639, `cost_decideCompN5_le` :650.
+`A_ClosedFinal.lean`: `decidePolyN5` :25, `decidePolyN5_iff` :28, `cost_decidePolyN5_sharp` :33, `cost_decidePolyN5_le`
+:60, **`mutationAcyclic_in_P_N5_sharp`** :98, **`mutationAcyclic_in_P_N5`** :104.
+
+Proof reuse: correctness copies the (A5) pattern (`cert_seed`, `certTwoC_congr`, `lamOC_seed`, `seed_of_runOneN2`,
+`oracleOfVal`) with `rawOA_seed_val` / `oracle_data_apx`; `every_run_of_yes_rows`, `runOneN2_complete`,
+`runWildC2_sound/complete`, `traceV_RR`, `certTwo_sound` unchanged; the cost chain reuses `cost_jumpC_leS`,
+`cost_validC_le`, `cost_certTwoC_le`, `cost_runWildC2_le`, `cJumpS_eq`, `CFPS_affine`, `coefCF_le21`, `PH.sumC`,
+`PH.coefJ_leC`, `NN_le_C`, `cost_rowsC_le`, `cRows_le`, `PH.CoSNC`, `PH.certTwoC'`, `PH.cParCB`, `PH.sLamC`.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)
