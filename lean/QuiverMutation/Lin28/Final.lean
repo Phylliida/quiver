@@ -768,4 +768,362 @@ lemma break_noncalm {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {ℓ 
 
 end PairHelpers
 
+/-! ### The reset count of one pair -/
+
+section PairBound
+
+lemma sum_range_telescope (f : ℕ → ℝ) (T : ℕ) : ∑ t ∈ range T, (f t - f (t + 1)) = f 0 - f T := by
+  induction T with
+  | zero => simp
+  | succ T ih => rw [sum_range_succ, ih]; ring
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+open Classical in
+/-- At most `n·X` steps change a bin. -/
+lemma noncalm_le {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {H0 : ℝ}
+    (hH0 : ∀ k, ev φ ((g 0).st.1 k) ≤ H0) :
+    ((((range T).filter fun t => ¬ Calm hmin g t).card : ℕ) : ℝ) ≤ n * Real.logb 2 (H0 / hmin) := by
+  have h1 := noncalm_card hs hrun
+  have h2 := binsum_nonneg hs (g T).st
+  have h3 := binsum_le hs (g 0).st hH0
+  have h4 : (((range T).filter fun t => ¬ Calm hmin g t).card : ℤ) ≤ binsum hmin (g 0).st := by linarith
+  have h5 : ((((range T).filter fun t => ¬ Calm hmin g t).card : ℤ) : ℝ) ≤ (binsum hmin (g 0).st : ℝ) := by
+    exact_mod_cast h4
+  push_cast at h5
+  linarith
+
+omit hs in
+lemma logb_ratio_mono {x x' S : ℝ} (hx' : 0 < x') (hxx : x' ≤ x) (hS : 0 < S) :
+    Real.logb 2 (x' / S) ≤ Real.logb 2 (x / S) :=
+  Real.logb_le_logb_of_le one_lt_two (div_pos hx' hS) (div_le_div_of_nonneg_right hxx hS.le)
+
+open Classical in
+/-- **The reset count of one pair** (log 28 §7–§8): at most `10⁶(n+1)²(X+1)` completed resets are charged to
+any pair `(ℓ, K)`. -/
+theorem pair_bound {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 : (g 0).cur = none) {H0 : ℝ}
+    (hH0 : ∀ k, ev φ ((g 0).st.1 k) ≤ H0) (hn : 1 ≤ n) (ℓ : Fin n) (K : Finset (Fin n)) :
+    (((range T).filter fun t => Charged hmin g t ℓ K).card : ℝ) ≤
+      10 ^ 6 * ((n : ℝ) + 1) ^ 2 * (Real.logb 2 (H0 / hmin) + 1) := by
+  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  set X := Real.logb 2 (H0 / hmin) with hXdef
+  have hmH : hmin ≤ H0 := (hmin_le hs (g 0).st ⟨0, hn⟩).trans (hH0 _)
+  have hX : 0 ≤ X := Real.logb_nonneg one_lt_two (by rw [le_div_iff₀ hs.hm]; linarith)
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  set RS := (range T).filter fun t => Charged hmin g t ℓ K with hRS
+  set Ntot := RS.card with hNtot
+  rcases Nat.eq_zero_or_pos Ntot with hN0 | hNpos
+  · rw [hN0, Nat.cast_zero]; positivity
+  -- the resets in time order
+  obtain ⟨rr, hrr_mem, hrr_lt⟩ : ∃ rr : ℕ → ℕ, (∀ m < Ntot, rr m ∈ RS) ∧
+      ∀ m m', m < m' → m' < Ntot → rr m < rr m' := by
+    let emb := RS.orderEmbOfFin rfl
+    refine ⟨fun m => if h : m < Ntot then emb ⟨m, h⟩ else 0, fun m hm => ?_, fun m m' h h' => ?_⟩
+    · simp only [dif_pos hm]; exact RS.orderEmbOfFin_mem rfl _
+    · simp only [dif_pos h', dif_pos (h.trans h')]
+      exact emb.strictMono (show (⟨m, h.trans h'⟩ : Fin Ntot) < ⟨m', h'⟩ from h)
+  have hrr_le : ∀ m m', m ≤ m' → m' < Ntot → rr m ≤ rr m' := fun m m' h h' => by
+    rcases eq_or_lt_of_le h with rfl | hlt
+    · exact le_rfl
+    · exact (hrr_lt m m' hlt h').le
+  have hrrT : ∀ m < Ntot, rr m < T := fun m hm => mem_range.1 (mem_filter.1 (hrr_mem m hm)).1
+  have hrrC : ∀ m < Ntot, Charged hmin g (rr m) ℓ K := fun m hm => (mem_filter.1 (hrr_mem m hm)).2
+  obtain ⟨-, -, -, -, hKne, hK10, hℓK, -, -⟩ := charged_props hs (hrrC 0 hNpos)
+  have hr1 : 1 ≤ K.card := card_pos.2 hKne
+  -- pivots and phase starts
+  have H1 : ∀ m, m < Ntot → ∃ σ, ResetAt hmin g (rr m) ℓ σ ∧ K ⊆ insert σ (I0 (g (rr m)) ℓ) ∧
+      (∀ k ∈ K, bin hmin (g (rr m)).st k < bin hmin (g (rr m)).st ℓ) ∧
+      PatOK (gK (g (rr m)).st K) K (vK (g (rr m)).st K) ∧
+      ∀ istar ∈ K, ∃ d nb, ConnData (gramF (g (rr m)).st) K istar d nb := by
+    intro m hm
+    obtain ⟨σ, hr, hKP, hlow, -, -, -, hv, hconn⟩ := charged_props hs (hrrC m hm)
+    exact ⟨σ, hr, hKP, hlow, hv, hconn⟩
+  choose! σf hσf using H1
+  have H2 : ∀ m, m < Ntot → ∃ s ≤ rr m,
+      (∀ u, s ≤ u → u < rr m + 1 → (∃ τ, FireAt hmin g u ℓ τ) ∧ Calm hmin g u) ∧
+      (∀ u, s ≤ u → u < rr m → (g (u + 1)).I.Nonempty) ∧
+      ∀ τ ∈ insert (σf m) (I0 (g (rr m)) ℓ), ∃ u, s ≤ u ∧ u < rr m + 1 ∧ FireAt hmin g u ℓ τ :=
+    fun m hm => reset_phase hs hrun h0 (hrrT m hm) (hσf m hm).1
+  choose! a ha using H2
+  obtain ⟨b, hb⟩ : ∃ b : ℕ → ℕ, ∀ m, b m = rr m + 1 := ⟨fun m => rr m + 1, fun _ => rfl⟩
+  have hab : ∀ m < Ntot, a m < b m := fun m hm => by rw [hb]; have := (ha m hm).1; omega
+  have hba : ∀ m, m + 1 < Ntot → b m ≤ a (m + 1) := by
+    intro m hm
+    rw [hb]
+    by_contra hc; push Not at hc
+    have hlt := hrr_lt m (m + 1) (by omega) hm
+    have hne := (ha (m + 1) hm).2.2.1 (rr m) (by omega) hlt
+    rw [(hσf m (by omega)).1.2.2.2.2] at hne
+    exact absurd hne (by simp)
+  have haT : ∀ m < Ntot, a m ≤ T := fun m hm => ((ha m hm).1.trans (hrrT m hm).le)
+  have hfiredK : ∀ m < Ntot, ∀ i ∈ K, ∃ u, a m ≤ u ∧ u < b m ∧ FireAt hmin g u ℓ i := fun m hm i hi => by
+    rw [hb]; exact (ha m hm).2.2.2 i ((hσf m hm).2.1 hi)
+  have hphNM : ∀ m < Ntot, ∀ t, a m ≤ t → t < b m → NoMove g K t := by
+    intro m hm t h1 h2
+    rw [hb] at h2
+    obtain ⟨τ, hτ⟩ := ((ha m hm).2.1 t h1 h2).1
+    exact nomove_of_fire hs hℓK hτ
+  -- breaks
+  let brk : ℕ → Prop := fun m => ∃ t, rr m ≤ t ∧ t < rr (m + 1) ∧ ∃ k ∈ K, (g (t + 1)).st.1 k ≠ (g t).st.1 k
+  have hgapNM : ∀ m, ¬ brk m → ∀ t, rr m ≤ t → t < rr (m + 1) → NoMove g K t := by
+    intro m hm t h1 h2 k hk
+    by_contra hc
+    exact hm ⟨t, h1, h2, k, hk, hc⟩
+  -- the roots at `K` do not move across phases and gaps without breaks
+  have hcover : ∀ m₀ m₁, m₀ ≤ m₁ → m₁ < Ntot → (∀ m, m₀ ≤ m → m < m₁ → ¬ brk m) →
+      ∀ t, a m₀ ≤ t → t < b m₁ → NoMove g K t := by
+    intro m₀ m₁ h01 h1N hnb t ht1 ht2
+    rw [hb] at ht2
+    by_cases hlt : t < rr m₀
+    · exact hphNM m₀ (by omega) t ht1 (by rw [hb]; omega)
+    · push Not at hlt
+      have hm1 : rr (Nat.findGreatest (fun m => rr m ≤ t) m₁) ≤ t :=
+        Nat.findGreatest_spec (P := fun m => rr m ≤ t) h01 hlt
+      have hmN : Nat.findGreatest (fun m => rr m ≤ t) m₁ ≤ m₁ := Nat.findGreatest_le _
+      have hm0 : m₀ ≤ Nat.findGreatest (fun m => rr m ≤ t) m₁ := Nat.le_findGreatest (P := fun m => rr m ≤ t) h01 hlt
+      by_cases hmm : Nat.findGreatest (fun m => rr m ≤ t) m₁ = m₁
+      · rw [hmm] at hm1
+        have : t = rr m₁ := by omega
+        exact hphNM m₁ h1N t (by rw [this]; exact (ha m₁ h1N).1) (by rw [hb]; omega)
+      · have hnext : t < rr (Nat.findGreatest (fun m => rr m ≤ t) m₁ + 1) := by
+          by_contra hc; push Not at hc
+          have := Nat.le_findGreatest (P := fun m => rr m ≤ t)
+            (show Nat.findGreatest (fun m => rr m ≤ t) m₁ + 1 ≤ m₁ by omega) hc
+          omega
+        exact hgapNM _ (hnb _ hm0 (by omega)) t hm1 hnext
+  -- the potential and its increments
+  obtain ⟨F, hF⟩ : ∃ F : ℕ → ℝ, ∀ t, F t = Fpot (g t).st K ℓ := ⟨_, fun _ => rfl⟩
+  obtain ⟨inc, hinc⟩ : ∃ inc : ℕ → ℝ, ∀ t, inc t = if t < T then incE (g t) (g (t + 1)) ℓ else 0 :=
+    ⟨_, fun _ => rfl⟩
+  have hinc0 : ∀ t, 0 ≤ inc t := by
+    intro t; rw [hinc]; split_ifs with h
+    · exact incE_nonneg hs (hrun t h) ℓ
+    · exact le_rfl
+  -- one step inside an episode
+  have hstep_ok : ∀ t m', m' < Ntot → t ≤ rr m' → NoMove g K t →
+      (∀ k ∈ K, (g (rr m')).st.1 k = (g t).st.1 k) → F (t + 1) ≤ F t + inc t := by
+    intro t m' hm' ht hNM hfix
+    have htT : t < T := lt_of_le_of_lt ht (hrrT m' hm')
+    have hlow := low_of_fixed hs hrun ht (hrrT m' hm').le hfix (hσf m' hm').2.2.1
+    have hv : PatOK (gK (g t).st K) K (vK (g t).st K) := by
+      rw [gK_congr (Γ := (g (rr m')).st) (Γ' := (g t).st) (fun k hk => (hfix k hk).symm),
+        vK_congr (Γ := (g (rr m')).st) (Γ' := (g t).st) (fun k hk => (hfix k hk).symm)]
+      exact (hσf m' hm').2.2.2.1
+    have := pot_step hs (hrun t htT) hKne hℓK hNM hlow hv
+    rw [hF, hF, hinc, if_pos htT]
+    exact this
+  have hph : ∀ m < Ntot, ∀ t, a m ≤ t → t < b m → F (t + 1) ≤ F t + inc t := by
+    intro m hm t h1 h2
+    have h2' : t ≤ rr m := by rw [hb] at h2; omega
+    refine hstep_ok t m hm h2' (hphNM m hm t h1 h2) fun k hk => ?_
+    exact fixed_of_nomove (fun u hu1 hu2 => hphNM m hm u (le_trans h1 hu1) (by rw [hb]; omega))
+      (rr m) h2' le_rfl k hk
+  have hgap : ∀ m, m + 1 < Ntot → ¬ brk m → ∀ t, b m ≤ t → t < a (m + 1) → F (t + 1) ≤ F t + inc t := by
+    intro m hm hnb t h1 h2
+    rw [hb] at h1
+    have ha1 := (ha (m + 1) hm).1
+    refine hstep_ok t (m + 1) hm (by omega) (hgapNM m hnb t (by omega) (by omega)) fun k hk => ?_
+    exact fixed_of_nomove (fun u hu1 hu2 => hgapNM m hnb u (by omega) hu2) (rr (m + 1)) (by omega) le_rfl k hk
+  have hcontr : ∀ m < Ntot, F (b m) + 1 / 7200 ≤ F (a m) := by
+    intro m hm
+    rw [hF, hF, hb]
+    exact phase_contract hs (hσf m hm).2.1 (hσf m hm).2.2.1 hKne hℓK (hσf m hm).2.2.2.1 (ha m hm).1
+      (ha m hm).2.1 (ha m hm).2.2.2
+  have hF0 : ∀ m < Ntot, 0 ≤ F (b m) := fun m _ => by rw [hF]; exact FK_nonneg _
+  -- the episode ratios
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℕ → ℝ, ∀ m, ρ m =
+      Real.logb 2 (ev φ ((g (a m)).st.1 ℓ) / K.sup' hKne fun k => ev φ ((g (a m)).st.1 k)) := ⟨_, fun _ => rfl⟩
+  -- the Euclidean steps
+  set Ex := (range T).filter fun t => ∃ i j, MoveStep (g t) (g (t + 1)) i j with hEx
+  -- facts at the start of a phase
+  have hfix_ph : ∀ m < Ntot, ∀ k ∈ K, (g (rr m)).st.1 k = (g (a m)).st.1 k := fun m hm k hk =>
+    fixed_of_nomove (fun u hu1 hu2 => hphNM m hm u hu1 (by rw [hb]; omega)) (rr m) (ha m hm).1 le_rfl k hk
+  have hlow_a : ∀ m < Ntot, ∀ k ∈ K, bin hmin (g (a m)).st k < bin hmin (g (a m)).st ℓ := fun m hm =>
+    low_of_fixed hs hrun (ha m hm).1 (hrrT m hm).le (hfix_ph m hm) (hσf m hm).2.2.1
+  have hsup_pos : ∀ t, 0 < K.sup' hKne fun k => ev φ ((g t).st.1 k) := fun t => by
+    obtain ⟨k, hk⟩ := hKne
+    exact lt_of_lt_of_le (ev_pos _ k) (le_sup' (fun k => ev φ ((g t).st.1 k)) hk)
+  have hamp : ∀ m₀, m₀ + 2 * K.card - 1 ≤ Ntot → (∀ m, m₀ ≤ m → m < m₀ + 2 * K.card - 2 → ¬ brk m) →
+      ¬ Dirty K.card a b Ex m₀ → F (b (m₀ + K.card - 1)) ≤ 21 + ρ m₀ := by
+    intro m₀ hm₀ hnb hcl
+    have hm₁ : m₀ + 2 * (K.card - 1) < Ntot := by omega
+    have hcov := hcover m₀ (m₀ + 2 * (K.card - 1)) (by omega) hm₁ (fun m h1 h2 => hnb m h1 (by omega))
+    have hfixw := fixed_of_nomove hcov
+    have hw := window_amp hs hrun hKne hK10 hℓK (a := a) (b := b) (m₀ := m₀)
+      (fun m h1 h2 => hab m (by omega)) (fun m h1 h2 => hba m (by omega))
+      (by rw [hb]; exact hrrT _ hm₁) (fun m h1 h2 => hfiredK m (by omega)) hfixw
+      (fun u h1 h2 i j hmv => hcl ⟨u, mem_filter.2 ⟨mem_range.2 (by
+          have := hrrT _ hm₁; rw [hb] at h2; omega), i, j, hmv⟩, h1,
+          by rwa [show m₀ + 2 * K.card - 2 = m₀ + 2 * (K.card - 1) by omega]⟩)
+      (fun u h1 h2 => by
+        have hu : u ≤ rr (m₀ + 2 * (K.card - 1)) := by rw [hb] at h2; omega
+        have hrr1 : a m₀ ≤ rr (m₀ + 2 * (K.card - 1)) :=
+          (ha m₀ (by omega)).1.trans (hrr_le m₀ _ (by omega) hm₁)
+        refine low_of_fixed hs hrun hu (hrrT _ hm₁).le (fun k hk => ?_) (hσf _ hm₁).2.2.1
+        rw [hfixw (rr (m₀ + 2 * (K.card - 1))) hrr1 (by rw [hb]; omega) k hk, hfixw u h1 h2.le k hk])
+      (by
+        rw [gK_congr (Γ := (g (rr m₀)).st) (Γ' := (g (a m₀)).st) (fun k hk => (hfix_ph m₀ (by omega) k hk).symm),
+          vK_congr (Γ := (g (rr m₀)).st) (Γ' := (g (a m₀)).st) (fun k hk => (hfix_ph m₀ (by omega) k hk).symm)]
+        exact (hσf m₀ (by omega)).2.2.2.1)
+      (fun istar hist => by
+        obtain ⟨d, nb, hc⟩ := (hσf m₀ (by omega)).2.2.2.2 istar hist
+        exact ⟨d, nb, connData_congr (fun i hi j hj => by
+          simp only [gramF, pr, hfix_ph m₀ (by omega) i hi, hfix_ph m₀ (by omega) j hj]) hc⟩)
+    rw [hF, hρ, show m₀ + K.card - 1 = m₀ + (K.card - 1) by omega]
+    exact hw
+  have hρm : ∀ m, m + 1 < Ntot → ¬ brk m → ρ (m + 1) ≤ ρ m := by
+    intro m hm hnb
+    have hcov := hcover m (m + 1) (by omega) hm (fun m' h1 h2 => by rw [show m' = m by omega]; exact hnb)
+    have hfx := fixed_of_nomove hcov
+    have ham : a m ≤ a (m + 1) := (hab m (by omega)).le.trans (hba m hm)
+    have hfix : ∀ k ∈ K, (g (a (m + 1))).st.1 k = (g (a m)).st.1 k := fun k hk =>
+      hfx (a (m + 1)) ham ((hab (m + 1) hm).le) k hk
+    have hsup : (K.sup' hKne fun k => ev φ ((g (a (m + 1))).st.1 k)) =
+        K.sup' hKne fun k => ev φ ((g (a m)).st.1 k) := sup'_congr hKne rfl fun k hk => by rw [hfix k hk]
+    rw [hρ, hρ, hsup]
+    exact logb_ratio_mono (ev_pos _ ℓ) (run_ht_anti hs hrun ham (haT _ hm) ℓ) (hsup_pos _)
+  have hρ0 : ∀ m < Ntot, 0 ≤ ρ m := by
+    intro m hm
+    rw [hρ]
+    apply Real.logb_nonneg one_lt_two
+    rw [one_le_div (hsup_pos _)]
+    exact sup'_le _ _ fun k hk => (bin_lt_ht hs _ (hlow_a m hm k hk)).le
+  have hmain := pair_total hr1 hK10 F inc Ex hinc0 Ntot a b ρ brk hab hba hcontr hph hgap hF0 hamp hρm hρ0
+  -- the global height potential (frozen after `T`)
+  set L := heightPot (fun t => (g (min t T)).st.1) (ev φ) hmin with hL
+  have hLmono : ∀ t t', t ≤ t' → L t' ≤ L t := by
+    intro t t' htt
+    simp only [hL, heightPot]
+    refine sum_le_sum fun k _ => ?_
+    exact lg_le_lg hs.hm (ev_pos _ k) (run_ht_anti hs hrun (min_le_min_right T htt) (min_le_right _ _) k)
+  have hLnn : ∀ t, 0 ≤ L t := fun t => sum_nonneg fun k _ => lg_nonneg hs.hm (hmin_le hs _ k)
+  have hL0 : L 0 ≤ n * X := by
+    simp only [hL, heightPot, Nat.zero_min]
+    calc ∑ k, Real.logb 2 (ev φ ((g 0).st.1 k) / hmin) ≤ ∑ _k : Fin n, X :=
+          sum_le_sum fun k _ => lg_le_lg hs.hm (ev_pos _ k) (hH0 k)
+      _ = n * X := by simp
+  -- the episode ratio at the first reset
+  have hρfirst : 0 < Ntot → ρ 0 ≤ X := by
+    intro _
+    rw [hρ]
+    obtain ⟨k, hk⟩ := hKne
+    have h1 : ev φ ((g (a 0)).st.1 ℓ) ≤ H0 := (run_ht_anti hs hrun (Nat.zero_le _) (haT 0 hNpos) ℓ).trans (hH0 ℓ)
+    have h2 : hmin ≤ K.sup' ⟨k, hk⟩ fun k => ev φ ((g (a 0)).st.1 k) :=
+      (hmin_le hs _ k).trans (le_sup' (fun k => ev φ ((g (a 0)).st.1 k)) hk)
+    apply Real.logb_le_logb_of_le one_lt_two (div_pos (ev_pos _ ℓ) (hsup_pos _))
+    exact div_le_div₀ (by linarith [hs.hm]) h1 hs.hm h2
+  -- the episode ratio at later episode starts: the causal chain
+  have hρstart : ∀ m, 0 < m → m < Ntot → brk (m - 1) → ρ m ≤ n + 1 + L (b (m - 1)) - L (a m) := by
+    intro m hm0 hmN hbk
+    have hm1 : m - 1 + 1 = m := by omega
+    have hr := (hσf (m - 1) (by omega)).1
+    have hclr : Clean hmin (g (rr (m - 1))).st (bin hmin (g (rr (m - 1))).st ℓ) := hr.1.1.2.1
+    have hfz := frozen hs hrun (Nat.le_succ (rr (m - 1))) (hrrT (m - 1) (by omega)) hclr
+      (fun u h1 h2 => by rw [show u = rr (m - 1) by omega]; exact hr.2.1)
+    obtain ⟨hbins, -, hcl1⟩ := hfz (rr (m - 1) + 1) (Nat.le_succ _) le_rfl
+    have hba' := hba (m - 1) (by omega)
+    rw [hm1] at hba'
+    rw [hρ]
+    refine episode_start_ratio hs hrun hKne hba' (haT m hmN) ?_ ?_ ?_
+    · rw [hb, hbins ℓ]; exact hcl1
+    · intro k hk; rw [hb, hbins k, hbins ℓ]; exact (hσf (m - 1) (by omega)).2.2.1 k hk
+    · obtain ⟨t, ht1, ht2, k, hk, hne⟩ := hbk
+      rw [hm1] at ht2
+      refine ⟨t, ?_, ?_, k, hk, hne⟩
+      · rw [hb]
+        by_contra hc; push Not at hc
+        have : t = rr (m - 1) := by omega
+        subst this
+        exact hne (hphNM (m - 1) (by omega) _ (ha (m - 1) (by omega)).1 (by rw [hb]; omega) k hk)
+      · by_contra hc; push Not at hc
+        exact hne (hphNM m hmN t hc (by rw [hb]; omega) k hk)
+  -- the number of episodes
+  have hnc := noncalm_le hs hrun hH0
+  set NC := (range T).filter fun t => ¬ Calm hmin g t with hNC
+  have hB : ((starts Ntot brk).card : ℝ) ≤ n * X + 1 := by
+    set BR := (range Ntot).filter fun m => m + 1 < Ntot ∧ brk m with hBR
+    have hsub : starts Ntot brk ⊆ insert 0 (BR.image (· + 1)) := by
+      intro m hm
+      obtain ⟨hmN, h0 | hbk⟩ := mem_filter.1 hm
+      · exact mem_insert.2 (Or.inl h0)
+      · by_cases hm0 : m = 0
+        · exact mem_insert.2 (Or.inl hm0)
+        · refine mem_insert.2 (Or.inr (mem_image.2 ⟨m - 1, mem_filter.2 ⟨mem_range.2 (by
+            have := mem_range.1 hmN; omega), by have := mem_range.1 hmN; omega, hbk⟩, by omega⟩))
+    have hBRnc : BR.card ≤ NC.card := by
+      let f : ℕ → ℕ := fun m => if h : ∃ t, rr m ≤ t ∧ t < rr (m + 1) ∧ ¬ Calm hmin g t then Nat.find h else 0
+      have hf : ∀ m ∈ BR, rr m ≤ f m ∧ f m < rr (m + 1) ∧ ¬ Calm hmin g (f m) := by
+        intro m hm
+        obtain ⟨hmN, hm1, hbk⟩ := mem_filter.1 hm
+        have hex : ∃ t, rr m ≤ t ∧ t < rr (m + 1) ∧ ¬ Calm hmin g t :=
+          break_noncalm hs hrun (hrr_le m (m + 1) (by omega) hm1) (hrrT (m + 1) hm1).le
+            (hσf m (mem_range.1 hmN)).1.1.1.2.1 (hσf m (mem_range.1 hmN)).2.2.1 hbk
+        simp only [f, dif_pos hex]
+        exact Nat.find_spec hex
+      refine card_le_card_of_injOn f (fun m hm => ?_) (fun m₁ hm₁ m₂ hm₂ heq => ?_)
+      · obtain ⟨-, h2, h3⟩ := hf m hm
+        have hm1 := (mem_filter.1 hm).2.1
+        exact mem_filter.2 ⟨mem_range.2 (lt_trans h2 (hrrT _ hm1)), h3⟩
+      · by_contra hne
+        obtain ⟨a1, b1, -⟩ := hf m₁ hm₁
+        obtain ⟨a2, b2, -⟩ := hf m₂ hm₂
+        have h1 := (mem_filter.1 hm₁).2.1
+        have h2 := (mem_filter.1 hm₂).2.1
+        rcases lt_or_gt_of_ne hne with hlt | hgt
+        · have := hrr_le (m₁ + 1) m₂ (by omega) (by omega); simp only at heq; omega
+        · have := hrr_le (m₂ + 1) m₁ (by omega) (by omega); simp only at heq; omega
+    have h1 := card_le_card hsub
+    have h2 := card_insert_le 0 (BR.image (· + 1))
+    have h3 := card_image_le (s := BR) (f := (· + 1))
+    have h4 : ((starts Ntot brk).card : ℝ) ≤ NC.card + 1 := by exact_mod_cast (by omega)
+    linarith
+  -- the Euclidean steps of the span
+  set span := Ico (a 0) (b (Ntot - 1)) with hspan
+  have hspanT : ∀ t ∈ span, t < T := fun t ht => by
+    have := (mem_Ico.1 ht).2; rw [hb] at this; have := hrrT (Ntot - 1) (by omega); omega
+  set E := ((Ex.filter (· ∈ span)).card : ℝ) with hE
+  have hE0 : 0 ≤ E := Nat.cast_nonneg _
+  have hExNC : (Ex.filter (· ∈ span)).card ≤ NC.card := by
+    refine card_le_card fun t ht => ?_
+    obtain ⟨ht1, -⟩ := mem_filter.1 ht
+    obtain ⟨htr, i, j, hmv⟩ := mem_filter.1 ht1
+    exact mem_filter.2 ⟨htr, move_not_calm hs hmv⟩
+  have hEle : E ≤ n * X + 1 := by
+    have : E ≤ NC.card := by rw [hE]; exact_mod_cast hExNC
+    linarith
+  -- the increments
+  set C := ∑ t ∈ range T, Real.logb 2 (ev φ ((g t).st.1 ℓ) / ev φ ((g (t + 1)).st.1 ℓ)) with hC
+  have hlr : ∀ t < T, 0 ≤ Real.logb 2 (ev φ ((g t).st.1 ℓ) / ev φ ((g (t + 1)).st.1 ℓ)) := fun t ht =>
+    Real.logb_nonneg one_lt_two (by rw [one_le_div (ev_pos _ ℓ)]; exact step_ht_le hs (hrun t ht) ℓ)
+  have hI : ∑ t ∈ span, inc t ≤ 12 * E + C := by
+    have e1 : ∑ t ∈ span, inc t = ∑ t ∈ span.filter (fun t => ∃ i j, MoveStep (g t) (g (t + 1)) i j),
+        (12 + Real.logb 2 (ev φ ((g t).st.1 ℓ) / ev φ ((g (t + 1)).st.1 ℓ))) := by
+      rw [sum_filter]
+      refine sum_congr rfl fun t ht => ?_
+      rw [hinc, if_pos (hspanT t ht)]
+      unfold incE
+      rfl
+    have e2 : span.filter (fun t => ∃ i j, MoveStep (g t) (g (t + 1)) i j) = Ex.filter (· ∈ span) := by
+      ext t
+      simp only [mem_filter, hEx, mem_range]
+      constructor
+      · rintro ⟨h1, h2⟩; exact ⟨⟨hspanT t h1, h2⟩, h1⟩
+      · rintro ⟨⟨-, h2⟩, h1⟩; exact ⟨h1, h2⟩
+    rw [e1, sum_add_distrib, sum_const, nsmul_eq_mul, e2]
+    have h3 : ∑ t ∈ Ex.filter (· ∈ span), Real.logb 2 (ev φ ((g t).st.1 ℓ) / ev φ ((g (t + 1)).st.1 ℓ)) ≤ C := by
+      refine sum_le_sum_of_subset_of_nonneg (fun t ht => ?_) (fun t ht _ => hlr t (mem_range.1 ht))
+      exact (mem_filter.1 (mem_filter.1 ht).1).1
+    rw [hE]
+    linarith
+  have hCX : C ≤ X := by
+    have e : C = ∑ t ∈ range T, (Real.logb 2 (ev φ ((g t).st.1 ℓ)) - Real.logb 2 (ev φ ((g (t + 1)).st.1 ℓ))) :=
+      sum_congr rfl fun t _ => Real.logb_div (ev_pos _ ℓ).ne' (ev_pos _ ℓ).ne'
+    rw [e, sum_range_telescope (fun t => Real.logb 2 (ev φ ((g t).st.1 ℓ))) T, ← Real.logb_div (ev_pos _ ℓ).ne'
+      (ev_pos _ ℓ).ne']
+    apply Real.logb_le_logb_of_le one_lt_two (div_pos (ev_pos _ ℓ) (ev_pos _ ℓ))
+    exact div_le_div₀ (by linarith [hs.hm]) (hH0 ℓ) hs.hm (hmin_le hs _ ℓ)
+  exact pair_final (n := (n : ℝ)) hn' hX hab hba hmain hρfirst hρstart hLmono hL0 hLnn hB hEle hE0 hI hCX
+end PairBound
+
 end QuiverMutation.Lin28

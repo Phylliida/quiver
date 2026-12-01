@@ -62,3 +62,9 @@
 - Final part 2a: reset_pattern/pattAt/Charged/charged_props, krun_of_firings (KRun from a firing-only stretch with K fixed), phase_contract (Q2) via phase_reset_contraction_wired.
 - Final 2a builds (reset_pattern, pattAt, Charged, charged_props, krun_of_firings). Committing; next 2b: phase_contract, window_amp.
 - Final 2b builds: phase_contract (§3 contraction along the phase) and window_amp (§4 amplitude over 2R+1 phases). Committing. Next 2c: causal chain at episode starts, counts, pair_bound.
+- Plan 2c (pair_bound): index resets of (ℓ,K) by orderEmbOfFin; choose! pivots σf and phase starts sf;
+  a m = sf m, b m = rr m + 1; brk m = some K-position moves in [rr m, rr(m+1)); F = Fpot, inc = incE;
+  helpers: nomove_cover (K fixed across phases+gaps without breaks), low_of_fixed, FK_nonneg,
+  connData_congr, episode_start_ratio (causal_chain_L' on g(min t T)), break/Euclid counts via noncalm steps.
+- pair_bound first half compiles (indexing, phases, hph/hgap/hcontr/hamp). Writing second half.
+- pair_bound COMPLETE (no sorry). Committing. Next: Strategy part 5 (never_return, fresh-select separation), then Final macro count + main theorem.
