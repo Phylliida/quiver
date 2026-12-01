@@ -180,3 +180,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: USER: small-cancellation formalization GO (gate tolerance 3× instead of 1.5×) → launched with Collatz agent (SC-M0..M6, lean/QuiverMutation/SmallCancel/). USER: queue Busy-Beaver corollary (mutation distance/peak weight to klrSource not computably bounded) — next free slot (after strict-positive).
 - 2026-11-30: strict-positive formalization reported (N=264, StrictPosTri/SC2/Main, KLR/StrictPos). Verifying.
 - 2026-11-30: STRICT-POSITIVE VERIFIED (build clean, AxiomsSP std axioms, smoke on <a|> N=40 passes). Committed. Next: Busy-Beaver corollary → same agent.
+- 2026-11-30: launched Busy-Beaver corollary (SC/KLR agent; KDesc/BusyBeaver.lean + KLR/BusyBeaver.lean). Running: small cancellation (Collatz agent) + BB.
