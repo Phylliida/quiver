@@ -1299,3 +1299,12 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - XBOUND v4: grid uses BALANCED λ₋ = row of ρ^{n-1} adj(ρ^{-1}I − c) (= ExactOrder's, which produced all data);
   prover's counterexample added as barrier (unbalanced fails: X ≥ ⌊(n-3)/2⌋log2ρ − 2); normalization note in §3.1.
   v3 backed up. NOTE: Lean E2E/decidePoly grid is the unbalanced one; caps BnC still cover it (X ≲ n² s ≤ n^5 s).
+- USER: XBOUND v4 also refuted: prover-prompt-xbound-response-2.txt. Reading.
+- Prover-2 claim: star(m leaves)+path(2m) bipartite, s=1, ψ|E ∝ z_E for any grid ⇒ X ≥ log2(z_v0/z_v2m) ≈ 2m log2(√m) = Ω(n log n). Verifying; also testing core(k,β)+tail(L) for possible n²s growth.
+- Verified prover-2 numerically: ψ|E ∝ z_E (spread 1.0), log2(z_v0/z_v2m) = 27.2/41.7/62.6 for m=9/12/16 ≈ m·log2ρ.
+- Core(k,β=16)+alternating tail(L): X_lb (start ratio) += log2ρ/2 per tail vertex; log2ρ ≈ 4.1k (k=3,4,6 → 6.1, 8.2, 12.3 per vertex).
+  ⇒ X ≳ L·k·s/2 ~ n²s/8. Theorem X needs n·log ρ form. Next: compare true X (descent) vs X_lb; random test X/(n log2(1+ρ)).
+- X = X_lb exactly on core+tail (macros 0). Random 327 samples: X/(n log2(1+ρ)) ≤ 0.90, X − X_lb ≤ 4. BUT U_k family: ρ const (log2ρ=2.54), X ≈ s+2 ⇒ need s term. Candidate v5: X ≤ C n (log2(1+ρ) + s + 1). Testing U_k gadget + tail.
+- U_k gadget + tail: X ≈ s + (L/2)·log2ρ (X=X_lb). v5 target: X ≤ C n (log2(2+ρ) + s + 1); corollary via Mahler/Hadamard log2ρ ≤ n(½log2 n + s + 1). Reading prompt to revise.
+- Writing XBOUND v5 (v4 backed up): target X ≤ C n (log2(1+ρ) + s); data/barriers corrected (n(s+1) false: star+path, core+tail; s term: U_k).
+- XBOUND v5 done; RX2 in PROVER-INSIGHTS.

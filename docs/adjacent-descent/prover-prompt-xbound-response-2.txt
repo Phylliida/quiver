@@ -1,0 +1,46 @@
+**The balanced Theorem X is also false.** There is a family with \(\beta=1\) for which every admissible grid functional has \(X=\Omega(n\log n)\). The obstruction is independent of normalization: on one part of a bipartite quiver, the two left Perron eigenvectors can have *proportional restrictions*, so no choice of grid coefficients changes the height ratios within that part.
+
+Fix \(m\ge 9\). Take a vertex \(v_0\), attach \(m\) leaves to it, and also attach a path
+\[
+v_0-v_1-\cdots-v_{2m}.
+\]
+Write \(E,O\) for the vertices at even and odd distances from \(v_0\). Orient every edge from \(E\) to \(O\), with multiplicity one, and order all of \(E\) before all of \(O\). This is a connected acyclic quiver with \(n=3m+1\) and \(s=1\).
+
+**The order belongs to \(O^+\).** Let \(N\) be the \(E\)-by-\(O\) incidence matrix. The undirected adjacency matrix and the companion are
+\[
+A=\begin{pmatrix}0&N\\N^{\mathsf T}&0\end{pmatrix},
+\qquad
+U=\begin{pmatrix}I&-N\\0&I\end{pmatrix}.
+\]
+Let \(\lambda\) be the largest eigenvalue of \(A\) and \(z=(z_E,z_O)>0\) a corresponding eigenvector. Such a vector exists by taking a nonnegative maximizer of the Rayleigh quotient; a zero entry would propagate to the whole tree. The eigenspace is one-dimensional, since from any real \(\lambda\)-eigenvector \(w\) one can form the nonnegative eigenvector \((\max_i w_i/z_i)z-w\) with a zero entry. Each of the \(m\) leaves at \(v_0\) has weight \(z_{v_0}/\lambda\), so the equation at \(v_0\) gives \(\lambda>\sqrt m>2\).
+
+Define \(q>1\) by \(q+q^{-1}=\lambda\), and put \(\rho=q^2\). The right eigenvector equation for \(c=-U^{-1}U^{\mathsf T}\) at eigenvalue \(t\) is
+\[
+(1+t)x_E=tNx_O,\qquad (1+t)x_O=N^{\mathsf T}x_E .
+\]
+For both \(t=\rho\) and \(t=\rho^{-1}\) it has the solution \(x(t)=(\sqrt t\,z_E,z_O)\). Moreover, for any eigenvalue with \(|t|>1\), the equations give \(t+2+t^{-1}\in\operatorname{spec}(NN^{\mathsf T})\subset[0,\lambda^2]\). Indeed each positive eigenvalue of \(NN^{\mathsf T}\) gives, by taking its positive square root, an eigenvalue of \(A\). The interval condition forces \(t\) real and positive when \(|t|>1\), and then \(t\le \rho\). Thus the quiver is wild with the required maximal eigenvalue \(\rho\).
+
+For \(t=\rho^{\pm1}\), the row \(x(t)^{\mathsf T}U\) is a left eigenvector for \(t^{-1}\), by transposing \(U^{\mathsf T}x(t)=-tUx(t)\). Explicitly it is
+\[
+\ell(t)=\bigl(\sqrt t\,z_E^{\mathsf T},\,-t\,z_O^{\mathsf T}\bigr).
+\]
+It spans the corresponding left eigenspace: the right eigenvector equations at \(\rho^{\pm1}\) determine \(x_E\) in the one-dimensional \(\lambda^2\)-eigenspace of \(NN^{\mathsf T}\) and then determine \(x_O\). In particular the left \(\rho\)-eigenvector has signs \(+\) on \(E\), then \(-\) on \(O\). This satisfies \(\mathrm{StOk}\), since all strictly upper entries of \(U\) are nonpositive and no minus precedes a plus. The winding condition is vacuous for the tree. Hence the chosen order is in \(O^+\).
+
+**Lower bound for every admissible grid point.** By the formula for \(\ell(t)\), every linear combination \(\psi\) of the two left eigenvectors restricts on \(E\) to a scalar multiple of \(z_E^{\mathsf T}\). This includes every point of the balanced grid. For an admissible \(\psi\) the scalar cannot vanish, since the \(e_i\) are roots. Furthermore,
+\[
+\min_{\gamma\in\Pi_\psi}\psi(\gamma)\le |\psi(e_i)|\qquad\text{for every }i:
+\]
+one of \(\pm e_i\) is a positive root for \(\psi\), hence a nonzero nonnegative integer combination of its simple roots. Using \(v_0,v_{2m}\in E\) therefore gives
+\[
+X(U,\psi)\ \ge\ \log_2\frac{|\psi(e_{v_0})|}{|\psi(e_{v_{2m}})|}
+=\log_2\frac{z_{v_0}}{z_{v_{2m}}}.
+\]
+
+At the end of the path \(z_{v_{2m-1}}=\lambda z_{v_{2m}}\). At each preceding step the recurrence is \(z_{v_{j-1}}=\lambda z_{v_j}-z_{v_{j+1}}\). Since \(\lambda>2\), backward induction gives \(z_{v_{j-1}}>(\lambda-1)z_{v_j}\) all the way to \(v_0\). Consequently every admissible choice, including any \(\delta\)-good one, satisfies
+\[
+\frac{X(U,\psi)}{n(s+1)}
+\ >\ \frac{2m\log_2(\sqrt m-1)}{2(3m+1)}
+\ \longrightarrow\ \infty .
+\]
+
+Thus no absolute \(C\) exists. No results of §3 are needed; the lower bound already follows from the start roots and the eigenspaces in §1.

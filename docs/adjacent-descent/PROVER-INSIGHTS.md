@@ -1489,3 +1489,21 @@ same integer coefficients, reversed). On the prover's quiver that normalization 
 **Consequence for the Lean E2E.** The current grid (unbalanced) is still correct, and its caps (X ≤ log₂(n·BnC)) cover
 X ≈ n²·s. But switching the grid to the balanced normalization would lower the actual X, and it is required in order
 to exploit Theorem X.
+
+## RX2 Theorem X v4 (balanced, C·n·(s+1)) refuted (prover-prompt-xbound-response-2.txt; verified 2026-12-01)
+
+**Prover's family.** A star with m leaves plus a path of length 2m at its center, bipartite orientation, β = 1.
+* Every grid ψ restricts on the even vertices to a multiple of z_E. Verified: the spread of λ₊/λ₋ on E is 1.0.
+* So X ≥ log₂(z_{v₀}/z_{v_{2m}}) ≈ m·log₂ρ = Ω(n log n) at s = 1. Verified: 27.2, 41.7, 62.6 for m = 9, 12, 16.
+
+**My follow-up families.**
+* Complete core (size k, multiplicity β) plus an alternating tail of length L: X ≈ ½·L·log₂ρ with log₂ρ ≈ k·log₂β,
+  so X ≈ n²s/8.
+* U_k: ρ constant, X ≈ s + 2.
+* X = X_start (start-vector ratio) up to 4 in every run.
+* 327 random heavy quivers: X/(n·log₂(1+ρ)) ≤ 0.90.
+
+**Lesson.** The random families never contain a long tail hanging off a heavy core, which is why they suggested X ≈ s.
+
+**XBOUND v5.** Target X ≤ C·n·(log₂(1+ρ) + s). With log₂(1+ρ) ≤ n(½log₂n + s) (Mahler/Hadamard), steps go from
+O(n¹⁰s) to O(n⁷(s + log n)), so the total cost goes from Z⁵⁷ to about Z⁵⁴.

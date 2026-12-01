@@ -1,8 +1,9 @@
-# Prover prompt: an a-priori bound O(n·s) on the beacon's height range (end-to-end polynomial bound)
+# Prover prompt: an a-priori bound O(n·(log ρ + s)) on the beacon's height range (end-to-end polynomial bound)
 
 This prompt is self-contained.
 * **[cited]** marks a published theorem you may use without proof.
 * **[proved]** marks a statement whose proof is complete and machine-checked; use it freely and do not re-derive it.
+* **[proof given]** marks a short statement whose complete proof is written out here; use it freely.
 * **[data]** marks computations.
 
 Everything in §3 is already established. The only new mathematics needed is Theorem X (§2).
@@ -16,7 +17,7 @@ type, with an explicit absolute constant C.
 
 **Not wanted:**
 * bounds for special families (fixed rank, small entries, trees, paths, bounded seeds);
-* bounds worse than n·(s+1), or not linear in s for fixed n;
+* bounds worse than C·n·(log₂(1+ρ) + s);
 * numerical evidence;
 * reformulations;
 * re-proofs of §3;
@@ -31,7 +32,9 @@ descent that makes at most 3·10⁷·n⁵·(X̂+1) steps, where X̂ is any prove
   budget and answers NO.
 * The only proved bound so far is X̂ = 103(n+1)⁵(s+1). It comes from worst-case Liouville estimates and makes the
   procedure O(n¹⁰·s) steps.
-* Theorem X makes it O(n⁶·s). The data (§4) show X ≤ 2.3·s on all tested families.
+* Theorem X, together with log₂ρ ≤ n·(½log₂n + s) (§3.10), makes it O(n⁷·(s + log n)) steps.
+* The target's shape matches the data: X ≈ ½·L·log₂ρ on families with a tail of length L, and X ≈ s + 2 on a family
+  with constant ρ (§4, §5).
 
 ## 1. Definitions
 
@@ -76,7 +79,7 @@ which is invariant under positive rescaling of ψ.
 
 > There is an absolute constant C such that, for every connected mutation-acyclic quiver B of wild type and every
 > σ ∈ O⁺, some grid functional ψ for U = U(B,σ) is admissible, with ψ∘L⁻¹ a positive multiple of a δ-good φ_u (§3.8),
-> and X(U,ψ) ≤ C·n·(s+1).
+> and X(U,ψ) ≤ C·n·(log₂(1+ρ) + s).
 
 The clause "with ψ∘L⁻¹ a positive multiple of a δ-good φ_u" is satisfied by the grid point of §3.8. You may also prove
 the bound for that specific grid point.
@@ -105,8 +108,8 @@ Correctness and the step bound in terms of X do not depend on the normalization.
 procedure's grid to the balanced normalization of §1. Its λ± have the same integer coefficients, hence the same bit
 heights, and §3.8's good grid point exists for any normalization.
 
-**Consequence of Theorem X:** take X̂ = C·n·(s+1) + log₂ n. This is valid because
-max_a|ψ(e_a)|/2^X ≥ Σ_a|ψ(e_a)|/(n·2^{X̂}), and it gives N = O(n⁶·s).
+**Consequence of Theorem X:** take X̂ = C·n·(n·(½log₂n + s) + s) + log₂ n, using log₂(1+ρ) ≤ n·(½log₂n + s) (§3.10).
+This is valid because max_a|ψ(e_a)|/2^X ≥ Σ_a|ψ(e_a)|/(n·2^{X̂}), and it gives N = O(n⁷·(s + log n)).
 
 ### 3.2 The descent and its n⁵ bound [proved]
 
@@ -218,8 +221,15 @@ logarithmic steps. Some j makes u_j *δ-good*: |log u_j − log t_{m,i}| ≥ δ 
 * **Dominance.** If x, y are positive roots with h(y) > h(x) and ⟨x,y⟩ = p ≥ 2, then y ≥ μ_p·x in target
   coordinates, with μ_p = (p + √(p²−4))/2. Every descent step leaves target coordinates nonincreasing.
 * **Root count.** A positive definite symmetric generalized Cartan matrix of rank r has ≤ 4r² positive roots.
+* **Spectral radius [proof given].** log₂(1+ρ) ≤ n·(½log₂n + s).
+  * Proof. det(xI − c) = det(U⁻¹)·det(xU + Uᵀ) = det(xU + Uᵀ) is monic with integer coefficients, so ρ ≤ M(p) ≤
+    max_{|x|=1}|p(x)| (Mahler measure, Jensen).
+  * For |x| = 1, row i of xU + Uᵀ has diagonal entry x + 1 and off-diagonal entries of modulus |b_ij| ≤ β. By Hadamard,
+    ρ ≤ a^{n/2} with a = 4 + (n−1)β².
+  * Since n(1+β)² − a = n − 4 + 2nβ + β² ≥ 1 and n/2 ≥ 1, we get 1 + ρ ≤ (a+1)^{n/2} ≤ (n(1+β)²)^{n/2}. As
+    1 + β ≤ 2^s, this gives log₂(1+ρ) ≤ n·(½log₂n + s).
 
-### 3.11 Two further tools [proved]
+### 3.11 Two further tools [proof given]
 
 * **Polynomial global imaginary witness.** Let G be a connected, not positive semidefinite, symmetric generalized
   Cartan matrix of rank r. There is an integer vector b with 1 ≤ b_i ≤ 231r² and (Gb)_i ≤ −1 for every i.
@@ -234,9 +244,9 @@ logarithmic steps. Some j makes u_j *δ-good*: |log u_j − log t_{m,i}| ≥ δ 
 * **Per-arrow Perron ratios.** With a = y⁺ and c = y⁻ (positive), the eigen-equations read
   (1+ρ)a_k = Σ_j N⁰_jk a_j + ρ·Σ_j N⁰_kj a_j and (1+ρ⁻¹)c_k = Σ_j N⁰_jk c_j + ρ⁻¹·Σ_j N⁰_kj c_j.
   For an arrow k → l (N⁰_kl ≥ 1) they give a_l ≤ 2a_k, a_k ≤ (1+ρ)a_l, c_k ≤ 2c_l and c_l ≤ (1+ρ)c_k.
-  * **Caution:** ρ is not polynomial in (n, β). On complete acyclic quivers with all multiplicities β it grows like
-    β^{n−1} (§4), so log ρ = Θ(n·s). Chaining these ratios along paths therefore gives only log(y_max/y_min) = O(n²·s),
-    which is too weak for Theorem X on its own (§5).
+  * Chaining along a spanning tree gives log₂(y^±_max/y^±_min) ≤ (n−1)·log₂(1+ρ), independently of β.
+  * This order is attained by X itself (§4: core with a tail), so the term n·log₂(1+ρ) in Theorem X cannot be
+    removed. ρ is not polynomial in (n, β): on complete acyclic quivers with all multiplicities β, log ρ = Θ(n·s).
 
 ## 4. Data [data]
 
@@ -248,14 +258,28 @@ balanced normalization of §1, and J > 0. X was measured at the end of a descent
 | deep random mutations of random connected wild acyclic quivers (multiplicities 1–3) | 6,832 | 3–8 | 2–275 | 1.69 | 0.70 |
 | deep mutations of paths (multiplicities 1–3) | 390 | 6, 8, 10, 12 | 16–257 | 1.17, 1.54, 1.89, 2.23 | 0.75–0.92 |
 | U_k = [[1, −(k+2), k], [0, 1, −2], [0, 0, 1]], k = 2^j | 6 | 3 | 5–101 | 1.42 | X ≈ s + 2 |
-| complete acyclic seeds, multiplicities in [β/2, β] with β = 4 to 256, then 3 mutations | 60 | 4–8 | 6–40 | 1.42 | X/s ≈ 1.1, no growth in n |
+| complete acyclic seeds, multiplicities in [β/2, β] with β = 4 to 256, then 3 mutations | 60 | 4–8 | 6–40 | 1.42 | X/s ≈ 1.1 |
 
-* Random families show no growth in n.
-* **Spectral radius vs. X.** On complete acyclic quivers with all multiplicities β, ρ ≈ β^{n−1}: for example ρ ≈ 1.1·10²³
-  at n = 10, β = 200, and log ρ/log(nβ) rises from 1.8 at n = 3 to 7.0 at n = 10. Yet on such seeds X stays at about
-  1.1·s. Huge ρ does not produce a large height range.
-* On paths the maximum ratio grows mildly with n. This is consistent with an additive term of order n, or with an n·s
-  term from long paths with large multiplicities.
+These random families contain no long tails hanging off a vertex of large spectral weight. Such tails dominate X:
+
+| family (balanced grid; X measured after descent) | n | log₂ρ | X |
+|---|---|---|---|
+| complete core of size k = 3, multiplicities 16, alternating tail of length L = 4, 8 (multiplicity 1) | 7, 11 | 12.2 | 24.5, 49.0 |
+| same, k = 4, L = 6 / k = 4 with multiplicities 4, L = 8 | 10 / 12 | 16.3 / 9.2 | 49.1 / 37.2 |
+| same, k = 6, L = 4 | 10 | 24.5 | 49.1 |
+| U_k (k = 2⁴, 2¹⁰) with an alternating tail of length L = 0, 2, 4, 6 at the first vertex | 3–9 | 2.5–2.7 | s + 2 + ≈ ½·L·log₂ρ |
+| star with m leaves plus a path of length 2m at its center, bipartite orientation, β = 1 (m = 9, 12, 16) | 28, 37, 49 | 3.0, 3.5, 3.9 | ≥ 27.2, 41.7, 62.6 |
+
+* **Each tail vertex adds ½·log₂ρ to X.** For the cores, X rises by 6.1, 8.2, 12.3 per tail vertex at k = 3, 4, 6, and
+  log₂ρ ≈ 4.1·k at multiplicity 16. With k = L = n/2 this gives X ≈ n²·s/8.
+* **U_k has constant ρ** (log₂ρ = 2.54 for every k) **but X ≈ s + 2.** So a term in s is needed besides n·log₂ρ.
+* **Random check of the target shape.** 327 random connected quivers with heavy multiplicities (n = 4–8, β up to 256,
+  half of them mutated twice) give max X/(n·log₂(1+ρ)) = 0.90.
+* **X is decided by the start vectors.** Let X_start = log₂(max_a|ψ(e_a)| / min_a|ψ(e_a)|) ≤ X. In every run above,
+  X − X_start ≤ 4.
+
+* **Huge ρ alone does not make X large.** On complete acyclic quivers with all multiplicities β, ρ ≈ β^{n−1} (for
+  example ρ ≈ 1.1·10²³ at n = 10, β = 200), yet X ≈ 1.1·s. The bound n·log₂(1+ρ) is attained only with long tails.
 
 ## 5. Barriers and dead ends
 
@@ -266,21 +290,29 @@ balanced normalization of §1, and J > 0. X was measured at the end of a descent
   * the frame-invariant K;
   * the normalized-frame bound of §3.6.
 * **Normalization matters.** Rescaling λ₋ against λ₊ by 2^{−h} moves u, and hence the target slice, about h/(2·log₂ρ)
-  wall periods along the axis, which changes X by up to a multiple of h. The grid (s_j ∈ [1, ρ], adjugate rows) is
+  wall periods along the axis, which changes X by up to a multiple of h. The grid (s_j ∈ [1, ρ], balanced rows) is
   part of the statement, and a proof must use it.
 * **u near a wall.** As u → t_{m,i}, some γ ∈ Γ has φ_u(γ) → 0, so X → ∞. δ-goodness (§3.8) is essential.
-* **Long paths.** For path-like B⁰ with large multiplicities, the Perron entry ratios y^±_i/y^±_j can be exponential in
-  n, so an n·s term may be genuine. This is why the target is C·n·(s+1).
+* **The bound C·n·(s+1) is false: X can be Ω(n·log n) at β = 1.**
+  * The quiver: a center v₀ with m leaves, plus a path v₀ − v₁ − ⋯ − v_{2m}. Orient every edge from even to odd distance,
+    and order the even vertices E before the odd ones O. This lies in O⁺, with n = 3m + 1 and s = 1.
+  * With A the adjacency matrix, λ = q + q⁻¹ its top eigenvalue and z > 0 its Perron vector: ρ = q², and the left
+    ρ^{±1}-eigenvectors are (√t·z_Eᵀ, −t·z_Oᵀ) for t = ρ^{±1}. So every grid ψ restricts on E to a multiple of z_Eᵀ,
+    whatever the coefficients.
+  * Hence X ≥ log₂(z_{v₀}/z_{v_{2m}}) ≥ 2m·log₂(λ − 1), with λ > √m.
+* **Tails make X ≈ ½·L·log₂ρ (data, §4).** A complete core of size k with multiplicities β, plus an alternating tail of
+  length L, has log₂ρ = Θ(k·s) and X ≈ ½·L·log₂ρ. So X ≈ n²·s/8 occurs, and the term n·log₂(1+ρ) is needed.
+* **A term in s is needed.** U_k has constant ρ and X ≈ s + 2 (§4).
 * **The unbalanced normalization fails.** With λ₋^{(r)} = row r of adj(ρ⁻¹I − c) (no factor ρ^{n−1}), Theorem X is
   false. Take the complete upper-labelled acyclic quiver with all multiplicities 2, n ≥ 8, and the identity order,
   which lies in O⁺. Then ρ > 2ⁿ, and with F the coordinate reversal, adj(ρ⁻¹I − c) = −ρ^{2−n}·F·adj(ρI − c)·F. So
   ‖λ₋‖/‖λ₊‖ < ρ^{3−n}, which the multipliers s_j ∈ [1, ρ] cannot compensate. The root c^{−m}e_1 with m = ⌊(n−3)/2⌋ then
   forces X ≥ m·log₂ρ − 2 ≈ n²/2, while s = 2. With the balanced normalization of §1, the same quiver has
   ‖λ₋‖/‖λ₊‖ ≈ 3 and X ≈ 5.6 (n = 8) or 6.0 (n = 10).
-* **Perron ratios alone are too lossy.** Bounding X through y_max/y_min ≤ (1+ρ)^{n−1} (§3.11) gives O(n²·s), because
-  log ρ can be Θ(n·s), while the data show X ≈ s even when ρ ≈ β^{n−1}. A proof must exploit cancellation between the
-  start heights and the slice heights, not bound them separately through Perron-vector entries. The δ-good slice
-  (§3.4), the frame-invariant K (§3.9) and the global witness (§3.11) are the natural tools.
+* **Perron ratios bound the target-seed eigenvectors, not ψ on the start vectors.** The per-arrow ratios (§3.11) give
+  (n−1)·log₂(1+ρ) for y^± in the coordinates of the acyclic target B⁰. X is measured on the start vectors e_a and on
+  Π_ψ, where ψ mixes λ₊ and λ₋ with signs and can cancel. The δ-good slice (§3.4), the frame-invariant K (§3.9) and
+  the global witness (§3.11) are the natural tools for controlling that cancellation.
 * **Frames do not enter X.** X(U,ψ) is intrinsic to (U,ψ): Coxeter shifts of the frame are absorbed into κ and u.
   Bounds that track c-vector sizes (exponential in the shift) or CAP-type entry bounds (n⁶) are the wrong route.
 
