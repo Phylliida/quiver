@@ -68,3 +68,5 @@
 * WireCoreEG.lean compiles: coreN, RsN/resetsN (all Resets fields from reset_data), Lst_sep/Lst_card_le
   (never_returnN), ExN, ExN_move, sum_ExN_le. TotalEG: Q_le now ≤ 2E + nX (direct final arithmetic). Committing.
   Next: WireSegEG (SegData from FiresAt/firesAt_data/clean_obtuse/fairness).
+* WireSegEG.lean compiles: firedN/ampN, segN (all SegData fields). Committing. Next: WireBudEG (QN, UN, U_end via
+  KRun of the phase, U_step: firing/move cases after Lin28.pot_step, U_nonneg via UK_ge_wired).
