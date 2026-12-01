@@ -1233,3 +1233,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - A–D: step B committed (ProjectN reset_data/ResetData, firesAt_unique/data, phase_costN, brun_window); builds, no sorry. Relayed to E–G.
 - A–D agent DONE (d7f014c1..54f1f360): EpochN counted_le/phases_le/counted_total; CausalWire causal_chain_stateN. Verifying.
 - VERIFIED A–D (std axioms, no sorry; counted_total: reset bound ⇒ n^5 counted bound). Sent E–G exact remaining target (#ResetDone ≤ 4e6 n^3 (X+1)).
+- E–G agent DONE (48185462..f6d9d677): linN_main, resets_le. Verifying.
+- VERIFIED linN_main (FinalN.lean:99): std axioms, no sorry in LinN/, closure strict 153. Theorem N (n^5) fully in Lean.
+  Departure: Q_ℓ ×2·h_old/h_new at every Euclidean step (Σlog Q ≤ 2E+nX), direct calc still 4e6 n^3(X+1).
+  Note: lake build QuiverMutation glob fails only on untracked SmallCancel/Certificate.lean (another agent's, unimported).

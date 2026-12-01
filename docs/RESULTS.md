@@ -17,7 +17,14 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
-## Accelerated root descent in 3·10⁷·n⁵·(X+1) macro-steps (2026-11-30, proof checked by hand; Lean in progress)
+## Accelerated root descent in 3·10⁷·n⁵·(X+1) macro-steps (2026-11-30, PROVED IN LEAN)
+
+**`lean/QuiverMutation/LinN/FinalN.lean` `linN_main`, standard axioms only, strict closure 153 modules.**
+- **Statement.** Assume the descent setting (B skew, a target chamber w₀, heights ≥ h_min > 0 on positive roots), n ≥ 1 and any start state with heights ≤ H₀. Then there is a run of the batched strategy that halts at Π_φ (up to order) with at most 3·10⁷·n⁵·(log₂(H₀/h_min)+1) counted steps.
+- **Counted steps:** every batch firing, every finite-component firing, one step per affine block, and every Euclidean move.
+- **The reset bound** (`resets_le`, ≤ 4·10⁶n³(X+1)) and **`counted_total`** hold for every run, not only the one produced.
+- **Size:** about 9,000 lines in `LinN/`.
+- **Uses** the R28 local layer (`Lin28/Local*`) and the R28 strategy and termination files.
 
 **Update (same day):** the same algorithm is shown to take 3·10⁷·n⁵·(X+1) macro-steps, by grouping resets by reference time with overlap ≤ n (`PROVER-INSIGHTS.md` RN5). The n⁶ account below remains valid.
 
