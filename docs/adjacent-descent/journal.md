@@ -1231,3 +1231,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Spawned assembly agents: A–D ae5d9a97 (StrategyN/ProjectN/EpochN/CausalWire), E–G a2b73b59 (GroupsN/BudgetWire/FinalN). A–D will message main with step-A names; relay to E–G.
 - A–D agent committed StrategyN step-A defs (CfgN, LStepN, RunN, CountedN, FoldStep, ResetDone, phStart, resetPat, CallStart, epochN); relayed to E–G agent.
 - A–D: step B committed (ProjectN reset_data/ResetData, firesAt_unique/data, phase_costN, brun_window); builds, no sorry. Relayed to E–G.
+- A–D agent DONE (d7f014c1..54f1f360): EpochN counted_le/phases_le/counted_total; CausalWire causal_chain_stateN. Verifying.
+- VERIFIED A–D (std axioms, no sorry; counted_total: reset bound ⇒ n^5 counted bound). Sent E–G exact remaining target (#ResetDone ≤ 4e6 n^3 (X+1)).
