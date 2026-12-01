@@ -136,7 +136,7 @@ Numerics: `register5_check.py`, all pass.
 - **Consequences.**
   - The frontier is corank: corank 1 is decidable (KDesc, Theorem 3); large corank is undecidable.
   - `PROVER-PROMPT-DECIDE.md` is updated: D7 records this, and Target A is now corank exactly 2.
-- **Formalization target (not scheduled).** A companion to `kdDecide_iff`:
+- **Formalization target (queued after the KLR seed, user 2026-11-30).** A companion to `kdDecide_iff`:
   `∃ B₀ v, AllEven B₀ ∧ (∀ i, 0 < v i) ∧ B₀ *ᵥ v = 0 ∧ (∀ k, 2 v k < budget B₀ v k) ∧ ¬ ComputablePred (MutEquiv B₀ ·)`,
   built on SC2:
   - add negative copies of the 4 data rows. SC2's data–data block F is nonzero (entries ≈ 1.7·10⁸), so the copies
@@ -145,3 +145,18 @@ Numerics: `register5_check.py`, all pass.
   - add prime scaling, plus one or two heavy triangles per coefficient;
   - prove the triangle-exclusion lemma.
   This gives roughly 260–280 vertices for KLR.
+
+## Resource laws (`improved-gadget-3.txt` lines 4798–6185), review 2026-11-30 (paper-level, plausible)
+- **Integral-cone theorem.** A faithful F₂^t inside GL_d(ℤ) that preserves a proper cone has d ≥ 3t.
+  - Key lemma: a non-virtually-solvable subgroup of SL₂ with discrete real traces has an element of trace < −2.
+  - A dominant negative eigenvalue would contradict pointedness.
+  - So corank ≥ 3t for strict restoring groups containing F₂^t.
+- **Rank two.** The restoring group is π₁ of the graph of states and commuting panels, hence free. Subgroup membership
+  is decidable (Stallings).
+- **Cube complex.** The restoring group acts freely on a CAT(0) cube complex, so it is torsion-free; in corank 2 it is
+  trivial or ℤ.
+- **Rank theorem.** ℤ^t in the restoring group gives an induced matching of size t in some mutation-equivalent quiver,
+  so rank ≥ 2t (Woodhouse's generalized axis theorem, plus the convex hull of a product and a flag-link lemma).
+  Hence n_min(F₂^t) = 5t, attained by disjoint 5-vertex registers.
+- The 5-vertex register words and kernel matrices were rechecked in `register5_check.py`. Added to
+  `PROVER-PROMPT-DECIDE.md` as F12 and as a line in F10.

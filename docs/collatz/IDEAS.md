@@ -53,3 +53,25 @@
 - **Improved lifting.** Embed G in [K,K] for a 2-generator K with r relators, then add 6 relations, giving 4
   generators and r + 6 relators, so N ≤ 12r + 86 (206 for ternary Collatz). This needs Ol'shanskii's CEP for the first
   step, so it's out of scope for our verified pipeline.
+
+## Sixth batch (`collatz quiver.txt` lines 3042–4222), coordinator review 2026-11-30
+- **18-vertex exact distance d_μ = 16mn** (normals I, U, V, UV; two data rows; target W = [U^m, V^n]).
+  - **Upper bound verified** (`distance18_check.py`): the word `(K^{m−1} H A₀^{m−1})^n B₀^n` (16mn mutations) reaches
+    the target exactly, with no relabelling, for (m, n) = (1,1), (1,2), (2,1), (2,2), (3,2).
+  - **Lower bound** has two halves:
+    - a group half, the lattice-area count (≥ 4mn reflections), brute-forced for small cases;
+    - the *metric extraction theorem* (any mutation word yields a reflection word of a quarter of its length). This
+      rests on the two-data-row "isotropic-plane rigidity", which is exactly the step our stage-3 audit found
+      unproven (the flag argument fails; see SELF-CANCEL.md, stage 3).
+
+    So the exact-distance claim is **conditional**. A 4-data-row version on our verified SC architecture (20 vertices)
+    might make it unconditional. That's a possible formal target.
+- **Stopping-time lower bounds (group level).**
+  - `|b_n|_H = 2δ(n)+1`, by Britton tracking.
+  - The exact acceptance-relator cost `2δ+1` (resp. `4δ+2` for `[x,[c,b_n]]`), via an affine isometric action on
+    bounded functions.
+  - Weighted version: `A_joint(u_n) = 2Δ(n) + 2δ(n) + 1`, with BS(1,3) word lengths λ(k) and an explicit λ formula
+    (balanced ternary).
+  - All plausible.
+- **Quiver transfer** to the prover's 134-vertex quiver: `d_μ ≥ 8δ+4`, then `≥ 8Δ+8δ+4 = Ω(𝒮(n))` (24,004 for
+  n = 27). It uses a new norm-preserving 2-generator coding and the same conditional metric extraction theorem.

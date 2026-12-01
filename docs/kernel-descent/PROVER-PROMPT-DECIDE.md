@@ -117,6 +117,9 @@ extension of P by frozen rows, including the frozen–frozen block.
 - For a fixed such P, reachability with the same target principal matrix is decidable whenever some frozen row has
   nonzero restriction to the kernel.
 - More generally, if the orbit cone is polyhedral of dimension d, the restoring group is virtually ℤ^k with k ≤ d − 1.
+- Under the hypotheses of F9 the labelled restoring group acts freely on a CAT(0) cube complex, with vertices the lifted
+  states (B, u) and cubes the sets of pairwise commuting mutations. So it is torsion-free, and in corank 2 it is
+  trivial or infinite cyclic.
 - **Example.** The weight-4 directed 4-cycle with v = 𝟏 is a strict source of corank 2. The word 1324 restores it
   and acts on kernel coordinates (a, b, a, b) by `[[−1,4],[−4,15]]`: (1,1) ↦ (3,11) ↦ (41,153) ↦ (571,2131).
   So one endpoint matrix carries infinitely many transported primitive kernel vectors.
@@ -134,6 +137,14 @@ with v = 𝟏, and allow arbitrary frozen rows.
   of a nonzero row is trivial or cyclic.
 - **Consequence.** If every vertex of a positive-kernel all-even P is flat, the components are weight-2 directed
   cycles. Flat-only reachability is then decidable, via integer lattice membership for the drifts.
+
+**F12 (resource laws for restoring groups; paper proofs).** Under the hypotheses of F9:
+- if ℤ^t embeds in the restoring group, then some quiver in the class has an induced matching of size t, so
+  rank P ≥ 2t (via Woodhouse's axis theorem on the cube complex);
+- if F₂^t embeds faithfully, then corank P ≥ 3t, since an integral representation of F₂^t preserving a proper cone has
+  dimension ≥ 3t;
+- if the rank is 2, the restoring group is free (the fundamental group of a graph of states and commuting panels);
+- disjoint copies of the 5-vertex register in D6 attain n = 5t for F₂^t.
 
 ## 3. Barriers and known dead ends
 
