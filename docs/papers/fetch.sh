@@ -33,3 +33,8 @@ mkdir -p tang-2611.00158v2 simpson-2005-slick-word-problem
 curl -sL -A "Mozilla/5.0" -o tang-2611.00158v2/src.zip "https://hexagonmath.org/src/2611.00158v2"
 curl -sL -A "Mozilla/5.0" -o tang-2611.00158v2/paper.pdf "https://hexagonmath.org/pdf/2611.00158v2"
 curl -sL -A "Mozilla/5.0" -o simpson-2005-slick-word-problem/paper.pdf "https://sgslogic.net/t20/logic/seminar/050517.pdf"
+# Added 2026-11-30 (size reduction): Ren, three-relator universal group (hexagon 2611.00112v1) and its Lean repo.
+mkdir -p ren-3rel
+curl -sL -A "Mozilla/5.0" -o ren-3rel/ren-3rel.pdf "https://hexagonmath.org/pdf/2611.00112v1"
+curl -sL -A "Mozilla/5.0" -o ren-3rel/src.bin "https://hexagonmath.org/src/2611.00112v1"
+git clone -q https://github.com/32805433/Small-Groups.git ren-3rel/Small-Groups && git -C ren-3rel/Small-Groups checkout -q 4a302a9

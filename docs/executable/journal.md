@@ -227,3 +227,8 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user asked for re-read after compaction; rereading ig3 15191–17000 in full (Collatz 12600–14222 and ig3 17000–18325 were read after compaction).
 - 2026-11-30: ig3 12468–15190 and Collatz 9799–12599 only had wiki-level coverage; reading both in full now, then adding FLAT-DECIDABILITY / IDEAS sections.
 - 2026-11-30: full read of ig3 12468–15190 + Collatz 9799–12599 done; checks: relu_gate_check.py (32 cases + 300 pair-formula cases), pfaffian_selector_check.py (char polys, selector, 400/400 Pfaffian) all pass; notes sections + wiki rows added.
+- 2026-11-30: user OK'd fetching Ren's 3-relator preprint (hexagon 2611.00112). Downloading via curl into docs/papers/ren-3rel/ (untrusted data dir).
+- 2026-11-30: cloned Small-Groups (602 lean files, Lean 4.35.0). Reading statements.
+- 2026-11-30: Ren repo: threePresentation Q 101 with Q from three_source (Higman-based); has IsUniversal.wordProblem_undecidable. Computing import cone + our Bridge interface.
+- 2026-11-30: three_packing needs Q:FP 2 84 Normalized+CentrallyClosed+Noncyclic; universal_conversion works for any P:FP 2 13 with Ab≅ℤ (hP unused). Measuring cones Seed vs StructuralObligations.
+- 2026-11-30: Ren import plan written (docs/size-reduction/REN.md); fetch.sh/README updated; wiki open problem updated. Committing.
