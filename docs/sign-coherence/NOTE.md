@@ -101,6 +101,13 @@ work for both a and −a, and the conjecture fails.
 - Burcroff–Neville's probability-1 and rank-3 results are unaffected: this example has rank 4 and a measure-zero
   sequence.
 
+## Mutable-part version: evidence (`mutable_monotone_test.py`)
+Certified mutable-monotone ascent rays from the regular 5-tournament strict source (weight 4):
+- balanced least-recently-mutated rule: 360/360 frozen pairs (including a, −a) coherent at the end;
+- the unbalanced "smallest surplus" rule: often incoherent, because it gets stuck on a proper subset of vertices.
+
+Prover prompt: `PROVER-PROMPT-ESC.md`.
+
 ## Lean route (not started)
 Steps 2–7 are elementary on top of Theorem A:
 - charge conservation;

@@ -253,3 +253,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: user: check monotonicity definition. GN: labelled framed-matrix distance (matches BFS). Robustness: unlabelled (seeds up to permutation) BFS.
 - 2026-11-30: user: interested in monotone on the MUTABLE part -> C4 example not monotone there (mutable part periodic). Testing mutable-monotone version on certified ascent rays from a corank-1 strict source (regular 5-tournament weight 4).
 - 2026-11-30: NOTE/wiki: counterexample scope = framed-graph monotone only; mutable-part version untouched. Experiment mutable_monotone_test.py running (backgrounded by user).
+- 2026-11-30: user: write prover prompt for mutable-part monotone eventual sign coherence. Drafting docs/sign-coherence/PROVER-PROMPT-ESC.md.
+- 2026-11-30: mutable-monotone test: random 18 steps mostly coherent; slow rule 400 steps often incoherent but min vertex freq 0 (unbalanced). Analyzing per-run balance; adding LRU-ascent rule.
+- 2026-11-30: LRU balanced ascent rays: 360/360 coherent; slow rule unbalanced. Prover prompt PROVER-PROMPT-ESC.md done (lint clean). Committing.
