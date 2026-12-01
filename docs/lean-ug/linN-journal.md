@@ -45,3 +45,7 @@
   (abstract SegHyp, propagation lemma 4C_d, certificate state by recursion, potential sum (10 - depth)).
 * **Lemma 6.2 / 5.2 (multi-anchor) done**: Certificate.lean `cert_count` (<= 10n + 10 bad resets per segment),
   `propagate` (4C_d). Standard axioms. Next: Geometric.lean (Lemma 7.1), Budget.lean (4.1-4.3).
+* **Lemma 7.1 and Lemmas 4.1-4.3 done**: Geometric.lean (`geometric_count`, `geometric_count'`), Budget.lean
+  (`UK_ge(_wired)`, `UK_step`, `UK_end_le`, `UK_sign_reversal(_wired)`, `UK_compression_short(_wired)`,
+  `UK_compression_tall`, `disc_step`, `disc_telescope`, `future_budget`). Standard axioms. Committing.
+* Next: Lemma 3.1 (causal chain 1 + 2ΔL), then counting arithmetic for n^5 (§3-§8 of the n^5 part).
