@@ -1,0 +1,23 @@
+import QuiverMutation.Exec.ExportCollatz
+open Collatz Exec.ExportCollatz
+#print axioms quiverOfSC1_XTP_eq
+#print axioms quiverOfSC1_YTP_eq
+#print axioms quiverOfSC2_XTP_eq
+#print axioms quiverOfSC2_YTP_eq
+#print axioms collatzSourceSC2_eq_fast
+#print axioms collatzTargetSC2_eq_fast
+#print axioms collatzSource_eq_fastG
+#print axioms collatzTarget_eq_fastG
+#print axioms collatzTargetBinSC2_eq_fast
+#print axioms collatzTargetBin_eq_fastG
+#print axioms collatz_quiverBinSC2_iff
+#print axioms collatz_quiverBin_iff
+#print axioms isTrivial_collatzWordBin_iff
+#print axioms binW_length_le
+#print axioms Decimal.intReprFast_eq
+#print axioms rowsSC2_source
+#print axioms rowsSC2_targetBin
+#print axioms rowsSC2_target
+#print axioms rowsSC1_source
+#print axioms rowsSC1_targetBin
+#print axioms rowsSC1_target

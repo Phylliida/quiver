@@ -72,3 +72,62 @@ Axioms: only propext/Classical.choice/Quot.sound (scratch-CZ/Axioms1.lean, Axiom
 Findings: every requested statement is true as written; `1 ≤ n` is not needed (both sides false at n = 0).
 Raw-evaluation caveat: data rows of `collatzTarget n` are infeasible through the committed `wmat`
 (2^|w|); evaluated through the proven-equal fast versions instead (entries ~190 digits for n=1, ~375 for n=3).
+
+## 2026-11-30 — Follow-up: exporter `lake exe collatzquiver`
+- Task: fast evaluator for SC2 (+ SC1, generic if cheap), Exec/ExportCollatz.lean main, lakefile stanza,
+  docs/collatz/check_export.py, examples, README usage.
+- Step 1: read Collatz/QuiverSC2.lean and Exec srcQSC2two/tgtQSC2two.
+- read FrameQ EmatQ, noMark, scale/lamG
+- check SCGuard notion of frozen/guard; check existing exe object files
+- Design: Fast2.lean generic over ρ, rels: normalsOf (List M2, shared), vOf (getD), dataOf ns L,
+  fastSC1/fastSC2 ns L; equalities quiverOfSC{1,2}_{XTP,YTP}_eq; Collatz instances
+  collatzSourceSC2_eq_fast, collatzTargetSC2_eq_fast, collatzSource_eq_fastG, collatzTarget_eq_fastG.
+  Layout SC2: main 0..191, data 192..195 (no markers/guard). SC1: markers 192,193, data 194..197, guard 198.
+- writing Fast2.lean
+- build Collatz.Fast2
+- Fast2 builds; raw == fast on cheap entries. Writing Exec/ExportCollatz.lean
+- add lakefile stanza; build Exec.ExportCollatz module
+- ExportCollatz module builds (before binary addition). Lakefile stanza added (only committed-file edit).
+- Coordinator addition: binary spelling. Plan: Collatz/Binary.lean with Horner word
+  binW 0 = [], binW 1 = [a], binW (n+2) = a^{n%2} t binW((n+2)/2) t⁻¹ (freely reduced, length ≤ 3 log2 n + 1),
+  collatzWordBin n = commC (binW n ++ b :: invWord (binW n)); evalW_binW (t a = a² t ⇒ a^n);
+  isTrivial_collatzWordBin_iff via evalW pg equality. Then Fast2: collatzTargetBinSC2 / collatzTargetBin (SC1),
+  iff theorems, fast versions; exporter default binary, --unary.
+- build Collatz.Binary
+- Fast2: binary targets added; build
+- build ExportCollatz module + exe collatzquiver
+- run exe smoke tests
+- fix usage string; rebuild exe; rerun smoke tests with bash time
+- First exe timings: source 7.5 s, bin n=27 11 s, unary 27 18 s, bin 10^9 74 s (13.9 MB, 7464 digits).
+  Diagnosis: per-entry recomputation (mTP rels inside the matrix closure; target matrix L apparently
+  copied into the specialized List.map body). Fix: @[noinline] row functions taking m and L as parameters.
+  Also: Python json needs sys.set_int_max_str_digits(0) for > 4300-digit entries.
+- rebuild exe with noinline row functions
+- instrument main timings (L / entries / JSON)
+- Timing breakdown: entries 0.4 s; JSON rendering dominates (Nat.repr is quadratic: 68 s for 10^9).
+  Plan: divide-and-conquer decimal conversion; check how hard a proof vs runtime round-trip check is.
+- reading core Nat.toDigits lemmas for a verified fast decimal printer
+- Writing Collatz/Decimal.lean: padDigits, toDigits_mul_pow_add (via core toDigits_append_toDigits),
+  padDigits_add, padFast/digitsFast (divide and conquer) with proofs = Nat.toDigits 10; intReprFast = toString.
+- build Collatz.Decimal
+- fix Decimal proofs
+- exporter uses verified fast printer; rebuild exe and time
+- Fast printer: 10^9 export 68.8 s -> 3.9 s; source 0.8 s; bin 27 1.1 s; unary 27 1.4 s (same byte sizes).
+- Writing docs/collatz/check_export.py (skew, even, N, data-only differences, raw #eval cross-checks,
+  SC1/SC2 data-row proportionality, bin==unary for n=0,1, timings/max digits table).
+- run check_export.py
+- checks pass; writing examples to docs/collatz/examples
+- update docs/collatz/README.md (table rows + exporter usage)
+- measure binary vs unary crossover
+- README crossover numbers fixed; axioms check for Fast2/Binary/Decimal/Exec
+- axiom comments added; final targeted builds + exe
+- final run of check_export.py after final build
+
+## 2026-11-30 — exporter done
+New files: Collatz/Binary.lean, Collatz/Decimal.lean, Collatz/Fast2.lean, Exec/ExportCollatz.lean,
+docs/collatz/check_export.py, docs/collatz/examples/{sc2_source,sc2_target_n0,n1,n3,n27}.json.
+Edited: lean/lakefile.lean (one `lean_exe collatzquiver` stanza), docs/collatz/README.md (table + usage).
+Final: targeted lake build of the 4 new modules + `lake build QuiverMutation.Exec.ExportCollatz` + `lake build
+collatzquiver` clean; check_export.py ALL CHECKS PASSED; axioms standard (scratch-CZ/Axioms3.lean).
+Timings (whole process): source 1.3 s; binary n=0/1/3/27 1.3–1.6 s; 2^20 2.3 s; 10^9 4.3 s; unary 27 1.9 s.
+Max digits: source 231; binary n=1/3/27/2^20/10^9: 356/641/1465/4606/7626; unary 1/3/27: 356/539/2736.

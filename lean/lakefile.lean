@@ -18,3 +18,6 @@ lean_exe group2quiver where
 
 lean_exe group2quiverS where
   root := `QuiverMutation.Exec.Group2QuiverS
+
+lean_exe collatzquiver where
+  root := `QuiverMutation.Exec.ExportCollatz

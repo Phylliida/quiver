@@ -148,3 +148,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: KLR A1 VERIFIED (89 files, 29k lines, every file has fb4a401 provenance header, LICENSE present, no sorry/axiom/native_decide; KLR.Main builds; 5 headline thms std axioms; wordProblem = Mathlib PresentedGroup.mk relSet (FreeGroup.mk w) = 1). Committed.
 - 2026-11-30: KLR A2 reported (ComputabilitySC2, KLR/Bridge, klr_undecidable_quiver : ∃ B₀ : Mat 244 ...). Verifying.
 - 2026-11-30: KLR A2 VERIFIED (build clean, AxiomsA2 std axioms, MutEquiv = QuiverMutation.MutEquiv all-mutable). Committed. Phase B (explicit seed) in progress.
+- 2026-11-30: user added more to collatz quiver (was 1877) and improved-gadget-3 (was 1773); reading.
+- 2026-11-30: Collatz exporter reported done (Fast2, Binary, Decimal, ExportCollatz; binary default; check_export.py). Verifying.
+- 2026-11-30: Collatz EXPORTER verified (exe builds; Axioms3 21 thms std axioms; n=27 export 1.6 s, skew/even; check_export.py ALL CHECKS PASSED). Committed incl. 15 MB examples.
