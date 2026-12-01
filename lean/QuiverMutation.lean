@@ -281,3 +281,7 @@ import QuiverMutation.LinN.Geometric
 import QuiverMutation.LinN.Budget
 import QuiverMutation.LinN.CausalN
 import QuiverMutation.LinN.Count
+import QuiverMutation.LinN.StrategyN
+import QuiverMutation.LinN.ProjectN
+import QuiverMutation.LinN.EpochN
+import QuiverMutation.LinN.CausalWire
