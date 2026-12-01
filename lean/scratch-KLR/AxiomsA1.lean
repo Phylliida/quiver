@@ -1,0 +1,8 @@
+import QuiverMutation.KLR.Main
+#print axioms Undecidability.exists_three_generator_nine_relator_group_with_unsolvable_word_problem
+#print axioms Undecidability.exists_four_generator_eleven_relator_adian_rabin_family
+#print axioms Undecidability.exists_two_generator_ten_relator_adian_rabin_family
+#print axioms Undecidability.Host.wordProblem_unsolvable
+#print axioms Undecidability.Thue.exists_standingDatum
+#check @Undecidability.Host.wordProblem_unsolvable
+#check @Undecidability.Host.exists_threeNineHost
