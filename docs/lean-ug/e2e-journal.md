@@ -1,0 +1,15 @@
+# E2E LinN journal
+
+## 2026-11-30 session 1
+- Task: end-to-end Lean statement for mutation-acyclicity with LinN n^5 descent.
+- Step 1 survey: reading DecideFinal, DecideWildRoot, AccelPoly, AccelCaps, LinN/FinalN, EveryRun.
+- Survey notes: decidePW_complete (DecideWild.lean) = select_stage -> cert_stage_alg (DecideWildCert.lean:452)
+  -> exact oracle -> runOne_complete + certStageC_complete. cert_stage_alg internals: rows_facts, psiF_phiU,
+  exists_good_grid, Caps.caps_closed, Accel.caps_height (H = eta*sqrt u*g*Bn), gstar (w0 chamber), then
+  accel_input_affineF_at; CertFactsAlg proved from hpi only (chamber_order + gset_core + lamP dominance).
+- Soundness of decidePW is certificate-only (certStageC_sound -> Certificate.mutationAcyclic_of_check).
+- LinN strategy depends on Gamma only via bil(cartan B), ev phi, hmin (bins). Plan: generic copy of the
+  LinN step relation over (A, phi, hmin) on raw tuples; bridge at A = cartan B (defeq); transport along L with
+  eta = 1 by using target functional eta • phiU. hmin_U := (sum_a |psi e_a|)/(n*BnC) is intrinsic.
+- Acceptance: certStageC on the run's end state (reaching acyclic Gram alone is not a certificate).
+- Blueprint written (docs/lean-ug/E2E-LINN-BLUEPRINT.md). Committing blueprint+journal, then messaging main.

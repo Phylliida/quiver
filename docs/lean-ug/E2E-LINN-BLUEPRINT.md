@@ -1,0 +1,146 @@
+# E2E-LINN blueprint: deciding mutation-acyclicity with the n⁵ descent, end to end
+
+Owner files: `lean/QuiverMutation/E2E/*.lean` (namespace `QuiverMutation.E2E`), this file, `e2e-journal.md`.
+
+## 0. Survey: how `decidePoly` is proved (the parts LinN must replace)
+
+`decidePoly = decideP unitDecider` (`DecideFinal.lean`). `Comp.decideCompC` splits off the component of vertex 0
+(`Comp.closure`, `Comp.subM`), answers it with `decideConnC` (= `decideUnitC B || decidePW' B`), and recurses on the
+rest (`mutationAcyclic_iff_split`). `decideConnC_iff`: an acyclic seed `Q₀` of a YES input is connected; PSD Cartan
+⇒ `compSys_of` ⇒ `decideUnitC_complete`; otherwise `isWild_of_not_psd`, `spectralData_nonempty`,
+`decidePW'_complete`.
+
+`decidePW' B' = anyL (candidates B') (runSeed' B')` (`DecideWildRoot.lean`), `val_decidePW'` reduces to
+`DecideW.decidePW` (`DecideWild.lean`). For `σ ∈ candidates B'` (SELECT, one order `Sel.plusOrder B'`),
+`U = companionAt B' σ`, `Φ = reflProd (U+Uᵀ) simple`, and for each of the `4n²(2n+1)` grid choices
+`ch = (r₊, r₋, sg, ε, j) ∈ choices n`, `runOne`: exact oracle of `ψ = sg • psiF (adjC Φ) r₊ r₋ ε (2n+1) j t`
+(`t^{2n+1} = ρ`), start `Γ₀ = normPos ψ ∘ e`, computable ACCEL-R `Accel.accelC` with budget `budW`, then
+`certStageC` on the output (triangular order, Gram matrix, Neumann inverse, doubling search `m = 2^i ≤ 2^fuelW`
+with cap `capW`, `checkC` against `Uᵀ − U`).
+
+* **Soundness** (`decidePW_sound`) uses only the final certificate: `certStageC_sound` ⇒ `Accepts U` ⇒
+  `Certificate.mutationAcyclic_of_check` on `Uᵀ − U = relabel σ B'` (`transpose_sub_companionAt`). The run is
+  irrelevant for soundness.
+* **Completeness** (`decidePW_complete`): `select_stage` gives `σ ∈ candidates B'`, transport `L` with
+  `SeedHyps` (`hgram : Lᵀ (companion B₀) L = U`, `hU`, `hcox`, `hroots`, `hgenL`) and the λ₊ test `PassPlus`.
+  Then `cert_stage_alg` (`DecideWildCert.lean:452`), whose proof is the template here:
+  (i) **start state**: `TF.descent_start_inv` gives `DInv B₀ φ_u (L ∘ normPos ψ ∘ e)` (real roots, unimodular,
+      reflections generate `W`), from `hψall : ev ψ v = η · ev (phiU sd u) (L v)` (`psiF_phiU`) and genericity of
+      `u` (`exists_good_grid`, `hugen`);
+  (ii) **beacon / chamber**: `gstar` gives `w₀` with `IsW (cartan B₀) w₀`, `PosSys B₀ φ_u = WPos B₀ w₀` and the
+      simple-root floor `g ≤ φ_u(w₀ e_v)/√u`, `g = min δ 2 · √(ν_low |ℓ⁺·y⁺|)`;
+  (iii) **caps**: `Caps.caps_closed` + `Accel.caps_height`: `|ψ(e_a)| ≤ H := η √u g · BnC n β`. So in ψ-units
+      every positive root has height `≥ η√u g = H/BnC`, and `X = log₂(H₀/h_min) ≤ log₂ BnC ≤ size BnC ≤
+      103 (n+1)⁵ (size β + 1)` (`size_BnC`);
+  (iv) **budget/certificate**: `accel_input_affineF_at` runs ACCEL-R (cost ≤ `budW`, `le_budW`) and returns `Γ''`
+      with `L Γ''_i = w₀ e_{π i}`; from this alone the proof derives `CertFactsAlg` (`chamber_order`, `gset_core`,
+      the λ₊ dominance `hbig`/`hpat`), and `decidePW_complete` finishes with the doubling-search level
+      `i ≤ fuelW`, the caps `hcaps`, `certStageC_complete`.
+
+ACCEL-R computes in the input frame (`U + Uᵀ`, `ψ`); `AccelTransport.lean` (`FrameChange`, `accelC_tr`) shows the
+loop commutes with `Γ ↦ L ∘ Γ`. LinN (`LinN.LStepN`, relational, on `St B φ`) has no input-frame version yet.
+
+Key observation for LinN: `LStepN hmin` depends on the state only through `bil (cartan B)` (pairings, `AS`,
+`pS`, `PSDon`), `ev φ` (heights, bins `⌊log₂(h/h_min)⌋`, `hαS`, `Blocked`, `macroNew`, `divK`, `IsThick`,
+`normPos`) and linear operations. With the **target functional `φ_t := η • φ_u`** (instead of `φ_u`) the frame
+change has `η = 1`: `ev ψ v = ev φ_t (L v)`, `bil (cartan B₀) (L x) (L y) = bil (U+Uᵀ) x y`, so every ingredient
+is literally equal and no scaling lemma for `BStep` is needed. `PosSys B₀ φ_t = PosSys B₀ φ_u`, so the chamber
+`w₀` and `DInv` carry over.
+
+**`h_min` in the input frame.** LinN's bins need `h_min`; the true minimum is hidden. Take the intrinsic
+`hminU n β ψ := (Σ_a |ψ(e_a)|) / (n · BnC n β)`. Then `hminU ≤ H/BnC ≤ φ_t(w₀ e_i)` (caps), `hminU > 0`, the start
+heights are `≤ H₀ := Σ_a |ψ(e_a)|`, and `log₂(H₀/hminU) = log₂(n · BnC n β)`.
+
+**`ρ` in the input frame.** `rhoU U := sSup {x : ℝ | (realPoly (berk n Φ)).IsRoot x}`; for YES inputs it is
+`sd.ρ` (`seed_oracle_inputs`: `sd.ρ` is a root and dominates all complex roots). `tU U := rhoU U ^ (1/(2n+1))`.
+
+**Acceptance.** "Reaching an acyclic Gram matrix" alone is not a certificate (Gram congruence does not imply
+mutation equivalence). The halted state is accepted iff `certStageC` passes on it: the triangular order exists
+(acyclic Gram matrix) and Theorem A's test passes at some `m = 2^i ≤ 2^fuelW`. This is sound for any state, and
+complete for the chamber basis `Π_φ`, which is where every halted LinN run ends (`halt_piN`).
+
+## 1. Target (B): step-level end-to-end theorem
+
+### Definitions (`E2E/Strategy.lean`, `E2E/Decide.lean`)
+
+* `GCfg n` (raw state `st : Fin n → Vec n` + the LinN control fields), and the **generic batched strategy**
+  `GStep A φ hmin`, `GCounted A φ hmin`, `GRun`, `GHalted` over an arbitrary symmetric integer form `A`: a
+  verbatim copy of `LinN.StrategyN` / `Lin28.Strategy` definitions (`gpr, gbin, GBad, GWBad, GClean, GFoldRoot,
+  GBlocked, glow, gfireV, gmacroNew, gIsThick, gmoveV, gAS, gpS, ghαS, gview, gfresh, gbcfg, GFoldStep`), with
+  `bil (cartan B)` replaced by `bil A`. `LinN.BStep`, `BCfg`, `Kind`, `IsMacro`, `GoodN` are reused (already
+  pairing-level).
+* `beaconN U ch`, `startU ψ := normPos ψ ∘ e`, `hminU n β ψ`, `rhoU`, `tU` as above;
+* `NN n s := 4·10⁹ · (n+1)¹⁰ · (s+2)` (counted-step budget, `s = size (maxAbs B')`);
+* `RunAcceptsN U β N ch :=` ∃ `T g`, `g 0 = ginit (startU ψ)`, `GRun (U+Uᵀ) ψ (hminU n β ψ) g T`, `g T` halted,
+  `#{t < T | GCounted …} ≤ N`, and `(certStageC U Φ (capW n β) (fuelW n β) (g T).st).val = true`;
+* `WildYesN B' := ∃ σ ∈ candidates B', ∃ ch ∈ choices n, RunAcceptsN (companionAt B' σ) (betaW B')
+  (NN n (size (maxAbs B'))) ch`;
+* `ConnYesN B := n = 0 ∨ (decideUnitC B).val = true ∨ WildYesN B`;
+* `YesN : (n : ℕ) → Mat n → Prop` (component of 0 by `ConnYesN`, rest recursively; as `ReadableYesAll`).
+
+### Theorems
+
+* `yesN_iff : IsSkew B → (YesN n B ↔ MutationAcyclic B)` (main, standard axioms, no hypotheses).
+* `wild_every_run`: if `B'` is skew, connected and `mutateSeq ks B₀ = relabel π B'` with `B₀` upper labelled,
+  connected, wild, then for `σ ∈ candidates B'` and some `ch ∈ choices n`, **every** run `g` of `GStep` from
+  `ginit (startU ψ)` has `≤ NN n s` counted steps, and if it halts, `certStageC` passes on its end state.
+
+### Why relational (∃ halted run within budget) plus an every-run theorem
+
+LinN is a nondeterministic relation over real heights; it has no computable implementation yet (that is (A)).
+The `∃ run` rule is the exact analogue of `FramesYes`/`ReadableYes`, is correct in both directions, and isolates
+the descent. The every-run theorem makes it implementation-independent: any deterministic procedure that follows
+`GStep` (any batch order / firing node), aborts after `NN` counted steps and runs `certStageC` on the halted state
+is correct (sound by the certificate; complete at the SELECT order and the good grid point). A computable
+wrapper would need the exact oracle plumbing of (A) first.
+
+### Proof plan and reused lemmas
+
+1. **Bridge** (`E2E/Strategy.lean`): `raw : CfgN B φ → GCfg n`; `gstep_raw_iff : GStep (cartan B) φ hmin (raw c)
+   (raw c') ↔ LStepN hmin c c'`, same for `GCounted`/`CountedN` (definitional, plus `Subtype.ext` for `c'.st = c.st`).
+   **Lift** `gstep_lift (hs : Setting …) : GStep (cartan B) φ hmin (raw c) c'r → ∃ c', raw c' = c'r ∧ LStepN …`
+   (validity via `macro_valid`, `fire_valid`, `step_pos`, `bcfg_goodN`, `pS_pos`, `Lin28.bin_lt_ht`, as in
+   `progressN`).
+2. **Transport** (`E2E/Transport.lean`): `trC L c`; with `Lᵀ A L = A'`, `ev ψ = ev φ ∘ L`, `IsUnit L.det`:
+   `gstep_tr_iff : GStep A' ψ hmin c c' ↔ GStep A φ hmin (trC L c) (trC L c')`, same for `GCounted`.
+   Uses `Accel.bil_mulVec`, injectivity of `L *ᵥ ·`.
+3. **Wild core** (`E2E/Wild.lean`): copy of the `cert_stage_alg` proof up to `gstar`, then: `Setting B₀ φ_t w₀
+   hminU` (`height_ge_of_simple`), start `St` from `TF.descent_start_inv`, `LinN.linN_main` (∃) and
+   `LinN.linN_every_run_init` (∀), transported by 1–2 with `L⁻¹`; `CertFactsAlg` for any `Γ` with
+   `L Γ_i = w₀ e_{π i}` (copy of the second half of `cert_stage_alg`; inputs `chamber_order`, `gset_core`,
+   `rows_facts`, `separate`, `sum_le_cap`, `pattern_smul`, `pos_iff_of_big`, `sigma_sgn`).
+4. **Decision** (`E2E/Decide.lean`): soundness = `certStageC_sound` + `transpose_sub_companionAt` +
+   `Certificate.mutationAcyclic_of_check`; completeness = `select_stage` + wild core + `rhoU = sd.ρ` + the tail
+   of `decidePW_complete` (`certStageC_complete`, `hcaps`); budget: `size_BnC`, `size_betaW_le`,
+   `logb_le_size`; components as `readableYesAll_iff` (`Comp.mutationAcyclic_iff_split`); connected case as
+   `decideConnC_iff` (`decideUnitC_sound/complete`, `compSys_of`, `exists_acyclic_seed`).
+
+Estimates: Strategy 300, Transport 200, Wild 500, Decide 300 lines (≈ 1300).
+
+## 2. Target (A): cost-level `decidePolyN`
+
+`decidePolyN = decideP unitDeciderN` with `decidePW'` replaced by `decidePWN'`: same SELECT, `runSeed'` with
+`runOneN` = exact oracle, **computable LinN** `linNC O (U+Uᵀ) …` with counted budget `NN`, then `certStageC'`.
+
+Missing pieces:
+1. `linNC`: deterministic implementation of `GStep` with the exact oracle (`Accel.RawO`): bins = sign tests
+   `ψ(x) − 2^k hminU` (linear in ψ, coefficients from `Σ_a |ψ e_a|`), `Blocked`/`TPos` (linear), `IsThick` and
+   `divK` (reuse `Accel.macroNewC`, `cDiv`), PSD tests on Gram submatrices (`psdCost`), batch bookkeeping.
+   ~1200–1800 lines incl. `val` = a `GStep` run (`linNC_spec`).
+2. Entry caps along runs (state entries ≤ `eW`-type bound from heights ≤ H₀ and finiteness, as `capOK`): reuse
+   ACCEL-R's cap argument, ~200 lines.
+3. **Uncounted steps** (rounds, `affCont`): rounds ≤ non-round steps + 1 (`no_round_round`); `affCont` chains need
+   a new bound, or execute each affine block with ACCEL-R's fueled `Affine.affMacroF` (cost `CFPS ≤ Z^160`) and
+   prove it realizes the `affStart/affCont` chain. New proof, ~400–800 lines.
+4. Cost wiring as `DecideWildRoot`/`DecideWildPoly`/`DecideP`: ~400 lines.
+
+Exponent estimate (`Z = n + size β + 2 ≤ n+s+3`): per counted step ≤ `Z^161` (one affine block / one Euclidean
+`cDiv ≤ Z^142` times `n` oracle sweeps), counted steps ≤ `NN ≤ Z^12`, grid `Z^6`: wild branch ≈ `Z^179`
+(vs `Z^262·Z^6` now), root tests `Z^122` unchanged. Expected `cost ≤ (n+s+3)^{≈185}` vs `272`. Total (A)
+≈ 2500–3500 lines; the uncounted-step bound is the only new mathematics.
+
+## 3. Status
+
+(updated at the end of each session; see `e2e-journal.md`)
+
+- 2026-11-30: survey and blueprint done. Implementing (B).
