@@ -17,6 +17,21 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 6 (2026-12-01): cost (n+s+3)⁶⁸, or 1.65·10¹⁸·(n+s+3)⁴⁴, in Lean
+
+**`lean/QuiverMutation/E2E/A_ClosedFinal.lean`, standard axioms only, strict closure 326 modules.** For every skew B:
+* `mutationAcyclic_in_P_N5`: `(decidePolyN5 B).val = true ↔ MutationAcyclic B` and cost ≤ (n+s+3)^68;
+* `mutationAcyclic_in_P_N5_sharp`: the same with cost ≤ 165387·10¹³·(n+s+3)^44.
+
+**Change from decidePolyN4:** once per run, the n basis values ψ(e_b) are computed at a point one bisection step finer
+than the cached root and rounded to about 250·Z⁹ bits. Every query is then answered with O(n) rational products, and
+the dead-zone decision is proved exact (`signY_spec`, `rawOA_*_val`).
+* Per-query cost: 9·10⁶·Z¹⁹, down from 3.3·10⁸·Z²⁶.
+* Macro-step: Z³¹. Run: Z⁴².
+
+(The closed-form threshold searches were not used: the affine-jump states come from per-coordinate rounding, so they
+are not affine in the search parameter.)
+
 ## Headline update 5 (2026-12-01): cost (n+s+3)⁷⁴, or 7.32·10²⁰·(n+s+3)⁴⁷, in Lean
 
 **`lean/QuiverMutation/E2E/A_CompN4.lean`, standard axioms only, strict closure 324 modules.** The decider is the same

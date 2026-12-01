@@ -1331,3 +1331,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Sent phase 3 (closed-form searches → decidePolyN5, Z^44) to A_Cache agent and components task (generic lemma, N4 Z^47) to A_Rows agent.
 - A_Comp DONE (933e81eb): mutationAcyclic_in_P_N4_sharp47 731316e15·Z^47, k=74; generic compRec/cost_compRec_le. Verifying.
 - Verified A_Comp (axioms standard). RESULTS headline update 5 (k=74/Z^47).
+- A_Closed DONE (f02c9026): decidePolyN5 165387e13·Z^44, k=68 — deviated: cheap oracle (basis values precomputed per run, CoAN 9e6 Z^19) instead of closed-form search (affine states not affine in t). Verifying.
+- Verified N5 (axioms, computable, CoAN itemized). RESULTS headline 6 (k=68/Z^44). Sent A_Comp agent: N5 rebound macro Z^28, run Z^39 + compRec → target Z^40.

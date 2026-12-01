@@ -357,3 +357,4 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Full build: root module QuiverMutation built (9067/9069); lib glob fails only in untracked Tang/InstanceSC2E.lean of another agent (not imported). Running check_axioms 5.
 - check_axioms 5 OK (531/531). Writing blueprint (A6).
 - Journal: moved my phase-3 heading below the A_Comp section (A_Comp lines had been appended after it). Committing: 5 A_Closed files, 5 imports, 56 axiom lines, blueprint (A6), this section.
+- DONE phase 3: committed f02c9026. mutationAcyclic_in_P_N5_sharp (K = 165387e13, Z^44), mutationAcyclic_in_P_N5 (Z^68); per-component cost_decidePWN5_split. Stopping.
