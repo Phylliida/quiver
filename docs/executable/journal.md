@@ -277,3 +277,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: G_tern milestone VERIFIED (tern_iff Mat 620; std axioms). Committing.
 - 2026-12-01: distance agent: B4 transfer (area_of_mutateSeq, tern_transfer). Verifying.
 - 2026-12-01: B4 transfer VERIFIED (area_of_mutateSeq, tern_transfer; std axioms). Committing.
+- 2026-12-01: distance agent: Lambda, ExtWalk, conditional DistanceMain (BandLower). Verifying.
+- 2026-12-01: Lambda/ExtWalk/conditional assembly VERIFIED (std axioms). Committing (assembly conditional on BandLower = scaffolding).

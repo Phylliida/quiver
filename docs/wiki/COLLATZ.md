@@ -56,6 +56,11 @@ Done in Lean:
     relator derivation of the target with at most d/4 terms, so area ≤ d/4.
   - Remaining: the band area lower bound A(u_n) ≥ 2Δ(n) + 2δ(n) + 1 (small-cancellation agent, corridors on
     `SmallCancel/Diagram`). Then d ≥ 8Δ + 8δ + 4 is a one-line assembly.
+  - Also done:
+    - λ(k) = Θ(log₃|k|), via `lam3_le_log` and `lam3_ge_log`;
+    - the separating-edge projection `deltaW_le_ext`;
+    - the assembly `tern_distance_lower_of_band`, *conditional on `BandLower`* until the band agent delivers it. It
+      gives 8Δ + 8δ + 4 ≤ d and 16·T(n) ≤ d + 12.
 
 ## Prover claims (unverified, numerically spot-checked where noted)
 

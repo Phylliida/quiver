@@ -152,3 +152,7 @@ Axioms standard (scratch-DIST/Axioms196.lean, AxiomsU196.lean). Blueprint §7 up
 - wrote Collatz/AreaTransfer.lean (~560 lines); building
 - AreaTransfer.lean builds: area_of_mutateSeq (577 lines, std axioms). Wrote Tern/Transfer.lean (tern_transfer).
 ## MILESTONE B4 (transfer) DONE: Collatz/AreaTransfer.lean area_of_mutateSeq (generic) + Tern/Transfer.lean tern_transfer (std axioms). Blueprint §5 file name: Collatz/AreaTransfer.lean (not Tang/).
+- Next: Tern/Lambda.lean (Δ basics: wwithin_within, exists_wwithin_iff, cdist_le_deltaW; λ bounds via heights). Then ext-walk ≥ DeltaW lemma (projection π(x) = first integer on forward orbit) for the band agent.
+- wrote Tern/Lambda.lean; building
+- Tern/Lambda.lean builds (lam3_ge_log, lam3_le_log, cdist_le_deltaW, exists_wwithin_iff). Next: Tern/ExtWalk.lean (extended weighted walks ≥ DeltaW via first-integer projection) for band agent; then Tern/DistanceMain.lean (conditional on BandLower Prop).
+- ExtWalk.lean (deltaW_le_ext) + Tern/DistanceMain.lean (conditional assembly) build. Blueprint §0 status added. Next: Tern/Digits.lean (Δ ≥ 𝒮 − 8 via separating-edge potential; d = Ω(𝒮) conditional).

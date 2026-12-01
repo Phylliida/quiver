@@ -17,6 +17,31 @@ Sources: `prover-logs/collatz quiver.txt` (ll. 3807–4222, the weighted theorem
 
 Here `Δ(n) = Θ(𝒮(n))` is the `λ`-weighted Collatz distance and `δ(n) = cdist n`.
 
+
+## 0. Status (DIST side, 2026-12-01)
+
+Everything listed here builds and `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. The axiom
+check files are `lean/scratch-DIST/AxiomsT1.lean`, `AxiomsT2.lean`, `AxiomsB2.lean`, `AxiomsB4.lean` and
+`AxiomsB4b.lean`.
+
+| Part | File | Main results |
+|---|---|---|
+| B1 | `Collatz/Tern/{Defs,Graph,Base,Group,Presentation}.lean` | `isTrivial_ternWord_iff`, `collatz3_ac`, `ternHom`, `gens3_inf`, `ext_comp_iff` |
+| B3 | `Collatz/Tern/Quiver.lean` | `tern_size : NSC2 ternRels = 620`, `tern_iff` |
+| B4 | `Collatz/AreaTransfer.lean` (generic) | `area_of_mutateSeq` |
+| B4 | `Collatz/Tern/Transfer.lean` (ternary instance) | `tern_transfer` |
+| B2 | `Collatz/Tern/Lambda.lean` | `lam3_le_log`, `lam3_ge_log`, `cdist_le_deltaW`, `exists_wwithin_iff` |
+| B5 | `Collatz/Tern/DistanceMain.lean` | `BandLower`, `tern_distance_lower_of_band`, `tern_distance_lower_stop_of_band` |
+
+* **Input for the band count:** `Collatz/Tern/ExtWalk.lean` proves **`deltaW_le_ext`**.
+  - Setting: a weighted walk `EWWithin wt w x` in the extended graph on `ℤ[1/3]`, where the edge `y → Cext y`
+    weighs `wt y`.
+  - Statement: if every integer edge weighs at least `2 λ(m/2) + 1`, then a walk starting at the integer `n` has
+    weight `≥ DeltaW n`.
+  - Proof: project each node to the first integer on its forward orbit. This is the "separating edge" step listed
+    under risks in §8.
+* **Once `band_lower` exists**, the headline is the one-line instance `tern_distance_lower_of_band band_lower`.
+
 ---
 
 ## 1. INTERFACE (fixed names; the other agent instantiates against these)
