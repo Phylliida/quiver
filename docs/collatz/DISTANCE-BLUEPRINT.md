@@ -249,3 +249,91 @@ with `collatz196_iff`). Only D4 changes (`refl_len_ge_collatz2`). D1 is generic,
    HNN lift to `ℤ`. Then `U2² = 1` (`u2∘φ_τ = u2`), and `(U2 · tAct)² = 1` follows from the one-step recursion `u2_key`.
 6. Relators act as translations bounded by `1`, normals have `ψ(g)²` bounded by `2`, and the target is
    `trP(−2(F2 − F2(ι b_n⁻¹ ·)))` with value `−2|b_n|_H` at `ι b_n`. These are the D4 arguments verbatim.
+
+## 8. Stretch: the digit-weighted lower bound — blueprint and feasibility verdict (2026-11-30)
+
+**Target (prover log, `collatz quiver.txt` ll. 3807–4222).** `d_μ(B_*, B(n)) ≥ 8Δ(n) + 8δ(n) + 4`. Here
+`Δ(n) = Θ(𝒮(n))`, with `𝒮(n) = Σ_{i ≤ T(n)} (1 + ⌊log₃ n_i⌋)` the total digit count along the trajectory. The log's
+argument has four parts:
+
+1. *Its own group.* The log uses the **ternary** six-generator group `⟨a, p, b, t, s, c⟩` with ten relators, including
+   the carry `p a p⁻¹ = a³`, which is **free** in the cost.
+2. *Weighted area theorem.* With carry cells free and arithmetic/acceptance cells costing 1,
+   `A_joint(u_n) = 2Δ + 2δ + 1` and `A_joint([x, u_n]) = 4Δ + 4δ + 2`. The lower half is a van Kampen band (corridor)
+   argument: annulus removal; the band carrying the surviving `b` has width `≥ 2λ(k) + 1`, where `λ(k) = |a^k|` in
+   `BS(1,3)`; and the `c`-band.
+3. *Invariant.* A bi-invariant metric `d_D(g, h) = min(D, ν(g⁻¹h))`, with `ν` the weighted area itself. Its only
+   nontrivial input is the band theorem in part 2.
+4. *Encoding.* A new two-generator encoding (reflections `P, Q` with `PQ = S`, and `R_i` acting on coordinate `j` by
+   `g_i^{-⌊j/2⌋}`) that makes the letters involutive isometries for `d_D`. The log applies all of this to its
+   134-vertex architecture.
+
+### 8.1 Verdict for the committed families (388 and 196 vertices): unattainable, so the statement has to change
+
+The committed presentation `collatzRels` compresses with **`t` itself**: `t⁻¹ a² t = a` is both the carry and the
+halving relator, and the binary spelling satisfies `W(2m) = t W(m) t⁻¹` syntactically (`binW`). So a halving step
+costs **one** cell (`t⁻¹ b t = b`), not `2λ(k) + 1`.
+
+*Explicit witness.* `binW (2^k) = t^k a t^{-k}`. Hence `collatzWordBin (2^k) = [c, B]` with
+`B = t^k a t^{-k} b t^k a⁻¹ t^{-k}`. Rewriting each of the two occurrences of `B` to `t^k b₁ t^{-k}` takes `k` uses of
+`t⁻¹ b t b⁻¹`. Moving `c` past `t^{±k}` takes `2k` uses of `[c, t]`, and one use of `[c, b₁]` finishes. So
+`u_{2^k}` is a product of **`4k + 1` conjugates of relators**, while `𝒮(2^k) = Θ(k²)`.
+
+*Ceiling of our method.* Take any invariant of the D4 type: letters are involutive affine isometries, and every
+relator acts as a translation bounded by `c₀`. This covers `AffineAction` and `AffineTwoGen`. For such a ψ,
+`ψ(subst u)` is a translation of norm `≤ c₀ · (number of relator conjugates)`. Conjugation by isometries preserves the
+norm (`CP`), so `ψ([x, subst u])` has norm `≤ 2 c₀ · area(u)`. With the D4 constants, `refl_len_discrepancy` can never
+certify more than `ℓ ≥ area(u)`, hence `d ≥ 4 area(u) + O(1)`.
+
+For `n = 2^k` this ceiling is `16k + O(1)`. The committed bound `8T − 4 = 8k − 4` is already within a factor of 2 of
+it. **So `d ≥ c·𝒮(n)` cannot be proved for the 388/196 families by any invariant of this kind.** Whether it is true is
+open. The true distance can exceed the area, because reflection words also pay for conjugators. The committed upper
+bound is exponential in `k` for `2^k`, so it neither confirms nor refutes the claim.
+
+*What is natural for these families instead.* The odd step `2m + 1 ↦ 6m + 4` goes through `s`, whose associated
+subgroup `⟨a², a b a⁻¹⟩` is free and contains no compression letter. So the `s`-band carries `(a²)^m`: the step costs
+`≈ 2m + 1` cells, **unary** in the value. The expected area is therefore
+`≈ 2δ + 1 + Σ_{even steps} O(1) + Σ_{odd steps} (2m_i + 1)`, which is value-weighted rather than digit-weighted. This
+matches the unary odd step of the committed upper bound.
+
+A value-weighted lower bound `d ≥ c · Σ_{odd i} n_i` would need a new invariant. If `c` acts by a pure translation,
+`[trP F, X]` has translation part `F − L_X F` for every affine `X`, so the arithmetic cocycles cancel. Hence `c` must
+act with a nontrivial linear part (for example on `ℤ^{K × ℤ}`), and a cocycle `θ_s` must be Lipschitz along
+`⟨a², b₁⟩` while `F` jumps by `≈ m` across `s`-edges. I do not have a proof that such a cocycle exists: the abelian
+(relation-module) area could be smaller than the area. **Research-level; I would not start it without a paper proof.**
+
+### 8.2 Verdict for the log's ternary route: out of reach as a near-term formalization
+
+It needs three new pieces of infrastructure.
+
+1. **A ternary Collatz group.** A new tower datum with base `BS(1,3)`-type carry `p`, the correspondence
+   `IsTrivial ↔ convergence` (the analogue of `Group/Presentation/Binary` plus the AC map), and the ternary spelling
+   `W₃`. The generic tower machinery should carry it. Estimate 1000–1500 lines, medium risk.
+2. **A new quiver family.** Generic SC2 gives `NSC2 = 4 mTP + 4` vertices with `mTP = 14 · 11`, i.e. 620 vertices
+   (`24·10 + 28 = 268` in the two-generator form), plus a size theorem and an `iff`. About 150 lines, low risk. This is
+   *not* the log's 134-vertex architecture, which the repo does not have.
+3. **The weighted-area lower bound `A_joint(u_n) ≥ 2Δ + 2δ + 1`.** This is the crux, and the repo has **no**
+   machinery for it. There are no van Kampen diagrams or corridors. D3's `TC`/graded-pinch calculus bounds
+   *subgroup length* via Britton, not *area*. The log's transfer invariant `ν` is the area itself, so it gives no
+   bypass. An algebraic route would be the LP dual: cocycles or quasi-norms certifying the band widths. That runs into
+   the same open "abelian area vs. area" question as in 8.1. Formalizing van Kampen diagrams and band surgery
+   (annulus removal, corridor peeling) in Lean is a multi-month project in its own right.
+
+Also needed: the exact `λ(k)` formula, or just `λ(k) ≥ 2⌊log₃ k⌋ + 1` (easy, about 200 lines), and the metric
+version of the discrepancy lemma with the `P, Q, R_i` encoding (about 400 lines, low–medium risk).
+
+**Overall: out of reach.** Item 3 has no known formalizable proof, and items 1–2 are only worth building once 3 is
+settled. I recommend **not attempting** the digit-weighted stretch.
+
+### 8.3 Achievable alternatives (pick any; none started)
+
+* **(A) Ceiling theorem, low risk, about 250 lines.** Formalize 8.1: an explicit `4k + 1`-term relator expression for
+  `collatzWordBin (2^k)`, and the lemma that every D4-type invariant certifies at most `ℓ ≥ area`. This turns "the
+  stretch is unattainable by our method" into a theorem.
+* **(B) Binary-aware upper bound, low–medium risk, about 400 lines.** A derivation that keeps the binary spelling on
+  even steps (`W(2m) = t W(m) t⁻¹`, one `t⁻¹bt = b` cell plus conjugators of length `O(log n)`). For powers of two it
+  gives `d(2^k) ≤ c · k⁴` on 388/196, against the current bound, which is exponential in `k`. Together with the
+  committed lower bound: `8k − 4 ≤ d(2^k) ≤ c·k⁴`.
+* **(C) Value-weighted odd-step lower bound, research, high risk.** See 8.1. It needs a paper proof of the cocycle
+  first.
+* **(D) Ternary route, multi-month.** See 8.2.

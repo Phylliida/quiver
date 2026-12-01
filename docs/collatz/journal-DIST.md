@@ -122,3 +122,29 @@ the B-orbit construction does not give. Plan options listed in the report.
 Collatz/DistanceMain196.lean (collatz196_distance_lower: 8T ≤ d + 4; collatz196_distance both bounds;
 collatz196_distance_fin + collatz196_iff on Fin 196), Collatz/DistanceUpper196.lean (≤ 374400 S(n)²).
 Axioms standard (scratch-DIST/Axioms196.lean, AxiomsU196.lean). Blueprint §7 updated. Next: digit-weighted stretch blueprint.
+- (coordinator: 196 committed; write digit-weighted stretch blueprint + feasibility verdict, send before attempting). Locating prover log 'collatz quiver.txt'
+- Stretch analysis (prover log 3807–4222 read): log's theorem is for the TERNARY 6-gen group (carry p a p⁻¹ = a³ free),
+  A_joint(u_n) = 2Δ+2δ+1 via van Kampen band argument; transfer via bi-invariant metric ν (whose key inequality IS the
+  band theorem) + a P,Q,R_i two-generator encoding. Our 388/196 presentation compresses with t itself: W_{2m} = t W_m t⁻¹,
+  so halving costs 1 cell; u_{2^k} has an explicit proof with 3k+1 relator uses, S(2^k)=Θ(k²) ⇒ any area-type invariant
+  (incl. affine discrepancy) caps at O(k): digit-weighted Ω(S) unattainable for committed families. Odd steps are unary
+  (s-corridor carries (a²)^m) ⇒ natural statement for our families is value-weighted (research). Writing §8 verdict.
+- §8 written (verdict: unattainable for committed families by area-type invariants; ternary route out of reach; options A–D). Reporting to coordinator; not attempting.
+- (coordinator 2026-12-01: pursue ternary/band route. Me: G_tern, λ/Δ, SC2 family+iff, transfer d ⇒ area ≤ c·d, assembly. First BAND-BLUEPRINT.md w/ interface.) Studying how the repo proves MutEquiv ⇒ IsTrivial (non-quantitative converse) for the transfer.
+## BAND ROUTE (2026-12-01). Key design findings:
+- Transfer (reflection word → derivation): letters act on X = (Bool × P → F(k+1)) (P = a group where relators hold,
+  generators of infinite order) by "wreath" maps z ↦ y(q)·z(σ q). A_j acts by (A z)(tt,ω) = a_j z(tt, ā_j⁻¹ω);
+  J_j z (tt, ā^m r) = a_j^{2m} z(tt, ā^{−m} r) (solves J A J = A⁻¹ with J² = 1 — NO θ-twist, unlike swap tricks);
+  x swaps sheets. Cheap β Φ := pointwise left mult by elements of area ≤ β(sheet). pairsOf ⇒ ψ(commWP u) cheap with
+  β ff + β tt ≤ 2ℓ; sheet ff value = u, sheet tt = u⁻¹ ⇒ area(u) ≤ ℓ ≤ d/4. Generic in rels.
+- G_tern model needs ℤ[1/3] (with ℚ the s-datum makes everything connected). Index set Γ = ℤ[1/3] ⋊ ℤ (levels);
+  extended graph on ℤ[1/3] is functional (x ↦ x/2 or 3x+1 by numerator parity) ⇒ component of 1 ∩ ℤ = compOne.
+  Base B3 = F(Γ) ⋊ Γ, θ M c, TS S over Γ; S = {(x,0) : x ∈ C₁}. Tower machinery generic.
+- Writing docs/collatz/BAND-BLUEPRINT.md (interface first), then Collatz/Tern/Defs.lean.
+- BAND-BLUEPRINT.md written (interface §1). Writing Collatz/Tern/Defs.lean (interface defs).
+- Tern/Defs.lean builds (Z3, Γ, ternRels, ternWord, lam3, DeltaW). Other agent added BAND-BLUEPRINT §8 (plan 8-13k lines; needs Cext/ext_comp_iff + model). Next: Tern/Graph.lean.
+- Tern/Graph.lean builds (ext_comp_iff). Wrote Tern/Base.lean; building.
+- Tern/Base.lean builds. Wrote Tern/Group.lean (collatz3_ac); building.
+- Tern/Group.lean builds (collatz3_ac). Wrote Tern/Presentation.lean; building.
+- Tern/Presentation.lean builds: isTrivial_ternWord_iff, gens3_inf (standard axioms). Next: Tern/Quiver.lean (620-vertex family).
+## MILESTONE B1+B3 (G_tern + 620 family) DONE: Tern/{Defs,Graph,Base,Group,Presentation,Quiver}.lean; tern_iff, isTrivial_ternWord_iff, collatz3_ac, gens3_inf standard axioms (scratch-DIST/AxiomsT1/T2). Next: B4 transfer Tang/AreaTransfer.lean.

@@ -273,3 +273,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: user: thoughts on recent log updates. Checking sizes.
 - 2026-12-01: read ig3 18891–22951 + Collatz 15058–17756 in full. Checking 8-point model + 4-point dual-helper certificate.
 - 2026-12-01: new batches recorded (FLAT-DECIDABILITY 27/31 section, IDEAS batch 16, wiki rows); perm_certificates_check.py exact. Committing.
+- 2026-12-01: distance agent: G_tern + 620-vertex family (Collatz/Tern/). Verifying.
+- 2026-12-01: G_tern milestone VERIFIED (tern_iff Mat 620; std axioms). Committing.
