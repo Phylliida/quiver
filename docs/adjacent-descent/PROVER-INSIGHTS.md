@@ -1470,3 +1470,22 @@ root approximation dominate.
 **Hint for Theorem X (mine).** X is governed by the imbalance of the Perron eigenvectors. The classical bound for
 irreducible nonnegative matrices, y_max/y_min ≤ (ρ/m)^{n−1}, gives log ratio O(n·log(nβ)) = O(n·s). That matches
 the target, and explains the mild n-growth on path families. It is a better handle than Liouville.
+
+## RX Theorem X (v3) refuted for the unbalanced grid (prover-response-xbound.md; verified 2026-12-01)
+
+**The counterexample.** The complete acyclic quiver with all multiplicities 2, n ≥ 8, at the identity order (in O⁺).
+* ρ > 2ⁿ, and adj(ρ⁻¹I − c) = −ρ^{2−n}·F·adj(ρI − c)·F.
+* So the unbalanced λ₋ rows are ρ^{3−n} times smaller than λ₊. This was verified numerically: 2.8·10⁻²⁰ at n = 8 and
+  1.3·10⁻³⁴ at n = 10.
+* Hence X ≥ ⌊(n−3)/2⌋·log₂ρ − 2 ≈ n²/2 with s = 2.
+
+**Diagnosis.** The prompt's grid, which matches the Lean decidePoly/E2E grid, used the unbalanced rows
+adj(ρ⁻¹I − c). All the data came from the Python ExactOrder normalization λ₋ = ρ^{n−1}·adj(ρ⁻¹I − c) (balanced: the
+same integer coefficients, reversed). On the prover's quiver that normalization gives ‖λ₋‖/‖λ₊‖ ≈ 3 and X ≈ 5.6
+(n = 8) or 6.0 (n = 10).
+
+**Fix.** XBOUND v4 states Theorem X for the balanced grid, with this counterexample as a barrier.
+
+**Consequence for the Lean E2E.** The current grid (unbalanced) is still correct, and its caps (X ≤ log₂(n·BnC)) cover
+X ≈ n²·s. But switching the grid to the balanced normalization would lower the actual X, and it is required in order
+to exploit Theorem X.
