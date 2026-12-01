@@ -204,6 +204,19 @@ Corollaries: `8 T(n) − 4 ≤ …` (`Δ ≥ δ`), and with B2's `lam3_ge`, `d =
 
 ## 8a. Interface for the diagram-free half (DIST; coordinator split of 2026-12-01)
 
+**Status: all done** (2026-12-01; standard axioms, `lean/scratch-DIST/Axioms8a.lean`). The files are `Tern/Britton.lean`,
+`Tern/CUses.lean` and `Tern/KStruct.lean`. The one change from the text below: `K3` is a `noncomputable def`.
+
+There is also `Tern/BandSplit.lean`, which proves **`bandLower_of_ts`**. It says `band_lower` follows from the
+`t,s`-count alone:
+
+```lean
+(∀ n, (∃ k, collatz^[k] n = 1) → ∀ D, (∀ q ∈ D, q.2.1 ∈ ternRels) → dval D = mk (ternWord n) →
+   2 * DeltaW n ≤ D.countP (fun q => charged q.2.1 && !isCRel q.2.1)) → BandLower
+```
+
+So the diagram half only has to prove the `t,s` region bound.
+
 DIST proves the items below and the diagram half targets them. All of them are in namespace `Collatz.Tern`, with
 `open WordProblem Multiplicative Collatz`. Names and signatures are fixed; arguments may be added only if the
 diagram half asks.

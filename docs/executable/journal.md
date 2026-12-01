@@ -286,3 +286,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: user: more logs. Checking sizes.
 - 2026-12-01: read ig3 22952–23976 (norm-only presentations r+3, selector-free 4r+26=38) + Collatz 17757–19542 (1,598 vertices, shared 12-rule machine, extraction checklist). Checking whether selector-free norm architecture maps onto our Tang SC2 layer (TWP).
 - 2026-12-01: recorded batches (norm-only/selector-free; Collatz 1,598) + key opportunity: CEP-free r+3 norm theorem -> verified 56/64/40 via our SC2 layer. Committing.
+- 2026-12-01: user: what would formalizing Ol'shanskii's CEP take / existing formalization? Searching + checking whether our SC Embed.subst_mem_iff already is a CEP statement.
+- 2026-12-01: distance agent finished §8a (Britton, CUses, KStruct, BandSplit). Verifying.
+- 2026-12-01: §8a VERIFIED (c_uses_ge, side_cost_ge, hlen3_bx_ge, bandLower_of_ts; std axioms). Committing; relaying to SC agent.

@@ -160,3 +160,9 @@ Axioms standard (scratch-DIST/Axioms196.lean, AxiomsU196.lean). Blueprint §7 up
 (hitting time of {1,2,4}) ≤ every weighted walk ⇒ Φ ≤ Δ; wtI m ≥ 1 + log₃ m (m ≥ 3) ⇒ 𝒮(n) ≤ Δ(n) + 6;
 tern_distance_digits_of_band: 8𝒮 ≤ d + 44. All std axioms (scratch-DIST/AxiomsB5.lean). Total new: 2610 lines
 (Tern/*.lean + AreaTransfer.lean). Exact λ formula not done (bounds λ = Θ(log) suffice); offered as optional.
+- (coordinator 2026-12-01: take diagram-free half of band_lower: (1) c-uses ≥ 2δ+1 via affine action; (2) |b_n|_H ≥ 2δ+1 port of D3 to tern3Tower; (3) K-structure algebra (K free, index maps, reduced-letter descent, cost ≥ 2λ+1). First §8a interface.) Reading BrittonCount/GradedHNN.
+- §8a interface written in BAND-BLUEPRINT.md (Britton.lean, CUses.lean, KStruct.lean statements).
+- wrote Tern/Britton.lean (D3 port); building
+- Tern/Britton.lean builds (hlen3_bx_ge, heval3_length_ge, hlen3_gen_mul_bound). Writing Tern/CUses.lean.
+- Tern/CUses.lean builds (c_uses_ge). Writing Tern/KStruct.lean.
+## §8a ITEMS DONE: Tern/Britton.lean (hlen3_bx_ge, heval3_length_ge, hlen3_gen_mul_bound, cdist_le_ext), Tern/CUses.lean (c_uses_ge), Tern/KStruct.lean (K3, reduced-letter lemmas, mem_toWord_θ3, side_cost_ge), Tern/BandSplit.lean (bandLower_of_ts). Std axioms (scratch-DIST/Axioms8a.lean).
