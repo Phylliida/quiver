@@ -17,6 +17,29 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 2 (2026-11-30): cost (n+s+3)⁸³, or 1.06·10²⁰·(n+s+3)⁵⁷, in Lean
+
+**`lean/QuiverMutation/E2E/A_TwoFinal.lean`, standard axioms only, strict closure 315 modules.** For every skew B:
+* `mutationAcyclic_in_P_N2`: `(decidePolyN2 B).val = true ↔ MutationAcyclic B` and cost ≤ (n+s+3)^83;
+* `mutationAcyclic_in_P_N2_sharp`: the same with cost ≤ 10585·10¹⁶·(n+s+3)^57.
+
+**Changes from decidePolyN (k = 118):**
+- **(1) The two-test certificate replaces the Speyer–Thomas certificate stage.** On the final basis it finds a
+  triangular order (giving an acyclic Q), checks that Q is connected and wild, and applies the λ₊ sign test (n exact
+  sign queries). Soundness follows from `two_test_sound`. Its cost is ≤ 1.3·10⁸·Z³⁴.
+- **(2) The runner checks the descent invariants** (norms, height range, quotient bound) before every step, so an
+  accepting certificate yields a genuine root frame on any input.
+- **(3) Sharpened cost accounting (A_Sharp/A_SharpC).** A macro-step costs ≤ 8.4·10¹⁰·Z⁴², a descent run
+  ≤ 1.2·10¹⁹·Z⁵³, and the wild branch ≤ 1.06·10²⁰·Z⁵⁶.
+
+**Where the exponent 57 comes from:** macro-step 42 + step budget 11 + beacon grid 3 + components 1. The single-power
+form adds 26 to absorb the constant.
+
+**Next levers:**
+- cache the root approximation once per run (~Z⁴⁶ per run);
+- Theorem X (step budget and all bit sizes);
+- a polynomial entry cap instead of n!·DWⁿ.
+
 ## Headline update (2026-11-30): mutation-acyclicity in cost (n+s+3)¹¹⁸, in Lean
 
 **`lean/QuiverMutation/E2E/A_DecideFinal.lean` `mutationAcyclic_in_P_N`, standard axioms only, strict closure 303

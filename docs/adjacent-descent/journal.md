@@ -1280,3 +1280,7 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - A_Sharp DONE (5a45b06f, b29663f8): CoN ≤ 64011000 Z^33, size EW ≤ 6Z^7, NN+2 ≤ 1.4e8 Z^11, jumpC ≤ 8.4e10 Z^42, run ≤ 1.2e19 Z^53, decidePWG ≤ 1.06e20 Z^56 + 9Z^3 Cc. Relayed to A_Two.
 - A_Sharp agent final report: audit table in blueprint (A3); not done: cache root approximation per run (Z^35/step, Z^46/run, ~700 lines). Verifying.
 - VERIFIED A_Sharp/A_SharpC (std axioms, no sorry). Waiting on A_Two for decidePolyN2.
+- A_Two DONE (dc5eecce..ceb7d385): decidePolyN2, cost ≤ Z^83 or 10585e16 Z^57; runner checks invariants each step; certTwoC. Verifying.
+- VERIFIED decidePolyN2: mutationAcyclic_in_P_N2 (Z^83) and _sharp (10585e16·Z^57); std axioms; no sorry; closure 315.
+  Genuine pipeline (runWildC2 with validC each step; certTwoC = tri_order → Q, connected, wild, λ₊ sign test).
+  RESULTS headline 2 added.
