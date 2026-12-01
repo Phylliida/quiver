@@ -1287,3 +1287,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 
 ## 2026-12-01 resume after computer restart
 - USER: computer died; resume; look at reduce-n-power.txt for useful maths. Checking state (git, stale tasks, log size).
+- reduce-n-power grew to 9387 lines: many partial n^4 rounds (multiscale potentials, reservoirs, determinant contraction, entrance work). Reading sections relevant to entry caps / X bound / n^4.
+- Read new reduce-n-power material: n^4 still open (E_tot = O(n^3 X) needed). Checked: polynomial global witness (b ≤ 231 r²), entrance-work inequality (N ≤ 16 r N_B). Low relevance to Z^57; suggested Perron-ratio handle for Theorem X. Recorded in PROVER-INSIGHTS.

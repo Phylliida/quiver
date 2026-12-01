@@ -1445,3 +1445,28 @@ firings can reactivate small ones.
   * uncertified and affine weak work.
   * Idea (mine): a historical-PSD analogue for a *monotone* variant of the weak set would bound insertions by
     8n² per segment, i.e. O(n⁴X) in total.
+
+### RN4-partial, update 2 (reduce-n-power.txt lines 2444–9387; read 2026-12-01)
+
+**Still not a proof of n⁴.** The final reduction is N_macro ≤ 140001·n⁴(X+1) + 16n·E_tot, so n⁴ ⟸
+E_tot = O(n³(X+1)), where E_tot counts the firings at newly admitted (entrance) vertices.
+
+**Standalone lemmas, checked correct.**
+* *Polynomial global witness:* every connected non-PSD symmetric GCM of rank r has b with 1 ≤ b_i ≤ 231r² and
+  (Gb)_i ≤ −1 everywhere.
+  * Construction: the pattern witness scaled by (d+1)², extended along shortest paths with convex weights
+    (d−j+1)²; then take the entrywise maximum (the max-witness lemma).
+  * It removes the 3ⁿ antidominant-weight barrier, and gives a single global deficit D(y) = 231r³ − ⟨y,z⟩.
+* *Entrance-work inequality:* in a finite subsystem of rank r with initial positive pairings inside B, any positive
+  firing sequence has N ≤ 16r·N_B.
+  * Proof: the word is reduced; N ≤ ⟨λ_B, ρ−gρ⟩ = ⟨ρ, λ_B − g⁻¹λ_B⟩ = Σ over B-letters of coefficient sums ≤ 16r.
+
+**Also proved, for the n⁴ program:** a subword coordinate bound for completed folds (‖vσ_i‖₁ ≤ 1 + 2𝒜³), weighted
+determinant contraction, the hysteretic historical PSD lemma, persistent reservoirs, and scale-transfer budgets.
+
+**Relevance to the cost exponent (Z⁵⁷): small.** n⁴ saves one power, in the step count. Theorem X and caching the
+root approximation dominate.
+
+**Hint for Theorem X (mine).** X is governed by the imbalance of the Perron eigenvectors. The classical bound for
+irreducible nonnegative matrices, y_max/y_min ≤ (ρ/m)^{n−1}, gives log ratio O(n·log(nβ)) = O(n·s). That matches
+the target, and explains the mild n-growth on path families. It is a better handle than Liouville.
