@@ -75,3 +75,10 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
   - Reverse: evaluate into (C × C) ⋊ ℤ with C = J₀/⟨⟨ψR ∪ σψR⟩⟩.
   - Forward: [L, R] = 1 in V and centrality of the q_r.
   - No Ol'shanskii. Next: N3, the quivers (Mat 56 / Mat 64 via `InstanceSC2E`).
+- **Two data rows (stage 3), generic layer done (Lean, 2026-12-01):** N = 4m + 2.
+  - `Tang/Stage3/`: `x0_isotropy`, `frame2_iff`, `RepJ.mem_NJ_iff_refl2`, `refl2_iff_mutEquivSC3E`.
+  - The x₀-isotropy conjecture was proved: each row reflection changes bil(Z, Z) by exactly 2·x_{(j,0)}·x_{(j,1)},
+    and Tang positivity does the rest.
+  - **Vertex formula on the norm route: 4(r + 6) + 2.** Collatz 54, KLR 62, Ren 38. A six-relator Collatz encoding
+    would give 50 (`docs/size-reduction/PROVER-PROMPT-COLLATZ-6REL.md`).
+

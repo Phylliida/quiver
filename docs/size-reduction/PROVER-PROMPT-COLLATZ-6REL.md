@@ -10,8 +10,9 @@ where collatz(n) = n/2 for n even and 3n + 1 for n odd. (The shortcut map T(n) =
 a complete proof of both directions.
 
 ## Why it matters
-- We have a verified pipeline: a group with r relators gives a mutation-equivalence instance on **4(r + 6) + 4**
-  vertices (Lean, standard axioms). So r = 7 gives 56 (current), r = 6 gives 52, r = 5 gives 48, and r = 4 gives 44.
+- We have a verified pipeline (Lean, standard axioms): a group with r relators gives a mutation-equivalence instance
+  on **4(r + 6) + 2** vertices.
+- So r = 7 gives 54 (current Collatz group), **r = 6 gives 50**, r = 5 gives 46, and r = 4 gives 42.
 - The number of generators and the lengths of the relators **do not** affect the vertex count; only |R| does. Use as
   many generators and as long relators as you like.
 
