@@ -183,3 +183,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: launched Busy-Beaver corollary (SC/KLR agent; KDesc/BusyBeaver.lean + KLR/BusyBeaver.lean). Running: small cancellation (Collatz agent) + BB.
 - 2026-11-30: Busy-Beaver corollary reported done. Verifying.
 - 2026-11-30: BUSY-BEAVER VERIFIED (build clean; 9 thms std axioms). Committed. Agents: small cancellation running; SC/KLR agent idle.
+- 2026-11-30: USER PRIORITY: Collatz mutation distance ≈ stopping time. Launched Phase 0 blueprint (SC/KLR agent): metric extraction with length tracking from SC2 soundness, group-level |b_n|_H=2δ+1 + affine-action lower bound, family choice (direct 5-gen ~388 vs TwoGen 196), upper-bound feasibility. Report before Phase 1.
