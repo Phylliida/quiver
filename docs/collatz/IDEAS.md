@@ -76,3 +76,19 @@
   - All plausible.
 - **Quiver transfer** to the prover's 134-vertex quiver: `d_μ ≥ 8δ+4`, then `≥ 8Δ+8δ+4 = Ω(𝒮(n))` (24,004 for
   n = 27). It uses a new norm-preserving 2-generator coding and the same conditional metric extraction theorem.
+
+## Seventh batch (`collatz quiver.txt` lines 4223–5718), coordinator review 2026-11-30
+- **Θ(𝒮) matching bounds on a 206-vertex family**, and a "universal complexity-preserving quiver" for two-stack
+  machines: d_μ = Θ(space-time volume), N ≤ 72R + 172. Both are conditional on Ol'shanskii/small-cancellation
+  compression and on the global extraction lemmas. Not verified.
+- **Mutation space complexity** σ_μ = minimum peak bit length.
+  - Counting gives d_μ + 1 ≤ 2^{C(N,2)(σ+1)}.
+  - "Space-preserving normalization": commutations and cancellations keep magnitudes ≤ (2L+1)M. Plausible.
+  - Filling-length correspondence σ_μ = Θ(1 + FL_G(w)), stated for the *four-data-row* architecture. That's the one
+    our verified SC2 uses, so it's potentially formalizable.
+- **18-vertex family:** time 16mn with space Θ(log(m+n)).
+- **Clean corollary of plain undecidability** (correct, cheap): bounded-space (or bounded-length) reachability is
+  decidable by finite search. So for a fixed undecidable source, neither the needed mutation length nor the needed
+  peak arrow weight is bounded by any computable function of the target size.
+  - **Easy formal target:** from `klrSource_undecidable` (or `collatz…`/`std_halts_iff…`), prove that no computable
+    f bounds the mutation distance to `klrSource` in terms of target size.

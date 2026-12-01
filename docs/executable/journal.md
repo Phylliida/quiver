@@ -174,3 +174,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: KLR milestone B reported (Explicit/ Code, Support, Rules, Seed, Datum; klrRels, klrSource : Mat 244; long relator ~5e21 letters). Verifying.
 - 2026-11-30: KLR B VERIFIED (Datum builds; AxiomsB std axioms; computable defs). Committed. Next: launch queued strict-positive undecidability formalization (reuse SC/KLR agent) + small-cancellation blueprint (reuse Collatz agent).
 - 2026-11-30: launched (reused agents) strict-positive undecidability formalization [SC/KLR agent] and small-cancellation blueprint [Collatz agent]. Queue empty after these.
+- 2026-11-30: user: most recent updates in logs; checking.
+- 2026-11-30: reviewed ig3 7207–8383 (passive controllers additive; RACG embedding; fiber-product obstruction ⇒ undecidability needs invisible kernel; connected 5t+1) and Collatz 4223–5718 (Θ(S) at 206 + universal complexity-preserving quiver — conditional; mutation space complexity; filling length ↔ space for four-row architecture; corollary: mutation distance/peak weight from an undecidable source not computably bounded — cheap formal target).

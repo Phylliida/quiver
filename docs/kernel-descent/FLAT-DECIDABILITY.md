@@ -180,3 +180,17 @@ Numerics: `register5_check.py`, all pass.
     non-virtually-abelian subgroups are free.
 - None of this changes the undecidability bounds; the prover lists "synchronization" (enforcing an undecidable
   subgroup) as still open.
+
+## Synchronization obstructions (`improved-gadget-3.txt` lines 7207–8383), review 2026-11-30 (paper-level)
+- **Passive controllers.** Registers can only write *additive* records (in Alt_C(ℤ)) into a non-mutated controller
+  block, so a passive plane can't enforce nonabelian constraints.
+- **Coxeter embedding.** Record each mutation as (index, its row mod sign). This embeds the strict restoring group in
+  a right-angled Coxeter group, and the reachable words form a convex subgraph. That's consistent with
+  Haglund–Wise-type specialness of the labelled cube complex.
+- **Abelian coupling decomposition.** After a basepoint change, the group is {(g_j) ∈ ∏ G_j : Σ Δ_j(g_j) = 0}, with the
+  G_j on disjoint supports.
+- **Fiber-product obstruction.** A fiber product M = {(a,b) : π(a) = π(b)} with E = F₂/N nonabelian cannot be the
+  *entire* labelled restoring group of any all-even strict matrix, at any rank.
+  - Undecidability therefore has to come from a *non-faithful* action on data rows: an invisible kernel. That is what
+    Tang's construction and the Target-A construction do, so it's consistent.
+- **Connected minimum.** n_min^connected(F₂^t) = 5t + 1 for t ≥ 2.
