@@ -33,3 +33,51 @@
   invariant, singular disc diagrams, minimal-area reduction), §3 Mathlib inventory, §4 Lemma W + checker + lengths +
   entry sizes, §5 milestones (11–21k lines; gate = free-group Greendlinger), §6 experiment, §7 references.
 - docs/small-cancellation/window_experiment.py (python3 -I, ~2 s). README stub: pointer appended.
+
+## 2026-11-30 — implementation started (coordinator GO; gate tolerance 3×)
+- Lakefile: lean_lib globs `.andSubmodules QuiverMutation` ⇒ `QuiverMutation/SmallCancel/*` is picked up; no stanza needed.
+- Plan M0 `SmallCancel/Words.lean`: Syl G := Σ i, G i; Reduced; invW; SemiRed b c r; IsPiece; C6 (C'(1/6));
+  symmClosure (rotations of r^{±1} + split words (y⁻¹x)·rest·y); prodW; normal-closure equality.
+- Plan M1 `SmallCancel/Window.lean` (Lemma W for factors C₂,C₂,C₂,K over Option (Fin 3)) and
+  `SmallCancel/Certificate.lean` (explicit h-words, windows Nodup by `decide +kernel` on Nat encodings).
+- Step: generate certificate words (Collatz W=6 n=66 L=10; KLR W=4 n=54 L=8) with the greedy script.
+- Certificate words generated (greedy seeds 1 / 2): Collatz W=6 n=66 L=10 (6·11=66<67), KLR W=4 n=54 L=8
+  (6·9=54<55); both pass pure + wildcard window checks in Python. Choice recorded: shorter words.
+- Writing SmallCancel/Words.lean (M0).
+- build SmallCancel.Words
+- fix Words round 1
+- M0 Words.lean builds. Writing SmallCancel/Window.lean (Lemma W)
+- build SmallCancel.Window
+- fix eq_of_head
+- Window.lean (Lemma W) builds (200 lines). Writing SmallCancel/Certificate.lean
+- build SmallCancel.Certificate (decide +kernel timing)
+- maxRecDepth for decide +kernel; rebuild
+- try maxRecDepth 1e6 for Collatz windows
+- recursion depth problem for 804-window Nodup; restructure Lemma W with injectivity hypothesis + pairwise (k1,k2) window lists
+- debug recursion depth: scratch-SC2/T1.lean single-pair tests
+- single-pair decide OK (~8s each); ∀-over-Fin6² fails (depth). Use k1 ≤ k2 + fin_cases (21/10 decides)
+- decide +kernel for length/reduced; maxHeartbeats 0 for window theorems
+- Certificate builds (~3 min). Axiom check
+
+## 2026-11-30 — M0 + M1 DONE (report to coordinator)
+Files (new, `lean/QuiverMutation/SmallCancel/`), all build with targeted `lake build`, standard axioms only
+(`scratch-SC2/Axioms1.lean`), no sorry/axiom/native_decide:
+- `Words.lean` (145 lines, M0): `Syl G := Σ i, G i`, `Reduced`, `CycReduced`, `invW`, `SemiRed b c r`, `IsPiece`,
+  `C6` (C′(1/6), syllable length), `SymmOf`, `symmClosure` (rotations of r^{±1} + split words), `prodW` into
+  `Monoid.CoprodI G`, `normalClosure_prodW_symmClosure`, `SemiRed.getElem?_eq`, `SemiRed.length_le`.
+- `Window.lean` (243 lines, M1): factors `Fac K` over `Option (Fin 3)` (C₂ ×3, K), `tS`, `kS`, `relW`, `strW`, `win`,
+  `winList`/`winList2`; **Lemma W**: `C6_of_windowInj` (core), `C6_of_windows`, `C6_of_windows2` (pairwise form).
+  Proof gives pieces ≤ L+1 exactly as in BLUEPRINT §4.1; no hypothesis on the g's needed for C6.
+- `Certificate.lean` (128 lines, M1): `hCollatz` (6 words, n=66, L=10), `hKLR` (4 words, n=54, L=8),
+  `*_length`, `*_reduced` (decide +kernel), `*_windows` (21 / 10 pair checks by decide +kernel on base-5 encodings,
+  `encW_injective`; ~3 min build), **`collatz_C6`, `klr_C6`** (any K, any g).
+- Lessons: plain `decide` hits maxRecDepth on 66-letter literal lists (use `decide +kernel`); a single kernel decide
+  over all 804 windows / over ∀ k₁ k₂ hits maxRecDepth; per-pair goals via fin_cases work (needs maxHeartbeats 0).
+- Line count M0+M1: 516 (blueprint estimate 1,500–2,800).
+- Deferred from M0 to later: Tietze iso `J/⟨⟨r_j(h)⟩⟩ ≅ (J*K)/⟨⟨h_g g⁻¹⟩⟩` (M5), reducedness of symmClosure elements
+  (needed by the diagram layer), connection of `Syl (Fac K)` words to `Monoid.CoprodI (Fac K)` (prodW exists).
+
+### Handoff / next: the gate (M2–M4 for free groups)
+- Design to start M2: `structure CMap` (darts Fintype, `ι` involutive fixed-point-free, `σ` perm, outer face),
+  vertices = σ-orbits, faces = (σ ∘ ι)-orbits, Euler `V − E + F = 2` as invariant; singular disc diagrams;
+  operations with Euler lemmas. See BLUEPRINT §2.3–2.4, §5.
