@@ -267,6 +267,10 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Blueprint (A4) line numbers updated after removal. Rebuilding root module + check_axioms 5 again.
 - Blueprint (A4) build line added. Checking git diffs of shared files before committing.
 - Journal reorganized: A_Rows lines moved out of the A_Cache section (they had been appended after its heading).
+- Staging only my lines: A_Cache agent has appended to QuiverMutation.lean / Axioms5.lean too; building staged blobs from HEAD + my lines.
+- Staged: 4 new Lean files, blueprint (A4), my 4 import lines, my 24 axiom lines, my journal section only. Committing.
+- DONE: committed fa511fdb (4 new files, blueprint (A4), my import/axiom lines and this section only; A_Cache lines left
+  unstaged). mutationAcyclic_in_P_N3_sharp: 9407e16 Z^55; mutationAcyclic_in_P_N3: Z^81. Stopping.
 
 
 ## A_Cache agent (2026-12-01)
@@ -292,3 +296,4 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - check_axioms 5 OK (429/429). Writing blueprint section (A5).
 - Blueprint section (A5) written. Next: commit my files only.
 - Journal: moved two A_Rows lines (appended after my heading) back into the A_Rows section. Committing my files: A_Cache.lean, A_CacheCost.lean, 2 import lines, 48 axiom lines, blueprint (A5), this section (staged blob = HEAD + my section; A_Rows' 3 uncommitted journal lines left unstaged).
+- DONE: committed f2c3e1cd (A_Cache.lean 581 lines, A_CacheCost.lean 379 lines, imports, 48 axiom lines, blueprint (A5), this section). Stopping phase 1; phase 2 waits for the coordinator.
