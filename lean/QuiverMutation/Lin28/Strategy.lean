@@ -491,4 +491,316 @@ lemma clean_obtuse (Γ : St B φ) {b : ℤ} (hc : Clean hmin Γ b) {j k : Fin n}
 
 end Facts
 
+/-! ### Progress, termination, and the end state -/
+
+section Term
+
+variable {B : Mat n} {φ : Fin n → ℝ} {w0 : Mat n} {hmin : ℝ} (hs : Setting B φ w0 hmin)
+include hs
+
+/-- Some position strictly drops at every step. -/
+lemma step_ht_lt {c c' : Cfg B φ} (h : LStep hmin c c') : ∃ k, ev φ (c'.st.1 k) < ev φ (c.st.1 k) := by
+  rcases step_shape hs h with ⟨y, σ, -, -, hf⟩ | ⟨i, j, hmv⟩
+  · exact ⟨y, fire_ht_lt hf⟩
+  · by_contra hc; push Not at hc
+    have heq : ∀ k, bin hmin c'.st k = bin hmin c.st k := fun k => by
+      have := le_antisymm (move_ht_le hs hmv k) (hc k)
+      unfold bin; rw [this]
+    have := move_binsum_lt hs hmv
+    unfold binsum at this
+    simp only [heq] at this
+    exact lt_irrefl _ this
+
+open Classical in
+/-- **Progress**: if two positions pair positively, the strategy can make a step. -/
+theorem progress (c : Cfg B φ) (hpos : ∃ i j, i ≠ j ∧ 0 < pr c.st i j) : ∃ c', LStep hmin c c' := by
+  have hS := isCartanLike_cartan hs.skew
+  set Γ := c.st with hΓ
+  set P := univ.filter fun k => Bad hmin Γ k ∨ WBad hmin Γ k with hPdef
+  have hne : P.Nonempty := by
+    obtain ⟨i, j, hij, hp⟩ := hpos
+    rcases lt_trichotomy (bin hmin Γ j) (bin hmin Γ i) with h | h | h
+    · exact ⟨i, by simp only [hPdef, mem_filter, mem_univ, true_and]; exact Or.inl ⟨j, h, hp⟩⟩
+    · exact ⟨i, by simp only [hPdef, mem_filter, mem_univ, true_and]; exact Or.inr ⟨j, Ne.symm hij, h, hp⟩⟩
+    · exact ⟨j, by
+        simp only [hPdef, mem_filter, mem_univ, true_and]
+        exact Or.inl ⟨i, h, by rw [pr_comm hs]; exact hp⟩⟩
+  set b := (P.image (bin hmin Γ)).min' (hne.image _) with hbdef
+  have hclean : Clean hmin Γ b := by
+    intro k hk
+    by_contra hcon
+    have hkP : k ∈ P := by
+      simp only [hPdef, mem_filter, mem_univ, true_and]; tauto
+    have := min'_le (P.image (bin hmin Γ)) (bin hmin Γ k) (mem_image_of_mem _ hkP)
+    rw [← hbdef] at this; omega
+  obtain ⟨k0, hk0P, hk0b⟩ : ∃ k ∈ P, bin hmin Γ k = b := by
+    have := min'_mem (P.image (bin hmin Γ)) (hne.image _)
+    rw [← hbdef, mem_image] at this; exact this
+  by_cases hbad : ∃ k, bin hmin Γ k = b ∧ Bad hmin Γ k
+  · set Q := univ.filter fun k => bin hmin Γ k = b ∧ Bad hmin Γ k with hQdef
+    have hQ : Q.Nonempty := by
+      obtain ⟨k, hk⟩ := hbad; exact ⟨k, by simp only [hQdef, mem_filter, mem_univ, true_and]; exact hk⟩
+    set y := Q.min' hQ with hydef
+    have hy : bin hmin Γ y = b ∧ Bad hmin Γ y := by
+      have := min'_mem Q hQ; rw [← hydef] at this
+      simpa only [hQdef, mem_filter, mem_univ, true_and] using this
+    have hfr : FoldRoot hmin Γ y := by
+      refine ⟨hy.2, hy.1 ▸ hclean, fun k hk hbk => ?_⟩
+      exact min'_le Q k (by simp only [hQdef, mem_filter, mem_univ, true_and]; exact ⟨hk.trans hy.1, hbk⟩)
+    by_cases hbl : ∃ σ, Blocked hmin Γ y σ
+    · obtain ⟨σ, hσ⟩ := hbl
+      obtain ⟨hσb, hσp, hσh⟩ := hσ
+      have hσy : σ ≠ y := fun h => by rw [h] at hσb; exact lt_irrefl _ hσb
+      have hlt : ev φ (Γ.1 σ) < ev φ (Γ.1 y) := bin_lt_ht hs Γ hσb
+      have hpp : PosPair B φ Γ.1 σ y := ⟨hσy, by rw [← pr, pr_comm hs]; exact hσp, hlt⟩
+      have hth : IsThick B φ (Γ.1 σ) (Γ.1 y) := by
+        by_contra hnt
+        have := f3 hs.skew hs.gen hs.w hs.pos (Γ.2.pos σ) (Γ.2.pos y) (ne_of_unimod Γ.2.unimod hσy) hσp hlt hnt
+        unfold pr at hσh
+        linarith [ev_pos Γ y]
+      exact ⟨⟨⟨moveV Γ σ y, macro_valid hs.skew hs.gen Γ.2 hpp hth⟩, none, ∅⟩,
+        LStep.blocked hfr ⟨hσb, hσp, hσh⟩ hth rfl rfl rfl⟩
+    · push Not at hbl
+      by_cases hmac : c.cur = some y ∧ ∃ τ ∈ c.I, bin hmin Γ τ < bin hmin Γ y ∧ 0 < pr Γ y τ
+      · obtain ⟨hcur, τ, hτI, hτb, hτp⟩ := hmac
+        have hτy : τ ≠ y := fun h => by rw [h] at hτb; exact lt_irrefl _ hτb
+        have hall : (pr Γ y τ : ℝ) * ev φ (Γ.1 τ) < ev φ (Γ.1 y) := by
+          by_contra hcon; push Not at hcon; exact hbl τ ⟨hτb, hτp, hcon⟩
+        let Γ' : St B φ := ⟨fireV Γ y τ, fire_valid hs.skew hs.gen Γ.2 hτy hτp hall⟩
+        exact ⟨⟨Γ', (macNext hmin Γ Γ' c.I y).1, (macNext hmin Γ Γ' c.I y).2⟩,
+          LStep.macroFire hfr hbl hcur hτI hτb hτp rfl rfl⟩
+      · set R := univ.filter fun τ => bin hmin Γ τ < bin hmin Γ y ∧ 0 < pr Γ y τ with hRdef
+        have hR : R.Nonempty := by
+          obtain ⟨j, hj1, hj2⟩ := hy.2
+          exact ⟨j, by simp only [hRdef, mem_filter, mem_univ, true_and]; exact ⟨hj1, hj2⟩⟩
+        set σ := R.min' hR with hσdef
+        have hσ : bin hmin Γ σ < bin hmin Γ y ∧ 0 < pr Γ y σ := by
+          have := min'_mem R hR; rw [← hσdef] at this
+          simpa only [hRdef, mem_filter, mem_univ, true_and] using this
+        have hσmin : ∀ τ, bin hmin Γ τ < bin hmin Γ y → 0 < pr Γ y τ → σ ≤ τ := fun τ h1 h2 =>
+          min'_le R τ (by simp only [hRdef, mem_filter, mem_univ, true_and]; exact ⟨h1, h2⟩)
+        have hσy : σ ≠ y := fun h => by rw [h] at hσ; exact lt_irrefl _ hσ.1
+        have hall : (pr Γ y σ : ℝ) * ev φ (Γ.1 σ) < ev φ (Γ.1 y) := by
+          by_contra hcon; push Not at hcon; exact hbl σ ⟨hσ.1, hσ.2, hcon⟩
+        let Γ' : St B φ := ⟨fireV Γ y σ, fire_valid hs.skew hs.gen Γ.2 hσy hσ.2 hall⟩
+        exact ⟨⟨Γ', (selNext hmin Γ Γ' c.cur c.I y σ).1, (selNext hmin Γ Γ' c.cur c.I y σ).2⟩,
+          LStep.select hfr hbl hmac hσ.1 hσ.2 hσmin rfl rfl⟩
+  · push Not at hbad
+    have hk0w : WBad hmin Γ k0 := by
+      have := (mem_filter.1 hk0P).2
+      rcases this with h | h
+      · exact absurd h (hbad k0 hk0b)
+      · exact h
+    obtain ⟨j, hjk, hbj, hp⟩ := hk0w
+    have hnoBad : ∀ k, bin hmin Γ k = bin hmin Γ j → ¬ Bad hmin Γ k := fun k hk =>
+      hbad k (hk.trans (hbj.trans hk0b))
+    have hcl : Clean hmin Γ (bin hmin Γ j) := by rw [hbj, hk0b]; exact hclean
+    have hne' : ev φ (Γ.1 k0) ≠ ev φ (Γ.1 j) := by
+      refine heights_ne hs.skew hs.w hs.pos hs.gen (Γ.2.pos k0) (Γ.2.pos j)
+        (ne_of_unimod Γ.2.unimod (Ne.symm hjk)) ?_
+      rw [bil_comm hS]; exact hp
+    -- thickness of a within-bin pair
+    have hthick : ∀ i j', bin hmin Γ i = bin hmin Γ j' → i ≠ j' → 0 < pr Γ i j' →
+        ev φ (Γ.1 i) < ev φ (Γ.1 j') → IsThick B φ (Γ.1 i) (Γ.1 j') := by
+      intro i j' hb hij' hp' hlt'
+      by_contra hnt
+      have hp'' : 0 < bil (cartan B) (Γ.1 j') (Γ.1 i) := by rw [bil_comm hS]; exact hp'
+      have := f3 hs.skew hs.gen hs.w hs.pos (Γ.2.pos i) (Γ.2.pos j') (ne_of_unimod Γ.2.unimod hij') hp''
+        hlt' hnt
+      have hhalf := bin_ge_half hs Γ (show bin hmin Γ j' ≤ bin hmin Γ i from hb.symm.le)
+      have h1 : (1 : ℝ) ≤ bil (cartan B) (Γ.1 j') (Γ.1 i) := by exact_mod_cast hp''
+      nlinarith [ev_pos Γ i]
+    rcases lt_or_gt_of_ne hne' with hlt | hgt
+    · have hpp : PosPair B φ Γ.1 k0 j := ⟨Ne.symm hjk, hp, hlt⟩
+      have hth := hthick k0 j hbj.symm (Ne.symm hjk) hp hlt
+      exact ⟨⟨⟨moveV Γ k0 j, macro_valid hs.skew hs.gen Γ.2 hpp hth⟩, none, ∅⟩,
+        LStep.within hcl hnoBad (Ne.symm hjk) hbj.symm hp hlt hth rfl rfl rfl⟩
+    · have hp2 : 0 < pr Γ j k0 := by rw [pr_comm hs]; exact hp
+      have hpp : PosPair B φ Γ.1 j k0 := ⟨hjk, hp2, hgt⟩
+      have hth := hthick j k0 hbj hjk hp2 hgt
+      have hcl' : Clean hmin Γ (bin hmin Γ k0) := by rw [hk0b]; exact hclean
+      have hnoBad' : ∀ k, bin hmin Γ k = bin hmin Γ k0 → ¬ Bad hmin Γ k := fun k hk => hbad k (hk.trans hk0b)
+      exact ⟨⟨⟨moveV Γ j k0, macro_valid hs.skew hs.gen Γ.2 hpp hth⟩, none, ∅⟩,
+        LStep.within hcl' hnoBad' hjk hbj hp2 hgt hth rfl rfl rfl⟩
+
+/-- **A halted configuration is at `Π_φ`.** -/
+theorem halt_pi (c : Cfg B φ) (hstop : ∀ c', ¬ LStep hmin c c') :
+    ∃ π : Equiv.Perm (Fin n), ∀ i, c.st.1 i = w0 *ᵥ simple (π i) := by
+  have hobt : ∀ i j, i ≠ j → bil (cartan B) (c.st.1 i) (c.st.1 j) ≤ 0 := by
+    intro i j hij
+    by_contra hc; push Not at hc
+    obtain ⟨c', hc'⟩ := progress hs c ⟨i, j, hij, hc⟩
+    exact hstop c' hc'
+  exact dyer_simple_system hs.skew hs.w c.st.1 (fun i => (c.st.2.pos i).1) (fun i => hs.pos ▸ c.st.2.pos i)
+    hobt c.st.2.gen c.st.2.unimod
+
+omit hs in
+/-- A run of `T` steps. -/
+def Run (hmin : ℝ) (g : ℕ → Cfg B φ) (T : ℕ) : Prop := ∀ t < T, LStep hmin (g t) (g (t + 1))
+
+/-- **Termination**: from every configuration there is a run to a halted configuration. -/
+theorem exists_halt (H0 : ℝ) :
+    ∀ (m : ℕ) (c : Cfg B φ), (∀ k, ev φ (c.st.1 k) ≤ H0) →
+      meas H0 (finite_low hs.w hs.pos H0) c.st = m →
+      ∃ (T : ℕ) (g : ℕ → Cfg B φ), g 0 = c ∧ Run hmin g T ∧ ∀ c', ¬ LStep hmin (g T) c' := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+  intro c hH hm
+  by_cases hex : ∃ c', LStep hmin c c'
+  · obtain ⟨c', hc'⟩ := hex
+    have hH' : ∀ k, ev φ (c'.st.1 k) ≤ H0 := fun k => (step_ht_le hs hc' k).trans (hH k)
+    obtain ⟨k, hk⟩ := step_ht_lt hs hc'
+    have hlt := meas_lt H0 (finite_low hs.w hs.pos H0) (step_ht_le hs hc') hH hk
+    obtain ⟨T, g, hg0, hrun, hstop⟩ := ih _ (hm ▸ hlt) c' hH' rfl
+    refine ⟨T + 1, fun t => Nat.casesOn t c g, rfl, fun t ht => ?_, hstop⟩
+    cases t with
+    | zero => simpa [hg0] using hc'
+    | succ t => exact hrun t (by omega)
+  · push Not at hex
+    exact ⟨0, fun _ => c, rfl, fun t ht => absurd ht (Nat.not_lt_zero _), hex⟩
+
+end Term
+
+/-! ### Runs: monotonicity, calm steps, frozen lower bins -/
+
+section Runs
+
+variable {B : Mat n} {φ : Fin n → ℝ} {w0 : Mat n} {hmin : ℝ}
+
+/-- A step is *calm* if no bin changes (it lies inside an epoch). -/
+def Calm (hmin : ℝ) (g : ℕ → Cfg B φ) (t : ℕ) : Prop := ∀ k, bin hmin (g (t + 1)).st k = bin hmin (g t).st k
+
+/-- **Separated sets are small**: if any two elements of `A` are separated by an element of `C`, then
+`|A| ≤ |C ∩ [0, max A)| + 1`. -/
+lemma sep_card (A C : Finset ℕ) (hsep : ∀ a ∈ A, ∀ a' ∈ A, a < a' → ∃ c ∈ C, a ≤ c ∧ c < a')
+    (hA : A.Nonempty) : A.card ≤ (C.filter (· < A.max' hA)).card + 1 := by
+  induction A using Finset.strongInduction with
+  | H A ih =>
+  set m := A.max' hA with hm
+  by_cases h1 : (A.erase m).Nonempty
+  · have hsub : A.erase m ⊂ A := erase_ssubset (max'_mem A hA)
+    set a2 := (A.erase m).max' h1 with ha2
+    have ha2A : a2 ∈ A := mem_of_mem_erase (max'_mem _ h1)
+    have ha2m : a2 < m := by
+      have hne : a2 ≠ m := ne_of_mem_erase (max'_mem _ h1)
+      exact lt_of_le_of_ne (le_max' A a2 ha2A) hne
+    have hih := ih (A.erase m) hsub (fun a ha a' ha' h => hsep a (mem_of_mem_erase ha) a'
+      (mem_of_mem_erase ha') h) h1
+    rw [← ha2] at hih
+    obtain ⟨c, hcC, hc1, hc2⟩ := hsep a2 ha2A m (max'_mem A hA) ha2m
+    have hcard : (C.filter (· < a2)).card + 1 ≤ (C.filter (· < m)).card := by
+      have hss : insert c (C.filter (· < a2)) ⊆ C.filter (· < m) := by
+        intro x hx
+        rcases mem_insert.1 hx with rfl | hx
+        · exact mem_filter.2 ⟨hcC, hc2⟩
+        · exact mem_filter.2 ⟨(mem_filter.1 hx).1, (mem_filter.1 hx).2.trans ha2m⟩
+      have hnot : c ∉ C.filter (· < a2) := fun h => by have := (mem_filter.1 h).2; omega
+      have := card_le_card hss
+      rw [card_insert_of_notMem hnot] at this
+      exact this
+    have hA' : A.card = (A.erase m).card + 1 := (card_erase_add_one (max'_mem A hA)).symm
+    rw [hA']
+    show (A.erase m).card + 1 ≤ (C.filter (· < m)).card + 1
+    omega
+  · have : A.card = 1 := by
+      rw [not_nonempty_iff_eq_empty] at h1
+      have := card_erase_add_one (max'_mem A hA)
+      rw [h1, card_empty] at this; omega
+    omega
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+lemma run_ht_anti {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {t t' : ℕ} (htt : t ≤ t') (hT : t' ≤ T)
+    (k : Fin n) : ev φ ((g t').st.1 k) ≤ ev φ ((g t).st.1 k) := by
+  induction t', htt using Nat.le_induction with
+  | base => exact le_rfl
+  | succ s hs' ih => exact (step_ht_le hs (hrun s (by omega)) k).trans (ih (by omega))
+
+lemma run_bin_anti {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {t t' : ℕ} (htt : t ≤ t') (hT : t' ≤ T)
+    (k : Fin n) : bin hmin (g t').st k ≤ bin hmin (g t).st k :=
+  Int.floor_le_floor (lg_le_lg hs.hm (ev_pos _ k) (run_ht_anti hs hrun htt hT k))
+
+lemma move_not_calm {g : ℕ → Cfg B φ} {t : ℕ} {i j : Fin n} (hmv : MoveStep (g t) (g (t + 1)) i j) :
+    ¬ Calm hmin g t := by
+  intro hc
+  have hc' : ∀ k, bin hmin (g (t + 1)).st k = bin hmin (g t).st k := hc
+  have := move_binsum_lt hs hmv
+  unfold binsum at this
+  simp only [hc'] at this
+  exact lt_irrefl _ this
+
+lemma noncalm_binsum {g : ℕ → Cfg B φ} {t : ℕ} (h : LStep hmin (g t) (g (t + 1))) (hnc : ¬ Calm hmin g t) :
+    binsum hmin (g (t + 1)).st < binsum hmin (g t).st := by
+  unfold Calm at hnc; push Not at hnc
+  obtain ⟨k, hk⟩ := hnc
+  exact Finset.sum_lt_sum (fun j _ => step_bin_le hs h j) ⟨k, mem_univ _, lt_of_le_of_ne (step_bin_le hs h k) hk⟩
+
+open Classical in
+/-- **At most `binsum(0)` steps change a bin.** -/
+theorem noncalm_card {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) :
+    (((range T).filter fun t => ¬ Calm hmin g t).card : ℤ) ≤ binsum hmin (g 0).st - binsum hmin (g T).st := by
+  induction T with
+  | zero => simp
+  | succ T ih =>
+    have ih' := ih (fun t ht => hrun t (by omega))
+    rw [range_add_one, filter_insert]
+    have hle := step_binsum_le hs (hrun T (by omega))
+    split_ifs with hc
+    · linarith
+    · have hlt := noncalm_binsum hs (hrun T (by omega)) hc
+      have hnot : T ∉ (range T).filter fun t => ¬ Calm hmin g t := by simp
+      rw [card_insert_of_notMem hnot]; push_cast; linarith
+
+/-- **Frozen lower bins.** Inside an epoch (calm steps), once the bins below `b` are clean they stay clean,
+and their roots never change. -/
+theorem frozen {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {t₁ t₂ : ℕ} (h12 : t₁ ≤ t₂) (hT : t₂ ≤ T)
+    {b : ℤ} (hcl : Clean hmin (g t₁).st b) (hcalm : ∀ t, t₁ ≤ t → t < t₂ → Calm hmin g t) :
+    ∀ t, t₁ ≤ t → t ≤ t₂ → (∀ k, bin hmin (g t).st k = bin hmin (g t₁).st k) ∧
+      (∀ k, bin hmin (g t₁).st k < b → (g t).st.1 k = (g t₁).st.1 k) ∧ Clean hmin (g t).st b := by
+  intro t ht1 ht2
+  induction t, ht1 using Nat.le_induction with
+  | base => exact ⟨fun _ => rfl, fun _ _ => rfl, hcl⟩
+  | succ t ht ih =>
+    obtain ⟨hbin, hfix, hcl'⟩ := ih (by omega)
+    have hc := hcalm t ht (by omega)
+    have hstep := hrun t (by omega)
+    rcases step_shape hs hstep with ⟨y, σ, hfr, -, hf⟩ | ⟨i, j, hmv⟩
+    · have hyb : b ≤ bin hmin (g t).st y := by
+        by_contra hlt; push Not at hlt; exact (hcl' y hlt).1 hfr.1
+      have hunch : ∀ k, bin hmin (g t).st k < b → (g (t + 1)).st.1 k = (g t).st.1 k := by
+        intro k hk
+        have hky : k ≠ y := fun h => by rw [h] at hk; omega
+        rw [hf.2.2.2, fireV_of_ne _ hky]
+      refine ⟨fun k => (hc k).trans (hbin k), fun k hk => ?_, ?_⟩
+      · rw [hunch k (by rw [hbin k]; exact hk), hfix k hk]
+      · intro k hk
+        rw [hc k] at hk
+        have hk' := hunch k hk
+        constructor
+        · rintro ⟨j, hj1, hj2⟩
+          rw [hc j, hc k] at hj1
+          have hj' := hunch j (hj1.trans hk)
+          unfold pr at hj2; rw [hk', hj'] at hj2
+          exact (hcl' k hk).1 ⟨j, hj1, hj2⟩
+        · rintro ⟨j, hjk, hj1, hj2⟩
+          rw [hc j, hc k] at hj1
+          have hj' := hunch j (hj1 ▸ hk)
+          unfold pr at hj2; rw [hk', hj'] at hj2
+          exact (hcl' k hk).2 ⟨j, hjk, hj1, hj2⟩
+    · exact absurd hc (move_not_calm hs hmv)
+
+/-- The initial bin sum is at most `n·X`, `X = log₂(H₀/h_min)`. -/
+lemma binsum_le (Γ : St B φ) {H0 : ℝ} (hH : ∀ k, ev φ (Γ.1 k) ≤ H0) :
+    (binsum hmin Γ : ℝ) ≤ n * Real.logb 2 (H0 / hmin) := by
+  unfold binsum
+  push_cast
+  calc ∑ k, (bin hmin Γ k : ℝ) ≤ ∑ _k : Fin n, Real.logb 2 (H0 / hmin) := by
+        refine Finset.sum_le_sum fun k _ => ?_
+        exact (Int.floor_le _).trans (lg_le_lg hs.hm (ev_pos Γ k) (hH k))
+    _ = n * Real.logb 2 (H0 / hmin) := by simp
+
+end Runs
+
 end QuiverMutation.Lin28

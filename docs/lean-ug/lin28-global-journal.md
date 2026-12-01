@@ -43,3 +43,10 @@
 - Strategy.lean part 1 (defs, LStep, IsMacro, bin arithmetic) written; building.
 - Strategy part 1 builds. Writing part 2: Setting structure, FireStep/MoveStep, step_shape, heights, partner, bins, binsum decrease.
 - Strategy part 2 builds (step_shape, step_ht_le, step_partner, step_bin_le, move_binsum_lt, clean_obtuse). Committing. Next: part 3 = runs, calm steps, frozen lemma, progress/termination, Π_φ at halt.
+- Strategy part 3a builds (progress, halt_pi, exists_halt, Run). Writing 3b: run monotonicity, Calm, noncalm count, frozen lemma, separation counting lemma.
+- Strategy 3b builds (run_ht_anti, Calm, noncalm_card, frozen, sep_card, binsum_le). Committing.
+- Plan for the per-pair analysis: single time-indexed potential F(t) = FK(PK K v_t p_t) with v_t chosen from the
+  Gram matrix of the K-roots at t (constant inside an episode). Abstract lemma `pair_total` (Count.lean): all
+  resets of a pair in time order (a m < b m ≤ a(m+1)), break predicate brk (K changed between m and m+1);
+  peel off the first episode by strong induction; gives N ≤ 20(E + B) + 7200(21B + Σ_starts ρ + Σ inc).
+  Then `pair_final` with causal-chain telescoping over episode starts.
