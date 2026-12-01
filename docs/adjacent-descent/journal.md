@@ -1262,3 +1262,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Rewrote PROVER-PROMPT-XBOUND.md as comprehensive v2 (all proved facts §3.1–3.10: E2E procedure+step bound, Theorem N, frames/transport/two-test, slice chambers+rotation+section positivity, Perron facts, frames-mod-shift bound, bounded heights, good grid, current caps with BnC formula, CAP/trace/dominance/root count); v1 in old/.
 - A_Wild agent DONE (d2b13dc1): every_run_of_yes' with RunsValid (jhyp, inv, cone). Verifying.
 - VERIFIED A_Wild: every_run_of_yes' and entry_cap std axioms, no sorry. Waiting on A_Step (jumpC); then item 3 cost wiring.
+- A_Step agent DONE (c8de7ee6, c50dc9c0): jumpC, val_jumpC (needs JHyp, Inv, GDivOK), cost_jumpC_le. Verifying.
+- VERIFIED A_Step (val_jumpC, cost_jumpC_le, pdTest_iff std axioms). Spawned item-3 agents: A_Div af30c821 (GDivOK along runs) and A_Decide a48c31b1 (decidePolyN, runner with entry-cap check, correctness, cost exponent).
