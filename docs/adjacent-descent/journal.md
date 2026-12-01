@@ -1202,3 +1202,12 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED LocalDihedral (I1 dominance_height, I3 imaginary_direction): builds, no sorry, std axioms. Running: global agent aeb78d17, I2 agent a290e565.
 - I2 agent DONE (b6548c53): LocalPE.lean pe_bound, LocalWired.lean wired local lemmas. Verifying.
 - VERIFIED I2 (pe_bound, std axioms, closure strict 44). Updated blueprint status: local layer free of I1–I3.
+- USER: prover-logs/reduce-n-power.txt (response to NEXPONENT prompt?). Reading.
+- reduce-n-power.txt = claimed PROOF of Theorem N: 3·10^7 n^6 (X+1). Changes: batched witnessed folding (fire all
+  positive pivots J at once; fairness), phase cost 6n² (nested PSD; |Φ⁺| ≤ 4r² via ADE), strengthened causal chain
+  (log H/h_i(t₀) ≤ 1+2ΔL, no +n), groups (ℓ, anchor, failure event) instead of (ℓ,K) episodes, discounted
+  positionwise future-amplitude contraction, fairness-based certificate propagation (≤ 20n bad resets/segment).
+  Checking now.
+- HAND CHECK Theorem N proof: all lemmas OK (fairness; nested-PSD phase cost; causal chain strengthened; groups
+  disjoint ≤2 failure events/epoch/pair; discounted budget; certificate propagation 4C_d; geometric count). RN entry added.
+  Lean note: Lemma 2.1 needs ADE classification + root counts (else n^7).

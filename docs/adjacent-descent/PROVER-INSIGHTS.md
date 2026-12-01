@@ -1349,3 +1349,36 @@ folded over everything below it. The epoch restarts whenever a bin drops, so the
 * Lean formalization started 2026-11-30, in `lean/QuiverMutation/Lin28/`.
 * It improves ACCEL-R's n¹³X² (Lean) to linear in X.
 * X = log₂(H₀/h_min) includes the normalization, consistent with R33.
+
+## RN Theorem N: descent in 3·10⁷·n⁶·(X+1) macro-steps (prover-logs/reduce-n-power.txt; checked by hand 2026-11-30)
+
+**Answers PROVER-PROMPT-NEXPONENT.md completely.** The exponent of n drops from 17 to 6, and the bound stays linear
+in X.
+
+**Changes to the R28 strategy.**
+* *Batched witnessed folding.* Each round fires every currently positive pivot J. If I ∪ J is PSD, set I ← I ∪ J and
+  fold over I; otherwise reset with a pattern K ⊆ I ∪ J. This gives *fairness*: every node positive at the start of a
+  completed phase fires during it.
+* *Phase cost 6n²:* the PSD sets of a phase are nested, and |Φ⁺| ≤ 4r² in finite type. That count uses the ADE
+  classification (A: r(r+1)/2, D: r(r−1), E: ≤ 120). An affine component can never gain a neighbour in a PSD
+  enlargement, so it is never reactivated.
+
+**Changes to the proof.**
+* *Strengthened causal chain:* log₂(H/h_i(t₀)) ≤ 1 + 2ΔL, with no +n. Links with a taller partner are distinct
+  compressions, and each lowers L by more than 2.
+* *Groups* are indexed by (ℓ, anchor, failure event) instead of (ℓ, K) episodes. There are at most 2 failure events
+  per epoch per (ℓ, anchor), so g ≤ 3n³(X+1).
+* *Discounted position-wise budget:* U_K/Q_ℓ is nonincreasing, Q doubles at a sign reversal and is multiplied by the
+  height ratio at a compression, and U ≤ 9240·T_j with j the charge position of largest amplitude.
+* *Fairness-based certificate propagation (key):* depth-d certificates C_d = 4^d·M_G, propagated along pattern
+  edges, with at most 9 improvements per position. Hence at most 20n bad resets per segment. The patterns need not
+  repeat.
+* *Count:* ≤ 9241·(32 + log M_G + q_G) + 1 good resets per (group, charge position); 4·10⁶·n⁴·(X+1) resets in all;
+  times 6n² per phase.
+
+**Status.**
+* Every lemma was checked by hand, with no gap found.
+* Dependencies: (P), (F) (replaced by Lemma 2.2), PE(ii) (Lean `pe_bound`), (D) (`dominance_height`), §2.4
+  (`imaginary_direction`).
+* **Lean note:** Lemma 2.1 needs the ADE classification and root counts (E₈: 240 roots). The current library is
+  classification-free here. Without Lemma 2.1, the (F) bound gives n⁷.
