@@ -503,3 +503,36 @@ The escape lemma only needs weights ≥ 2; the minimum here is 12.
 - Encode an undecidable presentation by centralizations of involutive norm words, keeping a hard-group embedding.
   That would give 27 (with the two infrastructure helpers alone) or 31.
 - 35 remains the conditional bound, and everything still uses Ol'shanskii's CEP.
+
+## Norm-only presentations and the selector-free architecture (`improved-gadget-3.txt` lines 22952–23976), review 2026-12-01 (read in full)
+**Group theory** [paper; algebra checked by hand]. Write N(w) = θ(w)w, with θ inverting both generators.
+- *Norm comparison.* If θ(x) = x⁻¹, then N(q) = N(xqx⁻¹) = 1 is equivalent to θ(q) = q⁻¹ together with [q, x²] = 1.
+  So three norms per relator suffice. This is essentially Tang's centralization.
+- **(r + 3)-norm theorem.**
+  - Infrastructure: N(T⁴G), N(acd) and N(adc), with a = G, b = T²GT⁻², c = TGT⁻¹ and d = T⁻¹GT. These give
+    [T⁴, G] = 1 and [L, R] = 1 for L = ⟨a, b⟩ and R = ⟨cd, dc⟩.
+  - The involution η = Int(T)∘θ maps R into L.
+  - Hence a single norm N(qT) = 1 forces q to be central in R, for any q ∈ R.
+  - Reverse direction: choose H ⊆ R with Ol'shanskii's CEP in F(c,d) ⋊ ⟨exchange, inversion⟩, then use the auxiliary
+    quotient (F(a,b) × F(c,d)) ⋊ C₄.
+  - **[mine, by hand]:** N(T⁴G) ⇔ [T⁴, G] = 1; N(acd) ⇔ [a, cd] = 1; η(a, b, c, d) = (c⁻¹, d⁻¹, a⁻¹, b⁻¹); the
+    centralization step. All correct.
+- *Squares form.* The same groups can be presented as ⟨a, b, c | a² = b² = c² = 1, W_i² = 1⟩.
+- *Lower bound* [paper]: in an independent-symbol model, 3r norms are necessary. The infrastructure escapes this model.
+
+**Selector-free quiver** [paper + the prover's checks].
+- Normals I, T, G, the three infrastructure norms, and q_iT, with two data vertices: N = 4(r + 6) + 2 = **4r + 26**,
+  so **38** for Ren's group.
+- No selector, no selector graph, and no frozen-block corrections (the two antisymmetric data rows have zero
+  correction).
+- Soundness: self-freezing, pair extraction, and the two-row isotropic-plane batch argument. That last one is the
+  stage-3 argument still awaiting re-audit.
+- Prover's checks: 50- and 38-vertex samples, with batch-by-batch mutation tests.
+
+**Consequence for OUR verified pipeline (coordinator).**
+- Our Tang/SC2 layer (`TWP`) uses (2k+4)(r+1) normals, which is 6(r+1) for two generators. Theorem J uses 3(r+1).
+- The (r + 3)-norm theorem needs **r + 6** normals. In SC2 (4m + 4, with verified batch control) that gives
+  **4r + 28**: Collatz **56** (now 100), KLR **64** (now 124), Ren **40** (now 52).
+- Missing piece: replace the CEP choice of H ⊆ R = ⟨cd, dc⟩ by an explicit small-cancellation certificate.
+  F(c,d) ⋊ ⟨inversion⟩ ≅ C₂*C₂*C₂, exactly the setting of our window certificates, with the exchange symmetry σ as an
+  extra outer C₂ to handle, as θ was handled in Theorem J. **Candidate next target.**

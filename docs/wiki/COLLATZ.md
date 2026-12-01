@@ -110,6 +110,10 @@ Done in Lean:
   - **Further compression** (batch 16): subroutines, vector-output gates, mirror removal via a logarithmic
     correction rack, character packing, reachable-phase compression and Gram lifting. One push is now **2,824**
     vertices and 23k mutations, with a 317-vertex demo.
+  - **Batch 17:** independent block signs, merged anchors, shared arithmetic and control, rank-optimal markers,
+    and a rank-6 correction lattice. One push is now **1,598** vertices and 12k mutations, with both endpoints
+    instantiated. There is also a shared 12-rule machine (an eraser) on one 122-block arithmetic network, and an
+    explicit extraction-audit checklist.
 
 ## Not progress on Collatz itself
 

@@ -321,3 +321,31 @@ Controller compression for one guarded push, continued. Projected size went 36,2
 
 The demos shrink accordingly: 650 → 424 → 369 → 328 → 317 vertices, all replayed by the prover. The global
 unrestricted soundness theorem is still unaudited.
+
+## Seventeenth batch (`collatz quiver.txt` lines 17757–19542), coordinator review 2026-12-01 (read in full)
+Controller compression continued: 2,824 → 2,273 → 2,053 → 1,889 → 1,758 → **1,598** vertices per guarded push, and
+**11,988** mutations. All [paper + the prover's checks].
+- **Independent block signs.** R_ij·c_j = 0 removes the common-norm padding (271 coordinates), with a new anchor
+  formula. Repair coefficients drop from 297 to 122 bits.
+- **Merged anchors.** One coordinate serves as both the legality detector and the control anchor (via
+  V′ = V + t·c·f). The hub kernel is recovered by global charge balancing. Explicit 560 × 560 auxiliary-minor rank
+  certificate.
+- **Shared arithmetic and control.**
+  - The arithmetic quartet's free direction w = 𝟏 carries the control.
+  - Proper-subset protection reduces to an equal-sum partition test (52/53 blocks pass).
+  - Readouts shrink to 2 coordinates.
+  - Restricted lower bound: a uniform 1-way nonlinear route needs dimension ≥ 4.
+- **Marker compression by a rank theorem.** dim ker E ≥ 2m − rank R − rank C = 82, attained exactly (rank 638/720
+  certificate), so 81 coordinate markers plus 1 dense marker.
+- **Correction lattice.**
+  - Complete-instruction drift has rank 6 (out of 27 gate directions).
+  - Reachable stack lattice B⊗B, with a natural basis making the benchmark repair 8 mutations.
+  - Caveat (the prover's): repairing both orientations needs rank 13.
+- **Shared 12-rule machine** (a two-stack eraser).
+  - One arithmetic network (122 blocks instead of 652), 5,033 phase states.
+  - The prover ran 38 complete runs, all exact and reversible.
+  - The repair lattice has rank ≤ 37.
+- **Extraction audit checklist.** Stage A: frozen vertices excluded via the guard. Stage B: rank(E; M) = N forces pair
+  extraction. Stage C: scheduled instructions recovered.
+- Both 1,598-vertex endpoints were instantiated, with a 720/720 augmented rank certificate. The full certificate was
+  not replayed densely, and global soundness is still an unaudited paper argument.

@@ -283,3 +283,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: Digits.lean VERIFIED. Committing; reassigning diagram-free band parts (c-uses affine bound, |b_n|_H ternary, K-structure algebra) to distance agent.
 - 2026-12-01: band split sent: distance agent = c-uses affine bound + |b_n|_H ternary + K-structure algebra (§8a interface first); SC agent = diagrams/corridor lemma/excursion trees/assembly.
 - 2026-12-01: §8a interface written by distance agent (Britton/CUses/KStruct); relayed to SC agent. band_lower reduces to t,s-count 2Δ ≤ #(charged ∧ ¬c).
+- 2026-12-01: user: more logs. Checking sizes.
+- 2026-12-01: read ig3 22952–23976 (norm-only presentations r+3, selector-free 4r+26=38) + Collatz 17757–19542 (1,598 vertices, shared 12-rule machine, extraction checklist). Checking whether selector-free norm architecture maps onto our Tang SC2 layer (TWP).
+- 2026-12-01: recorded batches (norm-only/selector-free; Collatz 1,598) + key opportunity: CEP-free r+3 norm theorem -> verified 56/64/40 via our SC2 layer. Committing.
