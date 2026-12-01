@@ -315,3 +315,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: N2 reported done (normThm). Verifying.
 - 2026-12-01: N2 VERIFIED. Committing.
 - 2026-12-01: band agent done -> slot free. Updated REN-PORT-BRIEF (R5: Mat 40 via norm route). Launching Ren port agent.
+- 2026-12-01: launched Ren port agent. Drafting x0-isotropy (stage 3, 4m+2 -> Collatz 54) prover prompt; reading fRow + iso.py.
