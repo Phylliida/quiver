@@ -81,3 +81,27 @@ Files (new, `lean/QuiverMutation/SmallCancel/`), all build with targeted `lake b
 - Design to start M2: `structure CMap` (darts Fintype, `ι` involutive fixed-point-free, `σ` perm, outer face),
   vertices = σ-orbits, faces = (σ ∘ ι)-orbits, Euler `V − E + F = 2` as invariant; singular disc diagrams;
   operations with Euler lemmas. See BLUEPRINT §2.3–2.4, §5.
+
+## 2026-11-30 — gate started
+- KEY SIMPLIFICATION (to record in DESIGN-DIAGRAMS.md): SC-Embed needs only the WEAK statement "no reduced
+  C′(1/6) diagram over the free product has boundary length ≤ 1 and ≥ 1 face"; this follows from a GLOBAL Euler
+  count (V − A + F_in + 1 = 2, 2A ≥ 3V − 1, 2A ≥ 7F_in + b, b = 1 ⇒ A ≤ −17), no Greendlinger boundary-region
+  analysis. M4 shrinks to a few hundred lines; the weight moves entirely to maps + van Kampen + reduction.
+- Check Mathlib for swap/cycle-count lemmas (key for Euler bookkeeping of map operations).
+- DESIGN-DIAGRAMS.md written (weak statement via global Euler count; explicit-data model; revised gate estimate 2.9–5.3k). Writing SmallCancel/Euler.lean (counting lemma)
+- fix Euler hsplit
+
+## 2026-11-30 — gate part 1 done; HANDOFF (context nearly exhausted)
+- `SmallCancel/Euler.lean` (~120 lines): `deg`, `corners`, `sum_deg`, `sum_corners`, **`euler_count_false`**
+  (Euler V+F=E+2, all degrees ≥ 2, inner faces ≥ 7 corners ⇒ False). Standard axioms (scratch-SC2/Axioms2.lean).
+- `docs/small-cancellation/DESIGN-DIAGRAMS.md`: weak statement suffices (global Euler count, no Greendlinger boundary
+  analysis); explicit-data diagram model (edges, darts E×Bool, head, faces with cyclic boundary lists, labels,
+  Euler maintained as invariant); construction steps with (ΔV,ΔE,ΔF); van Kampen via lollipops + folding;
+  reduction via minimal face count (delete shared edge + fold the merged face shut); revised gate estimate
+  2.9–5.3k lines (old 6–8k).
+- NEXT (for the implementing agent): `SmallCancel/Diagram.lean` — the explicit structure with invariants
+  (each dart in exactly one face boundary, walks, labels λ(αd) = λ(d)⁻¹, face readings ∈ R up to rotation,
+  outer reading = boundary word, connected, V+F=E+2); then the construction steps of the table in §3 with
+  Δ-lemmas; then van Kampen (normal-closure induction in `Monoid.CoprodI`); then minimality ⇒ pieces + the
+  segment argument giving `corners ≥ 7`; then apply `euler_count_false`.
+- Gate line count so far: Euler.lean ~120 (of revised 2.9–5.3k).

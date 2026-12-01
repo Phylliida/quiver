@@ -192,3 +192,4 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: SMALL-CANCELLATION M0+M1 VERIFIED (build clean; collatz_C6, klr_C6, C6_of_windowInj, normalClosure_prodW_symmClosure std axioms). Committed. Agent → gate (free-group Greendlinger).
 - 2026-11-30: DISTANCE D1 (metric extraction) reported: Tang/MetricSC2.lean refl_len_of_mutateSeq (4ℓ ≤ d). Verifying.
 - 2026-11-30: DISTANCE D1 VERIFIED (build clean, 6 thms std axioms). Committed.
+- 2026-11-30: small-cancellation agent out of context before gate; found simplification (weak form via global Euler count, gate re-estimated 2.9–5.3k). Euler.lean verified (euler_count_false std axioms) + DESIGN-DIAGRAMS.md committed. Spawning FRESH agent for the gate (old one exhausted).
