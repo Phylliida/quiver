@@ -215,3 +215,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: wiki updated with latest batches (18/19/23-vertex selectors, controllers, ReLU gate, capacity generator, selector obstructions, linear-channel obstruction, programmable-selector open problem, stage-3 re-audit note); register23_check.py verified.
 - 2026-11-30: running selector-stabilizer BFS check (9-state claim) for the 23-vertex quiver.
 - 2026-11-30: selector stabilizer VERIFIED (8-state core, C2*C2*C2*Z; prover's 9 likely counts reject state).
+- 2026-11-30: SC GATE reported (letter_not_mem_normalClosure, Diagram/ 9 files 2912 lines). Verifying.
+- 2026-11-30: SC GATE VERIFIED (letter_not_mem_normalClosure, no_monogon, vanKampen std axioms; 2912 lines, low end of estimate). Committed. Agent → free products (est 1.5–2.5k) → M5 → M6.
