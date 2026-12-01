@@ -1313,3 +1313,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: start agents for (1) drop grid row loop, (2) cache root approximation. Gathering pointers for prompts.
 - Launching agents: A_Rows (drop row loop → Z^55) and A_Cache phase 1 (cached-root oracle + exactness + per-query cost).
 - Launched A_Rows (target mutationAcyclic_in_P_N3_sharp, Z^55, files E2E/A_Rows*) and A_Cache phase 1 (cached-root oracle, files E2E/A_Cache*; phase 2 via SendMessage after A_Rows). Both journal in docs/lean-ug/e2e-A-journal.md.
+- A_Rows DONE (fa511fdb): mutationAcyclic_in_P_N3_sharp K=9407e16 Z^55, k=81. Verifying build/axioms.
+- Verified A_Rows: axioms standard (own #print), decider computable (rowsC via SelC.sgnC). Updating RESULTS.md.
+- RESULTS.md headline update 3 (k=81/55).

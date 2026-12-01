@@ -17,6 +17,16 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 3 (2026-12-01): cost (n+s+3)⁸¹, or 9.41·10¹⁹·(n+s+3)⁵⁵, in Lean
+
+**`lean/QuiverMutation/E2E/A_RowsFinal.lean`, standard axioms only, strict closure 318 modules.** For every skew B:
+* `mutationAcyclic_in_P_N3`: `(decidePolyN3 B).val = true ↔ MutationAcyclic B` and cost ≤ (n+s+3)^81;
+* `mutationAcyclic_in_P_N3_sharp`: the same with cost ≤ 9407·10¹⁶·(n+s+3)^55.
+
+**Change from decidePolyN2:** the wild branch computes one pair of nonzero adjugate rows (2n² exact sign queries,
+cost ≤ 262156·Z²¹) and tries only the 4(2n+1) sign/grid-step choices, instead of all 4n²(2n+1). Completeness works for
+any nonzero rows (`wild_frame_rows`), and soundness is unchanged. Breakdown: run Z⁵³ × 8Z choices × n components.
+
 ## Headline update 2 (2026-11-30): cost (n+s+3)⁸³, or 1.06·10²⁰·(n+s+3)⁵⁷, in Lean
 
 **`lean/QuiverMutation/E2E/A_TwoFinal.lean`, standard axioms only, strict closure 315 modules.** For every skew B:
