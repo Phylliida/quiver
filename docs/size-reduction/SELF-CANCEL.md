@@ -300,4 +300,14 @@ Remaining for N = 4m + 2:
     ab(m₁) + ab(m₂) = 0 and ab(w) = 0 give m₂ = 1, provided Stab(e₁ᵀ) ∩ ρ(F) = ⟨α⟩ for `repF2`.
 - **(b) The two-row quiver instance:** adapt `InstanceSC2E` with R = Fin 2 data rows, distinct-prime gcds, and no
   frozen–frozen block.
+- **(b) The two-row quiver instance: DONE.**
+  - `Tang/Stage3/Freeze3.lean`: `gMutEquiv_self_iff3`, the gcd step via a unit entry instead of frozen partners.
+  - `Tang/Stage3/Instance3.lean`: **`refl2_iff_mutEquivSC3E`**. For admissible injective E, an identity normal and an
+    isometry L ≡ 1 (mod 4): some reflection product agrees with L on L₀ ⟺ the two **4m + 2**-vertex quivers are
+    mutation equivalent. The data rows are f(e₀₀) and f(e₀₀ + e₁₀), the scales are 2m² + 5 and 2m² + 7, and −L is
+    excluded mod 4.
+  - Axioms: `lean/scratch-S3/AxiomsS3c.lean`.
+- **The generic stage-3 layer is complete.** What remains is assembly per presentation: `normThm` +
+  `mem_NJ_iff_refl2` + `refl2_iff_mutEquivSC3E`, plus `bil`-isometry of Lam(W, 1) and the E-injectivity from N3.
+  This gives Collatz 54 and KLR 62.
 
