@@ -200,3 +200,23 @@ Numerics: `register5_check.py`, all pass.
 `klr_mutation_distance_not_computably_bounded`, `klr_mutation_weight_not_computably_bounded` (klrSource, 244);
 `strictSource_264_not_computably_bounded` (strict source, 264). Proof: bounded-length search is computable
 (`computablePred_within`); boxed paths shorten to length ≤ (2M+1)^(n²) by pigeonhole (`shorten`, `within_of_bounded`).
+
+## Invisible kernels and spectra (`improved-gadget-3.txt` lines 8384–9946), review 2026-11-30
+- **Verified numerically:**
+  - **Polygon-area invariant** (`polygon_check.py`, 5,639/5,639 random rank-2 instances, n = 3..7, arbitrary
+    rational kernel vectors). Realize P_ij = det(z_i, z_j); then Q_P(u) = Σu_i² − Σ_{i≺j (angular)} P_ij u_i u_j is
+    invariant under mutation with kernel transport. For n = 3 this is the Markov constant a² + b² + c² − abc.
+    (A first run showed failures; they came from a bug in the test, which drew non-kernel vectors. Fixed.)
+  - **12-vertex rank-4 quiver P₃ = [[0, A⊗D], [−Aᵀ⊗D, 0]]** (`rank4_spectral_check.py`), with A_ij = 4(i−j): corank 8,
+    P𝟏 = 0, strict budgets.
+    - T = (all left)(all right) restores P. Its characteristic polynomial on the pair-constant subspace is
+      (λ²−62λ+1)(λ⁴−124λ³+774λ²−124λ+1), exactly as claimed: 3 expanding eigenvalues at rank 4.
+    - The 24-mutation pair word w = (1,2,5,6,2,3,6,4,3,1,4,5) restores P, with characteristic polynomial
+      λ⁶−69766λ⁵−125283825λ⁴−268337940λ³−… exactly as claimed: two *negative* expanding eigenvalues.
+- **Paper-level, plausible:**
+  - **Invisible-kernel law:** a positive, cone-preserving lift of the irreducible fiber-product action needs a
+    faithful hidden part, giving 7 dimensions abstractly.
+  - Q_P is positive definite on a subspace of dimension ≥ r − 1, so a rank-2 restoring transport has at most one
+    expanding eigenvalue. Hence rank-2 supports (and two orthogonal ones at rank 4) can't realize the fiber-product
+    quotient.
+  - The family P_m (4m vertices, rank 4) has m expanding eigenvalues, so spectral complexity is not bounded by rank.

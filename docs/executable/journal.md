@@ -184,3 +184,5 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-11-30: Busy-Beaver corollary reported done. Verifying.
 - 2026-11-30: BUSY-BEAVER VERIFIED (build clean; 9 thms std axioms). Committed. Agents: small cancellation running; SC/KLR agent idle.
 - 2026-11-30: USER PRIORITY: Collatz mutation distance ≈ stopping time. Launched Phase 0 blueprint (SC/KLR agent): metric extraction with length tracking from SC2 soundness, group-level |b_n|_H=2δ+1 + affine-action lower bound, family choice (direct 5-gen ~388 vs TwoGen 196), upper-bound feasibility. Report before Phase 1.
+- 2026-11-30: user: additional progress in logs; checking.
+- 2026-11-30: reviewed ig3 8384–9946: polygon invariant verified (after fixing MY test bug: per-coordinate random coefficients), 12-vertex rank-4 multi-expanding and negative-expanding words verified exactly (char polys match). Collatz 5641–6713 read at outline level (one-row movable-basepoint architecture; space = free filling length; soundness still open per prover).

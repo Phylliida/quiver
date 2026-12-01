@@ -92,3 +92,14 @@
   peak arrow weight is bounded by any computable function of the target size.
   - **Easy formal target:** from `klrSource_undecidable` (or `collatz…`/`std_halts_iff…`), prove that no computable
     f bounds the mutation distance to `klrSource` in terms of target size.
+
+## Eighth batch (`collatz quiver.txt` lines 5641–6713), coordinator review 2026-11-30 (outline level)
+- **New "one-row / movable-basepoint" architecture.** It stores a single matrix instead of a 4-frame, and claims
+  mutation space = Θ(free filling length). The prover itself flags the soundness of the one-row architecture as open:
+  incomplete reflection blocks might leave the encoded subspace and return.
+- **Partial rigidity results:**
+  - an "escape lemma" (large symmetric weights L_ij push incomplete reflections far away);
+  - exact parametric rigidity with a formal parameter;
+  - a memory-protection theorem (bounded firing ⇒ bounded data displacement);
+  - an unconditional special case (at most one block uses both signed generators).
+- None of it is needed for our formal distance project, which uses the verified 4-row SC2 architecture.
