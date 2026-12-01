@@ -1264,3 +1264,4 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - VERIFIED A_Wild: every_run_of_yes' and entry_cap std axioms, no sorry. Waiting on A_Step (jumpC); then item 3 cost wiring.
 - A_Step agent DONE (c8de7ee6, c50dc9c0): jumpC, val_jumpC (needs JHyp, Inv, GDivOK), cost_jumpC_le. Verifying.
 - VERIFIED A_Step (val_jumpC, cost_jumpC_le, pdTest_iff std axioms). Spawned item-3 agents: A_Div af30c821 (GDivOK along runs) and A_Decide a48c31b1 (decidePolyN, runner with entry-cap check, correctness, cost exponent).
+- A_Div: RunsDiv (extends RunsValid with gdivok, E = n!·DW^n) + every_run_of_yes'' build; forwarded to A_Decide agent.
