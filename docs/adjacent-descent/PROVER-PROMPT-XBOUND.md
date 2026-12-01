@@ -57,8 +57,11 @@ with U_ab = −b_{σ(a)σ(b)} for a < b.
   StOk(U,ε) means: for a < b, U_ab ≤ 0 if ε_a = ε_b, and U_ab = 0 if (ε_a, ε_b) = (−1, +1).
 
 **The beacon grid.**
-* λ₊^{(r)} is row r of adj(ρI − c), and λ₋^{(r)} is row r of adj(ρ⁻¹I − c). Nonzero rows are left eigenvectors
+* Write adj(xI − c) = Σ_{d=0}^{n−1} A_d·x^d, with integer matrices A_d. Put λ₊^{(r)} = row r of adj(ρI − c) =
+  Σ_d A_d ρ^d, and λ₋^{(r)} = row r of ρ^{n−1}·adj(ρ⁻¹I − c) = Σ_d A_{n−1−d} ρ^d. Nonzero rows are left eigenvectors
   for ρ^{±1}.
+  * This is the **balanced normalization**: both are integer polynomials in ρ with the same coefficients, in reversed
+    order. The factor ρ^{n−1} is essential (§5).
 * For rows r₊, r₋, signs g, ε ∈ {±1}, and j ∈ {0, …, 2n}, put s_j = ρ^{j/(2n+1)} and
   ψ = g·(s_j·λ₊^{(r₊)} + ε·s_j⁻¹·λ₋^{(r₋)}).
 * These 4n²(2n+1) functionals form the *grid*.
@@ -96,6 +99,11 @@ the bound for that specific grid point.
   descent run from the start basis makes ≤ 3·10⁷·n⁵·(X̂+1) counted steps and every halted run certifies. Here X̂ is
   any number with X(U,ψ) ≤ X̂ that is used to set the bin reference h_min = Σ_a|ψ(e_a)|/(n·2^{X̂}).
 * With X̂ = log₂(n·BnC) ≤ 103(n+1)⁵(s+1) (§3.9), this gives N = O(n¹⁰·s).
+
+**Normalization note.** The proved procedure, and the caps of §3.9, use the unbalanced rows λ₋ = adj(ρ⁻¹I − c) rows.
+Correctness and the step bound in terms of X do not depend on the normalization. Using Theorem X means switching the
+procedure's grid to the balanced normalization of §1. Its λ± have the same integer coefficients, hence the same bit
+heights, and §3.8's good grid point exists for any normalization.
 
 **Consequence of Theorem X:** take X̂ = C·n·(s+1) + log₂ n. This is valid because
 max_a|ψ(e_a)|/2^X ≥ Σ_a|ψ(e_a)|/(n·2^{X̂}), and it gives N = O(n⁶·s).
@@ -233,7 +241,7 @@ logarithmic steps. Some j makes u_j *δ-good*: |log u_j − log t_{m,i}| ≥ δ 
 ## 4. Data [data]
 
 All data use exact or adaptive-precision arithmetic, at O⁺, with the grid point closest to s² = 2^{1/(n+1)}, the
-adjugate normalization, and J > 0. X was measured at the end of a descent reaching Π_ψ.
+balanced normalization of §1, and J > 0. X was measured at the end of a descent reaching Π_ψ.
 
 | family | runs | n | s range | max X/s | mean X/s |
 |---|---|---|---|---|---|
@@ -263,6 +271,12 @@ adjugate normalization, and J > 0. X was measured at the end of a descent reachi
 * **u near a wall.** As u → t_{m,i}, some γ ∈ Γ has φ_u(γ) → 0, so X → ∞. δ-goodness (§3.8) is essential.
 * **Long paths.** For path-like B⁰ with large multiplicities, the Perron entry ratios y^±_i/y^±_j can be exponential in
   n, so an n·s term may be genuine. This is why the target is C·n·(s+1).
+* **The unbalanced normalization fails.** With λ₋^{(r)} = row r of adj(ρ⁻¹I − c) (no factor ρ^{n−1}), Theorem X is
+  false. Take the complete upper-labelled acyclic quiver with all multiplicities 2, n ≥ 8, and the identity order,
+  which lies in O⁺. Then ρ > 2ⁿ, and with F the coordinate reversal, adj(ρ⁻¹I − c) = −ρ^{2−n}·F·adj(ρI − c)·F. So
+  ‖λ₋‖/‖λ₊‖ < ρ^{3−n}, which the multipliers s_j ∈ [1, ρ] cannot compensate. The root c^{−m}e_1 with m = ⌊(n−3)/2⌋ then
+  forces X ≥ m·log₂ρ − 2 ≈ n²/2, while s = 2. With the balanced normalization of §1, the same quiver has
+  ‖λ₋‖/‖λ₊‖ ≈ 3 and X ≈ 5.6 (n = 8) or 6.0 (n = 10).
 * **Perron ratios alone are too lossy.** Bounding X through y_max/y_min ≤ (1+ρ)^{n−1} (§3.11) gives O(n²·s), because
   log ρ can be Θ(n·s), while the data show X ≈ s even when ρ ≈ β^{n−1}. A proof must exploit cancellation between the
   start heights and the slice heights, not bound them separately through Perron-vector entries. The δ-good slice

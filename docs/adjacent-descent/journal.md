@@ -1293,3 +1293,9 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - ρ grows like β^(n-1) on complete DAGs (log ρ = Θ(n s)), so Perron-ratio route gives only O(n² s); but measured X on large-entry complete seeds: X/s ≈ 1.1–1.4, no n growth. Writing XBOUND v3 (v2 backed up).
 - XBOUND v3 written: §3.11 (polynomial global witness with proof; per-arrow Perron ratios + caution ρ ~ β^(n-1)),
   data row (complete large-entry seeds X/s ≈ 1.1) + spectral-radius note, barrier "Perron ratios alone too lossy".
+- USER: prover responded to XBOUND: docs/adjacent-descent/prover-response-xbound.md. Reading.
+- Prover: Theorem X FALSE for grid as stated: complete acyclic all-2 quiver (n≥8): A_- = -ρ^{2-n} F A_+ F (adjugate normalization mismatch) ⇒ X ≥ ⌊(n-3)/2⌋ log2 ρ - 2, ρ>2^n, s=2. Verifying numerically.
+- Engine check: ExactOrder normalization |lm|/|lp| ≈ 3, X ≈ 5.6/6.0 on prover's example (n=8,10). Lean grid adj(ρ^{-1}I − c) has ρ^{3-n} mismatch. Prompt §1 grid vs §4 data inconsistent (my error). Checking ExactOrder's Pm.
+- XBOUND v4: grid uses BALANCED λ₋ = row of ρ^{n-1} adj(ρ^{-1}I − c) (= ExactOrder's, which produced all data);
+  prover's counterexample added as barrier (unbalanced fails: X ≥ ⌊(n-3)/2⌋log2ρ − 2); normalization note in §3.1.
+  v3 backed up. NOTE: Lean E2E/decidePoly grid is the unbalanced one; caps BnC still cover it (X ≲ n² s ≤ n^5 s).
