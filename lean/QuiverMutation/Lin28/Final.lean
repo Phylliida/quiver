@@ -1389,6 +1389,22 @@ theorem macro_count {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) (h0 :
     nlinarith
   exact macro_bound hn hX hRs hE0le hE0nn hNm
 
+
+open Classical in
+/-- **The linear accelerated descent theorem** (prover log 28). In the descent setting (`B` skew, `φ` generic with
+positive system `P_φ = w₀Δ⁺`, `0 < h_min ≤ h` on `P_φ`), from every state `Γ₀` with heights `≤ H₀` the
+bin-ordered witnessed descent strategy runs to a halt; the halted state is `Π_φ` up to order; and the run makes
+at most `10¹³ n¹⁷ (X + 1)` macro-steps, `X = log₂(H₀/h_min)`. -/
+theorem lin28_main (hn : 1 ≤ n) (Γ₀ : St B φ) {H0 : ℝ} (hH0 : ∀ k, ev φ (Γ₀.1 k) ≤ H0) :
+    ∃ (T : ℕ) (g : ℕ → Cfg B φ), g 0 = ⟨Γ₀, none, ∅⟩ ∧ Run hmin g T ∧ (∀ c', ¬ LStep hmin (g T) c') ∧
+      (∃ π : Equiv.Perm (Fin n), ∀ i, (g T).st.1 i = w0 *ᵥ simple (π i)) ∧
+      ((((range T).filter fun t => IsMacro hmin (g t) (g (t + 1))).card : ℕ) : ℝ) ≤
+        10 ^ 13 * (n : ℝ) ^ 17 * (Real.logb 2 (H0 / hmin) + 1) := by
+  obtain ⟨T, g, hg0, hrun, hstop⟩ := exists_halt hs H0 _ ⟨Γ₀, none, ∅⟩ hH0 rfl
+  have h0 : (g 0).cur = none := by rw [hg0]
+  have hH0' : ∀ k, ev φ ((g 0).st.1 k) ≤ H0 := by rw [hg0]; exact hH0
+  exact ⟨T, g, hg0, hrun, hstop, halt_pi hs (g T) hstop, macro_count hs hrun h0 hH0' hn⟩
+
 end Global
 
 
