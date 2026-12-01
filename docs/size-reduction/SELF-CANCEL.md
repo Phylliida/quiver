@@ -285,3 +285,19 @@ m = 12: 0 failures.
 5. The two-row frame theorem: membership needs P = Stab(e₁ᵀ) ∩ φ(F) = ⟨α⟩ for `repF2`; it may come from Ren's
    `FreeGroupCentralizer` or ping-pong.
 6. The two-row quiver instance: self-freezing, distinct-prime gcds, no frozen–frozen block.
+
+**Lean progress (2026-12-01, coordinator):**
+- `Tang/Stage3/Iso.lean`: `x0_isotropy` / `x0_isotropy'`.
+- `Tang/Stage3/Frame2.lean`: **`frame2_iff`**. For an isometry L, the rows f(e₀₀), f(e₁₀) are carried to f(L e₀₀),
+  f(L e₁₀) iff some reflection product M agrees with L on L₀.
+
+Both use standard axioms only (`lean/scratch-S3/AxiomsS3.lean`).
+
+Remaining for N = 4m + 2:
+- **(a) Two-row membership** for the J/norm layer: M = L on L₀ ⇒ w ∈ N.
+  - Use `prod_mem_OmegaJ`; the case Lhat(m)·Smat is excluded by the families argument.
+  - For the case Lhat(m) = Lam(ρm₁, ρm₂): agreement on L₀ gives ρm₁ = ρw and ρm₂ ∈ Stab(e₁ᵀ). Then
+    ab(m₁) + ab(m₂) = 0 and ab(w) = 0 give m₂ = 1, provided Stab(e₁ᵀ) ∩ ρ(F) = ⟨α⟩ for `repF2`.
+- **(b) The two-row quiver instance:** adapt `InstanceSC2E` with R = Fin 2 data rows, distinct-prime gcds, and no
+  frozen–frozen block.
+

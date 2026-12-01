@@ -318,3 +318,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: launched Ren port agent. Drafting x0-isotropy (stage 3, 4m+2 -> Collatz 54) prover prompt; reading fRow + iso.py.
 - 2026-12-01: x0-isotropy: candidate PROOF: r_(j,e) changes bil(z,z) by x_(j,0)x_(j,1)/2; full syllable net 0; single syllable >0 by Vinberg/Tang positivity => bil>=0, =0 iff h in C. Verifying reduction (R') in journal-M + numerics.
 - 2026-12-01: x0-isotropy proof steps verified numerically (23.6k steps, 0 failures). Checking Lean positivity invariant (inv_stackG/inv_coreG) for reuse.
+- 2026-12-01: writing Tang/Stage3/Iso.lean (lifted action, increment identity, x0_isotropy generalizing full_of_symG).
+- 2026-12-01: Stage3/Iso.lean compiles (x0_isotropy). Next: generic 2-row frame theorem Stage3/Frame2.lean.
+- 2026-12-01: Stage3/Iso.lean + Frame2.lean VERIFIED (x0_isotropy, frame2_iff; std axioms). Committing. Remaining stage 3: 2-row membership (J-layer, parabolic stabilizer) + 2-row quiver instance.
