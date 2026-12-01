@@ -61,3 +61,4 @@
 - Final part 1 builds (pot_step: one-step potential bound, fully wired, no inputs). Committing.
 - Final part 2a: reset_pattern/pattAt/Charged/charged_props, krun_of_firings (KRun from a firing-only stretch with K fixed), phase_contract (Q2) via phase_reset_contraction_wired.
 - Final 2a builds (reset_pattern, pattAt, Charged, charged_props, krun_of_firings). Committing; next 2b: phase_contract, window_amp.
+- Final 2b builds: phase_contract (§3 contraction along the phase) and window_amp (§4 amplitude over 2R+1 phases). Committing. Next 2c: causal chain at episode starts, counts, pair_bound.

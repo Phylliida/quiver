@@ -457,4 +457,206 @@ theorem krun_of_firings {g : ℕ → Cfg B φ} {s e : ℕ} {ℓ : Fin n} {K : Fi
 
 end KRunSec
 
+/-! ### Phases and windows of resets -/
+
+section Windows
+
+variable (hs : Setting B φ w0 hmin)
+include hs
+
+/-- Firings of `ℓ` move only `ℓ`. -/
+lemma fix_of_fires {g : ℕ → Cfg B φ} {s e : ℕ} {ℓ : Fin n}
+    (hf : ∀ u, s ≤ u → u < e → ∃ τ, FireAt hmin g u ℓ τ) :
+    ∀ u, s ≤ u → u ≤ e → ∀ k, k ≠ ℓ → (g u).st.1 k = (g s).st.1 k := by
+  intro u hu1 hu2 k hk
+  induction u, hu1 using Nat.le_induction with
+  | base => rfl
+  | succ u hu ih =>
+    obtain ⟨τ, hτ⟩ := hf u hu (by omega)
+    rw [hτ.2.2.2.2.2, fireV_of_ne _ hk, ih (by omega)]
+
+/-- Bins are constant along calm steps. -/
+lemma bins_const {g : ℕ → Cfg B φ} {s e : ℕ} (hc : ∀ u, s ≤ u → u < e → Calm hmin g u) :
+    ∀ u, s ≤ u → u ≤ e → ∀ k, bin hmin (g u).st k = bin hmin (g s).st k := by
+  intro u hu1 hu2 k
+  induction u, hu1 using Nat.le_induction with
+  | base => rfl
+  | succ u hu ih => rw [hc u hu (by omega) k, ih (by omega)]
+
+/-- The potential written with a fixed pattern family. -/
+lemma Fpot_ppair {g : ℕ → Cfg B φ} {u : ℕ} {ℓ : Fin n} {K : Finset (Fin n)} {σ₀ : Fin n → Vec n} {t : ℕ}
+    (hu : ∀ k ∈ K, (g u).st.1 k = σ₀ k) (ht : ∀ k ∈ K, (g t).st.1 k = σ₀ k) :
+    Fpot (g u).st K ℓ = FK (PK K (vK (g t).st K) (ppair g σ₀ ℓ u)) := by
+  unfold Fpot ppair
+  rw [vK_congr (Γ := (g t).st) (Γ' := (g u).st) (fun k hk => (hu k hk).trans (ht k hk).symm),
+    PK_pairs_congr _ hu]
+
+omit hs in
+lemma patOK_σ₀ {Γ : St B φ} {K : Finset (Fin n)} {σ₀ : Fin n → Vec n} {v : Fin n → ℤ}
+    (h : ∀ k ∈ K, Γ.1 k = σ₀ k) (hv : PatOK (gK Γ K) K v) :
+    PatOK (fun i j => bil (cartan B) (σ₀ i) (σ₀ j)) K v :=
+  patOK_congr (fun i hi j hj => by simp [gK, hi, hj, pr, h i hi, h j hj]) hv
+
+/-- **The deficit contraction at a completed reset** (log 28 §3): along the phase `[s, t+1)` of a reset at `t`
+charged to `(ℓ, K)`, the potential drops by at least `1/7200`. -/
+theorem phase_contract {g : ℕ → Cfg B φ} {t s : ℕ} {ℓ σ : Fin n} {K : Finset (Fin n)}
+    (hKP : K ⊆ insert σ (I0 (g t) ℓ)) (hlow : ∀ k ∈ K, bin hmin (g t).st k < bin hmin (g t).st ℓ)
+    (hKne : K.Nonempty) (hℓK : ℓ ∉ K) (hv : PatOK (gK (g t).st K) K (vK (g t).st K)) (hst : s ≤ t)
+    (hph : ∀ u, s ≤ u → u < t + 1 → (∃ τ, FireAt hmin g u ℓ τ) ∧ Calm hmin g u)
+    (hfired : ∀ τ ∈ insert σ (I0 (g t) ℓ), ∃ u, s ≤ u ∧ u < t + 1 ∧ FireAt hmin g u ℓ τ) :
+    Fpot (g (t + 1)).st K ℓ + 1 / 7200 ≤ Fpot (g s).st K ℓ := by
+  set σ₀ := (g t).st.1 with hσ₀
+  have hfixs := fix_of_fires hs (fun u h1 h2 => (hph u h1 h2).1)
+  have hfix : ∀ u, s ≤ u → u ≤ t + 1 → ∀ k ∈ K, (g u).st.1 k = σ₀ k := by
+    intro u h1 h2 k hk
+    have hkℓ : k ≠ ℓ := fun h => hℓK (h ▸ hk)
+    rw [hfixs u h1 h2 k hkℓ, hσ₀, hfixs t hst (by omega) k hkℓ]
+  have hbins := bins_const hs (fun u h1 h2 => (hph u h1 h2).2)
+  have hlow' : ∀ u, s ≤ u → u < t + 1 → ∀ k ∈ K, bin hmin (g u).st k < bin hmin (g u).st ℓ := by
+    intro u h1 h2 k hk
+    rw [hbins u h1 h2.le, hbins u h1 h2.le]
+    have := hlow k hk
+    rwa [hbins t hst (by omega), hbins t hst (by omega)] at this
+  have hkr := krun_of_firings hs (σ₀ := σ₀) hfix
+    (fun u h1 h2 => by obtain ⟨τ, hτ⟩ := (hph u h1 h2).1; exact ⟨ℓ, τ, hτ⟩) hlow' hℓK
+  have hPat := patOK_σ₀ (fun k _ => rfl) hv
+  have hR : PatRoots B φ σ₀ (fun i j => bil (cartan B) (σ₀ i) (σ₀ j)) K :=
+    ⟨fun i _ => (g t).st.2.pos i, fun i _ j _ => rfl⟩
+  have hfireK : ∀ i ∈ K, ∃ u, s ≤ u ∧ u < t + 1 ∧ jjK hmin g ℓ K u = some i := by
+    intro i hi
+    obtain ⟨u, h1, h2, hu⟩ := hfired i (hKP hi)
+    exact ⟨u, h1, h2, jjK_of_fire hs hi hu⟩
+  have htall : ∀ i ∈ K, ev φ (σ₀ i) ≤ ev φ ((g (t + 1)).st.1 ℓ) := by
+    intro i hi
+    rw [← hfix (t + 1) (by omega) le_rfl i hi]
+    apply le_of_lt (bin_lt_ht hs _ _)
+    rw [hbins (t + 1) (by omega) le_rfl, hbins (t + 1) (by omega) le_rfl]
+    have := hlow i hi
+    rwa [hbins t hst (by omega), hbins t hst (by omega)] at this
+  have h := phase_reset_contraction_wired hs.skew hs.w hs.pos hPat hR hkr hfireK hKne
+    ((g (t + 1)).st.2.pos ℓ) htall (fun i _ => rfl)
+  rw [Fpot_ppair hs (fun k hk => hfix s le_rfl (by omega) k hk) (fun k _ => rfl),
+    Fpot_ppair hs (fun k hk => hfix (t + 1) (by omega) le_rfl k hk) (fun k _ => rfl)]
+  linarith
+
+/-- **Amplitude propagation over a window of resets** (log 28 §4): `2R+1` consecutive phases
+`[a m, b m)` (`m₀ ≤ m ≤ m₀ + 2R`, `R = |K| − 1`) charged to `(ℓ, K)`, with the roots at `K` fixed and no
+Euclidean step in between: at the end of the central phase, `F ≤ 21 + log₂(h(γ_ℓ)/max_K h)`, heights taken at
+the start of the window. -/
+theorem window_amp {g : ℕ → Cfg B φ} {T : ℕ} (hrun : Run hmin g T) {ℓ : Fin n} {K : Finset (Fin n)}
+    (hKne : K.Nonempty) (hK10 : K.card ≤ 10) (hℓK : ℓ ∉ K) {a b : ℕ → ℕ} {m₀ : ℕ}
+    (hab : ∀ m, m₀ ≤ m → m ≤ m₀ + 2 * (K.card - 1) → a m < b m)
+    (hba : ∀ m, m₀ ≤ m → m < m₀ + 2 * (K.card - 1) → b m ≤ a (m + 1))
+    (hbT : b (m₀ + 2 * (K.card - 1)) ≤ T)
+    (hfiredK : ∀ m, m₀ ≤ m → m ≤ m₀ + 2 * (K.card - 1) → ∀ i ∈ K, ∃ u, a m ≤ u ∧ u < b m ∧ FireAt hmin g u ℓ i)
+    (hfix : ∀ u, a m₀ ≤ u → u ≤ b (m₀ + 2 * (K.card - 1)) → ∀ k ∈ K, (g u).st.1 k = (g (a m₀)).st.1 k)
+    (hnomove : ∀ u, a m₀ ≤ u → u < b (m₀ + 2 * (K.card - 1)) → ∀ i j, ¬ MoveStep (g u) (g (u + 1)) i j)
+    (hlow : ∀ u, a m₀ ≤ u → u < b (m₀ + 2 * (K.card - 1)) → ∀ k ∈ K, bin hmin (g u).st k < bin hmin (g u).st ℓ)
+    (hv : PatOK (gK (g (a m₀)).st K) K (vK (g (a m₀)).st K))
+    (hconn : ∀ istar ∈ K, ∃ d nb, ConnData (gramF (g (a m₀)).st) K istar d nb) :
+    Fpot (g (b (m₀ + (K.card - 1)))).st K ℓ ≤
+      21 + Real.logb 2 (ev φ ((g (a m₀)).st.1 ℓ) / K.sup' hKne fun k => ev φ ((g (a m₀)).st.1 k)) := by
+  classical
+  set R := K.card - 1 with hRdef
+  have hR9 : R ≤ 9 := by omega
+  set σ₀ := (g (a m₀)).st.1 with hσ₀
+  set s := a m₀
+  set e := b (m₀ + 2 * R)
+  -- the phase boundaries of the amplitude lemma
+  let bb : ℕ → ℕ := fun k => if k ≤ R then a (m₀ + k) else b (m₀ + min k (2 * R + 1) - 1)
+  have ha_mono : ∀ m m', m₀ ≤ m → m ≤ m' → m' ≤ m₀ + 2 * R → a m ≤ a m' := by
+    intro m m' h1 h2 h3
+    induction m', h2 using Nat.le_induction with
+    | base => exact le_rfl
+    | succ k hk ih => exact (ih (by omega)).trans ((hab k (by omega) (by omega)).le.trans (hba k (by omega) (by omega)))
+  have hb_mono : ∀ m m', m₀ ≤ m → m ≤ m' → m' ≤ m₀ + 2 * R → b m ≤ b m' := by
+    intro m m' h1 h2 h3
+    induction m', h2 using Nat.le_induction with
+    | base => exact le_rfl
+    | succ k hk ih => exact (ih (by omega)).trans ((hba k (by omega) (by omega)).trans (hab (k + 1) (by omega) (by omega)).le)
+  have hbb_hi : ∀ k, R < k → k ≤ 2 * R + 1 → bb k = b (m₀ + k - 1) := by
+    intro k h1 h2; simp only [bb, if_neg (show ¬ k ≤ R by omega), min_eq_left h2]
+  have hbb_lo : ∀ k, k ≤ R → bb k = a (m₀ + k) := by
+    intro k h1; simp only [bb, if_pos h1]
+  have hbb_mono : Monotone bb := by
+    intro k k' hkk
+    simp only [bb]
+    split_ifs with h1 h2 h2
+    · exact ha_mono _ _ (by omega) (by omega) (by omega)
+    · exact (ha_mono _ _ (by omega) (show m₀ + k ≤ m₀ + R by omega) (by omega)).trans
+        ((hab (m₀ + R) (by omega) (by omega)).le.trans (hb_mono _ _ (by omega) (by omega) (by omega)))
+    · omega
+    · exact hb_mono _ _ (by omega) (by omega) (by omega)
+  -- every step of the window is a firing
+  have hfire : ∀ u, s ≤ u → u < e → ∃ y σ, FoldRoot hmin (g u).st y ∧ bin hmin (g u).st σ < bin hmin (g u).st y ∧
+      FireStep (g u) (g (u + 1)) y σ := by
+    intro u h1 h2
+    rcases step_shape hs (hrun u (by omega)) with h | ⟨i, j, hmv⟩
+    · exact h
+    · exact absurd hmv (hnomove u h1 h2 i j)
+  have hkr := krun_of_firings hs (σ₀ := σ₀) hfix hfire hlow hℓK
+  have hPat := patOK_σ₀ (fun k _ => rfl) hv
+  -- the highest node of `K`
+  obtain ⟨istar, histK, hist⟩ := K.exists_max_image (fun k => ev φ (σ₀ k)) hKne
+  have hsup : (K.sup' hKne fun k => ev φ (σ₀ k)) = ev φ (σ₀ istar) :=
+    le_antisymm (sup'_le _ _ fun k hk => hist k hk) (le_sup' (fun k => ev φ (σ₀ k)) histK)
+  obtain ⟨d, nb, hcd⟩ := hconn istar histK
+  set C := ev φ (σ₀ ℓ) / ev φ (σ₀ istar) with hC
+  have hσpos : 0 < ev φ (σ₀ istar) := ev_pos _ istar
+  have hC1 : 1 ≤ C := by
+    rw [hC, one_le_div hσpos]
+    exact (bin_lt_ht hs _ (hlow s le_rfl (by
+      have := hab m₀ le_rfl (by omega); have := hb_mono m₀ (m₀ + 2 * R) le_rfl (by omega) le_rfl
+      simp only [s, e]; omega) istar histK)).le
+  have hD : PropData (fun i j => bil (cartan B) (σ₀ i) (σ₀ j)) K (jjK hmin g ℓ K) (aaK hmin g ℓ) s e R bb istar
+      d nb C := by
+    refine ⟨?_, ?_, hbb_mono, ?_, histK, hcd.d0, fun i hi => hcd.dR i hi, ?_, ?_⟩
+    · rw [hbb_lo 0 (Nat.zero_le _), add_zero]
+    · rw [hbb_hi (2 * R + 1) (by omega) le_rfl, show m₀ + (2 * R + 1) - 1 = m₀ + 2 * R by omega]
+    · intro k hk i hi
+      by_cases hkR : k ≤ R
+      · obtain ⟨u, h1, h2, hu⟩ := hfiredK (m₀ + k) (by omega) (by omega) i hi
+        refine ⟨u, by rw [hbb_lo k hkR]; exact h1, ?_, jjK_of_fire hs hi hu⟩
+        by_cases hk1 : k + 1 ≤ R
+        · rw [hbb_lo (k + 1) hk1]
+          exact lt_of_lt_of_le h2 (by rw [show m₀ + (k + 1) = m₀ + k + 1 by ring]; exact hba _ (by omega) (by omega))
+        · rw [hbb_hi (k + 1) (by omega) (by omega), show m₀ + (k + 1) - 1 = m₀ + k by omega]; exact h2
+      · obtain ⟨u, h1, h2, hu⟩ := hfiredK (m₀ + k) (by omega) (by omega) i hi
+        refine ⟨u, ?_, ?_, jjK_of_fire hs hi hu⟩
+        · rw [hbb_hi k (by omega) (by omega)]
+          exact (hba (m₀ + k - 1) (by omega) (by omega)).trans (by rw [show m₀ + k - 1 + 1 = m₀ + k by omega]; exact h1)
+        · rw [hbb_hi (k + 1) (by omega) (by omega), show m₀ + (k + 1) - 1 = m₀ + k by omega]; exact h2
+    · intro i hi hdi
+      obtain ⟨h1, h2, h3, h4⟩ := hcd.nbr i hi hdi
+      refine ⟨h1, h2, h3, ?_⟩
+      have := h4; simp only [gramF, pr] at this; exact this
+    · intro u h1 h2 hj
+      have hu1 : s ≤ u := by rw [hbb_lo 0 (Nat.zero_le _)] at h1; simpa using h1
+      have hu2 : u < e := by
+        have : bb (2 * R + 1) = e := by
+          rw [hbb_hi (2 * R + 1) (by omega) le_rfl, show m₀ + (2 * R + 1) - 1 = m₀ + 2 * R by omega]
+        omega
+      unfold jjK at hj
+      split_ifs at hj with hex
+      have hspec := Classical.choose_spec hex
+      have heq : Classical.choose hex = istar := Option.some.inj hj
+      rw [heq] at hspec
+      obtain ⟨-, hfa⟩ := hspec
+      rw [aaK_of_fire hs hfa, hC, le_div_iff₀ hσpos]
+      have hall := hfa.2.2.2.2.1
+      have hfi : (g u).st.1 istar = σ₀ istar := hfix u hu1 hu2.le istar histK
+      rw [hfi] at hall
+      have hmono := run_ht_anti hs hrun hu1 (by omega) ℓ
+      linarith
+  have key := FK_after_central hPat hkr hD hR9 hC1
+  have hbbR : bb (R + 1) = b (m₀ + R) := by
+    rw [hbb_hi (R + 1) (by omega) (by omega), show m₀ + (R + 1) - 1 = m₀ + R by omega]
+  rw [hbbR] at key
+  rw [Fpot_ppair hs (fun k hk => hfix _ (by
+      have := hab m₀ le_rfl (by omega); have := hb_mono m₀ (m₀ + R) le_rfl (by omega) (by omega); omega)
+      (hb_mono _ _ (by omega) (by omega) le_rfl) k hk) (fun k _ => rfl), hsup]
+  exact key
+
+end Windows
+
 end QuiverMutation.Lin28
