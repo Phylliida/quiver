@@ -1258,3 +1258,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - A agent DONE partial (d676c2da..9c46241d): affJump (phantom node), jumpN + jtrace_halts, cone_coord_bound, prims. Missing: A_Wild validity export, jumpC computable step, cost wiring. Verifying.
 - VERIFIED A pieces (affJump_spec, jumpN_spec, jtrace_halts, cone_coord_bound, cont_spec: std axioms; 'admit' hit is the word 'admits' in a docstring). Spawning A2 agents: A_Wild export (validity/Inv along input-frame runs) and jumpC computable step.
 - Spawned A_Wild agent af5d99ef (validity/Inv export, every_run_of_yes') and A_Step agent aa367bab (jumpC computable step, val = jumpN, cost). Item 3 (cost wiring, decidePolyN) after both.
+- USER: comprehensive prover prompt for E2E bounds (Theorem X v2) with all proved facts. Gathering cap statements.
+- Rewrote PROVER-PROMPT-XBOUND.md as comprehensive v2 (all proved facts §3.1–3.10: E2E procedure+step bound, Theorem N, frames/transport/two-test, slice chambers+rotation+section positivity, Perron facts, frames-mod-shift bound, bounded heights, good grid, current caps with BnC formula, CAP/trace/dominance/root count); v1 in old/.
