@@ -1347,3 +1347,5 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - A_N6 DONE modulo X (cc8f1e15): cost 189168e23·Z^28 (k=65) unconditional; correctness _of_X (hX : WildFrameXStmt). Waiting for A_X.
 - A_X DONE (9b46b266): wild_frame_X + caps_X proved; A_XN6.lean gives unconditional mutationAcyclic_in_P_N6X_sharp (189168e23·Z^28, k=65). Verifying.
 - Verified N6X: axioms standard (own #print), decider computable. RESULTS headline 8 (Z^28/k=65).
+- USER: look at most recent logs (n^4 progress, not finished).
+- Read reduce-n-power 9388–16628: n^4 still open; gap = structural coverage/scheduling lemma. Spot-checked 2 witnesses. Value: 1 power; entry cap ~3 powers. PROVER-INSIGHTS RN4 update 3.

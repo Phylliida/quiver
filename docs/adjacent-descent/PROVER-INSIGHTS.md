@@ -1540,3 +1540,31 @@ X̂ = O(n²(s + log n)).
   exact sign queries.
 * Expected machine-checked cost: about Z²⁸, down from Z⁴⁰. The entry cap size goes from Z⁷ to about Z⁴, NN from Z¹¹
   to Z⁸, queries per macro-step from Z⁹ to Z⁶, and query cost from Z¹⁹ to Z¹³.
+
+### RN4-partial, update 3 (reduce-n-power.txt lines 9388–16628; read 2026-12-02)
+
+**Still no proof of n⁴.** Several rounds. The last one reduces everything to one structural statement.
+
+**Proved or claimed along the way:**
+* N_macro ≤ 5300n⁴(X+1) + (16n+1)F_touch + F_far.
+  * So n⁴ follows from F_touch = O(n³(X+1)) and F_far = O(n⁴(X+1)).
+  * F_touch counts ordinary core firings adjacent to the reservoir; F_far counts those orthogonal to it.
+* Long-affine pivot incidences sum to ≤ 300n³(X+1).
+* Incompatible reactivations number ≤ 3.5·10⁷n⁴(X+1), via a "reusable witness": discard 20 events per root label.
+  * This assumes **persistent PSD-hull coverage**.
+* Structure:
+  * the first and second boundary layers of the reservoir are forests of A₁/A₂/A₃ components;
+  * R ∪ V is PSD.
+* Spot-checked: the triangle witness (8,7,7; 4; 1) and the double-edge witness 9x+8z+5u+2v pair strictly
+  negatively at every vertex.
+
+**The remaining gap, in the prover's words:**
+
+> There exists a deterministic folding order under which all expensive finite normalizations either share persistent
+> PSD histories with quadratic total root-token capacity, or can be charged at linear amortized cost to globally
+> counted reset events.
+
+The witness and amplitude capacities are no longer the bottleneck.
+
+**Value for the machine-checked cost:** one power (Z²⁸ → Z²⁷), and it would mean formalizing a new scheduling strategy.
+By comparison, a polynomial entry cap (size EW from Z⁴ to Z³) is worth about three powers (Z²⁸ → about Z²⁵).
