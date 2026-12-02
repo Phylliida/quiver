@@ -17,6 +17,27 @@ commit 6afc763).
 - **Where 272 comes from:** the ACCEL-R run in the wild branch (iteration cost Z^201 × budget Z^59 × choices
   Z^6), not the certificate stage.
 
+## Headline update 8 (2026-12-02): cost (n+s+3)⁶⁵, or 1.89·10²⁸·(n+s+3)²⁸, in Lean, using Theorem X′
+
+**`lean/QuiverMutation/E2E/A_XN6.lean`, standard axioms only, full library build OK.** For every skew B:
+* `mutationAcyclic_in_P_N6X`: `(decidePolyN6 B).val = true ↔ MutationAcyclic B` and cost ≤ (n+s+3)^65;
+* `mutationAcyclic_in_P_N6X_sharp`: the same with cost ≤ 189168·10²³·(n+s+3)^28.
+
+**Theorem X′** (`E2E/A_XFrame.lean`: `wild_frame_X`, `caps_X`) is proved in Lean. At a δ-good point of the balanced
+grid with maximizing adjugate rows, the height range is ≤ XN n β = 16n(n+1)(size β + size n + 2), which is
+O(n²(s + log n)), replacing the old cap 103(n+1)⁵(s+1). The proof was found by the prover and checked here; one input
+was repaired, and the formal proof does without the normalization of y±.
+* adj(ρ⁻¹U₀ + U₀ᵀ) = D·y⁻(y⁺)ᵀ, with D bounded below by a directed matrix-tree inequality (Schur elimination).
+* The balanced rows carry the same scalar ρ^{n−1}D.
+* A single δ-comparison works through the first n Coxeter iterates (Cayley–Hamilton, y⁺ of full support).
+* A projective section root gives the lower bound.
+
+**decidePolyN6** is decidePolyN5 with the balanced grid, maximizing rows (exact comparisons) and the budget XN.
+* Query size: 169·Z⁴, down from 61·Z⁷.
+* Query cost: 4.9·10⁷·Z¹³.
+* Macro-step: Z⁶ queries, so Z¹⁹ (the PSD test is a constant times Z¹²).
+* Budget: 5.1·10⁸·Z⁸ macro-steps, so a run is Z²⁷; × components gives Z²⁸.
+
 ## Headline update 7 (2026-12-01): cost (n+s+3)⁶⁷, or 5.36·10²⁰·(n+s+3)⁴⁰, in Lean
 
 **`lean/QuiverMutation/E2E/A_CompN5.lean`, standard axioms only, strict closure 328 modules, full library build OK.**

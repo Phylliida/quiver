@@ -1344,3 +1344,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: yes, start Theorem X′ Lean (A) + decidePolyN6 (B). First: shared def of balanced grid functional.
 - Created E2E/A_XDefs.lean (Exact.psiB, balanced grid functional), committed.
 - Sent A_X (Theorem X′ Lean: wild_frame_X for psiB at max rows, XN = O(n²(s+log n)), interface in blueprint (A9)) to the components agent; A_N6 (decidePolyN6: balanced grid, max rows, XN budget; target Z^28) to the cache agent.
+- A_N6 DONE modulo X (cc8f1e15): cost 189168e23·Z^28 (k=65) unconditional; correctness _of_X (hX : WildFrameXStmt). Waiting for A_X.
+- A_X DONE (9b46b266): wild_frame_X + caps_X proved; A_XN6.lean gives unconditional mutationAcyclic_in_P_N6X_sharp (189168e23·Z^28, k=65). Verifying.
+- Verified N6X: axioms standard (own #print), decider computable. RESULTS headline 8 (Z^28/k=65).
