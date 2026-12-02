@@ -371,3 +371,8 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 - Blueprint (A8) inserted and numbers corrected.
 - Full library build OK (lib exit 0); check_axioms 5 OK (546/546). Committing.
 - Committed d7f858d0. Stopping.
+
+
+## A_X agent (2026-12-02)
+
+- Start: reading A_XDefs.lean, prover write-up (xbound-response-3), PROVER-INSIGHTS RX3, and the caps proof (CapsClosed, exists_good_grid, caps_height).

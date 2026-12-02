@@ -708,6 +708,76 @@ Where the next power would come from: the PSD test `2 psdCost n = 2(n+1)¹² 231
 `Z¹²`; the `Z²⁸` comes from the queries (`1310 Z⁹` of them at `CoAN ≤ 9·10⁶ Z¹⁹`), so a lower macro-step exponent
 needs fewer queries per macro-step or a cheaper query, not a better count of the oracle-free part.
 
+### (A9) Theorem X′ interface — owned by helper "A_X" (files `E2E/A_X*.lean`)
+
+Updated 2026-12-02. **Status: statement fixed, proof in progress.** Journal: `docs/lean-ug/e2e-A-journal.md`
+("A_X agent"). The definitions are committed in `E2E/A_XBase.lean` (builds); the two theorems below will be proved in
+`E2E/A_X*.lean` (main file `E2E/A_XFrame.lean`) with exactly these statements (namespace `QuiverMutation.E2E.A`,
+`open Matrix Kac LinN CertStage DecideW`). Both statements elaborate against the current library.
+
+**Definitions** (`E2E/A_XBase.lean`):
+```lean
+def XN (n β : ℕ) : ℕ := 16 * n * (n + 1) * (Nat.size β + Nat.size n + 2)
+lemma XN_le (n β : ℕ) : XN n β ≤ 64 * n * (n + 1) * (Nat.size β + Nat.size n + 2)
+def DX (n β : ℕ) : ℕ := n * 2 ^ XN n β                       -- replaces DW n β = n * Caps.BnC n β
+noncomputable def hminX {n : ℕ} (β : ℕ) (ψ : Fin n → ℝ) : ℝ :=   -- replaces hminU n β ψ
+  (∑ a, |ev ψ (simple a)|) / ((n : ℝ) * 2 ^ XN n β)
+lemma hminX_eq : hminX β ψ = (∑ a, |ev ψ (simple a)|) / (DX n β : ℝ)
+noncomputable def psiX {n : ℕ} (U : Mat n) (rp rm : Fin n) (σ ε : ℤ) (j : ℕ) (t : ℝ) : Fin n → ℝ :=
+  (σ : ℝ) • Exact.psiB (LinAlg.adjC n (reflProd (U + Uᵀ) simple)).val rp rm ε (2 * n + 1) j t
+```
+
+**The drop-in replacement for `wild_frame_rows`** (same hypotheses, plus the two maximality hypotheses; the exponent
+facts and the old `CertFactsAlg` are dropped, the chamber order of `chamber_order` is returned instead, which is what
+`wild_every_run_two` uses):
+```lean
+theorem wild_frame_X {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n} (hgram : Lᵀ * companion B * L = U)
+    (hU : IsUnitri U) (hcox : coxeter B * L = L * reflProd (U + Uᵀ) simple)
+    (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
+    (hgenL : ∀ k, IsWgen (cartan B) (fun a => L *ᵥ simple a) (reflMat (cartan B) (simple k)))
+    {t : ℝ} (ht : 0 < t) (htq : t ^ (2 * n + 1) = sd.ρ) {β : ℕ} (hβ : ∀ i k, |U i k| ≤ β)
+    {rp rm : Fin n}
+    (hpmax : ∀ r a, |adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) r a| ≤
+      |adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp a|)
+    (hmmax : ∀ r a, |adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) r a| ≤
+      |adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm a|)
+    (hp0 : ∃ a, adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp a ≠ 0)
+    (hm0 : ∃ a, adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm a ≠ 0) :
+    ∃ (σ ε : ℤ) (j : ℕ), (σ = 1 ∨ σ = -1) ∧ (ε = 1 ∨ ε = -1) ∧ j ≤ 2 * n ∧
+      ∃ (w0 : Mat n) (φt : Fin n → ℝ), Lin28.Setting B φt w0 (hminX β (psiX U rp rm σ ε j t)) ∧
+        (∀ v, ev (psiX U rp rm σ ε j t) v = ev φt (L *ᵥ v)) ∧
+        DInv B φt (tr L (startU (psiX U rp rm σ ε j t))) ∧
+        ∀ (Γ : Fin n → Vec n) (π : Equiv.Perm (Fin n)), (∀ i, L *ᵥ Γ i = w0 *ᵥ simple (π i)) →
+          ∃ π' : Equiv.Perm (Fin n),
+            IsUnitri ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π')) ∧
+            (∀ a b, a < b → ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π')) a b ≤ 0) ∧
+            ∀ v, IsRealRoot (U + Uᵀ) v →
+              IsRealRoot (cartan (quiverOfGram ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π'))))
+                ((colMat (Γ ∘ π'))⁻¹ *ᵥ v)
+```
+
+**The underlying cap** (the replacement for `exists_good_grid` + `Caps.caps_closed` + `Accel.caps_height` + `gstar`;
+`wild_frame_X` follows from it exactly as `wild_frame_rows` follows from those four):
+```lean
+theorem caps_X {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) {L U : Mat n} (hgram : Lᵀ * companion B * L = U)
+    (hU : IsUnitri U) (hcox : coxeter B * L = L * reflProd (U + Uᵀ) simple)
+    (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
+    {t : ℝ} (ht : 0 < t) (htq : t ^ (2 * n + 1) = sd.ρ) {β : ℕ} (hβ : ∀ i k, |U i k| ≤ β)
+    {rp rm : Fin n} (hpmax : …) (hmmax : …) (hp0 : …) (hm0 : …) :      -- as in wild_frame_X
+    ∃ (σ ε : ℤ) (j : ℕ) (κ u : ℝ), (σ = 1 ∨ σ = -1) ∧ (ε = 1 ∨ ε = -1) ∧ j ≤ 2 * n ∧ 0 < κ ∧ 0 < u ∧
+      (∀ x, Real.log sd.ρ / (2 * (2 * n + 1)) ≤ |Real.log u - Real.log (tu sd x)|) ∧
+      (∀ v, ev (psiX U rp rm σ ε j t) v = κ * ev (phiU sd u) (L *ᵥ v)) ∧
+      ∃ w0 : Mat n, IsW (cartan B) w0 ∧ PosSys B (phiU sd u) = WPos B w0 ∧
+        ∀ a i, |ev (psiX U rp rm σ ε j t) (simple a)| ≤
+          2 ^ XN n β * (κ * ev (phiU sd u) (w0 *ᵥ simple i))
+```
+How to use: in `wild_every_run_two`, replace `wild_frame` by `wild_frame_X` (rows: the computed maximizing rows),
+`psiAt` by `psiX`, and `hminU n β` by `hminX β` (i.e. `DW n β` by `DX n β`) in the runner, `RunsValid`/`RunsDiv`,
+`wildRunFacts_chamber` and `runsDiv_of_frame` copies. The `λ₊` part of the two-test certificate still uses row `r₊`
+(`PassPlus` from `select_stage` holds for every nonzero row).
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)
