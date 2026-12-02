@@ -376,3 +376,37 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 ## A_X agent (2026-12-02)
 
 - Start: reading A_XDefs.lean, prover write-up (xbound-response-3), PROVER-INSIGHTS RX3, and the caps proof (CapsClosed, exists_good_grid, caps_height).
+
+## A_N6 agent (2026-12-02)
+
+- Start: decidePolyN6 = N5 + balanced grid (psiB) + maximizing rows + budget XN; target K*Z^28. Reading blueprint (A8),(A9), A_XDefs, A_CompN5, A_RowsFrame, and where DW/EW/XW/NN enter.
+- A9 interface not posted yet (A_X just started). Plan: (1) A_N6Poly balanced query polys GvB/GquadB (+eval, linearity, length/lnorm); (2) A_N6Oracle cheap balanced oracle with exactness + seed Oracle; (3) A_N6Rows maximizing rows (argmax scan with exact signs at rho, proportional rows via Caps.adj_rows); (4) A_N6Frame generic-denominator copies of RunsValid/RunsDiv/wildRunFacts_chamber; (5) after A9: run/soundness/completeness, cost chain, final. Writing A_N6Poly.lean.
+- A_N6Poly.lean drafted. Compiling.
+- A_N6Poly.lean compiles (GvB/GquadB, eval_GvB, eval_GquadB, linearity, sizes, ellB). Writing A_N6Oracle.lean (apxRawB with spec = sign of psiB, rawOAB, oracle_data_apxB, hit/cost lemmas).
+- A_N6Oracle.lean assembled (generated from A_ClosedOracle + E2E level). Compiling.
+- A_N6Oracle.lean compiles (apxRawB_lin/quad_spec, rawOAB, oracle_data_apxB, hit_GvB/GquadB, cost_rawOAB_lin/quad). Checking for (A9).
+- Writing A_N6Rows.lean: cmpRow (2 exact sign queries of P_r -+ P_b at rho), argmaxC scan, rowsMaxC, spec at a seed (maximality at column 0, then all columns via Caps.adj_rows + ell_ne), cost (<= 2n(2n + 2 sigP)).
+- A_N6Rows.lean drafted. Building A_N6Oracle olean and compiling.
+- A_N6Rows.lean compiles (cmpRow, argmaxC(_spec), rowsMaxC, rowsMaxC_spec, rows_max (all columns + nonzero rows), cost_rowsMaxC_le <= cRowsMax). Checking (A9); next A_N6Frame (generic-denominator frame theory).
+- (A9) posted: XN, DX, hminX, psiX, wild_frame_X (Setting at hminX, chamber-order facts). Note: lamOC/rootN use OLD params (CoEN Z^26 per query, CoSN Z^33 per seed) -> too big for Z^28; N6 must use a lambda+ oracle from rawOAB at (r,r,1,0,0) and only the new point. Reading A_Wild 81-115, A_Div 33-152 for the generic copies.
+- A_N6Frame.lean generated (RunsValidX, RunsDivX, wildRunFactsX_chamber, NNX/le_NNX). Building A_N6Rows + A_XBase and compiling.
+- A_N6Frame.lean compiles. Next: A_N6Param.lean (VX, X0X, apxPX(+spec), bAX, CoAX, setupAX, rootAX, bitsBX, cBasX, rawOAX, lamOX (+ lamOX_exact at a seed), fuelX irreducible). Then A_N6Run (procedure, soundness, completeness conditional on WildFrameXStmt).
+- A_N6Param.lean drafted. Compiling (needs A_N6Frame olean; setupCost1 from A_ClosedCost via imports?).
+- A_N6Param.lean compiles (VX, lamX, X0X, apxPX(+spec), bAX, CoAX, setupAX, rootAX, bitsBX, cBasX, rawOAX, lamOX, fuelX, cParX, lamOX_exact). Writing A_N6Run.lean (beaconX, EveryRunOKX, WildFrameXStmt, procedure, soundness, completeness conditional on WildFrameXStmt).
+- A_N6Run.lean drafted. Building A_N6Param olean and compiling.
+- A_N6Run.lean compiles (procedure, soundness, completeness given WildFrameXStmt, decideCompN6_iff). Cost plan: CoAX ~4.9e7 Z^13, coefCF+coefJ ~3491 Z^6, constJ psd 2*231^10 Z^12 ~3.09e18 Z^19 dominates, NNX+2 <= 5.1e8 Z^8, run ~1.6e27 Z^27, K ~2e28 at Z^28. Reading A_CompN5 for the components wiring.
+- Writing A_N6Cost.lean: structured costs (cost_runOneN6_le, cSeedX, cost_runSeedN6_le, cost_decidePWN6_le).
+- A_N6Cost.lean compiles. Computing constants for the bit calculus (A_N6Bits) and the chain (A_N6Final).
+- Constants: constJ <= 3090943324372303400 Z^19, cJump <= 30909435e11 Z^19, run R <= 15764e23 Z^27, F = 4R, G <= 13e9 Z^24, K = 189168e23 at Z^28, k = 65. Writing A_N6Bits.lean.
+- A_N6Bits.lean drafted. Building A_N6Cost olean and compiling.
+- A_N6Bits.lean compiles. Writing A_N6Final.lean (constJ/cJump/run/seed bounds, components via cost_compRec_le, final theorems; correctness conditional on WildFrameXStmt until A_X lands).
+- A_N6Final.lean drafted. Building A_N6Bits olean and compiling.
+- A_N6Final.lean compiles: cost_decidePolyN6_sharp (189168e23 Z^28, unconditional), cost_decidePolyN6_le (Z^65), mutationAcyclic_in_P_N6_sharp_of_X / _of_X (correctness given WildFrameXStmt). Checking A_X status.
+- A_X status: no A_XFrame.lean yet (A_XAlg/Base/Defs/Height/Tree only); wild_frame_X not proved. Proceeding with integration (imports, axioms, build, blueprint, commit) of the conditional result, then report.
+- Adding N6 imports to QuiverMutation.lean and #print axioms lines to Tests/Axioms5.lean; then full build.
+- Full build OK (9694 jobs). Running check_axioms 5 and strict closure.
+- check_axioms 5: 607 lines, 0 problems. Strict closure of A_N6Final: 336 modules, forbidden []. Re-checking WildFrameXStmt against the current (A9) statement.
+- WildFrameXStmt matches the (A9) wild_frame_X statement binder-for-binder. Writing (A10) blueprint section.
+- Inserting (A10) section before "## 3. Status" in the blueprint.
+- (A10) section inserted (blueprint lines 781-847). Reorganizing journal: separating A_X lines from the A_N6 section before staging.
+- Journal already has A_X lines in its own section. Staging HEAD journal + this section only; committing 9 A_N6 files + imports + axioms + (A10).

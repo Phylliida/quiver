@@ -338,3 +338,12 @@ import QuiverMutation.E2E.A_ClosedRunCost
 import QuiverMutation.E2E.A_ClosedFinal
 import QuiverMutation.E2E.A_CompN5
 import QuiverMutation.E2E.A_XDefs
+import QuiverMutation.E2E.A_N6Poly
+import QuiverMutation.E2E.A_N6Oracle
+import QuiverMutation.E2E.A_N6Rows
+import QuiverMutation.E2E.A_N6Frame
+import QuiverMutation.E2E.A_N6Param
+import QuiverMutation.E2E.A_N6Run
+import QuiverMutation.E2E.A_N6Cost
+import QuiverMutation.E2E.A_N6Bits
+import QuiverMutation.E2E.A_N6Final

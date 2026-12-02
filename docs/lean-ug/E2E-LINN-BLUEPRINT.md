@@ -778,6 +778,73 @@ How to use: in `wild_every_run_two`, replace `wild_frame` by `wild_frame_X` (row
 `wildRunFacts_chamber` and `runsDiv_of_frame` copies. The `λ₊` part of the two-test certificate still uses row `r₊`
 (`PassPlus` from `select_stage` holds for every nonzero row).
 
+### (A10) decidePolyN6 — owned by helper "A_N6" (files `E2E/A_N6*.lean`)
+
+Updated 2026-12-02. Journal: `docs/lean-ug/e2e-A-journal.md` ("A_N6 agent"). Nine files, 2773 lines
+(`A_N6Poly` 182, `A_N6Oracle` 372, `A_N6Rows` 302, `A_N6Frame` 330, `A_N6Param` 116, `A_N6Run` 354, `A_N6Cost` 148,
+`A_N6Bits` 552, `A_N6Final` 417). All build, standard axioms only (61 lines in `Tests/Axioms5.lean`), no
+sorry/native_decide/new axioms, strict closure clean (336 modules). **Status: procedure, soundness, cost bound and
+completeness done; correctness is stated given Theorem X′** (`WildFrameXStmt`, `A_N6Run.lean:155`, the (A9)
+statement of `wild_frame_X` as a proposition, binder for binder). The unconditional theorem is one line once
+`wild_frame_X` is proved (`fun … => wild_frame_X …` closes `WildFrameXStmt`).
+
+**Procedure.** `decidePolyN6 B = decideCompN6 n B = compRec (fun _ B => decideConnN6 B)` (components, (A7)); per
+component and candidate order `runSeedN6` (`A_N6Run.lean:57`) is `decideSeedN5` with three changes:
+1. *balanced grid*: the query polynomial of the grid point `(rp, rm, σ, ε, j)` is `GvB` (`A_N6Poly.lean:28`,
+   `G(t) = tʲ ψ_B(v)`, nonnegative exponents, length `≤ ellB n = 2(qW n (n−1) + 4n + 1)`); the cheap oracle `rawOAB`
+   (`A_N6Oracle.lean:243`) with rounded basis values `bvecSB`; `oracle_data_apxB` (`:254`): at a seed there is
+   `t > 0`, `t^{2n+1} = ρ`, and for every grid point an exact `Oracle (σ • psiB … t)` whose raw part is the run's
+   oracle (`apxRawB_lin_spec` `:80`, `apxRawB_quad_spec` `:129`);
+2. *maximizing rows*: `rowsMaxC` (`A_N6Rows.lean:96`) picks `rp` maximizing `|adj(ρI − Φ)_{r,a}|` and `rm` the same for
+   `ρ⁻¹` by exact sign queries of `P_r ∓ P_{r'}` at one column (`cmpRow`, `argmaxC`); `rows_max` (`:173`) gives the
+   maximality and nonzero-row facts in exactly the form `hpmax hmmax hp0 hm0` of `wild_frame_X`;
+3. *budget*: `DX n β = n·2^{XN n β}` in place of `DW n β`: `XX`, `EX` (`A_N6Frame.lean:27,30`), the query bound
+   `VX`, `lamX`, `apxPX`, `CoAX` (`A_N6Param.lean`), fuel `NNX = 30000000 n⁵ (XN + n + 1)` (`A_N6Frame.lean:307`).
+   The `λ₊` row of the two-test certificate uses `lamOX` (the cheap oracle at `(r₊, r₊, 1, 0, 0)`, exact at a seed:
+   `lamOX_exact`, `A_N6Param.lean:101`) and a single point `rootAX` with the new parameters.
+
+**Correctness.** `decidePWN6_sound` (`A_N6Run.lean:129`, unconditional); `wild_every_run_X` (`:191`, given
+`WildFrameXStmt`; rows from `rows_max`, frame from Theorem X′, run facts from the `A_N6Frame` copies
+`runsValidX_of_frame` `:80`, `runsDivX_of_frame` `:226`, `wildRunFactsX_chamber` `:241`), `decidePWN6_complete`
+(`:319`), `decideCompN6_iff` (`:350`).
+
+**Result.**
+* `QuiverMutation.cost_decidePolyN6_sharp` (`A_N6Final.lean:381`, no hypothesis):
+  `(decidePolyN6 B).cost ≤ 189168·10²³ (n + s + 3)^28`; `cost_decidePolyN6_le` (`:387`): `≤ (n + s + 3)^65`
+  (`189168·10²³ ≤ 6³⁷` for `n ≥ 3`; `n ≤ 2`: `cost_decideCompN6_small` `:357`).
+* `QuiverMutation.mutationAcyclic_in_P_N6_sharp_of_X (hX : WildFrameXStmt)` (`:406`): for skew `B`,
+  `((decidePolyN6 B).val = true ↔ MutationAcyclic B) ∧ (decidePolyN6 B).cost ≤ 189168·10²³ (n + s + 3)^28`;
+  `mutationAcyclic_in_P_N6_of_X` (`:412`): the same with `(n + s + 3)^65`.
+
+| term | (A8) N5 bound | (A10) N6 bound | declaration |
+|---|---|---|---|
+| `XN` / `XX` / `kE` (entry cap `EX < 2^{kE}`) | `size BnC ≈ 7 Z⁶` | `16 Z³` / `18 Z³` / `17 Z⁴` | `PH.xnX` / `PH.xxX` / `PH.exX` (`A_N6Bits` :32/:47/:59) |
+| `size` of the query bound | `size VN ≤ 61 Z⁷` | `size VX ≤ 169 Z⁴` | `PH.sVX` :90 |
+| bits: `size λ`, `X₀`, `apxP`, `bA` | `Z⁷`…`Z⁹` | `340 Z⁴`, `349 Z⁴`, `704 Z⁶`, `720 Z⁶` | `PH.bitsX` :328, `PH.apxPXC` :396, `PH.bAXC` :420 |
+| **one query** | `CoAN ≤ 9·10⁶ Z¹⁹` | **`CoAX ≤ 49300000 Z¹³`** | `PH.CoAXC` :435 |
+| queries per macro-step `coefCF + coefJ` | `1310 Z⁹` | `(3473 + 18) Z⁶` | `coefCF_leX` :187, `PH.coefJX` :159 |
+| `CFPS₀` (oracle-free affine jump) | `5344001 Z²⁰` | `292001 Z¹⁷` | `CFPS0_leX` :204 |
+| `constJ` (oracle-free macro-step) | `3068·10⁸ Z²⁸` | `3090943324372303400 Z¹⁹` (PSD `2(n+1)¹² 231¹⁰`, `2·231¹⁰ ≤ 3090943324372303399·6⁷`; rest `≤ Z¹¹`) | `PH.constJX` (`A_N6Final` :36) |
+| **one macro-step** | `3186·10⁸ Z²⁸` | **`30909435·10¹¹ Z¹⁹`** (queries `172106300000 Z¹⁹`) | `PH.cJumpXC` :103 |
+| fuel `NN + 2` | `140197561 Z¹¹` | `NNX + 2 ≤ 510000001 Z⁸` | `PH.NNXC` (`A_N6Bits` :532) |
+| descent of a run | `44667·10¹⁵ Z³⁹` | `1576381188090943500510000001 Z²⁷` | inside `PH.runXC` |
+| run extras: validity / certificate / start | `226·10⁸ Z³⁹` | `125715008406500016 Z²³` / `920133924770 Z²⁷ + …` / `49300001 Z¹⁴` | inside `PH.runXC` |
+| basis values of a run | `cBasN ≤ 844358418 Z²⁷` | `cBasX ≤ 820249600 Z²¹` (stated `≤ 17581 Z²⁷`) | `PH.cBasXC` (`A_N6Bits` :503) |
+| **one run** | `44668·10¹⁵ Z³⁹` | **`15764·10²³ Z²⁷`** | `PH.runXC` :125 |
+| candidate order | `4(2n+1)·R + 577·10⁶ Z³³` | `4(2n+1)·R + 12·10⁹ Z²⁴` (point `setupAX ≤ 11309·10⁶ Z²⁴`, rows `cRowsMax ≤ 524288 Z²⁰ + …`, `cParX`, Berkowitz/adjugate) | `PH.cSeedX_split` :208 |
+| one component (global `Z`) | `(2m+1)·178672·10¹⁵ Z³⁹ + 579·10⁶ Z³³` | `(2m+1)·63056·10²³ Z²⁷ + 13·10⁹ Z²⁴` | `cost_decideConnN6_comp` :287 |
+| **whole procedure** | `536016·10¹⁵ Z⁴⁰`, `Z⁶⁷` | **`189168·10²³ Z²⁸`, `Z⁶⁵`** | `cost_decideCompN6_sharp` :329 |
+
+Breakdown of `28`: one query `CoAX ~ Z · bA² = Z · (Z⁶)² = Z¹³` (`bA ~ ku · m`, `ku ~ size VX ~ Z⁴`, `m = qW·n − 1 ~
+2Z²`) × `Z⁶` queries per macro-step = macro-step `Z¹⁹`; × `NNX + 2 ~ n⁵ · XN ~ Z⁸` macro-steps = run `Z²⁷`; per
+component `4(2m+1)` runs, `F = 4R = 63056·10²³ Z²⁷`, `G = 13·10⁹ Z²⁴`; `cost_compRec_le` (A7) sums to
+`3n F + n G + n(n+1)⁴ ≤ 3Z·F = 189168·10²³ Z²⁸`. No term exceeds the target. The constant is dominated by the PSD test
+of the view inside `constJ` (`2(n+1)¹² 231¹⁰ ≈ 8.7·10²³ (n+1)¹²`, written as `≤ 3.09·10¹⁸ Z¹⁹`; the queries of a
+macro-step are `1.7·10¹¹ Z¹⁹`). At `Z = 6` the bound is `≈ 1.2·10⁵⁰` (N5: `≈ 7.2·10⁵¹`).
+
+Where the next power would come from: the fuel `NNX ~ n⁵ · XN` (`Z⁸`) and the query charge `CoAX ~ Z¹³` (the squared
+bit length of the rounded values, `apxPX ~ ku · m`); the PSD test is `Z¹²` and not on the critical path.
+
 ## 3. Status
 
 (updated at the end of each session; see `e2e-journal.md`)
