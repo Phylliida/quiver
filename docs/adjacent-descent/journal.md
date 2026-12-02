@@ -1341,3 +1341,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - USER: prover response 3 to XBOUND (v5): docs/adjacent-descent/prover-prompt-xbound-response-3.txt. Reading.
 - Prover-3 claims Theorem X with C=16. Steps 1-4 check on read (matrix-tree D bound, adj identities (4), one-δ comparison via Cayley–Hamilton support, projective lower bound, Mahler-type ρ−1 ≥ R^{1−n}). Key input to verify: |adj(ρ^{-1}I − c)_ij| ≤ n(1+β)^n from §3.9 (Lean hbdM?).
 - RX3: prover-3 proof checked; only flaw = misquoted §3.9 bound (my prompt error); Hadamard on M repairs: X ≤ 16n(log2(1+ρ)+s+log2 n). Prompt §3.9 corrected (v5b in old/). PROVER-INSIGHTS RX3.
+- USER: yes, start Theorem X′ Lean (A) + decidePolyN6 (B). First: shared def of balanced grid functional.
+- Created E2E/A_XDefs.lean (Exact.psiB, balanced grid functional), committed.
+- Sent A_X (Theorem X′ Lean: wild_frame_X for psiB at max rows, XN = O(n²(s+log n)), interface in blueprint (A9)) to the components agent; A_N6 (decidePolyN6: balanced grid, max rows, XN budget; target Z^28) to the cache agent.
