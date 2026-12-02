@@ -50,6 +50,10 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | derived-subgroup helpers (period 2t, t odd) | an 8-point permutation model satisfies every norm relation of every helper in [H_∞, H_∞] but not the cross-copy centralization | [paper] + **[num]** (`perm_certificates_check.py`) |
 | norm relations never force exact commutation | compatible norm relators lift trivially to central extensions of the packing product | [paper] |
 | quadratic norms (five-norm problem) | with periodicity kept, one compatible norm with nonzero degree-2 component can't force raw derived centralization (class-3 Lie dimension count); a cubic norm succeeds in class 3 but fails in the actual group | [paper] + **[num]** (`five_norm_certificates_check.py`) |
+| exact-leaf programming (G, G⁻¹) | the leaf-invisible kernel K ≅ F_∞ meets L × R trivially; any free H with [H, ηH] = 1 avoids K | [paper] |
+| odd-only helpers | central extension by ω = uv′ − vu′ survives compatible odd helpers but not [a, cd] | [paper] + their checks |
+| single-helper infrastructure merge | twisted conjugates of da^±d⁻¹ fail by the cubic Magnus invariant −2k(v+1)[X,[X,Y]] | [paper] |
+| affine halving | B₀ + nC: bounded-length halving holds for only finitely many m | [checked by hand] |
 | variable multiplication | no fixed finite set of mutation words multiplies two unbounded registers under an affine encoding (Lipschitz) | [paper] |
 
 ## 4. Restoring-group resource laws

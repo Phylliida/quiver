@@ -144,4 +144,6 @@ Computability is essential: without it the statement is trivial.
 
 An explicit Collatz quiver below 54 needs a Collatz group with ≤ 6 relators (giving 50; see
 `docs/size-reduction/PROVER-PROMPT-COLLATZ-6REL.md`), or fewer infrastructure normals.
+- **Batch 19 (prover):** a direct binary Collatz machine (18 states, 28 rules, ×3 transducer) compiled to a
+  **48,435-vertex** quiver, paper-level. It is a different, non-group encoding; ours is the verified 54.
 

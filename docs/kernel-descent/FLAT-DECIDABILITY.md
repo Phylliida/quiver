@@ -560,3 +560,39 @@ The escape lemma only needs weights ≥ 2; the minimum here is 12.
   imposed directly.
 - The five-norm (34) and 31/27 targets remain open. 35 stays the conditional bound; our verified target is 60/68 via
   the norm route.
+
+## Programming kernels and the generalized leaf compiler (`improved-gadget-3.txt` lines 24386–27407), review 2026-12-01 (read in full)
+Checks: `batch19_checks.py` (exact).
+- **G, G⁻¹ infrastructure is an HNN extension** [paper]: P_H = ⟨L × R, c | c fixes M = ⟨ab, ba⟩, cVc⁻¹ = U⟩.
+  - The exact-leaf programming kernel K satisfies **K ∩ (L × R) = 1** and **K ≅ F_∞** (Bass–Serre).
+  - Any free H with [H, ηH] = 1 has H ∩ K = 1.
+  - So exact-leaf programming is impossible with this infrastructure.
+- **Odd-helper obstruction** [paper + their 278-helper check]: a central extension of 𝒜 by the cocycle
+  ω = uv′ − vu′ survives all compatible odd-translation helpers but kills [a, cd] (coordinate 4).
+- **Escape: preserve consequences, not words.**
+  - With the enlarged kernel K₊ (relative to helper 1), the compatibility quotient's conjugate-generator subgroup is
+    ℤ⁴ ⋊_Φ ℤ. **[num, mine: det Φ = 1, (Φ − I)² = 0.]**
+  - **K₊ ∩ (L × R) = [L,L] × ker ε_R** [paper].
+  - An explicit lift of [c,d] (60 letters) gives a 27-vertex numeric platform [their checks].
+- **Third helper, two channels** [paper]: root qT and leaf σ(t)·a·s·T are independently programmable. The leaf law also
+  prescribes the HNN conjugation csc⁻¹ (new instruction type). There is a logical-independence certificate in char 5/7
+  truncated algebras, and a 31-vertex numeric sample (helper of 2,887 letters).
+- **Generalized leaf compiler** [paper; uses Ol'shanskii CEP]: one spare root norm plus the generalized leaf centralizes
+  an arbitrary q ∈ [D,D], with D = ⟨V, t²⟩.
+  - So **two arbitrary relators fit at 31 vertices**.
+  - Three relators fit at **35** via a tree-shaped selector (an alternative route to their conditional 35).
+- **Obstructions** [paper]:
+  - spare-root (κ(p)p ∈ M ⇒ κ(p)p = 1, via index support);
+  - the original leaf alone is insufficient: **[num, mine: the S₄ model c = (34), d = (123) gives s = (13)(24),
+    csc⁻¹ = τ(s) = (14)(23), [s,U] ≠ 1]**;
+  - the square compiler gives only [q²,[D,D]] = 1, and the square can't be removed abstractly: **[num, mine: S₄,
+    q = (13)(24)]**;
+  - no single helper of the twisted-conjugation family gθ(x)⁻¹(da^±d⁻¹)x·n can supply both infrastructure relations
+    (cubic Magnus invariant −2k(v+1)[X,[X,Y]]).
+- **Our cross-reference (important).** Their soundness audit step C ("two data rows: the flag 0 ⊂ L₀ ⊂ L₀^⊥ ⊂ V makes
+  h⁻¹ιhι unipotent") is the **same flag argument we showed invalid** (SELF-CANCEL.md, stage-3 check).
+  - Their conclusion is right, though. Our **x₀-isotropy theorem** (`Tang/Stage3/Iso.lean`, `frame2_iff`) proves the
+    two-row batch extraction correctly in our framework.
+  - Their selector architecture would need the analogous argument.
+- **Status:** their conditional 35 (Ren, CEP plus an unaudited selector chain) is now within 3 of our **verified 38**.
+  Our norm route has 4r + 26 against their 4r + 27 for one helper per relator.

@@ -367,3 +367,28 @@ and 5 states.
   4,048 elementary mutations checked on 800 restrictions. Nonaccepting inputs are correctly separated.
 - A consolidated soundness checklist for this explicit machine. Still paper-level; no formal proof.
 - **Next (the prover's):** a stack-equality machine B(u,v) ~ B* ⟺ u = v, then a direct binary Collatz program.
+
+## Nineteenth batch (`collatz quiver.txt` lines 19989–22101), coordinator review 2026-12-01 (read in full)
+Checks: `docs/kernel-descent/batch19_checks.py`.
+- **Stack-equality machine** (6 rules, 5 states).
+  - The free-group invariant I(q,u,v) = [u]P(q)[v]⁻¹ is preserved by every transition, so undirected reachability of
+    acceptance ⟺ u = v. Correct, and elegant.
+  - 11,984-vertex quiver; certificate of 272,236 mutations; derived distance window 263,132–272,236.
+- **Direct binary Collatz machine** (18 states, 28 rules).
+  - Accelerated map; an odd step strips the LSB and runs a ×3 transducer with initial carry 2.
+  - **[num, mine: the table d + 2c′ = 3b + c is exact, it computes (3n+1)/2 for all odd n < 20,000, and the
+    instruction counts 4k + 3h − 1 reproduce their table for n = 1, 3, 7, 27, 97, 871, 6171 exactly.]**
+  - Terminal-component lemma for partial deterministic maps: correct (the functional-graph argument).
+- **Quiver sizes** [paper + their checks]: 94,298 → 71,058 (reachable-support quotient) → 50,118 (sparse nullspace
+  separators) → **48,435** vertices (joint character elimination).
+  - Inclusion-minimality certificates: 8,327 ≤ N_min ≤ 9,057 within the library.
+  - Certificate for input 3: 21.1M → 7.37M mutations.
+- **Affine halving impossibility** [checked by hand, correct]: for B(n) = B₀ + nC, only finitely many m have
+  d(B(2m), B(m)) ≤ L. The proof uses polynomial entries eventually and gcd divisibility of the nonconstant
+  coefficients.
+- Rank of the reachable monomial algebra = number of designated phases (zeta matrix, det 1): correct.
+- **Three-coordinate Gram criterion:**
+  - ‖u × v‖² = ab, and primitivity ⟺ gcd(u × v) = 1.
+  - Both norms even ⇒ impossible: **[num, mine: no two orthogonal even vectors in 𝔽₂³]**.
+  - So the weight-2 characters block the compression. Their optimizer failed to run, so no new count.
+- The soundness of all these machine quivers still rests on the unrestricted extraction argument (unformalized).

@@ -341,3 +341,6 @@ explicit universal code, computable supports/enumerations, size estimates, per-p
 - 2026-12-01: collatz_quiver38 reported. Verifying.
 - 2026-12-01: collatz_quiver38 VERIFIED (existential src, Computable tgt). Committing. Both agents idle.
 - 2026-12-01: session wrap: all agent work verified+committed; agents idle.
+- 2026-12-01: user: check logs again. Last read: ig3 ≤24385, collatz ≤19988.
+- 2026-12-01: read ig3 24386-27407 + collatz 19989-22101 in full. Checking S4 cex, Phi, transducer counts.
+- 2026-12-01: batch 19 recorded; all concrete claims exact. Committing.
