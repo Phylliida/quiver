@@ -710,10 +710,16 @@ needs fewer queries per macro-step or a cheaper query, not a better count of the
 
 ### (A9) Theorem X′ interface — owned by helper "A_X" (files `E2E/A_X*.lean`)
 
-Updated 2026-12-02. **Status: statement fixed, proof in progress.** Journal: `docs/lean-ug/e2e-A-journal.md`
-("A_X agent"). The definitions are committed in `E2E/A_XBase.lean` (builds); the two theorems below will be proved in
-`E2E/A_X*.lean` (main file `E2E/A_XFrame.lean`) with exactly these statements (namespace `QuiverMutation.E2E.A`,
-`open Matrix Kac LinN CertStage DecideW`). Both statements elaborate against the current library.
+Updated 2026-12-02. **Status: PROVED** with exactly the statements below (`caps_X` `A_XFrame.lean:182`,
+**`wild_frame_X` `A_XFrame.lean:344`**), no hypothesis besides those listed; standard axioms only (29 lines in
+`Tests/Axioms5.lean`), no sorry/native_decide/new axioms, strict closure clean (302 modules for `A_XFrame`, 343 with
+the `decidePolyN6` discharge `A_XN6`). Line counts: `A_XBase` 45, `A_XAlg` 395, `A_XTree` 361, `A_XHeight` 209,
+`A_XHeight2` 157, `A_XHeight3` 222, `A_XFrame` 411, `A_XN6` 39 (1839). Journal: `docs/lean-ug/e2e-A-journal.md`
+("A_X agent"). Namespace `QuiverMutation.E2E.A`, `open Matrix Kac LinN CertStage DecideW`.
+
+**`decidePolyN6` is now unconditional** (`A_XN6.lean`): `wildFrameXStmt_holds : WildFrameXStmt` (`:18`) discharges the
+hypothesis of `A_N6Final`, giving `QuiverMutation.mutationAcyclic_in_P_N6X_sharp` (`:28`, `cost ≤ 189168·10²³
+(n+s+3)^28`) and `mutationAcyclic_in_P_N6X` (`:34`, `cost ≤ (n+s+3)^65`), for every skew `B`.
 
 **Definitions** (`E2E/A_XBase.lean`):
 ```lean
@@ -777,6 +783,34 @@ How to use: in `wild_every_run_two`, replace `wild_frame` by `wild_frame_X` (row
 `psiAt` by `psiX`, and `hminU n β` by `hminX β` (i.e. `DW n β` by `DX n β`) in the runner, `RunsValid`/`RunsDiv`,
 `wildRunFacts_chamber` and `runsDiv_of_frame` copies. The `λ₊` part of the two-test certificate still uses row `r₊`
 (`PassPlus` from `select_stage` holds for every nonzero row).
+
+**The bound.** `XN n β = 16 n (n+1) (size β + size n + 2)` (`A_XBase.lean:23`), `XN_le`: `≤ 64 n (n+1) (...)`.
+The proof gives `2^X ≤ Ξ := nβ (s+s⁻¹) √(n!(2β)^n (ρ(1+ρ))^{n−1}) · 2ρ^{n−1} J (1+T)^n / min(δ,2)` with `J = (1+δ)/δ`,
+`T = wT n β`, and `xi_le` (`A_XFrame.lean:31`) shows `Ξ ≤ 2^{6n²·sβ + 8n·sn + 4sn + 2n·sβ + sβ + n + 5} ≤ 2^{XN}`
+(`sn = size n`, `sβ = size β`; slack about a factor 2.5 in the exponent).
+
+**Proof structure (as in the checked write-up, three changes noted).**
+* `A_XAlg.lean`: `adjM0` (`:50`) `adj M₀ = D y⁻(y⁺)ᵀ`; `adjMU` (`:103`) `adj M = D w xᵀ`; `adj_rho_input` (`:152`),
+  `adj_rhoinv_input` (`:136`): `adj(ρI−c) = ρ^{n−1}D x (wᵀU)`, `adj(ρ⁻¹I−c) = D w (xᵀU)`; `ellP_L`/`ellM_L`
+  (`:170`/`:181`); `psiB_split` (`:200`); **`psiX_phiU`** (`:235`): `σ psiB_j = ρ^{n−1}|D| s |x_{r₊}| · φ_u ∘ L`,
+  `u = |w_{r₋}|/(|x_{r₊}| s²)`; **`max_rows_X`** (`:298`): the maximality hypotheses give `|x_r| ≤ |x_{r₊}|`,
+  `|w_r| ≤ |w_{r₋}|`; `ell_L_le` (`:345`, start heights `≤ nβ·max`); `abs_adj_MUX_le` (`:378`, Leibniz
+  `|adj M| ≤ n!(2β)^n`, used in place of the write-up's `(n−1)!·max(2,β)^{n−1}`).
+* `A_XTree.lean`: `det_schur` (`:25`), **`det_ge_of_forest`** (`:76`): the directed matrix-tree inequality by
+  elimination of a vertex of maximal rank (Schur complement keeps the sign pattern and does not decrease weighted row
+  sums or edge weights; pivot `≥ w`); `ym_adj_le` (`:186`, per-arrow ratio `y⁻_l ≤ (1+ρ) y⁻_k`); **`adjM0_diag_ge`**
+  (`:275`): `D y⁻_r y⁺_r = adj(M₀)_{rr} ≥ (ρ⁻¹/(1+ρ))^{n−1}` (ranking = graph distance to `r`).
+  **Change 1:** no normalization of `y^±` and no `min y ≥ R^{−(n−1)}`: the denominator uses the same vertex `r` in
+  `D y⁻_r y⁺_r` and in `p(π_r) q(π_r) = y⁻_r y⁺_r`, so the normalization cancels.
+* `A_XHeight.lean`: **`jbound`** (`:59`): every positive root of a `δ`-good `φ_u` has `|ℓ⁺|, u|ℓ⁻| ≤ J φ_u` (the three
+  kinds of `posSys_phiU'`); `iter_bound` (`:154`): `|φ_u(Φ^kβ)| ≤ 2ρ^{n−1}Jφ_u(β)`; `coord_lower` (`:184`).
+* `A_XHeight2.lean`: **`coef_sum_le`** (`:82`): `π_i = tclass B (k_i) i` has chamber coordinates summing to `≤ (1+T)^n`
+  (`SecFrame` duality in the slice order; **change 2:** weights bounded by `T = wT n β` from the trace bound, not by
+  `R` from the per-arrow ratios); **`pi_height`** (`:144`): `φ_u(π_i) ≥ √u min(δ,2) √(y⁻_i y⁺_i)` (`TF.heights`;
+  **change 3:** `min(δ,2)` in place of `J_δ⁻¹`).
+* `A_XHeight3.lean`: **`full_support`** (`:37`, `y⁺` is a Perron vector of the slice quiver, `ρ(Q) = ρ`);
+  **`iter_coord`** (`:113`, Cayley–Hamilton with `g = χ /ₘ (X − ρ)`); **`heights_X`** (`:166`).
+* `A_XFrame.lean`: `xi_le` (`:31`), **`caps_X`** (`:182`), **`wild_frame_X`** (`:344`).
 
 ### (A10) decidePolyN6 — owned by helper "A_N6" (files `E2E/A_N6*.lean`)
 

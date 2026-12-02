@@ -347,3 +347,11 @@ import QuiverMutation.E2E.A_N6Run
 import QuiverMutation.E2E.A_N6Cost
 import QuiverMutation.E2E.A_N6Bits
 import QuiverMutation.E2E.A_N6Final
+import QuiverMutation.E2E.A_XBase
+import QuiverMutation.E2E.A_XAlg
+import QuiverMutation.E2E.A_XTree
+import QuiverMutation.E2E.A_XHeight
+import QuiverMutation.E2E.A_XHeight2
+import QuiverMutation.E2E.A_XHeight3
+import QuiverMutation.E2E.A_XFrame
+import QuiverMutation.E2E.A_XN6

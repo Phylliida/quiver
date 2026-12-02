@@ -376,6 +376,34 @@ Owner: helper "A" (files lean/QuiverMutation/E2E/A_*.lean, namespace QuiverMutat
 ## A_X agent (2026-12-02)
 
 - Start: reading A_XDefs.lean, prover write-up (xbound-response-3), PROVER-INSIGHTS RX3, and the caps proof (CapsClosed, exists_good_grid, caps_height).
+- Read write-up + RX3. Locating caps_height, gstar, exists_good_grid, psiF_phiU, caps_closed, rows_facts statements.
+- Read caps_height and gstar statements. Reading CAP-LEAN-BLUEPRINT headings and key Lean API (SpectralData, ellP/ellM, pF/qF, tu, axis_chamber).
+- Mapping: step5 via posSys_phiU' classification (tclass / -tclass / regular). Looking at tclass, SecFrame, qF_tclass, ArrowIneq.
+- Plan components C1-C9 (adj transport, psiB=kappa*phi_u, max rows, grid, numerator, ab via Leibniz, D via matrix-tree elimination, normalization, denominator via posSys classification + iterates + pi_i). Reading PsiLink (adj_coxeter, eigen uniqueness).
+- Found eq_smul_of_eigvec (AdjEigen), adj_coxeter, adj_coxeter_inv. Writing E2E/A_XBase.lean (XN, DX, hminX, psiX) and a scratch check of the wild_frame_X / caps_X statements (sorry, scratchpad only).
+- Both statements elaborate (scratch, sorry). Writing blueprint (A9) interface section; committing it with A_XBase.lean.
+- Committed 4b4a081d: (A9) interface section + A_XBase.lean. Journal lines moved into this section (were interleaved with A_N6). Next: proofs, file A_XAlg.lean (adjugate transport C1-C3).
+- Key simplification: no normalization needed (choose r = i1, the projective index, in D*ym_r*yp_r bound; ratio cancels). Looking up API: U*c = -U^T, IsUnitri, companion entries, EigEq, stepS/closure, pF/qF_tclass, seed weight bound, PosRoot, wPos_or_neg, pq_ne_zero.
+- pq(tclass m i) = ym_i*yp_i exactly. M0 offdiag = -rho^-1 ppR(B_ab) - ppR(B_ba) (companion_real). Per-arrow: y-_l <= R y-_k for adjacent (EigEq). Searching U*c = -U^T lemma, closure/connected, IsUnitri, IsW inverse.
+- Found mul_reflProd_simple (V*c = -V^T, general unitri), companion_mul_coxeter, IsW.exists_inv. Reading SecFrame.sliceChamber + rest of gstar proof + caps_closed seed-weight bound (hwt).
+- Design A_XAlg: M0X = rho^-1 U0 + U0^T, adj(M0X) = D ym ypT (adj_coxeter_inv + companion_mul_coxeter), MUX = LT M0X L, adj(MUX) = D w xT, adj(rho-c) = rho^(n-1) D x (wT U), adj(rho^-1 - c) = D w (xT U), psiB split, sigma/eps choice, kappa = rho^(n-1)|D| s |x_rp|, u = |w_rm|/(|x_rp| s^2). Checking toReal lemma names.
+- A_XAlg part 1 compiles (adjM0, adjMU, adj_rho_input, adj_rhoinv_input, ellP_L, ellM_L). Writing part 2: psiB_split, psiX = kappa*phi_u o L, maximal rows, numerator, Leibniz |D|ab <= n!(2b)^n.
+- A_XAlg compiles fully (psiB_split, adj_rows_X, psiX_phiU, max_rows_X, ell_L_le, abs_adj_MUX_le). Writing A_XTree.lean: det_schur (row ops + Laplace), det_ge_of_forest (induction, eliminate argmax rank), ym_adj_le (per-arrow), dist from r via stepS iterates, adjM0_diag_ge.
+- A_XTree part 1 compiles (det_schur, det_ge_of_forest). Writing part 2: M0X entries, M0X*ym = 0, ym_adj_le, distance ranking, adjM0_diag_ge.
+- A_XTree compiles (adjM0_diag_ge: adj(M0)_rr >= (rho^-1/(1+rho))^(n-1)). Planning A_XHeight (H1 J-bounds via PSetT cases, H2 iterates, H3 coordinate lower bound, H4 g(Phi) Cayley-Hamilton argument, H5 full support via slice quiver sd, H6 coefficient sum <= (1+T)^(n-1), H7 TF.heights at pi_i). Looking up rho uniqueness, eq_smul_of_eigvec, charpoly lemmas.
+- Writing A_XHeight.lean part 1: jbound (H1), iter_bound (H2), coord_lower (H3, via integer inverse N of w), sum_le_of_rec + coef_bound (H6), heights at pi_i (H7).
+- A_XHeight part 1 compiles (sum_le_of_rec, jbound, iter_bound, coord_lower). Next A_XHeight2: fin recursion, coef_sum_le (H6), pi_height (H7), full_support (H5, slice quiver sd, rho uniqueness), iter_coord (H4, g = charpoly /m (X - rho), Cayley-Hamilton), heights_X assembly.
+- A_XHeight2 compiles (fin_sum_le_of_rec, coef_sum_le, pi_height). Next A_XHeight3: full_support, iter_coord, heights_X.
+- A_XHeight3 compiles first try: full_support, iter_coord, heights_X done. Next A_XFrame: xi_le (numeric Xi <= 2^XN), caps_X, wild_frame_X. Exponent budget: 6n^2 sb + 8n sn + 4sn + 2n sb + sb + n + 5 <= XN.
+- xi_le compiles (needed explicit steps; nlinarith timeouts in big context). Writing caps_X and wild_frame_X.
+- caps_X compiles. Writing wild_frame_X (copy of wild_frame_rows tail: Setting, DInv via TF.descent_start_inv, chamber_order).
+- wild_frame_X compiles. All A_X files done. Building modules, strict closure, scratch axioms.
+- Strict closure 302 clean; no sorry. Line counts: Alg 395, Base 45, Tree 361, Height 209, Height2 157, Height3 222, Frame 411 (1800 total). Scratch axioms (26 decls).
+- Axioms 26/26 standard. A_N6 committed decidePolyN6 conditional on WildFrameXStmt (A_N6Run.lean:155, same statement). Writing A_XN6.lean: wildFrameXStmt_holds and unconditional mutationAcyclic_in_P_N6X(_sharp).
+- A_XN6 compiles. Building it, closure, axioms of discharge lemmas; then imports + Axioms5 + root build + check_axioms 5.
+- A_XN6 closure 343 clean; axioms standard. Appended 8 imports + 29 axiom lines; root build + check_axioms 5 (bg).
+- Updating blueprint (A9) section: status proved, declarations, XN, line counts.
+- Library build OK (lib exit 0); check_axioms 5 OK (636/636). Committing.
 
 ## A_N6 agent (2026-12-02)
 
