@@ -1,0 +1,138 @@
+I found a proof using the reciprocal-side entry bound in §3.9. The key to the denominator is that the first \(n\) Coxeter iterates of any slice simple root collectively meet every slice coordinate. Thus \(\delta\)-goodness is needed only once to compare the smallest simple height with the largest, rather than once per vertex.
+
+
+Theorem X holds with **\(C=16\)**, using the reciprocal-side entry bound of §3.9 as stated. Two features of the proof are important: the balanced adjugates have the **same scalar factor** when expressed using the transported Perron vectors, and the smallest slice height can be compared with the largest using just **one** application of the \(\delta\)-margin.
+
+Write \(R=1+\rho\) and \(t=\rho^{-1}\). Fix the frame \(L\) and acyclic matrix \(U_0\) from §3.3. Normalize \(y^+,y^-\) to each have infinity norm one. This does not affect the required good-point property: rescaling the two vectors rescales \(u\) and every wall parameter by the same factor when representing the same functional up to positive scale. By §3.11,
+\[
+\min_i y_i^\pm\ge R^{-(n-1)}.
+\tag{1}
+\]
+
+### 1. A bound for the product of the two transported vector norms
+
+Set
+\[
+x=L^{-1}y^+,\qquad w=L^{-1}y^-,
+\qquad a=\|x\|_\infty,\quad b=\|w\|_\infty .
+\]
+We claim that
+\[
+\sqrt{ab}\le \sqrt n\,(1+\beta)^n R^{n-1}.
+\tag{2}
+\]
+
+Consider \(M_0=tU_0+U_0^{\mathsf T}\). Its right nullvector is \(y^-\), and its left nullvector is \((y^+)^{\mathsf T}\), by the two Coxeter eigenvalue equations. Its nullity is one, so
+\[
+\operatorname{adj}(M_0)=D\, y^-(y^+)^{\mathsf T}.
+\]
+We first show \(D\ge R^{-2(n-1)}\). Conjugate \(M_0\) by the positive diagonal matrix with diagonal \(y^-\), taking \(K=\operatorname{diag}(y^-)^{-1}M_0\operatorname{diag}(y^-)\). This has row sums zero, and on each edge of the underlying graph both off-diagonal entries are negative with magnitude at least \(t/R\): the unscaled magnitude is at least \(t\), and the ratio of the two adjacent coordinates of \(y^-\) is at least \(1/R\) by §3.11.
+
+For any vertex \(r\), the principal cofactor of \(K\) there is at least \((t/R)^{n-1}\). Indeed it is the sum of the weights of the spanning trees directed towards \(r\), with edge weights \(-K_{ij}\). To see the formula, expand the minor row by row using the summands \((-K_{ij})(e_i-e_j)^{\mathsf T}\), with column \(r\) deleted. A chosen directed cycle gives determinant zero, and a tree towards \(r\) gives determinant one for the unweighted rows, by ordering the vertices by distance from \(r\). At least one such tree exists by connectedness. The principal cofactor is unchanged by the diagonal conjugation, so
+\[
+D\,y^-_r y^+_r\ge (t/R)^{n-1}.
+\]
+Both coordinates are at most one and \(t\ge 1/R\), proving the lower bound on \(D\).
+
+Now \(M=tU+U^{\mathsf T}=L^{\mathsf T}M_0L\), so unimodularity gives
+\[
+\operatorname{adj}(M)=D\,w x^{\mathsf T}.
+\tag{3}
+\]
+On the input side, \(M=U(tI-c)\), hence
+\[
+\operatorname{adj}(M)=\operatorname{adj}(tI-c)\,U^{-1}.
+\]
+Here we use specifically the **unbalanced reciprocal-side** estimate in §3.9,
+\(\max_{ij}|\operatorname{adj}(\rho^{-1}I-c)_{ij}|\le n(1+\beta)^n\). No absolute entry bound at \(\rho\), or Liouville lower bound on an individual entry, is needed. Every column of \(U^{-1}\) has absolute column sum at most \((1+\beta)^{n-1}\): expand the unitriangular inverse in increasing paths ending at that column, of which at most \(\binom{n-1}{k}\) have length \(k\), each with weight of magnitude at most \(\beta^k\). It follows from (3) that
+\[
+Dab\le n(1+\beta)^{2n}.
+\]
+Together with the lower bound on \(D\), this proves (2).
+
+### 2. A good grid point with bounded start heights
+
+The identity \(\rho U+U^{\mathsf T}=\rho M^{\mathsf T}\) and (3) give the two adjugates in precisely the normalization of §1:
+\[
+\begin{aligned}
+\operatorname{adj}(\rho I-c)&=\rho^{n-1}D\,x w^{\mathsf T}U,\\
+\rho^{n-1}\operatorname{adj}(tI-c)&=\rho^{n-1}D\,w x^{\mathsf T}U .
+\end{aligned}
+\tag{4}
+\]
+Choose \(r_+\) attaining \(|x_{r_+}|=a\) and \(r_-\) attaining \(|w_{r_-}|=b\). Since \(w^{\mathsf T}U=\ell^+\circ L\) and \(x^{\mathsf T}U=\ell^-\circ L\), the two grid signs can be chosen so that \(\psi\circ L^{-1}\) is a positive multiple of \(\phi_u=\ell^+-u\ell^-\), with
+\[
+u=\frac{b}{a s_j^2}.
+\]
+By the wall-period grid statement of §3.8, choose \(j\) making this \(u\) \(\delta\)-good. The resulting \(\psi\) is admissible by §3.4.
+
+For every start vector, the column sums of \(U\) and the choice of \(u\) give
+\[
+\frac{|\phi_u(Le_i)|}{\sqrt u}
+\le n(1+\beta)\left(\frac b{\sqrt u}+\sqrt u\,a\right)
+= n(1+\beta)(s_j+s_j^{-1})\sqrt{ab}.
+\]
+Since \(1\le s_j\le\rho\), (2) yields
+\[
+\frac{\max_i|\phi_u(Le_i)|}{\sqrt u}
+\le n^{3/2}(1+\beta)^{n+1}R^n.
+\tag{5}
+\]
+
+### 3. A lower bound on the smallest slice height
+
+Let \(\Gamma=(\gamma_i)\) be the section of §3.4, put \(h_i=\phi_u(\gamma_i)\), and write \(J_\delta=(1-e^{-\delta})^{-1}\), using natural logarithms for the wall distances. We first prove
+\[
+\max_i h_i\le 2J_\delta\,\rho^{n-1}\min_i h_i .
+\tag{6}
+\]
+
+Fix any \(\gamma_i\). For \(0<d<\delta\), both \(u e^{-d}\) and \(u e^d\) are in the same wall chamber as \(u\), so the same section has positive heights there by §3.4. Write \(A=\ell^+(\gamma_i)\) and \(B=-u\ell^-(\gamma_i)\). We have \(A+B=h_i\) and \(A+e^{\pm d}B>0\). These inequalities give \(|B|\le h_i/(1-e^{-d})\), and the same bound for \(|A|\) by multiplying the inequalities by \(e^{\mp d}\). Letting \(d\) increase to \(\delta\) gives
+\[
+|\phi_u(\Phi^k\gamma_i)|
+=|\rho^k A+\rho^{-k}B|
+\le 2J_\delta\,\rho^{n-1}h_i,\qquad 0\le k<n .
+\tag{7}
+\]
+
+The supports of these first \(n\) iterates in the basis \(\Gamma\) collectively contain **every** coordinate. In fact, their span contains every forward iterate by Cayley–Hamilton, so by the Perron limit and nonvanishing in §3.5 it contains \(y^+\). In the basis \(\Gamma\), \(y^+\) has no zero coordinate: the Euler matrix there is that of the connected acyclic \(Q_\kappa\) by §3.4, so this vector is proportional in those coordinates to its positive right \(\rho\)-eigenvector. In particular one of the first \(n\) iterates has a nonzero coefficient at a coordinate of maximum \(h_j\). That iterate is a real root, so its \(\Gamma\)-coefficients are integers all of one weak sign (§3.4, §3.7). Its absolute height is therefore at least \(\max_j h_j\). Using (7) for an \(i\) of minimum height proves (6).
+
+To bound the maximum height from below, use a section projective \(\pi_i=\Phi^{\kappa_i-1}P_i\). By §3.5,
+\[
+p(\pi_i)q(\pi_i)=y^-_i y^+_i,\qquad
+\frac{p(\pi_i)}{q(\pi_i)}=t_{\kappa_i-1,i}\le u e^{-\delta},
+\]
+where the last inequality uses the definition of \(\kappa_i\) and goodness. Both projective evaluations \(p(\pi_i),q(\pi_i)\) are positive. Hence
+\[
+\phi_u(\pi_i)\ge J_\delta^{-1}u q(\pi_i)
+\ge J_\delta^{-1}\sqrt{u\,y^-_i y^+_i}
+\ge J_\delta^{-1}\sqrt u\,R^{-(n-1)}
+\tag{8}
+\]
+by (1).
+
+The multiplicities of \(Q_\kappa\) are those of \(B^0\), each at most \(R\): for an arrow \(k\to l\) of multiplicity \(N\), the equations of §3.11 give \(R y_k^+\ge\rho N y_l^+\) and \(R y_l^+\ge N y_k^+\). By the projective identity \(\pi_i=\gamma_i+\sum_j N^{Q_\kappa}_{ij}\pi_j\) of §3.4 and acyclicity, the coefficient sum of \(\pi_i\) in \(\Gamma\) is at most \((1+R)^{n-1}\), by counting increasing paths from \(i\) in a topological order. Thus \(\phi_u(\pi_i)\le(1+R)^{n-1}\max_j h_j\). Combining (6) and (8) now gives
+\[
+\frac{\min_i h_i}{\sqrt u}
+\ge
+\frac{1}{2J_\delta^2\,\rho^{n-1}[R(1+R)]^{n-1}}.
+\tag{9}
+\]
+
+### 4. The constant
+
+Remove all factors \(z-1\) from the monic integral characteristic polynomial of \(c\). What remains takes a nonzero integer value at \(1\), has \(\rho\) as a root, and all its roots have modulus at most \(\rho\). Consequently \(1\le(\rho-1)R^{n-1}\). Using \(\ln\rho\ge(\rho-1)/\rho\) and the \(\delta\) of §3.8 yields
+\[
+J_\delta\le 1+\delta^{-1}\le (4n+3)R^n.
+\]
+By §3.4 the ratio defining \(2^X\) is exactly the ratio of the heights bounded in (5) and (9). Since \(1+R\le R^2\), we obtain
+\[
+2^{X(U,\psi)}
+\le 2n^{3/2}(4n+3)^2(1+\beta)^{n+1}R^{7n}.
+\]
+For \(n\ge2\), the base-two logarithm of the leading factor \(2n^{3/2}(4n+3)^2\) is at most \(7n\). Since \(s\ge1\) and \(R>2\), this proves
+\[
+\boxed{\displaystyle
+X(U,\psi)\le 16n\bigl(\log_2(1+\rho)+s\bigr).}
+\]
+The chosen functional is on the balanced grid itself, with the positive transport multiple and the wall margin required in Theorem X.

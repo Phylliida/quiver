@@ -1507,3 +1507,36 @@ to exploit Theorem X.
 
 **XBOUND v5.** Target X ≤ C·n·(log₂(1+ρ) + s). With log₂(1+ρ) ≤ n(½log₂n + s) (Mahler/Hadamard), steps go from
 O(n¹⁰s) to O(n⁷(s + log n)), so the total cost goes from Z⁵⁷ to about Z⁵⁴.
+
+## RX3 Theorem X proved, with one repaired input (prover-prompt-xbound-response-3.txt; checked 2026-12-02)
+
+**Claimed result:** X ≤ 16n(log₂(1+ρ) + s) at a δ-good grid point. The rows r₊, r₋ are chosen to maximize |x_r| and
+|w_r|, where x = L⁻¹y⁺ and w = L⁻¹y⁻ (normalized so that ‖y^±‖∞ = 1).
+
+**Steps, all checked:**
+1. Write adj(ρ⁻¹U₀ + U₀ᵀ) = D·y⁻(y⁺)ᵀ. The directed matrix-tree theorem, applied to diag(y⁻)⁻¹M₀diag(y⁻) (row sums zero,
+   edge weights ≥ ρ⁻¹/R by the per-arrow ratios), gives D ≥ R^{−2(n−1)}.
+2. With M = ρ⁻¹U + Uᵀ = LᵀM₀L, we get adj(M) = D·w·xᵀ. Then adj(ρI−c) = ρ^{n−1}D·x·(wᵀU) and ρ^{n−1}adj(ρ⁻¹I−c) =
+   ρ^{n−1}D·w·(xᵀU). So the **balanced normalization carries the same scalar**, and u = b/(a·s_j²).
+3. The start heights satisfy |φ_u(Le_i)|/√u ≤ n(1+β)·R·√(ab).
+4. **One δ-comparison** gives max hᵢ ≤ 2J_δ ρ^{n−1} min hᵢ. The iterates Φ^kγ_i (k < n) span a space that contains y⁺
+   (Cayley–Hamilton and the Perron limit), and y⁺ has full support in Γ, so some iterate meets the coordinate of max h.
+5. The projective πᵢ gives φ_u(πᵢ) ≥ J_δ⁻¹√u·R^{−(n−1)}, with coefficient sum ≤ (1+R)^{n−1}, so
+   min h/√u ≥ 1/(2J_δ²ρ^{n−1}[R(1+R)]^{n−1}).
+6. J_δ ≤ (4n+3)Rⁿ, using (ρ−1)R^{n−1} ≥ 1.
+
+**The broken input, which was my prompt's error.** Step 3 used |adj(ρ⁻¹I − c)ᵢⱼ| ≤ n(1+β)ⁿ, attributed to §3.9.
+* Lean does not prove this. `rows_facts` bounds these entries only by cC n β, and CAP.md's X₁ is (n−1)!(2Θ)^{n−1} with
+  Θ = n(1+β)ⁿ.
+* Numerically the bound held in every case tested (max ratio 0.21 over 69 quivers), but it is unproved.
+* **Repair:** D·a·b = max|adj(M)ᵢⱼ| ≤ (n(1+β)²)^{(n−1)/2} by Hadamard on M, whose rows have ℓ₂-norm ≤ √(4+(n−1)β²).
+  This gives 2^X ≤ 2(4n+3)²·n^{(n+3)/4}·(1+β)^{(n+1)/2}·R^{7n−4}.
+
+**Corrected theorem (X′):** X ≤ 16n·(log₂(1+ρ) + s + log₂n). With log₂(1+ρ) ≤ n(½log₂n + s), this gives
+X̂ = O(n²(s + log n)).
+
+**Consequences for the decider:**
+* It must use the balanced grid and the maximizing rows, which are found by n comparisons of adjugate entries with
+  exact sign queries.
+* Expected machine-checked cost: about Z²⁸, down from Z⁴⁰. The entry cap size goes from Z⁷ to about Z⁴, NN from Z¹¹
+  to Z⁸, queries per macro-step from Z⁹ to Z⁶, and query cost from Z¹⁹ to Z¹³.

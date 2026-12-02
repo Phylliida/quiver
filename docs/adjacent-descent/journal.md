@@ -1338,3 +1338,6 @@ statement shape (what "blocked" means in the source game, what cycle data blocki
 - Checked Lean: DW = n·BnC is the height-floor denominator (hminU = ψ(wU)/DW), EW = n!·DW^n. So X̂ sets all bit sizes:
   with X̂ ~ n²(s+log n): size EW Z⁷→Z⁴, NN Z¹¹→Z⁸, queries/macro Z⁹→Z⁶, query cost Z¹⁹→Z¹³ ⇒ total Z⁴⁰ → ~Z²⁸.
   Earlier "only 3 powers" estimate was wrong. XBOUND v5 motivation updated (v5 copy in old/).
+- USER: prover response 3 to XBOUND (v5): docs/adjacent-descent/prover-prompt-xbound-response-3.txt. Reading.
+- Prover-3 claims Theorem X with C=16. Steps 1-4 check on read (matrix-tree D bound, adj identities (4), one-δ comparison via Cayley–Hamilton support, projective lower bound, Mahler-type ρ−1 ≥ R^{1−n}). Key input to verify: |adj(ρ^{-1}I − c)_ij| ≤ n(1+β)^n from §3.9 (Lean hbdM?).
+- RX3: prover-3 proof checked; only flaw = misquoted §3.9 bound (my prompt error); Hadamard on M repairs: X ≤ 16n(log2(1+ρ)+s+log2 n). Prompt §3.9 corrected (v5b in old/). PROVER-INSIGHTS RX3.

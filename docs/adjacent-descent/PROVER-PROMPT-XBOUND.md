@@ -207,8 +207,9 @@ logarithmic steps. Some j makes u_j *δ-good*: |log u_j − log t_{m,i}| ≥ δ 
   eigenvectors. It is bounded: |λ(a)·(y·U)(b)|/|λ·y| ≤ Kc(n,β) for the left/right ρ-eigenvectors of c, with
   Kc ≤ KcN = n(1+β)·cCN·(1 + n·cCN)^{n−1}.
 * **Here** cBN = n(1+β)ⁿ + (1+β)ⁿ + 1 and cCN = n!·cBNⁿ.
-* **r in input terms:** r_a = |λ₋(e_a)|/(s²|λ₊(e_a)|). For adjugate rows, |λ±(e_a)| ≤ X₁ := n(1+β)ⁿ, and nonzero
-  entries are ≥ X₁^{1−n} (Liouville).
+* **r in input terms:** r_a = |λ₋(e_a)|/(s²|λ₊(e_a)|). With Θ = n(1+β)ⁿ (a bound for ρ), adjugate entries satisfy
+  |λ±(e_a)| ≤ X₁ := (n−1)!·(2Θ)^{n−1}, and nonzero entries are ≥ X₁^{1−n} (Liouville). (An earlier version of this
+  prompt misstated X₁ as n(1+β)ⁿ.)
 * **Lower bounds** on min_k φ_u(γ_k) use the δ-goodness margin through KgInvN = (1 + n(1+β)·cCN)^{n−1}·(n·cCN).
 * **The closed form:**
   BnC = (KcN+1)·(LamN²·cCNⁿ + cCNⁿ + 2)·(2(2n+1)·LamN·(LamN+1)^{n−1})·(KgInvN(n, wT(n, wT(n,β))) + 1),
