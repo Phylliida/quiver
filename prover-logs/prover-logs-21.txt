@@ -1,0 +1,252 @@
+Yes. The signed-witness argument extends from **one moving root against a fixed witness** to **two moving sets of roots, with firings in either direction**. The useful point is that a firing from the second set back into the first need not reset the potential: it can increase the *same* scalar as a firing in the original direction.
+
+### Two-sided sweep lemma
+
+Let $I,J$ be disjoint sets of positions. Attach fixed integer weights $1\le u_i,v_j\le V$ to their positions, and put
+$$
+G=\left\langle\sum_{i\in I}u_i\gamma_i,\ \sum_{j\in J}v_j\gamma_j\right\rangle.
+$$
+Consider a stretch of ordinary firings across this cut. Write $i\gets j$ for firing $\gamma_i$ at $\gamma_j$. Assume:
+
+1. Each side is internally obtuse throughout the stretch.
+2. At each firing, the **reducing** node satisfies the witness inequality on its own side. Thus for $i\gets j$ we require
+   $$
+   \left\langle\gamma_j,\sum_{\ell\in J}v_\ell\gamma_\ell\right\rangle\le-1,
+   $$
+   and for $j\gets i$ we require
+   $$
+   \left\langle\gamma_i,\sum_{k\in I}u_k\gamma_k\right\rangle\le-1.
+   $$
+
+A **sweep** is a subinterval in which every edge of $I\times J$ fires at least once, **in either direction**. Then the number $N$ of disjoint sweeps in the stretch satisfies
+$$
+\boxed{\displaystyle
+N\le
+\frac{2\log_2(1+2V^2 n\,2^X)}
+     {\log_2(1+1/(V+1))}.}
+$$
+In particular, for the pattern-lemma weights $V=231$, the bound is linear in $X+\log_2(n+1)$. There is no factor for the number of changes of firing direction or the number of different top positions.
+
+### Proof
+
+Write $p_{ij}=\langle\gamma_i,\gamma_j\rangle$. At a firing $i\gets j$ of value $p$, the change of $G$ is exactly
+$$
+\Delta G=-u_i p\left\langle\gamma_j,\sum_{\ell\in J}v_\ell\gamma_\ell\right\rangle\ge u_i p.
+$$
+At a reverse firing $j\gets i$, likewise $\Delta G\ge v_jp$. Thus $G$ is nondecreasing, even in the gaps between sweeps.
+
+The key observation concerns an **unordered cross edge** $\{i,j\}$. Firing that edge in either direction negates $p_{ij}$. Every other firing leaves $p_{ij}$ unchanged or increases it. For example, if $i\gets\ell$ with $\ell\in J\setminus\{j\}$ fires with value $q$, then
+$$
+p_{ij}'=p_{ij}-q\langle\gamma_\ell,\gamma_j\rangle\ge p_{ij}
+$$
+by obtuseness of $J$. The only other case that can change $p_{ij}$ is $j\gets k$ with $k\in I\setminus\{i\}$, handled by obtuseness of $I$. This is why changing direction does not break the first-firing and last-firing estimates.
+
+Fix a sweep, with scalar endpoints $G_0,G_1$, and denote its gain by $D=G_1-G_0$. Let $a_{ij}$ be the total value fired on edge $\{i,j\}$ in both directions combined. Before its first firing the edge pairing can only increase; after its last firing it can only increase from the negative of the last fired value. Hence
+$$
+p_{ij}^{\rm start}\le a_{ij},
+\qquad
+-p_{ij}^{\rm end}\le a_{ij}.
+$$
+Put $A_*=\sum_{ij}u_i v_j a_{ij}$. Summing gives
+$$
+G_0\le A_*,
+\qquad
+-G_1\le A_*.
+$$
+Moreover, **$A_*\le VD$**, not merely $V^2D$: a firing $i\gets j$ contributes $u_i v_jp$ to $A_*$ but at least $u_ip$ to $D$, and the reverse direction gives the same estimate with $u,v$ interchanged.
+
+There is also an absolute cap $A_*\le H:=V^2 n\,2^X$. Indeed, each unit fired lowers the sum of heights by at least $h_{\min}$, and the sum at the start of the stretch is at most $nH_0$.
+
+Now use the nondecreasing function
+$$
+L(G)=\operatorname{sgn}(G)\log_2\!\bigl(1+\min\{|G|,2H\}\bigr).
+$$
+Every sweep increases $L$ by at least $\log_2(1+1/(V+1))$. To see this when $0\le G_0<G_1$ and there is no clipping, use $G_0\le VD$ and the positive integer $D\ge1$:
+$$
+\frac{1+G_1}{1+G_0}
+=1+\frac{D}{1+G_0}
+\ge 1+\frac{D}{1+VD}
+\ge 1+\frac1{V+1}.
+$$
+If the upper endpoint is clipped, then $G_0\le H$, so the ratio is at least $(1+2H)/(1+H)\ge 3/2$. The case $G_0<G_1\le0$ follows by applying the same calculation to $-G_1<-G_0$, since $-G_1\le VD$ and $-G_1\le H$. A strict crossing of zero gains at least one by integrality. Telescoping over disjoint sweeps now gives the displayed count. $\square$
+
+The earlier lemma is the case $I=\{i\}$ with no reverse firings: the singleton side needs no witness inequality because it never supplies a reducing node. The genuinely new case is when **both sides change**. Also, the proof uses full edge coverage only to establish the endpoint bounds: it suffices that every edge with $p_{ij}^{\rm start}>0$ **or** $p_{ij}^{\rm end}<0$ fires. Edges starting nonpositive and ending nonnegative need not fire at all.
+
+For the descent problem, this identifies a class of reverse firings that can be counted as progress rather than charged as repairs. It does not show that arbitrary repairs have this property: in particular, an isolated top position can supply a reverse firing without belonging to any obtuse weighted set satisfying the required inequality.
+
+
+
+
+I don’t have a complete proof. The common-gallery bound controls the number of positive-semidefinite blocks in a reduced word for $w$, but not the number of such blocks that the **state** can process. At the start of a block supported on $J$ after prefix $g$, the relevant roots are $\{ge_j:j\in J\}$. The affine macro-firing rule requires its firing roots to be present in the current state; the gallery factorization does not ensure that they are. The additive parabolic lifting argument handles the first block but pays ordinary gallery distance for the remaining suffix, so iterating its bound does not give linearity in $X$.
+
+I cannot justify the missing state-level estimate or give valid constants $c,k$ for the unrestricted theorem.
+
+
+
+
+
+Yes. There is an **additive transfer bound for two factors with disjoint supports**. It allows both factors to have large ordinary gallery length. The key is that after the first factor is normalized, all blocked outside positions can be repaired **together**, in polynomially many single moves independent of $X$. This also handles several positions blocked by the same node.
+
+### Disjoint-factor transfer
+
+Suppose $w=uv$, where $u\in W_I$, $v\in W_J$, and $I\cap J=\varnothing$. The sets $I$ and $J$ may have edges between them; the factors need not commute. Put $r=|I|$ and $s=|J|$. Suppose the signed simple starts for the two restricted problems can be normalized in $M_I$ and $M_J$ macro-steps, respectively, with the functional for the second problem transported by $u$.
+
+Then the full problem can be solved in at most
+$$
+M_I+M_J+(n-r)U_r(X)+(n-s)U_s(X)
+   +n\bigl((n+1)^3+2\bigr)
+$$
+macro-steps. In particular, **if both $A_I$ and $A_J$ are PSD, the bound is at most $40n^4(X+1)$**. The algorithm needs the sets $I,J$, but not words for $u,v$.
+
+**Proof.** Normalize $I$. Its resulting simple system is $\{ue_i:i\in I\}$: indeed $v^{-1}e_i$ is positive for every $i\in I$, since $v$ preserves its coefficient $1$ at $i\notin J$.
+
+For the rest of the proof use **$u$-coordinates**, meaning that a physical vector $\gamma$ is written as $u^{-1}\gamma$. In these coordinates the target chamber is $v$, the normalized positions are the $e_i$ for $i\in I$, and an untouched outside root with its original positive sign is $u^{-1}e_j\in W_Ie_j$. Every root of $W_Ie_j$ has coefficient $1$ at $j$ and zero at every other index outside $I$; in particular it is standard-positive.
+
+#### 1. Locate the blocked positions exactly
+
+Leave each originally negative outside position untouched. Reduce each originally positive outside position modulo the normalized $I$, stopping at the first T-position. Define
+$$
+N=\{j\in J:v^{-1}e_j\text{ is negative}\}.
+$$
+After these reductions, the positions have the following description in $u$-coordinates:
+
+- For $j\notin I\cup N$, the position is $e_j$.
+- For $j\in N$, the position is either $-e_j$ or $s_i e_j=e_j+pe_i$ for some $i\in I$ and $p=-a_{ij}>0$.
+
+To prove this, the essential observation is
+$$
+\beta\in W_Ie_j,\quad v^{-1}\beta<0
+\quad\Longrightarrow\quad
+\beta=e_j,\quad j\in N,
+$$
+where the inequality denotes root sign. In fact $\beta$ is standard-positive, and $v\in W_J$ cannot change any coefficient outside $J$. Thus $\beta$ is supported on $J$. But $\beta-e_j$ is supported on $I$, disjoint from $J$, giving the assertion.
+
+For an originally negative position, apply the observation to $\beta=u^{-1}e_j$: the retained representative is $-e_j$. For an originally positive position, the whole reduction stays in $W_Ie_j$. If it is blocked at $i$, reflecting its endpoint $y$ gives a root $\beta=s_i y$ negative for the target. The observation gives $\beta=e_j$, hence $y=s_i e_j$. If it ends unblocked, its endpoint is antidominant on $I$. The unique such point of $W_Ie_j$ is $e_j$, since $e_j$ itself is antidominant on $I$. This endpoint is target-positive, so $j\notin N$.
+
+In particular, the algorithm identifies $N$ without computing $v$: it is exactly the set of outside positions skipped for negative sign or ending blocked.
+
+#### 2. Repair all blockers in a single restricted problem
+
+Put
+$$
+K=J^c\cup N.
+$$
+The subgroup $W_N$ is finite. Indeed, every standard-positive root supported on $N$ is sent negative by $v^{-1}$, since it is a nonnegative combination of the $e_j$ for $j\in N$. All these roots therefore belong to a finite inversion set. Write $t$ for the longest element of $W_N$, taking $t=1$ if $N$ is empty.
+
+**On the root system of $K$, the actual target signs agree exactly with the chamber $t$.** For a standard-positive root supported on $N$, both $v^{-1}$ and $t^{-1}$ send it negative. Every other standard-positive root of $K$ has a positive coefficient outside $J$, which neither element changes.
+
+Now run first-positive-pair single moves on the positions indexed by $K$. The claim is that in at most
+$$
+|K|\bigl(\ell(t)+2\bigr)
+$$
+moves they become the simple system $\{te_k:k\in K\}$.
+
+First, each starting vector of this restricted run is, up to sign, either $e_k$ or $s_i e_j$. Its depth measured from chamber $t$ is at most $\ell(t)+2$: after transport by $t^{-1}$, at most $\ell(t)$ simple reflections undo that transport, at most one more takes the root to a signed standard simple root, and one more suffices to make it negative. The first-positive-pair depth decrease from §4 applies in this restricted Coxeter system. Thus the asserted move bound reaches an obtuse basis.
+
+There is a point to check here: this restricted run did **not** necessarily start at signed simple roots. To identify its obtuse endpoint, note that its initial basis generates the whole root system of $K$ by reflections and signs. Indeed, wherever $s_i e_j$ occurred in place of a signed $e_j$, the vector $e_i$ was present, so reflecting recovers $e_j$. Reflection moves preserve this generated root system in both directions. At the obtuse endpoint, the Gram matrix of the basis is a symmetric generalized Cartan matrix. Consequently each generated real root has coefficients all of one sign in that basis. Since the basis is target-positive, its nonnegative cone therefore contains every target-positive root of $K$. The reverse inclusion in the target positive cone is immediate. The two simplicial cones coincide, and their primitive ray generators coincide. This identifies the endpoint as claimed.
+
+Finally, $\ell(t)\le (n+1)^3$ by the finite-type play bound. Crucially, this repair cost does not depend on the sizes of $u$ or $v$. Nor does it require the blocker indices $i$ to be distinct.
+
+#### 3. Normalize the second factor and lift its outside positions
+
+The longest element $t$ permutes the simple roots of $N$ up to negative sign. Thus after the repair the state consists of:
+
+- exactly the **signed simple start on $J$**: the roots $\{-e_j:j\in N\}$ and $\{e_j:j\in J\setminus N\}$;
+- the roots $te_i$ for $i\notin J$.
+
+The algorithm can recognize the first set even if the repair permuted positions. Among the outputs of the repair, the negative simple roots on $N$ have a negative coefficient at an index outside $I$, whereas the $te_i$ for $i\notin J$ are standard-positive in $u$-coordinates. Coefficients outside $I$ are identical in physical and $u$-coordinates. The positions of $J\setminus N$ never participated in the repair.
+
+Normalize the signed start on $J$ in $M_J$ macro-steps, giving $\{ve_j:j\in J\}$. Each remaining vector can now be reduced once modulo this system. Indeed, in final target coordinates it starts at
+$$
+v^{-1}te_i\in W_Je_i,\qquad i\notin J.
+$$
+Every reflection used in its reduction preserves the coefficient $1$ at $i$, so blocking is impossible. The unique antidominant endpoint in this orbit is $e_i$. This finishes the descent. Summing the costs proves the additive bound.
+
+For the stated PSD specialization, the supplied PSD normalization bound gives $M_I+M_J\le 12n^3(X+1)$. Every outside reduction on either PSD set costs at most $(n+1)^3$, by folding each finite component with ordinary firings and each affine component with one macro-firing, stopping if blocked. Combining these bounds with the repair cost gives $40n^4(X+1)$ for $n\ge2$. All actual operations are the given polynomial-time macro-steps, with fixed index order for tie breaking. $\square$
+
+The disjointness is used at one decisive place: it forces a target-negative root in $W_Ie_j$ to be **exactly** $e_j$. That turns potentially long blocked histories into one-reflection defects $s_i e_j$, which is why a single finite-parabolic repair can absorb all of them.
+
+
+
+
+
+
+
+There is a way to propagate the repair credit from a blocking node through a connected component, without any bound on the initial or final pairings. It pays for the **middle** of a reduction. The unpaid portions can be localized to at most $2r$ intervals, each of which omits a node of the component.
+
+### A trimming lemma
+
+Let $S$ be connected and obtuse, of size $r\ge 2$. Take **any** legal firing word on $S$, not necessarily ending at an antidominant position. Fix $j\in S$, and let $a_j$ be the total value fired at $j$. The word can be partitioned into:
+
+- at most $2r$ intervals each omitting some node of $S$;
+- at most $2r$ individual boundary firings;
+- one central interval on which the **total value fired at all nodes combined** is at most $r2^{r-1}a_j$.
+
+The central interval may be empty. The useful point is the logarithmic form of its bound: the logarithm of the traffic in the middle costs only $O(r+\log(1+a_j))$, irrespective of the traffic in the omitted-node intervals.
+
+**Proof.** Write $m_{k\ell}=-\langle \sigma_k,\sigma_\ell\rangle$ for distinct nodes. Suppose $k$ fires twice consecutively *among the firings of $k$*, with values $u$ and $v$. Immediately after the first firing its pairing is $-u$; immediately before the second it is $v$. Thus the intervening firings satisfy the exact identity
+$$
+\sum_{\ell\ne k}m_{k\ell}
+  \bigl(\text{total value fired at $\ell$ between the two firings}\bigr)
+=u+v.
+$$
+In particular, if the total fired at $k$ in an interval is $b$, then **each neighbor** fires total value at most $2b$ strictly between the first and last firings of $k$ there. This uses $m_{k\ell}\ge1$ on edges. Crucially, neither endpoint pairing of the original interval occurs in this estimate.
+
+Root a spanning tree at $j$ and process nodes parent before child. Start with the entire word as the retained interval. When processing $k$, trim everything before its first and after its last firing in the retained interval, and remove those boundary firings too. The two trimmed pieces omit $k$. If $k$ does not fire, set aside the whole retained interval as one piece omitting $k$ and stop. If it fires only once, the retained interval becomes empty.
+
+At the time a node $k$ is processed, its traffic is at most $2^{d(k,j)}a_j$, where $d$ is tree distance. This holds at the root by definition. Processing a parent establishes the bound for each child by the identity above, and subsequent trimming cannot increase it. In the final central interval the bound therefore holds simultaneously at every node. Summing proves the claim. $\square$
+
+### What this buys in actual macro-steps
+
+There is a deterministic reduction strategy for which the macro-steps **wholly inside the central interval** number at most
+$$
+2(r+1)^4
+\left(
+2+(r+1)^{10}
+\left[1+2\log_{232/231}\!\left(1+231r2^{r-1}a_j\right)\right]
+\right).
+$$
+Here intervals are taken in the ordinary firing expansion of the strategy; that expansion is only for analysis. In particular the estimate is polynomial in $r$ and linear in $\log_2(1+a_j)$, with no $X$ term. It holds for every choice of $j$ **on the same play**, so the strategy need not predict the blocker.
+
+To see this, use the following phases. Start each phase with empty support $D$. Stop the reduction at a T-position. Otherwise select the first positive node outside $D$ after exhausting $D$. If adjoining the node preserves positive semidefiniteness, fire it, adjoin it, and exhaust $D$ again. Exhaust finite components by ordinary firings and affine components by affine macro-firings. If adjoining the selected node would break positive semidefiniteness, fire it once and close the phase. These operations use only the tests and macro-steps of the question. Exhaustion of a PSD set costs at most $(r+1)^3$ steps by the component bounds, and $D$ enlarges at most $r$ times. Thus each phase costs at most $2(r+1)^4$ macro-steps. Every phase closed by breaking positive semidefiniteness has fired every node of some pattern-lemma witness: each node entered the support by actually firing.
+
+Here is a local count for these phases. Take **any interval** with total fired value $M$. Fix a witness $K$ with its pattern-lemma weights $v_k$, and track
+$$
+G=\sum_{k\in K}v_kp_k.
+$$
+A firing of value $p$ in $K$ raises $G$ by at least $p$, by the witness inequality; a firing outside $K$ cannot lower it, by obtuseness. In a phase charged to $K$, let $A_*$ be the unweighted total fired in $K$, and let $G_0,G_1$ be the endpoint values. Then
+$$
+G_1-G_0\ge A_*,\qquad G_0\le231A_*,
+\qquad -G_1\le231A_*.
+$$
+Indeed, each node's initial pairing is at most its first fired value, and its final pairing is at least the negative of its last fired value. Between its own firings, a node's pairing can only increase.
+
+For a charged phase wholly in the interval with $G_0\ge0$, these inequalities and $A_*\ge1$ give
+$$
+1+G_1\ \ge\ (1+1/231)(1+G_0).
+$$
+For clarity, the unit offset here follows from **integrality**: the first fired values give $G_0\le231A_*$, but the displayed growth with offset need not hold at equality. One can instead use the unshifted quantity $\max(1,G)$: once $G_0\ge1$, one has $G_1\ge(232/231)G_0$ exactly. Likewise, on the negative side, whenever $G_1\le-1$, one has $-G_0\ge(232/231)(-G_1)$. To count without any offset issue, discard the last charged phase starting at $G_0\ge1$: all preceding such phases grow from at least $1$ to at most $231M$, the latter being the largest possible **starting** value of that last phase. On the negative side discard the first phase ending at $G_1\le-1$ and argue backwards. There can also be phases arriving at or leaving zero. Equivalently, and more sharply, count **gaps** between successive charged phases: if one ends at a positive integer, that endpoint is at least $1$, and each subsequent positive starting value grows by the stated factor until the last start, bounded by $231M$; the negative case is the reverse.
+
+A direct way to obtain the claimed constants, avoiding endpoint bookkeeping altogether, is the sweep argument with clipping. Put $H=231M$ and
+$$
+L(G)=\operatorname{sgn}(G)\log_{232/231}(1+\min(|G|,2H)).
+$$
+For a nonnegative charged phase use $G_0\le231A_*$ and $A_*\ge1$. They give a factor at least $1+1/232$ for $1+G$, not necessarily $1+1/231$. To get the latter factor, use instead the integer potential with magnitude
+$$
+f(t)=
+\begin{cases}
+0,&t=0,\\
+1+\log_{232/231}\min(t,H),&t\ge1.
+\end{cases}
+$$
+Use $L_*(G)=\operatorname{sgn}(G)f(|G|)$. Before clipping, every charged phase gains at least one, by the unshifted growth or by crossing zero. Clipping can lose the gain only for the first negative-side or last positive-side phase, since $-G_1,G_0\le H$. More directly, among $s$ charged phases lying wholly on the strictly positive side, the starting values grow by a factor $232/231$, so $s\le1+\log_{232/231}H$; the identical bound holds on the strictly negative side using ending values in reverse. At most two further phases touch or straddle zero.
+
+In fact the extra endpoint constants can be eliminated by using the witness bound $231$ **strictly** on charged phases. Every such phase fires all nodes of the indefinite witness, and some weight is at most $230$, unless all weights equal $231$. In the latter case divide them all by $231$: the resulting integral row sums are still $\le-1$. Thus, choosing weights this way, the first and last fired values give the strict inequalities
+$$
+G_0\le231A_*-1,\qquad -G_1\le231A_*-1 .
+$$
+Consequently the original offset growth by $232/231$ does hold on either same-sign side. For same-sign phases, clip the magnitude of $G$ at $H$; because $A_*\le M$, clipping **at $H+M$** retains the full guaranteed additive gain $A_*$ from any same-sign starting magnitude at most $H$ (in reverse time on the negative side). Alternatively, for exactly the bound stated above, count all same-sign phases **except the last nonnegative and first nonpositive one** by offset growth up to $H$. Counting those endpoint phases and a possible crossing would give an additive three instead of one. The tighter count follows by counting *gaps*: for successive charged phases on the nonnegative side, the first starting value is nonnegative, and each gap increases $1+G_0$ by a factor at least $232/231$. Hence there are at most $1+\log_{232/231}(1+H)$ of them, and likewise on the nonpositive side. If both sides occur, or a crossing occurs, the last negative-side and first positive-side endpoint constants can be absorbed by integrality: a strictly positive start or strictly negative end has offset at least $2$, which saves $\log_{232/231}2>2$ gaps. Only starts or ends at zero lack this saving, and if both occur there is no separate crossing phase. In that case the two zero endpoints still give at most $2+2\log_{232/231}(1+H)$ phases; to save the last unit, note that each side then has total traffic strictly less than $M$, and one side has at most $M/2$. Applying its gap bound with $H/2$ saves at least one unit since $H\ge231$. This gives at most $1+2\log_{232/231}(1+H)$ charges per witness.
+
+There are at most $(r+1)^{10}$ witnesses if one fixes weights for each support. At most two phases meeting the interval are not counted by the complete charged phases inside it (the end phases, including a possible terminal phase). Substituting $M\le r2^{r-1}a_j$ gives the estimate.
+
+For a blocked reduction, §4's repair supplies the $\log_2(1+a_j)$ credit. Thus the central cost is paid up to a polynomial per episode. **What remains unpaid is specifically the omitted-node intervals**, not an arbitrary sequence of excursions throughout the reduction. The trimming argument does not give those intervals their own blocking nodes, so recursively applying it would not by itself yield the requested global bound.

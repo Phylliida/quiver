@@ -1,0 +1,128 @@
+A homogeneous strengthening of $J$ closes the escaping-$Z$ case. The key is to bound the **Rayleigh quotient** of the inverse Euler form on the height row, not its entries in the state basis. In the shadow simple basis there are two bounds in the right direction:
+
+1. The Coxeter trace of the subsystem controls the norm of its **simple-basis** Euler matrix.
+2. The squared norm of the simple height row is at most the squared norm of the **current** height row, with no change-of-basis factor.
+
+The second bound uses positivity **and integrality** of the exceptional roots. Together the bounds give a structural test even if the current inverse Euler matrix escapes in a direction not detected by the sign of $J$.
+
+Here is a complete rule set. I include an extra local rule for the $Z=\varnothing$ proof so that the conclusion does not require taking the stated “Pair and ICC silent implies bounded Gram” lemma on trust.
+
+## 1. The inverse-Euler quotient rule
+
+Test each height-sorted prefix $S$, keeping its members in state order when forming its Euler matrix $E$. Write $r=|S|$, $h=h_S$, and set
+$$
+c_E=-E^{-1}E^{\mathsf T},\qquad
+F=2r+\operatorname{tr}c_E,\qquad
+J=hE^{-1}h^{\mathsf T},\qquad H=hh^{\mathsf T}.
+$$
+
+**Rule.** Fire if $J\le 0$ or $F<r$. For $r\ge 2$, also fire if
+$$
+ (r-1)^{r-1}J^2>F^{r-1}H^2. \tag{1}
+$$
+
+This is a shape test on $(E,[h])$: rescaling the entire subsystem height row by any positive scalar has no effect. It puts **no cap** on any state entry, on any height, or on the number of steps. In particular an arbitrarily large $E^{-1}$ need not fire it. The test asks whether the current projective height direction violates a necessary simple-basis inequality.
+
+**Soundness.** Suppose the run ends obtuse. Use the shadow wide subcategory on $S$, and write its simple-basis Euler matrix as $E_0=I-N$, in topological order. Here $N$ is strictly upper triangular and nonnegative integral. Write $P=E_0^{-1}=I+N+\cdots+N^{r-1}$. The Coxeter trace is the same in either basis, by similarity. In the simple basis,
+$$
+ \operatorname{tr}c_E=-r+\sum_{i<j} P_{ij}N_{ij}.
+$$
+Since $P_{ij}\ge N_{ij}$, this gives
+$$
+ \|E_0\|_F^2=r+\sum_{i<j} N_{ij}^2\le F.
+$$
+In particular $F\ge r$. For $r\ge2$, the largest singular value of $P$ is the product of the largest $r-1$ singular values of $E_0$, since $\det E_0=1$. Applying arithmetic-geometric mean to their squares gives
+$$
+ \|P\|_2^2\le \left(\frac{F}{r-1}\right)^{r-1}. \tag{2}
+$$
+
+Let $d$ be the positive simple height row. In the simple basis the state roots of $S$ have **nonnegative integral** coordinate columns: they are roots of the wide subcategory, and the negative-root sign is excluded by their positive heights. Their coordinate matrix is invertible. A nonzero determinant term therefore matches each simple to a distinct state root containing that simple with multiplicity at least one. It follows that
+$$
+ dd^{\mathsf T}\le hh^{\mathsf T}.
+$$
+This matching is only a proof device; the algorithm does not have to find the wide simples. Now $J=dPd^{\mathsf T}>0$ by basis invariance and $P\ge I$ entrywise. Also
+$$
+ J\le \|P\|_2\,dd^{\mathsf T}\le \|P\|_2 H.
+$$
+This proves the reverse weak inequality to (1).
+
+**Coverage.** On any infinite run with nonempty $Z$, eventually $Z$ is a height-sorted prefix: its maximum height tends to zero and, if there is a complement, its minimum height there is bounded away from zero. Late changes of the basis on $Z$ are internal unimodular basis changes. Thus both $F$ and $J$ on this prefix are constant: $F$ is a trace invariant of the restricted Euler form and $J$ is an invariant of that form with its restricted covector. But $H\to0$. If $J\le0$ or $F<r$ the rule fires directly; otherwise (1) eventually holds since $r=|Z|\ge2$. **No bound on any internal or external pairing was used.** This covers both (★a) and (★b), including degenerate restrictions and arbitrary $V$.
+
+In fact the only $Z$-structure needed here follows directly from descent: a moved particle satisfies $\alpha h_p<2h_m$, so a sufficiently late $Z$-mover cannot have an outside pivot. A singleton $Z$ would then eventually never change its height, which is impossible.
+
+**Cost.** Even recomputing every prefix independently costs only $O(n^4)$ arithmetic operations per step and no history. The powers in (1) have polynomial bit length in the matrix input size; the test uses integer arithmetic and exact comparisons in the same ordered height field as $J$ (the common beacon scalar can be discarded).
+
+## 2. A local imaginary-vector test for the nonvanishing-height case
+
+Use Pair as in the question. Also test the following **flip rule** at the selected move, before committing it. Write $m,p$ for the moved root and pivot. If the move gives $m'=\alpha p-m$ with $\alpha\ge2$, put
+$$
+ u=m-m'=2m-\alpha p.
+$$
+Fire if some other state root $k$ satisfies
+$$
+ A(p,k)\le-2,\qquad A(u,p+k)>0. \tag{3}
+$$
+This costs $O(n)$ operations given the current Gram and selected move. It is a local extension of ICC, using a particular oriented difference whether or not it is null.
+
+<details>
+<summary><strong>Soundness of the flip rule</strong></summary>
+
+Both $u$ and $p+k$ have positive height and nonpositive square:
+$$
+ A(u,u)=8-2\alpha^2,\qquad A(p+k,p+k)=4+2A(p,k).
+$$
+Nonpositive square and positive height would not by themselves be enough in the ambient lattice. What matters is that **each vector belongs to the span of a state pair in whose shadow it has nonpositive square**.
+
+Here are details of the rank-two cone argument. In a run ending obtuse, the wide simple Gram of such a pair is
+$$
+ \begin{pmatrix}2&-b\\-b&2\end{pmatrix},\qquad b\ge2,
+$$
+by invariance of the determinant. In these coordinates every nonzero vector of nonpositive square has both coordinates of the same sign. Positive height chooses the positive cone. Its boundary rays are limits of directions of distinct positive real roots of this rank-two simple system. Indeed, for $b>2$ the product of the two simple reflections has determinant one and trace $b^2-2>2$; its two eigenlines are the two null lines, and its forward and backward powers on a simple root approach those lines projectively. Take the positive root sign. For $b=2$ the product is nonidentity unipotent and the same powers approach the single null ray.
+
+For clarity, the root-system sign property used here is that every real root in a simple system has either all nonnegative or all nonpositive integral coordinates. A simple reflection sends every positive real root except its own simple root to a positive root: it leaves the other coordinates unchanged. Consequently each fixed word in the ambient simple reflections negates only finitely many positive real roots. The rank-two positive real roots above are ambient positive real roots (the wide simples are positive real roots and their reflections belong to the ambient Weyl group). Hence every ambient Weyl word takes either boundary ray into the closed positive orthant, by passage to the limit. The same holds for their nonnegative span.
+
+In particular all simultaneous Weyl translates of $u$ and $p+k$ are nonnegative simple-coordinate vectors. For two integral vectors $v,w$ with this property one has $A(v,w)\le0$: reflect $v$ at a simple with positive pairing as long as possible. Its coordinate sum strictly decreases, remaining nonnegative, so the process ends with all simple pairings nonpositive. The corresponding translate of $w$ has nonnegative coordinates. Pair there and use invariance. Applying this to $u,p+k$ excludes (3).
+
+</details>
+
+## 3. Completeness when $Z=\varnothing$
+
+Suppose the run is infinite and both Pair and the flip rule stay silent. All particle heights converge to strictly positive limits $L_i$. Pair silence bounds all positive pairings by a single constant $C$, because
+$$
+ A(i,j)<h_i/h_j+h_j/h_i
+$$
+and the height ratios are uniformly bounded. Enlarge $C$ to be at least $2$.
+
+Eventually every move is a flip $m'=\alpha p-m$: a nonflip would drop the height by $\alpha h_p$, bounded away from zero. Moreover, eventually each move satisfies the **exact limit resonance** $\alpha L_p=2L_m$. Indeed there are only finitely many labelled mover, pivot and integer $\alpha$ possibilities, and every one occurring infinitely often satisfies the identity by taking limits in the flip equation.
+
+We now bound all pairings **below**. The point of (3) is that at a flip with $\alpha\ge2$, a pairing with a third particle $k$ either has a uniform lower bound after the move or does not decrease:
+
+* If $A(p,k)\ge-1$, then $A(m',k)=\alpha A(p,k)-A(m,k)\ge-2C$.
+* Otherwise, silence in (3) gives $A(u,k)\le0$ since $A(u,p)=0$. Thus $A(m',k)\ge A(m,k)$.
+
+The pairing of the moved root with its pivot is $\alpha$ after the flip. It remains to handle $\alpha=1$. Here
+$$
+ A(m',k)\ge A(p,k)-C,\qquad L_p=2L_m.
+$$
+The pair on the right has **strictly larger limit sum** $L_p+L_k>L_m+L_k$. Descending induction on the finitely many labelled pair limit sums now gives a uniform lower bound at each level: include the pairings at the start of the resonant tail, the bound $-2C$, and the already established higher-level bounds minus $C$. Unchanged pairs retain their bounds. This proves boundedness of the full integral Gram.
+
+For completeness, here is the last step from bounded full Gram to contradiction. It uses the two beacon eigenlines, not injectivity on rational vectors.
+
+<details>
+<summary><strong>Why a finite set of full Grams is impossible</strong></summary>
+
+Fix a reference ordered basis for each recurring Gram, discarding a finite transient. All bases of the same Gram are obtained from the reference by Euler isometries $P$. These commute with $c$, hence act by scalars on its two simple left eigenlines. The scalars are reciprocal: the two covectors pair nontrivially under the inverse Euler form. Indeed this form on covectors is nondegenerate and $c$-invariant, so a simple eigenspace can pair only with the reciprocal generalized eigenspace and must pair nontrivially there. The reciprocal eigenvalue is also simple.
+
+Write $a$ for the scalar on the plus line. For each reference Gram the height row therefore has the form $a v+a^{-1}w$ with fixed independent rows $v,w$ including the beacon coefficients. Bounded heights keep $|a|$ in a compact subinterval of $(0,\infty)$ by independence. The total height equals $b a+d/a$ for constants $b,d$ at this Gram, not both zero because total height is positive. Since total height converges, the possible limit points of $a$ at this Gram form a finite set (solve a quadratic on the compact domain).
+
+Across a step, $a$ is multiplied by one of finitely many fixed nonzero factors. To see this, apply the same ordered move, including sign and reordering, to the source reference basis; the result differs from the target reference by a fixed Euler isometry. The actual source isometry transports this entire operation. There are finitely many source Grams and signed moves.
+
+Thus $\log|a|$ approaches a finite set and takes increments in a finite set. Such a sequence is eventually finite-valued: subtract its nearest limit point at each time; the residual tends to zero and has increments in a finite set, hence eventually has zero increment. Restoring the sign and reference Gram still gives only finitely many height rows. This contradicts strict total descent.
+
+</details>
+
+## Result and scope
+
+Use **Pair, the inverse-Euler quotient test on height prefixes, and the selected-flip test (3)**. Pair is sound by the rank-two $J$ argument; the two other soundness proofs are above. They never preempt an obtuse ending. Every infinite run with a vanishing particle is caught by the quotient test, and every infinite run without one contradicts silence of Pair and (3). The tests do not change move selection and require neither a projective return nor a size cap.
+
+This is for every input on which the specified beacon and positive-height algorithm are defined, with no rank or blind-subspace restriction. The proof establishes eventual firing, **not** a uniform small firing time. The existing early-firing rules can be retained without affecting it; the reported empirical step counts for those rules are not measurements of the new tests.

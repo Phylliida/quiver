@@ -1,0 +1,389 @@
+I’d try to prove a **transfer lemma for one PSD gallery block, with unfinished work allowed at the end of the block**. I think requiring the state to equal the signed simple system of the next chamber is too strong. But merely requiring a nonincrease of macro-depth is too weak: it forgets *which* block the unfinished work belongs to.
+
+There’s a useful observation about where literal gallery-following fails. At a chamber $g$, put
+$$
+D(g)=\{i:\phi(ge_i)<0\}.
+$$
+Then **$D(g)$ is spherical**, even in wild type. Indeed, every positive root of the standard subsystem on $D(g)$ is a nonnegative combination of the $e_i$ there, so its image under $g$ is target-negative. But only finitely many positive roots at chamber $g$ are target-negative: their number is $\ell(g^{-1}w)$. Hence the subsystem has finitely many positive roots. In particular, the configuration in §6 where two negative walls obstruct a gallery update is not an arbitrary indefinite obstruction. *All the currently negative walls together* form a finite-type system.
+
+This suggests the following experiment on a reduced gallery. Instead of crossing one negative wall, cross the longest element of $W_{D(g)}$. This is still a reduced advance toward the target. It has a useful exact property: **on the positions in $D(g)$, the desired new state vectors are already present**, up to permutation. The longest element sends the simple roots of a finite system to their negatives up to permutation; taking target-positive representatives cancels that sign. There is no need to simulate the internal gallery at all.
+
+Now consider an outside position $j$, initially holding $y=ge_j$, and put $S=\{-ge_i:i\in D(g)\}$. There is also an exact statement here. The desired *unsigned* new chamber root $z=g w_{D(g)}e_j$ is the antidominant point of $W_Sy$ on $S$: indeed $w_{D(g)}^{-1}e_i$ is a negative simple root in $D(g)$, so $\langle z,-ge_i\rangle\le0$. Thus folding $y$ on $S$ produces precisely $z$ **unless it blocks**. This gives a clean division of labor: the internal positions cost nothing, the unblocked outside positions transfer exactly, and the only discrepancies are the blocked outside positions. It does **not** yet justify taking another such advance, because a blocked position need not hold the required wall of the new chamber.
+
+**The lemma I would look for is about the lifetime of one such discrepancy.** Suppose an outside fold blocks. Keep the actual positive root at that position, rather than trying to install the virtual chamber root by a height increase. Record the gallery block and the wall where the two diverged. Try to show that, before this position can incur a *second* discrepancy, one of three things happens:
+
+1. the first discrepancy is resolved by a fold on a PSD set of **actual state vectors**;
+2. a repair earns enough weight credit to pay for the intervening work;
+3. the position advances irreversibly past its recorded block, and the work costs only $\operatorname{poly}(n)$ macro-steps.
+
+The word **irreversibly** is essential. A bound per visit to a block would reproduce the quadratic estimate. A bound per *position and block*, plus work paid by the global weight potential, would be enough: (C2) gives only $O(\operatorname{poly}(n)(X+1))$ such pairs. Longest-element advances alone are not enough either—inside an affine dihedral gallery they may cross just one wall each time. The record has to refer to the whole PSD block, not to an individual advance.
+
+The first case I’d investigate is **one blocked outside position during a long affine block**, with all the other positions still synchronized. That isolates a concrete question: as the virtual chamber moves through the affine block, can the held-back root be synchronized in one actual affine fold and polynomially many boundary moves, or can it fall behind the *same* block repeatedly? A proof of the former would supply a state-level mechanism that (C2) and macro-depth currently lack. An example of the latter would be equally useful for choosing the invariant: it would show that a block index alone is insufficient and that the record must also carry repair credit. I don’t know which holds, but that is the point I would attack before trying to sharpen the per-reduction numbers-game estimates.
+
+
+
+
+A blocked outside position **cannot persist through a long remaining gallery on a connected affine block that interacts with it**. More precisely, once the virtual outside wall is target-negative, at most $8r^2$ ordinary crossings of that affine block remain, where $r$ is its rank. This gives a boundary-layer result for the proposed experiment: the discrepancy need not be repaired immediately, but it cannot arise early in the block. The bound is on ordinary crossings, not macro-distance.
+
+### Negative outside wall lemma
+
+Work at a virtual chamber $g$. Let $I$ be a connected affine set of rank $r$, and suppose a reduced gallery from $g$ toward the target next takes $L$ steps using only indices in $I$. Let $j\notin I$ satisfy $\phi(ge_j)<0$. Then either $j$ is disconnected from $I$, in which case its virtual wall does not move at all, or
+$$
+L\le 8r^2.
+$$
+
+**Proof.** Use $g$-coordinates and write $\lambda=\phi\circ g$. The $L$ crossed walls have distinct normals $\beta_1,\ldots,\beta_L\in\Delta_I^+$, oriented positively at the starting chamber. Since the gallery is reduced and heads toward the target, $\lambda(\beta_t)<0$ for every $t$. Also $\lambda(e_j)<0$.
+
+The key constraint is that **two standard-positive roots that are both target-negative cannot have pairing at most $-2$**. Indeed, if they did, their reflections would generate an infinite dihedral subsystem with infinitely many positive real roots in their nonnegative span. All of those roots would be target-negative. This contradicts finiteness of the inversion set in $g$-coordinates, whose size is $\ell(g^{-1}w)$.
+
+Choose a node $a\in I$ adjacent to $j$. For any crossed root $\beta=\sum_{i\in I}c_ie_i$, the constraint gives
+$$
+-1\le\langle e_j,\beta\rangle
+=\sum_{i\in I}a_{ji}c_i
+\le -c_a.
+$$
+Thus **every crossed root has $c_a\in\{0,1\}$**. It remains to count such roots; this is where connected affineness matters.
+
+Let $\delta$ be the primitive positive integral null root of $I$. The quotient lattice $\mathbb Z^I/\mathbb Z\delta$ is positive definite, integral and even, of rank $r-1$. Its norm-two vectors form a finite simply laced root system: reflection in any such vector preserves the lattice and the norm-two set. By the finite ADE root counts, there are at most $4(r-1)^2$ such vectors, also in the reducible case. Every real root on $I$ projects to one of them. Two lifts of the same vector differ by an integral multiple of $\delta$, and $\delta_a\ge1$. Consequently **at most two lifts** can have $c_a\in\{0,1\}$. Hence
+$$
+L\le 8(r-1)^2\le 8r^2.
+$$
+If $j$ has no neighbor in $I$, every reflection used fixes $e_j$. $\square$
+
+### Why an actual blocked fold triggers the lemma
+
+Take the synchronized situation from the previous message. At chamber $g$, advance virtually by the longest element $w_D$ of the descent set $D=D(g)$. For an outside position $j\notin D$, start with the actual vector $ge_j$ and fold it on the actual finite set $S=\{-ge_i:i\in D\}$. If this fold blocks, then
+$$
+\phi(gw_De_j)<0.
+$$
+
+Indeed, continue the finite fold *virtually*, ignoring the height-positivity constraint but still firing only positive pairings. Its endpoint is $gw_De_j$: this is the antidominant representative of the orbit on $S$. Each virtual firing strictly decreases the signed height. At the blocker, firing the blocking node makes that height negative; equality is excluded by genericity. The endpoint therefore has negative signed height too. This argument requires no estimate on the height or depth of the held-back actual root.
+
+Now suppose this longest-element advance lies in a connected affine block $I$, with $j\notin I$. Apply the lemma at the **new** virtual chamber $gw_D$. If the outside fold blocked, $j$ must be attached to $I$—otherwise it would not have required even one firing. So at most $8(r-1)^2$ crossings remain in the block. In particular, **every such outside fold attempted more than $8(r-1)^2$ crossings before the end succeeds and installs the exact virtual wall.** This conclusion does not assume that the affine block ends at a maximal parabolic projection.
+
+This changes the synchronization question. For a discrepancy born in the synchronized situation, we do **not** need a mechanism that tracks a held-back outside wall through an arbitrarily long interacting affine gallery. What remains is a more local transfer problem: **can the blocked actual state be put into a form suitable for the next block at polynomial cost, given that the current virtual block has only a polynomial-length tail?** Shortness of that tail alone does not answer this: the actual state is no longer the signed virtual chamber, and a pre-existing discrepancy entering the next block need not satisfy the hypothesis of the blocked-fold argument. That distinction is why the lemma localizes the obstruction but does not yet prove the global linear bound.
+
+
+
+
+
+
+
+
+
+Yes. There is a global charging lemma for the **total traffic of a reduction at a node other than its blocker**. The credit need not come from the repair, or even from the same episode. It suffices that there is a time-ordered path of weight updates back to the moving position. The delay can be arbitrarily long; what matters is the *overlap* of the charging intervals.
+
+### Delayed-return lemma
+
+Use the standard nondecreasing weights $b_i$ of §4, with weights unchanged on dihedral compressions. For a reduction $E$ of position $i$, let $a_j(E)$ be the total value fired at position $j$, counting the values inside affine macro-firings. A **transfer** $k\to l$ is an update that adds at least $b_k$ to $b_l$. Thus firing position $k$ at position $l$ transfers in the direction $k\to l$, not $l\to k$.
+
+Select any collection of reductions. For each selected $E$, choose one node $j$ with $a_j(E)>0$. Suppose that after $E$ there is a time-ordered path of transfers from $j$ back to $i$. Associate to $E$ the interval from its start through the last transfer of that path. If, **for each fixed moving position** $i$, its associated intervals have overlap at most $d$, then
+$$
+\sum_{E\ \mathrm{selected}}\log_2(1+a_j(E))
+\;\le\;
+nd\bigl(\log_2 n+(n+1)X\bigr).
+$$
+
+**Proof.** Let $B$ be the weight of $i$ just before $E$. This weight stays fixed during the reduction. By its end, $j$ has received at least $a_j(E)B$. Follow just this increment along the return path. Since weights never decrease, the increment is present at each successive position when its outgoing transfer occurs. Truncate the path at its first arrival at $i$. The final transfer adds at least $a_j(E)B$ to the at least $B$ already there. Consequently
+$$
+\log_2(1+a_j(E))
+\le
+\log_2 b_i(\mathrm{end\ of\ interval})
+-
+\log_2 b_i(\mathrm{start\ of\ interval}).
+$$
+For fixed $i$, each increment of $\log_2 b_i$ is counted at most $d$ times.
+
+To bound the final weights, observe that $F2^\Psi$ never increases. For firings and affine macro-firings, $F$ is unchanged; for ordinary dihedral compression, neither factor rises. For a sign flip with height ratio $t$, the estimate in §4 gives $F'/F\le 1/t$, while $2^{\Psi'-\Psi}=t$. Hence
+$$
+b_i h_{\min}\le F\le F_0\,2^{\Psi_0}
+\le n h_{\min}\,2^{(n+1)X}.
+$$
+Summing the overlap bound and using $b_i^0=1$ proves the claim.
+
+### Why this covers whole reductions, not just some firings
+
+Choose a **busiest node** $j(E)$, one maximizing $a_j(E)$. For total traffic $M_E$ we have
+$$
+M_E\le n\,a_{j(E)}(E).
+$$
+The localized phase count of (C10), applied to the whole reduction, bounds its macro-step cost by
+$$
+O\!\left((n+1)^{14}
+\bigl(1+\log_2(n+1)+\log_2(1+a_{j(E)}(E))\bigr)\right).
+$$
+Indeed there are at most $(n+1)^{10}$ witnesses, the localized count bounds the charges per witness logarithmically in $1+231M_E$, and each phase costs at most $2(n+1)^4$. Disconnected components can also be processed separately, at the cost of at most one extra factor $n$.
+
+Thus, for ACCEL-R, the constant and $\log_2(n+1)$ terms are already affordable by the episode count. **Every collection of reductions whose busiest nodes admit returns of polynomial overlap has total cost polynomial in $n$ and linear in $X+1$.** This includes unblocked reductions. For blocked reductions it covers even the node-omitting intervals of (C10), provided the return is from the busiest node rather than necessarily from the blocker.
+
+For example, a sufficient condition is that for each ordered pair $(i,j)$, the return from $j$ completes before the next selected reduction of $i$ having busiest node $j$. Then $d\le n-1$, regardless of how many other episodes intervene.
+
+### What failure of a return implies
+
+There is also a structural certificate when the return does not exist on a proposed interval. Immediately after the reduction, mark $j$. Whenever a transfer goes from a marked position to an unmarked one, mark its destination; for a simultaneous affine update use the marks just before that update. By induction the marks are exactly the positions reachable by time-ordered paths. If $i$ is still unmarked at the proposed deadline, at most $n-2$ updates enlarged the marked set. Removing those updates splits the interval into at most $n-1$ stretches, each with a **fixed cut** separating $j$ from $i$ and with no transfers from the marked side to the unmarked side.
+
+So the outstanding case for this charge is more specific than a mismatch between the busiest node and the blocker. It is repeated expensive traffic **without timely causal feedback**, across cuts that are one-way in the weight bookkeeping. I don't have a bound on the cost of those stretches; in particular, a one-way cut of transfers need not be an orthogonal decomposition of the root system.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+There is a one-move repair in the case where the missing position is needed by the **next** long affine block. The repair need not restore the entire signed chamber. What it restores is the more useful object: **a set of actual state vectors generating the next affine reflection subgroup**. If the two supports are disjoint, it restores the exact signed walls on the next support.
+
+Here is the precise local result. Write $g$ for the virtual chamber **after** the longest-element advance on the finite descent set $D$. Assume we are in the single-discrepancy experiment:
+
+- Every position except $j$ holds the target-positive representative of its wall at $g$, up to relabeling.
+- Position $j\notin D$ holds the root where the outside fold on $D$ blocked.
+- The next $L$ crossings of a reduced gallery toward the target use a connected affine set $J$, with $j\in J$ and $L>16n^2+2$.
+
+Then **at most one admissible ordinary move** produces $|J|$ actual state vectors in $g\Phi_J$ whose reflections generate $gW_Jg^{-1}$. If $D\cap J=\varnothing$, these vectors are precisely the target-positive representatives of $\{ge_k:k\in J\}$.
+
+The point of allowing one move is that sometimes the right move is **not to reflect the blocked root**. It is to reflect the blocking node at the blocked root and use the result as the missing affine generator.
+
+### 1. A long affine block excludes nearby outside inversions
+
+Use $g$-coordinates, write $\lambda=\phi\circ g$, and let depth in this proof mean ordinary root depth in these coordinates. Suppose $\xi$ is a standard-positive, $\lambda$-negative root outside $\Phi_J$. Suppose its support contains an outside node adjacent to $J$. I claim that
+$$
+L\le \operatorname{dp}(\xi)+8(|J|-1)^2. \tag{1}
+$$
+
+To see this, fold $\xi$ to a root $\zeta$ antidominant on $J$, so $\xi=v\zeta$ with $v\in W_J$. This takes at most $\operatorname{dp}(\xi)$ simple reflections: each positive-pairing simple reflection lowers ordinary depth, and the outside coefficients stay fixed, so the root never becomes negative. This is the ordinary no-sign-flip depth decrease of §4, applied with the standard positive system. In particular $\ell(v)\le\operatorname{dp}(\xi)$.
+
+Let $\delta_J$ be the positive null root. Then
+$$
+\langle\zeta,\delta_J\rangle
+=\langle\xi,\delta_J\rangle<0.
+$$
+Indeed, the inside coefficients contribute zero, the outside contributions are nonpositive, and at least one is strictly negative. Thus some $a\in J$ has $\langle\zeta,e_a\rangle\le-1$.
+
+For each crossed root $\alpha\in\Phi_J^+$ we have $\langle\xi,\alpha\rangle\ge-1$: both roots are $\lambda$-negative, and pairing at most $-2$ would give infinitely many inversions in their dihedral subsystem. At most $\ell(v)$ crossed roots have $v^{-1}\alpha<0$. For every other one, put $\alpha'=v^{-1}\alpha$. Antidominance gives
+$$
+-1\le\langle\zeta,\alpha'\rangle\le-(\alpha')_a.
+$$
+So $(\alpha')_a\le1$. As in the negative outside wall lemma, there are at most $8(|J|-1)^2$ such positive affine roots: modulo $\mathbb Z\delta_J$ there are at most $4(|J|-1)^2$ norm-two classes by the finite ADE root count, and at most two lifts per class with $a$-coordinate zero or one. This proves (1).
+
+The improvement over the simple-wall version is that $\xi$ can now be an **intermediate root of the blocked fold**.
+
+### 2. The first forbidden firing already lands inside the next affine subsystem
+
+Let the blocked actual root be $g\beta$, and let its blocking node be $ge_d$, $d\in D$. These are indeed the actual firing nodes in $g$-coordinates: the longest element on $D$ permutes the negatives of its simple roots to its simple roots. Write
+$$
+p=\langle\beta,e_d\rangle>0,\qquad
+\eta=s_d\beta=\beta-pe_d.
+$$
+Thus $\lambda(\beta)>0$ and $\lambda(\eta)<0$. Both $\beta$ and $\eta$ lie in $W_De_j$. They are standard-positive, since their $j$-coordinate is one and $j\notin D$.
+
+Put $N=\ell(w_D)\le4n^2$ by the finite root count. Every root in $W_De_j$ has depth at most $N+1$. If $\eta$ were outside $\Phi_J$, its connected support, containing $j\in J$, would contain an outside node adjacent to $J$. Applying (1) would give
+$$
+L\le N+1+8(|J|-1)^2,
+$$
+contrary to hypothesis. Hence
+$$
+\boxed{\eta\in\Phi_J.}
+$$
+
+This is the key localization: although the blocked root might not yet belong to the next affine subsystem, its **first forbidden image** does. No continuation of the virtual fold is needed to find it.
+
+### 3. Installing the generator
+
+If $\beta\in\Phi_J$ already, keep $g\beta$; no move is needed. Otherwise $d\notin J$, since $\beta=\eta+pe_d$. There are two cases.
+
+- **If $p=1$**, reflect the actual node $ge_d$ at $g\beta$. Its new root is $g(e_d-\beta)=-g\eta$, which is target-positive. The height strictly decreases because $\lambda(e_d)=\lambda(\beta)+\lambda(-\eta)$. This spends a node **outside** $J$ to install $-g\eta$, leaving all synchronized nodes of $J\setminus\{j\}$ untouched.
+- **If $p\ge2$**, reflect $g\beta$ at $ge_d$, taking the positive representative $-g\eta$. Here admissibility needs proof: being blocked only says that the unsigned firing would go negative, not that the sign-flipped root is shorter.
+
+For that proof, consider
+$$
+\xi=s_\eta e_d=e_d+p\eta.
+$$
+This is a standard-positive outside root, and $d$ is adjacent to the support of $\eta$ because $\langle e_d,\eta\rangle=-p$. Writing $\eta=u e_j$ with $u\in W_D$ gives $\ell(s_\eta)\le2N+1$, hence $\operatorname{dp}(\xi)\le2N+2$. If $\lambda(\xi)<0$, (1) would imply
+$$
+L\le 2N+2+8(|J|-1)^2\le16n^2+2.
+$$
+Thus $\lambda(\xi)>0$. Now the required strict height comparison follows from
+$$
+\beta-(-\eta)=pe_d+2\eta
+=\left(p-\frac2p\right)e_d+\frac2p\,\xi.
+$$
+Both terms have positive height for $p\ge2$. So this sign-flipped move is admissible.
+
+It remains to check **generation**, rather than just membership in $\Phi_J$. The installed root, up to sign and $g$, is $\theta=\beta$ in the no-move case and $\theta=\eta$ otherwise. In either case $\theta\in W_De_j\cap\Phi_J$. Finish its fold *virtually* on $D$. The endpoint is $e_j$, the antidominant representative of $W_De_j$. Each firing subtracts a positive multiple of a simple root, and the $j$-coordinate stays one, so every intermediate root is standard-positive. Starting inside $\Phi_J$, this fold therefore cannot fire outside $J$: doing so would create a negative outside coordinate. It follows that
+$$
+\theta\in W_{D\cap J}e_j.
+$$
+Since $j\notin D$, the unchanged generators at $J\setminus\{j\}$ include $D\cap J$. Together with $s_\theta$ they consequently generate $s_j$ and hence all of $W_J$. If $D\cap J=\varnothing$, the same argument gives $\theta=e_j$, proving exact synchronization on $J$.
+
+**What this settles.** A single discrepancy born in a finite longest-descent advance cannot deprive the next long affine block of its reflection subgroup, even when the two supports overlap. The remaining distinction is important: in the overlap case the available affine roots are generators, **not necessarily an obtuse simple system**. The next transfer question is therefore narrower than recovering a missing affine wall: it is whether a generating set with just one wall replaced by $\pm u e_j$, $u\in W_{D\cap J}$ and $\ell(u)\le4n^2$, can be processed at polynomial *additive* cost over an ordinary synchronized affine block.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The overlap case admits a stronger repair than just undoing the finite word $u$: **once actual state vectors generate the next affine subgroup, they can be normalized in polynomially many macro-steps, independently of the translation length**. They need not initially be obtuse. In particular, replacing one wall by $\pm u e_j$ costs only polynomial additive overhead, with no dependence even on $\ell(u)$.
+
+The key is to separate two tasks: **create one obtuse affine subset**, then **enlarge it**. The first task is the harder one. For it, a grading on the finite root system modulo the null root gives a polynomial budget that is independent of height.
+
+### Affine normalization lemma
+
+Let $J$ be connected affine of rank $r$. Work in its root lattice, allowing conjugation of the whole configuration by a chamber element. Suppose $r$ actual state vectors form a lattice basis, are positive for the target, and their reflections generate $W_J$. Then one can turn them into the target simple system of this affine subsystem using only these positions, in at most
+$$
+10^6(r+1)^{12}
+$$
+macro-steps. The strategy is deterministic and polynomial-time per step, in the same arithmetic model as the affine folding operation in the question.
+
+In the overlap application the basis hypothesis holds: replacing $e_j$ by $\pm u e_j$ for $u\in W_{D\cap J}$, $j\notin D$, preserves the absolute determinant. Signs on the other positions do not matter.
+
+### 1. Heights and a finite grading
+
+Write $\delta$ for the primitive positive null root. For this local computation use the **balanced target height** $h$: it takes the value $1/D$ on each affine target simple root, where $D$ is the sum of the affine marks. Thus $h(\delta)=1$, all positive heights are multiples of $1/D$, and $D\le 6r$ by the symmetric affine diagrams, including affine rank two.
+
+This change is only for choosing and counting moves. It preserves the positive representatives. On a positive pair it preserves the height ordering by the positive-pairs lemma and chamber connectedness. In the affine subsystem the only positive pairings between different basis vectors are $1$ and $2$. For pairing $1$ or $2$, reflecting the taller vector at the shorter and keeping the positive representative is strictly decreasing for **either** height. The compression test for pairing $2$ is also invariant: its other comparison tests the sign of a real root. Finally, legality of a firing tests the sign of its resulting root. Thus the steps below are actual admissible steps for $\phi$.
+
+Choose a second functional $h_0$ satisfying
+$$
+h_0(\delta)=1,\qquad |h_0(\gamma_i)|\le1
+$$
+on the **starting** basis. This is always possible: expand $\delta=\sum_i b_i\gamma_i$, choose a nonzero $b_i$, put $h_0(\gamma_i)=1/b_i$, and put zero on the other positions. We do not require $h_0$ to define a chamber.
+
+The difference $f=h-h_0$ descends to the positive definite quotient by $\mathbb R\delta$. The norm-two vectors of the quotient lattice form a finite simply laced root system. Choose its positive system so that $f$ is nonnegative on the finite simple roots. We use the following loose bound:
+$$
+C=4r^2.
+$$
+Both the number of finite positive roots and the coefficient sum of any finite positive root are at most $C$, by the finite ADE bounds. For the coefficient sum one can also descend by simple reflections: at a nonsimple positive root each such descent subtracts exactly one simple root.
+
+Set
+$$
+K=100(r+1)^6,\qquad T=3^{K+2}.
+$$
+Call a finite simple root **large** if its $f$-value exceeds $T$. Give it grade one and give the other finite simple roots grade zero. Extend the grade $q$ linearly to the quotient and hence to the affine lattice.
+
+Here are the two facts behind the choice:
+- If $q(z)\ne0$ for a real root $z$, then $f(z)$ has the sign of $q(z)$ and $|f(z)|>T$. Indeed, the finite root underlying $z$ has coefficients all of one sign.
+- If $q(z)=0$, then $|f(z)|\le CT$.
+
+Consequently, **as long as $|h_0(z)|<T$, every target-positive root under consideration has nonnegative grade**. Moreover, a zero-grade root in that range has height at most $(C+1)T$. This is a polynomial *log-height* bound. It is not a bound on the height of the positive-grade roots.
+
+### 2. Finding an affine subset
+
+Call the current zero-grade positions $Z$. First consider the case where their projections modulo $\delta$ are linearly independent. Run the following round.
+
+1. Make $Z$ obtuse by ordinary moves within $Z$.
+2. Fold each positive-grade vector on $Z$ by ordinary firings.
+3. If the whole system is obtuse, finish. Otherwise take a positive pair among the positive-grade vectors. For pairing $1$, reflect the taller at the shorter. For pairing $2$, compress and leave this stage.
+
+Test for dependence of the zero-grade projections at the beginning of every round. If they are dependent, leave this stage instead of running the round. All choices can use fixed index order.
+
+Here is a bound on a round, including why its folds do not block. In step 1 the span projects injectively into the finite quotient. On this projected span the actual height is a linear functional. Extend it to a choice of finite positive system compatible with its signs on the roots in the span having nonzero height; ties elsewhere can be perturbed. Every move on a positive pair in $Z$ subtracts a shorter vector from a taller one, since the pairing can only be $1$. The finite coefficient sum of the moving root therefore decreases by at least one in this choice of positive system. So step 1 costs at most $rC$ moves.
+
+Once $Z$ is obtuse and positive definite, a fold on it takes at most $C$ firings by the finite positive-root count: each firing removes one inversion on this finite subsystem. It cannot block while the sign test from §1 applies. Indeed, even the *candidate* reflected root has the same strictly positive grade as the moving vector, since the firing node has grade zero. It therefore has positive height. Step 2 costs at most $rC$ moves. After it, any remaining positive pair is of the kind specified in step 3.
+
+For pairing $1$ in step 3, the resulting vector is the positive difference of the two vectors. Its grade is nonnegative, and the sum of the grades of the state vectors decreases by the strictly positive grade of the shorter vector. For pairing $2$, the projections of the two roots are equal. Write $x,y$ in increasing height order. The candidate $y-2x$ has strictly negative grade, so it has negative height: this is precisely the compression case. Furthermore, $y-x=\delta$. Indeed $y-x$ is a positive integral multiple of $\delta$ and is primitive because $x,y$ belong to a lattice basis. Compression therefore gives an obtuse affine pair with sum $\delta$.
+
+For clarity, the use of the sign test here is not a bootstrap assumption. Initially the grade sum is at most $rC$. Each completed nonterminal round decreases it by at least one, and a round takes at most $2rC+1$ steps. Hence, up to and including the first terminal round, the requisite number of ordinary moves or candidate tests along a play is bounded by
+$$
+(rC+1)(2rC+1)<K.
+$$
+Before compression, each ordinary move multiplies the maximum absolute $h_0$-value by at most three; testing a candidate costs at most another factor of three. Starting from one, these values stay below $T$. Formally, run the argument up to the first possible failure of the sign test: the same round and step bounds up to that point rule the failure out. No estimate involving $h$ of a positive-grade vector has been used.
+
+There remains the other exit: the projections of $Z$ are dependent. In this case normalize $Z$ using ACCEL-R. Its initial height ratio for this call is at most
+$$
+D(C+1)T.
+$$
+The logarithm of this quantity is less than $3K$. Every reduction in the call is on a PSD set: each finite component costs at most its finite positive-root count, and each affine component costs one macro-firing. In particular $C+r$ bounds a reduction. The episode count of §4 thus bounds this normalization by
+$$
+3rK+(1+3rK)\,r(C+r)
+$$
+steps. This use of the episode count does not require $Z$ to start as a signed simple system: the counting argument uses the thick-step drop, the consecutive-episode drop and the lower bound on positive heights. Here the latter is $1/D$, including for all intermediate roots. The stopping condition needed is just obtuseness.
+
+The span of $Z$ contains $\delta$ by the dependence test, and normalization preserves that span. Its final Gram matrix is therefore singular, PSD and obtuse. At least one connected component is affine. This finishes the first task in every case: either the entire system is already obtuse, or there is an **actual connected obtuse affine subset**.
+
+### 3. Enlarging the affine subset
+
+Let $S$ be that subset. Its primitive null root is exactly $\delta$, not a large multiple. Indeed $\delta$ belongs to its real span, and $S$ is part of a lattice basis. Thus the primitive integral generator of the null line in $\mathbb Z S$ is also primitive in the full lattice. Its positive sign is determined by $h$. In particular,
+$$
+h(\sigma)\le1\qquad(\sigma\in S).
+$$
+
+If $S$ is not yet the full basis, some outside vector $y$ is nonorthogonal to it. Otherwise the reflection group generated by the basis would split over mutually orthogonal spans, contrary to its being the full connected affine group. More explicitly, the reflections preserve both summands, and each real root of the irreducible affine system would have to lie in one summand: its reflection belongs to the product and has rank-one difference from the identity. This would split the connected affine simple diagram.
+
+Fold $y$ on $S$ by one affine macro-firing, or do nothing if already blocked. At the endpoint some pairing is positive: the pairings with $S$ cannot all be zero, since the play acts by $W_S$ and the initial vector was not orthogonal; and their positive-mark-weighted sum is $\langle y,\delta\rangle=0$. Maximality now implies a block. Therefore the endpoint satisfies
+$$
+h(y)\le \langle y,\sigma\rangle h(\sigma)\le 2
+$$
+for some $\sigma\in S$. The last inequality is Cauchy–Schwarz in the positive definite quotient. **One affine fold has brought a possibly arbitrarily high vector down to height at most two.**
+
+Make $S\cup\{y\}$ obtuse by ordinary taller-at-shorter moves. Its total starting height is at most $r+2$, and every move decreases total balanced height by at least $1/D$. This costs at most $D(r+2)$ moves. The resulting obtuse set is still connected: before normalization the nonorthogonality graph was connected, and a partition into orthogonal components after the moves would also contain each earlier root in one of those components, by reversing the reflections. That contradicts connectedness and preservation of span. Its Gram matrix is PSD and singular, so it is a larger obtuse affine subset. Repeat at most $r-1$ times.
+
+All the operations preserve the generated reflection group, including dihedral compression. Thus the final obtuse basis generating $W_J$ is its target simple system: its positive chamber contains the target functional and is a fundamental chamber for the group it generates. Adding the stage bounds gives less than the stated $10^6(r+1)^{12}$ steps.
+
+The auxiliary computations are polynomial as well. The balanced height is obtained from the target alcove by the usual affine alcove computation. The finite quotient roots and their positive system can be computed by finite root-system operations; alternatively one can use the finite system generated by the projected affine simple roots throughout, enumerating their orbits, of size at most $4r^2$. The large threshold has only $O(r^6)$ bits.
+
+**Consequence for the transfer question.** In the single-discrepancy setup, apply the preceding one-move installation lemma, then normalize the installed affine generators by this lemma. The result is the **same target affine simple system** that one would obtain by fully normalizing the synchronized block. It is now available for affine macro-firings on other actual positions. There is no translation-length cost and no requirement that the installed generators were initially obtuse.
+
+This does not synchronize every *outside* position: in particular, when installation spends an outside node, its replacement still has to be tracked. But the obstruction from the overlapping finite support on the **inside** of the new block is removed. The remaining transfer problem concerns how many outside discrepancies can accumulate, not the cost of processing an affine subgroup once a basis generating it is present.
+
+
+
+
+

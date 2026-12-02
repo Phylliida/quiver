@@ -1,0 +1,191 @@
+There is a simultaneous repair for **all** discrepancies born in one parabolic fold. The key issue is a collision: two missing walls might both need to spend the *same* outside state vector to install their affine generators. A sufficiently long next affine block rules out exactly that collision.
+
+This gives a two-block transfer theorem. It also locates the discrepancies that the theorem does not repair.
+
+### Simultaneous transfer theorem
+
+Work in coordinates of the virtual chamber after normalizing a support $I$, and write $\lambda$ for the target functional in these coordinates. Suppose the actual state has the following form:
+
+- The nodes of $I$ are synchronized and $\lambda(e_d)>0$ for $d\in I$.
+- Each outside position $l$ is either synchronized, or holds a positive root $\beta_l\in W_Ie_l$ whose fold on $I$ blocked. In the latter case, fix any blocking node $d_l\in I$ and write
+  $$
+  p_l=\langle\beta_l,e_{d_l}\rangle>0,\qquad
+  \eta_l=s_{d_l}\beta_l=\beta_l-p_le_{d_l},\qquad
+  \lambda(\eta_l)<0.
+  $$
+
+These are post-fold hypotheses: there is **no bound** on the number of blocked positions, on the length of the preceding fold, or on the depths of the $\beta_l$.
+
+Suppose the next $L>32n^2+4$ crossings of a reduced gallery toward the target use a connected affine support $J$, with $J\setminus I\ne\varnothing$. Then:
+
+1. In at most $|J\setminus I|$ ordinary admissible moves, one can install an actual lattice basis of the $J$-subsystem generating $W_J$. No position of $I\cap J$ is spent.
+2. For every blocked $l\notin J$, the forbidden image $\eta_l$ is supported entirely on nodes **disjoint from and nonadjacent to $J$**. Thus the actual root $\beta_l$ is one specified reflection away from a root fixed by every step of this next gallery block.
+
+The second conclusion concerns the forbidden image, not its positive representative being available by an admissible move. That distinction matters for iterating the result.
+
+### Proof
+
+**1. A small-coordinate test for outside inversions.** Let $\xi$ be a standard-positive, $\lambda$-negative root outside $\Phi_J$, with an outside support node adjacent to $J$. Fold $\xi$ to an antidominant root $\zeta$ on $J$ by simple reflections, and write $\xi=v\zeta$, $v\in W_J$. As in the negative outside wall argument, we have
+$$
+L\le \ell(v)+8n^2. \tag{1}
+$$
+Indeed, $\langle\zeta,\delta_J\rangle=\langle\xi,\delta_J\rangle<0$, so $\langle\zeta,e_a\rangle\le-1$ for some $a\in J$. Every crossed root $\alpha$ satisfies $\langle\xi,\alpha\rangle\ge-1$, since two inversions pairing at most $-2$ would generate infinitely many inversions. Except for at most $\ell(v)$ crossed roots, $v^{-1}\alpha$ is positive. Antidominance then gives $(v^{-1}\alpha)_a\le1$. There are at most $8n^2$ such positive affine roots, by counting norm-two classes modulo $\delta_J$ and at most two lifts per class.
+
+The useful new point is that **one small coordinate is enough to bound $\ell(v)$**, regardless of the size of the others. Suppose $\xi_b\le1$ for some $b\in J$. During its fold the root stays standard-positive, since an outside coefficient is unchanged. Every firing at $b$ strictly decreases its nonnegative integer $b$-coordinate. Hence $b$ fires at most once. Before and after that firing the play uses only $J\setminus\{b\}$, a finite-type support. Each of those two plays has length at most $4n^2$ by the finite inversion count. Thus one can take
+$$
+\ell(v)\le8n^2+1. \tag{2}
+$$
+
+Combining (1) and (2), under our length hypothesis a standard-positive, $\lambda$-negative root having even one $J$-coordinate at most one must satisfy the dichotomy
+$$
+\xi\in\Phi_J
+\qquad\text{or}\qquad
+\operatorname{supp}(\xi)\subseteq J^\perp,
+\tag{3}
+$$
+where $J^\perp$ denotes the outside nodes nonadjacent to $J$. Here we used connectedness of real-root support.
+
+Apply this to every $\eta_l$. It lies in $W_Ie_l$, so its coordinates outside $I$ are exactly those of $e_l$. In particular, at any node of $J\setminus I$ its coordinate is zero or one. Its $l$-coordinate is one. Therefore (3) gives
+$$
+l\in J\implies\eta_l\in\Phi_J,\qquad
+l\notin J\implies\operatorname{supp}(\eta_l)\subseteq J^\perp. \tag{4}
+$$
+This proves conclusion 2 and removes the previous short-depth assumption on the forbidden images.
+
+**2. The candidate generators are short inside $J$.** Put $H=I\cap J$, a proper, hence finite-type, subset of $J$. For $j\in J\setminus I$ one has
+$$
+W_Ie_j\cap\Phi_J\ \subseteq\ W_He_j. \tag{5}
+$$
+Indeed, fold a root in the intersection to its $I$-antidominant representative $e_j$. Ordinary simple descent achieves this since the root lies in $W_Ie_j$ and $e_j$ is antidominant on $I$. The $j$-coordinate stays one, so every intermediate root stays standard-positive. A firing outside $J$ from a vector supported on $J$ would create a negative coordinate there. Thus the fold uses only $H$, proving (5).
+
+In particular, for every blocked $j\in J$ we have $\eta_j=u_je_j$ with $u_j\in W_H$. Since $\ell(u_j)\le4n^2$,
+$$
+\ell(s_{\eta_j})\le8n^2+1. \tag{6}
+$$
+
+We will use one immediate variant of (1). If $d\notin J$ is adjacent to $J$ and $u\in W_J$, then
+$$
+L>\ell(u)+8n^2\quad\Longrightarrow\quad \lambda(ue_d)>0. \tag{7}
+$$
+Indeed, $ue_d$ is standard-positive, $e_d$ is antidominant on $J$, and the proof of (1) applies directly with $v=u$ if $ue_d$ is target-negative.
+
+**3. Which repairs need to spend an outside node?** Fix a blocked $j\in J$. If $\beta_j\in\Phi_J$, keep it. Otherwise abbreviate $d=d_j$, $p=p_j$, $\eta=\eta_j$. We have
+$$
+\beta_j=pe_d+\eta,\qquad d\notin J,\qquad \langle e_d,\eta\rangle=-p.
+$$
+Thus $d$ is adjacent to $J$.
+
+Prefer to reflect $\beta_j$ at $e_d$, installing $-\eta$ in position $j$. For $p\ge2$ this is always admissible. In fact, by (6) and (7),
+$$
+\lambda(s_\eta e_d)=\lambda(e_d+p\eta)>0,
+$$
+and
+$$
+\beta_j-(-\eta)
+=\left(p-\frac2p\right)e_d+\frac2p(e_d+p\eta)
+$$
+has strictly positive height. For $p=1$ the same preferred move is admissible whenever $\lambda(e_d)+2\lambda(\eta)>0$.
+
+So the only repairs that need to **spend $d$** are those satisfying
+$$
+p_j=1,\qquad -\lambda(\eta_j)\ge\tfrac12\lambda(e_d). \tag{8}
+$$
+Individually each is easy: reflect $e_d$ at $\beta_j=e_d+\eta_j$. The result is $-\eta_j$, and the height drop is exactly $\lambda(\beta_j)>0$.
+
+**4. No two repairs need to spend the same node.** Suppose distinct $j,k\in J\setminus I$ both satisfy (8) at $d$. Put $a=\langle\eta_j,\eta_k\rangle$. Then $a\le0$. To see this, the affine quotient gives $a\le2$. If $a=1$, the difference $\eta_j-\eta_k$ is a real root, impossible because its $j,k$ coordinates are $1,-1$. If $a=2$, the difference lies on the null line of $J$, also impossible with those mixed signs.
+
+Consider the outside root
+$$
+\xi=s_{\eta_k}s_{\eta_j}e_d
+=e_d+\eta_j+(1-a)\eta_k.
+$$
+By (8) and $a\le0$ we get $\lambda(\xi)\le0$. But (6) gives
+$$
+\ell(s_{\eta_k}s_{\eta_j})\le16n^2+2,
+$$
+so (7) gives $\lambda(\xi)>0$. This contradiction proves the no-collision claim.
+
+Now perform all preferred moves first; none modifies a blocking node. Then perform all the moves that spend a node. Their source nodes are distinct by the no-collision claim, and all lie outside $J$. Consequently each move still has precisely the two operands and heights used to prove its admissibility.
+
+For every $j\in J\setminus I$, the installed root is, up to sign, in $W_He_j$: this follows from (5) for the retained $\beta_j$ and for the installed $\eta_j$, and is immediate for a synchronized position. The nodes of $H$ are unchanged. Hence the installed reflections generate $W_J$, since conjugating each installed reflection by the corresponding element of $W_H$ recovers $s_j$. The vectors also form a lattice basis of the $J$-lattice: modulo the unchanged $H$-coordinates they are the distinct coordinate vectors $\pm e_j$. This proves conclusion 1. $\square$
+
+**What this changes.** Combined with affine normalization, the **number of simultaneous fresh discrepancies is no longer an obstruction** to processing the next long affine block. Even if all new nodes of $J$ are missing and several blocked folds chose the same node, the installation costs only one move per missing node.
+
+The unresolved accumulation is now more specific. A discrepancy not installed on $J$ has the form $\beta_l=\eta_l+p_le_{d_l}$ with $\eta_l$ fixed throughout the block. What can move relative to the virtual chamber is its **blocking node**, not its forbidden image. To iterate the theorem, one needs to transport or discharge that blocking-node term without building a chain of such terms across successive blocks. The two-block argument proves the fixed-image invariant for fresh discrepancies; it does not yet prove that invariant for inherited ones.
+
+
+I can transport an inherited discrepancy through an entire affine block without adding another blocking-node term **if one endpoint inequality holds**. I don’t have a proof that the failures of this inequality can be amortized, so this does not finish the general theorem.
+
+Use the preceding theorem’s notation. Let $J$ be the affine block, and let $u\in W_J$ be its full parabolic normalization, so $S=\{ue_i:i\in J\}$ consists of actual state vectors positive for $\lambda$. Consider a surviving outside position
+$$
+\beta=\eta+p e_d,\qquad \lambda(\beta)>0,\qquad \lambda(\eta)<0,
+$$
+where $\eta$ is orthogonal to $J$ and $p>0$. Here $d\notin J$: indeed $\langle e_d,\eta\rangle=-p$, whereas $\eta$ is orthogonal to every node of $J$.
+
+**Exact transport criterion.** A fold of $\beta$ on $S$ finishes unblocked if and only if
+$$
+p\,\lambda(ue_d)>-\lambda(\eta).
+$$
+When it does, the resulting vector is exactly $\eta+pue_d$. Thus in the new chamber coordinates the discrepancy is still $\eta+pe_d$, with the **same** forbidden image, coefficient, and blocking-node index. This costs at most one affine macro-firing and does not require the position for $d$ to be available.
+
+To prove it, first ignore the height constraint. The vector $ue_d$ is antidominant on $S$, since $\langle ue_d,ue_i\rangle=a_{di}\le0$. It belongs to the $W_S$-orbit of $e_d$, so it is the endpoint of the unrestricted antidominant fold of $e_d$. More explicitly, this fold is finite: an element sending $e_d$ to its antidominant representative exists, and each positive-pairing firing shortens the minimum length of such an element by simple exchange. Now $W_S=W_J$ fixes $\eta$ pointwise. At every intermediate point $\eta+pz$ the pairing with a firing node is exactly $p$ times the pairing of $z$ with that node. Hence the unrestricted fold of $\beta$ ends at $\eta+pue_d$.
+
+Every firing in this unrestricted fold strictly lowers signed height. If the endpoint is positive, every intermediate root is positive, so the fold is legal throughout. If the endpoint is negative, no legal fold can reach an antidominant position: that position would have to be the same unique endpoint. It must instead stop blocked. Equality is impossible by genericity, since $\eta+pue_d=u\beta$ is real. Finally, changing to the new coordinates sends $\eta+pue_d$ to $\eta+pe_d$, as claimed.
+
+This yields a useful simultaneous case. For **any number of fixed images** $\eta_l$ attached to the same $d$, all of them transport without branching precisely when
+$$
+\lambda(ue_d)>\max_l\frac{-\lambda(\eta_l)}{p_l}.
+$$
+The folds can be performed independently using the same actual $S$. There is no need to move the anchor position in lockstep with them.
+
+The gap is the complementary case. Even if $\lambda(ue_d)>0$ and the anchor itself synchronizes perfectly, its height may lie **below** one of those thresholds. That outside position then blocks again. Its new forbidden image has the form $\eta+pve_d$ for some $v\in W_J$, rather than the single fixed image $\eta$. The preceding no-collision proof used the fact that fresh forbidden images have a distinguished outside coordinate equal to one and the other outside coordinates zero; transport does not establish that hypothesis for these new images. Nor does the threshold crossing itself give a fixed multiplicative height drop. Thus counting one fold per position per block pays for reaching this second block, but does not justify installing the generators of the third. I can prove the exact nonbranching criterion above, not the global bound on reblocking needed to close the induction.
+
+
+
+There is a stronger invariant than the endpoint inequality: **a discrepancy cannot reblock more than $n$ times while its forbidden image stays outside the blocks being normalized**. This holds even if its blocking node is no longer an actual state vector. The reason is that every reblock has multiplicity one and strictly enlarges the support of the forbidden image.
+
+Here is the precise statement. In coordinates of the current virtual chamber, represent a positive actual vector as
+$$
+\beta=\eta+p e_d,\qquad
+\lambda(\eta)<0,\qquad
+\langle\eta,e_d\rangle=-p,\qquad p\ge1,
+$$
+where $\eta$ is a standard-positive real root. Impose the invariant
+$$
+\eta_i\ge2\quad\Longrightarrow\quad\lambda(e_i)>0. \tag{*}
+$$
+Every fresh discrepancy from the parabolic fold satisfies $(*)$: outside the normalized support $I$, its forbidden image has the coordinates of a single simple root, and on $I$ the functional is positive.
+
+Suppose a reduced advance starts with $L>16n^2+1$ crossings on a connected affine set $J$. Then either $\eta\in\Phi_J$, or its support is disjoint from **and nonadjacent to** $J$. Indeed, the first crossing is at some $b\in J$ with $\lambda(e_b)<0$, so $(*)$ gives $\eta_b\le1$. The small-coordinate inversion test from the simultaneous transfer lemma now applies. This is the use of $(*)$: unlike the earlier distinguished-coordinate condition, it need not refer to the support of the immediately preceding block.
+
+Consider the second case, and suppose the actual generators of $J$ have been normalized to $S=u\{e_i:i\in J\}$. Write $\lambda'=\lambda\circ u$ for the functional in the new chamber coordinates. Fold $\beta$ on $S$, stopping at a blocker if there is one. Then:
+
+1. **If the fold does not block**, the new expression is exactly $\eta+p e_d$ in the new coordinates, with $(*)$ unchanged.
+2. **If it blocks**, the endpoint again has an expression of the required form satisfying $(*)$, but its new forbidden image $\eta'$ satisfies
+   $$
+   \operatorname{supp}(\eta')\supsetneq\operatorname{supp}(\eta).
+   $$
+
+To prove the second assertion, first observe that $d\notin J$, since $\eta$ is orthogonal to $J$ but pairs to $-p$ with $e_d$. In the new coordinates, the unrestricted fold has endpoint $\eta+p e_d$, by antidominance of $e_d$ on $J$. If the legal fold blocks, continuing from its first forbidden firing strictly decreases signed height all the way to that endpoint. Hence
+$$
+\lambda'(\eta+p e_d)<0,\qquad \lambda'(\eta)=\lambda(\eta)<0.
+$$
+Both roots are standard-positive in the new coordinates. Their pairing is
+$$
+\langle\eta,\eta+p e_d\rangle=2-p^2.
+$$
+If $p\ge2$, these two inversions generate infinitely many inversions by the dihedral argument. Therefore **$p=1$**. Also, $d$ is adjacent to $J$: otherwise $u$ fixes both $e_d$ and $\eta$, so the unrestricted endpoint would still have the original positive height.
+
+Let $b\in J$ be the blocking node in the new coordinates. Take the first forbidden firing virtually and call its result $\eta'$. Up to and including that firing the fold acts by elements of $W_J$, which fixes $\eta$. Thus for some $v\in W_J$,
+$$
+\eta'=\eta+v e_d.
+$$
+Here $v e_d$ is standard-positive, has $d$-coordinate one, and is supported on $J\cup\{d\}$. This support is disjoint from $\operatorname{supp}(\eta)$: the latter is nonadjacent to $J$, whereas $d$ is adjacent to $J$. In particular the new support contains the old support **and the new node $d$**.
+
+Now check $(*)$ for $\eta'$. On the old support, coefficients and simple heights are unchanged because those nodes commute with $W_J$. On $J$, all new simple heights are positive by normalization. At the only remaining new node, $d$, the coefficient is exactly one. Finally, if $p'$ is the value of the forbidden firing at $b$, the actual endpoint is $\eta'+p'e_b$ and $\langle\eta',e_b\rangle=-p'$. This proves the full invariant, not just support growth. In the unblocked case the same commutation observation proves assertion 1.
+
+Consequently, along **any** sequence of such normalized long blocks, a surviving discrepancy stays in this single-root representation until its forbidden image belongs to an incoming affine subsystem. It costs at most one affine fold per disjoint block and undergoes fewer than $n$ reblocks in total. There is no chain-length or multiplicity blowup in the outside case.
+
+**What prevents me from concluding the global bound is now the inside case, not repeated outside reblocking.** When an *inherited* $\eta$ belongs to the incoming $\Phi_J$, $(*)$ still ensures it is shallow there: some $J$-coordinate is at most one, so ordinary descent to a simple root fires that coordinate at most once, with at most $4n^2$ finite-type firings on either side. But shallowness does not put its reflection among the actual generators. Its anchor $e_d$ need no longer be present, and several inherited images need not have distinct unit coordinates modulo a common synchronized subset. Those were the two inputs that made the simultaneous installation proof work for fresh discrepancies. Applying that proof to inherited images without replacing those inputs would be circular: the outside invariant transports through a block **after** its actual generators have been installed.
+
+So the support argument gives a global amortization for outside reblocking, but not yet an installation lemma for an arbitrary collection of inherited inside images. I don’t have a proof of the full bound.

@@ -1,0 +1,2037 @@
+Yes! And I think there is a considerably better approach than making the individual gadgets smaller.
+
+**Instead of correcting unwanted frozen–frozen mutations after they occur, we can arrange for every unwanted correction to cancel automatically.**
+
+This would eliminate the four-vertex correction gadgets altogether.
+
+## **1. A new architecture: mirrored mutation components**
+
+Let the original computational quiver have active block \\(P\\), frozen attachments \\(Q\\), and frozen–frozen block \\(F\\):
+
+\\[ B= \begin{pmatrix} P&-Q^{\mathsf T}\\\ Q&F \end{pmatrix}. \\]
+
+Construct a second copy of the active component, but reverse all its arrows, including its attachments to the frozen vertices. Both copies share the same frozen vertices.
+
+The new matrix is
+
+\\[ \boxed{ \mathcal D(P,Q,F)= \begin{pmatrix} P&0&-Q^{\mathsf T}\\\ 0&-P&Q^{\mathsf T}\\\ Q&-Q&F \end{pmatrix}. } \\]
+
+The mirror performs the same computation, but produces precisely the opposite side effects on the shared frozen block.
+
+For each original mutation \\(k\\), we perform two mutations:
+
+\\[ \widehat{\mu}\_k=\mu\_{k^+}\mu\_{k^-}, \\]
+
+where \\(k^+\\) belongs to the original component and \\(k^-\\) to the mirror.
+
+### **Cancellation theorem**
+
+Suppose mutation at \\(k\\) changes the original data according to
+
+\\[ (P,Q,F)\longmapsto(P',Q',F+C). \\]
+
+Then
+
+\\[ \boxed{ \widehat{\mu}\_k\mathcal D(P,Q,F) =\mathcal D(P',Q',F). } \\]
+
+In particular, **the entire frozen–frozen block is unchanged after every paired mutation.**
+
+**Proof.** Recall that
+
+\\[ \operatorname{corr}(x,y) =[x]\_+[y]\_+-[-x]\_+[-y]\_+. \\]
+
+It satisfies
+
+\\[ \operatorname{corr}(-x,-y) =-\operatorname{corr}(x,y). \\]
+
+Consequently, mutation commutes with global arrow reversal:
+
+\\[ \mu_k(-B)=-\mu_k(B). \\]
+
+Because the two active components have no edges between them, mutating either component cannot change the active or mixed data of the other.
+
+The original mutation therefore contributes
+
+\\[ C\_{fg}=\operatorname{corr}(Q\_{fk},-Q\_{gk}), \\]
+
+whereas the mirror mutation contributes
+
+\\[ \operatorname{corr}(-Q\_{fk},Q\_{gk})=-C\_{fg}. \\]
+
+Their sum is zero for every frozen pair simultaneously. The two principal blocks and the mixed blocks remain negatives of each other. \\(\square\\)
+
+By induction, any computational word
+
+\\[ w=k_1k_2\cdots k_L \\]
+
+lifts to the word
+
+\\[ \widehat w= k_1^+k_1^-k_2^+k_2^-\cdots k_L^+k_L^-, \\]
+
+which implements exactly the original computation while leaving \\(F\\) fixed.
+
+This requires no parity relaxation, no mutations at frozen vertices, and no approximation.
+
+## **2. Applying this to Tang's undecidability construction**
+
+I checked Sections 5–8 of Tang's [original manuscript](https://hexagonmath.org/2611.00158v2?utm_source=chatgpt.com). The correction components are needed because the main computational component can alter the frozen–frozen block while simulating group reflections. The mirrored construction removes exactly that problem.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+hexagonmath.org+1
+
+
+
+There is, however, an important issue to check: we must prove that adding the mirror cannot introduce false positive instances of mutation equivalence.
+
+### **Forward implication**
+
+Write \\(Q_0\\) and \\(Q_1\\) for the source and target mixed blocks.
+
+Replace the two endpoints by
+
+\\[ X= \begin{pmatrix} P&0&-Q_0^{\mathsf T}\\\ 0&-P&Q_0^{\mathsf T}\\\ Q_0&-Q_0&F \end{pmatrix} \\]
+
+and
+
+\\[ Y= \begin{pmatrix} P&0&-Q_1^{\mathsf T}\\\ 0&-P&Q_1^{\mathsf T}\\\ Q_1&-Q_1&F \end{pmatrix}. \\]
+
+If the original group-word computation succeeds, execute its mutations in both components.
+
+The cancellation theorem proves that the resulting full matrix is the desired target, with no frozen–frozen repair necessary. If the original computation requires a final active permutation, apply the same permutation to both copies.
+
+### **Reverse implication with fixed component labels**
+
+Suppose an arbitrary mutation word takes \\(X\\) to \\(Y\\).
+
+We do **not** assume this word mutates corresponding vertices together.
+
+Delete all letters belonging to the mirror component. Mutations in that component cannot affect the original component's principal or mixed data, since there are no edges between the two active components and the frozen vertices are not mutated.
+
+The remaining word therefore realizes the original computational reachability problem.
+
+This is the key soundness property: the mirror may be used in arbitrary ways, but it cannot help the original computational component reach an otherwise unreachable state.
+
+The only remaining complication is the possibility that a final permutation exchanges the two components.
+
+## **3. Preventing a false positive from exchanging the components**
+
+Fortunately, Tang's main component has enough structure to rule this out without adding any extra vertices.
+
+Its active vertices occur in \\(2m\\) pairs
+
+\\[ (s_0,s_1), \\]
+
+with principal entries of the form
+
+\\[ P\_{s\_\epsilon,t\_\eta} =(-1)^{\epsilon+\eta}E\_{st}. \\]
+
+Each pair has a named frozen marker row
+
+\\[ M_s=4(e\_{s_0}-e\_{s_1})^{\mathsf T}. \\]
+
+Tang's Proposition 5.1 shows that successful mutation words normalize to complete pair moves, with each such move exchanging the principal labels of the two vertices in its pair.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+hexagonmath.org+1
+
+
+
+We can extend that argument to prove the following.
+
+**Orientation separation lemma.** The main computational component cannot be mutated into its arrow-reversed component, even allowing a final active permutation and arbitrary changes to its four computational frozen rows.
+
+**Proof.**
+
+Start with the all-ones kernel column \\(v\\) of \\(P\\).
+
+For an active index \\(k\\), define its mutation budget
+
+\\[ S_k=\sum_j[P\_{kj}]\_+v_j. \\]
+
+Under mutation, its transported kernel coordinate becomes
+
+\\[ v'\_k=S_k-v_k. \\]
+
+Initially every coordinate is positive and every budget satisfies \\(S_k>2v_k\\). Tang's Lemma 4.1 therefore normalizes any mutation word to one along which each step strictly increases the transported coordinate.
+
+The charge of every marker row is invariant:
+
+\\[ M_s'v'=M_sv=0. \\]
+
+At a hypothetical arrow-reversed endpoint, its markers are \\(-M_s\\). The zero-charge condition still forces the two transported coordinates belonging to each marked pair to agree.
+
+The backwards pair-extraction argument of Proposition 5.1 consequently applies unchanged:
+
+- Undoing the last mutation strictly decreases its transported coordinate.
+- The mate of that vertex has the same coordinate and budget, so its mutation also strictly decreases.
+- These two mutations can be brought together using zero-edge commutations.
+- Removing the complete pair move preserves the paired principal structure and the marker supports.
+
+Repeating this argument expresses the normalized word as complete pair moves.
+
+After accounting for the pair swaps, the original principal matrix and marker rows are restored.
+
+To obtain the reversed marker rows, an endpoint permutation would therefore have to swap the two vertices in **every** marked pair.
+
+But simultaneous swapping of all pairs leaves the principal matrix unchanged, since
+
+\\[ (-1)^{(1-\epsilon)+(1-\eta)} =(-1)^{\epsilon+\eta}. \\]
+
+It cannot send \\(P\\) to \\(-P\\), because \\(P\ne0\\).
+
+This is a contradiction. \\(\square\\)
+
+Since the computational principal block is connected, its two copies remain distinct connected active components throughout any active mutation word. A successful endpoint permutation must either preserve them or exchange them.
+
+The orientation separation lemma excludes the exchange.
+
+**Thus the mirrored construction preserves both directions of Tang's reduction, even when final active permutations are allowed.**
+
+## **4. Making all vertices mutable**
+
+There is one additional technical detail when integrating this architecture into the ordinary, rather than frozen, quiver mutation problem.
+
+Tang uses row gcds and six additional vertices per frozen vertex to enforce the frozen behavior. The original four-vertex correction gadgets also supply small incidences used in that gcd argument.
+
+We can recover the required gcds without adding any vertices.
+
+Instead of setting the frozen block to zero, set
+
+\\[ F\_{fg}= \begin{cases} 2&f\<g,\\\ -2&f>g,\\\ 0&f=g. \end{cases} \\]
+
+Use this same \\(F\\) at both endpoints. The cancellation theorem works for arbitrary \\(F\\), so this modification has no effect on computational reachability.
+
+Choose distinct odd primes \\(p_f>K\\), where \\(K\\) is the maximum absolute entry of the endpoint principal block.
+
+Scale each frozen row and corresponding column by \\(p_f\\). Then attach Tang's two oriented three-cycles to each frozen vertex, using weight
+
+\\[ G_f=2p_f^2. \\]
+
+The resulting row gcds are:
+
+| Vertex type                                  | Row gcd         |
+| -------------------------------------------- | --------------- |
+| Computational vertices, including the mirror | At most \\(K\\) |
+| Formerly frozen vertex \\(f\\)               | \\(2p_f\\)      |
+| Six locking vertices associated with \\(f\\) | \\(2p_f^2\\)    |
+
+For the middle equality, the entries between frozen vertices have magnitudes \\(2p_fp_g\\). There are at least two distinct primes \\(p_g\\) other than \\(p_f\\), so their gcd is exactly \\(2p_f\\). All other incidences in that row are multiples of \\(2p_f\\).
+
+Row gcd is invariant under mutation, so these three types cannot be confused by an endpoint permutation. Each formerly frozen vertex is individually identifiable as well.
+
+Tang's Proposition 7.1 then applies, eliminating mutations at the formerly frozen vertices from any successful equivalence.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+hexagonmath.org+1
+
+
+
+This preserves the ordinary all-mutable, all-even quiver formulation.
+
+## **5. How many vertices does this save?**
+
+The mirrored construction requires:
+
+| Component                        | Vertices     |
+| -------------------------------- | ------------ |
+| Original computational component | \\(4m\\)     |
+| Mirrored computational component | \\(4m\\)     |
+| Frozen vertices                  | \\(2m+4\\)   |
+| Frozen–frozen correction gadgets | **0**        |
+| Freezing triangles               | \\(12m+24\\) |
+| **Total**                        | \\(22m+28\\) |
+
+The published construction in Tang's Section 8 uses
+
+\\[ N\_{\mathrm{Tang}}=8m^2+46m+52. \\]
+
+The proposed construction uses
+
+\\[ \boxed{N\_{\mathrm{mirror}}=22m+28.} \\]
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+hexagonmath.org
+
+### **Vertex count comparison**
+
+Number of reflection normals, m
+
+## **20**
+
+Published Tang construction
+
+**4,172**
+
+Mirrored construction
+
+**468**
+
+Vertices saved
+
+# **3,704**
+
+Reduction
+
+# **88.8%**
+
+Even compared with your already optimized count of approximately \\(38m\\) vertices, replacing the \\(32m\\) correction vertices with a \\(4m\\) mirror would give approximately \\(10m\\) vertices under the same counting convention.
+
+That is a **73.7% reduction**, rather than the 20% or 40% reductions we were originally pursuing.
+
+## **6. What we have accomplished**
+
+| Architecture                                               | Correction overhead        |
+| ---------------------------------------------------------- | -------------------------- |
+| Original four-vertex gadgets                               | 4 vertices per frozen pair |
+| Hypothetical three-vertex gadgets                          | Impossible                 |
+| Hypothetical two-vertex gadgets                            | Impossible                 |
+| Mirrored computational component                           | 4m vertices in total       |
+| Individual correction gadgets in the mirrored construction | None                       |
+
+The cancellation theorem is exact and holds for arbitrary skew-symmetric matrices. The application to Tang's undecidability reduction relies on his normalization and freezing lemmas, which I have checked for applicability here, rather than independently re-proving the entire undecidability manuscript. The modification itself would benefit from independent mathematical review, and I haven't established whether it is novel in the literature.
+
+But the underlying idea is particularly promising because it changes the scaling of the construction from quadratic to linear in the number of reflection normals:
+
+\\[ \boxed{O(m^2)\longrightarrow O(m).} \\]
+
+Rather than trying to build smaller repair gadgets, we have designed an architecture that doesn't require repairs at all.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Yes! I found a way to eliminate **the mirror itself**, compress the marker rows, and replace all the individual freezing components with one shared component.
+
+The resulting construction appears to bring the vertex count down to
+
+\\[ \boxed{N=4m+10} \\]
+
+while retaining ordinary, all-mutable, all-even quiver mutation equivalence.
+
+This is a substantially different architecture from the original correction gadgets. I'll give the mathematical argument, including why the compression does not introduce false positive equivalences.
+
+## **1. Eliminate the mirror using an existing symmetry**
+
+Looking more closely at [Tang's manuscript](https://hexagonmath.org/2611.00158v2?utm_source=chatgpt.com), the computational construction already contains a symmetry that we can exploit.
+
+Each of the \\(m\\) reflection generators corresponds to four active vertices:
+
+\\[ i\_{+,0},\quad i\_{+,1},\quad i\_{-,0},\quad i\_{-,1}. \\]
+
+The four computational frozen rows have the following pattern on these vertices:
+
+\\[ q_f=(d_f,d_f,-d_f,-d_f). \\]
+
+An actual group reflection is implemented by mutating all four vertices, rather than just one of the two-vertex pairs. These four vertices are mutually nonadjacent.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math+1
+
+
+
+That gives us exactly the cancellation symmetry we need.
+
+Cancellation is built into the four computational vertices themselves.
+
+For two computational frozen rows, write their entries on this group of four vertices as
+
+\\[ q_f=(d,d,-d,-d), \\]
+
+\\[ q_g=(e,e,-e,-e). \\]
+
+Since the four active vertices are mutually nonadjacent, their mutations do not alter each other's frozen incidences.
+
+The total correction is therefore
+
+\\[ \begin{aligned} \Delta F\_{fg} &=2\operatorname{corr}(d,-e) +2\operatorname{corr}(-d,e)\\\ &=0. \end{aligned} \\]
+
+**All computational–computational frozen entries are automatically preserved by every actual group reflection.**
+
+There is no need for either correction gadgets or a mirrored computational component for these entries.
+
+The remaining problem is to make the marker rows obey a similar cancellation symmetry.
+
+## **2. Replace&#x20;**\\(2m\\)**&#x20;marker vertices with just two**
+
+Originally, Tang uses a separate frozen marker for each two-vertex pair. These markers help force successful mutation words to decompose into the desired pair moves.
+
+Instead, choose distinct positive even integers
+
+\\[ c_i=4i,\qquad 1\le i\le m, \\]
+
+and introduce just two global marker rows \\(M_1,M_2\\).
+
+Their entries on the four vertices belonging to reflection \\(i\\) are
+
+\\[ \begin{aligned} M_1&=(c_i,-c_i,c_i,-c_i),\\\ M_2&=(c_i,-c_i,-c_i,c_i). \end{aligned} \\]
+
+Their combined signatures identify every pair:
+
+| Active vertex  | \\(M_1\\)  | \\(M_2\\)  |
+| -------------- | ---------- | ---------- |
+| \\(i\_{+,0}\\) | \\(c_i\\)  | \\(c_i\\)  |
+| \\(i\_{+,1}\\) | \\(-c_i\\) | \\(-c_i\\) |
+| \\(i\_{-,0}\\) | \\(c_i\\)  | \\(-c_i\\) |
+| \\(i\_{-,1}\\) | \\(-c_i\\) | \\(c_i\\)  |
+
+The magnitude identifies \\(i\\), and the relative signs identify the positive or negative pair. Swapping the two vertices within a pair does not change its identity.
+
+### **Cancellation between markers and computational rows**
+
+For a marker row, the entries on a two-vertex pair are \\((c,-c)\\). For a computational row, they are \\((d,d)\\).
+
+The correction from mutating both vertices is
+
+\\[ \begin{aligned} &\operatorname{corr}(c,-d) +\operatorname{corr}(-c,-d)\\\ &\qquad=-|c|d. \end{aligned} \\]
+
+For the opposite pair, the computational entries are \\((-d,-d)\\), and the marker has the same absolute magnitude.
+
+Thus the two pair corrections sum to
+
+\\[ -|c_i|d+|c_i|d=0. \\]
+
+### **Cancellation between the two markers**
+
+Both markers have opposite entries within each pair. Therefore their corrections cancel already at the level of a two-vertex pair:
+
+\\[ \operatorname{corr}(a,-b) +\operatorname{corr}(-a,b)=0. \\]
+
+Combining the three calculations proves:
+
+**Self-cancellation theorem.** Every complete four-vertex reflection preserves the entire frozen–frozen block when using these two global markers.
+
+| Frozen pair type            | Net correction |
+| --------------------------- | -------------- |
+| Computational–computational | \\(0\\)        |
+| Marker–computational        | \\(0\\)        |
+| Marker–marker               | \\(0\\)        |
+
+We now need only six frozen vertices: four computational vertices and two markers.
+
+## **3. Recovering the soundness proof with compressed markers**
+
+This is the important part. We cannot simply remove the original markers without replacing the mathematical constraint they enforce.
+
+Fortunately, we can make the principal block itself enforce that constraint.
+
+Let \\(E\\) be Tang's \\(2m\times2m\\) skew-symmetric matrix on the pair indices \\(s=i\_+,i\_-\\), and let
+
+\\[ P\_{s\_\epsilon,t\_\eta} =(-1)^{\epsilon+\eta}E\_{st}. \\]
+
+Tang requires
+
+\\[ |E\_{st}|=-D\_{st}\qquad(s\ne t), \\]
+
+but leaves us free to choose the signs of these entries.
+
+**Choose those signs so that&#x20;**\\(E\\)**&#x20;is invertible.**
+
+### **Lemma: An invertible choice of&#x20;**\\(E\\)**&#x20;always exists**
+
+The support graph of \\(E\\) is complete between distinct blocks \\(\\{i\_+,i\_-\\}\\).
+
+It has a perfect matching: for example, match \\(i\_+\\) with \\((i+1)\_-\\), with indices taken cyclically modulo \\(m\\).
+
+Introduce an independent sign variable \\(\sigma_e\in\\{-1,1\\}\\) for every nonzero upper-triangular entry.
+
+The Pfaffian of \\(E\\) is a polynomial of the form
+
+\\[ \operatorname{Pf}(E) = \sum\_{\text{perfect matchings }M} \pm\prod\_{e\in M}|E_e|\sigma_e. \\]
+
+Distinct perfect matchings give distinct square-free monomials in the sign variables. Such monomials are linearly independent as functions on the sign cube.
+
+Since there is at least one perfect matching, the Pfaffian cannot vanish for every sign assignment.
+
+Hence some assignment satisfies
+
+\\[ \det E=\operatorname{Pf}(E)^2\ne0. \\]
+
+We can find such an assignment effectively by finite enumeration. \\(\square\\)
+
+### **Why this replaces the old markers**
+
+For any kernel column \\(v\\) of \\(P\\), define
+
+\\[ z_s=v\_{s_0}-v\_{s_1}. \\]
+
+The kernel equations give
+
+\\[ (Pv)\_{s\_\epsilon} =(-1)^\epsilon(Ez)\_s=0. \\]
+
+Invertibility of \\(E\\) implies \\(z=0\\).
+
+Consequently,
+
+\\[ \boxed{v\_{s_0}=v\_{s_1}\quad\text{for every pair }s.} \\]
+
+This is precisely the coordinate-equality constraint that the original \\(2m\\) individual marker rows were needed to establish.
+
+The two global markers are now needed only to identify the pairs at the endpoint.
+
+### **Why arbitrary successful words still simulate the correct group**
+
+Transport the all-ones kernel column along a successful mutation word.
+
+Tang's normalization lemma applies because the active entries are even and all initial mutation budgets strictly exceed twice their corresponding kernel coordinates. It gives a representative consisting entirely of strict coordinate increases.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math+1
+
+
+
+At the target, invertibility of \\(E\\) forces equality of the transported coordinates within each pair.
+
+We can therefore apply the backwards pair-extraction argument:
+
+1. Undo the last mutation.
+2. Its paired vertex has the same kernel coordinate and budget, so its mutation is also a strict decrease.
+3. Commute that mate's mutation backwards across the intervening nonadjacent vertices.
+4. Extract the complete pair and repeat.
+
+Mutating a complete pair swaps its two principal labels. Both global marker rows, being antisymmetric within the pair, undergo the same swap. The paired structure is consequently maintained throughout extraction.
+
+At the end, the distinct marker signatures force the endpoint permutation to preserve every named pair, possibly exchanging its two members.
+
+The computational rows are constant within each pair, so those exchanges have no effect on their values.
+
+It follows that every successful mutation word induces exactly the row-reflection action from Tang's Proposition 5.1.
+
+Conversely, every required group reflection is still realizable by four active mutations.
+
+The compressed construction therefore preserves both directions of the group-word reduction.
+
+At this point the entire frozen quiver has only
+
+\\[ \boxed{4m+6\text{ vertices}.} \\]
+
+No correction gadgets. No mirror. Only two marker vertices.
+
+## **4. An even bigger improvement: freeze every vertex using one extra vertex**
+
+Initially, I thought we would need a shared four-vertex freezing component, giving the \\(4m+10\\) bound above.
+
+But the existing computational component supplies the positive kernel vector we need. This lets us replace **all&#x20;**\\(12m+24\\)**&#x20;of Tang's freezing vertices with one guard vertex**.
+
+### **Construction**
+
+Introduce a vertex \\(h\\), connected to every frozen vertex \\(f\\) with a positive weight \\(\lambda_f\\), but not connected to any computational vertex.
+
+One guard enforces the freezing of all six designated vertices simultaneously. Every vertex is formally mutable.
+
+The complete endpoint matrix has the block form
+
+\\[ \boxed{ B= \begin{pmatrix} P&-Q^{\mathsf T}&0\\\ Q&F&-\lambda\\\ 0&\lambda^{\mathsf T}&0 \end{pmatrix}. } \\]
+
+Here \\(\lambda\\) is a strictly positive, even integer column.
+
+The source and target use the same guard incidences.
+
+### **Single-guard freezing theorem**
+
+Suppose:
+
+- The computational block \\(P\\) has a strictly positive kernel vector \\(v_A\\).
+- Every computational frozen row is nonzero and satisfies \\(q_fv_A=0\\).
+- The initial mutation budgets satisfy the inequalities of Tang's Lemma 4.1.
+- Endpoint permutations preserve the guard and the sets of computational and frozen vertices.
+
+Then every successful mutation equivalence has a representative that never mutates any designated frozen vertex.
+
+**Proof.**
+
+Extend the positive computational kernel vector to the entire matrix:
+
+\\[ v= \begin{pmatrix} v_A\\\ 0\\\ 0 \end{pmatrix}. \\]
+
+By construction,
+
+\\[ Bv=0. \\]
+
+For our particular construction, take \\(v_A=\mathbf 1\\). Every row of \\(Q\\) sums to zero, and the initial budget inequalities hold.
+
+Apply Tang's normalization lemma to an arbitrary successful mutation word. The resulting transported kernel coordinates are all nonnegative and nondecreasing.
+
+At the target, the kernel equation corresponding to the guard vertex is
+
+\\[ \sum_f\lambda_f v_f=0. \\]
+
+Every \\(\lambda_f>0\\) and every \\(v_f\ge0\\). Hence
+
+\\[ \boxed{v_f=0\quad\text{for every designated frozen vertex}.} \\]
+
+Since these coordinates started at zero and never decrease, they must have remained zero throughout the normalized word.
+
+Suppose, toward a contradiction, that the word contains a first mutation at a designated frozen vertex \\(f\\).
+
+Before this mutation:
+
+- The guard and computational component remain disconnected from one another except through the designated frozen vertices.
+- The restricted computational row \\(q_f\\) remains nonzero, because frozen-row mutation is invertible.
+- Every computational kernel coordinate remains strictly positive.
+
+Consequently, some nonzero incidence from \\(f\\) meets a strictly positive kernel coordinate.
+
+The kernel equation ensures equality of the positive and negative mutation budgets:
+
+\\[ S_f= \sum_j[B\_{fj}]\_+v_j = \sum_j[-B\_{fj}]\_+v_j. \\]
+
+The nonzero incidence therefore implies
+
+\\[ S_f>0. \\]
+
+Mutating \\(f\\) would give
+
+\\[ v'\_f=S_f-v_f=S_f>0. \\]
+
+But we already established that this coordinate remains zero throughout the normalized word.
+
+Contradiction.
+
+Thus the normalized word never mutates a designated frozen vertex. Deleting guard mutations leaves a valid word on the computational component. \\(\square\\)
+
+The crucial difference is that we borrow the computational component's existing positive kernel vector, rather than constructing a new one using attached triangles.
+
+## **5. Preventing endpoint permutations from defeating the guard**
+
+We can enforce vertex identities without introducing any further vertices.
+
+Let
+
+\\[ K=\max\_{i,j}|P\_{ij}|. \\]
+
+Choose distinct odd primes \\(p_f>K\\), one for each of the six designated frozen vertices, and another distinct odd prime \\(R>K\\).
+
+Before scaling, set the frozen–frozen block to
+
+\\[ F\_{fg}= \begin{cases} 2&f\<g,\\\ -2&f>g,\\\ 0&f=g. \end{cases} \\]
+
+This is permitted because our self-cancellation theorem preserves arbitrary initial frozen–frozen entries.
+
+Scale each frozen row and column by \\(p_f\\), and choose the guard weights
+
+\\[ \lambda_f=2Rp_f. \\]
+
+The row gcds at both endpoints are now:
+
+| Vertex type            | Row gcd                      |
+| ---------------------- | ---------------------------- |
+| Computational vertices | Positive and at most \\(K\\) |
+| Frozen vertex \\(f\\)  | \\(2p_f\\)                   |
+| Guard vertex           | \\(2R\\)                     |
+
+The frozen row gcd is exactly \\(2p_f\\), since its incidences with the other frozen vertices include entries of magnitude \\(2p_fp_g\\) for distinct primes \\(p_g\\). The guard row gcd is exactly \\(2R\\).
+
+Row gcd is invariant under mutation, as established in Tang's Section 7.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math
+
+
+
+These gcds therefore force every successful endpoint permutation to fix the guard, fix each designated frozen vertex individually, and preserve the computational vertex set.
+
+All the hypotheses of the single-guard theorem are satisfied.
+
+## **6. The new vertex count**
+
+Improved ordinary quiver construction
+
+## **4m + 7**
+
+Computational vertices
+
+**4m**
+
+Computational frozen rows
+
+**4**
+
+Global marker rows
+
+**2**
+
+Shared guard
+
+**1**
+
+Correction gadgets
+
+**0**
+
+Mirrored vertices
+
+**0**
+
+Freezing triangles
+
+**0**
+
+This improves even the \\(4m+10\\) estimate at the beginning of this answer.
+
+Under the group-theoretic orbit theorem of Tang's construction, the resulting endpoints satisfy
+
+\\[ \boxed{ X\sim\_\mu Y(u) \quad\Longleftrightarrow\quad u=1\text{ in }G_0. } \\]
+
+The source remains fixed, all entries remain even, all vertices are mutable, and endpoint relabeling is permitted.
+
+### **Interactive comparison**
+
+Number of reflection normals, m
+
+# **20**
+
+Tang's manuscript
+
+**4,172**
+
+Your optimized starting count (approx.)
+
+**760**
+
+Previous mirrored construction
+
+**468**
+
+New self-cancelling construction
+
+**87**
+
+Reduction from manuscript
+
+# **97.9%**
+
+Reduction from mirror
+
+# **81.4%**
+
+I also tested the self-cancellation formulas computationally over 100 consecutive four-vertex reflections, using exact integer arithmetic. In every step, the principal block, global markers and entire frozen–frozen block were restored, and the computational rows matched the intended reflection action.
+
+That test supplements the proof; it is not a substitute for it.
+
+## **7. Can we go even further?**
+
+I think so. We have now nearly exhausted the auxiliary-vertex overhead. The next major improvement would have to come from the computational component itself.
+
+| Potential improvement                                          | Target                                 | Status |
+| -------------------------------------------------------------- | -------------------------------------- | ------ |
+| Remove the two global markers through principal-block rigidity | \\(4m+5\\)                             | Open   |
+| Compress the four computational rows                           | \\(4m+O(1)\\), with a smaller constant | Open   |
+| Simulate each reflection with two rather than four vertices    | \\(2m+O(1)\\)                          | Open   |
+| Find a smaller universal reflection-group presentation         | Reduce \\(m\\) itself                  | Open   |
+
+The third possibility is especially interesting. Tang doubles the reflection indices to obtain a matrix with negative off-diagonal entries, then doubles them again to realize the reflections by mutations.
+
+If we can directly realize reflections with signed Gram matrices, we might eliminate one of those doublings.
+
+That would potentially bring us from approximately \\(38m\\) vertices in your starting construction to approximately \\(2m\\).
+
+**Our current proposed bound, however, is&#x20;**\\(4m+7\\)**.** Its new cancellation, marker-compression and freezing arguments are given above. It still relies on Tang's underlying group-theoretic reduction and normalization lemma, and the complete modified reduction has not undergone independent review.
+
+I would pursue the direct signed-reflection construction next. At this point, improving the computational architecture is much more promising than improving individual gadgets.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I found a limitation in the proposed two-vertices-per-reflection approach, but also a further reduction that avoids that limitation.
+
+**We can eliminate the remaining three auxiliary vertices from our previous construction, bringing the bound from&#x20;**\\(4m+7\\)**&#x20;to&#x20;**\\(4m+4\\)**.**
+
+There is also a useful reason why the more ambitious \\(2m+O(1)\\) construction is difficult.
+
+## **1. Why directly implementing signed reflections is difficult**
+
+Tang's underlying reflection group has a symmetric Gram matrix
+
+\\[ A\_{ij}=v_i^{\mathsf T}Jv_j, \qquad A\_{ii}=2. \\]
+
+The desired action on row coordinates is
+
+\\[ x'\_i=-x_i,\qquad x'\_j=x_j-A\_{ij}x_i. \\]
+
+Crucially, the off-diagonal entries of \\(A\\) can be positive or negative.
+
+Now consider the existing two-vertex reflection architecture. Replace each index \\(i\\) by a nonadjacent pair of vertices, with opposite principal columns:
+
+\\[ P\_{i\_\epsilon,j\_\eta} =(-1)^{\epsilon+\eta}E\_{ij}. \\]
+
+Encode a computational coordinate \\(x_i\\) by placing the same value on both vertices.
+
+Mutating the two vertices of pair \\(i\\), followed by swapping them, gives exactly
+
+\\[ \boxed{ x'\_i=-x_i,\qquad x'\_j=x_j+|E\_{ij}|x_i. } \\]
+
+The absolute value is unavoidable in this particular encoding.
+
+| Required coefficient        | Pair-mutation coefficient              |
+| --------------------------- | -------------------------------------- |
+| \\(-A\_{ij}\\), either sign | \\(+\|E\_{ij}\|\\), always nonnegative |
+
+Could we fix this by changing coordinate signs? Suppose we encode \\(x_i\\) as \\(\varepsilon_i x_i\\), where \\(\varepsilon_i\in\\{-1,1\\}\\).
+
+The necessary condition becomes
+
+\\[ \varepsilon_i\varepsilon_j|E\_{ij}|=-A\_{ij}. \\]
+
+That would require a choice of signs making every nonzero off-diagonal Gram entry negative.
+
+Unfortunately, Tang's Gram matrix contains positive triangles. For example, its reflection normals include the matrix-entry vectors of \\(I\\) and distinct matrices
+
+\\[ g_i=U^iVU^{-i}, \\]
+
+where
+
+\\[ U=\begin{pmatrix}1&4\\\0&1\end{pmatrix}, \qquad V=\begin{pmatrix}1&0\\\4&1\end{pmatrix}. \\]
+
+Their Gram products satisfy
+
+\\[ A\_{I,i}=A\_{I,j}=2, \\]
+
+and
+
+\\[ A\_{ij}=\operatorname{tr}(g_i^{-1}g_j) =2+256(i-j)^2>0. \\]
+
+These normals come from the reflection representation in Sections 2–3 of [Tang's manuscript](https://hexagonmath.org/2611.00158v2?utm_source=chatgpt.com).&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math+1
+
+
+
+Changing the sign at a vertex reverses two incident signs. The product of the three edge signs remains positive, so all three cannot become negative.
+
+This proves a genuine obstruction to the straightforward signed-pair architecture.
+
+It does **not** prove that every possible \\(2m\\)-vertex computational architecture is impossible. We would need a different encoding or a different mutation operation.
+
+In the meantime, we can make the existing construction considerably cleaner.
+
+## **2. A stronger obstruction: changing the linear encoding alone will not help**
+
+We can strengthen the preceding argument considerably.
+
+Suppose we allow an arbitrary injective linear encoding of the four-dimensional reflection space into frozen-row coordinates. In particular, we no longer require the two entries on an active pair to be equal.
+
+Write those two entries as
+
+\\[ q\_{i,0}=x_i+y_i,\qquad q\_{i,1}=x_i-y_i. \\]
+
+Here \\(x_i\\) is their average, and \\(y_i\\) their antisymmetric component.
+
+A direct application of the mutation formula shows that mutating pair \\(i\\) and swapping its labels always transforms the averages by
+
+\\[ x'\_i=-x_i,\qquad x'\_j=x_j+|E\_{ij}|x_i. \\]
+
+This holds regardless of the antisymmetric components \\(y_i\\).
+
+Moreover, if \\(x_i=0\\), the selected pair has opposite frozen incidences. Its corrections cancel, and the pair move followed by its swap acts as the identity on the whole frozen row.
+
+Now suppose the encoding intertwines each desired reflection
+
+\\[ r_i(z)=z-v_i(v_i^{\mathsf T}Jz) \\]
+
+with the corresponding pair move.
+
+Let \\(\ell_i(z)\\) be the encoded average on pair \\(i\\). Since the encoding is linear,
+
+\\[ \ell_i(r_i z)=-\ell_i(z). \\]
+
+The reflection's fixed hyperplane is the kernel of \\(v_i^{\mathsf T}J\\). Consequently,
+
+\\[ \ell_i(z)=c_i v_i^{\mathsf T}Jz \\]
+
+for some nonzero scalar \\(c_i\\). The scalar cannot vanish, because then the corresponding pair move would act trivially, contradicting injectivity.
+
+For \\(j\ne i\\), comparing the desired reflection action with the mutation action gives
+
+\\[ -c_j A\_{ij}(v_i^{\mathsf T}Jz) = |E\_{ij}|c_i(v_i^{\mathsf T}Jz). \\]
+
+Therefore
+
+\\[ \boxed{|E\_{ij}|=-\frac{c_j}{c_i}A\_{ij}.} \\]
+
+Taking signs gives exactly the same impossible sign-switching condition as before.
+
+**No injective linear frozen-row encoding, even with unequal entries within each pair, can directly implement all of Tang's signed reflections using their corresponding opposite-column pair moves.**
+
+This narrows the search for a genuinely new \\(2m\\)-vertex architecture: merely changing the encoded coordinates is not sufficient.
+
+## **3. A successful improvement: eliminate the marker vertices**
+
+Rather than using marker rows to identify the computational vertices, we can encode their identities directly into the principal edge weights.
+
+Recall the signed Gram matrix \\(A\\). Replace Tang's single constant \\(L\\) by a different constant \\(L\_{ij}\\) for each unordered pair of reflection indices.
+
+Define
+
+\\[ D\_{i\_\sigma,j\_\tau} =-L\_{ij}+\sigma\tau\frac{A\_{ij}}2 \qquad(i\ne j), \\]
+
+where \\(\sigma,\tau\in\\{-1,1\\}\\).
+
+As before, set
+
+\\[ D\_{i\_\sigma,i\_\sigma}=2,\qquad D\_{i\_+,i\_-}=0. \\]
+
+Choose
+
+\\[ L\_{ij}=L+2Mt\_{ij}, \\]
+
+where the \\(t\_{ij}\\) are distinct positive integers, \\(M>\max |A\_{ij}|\\), and \\(L\\) is a sufficiently large odd integer.
+
+Every off-diagonal entry between distinct reflection blocks is still negative, even, and has magnitude at least two.
+
+But now each unordered pair of reflection blocks has its own distinctive edge-weight range.
+
+### **Why the original reflection simulation still works**
+
+On the antisymmetric subspace, the new matrix acts exactly as before:
+
+\\[ D(z,-z)=(Az,-Az). \\]
+
+The constants \\(L\_{ij}\\) cancel.
+
+On the symmetric subspace, it acts as a matrix \\(H\\) with
+
+\\[ H\_{ii}=2,\qquad H\_{ij}=-2L\_{ij}. \\]
+
+We need \\(H\\) to be nonsingular. This is easy to ensure: as a polynomial in \\(L\\),
+
+\\[ \det H(L) \\]
+
+has a nonzero leading coefficient, namely
+
+\\[ 2^m\det(I-\mathbf1\mathbf1^{\mathsf T}) =2^m(1-m). \\]
+
+For \\(m>1\\), only finitely many choices of \\(L\\) can make it singular. We can simply test successive sufficiently large odd integers until we find a suitable one.
+
+The reflection-group argument remains valid for this modified \\(D\\):
+
+- The symmetric and antisymmetric spaces remain orthogonal.
+- The antisymmetric quotient still realizes the original signed Gram matrix \\(A\\).
+- The simple reflections still generate a faithful action of \\(W=\ast\_{i=1}^m(C_2\times C_2)\\).
+- The stabilizer of the antisymmetric quotient is still generated by the complete reflection moves \\(s\_{i\_+}s\_{i\_-}\\).
+
+For faithfulness, the original positive-row argument continues to work: all entries of \\(-\mathbf1^{\mathsf T}D\\) are positive, and every interblock coefficient \\(-D\_{st}\\) is at least two. After each syllable of a reduced free-product word, its selected coordinates are negative and the coordinates outside that syllable's block are positive and sufficiently large to make the next syllable nontrivial.
+
+The stabilizer argument then follows from faithfulness and the involution exchanging all \\(i\_+\\) and \\(i\_-\\), just as in Tang's Section 3.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math
+
+
+
+### **Recovering the vertex identities from the principal block**
+
+As in the previous construction, choose an invertible skew-symmetric matrix \\(E\\) with
+
+\\[ |E\_{st}|=-D\_{st}\qquad(s\ne t). \\]
+
+Such a choice exists by the perfect-matching and Pfaffian argument from our previous step.
+
+Define the \\(4m\\)-vertex principal block by
+
+\\[ P\_{s\_\epsilon,t\_\eta} =(-1)^{\epsilon+\eta}E\_{st}. \\]
+
+Invertibility of \\(E\\) implies that the pairs of opposite principal columns are intrinsically identifiable.
+
+Furthermore, the distinct edge-weight ranges identify every unordered pair of reflection blocks.
+
+Distinct interblock weights act as permanent identifiers, without additional marker vertices.
+
+For \\(m\ge3\\), a permutation preserving every unordered pair of named blocks must fix every block individually: each block is the intersection of two distinct pairs containing it.
+
+Inside a block, the permutation might exchange \\(i\_+\\) and \\(i\_-\\).
+
+But
+
+\\[ |D\_{i\_\sigma,j\_\tau}| =L\_{ij}-\sigma\tau A\_{ij}/2, \\]
+
+and every \\(A\_{ij}\ne0\\), since \\(A\_{ij}\equiv2\pmod{16}\\).
+
+Consequently, swapping the signs in just one of two different blocks would change the edge weights between them.
+
+The only remaining possibilities are:
+
+- Preserve every signed pair.
+- Exchange \\(+\\) and \\(-\\) simultaneously in every block.
+
+The second possibility negates all computational rows. It cannot create a false positive, because the required target transformation would then be \\(-L_w\\) rather than \\(L_w\\).
+
+To see why this is impossible, every matrix \\(g\\) in Tang's embedded free group is congruent to \\(I\\) modulo four. Every reflection \\(r_g\\) is therefore congruent to \\(r_I\\) modulo four. An orientation-preserving product of these reflections is congruent to \\(I\\) modulo four.
+
+However,
+
+\\[ -L_w\equiv-I\not\equiv I\pmod4, \\]
+
+and \\(\det(-L_w)=1\\).
+
+Thus \\(-L_w\\) does not belong to the required reflection group.
+
+We no longer need either global marker row.
+
+## **4. Eliminate the guard vertex using a stronger kernel constraint**
+
+This is my favorite part of the improvement.
+
+The four computational rows themselves already contain enough information to enforce their own freezing.
+
+Let \\(Q\\) be the \\(4\times4m\\) computational mixed block. Its rows are constant within every active pair and antisymmetric between \\(i\_+\\) and \\(i\_-\\).
+
+The complete matrix is now simply
+
+\\[ \boxed{ B= \begin{pmatrix} P&-Q^{\mathsf T}\\\ Q&F \end{pmatrix}. } \\]
+
+There are no marker vertices, no correction gadgets, and no guard.
+
+### **Self-freezing theorem**
+
+Suppose that at both endpoints,
+
+\\[ \operatorname{rank}Q=4,\qquad QP=0, \\]
+
+and initially
+
+\\[ P\mathbf1=0,\qquad Q\mathbf1=0. \\]
+
+Suppose also that the entries are even, the initial mutation budgets satisfy Tang's normalization inequalities, and endpoint permutations preserve the computational and designated frozen vertex sets.
+
+Then ordinary mutation equivalence between these endpoints can be realized without mutating any of the four designated frozen vertices.
+
+**Proof.**
+
+Start with the kernel column
+
+\\[ v=\begin{pmatrix}\mathbf1\\\0\end{pmatrix}. \\]
+
+Normalize an arbitrary successful mutation word using Tang's Lemma 4.1, so its transported kernel coordinates are nonnegative and nondecreasing.
+
+At the endpoint, write the transported column as
+
+\\[ v'=\begin{pmatrix}v_A\\\v_F\end{pmatrix}. \\]
+
+The computational part of the kernel equation gives
+
+\\[ Pv_A-Q^{\mathsf T}v_F=0. \\]
+
+Multiply on the left by \\(Q\\):
+
+\\[ QPv_A-QQ^{\mathsf T}v_F=0. \\]
+
+But \\(QP=0\\), so
+
+\\[ QQ^{\mathsf T}v_F=0. \\]
+
+Since \\(Q\\) has full row rank, \\(QQ^{\mathsf T}\\) is positive definite and invertible. Therefore
+
+\\[ \boxed{v_F=0.} \\]
+
+All four designated frozen coordinates started at zero, ended at zero, and were nondecreasing. They must have remained zero throughout the normalized word.
+
+Now suppose there were a first mutation at a designated frozen vertex \\(f\\).
+
+Its computational row is still nonzero, since all previous computational row mutations were invertible. All computational kernel coordinates remain positive. The kernel equation at \\(f\\) therefore implies that its mutation budget is strictly positive.
+
+Mutating \\(f\\) would increase its transported coordinate from zero to a positive number.
+
+This contradicts the fact that it remains zero.
+
+Thus none of the designated frozen vertices needs to be mutated. \\(\square\\)
+
+### **Why our construction satisfies the hypotheses**
+
+| Requirement                  | Reason                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| \\(P\mathbf1=0\\)            | Principal columns occur in opposite pairs.                                |
+| \\(Q\mathbf1=0\\)            | Computational entries occur in positive and negative blocks.              |
+| \\(QP=0\\)                   | Computational rows are constant within each opposite-column pair.         |
+| \\(\operatorname{rank}Q=4\\) | The original reflection normals span the four-dimensional space.          |
+| Initial budget inequalities  | Computational budgets exceed two; designated frozen coordinates are zero. |
+| Even entries                 | All principal weights and mixed entries are even.                         |
+
+We can enforce the endpoint-permutation hypothesis using the same distinct-prime row-gcd argument as before.
+
+Take \\(F\_{fg}=2\\) for \\(f\<g\\), with skew-symmetric counterparts. Multiply the row and column of each designated frozen vertex \\(f\\) by a distinct prime \\(p_f>\max|P\_{ij}|\\).
+
+Each of the four designated frozen vertices then has its own distinctive row gcd \\(2p_f\\), whereas computational vertex gcds are bounded above by \\(\max|P\_{ij}|\\).
+
+No additional vertices are required.
+
+## **5. Completing the reduction**
+
+The entire construction now has just two types of vertices.
+
+Computational vertices
+
+\\(4m\\)
+
+Data vertices
+
+**4**
+
+All auxiliary vertices
+
+**0**
+
+**Total**
+
+# **4m + 4**
+
+The forward implication follows from the complete four-vertex reflection moves, which automatically cancel their frozen–frozen corrections.
+
+For the reverse implication:
+
+1. The row gcds identify the four data vertices.
+2. The self-freezing theorem excludes their mutations.
+3. Invertibility of \\(E\\) forces equal transported kernel coordinates within each active pair.
+4. Tang's backwards extraction argument consequently decomposes every successful computational word into complete pair moves.
+5. The distinctive principal weights identify the reflection blocks, with only a possible global sign exchange, which the modulo-four argument excludes as a false positive.
+6. The four computational rows recover the original reflection-group orbit problem.
+
+Subject to the underlying group-theoretic reduction in Tang's manuscript, we therefore obtain the improved bound
+
+\\[ \boxed{N\_{\mathrm{new}}=4m+4.} \\]
+
+## **6. How far have we come?**
+
+Number of reflection normals, m
+
+# **20**
+
+Tang's original manuscript
+
+**4,172**
+
+Your optimized starting construction (approx.)
+
+**760**
+
+Mirrored architecture
+
+**468**
+
+Previous self-cancelling architecture
+
+**87**
+
+New auxiliary-free architecture
+
+**84**
+
+Future target — not proved
+
+**44**
+
+Reduction from your starting construction
+
+# **88.9%**
+
+Reduction from original manuscript
+
+# **98.0%**
+
+## **7. Where I would investigate next**
+
+We now have two particularly interesting research directions.
+
+| Direction                                                                    | Potential result              | Difficulty              |
+| ---------------------------------------------------------------------------- | ----------------------------- | ----------------------- |
+| Use fewer than four computational rows                                       | \\(4m+1\\) to \\(4m+3\\)      | Moderate to high        |
+| Find a nonlinear signed-reflection encoding                                  | \\(2m+O(1)\\)                 | High                    |
+| Use overlapping reflection gadgets with shared vertices                      | \\(2m+O(1)\\) or better       | High                    |
+| Reduce the number \\(m\\) of reflection generators needed for undecidability | Smaller absolute quiver order | Potentially substantial |
+
+The overlapping-gadget approach is especially intriguing given where this conversation started. Rather than giving every reflection its own disjoint group of four vertices, perhaps multiple reflections could share a common collection of computational vertices.
+
+The limitation we proved in Section 2 does not apply to such an architecture.
+
+**For now,&#x20;**\\(4m+4\\)**&#x20;is the new proposed bound.** The algebraic arguments above are exact, but the modified reduction has not been independently peer-reviewed or computationally tested in its entirety. The \\(2m+O(1)\\) construction remains an open objective, not an established result.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The most promising next step is to compress the group-theoretic computation itself. Our previous \\(4m+4\\) construction uses four data vertices because Tang encodes an entire four-dimensional linear transformation.
+
+I've found that **at the reflection-group level, a single vector is sufficient to encode the undecidable problem.**
+
+That doesn't automatically prove a \\(4m+1\\)-vertex quiver construction, because the quiver can simulate some additional operations. But it gives us a much more specific target.
+
+## **1. Compressing the four-dimensional computation into one matrix**
+
+In Tang's construction, the reflection group acts on the four-dimensional space of \\(2\times2\\) matrices. Its elements have one of the forms
+
+\\[ X\longmapsto aXb^{-1}, \\]
+
+or
+
+\\[ X\longmapsto-a\operatorname{adj}(X)b^{-1}, \\]
+
+where \\((a,b)\\) belongs to a particular subgroup \\(M\\) of a product of two free groups. The subgroup is characterized by
+
+\\[ M=\\{(a,b):\pi(b)=\bar\theta(\pi(a))\\}, \\]
+
+where \\(\pi:F\to E\\) is a quotient homomorphism and \\(\bar\theta\\) is an involutive automorphism of \\(E\\). These are the ingredients of Section 2 of Tang's [manuscript](https://hexagonmath.org/2611.00158v2?utm_source=chatgpt.com).&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math
+
+
+
+Previously, we encoded the action of left multiplication by
+
+\\[ w=[x,u]=xux^{-1}u^{-1} \\]
+
+on four basis vectors.
+
+Instead, consider only the orbit of the identity matrix:
+
+\\[ \boxed{I\longrightarrow w.} \\]
+
+### **The single-vector orbit theorem**
+
+**Claim.** The identity matrix \\(I\\) and \\(w=[x,u]\\) belong to the same orbit under Tang's reflection group \\(K_0\\) if and only if \\(u=1\\) in the underlying undecidable group \\(G_0\\).
+
+**Forward direction.** If \\(u=1\\) in \\(G_0\\), Tang's original membership theorem gives \\(L_w\in K_0\\). Therefore \\(I\\) can be sent to \\(w\\).
+
+**Reverse direction.** Suppose some element of \\(K_0\\) sends \\(I\\) to \\(w\\).
+
+Every embedded free-group matrix is congruent to \\(I\\) modulo four. Thus a transformation involving the adjugate swap sends \\(I\\) to a matrix congruent to \\(-I\\) modulo four, whereas \\(w\equiv I\pmod4\\).
+
+That case is impossible.
+
+Consequently,
+
+\\[ w=ab^{-1} \\]
+
+for some \\((a,b)\in M\\). Set \\(c=\pi(a)\\). By the defining condition for \\(M\\),
+
+\\[ \pi(w)=c\bar\theta(c)^{-1}. \\]
+
+Applying the involution \\(\bar\theta\\) yields
+
+\\[ \boxed{\bar\theta(\pi(w))=\pi(w)^{-1}.} \\]
+
+Now project to the free product \\(G_0\*\langle x\rangle\\). In that quotient, \\(\bar\theta\\) fixes \\(G_0\\), because its chosen generators are involutions, and sends \\(x\\) to \\(x^{-1}\\).
+
+The boxed equality therefore requires
+
+\\[ [x^{-1},u]=[x,u]^{-1}, \\]
+
+or explicitly,
+
+\\[ x^{-1}uxu^{-1}=uxu^{-1}x^{-1}. \\]
+
+If \\(u\ne1\\) in \\(G_0\\), both sides are reduced free-product words, but the left side starts in the infinite cyclic factor and the right side starts in \\(G_0\\).
+
+They cannot be equal.
+
+Hence \\(u=1\\) in \\(G_0\\). \\(\square\\)
+
+This replaces simultaneous reachability of four independent vectors by reachability of just one, without weakening the underlying undecidability result.
+
+## **2. A separate improvement that really does reduce the quiver order**
+
+There is another opportunity in the manuscript's group presentation that we haven't exploited.
+
+Let the original finitely presented group with undecidable word problem be
+
+\\[ G=\langle a_1,\ldots,a_s\mid R_1,\ldots,R_r\rangle. \\]
+
+Tang embeds \\(G\\) into a group \\(G_0\\) generated by involutions. This can be done using two involutions \\(t_i,b_i\\) per original generator, with
+
+\\[ a_i=t_ib_i. \\]
+
+The presentation of \\(G_0\\) consequently has \\(2s\\) generators and \\(r+2s\\) listed relators: the \\(r\\) translated original relators and \\(2s\\) involution-square relations.
+
+The original reflection construction processes **all** these relators.
+
+But the involution-square relations are unnecessary for that part of the construction.
+
+### **Why they can be omitted**
+
+Write
+
+\\[ \widetilde R_j=R_j(t_1b_1,\ldots,t_sb_s). \\]
+
+Instead of building the quotient \\(E\\) using every relator of \\(G_0\\), use just the translated original relators \\(\widetilde R_j\\).
+
+For each of these relators, retain the reflection normals associated with
+
+\\[ \widetilde R_j \quad\text{and}\quad q\widetilde R_j \\]
+
+for every free-group basis generator \\(q\\), including \\(x\\).
+
+As in Tang's argument, the resulting relations in \\(E\\) force every \\(\widetilde R_j\\) to be central.
+
+If \\(u=1\\) in \\(G\\), its translated word is a product of conjugates of the original relators. Their images in \\(E\\) are central, so
+
+\\[ [x,u]=1\quad\text{in }E. \\]
+
+Conversely, the projection
+
+\\[ E\longrightarrow G_0\*\langle x\rangle \\]
+
+still exists: all the relations we retained hold in that quotient.
+
+Since \\(G\\) embeds in \\(G_0\\), if \\(u\ne1\\) in \\(G\\), the free-product normal form guarantees
+
+\\[ [x,u]\ne1. \\]
+
+Thus the reduction remains valid for every input word in the original generators of \\(G\\).
+
+### **How many reflection normals disappear?**
+
+Counting the listed normals before removing any repetitions, the two constructions require:
+
+| Component                | Original list        | Reduced list      |
+| ------------------------ | -------------------- | ----------------- |
+| Identity normal          | 1                    | 1                 |
+| Free-group basis normals | \\(2s+1\\)           | \\(2s+1\\)        |
+| Relator-related normals  | \\((2s+2)(r+2s)\\)   | \\((2s+2)r\\)     |
+| Total                    | \\((2s+2)(r+2s+1)\\) | \\((2s+2)(r+1)\\) |
+
+The revised list contains
+
+\\[ \boxed{4s(s+1)} \\]
+
+fewer normal positions.
+
+Each reflection normal costs four computational vertices in our auxiliary-free architecture. Therefore this change removes
+
+\\[ \boxed{16s(s+1)} \\]
+
+vertex positions from that construction, using the unreduced lists for both counts.
+
+This is a different kind of improvement: instead of reducing the cost of implementing a reflection, we're reducing how many reflections the undecidability proof needs.
+
+## **3. An even stronger compression: use only two free-group generators**
+
+We can go considerably further by importing a result from geometric group theory.
+
+Ol'shanskii's 1995 paper, *The SQ-universality of hyperbolic groups*, proves that a non-elementary hyperbolic group contains free subgroups with the **congruence extension property** (CEP). Moreover, these subgroups can be chosen inside any non-elementary subgroup.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.mathnet.ru\&sz=32)
+
+Math-Net.Ru+1
+
+
+
+This is almost perfectly suited to our construction.
+
+### **The two-generator compression theorem**
+
+Let
+
+\\[ G=\langle a_1,\ldots,a_s\mid R_1,\ldots,R_r\rangle \\]
+
+be any finitely presented group with undecidable word problem.
+
+**Claim.** We can perform the reflection-group reduction using at most
+
+\\[ \boxed{m=3r+3} \\]
+
+reflection normals, independently of \\(s\\).
+
+**Proof.** Consider the group
+
+\\[ J=C_2\*C_2\*C_2 =\langle t_0,t_1,t_2\mid t_i^2=1\rangle. \\]
+
+Its index-two free subgroup is
+
+\\[ F=\langle a,b\rangle, \qquad a=t_1t_0,\quad b=t_2t_0. \\]
+
+Conjugation by \\(t_0\\) induces precisely the automorphism we need:
+
+\\[ \theta(a)=a^{-1},\qquad \theta(b)=b^{-1}. \\]
+
+By Ol'shanskii's theorem, choose a free subgroup
+
+\\[ H=\langle h_1,\ldots,h_s,x\rangle \subseteq F \\]
+
+having the congruence extension property in \\(J\\).
+
+Translate the original relators into this subgroup:
+
+\\[ R'\_j=R_j(h_1,\ldots,h_s). \\]
+
+The CEP ensures that imposing these relations on \\(J\\) embeds the quotient
+
+\\[ H/\langle\\!\langle R'\_1,\ldots,R'\_r\rangle\\!\rangle_H \cong G\*\mathbb Z \\]
+
+into the corresponding quotient of \\(J\\).
+
+Now construct Tang's reflection group using only the list
+
+\\[ \boxed{ T=\\{a,b\\}\cup \bigcup\_{j=1}^{r}\\{R'\_j,aR'\_j,bR'\_j\\}. } \\]
+
+Define
+
+\\[ E=F/\langle\\!\langle \theta(g)g:g\in T \rangle\\!\rangle. \\]
+
+For every translated relator \\(R=R'\_j\\), the relation associated with \\(R\\) gives
+
+\\[ \theta(R)=R^{-1}. \\]
+
+The relation associated with \\(aR\\) then gives
+
+\\[ a^{-1}R^{-1}aR=1. \\]
+
+Similarly, the relation associated with \\(bR\\) gives
+
+\\[ b^{-1}R^{-1}bR=1. \\]
+
+Since \\(a,b\\) generate \\(F\\), every translated relator is central in \\(E\\).
+
+For an input word \\(u\\) in the original generators of \\(G\\), translate it into \\(H\\) and put
+
+\\[ w=[x,u]. \\]
+
+If \\(u=1\\) in \\(G\\), centrality implies \\(w=1\\) in \\(E\\).
+
+Conversely, every defining relation of \\(E\\) holds in the quotient of \\(J\\) by the translated relators: both \\(R'\_j\\) and \\(\theta(R'\_j)\\) vanish there, since \\(\theta\\) is induced by conjugation in \\(J\\).
+
+That quotient contains \\(G\*\mathbb Z\\). Consequently, if \\(u\ne1\\) in \\(G\\), the commutator \\(w\\) remains nontrivial.
+
+We have proved
+
+\\[ \boxed{w=1\text{ in }E \iff u=1\text{ in }G.} \\]
+
+Tang's remaining subgroup-membership argument now applies.
+
+The number of normals is one for the identity, two for the free-group generators, and three for each original relator:
+
+\\[ m\le1+2+3r. \\]
+
+\\(\square\\)
+
+### **Checking the four-dimensional spanning requirement**
+
+There is one subtlety: Tang's matrix construction requires the reflection normals to span the full four-dimensional matrix space.
+
+Embed \\(a,b\\) as
+
+\\[ U=\begin{pmatrix}1&4\\\0&1\end{pmatrix}, \qquad V=\begin{pmatrix}1&0\\\4&1\end{pmatrix}. \\]
+
+The matrices \\(I,U,V\\) span the three-dimensional space of matrices whose diagonal entries agree.
+
+Conjugation by \\(\operatorname{diag}(1,-1)\\) realizes \\(\theta\\). For any \\(g\in F\\), having equal diagonal entries is equivalent to
+
+\\[ \theta(g)=g^{-1}. \\]
+
+If every normal in our list had equal diagonal entries, all the defining relations \\(\theta(g)g\\) would already hold in the free group. Then \\(E\\) would itself be free, contradicting the undecidability reduction just established.
+
+Therefore at least one normal has unequal diagonal entries, completing the four-dimensional span.
+
+No additional normal is required.
+
+## **4. We can now give an absolute numerical vertex bound**
+
+Combining the two-generator compression with our previous auxiliary-free construction gives
+
+\\[ N=4m+4\le4(3r+3)+4. \\]
+
+Hence
+
+\\[ \boxed{N\le12r+16.} \\]
+
+This is particularly exciting because the number of relators in small undecidable groups has itself been the subject of recent mathematical research.
+
+In September 2026, Marc Kegel, Shana Yunsheng Li and Qiuyu Ren released [*Small undecidable groups and unrecognizable 4-manifolds*](https://arxiv.org/abs/2609.10461?utm_source=chatgpt.com), establishing the existence of a three-generator, nine-relator group with undecidable word problem. The authors also report a Lean formalization of their algebraic results.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+Using their nine-relator group gives
+
+\\[ m\le30,\qquad N\le124. \\]
+
+New derived upper bound for fixed-source undecidability
+
+## **124 vertices**
+
+120 computational vertices and four data vertices, all mutable and all entries even.
+
+For comparison, holding the 30-normal reflection list fixed:
+
+Tang's original architecture
+
+**8,632**
+
+Your initial optimized architecture (approx.)
+
+**1,140**
+
+Mirrored architecture
+
+**688**
+
+Auxiliary-free architecture
+
+**124**
+
+Even using the classical twelve-relator undecidable group of Borisov instead of the recent nine-relator result, we obtain a bound of **160 vertices**.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://mathoverflow.net\&sz=32)
+
+MathOverflow
+
+
+
+The 124-vertex result is an existence bound derived using the cited group-theoretic results and our earlier mutation architecture. I have not constructed the explicit numerical matrix or independently audited the combined reduction in its entirety. Also, the numerical bound establishes undecidability; I am not claiming recursive-enumerable completeness at that particular order without an additional check.
+
+## **5. The remaining single-row problem**
+
+Returning to the first result in this answer, almost everything needed for a one-data-vertex quiver is already available.
+
+For the one-row mixed block \\(q\\), the full endpoint has the form
+
+\\[ B(q)= \begin{pmatrix} P&-q^{\mathsf T}\\\ q&0 \end{pmatrix}. \\]
+
+Our self-freezing argument still works because
+
+\\[ qP=0,\qquad qq^{\mathsf T}>0. \\]
+
+There are no frozen–frozen entries to correct. The invertible principal pairing matrix still forces successful mutation words to decompose into complete two-vertex pair moves.
+
+The outstanding issue is precisely the following.
+
+**Single-row lifting conjecture.** Let
+
+\\[ W=\underset{i=1}{\overset{m}{\ast}} (C_2\times C_2), \qquad C=\langle s\_{i+}s\_{i-}:1\le i\le m\rangle. \\]
+
+For the specially constructed antisymmetric row \\(f(I)\\), prove
+
+\\[ \boxed{ f(I)W\cap S=f(I)C, } \\]
+
+where \\(S\\) is the four-dimensional antisymmetric row subspace.
+
+In words: whenever an arbitrary sequence of simple reflections takes our initial row back into the antisymmetric subspace, its effect on that row can also be accomplished using only complete reflection moves.
+
+The existing four-row proof establishes preservation of the whole subspace \\(S\\). It does not establish this stronger single-row claim. I haven't resolved that gap, and it would be premature to declare the one-data-vertex architecture proved.
+
+## **6. Where I think we should focus next**
+
+| Research direction                                        | Status                                   |
+| --------------------------------------------------------- | ---------------------------------------- |
+| Eliminate correction gadgets                              | Proved                                   |
+| Eliminate mirrors, markers and freezing guards            | Previous construction                    |
+| Reduce reflection count to \\(3r+3\\)                     | Argument above                           |
+| Encode undecidability as a single-vector reflection orbit | Proved for the original reflection group |
+| Lift the single-vector orbit to arbitrary mutation words  | Open                                     |
+| Eliminate the signed-reflection doubling                  | Open                                     |
+
+At this point, I would prioritize eliminating the signed-reflection doubling over saving the last three data vertices.
+
+With the new 30-normal bound, the potential savings are:
+
+| Architecture                              | Vertex count |
+| ----------------------------------------- | ------------ |
+| Current derived bound                     | **124**      |
+| One data vertex                           | 121          |
+| Two computational vertices per reflection | 64           |
+| Both improvements                         | 61           |
+
+The last three rows of this table are research targets, not established bounds.
+
+What started as an investigation into whether we could save a single vertex per correction gadget has turned into a much broader quantitative question:
+
+**What is the smallest quiver order at which mutation equivalence becomes undecidable?**
+
+I think that's the most interesting problem to pursue from here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I've found a new way to compress the data vertices. It resolves part of the lifting problem that was left open in our previous discussion.
+
+**Two carefully chosen data rows are sufficient; we do not need all four.** The key is to encode a maximal isotropic plane rather than an entire four-dimensional transformation.
+
+This gives a further improvement:
+
+\\[ \boxed{N=4m+2} \\]
+
+and, using the previous bound of 30 reflection normals, a new proposed upper bound of **122 vertices**.
+
+More importantly, the argument reveals a useful rigidity property of Tang's reflection representation that may help with larger reductions.
+
+## **1. The new idea: encode a plane of determinant-zero matrices**
+
+Recall that the four-dimensional space of \\(2\times2\\) matrices carries the quadratic form
+
+\\[ \langle X,X\rangle=2\det X. \\]
+
+Its signature is \\((2,2)\\).
+
+Instead of encoding four basis matrices, choose only
+
+\\[ X_1= \begin{pmatrix}1&0\\\0&0\end{pmatrix}, \qquad X_2= \begin{pmatrix}0&0\\\1&0\end{pmatrix}. \\]
+
+They span the plane
+
+\\[ L=\left\\{ \begin{pmatrix}a&0\\\b&0\end{pmatrix} :a,b\in\mathbb Q \right\\}. \\]
+
+Every matrix in \\(L\\) has determinant zero. In fact, the bilinear form vanishes identically on \\(L\\).
+
+Such a plane is called **totally isotropic**. In a space of signature \\((2,2)\\), its dimension of two is maximal.
+
+This particular geometry will allow us to recover the effect of a full four-dimensional reflection-group computation from just two rows.
+
+## **2. A rigidity theorem for the larger reflection group**
+
+The principal difficulty was that the quiver simulates a larger group
+
+\\[ W=\underset{i=1}{\overset m\ast}(C_2\times C_2), \\]
+
+rather than just our intended reflection group.
+
+Write
+
+\\[ C=\langle s\_{i+}s\_{i-}:1\le i\le m\rangle. \\]
+
+These are the complete reflection moves we actually want to simulate.
+
+Tang's symmetric matrix \\(D\\) defines a representation of \\(W\\) on the space
+
+\\[ V=\mathbb Q^{2m}/\ker D. \\]
+
+This space decomposes orthogonally as
+
+\\[ V=H\oplus S, \\]
+
+where \\(H\\) is the symmetric part of dimension \\(m\\), and \\(S\\) is the antisymmetric part of dimension four.
+
+Let \\(\tau\\) be the involution that exchanges all \\(i\_+\\) and \\(i\_-\\). It acts as \\(+1\\) on \\(H\\) and \\(-1\\) on \\(S\\).
+
+Tang's original argument proves that the stabilizer of the whole subspace \\(S\\) is \\(C\\).&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math+1
+
+
+
+We can strengthen this considerably.
+
+**New rigidity theorem.** Choose the off-diagonal entries of \\(D\\) between different reflection blocks to have magnitude at least four. If \\(L\\) is any maximal totally isotropic plane in \\(S\\), then
+
+\\[ \boxed{hL\subseteq S\quad\Longrightarrow\quad h\in C} \\]
+
+for every \\(h\in W\\).
+
+Thus transporting just this two-dimensional plane into \\(S\\) forces the entire four-dimensional subspace \\(S\\) to be preserved.
+
+### **Lemma 1: The representation has no nonidentity unipotent elements**
+
+A linear transformation \\(T\\) is unipotent if \\(T-I\\) is nilpotent. Consequently, the entries of its powers \\(T^n\\) grow at most polynomially in \\(n\\).
+
+We will show that every infinite-order element of \\(W\\) instead has exponentially growing powers in the given representation.
+
+Let
+
+\\[ c=\min\_{i\ne j,\sigma,\eta} |D\_{i\_\sigma,j\_\eta}|\ge4. \\]
+
+Start with the strictly positive row
+
+\\[ p=-\mathbf1^{\mathsf T}D. \\]
+
+Recall the simple reflection formula
+
+\\[ x'\_k=-x_k,\qquad x'\_j=x_j-D\_{kj}x_k. \\]
+
+A reduced free-product word consists of successive syllables, each selecting one or both indices in a block, with consecutive syllables belonging to different blocks.
+
+After the first syllable, let \\(R>0\\) be the sum of the absolute values of the negative coordinates.
+
+The following invariant holds:
+
+- Negative coordinates occur only at the indices selected by the most recent syllable.
+- Every coordinate outside that block is at least \\((c-1)R\\).
+- An unselected mate remains positive.
+
+For the next syllable, the sum \\(T\\) of its selected coordinates therefore satisfies
+
+\\[ T\ge(c-1)R. \\]
+
+Every previously negative coordinate becomes at least
+
+\\[ -R+cT\ge(c-1)T. \\]
+
+Every other coordinate outside the new block also satisfies the required lower bound. The newly selected coordinates become negative, with total absolute value \\(T\\).
+
+The invariant is preserved, and the negative-coordinate magnitude grows by at least a factor of \\(c-1\\) at every successive syllable.
+
+Now every infinite-order element of a free product of finite groups is conjugate to a cyclically reduced word of syllable length at least two. Repeated powers of such a word remain reduced.
+
+Their action on \\(p\\) grows exponentially.
+
+Therefore no infinite-order element acts unipotently. A finite-order unipotent transformation over \\(\mathbb Q\\) must be the identity.
+
+This growth argument also establishes faithfulness: no nonempty reduced word fixes the initial positive row.
+
+Hence
+
+\\[ \boxed{\text{The only unipotent element of }W \text{ in this representation is }1.} \\]
+
+### **Lemma 2: Two involutions produce a unipotent transformation**
+
+Suppose \\(hL\subseteq S\\). Define
+
+\\[ \tau'=h^{-1}\tau h. \\]
+
+Both \\(\tau\\) and \\(\tau'\\) act as minus the identity on \\(L\\).
+
+Consider the invariant flag
+
+\\[ 0\subset L\subset L^\perp\subset V. \\]
+
+On \\(L^\perp/L\\), both involutions act trivially.
+
+For \\(\tau\\), this follows because the component of any \\(v\in L^\perp\\) lying in \\(S\\) must belong to \\(L\\): a maximal isotropic plane in a nondegenerate split four-dimensional space is its own orthogonal complement within that space.
+
+The same argument applies to \\(\tau'\\), replacing \\(S\\) by \\(h^{-1}S\\).
+
+Finally, on \\(V/L^\perp\\), both act by minus the identity, because this quotient is dual to \\(L\\) under the nondegenerate bilinear pairing.
+
+Consequently,
+
+\\[ g=\tau'\tau=h^{-1}\tau h\tau \\]
+
+acts as the identity on every successive quotient of the flag.
+
+In particular,
+
+\\[ \boxed{(g-I)^3=0.} \\]
+
+So \\(g\\) is unipotent.
+
+### **Completing the rigidity proof**
+
+The involution \\(\tau\\) normalizes \\(W\\), since it exchanges the two generators in every factor.
+
+Therefore \\(g=h^{-1}\tau h\tau\\) belongs to the represented group \\(W\\).
+
+Lemma 1 forces \\(g=I\\). Thus
+
+\\[ h^{-1}\tau h\tau=I, \\]
+
+meaning \\(h\\) commutes with \\(\tau\\).
+
+By faithfulness and uniqueness of reduced words in a free product, every syllable of \\(h\\) must be fixed by the generator-exchanging automorphism.
+
+The only nonidentity syllable fixed by that automorphism in the \\(i\\)-th factor is
+
+\\[ s\_{i+}s\_{i-}. \\]
+
+Hence \\(h\in C\\). \\(\square\\)
+
+This is the missing lifting argument for two data rows, and it handles arbitrary mutation-word lengths.
+
+## **3. Recovering the undecidable group problem from two rows**
+
+We still need to check that tracking these two matrices is sufficient to distinguish positive and negative instances of the group word problem.
+
+Recall our rank-two free group
+
+\\[ F=\langle U,V\rangle, \\]
+
+where
+
+\\[ U=\begin{pmatrix}1&4\\\0&1\end{pmatrix}, \qquad V=\begin{pmatrix}1&0\\\4&1\end{pmatrix}. \\]
+
+The intended reflection group \\(K_0\\) consists of transformations of two types:
+
+\\[ X\longmapsto aXb^{-1}, \\]
+
+\\[ X\longmapsto-a\operatorname{adj}(X)b^{-1}, \\]
+
+where
+
+\\[ (a,b)\in M =\\{(a,b):\pi(b)=\bar\theta(\pi(a))\\}. \\]
+
+Let \\(w=[x,u]\\) be the word constructed in our previous reduction.
+
+We want to prove that
+
+\\[ (X_1,X_2)\longrightarrow(wX_1,wX_2) \\]
+
+is possible under \\(K_0\\) if and only if \\(u=1\\) in the original undecidable group.
+
+### **Step 1: Exclude the adjugate transformations**
+
+The adjugate operation sends the plane of matrices with zero second column to a plane of matrices with zero first row.
+
+More generally, invertible left and right multiplication preserve the two distinct families of maximal isotropic planes:
+
+**Fixed row direction**
+
+Variable column vector
+
+**Fixed column direction**
+
+Variable row vector
+
+The adjugate exchanges these two families.
+
+Our source and target planes are both of the first type. Therefore no transformation involving the adjugate can map the source frame to the target frame.
+
+### **Step 2: Determine the remaining possible transformations**
+
+Write
+
+\\[ X_i=e_i e_1^{\mathsf T}. \\]
+
+Suppose
+
+\\[ aX_i b^{-1}=wX_i \qquad(i=1,2). \\]
+
+By linearity,
+
+\\[ az e_1^{\mathsf T}b^{-1} =wz e_1^{\mathsf T} \\]
+
+for every two-dimensional column \\(z\\).
+
+This implies
+
+\\[ e_1^{\mathsf T}b^{-1} =\lambda e_1^{\mathsf T}, \qquad \lambda a=w. \\]
+
+Since both \\(a\\) and \\(w\\) have determinant one,
+
+\\[ \lambda^2=1. \\]
+
+All matrices in \\(F\\) are congruent to \\(I\\) modulo four, so \\(\lambda=1\\).
+
+Consequently,
+
+\\[ a=w,\qquad b=\begin{pmatrix}1&0\\\4k&1\end{pmatrix}=V^k \\]
+
+for some integer \\(k\\).
+
+At first, this looks like an unwanted ambiguity. But the quotient defining our reflection group eliminates it.
+
+### **Step 3: Eliminate the ambiguity using abelianization**
+
+Every defining relator of \\(E\\) has the form
+
+\\[ \theta(g)g. \\]
+
+Because \\(\theta\\) inverts both free-group generators, every such relator has zero exponent sum in both generators.
+
+Therefore
+
+\\[ E\_{\mathrm{ab}}\cong\mathbb Z^2. \\]
+
+The membership condition for \\((a,b)\in M\\) implies
+
+\\[ [b]\_{\mathrm{ab}}=-[a]\_{\mathrm{ab}}. \\]
+
+But \\(a=w=[x,u]\\) is a commutator, so its abelianization vanishes.
+
+Hence
+
+\\[ [b]\_{\mathrm{ab}}=0. \\]
+
+Since \\(b=V^k\\), this forces \\(k=0\\).
+
+We conclude that
+
+\\[ (a,b)=(w,I). \\]
+
+Tang's subgroup-membership argument now gives
+
+\\[ \boxed{ (X_1,X_2)\sim\_{K_0}(wX_1,wX_2) \iff u=1\text{ in }G. } \\]
+
+The forward implication in the other direction follows immediately from \\(L_w\in K_0\\).
+
+Combining this with the rigidity theorem proves the required two-row orbit reduction for the full group \\(W\\).
+
+## **4. Implementing the two-row construction as a quiver**
+
+We can now reuse the auxiliary-free architecture, with two data vertices instead of four.
+
+The full matrix is
+
+\\[ B(u)= \begin{pmatrix} P&-Q(u)^{\mathsf T}\\\ Q(u)&0\_{2\times2} \end{pmatrix}, \\]
+
+where the two rows of \\(Q(u)\\) encode
+
+\\[ f(wX_1),\qquad f(wX_2), \\]
+
+duplicated on the opposite-column active pairs and scaled by fixed even integers.
+
+The source uses \\(w=I\\).
+
+There are several details worth checking because otherwise the compression could inadvertently weaken the reduction.
+
+**Self-freezing.** The two data rows remain linearly independent, and \\(QP=0\\). Thus the endpoint kernel equations imply
+
+\\[ QQ^{\mathsf T}v_F=0 \quad\Longrightarrow\quad v_F=0. \\]
+
+Our previous self-freezing argument applies without change.
+
+**Automatic cancellation.** Every complete four-vertex reflection encounters data entries of the form
+
+\\[ (d,d,-d,-d). \\]
+
+The contributions from the positive and negative pairs cancel, so the entry between the two data vertices remains zero.
+
+**Endpoint identification.** With only two data vertices, the earlier row-gcd argument needs a slight modification. Choose distinct odd primes \\(p_1,p_2\\) larger than every principal entry and not dividing a fixed nonzero spanning minor of the reflection normals. Scale data row \\(i\\) and its corresponding column by \\(p_i\\).
+
+At either endpoint, data row \\(i\\) has gcd divisible by \\(p_i\\), but not by the other prime. This follows because \\(w\in SL_2(\mathbb Z)\\) is invertible modulo both primes, and the reflection normals still span the four-dimensional space modulo those primes.
+
+Every computational vertex has a nonzero principal incidence smaller than either prime.
+
+Row-gcd invariance therefore identifies the two data vertices individually, without requiring any edge between them.
+
+**Principal-block rigidity.** As before, choose an invertible skew-symmetric matrix \\(E\\) with the required absolute entry values, using the Pfaffian argument. Distinct interblock weight ranges identify the reflection blocks. Tang's radical-transport and pair-extraction arguments then restrict successful mutation words to complete opposite-column pair moves.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math
+
+
+
+A possible global exchange of all positive and negative pairs replaces both target rows by their negatives. The calculation in Section 3 excludes this case too: it would force \\(a=-w\\), contradicting \\(a\equiv I\pmod4\\).
+
+Thus the two-row architecture needs no additional auxiliary vertices.
+
+Computational vertices
+
+\\(4m\\)
+
+Data vertices
+
+**2**
+
+Correction, marker and guard vertices
+
+**0**
+
+**Total**
+
+# **4m + 2**
+
+## **5. Revised numerical bound**
+
+Our previous free-group compression uses Ol'shanskii's congruence extension theorem to obtain
+
+\\[ m\le3r+3 \\]
+
+from a finitely presented group with \\(r\\) relators and undecidable word problem. I checked the relevant subgroup existence result in his original 1995 paper, Theorem 3.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.mathnet.ru\&sz=32)
+
+Math-Net.Ru
+
+
+
+Therefore the improved quiver construction gives
+
+\\[ \boxed{N\le12r+14.} \\]
+
+Using the nine-relator undecidable group of Kegel, Li and Ren gives \\(r=9\\).&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+New derived upper bound
+
+## **122 vertices**
+
+All mutable, all-even entries, fixed source, relabeling permitted.
+
+This is still a mathematical existence bound, not an explicitly generated 122-by-122 integer matrix. The combined reduction has not been independently reviewed.
+
+## **6. Where the next major breakthrough might lie**
+
+The new rigidity theorem suggests that we should investigate the geometry of the reflection representation itself, rather than continuing to optimize individual mutations.
+
+| Architecture                                     | Vertices with 30 normals |
+| ------------------------------------------------ | ------------------------ |
+| Original Tang construction                       | 8,632                    |
+| Initial optimized construction                   | Approximately 1,140      |
+| Mirrored construction                            | 688                      |
+| Four-data-row architecture                       | 124                      |
+| New two-data-row architecture                    | **122**                  |
+| Single-data-row architecture (unproved)          | 121                      |
+| Direct signed-reflection architecture (unproved) | 62                       |
+
+The most interesting remaining targets are:
+
+- **Compress reflection generators.** Every eliminated normal saves four vertices. Improving the group-theoretic encoding could save dozens.
+- **Eliminate signed doubling.** This would nearly halve the computational component, but requires a genuinely different mutation architecture.
+- **Generalize the rigidity theorem.** Understanding the stabilizers of individual isotropic vectors could resolve the single-row lifting problem.
+
+The numerical improvement this time is modest, but the conceptual improvement is substantial: **we have replaced a four-dimensional simultaneous orbit problem with a two-dimensional one using the absence of unipotent elements.**
+
+That is a new mathematical mechanism, and potentially a useful one beyond this particular quiver construction.

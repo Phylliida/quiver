@@ -1,0 +1,222 @@
+Use the mutation-sequence option for the certificate. The key is a **one-vertex extension algorithm**. Keep the quiver off a distinguished vertex acyclic, and play a finite numbers game on it. In corank one the game can be obstructed, but its obstruction identifies a **new distinguished vertex**. After this single change of vertex, the game succeeds.
+
+The procedure below is polynomial in both types. It does not enumerate orders, chambers, or diagrams.
+
+### Companion facts used in the proof
+
+I use the classification-free companion theorem of A. Seven, [*Cluster algebras and symmetric matrices*](https://arxiv.org/abs/1201.4270), Theorems 1.3–1.4 and the companion mutation rule. Here are the statements needed, including the sign convention for using the rule.
+
+* Starting at an acyclic quiver, at every seed the Gram matrix of the $c$-vectors in the initial symmetric Cartan form is a symmetric companion $S$: its diagonal is $2$ and $|S_{ij}|=|b_{ij}|$ for $i\ne j$. It is **admissible**: on every chordless undirected cycle the product of the signs of $-S_{ij}$ is negative for a directed cycle and positive otherwise.
+* Any admissible companion of that quiver is obtained from this one by simultaneous row and column sign changes. Indeed, the edgewise ratio of the two signings has product $+1$ on chordless cycles, hence on all cycles by splitting at chords, and is therefore a vertex coboundary.
+* Up to these sign changes, mutation at $k$ transports the Gram matrix by reflecting the basis vectors at the **incoming neighbours** of $k$ in the basis vector at $k$, leaving all other vectors unchanged. In particular, the result is again admissible.
+
+For the last statement, the $c$-vector mutation negates the vector at $k$ and adds multiples of it to the vectors on one side of $k$. Seven's pairing formula says that on the updated side the multiple added is minus the Gram pairing with the vector at $k$, so these are reflections. Negation at $k$ is irrelevant up to signing. Reflecting the outgoing rather than incoming side gives the same Gram matrix up to signing: apply the common reflection at $k$ to the entire basis. Vertex sign changes also commute with partial reflection up to signing. These results concern arbitrary skew-symmetric mutation-acyclic quivers; they do not require a type classification.
+
+Call a matrix in this signing class a **true companion**. The algorithm need not compute one. On a YES input a true companion is integrally congruent to the initial Cartan form, since the $c$-vectors are a unimodular basis. By the type hypothesis and Fact 6 it is PSD of corank at most one. In particular, all arrow multiplicities throughout a YES computation are at most $2$.
+
+Two useful consequences are:
+
+1. **Restriction.** Under a sequence confined to a vertex set $I$, the principal true companion on $I$ changes by unimodular congruences. This follows by restricting the partial-reflection rule: vectors in $I$ are updated using only vectors in $I$. Admissibility also restricts, since a chordless cycle of an induced subquiver is chordless in the whole quiver.
+2. **Unique obstruction cycle.** In a PSD admissible companion, a chordless cycle which is not directed supports a radical vector nonzero on every vertex of the cycle and zero elsewhere. Indeed, sign its vertices so that every cycle edge pairing is negative, possible by admissibility. The quadratic form on the indicator vector of the cycle of length $\ell$ is
+   $$2\ell-2\sum_{\text{cycle edges }ij}|b_{ij}|\le 0.$$
+   PSD forces equality and puts this vector in the radical. Undo the signing. Thus in positive definite type there is no such cycle, and in corank one there is at most one: its vertex set is the support of the radical, and a chordless cycle is determined by its vertex set.
+
+### The source game
+
+Write the current quiver as a vertex $v$ together with an induced quiver $H$ on the other vertices under consideration. Assume $H$ is acyclic and its symmetric Cartan matrix
+$$
+K_{ii}=2,\qquad K_{ij}=-|b_{ij}|\quad(i\ne j)
+$$
+is positive definite. In particular the underlying graph of $H$ is a forest: an undirected cycle would give a nonpositive value on its indicator. Put $z_i=b_{vi}$ for $i\in H$, so a positive entry means $v\to i$.
+
+The game has three outcomes: **finished**, **blocked**, or **failed a check**.
+
+1. If there are no positive entries, finish: $v$ is a sink or isolated, so the extension is acyclic.
+2. Find a positive vertex $i$ all of whose strict ancestors in $H$ have entry zero. Ancestors are defined by directed reachability. If none exists, report blocked.
+3. Mutate all strict ancestors of $i$ in topological order, then mutate $i$, and repeat.
+
+Each mutation in step 3 is at a source of the then-current $H$. Indeed, the strict ancestors form a predecessor-closed set, and firing a source only reverses its edges in $H$. The final mutation is called a **positive firing**; the preceding ones are **zero firings**.
+
+At a source $k$ with $z_k\ge 0$, the update restricted to $H$ and its attachment to $v$ is exactly
+$$
+z'_k=-z_k,\qquad z'_j=z_j+|b_{kj}|z_k\quad(j\ne k).
+$$
+Thus $K$ remains fixed, and $z$, considered as a linear functional on the simple basis of $K$, is precomposed with the simple reflection at $k$. Zero firings do not change $z$. Each positive firing decreases by exactly one the number of positive real roots on which $z$ is strictly positive. In fact a simple reflection permutes positive real roots other than its simple root, and negates that root. The permutation assertion also follows directly from root sign-coherence: every other positive root has a positive coordinate off $k$, unchanged by the reflection.
+
+By Fact 5 there are at most $2\binom{n+3}{3}$ positive firings, and there are fewer than $n$ zero firings per positive firing. This bound does **not** require that $z$ is the restriction of any root. One game uses $O(n^4)$ mutations.
+
+### What blocking tells us
+
+Suppose $H$ together with $v$ has a PSD admissible companion of corank at most one. At a blocked position, for **each** positive $p$, take a directed path in $H$ from a nonzero strict ancestor to $p$. Truncate it at the last nonzero entry $a$ before $p$. The path $a\to\cdots\to p$, together with $v$, gives a chordless cycle: the path is in a forest, both endpoints are attached to $v$, and no interior vertex is attached. This cycle is not directed, since its two edges at $p$ both enter $p$.
+
+In particular:
+
+* Blocking is impossible when the companion is positive definite.
+* In corank one, at a blocked position there is **exactly one positive vertex $p$**. Indeed, the cycles just constructed are distinct for different terminal vertices: deleting $v$ from such a cycle gives a directed path with a unique terminal vertex. Denote the unique obstruction cycle by $Z$. Its vertex $p$ is a sink **on $Z$**, and the radical has nonzero $p$-coordinate.
+
+Here is the pivot that handles this second case. **Keep the entire current quiver unchanged, but distinguish $p$ instead of $v$.** Write $J$ for the induced quiver off $p$.
+
+First, $J$ is a forest. Otherwise it has a chordless cycle, which must pass through $v$ since $H$ is a forest. All edges at $v$ remaining in $J$ enter $v$, so this would be a second chordless non-directed cycle, distinct from $Z$ since it misses $p$. Also the true companion restricted to $J$ is positive definite: any null vector extended by zero at $p$ would have to span the radical, which is nonzero at $p$. Signing along the forest makes this restriction the Cartan matrix $K_J$. Thus the source game with distinguished vertex $p$ is available.
+
+The critical point is that **the second game cannot block**. To see why, form the following particular signing candidate at its start:
+$$
+D_{JJ}=K_J,\qquad D_{pp}=2,\qquad D_{pi}=D_{ip}=b_{pi}\quad(i\in J).
+$$
+This is a true companion. To check admissibility, every chordless cycle passes through $p$. On a directed cycle the two attachment entries have opposite signs, giving the required negative product for the edges of $-D$. The only chordless non-directed cycle is $Z$, where both edges enter $p$, giving the required positive product. Signing uniqueness proves the claim. If working on a principal subquiver of a larger YES input, the same uniqueness proof gives equality up to signing with the restricted true companion.
+
+Moreover, **this exact formula for $D$ remains true throughout the game**, not merely its congruence class. At a source $k$ of $J$ with $b_{pk}\ge 0$, the only possible incoming neighbour within the extension is $p$. Reflecting its vector if $b_{pk}>0$ negates $D_{pk}$ and changes $D_{pj}$ to
+$$
+D_{pj}-D_{pk}(K_J)_{kj}=b_{pj}+b_{pk}|b_{kj}|\qquad(j\ne k).
+$$
+When $b_{pk}=0$ no reflection is needed. These are precisely the attachment updates, with $K_J$ unchanged. By true-companion transport, $D$ stays admissible.
+
+Now suppose the second game blocks. Choose a positive vertex $i$ minimal among the positive vertices for the reachability order. It has a nonzero strict ancestor, and the last such ancestor $a$ on a path to $i$ must be **negative** by minimality. The path with the distinguished vertex forms a chordless non-directed cycle as in the blocking argument. But its two attachment entries in $D$ have opposite signs, and every internal path pairing is negative. Its product of signs of $-D$ is negative, contradicting admissibility. This proves success after one pivot.
+
+### Full algorithm
+
+Mutations specified on induced quivers are always executed on the **whole** matrix and recorded. For decisions inside a game only the indicated induced submatrix is read. This is valid by the mutation formula.
+
+Try each vertex $v$ in turn, restarting with the input each time.
+
+1. **Build an acyclic deletion.** List the vertices off $v$ in any fixed order. Make successive prefixes acyclic, adding one vertex at a time. At each insertion run the source game with the added vertex distinguished and the preceding prefix as $H$. In this step require the game to finish without blocking.
+2. **Insert $v$.** Run the source game with $v$ distinguished and the acyclic deletion as $H$. If it finishes, return the recorded mutations. If it blocks, require that there is exactly one positive vertex $p$. Pivot to $p$ as above and run the game once more, requiring it to finish.
+3. At each game entry check the hypotheses on $H$ (acyclic, positive definite Cartan matrix). Abandon the attempt on any failed check, on exceeding the game bound, or on seeing any arrow multiplicity greater than $2$. Check acyclicity of the full result before returning YES.
+
+If all attempts fail, return NO. Empty prefixes require no moves.
+
+**Completeness.** On a YES input choose $v$ arbitrarily in positive definite type, and in corank one choose any $v$ in the support of the initial true companion's radical. At least one attempt makes such a choice. The true companion on the deletion is then positive definite. By restriction it stays positive definite throughout step 1. At the start of each insertion the preceding prefix is acyclic; it is a forest because an undirected shortest cycle in it would be chordless and non-directed, impossible by positive definiteness. Its Cartan matrix is therefore a signing of its positive definite companion. All game entry checks pass, and blocking on the enlarged prefix is impossible by the positive definite blocking argument. This inductively makes the entire deletion acyclic. It still has positive definite companion and hence passes the final game entry check by the same forest argument. In step 2 the full companion is PSD of corank at most one throughout. The first game either finishes or gives precisely the obstruction for which the pivot proof guarantees success. This proves completeness without needing to identify a radical coordinate algorithmically.
+
+**Soundness and time.** A YES certificate is the recorded sequence, verifiable by ordinary matrix mutation and a topological sort. Soundness does not depend on any companion theorem. There are $O(n)$ attempts of $O(n)$ games each, hence $O(n^6)$ full matrix mutations over all attempts and $O(n^5)$ in the returned sequence. For example, allowing $O(n^3)$ elementary graph and matrix operations per mutation or game iteration gives $O(n^9)$ such operations, in addition to the polynomial-time exact definiteness checks at game entry. After the initial magnitude check all mutation arithmetic has bounded entry size, since a violating update is detected immediately. The definiteness checks use polynomial-bit integer linear algebra. Thus the bit time is polynomial in $n$ and $\log(2+\beta)$.
+
+### Recovering the order and chamber if desired
+
+The sequence already supplies the requested certificate, but it also resolves the joint order/chamber problem. Topologically label the returned acyclic quiver, initialize the standard $c$-basis there, and replay the sequence backwards using $c$-vector mutation. In the resulting seed put positives first and negatives second, topologically sorting the induced quiver within each sign class. This gives a seed order as in Fact 3: in its guaranteed seed order any negative before a positive has zero pairing in both Euler directions by triangularity and `StOk`, and so can be swapped past it. Within either sign class every arrow must go forward by `StOk`; all topological sorts differ only by swaps of non-neighbours. Thus the computed order has the same seed-order properties.
+
+Let $L$ have the replayed $c$-vectors as columns in that order. Take $\Gamma$ to be the inverse images under $L$ of the acyclic standard basis, in its topological order, and take $m=0$, $g=1$. This is the chamber and order of the seed-order clause of Fact 3, giving (C1)–(C4). The replay has polynomial bit cost: each update negates a column or adds at most twice one column to another, for polynomially many steps. In this construction the chamber is determined by the acyclic endpoint of the same computation that determines the order; no arbitrary chamber of the input symmetric form is presumed Euler-adapted.
+
+
+
+
+
+
+
+
+There is a deletion algorithm that uses the **mutation-sequence** option for the certificate. The search in its extension step is not a search over all acyclic orientations of a tree. It is a search over orientations *modulo source and sink flips away from a marked set*. The marked set has size at most eight, including in the affine case.
+
+I use cluster categorification for the completeness proof. Thus the external theorems needed for this solution are different from those needed for the descent in the question. In particular, I use the acyclic-seed connectivity theorem of Caldero–Keller. No recognition of diagrams, or description of the tubes in an affine category, is needed.
+
+## 1. The extension search
+
+Suppose one vertex $v$ has been put aside, and the exchange matrix on the other vertices has already been made acyclic. Write $H$ for this latter quiver. For this search require its underlying graph to be a simple forest. Keep all the arrows involving $v$, writing $p_i=b_{vi}$. Only mutate at sources and sinks **of $H$**. In particular the forest itself never changes, only its orientation.
+
+Here is the search lemma.
+
+**Lemma.** In polynomial time one can find a word making the full quiver acyclic, if there is such a word of source and sink mutations of $H$ along which
+$$
+|p_i|\le 2,\qquad |\operatorname{supp}p|\le 8 .
+$$
+Otherwise the search may report failure. The word returned has polynomial length.
+
+**Proof.** Mark the vertices of $S=\operatorname{supp}p$. At an unmarked source or sink a flip does not change $p$. Also it is a source or sink flip of the *full* quiver, so whether the full quiver is acyclic is invariant under these flips.
+
+On each tree write an orientation as a height $f$, increasing by one along each arrow. It is unique up to addition of a constant. Use as state key:
+
+* the labelled row $p$;
+* the restriction of $f$ to the marked vertices, modulo a constant on each tree separately.
+
+A tree with no marks contributes no height data. All recorded differences are in $[-n,n]$.
+
+Here are the details that make the quotient search exact.
+
+1. Two orientations with the same key are connected by unmarked flips. Align their heights $f,g$ on the marks; on a component without marks align them at any one vertex. Their parities now agree pointwise. One can lower $f$ to $\min(f,g)$ by flips lowering a local maximum by two. Indeed from any vertex with $f>g$, every step to a higher $f$-neighbour stays in $f>g$. Thus there is a local maximum there. The change does not undershoot $g$. Use the same argument starting at $g$, and reverse its flips. This costs $O(n^2)$ flips. Isolated vertices require no orientation change.
+2. To try a marked flip at $k$, prescribe the heights on $S$, and at all neighbours of $k$ prescribe $f(k)+1$ for a source, or $f(k)-1$ for a sink. Check consistency of repeated prescriptions. On a tree a prescription $a_s$ extends precisely when the distance bounds $|a_s-a_t|\le \operatorname{dist}(s,t)$ and the corresponding parity conditions hold. An extension on a component with prescriptions is
+   $$
+   f(i)=\min_s\big(a_s+\operatorname{dist}(s,i)\big).
+   $$
+   Indeed it has the correct prescribed values, is one-Lipschitz, and alternates parity. Use any orientation on components without prescriptions. By step 1 we can reach the resulting orientation.
+3. Flip $k$ and compute the new key, discarding it if the bounds fail. This gives the **only** successor key for that choice of $k$ and source/sink. In fact the new row depends just on the old row and the incident arrows at $k$. Its support is in $S\cup N(k)$, where all heights have been prescribed. The change of orientation amounts just to moving $f(k)$ by two. For an isolated $k$ the mutation just negates $p_k$.
+
+Breadth-first search with these transitions suffices. Store a concrete representative on first discovery, and the short word producing it from the predecessor. Test full acyclicity on the representative. The number of keys is $O(n^{16})$: choose up to eight indices with bounded nonzero entries and record at most eight bounded height differences. This proves the lemma. $\square$
+
+**Why eight?** On a YES input of the type in the question, *every* matrix in its mutation class has a symmetric PSD companion with diagonal two and off-diagonal absolute values $|b_{ij}|$. For example, apply the seed-order assertion of Fact 3 relative to the acyclic representative. In particular all arrow multiplicities are at most two. For any independent set $I$ not containing $v$, the Gram vectors for $I$ are orthogonal of squared length two. Projection of the vector for $v$ onto their span gives
+$$
+\sum_{i\in I} b_{vi}^2\le 4.
+$$
+This also works for a semidefinite form, by passing to the Euclidean quotient. Use the two colour classes of the forest for $I$. This argument bounds the row at **every** stage of the extension search on a YES input; no bound on the support of $p$ before the deletion quiver is made acyclic is necessary.
+
+## 2. The seed facts used for deletion
+
+Call an acyclic representative *definite* if its ordinary symmetric Cartan matrix is positive definite. Here and below the ordinary matrix in a topological labelling is $U_0+U_0^{\mathsf T}$.
+
+We need two properties:
+
+* **Anchor.** Relative to a connected acyclic quiver $Q$ of definite type, every vertex of every seed is a variable of some cluster with quiver isomorphic to $Q$. Relative to $Q$ of PSD corank one with positive radical, **at least one** vertex of every seed has this property. In both assertions the cluster can be chosen as a translate of the standard projective cluster.
+* **Extension from an anchor.** Put aside such a vertex $v$. Its deletion quiver is mutation-equivalent to the deletion of the corresponding vertex of $Q$. Moreover, after **any** mutations avoiding $v$ which make the deletion quiver acyclic, there is a path to a full acyclic quiver using just sources and sinks of the deletion quiver.
+
+I give the proofs, in particular because merely knowing that a deletion is mutation-acyclic would not justify the second assertion.
+
+### External categorical results
+
+Here are the versions of the hereditary cluster-category results used in the proof. Work over an algebraically closed field, for a finite acyclic quiver $Q$.
+
+1. **Hereditary cluster category and tilting mutation** (Buan–Marsh–Reineke–Reiten–Todorov, Buan–Marsh–Reiten; cluster correspondence of Caldero–Keller). Use the orbit category of the bounded derived category of $kQ$ by $\tau^{-1}[1]$. Basic cluster-tilting sets are the sets of $|Q_0|$ distinct indecomposables with vanishing mutual and self $\operatorname{Ext}^1$. They model the clusters of the coefficient-free cluster algebra, with replacement of one summand modelling seed mutation. The quiver is the endomorphism quiver (with a consistent opposite convention if needed); the shifted projectives $P_i[1]$ give the standard seed. Consequently an autoequivalence sends a cluster-tilting set to one with isomorphic quiver.
+2. **Hereditary fundamental domain and compatibility formulas** (the hereditary cluster-category construction). The representatives of the indecomposables are the indecomposable modules and the $P_i[1]$. For modules $M,N$, compatibility means the vanishing of both ordinary extension spaces, in the two directions. Compatibility of $M$ with $P_i[1]$ means $M_i=0$; distinct shifted projectives are compatible. These formulas follow by summing the derived morphism spaces in the orbit category and using hereditary duality. Derived translation on a nonprojective indecomposable module is ordinary Auslander–Reiten translation, a module, and the inverse statement holds off the injectives. Translation sends $P_i$ to $I_i[-1]$ in the derived category, and $[1]=\tau$ in the orbit category.
+3. **Acyclic-seed connectivity** (Caldero–Keller, *From triangulated categories to cluster algebras II*, Corollary 4): the full subgraph of the coefficient-free exchange graph on seeds with acyclic quiver is connected if nonempty. We use this for the **deleted** quiver. An edge between acyclic seeds necessarily mutates a source or sink: otherwise a directed two-step path through the mutation vertex becomes part of an oriented triangle.
+
+These are general acyclic categorification and connectivity results, not finite-type recognition theorems. The connectivity result uses the hereditary endomorphism algebra of an acyclic cluster-tilting seed and reflection of projective slices; it does not require a list of the possible diagrams. For disconnected quivers the assertions are applied by products. The category is only used existentially; in particular, computing objects, derived equivalences or cluster variables is not a step of the algorithm.
+
+### Proof of the anchor property
+
+Call a summand transjective here if it is a $\tau$-translate of some $P_i[1]$ in the cluster category. Such a summand gives exactly the anchor we need: apply the same translation to the whole standard cluster.
+
+An indecomposable which is not transjective is represented by a module $M$ all of whose derived translates in both directions are modules. Indeed the only boundaries to continuing as modules are projectives and injectives, which are transjective. Consequently, for $x=\dim M$,
+$$
+c^t x\ \ge 0\quad\text{for all }t\in\mathbb Z,\qquad c=-U_0^{-1}U_0^{\mathsf T}.
+$$
+Here the action of derived translation on classes follows from the Euler identity $\chi(X,Y)=-\chi(Y,\tau X)$ in the simple basis. Using the opposite convention just reverses the role of forward and backward translation.
+
+In definite type $c$ has finite order, since it is an integral isometry of a definite form. Also $c-I=-U_0^{-1}(U_0+U_0^{\mathsf T})$ is invertible. The sum over a full orbit is invariant and hence zero, impossible for the orbit of a nonzero $x$ as above. Thus **all** summands are transjective.
+
+In corank one let $d$ be the primitive positive null vector in the standard basis and put $\partial=\chi(d,-)$. The kernel of $c-I$ is $\mathbb R d$ and its image is $\ker\partial$: inclusion follows from Euler isometry and $cd=d$, and the dimensions agree. In particular $d$ lies in that image since $\chi(d,d)=0$. The integral isometry induced on the definite quotient lattice has finite order $q$. Thus $c^q-I$ has image in $\mathbb R d$, and it is not zero: otherwise $c$ would be semisimple, contrary to the nonzero intersection of kernel and image of $c-I$. Since $(c^q-I)(c-I)=0$, there is a nonzero scalar $a$ such that
+$$
+c^{qt}x=x+t a\,\partial(x)d\qquad(t\in\mathbb Z).
+$$
+Nonnegativity in both directions forces $\partial(x)=0$ for every nontransjective summand.
+
+Finally a full cluster cannot consist of modules whose dimension vectors are all in this hyperplane. For clarity, the dimension vectors of distinct summands of a rigid module are linearly independent. A dependence would give two different direct sums with multiplicities and equal dimension vector (clear denominators and separate the signs). Both sums are rigid since all extension spaces vanish. Each therefore has open orbit in the affine space of quiver representations of that dimension: the orbit codimension is $\dim\operatorname{Ext}^1(M,M)$ by the hereditary Euler formula and the orbit dimension formula. Two open orbits in this irreducible space coincide, contradicting uniqueness of indecomposable multiplicities. This proves existence of an anchor without a classification of regular representations.
+
+### Proof of extension from an anchor
+
+Translate back so the anchor is $P_i[1]$ in the standard cluster. The link of this summand (clusters containing it, with mutations avoiding it) identifies with the exchange graph for $Q-i$, with **matching deleted matrices**. Here is a useful direct justification. Modules compatible with the anchor are precisely modules on $Q-i$, extended by zero. Their extension spaces are the same, since extensions of modules zero at $i$ are zero there. Send each remaining shifted projective to the shifted projective of the same index for $Q-i$. The compatibility formulas give exactly the same compatibility relation, and the cardinality test for cluster-tilting sets now gives a bijection. Replacement of one object gives matching edges. The deleted matrices agree at the standard cluster and continue to agree by the mutation formula along every edge, hence everywhere by connectivity. Labellings can simply be transported along paths.
+
+In particular any cluster in the link has deletion mutation-equivalent to $Q-i$. If the current deletion is acyclic, apply acyclic-seed connectivity **inside this identified link graph** to connect its image to the standard cluster of $Q-i$ through acyclic seeds. Lift the path. It avoids the anchor, mutates only deletion sources and sinks, and at its endpoint the full cluster is the standard cluster, up to the translation we undid and a permutation. This proves the extension assertion. Notice that it does not claim that arbitrary acyclic completions of an arbitrary frozen vertex are connected in this way; the translated-projective condition is important.
+
+## 3. Algorithm
+
+Use a definite subroutine with the following specification: it need only succeed on inputs having a definite acyclic representative, and on success must return a word to an acyclic quiver with positive definite ordinary Cartan matrix. The empty quiver is allowed.
+
+1. For the definite subroutine, put aside **any one** vertex $v$. Recursively run the definite subroutine on the principal deletion. Lift the returned word by applying it at the same indices to the full matrix. If the recursive call fails, fail.
+2. Run the extension search of §1. On reaching an acyclic representative require also that its ordinary Cartan matrix is positive definite for a definite return. One can just include this check in the accepting-state test: the Cartan matrix of an acyclic quiver is determined, up to permutation, by its unoriented weighted graph, which does not change under an unmarked flip.
+3. Use the empty word directly on the empty input. An optional early return is the empty word whenever the acceptance test already holds.
+
+At the **outer** level, try every choice of $v$, calling only the definite subroutine below it. Do the same lift and extension search, but accept full acyclicity without the definite test. Return the concatenated word on success and NO if all trials fail. Trying all choices only at the outer level is essential for the polynomial bound. This outer version works for both promises in the question.
+
+During all computations one may discard a trial encountering multiplicity greater than two, including when replaying a recursive word on a larger matrix. Require a simple forest on entering the extension search. These guards make no assumptions about the behaviour of a NO input.
+
+**Completeness of the definite subroutine.** Induct on rank, using componentwise translation if disconnected. Every choice is an anchor by §2 in its component. Its deletion has a definite acyclic representative, because deleting from the translated standard cluster gives a principal submatrix of the ordinary definite form. Hence recursion succeeds. The returned acyclic deletion is a simple forest: an edge of multiplicity at least two violates definiteness on two vertices, and the vector equal to one on a simple cycle and zero elsewhere violates definiteness in the presence of a cycle. By extension from an anchor there is a source and sink path of the required kind ending at a definite full representative. All row bounds hold along this path by §1, and the multiplicity guard is harmless also in the lifted recursive word. The search therefore succeeds.
+
+**Completeness at the outer level.** On a YES input take $Q$ from Fact 6, with the definite or corank-one form as promised. At least one tried $v$ is an anchor. In the affine case, the deletion of *any* index from the standard form is positive definite: a vector zero at that index having zero quadratic value would be radical, whereas the null vector is strictly positive. Thus for the anchor trial the recursive promise holds in this case too. The same lift and extension argument now proves success. No claim about the recursive promise for the other trials is needed.
+
+**Soundness.** A successful run returns only actual mutation indices, and testing full acyclicity and topologically sorting checks the result. The completeness arguments show that exhausting the trials proves NO in the stated branch.
+
+## 4. Cost and certificates
+
+For example, a loose bound of $O(n^{25}\operatorname{polylog}(n+2))$ bit operations beyond reading the matrix suffices with ordinary polynomial bookkeeping for the sequence algorithm. More explicitly, one extension has $O(n^{16})$ keys, at most $16$ marked trials per key, and can use $O(n^2)$ flips per transition at $O(n^2)$ small-entry operations per flip. Distance, parity, height conversion and representative storage fit in this budget, using a balanced dictionary with $O(\log n)$ comparisons per operation. Store predecessors rather than copying whole search paths at every discovery. There are at most $O(n^2)$ extensions counting all outer trials and recursion levels. Replay of a recursive word costs at most another factor $O(n)$ across its ancestors. The input multiplicity check costs $O(n^2\log(2+\beta))$; after the guard even an individual candidate mutation before testing the guard has bounded entries. The definite test need not be an expensive operation per flip: it is needed only at acyclic state tests, and there one can test the integer matrix by fraction-free elimination, with $O(n\log(n+2))$-bit minors. This too fits the loose bound. A returned word uses $O(n^{19})$ indices (one path through at most $O(n)$ extensions). These estimates prioritise polynomiality rather than a practical exponent.
+
+The word is already the requested polynomially checkable YES certificate. If order and chamber data are desired as well, one can now obtain them **together** rather than resolving either of the two chamber-selection problems in isolation:
+
+* Topologically label the reached quiver as $B^0$, and compute the principal-coefficient $c$-vectors back along the reverse word, starting with the identity coefficient matrix (ordinary extended-matrix mutation). Keep each vector $v_i$ attached to its input vertex.
+* Compute $\chi_{U_0}(v_i,v_j)$. For distinct indices impose $i$ before $j$ whenever this entry is nonzero. Topologically sort these constraints, breaking ties by the input labels. Indeed Fact 3 at a seed order gives one such triangular order with Euler matrix $U(B,\sigma)$ and with StOk. Any two linear extensions differ by swaps of incomparable pairs; such a pair has both Euler entries zero, hence has no exchange arrow by the seed-order identity. These swaps preserve the identity and StOk.
+* In the resulting order the map $L:e_a\mapsto v_{\sigma_a}$ is the seed isometry. Take $\Gamma$ to be the ordered inverse image of the standard basis of $B^0$, with $m=0$ and $g=1$. Its Euler matrix is $U_0$, and the coordinates in (C2)–(C4) are precisely the ordered seed vectors. This is the standard simple chamber transported back, hence a terminal obtuse basis, without needing to run a generic-functional descent.
+
+This optional conversion also costs polynomial bit time: mutation of a coefficient row along the word increases its maximum absolute entry by at most a constant factor per step, and the basis inversion is unimodular integer linear algebra. Thus the chamber comes from the very same seed path that determines the order. Neither Coxeter-power asymptotics in the regular directions nor a canonical Euler-adapted chamber for an independently chosen order is required.

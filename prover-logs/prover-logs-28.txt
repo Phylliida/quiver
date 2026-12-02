@@ -1,0 +1,878 @@
+I think we can close the linear bound now. The route is different from S\*\*, but it builds directly on our previous quadratic proof.
+
+The crucial observation is this:
+
+> If an indefinite pattern is witnessed repeatedly, the firing amplitudes throughout that pattern are controlled by the amplitude at its **largest-height member**, not its smallest-height member.
+
+Combined with a causal argument for when a previously obtuse set can change, this appears to remove the entire extra factor of \\(X\\).
+
+Below is a complete proof of the resulting strategy, using the established lemmas in your original prompt.
+
+# **The linear accelerated descent theorem**
+
+**Theorem.** For every connected symmetric generalized Cartan matrix and admissible functional in the original problem, there is a deterministic descent strategy using only the four permitted macro-step types that reaches \\(\Pi\_\phi\\) in at most
+
+\\[ \boxed{10^{13}n^{17}(X+1)} \\]
+
+macro-steps.
+
+Every operation and every decision is computable in polynomial time in the input and current-state bit sizes, under the rational-input convention of the original prompt.
+
+The constants are deliberately conservative. The important achievement is the linear dependence on \\(X\\).
+
+The proof does not require L1, L2, L3, lazy recovery, spent pairs, or the virtual chamber invariant (K).
+
+## **1. The modified strategy**
+
+We retain height bins
+
+\\[ B_i=\left\lfloor\log_2 \frac{h(\gamma_i)}{h\_{\min}}\right\rfloor. \\]
+
+An epoch ends whenever any height bin decreases.
+
+However, we make one important change to our previous height-ordered witnessed descent strategy: **we do not resolve positive pairings within a bin until every root in that bin has been folded over the lower bins.**
+
+The deterministic algorithm is as follows.
+
+Process occupied bins from lowest to highest. For the current bin \\(b\\), let
+
+\\[ S=\\{\gamma_i:B_i\<b\\}. \\]
+
+By induction, \\(S\\) is obtuse.
+
+1. For each root \\(y\\) in bin \\(b\\), in index order, perform the witnessed folding algorithm over \\(S\\).
+2. If any macro-step decreases a bin, restart the epoch.
+3. If a fold blocks, perform the appropriate Euclidean macro-move on the blocking pair and restart the epoch.
+4. Once all roots in bin \\(b\\) are obtuse to \\(S\\), check the pairings within bin \\(b\\). If any is positive, perform the Euclidean macro-move on the first such pair and restart the epoch.
+5. Otherwise proceed to the next bin.
+
+If all bins have been processed, the state is obtuse and therefore equals \\(\Pi\_\phi\\), up to order.
+
+The reason for delaying within-bin operations is that their pivot roots will now be obtuse to every strictly lower bin. This will be essential in the amortization.
+
+### **Elementary height bounds**
+
+For a positively paired pair \\(x,y\\), with \\(h(x)\<h(y)\\), write
+
+\\[ p=\langle x,y\rangle. \\]
+
+Our previous dominance lemma gives, for \\(p\ge2\\),
+
+\\[ y\ge\mu_p x,\qquad \mu_p=\frac{p+\sqrt{p^2-4}}2, \\]
+
+in target coordinates.
+
+Consequently:
+
+- A positive firing decreases the height of its modified root.
+- A sign-reversing move with \\(p\ge3\\) decreases the modified height by a factor greater than four.
+- An affine dihedral compression with \\(p=2\\) decreases the product of the two heights by a factor greater than four.
+- A move with \\(p=1\\) between roots in the same height bin decreases the taller height by a factor greater than two.
+
+Thus every blocked-pair operation and every within-bin operation ends its epoch.
+
+Since
+
+\\[ \sum_i B_i\le nX \\]
+
+initially, the number of epochs is at most
+
+\\[ \boxed{E_0=\lfloor nX\rfloor+1.} \\]
+
+The remaining task is to prove that the indefinite resets occurring across all these epochs have a linear total bound, rather than a separate logarithmic bound in each epoch.
+
+## **2. Witnessed folding and indefinite resets**
+
+Here is the precise folding subroutine used in the strategy.
+
+Maintain a PSD subset \\(I\subseteq S\\), initially empty.
+
+At each iteration:
+
+- If the fold has reached a T-position, terminate the fold.
+- Otherwise choose the least-index root \\(\sigma_j\in S\\) with positive pairing with \\(y\\).
+- If \\(I\cup\\{\sigma_j\\}\\) is PSD, fire \\(j\\), add it to \\(I\\), and fold over \\(I\\), using the PSD folding lemma (F).
+- If \\(I\cup\\{\sigma_j\\}\\) is not PSD, fire \\(j\\), select a connected small indefinite pattern \\(K\subseteq I\cup\\{\sigma_j\\}\\) using lemma (P), and clear \\(I\\).
+
+As always, interrupt the subroutine if a bin decreases.
+
+Call the last case a **completed reset** if the firing did not change a bin.
+
+For each pattern \\(K\\), choose its witness weights deterministically, depending only on its Gram matrix. We have
+
+\\[ r=|K|\le10,\qquad 1\le v_i\le231, \\]
+
+and
+
+\\[ \sum\_{i\in K}v_i\langle\sigma_i,\sigma_j\rangle \le-1\qquad(j\in K). \\]
+
+We may require \\(K\\) to be connected: if the pattern supplied by (P) is disconnected, any one of its connected components satisfies the same witness inequalities.
+
+**Every node of&#x20;**\\(K\\)**&#x20;has fired during the phase ending at its completed reset.**
+
+Indeed, a node enters \\(I\\) only after it fires, and the final node \\(j\\) also fires.
+
+Each phase involves at most \\(n\\) successful enlargements of \\(I\\). By (F), its cost, including the terminating reset or interruption, is at most
+
+\\[ \boxed{2(n+1)^4} \\]
+
+macro-steps.
+
+These are exactly the pattern and PSD folding tools already established in the original prompt.&#x20;
+
+Pasted text.txt
+
+
+
+## **3. A logarithmic potential that contracts at every reset**
+
+Fix a pattern \\(K\\), with its roots and witness weights held fixed. Put
+
+\\[ z_K=\sum\_{i\in K}v_i\sigma_i, \qquad P_K(y)=\langle y,z_K\rangle. \\]
+
+Recall from the previous proof that every firing over an obtuse set containing \\(K\\) weakly increases \\(P_K(y)\\). A firing of amplitude \\(a\\) at a member of \\(K\\) increases it by at least \\(a\\).
+
+Furthermore, whenever
+
+\\[ h(y)\ge\max\_{i\in K}h(\sigma_i), \\]
+
+lemma PE(i), applied with the admissible functional \\(h\circ s_y\\), gives
+
+\\[ \begin{aligned} 0&\<h(s_yz_K)\\\  &=h(z_K)-P_K(y)h(y). \end{aligned} \\]
+
+Consequently,
+
+\\[ P_K(y)<2310. \\]
+
+Define the integer deficit and its shifted logarithmic potential:
+
+\\[ D_K(y)=\max\\{1,2310-P_K(y)\\}, \\]
+
+\\[ F_K(y)=\log_2(D_K(y)+4620). \\]
+
+Consider a completed reset charged to \\(K\\). Write \\(T\\) for the sum of the amplitudes of all firings at members of \\(K\\) during that phase.
+
+We know that
+
+\\[ T\ge1,\qquad D\_{\rm start}-D\_{\rm end}\ge T. \\]
+
+Let \\(a_i\\) be the last firing amplitude at node \\(i\\) during the phase. Immediately after that firing, its pairing with \\(y\\) equals \\(-a_i\\). Subsequent firings at other nodes can only increase that pairing.
+
+Therefore,
+
+\\[ P\_{\rm end}\ge-\sum\_{i\in K}v_i a_i, \\]
+
+and hence
+
+\\[ D\_{\rm end}\le2310+231T. \\]
+
+In particular,
+
+\\[ D\_{\rm end}+4620 \le6930+231T \le7161T. \\]
+
+Combining the inequalities gives
+
+\\[ D\_{\rm start}+4620 \ge \left(1+\frac1{7161}\right) (D\_{\rm end}+4620). \\]
+
+Thus **every completed reset**, including those with small deficits, satisfies
+
+\\[ \boxed{ F\_{\rm start}-F\_{\rm end}\ge\frac1{7200}. } \\]
+
+This shifted potential is slightly cleaner than our previous large-deficit/small-deficit argument.
+
+What remains is to control its initial value and subsequent increases.
+
+## **4. The amplitude propagation lemma**
+
+This is the first major new ingredient.
+
+**Lemma.** Suppose \\(K\\) is a connected, fixed obtuse set of \\(r\\) roots. Consider a stretch of the algorithm during which:
+
+- the roots of \\(K\\) do not change;
+- \\(y\\) remains in a strictly higher height bin than every member of \\(K\\);
+- all changes to \\(y\\) are positive firings.
+
+Suppose this stretch contains \\(2r-1\\) completed resets charged to \\(K\\).
+
+Let
+
+\\[ H_K=\max\_{i\in K}h(\sigma_i), \\]
+
+and let \\(H\\) be the height of \\(y\\) at the beginning of the stretch.
+
+Then, at the end of the central reset,
+
+\\[ \boxed{ D_K(y)\le2310+2310\cdot2^{r-1}\frac{H}{H_K}. } \\]
+
+Notice that the denominator is the **largest** height in \\(K\\).
+
+### **Proof**
+
+Write
+
+\\[ p_i=\langle y,\sigma_i\rangle. \\]
+
+Suppose \\(y\\) fires at \\(i\\) with amplitude \\(a\\). If \\(j\\) is a neighbor of \\(i\\) in \\(K\\), put
+
+\\[ m\_{ij}=-\langle\sigma_i,\sigma_j\rangle\ge1. \\]
+
+The firing increases \\(p_j\\) by \\(m\_{ij}a\\).
+
+Suppose this event is preceded and followed by firings at \\(j\\), of amplitudes \\(b\_-\\) and \\(b\_+\\), respectively. Take the nearest such firings.
+
+Immediately after the preceding firing,
+
+\\[ p_j=-b\_-. \\]
+
+Between consecutive firings at \\(j\\), all other firings weakly increase \\(p_j\\). Consequently,
+
+\\[ b\_+\ge-b\_-+m\_{ij}a, \\]
+
+which gives
+
+\\[ \boxed{a\le b\_-+b\_+.} \\]
+
+This elementary inequality allows us to propagate amplitude bounds along the graph of \\(K\\).
+
+A firing at one node is bounded by the surrounding firings at a neighboring node.
+
+Now choose \\(i\_\*\in K\\) of largest height \\(H_K\\).
+
+Every allowed firing at \\(i\_\*\\) has amplitude less than
+
+\\[ \frac{H}{H_K}, \\]
+
+because the height of \\(y\\) remains positive after the firing.
+
+Consider any firing at a node \\(i\\) during the central reset, numbered \\(r\\) among the \\(2r-1\\) resets.
+
+Choose a path from \\(i\\) to \\(i\_\*\\) in \\(K\\), of length at most \\(r-1\\).
+
+Every reset contains a firing at every node of \\(K\\). We can therefore apply the preceding inequality along this path, using the surrounding resets to provide the preceding and following firings at each successive node.
+
+After at most \\(r-1\\) applications, we obtain
+
+\\[ a\le2^{r-1}\frac{H}{H_K}. \\]
+
+For precision, at the first application the surrounding firings can be chosen between the beginning of reset \\(r-1\\) and the end of reset \\(r+1\\). At each further application this interval expands by at most one reset on each side. All necessary firings therefore lie within the given \\(2r-1\\) resets.
+
+Apply the resulting bound to the last firing at each member of \\(K\\) during the central reset. Then
+
+\\[ P_K(y) \ge-\sum\_{i\in K}v_i a_i \ge-2310\cdot2^{r-1}\frac{H}{H_K}. \\]
+
+This proves the lemma. \\(\square\\)
+
+### **Consequence**
+
+Since \\(r\le10\\), immediately after the central reset,
+
+\\[ D_K(y)+4620 \le6930+2310\cdot512\frac{H}{H_K} <2^{21}\frac{H}{H_K}. \\]
+
+Hence
+
+\\[ \boxed{ F_K(y)\le21+\log_2\frac{H}{H_K}. } \\]
+
+This is the improvement that makes the remaining charging argument possible.
+
+## **5. Controlling a fixed pattern across different epochs**
+
+We next show that the deficit potential can be retained when an epoch ends, provided the roots in \\(K\\) themselves have not changed.
+
+Fix a state position \\(\ell\\) for the moving root \\(y\\), and a set \\(K\\) of other state positions.
+
+Consider an interval containing resets charged to this pair \\((\ell,K)\\), during which the roots at the positions in \\(K\\) remain fixed.
+
+Between the first and last of these resets, \\(y\\) is always in a strictly higher bin than every member of \\(K\\). This follows because its bin is nonincreasing and the bins of \\(K\\) are fixed.
+
+We examine all operations that can change \\(y\\) within this interval.
+
+### **5.1 Ordinary and affine firings**
+
+If \\(y\\) is being folded over lower bins, its firing set \\(S\\) contains \\(K\\) and is obtuse.
+
+Therefore every such firing weakly increases \\(P_K(y)\\).
+
+An affine macro-firing has the same property, by considering its constituent allowed firings.
+
+If \\(y\\) undergoes a within-bin firing, the pivot root has already been folded over all strictly lower bins. In particular it is obtuse to \\(K\\).
+
+Again \\(P_K(y)\\) weakly increases.
+
+This is precisely why we modified the bin-processing order in §1.
+
+Thus
+
+\\[ \boxed{F_K\text{ is nonincreasing under all these firings}.} \\]
+
+The same observation justifies the pairing monotonicity used in the amplitude propagation lemma, even when its firing events occur in different epochs.
+
+### **5.2 An imaginary-direction comparison**
+
+We need a short auxiliary fact to control sign-reversing operations.
+
+Suppose \\(u,v\\) are independent positive real roots, with
+
+\\[ h(v)>h(u),\qquad q=\langle u,v\rangle\ge2. \\]
+
+Then
+
+\\[ d=v-\mu_q u \\]
+
+is a limit of positive real roots divided by positive scalars tending to infinity.
+
+To see this, use the dihedral recurrence
+
+\\[ r_0=u,\quad r_1=v,\quad r\_{j+1}=qr_j-r\_{j-1}. \\]
+
+As in our previous dominance proof, the negative-index roots are eventually target-negative. Their negatives, suitably rescaled, converge to \\(v-\mu_q u\\).
+
+For \\(q=2\\), this follows directly from
+
+\\[ -r\_{-m}=m(v-u)-u. \\]
+
+For \\(q>2\\), it follows from the two characteristic roots \\(\mu_q,\mu_q^{-1}\\) of the recurrence.
+
+Now apply PE(i) to \\(z_K\\) with functional \\(h\circ s\_\rho\\), where \\(\rho\\) is any target-positive real root. It gives
+
+\\[ \langle\rho,z_K\rangle < \frac{h(z_K)}{h(\rho)}. \\]
+
+Taking the rescaled limit above proves
+
+\\[ \boxed{\langle v-\mu_q u,z_K\rangle\le0.} \\]
+
+This argument uses only the supplied PE lemma and the elementary dihedral recurrence.
+
+### **5.3 Sign-reversing operations**
+
+Suppose \\(y\\) is replaced by
+
+\\[ y'=px-y,\qquad p\ge3. \\]
+
+We know that
+
+\\[ h(y')\<h(y)/4. \\]
+
+Moreover,
+
+\\[ \langle y,y'\rangle=p^2-2, \\]
+
+whose characteristic parameter is \\(\mu_p^2\\).
+
+By the imaginary-direction comparison,
+
+\\[ \langle y-\mu_p^2y',z_K\rangle\le0, \\]
+
+so
+
+\\[ P_K(y')\ge\frac{P_K(y)}{\mu_p^2}. \\]
+
+If \\(P_K(y)\le0\\), the deficit cannot increase. If \\(P_K(y)>0\\), the new deficit is at most \\(2310\\).
+
+In all cases,
+
+\\[ F_K(y')-F_K(y)\le12. \\]
+
+Thus a sign reversal has only a bounded cost in the logarithmic potential, regardless of the Cartan multiplicity.
+
+### **5.4 Affine dihedral compressions**
+
+Suppose the compressed pair is \\(x,y\\), with \\(h(x)\<h(y)\\) and pairing \\(2\\).
+
+Write
+
+\\[ \delta=y-x,\qquad k=\left\lfloor\frac{h(x)}{h(\delta)}\right\rfloor. \\]
+
+The new roots are
+
+\\[ a=x-k\delta,\qquad b=(k+1)\delta-x. \\]
+
+Assign \\(a\\) to the old position of \\(x\\), and \\(b\\) to that of \\(y\\).
+
+Both are target-positive real roots, and both position heights decrease.
+
+For the shorter position, the imaginary-direction comparison gives
+
+\\[ \langle\delta,z_K\rangle\le0, \\]
+
+and therefore
+
+\\[ P_K(a)\ge P_K(x). \\]
+
+Its deficit cannot increase.
+
+For the taller position,
+
+\\[ b=(k+1)y-(k+2)x. \\]
+
+Because \\(K\\) is fixed and in strictly lower bins than the tracked position, the shorter pivot \\(x\\) is obtuse to \\(K\\): either it belongs to the lower firing set, or it is a within-bin pivot that has already been folded over the lower bins.
+
+Thus
+
+\\[ P_K(x)\le0, \\]
+
+and
+
+\\[ P_K(b)\ge(k+1)P_K(y). \\]
+
+It follows that
+
+\\[ D_K(b)\le(k+1)D_K(y). \\]
+
+Finally,
+
+\\[ k+1\le\frac{h(y)}{h(b)}. \\]
+
+Consequently,
+
+\\[ F_K(b)-F_K(y) \le\log_2\frac{h(y)}{h(b)}. \\]
+
+### **5.5 The cumulative increase bound**
+
+Call sign reversals and dihedral compressions affecting the tracked position exceptional operations.
+
+Across an interval in which \\(K\\) is fixed, all increases of \\(F_K\\) are bounded by
+
+\\[ 12E+ \sum\_{\substack{\text{compressions}\\\\\text{affecting }y}} \log_2\frac{h(y\_{\rm old})}{h(y\_{\rm new})}, \\]
+
+where \\(E\\) is the number of exceptional operations.
+
+Across the entire run, the logarithmic height-loss sum for one fixed position is at most \\(X\\).
+
+Also, every exceptional operation ends an epoch, so there are at most \\(E_0\\) of them.
+
+We have therefore successfully amortized the deficit across epoch boundaries whenever the pattern roots remain fixed.
+
+The remaining issue is what happens when a pattern itself changes.
+
+## **6. The causal-chain lemma**
+
+This is the second major new ingredient, and it is what pays for changes to the pattern roots.
+
+Define the global height potential
+
+\\[ L(t)=\sum\_{i=1}^n \log_2\frac{h(\gamma_i(t))}{h\_{\min}}. \\]
+
+It is nonincreasing, and initially
+
+\\[ L(0)\le nX. \\]
+
+**Lemma.** At time \\(t_0\\), suppose the roots at positions in \\(S\\) are pairwise obtuse, and every position outside \\(S\\) has height at least \\(H/2\\).
+
+Suppose some root at position \\(i\in S\\) changes between times \\(t_0\\) and \\(t_1\\).
+
+Then
+
+\\[ \boxed{ \log_2\frac{H}{h(\gamma_i(t_1))} \le n+1+L(t_0)-L(t_1). } \\]
+
+### **Proof**
+
+Call a position unchanged if its root has not changed since \\(t_0\\).
+
+Consider the first operation modifying position \\(i\\).
+
+It must involve another position \\(j\\) that is either:
+
+- outside \\(S\\); or
+- already changed since \\(t_0\\).
+
+Indeed, two unchanged roots in \\(S\\) still have nonpositive pairing, so they cannot participate together in a descent move.
+
+At this first modification of \\(i\\), we also have
+
+\\[ h(\gamma_j)\le2h(\gamma_i). \\]
+
+For an ordinary firing or sign reversal, the pivot is shorter than the modified root, so the inequality holds even without the factor two.
+
+For an affine dihedral compression, either position may be the shorter one, but their heights differ by a factor less than two.
+
+For an affine macro-firing, consider its underlying elementary allowed firings.
+
+If \\(j\in S\\), trace backwards to its first modification, and repeat.
+
+Because first-modification times strictly decrease as we trace backwards through positions in \\(S\\), this produces a chain of distinct positions
+
+\\[ i_0,i_1,\ldots,i_s=i, \\]
+
+where
+
+\\[ i_0\notin S,\qquad s\le n. \\]
+
+Write \\(h_j^0=h(\gamma_j(t_0))\\) and \\(h_j^1=h(\gamma_j(t_1))\\).
+
+When position \\(i_a\\) first changes, its height is still \\(h\_{i_a}^0\\). Its parent position \\(i\_{a-1}\\) has height at least \\(h\_{i\_{a-1}}^1\\), since heights are nonincreasing.
+
+Hence
+
+\\[ h\_{i\_{a-1}}^1\le2h\_{i_a}^0. \\]
+
+Equivalently,
+
+\\[ \frac{h\_{i\_{a-1}}^0}{h\_{i_a}^0} \le 2\frac{h\_{i\_{a-1}}^0}{h\_{i\_{a-1}}^1}. \\]
+
+Multiplying along the entire chain gives
+
+\\[ \frac{h\_{i_0}^0}{h_i^1} \le 2^s \prod\_{a=0}^s \frac{h\_{i_a}^0}{h\_{i_a}^1}. \\]
+
+The positions are distinct, and all height ratios are at least one. Thus
+
+\\[ \frac{h\_{i_0}^0}{h_i^1} \le 2^n \prod\_{j=1}^n\frac{h_j^0}{h_j^1} = 2^{n+L(t_0)-L(t_1)}. \\]
+
+Finally, \\(i_0\notin S\\), so \\(h\_{i_0}^0\ge H/2\\).
+
+Taking logarithms proves the lemma. \\(\square\\)
+
+### **Why this is powerful**
+
+An initially obtuse collection cannot spontaneously change internally. The change must ultimately originate at an outside position.
+
+If that outside position initially has large height, but its influence eventually reaches a small-height root, the causal chain forces a corresponding cumulative logarithmic height decrease.
+
+We can now charge the cost of reinitializing an indefinite pattern to that decrease.
+
+## **7. Amortizing changes of patterns**
+
+Fix one pair
+
+\\[ (\ell,K), \\]
+
+where \\(\ell\\) is the position of the moving root \\(y\\), and \\(K\\) is a connected pattern of at most ten other positions.
+
+Partition the run into maximal intervals during which the roots at positions in \\(K\\) remain unchanged.
+
+Call such an interval an **episode** if it contains at least one completed reset charged to \\((\ell,K)\\).
+
+For each episode \\(\epsilon\\), define
+
+\\[ R\_\epsilon= \frac{h(y)\text{ at the beginning of its first reset phase}} {\max\_{i\in K}h(\sigma_i)}. \\]
+
+Because the pattern roots are fixed throughout that episode, this denominator is constant.
+
+### **Lemma: the episode ratios have linear total logarithm**
+
+If \\(B\\) is the number of episodes for the fixed pair \\((\ell,K)\\), then
+
+\\[ \boxed{ \sum\_{\epsilon=1}^B\log_2 R\_\epsilon \le(n+1)X+(n+1)B. } \\]
+
+**Proof.** For the first episode,
+
+\\[ R_1\le H_0/h\_{\min}=2^X. \\]
+
+For every subsequent episode, let:
+
+- \\(t_0\\) be the end of the last reset in the preceding episode;
+- \\(t_1\\) be the beginning of the first reset phase in the new episode.
+
+At \\(t_0\\), let \\(S\\) consist of all roots in bins strictly lower than that of \\(y\\).
+
+By construction of our strategy, \\(S\\) is obtuse and contains \\(K\\).
+
+Every position outside \\(S\\) has height at least
+
+\\[ h(y(t_0))/2. \\]
+
+Some member \\(i\in K\\) must have changed between \\(t_0\\) and \\(t_1\\), since these times belong to distinct episodes.
+
+Apply the causal-chain lemma with \\(H=h(y(t_0))\\). It gives
+
+\\[ \log_2\frac{h(y(t_0))}{h(\gamma_i(t_1))} \le n+1+L(t_0)-L(t_1). \\]
+
+Since \\(h(y)\\) is nonincreasing and
+
+\\[ h(\gamma_i(t_1)) \le\max\_{j\in K}h(\gamma_j(t_1)), \\]
+
+we obtain
+
+\\[ \log_2R\_\epsilon \le n+1+L(t_0)-L(t_1). \\]
+
+The intervals used for successive episode changes are disjoint. Their total contribution from the decreases of \\(L\\) is therefore at most \\(nX\\).
+
+Adding the first episode proves the result. \\(\square\\)
+
+### **Number of episodes**
+
+Within a single epoch, the position \\(\ell\\) is folded at most once, and every pattern used in that fold consists of fixed roots in lower bins.
+
+Thus at most one episode for the fixed pair \\((\ell,K)\\) can contain resets in any given epoch.
+
+Consequently,
+
+\\[ \boxed{B\le E_0\le nX+1.} \\]
+
+Combining this with the preceding lemma gives
+
+\\[ \sum\_\epsilon\log_2R\_\epsilon =O(n^2(X+1)). \\]
+
+This is the amortization we were missing in the quadratic proof.
+
+## **8. Counting all resets for one pattern and position**
+
+Consider an episode containing \\(E\_\epsilon\\) exceptional operations affecting the tracked position between its first and last resets.
+
+Split the episode into pure-firing stretches at these operations.
+
+There are at most \\(E\_\epsilon+1\\) stretches.
+
+If every stretch contains fewer than \\(2r-1\\) completed resets, their total number is at most
+
+\\[ 20(E\_\epsilon+1), \\]
+
+because \\(r\le10\\).
+
+Otherwise, consider the first stretch containing at least \\(2r-1\\) resets.
+
+The preceding short stretches, together with the first \\(2r-1\\) resets of this stretch, again account for at most
+
+\\[ 20(E\_\epsilon+1) \\]
+
+resets.
+
+By the amplitude propagation lemma, at this point,
+
+\\[ F_K(y)\le21+\log_2R\_\epsilon. \\]
+
+Every subsequent reset decreases \\(F_K\\) by at least \\(1/7200\\).
+
+The only possible increases between resets are the exceptional operations controlled in §5.
+
+Therefore the number of resets in this episode is at most
+
+\\[ 20(E\_\epsilon+1) + 7200\left( 21+\log_2R\_\epsilon+ 12E\_\epsilon+ C\_\epsilon \right), \\]
+
+where \\(C\_\epsilon\\) is the total logarithmic height decrease at the tracked position from the relevant compressions.
+
+Now sum over all episodes for \\((\ell,K)\\).
+
+Let \\(E=\sum\_\epsilon E\_\epsilon\\). We know
+
+\\[ B\le E_0,\qquad E\le E_0, \qquad \sum\_\epsilon C\_\epsilon\le X. \\]
+
+Hence the total number \\(N\_{\ell,K}\\) of resets charged to the pair satisfies
+
+\\[ \begin{aligned} N\_{\ell,K} \le {}&20(B+E)\\\ &+7200\left( 21B+\sum\_\epsilon\log_2R\_\epsilon+ 12E+X \right). \end{aligned} \\]
+
+Substituting the episode-ratio lemma,
+
+\\[ \begin{aligned} N\_{\ell,K} \le {}&20(B+E)\\\ &+7200\left( (n+22)B+12E+(n+2)X \right). \end{aligned} \\]
+
+Since \\(B,E\le nX+1\\), a conservative explicit bound is
+
+\\[ \boxed{ N\_{\ell,K}\le10^6(n+1)^2(X+1). } \\]
+
+**This is a linear bound over the entire descent, not merely over one epoch or one fold.**
+
+## **9. The global macro-step count**
+
+There are \\(n\\) choices of tracked position.
+
+The number of possible pattern sets of size at most ten is at most
+
+\\[ \sum\_{r=1}^{10}\binom nr\le10n^{10}. \\]
+
+Consequently, the total number of completed indefinite resets is bounded by
+
+\\[ \begin{aligned} N\_{\rm reset} &\le n\cdot10n^{10}    \cdot10^6(n+1)^2(X+1)\\\ &\le10^7(n+1)^{13}(X+1). \end{aligned} \\]
+
+Every epoch has at most \\(n\\) folds.
+
+Each fold consists of its completed reset phases and at most one final incomplete or terminating phase.
+
+Therefore,
+
+\\[ N\_{\rm phase} \le N\_{\rm reset}+nE_0. \\]
+
+Each phase costs at most \\(2(n+1)^4\\) macro-steps, and each epoch has at most one additional Euclidean operation.
+
+It follows that
+
+\\[ \begin{aligned} N\_{\rm macro} &\le2(n+1)^4(N\_{\rm reset}+nE_0)+E_0\\\ &\le3\cdot10^7(n+1)^{17}(X+1). \end{aligned} \\]
+
+Using \\(n+1\le2n\\), we conclude that
+
+\\[ \boxed{ N\_{\rm macro}\le10^{13}n^{17}(X+1). } \\]
+
+Thus explicit absolute constants are
+
+\\[ \boxed{c=10^{13},\qquad k=17.} \\]
+
+## **10. Termination and polynomial-time computation**
+
+For completeness, we verify the remaining algorithmic requirements.
+
+**Termination.** Every allowed elementary firing decreases height by at least \\(h\_{\min}\\). Thus every individual fold terminates, even before invoking the accelerated count.
+
+Every nonterminal epoch decreases the integer bin sum. If an epoch terminates without decreasing that sum, all bins have been processed, and every off-diagonal pairing is nonpositive.
+
+By the obtuse-state theorem in §2.2 of the original prompt, the state must then equal \\(\Pi\_\phi\\), up to order.
+
+**State-vector bit sizes.** Write each state root in target coordinates:
+
+\\[ \gamma=\sum_j c_jwe_j,\qquad c_j\ge0. \\]
+
+Because heights never increase,
+
+\\[ h\_{\min}\sum_jc_j\le h(\gamma)\le H_0. \\]
+
+Hence
+
+\\[ \sum_jc_j\le2^X. \\]
+
+The initial signed standard roots give the bound \\(2^X\\) on the entries of \\(w^{-1}\\). Since \\(w\\) is unimodular, the cofactor formula gives
+
+\\[ |w\_{ij}|\le(n-1)!\\,2^{(n-1)X}. \\]
+
+Consequently,
+
+\\[ |\gamma_i|\le(n-1)!\\,2^{nX}, \\]
+
+so each original-coordinate entry has bit length
+
+\\[ O(nX+n\log n). \\]
+
+**Computing the strategy.** The target chamber \\(w\\) and hence \\(h\_{\min}\\) are computable using §6.17. In the PSD case one may instead use the full finite or affine advance.&#x20;
+
+Pasted text.txt
+
+
+
+All remaining choices require only exact height comparisons, Gram-matrix calculations, PSD testing, and finite or affine folding.
+
+Finding a pattern witness is polynomial-time: enumerate subsets of size at most ten and their integer weights in \\(\\{1,\ldots,231\\}\\). The search has a very large absolute constant, but a fixed polynomial exponent.
+
+Height bins can be computed using exact comparisons with powers of two, without floating-point logarithms.
+
+For rational \\(\phi\\), scaling to integral coefficients gives \\(h\_{\min}\ge1\\), so \\(X\\) itself is polynomially bounded by the input bit size.
+
+All four required properties of the strategy are therefore satisfied. \\(\square\\)
+
+## **11. Why the new argument succeeds**
+
+Previous quadratic argument
+
+\\[ O(nX)\times\operatorname{poly}(n)O(X) \\]
+
+## \\(\operatorname{poly}(n)O(X^2)\\)
+
+New amortized argument
+
+**Amplitude propagation**
+
+\\[ \log\frac{h(y)}{\max\_{i\in K}h(\sigma_i)} \\]
+
+Controls the cost of initializing a pattern.
+
+**Causal-chain charging**
+
+\\[ \log R\_\epsilon\le n+1+\Delta L\_\epsilon \\]
+
+Charges reinitializations to actual height decreases.
+
+\\[ \sum\_\epsilon\Delta L\_\epsilon\le nX \\]
+
+Global macro-step bound
+
+# \\(10^{13}n^{17}(X+1)\\)
+
+The original obstacle was that the pattern deficit could be large compared with the actual height decrease of the moving root.
+
+We avoided needing to charge it to that root alone. The causal-chain lemma allows us to charge it to decreases of **other roots anywhere in the state**, provided those decreases were necessary to disrupt the previously obtuse lower set.
+
+The amplitude propagation lemma is what makes this charge affordable: the largest-height member of the pattern provides the correct scale.
+
+## **12. Status of the original problem**
+
+| Requirement                         | Status in the new proof     |
+| ----------------------------------- | --------------------------- |
+| Arbitrary connected symmetric GCM   | Established                 |
+| Only the four permitted macro-steps | Established                 |
+| Deterministic strategy              | Established                 |
+| Polynomial-time decisions           | Established                 |
+| Polynomial state bit sizes          | Established                 |
+| Explicit absolute constants         | \\(c=10^{13},\ k=17\\)      |
+| Linear dependence on \\(X\\)        | Established by amortization |
+| L1–L3 for S\*\*                     | Bypassed, not proved        |
+
+This proof relies on the results designated as established in your prompt, especially (P), (F), PE(i), and the target-chamber computation. I have not mechanically formalized or independently referee-checked the new argument, so it deserves a careful verification before being treated as a finalized research result.
+
+But unlike our preceding quadratic argument, **there is no remaining conjectural amortization lemma in this proof**. The amplitude propagation and causal-chain lemmas supply the missing global count.
+
+
+
+
+
+I obtained a stronger local test for the irrational branch. It uses the **largest neighbor coordinate**, rather than the total size of the vector. It also shows that a two-level kernel at even one reachable matrix rules out the remaining finite-loop obstruction.
+
+Assume the quiver is connected and write \(G\) for its labelled loop action on the kernel. As before, we can reject if some reachable matrix has a coordinate identically zero on its kernel. The supplied positive weak source could not reach such a matrix.
+
+### A local maximum must drop below a neighbor
+
+Suppose \(G\) is finite and \(x\) lies on an irrational boundary ray of the survivor cone at a reachable matrix \(M\). Put
+\[
+ H_k(x)=\max_{j:\,m_{kj}\ne0}x_j .
+\]
+Then at **every** vertex,
+\[
+ \boxed{\qquad
+ \min\{x_k,S_k(M,x)-x_k\}<H_k(x)<
+ \max\{x_k,S_k(M,x)-x_k\}.
+ \qquad} \tag{1}
+\]
+
+To prove this, suppose first that \(x_k\ge H_k(x)\). Start an infinite strict descent for \(x\). By the contraction result every vertex must fire. Before \(k\) fires, none of its neighbors can fire: such a neighbor would have to be strictly larger than \(k\) to be a decrease. All intervening mutations therefore leave the row at \(k\) unchanged. In particular \(k\) must already be a decrease, which gives \(x_k>H_k(x)\).
+
+At its first firing its new weight is \(x'_k=S_k-x_k\). If \(x'_k\ge H_k(x)\), its neighbors are still unable to fire, and now \(k\) itself is an increase. Mutations elsewhere cannot change this situation. This contradicts recurrence. Hence \(x'_k<H_k(x)\). In the other case \(x_k<H_k(x)\), the budget satisfies \(S_k\ge 2H_k(x)\), so \(x'_k>H_k(x)\), proving (1).
+
+There is a finite-word version for testing an unknown endpoint vector \(w\) at \(T\). If **both** \(w_k\) and \(S_k(T,w)-w_k\) strictly exceed \(H_k(w)\), no neighbor of \(k\) can fire on a nonincreasing return path. Until a neighbor fires, the only change possible to row \(k\) is its own sign reversal, and its coordinate has just those two possible values. Consequently every successful such \(w\) satisfies
+\[
+ w_j=v_j\quad(j\text{ adjacent to }k),\qquad
+ v_k\in\{w_k,S_k(T,w)-w_k\}.
+\]
+This gives exact linear constraints on a whole region of candidates, without approximating a boundary ray.
+
+### Consequence for a two-level kernel
+
+Suppose at some reachable matrix the coordinate functionals on the kernel plane have just two distinct values as **functionals**. This is testable by taking any lattice basis of the kernel and comparing the rows of the resulting \(n\times2\) basis matrix. Under finite loop action there can then be no surviving irrational boundary of the kind left by the search.
+
+Indeed, suppose there is one, with weights \(a>b>0\) on groups \(A,D\), respectively. They are unequal because the ray is irrational. Every \(A\)-vertex is a strict maximum over its neighbors by (1), so the \(A\)-vertices are pairwise nonadjacent. If \(s_i\) is the positive row sum at \(i\in A\), its budget is \(s_i b\), and (1) gives
+\[
+ 0<s_i b-a<b.
+\]
+Thus **all** the integers \(s_i\) lie in \((a/b,a/b+1)\) and are the same integer \(s\). Mutate all of \(A\). The moves commute and leave a common weight \(a'=s b-a\) on \(A\), strictly between zero and \(b\).
+
+Now \(D\) is the maximum group, so it too must be independent at this new matrix \(M_1\). In particular \(M_1\) is bipartite on \(A,D\). The same argument lets us mutate all of \(D\), taking its weight strictly below \(a'\), then all of \(A\), taking its weight strictly below the new \(D\)-weight.
+
+These last two sweeps return **exactly to \(M_1\)**. After each sweep the group just mutated remains independent, and the opposite group is independent because it is now the maximum group. The block between the groups only changes sign at each sweep. The loop action, in the two group coordinates, is the product of
+\[
+ (c,d)\longmapsto(c,t c-d),\qquad
+ (c,d)\longmapsto(s d-c,d),
+\]
+where \(s,t\) are the common positive budgets on the respective groups per unit of opposite-group weight. They are even integers at least two. The product has determinant one, trace \(st-2\ge2\), and a nonzero off-diagonal entry. It has infinite order, contradicting the hypothesis on \(G\).
+
+### A test using both ends
+
+There is a further constraint when both ends are irrational and \(G\) is finite. At any reachable \(M\), take a known positive interior survivor \(z\), for example a positive weak vector there, and any independent kernel vector \(h\). Set
+\[
+ d_i=h_i/z_i,\qquad R=\max_i d_i-\min_i d_i.
+\]
+Then
+\[
+ \boxed{\quad
+ |m_{ij}|z_i z_j
+ \left(1-\frac{(d_i-d_j)^2}{R^2}\right)
+ \le 8\sum_k z_k^2 .
+ \quad} \tag{2}
+\]
+The inputs to (2) can all be rational even though the two ends used in its proof are irrational.
+
+Write \(z=p+q\) with \(p,q\) on the opposite boundary rays. The entry estimate from the preceding descent argument applies to each, because every vertex eventually fires on each boundary descent. It gives
+\[
+ |m_{ij}|(p_i p_j+q_i q_j)
+ \le 4(\|p\|_2^2+\|q\|_2^2)\le 4\|z\|_2^2.
+\]
+Let \(t_i=p_i/z_i\). Because the kernel has dimension two, \(t_i=\alpha+\beta d_i\), and \(0\le t_i\le1\) implies \(|\beta|\le 1/R\). Now use
+\[
+ t_i t_j+(1-t_i)(1-t_j)
+ =\tfrac12\bigl(1-(t_i-t_j)^2+(t_i+t_j-1)^2\bigr)
+\]
+to get (2). In fact every edge satisfying \(|m_{ij}|z_i z_j>8\|z\|_2^2\) must cross the **same cut** in the sorted \(d_i\): its two \(t\)-values must lie strictly on opposite sides of \(1/2\).
+
+These tests constrain how an escaping trajectory could store unbounded matrix entries. In particular, with a bounded positive weak vector, sufficiently large entries must join vertices near opposite extremes in the kernel ordering. They still permit entries to grow *between* those extremes. I do not have a bound on the number of complete sweeps in that case, so the general corank-two decision remains unresolved in this argument.

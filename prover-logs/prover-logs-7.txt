@@ -1,0 +1,290 @@
+There is a two-direction structural rule that gives a pseudo-polynomial bound. One direction is the program's beacon. The other is a **rational hyperplane**, fixed before the run. The test is whether the pivot and a move bisector are on the same open side of this hyperplane.
+
+The rational direction is used only for the stopping rule, **not** to select the move. The point of using just one auxiliary hyperplane is that this is an orientation test, not a minimum-loss test on the beacon. The proof of the rate uses a different potential from total beacon height.
+
+I give two calibrations of the hyperplane: a shorter formula using the stated YES theorem of §5, and a self-contained calibration using just the obtuse shadow. The latter does not require the exponent in §5 to be correct.
+
+### Bound and rule
+
+Assume $n\ge 2$ and $M\ge 1$; rank one takes no moves. Use the integers
+$$
+ B=(1+M)^n,\qquad
+ V=n!\big(2n^2 B(1+M)\big)^n,\qquad
+ L=3V^2,\qquad D=n(n+1).
+$$
+The proof below constructs a positive rescaling $\theta$ of $\psi$ with algebraic integer entries, all of whose conjugates have entries of modulus at most $L$, in a field of degree at most $D$.
+
+Let $E$ be the number in §5, namely
+$$
+ E=(n(1+M))^{\lceil n^6/2+3n^5/2+15n^4/2+15n^3/4\rceil},
+$$
+or use the independent formula for $E$ below. Set
+$$
+ q=1+2nE(1+2nLE)^D,\qquad g_j=\lfloor q\theta_j\rfloor .
+$$
+My bound for the program with the new rule is
+$$
+ \boxed{\displaystyle T(n,M)=n(qL+1).}
+$$
+In particular the first calibration gives $(n(1+M))^{O(n^8)}$ for **all** runs; the independent calibration is also polynomial in $M$ for each $n$.
+
+**Bisector-side rule.** At the move selected by the original program, write $m$ for the old mover, $p$ for the pivot, and $\alpha$ for the coefficient. Answer NO if
+$$
+ \boxed{\displaystyle g(p)\,g(2m-\alpha p)\ \le\ 0.}
+$$
+
+This tests the local shape of the selected reflection relative to $\ker g$. In particular it makes no comparison of a state entry, Gram entry, or height loss to a size threshold. A large vector on the right side of the hyperplane passes just as a small one does. The number $q$ specifies the direction to use, not a cutoff tested during descent. No step counter is needed. The additional per-move cost is two dot products and a sign test, or $O(n)$ arithmetic operations. With the §5 calibration even the bit lengths of the fixed integers $g_j$ are polynomial in $n$ and $\log(1+M)$.
+
+### Why it works
+
+The two key observations are:
+
+1. In an obtuse-ending run, the two vectors whose sides are tested have **positive beacon evaluations** and admit a uniform sign-preserving rationalization.
+2. On *any* run, agreement of sides gives strict descent of an integer potential, **even if $g$ is negative on some current particles**.
+
+For the first observation, put $r=m-\alpha p$. Since $\psi(p)>0$ and $|\psi(r)|<\psi(m)$,
+$$
+ \theta(p)>0,\qquad \theta(2m-\alpha p)=\theta(m)+\theta(r)>0 .
+$$
+In an obtuse-ending run suppose all particle entries have modulus at most $E$. This supposition is exactly what is needed from §5, and is proved with a different $E$ below from §3. It applies on both sides of the selected move in the original run; in particular $r$, up to sign, is a particle. Thus $p$ and $m+r$ have entries of modulus at most $2E$. There is **no extra factor of $\alpha$** in this argument.
+
+For every such integer vector $x$ with $\theta(x)\ne 0$, taking the field norm of the nonzero algebraic integer $\theta(x)$ gives
+$$
+ |\theta(x)|\ \ge\ (1+2nLE)^{-(D-1)}.
+$$
+Indeed the norm has absolute value at least one, and every other factor has modulus at most $2nLE$. Since $|g(x)-q\theta(x)|\le 2nE$, the two evaluations have the same strict sign. This proves soundness: there cannot be a first firing of the bisector-side rule on a trajectory that would otherwise end obtuse.
+
+For the second observation, at *any* selected move,
+$$
+ g(m)^2-g(r)^2=\alpha\,g(p)\,g(2m-\alpha p).
+$$
+So silence implies $|g(r)|<|g(m)|$. The nonnegative integer potential
+$$
+ \sum_i |g(\gamma_i)|
+$$
+loses at least one, irrespective of sign correction and reordering. At the signed coordinate start it is at most $n(qL+1)$. This proves the bound, with no assumptions on the Gram or coordinate growth in a NO run. In particular there is no need to make §4's positive-height compact case effective, nor to estimate when a small lattice stabilizes. The bound is for the **additional-rule** option in the question; it is not a rate claim for §2 alone.
+
+### Integral rescaling of the beacon
+
+The strictly upper part of $U$ is nilpotent; expansion of the inverse as a finite geometric series, counting increasing paths, bounds every entry of $U^{-1}$ by $B$. Thus every entry of $c$ has modulus at most $nBM$, and its eigenvalues have modulus at most $n^2BM$ by the maximum row sum bound. Both $\rho$ and $\rho^{-1}$ are algebraic integers and their conjugates are eigenvalues.
+
+For each of the two simple eigenvalues $t$, take a nonzero row of $\operatorname{adj}(tI-c)$. It is a left eigenvector; dividing by its first nonzero entry $z_t$ implements the stated normalization, before any sign choice. Each entry of the row, under every embedding, has modulus at most $V$ by the determinant expansion. Write $z_+,z_-$ for the two denominators. Take
+$$
+ \theta=|z_+z_-|\,s\psi
+$$
+with the positive choice of $s$ (equivalently use the positive rescaling with $|s|$). Multiplication clears both denominators, since $s\psi=s^2\lambda_++\lambda_-$. The absolute value on the real product only selects an overall sign. All entries are integral over $\mathbb Z$, the conjugate bound is $(2+1)V^2$, and the field needed is just $\mathbb Q(\rho,s^2)$, of degree at most $D$. This also gives an exact construction of $g$ by real algebraic arithmetic.
+
+<details>
+<summary><strong>Independent calibration: deriving a sufficient E directly from the obtuse shadow</strong></summary>
+
+Here are fully explicit replacements for the §5 value. They are larger in rank dependence. This derivation is useful because a lower bound on the beacon on arbitrary unbounded real roots is neither assumed nor needed.
+
+Use
+$$
+ W=(1+n+n^2 BM)^n,\qquad
+ R(X)=\big(2n!(1+n^2 B X^2)\big)^{2n+6}.
+$$
+Starting with $X_0=1$, compute for $0\le j<n$
+$$
+ X_{j+1}=X_j+LnW\big(1+n^2L^2R(X_j)\big)^D .
+$$
+Take
+$$
+ E=n\,n!\,X_n^{n+1}.
+$$
+These are polynomials in $M$ for fixed $n$, composed a number of times depending only on $n$. Thus the displayed $T$ with these formulas is itself an explicit pseudo-polynomial function, not a tower in $M$. The rule still takes $O(n)$ additional arithmetic operations per step in the arithmetic cost model of the question.
+
+**Setup in the final simples.** Use signed start coordinates and write $U_*$ for the Euler matrix there, $Q=U_*^{-1}$, and $h$ for the column of $\theta$-heights there. The bounds $|Q_{ij}|\le B$, $|h_i|\le L$ hold, the latter also under all embeddings. By the obtuse shadow, in a run ending obtuse the signed start roots have a nonnegative integer coordinate matrix $C$ in the final simples, and
+$$
+ U_*=C(I-N)C^\mathsf T,\qquad h=C d .
+$$
+Here $d$ is the column of positive final simple heights, $C$ is unimodular, and $N$ is nonnegative strictly upper triangular in topological order. All intermediate particles are positive roots in the final simples, as in §3 (their heights are positive, excluding negative roots).
+
+Write $P_0=(I-N)^{-1}=C^\mathsf T Q C$. Both $P_0$ and every $(I-N_{SS})^{-1}$ have entries between zero and $W$. To check this, the trace expansion in §3 gives
+$$
+ \sum_{i<j}N_{ij}^2\le b=n-\operatorname{tr}(QU_*^\mathsf T)
+ \le n+n^2BM .
+$$
+Summing increasing paths then bounds the entries by $W$, including after deletion of vertices.
+
+**Reveal columns of $C$ in order of decreasing $d_i$.** This is only a proof device; the program need not find $C$. Suppose $j$ columns have been revealed, with entries at most $X=X_j$. Collect them in $Z$, in their original relative order, and let $S$ be the remaining indices. Form
+$$
+ Q'=Q-QZ(Z^\mathsf T Q Z)^{-1}Z^\mathsf T Q ,
+$$
+using $Q'=Q$ when $j=0$. The middle matrix $Z^\mathsf T Q Z$ is a principal submatrix of $P_0$, hence upper unitriangular. Consequently $Q'$ is integral with entries of modulus at most $R(X)$. Explicitly the middle matrix has entries at most $n^2 B X^2$, its inverse entries are bounded by $n!(1+n^2 B X^2)^n$ by cofactors, and the products on its left and right have entries at most $nBX$. These bounds fit in $R(X)$.
+
+Now
+$$
+ J'=h^\mathsf T Q'h=d_S^\mathsf T (I-N_{SS})^{-1} d_S .
+$$
+Indeed $C^\mathsf T Q'C$ has zeros in the revealed rows and columns; its remaining block is the Schur complement of the revealed principal block in $P_0$. By block elimination the inverse of that complement is the remaining principal block of $P_0^{-1}=I-N$. This calculation does not require symmetry.
+
+For $j<n$ the last expression for $J'$ is strictly positive because of the unit diagonal and nonnegative entries. The first expression shows it is an algebraic integer with every conjugate bounded in modulus by $n^2L^2R(X)$. Hence
+$$
+ (1+n^2L^2R(X))^{-(D-1)}
+ \le J'\le n^2 W\max_{i\in S} d_i^2 .
+$$
+For the next chosen index $i$ this gives $L/d_i\le X_{j+1}$ by the displayed recurrence. Its column in $C$ has entries at most $L/d_i$, because $h=C d$ with no cancellations. This proves the induction, giving both $C_{ab}\le X_n$ and $L/d_i\le X_n$ for every $i$.
+
+Finally, each intermediate particle has height at most $L$ and has nonnegative coordinates in the final simples. Its coordinates there are therefore at most $X_n$. Changing to signed start coordinates multiplies its row by $C^{-1}$, whose entries are bounded by $n!X_n^n$ by cofactors. This proves the asserted $E$ for every obtuse-ending trajectory and completes the independent soundness proof.
+
+</details>
+
+The role of an obtuse-shadow coordinate estimate here is only to **certify a hyperplane on YES trajectories**. Applying a coordinate count or a Liouville loss bound directly to NO trajectories would not work. The rate on those trajectories comes instead from the integer grading identity at every structurally silent move.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I get a pseudo-polynomial bound with **one additional structural rule**. The rule tests whether two covectors orient the selected move the same way. One is the given beacon; the other is an integral covector fixed before the loop. The latter need not be a Coxeter beacon.
+
+The point of using an integral covector is not to approximate the *amount* of progress on a NO run. The approximation only has to certify **soundness in an obtuse shadow**. On a NO run, either the orientation test fails or a positive integer potential decreases, regardless of the accuracy of the approximation there.
+
+Here is the rule, followed by two ways to set its constants. The first gives the shorter bound using the stated §5 result. The second gives a self-contained bound from the §3 shadow principle, without needing the §5 entry estimate.
+
+### Rule: common orientation
+
+Fix the integral row $r$ constructed below. At the selected move, let $m$ be the old vector and $v$ the **signed** replacement. Fire if any of the following fails:
+$$
+r(\gamma_i)>0\quad\text{for all current particles},\qquad
+r(v)>0,\qquad r(m-v)>0.
+$$
+
+This is a chamber test: the original beacon is on the positive side of the walls with normals $\gamma_i,v,m-v$, and the test asks whether $r$ is on those same sides. In particular the rule is not a test of the size of a vector or pairing, and it does not compare the original height loss to a minimum loss. Its tests are homogeneous in their respective wall normals. The constants used to *choose the direction* $r$ are precomputation constants, not stopping thresholds. The move selection, including the sign selection, still uses only the original beacon.
+
+### Bound and construction
+
+It suffices to consider $n\ge 2$, $M\ge 1$, and runs that enter the loop; for $n=1$ there are no moves. Use the following integers:
+$$
+\begin{aligned}
+D&=n(n+1),&
+L_1&=(2+n(1+M))^{4n},\\
+L_2&=(2nL_1)^{4n},&
+R&=(4n L_2)^{2n},&
+W&=8R^4.
+\end{aligned}
+$$
+Below, $B$ is a **shadow sign-calibration parameter**. Using the stated §5 bound, take
+$$
+B=2\big(n(1+M)\big)^{
+\left\lceil n^6/2+3n^5/2+15n^4/2+15n^3/4\right\rceil}.
+$$
+Alternatively take the $B$ in the independent shadow estimate below. My bound in either case is
+$$
+\boxed{\qquad Q=2nB(nBW)^D,\qquad T(n,M)=n(QW+1).\qquad}
+$$
+These are pseudo-polynomial functions, with no recursion whose depth grows with $n$. For example the version using §5 is $(n(1+M))^{O(n^8)}$, now for **both** YES and NO runs of the augmented program.
+
+**Integral scaling of the beacon.** Work in $F=\mathbb Q(\rho,2^{1/(n+1)})$, of degree at most $D$. Construct a positive rescaling $\theta$ of $\psi$ with algebraic-integer coordinates, bounded in absolute value by $W$ at **all** embeddings. Here are details to make the precision and normalization explicit:
+
+* For each of $\rho,\rho^{-1}$ take a nonzero row of the adjugate of $tI-c$ at that eigenvalue. It exists by simplicity, and is a left eigenrow. Denote its first nonzero coordinate by $q_+$ or $q_-$. Dividing by this coordinate gives the normalized row, before any sign adjustment.
+* The eigenvalues are algebraic integers, including $\rho^{-1}$, and their conjugates have modulus at most $L_1$. Indeed the finite geometric series for $U^{-1}$ bounds its row-sum norm by $(1+nM)^n$, giving the claimed bound for the spectral radius of $c$. The same estimates give $n+|\operatorname{tr}c|\le L_1$. Adjugate entries, including all conjugates, are bounded by $R$ by the determinant expansion.
+* Multiply $s\psi$ by $q_+^2 q_-^2$, taking $s>0$ (or use the overall sign giving a positive rescaling). Then $s\psi=s^2\lambda_++\lambda_-$ with the prescribed eigenrow signs. The denominators cancel, all coordinates are integral over $\mathbb Z$, and the conjugate bound follows from $| (s^2)^\sigma |<2$ and the adjugate bounds.
+
+Set $r_j$ to a nearest integer to $Q\theta_j$ in the actual real embedding. In particular $|r_j|\le QW+1$.
+
+**Sign lemma.** If $z$ is integral, $\|z\|_\infty\le B$, and $\theta(z)\ne 0$, then $r(z)$ has the strict sign of $\theta(z)$. Indeed every conjugate of $\theta(z)$ has modulus at most $nBW$. Its field norm is a nonzero rational integer, so
+$$
+|\theta(z)|\ge(nBW)^{1-D}.
+$$
+The error in $r(z)-Q\theta(z)$ is at most $nB/2$, which is strictly less than $Q|\theta(z)|$.
+
+**Soundness.** What is needed from the shadow is just the following wall-normal bound: in a run ending obtuse, the current vectors, the signed replacement, and the difference $m-v$ at every executed move have infinity norm at most $B$. With the §5 version of $B$ this follows immediately from the stated theorem that every vector of a YES run has entries at most $B/2$: apply it to the two endpoints of the move. Alternatively the shadow argument below proves the wall-normal bound independently. Each of those normals has *strictly positive* $\theta$-value, the assertion for $m-v$ being strict admissibility. The sign lemma thus proves that the rule cannot interrupt a run ending obtuse.
+
+**Counting on arbitrary inputs.** Define $I=\sum_i r(\gamma_i)$ for the proof only. Initially $I\le n(QW+1)$ since the rows are signed unit vectors. At every executed move the new $I$ is positive, and the old $I$ minus the new one is the positive integer $r(m-v)$. Neither the wiggle nor the transposition affects this identity. This proves the claimed $T$ without assuming *any* entry or algebraic-height estimate on a NO trajectory. In particular, $I$ is not initialized or updated as a program counter. A state of any size has the same local test, independent of its history.
+
+**Cost.** After precomputation the extra test uses $O(n^2)$ integer arithmetic operations per step. All fixed integers, including $Q$, have bit length polynomial in $n$ and $\log(1+M)$ for either formula here. The adjugates and normalization use polynomially many exact arithmetic operations; rounding can, for example, use binary search with exact comparisons on $[-QW-1,QW+1]$. There is no enumeration of a box of vectors in constructing the test.
+
+<details>
+<summary><b>Independent calibration from the §3 obtuse shadow (explicit alternative B and proof)</b></summary>
+
+The useful simplification is that in terminal simple coordinates the beacon is in a **two-dimensional plane of bounded algebraic complexity**, even if the change of basis is unknown. Consequently the small simple heights need only be treated as *one* group. Within that group all heights have controlled ratios.
+
+Use these explicit functions:
+$$
+\begin{aligned}
+V(Y)&=n!\,(1+n^2MY^2)^n,\\
+Z(Y)&=n^2(nYW)^2 V(Y),\\
+L(Y)&=n^2 W V(Y) Z(Y)^D.
+\end{aligned}
+$$
+Set
+$$
+\begin{aligned}
+a&=8L(1)(2W^2)^{n+1},\\
+X&=Wa,\qquad Y=n!(1+X)^n,\\
+C_*&=W\big(a+W^n L(Y)\big),\\
+B&=2n\,n!\, C_*^{n+1}.
+\end{aligned}
+$$
+All the exponents in these fixed-depth formulas are polynomial in $n$.
+
+**Shadow coordinates.** Suppose the run ends obtuse. Work in its terminal simple basis. By §3, the state roots are positive roots there: they are sign-coherent roots and the sign is fixed by their positive heights. In particular all state coefficient rows in this common simple basis are nonnegative integral. Let $d_j>0$ be the simple heights for $\theta$, not $\psi$. The terminal Euler form is $I-N$ with $N$ strictly upper and nonnegative. Its invariant $b=n+\operatorname{tr}c$ bounds $\sum N_{ij}^2$: expanding $P_0=(I-N)^{-1}$ gives
+$$
+b=\operatorname{tr}(P_0 N^{\mathsf T})\ge \sum_{i<j}N_{ij}^2.
+$$
+Thus every $N_{ij}\le L_1$. The geometric series and row-sum norm give entry bounds $L_2$ for the terminal Coxeter matrix and for $(I-N_S)^{-1}$ on every subset of terminal simples. In particular the latter inverse has nonnegative entries bounded by $W$.
+
+**A subsystem estimate.** For any nonempty group of terminal simples, suppose its rational span has an independent spanning list of integral vectors with start-coordinate entries bounded by $Y\ge1$. Then
+$$
+\max_{\text{group}} d_j\ \ge\ 1/L(Y).
+$$
+To see this, in the bounded list let $E'$ be the Euler matrix and $h'$ the column of $\theta$-heights. The matrix $E'$ is nonsingular, since the Euler matrix in the simple group is unitriangular. Under rational changes of basis the scalar $J=h'^{\mathsf T}E'^{-1}h'$ is invariant by cancellation of the change-of-basis factors. In the simple basis,
+$$
+0<J=d_S^{\mathsf T}(I-N_S)^{-1}d_S
+   \le n^2 W(\max_S d_j)^2 .
+$$
+In the bounded list, the determinant and adjugate entries of $E'$ are bounded by $V(Y)$ since its entries are at most $n^2MY^2$ in modulus. The numerator $h'^{\mathsf T}\operatorname{adj}(E')h'$ is a nonzero algebraic integer with every conjugate bounded by $Z(Y)$. Hence $J\ge Z(Y)^{1-D}/V(Y)$. Combining the inequalities gives the claimed, conservatively rounded, floor. In particular $\max_j d_j\ge 1/L(1)$ by using the signed start basis for the full set.
+
+**Only one small group.** In terminal coordinates write
+$$
+d_j=t_1 v_{1j}+t_2 v_{2j},
+$$
+using nonzero adjugate eigenrows for the terminal Coxeter matrix at the two eigenvalues. Such scalars exist because the Coxeter operator is unchanged as an operator, and left eigencovectors transform as covectors under change of basis. Here no bound on the scalars is required. The entries $v_{ij}$ are algebraic integers in $\mathbb Q(\rho)$ and all their conjugates are bounded by $W$, by the same minor estimate as before using the terminal matrix bound $L_2$.
+
+Call $j$ small if $d_j<1/a$. The two-component columns indexed by the small simples have rank at most one. Indeed, any nonzero two-column determinant has modulus at least $(2W^2)^{1-n}$ by its norm in $\mathbb Q(\rho)$. If two small columns were independent, every column would be a combination of them with both coefficients at most $(2W^2)^n$ in modulus by Cramer's rule. It would follow that $\max_j d_j\le 2(2W^2)^n/a<1/L(1)$, impossible. No column is zero because $d_j>0$. Thus, if the small group is nonempty, its least height is at least $W^{-n}$ times its greatest height: take ratios in a common nonzero component of proportional columns and use the norm lower bound $W^{1-n}$ for a nonzero component.
+
+**Floor for the small group.** Let $C_0$ be the matrix of the signed start basis in terminal simple coordinates. Each start height is at most $W$, and $C_0$ is nonnegative. Consequently in every nonsmall column all entries are at most $Wa=X$. In signed start coordinates the small span is precisely the left kernel of these nonsmall columns. This kernel has an integral rational spanning basis with entries bounded by $Y$: choose a full-rank square row minor of the nonsmall columns, take the other coordinates as free variables, and use Cramer's rule, clearing the single minor denominator. The resulting entries are minors bounded by $n!(1+X)^n$. The coordinate signs relating signed and unsigned start coordinates do not affect the bound.
+
+The subsystem estimate now gives $\max_{\rm small} d_j\ge1/L(Y)$ whenever there are small simples. By proportionality, each small height is at least $W^{-n}/L(Y)$. Nonsmall heights are at least $1/a$ by definition.
+
+**Wall normals.** Every particle has $\theta$-height at most $W$ by descent. Since its simple coefficients are nonnegative, each is at most $C_*$ by the preceding floors. This holds also for $C_0$. Its determinant is $\pm1$, so $C_0^{-1}$ has entries bounded by $n!C_*^n$. Transforming back gives start-coordinate entries at most $n\,n!\, C_*^{n+1}$ for every state vector, hence at most twice that for a difference across a move. This proves exactly the calibration bound used in the sign lemma.
+
+</details>
+
+The scope of the added rule matters: this does **not** show that Pair through Flip *alone* fire within the displayed bound. It shows that with the common-orientation rule, one gets a polynomial-in-$M$ bound at fixed rank, using shadow estimates only for soundness and a separate integral descent argument for worst-case time.

@@ -1,0 +1,113 @@
+There is a second shadow inequality for $J$. The lower inequality $J>0$ uses the **signs** of the paths in the simple Euler form. For the other inequality, one can charge the **weights** of those paths to an invariant of the same subsystem: its Coxeter trace. The trace budget need not bound the Gram in the moving basis.
+
+Here is a rule using this observation. Pair, ICC, $J$, and the new rule suffice. In particular, no test for $V$ is needed.
+
+### The path-shadow rule
+
+Test nonempty height-sorted prefixes, taking each tested subset in **state order** for the matrix calculations. For a subset of size $k\ge 2$, write $E=E_S$, $P=E^{-1}$, and $h=h_S$. Compute
+$$
+b=k-\operatorname{tr}(PE^{\mathsf T}).
+$$
+Fire if $b<0$. Otherwise put
+$$
+m=\lfloor\sqrt b\rfloor,\qquad w=m(1+m)^{k-2}.
+$$
+**Fire if**
+$$
+\boxed{\displaystyle
+\sum_{i<j}(w-P_{ij})h_i h_j<0.}
+\tag{1}
+$$
+
+This is a projective shape test: it compares the signed off-diagonal path form of the current basis to a majorizing path form for an obtuse shadow. It can be evaluated with the height row normalized to sum to $1$, with no absolute height information. There is no cap on the entries of the moving basis or its Gram; in particular a very large $P_{ij}$ by itself is not the witness. Both forms in (1) are computed from the subsystem at the current step. The same inequality is used whether this is step zero or a late step and regardless of the original $U$.
+
+### Soundness
+
+Use the obtuse-shadow principle in the question. In a run ending obtuse, let $I-N$ be the simple Euler matrix of the wide subcategory for $S$, in topological order. Thus $N$ is strictly upper triangular, nonnegative, and integral. Write
+$$
+P_0=(I-N)^{-1}=I+N+\cdots+N^{k-1}.
+$$
+Two details of the shadow matter here:
+
+1. $E=C(I-N)C^{\mathsf T}$ for an invertible coordinate matrix $C$.
+2. $C$ is **nonnegative integral**. Indeed the rows are dimension vectors in the wide simples: the exceptional roots have positive or negative dimension vectors, and the sign with positive height is the positive one since every wide simple has positive height. In particular, if $d$ is the column of simple heights, then $h^{\mathsf T}=Cd$.
+
+For the trace calculation, $E^{-1}E^{\mathsf T}$ transforms by similarity under the congruence in item 1. Therefore
+$$
+b=k-\operatorname{tr}\big(P_0(I-N)^{\mathsf T}\big)
+  =\operatorname{tr}(P_0N^{\mathsf T})
+  =\sum_{i<j}(P_0)_{ij}N_{ij}
+  \ \ge\ \sum_{i<j}N_{ij}^2 .
+$$
+The last inequality uses the length-one paths in $P_0$. Thus $b\ge 0$, and every direct edge weight in the simple DAG is at most $m$.
+
+For any fixed endpoints, an increasing path of length $\ell$ is determined by its $\ell-1$ intermediate vertices. Its weight is at most $m^\ell$. Consequently every off-diagonal entry of $P_0$ is at most
+$$
+\sum_{\ell=1}^{k-1}\binom{k-2}{\ell-1}m^\ell=w .
+$$
+
+Finally, invertibility of $C$ supplies a matching: some determinant monomial is nonzero, so we can match every simple to a distinct state vector containing it with multiplicity at least one. In that matching each $d_i$ is at most its matched height. This gives
+$$
+\begin{aligned}
+J(S)
+  &=d^{\mathsf T}P_0d\\
+  &\le \sum_i d_i^2+w\sum_{i<j} d_i d_j\\
+  &\le \sum_i h_i^2+w\sum_{i<j}h_i h_j .
+\end{aligned}
+\tag{2}
+$$
+But $J(S)=\sum_i h_i^2+\sum_{i<j}P_{ij}h_i h_j$ in state order. Subtracting proves exactly the required sign in (1). Also the length-zero paths give $J(S)>0$, verifying the lower $J$ rule used below.
+
+### Completeness when $Z\ne\varnothing$
+
+Eventually $Z$ is a height-sorted prefix: its heights go to zero and every other limiting height is strictly positive. Its lattice is fixed on a tail. To see the latter directly, an admissible move has $\alpha h_{\rm pivot}<2h_{\rm moved}$ with $\alpha\ge1$, so a late $Z$-mover cannot use a pivot of positive limiting height. Internal moves are unimodular basis changes and external movers do not change the $Z$-lattice.
+
+On that tail **both $J(Z)$ and $b(Z)$ are constant**. This is congruence invariance of the Euler contraction and similarity invariance of the Euler trace, respectively. Neither assertion is an invariance of the individual entries of $P$.
+
+If $J(Z)\le0$, use $J$. If $b(Z)<0$, use the new rule. Otherwise the right side of (2) tends to zero, since $w$ is fixed, whereas its left side is the fixed **strictly positive** $J(Z)$. Hence (1) fires. The singleton case does not need a path test: its invariant $J=h_1^2>0$ already precludes convergence to zero.
+
+This closes both escaping-Gram cases in (★). In particular, it is not necessary to estimate even one of the growing internal pairings. The crucial distinction is that the path count is bounded in the *hypothetical simple DAG*, not in the current DAG whose signed path sum is being tested.
+
+### Completeness when $Z=\varnothing$
+
+For clarity, here is a check of this part of the argument, using Pair and ICC as defined in the question.
+
+Assume an infinite run with both silent. All heights on a tail lie in a compact subinterval of the positive reals. Pair silence bounds every positive pairing above by a common integer $K$, by
+$$
+A(i,j)<h_i/h_j+h_j/h_i .
+$$
+Track particle labels and write $L_i>0$ for their limits. Eventually every move replacing $i$ with pivot $p$ has the form
+$$
+z'_i=\alpha z_p-z_i,\qquad \alpha L_p=2L_i .
+$$
+Indeed a subtraction without a sign flip would lose at least the minimum pivot height. For sign flips the loss tends to zero, and there are only finitely many triples of mover label, pivot label and positive $\alpha$. For any recurring triple, Pair silence in the limit now gives
+$$
+0\le L_i^2+L_p^2-\alpha L_i L_p=L_p^2-L_i^2.
+$$
+So the only late possibilities are $\alpha=1$ with $L_p=2L_i$, and $\alpha=2$ with $L_p=L_i$.
+
+To check the lower bound on Gram entries, write $g_{jk}=A(z_j,z_k)$. For a third particle $j$:
+
+* For $\alpha=1$, $g'_{ij}=g_{pj}-g_{ij}\ge g_{pj}-K$. The pivot has **strictly larger** limiting height than the mover.
+* For $\alpha=2$ and $g_{pj}\le-2$, ICC compares $z_i-z_p$ with $z_p+z_j$. The first is oriented as written since admissibility gives $h_i>h_p$. Their pairing is $g_{ij}-g_{pj}$, so ICC silence implies $g_{ij}\le g_{pj}$. Hence $g'_{ij}=2g_{pj}-g_{ij}\ge g_{pj}$. If instead $g_{pj}\ge-1$, then $g'_{ij}\ge-2-K$.
+
+These estimates give a uniform lower bound by descending induction on the sum of the ranks of the two limiting heights in the sorted list of distinct limits. At a given rank sum, take the minimum of the initial tail entries at that level, $-2-K$, and the already established higher-level bounds minus $K$ (omit absent terms). The $\alpha=2$ update preserves that floor using an old entry at the same level; the $\alpha=1$ update uses a higher level. The mover-pivot pairing itself stays positive. Thus the full Gram is bounded.
+
+<details>
+<summary>Why the bounded full Gram contradicts descent</summary>
+
+Use a finite key consisting of the ordered Euler Gram and the particle order, and choose one reference basis for each recurring key. The linear map from a reference basis to another basis at the same key preserves $\chi$, hence commutes with $c$. It scales the two simple eigenlines of covectors by $a$ and $a^{-1}$. For the reciprocity, the invariant covector pairing with matrix $U^{-1}$ pairs the two lines nontrivially: by invariance the $\rho$ line annihilates all generalized eigenspaces except that for $\rho^{-1}$, and the pairing is nondegenerate. Preservation of that pairing forces the product of the scalings to be $1$.
+
+At a fixed key the height row is therefore $a v+a^{-1}u$ for two fixed independent rows (the scaled reference eigenrows). Convergence of the labelled heights implies convergence of **both coefficients**, by linear independence. In particular $a$ converges to a nonzero $a_g$ at each recurring key $g$.
+
+Include the move and sign when specifying a transition between keys. For a fixed transition from $g$ to $g'$, the new phase is a fixed multiple of the old phase: the same signed integer row operation is applied to the reference eigenrow and to its scalar multiple. For an infinitely recurring transition that multiple must equal $a_{g'}/a_g$, by taking limits. After discarding finitely many steps all transitions are infinitely recurring, so the ratio of the actual phase to its key's limiting phase is constant along the tail. There can now be only finitely many height rows, contrary to strict decrease of total height.
+
+</details>
+
+This uses no rational independence of heights, and so does not exclude blind subspaces by assumption.
+
+### Cost and practical qualification
+
+There are at most $n$ prefixes. Even recomputing each triangular inverse separately costs only $O(n^4)$ arithmetic operations per step for the new rule. The integer $w$ uses $O(n\log(2+b))$ bits; inverse entries of a unitriangular integer matrix have polynomial bit length in its dimension and input bit length by the finite path expansion. Height products and sign tests need only the same exact algebraic arithmetic as Pair and $J$. No history is required.
+
+The practical claim justified by the supplied data is preservation of the existing early catches: keeping Pair, TS and ICC cannot delay any of them. There is no measured firing-time distribution for genuinely new escaping blocks. The completeness proof gives a structural sign witness, not a uniform modest step bound or an empirical speed claim for such unseen inputs.

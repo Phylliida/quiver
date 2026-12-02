@@ -1,0 +1,308 @@
+There is a recursive bound for the program as given. It is much larger than pseudo-polynomial. The recursion is on the **cardinality of a height-sorted prefix**, not on a bound for the duration of the run. It uses two different finite partitions into phases:
+
+1. In a compact height interval bounded away from zero, partition into additive bins. Within one phase, negative Gram entries are bounded by induction on a pair of bin indices.
+2. For a prefix of constant lattice, use its quotient invariant to bound its **largest** height below. Partition into geometric bins relative to this lower bound. Each phase either has compact heights for the whole state, or has a **strictly smaller** prefix of constant lattice.
+
+Importantly, the bound for a phase is allowed to depend on the coordinate size at **entry** to the phase. One can propagate that size forward because the *number* of phases is bounded in advance. This is very costly but avoids needing a uniform rate of convergence to the limit heights of §4.
+
+Here are explicit functions and the proof. No new stopping test is needed.
+
+### Domain and conventions
+
+I use the beacon hypotheses of §1: the beacon is defined, the two reciprocal eigenlines used in it are simple and distinct, and the run has the stated positive heights. As a literal matter, not every upper unitriangular matrix defines such a program (for example $U=I$). No iteration bound can make an undefined beacon well-defined. The bound below is uniform over all inputs with the specified setup; pre-loop rejections take zero moves.
+
+Fix an input and put $H=\max_i|\psi(e_i)|$. All heights are at most $H$. Call a state *silent* if it passes the state tests, without requiring that its next move pass Flip. We bound the number of transitions in any segment of consecutive silent states. A transition in such a segment is an actual executed move, so it passes Flip. At the end we add one for a possible move to a nonsilent state.
+
+For simple size bookkeeping, if the absolute coordinates at the start of a move are at most the integer $D\ge1$, they are at most
+$$
+F(D)=(1+2n^2 M D^2)D
+$$
+afterwards. This follows by bounding the pairing defining $\alpha$. Write $F^t$ for iteration of this scalar function. All phase bounds below count **internal transitions**; when chaining phases we charge one extra transition per phase, which also covers crossing the boundary to the next phase.
+
+### 1. An explicit compact-interval bound $K(D,l)$
+
+Suppose all heights throughout a silent segment are at least $l>0$, and entry coordinates are bounded by $D$. We may replace $l$ by $\min(l,H)$. Set
+$$
+\epsilon=l/4,\qquad I=\lfloor H/\epsilon\rfloor,\qquad C=\lceil 2H/l\rceil+1.
+$$
+Pair silence bounds all positive off-diagonal pairings by $C$, and move admissibility bounds the move coefficient by $C$. Follow the particles, not the positions, assigning bin $\lfloor h_i/\epsilon\rfloor$ to each. The bin tuple is constant on at most $1+nI$ consecutive phases, by monotonicity.
+
+Here is a one-phase bound at entry size $d$. Define
+$$
+B=\max(2n^2 M d^2,\,2C,\,2)+(2I+1)C .
+$$
+**All Gram entries within the phase are bounded in absolute value by $B$.** Indeed, an internal move loses less than $\epsilon$ in height, so cannot be a subtraction without flip: that would lose at least $l$. Write the flip as $m'=\alpha p-m$. For a third particle $k$:
+
+* If $\alpha\ge2$ and $A(p,k)\ge-1$, then $A(m',k)\ge-2C$. If $A(p,k)\le-2$, Flip silence and $A(2m-\alpha p,p)=0$ give $A(m',k)\ge A(m,k)$.
+* If $\alpha=1$, the loss is $2h_m-h_p<\epsilon$. Thus $h_p-h_m>l-\epsilon$, and the pivot occupies a strictly higher bin than the mover. Also $A(m',k)\ge A(p,k)-C$.
+
+The pairing of mover with pivot itself stays equal to $\alpha$. More explicitly, a pair of particles with bin sum $j$ has lower bound
+$$
+-\max(2n^2 M d^2,2C,2)-(2I-j)C .
+$$
+This holds at entry and is preserved by the two bullets: the only transfer with cost $C$ is from a pair of strictly higher bin sum. This proves the Gram bound.
+
+We next give an explicit bound on transitions **at bounded Gram**, which does not require bounding the coordinates of the visited vectors. Put
+$$
+N=n!(2B+1)^{n^2}.
+$$
+In any $N$ internal transitions, two of the $N+1$ endpoint states agree in their ordered Euler Gram and in the order of the particle labels. This is because the ordered symmetric Gram determines the ordered Euler Gram. Between the repeated types the height column changes from $h$ to $Vh$ for an integral matrix $V$ with
+$$
+\|V\|_\infty\le (1+C)^N=:R ,
+$$
+where the norm is maximum absolute row sum. This follows by multiplying the signed row operations, including permutations.
+
+Here is a finite integer prescription for a constant $L$. Enumerate all $n\times n$ integral $V$ with $\|V\|_\infty\le R$. From its characteristic polynomial remove all factors $X-1$, obtaining $q(X)$. Set
+$$
+r(X)=\frac{q(X)-q(1)}{X-1},\qquad
+L=\max_V\max(1,\|r(V)\|_\infty).
+$$
+This enumeration is only in the bound, not in the program.
+
+For the actual repeated types, the map taking the first ordered basis to the second is a $\chi$-isometry, hence commutes with $c$ (by the formula for $c$). It acts by scalars $a,a^{-1}$ on the two beacon covector lines. To see reciprocity, the nondegenerate dual bilinear form induced by $U^{-1}$ is invariant under both $c$ and the isometry. Invariance pairs a simple eigenline for $\rho$ nontrivially with the reciprocal line: it annihilates every generalized eigenspace except the reciprocal one, and cannot annihilate the entire space. Thus the product of the scalars is one. In evaluation columns on the first basis, $V$ acts by precisely these scalars on the respective columns. If $a=1$, the entire height column repeats, contrary to strict total descent. Otherwise $q(V)h=0$, since $h$ is a sum of eigenvectors with eigenvalues other than one. This includes the possibility $a=-1$.
+
+Consequently
+$$
+l\le \|h\|_\infty
+\le \|r(V)\|_\infty\,\|(V-I)h\|_\infty ,
+$$
+using $|q(1)|\ge1$. The particle orders at the two endpoints agree, so all coordinates of $Vh-h$ are nonpositive. **Each block of $N$ transitions therefore costs at least $l/L$ in total height.** This argument avoids any separation bound on units in a number field.
+
+A valid one-phase bound is now
+$$
+P(d,l)=N\bigl(1+\lceil nHL/l\rceil\bigr).
+$$
+To define $K(D,l)$, start $d=D$, total zero. Repeat $1+nI$ times: charge $t=P(d,l)+1$ to the total and replace $d$ by $F^t(d)$. Return the total. The phase count and coordinate propagation prove the asserted compact-interval bound.
+
+### 2. Prefix recursion $W(q,D,l)$
+
+The contract for this function is as follows. On a segment of silent states:
+
+* A fixed set $S$ of $q\ge1$ particles forms the tested height prefix of size $q$ throughout (for $q=1$ it need only be the first particle).
+* Its integral span is constant.
+* All particles outside $S$ have height at least $l>0$.
+* The entry coordinates of the whole state are bounded by $D$.
+
+Then the number of internal transitions is at most $W(q,D,l)$. For the full set the outside condition is vacuous.
+
+First compute a positive number $d_*$ using **only** $q,D$ and the input. Enumerate ordered $q$-tuples of lattice vectors with coordinates in $[-D,D]$ and upper unitriangular Euler Gram. For $q=1$ take as candidates all strictly positive entry heights in this enumeration. For $q\ge2$, compute $b,J$ as in the question and take, whenever $b\ge0$ and $J>0$, the candidate
+$$
+\sqrt{\frac{J}{q}\left(\frac{q-1}{q+b}\right)^{(q-1)/2}} .
+$$
+Let $d_*$ be the minimum of $H$ and all candidates. These are finite enumerations with explicit boxes, even when the input has blind directions.
+
+Throughout the segment,
+$$
+\max_{i\in S} h_i\ \ge\ d_* .
+$$
+For $q=1$ a basis vector of the fixed rank-one lattice can change only by sign, and its height stays positive. For $q\ge2$ the actual entry contributes a candidate by silence. Under integral basis change $E\mapsto TET^\mathsf{T}$, $h\mapsto Th$, the scalar $h^\mathsf{T}E^{-1}h$ is invariant and $E^{-1}E^\mathsf{T}$ changes by similarity. Thus $J,b$ retain their entry values. Quotient silence gives the claimed bound using $\sum_{i\in S}h_i^2\le q\max_{i\in S}h_i^2$. This is the only use of the Euler-inverse family needed here besides positivity of $J$ and nonnegativity of $b$.
+
+Set
+$$
+t_i=d_*4^{1-i}\qquad(1\le i\le q).
+$$
+Partition the segment into phases of constant truth values for all $q^2$ comparisons $h_j\ge t_i$ for particles $j\in S$. There are at most $1+q^2$ phases. Write the heights in $S$ in **decreasing** order as $x_1,\ldots,x_q$; ties do not affect any comparison. Within a phase, whether $x_i\ge t_i$ holds is fixed for each $i$.
+
+* If all comparisons hold, all particles of the state have height at least $\min(l,t_q)$. The compact bound applies.
+* Otherwise let $i$ be the first failure. Then $i\ge2$, and
+  $$
+  x_i<t_i,\qquad x_{i-1}\ge t_{i-1}=4t_i .
+  $$
+  The bottom $q'=q-i+1$ particles form a fixed set $S'$: they are exactly the particles of $S$ below $t_i$. They are a tested prefix of the whole state, with the prescribed tie breaking, since $S$ already was a prefix. Every other particle has height at least $4t_i$: this is true of the remaining particles in $S$, and those outside $S$ are no smaller than the largest in $S$. No move internal to the phase can move a particle of $S'$ with a pivot outside $S'$, since admissibility requires $\alpha h_p<2h_m$. Thus its lattice is constant: moves with mover outside leave its vectors alone, and moves internal to $S'$ are unimodular on its lattice. The recursion contract applies to $S'$ with outside lower bound $\min(l,t_q)$, and crucially $q'<q$.
+
+For clarity, the exact scalar recursion implementing the worst case over these alternatives is:
+
+1. Start with $d=D$ and total zero, and put $v=\min(l,t_q)$.
+2. Repeat $1+q^2$ times. Compute
+   $$
+   t=1+\max\bigl(\{K(d,v)\}\ \cup\
+                 \{W(j,d,v):1\le j<q\}\bigr).
+   $$
+   Add $t$ to the total and replace $d$ by $F^t(d)$.
+3. Return the total as $W(q,D,l)$.
+
+For $q=1$ there are no recursive calls. Induction on $q$ proves the contract by the phase alternatives above. In particular the entry bound for each successive phase is valid even if crossing a phase boundary involves a move with very large coefficient. Only the scalar bookkeeping function $F$ is used at such a boundary.
+
+### 3. The resulting function of $n,M$
+
+Take
+$$
+\boxed{\displaystyle
+T(n,M)=1+\max_U W_U(n,1,H_U) .}
+$$
+Here the maximum is a bounded enumeration of the $(2\lfloor M\rfloor+1)^{n(n-1)/2}$ upper triangles, retaining inputs with the stipulated beacon for which the loop is entered; one may retain all defined beacons with positive start heights and $\rho>0$ without checking any other input promises. Use zero for an empty maximum. The subscript indicates the input used in the finite arithmetic prescriptions above. No run lengths are used to define this function. All loops in the prescription have given finite limits and the only nested $W$ calls decrease the integer $q$.
+
+The full lattice and full prefix satisfy the contract from entry. Applying it to every finite silent initial segment bounds both YES and NO runs, with the added one covering the last move as described above. The construction bounds the unmodified loop; in particular no coordinate or time threshold in the proof is a rejection criterion.
+
+**Size limitation.** This answers the explicit-bound question but not the pseudo-polynomial target. Even the compact part propagates very large bounds from one additive phase to the next, and the prefix recursion computes new invariant lower bounds on progressively larger entry boxes. Its benefit over a YES-only coordinate count is coverage of NO runs with the structural tests as stated, not a better exponent on YES runs.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+There is a recursive bound, much larger than pseudo-polynomial, obtained by cutting a run at **first crossings of height thresholds**. It bounds NO runs as well as YES runs and needs no new stopping rule. Two features of the recursion are important:
+
+* It is a recursion on the **number of heights not yet bounded below**, not on the number of moves.
+* It only needs an arithmetic separation bound for a subsystem invariant **at the first crossing**. It does not need a rate of convergence to zero of any particle.
+
+I give the explicit function below. The bound applies on the stated domain of the loop (in particular, the beacon exists as specified and the particle heights are positive). There is a domain issue if “every $U$” is meant to dispense with the beacon assumptions, discussed at the end.
+
+### 1. Conventions for computing the bound
+
+First compute a bound for one input $U$, then take a finite maximum over the input box. All the maxima and minima in the construction are over explicitly bounded boxes, or are elementary linear algebra on spaces of dimension at most $n$. None calls the descent algorithm.
+
+Use row basis matrices $C$ as in the code. Write $X$ for an integer upper bound, at least $1$, on the absolute entries of $C$ **at the start of a segment**. Let $H$ be an integer at least $1$ bounding the initial heights from above, for example the ceiling of the maximum of $1$ and the initial heights. Use
+$$
+F(X)=X(1+2n^2 M X^2).
+$$
+One transition from such a basis has entries bounded by $F(X)$, since the symmetric Gram has entries bounded by $2n^2 M X^2$. Write $F^t$ for $t$-fold iteration, including $F^0(X)=X$.
+
+Count **states that apply a move**, not the final halted state. A segment will mean any consecutive list of such states; all its states are silent for all rules, including Flip at their selected move. It suffices to bound finite segments, with no assumption of prior qualitative termination.
+
+### 2. A bound $B(X,l)$ for a segment with every height at least $l>0$
+
+Return zero if $l>H$. Otherwise set
+$$
+d=l/4,\qquad I=\lfloor H/d\rfloor,\qquad
+K=\lceil 2H/l\rceil,\qquad V=1+nI .
+$$
+Give each particle the bin index $\lfloor h/d\rfloor$, following its label through reorders. Cut into stretches with constant bin indices. There are at most $V$ stretches, by monotonicity.
+
+**Gram bound.** Start with $D_0=\max(2,2n^2 M X^2)$ and iterate the following formula $V$ times:
+$$
+D_{t+1}=(1+K)\bigl(D_t+2K+2IK\bigr).
+$$
+Use $D=D_V$ as a bound on the absolute Gram entries throughout.
+
+Here is the proof. Positive off-diagonal entries are at most $K$ by Pair silence. Within a stretch (i.e. for transitions with both ends in it), the height loss is less than $d$, so a move cannot be a non-flipped subtraction, which would lose at least $l$. At a flip $m'=\alpha p-m$, for a third particle $k$,
+$$
+A(m',k)=\alpha A(p,k)-A(m,k).
+$$
+If $\alpha\ge2$ and $A(p,k)\ge-1$, the right side is at least $-2K$. If $\alpha\ge2$ and $A(p,k)\le-2$, Flip silence gives $A(2m-\alpha p,k)\le0$, since $A(2m-\alpha p,p)=0$. Thus $A(m',k)\ge A(m,k)$.
+
+For $\alpha=1$, the loss $2h_m-h_p<d$ implies $h_p-h_m>l-d>d$. Hence the pivot bin is strictly higher than the mover bin. In a stretch entered with bound $D_t$, the following lower bound holds for each off-diagonal entry, where $s_0$ is the sum of the two particle bin indices:
+$$
+-\bigl(D_t+2K+(2I-s_0)K\bigr).
+$$
+Indeed it holds at entry and is preserved at every internal move: the $\alpha\ge2$ cases were just checked, and for $\alpha=1$ the bound on $A(p,k)$ has at least $K$ of slack relative to the required bound on $A(m',k)$, enough to subtract $A(m,k)$. The moved-pivot entry itself is $\alpha$ after the flip. This proves the within-stretch bound; a single crossing transition multiplies the absolute Gram bound by at most $1+K$. This proves the asserted uniform bound $D$.
+
+**Short returns.** Set
+$$
+q=n!(2D+1)^{n(n-1)/2},\qquad Z=(1+K)^q .
+$$
+In any block of $q+1$ states there are two with the same ordered Euler Gram $E$ and the same particle order. The change between their row bases is an integral matrix $P$ with absolute entries at most $Z$: each row operation, including signs and reordering, increases an absolute entry bound by a factor at most $1+K$. In particular,
+$$
+P E P^{\mathsf T}=E .
+$$
+
+Here is a finite constant used to bound the loss in such a block. We only need to compute it if the negative-$\rho$ pre-test has not halted the run. In the nontrivial strictly dominant reciprocal case we have $\rho>1$: modulus $1$ would force all eigenvalues to have modulus $1$ by reciprocity, contrary to strict dominance in rank greater than one. Rank one needs no moves.
+
+Enumerate upper unitriangular $E$ with absolute off-diagonal entries at most $D$. Keep only those for which $c_E=-E^{-1}E^{\mathsf T}$ has $\rho,\rho^{-1}$ as simple eigenvalues. Form the real plane
+$$
+W_E=\ker(c_E^{\mathsf T}-\rho I_n)+\ker(c_E^{\mathsf T}-\rho^{-1}I_n).
+$$
+Enumerate integral $P$ with absolute entries at most $Z$ satisfying $PEP^{\mathsf T}=E$. For each for which $P-I_n$ is injective on $W_E$, take the smallest singular value of its restriction to $W_E$, using Euclidean norms. Let $\eta$ be the minimum of $1$ and all these numbers. This is an explicit positive algebraic number, also when the list is empty.
+
+To see why injectivity is the right filter, $P^{\mathsf T}$ is an $E$-isometry, hence commutes with $c_E$ (by the formula defining $c_E$). Thus $P$ acts by scalars on the two lines of $W_E$. These scalars are reciprocal. In detail, the lines pair nontrivially under $E^{-1}$: $c_E^{\mathsf T}$ preserves that form because $c_E$ preserves $E$, and a $\rho$-eigenvector is orthogonal to every generalized eigenspace except the reciprocal one. The latter assertion follows by moving $c_E^{\mathsf T}$ across the pairing as its inverse; on a nonreciprocal generalized eigenspace the resulting shifted operator is invertible. Nondegeneracy and simplicity now give the nonzero pairing. Since $P$ also preserves $E^{-1}$, reciprocity of its scalars follows.
+
+At a true return the source height column $h$ lies in $W_E$, by basis change of the two eigencovectors. The target column is $Ph$. If $P-I_n$ is not injective on $W_E$, reciprocity makes $P$ the identity on the whole plane, which is impossible by strict total descent. Therefore
+$$
+\|Ph-h\|_2\ \ge\ \eta\|h\|_2\ \ge\ \eta l .
+$$
+The matching particle order is useful here: *every* coordinate of $h-Ph$ is nonnegative. Thus this Euclidean displacement is a lower bound on total height loss, not just a displacement caused by a permutation.
+
+Disjoint blocks of $q+1$ states each consume at least $\eta l$ of total height. A valid base bound is consequently
+$$
+\boxed{ B(X,l)=(q+1)\left(1+\left\lfloor\frac{nH}{\eta l}\right\rfloor\right). }
+$$
+This part replaces the limiting argument at bounded Gram by an effective block estimate. In particular it does not require a lower bound for a nonzero linear form in logarithms.
+
+### 3. The recursion that removes the height floor
+
+Write $h_{[1]}\ge\cdots\ge h_{[n]}$ for decreasingly sorted heights. Each order statistic is non-increasing. Define $R_j(X,l)$ to bound a segment on which $h_{[j]}\ge l$, for $1\le j\le n$. Set $R_n=B$. Return zero for $l>H$.
+
+For $j<n$ use the following explicit formula:
+$$
+\begin{aligned}
+a &= R_{j+1}(X,l/3),\\
+Y &= F^a(X),\\
+t &= t_{n-j}(Y),\\
+R_j(X,l) &= a+R_{j+1}(Y,\min(l,t)).
+\end{aligned}
+$$
+The positive number $t_k(Y)$ is computed as follows:
+
+* Enumerate integer row basis matrices with entries in $[-Y,Y]$ and upper unitriangular Euler Gram, and all $k$-subsets of their rows in state order. Discard subsets not having all heights positive.
+* For $k=1$, list the single height. For $k\ge2$, compute $J,b$ as in the question and discard if $J\le0$ or $b<0$. Otherwise list
+  $$
+  \left(\frac{J}{k}\right)^{1/2}
+  \left(\frac{k-1}{k+b}\right)^{(k-1)/4}.
+  $$
+* Take the minimum of $1$ and all listed numbers.
+
+This box computation can be extremely wasteful. Its point is that the box is needed **only at entry to a separated suffix**, not as a cap or a stopping rule.
+
+To prove the recursion, split the segment just before the first state with $h_{[j+1]}<l/3$. The preceding part has at most $a$ states by induction. If the second part exists, its first basis has entries bounded by $Y$: there have been at most $a$ transitions since segment entry.
+
+In this second part there are exactly $k=n-j$ small particles of height less than $l/3$, and the others have height at least $l$. The identities of the small particles cannot change: each remains small by monotonicity, and there are only $k$ slots. **Their joint lattice is constant throughout this part.** In fact if a small particle moves, admissibility requires $\alpha h_p<2h_m<2l/3$, ruling out any large pivot. The internal operation on the small particles is unimodular, and a move of a large particle leaves all the small vectors unchanged up to order.
+
+For $k=1$ the small height is therefore constant (the vector cannot move). For $k\ge2$, $J$ and $b$ are constant: under an internal basis change by $D'$ the Euler Gram goes to $D' E_S D'^{\mathsf T}$ and the height column to $D'h_S$, preserving the inverse-form evaluation and the trace defining $b$. Moreover, this particular subset is a tested height-sorted prefix at **every** state of the second part. Silence gives $J>0$, $b\ge0$, and by Quotient,
+$$
+k\max_{i\in S} h_i^2
+\ \ge\ \sum_{i\in S}h_i^2
+\ \ge\ J\left(\frac{k-1}{k+b}\right)^{(k-1)/2}.
+$$
+The entry basis was in the enumeration for $t_k(Y)$, so the largest small height stays at least $t_k(Y)$, regardless of how large the basis becomes later. Together with the $j$ large particles this gives the required $(j+1)$-st height floor. Induction bounds the second part by the second term in the formula.
+
+Both recursive calls increase $j$, so this is bounded-depth recursion even though the second call uses the *value* of the first. This is what avoids having to predict the stabilization time of an unknown set of vanishing particles.
+
+### 4. Final bound and scope
+
+For $n\ge2$ take the per-input bound
+$$
+T_U=R_1(1,t_n(1)).
+$$
+Indeed the full lattice is constant from the start; the full set is always tested. Exactly the same Quotient inequality proves $h_{[1]}\ge t_n(1)$ using the initial signed coordinate basis. If no state applies a move, no floor is needed. Set $T_U=0$ for rank one or a pre-loop halt.
+
+An explicit function of the two parameters alone is
+$$
+\boxed{\displaystyle
+T(n,M)=\max\bigl(\{0\}\cup
+\{T_U: U\text{ in the specified input domain},\
+U_{ii}=1,\ |U_{ij}|\le M\ (i<j)\}\bigr).
+}
+$$
+Here the maximum is a box enumeration of at most $(2\lfloor M\rfloor+1)^{n(n-1)/2}$ inputs with the algebraic beacon checks, followed by the formulas above; it is **not** a maximum of simulated run lengths. One can include all allowed sign choices if needed. Every finite segment from the start obeys the bound, so it bounds infinite prefixes away as well. No change to the program or additional soundness principle is required. Only Pair, Flip, J, the $b<0$ test and Quotient were used, and only as inequalities satisfied at moving states.
+
+**Size limitation.** This gives an explicit worst-case rate for the structural program, not the proposed $f(n)M^{g(n)}$ rate. In particular $F^a$ in the threshold recursion and the finite-matrix separation estimate are very expensive; this does not improve the quoted YES-only entry count in magnitude.
+
+**Domain limitation of the question.** Arbitrary upper unitriangular matrices do not all admit the specified beacon. For instance $U=I_n$ in rank $n>1$ has $c=-I_n$ with no simple dominant eigenvalue. Even strict dominance alone need not give positive starting heights: adjoining an isolated identity block to a rank-two hyperbolic block gives zero on the isolated coordinate for both eigencovectors. If “every $U$” literally includes such inputs and requires a YES/NO decision on them, the program as stated is not defined as a decision algorithm on that domain. An assertion failure before the loop takes zero moves, but is not a YES/NO decision. The iteration proof is for the loop with the beacon and positivity hypotheses of §1; it needs no mutation-acyclicity assumption.

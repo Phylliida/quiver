@@ -1,0 +1,190 @@
+Both classification inputs can be removed. For the witness bound, a single fixed tree suffices to rule out branching in the interior of a long path. For the finite-play bound, the key is that distinct positive integral vectors of squared norm $2$ have only three possible inner products.
+
+I use the step model of §1, in which an affine macro is one permitted operation. The proof gives, for example, a polynomial $c(r)$ of degree $6148$. The large degree is just to simplify the small-diameter case of the argument.
+
+## 1. A bounded non-PSD principal submatrix
+
+**Lemma.** If $A$ is not PSD, it has a non-PSD principal submatrix of order at most $k=6144$.
+
+Work in a non-PSD connected component. View $2I-A$ as a weighted adjacency matrix. We use two elementary observations.
+
+* To prove non-PSD on a vertex set, it suffices to exhibit a nonnegative vector of negative quadratic form using **some** of its edges: additional edges or larger weights only decrease the form.
+* Suppose a subgraph has a strictly positive vector $u$ of quadratic form zero. Adding an edge within the subgraph makes the form negative. Attaching a new vertex by an edge also gives a negative test vector: extend $u$ by a small $\epsilon>0$, so the new contribution is at most $2\epsilon^2-2\epsilon u_i$ for an attachment vertex $i$.
+
+An edge of weight at least $3$ is itself a witness of non-PSD. An edge of weight $2$ has a positive null vector $(1,1)$, so either its component is just that PSD pair or we obtain a non-PSD submatrix on three vertices. Hence we may assume the graph is simple.
+
+The one fixed tree we need is a tripod with arm lengths $1,2,6$, counted in edges from the center. It is non-PSD. In fact, give the center value $1$ and along an arm of length $a$ give the successive vertices values $1-j/(a+1)$ for $1\le j\le a$. Then $Au$ vanishes off the center, and at the center it equals
+$$
+\frac12+\frac13+\frac17-1<0.
+$$
+Thus any graph containing this tripod, even non-induced, has a non-PSD principal submatrix on ten vertices.
+
+**If there is a cycle**, take a shortest one, of length $g$. It is chordless. The cycle alone is PSD, its form being the sum of the squared differences around it, and the all-ones vector is null. Hence there must be an attachment to a vertex outside the cycle. If $g\le 8$, take the cycle and that vertex. If $g\ge 9$, take the attachment edge and paths of lengths $2$ and $6$ going in opposite directions around the cycle from the attachment point. These form the required tripod.
+
+**We are left with a tree.** If some vertex has degree at least four, take the four-leaf star there. It has a positive null vector with value $2$ at the center and $1$ on the leaves; it is PSD since its form is $\sum_{\ell}2(x_\ell-x_{\rm center}/2)^2$. As our component is not PSD, the star has an attachment, giving a non-PSD submatrix on six vertices.
+
+We may therefore assume maximum degree at most three. Take a diameter path $x_0,\ldots,x_D$.
+
+* If $D\le 11$, the entire tree has at most $1+3(2^{11}-1)<6144$ vertices, by counting distance layers from a vertex. Take the entire tree.
+* If $D\ge 12$, an off-path neighbor at $x_i$ for $2\le i\le D-2$ yields the fixed tripod: both directions along the path have length at least $2$, and the longer one has length at least $6$.
+* Otherwise, in the long-diameter case, attachments are possible only at $x_1$ and $x_{D-1}$. At either there is at most one off-path neighbor, and it must be a leaf, since an off-path arm of length two would contradict maximality of the diameter.
+
+The last possibility is PSD. Indeed, start with value $2$ everywhere; at either end where there is a fork, give its two leaves value $1$ instead. The resulting vector $u>0$ satisfies $Au\ge 0$ by inspection. To see directly that this implies PSD, write $x_i=u_i z_i$ and use
+$$
+x^\mathsf{T}Ax
+=\sum_{\{i,j\}\text{ edge}}u_i u_j(z_i-z_j)^2
++\sum_i u_i(Au)_i z_i^2.
+$$
+This finishes the lemma. In particular **every inclusion-minimal non-PSD principal submatrix has order at most $k$**, by applying the lemma to that submatrix itself. No list of minimal diagrams is needed.
+
+## 2. A cubic bound for a positive definite play
+
+**Lemma.** On a positive definite principal submatrix $B$ of order $n$, any positive-firing play has at most $\binom{n+3}{3}$ firings.
+
+Write $\langle x,y\rangle=x^\mathsf{T}By$. Instead of constructing a root system, use the set
+$$
+S=\{v\in\mathbb Z_{\ge 0}^n:\langle v,v\rangle=2\}.
+$$
+Every integral vector of squared norm $2$ belongs to $S$ or $-S$. Indeed, every nonzero integral vector has positive **even** squared norm, hence squared norm at least $2$. If $v=v^+-v^-$ has both parts nonzero, their disjoint supports give $\langle v^+,v^-\rangle\le 0$, so $v$ has squared norm at least $4$.
+
+For distinct $v,w\in S$, strict Cauchy–Schwarz and integrality give
+$$
+\langle v,w\rangle\in\{-1,0,1\}.
+$$
+Strictness holds because equal norms and nonnegativity exclude distinct proportional vectors. For each $v\in S$ form the polynomial
+$$
+F_v(x)=\langle v,x\rangle\bigl(\langle v,x\rangle-1\bigr)
+                          \bigl(\langle v,x\rangle+1\bigr).
+$$
+It vanishes on $S\setminus\{v\}$ and takes value $6$ at $v$. Thus these polynomials are linearly independent, by evaluation on $S$. Since their total degrees are at most three,
+$$
+|S|\le \binom{n+3}{3}.
+$$
+
+Now regard the position as a functional $p$ with $p(e_j)=p_j$. Firing $i$ replaces $p$ by $p\circ s_i$, where $s_i(v)=v-\langle e_i,v\rangle e_i$. This integral isometric involution permutes $S\setminus\{e_i\}$: any member other than $e_i$ has a positive coordinate outside $i$, which remains unchanged, so its image cannot belong to $-S$. Meanwhile $s_i(e_i)=-e_i$. Consequently each positive firing decreases
+$$
+|\{v\in S:p(v)>0\}|
+$$
+by exactly one. This proves the lemma, including for positions with zero coordinates. The strategy never needs to enumerate $S$.
+
+## 3. Applying the phase count
+
+Use the strategy of §2 unchanged. For a connected PSD component, singularity implies corank one: $2I-A_C$ is nonnegative irreducible, and in the singular PSD case its largest eigenvalue is $2$, simple by Perron–Frobenius. Hence the macro in the strategy is permitted. The finite-play lemma bounds the other kind of component play. Since each phase makes at most $r$ selections, its step cost is at most
+$$
+B(r)=r\left(1+\binom{r+3}{3}\right).
+$$
+
+For clarity, the constants for the charging argument can now all be fixed independently of $r$:
+
+* There are at most $(r+1)^k$ witnesses, by encoding a sorted subset of size at most $k$ with padding.
+* Take $M=k!\,3^k$. On a minimal witness, any edge heavier than $3$ can first be replaced by weight $3$, since such a witness must be a pair. For the resulting matrix the positive Perron vector scales to a feasible point of $v\ge 1$, $-A_Kv\ge 1$. This polyhedron has a vertex: minimize $\sum_i v_i$ and take an extreme point of the compact minimizing face. Cramer's rule at the vertex, followed by multiplication by the absolute basis determinant, gives integral coordinates between $1$ and $M$ by the determinant expansion. Restoring a heavier edge preserves the inequalities.
+* Put $Y=\max(0,X)$ and $b=\lceil\log_2 M\rceil$. In the per-witness count of §2 one can take $m=M(b+\lceil Y\rceil+1)$, since $(1+1/M)^M\ge 2$. Thus the number of phases charged to a witness is at most $2m+2\le [2M(b+2)+2](1+Y)$.
+
+Including one final phase, an explicit answer is therefore
+$$
+\boxed{\displaystyle
+c(r)=B(r)\left(1+(r+1)^{6144}[\,2M(b+2)+2\,]\right).
+}
+$$
+
+The strategy uses polynomially many steps and polynomial decision overhead per step in the stated macro model: component searches and exact PSD tests suffice, and neither the witnesses nor their charging vectors have to be computed during play. This is a bound with affine macros as primitive steps, not a claim that expanding a macro into its individual firings takes polynomial time. No finite, affine, or hyperbolic classification, or Coxeter-group theorem, is used.
+
+
+
+
+
+
+
+
+Both classification inputs can be removed. The two replacements are:
+
+* Every non-PSD matrix in the question has a non-PSD principal submatrix on at most **16 vertices**. The proof uses a few explicit test vectors on subgraphs; it does not require a list of minimal non-PSD diagrams.
+* For a positive definite component on $s$ vertices, every positive-firing play has length at most $\binom{s+3}{3}$. This follows from a degree-three polynomial interpolation argument on lattice vectors of squared norm $2$.
+
+Together with the charging argument, these give $c(r)=O((r+1)^{20})$.
+
+## 1. A bounded obstruction to positive semidefiniteness
+
+Write $A=2I-N$, and view $N$ as a weighted adjacency matrix. We use three elementary observations.
+
+1. A subgraph with a nonnegative vector of negative quadratic form certifies non-PSD on its vertex set, even if some edges were omitted: restoring edges can only decrease the quadratic form on that vector.
+2. If a subgraph has a strictly positive null vector $u$, then adjoining any vertex adjacent to it gives a non-PSD certificate. Indeed, put $\varepsilon>0$ on the new vertex. The quadratic form on the extended vector is at most $2\varepsilon^2-2b\varepsilon$, where $b>0$ is the weighted sum of the adjacent entries of $u$.
+3. A connected graph with a strictly positive vector $u$ satisfying $Au\ge0$ is PSD: pairing $Nu\le 2u$ with a positive Perron vector of $N$ shows that $\lambda_{\max}(N)\le2$.
+
+The only negative test tree we will need is a three-armed tree with arm lengths $1,2,6$, measured in edges. Put $1$ at the center and decrease linearly along each arm to a fictitious value $0$ one edge beyond its tip. The resulting vector $x$ has $(Ax)_i=0$ off the center and, at the center,
+$$
+(Ax)_{\rm center}
+= -1+\frac12+\frac13+\frac17<0.
+$$
+Thus this is a negative certificate on $10$ vertices.
+
+Now take an inclusion-minimal non-PSD vertex set $K$. Its graph is connected. We bound its size.
+
+**Weights and cycles.** An edge of weight at least $3$ already gives a negative certificate on two vertices. An edge of weight $2$ has positive null vector $(1,1)$ on the pair, so if the connected graph extends beyond the pair we obtain a certificate on three vertices. Hence we may assume the graph is simple.
+
+If there is a cycle, choose a shortest one. It is induced and has the all-ones null vector. It cannot be the entire graph, by observation 3, so there is an adjacent external vertex. If the cycle has length at most $8$, observation 2 gives a certificate on at most $9$ vertices. If its length is at least $9$, use the external edge as an arm of length $1$, and go around the cycle in opposite directions for lengths $2$ and $6$. These arms are disjoint off the center and give the negative test tree. Any extra edges are harmless by observation 1.
+
+**Trees.** A vertex of degree at least $4$ contains a four-leaf star as a subgraph. This star has a positive null vector: $2$ at the center and $1$ at each leaf. In a tree it is induced, so either it is the whole graph, which is PSD, or one adjacent extra vertex gives a certificate on six vertices. We may therefore assume maximum degree at most $3$. A path is PSD by observation 3 with $u=\mathbf 1$.
+
+Suppose first that there is just one vertex of degree $3$. If every arm has length at most $5$, the whole tree has at most $16$ vertices. Otherwise there is an arm of length at least $6$. If a second arm has length at least $2$, we have the negative test tree. In the remaining case two arms have length $1$. Put $1$ on those two leaves and $2$ everywhere else. Then $Au\ge0$, so this case is PSD.
+
+Finally, suppose there are at least two vertices of degree $3$. Choose two, take the path of length $d$ between them, and include two off-path neighbors at each endpoint. This subtree $H$ has $d+5$ vertices and a positive null vector: put $2$ on the whole path and $1$ on its four extra leaves. Thus $H$ cannot be the whole non-PSD tree. Choose one more vertex adjacent to $H$.
+
+* If $d\le9$, the extension gives a certificate on $d+6\le15$ vertices.
+* If $d\ge10$, the extra vertex cannot attach to a path endpoint, which already has degree $3$. If it attaches to one of the four leaves, its path endpoint now has arms of lengths at least $1,2,6$. If it attaches to an interior path vertex, use the new edge as the length-$1$ arm. Following the path in either direction and continuing one edge past its endpoint gives two other arms, each of length at least $2$, and one of length at least $6$.
+
+This proves $|K|\le16$. In particular the argument neither invokes a classification theorem nor needs to decide which of the bounded-size candidates are actually minimal.
+
+## 2. A polynomial bound for positive definite plays
+
+Let $B$ be the positive definite component matrix of rank $s$, with inner product $\langle x,z\rangle=x^\top Bz$. Use **all** integral vectors of squared norm $2$, not just real roots. Their set $R$ is finite by positive definiteness.
+
+Every vector in $R$ is either nonnegative or nonpositive. Indeed, write $x=u-v$ as its positive and negative parts. If both are nonzero, each has squared norm at least $2$ because the lattice is positive definite and even. Also $\langle u,v\rangle\le0$ by their disjoint supports. Hence $x$ has squared norm at least $4$. Write $R_+$ for the nonnegative half of $R$.
+
+For distinct $\alpha,\beta\in R_+$, integrality and strict Cauchy–Schwarz give
+$$
+\langle\alpha,\beta\rangle\in\{-1,0,1\}.
+$$
+Strictness holds because distinct vectors of equal norm in $R_+$ cannot be proportional. For each $\alpha\in R_+$ form the polynomial
+$$
+f_\alpha(z)
+=(\langle\alpha,z\rangle+1)\langle\alpha,z\rangle
+  (\langle\alpha,z\rangle-1).
+$$
+It vanishes on every other member of $R_+$ and equals $6$ at $\alpha$. Hence these polynomials are linearly independent in the space of polynomials of degree at most $3$ in $s$ variables. Consequently
+$$
+|R_+|\le\binom{s+3}{3}.
+$$
+
+To see directly why this bounds play length, regard the position as the functional $p$ with $p(e_j)=p_j$. Firing $i$ replaces it by $p\circ s_i$, where $s_i(x)=x-\langle x,e_i\rangle e_i$. This integral isometry permutes $R$. It permutes $R_+\setminus\{e_i\}$ as well: any vector in that set has a positive coordinate away from $i$, which the reflection preserves, so by the sign result its image is nonnegative. The remaining vector $e_i$ maps to $-e_i$. Thus whenever $p_i>0$, firing decreases
+$$
+\#\{\alpha\in R_+:p(\alpha)>0\}
+$$
+by exactly one. This proves the claimed play bound for arbitrary starting positions, with no Coxeter-group facts needed. The strategy need not construct $R_+$.
+
+## 3. Combining the bounds
+
+Use the phase strategy of §2 of the question unchanged. Connected PSD components have corank at most one by simplicity of the Perron eigenvalue of their adjacency matrix, so the singular case is exactly one of the permitted macro cases. Each phase costs at most
+$$
+r\left(1+\binom{r+3}{3}\right)
+$$
+steps, including its selections.
+
+There are at most $(r+1)^{16}$ witnesses, by encoding each sorted witness as a padded length-$16$ tuple. For each witness the integral charging vector in the question can now be taken with uniform bound
+$$
+M=16!\,3^{16}.
+$$
+Indeed, after truncation at weight $3$, the tight-system determinants in the stated vertex argument have entries of magnitude at most $3$, including the Cramer replacement column. Restoring any larger weight only strengthens the required inequalities.
+
+For an explicit choice put $t=\max(0,X)$ and
+$$
+m=1+\left\lceil (M+1)(\ln M+t\ln2)\right\rceil .
+$$
+Since $\ln(1+1/M)\ge1/(M+1)$, this meets the strict inequality in the supplied counting core. In particular $2m+2\le C(1+t)$ for the absolute constant $C=6+2(M+1)(\ln M+1)$. One valid polynomial is therefore
+$$
+\boxed{\displaystyle
+c(r)=\bigl(C(r+1)^{16}+1\bigr)\,
+      r\left(1+\binom{r+3}{3}\right).}
+$$
+
+The strategy only needs component searches, sign and height tests, and polynomial-time PSD and rank tests on principal matrices; the witnesses and charging vectors are for the proof only. The complexity here is in the step model of §1, with an affine macro counted as one operation. No bound on the number of individual firings *inside* that primitive is assumed.

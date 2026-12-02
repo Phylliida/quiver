@@ -1,0 +1,181 @@
+I get a polynomial-time descent in **both** the definite and corank-one cases, without ACCEL-R. The key in corank one is to choose the height so that a bounded-height slab contains only constantly many lifts of each norm-$2$ vector of the quotient lattice.
+
+This does not give a complete decision procedure. In fact there are two separate certificate obstructions: an obtuse terminal basis need not satisfy (C1), and an order with all the guarantees of Fact 3 need not admit *any* signs satisfying (C3). Both obstructions already occur in rank three.
+
+## 1. Sound preliminary rejections
+
+Reject if $A$ is not positive semidefinite or has corank greater than one. To see soundness, suppose the input is mutation-acyclic. An acyclic representative is connected: mutation cannot join distinct components, and mutation is involutive. By Fact 6 and the branch hypothesis, the acyclic representative is not wild. Its Gram matrix is $A_0=2I-M$ for a connected symmetric nonnegative adjacency matrix $M$. If $A_0$ is singular positive semidefinite, then $2$ is the largest eigenvalue of $M$. By Perron–Frobenius it is simple, and the primitive integral null vector $\delta_0$ can be chosen strictly positive. Fact 3 transports the rank and inertia to $A$. These tests and a primitive integral kernel generator, when needed, take polynomial bit time by exact linear algebra.
+
+Concerning Fact 3, the **order-transfer step** indeed does not require wildness. A wiggle of consecutive nonneighbors just interchanges basis vectors. For a rotation, write $v_1,\ldots,v_n$ for the old companion basis. The rotated companion basis in the same Euler lattice is
+$$
+s_{v_1}v_2,\ldots,s_{v_1}v_n,v_1.
+$$
+In fact $s_{v_1}v_i=v_i-U_{1i}v_1$ for $i>1$. Substitution in $\chi$ preserves the submatrix on indices $2,\ldots,n$, makes the last row zero off the diagonal, and gives last-column entries $-U_{1i}$ above the diagonal, as required. Root membership and generation of the reflection group are preserved, the latter because the changed reflections are conjugated by the retained reflection. The Coxeter matrix transforms by isometry directly from its definition. Thus transfer from a witness order by wiggles and rotations has no spectral hypothesis. Here I use the good-order procedure and the existence of the witness order as supplied in Fact 3.
+
+## 2. A polynomial ordinary descent
+
+The following procedure produces at most two terminal bases. On a mutation-acyclic input, at least one is the pullback of a simple system as in Fact 5. The time bound holds even on inputs that are not mutation-acyclic.
+
+**Positive definite case.** Choose an integer $H$ bounding the absolute coordinates of every norm-$2$ vector. For example one can use
+$$
+H=\left\lceil\max_i\sqrt{2(A^{-1})_{ii}}\right\rceil,
+$$
+by Cauchy–Schwarz in the $A$-metric. This has polynomial bit size by the minor bounds. Use $\psi(x)=\sum_{i=1}^n N^{i-1}x_i$ for $N>2H+2$. The highest nonzero term dominates on norm-$2$ vectors. Sign the initial vectors to be positive and run the ordinary descent, testing all ordered pairs until none gives a drop. Each basis position has strictly decreasing height whenever it changes, so by Fact 7 there are at most $2n\binom{n+3}{3}$ moves. The cubic-polynomial proof of that fact works as stated, also for an arbitrary integral positive definite lattice in lattice coordinates.
+
+**Corank-one case.** Let $\delta$ be a primitive kernel generator, and take $p$ maximizing $|\delta_p|$. Negate $\delta$ if necessary so $D=\delta_p>0$. The principal submatrix deleting $p$ is positive definite: a null vector of the restriction would give a vector in the radical of $A$ having $p$-coordinate zero. For any real norm-$2$ vector $x$, put
+$$
+y=x-\frac{x_p}{D}\delta .
+$$
+Then $y_p=0$ and $y$ still has norm $2$. Compute $H\ge 1$ by the preceding inverse-diagonal bound on the principal submatrix. Maximality of $D$ gives
+$$
+|x_i|\le |x_p|+H .
+$$
+
+Enumerate the other coordinates as $j_1,\ldots,j_{n-1}$. Choose the integer $N=4H+8$ and try both signs of
+$$
+\psi(x)=x_p+\sum_{a=1}^{n-1}N^{-a}x_{j_a}.
+$$
+This has three useful properties:
+
+1. It is nonzero on every integral norm-$2$ vector. If $x_p\ne 0$, the perturbation has magnitude at most $(|x_p|+H)/(N-1)<|x_p|/2$. If $x_p=0$, the first nonzero perturbation term dominates its tail. Also $\psi(\delta)>0$, since every coordinate of $\delta$ has magnitude at most $D$.
+2. Every norm-$2$ vector with $|\psi(x)|\le 1$ has $|x_p|\le 2$, and hence all coordinates bounded by $H+2$.
+3. There are at most $10\binom{n+2}{3}$ integral norm-$2$ vectors in this slab. Indeed $\mathbb Z^n/\mathbb Z\delta$ is a free integral positive definite lattice of rank $n-1$, so Fact 7 bounds its norm-$2$ vectors by $2\binom{n+2}{3}$. In each fiber the $p$-coordinates are spaced by $D\ge 1$, leaving at most five possibilities.
+
+All initial absolute heights are at most $1$. Consequently ordinary descent takes at most $10n\binom{n+2}{3}$ moves per sign, by the same strictly decreasing argument as before. The coordinates, heights, and intermediate pair tests have polynomial bit size; in particular the common denominator of the heights divides $N^{n-1}$. This also gives a lower bound $N^{-(n-1)}$ on every positive simple height, although acceleration is unnecessary. With naive searches there are $O(n^6)$ ordered-pair tests in either case, each of polynomial bit cost.
+
+**Why the descent has the desired terminal property.** On a YES input, take $L$ from Fact 3. In the definite case the inversion set is finite by Fact 7. In corank one, use whichever sign of $\psi$ makes $\varphi=\psi\circ L^{-1}$ positive on $\delta_0$. In each norm-$2$ fiber modulo $\delta_0$, write roots as $z+t\delta_0$. Positivity of a root bounds $t$ below since $\delta_0>0$ coordinatewise; negative $\varphi$-value bounds $t$ above. There are only polynomially many fibers by the quotient argument. Thus the inversion set is finite, without needing any classification of affine roots.
+
+One can also check “never stuck” directly here. A positive pairing $a$ between two distinct basis roots $x,y$ is either $1$ or $2$ by semidefinite Cauchy–Schwarz and integrality. For $a=1$, reflecting the taller in the shorter gives absolute height equal to the difference of the heights, strictly less than the taller height. The difference is nonzero since $x-y$ has norm $2$. For $a=2$, $x-y$ is a nonzero radical vector, so their heights are unequal. Writing $h>k>0$ for the heights gives $|h-2k|<h$, and the reflected root has nonzero height by genericity. Thus every terminal basis is obtuse. Reflection and sign changes preserve the generated reflection group, so Fact 4 identifies the terminal basis on the good run with $L^{-1}\Pi_\varphi$.
+
+In particular, **(C2) is not the problem on this run**: all $c_U^m e_k$ transport to real roots, and in a Weyl translate of the simple system each real root is sign-coherent.
+
+## 3. Two certificate obstructions
+
+**(C1) does not follow from finding a simple system.** Consider the acyclic path $1\to2\to3$ in its topological order, so that $U_{12}=U_{23}=-1$ and $U_{13}=0$. Consider the simple system obtained by applying $s_{e_2}$:
+$$
+x=e_1+e_2,\qquad y=-e_2,\qquad z=e_3+e_2 .
+$$
+This is a legitimate descent target: take a functional strictly positive on this simple system, for example one giving value $1$ to each of $x,y,z$. It is generic on real roots, because their coordinates in this system are sign-coherent. But
+$$
+\chi_U(x,z)=-1,\qquad \chi_U(z,x)=1.
+$$
+Neither ordering of this pair has a zero lower entry, so **no** $\pi$ satisfies (C1). Changing $m$ or $g$ cannot help. The example distinguishes a simple system for the symmetric form from one adapted to the nonsymmetric Euler form.
+
+**(C3) can be impossible independently of the terminal basis.** Take the same labelled quiver but the reverse order $(3,2,1)$. In order coordinates the companion now has
+$$
+U_{12}=U_{23}=1,\qquad U_{13}=0 .
+$$
+For a positive upper entry, `StOk` allows only the ordered signs $(+,-)$. The first edge therefore forces $\varepsilon_2=-$, and the second forces $\varepsilon_2=+$. There is no solution.
+
+This order meets the isometry, root, and generation guarantees in Fact 3: in order coordinates the diagonal map $\operatorname{diag}(1,-1,1)$ is an Euler isometry to the topological-order companion and sends the coordinate basis to signed simple roots. The reverse order is even obtainable from the topological order by rotations and a wiggle: rotate $(1,2,3)$ to $(2,3,1)$, swap the nonneighbors $3,1$, then rotate $(2,1,3)$ to $(3,2,1)$. Thus the obstruction is not removed by knowing the correct wiggle class of the cyclic order. This is not a claim about the tie-breaking of a specific implementation of Fact 3; it shows that its **stated output guarantees** cannot imply existence of $m,g$ at the returned linear order. Of course the example has a certificate at its topological order.
+
+## 4. What can be decided
+
+For rank three there is also a complete bounded search after the preliminary rejections. Search the mutation graph restricted to labelled matrices with $|b_{ij}|\le2$, returning a path if an acyclic vertex is reached, and otherwise NO. A positive semidefinite companion implies this entry bound by its two-by-two principal minors. On a YES input, **every** matrix along a path to the acyclic representative has a good order by Fact 3 and a Gram matrix congruent to that same positive semidefinite acyclic Gram matrix. Thus no needed path leaves the bound. There are at most $5^3$ labelled states in rank three, and the returned simple path has length less than $5^3$. This argument in variable rank gives only an exponential bound.
+
+For general rank, the preliminary NO answers are sound, and a terminal basis that passes all the Fact 2 checks gives a sound YES. What I do not have is a polynomial way to select an **Euler-adapted** chamber and a **sign-compatible** order together, or to convert the ordinary reflection moves above into quiver mutations. The two examples show why neither trying more Coxeter powers after an arbitrary descent nor relying on the good-order isometry alone proves completeness.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I get a polynomial-time descent in **both** the definite and corank-one cases, without ACCEL-R. But the resulting simple system need not work for the certificate. In fact there are two distinct obstructions: a bad choice of chamber even at a good cut, and a bad cut at which $\mathrm{StOk}$ is unsatisfiable independently of the chamber.
+
+Here are my partial results. I use the existence guarantee of Fact 3; I give the type-independent change-of-order calculation relevant to that guarantee below.
+
+### 1. Sound rejections
+
+Compute $A=U+U^{\mathsf T}$. Reject if $A$ is not positive semidefinite **or if its corank exceeds one**. Both tests are polynomial-time rational linear algebra tests.
+
+Indeed, on a YES input the acyclic representative is connected: mutation preserves the partition into connected components, by the mutation formula and involutivity. Fact 6 excludes an indefinite acyclic representative in this branch. For a semidefinite acyclic representative write $A_0=2I-D$, with $D$ a symmetric nonnegative irreducible matrix. If $A_0$ is singular, the largest eigenvalue of $D$ is $2$, it is simple, and it has a strictly positive eigenvector, by Perron–Frobenius. Congruence in Fact 3 now proves the rejection test. In particular, corank one in the suggested route is a necessary condition on **YES** inputs, not something one has to assume of singular inputs.
+
+### 2. Polynomial simple-system construction
+
+The partial algorithm in this step returns candidate bases, not YES decisions. On a YES input at least one returned basis maps under $L$ to a simple system of the acyclic representative.
+
+In the definite case choose $\psi(v)=\sum_{i=1}^n N^{i-1}v_i$, where $N$ is greater than twice a uniform coordinate bound for integral norm-$2$ vectors plus two. Such a bound with polynomially many bits follows from
+$$
+\lambda_{\min}(A)\ \ge\ (2n)^{-(n-1)}:
+$$
+the determinant is a positive integer and the trace is $2n$. The leading nonzero term in $\psi(v)$ dominates all lower terms. Use the ordinary descent of Fact 5. Each slot visits each vector at most once, and all visited vectors have norm $2$. Fact 7 therefore gives a polynomial step bound, including on NO inputs.
+
+Here is a corank-one version with a similar step bound. The key is to make the height essentially **one coordinate**, not a lexicographic encoding of the whole vector.
+
+1. Compute a primitive radical generator $d$ and choose $j$ with $d_j\ne 0$. For each integral norm-$2$ vector $v$ put
+   $$
+   z(v)=d_jv-v_jd .
+   $$
+   The vector $z(v)$ has $j$-th coordinate zero and squared norm $2d_j^2$. The restriction of $A$ to the coordinate hyperplane $x_j=0$ is positive definite, since that hyperplane misses the radical line. Thus there is a computable uniform bound $\|z(v)\|_\infty\le H$ with $\log(H+1)=O(n\log(n+1))$. Indeed one can take $d$ from a nonzero adjugate column by dividing out the gcd, bound its entries by Hadamard's inequality, and apply the same determinant/trace estimate as above to the principal restriction. Here $|A_{ab}|\le 2$ by semidefiniteness.
+2. Choose an integer $N>2H+2$ and put $F(z)=\sum_{i=1}^n N^{i-1}z_i$. Choose an integer $M>4H\sum_{i=1}^n N^{i-1}$. Try both $\psi$ and $-\psi$, where
+   $$
+   \psi(v)=Mv_j+F(z(v)).
+   $$
+   On norm-$2$ vectors the error from $Mv_j$ is strictly less than $M/4$. If $v_j=0$, then $z(v)=d_jv\ne 0$ and leading-term dominance gives $F(z(v))\ne 0$. Thus these functionals are nonzero on **all** integral norm-$2$ vectors. Also $\psi(d)=Md_j\ne 0$.
+3. For each sign, start with the signed coordinate vectors of positive height and perform any strictly height-decreasing moves until terminal.
+
+To bound the number of moves, every slot starts at height less than $5M/4$, so every visited vector has $|v_j|\le 1$. In the quotient lattice $\mathbb Z^n/\mathbb Z d$, the form is integral positive definite. By Fact 7 the quotient has at most $2\binom{n+2}{3}$ norm-$2$ vectors. A quotient vector and the coordinate $v_j$ together uniquely determine the lift, since $d_j\ne 0$. Hence at most $6\binom{n+2}{3}$ vectors can ever occur in one slot. Strict descent gives an $O(n^4)$ move bound. Moreover
+$$
+d_jv=z(v)+v_jd
+$$
+bounds the bits of every visited vector. This proves polynomial **bit** complexity even on NO inputs: one can simply scan all ordered pairs for each move. There is no small-denominator issue with simple heights; the functionals are integral.
+
+For correctness of the simple-system conclusion on YES inputs, choose the sign for which $\varphi=\pm\psi\circ L^{-1}$ is positive on the positive primitive null vector $d_0$ of $A_0$. There are only finitely many norm-$2$ classes modulo $\mathbb Z d_0$. For each lift $u$ of one such class, the possible positive real roots $u+td_0$ have $t$ bounded below by coordinatewise nonnegativity, while $\varphi(u+td_0)<0$ bounds $t$ above. This proves finiteness of the inversion set without an affine root classification. In the definite case finiteness is immediate.
+
+One can also check the non-sticking part of Fact 5 directly. A positive pairing between distinct basis vectors $x,y$ is $1$ or $2$ by semidefiniteness and integrality. Suppose their heights are $h_x\ge h_y>0$. For pairing $1$, reflecting $x$ gives absolute height $|h_x-h_y|<h_x$, which is nonzero by genericity on norm-$2$ vectors. For pairing $2$, the difference $x-y$ is nonzero and radical, so in corank one the heights are unequal by $\psi(d)\ne 0$; in the definite case this pairing is impossible. Now $|h_x-2h_y|<h_x$, again nonzero. Thus every terminal basis is obtuse. A move preserves the generated reflection group by conjugation and preserves the basis property by an elementary row operation and a possible sign flip. Fact 4 gives the claimed simple system on the successful sign. In particular, **getting stuck before reaching a simple system is not the certificate gap**.
+
+### 3. A simple system can fail both the Euler and the sign tests
+
+Take the acyclic path $1\to2\to3$ in its displayed order. Thus $U$ has $-1$ on the first superdiagonal and zero above that. Use $\psi=(2,-1,2)$. The positive simple system for this functional is
+$$
+\Gamma=(e_1+e_2,\ -e_2,\ e_3+e_2)=s_{e_2}(e_1,e_2,e_3).
+$$
+Indeed $\psi$ takes value $1$ on all three displayed vectors, so is generic on real roots by root sign coherence in this reflected basis. This basis is also obtained by descending from $(e_1,-e_2,e_3)$, reflecting the first and third slots in the second.
+
+For $x=e_1+e_2$ and $y=e_3+e_2$ one has
+$$
+\chi_U(x,y)=-1,\qquad \chi_U(y,x)=1.
+$$
+No reordering gives (C1). The zero **symmetric** pairing concealed two nonzero Euler pairings.
+
+Even ignoring (C1), **no $m$ and $g$ give (C3) for this $\Gamma$**. To see this without any classification, realize the displayed path basis as $e_i=f_i-f_{i+1}$ in the sum-zero lattice on four orthonormal coordinates. Its reflections are adjacent transpositions and $c_U$ acts by the cycle $(1\,2\,3\,4)$. Relative to $\Gamma$, the coordinate order defining positivity of differences is $f_1,f_3,f_2,f_4$. Consequently the cyclic list
+$$
+f_1-f_2,\quad f_2-f_3,\quad f_3-f_4,\quad f_4-f_1
+$$
+has signs $+,-,+,-$. For every $m$, the three rows tested by (C2) have signs given by three consecutive entries of this cyclic list, up to the global sign. There is always a $-,+$ transition at one of the two nonzero superdiagonal entries, contrary to (C3). This is a failure for a particular descent chamber, **not** a failure of certificate existence for the path: the original basis works.
+
+There is a separate limitation to what can be deduced from the stated output properties of Fact 3. On the same path take the **reverse** order. Its companion has $U_{12}=U_{23}=+1$. Each positive entry forces its endpoint signs in order to be $+,-$ under $\mathrm{StOk}$. The two demands on vertex $2$ contradict one another. Here **no chamber whatsoever** could work. Yet the isometry and generation conclusions in Fact 3 hold for this order: in ordered coordinates the diagonal matrix with diagonal $(1,-1,1)$ carries its form to the displayed forward path form and takes its coordinate vectors to signed simple roots. This does not say that a particular implementation of the good-order routine must output the reverse order. It shows why its stated isometry guarantee alone cannot establish sign feasibility at its output cut.
+
+For the change-of-order issue in Fact 3, the transport calculations themselves have no wildness hypothesis. A wiggle swaps Euler-orthogonal adjacent basis vectors. For rotation from first to last, in the old lattice use the new ordered basis
+$$
+s_{e_1}(e_2),\ldots,s_{e_1}(e_n),e_1 .
+$$
+Indeed $s_{e_1}(e_j)=e_j-U_{1j}e_1$ for $j>1$. Substitution into $\chi_U$ preserves the submatrix on indices $j>1$, gives zero below the new diagonal, and gives $-U_{1j}$ in the new last column above the diagonal, as required. The new reflections generate the old group and the new vectors remain real roots under the old identification. Coxeter conjugacy follows from Euler isometry. Thus the wiggle/rotation transport from an already identified order works in every type; it does not transport feasibility of $\mathrm{StOk}$ at a fixed cut.
+
+### 4. What decision bound this gives
+
+There is a fallback **exact but exponential** decision procedure here. After the sound rejections, search the component of $B$ by breadth first search restricted to arrow multiplicities at most $2$. Return a path if an acyclic quiver is found, otherwise NO. For completeness, if $B$ is YES, fix its semidefinite acyclic representative. At *each* quiver on a mutation path to that representative, Fact 3 applied anew supplies a companion congruent to the representative's companion. The symmetric form is therefore semidefinite with diagonal $2$, bounding every arrow multiplicity by $2$, independently of the order supplied there. The restricted search loses no such path. Its state bound, however, is $5^{\binom n2}$.
+
+I do not have a polynomial replacement for this last search. The polynomial descent constructs a chamber and justifies the height estimates, but neither the Euler triangularity nor the required location of the coordinate roots relative to the chamber walls follows from its terminal condition. What is missing is a polynomial construction of a **jointly compatible cut and chamber** (or a different polynomial mutation-path construction), together with a completeness proof for that choice.
+
+
+
+
+
+
+
+
+
+
+
+
+
+

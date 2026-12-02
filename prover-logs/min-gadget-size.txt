@@ -1,0 +1,570 @@
+## **1. A complete impossibility proof for two active vertices**
+
+There is a useful invariant that rules out every two-vertex gadget, with no restriction on entry sizes, word lengths, or even the divisibility of the entries.
+
+**Theorem 1.** A gadget with at most two active vertices cannot satisfy (G2) with \\(\delta\ne 0\\).
+
+### **Lemma 1: Mutation as matrix congruence**
+
+For a mutation at an active vertex \\(k\\), define \\(E\\) by
+
+\\[ E\_{ij}= \begin{cases} -1&i=j=k,\\\ 1&i=j\ne k,\\\ [B\_{ik}]\_+&j=k,\ i\ne k,\\\ 0&\text{otherwise}. \end{cases} \\]
+
+Then
+
+\\[ \boxed{\mu_k(B)=EBE^{\mathsf T}.} \\]
+
+To verify this, for \\(i,j\ne k\\), write \\(x=B\_{ik}\\) and \\(y=B\_{kj}\\). Direct multiplication gives
+
+\\[ \begin{aligned} (EBE^{\mathsf T})\_{ij} &=B\_{ij}+[x]\_+y+x[-y]\_+\\\ &=B\_{ij}+[x]\_+[y]\_+ -[-x]\_+[-y]\_+, \end{aligned} \\]
+
+which is precisely the mutation formula. Entries incident to \\(k\\) are negated.
+
+### **Lemma 2: An invertible active block prevents a gadget**
+
+Partition the matrix as
+
+\\[ B= \begin{pmatrix} P&-Q^{\mathsf T}\\\ Q&F \end{pmatrix}, \qquad Q=\begin{pmatrix}q_f\\\q_g\end{pmatrix}. \\]
+
+If \\(P\\) is invertible, the matrix
+
+\\[ \boxed{S(B)=F+QP^{-1}Q^{\mathsf T}} \\]
+
+is invariant under every active mutation.
+
+Indeed, the congruence matrix from Lemma 1 has block form
+
+\\[ E= \begin{pmatrix} M&0\\\ N&I \end{pmatrix}, \\]
+
+where \\(M\\) is invertible. Multiplication gives
+
+\\[ \begin{aligned} P'&=MPM^{\mathsf T},\\\ Q'&=(NP+Q)M^{\mathsf T},\\\ F'&=F+NPN^{\mathsf T} +QN^{\mathsf T}-NQ^{\mathsf T}. \end{aligned} \\]
+
+Substitution, using \\(P^{\mathsf T}=-P\\), yields
+
+\\[ F'+Q'(P')^{-1}(Q')^{\mathsf T} =F+QP^{-1}Q^{\mathsf T}. \\]
+
+Consequently, if a mutation word restores \\(P\\) and \\(Q\\), it must restore \\(F\\) as well.
+
+### **Applying the lemmas to&#x20;**\\(n=2\\)
+
+Every two-vertex active block has the form
+
+\\[ P=\begin{pmatrix}0&p\\\\-p&0\end{pmatrix}. \\]
+
+There are two cases.
+
+- \\(p\ne0\\)**:** \\(P\\) is invertible, so Lemma 2 implies \\(\delta=0\\).
+- \\(p=0\\)**:** The active mutations commute, and the active block stays zero. Every word therefore reduces to one in which each active vertex is mutated at most once. Mutating an active vertex once negates its frozen attachments, so restoration requires those attachments to be zero. Under (G4), this is impossible for a mutated vertex. The restoring word consequently acts as the identity.
+
+The same commuting argument covers \\(n=1\\), and \\(n=0\\) is trivial. Thus
+
+\\[ \boxed{n\_{\min}\in\\{3,4\\}.} \\]
+
+In fact, Lemma 2 is stronger than the requested rank-two result: **every gadget, in any dimension, must have a singular active block.** It explains why a loop can restore nonzero frozen rows in rank two without necessarily providing any mechanism for shifting the frozen-frozen entry.
+
+## **2. Three active vertices: reduction to a few types of loops**
+
+The three-vertex case is subtler because a nonzero \\(3\times3\\) skew-symmetric matrix is always singular. The Schur complement argument cannot be applied directly.
+
+Nevertheless, it is possible to classify all relevant mutation loops using two elementary height functions: first on the active block, then, in one exceptional case, on a frozen row.
+
+### **Lemma 3: A shift cannot be produced using only two mutation indices**
+
+Suppose a word uses at most two distinct vertices and restores every entry except \\(B\_{fg}\\) and \\(B\_{gf}\\).
+
+Treat all other active vertices as additional frozen vertices. If the two mutated vertices have a nonzero connecting entry, apply Lemma 2 to their invertible \\(2\times2\\) block, with the enlarged frozen block.
+
+If their connecting entry is zero, their mutations commute. After cancellation, each is mutated at most once. Restoration of its incident entries then forces any remaining mutation to act trivially.
+
+In either case, \\(\delta=0\\).
+
+### **Lemma 4: Conjugating a restoring loop preserves its shift**
+
+Let \\(T\_\delta\\) denote the operation of adding \\(\delta\\) to \\(B\_{fg}\\) and subtracting it from \\(B\_{gf}\\).
+
+Every active mutation commutes with \\(T\_\delta\\), because its correction terms are independent of \\(B\_{fg}\\).
+
+Suppose a restoring word has the form
+
+\\[ w=u\\,v\\,u^{-1}, \\]
+
+where \\(u^{-1}\\) is the reversal of \\(u\\), and put \\(G'=\mu_u(G)\\). Then
+
+\\[ \mu_w(G)=T\_\delta(G) \quad\Longleftrightarrow\quad \mu_v(G')=T\_\delta(G'). \\]
+
+This means we may freely cancel backtracking and cyclically reduce a restoring word, changing its starting matrix when necessary. The shift is unchanged.
+
+### **Lemma 5: Classification of cyclically reduced active loops**
+
+For a three-vertex active block define its height
+
+\\[ H(P)=|P\_{12}|+|P\_{23}|+|P\_{31}|. \\]
+
+Consider first a connected active block. Since all entries are even, every nonzero edge has weight at least \\(2\\).
+
+**Acyclic active blocks.** Mutation at a source or sink preserves every edge weight. Mutation at any other vertex strictly increases \\(H\\): a directed two-edge path creates or increases the edge between its endpoints.
+
+Thus an acyclic block has no height-decreasing mutations.
+
+**Cyclic active blocks.** Let \\(x\le y\le z\\) be the three edge weights, all at least \\(2\\). Mutation at the vertex opposite an edge of weight \\(z\\) replaces that weight by
+
+\\[ |xy-z|. \\]
+
+Its effect on height is consequently
+
+\\[ \begin{array}{c|c} xy<2z&\text{decrease}\\\ xy=2z&\text{unchanged}\\\ xy>2z&\text{increase}. \end{array} \\]
+
+The corresponding statements hold for mutations opposite \\(x\\) and \\(y\\).
+
+But
+
+\\[ yz\ge 2z\ge 2x,\qquad xz\ge 2z\ge 2y. \\]
+
+Therefore:
+
+- At most one mutation strictly decreases height.
+- If a strictly decreasing mutation exists, no mutation preserves height.
+- Apart from the cyclic triangle with weights \\((2,2,2)\\), at most two mutations preserve height.
+- Every height-preserving cyclic mutation sends \\(P\\) to \\(-P\\), leaving the absolute edge weights unchanged.
+
+Now take a nonempty cyclically reduced closed walk of active blocks. If its height is not constant, consider a vertex of maximum height reached from a lower-height vertex.
+
+At this maximum there is a decreasing mutation, namely the reverse of the incoming step. By the preceding observations, this is the unique decreasing mutation, and there are no height-preserving mutations. The next step must therefore immediately reverse the incoming step.
+
+This contradicts cyclic reduction.
+
+**Every cyclically reduced closed walk of connected three-vertex even active blocks consequently has constant height.**
+
+Such a walk belongs to exactly one of three cases:
+
+| Active block                             | Possible height-preserving loop        |
+| ---------------------------------------- | -------------------------------------- |
+| Acyclic                                  | Source and sink mutations              |
+| Cyclic, weights other than \\((2,2,2)\\) | Mutations at at most two fixed indices |
+| Cyclic, weights \\((2,2,2)\\)            | Arbitrary even-length words            |
+
+The second case is already impossible by Lemma 3. It remains to handle the acyclic case and the exceptional \\((2,2,2)\\) triangle, also known as the Markov quiver.
+
+## **3. The acyclic three-vertex case is impossible**
+
+We first reduce acyclic loops to a simple form, then prove that their action cannot fix even one nonzero frozen row.
+
+### **Lemma 6: Acyclic loops reduce to powers of a source cycle**
+
+A *source cycle* means mutating every vertex once, in a topological ordering of the acyclic quiver. Each vertex is a source at the time it is mutated, and the active block is restored after the entire cycle.
+
+There are two connected acyclic underlying graphs on three vertices.
+
+**Complete graph**
+
+Three nonzero edge weights.
+
+**Path graph**
+
+Two nonzero edge weights.
+
+For the complete graph, an acyclic orientation corresponds to a total ordering of the three vertices. Mutating the source cyclically rotates that ordering; mutating the sink rotates it in the opposite direction.
+
+The height-preserving mutation graph of a given orientation is therefore a triangle. Every reduced closed walk is a power of its three-step source cycle or its inverse.
+
+For the path graph, denote the leaves by \\(a,b\\), and the central vertex by \\(c\\). There are four possible orientations. The height-preserving mutation graph is a square formed by the two leaf mutations, with an additional diagonal formed by mutation at \\(c\\).
+
+The square is the commuting relation between the leaves. The diagonal creates the genuine source/sink cycle.
+
+The square is trivial as a mutation transformation, since \\(\mu_a\\) and \\(\mu_b\\) commute.
+
+To establish the reduction formally, take the orientation with \\(c\\) a source as the basepoint. Choose a path using only leaf mutations from this basepoint to each of the four orientations.
+
+Every based loop decomposes into products of loops of the form
+
+\\[ \text{chosen path}\\;\cdot\\; \text{one edge}\\;\cdot\\; \text{reverse chosen path}. \\]
+
+For a leaf edge, this loop uses only commuting leaf mutations and acts as the identity.
+
+For the central edge, the resulting loop is, up to commuting the leaves, either
+
+\\[ c\\,a\\,b \qquad\text{or}\qquad b\\,a\\,c. \\]
+
+These are a source cycle and its inverse.
+
+Thus every restoring acyclic loop, after a possible conjugation of its basepoint, acts on the full matrix as a power of a source cycle.
+
+Importantly, these reductions are identities of mutations on the full matrix, not just on the active block.
+
+### **Lemma 7: No nonzero frozen row is periodic under a source cycle**
+
+Let \\(m\_{ij}=|P\_{ij}|\\) be the fixed edge weights of a connected acyclic three-vertex quiver, and define the weighted degrees
+
+\\[ d_i=\sum\_{j\ne i}m\_{ij}. \\]
+
+Every vertex has \\(d_i\ge2\\), and at least one vertex has \\(d_i>2\\).
+
+Suppose a nonzero frozen row \\(q\\) returns to itself after a positive number of source cycles.
+
+At each mutation step \\(t\\), write
+
+\\[ x_t=q^{(t)}\_{k_t}, \\]
+
+where \\(k_t\\) is the source being mutated and \\(q^{(t)}\\) is the row just before that mutation.
+
+Because \\(k_t\\) is a source, the row update is particularly simple:
+
+\\[ q'\_{k_t}=-x_t,\qquad q'\_j=q_j+m\_{k_tj}[x_t]\_+ \quad(j\ne k_t). \\]
+
+For each vertex \\(i\\), define the sums over all its mutation times:
+
+\\[ U_i=\sum\_{t:k_t=i}x_t,\qquad V_i=\sum\_{t:k_t=i}[x_t]\_+. \\]
+
+Since the row returns to itself, its total change in coordinate \\(i\\) is zero. Hence
+
+\\[ \boxed{2U_i=\sum\_{j\ne i}m\_{ij}V_j.} \tag{1} \\]
+
+Summing (1) over all vertices yields
+
+\\[ 2\sum_iU_i=\sum_i d_iV_i. \\]
+
+Equivalently,
+
+\\[ \boxed{ \sum_i(d_i-2)V_i+ 2\sum_i(V_i-U_i)=0. } \tag{2} \\]
+
+Every summand in (2) is nonnegative:
+
+\\[ d_i\ge2,\qquad V_i\ge0,\qquad V_i-U_i\ge0. \\]
+
+Consequently,
+
+\\[ V_i-U_i=0\quad\text{for every }i, \\]
+
+and
+
+\\[ d_i>2\Longrightarrow V_i=0. \\]
+
+The first equality means that every \\(x_t\ge0\\).
+
+Choose a vertex \\(i\\) with \\(d_i>2\\). Then \\(V_i=U_i=0\\). Applying (1) at this vertex gives
+
+\\[ 0=\sum\_{j\ne i}m\_{ij}V_j. \\]
+
+All terms are nonnegative, so \\(V_j=0\\) for every neighbor \\(j\\). In a connected three-vertex graph, a vertex incident to both other vertices has weighted degree at least \\(4\\); choosing such a vertex shows that all three \\(V_j\\) vanish.
+
+It follows that
+
+\\[ x_t=0\qquad\text{at every mutation step}. \\]
+
+The frozen row therefore never changes. Since a source cycle mutates all three vertices, each of its coordinates must have been zero initially.
+
+This contradicts \\(q\ne0\\).
+
+The same conclusion holds for negative powers of a source cycle, since a row fixed by an inverse transformation is also fixed by its forward transformation.
+
+Combining Lemmas 6 and 7 with (G3), no connected acyclic three-vertex active block can support a gadget.
+
+## **4. The Markov three-vertex case is impossible**
+
+This is the exceptional case in which the active-block height function is insufficient: every mutation preserves the absolute edge weights.
+
+The solution is to introduce a second height function, this time on just one frozen row.
+
+### **Lemma 8: Markov mutation changes frozen-row height in a controlled way**
+
+Let
+
+\\[ P= \begin{pmatrix} 0&2&-2\\\ -2&0&2\\\ 2&-2&0 \end{pmatrix}, \\]
+
+or its negative.
+
+Every active mutation sends \\(P\\) to \\(-P\\).
+
+Fix a nonzero frozen row \\(q\\), and define
+
+\\[ h(q)=|q_1|+|q_2|+|q_3|. \\]
+
+Consider mutation at \\(i\\).
+
+If \\(q_i=0\\), the row is unchanged, and hence so is \\(h\\).
+
+If \\(q_i\ne0\\), exactly one other coordinate, say \\(q_j\\), receives a correction:
+
+\\[ q'\_i=-q_i,\qquad q'\_j=q_j+2q_i. \\]
+
+The remaining coordinate is unchanged. Here \\(j\\) is the successor of \\(i\\) in the oriented cycle if \\(q_i>0\\), and its predecessor if \\(q_i<0\\).
+
+Thus
+
+\\[ h(q')-h(q)=|q_j+2q_i|-|q_j|. \\]
+
+For nonzero \\(q_i\\), we obtain the following exhaustive classification:
+
+| Condition                                        | Change in \\(h\\) |
+| ------------------------------------------------ | ----------------- |
+| \\(q_i,q_j\\) have the same sign, or \\(q_j=0\\) | Strict increase   |
+| Opposite signs and \\(\|q_i\|>\|q_j\|\\)         | Strict increase   |
+| Opposite signs and \\(\|q_i\|=\|q_j\|\\)         | Unchanged         |
+| Opposite signs and \\(\|q_i\|<\|q_j\|\\)         | Strict decrease   |
+
+In particular, a nonzero-coordinate mutation can weakly decrease height only if its correction is directed toward a coordinate of opposite sign.
+
+### **Lemma 9: Classification of the constant-height components**
+
+Consider the labelled mutation graph whose states are pairs
+
+\\[ (P,q), \\]
+
+where \\(P\\) is one of the two orientations of the Markov quiver and \\(q\ne0\\).
+
+Call an edge *horizontal* if it preserves \\(h(q)\\), and a *plateau* a connected component consisting of horizontal edges.
+
+We will establish two facts:
+
+**(A)** Every plateau with a strictly decreasing edge is a tree and has exactly one such edge.
+
+**(B)** Every nontrivial reduced closed walk contained in a plateau uses only two mutation indices.
+
+To prove these facts, observe that among the three oriented edges of a directed triangle, at most one can have a positive coordinate at its tail and a negative coordinate at its head.
+
+Suppose such an edge is \\(i\to j\\), with
+
+\\[ q_i=a>0,\qquad q_j=-b<0. \\]
+
+The mutations at \\(i\\) and \\(j\\) target each other. These are the only possible weakly decreasing mutations at nonzero coordinates.
+
+If \\(a\<b\\), only mutation at \\(i\\) decreases height. If \\(b\<a\\), only mutation at \\(j\\) decreases height.
+
+If \\(a=b\\), both mutations preserve height, and both produce exactly the same new state:
+
+\\[ (P,q_i,q_j,q_k) \longmapsto (-P,-a,a,q_k). \\]
+
+We now classify the plateaus according to the number of zero coordinates.
+
+**Case I: No zero coordinates.**
+
+If there is no opposite-sign pair of equal magnitude along an edge directed from positive to negative, the plateau is a single state. It has at most one decreasing edge.
+
+Otherwise, the plateau consists of two states joined by two parallel edges, labelled \\(i\\) and \\(j\\).
+
+The two horizontal mutations connect the same pair of states. No decreasing edge exists.
+
+Indeed, after either mutation, the orientation reverses and the signs of the two coordinates exchange. They therefore remain the unique opposite-sign pair that permits horizontal nonzero-coordinate mutations.
+
+Every reduced closed walk in this plateau uses only \\(i,j\\).
+
+**Case II: Exactly one zero coordinate.**
+
+Write \\(q_k=0\\), with \\(q_i,q_j\ne0\\).
+
+Mutation at \\(k\\) reverses \\(P\\) without changing \\(q\\).
+
+If the two nonzero coordinates have the same sign, the plateau consists of two states joined by the single \\(k\\)-edge, with no decreasing edge.
+
+If they have opposite signs and unequal magnitudes, the plateau again consists of these two states. Exactly one of its two orientations directs the edge from the positive coordinate to the negative coordinate. At that state, precisely one mutation decreases height. The other state has no decreasing mutation.
+
+Finally, if the nonzero coordinates have opposite signs and equal magnitudes, the plateau has the following structure:
+
+Two parallel horizontal edges with a dead-end edge attached to each state.
+
+The lower two states have no horizontal nonzero-coordinate mutation: their orientations direct the edge from the negative coordinate to the positive coordinate.
+
+There is no decreasing edge anywhere in this plateau. Moreover, a cyclically reduced closed walk cannot visit either dead-end state, since it would immediately have to reverse the \\(k\\)-mutation.
+
+Hence every cyclically reduced closed walk uses only \\(i,j\\).
+
+**Case III: Exactly two zero coordinates.**
+
+Let \\(q_i\ne0\\) and \\(q_j=q_k=0\\).
+
+Mutations at \\(j,k\\) both reverse \\(P\\) without changing \\(q\\). Mutation at \\(i\\) strictly increases height.
+
+The plateau therefore consists of two states joined by two parallel edges labelled \\(j,k\\), and has no decreasing edge.
+
+Every reduced closed walk uses only \\(j,k\\).
+
+There cannot be three zero coordinates because \\(q\ne0\\), and row mutation is invertible.
+
+This completes the classification and establishes (A) and (B), with (B) understood for cyclically reduced closed walks, or reduced walks after removal of their conjugating paths.
+
+### **Lemma 10: A restoring Markov loop reduces to two mutation indices**
+
+Suppose a word restores the entire Markov active block and a nonzero frozen row \\(q\\).
+
+Cyclically reduce the word, conjugating the starting matrix as in Lemma 4.
+
+The resulting word determines a cyclically reduced closed walk in the graph of states \\((P,q)\\).
+
+Suppose its height \\(h(q)\\) is not constant. Take a maximal-height plateau visited by the walk, and consider a contiguous segment in that plateau entered from and subsequently exited to lower height.
+
+By Lemma 9(A), the plateau has only one decreasing edge.
+
+Thus the walk must enter and leave by the same edge.
+
+There are two possibilities:
+
+- The horizontal portion is empty. Then the walk immediately reverses the entering mutation.
+- The horizontal portion is nonempty. It is a closed walk in a tree, and therefore contains an immediate reversal.
+
+Both possibilities contradict cyclic reduction.
+
+Consequently, the whole cyclically reduced walk has constant height and lies within a single plateau.
+
+By Lemma 9(B), the word uses at most two mutation indices.
+
+But Lemma 3 proves that such a word cannot shift the frozen-frozen entry while restoring everything else.
+
+Conjugation preserves the shift by Lemma 4, so the original word cannot shift that entry either.
+
+This proves that **the Markov active block cannot support a gadget.**
+
+## **5. Disconnected three-vertex active blocks**
+
+For completeness, there are two remaining possibilities.
+
+If the active block has no edges, all three active mutations commute. Restoration of the active-frozen entries forces the reduced word to act trivially.
+
+If the active block has exactly one nonzero edge, the third vertex is isolated within the active block. Its mutation commutes with both other active mutations, and the isolation persists throughout the word.
+
+Move all occurrences of the isolated vertex to the beginning of the word and cancel adjacent repetitions.
+
+If a single occurrence remains, restoration requires its frozen attachments to be zero, since neither of the other active mutations can change them. Its mutation therefore acts trivially. Under (G4), such an occurrence is already excluded.
+
+The remaining word uses at most two mutation indices, so Lemma 3 again implies \\(\delta=0\\).
+
+This exhausts all three-vertex active blocks.
+
+## **6. Main impossibility theorem**
+
+**Theorem.** Let \\(G\\) be a skew-symmetric integer matrix with at most three active vertices and two frozen vertices \\(f,g\\). Suppose all active-block entries are even and at least one frozen row is nonzero.
+
+If a word of active mutations restores every entry of \\(G\\) except possibly \\(G\_{fg}\\) and \\(G\_{gf}\\), then it restores those entries as well.
+
+**Proof.** The cases are exhausted by the preceding lemmas.
+
+| Active block                                 | Obstruction                                         |
+| -------------------------------------------- | --------------------------------------------------- |
+| At most one active vertex                    | Commutativity                                       |
+| Two active vertices, connected               | Schur complement invariant                          |
+| Three active vertices, disconnected          | Reduction to at most two indices                    |
+| Three active vertices, connected and acyclic | No nonzero periodic frozen row under a source cycle |
+| Three active vertices, cyclic, non-Markov    | Active-block height reduces loops to two indices    |
+| Three active vertices, Markov                | Frozen-row height reduces loops to two indices      |
+
+In every case, \\(\delta=0\\). \\(\square\\)
+
+Notice that this theorem is stronger than necessary. It does not require the gcd bounds in (G3) or (G4), the allowed shift magnitudes in (G2), or even the frozen attachments to be even.
+
+It rules out **every nonzero shift, of any magnitude**, for at most three active vertices under the stated assumptions.
+
+## **7. Four vertices are achievable: explicit witness**
+
+For completeness, here is the four-vertex gadget from the question, with its full trace independently verified by direct matrix mutation.
+
+Use the vertex ordering
+
+\\[ (a_0,a_1,a_2,a_3,f,g). \\]
+
+The initial matrix is
+
+\\[ G= \begin{pmatrix} 0&2&0&-2&-2&0\\\ -2&0&2&0&2&-2\\\ 0&-2&0&2&-2&2\\\ 2&0&-2&0&2&0\\\ 2&-2&2&-2&0&0\\\ 0&2&-2&0&0&0 \end{pmatrix}. \\]
+
+The mutation word and shift are
+
+\\[ \boxed{w=a_0a_2a_1a_3,\qquad \delta=8.} \\]
+
+Initial four-vertex gadget. All displayed arrows have weight 2.
+
+### **Full mutation trace**
+
+**Initial matrix**
+
+```
+       a0  a1  a2  a3   f   g
+ a0     0   2   0  -2  -2   0
+ a1    -2   0   2   0   2  -2
+ a2     0  -2   0   2  -2   2
+ a3     2   0  -2   0   2   0
+ f      2  -2   2  -2   0   0
+ g      0   2  -2   0   0   0
+```
+
+**After mutation at&#x20;**\\(a_0\\)
+
+```
+       a0  a1  a2  a3   f   g
+ a0     0  -2   0   2   2   0
+ a1     2   0   2  -4  -2  -2
+ a2     0  -2   0   2  -2   2
+ a3    -2   4  -2   0   2   0
+ f     -2   2   2  -2   0   0
+ g      0   2  -2   0   0   0
+```
+
+**After mutation at&#x20;**\\(a_2\\)
+
+```
+       a0  a1  a2  a3   f   g
+ a0     0  -2   0   2   2   0
+ a1     2   0  -2   0  -2   2
+ a2     0   2   0  -2   2  -2
+ a3    -2   0   2   0  -2   0
+ f     -2   2  -2   2   0   4
+ g      0  -2   2   0  -4   0
+```
+
+**After mutation at&#x20;**\\(a_1\\)
+
+```
+       a0  a1  a2  a3   f   g
+ a0     0   2  -4   2  -2   0
+ a1    -2   0   2   0   2  -2
+ a2     4  -2   0  -2   2   2
+ a3    -2   0   2   0  -2   0
+ f      2  -2  -2   2   0   8
+ g      0   2  -2   0  -8   0
+```
+
+**After mutation at&#x20;**\\(a_3\\)
+
+```
+       a0  a1  a2  a3   f   g
+ a0     0   2   0  -2  -2   0
+ a1    -2   0   2   0   2  -2
+ a2     0  -2   0   2  -2   2
+ a3     2   0  -2   0   2   0
+ f      2  -2   2  -2   0   8
+ g      0   2  -2   0  -8   0
+```
+
+The individual corrections to \\(G\_{fg}\\) are
+
+\\[ 0,\quad 4,\quad 4,\quad 0, \\]
+
+giving total shift \\(8\\).
+
+### **Verification of the gadget conditions**
+
+| Condition | Verification                                                                 |
+| --------- | ---------------------------------------------------------------------------- |
+| (G1)      | All initial entries belong to \\(\\{0,2,-2\\}\\).                            |
+| (G2)      | The final matrix differs only at \\(fg\\) and \\(gf\\), with \\(\delta=8\\). |
+| (G3)      | Both frozen rows are nonzero and have gcd \\(2\\).                           |
+| (G4)      | Every active row is nonzero and has gcd \\(2\\).                             |
+| (G5)      | \\(n=4\le5\\).                                                               |
+
+All five conditions hold.
+
+## **8. Conclusion**
+
+Minimum number of active vertices
+
+## **4**
+
+Tang's four-vertex gadget is optimal under (G1)–(G5).
+
+The lower bound is an algebraic and combinatorial proof, not an exhaustive computer search. It covers arbitrary even active entries, arbitrary frozen attachments, and mutation words of arbitrary finite length.
+
+The central proof ideas are the Schur complement invariant for two vertices, the active-block height function for ordinary three-vertex quivers, and the frozen-row height function for the exceptional Markov quiver.
+
+Therefore,
+
+\\[ \boxed{n\_{\min}=4.} \\]
+
+Reducing Tang's construction through a smaller gadget of the precise form specified in the question is impossible. A further reduction in vertex count would require changing the gadget architecture or relaxing one of its structural requirements.

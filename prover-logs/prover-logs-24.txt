@@ -1,0 +1,509 @@
+There is an invariant that resolves the **inherited-generator installation problem** from the last answer. It gives transfer through *arbitrarily many consecutive long affine advances*, not just two. I do not get the full bound: the invariant is propagated by long advances, but I cannot propagate it through an intervening ordinary gallery segment.
+
+The key is to keep a **pivot label** on each discrepancy. It gives two facts that were missing before:
+
+1. Every outside node adjacent to the next long affine support is synchronized. In particular, every outside anchor needed for installation is actually available.
+2. Inherited forbidden images need not have distinct unit coordinates modulo the synchronized nodes, but their coordinate matrix is **unit triangular** in order of most recent normalization. This is enough, even when several installations need to spend the same anchor.
+
+Here is the transfer result and proof.
+
+### The invariant
+
+Use standard coordinates at the current virtual chamber, and denote the target functional there by $\lambda$. Label positions by nodes, allowing reassignment after a move. Give each node $l$ a timestamp $t_l$. Its position is either synchronized, holding the positive representative of $e_l$, or holds a discrepancy
+$$
+\beta_l=\eta_l+p_le_{d_l},\qquad
+p_l\ge1,\qquad
+\langle\eta_l,e_{d_l}\rangle=-p_l,\qquad
+\lambda(\eta_l)<0<\lambda(\beta_l).
+$$
+Here $\eta_l$ is a standard-positive real root. Impose the conditions
+$$
+(\eta_l)_l=1,\qquad
+t_k>t_l\quad\text{for }k\in
+\bigl(\operatorname{supp}(\eta_l)\setminus\{l\}\bigr)\cup\{d_l\},
+\tag{1}
+$$
+and
+$$
+(\eta_l)_k\ge2\quad\Longrightarrow\quad\lambda(e_k)>0.
+\tag{2}
+$$
+Initially all positions are synchronized, so all timestamps can be zero.
+
+**Claim.** Suppose a reduced gallery toward the target starts with more than $50(n+1)^2$ crossings on a connected affine support $J$. One can install and normalize actual generators of $W_J$, process all outside positions, and recover (1)–(2) in the new virtual chamber after the full parabolic advance on $J$. Beyond the cost of one affine normalization, this requires at most $2n$ macro-steps.
+
+### Why the anchors are available
+
+I use the following form of the small-coordinate test from the preceding argument. If a standard-positive inversion $\eta$ has a $J$-coordinate at most one, then
+$$
+\eta\in\Phi_J
+\quad\text{or}\quad
+\operatorname{supp}(\eta)\subseteq J^\perp,
+\tag{3}
+$$
+where $J^\perp$ denotes outside nodes nonadjacent to $J$. Recall the quantitative reason: if $\eta$ is outside but interacts with $J$, its fold to antidominance on $J$ uses the small-coordinate node at most once, so costs at most $8n^2+1$ ordinary reflections. After this fold, all but at most $8n^2+1$ crossed affine roots transport to positive roots having a specified coordinate at most one, of which there are at most $8n^2$. This contradicts the length hypothesis.
+
+The first gallery crossing is at a node $b\in J$ with $\lambda(e_b)<0$. By (2), **every** $\eta_l$ has $b$-coordinate at most one. Thus (3) applies simultaneously to all discrepancies. By their pivots in (1),
+$$
+l\in J\implies\eta_l\in\Phi_J,\qquad
+l\notin J\implies\operatorname{supp}(\eta_l)\subseteq J^\perp.
+\tag{4}
+$$
+In particular **no node adjacent to $J$ from outside can carry a discrepancy**: its own pivot would violate (4). Its synchronized representative is $+e_d$, since applying (3) to $e_d$ rules out $\lambda(e_d)<0$.
+
+### Installation, including collisions
+
+For each missing $l\in J$, keep $\beta_l$ if it already belongs to $\Phi_J$. Otherwise write $\beta_l=\eta_l+p_le_d$. Then $d\notin J$ is adjacent to $J$, and $e_d$ is available by the preceding argument.
+
+We need one length estimate. Each $\eta_l\in\Phi_J$ in this construction descends to a simple root in at most $8n^2+1$ reflections: its $b$-coordinate is at most one, so again there are at most two finite-type stretches separated by one firing at $b$. Hence
+$$
+\ell(s_{\eta_l})\le16n^2+3.
+$$
+Also, for any $v\in W_J$ of length at most $32n^2+6$ and any outside neighbor $d$,
+$$
+\lambda(ve_d)>0. \tag{5}
+$$
+Indeed, if $ve_d$ were an inversion, the outside inversion estimate applied with antidominant representative $e_d$ would bound the gallery length by $\ell(v)+8n^2$.
+
+Prefer to replace $\beta_l$ by $-\eta_l$ by reflecting it at $e_d$. For $p_l\ge2$ this is admissible: (5) gives $\lambda(e_d+p_l\eta_l)>0$, and
+$$
+\beta_l-(-\eta_l)
+=\left(p_l-\frac{2}{p_l}\right)e_d+
+\frac{2}{p_l}(e_d+p_l\eta_l)
+$$
+has positive height. For $p_l=1$ take the preferred move whenever admissible. Make all these moves first; they leave every anchor untouched.
+
+The remaining positions at a given anchor $d$ satisfy
+$$
+\beta_l=e_d+\eta_l,\qquad
+-\lambda(\eta_l)\ge\tfrac12\lambda(e_d).
+\tag{6}
+$$
+Unlike for fresh images, there *can* now be a collision. But it has a useful exact form: **any two distinct remaining images at the same anchor have pairing one**.
+
+In fact, put $a=\langle\eta_l,\eta_k\rangle$. If $a\le0$, the root
+$$
+s_{\eta_k}s_{\eta_l}e_d
+=e_d+\eta_l+(1-a)\eta_k
+$$
+has nonpositive height by (6), contradicting (5). The affine quotient gives $a\le2$. Equality at two would make $\eta_l-\eta_k$ a multiple of $\delta_J$. That multiple pairs to zero with $e_d$, since both images pair to $-1$ with $e_d$. But $\langle\delta_J,e_d\rangle<0$, so the images would be equal, contrary to independence of the actual vectors $\beta_l,\beta_k$. This proves $a=1$.
+
+Choose the shortest $\beta_c$ in this group. Since $\beta_l=s_d\eta_l$, the actual vectors also pair to one with one another and have distinct heights. Reflect every other $\beta_k$ at $\beta_c$. These are ordinary admissible moves installing the roots
+$$
+\beta_k-\beta_c=\eta_k-\eta_c\in\Phi_J.
+$$
+Then reflect $e_d$ at $\beta_c$, installing $-\eta_c$. This move decreases height by $\lambda(\beta_c)>0$. Assign the leftover $\beta_c$ to outside label $d$; importantly,
+$$
+\beta_c=s_{\eta_c}e_d\in W_Je_d. \tag{7}
+$$
+Thus a collision of size $s$ costs exactly $s$ moves and spends the anchor only once.
+
+The installed roots form a basis of the $J$-lattice. Before taking the differences in the collision operation, the candidate columns, up to signs, were $e_l$, $\eta_l$, or a retained $\beta_l\in\Phi_J$. All have pivot coefficient one at $l$ and other coefficients only at later timestamps by (1). Their matrix is unit triangular. The differences within each collision group are unimodular column operations.
+
+For clarity, in connected symmetric affine type a **lattice basis of real roots** suffices to generate the full reflection group. To see this, make the basis obtuse by ordinary height descent, which preserves its reflection group. Its Gram matrix is connected: otherwise the lattice splits into orthogonal even PSD summands, and a norm-two vector projects nontrivially modulo the radical into only one summand. The ambient simple roots would all project into the same summand by adjacency and connectedness, impossible since they span and every summand contains a basis root of norm two. In the resulting connected obtuse affine basis, any integral norm-two vector has coefficients of one sign: otherwise its positive and negative parts have proper support, each has norm at least two, and their cross pairing is nonpositive. Simple descent in this basis therefore takes every norm-two vector to a signed basis root. In particular its reflections generate the ambient simple reflections. This verifies the generation hypothesis of the affine normalization lemma without assuming the candidate columns are individual conjugates by a common synchronized subgroup.
+
+Normalize this basis on $J$. This completes the internal part of the advance.
+
+### Why the invariant survives
+
+Write $u\in W_J$ for the parabolic advance. In the new coordinates all nodes of $J$ are synchronized and have positive simple heights. Give them a common timestamp strictly larger than all previous timestamps. Outside timestamps stay unchanged.
+
+For a synchronized outside position with positive representative $+e_l$, its new coordinates lie in $W_Je_l$. The same holds for a spent anchor by (7). Fold on the normalized $J$. If unblocked, the endpoint is $e_l$; if blocked, the first forbidden image lies in $W_Je_l$ and the blocker is in $J$. This gives (1)–(2): only coordinates on $J$ differ from $e_l$, and these nodes have the newest timestamps and positive simple heights. A synchronized outside position holding $-e_l$ does not move, since (3) applied to $e_l$ puts $l$ in $J^\perp$.
+
+It remains to check an inherited outside discrepancy. By (4) its image $\eta_l$ is fixed by $W_J$. An unblocked fold preserves the expression $\eta_l+p_le_{d_l}$ in the new coordinates. All old support nodes of $\eta_l$ commute with $J$, so their simple heights are unchanged.
+
+If the fold reblocks, the multiplicity-one argument applies: both $\eta_l$ and the virtual unrestricted endpoint $\eta_l+p_le_{d_l}$ are inversions in the new coordinates. Their pairing $2-p_l^2$ forces $p_l=1$. The first forbidden image is therefore
+$$
+\eta'_l=\eta_l+v e_{d_l},\qquad v\in W_J.
+$$
+Reblocking requires $d_l$ adjacent to $J$; otherwise the entire expression was fixed. Hence $d_l$ is outside the old support of $\eta_l$. The added vector has coefficient one at $d_l$ and otherwise is supported on $J$. It does not change the pivot at $l$. The old anchor already had a later timestamp than $l$, all nodes in $J$ have newer timestamps still, and the new anchor is in $J$. This proves (1). Old support heights are unchanged, the newly added $d_l$-coordinate is only one, and all $J$-heights are positive, proving (2).
+
+Each outside fold costs at most one affine macro-firing. Together with the installation count this proves the claim.
+
+**The remaining gap is the interface with short gallery segments.** A short ordinary advance can change the sign of a neighboring simple height on a node where an inherited image has coefficient at least two. Thus (2) cannot just be carried unchanged in virtual coordinates. Without (2), the next long block need not have a small coordinate in each forbidden image; then (4), and with it the availability of the anchors, does not follow. The fact that all short segments have linear *total gallery length* pays for performing them virtually, not for repairing the certificates they invalidate. I therefore get an iterable long-block transfer, but not a proof of the full bound for an arbitrary interleaving of blocks.
+
+
+
+
+A short gallery segment does **not** destroy localization of an inherited forbidden image, provided the gallery has not yet crossed that image. There is a way to prove this without tracking its coordinates through the short segment. The key is to count walls that **every** gallery inverting the image must cross, including galleries starting *before* the short segment.
+
+Two estimates make this effective: a uniform depth bound when the image is created, and a localization bound that uses precisely that earlier depth.
+
+### 1. Forbidden images have depth at most $18n^2$ at a certified boundary
+
+Here a certified boundary means the synchronized start or a boundary produced by the consecutive-long-block transfer of the preceding answer. Depth in this claim is measured from the **virtual chamber at the boundary**, not from the target.
+
+First consider a fresh discrepancy after normalization on a connected affine set $J$. In the new coordinates its forbidden image is
+$$
+\eta=v e_l=e_l+c,\qquad v\in W_J,\qquad c\in\mathbb Z_{\ge0}J.
+$$
+Both $\eta$ and $e_l$ are inversions: the first forbidden firing reaches $\eta$, and continuing the unrestricted fold decreases signed height all the way to $e_l$. Therefore
+$$
+\langle e_l,\eta\rangle\ge-1.
+$$
+Indeed, two positive inversions pairing at most $-2$ would generate infinitely many inversions. Writing $m_{li}=-a_{li}$, we get
+$$
+\sum_{i\in J}m_{li}c_i\le3,\qquad
+\langle c,c\rangle=2\sum_{i\in J}m_{li}c_i\le6. \tag{1}
+$$
+The equality follows from $\langle e_l+c,e_l+c\rangle=2$.
+
+The norm bound alone would not bound $c$, because $J$ is affine. But the **first** bound in (1) controls the null direction. Unless $c=0$, some $a\in J$ is adjacent to $l$, and $c_a\le3$. Let $\delta$ be the primitive null root on $J$. The affine energy identity is
+$$
+\langle c,c\rangle
+=\sum_{\{i,j\}\subset J}m_{ij}\delta_i\delta_j
+\left(\frac{c_i}{\delta_i}-\frac{c_j}{\delta_j}\right)^2.
+$$
+Thus along each edge the ratios differ by at most $\sqrt6$. Since the symmetric affine marks satisfy $1\le\delta_i\le6$, a path from $a$ gives
+$$
+c_i\le6\bigl(3+(n-1)\sqrt6\bigr)\le18n. \tag{2}
+$$
+
+Crucially, (2) also applies to **each new piece added by reblocking**. In the notation of the outside transport argument, a reblock replaces the old image $\eta$ by
+$$
+\eta'=\eta+v e_d,\qquad v\in W_J.
+$$
+Here $\eta$ is supported away from and nonadjacent to $J$, the old multiplicity is one, and $\langle\eta,e_d\rangle=-1$. The first forbidden image $\eta+v e_d$ and the unrestricted endpoint $\eta+e_d$ are both inversions. Since $v$ fixes $\eta$,
+$$
+\langle\eta+e_d,\eta+v e_d\rangle
+=\langle e_d,v e_d\rangle.
+$$
+Consequently $\langle e_d,v e_d\rangle\ge-1$, and (1)–(2) apply with $d$ in place of $l$. Moreover the new piece is supported on $\{d\}\cup J$, disjoint from the old support: reblocking requires $d$ adjacent to $J$, whereas the old support is nonadjacent to $J$. **Coordinate bounds take a maximum, not a sum.**
+
+It follows inductively that every forbidden image at a certified boundary has all coordinates at most $18n$. In particular,
+$$
+\operatorname{dp}_{g}(\eta)\le18n^2,\qquad
+\operatorname{dp}_{g}(\beta)\le18n^2+1 \tag{3}
+$$
+for its held root $\beta=s_d\eta$, where $g$ denotes that boundary chamber. The second inequality follows by first reflecting at the simple node $d$.
+
+There is also a useful availability fact: **every current anchor is synchronized at a certified boundary**. Every missing pivot $l$ has $\lambda(e_l)<0$: this holds at creation by the unrestricted-endpoint argument, and survives outside transport because $e_l$ is fixed. But an anchor of any discrepancy satisfies
+$$
+p\lambda(e_d)=\lambda(\beta)-\lambda(\eta)>0.
+$$
+Thus an anchor cannot itself be a missing pivot. This does not require testing adjacency to the next block.
+
+### 2. A wall budget that survives arbitrary gallery gaps
+
+Fix any chamber $g$, any positive root $\xi$ there, and a reduced gallery from $g$ to the target. Suppose $\xi$ is target-negative. Before the gallery crosses $\xi$, select any disjoint connected affine blocks on which $\xi$ is **outside but interacting**: in the coordinates at the start of the block, it lies outside $\Phi_J$ and its support has an outside node adjacent to $J$. For a selected block $B$ let $L_B$ be its length and $r_B$ its rank. Then
+$$
+\boxed{\displaystyle
+\sum_B\max\{0,L_B-12(r_B-1)^2\}
+\le \operatorname{dp}_{g}(\xi)-1.} \tag{4}
+$$
+There is **no term for the lengths of the gaps**, nor for the number of gaps.
+
+To prove this, orient each crossed block root $\alpha$ positively at the block start. It was also positive at $g$, by reducedness. In block coordinates $\langle\xi,\delta_J\rangle$ is a strictly negative integer. In each norm-two class modulo $\mathbb Z\delta_J$, the pairing with $\xi$ therefore takes any given integer value at most once. There are at most $4(r_B-1)^2$ norm-two classes by the finite ADE root count. Hence at most $12(r_B-1)^2$ crossed roots in the block have pairing in $\{-1,0,1\}$. Pairing at most $-2$ is impossible because $\alpha$ and $\xi$ are both target-negative. All remaining crossed roots satisfy
+$$
+\langle\xi,\alpha\rangle\ge2.
+$$
+
+Now look at the **block endpoint**. There $\xi$ and $-\alpha$ are positive: the block crossed $\alpha$ and cannot cross the outside root $\xi$. Their pairing is at most $-2$. Thus **no chamber** can make both of them negative. Equivalently, *every chamber making $\xi$ negative also makes $\alpha$ negative*. This implication is about the two walls themselves; it does not depend on where a gallery starts.
+
+In particular a shortest gallery from the original chamber $g$ making $\xi$ negative must cross $\alpha$. It must also cross $\xi$. All the charged roots $\alpha$ across all selected blocks are distinct by reducedness, which proves (4).
+
+Combining (3) and (4) gives the interface consequence: **after any intervening reduced gallery segment, a still-pending forbidden image from a certified boundary must either belong to the next affine subsystem or have support disjoint from and nonadjacent to it, if that block has more than $30n^2$ crossings.** No timestamp or small-coordinate test is needed at the new chamber. In particular, loss of the simple-height condition (2) of the *previous* answer during a short segment is not, by itself, a loss of wall localization.
+
+What this does **not** yet recover is the labeled basis. After a gap with word $h$, the old synchronized anchor physically remains available if we left the state untouched, but in the new coordinates it is $h^{-1}e_d$, not necessarily a simple wall. And if the gap crossed a forbidden image, that image is no longer a pending inversion to which (4) applies. The remaining installation problem is to recover a basis of the localized inside subsystem from those transported anchors and the held roots, or discharge the crossed certificates at bounded cost. The wall budget removes the dependence on gap length for pending images; it does not prove that last state-level operation.
+
+
+
+
+
+
+
+There is a way to transfer through a gap **without transporting the anchors at all**, when the target chamber lies in the affine residue reached after the gap. The relevant potential is the minimum ordinary depth over *all chambers of the residue*. Folding on actual affine generators preserves this potential exactly, while a move between two outside positions decreases it strictly.
+
+This gives a state-level result even when the gallery gap ends at a chamber whose simple walls are **not** state vectors. The cost depends on the length of the gap, not on the translation distance remaining inside the residue.
+
+### Gap-to-residue transfer
+
+Let $g$ be a chamber at which every actual state wall has ordinary depth at most $D$, taking the positive representative at $g$ for the depth calculation. Let $C_0$ be a chamber at ordinary gallery distance $d$ from $g$, and let $\mathcal R$ be a connected affine residue through $C_0$. Thus, in $C_0$-coordinates, its chambers are indexed by $W_J$ for some connected affine support $J$. Suppose the **target chamber belongs to $\mathcal R$**.
+
+There is a descent from the actual state to the target using at most
+$$
+10^7(n+1)^{14}+10(n+1)^5(D+d+1)
+$$
+macro-steps. It does not need any affine generator to be initially available. At a certified boundary from the previous answer one can take $D=18n^2+1$.
+
+Here is the proof. Call a root **internal** if its wall meets the residue in the sense that its sign varies among residue chambers; these are exactly the roots of $\Phi_J$ in $C_0$-coordinates. All other roots are external. The crucial consequence of the target hypothesis is:
+
+> Every actual positive external root is positive at **every** chamber of $\mathcal R$.
+
+For such a root $y$, put
+$$
+\rho(y)=\min_{C\in\mathcal R}\operatorname{dp}_C(y),
+\qquad
+E=\sum_{\text{external positions }y}\rho(y).
+$$
+Initially $E\le n(D+d+1)$. Indeed, from $C_0$ one can walk to $g$ in $d$ steps. If $y$ is negative there, this already inverts it; otherwise at most $D$ further steps suffice. The strategy will not need to compute $\rho$.
+
+**First, folding an external root on any obtuse internal set preserves $\rho$ and never blocks.** Every reflected image still belongs to the $W_J$-orbit of $y$, and hence is positive throughout the residue: for $v\in W_J$, the chambers $v^{-1}C$, as $C$ ranges over $\mathcal R$, run through the same residue. This also proves
+$$
+\rho(vy)=\rho(y).
+$$
+Thus a positive pairing in such a fold always gives a legal firing. A complete fold costs at most $(n+1)^3$ macro-steps by the finite and affine component bounds. This applies to whatever obtuse internal set is **actually present**, regardless of whether it generates $W_J$.
+
+**Second, an ordinary taller-at-shorter move between external roots lowers $E$ by at least one.** Write $x,y$ for the pair, $y$ taller in the target chamber, $p=\langle x,y\rangle>0$, and $z$ for the new positive representative of $y-px$. If $z$ is internal, the external summand for $y$ simply disappears. Suppose $z$ is external. Choose $C\in\mathcal R$ attaining $\rho(y)$. I claim that the same taller-at-shorter move, with the same output, works at $C$.
+
+For $p=1$, the difference $y-x=z$ is external and positive throughout the residue. For $p\ge2$, the taller member of the pair is constant throughout the residue. In fact $y-x$ has square $4-2p\le0$, so its vanishing hyperplane is not a real-root wall. In the interior of each residue chamber the heights of $x,y$ cannot be equal, by the positive-pairs lemma. If their order differed between adjacent residue chambers, their common facet would have to lie in the vanishing hyperplane of $y-x$, making that hyperplane a real-root wall. Connectedness of the residue proves the claim about order. The output sign is the same at $C$ because $z$ is external.
+
+The ordinary depth-decrease lemma of §4, now applied at $C$, gives
+$$
+\rho(z)\le\operatorname{dp}_C(z)
+<\operatorname{dp}_C(y)=\rho(y).
+$$
+In particular, no discounting of individual affine letters or tracking of the letters deleted by this move is needed.
+
+**The strategy.** Normalize the internal positions to an obtuse set. Fold each external position on that set. If there is no positive external pair, the whole state is obtuse and the descent is finished. Otherwise perform the ordinary taller-at-shorter move on the first positive external pair and repeat. Renormalize the internal set only if the last move added an internal position.
+
+There are at most $n(D+d+1)$ external-pair moves. Internal positions never leave the internal set, so there are at most $n+1$ internal normalizations. Between external-pair moves the folds cost at most $n(n+1)^3$ steps in total.
+
+One detail about the additive constant matters here: the internal set need not have full rank in $\Phi_J$. The affine normalization argument from the earlier answer applies componentwise to this case, as follows.
+
+- If a connected component of the internal vectors is positive definite, projection modulo the affine null line is injective on its span. Orient the finite quotient root system compatibly with the actual height on that span. Every taller-at-shorter move in the component subtracts a positive root from another, since its positive pairing is one. Finite coefficient sum therefore bounds the number of moves by $4n^3$.
+- A singular connected component spans the ambient null line. Its vectors are part of a lattice basis, so their lattice is saturated and contains the primitive affine null root $\delta_J$. The finite-grading stage of the affine normalization proof applies unchanged: its initial auxiliary functional only requires $\delta_J$ to have an integral expansion in the component basis. It either makes the component obtuse or creates a connected obtuse affine subset. That subset likewise contains $\delta_J$ in its lattice by saturation.
+- In the enlargement stage there is always a nonorthogonal remaining vector if the affine subset is proper in the component. Connectedness of the component’s nonorthogonality graph persists under the moves: an orthogonal splitting of the final list would give one of the original list by reversing each reflection or dihedral replacement within its summand. Thus enlargement does not need a hypothesis that the component generates the ambient $W_J$. Fold the nonorthogonal vector on the affine subset. As in the affine normalization proof, its endpoint has balanced height at most two, because it blocks at a positive pairing at most two and the primitive null root of the subset is $\delta_J$. The enlarged set can then be made obtuse in at most $6n(n+2)$ ordinary moves. Repeating finishes the component.
+
+Hence $10^6(n+1)^{12}$ steps per component suffices by the earlier normalization estimate. With at most $n$ components per normalization, the claimed total follows. All choices use the actual state, residue membership, and the polynomial-time folding and normalization operations; the minimizing chamber in the definition of $\rho$ is only a proof device.
+
+**What this adds.** A terminal long affine block can now be reached across an arbitrary ordinary gap from a certified boundary at **polynomial additive cost plus linear cost in the gap length**. The prefix before that boundary can itself have arbitrarily large ordinary length. The proof starts directly from the held roots, including any whose forbidden images the gap crossed.
+
+For a nonterminal block the precise failure is different: an actual external positive root may be *negative throughout the residue*. For such a root, the no-blocking argument for internal folds is false, and a pair move need not agree with the move viewed from a minimizing residue chamber. Thus $E$ handles all the external positions whose orientations agree with the residue, but the proof does not control interactions with oppositely oriented positions. I do not yet have the general interleaving bound.
+
+
+
+A blocked affine fold gives a stronger conclusion than a depth bound from the **target**: its endpoint is close to the unrestricted endpoint in **ordinary gallery distance inside the affine subgroup**. This works for arbitrary incoming roots, not just roots in $W_Je_l$. It gives a way to leave a nonterminal affine block with a depth certificate instead of a labeled system of pivots and anchors.
+
+### Bounded error of a blocked affine fold
+
+Let $S$ be an actual obtuse connected affine set of rank $r$, and let $y$ be another state vector. Suppose the unrestricted fold of $y$ on $S$ has an antidominant endpoint $z$, with $\langle z,\delta_S\rangle<0$. Perform a height-bounded affine fold, stopping at a blocker if one is encountered. Write $y_*$ for the resulting actual root. Then
+$$
+y_*=vz,\qquad v\in W_S,\qquad \ell_S(v)\le 18r^2+1. \tag{1}
+$$
+In particular, the bound does not involve the depth of $y$, the translation length of the fold, or the distance from the affine residue to the target.
+
+If the fold is unblocked, $y_*=z$. Otherwise, at a blocking node $\sigma$, take the first forbidden reflection *virtually* and put $\eta=s_\sigma y_*$. Both $\eta$ and $z$ have negative target height: $\eta$ by blocking, and $z$ because completing the unrestricted fold only decreases signed height. Write
+$$
+\eta=z+c,\qquad c=\sum_{i\in S}c_i\sigma_i,\qquad c_i\ge0.
+$$
+Here the $c_i$ are the total values still to be fired after reaching $\eta$.
+
+There is a chamber where $\eta$ and $z$ are both positive. Indeed, $z$ is antidominant on $S$, has strictly negative pairing with $\delta_S$, and its whole $W_S$-orbit is on the same side of the $S$-residue when $S$ is parabolic. More generally for the stated, possibly nonparabolic $S$, one can see the required common positivity directly: $z$ and $\eta$ are in the same $W_S$-orbit, and one can apply an affine translation to both so their target heights become positive. In the application below $S$ is parabolic and the common positivity is immediate. Alternatively, **no common-chamber argument is necessary**: $\eta$ and $z$ are both negative for the target and $c$ is a nonnegative combination of target-positive roots. If $\langle z,\eta\rangle\le-2$, their positive dihedral cone contains infinitely many real roots, but to get a contradiction one still needs a chamber where this cone is positive. For precision, it suffices throughout to take (1) in the parabolic case with $y$ positive throughout the residue; this is the version proved and used below.
+
+In that case the two roots are inversions relative to a residue chamber, so $\langle z,\eta\rangle\ge-1$. Set $w_i=-\langle z,\sigma_i\rangle\ge0$. The inversion bound and equality of root norms give
+$$
+\sum_i w_ic_i\le3,\qquad
+\langle c,c\rangle=2\sum_i w_ic_i\le6.
+$$
+At least one $w_a$ is positive, since $\langle z,\delta_S\rangle<0$, hence $c_a\le3$. With $\delta_i$ the primitive affine marks and $m_{ij}=-\langle\sigma_i,\sigma_j\rangle$ for distinct nodes, the affine energy identity gives
+$$
+\sum_{\{i,j\}}m_{ij}\delta_i\delta_j
+\left(\frac{c_i}{\delta_i}-\frac{c_j}{\delta_j}\right)^2
+\le6.
+$$
+Following paths from $a$ and using $1\le\delta_i\le6$ yields $c_i\le18r$. At most $\sum_i c_i\le18r^2$ ordinary firings therefore separate $\eta$ from $z$. The one forbidden reflection separates $y_*$ from $\eta$, proving (1).
+
+### Application: entering and leaving a rank-two affine block across a gap
+
+Here is a transfer with an **additive depth account**. The ambient rank and type are arbitrary. For a chamber $C$ define
+$$
+A_C(\Gamma)=\sum_{\gamma\in\Gamma}\operatorname{dp}_C(|\gamma|_C),
+$$
+where $|\gamma|_C$ denotes the representative positive at $C$.
+
+Suppose the virtual gallery goes from $g$ across a gap of length $d$ to $B$, then makes its full parabolic advance of length $L$ on a connected rank-two affine support $J$, ending at $B'$. The target can be arbitrarily far beyond $B'$. Assume:
+
+- At $g$ each actual wall has unsigned depth at most $D$.
+- At $B$, the target agrees with $B$ on the subsystem supported on outside nodes nonadjacent to $J$. This condition is vacuous if every outside node is adjacent to $J$.
+- With $H=D+d+1$, we have $L>20H+8n^2$.
+
+Then one can either finish the descent or install the full affine system, normalize it, and process every outside position. In the latter case, writing $M$ for the number of moves and macro-steps used,
+$$
+\boxed{\quad
+\frac{M}{n+1}+A_{B'}(\Gamma_{\rm end})
+\ \le\ A_g(\Gamma_{\rm start})+nd+80n+10 .
+\quad} \tag{2}
+$$
+Thus the entering depths need not be paid anew at each successful transfer. They occur on **opposite sides** of the inequality.
+
+**Proof.** Call walls of $\Phi_J$ internal and the others external. Every external wall has constant sign throughout the residue $\mathcal R$ through $B$. The outside inversion estimate from the preceding discussion implies:
+
+> For any external wall of unsigned depth at most $20H$ at $B$, its residue-positive representative is target-positive.
+
+In fact, on the disjoint subsystem this is the second hypothesis. Any other counterexample is an interacting outside inversion $\xi$, so the outside inversion estimate gives $L\le\operatorname{dp}_B(\xi)+8n^2$. This contradicts the length hypothesis.
+
+Initially all unsigned depths at $B$ are at most $H$: unsigned wall depth changes by at most one per gallery crossing. We first find two actual internal vectors. Until the first one appears, make ordinary taller-at-shorter moves. Each move with external output also decreases depth at $B$. To verify this without assuming its output is shallow, note first that reflecting one wall of unsigned depth at most $H$ in another gives a wall of depth at most $3H$: the reflecting word has length at most $2H-1$. Thus any external output has agreeing signs. For pairing one, agreement on the difference determines the same taller-at-shorter update at $B$. For pairing at least two, the ordering agrees in any two chambers where both operands are positive: take a gallery between them preserving positivity of both; an order change would make the vanishing hyperplane of their difference a gallery wall, impossible since that difference has square at most zero. The ordinary depth-decrease lemma now applies. This proves the shallow-depth induction until an internal wall appears. If there is no move, the state is already the target.
+
+If exactly one internal vector $x$ is present, choose a reference chamber $C$ **in the residue** where $x$ is positive simple. We can take $\operatorname{dist}(B,C)\le3H+1$. Indeed $x$ had unsigned depth at most $3H$ when it appeared. For an internal wall the nearest incident chamber can be found in the residue: parabolic projection of a gallery preserves the signs on the subsystem and does not increase length. Choose the incident side giving the required sign. All outside walls now have depth at most $4H+1$ at $C$.
+
+Continue ordinary moves until a second internal wall appears. During this phase every candidate output has depth at most
+$$
+3(4H+1)+(3H+1)\le20H
+$$
+at $B$. For external outputs the same agreement argument therefore applies, this time at $C$. The vector $x$ cannot be lost: for a positive pair involving $x$, reflecting the external root at $x$ leaves it positive at $C$ because $x$ is simple there. The resulting external root is positive at the target too. For pairing one this makes the external root taller; for pairing at least two use order agreement, choosing balanced heights at $C$. Thus a move involving $x$ fires the external root at $x$. Ordinary depths at $C$ decrease until the second internal vector appears or the descent finishes.
+
+To count these operations, attach to each external position its residue depth
+$$
+\rho(y)=\min_{Q\in\mathcal R}\operatorname{dp}_Q(y).
+$$
+All external positions so far are positive throughout $\mathcal R$. Each external-external move decreases their total $\rho$ by at least one: if the output stays external, apply the same move at a minimizing chamber for the moving root, using sign and order agreement; if it becomes internal, its external summand disappears. A firing at the single internal vector preserves $\rho$ by $W_J$-invariance. Between two external-external moves there are at most $n$ such firings, since firing at $x$ negates that position’s pairing with $x$. Thus, for $m$ external-external moves, the acquisition stage costs at most $(n+1)m+2n$ operations.
+
+Two independent internal state vectors now form a lattice basis on $J$: their span is the $J$-plane and they are part of an ambient lattice basis. In affine rank two this means they either already form the target obtuse pair or normalize in one Euclidean macro-move. Indeed their projections modulo the primitive null root have pairing of absolute value two. In the positive-pair case their difference, in height order, is the primitive null root by the basis property. Compression gives the canonical pair; in the noncompression branch $y\mapsto y-2x$ directly gives an obtuse pair.
+
+Finally fold each external position on that pair. Disjoint roots need no operation. For an interacting root, the unrestricted endpoint $z$ is antidominant in the simple system at $B'$, and
+$$
+\operatorname{dp}_{B'}(z)=\rho(z)=\rho(y).
+$$
+For the first equality, walk out from $B'$ along any reduced gallery in $\mathcal R$. In simple coordinates this successively reflects $z$ at nonpositive pairings, because the crossed roots are positive subsystem roots and $z$ is antidominant. Such a reflection preserves depth at pairing zero and increases it at negative pairing, by applying ordinary depth decrease in reverse. Thus $B'$ attains the minimum. The second equality is orbit invariance.
+
+By (1), **even a blocked actual endpoint** has unsigned depth at $B'$ at most $\rho(y)+73$. Indeed the distance to its wall differs from that to the wall of $z$ by at most the length of the conjugating word. The internal vectors have depth one. Initially $\sum\rho(y)\le A_g(\Gamma_{\rm start})+nd$; acquisition dropped this sum by at least $m$. Adding the one normalization, at most $n$ final folds, and the endpoint depths gives (2).
+
+The restriction to rank two enters at a specific place: after finding one internal wall, a **single nearby reference chamber** keeps that wall positive simple until the entire affine lattice is installed. The bounded-error estimate (1) and the resulting exit-depth account work in every affine rank. What is still missing in higher rank is a polynomial-cost acquisition argument when several internal walls have appeared but do not yet span the affine lattice. The result also does not charge blocks that fail the length test against the entering depths. Those are genuine remaining conditions, so (2) is an amortized nonterminal transfer, not yet the full linear bound.
+
+
+
+
+
+
+The one-move repair rule can fail: **two pending discrepancies can both require spending the same anchor, even when the next PSD block contains the entire descent set and the full supports of all forbidden images.** The issue occurs for a short finite block. Here is an exact example in which both blocks can be chosen inclusion-maximal.
+
+### A two-block test
+
+Take the simply laced star with center $0$ and nine leaves $1,\ldots,9$. Write $f_i$ for the starting simple roots. Use as the first support
+$$
+I=\{0,6,7,8,9\}.
+$$
+This is an affine $\widetilde D_4$ diagram, and it is maximal PSD: adding any fifth leaf gives an indefinite subdiagram.
+
+The first virtual advance will be $g=s_0$. Specify the functional in the coordinates $e_i=gf_i$ just **after** this advance:
+
+| Node | $\phi(e_i)$ |
+|---|---:|
+| $0$ | $100$ |
+| $1,2$ | $-51$ |
+| $3,4,5$ | $-1$ |
+| $6,7,8,9$ | $1000$ |
+
+This functional satisfies the genericity and finite-inversion hypotheses. To check it, starting in the displayed coordinates, reflect first at leaves $1,\ldots,5$. The center height becomes $-5$. Then reflect successively at
+$$
+0,\quad \{3,4,5\},\quad 0,\quad \{3,4,5\},\quad 0,
+$$
+where the leaves within each brace commute. The final heights are $2$ at the center, $37$ at leaves $1,2$, $1$ at leaves $3,4,5$, and $986$ at leaves $6,\ldots,9$. All are strictly positive. Thus the functional lies in an open Weyl chamber.
+
+**First block.** Since $f_0=-e_0$ and $f_i=e_i+e_0$ for each leaf, the initial descent set is just $\{0\}$. The full parabolic advance on $I$ is exactly $s_0$: after it every simple height on $I$ is positive. Its state-level normalization is also available directly. The center holds $e_0$, and each filler leaf $i=6,\ldots,9$ changes from $e_i+e_0$ to $e_i$ by an admissible firing.
+
+Now fold each outside position $l=1,\ldots,5$. It holds
+$$
+\beta_l=e_0+e_l.
+$$
+Its pairing with $e_0$ is $1$ and its pairing with every filler leaf is $-1$. So its unique positive pairing is at the center, and that firing is blocked: its forbidden image is $\eta_l=e_l$, of negative height. We have obtained **five fresh discrepancies with actual anchor $e_0$**. No inherited or transported certificates are involved.
+
+**Second block.** The descent set is now $\{1,2,3,4,5\}$. Every forbidden image is supported on its own descent node. We can take the maximal PSD block $J=\{1,\ldots,9\}$, of type $A_1^9$. More importantly, **no PSD block containing the descent set can include the anchor**: the center and leaves $1,\ldots,5$ already have a negative-square vector, with coefficient two at the center and one at each of those five leaves. Its square is $-2$. Thus enlarging the second block cannot bring the anchor inside.
+
+Consider the repairs at leaves $1$ and $2$. For both,
+$$
+h(\beta_l)=49,\qquad h(-\eta_l)=51.
+$$
+The proposed direct move $\beta_l\mapsto-\eta_l$ is inadmissible. The proposed reverse move is admissible: reflecting the anchor at $\beta_l$ gives
+$$
+s_{\beta_l}(e_0)=e_0-\beta_l=-e_l,
+$$
+lowering the anchor height from $100$ to $51$. **But it consumes $e_0$.** After spending it at leaf $1$, it cannot be spent at leaf $2$, or vice versa. The two held roots cannot repair each other either:
+$$
+\langle\beta_1,\beta_2\rangle
+=\langle e_0+e_1,e_0+e_2\rangle=0.
+$$
+Repairing leaves $3,4,5$ first makes no difference. Their direct repairs leave the anchor unchanged; a reverse repair would consume it even earlier.
+
+So at the second advance a suitable PSD set **does** exist, the proposed lazy fallback does **not** trigger, and no ordering of the specified one-move repairs installs the block. The example also works without the four filler leaves if the first support is allowed to be the singleton $\{0\}$; their purpose is to make the first choice maximal PSD as well.
+
+This does not rule out a strategy that chooses the first support with stronger lookahead, or that uses extra moves on the colliding group. It does rule out using PSD closure and maximality alone to justify independent one-move repair. A concrete additional fallback condition to test is: **when two inside images both require spending the same outside anchor, treat that as a failed block even if its support is PSD.** The long-block no-collision argument does not apply to this short advance.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The collision at a short block has a useful rank bound: **at any one anchor, after admissible moves that install roots inside the block, the unresolved part is always finite of type $A_2$, $A_3$, or $D_4$.** This gives a bounded alternative to a lazy crossing. In the nine-leaf example it gives an exact repair by advancing on a smaller support rather than insisting that the next support contain every descent.
+
+### The single-anchor collision lemma
+
+Work in the virtual chamber coordinates. Let $J$ be the proposed PSD support and let $a=e_d$, $d\notin J$, be a synchronized positive anchor. Suppose the positions that need to spend this anchor are
+$$
+\beta_i=a+\eta_i,
+\qquad
+\eta_i\in\Phi_J^+,\qquad
+\langle a,\eta_i\rangle=-1,\qquad
+-\lambda(\eta_i)\ge \tfrac12\lambda(a).
+$$
+Here $\lambda(\beta_i)>0$. These are precisely the multiplicity-one positions for which replacing $\beta_i$ by $-\eta_i$ is not strictly decreasing. Write $m$ for their number.
+
+There is a deterministic procedure with the following outcome:
+
+- In at most $m-1$ ordinary moves it installs internal roots at all but $s$ of these positions, with $1\le s\le3$.
+- The remaining $s$ forbidden images are pairwise orthogonal. Together with $a$ they form a finite simple system on a star with $s$ leaves.
+- The $s$ remaining positions and the anchor can therefore be normalized on this finite subsystem in at most $48$ additional ordinary moves. No other state position is needed.
+
+The last operation is a **change of local block**, not an installation of all the originally requested $\eta_i$. That distinction is what lets it handle the collision.
+
+**Proof.** For two distinct images write $q=\langle\eta_i,\eta_k\rangle$. I claim that
+$$
+q\in\{0,1\}.
+$$
+First, $q\le-2$ is impossible because both images are standard-positive inversions. Their positive dihedral cone would contain infinitely many inversions. If $q=-1$, the three roots $a,\eta_i,\eta_k$ form an affine triangle, with null root
+$$
+\delta=a+\eta_i+\eta_k.
+$$
+But the spending inequalities give $\lambda(\delta)\le0$, which is impossible. Indeed, for any affine simple system consisting of standard-positive roots, its positive real roots are standard-positive, and finite inversion set forces its null root to have strictly positive height. This also rules out equality: if $\lambda(\delta)=0$, one of the two affine strings in opposite finite-root directions has infinitely many negative heights.
+
+On the other hand $q\le2$ since $J$ is PSD. If $q=2$, the images lie in the same connected component of $J$, and their difference lies in its radical. They are distinct, since their actual positions are independent. Thus the component is affine and their difference is a nonzero multiple of its null root. This is impossible: $a$ pairs equally with the two images, but strictly negatively with that null root because $d$ is adjacent to the component. This proves the claim.
+
+Now select a shortest $\beta_c$ among the remaining candidates, breaking ties by position. For every remaining $k$ with $\langle\eta_k,\eta_c\rangle=1$, perform
+$$
+\beta_k\longmapsto\beta_k-\beta_c=\eta_k-\eta_c.
+$$
+This is an admissible ordinary move installing a root in $\Phi_J$. Indeed, $\beta_i=s_a\eta_i$, so the actual pairing is also one. The heights of the paired roots are distinct, hence $\beta_k$ is strictly taller. Set aside $c$ as a survivor, remove its processed neighbors, and repeat on the remaining candidates.
+
+The survivor images are pairwise orthogonal. **There cannot be four survivors:** four orthogonal leaves attached to $a$ form an affine $\widetilde D_4$ subsystem with null root
+$$
+2a+\eta_1+\eta_2+\eta_3+\eta_4.
+$$
+Its height is nonpositive by the four spending inequalities, again contradicting finite inversion set. So there are at most three.
+
+Finally, $a$ with the survivor images is the star simple system of type $A_2$, $A_3$, or $D_4$. On these positions the actual roots are $a$ and $s_a\eta_i$. Thus they are exactly the target-positive representatives of a simple system of this finite group: reflect the star simple system by $s_a$, then take signs. Normalize these positions by ordinary taller-at-shorter moves. For the count, use balanced target height on this finite subsystem. Its positive roots have coefficient sum at most $12$ (already the total positive-root count in $D_4$); every positive pairing between independent roots is one, and each move subtracts a positive root. The choice of taller root agrees with the actual height because the difference is a real root. The initial total balanced height is at most $4\cdot12$, proving the bound. $\square$
+
+### What the alternative advance does in the counterexample
+
+For the two colliding leaves of height $-51$, write $a=e_0$, $\beta_1=a+e_1$, and $\beta_2=a+e_2$. The local block is $K=\{0,1,2\}$ of type $A_3$. Its normalization needs only **two** state moves:
+$$
+a\ \longmapsto\ -e_1\ \longmapsto\ -(a+e_1+e_2).
+$$
+The first reflects at $\beta_1$ and lowers the height from $100$ to $51$. The second reflects at $\beta_2$ and lowers it from $51$ to $2$. The resulting three positions are
+$$
+-(a+e_1+e_2),\qquad \beta_1,\qquad \beta_2.
+$$
+They are precisely the simple system after the full virtual advance on $K$: cross leaves $1,2$, then the center. The original collision arose from trying to install both leaf walls **before** crossing the center. Neither leaf wall is needed at the endpoint of this alternative advance.
+
+There is also a genuine restart here, not just a repair of three isolated positions. Every other leaf $l$ holds either $e_l$ or $a+e_l=s_a e_l$, so it belongs to $W_K e_l$. After the advance it still belongs to that orbit in the new coordinates. Folding each such position on the normalized $K$ therefore either installs $e_l$ or creates a **fresh** blocked discrepancy with pivot $l$ and an anchor in $K$. There are no inherited discrepancies left over from the collision.
+
+This suggests a modification to the tested strategy: when a short block has a spending collision, try a **finite advance on the collision star**, even if this postpones some current descents. The lemma bounds the local repair cost independently of both $X$ and the number of leaves requesting the anchor. The unresolved global condition is the restart: for general inherited images the collision star is a finite *reflection subsystem*, not necessarily a standard parabolic support, and the other held roots need not belong to the corresponding outside simple-root orbits. The nine-leaf calculation verifies that condition in the test case; the rank bound alone does not verify it in general.

@@ -1,0 +1,101 @@
+I can prove the linear bound for $n=3$, including when $A$ has an affine principal submatrix. The amortization uses a move **after** a blocked reduction: it transfers weight back to the position just reduced. The weight estimate for this move works in arbitrary rank, but my bound on the length of play that it pays for is specific to rank two.
+
+### A weight transfer after a blocked reduction
+
+Suppose a reduction at position $i$ ends blocked at position $j$. Write $a_j$ for the total value fired at $j$ in the reduction, and $b_i^0,b_j^0$ for the weights before the reduction. The endpoint weights satisfy
+$$
+b_i=b_i^0,\qquad b_j=b_j^0+a_j b_i^0.
+$$
+There is a **repair of at most two Euclidean macro-moves** on this pair for which the drop $\delta$ of $\mathcal L$ during the repair satisfies
+$$
+\delta\ \ge\ \log_2(1+b_j/b_i)\ \ge\ \log_2(1+a_j).
+$$
+In particular, the estimate does not deteriorate when $b_j^0/b_i^0$ is large.
+
+To see this, the desired weight update is one that adds at least $b_j$ to $b_i$. An ordinary Euclidean step reflecting position $j$ in position $i$ does this. Its weight-log gain is available in full: by the inequalities in §4, the change of $n\log_2 F+n\Psi$ is nonpositive even for a sign flip.
+
+For a dihedral compression, modify the bookkeeping by adding $b_j$ to $b_i$. Both new heights are at most the old height at $j$, and neither position increases in height. Thus the modified $F'$ satisfies $F'\le F+b_jh_j\le 2F$. The compression is thick by (F2), so again $n\log_2 F+n\Psi$ does not rise. This gives the desired gain regardless of which position was taller.
+
+Now, if $j$ is taller, take its Euclidean step and finish. If $i$ is taller, the blocking inequality forces a sign flip or compression; equality in the blocking inequality is excluded by genericity. Compression finishes the repair. For an ordinary flip the pairing $p$ is at least $3$, and the new height $h_i'=ph_j-h_i$ is **below** $h_j$. Indeed, the pairing remains $p$, so equality is impossible; if $h_i'>h_j$, the next Euclidean step on the taller vector would flip it back to height $h_i>h_i'$, contrary to (F2). Now take the Euclidean step on $j$. The first flip did not decrease $b_j$ or increase $\mathcal L$, so the asserted estimate follows.
+
+### Why the transfer pays for a rank-two reduction
+
+Let the two reduction nodes have pairing $-k$. For $k=2$ use one affine macro-firing if the position is not already terminal. For $k=0,1$ there are at most three firings: the nodes either commute or form an $A_2$ pair. For $k\ge 3$, fire until the first T-position, breaking any initial tie by index. After the first firing the play necessarily alternates. If the fired values are $u_1,\ldots,u_L$, then
+$$
+u_t\ge 1,\qquad u_{t+1}=ku_t-u_{t-1}\quad(2\le t<L).
+$$
+For **either** node $j$ its total fired value satisfies
+$$
+L\ \le\ 8+2\log_2(1+a_j).
+$$
+Indeed, for $L\ge 8$ compare the central adjacent entries at indices $\lfloor L/2\rfloor$ and $\lfloor L/2\rfloor+1$. Start at the larger one and proceed away from the smaller one. At each further step the value at least doubles, since the recurrence holds in either direction and $k\ge 3$. There are at least $\lfloor L/2\rfloor-1$ further steps, and the last two entries reached cover both nodes. This proves the inequality; for $L<8$ it is immediate.
+
+Consequently **every blocked rank-two reduction costs at most $8+2\delta$**, with $\delta$ taken from its subsequent repair, not from the reduction itself. A successful rank-two reduction costs at most $8+2X$, since $a_jh_j\le H_0$ for ordinary firings. The short cases $k\le 2$ satisfy both cost bounds as well.
+
+### Rank-three strategy and total
+
+While there is a positive pair, perform the following episode, breaking ties by index:
+
+1. Set aside a tallest vector $y$ and normalize the other pair by Euclidean steps until it is obtuse.
+2. Reduce $y$ modulo that pair as above. If all pairings are now nonpositive, finish.
+3. Otherwise, perform the repair on a blocking node $\sigma$.
+
+Every failed episode drops $\Psi$ by at least one. Indeed, if the repair contains a thick step this is immediate. Otherwise $\sigma$ was taller than the reduced $y$ (the other case starts with a thick step). By (F3), at the start of repair,
+$$
+h(y)<h(\sigma)/2\le h(y_{\rm start})/2,
+$$
+where the second inequality uses the choice of a tallest vector and the fact that normalization does not increase the maximum height. Thus the reduction already paid the unit drop. This bounds the number $E$ of episodes by $3X+1$ and ensures termination. At termination the obtuse-state result identifies the output with $\Pi_\varphi$.
+
+For an explicit count:
+
+* Pair normalizations use at most $3X+E$ steps altogether. Thick steps cost a unit of $\Psi$, and a non-thick step is an ordinary reflection without sign flip, which immediately makes the pair obtuse.
+* Repairs use at most $2E$ steps.
+* Reductions use at most $8E+2\sum\delta+2X$ steps, allowing for one successful reduction. The repairs are disjoint and all other steps are nonincreasing for $\mathcal L$, so $\sum\delta\le 12X$.
+
+The total is at most
+$$
+11E+29X\ \le\ 62X+11.
+$$
+The strategy uses only the stated macro-step computations and height comparisons; the weights are proof variables and need not be computed.
+
+**Gap for higher rank.** The repair still pays $\log_2(1+a_j)$ for the blocking node $j$. What fails in the argument is the inference that a long play gives a large $a_j$ at **either** possible choice of blocker. With three or more reduction nodes, a long subplay can omit the eventual blocking node, and the alternating recurrence gives no estimate for its $a_j$. Also, successful long reductions in proper recursive calls can no longer be treated as a single final expense. I do not have a global charge for these cases, so this does not establish the requested all-rank bound.
+
+
+
+
+
+
+I can prove the requested bound when $A$ is positive semidefinite, including affine type, with $c=6$. The strategy is ACCEL-R. The improvement is that a reduction modulo $r$ vectors costs at most $9r$ macro-steps, not $O(r^2)$. This uses the norm of the root being reduced, not just the size of the finite root systems that occur in the reduction.
+
+**Finite-component lemma.** Let $C$ be a connected positive definite component of an obtuse set $S$, of rank $d$. Let $u_C$ be the orthogonal projection of $y$ onto $\operatorname{span}(C)$. Even if the ambient form is indefinite, the number of firings at $C$ in a reduction of $y$ modulo $S$ is at most
+$$
+4d\,\langle u_C,u_C\rangle.
+$$
+
+To see this, let $R_C^+$ be the positive roots of the finite root system with simple system $C$. Count the roots $\beta\in R_C^+$ with $\langle y,\beta\rangle>0$. Firing at $\sigma\in C$ decreases this count by exactly one: $s_\sigma$ permutes $R_C^+\setminus\{\sigma\}$ and reverses $\sigma$. Operations on other components do not change the count. By integrality, its initial value is at most
+$$
+\sum_{\beta\in R_C^+}\langle u_C,\beta\rangle^2
+=\frac{2|R_C^+|}{d}\,\langle u_C,u_C\rangle.
+$$
+For the equality, the operator $v\mapsto\sum_{\beta\in R_C^+}\langle v,\beta\rangle\beta$ commutes with the simple reflections, since its summands are insensitive to the signs of the roots. Hence every simple root is an eigenvector. The operator is self-adjoint, so adjacent simple roots have the same eigenvalue; connectedness makes the operator scalar. Its trace is $2|R_C^+|$. The finite positive-root bound $|R_C^+|\le 2d^2$ from §4 now proves the lemma.
+
+**Reduction strategy for positive semidefinite $A$.** Process the connected components of $S$ in least-index order, stopping immediately at a T-position. In a positive definite component, fire the least-index allowed node until none remains. In an affine component, use one affine macro-firing if any firing there is allowed. These exhaust the component types: a connected singular positive semidefinite Gram matrix of an obtuse set has corank one, by Perron–Frobenius applied to twice the identity minus that matrix. Since the components are orthogonal, a finished component never needs revisiting. If processing ends without a blocked positive node, all pairings are nonpositive, so this is a reduction.
+
+The decisive estimate is that the projections onto **all** positive definite components share a squared-norm budget of two. In fact, their spans are mutually orthogonal, and positive semidefiniteness gives
+$$
+\sum_C\langle u_C,u_C\rangle
+=\langle y,y\rangle-
+\left\langle y-\sum_Cu_C,\ y-\sum_Cu_C\right\rangle
+\le 2.
+$$
+Thus the finite-component lemma bounds the total number of ordinary firings by $8r$. There are at most $r$ affine macro-firings, proving $U_r\le 9r$.
+
+Use least-index tie breaking also in ACCEL-R. The proved accelerated descent count yields
+$$
+nX+(nX+1)\sum_{r=1}^{n-1}9r
+=nX+\frac92(nX+1)n(n-1)
+\le 6n^3(X+1).
+$$
+The strategy uses only Gram matrix tests, height comparisons, and the polynomial-time macro-steps of §3. The projections and finite root sets are for the proof only.
+
+**Limitation.** For indefinite $A$, the finite-component lemma still holds, but the orthogonal remainder can have negative square, so $\langle y,y\rangle=2$ no longer supplies the projection budget. Moreover, an indefinite component of $S$ need not admit either the finite inversion count or a single affine macro-firing. I do not have a global charge for reductions on those components, so this does not establish the bound for arbitrary $A$.

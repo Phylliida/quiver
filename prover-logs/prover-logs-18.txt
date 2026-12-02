@@ -1,0 +1,84 @@
+There is a global potential that pays for some of the doubly small firings, including **every firing** of the forced reduction in §4. It gives the requested $O(n^3(X+1))$ count for the steps it pays for. I cannot bound the remaining steps.
+
+Write $c_{ik}$ for the coefficient of $\pi_k\in\Pi_\phi$ in the current root $\gamma_i$, and set
+$$
+Q=\sum_{i,k}\log_2(1+c_{ik}).
+$$
+The key point is that these coefficients are monotone even across the non-firing steps of ACCEL-R. Thus one can charge a firing to a decrease in *any one coefficient*, irrespective of how little that coefficient contributes to the height. The strategy need not compute $\Pi_\phi$ to use $Q$ in its analysis.
+
+**Coordinate monotonicity.** In ACCEL-R, no macro-step increases any $c_{ik}$, with the two outputs of a dihedral compression matched to the two input positions in either order.
+
+For a firing this follows by subtraction of a nonnegative vector; for an affine macro-firing it follows by composition. To see it for Euclidean steps, vary the functional over the open cone
+$$
+\mathcal C=\{\lambda:\lambda(\pi_k)>0\text{ for every }k\}.
+$$
+Every $\lambda\in\mathcal C$ gives exactly the same positive roots as $\phi$, so it is generic and has the same finite inversion set. For a fixed positive pair $x,y$ ordered by $h(x)<h(y)$, the ordering $\lambda(x)<\lambda(y)$ persists throughout $\mathcal C$: by the positive-pairs lemma equality is impossible, and $\mathcal C$ is connected. Also the sign of $\lambda(y-\alpha x)$ is fixed, since $y-\alpha x$ is a real root. In particular the test for dihedral compression, when $\alpha=2$, gives the same result throughout the cone.
+
+For an uncompressed step without sign flip the coordinate claim again follows by subtraction. For an uncompressed step with sign flip, (F2) gives
+$$
+\lambda(\alpha x-y)\le \tfrac12\lambda(y)
+\qquad\text{for every }\lambda\in\mathcal C.
+$$
+For a compression, the two canonical positive roots are independent of $\lambda$, and both output heights are at most both input heights throughout $\mathcal C$, by the stated dihedral compression property. In each case take a limit to the functional that is $1$ on $\pi_k$ and $0$ on the other simples. This gives the claimed inequalities in coordinate $k$.
+
+**Global count.** Initially $c_{ik}\le H_0/h_{\min}=2^X$, so $0\le Q\le n^2(X+1)$ initially, and $Q$ never increases. Suppose a macro-step takes some coefficient from $c\ge1$ to $c'\le(1-1/n)c$. Its drop in $Q$ is at least
+$$
+-\log_2\!\left(1-\frac{c-c'}{1+c}\right)
+\ \ge\ \frac{c-c'}{(1+c)\ln 2}
+\ \ge\ \frac{1}{2n\ln 2}.
+$$
+Consequently, over the **whole recursion**, at most $2n^3(X+1)$ macro-steps have such a coordinate decrease. In particular a firing of $i$ at $j$ is covered whenever $p\,c_{jk}\ge c_{ik}/n$ for some $k$ with $c_{ik}>0$. There is no condition on the inherited weight ratio $b_j/b_i$.
+
+**Why this covers the forced reduction.** In its target-simple coordinates, $v_k=v_{k-1}+a_k e_{i_k}$. The coefficient $d$ at $i_k$ in $v_{k-1}$ is $a_{k-2}+a_{k-4}+\cdots$, with an empty sum interpreted as zero. The displayed recurrence in §4 gives $a_{j+1}>2a_j$ by induction, so $d<a_k$. Since the coefficients are integers, $1+d\le a_k$. Hence the firing $v_k\mapsto v_{k-1}$ lowers $Q$ by
+$$
+\log_2\frac{1+d+a_k}{1+d}\ \ge\ 1 .
+$$
+Thus the reduction has a drop of at least $L$ in $Q$, even though its drop in $\Psi$ tends to zero.
+
+**Remaining gap.** Combining this count with the stated $\mathcal L$ count leaves firings satisfying *all three* inequalities
+$$
+p b_i<b_j/n,\qquad p h_j<h_i/n^2,\qquad
+p\,c_{jk}<c_{ik}/n\quad\text{for every }k\text{ with }c_{ik}>0.
+$$
+The block lemma does not directly bound these: it concerns reflections in target **simple** roots, whereas the subtractand here is $p\gamma_j$. In particular, monotonicity of all the $c_{ik}$ does not show that a stretch of such firings uses a PSD set of state vectors. Without a bound on these stretches and their macro-firings, the global potential count is only partial and does not prove the proposed theorem.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I get a global charge for firings that make substantial progress in **any one target-simple coordinate**, even if their height and weight charges are both small. This pays for the forced reduction in §4, but I do not get the requested bound for general reductions.
+
+Let $C_{ik}$ be the coefficient of the $k$-th root of $\Pi_\varphi$ in the state vector $\gamma_i$. Consider the potential
+$$
+Q=\sum_{i,k}\log_2(1+C_{ik}).
+$$
+Initially $Q\le n^2(X+1)$, since $C_{ik}h_{\min}\le h(\gamma_i)$. The strategy need not know $C$ to use $Q$ in its analysis.
+
+**Coordinate monotonicity.** For the moves used by ACCEL-R, including the compressions, $C$ is entrywise nonincreasing (matching the two output positions of a compression in either order). To see this, vary the height functional over the open cone $\mathcal H$ of functionals strictly positive on $\Pi_\varphi$. Every such functional has the same positive real roots, so is generic and has the same finite inversion set. An inequality $g(u)\le g(v)$ valid for all $g\in\mathcal H$ implies the coordinatewise inequality $u\le v$ in target-simple coordinates.
+
+For a positive pair $x,y$, the ordering $g(x)<g(y)$ is constant on $\mathcal H$, by connectedness and the positive-pairs lemma. The branch of the Euclidean move is constant too: when $\alpha=2$, the test compares $g(y-2x)$ with zero, and $y-2x$ is a real root. Thus:
+
+* A firing, or an ordinary Euclidean step without sign flip, subtracts a nonnegative vector.
+* In an ordinary Euclidean step with sign flip, the output $y'=\alpha x-y$ is the same for every $g\in\mathcal H$. By (F2), $g(y')\le g(y)/2$ throughout $\mathcal H$. In particular, $y'\le y/2$ coordinatewise.
+* In a dihedral compression the canonical output roots are the same throughout $\mathcal H$, since the positive system of the dihedral subgroup is unchanged. The stated height bound for compression therefore puts both outputs coordinatewise below both inputs.
+* An affine macro-firing subtracts a nonnegative sum of the vectors fired.
+
+Consequently, **over the whole run**, the number of firings $i$ at $j$ of value $p$ for which
+$$
+p C_{jk}\ \ge\ \frac{C_{ik}}{n}>0
+\qquad\text{for at least one }k
+$$
+is at most $2\ln(2)\,n^3(X+1)$. In fact $C_{ik}\ge1$, so the fractional decrease of $1+C_{ik}$ is at least $1/(2n)$. The drop of $Q$ is at least $1/(2n\ln 2)$, and no intervening macro-step raises it. This charge does not reset between episodes.
+
+In the forced example, every firing qualifies. In $v_k$, the coordinate at the fired index $i_k$ is at most $\sum_{\ell=1}^k a_\ell$, since it starts at zero and receives only a subset of those increments in the construction of $v_k$. The recurrence gives $a_{\ell+1}\ge2a_\ell$, so this sum is less than $2a_k$. The firing removes $a_k$ from that coordinate. The large invariant height contribution $16^L$, which defeats the $\Psi$ charge, does not enter the coordinate charge.
+
+**Remaining gap.** Combining this with $\mathcal L$ still leaves firings for which $b_j>npb_i$ and $pC_{jk}<C_{ik}/n$ on the entire support of $\gamma_j$. The block lemma does not bound their count: it uses the simple-reflection update of a *single coordinate*, whereas firing at a nonsimple state vector subtracts its full coordinate row. I have no bound of order $n^3(X+1)$ for those firings and the affine macro-firings together, so the global charge above is only partial.

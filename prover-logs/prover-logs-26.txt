@@ -1,0 +1,86 @@
+I would keep the **trace bound** and change what comes immediately after it. Once you have bounded $N$, the acyclic target is known. You can therefore do the geometry **in the root system of the target**, not in the unknown coordinates of the input. This suggests a different intermediate theorem:
+
+> **Finite frames modulo Coxeter shift.** Fix an upper unitriangular $U$ and a connected wild acyclic Euler matrix $V$. Among the integral matrices $L$ such that
+> $$
+> L^TVL=U
+> $$
+> and every column of $L$ is a real root for $V$, there are only finitely many orbits under $L\mapsto\Phi L$, where $\Phi=-V^{-1}V^T$. One can effectively list representatives, allowing duplicates.
+
+This is a better fit for the decision problem than “finitely many acyclic models.” It does **not** say the columns are a seed, and it does **not** choose a shift at which they ought to be a seed. Those are separate questions. Below is how I would prove it, and then how I would test an entire orbit. The second trick works independently of the first and eliminates the missing $\tau$-shift argument.
+
+## 1. Bound root frames, not acyclic models
+
+The outside result I would use is Daan Krammer’s [*The conjugacy problem for Coxeter groups*, Theorem 6.5.14](https://ems.press/content/serial-article-files/29514). Its useful content here is that for an essential element of an irreducible infinite non-affine Coxeter group, the plane of its expanding and contracting eigendirections meets the **interior of the Tits cone**. A Coxeter element is essential. This is a substantial black box, but it is a Coxeter-geometric theorem, not a mutation-acyclicity criterion.
+
+Here is the key weakening relative to your slice theorem: **you need one point of the plane in the interior of the Tits cone. You do not need every generic point to lie in a slice chamber. You do not even need the chamber you find to come from an acyclic orientation.**
+
+I would state the consequence in the following form. Write $\ell_\pm$ for left eigenvectors of $\Phi$ at $\rho^{\pm1}$. One can find an algebraic covector
+$$
+d\in\operatorname{span}(\ell_+,\ell_-)
+$$
+and a Weyl chamber such that $d$ is nonnegative on its simple roots, and the simple roots on which it vanishes span a positive definite subsystem. This is the usual finite-stabilizer characterization of the interior of the Tits cone. It is effective: enumerate Weyl words and algebraic coefficient pairs until the inequalities and positive-definiteness test hold.
+
+One citation detail worth making explicit in the paper: Krammer works in the nondegenerate root realization, so for a singular Cartan form one first quotients by its radical. Pairing with the symmetric form pulls the resulting point back to a covector on your root lattice. The radical is fixed by $\Phi$, so neither of the two nonunit eigenlines is lost. For the argument below you do **not** need the whole root enumeration to take place in that quotient.
+
+Now the finite-frames theorem has two short ingredients.
+
+**A root-height observation.** For this fixed $d$, the real roots satisfying $|d(x)|\le H$ can be effectively listed. Indeed, use the simple coordinates of the chamber just found and replace $x$ by $-x$ if necessary. All its coordinates are then nonnegative. The coordinates at which $d_i>0$ are bounded by $H/d_i$. Once those coordinates are fixed, the root equation
+$$
+(x,x)=2
+$$
+is a positive definite quadratic equation in the remaining coordinates, possibly with linear and constant terms. It gives a finite computable box by completing the square. Enumerate the box and apply the real-root test. **Allowing $d$ to lie on walls is useful:** it avoids a genericity argument altogether.
+
+**A normalization observation.** Put $c=-U^{-1}U^T$. Reject the pair $(U,V)$ if the characteristic polynomials disagree. For a genuine frame, $\Phi L=Lc$, so, on choosing left eigenvectors $\lambda_\pm$ of $c$, we have
+$$
+\ell_+L=a\lambda_+,\qquad \ell_-L=b\lambda_-.
+$$
+The product $ab$ is a known nonzero number, independent of $L$. In fact,
+$$
+ab\,\lambda_+U^{-1}\lambda_-^T=\ell_+V^{-1}\ell_-^T.
+$$
+The pairings are nonzero: the inverse Euler form is nondegenerate and invariant, so a simple eigenline pairs nontrivially with its reciprocal eigenline. Replacing $L$ by $\Phi^mL$ replaces $(a,b)$ by $(\rho^ma,\rho^{-m}b)$. Normalize so that
+$$
+1\le |a|<\rho.
+$$
+Now **both** coefficients are bounded by known constants. In particular, writing $d=A\ell_++D\ell_-$, every column $x_k=Le_k$ of the normalized frame satisfies
+$$
+|d(x_k)|
+\le |A|\rho\,|\lambda_+(e_k)|
+   +|D|\,|ab|\,|\lambda_-(e_k)|.
+$$
+Apply the root-height observation separately to each column and test $L^TVL=U$. That proves the theorem.
+
+Notice what disappeared: the input beacon, the irrational parameter, the choice of relative sign, the largest-height row, and the reconstruction of the other heights. Also **no hypothesis that $\lambda_+(e_k)\ne0$ is needed**. A zero just makes the bound smaller.
+
+## 2. Test the entire shift orbit by looking only at sign changes
+
+This is the change I would make even if you decide not to use Krammer. Your test asks for an eventual sign pattern, which creates the obligation to prove that some genuine seed realizes that pattern. Instead ask the literal question:
+
+> Given a frame $L=(x_1,\ldots,x_n)$, does $\Phi^mL$ pass Speyer–Thomas for **any** $m\in\mathbb Z$?
+
+Only the signs can change. The symmetric pairings are constant; the exchange matrix is constant; and for any fixed permutation the reflection product is conjugated by $\Phi^m$, so its equality to $\Phi$ is constant. Thus a sign pattern is enough: one can simply try every positive-first order in the Speyer–Thomas test. No $\operatorname{StOk}$ or preferred exceptional order is needed at this stage.
+
+The elementary point that makes this decidable is that **a root can change sign in one Coxeter step only in the finite inversion set of $\Phi$**. Compute
+$$
+F=\{\alpha\in\Delta^+:\Phi\alpha\in-\Delta^+\}
+$$
+from the simple-reflection word for $\Phi$. The sign of $\Phi^m x_k$ can differ from that of $\Phi^{m+1}x_k$ only if
+$$
+\Phi^m x_k\in F\cup(-F).
+$$
+So for each $k$ and each of these finitely many target roots $\beta$, solve the **single-matrix orbit problem** $\Phi^m x_k=\beta$. Kannan–Lipton’s orbit algorithm suffices: run it for $\Phi$ and $\Phi^{-1}$, and recover an exponent by enumeration when the answer is yes. For a nonperiodic column there is at most one such exponent per target. For a periodic column, detect periodicity by the same orbit test with start $\Phi x_k$ and target $x_k$, and compute its period by iteration. Consequently the sign patterns of the whole frame are effectively enumerable: cut the integer line at the finitely many changes of the nonperiodic columns and try the residues modulo the common period of the periodic ones on each interval.
+
+This argument needs **no assertion that Coxeter translation carries a seed to a seed**. In fact that is precisely why it works: most representatives of an orbit are allowed to fail. Completeness only says that the orbit containing the original seed frame will be tested, *including the signs it originally had*.
+
+## 3. What the resulting paper would look like
+
+| Part | What to prove |
+|---|---|
+| **1. Reduction to finitely many targets** | Quote Speyer–Thomas for the exceptional order, giving $L^TVL=U(B,\sigma)$. Take the trace to bound $\sum N_{ij}^2$. Keep only connected targets, since completeness starts with a connected acyclic representative. Dispatch the semidefinite case with your box argument. |
+| **2. Finite frames modulo shift** | State the Tits-cone input precisely. Prove the root-height observation and normalize $1\le |a|<\rho$. |
+| **3. Testing an orbit** | Use the finite inversion set and the matrix orbit algorithm. Apply Speyer–Thomas and the exchange-matrix formula directly. |
+| **Conclusion** | Soundness: a passing frame is a seed with the required exchange matrix. Completeness: the exceptional frame of an actual seed occurs in one of the enumerated orbits. |
+
+The asymmetry in the first and last lines is helpful: **use the exceptional order to obtain the triangular Gram matrix, but do not require the decision procedure to recover that order as the positive-first order in the seed test.** Once the roots have been enumerated, permutations are cheap.
+
+I think this is a plausible three-to-four-page proof **if the Coxeter-axis theorem and matrix orbit algorithm are acceptable dependencies**. The one place I would spend citation-checking time before rewriting is the precise formulation of the Tits-cone corollary for your weighted Cartan realization, including the radical quotient. The orbit-test replacement is lower risk and can be adopted first. Two minor corrections to carry into either version: $\det(tU+U^T)$ has constant term $1$, and the root-descent algorithm should explicitly reject when an iterate leaves the nonnegative cone, so that its termination is proved on nonroots as well.

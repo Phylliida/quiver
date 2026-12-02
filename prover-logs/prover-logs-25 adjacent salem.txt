@@ -1,0 +1,86 @@
+Use a structural rule that searches for the **common simple basis** of the run. The search can be incremental: a candidate is discarded upon a structural contradiction, and exhaustion, not elapsed time, is the stopping condition. The important point for making this work is that one need not enumerate a change of basis with unknown, possibly very small, simple heights. One first enumerates just **one row** of that change of basis. The row for a *largest* simple height works, and determines the entire simple height covector by two eigenvector evaluations.
+
+Here are explicit functions (with considerable slack). Put
+$$
+p=(10(n+1))^{10(n+1)},\qquad
+g(n)=p^{20p},\qquad f(n)=(20(n+1))^{g(n)} .
+$$
+The bound is for the program with the structural stopping rule below. The search in the rule uses exact positivity, equality, and nonnegative decomposition tests; none of the size estimates in the proof are used in it.
+
+### Coordinates and the common shadow
+
+Use the signed start basis as the reference basis, let $E$ be its Euler matrix, and let $h$ be its beacon row. Write $c_F=-F^{-1}F^\mathsf T$ for an Euler matrix $F$. A prospective simple basis will be described by $B=I-N$ as in §3 and by an integral unimodular matrix $T$ **mapping reference coordinates to simple coordinates**. With $d$ the simple height row, the equations at the start are
+$$
+ E=T^\mathsf T B T,\qquad h=dT,\qquad T\ge0,\quad d>0 .
+$$
+At any subsequent state with basis columns $V$ in reference coordinates the test of compatibility with this candidate is just $TV\ge0$ (entrywise).
+
+If the run ends obtuse there is a single candidate satisfying these conditions throughout. Indeed use its final simples from §3, ordered so their Euler form is $I-N$. In the full category, the visited roots of positive height are positive roots in these simple coordinates: a negative root has negative height since the beacon is positive on positive roots. This is the full-category obtuse shadow, not a choice of different wide subcategories at different times. A zero height can itself be rejected, since it is impossible in this shadow.
+
+We use two spectral facts about prospective $B$:
+
+* Only connected $N$ need be considered (connectivity is undirected). Indeed the simple dominant eigenvalue lies in one component; its inverse is in the same component by reciprocity there, and is simple. Both left eigenrows vanish off that component. The row $d=hT^{-1}$ is in their span, so cannot be strictly positive in the disconnected case.
+* For such an obtuse shadow the dominant eigenvalue is positive. Here one can use Dlab and Ringel, *Eigenvalues of Coxeter transformations and the Gel'fand-Kirillov dimension of the preprojective algebras*, Proposition 1: for a Coxeter transformation of an indecomposable non-Dynkin generalized Cartan matrix the spectral radius is an eigenvalue. We need just the symmetric case with Cartan matrix $B+B^\mathsf T$ and the ordered simple reflections giving $c_B$. The Dynkin case has spectral radius one (the transformation preserves a positive definite form). Thus strict dominance identifies the positive eigenvalue with $\rho$. Moreover, **both right eigenvectors have full support**. For $t>0$ set $L(t)=(tN+N^\mathsf T)/(1+t)$. At $\rho$, $1$ is an eigenvalue of $L(\rho)$ by the pencil equation. Its spectral radius cannot exceed $1$: otherwise by continuity and $L(+\infty)=N$ there would be some $t>\rho$ with spectral radius $1$, giving another eigenvalue $t$ of $c_B$. Here we used the Perron–Frobenius theorem that the spectral radius of an irreducible nonnegative matrix is an eigenvalue with a strictly positive eigenvector. Applying it at $\rho$, and using $L(1/\rho)=L(\rho)^\mathsf T$, gives the assertion at both eigenvalues.
+
+Consequently the rule may reject a negative dominant eigenvalue immediately. Below let $J=hE^{-1}h^\mathsf T>0$ (otherwise the existing rule suffices).
+
+### Structural search rule
+
+Use depth-first traversal in fixed index order, trying nonnegative multiplicities in increasing order starting at zero. The following gives the exact branching and pruning tests. A failed monotone residual test ends that multiplicity loop. Discrete index choices, such as a choice of vertex, are tried in increasing order.
+
+1. Generate the nonnegative strictly upper triangular $N$ by the trace equation
+   $$
+   b(E)=\sum_{i<j}N_{ij}(I+N+\cdots+N^{n-1})_{ij}.
+   $$
+   In a partial assignment evaluate the right side with unassigned entries zero, continuing only while the residual is nonnegative. Require equality on completion. This equation follows by taking $n-\operatorname{tr}(B^{-1}B^\mathsf T)$, and every summand is monotone. Discard disconnected candidates and those with characteristic polynomial different from that of $c_E$.
+2. Choose an index $j$ for a largest simple height. Write $\ell_+,\ell_-$ for left eigenrows of $c_B$ at $\rho,\rho^{-1}$ respectively, normalized by first nonzero entry. Generate a nonnegative integer row $q$ (the proposed row $j$ of $T$). The residual test, also made with all unassigned entries zero, is **existence of a real row** $d_*$ satisfying
+   $$
+   d_*\in\operatorname{span}(\ell_+,\ell_-),\quad
+   d_*>0,\quad (d_*)_j=\max_i(d_*)_i,\quad
+   d_* B^{-1}d_*^\mathsf T=J,\quad h-(d_*)_j q\ge0 .
+   $$
+   This is monotone in the trial multiplicity. It asks whether even the contribution of the one simple is possible. It is polynomial time: writing $d_*=t\ell_++u\ell_-$ the quadratic equation has the form $ktu=J$. Indeed $c_B$ preserves $B$, so each eigenrow has zero self-pairing for $B^{-1}$ since its eigenvalue squared differs from $1$. If $k=0$ the test fails; otherwise substitute $u=J/(kt)$ and solve univariate sign conditions of degrees at most two on the two half-lines. This can for example be done by sorting the real roots and testing points and intervening intervals, with exact quadratic-root comparisons.
+3. At a completed row use right eigenvectors $v_{F,\pm}$ of $c_F$, $F=E,B$, normalized by first nonzero entry. Discard if either $qv_{E,\pm}=0$. Compute the unique row $d$ in the left pencil satisfying
+   $$
+   d v_{B,\pm}
+      =(h v_{E,\pm})\,\frac{(v_{B,\pm})_j}{q v_{E,\pm}} .
+   $$
+   The two equations determine the two coefficients separately: left and right eigenvectors for distinct eigenvalues pair to zero and those for a simple eigenvalue pair nontrivially (otherwise its eigenvector is in the range of the shifted matrix, giving a Jordan chain). Require this $d$ to satisfy the residual test's conditions for $d_*$.
+
+   For necessity, $T c_E=c_B T$, so $Tv_{E,\pm}=a_\pm v_{B,\pm}$ with $a_\pm\ne0$. Its $j$ coordinate gives $a_\pm=qv_{E,\pm}/(v_{B,\pm})_j$, using full support. Evaluating $dT=h$ proves the displayed equations.
+4. Generate the remaining rows of $T$ by decomposing $h-d_j q$ as their nonnegative integral contributions with weights $d_i$: subtract the assigned contributions and continue while the residual is entrywise nonnegative, requiring zero at completion. Check unimodularity and $E=T^\mathsf T B T$. Each candidate passing the checks is held for as long as $TV\ge0$ at the current state. At the first failure discard it and resume traversal. There is no need to check earlier states retrospectively.
+
+Fire on exhaustion. More precisely, the search cursor is maintained from the run so far: per rule evaluation take one traversal action (try an assignment or a completed-node test, descend, or backtrack), or, at a held candidate, test the current basis as specified. On a failed residual test at an index, backtrack without trying larger values there. On returning from an accepted assignment, advance to its next multiplicity. This is just a pausable depth-first iterator, not a step counter. The choices of search order and the one-action update use no input size estimate. Exhaustion signifies that **each** possible common shadow has a failed structural test. By the common-shadow observation and the necessity proofs, the rule cannot fire on a run ending obtuse. Thus §3 gives soundness, including when other rules or ordinary termination intervene before exhaustion.
+
+The cursor is a stack of polynomial depth. Each action costs polynomial time in the dimensions and operand lengths, using exact field operations and comparisons as in the question. Eigenvectors can be computed by linear systems and the univariate test involves only polynomially many quadratics; ordering their roots requires only bounded-degree radical comparisons over the ordered coefficient field (or repeated sign tests and squaring). The matrix nonnegativity test uses the actual current basis. In particular there is no test of its size. The three multiplicity generators above use respectively a residual in a trace identity, real feasibility for a partial shadow, and a residual in an exact height decomposition. No enumeration box or numerical precision parameter is supplied to them.
+
+### Size analysis of the search
+
+Here and below estimates apply also to false candidates. Put $X=20(n+1)M$, where $M\ge1$. We show that all multiplicities tried, and all entries of compatible $TV$ while a candidate is held, are at most
+$$
+R=X^{p^{10p}} .
+$$
+We include details of the deliberately loose arithmetic estimates so the bound does not require any effective unit or logarithm theorem.
+
+Work in $\mathbb Q(\rho,s)$ of degree $D\le 2n(n+1)$. Say a scalar has budget $L$ if it is $a/m$ with $a$ an algebraic integer, $1\le m\le L$ integral, and all conjugates of $a$ at most $L$ in modulus. With a common budget $L\ge2$ for operands, one addition, subtraction, multiplication, or nonzero inversion needs at most $L^{2D+2}$ as the new budget. For inversion one can use the absolute field norm of $a$ as denominator: the norm divided by $a$ is integral with all conjugates bounded by $L^{D-1}$. The other operations follow by multiplying denominators. A new nonnegative integer bounded in ordinary absolute value by a preceding budget may itself be admitted at that budget. These conventions bound tiny nonzero quantities by budgeting their inverses, not by assuming lower bounds on real linear forms.
+
+Initially $X^p$ suffices for the input entries, $\rho,\rho^{-1},s,s^{-1}$ and small index constants through $2n(n+1)+2$. Indeed $\det(tE+E^\mathsf T)$ is monic with constant $1$ and coefficients of modulus at most $n!(2M)^n$, by the determinant expansion. Its roots have modulus at most one plus this coefficient bound by the geometric-series bound for a monic polynomial, and reciprocity gives the same for inverses. Also $s^{2(n+1)}=2$, so a denominator of $2$ suffices for $s^{-1}$. Sign changes of coordinates do not affect the bounds.
+
+The following is a budget chain, in order; multiplicity loops do **not** occur as repeated arithmetic operations in the chain.
+
+* Compute the start spectral rows, $h$, $H=\max h_i$, $J$, $1/J$ and $b(E)$. For every accepted partial $N$, the trace expression includes the square of each assigned entry with nonnegative other terms. Thus each entry tried is at most $1+|b(E)|$ if $b(E)\ge0$; negative $b(E)$ gives immediate failure. Admit the entries of $N$ as integers at this stage.
+* For a completed $N$ compute $B^{-1}$ and $P_*=\max_{il}(B^{-1})_{il}\ge1$. For **any** feasible residual in step 2,
+  $$
+  J\le n^2 P_* (d_*)_j^2,\qquad
+  q_i(d_*)_j\le H .
+  $$
+  Thus even counting the first failed increment, row multiplicities tried are at most $2+(1+H)n^2(1+P_*)(1+1/J)$. Admit the completed row entries using this estimate. It is only a complexity estimate; the search does not compute it.
+* Compute the eigenvectors for step 3 and the row $d$ by the two scalar equations there (divide the right sides by $\ell_\pm v_{B,\pm}$ to get its coefficients). For the positive rows that survive, compute budgets for $1/d_i$. Every entry tried in the last decomposition is bounded by $1+H\max_i(1/d_i)$. For a held candidate and a compatible state, $dTV=hV$ has every entry at most $H$ by particle monotonicity. Since $TV$ is then nonnegative integral, **its entries also** are bounded by $H\max_i(1/d_i)$.
+
+For clarity, fewer than $10p$ successive budget updates $L\mapsto L^{2D+2}$ suffice in this entire chain. One explicit accounting is to use determinants by permutation expansion and ratios of minors for linear systems or normalized eigenvectors (select any nonsingular determining minor). Each determinant through size $n+1$ uses at most $2(n+2)(n+1)!$ scalar operations. For the whole chain fewer than $100(n+1)^4$ such determinants suffice: inverses need at most $n^2+1$ each, and each normalized null row or column uses at most $n+1$ selected minors by cofactors of independent equations. Minor selection costs no budget levels for the selected values. Apart from determinants, fewer than $1000(n+1)^5$ operations suffice by direct matrix products, dot products, the displayed scalar formulas, and the start beacon formula (using the signed reference coordinates for both start rows). These counts, including the scalar upper estimates used to admit the trial integers, total less than $10p-1$ for $n\ge2$; smaller ranks have no asserted input. Since $2D+2<p$, the chain from $X^p$ lies within $R$ (using the stated count of less than $10p-1$ updates). Sorting or testing real roots in the feasibility test is irrelevant to this chain: no such root is used as a recovered row entry or fed into a subsequent budget. In particular there is no conjugate estimate for any unknown automorphism.
+
+### Iteration count
+
+There are at most $3n^2+3$ assignment levels (including the vertex choice), each with at most $R+2$ trials per prefix. Including node tests and backtracking, at most $(R+3)^{4n^2+8}$ traversal actions or candidate arrivals are needed, exclusive of holding times. This follows by summing the prefix counts, allowing separate actions for testing, descending, advancing and returning at each edge. For a single held candidate the compatible states have at most $(1+R)^{n^2}$ possible matrices $TV$. They are all distinct, since $T$ is invertible and total height strictly decreases. Thus even an incorrectly proposed candidate can delay the traversal by at most $(1+R)^{n^2}+1$ evaluations. These estimates also bound any prefix interrupted by ordinary termination.
+
+The resulting product is less than $X^{p^{20p}}=f(n)M^{g(n)}$. The mechanism giving finiteness here is the recovery of the whole putative simple covector from a largest-height simple's multiplicity row. It uses the two visible eigenvalues but imposes no restriction on the other places of their number field, nor on the signature or the remaining characteristic factors.

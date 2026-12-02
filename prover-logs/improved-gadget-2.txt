@@ -1,0 +1,360 @@
+## **1. What this would mean for quiver mutation theory**
+
+The original question was whether a four-vertex correction gadget could be replaced by a smaller one. The research has turned into something much broader: **how small can a mathematical system be while still having an undecidable reachability problem?**
+
+Tang's November 2026 manuscript establishes undecidability of quiver mutation equivalence, even with one fixed source quiver and all entries even. Our proposed improvements are quantitative refinements of that result, rather than a new proof of undecidability in itself.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://hexagonmath.org\&sz=32)
+
+Hexagon Math
+
+
+
+If our complete modified reduction survives independent verification, it establishes the existence of a fixed quiver \\(Q\_\*\\) on at most 122 vertices such that the problem
+
+\\[ \text{Given }Q,\qquad Q\_\*\sim\_\mu Q\\;? \\]
+
+is undecidable.
+
+Several consequences follow.
+
+- **A fixed number of vertices does not make mutation equivalence decidable.** The unbounded information is carried by the integer arrow multiplicities.
+- **There is no universally terminating classification algorithm** for determining membership in every mutation class at that order.
+- **There is no computable upper bound on the length of a shortest successful mutation sequence**, even as a function of the input's encoded size.
+- **Undecidability does not require complicated auxiliary gadgets.** The proposed architecture obtains it from an interaction between a reflection representation, a skew-symmetric principal block and two data vertices.
+
+The third consequence is particularly striking.
+
+Suppose a computable function \\(T(s)\\) bounded the shortest mutation word whenever a target of encoded size \\(s\\) was reachable. We could enumerate every word of length at most \\(T(s)\\), test their endpoints, and decide equivalence.
+
+That contradicts undecidability.
+
+So mutation distances in this fixed mutation class would eventually exceed every computable uniform bound.
+
+This is much stronger than merely saying that some mutation sequences are exponentially long or computationally expensive.
+
+## **2. We can start bounding the exact undecidability threshold**
+
+Define
+
+\\[ n\_\*=\min\\{n:\text{all-even quiver mutation equivalence} \text{ is undecidable at order }n\\}. \\]
+
+Our original three-vertex height argument has an additional application here.
+
+For an all-even three-vertex quiver, let
+
+\\[ H(B)=\sum\_{i\<j}|B\_{ij}|. \\]
+
+Whenever a state has a strictly height-decreasing mutation, it has exactly one such mutation and no height-preserving mutation.
+
+Consequently, a shortest mutation path between two three-vertex quivers cannot rise above the heights of both endpoints. Otherwise, at a maximum-height state, its next move would have to undo its preceding move.
+
+It therefore suffices to search the finite space satisfying
+
+\\[ H(B)\le\max\\{H(B\_{\mathrm{source}}), H(B\_{\mathrm{target}})\\}. \\]
+
+This gives a terminating decision procedure for all-even quivers with at most three vertices.
+
+Combining that lower bound with our proposed construction gives the following research interval:
+
+### **All-even undecidability threshold**
+
+Decidable
+
+Open interval
+
+# \\(4\le n\_\*\le122\\)
+
+The upper bound is conditional on verification of our full modified reduction.
+
+Interestingly, there has also been recent progress from the lower-bound direction. An October 2026 paper by Armstrong-Williams, Hirst, Jackson and Lee proves decidability of four-vertex mutation equivalence whenever at least one of the quivers is mutation-acyclic. That does not settle the unrestricted four-vertex problem.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+Finding the exact threshold could become a substantial research program in its own right.
+
+## **3. A further consequence: standard matrix invariants cannot solve the problem**
+
+There is another consequence of the two-row architecture that is worth developing.
+
+Our endpoint matrices have the form
+
+\\[ B(w)= \begin{pmatrix} P&-Q(w)^{\mathsf T}\\\ Q(w)&0 \end{pmatrix}. \\]
+
+Before the fixed prime scaling of the data rows, we have
+
+\\[ Q(w)=w^{\mathsf T}Q(I). \\]
+
+Since \\(w\in SL_2(\mathbb Z)\\), this is an integral unimodular change of the two data rows.
+
+With prime scaling, we can recover the same property by replacing \\(w\\) with a suitable fixed power \\(w^k\\). Choose \\(k\\) so that \\(w^k\equiv I\\) modulo the product of the two scaling primes.
+
+This does not weaken the word-problem reduction: when \\(u\ne1\\), the commutator \\([x,u]\\) has infinite order in the quotient containing \\(G\*\mathbb Z\\), so no positive power becomes trivial.
+
+Writing \\(D_p\\) for the diagonal prime-scaling matrix, we obtain
+
+\\[ T=D_p(w^k)^{\mathsf T}D_p^{-1} \in SL_2(\mathbb Z) \\]
+
+and therefore
+
+\\[ B(w^k)= \begin{pmatrix}I&0\\\0&T\end{pmatrix} B(I) \begin{pmatrix}I&0\\\0&T^{\mathsf T}\end{pmatrix}. \\]
+
+Thus **all targets can be made integrally congruent to the source**, regardless of whether they are mutation equivalent.
+
+In particular, they all have the same rank, Smith normal form, determinant and integral alternating-form invariants.
+
+This is important because mutation itself is an integral congruence operation. The construction demonstrates just how much stricter mutation equivalence can be than ordinary integral matrix congruence.
+
+Subject to the full reduction, undecidability survives even when these substantial algebraic invariants agree.
+
+## **4. The most promising remaining targets**
+
+I would divide the remaining work into two categories: reducing the number of vertices further, and extracting stronger mathematical results from the construction we already have.
+
+| Research target                                           | Potential payoff                         |
+| --------------------------------------------------------- | ---------------------------------------- |
+| Reduce three reflection normals per relator to two        | 86 vertices                              |
+| Reduce three normals per relator to one                   | 50 vertices                              |
+| Eliminate signed-reflection doubling                      | 62 vertices                              |
+| Eliminate doubling and use two normals per relator        | 44 vertices                              |
+| Eliminate doubling and use one normal per relator         | 26 vertices                              |
+| Replace two data rows with one                            | 121 vertices                             |
+| Prove decidability at orders four or five                 | Improve the lower bound                  |
+| Explicitly construct and formally verify the fixed source | Establish a rigorous numerical benchmark |
+
+The numerical targets use the nine-relator group from Kegel, Li and Ren's September 2026 preprint.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+&#x20;They assume the corresponding architectural improvements can be achieved; none of the smaller numbers in this table is an established undecidability bound.
+
+
+
+### **Explore possible future constructions**
+
+Number of group relators
+
+6912
+
+Reflection normals per relator
+
+123
+
+Active vertices per normal
+
+234
+
+Data vertices
+
+124
+
+Reflection normals
+
+# **30**
+
+Total quiver order
+
+# **122**
+
+Computational: 120
+
+Data: 2
+
+Current proposed construction, pending independent verification.
+
+The biggest potential savings now come from **reducing the reflection list**, not from reducing the number of data vertices.
+
+## **5. A new step toward the single-data-vertex construction**
+
+I can strengthen our previous single-vector result using a carefully selected rank-one matrix.
+
+Choose
+
+\\[ X= \begin{pmatrix} 4&2\\\ 2&1 \end{pmatrix} = \begin{pmatrix}2\\\1\end{pmatrix} \begin{pmatrix}2&1\end{pmatrix}. \\]
+
+Unlike the identity matrix, this choice allows us to recover both free-group factors from its image under the compressed reflection group.
+
+### **Lemma: A trivial projective stabilizer**
+
+Recall the free group
+
+\\[ F=\langle U,V\rangle,\qquad U=\begin{pmatrix}1&4\\\0&1\end{pmatrix}, \quad V=\begin{pmatrix}1&0\\\4&1\end{pmatrix}. \\]
+
+Introduce
+
+\\[ A=\begin{pmatrix}1&2\\\0&1\end{pmatrix}, \qquad B=\begin{pmatrix}1&0\\\2&1\end{pmatrix}. \\]
+
+Then \\(U=A^2\\), \\(V=B^2\\), and the usual ping-pong argument shows that \\(A,B\\) freely generate a group.
+
+In its projective action, the stabilizer of \\(0\\) is precisely \\(\langle B\rangle\\). Indeed, a reduced word containing an \\(A\\)-syllable cannot fix \\(0\\), by alternating between the regions \\(|z|<1\\) and \\(|z|>1\\).
+
+Since \\(A(0)=2\\), the stabilizer of \\(2\\) is
+
+\\[ A\langle B\rangle A^{-1}. \\]
+
+But
+
+\\[ \langle A^2,B^2\rangle \cap A\langle B\rangle A^{-1} =\\{1\\}. \\]
+
+This follows directly from uniqueness of reduced free-group words: every nonidentity element of the latter subgroup has odd \\(A\\)-exponents.
+
+Therefore the vector direction \\((2,1)^{\mathsf T}\\) has trivial stabilizer in \\(F\\).
+
+### **Applying this to the orbit problem**
+
+Suppose
+
+\\[ aXb^{-1}=wX. \\]
+
+Because \\(X\\) has rank one, equality of the row spaces implies that \\(b^{-1}\\) preserves the row direction \\((2,1)\\).
+
+The preceding lemma applies to rows as well, since transposition preserves \\(F\\).
+
+Consequently,
+
+\\[ b=I,\qquad a=w. \\]
+
+The adjugate-type transformations are excluded modulo four, because
+
+\\[ -\operatorname{adj}(X) =X-5I\not\equiv X\pmod4, \\]
+
+whereas every element of \\(F\\) is congruent to the identity modulo four.
+
+We therefore obtain the exact orbit criterion
+
+\\[ \boxed{ X\sim\_{K_0}wX \iff (w,I)\in M \iff u=1\text{ in }G. } \\]
+
+This works for our compressed two-generator group construction, not merely Tang's original larger free group.
+
+**The one-row problem is now purely a rigidity problem.** We need to show that arbitrary words in the larger group \\(W\\) cannot produce spurious reachability between these particular rank-one vectors.
+
+The previous maximal-isotropic-plane argument proves this for two vectors. Extending it to this single vector remains open.
+
+## **6. A warning about overlapping gadgets**
+
+Previously, I suggested that reflection gadgets might share computational vertices. There is a useful obstruction to the simplest version of that idea.
+
+**Overlapping-pair obstruction.** Suppose each reflection is implemented by mutating two vertices with nonzero opposite principal columns, followed by exchanging their labels. Suppose also that every such move acts linearly and nontrivially on a common invariant frozen-row subspace.
+
+Then distinct reflection pairs cannot overlap.
+
+### **Proof**
+
+Let \\((a,b)\\) be one opposite-column pair. Choose an external vertex \\(j\\) with
+
+\\[ P\_{aj}=e,\qquad P\_{bj}=-e,\qquad e>0. \\]
+
+The correction to its frozen coordinate after the pair move is
+
+\\[ \Delta q_j =e\big([q_a]\_+-[-q_b]\_+\big). \\]
+
+For this correction to be linear on the encoded subspace, it must be an odd function of the row \\(q\\).
+
+But
+
+\\[ \Delta q_j(q)+\Delta q_j(-q) =e(|q_a|-|q_b|). \\]
+
+Therefore linearity requires
+
+\\[ |q_a|=|q_b| \\]
+
+identically on that subspace. As these are linear coordinates, either \\(q_a=q_b\\) identically or \\(q_a=-q_b\\) identically.
+
+In the latter case, the normalized pair move acts as the identity. Thus a nontrivial reflection requires
+
+\\[ q_a=q_b. \\]
+
+Now suppose a second reflection pair is \\((a,c)\\). The same argument requires
+
+\\[ q_a=q_c. \\]
+
+Initially, therefore,
+
+\\[ q_a=q_b=q_c. \\]
+
+But mutating \\((a,b)\\) negates its two coordinates and leaves \\(q_c\\) unchanged, because all three vertices are mutually nonadjacent.
+
+The equality \\(q_a=q_c\\) cannot be preserved unless those coordinates vanish identically, making the reflection trivial. This is a contradiction. \\(\square\\)
+
+Sharing a vertex breaks the common linear encoding.
+
+This doesn't rule out overlapping gadgets using longer words, different principal structures or nonlinear encodings. But it tells us not to spend time searching for a solution within this particular restricted architecture.
+
+## **7. Broader mathematical implications**
+
+Beyond the numerical bound, I see several interesting connections.
+
+| Area                       | Implication or research opportunity                                          |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| Cluster algebras           | Limits on algorithmically classifying exchange matrices                      |
+| Computational group theory | Translation of subgroup membership into mutation reachability                |
+| Discrete dynamical systems | Fixed-dimensional, reversible integer dynamics with undecidable reachability |
+| Reflection geometry        | Rigidity of partial frames in indefinite quadratic spaces                    |
+| Mathematical logic         | Mutation distances with no computable uniform upper bound                    |
+| Matrix theory              | Undecidable reachability within a single integral congruence class           |
+| Formal verification        | Machine-checkable undecidability proofs for unusually small systems          |
+
+Another consequence worth investigating is the size of intermediate arrow multiplicities. If there were a computable bound on the largest multiplicity ever needed along some successful path, we could search a finite state space and decide equivalence.
+
+Thus, for the undecidable fixed-source construction, even the necessary intermediate arrow magnitudes admit no computable uniform bound in terms of endpoint size.
+
+This means both the **length and the numerical complexity** of mutation computations can be uncontrollable algorithmically.
+
+## **8. Where I would concentrate our efforts**
+
+**1. Compress the reflection list**
+
+Highest potential numerical payoff
+
+Currently, each group relator consumes three reflection normals. Finding a different group encoding requiring only one or two could remove dozens of vertices.
+
+## **50–86**
+
+**2. Develop a new mutation simulation**
+
+Highest architectural payoff
+
+Replace the two successive doublings with a different representation that can implement signed reflections directly.
+
+## **62**
+
+**3. Solve single-vector rigidity**
+
+Most clearly defined remaining lemma
+
+Investigate stabilizers of individual isotropic vectors in the larger free-product reflection group.
+
+## **121**
+
+**4. Audit and formalize the construction**
+
+Highest priority for mathematical reliability
+
+Consolidate the accumulated lemmas, verify the group embedding and endpoint soundness, construct the exact matrix and ultimately formalize the reduction in Lean.
+
+## **122**
+
+I would especially like to investigate whether we can build an undecidable group directly from the special relators
+
+\\[ \theta(g)g=1. \\]
+
+If we can do that efficiently, we could avoid the three-relations-per-relator centralization mechanism entirely.
+
+The resulting research question is much more ambitious than our initial gadget problem:
+
+> **What is the smallest fixed skew-symmetric integer matrix whose mutation class has undecidable membership?**
+
+We have a proposed upper bound, an elementary lower bound, several exact algebraic obstructions, and multiple concrete routes for narrowing the gap. The full upper-bound proof still needs independent verification, and the novelty of the individual improvements has not been established through a comprehensive literature review.
+
+Getting below 50 vertices would be an interesting next milestone. Getting anywhere near the lower bound would likely require a fundamentally different construction.
+
+
+
+
+

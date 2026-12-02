@@ -1,0 +1,159 @@
+I get a structural stopping rule for **returns of a subsystem**. It does not require a return of the full state, or even that first-found would replay the segment between the two returns. It works with $V\ne 0$. I do not get a proof that every infinite run has such a return.
+
+### A subsystem-return rule
+
+Fix a set $S$ of particle labels. Use a fixed label order on $S$, independent of the order of the particles in the state. Write $B=(b_1,\ldots,b_k)$ for their vectors, $H_B=(A(b_i,b_j))_{ij}$, and $h_B=(\psi(b_i))_i$.
+
+Start a new history for $S$ whenever a particle in $S$ is moved using a pivot outside $S$. The state **after** this move is eligible to be the first state of the new history. No reset is needed when a particle outside $S$ moves using a pivot in $S$.
+
+**Rule.** Within one history, fire if there are an earlier tuple $B$ and a current tuple $B'$ such that
+$$
+H_{B'}=H_B,\qquad h_{B'}=q h_B,\qquad 0<q<1.
+$$
+For polynomial cost one can monitor, for example, all pairs, all triples, and the full particle set. The rule is also sound for any other selected sets; it does not call for enumerating the power set.
+
+**Soundness.** Suppose the run would end obtuse, and use the obtuse-shadow principle in the question. One consequence needed here is local finiteness: in the ambient real-root system, there are only finitely many roots $r$ with $0<\psi(r)\le H$ for any fixed $H$. Indeed, in the final simple basis $\delta_j$, a real root has coefficients either all nonnegative integers or all nonpositive integers. Since $\psi(\delta_j)>0$, a positive-height root has nonnegative coefficients, each at most $H/\psi(\delta_j)$. This is just a finiteness argument; the rule neither computes nor tests a height bound.
+
+Between the two tuples the $S$-lattice is unchanged. The automorphism $T$ of this lattice sending $b_i$ to $b'_i$ preserves $A$ by Gram equality, even if the restriction of $A$ is degenerate. Let
+$$
+W_B=\langle s_{b_1},\ldots,s_{b_k}\rangle,\qquad
+\Phi_B=\{\,\pm w b_i:w\in W_B,\ 1\le i\le k\,\},
+$$
+with the reflections acting on the $S$-lattice. Every internal move replaces a root by a signed reflection in another root. Consequently $b'_i\in\Phi_B$ and $s_{b'_i}\in W_B$ for every $i$. Since $Ts_{b_i}T^{-1}=s_{b'_i}$, this implies $T\Phi_B\subseteq\Phi_B$. All elements of $\Phi_B$ are ambient real roots under the obtuse-shadow hypothesis.
+
+Now $\psi T=q\psi$ on this span, by equality on its basis. Thus $T^m b_1$, for $m\ge 0$, are real roots with distinct positive heights $q^m\psi(b_1)\le\psi(b_1)$. This contradicts local finiteness. In particular, there is **no** need to establish that the intervening moves remain admissible on replay: it is the roots, not the deterministic itinerary, that the proof iterates.
+
+**Cost.** Store the exact key
+$$
+\big(H_B,\ h_B/h_{B,1}\big)
+$$
+and the first height $h_{B,1}$ seen at that key in the current history. Particle heights are non-increasing, so storing the first suffices. A reset can increment a history identifier rather than deleting the dictionary. For all triples, pairs and the full set there are $O(n^3)$ keys to process per step, with $O(\log(t+2))$ dictionary comparisons per key at step $t$ using a balanced tree for each set. Key sizes and comparison costs are polynomial in $n$ and the bit lengths of the state data being compared: the normalized heights can be computed in $\mathbb Q(\rho,s^2)$ by canceling the common $1/s$, and that field has degree at most $n(n+1)$. This version uses memory growing with the history.
+
+**Coverage.** This closes every regime in which a monitored subsystem, after its last external-pivot update, repeats its **labelled Gram and projective height row** with a strict drop. This includes periodic projective returns inside a larger, nonperiodic run. Periodicity of just the Gram, even with all the heights tending to zero, is **not** the hypothesis proved sufficient here.
+
+### A restriction on the high-degree tangent obstruction
+
+There is also a degree simplification for the $V=0$ tangent case in §6. In fact, for **every even $n$**, not just for $[\mathbb Q(\rho):\mathbb Q]\le 5$, exact tangency on a rational nondegenerate $(2,1)$ span $M$ implies tangency of the **whole pencil** there.
+
+To see this, set $a=s^2$, $K=\mathbb Q(\rho)$, and $d=[K:\mathbb Q]\le n$. If $[K(a):K]=j\in\{1,2\}$, the tower law gives $n+1\mid jd$. Since $n+1$ is odd, either value of $j$ implies $n+1\mid d$, impossible. Thus $a$ cannot annul any nonzero polynomial of degree at most two over $K$.
+
+In a rational basis of $M$, let $u,v$ be the restrictions of $\lambda_+,\lambda_-$, and let $F$ be the inverse $A$-Gram. Tangency says
+$$
+(au+v)F(au+v)^{\mathsf T}=0.
+$$
+All three coefficients vanish. Thus the span of $u,v$ is totally isotropic for the dual form. Its dimension is at most one: for a real form of signature $(2,1)$ the projection of a totally isotropic subspace onto the one negative coordinate is injective. This proves the pencil claim. It applies throughout the stated $V=0$ regime since that regime has even $n$.
+
+The limitation is important: **real proportionality of two $K$-valued rows on a rational triple does not imply a nonzero rational kernel vector**. Even a single row can have three $\mathbb Q$-linearly independent entries. So the argument excludes isolated-parameter tangency in this regime but does not exclude a pencil identically tangent on $M$, nor does it turn tangency alone into a sound NO rule.
+
+### Completeness status
+
+The missing implication is from infinite descent to a finite structural witness. In particular, I cannot force a projective return or a Pair, TS, or ICC witness for an indefinite $Z$-lattice with at least two positive directions and unbounded Gram. Even for bounded subsystem Gram, I cannot force recurrence of the normalized height row. In the blind case, intersection with $V$ supplies neither that recurrence nor an iteratable root map $T$; the reset condition in the proof cannot just be omitted. I also have no exclusion of a rule-silent $Z=\varnothing$ run for general $V\ne0$. Thus these arguments give additional polynomial-per-step certificates and narrow one arithmetic case, but not the requested all-input completeness theorem.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I can rule out two regimes without an entry cap: **nondegenerate tangency at any degree when $V=0$**, and **bounded full Gram on an infinite run, even when $V\ne0$**. The first uses a trace identity: the mixed coefficient of the tangency equation cannot vanish along with all its Galois conjugates. The second uses only the two simple beacon eigenvalues and strict descent. Neither result rules out unbounded-Gram blind blocks, and I do not get full completeness.
+
+I also get a polynomial-time structural stopping rule for a repeatable itinerary. It is important to distinguish a repeat of the **full** Gram, to which the rule applies, from a repeat of a block Gram.
+
+### 1. No nondegenerate tangent restriction when $V=0$
+
+Let $M$ be **any nonzero rational subspace** on which $A$ is nondegenerate. Write $B$ for a matrix whose columns are a rational basis of $M$, and put $H=B^\top A B$. I claim that, at the specified beacon, if $V=0$ then
+$$
+(\psi B)H^{-1}(\psi B)^\top\ne0.
+$$
+In particular there is no degree-six-or-higher exception for a tangent $(2,1)$ triple.
+
+**Proof.** Put $d=[K:\mathbb Q]$. By the stated characterization of $V=0$, the characteristic polynomial is either $f$, or $ff^*$ with the two factors distinct. Thus $d=n$ or $2d=n$. In either case $\gcd(d,n+1)=1$. For $u=s^2$, the tower law gives
+$$
+[K(u):K]=n+1:
+$$
+indeed $n+1$ divides $d[K(u):K]$ and $[K(u):K]\le n+1$.
+
+Put $l_\pm=\lambda_\pm B$. Tangency would imply, after multiplication by $s^2$,
+$$
+u^2 l_+H^{-1}l_+^\top
++2u l_+H^{-1}l_-^\top
++l_-H^{-1}l_-^\top=0 .
+$$
+For $n\ge2$ this forces all three coefficients over $K$ to vanish. The essential one is
+$$
+l_+H^{-1}l_-^\top=0. \tag{1}
+$$
+
+Here $c$ has simple spectrum, and $A=U(1-c)$ is nonsingular: neither irreducible factor can have the root $1$ under the distinct dominant/reciprocal eigenvalue hypotheses. Work in a splitting field and take one left eigenrow $\lambda_i$ for each eigenvalue $r_i$. Write $i^*$ for the index of $r_i^{-1}$. Every ordered reciprocal pair is a Galois conjugate of the beacon pair **up to interchange and nonzero row scalings**. Indeed, in the irreducible case one can send $\rho$ to any $r_i$, and this forces the image of $\rho^{-1}$. In the two-factor case this covers the roots of $f$ as first members and the interchange covers the roots of $f^*$. Since $B,H$ are rational and $H^{-1}$ is symmetric, (1) implies
+$$
+(\lambda_i B)H^{-1}(\lambda_{i^*}B)^\top=0
+\qquad\text{for every }i. \tag{2}
+$$
+
+Now expand $A$ in the tensor basis $\lambda_i^\top\lambda_j$. The invariance $c^\top A c=A$ kills all coefficients for which $r_i r_j\ne1$. Consequently
+$$
+H=B^\top A B
+=\sum_i b_i(\lambda_i B)^\top(\lambda_{i^*}B)
+$$
+for some scalars $b_i$. Multiply by $H^{-1}$ and take the trace. Each summand has zero trace by (2), whereas the left hand side has trace $\dim M>0$. This is the contradiction.
+
+This is an **exclusion**, not a new stopping test: its per-step cost is zero. Together with the stated transversal result, it removes the nondegenerate $(2,1)$ triple gap for $V=0$. The argument does not extend just by allowing $V\ne0$: the beacon's conjugates can then miss summands of $A$, so the trace contradiction disappears.
+
+### 2. Bounded full Gram is impossible on any infinite run
+
+Use column bases $B_t$, so $G_t=B_t^\top U B_t$. For each full Gram $G$ visited, fix one representative basis $B_G$. Whenever $G_t=G$, the map $P_t=B_tB_G^{-1}$ preserves $U$ and commutes with $c$. Hence
+$$
+\lambda_+P_t=a_t\lambda_+,\qquad
+\lambda_-P_t=a_t^{-1}\lambda_- ,
+\qquad a_t\in\mathbb R^\times.
+$$
+For the reciprocal scaling, one can use $U$ rather than $A$, so degeneracy of $A$ is harmless. In detail, the nonsingular pairing on rows with matrix $U^{-1}$ is preserved by right action of both $P_t$ and $c$. It pairs the simple $\rho$-eigenline nontrivially with the $\rho^{-1}$-eigenline: all other generalized eigenspaces are orthogonal to it by invariance, and the pairing is nonsingular. Preservation by $P_t$ therefore forces the product of the scalings to be one.
+
+Suppose there are finitely many full Grams. For a fixed $G$, the height rows have the form
+$$
+h_t=s a_t\lambda_+B_G+s^{-1}a_t^{-1}\lambda_-B_G.
+$$
+The two fixed rows are independent. Since $h_t$ is bounded, both $a_t$ and $a_t^{-1}$ are bounded. The total height on this Gram is of the form $F_G(a)=b_Ga+d_G/a$. Its two coefficients cannot both vanish because the total height at the representative is positive. As total height converges to a limit $L$, the accumulation points of $a_t$ on this Gram thus belong to a set of at most two points, the nonzero roots of $b_Ga^2-La+d_G=0$.
+
+To see why convergence toward these finite sets cannot itself give an infinite descent, use the coordinate $y_t=\log|a_t|$, and include $\operatorname{sign}(a_t)$ in the discrete state along with $G_t$. Every transition acts on $y$ by a **translation from a finite list**. Indeed, if the basis move is $B_{t+1}=B_t E$, then
+$$
+P_{t+1}=P_t (B_G E B_{G'}^{-1}).
+$$
+There are finitely many choices of $G,G',E$ under the bounded-Gram assumption, including the sign of the moved row.
+
+For each recurrent discrete state the accumulation set of $y$ is finite. Late in the run, assign $y_t$ its nearest accumulation point $q_t$ in that state; then $y_t-q_t\to0$. If the transition translates by $k_t$, the quantity $q_{t+1}-q_t-k_t$ belongs to a finite set and tends to zero. It is therefore eventually zero. Thus $y_t-q_t$ is eventually constant, hence zero. Only finitely many height rows then occur, contrary to strictly decreasing total height.
+
+This proof makes no assumption on $Z$ or $V$. It does **not** show that a bounded Gram on $M$ gives a bounded full Gram: the pairings with particles outside $M$ matter.
+
+### 3. A sound full-itinerary replay rule
+
+Here is a rule independent of the obtuse-shadow principle. At a repeat $G_j=G_t$ with $j<t$, set $P=B_tB_j^{-1}$ and compute the scalar $a$ with $\lambda_+P=a\lambda_+$. Require $a>0$. Take the signed linear guards in the recorded itinerary from $j$ through $t-1$, including rejected comparisons and sign choices. Use the guards on the actual branch, oriented as positive, negative, or zero. This is possible because with positive pivot height and $\alpha>0$ the strict admissibility guard is just $2h_{\rm moved}-\alpha h_{\rm pivot}>0$; the sign of the reflected height is another linear guard. Gram-only decisions need no height guards.
+
+For every such guard on an ambient integer vector $w$, put
+$$
+b=s\lambda_+(w),\qquad d=s^{-1}\lambda_-(w).
+$$
+**Fire** if for every guard, $ba^{2k}+d$ has its recorded sign for all integers $k\ge0$. The following is an exact finite test:
+
+* If $a=1$, the sign is constant.
+* If $a>1$, a strictly positive guard needs $b\ge0$ in addition to its recorded initial positivity.
+* If $0<a<1$, a strictly positive guard needs $d\ge0$ in addition to its recorded initial positivity.
+* Negate the coefficients for a strictly negative guard. For a zero guard with $a\ne1$, require $b=d=0$.
+
+**Soundness.** On replay number $k$ the proposed bases are the old ones acted on by $P^k$. Their Grams are unchanged, and their guard values are $a^{-k}(ba^{2k}+d)$. The test therefore proves by induction through the first-found scan that the proposed segment is taken every time. No halt is possible. One returns NO by the given fact that YES runs halt. This argument does not infer periodicity merely from a Gram collision.
+
+**Cost and scope.** One can test just the most recent occurrence of the same Gram. With segment length $m$, this uses $O(mn^2)$ scalar guard checks plus polynomial matrix work, polynomial in the stored history and exact input bit lengths. The signs can be tested in $K(s)$, of degree at most $2n(n+1)$, using real algebraic arithmetic. The rule certifies exactly the proposed positive-scaling replays passing its guards. Section 2 in fact shows that a truly infinite repetition of a fixed **full** Gram itinerary is impossible here, so this rule is not a route to completeness at the actual beacon. Applying it to a block alone while dropping the other first-found guards would not have the stated soundness proof.
+
+**Remaining obstruction.** Even after the trace exclusion, I have no argument forcing a finite witness on a higher-rank indefinite $Z$-span with unbounded Gram and silent Pair, TS and ICC. For $V\ne0$, I also cannot exclude tangency supported on the beacon-visible part of a blind block, or force a witness from the unbounded *external* pairings of a bounded-Gram block. The finite-full-Gram argument does not turn unboundedness into a structural stopping condition. Thus these results narrow the unresolved cases but do not supply the requested detector for every input.
+
+
+
+

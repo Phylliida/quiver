@@ -1,0 +1,146 @@
+**Target A is undecidable.** In fact, the fixed input pair can have all its budgets strict. The reduction uses coefficient vertices that must not mutate in a successful word. To enforce this with a *positive* vector, we put each coefficient vertex on a heavy oriented triangle with two private vertices. The kernel equations at the private vertices will exclude all three vertices from the reverse of a normalized word.
+
+### The row problem used in the reduction
+
+Use sites \(I=\{i+,i-:1\le i\le m\}\), and write \(\bar s\) for the other site in the same block \(\{i+,i-\}\). We use the following simultaneous row-orbit result of Q. Tang, from the reflection and row constructions in [*Undecidability of Quiver Mutation Equivalence*, §§2–3](https://hexagonmath.org/2611.00158v2). A proof of the precise version used here is included below.
+
+**Row lemma.** There is a fixed \(m\ge 2\) and a fixed symmetric integral matrix \(D\) on \(I\), with
+\[
+ D_{ss}=2,\qquad D_{s,\bar s}=0,\qquad D_{\bar s,\bar t}=D_{st},
+\]
+whose entries between different blocks are even and at most \(-2\). Define the site reflections on rows by
+\[
+ (\sigma_s y)_s=-y_s,\qquad
+ (\sigma_s y)_t=y_t-D_{st}y_s\quad(t\ne s).
+ \tag{1}
+\]
+There are four fixed integral rows \(d^a\) and computably specified target rows \(\widehat d^a(u)\), \(1\le a\le 4\), for which it is undecidable whether a common word of site reflections carries each \(d^a\) to \(\widehat d^a(u)\). All these rows satisfy \(y_{\bar s}=-y_s\). Moreover, in every yes instance one can use just **block moves**, firing both sites of a block. Each block move preserves the subspace \(y_{\bar s}=-y_s\).
+
+### A construction with restricted mutations
+
+First build two matrices \(C,\widehat C\) on control vertices and coefficient vertices. Temporarily we allow mutations only at controls and require the final permutation to fix each coefficient.
+
+There are two controls \(s0,s1\) for each site \(s\). Choose a skew-symmetric \(E\) on \(I\) with \(|E_{st}|=-D_{st}\) for \(s\ne t\). The common control submatrix is
+\[
+ P_{s\epsilon,t\eta}=(-1)^{\epsilon+\eta} E_{st},\qquad \epsilon,\eta\in\{0,1\}.
+ \tag{2}
+\]
+The two controls at a site have opposite rows in \(P\); the four controls in a block are pairwise nonadjacent.
+
+Specify each coefficient by its row on the controls. The coefficient-to-coefficient block is zero.
+* There are four frame rows, with entry \(2d^a_s\) on both controls at \(s\), using \(2\widehat d^a_s(u)\) instead at the target.
+* In each block \(i\) use two marker rows \(M_i,N_i\), zero off the block. In the order \((i+)0,(i+)1,(i-)0,(i-)1\), they are respectively
+  \[
+  2(1,-1,1,-1),\qquad 2(1,-1,-1,1).
+  \]
+* For each coefficient just specified, include another named coefficient whose row is its negative, at both endpoints.
+
+Both matrices are all-even. All their row sums are zero: on the control rows this follows from (2) and the negative copies, and on the coefficient rows it follows from the marker patterns and the antisymmetry of the frame rows. At each control at \(s\), the budget from \(P\) alone on the ones vector is \(\sum_{t\ne s}|E_{st}|\ge 4\).
+
+**Claim.** With the indicated mutation and permutation restrictions, the two matrices are equivalent exactly in the yes instances of the row lemma.
+
+To see how to realize reflections, consider a control submatrix equal to \(P\) up to interchanges within the two-control sites. Mutating both controls of a site \(s\) interchanges their labels in the control submatrix. Indeed, away from those controls the two corrections cancel: the mutation correction \(h(x,y)=[x]_+[y]_+-[-x]_+[-y]_+\) negates when both arguments negate. The entries incident to the selected site are reversed. For a coefficient row opposite on the two controls of \(s\), the same cancellation holds on all outside controls, so the only change in that row on the controls is negation on \(s\). For a row constant on each site, with values \(y_t\), the outside correction at a control of \(t\) is
+\[
+ h(y_s,b)+h(y_s,-b)=|b|y_s=-D_{st}y_s.
+\]
+Thus this row stays constant on sites and undergoes exactly (1).
+
+For a yes instance, implement a block move by mutating all four controls of the block, then swapping the two labels at each of its two sites. This restores \(P\) and all markers and implements the block move on the frames, including their negative copies. Crucially, it restores the coefficient-to-coefficient block as well. For any two coefficients \(f,g\), write \(q_{fk},q_{gk}\) for their entries on a control \(k\) before the move. Since the four controls are pairwise nonadjacent, the net correction to \(C_{fg}\) is
+\[
+ \sum_{k\text{ in block}} h(q_{fk},-q_{gk}).
+\]
+The multiset of pairs \((q_{fk},q_{gk})\) in this sum is invariant under simultaneous negation. For two frame-type rows this uses the opposite values between the two sites; for two marker-type rows it uses the opposite values within each site. For a frame and a marker, the frame has pattern \((a,a,-a,-a)\) and the marker has pattern \((b,-b,b',-b')\) with \(b'=\pm b\), including the zero pattern. This proves the cancellation in all cases. The frames are still antisymmetric between paired sites after each block move. We can therefore implement the whole yes word, and intermediate label swaps can be moved to the end by renaming mutation indices.
+
+Conversely, take a successful restricted word. For this argument transport the auxiliary vector \(z\) which is one on controls and zero on coefficients. It is in the kernel of \(C\); the coefficient rows have sum zero on the controls. The initial control budgets are strict and the other budgets are weak. Normalize by F3: its commutations and cancellations use only letters from the word, so we still have a control-only word with the same full endpoint. All its steps are strict increases. Indeed, initially no control is flat; after a strict increase its inverse is a decrease, so F2 makes every neighbor strictly increasing, and nonneighbors keep their step types. This proves the assertion inductively along the nondecreasing word. The coefficient coordinates stay zero, so all control budgets in this transport use only the control submatrix.
+
+Use the site labels of the target pulled back by the successful permutation, and read the normalized word backwards, so every step is a strict decrease. At the pulled-back target the kernel equations for \(M_i,N_i\) give, in every block, both the sum and the difference of the two within-site coordinate differences equal to zero. Thus \(z_{s0}=z_{s1}\) at every site. The two control budgets at a site are equal as well, by the opposite control rows and the kernel identity.
+
+We can now consume the reverse word two letters at a time. Its first letter \(k\) and the other control \(j\) of its site are both decreases. After firing \(k\), the decrease at \(j\) persists. Until \(j\) occurs, each scheduled reverse letter is another decrease, hence is nonadjacent to \(j\) by F2 and leaves its decrease intact. The letter \(j\) must occur, since otherwise it would be a decrease at the original source. Commute it back to immediately after \(k\); all steps remain strict decreases, by the zero-entry commutations. This two-letter move keeps the coordinates equal within sites (the two updated controls had equal budgets and equal coordinates). It keeps the control submatrix equal to \(P\) up to within-site swaps in the pulled-back labelling. Thus the equal-budget argument and the two-letter extraction apply repeatedly to exhaustion.
+
+These extracted site moves change the markers on controls only by sign reversals on whole sites. In particular the two sets of controls identified by
+\[
+ M_i(k)=N_i(k)\ne 0,\qquad M_i(k)=-N_i(k)\ne 0
+\]
+stay unchanged throughout. At the end of the reverse word the matrix is \(C\), with its original named markers. The pulled-back sites therefore coincide individually with the original sites, not just up to a permutation of \(I\). The frame rows are constant on sites, and each extracted move acts by (1). Dividing out the common factor 2, we have obtained a common site word from the target rows to the source rows. The reflections are involutions, proving the claim.
+
+### Positive triangles and unrestricted equivalence
+
+Let \(K=\max(2,\max_{k,l}|P_{kl}|)\). For every coefficient \(f\) choose primes \(p_f,q_{f1},q_{f2}>K\), with all the primes used pairwise distinct. Scale each old matrix by the congruence \(C\mapsto\Lambda C\Lambda\), where \(\Lambda\) is diagonal, equal to \(p_f\) at \(f\) and one on controls. Now attach to \(f\) two oriented triangles
+\[
+ f\ \longrightarrow\ a_{fh}\ \longrightarrow\ b_{fh}\ \longrightarrow\ f,
+ \qquad h=1,2,
+\]
+of respective edge weights \(H_{fh}=2p_fq_{fh}\). The two new vertices of each triangle are private and there are no other new edges. Write \(B,B^*(u)\) for the resulting matrices.
+
+On old vertices take \(x=\Lambda^{-1}\mathbf 1\), and give the two private vertices of each triangle at \(f\) the value \(x_f\). This is a positive kernel vector: the scaled old equations follow from zero row sums before scaling, and each triangle separately contributes zero to the equations. At controls the control-only budget is at least \(4x_k\); at each triangle vertex, including \(f\), the budget is at least \(H_{fh}\) times its coordinate for a triangle there. Thus **all** budgets are strict. Multiplication by \(\prod_f p_f\) gives the required fixed positive integer vector \(v\) for \(B\).
+
+The gcd of a labelled row is mutation invariant. Mutation at its own index negates the row; at any other index \(k\) it negates the entry at \(k\) and adds multiples of that entry to the remaining entries. This gives divisibility in one direction and involutivity gives equality. At either endpoint the control gcds are positive and at most \(K\) because of their control incidences. The gcd at \(f\) is exactly \(2p_f\), since every entry is divisible by \(2p_f\) and the two triangle weights have that gcd. The private vertices have gcd \(H_{fh}\) specific to their triangle. Hence any successful endpoint permutation fixes each \(f\), preserves the pair of private vertices of each individual triangle, and permutes the controls among themselves.
+
+Suppose there is an unrestricted equivalence. Normalize the mutation word by F3 using the **positive** vector \(v\). Its reverse consists of decreases, and the transported vector is positive all along it. At the pulled-back target, and as long as only control mutations have been undone, the triangle rows at the private vertices are intact: no private vertex has any control neighbor. For any current kernel vector \(y\) these two private equations give
+\[
+ y_f=y_{a_{fh}}=y_{b_{fh}}.
+\]
+This works in either orientation of the pulled-back triangle. For the positive transported \(y\), all three vertices consequently have budget at least \(H_{fh}\) times their own coordinate, strictly more than twice that coordinate. None can be the next reverse step. By induction, **only controls occur** in the normalized word.
+
+For control mutations the old scaling commutes with mutation, since the scale at the mutation index is one and both terms of the correction at \(i,j\) scale by \(\Lambda_{ii}\Lambda_{jj}\). Restricting to the old indices and removing the scaling now gives exactly an equivalence of the restricted kind in the claim. Conversely, a restricted equivalence lifts under the scaling and leaves the triangles intact, extending the old permutation by the identity on private vertices.
+
+We have shown
+\[
+ B\sim B^*(u)
+ \quad\Longleftrightarrow\quad
+ (d^a)_{a=1}^4\ \text{can be sent to }(\widehat d^a(u))_{a=1}^4.
+\]
+The construction of \(B^*(u)\) is computable and the pair \((B,v)\) is fixed, all-even and a strict source. This proves the negative resolution of Target A.
+
+### Proof of the row lemma
+
+We give the group argument to specify both the undecidable orbit and the block-move property.
+
+Start with a fixed finitely presented group with undecidable word problem (Novikov–Boone). We may use such a group \(G=\langle\mathcal A\mid R_1,\ldots,R_l\rangle\) generated by involutions. Indeed, for each original generator \(t\) one can adjoin an involution \(j\) with \(jtj=t^{-1}\). This embeds the previous group by the normal form theorem for the amalgamation with \(\langle t\rangle\rtimes C_2\) along \(\langle t\rangle\), using inversion for the action. The extension adds only the two indicated relations, and \(t=j(jt)\) is then a product of involutions. Rewriting the finite presentation on involutions gives the assertion. Take \(|\mathcal A|\ge 2\).
+
+Let \(F\) be free on \(\mathcal Q=\mathcal A\cup\{x\}\), with \(x\) new, and \(\theta\) the automorphism inverting each basis element. Use the finite list
+\[
+ \mathcal T=\mathcal Q\ \cup\ \{R_j:1\le j\le l\}\
+ \cup\ \{qR_j:q\in\mathcal Q,\ 1\le j\le l\}.
+\]
+Let \(\pi:F\to F/N\) quotient by the normal closure \(N\) of all \(\theta(g)g\), \(g\in\mathcal T\). This closure is \(\theta\)-invariant since \(g\theta(g)\) is conjugate to \(\theta(g)g\). In the quotient, each \(R_j\) is central: the relation for \(R_j\) identifies \(\theta(R_j)\) with \(R_j^{-1}\), and those for \(qR_j\) then give commutation with all \(q\). Also \(F\to G*\langle x\rangle\) factors through \(\pi\), since \(R_j,\theta(R_j)\) both vanish there by the involution generators of \(G\). For an input word \(u\) on \(\mathcal A\) put \(w=xux^{-1}u^{-1}\). If \(u=1\) in \(G\), it is a product of conjugates of relators and their inverses, hence central modulo \(N\); otherwise \(w\ne 1\) in the free product. Thus \(w\in N\) exactly when \(u=1\) in \(G\).
+
+Let \(M\le F\times F\) be generated by \((g,g^{-1})\) for \(g\in\mathcal T\). It contains the graph of \(\theta\) by the basis generators. In fact
+\[
+ M=\{(a,b):\pi(b)=\pi(\theta(a))\}.
+\]
+The generators satisfy this condition. For the reverse inclusion, the products \((g,\theta(g))^{-1}(g,g^{-1})\) have second entries \((g\theta(g))^{-1}\) and first entry one. Conjugating by the graph generates \(\{1\}\times N\), which together with the graph gives the asserted set. In particular, \((w,1)\in M\) exactly when \(u=1\) in \(G\).
+
+Realize \(F\) faithfully by determinant-one integral \(2\times2\) matrices, sending its basis to distinct \(U^j V U^{-j}\) for positive \(j\), where
+\[
+ U=\begin{pmatrix}1&4\\0&1\end{pmatrix},\qquad
+ V=\begin{pmatrix}1&0\\4&1\end{pmatrix}.
+\]
+Here \(U,V\) freely generate by ping-pong on the real projective line: nonzero powers of \(U\) send \(|z|<1\) into \(|z|>1\), and nonzero powers of \(V\) send \(|z|>1\) (including infinity) into \(|z|<1\). An alternating reduced word can be conjugated to begin and end in the same factor, so is not projectively trivial. Reduced products in the chosen conjugates, after grouping powers, have nonzero \(V\)-powers separated by nonzero \(U\)-powers. This verifies the embedding, and its image is congruent to \(I\) modulo 4.
+
+Identify \(2\times2\) matrices with four-entry columns, with symmetric nondegenerate pairing \(J\) given by \(\langle X,Y\rangle=\operatorname{tr}(\operatorname{adj}(X)Y)\). Use the action \((a,b)X=aXb^{-1}\) of \(F\times F\). It is faithful: a trivial action requires \(a=b\) scalar, and \(-I\) is absent. The involution \(s_0(X)=-\operatorname{adj}(X)\) implements the factor swap by the adjugate identity; it has determinant \(-1\) on the four-dimensional space, whereas the product group acts with determinant one. For the column \(v_g\) of a group matrix \(g\),
+\[
+ r_g=(g,g^{-1})s_0=I-v_g v_g^{\mathsf T}J
+\]
+as a linear operator. Indeed, \(-g\operatorname{adj}(X)g=X-\operatorname{tr}(g^{-1}X)g\), by applying the two-dimensional adjugate formula to \(g^{-1}X\). List \(1\) and the elements of \(\mathcal T\) as \(g_1,\ldots,g_m\). The group \(K_0=\langle r_{g_i}\rangle\) is generated by \(M\) and \(s_0=r_1\), which normalizes \(M\) by swapping factors. Consequently left multiplication \(L_w:X\mapsto wX\) belongs to \(K_0\) exactly when \((w,1)\in M\).
+
+Write \(v_i=v_{g_i}\), \(T=(v_1\ \cdots\ v_m)\), \(A=T^{\mathsf T}JT\). The columns span \(\mathbb Q^4\): they include \(I\) and at least three distinct \(U^j V U^{-j}\), whose differences from \(I\) have entries \((16j,-64j^2,4,-16j)\) in row order, independent for three distinct \(j\). Also \(A_{ij}=\operatorname{tr}(g_i^{-1}g_j)\equiv 2\bmod 16\), since a determinant-one \(I+4Z\) has \(\operatorname{tr}Z=-4\det Z\).
+
+Take odd \(L>2+\max_{ij}|A_{ij}|/2\). Specify \(D\) with the diagonal and within-block entries of the lemma, and for \(i\ne j\) set
+\[
+ D_{i+,j+}=D_{i-,j-}=-L+A_{ij}/2,\qquad
+ D_{i+,j-}=D_{i-,j+}=-L-A_{ij}/2.
+\]
+This gives the required even negative entries. On columns use \(H_s=I-e_sD_{s,*}\); on rows right multiplication by \(H_s\) is (1). These matrices square to one, preserve the form \(D\), and commute within blocks. They thus represent the free product \(W\) of \(m\) copies of \(C_2\times C_2\) (one factor per block).
+
+This representation is faithful even on \(\mathcal V=\mathbb Q^{2m}/\ker D\). To see this, the row \(-\mathbf1^{\mathsf T}D\) is strictly positive, with constant entry \(2L(m-1)-2\). A nonempty reduced word of \(W\) successively fires nonempty subsets of blocks, with consecutive blocks distinct. After the first such firing the fired entries are negative, any unfired site in that block is positive, and each outside entry is at least the total \(R>0\) of the negative magnitudes. This follows from the gains of at least twice the fired total at each outside site. Inductively the next firing has positive total \(T'\ge R\), makes exactly its fired entries negative, and leaves all new outside entries at least \(-R+2T'\ge T'\). Thus the final row is not the starting row. Since the starting row annihilates \(\ker D\), a nontrivial reduced word cannot act trivially on \(\mathcal V\).
+
+The simultaneous site swap \(\iota:s\leftrightarrow\bar s\) acts on \(\mathcal V\) and conjugates \(H_s\) to \(H_{\bar s}\). On the symmetric columns \((y,y)\) and antisymmetric columns \((y,-y)\), in plus-then-minus order, \(D\) acts respectively by \((2+2L)I-2L\mathbf1\mathbf1^{\mathsf T}\) and \(A\) in the \(y\) coordinates. The first matrix is invertible; \(\ker A=\ker T\) since \(T\) is surjective and \(J\) nondegenerate. The antisymmetric subspace \(\mathcal V_-\) of the quotient thus identifies with \(\mathbb Q^4\) by \((y,-y)\mapsto Ty\).
+
+Any \(W\)-element stabilizing \(\mathcal V_-\) stabilizes its orthogonal complement, the symmetric subspace, since the quotient form is nondegenerate. It commutes with \(\iota\) there on the whole quotient. By faithfulness the element is fixed by the automorphism of \(W\) interchanging the two generators in each factor. In its unique reduced free-product form every syllable must then fire both sites of its block. Conversely such block moves commute with \(\iota\). The stabilizer is precisely the subgroup generated by the block moves. On \((y,-y)\) the block move at \(i\) updates \(y\) to \(y-e_i(Ay)_i\); on \(Ty\) this is \(r_{g_i}\).
+
+Finally for \(z\in\mathbb Q^4\) define the row \(d(z)\) by
+\[
+ d(z)_{i+}=z^{\mathsf T}Jv_i,\qquad d(z)_{i-}=-z^{\mathsf T}Jv_i.
+\]
+The isomorphism \(\mathcal V\to\operatorname{row}(D)\), \(b\mapsto b^{\mathsf T}D\), takes \((y,-y)\) to \(d(Ty)\); right word action on rows corresponds to inverse word action on columns because the form is preserved. Take the four source rows \(d(e_a)\) and target rows \(d(L_we_a)\). Both lists are bases of the row subspace corresponding to \(\mathcal V_-\). A successful word must stabilize that subspace, so only a product of block moves is needed, and the available actions in the \(z\) coordinates form exactly \(K_0\). The two lists are therefore in the same orbit exactly when \(L_w\in K_0\), that is, when \(u=1\) in \(G\). The rows are integral and computable as specified. This proves the lemma.

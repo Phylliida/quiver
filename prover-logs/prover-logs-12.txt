@@ -1,0 +1,436 @@
+There is an elementary integer-arithmetic solution to the root isolation, sign, zero, and floor problems. In particular, **one should certify zero, not skip a run on detecting zero**. Genericity on real roots would not justify skipping a run on detecting an equality in a floor or a stopping test.
+
+There is one missing size hypothesis for the certificate problem. The statement says that the interval endpoints are explicit ratios in $\mathbb Q(\rho)$, but gives no size bound for those ratios, unlike the polynomials for order selection. I give the certificate algorithm with the size hypothesis it needs, and explain at the end why a bound of this kind matters.
+
+### 1. Isolating the dominant root without a root-counting algorithm
+
+Use the monic characteristic polynomial $f(X)=\det(XI-c)$. At a rational $a$, use the following predicate:
+$$
+D(a):\qquad \text{every coefficient of } f(a+X)\text{ is strictly positive}.
+$$
+Then **$D(a)$ holds if and only if $a>\rho$**. Indeed:
+
+* If $a>\rho$, factor $f$ over the reals. Every translated real linear factor has positive coefficients. A translated conjugate-pair factor is
+  $$
+  X^2+2(a-\operatorname{Re}\mu)X+|a-\mu|^2,
+  $$
+  also with positive coefficients, since $\operatorname{Re}\mu\le\rho$. Their product has positive coefficients.
+* If $a\le\rho$, the translated polynomial has the nonnegative root $\rho-a$, impossible for a polynomial with strictly positive coefficients.
+
+Thus one can bisect from $1,\Theta+1$. There is no danger of selecting a different root. There is not even a rational equality case: $c$ is integral unimodular, so a rational root of $f$ must be $1$ or $-1$. After $\lceil\log_2(\Theta+1)\rceil+P+1$ bisections the strict bracket has width at most $2^{-P}$. Translation of a polynomial at a dyadic rational uses only polynomial-bit arithmetic. For example, one may clear the denominator to its $n$th power and use the binomial formula.
+
+This argument uses dominance, not just the fact that $\rho$ is the largest *real* root. It needs neither Sturm sequences nor a preliminary search with mesh smaller than the separation bound. Bisection on the sign of $f$ alone from the same initial interval would not have this proof.
+
+### 2. A uniform sign oracle with explicit precision
+
+Put $q=2n+1$, $t=\rho^{1/q}$, $d=nq$, and $S=\Theta+2$. Work with **formal integer Laurent polynomials** in a variable $T$, evaluated approximately at $t$. Both $t$ and $t^{-1}$ are algebraic integers: they satisfy monic equations obtained from the characteristic polynomials of $c$ and $c^{-1}$ by substituting $T^q$. The degree of $t$ is at most $d$, and every conjugate of $t$ and its inverse has modulus at most $S$.
+
+Here is a precision formula applicable throughout. Suppose $F$ is supported in $[-k,k]$, with coefficient $\ell^1$ norm at most $B$, where $B,k\ge1$ are integer upper bounds. Set
+$$
+X=B S^k,\qquad P(B,k)=3+d\lceil\log_2 X\rceil+\lceil\log_2(k+1)\rceil .
+$$
+Compute a dyadic $a\in[1,S]$ with $|a-t|\le 2^{-P(B,k)}$. This can be done by the same bisection as above, testing $D(a^q)$ at its midpoints: this tests $a>t$ exactly, with polynomial-bit operands. Equivalently one can enclose the positive $q$th root of the previously computed bracket.
+
+A nonzero $F(t)$ has modulus at least $L=X^{1-d}$ by the stated Liouville bound. On $[1,S]$ each monomial of $F$ has derivative bounded in modulus by $k S^k$, including monomials of negative exponent. Hence
+$$
+|F(a)-F(t)|\le k X\,2^{-P(B,k)}< L/4 .
+$$
+**Return zero if $|F(a)|<L/2$, and otherwise return the sign of $F(a)$.** The rule is exact, including for Laurent polynomials divisible at $t$ by an unknown minimal polynomial. All threshold comparisons are rational.
+
+For the covectors, take the indicated adjugate rows formally at $T^q$ and $T^{-q}$, and form the row $V_j(T)$ using the multipliers $T^j,T^{-j}$ and the required sign. Nonzero row selection and sign selection can themselves use the oracle. The rational stand-in is $V_j(a)$ **with the error enclosure above**, not a claim that its raw dot product preserves exact ties. More explicitly, for vectors of entry bound $E$ one can use
+$$
+k=q(n-1)+2n+1,\qquad
+B(E)=\max\left(1,\ nE\max_i\|(V_j)_i\|_1\right).
+$$
+The precision is $P(B(E),k)$. These Laurent polynomials have polynomial degree and polynomial coefficient bit size: for example each adjugate entry before substitution has coefficient norm at most $(n-1)!(1+\max_{il}|c_{il}|)^{n-1}$. They can be computed in polynomial time by polynomial determinants, or by determinant evaluation and interpolation. The entries of $c$ have polynomial bit size by the finite geometric series for $U^{-1}$.
+
+For order selection, substitute $T^q$ for $\rho$ in the supplied polynomials and apply the very same formula using their coefficient norms and exponent bounds. There is no requirement that distinct nonzero order-selection values be separated from one another: apply the test to their difference whenever the comparison calls for it.
+
+### 3. Descents, including Euclidean division
+
+Use sign tests on the actual integer linear combinations required by the inequalities. For instance $|u|<v$ means that both $v-u$ and $v+u$ are positive. Test the stopping condition by subtraction, with equality allowed. One can set the precision from the entry bound of the **queried vector**, not just that of a stored basis column.
+
+Here are explicit bounds for implementing a floor without assuming its remainder is nonzero. Take $E_0\ge1$ bounding the entries of the two arguments $x,\delta$, put $X_0=B(E_0)S^k$, and test the denominator for zero first. For a nonzero denominator,
+$$
+\left|\frac{\psi_j(x)}{\psi_j(\delta)}\right|\le X_0^d .
+$$
+Indeed the numerator has modulus at most $X_0$ and the denominator at least $X_0^{1-d}$. Normalize the denominator sign and binary-search for the largest integer $b$ with $\psi_j(x-b\delta)\ge0$ in the normalized convention. Use endpoints $\pm M$, where $M=X_0^d+2$. The tests use $E_*'=(1+M)E_0$ and precision $P(B(E_*'),k)$. In particular an integral quotient is returned exactly. A zero denominator takes the exact algorithm's zero branch rather than performing division.
+
+For other linear combinations one uses, for example, $(1+|\alpha|)E_0$ for $\gamma-\alpha\gamma'$ when the two input columns have bound $E_0$. Equivalently the implementation can form each query and use its actual maximum entry in $B$. This is a variable-precision interval oracle; it does not require all queries to share a single $a$. For a uniform precision take the maximum of the displayed precision formula over the query bounds. These bounds have polynomial logarithms for capped vectors and the specified polynomial-bit integer descent operations; in particular the floor search itself adds only polynomially many bits and tests. As usual, on other runs one can abort on exceeding the good run's size or time caps.
+
+The near-zero rule **never declares a run non-generic**. Its zero branch may fire even on the good run, but it fires there precisely on an exact equality and implements that equality. Induction on the decisions now gives the identical good descent. This proof does not need genericity for vectors such as $x-b\delta$.
+
+### 4. Certificate: an exact least-exponent algorithm under a size bound
+
+The following sufficient additional hypothesis is particularly convenient:
+
+> Each finite endpoint is available in polynomial time as $N(\rho)/D(\rho)$ with $D(\rho)\ne0$, where $N,D$ are integer polynomials of polynomial degree and coefficient bit size. Interval inclusion flags are available.
+
+Under this hypothesis one can find the **least** valid $m$, not just one within $O(1)$ of it. There are two tricks: search each interval separately, and reduce large powers by the characteristic polynomial *before* invoking a precision bound.
+
+First, all finite endpoints have absolute value at most some $R\ge 2$ with $\log R$ polynomial. This is effective: use a conjugate bound $X$ for both substituted endpoint polynomials as in §2, and take $R=\max(2,X^d)$, maximizing over endpoints. Normalize denominator signs by the sign oracle.
+
+Write $v(m)=t^{2j}\rho^{2m}$. Starting at exponents $0,1,2,4,\ldots$, stop when $v(m)$ exceeds every finite endpoint. Call the final exponent $H$. All intervals can be searched on $[0,H]$: binary-search for the first exponent satisfying the lower endpoint test, respecting strictness, and then check the upper endpoint. Missing endpoints require no test on that side. If a feasible exponent exists, the minimum of the successful candidates is the answer. This uses monotonicity of $v$, **not** monotonicity of membership in a union of intervals.
+
+If $H\ge2$, the preceding doubling exponent had $v(H/2)\le R$, so
+$$
+H\log\rho\le\log R .
+$$
+For $H=0,1$ the bound $H\log\rho\le\log\Theta$ suffices. Also $\log H$ for positive $H$ is polynomial, since $\log\rho\ge(\rho-1)/\rho$ and the supplied lower bound for $\rho-1$ applies. It is important not to replace the doubling cutoff by a worst-case bound for $1/\log\rho$ and blindly power $c$ to that exponent.
+
+<details>
+<summary>Why powering and all endpoint comparisons have polynomial bit size</summary>
+
+For any integral $n\times n$ matrix $K$ of spectral radius $\rho\ge1$, use the formal series identity
+$$
+\sum_{u\ge0} K^u Z^u
+=\operatorname{adj}(I-ZK)/\det(I-ZK).
+$$
+The coefficient of degree $l$ in the reciprocal determinant has modulus at most $\binom{l+n-1}{n-1}\rho^l$: expand the $n$ geometric series for the eigenvalues, counted with multiplicity. Each numerator entry has coefficient norm at most $(n-1)!(1+\max|K_{il}|)^{n-1}$. Thus the bit size of the entries of $K^u$ is bounded by
+$$
+O\!\left(1+n\log(n+1)+n\log(2+\max|K_{il}|)
++n\log(u+n+1)+u\log\rho\right).
+$$
+This does not assume diagonalizability.
+
+Apply the estimate both to $c$ and to multiplication by $Y$ in the power basis modulo $f(Y)$, whose matrix is a companion matrix of $f$. For $u\le H$, binary powering gives polynomial-bit coefficients for $r_u(Y)=Y^u\bmod f(Y)$ and polynomial-bit entries for $c^u$. The doubling search is justified by the same bound even at its last probe. Binary powering need not form powers beyond the requested exponent.
+
+With a positive denominator at $\rho$, the endpoint test is the sign oracle on
+$$
+T^{2j}r_u(T^q)^2 D(T^q)-N(T^q).
+$$
+This is once again an explicit polynomial-size input to $P(B,k)$. In particular no separation estimate exponential in the *value* of $u$ is being used. Equality with an endpoint is detected. The final certificate matrix is formed and checked by exact rational or integer linear algebra.
+
+</details>
+
+This proves polynomial running time and bit size for the certificate stage under the displayed hypothesis. Together with polynomially many capped descent operations as in the polynomial-time exact procedure, it gives the requested all-integer/rational algorithm. Its soundness still rests only on the exact certificate check.
+
+### 5. Limitation of the self-contained data
+
+Being an “explicit ratio of elements of $\mathbb Q(\rho)$” does not by itself imply the endpoint size hypothesis, or even $\log R=\operatorname{poly}(n,\mathrm{lg})$. This is not merely a precision issue. For example consider the endpoint data consisting of the single interval
+$$
+(2^{\,2^n},\infty).
+$$
+Its endpoint is an explicit rational integer, even specifiable by $n$ squarings. Such interval data satisfy the stated field and interval-count restrictions and give eventual membership. Take a fixed dominant $\rho>1$ while increasing $n$; for example use the unitriangular two-dimensional block with upper entry $3$ and pad by identity blocks. The nontrivial block of $c$ has determinant $1$ and trace $7$, and padding adds eigenvalues $-1$. At the first admissible $m$, $\log(\rho^m)=\Omega(2^n)$ since $t^{2j}\le\rho^2$. Some entry of $c^m$ has magnitude at least $\rho^m/n$ by the row-sum norm bound. Thus even the **output power** cannot have polynomial bit size. This example concerns the insufficiency of the endpoint specifications; it is not a claim about which intervals the actual quiver construction produces.
+
+Consequently §§1–3 need no additional algebraic-number hypothesis. Section 4 is complete if “explicit ratios” was intended to mean ratios in the polynomial-size representation stated there. If not, the self-contained prompt lacks a bound or a formula from which to prove it for the actual $G(O)$. Eventual certificate success alone supplies no quantitative substitute.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+There is an elementary sign oracle that solves the descent problem, **including exact ties**. There is also an elementary alternative to Sturm bisection that does not require finding a point in the gap between the two largest real roots.
+
+There is a missing hypothesis for the certificate problem as stated: **an explicit ratio of elements of $\mathbb Q(\rho)$ need not have polynomial logarithmic height**. Neither a bound on the endpoints nor formulas from which to prove such a bound are given. Below I give the algorithm, including an exact least-exponent algorithm under a sufficient endpoint hypothesis, and explain the obstruction without it.
+
+### 1. Bisection with a largest-root predicate
+
+Let $f(X)=\det(XI-c)$, monic. At a rational $a$, use the predicate
+$$
+R(a):\quad \text{every coefficient of }f(a+X)\text{ is nonnegative}.
+$$
+Then **$R(a)$ holds if and only if $a\ge\rho$**.
+
+Indeed, for $a\ge\rho$, each real root $r$ gives a factor $X+a-r$ with nonnegative coefficients. Each conjugate pair $u\pm iv$ gives a factor
+$$
+X^2+2(a-u)X+(a-u)^2+v^2
+$$
+with nonnegative coefficients, since $u\le\rho$. Conversely, if $a<\rho$, the shifted polynomial has the positive root $\rho-a$, which is impossible for a monic polynomial with nonnegative coefficients. This proof uses dominance over the **real parts** of the roots, which is available here. It uses complex factorization for the proof, not for the computation.
+
+Bisect $[1,\Theta+1]$, replacing the right endpoint when the predicate holds. For a strict output bracket, bisect to width at most $2^{-P-2}$ and pad both ends by $2^{-P-2}$. This needs $O(P+\log\Theta)$ tests. The coefficients can be computed by the binomial formula and tested after clearing positive denominators; all bit sizes are polynomial. For example, $\|f\|_1\le(1+\Theta)^n$, where the norm is the sum of absolute coefficients. This avoids a root count, a root separation argument, and even a simplicity test for the bisection itself. Merely bisecting on the sign of $f$ on the same initial interval is not justified.
+
+### 2. One parameter and an explicit precision for sign tests
+
+Put $k=2n+1$ and $t=\rho^{1/k}$. Use **one** parameter for all descents: $s_j=t^j$. To bisect for $t$, use $R(a^k)$ on the same positive starting interval. This retains the bit bound, since powering a dyadic test point to the $k$-th power multiplies its bit length by at most $O(k)$. In particular, no numerical root-extraction error analysis is needed.
+
+Here is a general precision formula. Represent a query by an integer Laurent polynomial $F$ in $t$ with exponents in $[-D,D]$ and $\|F\|_1\le B$, taking $D,B\ge1$. Define
+$$
+d=nk,\qquad S=B(\Theta+1)^D,\qquad
+P(D,B)=\left\lceil\log_2(8D S^d)\right\rceil .
+$$
+Bit-length upper bounds can replace ceilings of logarithms throughout. Bisect for $t$ to width $2^{-P(D,B)}$ and let $a$ be either endpoint of the **unpadded** bracket. Return zero if
+$$
+|F(a)|<\tfrac12 S^{1-d};
+$$
+otherwise return the sign of $F(a)$.
+
+To prove the rule, $\rho$ is an algebraic unit since $c$ is integral unimodular. Thus $t$ and $t^{-1}$ are algebraic integers, $[\mathbb Q(t):\mathbb Q]\le d$, and all conjugates of $t$ and $t^{-1}$ have modulus at most $\Theta$. Consequently $F(t)$ is an algebraic integer with conjugates bounded by $S$. If nonzero it has modulus at least $S^{1-d}$. On $[1,\Theta+1]$ we have $|F'|\le DS$, by differentiating the monomials, including the negative powers. Hence the evaluation error is at most $S^{1-d}/8$. These two inequalities prove all three sign outcomes. One may equivalently return an enclosure centered at $F(a)$ with that error radius. The threshold is applied to the **query**, not separately to the entries of a covector before taking its dot product.
+
+For explicit descent parameters let
+$$
+M=\max(1,\max_{il}|c_{il}|),\qquad K=(n-1)!(M+1)^{n-1}.
+$$
+Each entry of the polynomial adjugate of $c-XI$ has coefficient norm at most $K$ by the determinant expansion. Row selection and the stated polynomial sign tests for order selection use the same oracle, substituting $X=t^k$ or $X=t^{-k}$ as appropriate. In particular, a zero adjugate row causes no precision issue. For the signed, selected rows the covector evaluated at $a$ is rational, and for all $\|z\|_\infty\le E'$ a common enclosure precision is
+$$
+D=k(n-1)+2n,\qquad B=\max(1,2n K E'),\qquad P=P(D,B).
+$$
+This follows directly by writing the two summands in $\psi_j(z)$ with monomial multipliers $t^{\pm j}$. The enclosure version matters: a raw rounded covector is not promised to vanish on an exact tie.
+
+### 3. Comparisons, quotients, and query sizes
+
+For $|u|<v$ test $v-u>0$ and $v+u>0$; for the stopping test use the vector $p\sigma-y$. Equalities are ordinary zero outcomes. In particular **do not skip a parameter just because a comparison is zero**. Nonvanishing on real roots would not justify skipping it: a comparison vector or a division remainder need not be a real root.
+
+For division first test the denominator, handling zero by the exact procedure's zero-denominator branch (or abort if division there is undefined and the good run has positive denominator). Normalize to positive denominator by negating both operands if necessary. Binary search for the largest integer $q$ with $\psi_j(x-q\delta)\ge0$. Here is an explicit search bound that does not even use genericity. If $x,\delta$ have entries bounded by $E$, take $D$ as above,
+$$
+B_0=\max(1,2nKE),\qquad S_0=B_0(\Theta+1)^D,\qquad Q=2+\lceil S_0^d\rceil .
+$$
+The absolute numerator is at most $S_0$ and the nonzero absolute denominator at least $S_0^{1-d}$. Thus $[-Q,Q]$ suffices, using $E'=(1+Q)E$ for division queries. This computes the floor even at an integer ratio.
+
+More generally, **precision may be set after forming each integer query vector**, using $E'=\max(1,\|z\|_\infty)$. No estimate of the height of a non-root comparison vector is needed. For instance, for the absolute-value move test on capped basis vectors one can take $E'=(2+|\alpha|)E_*$, and for the stopping test $E'=(1+|p|)E_*$ if both operands are capped. If the good-run vector bound is used as a cap on division operands, take $E=E_*$ above. These bounds have polynomial bit length for polynomial-bit integer multipliers; in particular this holds for a quotient just computed as above, or a pairing of capped basis vectors by $A$. For order queries given as polynomial-size coefficient lists, use their actual degree and coefficient norm after substitution. This is an explicit precision rule, not an asymptotic prescription to increase precision until two unequal numbers are found.
+
+The integer matrix $c$ has polynomial-bit entries, for example by the finite geometric series for the inverse of a unitriangular matrix. Thus $\log K$, $\log S_0$, $\log Q$ and the precisions just given are polynomial. Evaluating a degree-range $[-D,D]$ Laurent polynomial at a positive dyadic of bit size $b$ requires only polynomial bit size in $D,b,\log B$ (clear both the dyadic denominator and the negative powers). There are $O(\log Q)$ tests per division. For the stated polynomial-time descent with its integer operations and caps, this replaces its real decisions with polynomial overhead. Induction on the steps gives exactly the good run, including its ties. The small-value rule **reports exact zero**, not failure; there is no non-genericity abort to rule out.
+
+### 4. The certificate step if endpoint sizes are bounded
+
+Here is one sufficient additional hypothesis:
+
+> Each finite endpoint is supplied or computable in polynomial time as $N(\rho)/H(\rho)$ with nonzero denominator, where $N,H$ are integer polynomials of polynomial degree and polynomial coefficient bit length. Endpoint inclusion flags are known.
+
+Under this hypothesis one can find the **exact** least $m$, so no stability assumption about moving slightly to the right of an interval is required.
+
+First bound the absolute endpoints by an integer $Y\ge2$ of polynomial bit length. For example, if $S_1$ bounds the coefficient norms of all numerators and denominators times $(1+\Theta)$ to their maximum degree, one may take $Y=\max(2,S_1^n)$. This is the algebraic-integer lower bound applied to the denominators.
+
+Choose an integer cutoff $J$ such that $\rho^{2J}>Y$ and both $\log(J+1)$ and $J\log\rho$ are polynomial. Explicitly, take $b$ to be the bit length of $Y$. If $\rho\ge2$, use $J=b+1$. Otherwise obtain a positive dyadic $v$ with $v\le\rho-1\le2v$ by comparisons to dyadic powers, using the given lower bound on $\rho-1$. Use $J=\lceil(b+1)/v\rceil$. The claims follow from $(\rho-1)/2\le\ln\rho\le\rho-1$ in this second case. Comparisons with $\rho$ can use the sign oracle. By monotonicity, if any exponent works, one works by $J$: after $J$ no finite endpoint remains to be crossed.
+
+For each interval binary search for the first exponent in $[0,J]$ satisfying its lower bound, respecting strictness, then test its upper bound. Take the minimum surviving exponent. The important implementation detail is **not** to insert $t^{2km}$ into an unreduced query polynomial. Instead compute
+$$
+r_{2m}(X)=X^{2m}\bmod f(X)
+$$
+by repeated squaring and monic reduction. The sign query after normalizing $H(\rho)>0$ is the sign of
+$$
+t^{2j}r_{2m}(t^k)H(t^k)-N(t^k).
+$$
+Use $P(D,B)$ with the actual degree and coefficient norm. This detects endpoint equality without any separation theorem for linear forms in logarithms.
+
+Here is the bit-size proof for powering, which also applies to the final integer certificate. If $V$ is either $c$ or the matrix of multiplication by $X$ modulo $f$ in the monomial basis, it has characteristic polynomial $f$ and polynomial-bit entries. As formal power series,
+$$
+\sum_{\ell\ge0}V^\ell Z^\ell
+=\frac{\operatorname{adj}(I-ZV)}{\prod_{i=1}^n(1-\mu_i Z)} .
+$$
+The coefficient of $Z^\ell$ in the reciprocal product has modulus at most $\binom{\ell+n-1}{n-1}\rho^\ell$, by multiplying geometric series. The adjugate numerator has polynomial-bit coefficients by minors. Thus the entries of $V^\ell$ have bit size
+$$
+\operatorname{poly}(n,\mathrm{lg})+O\big(n\log(\ell+n)+\ell\log\rho\big).
+$$
+This argument allows multiple and defective subdominant eigenvalues. Applied to the monomial basis vector for $1$, it bounds the reduced polynomial coefficients. For all powers needed through $2J$, the bound is polynomial. Products before reduction also have polynomial bit size: they multiply two polynomial-bit coefficient lists of degree less than $n$, followed by at most $n$ monic leading-term cancellations, each increasing log coefficient norm by at most $O(\log(1+\|f\|_1))$. Hence binary searches, reductions, sign tests, and forming $c^m$ all take polynomial bit time. The integer check itself is unchanged.
+
+### 5. Why the unconditional conclusion does not follow
+
+The bound that matters for the certificate is on **$m\log\rho$**, not merely on $\log m$ or on the distance to the least valid exponent. The spectral radius alone gives
+$$
+\max_{il}|(c^m)_{il}|\ \ge\ \rho^m/n.
+$$
+So even an oracle returning the *exact least* exponent does not establish the requested bit bound without some control on where the admissible intervals start.
+
+For example, an endpoint of the form $\rho^{2L}/1$ is an explicit ratio in the stipulated field. For the interval $[\rho^{2L},\infty)$ the least exponent is $L$ for every $j$, since $1\le s_j<\rho$. The stated endpoint description puts **no restriction** on $L\log\rho$. Even a polynomial-size *arithmetic expression* for an endpoint would not suffice: repeated squaring can give $L=2^b$ with $O(b)$ operations. Taking such a tail sufficiently far out is consistent with the assertion that the integer check passes for all sufficiently large exponents. None of the descent or height bounds changes where such a tail can start under the listed interval assumptions. This illustrates insufficiency of those assumptions; it is not a claim that the actual geometric $G(O)$ has such an endpoint.
+
+Thus the root approximation, separated sign tests, zero handling and division require no verified real-algebraic arithmetic. The least-exponent and full bit-complexity proofs are complete **conditional on the endpoint representation bound** above (and the stated polynomial-time integer part of the procedure). To obtain the requested unconditional result for the specific quiver algorithm, one needs the missing endpoint formulas with a size proof, or a different quantitative certificate theorem. Qualitative eventual success and field membership alone cannot supply item 4 or, consequently, all of item 5.
+
+
+
+
+
+
+
+Use an auxiliary game of **fixed negative level**, even when the actual level is positive. Vary its input along a one-parameter family. The strictly positive sorting plays of the auxiliary inputs can be chosen as nested prefixes of a single play. It is the *sorting transformation*, not the sorting word, that needs to be evaluated at random access.
+
+Here are details. All reflection calculations below are just integer matrix calculations. In particular, no description of a fundamental domain or theorem about translations of an affine Weyl group is needed.
+
+### Conventions and a small list of vectors
+
+Work on the coefficient lattice of $C$, of dimension $n$, with basis $e_i$, form $(x,y)=x^TA_Cy$, and reflections $s_i x=x-(x,e_i)e_i$. Positions on $C$ are functionals, updated by right composition. Call the images of the $e_i$ under words **vectors of the list orbit**, or simply roots in this proof. A root is positive if it is coordinatewise nonnegative.
+
+Use the following elementary observations.
+
+* Every integral vector of norm squared two has one sign. Otherwise its positive and negative parts both have proper support and hence strictly positive even norm squared; the cross term in the norm of their difference is nonnegative. Also $s_i$ permutes the positive roots other than $e_i$, since it changes only coordinate $i$.
+* Modulo $\mathbb R\delta$, there are only $M=O((n+1)^3)$ distinct root images. Indeed the quotient is Euclidean, and with one representative $u$ per image the cubics $(u,x)((u,x)-1)((u,x)+1)$ separate the images up to sign: the pairing with a different, nonopposite image is $0$ or $\pm1$ by integrality and strict Cauchy–Schwarz. Choosing one per opposite pair gives linearly independent polynomials by evaluation. This proves the bound even without assuming finiteness beforehand.
+* Breadth-first search from all simple vectors therefore enumerates the quotient images and gives a lift and a word of length at most $M$ for each. Equality in the quotient is a linear algebra test. Under one reflection any coordinate of a root changes by at most two, by Cauchy–Schwarz. Thus the lifts have coordinates of absolute value at most $1+2M$. Other lifts of the same image differ by an **integer** multiple of $\delta$, by primitivity.
+
+Here and below one may use a computed polynomial upper bound instead of the actual value of $M$.
+
+### Short words for elementary shears
+
+There is a pair of roots $u,u+k\delta$, $k\ne0$, obtained from the search lifts, their one-step neighbors, and the initial simple vectors. Indeed, if there is no discrepancy for any repeated image, the finite set of lifts contains the simple vectors and is permuted by all reflections. The generated matrices then form a finite group (the set spans). Averaging a functional taking value one on $\delta$ gives an invariant functional with the same value. But invariance under $s_i$ forces its value on $e_i$ to vanish, a contradiction.
+
+Reflection in a lift is available by conjugating its simple reflection by the recorded word. Multiplying the two reflections in the discrepant lifts, in suitable order, gives
+$$
+x\longmapsto x+k(u,x)\delta .
+$$
+This follows by direct substitution. In particular $|k|\le O(M+1)$ by the coordinate bound. Conjugation gives the same formula with $u$ replaced by any word image of $u$. Search its orbit in the quotient as above. Its span is the entire quotient: a nonzero invariant span contains an $e_i$ image by taking a reflection difference at a nonzero pairing, and then contains the neighboring simple images by the same argument and connectedness. Choose $n-1$ independent images $u_j$ from this search. We now have words of polynomial length for shears with functionals $d_j=k(u_j,\cdot)$, a basis over $\mathbb R$ of the functionals killing $\delta$. Only this independent family, not a lattice basis, is needed.
+
+### Random access to a negative-level sorting transformation
+
+Given a rational auxiliary input $q$ normalized by $q(\delta)=-1$, fix a strictly positive integral functional $b$. Use the tie convention of sorting
+$$
+q-\epsilon b
+$$
+with positive infinitesimal $\epsilon$ (lexicographic sign of two rational coefficients). By sorting we mean firing positive coordinates to exhaustion, ignoring height. The output of this subroutine is the **word action**, including its action on the actual state. To record this extended action one can append registers $F_i$, initially zero, that add the signed current value at each application of $s_i$ to register $i$. Outside positions and height are then updated from the totals exactly as in the question. These linear register updates are involutions even for signed moves.
+
+Here are the justification and implementation of random access.
+
+1. For any strictly negative-level ordinary input there are finitely many positive roots on which it is positive, by the finite quotient list and the arithmetic progressions of lifts. The same holds with the indicated infinitesimal perturbation (also after any finite word): sufficiently high positive lifts have strictly negative leading value. A positive move reduces this count by one, by the sign permutation observation. There are no zero root evaluations for the perturbed input or any transform of it, since $b$ does not vanish on roots.
+2. The sorting action is unique, including the registers. For two different positive choices, if uncoupled they commute, and if the coupling is $-1$ the two alternating triples are positive and have identical actions. Indeed for initial values $a,c$ the triple on the first side fires $a,a+c,c$, and the other side fires $c,a+c,a$ in reverse node order, with identical totals per node. The only other possible coupling is $-2$ by semidefiniteness, in which case the pair is the whole component by proper-subset definiteness, and both cannot be positive at negative level. Induction on the count in step 1, using these common continuations, proves uniqueness. In particular **any signed preliminary word followed by positive sorting gives the original sorting action**: for one preliminary letter this follows by uniqueness if positive, and otherwise by applying the same reasoning at its other endpoint, using involutivity and regularity (no zeros). Iterate this identity.
+3. Express the level-zero difference $q+b/b(\delta)$ in the basis $d_j$, and round its coefficients to nearest integers $m_j$. Preapply the corresponding shear words to powers $m_j$, using matrix powering on the extended action, not iteration. Since $q(\delta)=-1$, the new leading functional is
+$$
+q'=-b/b(\delta)+\sum_j \eta_j d_j,\qquad |\eta_j|\le 1/2 .
+$$
+Carry the infinitesimal coefficient through the same operations. Finish by ordinary individual positive sorting with lexicographic comparisons. This last phase has polynomial length: on every search lift $z$, $|q'(z)|$ is polynomial in $n$, since $|(u_j,z)|\le2$ and $|b(z)|/b(\delta)\le1+2M$. For a positive root $z+l\delta$, positivity of the vector bounds $l$ below by $-(1+2M)$, and nonnegative leading evaluation bounds it above by $q'(z)$. This counts only polynomially many candidates, including all leading ties. Step 2 proves the claimed action.
+
+### The family of prefixes
+
+Write $p$ for the initial functional on $C$, $\ell=p(\delta)$. Check the initial stopping conditions first. Choose $b$ with entries one or two, strictly positive, so that
+$$
+v=p-\ell b/b(\delta)
+$$
+is nonzero. This is possible since $p\ne0$ and $n\ge2$: try all ones and then change one entry. Put
+$$
+q(t)=-b/b(\delta)+t v,\qquad t\ge0 .
+$$
+If $\ell<0$ use the closed range ending at $U=1/|\ell|$, so $q(U)=p/|\ell|$. Otherwise the range is unlimited.
+
+We prove the prefix property explicitly. On any bounded parameter interval there are only finitely many events, namely times when a positive root $z$ evaluates to zero. For a lift $z=z_0+l\delta$, its slope is $v(z_0)$, and its intercept is $-b(z_0)/b(\delta)-l$; positivity bounds $l$ below and a bounded interval of zeros bounds it above. Each event root crosses from negative to positive since its initial value is negative.
+
+Start at zero with the empty word. Continue with the same word as long as the transformed simple coordinates are nonpositive. At an event retain the word from the left **at** the event; just to its right, append a positive sort to exhaustion. This prescription can equivalently be made using samples from the finitely many open intervals between events. For clarity, the roots evaluated at successive positive firings, pulled back to original coordinates, are distinct positive roots positive on the sorting input: starting with the identity, the set of original positive roots sent to negative by the inverse prefix changes by toggling just the prefix image of the next simple root, up to sign. If all currently inverted roots evaluate positively, a positive firing cannot remove one, as that would evaluate its negative. This proves the assertion inductively. Thus earlier firings remain strictly positive as the parameter increases, except that a newly appended firing is strictly positive only **after** its event. Each appended letter has zero evaluation at the event: the left terminal coordinates are nonpositive there, and any move positive immediately on the right must be at a zero coordinate there. Such a move leaves the functional at the event unchanged, so induction proves the assertion for the entire appended block. The block uses only the nodes zero at the transformed event state, a proper subset by the level. By the supplied positive-definite play bound its length is at most $\binom{n+3}{3}$, applied on the right side of the event. The bound applies to rational samples as well, by scaling.
+
+The left word at the event is precisely a sort with the random-access tie convention: its letters are still strictly positive, and a terminal simple coordinate zero there is the evaluation of an original **positive** root (an inverted root has strictly positive evaluation before negation). Hence the perturbation makes it negative. Off events the perturbation makes no difference. This proves that the random-access transformations agree with the prescribed prefixes, regardless of the choices within a block.
+
+Finally, each appended letter is positive for **actual** $p$. Its original positive root $z$ has $v(z)>0$, and if $\ell\ge0$ then $p(z)>0$. If $\ell<0$ the event is strictly before $U$ for every letter included, so $p(z)=|\ell|q(U)(z)>0$. At $U$ the prefix exhausts $C$ in this latter case. All these statements so far ignore the height test.
+
+### Finding the first stop
+
+In the unlimited case a parameter of polynomial bit size suffices to produce more than $2^X$ letters. Here is an explicit bound. Some simple image has $v(e_i)\ne0$; choose its sign to obtain a root $z=\pm e_i$ with $v(z)>0$. Some $d_j(z)\ne0$ by spanning and nonzero norm. Shear powers produce distinct roots
+$$
+z+l D\delta,\qquad D=|d_j(z)|,\quad l=1,2,\ldots .
+$$
+These are positive, and $D\le2|k|$. Take $N=\lceil h/\min_i h_i\rceil+1$ and choose $U$ strictly greater than $(1+ND)/v(z)$. At least $N$ positive roots then evaluate positively. The prefix length equals the positive-root count by sorting and the unit decrease, so this suffices.
+
+At any queried prefix compute the actual state by the extended action. Flag it if the height is nonpositive or it is a T-position. Along the prescribed positive play this flag, once set, persists: an unaffordable positive coordinate cannot decrease until fired, the height decreases, and firing it makes the height nonpositive. An all-nonpositive state admits no continuation. Consequently no *reachable first* flag can have nonpositive height: the previous unflagged state could afford its move. If the upper endpoint is unflagged, return it (necessarily the finite-range exhaustion case). Otherwise bisect $[0,U]$ retaining an unflagged left and flagged right endpoint.
+
+Stop bisection once the interval contains at most one distinct event time, using the following effective separation bound. For every stored lift $z_0$ with $v(z_0)>0$, event times have the form
+$$
+\frac{b(z_0)+l b(\delta)}{b(\delta)v(z_0)} .
+$$
+The denominators displayed are positive integers. Take $H$ to be their maximum, including $1$ in the maximum. Distinct times differ by at least $1/H^2$ by cross multiplication. Use interval width strictly below that quantity. Starting with the left prefix, finish by sorting the **right auxiliary input** from there (with the tie convention), applying each appended move to the actual state and testing after each move. The prefix argument allows any positive continuation: there is at most one block, and the remaining letter count is fixed by unit decrease. Equivalently each appended move in this sort evaluates positively on an original positive root newly positive between the two samples, so it is positive for the actual play by the same crossing argument. Stop at the first flag or exhaustion. This also handles an event exactly at the left endpoint. The initial test and the monotone flag proof ensure all executed actual moves were allowed. The signed preliminary words used internally by random access are **not** part of this play.
+
+### Complexity and input convention
+
+All list searches, linear solves, sorts after rounding, and final block operations have polynomial dimension and polynomial operation counts, apart from matrix powering and bisection whose counts are polynomial in the bit lengths involved. More explicitly the number of bisections is $O(1+\log^+(UH^2))$, where $\log^+ x=\max(0,\log_2 x)$. The primitive kernel vector has polynomial bit length by minors. The displayed bounds for $U,H$ therefore have polynomial bit length in the input and $1+\max(0,X)$, as do the dyadic subdivision coefficients. Basis solves and rounded exponents have polynomial bit length by determinants after clearing denominators.
+
+For an additional check on matrix powering, any simple-coordinate image under a word of expanded length $L$ has entries bounded by $1+2L$ by the one-step root bound (apply the letters to the vector in reverse order if necessary). Each register is a sum of at most $L$ such prefix evaluations, so even the extended matrices have entries $O((1+L)^2)$. Inverses use reversed words. All powering intermediates and products correspond to lengths at most polynomial in the sum of absolute rounded exponents times the short-word lengths, plus the polynomial sorting tail. Hence their **bit** lengths are polynomial. The rational and infinitesimal-coefficient calculations use these same matrices; no numerical limiting procedure is used.
+
+As usual a bit-time statement about heights requires an input representation: for binary rational heights all final height calculations and tests are polynomial-bit rational arithmetic (one may clear common denominators once). For abstract real heights the result instead counts exact comparisons and linear arithmetic on the given heights, with polynomial-bit integer coefficients; no bit complexity for arbitrary unspecified real encodings is meaningful. With this necessary convention the construction is complete, using the supplied proper-subset positive-definite bound and only elementary matrix, counting, and integer arithmetic arguments.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Use an auxiliary game of **fixed negative level**, even when the actual level is positive. Vary its input along a one-parameter family. The strictly positive sorting plays of the auxiliary inputs can be chosen as nested prefixes of a single play. It is the *sorting transformation*, not the sorting word, that needs to be evaluated at random access.
+
+Here are details. All reflection calculations below are just integer matrix calculations. In particular, no description of a fundamental domain or theorem about translations of an affine Weyl group is needed.
+
+### Conventions and a small list of vectors
+
+Work on the coefficient lattice of $C$, of dimension $n$, with basis $e_i$, form $(x,y)=x^TA_Cy$, and reflections $s_i x=x-(x,e_i)e_i$. Positions on $C$ are functionals, updated by right composition. Call the images of the $e_i$ under words **vectors of the list orbit**, or simply roots in this proof. A root is positive if it is coordinatewise nonnegative.
+
+Use the following elementary observations.
+
+* Every integral vector of norm squared two has one sign. Otherwise its positive and negative parts both have proper support and hence strictly positive even norm squared; the cross term in the norm of their difference is nonnegative. Also $s_i$ permutes the positive roots other than $e_i$, since it changes only coordinate $i$.
+* Modulo $\mathbb R\delta$, there are only $M=O((n+1)^3)$ distinct root images. Indeed the quotient is Euclidean, and with one representative $u$ per image the cubics $(u,x)((u,x)-1)((u,x)+1)$ separate the images up to sign: the pairing with a different, nonopposite image is $0$ or $\pm1$ by integrality and strict Cauchy–Schwarz. Choosing one per opposite pair gives linearly independent polynomials by evaluation. This proves the bound even without assuming finiteness beforehand.
+* Breadth-first search from all simple vectors therefore enumerates the quotient images and gives a lift and a word of length at most $M$ for each. Equality in the quotient is a linear algebra test. Under one reflection any coordinate of a root changes by at most two, by Cauchy–Schwarz. Thus the lifts have coordinates of absolute value at most $1+2M$. Other lifts of the same image differ by an **integer** multiple of $\delta$, by primitivity.
+
+Here and below one may use a computed polynomial upper bound instead of the actual value of $M$.
+
+### Short words for elementary shears
+
+There is a pair of roots $u,u+k\delta$, $k\ne0$, obtained from the search lifts, their one-step neighbors, and the initial simple vectors. Indeed, if there is no discrepancy for any repeated image, the finite set of lifts contains the simple vectors and is permuted by all reflections. The generated matrices then form a finite group (the set spans). Averaging a functional taking value one on $\delta$ gives an invariant functional with the same value. But invariance under $s_i$ forces its value on $e_i$ to vanish, a contradiction.
+
+Reflection in a lift is available by conjugating its simple reflection by the recorded word. Multiplying the two reflections in the discrepant lifts, in suitable order, gives
+$$
+x\longmapsto x+k(u,x)\delta .
+$$
+This follows by direct substitution. In particular $|k|\le O(M+1)$ by the coordinate bound. Conjugation gives the same formula with $u$ replaced by any word image of $u$. Search its orbit in the quotient as above. Its span is the entire quotient: a nonzero invariant span contains an $e_i$ image by taking a reflection difference at a nonzero pairing, and then contains the neighboring simple images by the same argument and connectedness. Choose $n-1$ independent images $u_j$ from this search. We now have words of polynomial length for shears with functionals $d_j=k(u_j,\cdot)$, a basis over $\mathbb R$ of the functionals killing $\delta$. Only this independent family, not a lattice basis, is needed.
+
+### Random access to a negative-level sorting transformation
+
+Given a rational auxiliary input $q$ normalized by $q(\delta)=-1$, fix a strictly positive integral functional $b$. Use the tie convention of sorting
+$$
+q-\epsilon b
+$$
+with positive infinitesimal $\epsilon$ (lexicographic sign of two rational coefficients). By sorting we mean firing positive coordinates to exhaustion, ignoring height. The output of this subroutine is the **word action**, including its action on the actual state. To record this extended action one can append registers $F_i$, initially zero, that add the signed current value at each application of $s_i$ to register $i$. Outside positions and height are then updated from the totals exactly as in the question. These linear register updates are involutions even for signed moves.
+
+Here are the justification and implementation of random access.
+
+1. For any strictly negative-level ordinary input there are finitely many positive roots on which it is positive, by the finite quotient list and the arithmetic progressions of lifts. The same holds with the indicated infinitesimal perturbation (also after any finite word): sufficiently high positive lifts have strictly negative leading value. A positive move reduces this count by one, by the sign permutation observation. There are no zero root evaluations for the perturbed input or any transform of it, since $b$ does not vanish on roots.
+2. The sorting action is unique, including the registers. For two different positive choices, if uncoupled they commute, and if the coupling is $-1$ the two alternating triples are positive and have identical actions. Indeed for initial values $a,c$ the triple on the first side fires $a,a+c,c$, and the other side fires $c,a+c,a$ in reverse node order, with identical totals per node. The only other possible coupling is $-2$ by semidefiniteness, in which case the pair is the whole component by proper-subset definiteness, and both cannot be positive at negative level. Induction on the count in step 1, using these common continuations, proves uniqueness. In particular **any signed preliminary word followed by positive sorting gives the original sorting action**: for one preliminary letter this follows by uniqueness if positive, and otherwise by applying the same reasoning at its other endpoint, using involutivity and regularity (no zeros). Iterate this identity.
+3. Express the level-zero difference $q+b/b(\delta)$ in the basis $d_j$, and round its coefficients to nearest integers $m_j$. Preapply the corresponding shear words to powers $m_j$, using matrix powering on the extended action, not iteration. Since $q(\delta)=-1$, the new leading functional is
+$$
+q'=-b/b(\delta)+\sum_j \eta_j d_j,\qquad |\eta_j|\le 1/2 .
+$$
+Carry the infinitesimal coefficient through the same operations. Finish by ordinary individual positive sorting with lexicographic comparisons. This last phase has polynomial length: on every search lift $z$, $|q'(z)|$ is polynomial in $n$, since $|(u_j,z)|\le2$ and $|b(z)|/b(\delta)\le1+2M$. For a positive root $z+l\delta$, positivity of the vector bounds $l$ below by $-(1+2M)$, and nonnegative leading evaluation bounds it above by $q'(z)$. This counts only polynomially many candidates, including all leading ties. Step 2 proves the claimed action.
+
+### The family of prefixes
+
+Write $p$ for the initial functional on $C$, $\ell=p(\delta)$. Check the initial stopping conditions first. Choose $b$ with entries one or two, strictly positive, so that
+$$
+v=p-\ell b/b(\delta)
+$$
+is nonzero. This is possible since $p\ne0$ and $n\ge2$: try all ones and then change one entry. Put
+$$
+q(t)=-b/b(\delta)+t v,\qquad t\ge0 .
+$$
+If $\ell<0$ use the closed range ending at $U=1/|\ell|$, so $q(U)=p/|\ell|$. Otherwise the range is unlimited.
+
+We prove the prefix property explicitly. On any bounded parameter interval there are only finitely many events, namely times when a positive root $z$ evaluates to zero. For a lift $z=z_0+l\delta$, its slope is $v(z_0)$, and its intercept is $-b(z_0)/b(\delta)-l$; positivity bounds $l$ below and a bounded interval of zeros bounds it above. Each event root crosses from negative to positive since its initial value is negative.
+
+Start at zero with the empty word. Continue with the same word as long as the transformed simple coordinates are nonpositive. At an event retain the word from the left **at** the event; just to its right, append a positive sort to exhaustion. This prescription can equivalently be made using samples from the finitely many open intervals between events. For clarity, the roots evaluated at successive positive firings, pulled back to original coordinates, are distinct positive roots positive on the sorting input: starting with the identity, the set of original positive roots sent to negative by the inverse prefix changes by toggling just the prefix image of the next simple root, up to sign. If all currently inverted roots evaluate positively, a positive firing cannot remove one, as that would evaluate its negative. This proves the assertion inductively. Thus earlier firings remain strictly positive as the parameter increases, except that a newly appended firing is strictly positive only **after** its event. Each appended letter has zero evaluation at the event: the left terminal coordinates are nonpositive there, and any move positive immediately on the right must be at a zero coordinate there. Such a move leaves the functional at the event unchanged, so induction proves the assertion for the entire appended block. The block uses only the nodes zero at the transformed event state, a proper subset by the level. By the supplied positive-definite play bound its length is at most $\binom{n+3}{3}$, applied on the right side of the event. The bound applies to rational samples as well, by scaling.
+
+The left word at the event is precisely a sort with the random-access tie convention: its letters are still strictly positive, and a terminal simple coordinate zero there is the evaluation of an original **positive** root (an inverted root has strictly positive evaluation before negation). Hence the perturbation makes it negative. Off events the perturbation makes no difference. This proves that the random-access transformations agree with the prescribed prefixes, regardless of the choices within a block.
+
+Finally, each appended letter is positive for **actual** $p$. Its original positive root $z$ has $v(z)>0$, and if $\ell\ge0$ then $p(z)>0$. If $\ell<0$ the event is strictly before $U$ for every letter included, so $p(z)=|\ell|q(U)(z)>0$. At $U$ the prefix exhausts $C$ in this latter case. All these statements so far ignore the height test.
+
+### Finding the first stop
+
+In the unlimited case a parameter of polynomial bit size suffices to produce more than $2^X$ letters. Here is an explicit bound. Some simple image has $v(e_i)\ne0$; choose its sign to obtain a root $z=\pm e_i$ with $v(z)>0$. Some $d_j(z)\ne0$ by spanning and nonzero norm. Shear powers produce distinct roots
+$$
+z+l D\delta,\qquad D=|d_j(z)|,\quad l=1,2,\ldots .
+$$
+These are positive, and $D\le2|k|$. Take $N=\lceil h/\min_i h_i\rceil+1$ and choose $U$ strictly greater than $(1+ND)/v(z)$. At least $N$ positive roots then evaluate positively. The prefix length equals the positive-root count by sorting and the unit decrease, so this suffices.
+
+At any queried prefix compute the actual state by the extended action. Flag it if the height is nonpositive or it is a T-position. Along the prescribed positive play this flag, once set, persists: an unaffordable positive coordinate cannot decrease until fired, the height decreases, and firing it makes the height nonpositive. An all-nonpositive state admits no continuation. Consequently no *reachable first* flag can have nonpositive height: the previous unflagged state could afford its move. If the upper endpoint is unflagged, return it (necessarily the finite-range exhaustion case). Otherwise bisect $[0,U]$ retaining an unflagged left and flagged right endpoint.
+
+Stop bisection once the interval contains at most one distinct event time, using the following effective separation bound. For every stored lift $z_0$ with $v(z_0)>0$, event times have the form
+$$
+\frac{b(z_0)+l b(\delta)}{b(\delta)v(z_0)} .
+$$
+The denominators displayed are positive integers. Take $H$ to be their maximum, including $1$ in the maximum. Distinct times differ by at least $1/H^2$ by cross multiplication. Use interval width strictly below that quantity. Starting with the left prefix, finish by sorting the **right auxiliary input** from there (with the tie convention), applying each appended move to the actual state and testing after each move. The prefix argument allows any positive continuation: there is at most one block, and the remaining letter count is fixed by unit decrease. Equivalently each appended move in this sort evaluates positively on an original positive root newly positive between the two samples, so it is positive for the actual play by the same crossing argument. Stop at the first flag or exhaustion. This also handles an event exactly at the left endpoint. The initial test and the monotone flag proof ensure all executed actual moves were allowed. The signed preliminary words used internally by random access are **not** part of this play.
+
+### Complexity and input convention
+
+All list searches, linear solves, sorts after rounding, and final block operations have polynomial dimension and polynomial operation counts, apart from matrix powering and bisection whose counts are polynomial in the bit lengths involved. More explicitly the number of bisections is $O(1+\log^+(UH^2))$, where $\log^+ x=\max(0,\log_2 x)$. The primitive kernel vector has polynomial bit length by minors. The displayed bounds for $U,H$ therefore have polynomial bit length in the input and $1+\max(0,X)$, as do the dyadic subdivision coefficients. Basis solves and rounded exponents have polynomial bit length by determinants after clearing denominators.
+
+For an additional check on matrix powering, any simple-coordinate image under a word of expanded length $L$ has entries bounded by $1+2L$ by the one-step root bound (apply the letters to the vector in reverse order if necessary). Each register is a sum of at most $L$ such prefix evaluations, so even the extended matrices have entries $O((1+L)^2)$. Inverses use reversed words. All powering intermediates and products correspond to lengths at most polynomial in the sum of absolute rounded exponents times the short-word lengths, plus the polynomial sorting tail. Hence their **bit** lengths are polynomial. The rational and infinitesimal-coefficient calculations use these same matrices; no numerical limiting procedure is used.
+
+As usual a bit-time statement about heights requires an input representation: for binary rational heights all final height calculations and tests are polynomial-bit rational arithmetic (one may clear common denominators once). For abstract real heights the result instead counts exact comparisons and linear arithmetic on the given heights, with polynomial-bit integer coefficients; no bit complexity for arbitrary unspecified real encodings is meaningful. With this necessary convention the construction is complete, using the supplied proper-subset positive-definite bound and only elementary matrix, counting, and integer arithmetic arguments.

@@ -1,0 +1,158 @@
+I can bound the exponent in §3.5 polynomially, rather than exponentially, on the good run. The key is to use **strict dominance** in addition to integrality. This also gives an explicit cap for the integer matrix powers in that stage. I do not obtain the required bound for the full decision algorithm.
+
+### A separation bound for the dominant eigenvalue
+
+Suppose $c$ has a simple strictly dominant real eigenvalue $\rho>1$, as guaranteed on the good run. Then
+$$
+\log_2\rho\ \ge\ \frac{1}{18n^2}.
+$$
+
+To prove this, let $F$ be the monic minimal polynomial of $\rho$, of degree $d\le n$, and write its roots as $\alpha_1=\rho,\ldots,\alpha_d$. Choose a prime $4d\le p\le 8d$ by Bertrand's postulate. Consider the list of $2d$ algebraic integers
+$$
+\alpha_1,\ldots,\alpha_d,\quad \alpha_1^p,\ldots,\alpha_d^p.
+$$
+
+The second block has distinct entries: every embedding of $\mathbb Q(\rho)$ fixing $\rho^p$ must send $\rho$ to a conjugate of modulus $\rho$, hence must fix $\rho$ by strict dominance. Consequently $\mathbb Q(\rho^p)=\mathbb Q(\rho)$. The two blocks are also disjoint. Otherwise their monic irreducible polynomials would coincide, whereas the maximum root moduli of those polynomials are $\rho$ and $\rho^p$.
+
+The absolute Vandermonde product within each block is at least $1$, since its square is the absolute value of a nonzero integer discriminant. The absolute cross-block product is at least $p^d$: it is the absolute norm of $F(\rho^p)$, and
+$$
+F(\rho^p)\equiv F(\rho)^p=0\pmod{p\mathbb Z[\rho]}.
+$$
+The norm is nonzero by disjointness. Thus the absolute determinant of the full Vandermonde matrix is at least $p^d$.
+
+On the other hand, the Vandermonde row at $z$ has Euclidean norm at most $\sqrt{2d}\max(1,|z|)^{2d-1}$. Hadamard's inequality therefore gives
+$$
+p^d\le (2d)^d\rho^{d(p+1)(2d-1)}.
+$$
+Using $p/(2d)\ge 2$ and $(p+1)(2d-1)\le18d^2$ proves the bound. In particular it is independent of $M$.
+
+### An explicit endpoint and exponent cap
+
+Set
+$$
+D=n!\,[2(1+M)]^n .
+$$
+There is a useful cancellation in the adjugate used for both eigen-covectors:
+$$
+\operatorname{adj}(c-xI)=(-1)^{n-1}\operatorname{adj}(U^\mathsf T+xU)\,U.
+$$
+This follows by factoring out $-U^{-1}$ and using $\det U=1$. Each entry on the right is an integer polynomial $P$ of degree at most $n-1$ and coefficient $\ell^1$ norm at most $D$. Indeed each minor has coefficient norm at most $(n-1)![2(1+M)]^{n-1}$, and the final multiplication costs a factor of at most $n(1+M)$. The same determinant estimate gives coefficient norm at most $D$ for $f(x)=\det(U^\mathsf T+xU)$.
+
+For either $\beta=\rho$ or $\beta=\rho^{-1}$, and any such $P$, one has
+$$
+P(\beta)\ne0\quad\Longrightarrow\quad
+D^{-(2n-2)}\le |P(\beta)|\le D^n .
+$$
+Indeed $f$ is reciprocal and monic, so both choices of $\beta$ are algebraic integers with minimal polynomial dividing $f$. The product of $\max(1,|\beta'|)$ over their respective conjugates $\beta'$ is at most the Mahler measure of $f$, which by Jensen's formula is at most its coefficient norm $D$. This proves the upper bound by polynomial evaluation. For the lower bound, the product of $|P(\beta')|$ over conjugates *other than* $\beta$ is at most $D^{n-1}D^{n-1}$, and the absolute norm including $\beta$ is a nonzero integer.
+
+It follows that every finite endpoint in §3.5 has absolute value at most $D^{3n-2}$. Since $s_j\ge1$, if the least admissible exponent exists, it satisfies
+$$
+m\le 1+\frac{(3n-2)\log_2 D}{2\log_2\rho}.
+$$
+In fact, if $m>0$, the preceding sample $s_j^2\rho^{2(m-1)}$ is outside the interval containing the successful sample. By monotonicity it must be at or below a finite left endpoint, regardless of the convention on open endpoints. Thus a good-run-preserving integer abort cap is
+$$
+m_{\max}=1+27n^3\lceil\log_2 D\rceil .
+$$
+
+### Sizes in the matrix power
+
+For completeness, let $C=n!(1+M)^n$, which bounds every entry of $c$ by the cofactor formula for $U^{-1}$ followed by multiplication by $U^\mathsf T$. Put $A_0=(n-1)!(1+C)^{n-1}$. For $0\le u\le m$,
+$$
+\max_{i,k}|(c^u)_{ik}|
+\le A_0 {u+n-1\choose n-1}\rho^u .
+$$
+To see this, the entries of $\operatorname{adj}(I-Zc)$ have coefficient norm at most $A_0$. The degree-$v$ coefficient of $1/\det(I-Zc)$ is a sum of $\binom{v+n-1}{n-1}$ eigenvalue monomials of degree $v$, counted with multiplicity. This argument does not require diagonalizability.
+
+At the least admissible $m$, the sharper exponent inequality gives $\rho^m\le \Theta D^{(3n-2)/2}$. Thus one can cap the absolute entries of all powers used on the good run by the integer
+$$
+K=A_0(m_{\max}+n)^{n-1}\Theta D^{\lceil(3n-2)/2\rceil}.
+$$
+For $m\ge1$, left-to-right binary powering uses at most $2\lfloor\log_2 m_{\max}\rfloor$ matrix multiplications, never constructing an exponent above $m$. With an entry-cap check after each multiplication, dot-product partial sums on **any** run have absolute value at most $nK^2$ when the operands passed their checks. Signed temporaries for those sums therefore need at most $2+\lceil\log_2(1+nK^2)\rceil$ bits.
+
+These estimates address the large-exponent obstacle without assuming a numerical spectral gap for wild quivers. They do not bound the coordinates after conversion to the descended basis, nor the work of obtaining that basis. In particular, the polynomial but unspecified order-selection and macro-step counts cannot be charged to $\widetilde O(n^8L^2)$ using the exponent improvement. I lack the sharper descent and sign-test analysis or a replacement for those stages, so the requested all-input complexity bound remains unresolved.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I can bound the certificate exponent on the wild YES branch by $O(n^2(L+\log n))$, rather than exponential. This uses the positive-semidefinite component assertion in §3.5 and the fact that the adjugates in §3.1 can be bounded **without first forming $c$**. It also gives a bit cap for computing the certificate power. I do not have the required bound for the whole decision algorithm.
+
+### A uniform lower bound on $\rho$ on the branch that must succeed
+
+Let $Q_0$ be the connected acyclic wild quiver from §3.1, in topological order. Write its companion as $I-N$, where $N$ is nonnegative and strictly upper triangular, and let $D=N+N^\top$. I claim that its adjacency spectral radius $\nu$ satisfies
+$$
+\nu\ge 2+\frac{1}{1000}.
+$$
+Indeed, $\nu>2$ by wildness. If $\nu<2+1/1000$, take a positive Perron vector $v$ of $D$. All inequalities $Dv<(2+1/1000)v$ are strict, so one can approximate $v$ by a positive rational vector still satisfying them and scale it to a positive integer vector $x$. For this $x$, the set $T$ of §3.5 is the whole support. The component assertion there would give $2I-D$ positive semidefinite, a contradiction.
+
+Now consider the continuous function
+$$
+p(r)=\operatorname{spr}\!\left(\frac{rN+N^\top}{r+1}\right).
+$$
+At $r=1+1/1000$, monotonicity of the spectral radius of nonnegative matrices gives $p(r)\ge \nu/(r+1)\ge 1$. As $r\to\infty$, the matrix tends to $N$, so $p(r)\to 0$. At some $r_*\ge 1+1/1000$ we thus have $p(r_*)=1$. By Perron–Frobenius,
+$$
+0=\det\big((r_*+1)I-r_*N-N^\top\big)
+ =\det\big(r_*(I-N)+(I-N)^\top\big).
+$$
+Consequently $r_*$ is a Coxeter eigenvalue. Dominance and conjugacy in §3.1 give
+$$
+\boxed{\rho\ge 1+1/1000.}
+$$
+This argument is only needed on wild mutation-acyclic inputs. In an algorithm using §3.1, a candidate failing this lower bound can be discarded rather than requiring a small-gap implementation on NO inputs.
+
+### Explicit endpoint and exponent caps
+
+Return to the selected companion $U$ of the **input**, and put
+$$
+H=n!\,[2(M+1)]^n,\qquad b=\lceil\log_2 H\rceil.
+$$
+Thus $b\le 1+n(\log_2 n+1+L)$. Every entry of $\operatorname{adj}(c-XI)$ has coefficient $\ell_1$-norm at most $H$, since
+$$
+\operatorname{adj}(c-XI)=(-1)^{n-1}\operatorname{adj}(XU+U^\top)U .
+$$
+In fact each minor on the right has coefficient norm at most $(n-1)![2(M+1)]^{n-1}$ by the determinant expansion, and multiplication by $U$ costs at most a factor $n(M+1)$. The same expansion bounds the coefficient norm of $f(X)=\det(XU+U^\top)$ by $H$.
+
+For either $\alpha=\rho$ or $\alpha=\rho^{-1}$ and any entry polynomial $P$ of that adjugate, if $P(\alpha)\ne0$ then
+$$
+H^{-2(n-1)}\le |P(\alpha)|\le H^n .
+$$
+To see this, both choices of $\alpha$ are roots of the monic reciprocal $f$. The product of $\max(1,|\beta|)$ over their respective conjugates $\beta$ is at most the Mahler measure of $f$, hence at most its coefficient norm $H$. Use $|P(\beta)|\le H\max(1,|\beta|)^{n-1}$ at each conjugate. The product of $|P(\beta)|$ over the conjugates other than $\alpha$ is at most $H^{2(n-1)}$, while the absolute norm of the nonzero algebraic integer $P(\alpha)$ is at least one. This gives the lower bound; the upper bound follows from the same pointwise inequality.
+
+In particular every finite endpoint in §3.5 has absolute value at most $H^{3n}$. If the least successful exponent is $m>0$, the previous grid value $s_j^2\rho^{2(m-1)}$ cannot exceed every finite endpoint: beyond those endpoints interval membership is constant. Since $s_j\ge1$, this proves
+$$
+(m-1)\log_2\rho\le \tfrac32 n b .
+$$
+Using $\log_2(1+1/1000)>1/1001$, an explicit safe exponent cap is
+$$
+\boxed{K=1+1502nb.}
+$$
+This cap does not require binary search on a nonmonotone union: one can search for the first grid value meeting each interval's lower-end condition separately, then check its upper-end condition.
+
+### Size of the matrix power
+
+For the successful $m$, direct integer repeated squaring suffices. Indeed
+$$
+\sum_{k\ge0} Z^k c^k
+=\frac{\operatorname{adj}(U+ZU^\top)U}{\det(I-Zc)} .
+$$
+The numerator entries have coefficient norm at most $H$ by the preceding minor bound. The degree-$i$ coefficient of the reciprocal denominator has absolute value at most $\binom{i+n-1}{n-1}\rho^i$, by expanding the product of the reciprocal linear factors and using dominance. Thus for $0\le k\le m$ every matrix entry has absolute value at most
+$$
+H(K+n)^n\rho^m .
+$$
+Since $\rho\le H$, the exponent inequality gives a magnitude bit bound of
+$$
+S=2+(2+2n)b+n\lceil\log_2(K+n)\rceil .
+$$
+Left-to-right binary powering never constructs a power with exponent greater than $m$. It takes at most $2\lceil\log_2(K+1)\rceil$ matrix multiplications, with dot-product temporaries of at most $2S+\lceil\log_2 n\rceil+1$ magnitude bits. On other candidates one may abort the powering stage on exceeding these caps. This analysis covers computing $c^m$ once $m$ is selected, not the subsequent coordinate change into $\Gamma$.
+
+The unresolved issue is the cost **before** this certificate stage. In particular, neither the endpoint bound nor the spectral gap bounds the number of low-progress reductions or the entry sizes in the changing basis. The supplied macro-step theorem has an unspecified polynomial factor, and §3.1 also lacks a cost bound of the required degree. I therefore cannot give explicit caps for those stages that both preserve completeness and fit $\widetilde O(n^8L^2)$.

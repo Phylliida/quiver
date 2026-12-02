@@ -1,0 +1,95 @@
+The fractional-power grid can be retained **without doing sign tests in the extension field**. This gives an exact sign subroutine for the original candidates, so it does not require a new chamber-goodness theorem. It does not, however, give the requested running time: the cost of the extension degree reappears in the coefficient size of the sign query.
+
+Specifically, let $q=2n+1$, and let $P_i^+$ and $P_i^-$ be the entry polynomials for the two chosen adjugate rows, evaluated at $\rho$ and $\rho^{-1}$ respectively. For a query vector $z$ with $|z_i|\le 2^s$, form the integer polynomials
+$$
+A(X)=X^{n-1}\sum_i z_i P_i^+(X),\qquad
+D(X)=\varepsilon X^{n-1}\sum_i z_i P_i^-(X^{-1}).
+$$
+Neither is a Laurent polynomial, since the adjugate entries have degree at most $n-1$. Up to the candidate's outer sign, the desired sign is the sign of
+$$
+F(\rho),\qquad F(X)=X^{2j}A(X)^q+D(X)^q .
+$$
+Indeed, multiplying the original query by the positive number $\rho^{n-1}s_j$ gives $s_j^2 A(\rho)+D(\rho)$. For real $u,v$ and odd $q$, the sign of $u+v$ is the sign of $u^q+v^q$, **including equality**, by strict monotonicity applied to $u$ and $-v$. Taking $u=s_j^2 A(\rho)$ gives the claim. In particular all the candidate decisions are obtainable in $\mathbb Q(\rho)$, with exactly the same zeros as in the stated algorithm.
+
+Here are explicit bounds for this transformation and its zero threshold. With $H$ from §3.5, put
+$$
+K=n2^s H,\qquad C=2K^q,\qquad d_F=4n+(2n-2)q.
+$$
+Then $\|F\|_1\le C$ and $\deg F\le d_F$. These follow by submultiplicativity of coefficient $\ell_1$-norm, including when computing the powers by successive multiplication. In that implementation even the partial sums in a coefficient convolution have absolute value at most $K^q$, since the same convolution bound applies with absolute values. Thus $2+\lceil\log_2 C\rceil$ signed bits suffice for the coefficients and partial sums.
+
+If $F(\rho)\ne0$, then
+$$
+|F(\rho)|\ \ge\ \eta:=C^{-(n-1)}H^{-d_F}.
+$$
+In fact the norm of $F(\rho)$ is a nonzero integer. At each conjugate $\alpha$ the modulus is at most $C\max(1,|\alpha|)^{d_F}$, and the product of the factors $\max(1,|\alpha|)$ is at most $H$ by the Mahler bound in §3.5. This proves the threshold without a minimal-polynomial computation. Given a bracket for $\rho$ as in §3.4, set $R=\Theta+2$ and refine it to width at most $2^{-p}$, where
+$$
+p=2+\left\lceil\log_2(d_F C R^{d_F-1}/\eta)\right\rceil .
+$$
+At either endpoint in $[1,R]$, exact evaluation of $F$ differs from $F(\rho)$ by at most $\eta/4$ by the derivative bound. Comparing its absolute value with $\eta/2$ distinguishes zero, and otherwise its sign is correct. The term $(n-1)\log_2 C$ in this precision is why the base-field reduction alone does not save the desired factor: it still charges $(n-1)(2n+1)s$ precision bits in the bound.
+
+There is also a correctness issue with **the standalone real-root test as specified**. Consider an upper-labelled acyclic quiver with two arrows from vertex $1$ to vertex $2$ and one arrow from vertex $2$ to vertex $3$. It is wild: its Cartan form on $(2,2,1)$ has value $-2$. Give the test the primitive vector $x=(1,1,0)$. Its support $D=\{1,2\}$ is connected and $B_D x_D=2x_D$, so step 2 accepts immediately. But $x$ has Cartan norm zero, whereas every real root has norm two because reflections preserve the norm. Thus even primitivity and sign coherence do not suffice as implicit preconditions for this test. Checking norm two before step 1 would remove this counterexample; if norm two is meant as a promise on the constructed certificate vectors, it needs to be enforced or proved there. This issue does not imply that the decision problem lacks an algorithm of the requested complexity.
+
+I do not have a bound on descent progress or on the sizes in the obtuse basis that gives the required total cost. Also, §3.1 gives no quantitative operation count for order selection: using that stage unchanged as a polynomial-time black box does not establish an eighth-degree bound. The sign transformation resolves neither of those costs, so I cannot certify an $\widetilde O(n^8L^2)$ algorithm on all inputs.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The field extension in §3.1 can be eliminated **without changing the grid or which candidates are good**. This gives an exact sign test, but its precision bound still contains a factor of $2n+1$. I do not obtain the requested total running time.
+
+In detail, put $q=2n+1$, and for an integer query vector $z$ write
+$$
+\lambda_+(z)=A(\rho),\qquad \lambda_-(z)=D(\rho^{-1}),
+$$
+where $A,D\in\mathbb Z[X]$ have degree at most $n-1$. Disregard the overall sign of the candidate, which can be applied at the end. Multiplication by $s_j>0$ gives the sign query
+$$
+\operatorname{sgn}\big(\rho^{2j/q} A(\rho)+\varepsilon D(\rho^{-1})\big).
+$$
+For any real $u,v$ and odd positive integer $q$, one has $\operatorname{sgn}(u+v)=\operatorname{sgn}(u^q+v^q)$, including equality: this is strict monotonicity applied to $u$ and $-v$. Consequently the answer is exactly $\operatorname{sgn}F(\rho)$ for the **integer polynomial**
+$$
+F(X)=X^{q(n-1)}\big(X^{2j}A(X)^q+\varepsilon D(X^{-1})^q\big).
+$$
+This deals with cancellation and with vanishing eigen-covector entries; it requires no genericity condition on $z$.
+
+Here are explicit size and separation bounds for this reduction. Use $H=n!(2(M+1))^n$ from §3.5 and put
+$$
+C=nH\max(1,\|z\|_\infty),\qquad b=2C^q,\qquad k=2q(n-1)+2j .
+$$
+By the adjugate coefficient bound, $\|A\|_1,\|D\|_1\le C$. Thus $\deg F\le k$ and $\|F\|_1\le b$. Ordinary polynomial powering, multiplying one factor at a time, also bounds all partial coefficient sums in the construction by $b$, by the same $\ell_1$ estimate.
+
+If $F(\rho)\ne0$, then
+$$
+|F(\rho)|\ \ge\ \eta:=b^{-(n-1)}H^{-k}.
+$$
+Indeed, $\rho$ is an algebraic integer, so the norm of $F(\rho)$ is a nonzero integer. At each other conjugate $\alpha$ of $\rho$, the factor in that norm is bounded by $b\max(1,|\alpha|)^k$. The product of the $\max(1,|\alpha|)$ is at most the Mahler measure of $f$, hence at most $H$. This proves the inequality using only the degree-$\le n$ field.
+
+For example, a sufficient absolute approximation precision for $\rho$ is $2^{-P}$ with
+$$
+P=2+\left\lceil\log_2\!\left(\frac{(k+1)b(\Theta+2)^k}{\eta}\right)\right\rceil .
+$$
+For a dyadic approximation $a$ of that accuracy, the derivative bound on the segment from $\rho$ to $a$ gives $|F(a)-F(\rho)|\le\eta/4$. Exact dyadic evaluation followed by comparison of $|F(a)|$ with $\eta/2$ therefore distinguishes zero, and otherwise the sign is that of $F(a)$. In particular, no bisection for $\rho^{1/q}$ is needed.
+
+**What this does not resolve.** The precision contains $n\log_2 b$, and $\log_2 b=1+q\log_2 C$. Thus reducing the field degree this way trades it for coefficient growth: the precision bound still has a term of order $n^2\log_2\max(2,\|z\|_\infty)$. It does not justify a smaller entry cap, and it does not reduce the number of descent runs. Separately, the unspecified polynomial in the macro-step count of §3.2 and the unspecified order-selection cost of §3.1 cannot be charged to the target bound merely by substituting this sign test. I lack explicit low-degree bounds or replacement algorithms for those stages, so this is only a sign-query reduction, not an $\widetilde O(n^8L^2)$ decision algorithm.
+
+
+
+
+
+
+

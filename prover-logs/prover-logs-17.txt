@@ -1,0 +1,108 @@
+I get a global linear bound for the subclass
+$$
+a_{ij}\in\{0\}\cup\mathbb Z_{\le -3}\qquad(i\ne j).
+$$
+In this subclass the **plain largest-decrease strategy** takes at most $n^2(X+1)$ moves. The charge is to initial root depth, not to the height drop of any reduction. In particular, it can pay for a long sequence of doubly small firings. I do not get the bound for arbitrary $A$.
+
+### A depth certificate for the subclass
+
+Use coordinates in $\Pi_\varphi$, whose Gram matrix is $A$ after ordering. Write $c_i$ for the coordinates of a positive root, and put $m_{ij}=-a_{ij}$ for $i\ne j$. Call $j$ a neighbor of $i$ if $m_{ij}>0$. The key invariant along a sequence of simple reflections that increase positive roots coordinatewise is:
+
+> At every index $i$ where a strict increase is possible, some neighbor $j$ satisfies $c_j\ge c_i$.
+
+Indeed, a strict increase at $i$ means
+$$
+\sum_{j\ne i}m_{ij}c_j>2c_i.
+$$
+The invariant holds at a simple root: every index admitting an increase has coefficient zero and is adjacent to the support. Suppose we now increase at $i$, and let $M$ be the largest coefficient of a neighbor of $i$. By the invariant, $M\ge c_i$, and by the edge hypothesis the new coefficient satisfies
+$$
+c_i'=\sum_{j\ne i}m_{ij}c_j-c_i\ \ge\ 3M-c_i\ \ge\ 2M.
+$$
+This proves two facts at once. First, $c_i'\ge 2c_i$. Second, the invariant persists: every neighbor of $i$ now has a neighbor at least as large as itself, the index $i$ itself no longer admits an increase because its pairing changed sign, and all nonneighbors are unaffected.
+
+Every positive real root $\beta$ can be built by such an increasing sequence from a simple root. To see this, descend in the opposite direction: writing $\beta=\sum_i c_i\pi_i$, the identity
+$$
+2=\sum_i c_i\langle\beta,\pi_i\rangle
+$$
+gives an index with $c_i>0$ and positive pairing. Unless $\beta$ is simple, it has another nonzero coordinate, so reflection at $i$ leaves it positive by the root sign property. The sum of coordinates strictly decreases, and reversing the resulting path gives the desired sequence.
+
+Now charge an increasing sequence to
+$$
+Q(c)=\sum_{i:c_i>0}(1+\log_2 c_i).
+$$
+Each reflection increases $Q$ by at least one: it either introduces a positive integer coordinate or at least doubles a positive coordinate. At a simple root $Q=1$. Thus the reverse path from $\beta$ to a simple root, followed by one reflection to a negative root, certifies
+$$
+\operatorname{dp}(\beta)\le Q(c)
+\le n\left(1+\log_2\frac{h(\beta)}{h_{\min}}\right).
+$$
+The last inequality uses $c_i h_{\min}\le h(\beta)$ for every positive coordinate. Importantly, this certificate uses the coordinates only in the **proof**; the strategy need not compute $\Pi_\varphi$.
+
+### Descent count and limitation
+
+Choose the admissible move of largest height decrease, breaking ties lexicographically by ordered index pair. This needs only a scan of the pairs with the height comparisons of the problem. By the proved depth-drop result, each move spends at least one unit of total depth, whose initial value is at most $n^2(X+1)$ by the certificate. A positive pair always supplies an admissible move on its taller member: without a sign flip this is immediate, with an ordinary sign flip it follows from F2, and in the dihedral compression case it follows from $0<2h(x)-h(y)<h(y)$. Hence the terminal state is obtuse and is $\Pi_\varphi$.
+
+The missing step for the full question is not just a better constant in this certificate. On a double edge, the estimate becomes $c_i'\ge 2M-c_i$, which allows alternating increases by just one; initial ordinary depth can then be exponential in $X$. Single edges also invalidate the doubling argument. A generalization along this route would need a substitute for ordinary depth that discounts long affine plays **and** provably decreases under macro-steps available in the current state. The certificate above does not establish such a substitute.
+
+
+
+
+
+
+I get a linear-in-$X$ bound for a subclass: if $A$ has **no affine principal submatrix**, single moves suffice, and the number of moves is at most
+$$
+n\left[(2n^2+1)n\bigl(1+\lfloor X/\log_2(513/512)\rfloor\bigr)+2n^2+1\right].
+$$
+This does not give the requested rank dependence or cover affine pieces. The argument uses dyadic-scale accounting on **simple-root coordinates**, rather than on firing weights. One part of it, a bound on the number of positive-semidefinite blocks in a simple-root descent, holds for arbitrary $A$.
+
+### A block bound in arbitrary type
+
+Use coordinates in $\Pi_\varphi$, and let $\beta$ be any positive real root of height at most $H_0$. There is an auxiliary descent that repeatedly reflects $\beta$ in a simple root $\pi_i$ with $\langle\beta,\pi_i\rangle>0$, stopping when $\beta$ is simple. Indeed, writing $\beta=\sum_i c_i\pi_i$, such an $i$ exists by
+$$
+2=\sum_i c_i\langle\beta,\pi_i\rangle.
+$$
+At a nonsimple root the reflection remains positive: some coordinate other than $i$ is positive and does not change. The $i$-th coordinate strictly decreases, so termination follows. This auxiliary descent is for analysis only; it need not be playable on the state.
+
+Put $q=513/512$. Give each positive coordinate the bin $\lfloor\log_q c_i\rfloor$, with a separate bin for zero. Since $c_i\le 2^X$ and no coordinate increases, at most
+$$
+B=n\bigl(1+\lfloor X/\log_2 q\rfloor\bigr)
+$$
+steps change a bin.
+
+**Every contiguous block without a bin change fires a positive-semidefinite principal subset.** To see this, let $D$ be the nodes fired in the block and $u_i$ the lower endpoint of the coordinate bin at node $i\in D$. At a firing of $i$, its old and new coordinates satisfy
+$$
+c_i+c_i'=\sum_{j\ne i}(-a_{ij})c_j.
+$$
+Both coordinates on the left are less than $qu_i$. Keeping just the terms in $D$ on the right gives, for every $i\in D$,
+$$
+(A_Du)_i>-2(q-1)u_i.
+$$
+If $D$ were not positive semidefinite, take the witness $K,v$ from the pattern lemma. Dropping the off-diagonal terms outside $K$ only increases the left side, so
+$$
+-\sum_{i\in K}u_i
+\ \ge\ v^\top A_Ku_K
+\ >\ -2(q-1)\sum_{i\in K}v_i u_i
+\ \ge\ -\frac{462}{512}\sum_{i\in K}u_i,
+$$
+a contradiction. Thus the whole auxiliary descent has at most $B$ exceptional firings and $B+1$ positive-semidefinite blocks. In particular there is no factor counting possible witnesses.
+
+### Turning the block bound into a state-move bound when there are no affine principal submatrices
+
+Under this extra hypothesis every block above fires a positive **definite** subset. Indeed, a singular connected component of a positive-semidefinite principal submatrix has corank one by Perron–Frobenius applied to $2I-A_C$.
+
+Each definite block has length at most $2n^2$. In its finite root system, count the positive roots $\delta$ with $\langle\beta,\delta\rangle>0$. A firing lowers this count by exactly one, since the simple reflection permutes all positive roots other than its own simple root. The bound follows from the finite simply-laced positive-root counts: $r(r+1)/2$ for $A_r$, $r(r-1)$ for $D_r$, and $36,63,120$ for the exceptional types, each at most $2r^2$.
+
+For the amortization, define $d(z)$ to be the shortest gallery length from the $\Pi_\varphi$ chamber to a chamber where $z$ is negative. The auxiliary descent, followed by reflection in the final simple root, shows that **each starting vector** has
+$$
+d(z)\le B+2n^2(B+1)+1.
+$$
+
+The deterministic state strategy is to take the lexicographically first positive pair and reflect its higher member $y$ in its lower member $x$, orienting the result positively. This is a single admissible move: without sign flip it subtracts a positive height; with sign flip, admissibility follows from (F2) for an uncompressed pair, and directly from $h(x)<h(y)$ for pairing two.
+
+Here is why this strategy strictly lowers $\sum_i d(\gamma_i)$, using galleries relative to the target chamber throughout. Write $p=\langle x,y\rangle$ and let $z$ be the new positive root.
+
+* **Without sign flip**, $y=px+z$. Take a shortest gallery inverting $y$. If it inverts $z$ earlier, we are done. Otherwise it must cross the wall of $x$ earlier: at the endpoint $x,z$ cannot both be positive, and the last wall is that of $y$, distinct from both. Reflect the gallery suffix after the crossing of $x$ in that wall. The crossing step disappears, and the reflected endpoint inverts $s_xy=z$. Thus $d(z)<d(y)$.
+* **With sign flip**, $z=px-y$ and $p\ge2$. Put $a=\langle y,z\rangle=p^2-2\ge2$. Every chamber inverting $y$ also inverts $z$. In fact, set $t_0=0$, $t_1=1$, $t_{k+2}=a t_{k+1}-t_k$. The vectors $t_{k+1}y-t_kz$ for $k\ge0$ are real roots: the first two are $y$ and $-s_yz$, and $s_y s_z$ takes each to the one two places later. They are distinct and positive since $t_{k+1}>t_k$ and $h(y)>h(z)$. A chamber where $y$ is negative and $z$ positive would invert all of them, impossible for a finite gallery. On a shortest gallery inverting $y$, the distinct wall of $z$ must therefore have been crossed strictly earlier.
+
+Consequently the initial sum of these gallery bounds pays for the entire run, giving the stated count. The strategy itself needs no target simple coordinates or galleries, just pairings and height comparisons. It ends at an obtuse state, hence at $\Pi_\varphi$.
+
+**Where the argument stops:** in the general case, the bin argument still bounds the number of blocks, but one affine block can contribute exponentially to $d(z)$. It is not enough to compress the *auxiliary* gallery: its affine nodes are target simple roots, not necessarily state vectors on which a type-4 macro-step is available. I do not have a gallery quantity that both discounts those blocks and provably decreases under available state macro-steps. Thus the general $c\,n^3(X+1)$ bound remains unresolved here.

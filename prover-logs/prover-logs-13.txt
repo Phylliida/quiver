@@ -1,0 +1,196 @@
+The key is to select a parabolic subsystem using **relative pairings**. Include every vertex where the pairing is positive or only slightly negative relative to the coordinate. The selected subsystem is always finite or affine. Moreover, after reducing against the *whole* subsystem, some coordinate must have dropped by an inverse-polynomial fraction: otherwise every excluded pairing is still negative, which is incompatible with norm $2$.
+
+Write $B=2I-A$, so $B$ is the weighted adjacency matrix. Use the thresholds
+$$
+\epsilon=\frac{1}{100(n+1)},\qquad \eta=\frac{\epsilon}{4}.
+$$
+
+### 1. The spectral gap used to select the subsystem
+
+For a connected graph with nonnegative integral edge multiplicities on at most $n$ vertices, its adjacency spectral radius $\rho$ satisfies
+$$
+\rho\le 2\qquad\text{or}\qquad \rho>2+\epsilon.
+$$
+
+Here is a proof with the quantitative bound. A connected graph with $\rho>2$ contains a simply laced affine diagram (including the double-edge affine diagram) as a **proper subgraph**, where one may delete edges as well as vertices. To recall why, a multiple edge contains the affine double edge, a cycle is affine, and a vertex of degree at least four contains the affine four-arm star. In a tree of maximum degree three, two branching vertices give an affine $D$ subgraph by taking the path between two closest branching vertices and two extra neighbors at each end. A path is finite type. In the remaining case of a three-arm star, write the arm lengths as $p-1,q-1,r-1$ in increasing order. The finite/affine $ADE$ classification (or the Schur complement at the center) gives $\rho>2$ precisely when $1/p+1/q+1/r<1$. Such a triple dominates one of $(3,3,3),(2,4,4),(2,3,6)$, giving an affine subgraph.
+
+The primitive affine null vector $\delta$ has entries between $1$ and $6$, by the affine $ADE$ diagrams. Extend it by zero. If there is an extra edge on its support, its quadratic form for $2I-B$ is now at most $-2$. Otherwise there is an adjacent outside vertex; giving that vertex coordinate $1/2$ makes the quadratic form at most $1/2-1=-1/2$. In both cases the squared Euclidean length is at most $36n+1$. The Rayleigh quotient proves the gap.
+
+### 2. The algorithm
+
+Reject the zero vector and mixed-sign vectors, and negate a nonpositive input. Reject unless $(v,v)=2$ and the support is connected. In the following loop, work on the current support $D$, so every coordinate under consideration is strictly positive. Coordinates outside $D$ remain zero within this iteration.
+
+1. Compute $g_i=(v,e_i)$ and take
+   $$
+   P=\{i\in D:g_i\ge -\epsilon v_i\}.
+   $$
+   Every component of $P$ is finite or affine: indeed,
+   $$
+   B_Pv_P\le (2+\epsilon)v_P
+   $$
+   coordinatewise, whence $\rho(B_P)\le 2+\epsilon$ by the positive-vector bound for the spectral radius. Apply the gap above. Also $P$ is nonempty since $\sum_i v_i g_i=2$.
+2. If $P=D$, **accept**.
+3. Otherwise, for each component $C$ of $P$, use the parabolic reduction below. It computes the result of firing vertices of $C$ with positive pairing until every pairing on $C$ is nonpositive. Different components do not interact. Denote the resulting vector by $v'$.
+4. If $v'$ has a negative coordinate, **reject**. Otherwise replace $v$ by $v'$, check connected support again, and repeat.
+
+Here *firing* means applying the given simple reflection, even in the conceptual reduction where we do not implement individual firings.
+
+The support and acceptance checks use the following elementary facts.
+
+* A positive real root has connected support. Indeed, from a nonsimple positive real root one can descend by a positive pairing; the reflected root is still positive by sign coherence, since another coordinate stays positive. Reversing this descent builds the root from a simple root by coordinate increases, and adding a new vertex in such an increase requires a neighbor already in the support.
+* On a connected finite or affine diagram every nonnegative integral vector of norm $2$ is real. To see this, a mixed-sign integral vector has norm at least $4$: its positive and negative parts each have positive even norm, and their cross pairing is nonpositive. In affine type the strict positivity here follows because each part has proper support and the kernel is spanned by the strictly positive null vector. Thus positive-pairing descent from a norm-$2$ vector cannot create mixed signs, and as long as the vector is not simple it stays nonnegative and lowers height. It must reach a simple root. This proves the acceptance rule in step 2 without executing that descent.
+
+### 3. Polynomial-time parabolic reduction
+
+We give the details because bounding just the *number* of parabolic reductions would not suffice. For a component $C$ write $z=v_C$ and let
+$$
+c_i=\sum_{j\notin C}B_{ij}v_j,\qquad g_C=A_C z-c .
+$$
+The exterior is fixed. The component reflections preserve
+$$
+F(z)=z^\mathsf{T}A_Cz-2c^\mathsf{T}z .
+$$
+
+**Finite type.** Interpret the pairings $g_i$ as the simple-root pairings of a point in the Euclidean finite root space (roots have squared length $2$). Firing reflects that point across the corresponding simple wall. Firing positive pairings takes it to the closed antidominant chamber in at most the number of positive roots: each firing decreases the number of separating root hyperplanes by one. Here and below separation can be counted relative to an interior point of the target chamber, counting only hyperplanes strictly separating the two points. The finite $ADE$ systems have $O(n^2)$ positive roots. Thus these firings may simply be executed.
+
+**Affine type.** Choose an extending vertex $0$ with $\delta_0=1$ whose removal leaves the associated finite diagram. Write $\alpha_i$ for the finite simple roots and $\theta=\sum_{i\ne0}\delta_i\alpha_i$ for the highest root. Set
+$$
+L=c^\mathsf{T}\delta .
+$$
+Crucially, $L>0$: $C$ is a proper component selected inside a connected positive support, so it has an edge to a positive exterior coordinate. Represent the pairings by the finite Euclidean point $p$ determined by $(p,\alpha_i)=g_i$ for $i\ne0$. Since $\delta^\mathsf{T}g_C=-L$, the omitted pairing is
+$$
+g_0=-L-(p,\theta).
+$$
+Thus the component reflections on $p$ are the finite simple reflections and reflection in $(p,\theta)=-L$. The target is the closed alcove
+$$
+(p,\alpha_i)\le0\quad(i\ne0),\qquad (p,\theta)\ge-L .
+$$
+This is the usual affine Weyl alcove, with scale $L$ and antidominant sign; the description includes finite rank one.
+
+For clarity, we use two standard affine Weyl facts: the reflecting hyperplanes are $(p,\alpha)=kL$ for finite roots $\alpha$ and integers $k$, and each orbit meets the closed alcove in a unique point. In particular, conceptual positive-pairing firing terminates at that point: reflecting across a violated alcove wall decreases the separating-hyperplane count by one, since the alcove and its reflection are adjacent. This conceptual path only decreases coordinates of $z$, but can be long. Compute its endpoint as follows instead:
+
+1. Express $p$ in the finite simple-root basis and reduce each coefficient modulo $L$ into $[0,L)$. This stays in the affine orbit: translation by $L$ times any finite root is in the group. Indeed the two parallel reflections for $\theta$ at levels $0$ and $-L$ give such a translation, and finite conjugation gives the other roots.
+2. Fold the reduced point into the alcove by violated-wall reflections. This now costs only polynomially many reflections. The reduced point has length at most $\sqrt{2}nL$, so each finite-root pairing has magnitude at most $2nL$. On the target alcove each such pairing has magnitude at most $L$ by the highest-root bound. There are therefore only $O(n)$ separating hyperplanes per finite root initially. Each fold decreases the count, giving $O(n^3)$ folds.
+3. Read off the terminal pairings $g_C^*$ and recover the terminal vector by
+   $$
+   A_Cz^*=g_C^*+c,\qquad F(z^*)=F(z).
+   $$
+   The linear equations determine a line parallel to $\delta$. Along this line, adding $t\delta$ changes $F$ by $-2Lt$, so the last equation is **linear** in the remaining parameter and determines it uniquely.
+
+The computation therefore recovers exactly the integral vector of the conceptual decreasing path, not merely a vector with the same pairings. In particular $v'\le v$ coordinatewise. If there is a negative coordinate at the endpoint, there is also a positive unchanged coordinate outside $P$, so rejection is valid by sign coherence. In all other cases the iteration preserves rootness because the conceptual path consists of Weyl reflections.
+
+### 4. Progress and bit complexity
+
+Suppose the reduction did not reject. If every coordinate retained at least $(1-\eta)$ times its old value, then for each excluded vertex $i\in D\setminus P$ we would have
+$$
+(Bv')_i\ge(1-\eta)(Bv)_i
+   >(1-\eta)(2+\epsilon)v_i>2v_i=2v'_i .
+$$
+Thus every excluded pairing would still be negative. All selected pairings are now nonpositive, so $(v',v')=\sum_i v'_i(v',e_i)\le0$, contradicting norm $2$. Consequently **some positive coordinate drops by more than an $\eta$ fraction**.
+
+Use the potential $\sum_i\log(1+v_i)$ on nonnegative iterates. No term increases, and for the coordinate just found the ratio of new to old $1+v_i$ is at most $1-\eta/2$, since $v_i\ge1$. Hence the potential drops by at least $\eta/2$ using natural logarithms. Its initial value is $O(n(s+1))$, giving $O(n^2(s+1))$ iterations.
+
+Finally, stored nonnegative iterates never exceed the input coordinatewise. Component inputs $c,g_C,L$ therefore have bit size $O(s+\log(n+1)+\log(\beta+1))$ up to constant factors. The finite and affine fold computations use polynomially many reflections with polynomial-bit data: in pairing coordinates these are integral linear or affine updates with bounded diagram coefficients and offset of size $O(L)$. Even the crude bound of a polynomial number of bits of growth over polynomially many such updates suffices. Basis conversions and endpoint recovery are rational linear solves of order at most $n$ followed by evaluation of $F$ and one scalar division; fraction-free elimination and determinant bounds give polynomial operation counts and bit sizes. The affine diagram data can be obtained from the finite/affine diagrams or by solving for the primitive kernel vector and matching the diagram. No large reflection word or translation is expanded.
+
+This gives the required polynomial bound both on the number of integer arithmetic operations and on their operand sizes, including on norm-$2$ inputs that are not roots.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Use a phase in which each coordinate is allowed to decrease by a small **relative** amount. At the start of the phase, one can identify a set of vertices containing every vertex that could fire before any coordinate exceeds its allowed decrease. The key is that this set induces a positive-semidefinite diagram. One can therefore fold on the **whole set**, without predicting the order of firings.
+
+Write $B=2I-A$, so $B$ is the symmetric adjacency matrix with multiplicities. We use the standard finite and affine ADE classification, including the usual description of an affine Weyl group by its reflecting hyperplanes.
+
+### 1. A spectral gap for diagrams
+
+Set $\epsilon=(n+2)^{-20}$. For every connected subdiagram $D$,
+$$
+\rho(B_D)>2\quad\Longrightarrow\quad \rho(B_D)>2(1+\epsilon).
+$$
+
+Here is a proof with deliberately loose bounds. An edge of multiplicity at least $3$ gives spectral radius at least $3$, so assume all multiplicities are at most $2$. Grow connected induced subdiagrams one vertex at a time, stopping at the first indefinite one. Its predecessor $F$ is connected finite or affine. Write the new Cartan matrix as
+$$
+\begin{pmatrix}A_F&-b\\-b^\top&2\end{pmatrix}.
+$$
+If $F$ is affine, its primitive positive null vector $\delta$ has entries at most $6$ by the classification. The vector $(2\delta,1)$ has quadratic form $2-4b^\top\delta\le-2$ and squared Euclidean norm at most $144n+1$.
+
+If $F$ is finite, use the vector $(A_F^{-1}b,1)$. Its quadratic form is the negative Schur complement value $2-b^\top A_F^{-1}b$, hence is at most $-1/\det A_F$. A connected finite ADE matrix has determinant at most $n+2$. Also,
+$$
+\|A_F^{-1}\|_2\le\operatorname{tr}(A_F^{-1})\le n(n+2)^3:
+$$
+each diagonal cofactor is the determinant of a union of at most three finite components, by the degree bound for ADE trees. Since $\|b\|_2\le2\sqrt n$, the squared norm of the test vector is at most $1+4n^3(n+2)^6$. In both cases the Rayleigh quotient is strictly below $-2\epsilon$. Extending the test vector by zeros proves the claim.
+
+### 2. The algorithm
+
+Reject zero and mixed signs, negate a negative input, and reject unless $(v,v)=2$. In each phase write $x$ for the current nonnegative vector and $D$ for its positive support.
+
+* Reject if $D$ is disconnected. If $D$ is finite or affine, use the finite or affine root test described below and stop.
+* Otherwise form
+  $$
+  T=\{i\in D:(Bx)_i\le 2(1+\epsilon)x_i\}.
+  $$
+  Every component of $T$ is finite or affine: indeed $B_Tx_T\le 2(1+\epsilon)x_T$ and $x_T$ is strictly positive, so the spectral-radius bound and the gap prove the assertion. In particular $T\ne D$.
+* **Fold on $T$:** in each component $C$ of $T$, compute the endpoint of firing vertices $i\in C$ with $(x,e_i)>0$ until all pairings on $C$ are nonpositive. Do not implement this by individual firings; the polynomial implementation is given below. Call the result $y$.
+* Reject if $y$ has a negative coordinate. Otherwise start the next phase with $y$.
+
+For the support tests, recall why it suffices to test in the diagram on the support: a nonsimple positive real root has a positive pairing somewhere, and firing such a vertex leaves a positive root, by sign coherence. A positive pairing cannot occur outside the support. Thus descent to a simple root stays inside the original support, proving the parabolic root criterion and also connectedness of the support (a reflection in one connected component cannot annihilate a nonzero vector in another).
+
+For a connected finite support, all lattice vectors of squared length $2$ are roots in the simply laced finite root lattice. For a connected affine support, choose an extending vertex $0$ of mark $1$. Subtract $x_0\delta$ to get a vector in the underlying finite root lattice of the same squared length $2$. It is a finite root, and all its integral $\delta$-shifts are real roots by the untwisted affine root description. This includes the double-edge affine diagram of rank two. Thus, after the norm check, the finite and affine terminal tests simply accept.
+
+### 3. Polynomial implementation of the fold
+
+Components of $T$ have no edges to each other, so they can be treated independently. In a component $C$ let $p_i=(x,e_i)$, **including the contribution from outside** $C$. A firing changes only coordinate $i$, subtracting $p_i$ there. Thus every legal firing is coordinatewise nonincreasing, whether or not its result is nonnegative.
+
+For finite $C$, the pairings are those of a weight in the finite reflection representation. Firing a positive pairing folds the weight toward the antidominant chamber. There are at most as many firings as positive roots: each firing removes one separating hyperplane. This is $O(n^2)$ by ADE classification.
+
+For affine $C$, the following gives details of both the acceleration and the lift from pairings back to coordinates. Write $\delta$ for its primitive null root, extended by zeros, and put
+$$
+L=-(x,\delta).
+$$
+Then **$L>0$**: the internal contribution vanishes, and $C$ has an edge to the positive exterior since $D$ is connected and $T\ne D$. The value $L$ is invariant under all the component reflections. This avoids any level-zero affine folding problem.
+
+Choose an extending vertex $0$ of mark $1$, let $J=C\setminus\{0\}$, and use the finite root space on $J$ with simple roots $\alpha_j$ and highest root $\theta$. Encode the pairings by the rational weight $\lambda$ given by $(\lambda,\alpha_j)=p_j$ for $j\in J$. Then
+$$
+p_0=-L-(\lambda,\theta).
+$$
+Reflections on $J$ are the usual finite reflections of $\lambda$, and reflection at $0$ is reflection in $(\lambda,\theta)=-L$. The desired closed alcove is therefore
+$$
+(\lambda,\alpha_j)\le0\quad(j\in J),\qquad (\lambda,\theta)\ge-L.
+$$
+These are the ordinary affine Weyl walls scaled by $L$, with the antidominant sign convention. In particular the translations include $L$ times the finite root lattice: the parallel reflections for $\theta$ give translation by $\pm L\theta$, and finite conjugates give the translations for all roots.
+
+Compute the alcove representative as follows:
+
+1. In finite simple-root coordinates, round each coefficient of $\lambda$ modulo $L$ into $[-L/2,L/2]$. This is an orbit-preserving translation.
+2. From this rounded point reflect in violated alcove walls until none is violated.
+
+The second step takes polynomially many reflections. Indeed the hyperplanes are $(\lambda,\alpha)=kL$ for finite positive roots $\alpha$ and integers $k$. At the rounded point the absolute pairing with any finite root is at most $nL$, since $|(\alpha_j,\alpha)|\le2$. Thus only $O(n)$ hyperplanes per positive root can strictly separate the point from the target alcove interior. Reflecting in a violated wall decreases the separating count by one: the target alcove and its reflection across that wall are adjacent. This argument works for points on hyperplanes as well, counting only strict separations. The unique closed-alcove representative is exactly the one obtained by legal firings from the **unrounded** point, by the same separating-count argument there, without any runtime claim for that unaccelerated sequence.
+
+To lift the resulting pairings, keep the exterior coordinates fixed and solve the linear pairing equations on $C$. Their solutions form a line parallel to $\delta$. Impose the original squared norm on this line: changing a solution $z$ to $z+t\delta$ changes its norm by $-2Lt$, since $(z,\delta)=-L$ and $\delta$ is null. Thus there is a unique lift with the original norm, computed by rational linear algebra and one linear equation. It is integral, because the legal reflection sequence from the unrounded input provides such a lift. In particular, the endpoint computed by acceleration is coordinatewise no larger than the input; the rounding itself need not have this property.
+
+### 4. Progress, correctness, and bit bounds
+
+Every fold is a Weyl-group action on the input. A positive coordinate outside $T$ remains unchanged, so an endpoint with a negative coordinate is mixed and cannot be a real root. All rejections and both terminal acceptances are therefore sound.
+
+The progress estimate uses only the **endpoint**. Suppose it is nonnegative and every $i\in D$ still satisfies $y_i\ge x_i/(1+\epsilon)$. For $i\in D\setminus T$ we then have
+$$
+(By)_i\ge (Bx)_i/(1+\epsilon)>2x_i=2y_i.
+$$
+On $T$ all pairings are nonpositive by the fold, and off $D$ they are nonpositive because $y$ is nonnegative and zero there. This would imply
+$$
+2=(y,y)=\sum_i y_i(y,e_i)\le0.
+$$
+Consequently **some coordinate drops below $x_i/(1+\epsilon)$ in every nonrejecting fold**. No coordinate increases. The nonnegative potential $\sum_i\log(1+x_i)$ thus drops by at least $\log(1+\epsilon)/2$: for $x_i\ge1$, the ratio $(1+x_i)/(1+x_i/(1+\epsilon))$ is at least $2(1+\epsilon)/(2+\epsilon)$, whose logarithm is at least $\log(1+\epsilon)/2$ up to an $O(\epsilon^2)$ correction. More simply, the uniform lower bound $\epsilon/4$ follows directly from this ratio for $0<\epsilon\le1$. Using the latter bound gives $O(n(s+1)/\epsilon)$ phases, polynomial in the required parameters. Hence the algorithm terminates, completing correctness.
+
+Finally, each phase starts with coordinates bounded by their original magnitudes. Finite folding uses polynomially many simple reflections, as does the affine computation **after rounding**; a single reflection increases bit length by at most $O(\log(n+1)+\log(\beta+1))$ in integral coordinate or pairing representations. Rational finite weights can be stored with a common denominator $\det A_J$, unchanged by the scaled affine reflections. All linear solves and norm lifts use polynomial-size matrices with polynomial-bit data, so determinant bounds give polynomial bit lengths and exact polynomial arithmetic cost. Together with the phase bound, this gives the claimed polynomial bound on both the number of integer operations and their operand sizes.

@@ -1,0 +1,434 @@
+With the stated definition of depth, the granted **[proved] Depth** assertion formally gives the requested bound with $c=k=1$. However, that assertion is false with this definition, so the deduction does not give a valid theorem about the actual root systems.
+
+Indeed, take length in $W=\langle s_1,\ldots,s_n\rangle$ with respect to the given generators. At the start, $\gamma_i=\pm e_i$, so $s_i(\gamma_i)=-\gamma_i\notin P$. The identity does not take $\gamma_i$ out of $P$. Hence
+$$
+\operatorname{dp}(\gamma_i)=1,\qquad \sum_i\operatorname{dp}(\gamma_i)=n.
+$$
+Run the largest-decrease rule, breaking ties lexicographically. Each step is of type 1 and requires checking only $n(n-1)$ candidate moves. By the granted assertion, each step strictly lowers the nonnegative integer total depth, so there are at most $n\le n(X+1)$ steps. The terminal state is obtuse: for any positive pair with $h(x)<h(y)$, reflecting $y$ in $x$ is admissible. In the no-flip case this follows by subtraction; in the flip case it follows from (F2) for an uncompressed step, and in the compression branch the *single* move has new height $2h(x)-h(y)<h(y)$. Thus **[proved] Obtuse states** identifies the endpoint with $\Pi_\varphi$.
+
+The inconsistency is that every state vector lies in $P$, so its depth is **at least one**. The initial total $n$ is therefore already the minimum, and the granted strict decrease would prohibit even a first move. For an explicit contradiction take type $A_2$ with $\varphi(e_1)=-1$ and $\varphi(e_2)=2$. The start is $(-e_1,e_2)$, and its unique admissible move replaces $e_2$ by $e_1+e_2$. Yet
+$$
+s_2(e_1+e_2)=e_1\notin P,
+$$
+so the replacement also has depth one: total depth stays at two.
+
+If length in the depth definition is instead taken with respect to the reflections in $\Pi_\varphi$, the contradiction disappears, but so does the initial-depth bound. The formal proof above applies only to the premises as written.
+
+
+
+
+
+
+
+
+
+
+
+The target-length definition fixes the depth issue. The **depth certificate**, however, was stated in §4 only for multiplicities in $\{0\}\cup\mathbb Z_{\ge3}$. It is false without that restriction.
+
+Take the affine matrix
+$$
+A=\begin{pmatrix}2&-2\\-2&2\end{pmatrix}
+$$
+and $\varphi(e_1)=\varphi(e_2)=1$, so $\Pi_\varphi=\{e_1,e_2\}$. Put $\delta=e_1+e_2$. Both reflections fix $\delta$. For $m\ge1$ and $\{i,j\}=\{1,2\}$,
+$$
+s_i(e_i+m\delta)=e_j+(m-1)\delta,\qquad
+s_j(e_i+m\delta)=e_j+(m+1)\delta.
+$$
+Thus $e_i+m\delta$ is a positive real root: repeatedly taking the first reflection reaches a simple root in $m$ steps. Moreover, **its target depth is exactly $m+1$**. Each reflection changes the level $m$ by only one while it is positive, so at least $m$ reflections are needed to reach level zero, and one more is needed to become negative. Reflecting downward each time attains this bound.
+
+In particular, $\beta=e_1+16\delta$ has target coordinates $(17,16)$, and the proposed certificate would give
+$$
+17=\operatorname{dp}(\beta)
+\le (1+\log_2 17)+(1+\log_2 16)<11.
+$$
+
+If the certificate is meant as an **additional assumption**, the requested count follows immediately: the initial total depth is at most $n^2(X+1)$, and the deterministic largest-decrease rule with lexicographic tie-breaking spends at least one unit per single move. At termination there is no positive pair, since reflecting the taller vector of such a pair in the shorter gives an admissible move by §3; hence the endpoint is $\Pi_\varphi$. This gives $c=1$, $k=2$ under the certificate, with only $n(n-1)$ candidate moves to check per step. It does not prove the all-matrix theorem, because the certificate already fails in affine rank two.
+
+
+
+
+
+
+Yes. One partial result is that **a descent bound lifts from a standard parabolic subgroup to an arbitrary ambient matrix**, provided the chamber change lies in that subgroup. In this case every position outside the parabolic needs only **one reduction**, even if its starting height is large and the ambient form is indefinite.
+
+### Parabolic lifting theorem
+
+Let $I\subsetneq\{1,\ldots,n\}$ be a given nonempty index set, let $r=|I|$, and suppose $\Pi_\varphi=w\{e_1,\ldots,e_n\}$ for some $w\in W_I=\langle s_i:i\in I\rangle$. Suppose a deterministic strategy normalizes the signed starting basis on $I$ in at most $M$ macro-steps. Then the full basis can be normalized in at most
+$$
+M+(n-r)U_r(X)
+$$
+macro-steps, with $U_r$ as in §4. The strategy does not need a word for $w$.
+
+**Proof.** First run the given strategy on $I$, ignoring the other positions. The target simple roots for the restricted problem are precisely
+$$
+S=\{we_i:i\in I\}.
+$$
+Indeed, $w$ preserves the parabolic root system, and $\varphi$ is positive on each $we_i$. Moves on $I$ are unaffected by the other positions, so after at most $M$ steps the state contains $S$.
+
+Fix $j\notin I$. Use target coordinates, that is, apply $w^{-1}$ to all vectors. The unprocessed vector $e_j$ then has coordinates $w^{-1}e_j$. Every reflection in $W_I$ changes only a coordinate in $I$, so the $j$-coordinate of $w^{-1}e_j$ is $1$. It follows from the sign dichotomy for real roots that $w^{-1}e_j$ is positive. In particular, the actual signed starting vector at $j$ was $+e_j$.
+
+Now reduce that position modulo $S$. In target coordinates this is a reduction modulo $\{e_i:i\in I\}$, and the vector being reduced stays in $W_Ie_j$. The key observation is that **no positive pairing can block**: if the current vector is $z$ and $\langle z,e_i\rangle>0$ for $i\in I$, then $s_i z$ still has $j$-coordinate $1$. Hence $s_i z$ is positive, so the firing leaves strictly positive height. Consequently the reduction ends at some $z\in W_Ie_j$ satisfying
+$$
+\langle z,e_i\rangle\le 0\qquad(i\in I).
+$$
+
+In fact $z=e_j$. To see this, write $z=e_j+d$. The coordinates outside $I$ never changed, and $z$ is positive, so $d$ is a nonnegative combination of the $e_i$ for $i\in I$. Thus $\langle z,d\rangle\le 0$. Also $\langle e_j,d\rangle\le 0$ by the off-diagonal Cartan inequalities. Since $z$ and $e_j$ both have square $2$,
+$$
+0=\langle z,z\rangle-\langle e_j,e_j\rangle
+ =\langle z,d\rangle+\langle e_j,d\rangle.
+$$
+In particular $\langle e_j,d\rangle=0$. Writing $d=\sum_{i\in I}d_i e_i$, this forces $a_{ji}=0$ wherever $d_i>0$. If $d\ne0$, the support of $z$ would therefore be disconnected: $j$ would be isolated from the rest. This is impossible for a real root. For completeness, connected support follows by building a positive real root from a simple root by reversed auxiliary descent (§4): an increase that introduces a previously zero coordinate requires a nonzero neighbor, and no old support is lost. Hence $d=0$.
+
+Returning to the original coordinates, position $j$ is now $we_j$. Process the outside positions in index order, always using just $S$ as the firing set. No processed position is touched again. Each reduction uses at most $U_r(X)$ steps by §4, and the final basis is $\Pi_\varphi$. The only added computation is the polynomial-time reduction algorithm, with deterministic tie-breaking. $\square$
+
+**Consequence for affine pieces in wild type.** If $A_I$ is positive semidefinite, the bound sharpens to
+$$
+6r^3(X+1)+9r(n-r)\ \le\ 15n^3(X+1),
+$$
+with **no restriction on the ambient matrix**. For the first term, normalize the connected components of $I$ separately using the settled positive-semidefinite strategy; their local height parameters are at most $X$, and the sum of their cubed ranks is at most $r^3$. For the second term, each affine component needs at most one affine macro-firing per outside position. On a finite component $C$, every positive pairing fired removes one positive root from the inversion count of §4. Here a sharper observation gives at most $|R_C^+|$ firings, but not necessarily $9|C|$ in a wild ambient form. To obtain the displayed bound, instead use that the endpoint is $e_j$ and count **distinct** finite positive roots: $|R_C^+|\le 2|C|^2$ by the finite-root count in §4. Thus the valid sharpened estimate is
+$$
+6r^3(X+1)+2r^2(n-r)\ \le\ 8n^3(X+1).
+$$
+This last count uses no projection-energy estimate in the ambient form.
+
+The lifting hypothesis is what prevents repetition: the unchanged outside coordinate certifies positivity throughout each reduction. The theorem does not require the outside edges to be weak, but it does require the chamber change to be supported on $I$; it does not give the unrestricted bound.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+A stronger lifting result allows the target chamber to lie **outside** the parabolic subgroup. The cost of the residual chamber distance is **additive**, not multiplied by the cost of normalizing the parabolic. In particular, this gives a linear-in-$X$ bound for some fully supported chamber changes in wild type.
+
+## Additive parabolic lifting
+
+Fix a nonempty proper index set $I$ of size $r$. Write the target chamber as $wC_0$, where $C_0$ is the standard chamber. Let $u\in W_I$ be the element for which the target simple system of the **restricted** problem on $I$ is
+$$
+S=\{ue_i:i\in I\}.
+$$
+Such a $u$ exists by applying the Tits-cone statement to the restriction of $\varphi$: genericity and finiteness of the inversion set pass to the parabolic subsystem. Put
+$$
+d=\ell(u^{-1}w),
+$$
+the gallery distance from the **reference chamber** $uC_0$ to the target chamber $wC_0$.
+
+**Theorem.** Suppose the restricted problem on $I$ can be normalized in $M$ macro-steps. Then the full problem can be normalized in at most
+$$
+\boxed{M+(n-r)U_r(X)+2nd}
+$$
+macro-steps. Neither $u$, $w$, nor $d$ needs to be supplied to the algorithm.
+
+The point is that a blocked reduction need not be repaired. Its blocker is a **simple root of the reference chamber**, so the block itself certifies that the blocked vector has small remaining target depth.
+
+### Strategy
+
+1. Normalize the positions in $I$, leaving all other positions untouched.
+2. For each $j\notin I$ in index order, if its starting vector was $+e_j$, reduce it once modulo $S$, stopping at a T-position. If its starting vector was $-e_j$, leave it untouched.
+3. Run the largest-decrease rule on the full state, breaking ties lexicographically.
+
+Only step 3 uses single moves without acceleration. We show that by the time it starts, **every position has target depth at most $2d+1$**.
+
+### Proof
+
+Use the gallery interpretation of target depth: for a target-positive root $z$, its depth is the minimum distance from the target chamber to a chamber where $z$ is negative. We will use two consequences of the definition:
+
+* If $z$ is negative in the reference chamber, then $\operatorname{dp}(z)\le d$.
+* If $z$ is a reference simple root and is target-positive, then $\operatorname{dp}(z)\le d+1$: go to the reference chamber and cross its $z$-wall.
+
+After step 1 all positions in $I$ are target-positive reference simple roots. They therefore have depth at most $d+1$.
+
+Fix an outside position $j\notin I$. Every vector in $W_Ie_j$ has standard $j$-coordinate $1$ and all its other coordinates outside $I$ zero. In particular $u^{-1}e_j$ is a positive root, so $e_j$ is positive in the reference chamber. Thus, if the starting vector was $-e_j$, it already has target depth at most $d$.
+
+It remains to consider a position starting at $+e_j$. There are two ways its reduction can end.
+
+**Blocked endpoint.** Write $y$ for the endpoint. Some $\sigma\in S$ satisfies
+$$
+p=\langle y,\sigma\rangle>0,\qquad p\,h(\sigma)\ge h(y).
+$$
+The root $s_\sigma y$ is target-negative; equality of heights in the blocking inequality is excluded by genericity. Since $\sigma=ue_i$ for some $i\in I$, the reflection $s_\sigma$ has target Coxeter length
+$$
+\ell_\Pi(s_\sigma)
+=\ell\bigl((w^{-1}u)s_i(u^{-1}w)\bigr)
+\le 2d+1.
+$$
+It inverts $y$ in the sense required by the depth definition. Hence $\operatorname{dp}(y)\le 2d+1$, **regardless of which nodes fired or how often the blocking node fired**.
+
+**Unblocked endpoint.** Here $\langle y,\sigma\rangle\le0$ for all $\sigma\in S$. We claim that $y=ue_j$, so it has depth at most $d+1$.
+
+Indeed, all firings in the reduction belong to $W_I$, including the constituent firings of every affine macro-firing. Thus $z=u^{-1}y\in W_Ie_j$. It has $j$-coordinate $1$, so it is positive and can be written
+$$
+z=e_j+a,\qquad a\in\sum_{i\in I}\mathbb Z_{\ge0}e_i.
+$$
+The endpoint condition gives $\langle z,e_i\rangle\le0$ for $i\in I$, hence $\langle z,a\rangle\le0$. Also $\langle e_j,a\rangle\le0$ by the off-diagonal Cartan inequalities. But
+$$
+\langle z,a\rangle+\langle e_j,a\rangle
+=\langle z,z\rangle-\langle e_j,e_j\rangle=0.
+$$
+In particular $\langle e_j,a\rangle=0$. Therefore every vertex in the support of $a$ is nonadjacent to $j$. If $a\ne0$, the support of $z$ is disconnected, which is impossible for a positive real root: in the reversed auxiliary descent of §4 one starts with a simple root, and introducing a new positive coordinate requires an already positive neighboring coordinate. This proves $z=e_j$ and the claim.
+
+All positions now have depth at most $2d+1$. Step 3 starts with total depth at most $n(2d+1)$, decreases it by at least one per move by the corrected depth lemma, and never takes it below $n$. It therefore uses at most $2nd$ moves. Its terminal state is obtuse: in any positive pair the taller vector admits a move, by §3 (in the compression branch the single reflected height is $2h(x)-h(y)<h(y)$). The obtuse-state lemma identifies the result with $\Pi_\varphi$.
+
+Step 2 used at most one reduction per outside position, hence at most $(n-r)U_r(X)$ macro-steps. Together with step 1 this proves the bound. The added operations are the polynomial-time reductions from §4 and comparisons among at most $n(n-1)$ move candidates. $\square$
+
+### Explicit consequence for a wild ambient matrix
+
+If $A_I$ is positive semidefinite, the bound improves to
+$$
+\boxed{6r^3(X+1)+2r^2(n-r)+2nd.}
+$$
+Indeed, the settled positive-semidefinite strategy bounds step 1 componentwise; each restricted simple root belongs to $P$, so its height is at least the global $h_{\min}$. For step 2, distinct components of $S$ do not affect one another’s pairings. A finite component $C$ uses at most $|R_C^+|\le 2|C|^2$ firings by the inversion count of §4. An affine component uses at most one macro-firing: maximal play either exhausts its positive pairings or leaves a blocker and ends the reduction. Checking for a blocker before processing each component gives at most $2r^2$ macro-steps per outside position. This argument does not assume the ambient form is positive semidefinite.
+
+For example, whenever such an $I$ has $d\le n^2(X+1)$, the full descent takes at most
+$$
+10n^3(X+1)
+$$
+macro-steps. This replaces the earlier exact-support condition $d=0$ by a quantitative neighborhood of the parabolic, with no condition on edges outside $I$. What it does not yet cover is a chamber far from every parabolic that can itself be normalized cheaply: the final $2nd$ term uses ordinary gallery distance and does not discount a long affine tail.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Yes. There is a **signed witness potential** that can pay for firings across different reductions. Its useful feature is that the witness roots need not stay fixed *between* reductions: what matters is whether one scalar loses progress. This gives a more specific amortization problem than bounding the cost of each reduction separately.
+
+Fix a top position $i$, a set of positions $K$ not containing $i$, and integer weights $1\le v_j\le231$. At **every** state define
+$$
+g=\sum_{j\in K}v_j\langle\gamma_i,\gamma_j\rangle.
+$$
+Write $y=\gamma_i$ and $\sigma_j=\gamma_j$. Call an interval a **complete sweep** if it is part of a reduction of $y$ modulo an obtuse set $S\supseteq K$, every node of $K$ fires, and
+$$
+\sum_{j\in K}v_j\langle\sigma_\ell,\sigma_j\rangle\le-1
+\qquad(\ell\in K).
+$$
+Firings inside an affine macro-firing can be counted in its underlying play for this definition.
+
+**Lemma.** There is an explicit increasing function $L(g)$ of range width less than $2(X+9)$ such that every complete sweep increases $L(g)$ by at least $\log_2(233/232)$. In particular, if $g$ does not decrease in the gaps between successive disjoint complete sweeps, there are fewer than
+$$
+\frac{2(X+9)}{\log_2(233/232)}
+$$
+such sweeps **over the whole run**, regardless of how many reductions contain them or how the roots at the tracked positions change in the gaps.
+
+**Proof.** Let $a_j$ be the total value fired at $j$ during one sweep, and put $a=\sum_{j\in K}a_j$. A firing of value $p$ at $\ell\in K$ raises $g$ by at least $p$, by the witness inequality. A firing outside $K$ cannot lower $g$, by obtuseness. Thus, writing $g_0,g_1$ for the endpoints,
+$$
+g_1-g_0\ge a\ge1.
+$$
+
+The key is a **two-sided** estimate on this gain. Before the *first* firing at $j$, its pairing can only increase. Thus its initial pairing is at most the value of that first firing, hence at most $a_j$. Immediately after the *last* firing at $j$, its pairing is the negative of the value just fired, and subsequently it can only increase. Thus its final pairing is at least $-a_j$. Summing gives
+$$
+g_0\le231a,\qquad -g_1\le231a.
+$$
+Also $a\le2^X$, since these firings alone lower the top height by at least $a h_{\min}$. Notably, none of these estimates involves the inherited bookkeeping weights $b_j$.
+
+Set $M=2(1+231\cdot2^X)$ and take
+$$
+L(g)=\operatorname{sgn}(g)\log_2\!\bigl(1+\min\{|g|,M\}\bigr).
+$$
+Its range width is $2\log_2(1+M)<2(X+9)$. If $0\le g_0<g_1$ and there is no clipping, then
+$$
+\frac{1+g_1}{1+g_0}
+\ge 1+\frac{a}{1+231a}
+\ge 1+\frac1{232}.
+$$
+If $g_1$ is clipped, the ratio is still at least $2$, since $g_0\le231\cdot2^X$. For $g_0<g_1\le0$, apply the same calculation to $-g_1<-g_0$, using $-g_1\le231a$. If $g_0<0<g_1$, integrality gives a gain of at least one. This proves the per-sweep claim, and summing proves the count. $\square$
+
+More generally, if $V^-$ is the sum of the **net downward changes of $L(g)$ across the gaps**, counting only gaps with a net decrease, then the same telescoping argument gives
+$$
+N_{\mathrm{sweeps}}\log_2(233/232)\le 2(X+9)+V^-.
+$$
+The distinction is that a gap may change every tracked root and still cost **zero** if its endpoint scalar has not fallen. So repeated use of a witness, or a large inherited weight ratio, is not itself the obstruction. What I have not bounded is the total downward variation caused by the intervening state changes. Without that bound this is an intermediate result, not the requested global theorem.
+
+
+
+
+
+I can prove a common-gallery bound: **the entire chamber change $w$, not just the descent of an individual root, has a reduced expression with polynomially many positive-semidefinite blocks, linear in $X$.** This removes the need to assume the target is close to one parabolic. It does not yet prove the requested macro-step bound, because a block of chamber changes is not necessarily a sequence of admissible state moves.
+
+## Common-gallery theorem
+
+Suppose $A$ is connected and indefinite. Fix $w$ with $P=w\Delta_{\rm re}^+$, and put $q=513/512$. Then $w$ has a reduced factorization
+$$
+w=g_1\cdots g_t
+$$
+such that each $g_a$ belongs to a standard parabolic subgroup with positive-semidefinite Gram matrix, and
+$$
+t\le 2n\left(1+
+\frac{(n-1)X+\log_2(231n3^n(n-1)!)}{\log_2 q}
+\right)+1.
+$$
+Here *reduced* means $\ell(w)=\sum_a\ell(g_a)$, with length in the standard generators. The same bound applies to the number of blocks in **every** reduced expression, if the block boundaries may be chosen for that expression.
+
+The proof uses one vector to track the whole chamber. Unlike a real root, this vector detects every left descent of the current group element.
+
+### 1. A strictly antidominant integral vector
+
+By the pattern lemma, there is a witness $K$ with weights $1\le v_i\le231$ and
+$$
+\sum_{i\in K}a_{ji}v_i\le-1\qquad(j\in K).
+$$
+Let $d(j,K)$ be distance in the graph of nonzero off-diagonal entries. Define $b$ in the standard simple basis by
+$$
+b_j=
+\begin{cases}
+3^n v_j,&j\in K,\\
+3^{n-d(j,K)},&j\notin K.
+\end{cases}
+$$
+Then $b$ is integral, $1\le b_j\le231\cdot3^n$, and
+$$
+\langle b,e_j\rangle<0\qquad\text{for every }j.
+$$
+For $j\in K$, extending the scaled witness only adds nonpositive terms. For $j\notin K$, some neighbor one step nearer $K$ has coefficient at least $3b_j$, more than enough to cancel the diagonal contribution $2b_j$.
+
+Consequently $\langle b,\beta\rangle$ is strictly negative on positive real roots and strictly positive on negative real roots. In particular,
+$$
+\langle gb,e_i\rangle>0
+\quad\Longleftrightarrow\quad
+g^{-1}e_i\in\Delta_{\rm re}^-
+\quad\Longleftrightarrow\quad
+\ell(s_i g)<\ell(g).
+$$
+The last equivalence is the Coxeter length criterion. Thus firing a positive pairing of $gb$ removes a left descent of $g$, with no invisible descents and no stabilizer ambiguity.
+
+### 2. A monotone coordinate path for the whole word
+
+Take any reduced expression $w=s_{i_1}\cdots s_{i_L}$. Start at $wb$ and successively reflect at $i_1,\ldots,i_L$, ending at $b$. At each step the preceding criterion says that the pairing fired is positive. Exactly one standard coordinate strictly decreases, and no other coordinate changes. In particular every coordinate throughout the path is at least its endpoint value $b_j\ge1$.
+
+To bound the starting coordinates, the columns of $w^{-1}$ are the target-coordinate vectors of the standard roots. Up to sign they are nonnegative and their entries are at most $H_0/h_{\min}=2^X$. Since $w^{-1}$ is unimodular, its cofactors give
+$$
+|w_{ij}|\le(n-1)!\,2^{(n-1)X}.
+$$
+Hence every coordinate on the path is at most
+$$
+C=231n3^n(n-1)!\,2^{(n-1)X}.
+$$
+This is where the starting height parameter controls a **common** gallery: it bounds the coordinates of a single regular vector encoding all of $w$.
+
+### 3. Every bin-stable stretch is positive semidefinite
+
+Bin each coordinate $c_j$ by $\lfloor\log_q c_j\rfloor$. Monotonicity gives at most
+$$
+B=n(1+\lfloor\log_q C\rfloor)
+$$
+bin-changing steps.
+
+Consider a stretch without a bin change. Let $D$ be the set of indices fired during it, and $u_j$ the lower endpoint of the fixed bin at $j$. For each $i\in D$, use any one firing of $i$. Its old and new coordinates satisfy
+$$
+\sum_{j\ne i}(-a_{ij})c_j=c_i+c_i'<2q u_i.
+$$
+Since $c_j\ge u_j$, it follows that
+$$
+(A_Du_D)_i>-2(q-1)u_i.
+$$
+If $D$ were not positive semidefinite, take a witness $K'\subseteq D$ with weights $v'_i\le231$. Restricting to $K'$ only increases the left side of the last inequality, since off-diagonal entries are nonpositive. By symmetry and the witness inequalities,
+$$
+-\sum_{i\in K'}u_i
+\ \ge\ (v')^{\mathsf T}A_{K'}u_{K'}
+\ >\ -2(q-1)\,231\sum_{i\in K'}u_i,
+$$
+which is impossible because $462(q-1)<1$. Thus $A_D$ is positive semidefinite. This argument does not require the tracked vector to have square two.
+
+There are at most $B+1$ bin-stable stretches. Treat each of the at most $B$ bin-changing letters as a singleton block, also positive definite. The resulting at most $2B+1$ blocks partition the original reduced expression, proving the theorem.
+
+## What this changes for the descent problem
+
+The distinction from the individual-root block bound is that **the same blocks now work for all positions**. A long affine prefix, followed by a long affine segment on a different support, and then more such segments, is covered without charging the ordinary gallery length of any tail.
+
+The missing implication is a state-level one. At a chamber $gC_0$, crossing its $i$-wall changes the neighboring simple root $ge_j$ to $g(e_j-a_{ij}e_i)$. If $ge_i$ and $ge_j$ are both target-negative and $a_{ij}<0$, the target-positive representative of the new root has height
+$$
+h(-ge_j)+(-a_{ij})h(-ge_i)>h(-ge_j).
+$$
+So even for a reduced gallery toward the target, updating its signed simple basis literally would require a height increase. Grouping the gallery into positive-semidefinite blocks proves that few blocks suffice **geometrically**; it does not prove that their endpoints can be maintained by allowed moves. I do not have the transfer argument from this common gallery to a linear number of state macro-steps, so the full theorem remains unproved here.
+
+
+
+
+
+
+
+Yes. There is a **word-transfer lemma** for reductions: if several vectors were displaced by the same word in an obtuse subsystem, a decomposition of that word into positive semidefinite blocks pays for reducing *all* of them. The useful point is that an affine macro-firing need not stop at the end of its prescribed block. It can overshoot, and the certificate for the remaining blocks still works.
+
+There is also a way to extract such a certificate from one completed, unblocked reduction, using its actual firing totals rather than the ambient height bound $X$.
+
+### 1. Transferring a block certificate
+
+Fix an obtuse set $S$ and write $W_S=\langle s_\sigma:\sigma\in S\rangle$. Say that $z$ is *antidominant on $S$* if $\langle z,\sigma\rangle\le 0$ for every $\sigma\in S$. Suppose the current vector $y\in P$ has a certificate
+$$
+y=wz,\qquad w=u_1\cdots u_m,\qquad u_t\in W_{J_t},
+$$
+where $z$ is antidominant on $S$, and each $J_t\subseteq S$ is positive semidefinite. Neither the factorization nor its individual factors have to be reduced.
+
+**Claim.** Given just the ordered supports $J_1,\ldots,J_m$, one can reduce $y$ to a T-position in at most $m(|S|+1)^3$ macro-steps. If a blocked position is not encountered, the output is $z$. In particular, the strategy does not need the letters of the $u_t$, even for a very long affine factor.
+
+**Proof.** Use the Coxeter length and positive roots of the based root system $S$. The following is the key stripping operation. Write $J=J_1$ and $v=u_2\cdots u_m$. Since $w=u_1v$, the left cosets $W_Jw$ and $W_Jv$ have the same minimum-length representative $v_*$. Fold $y$ until it is antidominant on $J$. Ignoring the height barrier for a moment, the result is precisely $v_*z$.
+
+Indeed, strip left $J$-descents from $w$. At a current representative $g$, a left descent $\sigma$ means $g^{-1}\sigma$ is a negative subsystem root. Hence
+$$
+\langle gz,\sigma\rangle=\langle z,g^{-1}\sigma\rangle\ge 0.
+$$
+If this is zero, the reflection does nothing to the vector; otherwise it is a positive firing. At $v_*$, all $v_*^{-1}\sigma$ for $\sigma\in J$ are positive, so $v_*z$ is antidominant on $J$. This is the unique antidominant vector in the $W_J$-orbit: uniqueness is the fundamental-chamber property for the numbers game, and applies also on chamber walls. Thus a maximal fold gives the stated vector regardless of firing order.
+
+Now the point about overshoot: **$v_*$ still factors over $J_2,\ldots,J_m$, in that order**. To see this, write each of $u_2,\ldots,u_m$ as a word in its prescribed support and concatenate. By the Coxeter deletion condition there is a reduced expression for $v$ that is a subword of this concatenation. Strip left $J$-descents from $v$ down to $v_*$. By the exchange condition, each stripping deletes a letter from the current reduced expression. The surviving subword, grouped by the original boundaries, gives the required factorization. This proves the induction step even when the fold stripped much more than $u_1$.
+
+For implementation, process the connected components of $J$ in a fixed order. A finite component of rank $d$ takes at most $(d+1)^3$ ordinary firings by the finite-type bound in the prompt; an affine component takes one maximal affine macro-firing. Components commute. The sum of these costs is at most $(|S|+1)^3$. Use the height barrier throughout. If a positive firing is blocked, that already gives a T-position. If blocking occurs inside an affine macro-firing, the blocked node stays blocked until the endpoint: other allowed firings weakly increase its pairing and strictly lower $h(y)$. Thus the barrier either ends the reduction successfully or leaves the unbounded-fold argument unchanged. Iterating the stripping operation proves the claim. $\square$
+
+Consequently, if $q$ state vectors have the form $y_t=wz_t$ with each $z_t$ antidominant on the same fixed $S$, the **same list of supports** works for all $q$ reductions, at total cost at most $qm(|S|+1)^3$. No regularity of the $z_t$ on $S$ is necessary.
+
+### 2. Extracting blocks from an unblocked reduction
+
+Suppose an ordinary firing play from $y$ ends at $z$ antidominant on $S$. Let $a_i$ be the total value fired at node $i$ in this play, and put $q_0=513/512$. Its firing word, read in the order that gives $y=wz$, has a PSD block certificate with at most
+$$
+1+2\sum_{i:a_i>0}\bigl(1+\lfloor\log_{q_0}a_i\rfloor\bigr)
+$$
+blocks. In particular this estimate involves neither a union bound over witnesses nor the possibly much larger coordinates of the unchanged part $z$.
+
+**Proof.** At an intermediate vector $x$, let $c_i$ be the total value *still to be fired* at $i$. Then
+$$
+x=z+\sum_i c_i\sigma_i.
+$$
+A firing at $i$ changes only $c_i$, subtracting its fired value. Write $G$ for the Gram matrix of $S$. The before-and-after values satisfy
+$$
+c_i+c_i'=\sum_{j\ne i}(-G_{ij})c_j-\langle z,\sigma_i\rangle
+\ \ge\ \sum_{j\ne i}(-G_{ij})c_j.
+$$
+The inequality, rather than equality, is enough for the bin argument. This is where antidominance of the *endpoint* enters.
+
+Bin each positive $c_i$ by $\lfloor\log_{q_0}c_i\rfloor$, with a separate bin for zero. During a stretch without a bin change, let $D$ be the set of fired nodes and $l_i$ the lower bin endpoint for $i\in D$. At the firing of each such $i$ both $c_i$ and $c_i'$ are less than $q_0l_i$. The displayed inequality therefore gives
+$$
+(G_Dl)_i>-2(q_0-1)l_i.
+$$
+If $G_D$ were not PSD, take a pattern witness $K\subseteq D$ with weights $v_i\le231$. Restriction to $K$ only increases the left side, since off-diagonal entries are nonpositive. Thus
+$$
+-\sum_{i\in K}l_i
+\ \ge\ v^\mathsf TG_Kl_K
+\ >\ -\frac{462}{512}\sum_{i\in K}l_i,
+$$
+a contradiction. Every stretch is therefore a PSD block. Each bin-changing firing is a singleton block, and the number of those firings is at most the sum in the claim, since $c_i$ decreases from $a_i$ to zero. This proves the estimate. $\square$
+
+The distinction from a per-reduction step count is that **the resulting certificate is reusable**. For example, a long dihedral word undone on one vector can be undone on several outside vectors using one history estimate, even when their initial pairings, firing amplitudes, and drops in $\Psi$ are very different. What this does not establish is that the successive obtuse sets in a general descent admit a common history of total PSD block length polynomial in $n$ and linear in $X$.

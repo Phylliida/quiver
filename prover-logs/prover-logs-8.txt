@@ -1,0 +1,126 @@
+There is a polynomial bound in $r$. The strategy is not the global straight-line play: it grows a set of fired nodes until its principal matrix first becomes indefinite, then resets the set. The key is to **charge each reset to a minimal indefinite principal submatrix**. Each such submatrix has a monotone scalar that bounds the number of times it can be charged, even when most of the play takes place outside that submatrix.
+
+There is a minor necessary correction concerning negative $X$. With exactly the hypotheses in §1, one can have $X<-1$, in which case even zero steps do not satisfy the stated upper bound. The bound proved below is
+$$
+ U_r(X)\ \le\ c(r)\bigl(1+\max(0,X)\bigr).
+$$
+For $X<0$ the starting position is already T. Thus the bound is $c(r)(X+1)$ on the entire nontrivial domain (and, in particular, whenever the input size parameter is taken nonnegative).
+
+One explicit polynomial, not optimized, is
+$$
+\begin{aligned}
+ M&=10!\,3^{10},\\
+ c(r)&=(r+1)(r^2+122)
+ \left[1+10M(1+\ln M)(r+1)^{10}\right].
+\end{aligned}
+$$
+
+### 1. The strategy
+
+Test for T before playing. Start a phase with $S=\varnothing$. Maintain the following invariant at each selection in the phase: every node of $S$ has been fired in this phase, and all current positions on $S$ are nonpositive.
+
+1. Select any positive node $i$ (say the least indexed one). Fire it and adjoin it to $S$.
+2. If $A_S$ is not positive semidefinite, **end the phase** and start a new one.
+3. Otherwise, finish playing on the connected component of $i$ in $S$ until it has no positive position, or the game reaches T. Use single firings on a finite-type component and a maximal height-limited affine macro on an affine component. Return to the selection.
+
+T takes precedence whenever the game can stop. In the counting proof, a phase that reaches T can simply be counted as a last phase, without charging it.
+
+A connected positive semidefinite principal matrix here is finite or affine: writing it as $2I-N$ with $N$ nonnegative irreducible, in the singular case the top eigenvalue of $N$ is $2$ and is simple with a positive eigenvector. The other components of $S$ are unaffected by step 3, so the invariant holds. The initial **single firing** in step 1 matters: when a phase ends in step 2, every node of the offending set has actually fired.
+
+Each phase costs at most
+$$
+ P(r)=(r+1)(r^2+122)
+$$
+steps. Indeed there are at most $r$ selections. On a finite component a positive-firing play has length at most the number of positive roots: the word is reduced, or equivalently its successive crossed roots are distinct positive roots. For the finite connected symmetric types $A,D,E$ the counts are respectively $k(k+1)/2$, $k(k-1)$ and $36,63,120$ in the exceptional cases. Step 3 on an affine component costs at most one macro. Details on implementing that macro are given below.
+
+### 2. The bounded witnesses
+
+Call $K$ a witness if $A_K$ is not positive semidefinite but every proper principal submatrix of $A_K$ is positive semidefinite. It is connected. We use the following rank theorem: **a connected hyperbolic Dynkin diagram, meaning one that is neither finite nor affine but has all proper connected subdiagrams finite or affine, has rank at most $10$**. See Carbone et al., [*Classification of hyperbolic Dynkin diagrams, root lengths and Weyl group orbits*, Definition 2.4 and Proposition 3.6](https://arxiv.org/html/1003.0564v1). The hypotheses concern just the diagram being tested, not an ambient diagram. They apply to $K$ by the preceding positive semidefinite criterion. In particular there are at most $(r+1)^{10}$ possible witnesses (encode the sorted list padded with zeros).
+
+For each witness there is an integral vector $v$ indexed by $K$ with
+$$
+ 1\le v_i\le M,\qquad -A_K v\ \ge\ \mathbf 1.
+ \tag{1}
+$$
+To see the uniformity even for unbounded edge weights, first truncate edge weights $-a_{ij}$ to $3$ on $K$, retaining the diagonal $2$; call the resulting matrix $D$. If any weight exceeded $3$, its two endpoints already form a non-PSD set, so by minimality they constitute all of $K$. In that case $D$ is still indefinite. In all other cases $D=A_K$. The Perron vector of $2I-D$ is strictly positive and its eigenvalue exceeds $2$, so the polyhedron
+$$
+ u\ge\mathbf 1,\qquad -Du\ge\mathbf 1
+$$
+is nonempty by scaling. It has a vertex (for example minimize the sum of coordinates and take a vertex of the compact minimizing face). Solve the independent tight equations there by Cramer's rule and multiply by the absolute determinant. The integral coordinates are bounded by $k!3^k$ for $k=|K|$, by determinant expansion; the determinant multiplier is at least $1$. Restoring larger edge weights only improves the inequalities. This proves (1).
+
+### 3. The charging lemma
+
+Fix **one** witness for the duration of the whole game. In the analysis expand all macros into their underlying legal firings. Write
+$$
+ L=\sum_{i\in K}v_i p_i.
+$$
+On firing any $j$ with value $d=p_j>0$, the change in $L$ is
+$$
+ -d\sum_{i\in K} v_i a_{ij}.
+$$
+It is nonnegative outside $K$, and at least $d$ inside $K$ by (1). Thus $L$ is nondecreasing, including **between** phases charged to this witness.
+
+Consider any interval of play in which every node of $K$ fires. Denote the start and end scalars by $a,b$, and let $D_*$ be the sum of all fired values on $K$ in the interval. Then
+$$
+ b-a\ge D_*\ge1,\qquad a\le M D_*,\qquad b\ge -M D_*.
+ \tag{2}
+$$
+The second inequality uses the **first** firing of each node: until that firing its position can only increase, so its starting position is at most its first fired value. The third uses the **last** firing: the node ends at no less than the negative of its last fired value. These inequalities do not require any restriction on intervening firings.
+
+Let $B=2^X\ge1$. The sum of the positive fired values in the *whole play* is less than $B$, by dividing the height expenditure by $\min_i h(\alpha_i)$. Hence on every interval under consideration,
+$$
+ a\le MB,\qquad b\ge -MB.
+ \tag{3}
+$$
+In particular there is no dependence on the initial negative positions or the largest edge weight.
+
+For disjoint such intervals in temporal order, count them as follows:
+
+* When $b<0$, (2) gives $|a|\ge(1+1/M)|b|$. After the first such interval the remaining negative scalars have absolute value at most $MB$, by (3) and monotonicity. Strictly negative endpoint scalars have absolute value at least $1$ by integrality.
+* When $a>0$, (2) gives $b\ge(1+1/M)a$. All the start scalars are at most $MB$, and the first strictly positive one is at least $1$.
+* At most two intervals have $a\le0\le b$, since each gives strict increase and $L$ never decreases.
+
+Consequently the number of intervals is at most
+$$
+ 6+2\frac{\ln(MB)}{\ln(1+1/M)}
+ \ \le\ 10M(1+\ln M)(X+1).
+ \tag{4}
+$$
+The slack in the first bound allows both extreme intervals, so no bound on the scalar before the first charge or after the last charge is needed.
+
+Every reset phase contains a witness in its final $S$; charge it to any one of them. For each particular witness the phases charged to it are disjoint intervals satisfying (2). Multiplying (4) by the number of witnesses, adding one last phase, and multiplying by $P(r)$ proves the claimed bound. The strategy need not find the witnesses or compute $L$.
+
+### 4. Computability and the affine operation
+
+Selection, component finding and the positive semidefinite test are polynomial time. The only non-elementary operation needed by the strategy is the affine operation from §2: play within a **specified connected affine component** until it is exhausted or T is reached. It does not require locating the next phase change of a global SLP. For clarity, the following gives more detail on how to implement this restricted operation, including the stopping test.
+
+<details>
+<summary>Closed-form restricted affine play and height cutoff</summary>
+
+Use the usual untwisted affine Weyl alcove model (including affine $A_1$). The facts of the model used here are: deleting an extending node gives a finite simply laced root system $\Phi$; the simple affine functions are the finite simple roots and $1-\theta$, with $\theta$ the highest root. Their nonnegative region is the fundamental alcove, and the walls of its tessellation are $\alpha(x)=m$ for $\alpha\in\Phi^+$ and $m\in\mathbb Z$. The affine Weyl group is the coroot translation lattice semidirect the finite Weyl group and acts simply transitively on open alcoves. Normalize finite roots to squared length $2$. The simple affine functions $f_i$ are a basis of affine functions; with marks $d_i$ one has $\sum_i d_i f_i=1$. Regard the current positions on the component as a functional $p$ on these functions, $p(f_i)=p_i$, and put $l=p(1)$.
+
+Take a rational interior point $x_0$ of the fundamental alcove. Trace the ordinary Euclidean ray $x(t)=x_0+tu$ given by
+$$
+ f_i(x(t))=(1+lt) f_i(x_0)-t p_i .
+$$
+The marks relation makes this consistent. If $l<0$ stop the ray at $t=-1/l$, without crossing walls hit exactly at that endpoint. If $l\ge0$ and the component is not exhausted, choose $x_0$ so $u\ne0$ (when $l>0$ at most one point is excluded). Small rational interior points of polynomial bit size suffice, for example using the barycenter and one perturbation toward an alcove vertex.
+
+A wall crossed has a defining affine root $f$ oriented positive at $x_0$. At its crossing time,
+$$
+ p(f)=(l+1/t)f(x_0)>0 .
+$$
+This is exactly the fired value, since in the alcove before an adjacent crossing its inward wall function is the transform of the corresponding simple function. A simultaneous packet is resolved by a shortest local gallery between the two open alcoves, crossing only separating walls; the same formula applies to each. For $l<0$ the final alcove closure contains $x(-1/l)$, where evaluation is $-t p$ on affine functions. Thus all its inward simple functions have nonpositive $p$-value, as required for exhaustion. For $l\ge0$ the nonconstant ray crosses infinitely many walls, so the height test must cut it off.
+
+Here are explicit polynomial-time access methods for this play; in particular it is not necessary to enumerate the ray's crossings.
+
+* For each finite positive root the crossing times come from solving $\alpha(x_0)+t\alpha(u)=m$. The positive times form a rational arithmetic progression or the empty set. Truncate at the strict terminal time if applicable. There are at most $O(r^2+120)$ progressions. They can be generated using the finite root lists, or by closing the simple roots under finite simple reflections. To access the packet containing crossing number $k$, scale all progressions to integers by a common denominator for their initial terms and spacings. Its bit size is polynomial (even the product of all denominators suffices). Counts up to an integer are sums of floor counts, so binary search gives the packet time. The $k$-th term of each nonempty progression, or its last term if shorter, gives a sufficient search upper bound by taking the maximum, provided there are at least $k$ crossings. A packet has at most $|\Phi^+|$ crossings.
+* At an open point just before or just after a packet, locate the alcove in closed form. One may use offsets of less than half a scaled time unit, shortened if necessary at the terminal time. Translate the point by rounding its coordinates in the finite simple coroot basis into the unit parallelepiped. Fold this bounded point into the fundamental alcove by reflecting across violated simple walls. Each reflection decreases separating-wall count by one (the simple wall separates the point and the fundamental alcove, and a simple reflection permutes the other positive affine roots). This takes polynomially many reflections: on the parallelepiped every finite root has absolute value at most $2r$, by its pairings with the simple coroots, and the number of wall directions is $|\Phi^+|$. The translation and the fold give the group element taking the open point's alcove back to the fundamental one. Apply that element to the original game vector, not just the restricted positions: it is the chronological action of the gallery firings. Use the translation formula of §3, with the finite coroot translation vector and the affine null root (or its inverse translation according to direction), and ordinary reflections for the finite-length part. This also updates the full height. For an index within a packet, start with the alcove before it and fold the just-after point across separating simple walls in that chart, taking the least violated index each time. This gives a consistent packet order and costs at most $|\Phi^+|$ local reflections. To access the very last state of a finite ray one can simply access its last crossing, doing nothing if there are none.
+* Temporarily ignoring height, test prefixes for “height nonpositive or T,” testing T in the full diagram. This is a monotone cutoff: a blocked positive node remains blocked until fired, and firing it gives nonpositive height; height only decreases. An all-nonpositive state has no successor in this play. Thus prefix search returns the **first** T, not a position obtained by illegally skipping past it. Search at most $\lceil B\rceil$ crossings, or the total crossing count if smaller. By $\lceil B\rceil$ positive integral firings height would be nonpositive, so if the search hits a nonpositive height there must already be a preceding T. If no cutoff occurs on a finite ray, use its exhausted endpoint.
+
+All these computations are of one endpoint of one allowed affine play; the auxiliary alcove calculations are not game steps. They are one way of carrying out the affine acceleration rather than assuming periodicity of a legal firing sequence.
+
+</details>
+
+As usual for the bit-time statement the numerical input must have a bit representation supporting the indicated arithmetic (in particular rational encoded height data suffice; arbitrary unencoded real numbers have no bit-size notion). At actual play endpoints the displacement is an integral combination of simple roots with total absolute coefficient less than $B$. Hence positions, root displacements, and heights there have polynomial bit size in the data and $1+\max(0,X)$. In the affine prefix calculations the ray and progression parameters have polynomial bit size as well: only polynomially many rational coefficients are used, the accessed crossing index has $O(1+\max(0,X))$ bits, and in the translation formula the dependence on translation coordinates is at most quadratic. This gives polynomial bit time overall.
+
+The two-sided estimate (2), not a signature restriction on the crossed walls, is what handles the outside-Lorentzian and higher-negative-index cases. Degeneracy of the ambient form plays no role, and no phase decomposition theorem for the global straight line is needed.

@@ -1,0 +1,148 @@
+A reduction can require $\Omega(X)$ macro-steps even when its **total** drop in $\Psi$ is exponentially small in $X$. This happens in a reachable rank-three state, with a unique allowed play throughout the reduction. Thus a bound that charges each reduction to its own drop in $\Psi$, even with an additive constant per reduction, cannot give the proposed result.
+
+Take
+$$
+A=\begin{pmatrix}
+2&-3&-1\\
+-3&2&-1\\
+-1&-1&2
+\end{pmatrix}.
+$$
+Fix $L\ge 1$, let $i_1,\ldots,i_L$ alternate between $1$ and $2$, and define
+$$
+v_0=e_3,\qquad v_k=s_{i_k}v_{k-1},\qquad
+w^{-1}=s_{i_L}\cdots s_{i_1}.
+$$
+Set $M=16^L$, take $\lambda(e_1)=\lambda(e_2)=1$ and $\lambda(e_3)=M$, and use $\phi=\lambda\circ w^{-1}$. Since $\lambda$ is strictly positive on the standard positive roots, $\phi$ is generic with finite inversion set, $\Pi_\phi=w\{e_1,e_2,e_3\}$, and $h_{\min}=1$.
+
+The key calculation is that, for every $k\ge 1$, $v_k$ pairs positively with $e_{i_k}$ and negatively with the other member of $\{e_1,e_2\}$. In fact, writing $a_k=-\langle v_{k-1},e_{i_k}\rangle$, the pairing update gives
+$$
+a_1=1,\qquad a_2=4,\qquad a_{k+1}=3a_k-a_{k-1}\quad(k\ge 2).
+$$
+These values are positive and increasing. The two pairings after step $k$ are $a_k$ at $i_k$ and $-a_{k+1}$ at the other node. Also $v_k=v_{k-1}+a_ke_{i_k}$, so
+$$
+\lambda(v_k)=M+\sum_{j=1}^k a_j.
+$$
+
+Now normalize **only the first two positions** of the signed starting basis, by the proved descent applied to that rank-two subsystem. Since $w$ belongs to its Weyl group, the resulting pair is $S=\{we_1,we_2\}$. The third position is still $y=e_3$: its starting height is $\lambda(v_L)>0$. This proves reachability without assuming arbitrary root bases are states.
+
+In $w^{-1}$ coordinates, reduction of $y$ modulo $S$ starts at $v_L$ modulo $\{e_1,e_2\}$. At $v_k$ the only positive pairing is $a_k$, and firing it gives $v_{k-1}$, of height at least $M$. Thus the firing is allowed and the position is not a T-position. No affine macro-firing is available: the two-node Gram determinant is $-5$, and each singleton is positive definite. The reduction is therefore forced to take exactly $L$ firings, ending at $v_0$ with both pairings negative.
+
+To compare the costs, $a_j\le 4^{j-1}$ gives $\sum_{j=1}^L a_j<4^L$. The starting heights of the first two positions are at most $4^L$, since each $s_1,s_2$ on their span has induced $\ell^1$ matrix norm $4$. Hence the largest starting height is $\lambda(v_L)$, and
+$$
+4L\le X<4L+1,\qquad
+\Psi_{\rm before}-\Psi_{\rm after}
+=\log_2\!\left(1+\frac{\sum_{j=1}^L a_j}{16^L}\right)
+<\frac{4^{-L}}{\ln 2}.
+$$
+
+In particular, even at fixed rank there are no absolute constants $b,c$ such that every reachable reduction admits a play of length at most $b+c(\Psi_{\rm before}-\Psi_{\rm after})$. The example does **not** refute the requested global bound: normalizing the first two positions precedes the expensive reduction, and an amortization can retain credit from that earlier work. What remains unresolved here is how to keep such credit from being spent repeatedly across episodes, or how to choose a different strategy that avoids the need for it.
+
+
+
+
+
+
+
+
+
+
+
+I can bound two classes of firings globally, without restarting the accounting at each episode. The bound is of the requested order for those firings. It leaves a class in which both a height ratio and an auxiliary weight ratio are small; I do not have a bound of the requested order for that class.
+
+Attach an integer weight $b_i$ to each position, initially $b_i=1$. Write $h_i=h(\gamma_i)$ and define
+$$
+F=\sum_i b_i h_i,\qquad
+L=n\log_2\!\left(\frac{F}{n h_{\min}}\right)+n\Psi-\sum_i\log_2 b_i.
+$$
+The role of $F$ is to let a firing make progress by *increasing a weight*, even if it barely changes $\Psi$. By AM–GM applied to the $b_i h_i$, we have $L\ge 0$, and initially
+$$
+L\le n(n+1)X.
+$$
+
+**Global firing charge.** In ACCEL-R, suppose position $i$ fires at position $j$ with $p=\langle\gamma_i,\gamma_j\rangle$. Update just one weight:
+$$
+b_j\gets b_j+p b_i.
+$$
+Then $F$ is unchanged: the loss $b_i p h_j$ at position $i$ is exactly the gain at position $j$. Consequently the decrease in $L$ is exactly
+$$
+n\log_2\!\left(\frac{h_i}{h_i-p h_j}\right)
++\log_2\!\left(1+\frac{p b_i}{b_j}\right),
+$$
+with quantities on the right evaluated before firing. In particular this charge has no dependence on the recursion level or on where an episode began.
+
+For this to give a global bound, the *other* steps must not raise $L$. This holds, including at sign reversals:
+
+* For a Euclidean step without sign reversal or dihedral compression, use the same update as for a firing.
+* For an uncompressed Euclidean step with sign reversal, use the same weight update and write $t=h_i'/h_i$. By (F2), $t\le 1/2$. Now $F'=F+2b_i h_i'$, so
+  $$
+  \frac{F'}F\le 1+2t\le \frac1t.
+  $$
+  Thus the increase in $\log_2 F$ is at most the decrease in $\Psi$. The term $-\sum_i\log_2 b_i$ can only decrease.
+* For an affine macro-firing, use the weight update aggregated over its constituent firings. Only the outside vector $i$ changes as a root, so the net increment of $b_j$ is $b_i$ times the total value fired at $j$. This total is the coefficient of $\gamma_j$ in $\gamma_i-\gamma_i'$, hence is available from the endpoint, without expanding the play.
+* For a compressed dihedral step, leave the weights unchanged. Both new heights are smaller than either old height. Indeed, put $\delta=y-x$ and $d=h(\delta)$, so $0<d<h(x)$. The dihedral roots are $\pm(x+k\delta)$ for integer $k$. The two canonical positive roots are $u=x-\lfloor h(x)/d\rfloor\delta$ and $\delta-u$: both are positive by genericity, and every positive dihedral root is one of these plus a nonnegative multiple of their sum. Their heights are therefore both less than $d$. In particular neither $F$ nor $\Psi$ increases.
+
+It follows that **at most $n^2(n+1)X$ individual firings** can satisfy either of the tests
+$$
+\frac{p b_i}{b_j}\ge\frac1n
+\qquad\text{or}\qquad
+\frac{p h_j}{h_i}\ge\frac1{n^2}.
+$$
+Indeed, the first test gives a decrease in $L$ of at least $\log_2(1+1/n)\ge 1/n$, and the second gives a decrease of at least $n[-\log_2(1-1/n^2)]\ge 1/n$ for $n\ge 2$. This applies across the entire descent, not once per reduction. The same bound counts affine macro-firings whose aggregate charge is at least $1/n$.
+
+**Remaining gap.** An uncharged individual firing must have both $b_j>np b_i$ and $h_i>n^2p h_j$. The weight inequality is useful within one reduction: if the total value fired at $j$ is $a_j$, the weight charge there telescopes to $\log_2(1+a_j b_i/b_j^{\rm start})$. But if $b_j^{\rm start}/b_i$ is already large from earlier reductions, even exponential growth of $a_j$ can initially earn very little charge. The per-reduction witness bound in §4 controls $a_j$ on its own, not relative to this inherited ratio. I cannot show that a strategy avoids repeatedly paying for that initial growth, or otherwise bound the low-charge steps. Thus the potential does not yet prove the full macro-step bound.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+There is an obstruction to charging even a *whole reduction* to its decrease in $\Psi$. In rank three, for every $L\ge 1$, there is a reachable episode whose reduction requires exactly $L$ macro-steps, has no choice of firing order, and decreases $\Psi$ by less than $1$. This does not contradict the requested bound: the recursive call preceding the reduction has already decreased $\Psi$ substantially.
+
+To construct the episode, take
+$$
+A=\begin{pmatrix}
+2&-3&-1\\
+-3&2&-1\\
+-1&-1&2
+\end{pmatrix}.
+$$
+Let $i_1,\ldots,i_L$ alternate between $1$ and $2$, and define
+$$
+u_0=e_3,\qquad u_t=s_{i_t}u_{t-1},\qquad
+w^{-1}=s_{i_L}\cdots s_{i_1}.
+$$
+Take a linear functional $\lambda$ with values $1,1,M$ on the standard simple roots, where $M$ is a positive integer to be chosen, and set $\phi=\lambda\circ w^{-1}$. This is generic with finite inversion set: its positive system is $w\Delta_{\rm re}^+$, and a word of length $L$ in simple reflections inverts at most $L$ positive roots.
+
+**Reachability.** Leave $y=e_3$ unchanged and run the proved descent on the first two positions alone. The restriction of $\phi$ there has simple system $S=\{we_1,we_2\}$, since $w\in\langle s_1,s_2\rangle$. Thus this call yields the state $(S,y)$ up to order. Also, $y$ has the correct starting sign: $w^{-1}y=u_L$ has third coefficient $1$, hence is a positive root.
+
+**Forced reduction.** Calculations modulo $S$ can be performed after applying $w^{-1}$, so the two firing nodes become $e_1,e_2$. For $u_t$, with $t\ge 1$, the pairings at the last reflected node and the other node are respectively $a_t,-b_t$, where $b_t>a_t>0$. Indeed, the first pair is $1,-4$, and reflecting at the other node gives the recurrence
+$$
+a_{t+1}=b_t,\qquad b_{t+1}=3b_t-a_t>b_t.
+$$
+Consequently the only possible firing at $u_t$ reverses the last reflection and gives $u_{t-1}$. It is allowed, since every $u_{t-1}$ is a root with third coefficient $1$ and therefore has positive $\lambda$-height. In particular $u_t$ is not a T-position for $t>0$. At $u_0$ the two pairings are both $-1$. There is no affine subset, since the two-node Gram determinant is $-5$. Thus the reduction is forced all the way from $u_L$ to $u_0$ and costs exactly $L$.
+
+**Potential cost.** Write $u_L=e_3+c_1e_1+c_2e_2$. During the reduction the two stationary heights are $1$, while the moving height goes from $M+c_1+c_2$ to $M$. The entire potential decrease is therefore
+$$
+\Delta\Psi=\log_2\left(1+\frac{c_1+c_2}{M}\right).
+$$
+The coefficients are independent of $M$, so this decrease can be made arbitrarily small. In particular no absolute $C$ gives a reduction cost bound $C n^3(1+\Delta\Psi)$, even on reachable states.
+
+One can also arrange for this to be the reduction in the **first episode of ACCEL-R itself**. In the rank-two subsystem, let $j$ be the index other than $i_1$. The roots $-w^{-1}e_{i_1}$ and $w^{-1}e_j$ are positive: after the first reflection they are $e_{i_1}$ and $e_j+3e_{i_1}$, and each subsequent alternating reflection replaces the smaller coordinate $d$ of each vector by $3D-d>D$, where $D$ is the larger coordinate. Thus the signed starting vectors at the first two positions have opposite signs relative to the standard simples, with positive pairing $3$. After all $L$ reflections the coordinate pairs of their transforms, ordered smaller first, arise from $(0,1)$ and $(1,3)$ by the same $L-1$ updates $(d,D)\mapsto(D,3D-d)$. The second pair is one update ahead of the first. Hence their height ratio is $(4D-d)/(D+d)$, which is strictly between $3/2$ and $6$ (indeed $d\le D/2$ throughout). The ordinary Euclidean macro on this pair leaves a height ratio to the old larger height of $|1-3(D+d)/(4D-d)|$. More specifically $d/D$ starts at $0$ and stays below $2/5$ under the update, so $(4D-d)/(D+d)>2$; the macro is **thick**, not thin. Thus ACCEL-R first processes this pair by thick steps rather than immediately entering the episode. Taking $M$ sufficiently large keeps every pair involving $e_3$ non-thick throughout that finite rank-two descent, since all other vectors and pairings are independent of $M$. Once $S$ is reached, the positive pair involving $e_3$ is likewise non-thick, $e_3$ is the top vector, and the first episode performs the forced reduction above.
+
+This example identifies a distinction between local and global amortization: a reduction can be undoing, on the untouched vector, a long dihedral word that was already handled on the other two positions. Its cost need not be visible in the moving vector’s relative height loss. I do not have a bound on how often such previously handled work must be repeated in general rank, or an alternative strategy proving the requested $c n^3(X+1)$ bound.
+
+
+
+
+

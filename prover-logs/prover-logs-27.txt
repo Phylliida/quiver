@@ -1,0 +1,321 @@
+L4 is false at the **standard start**. Moreover, if S\* performs the preferred repair $\beta\mapsto-\eta$ specified in §3.5, its macro-step count can be exponential in $X$ at fixed rank. Both failures occur in the same family.
+
+### The family
+
+Take a triangle on nodes $2,3,4$ and attach node $1$ to node $2$ by a single edge. All edges are simple. Put
+$$
+J=\{2,3,4\},\qquad \delta=e_2+e_3+e_4,\qquad \alpha=e_2,\qquad \theta=e_3+e_4.
+$$
+The full matrix is indefinite: $\delta$ is null but $\langle e_1,\delta\rangle=-1$. Since $\theta=s_3e_4$ is real, $t=s_\alpha s_\theta$ belongs to $W_J$.
+
+Let $f(e_i)=1$ for every $i$, and choose $w=t^m$ and $\varphi=f\circ t^{-m}$ for a positive integer $m$. This gives an admissible functional with target $w$ and $h_{\min}=1$. For $a=\langle z,\alpha\rangle$ and $h=\langle z,\delta\rangle$, the translation formula is
+$$
+t^j z=z+(ja-j^2h)\delta-jh\alpha .
+$$
+Indeed, $\theta=\delta-\alpha$ gives the formula for $j=1$ by the two reflections; this action fixes $h$ and changes $a$ to $a-2h$, giving the formula for all integer $j$. In particular the input heights, in index order, are
+$$
+(1+3m^2+2m,\ 1-6m,\ 1+3m,\ 1+3m).
+$$
+Thus $X=\log_2(1+3m^2+2m)$.
+
+### L4 fails independently of any repair convention
+
+Let $b$ be the vector from (C1). At the start the bin vector is computed from $t^m b$. Since $\langle b,\delta\rangle=-b_1$, the translation formula gives
+$$
+(t^m b)_1=b_1,\qquad (t^m b)_i=b_1m^2+O(m)\quad(i\in J).
+$$
+There are arbitrarily large $m$ for which all three triangle coordinates have the same bin. Explicitly, take $m$ nearest to $\sqrt{q^{k+1/2}/b_1}$ as the integer $k$ tends to infinity. Each triangle coordinate divided by $q^{k+1/2}$ tends to $1$, so each lies strictly between $q^k$ and $q^{k+1}$ for large $k$.
+
+Write $U=q^k$ for the resulting common bin value. The neighbour sums in the definition of $J^+$ are $2U+u_1$ at node $2$ and $2U$ at nodes $3,4$. All are strictly less than $2qU$ for large $k$, while node $1$ has neighbour sum $U>2qu_1$. Consequently **$J^+=J$**.
+
+At this start every set is complete, $J$ is affine, and the descent set is $\{2\}$. Yet greedy growth adds node $1$ immediately after selecting the descent, since $\{1,2\}$ is finite. The resulting block cannot contain $J$, since the full matrix is indefinite. This contradicts L4 before S\* has made a single move.
+
+### The specified preferred repair leads to a long run
+
+In fact the block pattern can be followed explicitly. Write $a$ for the unique triangle descent, $b$ for a second triangle node selected in its block, and $c$ for the omitted triangle node. Denote their respective heights at the block start by $A,B,C$, so $A+B+C=3$.
+
+We show that for the first $\lfloor m/2\rfloor$ blocks:
+
+1. The block is $\{1,a,b\}$.
+2. Its advance is $s_as_b$.
+3. The preferred repair leaves the new descent $c$ with carrier $-(e_c+e_a)$, and all other state vectors are simple in the new frame.
+
+Here and below take $m\ge 8$. Initially the descent height is $1-6m$ and the other triangle heights are $1+3m$. The update derived below increases the descent height by $3$ and decreases the minimum of the two positive heights by at most $3$ per block. Thus throughout the claimed induction range the descent height is negative even after adding $3$, and both positive heights exceed $6$. Node $1$ stays positive in every frame used: for $g\in W_J$, the real root $w^{-1}g e_1$ has node-$1$ coefficient $1$ and is therefore positive.
+
+For the block choice, initially the descent closure is a singleton. At every subsequent start in the induction it is a pair consisting of the descent and one other triangle node, by the carrier in item 3: only that carrier has a nonzero descent coordinate, and the other node of its support has its own simple vector. The global firing closure does nothing, as every nonsimple vector present is negative in the frame. Greedy growth includes node $1$, which comes first in index order and whose addition to the descent closure is finite. If necessary it then adds a second triangle node. Every set consisting of node $1$ and two triangle nodes is finite, but all four nodes together are indefinite. This proves item 1, and the omitted vector is $e_c$.
+
+Crossing $a$ and then $b$ crosses descents: the height at $b$ after the first crossing is $A+B=3-C<0$. After both crossings the heights at labels $a,b,c$ are respectively
+$$
+B,\qquad -A-B=C-3,\qquad C+2A+B=A+3 .
+$$
+The block is now positive, proving item 2 and the asserted height update.
+
+After inside normalization, view the fold in this new frame, where the inside vectors are simple. The sole outside vector is
+$$
+\beta=s_b s_a e_c=e_c+e_a+2e_b.
+$$
+Its only positive pairing with the block is $p_b=2$. The proposed firing has image
+$$
+\eta=\beta-2e_b=e_c+e_a,\qquad
+\lambda_{\rm new}(\eta)=A+3+B=6-C<0.
+$$
+Thus the fold blocks immediately. It is preferred, not spent. The replacement $\beta\mapsto-\eta$ gives exactly item 3 and lowers the height from $C$ to $C-6$. This completes the induction.
+
+There is at least one repair move per such block. Hence this version of S\* uses at least $\lfloor m/2\rfloor$ macro-steps, whereas $n=4$ and $X=O(\log m)$.
+
+There is a material distinction here between **two different operations called the preferred move in the prompt**. The replacement $\beta\mapsto-\eta$ is an admissible type-1 move. It is **not** the type-2 Euclidean macro-move on the pair in this example: the two heights are $C-3$ and $C$, with $C<2(C-3)$, and their pairing is $2$. Section 2.3 therefore prescribes canonical dihedral compression if type 2 is used, not the single replacement leaving $e_b$ fixed. Using that compression invalidates the carrier update above, but also changes the repair and labelled structure used by the proposed proof. It does not fix the counterexample to L4.
+
+Thus the requested open lemmas cannot all be proved, and the explicitly stated single-image repair does not satisfy the claimed bound. This does not disprove the existential theorem for a different strategy; such a strategy would need a different counting argument even if it uses full dihedral compression.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I can prove a linear-in-$X$ bound for **computing the target chamber**. This removes one obstacle to a different strategy: the bins and $J^+$ can in fact be made available to a polynomial-time algorithm. It does **not** yet prove the existential macro-step bound, because the chamber advances in this computation need not be realizable on the root basis.
+
+### A chamber algorithm: grow by witnessed descents only
+
+**Claim.** Using only $A$ and $\varphi$, one can compute $w$ as a matrix with at most
+$$
+5000\,n^3\ln(n+2)(X+1)
+$$
+finite or affine parabolic advances. In particular, for rational input this is a polynomial-time preprocessing algorithm.
+
+Start at $g=1$. Run the following phases, with no changes to the root basis $\Gamma$:
+
+1. Start a phase with $I=\varnothing$.
+2. If $D(g)=\varnothing$, return $g$. Otherwise take the least $i\in D(g)$.
+3. If $I\cup\{i\}$ is not PSD, end the phase and start a new one at the **same** $g$.
+4. Otherwise set $I\leftarrow I\cup\{i\}$, take $g\leftarrow g\,\operatorname{adv}_g(I)$, and go to step 2 **without clearing $I$**.
+
+The difference from greedy PSD growth is that a node may enter $I$ **only when it is currently a descent**. Nodes retained from earlier iterations need not still be descents. Both parts of this rule matter.
+
+**Proof.** Each advance is nonempty, since it crosses the selected descent. Immediately after an advance, every label in $I$ is positive, so the next selected descent is outside $I$. Thus each phase takes at most $n$ advances. A failed PSD test cannot occur with $I=\varnothing$, so resets cannot loop at one frame.
+
+Now consider a phase ending in a failed PSD test, and suppose, toward contradiction, that no bin changed between its starting frame and the failed test. Let $u$ be the common bin vector. Every label admitted to $I$ was a descent at a frame having bins $u$. Hence **every one of these labels belongs to the same fixed set $J^+(u)$** by §6.9. The label $i$ at the failed test is also a descent at a frame with bins $u$. Consequently
+$$
+I\cup\{i\}\subseteq J^+(u).
+$$
+This contradicts failure of the PSD test, because $J^+(u)$ is PSD. Thus every reset certifies that at least one bin change has taken place *since the previous reset*. No knowledge of the bins was needed to obtain the certificate.
+
+The realized advances concatenate to a reduced gallery toward $w$. Its bin changes number at most $n(1+\log_q M)$ by §6.9. Since distinct reset phases charge disjoint stretches of the gallery, the number of advances is at most
+$$
+n\bigl[1+n(1+\log_q M)\bigr].
+$$
+This also proves termination, and $D(g)=\varnothing$ implies $g=w$. For the displayed numerical bound, use $\ln q\ge 1/513$ and the estimate from (C2)
+$$
+\ln M\le 8n\ln(n+2)(X+1).
+$$
+
+There is a bit-complexity detail worth checking here: a bound on the *number* of jumps would not by itself control the matrices at their endpoints. Put $A_{\max}=\max_{ij}|a_{ij}|$. For every visited $g$, (C2) bounds the coordinates of $y_g=g^{-1}wb$ by $M$. Since $-\langle b,e_j\rangle\ge1$ for all $j$ and every real root is one-signed,
+$$
+\|w^{-1}ge_i\|_1
+\le |\langle b,w^{-1}ge_i\rangle|
+=|\langle y_g,e_i\rangle|
+\le n A_{\max} M .
+$$
+This bounds the entries of $w^{-1}g$; the cofactor bound on $w$ from (C2) therefore bounds the bit size of $g=w(w^{-1}g)$ polynomially in the input size and $X$. For rational $\varphi$, clearing its denominators gives an integral functional, for which $h_{\min}\ge1$, so $X$ itself is at most polynomial in the input bit size. The PSD tests use exact rational linear algebra, and the advances are the finite numbers game and closed-form affine advances of §3.4, componentwise. This proves the claim.
+
+### Consequence for a root-basis strategy
+
+After preprocessing, $y_g=g^{-1}wb$ is computable at any frame of a subsequent descent. Even the bins can be computed exactly: $q=513/512$ is rational, so locating an integer coordinate of $y_g$ between consecutive powers of $q$ requires no real logarithm oracle.
+
+This gives a direct replacement for L4 rather than a proof of the false greedy-growth assertion. At a block start, form $I_0$ as the union of **all complete affine components of $J^+$ meeting $D$**. It is complete by closure under unions, and PSD because it lies in $J^+$. If $I_0\ne\varnothing$, initialize the block with $I_0$ before any greedy enlargement. Every such affine component is then exhausted by the block advance. In particular, on the triangle-with-pendant family from the previous answer, when $J^+$ is the triangle at the standard start, this rule takes the triangle, not the finite block containing the pendant.
+
+**What remains unresolved:** a chamber jump above is a preprocessing operation, **not** a fifth macro-step. The proof can jump over an affine $I$ even when the current basis has too few vectors supported on $I$ to execute an affine normalization. Knowing $w$ resolves the block-*selection* obstacle for complete affine components, but does not establish a bound for producing or repairing the necessary state vectors for incomplete ones. I therefore get neither a disproof of the existential theorem nor a full root-basis descent proof from this argument.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I have not obtained a complete proof of the theorem. In particular, I cannot justify L1 and L2 for S\*\*. Assigning explicit constants to the conditional count in §7 would not resolve those gaps.
+
+I did obtain a general reduction that offers a different route: **there is a choice of descent moves for which every state vector decreases coordinatewise in the target simple system, and all sign-reversing operations together cost at most&#x20;**\\(nX/2\\)**&#x20;macro-steps.** This isolates the difficulty to firing-only sequences, without requiring the cone invariant (K).
+
+## **1. Coordinatewise dominance lemma**
+
+Write all roots in the target simple system and interpret inequalities coordinatewise.
+
+**Lemma.** Suppose \\(x,y\in P\\) are linearly independent, \\(h(y)>h(x)\\), and
+
+\\[ p=\langle x,y\rangle\ge 2. \\]
+
+Then
+
+\\[ y\ge \mu_p x, \qquad \mu_p=\frac{p+\sqrt{p^2-4}}2. \\]
+
+**Proof.** Define a doubly infinite sequence by
+
+\\[ r_0=x,\qquad r_1=y,\qquad r\_{j+1}=p r_j-r\_{j-1}. \\]
+
+Every \\(r_j\\) is a real root: consecutive roots have pairing \\(p\\), and
+
+\\[ r\_{j+1}=-s\_{r_j}(r\_{j-1}). \\]
+
+Furthermore, all \\(r_j\\) with \\(j\ge0\\) are target-positive, because their heights are positive and strictly increasing.
+
+Choose a chamber in which \\(x\\) is simple and positive. In that chamber, \\(r_1\\) and \\(r\_{-1}=px-y\\) have opposite signs, as their coordinates outside the coordinate of \\(x\\) are opposite and nonzero.
+
+The recurrence implies that one entire infinite tail of the sequence is negative in this chamber. Since two chambers differ on only finitely many real-root signs, infinitely many members of the sequence must also be target-negative.
+
+Consequently, the negative tail is the one with \\(j<0\\).
+
+For \\(p>2\\), the recurrence gives
+
+\\[ r\_{-m} = \frac{\mu_p^{m+1}-\mu_p^{-m-1}}      {\mu_p-\mu_p^{-1}}x - \frac{\mu_p^m-\mu_p^{-m}}      {\mu_p-\mu_p^{-1}}y. \\]
+
+For sufficiently large \\(m\\), this vector is coordinatewise nonpositive. Dividing by the positive coefficient of \\(y\\) and taking the limit gives
+
+\\[ \mu_p x-y\le0. \\]
+
+For \\(p=2\\), the same argument uses
+
+\\[ r\_{-m}=(m+1)x-my, \\]
+
+and gives \\(x\le y\\). This is the claimed inequality with \\(\mu_2=1\\). \\(\square\\)
+
+## **2. Consequences for accelerated descent**
+
+Consider the rule of always operating on the taller member of a positively paired pair, using Euclidean compression when prescribed.
+
+There are four cases.
+
+### **Case A:&#x20;**\\(p=1\\)
+
+The root \\(y-x\\) has positive height and hence is target-positive. Thus
+
+\\[ 0\le y-x\le y. \\]
+
+The move is a firing and decreases target coordinates.
+
+### **Case B:&#x20;**\\(p\ge2\\)**&#x20;and&#x20;**\\(y-px\in P\\)
+
+Again,
+
+\\[ 0\le y-px\le y. \\]
+
+This is also a firing.
+
+### **Case C:&#x20;**\\(p\ge3\\)**&#x20;and&#x20;**\\(y-px\notin P\\)
+
+The replacement is \\(y'=px-y\\). By the dominance lemma,
+
+\\[ \begin{aligned} 0\le y' &\le \left(\frac p{\mu_p}-1\right)y\\\ &=\mu_p^{-2}y\\\ &\le \frac{7-3\sqrt5}{2}y\\\ &<\frac14y. \end{aligned} \\]
+
+In particular,
+
+\\[ h(y')<\frac14h(y). \\]
+
+Every indefinite dihedral sign reversal therefore gives a uniform multiplicative height decrease, independently of the Cartan multiplicity.
+
+### **Case D:&#x20;**\\(p=2\\)**&#x20;and&#x20;**\\(h(y)<2h(x)\\)
+
+Put \\(\delta=y-x\\). The dominance lemma gives \\(\delta\ge0\\).
+
+The canonical positive simple roots of the generated infinite dihedral subgroup are
+
+\\[ a=x-k\delta,\qquad b=\delta-a, \\]
+
+where
+
+\\[ k=\left\lfloor\frac{h(x)}{h(\delta)}\right\rfloor. \\]
+
+Genericity ensures that the ratio is not an integer. Both roots are positive, have pairing \\(-2\\), and generate the original reflection subgroup.
+
+Since \\(h(\delta)\<h(x)\\), we have \\(k\ge1\\), so both new roots are coordinatewise bounded by \\(x\\). Moreover,
+
+\\[ h(a)h(b) \le\frac{h(\delta)^2}{4} <\frac{h(x)h(y)}4. \\]
+
+Thus Euclidean compression also decreases the product of state heights by a factor exceeding four.
+
+## **3. Global bound on non-firing operations**
+
+Define
+
+\\[ L(\Gamma)= \sum\_{i=1}^n \log_2\frac{h(\gamma_i)}{h\_{\min}}. \\]
+
+Initially \\(L(\Gamma)\le nX\\), and it is always nonnegative.
+
+Every operation in the taller-at-shorter strategy decreases \\(L\\). Cases C and D decrease it by at least two. Consequently,
+
+\\[ \boxed{ N\_{\text{sign reversals}} + N\_{\text{dihedral compressions}} \le \left\lfloor\frac{nX}{2}\right\rfloor. } \\]
+
+Every other operation is a firing.
+
+There is also a coordinatewise bin potential. Writing \\(c\_{ij}\\) for target coordinates of the state vectors, set
+
+\\[ Q(\Gamma)= \sum\_{i,j} \left\lceil\log_2(1+c\_{ij})\right\rceil. \\]
+
+All coordinates are nonincreasing under the operations above, including affine macro-firings. Initially,
+
+\\[ Q(\Gamma)\le n^2(X+2). \\]
+
+Hence the number of operations that change any of these coordinate bins is at most \\(n^2(X+2)\\).
+
+## **4. The bit-size part of BK follows independently**
+
+This part does not need L1, L2 or L3.
+
+Every target-positive state root has an expansion
+
+\\[ \gamma=\sum_j c_jwe_j,\qquad c_j\ge0. \\]
+
+Since the permitted operations never increase the maximum state height,
+
+\\[ h\_{\min}\sum_j c_j \le h(\gamma)\le H_0. \\]
+
+Thus
+
+\\[ \sum_j c_j\le2^X. \\]
+
+By the cofactor bound in C2,
+
+\\[ |w\_{ij}|\le(n-1)!\\,2^{(n-1)X}. \\]
+
+It follows that every state coordinate in the original basis satisfies
+
+\\[ |\gamma_i|\le(n-1)!\\,2^{nX}. \\]
+
+The bit length of every state coordinate is therefore
+
+\\[ O(nX+n\log n). \\]
+
+For rationally encoded \\(\phi\\), this is polynomial in the input size. State-vector bit growth is not an independent obstacle.
+
+## **5. The remaining obstruction**
+
+The reduction above does **not** establish the required macro-step bound. Its missing statement is the following alternative to the frame-based open lemmas:
+
+> There exists a deterministic, polynomial-time firing schedule, using the permitted affine macro-firings, that performs at most polynomially many macro-steps between consecutive decreases of the target-coordinate bin potential.
+
+For standard simple firing roots, the PSD bin argument of §6.9 provides essentially this kind of control. For an arbitrary obtuse subset of state roots, it does not automatically transfer: the firing roots need not be simple roots of an ambient chamber, and the remaining firing coefficients do not have the required nonnegative-coordinate witness.
+
+That distinction prevents me from proving the proposed firing bound.
+
+The coordinatewise dominance lemma, the bound on sign reversals, and the bit-size estimate are rigorous, but they do not supply the missing global control of firing sequences. I therefore cannot give unconditional constants \\(c,k\\), or claim that the requested theorem has been proved.
