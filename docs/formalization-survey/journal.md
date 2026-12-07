@@ -1,0 +1,58 @@
+# Formalization survey journal (started 2026-12-07)
+
+## Task (user, 2026-12-07)
+"Could you look if there is more stuff here we could formalize? Either some fundamental quiver theory
+facts we are missing (no matter how large) or any of our invariants we haven't formalized?"
+
+Deliverable: a report `docs/formalization-survey/REPORT.md` listing
+ (A) fundamental quiver/cluster facts not yet in lean/ (any size), with rough size + dependencies;
+ (B) invariants/results computed or proved on paper in docs/ / writeups / prover logs that have no Lean counterpart.
+No Lean work yet — survey only, then ask the user what to pick.
+
+## Current state
+- Just started. Plan:
+  1. List lean/QuiverMutation tree (dirs, line counts) -> what exists.
+  2. grep docs/, writeup/*.tex, prover-insights for "invariant", "Theorem", "Lemma", "Conjecture" -> candidate list.
+  3. Cross-check each candidate against lean (grep names / statements).
+  4. Write REPORT.md.
+
+## Log
+- 13:49 Note: docs/formalize-candidates/journal.md (13:26 today, 1 log line, idle) = an earlier attempt at the
+  same request (another session?). Not active; continuing here.
+- Lean tree: 238 top entries, 1375 files, 333k lines. Zero axioms since 2026-11-20 (AXIOMS.md).
+- KEY SOURCE: docs/wiki/INVARIANTS.md (zoo with status tags). Non-Lean entries: A1 rank, A2 congruence,
+  A4 parity graph mod 4, A7 connectedness, A8 Markov constant (BBH), A9 Casals delta, B4 polygon-area (rank-2,
+  "possibly new", num only), B5 weak-budget survival, C1 Schur complement general, C2 zero-charge 4-cycle H_M,
+  C3 Markov register, C4 5-vertex Lorentz form, C5/C6 self-cancel, C7 parity vector, C10, C11, C12, D1 lattice
+  area, D2/D3 Collatz distance (Lean in progress?), D4, E restoring groups (all paper), F3.
+- Caldero–Keller Thm 4 (mutation-equiv acyclic => reflection-equiv): CITED NOT FORMALIZED (cor_class in
+  ReflClass.lean takes `CalderoKeller n` as input). Strong candidate (fundamental; we have ST + sections).
+- Basics found IN Lean (wiki stale): congruence μ_k B = Fᵀ B F (Tang/GMat gmutate_eq_FT_mul_mul) -> A1/A2
+  essentially Lean (rank/det corollary not stated? check); connectedness ConnMut.lean
+  (isConnected_of_mutateSeq_eq) -> A7 Lean. c-vector sign-coherence for ACYCLIC B0: NZ.cvec_signCoherent,
+  ST/OnlyIf cvec_signCoherent'. Seven companions (cGram_admissible, admissible_unique), cntA_chordless: Lean.
+- Gaps found: Laurent phenomenon (ClusterAlg.lean has ambient field only), general sign-coherence (DWZ/GHKK),
+  FK g-vector mutation only `_of_SC` (SCBoth hyp) -> acyclic discharge looks SMALL (cvec_signCoherent for B0, -B0).
+  No mutation-finite, no Catalan/associahedron, no F-polynomials, no Pfaffian, no full-subquiver (BMR) theorem.
+  Markov constant only as GadgetMin's Markov (2,2,2) predicate.
+- RESULTS.md paper items: descent R17–R20 (4 classes linear in X), U_k lower bound (k/2+1 moves any rule),
+  Kronecker lower bound, R15 endpoint bounds/Mahler, R15.2 Perron gap log2ρ ≥ 1/(18n²), R16 base-field sign test,
+  McMullen bound (1 step unverified), m ≤ 1+241n⌈log₂H⌉, halting minimal rule sets, MutEquiv poly/GI (planned).
+- Wiki stale: Collatz distance D2–D5 DONE in Lean (Collatz/DistanceMain collatz_distance_lower; tern version
+  unconditional via SmallCancel/Band/Top band_lower). Wiki says "in progress".
+- Braid-orbit Theorem A (docs/note-braid-orbit-acyclic.md: U_Q' in B_n^± orbit of U_Q => reflection equiv;
+  Cor: orbit complete invariant on mutation-acyclic) NOT in Lean (Lean's theoremA = certificate soundness).
+  BraidCompanion.lean has signed braid action + tau_companion. Candidate.
+- IDEA (CK route): CK <= (Hurwitz transitivity on c-vector reflection factorizations, BDSW; formerly axiom
+  bdsw_generate, replaced by cvec_generate) + (braid-orbit Theorem A) + (IS Gram: seedGram). Check feasibility.
+- BBH Markov constant / rank-3 classification: NOT in Lean (GadgetMin/Markov.lean is only the (2,2,2) block).
+- FN pair: congruent unipotent companions but inequivalent: computational (out_e13), not Lean; needs a NO proof.
+- CORRECTION: FK SCBoth discharge is NOT small (needs sign-coherence re-rooted at every seed of the class,
+  RootSC (mutateSeq ks B0)); only partial re-rooting exists (Comb/RerootA).
+- ST/ already has Hurwitz transitivity (hurwitz_transitive, IS Thm 1.4), exceptional sequences, reps, Ext¹.
+- 14:0x REPORT.md WRITTEN (docs/formalization-survey/REPORT.md). Survey done; waiting for the user's pick.
+  Recommendations: CK (finite/affine first), quick wins §1, BBH rank 3, Laurent / BMR.
+- (done) TODO next: PROGRESS.md open items, skew-symmetrizable PLAN, FLAT-DECIDABILITY, then write REPORT.
+- TODO (old): grep basics (involution, congruence E B E^T, rank/det, connectedness, Markov, Laurent, finite type,
+  BMR full-subquiver, BGZ, Seven companions, FN invariants, c-vector sign-coherence), then RESULTS.md + other
+  wiki pages + OPEN-PROBLEMS for [paper]/[num] items.
