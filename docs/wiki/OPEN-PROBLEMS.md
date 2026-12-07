@@ -37,7 +37,7 @@ Grouped by topic. "Prompt" means a self-contained prover prompt exists in the re
 
 | problem | notes |
 |---|---|
-| Lean: distance ≥ 8T(n) − 4, then an upper bound, the 196-vertex transfer, digit-weighted | in progress |
+| ~~Lean: distance ≥ 8T(n) − 4, then an upper bound, the 196-vertex transfer, digit-weighted~~ | **done** (2026-12-01): `collatz_distance_lower`, `collatz_distance_upper`, `collatz196_distance_fin`, `tern_distance_digits` (see COLLATZ.md) |
 | exact Θ(digit complexity) distance on one fixed verified family | prover claims at 206 vertices, conditional. Binary family: impossible by our method (area ceiling, `DISTANCE-BLUEPRINT.md` §8). **In progress:** ternary group plus van Kampen band argument on top of `SmallCancel/Diagram` (`docs/collatz/BAND-BLUEPRINT.md`); no external formalization of corridors found |
 | shortest mutation certificates; distance vs stopping time vs proof area | research questions |
 | composable quiver arithmetic: chain ReLU-type gates inside one fixed principal block | the linear average channel is the obstruction; idea: reconfigurable opposite-column pairs |

@@ -17,13 +17,13 @@ corr(x, y) = [x]₊[y]₊ − [−x]₊[−y]₊.
 
 | # | invariant | status | notes |
 |---|---|---|---|
-| A1 | **rank** (hence corank) | [classical] | mutation is a congruence by a unimodular matrix |
-| A2 | **integral congruence class**, B′ = MBMᵀ with M ∈ GL_n(ℤ) | [classical] | necessary, not sufficient. The earlier project found congruent but inequivalent pairs for the related unipotent-companion congruence (Fomin–Neville pair) |
+| A1 | **rank** (hence corank) | [classical]; one line from A2 (standalone theorem queued, survey item QW) | mutation is a congruence by a unimodular matrix |
+| A2 | **integral congruence class**, B′ = MBMᵀ with M ∈ GL_n(ℤ) | [Lean] `gmutate_eq_FT_mul_mul`, `Fmat_mul_self` (`Tang/GMat.lean`): μ_k B = FᵀBF with F² = 1 | necessary, not sufficient. The earlier project found congruent but inequivalent pairs for the related unipotent-companion congruence (Fomin–Neville pair) |
 | A3 | **"all entries even"** | [Lean] (used throughout `Tang/`) | each correction is a product of two even numbers |
 | A4 | **the parity graph** Γ = {(i,j) : b_ij ≡ 2 (mod 4)}, for all-even B | [paper] (easy) | corrections are ≡ 0 (mod 4), and negation fixes residues mod 4 of even numbers. A flat vertex has Γ-degree 2 |
 | A5 | **row gcd of each labelled vertex** | [Lean] `rowGcd_M7G_act`, `rowGcd_M7G_frozen` (`Tang/Q6Gen.lean`) and variants | mutation at k only adds multiples of b_ik to row i. This is how we identify data vertices after an unknown relabelling |
 | A6 | **\|Pf\| of a principal 4×4 block, under mutation at its own vertices** | [Lean] `Jinv_gmutate_left/right` (`GadgetMin/TwoIndex.lean`) | `Jinv i j f g = b_ij b_fg + b_fj b_gi − b_fi b_gj` is that Pfaffian, and it flips sign under μ_i or μ_j. It's the engine of the proof that 4 is the minimum gadget size |
-| A7 | **connectedness** | [classical] | mutation never joins or splits components |
+| A7 | **connectedness** | [Lean] `isConnected_of_mutateSeq_eq` (`ConnMut.lean`) | mutation never joins or splits components |
 | A8 | **Markov constant** a² + b² + c² − abc of a 3-cycle | [classical] (Beineke–Brüstle–Hille) | C ≤ 4 with weights ≥ 2 ⇔ mutation-cyclic |
 | A9 | **Casals' δ**: det of the symmetrization, mod 4 | [classical] (external) | not used by us; listed for completeness |
 
@@ -63,8 +63,8 @@ unchanged. This is Grabowski's degree map in graded cluster algebras.
 | # | invariant | status | notes |
 |---|---|---|---|
 | D1 | **lattice-area discrepancy** A(left) − A(right) = c_{UV} for reflection words over {I, U, V, UV} | [paper]; [num] BFS confirms 4mn for small cases (`docs/collatz/distance18_check.py`) | gives exact distance 16mn in the 18-vertex family (conditional on two-row extraction) |
-| D2 | **subgroup word length** \|b_n\|_H = 2δ(n)+1 in H = ⟨b₁, t, s⟩ | [paper]; Lean in progress (distance D3) | δ is the undirected Collatz distance to 1 |
-| D3 | **affine isometric action / translation norm**: acceptance cost of [c, b_n] ≥ 2δ(n)+1 | [paper]; Lean in progress (distance D4) | quasimorphism-flavoured, built from a truncated word-length function |
+| D2 | **subgroup word length** \|b_n\|_H = 2δ(n)+1 in H = ⟨b₁, t, s⟩ | [Lean] `hlen_bb_ge` (distance D3; chain in `Collatz/DistanceMain.lean`) | δ is the undirected Collatz distance to 1 |
+| D3 | **affine isometric action / translation norm**: acceptance cost of [c, b_n] ≥ 2δ(n)+1 | [Lean] `refl_len_ge_collatz` (distance D4); end result `collatz_distance_lower` (≥ 8T(n) − 4 mutations) | quasimorphism-flavoured, built from a truncated word-length function |
 | D4 | **exponent sums** (abelianization) | [classical] | used in stage-3 membership and D1 |
 | D5 | **finite-quotient blindness**: [c, b_n] lies in every finite-index normal subgroup of the Collatz group, for every n | [Lean] `finite_quotient_comm`, `not_residuallyFinite` (`Collatz/FiniteQuotients.lean`) | no finite (or finite-dimensional linear) invariant can see a Collatz counterexample in this encoding |
 

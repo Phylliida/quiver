@@ -9,7 +9,24 @@ Deliverable: a report `docs/formalization-survey/REPORT.md` listing
  (B) invariants/results computed or proved on paper in docs/ / writeups / prover logs that have no Lean counterpart.
 No Lean work yet — survey only, then ask the user what to pick.
 
-## Current state
+## 2026-12-07 ~14:10 NEW TASK (user): "I'd like to do all of these, max 5 subagents at a time"
+= formalize EVERYTHING in REPORT.md. Coordinator = me; up to 5 agents concurrently; queue the rest.
+Plan: QUEUE.md in this folder (status per item), agents write their own journals docs/formalization-survey/agents/<id>.md,
+coordinator reviews + commits (agents do NOT commit). Update memory max-two-subagents -> 5.
+
+- 14:15 ENV PROBLEM: ~/.elan missing (home recreated 14:13 with only .claude, math, prog). Network OK.
+  Fix: download official lean-4.30.0-rc2-linux release into /home/bepis/math/.toolchains/ (persisted), then
+  PATH=/home/bepis/math/.toolchains/lean-4.30.0-rc2-linux/bin:$PATH lake build. Check oleans still valid.
+- Machine: 64 cores, ~1 TB RAM -> 5 parallel Lean builds fine.
+- 14:20 toolchain fixed (patchelf interpreter), `lake build --no-build`: all 9698 up to date. Memory updated
+  (max 5 agents; lean-toolchain-location). COMMON.md (agent rules) + QUEUE.md written.
+- 14:25 BATCH 1 LAUNCHED (agent ids for SendMessage):
+  QW  = ac1b155b3c005eb2b (Inv/)      CKF = a39a2d6f49f2761c1 (CKFin/)   CKW = a85969663b48899a1 (CKWild/)
+  BBH = aa5e62bae487a61b9 (BBH/)      LAU = a1da7a8a31a542798 (Laurent/)
+  Next for me: WIKI corrections (§0) while agents run; on each completion: review files, build, #print axioms,
+  commit only that agent's files, update QUEUE, launch next queued (BMR blueprint next).
+
+## Current state (survey phase, done)
 - Just started. Plan:
   1. List lean/QuiverMutation tree (dirs, line counts) -> what exists.
   2. grep docs/, writeup/*.tex, prover-insights for "invariant", "Theorem", "Lemma", "Conjecture" -> candidate list.

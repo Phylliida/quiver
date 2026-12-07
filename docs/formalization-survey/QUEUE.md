@@ -1,0 +1,40 @@
+# Formalization-survey queue (coordinator-maintained)
+
+Max 5 agents at once. IDs refer to `REPORT.md` sections. Status: queued / RUNNING (agent) / review / DONE (commit).
+Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/agents/<ID>.md`.
+
+## Batch 1 (launched 2026-12-07)
+| ID | item | Lean dir | status |
+|---|---|---|---|
+| QW | §1.1 invariants (rank, det, Smith form, congruence for MutEquiv), §1.2 parity graph mod 4, §1.3 GI subdivision half, §1.5 Lipschitz obstruction | `Inv` | RUNNING |
+| CKF | §2.2 + §1.4: Caldero–Keller for finite/affine (PSD) type; BGP tree orientations; Ã_n flip classes | `CKFin` | RUNNING |
+| CKW | §3.1 Caldero–Keller wild case: blueprint (routes a/b), then formalize | `CKWild` | RUNNING |
+| BBH | §2.1 Beineke–Brüstle–Hille rank-3 classification (Markov constant) | `BBH` | RUNNING |
+| LAU | §4 Laurent phenomenon (FZ 2002) for the concrete cluster algebra | `Laurent` | RUNNING |
+
+## Queued (rough priority order)
+| ID | item | notes |
+|---|---|---|
+| BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | blueprint first; infra Wide/, ST |
+| CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n`; then `cor_class`, canonical companions L3, GI theorem §3.4 | after CKF + CKW |
+| POLY | §2.3 polygon-area invariant (rank 2) | |
+| WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | infra KDesc/ |
+| NPH | §2.5 Tang §9 strong NP-hardness (X3C) | infra Tang/ |
+| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | needs kernel-checkable NO certificate |
+| BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
+| LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |
+| SPEC | §2.9 R15.2 Perron gap, R16, m-bound | |
+| FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | |
+| BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | may come out of CKW |
+| SKEW | §3.5 skew-symmetrizable port of the decider | blueprint first |
+| RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | |
+| V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
+| MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
+| FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | |
+| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | |
+| GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | |
+| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK) | blueprint first, huge |
+| POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
+| FST | §4 mutation-finite classification (FST) | huge |
+| MCM | §4 McMullen Lehmer bound | large |
+| WIKI | wiki/PROGRESS corrections (§0) | coordinator |
