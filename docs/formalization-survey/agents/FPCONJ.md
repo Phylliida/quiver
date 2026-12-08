@@ -90,3 +90,57 @@ Steps:
   Lemma M (mirror) NOT in Lean (subsumed for (=>) by cyclic-shift argument; paper proof FPC).
   NEXT: message coordinator; then Lean: square move (mutation), end-type, braid move, Phi_1 lemma, tau-pushing,
   cyclic shift, PosIso -> QEquiv (FPST Cor 13.12); (<=) analysis; decidability section.
+- Messaged coordinator (Part 1 done + Rem 12.3 correction + QH Thm 3.1 + certificates).
+- PLAN B (Lean): Square.lean: end-type lemma (first/last letter type irrelevant) + square move. Proof design for
+  square (p,p+1 same level l, types differ, k = p+1, w' = w ∘ tsw p, prv unchanged): neighbours of k: A (x = p),
+  C (prv x = p+1), G (lvl l+1, prv x < p, p+1 < x), H (lvl l-1, same); column fq w x k = s (x in A,C), -s (x in
+  G,H), s = sgnLtr (w p); change lemma: for x,y != k: fq w' x y - fq w x y = s([x in AC][y in GH] - [x in GH][y
+  in AC]); letters change only if x or y in {A,C} (A: x = p; C: prv x = p+1). Then = mutation at k.
+  Then: Phi_1 lemma via doubled word dbl (event x -> positions 2x, 2x+1; cap second letter = dummy at level
+  M + 2x, isolated), move dummies to the end (fq_tsw), delete trailing isolated letters; tau-pushing (list
+  induction), cyclic shift; Lissajous c=0 ~ c=1 for ALL a,b needs NO braid lemma (only far/flip/square/end-type).
+- (<=) idea to record: E(-1) of the canonical grading = symmetrized Seifert form = intersection form of the
+  stabilization f + z^2 = a quasi-Cartan companion of B (Seven); if admissible companions of divide-quiver classes
+  were unique up to sign and mutation-compatible, its Smith form / det (= |Delta(-1)|) would be an ungraded
+  combinatorial NO-certificate. Seven proved this only for mutation-acyclic classes. Open.
+- LEAN DONE (lake build OK, std axioms): Square.lean: fq_last, fq_first (end-letter types irrelevant), fq_square
+  (square move = mutation formula at face p+1), via fqLoc_flipE/fqLoc_flipA (local letter flips), fq_col/fq_col'
+  (column of p+1 = s(acI - ghI)), fq_sq_change_AC, fq_sq_change, fq_sq_col, pos_arith. LESSON: `ring` inside
+  `first | ring | ...` does not fail (falls back to ring_nf) -> use ring1; rw with anonymous-constructor if_pos
+  mis-targets -> use `if_pos (show P from ...)`; `subst h` (h : x = p) eliminates p, use `subst x`.
+  Move lemmas now in Lean: (a) far/flip fq_tsw, (b) end letters fq_last/fq_first, (c) square fq_square.
+  Missing: (d) braid move, (e) Markov; matrix-level wrappers (QEquiv on Face types); Phi_1 lemma; tau-pushing;
+  cyclic shift; Lissajous/wiring families.
+- 2026-12-08 RESUMED after session end: CheckAxioms build OK (19 headline theorems std axioms). Words.lean (not yet
+  in CheckAxioms) has: toW, FQ, toW_swap, faceEquiv, qequiv_tsw, qequiv_square, qequiv_last/first (function level),
+  qequiv_swap_diff, qequiv_swap_far, qequiv_setLast/First (list level) all compiling; push/bww/cyclic/moveFront
+  being fixed.
+- Words.lean now compiles: qequiv_push, last_tau, bwwL, qequiv_bww (FPST Lemma 12.6, quiver version),
+  qequiv_cyclic (cyclic shift of sigma-words), qequiv_moveFront, qequiv_of_eq (casts between equal lists).
+- NEXT Phi.lean: doubled word dbl ev M (position 2x = first letter of event x; 2x+1 = second letter for nodes,
+  dummy at level M+2x for caps). Validity facts needed (abstract hyps): (A) a cap is never in the middle of its
+  level; (B) every event before a left cap is a left cap at level >= 2 away; (C) symmetric for right caps.
+  Then QEquiv (scanQuiver ev N) (fenceQuiver dbl (2N)) via node x -> 2x+1, region e -> 2e. Then remove dummies
+  (moveFront + trailing deletion), bwwL (Phi_1 D) = L ++ w ++ R ++ rev w, Lissajous blocks, rotation.
+- LEAN DONE: Phi.lean `phi_qequiv` (corrected FPST Rem 12.3: Q(D) QEquiv fence quiver of the doubled word dbl
+  ev M with dummies; needs `Shape ev N nL nR` (left caps / nodes / right caps, cap levels pairwise >= 2 apart) and
+  hM : levels + 2 <= M). Entry lemmas fq_dbl_NN, fq_dbl_NR, fq_dbl_RR(_up); phiEquiv (node x -> 2x+1, region e
+  -> 2e). Structured proofs (brute force timed out).
+  REMAINING for Lissajous-in-Lean: Shape from ScanDivide.Valid; delete isolated dummy letters (single-deletion
+  lemma like prv_tsw: w' = w with position q removed); list identification of dbl; bwwL(Phi_1 D) = L++w++R++rev w;
+  Lissajous blocks (reverse blocks via moveFront), rotation by cyclic shifts.
+- LEAN DONE: Delete.lean qequiv_delete (delete isolated letter, list level), fq_del/prv_del/hasPrev_del.
+- NEXT PhiList.lean: general embedding lemma (strictly monotone sigma whose complement below N is isolated):
+  fq (w ∘ sigma) e f = fq w (sigma e) (sigma f) => QEquiv; restriction lemma (fenceQuiver only depends on w below
+  N); Shape from ScanDivide.Valid; phi1 list = L.map sigma ++ w.flatMap pair ++ R.map sigma with sigma-embedding
+  into dbl; scan_qequiv_phi1; bwwL (phi1 D) = (L ++ w ++ R ++ w.reverse).map sigma.
+- LEAN DONE: Embed.lean (qequiv_emb: delete isolated letters via strictly monotone sigma; qequiv_congr),
+  PhiList.lean: ScanDivide.shape (Valid -> Shape), phi1, sig, toW_phi1, quiver_qequiv_phi1 (Q(D) ~ FQ(Phi_1 D)),
+  beta, bwwL_phi1, **quiver_qequiv_beta**: for every valid scannable divide, Q(D) QEquiv fence quiver of
+  beta(D) = (L ++ w ++ R ++ w.reverse) as sigma-word. (FPST Prop 6.12 + Lemma 12.6, combinatorial, in Lean.)
+- NEXT Lissajous.lean: P q b, liss a b c, Valid, beta(liss) ~ A(c,2a) (reverse blocks via moveFront),
+  rotation A(0,2a) ~ A(1,2a) (qequiv_cyclic), final liss_qequiv: Q(Liss(a,b;0)) ~ Q(Liss(a,b;1)) ALL a,b.
+- LEAN DONE (lake build CheckAxioms OK, std axioms): Lissajous.lean **liss_qequiv**: Q(Lissajous(a,b;0)) ~
+  Q(Lissajous(a,b;1)) for ALL a >= 1, b (Thm 3.1(i)) via quiver_qequiv_beta, qequiv_revBlocks (commutations),
+  alt words, qequiv_rotate (cyclic shifts). Scan words liss/wiring == polyline divides.py quivers 76/76.
+  REMAINING: wiring (needs braid move lemma (d) + K(b)); Markov (e); PROOF.md update; message coordinator.

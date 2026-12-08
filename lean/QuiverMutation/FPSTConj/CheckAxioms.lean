@@ -1,5 +1,8 @@
 import QuiverMutation.FPSTConj.LemmaE
-import QuiverMutation.FPSTConj.Fence
+import QuiverMutation.FPSTConj.Square
+import QuiverMutation.FPSTConj.Simple
+import QuiverMutation.FPSTConj.Phi
+import QuiverMutation.FPSTConj.Lissajous
 
 open QuiverMutation.FPSTConj
 
@@ -19,3 +22,16 @@ open QuiverMutation.FPSTConj
 #print axioms e8div3D_quiver
 #print axioms fq_tsw
 #print axioms QEquivPM.trans
+#print axioms fq_last
+#print axioms fq_first
+#print axioms fq_square
+#print axioms qequiv_tsw
+#print axioms qequiv_square
+#print axioms qequiv_bww
+#print axioms qequiv_cyclic
+#print axioms phi_qequiv
+#print axioms ScanDivide.quiver_qequiv_phi1
+#print axioms ScanDivide.quiver_qequiv_beta
+#print axioms qequiv_delete
+#print axioms qequiv_emb
+#print axioms liss_qequiv

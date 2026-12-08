@@ -1,0 +1,57 @@
+QuiverMutation/FPSTConj/Phi.lean:61:0: warning: automatically included section variable(s) unused in theorem `QuiverMutation.FPSTConj.dbl_lvl_real`:
+  hM
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hM in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuiverMutation/FPSTConj/Phi.lean:61:28: warning: unused variable `hy`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+QuiverMutation/FPSTConj/Phi.lean:65:0: warning: automatically included section variable(s) unused in theorem `QuiverMutation.FPSTConj.dbl_lvl_dummy`:
+  hM
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hM in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuiverMutation/FPSTConj/Phi.lean:80:0: warning: automatically included section variable(s) unused in theorem `QuiverMutation.FPSTConj.hasPrev_dbl_node`:
+  hM
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hM in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuiverMutation/FPSTConj/Phi.lean:80:32: warning: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+QuiverMutation/FPSTConj/Phi.lean:137:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QuiverMutation/FPSTConj/Phi.lean:146:6: warning: This simp argument is unused:
+  show (1 = 1) from rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [firstL, secondL, Bool.false_eq_true, ↓reduceIte, hx, hl, show ¬̵ ̵(̵0̵¬̲(̲0̲ = 1) by decide,
+        s̵h̵o̵w̵ ̵(̵1̵ ̵=̵ ̵1̵)̵ ̵f̵r̵o̵m̵ ̵r̵f̵l̵,̵ ̵if_true, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/Phi.lean:146:29: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [firstL, secondL, Bool.false_eq_true, ↓reduceIte, hx, hl, show ¬ ̵(0 = 1) by decide,
+        show (1 = 1) from rfl, if_t̵r̵u̵e̵,̵ ̵i̵f_̵f̵alse]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/Phi.lean:146:38: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [firstL, secondL, Bool.false_eq_true, ↓reduceIte, hx, hl, show ¬ ̵(0 = 1) by decide,
+        show (1 = 1) from rfl, if_true,̵ ̵i̵f̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+real	6m19.791s
+user	6m16.087s
+sys	0m2.765s

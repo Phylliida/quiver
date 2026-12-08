@@ -29,7 +29,7 @@ reversal of all arrows, FPST Def. 4.1).
    They are equal for the fence `Φ₁(D)` in which a node at level `l` becomes `σ_l τ_l` for odd `l` and `τ_l σ_l`
    for even `l` (Prop. 2.2). (The results of FPST that use Rem. 12.3 only need mutation equivalence.)
 4. **(⇒) for the quasi-homogeneous singularities `x^a + y^b`, all `a, b ≥ 2`, on the Lissajous and wiring divides
-   (paper; certificates).** `Q(Lissajous(a,b;0)) ~ Q(Lissajous(a,b;1))` for all `a, b` and
+   (paper; certificates; Lean for the two Lissajous colourings, all `a, b`: `FPSTConj.liss_qequiv`).** `Q(Lissajous(a,b;0)) ~ Q(Lissajous(a,b;1))` for all `a, b` and
    `Q(Wiring(a,b;c)) ~ Q(Lissajous(a,b;c+1))` whenever `b | a` (Thm 3.1). In particular all the pairs left open in
    `../fpst/DATA.md` §4 — `(5,5), (6,4), (6,6), (8,4), (9,3), (10,4), (12,3)` — are settled for these divides, with
    explicit mutation sequences checked step by step (`scripts/pipeline.py certs`, §3.4).
@@ -132,7 +132,14 @@ quiver by the transposition of the two keys (isotopy / flip move);
 ending at `p+2`, followed by the transposition of the keys `p, p+1` (FPST Prop. 12.7: flips and one square move);
 (e) adding a strand `k+1` and one letter `σ_k` anywhere (positive Markov move) does not change the quiver.
 These are standard [FPST §§6, 12, 13]; with the closed form they are direct checks (all verified exhaustively on
-random words, `scripts/fence2.py test_moves`: 0 failures in 4000 trials per move). Lean: (a) in progress (§5).
+random words, `scripts/fence2.py test_moves`: 0 failures in 4000 trials per move). Lean: (a) `fq_tsw`,
+(b) `fq_last`, `fq_first`, (c) `fq_square` (entrywise identities for the closed form `fq`); as mutation
+equivalences of fence quivers of words: `qequiv_swap_diff`, `qequiv_swap_far`, `qequiv_setLast/First`; derived:
+`qequiv_push`, **`qequiv_bww`** (FPST Lemma 12.6), **`qequiv_cyclic`** (cyclic shifts, FPST Prop. 13.11),
+`qequiv_moveFront`, `qequiv_revBlock(s)`, `qequiv_rotate`, `qequiv_delete`/`qequiv_emb` (isolated letters).
+Prop. 2.2 in Lean: `phi_qequiv` (doubled word) and **`ScanDivide.quiver_qequiv_phi1`**; with Lemma 12.6:
+**`ScanDivide.quiver_qequiv_beta`**: for every valid scannable divide `D`, `Q(D)` is mutation equivalent to the
+fence quiver of the `σ`-word `β(D) = left·bulk·right·klub`. (d) braid move and (e) Markov move: not formalized.
 
 ## 3. (⇒) for quasi-homogeneous singularities
 
@@ -179,6 +186,15 @@ the junction because `c+a` and `c+a+1` differ by one). ∎
 
 (For (i) with `a` or `b` odd this is also Lemma M (mirror symmetry, FPC); for `a, b` both even (i) relates the two
 real forms, e.g. `(4,4)`: two intervals + a circle vs two circles.)
+
+### 3.3' Lean
+
+Part (i) of Theorem 3.1 is a Lean theorem for all `a, b`: `FPSTConj.liss_qequiv a b : QEquiv (liss a b 0).quiver
+(liss a b 1).quiver` (standard axioms), where `liss a b c` is the event word of the Lissajous divide (§1; checked
+against the polyline construction of FPST Def. 16.1 in `../fpst/scripts/generators.py` for `a ≤ 7, b ≤ 6`: 76/76).
+The proof is FPST's: `Q(D) ~ Q(Φ₁(D))` (Prop. 2.2), τ-pushing (Lemma 12.6), commutations within the blocks
+`P_q`, cyclic shifts (Prop. 13.11) — all formalized from the closed form of the fence quiver, without using
+FPST's results. Part (ii) (wiring) additionally needs the braid move (Lemma 2.3(d)) and `K(b)`; not formalized.
 
 ### 3.4 Explicit certificates
 
@@ -233,6 +249,12 @@ moves of Lemma 3.3, and checks after every single step that the quiver of the ne
 | `Simple.lean` | `dDiv_isSimpleDivideQuiver`, tails versions (link to `FPSTData.IsSimpleDivideQuiver`) | built |
 | `SwapPrv.lean` | `prv` under adjacent transpositions | built |
 | `Fence.lean` | `fq` (Lemma 2.1), `fqLoc`, order invariance, `fq_tsw` (Lemma 2.3(a): far commutation / flip) | built |
+| `Square.lean` | `fq_last`, `fq_first` (Lemma 2.3(b)), `fq_square` (Lemma 2.3(c): square move = mutation) | built |
+| `Words.lean` | moves as `QEquiv` on fence words; `qequiv_push`, `qequiv_bww` (FPST Lemma 12.6), `qequiv_cyclic` | built |
+| `Delete.lean`, `Embed.lean` | deleting isolated letters; `qequiv_congr` | built |
+| `Phi.lean` | `phi_qequiv` (Prop. 2.2, doubled word), `Shape` | built |
+| `PhiList.lean` | `ScanDivide.shape`, `quiver_qequiv_phi1`, `beta`, `quiver_qequiv_beta` | built |
+| `Lissajous.lean` | `liss` (FPST Def. 16.1 as scan word), `liss_valid`, `liss_beta_qequiv`, `alt_rotate`, **`liss_qequiv`** | built |
 
 ## 6. What remains open (precisely)
 
@@ -244,4 +266,33 @@ moves of Lemma 3.3, and checks after every single step that the quiver of the ne
   and Wrinkle this is the gap between positive and arbitrary isotopy of closed positive braids in the solid torus,
   [FPST, Rem. 13.9]). Both are statements in low-dimensional topology about *all* real morsifications; no
   classification of real morsifications is known [FPST, Problem 14.8]. Not proved here.
-* **(⇐).** (in progress)
+* **(⇐).** Proved (published or preprint) inputs: [FPST, Thm 4.4] (the quiver of an *algebraic* divide determines
+  the topological type, via Leviant–Shustin) — this is not a mutation invariant statement; [C, Main Theorem]
+  (arXiv preprint; used by FPC as well): for malleable divides the mutation class determines the integral monodromy
+  module `coker E(t)`, in particular `Δ = det E(t)`; since `Δ` determines the topological type of an
+  *irreducible* singularity, (⇐) holds for pairs of malleable divides of irreducible singularities. Combined with
+  Thm 3.1 and Lemma B of `../fpst/DECIDABILITY-NOTE.md` (`Δ_{a,b}` determines `{a,b}`), the Main Conjecture holds on
+  the class `𝒬_QH` of quivers of Lissajous divides (all `a, b`) and wiring divides (`b | a`): `Q(D) ~ Q(D')` up to
+  reversal iff `{a,b} = {a',b'}` (⇐ via [C], reducible or not, because only `det E(t)` is used).
+  Open: reducible singularities with equal integral monodromy modules (e.g. Casals' pair `D_12`/`Z_12` has equal
+  `coker E(t) ⊗ Q`; `[C, §7]` separates the 74 types with `μ ≤ 16` only with an extra HOMFLY coefficient, which is not
+  a known mutation invariant); non-malleable divides (none known; [FPST, Conj. 14.10] says none exist).
+  *A remark on making [C]'s invariant combinatorial.* `E(−1)` for Casals' canonical grading is the symmetrised Seifert
+  form, i.e. the intersection form of the stabilisation `f(x,y) + z²` on vanishing cycles, a quasi-Cartan companion
+  of `B` in Seven's sense (signs `(−1)^{d(a)}`; every face 3-cycle has odd degree). If every quiver mutation
+  equivalent to a divide quiver had an admissible quasi-Cartan companion unique up to simultaneous sign changes and
+  compatible with mutation, then `det` and the Smith form of that companion (`|Δ(−1)|` and `H_1` of the double branched
+  cover) would be *ungraded* combinatorial NO-certificates. Seven proved existence/uniqueness/compatibility only for
+  mutation-acyclic quivers (library: `UnitAdmissible`, `UnitUnique`); divide quivers of non-simple singularities are in
+  general not mutation-acyclic (`X_9`, `J_10`, `../fpst/DATA.md` §2). Not proved.
+
+## 7. Decidability
+
+* On `𝒬_QH` (Lissajous divides of all `x^a+y^b`, wiring divides with `b | a`) mutation equivalence up to reversal is
+  decidable: for `Q` of size `n` the candidates `(a, b)` with `(a−1)(b−1) = n` are finitely many; `Q` is isomorphic to
+  one of the explicit quivers `Q(Lissajous(a,b;c))`, `Q(Wiring(a,b;c))` (finite isomorphism test), which determines
+  `{a, b}`; then `Q ~ Q'` iff the `{a,b}` agree (Thm 3.1 for ⇒, [C] + Lemma B for ⇐). On the simple singularities the
+  same holds with a fully formalized proof (`FPSTData.fpst_simple_decide`, FPC).
+* For general morsification quivers decidability is open; it would follow from the Main Conjecture together with an
+  algorithm recognising the topological type from the quiver, and it is not implied by anything proved here. In
+  general mutation equivalence is undecidable (Tang, `lean/QuiverMutation/Tang/Main.lean`).
