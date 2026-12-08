@@ -147,3 +147,13 @@ An explicit Collatz quiver below 54 needs a Collatz group with ≤ 6 relators (g
 - **Batch 19 (prover):** a direct binary Collatz machine (18 states, 28 rules, ×3 transducer) compiled to a
   **48,435-vertex** quiver, paper-level. It is a different, non-group encoding; ours is the verified 54.
 
+**Nontrivial Collatz cycles as one mutation-equivalence question (verified, 2026-12-07).** Statement:
+`collatzCycle_iff_mutEquiv : (∃ n k, 0 < n ∧ 0 < k ∧ collatz^[k] n = n ∧ n ∉ {1,2,4}) ↔ MutEquiv (srcQuiverSC2
+cycle16TM) (tgtQuiverSC2 cycle16TM [])`. The two quivers are fixed, explicit and computable, with **9868 vertices**
+(`cycle16SC2_N`). The theorem is in `CollatzCycle/Main.lean`; it is unconditional and uses only the standard
+axioms. `cycle16TM` is the 16-state binary cycle detector of Mira-Cult/math (adapted from C. Reams's weak-Collatz
+machine). We transcribed the table and wrote our own proof: `cycle16_halts_iff`, simulation in
+`CollatzCycle/Sim.lean`, least-cycle-maximum argument in `CollatzCycle/Arith.lean`. The same holds through the
+stage-1 (9871), mirrored (24670) and (A)+(B)+(C) (164452) pipelines. This is a single pair of quivers, not a
+family indexed by n. It covers only cycles: divergent orbits are not detected. Compare the reach-1 family above,
+which has 54 vertices per n.

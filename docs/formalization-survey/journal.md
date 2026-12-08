@@ -160,3 +160,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 23:15 FZFT2 helper finished; nudged FZFT2 to proceed (it was waiting for a report that won't come).
 - 23:16 FPCONJ msg: Part 1 Lean done (AG diagrams, scannable divides scanQuiver, Lemmas A/D/E as theorems, fence closed form); FPST Rem 12.3 erratum; (⇒) for x^a+y^b ALL a,b on Lissajous+wiring divides on paper (braid words, Matsumoto, FPST Cor 13.12) + certificates. Snapshot commit.
 - 23:17 FZFT2 DONE: BGZ criterion (2-finite + finite-type forms), Thm 2b via covering argument (green rank-2 relations + Newman + root-count potential; ~300 lines; synchronicity route rejected: needs F-poly positivity), finiteType_classification (FZ II 1.4/1.5/1.8). Not done: Thm 4 counts (5-10k) -> FZCOUNT. Reviewing.
+- 23:18 FZFT2 committed 0c373ba4 (FZCOUNT queued). KAC LAUNCHED = a32c89ca97d40dd30 (Kac/). Running: FPCONJ, COQ2, SC, MIRA1, KAC. Next free: MIRA2, then FZCOUNT, COQFIX(after COQ2), BN72, LOWB, SPEC, FIN, SKEW, RESTO, ...
+- 23:24 MIRA1 DONE: cycle16_halts_iff (own proof), collatzCycle_iff_mutEquiv with cycle16SC2_N = 9868 (SC1 9871, M 24670, S 164452, C huge). Reviewing.
