@@ -9,8 +9,9 @@ import QuiverMutation.COQ.Congruence
   `k × k` minors of `paramComp U` ([FN, Def 8.1]).
 * `minorSpan_mul_le`: the `ℤ`-span of the `k × k` minors of `G A H` (`G`, `H` integer matrices) is
   contained in that of `A` (expansion of the determinant by multilinearity in the rows, the
-  Binet–Cauchy argument of [FN, Prop 8.7]).
-* **`fn_cor_8_8`**, **`fn_cor_8_9`** ([FN, Cor 8.8, 8.9]): the Alexander lattices do not depend on
+  Binet–Cauchy argument of [FN, Prop 8.6]).
+* **`fn_prop_8_6`** ([FN, Prop 8.6]): conjugate cosquares give equal Alexander lattices.
+* **`fn_cor_8_7`**, **`fn_cor_8_8`** ([FN, Cor 8.7, 8.8]): the Alexander lattices do not depend on
   the linear order compatible with the cyclic ordering, and are invariant under wiggles and proper
   mutations. (We derive them from the congruence `t U' - U'ᵀ = G (t U - Uᵀ) Gᵀ` of [FN, Thm 7.1].)
 -/
@@ -120,7 +121,7 @@ lemma minorSpan_left_le (G : Mat n) (A : Matrix (Fin n) (Fin n) ℤ[X]) (k : ℕ
   rw [Matrix.submatrix_submatrix]
   exact det_mem_minorSpan A _ _
 
-/-- **Binet–Cauchy** ([FN, proof of Prop 8.7]): the minors of `G A H` are integer combinations of
+/-- **Binet–Cauchy** ([FN, proof of Prop 8.6]): the minors of `G A H` are integer combinations of
 the minors of `A`. -/
 lemma minorSpan_mul_le (G H : Mat n) (A : Matrix (Fin n) (Fin n) ℤ[X]) (k : ℕ) :
     minorSpan (G.map (C : ℤ →+* ℤ[X]) * A * H.map (C : ℤ →+* ℤ[X])) k ≤ minorSpan A k := by
@@ -183,24 +184,30 @@ lemma alexLattice_le_of_conj {U U' : Mat n} (hU : IsUnitri U) (hU' : IsUnitri U'
   rw [hP]
   exact minorSpan_mul_le _ _ _ k
 
-/-- **[FN, Prop 8.7]** If the cosquares of the unipotent companions of two linearly ordered quivers
+/-- **[FN, Prop 8.6]** If the cosquares of the unipotent companions of two linearly ordered quivers
 are conjugate in `GL(n, ℤ)`, then their Alexander lattices coincide: `𝐝_k(Q, t) = 𝐝_k(Q', t)` for
 all `k`. -/
-theorem fn_prop_8_7 {U U' : Mat n} (hU : IsUnitri U) (hU' : IsUnitri U')
+theorem fn_prop_8_6 {U U' : Mat n} (hU : IsUnitri U) (hU' : IsUnitri U')
     (h : IntConj (cosquare U) (cosquare U')) (k : ℕ) : alexLattice U' k = alexLattice U k :=
   le_antisymm (alexLattice_le_of_conj hU hU' h k) (alexLattice_le_of_conj hU' hU h.symm k)
 
-/-- **[FN, Cor 8.8]** The Alexander lattices of a COQ do not depend on the choice of a compatible
+/-- **[FN, Cor 8.7]** The Alexander lattices of a COQ do not depend on the choice of a compatible
 linear order. -/
-theorem fn_cor_8_8 {B : Mat n} (hB : IsSkew B) (o : Equiv.Perm (Fin n)) (k : ℕ) :
+theorem fn_cor_8_7 {B : Mat n} (hB : IsSkew B) (o : Equiv.Perm (Fin n)) (k : ℕ) :
     alexLattice (companionAt B (rot o)) k = alexLattice (companionAt B o) k :=
   alexLattice_congr (fn_prop_4_4 hB o) k
 
-/-- **[FN, Cor 8.9]** Alexander lattices of COQs are invariant under wiggles and proper mutations:
+/-- **[FN, Cor 8.8]** Alexander lattices of COQs are invariant under wiggles and proper mutations:
 they are constant on the proper mutation class. -/
-theorem fn_cor_8_9 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
+theorem fn_cor_8_8 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
     {q : Mat n × Equiv.Perm (Fin n)} (h : PMClass (B, o) q) (k : ℕ) :
     alexLattice (companionAt q.1 q.2) k = alexLattice (companionAt B o) k :=
   alexLattice_congr (fn_thm_7_1 hB h) k
+
+/-! Old names (numbers counted with hidden environments of the source). The old name `fn_cor_8_8`
+(formerly [FN, Cor 8.7]) now denotes [FN, Cor 8.8]; use `fn_cor_8_7` for Cor 8.7. -/
+
+@[deprecated fn_prop_8_6 (since := "2026-12-08")] alias fn_prop_8_7 := fn_prop_8_6
+@[deprecated fn_cor_8_8 (since := "2026-12-08")] alias fn_cor_8_9 := fn_cor_8_8
 
 end QuiverMutation.COQ

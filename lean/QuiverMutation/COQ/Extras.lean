@@ -114,7 +114,7 @@ theorem fn_prop_16_5 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)} (h : T
     (∀ i j, (companionAt B o + (companionAt B o)ᵀ) (o.symm i) (o.symm j) =
       (companionAt B o + (companionAt B o)ᵀ) (o.symm j) (o.symm i)) ∧
     Admissible (fun i j => (companionAt B o + (companionAt B o)ᵀ) (o.symm i) (o.symm j)) B := by
-  have hΛ : InLambda B o := fn_cor_14_12 hB h
+  have hΛ : InLambda B o := fn_cor_14_10 hB h
   set U := companionAt B o
   set S : Mat n := fun i j => (U + Uᵀ) (o.symm i) (o.symm j) with hSdef
   have hU : ∀ a b, U a b = if a = b then 1 else if a < b then -B (o a) (o b) else 0 := fun a b => by

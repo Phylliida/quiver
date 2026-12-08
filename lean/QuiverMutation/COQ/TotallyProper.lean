@@ -9,10 +9,10 @@ import QuiverMutation.COQ.CycleReduce
 * `TotallyProper.exists_mutateSeq` ([FN, §14]): in a totally proper COQ every mutation is proper, so
   every sequence of mutations is realized inside the proper mutation class.
 * `wind_triangle`: in a proper COQ every chordless triangle has winding number `±1` (oriented) or `0`.
-* **`fn_prop_14_11`** ([FN, Prop 14.11]), **`fn_cor_14_12`** ([FN, Cor 14.12]): in a totally proper COQ,
+* **`fn_prop_14_9`** ([FN, Prop 14.9]), **`fn_cor_14_10`** ([FN, Cor 14.10]): in a totally proper COQ,
   every chordless cycle has winding number `1` (forward oriented), `-1` (backward oriented) or `0`;
   i.e. a totally proper ordering lies in `Λ(B)` (`InLambda`). Proof: induction on the length, removing
-  an interior vertex by a proper mutation ([FN, Lemma 14.10], `reduce_wind`) or first mutating at a
+  an interior vertex by a proper mutation ([FN, Lemma 14.8], `reduce_wind`) or first mutating at a
   source of the cycle (`source_wind`).
 * **`fn_thm_14_3`** ([FN, Thm 14.3]): a quiver has at most one totally proper cyclic ordering up to
   wiggles.
@@ -164,10 +164,10 @@ theorem wind_triangle {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)} (hpro
 
 /-! ### Chordless cycles of arbitrary length -/
 
-/-- **[FN, Prop 14.11]** (for every chordless cycle of a totally proper COQ, not only for COQs whose
+/-- **[FN, Prop 14.9]** (for every chordless cycle of a totally proper COQ, not only for COQs whose
 underlying graph is a cycle): a chordless cycle in a totally proper COQ has winding number `1` if it
 is forward oriented, `-1` if it is backward oriented, and `0` otherwise. -/
-theorem fn_prop_14_11 : ∀ (ℓ : ℕ) (B : Mat n) (o : Equiv.Perm (Fin n)), IsSkew B →
+theorem fn_prop_14_9 : ∀ (ℓ : ℕ) (B : Mat n) (o : Equiv.Perm (Fin n)), IsSkew B →
     TotallyProper B o → ∀ w : Fin ℓ → Fin n, IsChordlessCycle B w → wind B o w = expV B w := by
   intro ℓ
   induction ℓ using Nat.strong_induction_on with
@@ -248,15 +248,20 @@ theorem fn_prop_14_11 : ∀ (ℓ : ℕ) (B : Mat n) (o : Equiv.Perm (Fin n)), Is
   rw [shiftW_wind, shiftW_expV] at this
   rw [← shiftW_wind s, ← shiftW_expV s, wind_eq_of_wEquiv hB h1 v hv.isCycle, ← hwd o1 hk1, this, he]
 
-/-- **[FN, Cor 14.12]** In a totally proper COQ, every full subquiver supported on a chordless cycle
+/-- **[FN, Cor 14.10]** In a totally proper COQ, every full subquiver supported on a chordless cycle
 has winding number `±1` if the cycle is oriented (the sign given by the direction of traversal) and
 `0` otherwise. In other words, a totally proper ordering lies in `Λ(B)`. -/
-theorem fn_cor_14_12 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)} (h : TotallyProper B o) :
-    InLambda B o := fun ℓ w hw => fn_prop_14_11 ℓ B o hB h w hw
+theorem fn_cor_14_10 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)} (h : TotallyProper B o) :
+    InLambda B o := fun ℓ w hw => fn_prop_14_9 ℓ B o hB h w hw
 
 /-- **[FN, Thm 14.3]** A quiver possesses at most one totally proper cyclic ordering, up to wiggles. -/
 theorem fn_thm_14_3 {B : Mat n} (hB : IsSkew B) {o o' : Equiv.Perm (Fin n)} (h : TotallyProper B o)
     (h' : TotallyProper B o') : WEquiv B o o' :=
-  wEquiv_of_inLambda hB (fn_cor_14_12 hB h) (fn_cor_14_12 hB h')
+  wEquiv_of_inLambda hB (fn_cor_14_10 hB h) (fn_cor_14_10 hB h')
+
+/-! Old names (numbers counted with hidden environments of the source). -/
+
+@[deprecated fn_prop_14_9 (since := "2026-12-08")] alias fn_prop_14_11 := fn_prop_14_9
+@[deprecated fn_cor_14_10 (since := "2026-12-08")] alias fn_cor_14_12 := fn_cor_14_10
 
 end QuiverMutation.COQ

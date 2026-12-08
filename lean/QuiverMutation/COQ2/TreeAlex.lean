@@ -349,7 +349,7 @@ theorem fn_ex_10_1_markov_det (n : ℕ) (hn : 1 ≤ n) :
   · rw [companionAt_one, markov_eq_coeff (companion_isUnitri _) hn]
     change (n : ℤ) + (famPoly arrA n).coeff (n - 1) = n - 1
     rw [fn_ex_10_1_alex, coeff_sA, if_pos (by omega), show n - (n - 1) = 1 by omega]; ring
-  · rw [fn_prop_8_12 (famMat_skew' arrA_skew) 1, companionAt_one]
+  · rw [fn_prop_8_11 (famMat_skew' arrA_skew) 1, companionAt_one]
     change (-1) ^ n * (famPoly arrA n).eval 1 = _
     rw [fn_ex_10_1_alex, eval_one_sA]
     split_ifs with h
@@ -369,7 +369,7 @@ theorem fn_ex_10_2_markov_det (n : ℕ) (hn : 4 ≤ n) :
     rw [if_neg (show n - 1 ≠ 1 by omega), if_neg (show n - 1 ≠ 0 by omega),
       if_neg (show n - 1 ≠ n by omega)]
     simp; ring
-  · rw [fn_prop_8_12 (famMat_skew' arrD_skew) 1, companionAt_one]
+  · rw [fn_prop_8_11 (famMat_skew' arrD_skew) 1, companionAt_one]
     change (-1) ^ n * (famPoly arrD n).eval 1 = _
     rw [fn_ex_10_2_alex n hn]
     simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_neg, eval_one, one_pow, mul_one]
@@ -397,7 +397,7 @@ theorem fn_ex_10_3_markov_det (n : ℕ) (hn : 6 ≤ n) :
     rw [if_neg (show k + 5 ≠ k + 6 by omega), if_neg (show 1 ≠ k + 5 by omega),
       if_neg (show k + 5 ≠ 0 by omega)]
     push_cast; ring
-  · rw [fn_prop_8_12 (famMat_skew' arrE_skew) 1, companionAt_one]
+  · rw [fn_prop_8_11 (famMat_skew' arrE_skew) 1, companionAt_one]
     change (-1) ^ n * (famPoly arrE n).eval 1 = _
     rw [fn_ex_10_3_alex n hn]
     simp only [eval_add, eval_mul, eval_sub, eval_pow, eval_X, eval_one, one_pow, sub_self,

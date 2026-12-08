@@ -18,10 +18,10 @@ order `o`) [FN, Def 4.2].
   proper mutation is `FPST.proper_companion_congr` (`U' = Fᵀ U F` with Tang's `F`, `F² = 1`).
 * `fn_lemma_4_8`, **`fn_cor_7_5`** ([FN, Lemma 4.8, Cor 7.5]): the `GL_n(ℤ)` conjugacy class of the
   cosquare `U^{-T} U` is preserved.
-* `alexPoly U = det(t U - Uᵀ)`; **`fn_cor_8_6`** ([FN, Cor 8.6]): invariant under cyclic shifts,
-  wiggles and proper mutations; `alexPoly_eq_charpoly` ([FN, (8.2)]): it is the characteristic
-  polynomial of the cosquare; **`fn_prop_8_11`** ([FN, Prop 8.11]): `Δ(t) = (-t)ⁿ Δ(t⁻¹)`;
-  **`fn_prop_8_12`** ([FN, Prop 8.12]): `det B = (-1)ⁿ Δ(1)`.
+* `alexPoly U = det(t U - Uᵀ)`; **`fn_cor_8_5`** ([FN, Cor 8.5]): invariant under cyclic shifts,
+  wiggles and proper mutations; `alexPoly_eq_charpoly` ([FN, (8.1)]): it is the characteristic
+  polynomial of the cosquare; **`fn_prop_8_10`** ([FN, Prop 8.10]): `Δ(t) = (-t)ⁿ Δ(t⁻¹)`;
+  **`fn_prop_8_11`** ([FN, Prop 8.11]): `det B = (-1)ⁿ Δ(1)`.
 * **`fn_cor_14_2`** ([FN, Cor 14.2]): for totally proper COQs `(B, o)` and `(μ_{ks} B, o')`, the
   unipotent companions are congruent (hence cosquares conjugate, equal Alexander polynomials).
 -/
@@ -291,15 +291,17 @@ lemma alexPoly_congr {U U' : Mat n} (h : IntCongr U U') : alexPoly U' = alexPoly
     rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul]
   rw [this, Matrix.det_mul, Matrix.det_mul, mul_comm, ← mul_assoc, mul_comm G'ᵀ.det, hdet, one_mul]
 
-/-- **[FN, Cor 8.6]** The Alexander polynomial is invariant under cyclic shifts, wiggles and proper
+/-- **[FN, Cor 8.5]** The Alexander polynomial is invariant under cyclic shifts, wiggles and proper
 mutations: it is constant on the proper mutation class. -/
-theorem fn_cor_8_6 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
+theorem fn_cor_8_5 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
     {q : Mat n × Equiv.Perm (Fin n)} (h : PMClass (B, o) q) :
     alexPoly (companionAt q.1 q.2) = alexPoly (companionAt B o) :=
   alexPoly_congr (fn_thm_7_1 hB h)
 
+@[deprecated fn_cor_8_5 (since := "2026-12-08")] alias fn_cor_8_6 := fn_cor_8_5
+
 open Polynomial in
-/-- **[FN, (8.2)]** For a unipotent upper-triangular `U`, `det(t U - Uᵀ) = det(t I - U^{-T} U)`: the
+/-- **[FN, (8.1)]** For a unipotent upper-triangular `U`, `det(t U - Uᵀ) = det(t I - U^{-T} U)`: the
 Alexander polynomial is the characteristic polynomial of the cosquare. -/
 theorem alexPoly_eq_charpoly {U : Mat n} (hU : IsUnitri U) : (cosquare U).charpoly = alexPoly U := by
   have hdet : U.det = 1 := ST.det_of_isUnitri hU
@@ -323,9 +325,9 @@ theorem alexPoly_eq_charpoly {U : Mat n} (hU : IsUnitri U) : (cosquare U).charpo
   congr 1
 
 open Polynomial in
-/-- **[FN, Prop 8.11]** The Alexander polynomial is palindromic up to sign:
+/-- **[FN, Prop 8.10]** The Alexander polynomial is palindromic up to sign:
 `Δ(t) = (-t)ⁿ Δ(t⁻¹)` (as rational functions; stated at every nonzero rational `t`). -/
-theorem fn_prop_8_11 (U : Mat n) (t : ℚ) (ht : t ≠ 0) :
+theorem fn_prop_8_10 (U : Mat n) (t : ℚ) (ht : t ≠ 0) :
     ((alexPoly U).map (Int.castRingHom ℚ)).eval t =
       (-t) ^ n * ((alexPoly U).map (Int.castRingHom ℚ)).eval t⁻¹ := by
   have hev : ∀ s : ℚ, ((alexPoly U).map (Int.castRingHom ℚ)).eval s =
@@ -358,8 +360,8 @@ lemma companion_sub_transpose {C : Mat n} (hC : IsSkew C) :
   · rw [if_neg h.ne', if_neg (not_lt.2 h.le), if_neg h.ne, if_pos h, hC]; ring
 
 open Polynomial in
-/-- **[FN, Prop 8.12]** `det(B_Q) = (-1)ⁿ Δ_Q(1)`. -/
-theorem fn_prop_8_12 {B : Mat n} (hB : IsSkew B) (o : Equiv.Perm (Fin n)) :
+/-- **[FN, Prop 8.11]** `det(B_Q) = (-1)ⁿ Δ_Q(1)`. -/
+theorem fn_prop_8_11 {B : Mat n} (hB : IsSkew B) (o : Equiv.Perm (Fin n)) :
     B.det = (-1) ^ n * (alexPoly (companionAt B o)).eval 1 := by
   have hev : (alexPoly (companionAt B o)).eval 1 =
       (companionAt B o - (companionAt B o)ᵀ).det := by
@@ -372,6 +374,11 @@ theorem fn_prop_8_12 {B : Mat n} (hB : IsSkew B) (o : Equiv.Perm (Fin n)) :
     Matrix.det_neg, Fintype.card_fin]
   have : (relabel o B).det = B.det := Matrix.det_submatrix_equiv_self o B
   rw [this, ← mul_assoc, ← pow_add, ← two_mul, pow_mul]; simp
+
+/-! The old name `fn_prop_8_11` (formerly [FN, Prop 8.10], numbers counted with hidden environments
+of the source) now denotes [FN, Prop 8.11]; use `fn_prop_8_10` for Prop 8.10. -/
+
+@[deprecated fn_prop_8_11 (since := "2026-12-08")] alias fn_prop_8_12 := fn_prop_8_11
 
 /-! ### Totally proper COQs -/
 

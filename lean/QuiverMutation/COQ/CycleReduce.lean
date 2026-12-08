@@ -2,14 +2,14 @@ import QuiverMutation.COQ.ProperMut
 import QuiverMutation.SevenCycles
 
 /-!
-# Chordless cycles under proper mutation ([FN, Lemma 14.10])
+# Chordless cycles under proper mutation ([FN, Lemma 14.8])
 
 [FN] S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604.
 
 Generic (seed-free) versions of Seven's cycle reductions (`SevenCycles.lean`), with winding numbers
 of linear orders in place of signed counts:
 
-* `reduce_wind` ([FN, Lemma 14.10]): if `k = w last` is interior to a directed path along a chordless
+* `reduce_wind` ([FN, Lemma 14.8]): if `k = w last` is interior to a directed path along a chordless
   cycle `w` (length `≥ 4`) and `k` is linearly proper in `o`, then after the proper mutation at `k` the
   cycle without `k` is chordless in `μ_k B`, has the same orientation type, and has the same winding
   number for `moveLast o k`.
@@ -53,7 +53,7 @@ lemma eta_eq_of_B_eq {B B' : Mat n} {o o' : Equiv.Perm (Fin n)} {x y : Fin n}
     (ho' : opos o' y < opos o' x ↔ opos o y < opos o x) : eta B' o' x y = eta B o x y := by
   unfold eta; rw [hB]; simp only [ho, ho']
 
-/-- **Reduction** ([FN, Lemma 14.10]): removing an interior vertex `k = w last` of a chordless cycle by
+/-- **Reduction** ([FN, Lemma 14.8]): removing an interior vertex `k = w last` of a chordless cycle by
 a proper mutation at `k`. -/
 theorem reduce_wind {m : ℕ} (hm : 2 ≤ m) {B : Mat n} (hB : IsSkew B) {w : Fin (m + 1 + 1) → Fin n}
     (hw : IsChordlessCycle B w) (hint : interiorAt B w (Fin.last (m + 1))) :
@@ -362,5 +362,8 @@ theorem source_wind {m : ℕ} (hm : 2 ≤ m) {B : Mat n} (hB : IsSkew B) {w : Fi
     have e4 : eta B o k (w 0) = 0 := by
       unfold eta; split_ifs <;> omega
     rw [e1, e2, e3, e4]
+
+/-- **[FN, Lemma 14.8]** (name with the paper's number for `reduce_wind`). -/
+alias fn_lemma_14_8 := reduce_wind
 
 end QuiverMutation.COQ

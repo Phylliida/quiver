@@ -13,7 +13,7 @@ import QuiverMutation.ProperOrders
   as it is forward oriented, backward oriented or neither.
 * **`neville_rem_1_2`** ([Ne, Rem 1.2], [FN, Conj 15.9]): an acyclic quiver with the cyclic ordering
   obtained by closing up a linear ordering compatible with its arrows is totally proper.
-* **`neville_thm_4_5`** ([Ne, Thm 4.5]): in a mutation-acyclic quiver the subquivers supported on
+* **`neville_thm_4_4`** ([Ne, Thm 4.4]): in a mutation-acyclic quiver the subquivers supported on
   `Out(v)` and on `In(v)` are acyclic (proved here for every quiver with `Λ(B) ≠ ∅`).
 
 Proof of the main theorem. Write `B` as a seed of an acyclic `Q₀` (`exists_acyclic_seed`); Seven's
@@ -186,10 +186,10 @@ theorem neville_thm_1_1 {B : Mat n} (hB : IsSkew B) (hMA : MutationAcyclic B) :
 
 /-- For a mutation-acyclic quiver, a cyclic ordering is totally proper iff every chordless cycle has
 winding number `1`, `-1` or `0` according as it is forward oriented, backward oriented or neither
-([Ne, Thm 1.1] with [FN, Cor 14.12]). -/
+([Ne, Thm 1.1] with [FN, Cor 14.10]). -/
 theorem neville_totallyProper_iff {B : Mat n} (hB : IsSkew B) (hMA : MutationAcyclic B)
     (o : Equiv.Perm (Fin n)) : TotallyProper B o ↔ InLambda B o :=
-  ⟨fn_cor_14_12 hB, totallyProper_of_inLambda hB hMA⟩
+  ⟨fn_cor_14_10 hB, totallyProper_of_inLambda hB hMA⟩
 
 /-! ### Acyclic quivers with a compatible ordering -/
 
@@ -243,7 +243,7 @@ theorem neville_rem_1_2 {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
   totallyProper_of_inLambda hB (mutationAcyclic_of_topological hB htop)
     (inLambda_of_topological hB htop)
 
-/-! ### Out- and in-neighbourhoods ([Ne, Thm 4.5]) -/
+/-! ### Out- and in-neighbourhoods ([Ne, Thm 4.4]) -/
 
 lemma wind_vec3 (B : Mat n) (o : Equiv.Perm (Fin n)) (a b c : Fin n) :
     wind B o ![a, b, c] = eta B o a b + eta B o b c + eta B o c a := by
@@ -304,10 +304,10 @@ lemma wind_cone {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)} (hΛ : InLa
   simp only [e2, Finset.sum_neg_distrib] at hsum
   linarith
 
-/-- **[Ne, Thm 4.5]** (for every quiver with `Λ(B) ≠ ∅`, in particular every mutation-acyclic
+/-- **[Ne, Thm 4.4]** (for every quiver with `Λ(B) ≠ ∅`, in particular every mutation-acyclic
 quiver): for every vertex `v`, the subquivers supported on `Out(v)` and on `In(v)` contain no
 oriented cycle. -/
-theorem neville_thm_4_5_of_lambda {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
+theorem neville_thm_4_4_of_lambda {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
     (hΛ : InLambda B o) (v : Fin n) {ℓ : ℕ} (hℓ : 0 < ℓ) (w : Fin ℓ → Fin n)
     (hS : (∀ i, 0 < B v (w i)) ∨ (∀ i, 0 < B (w i) v)) :
     ¬ ∀ i, 0 < B (w i) (w (finRotate ℓ i)) := by
@@ -336,12 +336,18 @@ theorem neville_thm_4_5_of_lambda {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (F
     lt_of_lt_of_le hpos (Finset.single_le_sum (fun i _ => hnn i) (Finset.mem_univ i0))
   linarith
 
-/-- **[Ne, Thm 4.5]** If `Q` is mutation-acyclic and `v` is a vertex, the subquiver supported on
+/-- **[Ne, Thm 4.4]** If `Q` is mutation-acyclic and `v` is a vertex, the subquiver supported on
 `Out(v)` (resp. `In(v)`) is acyclic: it contains no oriented cycle. -/
-theorem neville_thm_4_5 {B : Mat n} (hB : IsSkew B) (hMA : MutationAcyclic B) (v : Fin n) {ℓ : ℕ}
+theorem neville_thm_4_4 {B : Mat n} (hB : IsSkew B) (hMA : MutationAcyclic B) (v : Fin n) {ℓ : ℕ}
     (hℓ : 0 < ℓ) (w : Fin ℓ → Fin n) (hS : (∀ i, 0 < B v (w i)) ∨ (∀ i, 0 < B (w i) v)) :
     ¬ ∀ i, 0 < B (w i) (w (finRotate ℓ i)) := by
   obtain ⟨o, ho⟩ := lambda_nonempty hB hMA
-  exact neville_thm_4_5_of_lambda hB ho v hℓ w hS
+  exact neville_thm_4_4_of_lambda hB ho v hℓ w hS
+
+/-! Old names (numbers counted with hidden environments of the source). -/
+
+@[deprecated neville_thm_4_4 (since := "2026-12-08")] alias neville_thm_4_5 := neville_thm_4_4
+@[deprecated neville_thm_4_4_of_lambda (since := "2026-12-08")]
+alias neville_thm_4_5_of_lambda := neville_thm_4_4_of_lambda
 
 end QuiverMutation.COQ

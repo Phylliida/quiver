@@ -20,10 +20,10 @@ by `(B, o)` for any linear ordering `o` compatible with `σ`.
   arrow; `WEquiv B o o'` says that the COQs `(B, o)` and `(B, o')` are wiggle equivalent.
 * `ProperInClass` [FN, Def 5.4], `IsProperCOQ` [FN, Def 11.1].
 * `moveLast o k`: `k` moved to the end of the linear ordering.
-* `PMStep`, `PMClass` [FN, Def 6.1, 6.7]: a proper mutation at `k`, with the canonical new ordering
+* `PMStep`, `PMClass` [FN, Def 6.1, 6.6]: a proper mutation at `k`, with the canonical new ordering
   (`k` moved clockwise past all of `Out(k)` and none of `In(k)`), or a wiggle/rotation; the proper
   mutation class is the reflexive-transitive closure.
-* `TotallyProper` [FN, Def 14.1], `IsTotallyProperQuiver` [FN, Def 14.20].
+* `TotallyProper` [FN, Def 14.1], `IsTotallyProperQuiver` [FN, Def 14.18].
 -/
 
 namespace QuiverMutation.COQ
@@ -169,7 +169,7 @@ inductive PMStep : Mat n × Equiv.Perm (Fin n) → Mat n × Equiv.Perm (Fin n) �
       PMStep (B, o) (mutate k B, moveLast o k)
   | wig (B : Mat n) (o o' : Equiv.Perm (Fin n)) (h : WMove B o o') : PMStep (B, o) (B, o')
 
-/-- **[FN, Def 6.7]** `q` lies in the proper mutation equivalence class of `p`: it is obtained from
+/-- **[FN, Def 6.6]** `q` lies in the proper mutation equivalence class of `p`: it is obtained from
 `p` by repeated proper mutations and wiggles. -/
 def PMClass (p q : Mat n × Equiv.Perm (Fin n)) : Prop := Relation.ReflTransGen PMStep p q
 
@@ -178,7 +178,7 @@ is proper. -/
 def TotallyProper (B : Mat n) (o : Equiv.Perm (Fin n)) : Prop :=
   ∀ q, PMClass (B, o) q → IsProperCOQ q.1 q.2
 
-/-- **[FN, Def 14.20]** The quiver `B` is totally proper: it has a totally proper cyclic ordering. -/
+/-- **[FN, Def 14.18]** The quiver `B` is totally proper: it has a totally proper cyclic ordering. -/
 def IsTotallyProperQuiver (B : Mat n) : Prop := ∃ o, TotallyProper B o
 
 end QuiverMutation.COQ

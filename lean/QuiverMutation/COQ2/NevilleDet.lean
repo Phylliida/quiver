@@ -58,7 +58,7 @@ theorem neville_cor_6_8 {B : Mat n} (hB : IsSkew B) (hMA : MutationAcyclic B)
   have hAs : IsSkew A := mutateSeq_isSkew ks hB
   -- `det` and `M` agree with those of the acyclic representative
   have hdet : B.det = A.det := by
-    rw [fn_prop_8_12 hB o, fn_prop_8_12 hAs ot, fn_cor_8_6 hB hpm]
+    rw [fn_prop_8_11 hB o, fn_prop_8_11 hAs ot, fn_cor_8_5 hB hpm]
   rw [← markov_pmClass hB hpm, hdet]
   have hge := markov_ge_of_topological hAs htop
   -- the Frobenius norm

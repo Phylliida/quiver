@@ -16,13 +16,14 @@ import QuiverMutation.COQ2.FewVertexLattice
 
 open QuiverMutation.COQ2
 
+#print axioms QuiverMutation.COQ.fn_cor_8_5
+
 #print axioms fn_prop_3_1_bounds
 #print axioms fn_prop_3_1_attained
 #print axioms fn_prop_3_1_tfae
 #print axioms fn_prop_5_6
 #print axioms fn_prop_5_6_as_printed_false
 #print axioms wEquiv_of_wind_eq
-#print axioms fn_cor_8_5
 #print axioms fn_prop_13_5
 #print axioms fn_prop_13_11
 #print axioms fn_thm_15_7

@@ -208,7 +208,7 @@ lemma not_tp_of_mutEquiv {B Q Z : Mat n} (hB : IsSkew B) (hm : MutEquiv B Q) (ks
   have hsk : IsSkew (relabel π Z) := by
     have : IsSkew (mutateSeq (ls ++ ks.map π.symm) B) := mutateSeq_isSkew _ hB
     rwa [mutateSeq_append, hls, ← relabel_mutateSeq, hmap, hZ] at this
-  exact hΛ _ (inLambda_relabel π (fn_cor_14_12 hsk htp))
+  exact hΛ _ (inLambda_relabel π (fn_cor_14_10 hsk htp))
 
 /-- **[FN, Prop 16.12]**, type `X_6`: no quiver mutation equivalent to `X_6` is totally proper. -/
 theorem fn_prop_16_12_X6 {B : Mat 6} (hB : IsSkew B) (hm : MutEquiv B quivX6) :

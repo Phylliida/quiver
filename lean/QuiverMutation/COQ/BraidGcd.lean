@@ -1,15 +1,15 @@
 import QuiverMutation.COQ.Braid
 
 /-!
-# The multiset of gcd's is constant on signed braid orbits ([FN, Prop 19.19])
+# The multiset of gcd's is constant on signed braid orbits ([FN, Prop 19.17])
 
 [FN] S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604.
 
 For `U ∈ 𝒰(n, ℤ)`, `d_r(U)` is the gcd of the non-diagonal entries of the `r`-th row and column
-(`dGcd`, [FN, Def 19.18]: `u_{1r}, …, u_{r-1,r}, u_{r,r+1}, …, u_{rn}`), and `𝐝(U)` the multiset of
-the `d_r(U)` (`dMulti`). **`fn_prop_19_19`**: `𝐝` is constant on `B_n^±`-orbits. The proof follows
+(`dGcd`, [FN, Def 19.16]: `u_{1r}, …, u_{r-1,r}, u_{r,r+1}, …, u_{rn}`), and `𝐝(U)` the multiset of
+the `d_r(U)` (`dMulti`). **`fn_prop_19_17`**: `𝐝` is constant on `B_n^±`-orbits. The proof follows
 [FN]: `ρ_i` changes signs only, and `σ_k` exchanges `d_k` and `d_{k+1}` while fixing the others
-(each entry changes by a multiple of `u_{k,k+1}`, which itself survives up to sign, [FN, Lemma 19.20]).
+(each entry changes by a multiple of `u_{k,k+1}`, which itself survives up to sign, [FN, Lemma 19.18]).
 -/
 
 namespace QuiverMutation.COQ
@@ -18,11 +18,11 @@ open Matrix QuiverMutation
 
 variable {n : ℕ}
 
-/-- **[FN, Def 19.18]** `d_r(U) = gcd(u_{1r}, …, u_{r-1,r}, u_{r,r+1}, …, u_{rn})`. -/
+/-- **[FN, Def 19.16]** `d_r(U) = gcd(u_{1r}, …, u_{r-1,r}, u_{r,r+1}, …, u_{rn})`. -/
 def dGcd (U : Mat n) (r : Fin n) : ℤ :=
   gcd ((Finset.univ.filter (· < r)).gcd fun i => U i r) ((Finset.univ.filter (r < ·)).gcd fun j => U r j)
 
-/-- **[FN, Def 19.18]** The multiset `𝐝(U) = {d_1(U), …, d_n(U)}`. -/
+/-- **[FN, Def 19.16]** The multiset `𝐝(U) = {d_1(U), …, d_n(U)}`. -/
 def dMulti (U : Mat n) : Multiset ℤ := Finset.univ.val.map (dGcd U)
 
 lemma dvd_dGcd_iff (U : Mat n) (r : Fin n) (c : ℤ) :
@@ -42,7 +42,7 @@ lemma dGcd_rhoM (W : Mat n) (i r : Fin n) : dGcd (rhoM W i) r = dGcd W r := by
   rw [dvd_dGcd_iff, dvd_dGcd_iff]
   simp only [key]
 
-/-- [FN, proof of Prop 19.19] `d_r(σ_k U) = d_{s_k(r)}(U)`. -/
+/-- [FN, proof of Prop 19.17] `d_r(σ_k U) = d_{s_k(r)}(U)`. -/
 lemma dGcd_sigmaM {W : Mat n} (hW : IsUnitri W) {k k1 : Fin n} (hk : k1.val = k.val + 1)
     (r : Fin n) : dGcd (sigmaM W k k1) r = dGcd W (Equiv.swap k k1 r) := by
   have hkk1 : k < k1 := Fin.lt_def.2 (by omega)
@@ -212,9 +212,9 @@ lemma dMulti_sigmaM {W : Mat n} (hW : IsUnitri W) {k k1 : Fin n} (hk : k1.val = 
 lemma dMulti_rhoM (W : Mat n) (i : Fin n) : dMulti (rhoM W i) = dMulti W := by
   unfold dMulti; simp only [dGcd_rhoM]
 
-/-- **[FN, Prop 19.19]** If two unipotent upper triangular matrices lie in the same
+/-- **[FN, Prop 19.17]** If two unipotent upper triangular matrices lie in the same
 `B_n^±`-orbit, then `𝐝(U) = 𝐝(U')`. -/
-theorem fn_prop_19_19 {p q : Mat n × Equiv.Perm (Fin n)} (h : LOQOrbit p q) :
+theorem fn_prop_19_17 {p q : Mat n × Equiv.Perm (Fin n)} (h : LOQOrbit p q) :
     dMulti p.1 = dMulti q.1 := by
   induction h with
   | rel a b hab =>
@@ -225,11 +225,13 @@ theorem fn_prop_19_19 {p q : Mat n × Equiv.Perm (Fin n)} (h : LOQOrbit p q) :
   | symm a b _ ih => exact ih.symm
   | trans a b c _ _ ih1 ih2 => exact ih1.trans ih2
 
+@[deprecated fn_prop_19_17 (since := "2026-12-08")] alias fn_prop_19_19 := fn_prop_19_17
+
 /-- In particular the multiset of gcd's of the unipotent companion is an invariant of proper
-mutations and wiggles ([FN, Obs 19.17, Prop 19.19] with [FN, Thm 19.1]). -/
+mutations and wiggles ([FN, Obs 19.15, Prop 19.17] with [FN, Thm 19.1]). -/
 theorem dMulti_pmClass {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
     {q : Mat n × Equiv.Perm (Fin n)} (h : PMClass (B, o) q) :
     dMulti (companionAt B o) = dMulti (companionAt q.1 q.2) :=
-  fn_prop_19_19 (fn_thm_19_1 hB h)
+  fn_prop_19_17 (fn_thm_19_1 hB h)
 
 end QuiverMutation.COQ

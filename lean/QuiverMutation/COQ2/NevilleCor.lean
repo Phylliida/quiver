@@ -53,7 +53,7 @@ lemma markov_pmClass {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
   · simp [markov, trace]
   have h1 : IsUnitri (companionAt q.1 q.2) := companion_isUnitri _
   have h2 : IsUnitri (companionAt B o) := companion_isUnitri _
-  rw [markov_eq_coeff h1 hn, markov_eq_coeff h2 hn, fn_cor_8_6 hB h]
+  rw [markov_eq_coeff h1 hn, markov_eq_coeff h2 hn, fn_cor_8_5 hB h]
 
 /-- A totally proper COQ on a mutation-acyclic quiver is proper-mutation equivalent to a COQ
 `(A, o_t)` with `A` acyclic (mutation equivalent to `B`) and every arrow of `A` going forward. -/
