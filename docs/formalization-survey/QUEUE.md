@@ -10,14 +10,16 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | CKF | §2.2 + §1.4: Caldero–Keller for finite/affine (PSD) type; BGP tree orientations; Ã_n flip classes | `CKFin` | RUNNING |
 | CKW | §3.1 Caldero–Keller wild case: blueprint (routes a/b), then formalize | `CKWild` | RUNNING |
 | BBH | §2.1 Beineke–Brüstle–Hille rank-3 classification (Markov constant) | `BBH` | DONE (BBH/: 2,674 lines, 35 theorems; §4 + Thm 5.1 over ℝ -> BBH2) |
-| LAU | §4 Laurent phenomenon (FZ 2002) for the concrete cluster algebra | `Laurent` | RUNNING |
+| LAU | §4 Laurent phenomenon (FZ 2002) for the concrete cluster algebra | `Laurent` | DONE (Laurent/: 1,858 lines; principal + coefficient-free) |
 
 ## Queued (rough priority order)
 | ID | item | notes |
 |---|---|---|
 | FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | DONE (FPST/: ~1,330 lines, 26 theorems; EULER-NOTE.md) |
 | FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | RUNNING (launched after BBH) |
-| BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | reuse agent BBH (aa5e62bae487a61b9) via SendMessage |
+| BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | RUNNING (agent BBH resumed) |
+| LAU2 | FZ IV Prop 3.6 second half: F-polynomials F_{ℓ;t} ∈ ℤ[y] (define F-polynomials in ClusterAlg setting) | small; reuse agent LAU (a1da7a8a31a542798) |
+| FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | research; after FPC reports structure |
 | QP | quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | blueprint first; infra Wide/, ST |

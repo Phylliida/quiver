@@ -70,3 +70,15 @@ Added for the ZF/ZFC machine instance (`docs/executable/ZF-MACHINES.md`, 2026-11
 | `ren-3rel` | Q. Ren, *Three-Relator Universal Group, Four-Relator Adian–Rabin Family, and Unrecognizability of #²(S²×S²)*, hexagon 2611.00112v1 (PDF, source zip); Lean repo `32805433/Small-Groups` @4a302a9 (MIT, Lean/Mathlib v4.35.0, 602 files; the theorem cone is 577 modules, 89.4k lines, Mathlib only; audit allows only the 3 standard axioms, no native_decide) | plan `docs/size-reduction/REN.md` |
 | `burcroff-neville-2605.12865` | A. Burcroff, S. Neville, *Eventual sign coherence*, arXiv:2605.12865 (TeX, PDF) | `docs/sign-coherence/NOTE.md` |
 | `gekhtman-nakanishi-1904.00971` | M. Gekhtman, T. Nakanishi, *Asymptotic sign coherence conjecture*, arXiv:1904.00971v2 (Exp. Math. 2022) | `docs/sign-coherence/NOTE.md` |
+
+Added by the formalization survey (2026-12-07):
+
+| Directory | Paper | Used for |
+|---|---|---|
+| `fomin-zelevinsky-I-math0104151` | S. Fomin, A. Zelevinsky, *Cluster algebras I: Foundations*, JAMS 15 (2002), arXiv:math/0104151 | Laurent phenomenon (Thm 3.1, caterpillar lemma), `Laurent/` |
+| `fwz-ch6-2008.09189` | S. Fomin, L. Williams, A. Zelevinsky, *Introduction to cluster algebras, Ch. 6*, arXiv:2008.09189 | Laurent phenomenon background |
+| `fwz-ch45-1707.07190` | S. Fomin, L. Williams, A. Zelevinsky, *Introduction to cluster algebras, Ch. 4–5*, arXiv:1707.07190 | background |
+| `fomin-neville-2406.03604` | S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604 | FN companions, Thm 7.1, `FPST/` |
+| `neville-2409.17832` | S. Neville, arXiv:2409.17832 | totally proper orders |
+| `fpst-morsifications-1711.10598` | S. Fomin, P. Pylyavskyy, E. Shustin, D. Thurston, *Morsifications and mutations*, J. LMS 105 (2022), arXiv:1711.10598 | FPST items, `FPST/`, `FPSTData/` |
+| `monodromy-plane-curves-2608.12484` | R. Casals, *Monodromy of plane curve singularities and quiver mutation*, arXiv:2608.12484 | graded Euler matrix, `FPST/` |

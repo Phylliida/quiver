@@ -32,6 +32,10 @@ The survey that defines all tasks is `docs/formalization-survey/REPORT.md`; the 
    of the problem statement, such as `IsSkew B`). Check every headline theorem with `#print axioms` (in a scratch
    file under your directory, e.g. `<YourDir>/CheckAxioms.lean`): only `propext`, `Classical.choice`,
    `Quot.sound` may appear. Numerical evidence never justifies a step.
+   **No results relative to conjectures (user, 2026-12-07), in Lean OR in notes.** Never deliver "X follows from
+   conjecture/claim Y" as a result. If your goal depends on an open or unproved statement, proving that statement
+   is part of your task: prove the whole thing. Literature theorems may be used in notes only if they are proved
+   (published) results, and in Lean only once formalized.
 5. **Never delete files.** Retire unused files into `lean/old/<YourDir>/` (outside the build glob) — and only
    your own files.
 6. **Faithful statements.** A theorem named after a literature result must state that result faithfully (cite

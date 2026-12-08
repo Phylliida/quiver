@@ -52,3 +52,9 @@ for pair in fpst-morsifications-1711.10598:1711.10598 monodromy-plane-curves-260
   curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
   curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
 done
+for pair in fomin-zelevinsky-I-math0104151:math/0104151 fwz-ch6-2008.09189:2008.09189 fwz-ch45-1707.07190:1707.07190 fomin-neville-2406.03604:2406.03604 neville-2409.17832:2409.17832; do
+  dir=${pair%%:*}; id=${pair#*:}
+  mkdir -p "$dir"
+  curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
+  curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
+done
