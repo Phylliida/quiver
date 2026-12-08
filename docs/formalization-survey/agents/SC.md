@@ -7,10 +7,8 @@ g-vectors wrt arbitrary seeds + FZ IV 7.12 (discharge `SCBoth` in FK/Main.lean),
 Phase 1: blueprint docs/formalization-survey/sc/BLUEPRINT.md; message main with route + size. Phase 2: formalize.
 
 ## Current state
-2026-12-08: Phase 2. Algebra layer DONE and building (SignCoh/: Basic Series Group Ham Lead Kappa Log Complete
-Decomp LogS Par Psi PsiBij ThetaBij CSD, ~4100 lines, sorry-free): structure group, exp/log bijection, decomposition,
-ψ-coordinates bijection, CSD element, constancy. NEXT: mutation invariance per docs/formalization-survey/sc/MI-LEAN.md
-(files MISupp, MIConj, MIRel, MIFin, MIU), then facet induction + cluster side.
+2026-12-08 (SC2): **GOAL COMPLETE.** `SignCoh.rootSC_of_isSkew : IsSkew B0 → FK.RootSC B0` (Facet.lean) and consequences
+(Conseq.lean) build, sorry-free, axioms propext/choice/Quot.sound only. See the SC2 section at the end.
 
 ## Plan (Phase 2, Lean design decided 2026-12-07)
 Seed coordinates: everything for a matrix B on A := MvPowerSeries (Fin n) ℚ (cone ℕⁿ). Group element = family
@@ -104,8 +102,11 @@ Files (SignCoh/): Basic (A, deg, supports, δ, bracket), Group, Exp, Lead, Decom
   W_transport_pos (z_k>0, zpr with Tang.Fmat k (μ_k B)). MI (C1–C6) DONE, axioms clean.
 - Cluster.lean (bounded NZ: SCAt, SCle, nz_len_of, dualI_succ) and Facet.lean (zfn, Q_nil, Q_step, sc_of_Q,
   facet_main) BUILD. **HEADLINE `rootSC_of_isSkew : IsSkew B0 → FK.RootSC B0` PROVED**, axioms clean.
-- Next: Conseq.lean: scBoth_of_isSkew, unconditional FK corollaries (fuKeller_gvec_mutation, hasGVecAt..., NZ duality,
-  gmat_row_sign), Fpoly constant term 1 (Laurent/FPoly.lean).
+- Conseq.lean BUILDS: cvec_signCoherent_of_isSkew, scBoth_of_isSkew, fuKeller_gvec_mutation (unconditional FK Thm 6.3(e)),
+  hasGVecAt_clusterVar_iff', gmat_transpose_mul_cmat, cmat_mul_oppC', gmat_transpose_eq_oppC', cmat_cons_mutate',
+  gmat_row_sign', gmat_mul_B, gmat_cons_mutate', Fpoly_constantCoeff (FZ IV Conj 5.4). All axiom-clean (CheckAxioms.lean).
+- Not done (not requested): FZ IV Conj 5.5 (unique max monomial of F); skew-symmetrizable case.
+- Build: `lake build QuiverMutation.SignCoh.Conseq` (imports everything).
 ### SC2 Log
 - 2026-12-08: read COMMON/BLUEPRINT/MI/MI-LEAN; fixed MIFin (builds).
 - PLAN (SC2, 2026-12-08). Notation x̃=logG A (s-coords, cone⁻), x=logG As=Ψ_0 x̃ (cone⁺), y=logG Y (B'-coords, cone⁻'),
@@ -126,3 +127,4 @@ Files (SignCoh/): Basic (A, deg, supports, δ, bracket), Group, Exp, Lead, Decom
 - MIU.lean builds: class_equiv (polynomial reversal), mstep, mi_unique, rho_As. Uniqueness C5 DONE.
 - MIW.lean builds: W_transport_neg/pos. MI COMPLETE (C1–C6). Status message sent to main.
 - Cluster.lean + Facet.lean build: rootSC_of_isSkew (sign-coherence for all skew B0). Status sent to main.
+- Conseq.lean builds; all headline theorems axiom-checked. Final report sent.

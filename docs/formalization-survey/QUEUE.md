@@ -30,6 +30,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | COQ3 | rest of FN/Neville: Thm 2.16 (LP construction), Thm 19.8 (n = 3), E_k^(1,1) total properness in Prop 16.12 (kernel certificates over mutation classes), Ex 9.5/9.6 lattices, Ex 10.5–10.7, cosquares of Ex 10.1–10.3; Prop 16.10 in general needs triangulated surfaces (item SURF) | RUNNING (a2b52ace35e5377c6; does COQFIX first) |
 | SURF | quivers from triangulated surfaces (Fomin–Shapiro–Thurston): flips = mutations, tagged arcs; prerequisite for FN Prop 16.10 and FST mutation-finite classification | RUNNING (a476950a273758c0d, blueprint first) |
 | COQFIX | fix FN theorem numbers in COQ/ names+docstrings (§8, §14, §19 off by one; table in agents/COQ2.md), keep old names as deprecated aliases; also COQ.md/PLAN.md | DONE (by COQ3, step 0) |
+| SC3 | FZ IV Conj 5.5 (unique maximal monomial of each F-polynomial, coefficient 1) for skew B0; skew-symmetrizable sign-coherence (with SKEW) | queued |
+| SMALL1 | batch: KACU (Kac universe), QP3 (DWZ I Prop 4.5), BN72 (Burcroff–Neville Conj 7.2 counterexample + ESC C-entries → ∞), LOWB (descent lower bounds) | RUNNING |
 | KACU | generalize `kac_theorem` from `K : Type` to `K : Type u` (universe-polymorphic transfer) | small cleanup |
 | DEDUP | merge duplicate lemmas CKFin/CKWild/upstream (list in agents/CKA.md) | low priority |
 | POLY | §2.3 polygon-area invariant (rank 2) | DONE (PolyArea/: 2,445 lines; invariance, signature, ≤1 expanding eigenvalue) |
@@ -53,7 +55,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | DONE stage 1 (Gabriel/: 5,377 lines, 36 theorems: BGP + adjunction, Gabriel's theorem any quiver/field, Kac K1, K0, reflection bijection, Krull–Schmidt) |
 | KAC | DONE (Kac/: 5,933 lines; kac_theorem over every algebraically closed field (K : Type); elementary fundamental-set step) — Kac's theorem (a)+(b) over algebraically closed fields: S2–S6 of `gab/KAC-BLUEPRINT.md` §5 (orientation-independence of I_α(q), absolutely indecomposables + Galois descent, Lefschetz transfer, indecomposable ⇒ root, root ⇒ indecomposable + real-root uniqueness, counting substitute for K6) | queued (fresh agent from agents/GAB.md HANDOFF) |
 | KACPAR | Kac's theorem part (c): an imaginary root α has a (1 − q(α))-parameter family (needs Lang–Weil / dimension theory of varieties, not in Mathlib) | huge; after GAB's (a)+(b) |
-| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | RUNNING (a00a24b2b77b40f4e, blueprint first) |
+| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | DONE (SignCoh/: ~7.3k lines; rootSC_of_isSkew, scBoth_of_isSkew, unconditional Fu–Keller, g-vectors at all seeds, NZ dualities, F constant term 1) |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |
 | MCM | §4 McMullen Lehmer bound | large |
