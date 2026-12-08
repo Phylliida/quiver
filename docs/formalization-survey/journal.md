@@ -25,6 +25,8 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
   BBH = aa5e62bae487a61b9 (BBH/)      LAU = a1da7a8a31a542798 (Laurent/)
   Next for me: WIKI corrections (§0) while agents run; on each completion: review files, build, #print axioms,
   commit only that agent's files, update QUEUE, launch next queued (BMR blueprint next).
+- 14:35 wiki/PROGRESS fixed + committed (23e3d8d5). Draft prompts for queued items: PROMPTS-NEXT.md.
+  Now waiting for agent notifications.
 
 ## Current state (survey phase, done)
 - Just started. Plan:
@@ -73,3 +75,11 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - TODO (old): grep basics (involution, congruence E B E^T, rank/det, connectedness, Markov, Laurent, finite type,
   BMR full-subquiver, BGZ, Seven companions, FN invariants, c-vector sign-coherence), then RESULTS.md + other
   wiki pages + OPEN-PROBLEMS for [paper]/[num] items.
+- 16:50 NEW SESSION: batch-1 agents stopped when previous process exited; checking journals/files, then resume via SendMessage.
+- 16:51 All 5 resumed via SendMessage (same ids). They had produced no Lean before the stop (only BBH/CKF/CKW journal stubs). Waiting for notifications.
+- 17:14 Agents stopped again (harness bug, user says fixed). Checking progress, then resuming all 5.
+- 17:15 Resumed all 5 again (2nd time). Waiting for notifications; next launch on first free slot = BMR (PROMPTS-NEXT.md).
+- 17:17 Side question (user): does the Dec-2026 resolution-of-singularities result (anonymous 4.5M-line Lean, Bhatt–Kollár page) help quivers? User OK'd downloading their Lean -> /home/bepis/math/resolutions-lean/ (untrusted data; inspect only, don't build).
+- 17:19 Resolution mirror cloned: /home/bepis/math/resolutions-lean/src (CBirkbeck/resolutionOfSingularities, 588M, 38,441 files, Lean 4.36.0, Mathlib fc4f59e; NOT built). Grep: no quiver reps/cluster/Coxeter content ('Quiver' = Mathlib Quiver.Hom only); big AG infra (toric ~7.3k files, blowups ~11k, Laurent, Farkas–Weyl). Verdict: no direct quiver payoff; possible infra for GHKK/geometric items (SC/POS) after a backport.
+- 17:26 User approved FPST items 1–3 (Lean algebraic half: divide->quiver + monodromy invariance; decidability remark; run deciders on FPST quivers). Queue them FIRST (before BMR). Prep: fetch arXiv 1711.10598 + 2608.12484 into docs/papers/.
+- 17:28 FPST prep done: papers fetched (fpst-morsifications-1711.10598, monodromy-plane-curves-2608.12484 = Casals 2026), fetch.sh extended. KEY: Casals' coker E(t) invariance has no known combinatorial proof; for trees E = Uᵀ − tU (FN companion) -> our companion-congruence machinery is the natural tool. Prompts FPA, FPC in PROMPTS-NEXT.md; queued first. All 5 slots busy.

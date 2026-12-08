@@ -45,3 +45,10 @@ for pair in burcroff-neville-2605.12865:2605.12865 gekhtman-nakanishi-1904.00971
   curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
   curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
 done
+# Added 2026-12-07 (formalization survey, FPST items):
+for pair in fpst-morsifications-1711.10598:1711.10598 monodromy-plane-curves-2608.12484:2608.12484; do
+  dir=${pair%%:*}; id=${pair#*:}
+  mkdir -p "$dir"
+  curl -sL -A "Mozilla/5.0" -o "$dir/source.gz" "https://arxiv.org/e-print/$id"
+  curl -sL -A "Mozilla/5.0" -o "$dir/paper.pdf" "https://arxiv.org/pdf/$id"
+done

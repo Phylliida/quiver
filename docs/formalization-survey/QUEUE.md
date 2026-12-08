@@ -15,6 +15,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 ## Queued (rough priority order)
 | ID | item | notes |
 |---|---|---|
+| FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | FIRST free slot; prompt in PROMPTS-NEXT.md |
+| FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | second free slot |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | blueprint first; infra Wide/, ST |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n`; then `cor_class`, canonical companions L3, GI theorem §3.4 | after CKF + CKW |
 | POLY | §2.3 polygon-area invariant (rank 2) | |
