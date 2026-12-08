@@ -95,3 +95,8 @@ Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
   fixedEquiv, natCard_fixedBy, fixExp_eq, kac_orbits_orientation (Nat.card of GL_α-orbits on Rep_α equal for
   quivers with same ucount, any finite field). Standard axioms.
 - NEXT: K0 root system. Plan file: Gabriel/Roots.lean? (name KacRoots.lean). Message main after K1 (done next).
+- K0 DONE: KacRoots.lean BUILT: SuppConn, IsPosRe, IsFund (K), IsPosIm (W·K), IsKMPosRoot (Δ⁺);
+  sub_nonneg_of_antidom (Kac Prop 3.12: wβ−β ≥ 0 for antidominant β, via Kac.nonneg_of_len_lt + minimal words),
+  posIm_nonneg, prod_reverse_mul, eq_of_antidom, bil_prod, bil_posIm_nonpos, bil_posRe, not_posRe_and_posIm,
+  posRe_reflect, posIm_reflect, KMPosRoot.reflect, ht/ht_reflect, KMPosRoot.reduce. Standard axioms.
+- NEXT (3): reflection bijection on isoclasses of indecomposables (ReflBij.lean), message main; then (a)+(b).
