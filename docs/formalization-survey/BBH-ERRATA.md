@@ -26,3 +26,15 @@ contains (0,−5,−5) and (5,−5,−25).
 order in Λ(Q) (`FNPair.smallQ_not_inLambda`); every Λ(Q)-companion has cosquare characteristic polynomial
 x⁴+9x³+16x²+9x+1 vs Q′'s x⁴+17x³+17x+1 (computation, not formalized), so no Λ-companion of Q is congruent to Q′'s.
 The sentence should be qualified accordingly.
+
+## Fomin–Neville, *Cyclically ordered quivers* (arXiv 2406.03604, `COQ-9.tex`) — found by agent COQ (2026-12-07)
+
+`prop:n-cycle proper vertices` (Prop 5.6; source l.2263): the "resp." cases appear swapped in both halves. The
+stated second half says: if wind = 1−ℓ, every v_i with v_{i−1} → v_i → v_{i+1} is not proper. For an oriented 3-cycle
+in its own cyclic order this makes no vertex proper, contradicting FN's `eg:3-vert-always-proper` (every 3-vertex COQ
+is proper). Proposed correction (checked exhaustively for all n-cycle quivers, n = 3..6, under the Lean conventions;
+script `docs/formalization-survey/coq/scripts/prop56.py`): a vertex in the middle of a forward path
+v_{i−1} → v_i → v_{i+1} is proper in the wiggle class iff wind < r − 1; one in the middle of a backward path iff
+wind > 1 − ℓ. The commented-out line just below the proposition in the source states exactly this pairing. FN Prop
+11.14 (symmetric) is unaffected. The corrected version is not yet formalized (queued in COQ2). Caveat: confirm that the
+Lean/script conventions for wind, r, ℓ match FN's.

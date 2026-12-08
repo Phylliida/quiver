@@ -42,7 +42,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | RUNNING as FZFT2 (ab1dc1cbe84a414fd; FZFT died of context overflow after Thm 1 + 2a) |
-| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | RUNNING (adf5d5adda12e6f39) |
+| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | DONE (COQ/: 4,548 lines, 34 theorems incl. FN Thms 2.14, 7.1, 14.3, 19.1, Neville Thm 1.1; FN Prop 5.6 erratum) |
+| COQ2 | remaining FN/Neville: FN Thm 2.16, Prop 3.1, Thm 11.17 (sub-COQ form), Props 13.2/13.5/13.11, Thm 15.3 (uses FiniteType), Thm 15.7, Cor 15.12, Props 16.10/16.13, Cor 19.3, Prop 19.5, Thm 19.8, §9–10 example formulas (A_n polynomial etc.); Neville Prop 3.21, Cors 7.2/7.6–7.8; corrected Prop 5.6 | RUNNING |
 | GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | RUNNING (a6fbcda4323961c0e) |
 | KACPAR | Kac's theorem part (c): an imaginary root α has a (1 − q(α))-parameter family (needs Lang–Weil / dimension theory of varieties, not in Mathlib) | huge; after GAB's (a)+(b) |
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
