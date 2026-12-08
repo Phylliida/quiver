@@ -11,8 +11,8 @@ mutation-acyclicity project is in `docs/RESULTS.md`.
 | mutation equivalence, when one side is mutation-acyclic | [Lean] `decideME` | RESULTS |
 | finite / affine type in 64(n+2)⁹(s+1) | [Lean] `decideUnitC` | RESULTS |
 | **corank-1 strict sources**: unique strict source, greedy descent decides | [Lean] `KDesc.kdDecide_iff`, frozen-row version `kdMemFr_iff` | `KDesc/` |
-| corank-1 **weak** sources, arbitrary target | [paper] | `docs/kernel-descent/FLAT-DECIDABILITY.md` Thm 3 |
-| any corank, when the target is "universally nondecreasing" | [paper] | Thm 4 |
+| corank-1 **weak** sources, arbitrary target | [Lean] `weakSource_decide_iff`, `wkDecide_iff` (`KDescWeak/`) | `docs/kernel-descent/FLAT-DECIDABILITY.md` Thm 3 |
+| any corank, when the target is "universally nondecreasing" | [Lean] `flatDecide_iff` (`KDescWeak/`) | Thm 4 |
 | flat-only reachability, every vertex initially flat | [paper] | flat cycles; lattice membership for drifts |
 | corank 2, strict, fixed principal matrix, same-principal targets | [paper] | restoring group virtually cyclic |
 | rank-2 strict restoring groups: subgroup membership | [paper] | free group, Stallings folding |
@@ -31,7 +31,7 @@ See [UNDECIDABILITY.md](UNDECIDABILITY.md). In particular:
 
 | setting | status |
 |---|---|
-| corank 1, positive kernel vector (strict or weak budgets) | decidable ([Lean] strict; [paper] weak) |
+| corank 1, positive kernel vector (strict or weak budgets) | decidable ([Lean] strict `kdDecide_iff`; [Lean] weak `wkDecide_iff`) |
 | corank 2, positive kernel vector | **open** (`PROVER-PROMPT-DECIDE.md` Target A) |
 | large corank, strictly positive vector, strict budgets | undecidable [Lean] |
 | mutation-acyclic classes | decidable in polynomial time [Lean] |
