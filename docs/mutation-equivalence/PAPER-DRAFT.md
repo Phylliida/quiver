@@ -115,7 +115,7 @@ ordered quivers* (`spth.tex`, unpublished, shared with permission; ask Scott bef
 * `tau_companion` (`BraidCompanion.lean`) is the Lemma.
 * `slopeRef_refl_rotations` (`SlopeRefRot.lean`) is conclusion 1 of the Theorem within a reflection class.
 * Both use standard axioms only.
-* The step from the reflection class to the mutation class is Caldero–Keller, which is not formalized.
+* The step from the reflection class to the mutation class is Caldero–Keller, **now formalized** (2026-12-07): `CK.calderoKeller`; the canonical-companion theorem over the mutation class is `CK.canonical_companions`, `CK.slopeRefs_in_class`, `CK.mutEquiv_iff_rotation`; the GI lower bound is `CK.mutEquiv_quiverOfGraph_iff`; Corollary 1 of the braid note is `CK.cor1`, `CK.braidOrbit_iff_mutEquiv`. Open in Lean: the upper bound as a polynomial-time reduction (survey item GIUP).
 
 **Remark (relation to NT).**
 * NT write (l.993) that no algorithm or canonical representative is known for the signed braid orbit of a

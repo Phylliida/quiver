@@ -23,9 +23,11 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | QP | RUNNING — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
-| CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | RUNNING (ae9d07c7fdaf2d738) |
+| CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | DONE (CK/: 2,039 lines; calderoKeller ∀ n, cor_class', GI lower bound, canonical companions, braid orbit complete invariant) |
+| GIUP | GI upper bound (PAPER-DRAFT): algorithmic slope-reference construction with cost bound, component matching, poly-time reduction to a weighted-digraph isomorphism oracle in the library's cost model (`E2E/`, `DecideCost.lean`), correctness + cost | RUNNING |
+| DEDUP | merge duplicate lemmas CKFin/CKWild/upstream (list in agents/CKA.md) | low priority |
 | POLY | §2.3 polygon-area invariant (rank 2) | DONE (PolyArea/: 2,445 lines; invariance, signature, ≤1 expanding eigenvalue) |
-| WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | RUNNING |
+| WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | RUNNING (a4ef345b22e99571e) |
 | NPH | §2.5 Tang §9 strong NP-hardness (X3C) | RUNNING (a0acc8fb4134ddec8) |
 | FNP | §2.6 FN pair: congruent companions, not mutation equivalent | needs kernel-checkable NO certificate |
 | BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
