@@ -25,12 +25,12 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | DONE (CK/: 2,039 lines; calderoKeller ∀ n, cor_class', GI lower bound, canonical companions, braid orbit complete invariant) |
 | GIUP | GI upper bound (PAPER-DRAFT): algorithmic slope-reference construction with cost bound, component matching, poly-time reduction to a weighted-digraph isomorphism oracle in the library's cost model (`E2E/`, `DecideCost.lean`), correctness + cost | DONE (GIUp/: 2,248 lines; mutEquiv_reduces_to_iso, cost (n+s+3)^274, ≤ n³ oracle calls) |
-| GIUP2 | complete "≡ GI": weighted-digraph iso ≤ GI (gadget) and GI ≤ GI(min degree ≥ 3) as costed poly-time reductions; lower bound GI → mutation equivalence costed; end-to-end equivalence theorem; n² oracle calls if possible | RUNNING (agent GIUP resumed) |
+| GIUP2 | complete "≡ GI": weighted-digraph iso ≤ GI (gadget) and GI ≤ GI(min degree ≥ 3) as costed poly-time reductions; lower bound GI → mutation equivalence costed; end-to-end equivalence theorem; n² oracle calls if possible | DONE (GIUp/ +1,584 lines; meq_polyEquiv_GI: both directions, costed, ≤ n² GI calls) |
 | DEDUP | merge duplicate lemmas CKFin/CKWild/upstream (list in agents/CKA.md) | low priority |
 | POLY | §2.3 polygon-area invariant (rank 2) | DONE (PolyArea/: 2,445 lines; invariance, signature, ≤1 expanding eigenvalue) |
 | WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | DONE (KDescWeak/: 1,464 lines; Thms 2–4 as deciders) |
 | NPH | §2.5 Tang §9 strong NP-hardness (X3C) | DONE (TangNP/: 4,284 lines; tang_strong_np: X3C reduction, correctness, sizes, cost) |
-| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | RUNNING |
+| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | RUNNING (ac4afcf96a4ada7d8) |
 | BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
 | LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | |
@@ -41,7 +41,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | RUNNING (afee6976a26ada6d8) |
-| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | |
+| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | RUNNING |
 | GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | |
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |

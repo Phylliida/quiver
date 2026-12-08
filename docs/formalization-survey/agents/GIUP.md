@@ -1,5 +1,45 @@
 # GIUP journal
 
+## GIUP2 (new task, 2026-12-07)
+Goal: PAPER-DRAFT main theorem fully formal in cost model: (1) costed reduction weighted-digraph (skew int matrix)
+iso → SimpleGraph iso on Fin m (edge gadgets), so meqViaIso ∘ it uses a GI oracle; (2) costed reduction GI → GI on
+min-degree ≥ 3 graphs, and lower bound GI → mutation equivalence (costed, computable) via quiverOfGraph and
+CK.mutEquiv_quiverOfGraph_iff; (3) end-to-end theorem both directions; (4) if feasible, oracle calls ≤ n².
+Status: DONE 2026-12-07. Headline `GIUp.meq_polyEquiv_GI` (Final2.lean), standard axioms only.
+Build: `cd lean && lake build QuiverMutation.GIUp.CheckAxioms2` (16 theorems checked). New files (1584 lines):
+GraphEnc, Gadget, GadgetIso, GadgetRed, Join, Lower, Queries2, EndToEnd, Final2, CheckAxioms2. No warnings.
+Demo (lean/old/GIUp/EvalDemo2.lean): gadget graph of A2 (s=2) has 100 nodes, 87 edges (checked by hand);
+giToMeq triangle/triangle has size 28 (K7: 7 + 21), triangle/path → (0, A2) of size 2.
+Conventions: transl x R = run x with each oracle call replaced by subroutine R (value x.val, cost x.cost + Σ R-costs,
+queries = R's queries); isoStep charges cGad (gadget construction, formula documented) + 2N² (writing the GI query);
+giToMeqC/join4C are ⟨value, explicit step formula⟩ like rootsC.
+Plan GIUP2:
+* Graphs as 0/1 integer matrices (reuse OCosted/Query): sgOf A := SimpleGraph.fromRel (A i j ≠ 0); IsAdjMat;
+  GIOracle gi := ∀ m A A', IsAdjMat A → IsAdjMat A' → (gi m A A' = true ↔ Nonempty (sgOf A ≃g sgOf A')).
+* (1) Gadget (GIUp/Gadget.lean): nodes vert u | pad u k (P=3s+3) | tl u v | hd u v | hl u v | arc u v |
+  bit u v j (j<s) | leaf u v j k (K=3s+1), ALL ordered pairs (u,v). Edges: vert u–pad u k, vert u–tl u v, tl–arc,
+  arc–hd, hd u v–vert v, hd–hl, arc–bit, bit u v j–leaf k iff k < s+2+2j+b (b = bit j of w u v = max(A u v,0)).
+  Degrees: vert P+2m, tl 2, hd 3, arc s+2, bit s+3+2j+b, pad/hl/leaf ≤1 (s≥2) ⇒ iso preserves kinds ⇒
+  π on vert nodes, arcs map to arcs (π u, π v), bits equal ⇒ w' (π u)(π v) = w u v ⇒ (skew) relabel.
+  Encoding GNode ≃ Fin N computably via Sum/Prod of Fin + finSumFinEquiv/finProdFinEquiv.
+* Composition: transl (x : OCosted α) (R : Query → OCosted Bool) adds R-cost per query, replaces queries.
+* (2a) join4 = four times "add a universal vertex" (Option / finSuccEquivLast); converse via swap of two
+  universal vertices + Equiv.removeNone. Min degree ≥ 3: the 4 top vertices are universal.
+* (2b) computable Q(A) from edge list of join4 graph; eG from list (noncomputable, proof only) to apply
+  CK.mutEquiv_quiverOfGraph_iff; different edge counts ⇒ output (0₂, A2).
+* (4) n² calls: Σ_{roots} |component| = n.
+Progress GIUP2:
+- Built GIUp/GraphEnc.lean (sgOf, IsAdjMat, GIOracle, adjMat, sgOf_adjMat_iso, Iso.degree_eq'),
+  GIUp/Gadget.lean (GNode, gEnc computable, eB/gG, adj_* lemmas, degree_eq), GIUp/GadgetIso.lean
+  (kind_of_dg, gadget_reverse, gadgetIso, gadget_iff, wOf, wOf_relabel_iff, wOf_lt). All build, no warnings.
+- Built GIUp/GadgetRed.lean (gadS, gadMat, gadMat_iff, cGad, isoStep, isoOfGI, isoOracle_of_GI, transl, meqViaGI,
+  meqViaGI_iff, queries_meqViaGI_length/_mem, meqViaGI_queries_size, meqViaGI_cost_le (structured)),
+  GIUp/Join.lean (plusG, swapIso, plus_iff, joinU, join4, join4_iff, three_le_degree_join4),
+  GIUp/Lower.lean (edgesOf, quivN, edgeEquivN, quivN_eq, giToMeq, giToMeq_iff, _skew, _fst_acyclic, _size, _abs).
+- Next: costed versions (giToMeqC with cost formula), closed-form polynomial for meqViaGI, n² query count,
+  EndToEnd.lean.
+
+
 ## Goal
 Upper bound of PAPER-DRAFT in the library's cost model: computable `meqViaIso` (oracle `iso : (m:ℕ) → Mat m → Mat m → Bool`
 + correctness hypothesis on iso), `meqViaIso … = true ↔ MutEquiv B B'` when B mutation-acyclic (NO when B' not), with

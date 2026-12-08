@@ -122,3 +122,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 20:35 NPH DONE (TangNP/ 4284 lines: tang_strong_np = correctness + order N<=m0+23K+20 + entries <=400N^3 + cost 1e5(m0+K+1)^3 + unary size; no errors in Tang). Reviewing.
 - 20:35 NPH committed 863d5b7d (wiki UNDECIDABILITY note). FNP LAUNCHED = ac4afcf96a4ada7d8 (FNPair/). Running: FPC, QP, FZFT, GIUP2, FNP.
 - 20:41 FNP msg: two FN pairs conflated in my brief (big congruent pair: neither MA, fork lemma; small pair: Markov triangle vs acyclic, one braid move). Approved plan (Warkentin fork lemma general n + both pairs + CK remark + abundant-fork corollary). REPORT §2.6 corrected.
+- 20:42 FNP msg: 'fork ⇒ not MA' false (μ1 of weight-2 acyclic triangle is a fork, MA). Approved corrected plan: forks mutation-infinite; finite forkless closure theorem (+ forks are non-acyclic); Lean counterexample as remark.
+- 20:59 GIUP2 DONE (meq_polyEquiv_GI: upper meq_le_GI N^275, <=n^2 GI calls of size N^22 via binary-degree gadget; GI_le_GI3 join4; GI_le_meq (p+5)^9). Reviewing.
