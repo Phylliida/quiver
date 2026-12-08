@@ -7,7 +7,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | ID | item | Lean dir | status |
 |---|---|---|---|
 | QW | §1.1 invariants (rank, det, Smith form, congruence for MutEquiv), §1.2 parity graph mod 4, §1.3 GI subdivision half, §1.5 Lipschitz obstruction | `Inv` | DONE (Inv/: 4 files, ~1040 lines) |
-| CKF | §2.2 + §1.4: Caldero–Keller for finite/affine (PSD) type; BGP tree orientations; Ã_n flip classes | `CKFin` | RUNNING |
+| CKF | §2.2 + §1.4: Caldero–Keller for finite/affine (PSD) type; BGP tree orientations; Ã_n flip classes | `CKFin` | DONE (CKFin/: 2,546 lines; calderoKeller_psd, bgp, Ã classes, same_graph) |
 | CKW | §3.1 Caldero–Keller wild case: blueprint (routes a/b), then formalize | `CKWild` | DONE (CKWild/: 1,257 lines; calderoKeller_wild, braidOrbit_theoremA_wild) |
 | BBH | §2.1 Beineke–Brüstle–Hille rank-3 classification (Markov constant) | `BBH` | DONE (BBH/: 2,674 lines, 35 theorems; §4 + Thm 5.1 over ℝ -> BBH2) |
 | LAU | §4 Laurent phenomenon (FZ 2002) for the concrete cluster algebra | `Laurent` | DONE (Laurent/: 1,858 lines; principal + coefficient-free) |
@@ -23,7 +23,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | QP | RUNNING — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
-| CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | after CKF; reuse agent CKF |
+| CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | RUNNING (fresh agent; CKF context too large) |
 | POLY | §2.3 polygon-area invariant (rank 2) | RUNNING (launched after CKW) |
 | WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | infra KDesc/ |
 | NPH | §2.5 Tang §9 strong NP-hardness (X3C) | infra Tang/ |

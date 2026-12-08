@@ -100,3 +100,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 18:26 CKW committed 4e17dc80 (CKA now reuses CKF agent after CKF; includes BRAID remainder). POLY LAUNCHED = a942785361ca8ed80 (PolyArea/). Running: CKF, FPC, BBH2, BMR, POLY.
 - 18:36 BMR msg: blueprint done (BMR Cor 5.3 of CMH version; route = relative ST descent restricted to I: size_I decreases, end state no Hom-pairs in I ⇒ t'.B|_I upper labelled; restriction commutes with mutation at I; ~750 lines; no Wide/Dyer/Hurwitz needed). Snapshot committed.
 - 18:42 BMR DONE (buanMarshReiten, BMR/ ~640 lines). Reviewing.
+- 18:43 BMR committed 913c46b3. QP LAUNCHED = ac21c019cb0e738e6 (QP/; DWZ I core + graded splitting + link to FPST.IsGradedMutL). Running: CKF, FPC, BBH2, POLY, QP.
+- 18:58 CKF DONE (CKFin/ 2546 lines: calderoKeller_psd, bgp, atilde_reflEquiv_iff, atilde_mutEquiv, same_graph, chi2 invariant). Reviewing; then CKA (fresh agent: CKF context 727k).
