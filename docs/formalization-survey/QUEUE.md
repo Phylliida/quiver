@@ -44,6 +44,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | RUNNING as FZFT2 (ab1dc1cbe84a414fd; FZFT died of context overflow after Thm 1 + 2a) |
 | COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | RUNNING (adf5d5adda12e6f39) |
 | GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | RUNNING (a6fbcda4323961c0e) |
+| KACPAR | Kac's theorem part (c): an imaginary root α has a (1 − q(α))-parameter family (needs Lang–Weil / dimension theory of varieties, not in Mathlib) | huge; after GAB's (a)+(b) |
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |

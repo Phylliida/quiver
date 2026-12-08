@@ -78,3 +78,6 @@ Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
   [propext, Classical.choice, Quot.sound] (CheckAxioms.lean). Part 2 complete.
 - Remaining for part 1: adjunction Hom(Sm W, V) ≃ Hom(W, Sp V) (Adjunction.lean). Then part 3 (Kac blueprint,
   message coordinator, formalize what is feasible).
+- Adjunction.lean BUILT: adjR/adjL, adjEquiv (Hom(F⁻W,V) ≃ₗ Hom(W,F⁺V)), spsm_natural, adjR_natural_left/right,
+  Sp_simple_isZero, Sm_simple_isZero. CheckAxioms: 18 headline thms, all standard axioms. PARTS 1–2 DONE.
+- NOW: part 3 Kac blueprint (docs/formalization-survey/gab/KAC-BLUEPRINT.md), then message coordinator.

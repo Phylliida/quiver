@@ -1,4 +1,5 @@
 import QuiverMutation.Gabriel.Main
+import QuiverMutation.Gabriel.Adjunction
 
 /-! Axiom check for the GAB headline theorems. -/
 
@@ -14,3 +15,9 @@ import QuiverMutation.Gabriel.Main
 #print axioms QuiverMutation.Gabriel.dimv_Sm
 #print axioms QuiverMutation.Gabriel.hasIndecSeq_of_radical
 #print axioms QuiverMutation.Gabriel.classify
+#print axioms QuiverMutation.Gabriel.adjEquiv
+#print axioms QuiverMutation.Gabriel.adjR_natural_left
+#print axioms QuiverMutation.Gabriel.adjR_natural_right
+#print axioms QuiverMutation.Gabriel.Sp_simple_isZero
+#print axioms QuiverMutation.Gabriel.Sm_simple_isZero
+#print axioms QuiverMutation.Gabriel.isIndec_iff_idem
