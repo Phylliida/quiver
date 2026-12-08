@@ -18,7 +18,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | DONE (FPST/: ~1,330 lines, 26 theorems; EULER-NOTE.md) |
 | FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | RUNNING (launched after BBH) |
 | BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | RUNNING (agent BBH resumed) |
-| LAU2 | FZ IV Prop 3.6 second half: F-polynomials F_{ℓ;t} ∈ ℤ[y] (define F-polynomials in ClusterAlg setting) | small; reuse agent LAU (a1da7a8a31a542798) |
+| LAU2 | FZ IV Prop 3.6 second half: F-polynomials F_{ℓ;t} ∈ ℤ[y] (define F-polynomials in ClusterAlg setting) | DONE (FPoly/GVec, 787 lines: F ∈ ℤ[y], Prop 5.1/5.2, separation formula, g-vectors at initial seed unconditional) |
 | FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | research; after FPC reports structure |
 | QP | quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
@@ -40,8 +40,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | |
 | COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | |
 | GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | |
-| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK) | blueprint first, huge |
+| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |
 | MCM | §4 McMullen Lehmer bound | large |
-| WIKI | wiki/PROGRESS corrections (§0) | coordinator |
+| WIKI | wiki/PROGRESS corrections (§0); at the end add survey modules to root `lean/QuiverMutation.lean` imports | coordinator |

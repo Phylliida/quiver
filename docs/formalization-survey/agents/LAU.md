@@ -99,3 +99,44 @@ Optional: coefficient-free specialisation (needs a coefficient-free pattern defi
   `Laurent/CoeffFree.lean` (coefficient-free specialisation), `Laurent/CheckAxioms.lean`.
   Scratch retired to `lean/old/Laurent/`. Total 1.85k lines (estimate was 1.6–2k).
 - Scratch file `Laurent/Scratch.lean` must be retired to `lean/old/Laurent/` at the end.
+
+---------------------------------------------------------------------------------------------------
+# Task LAU2 (2026-12-07): F-polynomials, FZ IV Prop 3.6 (2nd half), Prop 5.1, Cor 6.3
+
+## Goal
+Define F_{ℓ;t} (FZ IV Def 3.3: X_{ℓ;t} at x = 1, in ℚ(y)), prove F ∈ ℤ[y] (Prop 3.6), the
+recurrence (Prop 5.1), and the separation formula (Cor 6.3, principal coefficients) unconditionally.
+Do not duplicate `FK/Separation.lean` (Thm 3.7 transport, needs hC) or `ClusterDegree.lean`
+(g-vectors along coherent paths, needs sign-coherence).
+
+## Plan
+- `Laurent/FPoly.lean`: `lrep B0 ks l : SZ n` (the unique Laurent representative, `iS_lrep`);
+  `rho1 : SZ →+* MvPolynomial (Fin n) ℤ` (x ↦ 1); `Fpoly := rho1 ∘ lrep`; `IsValueAtOne w f`
+  (∃ p q ∈ LPoly, q(1,y) ≠ 0, w q = p, f q(1,y) = p(1,y)) with uniqueness; theorem: the value at
+  x = 1 of X_{ℓ;t} is `iY (Fpoly ..)` ∈ ℤ[y] [Def 3.3 + Prop 3.6]. Prop 5.1: F_{ℓ;t0} = 1,
+  F_{ℓ;t'} = F_{ℓ;t}, F_{k;t'} F_{k;t} = y^{[c_k]+} ∏ F^{[b]+} + y^{[−c_k]+} ∏ F^{[−b]+},
+  F ≠ 0, uniqueness. Prop 5.2 (free from `Pos`): no y_j divides F.
+- `Laurent/GVec.lean`: grading deg(x^a y^h) = a − B0 h on SZ; homogeneity lemmas (product,
+  quotient in a domain); g-vectors by FZ IV (6.13) recurrence (`gvecL`); (6.14) G_t B_t = B0 C_t
+  unconditionally via G' = G E11 − B0 E21 (LeftInv matrices); Prop 6.1: X_{ℓ;t} homogeneous of
+  degree g_{ℓ;t}; Cor 6.3: X_{ℓ;t} = F_{ℓ;t}(ŷ) x^{g_{ℓ;t}}; corollary `HasGVecAt (clusOf B0 [])`
+  unconditionally (existence of g-vectors at the initial seed; uniqueness is
+  `hasGVecAt_init_unique`); link `gvecL = gmat` along coherent paths.
+Estimate ≈ 600 lines.
+
+## Current state (LAU2 DONE, 2026-12-07)
+All proved, axioms only propext/Classical.choice/Quot.sound (`Laurent/CheckAxioms.lean`).
+`Laurent/FPoly.lean` (291 lines): `IsValueAtOne`, `IsValueAtOne.unique`, `Fpoly`, `isValueAtOne_Fpoly`,
+`valueAtOne_mem_polyY` (Prop 3.6, 2nd half), `Fpoly_nil/append_ne/append_self/ne_zero/unique`
+(Prop 5.1), `Fpoly_eval_one_pos`, `not_X_dvd_Fpoly` (Prop 5.2).
+`Laurent/GVec.lean` (~500 lines): `degB`, `IsHomog` (+ product/quotient lemmas), `gvecL`
+(recurrence 6.12–6.13), `gmatL_mul_B` ((6.14) G_t B_t = B0 C_t, unconditional),
+`gvecL_append_self'` ((6.13')), `isHomog_lrep` (Prop 6.1), `eq_gvecL_of_isHomog` (g = deg X),
+`separation_formula` (Cor 6.3, principal coefficients), `hasGVecAt_init_gvecL`/`hasGVecAt_init_iff`
+(g-vectors at the initial seed exist & unique, unconditionally), `gvecL_eq_gmat` (agrees with
+`ClusterDegree.gmat` along coherent paths).
+Not done: Cor 6.3 / Thm 3.7 for arbitrary semifields (no such framework in the library);
+g-vectors w.r.t. non-initial seeds (FK route needs det C unit, i.e. sign-coherence).
+
+## Log
+- start; FPoly.lean and GVec.lean written and built.

@@ -93,3 +93,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 18:00 FPA DONE (FPST/: Euler, Graded, Companion, Proper, Topology; 26 thms). Not done: QP layer (Lemma 2.3 link via AO 6.6 needs potentials), Casals uniqueness Thm 4.1/L4.7/C4.3. Reviewing.
 - 18:00 FPA committed 3c1a1a43; queued QP (DWZ QPs + graded splitting) and FPA2 (Casals uniqueness). BBH2 started (BBH agent resumed). Running: CKF, CKW, LAU, FPC, BBH2. Next free -> BMR.
 - 18:05 User rule: no conjecture-relative results anywhere -> memory lean-no-hypotheses extended, COMMON rule 4 updated, reminders sent to all agents; FPC note retargeted (prove FPST conj for families; full conj = new item FPCONJ). Library audit: only cor_class conditional (CK in progress); N6 _X and _of_band have unconditional versions. LAU DONE (Laurent/ 1858 lines). Reviewing.
+- 18:06 LAU committed f19fecc9; papers indexed. LAU2 started (LAU agent). Running: CKF, CKW, FPC, BBH2, LAU2. Next free -> BMR.
+- 18:24 LAU2 DONE (FPoly 291, GVec 496; F in Z[y], recurrence, separation formula, g-vectors at initial seed unconditional). Reviewing.
