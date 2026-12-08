@@ -29,8 +29,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | DEDUP | merge duplicate lemmas CKFin/CKWild/upstream (list in agents/CKA.md) | low priority |
 | POLY | §2.3 polygon-area invariant (rank 2) | DONE (PolyArea/: 2,445 lines; invariance, signature, ≤1 expanding eigenvalue) |
 | WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | DONE (KDescWeak/: 1,464 lines; Thms 2–4 as deciders) |
-| NPH | §2.5 Tang §9 strong NP-hardness (X3C) | RUNNING (a0acc8fb4134ddec8) |
-| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | needs kernel-checkable NO certificate |
+| NPH | §2.5 Tang §9 strong NP-hardness (X3C) | DONE (TangNP/: 4,284 lines; tang_strong_np: X3C reduction, correctness, sizes, cost) |
+| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | RUNNING |
 | BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
 | LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | |

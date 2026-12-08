@@ -106,3 +106,4 @@ new theory), and ~52 with small cancellation. A Ren-import investigation is queu
   - **NEW RECORD: undecidable mutation equivalence on 38 vertices**, `NormRoute.ren_undecidable_quiver38`. It is
     existential, since Ren's presentation comes from Higman's embedding.
 
+**Strong NP-hardness (Tang §9) — [Lean] (2026-12-07):** `TangNP.tang_strong_np` (`lean/QuiverMutation/TangNP/`): the X3C reduction, exact cover ⇔ `MutEquiv`, order ≤ m₀ + 23K + 20, entries ≤ 400·N³, counted running time ≤ 10⁵(m₀+K+1)³ steps, unary output size ≤ 10⁶(m₀+K+1)⁵.
