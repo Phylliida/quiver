@@ -191,3 +191,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 14:49 HARNESS RESTART #2: 5 agents stopped (SC, KAC, FZCOUNT, COQ3, MIRA2S). Checking state, snapshot, resume.
 - 2026-12-08 14:49 Resumed all 5 after restart #2 (SC, KAC→S4, FZCOUNT→star theorem, COQ3, MIRA2S). Docs snapshot e0cea020.
 - 2026-12-08 14:55 KAC DONE: kac_theorem (every algebraically closed K: (a) indec ⇔ positive root, (b) real ⇒ unique, imaginary ⇒ infinitely many), kac_theorem_rep; S4 via ACF_isComplete + Lefschetz; Kac/ 18 files 5933 lines, 25 thms. Reviewing.
+- 2026-12-08 14:56 KAC committed 433ed2f6 (KACU queued). BRAID marked done. Launching SURF.
+- 2026-12-08 14:56 SURF LAUNCHED = a476950a273758c0d (Surfaces/; FST flips=mutations, flip-connectivity, mutation-finiteness; blueprint FST classification + FN 16.10). Running: SC, FZCOUNT, COQ3, MIRA2S, SURF.

@@ -28,7 +28,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | GIUP | GI upper bound (PAPER-DRAFT): algorithmic slope-reference construction with cost bound, component matching, poly-time reduction to a weighted-digraph isomorphism oracle in the library's cost model (`E2E/`, `DecideCost.lean`), correctness + cost | DONE (GIUp/: 2,248 lines; mutEquiv_reduces_to_iso, cost (n+s+3)^274, ≤ n³ oracle calls) |
 | GIUP2 | complete "≡ GI": weighted-digraph iso ≤ GI (gadget) and GI ≤ GI(min degree ≥ 3) as costed poly-time reductions; lower bound GI → mutation equivalence costed; end-to-end equivalence theorem; n² oracle calls if possible | DONE (GIUp/ +1,584 lines; meq_polyEquiv_GI: both directions, costed, ≤ n² GI calls) |
 | COQ3 | rest of FN/Neville: Thm 2.16 (LP construction), Thm 19.8 (n = 3), E_k^(1,1) total properness in Prop 16.12 (kernel certificates over mutation classes), Ex 9.5/9.6 lattices, Ex 10.5–10.7, cosquares of Ex 10.1–10.3; Prop 16.10 in general needs triangulated surfaces (item SURF) | RUNNING (a2b52ace35e5377c6; does COQFIX first) |
-| SURF | quivers from triangulated surfaces (Fomin–Shapiro–Thurston): flips = mutations, tagged arcs; prerequisite for FN Prop 16.10 and FST mutation-finite classification | large, blueprint first |
+| SURF | quivers from triangulated surfaces (Fomin–Shapiro–Thurston): flips = mutations, tagged arcs; prerequisite for FN Prop 16.10 and FST mutation-finite classification | RUNNING (a476950a273758c0d, blueprint first) |
 | COQFIX | fix FN theorem numbers in COQ/ names+docstrings (§8, §14, §19 off by one; table in agents/COQ2.md), keep old names as deprecated aliases; also COQ.md/PLAN.md | DONE (by COQ3, step 0) |
 | KACU | generalize `kac_theorem` from `K : Type` to `K : Type u` (universe-polymorphic transfer) | small cleanup |
 | DEDUP | merge duplicate lemmas CKFin/CKWild/upstream (list in agents/CKA.md) | low priority |
@@ -41,7 +41,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | |
 | FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | |
-| BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | may come out of CKW |
+| BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | DONE (CKW + CKA: braidOrbit_theoremA, cor1, braidOrbit_iff_mutEquiv) |
 | SKEW | §3.5 skew-symmetrizable port of the decider | blueprint first |
 | RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | |
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
