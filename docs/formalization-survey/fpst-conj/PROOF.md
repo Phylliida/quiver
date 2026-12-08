@@ -299,3 +299,14 @@ moves of Lemma 3.3, and checks after every single step that the quiver of the ne
 * For general morsification quivers decidability is open; it would follow from the Main Conjecture together with an
   algorithm recognising the topological type from the quiver, and it is not implied by anything proved here. In
   general mutation equivalence is undecidable (Tang, `lean/QuiverMutation/Tang/Main.lean`).
+
+---
+**Coordinator update (FPCONJ2, 2026-12-08).** Now in Lean (`lean/QuiverMutation/FPSTConj2/`, standard axioms):
+the braid move (FPST Prop 12.7, `BrW.fq_braid`, `qequiv_braid`), braid-equivalence ⇒ mutation equivalence
+(`qequiv_of_braidEq`), the positive Markov move (`qequiv_deleteU`), FPST Cor 13.12 for scannable divides
+(`scannable_posIso`), the K(b) identity by an explicit chain of braid moves — no Matsumoto needed (`alt_braidEq`),
+wiring divides (`wiring`, encoding checked 140/140 and 176/176 against the polyline construction),
+`wiring_qequiv` (wiring(a,b;c) ~ Lissajous(a,b;c+1) for b ∣ a), `qh_qequiv` (all Lissajous and, for b ∣ a, all wiring
+divides of x^a+y^b are pairwise mutation equivalent) and `qh_seven`. Hence §0 item 4 (ii), Lemma 2.3 (d)(e), Lemma 3.3
+(Matsumoto replaced by the Lean chain) and Cor 13.12 are formalized. Not formalized: Lemma M (not needed), the τ version
+of the braid move, transposed Lissajous(b,a), non-scannable figure divides of (6,4), (8,4).
