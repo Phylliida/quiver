@@ -142,3 +142,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 22:19 FZFT FAILED (context too long). Checking FiniteType diff since c92e3ee2 (frozen files!), build, snapshot, launch FZFT2.
 - 22:20 FZFT state: frozen files untouched; RankTwo + BGZBase/Comp/Cyc/Mut build; BGZWheel has 9 errors (WIP, not committed). Snapshot committed; launching FZFT2.
 - 22:21 FZFT snapshot 2 committed 43194a36. FZFT2 LAUNCHED = ab1dc1cbe84a414fd (fix BGZWheel first; frozen-file list given). Running: COQ, GAB, QP2, FPCONJ, FZFT2. NOTE: 2 agents died of context overflow (QP, FZFT) -> add context-economy line to COMMON.md.
+- 22:25 GAB msg: GABRIEL'S THEOREM done (Gabriel.gabriel: any finite quiver incl. loops/cycles/multi-arrows, any field: finite type ⇔ Dynkin graph; gabriel_roots; non-Dynkin infinite families; BGP Sp/Sm, inverses, dims). Next: adjunction, then Kac blueprint. Snapshot commit.

@@ -1,0 +1,80 @@
+# GAB journal
+
+## Goal
+1. BGP reflection functors S_k^± for sink/source k of a finite acyclic quiver over a field; adjunction/inverse on reps
+   without simple S_k summand; dimension vector effect = simple reflection s_k.
+2. Gabriel's theorem: connected finite quiver finite rep type iff underlying graph ADE; indecomposable dim vectors <->
+   positive roots of Tits form, independent of orientation and field.
+3. Kac's theorem (blueprint first: docs/formalization-survey/gab/KAC-BLUEPRINT.md; message coordinator; then formalize).
+Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
+
+## Current state
+- 2026-12-07: started. Reading existing ST/ representation material.
+
+## Plan
+(see docs/formalization-survey/gab/PLAN.md once written)
+
+## Log
+- 2026-12-07: created dirs and journal.
+- 2026-12-07: PLAN.md written (docs/formalization-survey/gab/PLAN.md). Design: reuse ST.Rep for arbitrary B0
+  (arrow counts toNat). Basic.lean BUILT (IsIndec via direct sums + isIndec_iff_idem, FiniteType,
+  not_finiteType_of_seq, Rep.recast, iso_simple_of_dimv, simpleRep_isIndec, ucount/UConnected/titsQ/IsDynkinGraph).
+- Reflection.lean BUILT: IsSinkRefl v B R (toNat relation), reflVec, Sp/Sm (abbrev; vertex spaces = submodule
+  spSub of V_j × inSp / quotient by smSub of W_j × outSp, no type-level ifs), dimv_Sp, dimv_Sm.
+- Next: ReflMorph.lean (arrEquiv τ : InArr B v ≃ OutArr R v, Sp.map/Sm.map + functoriality, counit
+  ε : Sm Sp V → V (Φ_j = p.1.1 + Ψ_j y), unit η : W → Sp Sm W, bijective via injective/surjective + dims),
+  then ReflIndec.lean (hIn onto for indec ≠ S(v) via Pi.single v π idempotent; Sp/Sm preserve indec via
+  faithfulness), then adjunction (triangle identities).
+- ReflMorph.lean BUILT (arrEquiv, InArr.ne/OutArr.ne, Sp.map/Sm.map + id/comp/zero).
+- ReflIso.lean BUILT (spArr_v_ne etc unfolding lemmas, hOut_Sp_injective, hIn_Sm_surjective, counit smsp + smspIso
+  [hIn onto], unit spsm + spsmIso [hOut inj], RepIso.ofBij, bij_of_surj_dimv/bij_of_inj_dimv).
+- ReflIndec.lean BUILT (finrank_le_one_of_idem, dimv_eq_simple_of_concentrated, hIn_surjective_of_indec,
+  hOut_injective_of_indec, Sm.map_inj/Sp.map_inj, Sp_isIndec, Sm_isIndec, dimv_Sp_ne_simple, stepPlus, stepMinus).
+  Gotcha: IsCompl.projection is `Submodule.IsCompl.projection` (use full name). `include hr in` needed when hr
+  only used in proofs.
+- Next: Coxeter.lean (skew reflVec = Kac.r (cartan B), periodic admissible sequence from topological order,
+  PD lemma), Dynkin.lean (forward process; Gabriel ⇐ + roots). Adjunction later (Adjunction.lean).
+- Coxeter.lean BUILT: negRC + isSinkRefl_negRC, reflVec_eq_r (skew sink: reflVec = Kac.r (cartan Q)),
+  SinkSeq structure (Q, ks, Q0, skew, sink, next, period, cover, inj) + sinkSeq_of_upper/exists_sinkSeq
+  (skew acyclic, n>0), xs (vector process), radical_of_fixed, exists_not_nonneg (PD ⇒ process leaves ℕⁿ),
+  eq_simple_of_exit (PD root first exit is e_v).
+- Next: Dynkin.lean (Sm.mapIso; induction on exit time: indec ⇒ root & unique; existence by Sm backwards;
+  finite type).
+- Dynkin.lean BUILT: Sm.mapIso/Sp.mapIso, root_and_unique (induction on exit time), root_and_unique_B,
+  exists_indec_of_root, finiteType_of_posDef (for SinkSeq B + PD cartan B). CheckAxioms.lean created.
+- Next: Infinite.lean (extZero from full subquiver submatrix f f; Jordan family; defect argument),
+  Classify.lean, Main.lean, Adjunction.lean.
+- Coordinator: option (a) approved: import FiniteType/Leaf, LeafD, LeafE read-only (frozen); build own
+  TwoFinite-free dichotomy. Asked to also keep Basic/DynkinPD/Connect/Graph names stable. No other FiniteType imports.
+- SinkSeq gained field Qper. Defect.lean BUILT: HasIndecSeq (+not_finiteType, recast), eulerF, eulerF_reflVec
+  (sink reflection isometry), defect_succ/sink/source, fwd process, hasIndecSeq_of_radical (skew acyclic B with
+  SinkSeq, δ>0 radical ⇒ infinitely many indecs, any field).
+- Next: Infinite.lean: extZero (full subquiver) + HasIndecSeq transfer; Jordan family (shiftJ, jordan_idem,
+  jordanRep indecomposable under connectivity of non-designated arrows).
+- Infinite.lean BUILT (extZero from full subquiver, extZero_isIndec, extZero_dimv, HasIndecSeq.of_submatrix).
+- Jordan.lean BUILT (shiftJ, idem_of_comm_shift, jordanRep, NDAdj, jordanRep_isIndec, hasIndecSeq_jordan).
+- KEY SIMPLIFICATION: Jordan family on the WHOLE connected quiver with any non-bridge designated arrow
+  (loop / one of a multi-edge / edge to 2nd neighbour of new leaf vertex) — no chordless cycles needed.
+- Classification plan (Classify): Claim(n): skew connected B ⇒ Dynkin(B) ∨ ∀k, HasIndecSeq k B, by leaf
+  induction (FZFT exists_relabel_connected_restrict). Last vertex: |entry|≥2 ⇒ Jordan; ≥2 nbrs ⇒ Jordan;
+  1 nbr ⇒ leafQ X n u (FZFT abs lemmas, E-case data copied since private) ⇒ Dynkin or Euclidean embedding
+  (et6/et7/et8/dtil, δ explicit) ⇒ defect on subquiver (acyclic via height extension from H).
+- Acyclicity of Dynkin orientations: parent function par (A: i-1; D: n-1↦n-3; E: n-1↦n-4) + signed height;
+  FNPair-style isAcyclic_of_height (ℤ height, copied).
+- Acyclic.lean BUILT (isAcyclic_of_zheight, par/gr_iff, sdist, isAcyclic_of_orientation [Dynkin orientations
+  acyclic], isAcyclic_addLeaf).
+- Euclid.lean BUILT (HasNullRoot; et6/et7/et8 by decide; hasNullRoot_dtil m≥4 parametric; hasIndecSeq_of_embed).
+- NOW: Classify.lean = leaf_dich (A via FZFT abs_leafQ_A_* + rev; D via abs_leafQ_D_zero/swap/D_E, permD4,
+  fD4, fE8D, fDt; E: 21 concrete cases, data copied from FZFT LeafE private lemmas) + classify induction
+  (IsDynOrient B ∨ ∀k HasIndecSeq k B) with Jordan cases (b1) |r a|≥2, (b2) two nbrs, (b3) leaf.
+  Then Main.lean (general B0: loops/multi-edges via Jordan; skew version; gabriel iff; roots).
+- LeafDich.lean BUILT (LeafGood/LeafBad, leaf_transfer, leafA, leafD, leafE6/7/8 (decide), leaf_dich).
+- Classify.lean BUILT: IsDynOrient, InfType, exists_arrow, jordan_multi, jordan_two_nbrs, extLast,
+  classify : ∀ n (B : Mat (n+1)), IsSkew B → IsConnected B → IsDynOrient B ∨ InfType B.
+- NEXT: Main.lean: skewOf B0 (no loops, ucount ≤ 1), Jordan for loops/multi-edges on general B0,
+  finiteType_of_isDynkinGraph (acyclic + PD transfer from FZFT posDef_cartan), gabriel iff, gabriel_roots
+  (bil cartan = 2 titsQ). Then Adjunction.lean, then Kac blueprint.
+- 2026-12-07 ~late: Main.lean BUILT. **Gabriel's theorem DONE** (gabriel, gabriel_roots), axioms
+  [propext, Classical.choice, Quot.sound] (CheckAxioms.lean). Part 2 complete.
+- Remaining for part 1: adjunction Hom(Sm W, V) ≃ Hom(W, Sp V) (Adjunction.lean). Then part 3 (Kac blueprint,
+  message coordinator, formalize what is feasible).
