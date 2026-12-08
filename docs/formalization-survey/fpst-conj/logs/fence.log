@@ -1,0 +1,60 @@
+QuiverMutation/FPSTConj/Fence.lean:153:72: warning: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:153:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:233:29: warning: 'exact absurd hla.symm hp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:235:29: warning: 'exact absurd hlb.symm hp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:240:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:247:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:254:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:260:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:266:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:273:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:280:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:286:95: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/Fence.lean:240:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:247:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:254:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:260:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:266:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:273:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:280:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/Fence.lean:286:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

@@ -1,0 +1,576 @@
+QuiverMutation/FPSTConj/LemmaD.lean:175:52: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵ ̵Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:175:64: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [↓reduceIte,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:220:101: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:228:87: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:102: warning: This simp argument is unused:
+  not_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_o̵r̵,̵ ̵n̵o̵t_̵t̵rue_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲  ̲ ̲ ̲and_false, false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:129: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, a̵n̵d̵_̵true,̵ ̵t̵r̵u̵e̵_and, false_or, or_false, not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:149: warning: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, f̵a̵l̵s̵e̵_̵or,̵ ̵o̵r̵_false, not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:159: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:169: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵t̵r̵u̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵t̵r̵u̵e̵,̵ ̵n̵o̵t̵_̵o̵r̵,̵ ̵n̵o̵t̵_̵t̵r̵u̵e̵_̵e̵q̵_̵f̵a̵l̵s̵e̵,̵ ̵a̵n̵d̵_̵t̵r̵u̵e̵,̵ ̵t̵r̵u̵e̵_̵a̵n̵d̵,̵ ̵f̵a̵l̵s̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵o̵t̵_̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵ ̵f̵a̵l̵s̵e̵_̵a̵n̵d̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲t̲r̲u̲e̲_̲o̲r̲,̲
+  ̲ ̲ ̲ ̲ ̲o̲r̲_̲t̲r̲u̲e̲,̲ ̲n̲o̲t̲_̲o̲r̲,̲ ̲n̲o̲t̲_̲t̲r̲u̲e̲_̲e̲q̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲n̲d̲_̲t̲r̲u̲e̲,̲ ̲t̲r̲u̲e̲_̲a̲n̲d̲,̲ ̲f̲a̲l̲s̲e̲_̲o̲r̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲n̲d̲_̲f̲a̲l̲s̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲f̲a̲l̲s̲e̲_̲a̲n̲d̲]̲ ̲a̲t̲ ̲*̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:188: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲ a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵  ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:199: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲ a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵  ̲ ̲a̲n̲d̲_̲false_̵a̵n̵d̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:219: warning: 'first
+| contradiction
+| omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:219: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:102: warning: This simp argument is unused:
+  not_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_o̵r̵,̵ ̵n̵o̵t_̵t̵rue_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲  ̲ ̲ ̲and_false, false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:129: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, a̵n̵d̵_̵true,̵ ̵t̵r̵u̵e̵_and, false_or, or_false, not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:149: warning: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, f̵a̵l̵s̵e̵_̵or,̵ ̵o̵r̵_false, not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:159: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:169: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵t̵r̵u̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵t̵r̵u̵e̵,̵ ̵n̵o̵t̵_̵o̵r̵,̵ ̵n̵o̵t̵_̵t̵r̵u̵e̵_̵e̵q̵_̵f̵a̵l̵s̵e̵,̵ ̵a̵n̵d̵_̵t̵r̵u̵e̵,̵ ̵t̵r̵u̵e̵_̵a̵n̵d̵,̵ ̵f̵a̵l̵s̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵o̵t̵_̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵ ̵f̵a̵l̵s̵e̵_̵a̵n̵d̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲t̲r̲u̲e̲_̲o̲r̲,̲
+  ̲ ̲ ̲ ̲ ̲o̲r̲_̲t̲r̲u̲e̲,̲ ̲n̲o̲t̲_̲o̲r̲,̲ ̲n̲o̲t̲_̲t̲r̲u̲e̲_̲e̲q̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲n̲d̲_̲t̲r̲u̲e̲,̲ ̲t̲r̲u̲e̲_̲a̲n̲d̲,̲ ̲f̲a̲l̲s̲e̲_̲o̲r̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲n̲d̲_̲f̲a̲l̲s̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲f̲a̲l̲s̲e̲_̲a̲n̲d̲]̲ ̲a̲t̲ ̲*̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:188: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲ a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵  ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:199: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲ a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵  ̲ ̲a̲n̲d̲_̲false_̵a̵n̵d̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:219: warning: 'first
+| contradiction
+| omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:219: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:299:149: warning: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, f̵a̵l̵s̵e̵_̵or,̵ ̵o̵r̵_false, not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:299:159: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵not_false_eq_true, and_false,
+  ̲  ̲ ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:299:169: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵t̵r̵u̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵t̵r̵u̵e̵,̵ ̵n̵o̵t̵_̵o̵r̵,̵ ̵n̵o̵t̵_̵t̵r̵u̵e̵_̵e̵q̵_̵f̵a̵l̵s̵e̵,̵ ̵a̵n̵d̵_̵t̵r̵u̵e̵,̵ ̵t̵r̵u̵e̵_̵a̵n̵d̵,̵ ̵f̵a̵l̵s̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵o̵t̵_̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵ ̵f̵a̵l̵s̵e̵_̵a̵n̵d̵]̵ ̵a̵t̵ ̵*̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲t̲r̲u̲e̲_̲o̲r̲,̲
+  ̲ ̲ ̲ ̲ ̲o̲r̲_̲t̲r̲u̲e̲,̲ ̲n̲o̲t̲_̲o̲r̲,̲ ̲n̲o̲t̲_̲t̲r̲u̲e̲_̲e̲q̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲n̲d̲_̲t̲r̲u̲e̲,̲ ̲t̲r̲u̲e̲_̲a̲n̲d̲,̲ ̲f̲a̲l̲s̲e̲_̲o̲r̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲,̲ ̲a̲n̲d̲_̲f̲a̲l̲s̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲f̲a̲l̲s̲e̲_̲a̲n̲d̲]̲ ̲a̲t̲ ̲*̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:299:188: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲ a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵  ̲ ̲false_and] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:299:199: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,
+  ̲  ̲ ̲ ̲or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲ a̵n̵d̵_̵f̵a̵l̵s̵e̵,̵  ̲ ̲a̲n̲d̲_̲false_̵a̵n̵d̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:376:16: warning: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:376:25: warning: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, o̵r̵_̵t̵r̵u̵e̵,̵ ̵not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:376:42: warning: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, n̵o̵t̵_̵t̵r̵u̵e̵_̵e̵q̵_̵f̵a̵l̵s̵e̵,̵ ̵and_true, true_and, false_or, or_false, not_false_eq_true,
+  ̲  ̲ ̲ ̲ ̲ ̲and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:376:61: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, a̵n̵d̵_̵true,̵ ̵t̵r̵u̵e̵_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:376:71: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, t̵r̵u̵e̵_̵a̵n̵d̵,̵ ̵false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:376:91: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:377:6: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        n̵o̵t̵_̵f̵al̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵nd_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:377:25: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, a̵n̵d̵_̵false,̵ ̵f̵a̵l̵s̵e̵_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:377:36: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, f̵a̵l̵s̵e̵_̵a̵nd̵,̵ ̵n̵eg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:377:47: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_n̵e̵g̵,̵ ̵n̵e̵g̵_̵zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:377:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:389:61: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, a̵n̵d̵_̵true,̵ ̵t̵r̵u̵e̵_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:389:81: warning: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, f̵a̵l̵s̵e̵_̵or,̵ ̵o̵r̵_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:389:91: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:390:6: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        n̵o̵t̵_̵f̵al̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵nd_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:390:25: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, a̵n̵d̵_̵false,̵ ̵f̵a̵l̵s̵e̵_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:390:36: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, f̵a̵l̵s̵e̵_̵a̵nd̵,̵ ̵n̵eg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:390:47: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_n̵e̵g̵,̵ ̵n̵e̵g̵_̵zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:390:56: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg,̵ ̵n̵e̵g̵_̵z̵e̵r̵o̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:392:34: warning: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+QuiverMutation/FPSTConj/LemmaD.lean:397:34: warning: This simp argument is unused:
+  not_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_o̵r̵,̵ ̵n̵o̵t_̵t̵rue_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:397:61: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, a̵n̵d̵_̵true,̵ ̵t̵r̵u̵e̵_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:397:81: warning: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, f̵a̵l̵s̵e̵_̵or,̵ ̵o̵r̵_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:397:91: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:6: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        n̵o̵t̵_̵f̵al̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵nd_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:25: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, a̵n̵d̵_̵false,̵ ̵f̵a̵l̵s̵e̵_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:36: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, f̵a̵l̵s̵e̵_̵a̵nd̵,̵ ̵n̵eg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:47: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_n̵e̵g̵,̵ ̵n̵e̵g̵_̵zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:56: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg,̵ ̵n̵e̵g̵_̵z̵e̵r̵o̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:75: warning: 'first
+| contradiction
+| omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:398:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:396:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:400:34: warning: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+QuiverMutation/FPSTConj/LemmaD.lean:405:34: warning: This simp argument is unused:
+  not_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_o̵r̵,̵ ̵n̵o̵t_̵t̵rue_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:405:61: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, a̵n̵d̵_̵true,̵ ̵t̵r̵u̵e̵_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:405:81: warning: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, f̵a̵l̵s̵e̵_̵or,̵ ̵o̵r̵_false,
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:405:91: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, ̵o̵r̵_̵f̵a̵l̵s̵e̵,̵
+        not_false_eq_true, and_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:6: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        n̵o̵t̵_̵f̵al̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵a̵nd_false, false_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:25: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, a̵n̵d̵_̵false,̵ ̵f̵a̵l̵s̵e̵_and, neg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:36: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, f̵a̵l̵s̵e̵_̵a̵nd̵,̵ ̵n̵eg_neg, neg_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:47: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_n̵e̵g̵,̵ ̵n̵e̵g̵_̵zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:56: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or, or_true, not_or, not_true_eq_false, and_true, true_and, false_or, or_false,
+        not_false_eq_true, and_false, false_and, neg_neg,̵ ̵n̵e̵g̵_̵z̵e̵r̵o̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:75: warning: 'first
+| contradiction
+| omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:406:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+QuiverMutation/FPSTConj/LemmaD.lean:404:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:438:39: warning: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+QuiverMutation/FPSTConj/LemmaD.lean:449:29: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵ ̵Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:449:41: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [↓reduceIte,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:467:29: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵ ̵Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:467:41: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [↓reduceIte,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:532:87: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:567:87: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:573:87: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+real	2m38.684s
+user	7m13.019s
+sys	0m7.475s

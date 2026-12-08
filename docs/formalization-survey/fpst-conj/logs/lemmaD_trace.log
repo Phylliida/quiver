@@ -1,0 +1,153 @@
+QuiverMutation/FPSTConj/LemmaD.lean:175:52: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵ ̵Bool.false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:175:64: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [↓reduceIte,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuiverMutation/FPSTConj/LemmaD.lean:220:85: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:228:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+case neg
+EL : Bool
+j : ℕ
+hreg : 1 ≤ EL.toNat + j
+x t' : ℕ
+hx : x = EL.toNat + j ∨ x = EL.toNat + j + 1
+ht2 : 2 ≤ t'
+h0 : EL.toNat ≤ 1
+h✝⁴ : ¬t' - 2 < EL.toNat + 2 * j - 1
+h✝³ : t' - 2 = EL.toNat + 2 * j - 1
+h✝² : t' = EL.toNat + 2 * j - 1 + 2
+h✝¹ :
+  x = EL.toNat + j + 1 ∨
+    x + 1 = EL.toNat + j + 1 ∨ (True ∨ EL.toNat + j + 1 = EL.toNat + j + 2) ∧ x + 2 = EL.toNat + j + 1
+h✝ : ¬(EL.toNat + j + 1 < EL.toNat + j ∨ True)
+⊢ False
+QuiverMutation/FPSTConj/LemmaD.lean:268:6: warning: declaration uses `sorry`
+QuiverMutation/FPSTConj/LemmaD.lean:275:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:275:84: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuiverMutation/FPSTConj/LemmaD.lean:284:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 2
+  a ≥ 0
+  -4 ≤ a - 2*b ≤ -3
+  a - b ≥ -2
+  a ≥ 0
+where
+ a := ↑(EL.toNat + 2 * j - 1)
+ b := ↑x
+QuiverMutation/FPSTConj/LemmaD.lean:299:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c - d ≤ 0
+  c ≥ 0
+  -1 ≤ 2*c - d ≤ 0
+  0 ≤ b ≤ 1
+  a ≥ 0
+  a + b + c - d ≥ 1
+  2*a + b + 2*c - 2*d ≥ 0
+where
+ a := ↑K
+ b := ↑ER.toNat
+ c := ↑(t - 2 + EL.toNat) / 2
+ d := ↑(t - 2 + (EL.toNat + 2 * j - 1) + 1) / 2
+QuiverMutation/FPSTConj/LemmaD.lean:299:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c - d ≤ 0
+  c ≥ 0
+  -1 ≤ 2*c - d ≤ 0
+  0 ≤ b ≤ 1
+  a ≥ 0
+  a + b + c - d ≥ 1
+  2*a + b + 2*c - 2*d ≥ 0
+where
+ a := ↑K
+ b := ↑ER.toNat
+ c := ↑(t - 2 + EL.toNat) / 2
+ d := ↑(t - 2 + (EL.toNat + 2 * j - 1) + 1) / 2
+QuiverMutation/FPSTConj/LemmaD.lean:299:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 0
+  c - d ≤ 0
+  -1 ≤ 2*c - d ≤ 0
+  0 ≤ b ≤ 1
+  a ≥ 0
+  a + b + c - d ≥ 1
+  2*a + b + 2*c - 2*d ≥ 0
+where
+ a := ↑K
+ b := ↑ER.toNat
+ c := ↑(t' - 2 + EL.toNat) / 2
+ d := ↑(t' - 2 + (EL.toNat + 2 * j - 1) + 1) / 2
+QuiverMutation/FPSTConj/LemmaD.lean:299:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c - d ≤ 0
+  c ≥ 0
+  -1 ≤ 2*c - d ≤ 0
+  0 ≤ b ≤ 1
+  a ≥ 0
+  a + b + c - d ≥ 1
+  2*a + b + 2*c - 2*d ≥ 0
+where
+ a := ↑K
+ b := ↑ER.toNat
+ c := ↑(t' - 2 + EL.toNat) / 2
+ d := ↑(t' - 2 + (EL.toNat + 2 * j - 1) + 1) / 2
+QuiverMutation/FPSTConj/LemmaD.lean:299:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 1
+  -1 ≤ c - 2*d ≤ 0
+  c - d ≥ 0
+  c ≥ 1
+  0 ≤ b ≤ 1
+  a ≥ 0
+  a + b - c + d ≥ 1
+  2*a + b - 2*c + 2*d ≥ 1
+where
+ a := ↑K
+ b := ↑ER.toNat
+ c := ↑(t' - 2)
+ d := ↑(t' - 2 + EL.toNat) / 2
+QuiverMutation/FPSTConj/LemmaD.lean:299:56: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 0
+  -2 ≤ c - 2*d ≤ -1
+  c - d ≥ -1
+  c ≥ 0
+  0 ≤ b ≤ 1
+  a ≥ 0
+  a + b - c + d ≥ 2
+  2*a + b - 2*c + 2*d ≥ 3
+where
+ a := ↑K
+ b := ↑ER.toNat
+ c := ↑(t' - 2)
+ d := ↑(t - 2 + EL.toNat) / 2
+QuiverMutation/FPSTConj/LemmaD.lean:311:65: error: Application type mismatch: The argument
+  Eq.symm hx.left
+has type
+  true = (posD EL j t).1
+but is expected to have type
+  ?m.302.1 = ?m.303.1
+in the application
+  Prod.ext (Eq.symm hx.left)

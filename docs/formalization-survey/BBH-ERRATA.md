@@ -38,3 +38,13 @@ v_{i−1} → v_i → v_{i+1} is proper in the wiggle class iff wind < r − 1; 
 wind > 1 − ℓ. The commented-out line just below the proposition in the source states exactly this pairing. FN Prop
 11.14 (symmetric) is unaffected. The corrected version is not yet formalized (queued in COQ2). Caveat: confirm that the
 Lean/script conventions for wind, r, ℓ match FN's.
+
+## Fomin–Pylyavskyy–Shustin–Thurston, *Morsifications and mutations* (arXiv 1711.10598, `fpst14.tex`)
+
+- Figure typo (agent FPC): `fig:4-lines-quivers`, third quiver (source l.2756): one leaf arrow is drawn reversed
+  (region (60,90) → node (60,120)); it violates FPST's orientation rule in either global orientation. Correct:
+  `\put(60,117){\red{\vector(0,-1){22}}}`. Mutation class unaffected.
+- Rem 12.3 (agent FPCONJ): "Q(Φ(D)) = Q(D)" is false as stated (FPST's own Fig 27/28 example fails, even up to
+  isomorphism and reversal). Correct version: with the node at level l sent to σ_l τ_l (l odd) / τ_l σ_l (l even),
+  Q(Φ₁(D)) = Q(D) exactly, and Q(Φ(D)) = μ_S Q(D) with S = node faces at even levels. FPST's theorems only use
+  mutation equivalence (Prop 6.12), so they stand. Details: `docs/formalization-survey/fpst-conj/PROOF.md`.
