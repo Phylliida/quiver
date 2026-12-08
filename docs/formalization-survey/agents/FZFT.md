@@ -10,9 +10,9 @@ Lean dir: lean/QuiverMutation/FiniteType/. Docs: docs/formalization-survey/fzft/
 Phase 1: BLUEPRINT.md, message main. Phase 2: formalize.
 
 ## Current state
-- 2026-12-07: Phase 1 DONE. **THEOREM 1 DONE** (Theorem1.lean: twoFinite_iff_dynkin, orientations_mutEquiv,
-  dynkin_type_unique; axioms propext/Classical.choice/Quot.sound). Files: Basic, Cycles, Graph, Connect, DynkinPD,
-  DynkinTwoFinite, Affine, Game, Leaf, LeafD, LeafE, Main, Theorem1, CheckAxioms. Next: Part 2a (RankTwo.lean).
+- 2026-12-07 (FZFT2, final): Thm 1, 2a, **2b**, **3** DONE and building; `lake build QuiverMutation.FiniteType.CheckAxioms`
+  OK, all headline theorems only propext/Classical.choice/Quot.sound. Thm 4 (counts) NOT done (blueprint §5).
+  FROZEN files untouched. No further helpers (coordinator rule 11).
 
 ## Plan
 Milestones (BLUEPRINT §6): M1 Basic -> M2 Cycles/Graph -> M3 PD/Dynkin=>2fin/unique -> M4 Affine -> M5 Game ->
@@ -87,3 +87,56 @@ M6 Leaf/Main (Thm1) -> M7 RankTwo (Thm2a) -> M8 BGZ (Thm3) -> (M9-M11 only with 
 - BGZWheel.lean: zz, zz_ne, zz_nonadj, secC, sec_chordless, sec_alt BUILT. Next: sec_pos, w_pos, nxtP, rim induction
   (parity via % 2, sign via if c%2=1 then 1 else -1), wheel_false; then special cases r≤1, exceptional; case_off.
 - Lean gotcha: Fin (q-p+2) vs Fin (q-p+1+1): omega atoms differ syntactically; state rot lemmas with the exact size.
+
+## FZFT2 (continuation, 2026-12-07)
+- Took over. Step 1: fix BGZWheel.lean build errors.
+- BGZWheel.lean fixed (nxtP_min implicit args; sec_pos via new `sum_rot` over Fin (m+1+1)). Builds.
+- Plan BGZWalk.lean: OrientedAt B' k; rim; walk_step; wheel_false (hyps: z0 nbr, nxtP 0 + 2 ≤ ℓ,
+  z1 nbr → nxtP 1 < ℓ); NOTE the main wheel case does not need w non-oriented. Then BGZExc.lean:
+  sec_chordless_gen (hyps instead of hw), zz_ne' (a<b≤ℓ, ¬(a=0∧b=ℓ)), case_few (≤1 nbr: w chordless in μ_k B'),
+  case_exc (nbrs exactly z_p,z_q with q=p+ℓ-1, p∈{0,1}: W=secC p q chordless non-oriented in μ_k B'),
+  case_off (rotate by shiftW so w 0 is a nbr; split on nxtP 0 = ℓ / ℓ-1 / (z1 nbr ∧ nxtP 1 = ℓ) / wheel).
+  BGZ.lean: bgz_step (P(B) ⇒ P(μ_k B)), twoFinite_of_bgz, bgz_criterion.
+- BGZ.lean BUILT: bgz_step, twoFinite_of_bgz, **bgz_criterion_twoFinite / _twoFiniteFZ** (Thm 3 in 2-finite form). Files BGZWalk (wheel_false), BGZExc (case_few, case_exc, case_off).
+- **Thm 3 DONE (2-finite form)**: CheckAxioms OK (propext, Classical.choice, Quot.sound).
+- **2b plan (route C', decided 2026-12-07 by FZFT2)**: covering/Newman argument on joint states with a
+  *torsion-free-class potential* replacing ACYC:
+  * Q acyclic upper labelled, PD cartan, MutEquiv B0 Q. Joint state = (clusOf-seed of B0-pattern at ks,
+    seedOf Q (ks1 ++ ks)) (ks1 fixed path Q → B0, relabel handled). Shadow π = C-matrix of Q-pattern.
+  * Green step at k: c_k(Q-seed) ≥ 0. Potential P(C) = #{β ∈ Φ⁺(Q) : ∀ j with c_j < 0,
+    homDim (M_{-c_j}) (M_β) = 0}, M_γ = chosen indecomposable rep of dimv γ (Gabriel). Strictly decreases
+    along green steps: ST noncrossing family V along the path (classes = c-vectors); for negative j in
+    passSet: lmutD = coker (mono, negative; SES 0→X_k^h→X_j→X'_j→0, use SES.homDim_pre_B) or ker (epi, positive;
+    homDim_le_of_surjective); j ∉ passSet unchanged; c_k ∈ P(t) (NC: Hom(neg,pos)=0), c_k ∉ P(t') (End ≠ 0).
+    Numerically verified (A3, D4 both orientations, /tmp/fzft/py/pot.py, with hom = max(0,χ)).
+    Needs X_j ≅ M_{dim X_j}: Gabriel uniqueness (connected Dynkin) + IsExc ⇒ IsIndec; disconnected Q via glue.
+  * Rank-2: seq(k,l,k) = τ·seq(l,k) for |b_kl| = 1 (extended matrices: verified numerically for arbitrary B,C;
+    x-part: A2 identity with coefficients, to prove), commuting for b_kl = 0. Greenness along these paths: c-vectors
+    are c_k, c_l, c_k+c_l (positive).
+  * Newman (terminating + locally confluent ⇒ unique normal form) on states mod permutation; then π injective
+    (lift the green normal-form path from both states; sink C has distinct columns ⇒ perm = id); Γ finite (c-vectors
+    have bil(cartan Q) c c = 2, finite_of_posDefOn) ⇒ finitely many seeds ⇒ finitely many cluster variables.
+  * cf pattern: from principal via cf_specialise (cf var = function of principal var).
+- SeedAct.lean BUILT (Seed.perm, CSeed.perm, mutate_perm, exch_perm).
+- Spawned helpers (2026-12-07): FZFT2-R2 -> FiniteType/Rank2.lean (seed_square, seed_pentagon, cseed_square,
+  cseed_pentagon; journal fzft/helper-rank2.md); FZFT2-POT -> FiniteType/Potential.lean (exists_green_potential;
+  journal fzft/helper-potential.md). Me: Covering.lean (abstract Newman/covering), finiteness of Γ, assembly.
+- Covering.lean BUILT: CovHyp, exists_nf, nf_unique (Newman), nf_reach, follow, **sh_injective**.
+- POT helper DONE: Potential.lean exists_green_potential (axioms OK). Imports Gabriel.KrullSchmidt, Gabriel.Dynkin, ST.OnlyIf.
+- Finite2bCore.lean BUILT: Rank2Facts (bundled hypotheses), joint system JS/jmu/jact/JInv, jmumu, jsign, jinj,
+  conf_zero, conf_one, jconf, shadows_finite, **finite_clusterVar_core** (2b modulo Rank2Facts + potential).
+- Finite2b.lean WRITTEN (awaits Rank2.lean from helper): rank2Facts, finite_clusterVar_of_twoFinite,
+  finite_cf_of_finite_prin, *_iff_twoFinite, finite_clusterVar_of_dynkin, finiteType_classification, bgz_criterion(_cf).
+- Next while waiting: blueprint §4 update (route C' recorded, synchronicity route evaluation); then Thm 4 (counts).
+- Core restructured: finite_seeds_core (finitely many labelled seeds) ⇒ finite_clusterVar_core. Finite2b gets
+  finite_seeds_of_twoFinite, finite_seeds_iff_twoFinite; classification now includes (i) finitely many seeds.
+- Blueprint §4b written (route S rejected: needs F-positivity; route C' implemented).
+- Thm 4 (counts) analysis: #clusters = #reachable shadows up to perm (cluster ⇒ G ⇒ C ⇒ state) is within reach,
+  but counting for general A_n/D_n needs combinatorial models (triangulations / tagged arcs) or Catalan theory of
+  W (noncrossing partitions); #cluster variables needs "g-vector determines cluster variable" in finite type
+  (global: g-fan is a fan / categorification) — not available. Not attempted in this session.
+- Rank2 helper DONE (Rank2.lean 428 lines; hxkl/hxlk redundant, cseed_pentagon' without them).
+- **Finite2b.lean BUILT**; CheckAxioms extended and OK. Thm 2b complete: finite_seeds/clusterVar/cfClusterVar
+  _of_twoFinite, *_iff_twoFinite, finite_clusterVar_of_dynkin (FZ II 1.5), finiteType_classification (FZ II 1.4/1.8,
+  connected), finite_clusterVar_iff_exists_posDef (FZ II 1.4, Cartan counterpart form, any B), bgz_criterion(_cf).
+- Thm 4 not attempted (needs global inputs, est. 5–10k lines, separate task; plan in blueprint §5).

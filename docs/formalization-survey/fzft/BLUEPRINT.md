@@ -176,7 +176,7 @@ realization (ABHY / deformed mesh relations): a function `h` on g-vectors with t
 inequality gives the potential `Σ h(g_i) ht(c_i)` directly (I checked: it strictly decreases along green
 mutations).
 
-**Status: required (coordinator, 2026-12-07); to be done after Theorems 1, 2a, 3.**
+**Status: DONE by route C' (§4b).**
 
 ### 4a. Comparison with the synchronicity route (coordinator's suggestion, evaluated 2026-12-07)
 
@@ -216,13 +216,50 @@ remaining parts ((i), (a), CHL argument) are smaller (~1.2k) than route C's (~2.
 **Decision (provisional):** route C with ACYC, unless a short proof of positivity for acyclic Dynkin seeds
 turns up while Theorems 1–3 are being formalized; the decision will be revisited then and recorded here.
 
-## 5. Theorem 4 (counts)
+### 4b. Decision and implemented route C' (FZFT2, 2026-12-07)
 
-Requires (2b) plus: clusters ↔ vertices of `Γ` (clusters determine g-vectors, hence `C_t`), cluster
-variables ↔ g-vectors ↔ `Φ_{≥−1}`; then for `A_n`, `D_n` a general count (bijection with triangulations /
-centrally symmetric dissections, or YGA's recurrence) and for `E₆,E₇,E₈` a kernel enumeration of `Γ`
-(833, 4160, 25080 vertices; feasibility of `decide` without `native_decide` at `E₈` is doubtful).
-Not planned before (2b).
+**Route S (synchronicity) rejected.** Its step (i) (finitely many `C`-matrices) is easy, but step (ii)
+"`C_{t₁} = C_{t₂}` ⇒ same seed" (CHL Thm, Nakanishi's synchronicity, Cao–Li's enough g-pairs) needs Laurent
+positivity of `F`-polynomials (GHKK, Lee–Schiffler; Kimura–Qin for acyclic): the identity
+`F_i(u) F'_i(u_j ∏_l F_l(u)^{b_lj}) = 1` forces `F_i = 1` only with sign information (lowest- and highest-term
+comparisons do not close without signs). Not in the library; a formalization would be a major project.
+
+**Route C' (implemented): route C with ACYC replaced by a torsion-free-class potential.**
+* Green potential (`Potential.lean`, `exists_green_potential`): for acyclic upper labelled `Q` with
+  positive definite Cartan form, `Φ(C) = #{β positive root : Hom(M_{-c_j}, M_β) = 0 for every negative
+  c-vector c_j}` (`M_γ` the indecomposable of dimension `γ`, Gabriel–BGP `root_and_unique_B`) strictly decreases
+  along green mutations. Proof along a path with the Speyer–Thomas noncrossing family `V` (classes = c-vectors):
+  under a green mutation at `k` every negative term `X_j` either stays, or (`j ∈ passSet`, so
+  `Hom(X_k, X_j) ≠ 0`) is replaced by `coker(X_k^h ↪ X_j)` (still negative) or `X_j` is a quotient of `X_k^h`
+  (the new term is positive); in both cases `Hom(X_j, M) = 0` follows from `Hom(X_k, M) = 0` and
+  `Hom(X'_j, M) = 0` (left exactness). `c_k` itself leaves the set (`Hom(X_neg, X_pos) = 0` before, `End X_k ≠ 0`
+  after). This is the torsion-theoretic proof of ACYC, here only ~300 lines on top of `ST/` and `Gabriel/`.
+* Rank-2 relations (`Rank2.lean`): `μ_kμ_l = μ_lμ_k` if `b_kl = 0`; `μ_kμ_lμ_k = (k l)·μ_lμ_k` if
+  `|b_kl| = 1`, for extended matrices `(B; C)` and for seeds with principal-coefficient clusters.
+* Covering argument (`Covering.lean`): Newman's lemma on joint states up to relabelling ⇒ unique green normal
+  form; lifting the normal-form path shows that reachable states are determined by their shadow `(B; C)`.
+* Assembly (`Finite2bCore.lean`, `Finite2b.lean`): joint states (principal seed at `B⁰`, relabelled seed of
+  `Q`) with `B⁰ ∼ Q`; finitely many shadows (`c`-vectors have `cGram = 2`, `finite_of_posDefOn`) ⇒ finitely
+  many reachable states ⇒ finitely many cluster variables. Coefficient-free: `cf_specialise`.
+* By-product: in finite type the `C`-matrix (with `B`) determines the seed (`CovHyp.sh_injective`), i.e. the
+  synchronicity statement of route S, for 2-finite quivers.
+
+## 5. Theorem 4 (counts) — status after 2b (FZFT2, 2026-12-07): NOT done
+
+What 2b gives: reachable seeds are determined by their shadow `(B_t; C_t)` (`CovHyp.sh_injective`), and an
+ordered cluster determines its `g`-vectors (`hasGVecAt_init_unique`), hence `G_t`, `C_t = (G_tᵀ)⁻¹`,
+`B_t = C_tᵀ B⁰ C_t` and the seed. So **#clusters = #{reachable `C`-matrices of an acyclic Dynkin `Q`, up to
+column permutation}** is within reach (~300 lines). Missing global inputs:
+* **#clusters = Catalan(W)** for `A_n`, `D_n` (general `n`): needs a model of the reachable `C`-matrices
+  (triangulations of an `(n+3)`-gon / tagged arcs of a punctured `n`-gon with a proof that flips = mutations), or
+  the Catalan combinatorics of `W` (Speyer–Thomas: `C`-matrices = noncrossing families; counting noncrossing
+  partitions of type `A`, `D`). `E₆,₇,₈`: a verified kernel BFS over `C`-matrices up to column permutation
+  (833 / 4160 / 25080 classes) — feasible in principle, needs a canonical form and a correctness proof.
+* **#cluster variables = |Φ⁺| + n**: needs "`g`-vectors determine cluster variables" in finite type (equivalently:
+  two pairs (seed, position) with the same `g`-vector are connected by mutations avoiding that position), which is
+  a global statement (the `g`-vector fan is a fan; or τ-tilting/categorification), plus a bijection of the
+  `g`-vector set with `Φ_{≥-1}` (Gabriel + `g = C_Q^{-1}·dim`). Not in the library.
+Estimate: 5–10k lines; a separate task.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -237,9 +274,10 @@ Not planned before (2b).
 | M5 | `Game.lean` | source game ⇒ acyclic, `H` keeps its graph, `v` a sink | 400 |
 | M6 | `Leaf.lean`, `Main.lean` | leaf classification; induction; **Theorem 1** | 1000 |
 | M7 | `RankTwo.lean` | **Theorem 2a** (both patterns) | 500 |
-| M8 | `BGZ*.lean` | **Theorem 3** | 1500 |
-| M9 | `Covering*.lean` | Theorem 2b steps 1–3, 5 | 2500 |
-| M10 | ? | ACYC | 5–15k |
-| M11 | `Counts*.lean` | Theorem 4 | large |
+| M8 | `BGZ*.lean` | **Theorem 3** (DONE) | 1100 |
+| M9 | `SeedAct`, `Rank2`, `Covering`, `Finite2bCore` | Theorem 2b steps 1–3, 5 (DONE) | 1500 |
+| M10 | `Potential.lean` | ACYC replaced by the torsion-free-class potential (DONE) | 300 |
+| M10b | `Finite2b.lean` | **Theorem 2b**, FZ II 1.4/1.5/1.8, BGZ finite type (DONE) | 200 |
+| M11 | `Counts*.lean` | Theorem 4 (NOT done, §5) | 5–10k |
 
 `CheckAxioms.lean` collects `#print axioms` for every headline theorem.
