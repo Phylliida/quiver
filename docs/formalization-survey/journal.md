@@ -97,3 +97,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 18:24 LAU2 DONE (FPoly 291, GVec 496; F in Z[y], recurrence, separation formula, g-vectors at initial seed unconditional). Reviewing.
 - 18:25 LAU2 committed 5a7fd108. BMR LAUNCHED = ac544c872ad245d0f (BMR/). Running: CKF, CKW, FPC, BBH2, BMR. Next free -> QP blueprint? or POLY/WEAK/NPH (queue order: FPCONJ after FPC, QP, FPA2, CKA after CK, POLY, WEAK, NPH, FNP, BN72, LOWB, SPEC, FIN, ...).
 - 18:26 CKW DONE: calderoKeller_wild + braidOrbit_theoremA_wild (CKWild/, 1257 lines); inLambda_refl_of_upper in CKWild/Refl.lean. Left: disconnected + assembly (CKA), BRAID for finite/affine/disconnected + Cor 1. Reviewing.
+- 18:26 CKW committed 4e17dc80 (CKA now reuses CKF agent after CKF; includes BRAID remainder). POLY LAUNCHED = a942785361ca8ed80 (PolyArea/). Running: CKF, FPC, BBH2, BMR, POLY.
+- 18:36 BMR msg: blueprint done (BMR Cor 5.3 of CMH version; route = relative ST descent restricted to I: size_I decreases, end state no Hom-pairs in I ⇒ t'.B|_I upper labelled; restriction commutes with mutation at I; ~750 lines; no Wide/Dyer/Hurwitz needed). Snapshot committed.
