@@ -8,6 +8,14 @@
 This is the wild half of Caldero–Keller, *From triangulated categories to cluster algebras II*,
 Ann. Sci. ENS 39 (2006), Thm 4. The positive semidefinite (Dynkin/affine) half is agent CKF's task.
 
+> **Status (2026-12-07): formalized.** `QuiverMutation.CKWild.calderoKeller_wild`
+> (`lean/QuiverMutation/CKWild/Main.lean`) and the by-product
+> `QuiverMutation.CKWild.braidOrbit_theoremA_wild` (§6, `CKWild/TheoremA.lean`). Both depend only on
+> `propext`, `Classical.choice`, `Quot.sound` (`CKWild/CheckAxioms.lean`). 1257 new lines in
+> `CKWild/` (`Refl`, `Core`, `Main`, `BraidOrbit`, `SliceTransport`, `TheoremA`, `CheckAxioms`).
+> The Lean proof of the main theorem follows §4 step by step. §6 uses the variant "slice to slice"
+> (§6.1), which needs no slope references and proves that `Q'` is connected instead of assuming it.
+
 **Verdict.** The proof below needs **no new mathematics beyond results that are already formalized in
 the library**. The point that the 2026-11-14 assessment ("research level: acyclic seeds are slices")
 missed: one should not try to prove anything about the `c`-vectors of the acyclic seed itself. Their
@@ -260,20 +268,50 @@ zero axioms since 2026-11-20), or (ii) one of Lemmas 1–3 and the elementary ma
 Steps 0, 2, 3, 7, 9, proved above in full. The only facts used about `Q'` are: skew, acyclic,
 mutation equivalent to `Q` (hence connected and wild).
 
-## 6. Corollary: braid-orbit Theorem A for connected wild quivers
+## 6. Corollary: braid-orbit Theorem A for connected wild quivers (formalized)
 
-Steps 3–9 use the `c`-vectors only through (T). Hence:
+Steps 5–9 use the `c`-vectors only through the transport data (T). Hence:
 
-> **Corollary (Theorem A, wild connected case).** Let `Q, Q'` be connected acyclic quivers, `Q` wild.
-> If `U_{Q'} ∈ B_n^± · U_Q` then `Q'` is reflection equivalent to `Q`.
+> **Theorem A, wild case** (`braidOrbit_theoremA_wild`). Let `Q, Q'` be upper labelled acyclic
+> quivers, `Q` connected with `cartan Q` not positive semidefinite. If `U_{Q'} ∈ B_n^± · U_Q`, then
+> `Q'` is reflection equivalent to `Q`. (No assumption on `Q'` beyond acyclicity.)
 
-*Proof.* A braid word and signs give a basis `(v_a) = (±hurwitz…(e))` with Gram matrix `U_{Q'}`
-(`braidRun`/`gramSeq`, `BraidCompanion.lean`); its vectors are real roots, the reflections generate `W`
-(Hurwitz moves conjugate generators), and it is unimodular: this is (T) for `R := Q'` up to relabelling.
-`Q'` is connected and wild (equal Coxeter polynomial), so after source steps to a slope reference (which
-act on (T) by the rotation lemma, or simply: re-derive (T) for the slope reference from the class),
-Steps 3–9 apply. ∎ (Not part of the deliverable; it would answer §3.3 of the survey for wild `Q`. The
-case of disconnected `Q'` needs an extra argument such as `cand_connected`.)
+The orbit is formalized as `InBraidOrbit (companion Q) (companion Q')`: Gram matrices
+`(χ(v_a, v_b))` of sequences reached from the standard basis by `σ_i` (`braidSig`), `σ_i⁻¹`
+(`braidSigInv`, new) and `ρ_a` (`braidRho`) — the group orbit of Fomin–Neville's action.
+
+*Proof.*
+1. **Orbit ⇒ (T)** (`isTransport_of_braidOrbit`). Every move replaces a vector by `±` itself or by
+   `s_v(x)` with `v, x` in the sequence, so all vectors stay real roots; and the reflections of the
+   new sequence generate those of the old one (`s_x = s_v s_{s_v x} s_v`), so they generate `W`. The
+   Gram matrix is `U_{Q'}` by hypothesis.
+2. **`Q'` is connected** (`isConnected_of_transport`). Suppose `Q'` splits as `P ⊔ P^c` with no
+   arrows across. Then `U_{Q'}` is block diagonal. Put `Y = L⁻¹y⁻` (real), so
+   `χ'(z, Y) = −ρ χ'(Y, z)` for all `z` (from `χ₀(x, y⁻) = −ρ χ₀(y⁻, x)`, `chiR_mulVec_coxeter`).
+   The block projection `Y_P` satisfies the same identity (cross terms vanish), so `χ₀(L Y_P, ·)`
+   is a left `ρ`-eigenvector of `Φ`, hence `c·ℓ⁺` (`left_eig_eq_smul_ellP`), hence `L Y_P = c y⁻`
+   (`eq_zero_of_chiR_forall`), i.e. `Y_P = cY`. As `Y ≠ 0`, `c ∈ {0,1}`: `Y` is supported in one
+   block. For `z` in the other block, `ℓ⁺(L e_z) = χ'(Y, e_z) = 0`, i.e. `p(L e_z) = 0`, although
+   `L e_z` is a real root (`axisFacts`: `p, q ≠ 0` on real roots). Contradiction.
+3. `Q'` is wild (equal Coxeter polynomials, `coxPoly_eq_of_gram`).
+4. **Slice to slice** (`slice_to_slice`), replacing the slope reference of Step 2: in the frame of
+   `Q'`, Theorem M at a generic `u'` (`exists_generic_pos`, `axis_chamber`) gives a slice frame
+   `w' ∈ W(Q')`, a section `k'` of `Q'` and the slice Gram matrix `G'` with quiver
+   `R = relabel σ' (secQ Q' k')` (`sliceChamber`), and `φ^{Q'}_{u'}(w' e_a) > 0`. Then
+   `L w' e_{σ' a}` is transport data for `companion R` (`isTransport_frame`: `L w' L⁻¹ ∈ W(Q)` by
+   `transport_isW`, and conjugation by an element of the generated group permutes generating
+   reflections). With `κ₊, κ₋` from Lemma 2 (applied to `X := Q'`, sign normalized by `L ↦ −L`),
+   `ψ := φ^{Q'}_{u'} ∘ W = κ₊ φ_u ∘ (L W)` with `u = −u'κ₋/κ₊ > 0`, and `ψ(e_a) > 0`. So
+   `transport_secQ` (Steps 5–7) gives `R = relabel τ (secQ Q k)`.
+5. `Q ~ secQ Q k ≅ R ≅ secQ Q' k' ~ Q'` by Lemma 3 twice. ∎
+
+**Remark.** The same step 4 gives a second proof of the main theorem without slope references:
+transport data for `Q₁` (Step 1) and `slice_to_slice`. The Lean proof of `calderoKeller_wild`
+follows §4 as written.
+
+**What remains of the survey's item BRAID (§3.3).** Theorem A for `Q` of finite or affine type, and
+for disconnected `Q`; and Corollary 1 of the note (which also needs Fomin–Neville's uniqueness of
+totally proper COQs and the braid invariance of proper mutations). Not attempted here.
 
 ## 7. Milestones (all in `lean/QuiverMutation/CKWild/`)
 
@@ -288,7 +326,8 @@ case of disconnected `Q'` needs an extra argument such as `cand_connected`.)
 | M7 | Step 0 + 9: final theorem `calderoKeller_wild` (statement of §0), PSD invariance under relabelling | `isWild_of_not_psd`, `slopeRef_within`, `isConnected_of_mutateSeq_eq` | 100–150 |
 | M8 | `CheckAxioms.lean` | | 10 |
 
-Headline theorem (planned):
+All milestones M1–M8 are done (actual sizes: `Refl` 198, `Core` 228, `Main` 120 lines; the §6
+by-product adds `BraidOrbit` 200, `SliceTransport` 353, `TheoremA` 146). Headline theorem:
 
 ```lean
 theorem calderoKeller_wild {n : ℕ} {Q Q' : Mat n} (hskew : IsSkew Q) (hQa : IsAcyclic Q)
