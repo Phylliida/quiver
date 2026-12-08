@@ -1,0 +1,21 @@
+# Errata in Beineke–Brüstle–Hille, *Cluster-cyclic quivers with three vertices and the Markov equation* (Algebr. Represent. Theory 14 (2011); arXiv math/0612213)
+
+Found while formalizing the paper (formalization survey, agents BBH/BBH2, 2026-12-07). Each item is
+**proved in Lean** (standard axioms only) in `lean/QuiverMutation/BBH/`. The main classification results
+(Thms 1.1, 1.2, Cor 1.3, Lemmas 2.1–5.2, Thm 4.2 a)–c), Thm 5.1 b)) are correct and formalized.
+
+| # | claim in the paper | status | counterexample | Lean |
+|---|---|---|---|---|
+| 1 | Introduction: m₊(x, m₋(x, y)) = y | false | (x, y) = (10, 3): m₊(10, m₋(10, 3)) ≥ 10 (it is m₋ that returns 3) | `bbh_erratum` |
+| 2 | Thm 4.2 d), 3rd sentence: all orbits in a non-compact connected component have a sequence of elements converging to infinity | false | (3, 0, 0) ∈ V(9): smooth (gradient (6,0,0)), orbit = the 6 points (±3,0,0) up to permutation, component not compact | `bbh_thm_4_2d_false` |
+| 3 | Thm 4.2 e): all finite orbits lie in the compact components or the singular part | false | same point (3, 0, 0) ∈ V(9); the paper's own Cor 1.3(1) lists the finite orbits (x, 0, 0) | `bbh_thm_4_2e_false` |
+| 4 | Thm 5.1 a): every real cluster-cyclic triple has a *unique* point of F in the closure of its orbit | uniqueness false | t₀ = (2cosh 1, 2cosh(√2−1), 2cosh √2), C = 4: both (2,2,2) and (2cosh 1, 2cosh 1, 2) ∈ F lie in the orbit closure | `bbh_thm_5_1a_false`, `two_F_points_in_closure` |
+
+Corrected version of Thm 5.1 a) (`bbh_thm_5_1a`): existence holds for every real cluster-cyclic triple; if
+C < 4 or the triple is integral, the point lies in the orbit and is the unique point of F in the closure.
+
+Readings chosen where the paper is vague (see `docs/formalization-survey/agents/BBH.md`): "smooth manifold" =
+every point regular with a chart; "cone singularity" = nondegenerate indefinite quadratic part; Lemma 4.1 c)
+quadrant claim proved for z > 2 (for z < −2 the components lie in the mixed quadrants); Thm 1.2 (5) read with
+the §5 domain F (z′ ≥ 2) — the literal statement fails on cluster-acyclic triples, e.g. the orbit of (5,5,25)
+contains (0,−5,−5) and (5,−5,−25).
