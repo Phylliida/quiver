@@ -81,3 +81,17 @@ Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
 - Adjunction.lean BUILT: adjR/adjL, adjEquiv (Hom(F⁻W,V) ≃ₗ Hom(W,F⁺V)), spsm_natural, adjR_natural_left/right,
   Sp_simple_isZero, Sm_simple_isZero. CheckAxioms: 18 headline thms, all standard axioms. PARTS 1–2 DONE.
 - NOW: part 3 Kac blueprint (docs/formalization-survey/gab/KAC-BLUEPRINT.md), then message coordinator.
+- KAC-BLUEPRINT.md written; coordinator reply (2026-12-07): snapshot committed 2d7e4669. Kac staged:
+  K1 (orientation independence of #isoclasses over F_q) → K0 (Δ⁺ = W·{e_i} ⊔ W·K basics) → (3) reflection
+  stability of indec dims → then (a)+(b) in full over alg. closed fields, building Krull–Schmidt, absolutely
+  indecomposables + Galois descent, Lefschetz transfer, and a counting substitute for K6. Part (c) = KACPAR,
+  do NOT start. After each milestone send a one-paragraph status to main; keep journal current for a successor.
+- K1 design: RepSp F B0 α := (p : Arrow B0) → Matrix (Fin (α p.2.1)) (Fin (α p.1)) F; GLα := Π i, GL (Fin (α i)) F;
+  action g•M = g_j M g_i⁻¹; Burnside (MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group);
+  |Fix g| = Π_p q^{dim C(g_i,g_j)}, C(A,B) = {M | B M = M A}; symmetry dim C(A,B) = dim C(B,A) via
+  lmat A B (Kronecker matrix on Fin b × Fin a), (lmat A B)ᵀ = lmat Aᵀ Bᵀ, Matrix.rank_transpose, transpose
+  bijection C(B,A) ≅ C(Aᵀ,Bᵀ). File: Gabriel/KacCount.lean.
+- K1 DONE: KacCount.lean BUILT: interSp, lmat, finrank_interSp_comm (dim C(A,B)=dim C(B,A)), RepSp/GLα/repAction,
+  fixedEquiv, natCard_fixedBy, fixExp_eq, kac_orbits_orientation (Nat.card of GL_α-orbits on Rep_α equal for
+  quivers with same ucount, any finite field). Standard axioms.
+- NEXT: K0 root system. Plan file: Gabriel/Roots.lean? (name KacRoots.lean). Message main after K1 (done next).
