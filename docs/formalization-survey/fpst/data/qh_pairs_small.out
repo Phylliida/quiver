@@ -1,0 +1,9 @@
+('QH', 3, 3) Lissajous(3,3;c=0) ~ Wiring(3,3;c=0) found [2, 3]
+('QH', 4, 3) Lissajous(4,3;c=0) ~ fig:divides-quasihom#13 found [3, 4, 5, 2]
+('QH', 4, 4) Lissajous(4,4;c=0) ~ Lissajous(4,4;c=1) found [2, 6, 5]
+('QH', 4, 4) Lissajous(4,4;c=0) ~ Wiring(4,4;c=0) NOT FOUND 
+('QH', 4, 4) Lissajous(4,4;c=0) ~ fig:4-lines#2 found [0, 1, 7, 2, 8]
+('QH', 5, 3) Lissajous(5,3;c=0) ~ fig:divides-quasihom#14 found [0, 6, 7, 5, 1]
+('QH', 5, 3) Lissajous(5,3;c=0) ~ fig:divides-quasihom#16 NOT FOUND 
+('QH', 6, 3) Lissajous(6,3;c=0) ~ Wiring(6,3;c=0) found [0, 7, 8, 3, 9, 0]
+EXIT 0

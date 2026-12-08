@@ -129,3 +129,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 21:06 FNP committed fe22bdb9 (CONGMA research item queued; writeup caveat in BBH-ERRATA.md). GAB LAUNCHED = a6fbcda4323961c0e (Gabriel/). Running: FPC, QP, FZFT, COQ, GAB.
 - 21:10 QP FAILED (context too long) after Prop 4.10(2). Plan: build check + snapshot commit, fresh agent QP2 resumes from journal agents/QP.md.
 - 21:10 QP snapshot builds (27 std-axiom lines); committing; launching QP2.
+- 21:10 QP snapshot 2 committed 506597e2. QP2 LAUNCHED = a5065ec7736b6be08 (resume from journal; context-economy instructions). Running: FPC, FZFT, COQ, GAB, QP2.
+- 21:25 FPC DONE: fpst_main_simple (ADE, all n, both directions, no FZ classification), cartan_det_eq_of_mutEquiv, D_n sliding sequences, E instances, QH instances (3,3),(4,3),(4,4),(5,3),(6,3),(a,2); FPST fig typo (fpst14.tex l.2756); decider: x4+y4, x6+y3 not MA; graded-walk checks of Thm A. Gaps -> FPCONJ (QH pairs (5,5),(6,4),(6,6),(8,4),(9,3),(10,4),(12,3) unconnected; mirror-symmetry argument only in note; divide->quiver identification only Python). Reviewing.

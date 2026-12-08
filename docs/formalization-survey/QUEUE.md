@@ -16,11 +16,11 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | ID | item | notes |
 |---|---|---|
 | FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | DONE (FPST/: ~1,330 lines, 26 theorems; EULER-NOTE.md) |
-| FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | RUNNING (launched after BBH) |
+| FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | DONE (FPSTData/: ~1,390 lines; fpst_main_simple = FPST conj for ADE; QH instances; 264-quiver catalogue; DATA.md, DECIDABILITY-NOTE.md) |
 | BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | DONE (BBH/ now 5,487 lines; 4 paper errata proved, see BBH-ERRATA.md; HH¹ identification not expressible in Mathlib) |
 | LAU2 | FZ IV Prop 3.6 second half: F-polynomials F_{ℓ;t} ∈ ℤ[y] (define F-polynomials in ClusterAlg setting) | DONE (FPoly/GVec, 787 lines: F ∈ ℤ[y], Prop 5.1/5.2, separation formula, g-vectors at initial seed unconditional) |
-| FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | research; after FPC reports structure |
-| QP | RUNNING — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
+| FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | RUNNING |
+| QP | RUNNING as QP2 (a5065ec7736b6be08; QP died of context overflow after splitting existence + Prop 4.10) — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | DONE (CK/: 2,039 lines; calderoKeller ∀ n, cor_class', GI lower bound, canonical companions, braid orbit complete invariant) |
@@ -43,7 +43,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | RUNNING (afee6976a26ada6d8) |
 | COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | RUNNING (adf5d5adda12e6f39) |
-| GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | RUNNING |
+| GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | RUNNING (a6fbcda4323961c0e) |
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |

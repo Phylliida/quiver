@@ -1,0 +1,265 @@
+[
+{
+"sing": [
+"QH",
+3,
+3
+],
+"base": "Lissajous(3,3;c=0)",
+"other": "Wiring(3,3;c=0)",
+"members": [
+"Wiring(3,3;c=0)",
+"Wiring(3,3;c=1)",
+"fig:divides-quasihom#8"
+],
+"found": true,
+"ks": [
+2,
+3
+],
+"perm": [
+1,
+2,
+3,
+0
+],
+"eps": -1
+},
+{
+"sing": [
+"QH",
+4,
+3
+],
+"base": "Lissajous(4,3;c=0)",
+"other": "fig:divides-quasihom#13",
+"members": [
+"fig:divides-quasihom#13"
+],
+"found": true,
+"ks": [
+3,
+4,
+5,
+2
+],
+"perm": [
+3,
+4,
+1,
+0,
+2,
+5
+],
+"eps": 1
+},
+{
+"sing": [
+"QH",
+4,
+4
+],
+"base": "Lissajous(4,4;c=0)",
+"other": "Lissajous(4,4;c=1)",
+"members": [
+"Lissajous(4,4;c=1)",
+"fig:4-lines#3",
+"fig:divides-quasihom#25",
+"fig:4-lines-quivers#3"
+],
+"found": true,
+"ks": [
+2,
+6,
+5
+],
+"perm": [
+4,
+6,
+8,
+5,
+7,
+0,
+3,
+1,
+2
+],
+"eps": 1
+},
+{
+"sing": [
+"QH",
+4,
+4
+],
+"base": "Lissajous(4,4;c=0)",
+"other": "Wiring(4,4;c=0)",
+"members": [
+"Wiring(4,4;c=0)",
+"Wiring(4,4;c=1)",
+"fig:4-lines#0",
+"fig:divides-quasihom#18",
+"fig:4-lines-quivers#0",
+"fig:divides-wiring#0"
+],
+"found": true,
+"ks": [
+0,
+1,
+7,
+2,
+5,
+8,
+6,
+2
+],
+"perm": [
+0,
+4,
+2,
+5,
+1,
+7,
+6,
+3,
+8
+],
+"eps": -1
+},
+{
+"sing": [
+"QH",
+4,
+4
+],
+"base": "Lissajous(4,4;c=0)",
+"other": "fig:4-lines#2",
+"members": [
+"fig:4-lines#2",
+"fig:x^4-y^4=0#1",
+"fig:divides-quasihom#23",
+"fig:4-lines-quivers#2"
+],
+"found": true,
+"ks": [
+0,
+1,
+7,
+2,
+8
+],
+"perm": [
+0,
+3,
+8,
+4,
+1,
+7,
+5,
+2,
+6
+],
+"eps": 1
+},
+{
+"sing": [
+"QH",
+5,
+3
+],
+"base": "Lissajous(5,3;c=0)",
+"other": "fig:divides-quasihom#14",
+"members": [
+"fig:divides-quasihom#14"
+],
+"found": true,
+"ks": [
+0,
+6,
+7,
+5,
+1
+],
+"perm": [
+7,
+1,
+6,
+4,
+3,
+5,
+2,
+0
+],
+"eps": -1
+},
+{
+"sing": [
+"QH",
+5,
+3
+],
+"base": "Lissajous(5,3;c=0)",
+"other": "fig:divides-quasihom#16",
+"members": [
+"fig:divides-quasihom#16"
+],
+"found": true,
+"ks": [
+4,
+5,
+6,
+2,
+7,
+3,
+6
+],
+"perm": [
+4,
+7,
+2,
+5,
+0,
+3,
+1,
+6
+],
+"eps": 1
+},
+{
+"sing": [
+"QH",
+6,
+3
+],
+"base": "Lissajous(6,3;c=0)",
+"other": "Wiring(6,3;c=0)",
+"members": [
+"Wiring(6,3;c=0)",
+"Wiring(6,3;c=1)",
+"fig:divides-quasihom#17",
+"fig:divides-wiring#1"
+],
+"found": true,
+"ks": [
+0,
+7,
+8,
+3,
+9,
+0
+],
+"perm": [
+3,
+8,
+5,
+6,
+2,
+0,
+7,
+9,
+1,
+4
+],
+"eps": 1
+}
+]

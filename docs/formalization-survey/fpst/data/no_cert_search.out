@@ -1,0 +1,59 @@
+Lissajous(4,4;c=0)                            n=9   decider=NO       cert=none found
+Lissajous(4,4;c=1)                            n=9   decider=NO       cert=none found
+Wiring(4,4;c=0)                               n=9   decider=NO       cert=none found
+Lissajous(5,4;c=0)                            n=12  decider=TIMEOUT  cert=none found
+Lissajous(5,5;c=0)                            n=16  decider=TIMEOUT  cert=none found
+Wiring(5,5;c=0)                               n=16  decider=TIMEOUT  cert=none found
+Lissajous(6,3;c=0)                            n=10  decider=NO       cert=none found
+Wiring(6,3;c=0)                               n=10  decider=NO       cert=none found
+Lissajous(6,4;c=0)                            n=15  decider=TIMEOUT  cert=none found
+Lissajous(6,4;c=1)                            n=15  decider=TIMEOUT  cert=none found
+Lissajous(6,5;c=0)                            n=20  decider=TIMEOUT  cert=none found
+Lissajous(6,6;c=0)                            n=25  decider=TIMEOUT  cert=none found
+Lissajous(6,6;c=1)                            n=25  decider=TIMEOUT  cert=none found
+Wiring(6,6;c=0)                               n=25  decider=TIMEOUT  cert=none found
+Lissajous(7,3;c=0)                            n=12  decider=TIMEOUT  cert=none found
+Lissajous(7,4;c=0)                            n=18  decider=TIMEOUT  cert=none found
+Lissajous(7,5;c=0)                            n=24  decider=TIMEOUT  cert=none found
+Lissajous(7,6;c=0)                            n=30  decider=TIMEOUT  cert=none found
+Lissajous(8,3;c=0)                            n=14  decider=TIMEOUT  cert=none found
+Lissajous(8,4;c=0)                            n=21  decider=TIMEOUT  cert=none found
+Lissajous(8,4;c=1)                            n=21  decider=TIMEOUT  cert=none found
+Wiring(8,4;c=0)                               n=21  decider=TIMEOUT  cert=none found
+Lissajous(8,5;c=0)                            n=28  decider=TIMEOUT  cert=none found
+Lissajous(9,3;c=0)                            n=16  decider=TIMEOUT  cert=none found
+Wiring(9,3;c=0)                               n=16  decider=TIMEOUT  cert=none found
+Lissajous(9,4;c=0)                            n=24  decider=TIMEOUT  cert=none found
+Lissajous(10,3;c=0)                           n=18  decider=TIMEOUT  cert=none found
+Lissajous(10,4;c=0)                           n=27  decider=TIMEOUT  cert=none found
+Lissajous(10,4;c=1)                           n=27  decider=TIMEOUT  cert=none found
+Lissajous(11,3;c=0)                           n=20  decider=TIMEOUT  cert=none found
+Lissajous(11,4;c=0)                           n=30  decider=TIMEOUT  cert=none found
+Lissajous(12,3;c=0)                           n=22  decider=TIMEOUT  cert=none found
+Wiring(12,3;c=0)                              n=22  decider=TIMEOUT  cert=none found
+fig:4-lines#2                                 n=9   decider=NO       cert=none found
+fig:divides-quasihom#24                       n=15  decider=TIMEOUT  cert=none found
+fig:divides-non-quasihom#0                    n=16  decider=TIMEOUT  cert=none found
+fig:divides-two-transversal cusps#0           n=11  decider=TIMEOUT  cert=none found
+fig:divides-two-transversal cusps#1           n=11  decider=TIMEOUT  cert=none found
+fig:non-partitions#1                          n=21  decider=TIMEOUT  cert=none found
+fig:transforming-into-scannable#2             n=15  decider=TIMEOUT  cert=none found
+fig:transforming-into-scannable#4             n=15  decider=TIMEOUT  cert=none found
+fig:transforming-into-scannable#8             n=15  decider=TIMEOUT  cert=none found
+fig:transforming-into-scannable#10            n=15  decider=TIMEOUT  cert=none found
+fence T(3,6)                                  n=10  decider=NO       cert=none found
+fence T(3,7)                                  n=12  decider=TIMEOUT  cert=none found
+fence T(3,8)                                  n=14  decider=TIMEOUT  cert=none found
+fence T(4,4)                                  n=9   decider=NO       cert=none found
+fence T(4,5)                                  n=12  decider=TIMEOUT  cert=none found
+fence T(4,6)                                  n=15  decider=TIMEOUT  cert=none found
+fence T(4,7)                                  n=18  decider=TIMEOUT  cert=none found
+fence T(4,8)                                  n=21  decider=TIMEOUT  cert=none found
+fence T(5,5)                                  n=16  decider=TIMEOUT  cert=none found
+fence T(5,6)                                  n=20  decider=TIMEOUT  cert=none found
+fence T(5,7)                                  n=24  decider=TIMEOUT  cert=none found
+fence T(5,8)                                  n=28  decider=TIMEOUT  cert=none found
+fence T(6,6)                                  n=25  decider=TIMEOUT  cert=none found
+fence T(6,7)                                  n=30  decider=TIMEOUT  cert=none found
+fence Z11 (Casals Ex. 7.3/7.4)                n=11  decider=TIMEOUT  cert=none found
+fence Z12 (Casals Ex. 7.3/7.4)                n=12  decider=TIMEOUT  cert=none found

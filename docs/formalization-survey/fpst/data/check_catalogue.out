@@ -1,0 +1,17 @@
+entries: 264  with singularity: 260  failing: 0
+divides failing FPST Prop 4.8 internal check: []
+  {'figure': 'fig:E6-morsifications', 'picture': 0, 'identical_up_to_reversal': True, 'arrows_differing': 0, 'markers_match_colours': True}
+  {'figure': 'fig:E6-morsifications', 'picture': 1, 'identical_up_to_reversal': True, 'arrows_differing': 0, 'markers_match_colours': True}
+  {'figure': 'fig:4-lines-quivers', 'picture': 0, 'identical_up_to_reversal': True, 'arrows_differing': 0, 'markers_match_colours': True}
+  {'figure': 'fig:4-lines-quivers', 'picture': 1, 'identical_up_to_reversal': True, 'arrows_differing': 0, 'markers_match_colours': True}
+  {'figure': 'fig:4-lines-quivers', 'picture': 2, 'identical_up_to_reversal': False, 'arrows_differing': 1, 'markers_match_colours': True}
+  {'figure': 'fig:4-lines-quivers', 'picture': 3, 'identical_up_to_reversal': True, 'arrows_differing': 0, 'markers_match_colours': True}
+  {'figure': 'fig:link-equivalent=>mutation-equivalent', 'picture': 2, 'of_divide': 0, 'isomorphic_up_to_reversal': True}
+  {'figure': 'fig:link-equivalent=>mutation-equivalent', 'picture': 3, 'of_divide': 1, 'isomorphic_up_to_reversal': True}
+  {'figure': 'fig:counterexample-balke-kaenders', 'claim': 'Q(D1) isomorphic to Q(D2)', 'holds': True}
+  {'figure': 'fig:A3-ACGZ', 'picture': 0, 'AG_identical': True, 'colours_match': True}
+  {'figure': 'fig:A3-ACGZ', 'picture': 1, 'AG_identical': True, 'colours_match': True}
+  {'figure': 'fig:E6-ACGZ', 'picture': 0, 'AG_identical': True, 'colours_match': True}
+  {'figure': 'fig:E6-ACGZ', 'picture': 1, 'AG_identical': True, 'colours_match': True}
+  {'figure': 'fig:AG-multiple-edges', 'claim': 'drawn AG = AG of fig:non-partitions(a) (coloured multigraph)', 'holds': True}
+  {'figure': 'Casals Fig. 1 (Lissajous (5,4))', 'identical_up_to_reversal': True}
