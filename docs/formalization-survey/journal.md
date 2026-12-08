@@ -193,3 +193,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 14:55 KAC DONE: kac_theorem (every algebraically closed K: (a) indec ⇔ positive root, (b) real ⇒ unique, imaginary ⇒ infinitely many), kac_theorem_rep; S4 via ACF_isComplete + Lefschetz; Kac/ 18 files 5933 lines, 25 thms. Reviewing.
 - 2026-12-08 14:56 KAC committed 433ed2f6 (KACU queued). BRAID marked done. Launching SURF.
 - 2026-12-08 14:56 SURF LAUNCHED = a476950a273758c0d (Surfaces/; FST flips=mutations, flip-connectivity, mutation-finiteness; blueprint FST classification + FN 16.10). Running: SC, FZCOUNT, COQ3, MIRA2S, SURF.
+- 2026-12-08 14:58 SC FAILED (context too long). Checking SignCoh build, snapshot, launch SC2.
+- 2026-12-08 14:59 SC state: all SignCoh modules build except MIFin.lean (10 errors, WIP, not committed). Snapshot committed; launching SC2.
