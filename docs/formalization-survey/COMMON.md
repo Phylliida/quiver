@@ -44,9 +44,10 @@ The survey that defines all tasks is `docs/formalization-survey/REPORT.md`; the 
 7. **Journal.** Keep `docs/formalization-survey/agents/<ID>.md` with sections *Goal*, *Current state*, *Plan*,
    *Log*. Update it **before** each significant step (the conversation can be auto-compacted; the journal is
    your memory). Write ideas down as soon as they form.
-8. **Think in moderate steps.** Avoid very long uninterrupted deliberation in a single response (there is a hard
+8. **Context economy.** Two agents died of context overflow. Read Lean files selectively (`command grep -n "^theorem\|^lemma\|^def"`, then only the declarations you need), keep build output filtered (`| command grep -i error | head`), and keep the journal current so a successor can resume.
+9. **Think in moderate steps.** Avoid very long uninterrupted deliberation in a single response (there is a hard
    output limit per response); alternate thinking with writing/building/checking.
-9. **Reuse before defining.** Search the library first. Core definitions: `Basic.lean` (`Mat`, `Vec`, `IsSkew`,
+10. **Reuse before defining.** Search the library first. Core definitions: `Basic.lean` (`Mat`, `Vec`, `IsSkew`,
    `pos`, `mutate`, `mutateSeq`, `relabel`, `UpperLabelled`, `IsAcyclic`, `MutationAcyclic`), `ReflClass.lean`
    (`IsSinkOrSource`, `ReflStep`, `ReflEquiv`, `MutEquiv`, `CalderoKeller`), `Tang/GMat.lean` (general index type:
    `gmutate`, `GMutEquiv`, `Fmat`, `gmutate_eq_FT_mul_mul`, `Fmat_mul_self`, kernel transport), `ConnMut.lean`,
@@ -54,9 +55,9 @@ The survey that defines all tasks is `docs/formalization-survey/REPORT.md`; the 
    sequences, Hurwitz transitivity, Speyer–Thomas), `Unit*.lean` (Seven's quasi-Cartan companions),
    `GenSection.lean` (sections of ℤQ), `ClusterAlg.lean` (concrete cluster algebra with principal coefficients).
    Use `command grep -rn` over `lean/QuiverMutation`.
-10. **Messaging**: talk only to the coordinator, via `SendMessage` to `main`. Never use channel/broadcast tools
+11. **Messaging**: talk only to the coordinator, via `SendMessage` to `main`. Never use channel/broadcast tools
     (e.g. `message_channel`).
-11. **Docs you may not edit**: the wiki, `RESULTS.md`, `PROGRESS.md`, `AXIOMS.md` (the coordinator updates them from
+12. **Docs you may not edit**: the wiki, `RESULTS.md`, `PROGRESS.md`, `AXIOMS.md` (the coordinator updates them from
     your report).
 
 ## Final report (your last message)
