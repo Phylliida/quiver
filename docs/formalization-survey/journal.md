@@ -204,3 +204,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 15:45 SC2 committed fdd0a53c (AXIOMS.md note). SMALL1 LAUNCHED = a95082bfb6b10cd65 (KACU, QP3, BN72, LOWB in order). Running: FZCOUNT, COQ3, MIRA2S, SURF, SMALL1. Pending user: literature/novelty check offer for SC proof.
 - 2026-12-08 15:49 MIRA2S STOPPED (context save): ordinal half done (PAIndepStair/ 14 files 3200 lines: table parse by decide, Word cut law interface, greedy (Kapila 6.12), battle_terminates, battle_long (6.14), play_hardy (6.17-6.19, own norm), stair_battle_long). Remaining: machine half (cut law, ~3-4k), assembly (stage Primrec, stairSource), headlines. Reviewing; launching MIRA2S2.
 - 2026-12-08 15:49 USER approved literature check -> LITSC launching in the freed slot; MIRA2S2 queued for next slot.
+- 2026-12-08 15:50 LITSC LAUNCHED = a9ef1b9d1db028839 (read-only; report docs/formalization-survey/litsc/REPORT.md). Running: FZCOUNT, COQ3, SURF, SMALL1, LITSC. Next free: MIRA2S2.
+- 2026-12-08 15:55 SMALL1 item KACU done (KacU.kac_theorem_mat, kac_theorem_rep for K : Type u; URep universe-polymorphic). Snapshot commit.
