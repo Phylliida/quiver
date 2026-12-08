@@ -29,15 +29,22 @@ The sentence should be qualified accordingly.
 
 ## Fomin–Neville, *Cyclically ordered quivers* (arXiv 2406.03604, `COQ-9.tex`) — found by agent COQ (2026-12-07)
 
-`prop:n-cycle proper vertices` (Prop 5.6; source l.2263): the "resp." cases appear swapped in both halves. The
-stated second half says: if wind = 1−ℓ, every v_i with v_{i−1} → v_i → v_{i+1} is not proper. For an oriented 3-cycle
-in its own cyclic order this makes no vertex proper, contradicting FN's `eg:3-vert-always-proper` (every 3-vertex COQ
-is proper). Proposed correction (checked exhaustively for all n-cycle quivers, n = 3..6, under the Lean conventions;
-script `docs/formalization-survey/coq/scripts/prop56.py`): a vertex in the middle of a forward path
-v_{i−1} → v_i → v_{i+1} is proper in the wiggle class iff wind < r − 1; one in the middle of a backward path iff
-wind > 1 − ℓ. The commented-out line just below the proposition in the source states exactly this pairing. FN Prop
-11.14 (symmetric) is unaffected. The corrected version is not yet formalized (queued in COQ2). Caveat: confirm that the
-Lean/script conventions for wind, r, ℓ match FN's.
+`prop:n-cycle proper vertices` (Prop 5.6; source l.2263): the "resp." cases are swapped in both halves. Lean
+(`lean/QuiverMutation/COQ2/`, agent COQ2): the library's `wind`, `r`, `ℓ` match FN's definitions exactly
+(`wind_eq_desc`: wind = #descents − ℓ); under them all four printed clauses are refuted on the oriented 3-cycle
+(`fn_prop_5_6_as_printed_false`), and the corrected statement is proved (`fn_prop_5_6`):
+- wind < r−1 ⇒ every v_i with v_{i−1} → v_i is proper in the wiggle class;
+- wind > 1−ℓ ⇒ every v_i with v_{i−1} ← v_i is proper;
+- wind = r−1 ⇒ no v_i with v_{i−1} → v_i → v_{i+1} is proper;
+- wind = 1−ℓ ⇒ no v_i with v_{i−1} ← v_i ← v_{i+1} is proper.
+The commented-out line just below the proposition in the source states this pairing. (FN Ex 6.3 shows, for arrows
+a→b, b→c, that the order (a,b,c) is proper at all three vertices; the oriented 3-cycle in its own order is the
+counterexample to the printed version.) FN Prop 11.14 (symmetric) is unaffected.
+
+Numbering (agent COQ2, checked against `paper.pdf` labels): in the current source, Thm 2.16 is the LP construction and
+uniqueness of totally proper orderings is Thm 14.3; COQ's §8/§14/§19 numbers were off (8.6–8.12 → 8.5–8.11,
+14.10–14.12 → 14.8–14.10, Def 14.20 → 14.18, Def 19.18 → 19.16, 19.19 → 19.17, Conj 12.10 → 12.9); Neville's
+"Cor 7.x" are Cor 6.x and "Thm 4.5" is Thm 4.4.
 
 ## Fomin–Pylyavskyy–Shustin–Thurston, *Morsifications and mutations* (arXiv 1711.10598, `fpst14.tex`)
 
