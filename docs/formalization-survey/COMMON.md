@@ -55,9 +55,11 @@ The survey that defines all tasks is `docs/formalization-survey/REPORT.md`; the 
    sequences, Hurwitz transitivity, Speyer–Thomas), `Unit*.lean` (Seven's quasi-Cartan companions),
    `GenSection.lean` (sections of ℤQ), `ClusterAlg.lean` (concrete cluster algebra with principal coefficients).
    Use `command grep -rn` over `lean/QuiverMutation`.
-11. **Messaging**: talk only to the coordinator, via `SendMessage` to `main`. Never use channel/broadcast tools
+11. **No subagents.** Do not launch your own agents/subagents (the user caps concurrent agents; the coordinator
+    schedules all of them). If you need parallel help, ask the coordinator.
+12. **Messaging**: talk only to the coordinator, via `SendMessage` to `main`. Never use channel/broadcast tools
     (e.g. `message_channel`).
-12. **Docs you may not edit**: the wiki, `RESULTS.md`, `PROGRESS.md`, `AXIOMS.md` (the coordinator updates them from
+13. **Docs you may not edit**: the wiki, `RESULTS.md`, `PROGRESS.md`, `AXIOMS.md` (the coordinator updates them from
     your report).
 
 ## Final report (your last message)

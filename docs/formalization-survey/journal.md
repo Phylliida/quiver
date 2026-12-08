@@ -155,3 +155,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 22:57 USER: MIRA1 = own proof (cite); MIRA2 = use their proof skeleton, rewrite ourselves. Memory saved (unlicensed-sources-own-proofs). Queued MIRA1 next free slot, then MIRA2.
 - 22:58 GAB S1 done: Krull-Schmidt (Fitting.lean fitting, End local; KrullSchmidt exists_decomp; KSUniq ks_unique); 36 thms, Gabriel/ 5377 lines. Next S2 (I_α(q) orientation independent). Snapshot commit.
 - 22:59 GAB DONE for this stage (Gabriel/ 5377 lines, 36 thms; Kac K1, K0, (3), S1). Remaining Kac (a)+(b) S2-S6 (~8-10k) -> new item KAC (fresh agent from journal HANDOFF). Launching MIRA1 now (user-approved), KAC next.
+- 23:00 MIRA1 LAUNCHED = a3de3f88f39576348 (CollatzCycle/). Running: FPCONJ, FZFT2, COQ2, SC, MIRA1. Next free: KAC, then MIRA2.
+- 23:11 FZFT2 spawned its own helper (FZFT2-R2, Rank2.lean) and is waiting. Added COMMON rule 11 'No subagents'; told FZFT2 (let current helper finish).
