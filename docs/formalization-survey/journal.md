@@ -102,3 +102,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 18:42 BMR DONE (buanMarshReiten, BMR/ ~640 lines). Reviewing.
 - 18:43 BMR committed 913c46b3. QP LAUNCHED = ac21c019cb0e738e6 (QP/; DWZ I core + graded splitting + link to FPST.IsGradedMutL). Running: CKF, FPC, BBH2, POLY, QP.
 - 18:58 CKF DONE (CKFin/ 2546 lines: calderoKeller_psd, bgp, atilde_reflEquiv_iff, atilde_mutEquiv, same_graph, chi2 invariant). Reviewing; then CKA (fresh agent: CKF context 727k).
+- 18:59 CKF committed ff0cc6d0. CKA LAUNCHED = ae9d07c7fdaf2d738 (CK/: full CK, cor_class', GI MutEquiv, canonical companions L3, braid remainder + Cor 1). QP msg: blueprint done (~9000 lines, 7 milestones; CPA as coefficient functions + m-adic filtration, continuity principle; graded throughout; payoff to FPST.IsGradedMutL at M4; drops DWZ (4.2) from defn, recovered by canonical-representative lemma). Snapshot committed. Running: FPC, BBH2, POLY, QP, CKA.
