@@ -8,8 +8,11 @@ rewrite everything ourselves, cite. Phase 1: blueprint docs/formalization-survey
 with plan/size before Phase 2.
 
 ## Current state
-2026-12-08: Phase 1 DONE: BLUEPRINT.md written (docs/formalization-survey/mira2/). Plan+estimate sent to main.
-Next: Phase 2 file 1 Syntax.lean (PA half is needed by every option).
+2026-12-08: MILESTONE (1) PA HALF DONE (2,751 lines, files Syntax, Sound, E0, FGH, Ord, InfForm, InfDer, CutElim,
+Bound, Embed; CheckAxioms.lean). Headline `PAIndep.pi2_bound` (Embed.lean): Sigma1 φ → Derives (∀0 ∃1 φ) →
+∃ α K, ∀ n ≥ K, ∃ y ≤ F α n, φ.sat (update (update 0 0 n) 1 y). Axioms: propext, Classical.choice, Quot.sound.
+Next: milestone (2) generic theorem (Repr.lean: Σ₁ representability of Nat.Primrec / Computable; Family.lean:
+guarded wrapper via fixed_point₂ over Tang.tangQuiver; Main.lean).
 
 ## Plan
 1. Survey Mira-Cult repo structure (pa-independent-beepers, tmlib, pa-logic, l2-logic, buchholz-ordinals).
@@ -40,3 +43,46 @@ Next: Phase 2 file 1 Syntax.lean (PA half is needed by every option).
   Sigma1 bounding (Mira-Cult CutElim skeleton), semantic-only representability of Nat.Primrec (Mathlib Nat.beta).
   Main theorem quantifies over EVERY Sigma1 formula defining the certificate predicate + existence of one.
 - 2026-12-08 session restarted; BLUEPRINT.md written; messaging main.
+- 2026-12-08 coordinator APPROVED: Hardy first (source F), Stair26 later as separate milestone; generic interface must accept S unchanged; docs must say family = guarded wrapper, Computable not #eval-able; send status after (1) PA half, (2) generic theorem, (3) Hardy instance.
+- 2026-12-08 Syntax.lean (Tm/Fm, sat, subst, Substitutable, Derives) + Sound.lean (sat_subst, sat_congr,
+  Derives.sound, consistent) BUILD OK. Note: Tm.subst arg order is (t x s) so t.subst x s works.
+- Ordinal design (file 3): own type `inductive CNF | zero | term (e : CNF) (n : ℕ) (a : CNF)` = ω^e·(n+1)+a;
+  NF: tail lead exponent < e; lex order; MAX-norm N(term e n a) = max (n+1) (max (N e) (N a)) (as Mira-Cult:
+  keeps N(ω^μ·2) ≤ k for k≥2 so cut-elim stays inside norm k); fund seq standard: ω^{e+1}[k] = ω^e·(k+1),
+  ω^λ[k]=ω^{λ[k]}, ω^e·(n+2)[k] = ω^e·(n+1)+ω^e[k]; F_0 x = x+1, F_{α+1} x = F_α^{x+1} x, F_λ x = F_{λ[x]} x.
+  WF via strict-mono repr into Mathlib Ordinal. Key lemma: strict Bachmann (β<λ, Nβ≤k ⇒ β<λ[k]) ⇒
+  F_step_iter (β<α, Nβ≤k ⇒ F_β^{k+1}(k) ≤ F_α(k)).
+- 2026-12-08 E0.lean BUILD OK: CNF (term e n a = ω^e(n+1)+a), lt/le/trichotomy, NF (ctors NF.nil/NF.cons!),
+  E0 := abbrev subtype, E0.wf (direct Acc proof), norm (max), isSucc (Bool), fund, fund_spec/NF.fund/fund_lt,
+  le_fund_of_isSucc, lt_fund_of_limit (strict Bachmann). Next: FGH.lean (F on E0 via WF rec, Reach, mono, step_iter).
+- 2026-12-08 FGH.lean BUILD OK: fund_isSucc_indep, Reach (+prefix, opow, trans), reach_zero, wfun, reach_coeff,
+  fund_reach; E0.fund, E0.F (WF rec), F_zero_eq/F_succ_eq/F_limit_eq, lt_F, F_fund_le, F_le_of_reach, F_lt_succ,
+  F_strictMono, F_mono, F_step_iter, F_le_of_lt.
+- DESIGN for the infinitary part (deviates from Mira-Cult, simpler): Sigma1 class = atoms, negated atoms, and/or,
+  ex, and bAll x (var y) p (x≠y) ONLY (variable bounds). Then the invariant "all var values ≤ k" holds in
+  bounding, Sig k needs V ≤ k, and the bound is F α k (no liftOrd / shiftExp1 / iterStepParam in bounding).
+  stepParam k = k*k+2k (bump rule) only for the embedding (term values). Cut formulas and/or: inversion + 2
+  lower cuts, heights ω^μ·2, ω^μ·3 (needs k ≥ 3). all/ex: reduction lemma, height ω^μ+β (β<ω^μ) / ω^μ·2.
+  Induction axiom: all-rule premises n at heights ω·(n+1)(+1,+2) (norm n+1 ≤ max k n+1), conclusion ω^2+c.
+  Files: Ord.lean (succ, addNat, ofNat, opow, omegaMul, max, F_bump_step), InfForm, InfDer, CutElim, Embed, Bound.
+- 2026-12-08 Ord.lean BUILD OK (LinearOrder E0, N, ofNat, succ (+le_of_lt_succ, succ_le_of_lt), addNat,
+  opow, oterm μ n β hβ (=ω^μ(n+1)+β), omul, iterOpow, F_succ, F_one, stepParam, F_bump_step).
+  InfForm.lean BUILD OK (IF, neg, T, rk/RankLe (formula-first recursion!), tr, Fm.depth, rankLe_tr, T_tr,
+  tr_congr, tr_update_of_not_mem, tr_subst). Next: InfDer.lean.
+- 2026-12-08 InfDer.lean BUILD OK: Der r α k Γ (ax/and/or/all/ex/cut/bump), mono/weakenCtx/weakenOrd/weakenParam,
+  sub_cons/sub_cons2/mem1/mem2/mem_of_ne, macro `subs` (perm subsets), elim_false, inv_or, inv_and, inv_all,
+  identity (height ofNat (2r), k ≥ 2r). NOTE: inside namespace Der write IF.or/IF.and/IF.all (else Der ctor).
+  Next: CutElim.lean (Hred μ β, reduce, lower (k ≥ 3), cut_elim via iterOpow).
+- 2026-12-08 CutElim.lean BUILD OK: Hred, Der.reduce, Der.cut_top, Der.lower (k≥3), Der.cutElim (iterOpow).
+  Next: Bound.lean (EvalB, Sig, bounding, Sigma1 on Fm with ball x (var y), sig_tr, then pi2 theorem after Embed),
+  then Embed.lean (plan: QF axioms via generic true-QF lemma + soundness; allInst via bump_iter + iterSP term
+  bound; ind via heights gH n j = ω·n + j (norm max n j) and ω^2 + j at the top).
+- 2026-12-08 Bound.lean BUILD OK: EvalB (+mono, T), Sig (+mono, inv_*), Der.bounding (cut-free ⇒ ∃X, EvalB (F α k) X),
+  Sigma1 (eq/lt/neq/nlt/and/or/ex/ball x y, x≠y), sig_tr. NOTE again: in namespace IF.Sig write IF.lit/IF.ex etc.
+  Next: Embed.lean: Emb p := ∃ α r k₀, 3 ≤ k₀ ∧ N α ≤ k₀ ∧ ∀ k ≥ k₀, ∀ ρ ≤ k, Der r α k [tr p ρ].
+- 2026-12-08 Embed.lean (partial) BUILD OK: Der.up/or'/and'/ex'/id', IF.QF/qd/der_true_qf, Fm.QF, qf_tr, Emb,
+  emb_of_fin, emb_qf, emb_mp, emb_gen, emb_ax1/2/3, emb_allDist, emb_allVac, iterSP, tdepth, val_le_iterSP,
+  Der.bumpIter, emb_allInst, emb_eqLeib. LESSONS: give membership as positions (List.mem_cons_self, Der.mem1/mem2),
+  pin implicit k/j before `by omega`, heights must match syntactically. Next: gH, tr_ind, ind_chain, emb_ind,
+  embed, pi2_bound.
+- 2026-12-08 Embed.lean DONE (gH, w2, tr_ind, ind_chain, emb_ind, embed, pi2_bound). Milestone (1) reported.
