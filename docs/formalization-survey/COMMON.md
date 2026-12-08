@@ -54,7 +54,9 @@ The survey that defines all tasks is `docs/formalization-survey/REPORT.md`; the 
    sequences, Hurwitz transitivity, Speyer–Thomas), `Unit*.lean` (Seven's quasi-Cartan companions),
    `GenSection.lean` (sections of ℤQ), `ClusterAlg.lean` (concrete cluster algebra with principal coefficients).
    Use `command grep -rn` over `lean/QuiverMutation`.
-10. **Docs you may not edit**: the wiki, `RESULTS.md`, `PROGRESS.md`, `AXIOMS.md` (the coordinator updates them from
+10. **Messaging**: talk only to the coordinator, via `SendMessage` to `main`. Never use channel/broadcast tools
+    (e.g. `message_channel`).
+11. **Docs you may not edit**: the wiki, `RESULTS.md`, `PROGRESS.md`, `AXIOMS.md` (the coordinator updates them from
     your report).
 
 ## Final report (your last message)

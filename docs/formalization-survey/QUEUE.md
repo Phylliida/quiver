@@ -24,9 +24,9 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | RUNNING (ae9d07c7fdaf2d738) |
-| POLY | §2.3 polygon-area invariant (rank 2) | RUNNING (launched after CKW) |
-| WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | infra KDesc/ |
-| NPH | §2.5 Tang §9 strong NP-hardness (X3C) | infra Tang/ |
+| POLY | §2.3 polygon-area invariant (rank 2) | DONE (PolyArea/: 2,445 lines; invariance, signature, ≤1 expanding eigenvalue) |
+| WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | RUNNING |
+| NPH | §2.5 Tang §9 strong NP-hardness (X3C) | RUNNING (a0acc8fb4134ddec8) |
 | FNP | §2.6 FN pair: congruent companions, not mutation equivalent | needs kernel-checkable NO certificate |
 | BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
 | LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |

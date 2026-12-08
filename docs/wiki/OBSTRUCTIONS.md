@@ -34,7 +34,7 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | reflection count ⇒ relator count | a k-generated undecidable M ≤ F×F gives an undecidable group with ≤ k − 2 relators, so N < 50 in the 4m+2 architecture would beat the 9-relator record | [paper] |
 | **fiber product can't be the whole restoring group** | at any rank; undecidability needs an invisible kernel | [paper] |
 | invisible-kernel dimension | a positive lift of the irreducible fiber-product action needs a faithful hidden part, giving 7 dimensions abstractly | [paper] |
-| rank 2 and rank 4 | rank-2 transports have ≤ 1 expanding eigenvalue (polygon invariant); two orthogonal rank-2 supports can't realize the quotient | [paper] |
+| rank 2 and rank 4 | rank-2 transports have ≤ 1 expanding eigenvalue (polygon invariant); two orthogonal rank-2 supports can't realize the quotient | rank-2 part [Lean] `loop_card_expanding_le_one_of_rank` (`PolyArea/`); rank-4 part [paper] |
 | stage-3 rigidity | the stage-3 agent rejected the two-row flag argument for m > 4. The coordinator's re-reading suggests the flag argument *is* valid when the τ-eigenspaces are orthogonal and V is nondegenerate, so the remaining gap is whether the hypothesis gives hL ⊆ V. **Re-audit queued** | `SELF-CANCEL.md`, FLAT-DECIDABILITY (18-vertex section) |
 | rank-4 batch obstruction | at rank 4 with integral det-1 normals, at most 4 reflection normals (mod-2 types) | [paper] |
 | selector restrictions | single hidden direction; saturated selection impossible; zero-mean markers carry no history | [paper] |
