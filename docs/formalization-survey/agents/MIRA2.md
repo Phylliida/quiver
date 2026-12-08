@@ -8,12 +8,12 @@ rewrite everything ourselves, cite. Phase 1: blueprint docs/formalization-survey
 with plan/size before Phase 2.
 
 ## Current state
-2026-12-08: MILESTONES (1) and (2) DONE; standard-Σ₁ widening DONE. 3,658 lines in lean/QuiverMutation/PAIndep/
-(Syntax, Sound, E0, FGH, Ord, InfForm, InfDer, CutElim, Lift, Bound, Embed, Repr, Family, CheckAxioms).
-Headlines (Family.lean): family_mutEquiv, family_computable, guard_lower_bound, pa_not_proves (robust),
-exists_sigma1_def, pa_independent — all [propext, Classical.choice, Quot.sound]. Generic over
-`GrowthSource` (stage Computable₂, total, dominates). Scratch retired to lean/old/PAIndep/.
-Next: milestone (3) Growth.lean: Hardy source H_{τ_{n+1}}(n) (CNF codes in ℕ, Primrec step, domination).
+2026-12-08: MILESTONES (1), (2), (3) ALL DONE. 4,266 lines, 16 files in lean/QuiverMutation/PAIndep/ (+ Lift,
+Repr, Family, Growth, Main). Headline `PAIndep.hardy_independence` (Main.lean) + hardy_family_mutEquiv,
+hardy_family_computable, hardy_family_skew, hardy_pa_not_proves, hardy_pa_independent; generic versions in
+Family.lean over `GrowthSource`. All axioms standard. Docs: mira2/BLUEPRINT.md STATUS section.
+Remaining (separate milestone, needs coordinator go): Stair26 GrowthSource (rewrite of their dynamics + worm
+engine). Optional: Σ₁-completeness.
 
 ## Plan
 1. Survey Mira-Cult repo structure (pa-independent-beepers, tmlib, pa-logic, l2-logic, buchholz-ordinals).
@@ -107,3 +107,11 @@ Next: milestone (3) Growth.lean: Hardy source H_{τ_{n+1}}(n) (CNF codes in ℕ,
   Next: Repr.lean (rename, perm2, Rep.place, PairF, BetaF, Rep for Nat.Primrec, computable predicates).
 - 2026-12-08 Repr.lean DONE (rename, perm2, Rep(.place), PairF, BetaF (Small, vars<100), rep_zero..rep_prec, rep_of_primrec, exClose/close_sigma1, sigma1_of_computablePred). Next: Family.lean (GrowthSource, certTest, guardFn, cStar via fixed_point₂, guard lemma, family_mutEquiv, pa_not_proves, exists_chk, pa_independent).
 - 2026-12-08 Family.lean DONE. NOTE: certPred_computable_raw needs maxHeartbeats 1000000 (slow theorem elaboration with tangB0); famQ/famQ' are abbrevs; used of_eq + rfl to pass to famQ form.
+- 2026-12-08 Milestone (3) plan (Growth.lean): E0.H (Hardy, WF rec), hstep on E0×ℕ, tau k (τ_0=0, τ_{k+1}=ω^{τ_k}).
+  Laws: H_prefix H(ω^e(n+1)+a) x = H(ω^e(n+1)) (H a x); H_coeff; H(ω^e(n+1)) = (H ω^e)^[n+1]; H (opow β) = F β.
+  Iteration: (hstep^[t] (α,x)).1 = 0 → H α x ≤ x + t; totality by WF. stage n t := (iter from (τ_{n+1}, n)).1 = 0.
+  Domination: α < τ_m; for n ≥ max(K, m+2, Nα+3): β := succ(succ α) < τ_n, F(τ_n) n ≥ F β n ≥ 2F(succ α)n+1 > Fα n+n.
+  Computability: codes enc zero = 0, enc (term e n a) = pair (enc e) (pair n (enc a)) + 1; isSuccC, fundC by
+  Primrec.nat_strong_rec; hstepC; tauC; stage Primrec via nat_iterate; enc commutes.
+- 2026-12-08 Growth.lean part 1 DONE: E0.H, H_prefix, H_coeff, H_mul, H_opow (H ω^β = F β), hstep, H_le_of_iter, iter_reaches, tau, exists_lt_tau, tau_mono, tau_limit, succ_lt_of_limit, iter_dominates. Next: codes enc/isSuccC/fundC, Primrec (nat_strong_rec), stageC, hardySource.
+- 2026-12-08 Growth.lean DONE (codes, isSuccC/fundC via nat_strong_rec, hstepC, tauC, stageC, hardySource) + Main.lean (hardy_* headlines). Milestone (3) reported. CheckAxioms all standard.

@@ -17,6 +17,34 @@ Their skeleton has two independent halves:
   worm architecture and Hardy bound); L. Beklemishev, *The worm principle*; Buchholz–Wainer.
 * Their libraries `pa-logic`, `l2-logic`, `buchholz-ordinals` serve the Buchholz-hydra beeper and are **not needed**.
 
+## STATUS (2026-12-08): milestones (1)–(3) DONE
+
+`lean/QuiverMutation/PAIndep/` has 16 files and 4,266 lines. Build with
+`lake build QuiverMutation.PAIndep.CheckAxioms`. Every headline theorem depends only on
+[propext, Classical.choice, Quot.sound].
+
+* **Family (Hardy instance, `Main.lean`).** `Q n = tangB0`, `Q' n = tangQuiver c★ n`, where `c★ = cStar hardySource`
+  is the **guarded wrapper**. On input `n` it runs the Hardy iteration from `(τ_{n+1}, n)` and halts when the
+  iteration reaches 0. Before each step `t` it checks whether a mutation word of length ≤ t connects its own
+  pair, and loops forever if one does. The guard provably never fires, so extensionally c★ is "halt when the
+  iteration ends". The family is `Computable` (`hardy_family_computable`). c★ comes from
+  `Nat.Partrec.Code.fixed_point₂` (an existence theorem), so it is a fixed but non-explicit code: the family is
+  **not `#eval`-able**.
+* `hardy_family_mutEquiv`: every pair is mutation equivalent. `hardy_family_skew`: all quivers are skew-symmetric.
+* `hardy_independence`: there is a standard Σ₁ formula `Chk(x₀, x₁)` with these properties:
+  - it defines "a mutation word of length ≤ x₁ connects `Q x₀` and `Q' x₀`";
+  - `∀x₀ ∃x₁ Chk` is closed and true in ℕ;
+  - PA does not prove it, and PA does not prove its negation.
+* `hardy_pa_independent` gives the same conclusion for **every** Σ₁ definition `Chk`.
+* `hardy_pa_not_proves` (robust form): no standard Σ₁ `Φ` whose true instances give connecting words of length
+  ≤ x₁ has `∀x₀ ∃x₁ Φ` provable in PA.
+* The generic theorems (`Family.lean`) are stated for any `GrowthSource`, so Stair26 plugs in unchanged.
+* The Σ₁ class is the standard one: bounded `∀x<t`, `∃x<t` with arbitrary terms, through the liftOrd-style
+  `Lift.lean`. PA is first-order PA with `<` as a primitive governed by two axioms, which is a definitional,
+  conservative extension of the usual language.
+* Not done: the Stair26 source (separate milestone); the plain (unguarded) wrapper, which would need
+  quantitative compiler soundness (§1.3); Σ₁-completeness, i.e. PA proving each true instance (optional).
+
 ## 1. The crux: why "compiler correctness in PA" is the wrong target, and what replaces it
 
 Write `Φ(n)` for a Σ₁ formula "∃ s, s codes a mutation certificate for (Q_n, Q'_n)", so the family sentence is the
