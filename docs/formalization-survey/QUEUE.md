@@ -15,9 +15,11 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 ## Queued (rough priority order)
 | ID | item | notes |
 |---|---|---|
-| FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | RUNNING (launched after QW) |
+| FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | DONE (FPST/: ~1,330 lines, 26 theorems; EULER-NOTE.md) |
 | FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | RUNNING (launched after BBH) |
 | BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | reuse agent BBH (aa5e62bae487a61b9) via SendMessage |
+| QP | quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
+| FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | blueprint first; infra Wide/, ST |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n`; then `cor_class`, canonical companions L3, GI theorem §3.4 | after CKF + CKW |
 | POLY | §2.3 polygon-area invariant (rank 2) | |

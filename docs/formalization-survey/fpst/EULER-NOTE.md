@@ -341,9 +341,31 @@ the FN congruence, at `t = 1` it is the BFZ congruence, and in general `M_k(t)` 
   is what guarantees, through the graded splitting theorem, that the reduction deletes only *balanced* pairs —
   and that is the only property of the reduction Theorem A uses.
 * Sanity check (not a proof): `fpa-sanity/check_congruence.py` verifies `M^{out}, M^{in}` (left) and both right
-  variants on 120 random graded multiquivers with random balanced deletions.
+  variants on 60 random graded multiquivers (loops away from `k` and 2-cycles through `k` allowed) with random
+  balanced deletions; the coordinator independently checked Theorem A on 300 random cases.
 
 ## 8. Lean formalization (`lean/QuiverMutation/FPST/`)
 
-See the module docstrings; headline theorems are listed in the agent journal
-`docs/formalization-survey/agents/FPA.md` and in the final report.
+All headline theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`FPST/CheckAxioms.lean`).
+`Λ = LaurentPolynomial ℤ`, `t = T 1`, bar = `LaurentPolynomial.invert`, `dagger M = (M.map invert)ᵀ`.
+
+| Note | Lean (file) |
+|---|---|
+| `E(A)` (Lemma 2.1) | `eulerMat`, `gEuler`, `GradedQuiver.euler` (Euler, Graded) |
+| Lemma 2.2(6) pre-mutation | `preMutL`/`preMutR` (matrices), `preMutDegL`/`preMutDegR` (degree multisets), `arrowPoly_preMutDegL` |
+| balanced `T`, Lemma 2.2(3) | `IsBalanced`, `eulerMat_add_balanced`, `eulerMat_sub_balanced`; deletions `pairsDeg`, `CancelsTo`, `isBalanced_arrowPoly_pairsDeg` |
+| Theorem 3.1 (Theorem A) | `eulerMat_preMutL` (and `eulerMat_preMutR` for right mutation) (Euler) |
+| Lemma 3.2 | `mutMat_mul_self`, `det_mutMat`, `det_mutMatR` |
+| Cor. 3.3 | `cokerEquiv_preMutL`, `det_eulerMat_preMutL`; for graded quivers `IsGradedMutL.euler_eq`, `.cokerEquiv`, `.det_euler`, `.B_eq` (Graded) |
+| Lemma 2.2(4) gauge, relabelling | `gEuler_gaugeDeg`, `gEuler_relabelDeg` |
+| Theorem 4.1 | `IsGradedMutSeq.invariance` (sequences), `GradedEquiv.invariance`, `GradedEquiv.det_associated` |
+| §5 (`t = 1`) | `euler_eval_one` (`E(1) = B`), `mutMat_eval_one` (`M_k(1) = Tang.Fmat k B`) (Companion) |
+| §5 FPST invariants | `fpst_invariants_of_mutEquiv`, `milnor_formula` (Topology) |
+| Prop. 6.1 / [C, Lemma 3.19] | `euler_descent`, `casals_FN_comparison`, `casals_FN_comparison_det` (Companion) |
+| Prop. 6.2 / [FN, Thm 7.1] | `isGradedMutL_descent`, `mutMat_descent`, `proper_companion_congr` (Proper) |
+
+Scope as formalized: a `GradedQuiver n` is a skew `B : Mat n` with, for each `(i, j)`, the multiset of degrees of
+its `[b_ij]₊` arrows `i → j`. `IsGradedMutL k G G'` means that `G'.deg` comes from the left graded pre-mutation
+of `G.deg` by deleting some family of balanced pairs. Lemma 2.3 identifies Casals' graded QP-mutation with an
+instance of this, using [AO, Thm 6.6] and the potential; that step is not formalized, because the library has no
+potentials. The invariance theorems hold for every such `G'`, whatever the potential.
