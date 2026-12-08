@@ -126,3 +126,6 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 20:59 GIUP2 DONE (meq_polyEquiv_GI: upper meq_le_GI N^275, <=n^2 GI calls of size N^22 via binary-degree gadget; GI_le_GI3 join4; GI_le_meq (p+5)^9). Reviewing.
 - 20:59 GIUP2 committed 860d76cf (PAPER-DRAFT main theorem now Lean). COQ LAUNCHED = adf5d5adda12e6f39 (COQ/). Running: FPC, QP, FZFT, FNP, COQ.
 - 21:05 FNP DONE (FNPair/ ~1225 lines: congruence_not_complete, fn_pair (neither MA, not equiv, fork argument), warkentin_lemma_2_5, forkless closure, forks infinite, fork MA counterexample, small pair (braid orbit, BMR+BBH)). Open: strictly coarser on MA quivers? big pair braid orbit? Writeup note: acyclicity.tex l.467 'proper cyclic order' of small Q is not a Λ order. Reviewing.
+- 21:06 FNP committed fe22bdb9 (CONGMA research item queued; writeup caveat in BBH-ERRATA.md). GAB LAUNCHED = a6fbcda4323961c0e (Gabriel/). Running: FPC, QP, FZFT, COQ, GAB.
+- 21:10 QP FAILED (context too long) after Prop 4.10(2). Plan: build check + snapshot commit, fresh agent QP2 resumes from journal agents/QP.md.
+- 21:10 QP snapshot builds (27 std-axiom lines); committing; launching QP2.

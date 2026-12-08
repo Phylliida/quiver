@@ -201,7 +201,7 @@ lemma lin'_one : x.lin' 1 = 1 := by
 noncomputable def hom : CPA Q k →ₐ[k] CPA Q' k :=
   AlgHom.ofLinearMap x.lin' x.lin'_one x.lin'_mul
 
-@[simp] lemma hom_apply (f : CPA Q k) : x.hom f = x.lin' f := rfl
+lemma hom_apply (f : CPA Q k) : x.hom f = x.lin' f := rfl
 
 lemma hom_ev (i : V) : x.hom (ev i) = ev i := x.lin'_ev i
 
