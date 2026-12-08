@@ -9,7 +9,11 @@
 Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
 
 ## Current state
-- 2026-12-07: started. Reading existing ST/ representation material.
+- 2026-12-07 (end of first session): Parts 1 (BGP functors + adjunction) and 2 (Gabriel's theorem) COMPLETE,
+  standard axioms. Kac (part 3): K1 (orientation independence of orbit counts over F_q), K0 (Δ⁺ basics),
+  step (3) (BGP bijection of indecomposable isoclasses), S1 (Krull–Schmidt) COMPLETE. Next: S2 (see "S2 detailed
+  design" at the end), then S3–S6 (KAC-BLUEPRINT.md §5). Part (c) = KACPAR (not to start).
+- Build/check: `cd lean && lake build QuiverMutation.Gabriel.CheckAxioms` (36 headline theorems).
 
 ## Plan
 (see docs/formalization-survey/gab/PLAN.md once written)
@@ -141,3 +145,19 @@ Next steps (KAC-BLUEPRINT.md §5):
   Plan: work with RepSp/orbits from KacCount; need bridge "orbit of M" ↔ "ST.Rep of dim α" (matrix rep
   `ofMatrices M : Rep F B0` with V i = Fin (α i) → F) and isoclass ↔ orbit; then multiset bijection via
   exists_decomp/ks_unique; strong induction on α.
+
+## S2 detailed design (for whoever continues; not started)
+File Gabriel/KacIndec.lean (imports KSUniq, KacCount). F finite field, B0 : Mat n, α : Fin n → ℕ.
+1. `ofMat (M : RepSp F B0 α) : Rep F B0` := V i = Fin (α i) → F, arr i j a = (M ⟨i,j,a⟩).mulVecLin; dimv = α.
+2. `ofMat_iso_iff`: Nonempty (RepIso (ofMat M) (ofMat M')) ↔ ∃ g : GLα F α, g • M = M'
+   (⇒: LinearMap.toMatrix' of the vertex equivs gives g ∈ GL; ⇐: g_i.mulVecLin).
+3. `exists_ofMat`: every V : Rep F B0 with V.dimv = α (as ℤ-vector, α ℕ-valued) is ≅ ofMat M (bases
+   V i ≃ₗ Fin (α i) → F via LinearEquiv.ofFinrankEq; M_a = toMatrix' of conjugated arrow).
+4. Orbits as isoclasses: `IsoCl B0 α := MulAction.orbitRel.Quotient (GLα F α) (RepSp F B0 α)` (Fintype via
+   classical); indecomposability is orbit-invariant (IsIndec.of_iso) ⇒ `IndCl B0 α := {o : IsoCl // indec o}`,
+   I_α := Nat.card (IndCl B0 α).
+5. Bijection (KS): `IsoCl B0 α ≃ {m : Multiset (Σ β : {β // β ≤ α, β ≠ 0}, IndCl B0 β) // Σ dims = α}`
+   (surjective: exists_decomp; injective: ks_unique). Restrict to |m| ≥ 2 for decomposables.
+6. Theorem `kac_indec_orientation`: ucount B0 = ucount B1 ⇒ ∀ α, Nat.card (IndCl B0 α) = Nat.card (IndCl B1 α),
+   strong induction on Σ α_i: M_α equal (kac_orbits_orientation), and #(decomposable) equal via bijections
+   IndCl B0 β ≃ IndCl B1 β for smaller β (Fintype.equivOfCardEq) lifted to multisets.
