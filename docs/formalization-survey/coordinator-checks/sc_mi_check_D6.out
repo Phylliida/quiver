@@ -1,0 +1,78 @@
+=== rank 2, b=1, mutate at k=0, D=6
+   supp g_s : 27
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (3) log A_s: level -> e_k-coords present : {1: [0, 1], 2: [0, 1, 2], 3: [0, 1, 2, 3], 4: [0, 1, 2], 5: [0, 1], 6: [0]}
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside s-cone-of-RHS (exact region) : [(0, 4), (0, 5), (1, 4), (0, 6), (1, 5)]
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 10
+   (5) mismatches : []
+   (5) #compared : 6
+   (6) failures : []
+=== rank 2, b=1, mutate at k=1, D=6
+   supp g_s : 27
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (3) log A_s: level -> e_k-coords present : {1: [0], 2: [0], 3: [0], 4: [0], 5: [0], 6: [0]}
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside s-cone-of-RHS (exact region) : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 6
+   (5) mismatches : []
+   (5) #compared : 10
+   (6) failures : []
+=== rank 2, b=2, mutate at k=0, D=6
+   supp g_s : 25
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (3) log A_s: level -> e_k-coords present : {1: [0, 1, 2], 2: [0, 1, 2, 3, 4], 3: [0, 1, 2, 3], 4: [0, 1, 2], 5: [0, 1], 6: [0]}
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside s-cone-of-RHS (exact region) : [(0, 3), (0, 4), (1, 3), (0, 5), (1, 4), (2, 3), (0, 6), (1, 5), (2, 4)]
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 9
+   (5) mismatches : []
+   (5) #compared : 6
+   (6) failures : []
+=== rank 2, b=2, mutate at k=1, D=6
+   supp g_s : 25
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (3) log A_s: level -> e_k-coords present : {1: [0], 2: [0], 3: [0], 4: [0], 5: [0], 6: [0]}
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside s-cone-of-RHS (exact region) : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 6
+   (5) mismatches : []
+   (5) #compared : 9
+   (6) failures : []
+=== rank 2, b=3, mutate at k=0, D=6
+   supp g_s : 25
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (3) log A_s: level -> e_k-coords present : {1: [0, 1, 2, 3], 2: [0, 1, 2, 3, 4], 3: [0, 1, 2, 3], 4: [0, 1, 2], 5: [0, 1], 6: [0]}
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside s-cone-of-RHS (exact region) : ([(0, 2), (0, 3), (1, 2), (0, 4), (1, 3), (0, 5), (1, 4), (2, 3), (0, 6), (1, 5), (2, 4), (3, 3)], '...', 12)
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 7
+   (5) mismatches : []
+   (5) #compared : 6
+   (6) failures : []
+=== rank 2, b=3, mutate at k=1, D=6
+   supp g_s : 25
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (3) log A_s: level -> e_k-coords present : {1: [0], 2: [0], 3: [0], 4: [0], 5: [0], 6: [0]}
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside s-cone-of-RHS (exact region) : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 6
+   (5) mismatches : []
+   (5) #compared : 7
+   (6) failures : []
