@@ -99,3 +99,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 18:26 CKW DONE: calderoKeller_wild + braidOrbit_theoremA_wild (CKWild/, 1257 lines); inLambda_refl_of_upper in CKWild/Refl.lean. Left: disconnected + assembly (CKA), BRAID for finite/affine/disconnected + Cor 1. Reviewing.
 - 18:26 CKW committed 4e17dc80 (CKA now reuses CKF agent after CKF; includes BRAID remainder). POLY LAUNCHED = a942785361ca8ed80 (PolyArea/). Running: CKF, FPC, BBH2, BMR, POLY.
 - 18:36 BMR msg: blueprint done (BMR Cor 5.3 of CMH version; route = relative ST descent restricted to I: size_I decreases, end state no Hom-pairs in I ⇒ t'.B|_I upper labelled; restriction commutes with mutation at I; ~750 lines; no Wide/Dyer/Hurwitz needed). Snapshot committed.
+- 18:42 BMR DONE (buanMarshReiten, BMR/ ~640 lines). Reviewing.

@@ -307,3 +307,21 @@ theorem buanMarshReiten (B : Mat n) (hskew : IsSkew B) (hB : MutationAcyclic B) 
   not elementary, since it uses exceptional sequences and the Happel–Ringel lemma. But it avoids cluster
   categories and reduces BMR to Speyer–Thomas's noncrossing model plus a localized form of the descent lemma
   (descent.md, M11).
+
+## 9. Status (2026-12-07): formalized
+
+The proof above is in Lean, standard axioms only (`lake build QuiverMutation.BMR.CheckAxioms`).
+
+| blueprint | Lean | file |
+|---|---|---|
+| Lemma 1.1 | `submatrix_mutate`, `submatrix_mutateSeq_map` | `BMR/Restrict.lean` |
+| Lemma 1.2 | `exists_seed_of_mutationAcyclic` | `BMR/Restrict.lean` |
+| Lemma 1.3 | `submatrix_relabel` | `BMR/Restrict.lean` |
+| §4 definitions | `homPairSetIn`, `IsRelDescentIndex`, `sizeIn` | `BMR/RelDescent.lean` |
+| Lemma R2 | `rel_s_ne_of_mem_passSet` | `BMR/RelDescent.lean` |
+| Lemma R5 | `rel_natAbs_cls_ncMut_le_pos`, `rel_natAbs_cls_ncMut_le_neg` | `BMR/RelDescent.lean` |
+| Theorem R1 | `rel_descent_strong`, `sizeIn_ncMut_lt` | `BMR/RelDescent.lean` |
+| Corollary R6 | `exists_mutations_noHomPair` | `BMR/Main.lean` |
+| Proposition A | `isAcyclic_submatrix_of_no_homPair` | `BMR/EndState.lean` |
+| Theorem 1.4 | `bmr_seed` | `BMR/Main.lean` |
+| **BMR, Cor 5.3** | **`buanMarshReiten`** (and the contrapositive `not_mutationAcyclic_of_submatrix`) | `BMR/Main.lean` |
