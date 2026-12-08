@@ -8,6 +8,14 @@ Status paragraph to `main` after each of S2…S6.
 
 ## Current state
 - 2026-12-07: started. Read COMMON, blueprint, GAB journal, PLAN.
+- 2026-12-08: `Kac/Assembly.lean` BUILT: phiN_congr, phiN_reflect_any, phi_simple, phi_of_root_of_fund
+  (S6 reduction, hypothesis hK = K-step), **root_of_phi (S5, unconditional over Ω p)**.
+  NEXT K-step files: `KacLemma` (sum-of-squares identity, kac_lemma, primitive decomposition),
+  `Tower` (tower lemma), `BrickCount` (counting over F_q), `Fund` (K-step over Ω p, discharge hK).
+- 2026-12-08: `Kac/Reflect.lean` BUILT: gcm, LoopFree, isCartanLike_gcm, gcm_congr, toZ, reflVec_eq_r,
+  sinkAt/srcAt (+ucount lemmas, isSinkRefl_sinkAt), PhiN (N pairwise non-iso indecs), phiN_reflect,
+  suppConn_of_indec. NOW: `Kac/Assembly.lean` (S5 + S6 reductions over Ω p with the K-step as an internal
+  hypothesis `hK`, discharged later by `Kac/Fund*.lean`).
 - 2026-12-08: **S3 DONE**: Kac/{Fields,MatRep,BaseChange,Lang,ClassOps,Orbits,Count}.lean; headline
   `kac_indec_omega_orientation` (N pairwise non-iso indecs of dim α over \bar F_p transfers between
   orientations), `fixCount_orientation`, `lang`, `descent`, `iso_of_ext`, F1–F3; all standard axioms.
