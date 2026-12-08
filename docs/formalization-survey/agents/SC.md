@@ -90,3 +90,39 @@ Files (SignCoh/): Basic (A, deg, supports, δ, bracket), Group, Exp, Lead, Decom
 - MIRel core builds (RelData: E²=1, B'=EᵀBE, cone C; tau, om_tau, wt, pair_tau, rel, conv_rel, rel_mul, rel_wbr, rel_one). Next: rel_dsum, rel_ham, rel_opExp_ham, rel_logS, rho (group map on G B CS) + U-values/hom/supports/zval z', zeroPart/psiR/thetaR/ThetaD compatibility.
 - 2026-12-08 (resumed after harness restart): MIRel builds incl. rel_dsum, rel_zero, rel_ham, rel_opExp_ham, csupp_pow, rel_pow, rel_degGe_one, rel_logS. Coordinator: exact checks of MI (1)-(6) passed rank 2 deg 8, rank 3 deg 5. Next: rho (group map) in MIRel.
 - MIRel.lean COMPLETE & builds: rho (group map, rho_val/mem/mem_sub/U/mul/apply_rel/logG_rho), par_tau, projR_rel, zpr, zval_zpr, zeroPart_congr_z, zeroPart_rho, parT_rho, psiR_rho, thetaR_rho, ThetaD_rho. Next MIFin: Sk, lev, alpha, pplus/pminus, coneP/coneM; C1 (As,A ∈ G B Sk via z0=±(1..0_k..1)), C2 (diag data via Sall decompositions, conj_mem_pos/neg, par_trans), C3 (cone finiteness by level induction w/ kap_expU_inv_mul, thetaD_perturb f=lev, coeff_act for Ψ^{±}_0).
+
+## SC2 (successor of SC, started 2026-12-08)
+### HANDOFF (keep current)
+- State: MIFin.lean (C1 As_mem/Ab_mem, C2 ThetaD_Ab/ThetaD_As) builds. MIFin2.lean builds (C3): pp/pm/coneP/coneM,
+  coeff_PsiK_zero / coeff_PsiK_inv_zero (class formula with Nat.choose), logG_coeff_eq_thetaD (top-level coeffs =
+  ThetaD outside T), logG_As/logG_Ab (Ψ_0 relations), Ab_mem_coneM, As_mem_coneP.
+- MIU.lean (building so far): rev_conv_iff (Polynomial.reflect), relMut hB k B2 hB2 (RelData, E = Tang.Fmat k B,
+  C = cMut = {a_k ≤ pp a}), relMut_tau_class, Rp/Rm, sX/sXt (log As/log Ab), class_equiv (DONE).
+- MIU.lean COMPLETE: logG_top, mstep/mstep', mi_unique_lt, mi_unique, **rho_As : (Rp hB k).rho .. (As B) = Ab (μ_k B)**
+  (axioms: propext, choice, Quot.sound). CheckAxioms.lean exists in SignCoh/.
+- MIW.lean COMPLETE: W_transport_neg (z_k<0: Wz hB z = 1 ↔ Wz hB' ((Rp hB k).zpr z) = 1, zpr with Tang.Fmat k B),
+  W_transport_pos (z_k>0, zpr with Tang.Fmat k (μ_k B)). MI (C1–C6) DONE, axioms clean.
+- Next: Cluster.lean (bounded NZ: SCAt, SCle d, local copies cmat_append_singleton_of, gtc_of, exchange_of, gmB_of,
+  oppC_cons_of, dualI_cons_of, dualII_append_of, nz_len_of), then Facet.lean (Γ = Lex(Fin n → ℤ), zfn D i,
+  Q(R,q) := ∀ i, Wz hR (zfn (oppC R q) i) ≠ 1; base via Wz_eq_PsiK; step via W_transport_*; z_k=0 via CT +
+  D invertible; conclusion via units_eq_one_of_empty + C·D=1). leftE (-1) k R = Tang.Fmat k R,
+  leftE 1 k R = Tang.Fmat k (mutate k R).
+### SC2 Log
+- 2026-12-08: read COMMON/BLUEPRINT/MI/MI-LEAN; fixed MIFin (builds).
+- PLAN (SC2, 2026-12-08). Notation x̃=logG A (s-coords, cone⁻), x=logG As=Ψ_0 x̃ (cone⁺), y=logG Y (B'-coords, cone⁻'),
+  ỹ=logG Y'=Ψ'_0 y (cone⁺'); ρ⁺: MIRel(B,k) (=s→s' coords), ρ⁻: MIRel(B',k) (=s'→S(s) coords, i.e. Ŝ⁻¹).
+  * C3 by level induction: α≥0 classes: x̃_L = ThetaD(A)_L − ThetaD(expU x̃_{<L})_L ⊆ cone⁻ (C2: ThetaD(A)=ThetaD(g) on rays);
+    then x_L=(Ψ_0x̃)_L: coeff_b x = Σ_j x̃_{b−je_k} C(α,j) (B_kk=0) ⇒ ⊆ cone⁺. α<0 classes: symmetric from As, x̃=Ψ_0⁻¹x.
+  * MIU: MAIN TRICK: per class t (transverse coords), given all four polynomial (C3,C3'), [Rel⁺x = y on class] ⇔
+    [Rel⁻ỹ = x̃ on class] (pure polynomial algebra: Q(u')=u'^{p⁺}P(1/u')(1+1/u')^α etc.). Simultaneous level
+    induction: α≤0 classes from ThetaD(As)=ThetaD(g)=ThetaD(g')=ThetaD(Y) via ρ⁺ (ThetaD_rho + thetaD_perturb with
+    Zt=expU(x_{<L}), ρ⁺Zt=expU(y_{<L})); α>0 classes from A,Y' via ρ⁻. No rational-function argument needed.
+  * Transport: z(e_k)<0: W_B(z)=zeroPart(As) (Ψ in − factor), W_B'(z')=zeroPart(Y), ρ⁺ hom injective, zeroPart_rho.
+    z(e_k)>0: W_B(z)=zeroPart(A), W_B'(z')=zeroPart(Y'), ρ⁻(Y')=A. z(e_k)=0: CT on both sides (needs genericity).
+  * Cluster side (D-formulation, avoids G): D(R,q):=oppC R q, z_i(v)=Σ_{j≠i}γ_j (Dv)_j. Q(R,q): ∀i W_R(z_i)≠1.
+    Q(R,[]) by CT. Q(R,q)∧H(d) ⇒ Q(μ_kR,k::q): D'=D·E (local oppC_cons, needs col k of D SC = H(d)), z'=z∘E,
+    ε z(e_k) ≥ 0 since col k of D has sign ε. Conclusion: Q ∧ (C·D=1) ⇒ cols of C SC. C·D=1 at length d+1 from
+    local NZ induction under H(d) (copies of dualI_cons/dualII_append/oppC_cons/cmat_append_singleton' with bounded SC).
+- MIFin2.lean (C3) builds: Ab_mem_coneM, As_mem_coneP (cone_supp_lt level induction).
+- MIU.lean builds: class_equiv (polynomial reversal), mstep, mi_unique, rho_As. Uniqueness C5 DONE.
+- MIW.lean builds: W_transport_neg/pos. MI COMPLETE (C1–C6). Status message sent to main.
