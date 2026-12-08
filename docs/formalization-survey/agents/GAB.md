@@ -106,3 +106,38 @@ Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
 - KAC-BLUEPRINT.md §5 written: concrete route S1 Krull–Schmidt → S2 counting I_α over F_q (orientation indep.)
   → S3 absolutely indecomposable + Galois descent (Lang/Speiser) → S4 Lefschetz transfer → S5 indec ⇒ root →
   S6 root ⇒ indec (real by reduction; K ⇒ counting substitute for K6). Start S1 now (KrullSchmidt.lean).
+- S1a DONE: Fitting.lean BUILT: HomSp.npow (+npow_apply), HomSp.IsInv (vertexwise bijective), fitting
+  (indec ⇒ endo nilpotent or IsInv), HomSp.inv/inv_comp/comp_inv/isInv_inv/isInv_comp/isInv_of_comp_left,
+  IsIndec.add_eq_id (End local), IsIndec.exists_isInv_of_sum_eq_id. 32 thms in CheckAxioms, all standard.
+  NOTE: dot notation on HomSp (a Subtype) does NOT work for new defs: write HomSp.npow e N, HomSp.IsInv e.
+
+## HANDOFF NOTES (state for a successor, 2026-12-07)
+Files (lean/QuiverMutation/Gabriel/): Basic, Reflection, ReflMorph, ReflIso, ReflIndec, Adjunction, Coxeter,
+Dynkin, Defect, Infinite, Jordan, Acyclic, Euclid, LeafDich, Classify, Main (Gabriel DONE), KacCount (K1),
+KacRoots (K0), ReflBij (step 3), Fitting (S1a), CheckAxioms. Build: `lake build QuiverMutation.Gabriel.CheckAxioms`.
+Next steps (KAC-BLUEPRINT.md §5):
+ S1b existence of indecomposable decomposition: define `sumList : List (Rep k B0) → Rep k B0` (zero rep for [],
+   X.sum (sumList L)); prove ∀ V, ∃ L, (∀ W ∈ L, IsIndec W) ∧ Nonempty (RepIso V (sumList L)) by strong
+   induction on Σᵢ finrank (V.V i) (if V zero: []; if IsIndec: [V]; else V ≅ X ⊕ Y, both nonzero, smaller).
+ S1c uniqueness (exchange): for φ : ⊕X ≅ ⊕Y (indecomposables): id_{X₀} = Σ_t (π₀ψι_t)(π_tφι₀) ⇒ by
+   exists_isInv_of_sum_eq_id some term invertible ⇒ π_tφι₀ : X₀ → Y_t split mono into indecomposable ⇒ iso
+   (idempotent argument); then Schur-complement cancellation: for block φ = [[α,β],[γ,δ]] with α invertible,
+   δ − γα⁻¹β is invertible with inverse (φ⁻¹)₂₂ ⇒ ⊕_{s≠0} X_s ≅ ⊕_{t'≠t} Y_t'; induction.
+ S2 then: I_α(q) orientation independent (K1 + S1 multisets), see blueprint.
+- S1b DONE: KrullSchmidt.lean BUILT: zeroRep, sumList, totDim (+eq_zero_iff, of_iso, sum), RepIso.sumCongr,
+  sumAssoc, zeroSum, sumZero, ofIsZero, sumList_append, exists_split_of_not_indec,
+  exists_decomp (∀ N V, totDim V = N → ∃ L indecomposables, V ≅ sumList L). Standard axioms.
+- NEXT: S1c uniqueness (KrullSchmidtUniq.lean) per handoff notes above.
+- S1c design (KSUniq.lean): sumInl/sumInr/sumFst/sumSnd morphisms; split_iso (βα invertible, Y indec ⇒ α
+  vertexwise bijective); schur (φ : X⊕A ≅ Y⊕C with fst∘φ∘inl bijective ⇒ A ≅ C, θ = snd φ inr − snd φ inl α⁻¹ fst φ inr
+  injective + dims); findTop (X indec, h∘g = id through sumList L' ⇒ reorder L' ~ Y :: R with ρ : sumList L' ≅ Y ⊕ sumList R
+  and (h ρ⁻¹ inl)(fst ρ g) invertible; induction on L' using IsIndec.add_eq_id); then uniqueness by induction on L.
+- KSUniq.lean part 1 BUILT: sumInl/Inr/Fst/Snd (+apply lemmas), sum_id_eq, split_iso, schur. Writing findTop +
+  ks_unique next (RepIso.sumSwap3 : Y⊕(Y'⊕S) ≅ Y'⊕(Y⊕S)).
+- S1 DONE (Krull–Schmidt): KSUniq.lean BUILT: split_iso, schur, RepIso.sumSwap3, isZero_of_factor_zero,
+  findTop, sumList_isZero_iff_nil, ks_unique (L, L' indecomposable lists with sumList L ≅ sumList L' ⇒
+  ∃ M ~ L' (List.Perm) with Forall₂ (≅) L M). 37 headline thms, standard axioms.
+- NEXT: S2 (KacIndec.lean): I_α(q) = #isoclasses of indecomposables of dim α over F_q orientation independent.
+  Plan: work with RepSp/orbits from KacCount; need bridge "orbit of M" ↔ "ST.Rep of dim α" (matrix rep
+  `ofMatrices M : Rep F B0` with V i = Fin (α i) → F) and isoclass ↔ orbit; then multiset bijection via
+  exists_decomp/ks_unique; strong induction on α.

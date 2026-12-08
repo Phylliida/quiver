@@ -3,6 +3,9 @@ import QuiverMutation.Gabriel.Adjunction
 import QuiverMutation.Gabriel.KacCount
 import QuiverMutation.Gabriel.KacRoots
 import QuiverMutation.Gabriel.ReflBij
+import QuiverMutation.Gabriel.Fitting
+import QuiverMutation.Gabriel.KrullSchmidt
+import QuiverMutation.Gabriel.KSUniq
 
 /-! Axiom check for the GAB headline theorems. -/
 
@@ -35,3 +38,10 @@ import QuiverMutation.Gabriel.ReflBij
 #print axioms QuiverMutation.Gabriel.iso_of_Sp_iso
 #print axioms QuiverMutation.Gabriel.exists_Sp_iso
 #print axioms QuiverMutation.Gabriel.indecDim_reflect_iff
+#print axioms QuiverMutation.Gabriel.fitting
+#print axioms QuiverMutation.Gabriel.IsIndec.add_eq_id
+#print axioms QuiverMutation.Gabriel.IsIndec.exists_isInv_of_sum_eq_id
+#print axioms QuiverMutation.Gabriel.exists_decomp
+#print axioms QuiverMutation.Gabriel.ks_unique
+#print axioms QuiverMutation.Gabriel.split_iso
+#print axioms QuiverMutation.Gabriel.schur
