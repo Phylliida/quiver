@@ -7,6 +7,19 @@ Kac's theorem (a)+(b) over every algebraically closed field, unconditional, stan
 Status paragraph to `main` after each of S2…S6.
 
 ## Current state
+- 2026-12-08 FINAL: **Kac's theorem (a)+(b) + infinitely many for imaginary roots over every algebraically
+  closed field DONE**: `kac_theorem`, `kac_theorem_rep` (Kac/Transfer.lean), standard axioms only.
+  Build: `lake build QuiverMutation.Kac.CheckAxioms` (25 `#print axioms`). 18 files, ~5.9k lines.
+  Part (c) (1 − q(α) parameters) NOT started (KACPAR, as instructed).
+- 2026-12-08 (late): S2, S3, S5, S6 DONE over Ω p = \bar F_p (`kac_omega` in Kac/Fund.lean, standard axioms,
+  `lake build QuiverMutation.Kac.CheckAxioms`). Status messages sent for S2, S3, S5, S6.
+  REMAINING: S4 = `Kac/Transfer.lean`: first-order sentence φ_{B0,α,N} with K ⊨ φ ↔ PhiN K B0 α N for every
+  field K (variables: entries of N matrix reps; indecomposable via isIndec_ofM_iff [∀ e, Hom ∧ idem → e=0 ∨
+  e=1]; non-iso via iso_ofM_iff; polynomials in FreeCommRing V → termOfFreeCommRing, realize_termOfFreeCommRing;
+  quantifiers Formula.iAlls/iExs). Then transfer: Ω p ⊨ ψ ∀p ⇒ ACF p ⊨ ψ (ACF_isComplete + model instance)
+  ⇒ ACF 0 ⊨ ψ (ACF_zero_realize_iff_infinite_ACF_prime_realize) ⇒ every alg. closed K. Final theorem
+  `kac_theorem` over any [Field K] [IsAlgClosed K]: (a) PhiN K B0 α 1 ↔ IsKMPosRoot (gcm B0) (toZ α);
+  (b) real ⇒ PhiN 1 ∧ ¬PhiN 2; (c) imaginary ⇒ ∀ N, PhiN N.
 - 2026-12-07: started. Read COMMON, blueprint, GAB journal, PLAN.
 - 2026-12-08: **`Kac/Fund.lean` BUILT: phi_fund (K-step over Ω p), kac_omega (Kac (a)+(b)+infinitely many
   over \bar F_p, unconditional)**. S6 DONE over Ω p. NEXT: S4 Lefschetz transfer to all ACF (Transfer.lean).
@@ -125,6 +138,12 @@ F_{q^d}-form, indec by σ-invariance + KS; F3: ND) · `Count` (|Fix_e(β)| = Σ_
 I_α = Σ_{d|α} I^{(d)}; induction ⇒ N_α(q) orientation independent; ≥N classes over Ω orientation indep.).
 
 ## Log
+- 2026-12-08: `Kac/Transfer.lean` BUILT: eqF/homF/prodF/eqMF/indecF/isoF/bodyF/phiF, realize_* lemmas,
+  **realize_phiF** (K ⊨ phiF ↔ PhiN K B0 α N, any field), **transfer_sentence** (ACF_isComplete +
+  Lefschetz), phiN_of_omega/not_phiN_of_omega, **kac_theorem**, **kac_theorem_rep**. S4 DONE.
+- 2026-12-08: harness restart; coordinator committed S6 work (c6c289cb). All modules build. NOW writing
+  `Kac/Transfer.lean` per the S4 plan in *Current state* (Formula.iInf/iAlls/iExs, eqF via
+  termOfFreeCommRing, realize_phiF, transfer_sentence via ACF_isComplete/Lefschetz, kac_theorem).
 - 2026-12-08: S3a `Kac/Fields.lean` BUILT (Ω p, frob p r, Fq p r, card_Fq, exists_mem_Fq(_finset)).
   S3b `Kac/MatRep.lean` BUILT (MR, VM, ofM, IsHomM, homOfM/matOfHom, isIndec_ofM_iff, iso_ofM_iff,
   exists_ofM, MR.map/VM.map, iso_map(') , isIndec_of_map, isIndec_map_aut_iff).

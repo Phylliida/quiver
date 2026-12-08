@@ -1,4 +1,4 @@
-import QuiverMutation.Kac.Fund
+import QuiverMutation.Kac.Transfer
 
 /-! Axiom check for the Kac (KAC agent) headline theorems. -/
 
@@ -19,3 +19,7 @@ import QuiverMutation.Kac.Fund
 #print axioms QuiverMutation.KacThm.exists_bricks
 #print axioms QuiverMutation.KacThm.phi_fund
 #print axioms QuiverMutation.KacThm.kac_omega
+#print axioms QuiverMutation.KacThm.realize_phiF
+#print axioms QuiverMutation.KacThm.transfer_sentence
+#print axioms QuiverMutation.KacThm.kac_theorem
+#print axioms QuiverMutation.KacThm.kac_theorem_rep

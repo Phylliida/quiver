@@ -1,0 +1,11 @@
+import Mathlib
+#check @Matrix.card_GL_field
+#check @Matrix.rank_mul_le_right
+#check @Matrix.rank_le_card_height
+#check @Matrix.rank_eq_finrank_span_cols
+#check @LinearMap.exists_leftInverse_of_injective
+#check @LinearMap.exists_rightInverse_of_surjective
+#check @Module.finBasisOfFinrankEq
+#check @Matrix.rank
+#check @LinearMap.finrank_range_add_finrank_ker
+#check @Matrix.rank_le_width

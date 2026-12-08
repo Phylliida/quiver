@@ -236,7 +236,9 @@ sink of `Q` and `α ≠ e_i`, isoclasses of indecomposables of dimension `α` fo
 Together with §3 this proves Kac's theorem (a), (b) and the infinitude for imaginary roots over every
 algebraically closed field. ∎
 
-## 6. Formalization map (planned files, `lean/QuiverMutation/Kac/`)
-`IndecCount` (§1, done) · `Fields` (Ω, σ_q, F_q, Lemma A) · `BaseChange` (Lemma B) · `Lang` (Lemma C, D) ·
-`Restrict` (Lemma E) · `Orbits` (Prop. F, Thm G) · `KacLemma` (5.1–5.2) · `BrickCount` (5.3–5.6) · `Tower`
-(5.7) · `Fund` (5.8) · `Assembly` (5.5, S5) · `Transfer` (§3) · `Main`.
+## 6. Formalization map (as built, `lean/QuiverMutation/Kac/`, namespace `QuiverMutation.KacThm`)
+`IndecCount` (§1) · `Fields` (Ω, σ_q, F_q, Lemma A) · `MatRep` (matrix reps) · `BaseChange` (Lemma B) ·
+`Lang` (Lemmas C, D) · `ClassOps` (class sums/base change; replaces Lemma E: F2 applies descent to ⊕ of an
+orbit) · `Orbits` (Prop. F) · `Count` (Thm G) · `Reflect`, `Assembly` (§4, §5.5) · `KacLemma` (5.1–5.2) ·
+`LinCount` (5.3–5.4) · `NonBrick` (5.5) · `BrickCount` (5.6) · `Tower` (5.7) · `Fund` (5.8, `kac_omega`) ·
+`Transfer` (§3, `kac_theorem`, `kac_theorem_rep`).

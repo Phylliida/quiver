@@ -1,0 +1,10 @@
+import Mathlib
+#check @RingHom.map_mulVec
+#check @Matrix.linearIndependent_cols_iff_isUnit
+#check @exists_linearIndependent
+#check @Submodule.exists_le_ker_of_lt_top
+#check @Module.exists_dual_map_eq_bot_of_lt_top
+#check @Finite.exists_ne_map_eq_of_infinite
+#check @Fintype.linearIndependent_iff
+#check @LinearIndependent.comp
+#check @Matrix.mulVec_smul
