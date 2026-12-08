@@ -19,3 +19,10 @@ every point regular with a chart; "cone singularity" = nondegenerate indefinite 
 quadrant claim proved for z > 2 (for z < −2 the components lie in the mixed quadrants); Thm 1.2 (5) read with
 the §5 domain F (z′ ≥ 2) — the literal statement fails on cluster-acyclic triples, e.g. the orbit of (5,5,25)
 contains (0,−5,−5) and (5,−5,−25).
+
+## Our own writeup (found by agent FNP, 2026-12-07)
+
+`writeup/acyclicity.tex` ~l.467 (Fomin–Neville small pair): the "proper cyclic order" used for Q there is **not** an
+order in Λ(Q) (`FNPair.smallQ_not_inLambda`); every Λ(Q)-companion has cosquare characteristic polynomial
+x⁴+9x³+16x²+9x+1 vs Q′'s x⁴+17x³+17x+1 (computation, not formalized), so no Λ-companion of Q is congruent to Q′'s.
+The sentence should be qualified accordingly.

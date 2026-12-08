@@ -30,7 +30,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | POLY | §2.3 polygon-area invariant (rank 2) | DONE (PolyArea/: 2,445 lines; invariance, signature, ≤1 expanding eigenvalue) |
 | WEAK | §2.4 corank-1 weak sources decidable (FLAT-DECIDABILITY Thm 3, Thm 4) | DONE (KDescWeak/: 1,464 lines; Thms 2–4 as deciders) |
 | NPH | §2.5 Tang §9 strong NP-hardness (X3C) | DONE (TangNP/: 4,284 lines; tang_strong_np: X3C reduction, correctness, sizes, cost) |
-| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | RUNNING (ac4afcf96a4ada7d8) |
+| FNP | §2.6 FN pair: congruent companions, not mutation equivalent | DONE (FNPair/: ~1,225 lines; congruence_not_complete, Warkentin fork lemma, forkless closure) |
+| CONGMA | research: on mutation-acyclic quivers, is integral congruence of Λ-companions strictly coarser than the braid orbit (= mutation class by `CK.braidOrbit_iff_mutEquiv`)? Is FN's big pair in one signed braid orbit? | open questions, low priority |
 | BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
 | LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | |
@@ -41,8 +42,8 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | RUNNING (afee6976a26ada6d8) |
-| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | RUNNING |
-| GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | |
+| COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | RUNNING (adf5d5adda12e6f39) |
+| GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | RUNNING |
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |
