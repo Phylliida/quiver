@@ -20,8 +20,9 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | DONE (BBH/ now 5,487 lines; 4 paper errata proved, see BBH-ERRATA.md; HH¹ identification not expressible in Mathlib) |
 | LAU2 | FZ IV Prop 3.6 second half: F-polynomials F_{ℓ;t} ∈ ℤ[y] (define F-polynomials in ClusterAlg setting) | DONE (FPoly/GVec, 787 lines: F ∈ ℤ[y], Prop 5.1/5.2, separation formula, g-vectors at initial seed unconditional) |
 | FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | RUNNING (a0050cf84a5469569) |
-| QP | RUNNING as QP2 (a5065ec7736b6be08; QP died of context overflow after splitting existence + Prop 4.10) — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
-| FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
+| QP | DONE (QP/: 11,810 lines, 64 theorems: DWZ I Props 2.4–4.10, Thm 4.6 splitting with uniqueness, Thms 5.2, 5.7, graded/AO 6.6, Casals link) — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
+| FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | folded into FPCONJ part 3 |
+| QP3 | DWZ I Prop 4.5 (Jacobian algebra unchanged by trivial summand) and any remaining DWZ I statements | small; fold into SC phase 1 |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n` (wild: `CKWild.calderoKeller_wild`; PSD: CKF; disconnected via components); then unconditional `cor_class`, canonical companions L3, GI theorem §3.4 (MutEquiv version of `Inv.reflEquiv_quiverOfGraph_iff`), BRAID remainder (Theorem A for finite/affine and disconnected Q, Cor 1 of the braid note); dedupe `inLambda_refl_of_upper` | DONE (CK/: 2,039 lines; calderoKeller ∀ n, cor_class', GI lower bound, canonical companions, braid orbit complete invariant) |
 | GIUP | GI upper bound (PAPER-DRAFT): algorithmic slope-reference construction with cost bound, component matching, poly-time reduction to a weighted-digraph isomorphism oracle in the library's cost model (`E2E/`, `DecideCost.lean`), correctness + cost | DONE (GIUp/: 2,248 lines; mutEquiv_reduces_to_iso, cost (n+s+3)^274, ≤ n³ oracle calls) |
@@ -43,10 +44,10 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | RUNNING as FZFT2 (ab1dc1cbe84a414fd; FZFT died of context overflow after Thm 1 + 2a) |
 | COQ | §4 FN/NT COQ theory: proper mutation = braid move in general, [FN Thm 2.16] | DONE (COQ/: 4,548 lines, 34 theorems incl. FN Thms 2.14, 7.1, 14.3, 19.1, Neville Thm 1.1; FN Prop 5.6 erratum) |
-| COQ2 | remaining FN/Neville: FN Thm 2.16, Prop 3.1, Thm 11.17 (sub-COQ form), Props 13.2/13.5/13.11, Thm 15.3 (uses FiniteType), Thm 15.7, Cor 15.12, Props 16.10/16.13, Cor 19.3, Prop 19.5, Thm 19.8, §9–10 example formulas (A_n polynomial etc.); Neville Prop 3.21, Cors 7.2/7.6–7.8; corrected Prop 5.6 | RUNNING |
+| COQ2 | remaining FN/Neville: FN Thm 2.16, Prop 3.1, Thm 11.17 (sub-COQ form), Props 13.2/13.5/13.11, Thm 15.3 (uses FiniteType), Thm 15.7, Cor 15.12, Props 16.10/16.13, Cor 19.3, Prop 19.5, Thm 19.8, §9–10 example formulas (A_n polynomial etc.); Neville Prop 3.21, Cors 7.2/7.6–7.8; corrected Prop 5.6 | RUNNING (aec1b439727e591dd) |
 | GAB | §4 BGP reflection functors, Gabriel's theorem; Kac's theorem | RUNNING (a6fbcda4323961c0e) |
 | KACPAR | Kac's theorem part (c): an imaginary root α has a (1 − q(α))-parameter family (needs Lang–Weil / dimension theory of varieties, not in Mathlib) | huge; after GAB's (a)+(b) |
-| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | blueprint first, huge |
+| SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | RUNNING (blueprint first) |
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |
 | MCM | §4 McMullen Lehmer bound | large |

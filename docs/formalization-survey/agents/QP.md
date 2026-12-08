@@ -135,9 +135,15 @@ See BLUEPRINT.md (milestones M1–M7).
   EULER-NOTE §2).
 
 # QP2 (continuation agent, 2026-12-07)
-## QP2 Current state
-- Started. Read COMMON.md, journal, blueprint. Next: survey declarations of Unique/Split/SplitThm/Canonical/QP/PreMut,
-  then Prop 4.9.
+## QP2 Current state (2026-12-07, FINAL)
+- GOAL COMPLETE, all built, `lake build QuiverMutation.QP.CheckAxioms` OK, 64 theorems checked, all
+  [propext, Classical.choice, Quot.sound]; no sorry/axiom.
+- §4: Prop 4.9 (GRightEquiv.cancel_trivial, Cancel.lean), Prop 4.4 (GQP.IsTrivial.exists_std), Thm 4.6 uniqueness
+  (GQP.split_unique, SplitUnique.lean; tdim invariant TrivDim.lean), faithful (4.2) + A_triv = ∂S⁽²⁾
+  (GQP.splitting_theorem, GQP.cancel_trivial_DWZ, DWZ.lean).
+- §5: Thm 5.2 (GRightEquiv.preMut; Brk.lean, Strip.lean, MutWellDef.lean), Cor 5.4 (IsGradedMutL/R.rightEquiv),
+  Prop 5.1 (preMut_sum_away), Thm 5.7 (mutation_involutive_raw, GQP.IsGradedMutL/R.involutive; Invol*.lean),
+  faithful forms GQP.preMut_rightEquiv_DWZ, GQP.mutation_DWZ, GQP.mutation_involutive_DWZ (DWZ5.lean).
 ## QP2 Log
 - QP2 PLAN (file QP/Cancel.lean = Prop 4.9): order T.sum P (κ = inlData, ι = inrData), projection p : SubstData
   (Qc.sum Q) Q (inl ↦ 0, inr ↦ arr). From GRightEquiv.data get x,y. (c) κ(arr c) ∈ jac(κT+ιS) (T trivial,
@@ -206,3 +212,34 @@ See BLUEPRINT.md (milestones M1–M7).
       (DWZ (5.11)); Step1 b ↦ -b; Step2 [ba] ↦ [ba] + ba (φ₂[S] ~ S + Σ [ba] f(a,b), via brk/expD:
       φ₂ ∘ (old-embedding) = expansion on [S]); Step3 [a*b*] ↦ [a*b*] - f(a,b).
   (E) assembly with Thm 5.2 + split_unique.
+- QP2: BUILT Invol.lean part 1: killData (+pathImg, coeff, sub_killData_support), rhoA (+orbit, head), deg_of_mem_orbit,
+  mem_w_of_mem_orbit, pushF_rhoA_support, fDec (+corner, mem, homog, avoids), decomp_first, addData (+comp_neg, graded),
+  negData (+comp, graded).
+  Part 2 design (on Q̃̃ directly): OB b=(b*)* (3rd slot), OA a=(a*)* (4th slot), OBA b a = old[ba], ST b a=[a*b*];
+  ιArr : Q.Arr → Q̃̃ (old-old / OA / OB), ι = embData. Step0: S2 = oldEmb₂[S] + ΣΣ OBA·ST + ΣΣ ST·(OB·OA)
+  (pushF_rotOff_eq, brk_of_avoids via expD∘oldEmb = kill(v-arrows), delta_eq at both levels, starA/starB equivs).
+  φ₁ = negData isOB; φ₂ = addData (OBA ↦ +OB·OA); K∘R = ι∘expD ⇒ R[S] = ιS₀ + G, G ~ Σ OBA·f (decomp_first);
+  φ₃ = addData (ST ↦ -f). Chain via CycEquiv.map, of_data with composite. Then relabel (Q̃̃, ιS + ΣOBA·ST) ≅ P ⊕ C.
+- QP2: InvolMain.lean part 2a BUILT (preMutQuiv_noTwoCycleAt, QQ, aStar/bStar/OB/OA/ST/OBA, iotaArr(+hd/tl/old/a/b), iotaD, oldEmb, pushF_rotOff_eq, isSF_hom_all, comp_expD_oldEmb, brk_of_avoids, avoids_bracket, delta_coeff_ne_zero, preMut_S_hd, brk_delta).
+- QP2: InvolMain.lean COMPLETE (Step 0): starA, starB, delta2_eq, preMut_preMut_S (raw data: bracket v (bracket v S + Δ) + Δ₂ = oldEmb[S] + ΣΣ OBA·ST + ΣΣ ST·(OB·OA)), isOB/isOBA/isST (Bool), avoids_arr_mul_arr, Avoids.add/neg/sub/mul, avoids_ev, avoids_hom. NEXT InvolSteps.lean: phi1=negData isOB; g₂/phi2; comp_K_R; G; decomp; g₃ := Σ_p ite (x = ST p) (-f p) 0; phi3; chain.
+- QP2: InvolSteps.lean Step 1 BUILT (phi1, phi1_arr, phi1_oldEmb, cycEquiv_step1).
+- QP2: InvolSteps Step 2 infra BUILT (g2, g2_spec, phi2, phi2inv, phi2_comp, phi2inv_comp, phi2_arr, Kba, Kba_arr, comp_K_R). NEXT: Gpot + cycEquiv_step2, g3/phi3, chain.
+- QP2: InvolSteps Step 2 BUILT (Gpot, Gpot_eq/support/isPot/avoids, phi2_X1, oBA (+inj, range), cycEquiv_step2). NEXT Step 3 (g3 = Σ_p ite (x = ST p) (-fDec ..) 0, phi3) + chain + grading + relabel.
+- QP2: InvolSteps Step 3 BUILT (ST_inj, avoids_arr, avoids_iotaD, g3, g3_ST/not_ST/mem/corner/avoids, phi3, phi3inv,
+  phi3_comp, phi3inv_comp, phi3_fix, phi3_ST, phi3_X2). All Steps' CPA-level equalities done.
+- QP2 REMAINING for Thm 5.7 (exact plan):
+  (G) grading: d₁ = pmDeg Q v d ra rb, d₂ = pmDeg Q̃ v d₁ rb ra; oldEmb graded d₁→d₂; iotaD graded d→d₂ (OA: ra-(ra-d a));
+      phi2 graded (g2 OBA homog d b + d a); Gpot homog r; phi3 graded (r - (d b + d a) = (ra - d a)+(rb - d b)).
+  (H) P♯ := ⟨QQ, d₂, iotaD S + ΣΣ OBA·ST⟩; GRightEquiv P2 P♯ by of_data (Φ = φ₃φ₂φ₁, Ψ = φ₁φ₂⁻¹φ₃⁻¹), CycEquiv chain:
+      preMut_preMut_S, cycEquiv_step1, map φ₂, cycEquiv_step2, map φ₃, phi3_X2 (Y = iotaD S₀), iotaD S₀ ~ iotaD S.
+  (I) C := GQP on {x : QQ.Arr // isOBA x ∨ isST x}, T_C = ΣΣ arr⟨OBA⟩·arr⟨ST⟩, trivial; e := ofBijective
+      (Sum.elim iotaArr val) : Q.Arr ⊕ C.Arr ≃ QQ.Arr; of_relabel ⇒ P.sum C ≅ P♯.
+  (J) Thm 5.7 assembly: needs (B) trivial part of μ̃P has no arrows at v (tdim blocks at v = 0: trivSpan of
+      [S]+Δ: lenComp 2 Δ = 0, [S] avoids stars) ⇒ NoTwoCycleAt for P₁ and P₁ ⊕ T; (C) Prop 5.1
+      μ̃(P₁ ⊕ T) ≅ μ̃P₁ ⊕ T (T away from v); then Thm 5.2 + split_unique.
+- QP2: InvolFinal.lean BUILT: hom_hom_of_comp_id, comp3_eq_id, d2, oldEmb_isGraded, iotaD_isGraded, g2_homog, phi2_isGraded, Gpot_homog, g3_homog, QQ_noLoops, Psharp, preMut_preMut_equiv (μ̃_{rb,ra} μ̃_{ra,rb} P ≅ P♯). NEXT (I) C + relabel, (B), (C) Prop 5.1, (J).
+- QP2: InvolFinal += QC, classify_QC, iota_cases, iotaInv, iotaArr_injective, iotaArr_not, d2_iotaArr, CGQP, CGQP_isTrivial (BUILT). NEXT: eC relabel + sum_C_equiv_Psharp; then (B) tdim_preMut_v, (C) Prop 5.1, (J).
+- QP2: InvolFinal += eC, eC_hd/tl, eCD, eCD_inl, sum_C_equiv_Psharp, preMut_preMut_split (μ̃_{rb,ra}μ̃_{ra,rb}P ≅ P ⊕ C, C trivial) BUILT. Lesson: map_add on GQP-typed sums: use erw / named SubstData + show. NEXT (B) tdim at v, (C) Prop 5.1, (J) Thm 5.7.
+- QP2: InvolThm.lean part B BUILT (Avoids.cder, lenComp_two_delta, path_tl/hd_of_letters, blk_eq_zero_of_avoids, tdim_preMut_at, trivial_part_away). NEXT (C) Prop 5.1: p51Arr/p51Inv/p51D, delta reindex, brk_expD argument; then (J).
+- QP2: InvolThm += IsSF.add, IsNice.add, p51Arr/p51Inv/bijective/hd/tl, p51D, p51_delta, isNice_of_away, p51_potential BUILT. NEXT: preMut_sum_away (Prop 5.1), noTwoCycleAt lemmas, mutation_involutive_raw, IsGradedMutL/R.involutive, DWZ form.
+- 2026-12-07 QP2: InvolThm COMPLETE: preMut_sum_away (= DWZ PROP 5.1), noTwoCycleAt_of_gArrows/left/of_mut, mutation_involutive_raw, GQP.IsGradedMutL.involutive / IsGradedMutR.involutive (= DWZ THM 5.7 graded). NEXT: DWZ5.lean faithful (4.2) forms, CheckAxioms, final report.

@@ -149,3 +149,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 22:41 COQ committed b360b4d7 (FN erratum recorded; prop56.py rescued from /tmp). COQ2 LAUNCHED = aec1b439727e591dd (COQ2/). Running: GAB, QP2, FPCONJ, FZFT2, COQ2.
 - 22:42 GAB K0 done (KacRoots.lean: IsPosRe/IsFund/IsPosIm/IsKMPosRoot, Kac Prop 3.12, Lemma 5.3, orbit meets antidominant chamber once, real/imag disjoint, reflect, reduce). Gabriel/ 4714 lines. Next (3) BGP bijection, then (a)+(b). Snapshot commit.
 - 22:46 GAB (3) done (ReflBij.lean: BGP bijection on indecomposable isoclasses α ≠ e_v ↔ s_v α; 29 thms). KAC-BLUEPRINT §5 route S1-S6 (~9-11k lines); starting S1 Krull-Schmidt. Snapshot commit.
+- 22:48 QP2 DONE (QP/ +4.3k lines; 64 thms: Prop 4.4, 4.9, Thm 4.6 uniqueness + DWZ form, Thm 5.2, Cor 5.4, Prop 5.1, Thm 5.7 involutive, DWZ5 faithful). Not done: optional Prop 4.5. Reviewing.

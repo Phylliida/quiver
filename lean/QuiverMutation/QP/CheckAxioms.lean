@@ -4,6 +4,8 @@ import QuiverMutation.QP.Calc
 import QuiverMutation.QP.SplitUnique
 import QuiverMutation.QP.DWZ
 import QuiverMutation.QP.MutWellDef
+import QuiverMutation.QP.InvolFinal
+import QuiverMutation.QP.DWZ5
 import QuiverMutation.QP.Canonical
 
 /-! Axiom check for the headline theorems of `QuiverMutation.QP`. -/
@@ -61,3 +63,16 @@ open QuiverMutation.QP
 #print axioms psi_comp
 #print axioms psi_delta
 #print axioms GRightEquiv.preMut
+#print axioms GQP.IsGradedMutL.rightEquiv
+#print axioms GQP.IsGradedMutR.rightEquiv
+#print axioms preMut_preMut_equiv
+#print axioms CGQP_isTrivial
+#print axioms preMut_preMut_split
+#print axioms trivial_part_away
+#print axioms preMut_sum_away
+#print axioms mutation_involutive_raw
+#print axioms GQP.IsGradedMutL.involutive
+#print axioms GQP.IsGradedMutR.involutive
+#print axioms GQP.preMut_rightEquiv_DWZ
+#print axioms GQP.mutation_DWZ
+#print axioms GQP.mutation_involutive_DWZ
