@@ -133,3 +133,76 @@ See BLUEPRINT.md (milestones M1–M7).
 ## Log
 - 2026-12-07: journal created; papers downloaded and read (DWZ §2–5, appendix; AO §6.3; FPST/Graded.lean;
   EULER-NOTE §2).
+
+# QP2 (continuation agent, 2026-12-07)
+## QP2 Current state
+- Started. Read COMMON.md, journal, blueprint. Next: survey declarations of Unique/Split/SplitThm/Canonical/QP/PreMut,
+  then Prop 4.9.
+## QP2 Log
+- QP2 PLAN (file QP/Cancel.lean = Prop 4.9): order T.sum P (κ = inlData, ι = inrData), projection p : SubstData
+  (Qc.sum Q) Q (inl ↦ 0, inr ↦ arr). From GRightEquiv.data get x,y. (c) κ(arr c) ∈ jac(κT+ιS) (T trivial,
+  cder_emb/_of_not_range); x maps jac(κT+ιS) into jac(κT+ιS') (mem_jac_iff_map + cder_eq_of_cycEquiv); p maps
+  jac(κT+ιS') into jac S' (jac_le_of with I = comap, closed). ψ := comp p (comp x ι). linPart: (comp p x).x (inl c)
+  ∈ M2 ⇒ L(inl c)(inr a) = 0 ⇒ L = fromBlocks _ 0 _ L22, det ⇒ L22 invertible, ψ.linPart = L22 ⇒ bijective.
+  y := pxκT ∈ span sqSet (eq_sum_single_mul_stripL with n=2). rightEquiv_of_sq based at S'. GQP.repot helper.
+  THEN uniqueness: tdim (finrank of block proj. of lenComp 1 '' jac) invariant; IsStd (sums of pairQPs) + uniqueness
+  of standard trivial QPs by extraction induction; relabel from gArrows equality; assembly.
+- 2026-12-07 QP2: BUILT QP/Cancel.lean: GQP.repot, jac_congr, hom_eq_zero_of_x, isClosedSet_comap, hom_mem_of_jac,
+  projData (+_inr/_inl/isGraded/linPart), linPart_inrData, sum_arr_sum, cder_sum_inl/inr,
+  GRightEquiv.cancel_trivial = DWZ PROP 4.9 (graded; S need not be reduced). Lessons: Quiv.sum instance paths break
+  `rw` — use `let L' : Matrix (A ⊕ B) .. := ..` ascriptions, `show`, `split_ifs` instead of if_pos/if_neg.
+- QP2 PLAN uniqueness (detailed):
+  (S) SplitThm.lean: inductive IsStd (empty | (pairQP ..).sum P); exists_split_std (old proof, Pt standard);
+      exists_split derived (IsStd.isTrivial).
+  (D) TrivDim.lean: Dsp S := (jac S).map lenComp1; blk d i j g z := ev j * homComp d g z * ev i (arrows i→j);
+      tdim P i j g := finrank (map blk (Dsp P.S)). Invariance via Prop 3.7 (mem_jac_iff_map), Λ := lenComp1 ∘ φ,
+      lenComp1 (φ z) = Λ(lenComp1 z) for z ∈ M1, blk'∘Λ = Λ∘blk, Λ'Λ = id on degree-1 ⇒ finrank equal (map_le both
+      ways; finite-dim since ⊆ span arr). Sum: Dsp(κSt+ιSr) = span arr∘inl (⊆ via closed ideal
+      I = {z ∈ M1 | coeff (inr a) = 0}); finrank of block = card (lin. indep. of arrows) = count gArrows Pt.
+  (U) StdUnique: swap pair, extract lemma, std_unique by induction; triv ≅ std (exists_split_std + tdim ⇒
+      reduced part has no arrows ⇒ ≅ empty). Assembly: tdim ⇒ gArrows Pt = Pt'; cancel ⇒ gArrows Pr = Pr';
+      relabel Pr' to Pr.Q (equiv from gArrows equality, sigma fibers); cancel_trivial.
+- QP2: SplitThm += GQP.IsStd, IsStd.isTrivial, exists_split_std (exists_split derived). BUILT TrivDim.lean part 1:
+  lenCompLin, lenComp_one_hom, lenComp_one_eq_sum, linearIndependent_arr, blkLin (+coeff, lenComp/hom commute),
+  Dsp, tdim, tdim_eq_of_rightEquiv (invariance). Next: tdim_sum via projData (p z ∈ jac Sr ⊆ M2 ⇒ inr-coeffs 0).
+- QP2: BUILT TrivDim.lean complete: inl_arr_mem_jac, proj_mem_jac, coeff_proj_ofArr, Dsp_sum, tdim_sum (= count of
+  arrows of trivial part), tdim_trivial. Next: SplitUnique.lean (pair swap, extract, std_unique, triv_std,
+  exists_relabel_of_gArrows_eq, GQP.split_unique).
+- 2026-12-07 QP2: BUILT SplitUnique.lean: mem_gArrows, gArrows_empty, mem_gArrows_pair, pairQP_swap, IsStd.extract,
+  IsStd.rightEquiv_of_gArrows, GQP.rightEquiv_empty_of_isEmpty, IsTrivial.exists_std (= DWZ PROP 4.4 graded),
+  exists_relabel_of_gArrows_eq, GQP.split_unique / split_unique' (= DWZ THM 4.6 UNIQUENESS, AO 6.6 graded).
+  CheckAxioms extended (all [propext, Classical.choice, Quot.sound]). Goal (1) DONE.
+  NEXT: §5. Thm 5.2 (mutation respects r.e.) and Thm 5.7 (involutive). Then (4.2)-faithful restatements.
+- QP2: BUILT DWZ.lean: trivSpan (= ∂S⁽²⁾), lenComp_one_cder, Dsp_eq_trivSpan, tdim_eq_finrank_trivSpan, GQP.canonize
+  (+ trivial/reduced/r.e./(4.2)), GQP.splitting_theorem (= DWZ THM 4.6 / AO 6.6 faithful, (4.2), dims = ∂S⁽²⁾ blocks,
+  uniqueness), GQP.cancel_trivial_DWZ (= Prop 4.9 faithful). Goal (3) for §4 DONE.
+- QP2 §5 DESIGN (Thm 5.2, direct, no Q̂): v fixed, Q no loops, NoTwoCycleAt v.
+  brk : CPA Q → CPA Q̃ coefficientwise (brk f p̃ = [p̃ star-free] f(expand p̃)); bracket v S = brk(pushF rotOff S).
+  expD : SubstData Q̃ Q (c ↦ c, [ba] ↦ ba, stars ↦ 0). Facts: (B2) brk(f g) = brk f brk g if ev v * g = 0;
+  (B3) brk(arr c), brk(ba) = [ba], brk(ev w) (w≠v); (B4) brk respects CycEquiv of nice potentials (orbit sums:
+  orbit(expand p̃) ∩ nice = expand(orbit p̃)); (B6) homogeneity.
+  ψ : SubstData Q̃ Q̃': c ↦ brk(φc), [ba] ↦ brk(φb φa), a* ↦ Σ_{a'} brk(N_{a a'}) a'*, b* ↦ Σ_{b'} b'* brk(M_{b' b}),
+  where φ(a) = Σ_{a'} a' C_{a'a} (stripL), N := φ(C') (C' from φ⁻¹) so CN = NC = I by uniqueness of the
+  decomposition; φ(b) = Σ D_{bb'} b', M := φ(D'). (L) ψ∘brk = brk∘φ on nice elements. ψ'∘ψ = id (ψ' from φ⁻¹) ⇒
+  bijective. ψ([S]) = brk(φ S₀) ~ brk(S'₀) = [S']; ψ(Δ) ~ Δ' by rotating brk(M) to the front.
+  Thm 5.7 needs: Prop 5.1 (preMut of sum with summand away from v), μ̃² ≅ Q ⊕ C computation, Steps 1-3.
+- QP2: BUILT Brk.lean part A (SF, flatMap_expand_inj, expandPath_injective, sf_hd_tl, exists_expand, sf_rot/iterate, expandPath_isCyc, expandPath_rot, expandPath_iterate_mem_orbit, exists_of_mem_orbit_expand).
+- QP2: BUILT Brk.lean parts B,C: expX/expD, expD_pathImg, coeff_expD_expand, IsSF/IsNice, brk (bracket_eq_brk rfl), brkLin + linearity, brk_expD, expD_brk, IsSF.mul, IsNice.mul, brk_mul, brk_isPot, brk_homog, osum_brk, brk_cycEquiv, isSF_arr/ev, IsSF.hom, isNice_iff, IsNice.map, brk_ev, brk_arr_old, brk_arr_mul_arr. NEXT: MutWellDef.lean (matrices C,N,D,M; ψ; Thm 5.2).
+- QP2: BUILT Strip.lean (cons_take/drop_one, stripLLin, coeff_stripL_ofArr, eq_sum_arr_mul_stripL, stripL_arr_mul, ev_mul_stripL, stripL_mul_ev, stripL_eq_zero_of_hd, stripR (+Lin, eq_sum_stripR_mul_arr, stripR_mul_arr, corners, stripR_eq_zero_of_tl), SubstData.stripL_identity (CN=1), stripR_identity (MD=1)). NEXT: MutWellDef.lean piece 1 (psiX, psi, expD∘ψ = x∘expD, ψ∘brk = brk∘x).
+- QP2: MutWellDef piece 1 BUILT (helpers brk_ev_mul/brk_mul_ev/brk_mem_M_one/isNice_*/CycEquiv.sum'/isHomog_stripL/R/sum_subtype_of_zero, Nmat, Mmat, psiX, psi, expD_comp_psi, isSF_psiX, psi_brk). NEXT piece 2: psi_comp (ψ_y ψ_x = id), psi_isGraded; piece 3: psi(S̃) ~ S̃', Thm 5.2.
+- QP2: MutWellDef piece 2 BUILT (hom_hom_of_comp, psi_comp = ψ_y∘ψ_x = id, psi_isGraded). NEXT piece 3 (isNice_pushF_rotOff, single_deltaPath, psi_delta, psi_bracket, GRightEquiv.preMut = Thm 5.2).
+- 2026-12-07 QP2: BUILT MutWellDef.lean complete: rot_hd_of_cons, isNice_pushF_rotOff, single_deltaPath, pairEquiv, delta_eq, psi_delta (ψΔ ~ Δ'), psi_bracket, GRightEquiv.preMut = DWZ THM 5.2 (graded, any ra+rb=r). Axioms OK. NEXT: Cor 5.4 (mutation well-defined: IsGradedMutL unique up to r.e.), then Thm 5.7.
+- QP2: MutWellDef += GQP.IsGradedMutL.rightEquiv / IsGradedMutR.rightEquiv (= DWZ COR 5.4/Def 5.5, AO Def 6.8 well
+  defined). Imports SplitUnique now.
+- QP2 PLAN Thm 5.7 (graded form: μ^R_v ∘ μ^L_v ≅ id and μ^L∘μ^R ≅ id; constants (ra,rb) then (rb,ra)):
+  (A) Inv1: preMutQuiv_noTwoCycleAt (stars at v; a 2-cycle a*,b* ⇒ 2-cycle a,b in Q); NoTwoCycleAt ↔ gArrows criterion
+      (invariant under equal gArrows).
+  (B) tdim(μ̃P) blocks at v vanish ([S]⁽²⁾ avoids stars; Δ cubic) ⇒ trivial part T of μ̃P has no arrows at v ⇒ P₁ and
+      P₁ ⊕ T satisfy NoTwoCycleAt v.
+  (C) Prop 5.1: μ̃(P₁ ⊕ T) ≅ μ̃P₁ ⊕ T when T has no arrows at v (relabel PreMutArr(Q₁⊕T) ≃ PreMutArr(Q₁) ⊕ T.Arr;
+      bracket of the sum = relabelled bracket + T).
+  (D) main: μ̃_{(rb,ra)} μ̃_{(ra,rb)} P ≅ P ⊕ C, C = pairs ([ba],[a*b*]) trivial. Relabel Q̃̃.Arr ≃ Q.Arr ⊕ C.Arr:
+      old c ↦ c, (b*)* ↦ b, (a*)* ↦ a, [ba] ↦ C, [a*b*] ↦ C. S̃̃ = [[S]+Δ] + Δ₂ ~ [S] + Σ([ba][a*b*] + [a*b*] b a)
+      (DWZ (5.11)); Step1 b ↦ -b; Step2 [ba] ↦ [ba] + ba (φ₂[S] ~ S + Σ [ba] f(a,b), via brk/expD:
+      φ₂ ∘ (old-embedding) = expansion on [S]); Step3 [a*b*] ↦ [a*b*] - f(a,b).
+  (E) assembly with Thm 5.2 + split_unique.

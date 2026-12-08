@@ -306,17 +306,29 @@ lemma cycEquiv_sub_lenComp_two {Q : Quiv V} {S : CPA Q k} (hS : S.IsPot)
 lemma sub_lenComp_isReduced {Q : Quiv V} (S : CPA Q k) : lenComp 2 (S - lenComp 2 S) = 0 := by
   rw [lenComp_sub, lenComp_lenComp, sub_self]
 
-/-- **Splitting theorem, existence** (DWZ Thm 4.6, AO Thm 6.6; graded, for the generalized QPs of `GQP`): every
-graded QP is graded right-equivalent to the direct sum of a trivial graded QP and a reduced graded QP. -/
-theorem GQP.exists_split (P : GQP V k G r) :
-    ∃ Pt Pr : GQP V k G r, Pt.IsTrivial ∧ Pr.IsReduced ∧ GRightEquiv P (Pt.sum Pr) := by
+/-- **Standard trivial QPs**: finite direct sums of the pairs `pairQP` (the normal form of DWZ Prop. 4.4). -/
+inductive GQP.IsStd : GQP V k G r → Prop
+  | empty : GQP.IsStd GQP.empty
+  | cons (i j : V) (hij : i ≠ j) (da db : G) (hr : da + db = r) {P : GQP V k G r} :
+      GQP.IsStd P → GQP.IsStd ((pairQP i j hij da db hr).sum P)
+
+theorem GQP.IsStd.isTrivial {P : GQP V k G r} (h : P.IsStd) : P.IsTrivial := by
+  induction h with
+  | empty => exact GQP.empty_isTrivial
+  | cons i j hij da db hr _ ih => exact (pairQP_isTrivial i j hij da db hr).sum ih
+
+/-- **Splitting theorem, existence, with standard trivial part** (DWZ Thm 4.6 + Prop. 4.4, AO Thm 6.6): every
+graded QP is graded right-equivalent to the direct sum of a standard trivial graded QP (a sum of pairs `ab`) and a
+reduced graded QP. -/
+theorem GQP.exists_split_std (P : GQP V k G r) :
+    ∃ Pt Pr : GQP V k G r, Pt.IsStd ∧ Pr.IsReduced ∧ GRightEquiv P (Pt.sum Pr) := by
   induction h : Fintype.card P.Q.Arr using Nat.strong_induction_on generalizing P with
   | _ n ih =>
   by_cases hq : ∀ p : Path P.Q, p.IsCyc → p.len = 2 → osum P.S p = 0
   · -- base case: S ~ S - S⁽²⁾ is reduced
     let Pr : GQP V k G r := ⟨P.Q, P.d, P.S - lenComp 2 P.S, P.noLoops,
       P.isPot.sub (fun p hp => P.isPot p (coeff_ne_zero_of_lenComp hp)), P.homog.sub (isHomog_lenComp 2 P.homog)⟩
-    refine ⟨GQP.empty, Pr, GQP.empty_isTrivial, sub_lenComp_isReduced P.S, ?_⟩
+    refine ⟨GQP.empty, Pr, GQP.IsStd.empty, sub_lenComp_isReduced P.S, ?_⟩
     have h1 : GRightEquiv P Pr := GRightEquiv.of_bijective (P := P) (P' := Pr) (SubstData.id P.Q k)
       (by rw [id_hom]; exact Function.bijective_id) (isGraded_id P.d)
       (by rw [id_hom]; exact cycEquiv_sub_lenComp_two P.isPot hq)
@@ -365,7 +377,14 @@ theorem GQP.exists_split (P : GQP V k G r) :
           (inrData (pairQuiv (P.Q.hd a) (P.Q.tl a)) (P.Q.erase2 a b)).hom (pullback2 a b S'')) := by
       rw [hxS]; exact CycEquiv.refl _
     have e2 : GRightEquiv P1 (T.sum P'') := GRightEquiv.of_data (P := P1) (P' := T.sum P'') x y hxy hyx hxg hc
-    refine ⟨T.sum Pt'', Pr'', (pairQP_isTrivial _ _ _ _ _ hr).sum hPt'', hPr'', ?_⟩
+    refine ⟨T.sum Pt'', Pr'', GQP.IsStd.cons _ _ _ _ _ hr hPt'', hPr'', ?_⟩
     exact e1.trans (e2.trans (((GRightEquiv.refl T).sum e3).trans (GRightEquiv.sum_assoc T Pt'' Pr'').symm))
+
+/-- **Splitting theorem, existence** (DWZ Thm 4.6, AO Thm 6.6; graded, for the generalized QPs of `GQP`): every
+graded QP is graded right-equivalent to the direct sum of a trivial graded QP and a reduced graded QP. -/
+theorem GQP.exists_split (P : GQP V k G r) :
+    ∃ Pt Pr : GQP V k G r, Pt.IsTrivial ∧ Pr.IsReduced ∧ GRightEquiv P (Pt.sum Pr) := by
+  obtain ⟨Pt, Pr, h1, h2, h3⟩ := P.exists_split_std
+  exact ⟨Pt, Pr, h1.isTrivial, h2, h3⟩
 
 end QuiverMutation.QP
