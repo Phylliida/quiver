@@ -1,0 +1,6 @@
+/home/bepis/math/quiver-mutation/docs/formalization-survey/sc/scratch/C_hH.lean:108:8: warning: declaration uses `sorry`
+/home/bepis/math/quiver-mutation/docs/formalization-survey/sc/scratch/C_hH.lean:108:8: error: (kernel) deterministic timeout
+
+real	5m25.751s
+user	5m20.504s
+sys	0m3.807s

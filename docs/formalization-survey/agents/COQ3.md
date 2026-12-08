@@ -9,10 +9,28 @@ Ex 9.5, 9.6 lattice claims, Ex 10.5-10.7, cosquare matrices Ex 10.1-10.3. Comple
 Lean dir lean/QuiverMutation/COQ3/ (+ may edit COQ/, COQ2/).
 
 ## Current state
-- 2026-12-08 start.
+- 2026-12-08: Step 0 COQFIX DONE (build EXIT 0, coordinator messaged). Thm 2.16 DONE: COQ3/LP.lean (fn_thm_2_16, lpSet_eq_polyhedron, std axioms; COQ3/CheckAxioms.lean). NEXT: Thm 19.8.
 
 ## Plan
-0. COQFIX.
+0. COQFIX. DONE.
+1. Thm 2.16 (COQ3/LP.lean). Model: lpSet B len C w ⊆ (Fin n → Fin n → ℝ): edges: 1≤θuv≤n-1, θvu=n-θuv;
+   non-edges θ=0; cycles Σ_j θ(C j, C j+1) = n(ℓ_i + w_i). SpansH1: every integer circulation f (antisym,
+   supp on edges, Σ_v f u v = 0) is ℤ-comb of cycVec C_i. Construction lpOrder: G = SimpleGraph.fromRel
+   (B u v ≠ 0); root r(v) = (connectedComponentMk v).out; walk p_v (Reachable.some); R v = Σ_darts θ;
+   x v = R v - n⌊R v / n⌋; order by Lex (x v, v) (own rank fn on LinearOrder keys).
+   Key lemma (no parity): for any list l of edge pairs, S(l)=Σθ = Σ_{u<v} vec_l(u,v) θ(u,v) + n·N.
+   So closed walk sums ∈ nℤ ⇒ R v − R u − θ u v ∈ nℤ ⇒ θ = x_v − x_u + n[x_v<x_u] ⇒ Σθ over C = n·desc,
+   wind = desc − ℓ. Converse (Lemma 3.x lp feasible): θ_o(u,v) = pos v − pos u + n[pos v<pos u].
+   Also: lpSet = {θ | ∀ c ∈ L, c.1 θ ≤ c.2} with |L| = 4n²+2m (O(n²+m) linear inequalities).
+2. Order now: (a) cosquares Ex 10.1-10.3 general n (famMat arrA/arrD/arrE from COQ2/TreeAlex; prove
+   Uᵀ M = U); (b) Ex 9.5 (Q_m = quiv3 m m (-2); lattice = span of 4 cols; distinct for m ∈ ℕ via
+   L ∩ ℤt = (m²-4)ℤt), Ex 9.6 (quiv3 m 2 (δ-m); 9 cols = 8 cols; δ=10, m∈0..5: only coincidences
+   m=0~4, 1~5: equalities by explicit combos, inequalities by functional mod N; dMulti distinguishes);
+   (c) Thm 19.8: Lean form PMClass ↔ LOQOrbit for IsProperCOQ (B,o),(B',o') on Fin 3; ← via fn_cor_19_3
+   (LOQOrbit ↔ RMClass) + claims A (rev orbit has proper elt), B (two proper elts of a rev orbit are PM-equiv),
+   C (PMStep p q ⇒ ∃ proper p'∈R(p), q'∈R(q), PMClass p' q'); (d) Ex 10.5-10.7 (Δ of listed trees;
+   d_7 mod-3 congruence; enumerative claims need verified tree enumeration: attach-leaf + iso certificates);
+   (e) Prop 16.12 E^(1,1).
 
 ## Log
 - COQFIX edits done (2026-12-08): AlexLattice (fn_prop_8_6, fn_cor_8_7, fn_cor_8_8 [=old 8_9]; deprecated

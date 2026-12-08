@@ -7,12 +7,19 @@ g-vectors wrt arbitrary seeds + FZ IV 7.12 (discharge `SCBoth` in FK/Main.lean),
 Phase 1: blueprint docs/formalization-survey/sc/BLUEPRINT.md; message main with route + size. Phase 2: formalize.
 
 ## Current state
-2026-12-07: started. Created lean/QuiverMutation/SignCoh/ and docs/formalization-survey/sc/.
+2026-12-08: Phase 2. Algebra layer DONE and building (SignCoh/: Basic Series Group Ham Lead Kappa Log Complete
+Decomp LogS Par Psi PsiBij ThetaBij CSD, ~4100 lines, sorry-free): structure group, exp/log bijection, decomposition,
+ψ-coordinates bijection, CSD element, constancy. NEXT: mutation invariance per docs/formalization-survey/sc/MI-LEAN.md
+(files MISupp, MIConj, MIRel, MIFin, MIU), then facet induction + cluster side.
 
-## Plan
-1. Survey library: NZ.lean, cvec_signCoherent, FK/Main.lean (SCBoth), Laurent/FPoly.lean, GMat.lean, QP/, SignCoherence/.
-2. Read DWZ II (docs/papers/dwz-0904.0676), GHKK (download), alternatives.
-3. Blueprint.
+## Plan (Phase 2, Lean design decided 2026-12-07)
+Seed coordinates: everything for a matrix B on A := MvPowerSeries (Fin n) ℚ (cone ℕⁿ). Group element = family
+Φ : (Fin n → ℤ) → Module.End ℚ A (x-weight m), group law pointwise composition (subgroup of units of the Pi ring);
+conditions: unipotent (raises degree), multiplicative Φ_{m+m'}(FG)=Φ_m F Φ_{m'} G, t-fixing Φ_m(y^b F)=y^b Φ_{m+Bb}F,
+Poisson (P) on U_m := Φ_m 1. Euler derivations δ_i, bracket {F,G}=Σ B_ij δ_iF δ_jG, E_m = Σ m_i δ_i.
+Hamiltonian lemma: leading part w_i closed (δ_j w_i = δ_i w_j) ⇒ w_i = δ_i h.
+Cross-seed comparison only in MI via relabeling on the common cone.
+Files (SignCoh/): Basic (A, deg, supports, δ, bracket), Group, Exp, Lead, Decomp, Par, PsiBij, Dilog, CSD, MI*, Facet*, Main.
 
 ## Log
 - 2026-12-07 (1): Library: target = `∀ B0 skew, FK.RootSC B0` (FK/Defs.lean); then SCBoth trivial (mutateSeq/neg preserve skew)
@@ -39,3 +46,45 @@ Phase 1: blueprint docs/formalization-survey/sc/BLUEPRINT.md; message main with 
   exp bijection by order-by-order (BCH-lite), no BCH/log needed. Facet induction (Nakanishi II §3.2) with
   z = sum_{j != i} gamma_j g_j. Rejected: A (needs chi of complex varieties), Li-Pan 2201.01440 (unpublished),
   Plamondon/Nagao (heavier). Blueprint: docs/formalization-survey/sc/BLUEPRINT.md.
+- 2026-12-08: session resumed; Basic.lean builds. Coordinator check of MI (1)-(6) rank 2 passed (sc_mi_check.py). Next: SignCoh/Series.lean (EqUpTo, dsum, cont, eq_of_monomial, opExp + bilinear exp lemma, Neumann inverse).
+- Series.lean builds (EqUpTo, dsum, opExp, opExp_bilin, nInv). Next Group.lean: OpFam, IsGElt (unip, mult, tfix, poisson, supp), coeff_act formula, subgroup G B S of (OpFam n)ˣ.
+- Group.lean builds (IsGElt, coeff_act, suppIn lemmas, mul/one/nInv closure, subgroup G B S hS). Next Ham.lean: wbrL bilinear, monomial formula, Jacobi via monomial reduction, ham D_{h,m}, expG h ∈ G (unip, mult, tfix, poisson via opExp_bilin, supp).
+- Ham.lean builds: IsCL/bi_ext/tri_ext monomial reduction, ham_mul, ham_tfix, ham_wbr (Jacobi), expG, isGElt_expG. Next Lead.lean: hpart f d, raise_f, leading part additivity/closedness, hamOf + Hamiltonian lemma, kappa, then exp-bijection (log).
+- Lead.lean builds (hpart, raise_f, degGe_U, lead_add, lead_closed, hamOf, ham_lemma). Next Kappa.lean: kap f d, K1 hpart=euler kap, K2 support/homog, K3 additive, K4 kernel, K5 kap(expG h)=h, K6 conj invariance; geS subgroups, normality.
+- Kappa.lean builds (geS, kap, hpart_eq_euler_kap, coeff_kap_ne_zero, kap_mul, isGElt_geS_of_kap_eq_zero, kap_conj, kap_expG). Next Log.lean: unit API (G_mono, inv_val), E1 comparison, opExp_add_eqUpTo, BCH-lite, hpart_expG general, log existence+uniqueness (sequence h_d, limit).
+- Log.lean part1 builds (G_mono, inv_val_eq, IsGElt.ext, units_eq_one, inv_mul_mem_geS, opExp_add_eqUpTo, expG_add_eqUpTo (BCH-lite), expG_eqUpTo_of). Next part2: expU, logSeq recursion, log_exists, hpart_expG_one', expG_injective.
+- Log.lean builds fully: expU, kap_inv, hpart_expG_one', logSeq/LogInv, log_exists (logG), expG_injective. No sorry. Next: Decomp.lean (decomposition at z : N → Γ ordered group).
+- Complete.lean written (conj_mem_geS, mem_geS_iff_eqUpTo, eq_one_of_forall_geS, log_eqUpTo, complete); build slow (bg).
+  Plan Decomp.lean: zval z a = Σ a_i • z_i (Γ lin. ordered add group); Spos/Szero/Sneg AddClosed; hS0 : 0 ∉ S.
+  (a) mod-d uniqueness: if (g₊g₀g₋)⁻¹(h₊h₀h₋) ∈ G^{≥d} then g_*⁻¹h_* ∈ G^{≥d} (induction on e ≤ d, kap_conj + kap_mul,
+      disjoint supports). (b) ∀ d ∃ triple with (g₊g₀g₋)⁻¹ g ∈ G^{≥d} (induction; correction by expU of split kap).
+  (c) choose triples, compatibility by (a), `complete` for each component, limit decomposes exactly.
+- Complete.lean builds (12s). LESSON: kernel deterministic timeout came from defeq 'coeff a H' vs 'coeff a (logG ..)' with H a local lambda (kernel tries arg congruence, unfolds logSeq). Use explicit coeff_apply rewriting / top-level defs (diagLim + coeff_diagLim).
+- Decomp.lean builds (decomp_exists, decomp_unique, decomp_unique_mod at functional z:Fin n→Γ). Next: LogS (series log on 1+m: logS_mul, logS_map, supp, logS_expS), then Par.lean (∥ hom on G_0^(n) via P_n∘logS; xi-perturbation (minors, lex) for existence; theta_n), PsiBij.
+- LogS.lean builds (expS, logS, euler_logS_mul, logS_mul, logS_expS, logS_map, SuppIn.logS, logS_sub_degGe). Lex(Fin n → Lex(Fin n → ℤ)) has AddCommGroup/LinearOrder/IsOrderedAddMonoid instances (checked). Next Par.lean: Par v a, raySet, zfun, projR, parT (∥), parT_mul, vanish, parT_ray, injectivity; then xiF (minors), zeroPart, psi.
+- Par.lean builds (Par, raySet, zfun, om_eq_zero_of_par, projR, coeff_ham_ray, projR_opExp, U_zero, parT, parT_mul,
+  parT_eq_zero, ham_ray_mul, parT_ray). Next Psi.lean:
+  (1) xiF v : Fin n → Lex(Fin n → Lex(Fin n → ℤ)) minors, zval_xiF_eq_zero_iff ↔ Par v a.
+  (2) decPart (choose of decomp_exists, spec + uniqueness).
+  (3) psiR v g := ξ-0-part of zfun-0-part; spec: ∈ G B (raySet S v), parT v psiR = parT v g₀; characterization lemma
+      (unique x in ray group with parT = parT g₀); consistency for parallel v (same S0, raySet, projR).
+  (4) thetaR v g := logG (psiR v g); key: c ∈ G^{≥d} ⟹ thetaR(gc) − thetaR(g) − projR v (kap_d c) ∈ DegGe(d+1).
+  (5) psi-bijection over θ-data indexed by nonzero v (consistent on rays); (6) dilog Ψ[e_i] = expU(Σ(−1)^{j+1}/j² y^{je_i}); CSD g_s.
+- Psi.lean builds (xiF minors + lexLexOrd instance fix [instance-path issue: explicit @IsOrderedAddMonoid instance needed], IsZeroPart/zeroPart, psiR, psiR_spec, psiR_eq_of). Next PsiBij.lean: f-general conj_mem_geS_f, inv_mul_mem_geS_f, decomp_unique_mod_f; perturbation lemma for thetaR := logG psiR; psi-bijection (uniqueness, existence via complete).
+- PsiBij.lean builds: preserve_f, conj_mem_geS_f, inv_mul_mem_geS_f, mem_geS_f_iff, decomp_unique_mod_f, thetaR := logG psiR,
+  euler_thetaR, **thetaR_perturb** (f-general: θ_v(gc) ≡ θ_v(g) + projR_v(κ_d c) mod f-deg d+1).
+  DESIGN: use DIAGONAL data ThetaD g := (a ↦ coeff a (thetaR a g)) ∈ PS n; bijection G_S ≅ {series ⊆ S, no const}
+  (no ray-consistency lemma needed). CSD g_s := ThetaD⁻¹(Σ_i Σ_j (−1)^{j+1}/j² y^{j e_i}).
+  Next ThetaBij.lean: (T1) ThetaD under c ∈ G^{≥e}; (T2) uniqueness mod d; (T3) approximations; (T4) existence (complete);
+  thetaR_mono (T ⊆ S).
+- ThetaBij.lean builds (ThetaD, thetaD_perturb, thetaD_unique_mod, thetaD_injective, thetaD_approx, thetaD_surjective). 3650 lines.
+  Next CSD.lean: Sall={a≠0}; dilogH i (Σ_j (−1)^{j+1}/j² y^{j e_i}); Ψ_i := expU; csd B := ThetaD⁻¹(Σ_i dilogH i);
+  W z := zeroPart (csd); CT via projR e_k ∘ ham = 0 for basis vectors (extremal ray ⟹ parT e_k hom on all G);
+  parT e_k csd = euler m (dilogH k); W z = Ψ_k when Szero z Sall ⊆ ray e_k.
+- CSD.lean builds (csd, PsiK, PsiK_ne_one, parT_csd, Wz, Wz_eq_PsiK). Wrote sc/MI-LEAN.md (detailed Lean plan for MI incl. cone-finiteness and relabeling ρ).
+- MISupp.lean builds (with_supp, exists_of_coeff, units_eq_one_of_empty, mem_inter, conj_mem_pos/neg, zeroPart/psiR/thetaR/ThetaD_mono). Next MIConj (opExp_conj, conj_expU, logG_conj, f-BCH-lite) and MIPsi (logS_inj, logS_pow, expS_add, ray-mult, U of PsiK^{±1} = (1+y_k)^{±m_k}, substitution formula for Ψ_0^{±1} on α≥0/≤0 classes).
+- MIConj.lean builds (opExp_conj, conj_expU, logG_conj, opExp_sub_one_degGe, opExp_add_degGe, expG_add_degGe (f-BCH-lite), kap_expU_inv_mul). Next MIPsi: ray_opExp_mul, U_PsiK=(1+y_k)^{m_k} (m_k≥0), PsiK_inv=expU(−dilogH), U of inverse, binomial coefficients.
+- MIPsi.lean builds (expS_add, logS_injective, expS_logS, RaySupp, ray_opExp_mul, Lk, coeff_Lk, euler_dilogH,
+  expS_nsmul_Lk, coeff_one_add_pow, PsiK_mem_ray, U_PsiK(_nat), PsiK_inv, U_PsiK_inv, bsh_apply_k). Total 4701 lines.
+  NEXT: MIRel.lean (relabeling τ/Rel/ρ between G B cone⁺ and G B' cone⁻'), then MIFin (C1–C3), MIU.
+- MIRel core builds (RelData: E²=1, B'=EᵀBE, cone C; tau, om_tau, wt, pair_tau, rel, conv_rel, rel_mul, rel_wbr, rel_one). Next: rel_dsum, rel_ham, rel_opExp_ham, rel_logS, rho (group map on G B CS) + U-values/hom/supports/zval z', zeroPart/psiR/thetaR/ThetaD compatibility.
