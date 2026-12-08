@@ -195,3 +195,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 14:56 SURF LAUNCHED = a476950a273758c0d (Surfaces/; FST flips=mutations, flip-connectivity, mutation-finiteness; blueprint FST classification + FN 16.10). Running: SC, FZCOUNT, COQ3, MIRA2S, SURF.
 - 2026-12-08 14:58 SC FAILED (context too long). Checking SignCoh build, snapshot, launch SC2.
 - 2026-12-08 14:59 SC state: all SignCoh modules build except MIFin.lean (10 errors, WIP, not committed). Snapshot committed; launching SC2.
+- 2026-12-08 14:59 SC2 LAUNCHED = ada32a055140b2d77 (fix MIFin first). Running: FZCOUNT, COQ3, MIRA2S, SURF, SC2.
+- 2026-12-08 15:16 SURF blueprint: dart model (σ order 3, α involution), M1 B(T), M2 flip=mutation (10 gluing patterns by decide), M3 FST Cor 12.2 mutation-finite (no flip-connectivity needed), M4 tagged, M5 flip-connectivity up to isomorphism (FST 3.8 mod MCG, 4-6k), M6 FN 16.10, M7 FeST blueprint only (20k+). Approved with M5 hypotheses explicit + docs caveat. Snapshot commit.
