@@ -87,3 +87,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 17:29 QW committed (80c4190e), wiki rows updated. FPA LAUNCHED = a52a3d4331d4b1d9d (FPST/). Running: CKF, CKW, BBH, LAU, FPA. Next free slot -> FPC, then BMR.
 - 17:42 FPA msg: EULER-NOTE.md done (Theorem A: E' = M_k^† E M_k, M_k row k = Ā_kj, M_kk=-1; t=1 gives Fmat). Coordinator: independent exact random check of the identity (scratch docs/formalization-survey/coordinator-checks/), then let FPA continue Lean.
 - 17:43 Coordinator check: euler_check.py (sympy, exact) 300/300 random graded quivers satisfy E(A') = M_k^† E(A) M_k. Snapshot of EULER-NOTE committed.
+- 17:58 BBH DONE (2674 lines, 35 headline thms; not done: §4 real geometry Thm 4.2, Thm 5.1 over R, appendix HH; erratum in paper intro m+(x,m-(x,y)) != y). Reviewing.

@@ -24,7 +24,7 @@ corr(x, y) = [x]₊[y]₊ − [−x]₊[−y]₊.
 | A5 | **row gcd of each labelled vertex** | [Lean] `rowGcd_M7G_act`, `rowGcd_M7G_frozen` (`Tang/Q6Gen.lean`) and variants | mutation at k only adds multiples of b_ik to row i. This is how we identify data vertices after an unknown relabelling |
 | A6 | **\|Pf\| of a principal 4×4 block, under mutation at its own vertices** | [Lean] `Jinv_gmutate_left/right` (`GadgetMin/TwoIndex.lean`) | `Jinv i j f g = b_ij b_fg + b_fj b_gi − b_fi b_gj` is that Pfaffian, and it flips sign under μ_i or μ_j. It's the engine of the proof that 4 is the minimum gadget size |
 | A7 | **connectedness** | [Lean] `isConnected_of_mutateSeq_eq` (`ConnMut.lean`) | mutation never joins or splits components |
-| A8 | **Markov constant** a² + b² + c² − abc of a 3-cycle | [classical] (Beineke–Brüstle–Hille) | C ≤ 4 with weights ≥ 2 ⇔ mutation-cyclic |
+| A8 | **Markov constant** a² + b² + c² − abc of a 3-cycle | [Lean] `bbh_mutationCyclic_iff`, `bbh_markov_mutation_invariant`, `bbh_thm_1_2_5` (`BBH/`; all main theorems of Beineke–Brüstle–Hille) | C ≤ 4 with weights ≥ 2 ⇔ mutation-cyclic |
 | A9 | **Casals' δ**: det of the symmetrization, mod 4 | [classical] (external) | not used by us; listed for completeness |
 
 ## B. Invariants with a transported kernel vector (a "grading")

@@ -9,14 +9,15 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | QW | §1.1 invariants (rank, det, Smith form, congruence for MutEquiv), §1.2 parity graph mod 4, §1.3 GI subdivision half, §1.5 Lipschitz obstruction | `Inv` | DONE (Inv/: 4 files, ~1040 lines) |
 | CKF | §2.2 + §1.4: Caldero–Keller for finite/affine (PSD) type; BGP tree orientations; Ã_n flip classes | `CKFin` | RUNNING |
 | CKW | §3.1 Caldero–Keller wild case: blueprint (routes a/b), then formalize | `CKWild` | RUNNING |
-| BBH | §2.1 Beineke–Brüstle–Hille rank-3 classification (Markov constant) | `BBH` | RUNNING |
+| BBH | §2.1 Beineke–Brüstle–Hille rank-3 classification (Markov constant) | `BBH` | DONE (BBH/: 2,674 lines, 35 theorems; §4 + Thm 5.1 over ℝ -> BBH2) |
 | LAU | §4 Laurent phenomenon (FZ 2002) for the concrete cluster algebra | `Laurent` | RUNNING |
 
 ## Queued (rough priority order)
 | ID | item | notes |
 |---|---|---|
-| FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | FIRST free slot; prompt in PROMPTS-NEXT.md |
+| FPA | FPST item 1 (user 2026-12-07): combinatorial proof + Lean of Casals' Euler-pairing invariance (coker E(t)), FPST rank invariants | RUNNING (launched after QW) |
 | FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | second free slot |
+| BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | reuse agent BBH (aa5e62bae487a61b9) via SendMessage |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | blueprint first; infra Wide/, ST |
 | CKA | assemble unconditional `calderoKeller : ∀ n, CalderoKeller n`; then `cor_class`, canonical companions L3, GI theorem §3.4 | after CKF + CKW |
 | POLY | §2.3 polygon-area invariant (rank 2) | |

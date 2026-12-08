@@ -15,7 +15,7 @@ and `writeup/*.tex`.
 | **Shortest-word flatness** (any corank) | a shortest word is nondecreasing in both directions, so it's flat | decides B ~ B* when B* is "universally nondecreasing" (an LP condition) | [paper] (Thm 4) |
 | **Flat-orbit enumeration** | nothing descends: flat steps keep v fixed | finite orbit, \|b′_ij\| ≤ max(\|b_ij\|, C) + nC²; with v = 𝟏, flat directed cycles of length ≥ 5 have Lucas-number orbits | [paper] + [num] (`corank_checks.py`) |
 | **Metric extraction** (length-preserving normalization) | word length never increases through normalization, pair extraction and frame syllables | turns a mutation word of length d between SC2 endpoints into a reflection word of length ≤ d/4 | [Lean] `refl_len_of_mutateSeq` (`Tang/MetricSC2.lean`) |
-| **BBH rank-3 descent** (Vieta jumping) | the triangle weights, c ↦ ab − c | unique minimal representative of a mutation-cyclic triangle | [classical]; it's the n = 3 case of KDesc |
+| **BBH rank-3 descent** (Vieta jumping) | the triangle weights, c ↦ ab − c | unique minimal representative of a mutation-cyclic triangle | [Lean] `bbh_thm_1_2_5`, `bbh_mutationCyclic_iff` (`BBH/`); it's the n = 3 case of KDesc |
 
 **Cost.** Greedy kernel descent can take Θ(max entry) steps, which is exponential in bit size (5-vertex example:
 entries < 2¹⁵ after 3000 steps; `PROVER-PROMPT-DECIDE.md` D3). A polynomial version needs Euclid-style
