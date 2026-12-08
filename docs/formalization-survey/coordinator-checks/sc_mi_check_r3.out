@@ -1,1 +1,123 @@
 === rank 3 Markov, k=0, D=5
+   supp g_s : 45
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 19
+   (5) mismatches : []
+   (5) #compared : 19
+   (6) failures : []
+=== rank 3 Markov, k=1, D=5
+   supp g_s : 45
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 19
+   (5) mismatches : []
+   (5) #compared : 19
+   (6) failures : []
+=== rank 3 Markov, k=2, D=5
+   supp g_s : 45
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 19
+   (5) mismatches : []
+   (5) #compared : 19
+   (6) failures : []
+=== rank 3 acyclic A3-ish, k=0, D=5
+   supp g_s : 55
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 21
+   (5) mismatches : []
+   (5) #compared : 20
+   (6) failures : []
+=== rank 3 acyclic A3-ish, k=1, D=5
+   supp g_s : 55
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 22
+   (5) mismatches : []
+   (5) #compared : 22
+   (6) failures : []
+=== rank 3 acyclic A3-ish, k=2, D=5
+   supp g_s : 55
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 20
+   (5) mismatches : []
+   (5) #compared : 21
+   (6) failures : []
+=== rank 3 wild acyclic, k=0, D=5
+   supp g_s : 50
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 18
+   (5) mismatches : []
+   (5) #compared : 20
+   (6) failures : []
+=== rank 3 wild acyclic, k=1, D=5
+   supp g_s : 50
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 19
+   (5) mismatches : []
+   (5) #compared : 19
+   (6) failures : []
+=== rank 3 wild acyclic, k=2, D=5
+   supp g_s : 50
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) LHS nonzero outside N+_{s'} : []
+   (4) RHS nonzero outside N+_s : []
+   (4) #common compared : 20
+   (5) mismatches : []
+   (5) #compared : 18
+   (6) failures : []
+=== rank 2 b=1, k=0, D=8
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) #common compared : 16
+   (5) mismatches : []
+   (5) #compared : 8
+   (6) failures : []
+=== rank 2 b=2, k=0, D=8
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) #common compared : 14
+   (5) mismatches : []
+   (5) #compared : 8
+   (6) failures : []
+=== rank 2 b=3, k=0, D=8
+   (1) A_s has e_k multiples : []
+   (2) failures : []
+   (4) mismatches on common monomials : []
+   (4) #common compared : 13
+   (5) mismatches : []
+   (5) #compared : 8
+   (6) failures : []
