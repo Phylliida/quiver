@@ -8,6 +8,67 @@ Status paragraph to `main` after each of S2…S6.
 
 ## Current state
 - 2026-12-07: started. Read COMMON, blueprint, GAB journal, PLAN.
+- 2026-12-08: **`Kac/Fund.lean` BUILT: phi_fund (K-step over Ω p), kac_omega (Kac (a)+(b)+infinitely many
+  over \bar F_p, unconditional)**. S6 DONE over Ω p. NEXT: S4 Lefschetz transfer to all ACF (Transfer.lean).
+- 2026-12-08: **`Kac/BrickCount.lean` COMPLETE**: + bil_self_eq, sum_sq_le_repDim, card_GLα_le, card_stab_ge,
+  **exists_bricks** (q ≥ 2C(β) and q ≥ 2N+2 ⇒ N pairwise non-iso bricks of dim β over F). NOTE: `q` is local
+  notation for card F — never use `q` as a binder name. NOW `Kac/Fund.lean` (K-step over Ω p).
+- 2026-12-08: `Kac/BrickCount.lean` BUILT so far: repDim, card_MR, sqSet, card_sqSet_le, tupSet, Yset(_eq),
+  arrowExp, card_Yset_le, sum_arrow, gcm_eq, exponent_identity, gamSet, exp_le, rank_smul_of_ne,
+  T1set/T2set, card_T1_le, card_T2_le, cBeta, **card_nonbrick_le** (#nonbricks·q ≤ C(β)·q^R).
+  NEXT: exists_bricks (N pairwise non-iso bricks if q ≥ max(2C(β), 2N+2)); then Fund.lean.
+- 2026-12-08: **`Kac/NonBrick.lean` BUILT**: IsBrick, rkV, eq_zero_of_rank_zero, eq_one_of_idem_rank,
+  two_mul_rank_le_of_sq_zero, isHomM_pow, matOfHom_npow, **nonbrick_witness** (primitive in ℕ-form:
+  ∀ d > 1, ¬ ∀ i, d ∣ β i). NOW `Kac/BrickCount.lean`: repDim, card_MR, sqSet/card_sqSet_le, tupSet
+  (piFinset), Yset (piFinset over arrows), exponent identity (loop-free), card_nonbrick_le, brick count
+  ≥ q^R/2, exists_bricks (N pairwise non-iso via orbit sizes ≤ |GL|/(q−1), Finset.card_le_mul_card_image).
+- 2026-12-08: **`Kac/LinCount.lean` COMPLETE**: + rank_one_sub_idem, card_inter_idem (≤ q^{r'r}q^{(m'−r')(m−r)}),
+  interMap, card_filter_inter, card_inter_sqzero (≤ q^{(m−r)(m'−r')+rr'}; ambient complement W of
+  range in ker to dodge nested-submodule TC failures). NEXT: `Kac/NonBrick.lean` (classification:
+  non-brick x of primitive β ⇒ idempotent e≠0,1 or square-zero e≠0 with rank vector γ, 0<γ<β; via
+  isIndec_ofM_iff, Fitting on homOfM, division-ring case: D = endSub x with DivisionRing.ofIsUnitOrEqZero,
+  F^{β_i} a D-module ⇒ q^{β_i} = |D|^k ⇒ dim_F D | β_i), then `Kac/BrickCount.lean` (|T1|,|T2| bounds via
+  Fintype.piFinset products, exponent identity R + bil(γ,γ'), C(β) = 2Π(β_i+1)2^{|β|}).
+- 2026-12-08: `Kac/LinCount.lean` BUILT so far: card_GL_ge, exists_rank_factor, exists_left_inv/right_inv,
+  card_fiber_le, QP_eq, **card_sq_le** (#{N²=cN, rank r}·|GL_r| ≤ q^{mr}q^{r(m−r)}). NOW: P3 (idempotent
+  intertwiners, factorization injection M ↦ (Q'MP, Q̄'MP̄)), P4 (square-zero, finrank via restrict maps:
+  Φ = restriction to ker a into S = {f : f(range a) ⊆ range b}; θ : S ↪ Hom(W0U, W0') × Hom(W, U');
+  κ : ker Φ ↪ Hom(V1, U'), V1 complement of ker a).
+- 2026-12-08: **`Kac/Tower.lean` COMPLETE** (~790 lines): + iso_soc, isoTop, **iso_of_tw_iso**, towDim (abbrev
+  m*β i), towerM (finProdFinEquiv indexing), towerM_map, towE, towerIso : ofM (towerM V D m) ≅ tw V D m.
+  NEXT = BrickCount (last analytic piece), plan:
+  * `Kac/LinCount.lean`: (A1) 2^r·|GL_r(F)| ≥ q^{r²} (Matrix.card_GL_field); (A2) rank factorization
+    N = P*Q (P m×r rank r via basis of range; Q = coords), cancellation ⇒ Q*P = c•1 when N*N = c•N;
+    count #{N : N*N = c•N, rank r}·|GL_r| ≤ q^{mr}·q^{r(m−r)} (fibres (Pg, g⁻¹Q); for fixed P, Q ↦ QP
+    surjective so #{Q : QP = C} ≤ q^{r(m−r)}); (A3) |C(A,B)| ≤ q^{rr'+(m−r)(m'−r')} for idempotents
+    (restriction to range/ker, abstract submodules, finrank) and for square-zero (Φ = restriction to ker A
+    into {f : f(range A) ⊆ range B} [≤ rr'+(m−2r)(m'−r') via complement W of range A in ker A];
+    ker Φ ↪ Hom(U, ker B), U complement of ker A).
+  * `Kac/BrickCount.lean`: non-brick x of primitive β ⇒ idempotent or square-zero endo with rank vector
+    0<γ<β (Fitting + field case impossible by d | β_i); |T_γ| ≤ Σ_e |Y_e|, |Y_e| = Π_arrows |C(e_s,e_t)|;
+    exponent 2Σγγ' + Σ_p(γ_sγ_t + γ'_sγ'_t) = R + bil(gcm)(γ,γ') ≤ R−1 (kac_lemma_prim); T2 divides by
+    (q−1) (scalar multiples). Then #bricks ≥ q^R/2 for q ≥ 2C; N pairwise non-iso bricks for q > 2N+1
+    (orbit size ≤ |GL_β|/(q−1) ≤ q^{Σβ²}/(q−1) ≤ q^R/(q−1) as q(β) ≤ 0).
+  * `Kac/Fund.lean`: K-step: α = m•β, bricks V_j over Fq p r (r large), D_j ∉ im δ (dim count: Ext¹ =
+    1−q(β) ≥ 1 i.e. rank δ < dim C1), towers towerM; base change to Ω: indecomposable (finite L, brick_ext,
+    not_range_ext, tw_isIndec over L), pairwise non-iso (iso_of_tw_iso over L + iso_of_ext). Discharge hK.
+- 2026-12-08: `Kac/Tower.lean` parts 2–3 BUILT: inclLin/inclHom/botLin/topHom/shiftLin, decomp_bot_incl,
+  twArr_bot, finrank_hom_V_tw_le, finrank_hom_tw_le, tau_pow_apply, tau_pow_m, npow_tau_m, socHom_ne_zero,
+  eq_soc_of_tau, tauPow (+linearIndependent), end_tw_span, end_comm_tau, idem_eq_zero_of_soc, **tw_isIndec**.
+  NEXT: iso_of_tw_iso; towerM (matrix form, finProdFinEquiv) ≅ tw, map-compatible.
+  API notes: Module.End.mul_apply / Module.End.mul_eq_comp; Matrix.smul_mulVec; Module.finrank_pi_fintype.
+- 2026-12-08: `Kac/Tower.lean` part 1 BUILT (twArr, tw [abbrev!], tauLin/tauHom, socLin/socHom, compMat,
+  compMat_eq, hom_V_tw). Part 2 plan: inclLin/inclHom (tw j → tw (j+1)), topHom, botLin, shift
+  decomposition; finrank Hom(tw j, tw m) ≤ j; τ^l independent ⇒ End = span; indecomposable via
+  e∘soc = c·soc, e commutes with τ, ker τ = im soc; iso_of_tw_iso via A = φ⁻¹τ'φ, A∘soc = 0.
+- 2026-12-08: `Kac/KacLemma.lean` BUILT: sos_identity, kac_lemma, Primitive, kac_lemma_prim (≤ −1),
+  bil_self_nonpos_of_fund, exists_primitive.
+  NOW `Kac/Tower.lean` design: abstract rep `tw V D j` (spaces Fin j → Fin β_i → k, arr f l = V f_l +
+  [l>0] D f_{l−1}); homs: shift τ, socHom (v ↦ v at l=j−1), inclusion ι' : tw j → tw (j+1) (shift),
+  top π : tw (j+1) → V (f ↦ f 0), σ (not a hom). Lemmas: hom_V_tw (Hom(V,tw j)=k·soc, block induction with
+  brick + D ∉ im δ), finrank Hom(tw j, tw m) ≤ j (restriction ρ = ∘ι', ker ↪ Hom(V, tw m) via X ↦ X∘σ),
+  τ^l (l<m) independent ⇒ End = span τ^l ⇒ IdemTriv; iso of towers ⇒ iso of bricks (socle component of
+  φ∘soc); matrix form towerM (finProdFinEquiv) ≅ tw, map-compatible.
 - 2026-12-08: `Kac/Assembly.lean` BUILT: phiN_congr, phiN_reflect_any, phi_simple, phi_of_root_of_fund
   (S6 reduction, hypothesis hK = K-step), **root_of_phi (S5, unconditional over Ω p)**.
   NEXT K-step files: `KacLemma` (sum-of-squares identity, kac_lemma, primitive decomposition),

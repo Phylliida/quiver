@@ -1,4 +1,4 @@
-import QuiverMutation.Kac.Count
+import QuiverMutation.Kac.Fund
 
 /-! Axiom check for the Kac (KAC agent) headline theorems. -/
 
@@ -11,3 +11,11 @@ import QuiverMutation.Kac.Count
 #print axioms QuiverMutation.KacThm.F3
 #print axioms QuiverMutation.KacThm.fixCount_orientation
 #print axioms QuiverMutation.KacThm.kac_indec_omega_orientation
+#print axioms QuiverMutation.KacThm.root_of_phi
+#print axioms QuiverMutation.KacThm.phi_of_root_of_fund
+#print axioms QuiverMutation.KacThm.kac_lemma_prim
+#print axioms QuiverMutation.KacThm.tw_isIndec
+#print axioms QuiverMutation.KacThm.iso_of_tw_iso
+#print axioms QuiverMutation.KacThm.exists_bricks
+#print axioms QuiverMutation.KacThm.phi_fund
+#print axioms QuiverMutation.KacThm.kac_omega
