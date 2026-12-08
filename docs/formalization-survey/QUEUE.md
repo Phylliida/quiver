@@ -19,7 +19,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | FPC | FPST items 2+3: divide→quiver code, deciders on morsification quivers, Lean instances, decidability note | DONE (FPSTData/: ~1,390 lines; fpst_main_simple = FPST conj for ADE; QH instances; 264-quiver catalogue; DATA.md, DECIDABILITY-NOTE.md) |
 | BBH2 | BBH §4 (Lemma 4.1, Thm 4.2: real geometry of V(C)) + Thm 5.1 over ℝ (+ appendix HH if feasible) | DONE (BBH/ now 5,487 lines; 4 paper errata proved, see BBH-ERRATA.md; HH¹ identification not expressible in Mathlib) |
 | LAU2 | FZ IV Prop 3.6 second half: F-polynomials F_{ℓ;t} ∈ ℤ[y] (define F-polynomials in ClusterAlg setting) | DONE (FPoly/GVec, 787 lines: F ∈ ℤ[y], Prop 5.1/5.2, separation formula, g-vectors at initial seed unconditional) |
-| FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | RUNNING |
+| FPCONJ | prove the FPST Main Conjecture (both directions), so that mutation equivalence on morsification quivers is decidable (user rule: no conjecture-relative results; item 2 = prove it) | RUNNING (a0050cf84a5469569) |
 | QP | RUNNING as QP2 (a5065ec7736b6be08; QP died of context overflow after splitting existence + Prop 4.10) — quivers with potential (DWZ): pre-mutation, reduction/splitting (graded: AO Thm 6.6), so Casals' QP-mutation ⇒ `IsGradedMutL` (EULER-NOTE Lemma 2.3) is in Lean; also prerequisite for SC (DWZ route) | blueprint first; large |
 | FPA2 | Casals uniqueness: Thm 4.1, Lemma 4.7(ii), Cor 4.3 (canonical potential/grading for plabic fences) | after QP |
 | BMR | §3.2 full subquivers of mutation-acyclic quivers are mutation-acyclic | DONE (BMR/: ~640 lines, buanMarshReiten = BMR Cor 5.3) |
@@ -48,5 +48,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | POS | §4 positivity (Lee–Schiffler) | huge; after LAU |
 | FST | §4 mutation-finite classification (FST) | huge |
 | MCM | §4 McMullen Lehmer bound | large |
+| MIRA1 | Collatz-cycle quiver: compile Mira-Cult `turing-machines/collatz/cycle16` (16 states, blank-tape halts iff a nontrivial Collatz cycle exists) with our per-program pipeline (`Exec/PerProgramS.lean`) → explicit quiver pair, MutEquiv ⇔ nontrivial cycle; own Lean proof of the machine's behaviour (or adapted with permission) | AWAITING USER (licence/attribution) |
+| MIRA2 | PA-independent family: Stair26 (+ beep-to-halt wrapper) → computable quiver-pair family, all equivalent, PA cannot prove it; needs tmlib/pa-logic (Lean 4.33.1, no Mathlib, ~60k lines) | AWAITING USER |
 | WATCH | Alpöge et al. statements (2026-12-07, `~/math/alpoge-statements/`, statements only, all `sorry`): if proofs are released and check, Skolem/positivity decidability could decide periodic-mutation-word questions in sign-stable (linear) regimes, e.g. eventual sign coherence along a loop. NOT usable before (rule 4) | not actionable |
 | WIKI | wiki/PROGRESS corrections (§0); at the end add survey modules to root `lean/QuiverMutation.lean` imports | coordinator |

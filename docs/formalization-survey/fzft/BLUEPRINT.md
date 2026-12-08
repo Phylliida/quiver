@@ -176,8 +176,45 @@ realization (ABHY / deformed mesh relations): a function `h` on g-vectors with t
 inequality gives the potential `Σ h(g_i) ht(c_i)` directly (I checked: it strictly decreases along green
 mutations).
 
-**Status: not started; will only be attempted after Theorems 1, 2a, 3 are complete, and only with a complete
-proof of ACYC (no conditional result will be delivered).**
+**Status: required (coordinator, 2026-12-07); to be done after Theorems 1, 2a, 3.**
+
+### 4a. Comparison with the synchronicity route (coordinator's suggestion, evaluated 2026-12-07)
+
+Sources downloaded: Cao–Huang–Li, *A conjecture on C-matrices of cluster algebras*, arXiv:1702.01221
+(`docs/papers/cao-huang-li-cmatrices-1702.01221/chl.tex`) — this is the "detropicalization" used by
+Nakanishi; Nakanishi, *Synchronicity phenomenon in cluster patterns*, arXiv:1906.12036 (`.../19n1.tex`);
+Cao–Li, *The enough g-pairs property…*, arXiv:1803.05281 (`.../caoli.tex`).
+
+Route S = (i) finitely many `C_t` + (ii) `C_{t₁} = C_{t₂} ⇒ Σ_{t₁} = Σ_{t₂}` (CHL Thm 2.?/`mainthm`):
+* (i) is easy: every c-vector `c` of an acyclic `B⁰` has `bil (cartan B⁰) c c = 2` (`cGram_admissible`,
+  diagonal), and `CKFin.finite_of_posDefOn` gives finiteness for PD `cartan B⁰`. ~200 lines.
+* (ii) CHL's proof: by NZ duality (`gmat_transpose_mul_cmat`, `gmatL_mul_B`) `C_{t₁} = C_{t₂}` gives
+  `G_{t₁} = G_{t₂}`, `B_{t₁} = B_{t₂}`; applying the same mutations to both reduces to `G_t = I`
+  (CHL Lemma `mainlem`). Then `B_t = B⁰`, `C_t = I`, so the pattern rooted at `t` has the same data; the
+  separation formula gives `x_{i;t} = x_i F_i(ŷ)` and `x_i = x_{i;t} F'_i(ŷ_t)` (`F'_i` = F-polynomial of
+  the reversed path, again of the principal pattern at `B⁰`), hence `1 = F'_i(y) F_i(Y(y))` with
+  `Y_j = y_j ∏_l F'_l(y)^{b⁰_lj}`. **Here CHL use Laurent positivity** (`F ∈ ℕ[y]`, GHKK): then `F ≥ 1` on
+  `ℝ^n_{>0}` and the identity forces `F_i = F'_i = 1`. Nakanishi's synchronicity paper lists the same inputs
+  (separation formula, sign-coherence, **Laurent positivity**, duality, detropicalization); Cao–Li use GHKK
+  scattering diagrams.
+* Inputs vs. library: sign-coherence at the acyclic root (`NZ.cvec_signCoherent`) ✓; constant term 1 ✓
+  (`repAt_of_coherent`); separation formula ✓ (`separation_formula`); NZ duality ✓. Missing:
+  (a) a re-rooting transport lemma (the separation formula for the pattern started at a seed `t`, i.e. a
+  ring homomorphism `ℤ[x^{±1};y] → ℚ(x,y)`, `x_i ↦ x_{i;t}`, requiring algebraic independence of `x_t`),
+  ~500 lines; (b) **positivity of the F-polynomials of the principal pattern at an acyclic Dynkin `B⁰`**
+  (or at least `F ≥ 1` on `ℝ^n_{>0}`). (b) is a major theorem: GHKK in general, Lee–Schiffler (combinatorial,
+  ~50 pages) for skew-symmetric, Kimura–Qin for acyclic; I know no short Dynkin-specific proof, and no
+  positivity-free variant of CHL's lemma (the lowest/highest-term comparisons do not close without signs).
+* With (b), the potential `Φ(t) = Σ_i ht(c_{i;t}) · log x_{i;t}(1)` (strictly decreasing along green
+  mutations, checked) is no longer needed: (i)+(ii) give finiteness directly.
+
+Route C (§4) needs ACYC instead of positivity. Both cruxes are major theorems absent from the library:
+positivity (Lee–Schiffler-style, est. 15–25k lines; maybe less for acyclic Dynkin via a representation-
+theoretic formula, which would itself need the cluster multiplication formula) versus ACYC (Cambrian lattice
+or torsion classes, est. 10–15k lines, could reuse `ST/Rep.lean`, `ST/Noncrossing.lean`). Route S's
+remaining parts ((i), (a), CHL argument) are smaller (~1.2k) than route C's (~2.5k), but its crux is larger.
+**Decision (provisional):** route C with ACYC, unless a short proof of positivity for acyclic Dynkin seeds
+turns up while Theorems 1–3 are being formalized; the decision will be revisited then and recorded here.
 
 ## 5. Theorem 4 (counts)
 
