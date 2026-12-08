@@ -6,7 +6,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 ## Batch 1 (launched 2026-12-07)
 | ID | item | Lean dir | status |
 |---|---|---|---|
-| QW | §1.1 invariants (rank, det, Smith form, congruence for MutEquiv), §1.2 parity graph mod 4, §1.3 GI subdivision half, §1.5 Lipschitz obstruction | `Inv` | RUNNING |
+| QW | §1.1 invariants (rank, det, Smith form, congruence for MutEquiv), §1.2 parity graph mod 4, §1.3 GI subdivision half, §1.5 Lipschitz obstruction | `Inv` | DONE (Inv/: 4 files, ~1040 lines) |
 | CKF | §2.2 + §1.4: Caldero–Keller for finite/affine (PSD) type; BGP tree orientations; Ã_n flip classes | `CKFin` | RUNNING |
 | CKW | §3.1 Caldero–Keller wild case: blueprint (routes a/b), then formalize | `CKWild` | RUNNING |
 | BBH | §2.1 Beineke–Brüstle–Hille rank-3 classification (Markov constant) | `BBH` | RUNNING |

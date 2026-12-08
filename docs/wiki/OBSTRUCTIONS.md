@@ -45,7 +45,7 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | period-two rigidity | selector orbits under a fixed word have period ≤ 2 | [paper] |
 | one-sided selector words | a word acting as (g, 1) visibly can be accepted by some selector only if it uses all four batch labels, each an even number of times (mod-3 argument); none exist through length 18 (145M words), so any such word has length ≥ 20 | [paper] + [num] (the prover's) |
 | bounded averages | with bounded average coordinates, no injective constant-cost binary push exists (O(k^d) states vs 2^k stacks) | [paper] (Collatz batch 13) |
-| Lipschitz obstruction | a fixed mutation word acts on frozen rows as a Lipschitz PL map, so it can't make an unbounded update conditional on a bounded state coordinate | [paper] (Collatz batch 13) |
+| Lipschitz obstruction | a fixed mutation word acts on frozen rows as a Lipschitz PL map, so it can't make an unbounded update conditional on a bounded state coordinate | [Lean] `frozenMap_lipschitzWith`, `frozenMap_smul` (`Inv/Lipschitz.lean`). Scope: frozen rows (frozen × mutable entries) only — frozen–frozen entries CAN multiply (`frozenFrozen_mul`) |
 | reflection-coordinate enabling | with all-even weights, two instructions can't each disable the other by zeroing a reflection coordinate (gcd parity) | [paper] |
 | derived-subgroup helpers (period 2t, t odd) | an 8-point permutation model satisfies every norm relation of every helper in [H_∞, H_∞] but not the cross-copy centralization | [paper] + **[num]** (`perm_certificates_check.py`) |
 | norm relations never force exact commutation | compatible norm relators lift trivially to central extensions of the packing product | [paper] |
@@ -54,7 +54,7 @@ The longer notes are in `docs/size-reduction/OBSTRUCTIONS.md`, `SELF-CANCEL.md`,
 | odd-only helpers | central extension by ω = uv′ − vu′ survives compatible odd helpers but not [a, cd] | [paper] + their checks |
 | single-helper infrastructure merge | twisted conjugates of da^±d⁻¹ fail by the cubic Magnus invariant −2k(v+1)[X,[X,Y]] | [paper] |
 | affine halving | B₀ + nC: bounded-length halving holds for only finitely many m | [checked by hand] |
-| variable multiplication | no fixed finite set of mutation words multiplies two unbounded registers under an affine encoding (Lipschitz) | [paper] |
+| variable multiplication | no fixed finite set of mutation words multiplies two unbounded registers under an affine encoding (Lipschitz) | [Lean] `no_frozen_multiplication_finite`, `frozenMap_no_mul` (`Inv/Lipschitz.lean`), frozen-row encodings |
 
 ## 4. Restoring-group resource laws
 

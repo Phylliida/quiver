@@ -17,10 +17,10 @@ corr(x, y) = [x]₊[y]₊ − [−x]₊[−y]₊.
 
 | # | invariant | status | notes |
 |---|---|---|---|
-| A1 | **rank** (hence corank) | [classical]; one line from A2 (standalone theorem queued, survey item QW) | mutation is a congruence by a unimodular matrix |
-| A2 | **integral congruence class**, B′ = MBMᵀ with M ∈ GL_n(ℤ) | [Lean] `gmutate_eq_FT_mul_mul`, `Fmat_mul_self` (`Tang/GMat.lean`): μ_k B = FᵀBF with F² = 1 | necessary, not sufficient. The earlier project found congruent but inequivalent pairs for the related unipotent-companion congruence (Fomin–Neville pair) |
+| A1 | **rank** (hence corank), **det**, **cokernel ℤⁿ/Bℤⁿ** (Smith form) | [Lean] `mutEquiv_rank`, `mutEquiv_det`, `mutEquiv_coker` (`Inv/Congruence.lean`) | mutation is a congruence by a unimodular matrix |
+| A2 | **integral congruence class**, B′ = MBMᵀ with M ∈ GL_n(ℤ) | [Lean] `mutEquiv_congruence` (`Inv/Congruence.lean`), from `gmutate_eq_FT_mul_mul`, `Fmat_mul_self` (`Tang/GMat.lean`) | necessary, not sufficient. The earlier project found congruent but inequivalent pairs for the related unipotent-companion congruence (Fomin–Neville pair) |
 | A3 | **"all entries even"** | [Lean] (used throughout `Tang/`) | each correction is a product of two even numbers |
-| A4 | **the parity graph** Γ = {(i,j) : b_ij ≡ 2 (mod 4)}, for all-even B | [paper] (easy) | corrections are ≡ 0 (mod 4), and negation fixes residues mod 4 of even numbers. A flat vertex has Γ-degree 2 |
+| A4 | **the parity graph** Γ = {(i,j) : b_ij ≡ 2 (mod 4)}, for all-even B | [Lean] `parity_mutate`, `parity_mutEquiv` (`Inv/Parity.lean`; skew-symmetry not needed) | corrections are ≡ 0 (mod 4), and negation fixes residues mod 4 of even numbers. A flat vertex has Γ-degree 2 |
 | A5 | **row gcd of each labelled vertex** | [Lean] `rowGcd_M7G_act`, `rowGcd_M7G_frozen` (`Tang/Q6Gen.lean`) and variants | mutation at k only adds multiples of b_ik to row i. This is how we identify data vertices after an unknown relabelling |
 | A6 | **\|Pf\| of a principal 4×4 block, under mutation at its own vertices** | [Lean] `Jinv_gmutate_left/right` (`GadgetMin/TwoIndex.lean`) | `Jinv i j f g = b_ij b_fg + b_fj b_gi − b_fi b_gj` is that Pfaffian, and it flips sign under μ_i or μ_j. It's the engine of the proof that 4 is the minimum gadget size |
 | A7 | **connectedness** | [Lean] `isConnected_of_mutateSeq_eq` (`ConnMut.lean`) | mutation never joins or splits components |
