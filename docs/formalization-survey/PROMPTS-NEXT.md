@@ -117,3 +117,23 @@ rank 2 ⇒ free; precise definitions from the source notes in `docs/kernel-desce
 ## Big literature items (blueprint agents first, docs `docs/formalization-survey/<id>/BLUEPRINT.md`)
 FZFT (FZ II finite type + BGZ), COQ (FN/NT COQ theory), GAB (BGP/Gabriel/Kac), SC (DWZ/GHKK sign-coherence),
 POS (Lee–Schiffler positivity), FST (mutation-finite classification), MCM (McMullen Lehmer bound).
+
+## MIRA1 (dir `CollatzCycle`, docs `docs/formalization-survey/mira1/`) — user approved: own proof
+Source (untrusted, read-only, outside the build): `/home/bepis/math/mira-cult-math/src/turing-machines/collatz/cycle16/`
+(`collatz-cycle16.tm`: `1RP1LA_0LC0LC_0RD1LC_1RP1RE_1LB0RF_1LG1RF_0RI0LH_1RE1LH_0LA0LJ_1LK1LJ_0RN0RL_1RM1RL_0LA1RI_0RO1RN_0RZ1LB_0LC1RP`,
+states A–P, halt Z; README/ATTRIBUTION: adapted from Charlie Reams). Goal: (1) transcribe the table (cite Mira-Cult/math
+and Reams in docstrings), (2) OUR OWN Lean proof that from blank tape the machine halts iff a nontrivial positive Collatz
+cycle exists (do not copy their Lean; their README/notes may be read for the idea), (3) compile it with the library's
+per-program pipeline (`Exec/PerProgramC.lean` `std_halts_iff_mutEquivC'`, `StdMachines.lean`; pick the smallest variant
+among C/S/SC/SC2/M) into an explicit quiver pair with `collatzCycle_iff_mutEquiv : (∃ nontrivial cycle) ↔ MutEquiv src tgt`
+and exact size theorems; (4) wiki/COLLATZ note text for the coordinator.
+
+## MIRA2 (dir `PAIndep`, docs `docs/formalization-survey/mira2/`) — user approved: their skeleton, our rewrite
+Source: `/home/bepis/math/mira-cult-math/src/turing-machines/pa-independent-beepers/` (Stair26, Lean 4.33.1, no Mathlib,
+~34.7k lines + `lean/` libs tmlib/pa-logic/l2-logic/buchholz ~25k). Follow their proof structure but write all code
+ourselves in our toolchain (never copy). Goal: a computable family of quiver pairs (Q_n, Q′_n) (beep-to-halt wrapper
+machines compiled by our pipeline), all mutation equivalent, such that the arithmetical sentence "∀n, Q_n ~ Q′_n" is
+not provable in PA (and its negation neither, if applicable). Blueprint first: PA syntax/provability, Stair26's
+independence, and the crux — a PA-provable equivalence between the arithmetized family statement and Stair26's beeping
+sentence (arithmetization of our compiler's correctness inside PA, or a route that avoids it). Message coordinator
+with the plan before Phase 2.
