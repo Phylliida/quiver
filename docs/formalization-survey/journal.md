@@ -139,3 +139,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 21:58 GAB msg: BGP functors (BGP Thm 1.1) + Gabriel Dynkin direction done (Gabriel/ Basic..Dynkin); next non-Dynkin infinite type + leaf classification. Coordination: GAB imports FiniteType/Leaf,LeafD,LeafE read-only; FZFT told to freeze those 3 files (LeafD optimization deferred to end).
 - 22:00 Frozen FiniteType files for GAB: Basic, DynkinPD, Connect, Graph, Leaf, LeafD, LeafE (FZFT told).
 - 22:05 QP2 msg: Prop 4.9, Prop 4.4 + Thm 4.6 uniqueness (split_unique), faithful (4.2) versions (splitting_theorem, cancel_trivial_DWZ), Thm 5.2 graded (GRightEquiv.preMut), Cor 5.4 done; starting Thm 5.7. Snapshot commit.
+- 22:19 FZFT FAILED (context too long). Checking FiniteType diff since c92e3ee2 (frozen files!), build, snapshot, launch FZFT2.
+- 22:20 FZFT state: frozen files untouched; RankTwo + BGZBase/Comp/Cyc/Mut build; BGZWheel has 9 errors (WIP, not committed). Snapshot committed; launching FZFT2.
