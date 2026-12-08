@@ -72,3 +72,43 @@ Proposed order (each milestone is a complete, faithful theorem):
    of dimension vectors of indecomposables is stable under admissible simple reflections (`α ≠ eᵢ`).
 4. Then, if the coordinator wants to continue: the Euclidean case of Kac's theorem over algebraically closed
    fields (CB §§7–9), or K2+K3 (Krull–Schmidt, absolutely indecomposables, orientation independence of `A_α`).
+
+## 5. Progress and concrete route for (a)+(b) (coordinator decision 2026-12-07: do (a)+(b) in full; (c) = KACPAR, not now)
+
+Done (Lean, standard axioms): K1 `KacCount.lean` (`kac_orbits_orientation`), K0 `KacRoots.lean` (`Δ⁺`,
+`sub_nonneg_of_antidom`, `eq_of_antidom`, `KMPosRoot.reflect`, `KMPosRoot.reduce`), step (3) `ReflBij.lean`
+(`exists_Sp_iso`, `iso_of_Sp_iso`, `indecDim_reflect_iff`: BGP bijection on isoclasses of indecomposables
+`α ↔ s_v α`, any field).
+
+Route (finite fields → `\bar F_p` → all algebraically closed fields):
+* **S1 Krull–Schmidt** (`KrullSchmidt.lean`, any field): Fitting's lemma for representations (an endomorphism
+  `e` gives `V = ker eᴺ ⊕ im eᴺ` as subrepresentations; indecomposable ⇒ every endomorphism nilpotent or
+  invertible ⇒ `End V` local); existence of a decomposition into indecomposables (induction on total
+  dimension); uniqueness up to isomorphism and permutation (exchange lemma).
+* **S2 Counting indecomposables over `F_q`**: `I_α(q)` = #isoclasses of indecomposables of dimension `α`. By S1,
+  isoclasses of dimension `α` ↔ multisets of indecomposable isoclasses with total dimension `α`; hence by strong
+  induction on `α` and K1, `I_α(q)` depends only on the graph (choose bijections of the finite sets of
+  indecomposable isoclasses of each smaller dimension). Consequence: `D(F_q) = {α : I_α(q) > 0}` is
+  orientation independent.
+* **S3 Absolutely indecomposable representations and Galois descent over finite fields**: `End V / rad` is a
+  finite field `F_{q^d}` (little Wedderburn, in Mathlib); `d = 1` ⟺ absolutely indecomposable; every
+  representation over `\bar F_p` is defined over a finite field; two `F_q`-forms isomorphic over `\bar F_q` are
+  isomorphic over `F_q` (Lang/Speiser: a Frobenius-semilinear automorphism of `\bar F_qⁿ` has a fixed basis;
+  needs Artin independence of characters). Formula `I_α(q) = Σ_{d | α} (1/d)·Σ_{e | d} μ(e)·A_{α/d}(q^{d/e})`
+  ⇒ `A_α(q)` orientation independent (Möbius inversion by induction on `α`) ⇒ `D(\bar F_p)` orientation
+  independent.
+* **S4 Transfer** (`Lefschetz`): "∃ indecomposable of dimension `α`" and "any two indecomposables of dimension
+  `α` are isomorphic" are first-order sentences in the language of rings (idempotent endomorphisms are solutions
+  of polynomial equations); Mathlib: completeness of `ACF_p`, `ACF_zero_realize_iff_infinite_ACF_prime_realize`.
+  So both statements hold for every algebraically closed field once they hold for all `\bar F_p`.
+* **S5 indecomposable ⇒ root** over `\bar F_p`: indecomposables have connected support; induction on height
+  with `KMPosRoot`-style reduction: `α ∈ K` (imaginary) or `(Sα)ᵢ > 0`; reorient so that `i` is a sink (S3) and
+  apply `indecDim_reflect` (step 3) to get `r_i α`.
+* **S6 roots ⇒ indecomposable**: real roots by reduction to `eᵢ` (S3 + step 3, reversed); uniqueness (b) by the
+  same reduction with `iso_of_Sp_iso` and the counts `A_α`. Imaginary roots: reduce to `α ∈ K` (`eq_of_antidom`,
+  `KMPosRoot.reduce`) and prove `A_α(q) > 0` for `α ∈ K` (**K6 counting substitute**: for indivisible `α`,
+  `A_α = I_α`, and `#(decomposable points of Rep_α(F_q)) ≤ Σ_{β+γ=α} |GL_α|·|Rep_β|·|Rep_γ|/(|GL_β|·|GL_γ|)
+  ≈ q^{dim Rep_α + (β,γ)}`, so `I_α(q) > 0` for large `q` whenever `(β,γ) < 0` for all such splittings;
+  Kac's lemma gives this for `α ∈ K` not a multiple of an isotropic root; isotropic multiples (Euclidean
+  subquivers) by explicit families; divisible non-isotropic `α` needs the `d > 1` terms bounded as well).
+Estimated: S1 1.2k, S2 0.8k, S3 3k, S4 1.5–2k, S5 0.5k, S6 2–4k lines.

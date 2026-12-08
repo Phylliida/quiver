@@ -100,3 +100,9 @@ Lean dir: lean/QuiverMutation/Gabriel/. Docs: docs/formalization-survey/gab/.
   posIm_nonneg, prod_reverse_mul, eq_of_antidom, bil_prod, bil_posIm_nonpos, bil_posRe, not_posRe_and_posIm,
   posRe_reflect, posIm_reflect, KMPosRoot.reflect, ht/ht_reflect, KMPosRoot.reduce. Standard axioms.
 - NEXT (3): reflection bijection on isoclasses of indecomposables (ReflBij.lean), message main; then (a)+(b).
+- (3) DONE: ReflBij.lean BUILT: IsIndecDim, reflVec_ne_simple, Sp_indec_dimv, iso_of_Sp_iso, exists_Sp_iso,
+  indecDim_reflect, indecDim_reflect_iff (bijection on isoclasses of indecs α ↔ s_v α, any field). 29 thms OK.
+- NEXT: refine KAC-BLUEPRINT.md §5 with the concrete (a)+(b) route; start KrullSchmidt.lean.
+- KAC-BLUEPRINT.md §5 written: concrete route S1 Krull–Schmidt → S2 counting I_α over F_q (orientation indep.)
+  → S3 absolutely indecomposable + Galois descent (Lang/Speiser) → S4 Lefschetz transfer → S5 indec ⇒ root →
+  S6 root ⇒ indec (real by reduction; K ⇒ counting substitute for K6). Start S1 now (KrullSchmidt.lean).

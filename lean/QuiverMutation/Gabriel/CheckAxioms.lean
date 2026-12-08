@@ -2,6 +2,7 @@ import QuiverMutation.Gabriel.Main
 import QuiverMutation.Gabriel.Adjunction
 import QuiverMutation.Gabriel.KacCount
 import QuiverMutation.Gabriel.KacRoots
+import QuiverMutation.Gabriel.ReflBij
 
 /-! Axiom check for the GAB headline theorems. -/
 
@@ -31,3 +32,6 @@ import QuiverMutation.Gabriel.KacRoots
 #print axioms QuiverMutation.Gabriel.not_posRe_and_posIm
 #print axioms QuiverMutation.Gabriel.KMPosRoot.reflect
 #print axioms QuiverMutation.Gabriel.KMPosRoot.reduce
+#print axioms QuiverMutation.Gabriel.iso_of_Sp_iso
+#print axioms QuiverMutation.Gabriel.exists_Sp_iso
+#print axioms QuiverMutation.Gabriel.indecDim_reflect_iff
