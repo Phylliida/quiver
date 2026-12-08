@@ -237,50 +237,6 @@ theorem emb_allVac (x : ℕ) (p : Fm) (hx : x ∉ p.freeVars) : Emb (.imp p (.al
   simp only [tr_update_of_not_mem hx]
   exact id' (rankLe_tr p ρ) (by simp) (by simp) le_rfl (by omega)
 
-/-- Iterated `stepParam`. -/
-def iterSP : ℕ → ℕ → ℕ
-  | 0, k => k
-  | D + 1, k => stepParam (iterSP D k)
-
-theorem le_iterSP (k : ℕ) : ∀ D, k ≤ iterSP D k
-  | 0 => le_rfl
-  | D + 1 => (le_iterSP k D).trans (le_stepParam _)
-
-theorem iterSP_mono (k : ℕ) {D D' : ℕ} (h : D ≤ D') : iterSP D k ≤ iterSP D' k := by
-  induction D' with
-  | zero => rw [Nat.le_zero.1 h]
-  | succ D' ih =>
-    rcases Nat.lt_succ_iff_lt_or_eq.1 (Nat.lt_succ_of_le h) with h' | h'
-    · exact (ih (Nat.lt_succ_iff.1 h')).trans (le_stepParam _)
-    · rw [h']
-
-/-- Depth of a term. -/
-def tdepth : Tm → ℕ
-  | .var _ => 0
-  | .zero => 0
-  | .succ t => tdepth t + 1
-  | .add t u => max (tdepth t) (tdepth u) + 1
-  | .mul t u => max (tdepth t) (tdepth u) + 1
-
-theorem val_le_iterSP {k : ℕ} (hk : 1 ≤ k) {ρ : ℕ → ℕ} (hρ : ∀ v, ρ v ≤ k) :
-    ∀ t : Tm, t.val ρ ≤ iterSP (tdepth t) k
-  | .var i => hρ i
-  | .zero => Nat.zero_le _
-  | .succ t => by
-      have h := val_le_iterSP hk hρ t
-      have h1 := (le_iterSP k (tdepth t))
-      simp only [Tm.val_succ, tdepth, iterSP, stepParam]; nlinarith
-  | .add t u => by
-      have h1 := (val_le_iterSP hk hρ t).trans (iterSP_mono k (le_max_left (tdepth t) (tdepth u)))
-      have h2 := (val_le_iterSP hk hρ u).trans (iterSP_mono k (le_max_right (tdepth t) (tdepth u)))
-      simp only [Tm.val_add, tdepth, iterSP, stepParam]; nlinarith
-  | .mul t u => by
-      have h1 := (val_le_iterSP hk hρ t).trans (iterSP_mono k (le_max_left (tdepth t) (tdepth u)))
-      have h2 := (val_le_iterSP hk hρ u).trans (iterSP_mono k (le_max_right (tdepth t) (tdepth u)))
-      simp only [Tm.val_mul, tdepth, iterSP, stepParam]
-      have := Nat.mul_le_mul h1 h2
-      nlinarith
-
 theorem Der.bumpIter {r : ℕ} {Γ : List IF} {k : ℕ} (hk : 1 ≤ k) :
     ∀ (D j : ℕ), 1 ≤ j → j + D ≤ k → Der r (ofNat j) (iterSP D k) Γ → Der r (ofNat (j + D)) k Γ
   | 0, j, _, _, d => d
@@ -434,24 +390,27 @@ theorem embed {p : Fm} (h : Derives p) : Emb p := by
   | ltSucc t u => exact emb_qf (by simp [Fm.QF, Fm.iff, Fm.and, Fm.or]) (Derives.ltSucc t u).sound
   | ind x p => exact emb_ind x p
 
-/-- **`Π₂` witness bounding for PA**: if `PA ⊢ ∀x₀ ∃x₁ φ` with `φ` Σ₁, then there are `α < ε₀` and `K` such
-that for every `n ≥ K` some witness `y ≤ F α n` satisfies `φ(n, y)`. -/
+/-- **`Π₂` witness bounding for PA**: if `PA ⊢ ∀x₀ ∃x₁ φ` with `φ` a (standard) Σ₁ formula, then there are
+`α < ε₀` and `K` such that for every `n ≥ K` some witness `y ≤ F α n` satisfies `φ(n, y)`. -/
 theorem pi2_bound {φ : Fm} (hφ : Sigma1 φ) (hd : Derives (.all 0 (.ex 1 φ))) :
     ∃ (α : E0) (K : ℕ), ∀ n, K ≤ n → ∃ y, y ≤ F α n ∧
       φ.sat (Function.update (Function.update (fun _ => 0) 0 n) 1 y) := by
   obtain ⟨α₀, r, k₀, hk₀, -, d⟩ := embed hd
-  refine ⟨iterOpow r α₀, k₀, fun n hn => ?_⟩
-  have d1 := d n hn (fun _ => 0) (fun _ => Nat.zero_le _)
+  let D := φ.tdm
+  refine ⟨lift D (iterOpow r α₀), max k₀ (D + 2), fun n hn => ?_⟩
+  have hn₀ : k₀ ≤ n := (le_max_left _ _).trans hn
+  have hnD : D + 2 ≤ n := (le_max_right _ _).trans hn
+  have d1 := d n hn₀ (fun _ => 0) (fun _ => Nat.zero_le _)
   have d2 := Der.cutElim r d1 (by omega)
   have d3 := d2.inv_all (f := fun v => tr (Fm.ex 1 φ) (Function.update (fun _ => 0) 0 v)) (Γ := [])
     (fun a ha => ha) n
   rw [max_self] at d3
-  have hsig : Sig n (tr (Fm.ex 1 φ) (Function.update (fun _ => 0) 0 n)) := by
-    refine sig_tr (Sigma1.ex 1 hφ) fun v => ?_
+  have hsig : Sig D n (tr (Fm.ex 1 φ) (Function.update (fun _ => 0) 0 n)) := by
+    refine sig_tr (Sigma1.ex 1 hφ) (by simp [Fm.ex, Fm.tdm, D]) (by omega) fun v => ?_
     by_cases hv : v = 0
     · subst hv; simp
     · rw [Function.update_of_ne hv]; exact Nat.zero_le _
-  obtain ⟨X, hX, hXe⟩ := d3.bounding (by omega) (by
+  obtain ⟨X, hX, hXe⟩ := d3.bounding hnD (by
     intro X hX
     rcases List.mem_singleton.1 hX with rfl
     exact hsig)

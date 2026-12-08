@@ -8,11 +8,12 @@ rewrite everything ourselves, cite. Phase 1: blueprint docs/formalization-survey
 with plan/size before Phase 2.
 
 ## Current state
-2026-12-08: MILESTONE (1) PA HALF DONE (2,751 lines, files Syntax, Sound, E0, FGH, Ord, InfForm, InfDer, CutElim,
-Bound, Embed; CheckAxioms.lean). Headline `PAIndep.pi2_bound` (Embed.lean): Sigma1 φ → Derives (∀0 ∃1 φ) →
-∃ α K, ∀ n ≥ K, ∃ y ≤ F α n, φ.sat (update (update 0 0 n) 1 y). Axioms: propext, Classical.choice, Quot.sound.
-Next: milestone (2) generic theorem (Repr.lean: Σ₁ representability of Nat.Primrec / Computable; Family.lean:
-guarded wrapper via fixed_point₂ over Tang.tangQuiver; Main.lean).
+2026-12-08: MILESTONES (1) and (2) DONE; standard-Σ₁ widening DONE. 3,658 lines in lean/QuiverMutation/PAIndep/
+(Syntax, Sound, E0, FGH, Ord, InfForm, InfDer, CutElim, Lift, Bound, Embed, Repr, Family, CheckAxioms).
+Headlines (Family.lean): family_mutEquiv, family_computable, guard_lower_bound, pa_not_proves (robust),
+exists_sigma1_def, pa_independent — all [propext, Classical.choice, Quot.sound]. Generic over
+`GrowthSource` (stage Computable₂, total, dominates). Scratch retired to lean/old/PAIndep/.
+Next: milestone (3) Growth.lean: Hardy source H_{τ_{n+1}}(n) (CNF codes in ℕ, Primrec step, domination).
 
 ## Plan
 1. Survey Mira-Cult repo structure (pa-independent-beepers, tmlib, pa-logic, l2-logic, buchholz-ordinals).
@@ -86,3 +87,23 @@ guarded wrapper via fixed_point₂ over Tang.tangQuiver; Main.lean).
   pin implicit k/j before `by omega`, heights must match syntactically. Next: gH, tr_ind, ind_chain, emb_ind,
   embed, pi2_bound.
 - 2026-12-08 Embed.lean DONE (gH, w2, tr_ind, ind_chain, emb_ind, embed, pi2_bound). Milestone (1) reported.
+- 2026-12-08 Milestone (2) design: certificate = length bound L (Chk(n,L) :⟺ MutEquivWithin L tangB0 (Q'_n)).
+  ROBUST headline: ∀ Φ Sigma1, (∀ρ, Φ.sat ρ → MutEquivWithin (ρ 1) (Q (ρ 0)) (Q' (ρ 0))) → ¬ PA ⊢ ∀0∃1 Φ
+  (no free-var condition needed). Plus exists Chk Sigma1 defining MutEquivWithin exactly (Repr via Nat.Primrec
+  induction: rename/perm2 placement, PairF, BetaF (internal vars 100..102), prec via Nat.beta/unbeta; Computable
+  via Code.exists_code + evaln_complete + primrec_evaln), sentence true, ¬PA ⊢ ¬∀∃Chk.
+  Guard lemma (correct direction!): MutEquivWithin L tangB0 (Q'_n) → ∃ t < L, stage n t (else guard fires at
+  least t₀ ≤ L ⇒ c★ diverges, contradicting tangQuiver_spec). GrowthSource: stage Computable₂, total,
+  dominates: ∀ α K, ∃ n ≥ K, ∀ t ≤ F α n, stage n t = false.
+- 2026-12-08 Coordinator: widen to STANDARD Σ₁ (∀x<t, ∃x<t arbitrary terms). Plan (lift-style, ~300 lines):
+  Lift.lean: iterSP/tdepth/val_le_iterSP moved from Embed; onePlus, shift (ω·α), lift d α := addNat (shift α) (d+1);
+  lemmas addNat_shift_lt (β<α ⇒ shift β + m < shift α), stepParam_le_iter, F_succ_ge, F_addNat_iter
+  (F γ (iterSP m k) ≤ F (γ+m) k), F_lift_step (d+2≤k, β<α, Nβ ≤ iterSP d k, x ≤ iterSP (d+1) k ⇒
+  F (lift β) x ≤ F (lift α) k). Bound: Sig d k (ball: V ≤ iterSP d k, ∀ n<V, Sig d (max k n) (f n)); bounding
+  bound F (lift d α) k; Sigma1.ball x t (x ∉ t.vars); Fm.tdm (max term depth); sig_tr needs tdm p ≤ d.
+- 2026-12-08 WIDENING DONE: Lift.lean (iterSP, tdepth, val_le_iterSP moved here; onePlus, shift, addN, lift,
+  F_addNat_iter, F_lift_step); Bound.lean now standard Sigma1 (ball x t, x ∉ t.vars; Sigma1.bex), Sig d k,
+  bounding gives F (lift d α) k; Fm.tdm; pi2_bound unchanged statement for standard Σ₁. Axioms OK.
+  Next: Repr.lean (rename, perm2, Rep.place, PairF, BetaF, Rep for Nat.Primrec, computable predicates).
+- 2026-12-08 Repr.lean DONE (rename, perm2, Rep(.place), PairF, BetaF (Small, vars<100), rep_zero..rep_prec, rep_of_primrec, exClose/close_sigma1, sigma1_of_computablePred). Next: Family.lean (GrowthSource, certTest, guardFn, cStar via fixed_point₂, guard lemma, family_mutEquiv, pa_not_proves, exists_chk, pa_independent).
+- 2026-12-08 Family.lean DONE. NOTE: certPred_computable_raw needs maxHeartbeats 1000000 (slow theorem elaboration with tangB0); famQ/famQ' are abbrevs; used of_eq + rfl to pass to famQ form.
