@@ -27,7 +27,10 @@ reversal of all arrows, FPST Def. 4.1).
 3. **A correction to [FPST, Rem. 12.3].** For FPST's plabic fence `Φ(D)` (every node ↦ `σ_l τ_l`) the quivers
    `Q(Φ(D))` and `Q(D)` are in general *not* equal (only mutation equivalent, as guaranteed by [FPST, Prop. 6.12]).
    They are equal for the fence `Φ₁(D)` in which a node at level `l` becomes `σ_l τ_l` for odd `l` and `τ_l σ_l`
-   for even `l` (Prop. 2.2). (The results of FPST that use Rem. 12.3 only need mutation equivalence.)
+   for even `l` (Prop. 2.2; Lean `ScanDivide.quiver_qequiv_phi1`). (The results of FPST that use Rem. 12.3 only
+   need mutation equivalence.) Combined with FPST Lemma 12.6 (Lean `qequiv_bww`): for every valid scannable divide
+   `D`, `Q(D)` is mutation equivalent to the fence (Casals) quiver of its braid word `β(D)` (Lean
+   `ScanDivide.quiver_qequiv_beta`).
 4. **(⇒) for the quasi-homogeneous singularities `x^a + y^b`, all `a, b ≥ 2`, on the Lissajous and wiring divides
    (paper; certificates; Lean for the two Lissajous colourings, all `a, b`: `FPSTConj.liss_qequiv`).** `Q(Lissajous(a,b;0)) ~ Q(Lissajous(a,b;1))` for all `a, b` and
    `Q(Wiring(a,b;c)) ~ Q(Lissajous(a,b;c+1))` whenever `b | a` (Thm 3.1). In particular all the pairs left open in

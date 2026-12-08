@@ -10,8 +10,14 @@ same complex topological type <=> mutation-equivalent quivers). Order:
 4. decidability restricted to morsification quivers.
 Lean dir: lean/QuiverMutation/FPSTConj/ ; docs: docs/formalization-survey/fpst-conj/ (PROOF.md).
 
-## Current state
-- 2026-12-07: started; reading background.
+## Current state (2026-12-08)
+- Lean (lake build QuiverMutation.FPSTConj.CheckAxioms OK, all headline theorems std axioms): Part 1 complete
+  (AG, Scan, LemmaA, LemmaD (+tails), LemmaE, Simple); fence machinery (Fence, Square, Words, Delete, Embed, Phi,
+  PhiList): far/flip/square/end-letter moves, FPST Lemma 12.6 (qequiv_bww), cyclic shifts, corrected Rem 12.3
+  (quiver_qequiv_phi1), general quiver_qequiv_beta; Lissajous.lean liss_qequiv (all a,b).
+- Paper: PROOF.md (Thm 3.1 QH (=>) incl. wiring via FPST Cor 13.12 + Matsumoto; certificates; (<=) and
+  decidability status; open parts).
+- Not done: braid-move lemma + K(b) + wiring in Lean; Markov; Lemma M in Lean; general (=>)/(<=) (open problems).
 
 ## Plan (2026-12-07)
 KEY INSIGHT: scannable divides = event words (k strands; left caps, bulk crossings = positive braid word, right
@@ -144,3 +150,5 @@ Steps:
   Q(Lissajous(a,b;1)) for ALL a >= 1, b (Thm 3.1(i)) via quiver_qequiv_beta, qequiv_revBlocks (commutations),
   alt words, qequiv_rotate (cyclic shifts). Scan words liss/wiring == polyline divides.py quivers 76/76.
   REMAINING: wiring (needs braid move lemma (d) + K(b)); Markov (e); PROOF.md update; message coordinator.
+- 2026-12-08 FINAL: CheckAxioms build exit 0, 29 headline theorems all [propext, Classical.choice, Quot.sound];
+  Scratch.lean retired to lean/old/FPSTConj/. Final report sent.
