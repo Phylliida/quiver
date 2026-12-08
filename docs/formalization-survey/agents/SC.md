@@ -102,11 +102,10 @@ Files (SignCoh/): Basic (A, deg, supports, δ, bracket), Group, Exp, Lead, Decom
   (axioms: propext, choice, Quot.sound). CheckAxioms.lean exists in SignCoh/.
 - MIW.lean COMPLETE: W_transport_neg (z_k<0: Wz hB z = 1 ↔ Wz hB' ((Rp hB k).zpr z) = 1, zpr with Tang.Fmat k B),
   W_transport_pos (z_k>0, zpr with Tang.Fmat k (μ_k B)). MI (C1–C6) DONE, axioms clean.
-- Next: Cluster.lean (bounded NZ: SCAt, SCle d, local copies cmat_append_singleton_of, gtc_of, exchange_of, gmB_of,
-  oppC_cons_of, dualI_cons_of, dualII_append_of, nz_len_of), then Facet.lean (Γ = Lex(Fin n → ℤ), zfn D i,
-  Q(R,q) := ∀ i, Wz hR (zfn (oppC R q) i) ≠ 1; base via Wz_eq_PsiK; step via W_transport_*; z_k=0 via CT +
-  D invertible; conclusion via units_eq_one_of_empty + C·D=1). leftE (-1) k R = Tang.Fmat k R,
-  leftE 1 k R = Tang.Fmat k (mutate k R).
+- Cluster.lean (bounded NZ: SCAt, SCle, nz_len_of, dualI_succ) and Facet.lean (zfn, Q_nil, Q_step, sc_of_Q,
+  facet_main) BUILD. **HEADLINE `rootSC_of_isSkew : IsSkew B0 → FK.RootSC B0` PROVED**, axioms clean.
+- Next: Conseq.lean: scBoth_of_isSkew, unconditional FK corollaries (fuKeller_gvec_mutation, hasGVecAt..., NZ duality,
+  gmat_row_sign), Fpoly constant term 1 (Laurent/FPoly.lean).
 ### SC2 Log
 - 2026-12-08: read COMMON/BLUEPRINT/MI/MI-LEAN; fixed MIFin (builds).
 - PLAN (SC2, 2026-12-08). Notation x̃=logG A (s-coords, cone⁻), x=logG As=Ψ_0 x̃ (cone⁺), y=logG Y (B'-coords, cone⁻'),
@@ -126,3 +125,4 @@ Files (SignCoh/): Basic (A, deg, supports, δ, bracket), Group, Exp, Lead, Decom
 - MIFin2.lean (C3) builds: Ab_mem_coneM, As_mem_coneP (cone_supp_lt level induction).
 - MIU.lean builds: class_equiv (polynomial reversal), mstep, mi_unique, rho_As. Uniqueness C5 DONE.
 - MIW.lean builds: W_transport_neg/pos. MI COMPLETE (C1–C6). Status message sent to main.
+- Cluster.lean + Facet.lean build: rootSC_of_isSkew (sign-coherence for all skew B0). Status sent to main.
