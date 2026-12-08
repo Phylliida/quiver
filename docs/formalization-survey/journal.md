@@ -120,3 +120,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 20:30 GIUP DONE (GIUp/ 2248 lines: mutEquiv_reduces_to_iso; cost (n+s+3)^274, <= n^3 oracle calls, query size bounds; canonical form = unique-source reflection rep instead of slope refs; greedy matching). Not done: weighted-digraph-iso -> GI gadget, n^2 calls. Reviewing.
 - 20:30 GIUP committed ca8dbb24 (PAPER-DRAFT updated). GIUP2 started (GIUP agent resumed). Running: FPC, QP, NPH, FZFT, GIUP2.
 - 20:35 NPH DONE (TangNP/ 4284 lines: tang_strong_np = correctness + order N<=m0+23K+20 + entries <=400N^3 + cost 1e5(m0+K+1)^3 + unary size; no errors in Tang). Reviewing.
+- 20:35 NPH committed 863d5b7d (wiki UNDECIDABILITY note). FNP LAUNCHED = ac4afcf96a4ada7d8 (FNPair/). Running: FPC, QP, FZFT, GIUP2, FNP.
+- 20:41 FNP msg: two FN pairs conflated in my brief (big congruent pair: neither MA, fork lemma; small pair: Markov triangle vs acyclic, one braid move). Approved plan (Warkentin fork lemma general n + both pairs + CK remark + abundant-fork corollary). REPORT §2.6 corrected.

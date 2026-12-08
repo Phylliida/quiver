@@ -74,11 +74,13 @@ Size estimates are rough guesses in Lean lines. "Infra" lists existing Lean the 
    - Today Lean (`KDesc/`) has only the strict case.
 5. **Tang §9: strong NP-hardness of bounded mutation equivalence (via X3C).** It's in the paper we formalized
    Thm 1.1 of, and it was never started.
-6. **"Congruence of unipotent companions is not a complete invariant."**
-   - The Fomin–Neville pair: explicit congruence certificate (`out_e13_FN_certificate.txt`), and Q not
-     mutation-acyclic while Q′ is.
-   - Needs a kernel-checkable NO certificate for Q, from a structural rule such as `perronNO`, Pair/Tri, or B5,
-     since the computable deciders' bounds are too large for `decide`.
+6. **"Congruence of unipotent companions is not a complete invariant."** (Corrected 2026-12-07 by agent FNP:
+   there are two different Fomin–Neville 4-vertex pairs.)
+   - Big pair (FN Remark `rem:conjugacy-vs-mut-equiv`; `out_e13_FN_certificate.txt`): integrally congruent
+     companions (440-digit certificate); NEITHER side is mutation-acyclic (both have abundant forks); non-equivalence
+     via Warkentin's fork lemma.
+   - Small pair (`writeup/acyclicity.tex` §3.3): Q contains a Markov triangle (not mutation-acyclic), Q′ is acyclic;
+     companions differ by one braid move and signs. Non-equivalence via BMR + BBH.
 7. **Burcroff–Neville Conj. 7.2 (the eventual version) fails** (SIGN-COHERENCE row "eventual version", [paper]).
    - The example: principal framing plus rows a, −a.
    - Infra: `SignCoherence/` (`esc_counterexample`).
