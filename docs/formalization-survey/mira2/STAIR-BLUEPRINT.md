@@ -98,5 +98,12 @@ Total about 7–9k lines (their Stair26 half is about 18.6k lines without Mathli
 `Word.lean` (`nextW`, `smooth`, `stair`), so they can be formalized independently (possible split: one agent per
 half). MIRA2S starts with Word + the ordinal half, then the machine half, unless the coordinator splits.
 
-## STATUS
-2026-12-08: blueprint written; nothing formalized yet.
+## STATUS (2026-12-08, MIRA2S)
+Ordinal half DONE in `lean/QuiverMutation/PAIndepStair/` (Table, Word, Sigma, Closure, Cut, Greedy, Battle,
+PlayOrd, PlayNorm, Plays, PlayHardy, Markers, StairGrowth; ~3200 lines; axioms standard):
+`stairStd_parse` (transcription checked by `decide +kernel` against the literal `machine.tm` text), `greedy`
+(Prop 6.12 analogue), `battle_terminates`, `battle_long` (comparison principle), `play_hardy` (Kapila Thm 6.19
+for the zero-led size norm), `stair_battle_long` (battles from `stair r` outlast `F_α(2r)` for large r).
+Design change vs §2: the norm is `nz α = cost (sz α)` of the zero-led canonical word (additive on normal sums);
+Kapila's Lemmas 6.17/6.18/Thm 6.19 were re-proved for it, so no quadratic smoothing loss.
+NOT DONE: machine half (cut law, §1) and assembly/`stairSource`/headlines (§3). Plan: agents/MIRA2S.md HANDOFF.
