@@ -144,3 +144,13 @@ Cut-8/9 correction acknowledged (pairs 23, 24 cross zero times; Garside step unn
   delete 2 → 1111.
 * **Coordinator check:** both Artin equivalences confirmed by search; birth computation re-done numerically: q = q_u = 0,
   q_uu = 1.0541 = 12λ₀ sin u cos u > 0, q_λ = −6/5, min h_x on the disk = 1 − 2λ₀ ≈ 0.414 > 0.
+
+---
+# Follow-up 9 (astraprover): general positive Morse words are impossible
+Reported (references not checked by the coordinator): Couture (arXiv:0904.0069, §1.2–1.3) gives braids for *ordered Morse
+signed* divides; ordering a general Morse divide needs signed moves (negative crossings; Chmutov arXiv:math/0205329,
+proof of Thm 2.2, citing Couture–Perron Prop 4.2). Ferretti (arXiv:2111.08150) gets positive braids for ordered Morse
+divides whose extrema lie in the exterior face. Chmutov Ex 2.4 is a generic divide of 10₁₄₅, which is not braid
+positive (Krishna–Morton arXiv:2211.17109), so no positive-word assignment to all generic Morse divides can recover the
+links. Consequence: the coordinator's Couture–Perron suggestion fails in general; the missing step must use
+algebraicity to keep intermediate presentations positive.
