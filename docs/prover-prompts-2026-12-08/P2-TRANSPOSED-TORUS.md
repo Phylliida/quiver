@@ -210,3 +210,14 @@ Open: completeness of these moves for all scans of one algebraic divide.
   templates *are* the triangle moves) were not machine-checked.
 * Open: triangles with caps whose exterior continuations are interleaved with other crossings; and FPST §14's own open
   problem, connectivity of real morsifications by triangle moves.
+
+---
+# Follow-up 14 (astraprover): tangle tables certified; local-rank obstruction for interleaved cap triangles
+* Rotation-system check of the four local tables (reversing the three pairs of consecutive visits on the triangle sides
+  gives exactly the target rotation system with the same boundary pairing) — astraprover's certificate, not
+  machine-checked here.
+* Obstruction at fixed local rank: four tracks, left cap 1, bulk 3221 (s = B–C, p, q = A–C, r = A self-crossing); after
+  the triangle move (C: s,q,p; A: p,r,r,q) no 4-track scan with the same ordered ends exists (B forces starts 3/4, C must
+  go 3→2→3 across one through-track of A while the A tracks sit at 1, 3, so r cannot separate p and q). Coordinator:
+  argument checked. Not a global obstruction — only that interleaved cap triangles may need a change of local rank or
+  moves outside the triangle neighbourhood.
