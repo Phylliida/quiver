@@ -125,3 +125,12 @@ passage between different scans / divides) remains open.
   factorizations are Artin equivalences; the presentation chain preserves the braid class (rotation + Artin), the last
   step up to reversal; numerical morsification at t = 0.03 (scaled): exactly 11 real critical points, 6 saddles on the
   zero level (|F| ≤ 2e−15), 5 extrema; the reference word ≡ Δ₄²·21 and (21)⁴·321·123 ≡ Δ₄²·21.
+
+---
+# Follow-up 7 (astraprover): a strand-count-changing move is needed even for one divide
+A₃ morsification f_t = y² + x²(x² − t) (figure-eight, one node; zero set x = √t cos θ, y = (t/2) sin 2θ — coordinator
+re-derived): scanning by x gives 2 strands, braid σ₁⁴; scanning the same curve by y gives 4 strands, L = R = 13, W = 2,
+braid 132132. Swaps, cap slides, reflections keep the strand count and there are no boundary endpoints, so elementary
+scan changes need a move changing the strand count of a closed component. The two braids are positive-isotopic by the
+transposed-torus reduction — in Lean this is exactly `FPSTConj.torus_posIso_perm` with a = 4, b = 2, x = [1,3,2], y = [1].
+Cut-8/9 correction acknowledged (pairs 23, 24 cross zero times; Garside step unnecessary).
