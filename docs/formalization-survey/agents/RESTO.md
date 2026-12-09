@@ -7,8 +7,13 @@ Phase 2: Lean in lean/QuiverMutation/Restoring/: (1) embedding in GL_r(Z), r = c
 (3) corank 2 => trivial or Z; then torsion-free, abelian rank <= rank/2, F2^t bounds, rank-4 hyperplane stabilizers.
 
 ## Current state
-2026-12-08: Phase 1 DONE (resto/PLAN.md, coordinator messaged). Phase 2 step (1) T1 in Lean starting:
-file lean/QuiverMutation/Restoring/Defs.lean (Ext, Restores, actPerm, restoringGroup, kernelRep, kernel_determination).
+2026-12-08: Phase 1 DONE (resto/PLAN.md, coordinator messaged). Phase 2 step (1) T1 DONE in Lean:
+Restoring/Defs.lean (Ext, Restores, actPerm, restoringGroup, tr, kerLat, charge, tr_eq_of_actPerm_eq,
+kernel_determination, actPerm_eq_of_tr_eq), Restoring/Embed.lean (kernelRep, orbit_injective, kernelRep_injective,
+restoringGroup_embeds_GL, finrank_kerLat_add_rank). Axioms clean (CheckAxioms.lean).
+Phase 2 step (2) T6 DONE: Restoring/{Moves,RankTwo,Panel,Free,FreeMain}.lean; headline
+Restoring.restoringGroup_isFree (rank P = 2 + IsStrictSource => IsFreeGroup (restoringGroup P)), axioms clean.
+NEXT: step (3) T5: (a) corank 2 => det-1 part cyclic / no parabolic etc. (integer recurrences + cone), (b) involutions.
 
 ## Plan
 1. Read wiki page + linked notes.
@@ -55,3 +60,54 @@ file lean/QuiverMutation/Restoring/Defs.lean (Ext, Restores, actPerm, restoringG
   (kernel det at (B*,F(y*))). Gap: exact flats. RACG route (refined labels) needs Tits word problem + involution
   structure: heavy.
 - numerics running: docs/formalization-survey/resto/run_checks.log (own log; never read .output files).
+- WIKI CORRECTION (T4, for coordinator): "abelian coupling | for **finitely generated** 𝒢(P) only (prover Thm 2,
+  log 7987-8060): after a basepoint change, 𝒢(P) = {(g_j) ∈ ∏ G_j : Σ_j Δ_j(g_j) = 0}, where the G_j are the
+  projections to the irreducible factors of the parabolic closure in the refined-label right-angled Coxeter group
+  (pairwise disjoint mutation supports I_j, zero cross entries) and Δ_j : G_j → Alt_C(ℤ) is the additive
+  correction that the local word of g_j makes to the principal block on the vertices C outside ∪I_j (a homomorphism)
+  [paper; the previous wording dropped finite generation and left Δ_j undefined]".
+- 2026-12-08: coordinator approved plan (T1 -> T6 -> T5(a)+(b); claim T5 only if (b) closes).
+- 2026-12-08: T1 built + axioms clean. Defs 300ish lines, Embed ~130.
+- T6 DESIGN (2026-12-08): (i) Restoring/Moves.lean: Step/Moves (EqvGen of cancel u++k::k::u' -> u++u', comm
+  u++k::j::u' -> u++j::k::u' if gmutateSeq u B k j = 0), bubble_moves/normalize_moves (copy of library proofs with
+  move tracking), loop at strict source => Moves P w []. (ii) rank 2: Pfaffian identity => zero-pattern transitive
+  (rows nonzero since reachable vectors > 0). (iii) panel nodes (L, can B L), can = mutate rows k in L with
+  B k j0 < 0 (j0 = least index outside L). (iv) V = reachable matrices ⊕ panel nodes, arrows PLift(Prop),
+  Quiver.FreeGroupoid V, IsFreeGroupoid instance from lift/lift_unique, NielsenSchreier.endIsFreeOfConnectedFree.
+  (v) pathTo B w C (h : mutateSeq w B = C) : B ⟶ C with explicit target to avoid casts; Moves => equal pathTo;
+  functor to groupoid of Ext-bijections gives End ≅ restoringGroup.
+- 2026-12-08: Restoring/Moves.lean built (normalize_moves, moves_nil_of_tr). Next files: RankTwo.lean (pf_identity via
+  4x4 det = Pf^2 + rank_submatrix_le + injective mulVecLin; rank_mutate via gmutate_eq_FT_mul_mul; zero_trans;
+  rows nonzero for reachable matrices), Panel.lean (class L = {j : B k j = 0}; canon list
+  (finRange n).filter(odd count); actW over commuting letters depends only on parity; can B L = mutateSeq
+  (flip list: i ∈ L, B i j0 < 0) B, j0 = min of complement), Free.lean (V, quiver, FreeGroupoid, IsFreeGroupoid,
+  pathTo, iso with restoringGroup via Phi: sigma -> pathTo P (word sigma) P).
+- 2026-12-08: RankTwo.lean (pf_identity, zero_trans, rank_mutateSeq, row_ne_zero_of_strict) and Panel.lean
+  (PZ, gmutateSeq_parity, Good2, cls, cls_eq_of_mem, pz_cls, cls_mutate, FirstNeg, flipList, can, can_mutate) BUILT.
+  Next: Free.lean. Design: V := {B // Reach P B} ⊕ {q : Finset × Mat // ∃ B k, Reach P B ∧ q = (cls B k, can B (cls B k))};
+  Hom (inl B) (inr q) := PLift (∃ k, q.1 = (cls B.1 k, can B.1 (cls B.1 k))), else PEmpty. FG := Quiver.FreeGroupoid V.
+  letterHom B k B' h := of e(B,p) ≫ inv (of e(B',p)), p = panel(B,k) (same object for both edges);
+  pathTo with explicit target. Cast lemmas L1/L2 by subst + Subsingleton. Psi := lift into Ext-groupoid T.
+- 2026-12-08: Free.lean BUILT: freeGroupoid_isFree (IsFreeGroupoid for Quiver.FreeGroupoid; note this Mathlib's
+  Quiver.{v} has Hom in Type v, use Quiver.{0}), PV/pvQuiver/FG/mo/po/edge, edge_zz/edge_back/edge_there_back/
+  edge_via, moves_mutateSeq, good2_of_reach, pkey_mutate, letterHom, pathTo, pathTo_append, pathTo_start,
+  letter_cancel, letter_comm, pathTo_moves. NEXT: FreeMain.lean: TG groupoid (Hom = Ext ≃ Ext), prefunctor phi via
+  flipList words, Psi0 = FreeGroupoid.lift phi, Psi0(letterHom) = actW [k] (parity lemma on extension),
+  Psi0(pathTo) = actW w, path induction (every r ⟶ x is pathTo or pathTo ≫ edge), connectivity, MulEquiv, IsFreeGroup.
+- 2026-12-08: FreeMain.lean part 1 BUILT (extEquiv, TG groupoid with tgEquiv/tgApp, phi, Psi0, psi_edge,
+  psi_letter (parity on extension via count_map_inl'), psi_pathTo, pathTo_panel, corner_corner, HomShape).
+  Panel.lean refactored: count_flip_mutate lemma. NEXT: hom_shape (Quot + Path induction), fg_connected,
+  endHom, bijectivity, restoringGroup_isFree.
+- 2026-12-08: T6 COMPLETE (FreeMain.lean: hom_shape via quot_cons + erw, fg_connected, endHom', bijective,
+  IsFreeGroupoid.endIsFreeOfConnectedFree + IsFreeGroup.ofMulEquiv). Axioms: propext, choice, Quot.sound.
+- 2026-12-08 (T5 analysis, for successor):
+  (b) involution exclusion NOT found. Reductions proved on paper: involution g cannot fix a cube (zero rows);
+  if X^{f0} (f0 = v + R_g v, fixed by R_g) contains a strict source then g = 1 (g acts trivially on X^{f0},
+  fixes its strict source S', kernel determination at S'); i.e. (b) <=> greedy descent from (P, f0) ends at a
+  STRICT source. Obstruction: exact flats at the averaged weak source. Weighted families F_S(y) = sum_{h in S}
+  (u(hy)+u(hgy)) are all g-invariant, but for G = {1,g} they all coincide. Heap/median route needs interval
+  theory with arbitrary endpoints (only orbit points have descent theory). RACG route needs Tits normal form.
+  (a) plan (integral + slopes): (a1) Cayley-Hamilton recurrences on coordinates of R^k v (positive integers):
+  nontrivial => det 1 & tr >= 3, or det -1 & tr 0 (R^2=1). (a2) slopes s(x) = l1(x)/sigma(x) of orbit O = G v:
+  every det-1 R acts on [inf, sup] increasingly (Mobius), fixes inf and sup; hyperbolic has exactly these two
+  fixed points => common eigenvectors => G+ abelian; discreteness (tr >= 3) => cyclic. ~1k lines.
