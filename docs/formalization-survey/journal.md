@@ -304,3 +304,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 23:37 SURF5 LAUNCHED = a9e2eb0e46e40f8ad (FeST Thm 5.2). MISC LAUNCHED = a93a3dd12c6b4720d. Running: RESTO, SKEWAFF, MCM, SURF5, MISC.
 - 2026-12-08 23:43 MISC plan: ¬(seed membership decidable ∧ ∃ computable C-bound in terms of B) for any B0 with undecidable MutEquiv (klrSource 244, 64/62/38); proof = bounded search over C box + finite ∃ over relabellings. Checked: correct reduction. Commit plan.
 - 2026-12-08 23:45 RESTO: T1 kernel determination (restoringGroup_embeds_GL) + T6 rank 2 free (restoringGroup_isFree, via Nielsen–Schreier) verified 11 std lines. T5(b) (no involutions) open = CAT(0) fixed point; told to do T5(a) faithfully named. Snapshot.
+- 2026-12-08 23:48 MCM: rho_ge_lehmer (all orientations, classification-free) verified 10 std lines; Lehmer poly / trace form checked with sympy. Commit + SURVEY row.
