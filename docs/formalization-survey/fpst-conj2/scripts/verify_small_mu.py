@@ -191,18 +191,19 @@ def verify():
                 if rank == target_rank:
                     assert word in target_class and has_full_twist_at_a_cut(rank, word)
                     minimal += 1
-                elif (mu, rank) == (6, 7):
-                    assert family == 'A' and target_rank == 2
-                    assert all(word.count(i) == 2 for i in range(1, rank))
-                    for i in range(1, rank - 1):
-                        pair = tuple(letter for letter in word if letter in (i, i + 1))
-                        assert pair in ((i, i + 1) * 2, (i + 1, i) * 2)
-                    squares += 1
                 else:
                     path_family, path = paths.pop((mu, rank, word))
                     assert path_family == family
                     verify_path(path, target_rank, target_class)
-                    reduced += 1
+                    if (mu, rank) == (6, 7):
+                        assert family == 'A' and target_rank == 2
+                        assert all(word.count(i) == 2 for i in range(1, rank))
+                        for i in range(1, rank - 1):
+                            pair = tuple(letter for letter in word if letter in (i, i + 1))
+                            assert pair in ((i, i + 1) * 2, (i + 1, i) * 2)
+                        squares += 1
+                    else:
+                        reduced += 1
         print(f'{mu} | {minimal} | {reduced} | {squares}')
     assert not paths
 

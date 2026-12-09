@@ -357,3 +357,11 @@ X·b^p·Y·b → X·b·Y·b^p (b = σ_{n−1}, X, Y positive words on generators
 (c = σ_n); lifts through a bottom marker when b is above the lowest two levels. **Coordinator check:** BFS with X, Y as
 opaque letters (commuting only with c), one temporary top strand allowed, reaches the cyclic class of X·b·Y·b^p from
 X·b^p·Y·b for p = 2..5.
+
+---
+# Follow-up 26: μ ≤ 6 complete with explicit restricted traces (astraprover; coordinator re-ran)
+The six rank-7 A₆ Coxeter-square cores now have explicit traces in `fpst-conj2/scripts/small_mu_paths.txt`; the verifier
+checks every certificate (all 150 non-minimal cores) as circular Artin moves forbidding 121→212 plus top deletions,
+ending in the canonical class with a literal full-twist cut. Coordinator re-ran `verify_small_mu.py`: passes, rows
+(1,0,0) (1,1,0) (1,4,0) (4,8,0) (7,33,0) (13,104,6). So the μ ≤ 6 statement no longer relies on the written
+transposed-torus argument for the squares. (Interval claim via ADE lattice indecomposability: SMALL_MILNOR.md.)
