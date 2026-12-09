@@ -70,3 +70,14 @@ Phase 1 done (BLUEPRINT.md). Phase 2: M0 foundations.
   **realRootS_sign** (Kac positivity for symmetrizable GCM via unfolding + library Kac.realRoot_sign).
 - M0 DONE (2026-12-08): Skew/RootsS (256), UnfoldS (455), CompanionS (137), STStmtS (46), CheckAxioms. All
   headline thms standard axioms. BLUEPRINT §8 (interfaces for M1/M3/M4) written. Next: message main, M1 spike.
+- 2026-12-08 coordinator: M0 verified+committed (04b71715). Proceed with M1 spike; message verdict.
+- M1 spike plan: Skew/ST/RepS.lean: abstract k-species datum SpeciesS (fields F i, arrows p with fields E p ⊇
+  F(src p), F(tgt p), all over k); RepS with V i F_i-spaces, arr p : E p ⊗[F src] V src →ₗ[F tgt] V tgt;
+  Ringel map via AlgebraTensorModule.lTensor E E f restricted to F tgt; Euler: hom−ext = Σ d_i x_i y_i −
+  Σ_p e_p x_src y_tgt. Then existence over ZMod 2 with GaloisField 2 d_i (FiniteField.nonempty_algHom_of_
+  finrank_dvd). Typeclass test: Module F' (E ⊗[F] X), Module k ((E⊗X) →ₗ[F'] Y) found automatically;
+  FiniteDimensional F' (E⊗[F]X) NOT automatic (derive via E-finite + tower). SMulCommClass F' F E needs instance.
+- M1 SPIKE DONE (2026-12-08): Skew/ST/RepS.lean (346 lines): SpeciesS, RepS, deltaS, euler_generalS, eulerS,
+  exists_realizing (ZMod 2, GaloisField). Axioms clean. Verdict: feasible (BLUEPRINT §9). Next M1 layers:
+  SubRepS (flatness), LESS, Ext1S (End division ring), MutationS (End-basis universal maps), Noncrossing...,
+  HurwitzS, Reach/Braid/Descent => speyerThomasS.

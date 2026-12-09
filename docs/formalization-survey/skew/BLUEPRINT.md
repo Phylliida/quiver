@@ -357,3 +357,46 @@ reporting (COMMON rule 4).
 
 The M4 agent picks the exact Lean forms. The deliverable contract is the semantic content above, plus
 `#print axioms` clean.
+
+## 9. M1 spike result (2026-12-08): feasible, foundation built
+
+`lean/QuiverMutation/Skew/ST/RepS.lean` (346 lines, standard axioms) builds the representation layer of the
+species port.
+
+**Definitions.**
+* `SpeciesS k n` is an abstract k-species: vertex fields `F i ⊇ k`; arrows `p` with fields `E p` containing
+  `F (src p)` and `F (tgt p)`.
+* `RepS S`: `F i`-spaces `X.V i`, with `X.arr p : E p ⊗[F src] X_src →ₗ[F tgt] X_tgt`.
+* Ringel's map `deltaS`. It uses `tens1 p f = (AlgebraTensorModule.lTensor E E f).restrictScalars (F tgt)` and is
+  `k`-linear.
+* `HomSpS` / `ExtSpS` are its kernel and cokernel; `homDimS` / `extDimS` are their k-dimensions.
+
+**Theorems.**
+* **`euler_generalS`**: `hom − ext = Σ [F_i:k] x_i y_i − Σ_p [E_p:k] x_src y_tgt`.
+* **`eulerS`**: for a species realizing `(d, B⁰)`, `hom − ext = bil (companionS d B⁰) x y`.
+* **`exists_realizing`**: every upper-labelled `IsSymz d B⁰` is realized over `ZMod 2`. Take
+  `F i = GaloisField 2 d_i` and `d_i b_ij / lcm(d_i,d_j)` arrows with `E = GaloisField 2 (lcm)`. The embeddings come
+  from `FiniteField.nonempty_algHom_of_finrank_dvd`; the scalar towers hold because ring maps out of `ZMod 2` are
+  unique.
+
+**Typeclass terrain.**
+* Mathlib finds `Module F' (E ⊗[F] X)`, `Module k (E ⊗[F] X →ₗ[F'] Y)`, `IsScalarTower F' E (E ⊗[F] X)` and the
+  scalar towers on Hom spaces automatically.
+* Two things had to be supplied by hand:
+  * `SMulCommClass (F tgt) (F src) (E p)`, one line;
+  * `FiniteDimensional (F tgt) (E ⊗ X)`, by `Module.Finite.trans E`.
+* No blockers so far.
+
+**Remaining M1 layers**, in port order, with the new ingredients each needs:
+1. `SubRepS` (kernels, cokernels, images): flatness of `E` over `F src` (`Module.Flat`, lTensor injective) and right
+   exactness of `⊗`.
+2. `LESS` (snake lemma): unchanged in substance.
+3. `Ext1S`: Happel–Ringel and Riedtmann–Schofield, with `End(X)` a division ring of k-dimension `d(dim X)` in place
+   of `hom(X,X) = 1`.
+4. `MutationS`: universal maps `X^p → Y` built from an `End(X)ᵐᵒᵖ`-basis of `Hom(X,Y)`, with
+   `p = hom(X,Y)/d(X) = ⟨(dim X)^∨, dim Y⟩`. This is the one genuinely new construction.
+5. `NoncrossingS`, `CanMutateS`, `OnlyIfS`.
+6. `HurwitzS`: rep-free, reflections with coroots (`reflMatS`).
+7. `ReachS`, `BraidS`, `DescentS` ⇒ **`speyerThomasS`**.
+
+The estimate stays at 11–14k lines.

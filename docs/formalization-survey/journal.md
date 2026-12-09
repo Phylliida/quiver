@@ -269,3 +269,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 21:09 POS2 milestone (3): GHKK Thm 1.13 skew-symmetric (csd_wall_pos, gcsd_wall_pos) — coordinator verified: no sorry, 28 axiom lines all standard, statement read. Snapshot commit.
 - 2026-12-08 21:20 SKEW M0 done (RootsS, UnfoldS: Kac for symmetrizable GCMs via unfolding, CompanionS, STStmtS); interfaces M1/M3/M4 fixed in BLUEPRINT §8. Snapshot commit.
 - 2026-12-08 21:20 SURF3 part (1): FST Thm 13.3 decomposable_iff_gluing, mutFinite_of_gluing. Snapshot commit.
+- 2026-12-08 21:30 SKEW M1 spike verdict: feasible; species rep layer RepS.lean (eulerS, exists_realizing over ZMod 2). Continuing M1 layers. Snapshot commit.
