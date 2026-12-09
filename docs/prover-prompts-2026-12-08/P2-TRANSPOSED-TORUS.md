@@ -20,3 +20,23 @@ All identities checked (index ranges j ∈ [2,p−1] in (1) since m < p; σ_{p�
 so the inverse positive Markov move applies; A(p−b,p−2) = C_{p−1}; the F^p ≡ D^p induction). Consequence: the transposed
 Lissajous scan of x^a + y^b ((P₀P₁)^b on a strands) is positive-isotopic to the Lissajous scan ((P₀P₁)^a on b strands),
 so by FPST Cor 13.12 (`FPSTConj.scannable_posIso`, Lean) their divide quivers are mutation equivalent. General P2 open.
+
+---
+# Follow-up (astraprover, 2026-12-08): the monotone reduction fails; D_{2r+3} detour; Ito correction
+
+* **Counterexample to monotone top-strand reduction.** The standard D_{2r+3} divide (explicit real morsification
+  f_t = (x+t/2)(y² − P_t(x)²(x+t)), P_t = ∏_{j<r}(x − jt)) has a 4-strand scan with cyclic word w = 1·2²·3^{2r}·2²·3,
+  minimal index 3. Up to rotation only one commutation is available and no braid triple occurs, so σ₃ occurs 2r+1
+  times in every positively equivalent rank-4 word: no top-only Markov deletion can start.
+* **Uniform positive detour with one temporary strand** (h = 2r−1): insert 4 (rank 5), reach 1·2·3·2·3·2·3^h·4·3, delete
+  the unique 4; at rank 4 reach 1·2^{h+2}·1·2·3·2, delete the unique 3; at rank 3 reach (12)³·2^h, which is the rank-3
+  scan word 1²·2·1²·2^{2r} up to positive moves.
+* **Coordinator check** (`checks/p2_d2r3_check.py`, BFS over positive words at fixed rank): r = 1, 2, 3 — the rank-4
+  class of w has 16/20/24 words, all with #σ₃ = 2r+1; every detour step is a positive equivalence at its rank.
+* FPST's (6,4) and (8,4) figure scans are minimal index with braids Δ₄³, Δ₄⁴, matching the Lissajous braids by the
+  alternating half-twist identity (the non-scannable (6,4) divide is linked by triangle moves to a scan with the same
+  braid).
+* **Correction (Ito, arXiv:0805.1447):** uniqueness of minimal-index closed braids needs a strand-dependent FDTC threshold
+  r(n), not FDTC > 1; the coordinator's suggested shortcut does not apply.
+* Suggested next lemma (astraprover): simulate a bottom endpoint fold (insert a sole σ₁ at an end cap, shift labels up)
+  by top-only positive moves for two presentations of a connected scan.
