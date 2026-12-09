@@ -31,7 +31,8 @@ machine checking.
   d_k[b_ki]₊ = d_i[−b_ik]₊).
   N⁺_s ∩ N⁺_{μ_k^+ s} = {Σ a_i e_i ∈ N⁺_s : a_k ≤ Σ_{i≠k} [b_ki]₊ a_i} and similarly with [−b_ki]₊ for μ_k^−.
 * **Lie algebra and group.** For a seed s let 𝔤_s = ∏_{a ∈ N⁺_s} ℚ z^a with [z^a, z^b] = ω(a, b) z^{a+b}
-  (pronilpotent, graded by deg_s = sum of s-coordinates); G_s = exp 𝔤_s with the Baker–Campbell–Hausdorff product.
+  (pronilpotent, graded by deg_s = sum of s-coordinates; together with the commutative product z^a·z^b = z^{a+b} it is
+  a Poisson algebra); G_s = exp 𝔤_s with the Baker–Campbell–Hausdorff product, acting on 𝔤_s by Ad = exp(ad).
   For an additively closed Σ ⊆ N⁺_s, 𝔤_Σ and G_Σ are the subobjects supported in Σ. For g ∈ G_s, log g ∈ 𝔤_s.
 * **Decomposition.** For an additive map z : N → Γ (Γ a linearly ordered abelian group), Σ^{>0}, Σ^{=0}, Σ^{<0}
   split N⁺_s, and every g ∈ G_s factors uniquely as g = g₊ g₀ g₋ [proved for every integer skew form ω]. For primitive n ∈ N⁺_s, taking
