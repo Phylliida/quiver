@@ -181,3 +181,18 @@ of nonzero curvature, and the linear height normal to the tangent there has a no
 persists for nearby directions. Any half-turn sweeps through those directions, so linear rotation always produces
 interior extrema, whatever the coordinates. Coordinator: argument checked (elementary). This closes the linear-rotation
 route.
+
+---
+# Follow-up 12 (astraprover): positive isotopy along specified scan moves (chain theorem)
+Scans joined by a chain of: disjoint swaps / commuting caps / horizontal reflection; cap slides (level i across the
+first/last bulk crossing at level j, |i−j| = 1); top endpoint folds; single bottom folds with an ascending Coxeter prefix
+or descending suffix at the marked cut; stacks of endpoint folds when a positive core sequence avoiding the oriented
+121→212 on the two lowest levels reaches a full twist at a cyclic cut (marker lifting); the outer A₃ substitution
+a⁴ → acbacb; vertical reflection when the positive conjugacy class contains Δ — have positive-isotopic braids.
+Application: endpoint-fold stacks of the cusp+line scan 21332123212331 (no literal full-twist cut) are undone.
+**Coordinator review:** each move checked (cap slide = j·i·R₀·j ≡ i·j·R₀·i; marker slides out of every allowed relation
+because some letter has old index ≥ 2, and the excluded 121→212 is exactly where it could not; vertical reflection =
+conjugation by Δ, Orevkov). **Checks** (`checks/p2_chain_check.py`, outputs `.out`, `_cuts89.out`): cap-slide identity;
+outer A₃ substitution with context V = 1213 reduces to the target class; single bottom folds of 21332123212331 at all 15
+cuts are undone with top-only moves at rank ≤ 5 (cuts 8, 9 — the zero-crossing cuts — need ≈ 2.0–2.2 M BFS states).
+Open: completeness of these moves for all scans of one algebraic divide.

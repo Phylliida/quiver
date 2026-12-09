@@ -1,0 +1,19 @@
+(1) 2 3 5 2 ≡ 3 2 5 3: True
+(2) outer A3 substitution with context (V=1213, a=3): reduced to rank 4 in target class: (True, 2224)
+(3) rank-4 class of the E6+line scan (with rotations): 130368
+   cut 0: True (450996 states)
+   cut 1: True (469678 states)
+   cut 2: True (620632 states)
+   cut 3: True (790531 states)
+   cut 4: True (996102 states)
+   cut 5: True (1093949 states)
+   cut 6: True (1933315 states)
+   cut 7: True (1783852 states)
+   cut 8: None (2000001 states)
+   cut 9: None (2000001 states)
+   cut 10: True (1221699 states)
+   cut 11: True (1010602 states)
+   cut 12: True (945228 states)
+   cut 13: True (693756 states)
+   cut 14: True (467047 states)
+(3) MAXR=5: all cuts undone: False
