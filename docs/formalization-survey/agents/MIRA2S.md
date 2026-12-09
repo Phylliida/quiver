@@ -11,56 +11,51 @@ Lean dir `lean/QuiverMutation/PAIndepStair/`; blueprint `docs/formalization-surv
 GrowthSource fields (PAIndep/Family.lean:35): `stage : ℕ → ℕ → Bool`, `computable : Computable₂ stage`,
 `total : ∀ n, ∃ t, stage n t = true`, `dominates : ∀ α K, ∃ n, K ≤ n ∧ ∀ t ≤ E0.F α n, stage n t = false`.
 
-## HANDOFF (keep current) — 2026-12-08, end of MIRA2S context
-DONE (all build, standard axioms; `lake build QuiverMutation.PAIndepStair.CheckAxioms` / `lake env lean
-.../CheckAxioms.lean`): Table, Word, Sigma, Closure, Cut, Greedy, Battle, PlayOrd, PlayNorm, Plays, PlayHardy,
-Markers, StairGrowth (~3200 lines). Headlines: stairStd_parse, greedy, battle_terminates, battle_long,
-play_hardy (Kapila Thm 6.19), **stair_battle_long** (∀ α ∃ R₀ ∀ r ≥ R₀ ∀ i ≤ F α (2r),
-allZero (nextW^[i] (stair r)) = false). ORDINAL HALF COMPLETE.
+## HANDOFF (keep current) — 2026-12-08, MIRA2S2: ALL GOALS DONE
+Everything builds: `lake build QuiverMutation.PAIndepStair.CheckAxioms` (prints axioms; all headlines
+[propext, Classical.choice, Quot.sound]). Files (lean/QuiverMutation/PAIndepStair/):
+* ordinal half (MIRA2S): Table, Word, Sigma, Closure, Cut, Greedy, Battle, PlayOrd, PlayNorm, Plays,
+  PlayHardy, Markers, StairGrowth (stair_battle_long).
+* machine half (MIRA2S2): StairSem (Go, tb, stp/nrm tactics, glyphs, gsw, settled), StairLoops (sweeps),
+  StairCopy (copy-loop iterations), StairFifo (positive/terminal FIFO block lemmas), StairCmp (opening,
+  comparator), StairCut (cut_pos'), StairCutLaw (restart, blank_law, cut_law).
+* assembly (MIRA2S2): StairZip (zipper simulation, primrec_stairStage, step_run), StairSource (reach,
+  totality, domination, stairSource), StairMain (stair_never_stops_beeping, stair_beeps_slowly,
+  stair_family_mutEquiv, stair_family_computable, stair_family_skew, stair_independence,
+  stair_pa_independent).
+Nothing remains for the stated goal. Possible polish: speed of StairCmp (≈60 s), exact step count 40 for the
+blank start (not needed; Go hides step counts).
 
-REMAINING (successor): (A) machine half = cut law; (B) assembly = stairSource; (C) Main + headline names.
-(A) MACHINE HALF PLAN (PROOF.md §2; my analysis; validate with docs/formalization-survey/mira2/stair-sim.py,
-  run `python3 -I stair-sim.py <machine.tm> 3000000`):
-  * Semantics: stairTM.step on Turing.TM0.Cfg ℕ ℕ, configs ⟨q, Tape.mk' L R⟩ (ListBlank; Mathlib simp lemmas
-    Tape.move_left_mk', move_right_mk', write_mk', mk'_head, ListBlank.head_cons/tail_cons; blank:
-    ListBlank.cons 0 (mk []) = mk []). Total step tstep c := (stairTM.step c).getD c (always some for q<26,
-    symbol<2). run n := tstep^[n]; marks n c := #{i<n | (run i c).q = 11 ∧ head = 0}. Phase relation
-    Ph c c' n m : run n c = c' ∧ marks n c = m, additive composition.
-  * Glyph = (T,V): X=10 U=11 O=01 G=00. Settled W := state 0, L = mk [], R = mk (0::0::cells(rev glyph string
-    of W ++ [U,U])), chronological glyph string X^{w1} U ... U X^{wd} (head digit w_d nearest the head).
-  * Literal rows with historical names: 0[38] 1[1] 2[10] 3[12] 4[13] 5[14] 6[15] 7[16] 8[17] 9[18] 10[22]
-    11[26] 12[27] 13[28] 14[30] 15[33] 16[35] 17[36] 18[37] 19[0] 20[39] 21[46] 22[48] 23[49] 24[78] 25[79].
-  * Phases (positive W = Y0^z, Y=Uc): opening 10 steps (O at h, head h+2 in row22[48]); collector U→O over
-    trailing zeros (2 steps/glyph); first X: owed O at e, X^{c-1}→G (rows 11/12 [26/27]), separator U restored
-    (rows 16,17 [35,36]); comparator loop rows 13,14,1,15,16,17,18 [28,30,1,33,35,36,37] (one loan G per
-    candidate X; low branch: row14/1,row1/0,row19 [0]/0 restore tested G's, end row19/1 at accepted separator;
-    high branch: rows 15/1,20 [33,39] promote, new loan = c-1 G's of the candidate); delayed delimiter: row2/1
-    [10] borrows accepted U, U-path rows 8,9,21 [17,18,46] to owed O, O→U, forward rows 3,4 [12,13], stop row5
-    [14]; copy loop: row5 at source V: U→O (row2) + U-path, X→G (row0/1 [38]) + X-path rows 6,7,23,0
-    [15,16,49,38], publish at frontier coupon, forward rows 3,4, restore source, next source to the left (FIFO
-    invariant: segment read leftward from accepted separator = π ++ π^∞[0,k), π = period of B ending with
-    restored U at e); cutoff: no coupon → exterior probe rows 24,25 [78,79], no publication; end: row5/0 at left
-    exterior → row0/0 = Settled at h-2. Restart (all-zero 0^ζ): collector over U^{ζ+1}, then the marked cluster
-    (row11/0 twice, 6 instructions in PROOF.md §2 table), terminal FIFO morphism f(U)=UX, f(X)=X producing the
-    staircase of cost ζ+2; settles at the SAME h. Blank: 40 steps, marks at times 11 and 15, Settled [0] at h=0.
-  * Target theorems: cut_law : ∀ W, Smooth W → W ≠ [] → ∃ Δ, 1 ≤ Δ ∧ Ph (settled W) (settled (nextW W)) Δ
-    (if allZero W then 2 else 0); blank_law : Ph (TM0.init []) (settled [0]) 40 2. (Canon W → Smooth W via
-    smooth_sz; nextW never returns [] .)
-(B) ASSEMBLY: W_i := nextW^[i] [0] (Canon by canon_iterate canon_zero), settle times T_0=40, T_{i+1}=T_i+Δ_i.
-  stage n t := decide (n+1 ≤ marks (t+1) init); Computable₂ via a list-zipper copy of the step (Primrec, prove
-  equal). total: battle_terminates ⇒ infinitely many all-zero W_i ⇒ marks unbounded. dominates: restart b
-  (b-th all-zero index ℓ_b, ℓ_b ≥ b) gives marks 2b+2, 2b+3 at times ≥ ℓ_b; cost W_i ≥ i+1, stair after
-  ℓ_{b-1} has r ≥ ℓ_{b-1}+3 ≥ b+2; stair_battle_long ⇒ ℓ_b > ℓ_{b-1} + F α (2r) ≥ F α (2b+2) for b large;
-  take n = 2b+2.
-(C) stair_family_mutEquiv := family_mutEquiv stairSource; stair_independence as hardy_independence.
+Earlier MIRA2S plan text (historical names, phase map) is superseded by the MIRA2S2 design section below.
 
-Conventions: never `≤` on Word (use ¬ b < a); `λ` not usable in identifiers; use CNF.fund explicitly when
-PAIndep.E0 is open; fuel induction (sizeOf ≤ M) instead of termination_by with nested cases; prove ordinal
-equalities via sz_injective (sz additive: sz_oadd); keep big nlinarith arithmetic in standalone lemmas
-(heartbeats); omega can't use nonlinear facts; qualify E0.succ.
+## MIRA2S2 machine-half design (2026-12-08, successor agent MIRA2S2)
+Configs `C q L R := ⟨q, Tape.mk' L R⟩` (ListBlank ℕ, head = R.head). `Go c c' m := ∃ n, run n c = c' ∧
+marks n c = m`. Glyph lists in CHRONOLOGICAL order; left tape (nearest first) = `lt chron` (glyph ↦ [v,t]),
+right tape = `rt phys` (glyph ↦ [t,v]); `rt (reverse l) = reverse (lt l)`. Word glyphs: `gsw W₀ :=
+flatten (W₀.map (U :: X^w))`, zero-led `W₀ = 0 :: W` (protected UU = implicit leading 0). Settled W =
+`C 0 blank (app (0::0::rt (gsw (0::W)).reverse) blank)`.
+Copy-loop abstraction: `St A (g :: L) := C 5 (cons g.t (app (lt L) blank)) (cons g.v (app (rt A.reverse) blank))`
+(row5 at V of source g; A = older chron glyphs, L = window ++ frontier ++ coupons). Iteration lemmas (Q true
+glyphs X/U): positive `St A (g::Q++O::Os) → St (A++[g]) (Q++g::Os)`; terminal (frontier G, coupons O^r):
+X,r≥1 → Q++[X,G]++O^{r-1}; U,r≥2 → Q++[U,X,G]++O^{r-2}; U,r=1 → Q++[U,G]; r=0 → Q++[G]; end
+`St A [G]` → settled (1 step). Delayed delimiter = positive U iteration started at row2 (after 1st step).
+Comparator: smoothness ⇒ every tested digit ≥ c-1; each test restores exactly c-1 loans, then low (=c-1,
+accept y = s_i) or high (≥c, new loan digit chron X^{u-c} G^{c-1} X). Files: StairSem (semantics, step
+tactic), StairLoops, StairCmp, StairCopy, StairRestart, StairCutLaw; then StairSource, StairMain.
 
 ## Current state
 2026-12-08: ordinal half complete through stair_battle_long (see HANDOFF). Machine half + assembly remain.
+MIRA2S2 started machine half (design above). DONE (compile): StairSem (Go, tb, stp tactic, glyphs, gsw,
+settled), StairLoops (collect, loans, scanG, backG, skipX, walkV0, restoreG, upath, xpath, fwd, sweep;
+tnorm tactic), StairCopy (Sx, S2, copyX, copyU2, copyU, toS2, termX, termU2, termU1, extX, extU2, finish).
+StairFifo (extRun, copyRun, termXRun, win, posBlocks, termBlocks) and StairCmp (Cmp, restoreIter,
+restoreLoop, lowFinish, highFinish, comparator, opening) compile. StairCut (split_high, smooth_step,
+cut_pos'), StairCutLaw (restart, blank_law, **cut_law**: Smooth W → Go (settled W) (settled (nextW W))
+(if allZero W then 2 else 0)) BUILD OK, axioms standard. MACHINE HALF DONE.
+StairZip (zipper zstep/zit, toCfg_zstep, step_run = never halts, primrec_stairStage, stairStage_iff) OK.
+StairSource (Wq, zc, settled_ne, reach, zc_unbounded, marks_unbounded, stairStage_total,
+stairStage_dominates, stairSource) and StairMain (headlines) compile; CheckAxioms updated, all standard
+axioms. Scratch StairTest.lean retired to lean/old/PAIndepStair/. DONE (new files 1815 lines).
 Validation scripts (not part of proofs): /tmp/mira2s-scripts/{sim.py,sigma.py,norm.py}.
 
 ## Plan (see blueprint §4 for files)
@@ -69,6 +64,13 @@ Validation scripts (not part of proofs): /tmp/mira2s-scripts/{sim.py,sigma.py,no
 5. Tape/Phases/CutLaw (machine half). 6. Source.lean, Main.lean, CheckAxioms.lean.
 
 ## Log
+- 2026-12-08 MIRA2S2: machine half via glyph-level abstraction (see design section): loop lemmas by
+  induction with the `stp` symbolic-step tactic; copy loop as an abstract queue (Sx states), block-level
+  FIFO lemmas by strong induction on coupons (posBlocks with window `win B j |B|`, termBlocks for the
+  staircase); comparator by reverse induction over the high suffix H (smoothness ⇒ tested digits ≥ c-1,
+  accepted digit = c-1); positive cut assembled with determinism (Go.next). Assembly: zipper simulation
+  (Primrec), settled_ne (blank-equal tapes ending in 1 have equal length) for ≥1 step per cut, domination
+  from stair_battle_long with n = 2 + 2·zc(ℓ+1) ≤ 2r.
 - 2026-12-08 Read M26/PROOF.md (their written proof), their Lean skeleton (decl names/docstrings only).
   Key: machine = glyph tape (T,V pairs; X=10 U=11 O=01 G=00), settled tape encodes chronological word W;
   cut law C_{z+1}(Y) on W = Y0^z (no marks), all-zero 0^ζ -> staircase of size ζ+2 with 2 marks;

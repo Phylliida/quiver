@@ -106,4 +106,9 @@ PlayOrd, PlayNorm, Plays, PlayHardy, Markers, StairGrowth; ~3200 lines; axioms s
 for the zero-led size norm), `stair_battle_long` (battles from `stair r` outlast `F_α(2r)` for large r).
 Design change vs §2: the norm is `nz α = cost (sz α)` of the zero-led canonical word (additive on normal sums);
 Kapila's Lemmas 6.17/6.18/Thm 6.19 were re-proved for it, so no quadratic smoothing loss.
-NOT DONE: machine half (cut law, §1) and assembly/`stairSource`/headlines (§3). Plan: agents/MIRA2S.md HANDOFF.
+Machine half and assembly DONE (MIRA2S2, 2026-12-08): `cut_law`, `blank_law` (StairCutLaw), `stairSource`
+(StairSource), headlines `stair_never_stops_beeping`, `stair_beeps_slowly`, `stair_family_mutEquiv`,
+`stair_family_computable`, `stair_independence`, `stair_pa_independent` (StairMain). Design differences vs §1:
+the copy loop is an abstract queue on glyph lists (positive/terminal FIFO proved block by block); the
+comparator uses that smoothness forces every tested digit ≥ c−1 (so each test spends exactly c−1 loans);
+step counts are existential (`Go`), with ≥1 step per cut from `settled_ne`.
