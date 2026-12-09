@@ -313,3 +313,7 @@ p = 1..6 and both {i, j} orders; p = 0 with i = 1 correctly fails (no top letter
 If a cyclic positive word projects to the top two levels (a = σ_{n−2}, b = σ_{n−1}) as aʳ·b·a·bˢ (r, s ≥ 1), slide the b's
 (everything else commutes with b) to expose b·a·bˢ ≡ aˢ·b·a, then delete the unique b. Internal pairs do not work this way.
 **Coordinator check:** b·a·bˢ ≡ aˢ·b·a verified by Artin-class search for s = 1..7; sliding argument elementary.
+* Bottom mirror (astraprover): projection bʳ·a·b·aˢ to levels 1, 2 ⇒ a·b·aˢ ≡ bˢ·a·b leaves one σ₁ (a bottom fold of the
+  upper core); removable by the all-rank fold theorem when the core has a full twist at a cyclic cut, or under the
+  marker-lift criterion (follow-up 12). Coordinator: identity is the mirror of the checked top case; reduction to the
+  fold theorems is direct.
