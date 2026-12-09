@@ -260,3 +260,23 @@ link-equivalent f, f′ uses equisingular connectedness (standard).
 **Sublink obstruction for (1,3221322,∅):** 3-strand subbraid 1³2⁴ has Alexander determinant 12; the D₅ cusp-and-line link
 (12)³2 has 4 — coordinator check (reduced Burau at t = −1): Δ = −(t−1)(t²+1)(t²−t+1), |Δ(−1)| = 12; Δ = −(t−1)(t⁴+1),
 |Δ(−1)| = 4. So that extension is not algebraic.
+
+---
+# Follow-up 18 (astraprover): minimal scans of algebraic knots; all-real-smooth-branch case
+* Non-minimal scans are not transversely realizable in general (A₃ oval scan (13,2,13) has 4 tracks, multiplicity 2).
+* **Irreducible singularities (knots), minimal scans:** Los, *Knots, braid index and dynamical type*, Topology 33 (1994),
+  p. 258 after Cor 1.2 (reported; not checked by the coordinator): the minimal-index braids of an iterated torus knot form
+  one conjugacy class. Algebraic knots are iterated torus knots and β_f is minimal with Δ², so every positive minimal
+  scan is conjugate, hence (Orevkov) positive-cyclically equivalent, to β_f.
+* **All branches real and smooth (multiplicity r), minimal scans:** the actual morsification in a transverse linear
+  projection is a wiring scan; an abstract minimal scan has no caps; tangent clusters force it to keep or reverse each
+  cluster's orientation as a block; its left endpoints select one ray cluster per tangent line, i.e. an open half-plane;
+  choosing the transverse projection with that negative side gives a wiring scan with the same endpoints and node orders,
+  differing by far commutations. So such scans are realizable and follow from follow-up 17. Coordinator: argument read,
+  plausible, not independently re-derived.
+
+## State of FPST Conj 13.2 after follow-up 18
+Settled (modulo the cited Los / Orevkov / equisingular-connectedness facts): (i) scans realized in transverse
+holomorphic projection coordinates; (ii) minimal scans of irreducible singularities; (iii) minimal scans when all branches
+are real and smooth; (iv) the explicit families (transposed torus, Lissajous/wiring — Lean). Open: strand reduction for
+non-minimal scans; minimal scans of multi-branch singularities with singular or non-real branches.
