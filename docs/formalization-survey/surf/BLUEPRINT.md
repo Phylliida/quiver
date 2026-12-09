@@ -188,3 +188,16 @@ Estimate: far beyond the current task; depends on M1–M5 and on a large certifi
 * M5's statement is Prop 3.8 modulo the mapping class group (documented in every docstring); isotopy-level
   Prop 3.8 would need a combinatorial model of arcs up to isotopy (normal coordinates) — not planned.
 * The finite identity in M2 is checked by `decide` on a small model; the transfer lemmas are the bulk of M2.
+
+## 9. Status (2026-12-08)
+Lean: `lean/QuiverMutation/Surfaces/` (26 files, ~6.6k lines, no sorry, axioms propext/choice/Quot.sound).
+* M1–M3 complete; M4 invariants complete (tagged model open).
+* M5: engines E2 (ear removal, `ear_step`) and E1 (puncture removal via insertion `insP` + location independence,
+  `e1_step`), degree reductions D1 (punctures) and D2 (boundary), base cases (triangle, once-punctured monogon,
+  annulus A(1,1), thrice-punctured sphere), class predicate `Genus0B` preserved by the reductions; dispatcher
+  `connUpTo_genus0`; headline `flip_connected_genus0` and `prop_4_10_genus0`.
+* Open: E3 (remove a 1-point boundary component; needs holed-digon insertion + location independence, analogous to
+  E1) for genus 0 with b ≥ 3; E4 (one-vertex cut along a non-separating loop) for genus ≥ 1; tagged model and
+  Prop 7.10; FN Prop 16.10 in general (needs an explicit family of triangulations of the once-punctured annulus
+  with a (1,1)-sub-annulus and `B` of a subsurface = full subquiver; the mutation-class input is now available
+  from `prop_4_10_genus0`); FeST classification (blueprint only).

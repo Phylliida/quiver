@@ -1,4 +1,4 @@
-import QuiverMutation.Surfaces.EarStep
+import QuiverMutation.Surfaces.Prop410
 
 open QuiverMutation.Surfaces
 
@@ -15,4 +15,10 @@ open QuiverMutation.Surfaces
 #print axioms SameType.genus12_eq
 #print axioms Gluing.Iso.Bmat_arcMap
 #print axioms ear_step
-#print axioms Gluing.exists_ear
+#print axioms e1_step
+#print axioms Gluing.insP_locIndep
+#print axioms Gluing.exists_flip_lower_puncture
+#print axioms Gluing.exists_PData
+#print axioms connUpTo_genus0
+#print axioms flip_connected_genus0
+#print axioms prop_4_10_genus0

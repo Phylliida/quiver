@@ -5,9 +5,10 @@ import QuiverMutation.Surfaces.Ear
 
 * `FlipIso G1 G2 φ`: `G1` and `G2` become isomorphic after flips, by an isomorphism extending the boundary
   correspondence `φ`.
-* `ConnUpTo n`: `FlipIso` holds for all connected gluings of the same surface type with at most `n` darts.
+* `ConnUpTo n`: `FlipIso` holds for all connected gluings of the same surface type whose number of darts plus
+  number of glued darts is at most `n`.
 * `ear_step`: if a boundary component of `G1` has at least two marked points (and `G1` has more than one
-  triangle), `FlipIso G1 G2 φ` follows from `ConnUpTo (|D| − 3)`.
+  triangle), `FlipIso G1 G2 φ` follows from `ConnUpTo n` for `n` at least the measure of the ear removal.
 -/
 
 set_option linter.unusedSectionVars false
@@ -145,11 +146,12 @@ def FlipIso {D1 D2 : Type*} [Fintype D1] [DecidableEq D1] [Fintype D2] [Decidabl
   ∃ (es1 : List D1) (es2 : List D2) (ψ : Gluing.Iso (G1.flipSeq es1) (G2.flipSeq es2)),
     ∀ b : G1.Bdry, ψ.toEquiv b.1 = (φ b).1
 
-/-- Flip-connectivity modulo isomorphism for gluings with at most `n` darts. -/
-def ConnUpTo (n : ℕ) : Prop :=
+/-- Flip-connectivity modulo isomorphism for gluings in the class `P` with measure (number of darts plus number of
+glued darts) at most `n`. -/
+def ConnUpTo (P : ∀ {D : Type} [Fintype D] [DecidableEq D], Gluing D → Prop) (n : ℕ) : Prop :=
   ∀ (D1 D2 : Type) [Fintype D1] [DecidableEq D1] [Fintype D2] [DecidableEq D2]
     (G1 : Gluing D1) (G2 : Gluing D2), G1.Connected → G2.Connected → ∀ T : SameType G1 G2,
-    Fintype.card D1 ≤ n → FlipIso G1 G2 T.bdry
+    P G1 → Fintype.card D1 + G1.gluedCount ≤ n → FlipIso G1 G2 T.bdry
 
 section
 
@@ -353,6 +355,60 @@ lemma IsEar.σ_eq {D : Type*} [Fintype D] [DecidableEq D] {H H' : Gluing D} {s :
   · exfalso; rw [← h1] at h; exact H'.σne _ h
   · exact h
 
+lemma IsEar.gluedCount_remove {D : Type*} [Fintype D] [DecidableEq D] {H : Gluing D} {s : D}
+    {T : Finset D} (hE : IsEar H s T) : (earRemove hE).gluedCount + 2 = H.gluedCount := by
+  classical
+  unfold gluedCount
+  rw [Fintype.card_subtype, Fintype.card_subtype]
+  -- glued darts of the removal correspond to glued darts of `H` off `T` other than `α u`
+  have himage : (Finset.univ.filter (fun x : {d : D // d ∉ T} => (earRemove hE).α x ≠ x)).map
+      (Function.Embedding.subtype _) =
+      Finset.univ.filter (fun d => d ∉ T ∧ H.α d ≠ d ∧ d ≠ H.α (H.σ s)) := by
+    ext d
+    simp only [Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and, Function.Embedding.coe_subtype]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      by_cases hm : H.α x.1 ∈ T
+      · exact absurd (hE.earRemove_α_of_mem hm) hx
+      · refine ⟨x.2, fun h => hx (Subtype.ext (by rw [hE.earRemove_α_of_not hm]; exact h)), fun h => ?_⟩
+        apply hm; rw [h, H.α2]; exact hE.u_mem
+    · rintro ⟨hT, hg, hne⟩
+      refine ⟨⟨d, hT⟩, ?_, rfl⟩
+      by_cases hm : H.α d ∈ T
+      · exact absurd (hE.alpha_mem_earT hT hm) hne
+      · intro h
+        apply hg
+        have := congrArg Subtype.val h
+        rw [hE.earRemove_α_of_not (d := ⟨d, hT⟩) hm] at this
+        exact this
+  have hsplit : Finset.univ.filter (fun d => H.α d ≠ d) =
+      insert (H.σ s) (insert (H.α (H.σ s)) (Finset.univ.filter (fun d => d ∉ T ∧ H.α d ≠ d ∧ d ≠ H.α (H.σ s)))) := by
+    ext d
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+    constructor
+    · intro hg
+      by_cases hT : d ∈ T
+      · rcases (hE.hT d).mp hT with h | h | h
+        · exact absurd (by rw [h]; exact hE.hs) hg
+        · exact Or.inl h
+        · exact absurd (by rw [h]; exact hE.ha) hg
+      · by_cases hne : d = H.α (H.σ s)
+        · exact Or.inr (Or.inl hne)
+        · exact Or.inr (Or.inr ⟨hT, hg, hne⟩)
+    · rintro (h | h | ⟨-, hg, -⟩)
+      · rw [h]; exact hE.hu
+      · rw [h, H.α2]; exact fun h' => hE.hu h'.symm
+      · exact hg
+  rw [hsplit, ← himage, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_map]
+  · simp only [Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and, Function.Embedding.coe_subtype,
+      not_exists, not_and]
+    intro x hx' hx
+    exact hx' (hE.earRemove_α_of_mem (by rw [hx, H.α2]; exact hE.u_mem))
+  · simp only [Finset.mem_insert, Finset.mem_map, Finset.mem_filter, Finset.mem_univ, true_and,
+      Function.Embedding.coe_subtype, not_or, not_exists, not_and]
+    refine ⟨fun h => hE.au_not_mem (h ▸ hE.u_mem), fun x _ hx => ?_⟩
+    apply x.2; rw [hx]; exact hE.u_mem
+
 lemma card_compl_finset {D : Type*} [Fintype D] [DecidableEq D] (S : Finset D) :
     Fintype.card {d : D // d ∉ S} = Fintype.card D - S.card := by
   rw [Fintype.card_subtype_compl, Fintype.card_coe]
@@ -363,10 +419,14 @@ open Gluing
 
 /-- **The ear step.** If a boundary component of `G1` has at least two marked points and `G1` has more than one
 triangle, flip-connectivity for `G1, G2` follows from flip-connectivity of smaller gluings. -/
-theorem ear_step {n : ℕ} (IH : ConnUpTo n) {D1 D2 : Type} [Fintype D1] [DecidableEq D1] [Fintype D2]
+theorem ear_step {P : ∀ {D : Type} [Fintype D] [DecidableEq D], Gluing D → Prop}
+    (hPflip : ∀ {D : Type} [Fintype D] [DecidableEq D] (G : Gluing D) (es : List D), P G → P (G.flipSeq es))
+    (hPear : ∀ {D : Type} [Fintype D] [DecidableEq D] {H : Gluing D} {s : D} {T : Finset D}
+      (hE : Gluing.IsEar H s T), P H → P (earRemove hE))
+    {n : ℕ} (IH : ConnUpTo P n) {D1 D2 : Type} [Fintype D1] [DecidableEq D1] [Fintype D2]
     [DecidableEq D2] {G1 : Gluing D1} {G2 : Gluing D2} (hc1 : G1.Connected) (hc2 : G2.Connected)
-    (T : SameType G1 G2) (b1 : G1.Bdry) (hb1 : G1.bsucc b1.1 ≠ b1.1) (hcard : 3 < Fintype.card D1)
-    (hn : Fintype.card D1 - 3 ≤ n) : FlipIso G1 G2 T.bdry := by
+    (T : SameType G1 G2) (hP : P G1) (b1 : G1.Bdry) (hb1 : G1.bsucc b1.1 ≠ b1.1) (hcard : 3 < Fintype.card D1)
+    (hn : Fintype.card D1 + G1.gluedCount ≤ n + 5) : FlipIso G1 G2 T.bdry := by
   classical
   have hb2 : G2.bsucc (T.bdry b1).1 ≠ (T.bdry b1).1 := by
     intro h
@@ -409,7 +469,10 @@ theorem ear_step {n : ℕ} (IH : ConnUpTo n) {D1 D2 : Type} [Fintype D1] [Decida
       bdry := IsEar.trBEquiv hE1 hE2 T.bdry hφs hφa
       bsucc_comm := IsEar.trB_bsucc hE1 hE2 T.bdry hφ hφs hφa }
   obtain ⟨l1, l2, ψ, hψ⟩ := IH _ _ (earRemove hE1) (earRemove hE2) (hE1.connected_remove hcH1)
-    (hE2.connected_remove hcH2) ST (by rw [card_compl_finset, card_earT]; omega)
+    (hE2.connected_remove hcH2) ST (hPear hE1 (hPflip G1 es1 hP)) (by
+      have hg := hE1.gluedCount_remove
+      have hg' : (G1.flipSeq es1).gluedCount = G1.gluedCount := rfl
+      rw [card_compl_finset, card_earT]; omega)
   obtain ⟨hE1', h1'⟩ := IsEar.lift_flipSeq l1 (G1.flipSeq es1) hE1 (earRemove hE1) rfl
   obtain ⟨hE2', h2'⟩ := IsEar.lift_flipSeq l2 (G2.flipSeq es2) hE2 (earRemove hE2) rfl
   let ψ' := Gluing.Iso.ofEq h1' h2'.symm ψ
