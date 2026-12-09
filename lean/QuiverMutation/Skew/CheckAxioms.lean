@@ -2,6 +2,7 @@ import QuiverMutation.Skew.UnfoldS
 import QuiverMutation.Skew.CompanionS
 import QuiverMutation.Skew.STStmtS
 import QuiverMutation.Skew.ST.ReachS
+import QuiverMutation.Skew.ST.DescentS
 
 /-! Axiom check for the SKEW headline theorems (scratch). -/
 
@@ -33,3 +34,6 @@ import QuiverMutation.Skew.ST.ReachS
 #print axioms QuiverMutation.Skew.exists_noncrossing_of_conditions
 #print axioms QuiverMutation.Skew.reachable_of_conditions
 #print axioms QuiverMutation.Skew.eq_or_eq_neg_of_reflMatS_eq
+#print axioms QuiverMutation.Skew.exists_simple_of_gramS
+#print axioms QuiverMutation.Skew.IsNoncrossingS.isSignedSimple_of_no_homPair
+#print axioms QuiverMutation.Skew.IsNoncrossingS.s_ne_of_mem_passSet

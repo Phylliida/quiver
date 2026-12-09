@@ -13,6 +13,11 @@ Phase 2: formalize (copies with suffix S), status after milestones.
   HurwitzBasicS,HurwitzWordsS,HurwitzS,BraidS,ReachS} (~8950 lines). Headlines: speyerThomasS_onlyIf
   (forward direction of SpeyerThomasS, committed 24d3285f), hurwitz_transitiveS, exists_noncrossing_of_conditions,
   reachable_of_conditions (hR) (hc : NCConnectedS S B0) v h : Reachable B0 v.
+- (SKEW2 final) Also built: SignedSimpleS.lean (exists_simple_of_gramS), DescentS.lean (route-independent
+  descent parts: size, IsHomPair/homPairSet, Lemma 0, Lemma 6 = isSignedSimple_of_no_homPair (needs hroot),
+  homPairSet_nonempty, Lemma 2 = s_ne_of_mem_passSet). Skew/ST total 9442 lines; CheckAxioms builds.
+  NEXT: species Lemma 5 / new choice rule (external prover prompt P4-SPECIES-DESCENT.md), then
+  `ncConnectedS` via ReachS.ncConnected_of_measure, then MainS.
 - REMAINING for M1: prove `NCConnectedS S B0` for a realizing species S (e.g. from exists_realizing, k = ZMod 2),
   then MainS: speyerThomasS : ∀ {n} d B, IsSymz d B → UpperLabelled B → SpeyerThomasS d B (uniform, no side
   conditions -- required by SKEWP), from speyerThomasS_onlyIf + reachable_of_conditions.
@@ -29,6 +34,7 @@ Phase 2: formalize (copies with suffix S), status after milestones.
   lake build. Tools: scripts/port.py, scripts/rmdecl.py, scripts/descent-experiments/*.py.
 
 ## Current state
+SKEW2 end of session: all of M1 except connectivity (NCConnectedS) built; see HANDOFF.
 Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
 
 ## Plan
@@ -159,3 +165,11 @@ Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
   (coheight = sum_i d_i|c_i|/d(c)) of H decreases size" holds on the same data. No proof yet.
   ST's own proof of connectivity uses Hubery's completed-tilting-complex connectivity + ART bijection.
 - Status at this point: everything of M1 is built EXCEPT NCConnectedS (connectivity) => speyerThomasS "if".
+- Coordinator (late): prover prompt P4-SPECIES-DESCENT.md posted externally; do route-independent pieces
+  (Lemma 0, Lemma 2, Lemma 6, Lemma 5 for p=q) + interface. Interface already exists: ReachS.ncConnected_of_measure
+  (∀ V nc, real roots, ¬signed-simple → ∃ i, μ (ncMut V i) < μ V) ⇒ NCConnectedS. DON'T rename/restate
+  speyerThomasS_onlyIf (SKEWP imports it).
+- SignedSimpleS.lean DONE (build, axioms clean): exists_simple_of_gramS (Lemma 6 matrix part; U upper
+  triangular with positive diagonal, columns nonneg+primitive, Gram triangular with positive diagonal).
+- Rule tests (descent4.py): lexicographic (coheight,dim): 275 failures; (dim,coheight): 288; longest-root-first
+  then dim: 5423. Only "some k in H decreases size" survives (descent2.py).
