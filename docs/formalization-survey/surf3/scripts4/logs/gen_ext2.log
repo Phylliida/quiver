@@ -1,0 +1,18 @@
+E8 1574 366 10s
+tE7 1080 274 9s
+E6_11 49 263 1s
+tE8 7560 505 28s
+E7_11 506 454 16s
+E8_11 5739 1156 46s
+E7 251
+tE6 132
+X7 15
+certs E7 251 inf 231 maxlen 7 avglen 4.29 1s
+certs tE6 132 inf 124 maxlen 9 avglen 4.61 0s
+certs X7 15 inf 15 maxlen 7 avglen 4.53 0s
+certs E8 366 inf 350 maxlen 10 avglen 4.74 2s
+certs tE7 274 inf 267 maxlen 11 avglen 4.78 1s
+certs E6_11 263 inf 263 maxlen 11 avglen 5.19 2s
+certs tE8 505 inf 500 maxlen 14 avglen 4.83 8s
+certs E7_11 454 inf 454 maxlen 15 avglen 5.08 9s
+certs E8_11 1156 inf 1156 maxlen 19 avglen 4.64 28s

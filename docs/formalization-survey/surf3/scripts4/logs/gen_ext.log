@@ -1,0 +1,47 @@
+E8 1574 366 10s
+tE7 1080 274 9s
+E6_11 49 263 1s
+tE8 7560 505 28s
+E7_11 506 454 16s
+E8_11 5739 1156 46s
+E7 251
+tE6 132
+X7 15
+certs E7 251 inf 231 maxlen 7 avglen 4.28 3s
+certs tE6 132 inf 124 maxlen 9 avglen 4.57 2s
+certs X7 15 inf 15 maxlen 6 avglen 4.13 2s
+certs E8 366 inf 350 maxlen 10 avglen 4.74 27s
+certs tE7 274 inf 267 maxlen 11 avglen 4.72 10s
+certs E6_11 263 inf 263 maxlen 11 avglen 5.14 8s
+certs tE8 505 inf 500 maxlen 13 avglen 4.77 114s
+certs E7_11 454 inf 454 maxlen 13 avglen 4.98 116s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/nix/store/dy6diq9n0jgybly7kb2r0k3vb4zn0p6i-python3-3.13.12-env/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/nix/store/dy6diq9n0jgybly7kb2r0k3vb4zn0p6i-python3-3.13.12-env/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/bepis/math/quiver-mutation/docs/formalization-survey/surf3/scripts4/gen_ext.py", line 26, in work
+    return (col, cert_for(ext(R, col), TG[k + 1]))
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bepis/math/quiver-mutation/docs/formalization-survey/surf3/scripts4/certlib.py", line 62, in cert_for
+    ks = inf_path(X)
+  File "/home/bepis/math/quiver-mutation/docs/formalization-survey/surf3/scripts4/qlib.py", line 54, in inf_path
+    if len(seen) > limit: raise Exception('limit')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: limit
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/bepis/math/quiver-mutation/docs/formalization-survey/surf3/scripts4/gen_ext.py", line 36, in <module>
+    res = pool.map(work, [(k, nm, c) for c in cols], chunksize=8)
+  File "/nix/store/dy6diq9n0jgybly7kb2r0k3vb4zn0p6i-python3-3.13.12-env/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/dy6diq9n0jgybly7kb2r0k3vb4zn0p6i-python3-3.13.12-env/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+Exception: limit

@@ -1,0 +1,473 @@
+⚠ [3302/3371] Replayed QuiverMutation.Kac
+warning: QuiverMutation/Kac.lean:163:0: automatically included section variable(s) unused in theorem `QuiverMutation.Kac.r_t_e_s`:
+  hst
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hst in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/Kac.lean:169:0: automatically included section variable(s) unused in theorem `QuiverMutation.Kac.r_s_e_t`:
+  hS
+  hst
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hS hst in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/Kac.lean:174:0: automatically included section variable(s) unused in theorem `QuiverMutation.Kac.r_s_e_s`:
+  hst
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hst in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/Kac.lean:179:0: automatically included section variable(s) unused in theorem `QuiverMutation.Kac.r_t_e_t`:
+  hst
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hst in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/Kac.lean:434:48: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [prod_append, prod_cons, prod_nil,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Kac.lean:436:48: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [prod_append, prod_cons, prod_nil,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3325/3371] Replayed QuiverMutation.Weyl
+warning: QuiverMutation/Weyl.lean:89:56: unused variable `hNM`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3330/3371] Replayed QuiverMutation.TheoremA
+warning: QuiverMutation/TheoremA.lean:185:26: unused variable `hsc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3331/3371] Replayed QuiverMutation.ReflClass
+warning: QuiverMutation/ReflClass.lean:54:70: unused variable `hG1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3333/3371] Replayed QuiverMutation.FeST.Blocks
+warning: QuiverMutation/FeST/Blocks.lean:260:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.PDecomp.mapOn_pos`:
+  [DecidableEq V]
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Blocks.lean:263:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.PDecomp.mapOn_out`:
+  [DecidableEq V]
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Blocks.lean:310:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.PDecomp.sigma_eq_of`:
+  [DecidableEq V]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Blocks.lean:407:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3335/3371] Replayed QuiverMutation.FeST.Local
+warning: QuiverMutation/FeST/Local.lean:145:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.triDecomp_pos`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Local.lean:148:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.triDecomp_used`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Local.lean:151:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.triDecomp_single`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3338/3371] Replayed QuiverMutation.Surfaces.Flip
+warning: QuiverMutation/Surfaces/Flip.lean:151:48: This simp argument is unused:
+  h01
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h̵0̵1̵,̵ ̵h02, h03, h04, h05, h12, h13, h14, h15, h23, h24,
+  ̲  ̲ ̲ ̲h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:53: This simp argument is unused:
+  h02
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h̵0̵2̵,̵ ̵h03, h04, h05, h12, h13, h14, h15, h23, h24,
+  ̲  ̲ ̲ ̲h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:58: This simp argument is unused:
+  h03
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h̵0̵3̵,̵ ̵h04, h05, h12, h13, h14, h15, h23, h24,
+  ̲  ̲ ̲ ̲h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:63: This simp argument is unused:
+  h04
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h̵0̵4̵,̵ ̵h05, h12, h13, h14, h15, h23, h24,
+  ̲  ̲ ̲ ̲h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:68: This simp argument is unused:
+  h05
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h̵0̵5̵,̵ ̵h12, h13, h14, h15, h23, h24,
+  ̲  ̲ ̲ ̲h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:93: This simp argument is unused:
+  h23
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h̵2̵3̵,̵ ̵h24,
+  ̲  ̲ ̲ ̲h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:98: This simp argument is unused:
+  h24
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h̵2̵4̵,̵ ̵h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:151:103: This simp argument is unused:
+  h25
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h̵2̵5̵,̵ ̵h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:152:4: This simp argument is unused:
+  h35
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h̵3̵5̵,̵ ̵h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:152:9: This simp argument is unused:
+  h45
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h35, h̵4̵5̵,̵ ̵h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:152:64: This simp argument is unused:
+  h12.symm
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h̵1̵2̵.̵s̵y̵m̵m̵,̵ ̵h13.symm, h14.symm,
+  ̲  ̲ ̲ ̲h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:152:74: This simp argument is unused:
+  h13.symm
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h̵1̵3̵.̵s̵y̵m̵m̵,̵ ̵h14.symm,
+  ̲  ̲ ̲ ̲h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:152:84: This simp argument is unused:
+  h14.symm
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h̵1̵4̵.̵s̵y̵m̵m̵,̵ ̵h15.symm, h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:152:94: This simp argument is unused:
+  h15.symm
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h̵1̵5̵.̵s̵y̵m̵m̵,̵ ̵h23.symm, h24.symm, h25.symm, h34.symm, h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:153:24: This simp argument is unused:
+  h34.symm
+
+Hint: Omit it from the simp argument list.
+  simp [sixPos, newSucc, flipσ, h01, h02, h03, h04, h05, h12, h13, h14, h15, h23,
+  ̲  ̲ ̲ ̲h24, h25, h34, h35, h45, h01.symm, h02.symm, h03.symm, h04.symm, h05.symm, h12.symm, h13.symm,
+  ̲  ̲ ̲ ̲h14.symm, h15.symm, h23.symm, h24.symm, h25.symm, h̵3̵4̵.̵s̵y̵m̵m̵,̵ ̵h35.symm, h45.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/Flip.lean:206:17: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/Surfaces/Flip.lean:465:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3340/3371] Replayed QuiverMutation.FeST.SurfDecomp
+info: QuiverMutation/FeST/SurfDecomp.lean:330:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: QuiverMutation/FeST/SurfDecomp.lean:321:25: This simp argument is unused:
+  SF_σσ_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [G.SF_σ_iff,̵ ̵S̵F̵_̵σ̵σ̵_̵i̵f̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/FeST/SurfDecomp.lean:329:40: This simp argument is unused:
+  G.σ3
+
+Hint: Omit it from the simp argument list.
+  simp only [sp_zero, sp_one, sp_two,̵ ̵G̵.̵σ̵3̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3342/3371] Replayed QuiverMutation.Surfaces.Boundary
+warning: QuiverMutation/Surfaces/Boundary.lean:94:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3343/3371] Replayed QuiverMutation.Surfaces.SurfaceType
+warning: QuiverMutation/Surfaces/SurfaceType.lean:138:20: `Sym2.map_pair_eq` has been deprecated: Use `Sym2.map_mk` instead
+warning: QuiverMutation/Surfaces/SurfaceType.lean:145:10: `Sym2.map_pair_eq` has been deprecated: Use `Sym2.map_mk` instead
+warning: QuiverMutation/Surfaces/SurfaceType.lean:145:10: This simp argument is unused:
+  Sym2.map_pair_eq
+
+Hint: Omit it from the simp argument list.
+  simp [S̵y̵m̵2̵.̵m̵a̵p̵_̵p̵a̵i̵r̵_̵e̵q̵,̵ ̵ψ.map_α]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/Surfaces/SurfaceType.lean:151:16: `Sym2.map_pair_eq` has been deprecated: Use `Sym2.map_mk` instead
+⚠ [3344/3371] Replayed QuiverMutation.FeST.BlockSurf
+warning: QuiverMutation/FeST/BlockSurf.lean:147:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/BlockSurf.lean:214:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/BlockSurf.lean:392:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/BlockSurf.lean:465:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/BlockSurf.lean:482:17: This simp argument is unused:
+  PDecomp.out
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵D̵e̵c̵o̵m̵p̵.̵o̵u̵t̵]̵ ̵at ho
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/FeST/BlockSurf.lean:595:22: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/BlockSurf.lean:598:22: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3345/3371] Replayed QuiverMutation.FeST.Mutation
+warning: QuiverMutation/FeST/Mutation.lean:26:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.gmutate_reindex`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Mutation.lean:108:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.gmutateSeq_submatrix`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QuiverMutation/FeST/Mutation.lean:125:0: automatically included section variable(s) unused in theorem `QuiverMutation.FeST.MutFinite.of_gmutateSeq_eq`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3346/3371] Replayed QuiverMutation.FeST.Cert
+warning: QuiverMutation/FeST/Cert.lean:194:35: 'push_cast [← this]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/FeST/Cert.lean:197:35: 'push_cast [← this]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3347/3371] Replayed QuiverMutation.BBH.Basic
+warning: QuiverMutation/BBH/Basic.lean:182:54: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuiverMutation/BBH/Basic.lean:182:54: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3353/3371] Replayed QuiverMutation.FeST.Less3
+warning: QuiverMutation/FeST/Less3.lean:186:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:189:18: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:190:54: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:191:43: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:192:43: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:214:35: This simp argument is unused:
+  pos_zero'
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵o̵s̵_̵z̵e̵r̵o̵'̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/FeST/Less3.lean:232:34: This simp argument is unused:
+  pos_zero'
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵o̵s̵_̵z̵e̵r̵o̵'̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/FeST/Less3.lean:250:34: This simp argument is unused:
+  pos_zero'
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵o̵s̵_̵z̵e̵r̵o̵'̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuiverMutation/FeST/Less3.lean:299:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:312:21: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Less3.lean:323:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3355/3371] Replayed QuiverMutation.FeST.Three
+warning: QuiverMutation/FeST/Three.lean:124:35: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QuiverMutation/FeST/Three.lean:124:37: unused variable `j`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3356/3371] Replayed QuiverMutation.FeST.Enum.Search
+warning: QuiverMutation/FeST/Enum/Search.lean:119:30: `List.take_succ` has been deprecated: Use `List.take_add_one` instead
+⚠ [3437/3437] Built QuiverMutation.FeST.Enum.Frame (3.2s)
+warning: QuiverMutation/FeST/Enum/Frame.lean:88:21: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuiverMutation/FeST/Enum/Frame.lean:120:17: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Build completed successfully (3437 jobs).

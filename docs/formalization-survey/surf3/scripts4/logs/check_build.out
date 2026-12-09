@@ -1,0 +1,11 @@
+exit: 1
+error: QuiverMutation/FeST/Enum/Assembly.lean:79:2: interval_cases failed: could not find upper bound on k
+error: Lean exited with code 1
+Some required targets logged failures:
+- QuiverMutation.FeST.Enum.Assembly
+error: build failed
+3
+
+real	0m10.038s
+user	0m8.998s
+sys	0m4.092s

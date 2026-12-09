@@ -1,4 +1,7 @@
 import QuiverMutation.FeST.Converse
+import QuiverMutation.FeST.Razval
+import QuiverMutation.FeST.Enum.Assembly
+import QuiverMutation.FeST.Glue
 import QuiverMutation.FeST.Less3
 import QuiverMutation.FeST.FibSys
 import QuiverMutation.FeST.Twin
@@ -22,3 +25,23 @@ open QuiverMutation.FeST
 #print axioms do_thm_4
 #print axioms tri_allowed_of_mutFinite
 #print axioms fest_lemma_6_4
+-- SURF4
+#print axioms QuiverMutation.FeST.Enum.small_class3
+#print axioms QuiverMutation.FeST.Enum.small_class4
+#print axioms QuiverMutation.FeST.Enum.small_class5
+#print axioms QuiverMutation.FeST.Enum.small_class6
+#print axioms QuiverMutation.FeST.Enum.small_class7
+#print axioms QuiverMutation.FeST.Enum.classified7
+#print axioms QuiverMutation.FeST.Enum.extendsExc_all
+#print axioms QuiverMutation.FeST.Enum.grow
+#print axioms QuiverMutation.FeST.Enum.exceptional_of_nondec_sub
+#print axioms QuiverMutation.FeST.Enum.small_excT
+#print axioms QuiverMutation.FeST.Enum.decomposable_of_card_le_two
+#print axioms QuiverMutation.FeST.Enum.exists_perm_init_conn
+#print axioms QuiverMutation.FeST.Enum.transport
+#print axioms QuiverMutation.FeST.Decomposable.union
+#print axioms QuiverMutation.FeST.exists_minNonDec
+#print axioms QuiverMutation.FeST.MinNonDec.qconn
+#print axioms QuiverMutation.FeST.FibSys.crossing
+#print axioms QuiverMutation.FeST.GlueData.glue_mat
+#print axioms QuiverMutation.FeST.razval1

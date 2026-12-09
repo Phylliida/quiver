@@ -66,3 +66,108 @@ NOT DONE (precisely):
 - FeST Thm 6.1 and the Main Theorem "⇒" depend on all of the above.
 Tooling: scripts/quivers.py (mutation, canonical forms, classes), exceptional.py (the 11, labels = Lean),
 gen_cert.py (certificates; split mode), gen_sub.py (subquiver embeddings), localcheck.py, ext_count.py.
+
+# SURF4 (continuation of SURF3; same journal)
+
+## SURF4 Goal
+"Only if" direction + full FeST classification (Main Theorem / Thm 6.1), complete and unconditional:
+graph lemma, FeST Thm 5.2 (min. non-decomposable <= 7 vertices), Thm 5.11/Cor 5.12 (certified enumeration
+orders <= 7), §6 extension enumeration (orders 7..11), Thm 6.1, `fest_classification`. Status messages to main
+after Thm 5.2 and after the enumerations. Rules: COMMON.md (no subagents, no git writes, no conditional results).
+
+## SURF4 Current state
+2026-12-08 (late): certified enumerations done or building; Thm 5.2 = only missing piece.
+DONE (build OK): Enum/{Code,Search,Search4,Quad,FibCert,Frame,Two,Glue,Reps,X2..X6,Official,Small,Grow}.lean,
+FeST/MinNonDec.lean, FeST/Crossing.lean (`FibSys.crossing`, `crossing_nbrs`).
+ALSO DONE: Enum/ExcReps, XE_* (29 files), ExtExc (`extendsExc_all`), Assembly (`exceptional_of_nondec_sub`),
+FeST/Glue.lean (`GlueData.glue_mat`), FeST/Razval.lean (`razval1` = FeST Prop 4.4, GConn helpers).
+CheckAxioms.lean extended; all std axioms (2026-12-08). Status message sent to main (enumerations).
+NEXT: razval2 (Prop 4.5) + Cor 4.6; then Lemmas 5.3-5.10 and the final criterion (see plan).
+
+## SURF4 Plan (overall proof architecture)
+Main Thm by: S conn. mut-finite non-dec, order n>=3. Take minimal non-dec full subquiver S0 (well-founded);
+S0 connected (union lemma: block-diagonal of decomposables is decomposable); |S0|>=3 (order<=2, |b|<=2 dec.);
+|S0|<=7 (Thm 5.2); S0 exceptional type (Enum_k, k<=7); grow S0 inside S: graph lemma gives chain of connected
+full subquivers adding one vertex each; Lemma 6.4 + Ext lemma (every conn. mut-finite 1-vertex extension of an
+exceptional rep is exceptional type; for E8^(1,1) none) => S exceptional type.
+Computational pieces (certificates, decide +kernel):
+ (E) Enum_k k=3..7: every conn. mut-finite quiver of order k is MutEquivTo one of reps R_{k,j}
+     (3,5,7,13,15 classes; reps tagged decomposable (FibSys cert) or exceptional). Proof: S\v conn (graph
+     lemma) ~ R_{k-1,i}; Lemma 6.4: S ~ R_{k-1,i}+v; candidates (entries in [-2,2], 3-vertex filter,
+     pruned search with completeness lemma); each: infinite path (to |b|>=3) or path to a rep R_{k,j}
+     (order 7: or direct FibSys certificate).
+ (X) Ext lemma for the 11 exceptional reps (orders 6..10), ~57k candidates after 3-filter (SURF3 count);
+     maybe use any convenient class member as R to cut candidates.
+Hard piece: Thm 5.2 (paper §4-5). Strategy under design.
+
+## SURF4 Log
+- 2026-12-08 start.
+- Python: scripts4/qlib.py, classes.py reproduce FeST class counts 3,5,7,13,15 (orders 3..7); candidates
+  (F3-filtered extensions of reps) orders 4..7: 31+213+757+3559. Ext of exceptional: see excsurv_*.log.
+- Lean core DONE (builds): FeST/Enum/Code.lean (encode/mutCode on 3-bit codes, infOK/eqOK/Ct path certs,
+  sound), Enum/Search.lean (F3 pruned search `iter`, `ext_of_chunks`: chunk certs => every conn. mut-finite
+  extension of dec m cR is MutEquiv to a target), Enum/FibCert.lean (`decomposable_of_fibOK`).
+- Enum/Frame.lean DONE (graph lemma `exists_perm_init_conn`, `transport` (Lemma 6.4 form), `enum_step`,
+  `Classified`, `Extends`, MutEquiv transfer lemmas me_*). Generated Reps.lean, X2..X6.lean build
+  (X6: 4 min, ~3300 certs). Python: gen_enum.py -> enum_data.pkl; emit_enum.py -> Lean.
+- Finding: 4-vertex "star" filter (v adjacent to a,b,c => subquiver on a,b,c,v mut-finite) cuts E8 ext
+  6564 -> 752, E7^(1,1) 4375 -> 572 (logs/f4b.log). Plan: refactor Search.lean generic in the test `ok`,
+  add quadMask (closure of the 5 order-4 classes, certified closed under mutation+relabel; soundness via
+  Classified 4). Ext min-survivor members: tE6 487, tE7 1458, tE8 4374 (F3 only).
+- Enum/Quad.lean (quadMask, closure cert, bit_of_classified), Search4.lean (okNew4, ext4_of_chunks),
+  Two.lean (classified2), Glue.lean (small_class), generated Official.lean, Small.lean (glue: extendsK,
+  classifiedK, small_classK k=3..7), X2..X6 regenerated with F4 for k>=4 (certs 4:121, 5:284, 6:832).
+  Generators: gen_enum2.py -> enum_data2.pkl; emit_enum2.py writes Reps/X*/Official/Small.
+- Small.lean BUILDS: `small_class3..7` (conn. mut-finite order k<=7 => Decomposable ∨ IsExceptionalType),
+  `classified2..7`. Enum/Grow.lean BUILDS (`grow`: ExtendsExc for all k => conn. mut-finite S with a
+  connected full subquiver of type ExcT is ExcT). FeST/MinNonDec.lean BUILDS (`Decomposable.union`,
+  `MinNonDec`, `exists_minNonDec`, `MinNonDec.qconn`).
+- Ext data (F4): E7 251, tE6 132, X7 15, E8 366, tE7 274, E6_11 263, tE8 505, E7_11 454 (all inf),
+  E8_11 1156; emit_ext.py writes ExcReps.lean, XE_*.lean (<=120 certs/file), ExtExc.lean (extendsExc_all).
+
+## SURF4 Thm 5.2 plan (the only missing piece)
+Final assembly once Thm 5.2 exists: S conn. mut-finite non-dec. order n>=3 -> `exists_minNonDec` gives U with
+`MinNonDec (restr S U)` -> `MinNonDec.qconn` -> |U|>=3 (`decomposable_of_card_le_two`, entries<=2 by
+fest_thm_2_6) -> |U|<=7 (**Thm 5.2**) -> `exceptional_of_nondec_sub` (Enum/Assembly.lean) -> exceptional.
+Needed statement: `MinNonDec S` (S skew on Fintype V, entries |b|<=2 automatic for |V|>=3) -> card V <= 7.
+Mutation-finiteness of S may also be assumed (S is a full subquiver of a mut-finite quiver), as may the
+certified classification of orders <= 7 and any further certified enumeration (e.g. order 8).
+Tools found (fibre-system language, FibSys = triangles with fibres of size <= 2):
+ * Crossing Lemma (proved on paper, SURF4): Phi FibSys of Q, V = A ⊔ C ⊔ D, Q has no A-D edges. If a
+   triangle of Phi meets A at u and D at w, then N_Q(u) ⊆ C and N_Q(w) ⊆ C. Proof: same fibre => twins
+   (rows equal); different fibres => Q(u,w)=0 forces a second triangle t' with opposite orientation, u,w
+   saturated (only t,t', singleton fibres), N(u) ⊆ F3 △ F3' (third fibres; common ones cancel), and each
+   z in F3 △ F3' is adjacent to both u and w, so z ∈ C.
+ * Gluing Theorem (razval in FibSys form): with a ∈ A, d ∈ D, S\a, S\d decomposable+connected and no
+   "C-pendant pairs across", Gamma = (triangles of Phi_{S\d} meeting A) ∪ (triangles of Psi_{S\a} meeting D)
+   is a FibSys of S provided the C-conditions hold (|C|=1: automatic from connectivity; |C|=2, C
+   non-adjacent: need C×C entries/slots, cf. paper Prop 4.5 (2a)-(2c)).
+   => razval1 (Prop 4.4) is short: crossing in Phi_{S\a2} impossible (S1 component, |S1|>=2); choose a1
+   with S1\a1 having no b-leaves (max distance from b, paper's choice).
+ * Uniqueness idea (not needed for approach A): for connected Q, two distinct FibSys have NO common triangle
+   and every vertex is saturated in one of them (slot argument, proved on paper); Gu (arXiv 1112.1008) says
+   only finitely many connected quivers have non-unique decompositions (4-punctured-sphere octahedron
+   shows K >= 6). With uniqueness, compatible families Phi_x (x in V) glue when n is large; small-diameter
+   and n=8 cases remain, so approach A (paper §4-5 via the two FibSys lemmas) is the recommended route.
+Recommended order: Crossing Lemma, Gluing Theorem, razval1, razval2 (+Cor 4.6), Lemma 5.3/Prop 5.4 (no V),
+Lemma 5.5 (no IV), Cor 5.6 (valence <= 4), Lemmas 5.7-5.9, Cor 5.10, final criterion (PLAN item 8).
+
+## SURF4 HANDOFF
+DONE (std axioms; `lake build QuiverMutation.FeST.CheckAxioms`):
+- Certified classification orders <= 7: `Enum.small_class3..7` (conn. mut-finite => Decomposable ∨
+  IsExceptionalType), `Enum.classified2..7` (up to mutation; reps2..7 = 2,3,5,7,13,15 classes), Enum/Small.lean.
+- FeST §6: `Enum.extendsExc_all` (every conn. mut-finite 1-vertex extension of an exceptional rep of order
+  6..10 is equivalent to an exceptional rep of the next order; none at order 11), `Enum.grow`,
+  `Enum.exceptional_of_nondec_sub`: conn. mut-finite S with a connected non-decomposable full subquiver on
+  3..7 vertices is of exceptional type (Enum/Assembly.lean).
+- Graph lemma `Enum.exists_perm_init_conn`; Lemma 6.4 form `Enum.transport`; `Decomposable.union`,
+  `MinNonDec`, `exists_minNonDec`, `MinNonDec.qconn` (MinNonDec.lean); `decomposable_of_card_le_two`.
+- Thm 5.2 tools: `FibSys.crossing` (Crossing.lean), `GlueData.glue_mat` (Glue.lean, razval in FibSys form).
+MISSING (only): FeST Thm 5.2: `MinNonDec S → card V ≤ 7` (S skew). Then the Main Theorem is ~40 lines:
+  exists_minNonDec + MinNonDec.qconn + decomposable_of_card_le_two + Thm 5.2 + exceptional_of_nondec_sub.
+  Plan: section "SURF4 Thm 5.2 plan" above. Next concrete step: razval1 from GlueData (choose d = non-cut
+  vertex of <D ∪ b> at max distance; a = non-cut vertex of <A> with A\a still adjacent to b — exists since
+  <A> has two non-cut vertices; X1/X2 from FibSys.crossing; C1 for b from a neighbour of b on the other side).
+Tooling (scripts4/): qlib.py, certlib.py (codes, paths, FibSys finder, F4 test), gen_enum2.py+emit_enum2.py
+  (orders 2..7), gen_ext.py+emit_ext.py (orders 7..10), quadmask.py, build.sh. Kernel cost: X6 91 s,
+  XE_* files ~1-2 min each (parallel).

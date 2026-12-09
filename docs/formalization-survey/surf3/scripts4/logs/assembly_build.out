@@ -1,0 +1,14 @@
+exit: 1
+error: QuiverMutation/FeST/Enum/ExtExc.lean:57:40: Invalid field `not_decomposable`: The environment does not contain `Exists.not_decomposable`, so it is not possible to project the field `not_decomposable` from an expression
+  isExceptionalType_of hQ hQe
+of type
+  ∃ q ∈ exceptional, MutEquivTo (dec 6 c) q.snd
+error: Lean exited with code 1
+Some required targets logged failures:
+- QuiverMutation.FeST.Enum.ExtExc
+error: build failed
+3
+
+real	2m49.535s
+user	14m28.349s
+sys	0m48.091s
