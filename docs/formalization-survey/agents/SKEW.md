@@ -8,10 +8,20 @@ Phase 1: BLUEPRINT.md (classify G/S/N/L every ingredient; routes for N/L; sizes)
 Phase 2: formalize (copies with suffix S), status after milestones.
 
 ## HANDOFF
-- (2026-12-08) Phase 1 DONE: docs/formalization-survey/skew/BLUEPRINT.md written (route: port the exp-272 chain,
-  ~55-65k lines, milestones M0-M5; ST for species = biggest (L) block; N items = pattern lemma, PD plays/affine
-  macro (twisted affine), root test). Summary sent to main. Phase 2 started with M0 (Skew/RootsS, KacS, NZS,
-  CompanionS).
+- (2026-12-08, latest) Phase 1 DONE (BLUEPRINT.md §0-§9). M0 DONE + committed (04b71715): Skew/RootsS, UnfoldS,
+  CompanionS, STStmtS. M1 spike DONE + committed: Skew/ST/RepS.lean (SpeciesS, RepS, deltaS, euler_generalS,
+  eulerS, exists_realizing). Coordinator: continue M1 in order, message after each layer group, snapshot often.
+- DONE (uncommitted): Skew/ST/RepS2.lean (285), RepS3.lean (387: RepIsoS, homDimS_congr, simpleRepS,
+  homDimS_simple = [F i:k]δ, extDimS_simple = Σ e_p, RepS.pow via piTens (use .toLinearMap, not coercion
+  ascription, for types involving (X.pow q).V), pow lemmas, EndDivS, IsExcS := dimv≠0 ∧ EndDivS ∧ ext=0,
+  SRepS, IsTriS, IsExcSeqS, IsNoncrossingS). Rep layer of M1 complete (1018 lines).
+- NOW: SubRepS (port ST/SubRep.lean: kerRepS/cokerRepS/imRepS need E⊗ restriction: kernel arrows via
+  flatness (tens1 of inclusion injective), cokernel arrows via right exactness).
+- OLD NOW: M1 layer 1 = RepS part 2 (port rest of ST/Rep.lean: mem_HomSpS, HomSpS.comm/id/comp/compL, SESS,
+  postC0S/postC1S/preC0S/preC1S, delta_comp_*, homPost/extPost/homPre/extPre, row exactness, SES.dimv_eq,
+  RepIsoS, pow lemmas) in new file Skew/ST/RepS2.lean; then SubRepS (needs Module.Flat for E over F src).
+- Key design: tens1 p f = (AlgebraTensorModule.lTensor E E f).restrictScalars (F tgt); C1S summand
+  (E p ⊗[F src] X_src) →ₗ[F tgt] Y_tgt. For pre/post composition in degree 1: post: φ_tgt ∘ h; pre: h ∘ tens1 p ψ_src.
 
 ## Current state
 Phase 1 done (BLUEPRINT.md). Phase 2: M0 foundations.
@@ -81,3 +91,17 @@ Phase 1 done (BLUEPRINT.md). Phase 2: M0 foundations.
   exists_realizing (ZMod 2, GaloisField). Axioms clean. Verdict: feasible (BLUEPRINT §9). Next M1 layers:
   SubRepS (flatness), LESS, Ext1S (End division ring), MutationS (End-basis universal maps), Noncrossing...,
   HurwitzS, Reach/Braid/Descent => speyerThomasS.
+- M1: Skew/ST/RepS2.lean BUILDS (mem_HomSpS, HomSpS.id/comp/compL, SESS, pre/post C0S/C1S, delta_comp_*,
+  hom/ext Post/Pre, row exactness incl. preC1 via tens1_injective/surjective/exact (flatness), SESS.dimv_eq).
+- Design decision for exceptional objects: IsExcS X := X ≠ 0-ish ∧ (∀ f : End X, f = 0 ∨ f invertible) ∧
+  extDimS X X = 0 (End = division ring replaces hom(X,X)=1; HR's "φπ = c·id" becomes "φπ = 0 or invertible").
+  Universal maps (Ext1/Mutation) need an End(X)-basis of Hom(X,Y): build DivisionRing on End(X) (or use
+  Wedderburn: finite fields => End finite => commutative) -- TODO in Ext1S.
+- Next: RepS3.lean (RepIsoS, iso invariance, simpleRepS (hom = d_i δ, ext = Σ e_p), RepS.pow with
+  TensorProduct.piRight (S := E) restricted to F tgt, pow lemmas, SRepS/IsTriS/IsExcSeqS/IsNoncrossingS).
+- M1: Skew/ST/SubRepS.lean BUILDS (kerRepS/cokerRepS (cokerArr via liftQ ∘ quotKerEquivOfSurjective of
+  tens1 mkQ; cokerArr_mk)/imRepS, incl/proj morphisms, kerSESS/cokerSESS/imSES*, dimv lemmas, SESS.kerIso/cokerIso).
+- Next: LESS (try mechanical rename port of ST/LES.lean).
+- M1: Skew/ST/LESS.lean BUILDS (mechanical port via scripts/port.py + fixes: arrow lines use S.tgt p/S.src p
+  and tens1_injective; delta_comp_*S names; extPre_* proofs need tens1_id/comp/add/smul; connPre_eq
+  arrow computation rewritten with tens1). Port script works well: use it for Ext1/Mutation/etc.
