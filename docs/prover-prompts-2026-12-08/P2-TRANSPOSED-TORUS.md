@@ -196,3 +196,17 @@ conjugation by Δ, Orevkov). **Checks** (`checks/p2_chain_check.py`, outputs `.o
 outer A₃ substitution with context V = 1213 reduces to the target class; single bottom folds of 21332123212331 at all 15
 cuts are undone with top-only moves at rank ≤ 5 (cuts 8, 9 — the zero-crossing cuts — need ≈ 2.0–2.2 M BFS states).
 Open: completeness of these moves for all scans of one algebraic divide.
+
+---
+# Follow-up 13 (astraprover): triangle moves as certified transitions
+* Cap-free triangles: the triangle lies in one gap l; expose l·j·l by commutations, replace by j·l·j in W and reversed in
+  rev(W).
+* Cap triangles (relative identities, arbitrary right continuation M): three tracks (a,bba) → (b,bab); four tracks
+  (b,acb) → (a,cbc). Isolated two-cap templates: (a,bbb,a) → (b,bab,b); (b,aac,b) → (a,aba,c). Local tangle tables (end
+  pairings, visit orders, node signs) identify the templates with actual triangle moves.
+* **Coordinator check** (`checks/p2_triangle_check.py`, `.out`; M an opaque token taking part in no relation, so the
+  results hold for every continuation): all four template equivalences hold under cyclic shifts + Artin moves, and every
+  stated step of the two M-chains is a single rotation or an Artin equivalence. The local tangle tables (that the
+  templates *are* the triangle moves) were not machine-checked.
+* Open: triangles with caps whose exterior continuations are interleaved with other crossings; and FPST §14's own open
+  problem, connectivity of real morsifications by triangle moves.

@@ -1,0 +1,6 @@
+3-track cap triangle  a b² a M a b² ~ b² a b M b a b: True
+4-track cap triangle  b a c b M b c a ~ a c b c M c b c: True
+3-track two caps      a b³ a b³ ~ b² a b³ a b: True
+4-track two caps      21132311 ~ 11213121: True
+stated chain steps valid: True 1221M122 -> 2212M212
+stated chain steps valid: True 2132M231 -> 1323M323
