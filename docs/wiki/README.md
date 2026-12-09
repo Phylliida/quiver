@@ -19,6 +19,12 @@ Status tags used throughout:
 | [RESTORING-GROUPS.md](RESTORING-GROUPS.md) | what groups mutation loops can form: rank, corank and vertex laws; the verified registers |
 | [SIGN-COHERENCE.md](SIGN-COHERENCE.md) | a counterexample to the Gekhtman–Nakanishi asymptotic sign coherence conjecture (4-cycle of weight 4, pair moves), and links to our frozen-row work |
 
+## Novel results
+
+| page | contents |
+|---|---|
+| [novel/README.md](novel/README.md) | every result we believe is new, with novelty tags (checked / likely / new proof / first formalization), plus errata found in the literature |
+
 ## Zoos
 
 | page | contents |
