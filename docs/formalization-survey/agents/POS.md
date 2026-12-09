@@ -59,6 +59,28 @@ Lean, all sorry-free, each builds with `lake build QuiverMutation.Positivity.<Fi
 4. Theta (BLUEPRINT §2.3), FInit (§2.4), Main (T1–T4).
 NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (use lean/old/Positivity/scratch).
 
+## Session 2 (POS2, 2026-12-08) — revised plan for (1)-(3) (supersedes CSDPOS §B where they differ)
+* Induction: Q(d) [all ranks, gcsd data] <= Q(d-1) + R2(d) [rank 2, any gcsd data]. At a joint L:
+  outgoing walls = pi_*(abelian products of walls of g'' at rays r''). |supp r''|=1: CT (data). r'' uses a non-basis
+  generator: k-degree >= j-degree+1 => Q(d-1). Else supp r'' = {a,b}, v'_a=e_i, v'_b=e_j: restriction rho to rank 2 => R2(d).
+  (L contains at most 2 basis vectors.) If L contains <= 1 basis vector, R2 is not needed ("JL without R2").
+* R2(d) <= split (CM, one generator per factor, all generators -> e_1/e_2): walls r'' with |supp|>=3: walk for g_s at r''
+  has joints with <=1 basis vector (else r'' in span of 2 basis vectors) => JL without R2 + Q(d-1); |supp|=2: rho => SF(d).
+* SF(d) (data (1/t)Li_{te1}, (1/t')Li_{t'e2}, form b) <= iota (f1->t e1, f2->t' e2), SCALING sigma, split to K_{p,q}
+  (|supp|>=3: as above; |supp|=2: rho + PENT or abelian), then INTEGRALITY.
+* SCALING is trivial: sigma(Phi)_m := Phi_{lambda m} maps G(lambda B) -> G(B) (hom; ham_{lambda B}(h, lambda m) = ham_B(lambda h, m)),
+  so logG_B(sigma phi) = lambda logG_{lambda B}(phi), ThetaD scales by lambda, zero parts commute. No faithfulness needed.
+* INTEGRALITY (replaces path-ordered peeling): Z := {Phi : Phi_m(1) in Z[[y]] forall m} is a subgroup; THEOREM: g in Z =>
+  g_0^z in Z (run the decomposition degree by degree with integral factors X_a := exp(kappa_a liH(a)), kappa_a*gcd(a) in Z
+  because euler_m(kappa_d c) = degree-d part of U_m(c)-1 is integral). Ray element integral => c_t in Z. E = Psi_1 Psi_2
+  (psi-check) integral since U_m(Psi[tv]^{1/t}) = (1+y^{tv})^{<m,v>}.
+* PENT: Psi_1Psi_2 = Psi_2Psi_12Psi_1 for B=[[0,1],[-1,0]]: U_m check, Phi_m(F) = U_m*Phi_0(F), Phi_0 ring hom,
+  Phi_0(y^b) = y^b U_{Bb}; U_m(Psi_v) = (1+y^v)^{<m,v>} (ham on ray-supported series = mult by euler_m h).
+* rho (restriction to a coordinate face F_I): R := subst X_a -> 0 (a notin I) is a Poisson morphism; rho(phi) := expU(R log phi);
+  hom via IsGElt.ext like pushHom; rho kills G_{S\F}, fixes G_F, maps G_{Spos z} into G_{Spos z cap F}; hence walls of g at
+  directions in F = walls of rho(g), and rho(gcsd) = pushU_iota(gcsd(B_I, c_I)) by ThetaD.
+* Generic second functional: y2(c) = (tau.c)|x0|^2 - (tau.x0)(x0.c), tau_i = T^i, T transcendental => GenZ y2 x0.
+
 ## Log
 - 2026-12-08: journal created, dirs created.
 - 2026-12-08: read SC BLUEPRINT/MI/MI-LEAN, SC journal (SC complete: rootSC_of_isSkew, MI rho_As, W-transport).
@@ -103,3 +125,9 @@ NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (u
 - 2026-12-08: Incoming.lean builds (zvalZ_zt, GenZ.par, inRay_of_zeroZ, exists_avoid via Set.Countable.dense_compl, sgn_add_small, incoming_posMod = A5).
 - 2026-12-08: Abel.lean builds (A8).
 - 2026-12-08: Perturb.lean + CheckAxioms.lean (all clean). Session-1 handoff notes written.
+- 2026-12-08 (POS2): Trunc.lean (comm_mod, zeroPart_trunc = A6), PosRay.lean (exists_prim, prim_unique, posRay_add/
+  trunc/dir_smul, pushPS_posRay, eqUpTo_of_posMod, posMod_of_eqUpTo), PushPos.lean (posMod_pushU_of_rays: pi_* of an
+  abelian element with positive rays is positive), JointAux.lean (zeroPart_self, zval_nsmul, pushE_eb, pushU_congr,
+  genFun/genZ_genFun via liouvilleNumber 2, samePat_lex_realZ, tdeg_pushE_gt, no_three_eb) all build.
+  NEXT: Joint.lean = joint_step (hjoint of walk_posMod) from QPos(d-1) + R2Pos(d) [conditional on 2 basis vectors in zero set].
+
