@@ -301,3 +301,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 23:36 MCM blueprint: (★) every skew B with indefinite Cartan has Coxeter root ≥ λ_L (any orientation, multi-arrows); Step 1 = McMullen Thm 5.1 recast (M-matrix + Cauchy–Schwarz, no PF); Step 2 pattern-lemma structure with sharper witness α_L≈2.00659 (16 rational patterns + exact E10). ~2k lines. Coordinator checked λ_L, α_L, E10 adjacency radius numerically.
 - 2026-12-08 23:36 SKEWP DONE: Theorem P, UNIT branch, spectralDataS_nonempty unconditional; select_stageS not done (needs ST 'if' half via seed_of_frame + ~10k chamber/caps layer). Commit.
 - 2026-12-08 23:36 SURF4 finished: only FeST Thm 5.2 missing (razval1 done; razval2, Lemmas 5.3–5.10, criterion next). Commit. SURF5 continues Thm 5.2.
+- 2026-12-08 23:37 SURF5 LAUNCHED = a9e2eb0e46e40f8ad (FeST Thm 5.2). MISC LAUNCHED = a93a3dd12c6b4720d. Running: RESTO, SKEWAFF, MCM, SURF5, MISC.
