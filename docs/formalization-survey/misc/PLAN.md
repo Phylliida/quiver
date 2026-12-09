@@ -46,3 +46,8 @@ contradicts the hypothesis. (2) is the same with `L B = boxList (f B)`. No sign-
 With sign-coherence for B₀ (GHKK 2018; not in Lean for non-acyclic B₀) Nakanishi–Zelevinsky duality gives
 B = Cᵀ B₀ C, so the seed is determined by C and one could phrase the dichotomy with C alone. The seed version above
 needs no such input and is what is formalized.
+
+## Status (2026-12-08): DONE
+All items 1–6 formalized in `lean/QuiverMutation/CMatDichotomy/` (Search, SeedRE, Dichotomy, PathBound, Instances,
+CheckAxioms; 770 lines); every headline theorem depends only on propext, Classical.choice, Quot.sound.
+Which half of the dichotomy fails for klrSource remains open (OPEN-PROBLEMS); nothing here decides it.
