@@ -67,48 +67,48 @@ lemma ev_lmon (k : Fin n) (e : LExp n) :
 
 /-! ### Values -/
 
-/-- `w` has the value `f` under `ev k`. -/
-def IsVal (k : Fin n) (w : Amb n) (f : KF n) : Prop :=
-  ∃ p q : LPoly n, ev k q ≠ 0 ∧ w * algebraMap (LPoly n) (Amb n) q = algebraMap (LPoly n) (Amb n) p ∧
-    f * ev k q = ev k p
+/-- `w` has the value `f` under `φ` (`w = p / q`, `φ q ≠ 0`, `f = φ p / φ q`). -/
+def IsVal {K : Type*} [Field K] (φ : LPoly n →+* K) (w : Amb n) (f : K) : Prop :=
+  ∃ p q : LPoly n, φ q ≠ 0 ∧ w * algebraMap (LPoly n) (Amb n) q = algebraMap (LPoly n) (Amb n) p ∧
+    f * φ q = φ p
 
-variable {k : Fin n}
+variable {K : Type*} [Field K] {φ : LPoly n →+* K}
 
-theorem IsVal.unique {w : Amb n} {f f' : KF n} (h : IsVal k w f) (h' : IsVal k w f') : f = f' := by
+theorem IsVal.unique {w : Amb n} {f f' : K} (h : IsVal φ w f) (h' : IsVal φ w f') : f = f' := by
   obtain ⟨p, q, hq, e1, e2⟩ := h
   obtain ⟨p', q', hq', e1', e2'⟩ := h'
   have hpq : p * q' = p' * q := by
     apply algebraMap_LPoly_injective
     rw [map_mul, map_mul, ← e1, ← e1']; ring
-  have := congrArg (ev k) hpq
+  have := congrArg (φ) hpq
   rw [map_mul, map_mul, ← e2, ← e2'] at this
-  have h2 : (f - f') * (ev k q * ev k q') = 0 := by linear_combination this
+  have h2 : (f - f') * (φ q * φ q') = 0 := by linear_combination this
   rcases mul_eq_zero.1 h2 with h3 | h3
   · exact sub_eq_zero.1 h3
   · exact absurd h3 (mul_ne_zero hq hq')
 
-lemma isVal_alg (p : LPoly n) : IsVal k (algebraMap (LPoly n) (Amb n) p) (ev k p) :=
+lemma isVal_alg (p : LPoly n) : IsVal φ (algebraMap (LPoly n) (Amb n) p) (φ p) :=
   ⟨p, 1, by simp, by simp, by simp⟩
 
-lemma isVal_mon (e : LExp n) : IsVal k (mon e) (ev k (lmon e)) := isVal_alg _
+lemma isVal_mon (e : LExp n) : IsVal φ (mon e) (φ (lmon e)) := isVal_alg _
 
-lemma isVal_one : IsVal k 1 1 := by simpa using isVal_alg (k := k) 1
+lemma isVal_one : IsVal φ 1 1 := by simpa using isVal_alg (φ := φ) 1
 
-lemma IsVal.mul {w w' : Amb n} {f f' : KF n} (h : IsVal k w f) (h' : IsVal k w' f') : IsVal k (w * w') (f * f') := by
+lemma IsVal.mul {w w' : Amb n} {f f' : K} (h : IsVal φ w f) (h' : IsVal φ w' f') : IsVal φ (w * w') (f * f') := by
   obtain ⟨p, q, hq, e1, e2⟩ := h
   obtain ⟨p', q', hq', e1', e2'⟩ := h'
   refine ⟨p * p', q * q', by rw [map_mul]; exact mul_ne_zero hq hq', ?_, ?_⟩
   · rw [map_mul, map_mul, ← e1, ← e1']; ring
   · rw [map_mul, map_mul, ← e2, ← e2']; ring
 
-lemma IsVal.add {w w' : Amb n} {f f' : KF n} (h : IsVal k w f) (h' : IsVal k w' f') : IsVal k (w + w') (f + f') := by
+lemma IsVal.add {w w' : Amb n} {f f' : K} (h : IsVal φ w f) (h' : IsVal φ w' f') : IsVal φ (w + w') (f + f') := by
   obtain ⟨p, q, hq, e1, e2⟩ := h
   obtain ⟨p', q', hq', e1', e2'⟩ := h'
   refine ⟨p * q' + p' * q, q * q', by rw [map_mul]; exact mul_ne_zero hq hq', ?_, ?_⟩
   · rw [map_mul, map_add, map_mul, map_mul, ← e1, ← e1']; ring
   · rw [map_mul, map_add, map_mul, map_mul, ← e2, ← e2']; ring
 
-lemma IsVal.ne_zero {w : Amb n} {f : KF n} (h : IsVal k w f) (hf : f ≠ 0) : w ≠ 0 := by
+lemma IsVal.ne_zero {w : Amb n} {f : K} (h : IsVal φ w f) (hf : f ≠ 0) : w ≠ 0 := by
   obtain ⟨p, q, hq, e1, e2⟩ := h
   intro hw
   rw [hw, zero_mul] at e1
@@ -116,50 +116,56 @@ lemma IsVal.ne_zero {w : Amb n} {f : KF n} (h : IsVal k w f) (hf : f ≠ 0) : w 
   rw [hp, map_zero] at e2
   exact mul_ne_zero hf hq e2
 
-lemma IsVal.inv {w : Amb n} {f : KF n} (h : IsVal k w f) (hf : f ≠ 0) : IsVal k w⁻¹ f⁻¹ := by
+lemma IsVal.inv {w : Amb n} {f : K} (h : IsVal φ w f) (hf : f ≠ 0) : IsVal φ w⁻¹ f⁻¹ := by
   have hw := h.ne_zero hf
   obtain ⟨p, q, hq, e1, e2⟩ := h
-  have hp : ev k p ≠ 0 := by rw [← e2]; exact mul_ne_zero hf hq
+  have hp : φ p ≠ 0 := by rw [← e2]; exact mul_ne_zero hf hq
   refine ⟨q, p, hp, ?_, ?_⟩
   · rw [← e1]; field_simp
   · rw [← e2]; field_simp
 
-lemma IsVal.pow {w : Amb n} {f : KF n} (h : IsVal k w f) (m : ℕ) : IsVal k (w ^ m) (f ^ m) := by
+lemma IsVal.pow {w : Amb n} {f : K} (h : IsVal φ w f) (m : ℕ) : IsVal φ (w ^ m) (f ^ m) := by
   induction m with
-  | zero => simpa using (isVal_one (k := k))
+  | zero => simpa using (isVal_one (φ := φ))
   | succ m ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
-lemma IsVal.zpow {w : Amb n} {f : KF n} (h : IsVal k w f) (hf : f ≠ 0) (z : ℤ) : IsVal k (w ^ z) (f ^ z) := by
+lemma IsVal.zpow {w : Amb n} {f : K} (h : IsVal φ w f) (hf : f ≠ 0) (z : ℤ) : IsVal φ (w ^ z) (f ^ z) := by
   rcases Int.eq_nat_or_neg z with ⟨m, rfl | rfl⟩
   · simpa using h.pow m
   · rw [zpow_neg, zpow_neg, zpow_natCast, zpow_natCast]
     exact (h.pow m).inv (pow_ne_zero _ hf)
 
-lemma IsVal.div {w w' : Amb n} {f f' : KF n} (h : IsVal k w f) (h' : IsVal k w' f') (hf' : f' ≠ 0) :
-    IsVal k (w / w') (f / f') := by
+lemma IsVal.div {w w' : Amb n} {f f' : K} (h : IsVal φ w f) (h' : IsVal φ w' f') (hf' : f' ≠ 0) :
+    IsVal φ (w / w') (f / f') := by
   rw [div_eq_mul_inv, div_eq_mul_inv]; exact h.mul (h'.inv hf')
 
-lemma isVal_intCast (c : ℤ) : IsVal k (c : Amb n) (c : KF n) := by
-  have h := isVal_alg (k := k) (c : LPoly n)
+lemma isVal_intCast (c : ℤ) : IsVal φ (c : Amb n) (c : K) := by
+  have h := isVal_alg (φ := φ) (c : LPoly n)
   simpa using h
 
-lemma IsVal.prod {ι : Type*} (s : Finset ι) {w : ι → Amb n} {f : ι → KF n} (h : ∀ i ∈ s, IsVal k (w i) (f i)) :
-    IsVal k (∏ i ∈ s, w i) (∏ i ∈ s, f i) := by
+lemma IsVal.prod {ι : Type*} (s : Finset ι) {w : ι → Amb n} {f : ι → K} (h : ∀ i ∈ s, IsVal φ (w i) (f i)) :
+    IsVal φ (∏ i ∈ s, w i) (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (isVal_one (k := k))
+  | empty => simpa using (isVal_one (φ := φ))
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-lemma isVal_aeval {v : Fin n → Amb n} {fv : Fin n → KF n} (hv : ∀ i, IsVal k (v i) (fv i))
-    (P : MvPolynomial (Fin n) ℤ) : IsVal k (MvPolynomial.aeval v P) (MvPolynomial.aeval fv P) := by
+lemma isVal_aeval {v : Fin n → Amb n} {fv : Fin n → K} (hv : ∀ i, IsVal φ (v i) (fv i))
+    (P : MvPolynomial (Fin n) ℤ) : IsVal φ (MvPolynomial.aeval v P) (MvPolynomial.eval₂ (Int.castRingHom K) fv P) := by
   induction P using MvPolynomial.induction_on with
-  | C c => simpa using isVal_intCast (k := k) c
-  | add p q hp hq => rw [map_add, map_add]; exact hp.add hq
-  | mul_X p i hp => rw [map_mul, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_X]; exact hp.mul (hv i)
+  | C c =>
+    rw [MvPolynomial.aeval_C, MvPolynomial.eval₂_C, eq_intCast, eq_intCast]
+    exact isVal_intCast c
+  | add p q hp hq => rw [map_add, MvPolynomial.eval₂_add]; exact hp.add hq
+  | mul_X p i hp =>
+    rw [map_mul, MvPolynomial.eval₂_mul, MvPolynomial.aeval_X, MvPolynomial.eval₂_X]; exact hp.mul (hv i)
 
 /-! ### Values of the basic monomials -/
+
+variable {k : Fin n}
+
 
 lemma ev_xinit (i : Fin n) : ev k (lmon (Pi.single i 1, 0)) = if i = k then iK (1 + X k) else 1 := by
   rw [ev_lmon]
@@ -167,14 +173,14 @@ lemma ev_xinit (i : Fin n) : ev k (lmon (Pi.single i 1, 0)) = if i = k then iK (
   · subst hi; simp [uK]
   · simp [Pi.single_apply, Ne.symm hi, hi]
 
-lemma isVal_xinit (i : Fin n) : IsVal k (xinit i) (if i = k then iK (1 + X k) else 1) := by
+lemma isVal_xinit (i : Fin n) : IsVal (ev k) (xinit i) (if i = k then iK (1 + X k) else 1) := by
   rw [← ev_xinit]; exact isVal_mon _
 
 /-- The value of `y^h`. -/
 noncomputable def yK (h : Vec n) : KF n := ((∏ j, yU j ^ h j : (KF n)ˣ) : KF n)
 
-lemma isVal_ymon (h : Vec n) : IsVal k (ymon h) (yK h) := by
-  have := isVal_mon (k := k) (0, h)
+lemma isVal_ymon (h : Vec n) : IsVal (ev k) (ymon h) (yK h) := by
+  have := isVal_mon (φ := ev k) (0, h)
   rw [ev_lmon] at this
   simpa [yK, ymon] using this
 

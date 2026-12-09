@@ -269,9 +269,9 @@ lemma yK_zero' (h : Vec n) (hh : ∀ i, h i = 0) : yK h = 1 := by
 
 lemma iK_one_add_X_ne_zero : iK (1 + X k : PS n) ≠ 0 := iK_ne_zero (one_add_X_ne_zero k)
 
-lemma isVal_prod_xinit (e : Fin n → ℤ) : IsVal k (∏ i, xinit i ^ e i) (iK (1 + X k) ^ e k) := by
+lemma isVal_prod_xinit (e : Fin n → ℤ) : IsVal (ev k) (∏ i, xinit i ^ e i) (iK (1 + X k) ^ e k) := by
   classical
-  have h := IsVal.prod (k := k) Finset.univ (w := fun i => xinit i ^ e i)
+  have h := IsVal.prod (φ := ev k) Finset.univ (w := fun i => xinit i ^ e i)
     (f := fun i => (if i = k then iK (1 + X k) else 1) ^ e i) fun i _ =>
       (isVal_xinit i).zpow (by split_ifs; exacts [iK_one_add_X_ne_zero k, one_ne_zero]) (e i)
   have e' : (∏ i, (if i = k then iK (1 + X k : PS n) else 1) ^ e i) = iK (1 + X k) ^ e k := by
@@ -279,7 +279,7 @@ lemma isVal_prod_xinit (e : Fin n → ℤ) : IsVal k (∏ i, xinit i ^ e i) (iK 
   beta_reduce at h
   rwa [e'] at h
 
-lemma isVal_yhat0 (j : Fin n) : IsVal k ((clusOf B0 []).yhat j) (sv (B := B0) k j) := by
+lemma isVal_yhat0 (j : Fin n) : IsVal (ev k) ((clusOf B0 []).yhat j) (sv (B := B0) k j) := by
   have h := (isVal_ymon (k := k) (fun i => (1 : Mat n) i j)).mul (isVal_prod_xinit k (fun i => B0 i j))
   rw [yK_single j _ (fun i => by simp [Matrix.one_apply])] at h
   rw [sv, uK_val_zpow]; exact h
@@ -290,7 +290,7 @@ lemma sv_k : sv (B := B0) k k = iK (X k) := by
 
 include hB0 in
 /-- The values `y'_k = y_k⁻¹`, `y'_j = y_j y_k^{[b_kj]₊}` of the `ŷ` of the seed `[k]`. -/
-lemma isVal_yhat1 (j : Fin n) : IsVal k ((clusOf B0 [k]).yhat j) (wvU B0 k j : KF n) := by
+lemma isVal_yhat1 (j : Fin n) : IsVal (ev k) ((clusOf B0 [k]).yhat j) (wvU B0 k j : KF n) := by
   have hX : iK (X k : PS n) ≠ 0 := iK_ne_zero (X_ne_zero' k)
   have e := FK.yhat_mutate (clusOf B0 []) k hB0 FK.xinit_ne_zero j
   have e1 : clusOf B0 [k] = (clusOf B0 []).mutate k := rfl
@@ -318,7 +318,7 @@ lemma isVal_yhat1 (j : Fin n) : IsVal k ((clusOf B0 [k]).yhat j) (wvU B0 k j : K
 
 include hB0 in
 /-- The cluster of the seed `[k]` has value `1`. -/
-lemma isVal_x1 (i : Fin n) : IsVal k ((clusOf B0 [k]).x i) 1 := by
+lemma isVal_x1 (i : Fin n) : IsVal (ev k) ((clusOf B0 [k]).x i) 1 := by
   have e1 : clusOf B0 [k] = (clusOf B0 []).mutate k := rfl
   rw [e1]
   simp only [CSeed.mutate]
@@ -385,7 +385,8 @@ theorem kf_identity {B0 : Mat n} (hB0 : IsSkew B0) (k : Fin n) (q : List (Fin n)
   rw [hh'] at hL
   have := hL.unique hR
   simp only [one_zpow, Finset.prod_const_one, mul_one] at this
-  rw [this, uK_val_zpow]
+  rw [MvPolynomial.aeval_def, MvPolynomial.aeval_def,
+    show algebraMap ℤ (KF n) = Int.castRingHom (KF n) from RingHom.ext_int _ _, this, uK_val_zpow]
 
 /-- **The specialised separation identity in `ℚ[[y]]`**: `relC_c(F1) · y^{q'} = Ψ_μ(F0) · y^p` with `p, q'` of
 disjoint supports (`F0 = F_{l;k::q}^{B0}`, `F1 = F_{l;q}^{μ_k B0}`, `μ = g_{l;k::q}`, `c = [μ_k]₊`). -/

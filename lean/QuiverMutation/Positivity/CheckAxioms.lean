@@ -1,4 +1,4 @@
-import QuiverMutation.Positivity.Ident
+import QuiverMutation.Positivity.CFree
 
 /-! Axiom check for the Positivity development (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -46,3 +46,7 @@ import QuiverMutation.Positivity.Ident
 #print axioms QuiverMutation.Positivity.gvecL_mutate
 #print axioms QuiverMutation.Positivity.thetaF_gvec
 #print axioms QuiverMutation.Positivity.Fpoly_nonneg
+#print axioms QuiverMutation.Positivity.lrep_nonneg
+#print axioms QuiverMutation.Positivity.positivity_initial
+#print axioms QuiverMutation.Positivity.positivity_principal
+#print axioms QuiverMutation.Positivity.positivity_coeff_free

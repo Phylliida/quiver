@@ -7,6 +7,14 @@ skew-symmetric; GHKK JAMS 2018 Cor 0.4). Also FZ IV Conj 5.5 if it falls out.
 Lean dir: lean/QuiverMutation/Positivity/. Docs: docs/formalization-survey/pos/.
 
 ## Current state
+**HANDOFF (POS3, 2026-12-08): GOAL COMPLETE.** T1–T4 proven in Lean, unconditional, standard axioms
+(`lake build QuiverMutation.Positivity.CheckAxioms`: 48 lines, all [propext, Classical.choice, Quot.sound]).
+* T1 `Fpoly_nonneg` (Ident.lean), via `thetaF_gvec` (thetaF hB0 (gvecL B0 ks l) = fpsHom (Fpoly B0 ks l)).
+* T2 `lrep_nonneg`, `positivity_initial` (Main.lean); T3 `positivity_principal` (Main.lean);
+  T4 `positivity_coeff_free` (CFree.lean).
+* Session-3 files: ThetaMut (409), ThetaConst (90), ValAt (187), FInit (419), Ident (112), Main (109), CFree (97).
+  Positivity/ total 7979 lines. Not done / not planned: FZ IV Conj 5.5 (unique maximal monomial).
+Older handoff notes follow.
 HANDOFF (POS2, 2026-12-08): joint step DONE. All files build (`lake build QuiverMutation.Positivity.QStep`).
 Session-1 files: Monoid, PushTheta, GCSD, Lex, SignPat, Wall, Walk, JointZero, Incoming, Abel, Perturb (see Log).
 Session-2 files (POS2):
@@ -231,3 +239,11 @@ NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (u
   **thetaF_gvec** (thetaF hB0 (gvecL B0 ks l) = fpsHom (Fpoly B0 ks l)), **Fpoly_nonneg** (T1). CheckAxioms imports Ident;
   all 44 lines [propext, Classical.choice, Quot.sound]. NEXT: Main.lean T2 (lrep nonneg), T3 (any seed via transp),
   T4 (coefficient-free via cf_specialise). Status message sent to main.
+- 2026-12-08 (POS3): Main.lean builds: lrep_injOn, lrep_apply_eq_coeff, **lrep_nonneg / positivity_initial** (T2),
+  mapDomain_nonneg, **positivity_principal** (T3: x_{l;ks'} = sum f(a,h) prod x_{i;ks}^{a_i} y^h, f >= 0).
+  NEXT: T4 — refactor ValAt to IsValG (generic hom into a field), ev1 (y -> 1), values of clusOf = cfClusOf via
+  cf_specialise, then positivity_coeff_free.
+- 2026-12-08 (POS3): ValAt refactored to a generic `IsVal φ` (φ : LPoly n →+* K, K a field; isVal_aeval states the value
+  with eval₂ (Int.castRingHom K) to avoid Algebra ℤ instance mismatches). CFree.lean: ev1 (y ↦ 1), isVal1_iS,
+  isVal1_clus (via Laurent.cf_specialise), cfClus_ne_zero, IsVal.sum, **positivity_coeff_free** (T4). CheckAxioms
+  imports CFree: 48 lines, all standard. GOAL COMPLETE; final report sent.
