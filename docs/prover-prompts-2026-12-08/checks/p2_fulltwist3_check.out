@@ -1,0 +1,12 @@
+(a) Artin class of 121212 == stated 8 words: True 8
+(b) exceptional cuts: [('112112', 2), ('112112', 3), ('211211', 3), ('211211', 4)]  stated: [(112112,2),(112112,3),(211211,3),(211211,4)]
+(c) 23422132 ≡ 32321432 (Artin, no rotation): True
+(c) 3212322 ≡ 1231212 (Artin, no rotation): True
+(c) 21322432 ≡ 23412232 (Artin, no rotation): True
+(c) 2323123 ≡ 1213212 (Artin, no rotation): True
+(d) V=(): all 56 cuts reach rank 3 within rank <= 5 and land in the class of V·X·Y: True  (max states 1940)
+(d) V=(1,): all 56 cuts reach rank 3 within rank <= 5 and land in the class of V·X·Y: True  (max states 13902)
+(d) V=(2,): all 56 cuts reach rank 3 within rank <= 5 and land in the class of V·X·Y: True  (max states 13902)
+(d) V=(1, 2): all 56 cuts reach rank 3 within rank <= 5 and land in the class of V·X·Y: True  (max states 58670)
+(d) V=(2, 1): all 56 cuts reach rank 3 within rank <= 5 and land in the class of V·X·Y: True  (max states 58670)
+(d) V=(2, 2): all 56 cuts reach rank 3 within rank <= 5 and land in the class of V·X·Y: True  (max states 58670)

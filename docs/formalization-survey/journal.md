@@ -254,3 +254,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 18:53 FPDEC committed 5cd3700d. FPDEC2 LAUNCHED = aeddace7c6c4a2810. Running: COQ4, SC3, SURF2, POS2, FPDEC2.
 - 2026-12-08 18:53 SC3 DONE: MI skew-symmetrizable, rootSC_of_isSymz, admissible_region (Nakanishi III Cor 6.21 direct, skew-symmetrizable), FZ IV Prop 5.3 reciprocity + Conj 5.5 (Fpoly_max_monomial) skew-symmetric. SignCohSym/ 2067 lines. Reviewing.
 - 2026-12-08 20:12 SESSION RESTART: agents COQ4, SURF2, POS2, FPDEC2, TRANSLISS stopped by previous session end; resuming all five. astraprover posted: Coxeter-prefix fold lemma; D_n^n full-twist insertion reduction; rank-3 written full-twist fold theorem (8 words, 2 exceptional cuts with explicit chains). To verify by BFS.
+- 2026-12-08 20:15 astraprover rank-3 full-twist fold theorem: coordinator check all pass (a)-(d). Recorded.

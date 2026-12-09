@@ -51,3 +51,23 @@ involving 1 or 2 can apply, 343 → 434 keeps a 3, Markov moves at rank ≥ 4 on
 length − strands = 1 is invariant, so at rank 4 there are always two 3's and the step to rank 3 is impossible.
 **Coordinator check** (`checks/p2_fold_check.py`): BFS from 12233 with positive moves and positive Markov moves up to
 rank 5 (225 states) and rank 6 (2535 states) never reaches rank 3. Open: the algebraic (or prime-link) version.
+
+---
+# Follow-up 3 (astraprover): Coxeter-prefix fold lemma; full-twist insertion; rank-3 written full-twist theorem
+
+* **Coxeter-prefix lemma.** If the n-strand word U is positively equivalent to D_n·V at the cut (D_n = σ₁⋯σ_{n−1}),
+  the bottom-folded word σ₁·T(U) ≡ D_{n+1}·T(V) ~ T(V)·D_{n+1} ≡ D_{n+1}·V (σ_{i+1}D_{n+1} ≡ D_{n+1}σ_i); delete the unique
+  σ_n to get D_n·V. Franks–Williams: a full twist on all strands forces minimal index, so strand reduction must precede
+  any full-twist argument.
+* **Full-twist insertion.** For a literal word U·D_n^n·V, any bottom insertion inside D_n^n can be slid to a block start
+  (or, in the last block, to just after its σ₁, using the descending Coxeter suffix of D_n^{n−1}σ₁), reducing to the
+  Coxeter-prefix lemma; the remaining case is an arbitrary marked factorization of Δ_n².
+* **Rank-3 theorem.** Every bottom fold through a written contiguous positive block representing Δ₃² (arbitrary positive
+  context) is undone positively with at most one temporary strand: the 8 words for Δ₃², all 7 cuts each; all but 4 cuts
+  expose a prefix 12 in Y or suffix 21 in X; the exceptions (11|2112), (112|112), (211|211), (2112|11) pair under reversal;
+  explicit chains for (11,2112) and (211,211).
+* **Coordinator check** (`checks/p2_fulltwist3_check.py`, output `.out`): (a) the Artin class of 121212 is exactly the 8
+  listed words; (b) the exceptional cuts are exactly the 4 stated; (c) all four explicit digit segments are Artin
+  equivalences; (d) theorem instances for V ∈ {∅, 1, 2, 12, 21, 22} × 8 words × 7 cuts: from V₁X₁1Y₁ (rank 4), positive
+  moves + positive top Markov moves with rank ≤ 5 reach rank 3, always inside the class of V·X·Y (≤ 58,670 states).
+* Open: general rank, and blocks only exposed by Artin sequences crossing the insertion.
