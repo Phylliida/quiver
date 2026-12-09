@@ -67,4 +67,16 @@ python3 docs/collatz/check_weight_obstruction.py \
   lean/.lake/cycle134/cycle-target-small-weights.json
 ```
 
-The [period-two construction](SHORT-NORMS.md) gives a separate pair with a 20-digit weight bound.
+## The 190-vertex period-two pair
+
+The same block calculation has a 94-by-94 pairing and gives rank 98 for the
+190-vertex pair. Its pairing determinant has 2,226 decimal digits, which
+exceeds `98^49 (10^21 - 1)^98`. Thus every representative of either
+190-vertex mutation class has an entry of at least 22 digits. Run the same
+checker on `cycle-source-190.json` and `cycle-target-190.json` to reproduce
+this bound. The [period-two construction](SHORT-NORMS.md) gives those exports
+and the separate 726-vertex pair with a 20-digit maximum.
+
+The [cyclic-shift pair](CYCLIC-SHIFT.md) has rank 98 and a pairing determinant
+of 1,133 digits. Its maximal-minor lower bound is 11 digits, so this
+calculation allows a 20-digit representative of either class.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the maximal-minor obstruction for the exported 134-vertex cycle pair."""
+"""Check the maximal-minor obstruction for a two-row Collatz cycle pair."""
 
 import argparse
 import json
@@ -11,8 +11,9 @@ import sys
 def decompose(path):
     """Read and verify the two-mate structure of the full exchange matrix."""
     matrix = json.loads(path.read_text())
-    main = 132
-    assert len(matrix) == main + 2 and all(len(row) == main + 2 for row in matrix)
+    size = len(matrix)
+    main = size - 2
+    assert main > 0 and main % 4 == 0 and all(len(row) == size for row in matrix)
     assert all(matrix[i][j] == -matrix[j][i] for i in range(main + 2) for j in range(i + 1))
     even_vertices = range(0, main, 2)
     pairing = [[matrix[i][j] for j in even_vertices] for i in even_vertices]
@@ -64,10 +65,11 @@ def main():
     assert determinant > 0
     rank = len(pairing) + 4
     digits = len(str(determinant))
-    assert rank == 70 and digits == 104_327
-    assert exceeds_hadamard(determinant, rank, 1_489)
+    lower = (digits - 1) // rank
+    while lower > 0 and not exceeds_hadamard(determinant, rank, lower):
+        lower -= 1
     print(f"Rank {rank} and a common maximal-minor divisor of {digits:,} decimal digits")
-    print("Every mutation-equivalent representative has an entry of at least 1,490 decimal digits.")
+    print(f"Every mutation-equivalent representative has an entry of at least {lower + 1:,} decimal digits.")
 
 
 if __name__ == "__main__":

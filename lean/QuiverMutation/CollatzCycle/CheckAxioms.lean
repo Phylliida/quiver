@@ -24,6 +24,8 @@ import QuiverMutation.CollatzCycle.SmallWeights
 
 #print axioms WordProblem.AffineReach.trivial_iff_connected
 #print axioms CollatzCycle.ClockGraph.connected_iff_cycle
+#print axioms CollatzCycle.ClockGraph.powerConnected_iff_cycle
+#print axioms CollatzCycle.ClockGraph.powerLabels_unmarked
 #print axioms CollatzCycle.cycleWords_windows
 #print axioms CollatzCycle.cycleQuery_trivial_iff
 #print axioms CollatzCycle.cycle134_size

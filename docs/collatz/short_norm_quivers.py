@@ -194,7 +194,7 @@ def frame_726(relators, query):
                       conjugate(transport, detector), direction=-1)
 
 
-def two_row_matrix(normals, query_matrix):
+def two_row_matrix(normals, query_matrix, *, data_vectors=None):
     """The matrix of Tang.quiverOfSC3E with the triangle sign pattern."""
     count = len(normals)
     size = 4*count + 2
@@ -211,7 +211,9 @@ def two_row_matrix(normals, query_matrix):
                     x, y = 4*i + 2*b + a, 4*j + 2*d + c
                     value = weight if a == c else -weight
                     matrix[x][y], matrix[y][x] = value, -value
-    for row, vector in enumerate(data_basis(query_matrix)):
+    if data_vectors is None:
+        data_vectors = data_basis(query_matrix)
+    for row, vector in enumerate(data_vectors):
         data_index = 4*count + row
         for i, v in enumerate(normals):
             value = data_weight(v, vector, count, row)
