@@ -49,7 +49,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | DONE by SMALL2 except the m-bound (SpecBounds/: perron_gap with own Hadamard inequality, R16 sign tests); m-bound needs the R15.3 endpoint certificate (>1.5k lines, plan in agents/SMALL2.md) |
 | FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | DONE by SMALL2 (FinChecks/: 21 files, 67 theorems) |
 | BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | DONE (CKW + CKA: braidOrbit_theoremA, cor1, braidOrbit_iff_mutEquiv) |
-| SKEW | §3.5 skew-symmetrizable port of the decider | RUNNING: SKEW2 (a8339b8d4a90596f9) M1 (SKEW did M0 + M1 group 1); SKEWUG M4 DONE (ddb8c592) except affine macro → SKEWAFF (a4b78bfb428b7d600); SKEWP (a0f128ecaac58e3f8) M3 |
+| SKEW | §3.5 skew-symmetrizable port of the decider | M1: only-if DONE, if-half blocked on species descent (prover P4; SKEW2 finished 01bf7e8d); SKEWUG M4 DONE (ddb8c592) except affine macro → SKEWAFF (a4b78bfb428b7d600); SKEWP (a0f128ecaac58e3f8) M3 |
 | RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | RUNNING (a9104abe60a341696), plan first |
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
@@ -63,7 +63,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | DONE (SignCoh/: ~7.3k lines; rootSC_of_isSkew, scBoth_of_isSkew, unconditional Fu–Keller, g-vectors at all seeds, NZ dualities, F constant term 1) |
 | POS | §4 positivity of cluster variables (Lee–Schiffler / GHKK theta functions) for skew-symmetric B0, + FZ IV Conj 5.5 if it comes along | DONE by POS3: positivity for skew-symmetric cluster algebras (Fpoly_nonneg, positivity_initial, positivity_principal, positivity_coeff_free) via GHKK Thm 1.13 (csd_wall_pos, POS2); Positivity/ 8.0k lines |
 | FST | §4 mutation-finite classification (FST) | huge |
-| MCM | §4 McMullen Lehmer bound | large |
+| MCM | §4 McMullen Lehmer bound | RUNNING (a4c484fec1d55fdf1), blueprint first |
 | MIRA1 | Collatz-cycle quiver: compile Mira-Cult `turing-machines/collatz/cycle16` (16 states, blank-tape halts iff a nontrivial Collatz cycle exists) with our per-program pipeline (`Exec/PerProgramS.lean`) → explicit quiver pair, MutEquiv ⇔ nontrivial cycle; own Lean proof of the machine's behaviour (or adapted with permission) | DONE (CollatzCycle/: 1,083 lines; collatzCycle_iff_mutEquiv, 9868 vertices) |
 | MIRA2 | PA-independent family: Stair26 (+ beep-to-halt wrapper) → computable quiver-pair family, all equivalent, PA cannot prove it; needs tmlib/pa-logic (Lean 4.33.1, no Mathlib, ~60k lines) | DONE (PAIndep/: 4,266 lines; hardy_independence) |
 | MIRA2-S | Stair26 as growth source for MIRA2's generic PA-independence theorem (rewrite Mira-Cult's Stair26 dynamics + worm engine + Kapila Hardy bound in our own code, +12–19k lines) | PARTIAL (ordinal half done, PAIndepStair/ 3.2k lines; machine half + assembly → MIRA2S2, next free slot) |
