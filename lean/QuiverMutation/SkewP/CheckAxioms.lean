@@ -1,4 +1,5 @@
 import QuiverMutation.SkewP.Final
+import QuiverMutation.SkewP.SpectralS
 
 open QuiverMutation.SkewP
 
@@ -15,3 +16,5 @@ open QuiverMutation.SkewP
 #print axioms decideUnitCS_complete
 #print axioms decideUnitCS_true
 #print axioms cost_decideUnitCS_le
+#print axioms spectralDataS_nonempty
+#print axioms isConnected_Bt

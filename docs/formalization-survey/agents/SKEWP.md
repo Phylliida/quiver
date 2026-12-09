@@ -8,19 +8,19 @@ M3 items for skew-symmetrizable B (symmetrizer d), in `lean/QuiverMutation/SkewP
 Status message to main after Theorem P and after UNIT. Rules: COMMON.md (no subagents, no git writes, zero axioms).
 
 ## HANDOFF / Current state
-2026-12-08 (late): Theorem P and UNIT branch DONE, UNCONDITIONAL. `STAllS` (IgusaS.lean) is now the
-"only if" half of ST (all M3 uses) and is PROVED: `stAllS := Skew.speyerThomasS_onlyIf` (SKEW2, Skew/ST/OnlyIfS).
-Headline wrappers in `SkewP/Final.lean`: seedOrderS, neville_fnS, thmPS, cGramS_admissible, abs_mul_le_four,
-compSysS_of, decideUnitCS_true; plus decideUnitCS_sound/complete, cost_decideUnitCS_le (≤ (n+s+3)^19).
-CheckAxioms.lean clean. Build: `lake build QuiverMutation.SkewP.Final`.
-NEXT: spectralDataS_nonempty via UNFOLDING (plan below), then assess select_stageS (huge: needs chamber/caps
-layer rows 18-20; likely report as not done).
-Spectral plan: normalize d (gcd 1); unfolded skew B̃ on Fin N, vertex list L = flatMap orbits (lex), eqvL via
-List.Nodup.getEquivOfForallMemList; B̃ (i,x)(j,y) = ±mlt if x≡y mod gcd (orientation by i<j) => upper labelled,
-cartan B̃ = Atil, coxeter B̃ = ∏_i orbit products => Φ̃ P = P Φ (P = phi). Connected: S_{i0} closed under +d_j
-(Bezout over finset via induction + Int.gcd_eq_gcd_ab). Transfer: eigvals of Φ ⊆ eigvals Φ̃ (wild, maximal);
-Perron vectors of Φ̃ rotation-invariant (simplicity) => = P y; simplicity via finrank maxGenEigenspace
-(LinearMap.finrank_maxGenEigenspace_eq) and injectivity of P on gen. eigenspaces.
+2026-12-08 (end of session). DONE, unconditional, standard axioms (SkewP/CheckAxioms.lean):
+- Theorem P: seedOrderS, neville_fnS, thmPS (Final.lean; `_st` versions take STAllS = ST "only if", proved by
+  `stAllS := Skew.speyerThomasS_onlyIf`).
+- UNIT: decideUnitCS (guard |b|≤4, fuel n^8+1), decideUnitCS_sound, decideUnitCS_complete, compSysS_of,
+  decideUnitCS_true, cost_decideUnitCS_le (≤ (n+s+3)^19), cGramS_admissible, abs_mul_le_four.
+- Spectral: spectralDataS_nonempty (IsSymz d B, connected, wild; no orientation hypothesis) via unfolding
+  (SpecUnfoldS, SpecConnS, SpectralS).
+NOT DONE: select_stageS. Its library chain needs the ST **"if"** half: select_stage → perronNO_cls (SelectExists)
+→ select_pass_cls (SelectPass) → seed_of_frame (Lemma seedframe, `(speyerThomas ..).2`); also SelectMinus uses
+seed_of_frame. The "if" half for species is blocked (coordinator: needs a new descent argument). Besides, the
+SELECT port needs the chamber/caps layer (AxisFactsProof, Comb/TauShift, Comb/PerronSign, SignStable,
+OracleData, CertStage; blueprint rows 14+18-20, ~10k lines). Sign-only parts (fn_wiggle, Sel.lambdaOrder,
+winding) can be transferred from the skew matrix D·B as done for UNIT.
 
 ## Plan
 Staging: `SkewP/IgusaS.lean` defines `STAllS : Prop := ∀ m d B, IsSymz d B → UpperLabelled B → SpeyerThomasS d B`
@@ -53,3 +53,10 @@ Then UNIT (Unit*.lean, ~3.4k), spectral (unfolding vs Ringel port: decide), sele
 - UnitAlgoRunS, UnitGlueS, UnitAlgoDefsS (guard ≤4, fuel n^8+1), UnitAlgoGameS built (script docs/formalization-survey/skew-p/scripts/port_unit.py; namespace QuiverMutation.SkewP.UnitAlgoS opens QuiverMutation.UnitAlgo inside; own names shadow).
 - UNIT branch complete (staged parts on STAllS); CheckAxioms clean.
 - Discharged staging with SKEW2's speyerThomasS_onlyIf; Final.lean wrappers; all axioms clean.
+- Coordinator: STAllS discharge committed; continue spectral + select (flag if select needs the ST "if" half).
+- Spectral detail: avoid rotation entirely: orbit-SUM σ intertwines Φ̃ with coxeter of Aᵀ = DΦD⁻¹ (σ s̃_{O_i} = r_{Aᵀ,i} σ),
+  so y± := D⁻¹ σ(ỹ±) > 0 are Perron vectors of Φ. P (lift) gives eigenvalue inclusion + simplicity. File SpecUnfoldS.lean.
+- SpecUnfoldS.lean built: LL/eL/ob, Bt (skew, upper, cartan_Bt), blk, coxeter_Bt_eq, coxeter_Bt_Pv (ΦP=PΦ), Sv_coxeter_Bt (σΦ̃=coxT σ), coxT_diag (coxT D = D Φ). NEXT: connectivity of Bt (gcd d = 1) + SpectralS transfer.
+- SpecConnS.lean built: isConnected_Bt (gcd d = 1). NEXT: SpectralS.lean (normalize d via Finset.extract_gcd; transfer SpectralData).
+- SpectralS.lean built: spectralDataS_nonempty (h : IsSymz d B) (hconn) (hwild) — no upper-labelled needed; axioms clean.
+- Session end: select_stageS not started; needs ST 'if' half (seed_of_frame) — flagged.
