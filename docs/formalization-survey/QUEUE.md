@@ -78,10 +78,10 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 ## PAUSED (user, 2026-12-09) — no agents running; resume from these journals/HANDOFFs
 | agent (last ID) | dir | state at pause | journal |
 |---|---|---|---|
-| SKEW3 (ad888de3b5b46469d) | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
+| SKEW3 → astra-formalizer (#formalize, 2026-12-09) | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
 | SKEWAFF (a4b78bfb428b7d600) | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
 | SKEWSEL (ac7ff45b2843e61ee) | `SkewSel/` | M2 + SELECT/chambers just started (docs only) | agents/SKEWSEL.md |
 | SURF5 (a9e2eb0e46e40f8ad) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |
 | MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
-| new: RESTO2 | `Restoring/` | formalize P5 (torsion-freeness; P5-RESPONSE.md) → full corank-2 theorem | — |
-Snapshot of all WIP: 942aefbd (no sorry; not build-checked). External prover (astraprover) continues in #quiverproofs.
+| astraprover (#quiverproofs) | `Restoring/` | formalizing P5 (torsion-freeness, oriented normalization) → full corank-2 theorem | P5-RESPONSE.md |
+Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: no subagents; formalization is routed to astra-formalizer in #formalize (one task at a time, disjoint dirs), math to astraprover in #quiverproofs; I review and commit.
