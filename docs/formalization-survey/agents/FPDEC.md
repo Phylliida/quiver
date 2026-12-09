@@ -85,6 +85,25 @@ HANDOFF: see "FPDEC2 plan" below; files written by FPDEC2 are listed under "FPDE
   (<-> ordAB | k), **hasOrd_grid : HasOrd (gridBs p q 0) (ordAB (p+1) (q+1))** (1<=p,q, 2<=pq).
   ordAB a b = b+2 (a=2), a+2 (b=2), 2*((a+b)/gcd a b) else.
 STEP (2) DONE 2026-12-08. NEXT: (4) fence -> grid, then (3) rank, (5) assembly.
+- RuleQuiver.lean (~300 l): hv/vv/dd/rq, RQ, IsSrc/IsSnk/flipO, rq_src_row/rq_snk_row, batch1 (Q1, al), batch2
+  (al2, fin2), **flip_mutEquiv** (source flip = MutEquiv RQ o ~ RQ (flipO o x)).
+- RuleSeq.lean (~200 l): bipO, Ofam, stage_seq/all_seq, fwd_bip, cp/batchP (parity batch -> gridBs 0),
+  **rq_fwd_grid : MutEquiv (RQ p q (fun _ => 1)) (gridBs p q 0)**.
+  NOTE tactic pattern for big case splits: `split_ifs <;> (try simp only [false_and, and_false, and_true, true_and,
+  not_false_eq_true, not_true_eq_false, false_or, or_false] at *) <;> omega` (split_ifs leaves `False ∧ False`,
+  `¬(c ∧ True)` which omega ignores). Pre-instantiate o-facts as implications before split_ifs.
+- FenceGrid.lean (~370 l): lev/idx, P0_eq/P1_eq, alt_getD, toW_fw (letter of (P0P1)^a at x = lev m (x%m)),
+  pos_lt/le/eq (lex), W_pos, prv_pos, hasPrev_pos, face_ge, hor_val, adjT_core, fq_arith, fq_core, fe (Face ~
+  Fin ((a-1)(b-1))), **fence_eq_rq**, **fence_grid : QEquiv (FQ (fw a b)) (gridBs (a-1) (b-1) 0)** (b >= 2).
+STEP (4) DONE 2026-12-08. NEXT: (3) rank via d'Alembert (see plan), then (5) assembly:
+  D.quiver ~ FQ (fw a b): qh_to_liss0 ha hD, (liss a b 0).quiver_qequiv_beta (liss_valid a b 0),
+  liss_beta_qequiv a b 0 ha.
+STEP (4) design (2026-12-08): RuleQuiver.lean: hv o a b (o : N -> Z, o e = 1 means e -> e+1), vv (odd->even),
+  dd h v, rq o u v = [row] hv + [col] vv + dd(hv,vv); RQ p q o. Source flip at x = batch c1 (col x, even levels)
+  giving Q1 (q1 = -rq on batch, else rq + al(u,v) - al(v,u)), then batch c2 (col x, odd levels) giving
+  RQ (flipO o x). Orientation family O m j e = if e<j then 1 elif e=j then -1 elif e<=2m then 1 else bipO e;
+  flip at j+1 maps O m j -> O m (j+1); O m (2m) = O (m-1) 0 on edges >= 1; M = p/2. Then parity batch
+  (i odd, j even) on RQ bipO gives gridBs 0. Fence: FenceGrid.lean, w x = lev m (x % m), m = b-1.
 
 ## Plan (graded, PARKED)
 COORDINATOR DECISION (2026-12-08): do NOT pursue (1) (sent to external prover). Do:
