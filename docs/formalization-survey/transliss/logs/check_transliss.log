@@ -1,0 +1,97 @@
+transLiss a=2 b=2 c=0 n=  1  polyline matches: Tcp=0:same cp=0:same
+transLiss a=2 b=2 c=1 n=  1  polyline matches: Tcp=1:same cp=1:same
+transLiss a=2 b=3 c=0 n=  2  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=3 c=1 n=  2  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=4 c=0 n=  3  polyline matches: Tcp=0:reversed cp=0:reversed
+transLiss a=2 b=4 c=1 n=  3  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=5 c=0 n=  4  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=5 c=1 n=  4  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=6 c=0 n=  5  polyline matches: Tcp=0:reversed cp=0:reversed
+transLiss a=2 b=6 c=1 n=  5  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=7 c=0 n=  6  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=2 b=7 c=1 n=  6  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=3 b=2 c=0 n=  2  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=3 b=2 c=1 n=  2  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=3 b=3 c=0 n=  4  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=3 b=3 c=1 n=  4  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=3 b=4 c=0 n=  6  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=3 b=4 c=1 n=  6  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=3 b=5 c=0 n=  8  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=3 b=5 c=1 n=  8  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=3 b=6 c=0 n= 10  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=3 b=6 c=1 n= 10  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=3 b=7 c=0 n= 12  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=3 b=7 c=1 n= 12  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=4 b=2 c=0 n=  3  polyline matches: Tcp=0:same cp=0:same
+transLiss a=4 b=2 c=1 n=  3  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=3 c=0 n=  6  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=3 c=1 n=  6  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=4 c=0 n=  9  polyline matches: Tcp=0:same cp=0:same
+transLiss a=4 b=4 c=1 n=  9  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=5 c=0 n= 12  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=5 c=1 n= 12  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=6 c=0 n= 15  polyline matches: Tcp=0:same cp=0:reversed
+transLiss a=4 b=6 c=1 n= 15  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=7 c=0 n= 18  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=4 b=7 c=1 n= 18  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=5 b=2 c=0 n=  4  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=5 b=2 c=1 n=  4  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=5 b=3 c=0 n=  8  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=5 b=3 c=1 n=  8  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=5 b=4 c=0 n= 12  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=5 b=4 c=1 n= 12  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=5 b=5 c=0 n= 16  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=5 b=5 c=1 n= 16  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=5 b=6 c=0 n= 20  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=5 b=6 c=1 n= 20  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=5 b=7 c=0 n= 24  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=5 b=7 c=1 n= 24  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=6 b=2 c=0 n=  5  polyline matches: Tcp=0:same cp=0:same
+transLiss a=6 b=2 c=1 n=  5  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=3 c=0 n= 10  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=3 c=1 n= 10  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=4 c=0 n= 15  polyline matches: Tcp=0:same cp=0:reversed
+transLiss a=6 b=4 c=1 n= 15  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=5 c=0 n= 20  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=5 c=1 n= 20  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=6 c=0 n= 25  polyline matches: Tcp=0:same cp=0:same
+transLiss a=6 b=6 c=1 n= 25  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=7 c=0 n= 30  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=6 b=7 c=1 n= 30  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=7 b=2 c=0 n=  6  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=7 b=2 c=1 n=  6  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=7 b=3 c=0 n= 12  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=7 b=3 c=1 n= 12  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=7 b=4 c=0 n= 18  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=7 b=4 c=1 n= 18  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=7 b=5 c=0 n= 24  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=7 b=5 c=1 n= 24  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=7 b=6 c=0 n= 30  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=7 b=6 c=1 n= 30  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=7 b=7 c=0 n= 36  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=7 b=7 c=1 n= 36  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=8 b=2 c=0 n=  7  polyline matches: Tcp=0:same cp=0:same
+transLiss a=8 b=2 c=1 n=  7  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=3 c=0 n= 14  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=3 c=1 n= 14  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=4 c=0 n= 21  polyline matches: Tcp=0:same cp=0:reversed
+transLiss a=8 b=4 c=1 n= 21  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=5 c=0 n= 28  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=5 c=1 n= 28  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=6 c=0 n= 35  polyline matches: Tcp=0:same cp=0:reversed
+transLiss a=8 b=6 c=1 n= 35  polyline matches: Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=7 c=0 n= 42  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=8 b=7 c=1 n= 42  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=9 b=2 c=0 n=  8  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=9 b=2 c=1 n=  8  polyline matches: Tcp=0:reversed cp=0:reversed Tcp=1:reversed cp=1:reversed
+transLiss a=9 b=3 c=0 n= 16  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=9 b=3 c=1 n= 16  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=9 b=4 c=0 n= 24  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=9 b=4 c=1 n= 24  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=9 b=5 c=0 n= 32  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=9 b=5 c=1 n= 32  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=9 b=6 c=0 n= 40  polyline matches: Tcp=0:same cp=0:reversed Tcp=1:same cp=1:same
+transLiss a=9 b=6 c=1 n= 40  polyline matches: Tcp=0:reversed cp=0:same Tcp=1:reversed cp=1:reversed
+transLiss a=9 b=7 c=0 n= 48  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+transLiss a=9 b=7 c=1 n= 48  polyline matches: Tcp=0:same cp=0:same Tcp=1:same cp=1:same
+matched by the transposed polyline with the same colouring cp = c (up to reversal) 96 / 96

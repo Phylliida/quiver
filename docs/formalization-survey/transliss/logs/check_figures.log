@@ -1,0 +1,6 @@
+fig84L  n=21 drawn n=21  isomorphic: True  reversed: False
+fig84R  n=21 drawn n=21  isomorphic: True  reversed: False
+fig64B1 n=15 (Milnor number of x^6+y^4: 15)  braid word [1, 3, 1, 2, 1, 3, 2, 2, 1, 3, 2, 2, 3, 1, 2, 1, 3, 1]
+fig64B2 n=15 (Milnor number of x^6+y^4: 15)  braid word [1, 3, 2, 1, 2, 3, 2, 2, 1, 3, 2, 2, 3, 2, 1, 2, 3, 1]
+fig64D  n=15 (Milnor number of x^6+y^4: 15)  braid word [1, 3, 2, 1, 3, 2, 3, 2, 1, 3, 2, 3, 2, 3, 1, 2, 3, 1]
+ALL OK
