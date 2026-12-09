@@ -8,23 +8,35 @@ Phase 1: BLUEPRINT.md (classify G/S/N/L every ingredient; routes for N/L; sizes)
 Phase 2: formalize (copies with suffix S), status after milestones.
 
 ## HANDOFF
-- (2026-12-08, latest) Phase 1 DONE (BLUEPRINT.md §0-§9). M0 DONE + committed (04b71715): Skew/RootsS, UnfoldS,
-  CompanionS, STStmtS. M1 spike DONE + committed: Skew/ST/RepS.lean (SpeciesS, RepS, deltaS, euler_generalS,
-  eulerS, exists_realizing). Coordinator: continue M1 in order, message after each layer group, snapshot often.
-- DONE (uncommitted): Skew/ST/RepS2.lean (285), RepS3.lean (387: RepIsoS, homDimS_congr, simpleRepS,
-  homDimS_simple = [F i:k]δ, extDimS_simple = Σ e_p, RepS.pow via piTens (use .toLinearMap, not coercion
-  ascription, for types involving (X.pow q).V), pow lemmas, EndDivS, IsExcS := dimv≠0 ∧ EndDivS ∧ ext=0,
-  SRepS, IsTriS, IsExcSeqS, IsNoncrossingS). Rep layer of M1 complete (1018 lines).
-- NOW: SubRepS (port ST/SubRep.lean: kerRepS/cokerRepS/imRepS need E⊗ restriction: kernel arrows via
-  flatness (tens1 of inclusion injective), cokernel arrows via right exactness).
-- OLD NOW: M1 layer 1 = RepS part 2 (port rest of ST/Rep.lean: mem_HomSpS, HomSpS.comm/id/comp/compL, SESS,
-  postC0S/postC1S/preC0S/preC1S, delta_comp_*, homPost/extPost/homPre/extPre, row exactness, SES.dimv_eq,
-  RepIsoS, pow lemmas) in new file Skew/ST/RepS2.lean; then SubRepS (needs Module.Flat for E over F src).
-- Key design: tens1 p f = (AlgebraTensorModule.lTensor E E f).restrictScalars (F tgt); C1S summand
-  (E p ⊗[F src] X_src) →ₗ[F tgt] Y_tgt. For pre/post composition in degree 1: post: φ_tgt ∘ h; pre: h ∘ tens1 p ψ_src.
+- (2026-12-08, FINAL for this session) Phase 1 DONE (BLUEPRINT.md §0-§9, interfaces §8). M0 DONE+committed
+  (04b71715). M1 spike committed. M1 layer group 1 DONE (builds, no sorry, axioms clean): Skew/ST/RepS2,
+  RepS3, SubRepS, LESS. Built tree: lean/QuiverMutation/Skew/** = 2874 lines; `lake build
+  QuiverMutation.Skew.CheckAxioms` succeeds.
+- WIP (outside build glob): docs/formalization-survey/skew/wip/Ext1S.lean, check with
+  `cd lean && lake env lean ../docs/formalization-survey/skew/wip/Ext1S.lean`. Status: compiles up to the
+  cocycle push/pull maps (~line 830). DONE inside: Happel-Ringel (mono_or_epi_of_leftMinS/rightMinS,
+  mono_or_epiS with EndDivS), powProj/powIncl, End-independent universal maps (univMapInS/OutS, mIn/mOut,
+  bijectivity, homDimS_eq_mIn/mOut, Riedtmann-Schofield), cocycleRep/Inl/Snd/SES/extClass.
+  NEXT in Ext1S (in order):
+  1. cocyclePushMap/PullMap morphism proofs: need tens1 ∘ prodMap helper lemmas (fst ∘ prodMap f g = f ∘ fst
+     etc.) in the style of tens1_fst_inl (use `exact` with congrArg terms; avoid `change` with `_` args:
+     heartbeat timeouts).
+  2. Universal extensions (library uses k-basis of Ext of size extDim1): replace by an End(X)-independent
+     family of classes (Ext(X,Y) is a left End(X)-module via extPreS along endos): same maximality pattern
+     as univMapIn (Nat.findGreatest bounded by extDimS X Y; independence = injectivity of
+     Hom(X, X^m) → Ext(X,Y), a ↦ connPost; maximal ⇒ surjective using EndDivS).
+     Downstream statements become homDimS/extDimS formulas with factor homDimS X X.
+  3. HomExt acyclicity section (~line 900+): replace uses of (hE.1 a).1 (hom=1) by EndDivS / Euler numerics.
+  Then move Ext1S.lean into lean/QuiverMutation/Skew/ST/ and build.
+- After Ext1S: MutationS (lmut/rmut via univMapInS/OutS and univExt; class formula c' = c − m·x with
+  m = mIn = hom(X,Y)/hom(X,X) = ⟨x^∨,y⟩), NoncrossingS, CanMutateS, OnlyIfS, HurwitzS (reflMatS),
+  Reach/Braid/Descent/Chain/SignedSimple S, MainS ⇒ speyerThomasS (link species↔B0 via exists_realizing +
+  eulerS: classes of simples e_i, Euler form = companionS d B0).
+- Tools: scripts/port.py (mechanical rename; handles prefixes; post dict), closure.py, DepScan.lean,
+  categorize.py.
 
 ## Current state
-Phase 1 done (BLUEPRINT.md). Phase 2: M0 foundations.
+Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
 
 ## Plan
 1. Locate headline `mutationAcyclic_in_P_N6X` and walk its import chain (E2E/, DecideFinal.lean).
@@ -105,3 +117,17 @@ Phase 1 done (BLUEPRINT.md). Phase 2: M0 foundations.
 - M1: Skew/ST/LESS.lean BUILDS (mechanical port via scripts/port.py + fixes: arrow lines use S.tgt p/S.src p
   and tens1_injective; delta_comp_*S names; extPre_* proofs need tens1_id/comp/add/smul; connPre_eq
   arrow computation rewritten with tens1). Port script works well: use it for Ext1/Mutation/etc.
+- Ext1S WIP moved OUT of the build glob: docs/formalization-survey/skew/wip/Ext1S.lean (check with
+  `cd lean && lake env lean ../docs/formalization-survey/skew/wip/Ext1S.lean`). Done in it: port.py pass,
+  extPreS_zero, HomSpS.id_ne_zero (dimv≠0), mono_or_epi_of_leftMinS/rightMinS/mono_or_epiS (EndDivS),
+  powProj/powIncl morphisms. TODO: univMap section (replace homBasis k-basis by maximal End-independent
+  family: IsBasicIn via Nat.findGreatest bounded by homDimS X Y; ofFamilyIn g := Σ comp (g c) (powProj c);
+  extension by Fin.snoc), univMapIn_rightMin etc (use EndDivS), cocycleRep arrows (species: arrows of
+  Y⊕X twisted by η: (y,x) ↦ (Y.arr (1⊗y) + η (1⊗x), X.arr(1⊗x)) via tens1 of projections), univExt with
+  End-basis of Ext, HomExt acyclicity numerics ((hE.1 a).1 was hom=1).
+- Ext1S WIP progress: univMap section DONE & compiling (ofFamIn/ofFamOut, IndepIn/Out, mIn/mOut via
+  Nat.findGreatest (open Classical), surjective_of_indepIn/Out (general m + hmax), univMapInS/OutS,
+  bijective, homDimS_eq_mIn/mOut (hom(X,Y) = m·hom(X,X)), rightMin/leftMin (no EndDiv needed),
+  univMapInS_mono_or_epi(_of)). Added HomSpS.comp_add/add_comp. Remaining errors start at
+  IsExcS.dimv_ne_zero (:= hX.1) and the cocycle section (cocycleRep arrows species-ify:
+  prod (Y.arr ∘ tens1 fst + η ∘ tens1 snd) (X.arr ∘ tens1 snd)), then univExt (End-basis of Ext), HomExt.

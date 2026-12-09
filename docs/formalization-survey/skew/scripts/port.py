@@ -26,6 +26,12 @@ for k in sorted(keys, key=len, reverse=True):
 s = s.replace('namespace QuiverMutation.ST', 'namespace QuiverMutation.Skew')
 s = s.replace('end QuiverMutation.ST', 'end QuiverMutation.Skew')
 s = s.replace('variable {n : ℕ} {k : Type} [Field k] {B0 : Mat n}', 'variable {n : ℕ} {k : Type} [Field k] {S : SpeciesS k n}')
+post = {'mem_HomSp':'mem_HomSpS','euler_general':'euler_generalS','imInclS_comp_imProj':'imInclS_comp_imProjS',
+  'dimv_pow':'dimv_powS','deltaS_comp_postC0':'delta_comp_postC0S','deltaS_comp_preC0':'delta_comp_preC0S',
+  'dimv_simpleRep':'dimv_simpleRepS','finrank_simpleRep':'finrank_simpleRepS','comp_kerIncl':'comp_kerInclS',
+  'dimv_kerRep':'dimv_kerRepS','dimv_cokerRep':'dimv_cokerRepS','dimv_imRep':'dimv_imRepS'}
+for a,b in post.items():
+    s = re.sub(r"(?<![A-Za-z0-9_'.])" + a + r"(?![A-Za-z0-9'])", b, s)
 lines = s.split('\n')
 lines = [l for l in lines if not l.startswith('import QuiverMutation.ST')]
 s = '\n'.join(imports) + '\n' + '\n'.join(lines)
