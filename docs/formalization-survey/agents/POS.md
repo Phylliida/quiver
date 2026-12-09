@@ -7,12 +7,43 @@ skew-symmetric; GHKK JAMS 2018 Cor 0.4). Also FZ IV Conj 5.5 if it falls out.
 Lean dir: lean/QuiverMutation/Positivity/. Docs: docs/formalization-survey/pos/.
 
 ## Current state
-2026-12-08: Phase 1 DONE: pos/BLUEPRINT.md written (Route A' chosen: curve-free GHKK). Message to main sent.
-Phase 2 next: write pos/CSDPOS.md (precise proofs of §2.2), then Line/Monoid modules.
+2026-12-08 (session 1). Phase 1 DONE (pos/BLUEPRINT.md, route A' = curve-free GHKK; message sent to main).
+Phase 2 in progress. Written proofs: pos/CSDPOS.md (A1-A11, induction §B, refinements §C).
+Lean, all sorry-free, each builds with `lake build QuiverMutation.Positivity.<File>` (~1500 lines):
+* Monoid.lean   change of monoid: pushE, pushPS (MvPowerSeries.subst), coeff_pushPS/fib, eq_of_monomial_cross,
+                pullB/pullW/pullZ, pushPS_ham, pushPS_expG, pushU, pushHom (MonoidHom), pushU_apply, zeroPart_pushU.
+* PushTheta.lean logS_pushPS, zfun_pullB, ThetaD_pushU (ψ-data push forward; unconditional).
+* GCSD.lean     liC/liH, liH_eb (= dilogH), pushPS_liH, posRay, posTheta, gcsd hB c N, gcsd_thetaD,
+                parT_basis, logG_zeroPart_basis (CT for every g).
+* Lex.lean      lexProdOrd instance (needed path!), lexZ, Spos/Szero/Sneg_lexZ, zeroPart_lexZ (iterated decomposition).
+* SignPat.lean  lowPart, exists_trunc, zeroPart_signPat (A1: same low-degree sign pattern ⇒ ≡ mod G^{≥d+1}).
+* Wall.lean     posU, PosMod (W⁻¹·posU ∈ G(geS (d+1))), .congr/.mono, posMod_of_logG, IsPrim, zeroPart_congr_sign,
+                thetaR_eq_projR, zeroPart_ray_eq_psiR (A3), posMod_psiR_gcsd (incoming walls of gcsd positive).
+* Walk.lean     realZ, zt, crit, SgnEq + lemmas, SamePat, posMod_samePat, **walk_posMod**: PosMod d v (g_0^z) from
+                hbase (ψ_v) and hjoint (∀ t>0, PosMod at lexZ (zt z p t) p → PosMod at lexZ (zt z p t) (−p)).
+* JointZero.lean zvalZ, GenZ (generic over ℤⁿ), omZ, key_inRay, om_ne_of_zero, par_of_zero (A4 rank two).
+* Incoming.lean zvalZ_zt, GenZ.par, inRay_of_zeroZ, exists_avoid (countable avoidance), incoming_posMod (A5:
+                positivity at generic real points ⇒ at lexZ (zt z p t) (zfun B w), for w ≠ v in the zero set).
+* Abel.lean     opExp_add_of_commute, ham_comm_of_br, expG_add_of_br, wbr_eq_zero_of_supp, zeroPart_abel (A8).
 
-## Plan
-Follow pos/BLUEPRINT.md §3 order: Line/Lex -> Monoid -> GCSD/Abel/Trunc -> Pent/Scale/Integral -> Joint/Pos
-(milestone GHKK Thm 1.13) -> Ext/Theta -> Transport/FInit -> Main (T1-T4). Pin conventions (§4) first.
+## Plan (next steps, in order)
+1. Joint.lean — prove the hjoint hypothesis of walk_posMod (CSDPOS A4-A9):
+   (a) DONE (JointZero). A4: with hgenZ (z generic on v^⊥ over ℤ^n), the zero set of z_c := zt z p t in ℕ^n∖0 lies in a rank-2 L with
+       ω|_L nondegenerate; consequences: for primitive w in it, zval (zfun B w) vanishes there exactly on ray w.
+   (b) DONE (Incoming.incoming_posMod). J := zeroPart z_c g; ψ_w(J) = J_0^{zfun B w} = zeroPart (lexZ z_c (zfun B w)) g; for w ≠ v: real ε with
+       z_c + ε·realZ(zfun B w) generic on w^⊥ (countable avoidance: Set.Countable, ℝ not countable on intervals) and
+       SamePat d with the lex functional ⇒ Q(d−1) gives PosMod (d−1) w.
+   (c) CM: v' : Fin r → ℕ^n the primitive w in the zero set with tdeg ≤ d; data from PosMod witnesses;
+       J' := pushU (gcsd (pullB B v') c'' N''); ThetaD(J') = pushPS(posTheta) (ThetaD_pushU, pushPS_liH).
+   (d) A6: thetaD_unique_mod + thetaD_perturb ⇒ J_0^{−p} ≡ J'_0^{−p} mod G^{≥d+1}.
+   (e) A8 DONE (zeroPart_abel). Remaining: J'_0^{−p} = pushU((gcsd'')_0^{pullZ(−p)}) (zeroPart_pushU), its log is
+       restr of logG on π⁻¹(ℚv) = Σ over rays; each ray part = logG of the wall of gcsd'' at a generic point
+       (zeroPart_abel at q generic on the ray inside π⁻¹(ℚv), then zeroPart_lexZ / samePat with a real point).
+2. R2 base: Pent.lean (pentagon by U-values for B = [[0,1],[-1,0]]), Scale.lean (σ: G(λB) ≅ G(B), rank 2),
+   Integral.lean (ordered product along a segment + peeling), SF/R2 assembly via K_{p,q} (CSDPOS §B).
+3. Pos.lean: induction Q₁(d)/SF(d)/R2(d)/Q(d) ⇒ GHKK Thm 1.13 (skew) as `csd_wall_pos`.
+4. Theta (BLUEPRINT §2.3), FInit (§2.4), Main (T1–T4).
+NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (use lean/old/Positivity/scratch).
 
 ## Log
 - 2026-12-08: journal created, dirs created.
@@ -43,3 +74,17 @@ Follow pos/BLUEPRINT.md §3 order: Line/Lex -> Monoid -> GCSD/Abel/Trunc -> Pent
   (3) CHAMBERS: U_{g_{l;t}}(theta_{C+<-C_t}) = F_{l;t} via decomposition transport (generalize W-transport to +/-
       parts) along the path, or via initial-seed-mutation of F-polynomials.
 - 2026-12-08: BLUEPRINT.md written; route A' (curve-free GHKK, ~18-28k lines). Messaging main.
+- 2026-12-08: CSDPOS.md written. Positivity/Monoid.lean part 1 builds (pushE, pushPS via MvPowerSeries.subst, coeff_pushPS, fib, eq_of_monomial_cross). NOTE: write SignCoh.trunc (MvPowerSeries.trunc clashes under open MvPowerSeries).
+- 2026-12-08: Monoid.lean complete through zeroPart_pushU (build: lake build QuiverMutation.Positivity.Monoid).
+- 2026-12-08: PushTheta.lean builds (ThetaD_pushU).
+- 2026-12-08: CSDPOS.md §C: lex tie-breaker walk (no real analysis in the walk), A9 unconditional.
+- 2026-12-08: GCSD.lean builds (CT generalized).
+- NOTE: scratch tests go in lean/old/Positivity/scratch (outside build glob; QuiverMutation/** is globbed).
+- 2026-12-08: Lex.lean builds (lexProdOrd instance with Prod.Lex.instLinearOrder path, lexZ, Spos/Szero/Sneg_lexZ, zeroPart_lexZ).
+- 2026-12-08: SignPat.lean builds (lowPart, exists_trunc, zeroPart_signPat = A1).
+- 2026-12-08: Wall.lean builds: posU, PosMod(.congr/.mono), posMod_of_logG, IsPrim(.eq_eb), zeroPart_congr_sign, projR_smul, thetaR_eq_projR.
+- 2026-12-08: Wall.lean complete (A3 + base positivity of psiR(gcsd)).
+- 2026-12-08: Walk.lean builds (walk_posMod). Journal state/plan rewritten for handoff.
+- 2026-12-08: JointZero.lean builds (zvalZ, GenZ, omZ, key_inRay, om_ne_of_zero, par_of_zero).
+- 2026-12-08: Incoming.lean builds (zvalZ_zt, GenZ.par, inRay_of_zeroZ, exists_avoid via Set.Countable.dense_compl, sgn_add_small, incoming_posMod = A5).
+- 2026-12-08: Abel.lean builds (A8).
