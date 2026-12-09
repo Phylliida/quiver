@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the positive-isotopy certificates for repeated-level scan cores of Milnor number at most six."""
+"""Verify the positive-isotopy certificates through Milnor number six and for E7 and E8."""
 
 from collections import deque
 from fractions import Fraction
@@ -119,6 +119,35 @@ def link_filter(rank, word):
     return components(rank, word), alexander_value(rank, word, 2), alexander_value(rank, word, 3)
 
 
+def weak_compositions(total, parts):
+    if parts == 1:
+        yield (total,)
+        return
+    for first in range(total + 1):
+        for rest in weak_compositions(total - first, parts - 1):
+            yield (first,) + rest
+
+
+def words_with_counts(counts):
+    prefix = []
+    counts = list(counts)
+    length = sum(counts)
+
+    def extend():
+        if len(prefix) == length:
+            yield tuple(prefix)
+            return
+        for index, remaining in enumerate(counts):
+            if remaining:
+                counts[index] -= 1
+                prefix.append(index + 1)
+                yield from extend()
+                prefix.pop()
+                counts[index] += 1
+
+    yield from extend()
+
+
 def scan_cores(mu, rank):
     alphabet = range(1, rank)
     caps = [cap for size in range(rank // 2 + 1) for cap in combinations(alphabet, size)
@@ -127,21 +156,32 @@ def scan_cores(mu, rank):
     cores = set()
     for left, right in product(caps, repeat=2):
         bulk_length, remainder = divmod(length - len(left) - len(right), 2)
-        if remainder or bulk_length < 0:
+        if remainder:
             continue
-        for bulk in product(alphabet, repeat=bulk_length):
-            word = left + bulk + right + bulk[::-1]
-            if all(word.count(letter) >= 2 for letter in alphabet):
+        # A repeated generator appears in the bulk unless both caps already contain it.
+        required = tuple(int(letter not in left or letter not in right) for letter in alphabet)
+        spare = bulk_length - sum(required)
+        if spare < 0:
+            continue
+        for extra in weak_compositions(spare, rank - 1):
+            counts = [minimum + count for minimum, count in zip(required, extra)]
+            for bulk in words_with_counts(counts):
+                word = left + bulk + right + bulk[::-1]
                 cores.add(cyclic_word(word))
     return sorted(cores)
 
 
 def canonical_braids(mu):
-    yield ('A', 2, (1,) * (mu + 1))
-    if mu >= 4:
-        yield ('D', 3, (1, 2) * 3 + (1,) * (mu - 4))
+    if mu <= 6:
+        yield ('A', 2, (1,) * (mu + 1))
+        if mu >= 4:
+            yield ('D', 3, (1, 2) * 3 + (1,) * (mu - 4))
     if mu == 6:
         yield ('E', 3, (1, 2) * 4)
+    if mu == 7:
+        yield ('E', 3, (1, 2, 1) * 3)
+    if mu == 8:
+        yield ('E', 3, (1, 2) * 5)
 
 
 def read_paths():
@@ -176,15 +216,24 @@ def verify_path(path, target_rank, target_class):
 def verify():
     paths = read_paths()
     print('mu | minimal cores | explicit reductions | Coxeter squares')
-    for mu in range(1, 7):
+    for mu in range(1, 9):
         targets = list(canonical_braids(mu))
         by_filter = {link_filter(rank, word): (family, rank, cyclic_class(word))
                      for family, rank, word in targets}
         assert len(by_filter) == len(targets)
+        first_tests = {key[:2] for key in by_filter}
+        target_components = {count for count, _ in first_tests}
         minimal = reduced = squares = 0
         for rank in range(2, mu + 2):
             for word in scan_cores(mu, rank):
-                target = by_filter.get(link_filter(rank, word))
+                count = components(rank, word)
+                if count not in target_components:
+                    continue
+                at_two = alexander_value(rank, word, 2)
+                if (count, at_two) not in first_tests:
+                    continue
+                at_three = alexander_value(rank, word, 3)
+                target = by_filter.get((count, at_two, at_three))
                 if target is None:
                     continue
                 family, target_rank, target_class = target

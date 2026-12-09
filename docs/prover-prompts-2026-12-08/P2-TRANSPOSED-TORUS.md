@@ -395,3 +395,29 @@ positivity makes each pair of strands cross exactly 2·lk = 2 times. Casson's cr
 (positive monoid embeds in B_r) equal positive words are related by positive Artin moves, so all minimal scans are
 positive-isotopic. Coordinator: reasoning checked (purity, crossing count = length r(r−1) = |Δ²|, Garside step); Casson's
 criterion cited, not re-checked. Settles 13.2 for minimal scans of ordinary multiple points [paper, read].
+
+---
+# Follow-up 29: D_μ for all scans; E₇, E₈ certificates ⇒ every simple singularity (astraprover; coordinator-checked)
+**D_μ (all μ ≥ 4, any strand count).** Brick roots of the D_μ lattice are ±e_i±e_j; their support multigraph on μ
+coordinates is connected (D_μ indecomposable), has μ edges, hence exactly one cycle and at most one parallel pair
+(orthogonal twins). Hence every induced claw in the brick graph has the parallel pair among its leaves, and there is
+no induced 4-leaf star (at every cut). With levels c < a < b (b top) and a word minimizing (#b, #a) in its positive
+cyclic class: #b = 1 ⇒ top deletion; ≤ 1 repeated level ⇒ braid index ≤ 2, impossible; c non-repeated ⇒ 3-strand D_μ
+core + literal full-twist cut (FU23) + bottom-stack theorem. Otherwise contradiction: a-runs in the (a,b) projection have
+length ≥ 2 (else b a b → a b a); exactly two runs of each (one run disconnects; ≥ 3 runs gives a claw at A₁ with leaves
+L, Q, B₁ no two of which are twins); claw at an outer gap G with leaves L, R, T forces a length-2 a-run; c-occupied inner
+gaps have ≥ 2 c's (else a c a → c a c); ≥ 2 occupied gaps (else c|a disconnect); consecutive groups of size ≥ 2 give a
+c-claw needing a second parallel pair ⇒ some outer gap G has exactly one c; then both b-runs are singleton, some
+length-2 a-run has a clean inner gap, the opposite outer gap H has no c (else 4-leaf star at H), and with
+K = b a² b (aK = Ka by two Artin relations) the projection exposes a c K a ⇒ a c a K → c a c K lowers #a. Contradiction.
+**E₇, E₈.** Certificates added to `fpst-conj2/scripts/small_mu_paths.txt`; verifier extended (enumeration equivalent to
+"every letter ≥ 2"; μ ≥ 7 rows check only E-type targets, other links are covered by the A/D theorems).
+**Coordinator check.** Read the D_μ argument case by case (lattice facts: no loops, connectivity, twins share all outside
+neighbours, claw pigeonhole, 4-star exclusion; interleaving bookkeeping for each claw; the three rewrites b a b → a b a,
+a c a → c a c, a b a a b = b a b a b = b a a b a; sliding only a, b past letters below c): correct, modulo Baader's brick
+rules, FU23 (3-strand literal cut) and the bottom-stack theorem (both recorded earlier). Re-ran `verify_small_mu.py`:
+passes; rows μ = 1..6 unchanged, μ = 7: 6 minimal / 134 reductions (E₇), μ = 8: 10 / 147 (E₈).
+**Consequence.** With FU27 (A_μ), the μ ≤ 6 certificate (E₆) and this: **FPST Conj 13.2 holds for scans of every simple
+(ADE) singularity, at any strand count, minimal or not** [paper + num, coordinator-read]. Open: non-simple singularities
+(beyond the earlier partial cases: transverse holomorphic, minimal knot scans, all-real-smooth branches, ordinary
+multiple points, ≤ 3 strands).

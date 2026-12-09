@@ -1,6 +1,6 @@
-# Positive isotopy through Milnor number six
+# Positive isotopy through Milnor number six and for the exceptional simple singularities
 
-Any two link-equivalent scannable algebraic divides of Milnor number at most six have positive-isotopic scan braids, with the positive Markov moves at the top. This proof uses the endpoint-fold reduction for a core with a full twist at a cyclic cut, together with a checked finite set of explicit Artin and Markov move sequences.
+Any two link-equivalent scannable algebraic divides of Milnor number at most six have positive-isotopic scan braids, with the positive Markov moves at the top. The same holds for scans of type \(E_7\) and \(E_8\), with arbitrary strand counts. The proof uses the endpoint-fold reduction for a core with a full twist at a cyclic cut and a finite set of verified Artin and Markov move sequences.
 
 ## The bound on the core
 
