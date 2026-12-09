@@ -78,7 +78,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 ## PAUSED (user, 2026-12-09) — no agents running; resume from these journals/HANDOFFs
 | agent (last ID) | dir | state at pause | journal |
 |---|---|---|---|
-| SKEW3 → astra-formalizer (#formalize, 2026-12-09) | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
+| SKEW3 → astra-formalizer (#formalize) — **DONE 2026-12-09: `Skew.speyerThomasS` (M1 complete)** | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
 | SKEWAFF (a4b78bfb428b7d600) | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
 | SKEWSEL (ac7ff45b2843e61ee) | `SkewSel/` | M2 + SELECT/chambers just started (docs only) | agents/SKEWSEL.md |
 | SURF5 (a9e2eb0e46e40f8ad) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |

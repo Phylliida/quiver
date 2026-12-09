@@ -8,6 +8,15 @@ Phase 1: BLUEPRINT.md (classify G/S/N/L every ingredient; routes for N/L; sizes)
 Phase 2: formalize (copies with suffix S), status after milestones.
 
 ## HANDOFF
+- M1 is complete. Import `QuiverMutation.Skew.ST.MainS` for `QuiverMutation.Skew.speyerThomasS`, which
+  proves `∀ {n : ℕ} (d : Fin n → ℤ) (B : Mat n), IsSymz d B → UpperLabelled B → SpeyerThomasS d B`.
+- `Skew/ST/DescentP4S.lean` (230 lines) proves the normalized-height descent and `ncConnectedS`.
+  `Skew/ST/MainS.lean` (21 lines) combines the two directions. The forward theorem
+  `speyerThomasS_onlyIf` is available from `QuiverMutation.Skew.ST.OnlyIfS`.
+- `lake build QuiverMutation.Skew.CheckAxioms` succeeds under Lean 4.30.0-rc2. The new checks report
+  `[propext, Classical.choice, Quot.sound]` for the root estimate, descent, connectivity, and main theorem.
+
+### Earlier handoffs
 - (SKEW2, 2026-12-08, late) Built (lake build QuiverMutation.Skew.CheckAxioms OK, 28 thms standard axioms):
   Skew/ST/{RepS,RepS2,RepS3,SubRepS,LESS,Ext1S,PrelimS,MutationS,NoncrossingS,CanMutateS,OnlyIfS,ReflS,
   HurwitzBasicS,HurwitzWordsS,HurwitzS,BraidS,ReachS} (~8950 lines). Headlines: speyerThomasS_onlyIf
@@ -34,10 +43,11 @@ Phase 2: formalize (copies with suffix S), status after milestones.
   lake build. Tools: scripts/port.py, scripts/rmdecl.py, scripts/descent-experiments/*.py.
 
 ## Current state
-SKEW2 end of session: all of M1 except connectivity (NCConnectedS) built; see HANDOFF.
-Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
+Phase 1, M0, and M1 are complete. The journal's HANDOFF lists the finished M1 interface and build.
 
 ## Plan
+The coordinator queues subsequent milestones from the blueprint. The completed Phase 1 checklist follows.
+
 1. Locate headline `mutationAcyclic_in_P_N6X` and walk its import chain (E2E/, DecideFinal.lean).
 2. For each ingredient file group, check dependence on IsSkew (where used substantively).
 3. Check SignCohSym.rootSC_of_isSymz.
@@ -192,3 +202,25 @@ Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
   : (x,y)/d(x) * ht x < 2 ht y. Lessons: use _root_.zpow_add_one/zpow_sub_one/mul_inv_rev (Matrix clash);
   state height sequences via `obtain ⟨U, hU⟩ : ∃ U, ∀ j, U j = ...` (generalize on lambdas fails).
   NEXT: DescentP4S.lean (descent index by ht^2/hom(X,X), Lemma 2', Lemma 5', size, ncConnectedS).
+
+## SKEW4 (astra-formalizer)
+- Verified the P4 plan against the existing pass-set and noncrossing APIs. Define the minimizer by integer
+  cross-products with the endomorphism dimensions as denominators. Rational scores give an exact finite argmin.
+- Lemma 2′ plan. The universal map in the forbidden direction forces the same-sign Ext group to vanish by
+  right exactness. The other direction gives `m * ht(partner) < ht(minimizer)`, with strictness from linear
+  independence of the classes. Use the two multiplicity formulas for `homDimS` to contradict the argmin.
+- Next, identify the endomorphism dimensions with the unsigned root lengths and apply `ChainS.root_estimate`
+  to the changed term. Sign coherence equates its coordinatewise absolute sum with `|ht|`. Sum the strict
+  inequalities on the nonempty pass set, then apply `ncConnected_of_measure`.
+- Lean elaborated the argmin and universal-map branches. The arithmetic helper needed explicit multiplicity
+  arguments for `omega`. For the size estimate, use `p = (x,y)/d(x)` with `x` the minimizer's unsigned class.
+  The passer's new class is `p • x - y` or its negative. Apply `root_estimate` and positivity of the integral
+  coroot coefficient to get `0 < p * ht(x) < 2 * ht(y)`, then convert the height bound to the size bound.
+- The termwise size proof, finite sum, and connectivity call are in `DescentP4S.lean`. Assemble both
+  directions in `MainS.lean` from `exists_realizing`, `ncConnectedS`, `reachable_of_conditions`, and
+  `speyerThomasS_onlyIf`, then run `lake build QuiverMutation.Skew.CheckAxioms`.
+- Build verified. `IsDescentIndexS` compares integer cross-products of heights and endomorphism dimensions.
+  `exists_isDescentIndexS` proves existence by minimizing the corresponding rational score on the finite
+  Hom-pair set. `s_ne_of_mem_passSet_p4` uses the universal maps and independence, and
+  `sum_natAbs_cls_ncMut_lt` applies the root estimate using `d(x) = dim End(X)`.
+  `size_ncMut_lt`, `ncMut_descent`, `ncConnectedS`, and `speyerThomasS` all pass the axiom check.

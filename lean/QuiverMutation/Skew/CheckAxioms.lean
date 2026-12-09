@@ -2,7 +2,7 @@ import QuiverMutation.Skew.UnfoldS
 import QuiverMutation.Skew.CompanionS
 import QuiverMutation.Skew.STStmtS
 import QuiverMutation.Skew.ST.ReachS
-import QuiverMutation.Skew.ST.DescentS
+import QuiverMutation.Skew.ST.MainS
 
 /-! Axiom check for the SKEW headline theorems (scratch). -/
 
@@ -37,3 +37,11 @@ import QuiverMutation.Skew.ST.DescentS
 #print axioms QuiverMutation.Skew.exists_simple_of_gramS
 #print axioms QuiverMutation.Skew.IsNoncrossingS.isSignedSimple_of_no_homPair
 #print axioms QuiverMutation.Skew.IsNoncrossingS.s_ne_of_mem_passSet
+#print axioms QuiverMutation.Skew.ChainS.no_nonnegOrbit
+#print axioms QuiverMutation.Skew.ChainS.root_estimate
+#print axioms QuiverMutation.Skew.IsNoncrossingS.s_ne_of_mem_passSet_p4
+#print axioms QuiverMutation.Skew.IsNoncrossingS.sum_natAbs_cls_ncMut_lt
+#print axioms QuiverMutation.Skew.IsNoncrossingS.size_ncMut_lt
+#print axioms QuiverMutation.Skew.ncMut_descent
+#print axioms QuiverMutation.Skew.ncConnectedS
+#print axioms QuiverMutation.Skew.speyerThomasS

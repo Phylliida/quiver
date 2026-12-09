@@ -315,3 +315,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:07 SKEW3: ChainS root_estimate + no_nonnegOrbit (P4 step 3) built, std axioms, statement read (distinct suffices: real roots primitive). Snapshot.
 - 2026-12-09 00:11 PAUSE (user): no agents running (5 stopped at session end); WIP snapshot 942aefbd; QUEUE PAUSED table with resume points. astraprover continues: P5 SOLVED (torsion-free, read: correct) -> P5-RESPONSE.md, wiki updated, RESTO2 queued.
 - 2026-12-09 00:13 User: NO agents, NO formalization in this chat; formalization goes to the agent in #formalize (separate usage); astraprover fine. astraprover takes P5 Lean port (Restoring/). Shorter P5 proof recorded (read: correct).
+- 2026-12-09 00:23 astra-formalizer (#formalize): speyerThomasS built (MainS, DescentP4S). Reviewing.
+- 2026-12-09 00:23 speyerThomasS VERIFIED (56 std lines incl. SkewP; grep hit = 'admits' in a docstring; statement = full iff, only IsSymz+UpperLabelled). Commit. Next #formalize task: M2 certificates (SkewSel/).
