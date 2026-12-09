@@ -222,3 +222,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 16:36 Search: FPST Conj 14.10 (malleable) and 13.2 (positive isotopy) still open; existence of real morsifications proved (arXiv 2608.07212, 2026); Casals 2608.12484 one direction malleable irreducible. FPTOP row updated; FPDEC queued.
 - 2026-12-08 16:38 Heavy build OK (QuiverMutationHeavy.CheckAxioms: fn_prop_16_12_E6/7/8_11 std axioms). Committing BUILDSPLIT.
 - 2026-12-08 16:40 SMALL1 LOWB done: uk_beacon_exact (U_k forced, exactly k/2+1 moves under any rule at the beacon), kronecker_lower_bound (≥ M/2), kd3_descent_length (kernel descent N steps, max entry 8N−4). Snapshot commit.
+- 2026-12-08 16:40 SMALL1 DONE (all items committed; escC scripts rescued to docs/formalization-survey/small1/scripts/). Launching FPDEC.
