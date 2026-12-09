@@ -24,7 +24,17 @@ Send one-line status to main after each.
 - QP3 DONE (2026-12-08): Prop415Counter.lean BUILT: `dwz_prop_4_15_if_false` (any field k; (4.1),(4.2), max
   collection, D = 1, splitting exists, no reduced part 2-acyclic). CheckAxioms OK (5 thms).
   NOT done: corrected D-form of Prop 4.15 (consistent orientation), Prop 4.15 part 2 (regular map H).
-- Next: item 3 BN72.
+- Item 3 BN72 in progress. BN Conj 7.2 (BN paper docs/papers/burcroff-neville-2605.12865, line 2051): connected
+  quiver with ≥1 frozen vertex, reduced weakly balanced monotone M (monotone = labelled distance to Q, full quiver
+  incl. frozen arrows, strictly increases) ⇒ ∃T ∀j>T sign-coherent (red/green: all frozen arrows toward/away).
+  PLAN (a): refute via ESC escB (16 mutable + rows a,−a): mutable-part monotone (SignCoherence.monotone) ⇒ framed
+  monotone; not_signCoherent at t=4m; need connectivity proof of escB.
+  DONE (a): BN72/Conj72.lean `not_BNConj72`, `not_BNConj72Weak` (axioms OK).
+  (b) numerics (/tmp/small1/escC*.py): principal C along (1..16)^∞: no zero entry from t=23 on, min|entry|
+  nondecreasing from then (checked to t=200), log(min) grows ~quadratically (t=24: 1092, t=48: 3e21, t=80: 8e61);
+  EVERY mutation is green (column k ≥ 0 when mutating k), so C^(t) = Π E_s (linear). Sign pattern at block
+  boundaries: last-mutated block's columns ≤ 0, others ≥ 0. A proof needs a quantitative closed form; NOT done. C4 principal-framing example NOT formalized
+  (framed monotonicity is [paper]). (b) explore ESC principal C-matrix numerically first.
 - (old) PLAN QP3/Prop415Counter.lean: concrete QP (Fin 2, arrows a1 a2 : 0→1, b1 b2 : 1→0, S = (a1+a2)(b1+b2)),
   IsMaxCollection + Dmat definitions, D(mixed collection) = 1, trivSpan block dims = 1 via cder_arr_mul_arr,
   so no splitting has 2-acyclic reduced part. Skip corrected D-form (heavy: minors, block det, collection combinatorics)
