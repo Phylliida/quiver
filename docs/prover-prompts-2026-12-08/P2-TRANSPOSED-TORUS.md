@@ -350,3 +350,10 @@ two fixed-rank positive cyclic classes occur for A_5, D_5, A_6, D_6 at n = 4 and
 rank changes); classes marked "capped" (A_6 n = 6, 7; D_6 n = 6) hit the 2·10⁵-state BFS cap, so their class count is not
 certified. astraprover reports every surviving core through rank 6 has an admissible path with no rank increase, and the
 rank-7 A₆ cores are Coxeter squares (transposed-torus reduction avoiding 121→212).
+
+---
+# Follow-up 25 (astraprover): uniform positive flype via one temporary top strand
+X·b^p·Y·b → X·b·Y·b^p (b = σ_{n−1}, X, Y positive words on generators ≤ n−2, p ≥ 2) by +c, Artin, cyclic shift, Artin, −c
+(c = σ_n); lifts through a bottom marker when b is above the lowest two levels. **Coordinator check:** BFS with X, Y as
+opaque letters (commuting only with c), one temporary top strand allowed, reaches the cyclic class of X·b·Y·b^p from
+X·b^p·Y·b for p = 2..5.
