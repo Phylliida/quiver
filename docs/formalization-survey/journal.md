@@ -288,3 +288,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:38 RESTO LAUNCHED = a9104abe60a341696. Running: SKEWUG, SURF4, SKEW2, SKEWP, RESTO.
 - 2026-12-08 22:46 SKEW2: speyerThomasS_onlyIf (species ST forward direction), cvec_signCoherentS. Snapshot.
 - 2026-12-08 22:46 SKEWP: thmPS_st etc. staged on STAllS (∀ symmetrizable upper-labelled B, SpeyerThomasS) — NOT done until SKEW2 lands speyerThomasS; igusaSchiffler_nondegS unconditional. Snapshot (staging only).
+- 2026-12-08 22:51 SKEWUG: blueprint §4.5 root-test criterion FALSE (C4 counterexample, re-checked); replaced by descent criterion; play_lengthS, root_string_periodS, shearS. 28 std lines. Commit.

@@ -411,3 +411,10 @@ species port.
 7. `ReachS`, `BraidS`, `DescentS` ⇒ **`speyerThomasS`**.
 
 The estimate stays at 11–14k lines.
+
+## Erratum (coordinator, 2026-12-08, from SKEWUG)
+§4.5's terminal criterion "norm 2d_i + coroot integrality (+ residues) characterizes real roots" is **false already in
+finite type**: in C₄ (α₄ long), x = (1,2,3,2) = ε₁+ε₂+ε₃+ε₄ has norm 4 = 2d₄, is coroot-integral, has connected support and
+Cx ≥ 0, but is not a root (Lean `SkewUG.not_isRR_x`; coordinator re-checked in ε-coordinates). In A₂⁽²⁾ non-primitive
+vectors (α₁ + δ = 2(α₀+α₁)) also pass. Replacement (SKEWUG, Lean): descent criterion `isRR_iff_desc`, completeness of
+greedy descent `desc_step`, finite-type length `descent_lengthS`, affine jump `jump`/`le_of_jump`/`descent_length_box`.
