@@ -52,6 +52,23 @@ Phase 2: formalize parts 1-3.
   M3 DONE: Surfaces/MutFinite.lean: gmutate_Bmat_eq_flip (folded-arc trick), flipSeq (reset trick keeps α defeq),
   gmutateSeq_Bmat_eq_flipSeq (Prop 12.3 ⊆), mutationClass_finite (Cor 12.2), abs_gmutateSeq_Bmat_le_two. All axioms std.
   Next: M4 (Surfaces/Vertex.lean: vertices, punctures, boundary succ, invariance under flips) then M5.
+  M4 progress: Surfaces/Vertex.lean DONE (Iso, Vtx, numV, flip_flip_iso, numV_flip via flipLabel/flipVtxMap).
+  Surfaces/Boundary.lean DONE (rotE, Bd, eq_of_bdry_of_vtx, exists_bdry_of_bdry, bsucc, bsucc_eq_iff, Iso.bsucc,
+  flipVtxMap_injective, flip_vtx_eq_iff, bsucc_flip). SurfaceType.lean DONE (Bdry, bsuccB, Connected, bdryCount,
+  bcomp, numPunct, euler2 (=6χ), genus12 (=12g), SameType + bdryCount_eq/bcomp_eq/numPunct_eq/euler2_eq/genus12_eq;
+  Iso.arcMap, Iso.Bmat_arcMap). Axioms checked (CheckAxioms.lean). Tagged model (Def 9.2/Lemma 9.7) NOT done yet.
+  M5 stage A: Surfaces/Degree.lean DONE (vsize, vsize_flip formula, eq_of_vtx_of_isolated, ear_of_vsize_one,
+  exists_flip_lower_bdry = D2, bsucc_flipSeq, exists_ear). NEXT: Connected.flip (Degree.lean), bsucc injective
+  (backward chains BdB, Boundary.lean), then Surfaces/Ear.lean = E2:
+   T := {s, σs, σ²s} (ear: s, σ²s boundary, u=σs glued); G'' on {d // d ∉ T}, σ''=σ, α'' d = if α d ∈ T then d else α d.
+   class transfer via retraction r (T ↦ α u / σ(α u)), numV'' = numV−1, bsucc'' p = αu (bsucc p = a), bsucc'' αu =
+   bsucc s (unless bsucc s = a: then αu), connectivity via r(T)=αu; flips lift (ports are boundary in G'' so never
+   flipped); normalize flip sequences to all-flippable; iso extension (T1→T2 explicit).
+  First complete target: Conn for genus 0, b = 1, p ≤ 1 (types A, D) with E2 + base F = 1.
+  Staged plan: A polygons/E2, B +E1 punctures (needs location independence), C +E3, D +E4 (cut, same dart set).
+  M4 design: vertex relation = EqvGen of (α d ≠ d ∧ d' = σ(α d)); V = #classes; p := V − c (c = #boundary darts).
+  V(flip) ≥ V via labeling L' (L'(e1)=q y2, L'(e2)=q y1, else q) valid for G'; ≤ via flip∘flip ≅ G (iso = swap e1 e2).
+  Iso structure (ψ : D1 ≃ D2, commutes σ, α). Genus: 2g := 2 − χ − b, χ = V − (n + c) + F.
 - Build: cd lean && lake build QuiverMutation.Surfaces.<File>; toolchain PATH in COMMON.md.
 - Next steps: M1 Gluing.lean (structure, Arc, arcOf, SF, piD/piA, χ, Bmat, skew, |b|≤2) → M2 Flip.lean/FlipLocal.lean → M3.
 - M1 done. FlipLocal.lean: model positions 0..5 = e1,x1,y1,e2,x2,y2; Pat (6 bools); local_identity, side_kinds, outer_kinds
@@ -62,3 +79,44 @@ Phase 2: formalize parts 1-3.
 - 2026-12-08: flipCore_Bmat proved (Flip.lean ~560 lines). CheckAxioms.lean scratch file in Surfaces/.
 - M3 done. Gotcha: rewriting a Gluing equation inside `Bmat` fails (motive: Arc depends on α); use Bmat_mk_congr
   (σ-equality with syntactically equal α) instead. flip defined with α := G.α literally; flipCore := G.flip e (abbrev).
+
+### M5 detailed plan (written 2026-12-08, keep updated)
+Statement: D1 D2 : Type; G1 G2 connected; T : SameType G1 G2 (card D eq, numV eq, bdry equiv commuting with bsucc)
+ ⇒ ∃ es1 es2 (ψ : Iso (G1.flipSeq es1) (G2.flipSeq es2)), ψ = T.bdry on boundary darts. Induction on #arcs.
+Vertex class size: size_G(v) = #{d | ⟦d⟧ = v}. After flip at e (e1=e,e2=αe,y1=σ²e,y2=σ²(αe)):
+ size'(v') = size(v) − [⟦e1⟧=v] − [⟦e2⟧=v] + [⟦y2⟧=v] + [⟦y1⟧=v]  (via flipLabel bijection).
+D2 (ear): boundary vertex Q = end of b_in, Q's component has ≥2 segments, size(Q) ≥ 2 ⇒ flip a := σ²(s) where
+ s = bsucc b_in decreases size(Q) unless B=Q∧Y≠Q, then flip y2 (loop at Q) decreases. size 1 ⟺ σ b_in boundary (ear).
+D1 (puncture P, size≥2, numV≥2, connected): by contradiction: if no decreasing flip, every triangle at P has all
+ corners P (cases: d folded ⇒ flip loop σ²d decreases; d flippable: X≠P ⇒ (Z=P ⇒ flip σ²d) else B=P ⇒ flip x2;
+ X=P ⇒ B=Z=P); closure under σ, α + connectivity ⇒ numV = 1.
+D3 (1-segment boundary s at Q, size ≥ 4, numV≥2): reduce to size 3 = holed monogon (T1=(s,u1,u2), T2=(αu1,αu2,r)).
+Engines: E2 ear removal (no location independence); E1 puncture (insert once-punctured digon at an ARC dart w;
+ location independence via moves w↔αw and between arc sides of a triangle; region flips); E3 holed monogon (same);
+ E4 one-vertex (numV=1, genus≥1): cut along non-bridge loop (exists since #arcs ≥ #triangles), cut pattern forced
+ (closed: two 1-segment comps; one-holed: β with one copy, other copy alone), IH, reglue.
+Base: ≤ 2 triangles. Order: c_i≥2 somewhere → E2; else p≥1 ∧ numV≥2 → E1; else b≥2 → E3; else numV=1 → E4.
+- Ear.lean so far: flipSeq_append_list, flipSeq_cons (rfl), CStep, Connected.flip/flipSeq, rotB/BdB, bsucc_injective,
+  IsEar G s T (T explicit Finset to keep subtype types fixed), earRemove, retr, vtx_remove_iff (class transfer).
+  Next in Ear.lean: numV_remove (+1), Connected remove (retraction T ↦ αu), bsucc_remove_iff, flip commutation
+  (Gluing.ext; G''.flipσ vals), liftSeq (forward recursion: flippable ↦ e.1 else s), iso extension (sumCompl + tmap),
+  then E2 step theorem with FlipIso/Conn(n) predicate (induction on card D).
+- Ear.lean DONE (builds, no sorry): + numV_remove, connected_remove, bsucc_remove_iff, Gluing.ext', flippable_of_remove,
+  flip_isEar, flip_remove, liftSeq, earRemove_congr, lift_flipSeq, tmap, isoExtend (+ apply lemmas).
+  NEXT: Surfaces/Conn.lean: FlipIso, ConnUpTo n (∀ D1 D2 : Type ...), SameType.flipSeq, numV_flipSeq,
+  card ≤ 3 if triangle all-boundary & connected, bsucc'' formula, transport φ'' (α u1 ↦ α u2, else φ), ear_step.
+- 2026-12-08: EarStep.lean DONE (builds): numV_flipSeq, bsuccB_flipSeq, card_le_three_of_bdry_triangle, card_earT,
+  IsEar.bsucc_σσ/bsucc_mem_iff/bsucc_remove_val (explicit bsucc of ear removal), FlipIso, ConnUpTo n,
+  SameType.flipSeq, Iso.ofEq, FlipIso.of_flipSeq, earRemove_α_bdry, trB/trBEquiv/trB_bsucc (boundary correspondence
+  transport), IsEar.σ_eq, card_compl_finset, **ear_step** (IH : ConnUpTo n → E2 step).
+  Remaining for M5: base cases (card = 3), E4 (one-vertex cut, same darts), D1+E1 (punctures, location indep.),
+  D3+E3 (1-point boundary), final strong induction `flip_connected`.
+- PLAN UPDATE (after ear_step): induction measure must be card D + gluedCount (E4 cut keeps card, drops 2 glued).
+  Change ConnUpTo to `card D1 + G1.gluedCount ≤ n`; adapt ear_step (gluedCount earRemove = gluedCount − 2).
+  Milestone B = E2 + E1 + bases (card ≤ 6: triangle, once-punct. monogon, annulus A(1,1), thrice-punct. sphere)
+  ⇒ all genus-0 surfaces with b ≤ 2 (incl. once-punctured annulus for FN 16.10). Then E4 (+ once-punct. torus base
+  or via cut), then E3.
+  E1 design (insertion): insP(G'', w) on D'' ⊕ Fin 6: Δ0=(0,1,2) sf (1↔2, 0↔4), Δ=(3,4,5), 3↔inl w, 5↔inl(αw).
+   LI(b): flip arc (inl w~3) in insP(G'',w) ≅ insP(G'', α(σ²w)) via iso inl w↦5, inl(σ²w)↦3, 3↦inl(σ²w),
+   5↦inl w, rest id (needs w, σ²w arcs). LI(a): flips at 4 then 1 give insP(G'',αw) via iso 5↦3,3↦5,1↦4,2↦0,
+   0↦1,4↦2. (Computed by hand 2026-12-08; verify in Lean.)
