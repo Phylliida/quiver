@@ -317,3 +317,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:13 User: NO agents, NO formalization in this chat; formalization goes to the agent in #formalize (separate usage); astraprover fine. astraprover takes P5 Lean port (Restoring/). Shorter P5 proof recorded (read: correct).
 - 2026-12-09 00:23 astra-formalizer (#formalize): speyerThomasS built (MainS, DescentP4S). Reviewing.
 - 2026-12-09 00:23 speyerThomasS VERIFIED (56 std lines incl. SkewP; grep hit = 'admits' in a docstring; statement = full iff, only IsSymz+UpperLabelled). Commit. Next #formalize task: M2 certificates (SkewSel/).
+- 2026-12-09 00:24 #formalize task 2 posted: M2 CertificateS.Valid.mutationAcyclic in SkewSel/.
