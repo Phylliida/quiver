@@ -1,0 +1,24 @@
+scan word 2·133212·3·212331 = 21332123212331  (stated 21332123212331): True
+closure components: 2 (expected 2);  mu = len - n + 1 = 11 (expected 11)
+cut | pairs (1-based) crossing once | divisible by Δ4² | left-divisible by Δ4
+  1 | 34           | False | True
+  2 | 24           | False | True
+  3 | 12,14        | False | True
+  4 | 12           | False | True
+  5 | 12           | False | True
+  6 | 13           | False | True
+  7 | 23           | False | True
+  8 | 23           | False | False
+  9 | 24           | False | False
+ 10 | 34           | False | True
+ 11 | 34           | False | True
+ 12 | 24           | False | True
+ 13 | 23           | False | True
+ 14 | 24,34        | False | True
+32123312133212 ≡ 32123321233212: True
+21233121332123 ≡ 21233212332123: True
+chain braid classes equal at steps 1-5: [True, True, True, True, True] ; step 6 (reflection) up to reversal: True
+morsification t=0.03: 11 real critical points (6 saddles, 5 extrema); max |F| at saddles = 2.12e-15
+reference scan word: 21321323231231
+linear word ≡ Δ4²·21 (Artin, no rotation): True  class size 7237
+(21)^4·321·123 ≡ Δ4²·21: True

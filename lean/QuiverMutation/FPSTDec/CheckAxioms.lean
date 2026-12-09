@@ -3,6 +3,7 @@ import QuiverMutation.FPSTDec.Order
 import QuiverMutation.FPSTDec.GridSym
 import QuiverMutation.FPSTDec.Batch
 import QuiverMutation.FPSTDec.LissGrid
+import QuiverMutation.FPSTDec.GridOrder
 
 #print axioms QuiverMutation.FPSTDec.lemmaB
 #print axioms QuiverMutation.FPSTDec.isBrieskorn_kronE
@@ -18,3 +19,6 @@ import QuiverMutation.FPSTDec.LissGrid
 #print axioms QuiverMutation.FPSTDec.bat_Ri
 #print axioms QuiverMutation.FPSTDec.tropSeq_batch
 #print axioms QuiverMutation.FPSTDec.gridEquiv
+#print axioms QuiverMutation.FPSTDec.trop_stage
+#print axioms QuiverMutation.FPSTDec.mut_stage
+#print axioms QuiverMutation.FPSTDec.hasOrd_grid

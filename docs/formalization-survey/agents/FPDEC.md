@@ -58,6 +58,34 @@ compile but liss det (E = kronE) not yet assembled.
 OPEN GOAL (correct statement): for a,b,a',b' ≥ 1, D ∈ QHDivide a b, D' ∈ QHDivide a' b':
   QEquiv D.quiver D'.quiver ↔ ({a,b} = {a',b'} ∨ (a-1)(b-1) = 0 ∧ (a'-1)(b'-1) = 0).
 
+## FPDEC2 (successor, started 2026-12-08)
+HANDOFF: see "FPDEC2 plan" below; files written by FPDEC2 are listed under "FPDEC2 files".
+### FPDEC2 plan (decided after reading P1-PROOF)
+(1) GridQuiver.lean: crd : Fin (p*q) -> box (finProdFinEquiv, +1), ofBox, toG/ofG, gB c u v (parity-c vertices
+    horizontal sources), gridBs c, cls c (filter finRange by parity), mutateSeq_filter/tropSeq_filter (batch formulas
+    for a non-adjacent predicate), stage lemmas tropSeq (gridBs c) (cls c) = ofG o bat c true o toG,
+    mutateSeq (cls c) (gridBs c) = gridBs (c+1), relabel piRi (gridBs c) = gridBs (c+p+1) (and Rj).
+(2) GridOrder.lean: run c0 hs G m (general batch runs; fwd = run c0 true, bwd = run 1 false), run_add, run_neg,
+    run_Ri/run_Rj (shift), run_mod2, run_undo (bat c false o bat c true = id), M_{0,n} = G o Rj o Ri on P,
+    iterate formula fG^[k] G = run 0 true G (k a) o Ri^[k], negative coordinate for 0<r<n, cond k criterion,
+    number theory => HasOrd B0 (ord a b), ord a b = b+2 (a=2), a+2 (b=2), 2(a+b)/g else.
+(3) Rank: nullity of the wave operator = g-1 via d'Alembert: u(i,j) = F(i+j) - F(i-j), F even, 2g-periodic,
+    F(0)=F(1)=0 (injections both ways with Fin (g-1) -> Q).
+(4) Fence: positions of (P0P1)^a: pos(k,l) = k(b-1) + [l odd]E + (l-1)/2, E = (b-1)/2; faces (k,l), k in [1,a-1].
+    Rule quiver RQ(s) with horizontal orientation s; source flips only: for m = M downto 1, flip 1,2,..,2m
+    (each is a source flip when the prefix is all +) takes forward -> bipartite; then parity mutation -> B0.
+(5) QEquiv bridge (QEquiv on Fin n, Fin n' => n = n' and MutEquiv), recovery arithmetic, iff + decider.
+
+### FPDEC2 files (lake build OK, std axioms)
+- GridQuiver.lean (~370 l): mutateSeq_batch, flt/sum_flt, crd/ofBox/toG/ofG/sum_crd_ite, HN/VN/gB/gridBs/Par/cls,
+  **trop_stage**, **mut_stage**, gB_Ri, RiP, **relabel_Ri**.
+- GridOrder.lean (~540 l): run (general batch runs), run_add/neg/congr/undo/tr, run_fwd_end/run_bwd_end (any c0),
+  run_Ri/Rj/Ri_iter, **run_n** (M_{0,n} = R on P), run_ln, **run_neg_coord**, Tm/boxmap, stages, floop
+  (= R_i M_{0,a}), floop_pathMap, floop_neg, **sigP_one_iff** (f^k = id on P <-> condAB), condAB_iff
+  (<-> ordAB | k), **hasOrd_grid : HasOrd (gridBs p q 0) (ordAB (p+1) (q+1))** (1<=p,q, 2<=pq).
+  ordAB a b = b+2 (a=2), a+2 (b=2), 2*((a+b)/gcd a b) else.
+STEP (2) DONE 2026-12-08. NEXT: (4) fence -> grid, then (3) rank, (5) assembly.
+
 ## Plan (graded, PARKED)
 COORDINATOR DECISION (2026-12-08): do NOT pursue (1) (sent to external prover). Do:
 (2) det E_{d_D}(t) = (t^L-1)^d(t-1)/((t^a-1)(t^b-1)) for all Lissajous and wiring divides;

@@ -261,3 +261,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 20:31 COQ4 committed 0822982c. SMALL2 LAUNCHED = adf6ce74d401b9c40 (FIN then SPEC). astraprover: stack theorem + 4-strand circular example (positive conjugacy vs cut); check p2_stack_check.py running. Running: SURF2, POS2, FPDEC2, TRANSLISS, SMALL2.
 - 2026-12-08 20:31 stack theorem + circular example: checks all pass; recorded.
 - 2026-12-08 20:35 SURF2 DONE (Parts 1-3): flip_connected all surfaces, prop_4_10, prop_12_3, TagTri.tflip_B (FST L9.7), TagTri.prop_7_10 (+closed one-puncture case), fn_prop_16_10 in general. Part 4 (FeST) plan only. Reviewing.
+- 2026-12-08 20:36 SURF2 committed d1f81ab5. SURF3 LAUNCHED = a44d2e1c1986e16c0 (FeST/). Running: POS2, FPDEC2, TRANSLISS, SMALL2, SURF3.
+- 2026-12-08 20:41 astraprover cusp+line counterexample (literal cut) checked; ref scan ≡ Δ4²·21 checked. FPDEC2 step (2) done: hasOrd_grid (order formula in Lean). Snapshot commit.

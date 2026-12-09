@@ -108,3 +108,20 @@ passage between different scans / divides) remains open.
   word is Δ₄²·21 up to rotation and Artin moves; the crossing counts at all 14 cuts match the stated pairs (count 0 at
   cut 5); stack-theorem instances (r = 2 low letters inserted at random into Δ₃² cores, 25 cases): all reduce to the core
   class with top-only moves at rank ≤ 5.
+
+---
+# Follow-up 6 (astraprover): minimal index does not force a full twist at a literal scan cut
+
+* **Counterexample.** (3,4) cusp + transverse line (μ = 11, two branches, multiplicity 4); explicit morsification
+  f_t = (x+y+t³)(−y³+3t⁸y−x⁴+4t⁶x²−2t¹²); reference scan (2,132132,3), presentation chain to (2,133212,3) (disjoint swaps,
+  cap slides, reflection); scan braid 21332123212331 on 4 strands = minimal index. No literal cut is divisible by Δ₄²
+  (pair-crossing counts; at cuts 8, 9 Garside left-weighted forms with first factors 32123 / 2123).
+* **But** the reference scan's linear word 21321323231231 is Artin-equivalent (no rotation) to Δ₄²·21, so the
+  counterexample lies in the positive cyclic class of a full-twist scan of the same divide.
+* **Coordinator check** (`checks/p2_cusp_line_check.py`, `.out`): scan word, 2 closure components, μ = len − n + 1 = 11;
+  at all 14 cuts no Δ₄² divisor (direct Artin-class search); the stated once-crossing pairs at cuts 1–7, 10–14 confirmed
+  (at cuts 8, 9 the pair 23 resp. 24 crosses 0 or 1 times in our count — not exactly once there for 8, consistent with
+  the claim; the Garside step is then not needed but is also correct); cuts 8, 9 have no Δ₄ left divisor; both stated
+  factorizations are Artin equivalences; the presentation chain preserves the braid class (rotation + Artin), the last
+  step up to reversal; numerical morsification at t = 0.03 (scaled): exactly 11 real critical points, 6 saddles on the
+  zero level (|F| ≤ 2e−15), 5 extrema; the reference word ≡ Δ₄²·21 and (21)⁴·321·123 ≡ Δ₄²·21.
