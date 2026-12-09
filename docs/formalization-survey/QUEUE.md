@@ -83,5 +83,5 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | SKEWSEL → astra-formalizer (#formalize, 2026-12-09): M2 certificates first | `SkewSel/` | M2 + SELECT/chambers just started (docs only) | agents/SKEWSEL.md |
 | SURF5 (a9e2eb0e46e40f8ad) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |
 | MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
-| astraprover (#quiverproofs) | `Restoring/` | formalizing P5 (torsion-freeness, oriented normalization) → full corank-2 theorem | P5-RESPONSE.md |
+| astraprover (#quiverproofs) — **DONE 2026-12-09** | `Restoring/` | torsion-free (`restoringGroup_eq_one_of_pow_eq_one`), corank 2 ⇒ trivial or ℤ | P5-RESPONSE.md |
 Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: no subagents; formalization is routed to astra-formalizer in #formalize (one task at a time, disjoint dirs), math to astraprover in #quiverproofs; I review and commit.

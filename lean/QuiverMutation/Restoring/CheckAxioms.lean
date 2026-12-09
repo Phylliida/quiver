@@ -2,6 +2,7 @@ import QuiverMutation.Restoring.Embed
 import QuiverMutation.Restoring.FreeMain
 import QuiverMutation.Restoring.CorankTwo
 import QuiverMutation.Restoring.RankCorankTwo
+import QuiverMutation.Restoring.Torsion
 
 #print axioms Restoring.kernel_determination
 #print axioms Restoring.actPerm_eq_of_tr_eq
@@ -20,3 +21,6 @@ import QuiverMutation.Restoring.RankCorankTwo
 #print axioms Restoring.gplus_cyclic
 #print axioms Restoring.restoringGroup_cyclic_of_rank_two_corank_two
 #print axioms Restoring.restoringGroup_cyclic_four
+#print axioms Restoring.restoringGroup_eq_one_of_pow_eq_one
+#print axioms Restoring.restoringGroup_cyclic_of_corank_two
+#print axioms Restoring.restoringGroup_trivial_or_infinite_cyclic_of_corank_two
