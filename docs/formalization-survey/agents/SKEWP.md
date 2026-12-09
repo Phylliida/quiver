@@ -8,12 +8,18 @@ M3 items for skew-symmetrizable B (symmetrizer d), in `lean/QuiverMutation/SkewP
 Status message to main after Theorem P and after UNIT. Rules: COMMON.md (no subagents, no git writes, zero axioms).
 
 ## HANDOFF / Current state
-2026-12-08: Theorem P DONE modulo staging `STAllS` (files IgusaS, SeedOrderS, SevenCoreS, SevenS; 1.66k lines,
-standard axioms, `CheckAxioms.lean`). Staged names: `igusaSchiffler_nondegS` (unconditional), `seedGramS_st`,
-`cvec_rootLen_st`, `cvec_generateS_st`, `seedOrderS_st`, `aTS_order`, `neville_fnS_st`, `thmPS_st`.
-NEXT: status msg to main; then UNIT branch (Unit*.lean), spectral, select.
-Discharge plan when SKEW2 lands `speyerThomasS` (watch `Skew/ST/`): `stAllS : STAllS` + `SkewP/Final.lean`
-wrappers `seedOrderS`, `neville_fnS`, `thmPS` (no `_st`).
+2026-12-08 (late): Theorem P and UNIT branch DONE modulo staging `STAllS` (Lean, standard axioms, CheckAxioms.lean).
+- Theorem P: IgusaS, SeedOrderS, SevenCoreS, SevenS (`seedOrderS_st`, `neville_fnS_st`, `thmPS_st`).
+- UNIT: UnitAdmS, UnitBlockS, UnitPivotS, UnitPivotGameS, UnitSourceS, UnitRestrictS, UnitCompSysS,
+  UnitAlgoRunS, UnitGlueS, UnitAlgoDefsS, UnitAlgoGameS, UnitAlgoSoundS, UnitAlgoCompleteS, UnitAlgoCostS, UnitS.
+  Unconditional: `decideUnitCS_sound`, `decideUnitCS_complete` (given CompSysS), `cost_decideUnitCS_le`
+  (≤ (n+s+3)^19), `rad_baseS`, `igusaSchiffler_nondegS`. Staged: `compSysS_of_st`, `decideUnitCS_true_st`,
+  `cGramS_admissible_st`, Theorem P items.
+- Status message after UNIT: sent? (see Log).
+NEXT: spectralDataS_nonempty (decide: Ringel port vs unfolding), then select_stageS. Check Skew/ST/ for
+`speyerThomasS` periodically; discharge with `stAllS` + Final.lean wrappers (names without `_st`).
+Port helper: docs/formalization-survey/skew-p/scripts/port_unit.py (library algorithm file -> SkewP, namespace
+QuiverMutation.SkewP.UnitAlgoS which opens QuiverMutation.UnitAlgo inside; own names shadow).
 
 ## Plan
 Staging: `SkewP/IgusaS.lean` defines `STAllS : Prop := ∀ m d B, IsSymz d B → UpperLabelled B → SpeyerThomasS d B`
@@ -39,3 +45,9 @@ Then UNIT (Unit*.lean, ~3.4k), spectral (unfolding vs Ringel port: decide), sele
   section copied by substitution ((seedOf Q0 ks).B -> BT d Q0 ks, aT Q0 -> aTS d Q0, hskew hup -> hST h hup) + patches
   (reduce_core 1st conjunct now `0 < BT'`; mutate uses -> BT_mutate_row/col, BT_mutate_srcpair).
 - SevenCoreS + SevenS built; neville_fnS_st, thmPS_st axioms clean.
+- UnitAdmS.lean built: cGramS, AdmissibleS, cGramS_admissible_st, cGramS_psd, abs_mul_le_four_st, abs_le_four_st, rad_mutateS, rad_baseS (latter unconditional via rootSC).
+- UnitBlockS.lean built.
+- UnitPivotS, UnitPivotGameS (dform_mutateS, game2_noblockS), UnitSourceS (source_game_countS ≤ n^8 via SkewUG.NS) built.
+- UnitRestrictS, UnitCompSysS (CompSysS, compSysS_of_st) built.
+- UnitAlgoRunS, UnitGlueS, UnitAlgoDefsS (guard ≤4, fuel n^8+1), UnitAlgoGameS built (script docs/formalization-survey/skew-p/scripts/port_unit.py; namespace QuiverMutation.SkewP.UnitAlgoS opens QuiverMutation.UnitAlgo inside; own names shadow).
+- UNIT branch complete (staged parts on STAllS); CheckAxioms clean.

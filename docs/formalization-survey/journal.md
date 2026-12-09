@@ -292,3 +292,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:55 SKEWUG DONE (M4 except sharp m_u and computable rootTestCS/accelPolyS = Affine/ macro port ~9k, incl. braid relations for couplings (-1,-2),(-1,-3) in Sort.lean). Commit. Next: SKEWAFF for the affine macro port.
 - 2026-12-08 22:56 SKEWAFF LAUNCHED = a4b78bfb428b7d600. Running: SURF4, SKEW2, SKEWP, RESTO, SKEWAFF.
 - 2026-12-08 23:08 RESTO plan: G(P) ≤ Perm(Ext P) (prover's def); T1 kernel determination correct (library has ingredients); T5 corank 2 = (a) det-1 part cyclic + (b) no involutions (torsion); T6 rank 2 free feasible; T2/T3/T7-T11 rest on CAT(0)/RACG/rep-theory imports; T4 ill-posed. Order T1, T6, T5(a)+(b). Commit plan.
+- 2026-12-08 23:13 SKEWP: UNIT branch — decideUnitCS_sound/complete + cost unconditional; compSysS_of_st, cGramS_admissible_st staged on STAllS. Snapshot.
