@@ -104,3 +104,32 @@ Coordinator committed through AffineDescS + C4Example; recorded §4.5 erratum.
   box count: positive real roots ≤ kδ number ≤ (k+1)(s+1)^10 (ψ(z)=z−(c·z)δ canonical class rep);
   class repeat within (s+1)^10+1 descent steps gives k ≤ 4(s+1)^10.
 - 2026-12-08 (late): RestrictS + PeriodS built; HANDOFF for Affine/ macro port written above. Final report sent.
+
+---
+# SKEWAFF (continuation of SKEWUG, 2026-12-08)
+
+## Goal (SKEWAFF)
+Symmetrizable port of `Affine/` (affine macro), computable `rootTestCS` + `rootTestCS_iff` + polynomial cost,
+`accelPolyS`. New math: braids of length 4/6 in `SortS`. Status msgs after SortS and after rootTestCS_iff.
+
+## Design decisions (SKEWAFF)
+- Functional-level setting: `AffDataS A d δ` (SKEWUG/AffineS, rr-convention: roots `IsRR A`, null `Σ_j A_ij δ_j = 0`).
+  The game is the template's generic `Affine.fireG` with matrix `Aᵀ` (`fireG Aᵀ q i j = q j - A i j • q i`), since
+  `evG (fireG Aᵀ q i) z = evG q (rr A i z)`. Reuse template generic defs (fireG, evG, playG, PosPlay, Sorted,
+  EMat, actS, actR, letter, mats) unchanged; port only lemmas needing symmetry/norm-2, suffix `S`.
+- Component of a state (later): firing matrix `A_ab = ⟨c_b^∨, c_a⟩ = (c_a,c_b)/d(c_b)` in rr-convention.
+- Rank-2 dynamics (game, a = -A_ij, b = -A_ji, x=q_i, y=q_j > 0): ab=2: fired x, y+ax, x+by, y; ab=3: fired
+  x, y+ax, 2x+by, ax+2y, x+by, y; both end at (-x,-y). ab=4 impossible at negative level (null vector
+  |A_ij| e_i + 2 e_j, proper ⇒ component = {i,j}).
+- Files: SkewUG/AffRootsS.lean (Roots port), SkewUG/SortS.lean, ...
+
+## Log (SKEWAFF)
+- Read COMMON, HANDOFF, blueprint erratum; surveyed Affine/ (8.4k), RootTest (1.4k), Accel (7k: ACCEL-R is
+  deeply skew-specific: thick moves, Euclidean division α=2, AccelRoots chains — full symmetrizable ACCEL-R is
+  new math beyond the macro port; decide scope after root test).
+- DONE (2026-12-08): `SkewUG/AffRootsS.lean` (evG_fireS, fireG_fireGS, evG_fire_deltaS, NsetS, NsetS_fire,
+  NsetS_fire_ncard; only SGCM needed) and `SkewUG/SortS.lean`: generic braids letter_sqS/commS/braid3S/
+  **letter_braid4S**/**letter_braid6S** (+ positivity braid{3,4,6}_pos), coupling_le_four (test vector
+  a e_i + 2 e_j, Q = 2 d_j (4 - a_ij a_ji)), not_both_pos_of_four, coupling_cases, exists_braidS,
+  **sorted_uniqueS**, IsAct.uniqueS, isAct_preS, isAct_wordS, posPlay_monoS, prefix_propertyS, isAct_prefixS.
+  Standard axioms (CheckAxioms). Status message sent.

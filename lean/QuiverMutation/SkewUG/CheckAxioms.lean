@@ -1,3 +1,4 @@
+import QuiverMutation.SkewUG.SortS
 import QuiverMutation.SkewUG.UGRelS
 import QuiverMutation.SkewUG.FinitePlayS
 import QuiverMutation.SkewUG.AffineS
@@ -34,3 +35,10 @@ import QuiverMutation.SkewUG.PeriodS
 #print axioms QuiverMutation.SkewUG.not_isRR_x
 #print axioms QuiverMutation.SkewUG.isRR_restrict_iff
 #print axioms QuiverMutation.SkewUG.period_le
+
+-- SKEWAFF
+#print axioms QuiverMutation.SkewUG.letter_braid4S
+#print axioms QuiverMutation.SkewUG.letter_braid6S
+#print axioms QuiverMutation.SkewUG.sorted_uniqueS
+#print axioms QuiverMutation.SkewUG.isAct_wordS
+#print axioms QuiverMutation.SkewUG.isAct_prefixS
