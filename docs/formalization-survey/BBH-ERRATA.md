@@ -46,6 +46,13 @@ uniqueness of totally proper orderings is Thm 14.3; COQ's §8/§14/§19 numbers 
 14.10–14.12 → 14.8–14.10, Def 14.20 → 14.18, Def 19.18 → 19.16, 19.19 → 19.17, Conj 12.10 → 12.9); Neville's
 "Cor 7.x" are Cor 6.x and "Thm 4.5" is Thm 4.4.
 
+Figure typo (agent COQ4, coordinator re-checked with sympy): `fig:9-vertex-trees-3`, third pair, right quiver
+(source ~l.4712). As typeset (top path a1→a2→a3→a4→a5; b2→a2, b3→a3, b4→b3, b5→a5 — the last bullet of the bottom
+row has `\arrow[u]`), the tree has Δ = t⁹ − t⁸ − t⁷ + 4t⁶ − 7t⁵ + 7t⁴ − 4t³ + t² + t − 1, which is not the displayed
+t⁹ − t⁸ − 2t⁷ + 6t⁶ − 10t⁵ + 10t⁴ − 6t³ + 2t² + t − 1 and is unique among the 47 nine-vertex trees. With b5 attached
+to a4 (`\arrow[ul]`) one gets exactly the displayed Δ and the true collision partner of the left tree. All other
+§10 counts (6/11/23/47 trees, one collision for n ≤ 8, 37 unique + 5 pairs at n = 9) check out.
+
 ## Fomin–Pylyavskyy–Shustin–Thurston, *Morsifications and mutations* (arXiv 1711.10598, `fpst14.tex`)
 
 - Figure typo (agent FPC): `fig:4-lines-quivers`, third quiver (source l.2756): one leaf arrow is drawn reversed
