@@ -302,3 +302,58 @@ Each milestone ends in an unconditional, standard-axiom theorem.
 2. The **M1 spike**: species over `GaloisField`, representations, Ringel's map, the Euler formula
    (`Skew/ST/RepS.lean`). Then continue M1, unless the coordinator assigns M1 to a separate agent. In that case,
    continue with the §4.3–4.5 paper proofs and the M4 combinatorics.
+
+## 8. Interfaces for parallel agents (fixed after M0, 2026-12-08)
+
+### 8.1 M0 API (built: `lean/QuiverMutation/Skew/`, standard axioms, `CheckAxioms.lean`)
+
+| file | declarations (namespace `QuiverMutation.Skew`) |
+|---|---|
+| `RootsS.lean` | `symz d B` (`= D · cartan B`), `symz_symm`, `bil_symz_comm`, `symz_diag`, `dvd_symz`; `rS B i` (`= Kac.r (cartan B) i`), `rS_mulVec`, `rS_rS`, `bil_symz_r`, `bil_symz_r_left`, `bil_symz_prod`; `realRoot_symz` (`(v,v) = 2d_i` and `d_i ∣ (v,x)`), `rootLen`, `realRoot_rootLen`, `realRoot_rootLen_pos`, `realRoot_rootLen_dvd`, `realRoot_bil_self`; `corow`, `reflMatS d B v`, `reflMatS_mulVec` (`s_v x = x − ((v,x)/d(v)) v`), `reflMatS_simple`, `rS_mul_reflMatS_mul_rS`, `reflMatS_eq_prod`, `realRoot_prod`, `realRoot_reflMatS`, `bil_symz_reflMatS`, `reflMatS_self`, `realRoot_ne_zero`, `realRoot_neg` |
+| `UnfoldS.lean` | **`realRootS_sign`** (Kac positivity). Unfolding toolkit for qualitative transfer from the symmetric library: `At d B : Mat (NN d)` (symmetric GCM, `isCartanLike_At`, `At_neg`), `phi`, `At_mulVec_phi`, `orbProd_phi`, `liftW`, `prod_liftW_phi`, rotation `Rr`, `Pvec`, `liftW_Pvec` |
+| `CompanionS.lean` | `companionS d B`, `companionAtS d B σ` (`= companionS (d ∘ σ) (relabel σ B)`), `companionS_one`, `transpose_sub_companionS` (`Uᵀ − U = Om d B`), `symz_eq_companionS_add` (upper labelled), `mul_reflProd_simple_gen`, **`companionS_mul_coxeter`** (`U₀ Φ = −U₀ᵀ`, `Φ = coxeter B⁰`), `coxeterS_preserves`, **`exchange_eq_cT_mul_mul_cS`** (`D B_t = C_tᵀ D B⁰ C_t`), `om_seed_eq_companionS` |
+| `STStmtS.lean` | `reflProdS`, `reflProdS_simple` (`= coxeter B`), **`SpeyerThomasS d B⁰ : Prop`** (statement of [ST, Thm 1.4] for valued quivers; M1 proves it for `IsSymz d B⁰`, `UpperLabelled B⁰`) |
+
+Reused unchanged from the library: `Mat`, `mutate`, `mutateSeq`, `relabel`, `UpperLabelled`, `IsAcyclic`,
+`MutationAcyclic`, `cartan`, `IsRealRoot`, `Kac.r`, `Kac.prod`, `coxeter`, `seedOf`, `cvec`, `SameSign`, `Nonneg`,
+`Nonpos`, `IsConnected`, `IsWild`/`coxPoly` (spectral, generic), `InLambda`/`wind`/chordless cycles (sign-pattern
+only), `SignCohSym.IsSymz`, `SignCohSym.Om`, `Costed`.
+
+### 8.2 M1 (owner: SKEW; `lean/QuiverMutation/Skew/ST/`)
+* **Headline:** `speyerThomasS : IsSymz d B⁰ → UpperLabelled B⁰ → SpeyerThomasS d B⁰`.
+* **Corollaries** (`Skew/CertS.lean`):
+  * `CertificateS.Valid.mutationAcyclic`. A certificate is `(B⁰, r, σ)` such that:
+    * `IsSymz d B⁰` and `UpperLabelled B⁰`;
+    * ST conditions (1)–(3);
+    * `Om d B (σ a) (σ b) = r a ⬝ᵥ (Om d B⁰ *ᵥ r b)`.
+  * `seedOrderS`.
+
+### 8.3 M3 (proposed owner: new agent; `lean/QuiverMutation/SkewP/`, docs `docs/formalization-survey/skew-p/`)
+Port with suffix `S`, mirroring the library theorem in brackets. Until M1 lands, statements that need ST take
+`(hST : SpeyerThomasS d B⁰)` as an explicit hypothesis. They are instantiated with `speyerThomasS` before
+reporting (COMMON rule 4).
+
+| statement | mirrors |
+|---|---|
+| `seedOrderS (h : IsSymz d B⁰) (hup) (hST) ks : ∃ σ, (∀ a b, bil (companionS d B⁰) (c (σ a)) (c (σ b)) = companionAtS d (seedOf B⁰ ks).B σ a b) ∧ StOkS …` | `seedOrder` |
+| `neville_fnS (h) (hup) (hST) ks : ∃ o, (gram identity as above) ∧ InLambda (seedOf B⁰ ks).B o` | `neville_fn`, `thmP` |
+| `spectralDataS_nonempty (h) (hup) (hconn : IsConnected B⁰) (hwild : IsWild B⁰) : Nonempty (SpectralDataS d B⁰)` (no ST; Ringel cone with `symz`, or by unfolding) | `spectralData_nonempty` |
+| `decideUnitCS` (guard: `\|b_ij\| ≤ 4`, `\|b_ij b_ji\| ≤ 4`) with `decideUnitCS_sound (h : IsSymz d B) : … = true → MutationAcyclic B` (no ST) and `decideUnitCS_complete (h) (C : CompSysS d B) : … = true`; `compSysS_of (hST)` for inputs mutation-equivalent to a connected upper-labelled `Q₀` with `symz d Q₀` PSD | `decideUnitC_*`, `compSys_of` |
+| `select_stageS` (candidates, `SeedHypsS`, the λ₊ test) | `select_stage` |
+| chamber/caps layer (rows 18–20), `TheoremA_S`, `certStageCS_sound`/`_complete` | as in §3 |
+
+### 8.4 M4 (proposed owner: new agent; `lean/QuiverMutation/SkewUG/`, docs `docs/formalization-survey/skew-ug/`)
+* This milestone is pure combinatorics of symmetrizable GCMs: no cluster theory and no ST.
+* The setting: `A : Matrix ι ι ℤ` with `A i i = 2`, `A i j ≤ 0` (`i ≠ j`), symmetrizer `d : ι → ℤ` (`d > 0`,
+  `d i * A i j = d j * A j i`), and the form `Q_D x y = xᵀ (D A) y`.
+
+| statement | mirrors |
+|---|---|
+| `pattern_lemmaS`: `¬ PSDon (D A) P → ∃ K ⊆ P, K.card ≤ 10 ∧ ∃ w, supp w ⊆ K ∧ (∀ i, \|w i\| ≤ c₀) ∧ Q_D w w < 0`, with `c₀` an absolute constant (to be found; §4.3) | `pattern_lemma` |
+| `sign_coherentS`, `card_leS`, `play_lengthS`: on PD `D A`, the nonneg real roots (vectors with `Q_D x x = 2 d_i` in the `W`-orbit) pair in `{−3,…,3}`, there are `≤ C r²` of them, and plays are `≤ C r²` long | `UGFinitePlay.*` |
+| `AffDataS.of_connected`, `shearS`, `root_string_periodS`: connected PSD singular `D A` has a positive null root `δ`; for a real root `u`, `{k : u + kδ real} = m_u ℤ`, `m_u ∈ {1,2,3}`; and `s_u s_{u+m_uδ} x = x − m_u ⟨u^∨,x⟩ δ` | `Affine.Classes` |
+| `realRoot_of_psd_connS` (the corrected terminal criterion), `psdOn_of_smallS`, `progressS`, `rootTestCS_iff` | `RootTest.Math`, `rootTestC_iff` |
+| `ug_relS` (the UG count for the numbers game on a symmetrizable GCM) | `ug_rel` |
+
+The M4 agent picks the exact Lean forms. The deliverable contract is the semantic content above, plus
+`#print axioms` clean.

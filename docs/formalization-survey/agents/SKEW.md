@@ -53,3 +53,20 @@ Phase 1 done (BLUEPRINT.md). Phase 2: M0 foundations.
   Twisted affine (A_{2l}^{(2)}): norm+coroot-integrality does not characterize real roots -> root test terminal
   acceptance needs new criterion.
 - Next: write BLUEPRINT.md (Phase 1), message main.
+- 2026-12-08 coordinator: blueprint approved; do M0 then M1 species spike myself; keep M3/M4 interfaces precise in
+  BLUEPRINT (statements, M0 defs used, file ownership); message after M0 and after M1 spike verdict.
+- M0 design: Skew/RootsS.lean (symz d B = D*cartan B; form invariance under Kac.r (cartan B) i; real-root norm
+  2 d_i + coroot divisibility; rootLen, corow, reflMatS; reflMatS = word in simple reflections; closure),
+  Skew/UnfoldS.lean (Kac positivity for symmetrizable via unfolding to symmetric GCM on Σ i, Fin d_i with
+  edges x≡y mod gcd, multiplicity m_ij/lcm; φ(x)_{(j,y)} = x_j intertwines s_i with orbit product; rotation
+  symmetry => same sign), Skew/NZS.lean (corollary of exchange_ofS), Skew/CompanionS.lean (U with diag d,
+  Uᵀ-U = Om d B, U*coxeter = -Uᵀ).
+- M0: Skew/RootsS.lean BUILDS (symz, rS, bil_symz_r, realRoot_symz/rootLen/..., corow, reflMatS,
+  reflMatS_eq_prod, realRoot_reflMatS, realRoot_neg). Names avoid `IsRealRoot.` prefix (dot-notation clash).
+- Next: Skew/UnfoldS.lean: Kac positivity via unfolding (Atil on Σ i, Fin (d i).toNat; Nat.count_modEq_card for
+  row sums; Lst i = finRange N filtered by orbit; intertwining by induction on nodup sublists; rotation R and
+  List.Perm.prod_eq' for orbit products).
+- M0: Skew/UnfoldS.lean BUILDS: unfolding Atil/At, rowSum_Atil, orbProd_phi, prod_liftW_phi, rotation Rr,
+  **realRootS_sign** (Kac positivity for symmetrizable GCM via unfolding + library Kac.realRoot_sign).
+- M0 DONE (2026-12-08): Skew/RootsS (256), UnfoldS (455), CompanionS (137), STStmtS (46), CheckAxioms. All
+  headline thms standard axioms. BLUEPRINT §8 (interfaces for M1/M3/M4) written. Next: message main, M1 spike.
