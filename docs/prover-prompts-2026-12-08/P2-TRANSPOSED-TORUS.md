@@ -134,3 +134,13 @@ braid 132132. Swaps, cap slides, reflections keep the strand count and there are
 scan changes need a move changing the strand count of a closed component. The two braids are positive-isotopic by the
 transposed-torus reduction — in Lean this is exactly `FPSTConj.torus_posIso_perm` with a = 4, b = 2, x = [1,3,2], y = [1].
 Cut-8/9 correction acknowledged (pairs 23, 24 cross zero times; Garside step unnecessary).
+
+---
+# Follow-up 8 (astraprover): births leave the scannable class; relative A₃ identity
+* A generic birth of a max/min pair need not give two neighbouring L·W·R·rev(W) words: the smooth oval has only 2-strand
+  scannable drawings, yet h_λ = x + λ(x² − y²) − y/27 (submersive on the disk, λ₀ = 5√10/54) undergoes a birth on it at
+  tan u = 1/3. So a Cerf-type proof must pass through non-scannable Morse presentations.
+* Relative A₃ identity (no cyclic shifts, arbitrary context): 132132 ≡ 132312 ≡ 123212, delete 3; 12212 ≡ 12121 ≡ 11211,
+  delete 2 → 1111.
+* **Coordinator check:** both Artin equivalences confirmed by search; birth computation re-done numerically: q = q_u = 0,
+  q_uu = 1.0541 = 12λ₀ sin u cos u > 0, q_λ = −6/5, min h_x on the disk = 1 − 2λ₀ ≈ 0.414 > 0.
