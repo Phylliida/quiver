@@ -51,8 +51,11 @@ lemma rr_extV (D : Finset ι) (a : D) (y : D → ℤ) :
   rw [rr_apply, sum_extV]
   by_cases hi : i ∈ D
   · simp only [extV, dif_pos hi, rr_apply, resM]
-    congr 2
-    exact propext ⟨fun h' => Subtype.ext h', fun h' => congrArg Subtype.val h'⟩
+    by_cases hia : i = (a : ι)
+    · have : (⟨i, hi⟩ : D) = a := Subtype.ext hia
+      rw [if_pos hia, if_pos this]
+    · have : (⟨i, hi⟩ : D) ≠ a := fun h' => hia (congrArg Subtype.val h')
+      rw [if_neg hia, if_neg this]
   · have hne : i ≠ a := fun h' => hi (h' ▸ a.2)
     simp [extV, hi, hne]
 

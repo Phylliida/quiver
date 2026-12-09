@@ -7,12 +7,42 @@ corrected real-root test, `ug_relS`. Lean: `lean/QuiverMutation/SkewUG/`. Docs: 
 Message coordinator after pattern lemma and after root test.
 
 ## HANDOFF / Current state
-- 2026-12-08: started. Read COMMON.md, BLUEPRINT.md.
-- DONE (standard axioms, built): `SkewUG/Unfold.lean` (SGCM, DA, unfolding Atil, rowSum_Atil, Q_lift,
-  not_psd_lift), `SkewUG/Pattern.lean` (**pattern_lemmaS**: ¬PSDon (DA A d) P → ∃ K ⊆ P, nonempty, |K| ≤ 10,
-  Witness A K v 2310), `SkewUG/UGRelS.lean` (RelS.Step A S with fire A / PSD test S; ug_rel_gen; **ug_relS**).
-  CheckAxioms.lean has both.
-- NEXT: message coordinator about pattern lemma; then PD play bounds (UGFinitePlay S-version).
+**Built (lake build OK, standard axioms; CheckAxioms.lean lists 30+ headlines), 2026-12-08:**
+`lean/QuiverMutation/SkewUG/`: Unfold (SGCM, DA, unfolding), Pattern (**pattern_lemmaS**: Witness A K v 2310,
+|K| ≤ 10), UGRelS (RelS.Step A S, ug_rel_gen, **ug_relS**), RootsG (rr, IsRR, **IsRR.sign** via M0),
+WeylG (rrW, cop, sv, IsRR.refl_root), FinitePlayS (pairS, **card_leS** (s+1)^8, **play_lengthS** (s+1)^8),
+SepCount (card_le_sep), AffineS (AffDataS, exists_null, of_connected, ker_rat, **shearS**, pair_affS,
+**card_classesS** (s+1)^10, orbit_unbounded, **root_string_periodS** K_u = m_u ℤ), RootTestS (**psdOn_of_smallS**
+ε=1/10000, **isRR_iff_desc**, desc_step, **descent_lengthS**), AffineDescS (pair_le4, **jump**, le_of_jump,
+**card_box**, **descent_length_box**, **class_repeat**), C4Example (**not_isRR_x**), RestrictS
+(**isRR_restrict_iff**: real roots supported in D ⟺ real roots of C_D), PeriodS (exists_greedy,
+**period_le**: m_u ≤ 4(s+1)^10, classification-free). Total 3099 lines; `lake build QuiverMutation.SkewUG.CheckAxioms`
+builds everything; 28 #print axioms lines, all [propext, Classical.choice, Quot.sound].
+Coordinator committed through AffineDescS + C4Example; recorded §4.5 erratum.
+
+**NOT done:** sharp m_u ∈ {1,2,3} (optional per coordinator; polynomial bound period_le done); computable `rootTestCS` + costs and `accelPolyS`
+(= symmetrizable port of the Affine/ macro, ~9k template lines).
+
+**HANDOFF for the Affine/ macro port (next agent):**
+1. Setting change: the macro's component matrix `M` (symmetric Gram, `AffData M δ`, 40 uses in Affine/) becomes
+   the pair (firing matrix `A_{τσ} = (τ,σ)/d(τ)`, Gram `S = D·A`), i.e. `AffDataS A d δ` (SkewUG/AffineS) with
+   `Q = UGFinite.Q (DA A d)`; positions pair with roots of `Aᵀ` (see FinitePlayS `ev_fire_T`, `play_lengthS`
+   transpose trick: symmetrizer of `Aᵀ` is `eT d`).
+2. Roots.lean: replace "nonnegative norm-2 vectors" by `Spos` = nonnegative `IsRR` (norm no longer
+   characterizes roots; C4Example). `sign_coherent_aff` → `IsRR.sign`; `refl_mem_aff` → `rr_mem_Spos`
+   (FinitePlayS, needs only SGCM); `Nset_fire` → `NS_fire` pattern.
+3. Classes.lean: `card_classes_le` → `card_classesS` (exponent 10); `shear` → `shearS` (any k with u+kδ real);
+   `AffData.of_connected` → `AffDataS.of_connected`; δ existence `exists_null`.
+4. Words.lean `shearF`: the discrepancy is `u' = u + kδ` with `k` a period multiple (k = m_u·j), not `u + δ`;
+   the shear word acts as `x ↦ x - k⟨u^∨,x⟩δ`. Exist.lean `exists_cong_pair` gives `u' - u ∈ ℤδ` via
+   `cong_intS` (Bézout vector of δ).
+5. Sort.lean (genuinely new): `letter_braid` is proved only for coupling −1; symmetrizable couplings
+   (a_ij,a_ji) ∈ {(−1,−1),(−1,−2),(−2,−1),(−1,−3),(−3,−1)} on PSD affine components (and (−2,−2),(−1,−4) only in
+   rank-2 affine A_1^(1), A_2^(2)) need braid relations of length 3/4/6 for `sorted_unique` (or a different
+   uniqueness argument for sorts at negative level, e.g. via inversion sets = N(q) which is braid-free).
+6. Count/Exist: `classBound` from `card_classesS`; descent step height ≤ 4 (`pair_le4`), so heights/shear sizes
+   change constants only. Root test terminal: use `isRR_iff_desc` + `class_repeat`/`jump`/`descent_length_box`
+   (AffineDescS) and `descent_lengthS` (finite) on the support via `isRR_restrict_iff`; gap ε = 1/10000.
 
 ## Plan
 1. Read templates selectively (UGPattern, UGFinitePlay, UGRel, UGStrategy, RootTest, Affine/Classes, Skew/RootsS).
@@ -73,3 +103,4 @@ Message coordinator after pattern lemma and after root test.
   (d) affine (file AffineDescS): step height ≤ 4; jump lemma (rrW l y = y−kδ ⇒ IsRR(y−jkδ) ↔ IsRR y);
   box count: positive real roots ≤ kδ number ≤ (k+1)(s+1)^10 (ψ(z)=z−(c·z)δ canonical class rep);
   class repeat within (s+1)^10+1 descent steps gives k ≤ 4(s+1)^10.
+- 2026-12-08 (late): RestrictS + PeriodS built; HANDOFF for Affine/ macro port written above. Final report sent.

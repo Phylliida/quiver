@@ -3,6 +3,8 @@ import QuiverMutation.SkewUG.FinitePlayS
 import QuiverMutation.SkewUG.AffineS
 import QuiverMutation.SkewUG.AffineDescS
 import QuiverMutation.SkewUG.C4Example
+import QuiverMutation.SkewUG.RestrictS
+import QuiverMutation.SkewUG.PeriodS
 
 #print axioms QuiverMutation.SkewUG.pattern_lemmaS
 #print axioms QuiverMutation.SkewUG.RelS.ug_relS
@@ -30,3 +32,5 @@ import QuiverMutation.SkewUG.C4Example
 #print axioms QuiverMutation.SkewUG.descent_length_box
 #print axioms QuiverMutation.SkewUG.class_repeat
 #print axioms QuiverMutation.SkewUG.not_isRR_x
+#print axioms QuiverMutation.SkewUG.isRR_restrict_iff
+#print axioms QuiverMutation.SkewUG.period_le
