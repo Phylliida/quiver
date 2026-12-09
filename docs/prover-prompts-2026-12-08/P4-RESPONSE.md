@@ -25,3 +25,10 @@ skew-symmetrizable B⁰ explored — rank 2 (d ∈ {1..4}, |b| ≤ 4, depth 8), 
 (d ∈ {1,2}, |b| ≤ 2, depth 4) — **575,881 seeds with H ≠ ∅, 0 failures**: every minimizer of ht²/d decreases size.
 Proof read: steps 1–4 correct (step 3: chain identities y_{m+1} = −s_{y_m}(y_{m−1}) with norm 2a/2b; reflection argument
 uses that consecutive independence and pairings are W-invariant).
+
+**Packaging for Lean (astraprover follow-up).** Use the integral isometry T = s_n s_x (T⁻¹ = s_x s_n), u_j = Tʲx,
+v_j = Tʲn. With p = ⟨x^∨,n⟩, q = ⟨n^∨,x⟩: Tx = qn − x, T⁻¹x = (pq−1)x − qn, T⁻¹n = px − n, hence
+u_{j+1} + u_j = q v_j, v_{j−1} + v_j = p u_j, u_{j+1} + u_{j−1} = (pq−2) u_j. Roots, lengths and independence of (u_j, v_j)
+follow from T being an isometry with inverse. No simple term: if u_j = e_i then u_j + u_{j+1} = q v_j and
+v_{j−1} + v_j = p u_j with positivity force v_j into support {i}; if v_j = e_i, the first identity forces u_j there;
+independence excludes both. Coordinator: identities checked by hand (s_x x = −x, s_n x = x − qn, s_x n = n − px).
