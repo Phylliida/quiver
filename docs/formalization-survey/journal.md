@@ -278,3 +278,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:03 FPDEC2 committed 12543d6f (Theorem S decision theorem complete). SKEWUG LAUNCHED = ad20526cdd13e6c73 (SKEW M4). Running: SMALL2, SURF3, SKEW, POS3, SKEWUG.
 - 2026-12-08 22:07 SURF3 stopped: parts (1)(2) done + fest_thm_2_6, Decomposable.submatrix, twin/exceptional_not_decomposable, do_thm_4, fest_lemma_6_4. Thm 5.2, Thm 5.11, §6 enumeration open -> SURF4. Reviewing.
 - 2026-12-08 22:08 SKEW stopped (context): M0 + M1 group 1 done; Ext1S WIP in docs/formalization-survey/skew/wip. -> SKEW2 continues M1. SURF4 = a428046069f981e28 launched earlier. Snapshot commit.
+- 2026-12-08 22:09 SKEW2 LAUNCHED = a8339b8d4a90596f9. Running: SMALL2, POS3, SKEWUG, SURF4, SKEW2. astraprover running μ≤6 scan-form core check; asked for independent filter check (next).
