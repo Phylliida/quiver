@@ -1,4 +1,4 @@
-import QuiverMutation.FeST.Mutation
+import QuiverMutation.FeST.Converse
 
 open QuiverMutation.FeST
 #print axioms Bmat_decomposable
@@ -8,3 +8,6 @@ open QuiverMutation.FeST
 #print axioms Decomposable.gmutateSeq
 #print axioms Decomposable.mutFinite
 #print axioms mutFinite_of_gluing
+#print axioms exceptional_mutFinite
+#print axioms mutFinite_of_surface_or_exceptional
+#print axioms mutFinite_of_decomposable_or_exceptional

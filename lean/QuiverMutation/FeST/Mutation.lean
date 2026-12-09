@@ -104,4 +104,40 @@ theorem decomposable_iff_gluing_conn (B : Matrix V V ℤ) (hB : QConn B) :
   · rintro ⟨D, _, _, G, e, -, h⟩
     exact (decomposable_iff_gluing B).2 ⟨D, inferInstance, inferInstance, G, e, h⟩
 
+/-- Mutation sequences commute with passing to a full subquiver (`Tang.gmutate_submatrix`). -/
+lemma gmutateSeq_submatrix {W : Type} [DecidableEq W] (e : W ↪ V) (Y : Matrix V V ℤ) (ks : List W) :
+    Tang.gmutateSeq ks (Y.submatrix e e) = (Tang.gmutateSeq (ks.map e) Y).submatrix e e := by
+  induction ks using List.reverseRecOn with
+  | nil => rfl
+  | append_singleton ks k ih =>
+    rw [Tang.gmutateSeq_append, ih, List.map_append, Tang.gmutateSeq_append]
+    simp only [List.map_cons, List.map_nil]
+    exact (Tang.gmutate_submatrix e _ k).symm
+
+/-- Full subquivers of mutation-finite quivers are mutation-finite. -/
+theorem MutFinite.submatrix {W : Type} [Fintype W] [DecidableEq W] {Y : Matrix V V ℤ} (hY : MutFinite Y)
+    (e : W ↪ V) : MutFinite (Y.submatrix e e) := by
+  refine (hY.image (fun M => M.submatrix e e)).subset ?_
+  rintro M ⟨ks, rfl⟩
+  exact ⟨_, ⟨ks.map e, rfl⟩, (gmutateSeq_submatrix e Y ks).symm⟩
+
+/-- Mutation-finiteness only depends on the mutation class (up to relabelling). -/
+theorem MutFinite.of_gmutateSeq_eq {B B' : Matrix V V ℤ} (ks : List V) (π : Equiv.Perm V)
+    (h : Tang.gmutateSeq ks B = Tang.grelabel π B') (hB' : MutFinite B') : MutFinite B := by
+  refine (hB'.image (Tang.grelabel π)).subset ?_
+  rintro M ⟨ls, rfl⟩
+  refine ⟨Tang.gmutateSeq ((ks.reverse ++ ls).map π) B', ⟨_, rfl⟩, ?_⟩
+  have e1 : B = Tang.gmutateSeq ks.reverse (Tang.grelabel π B') := by rw [← h, Tang.gmutateSeq_reverse]
+  rw [Tang.grelabel_gmutateSeq, Tang.gmutateSeq_append, ← e1]
+
+/-- Certified sub-quiver criterion: if `μ_ks X` is the full subquiver of a mutation-finite `Y` on the image of
+an injective `g`, then `X` is mutation-finite. -/
+theorem mutFinite_of_sub {m n : ℕ} {X : Mat m} {Y : Mat n} (hY : MutFinite Y) (g : Fin m → Fin n)
+    (hg : Function.Injective g) (ks : List (Fin m)) (h : ∀ i j, mutateSeq ks X i j = Y (g i) (g j)) :
+    MutFinite X := by
+  have hsub := hY.submatrix ⟨g, hg⟩
+  refine MutFinite.of_gmutateSeq_eq ks 1 ?_ hsub
+  funext i j
+  exact h i j
+
 end QuiverMutation.FeST
