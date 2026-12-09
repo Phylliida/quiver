@@ -299,3 +299,11 @@ Birman–Menasco criterion itself is cited, not checked.
 * Addendum (astraprover): the canonical braids in the index-3 proof are computed directly on the germ (roots φ ± x^{p/2}u,
   h after subtracting φ and dividing by u; ord h = q gives intersection min(2q, p); 2q < p ⇒ Δ^{2q}a^{p−2q}; 2q > p or h = 0
   ⇒ Δ^p), so no separate equisingularity theorem is needed there. Coordinator: argument checked (elementary).
+
+---
+# Follow-up 20 (astraprover): 13.2 for all scans with ≤ 3 strands
+González-Meneses–Manchón §4 (arXiv:1308.1250, cited) reduces any positive 3-strand word of lower braid index, by Artin
+moves and cyclic shifts, to i·j^p; then positive moves + one top deletion give 1^p on 2 strands (p = 0 is the split
+unlink, excluded by positive linking; p = 1 destabilizes further). With follow-up 19: arbitrary scans with ≤ 3 strands
+(possibly different counts) are positive-isotopic. **Coordinator check:** BFS confirms i·j^p (rank 3) → 1^p (rank 2) for
+p = 1..6 and both {i, j} orders; p = 0 with i = 1 correctly fails (no top letter to delete), matching the exclusion.
