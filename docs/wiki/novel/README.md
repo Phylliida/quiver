@@ -19,7 +19,8 @@ Verification tags (as in the rest of the wiki): **[Lean]** (standard axioms only
 |---|---|
 | [SURVEY-2026-12.md](SURVEY-2026-12.md) | results of the formalization survey (2026-12-07/08): cluster theory, invariants, singularities, logic, plus first formalizations |
 | [ERRATA.md](ERRATA.md) | errors found in the literature and in our own writeups |
-| *(to do)* earlier project | mutation-acyclicity in P, Theorems M/P/UG, descent, undecidability records, Collatz quivers, sign-coherence counterexample, restoring groups — to be compiled from `docs/RESULTS.md`, the other wiki pages and the writeups |
+| [INDEX-EARLIER.md](INDEX-EARLIER.md) | the earlier project (whole-repo sweep, agent NOVEL 2026-12-08): [DECIDABILITY.md](DECIDABILITY.md), [STRUCTURE.md](STRUCTURE.md), [UNDECIDABILITY.md](UNDECIDABILITY.md), [SIGN-COHERENCE.md](SIGN-COHERENCE.md) |
+| [COVERAGE.md](COVERAGE.md) | checklist of every repo area and where its results are listed |
 
 ## Conventions
 - One line per result: statement, tags, Lean names (or paper/section), and the evidence for novelty.

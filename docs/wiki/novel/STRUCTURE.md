@@ -23,6 +23,19 @@ on [DECIDABILITY.md](DECIDABILITY.md).
 | **Isotropic invariant**: "every nonzero isotropic vector has nonzero v-coordinate" survives every mutation away from v, and holds at some vertex of every finite/affine seed; blocking cycles carry isotropic vectors | [new: likely] [Lean] | `rad_mutateSeq` (`UnitRad.lean`), `ancestor_cycle` (`UnitBlockCycle.lean`), `pivot_aT`, `game2_noblock`, `isotropic_full_support`, `cvec_indep` | engine of the one-vertex extension algorithm; no counterpart found in a quick search |
 | **Geodesic monotonicity toward acyclic quivers (partial results on Conjecture MH)**: (a) Lemma D1: for A acyclic and Z = μ_k A, every μ_j (j ≠ k) keeps max\|b\|, so Conjecture G holds at distance ≤ 2; (b) **Theorem K**: G (hence MH: an acyclic quiver is reachable without exceeding max\|b_ij\|) holds in every mutation class containing a key (Ervin, arXiv 2306.07502), every rank; (c) G holds at distance ≤ 3 | [new: likely] [paper] | `docs/moonshots/mh/REPORT.md` (D1, WF, Theorem K); audit of Theorem K/D1/WF in `docs/moonshots/geo/REPORT.md` §1 (CORRECT, four fixes); (c) `geo/REPORT.md` F1 (case split checked node by node on exact rank-4 balls; **not independently audited**) | MH and G are our conjectures; open in general |
 
+## Complete invariants: Fomin–Neville's congruence problem
+
+FN (*Cyclically ordered quivers*, arXiv 2406.03604, Problem `rem:conj-class-for-tp-determines-mut-class`) ask whether
+the integral congruence class of the unipotent companion is a complete mutation invariant for totally proper COQs,
+and (Example `eg:9-vertex-trees`) whether their 9-vertex tree collisions are separated by it. Found 2026-11-10/11
+(`docs/journal.md` E13–E17; scripts `src/e13_congruence.gp`, `e16_opptype.py`, `e17_congr_general.gp`).
+
+| result | tags | Lean / source | evidence for novelty |
+|---|---|---|---|
+| **Negative answer to FN's congruence problem**: FN's own 4-vertex collision pair Q₁, Q₂ (totally proper, not mutation-acyclic) has integrally congruent unipotent companions (certificate g with ≤ 440-digit entries, checked by `decide`), yet Q₁ ≁ Q₂ | [new: checked] [Lean] | `FNPair.congruence_not_complete` (`FNPair/Main.lean`), `FNPair.fn_congruent`, `fn_congruent_opp`, `fn_not_mutEquiv`, `fn_not_mutationAcyclic_1/2` (`FNPair/Big.lean`, formalized 2026-12-07; not listed in SURVEY-2026-12.md) | FN state it as an open problem (they only had GL(n,ℤ)-conjugacy of cosquares) |
+| **Mutation-acyclic counterexamples too**: in the complete census of acyclic rank-4 quivers with weights ≤ 5 (8,345 reflection classes, 11,356 pairs with equal Alexander polynomial) exactly 96 pairs are integrally congruent: 85 of "opposite type" (Q ~ Q′^op, so U ≅ Uᵀ with Q ≁ Q^op: acyclic examples, which FN remark are unknown in rank 3) and **11 genuine** (different underlying graphs, hence not mutation equivalent by Caldero–Keller), e.g. (0,0,3,5,0,5) vs (0,0,3,5,1,3) | [new: likely] [num] | exact certificates re-verified in Python (`src/e16_opptype.py`); census `docs/journal.md` l. 566–586 | answers the problem negatively even on mutation-acyclic classes, where the braid orbit *is* complete (SURVEY, `CK.braidOrbit_iff_mutEquiv`) |
+| **FN's 9-vertex tree collisions are separated by integral congruence**: all five cospectral pairs of 9-vertex trees have non-congruent unipotent companions (pairs A, C: the definite ternary lattices (ker B, χ) differ, elementary; pair B: a Hilbert-symbol obstruction at the primes over 2 and 7, so not even congruent over ℚ) | [new: likely] [num] | PARI/GP with `bnfcertify` (`src/e17_congr_general.gp`, `e17b_trees9.py`); `docs/journal.md` l. 536–560 | answers FN's question in Example `eg:9-vertex-trees` positively |
+
 ## Gadgets, invariants and obstructions (undecidability side)
 
 | result | tags | Lean / source | evidence for novelty |
