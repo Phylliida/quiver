@@ -57,3 +57,36 @@ Corollaries: decomposability is mutation invariant (flip = mutation, `Surfaces.f
   bulk (~1700 paper lines, many figure-carried cases).  Needs its own multi-session program.
 (3f) [FeST Thm 5.11 / Cor 5.12] enumeration of mutation-finite quivers of order ≤ 7 (+ decomposition certificates,
   + E7/Ẽ6/X7 class members contain E6/X6-equivalent subquivers).  Then Thm 6.1 and the Main Theorem.
+
+## Plan for FeST Thm 5.2 (minimal non-decomposable quivers have ≤ 7 vertices) — §4–§5 case analysis
+Setting: S minimal non-decomposable (non-decomposable, every S∖u decomposable; S connected), |S| ≥ 8. Goal: S
+decomposable (contradiction). Mutation-finiteness is NOT assumed. Tools available in Lean: `Decomposable`,
+`FibSys` (fibre-system view: B = Σ_j T(F_j); a vertex in a 2-element fibre lies in no other triangle, so its row
+is determined by that triangle: this is FeST Remark 4.3 "dead-end edges do not cancel"), `Decomposable.submatrix`.
+Dependency order (paper labels):
+1. Prop 4.4 (razval1): cut vertex b, components with sizes in [3, n−3] ⇒ S decomposable; proof: decompositions of
+   S∖a₂ restricted to ⟨S₁,b⟩ and of S∖a₁ restricted to ⟨S₂,b⟩, glued at outlet b; case table "razval1_" (one
+   block type per row) showing no block of S∖a₂ meets both S₁ and S₂∖a₂.
+2. Prop 4.5 (razval2) + Cor 4.6 (after2): two "cut vertices" b₁, b₂ (S = ⟨S₁,b₁,b₂,S₂⟩, S₁ ⊥ S₂, b₁ b₂ not
+   joined): same gluing with two outlets; long case table (razv2_31, razv2_32, razv2_321, e1, e2).
+   Lean: state gluing of fibre systems along ≤ 2 outlets: if S∖a₂ has a fibre system whose triangles split into
+   those inside ⟨S₁,b's⟩ and inside ⟨S₂,b's⟩∖a₂ with b's in singleton fibres, and similarly for S∖a₁, then S has
+   one (take the S₁-side triangles of the first and the S₂-side triangles of the second).
+3. Lemma 5.3 (no5): no decomposition of S∖x contains a block V (uses Prop 5.4 (5is5) + razval).
+4. Lemma 5.5 (no4): no block IV (case table bl4_, bl4_221, bl4_2222, bl4_321, bl4_422). Cor 5.6: valence ≤ 4.
+5. Lemma 5.7 (no3): a valence-4 vertex v lies in no block III of S∖x (x non-neighbour of v).
+6. Lemma 5.8 (wrong4): v of valence 4, x non-neighbour: Θ_{S∖x}(v) = two II blocks meeting only at v (tables
+   wr4_11, wr4_2111, wr4_2121, wr4_22112, wr4_22122, wr4_222).  Lemma 5.9 (wrong3): valence 3 ⇒ Θ = II + I.
+7. Cor 5.10 (nodouble): no double edges.
+8. Final assembly (formalizable now, unconditional criterion): if S has no double edges, valence ≤ 4, every
+   3-cycle oriented, every edge in ≤ 1 3-cycle, every vertex in ≤ 2 3-cycles and (in 2 3-cycles ⇒ no other edge;
+   in 1 3-cycle ⇒ ≤ 1 other edge), black edges form a forest of max degree ≤ 2 ⇒ S decomposable (3-cycles = II,
+   remaining edges = I).  [Fibre system: one triangle per 3-cycle with singleton fibres, one 2-fibre triangle per
+   black edge.]
+Formalization strategy: every lemma is "local": it concerns the ≤ 2 triangles at a vertex and the triangles
+meeting its link, plus the razval gluing. Represent local configurations by small explicit fibre systems on
+`Fin k` (k ≤ 10) and discharge each figure-case by `decide` on the local picture, after a general lemma
+transporting a global fibre system to the local picture around v (rows of dead ends determined; at most two
+triangles at each vertex). The razval gluing lemma is the only global step. Estimated 8–15k lines.
+Prerequisite also for Thm 5.11 / Cor 5.12: non-decomposability of E6 and X6 (local configuration check, see
+journal), enumeration of mutation-finite classes of order ≤ 7 with decomposition certificates.

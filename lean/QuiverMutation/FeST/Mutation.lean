@@ -140,4 +140,18 @@ theorem mutFinite_of_sub {m n : ℕ} {X : Mat m} {Y : Mat n} (hY : MutFinite Y) 
   funext i j
   exact h i j
 
+/-- **[FeST, Lemma 6.4]**: if a full subquiver `S₁` of `S` is mutation equivalent to `S₀`, then some quiver
+mutation equivalent to `S` contains `S₀` as a full subquiver. -/
+theorem fest_lemma_6_4 {m n : ℕ} (B : Mat n) (e : Fin m ↪ Fin n) (S0 : Mat m)
+    (h : MutEquiv (B.submatrix e e) S0) :
+    ∃ B' : Mat n, MutEquiv B B' ∧ ∃ e' : Fin m ↪ Fin n, B'.submatrix e' e' = S0 := by
+  obtain ⟨ks, π, hks⟩ := h
+  refine ⟨mutateSeq (ks.map e) B, ⟨ks.map e, 1, rfl⟩, π.symm.toEmbedding.trans e, ?_⟩
+  have h1 : (mutateSeq (ks.map e) B).submatrix e e = relabel π S0 := by
+    rw [← hks]; exact (gmutateSeq_submatrix e B ks).symm
+  funext a b
+  have := congrFun (congrFun h1 (π.symm a)) (π.symm b)
+  simp only [Matrix.submatrix_apply, relabel_apply, Equiv.apply_symm_apply] at this
+  simpa using this
+
 end QuiverMutation.FeST
