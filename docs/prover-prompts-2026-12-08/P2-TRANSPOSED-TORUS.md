@@ -280,3 +280,19 @@ Settled (modulo the cited Los / Orevkov / equisingular-connectedness facts): (i)
 holomorphic projection coordinates; (ii) minimal scans of irreducible singularities; (iii) minimal scans when all branches
 are real and smooth; (iv) the explicit families (transposed torus, Lissajous/wiring — Lean). Open: strand reduction for
 non-minimal scans; minimal scans of multi-branch singularities with singular or non-real branches.
+
+---
+# Follow-up 19 (astraprover): algebraic links of braid index 3 have a unique minimal braid class
+No published link analogue of Los found (Los Thm 1.1 / Cor 1.2 are for knots; text: docslib.org/doc/5779077).
+**Theorem (posted).** Every algebraic link of braid index 3 has a single conjugacy class of minimal braids; hence (Orevkov)
+all minimal positive scans of it are positive-isotopic, including singular and non-real branches. Proof via
+Birman–Menasco's closed-3-braid classification / nondegenerate flype criterion (arXiv:0802.1072 §3.3): a second class
+needs a flype word aᵘbᵛaʷbᵋ (|v| ≥ 2, u, w ∉ {0, ε, 2ε}, u, w, v+ε distinct) in the canonical class. 3 components: pure
+word, linkings u/2, w/2, (v+ε)/2 distinct, but algebraic linkings attain their minimum twice. 2 components (cusp T(2,p) +
+smooth branch, ℓ = 2q < p or ℓ = p; canonical braid Δ^{2q}a^{p−2q} or Δ^p, |tr| ≤ 2 in SL₂(ℤ)): tr = 2 − 2pℓ + 4(εp−1)xy
+for the flype word is outside [−2, 2] or the word is degenerate. 1 component: Los. Orientation: complex conjugation
+handles unoriented isotopy.
+**Coordinator check** (`checks/p2_index3_check.py`, `.out`): (1) the trace formula tr(aᵘbᵛaʷbᵋ) = 2 − (u+w)(v+ε) + εuvw;
+(2) |tr| ≤ 2 for all canonical braids Δ^{2q}a^{p−2q}, Δ^p (p ≤ 15); (3) brute force |u|, |v|, |w| ≤ 14: no nondegenerate
+flype word with 2- or 3-component algebraic link data (as above, computed from the word) has |tr| ≤ 2. The
+Birman–Menasco criterion itself is cited, not checked.
