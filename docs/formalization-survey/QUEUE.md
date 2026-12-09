@@ -49,7 +49,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | RUNNING as SMALL2 (adf6ce74d401b9c40), after FIN |
 | FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | RUNNING as SMALL2 (adf6ce74d401b9c40) |
 | BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | DONE (CKW + CKA: braidOrbit_theoremA, cor1, braidOrbit_iff_mutEquiv) |
-| SKEW | §3.5 skew-symmetrizable port of the decider | blueprint first |
+| SKEW | §3.5 skew-symmetrizable port of the decider | RUNNING (adedb94cffc8be67e), blueprint first |
 | RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | |
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |
@@ -61,7 +61,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | KAC | DONE (Kac/: 5,933 lines; kac_theorem over every algebraically closed field (K : Type); elementary fundamental-set step) — Kac's theorem (a)+(b) over algebraically closed fields: S2–S6 of `gab/KAC-BLUEPRINT.md` §5 (orientation-independence of I_α(q), absolutely indecomposables + Galois descent, Lefschetz transfer, indecomposable ⇒ root, root ⇒ indecomposable + real-root uniqueness, counting substitute for K6) | queued (fresh agent from agents/GAB.md HANDOFF) |
 | KACPAR | Kac's theorem part (c): an imaginary root α has a (1 − q(α))-parameter family (needs Lang–Weil / dimension theory of varieties, not in Mathlib) | huge; after GAB's (a)+(b) |
 | SC | §4 sign-coherence for all skew-symmetric B (DWZ or GHKK); then g-vectors w.r.t. non-initial seeds (LAU2 gap) and FK unconditional | DONE (SignCoh/: ~7.3k lines; rootSC_of_isSkew, scBoth_of_isSkew, unconditional Fu–Keller, g-vectors at all seeds, NZ dualities, F constant term 1) |
-| POS | §4 positivity of cluster variables (Lee–Schiffler / GHKK theta functions) for skew-symmetric B0, + FZ IV Conj 5.5 if it comes along | RUNNING as POS2 (a81a16ae9c4dada70; POS stopped after ~1.9k lines of wall-positivity machinery) |
+| POS | §4 positivity of cluster variables (Lee–Schiffler / GHKK theta functions) for skew-symmetric B0, + FZ IV Conj 5.5 if it comes along | RUNNING as POS3 (a05b2b0e51d2a814f); POS2 finished GHKK Thm 1.13 (csd_wall_pos) + thetaF_nonneg; left: theta = Fpoly identification, T1–T4 |
 | FST | §4 mutation-finite classification (FST) | huge |
 | MCM | §4 McMullen Lehmer bound | large |
 | MIRA1 | Collatz-cycle quiver: compile Mira-Cult `turing-machines/collatz/cycle16` (16 states, blank-tape halts iff a nontrivial Collatz cycle exists) with our per-program pipeline (`Exec/PerProgramS.lean`) → explicit quiver pair, MutEquiv ⇔ nontrivial cycle; own Lean proof of the machine's behaviour (or adapted with permission) | DONE (CollatzCycle/: 1,083 lines; collatzCycle_iff_mutEquiv, 9868 vertices) |
