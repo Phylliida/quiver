@@ -1,0 +1,43 @@
+   wall (1, 0) {1: 1}
+   wall (1, 0) {1: 1}
+   wall (1, 0) {1: 1}
+   wall (1, 0) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (1, 1) {1: 2, 2: 2}
+   wall (1, 1) {1: 2, 2: 2}
+   wall (1, 2) {1: 1}
+   wall (2, 1) {1: 1}
+   wall (3, 2) {1: 1}
+   wall (3, 2) {1: 1}
+   wall (3, 2) {1: 1}
+   wall (2, 3) {1: 1}
+   wall (2, 3) {1: 1}
+=== rank2 b=2 (Kronecker), D=7: nontrivial (wall, point) samples 20, NEGATIVE exponents 0 []
+   wall (1, 0) {1: 1}
+   wall (1, 0) {1: 1}
+   wall (1, 0) {1: 1}
+   wall (1, 0) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (0, 1) {1: 1}
+   wall (1, 1) {1: 3, 2: 12, 3: 54}
+   wall (1, 1) {1: 3, 2: 12, 3: 54}
+   wall (1, 2) {1: 3, 2: 12}
+   wall (2, 1) {1: 3, 2: 12}
+   wall (3, 1) {1: 1}
+   wall (3, 1) {1: 1}
+   wall (3, 1) {1: 1}
+   wall (1, 3) {1: 1}
+   wall (1, 3) {1: 1}
+   wall (3, 2) {1: 13}
+   wall (3, 2) {1: 13}
+   wall (3, 2) {1: 13}
+   wall (2, 3) {1: 13}
+   wall (2, 3) {1: 13}
+=== rank2 b=3, D=7: nontrivial (wall, point) samples 29, NEGATIVE exponents 0 []
+=== rank3 Markov, D=6: nontrivial (wall, point) samples 60, NEGATIVE exponents 0 []
+=== rank3 wild acyclic, D=6: nontrivial (wall, point) samples 61, NEGATIVE exponents 0 []

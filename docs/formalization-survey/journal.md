@@ -242,3 +242,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 17:43 SURF2 LAUNCHED = ac935ed73c66008ea (Surfaces2/). FPDEC redirected to formalize Theorem S. Running: POS, FPDEC, COQ4, SC3, SURF2.
 - 2026-12-08 17:48 POS interim: 11 files 1831 lines (Monoid, PushTheta, GCSD, Lex, SignPat, Wall, Walk, JointZero, Incoming, Abel); next joint step A6, rank-2 base, Thm 1.13. Snapshot commit.
 - 2026-12-08 17:52 Saved verbatim P1-PROOF.md and P3-PROOF.md (FPDEC, SC3 notified). POS STOPPED partial (Positivity/ 1920 lines, 13 thms std axioms: change of monoid, ThetaD_pushU, gcsd constancy, lex, signPat, wall/walk reduction, joint zero rank 2, perturbation, abel). Next: joint step A6, rank-2 base, Thm 1.13 induction, theta, T1-T4 -> POS2.
+- 2026-12-08 17:52 POS2 LAUNCHED = a81a16ae9c4dada70. Running: FPDEC, COQ4, SC3, SURF2, POS2.
+- 2026-12-08 17:59 CSD positivity check (corrected) finished; see csd_positivity_D7.out.
