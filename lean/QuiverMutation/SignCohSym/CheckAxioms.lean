@@ -1,4 +1,5 @@
-import QuiverMutation.SignCohSym.Facet
+import QuiverMutation.SignCohSym.Admissible
+import QuiverMutation.SignCohSym.FMax
 
 open QuiverMutation.SignCohSym
 
@@ -12,3 +13,7 @@ open QuiverMutation.SignCohSym
 #print axioms logW_transport_posS
 #print axioms W_transport_negS
 #print axioms W_transport_posS
+#print axioms admissible_region
+#print axioms recip
+#print axioms Fpoly_max_monomial
+#print axioms Fpoly_max_monomial'
