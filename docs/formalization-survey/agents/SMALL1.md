@@ -12,7 +12,23 @@ Send one-line status to main after each.
 - Item 1 KACU DONE (2026-12-08): `KacU/Mat.lean` (289 l), `KacU/Rep.lean` (411 l), `KacU/CheckAxioms.lean`.
   `KacU.kac_theorem_mat` (PhiM, matrix form) and `KacU.kac_theorem_rep` (URep, spaces in Type u, literature
   IsIndec) for `K : Type u`; axioms = propext, Classical.choice, Quot.sound. Build: `lake build QuiverMutation.KacU.CheckAxioms`.
-- Next: item 2 QP3.
+- Item 2 QP3: Prop 4.5 DONE (`QP3/Jac.lean`: `jacobian_algebra_invariant`, `jac_sum_trivial`,
+  `mem_jac_sum_trivial_iff`, `inl_mem_jac_sum_iff`; axioms OK). Remaining DWZ §§2–5 gap: Prop 4.15
+  (reduced part 2-acyclic iff D ≠ 0 + regular map H). Lemma 5.3 is in QP/MutWellDef (ψ construction).
+- FINDING Prop 4.15 "if" direction is FALSE literally: Q: 1⇄2 with a1,a2: 1→2, b1,b2: 2→1, S = (a1+a2)(b1+b2).
+  Collection {(a1,b1),(b2,a2)} (a'_2 = b2, b'_2 = a2; both b'_k a'_k cyclic, maximal) has D = x_{b1a1}·x_{a2b2} = 1
+  (off-diagonal x_{a2a1} = x_{b1b2} = 0), but A_triv = span{a1+a2, b1+b2}, A_red has one arrow each way.
+  Correct: red part 2-acyclic ⟺ ∀ i≠j rank X_ij = min(n_ij,n_ji) ⟺ D ≠ 0 for some collection with consistent
+  orientation (per vertex pair all a_k point the same way).
+- QP3/Reduced.lean BUILT: `reduced_twoAcyclic_iff` (rank form of Prop 4.15 part 1, ungraded = GQP V k Unit 0).
+- QP3 DONE (2026-12-08): Prop415Counter.lean BUILT: `dwz_prop_4_15_if_false` (any field k; (4.1),(4.2), max
+  collection, D = 1, splitting exists, no reduced part 2-acyclic). CheckAxioms OK (5 thms).
+  NOT done: corrected D-form of Prop 4.15 (consistent orientation), Prop 4.15 part 2 (regular map H).
+- Next: item 3 BN72.
+- (old) PLAN QP3/Prop415Counter.lean: concrete QP (Fin 2, arrows a1 a2 : 0→1, b1 b2 : 1→0, S = (a1+a2)(b1+b2)),
+  IsMaxCollection + Dmat definitions, D(mixed collection) = 1, trivSpan block dims = 1 via cder_arr_mul_arr,
+  so no splitting has 2-acyclic reduced part. Skip corrected D-form (heavy: minors, block det, collection combinatorics)
+  and part 2 (regular map H) — report as NOT done.
 
 ## Plan
 KACU design (2026-12-08): Mathlib ACF lemmas are polymorphic; universe-0 lock is in project infra

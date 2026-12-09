@@ -55,3 +55,13 @@ uniqueness of totally proper orderings is Thm 14.3; COQ's §8/§14/§19 numbers 
   isomorphism and reversal). Correct version: with the node at level l sent to σ_l τ_l (l odd) / τ_l σ_l (l even),
   Q(Φ₁(D)) = Q(D) exactly, and Q(Φ(D)) = μ_S Q(D) with S = node faces at even levels. FPST's theorems only use
   mutation equivalence (Prop 6.12), so they stand. Details: `docs/formalization-survey/fpst-conj/PROOF.md`.
+
+## Derksen–Weyman–Zelevinsky, *Quivers with potentials and their representations I* (Selecta 2008, arXiv 0704.0649)
+
+`pr:reduced-2-acyclic` (Prop 4.15; source l.1716), the "if" direction, is false as literally stated (agent SMALL1,
+`QP.dwz_prop_4_15_if_false`, `lean/QuiverMutation/QP3/Reduced.lean`; coordinator re-checked by hand). DWZ allow any
+maximal collection {a_k, b_k} of arrows with b_k a_k a cyclic 2-path, including mixed orientations. Quiver 1 ⇄ 2 with
+a₁, a₂ : 1 → 2, b₁, b₂ : 2 → 1, S = (a₁+a₂)(b₁+b₂), collection {(a₁,b₁), (b₂,a₂)}: D = det[[1,0],[0,1]] = 1 ≠ 0,
+but S⁽²⁾ has rank 1, so the reduced part keeps the 2-cycle. Presumably the intended statement requires consistently
+oriented collections; the correct rank form is proved as `QP.reduced_twoAcyclic_iff`. (The D-form with consistent
+orientation and part 2, the regular map H, are not formalized.)

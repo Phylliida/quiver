@@ -14,7 +14,7 @@ import QuiverMutation.COQ2.FiniteTypeTP
   a triangulation of a once-punctured annulus, which has five chordless cycles covering every arrow
   twice, three of them oriented; winding numbers of a totally proper ordering ([FN, Cor 14.10]) would
   have odd sum, but such a sum is always even ([FN, Cor 16.9]).
-* NOT done: total properness of the elliptic types `E_k^{(1,1)}` (verified by computer in [FN]).
+* The elliptic types `E_k^{(1,1)}` are proved in `COQ3/Elliptic.lean` (kernel-checked certificates).
 -/
 
 namespace QuiverMutation.COQ2

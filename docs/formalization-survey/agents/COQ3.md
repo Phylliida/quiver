@@ -9,7 +9,22 @@ Ex 9.5, 9.6 lattice claims, Ex 10.5-10.7, cosquare matrices Ex 10.1-10.3. Comple
 Lean dir lean/QuiverMutation/COQ3/ (+ may edit COQ/, COQ2/).
 
 ## Current state
-- 2026-12-08: Step 0 COQFIX DONE (build EXIT 0, coordinator messaged). Thm 2.16 DONE: COQ3/LP.lean (fn_thm_2_16, lpSet_eq_polyhedron, std axioms; COQ3/CheckAxioms.lean). NEXT: Thm 19.8.
+- 2026-12-08 END OF SESSION. Build: `lake build QuiverMutation.COQ3.CheckAxioms QuiverMutation.COQ.CheckAxioms
+  QuiverMutation.COQ2.CheckAxioms` EXIT 0; all COQ3 headline theorems ⊆ {propext, Classical.choice, Quot.sound}.
+- DONE: Step 0 (COQFIX); FN Thm 2.16 (LP.lean: fn_thm_2_16, lpSet_eq_polyhedron); Thm 19.8 (Braid3.lean:
+  fn_thm_19_8); Prop 16.12 E6/E7/E8^(1,1) (Elliptic.lean: fn_prop_16_12_E{6,7,8}_11; EllCert.lean generic
+  certificate meta-theorem; data Ell/ 288 generated files, 18 MB: E6 49, E7 506, E8 5739 quivers up to
+  relabelling; E8 build ≈ 10 CPU-h, 17 min wall); Ex 9.5/9.6 lattice claims (Lattice9.lean); cosquares
+  Ex 10.1-10.3 (Cosquare.lean); Ex 10.6 mod-3 criterion + non-conjugacy (Trees8.lean).
+- NOT DONE: Ex 10.5 (Δ of the six 6-vertex trees; "six trees"), Ex 10.6 (Δ equality of the two trees,
+  d_7 congruence, "sole example n ≤ 8"), Ex 10.7 (47/37/5 counts, Fig 2 d_8 congruence/non-conjugacy,
+  Fig 3 conjugacy). Plan: general leaf lemma Δ(B) = (t-1)Δ(B') + t b² Δ(B'∖p) for last vertex a leaf with
+  parent p at any position; with parent<child labelling every vertex subset's max vertex is a leaf or
+  isolated, so the recursion stays inside prefix/induced submatrices (no relabelling). Fig 2 transcriptions
+  validated in /tmp/coq3/trees9.py (Δ matches); no simple q(M) mod p criterion found for Fig 2.
+- Regeneration: scripts in docs/formalization-survey/coq3/scripts (mclass.py → /tmp/coq3/ell/X.json;
+  cert.py (Λ orders, E6/E7) or prop.py (propagation, E8); gen.py → X_data.json; emit2.py NAME DATA OUTDIR
+  CHUNK with chunks E6 10, E7 25, E8 50). Scripts use /tmp/coq3/ell paths.
 
 ## Plan
 0. COQFIX. DONE.
