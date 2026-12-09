@@ -49,7 +49,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | SPEC | §2.9 R15.2 Perron gap, R16, m-bound | DONE by SMALL2 except the m-bound (SpecBounds/: perron_gap with own Hadamard inequality, R16 sign tests); m-bound needs the R15.3 endpoint certificate (>1.5k lines, plan in agents/SMALL2.md) |
 | FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | DONE by SMALL2 (FinChecks/: 21 files, 67 theorems) |
 | BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | DONE (CKW + CKA: braidOrbit_theoremA, cor1, braidOrbit_iff_mutEquiv) |
-| SKEW | §3.5 skew-symmetrizable port of the decider | RUNNING: SKEW2 (a8339b8d4a90596f9) M1 (SKEW did M0 + M1 group 1); SKEWUG (ad20526cdd13e6c73) M4; SKEWP (a0f128ecaac58e3f8) M3 |
+| SKEW | §3.5 skew-symmetrizable port of the decider | RUNNING: SKEW2 (a8339b8d4a90596f9) M1 (SKEW did M0 + M1 group 1); SKEWUG M4 DONE (ddb8c592) except affine macro → SKEWAFF (a4b78bfb428b7d600); SKEWP (a0f128ecaac58e3f8) M3 |
 | RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | RUNNING (a9104abe60a341696), plan first |
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | |

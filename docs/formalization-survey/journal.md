@@ -290,3 +290,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:46 SKEWP: thmPS_st etc. staged on STAllS (∀ symmetrizable upper-labelled B, SpeyerThomasS) — NOT done until SKEW2 lands speyerThomasS; igusaSchiffler_nondegS unconditional. Snapshot (staging only).
 - 2026-12-08 22:51 SKEWUG: blueprint §4.5 root-test criterion FALSE (C4 counterexample, re-checked); replaced by descent criterion; play_lengthS, root_string_periodS, shearS. 28 std lines. Commit.
 - 2026-12-08 22:55 SKEWUG DONE (M4 except sharp m_u and computable rootTestCS/accelPolyS = Affine/ macro port ~9k, incl. braid relations for couplings (-1,-2),(-1,-3) in Sort.lean). Commit. Next: SKEWAFF for the affine macro port.
+- 2026-12-08 22:56 SKEWAFF LAUNCHED = a4b78bfb428b7d600. Running: SURF4, SKEW2, SKEWP, RESTO, SKEWAFF.
