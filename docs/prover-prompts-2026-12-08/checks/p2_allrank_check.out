@@ -1,0 +1,15 @@
+(A) m=1 s=1: H_(s,N) -> H_(s,m)·Δ_s² by 1 top deletions: True
+(A) m=1 s=2: H_(s,N) -> H_(s,m)·Δ_s² by 2 top deletions: True
+(A) m=2 s=1: H_(s,N) -> H_(s,m)·Δ_s² by 1 top deletions: True
+(A) m=2 s=2: H_(s,N) -> H_(s,m)·Δ_s² by 2 top deletions: True
+(A) m=3 s=1: H_(s,N) -> H_(s,m)·Δ_s² by 1 top deletions: True
+(A) m=1 s=3: H_(s,N) -> H_(s,m)·Δ_s² by 3 top deletions: True
+(A) m=3 s=2: H_(s,N) -> H_(s,m)·Δ_s² by 2 top deletions: True
+(A) m=2 s=3: H_(s,N) -> H_(s,m)·Δ_s² by 3 top deletions: True
+(B) n=2 m=1: Δ_n² ≡ Δ_m²·H_(m,s)·H_(s,m)·Δ_s²(top): True (class size 1)
+(B) n=3 m=1: Δ_n² ≡ Δ_m²·H_(m,s)·H_(s,m)·Δ_s²(top): True (class size 8)
+(B) n=3 m=2: Δ_n² ≡ Δ_m²·H_(m,s)·H_(s,m)·Δ_s²(top): True (class size 8)
+(B) n=4 m=1: Δ_n² ≡ Δ_m²·H_(m,s)·H_(s,m)·Δ_s²(top): True (class size 1654)
+(B) n=4 m=2: Δ_n² ≡ Δ_m²·H_(m,s)·H_(s,m)·Δ_s²(top): True (class size 1654)
+(B) n=4 m=3: Δ_n² ≡ Δ_m²·H_(m,s)·H_(s,m)·Δ_s²(top): True (class size 1654)
+(C) n=3, length 7: 26 divisible words x 8 cuts = 208 instances (128 with no written Δ² block avoiding the cut); failures: []

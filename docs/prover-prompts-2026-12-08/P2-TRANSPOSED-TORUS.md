@@ -71,3 +71,25 @@ rank 5 (225 states) and rank 6 (2535 states) never reaches rank 3. Open: the alg
   equivalences; (d) theorem instances for V ∈ {∅, 1, 2, 12, 21, 22} × 8 words × 7 cuts: from V₁X₁1Y₁ (rank 4), positive
   moves + positive top Markov moves with rank ≤ 5 reach rank 3, always inside the class of V·X·Y (≤ 58,670 states).
 * Open: general rank, and blocks only exposed by Artin sequences crossing the insertion.
+
+---
+# Follow-up 4 (astraprover): bottom folds of full-twist positive braids, all ranks
+
+**Claim.** If a positive n-strand word represents a braid divisible by Δ_n² in the positive monoid (or some linear cut of
+it does), then its bottom fold at any cut is positive-isotopic to it by top-only moves (temporary top stabilizations
+allowed), including twists exposed only by Artin relations across the insertion.
+**Proof outline (posted).** Block swaps H_{u,v}; Fact 1 (H_{s,m+s} reduces by s top deletions to H_{s,m}Δ_s²); Fact 2
+(monotone non-crossing top strands ⇒ P·(H_{n,s})₁); normalize the cut (right factors σ_i, i ≥ 2, cross the marker); right
+greedy form X = A·F[1,r] (divisors of Δ_n² have ≤ 2 simple factors), encoded by a subset I and the marked strand j;
+block factorization Δ_n² ≡ Δ_m²H_{m,s}H_{s,m}Δ_s² gives a positive detour adding/removing terminal blocks K above j;
+clear I above j ⇒ X simple ⇒ Coxeter-prefix lemma; the written-split assumption follows from the left-gcd argument in
+the divisibility lattice (Δ⁻²X₁ ≼ X₁, B₁ left-coprime ⇒ X₁ ≼ Δ²).
+**Coordinator review:** logic read through (normalization, greedy-form structure, block factorization, transport of V
+through (H_{s,n})₁, lattice step) — no gap found; the crossing-count bookkeeping for the detour was checked only at the
+level of the stated invariants. **Checks** (`checks/p2_allrank_check.py`, `.out`): (A) Fact 1 for (m,s) ∈ {(1,1),(1,2),
+(2,1),(2,2),(3,1),(1,3),(3,2),(2,3)}; (B) the block factorization for all splits with n ≤ 4; (C) n = 3: all 26 positive
+words of length 7 divisible by Δ₃², all 8 cuts (208 instances, 128 of them with no written Δ² block avoiding the cut):
+every fold returns to the word's class with rank ≤ 5. All pass.
+**Status of P2:** this settles bottom folds whenever the scan braid contains a full twist on its own strand count —
+which by Franks–Williams forces minimal index; strand reduction for non-minimal scans of algebraic divides (and the
+passage between different scans / divides) remains open.
