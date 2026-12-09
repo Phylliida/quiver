@@ -28,3 +28,13 @@ with B_ij = 0 is a label commutation (r_j = B_ij = 0 and s_i = (μ_i B)_ji = −
 are exactly commutations at zero entries and cancellations of equal adjacent letters (`Moves.lean`); (3) the label word
 of d wᵐ d^rev is D Lᵐ D^rev because w restores B labelled; (4) the word lemma is the standard confluence for
 right-angled Coxeter-type rewriting. Lean formalization: queued (agents paused 2026-12-09).
+
+**Shorter proof for Lean (astraprover follow-up; coordinator-read, correct).** Oriented normalization only (forward
+`Step`s: commutations at zero entries and cancellations — `bubble_moves`/`normalize_moves` already build these; the
+current `Moves` is `EqvGen`, so record `ReflTransGen Step` instead). Lexicographically minimize (|w|, |d|) over reachable
+B, restoring w of order m > 1 at B, path d : P → B. D Lᵐ D^rev normalizes to empty; take its **first deletion**: the two
+erased occurrences of a label a have only a-commuting letters between them in the original word. Cases: inside D or
+D^rev (shortens d); inside one L (shortens w); across L copies (as before); D–L: d ≃ d₀i, w ≃ iu, and the loop
+i(iu)i ≃ ui at the endpoint of d₀ has length |w| — shortens d; L–D^rev dually; D–D^rev: d ≃ d₀i with every label of L
+commuting with a, so iwi ≃ wii ≃ w at the endpoint of d₀ — shortens d. No trace-monoid confluence needed.
+Lean port: astraprover volunteered (2026-12-09), dir `Restoring/`.
