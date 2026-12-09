@@ -268,3 +268,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 21:03 SKEW blueprint: re-prove 272 chain with symmetrizer, ~55-65k lines M0-M5; largest block ST for species 11-14k; new-math items: weighted pattern lemma, classification-free norm-2 arguments, twisted-affine real-root test (root-string period). Folding route rejected (Demonet persistence). Decision: SKEW continues M0 then M1 itself (5-agent cap); split M1/M3/M4 across agents when slots free.
 - 2026-12-08 21:09 POS2 milestone (3): GHKK Thm 1.13 skew-symmetric (csd_wall_pos, gcsd_wall_pos) — coordinator verified: no sorry, 28 axiom lines all standard, statement read. Snapshot commit.
 - 2026-12-08 21:20 SKEW M0 done (RootsS, UnfoldS: Kac for symmetrizable GCMs via unfolding, CompanionS, STStmtS); interfaces M1/M3/M4 fixed in BLUEPRINT §8. Snapshot commit.
+- 2026-12-08 21:20 SURF3 part (1): FST Thm 13.3 decomposable_iff_gluing, mutFinite_of_gluing. Snapshot commit.
