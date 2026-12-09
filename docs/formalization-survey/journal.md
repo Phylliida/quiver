@@ -284,3 +284,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:23 SKEW2: Ext1S done (Happel–Ringel, Riedtmann–Schofield, homExt_acyclic for species). Snapshot.
 - 2026-12-08 22:26 POS3 DONE: positivity theorem (T1-T4) for skew-symmetric cluster algebras, 48 std axiom lines, statements read. Commit + SURVEY row.
 - 2026-12-08 22:26 SKEWP LAUNCHED = a0f128ecaac58e3f8 (SKEW M3). Running: SMALL2, SKEWUG, SURF4, SKEW2, SKEWP.
+- 2026-12-08 22:38 SMALL2 DONE: SpecBounds (perron_gap, Hadamard, R16 sign tests; 13 std lines); m-bound not done. Commit. Next: RESTO.

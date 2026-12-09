@@ -46,7 +46,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | CONGMA | Lean: the earlier acyclic rank-4 census found 11 genuine pairs of acyclic quivers with integrally congruent companions that are not reflection equivalent — certify them (congruence by decide; non-equivalence via `CK.mutEquiv_iff_reflEquiv` + finite reflection-class enumeration) ⇒ on mutation-acyclic quivers congruence is strictly coarser than the braid orbit (`CK.braidOrbit_iff_mutEquiv`); also whether FN's big pair is in one signed braid orbit | DONE (CongMA/: congruence_strictly_coarser, genuine_pairs; FN big pair braid orbit still open, no mod-m obstruction for m ≤ 27) |
 | BN72 | §2.7 Burcroff–Neville Conj 7.2 counterexample; ESC C-entries → ∞ | infra SignCoherence/ |
 | LOWB | §2.8 descent lower bounds (any move rule, Kronecker M/2, kernel descent Θ(max)) | |
-| SPEC | §2.9 R15.2 Perron gap, R16, m-bound | RUNNING as SMALL2 (adf6ce74d401b9c40), after FIN |
+| SPEC | §2.9 R15.2 Perron gap, R16, m-bound | DONE by SMALL2 except the m-bound (SpecBounds/: perron_gap with own Hadamard inequality, R16 sign tests); m-bound needs the R15.3 endpoint certificate (>1.5k lines, plan in agents/SMALL2.md) |
 | FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | DONE by SMALL2 (FinChecks/: 21 files, 67 theorems) |
 | BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | DONE (CKW + CKA: braidOrbit_theoremA, cor1, braidOrbit_iff_mutEquiv) |
 | SKEW | §3.5 skew-symmetrizable port of the decider | RUNNING: SKEW2 (a8339b8d4a90596f9) M1 (SKEW did M0 + M1 group 1); SKEWUG (ad20526cdd13e6c73) M4; SKEWP (a0f128ecaac58e3f8) M3 |

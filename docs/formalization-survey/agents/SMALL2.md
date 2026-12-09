@@ -9,12 +9,10 @@ Two items in order (each finished before the next):
    sign tests, m-bound m <= 1 + 241 n ceil(log2 H). Reuse SpectralData.rho_ge_gap, least_thr_le_mGap.
 
 ## Current state
-- FIN nearly done (2026-12-08): files in lean/QuiverMutation/FinChecks/: TableTennis, Markov (C3), Transport, Register5 (C4),
-  SelfCancel (C5,C6), FrozenRow, Gadgets, FlatRegister, Register11, Cycle4, LinCert, Register14, Register16, Register18,
-  Register23, Baseline19, Pfaffian, Spectrum, Rank4, PermCert, CheckAxioms. All compile with lake env lean except PermCert
-  (decide +kernel slow; investigating). Full lake build + #print axioms pending.
-- SPEC not started. Scouting: Mathlib lacks Hadamard's inequality (needed for R15.2); has Vandermonde det, Bertrand,
-  Matrix.charpoly_pow_card (finite fields), Mahler measure (Analysis/Polynomial/MahlerMeasure.lean).
+- DONE 2026-12-08. FIN: lean/QuiverMutation/FinChecks/ (21 files, 3114 l), `lake build QuiverMutation.FinChecks.CheckAxioms`
+  green (67 theorems, standard axioms); committed by coordinator. SPEC: lean/QuiverMutation/SpecBounds/ (5 files, 767 l),
+  `lake build QuiverMutation.SpecBounds.CheckAxioms` green: perron_gap (R15.2), R16 sign tests. m-bound not done (see log).
+  Retired: lean/old/FinChecks/Scratch.lean.
 
 ## Plan
 - Read INVARIANTS C3-C6, CONSTRUCTIONS [num] rows, find scripts.
@@ -83,3 +81,29 @@ Two items in order (each finished before the next):
   INVARIANTS B5/C2/D1 (outside C3-C6 scope); [paper] minimality claims (5 coords; weighted 4); group-theoretic
   [paper] descriptions (fiber products, F7 stabilizer, "every restoring word is a power of T", optimal corank).
 - NEXT: SPEC.
+
+## SPEC log
+- Plan: (1) SignTest.lean (R16: odd-power sign lemma; sgn(s a + s^-1 b) = sgn F(rho), F = X^{2j}A^q + D^q).
+  (2) PerronGap (R15.2): F = minpoly Z rho, d = deg F <= n; p prime in (4d,8d] (Bertrand); roots a_i of F and a_i^p
+  distinct & disjoint (strict dominance + embeddings sending a root to rho); Vandermonde of 2d nodes:
+  |V|^2 = |disc F| |disc F_p| |N(F(rho^p))|^2 with N(F(rho^p)) = p^d N(G(rho)) (expand_card Frobenius), discs nonzero
+  integers (Algebra.discr_powerBasis_eq_prod, discr_isIntegral); Hadamard |V| <= (2d)^d rho^{d(p+1)(2d-1)} (prove
+  Hadamard via LDL/gramSchmidt: det(A^H A) = prod D_jj <= prod ||a_j||^2). Then p/(2d) <= rho^{(p+1)(2d-1)} and
+  (8d+1)(2d-1) <= 16 d^2. "simple" hypothesis not needed.
+  (3) m-bound: needs endpoint bound H^{3n} (R15.3: adjugate identity + Mahler) — assess after (2).
+- SPEC: SignTest.lean (R16) DONE (compiles). Hadamard.lean DONE (hadamard_cols/rows, Gram-Schmidt, ~115 l).
+- R15.2 plan (resultant route, Mathlib Resultant/Basic.lean: resultant_eq_prod_eval, resultant_map_map):
+  V1 det V(append a b) = det V(a) det V(b) prod_{i,j}(b_j - a_i); V2 |det V(v)|^2 = prod_i prod_{j!=i}|v_i-v_j|;
+  G1 monic P in Z[X], P.map = prod(X - a_i), a inj => |det V(a)| >= 1 (= |Res(P,P')|);
+  G2 prod_i H(a_i) = cast Res_Z(P,H); Frobenius F(X^p) = F^p + pH; Conj via
+  IntermediateField.exists_algHom_of_splits_of_aeval on K = adjoin Q (rootSet F C); G = minpoly Z rho^p has roots a_i^p.
+- PerronGap.lean: exists_root_family, frobenius_dvd, exists_conj compile. Next: dist/disj/G-family/final.
+- 2026-12-08 R15.2 DONE: PerronGap.lean perron_gap (+Hadamard, VandBound); R16 DONE (SignTest). lake build SpecBounds.CheckAxioms green, standard axioms. Next: assess m-bound.
+- 2026-12-08 SPEC final: R15.2 (perron_gap) and R16 (sign_linear_query etc.) DONE, standard axioms.
+  m-bound NOT done: the paper statement concerns the endpoint-based certificate of R15.3 (endpoints
+  −λ₋(e_k)/λ₊(e_k) ≤ H^{3n} via adjugate identity adj(c−xI) = (−1)^{n−1}adj(Uᵀ+xU)U and Mahler-measure value bounds
+  |P(ρ)| ∈ [H^{−2(n−1)}, H^n]); none of these notions exist in the library (CertStage uses cCⁿρ² < ρ^{2m}, already
+  bounded by least_thr_le_mGap). Also the constant 241 needs log₂(1+1/231) ≥ 1.5/241 (margin 7.6e-6), i.e.
+  (232/231)^482 ≥ 8, not the library's Bernoulli bound (1/231). Plan for a successor: formalize R15.3 endpoints
+  (define λ± via SpectralData yp/ym duals), adjugate identity, Mahler bound (Mathlib Analysis/Polynomial/MahlerMeasure,
+  NumberTheory/MahlerMeasure), then the certificate-passing criterion; est. >1500 lines.
