@@ -259,3 +259,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 20:26 all-rank fold theorem: checks (A)(B)(C) all pass; recorded.
 - 2026-12-08 20:29 COQ4 DONE: Ex 10.5-10.7 complete (tree_classification n≤9, fn_ex_10_5/6/7, fig3_drawn_erratum). Reviewing.
 - 2026-12-08 20:31 COQ4 committed 0822982c. SMALL2 LAUNCHED = adf6ce74d401b9c40 (FIN then SPEC). astraprover: stack theorem + 4-strand circular example (positive conjugacy vs cut); check p2_stack_check.py running. Running: SURF2, POS2, FPDEC2, TRANSLISS, SMALL2.
+- 2026-12-08 20:31 stack theorem + circular example: checks all pass; recorded.

@@ -1,0 +1,20 @@
+(E1) every chain step is a single circular Artin move: True
+(E2) 11231231231232 is (up to rotation + Artin) Δ4²·21: True
+(E3) pairs (starting strands 0..3) crossing < 2 times at each cut:
+   cut 1 [((0, 2), 1)]
+   cut 2 [((1, 2), 1)]
+   cut 3 [((0, 1), 1), ((0, 2), 1)]
+   cut 4 [((0, 1), 1)]
+   cut 5 [((0, 1), 0)]
+   cut 6 [((0, 2), 1)]
+   cut 7 [((1, 2), 1)]
+   cut 8 [((1, 3), 1), ((2, 3), 1)]
+   cut 9 [((1, 3), 1), ((2, 3), 1)]
+   cut 10 [((2, 3), 1)]
+   cut 11 [((1, 3), 1)]
+   cut 12 [((0, 1), 1), ((0, 3), 1)]
+   cut 13 [((0, 1), 1)]
+   cut 14 [((0, 1), 1)]
+   every cut has such a pair (so no Δ4² Artin divisor at any literal cut): True
+(S) r=2 stacks on Δ3² cores, MAXR=5: 25/25 reduce to the core class; capped 0; not reached 0
+(S) r=2 stacks on Δ3² cores, MAXR=6: 25/25 reduce to the core class; capped 0; not reached 0

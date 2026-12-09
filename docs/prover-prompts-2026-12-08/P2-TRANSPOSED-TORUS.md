@@ -93,3 +93,18 @@ every fold returns to the word's class with rank ≤ 5. All pass.
 **Status of P2:** this settles bottom folds whenever the scan braid contains a full twist on its own strand count —
 which by Franks–Williams forces minimal index; strand reduction for non-minimal scans of algebraic divides (and the
 passage between different scans / divides) remains open.
+
+---
+# Follow-up 5 (astraprover): stacks of endpoint folds; positive conjugacy vs a cut
+
+* **Stack theorem.** A positive word on m+r strands containing each of σ₁,…,σ_r exactly once, whose core (delete them,
+  lower the rest by r) admits Δ_m² at some linear cyclic cut, is top-positive-isotopic to its core (group the low letters
+  into one Coxeter word C, run the full-twist proof with C as the marker, reorder C to σ₁⋯σ_r by flips, then repeated
+  Coxeter-prefix deletions). Covers successive endpoint folds at either boundary of a full-twist scan.
+* **Example (positive conjugacy ≠ a cut).** 4-strand circular word 11312132121332, reached from 11231231231232 (a cyclic
+  form of Δ₄²·21) by a 7-step circular Artin chain; at each of its 14 literal cuts some pair of strands crosses < 2 times
+  (crossing counts are Artin-invariant), so no cut has Δ₄² even as an Artin divisor.
+* **Coordinator check** (`checks/p2_stack_check.py`, `.out`): every chain step is a single circular Artin move; the start
+  word is Δ₄²·21 up to rotation and Artin moves; the crossing counts at all 14 cuts match the stated pairs (count 0 at
+  cut 5); stack-theorem instances (r = 2 low letters inserted at random into Δ₃² cores, 25 cases): all reduce to the core
+  class with top-only moves at rank ≤ 5.
