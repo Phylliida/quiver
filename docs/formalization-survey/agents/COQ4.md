@@ -7,11 +7,17 @@ two 8-vertex trees; d_7 congruence mod 3; sole example n ≤ 8), Ex 10.7 (47 tre
 Fig 3: cosquares GL(9,ℤ)-conjugate, explicit matrices). Lean dir lean/QuiverMutation/COQ4/.
 
 ## Current state
-- 2026-12-08. Files (lean/QuiverMutation/COQ4/): LeafRec, SubsetRec, TreeDefs, TreeGraph, TreeData (generated),
-  TreeEnum, MinorComp, TreeFacts, Ex105, Ex106 — all BUILD. Ex107 (460 lines) building in background
-  (log /tmp/coq4/ex107.log). Ex106Taylor (t ← t+1 reformulation) written, not yet built. CheckAxioms written.
-- Remaining: build Ex107 + Ex106Taylor + CheckAxioms, check axioms, final report. Erratum (Fig 3 pair 3
-  right) reported to main.
+- 2026-12-08 DONE. Final rebuild of CheckAxioms (incl. Ex107Data) EXIT 0, 23/23 headlines clean. All COQ4 modules build;
+  `lake build QuiverMutation.COQ4.CheckAxioms` succeeded; every headline theorem depends only on
+  [propext, Classical.choice, Quot.sound]. No sorry/native_decide.
+- Headlines: alexPoly_leaf_gen (LeafRec), apoly_spec (SubsetRec), alexPoly_eq_treePoly (TreeDefs),
+  parGraph_isTree / exists_parGraph_iso (TreeGraph), tree_classification / treeList_noniso (TreeEnum),
+  alexLattice_dvd (MinorComp), fn_ex_10_5(+_factor) (Ex105), fn_ex_10_6_alex/_sole/_lattice/_distinguished
+  (Ex106), fn_ex_10_6_taylor(+_left) (Ex106Taylor), fn_ex_10_7_trees/_unique/_pairs/_factor/_fig2/_fig3,
+  fig3_drawn_erratum (Ex107; data + heavy kernel decides in Ex107Data, ~6.5 min).
+- Build times: TreeEnum ~55 s, Ex106 ~60 s, Ex107Data ~6.5 min, rest seconds.
+- Not done / notes: FN Ex 10.6 "alternatively evaluate p(t) at the cosquare" is COQ3's fn_ex_10_6_mod3
+  (identity order only). PLAN.md (coq/) not edited (not my folder): coordinator may add rows.
 
 ## Plan
 A. Python (docs/formalization-survey/coq4/scripts): enumerate trees n ≤ 9 as parent arrays (par k < k),

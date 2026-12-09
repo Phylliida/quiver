@@ -4,6 +4,9 @@ import QuiverMutation.COQ2.Exceptional
 /-!
 # [FN, Example 10.7]: data (figure quivers, certificates, kernel computations)
 
+This file contains the definitions and all kernel computations; the theorems described below are
+stated and proved in `QuiverMutation.COQ4.Ex107`.
+
 [FN] S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604 (version of May 15, 2026).
 
 "Among 47 pairwise non-isomorphic trees on 9 vertices, 37 trees give rise to tree quivers with unique

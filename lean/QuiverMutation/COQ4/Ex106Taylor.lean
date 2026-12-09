@@ -41,9 +41,9 @@ lemma coeff3_comp (f : ℤ[X]) (hf : f.natDegree ≤ 7) :
     (f.comp (X + 1)).coeff 3 =
       f.coeff 3 + 4 * f.coeff 4 + 10 * f.coeff 5 + 20 * f.coeff 6 + 35 * f.coeff 7 := by
   conv_lhs => rw [f.as_sum_range' 8 (by omega)]
-  rw [sum_comp]
-  simp only [monomial_comp, finset_sum_coeff, coeff_C_mul, coeff_X_add_one_pow,
-    Finset.sum_range_succ, Finset.sum_range_zero]
+  rw [sum_comp, finset_sum_coeff]
+  simp only [monomial_comp, coeff_C_mul, coeff_X_add_one_pow]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero]
   norm_num [Nat.choose]
   ring
 
@@ -70,15 +70,16 @@ theorem fn_ex_10_6_taylor (U : Mat 8) :
     unfold alexLattice minorSpan at hf
     induction hf using Submodule.span_induction with
     | mem x hx =>
-      obtain ⟨g1, g2, rfl⟩ := hx
+      obtain ⟨g1, g2, hx⟩ := hx
+      rw [hx]
       exact h g1 g2
-    | zero => simp [Int.ModEq]
+    | zero => rw [zero_comp, coeff_zero]
     | add x y _ _ hx hy =>
       rw [add_comp, coeff_add]
-      exact (hx.add hy).trans (by simp [Int.ModEq])
+      simpa using hx.add hy
     | smul a x _ hx =>
-      rw [smul_comp, coeff_smul, smul_eq_mul]
-      exact (hx.mul_left a).trans (by simp [Int.ModEq])
+      rw [zsmul_eq_mul, mul_comp, ← C_eq_intCast, C_comp, coeff_C_mul]
+      simpa using hx.mul_left a
 
 /-- **[FN, Example 10.6]** For the left quiver of (10.1) (any cyclic ordering), the coefficient of
 `t³` of `g(t + 1)` vanishes mod 3 for every polynomial `g` of the spanning set of `𝐝₇(Q, t)`. -/

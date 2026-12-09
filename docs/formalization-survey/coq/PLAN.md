@@ -129,3 +129,12 @@ in the journal; corrected version not formalized), §9–§10 example computatio
 15.7, Cor 15.8 (subsumed by Neville Rem 1.2), Cor 15.12, Prop 16.10, 16.12, Cor 19.3, Prop 19.5,
 Thm 19.8; Neville Lemmas 4.1/4.2/4.6/4.7 (not needed), Prop 3.21, Cor 6.2, 6.6–6.8.
 (Many of these were later done by COQ2; see `docs/formalization-survey/agents/COQ2.md`.)
+
+## COQ4 (2026-12-08)
+| FN | Lean |
+|---|---|
+| Ex 10.5 (six 6-vertex trees, Δ, factorizations) | `COQ4.fn_ex_10_5`, `fn_ex_10_5_factor` |
+| Ex 10.6 (Δ coincidence, sole for n ≤ 8, d₇ mod-3 lattice, Taylor form) | `fn_ex_10_6_alex`, `fn_ex_10_6_sole`, `fn_ex_10_6_lattice`, `fn_ex_10_6_distinguished`, `fn_ex_10_6_taylor` |
+| Ex 10.7 (47 trees, 37 unique, five pairs, Fig 2 non-conjugacy, Fig 3 conjugacy) | `fn_ex_10_7_trees`, `fn_ex_10_7_unique`, `fn_ex_10_7_pairs`, `fn_ex_10_7_fig2`, `fn_ex_10_7_fig3` |
+| Fig 3 third pair typo (right quiver b5→a5 should be b5→a4) | `fig3_drawn_erratum` |
+| general | `alexPoly_leaf_gen`, `alexPoly_eq_treePoly`, `tree_classification` |

@@ -257,3 +257,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 20:15 astraprover rank-3 full-twist fold theorem: coordinator check all pass (a)-(d). Recorded.
 - 2026-12-08 20:26 astraprover: all-rank bottom-fold theorem for words divisible by Δ_n² (block swaps H_{u,v}, Fact 1/2, Garside normalization, lattice gcd argument). Logic review OK; running p2_allrank_check.py ((A) fact 1, (B) block factorization n≤4, (C) n=3 length-7 instances incl. non-written).
 - 2026-12-08 20:26 all-rank fold theorem: checks (A)(B)(C) all pass; recorded.
+- 2026-12-08 20:29 COQ4 DONE: Ex 10.5-10.7 complete (tree_classification n≤9, fn_ex_10_5/6/7, fig3_drawn_erratum). Reviewing.
