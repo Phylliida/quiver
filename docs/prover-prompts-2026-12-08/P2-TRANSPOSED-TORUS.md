@@ -317,3 +317,13 @@ If a cyclic positive word projects to the top two levels (a = σ_{n−2}, b = σ
   upper core); removable by the all-rank fold theorem when the core has a full twist at a cyclic cut, or under the
   marker-lift criterion (follow-up 12). Coordinator: identity is the mirror of the checked top case; reduction to the
   fold theorems is direct.
+
+---
+# Follow-up 22 (astraprover): interval lemma and finite cores per μ
+For a positive word with prime nonsplit closure, the repeated generator indices form one interval (a singleton σ_i
+separating repeated indices would split the closure as a connected sum of two summands with positive-genus canonical
+surfaces). Deleting top singletons and grouping bottom singletons into a Coxeter marker leaves a core on ≤ μ + 1 strands
+(each repeated index uses ≥ 1 of the μ excess letters); core reductions to a full-twist cut avoiding bottom 121→212 lift
+with the marker (also through top stabilizations). So at each fixed μ, a finite set of core words gives a sufficient
+criterion covering arbitrarily many extra endpoint strands. Coordinator: argument read, plausible (primeness for links
+taken in the usual connected-sum-along-a-component sense).
