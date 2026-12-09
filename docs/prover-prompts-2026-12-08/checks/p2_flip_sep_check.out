@@ -1,0 +1,4 @@
+MAXR=5: 1017 states; rank 3 reached: False; flipped scan 4243414342 reached: False
+original (1,3221,∅) = 132211223 ; flipped (4,2434,1) = 4243414342
+MAXR=6: 19827 states; rank 3 reached: False; flipped scan 4243414342 reached: False
+original (1,3221,∅) = 132211223 ; flipped (4,2434,1) = 4243414342

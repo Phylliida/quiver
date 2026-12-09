@@ -230,3 +230,14 @@ bulk nodes, smooth interior minima would be left caps), so the open disk lies in
 segment has no left cap, is monotone in x from the right boundary, and cannot pass r twice. Independent of the number
 of tracks. Coordinator: argument checked. Consequence: a positive template for such triangles must change which ends lie
 on which side, or involve more of the exterior continuation.
+
+---
+# Follow-up 16 (astraprover): the interleaved cap triangle flip is not a positive move (local, non-algebraic)
+Folding B's end gives a 5-track scan of the flipped tangle, (4,2434,1), braid 4243414342; original fold (1,3221,4).
+Invariant (projection to levels ≤ 3: 22·11·22·G, G one 1 and ≥ 1 three, no 2; length − strands = 5 at rank 4) shows the
+original 132211223 reaches neither rank 3 nor any scannable representative of the flipped tangle (any boundary split:
+cap-word analysis forces W|₁,₂ = 221 and the self-crossing visited at both ends of A's visit list, while the flipped
+tangle's self-crossing visits are consecutive). Closure has linking numbers 0, 1, 2 — outside the algebraic class.
+**Coordinator check** (`checks/p2_flip_sep_check.py`, `.out`): scan words confirmed; BFS from 132211223 with positive
+moves + positive top Markov moves, rank ≤ 5 (1,017 states) and ≤ 6 (19,827 states): neither rank 3 nor 4243414342 is
+reached. Consequence: in algebraic settings a triangle flip must use the exterior of the patch.
