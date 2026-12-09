@@ -365,3 +365,23 @@ checks every certificate (all 156 non-minimal cores: 150 explicit reductions + 6
 ending in the canonical class with a literal full-twist cut. Coordinator re-ran `verify_small_mu.py`: passes, rows
 (1,0,0) (1,1,0) (1,4,0) (4,8,0) (7,33,0) (13,104,6). So the μ ≤ 6 statement no longer relies on the written
 transposed-torus argument for the squares. (Interval claim via ADE lattice indecomposability: SMALL_MILNOR.md.)
+
+---
+# Follow-up 27: every positive braid of T(2, μ+1) reduces to σ₁^{μ+1} (astraprover; coordinator-read)
+**Claim.** Any positive braid word (any strand count) whose closure is T(2, μ+1) — in particular every scan of an
+A_μ divide — reduces to σ₁^{μ+1} by positive Artin moves, cyclic shifts and top destabilizations. All μ.
+**Proof sketch.** Positive braid surface = fibre surface, so its symmetrized Seifert lattice is A_μ (sum-zero
+sublattice of ℤ^{μ+1}); brick vectors are norm-2 roots ±(e_i−e_j), μ independent ones ⇒ edges of a spanning tree; brick
+linking graph (Baader §2 / Ferretti §2 rules: same-column consecutive, adjacent-column interleaving) = line graph of the
+tree ⇒ connected, claw-, diamond- and long-induced-cycle-free. For adjacent repeated levels a, b with circular projection
+a^{r₁}b^{s₁}⋯a^{r_k}b^{s_k}: k = 1 disconnects; k ≥ 3 gives an induced C_{≥4} (A₁—B₁—A₂ plus the r₂-path) or a diamond
+(r₂ = s₂ = 1); k = 2 with both a-runs ≥ 2 gives a claw at A₁. So each repeated letter has a singleton run; the top
+level b then sits in b a b^s or b^s a b, and b a b^s = a^s b a leaves a unique b to destabilize. With one repeated level:
+Coxeter-flip the singletons to D_n b^{r−1}, use b D_n = D_n σ_{n−2}, destabilize; induct on n; exponent μ+1 = length
+minus strands + 1.
+**Coordinator review.** Read step by step: tree/line-graph step (μ independent norm-2 roots on μ+1 coordinates form a
+spanning tree; distinct roots pair nontrivially iff they share one endpoint), the interleaving bookkeeping for k ≥ 3
+(A₁ ⋔ B₁, B₁ ⋔ A₂, A₂ ⋔ B₂, A₁ ∤ B₂; inner bricks of a run meet no b-brick), the claw, b a b^s = a^s b a
+((ba) b (ba)⁻¹ = a), and D σ_{n−2} D⁻¹ = σ_{n−1}: correct. Cited, not re-checked: brick Seifert-form rules (Baader
+arXiv 1211.4824 §2), fibre uniqueness/isotopy invariance of the Seifert form. Consistent with the μ ≤ 6 certificate.
+**Consequence for 13.2:** the A_μ case is settled for all scans (any strand count, minimal or not) [paper, read].

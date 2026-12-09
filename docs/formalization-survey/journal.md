@@ -322,3 +322,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:32 P5 Lean port VERIFIED (20 std lines; statements read: torsion-free any corank, corank 2 ⇒ Subsingleton ∨ ≅ Multiplicative ℤ). Commit; wiki/queue/SURVEY updated.
 - 2026-12-09 00:36 astra-formalizer: M2 built (SkewSel). Reviewing.
 - 2026-12-09 00:36 M2 VERIFIED (12 std lines; Valid = checkable certificate data only, concl MutationAcyclic B). Commit. Next #formalize: select_stageS + chambers.
+- 2026-12-09 00:51 astraprover FU27: all positive braids of T(2,μ+1) reduce to σ1^{μ+1} (brick lattice = A_μ, line graph of tree); read: correct modulo cited brick rules. Recorded.
