@@ -338,3 +338,15 @@ taken in the usual connected-sum-along-a-component sense).
   arbitrary stacks of endpoint folds are removable over every positive 3-strand core of an algebraic link.
 * **Coordinator check** (`checks/p2_litcut3_check.py`, `.out`): exhaustive for lengths 6–13 — every cyclic class
   containing a Δ₃²-divisible word (1, 1, 2, 2, 3, 3, 5, 5 classes) has a literal Δ₃² cut at every word of the class.
+
+---
+# Follow-up 24: μ ≤ 6 scan-form core census (coordinator, independent of astraprover's run)
+`checks/p2_core_filter.py`, `.out`: scan-form cores (L, R commuting cap sets, every index used ≥ 2 times, n ≤ μ + 1),
+filtered by component count and Alexander polynomial at t = 2, 3 (common unit ±t^k allowed — weaker than astraprover's
+exact normalization, which is valid: constant coefficient 1 for full-support words) against A_μ, D_μ = Δ₃²σ₁^{μ−4}, E₆.
+Per (target, n): (L,W,R) triples / words / rotation+commutation classes / positive cyclic classes (fixed rank):
+A_6 n = 7: 12 / 12 / 1 / 1 (astraprover: 6 candidates — presumably identified under horizontal reflection);
+two fixed-rank positive cyclic classes occur for A_5, D_5, A_6, D_6 at n = 4 and D_6 at n = 5 (connected only through
+rank changes); classes marked "capped" (A_6 n = 6, 7; D_6 n = 6) hit the 2·10⁵-state BFS cap, so their class count is not
+certified. astraprover reports every surviving core through rank 6 has an admissible path with no rank increase, and the
+rank-7 A₆ cores are Coxeter squares (transposed-torus reduction avoiding 121→212).
