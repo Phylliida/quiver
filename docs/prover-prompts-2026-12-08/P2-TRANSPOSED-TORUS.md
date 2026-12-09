@@ -40,3 +40,14 @@ so by FPST Cor 13.12 (`FPSTConj.scannable_posIso`, Lean) their divide quivers ar
   r(n), not FDTC > 1; the coordinator's suggested shortcut does not apply.
 * Suggested next lemma (astraprover): simulate a bottom endpoint fold (insert a sole σ₁ at an end cap, shift labels up)
   by top-only positive moves for two presentations of a connected scan.
+
+---
+# Follow-up 2 (astraprover): the bottom-fold lemma fails for connected (non-algebraic) divides
+
+Three-strand scan L = R = ∅, W = 21 (braid 2112, connected divide, linking numbers (1,1,0) — not algebraic); its
+bottom-fold gives L = 1, W = 32 (braid 13223 ~ 12233 on four strands). Invariant argument: in the circular projection
+deleting letters > 3 there is a single block 22 and a gap containing the lone 1 and ≥ 1 three; no Artin relation
+involving 1 or 2 can apply, 343 → 434 keeps a 3, Markov moves at rank ≥ 4 only touch letters > 3, and
+length − strands = 1 is invariant, so at rank 4 there are always two 3's and the step to rank 3 is impossible.
+**Coordinator check** (`checks/p2_fold_check.py`): BFS from 12233 with positive moves and positive Markov moves up to
+rank 5 (225 states) and rank 6 (2535 states) never reaches rank 3. Open: the algebraic (or prime-link) version.

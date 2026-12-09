@@ -249,3 +249,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 18:06 SC3 (1)+(2) done: Theorem MI skew-symmetrizable (logG_AsS_supp, mi_uniqueS, W_transport_*S), cluster side with D, headline rootSC_of_isSymz (sign-coherence for all skew-symmetrizable B0) — coordinator verified axioms. Snapshot commit.
 - 2026-12-08 18:48 astraprover: monotone reduction fails for D_{2r+3} (rank-4 class #3 = 2r+1), uniform detour with one temporary strand; Ito correction (FDTC threshold r(n)). Coordinator BFS check r=1,2,3 all confirmed. Recorded in P2-TRANSPOSED-TORUS.md.
 - 2026-12-08 18:48 SURF2 Part 1 done: flip_connected (FST Prop 3.8 mod MCG all surfaces), prop_4_10, prop_12_3 (iff), e3_step, e4_step; Surfaces2/ ~2.3k lines. Verifying + snapshot.
+- 2026-12-08 18:52 astraprover: bottom-fold lemma false for connected non-algebraic divide (2112 vs 12233); coordinator BFS (rank ≤ 5, 6) confirms. Recorded.
