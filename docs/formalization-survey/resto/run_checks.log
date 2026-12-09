@@ -1,0 +1,4 @@
+weight-4 4-cycle: corank 2, states 600173, restoring found 6, kernel-det consistent True, torsion 0, noncommuting det1 pairs (corank 2) 0, dets [1]
+D2 S: corank 2, states 856964, restoring found 0, kernel-det consistent True, torsion 0, noncommuting det1 pairs (corank 2) 0, dets []
+P5 register: corank 3, states 863708, restoring found 6, kernel-det consistent True, torsion 0, noncommuting det1 pairs (corank 2) 0, dets [1]
+rand4 #1 P=[[0, -8, 4, -4], [8, 0, -8, -4], [-4, 8, 0, 6], [4, 4, -6, 0]] v=[5, 1, 4, 2]: corank 2, states 354293, restoring found 0, kernel-det consistent True, torsion 0, noncommuting det1 pairs (corank 2) 0, dets []
