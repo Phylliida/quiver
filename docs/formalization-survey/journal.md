@@ -245,3 +245,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 17:52 POS2 LAUNCHED = a81a16ae9c4dada70. Running: FPDEC, COQ4, SC3, SURF2, POS2.
 - 2026-12-08 17:59 CSD positivity check (corrected) finished; see csd_positivity_D7.out.
 - 2026-12-08 18:00 astraprover: P2 not resolved (asks direction). Replied: prefer strand reduction; test family transposed torus braids (σ1..σ_{a−1})^b ∈ B_a vs (σ1..σ_{b−1})^a ∈ B_b (T(2,3) worked example; T(2,5), T(3,4), T(3,5), T(4,6)); minimal-index gap: FDTC>1 uniqueness (Malyutin/Ito/Kazez–Roberts, to verify) + MTWS; Etnyre–VHM; Dynnikov–Prasolov/LaFountain–Menasco.
+- 2026-12-08 18:05 astraprover: transposed torus strand reduction proved (P2 partial); coordinator review correct; saved P2-TRANSPOSED-TORUS.md; TRANSLISS queued.
