@@ -33,7 +33,23 @@ R2 (split one generator per (axis,t) with data m*delta_t; faces -> SF), Pos (ind
 z generic on v^⊥: ∀ d, PosMod hB d v (Wz hB z). Also `gcsd_wall_pos` (any positive coordinate data), `qpos_all`.
 Axioms: propext, Classical.choice, Quot.sound (CheckAxioms.lean). Files after Face2: Push2, RayU, Pent, PentWalls,
 Split, KSplit, IntBasic, Integral, Peel, Scale, Psi2, SF, R2, Pos.
-NEXT (4): theta functions via extended seed (BLUEPRINT §2.3), identification with Fpoly (§2.4), T1–T4.
+(4) STATUS (POS2, end of session 2): DONE in Lean: Ext.lean (extB, liftU, face_ext), Theta.lean (thetaX, thetaF,
+  **thetaF_nonneg**), ThetaBase.lean (**thetaF_basis**), ThetaConj.lean (**Fpart_conj** = E3), ExtMut.lean
+  (**mutate_extB** = E7, muMut). REMAINING for T1 (E4, E5, E6, E9 below; E3/E7 done):
+  IDENTIFICATION thetaF hB0 (gvec B0 ks l) = Fpoly B0 ks l (as power series), by induction on ks = k :: q:
+  E3 conj: kap fdeg 1 (u X u⁻¹) for u = liftU psi (fdeg 0), X ∈ G(fdeg>=1): = u_0 (kap X) (conj_expU in MIConj +
+     kap_expG_gen); u_0(y^f G) = y^f u_{bsh Bhat e_f}(G), bsh Bhat e_f = (mu,0); pushU_apply => psi.val mu on PS n.
+  E5 rho-compat: (relMut hBhat k ...).rho (liftU phi) = liftU' ((relMut hB0 k ...).rho phi) on coneP (tau on lifted
+     exponents = lift of tau_{B0}; check via logG_rho + rel∘pushPS = pushPS∘rel).
+  E4 kap fdeg 1 (rhohat Y) = rel (kap fdeg 1 Y) (tau preserves fdeg; logG_rho; hpart commutes with rel).
+  E6 lift'(csd B1)⁻¹ csd Bhat' = rhohat(liftU(As B0)⁻¹ * As Bhat) using rho_As (SignCoh MIU) for Bhat and B0,
+     csd = Psi*Ab, PsiK Bhat (cs k) = liftU (PsiK B0 k).
+  E7 mutate (cs k) (extB B0 mu) = extB (mutate k B0) mu' (mu' = initial-seed g-vector mutation; check vs
+     fuKeller_gvec_mutation in SignCoh/Conseq).
+  E9 cluster side: rel_f(Psi_{k,mu}(Fpoly B0 (k::q) l)) = Fpoly B1 q l from FK.transp_clusOf [k], separation formula,
+     yhat_mutate, x=1 specialisation (Laurent/FPoly isValueAtOne), Fpoly_constantCoeff, not_X_dvd_Fpoly.
+  Then T1: 0 ≤ coeff (Fpoly) (thetaF_nonneg); T2 (separation_formula), T3 (transp_clusOf + clusOf_append_reverse),
+  T4 (y ↦ 1).
 
 ## Plan (next steps, in order)
 1. Joint.lean — prove the hjoint hypothesis of walk_posMod (CSDPOS A4-A9):
@@ -165,4 +181,22 @@ NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (u
   sfData-form, NN = N+1; faces -> abel_walls / sf_walls) => R2two d; Pos.lean (induction, csd_wall_pos).
 - 2026-12-08 (POS2): R2.lean (r2Gen/r2T/r2M/r2Data, r2_theta, r2two_of) and Pos.lean (qpos_all, gcsd_wall_pos,
   csd_eq_gcsd, **csd_wall_pos**, posU_one) build; CheckAxioms extended: all clean. Status message to main.
+- 2026-12-08 (POS2): Ext.lean (extB, isSkew_extB, liftV, pullB_liftV, fdeg, zf, liftU, face_ext, ThetaD_congr_B)
+  and Theta.lean (hpart_expG_one_gen, kap_expG_gen, kap_eq_hpart_logG, liouville_pos, qpos (generic positive),
+  thetaX, thetaX_mem, fsh, thetaF, **thetaF_nonneg**: all coefficients of the theta series are >= 0) build.
+  Positivity proof needs NO vertical walk: coefficient (a,1) of kap fdeg 1 X only sees X_0 at zh = (Q,-Q(a)),
+  and X_0 = wall of csd(extB) at zh (lift(csd B0) is on the positive side for Q in C+).
+  NEXT: identification thetaF hB0 (g-vector of x_{l;ks}) = Fpoly B0 ks l (E3–E9).
+- 2026-12-08 (POS2) PLAN E8 (ThetaBase.lean): mu = Pi.single l 1: csd(extB B mu) = liftU(csd B) * liU (eb last) 1
+  (psi-check: face directions via psiR_face/thetaD_face; e_f via psiR_eq_of + parT_mul/parT_eq_zero at p = zfun e_f
+  (p >= 0, zero part L0*Psi_f); mixed w (w_f>=1, w' != 0): zero part L0 or L0*Psi_f, parT w = 0) => thetaX = Psi_f,
+  thetaF = 1.  Then E3 (conj: Fpart(liftU psi * X * liftU psi⁻¹) = psi.val mu (Fpart X)), E4-E6 (global transport via
+  As/Ab, rho_As for extB and B0, rho∘liftU = liftU'∘rho), E7 (mutate k (extB B0 mu) = extB (mutate k B0) mu'), E9.
+- 2026-12-08 (POS2): ThetaBase.lean (eZ, parT_one, psiR_eq_one_of, om_eb_right/left, zval_zfun_last, om_last_left,
+  face_not_par, prim_eb, **csd_ext_basis**: csd(extB B e_l) = liftU(csd B)*liU e_f 1, thetaX_basis, **thetaF_basis**:
+  thetaF hB (eZ l) = 1) builds. NEXT: E3 conj formula; E4–E7 transport (read MIRel RelData/rho/zeroPart_rho/logG_rho).
+- 2026-12-08 (POS2): ThetaConj.lean (shF, faceP, fsh_faceP, coeff_shF_fsh/of_ne, hpart_fdeg_one, hpart_shF, Fpart,
+  thetaF_eq_Fpart, pullW_bsh_last, **Fpart_conj**: Fpart(liftU psi * Y * liftU psi⁻¹) = psi.val mu (Fpart Y)) builds (E3 done).
+- 2026-12-08 (POS2): ExtMut.lean (muMut, mutate_extB) builds. CheckAxioms: 34 headline lines, all
+  [propext, Classical.choice, Quot.sound]; no sorry. Positivity/ total 6542 lines. END OF SESSION 2 (handoff above).
 
