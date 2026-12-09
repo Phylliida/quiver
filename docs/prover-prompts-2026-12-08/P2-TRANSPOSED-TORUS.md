@@ -327,3 +327,14 @@ surfaces). Deleting top singletons and grouping bottom singletons into a Coxeter
 with the marker (also through top stabilizations). So at each fixed μ, a finite set of core words gives a sufficient
 criterion covering arbitrarily many extra endpoint strands. Coordinator: argument read, plausible (primeness for links
 taken in the usual connected-sum-along-a-component sense).
+
+---
+# Follow-up 23 (astraprover): literal-cut theorem for three strands; stacks over all 3-strand algebraic cores
+* **Theorem.** A positive 3-strand word positively cyclically equivalent to Δ₃²·V has a literal cyclic cut with Δ₃² as a
+  left divisor (twisted-rotation invariant of the word left after a marked alternating triple). Contrast: false at 4
+  strands (follow-up 5 example).
+* Consequence: every positive minimal 3-strand representative of an algebraic link satisfies the full-twist stack theorem;
+  non-minimal 3-strand cores reduce to 2-strand cores avoiding bottom 121→212 (González-Meneses–Manchón forms), so
+  arbitrary stacks of endpoint folds are removable over every positive 3-strand core of an algebraic link.
+* **Coordinator check** (`checks/p2_litcut3_check.py`, `.out`): exhaustive for lengths 6–13 — every cyclic class
+  containing a Δ₃²-divisible word (1, 1, 2, 2, 3, 3, 5, 5 classes) has a literal Δ₃² cut at every word of the class.
