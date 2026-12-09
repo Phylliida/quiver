@@ -74,3 +74,14 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | NOVEL | wiki `docs/wiki/novel/`: sweep the ENTIRE repo (user 2026-12-08) for novel results, coverage checklist novel/COVERAGE.md (proved only), with novelty tags + quick literature checks (user request 2026-12-08) | DONE (novel/: INDEX-EARLIER, DECIDABILITY, STRUCTURE, UNDECIDABILITY, SIGN-COHERENCE, COVERAGE; 3 checked, ~50 likely, 6 new proof, ~12 first formalizations) |
 | WATCH | Alpöge et al. statements (2026-12-07, `~/math/alpoge-statements/`, statements only, all `sorry`): if proofs are released and check, Skolem/positivity decidability could decide periodic-mutation-word questions in sign-stable (linear) regimes, e.g. eventual sign coherence along a loop. NOT usable before (rule 4) | not actionable |
 | WIKI | wiki/PROGRESS corrections (§0); at the end add survey modules to root `lean/QuiverMutation.lean` imports | coordinator |
+
+## PAUSED (user, 2026-12-09) — no agents running; resume from these journals/HANDOFFs
+| agent (last ID) | dir | state at pause | journal |
+|---|---|---|---|
+| SKEW3 (ad888de3b5b46469d) | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
+| SKEWAFF (a4b78bfb428b7d600) | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
+| SKEWSEL (ac7ff45b2843e61ee) | `SkewSel/` | M2 + SELECT/chambers just started (docs only) | agents/SKEWSEL.md |
+| SURF5 (a9e2eb0e46e40f8ad) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |
+| MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
+| new: RESTO2 | `Restoring/` | formalize P5 (torsion-freeness; P5-RESPONSE.md) → full corank-2 theorem | — |
+Snapshot of all WIP: 942aefbd (no sorry; not build-checked). External prover (astraprover) continues in #quiverproofs.
