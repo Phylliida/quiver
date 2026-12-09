@@ -11,7 +11,12 @@ Rules: COMMON.md (no sorry/axioms/native_decide, no hypotheses, no conjecture-re
 no subagents, context economy).
 
 ## Current state
-2026-12-08: PART 1 DONE (flip_connected / prop_4_10 / prop_12_3 for ALL surfaces, std axioms). Next: Part 2 (tagged).
+2026-12-08 (end of session): Parts 1, 2, 3 DONE; Part 4 plan written (no Lean). All 17 files build
+(lake build QuiverMutation.Surfaces2.AnnMain), no sorry/native_decide; CheckAxioms.lean: all headlines std axioms.
+Part 3 files: AnnEar.lean (attachEar, earIso, NoSF, Bmat_simple, Bmat_attachEar = B of subsurface is full
+subquiver), AnnBase.lean (annP11 = FN Fig 16.1 on Fin 12; numV 3, connected, NoSF, annP11_B : B∘annW = quivAnn by
+decide +kernel), AnnMain.lean (AnnClass, exists_annP11_ears normal form, inLambda_sub, fn_prop_16_10,
+fn_prop_16_10_tagged).
 
 ## Plan
 ### Part 1 (full flip-connectivity)
@@ -35,7 +40,26 @@ exists_enclosed structure, no genus bound needed).
 Files: Surfaces2/Hole.lean (insC, rot move, commute, Iso.insCIso, bdry), HoleInv.lean (vtx/numV/bsucc/connected/
 glued), HoleRemove.lean (HData, removeH, removeIso), HoleStep.lean (locIndep, liftH, insC_lift, e3_step),
 Cut.lean / CutStep.lean (E4), Dispatch.lean (flip_connected, prop_4_10, prop_12_3).
-### Parts 2-4: after Part 1 (tagged; FN 16.10; FeST plan).
+### Part 2 plan (tagged, FST Def 9.2/Lemma 9.3 representation; Part 1 committed cdead140)
+TagTri D L := {G, ε : D → Bool (notched-switch at vertex of d; const on G-classes; false at bdry), lab : L ≃ Arc G.α}.
+B T := G.Bmat.submatrix lab lab (Def 9.6). epsFlip G e ε d := εV (flipLabel e d); epsTog G q ε (toggle at ⟦q⟧).
+flipOrd T e h (ordinary flip, ε transported); toggle T q hq lab'. foldQ c (dart with α q = σσ q).
+tflip T k: c = lab k; Fold (rep c): piA c = none → toggle (once-punct monogon); piA c = some r → (toggle with lab'
+= lab.trans (swap c r)).flipOrd (rep r); else flipOrd (rep c). Lemma 9.7 = tflip_B (folded-arc trick).
+Prop 7.10: TReach = ReflTransGen of tflips; TReach_G (∃ es, T'.G = T.G.flipSeq es); P1 plain reduction (induction
+on #true vertices; tracked D1 enclosing, needs flip_alpha : G.flip (α e) = G.flip e); P2 lift ordinary flips with
+ε ≡ c; exceptional closed numV=1: no folded arcs, ε constant invariant.
+Files: Surfaces2/Tagged.lean, Surfaces2/TaggedConn.lean.
+### Part 4: FeST plan WRITTEN: docs/formalization-survey/surf2/FEST-PLAN.md (no Lean yet).
+### Part 3 plan (FN Prop 16.10 general, invariant statement: G connected, genus12 = 0, bcomp = 2, numPunct = 1)
+attachEar K b (b bdry): D ⊕ Fin 3, triangle (0,1,2), inr1 ↔ inl b; IsEar at inr 0; earRemove ≅ K. NoSF K ⇒
+B(attachEar).submatrix inlArc = B(K) (simple formula Bmat = Σ_d [arcOf d=a][arcOf σd=b] − ... when no fold).
+annP11 explicit on Fin 12 (no self-folded triangle), 5 arcs, B ∘ w0 = COQ2.quivAnn (decide).
+Claim by induction on card: ∃ es, ∃ K NoSF with quivAnn full subquiver, Iso (G.flipSeq es) K:
+base (all comps size 1 ⇒ card 12, numV 3) SameType with annP11 + flip_connected + exists_undo; step exists_ear,
+earRemove, IH, lift flips (Ear.lean lift_flipSeq), isoExtend with attachEar.
+COQ side: InLambda restricts to full subquivers (indO, opos_indO_lt_iff); fn_cor_14_10 (TP ⇒ Λ);
+TotallyProper.exists_mutateSeq; mutEquiv_reindex_iff for Arc-indexed matrices.
 - Part 1 log: CutConn/CutType/CutStep/Dispatch/Prop410All DONE 2026-12-08 (dispatcher: base_card3, ear_step,
   e1_step, base_S3' via small_struct (card 4..8 + enclosed puncture ⇒ S3), e4_step (numV=1 closed), e3_step).
 
@@ -60,7 +84,9 @@ Cut.lean / CutStep.lean (E4), Dispatch.lean (flip_connected, prop_4_10, prop_12_
   (eq_of_bdry_of_vtx separates d, αd); bsucc d = d, bsucc αd = αd (apply to αd; cutG G (αd) = cutG G d).
 
 ## HANDOFF
-- Part 1 DONE: Surfaces2/{Hole,HoleInv,HoleRemove,HoleLI,HoleStep,Cut,CutConn,CutType,CutStep,Dispatch,
-  Prop410All}.lean all build; CheckAxioms.lean: e3_step, e4_step, exists_connected_cut, insC_locIndep, insC_lift,
-  connUpTo_all, flip_connected, prop_4_10, prop_12_3 all [propext, Classical.choice, Quot.sound].
-- Next: Part 2 tagged triangulations (plan to be written in Plan section), Part 3 FN 16.10, Part 4 FeST plan.
+- DONE (all std axioms): Part 1 flip_connected / prop_4_10 / prop_12_3 (all surfaces); Part 2 TagTri.tflip_B
+  (FST Lemma 9.7), TagTri.prop_7_10, TagTri.prop_7_10_closed; Part 3 fn_prop_16_10 (+ _tagged).
+- Part 4: docs/formalization-survey/surf2/FEST-PLAN.md only. Suggested next Lean target: block calculus (M7.1)
+  and "block-decomposable ⇒ B(T)" via puzzle pieces (M7.2); check library for FeST Thm 2.6 (`less3`) first.
+- Not done: identification of TagTri with maximal compatible tagged-arc sets (FST Lemma 9.3, topological); tflip
+  involution; BLUEPRINT.md §9 (SURF's file, not edited — coordinator may update status from the final report).

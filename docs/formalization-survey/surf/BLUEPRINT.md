@@ -201,3 +201,6 @@ Lean: `lean/QuiverMutation/Surfaces/` (26 files, ~6.6k lines, no sorry, axioms p
   Prop 7.10; FN Prop 16.10 in general (needs an explicit family of triangulations of the once-punctured annulus
   with a (1,1)-sub-annulus and `B` of a subsurface = full subquiver; the mutation-class input is now available
   from `prop_4_10_genus0`); FeST classification (blueprint only).
+
+## Status update (coordinator, 2026-12-08, from SURF2)
+E3 (one-marked-point boundary), E4 (one-vertex cut), flip-connectivity for all surface types (`Surfaces2.flip_connected`), Prop 4.10 and Prop 12.3 (iff) for all surfaces, tagged triangulations (`TagTri.tflip_B` = FST Lemma 9.7, `TagTri.prop_7_10`, `prop_7_10_closed`), and FN Prop 16.10 in general (`Surfaces2.fn_prop_16_10`, tagged version) are DONE. Remaining: FST Lemma 9.3 (identification of the tagged model, topological), FeST classification (plan: `docs/formalization-survey/surf2/FEST-PLAN.md`).

@@ -1,4 +1,6 @@
 import QuiverMutation.Surfaces2.Prop410All
+import QuiverMutation.Surfaces2.TaggedProp
+import QuiverMutation.Surfaces2.AnnMain
 
 open QuiverMutation.Surfaces
 
@@ -11,3 +13,12 @@ open QuiverMutation.Surfaces
 #print axioms flip_connected
 #print axioms prop_4_10
 #print axioms prop_12_3
+#print axioms TagTri.tflip_B
+#print axioms TagTri.prop_7_10
+#print axioms TagTri.prop_7_10_closed
+#print axioms Gluing.Bmat_attachEar
+#print axioms Gluing.annP11_B
+#print axioms exists_annP11_ears
+#print axioms inLambda_sub
+#print axioms fn_prop_16_10
+#print axioms fn_prop_16_10_tagged
