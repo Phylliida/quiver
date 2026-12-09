@@ -1,4 +1,4 @@
-import QuiverMutation.Positivity.Perturb
+import QuiverMutation.Positivity.Pos
 
 /-! Axiom check for the Positivity development (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -15,3 +15,18 @@ import QuiverMutation.Positivity.Perturb
 #print axioms QuiverMutation.Positivity.incoming_posMod
 #print axioms QuiverMutation.Positivity.zeroPart_abel
 #print axioms QuiverMutation.Positivity.exists_perturb
+#print axioms QuiverMutation.Positivity.zeroPart_trunc
+#print axioms QuiverMutation.Positivity.joint_step
+#print axioms QuiverMutation.Positivity.qpos_step
+#print axioms QuiverMutation.Positivity.zeroPart_face
+#print axioms QuiverMutation.Positivity.pentagon
+#print axioms QuiverMutation.Positivity.pent_walls
+#print axioms QuiverMutation.Positivity.k_walls
+#print axioms QuiverMutation.Positivity.zeroPart_int
+#print axioms QuiverMutation.Positivity.posMod_of_int
+#print axioms QuiverMutation.Positivity.thetaD_scaleU
+#print axioms QuiverMutation.Positivity.sf_walls
+#print axioms QuiverMutation.Positivity.r2two_of
+#print axioms QuiverMutation.Positivity.qpos_all
+#print axioms QuiverMutation.Positivity.gcsd_wall_pos
+#print axioms QuiverMutation.Positivity.csd_wall_pos

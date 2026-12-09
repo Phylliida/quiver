@@ -7,27 +7,33 @@ skew-symmetric; GHKK JAMS 2018 Cor 0.4). Also FZ IV Conj 5.5 if it falls out.
 Lean dir: lean/QuiverMutation/Positivity/. Docs: docs/formalization-survey/pos/.
 
 ## Current state
-2026-12-08 (session 1). Phase 1 DONE (pos/BLUEPRINT.md, route A' = curve-free GHKK; message sent to main).
-Phase 2 in progress. Written proofs: pos/CSDPOS.md (A1-A11, induction §B, refinements §C).
-Lean, all sorry-free, each builds with `lake build QuiverMutation.Positivity.<File>` (~1500 lines):
-* Monoid.lean   change of monoid: pushE, pushPS (MvPowerSeries.subst), coeff_pushPS/fib, eq_of_monomial_cross,
-                pullB/pullW/pullZ, pushPS_ham, pushPS_expG, pushU, pushHom (MonoidHom), pushU_apply, zeroPart_pushU.
-* PushTheta.lean logS_pushPS, zfun_pullB, ThetaD_pushU (ψ-data push forward; unconditional).
-* GCSD.lean     liC/liH, liH_eb (= dilogH), pushPS_liH, posRay, posTheta, gcsd hB c N, gcsd_thetaD,
-                parT_basis, logG_zeroPart_basis (CT for every g).
-* Lex.lean      lexProdOrd instance (needed path!), lexZ, Spos/Szero/Sneg_lexZ, zeroPart_lexZ (iterated decomposition).
-* SignPat.lean  lowPart, exists_trunc, zeroPart_signPat (A1: same low-degree sign pattern ⇒ ≡ mod G^{≥d+1}).
-* Wall.lean     posU, PosMod (W⁻¹·posU ∈ G(geS (d+1))), .congr/.mono, posMod_of_logG, IsPrim, zeroPart_congr_sign,
-                thetaR_eq_projR, zeroPart_ray_eq_psiR (A3), posMod_psiR_gcsd (incoming walls of gcsd positive).
-* Walk.lean     realZ, zt, crit, SgnEq + lemmas, SamePat, posMod_samePat, **walk_posMod**: PosMod d v (g_0^z) from
-                hbase (ψ_v) and hjoint (∀ t>0, PosMod at lexZ (zt z p t) p → PosMod at lexZ (zt z p t) (−p)).
-* JointZero.lean zvalZ, GenZ (generic over ℤⁿ), omZ, key_inRay, om_ne_of_zero, par_of_zero (A4 rank two).
-* Incoming.lean zvalZ_zt, GenZ.par, inRay_of_zeroZ, exists_avoid (countable avoidance), incoming_posMod (A5:
-                positivity at generic real points ⇒ at lexZ (zt z p t) (zfun B w), for w ≠ v in the zero set).
-* Abel.lean     opExp_add_of_commute, ham_comm_of_br, expG_add_of_br, wbr_eq_zero_of_supp, zeroPart_abel (A8).
-* Perturb.lean  LexGen, exists_perturb (lex(y₁,y₂) generic ⇒ ∃ ε>0, y₁+εy₂ GenZ and SamePat d) — use this for every
-                incoming wall / every wall of a change-of-monoid element (incoming_posMod is a special case).
-* CheckAxioms.lean: all headline lemmas depend only on propext, Classical.choice, Quot.sound (checked 2026-12-08).
+HANDOFF (POS2, 2026-12-08): joint step DONE. All files build (`lake build QuiverMutation.Positivity.QStep`).
+Session-1 files: Monoid, PushTheta, GCSD, Lex, SignPat, Wall, Walk, JointZero, Incoming, Abel, Perturb (see Log).
+Session-2 files (POS2):
+* Trunc.lean    comm_mod, zeroPart_trunc (A6).
+* PosRay.lean   par_trans, exists_prim, prim_unique, posRay_add/trunc/dir_smul, pushPS_posRay,
+                eqUpTo_of_posMod, posMod_of_eqUpTo.
+* PushPos.lean  AddClosed.nsmul_mem, posRay_sum, sum_posRay_dir, posMod_pushU_of_rays.
+* JointAux.lean zeroPart_self, zval_nsmul, pushE_eb, pushU_congr, int_rel_trivial/genFun/genZ_genFun
+                (liouvilleNumber 2), samePat_lex_realZ, SamePat.mono, tdeg_pushE_gt, eb_pair_om/zero/coord, no_three_eb.
+* Joint.lean    QPos d, R2Pos d (defs), eq_eb_of_tdeg_one, ray_pos (Lemma B), **joint_step**.
+* QStep.lean    posMod_zero, qpos_zero, posMod_of_joints, **qpos_step : 1 ≤ d → QPos (d-1) → R2Pos d → QPos d**,
+                posMod_wide (directions with >= 3 nonzero coords need only QPos (d-1)).
+* Face.lean     zeroPart_face (FACE LEMMA: z_I >= 0 on S, zero set of zeta inside that of z_I => g and g_0^{z_I} have the
+                same zero part at zeta; proof = decomposition uniqueness + conj_mem_pos; no restriction hom needed),
+                psiR_face, thetaD_face.
+* Face2.lean    R2two d (rank-2 statement), faceI/ι2/sel2/proj2/InFace, face_eq, posMod_face, **r2Pos_of_two : R2two d → R2Pos d**.
+PLAN to finish Thm 1.13 (files): Push2 (ray_pos_gen with real q + wall_pos_push: walls of gcsd via any CM v' with
+pushPS(posTheta c'' NN) = posTheta c N), RayU (U_m(exp h) = expS(euler_m h) for ray h; euler_m liH v = <m,v> log(1+y^v)),
+Pent (csd for B=±[[0,1],[-1,0]] = Psi0 Psi1 = Psi1 Psi01 Psi0, walls), KSplit (gcsd(B1,(P,Q)delta_1,1) walls via split
+to K_{P,Q}: faces abelian or pentagon, |supp|>=3 by posMod_wide), Scale (sigma(Phi)_m = Phi_{lambda m}),
+Integral (zero parts of integral elements integral; ray peeling), SF (iota: f_i -> t_i e_i, sigma, K, integrality),
+R2 (split one generator per (axis,t) with data m*delta_t; faces -> SF), Pos (induction, Thm 1.13).
+**MILESTONE (2026-12-08, POS2): GHKK Thm 1.13 (skew) PROVEN** — `csd_wall_pos` (Pos.lean): for skew B, primitive v,
+z generic on v^⊥: ∀ d, PosMod hB d v (Wz hB z). Also `gcsd_wall_pos` (any positive coordinate data), `qpos_all`.
+Axioms: propext, Classical.choice, Quot.sound (CheckAxioms.lean). Files after Face2: Push2, RayU, Pent, PentWalls,
+Split, KSplit, IntBasic, Integral, Peel, Scale, Psi2, SF, R2, Pos.
+NEXT (4): theta functions via extended seed (BLUEPRINT §2.3), identification with Fpoly (§2.4), T1–T4.
 
 ## Plan (next steps, in order)
 1. Joint.lean — prove the hjoint hypothesis of walk_posMod (CSDPOS A4-A9):
@@ -130,4 +136,33 @@ NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (u
   abelian element with positive rays is positive), JointAux.lean (zeroPart_self, zval_nsmul, pushE_eb, pushU_congr,
   genFun/genZ_genFun via liouvilleNumber 2, samePat_lex_realZ, tdeg_pushE_gt, no_three_eb) all build.
   NEXT: Joint.lean = joint_step (hjoint of walk_posMod) from QPos(d-1) + R2Pos(d) [conditional on 2 basis vectors in zero set].
+- 2026-12-08 (POS2): Face.lean, Face2.lean (R2two → R2Pos), Push2.lean (ray_pos_gen, WallHyp, wall_pos_push),
+  RayU.lean (expS_logS, logS_inj, expS_add, SuppPar, ham_eq_mul, expG_one_ray, euler_liH, liU, logS_liU, liU_one),
+  Pent.lean (gzero_one, gapply_eq_mul, gzero_ym, glogS_zero, logS_mul_units, pair_bsh, pair_eb, om_eb, expS_zero',
+  **pentagon** : liU e0 * liU e1 = liU e1 * liU (e0+e1) * liU e0 for B 0 1 = 1) all build, sorry-free.
+  NEXT: PentWalls (csd = Psi0 Psi1 psi-check; walls), abelian rank-2, KSplit, Scale, Integral, SF, R2, Pos.
+- 2026-12-08 (POS2): PentWalls.lean (posMod_basis, posMod_one, logG_one', liU_mem_of, logG_liU, delta1, csd2_eq
+  [psi-check for B 0 1 = 1, standard data], pent_walls), Split.lean (Rank2Walls, abel_walls, swap2, pent_walls_neg,
+  walls_split), KSplit.lean (kData, kGen, k_walls: B 0 1 = ±1, multiplicities P,Q at t=1) all build.
+  DESIGN for SF (data m0 delta_{t0}, m1 delta_{t1}, beta = B 0 1 ≠ 0): iota f_i -> t_i e_i, pullB B iota = lambda•B1
+  (lambda = t0 t1 |beta|), E' = ThetaD^{-1}((m0/t0)liH f0 + (m1/t1)liH f1) in G(pullB B iota), sigma(E') = K =
+  gcsd(B1, kData (m0 t1|beta|) (m1 t0|beta|), 1); log W_E = pushPS(log H) = (1/lambda) pushPS(log W_K) ≡
+  (1/lambda) posRay(w, c', N') (direct, not posMod_pushU_of_rays); then INTEGRALITY: W_E integral (zero part of the
+  integral E = X0 X1 [psi-check generalised to any beta>0 and any axis data]) => lambda | c'_s => PosMod.
+  Integral.lean plan: IntUpTo e F, IntG e Phi; closed under mul/inv (coeff_apply), X_a = liU a kappa_a integral when
+  kappa_a*<m,a> ∈ Z (U_m = expS(k log(1+y^a)) = (1+y^a)^k), induction like decomp_exists_mod with integral factors.
+- 2026-12-08 (POS2): IntBasic.lean (ZZ, IntUpTo, IntG, closure, int_ring_inv, intG_apply/mul/inv, expS_nat_smul_logS,
+  intUpTo_expS_int, intG_liU, kap_liU) and Integral.lean (int_part, decomp_int, **zeroPart_int**) build, sorry-free.
+  NEXT: Peel.lean (rank 2: IsPrim w -> exists m, pair m w = 1; W in ray, IntG d, log W ≡ (1/lam) posRay => PosMod),
+  Scale.lean, SF.lean, R2.lean, Pos.lean.
+- 2026-12-08 (POS2): Peel.lean (exists_pair_one_two, coeff_expS_low, intUpTo_expS_sum, coeff_logS_one_add_ym,
+  **posMod_of_int**), Scale.lean (scaleOp/scaleHom/scaleU, isGElt_scale, scaleOp_expG, logG_scaleU, zeroPart_scaleU,
+  thetaD_scaleU) build. NEXT: Psi2.lean (general rank-2 psi-check: ThetaD(X_i X_j) for B i j > 0, X = liU (t e) q),
+  SF.lean (assembly as in DESIGN above), R2.lean, Pos.lean.
+- 2026-12-08 (POS2): Psi2.lean (om2_ij, univ_two, thetaD_prod2) and SF.lean (sfData, posRay_sf(Data), sgnB, iotaT,
+  pullB_iota, eqUpTo_pushPS, intG_gcsd_sf, **sf_walls**: QPos(d-1) => all walls of rank-2 gcsd with single-factor
+  data positive mod d) build. NEXT: R2.lean (split rank-2 data into generators (i, s ∈ Fin (N+1)) with data
+  sfData-form, NN = N+1; faces -> abel_walls / sf_walls) => R2two d; Pos.lean (induction, csd_wall_pos).
+- 2026-12-08 (POS2): R2.lean (r2Gen/r2T/r2M/r2Data, r2_theta, r2two_of) and Pos.lean (qpos_all, gcsd_wall_pos,
+  csd_eq_gcsd, **csd_wall_pos**, posU_one) build; CheckAxioms extended: all clean. Status message to main.
 
