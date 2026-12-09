@@ -13,6 +13,11 @@ require mathlib from git
 lean_lib «QuiverMutation» where
   globs := #[.andSubmodules `QuiverMutation]
 
+/-- Opt-in library with very expensive kernel-checked certificates (FN Prop 16.12 for `E_6,7,8^(1,1)`, about
+10 CPU-hours). Not built by default; build with `lake build QuiverMutationHeavy`. -/
+lean_lib «QuiverMutationHeavy» where
+  globs := #[.andSubmodules `QuiverMutationHeavy]
+
 lean_exe group2quiver where
   root := `QuiverMutation.Exec.Group2Quiver
 

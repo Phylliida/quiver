@@ -5,7 +5,7 @@ import QuiverMutation.COQ2.FiniteTypeTP
 
 [FN] S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604 (version of May 15, 2026).
 [DO] H. Derksen, T. Owen, *New graphs of finite mutation type*, arXiv:0804.0787 (quivers `X_6`, `X_7`,
-`Ê_6`, `Ê_7`, `Ê_8` transcribed from the source `mutationfinite.tex`, §2.3, §3).
+`Ê_6`, `Ê_7`, `Ê_8` transcribed from the source `mutationfinite.tex`, §1.3, §3).
 
 * `fn_prop_16_12_E`, `fn_prop_16_12_affineE`: quivers of finite mutation type `E_k`, `E_k^{(1)}`
   (`k = 6, 7, 8`) are totally proper (they are mutation-acyclic; [Ne, Thm 1.1]).
@@ -14,7 +14,7 @@ import QuiverMutation.COQ2.FiniteTypeTP
   a triangulation of a once-punctured annulus, which has five chordless cycles covering every arrow
   twice, three of them oriented; winding numbers of a totally proper ordering ([FN, Cor 14.10]) would
   have odd sum, but such a sum is always even ([FN, Cor 16.9]).
-* The elliptic types `E_k^{(1,1)}` are proved in `COQ3/Elliptic.lean` (kernel-checked certificates).
+* The elliptic types `E_k^{(1,1)}` are proved in `QuiverMutationHeavy/Elliptic.lean` (kernel-checked certificates; opt-in library `QuiverMutationHeavy`).
 -/
 
 namespace QuiverMutation.COQ2
@@ -35,11 +35,11 @@ theorem fn_prop_16_12_E {B : Mat n} (hB : IsSkew B) (hk : n = 6 ∨ n = 7 ∨ n 
     (hQ : IsOrientationOf DynkinFamily.E Q) (hm : MutEquiv B Q) : IsTotallyProperQuiver B :=
   fn_thm_15_3_dynkin hB (X := DynkinFamily.E) hk hQ hm
 
-/-- `Ê_6` [DO, §2.3]: arms `0 → 1 → 6`, `2 → 3 → 6`, `4 → 5 → 6`. -/
+/-- `Ê_6` [DO, §1.3]: arms `0 → 1 → 6`, `2 → 3 → 6`, `4 → 5 → 6`. -/
 def affE6 : Mat 7 := arrowsMat 7 [(0, 1), (1, 6), (2, 3), (3, 6), (4, 5), (5, 6)]
-/-- `Ê_7` [DO, §2.3]: arms `0 → 7`, `1 → 2 → 3 → 7`, `4 → 5 → 6 → 7`. -/
+/-- `Ê_7` [DO, §1.3]: arms `0 → 7`, `1 → 2 → 3 → 7`, `4 → 5 → 6 → 7`. -/
 def affE7 : Mat 8 := arrowsMat 8 [(0, 7), (1, 2), (2, 3), (3, 7), (4, 5), (5, 6), (6, 7)]
-/-- `Ê_8` [DO, §2.3]: arms `0 → 8`, `1 → 2 → 8`, `3 → 4 → 5 → 6 → 7 → 8`. -/
+/-- `Ê_8` [DO, §1.3]: arms `0 → 8`, `1 → 2 → 8`, `3 → 4 → 5 → 6 → 7 → 8`. -/
 def affE8 : Mat 9 := arrowsMat 9 [(0, 8), (1, 2), (2, 8), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8)]
 
 lemma tp_of_mutEquiv_upper {B Q : Mat n} (hB : IsSkew B) (hQ : UpperLabelled Q) (hm : MutEquiv B Q) :

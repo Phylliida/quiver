@@ -220,3 +220,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 16:30 POS LAUNCHED = adff0ffcfa4d40539 (Positivity/; blueprint compares GHKK theta/broken lines vs Lee–Schiffler). Running: FZCOUNT, SURF, SMALL1, MIRA2S2, POS. Heavy build still in background.
 - 2026-12-08 16:36 USER: queue FPDEC (Lean decidability on x^a+y^b Lissajous/wiring class). Checking status of FPST Conj 14.10 / 13.2.
 - 2026-12-08 16:36 Search: FPST Conj 14.10 (malleable) and 13.2 (positive isotopy) still open; existence of real morsifications proved (arXiv 2608.07212, 2026); Casals 2608.12484 one direction malleable irreducible. FPTOP row updated; FPDEC queued.
+- 2026-12-08 16:38 Heavy build OK (QuiverMutationHeavy.CheckAxioms: fn_prop_16_12_E6/7/8_11 std axioms). Committing BUILDSPLIT.

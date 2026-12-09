@@ -161,3 +161,9 @@ satisfy the Speyer–Thomas conditions for `B⁰` and `B(σ a, σ b) = r aᵀ B�
 `(σ, Γ, m, C)` converts to this form: `B⁰` is `Q_Γ` relabelled topologically, and the `r a` are the
 rows of `C` in that labelling, with the global sign chosen so that positive rows come first (see
 `Examples.lean`).
+
+## Opt-in heavy library
+
+`lean/QuiverMutationHeavy/` holds very expensive kernel-checked certificates (Fomin–Neville Prop 16.12 for the
+elliptic types E₆, E₇, E₈^(1,1); about 10 CPU-hours). It is a separate, non-default `lean_lib`, so `lake build` does
+not build it. Build it explicitly with `lake build QuiverMutationHeavy` (axiom check: `QuiverMutationHeavy/CheckAxioms.lean`).

@@ -2,8 +2,8 @@ import QuiverMutation.COQ3.LP
 import QuiverMutation.COQ3.Cosquare
 import QuiverMutation.COQ3.Lattice9
 import QuiverMutation.COQ3.Braid3
-import QuiverMutation.COQ3.Elliptic
 import QuiverMutation.COQ3.Trees8
+import QuiverMutation.COQ3.EllCert
 
 open QuiverMutation.COQ3
 
@@ -24,9 +24,9 @@ open QuiverMutation.COQ3
 #print axioms fn_thm_19_8
 #print axioms pmClass_revAt
 #print axioms wEquiv_moveLast_sinkSource
-#print axioms fn_prop_16_12_E6_11
-#print axioms fn_prop_16_12_E7_11
-#print axioms fn_prop_16_12_E8_11
 #print axioms Cert.isTotallyProperQuiver
 #print axioms fn_ex_10_6_mod3
 #print axioms fn_ex_10_6_not_conj
+
+-- `fn_prop_16_12_E6_11`, `_E7_11`, `_E8_11` are in the opt-in library `QuiverMutationHeavy`
+-- (`lake build QuiverMutationHeavy`; see `QuiverMutationHeavy/CheckAxioms.lean`).

@@ -6,7 +6,7 @@ data=json.load(open(datafile))
 N=len(data); n=len(data[0]['C']); x=name.lower()
 chunks=[list(range(i,min(i+S,N))) for i in range(0,N,S)]
 os.makedirs(outdir,exist_ok=True)
-mod=f"QuiverMutation.COQ3.Ell.{name}"
+mod=f"QuiverMutationHeavy.Ell.{name}"
 def vec(xs): return "![" + ", ".join(str(v) for v in xs) + "]"
 def mat(M): return "!![" + "; ".join(", ".join(str(v) for v in row) for row in M) + "]"
 def vv(L): return "![" + ", ".join(vec(v) for v in L) + "]"
