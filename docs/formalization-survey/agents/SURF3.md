@@ -162,12 +162,19 @@ DONE (std axioms; `lake build QuiverMutation.FeST.CheckAxioms`):
   3..7 vertices is of exceptional type (Enum/Assembly.lean).
 - Graph lemma `Enum.exists_perm_init_conn`; Lemma 6.4 form `Enum.transport`; `Decomposable.union`,
   `MinNonDec`, `exists_minNonDec`, `MinNonDec.qconn` (MinNonDec.lean); `decomposable_of_card_le_two`.
-- Thm 5.2 tools: `FibSys.crossing` (Crossing.lean), `GlueData.glue_mat` (Glue.lean, razval in FibSys form).
+- Thm 5.2 tools: `FibSys.crossing` (Crossing.lean), `GlueData.glue_mat` (Glue.lean, razval in FibSys form),
+  `razval1` (Razval.lean, FeST Prop 4.4 complete; helpers GConn, exists_noncut, GConn.nbr, exists_fibSys_off,
+  FibSys.one_side).
 MISSING (only): FeST Thm 5.2: `MinNonDec S → card V ≤ 7` (S skew). Then the Main Theorem is ~40 lines:
   exists_minNonDec + MinNonDec.qconn + decomposable_of_card_le_two + Thm 5.2 + exceptional_of_nondec_sub.
-  Plan: section "SURF4 Thm 5.2 plan" above. Next concrete step: razval1 from GlueData (choose d = non-cut
-  vertex of <D ∪ b> at max distance; a = non-cut vertex of <A> with A\a still adjacent to b — exists since
-  <A> has two non-cut vertices; X1/X2 from FibSys.crossing; C1 for b from a neighbour of b on the other side).
+  Plan: section "SURF4 Thm 5.2 plan" above. Next concrete step: razval2 (Prop 4.5, |C| = 2 non-adjacent
+  b1,b2) via GlueData: X1/X2 from FibSys.crossing (a crossing vertex has all neighbours in {b1,b2}; paper's
+  (2b) excludes it), C1 per b_i as in razval1 (neighbour on the other side; paper's (2c)), C2 for (b1,b2):
+  show no triangle of Phi_A or Psi_D contains both b1 and b2 in different fibres (else S(b1,b2) != 0 or a
+  cancelling partner crosses). Then Lemmas 5.3-5.10 in FibSys language (block types = fibre patterns:
+  I (1,1,0), II (1,1,1), III (2,1,0), IV (1,1,2), V (1,2,2); also (2,2,0)/(2,2,2) = 4 I / 4 II).
 Tooling (scripts4/): qlib.py, certlib.py (codes, paths, FibSys finder, F4 test), gen_enum2.py+emit_enum2.py
   (orders 2..7), gen_ext.py+emit_ext.py (orders 7..10), quadmask.py, build.sh. Kernel cost: X6 91 s,
   XE_* files ~1-2 min each (parallel).
+- 2026-12-08 end of SURF4 session: enumerations + §6 + assembly pieces + crossing/glue/razval1 done and
+  axiom-checked; final report sent. Thm 5.2 open (plan + next step in HANDOFF).
