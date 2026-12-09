@@ -206,3 +206,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 15:49 USER approved literature check -> LITSC launching in the freed slot; MIRA2S2 queued for next slot.
 - 2026-12-08 15:50 LITSC LAUNCHED = a9ef1b9d1db028839 (read-only; report docs/formalization-survey/litsc/REPORT.md). Running: FZCOUNT, COQ3, SURF, SMALL1, LITSC. Next free: MIRA2S2.
 - 2026-12-08 15:55 SMALL1 item KACU done (KacU.kac_theorem_mat, kac_theorem_rep for K : Type u; URep universe-polymorphic). Snapshot commit.
+- 2026-12-08 16:06 LITSC DONE (subagent could not write report; coordinator saved litsc/REPORT.md). Verdict: route GHKK/Nakanishi; apparently new: direct cone lemma = direct proof of Nakanishi III Cor 6.21 (skew-symm), 60-70%; first machine-checked sign-coherence ~85%; concurrent Mizuno Mei/TauCeti. SC3 extended (skew-symmetrizable cone lemma). Launching MIRA2S2.
