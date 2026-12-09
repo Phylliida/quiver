@@ -1,5 +1,9 @@
 # Collatz in quiver mutation (Lean, standard axioms only)
 
+A pair of 134-vertex quivers encodes the existence of a nontrivial positive Collatz cycle. See the
+[construction and exporter](CYCLE-134.md). For smaller weights, the [period-two construction](SHORT-NORMS.md)
+gives a 190-vertex pair with a 67-digit maximum and a 726-vertex pair with a 20-digit maximum.
+
 Source idea: external prover log `prover-logs/collatz quiver.txt`, lines ~529–1012. The soundness proof is the 1-D
 analogue of our Aanderaa–Cohen argument (`WordProblem/BaseGroup`, `HNN`, `Tower`, `AanderaaCohen`).
 

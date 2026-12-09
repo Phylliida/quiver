@@ -1,4 +1,6 @@
 import QuiverMutation.CollatzCycle.Main
+import QuiverMutation.CollatzCycle.Compact
+import QuiverMutation.CollatzCycle.SmallWeights
 
 /-! Axiom check for the headline theorems of `QuiverMutation/CollatzCycle/`. -/
 
@@ -19,3 +21,18 @@ import QuiverMutation.CollatzCycle.Main
 #print axioms CollatzCycle.cycle16ZStd_parse
 #print axioms CollatzCycle.cycle16Z_halts_iff
 #print axioms CollatzCycle.cycle16Z_halts_iff_collatz
+
+#print axioms WordProblem.AffineReach.trivial_iff_connected
+#print axioms CollatzCycle.ClockGraph.connected_iff_cycle
+#print axioms CollatzCycle.cycleWords_windows
+#print axioms CollatzCycle.cycleQuery_trivial_iff
+#print axioms CollatzCycle.cycle134_size
+#print axioms CollatzCycle.cycleSource134_skew
+#print axioms CollatzCycle.cycleTarget134_skew
+#print axioms CollatzCycle.collatzCycle_iff_mutEquiv134
+
+#print axioms CollatzCycle.Centered.query_trivial_iff
+#print axioms CollatzCycle.SmallWeights.words_windows
+#print axioms CollatzCycle.SmallWeights.source_skew
+#print axioms CollatzCycle.SmallWeights.target_skew
+#print axioms CollatzCycle.SmallWeights.collatzCycle_iff_mutEquiv
