@@ -172,3 +172,12 @@ words with a full twist at a literal cut, all ranks. Shown false / insufficient:
 lemma for connected non-algebraic divides; "minimal index ⇒ literal full-twist cut"; positive Morse words for all generic
 divides (10₁₄₅); linear rotation staying in the ordered class. Open: a positivity-preserving passage between scans of one
 algebraic divide (and between link-equivalent algebraic divides).
+
+---
+# Follow-up 11 (astraprover): no all-exterior half-turn for some analytic divides
+In the standard E₆ scan (2,121,2) the middle track between the first two nodes borders two bounded faces; in any analytic
+drawing it lies on the single (self-crossing) analytic branch, so it is not straight (analytic continuation), has a point
+of nonzero curvature, and the linear height normal to the tangent there has a nondegenerate interior critical point that
+persists for nearby directions. Any half-turn sweeps through those directions, so linear rotation always produces
+interior extrema, whatever the coordinates. Coordinator: argument checked (elementary). This closes the linear-rotation
+route.
