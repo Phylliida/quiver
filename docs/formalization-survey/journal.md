@@ -274,3 +274,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 21:37 POS2 finished (final report = snapshot 70e1cc7c). POS3 LAUNCHED = a05b2b0e51d2a814f (E4-E6, E9, T1-T4). Running: FPDEC2, SMALL2, SURF3, SKEW, POS3.
 - 2026-12-08 21:43 SURF3 part (2): mutFinite_of_surface_or_exceptional (certificates X7, E6ell, E7ell, E8ell (5739) + subquiver reductions), 10 standard axiom lines. FPDEC2 step (4): fence_grid. FPDEC2 has scratch/ files with sorry INSIDE lean/QuiverMutation (default build glob!) — told to move to lean/old.
 - 2026-12-08 21:50 SKEW M1 group 1 (RepS2, RepS3, SubRepS, LESS; 1.6k lines). Snapshot commit.
+- 2026-12-08 22:02 FPDEC2 DONE: qh_classify + qhDec_correct (Theorem S decision theorem), rankQ_grid, recovery, divide_grid, grid_swap. Reviewing.

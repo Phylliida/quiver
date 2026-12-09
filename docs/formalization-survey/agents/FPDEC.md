@@ -4,7 +4,7 @@
 Lean (dir `lean/QuiverMutation/FPSTDec/`, docs `docs/formalization-survey/fpdec/`), std axioms, unconditional:
 for Lissajous/wiring divide quivers `D, D'` of `x^a+y^b`, `x^{a'}+y^{b'}` (`FPSTConj.QHDivide`):
 `QEquiv D.quiver D'.quiver ↔ {a,b} = {a',b'}` (+ degenerate cases), plus a computable decider.
-(⇐ same {a,b}) is done: `FPSTConj.qh_qequiv`. Missing: (⇒).
+(⇐ same {a,b}) is done: `FPSTConj.qh_qequiv`. (⇒) DONE by FPDEC2: `FPSTDec.qh_classify` (see HANDOFF).
 
 ## Current state (2026-12-08)
 - Read COMMON, DECIDABILITY-NOTE, FPCONJ2 journal, Wiring.lean, Casals §3.5 (canonically graded) + §4 (Thm 4.1,
@@ -59,7 +59,12 @@ OPEN GOAL (correct statement): for a,b,a',b' ≥ 1, D ∈ QHDivide a b, D' ∈ Q
   QEquiv D.quiver D'.quiver ↔ ({a,b} = {a',b'} ∨ (a-1)(b-1) = 0 ∧ (a'-1)(b'-1) = 0).
 
 ## FPDEC2 (successor, started 2026-12-08)
-HANDOFF: see "FPDEC2 plan" below; files written by FPDEC2 are listed under "FPDEC2 files".
+HANDOFF (2026-12-08, FPDEC2 FINISHED): goal complete. Headline `QuiverMutation.FPSTDec.qh_classify`
+(Classify.lean): for a,b,a',b' >= 1, QHDivide a b D, QHDivide a' b' D':
+QEquiv D.quiver D'.quiver <-> ((a=a' ∧ b=b') ∨ (a=b' ∧ b=a')) ∨ ((a-1)(b-1)=0 ∧ (a'-1)(b'-1)=0);
+decider `qhDec` + `qhDec_correct`. All std axioms (CheckAxioms.lean). Build:
+`lake build QuiverMutation.FPSTDec.CheckAxioms`. Scratch files retired to lean/old/FPSTDec/scratch/.
+Files written by FPDEC2 are listed under "FPDEC2 files".
 ### FPDEC2 plan (decided after reading P1-PROOF)
 (1) GridQuiver.lean: crd : Fin (p*q) -> box (finProdFinEquiv, +1), ofBox, toG/ofG, gB c u v (parity-c vertices
     horizontal sources), gridBs c, cls c (filter finRange by parity), mutateSeq_filter/tropSeq_filter (batch formulas
@@ -95,7 +100,27 @@ STEP (2) DONE 2026-12-08. NEXT: (4) fence -> grid, then (3) rank, (5) assembly.
 - FenceGrid.lean (~370 l): lev/idx, P0_eq/P1_eq, alt_getD, toW_fw (letter of (P0P1)^a at x = lev m (x%m)),
   pos_lt/le/eq (lex), W_pos, prv_pos, hasPrev_pos, face_ge, hor_val, adjT_core, fq_arith, fq_core, fe (Face ~
   Fin ((a-1)(b-1))), **fence_eq_rq**, **fence_grid : QEquiv (FQ (fw a b)) (gridBs (a-1) (b-1) 0)** (b >= 2).
-STEP (4) DONE 2026-12-08. NEXT: (3) rank via d'Alembert (see plan), then (5) assembly:
+STEP (3) design (2026-12-08, replaces d'Alembert): Rank.lean. Hq q = path adjacency on Fin q (over Q),
+  Pm q 0 = 0, Pm q 1 = 1, Pm q (i+2) = Hq * Pm q (i+1) - Pm q i (strip propagation = Chebyshev).
+  (R3) column 0 of Pm (k+1) = e_k (k<q) => Pm q (q+1) = 0 (via Pm commute); Pm (q+1+i) = Pm i * (-Pm q);
+  Pm q injective (downward propagation) => rank Pm (q+1+i) = rank Pm i (rank_mul_eq_left_of_isUnit_det).
+  (R1) ker(grid p q over Q) ≃ ker(Pm q (p+1)) via first row / propagation (rowv x i = Pm i *ᵥ rowv x 1).
+  (R2) transpose: gridBs q p 0 = -(gridBs p q 0).submatrix tau tau => equal rank.
+  (R4) nP a b := (b-1) - rank Pm (b-1) a: symmetric (R1+R2), nP a b = nP (a-b) b, nP b b = b-1 => gcd-1.
+- Rank.lean (~420 l): Hq, Pm (strip propagation), Pm_comm, Pm_col0, **Pm_top** (Cayley-Hamilton for the path),
+  Pm_shift, Pm_ker/Pm_inj, rank_Pm_shift; BQ, toGQ, rowv, BQ_mulVec(_row), Hq_rowv, ker_rows, xOf, kerEquiv
+  (ker grid ≃ ker Pm q (p+1)), rank_BQ; tau, gridBs_tr, rank_BQ_swap; fN, fN_swap/shift/self, fN_gcd;
+  **rankQ_grid : FPST.rankQ (gridBs p q 0) = p*q + 1 - gcd (p+1) (q+1)**.
+STEP (3) DONE 2026-12-08.
+- Recovery.lean (~125 l): ordAB_gen/two_left/two_right, pair_of_sum_prod, mixed_impossible, **recovery**.
+- Classify.lean (~140 l): qequiv_inv, qequiv_of_empty, divide_fence, card_face, card_V, **divide_grid**,
+  **grid_swap**, **qh_classify**, qhDec, **qhDec_correct**.
+STEP (5) DONE 2026-12-08. ALL DONE. (Rank.lean's grid function renamed gvQ: `toGQ` clashed with GQE.lean.)
+(5) plan: Classify.lean: qequiv_inv (QEquiv on Fin n, Fin n' => n = n', rankQ equal, HasOrd transfer, via subst),
+  recovery (pure arithmetic; cases general/mixed/both-2 as P1-PROOF §4), divide_fence/divide_grid/card_V, empty case
+  (card 0 => QEquiv), swap (gridBs q p 0 = (gridBs p q 1).submatrix tau tau, mut_stage), main iff qh_classify,
+  decider qhDec + qhDec_correct.
+STEP (4) DONE 2026-12-08. (5) assembly notes:
   D.quiver ~ FQ (fw a b): qh_to_liss0 ha hD, (liss a b 0).quiver_qequiv_beta (liss_valid a b 0),
   liss_beta_qequiv a b 0 ha.
 STEP (4) design (2026-12-08): RuleQuiver.lean: hv o a b (o : N -> Z, o e = 1 means e -> e+1), vv (odd->even),
@@ -182,3 +207,5 @@ OLD NOTE: Phase 3 LissEvents.lean (col/off/E1-E4 for liss event word), LissGrid.
 - Why no ungraded invariant: for gcd(a,b)=1, det B = Δ(1) = ±1, so all integral-congruence invariants of B
   (rank, det, coker) agree for e.g. (7,3) vs (5,4) (μ=12); separating these mutation classes was open before
   Casals 2608.12484.
+
+- 2026-12-08 (FPDEC2): steps (1)-(5) done: GridQuiver, GridOrder, RuleQuiver, RuleSeq, FenceGrid, Rank, Recovery, Classify; qh_classify proven, std axioms.

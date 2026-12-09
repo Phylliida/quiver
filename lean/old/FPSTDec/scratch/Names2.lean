@@ -1,0 +1,15 @@
+import Mathlib
+open Matrix
+#check @Matrix.rank_mul_eq_left_of_isUnit_det
+#check @Matrix.mulVec_injective_iff_isUnit
+#check @Matrix.isUnit_iff_isUnit_det
+#check @Matrix.rank_zero
+#check @Matrix.rank_neg
+#check @Matrix.rank_submatrix
+#check @LinearMap.finrank_range_add_finrank_ker
+#check @Matrix.rank
+#check @Matrix.mulVec_single_one
+#check @Fin.sum_univ_eq_sum_range
+#check @LinearEquiv.finrank_eq
+#check @Matrix.map_neg
+#check @Matrix.submatrix_map
