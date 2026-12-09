@@ -736,9 +736,9 @@ include hR hV
 
 /-- The `ω`-sign computation, case 3a: `[ε ω([V i], [V j])/d_i]₊ = dim Ext¹(V i, V j)/d_i` for `j ≠ i`
 (`d_i = dim End(V i)`). -/
-theorem pos_omega_pos (hd : (homDimS (V i).X (V i).X : ℤ) = d i) (hi : (V i).s = 0) (hji : j ≠ i) :
-    pos ((if Nonneg (V i).cls then 1 else -1) * (bil (SignCohSym.Om d B0) (V i).cls (V j).cls / d i)) =
-      ((V i).ext (V j) 1 : ℤ) / d i := by
+theorem pos_omega_pos {e : ℤ} (hd : (homDimS (V i).X (V i).X : ℤ) = e) (hi : (V i).s = 0) (hji : j ≠ i) :
+    pos ((if Nonneg (V i).cls then 1 else -1) * (bil (SignCohSym.Om d B0) (V i).cls (V j).cls / e)) =
+      ((V i).ext (V j) 1 : ℤ) / e := by
   have hI := hV.isExc i
   have hsg : (if Nonneg (V i).cls then (1 : ℤ) else -1) = 1 := by rw [hV.sign_cls, hi]; rfl
   rw [hsg, one_mul, ← hd]
@@ -766,9 +766,9 @@ theorem pos_omega_pos (hd : (homDimS (V i).X (V i).X : ℤ) = d i) (hi : (V i).s
           (by exact_mod_cast h)
 
 /-- The `ω`-sign computation, case 3b: `[ε ω([V i], [V j])/d_i]₊ = dim Ext¹(V j, V i)/d_i` for `j ≠ i`. -/
-theorem pos_omega_neg (hd : (homDimS (V i).X (V i).X : ℤ) = d i) (hi : (V i).s = -1) (hji : j ≠ i) :
-    pos ((if Nonneg (V i).cls then 1 else -1) * (bil (SignCohSym.Om d B0) (V i).cls (V j).cls / d i)) =
-      ((V j).ext (V i) 1 : ℤ) / d i := by
+theorem pos_omega_neg {e : ℤ} (hd : (homDimS (V i).X (V i).X : ℤ) = e) (hi : (V i).s = -1) (hji : j ≠ i) :
+    pos ((if Nonneg (V i).cls then 1 else -1) * (bil (SignCohSym.Om d B0) (V i).cls (V j).cls / e)) =
+      ((V j).ext (V i) 1 : ℤ) / e := by
   have hI := hV.isExc i
   have hsg : (if Nonneg (V i).cls then (1 : ℤ) else -1) = -1 := by rw [hV.sign_cls, hi]; rfl
   rw [hsg, ← hd]

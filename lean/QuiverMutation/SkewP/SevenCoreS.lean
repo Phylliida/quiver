@@ -89,7 +89,7 @@ variable (hST : STAllS) (h : IsSymz d Q0) (hup : UpperLabelled Q0)
 include hST h hup
 
 lemma cvec_roots (ks : List (Fin n)) : ∀ a, IsRealRoot (cartan Q0) ((seedOf Q0 ks).cvec a) :=
-  ((hST n d Q0 h hup (seedOf Q0 ks).cvec).1 ⟨ks, 1, fun _ => rfl⟩).1
+  ((hST n d Q0 h hup (seedOf Q0 ks).cvec) ⟨ks, 1, fun _ => rfl⟩).1
 
 lemma aTS_self (ks : List (Fin n)) (v : Fin n) : aTS d Q0 ks v v = 2 * d v := by
   unfold aTS; rw [realRoot_bil_self h (cvec_roots hST h hup ks v), cvec_rootLen_st hST h hup ks v]

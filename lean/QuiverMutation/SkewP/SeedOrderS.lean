@@ -140,7 +140,7 @@ lemma cvec_mutate_memS_st (hST : STAllS) (h : IsSymz d B0) (hup : UpperLabelled 
       ((seedOf B0 ks).mutate k).cvec j =
         reflMatS d B0 ((seedOf B0 ks).cvec k) *ᵥ (seedOf B0 ks).cvec j := by
   set t := seedOf B0 ks with ht
-  obtain ⟨hroots, hob, -⟩ := (hST n d B0 h hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩
+  obtain ⟨hroots, hob, -⟩ := (hST n d B0 h hup t.cvec) ⟨ks, 1, fun _ => rfl⟩
   obtain ⟨τ, hIS, hpos⟩ := seedGramS_st hST h hup ks
   have hbc := bil_symz_eq_companionS h hup
   have hb := om_seed_apply h ks k j
@@ -223,7 +223,7 @@ theorem cvec_rootLen_st (hST : STAllS) (h : IsSymz d B0) (hup : UpperLabelled B0
     intro a
     rw [seedOf_append_singleton]
     have hroots : ∀ a, IsRealRoot (cartan B0) ((seedOf B0 ks).cvec a) :=
-      ((hST n d B0 h hup (seedOf B0 ks).cvec).1 ⟨ks, 1, fun _ => rfl⟩).1
+      ((hST n d B0 h hup (seedOf B0 ks).cvec) ⟨ks, 1, fun _ => rfl⟩).1
     by_cases hak : a = k
     · subst hak; rw [cvec_mutate_self, rootLen_neg]; exact ih a
     · rcases cvec_mutate_memS_st hST h hup ks ih hak with e | e
@@ -240,7 +240,7 @@ theorem cvec_generateS_st (hST : STAllS) (h : IsSymz d B0) (hup : UpperLabelled 
     rw [seedOf_append_singleton]
     set t := seedOf B0 ks
     have hroots : ∀ a, IsRealRoot (cartan B0) (t.cvec a) :=
-      ((hST n d B0 h hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩).1
+      ((hST n d B0 h hup t.cvec) ⟨ks, 1, fun _ => rfl⟩).1
     have hlen := cvec_rootLen_st hST h hup ks
     have hsub : ∀ a, IsWgenS d B0 (t.mutate k).cvec (reflMatS d B0 (t.cvec a)) := by
       intro a
@@ -273,7 +273,7 @@ theorem seedOrderS_st (hST : STAllS) (h : IsSymz d B0) (hup : UpperLabelled B0) 
         Nonneg ((seedOf B0 ks).cvec (σ b)))) ∧
       (∀ a, IsRealRoot (cartan B0) ((seedOf B0 ks).cvec (σ a))) := by
   set t := seedOf B0 ks with ht
-  obtain ⟨hroots, hob, -⟩ := (hST n d B0 h hup t.cvec).1 ⟨ks, 1, fun _ => rfl⟩
+  obtain ⟨hroots, hob, -⟩ := (hST n d B0 h hup t.cvec) ⟨ks, 1, fun _ => rfl⟩
   obtain ⟨τ, hIS, hpos⟩ := seedGramS_st hST h hup ks
   have hlen := cvec_rootLen_st hST h hup ks
   rw [← ht] at hlen

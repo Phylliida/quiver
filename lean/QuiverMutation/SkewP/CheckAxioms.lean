@@ -1,15 +1,17 @@
-import QuiverMutation.SkewP.UnitS
+import QuiverMutation.SkewP.Final
 
 open QuiverMutation.SkewP
 
+#print axioms stAllS
 #print axioms igusaSchiffler_nondegS
-#print axioms seedOrderS_st
-#print axioms neville_fnS_st
-#print axioms thmPS_st
-#print axioms cGramS_admissible_st
+#print axioms seedOrderS
+#print axioms neville_fnS
+#print axioms thmPS
+#print axioms cGramS_admissible
+#print axioms abs_mul_le_four
 #print axioms rad_baseS
+#print axioms compSysS_of
 #print axioms decideUnitCS_sound
 #print axioms decideUnitCS_complete
-#print axioms compSysS_of_st
+#print axioms decideUnitCS_true
 #print axioms cost_decideUnitCS_le
-#print axioms decideUnitCS_true_st

@@ -1,6 +1,7 @@
 import QuiverMutation.SeedOrder
 import QuiverMutation.Skew.STStmtS
 import QuiverMutation.Skew.UnfoldS
+import QuiverMutation.Skew.ST.OnlyIfS
 
 /-!
 # Igusa–Schiffler for skew-symmetrizable `B⁰` (SKEWP, M3)
@@ -17,9 +18,10 @@ Symmetrizable version of `IgusaSchiffler.lean` and of `seedGram` (`SeedOrder.lea
 * `seedGramS_st`: the `c`-vectors of any seed have an order with the positive ones first and
   `χ₀(c_{τ b}, c_{τ a}) = 0` for `a < b`.
 
-**Staging.** `STAllS` is the M1 statement (Speyer–Thomas for every upper labelled skew-symmetrizable matrix,
-`Skew/STStmtS.lean`). Statements with suffix `_st` take it as a hypothesis until M1 lands; it is needed for
-`bigQ B⁰ w`, not only for `B⁰`.
+**Speyer–Thomas input.** `STAllS` is the "only if" half of Speyer–Thomas for every upper labelled
+skew-symmetrizable matrix (needed for `bigQ B⁰ w`, not only for `B⁰`). It is proved by M1
+(`Skew.speyerThomasS_onlyIf`), see `stAllS`; statements with suffix `_st` take it as an argument and are
+instantiated with `stAllS` in `Final.lean`.
 -/
 
 namespace QuiverMutation.SkewP
@@ -28,9 +30,21 @@ open Matrix QuiverMutation.SignCohSym QuiverMutation.Skew
 
 variable {n : ℕ} {d : Fin n → ℤ} {B : Mat n}
 
-/-- The M1 statement ([ST, Thm 1.4] for valued quivers), used as a staging hypothesis only. -/
+/-- The "only if" half of [ST, Thm 1.4] for every upper labelled skew-symmetrizable matrix: the `c`-vectors of a
+seed are real roots, same-sign pairs are obtuse, and in some order (positive ones first) the product of their
+reflections is the Coxeter element. This is all of Speyer–Thomas that M3 uses; it is **proved** by M1
+(`Skew.speyerThomasS_onlyIf`, SKEW2), see `stAllS`. Statements with suffix `_st` take it as an argument. -/
 def STAllS : Prop :=
-  ∀ (m : ℕ) (d : Fin m → ℤ) (B : Mat m), IsSymz d B → UpperLabelled B → SpeyerThomasS d B
+  ∀ (m : ℕ) (d : Fin m → ℤ) (B : Mat m), IsSymz d B → UpperLabelled B → ∀ v : Fin m → Vec m,
+    (∃ (ks : List (Fin m)) (ℓ : Equiv.Perm (Fin m)), ∀ a, (seedOf B ks).cvec (ℓ a) = v a) →
+    ((∀ a, IsRealRoot (cartan B) (v a)) ∧
+     (∀ a b, a ≠ b → SameSign (v a) (v b) → bil (symz d B) (v a) (v b) ≤ 0) ∧
+     (∃ τ : Equiv.Perm (Fin m),
+        (∀ a b, a < b → ¬ (Nonpos (v (τ a)) ∧ Nonneg (v (τ b)))) ∧
+        reflProdS d B (v ∘ τ) = coxeter B))
+
+/-- **`STAllS` holds**: the "only if" half of Speyer–Thomas for valued quivers (M1, SKEW2). -/
+theorem stAllS : STAllS := fun _ _ _ h hup v => speyerThomasS_onlyIf h hup v
 
 /-! ### Products of reflections `1 - v ⊗ f` -/
 
@@ -310,7 +324,7 @@ theorem seedGramS_st (hST : STAllS) {d : Fin n → ℤ} {B0 : Mat n} (h : IsSymz
   set t := seedOf B0 ks with ht
   set t' := seedOf (bigQ B0 w) (ks.map (Fin.castAdd n)) with ht'
   obtain ⟨hroots', -, τ', hpos', hcox'⟩ :=
-    (hST _ (dd d) (bigQ B0 w) hBs hBu t'.cvec).1 ⟨ks.map (Fin.castAdd n), 1, fun _ => rfl⟩
+    (hST _ (dd d) (bigQ B0 w) hBs hBu t'.cvec) ⟨ks.map (Fin.castAdd n), 1, fun _ => rfl⟩
   have hIS' := igusaSchiffler_nondegS hBs hBu (fun a => t'.cvec (τ' a))
     (fun a => hroots' (τ' a)) hcox' hBd
   obtain ⟨-, hC, hC0⟩ := bigQ_seed (B0 := B0) (w := w) ks

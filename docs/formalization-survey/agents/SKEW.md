@@ -8,27 +8,25 @@ Phase 1: BLUEPRINT.md (classify G/S/N/L every ingredient; routes for N/L; sizes)
 Phase 2: formalize (copies with suffix S), status after milestones.
 
 ## HANDOFF
-- (SKEW2, 2026-12-08) Ext1S DONE: lean/QuiverMutation/Skew/ST/Ext1S.lean (~1420 lines) builds, axioms clean
-  (CheckAxioms imports it). wip/ retired to lean/old/Skew/wip/. Built: Skew/ST/{RepS,RepS2,RepS3,SubRepS,LESS,Ext1S}.
-- Key species API in Ext1S: mIn/mOut (+univMapInS/OutS, homDimS_eq_mIn: hom(X,Y)=mIn·hom(X,X)),
-  mR/mL (+univExtR/L, extDimS_eq_mR: ext(X,Y)=mR·hom(X,X)), homDimS_univExtR (no hyp),
-  extDimS_univExtR (hX0 hXdiv) = mR·ext(X,X); connPostS_univExtR_injective/surjective; homExt_acyclic.
-- MutationS DONE (1483 lines, builds): RealS S d B0 := IsSymz ∧ UpperLabelled ∧ Realizes (replaces
-  `(hskew)(hup)`; port: `hskew hup` → `hR`, `reflMat (cartan B0)` → `reflMatS d B0`); pairMultL/R
-  (+ext_deg_ne_zero_of_L/R); endDivS_of_corr (End C ↪ division ring End D, multiplicative/faithful
-  correspondence) gives EndDivS of mutated objects; reflMatS_cls, rootLen_cls (= dim End), cls_of_tri_*.
-- PrelimS (rep-free: reflMatS_mulVec_of_dvd, GramTri, reflProdS_eq_coxeter_of_gram, GramTri.det_ne_zero) and
-  NoncrossingS DONE (build): isExcS_simpleRepS (End S_i = F_i), bil_om_cls (Om d B0), gram_tri,
-  gram_dimv_tri (diag = homDimS), det_colMat_ne_zero (NOT ±1: species det can differ).
-- CanMutateS DONE (build): cmutS d B0 i c j = c j + [ε ω(c_i,c_j)/d_i]₊ c_i (ω = Om d B0);
-  cls_ncMut needs hd : ∀ a, homDimS (V a) (V a) = d a (invariant: homDimS_ncMut, rootLen_ncMut);
-  dvd_hom/ext_left/right (hom(X,X) divides all Hom/Ext dims), rootLen_reflMatS_cls.
-- OnlyIfS DONE (build, axioms clean): speyerThomasS_onlyIf (forward direction of SpeyerThomasS, via
-  exists_realizing species over ZMod 2), cvec_signCoherentS, exists_noncrossing_of_seedS (with dim End = d).
-- NEXT ("if" direction): HurwitzS, Reach/Braid/Descent (SignedSimple's exists_simple_of_gram needs a
-  species version: Gram triangular with diag d), MainS.
-- Tools: scripts/port.py (mechanical rename). Lesson: on cocycleRep/Prod instance terms use
-  `have e := lemma (explicit types)` + `exact congrArg ...` (rw/erw fail or time out).
+- (SKEW2, 2026-12-08, late) Built (lake build QuiverMutation.Skew.CheckAxioms OK, 28 thms standard axioms):
+  Skew/ST/{RepS,RepS2,RepS3,SubRepS,LESS,Ext1S,PrelimS,MutationS,NoncrossingS,CanMutateS,OnlyIfS,ReflS,
+  HurwitzBasicS,HurwitzWordsS,HurwitzS,BraidS,ReachS} (~8950 lines). Headlines: speyerThomasS_onlyIf
+  (forward direction of SpeyerThomasS, committed 24d3285f), hurwitz_transitiveS, exists_noncrossing_of_conditions,
+  reachable_of_conditions (hR) (hc : NCConnectedS S B0) v h : Reachable B0 v.
+- REMAINING for M1: prove `NCConnectedS S B0` for a realizing species S (e.g. from exists_realizing, k = ZMod 2),
+  then MainS: speyerThomasS : ∀ {n} d B, IsSymz d B → UpperLabelled B → SpeyerThomasS d B (uniform, no side
+  conditions -- required by SKEWP), from speyerThomasS_onlyIf + reachable_of_conditions.
+- The library descent (ST/Descent, Chain, SignedSimple) FAILS for species (see OBSTACLE in Log). Pieces that
+  still port: Lemma 0 (hom-pair numerics: chi(x,n)=h, chi(n,x)=0, (x,n)_symz=h), Lemma 2 (min-dim k in H has
+  no same-sign partner: HR + right exactness), Lemma 6 (no hom-pair => signed simple): species version needs
+  U upper triangular with positive diagonal, Gram triangular with positive diagonal, columns nonneg AND
+  primitive (real roots are primitive: ReflS.realRoot_primitive); use beta = det D • adj D e_v (integral).
+  Lemma 5 needs a new choice rule for G2-local pairs ((p,q)=(3,1)/(1,3)); experiments suggest
+  "min-dim or min-coheight element of H" works.
+- API notes: RealS S d B0 := IsSymz ∧ UpperLabelled ∧ Realizes; cmutL (label-free, divides by rootLen c_i);
+  HR d B l l' := RRt l ∧ ∃ w, SignEq (hwL w l) l'. Name clashes with ST.* (visible via imports): use
+  `Skew.ncMut`, renamed braidActS/braidWordS/reshiftS. `lake env lean` ignores autoImplicit=false: always
+  lake build. Tools: scripts/port.py, scripts/rmdecl.py, scripts/descent-experiments/*.py.
 
 ## Current state
 Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
@@ -133,3 +131,31 @@ Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
   rw/erw on cocycleRep instance terms fails/times out). Next: UnivExt via End-independent Ext families:
   evR ξ a = Σ_c extPreS Y (π_c ∘ a) (ξ c) (right End X action), mR := findGreatest; class Ξ = Σ extPreS (powProj c) ξ_c,
   univExtR := cocycleSES of a lift of Ξ (connPost = evR). L-version: evL ξ b = Σ extPostS X (b ∘ ι_c) ξ_c, connPre = -evL.
+- Coordinator (2026-12-08): final theorem must be uniform: `speyerThomasS : ∀ {n} (d) (B), IsSymz d B →
+  UpperLabelled B → SpeyerThomasS d B` (no connectivity/bounds); SKEWP needs it for block matrices.
+- "if" direction plan: port Hurwitz* with reflMatS (coroot reflections) replacing norm-2 reflMat; IsCartanLike S
+  → IsSymz d B; norm-2 hypotheses → IsRealRoot (cartan B). Check which reflection axioms are used.
+- ReflS (rep-free API: realRoot_primitive, reflMatS_mul_self, reflMatS_conj, reflMatS_neg (real roots only!),
+  eq_or_eq_neg_of_reflMatS_eq via primitivity, reflSimple_nonneg_of_neS) DONE. HurwitzBasicS DONE (compiles):
+  RRt d B l (all real roots) replaces Norm2; HR d B l l' := RRt l ∧ ∃ w, SignEq (hwL w l) l' (so HR.trans
+  needs only hSy); HR.refl/of_signEq/move/cons/append_left/toFront/pullFront take RRt hypotheses.
+- HurwitzWordsS (only the symmetric-dependent lemmas re-proved; combinatorial ones reused from ST via open)
+  and HurwitzS DONE (build): hurwitz_transitiveS (h : IsSymz d B0) r hr (hprod : reflProdS d B0 r = coxeter B0).
+  Tool: /tmp/skew2/rmdecl.py (remove decls by name) -- recreate if needed.
+- NEXT: BraidS (exists_noncrossing_of_conditions), then SignedSimple/Chain/Reach/Descent, MainS.
+- BraidS DONE (build): exists_noncrossing_of_conditions (hR) v h1 h2 h3 (renamed braidActS/braidWordS/reshiftS
+  to avoid clash with ST names visible through imports). NEXT: ReachS, then SignedSimple/Chain/Descent, MainS.
+- ReachS DONE (build): Reachable, IsSignedSimpleS, NCConnectedS S B0, cmutL (label-free: divides by rootLen c_i),
+  rootLen_cvec (d(c_a) = d_a), cvec_seedOf_appendS, cls_ncMutL, reachable_cmut_iff, exists_seedOf_cvec_signed,
+  reachable_of_signedSimple, reachable_of_conditions (hR) (hc : NCConnectedS S B0), ncConnected_of_measure.
+  CanMutateS pos_omega_pos/neg generalized to divisor e. NEXT: Chain/SignedSimple/Descent => NCConnectedS.
+- **OBSTACLE (2026-12-08, SKEW2): the library's descent lemma does NOT port to species.** descent.md Lemma 4
+  (no local minimum) fails: G2, d=(1,3), B0=[[0,3],[-1,0]], x=(2,1), n=(3,1) (chi(x,n)>0, chi(n,x)=0,
+  p=<x^v,n>=3, q=<n^v,x>=1, x<=n, x<=3x-n). Real descent failure: noncrossing V={X=(2,1) (shift 0),
+  N=(3,1) (shift -1)}, H={X,N}, min-dim rule picks X, mutation increases size 7->8 (mutating at N: 7->5).
+  Brute force (scripts/descent-experiments/lemma4b.py): Lemma 4 (+chi(n,x)=0) counterexamples only for
+  (p,q) in {(3,1),(1,3)} (rank<=3, |b|<=4, d<=3). descent2.py: "exists k in H with size decrease" holds on
+  all seeds explored (rank 2 depth 7, rank 3 depth 5); descent3.py: "min-dim element OR min-coheight element
+  (coheight = sum_i d_i|c_i|/d(c)) of H decreases size" holds on the same data. No proof yet.
+  ST's own proof of connectivity uses Hubery's completed-tilting-complex connectivity + ART bijection.
+- Status at this point: everything of M1 is built EXCEPT NCConnectedS (connectivity) => speyerThomasS "if".
