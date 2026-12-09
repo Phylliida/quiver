@@ -25,6 +25,9 @@ Lean, all sorry-free, each builds with `lake build QuiverMutation.Positivity.<Fi
 * Incoming.lean zvalZ_zt, GenZ.par, inRay_of_zeroZ, exists_avoid (countable avoidance), incoming_posMod (A5:
                 positivity at generic real points ⇒ at lexZ (zt z p t) (zfun B w), for w ≠ v in the zero set).
 * Abel.lean     opExp_add_of_commute, ham_comm_of_br, expG_add_of_br, wbr_eq_zero_of_supp, zeroPart_abel (A8).
+* Perturb.lean  LexGen, exists_perturb (lex(y₁,y₂) generic ⇒ ∃ ε>0, y₁+εy₂ GenZ and SamePat d) — use this for every
+                incoming wall / every wall of a change-of-monoid element (incoming_posMod is a special case).
+* CheckAxioms.lean: all headline lemmas depend only on propext, Classical.choice, Quot.sound (checked 2026-12-08).
 
 ## Plan (next steps, in order)
 1. Joint.lean — prove the hjoint hypothesis of walk_posMod (CSDPOS A4-A9):
@@ -33,6 +36,17 @@ Lean, all sorry-free, each builds with `lake build QuiverMutation.Positivity.<Fi
    (b) DONE (Incoming.incoming_posMod). J := zeroPart z_c g; ψ_w(J) = J_0^{zfun B w} = zeroPart (lexZ z_c (zfun B w)) g; for w ≠ v: real ε with
        z_c + ε·realZ(zfun B w) generic on w^⊥ (countable avoidance: Set.Countable, ℝ not countable on intervals) and
        SamePat d with the lex functional ⇒ Q(d−1) gives PosMod (d−1) w.
+   DESIGN NOTES for (c)-(e):
+     - Directions W := (lowExps n d).filter (primitive ∧ zval z_c w = 0); enumerate by Finset.equivFin. If tdeg v > d,
+       PosMod d v is trivial. v ∈ W.
+     - ψ_w(J) = J_0^{zfun B w} = zeroPart (lexZ z_c (zfun B w)) g (zeroPart_lexZ; zeroPart at xiF of a ray element is
+       itself; psiR_mono to compute in S_c := Szero z_c Sall), logG ψ_w(J) = projR w (ThetaD J) (thetaR_eq_projR).
+     - x⁻¹y ∈ G(geS (e+1)) ⇒ logG x EqUpTo e logG y: use SC `log_eqUpTo` / `mem_geS_iff_eqUpTo` (Complete.lean).
+     - A6: thetaD_unique_mod (in S_c) ⇒ c := J⁻¹J' ∈ G^{≥d}; thetaD_perturb ⇒ kap tdeg d c vanishes on ray v; split
+       kap d c by sign of −p (Szero part = ray v part = 0), use Kappa API (c ≡ expU(kap d c) mod d+1, centrality of
+       degree-d elements mod d+1) and decomp_unique_mod ⇒ (J_0^{−p})⁻¹ J'_0^{−p} ∈ G^{≥d+1}.
+     - Walls of gcsd'' (rank r) at lex points lex(pullZ(−p), q''): q'' real, q''(x₀)=0, generic on ℤ^r:
+       q''(c) := τ·c·|x₀|² − (τ·x₀)(x₀·c) with τ_i = T^i, T transcendental (Mathlib Liouville) ⇒ LexGen ⇒ exists_perturb.
    (c) CM: v' : Fin r → ℕ^n the primitive w in the zero set with tdeg ≤ d; data from PosMod witnesses;
        J' := pushU (gcsd (pullB B v') c'' N''); ThetaD(J') = pushPS(posTheta) (ThetaD_pushU, pushPS_liH).
    (d) A6: thetaD_unique_mod + thetaD_perturb ⇒ J_0^{−p} ≡ J'_0^{−p} mod G^{≥d+1}.
@@ -88,3 +102,4 @@ NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (u
 - 2026-12-08: JointZero.lean builds (zvalZ, GenZ, omZ, key_inRay, om_ne_of_zero, par_of_zero).
 - 2026-12-08: Incoming.lean builds (zvalZ_zt, GenZ.par, inRay_of_zeroZ, exists_avoid via Set.Countable.dense_compl, sgn_add_small, incoming_posMod = A5).
 - 2026-12-08: Abel.lean builds (A8).
+- 2026-12-08: Perturb.lean + CheckAxioms.lean (all clean). Session-1 handoff notes written.
