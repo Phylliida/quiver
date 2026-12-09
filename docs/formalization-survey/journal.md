@@ -302,3 +302,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 23:36 SKEWP DONE: Theorem P, UNIT branch, spectralDataS_nonempty unconditional; select_stageS not done (needs ST 'if' half via seed_of_frame + ~10k chamber/caps layer). Commit.
 - 2026-12-08 23:36 SURF4 finished: only FeST Thm 5.2 missing (razval1 done; razval2, Lemmas 5.3–5.10, criterion next). Commit. SURF5 continues Thm 5.2.
 - 2026-12-08 23:37 SURF5 LAUNCHED = a9e2eb0e46e40f8ad (FeST Thm 5.2). MISC LAUNCHED = a93a3dd12c6b4720d. Running: RESTO, SKEWAFF, MCM, SURF5, MISC.
+- 2026-12-08 23:43 MISC plan: ¬(seed membership decidable ∧ ∃ computable C-bound in terms of B) for any B0 with undecidable MutEquiv (klrSource 244, 64/62/38); proof = bounded search over C box + finite ∃ over relabellings. Checked: correct reduction. Commit plan.
