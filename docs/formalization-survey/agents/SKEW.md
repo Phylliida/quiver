@@ -13,8 +13,20 @@ Phase 2: formalize (copies with suffix S), status after milestones.
 - Key species API in Ext1S: mIn/mOut (+univMapInS/OutS, homDimS_eq_mIn: hom(X,Y)=mIn·hom(X,X)),
   mR/mL (+univExtR/L, extDimS_eq_mR: ext(X,Y)=mR·hom(X,X)), homDimS_univExtR (no hyp),
   extDimS_univExtR (hX0 hXdiv) = mR·ext(X,X); connPostS_univExtR_injective/surjective; homExt_acyclic.
-- NEXT: MutationS (port ST/Mutation.lean with port.py; pairMult → End-rank: mIn/mOut/mR/mL; class
-  formula c' = c − m·x), then NoncrossingS, CanMutateS, OnlyIfS, HurwitzS, Reach/Braid/Descent, MainS.
+- MutationS DONE (1483 lines, builds): RealS S d B0 := IsSymz ∧ UpperLabelled ∧ Realizes (replaces
+  `(hskew)(hup)`; port: `hskew hup` → `hR`, `reflMat (cartan B0)` → `reflMatS d B0`); pairMultL/R
+  (+ext_deg_ne_zero_of_L/R); endDivS_of_corr (End C ↪ division ring End D, multiplicative/faithful
+  correspondence) gives EndDivS of mutated objects; reflMatS_cls, rootLen_cls (= dim End), cls_of_tri_*.
+- PrelimS (rep-free: reflMatS_mulVec_of_dvd, GramTri, reflProdS_eq_coxeter_of_gram, GramTri.det_ne_zero) and
+  NoncrossingS DONE (build): isExcS_simpleRepS (End S_i = F_i), bil_om_cls (Om d B0), gram_tri,
+  gram_dimv_tri (diag = homDimS), det_colMat_ne_zero (NOT ±1: species det can differ).
+- CanMutateS DONE (build): cmutS d B0 i c j = c j + [ε ω(c_i,c_j)/d_i]₊ c_i (ω = Om d B0);
+  cls_ncMut needs hd : ∀ a, homDimS (V a) (V a) = d a (invariant: homDimS_ncMut, rootLen_ncMut);
+  dvd_hom/ext_left/right (hom(X,X) divides all Hom/Ext dims), rootLen_reflMatS_cls.
+- OnlyIfS DONE (build, axioms clean): speyerThomasS_onlyIf (forward direction of SpeyerThomasS, via
+  exists_realizing species over ZMod 2), cvec_signCoherentS, exists_noncrossing_of_seedS (with dim End = d).
+- NEXT ("if" direction): HurwitzS, Reach/Braid/Descent (SignedSimple's exists_simple_of_gram needs a
+  species version: Gram triangular with diag d), MainS.
 - Tools: scripts/port.py (mechanical rename). Lesson: on cocycleRep/Prod instance terms use
   `have e := lemma (explicit types)` + `exact congrArg ...` (rw/erw fail or time out).
 

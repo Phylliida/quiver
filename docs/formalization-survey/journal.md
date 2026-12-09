@@ -286,3 +286,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:26 SKEWP LAUNCHED = a0f128ecaac58e3f8 (SKEW M3). Running: SMALL2, SKEWUG, SURF4, SKEW2, SKEWP.
 - 2026-12-08 22:38 SMALL2 DONE: SpecBounds (perron_gap, Hadamard, R16 sign tests; 13 std lines); m-bound not done. Commit. Next: RESTO.
 - 2026-12-08 22:38 RESTO LAUNCHED = a9104abe60a341696. Running: SKEWUG, SURF4, SKEW2, SKEWP, RESTO.
+- 2026-12-08 22:46 SKEW2: speyerThomasS_onlyIf (species ST forward direction), cvec_signCoherentS. Snapshot.

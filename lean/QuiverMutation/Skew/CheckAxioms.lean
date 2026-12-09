@@ -1,7 +1,7 @@
 import QuiverMutation.Skew.UnfoldS
 import QuiverMutation.Skew.CompanionS
 import QuiverMutation.Skew.STStmtS
-import QuiverMutation.Skew.ST.Ext1S
+import QuiverMutation.Skew.ST.OnlyIfS
 
 /-! Axiom check for the SKEW headline theorems (scratch). -/
 
@@ -23,3 +23,9 @@ import QuiverMutation.Skew.ST.Ext1S
 #print axioms QuiverMutation.Skew.extDimS_univExtR
 #print axioms QuiverMutation.Skew.homDimS_eq_mIn
 #print axioms QuiverMutation.Skew.univMapInS_mono_or_epi
+#print axioms QuiverMutation.Skew.lmutD_spec
+#print axioms QuiverMutation.Skew.reflProdS_eq_coxeter_of_gram
+#print axioms QuiverMutation.Skew.IsNoncrossingS.conditions
+#print axioms QuiverMutation.Skew.IsNoncrossingS.cls_ncMut
+#print axioms QuiverMutation.Skew.speyerThomasS_onlyIf
+#print axioms QuiverMutation.Skew.cvec_signCoherentS
