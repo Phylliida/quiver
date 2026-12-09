@@ -42,3 +42,22 @@ Next (if resumed): second MISC item = short assessment of the CEP-free (r+3)-nor
   Doing optional extra: PathBound.lean (generic pigeonhole shortening for seeds; path-bounded ⇒ seed membership
   decidable; cmat_dichotomy_path). Then docs/formalization-survey/misc/RESULT note + CEP-free assessment.
 - 2026-12-08: PathBound.lean + klrSource path instance BUILD, axioms std. Coordinator asked to stop (agent limit). HANDOFF written.
+
+# MISC2 (continuation, 2026-12-09)
+
+## Goal (MISC2)
+1. C-alone dichotomy, unconditional: `IsCMat B₀ C := ∃ ks, (seedOf B₀ ks).C = C`; for skew B₀ with undecidable class:
+   r.e. ∧ ¬(decidable ∧ computable bound f(B) on C realizing B); path form with C-matrices only.
+   Key library facts: `SignCoh.rootSC_of_isSkew` (SignCoh/Facet.lean), `FK.exchange_eq'` (FK/RootNZ.lean):
+   `(seedOf R q).B = Cᵀ * R * C` given IsSkew R, RootSC R. `Tang.primrec_finMatMul` (Tang/IntPrimrec.lean).
+2. Assessment only: docs/formalization-survey/misc/CEPFREE-ASSESSMENT.md (NORM-ROUTE-BRIEF + OPEN-PROBLEMS row).
+
+## Plan (MISC2)
+- New file CMatDichotomy/COnly.lean: IsCMat, rePred_isCMat, isPrincipalSeed_iff_isCMat (skew), primrec of C ↦ CᵀB₀C,
+  computablePred equivalence, cmatC_dichotomy(_re), up-to-relabelling variant, entry bound |B_t| ≤ n²M²K
+  (C bounds B), CPathBoundedBy → SeedPathBoundedBy, cmatC_dichotomy_path.
+- New file CMatDichotomy/COnlyInstances.lean: klrSource (244), N (64), N3 (62), 38.
+- Update CheckAxioms.lean. Then CEPFREE-ASSESSMENT.md.
+
+## Log (MISC2)
+- 2026-12-09: read COMMON, HANDOFF, Dichotomy/PathBound/SeedRE/Instances. Plan above. Starting COnly.lean.

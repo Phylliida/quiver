@@ -178,3 +178,37 @@ Tooling (scripts4/): qlib.py, certlib.py (codes, paths, FibSys finder, F4 test),
   XE_* files ~1-2 min each (parallel).
 - 2026-12-08 end of SURF4 session: enumerations + §6 + assembly pieces + crossing/glue/razval1 done and
   axiom-checked; final report sent. Thm 5.2 open (plan + next step in HANDOFF).
+
+# SURF5 (continuation of SURF4; same journal)
+
+## SURF5 Goal
+FeST Thm 5.2 (`MinNonDec S → card V ≤ 7`, faithful: no mut-finiteness assumed) and then the Main Theorem
+`fest_classification` + Thm 6.1 iff. Route: razval2 via GlueData + crossing, Lemmas 5.3-5.10 in FibSys form,
+final criterion. Status messages to main after razval2 and after Thm 5.2. Rules: COMMON.md.
+
+## SURF5 Current state
+2026-12-08: started. Read COMMON, HANDOFF, paper §4-5 (proof style: long case tables, many uses of other
+decompositions S\y; paper's razval2 proof is long and even uses Val<=4 from §5).
+
+## SURF5 Plan / design decisions
+* razval2 replaced by my own **Glue2** ("razval2-lite"), provable directly from GlueData:
+  K ⊔ {b1,b2} ⊔ R = V, no K–R arrows, b1 ≁ b2, a ∈ K, d ∈ R, all S\u decomposable, Φ = FibSys(S\d),
+  Ψ = FibSys(S\a). Hypotheses:
+  (X1') no u ∈ K, w ∈ R\d with SameNbhd in S\d (crossing_nbrs: vertices of one triangle with S(u,w)=0 have
+        equal neighbourhoods outside {u,w});  (X2') no u ∈ K\a, w ∈ R with SameNbhd in S\a;
+  (C1') each b_j has a neighbour in R\d and one in K\a;
+  (C2') (¬Thr K ∨ ¬Thr (R\d)) ∧ (¬Thr R ∨ ¬Thr (K\a)), where Thr X := b1,b2 have the same nonempty
+        neighbourhood in X with uniform "through" orientation (z→b1 & b2→z for all z, or reverse).
+  Proof of C2: a Φ-triangle meeting K containing b1,b2 is b_j's only K-side triangle (C1), so it forces Thr K;
+  its cancelling partner forces Thr (R\d) (it cannot be pure-C because b_j has an R\d-neighbour).
+  Applications choose d case by case (the paper's (2a)-(2c) choices become explicit).
+* Twin lemma TW: twins u,u' in S + a FibSys of S\u with u' in one triangle, singleton ⇒ S decomposable.
+* Then Lemmas 5.3 (no V), 5.5 (no IV), 5.6, 5.7, 5.8, 5.9, 5.10, final criterion (II per 3-cycle, I per other
+  edge; needs: |b|<=1, val<=4, val-4 link = 2 disjoint edges, val-3 link = edge+point, 3-cycles oriented).
+* Rejected alternatives (thought through): rigidity/uniqueness (Gu) sheaf gluing (needs Gu's theorem + n=8
+  enumeration infeasible); mutation tricks; full local-model search engine (too big).
+* Rigidity lemma (true, cheap, maybe useful): two FibSys with equal rows at u sharing a non-degenerate triangle
+  at u have the same triangles at u (the other triangle is determined by the row minus the shared one).
+
+## SURF5 Log
+- 2026-12-08 start.

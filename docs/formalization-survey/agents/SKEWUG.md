@@ -133,3 +133,70 @@ Symmetrizable port of `Affine/` (affine macro), computable `rootTestCS` + `rootT
   a e_i + 2 e_j, Q = 2 d_j (4 - a_ij a_ji)), not_both_pos_of_four, coupling_cases, exists_braidS,
   **sorted_uniqueS**, IsAct.uniqueS, isAct_preS, isAct_wordS, posPlay_monoS, prefix_propertyS, isAct_prefixS.
   Standard axioms (CheckAxioms). Status message sent.
+- PLAN (root test first): a root-test-specialized fold (functional level, no oracle/flags/bisection):
+  for each connected component of T: PD -> greedy simulation with fuel (s+1)^8; affine at negative level
+  -> random access at U = 1/|l| (shear powers + tail sort) of the family Qfam. Soundness is trivial
+  (the result is a product of simple reflections applied to x, IsRR is W-invariant); completeness =
+  the computed vector is the sort end (isAct_wordS + Qfam_actual at U). Port only what this needs:
+  FamilyS (rrW instead of rootW, Spos instead of norm 2), WordsS (shears via shearS with period
+  multiples), Exist/Count/Complete1 parts, Solve reused (generic). ACCEL-R (accelPolyS) is skew-specific
+  new math (thick moves, Euclidean division alpha=2, AccelRoots chains, Weyl/PosSys machinery):
+  report as out of scope with evidence.
+- DONE: `SkewUG/FamilyS.lean` (evG_playGS, playG_applyS, Qfam_regularS, Qfam_monoS, Qfam_actualS).
+- DETAILED DESIGN of rootTestCS (SKEWAFF, new fast path; deviates from template macro on purpose):
+  * Small set T = {i : x_i>0, -10000 (Ax)_i <= x_i} (gap psdOn_of_smallS); progress constant Kd = 20000
+    (template argument works verbatim with weights d_i; needs Q(x',x') > 0 for the real root x').
+  * Terminal (T = supp x): greedy descent with fuel N1=(n+1)^10+1 recording states; if not finished, find
+    a<b with v = x_a - x_b, A v = 0 (null; jump is sound for ANY null v: rrW l y = y - v, A v = 0 =>
+    IsRR(y - j v) <-> IsRR y); jump j = min floor(x_a,i/v_i); descend again with fuel (4 N1+1)(n+1)^10+1.
+    Completeness: supp of a nonneg real root is connected (proof by descent: (s_i x)_i = 0 forces i adjacent
+    to supp(s_i x)); PD -> descent_lengthS; affine -> class_repeat/le_of_jump/descent_length_box (restricted).
+  * Phase (T != supp): for each sigma in T fold its component c (closure in T): component index Fin m via
+    cs = (List.finRange n).filter (. in c), game matrix M a b = A (cs a) (cs b) (template fireG M), roots
+    IsRR Mᵀ (symmetrizer eT (d o cs)), positions P a = (A x)(cs a). Fold = greedy PD simulation with fuel
+    (n+1)^8+1; if fuel runs out (=> component affine) the fast path from the current x:
+    (1) delta: gsolve on N i j = M (emb j) (emb i) with delta_last = 1, clear denominators, divide by gcd;
+        check delta>0, null, sum delta <= 12(n+1)^10 (true for primitive delta: descent of e_a+k delta).
+    (2) level l = sum delta_a P_a < 0 (check).
+    (3) shear per node a: least k in [1,K], K=4(m+1)^10, with greedy descent of e_a + k delta (rr Mᵀ)
+        reaching e_i within (k+2)(m+1)^10 steps, word L; W_a = [a] ++ L.reverse ++ [i] ++ L acts as
+        x -> x - k <e_a^vee,x> delta (shearS); on functionals playG M q W_a = q - k lev(q) row_a.
+    (4) cv: gsolve (same N) with rhs v*sum delta (integer), v = P - l b/sum delta, b = 1.
+    (5) U = 1/|l|; n_a = round(U cv_a / k_a); prefix X_E = prod powSq(mats W_a.reverse or W_a, |n_a|).
+    (6) tail: greedy lex-positive firing of actS X_E (Qfam U) with fuel F = (2 m K S + 1)(m+1)^10 + 1,
+        S = sum delta (card_box with box 2mKS: z in N(q') => ht z <= 2mK S since |rho_a|<=k_a/2, |pair|<=4).
+    (7) R = actR (X_E * mats tail) P; x' = x - sum R_a e_{cs a}.
+    Soundness: every EMat is mats of a word => x' = product of reflections of x. Completeness: isAct_wordS
+    (Qfam regular, level<0) + Qfam_actualS at U (qfam U = P/|l| exactly) => X is the action of a sort of P.
+- DONE: `SkewUG/ConnRootS.lean` (AdjOn/ConnOn/suppZ, **conn_of_rootS**, **jump_null**, abs_pair_le4),
+  `SkewUG/TermS.lean` (generic over ι with LinearOrder: pairC, firstPos, descG, findPair, jumpK, N1, N2,
+  **termG**, **termG_sound**, **termG_complete** (PSD + ConnS), AffDataS.primitive, exists_bezout_fin,
+  GreedyDesc.ht_lt/ht_drop, descG_greedy). Builds.
+- NEXT: CompS (component closure = T.filter Reach; closed, ConnOn, equal-or-disjoint), fold.
+- DONE: `SkewUG/CompS.lean` (closeStep/compS, mem_compS = T ∧ ReachT, compS_closed, connOn_compS,
+  compS_eq_of_mem, compS_nonadj). `SkewUG/FastDefS.lean`: all definitions (repW, Kper, Dcap, Fk, Ftail,
+  subA/subAT, lastCol, nullQ, denL, clearD, gcdL, primV, nullV, nullOK, descW, shearOf, powTot (checked
+  constant shift), spowTot, spowW, lexPos, tailT, prefixTot, prefixW, fastS; csOf, gtOf, compR (R a b =
+  A (c_b)(c_a), game fireG Rᵀ), posC, subTot, simC, foldC, foldT). Cost model decision: unit cost, all loops
+  have fuel polynomial in n, powers in closed form => no entry bounds needed.
+- NEXT: FoldSoundS (linearity of playG/regG, regG_append, repW closed forms, applyC, soundness of
+  simC/tailT/powTot/prefixTot/fastS/foldC/foldT: IsRR x' <-> IsRR x).
+- DONE: `SkewUG/FoldSoundS.lean` (linearity, regG_append, repW_closed, applyC_spec dictionary,
+  isRR_applyC, tailT/powTot/spowTot/prefixTot/fastS soundness, **foldC_isRR**, **foldT_isRR**).
+- COMPLETENESS PLAN (fast path, affine comp, level<0): R = compR, M = Rᵀ (SGCM d∘gt), AffDataS M d' δM
+  (exists_null), AffDataS R (eT d') (d'·δM) (left null), primitive δ0 + Bezout c0.
+  (F1) nullV R = δ0: gsolve_spec on subA (Inj via proper), nullQ = δ0/δ0_last, clearD = r δ0 (r =
+  Σ c0 clearD), primV = δ0 (gcdL = r). (F2) level<0 from connectivity of supp. (F3) descW ↔ descG,
+  shearOf finds k ≤ K (period), shear identity via sv_word+shearS+cop_word. (F4) cv identity on all
+  coords via level 0. (F5) powTot checks pass (shift ∝ row_a, level(S)=0). (F6) lx p β = lexF(p/L, β);
+  Qfam P 1 δ0 (1/|l|) = lx P (-1); tail completeness by NsetS count; bound |NsetS| via residual
+  |rho_a| ≤ k_a/2, abs_pair_le4, card_box with box 2mK·Dcap. (F7) isAct_wordS + Qfam_actualS.
+- DONE: `SkewUG/NullCompS.lean` (denL/clearD/gcdL lemmas, primV_eq, inj_of_int, inj_iff_det,
+  inj_transpose, sum_emb, sum_split, lastF, extL, inj_subA/inj_subAT, nullQ_eq, **nullV_eq**,
+  **sum_delta_le** (Σδ0 ≤ 13(m+1)^10), nullOK_eq). NEXT: ShearCompS (descW↔descG, shearOf spec/isSome,
+  shear play shift, powTot checks pass, prefixTot spec).
+- DONE: `SkewUG/ShearCompS.lean` (descW_isSome_iff, descW_sound, **shearOf_spec**, **shearOf_isSome**,
+  play_shear(_rev), evG_fadd/fsmul, evG_row, powTot_eq, spowTot_eq, play_spowW).
+- NEXT: TailCompS (lx p β = lexF(p/L, β); playG_lx; lexPos ↔ 0 < lx; tailT_complete via NsetS count;
+  Qfam P 1 δ0 (1/L) = lx P (-1)), then FastCompS (prefixTot_eq, play_prefixW residual, cv identity,
+  tail bound via card_box N = 2 m K Dcap, isAct_wordS assembly => fastS_complete).

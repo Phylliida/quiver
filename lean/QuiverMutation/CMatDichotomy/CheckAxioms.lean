@@ -1,6 +1,7 @@
 import QuiverMutation.CMatDichotomy.Instances
+import QuiverMutation.CMatDichotomy.COnlyInstances
 
-/-! Axiom check for the C-matrix dichotomy (agent MISC). Expected: only propext, Classical.choice, Quot.sound. -/
+/-! Axiom check for the C-matrix dichotomy (agents MISC, MISC2). Expected: only propext, Classical.choice, Quot.sound. -/
 
 open CMatDichotomy
 
@@ -21,3 +22,23 @@ open CMatDichotomy
 #print axioms computablePred_isPrincipalSeed_of_pathBounded
 #print axioms cmat_dichotomy_path
 #print axioms klrSource_cmat_dichotomy_path
+-- MISC2: C-matrices alone
+#print axioms exchange_eq_cmat
+#print axioms isPrincipalSeed_iff
+#print axioms isPrincipalSeedUpTo_iff
+#print axioms rePred_isCMat
+#print axioms rePred_isCMatUpTo
+#print axioms computablePred_isCMat_iff
+#print axioms computablePred_isCMatUpTo_iff
+#print axioms cmatC_dichotomy
+#print axioms cmatC_dichotomy_upTo
+#print axioms inBox_exchange_of_inBox_cmat
+#print axioms seedPathBounded_of_cPathBounded
+#print axioms computablePred_isCMat_of_cPathBounded
+#print axioms cmatC_dichotomy_path
+#print axioms klrSource_cmatC_dichotomy
+#print axioms klrSource_no_computable_cmatC_bound
+#print axioms klrSource_cmatC_dichotomy_path
+#print axioms klrSourceN_cmatC_dichotomy
+#print axioms klrSourceN3_cmatC_dichotomy
+#print axioms exists_cmatC_dichotomy_38
