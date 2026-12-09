@@ -51,6 +51,25 @@ Split, KSplit, IntBasic, Integral, Peel, Scale, Psi2, SF, R2, Pos.
   Then T1: 0 ≤ coeff (Fpoly) (thetaF_nonneg); T2 (separation_formula), T3 (transp_clusOf + clusOf_append_reverse),
   T4 (y ↦ 1).
 
+(5) POS3 PLAN (2026-12-08, session 3; supersedes (4) where different). Notation: B1 = mutate k B0, mu = gvecL B0 (k::q) l,
+  mu' = muMut B0 k mu, c = [mu_k]_+, Psi = PsiK hB0 k, relC c F (a) := [a_k <= pp B0 k a + c] coeff (tauC a) F,
+  tauC a = a with k-coord pp B0 k a + c - a_k (involution on C_c := {a_k <= pp a + c}).
+  THETA SIDE (ThetaMut.lean): Z := liftU(As B0)^-1 * As(Bhat) in G Bhat (coneP Bhat k^) and G(Spos zf);
+    thetaX(B0,mu) = liftU(Psi^-1) Z liftU(Psi^-1)^-1  (PsiK Bhat k^ = liftU Psi), so Fpart Z = Psi.val mu (thetaF B0 mu);
+    rhohat(Z) = thetaX(B1,mu') (rho_As twice + rho∘liftU = liftU'∘rho + mutate_extB);
+    Fpart(rhohat Z) = relC c (Fpart Z) (logG_rho; tauhat(fsh a) = fsh(tauC a)); Fpart Z is C_c-supported (log Z in coneP).
+    => thetaF B1 mu' = relC c (Psi.val mu (thetaF B0 mu)), Psi.val mu (thetaF B0 mu) C_c-supported.
+  THETA CONST (ThetaConst.lean): coeff 0 (thetaF hB0 mu) = 1 (kap tdeg 1 additive; thetaD_perturb with g=1 at e_f).
+  CLUSTER SIDE (ValAt.lean, FInit.lean): K := FractionRing (PS n) (PS n has NoZeroDivisors). ev : LPoly n -> K,
+    x_k -> 1+y_k, x_i -> 1 (i != k), y -> y. IsValueAt w f := exists p q, ev q != 0, w*q = p, f * ev q = ev p (unique; mul,
+    add, inv, zpow, aeval rules). Identity: sep. formula for B1,q + transp [k] (transp_clusOf) + sep. formula for B0,k::q:
+      aeval yhat_[k] F1 * prod x_[k]^g' = aeval yhat F0 * x^mu * ymon h. Values: yhat_j -> y_j(1+y_k)^{b_kj}; yhat_[k],j ->
+      y_j y_k^{[b_kj]+} (j!=k), y_k^{-1}; x_[k],k -> 1. => in K: aeval w F1 = Psi_0(F0)(1+y_k)^{mu_k} y^h, so
+      relC c F1 * y^q = Psi.val mu F0 * y^p (h + c e_k = p - q). F1 = thetaF B1 mu' (IH) => relC c F1 = Psi.val mu theta,
+      const coeffs 1 on both => p = q = 0 => Psi.val mu theta = Psi.val mu F0 => theta = F0.
+    g-vectors: gvecL B1 q l = gMut B0 k mu (fuKeller_gvec_mutation + hasGVecAt_transp_iff + uniqueness) = muMut B0 k mu.
+  MAIN: T1 Fpoly_nonneg; T2 lrep nonneg; T3 via transp + clusOf_append_reverse; T4 via cf_specialise.
+
 ## Plan (next steps, in order)
 1. Joint.lean — prove the hjoint hypothesis of walk_posMod (CSDPOS A4-A9):
    (a) DONE (JointZero). A4: with hgenZ (z generic on v^⊥ over ℤ^n), the zero set of z_c := zt z p t in ℕ^n∖0 lies in a rank-2 L with
@@ -200,3 +219,15 @@ NOTE: lake globs QuiverMutation/** — never leave broken scratch files there (u
 - 2026-12-08 (POS2): ExtMut.lean (muMut, mutate_extB) builds. CheckAxioms: 34 headline lines, all
   [propext, Classical.choice, Quot.sound]; no sorry. Positivity/ total 6542 lines. END OF SESSION 2 (handoff above).
 
+- 2026-12-08 (POS3): ThetaMut.lean builds (csd/PsiK/Ab/logG_congr, liftU_mul/inv/val, logG_liftU, PsiK_ext,
+  pp_extB/lift/fsh, lift_coneP, liftU_mem_coneP, Rp_tau_ne/k, rel_pushPS, rho_one', rho_inv', tauC, relC, CSuppC,
+  relC_relC, rho_liftU (E5), Zm, thetaX_eq_conj, Zm_mem_pos, Fpart_Zm, rho_Zm (E6), **theta_mut**:
+  thetaF(mutate k B0, muMut B0 k mu) = relC B0 k [mu_k]+ (Psi.val mu (thetaF B0 mu)), **theta_mut_csupp**). E4-E6 DONE.
+  NEXT: ThetaConst.lean (coeff 0 thetaF = 1), then ValAt.lean / FInit.lean (cluster side).
+- 2026-12-08 (POS3): ThetaConst.lean (**thetaF_const**: coeff 0 thetaF = 1), ValAt.lean (KF = FractionRing PS, ev, IsVal
+  + rules), FInit.lean (fpsHom, iK_U, psi0, aeval_sv, ymU, wvU/wexp/tau0, relC_fps_eq_sum, iK_relC, isVal_yhat0/yhat1/x1,
+  **kf_identity**, **ps_identity**) build. NEXT: Ident.lean (gvecL_mutate, cancel_ym, thetaF_gvec, T1 Fpoly_nonneg).
+- 2026-12-08 (POS3): **MILESTONE: IDENTIFICATION + T1 PROVEN.** Ident.lean: gMut_eq_muMut, gvecL_mutate, cancel_ym, Psi_inj,
+  **thetaF_gvec** (thetaF hB0 (gvecL B0 ks l) = fpsHom (Fpoly B0 ks l)), **Fpoly_nonneg** (T1). CheckAxioms imports Ident;
+  all 44 lines [propext, Classical.choice, Quot.sound]. NEXT: Main.lean T2 (lrep nonneg), T3 (any seed via transp),
+  T4 (coefficient-free via cf_specialise). Status message sent to main.

@@ -280,3 +280,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:08 SKEW stopped (context): M0 + M1 group 1 done; Ext1S WIP in docs/formalization-survey/skew/wip. -> SKEW2 continues M1. SURF4 = a428046069f981e28 launched earlier. Snapshot commit.
 - 2026-12-08 22:09 SKEW2 LAUNCHED = a8339b8d4a90596f9. Running: SMALL2, POS3, SKEWUG, SURF4, SKEW2. astraprover running μ≤6 scan-form core check; asked for independent filter check (next).
 - 2026-12-08 22:12 SKEWUG: pattern_lemmaS (via unfolding, ~100 lines; constants 10/2310 independent of d) + ug_relS — verified build, std axioms. Snapshot commit.
+- 2026-12-08 22:15 POS3: thetaF_gvec + Fpoly_nonneg (T1, F-polynomial positivity, skew B0) — verified 44 std axiom lines. SMALL2 FIN done (FinChecks/ 67 theorems, verified). astraprover μ≤6 certificate: verifier passes, rotation-class counts 1,2,5,12,40,123 match my census exactly. SMALL_MILNOR.md added by astraprover.

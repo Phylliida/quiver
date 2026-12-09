@@ -1,4 +1,4 @@
-import QuiverMutation.Positivity.ExtMut
+import QuiverMutation.Positivity.Ident
 
 /-! Axiom check for the Positivity development (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -36,3 +36,13 @@ import QuiverMutation.Positivity.ExtMut
 #print axioms QuiverMutation.Positivity.thetaF_basis
 #print axioms QuiverMutation.Positivity.Fpart_conj
 #print axioms QuiverMutation.Positivity.mutate_extB
+#print axioms QuiverMutation.Positivity.rho_liftU
+#print axioms QuiverMutation.Positivity.rho_Zm
+#print axioms QuiverMutation.Positivity.theta_mut
+#print axioms QuiverMutation.Positivity.theta_mut_csupp
+#print axioms QuiverMutation.Positivity.thetaF_const
+#print axioms QuiverMutation.Positivity.kf_identity
+#print axioms QuiverMutation.Positivity.ps_identity
+#print axioms QuiverMutation.Positivity.gvecL_mutate
+#print axioms QuiverMutation.Positivity.thetaF_gvec
+#print axioms QuiverMutation.Positivity.Fpoly_nonneg
