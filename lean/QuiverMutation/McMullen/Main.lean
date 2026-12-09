@@ -60,22 +60,26 @@ lemma cartan_upperize (B : Mat n) : cartan (upperize B) = cartan B := by
 lemma coxPoly_upperize (R : Type*) [CommRing R] (B : Mat n) : coxPoly R (upperize B) = coxPoly R B := by
   simp only [coxPoly, coxeter, cartan_upperize]
 
-/-- **The Lehmer witness, globally**: an indefinite Cartan form has `y ≥ 0`, `y ≠ 0` with `C y ≤ (2 - α_L) y`. -/
-theorem exists_lehmer_vec {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, bil (cartan B) v v < 0) :
-    ∃ y : Fin n → ℝ, (∀ i, 0 ≤ y i) ∧ (∃ k, 0 < y k) ∧
-      ∀ j, (toReal (cartan B) *ᵥ y) j ≤ (2 - lehmerAlpha) * y j := by
+/-- The Cartan matrix of a skew `B` is a symmetric GCM. -/
+lemma gcm_cartan {B : Mat n} (hskew : IsSkew B) : UGFinite.GCM (cartan B) :=
+  ⟨fun i => by simp [cartan], fun i j hij => by simp only [cartan, if_neg hij]; exact neg_nonpos.2 (abs_nonneg _),
+    fun i j => WildGap.cartan_symm' hskew i j⟩
+
+lemma not_psdon_of_bil {B : Mat n} (hnot : ∃ v : Vec n, bil (cartan B) v v < 0) :
+    ¬ UGStrategy.PSDon (cartan B) Finset.univ := by
+  intro h
+  obtain ⟨v, hv⟩ := hnot
+  have h1 := h v (fun i hi => absurd (Finset.mem_univ i) hi)
+  rw [WildGap.bil_eq_sum'] at hv
+  unfold UGFinite.Q at h1
+  linarith
+
+/-- A witness on a set `S`, extended by `0`: `y ≥ 0`, `y ≠ 0`, `C y ≤ -c y` everywhere. -/
+theorem vec_of_lwit {B : Mat n} (hskew : IsSkew B) {S : Finset (Fin n)} {w : Fin n → ℝ} {c : ℝ}
+    (hw : LPattern.LWit (cartan B) S w c) :
+    ∃ y : Fin n → ℝ, (∀ i, 0 ≤ y i) ∧ (∃ k, 0 < y k) ∧ ∀ j, (toReal (cartan B) *ᵥ y) j ≤ -c * y j := by
   classical
-  have hGCM : UGFinite.GCM (cartan B) :=
-    ⟨fun i => by simp [cartan], fun i j hij => by simp only [cartan, if_neg hij]; exact neg_nonpos.2 (abs_nonneg _),
-      fun i j => WildGap.cartan_symm' hskew i j⟩
-  have hnpsd : ¬ UGStrategy.PSDon (cartan B) Finset.univ := by
-    intro h
-    obtain ⟨v, hv⟩ := hnot
-    have h1 := h v (fun i hi => absurd (Finset.mem_univ i) hi)
-    rw [WildGap.bil_eq_sum'] at hv
-    unfold UGFinite.Q at h1
-    linarith
-  obtain ⟨S, -, w, hw⟩ := LPattern.pattern_lemma_lehmer hGCM Finset.univ hnpsd
+  have hGCM := gcm_cartan hskew
   set y : Fin n → ℝ := fun i => if i ∈ S then w i else 0 with hydef
   have hrow : ∀ j, (toReal (cartan B) *ᵥ y) j = ∑ i ∈ S, w i * ((cartan B i j : ℤ) : ℝ) := fun j => by
     simp only [mulVec, dotProduct, hydef, mul_ite, mul_zero, toReal, map_apply, Int.coe_castRingHom]
@@ -97,15 +101,22 @@ theorem exists_lehmer_vec {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, 
       have hij : i ≠ j := fun h => hj (h ▸ hi)
       exact_mod_cast hGCM.off i j hij
 
-/-- **McMullen's Lehmer bound (quiver case), real root form.** For every skew-symmetric `B` whose Cartan form is
-indefinite, the Coxeter polynomial has a real root `r ≥ λ_L`. -/
-theorem rho_ge_lehmer {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, bil (cartan B) v v < 0) :
-    ∃ r : ℝ, lehmer ≤ r ∧ (coxPoly ℝ B).IsRoot r := by
+/-- **The Lehmer witness, globally**: an indefinite Cartan form has `y ≥ 0`, `y ≠ 0` with `C y ≤ (2 - α_L) y`. -/
+theorem exists_lehmer_vec {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, bil (cartan B) v v < 0) :
+    ∃ y : Fin n → ℝ, (∀ i, 0 ≤ y i) ∧ (∃ k, 0 < y k) ∧
+      ∀ j, (toReal (cartan B) *ᵥ y) j ≤ (2 - lehmerAlpha) * y j := by
+  obtain ⟨S, -, w, hw⟩ := LPattern.pattern_lemma_lehmer (gcm_cartan hskew) Finset.univ (not_psdon_of_bil hnot)
+  obtain ⟨y, hy, hk, hCy⟩ := vec_of_lwit hskew hw
+  exact ⟨y, hy, hk, fun j => by have := hCy j; linarith⟩
+
+/-- **Root from a test vector** (Thm 5.1 + sweep): if `C y ≤ (2 - a) y` for some `y ≥ 0`, `y ≠ 0`, and
+`(t + 1)² ≤ a² t`, `t > 0`, then the Coxeter polynomial has a real root `r ≥ t`. -/
+theorem root_ge_of_vec {B : Mat n} (hskew : IsSkew B) {a t : ℝ} (ht : 0 < t) (ha : 0 ≤ a)
+    (hat : (t + 1) ^ 2 ≤ a ^ 2 * t) {y : Fin n → ℝ} (hy : ∀ i, 0 ≤ y i) {k : Fin n} (hk : 0 < y k)
+    (hCy : ∀ j, (toReal (cartan B) *ᵥ y) j ≤ (2 - a) * y j) : ∃ r : ℝ, t ≤ r ∧ (coxPoly ℝ B).IsRoot r := by
   set Q := upperize B with hQ
   have hskQ : IsSkew Q := upperize_skew hskew
   have hup : UpperLabelled Q := upperize_upper B
-  have hnotQ : ∃ v : Vec n, bil (cartan Q) v v < 0 := by rw [hQ, cartan_upperize]; exact hnot
-  obtain ⟨y, hy, ⟨k, hk⟩, hCy⟩ := exists_lehmer_vec hskQ hnotQ
   set U := toReal (companion Q) with hUdef
   have hZ : WildPSD.IsZ U := WildGap.isZ_companion hup
   have hdiag : ∀ i, U i i = 1 := fun i => by simp [hUdef, toReal, companion]
@@ -113,14 +124,21 @@ theorem rho_ge_lehmer {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, bil 
     simp only [hUdef, toReal, map_apply, companion, Int.coe_castRingHom]
     rw [if_neg (ne_of_gt hji), if_neg (not_lt.2 hji.le)]; simp
   have hCU : U + Uᵀ = toReal (cartan Q) := WildGap.companion_add_transpose hskQ hup
-  have hn0 : ¬ WildPSD.Pos (WildPSD.Amat U lehmer) :=
-    not_pos_of_adj hdiag hZ htri lehmer_pos (by linarith [two_lt_lehmerAlpha])
-      (le_of_eq lehmerAlpha_sq_mul.symm) hy hk (by rw [hCU]; exact hCy)
+  have hn0 : ¬ WildPSD.Pos (WildPSD.Amat U t) :=
+    not_pos_of_adj hdiag hZ htri ht ha hat hy hk (by rw [hCU, hQ, cartan_upperize]; exact hCy)
   obtain ⟨u, hu, hUu⟩ := WildGap.exists_pos_companion hup
-  obtain ⟨T, hT, hTt⟩ := ((WildPSD.pos_large U hu hUu).and (eventually_gt_atTop lehmer)).exists
-  obtain ⟨t, ht, hdet⟩ := WildPSD.exists_singular hZ lehmer_pos.le hTt hn0 hT
-  refine ⟨t, ht, ?_⟩
+  obtain ⟨T, hT, hTt⟩ := ((WildPSD.pos_large U hu hUu).and (eventually_gt_atTop t)).exists
+  obtain ⟨r, hr, hdet⟩ := WildPSD.exists_singular hZ ht.le hTt hn0 hT
+  refine ⟨r, hr, ?_⟩
   rw [← coxPoly_upperize, ← hQ, Polynomial.IsRoot, eval_coxPoly_eq_det hskQ hup, hdet]
+
+/-- **McMullen's Lehmer bound (quiver case), real root form.** For every skew-symmetric `B` whose Cartan form is
+indefinite, the Coxeter polynomial has a real root `r ≥ λ_L`. -/
+theorem rho_ge_lehmer {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, bil (cartan B) v v < 0) :
+    ∃ r : ℝ, lehmer ≤ r ∧ (coxPoly ℝ B).IsRoot r := by
+  obtain ⟨y, hy, ⟨k, hk⟩, hCy⟩ := exists_lehmer_vec hskew hnot
+  exact root_ge_of_vec hskew lehmer_pos (by linarith [two_lt_lehmerAlpha]) (le_of_eq lehmerAlpha_sq_mul.symm)
+    hy hk hCy
 
 /-- **McMullen's Lehmer bound, modulus form**: a complex root of modulus at least `λ_L`. -/
 theorem rho_ge_lehmer_complex {B : Mat n} (hskew : IsSkew B) (hnot : ∃ v : Vec n, bil (cartan B) v v < 0) :
