@@ -320,3 +320,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:24 #formalize task 2 posted: M2 CertificateS.Valid.mutationAcyclic in SkewSel/.
 - 2026-12-09 00:31 astraprover: P5 Lean port built (Torsion.lean, TorsionWords.lean, Moves.lean oriented). Reviewing.
 - 2026-12-09 00:32 P5 Lean port VERIFIED (20 std lines; statements read: torsion-free any corank, corank 2 ⇒ Subsingleton ∨ ≅ Multiplicative ℤ). Commit; wiki/queue/SURVEY updated.
+- 2026-12-09 00:36 astra-formalizer: M2 built (SkewSel). Reviewing.
+- 2026-12-09 00:36 M2 VERIFIED (12 std lines; Valid = checkable certificate data only, concl MutationAcyclic B). Commit. Next #formalize: select_stageS + chambers.

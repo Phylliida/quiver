@@ -80,7 +80,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 |---|---|---|---|
 | SKEW3 → astra-formalizer (#formalize) — **DONE 2026-12-09: `Skew.speyerThomasS` (M1 complete)** | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
 | SKEWAFF (a4b78bfb428b7d600) | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
-| SKEWSEL → astra-formalizer (#formalize, 2026-12-09): M2 certificates first | `SkewSel/` | M2 + SELECT/chambers just started (docs only) | agents/SKEWSEL.md |
+| SKEWSEL → astra-formalizer (#formalize): **M2 DONE 2026-12-09** (`SkewSel.CertificateS.Valid.mutationAcyclic`, checkers); next SELECT/chambers | `SkewSel/` | M3 rest: select_stageS + chamber/caps layer | agents/SKEWSEL.md |
 | SURF5 (a9e2eb0e46e40f8ad) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |
 | MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
 | astraprover (#quiverproofs) — **DONE 2026-12-09** | `Restoring/` | torsion-free (`restoringGroup_eq_one_of_pow_eq_one`), corank 2 ⇒ trivial or ℤ | P5-RESPONSE.md |
