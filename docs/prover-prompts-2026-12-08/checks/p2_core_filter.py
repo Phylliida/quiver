@@ -100,6 +100,12 @@ for mu in range(1, MU + 1):
                     for k in cand:
                         if unit_match(a2, a3, tdata[k][1], tdata[k][2]):
                             triples[(k, n)] += 1; res[(k, n)].add(word)
+rotc = defaultdict(set)
+for key, words in res.items():
+    for w in words: rotc[key[0][1]].add(min(w[c:] + w[:c] for c in range(len(w))))
+print('rotation-only classes per mu:', {m: len(v) for m, v in sorted(rotc.items())}, flush=True)
+import os
+if os.environ.get('ROTONLY'): sys.exit(0)
 print(f'scan-form cores with mu <= {MU} passing the component + Alexander filter:')
 for key in sorted(res, key=lambda x: (x[0][1], x[0][0], x[1])):
     words = res[key]
