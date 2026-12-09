@@ -173,3 +173,22 @@ Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
   triangular with positive diagonal, columns nonneg+primitive, Gram triangular with positive diagonal).
 - Rule tests (descent4.py): lexicographic (coheight,dim): 275 failures; (dim,coheight): 288; longest-root-first
   then dim: 5423. Only "some k in H decreases size" survives (descent2.py).
+
+## SKEW3 (continuation agent, 2026-12-08)
+- Goal: formalize P4 (docs/prover-prompts-2026-12-08/P4-RESPONSE.md): rule k in H minimizing ht^2/d; Lemma 2',
+  root estimate, size decrease => NCConnectedS via ncConnected_of_measure => MainS speyerThomasS (uniform).
+- Start: read COMMON, journal, P4-RESPONSE. Next: read P4 prompt, DescentS.lean, ReachS interface.
+- SKEW3 PLAN (files, all new in Skew/ST/): ChainS.lean (rep-free: reflU = s_v as unit of Mat, rot = s_y s_x,
+  orbit u_j = rot^j x, v_j = rot^j y (zpow in units); identities u_{j+1}+u_j = q v_j, v_{j-1}+v_j = p u_j with
+  p = (x,y)/d(x), q = (y,x)/d(y); no_nonneg_orbit (strong induction on ht x; no simple term via primitivity;
+  i with (Ax)_i>0; conj rot by s_i, conj_zpow); root_estimate: x,y>=0 real roots, x≠y, (x,y)>0,
+  d(y)ht(x)^2 <= d(x)ht(y)^2 => p*ht(x) < 2 ht(y)). DescentP4S.lean: IsDescentIndexS (min ht^2/hom(X,X) over H),
+  Lemma 2' (univMapOutS/InS + extDimS_pow_left/right + primitivity for strictness), Lemma 5' (new class
+  -n+p x resp. x-q n via cls_ncMut_of_ne_pos/neg; sign-coherent => |ht|), size_ncMut_lt, ncConnectedS.
+  MainS.lean: speyerThomasS. CheckAxioms: add headline thms.
+- SKEW3: Skew/ST/ChainS.lean BUILDS (~370 lines): htS, reflU (s_v as unit), rot = s_y s_x, orbit identities
+  orbit_left_succ / orbit_right_pred, realRoot_rot_zpow, no_nonnegOrbit (chain lemma, strong induction on
+  ht x, conj_zpow), **root_estimate** (h) hx hy hx0 hy0 hne (hxy : 0 < (x,y)) (hmin : d(y) ht(x)^2 <= d(x) ht(y)^2)
+  : (x,y)/d(x) * ht x < 2 ht y. Lessons: use _root_.zpow_add_one/zpow_sub_one/mul_inv_rev (Matrix clash);
+  state height sequences via `obtain ⟨U, hU⟩ : ∃ U, ∀ j, U j = ...` (generalize on lambdas fails).
+  NEXT: DescentP4S.lean (descent index by ht^2/hom(X,X), Lemma 2', Lemma 5', size, ncConnectedS).
