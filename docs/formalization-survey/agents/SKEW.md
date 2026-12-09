@@ -8,32 +8,15 @@ Phase 1: BLUEPRINT.md (classify G/S/N/L every ingredient; routes for N/L; sizes)
 Phase 2: formalize (copies with suffix S), status after milestones.
 
 ## HANDOFF
-- (2026-12-08, FINAL for this session) Phase 1 DONE (BLUEPRINT.md §0-§9, interfaces §8). M0 DONE+committed
-  (04b71715). M1 spike committed. M1 layer group 1 DONE (builds, no sorry, axioms clean): Skew/ST/RepS2,
-  RepS3, SubRepS, LESS. Built tree: lean/QuiverMutation/Skew/** = 2874 lines; `lake build
-  QuiverMutation.Skew.CheckAxioms` succeeds.
-- WIP (outside build glob): docs/formalization-survey/skew/wip/Ext1S.lean, check with
-  `cd lean && lake env lean ../docs/formalization-survey/skew/wip/Ext1S.lean`. Status: compiles up to the
-  cocycle push/pull maps (~line 830). DONE inside: Happel-Ringel (mono_or_epi_of_leftMinS/rightMinS,
-  mono_or_epiS with EndDivS), powProj/powIncl, End-independent universal maps (univMapInS/OutS, mIn/mOut,
-  bijectivity, homDimS_eq_mIn/mOut, Riedtmann-Schofield), cocycleRep/Inl/Snd/SES/extClass.
-  NEXT in Ext1S (in order):
-  1. cocyclePushMap/PullMap morphism proofs: need tens1 ∘ prodMap helper lemmas (fst ∘ prodMap f g = f ∘ fst
-     etc.) in the style of tens1_fst_inl (use `exact` with congrArg terms; avoid `change` with `_` args:
-     heartbeat timeouts).
-  2. Universal extensions (library uses k-basis of Ext of size extDim1): replace by an End(X)-independent
-     family of classes (Ext(X,Y) is a left End(X)-module via extPreS along endos): same maximality pattern
-     as univMapIn (Nat.findGreatest bounded by extDimS X Y; independence = injectivity of
-     Hom(X, X^m) → Ext(X,Y), a ↦ connPost; maximal ⇒ surjective using EndDivS).
-     Downstream statements become homDimS/extDimS formulas with factor homDimS X X.
-  3. HomExt acyclicity section (~line 900+): replace uses of (hE.1 a).1 (hom=1) by EndDivS / Euler numerics.
-  Then move Ext1S.lean into lean/QuiverMutation/Skew/ST/ and build.
-- After Ext1S: MutationS (lmut/rmut via univMapInS/OutS and univExt; class formula c' = c − m·x with
-  m = mIn = hom(X,Y)/hom(X,X) = ⟨x^∨,y⟩), NoncrossingS, CanMutateS, OnlyIfS, HurwitzS (reflMatS),
-  Reach/Braid/Descent/Chain/SignedSimple S, MainS ⇒ speyerThomasS (link species↔B0 via exists_realizing +
-  eulerS: classes of simples e_i, Euler form = companionS d B0).
-- Tools: scripts/port.py (mechanical rename; handles prefixes; post dict), closure.py, DepScan.lean,
-  categorize.py.
+- (SKEW2, 2026-12-08) Ext1S DONE: lean/QuiverMutation/Skew/ST/Ext1S.lean (~1420 lines) builds, axioms clean
+  (CheckAxioms imports it). wip/ retired to lean/old/Skew/wip/. Built: Skew/ST/{RepS,RepS2,RepS3,SubRepS,LESS,Ext1S}.
+- Key species API in Ext1S: mIn/mOut (+univMapInS/OutS, homDimS_eq_mIn: hom(X,Y)=mIn·hom(X,X)),
+  mR/mL (+univExtR/L, extDimS_eq_mR: ext(X,Y)=mR·hom(X,X)), homDimS_univExtR (no hyp),
+  extDimS_univExtR (hX0 hXdiv) = mR·ext(X,X); connPostS_univExtR_injective/surjective; homExt_acyclic.
+- NEXT: MutationS (port ST/Mutation.lean with port.py; pairMult → End-rank: mIn/mOut/mR/mL; class
+  formula c' = c − m·x), then NoncrossingS, CanMutateS, OnlyIfS, HurwitzS, Reach/Braid/Descent, MainS.
+- Tools: scripts/port.py (mechanical rename). Lesson: on cocycleRep/Prod instance terms use
+  `have e := lemma (explicit types)` + `exact congrArg ...` (rw/erw fail or time out).
 
 ## Current state
 Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
@@ -131,3 +114,10 @@ Phase 1 done; M0 done; M1 spike + layer group 1 done; Ext1S WIP (see HANDOFF).
   univMapInS_mono_or_epi(_of)). Added HomSpS.comp_add/add_comp. Remaining errors start at
   IsExcS.dimv_ne_zero (:= hX.1) and the cocycle section (cocycleRep arrows species-ify:
   prod (Y.arr ∘ tens1 fst + η ∘ tens1 snd) (X.arr ∘ tens1 snd)), then univExt (End-basis of Ext), HomExt.
+
+## SKEW2 (continuation agent, 2026-12-08)
+- Start: read COMMON, HANDOFF, BLUEPRINT §4.1/§8/§9. Next: check wip/Ext1S.lean error frontier.
+- SKEW2: cocyclePushMap/PullMap DONE (lesson: `have e := lemma p (explicit types) v` then `exact congrArg...`;
+  rw/erw on cocycleRep instance terms fails/times out). Next: UnivExt via End-independent Ext families:
+  evR ξ a = Σ_c extPreS Y (π_c ∘ a) (ξ c) (right End X action), mR := findGreatest; class Ξ = Σ extPreS (powProj c) ξ_c,
+  univExtR := cocycleSES of a lift of Ξ (connPost = evR). L-version: evL ξ b = Σ extPostS X (b ∘ ι_c) ξ_c, connPre = -evL.

@@ -358,6 +358,17 @@ reporting (COMMON rule 4).
 The M4 agent picks the exact Lean forms. The deliverable contract is the semantic content above, plus
 `#print axioms` clean.
 
+**M4 interface as built (SKEWUG, 2026-12-08; deviation from the table above).**
+* `pattern_lemmaS` delivers a **column-sum witness**, not a negative-norm vector:
+  `SkewUG.pattern_lemmaS (h : SGCM A d) P (hP : ¬ PSDon (DA A d) P) : ∃ K ⊆ P, K.Nonempty ∧ K.card ≤ 10 ∧
+  ∃ v, UGCharge.Witness A K v 2310` (`1 ≤ v_i ≤ 2310` on `K`, `Σ_{i∈K} v_i a_ij ≤ -1` for `j ∈ K`). This is
+  the form consumed by UG charging and the root test. Constants 10 / 2310 are independent of `d`. Proof by
+  unfolding to the symmetric `UGPattern.pattern_lemma` (no new case analysis).
+* Setting: `SkewUG.SGCM A d` (`SkewUG/Unfold.lean`) over any `Fintype ι`; `DA A d = D·A`.
+* UG: `SkewUG.RelS.Step A S` fires with `A` and tests PSD with `S` (use `S = DA A d`, i.e. the Gram
+  matrix); `SkewUG.RelS.ug_relS`. In the decider: positions `p_σ = ⟨σ^∨, y⟩`, firing matrix
+  `A_{τσ} = (τ,σ)/d(τ)`.
+
 ## 9. M1 spike result (2026-12-08): feasible, foundation built
 
 `lean/QuiverMutation/Skew/ST/RepS.lean` (346 lines, standard axioms) builds the representation layer of the

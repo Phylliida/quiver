@@ -1,7 +1,7 @@
 import QuiverMutation.Skew.UnfoldS
 import QuiverMutation.Skew.CompanionS
 import QuiverMutation.Skew.STStmtS
-import QuiverMutation.Skew.ST.LESS
+import QuiverMutation.Skew.ST.Ext1S
 
 /-! Axiom check for the SKEW headline theorems (scratch). -/
 
@@ -18,3 +18,8 @@ import QuiverMutation.Skew.ST.LESS
 #print axioms QuiverMutation.Skew.SESS.cokerIso
 #print axioms QuiverMutation.Skew.SESS.connPre_eq
 #print axioms QuiverMutation.Skew.SESS.exact_connPost_extPost
+#print axioms QuiverMutation.Skew.mono_or_epiS
+#print axioms QuiverMutation.Skew.homExt_acyclic
+#print axioms QuiverMutation.Skew.extDimS_univExtR
+#print axioms QuiverMutation.Skew.homDimS_eq_mIn
+#print axioms QuiverMutation.Skew.univMapInS_mono_or_epi

@@ -1,31 +1,28 @@
 import QuiverMutation.Skew.ST.LESS
 
 /-!
-# Extensions, Happel–Ringel, Riedtmann–Schofield, [ST, L 4.1], Hom-Ext acyclicity
+# Extensions, Happel–Ringel, Riedtmann–Schofield, [ST, L 4.1], Hom-Ext acyclicity (species)
 
-Milestone M3 (BLUEPRINT §5). Main results:
-* `mono_or_epi` (**Happel–Ringel**, [HR82, L 4.1], [Hub, Cor 5]): `End X = End Y = k`,
+Port of `ST/Ext1.lean` to representations of a species (SKEW, milestone M1). `End X` is a division ring
+(`EndDivS`) instead of `k`, so every "basis of `Hom`/`Ext¹`" of the quiver version becomes a maximal family
+that is independent over `End X` (or `End Y`); see the `UnivMap` and `UnivExt` sections. Main results:
+* `mono_or_epiS` (**Happel–Ringel**, [HR82, L 4.1], [Hub, Cor 5]): `End X`, `End Y` division rings,
   `Ext¹(Y, X) = 0` ⇒ every nonzero `X → Y` is vertexwise injective or vertexwise surjective;
-* `univMapIn X Y : X^h → Y` and `univMapOut X Y : X → Y^h` (`h = dim Hom(X, Y)`), their universal
-  properties (`homPostS_univMapIn_bijective`, `homPreS_univMapOut_bijective`), and
-  `univMapIn_mono_or_epi`, `univMapOut_mono_or_epi` (**Riedtmann–Schofield**, [Hub, Prop 4, Cor 6]);
+* `univMapInS X Y : X^m → Y` (`m = mIn X Y`, `hom(X,Y) = m · hom(X,X)`) and `univMapOutS X Y : X → Y^m`,
+  their universal properties (`homPostS_univMapInS_bijective`, `homPreS_univMapOutS_bijective`), and
+  `univMapInS_mono_or_epi`, `univMapOutS_mono_or_epi` (**Riedtmann–Schofield**, [Hub, Prop 4, Cor 6]);
 * `hom_eq_zero_or_ext_eq_zero` (**[ST, Lemma 4.1]** = [BRT2, Lemma 1.2], module form);
 * `homExtArrow`, `homExt_acyclic` (**[ST, Prop 4.4]** = [BRT1, Thm 1.4]);
 * extensions from cocycles (`cocycleSES η`, class `[η]`, `cocycleSES_split_iff`, pushout/pullback
-  maps) and the **universal extensions** `univExtR X Y : 0 → Y → U → X^e → 0`,
-  `univExtL X Y : 0 → Y^e → U → X → 0` (`e = dim Ext¹(X, Y)`) with connecting maps onto
-  (bijective when `End = k`) and the resulting `homDimS_univExtR`, `extDimS_univExtR`, ….
-* helpers (`descent.md` §5): `exists_ne_zero_of_homDim_ne_zero`, `dimv_le_of_injective`,
-  `dimv_le_of_surjective`; also `HomSpS.eq_smul_id`, `SESS.euler_post`, `SESS.euler_pre`,
-  `IsExcS.dimv_ne_zero`.
+  maps) and the **universal extensions** `univExtR X Y : 0 → Y → U → X^m → 0` (`m = mR X Y`,
+  `ext(X,Y) = m · hom(X,X)`, `extDimS_eq_mR`) and `univExtL X Y : 0 → Y^m → U → X → 0` (`m = mL X Y`)
+  with bijective connecting maps, and the resulting `homDimS_univExtR`, `extDimS_univExtR`, ….
+* helpers: `exists_ne_zero_of_homDim_ne_zero`, `dimv_le_of_injective`, `dimv_le_of_surjective`,
+  `SESS.euler_post`, `SESS.euler_pre`, `IsExcS.dimv_ne_zero`.
 
-**Method.** Happel–Ringel and Riedtmann–Schofield are both instances of
-`mono_or_epi_of_leftMin` / `mono_or_epi_of_rightMin`, a version of [Hub, Prop 4] that needs no
-pushouts and no Krull–Schmidt: factor `u : X → T` as `X ↠ I ↪ T`, write the class `η` of
-`0 → I → T → C → 0` as `π_* ξ` (right exactness), then `ξ = -φ_* η` (since `Ext¹(T, X) = 0`); with
-`φπ = c · id` (`End X = k`), either `c ≠ 0` and `u` is mono, or `(πφ)² = 0` forces `η = 0` and
-minimality of `u` forces `C = 0`. Acyclicity follows [BRT1, L 1.3] but replaces the minimal cycle
-by an invariant on paths (`HomExt.NF`).
+**Method.** As in the quiver version: Happel–Ringel and Riedtmann–Schofield are instances of
+`mono_or_epi_of_leftMinS` / `mono_or_epi_of_rightMinS` ([Hub, Prop 4] without pushouts or Krull–Schmidt);
+the step "`φπ = c · id`" becomes "`φπ` is `0` or invertible" (`EndDivS`).
 -/
 
 namespace QuiverMutation.Skew
@@ -484,7 +481,7 @@ lemma surjective_of_indepIn (hX : EndDivS X) {m : ℕ} (g : Fin m → HomSpS X Y
     Function.Surjective (homPostS X (ofFamIn X Y g)) := by
   intro f
   by_contra hf
-  push_neg at hf
+  push Not at hf
   let g' : Fin (m + 1) → HomSpS X Y := Fin.snoc g f
   have hind : IndepIn X Y g' := by
     rw [IndepIn, injective_iff_map_eq_zero]
@@ -537,7 +534,7 @@ lemma surjective_of_indepOut (hY : EndDivS Y) {m : ℕ} (g : Fin m → HomSpS X 
     Function.Surjective (homPreS Y (ofFamOut X Y g)) := by
   intro f
   by_contra hf
-  push_neg at hf
+  push Not at hf
   let g' : Fin (m + 1) → HomSpS X Y := Fin.snoc g f
   have hind : IndepOut X Y g' := by
     rw [IndepOut, injective_iff_map_eq_zero]
@@ -827,27 +824,69 @@ theorem exists_ses_extClass (ξ : ExtSpS X Y) :
   obtain ⟨η, rfl⟩ := Submodule.Quotient.mk_surjective _ ξ
   exact ⟨η, cocycleSES_extClass η⟩
 
+open TensorProduct in
+/-- `(1 ⊗ g) ∘ (1 ⊗ f) = 1 ⊗ (g ∘ f)`, applied to a vector. -/
+lemma tens1_tens1 (p : S.Arr) {M N P : Type} [AddCommGroup M] [Module (S.F (S.src p)) M]
+    [AddCommGroup N] [Module (S.F (S.src p)) N] [AddCommGroup P] [Module (S.F (S.src p)) P]
+    (g : N →ₗ[S.F (S.src p)] P) (f : M →ₗ[S.F (S.src p)] N) (t : S.E p ⊗[S.F (S.src p)] M) :
+    tens1 p g (tens1 p f t) = tens1 p (g ∘ₗ f) t := by
+  rw [tens1_comp]; rfl
+
+open TensorProduct in
+lemma tens1_fst_prodMap (p : S.Arr) {M M' N N' : Type} [AddCommGroup M] [Module (S.F (S.src p)) M]
+    [AddCommGroup M'] [Module (S.F (S.src p)) M'] [AddCommGroup N] [Module (S.F (S.src p)) N]
+    [AddCommGroup N'] [Module (S.F (S.src p)) N'] (f : M →ₗ[S.F (S.src p)] M')
+    (g : N →ₗ[S.F (S.src p)] N') (t : S.E p ⊗[S.F (S.src p)] (M × N)) :
+    tens1 p (LinearMap.fst _ M' N') (tens1 p (f.prodMap g) t) =
+      tens1 p f (tens1 p (LinearMap.fst _ M N) t) := by
+  rw [tens1_tens1, tens1_tens1]
+  exact congrArg (fun h => tens1 p h t) (LinearMap.ext fun _ => rfl)
+
+open TensorProduct in
+lemma tens1_snd_prodMap (p : S.Arr) {M M' N N' : Type} [AddCommGroup M] [Module (S.F (S.src p)) M]
+    [AddCommGroup M'] [Module (S.F (S.src p)) M'] [AddCommGroup N] [Module (S.F (S.src p)) N]
+    [AddCommGroup N'] [Module (S.F (S.src p)) N'] (f : M →ₗ[S.F (S.src p)] M')
+    (g : N →ₗ[S.F (S.src p)] N') (t : S.E p ⊗[S.F (S.src p)] (M × N)) :
+    tens1 p (LinearMap.snd _ M' N') (tens1 p (f.prodMap g) t) =
+      tens1 p g (tens1 p (LinearMap.snd _ M N) t) := by
+  rw [tens1_tens1, tens1_tens1]
+  exact congrArg (fun h => tens1 p h t) (LinearMap.ext fun _ => rfl)
+
 /-- **Pushout** of the cocycle extension of `η` along `φ : Y → Y'`: the morphism
 `E(η) → E(φ ∘ η)`, `(y, x) ↦ (φ y, x)`. -/
-def cocyclePushMap {Y' : RepS S} (φ : HomSpS Y Y') (η : C1S X Y) :
+noncomputable def cocyclePushMap {Y' : RepS S} (φ : HomSpS Y Y') (η : C1S X Y) :
     HomSpS (cocycleRep η) (cocycleRep (postC1S X φ.1 η)) :=
-  ⟨fun i => (φ.1 i).prodMap LinearMap.id, mem_HomSpS.2 fun i j a => LinearMap.ext fun v => by
+  ⟨fun i => (φ.1 i).prodMap LinearMap.id, mem_HomSpS.2 fun p => LinearMap.ext fun v => by
+    have e1 := tens1_fst_prodMap p (φ.1 (S.src p)) (LinearMap.id : X.V (S.src p) →ₗ[_] _) v
+    have e2 := tens1_snd_prodMap p (φ.1 (S.src p)) (LinearMap.id : X.V (S.src p) →ₗ[_] _) v
+    rw [tens1_id, LinearMap.id_apply] at e2
+    have h1 : Y'.arr p (tens1 p (φ.1 (S.src p))
+        (tens1 p (LinearMap.fst (S.F (S.src p)) (Y.V (S.src p)) (X.V (S.src p))) v)) =
+        φ.1 (S.tgt p) (Y.arr p
+          (tens1 p (LinearMap.fst (S.F (S.src p)) (Y.V (S.src p)) (X.V (S.src p))) v)) :=
+      HomSpS.comm φ p _
     refine Prod.ext ?_ ?_
-    · change Y'.arr i j a (φ.1 i v.1) + φ.1 j (η ⟨i, j, a⟩ v.2) =
-        φ.1 j (Y.arr i j a v.1 + η ⟨i, j, a⟩ v.2)
-      rw [map_add, HomSpS.comm]
-    · change X.arr i j a v.2 + 0 = X.arr i j a v.2 + 0
-      rfl⟩
+    · exact (congrArg₂ (· + ·) ((congrArg (Y'.arr p) e1).trans h1)
+        (congrArg (fun t => φ.1 (S.tgt p) (η p t)) e2)).trans (map_add (φ.1 (S.tgt p)) _ _).symm
+    · exact congrArg (X.arr p) e2⟩
 
 /-- **Pullback** of the cocycle extension of `η` along `ψ : X' → X`: the morphism
 `E(η ∘ ψ) → E(η)`, `(y, x') ↦ (y, ψ x')`. -/
-def cocyclePullMap {X' : RepS S} (ψ : HomSpS X' X) (η : C1S X Y) :
+noncomputable def cocyclePullMap {X' : RepS S} (ψ : HomSpS X' X) (η : C1S X Y) :
     HomSpS (cocycleRep (preC1S Y ψ.1 η)) (cocycleRep η) :=
-  ⟨fun i => LinearMap.id.prodMap (ψ.1 i), mem_HomSpS.2 fun i j a => LinearMap.ext fun v => by
+  ⟨fun i => LinearMap.id.prodMap (ψ.1 i), mem_HomSpS.2 fun p => LinearMap.ext fun v => by
+    have e1 := tens1_fst_prodMap p (LinearMap.id : Y.V (S.src p) →ₗ[_] _) (ψ.1 (S.src p)) v
+    have e2 := tens1_snd_prodMap p (LinearMap.id : Y.V (S.src p) →ₗ[_] _) (ψ.1 (S.src p)) v
+    rw [tens1_id, LinearMap.id_apply] at e1
+    have h2 : X.arr p (tens1 p (ψ.1 (S.src p))
+        (tens1 p (LinearMap.snd (S.F (S.src p)) (Y.V (S.src p)) (X'.V (S.src p))) v)) =
+        ψ.1 (S.tgt p) (X'.arr p
+          (tens1 p (LinearMap.snd (S.F (S.src p)) (Y.V (S.src p)) (X'.V (S.src p))) v)) :=
+      HomSpS.comm ψ p _
     refine Prod.ext ?_ ?_
-    · rfl
-    · change X.arr i j a (ψ.1 i v.2) + 0 = ψ.1 j (X'.arr i j a v.2 + 0)
-      rw [add_zero, add_zero, HomSpS.comm]⟩
+    · exact (congrArg₂ (· + ·) (congrArg (Y.arr p) e1)
+        (congrArg (η p) e2))
+    · exact (congrArg (X.arr p) e2).trans h2⟩
 
 lemma cocyclePushMap_comp_inl {Y' : RepS S} (φ : HomSpS Y Y') (η : C1S X Y) :
     HomSpS.comp (cocyclePushMap φ η) (cocycleInl η) =
@@ -881,116 +920,304 @@ end Cocycle
 
 section UnivExt
 
+open Classical
+
 variable (X Y : RepS S)
 
-/-- The basis of `Ext¹(X, Y)` used for the universal extensions. -/
-noncomputable abbrev extBasis : Basis (Fin (extDimS X Y)) k (ExtSpS X Y) :=
-  Module.finBasis k (ExtSpS X Y)
+/-! Universal extensions for species. `Ext¹(X, Y)` is a right `End X`-module (via `extPreS`) and a left
+`End Y`-module (via `extPostS`). As for the universal maps, we use a maximal *independent* family
+`ξ : Fin q → Ext¹(X, Y)` instead of a basis over the division ring. -/
 
-/-- Cocycles representing `extBasis X Y`. -/
-noncomputable def extLift (c : Fin (extDimS X Y)) : C1S X Y :=
-  (Submodule.Quotient.mk_surjective _ (extBasis X Y c)).choose
+/-- `a ↦ Σ_c ξ_c · (π_c ∘ a)`, `Hom(X, X^q) → Ext¹(X, Y)` (right `End X`-action). -/
+noncomputable def evR {q : ℕ} (ξ : Fin q → ExtSpS X Y) : HomSpS X (X.pow q) →ₗ[k] ExtSpS X Y where
+  toFun a := ∑ c, extPreS Y (HomSpS.comp (powProj X q c) a) (ξ c)
+  map_add' a a' := by
+    simp only [HomSpS.comp_add, extPreS_add, LinearMap.add_apply, Finset.sum_add_distrib]
+  map_smul' r a := by
+    simp only [HomSpS.comp_smul, extPreS_smul, LinearMap.smul_apply, Finset.smul_sum, RingHom.id_apply]
 
-lemma mk_extLift (c : Fin (extDimS X Y)) :
-    (Submodule.Quotient.mk (extLift X Y c) : ExtSpS X Y) = extBasis X Y c :=
-  (Submodule.Quotient.mk_surjective _ (extBasis X Y c)).choose_spec
+/-- `b ↦ Σ_c (b ∘ ι_c) · ξ_c`, `Hom(Y^q, Y) → Ext¹(X, Y)` (left `End Y`-action). -/
+noncomputable def evL {q : ℕ} (ξ : Fin q → ExtSpS X Y) : HomSpS (Y.pow q) Y →ₗ[k] ExtSpS X Y where
+  toFun b := ∑ c, extPostS X (HomSpS.comp b (powIncl Y q c)) (ξ c)
+  map_add' a a' := by
+    simp only [HomSpS.add_comp, extPostS_add, LinearMap.add_apply, Finset.sum_add_distrib]
+  map_smul' r a := by
+    simp only [HomSpS.smul_comp, extPostS_smul, LinearMap.smul_apply, Finset.smul_sum, RingHom.id_apply]
 
-/-- The cocycle of `0 → Y → U → X^e → 0`: `θ_a (x_c)_c = Σ_c (η_c)_a x_c`. -/
-noncomputable def univCocycleR : C1S (X.pow (extDimS X Y)) Y := fun p =>
-  ∑ c, extLift X Y c p ∘ₗ (LinearMap.proj c : (Fin (extDimS X Y) → X.V p.1) →ₗ[k] X.V p.1)
+lemma evR_apply {q : ℕ} (ξ : Fin q → ExtSpS X Y) (a : HomSpS X (X.pow q)) :
+    evR X Y ξ a = ∑ c, extPreS Y (HomSpS.comp (powProj X q c) a) (ξ c) := rfl
 
-/-- The cocycle of `0 → Y^e → U → X → 0`: `θ_a x = ((η_c)_a x)_c`. -/
-noncomputable def univCocycleL : C1S X (Y.pow (extDimS X Y)) := fun p =>
-  LinearMap.pi fun c => extLift X Y c p
+lemma evL_apply {q : ℕ} (ξ : Fin q → ExtSpS X Y) (b : HomSpS (Y.pow q) Y) :
+    evL X Y ξ b = ∑ c, extPostS X (HomSpS.comp b (powIncl Y q c)) (ξ c) := rfl
 
-/-- The middle term of the universal extension `0 → Y → U → X^e → 0`, `e = dim Ext¹(X, Y)`. -/
+/-- The class in `Ext¹(X^q, Y)` with components `ξ`. -/
+noncomputable def extOfFamR {q : ℕ} (ξ : Fin q → ExtSpS X Y) : ExtSpS (X.pow q) Y :=
+  ∑ c, extPreS Y (powProj X q c) (ξ c)
+
+/-- The class in `Ext¹(X, Y^q)` with components `ξ`. -/
+noncomputable def extOfFamL {q : ℕ} (ξ : Fin q → ExtSpS X Y) : ExtSpS X (Y.pow q) :=
+  ∑ c, extPostS X (powIncl Y q c) (ξ c)
+
+lemma extPreS_extOfFamR {q : ℕ} (ξ : Fin q → ExtSpS X Y) (a : HomSpS X (X.pow q)) :
+    extPreS Y a (extOfFamR X Y ξ) = evR X Y ξ a := by
+  rw [extOfFamR, map_sum, evR_apply]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [← LinearMap.comp_apply, ← extPreS_comp]
+
+lemma extPostS_extOfFamL {q : ℕ} (ξ : Fin q → ExtSpS X Y) (b : HomSpS (Y.pow q) Y) :
+    extPostS X b (extOfFamL X Y ξ) = evL X Y ξ b := by
+  rw [extOfFamL, map_sum, evL_apply]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [← LinearMap.comp_apply, ← extPostS_comp]
+
+/-- Independence of a family of extension classes over `End X`. -/
+def IndepR {q : ℕ} (ξ : Fin q → ExtSpS X Y) : Prop := Function.Injective (evR X Y ξ)
+
+/-- Independence of a family of extension classes over `End Y`. -/
+def IndepL {q : ℕ} (ξ : Fin q → ExtSpS X Y) : Prop := Function.Injective (evL X Y ξ)
+
+lemma indepR_le (hX : X.dimv ≠ 0) {q : ℕ} {ξ : Fin q → ExtSpS X Y} (hξ : IndepR X Y ξ) :
+    q ≤ extDimS X Y := by
+  have h := LinearMap.finrank_le_finrank_of_injective hξ
+  change homDimS X (X.pow q) ≤ extDimS X Y at h
+  rw [homDimS_pow_right] at h
+  nlinarith [one_le_homDimS_self hX]
+
+lemma indepL_le (hY : Y.dimv ≠ 0) {q : ℕ} {ξ : Fin q → ExtSpS X Y} (hξ : IndepL X Y ξ) :
+    q ≤ extDimS X Y := by
+  have h := LinearMap.finrank_le_finrank_of_injective hξ
+  change homDimS (Y.pow q) Y ≤ extDimS X Y at h
+  rw [homDimS_pow_left] at h
+  nlinarith [one_le_homDimS_self hY]
+
+/-- The `End X`-rank of `Ext¹(X, Y)`. -/
+noncomputable def mR : ℕ :=
+  Nat.findGreatest (fun q => ∃ ξ : Fin q → ExtSpS X Y, IndepR X Y ξ) (extDimS X Y)
+
+/-- The `End Y`-rank of `Ext¹(X, Y)`. -/
+noncomputable def mL : ℕ :=
+  Nat.findGreatest (fun q => ∃ ξ : Fin q → ExtSpS X Y, IndepL X Y ξ) (extDimS X Y)
+
+lemma exists_indepR : ∃ ξ : Fin (mR X Y) → ExtSpS X Y, IndepR X Y ξ :=
+  Nat.findGreatest_spec (P := fun q => ∃ ξ : Fin q → ExtSpS X Y, IndepR X Y ξ) (Nat.zero_le _)
+    ⟨Fin.elim0, fun a b _ => Subsingleton.elim a b⟩
+
+lemma exists_indepL : ∃ ξ : Fin (mL X Y) → ExtSpS X Y, IndepL X Y ξ :=
+  Nat.findGreatest_spec (P := fun q => ∃ ξ : Fin q → ExtSpS X Y, IndepL X Y ξ) (Nat.zero_le _)
+    ⟨Fin.elim0, fun a b _ => Subsingleton.elim a b⟩
+
+/-- A maximal `End X`-independent family of classes spans (`End X` a division ring). -/
+lemma surjective_of_indepR (hX : EndDivS X) {m : ℕ} (ξ : Fin m → ExtSpS X Y)
+    (hξ : IndepR X Y ξ) (hmax : ∀ ξ' : Fin (m + 1) → ExtSpS X Y, ¬ IndepR X Y ξ') :
+    Function.Surjective (evR X Y ξ) := by
+  intro f
+  by_contra hf
+  push Not at hf
+  let ξ' : Fin (m + 1) → ExtSpS X Y := Fin.snoc ξ f
+  have hind : IndepR X Y ξ' := by
+    rw [IndepR, injective_iff_map_eq_zero]
+    intro a ha
+    rw [evR_apply, Fin.sum_univ_castSucc] at ha
+    simp only [ξ', Fin.snoc_castSucc, Fin.snoc_last] at ha
+    set a' : HomSpS X (X.pow m) :=
+      ∑ c : Fin m, HomSpS.comp (powIncl X m c) (HomSpS.comp (powProj X (m + 1) c.castSucc) a) with ha'
+    have hcomp : ∀ c : Fin m, HomSpS.comp (powProj X m c) a' =
+        HomSpS.comp (powProj X (m + 1) c.castSucc) a := by
+      intro c
+      rw [ha', HomSpS.comp_sum, Finset.sum_eq_single c]
+      · rw [← HomSpS.comp_assoc, powProj_comp_powIncl, if_pos rfl, HomSpS.id_comp]
+      · intro d _ hd; rw [← HomSpS.comp_assoc, powProj_comp_powIncl, if_neg (Ne.symm hd), HomSpS.zero_comp]
+      · intro h; exact absurd (Finset.mem_univ c) h
+    have hpost : evR X Y ξ a' =
+        ∑ c : Fin m, extPreS Y (HomSpS.comp (powProj X (m + 1) c.castSucc) a) (ξ c) := by
+      rw [evR_apply]
+      exact Finset.sum_congr rfl fun c _ => by rw [hcomp c]
+    set aL := HomSpS.comp (powProj X (m + 1) (Fin.last m)) a with haL
+    by_cases hL : aL = 0
+    · rw [hL, extPreS_zero, LinearMap.zero_apply, add_zero, ← hpost] at ha
+      have h0 : a' = 0 := hξ (by rw [ha, map_zero])
+      refine HomSpS.ext_powRight X (m + 1) fun c => ?_
+      rw [HomSpS.comp_zero]
+      refine Fin.lastCases ?_ (fun c => ?_) c
+      · exact hL
+      · rw [← hcomp c, h0, HomSpS.comp_zero]
+    · obtain ⟨b, -, hb⟩ := hX aL hL
+      exfalso
+      apply hf (-(HomSpS.comp a' b))
+      have hsum := congrArg (extPreS Y b) ha
+      rw [map_add, map_zero, ← LinearMap.comp_apply (extPreS Y b) (extPreS Y aL), ← extPreS_comp, hb,
+        extPreS_id, LinearMap.id_apply, map_sum] at hsum
+      rw [map_neg, evR_apply, eq_neg_of_add_eq_zero_right hsum]
+      congr 1
+      refine Finset.sum_congr rfl fun c _ => ?_
+      rw [← LinearMap.comp_apply (extPreS Y b), ← extPreS_comp, ← HomSpS.comp_assoc, hcomp c]
+  exact hmax ξ' hind
+
+/-- A maximal `End Y`-independent family of classes spans (`End Y` a division ring). -/
+lemma surjective_of_indepL (hY : EndDivS Y) {m : ℕ} (ξ : Fin m → ExtSpS X Y)
+    (hξ : IndepL X Y ξ) (hmax : ∀ ξ' : Fin (m + 1) → ExtSpS X Y, ¬ IndepL X Y ξ') :
+    Function.Surjective (evL X Y ξ) := by
+  intro f
+  by_contra hf
+  push Not at hf
+  let ξ' : Fin (m + 1) → ExtSpS X Y := Fin.snoc ξ f
+  have hind : IndepL X Y ξ' := by
+    rw [IndepL, injective_iff_map_eq_zero]
+    intro b hb
+    rw [evL_apply, Fin.sum_univ_castSucc] at hb
+    simp only [ξ', Fin.snoc_castSucc, Fin.snoc_last] at hb
+    set b' : HomSpS (Y.pow m) Y :=
+      ∑ c : Fin m, HomSpS.comp (HomSpS.comp b (powIncl Y (m + 1) c.castSucc)) (powProj Y m c) with hb'
+    have hcomp : ∀ c : Fin m, HomSpS.comp b' (powIncl Y m c) =
+        HomSpS.comp b (powIncl Y (m + 1) c.castSucc) := by
+      intro c
+      rw [hb', HomSpS.sum_comp, Finset.sum_eq_single c]
+      · rw [HomSpS.comp_assoc, powProj_comp_powIncl, if_pos rfl, HomSpS.comp_id]
+      · intro d _ hd; rw [HomSpS.comp_assoc, powProj_comp_powIncl, if_neg hd, HomSpS.comp_zero]
+      · intro h; exact absurd (Finset.mem_univ c) h
+    have hpre : evL X Y ξ b' =
+        ∑ c : Fin m, extPostS X (HomSpS.comp b (powIncl Y (m + 1) c.castSucc)) (ξ c) := by
+      rw [evL_apply]
+      exact Finset.sum_congr rfl fun c _ => by rw [hcomp c]
+    set bL := HomSpS.comp b (powIncl Y (m + 1) (Fin.last m)) with hbL
+    by_cases hL : bL = 0
+    · rw [hL, extPostS_zero, LinearMap.zero_apply, add_zero, ← hpre] at hb
+      have h0 : b' = 0 := hξ (by rw [hb, map_zero])
+      refine HomSpS.ext_powLeft Y (m + 1) fun c => ?_
+      rw [HomSpS.zero_comp]
+      refine Fin.lastCases ?_ (fun c => ?_) c
+      · exact hL
+      · rw [← hcomp c, h0, HomSpS.zero_comp]
+    · obtain ⟨e, he, -⟩ := hY bL hL
+      exfalso
+      apply hf (-(HomSpS.comp e b'))
+      have hsum := congrArg (extPostS X e) hb
+      rw [map_add, map_zero, ← LinearMap.comp_apply (extPostS X e) (extPostS X bL), ← extPostS_comp, he,
+        extPostS_id, LinearMap.id_apply, map_sum] at hsum
+      rw [map_neg, evL_apply, eq_neg_of_add_eq_zero_right hsum]
+      congr 1
+      refine Finset.sum_congr rfl fun c _ => ?_
+      rw [← LinearMap.comp_apply (extPostS X e), ← extPostS_comp, HomSpS.comp_assoc, hcomp c]
+  exact hmax ξ' hind
+
+/-- A maximal independent family (over `End X`) defining the universal extension. -/
+noncomputable def univFamR : Fin (mR X Y) → ExtSpS X Y := (exists_indepR X Y).choose
+
+/-- A maximal independent family (over `End Y`) defining the universal extension. -/
+noncomputable def univFamL : Fin (mL X Y) → ExtSpS X Y := (exists_indepL X Y).choose
+
+theorem evR_univFamR_injective : Function.Injective (evR X Y (univFamR X Y)) :=
+  (exists_indepR X Y).choose_spec
+
+theorem evL_univFamL_injective : Function.Injective (evL X Y (univFamL X Y)) :=
+  (exists_indepL X Y).choose_spec
+
+theorem evR_univFamR_surjective (hX0 : X.dimv ≠ 0) (hX : EndDivS X) :
+    Function.Surjective (evR X Y (univFamR X Y)) :=
+  surjective_of_indepR X Y hX _ (exists_indepR X Y).choose_spec fun ξ' hξ' =>
+    Nat.findGreatest_is_greatest (Nat.lt_succ_self _) (indepR_le X Y hX0 hξ') ⟨ξ', hξ'⟩
+
+theorem evL_univFamL_surjective (hY0 : Y.dimv ≠ 0) (hY : EndDivS Y) :
+    Function.Surjective (evL X Y (univFamL X Y)) :=
+  surjective_of_indepL X Y hY _ (exists_indepL X Y).choose_spec fun ξ' hξ' =>
+    Nat.findGreatest_is_greatest (Nat.lt_succ_self _) (indepL_le X Y hY0 hξ') ⟨ξ', hξ'⟩
+
+/-- `dim Ext¹(X, Y) = mR · dim End X`. -/
+theorem extDimS_eq_mR (hX0 : X.dimv ≠ 0) (hX : EndDivS X) : extDimS X Y = mR X Y * homDimS X X := by
+  rw [← homDimS_pow_right]
+  exact (LinearEquiv.ofBijective _ ⟨evR_univFamR_injective X Y,
+    evR_univFamR_surjective X Y hX0 hX⟩).finrank_eq.symm
+
+/-- `dim Ext¹(X, Y) = mL · dim End Y`. -/
+theorem extDimS_eq_mL (hY0 : Y.dimv ≠ 0) (hY : EndDivS Y) : extDimS X Y = mL X Y * homDimS Y Y := by
+  rw [← homDimS_pow_left]
+  exact (LinearEquiv.ofBijective _ ⟨evL_univFamL_injective X Y,
+    evL_univFamL_surjective X Y hY0 hY⟩).finrank_eq.symm
+
+/-- A cocycle representing the class `extOfFamR (univFamR X Y)`. -/
+noncomputable def univCocycleR : C1S (X.pow (mR X Y)) Y :=
+  (Submodule.Quotient.mk_surjective _ (extOfFamR X Y (univFamR X Y))).choose
+
+/-- A cocycle representing the class `extOfFamL (univFamL X Y)`. -/
+noncomputable def univCocycleL : C1S X (Y.pow (mL X Y)) :=
+  (Submodule.Quotient.mk_surjective _ (extOfFamL X Y (univFamL X Y))).choose
+
+/-- The middle term of the universal extension `0 → Y → U → X^m → 0`. -/
 noncomputable abbrev univExtRObj : RepS S := cocycleRep (univCocycleR X Y)
 
-/-- The **universal extension** `0 → Y → U → X^e → 0`, `e = dim Ext¹(X, Y)`: its connecting map
-`Hom(X, X^e) → Ext¹(X, Y)` is onto (`connPostS_univExtR_surjective`), and an isomorphism if
-`End X = k`. -/
-noncomputable def univExtR : SESS Y (univExtRObj X Y) (X.pow (extDimS X Y)) :=
+/-- The **universal extension** `0 → Y → U → X^m → 0`, `m = mR X Y`: its connecting map
+`Hom(X, X^m) → Ext¹(X, Y)` is injective, and onto when `End X` is a division ring. -/
+noncomputable def univExtR : SESS Y (univExtRObj X Y) (X.pow (mR X Y)) :=
   cocycleSES (univCocycleR X Y)
 
-/-- The middle term of the universal extension `0 → Y^e → U → X → 0`, `e = dim Ext¹(X, Y)`. -/
+/-- The middle term of the universal extension `0 → Y^m → U → X → 0`. -/
 noncomputable abbrev univExtLObj : RepS S := cocycleRep (univCocycleL X Y)
 
-/-- The **universal extension** `0 → Y^e → U → X → 0`, `e = dim Ext¹(X, Y)`: its connecting map
-`Hom(Y^e, Y) → Ext¹(X, Y)` is onto (`connPreS_univExtL_surjective`), and an isomorphism if
-`End Y = k`. -/
-noncomputable def univExtL : SESS (Y.pow (extDimS X Y)) (univExtLObj X Y) X :=
+/-- The **universal extension** `0 → Y^m → U → X → 0`, `m = mL X Y`. -/
+noncomputable def univExtL : SESS (Y.pow (mL X Y)) (univExtLObj X Y) X :=
   cocycleSES (univCocycleL X Y)
 
-lemma connPostS_univExtR_powIncl (c : Fin (extDimS X Y)) :
-    connPostS (univExtR X Y) X (powIncl X _ c) = extBasis X Y c := by
-  rw [SESS.connPost_eq, univExtR, cocycleSES_extClass, extPreS_mk, ← mk_extLift]
-  congr 1
-  funext p
-  refine LinearMap.ext fun x => ?_
-  change (∑ c', extLift X Y c' p ∘ₗ (LinearMap.proj c' : (Fin (extDimS X Y) → X.V p.1) →ₗ[k] _))
-    (Pi.single c x) = extLift X Y c p x
-  rw [LinearMap.coe_sum, Finset.sum_apply, Finset.sum_eq_single c]
-  · simp
-  · intro c' _ hc'
-    simp [Pi.single_eq_of_ne hc']
-  · intro h; exact absurd (Finset.mem_univ c) h
+lemma univExtR_extClass : (univExtR X Y).extClass = extOfFamR X Y (univFamR X Y) := by
+  rw [univExtR, cocycleSES_extClass]
+  exact (Submodule.Quotient.mk_surjective _ (extOfFamR X Y (univFamR X Y))).choose_spec
 
-lemma connPreS_univExtL_powProj (c : Fin (extDimS X Y)) :
-    connPreS (univExtL X Y) Y (powProj Y _ c) = -extBasis X Y c := by
-  rw [SESS.connPre_eq, univExtL, cocycleSES_extClass, extPostS_mk, ← mk_extLift]
-  rfl
+lemma univExtL_extClass : (univExtL X Y).extClass = extOfFamL X Y (univFamL X Y) := by
+  rw [univExtL, cocycleSES_extClass]
+  exact (Submodule.Quotient.mk_surjective _ (extOfFamL X Y (univFamL X Y))).choose_spec
 
-/-- The connecting map of the universal extension `0 → Y → U → X^e → 0` is onto. -/
-theorem connPostS_univExtR_surjective : Function.Surjective (connPostS (univExtR X Y) X) := by
-  rw [← LinearMap.range_eq_top, eq_top_iff, ← (extBasis X Y).span_eq, Submodule.span_le]
-  rintro _ ⟨c, rfl⟩
-  exact ⟨powIncl X _ c, connPostS_univExtR_powIncl X Y c⟩
+lemma connPostS_univExtR (a : HomSpS X (X.pow (mR X Y))) :
+    connPostS (univExtR X Y) X a = evR X Y (univFamR X Y) a := by
+  rw [SESS.connPost_eq, univExtR_extClass, extPreS_extOfFamR]
 
-/-- With `End X = k`, the connecting map `Hom(X, X^e) → Ext¹(X, Y)` is an isomorphism. -/
-theorem connPostS_univExtR_bijective (hX : homDimS X X = 1) :
-    Function.Bijective (connPostS (univExtR X Y) X) := by
-  have hs := connPostS_univExtR_surjective X Y
-  refine ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).2 hs, hs⟩
-  change homDimS X (X.pow _) = extDimS X Y
-  rw [homDimS_pow_right, hX, mul_one]
+lemma connPreS_univExtL (b : HomSpS (Y.pow (mL X Y)) Y) :
+    connPreS (univExtL X Y) Y b = -evL X Y (univFamL X Y) b := by
+  rw [SESS.connPre_eq, univExtL_extClass, extPostS_extOfFamL]
 
-/-- The connecting map of the universal extension `0 → Y^e → U → X → 0` is onto. -/
-theorem connPreS_univExtL_surjective : Function.Surjective (connPreS (univExtL X Y) Y) := by
-  rw [← LinearMap.range_eq_top, eq_top_iff, ← (extBasis X Y).span_eq, Submodule.span_le]
-  rintro _ ⟨c, rfl⟩
-  exact ⟨-powProj Y _ c, by rw [map_neg, connPreS_univExtL_powProj, neg_neg]⟩
+theorem connPostS_univExtR_injective : Function.Injective (connPostS (univExtR X Y) X) := by
+  intro a a' h
+  rw [connPostS_univExtR, connPostS_univExtR] at h
+  exact evR_univFamR_injective X Y h
 
-/-- With `End Y = k`, the connecting map `Hom(Y^e, Y) → Ext¹(X, Y)` is an isomorphism. -/
-theorem connPreS_univExtL_bijective (hY : homDimS Y Y = 1) :
-    Function.Bijective (connPreS (univExtL X Y) Y) := by
-  have hs := connPreS_univExtL_surjective X Y
-  refine ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).2 hs, hs⟩
-  change homDimS (Y.pow _) Y = extDimS X Y
-  rw [homDimS_pow_left, hY, mul_one]
+theorem connPostS_univExtR_surjective (hX0 : X.dimv ≠ 0) (hX : EndDivS X) :
+    Function.Surjective (connPostS (univExtR X Y) X) := by
+  intro e
+  obtain ⟨a, ha⟩ := evR_univFamR_surjective X Y hX0 hX e
+  exact ⟨a, by rw [connPostS_univExtR, ha]⟩
 
-/-- `Hom(X, U) ≅ Hom(X, Y)` for the universal extension `0 → Y → U → X^e → 0` (`End X = k`). -/
-theorem homDimS_univExtR (hX : homDimS X X = 1) : homDimS X (univExtRObj X Y) = homDimS X Y :=
+theorem connPreS_univExtL_injective : Function.Injective (connPreS (univExtL X Y) Y) := by
+  intro b b' h
+  rw [connPreS_univExtL, connPreS_univExtL, neg_inj] at h
+  exact evL_univFamL_injective X Y h
+
+theorem connPreS_univExtL_surjective (hY0 : Y.dimv ≠ 0) (hY : EndDivS Y) :
+    Function.Surjective (connPreS (univExtL X Y) Y) := by
+  intro e
+  obtain ⟨b, hb⟩ := evL_univFamL_surjective X Y hY0 hY (-e)
+  exact ⟨b, by rw [connPreS_univExtL, hb, neg_neg]⟩
+
+/-- `Hom(X, U) ≅ Hom(X, Y)` for the universal extension `0 → Y → U → X^m → 0`. -/
+theorem homDimS_univExtR : homDimS X (univExtRObj X Y) = homDimS X Y :=
   finrank_eq_of_exact_inj ((univExtR X Y).homPost_injective X) ((univExtR X Y).exact_homPost X)
-    ((univExtR X Y).exact_homPost_connPost X) (connPostS_univExtR_bijective X Y hX).1
+    ((univExtR X Y).exact_homPost_connPost X) (connPostS_univExtR_injective X Y)
 
-/-- `Ext¹(X, U) ≅ Ext¹(X, X^e)` for the universal extension `0 → Y → U → X^e → 0`. -/
-theorem extDimS_univExtR :
-    extDimS X (univExtRObj X Y) = extDimS X Y * extDimS X X := by
+/-- `Ext¹(X, U) ≅ Ext¹(X, X^m)` for the universal extension `0 → Y → U → X^m → 0`. -/
+theorem extDimS_univExtR (hX0 : X.dimv ≠ 0) (hX : EndDivS X) :
+    extDimS X (univExtRObj X Y) = mR X Y * extDimS X X := by
   rw [← extDimS_pow_right]
-  exact finrank_eq_of_exact_surj (connPostS_univExtR_surjective X Y)
+  exact finrank_eq_of_exact_surj (connPostS_univExtR_surjective X Y hX0 hX)
     ((univExtR X Y).exact_connPost_extPost X) ((univExtR X Y).exact_extPost X)
     ((univExtR X Y).extPost_surjective X)
 
-/-- `Hom(U, Y) ≅ Hom(X, Y)` for the universal extension `0 → Y^e → U → X → 0` (`End Y = k`). -/
-theorem homDimS_univExtL (hY : homDimS Y Y = 1) : homDimS (univExtLObj X Y) Y = homDimS X Y :=
+/-- `Hom(U, Y) ≅ Hom(X, Y)` for the universal extension `0 → Y^m → U → X → 0`. -/
+theorem homDimS_univExtL : homDimS (univExtLObj X Y) Y = homDimS X Y :=
   finrank_eq_of_exact_inj ((univExtL X Y).homPre_injective Y) ((univExtL X Y).exact_homPre Y)
-    ((univExtL X Y).exact_homPre_connPre Y) (connPreS_univExtL_bijective X Y hY).1
+    ((univExtL X Y).exact_homPre_connPre Y) (connPreS_univExtL_injective X Y)
 
-/-- `Ext¹(U, Y) ≅ Ext¹(Y^e, Y)` for the universal extension `0 → Y^e → U → X → 0`. -/
-theorem extDimS_univExtL :
-    extDimS (univExtLObj X Y) Y = extDimS X Y * extDimS Y Y := by
+/-- `Ext¹(U, Y) ≅ Ext¹(Y^m, Y)` for the universal extension `0 → Y^m → U → X → 0`. -/
+theorem extDimS_univExtL (hY0 : Y.dimv ≠ 0) (hY : EndDivS Y) :
+    extDimS (univExtLObj X Y) Y = mL X Y * extDimS Y Y := by
   rw [← extDimS_pow_left]
-  exact finrank_eq_of_exact_surj (connPreS_univExtL_surjective X Y)
+  exact finrank_eq_of_exact_surj (connPreS_univExtL_surjective X Y hY0 hY)
     ((univExtL X Y).exact_connPre_extPre Y) ((univExtL X Y).exact_extPre Y)
     ((univExtL X Y).extPre_surjective Y)
 
@@ -1060,7 +1287,7 @@ include hE
 lemma lt_of_extDim1_ne_zero {a c : Fin m} (h : extDimS (E c) (E a) ≠ 0) : c < a := by
   rcases lt_trichotomy c a with hca | rfl | hac
   · exact hca
-  · exact absurd (hE.1 c).2 h
+  · exact absurd (hE.1 c).2.2 h
   · exact absurd (hE.2 a c hac).2 h
 
 /-- Every arrow of the Hom-Ext quiver is an m-, e- or x-arrow (Happel–Ringel). -/
@@ -1093,7 +1320,7 @@ lemma XArr.mArr {a b c : Fin m} (h1 : XArr E a b) (h2 : MArr E b c) : XArr E a c
 
 /-- [BRT1, L 1.3 (a)]: no e-arrow is followed by an m-arrow. (The composite `E a ↠ E b ↪ E c` is
 nonzero, hence mono or epi by Happel–Ringel; then `E a → E b` or `E b → E c` is bijective, which
-contradicts the Euler form: `χ(E b, E a) = 0 ≠ 1 = χ(E a, E a)`.) -/
+contradicts the Euler form: `χ(E b, E a) = 0 < dim End(E a) = χ(E a, E a)`.) -/
 lemma not_EArr_MArr {a b c : Fin m} (h1 : EArr E a b) (h2 : MArr E b c) : False := by
   obtain ⟨hab, p, hp⟩ := h1
   obtain ⟨hbc, q, hq⟩ := h2
@@ -1116,8 +1343,9 @@ lemma not_EArr_MArr {a b c : Fin m} (h1 : EArr E a b) (h2 : MArr E b c) : False 
     have h2 := euler_generalS (E a) (E a)
     rw [hd] at h1 h2
     have h3 := h1.trans h2.symm
-    rw [(hE.2 a b hab).1, (hE.2 a b hab).2, (hE.1 a).1, (hE.1 a).2] at h3
-    norm_num at h3
+    rw [(hE.2 a b hab).1, (hE.2 a b hab).2, (hE.1 a).2.2] at h3
+    have := one_le_homDimS_self (hE.1 a).1
+    omega
   · have hqs : ∀ i, Function.Surjective (q.1 i) := fun i =>
       Function.Surjective.of_comp (g := ⇑(p.1 i)) (h i)
     have hd : (E b).dimv = (E c).dimv :=
@@ -1126,8 +1354,9 @@ lemma not_EArr_MArr {a b c : Fin m} (h1 : EArr E a b) (h2 : MArr E b c) : False 
     have h2 := euler_generalS (E b) (E b)
     rw [hd] at h1 h2
     have h3 := h1.trans h2.symm
-    rw [(hE.2 b c hbc).1, (hE.2 b c hbc).2, (hE.1 b).1, (hE.1 b).2] at h3
-    norm_num at h3
+    rw [(hE.2 b c hbc).1, (hE.2 b c hbc).2, (hE.1 b).2.2] at h3
+    have := one_le_homDimS_self (hE.1 b).1
+    omega
 
 lemma NF.single {a b : Fin m} (h : homExtArrow E a b) : NF E a b := by
   rcases arrow_cases hE h with hm | he | hx
@@ -1184,7 +1413,7 @@ theorem homExt_acyclic {E : Fin m → RepS S}
 /-- `homExt_acyclic` for an exceptional sequence of shifted objects (shifts play no role). -/
 theorem IsExcSeqS.homExt_acyclic {E : Fin m → SRepS S} (hE : IsExcSeqS E) :
     ∀ a, ¬ Relation.TransGen (homExtArrow fun b => (E b).X) a a :=
-  _root_.QuiverMutation.ST.homExt_acyclic hE
+  _root_.QuiverMutation.Skew.homExt_acyclic hE
 
 end HomExt
 
