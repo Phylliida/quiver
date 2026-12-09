@@ -154,3 +154,21 @@ divides whose extrema lie in the exterior face. Chmutov Ex 2.4 is a generic divi
 positive (Krishna–Morton arXiv:2211.17109), so no positive-word assignment to all generic Morse divides can recover the
 links. Consequence: the coordinator's Couture–Perron suggestion fails in general; the missing step must use
 algebraicity to keep intermediate presentations positive.
+
+---
+# Follow-up 10 (astraprover): linear rotation can create a birth on an interior edge of an algebraic divide
+D₅ morsification f_t = (x+t/2)(y² − x²(x+t)) (5 real Morse points; chord x = −t/2 of the terminal loop, y = ±c,
+c = t^{3/2}/(2√2), bounding two bounded faces), transported by the polynomial automorphism (X,Y) = (x+y³, y) (another
+real morsification); linear heights h_λ = X − λY give height −t/2 + Y³ − λY on the interior chord: birth at λ = 0,
+extrema at Y = ±√(λ/3) inside the chord for 0 < λ < 3c², new maximum below the node value. So linear-direction paths can
+leave the ordered class from a minimal algebraic scan (Ferretti's exterior-face hypothesis fails along the path).
+**Coordinator check** (t = 0.04): c² = (t/2)²·(t/2); the zeros of G′ lie at 0, in (−t, −t/2), in (−t/2, 0); for λ = c²
+the extrema ±√(λ/3) lie inside the chord.
+
+## State of P2 after follow-ups 1–10
+Proved (prover, coordinator-checked; Lean where noted): transposed torus scans positive-isotopic (Lean:
+`torus_posIso_perm`); D_{2r+3} positive detour; Coxeter-prefix fold lemma; bottom folds and stacks of endpoint folds for
+words with a full twist at a literal cut, all ranks. Shown false / insufficient: monotone top-only reduction; bottom-fold
+lemma for connected non-algebraic divides; "minimal index ⇒ literal full-twist cut"; positive Morse words for all generic
+divides (10₁₄₅); linear rotation staying in the ordered class. Open: a positivity-preserving passage between scans of one
+algebraic divide (and between link-equivalent algebraic divides).
