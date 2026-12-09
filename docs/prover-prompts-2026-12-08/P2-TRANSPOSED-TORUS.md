@@ -241,3 +241,22 @@ tangle's self-crossing visits are consecutive). Closure has linking numbers 0, 1
 **Coordinator check** (`checks/p2_flip_sep_check.py`, `.out`): scan words confirmed; BFS from 132211223 with positive
 moves + positive top Markov moves, rank ≤ 5 (1,017 states) and ≤ 6 (19,827 states): neither rank 3 nor 4243414342 is
 reached. Consequence: in algebraic settings a triangle flip must use the exterior of the patch.
+
+---
+# Follow-up 17 (astraprover): positive comparison for scans in holomorphic projection coordinates
+**Claim.** If f_t is a real morsification in a Milnor bidisk on which x is a proper finite projection of degree
+m = mult(f₀), with no discriminant zero on the base circle, and its real diagram is scannable in that x with all nodes
+between the cap lines, then the scan braid is conjugate to β_f, hence positive-isotopic to β_f in the solid torus
+(Orevkov, since β_f ⊇ Δ_m²).
+**Proof outline.** Nodes δ − q, endpoints 2ℓ (Leviant–Shustin); tracks k = m (≤ m sheets; ≥ m by FPST closure + braid
+index = multiplicity); caps c = m − ℓ; discriminant order μ + m − 1 (Riemann–Hurwitz after smoothing / Teissier); real
+nodes contribute 2, caps ≥ 1, and 2(δ − q) + c = μ + m − 1 exactly (using μ = 2δ − r + 1, r = ℓ + 2q), so there are no
+other discriminant points and all caps are simple; an explicit monodromy loop (around left caps, under the nodes, around
+right caps, back over the nodes) reads L·W·R·rev(W) and is freely homotopic to the base circle.
+**Coordinator review:** the count identity checked algebraically; the loop/half-twist sign conventions read but not
+independently re-derived. Limitation (as astraprover states): realizing an abstract scannable algebraic divide by a
+morsification whose scan coordinate is such a holomorphic projection is an extra hypothesis; comparing β_f for
+link-equivalent f, f′ uses equisingular connectedness (standard).
+**Sublink obstruction for (1,3221322,∅):** 3-strand subbraid 1³2⁴ has Alexander determinant 12; the D₅ cusp-and-line link
+(12)³2 has 4 — coordinator check (reduced Burau at t = −1): Δ = −(t−1)(t²+1)(t²−t+1), |Δ(−1)| = 12; Δ = −(t−1)(t⁴+1),
+|Δ(−1)| = 4. So that extension is not algebraic.
