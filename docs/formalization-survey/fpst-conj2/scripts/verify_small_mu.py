@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the positive-isotopy certificates through Milnor number six and for E7 and E8."""
+"""Verify the positive-isotopy certificates through Milnor number six and for E7, E8, and X9."""
 
 from collections import deque
 from fractions import Fraction
@@ -9,7 +9,10 @@ from pathlib import Path
 
 
 def cyclic_word(word):
-    return min(word[cut:] + word[:cut] for cut in range(len(word))) if word else ()
+    if not word:
+        return ()
+    first_letter = min(word)
+    return min(word[cut:] + word[:cut] for cut, letter in enumerate(word) if letter == first_letter)
 
 
 def artin_moves(word, preserve_bottom_marker=False):
@@ -42,10 +45,15 @@ def cyclic_class(word):
     return visited
 
 
+def full_twist(rank):
+    half_twist = tuple(letter for end in range(1, rank)
+                       for letter in range(end, 0, -1))
+    return half_twist * 2
+
+
 @cache
 def has_full_twist_at_a_cut(rank, word):
-    assert rank in (2, 3)
-    twist = (1, 1) if rank == 2 else (1, 2) * 3
+    twist = full_twist(rank)
     cuts = {word[cut:] + word[:cut] for cut in range(len(word))}
     visited = set(cuts)
     queue = deque(cuts)
@@ -98,21 +106,42 @@ def alexander_value(rank, word, t):
     return abs(value)
 
 
-def components(rank, word):
+def component_labels(rank, word):
     order = list(range(rank))
     for letter in word:
         i = letter - 1
         order[i], order[i + 1] = order[i + 1], order[i]
-    visited = set()
+    labels = [-1] * rank
     count = 0
     for i in range(rank):
-        if i in visited:
+        if labels[i] != -1:
             continue
-        count += 1
-        while i not in visited:
-            visited.add(i)
+        while labels[i] == -1:
+            labels[i] = count
             i = order[i]
+        count += 1
+    return count, labels
+
+
+def components(rank, word):
+    count, _ = component_labels(rank, word)
     return count
+
+
+def all_pairs_link_once(labels, word):
+    count = max(labels) + 1
+    crossings = [[0] * count for _ in range(count)]
+    strands = labels[:]
+    for letter in word:
+        i = letter - 1
+        left, right = strands[i:i + 2]
+        if left != right:
+            a, b = sorted((left, right))
+            crossings[a][b] += 1
+            if crossings[a][b] > 2:
+                return False
+        strands[i], strands[i + 1] = right, left
+    return all(crossings[a][b] == 2 for a in range(count) for b in range(a + 1, count))
 
 
 def link_filter(rank, word):
@@ -182,6 +211,8 @@ def canonical_braids(mu):
         yield ('E', 3, (1, 2, 1) * 3)
     if mu == 8:
         yield ('E', 3, (1, 2) * 5)
+    if mu == 9:
+        yield ('X', 4, full_twist(4))
 
 
 def read_paths():
@@ -216,7 +247,7 @@ def verify_path(path, target_rank, target_class):
 def verify():
     paths = read_paths()
     print('mu | minimal cores | explicit reductions | Coxeter squares')
-    for mu in range(1, 9):
+    for mu in range(1, 10):
         targets = list(canonical_braids(mu))
         by_filter = {link_filter(rank, word): (family, rank, cyclic_class(word))
                      for family, rank, word in targets}
@@ -224,10 +255,12 @@ def verify():
         first_tests = {key[:2] for key in by_filter}
         target_components = {count for count, _ in first_tests}
         minimal = reduced = squares = 0
-        for rank in range(2, mu + 2):
+        for rank in range(min(rank for _, rank, _ in targets), mu + 2):
             for word in scan_cores(mu, rank):
-                count = components(rank, word)
+                count, labels = component_labels(rank, word)
                 if count not in target_components:
+                    continue
+                if mu == 9 and not all_pairs_link_once(labels, word):
                     continue
                 at_two = alexander_value(rank, word, 2)
                 if (count, at_two) not in first_tests:

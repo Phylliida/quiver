@@ -324,3 +324,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:36 M2 VERIFIED (12 std lines; Valid = checkable certificate data only, concl MutationAcyclic B). Commit. Next #formalize: select_stageS + chambers.
 - 2026-12-09 00:51 astraprover FU27: all positive braids of T(2,μ+1) reduce to σ1^{μ+1} (brick lattice = A_μ, line graph of tree); read: correct modulo cited brick rules. Recorded.
 - 2026-12-09 01:18 FU29: D_μ all scans (read: correct), E7/E8 certificates (verifier re-run passes) => Conj 13.2 for all simple singularities [paper+num]. Commit.
+- 2026-12-09 01:28 FU30: X9 arbitrary strands (verifier re-run passes 35/76), classification μ≤9 checked => Conj 13.2 for μ≤9 and all ADE. Commit.

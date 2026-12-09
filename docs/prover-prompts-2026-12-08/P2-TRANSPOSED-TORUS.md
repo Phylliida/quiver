@@ -421,3 +421,21 @@ passes; rows μ = 1..6 unchanged, μ = 7: 6 minimal / 134 reductions (E₇), μ 
 (ADE) singularity, at any strand count, minimal or not** [paper + num, coordinator-read]. Open: non-simple singularities
 (beyond the earlier partial cases: transverse holomorphic, minimal knot scans, all-real-smooth branches, ordinary
 multiple points, ≤ 3 strands).
+
+---
+# Follow-up 30: X₉ at any strand count; all plane-curve singularities with μ ≤ 9 (astraprover; coordinator-checked)
+**X₉ structure without definiteness.** A singleton level splits a positive braid into blocks whose closures form a
+connected sum along one component. In the X₉ link (4 unknotted components, pairwise linking 1) extra components on both
+sides would have linking 0, so one block is a knot; by genus additivity it is the unknot, so its positive braid has
+every level once (χ = n − ℓ = 1). Hence repeated levels form an interval and cores have ≤ μ + 1 = 10 strands
+(ℓ = μ + n − 1 ≥ 2(n − 1)).
+**Certificate.** `verify_small_mu.py` extended (X₉ target Δ₄²; general `full_twist`; necessary filters: 4 components,
+exactly 2 crossings per pair, Alexander at 2, 3; `cyclic_word` now minimizes over rotations starting at the least
+letter — equivalent to the old global minimum). Coordinator re-ran: passes, rows μ = 1..8 unchanged, μ = 9: 35 minimal
+cores (all with a literal Δ₄² cut), 76 explicit reductions (60 at rank 5, 16 at rank 6, none at ranks 7–10).
+**Classification (checked).** μ ≥ (m−1)² for multiplicity m (discriminant order μ + m − 1 ≥ m(m−1)), equality at m = 4
+iff distinct tangents (X₉); m = 3: one irreducible branch (3, p) gives E₆ (p = 4), E₈ (p = 5); double + smooth branch
+gives μ = p + 2ℓ − 2: D₅, D₇, D₉ (ℓ = 2) and E₇ (p = ℓ = 3); three smooth branches give μ = 2(i₁₂+i₁₃+i₂₃) − 2 with
+intersection data (1,1,s): D₄, D₆, D₈; m = 2: A. So μ ≤ 9 ⇒ A, D, E or X₉ (agrees with Arnold's list).
+**Consequence.** FPST Conj 13.2 holds for scans (any strand count) of every simple singularity and of every plane-curve
+singularity with μ ≤ 9 [paper + num, coordinator-read].
