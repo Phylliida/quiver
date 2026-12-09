@@ -311,3 +311,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:02 RESTO DONE: 17 std lines; corank_two_structure, restoringGroup_cyclic_of_rank_two_corank_two. Wiki RESTORING-GROUPS updated (Lean tags, T4 ill-posed). Commit. 4 running -> launch MISC2.
 - 2026-12-09 00:02 MISC2 LAUNCHED = a4833deae52c993ab (C-alone dichotomy + CEP-free assessment). P5 (no involutions) prompt written, posted. Running (5): SKEWAFF, MCM, SURF5, SKEW3, MISC2.
 - 2026-12-09 00:06 MCM DONE: equality case too (lehmer_attained_iff, rho_gt_lehmer ≥ 6/5 otherwise); 15 std lines; IsE10 = Cartan T(1,2,6) (checked def). Commit.
+- 2026-12-09 00:06 SKEWSEL LAUNCHED = ac7ff45b2843e61ee (M2 + M3 SELECT/chambers, staging on ST if-half until SKEW3). Running (5): SKEWAFF, SURF5, SKEW3, MISC2, SKEWSEL.
