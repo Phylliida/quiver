@@ -296,3 +296,6 @@ handles unoriented isotopy.
 (2) |tr| ≤ 2 for all canonical braids Δ^{2q}a^{p−2q}, Δ^p (p ≤ 15); (3) brute force |u|, |v|, |w| ≤ 14: no nondegenerate
 flype word with 2- or 3-component algebraic link data (as above, computed from the word) has |tr| ≤ 2. The
 Birman–Menasco criterion itself is cited, not checked.
+* Addendum (astraprover): the canonical braids in the index-3 proof are computed directly on the germ (roots φ ± x^{p/2}u,
+  h after subtracting φ and dividing by u; ord h = q gives intersection min(2q, p); 2q < p ⇒ Δ^{2q}a^{p−2q}; 2q > p or h = 0
+  ⇒ Δ^p), so no separate equisingularity theorem is needed there. Coordinator: argument checked (elementary).
