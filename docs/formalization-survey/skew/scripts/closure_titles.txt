@@ -1,0 +1,343 @@
+60|1|AccelAffineF|ACCEL-R in the input frame with the fueled affine macro
+393|5|AccelCaps|The caps of ACCEL-R in normalization-free form (writeup Lemma `caps`(a), item 1 of the roa
+484|2|AccelConcrete|ACCEL-R on descent states (writeup §8.7: Lemma `consecutive`, Theorem `accelr`)
+609|0|AccelCost|The cost of the computable ACCEL-R on every input
+35|0|AccelCostF|The cost of the computable ACCEL-R with the fueled affine macro, on every input
+158|0|AccelCount|Counting the macro-steps of ACCEL-R (writeup Theorem `accelr`, the count)
+226|1|AccelEntry|The entry cap at the good run (writeup Lemma `caps`(a), the entry part)
+85|1|AccelGood|ACCEL-R at a good value of the axis parameter
+198|0|AccelImpl|Computable ACCEL-R, stage A: the oracle and the basic queries
+390|4|AccelInput|ACCEL-R in the input frame
+136|0|AccelLoop|Computable ACCEL-R, stage C: the main loop
+490|1|AccelLoopProof|Correctness of the computable ACCEL-R (stage D), part 1: the queries and the charged syste
+83|4|AccelPoly|ACCEL-R in polynomially many macro-steps, unconditionally
+112|0|AccelReduce|Computable ACCEL-R, stage B: REDUCE
+558|5|AccelReduceProof|Correctness of the computable REDUCE (stage B7), part 1: specifications and partial runs
+161|1|AccelRel|Reductions by any legal run of the UG strategy
+345|1|AccelRoots|Positive pairs (writeup §8.7, facts (F2) and the distinctness of heights)
+847|3|AccelRun|ACCEL-R: validity, reductions modulo one or two vectors, termination
+280|0|AccelTransport|FrameChange change for the computable ACCEL-R
+673|5|AccelUG|ACCEL-R with honest reductions (the bridge to Conjecture UG)
+104|0|AdjBounds|Bounds for weighted adjugate sums `Σ W_ij adj(zI - M)_ij`
+95|2|AdjDescent.Slice|Slice coordinates (PROOF.md, proof of the Theorem: `P_φ = Δ⁺_Σ`)
+172|0|AdjEigen|The adjugate at a simple eigenvalue
+39|0|AdjEval|The computed adjugate coefficients evaluate to the adjugate
+316|0|Affine.Algo|Computable building blocks of the affine macro
+301|0|Affine.Classes|Root classes modulo `δ`, shears, and affine data from connectivity (core lemmas (a) and (
+157|0|Affine.Comp|Words on a component and plays of `y`
+425|0|Affine.Complete1|Completeness of random access
+296|0|Affine.Complete2|Completeness of the fueled fast path: helpers
+256|0|Affine.Complete3|Completeness of the fueled fast path: the checks, the bisection, the block
+445|0|Affine.Complete4|Completeness of the fueled fast path: the main theorem `fastB_complete`
+171|0|Affine.Complete5|Completeness: components of `P`
+176|0|Affine.Complete6|Completeness: one component
+199|0|Affine.Complete7|Completeness of the fueled macro
+512|0|Affine.Correct|Soundness of the affine macro
+319|0|Affine.CorrectF|Soundness of the fueled affine macro
+424|0|Affine.Cost|The cost of the affine macro (structural bounds)
+834|0|Affine.CostF|The cost of the fueled affine macro on every input
+157|0|Affine.CostPoly|An explicit polynomial cost bound for the fueled macro
+309|0|Affine.Count|Counting roots by classes modulo `δ`
+298|0|Affine.Exist|The shear data exists on affine components
+282|0|Affine.Family|The auxiliary family `q(t) − ε b` (core lemma (d) for the macro)
+261|0|Affine.Macro|The affine macro (computable)
+271|0|Affine.MacroF|The fueled affine macro (computable)
+266|0|Affine.Play|Legal plays of `y` against a set of nodes, for a general pairing matrix
+266|0|Affine.Roots|Affine components: roots and position functionals
+158|0|Affine.Solve|The verified solver
+520|0|Affine.Sort|Sorting plays and their extended action (core lemmas (c) and (d))
+122|3|Affine.Spec|The affine macro satisfies `AffSpec`
+93|2|Affine.SpecF|The fueled affine macro satisfies `AffSpec` below the height `h_min · 2^X`
+186|0|Affine.Transport|Frame change for the affine macro
+137|0|Affine.TransportF|Frame change for the fueled affine macro
+237|0|Affine.Words|Words as vector maps: reflections and shears
+285|10|AnyClass|Proposition `anyclass`, relative to a seed order
+139|5|Arbor|Arborescences
+517|9|ArrowIneq|The arrow inequality (`docs/combinatorial-M/PROOF.md`, Theorem 1)
+173|2|Axioms.Dyer|Canonical simple systems of reflection subgroups (Deodhar, Dyer)
+37|1|Axioms.FiniteType|Quivers with indefinite Cartan form are wild (formerly an axiom)
+84|2|Axioms.Literature|Axioms: results from the literature
+54|1|AxisFacts|Axis facts (a proved statement passed as a hypothesis)
+17|1|AxisFactsProof|namespace QuiverMutation
+157|5|Basic|Exchange matrices and mutation
+741|2|BipartiteSpec|The bipartite case (A'Campo)
+640|4|Bounds|Decidability with bounds (writeup §6): elementary lemmas
+40|0|Boxes|Boxes of bounded integer matrices
+692|2|CapsClosed|The closed-form cap at the good grid value
+1204|9|CertStage|The certificate stage after the computable ACCEL-R at a seed order
+419|2|Certexists|Lemma `certexists`: certificates exist at sign-passing orders
+97|1|Certificate|Certificates of mutation-acyclicity
+49|2|CheckRoot|The certificate checker with the fast root test
+172|3|Checker|A Boolean certificate checker
+414|0|ClusterAlg|The cluster algebra with principal coefficients
+330|5|ClusterDegree|`g`-vectors at the initial seed
+493|3|Comb.DualSign|Lemma D in sign form (axiom-removal milestone M-A2, Theorem F1)
+126|2|Comb.PerronSign|Signs of the Perron functionals on `d`-vectors (axiom-removal milestone M-A5)
+647|5|Comb.Reroot|Re-rooting by a source round (axiom-removal milestone M-A3, Theorem F2)
+465|21|Comb.RerootA|The roots of a partial source round, model-free (axiom-removal milestone M-A3, part a)
+513|5|Comb.TauShift|Class-level dynamics, the trichotomy, and Lemma `tau-shift` (axiom-removal milestone M-A4)
+467|2|Comb.Weyl|The inversion sets of `Φ⁻¹` and `Φ` (axiom-removal milestone M-A1)
+62|0|ConnMut|Mutation preserves connectedness
+263|9|CoxConj|Conjugacy of Coxeter matrices
+93|0|CoxInv|The inverse Coxeter matrix `c_U⁻¹` (any order)
+124|2|Coxeter|The Coxeter matrix (writeup Lemma `coxeter`)
+129|0|CoxeterPow|Powers of the Coxeter matrix
+75|2|Decide|Mutation-acyclicity is decidable
+196|5|DecideComp|Splitting off a closed vertex set
+68|3|DecideConn|The connected case
+479|2|DecideCost|How many steps the bounded decision procedure takes
+572|6|DecideExp|Mutation-acyclicity by an exponential search (writeup Theorem D, Algorithm 4′ in search 
+49|2|DecideFinal|Mutation-acyclicity is in P
+74|4|DecideP|Mutation-acyclicity is decidable in polynomial time
+216|5|DecideTop|The decision procedure: components, then the connected case
+741|4|DecideWild|The decision procedure on connected wild inputs
+721|4|DecideWildCert|Certificate-level lemmas for the decision procedure on connected wild inputs
+388|0|DecideWildCost|The cost of `decidePW`
+603|0|DecideWildPoly|The closed-form cost of `decidePW`
+393|3|DecideWildRoot|`decidePW` with the fast root test: a polynomial cost
+206|0|Depth|Depth of positive roots (writeup §6.6, Lemma `fold`)
+279|0|Derived|A model of `D^b(mod kQ₀)` (writeup §2.3, facts (H1)–(H4))
+245|4|Descent|The descent (writeup Algorithm 2 `Descent`, Proposition `descent`)
+212|4|DescentSeed|Proposition `descent`: the descent at a seed order
+346|8|DescentT|Transport, genericity and the descent without representation theory
+11|0|Dominance|Strict dominance of the spectral radius
+366|0|DominantLimit|Powers of a matrix with a simple, strictly dominant eigenvalue
+191|1|DualRoots|The dual basis of the `c`-vectors consists of real roots
+147|0|E2E.A_Bits|E2E (A), task 2: coordinate caps for vectors in a chamber cone
+581|0|E2E.A_Cache|E2E (A5): the cached root approximation, part 1 — the oracle and its exactness
+379|0|E2E.A_CacheCost|E2E (A5): the cached root approximation, part 1 — the charges
+309|9|E2E.A_CacheRun|E2E (A5): `decidePolyN4`, the row-free procedure with the cached root
+551|0|E2E.A_CacheRunCost|E2E (A5): the cost of `decidePolyN4`
+388|0|E2E.A_ClosedCost|E2E (A6): the charges of the cheap cached oracle
+661|0|E2E.A_ClosedOracle|E2E (A6): the cheap cached oracle — one evaluation per run, `O(n)` products per query
+243|5|E2E.A_ClosedRun|E2E (A6): `decidePolyN5`, the row-free procedure with the cheap cached oracle
+97|2|E2E.A_Comp|E2E (A7): the component recursion, generically
+241|2|E2E.A_Decide|E2E (A): the computable wild runner and `decidePolyN`
+374|0|E2E.A_DecideCost|E2E (A): the cost of `decidePolyN`, structured
+836|0|E2E.A_DecidePoly|E2E (A): the cost of `decidePolyN` as a single power
+164|6|E2E.A_DecideYes|E2E (A): completeness of `decidePolyN`'s wild branch
+227|4|E2E.A_Div|E2E (A): the Euclidean quotients along the input-frame runs (`GDivOK`)
+502|0|E2E.A_Ext|E2E (A), task 1: the affine macro with a height floor (phantom node)
+584|0|E2E.A_Fold|E2E (A), task 1: an affine block of the batched strategy as one jump
+729|0|E2E.A_Jump|E2E (A): the deterministic macro-step function of the batched strategy
+552|0|E2E.A_N6Bits|E2E (A10): the bit sizes of `decidePolyN6`
+148|0|E2E.A_N6Cost|E2E (A10): the structured cost of `decidePolyN6`
+417|3|E2E.A_N6Final|E2E (A10): `decidePolyN6` costs `K · Z²⁸`
+330|0|E2E.A_N6Frame|E2E (A10): the facts along the runs at the budget of Theorem X′
+372|0|E2E.A_N6Oracle|E2E (A10): the cheap cached oracle of the balanced grid
+116|0|E2E.A_N6Param|E2E (A10): the parameters of `decidePolyN6`
+182|0|E2E.A_N6Poly|E2E (A10): the query polynomials of the balanced grid
+302|1|E2E.A_N6Rows|E2E (A10): the maximizing rows
+354|9|E2E.A_N6Run|E2E (A10): `decidePolyN6`, the procedure and its correctness
+268|0|E2E.A_Prims|E2E (A), task 3: costed primitives of one macro-step
+309|0|E2E.A_RowsCost|E2E (A4): the cost of `decidePolyN3`
+403|7|E2E.A_RowsDecide|E2E (A4): `decidePolyN3`, the two-test procedure with the rows computed once
+349|1|E2E.A_RowsFrame|E2E (A4): the frame of the n⁵ descent at GIVEN adjugate rows
+651|0|E2E.A_Sharp|E2E (A): sharp cost bounds for one macro-step and one descent run
+574|0|E2E.A_SharpC|E2E (A): sharp constants for the macro-step and the descent run
+424|0|E2E.A_Step|E2E (A), the computable step, part 1: combinatorial tests of the view
+384|0|E2E.A_StepCost|E2E (A), the computable step, part 3: the cost of one macro-step
+837|0|E2E.A_StepJ|E2E (A), the computable step, part 2: `jumpC` computes `jumpN`
+362|8|E2E.A_TwoCert|E2E (A2): the two-test certificate
+320|0|E2E.A_TwoCost|E2E (A2): the cost of `decidePolyN2`
+400|8|E2E.A_TwoDecide|E2E (A2): `decidePolyN2`, the decision procedure with the two-test certificate
+402|0|E2E.A_TwoRR|E2E (A2): the roots generated by a descent state
+382|0|E2E.A_TwoRun|E2E (A2): the checked runner
+705|6|E2E.A_Wild|E2E (A): validity along the input-frame runs on YES inputs
+395|1|E2E.A_XAlg|E2E (A9): Theorem X′, the algebra of the balanced rows
+45|0|E2E.A_XBase|E2E (A9): the definitions of Theorem X′
+25|0|E2E.A_XDefs|The balanced grid functional (shared definition for Theorem X′ and `decidePolyN6`)
+411|1|E2E.A_XFrame|E2E (A9): Theorem X′ (`caps_X`, `wild_frame_X`)
+209|1|E2E.A_XHeight|E2E (A9): Theorem X′, the heights of the chamber (part 1)
+157|1|E2E.A_XHeight2|E2E (A9): Theorem X′, the heights of the chamber (part 2)
+222|1|E2E.A_XHeight3|E2E (A9): Theorem X′, the heights of the chamber (part 3)
+39|2|E2E.A_XN6|E2E (A9): Theorem X′ discharges the hypothesis of `decidePolyN6`
+361|1|E2E.A_XTree|E2E (A9): Theorem X′, the lower bound for `D` (a directed matrix-tree inequality)
+336|8|E2E.Decide|E2E-LINN, part 4: mutation-acyclicity decided with the n⁵ descent (step level)
+309|0|E2E.Strategy|E2E-LINN, part 1: the batched strategy over an arbitrary form, on raw tuples
+243|0|E2E.Transport|E2E-LINN, part 2: transport of the generic strategy along a frame change
+455|1|E2E.Wild|E2E-LINN, part 3: the n⁵ descent on connected wild inputs, in the input frame
+242|0|ExactCost|The cost of the exact oracle on small vectors
+483|0|ExactOracle|The concrete exact oracle, part 1: bracketing `t = ρ^{1/q}`
+182|0|ExactRoot|Isolating the dominant root without Sturm sequences (prover round 13, R13.1)
+95|0|ExactSearch|Exact searches: bisection for `t` and the Euclidean floor (prover round 13, R13.1)
+247|0|ExactSign|The exact sign oracle (prover round 13, R13.1)
+430|21|FlipMoves|Changes of orientation
+181|5|Frames.Defs|Decidability via frames modulo Coxeter shift (v4): definitions, soundness, completeness
+792|1|Frames.Effective|Effective versions of (F) and (W)
+285|1|Frames.Finite|Frames are finite modulo the Coxeter shift (**(F)**)
+235|13|Frames.TwoTest|The two-test criterion at one order
+167|1|Frames.Window|The window (**(W)**): the orbit test is finitely many checks
+39|0|FuKeller|`g`-vectors and the dual basis of the `c`-vectors
+320|5|Functional|Functionals, positive systems and the Tits cone (writeup §2.4, Lemma `tits`)
+139|3|GMat|`G`-matrices and tropical duality (Nakanishi–Zelevinsky)
+440|10|GenPSet|Positive systems of slice chambers without representation theory
+1114|33|GenSection|Sections and their frames without representation theory
+147|2|Genericity|Lemma `transport`(c): some `s ∈ S` is generic
+331|8|Glue|Block-diagonal gluing
+48|1|Grid|A good grid value
+310|4|GripExists|Existence of grips (Ringel, Proposition 1)
+380|2|Gset|Lemma `gset`: which exponents certify
+208|2|Gstar|Lemma `gstar`: heights of simple roots on the axis are bounded below
+338|3|IgusaSchiffler|Igusa–Schiffler for a nondegenerate form, and a nondegenerate enlargement
+486|7|Intermediate|Corollary `intermediate`: chambers between coinciding walls (writeup §5.4)
+268|0|KBound|The scale bound `K_ab = |ℓ⁺(e_a) ℓ⁻(e_b)| / |ℓ⁺·y⁺| ≤ Kc n β` in the ord
+677|0|Kac|Real roots are positive or negative (Kac; Humphreys, *Reflection groups and Coxeter groups
+350|1|LeftEnd|Changing the root at a source (the left-end formula)
+248|0|Lin28.Causal|Lin28 §6: the causal-chain lemma (abstract form)
+640|0|Lin28.Count|Lin28 §7–§9: the counting layer (abstract form)
+1437|1|Lin28.Final|Lin28 §5–§10: the pattern potential along a run, and the final count
+411|0|Lin28.Local|Log 28, local layer: the pattern potential, its contraction at resets, amplitude propagati
+244|1|Lin28.LocalDihedral|Log 28, local layer: the dihedral inputs (I1) dominance and (I3) the imaginary direction
+205|0|Lin28.LocalHeights|Log 28, local layer: elementary height bounds and the costs of exceptional operations
+328|6|Lin28.LocalPE|Log 28, local layer: input (I2), the PE bound in imaginary-cone form
+147|1|Lin28.LocalWired|Log 28, local layer with the inputs (I1)–(I3) discharged
+1233|1|Lin28.Strategy|Lin28 §1: the bin-ordered witnessed descent strategy
+144|0|LinAlg.Adjugate|The adjugate of the characteristic matrix
+162|0|LinAlg.Berkowitz|Samuelson's formula and the Berkowitz algorithm
+155|0|LinAlg.Bounds|Size bounds for the coefficients of `χ_A` and of `adj (X·I − A)`
+622|0|LinAlg.CharpolyCost|Characteristic polynomial, adjugate of `X·I − A` and determinant, with bit costs
+302|0|LinAlg.Cost|Bit-cost primitives for integer linear algebra
+366|0|LinN.Batched|Theorem N, §1.1 and Lemma 1.1: batched witnessed folding, validity and fairness
+216|1|LinN.Budget|Theorem N, Lemmas 4.1–4.3: the discounted future-amplitude budget
+344|0|LinN.BudgetWire|Theorem N, n⁵ part §6: the discounted budget along a group, and the count of one positi
+264|0|LinN.CausalN|Theorem N, Lemma 3.1: the height-loss-paid causal chain `log₂(H/h_i(t₀)) ≤ 1 + 2(L(t
+143|0|LinN.CausalWire|Theorem N, assembly step D: the causal chain along runs of the batched strategy
+462|0|LinN.Certificate|Theorem N, Lemma 6.2 / Lemma 5.2 (n⁵ version): fairness-based certificate propagation
+164|0|LinN.Count|Theorem N, counting arithmetic (reduce-n-power §5, §7–§9; n⁵ part §4–§8)
+237|0|LinN.EpochN|Theorem N, assembly step C: epochs and phases
+80|1|LinN.EveryRun|Theorem N for every run
+124|1|LinN.FinalN|Theorem N, n⁵ form: `linN_main`
+118|0|LinN.Geometric|Theorem N, Lemma 7.1 (n⁶) / §6 (n⁵): geometric counting of good resets charged to one
+1069|0|LinN.GroupsN|Theorem N, n⁵ part §3–§5: grouping completed resets by reference time (abstract)
+273|0|LinN.PSDComp|Theorem N, Lemma 2.2 (tools): definite and semidefinite subsets, components, stutter plays
+470|0|LinN.PhaseCost|Theorem N, Lemma 2.2: a phase of batched witnessed folding costs at most `4n² + 3n ≤ 6n
+512|0|LinN.ProjectN|Theorem N, assembly step B: projecting a fold window to batched witnessed folding
+175|0|LinN.RootBasic|Theorem N, Lemma 2.1 (part 1): support-restricted roots, the mod-2 bound, splitting
+225|0|LinN.RootConfig|Theorem N, Lemma 2.1 (part 2): forbidden configurations in a positive definite GCM
+354|0|LinN.RootCount|Theorem N, Lemma 2.1: `|Φ⁺| ≤ 4r²` and plays of length `≤ 4r²` on positive defini
+343|0|LinN.RootStruct|Theorem N, Lemma 2.1 (part 3): connected positive definite sets of size `≥ 9` are of typ
+943|0|LinN.StrategyN|Theorem N, assembly step A: the batched witnessed descent strategy on Accel states
+131|0|LinN.TotalEG|Theorem N, n⁵ form: the total reset count (abstract assembly, `TotalEG`)
+599|0|LinN.WireBudEG|Theorem N, n⁵ form: the discounted witness budgets along a run
+286|0|LinN.WireCoreEG|Theorem N, n⁵ form: the group data of a run of the batched strategy
+167|0|LinN.WireSegEG|Theorem N, n⁵ form: the firing data of a run (the `SegHyp` inputs)
+90|0|Liouville|Lemma `liouville` (writeup §6.5)
+95|0|LiouvilleEigen|Liouville bounds for eigenvalues of integer matrices
+90|0|LiouvillePoly|Liouville bounds for polynomial values `f(ρ)` at an eigenvalue `ρ` of an integer matrix
+97|0|ListPoly|Computable polynomials as coefficient lists
+400|0|Lorentz|Proposition `lorentz`: termination of the descent in the Lorentzian case (writeup §8.1)
+142|3|MakeSource|Making a vertex the unique source (Ringel, Lemma 1)
+45|0|MatArr|Materialized matrices for compiled code
+164|0|Moves|Descent moves
+116|4|NZ|Exchange matrices from `c`-vectors
+343|11|NegPattern|The pattern of `-B⁰`
+615|3|NoStuck|Lemma `nostuck` (writeup §5.5)
+175|3|NuBound|Lemma `lower`(d): a lower bound for `ν(Q, v)`
+109|2|NuTransport|`ν` is invariant under slice transport
+141|0|OracleData|The inputs of the exact oracle, from the seed data
+211|13|Perron|Lemma `perron` (b), (c), (e) and the function `u` on the transjective component
+261|6|PerronFlip|Perron vectors under flips (writeup `sec:select`: Lemmas `zflip` and `perronrule`)
+377|0|PerronFrobenius|Perron–Frobenius for primitive matrices
+156|7|PerronLimit|Lemma `perron`(d): the dominant term of `Φ^k`
+251|5|PrefixFrame|Frames at the roots of a partial source round
+132|4|ProjRoots|Classes of projectives are real roots
+311|13|ProperOrders|Proper cyclic orders (writeup §7: Theorem P, Corollary `Lambda`, Proposition `anyclass`)
+171|1|PsiBound|Normalization-free Perron quantities `Ψ(W)`
+276|2|PsiLink|The functional of the algorithm is a positive multiple of `φ_u ∘ L`
+150|2|Q1Axis|The standard chamber of a slice quiver is an axis chamber (writeup, proof of Theorem B′)
+219|1|Rays|Lemma `rays` (writeup §6.6)
+59|1|ReflClass|Corollary `class`: the acyclic class returned by the algorithm
+87|1|Reflections|Reflections of a symmetric form with `2` on the diagonal
+1466|5|RingelCone|Ringel's cone for the Coxeter transformation
+175|6|RingelSpec|The spectral radius of a quiver with a grip
+488|8|RootTest|A polynomial-time real-root test
+321|2|RootTest.Frame|The root test in the frame of the fueled affine macro
+636|11|RootTest.Math|The mathematics of the fast real-root test
+175|0|RootTestPoly|The closed form of the root test's cost
+73|0|Roots|Companions, reflections and real roots
+282|5|ST.Braid|Braid lifting and the "if" direction of [ST, §8] (milestone M9)
+824|1|ST.CanMutate|Noncrossing mutation: [ST, L 4.18] (`CanMutate`) and the class rule (milestone M6)
+256|2|ST.Chain|The chain lemma and "no local minimum" (descent.md §3.3)
+546|11|ST.Descent|The descent lemma and connectivity (milestone M12b)
+1017|0|ST.Ext1|Extensions, Happel–Ringel, Riedtmann–Schofield, [ST, L 4.1], Hom-Ext acyclicity
+851|4|ST.Hurwitz|Hurwitz transitivity (milestone M8; Igusa–Schiffler, *Exceptional sequences and clusters
+567|0|ST.HurwitzBasic|The Hurwitz action on families of vectors (milestone M8, part 1)
+294|1|ST.HurwitzWords|Words in the simple reflections and presentations of root sequences (milestone M8, part 2)
+695|0|ST.LES|Long exact sequences and triangles
+36|1|ST.Main|Speyer–Thomas, Theorem 1.4, proved
+1147|8|ST.Mutation|Mutation of exceptional pairs in shifted form (milestone M4)
+633|22|ST.Noncrossing|Exceptional sequences, noncrossing families, the conditions of [ST, Thm 1.4] (milestone M5
+191|8|ST.OnlyIf|The "only if" half of [ST, Thm 1.4] (milestone M7)
+343|3|ST.Prelim|Preliminaries for the Speyer–Thomas formalization
+348|14|ST.Reach|Reachability calculus (milestone M10)
+835|3|ST.Rep|Representations of an acyclic quiver, `Hom`, `Ext¹` and the Euler form
+178|0|ST.SignedSimple|The matrix lemma behind "no Hom-pairs means signed-simple" (descent.md §3.5, Lemma 6)
+203|0|ST.SubRep|Kernels, cokernels and images of morphisms of representations
+403|9|SeedOrder|Seed orders (writeup Proposition `seedorder`)
+58|1|SeedRun|The computable ACCEL-R at a seed order: end to end
+47|0|Seeds|Seeds and `c`-vectors
+1388|0|SelectCost|The costed SELECT stage
+363|13|SelectExists|Theorem `select`: some class passes (writeup `sec:select`, existence part)
+825|10|SelectLambda|A computable element of `Λ(B)` (Proposition `windingorder`, all steps)
+625|11|SelectPass|Theorem `select`: a passing class has a one-signed Perron vector (writeup `sec:select`)
+230|2|SelectSigns|Exact Perron signs at an order, and the Perron-rule linear extension
+232|5|SelectStage|The SELECT stage: a computable candidate order that is a seed order passing the `λ₊` te
+1034|9|SevenCycles|Seed orders lie in `Λ` (formerly the axiom `neville_fn`)
+130|3|SignStable|Proposition `signstable` (writeup §5.7)
+292|0|Sizes|Lemma `sizes` (a) and Lemma `lower` (a) (writeup §6.5)
+279|1|Slices|Sections, the Coxeter axis and slice chambers (writeup §§5.2, 5.4)
+374|15|SlopeRef|Slope references exist
+181|3|SmallFinite|Small seeds in the finite-type and affine case
+282|10|SmallSeed|Small seeds (formerly the axiom `smallSeed`)
+533|4|SmallWild|Small certificates in the wild case
+203|6|Spectral|Spectral data and the Perron functionals (writeup §2.3)
+102|1|SpectralAdj|Normalization-free spectral quantities as adjugate values
+131|8|SpectralExists|The spectral data exist (formerly the axiom `spectralData_nonempty`)
+658|3|StdChamber|The standard chamber is wide
+90|2|Swap|Lemma `swap`: exchanging adjacent unjoined labels of a seed order
+43|2|TauShift|Lemma `tau-shift` (formerly a claim axiom, now a theorem)
+452|5|TheoremA|Theorem A (soundness), algorithmic form
+282|1|TheoremB|Theorem B (completeness of Algorithm 1), assuming Lemma `tau-shift`
+128|0|TheoremBp|Theorem B′: completeness of the axis walk (writeup Theorem `walk`)
+507|4|TheoremM|Theorem M (writeup §5.3: Lemma `kronecker`, Theorem `M`)
+117|1|Trace|The trace bound (writeup Lemma `trace`)
+376|8|Transjective|The transjective component (writeup §5.3: Lemmas `levels`, `homclosure`)
+204|5|Transport|Lemma `transport` (writeup §5.2)
+502|0|UGCharge|The charging argument of Conjecture UG (round 9)
+415|0|UGFinitePlay|Positive definite plays are short (round 10, classification-free)
+1481|0|UGPattern|The pattern lemma (last hypothesis of `ug_strategy`)
+334|0|UGRel|Conjecture UG for every legal run of the strategy (relational form)
+600|0|UGStrategy|The phase strategy of the UG proof
+151|0|UGTest|A computable PSD test for symmetric GCMs (stage B1 of the computable ACCEL-R)
+108|2|UnitAdmissible|The c-vector companion is admissible (Seven's companion facts, in our setting)
+236|3|UnitAlgoAnc|Strict ancestors inside a vertex set
+281|7|UnitAlgoComplete|Completeness of the one-vertex extension algorithm
+247|0|UnitAlgoCost|The cost of the one-vertex extension algorithm on every input
+182|0|UnitAlgoDefs|The one-vertex extension algorithm (computable, with a step counter)
+237|3|UnitAlgoGame|The source game never fails under its invariants
+182|4|UnitAlgoRun|Runs of the source game
+205|2|UnitAlgoSound|Soundness of the one-vertex extension algorithm
+148|3|UnitBase|The isotropic invariant holds somewhere at every seed
+219|2|UnitBlock|The blocking lemma of the one-vertex extension algorithm
+235|4|UnitBlockCycle|A blocked source game closes a non-oriented chordless cycle
+121|1|UnitCompSys|The companion system of an input of finite or affine type
+156|4|UnitGlue|Glue for the correctness proof of the one-vertex extension algorithm
+74|2|UnitPSD|The guard of the one-vertex extension algorithm
+151|5|UnitPivot|The pivot companion
+277|6|UnitPivotGame|The pivot companion survives the second source game
+151|1|UnitRad|The isotropic invariant of the one-vertex extension algorithm
+185|3|UnitRestrict|Restriction to a vertex set
+56|2|UnitSource|The source game of the one-vertex extension algorithm is a numbers game
+117|3|UnitSourceGame|The source game is short
+286|3|UnitUnique|Admissible companions are unique up to simultaneous sign changes
+1067|0|UserImpl.Model|A faithful model of `user-impl/is_mutation_acyclic.sage`
+193|6|UserImpl.Yes|(Y): a `True` answer of `is_mutation_acyclic.sage` is correct
+651|4|Walk|The axis walk (writeup Algorithm `walk`, §5.8)
+569|6|WalkT|The axis walk without representation theory
+161|1|Weyl|The Weyl group and reflections in real roots
+738|15|Wiggle|Winding numbers and wiggle classes ([FN, Thm 2.14])
+220|3|WildDeg|Wild quivers have a vertex of degree at least three
+389|2|WildPSD|Indefinite Cartan form implies wild
+371|7|WildSmall|Small certificates in the wild case, without representation theory
+144|2|WindingOrder|One element of `Λ(B)` from difference constraints (writeup Proposition `windingorder`)

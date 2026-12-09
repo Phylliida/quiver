@@ -264,3 +264,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 20:36 SURF2 committed d1f81ab5. SURF3 LAUNCHED = a44d2e1c1986e16c0 (FeST/). Running: POS2, FPDEC2, TRANSLISS, SMALL2, SURF3.
 - 2026-12-08 20:41 astraprover cusp+line counterexample (literal cut) checked; ref scan ≡ Δ4²·21 checked. FPDEC2 step (2) done: hasOrd_grid (order formula in Lean). Snapshot commit.
 - 2026-12-08 20:41 TRANSLISS DONE: torus_posIso(_perm), liss_transpose_qequiv, qhSym_qequiv, fig64/fig84 figure scans. Reviewing.
+- 2026-12-08 20:42 TRANSLISS committed 12a295dc. SKEW LAUNCHED = adedb94cffc8be67e (blueprint first). Running: POS2, FPDEC2, SMALL2, SURF3, SKEW.
+- 2026-12-08 21:03 SKEW blueprint: re-prove 272 chain with symmetrizer, ~55-65k lines M0-M5; largest block ST for species 11-14k; new-math items: weighted pattern lemma, classification-free norm-2 arguments, twisted-affine real-root test (root-string period). Folding route rejected (Demonet persistence). Decision: SKEW continues M0 then M1 itself (5-agent cap); split M1/M3/M4 across agents when slots free.
