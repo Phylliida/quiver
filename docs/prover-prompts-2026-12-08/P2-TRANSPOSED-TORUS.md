@@ -385,3 +385,13 @@ spanning tree; distinct roots pair nontrivially iff they share one endpoint), th
 ((ba) b (ba)⁻¹ = a), and D σ_{n−2} D⁻¹ = σ_{n−1}: correct. Cited, not re-checked: brick Seifert-form rules (Baader
 arXiv 1211.4824 §2), fibre uniqueness/isotopy invariance of the Seifert form. Consistent with the μ ≤ 6 certificate.
 **Consequence for 13.2:** the A_μ case is settled for all scans (any strand count, minimal or not) [paper, read].
+
+---
+# Follow-up 28: ordinary multiple points, minimal scans (astraprover; coordinator-read)
+For an ordinary r-fold point (any real form, conjugate non-real branches allowed) the link is T(r, r): r components,
+pairwise linking 1, braid index r. A minimal positive representative has r strands and r components, hence is pure;
+positivity makes each pair of strands cross exactly 2·lk = 2 times. Casson's crossing criterion (stated in Elrifai–Morton,
+*Algorithms for positive braids*, §5; proved as Gutierrez–Nitecki Example 5.5) gives the braid Δ_r². By Garside
+(positive monoid embeds in B_r) equal positive words are related by positive Artin moves, so all minimal scans are
+positive-isotopic. Coordinator: reasoning checked (purity, crossing count = length r(r−1) = |Δ²|, Garside step); Casson's
+criterion cited, not re-checked. Settles 13.2 for minimal scans of ordinary multiple points [paper, read].
