@@ -25,6 +25,13 @@ open QuiverMutation Matrix Frame FrameG
 
 variable {m : ℕ} {v : Fin m → V4 → ℤ} {D : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
 
+/-- The two-row frame proof uses just the norms and the spanning condition. -/
+structure FrameCore (m : ℕ) (v : Fin m → V4 → ℤ) : Prop where
+  norm : ∀ i, bil (v i) (v i) = 2
+  span : ∀ z, (∀ i, bil z (v i) = 0) → z = 0
+
+theorem FrameHyp.core (hv : FrameHyp m v) : FrameCore m v := ⟨hv.norm, hv.span⟩
+
 /-- `Z` represents (twice) the antisymmetric part of the row `x`. -/
 def RepA (v : Fin m → V4 → ℤ) (x : Fin m × Bool → ℤ) (Z : V4 → ℤ) : Prop :=
   ∀ i, x (i, false) - x (i, true) = bil Z (v i)
@@ -45,7 +52,7 @@ lemma repA_rowRefl (hD : DHyp v D) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ} 
   linear_combination h1 - x s * hd
 
 /-- **The increment identity**: one row reflection changes `bil Z Z` by `2 x_{(j,0)} x_{(j,1)}`. -/
-lemma bil_rowRefl (hv : FrameHyp m v) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ} (h : RepA v x Z)
+lemma bil_rowRefl_core (hv : FrameCore m v) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ} (h : RepA v x Z)
     (s : Fin m × Bool) :
     bil (zStep v x Z s) (zStep v x Z s) = bil Z Z + 2 * x (s.1, false) * x (s.1, true) := by
   obtain ⟨j, e⟩ := s
@@ -101,7 +108,7 @@ lemma repA_zStack (hD : DHyp v D) :
     exact repA_rowAct hD (sylLetters q) _ _ (repA_zStack hD st)
 
 /-- The representing vector is unique (the normals span). -/
-lemma repA_unique (hv : FrameHyp m v) {x : Fin m × Bool → ℤ} {Z Z' : V4 → ℤ} (h : RepA v x Z)
+lemma repA_unique_core (hv : FrameCore m v) {x : Fin m × Bool → ℤ} {Z Z' : V4 → ℤ} (h : RepA v x Z)
     (h' : RepA v x Z') : Z = Z' := by
   have : Z - Z' = 0 := hv.span _ fun i => by
     have a := h i; have b := h' i
@@ -111,7 +118,7 @@ lemma repA_unique (hv : FrameHyp m v) {x : Fin m × Bool → ℤ} {Z Z' : V4 →
 
 /-- One syllable applied to a row whose block-`i` coordinates are positive: `bil Z Z` grows by a positive amount for a
 single syllable and is unchanged for a full one. -/
-lemma bil_syllable (hv : FrameHyp m v) (hD : DHyp v D) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ}
+lemma bil_syllable_core (hv : FrameCore m v) (hD : DHyp v D) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ}
     (h : RepA v x Z) (i : Fin m) (p : Bool × Bool) (hp : p ≠ (false, false))
     (hpos : ∀ b, 0 < x (i, b)) :
     bil Z Z ≤ bil (zAct v D (sylLetters (i, p)) x Z) (zAct v D (sylLetters (i, p)) x Z) ∧
@@ -123,19 +130,19 @@ lemma bil_syllable (hv : FrameHyp m v) (hD : DHyp v D) {x : Fin m × Bool → �
   rcases p with ⟨_ | _, _ | _⟩
   · exact absurd rfl hp
   · -- `(false, true)`: the letter `(i, true)`
-    have e := bil_rowRefl hv h (i, true)
+    have e := bil_rowRefl_core hv h (i, true)
     simp only [sylLetters, if_false, if_true, List.nil_append, zAct, Bool.false_eq_true] at e ⊢
     refine ⟨by rw [e]; linarith, fun h' => ?_⟩
     rw [e] at h'; linarith
   · -- `(true, false)`: the letter `(i, false)`
-    have e := bil_rowRefl hv h (i, false)
+    have e := bil_rowRefl_core hv h (i, false)
     simp only [sylLetters, if_false, if_true, List.append_nil, zAct, Bool.false_eq_true] at e ⊢
     refine ⟨by rw [e]; linarith, fun h' => ?_⟩
     rw [e] at h'; linarith
   · -- `(true, true)`: both letters; the second step cancels the first
-    have e1 := bil_rowRefl hv h (i, false)
+    have e1 := bil_rowRefl_core hv h (i, false)
     have h1' := repA_rowRefl hD h (i, false)
-    have e2 := bil_rowRefl hv h1' (i, true)
+    have e2 := bil_rowRefl_core hv h1' (i, true)
     have hx1 : rowRefl D (i, false) x (i, false) = -x (i, false) := by
       simp only [rowRefl, hD.self]; ring
     have hx2 : rowRefl D (i, false) x (i, true) = x (i, true) := by
@@ -147,13 +154,13 @@ lemma bil_syllable (hv : FrameHyp m v) (hD : DHyp v D) {x : Fin m × Bool → �
 
 /-- **The `x₀`-isotropy theorem** (stage-3 rigidity): along a reduced syllable stack started at `x₀`, the
 antisymmetric part `f(Z/2)` of the final row has `bil Z Z ≥ 0`, with equality only if every syllable is full. -/
-theorem x0_isotropy (hv : FrameHyp m v) (hD : DHyp v D) :
+theorem x0_isotropy_core (hv : FrameCore m v) (hD : DHyp v D) :
     ∀ st : List (Fin m × Bool × Bool), SylReduced st →
       0 ≤ bil (zStack v D st) (zStack v D st) ∧
         (bil (zStack v D st) (zStack v D st) = 0 → ∀ q ∈ st, q.2 = (true, true))
   | [], _ => ⟨by simp [zStack, bil], fun _ q hq => by simp at hq⟩
   | q :: st, hred => by
-    obtain ⟨ih0, ih1⟩ := x0_isotropy hv hD st hred.tail
+    obtain ⟨ih0, ih1⟩ := x0_isotropy_core hv hD st hred.tail
     -- positivity of the block-`q.1` coordinates before the last syllable
     have hpos : ∀ b, 0 < stackActG D st (x0G D) (q.1, b) := by
       intro b
@@ -163,7 +170,7 @@ theorem x0_isotropy (hv : FrameHyp m v) (hD : DHyp v D) :
         have hne : q.1 ≠ q'.1 := (List.isChain_cons_cons.1 hred.1).1
         exact ((inv_stackG hD (x0_posG hD) st' q' hred.tail).1 (q.1, b) hne).1
     obtain ⟨i, p⟩ := q
-    obtain ⟨hle, heq⟩ := bil_syllable hv hD (repA_zStack hD st) i p (hred.2 _ List.mem_cons_self) hpos
+    obtain ⟨hle, heq⟩ := bil_syllable_core hv hD (repA_zStack hD st) i p (hred.2 _ List.mem_cons_self) hpos
     have e : zStack v D ((i, p) :: st) =
         zAct v D (sylLetters (i, p)) (stackActG D st (x0G D)) (zStack v D st) := rfl
     rw [e]
@@ -176,10 +183,38 @@ theorem x0_isotropy (hv : FrameHyp m v) (hD : DHyp v D) :
     · exact ih1 hz r hr
 
 /-- The same for any representing vector. -/
-theorem x0_isotropy' (hv : FrameHyp m v) (hD : DHyp v D) (st : List (Fin m × Bool × Bool))
+theorem x0_isotropy_rep_core (hv : FrameCore m v) (hD : DHyp v D) (st : List (Fin m × Bool × Bool))
     (hst : SylReduced st) {Z : V4 → ℤ} (hZ : RepA v (stackActG D st (x0G D)) Z) :
     0 ≤ bil Z Z ∧ (bil Z Z = 0 → ∀ q ∈ st, q.2 = (true, true)) := by
-  rw [repA_unique hv hZ (repA_zStack hD st)]
-  exact x0_isotropy hv hD st hst
+  rw [repA_unique_core hv hZ (repA_zStack hD st)]
+  exact x0_isotropy_core hv hD st hst
+
+lemma bil_rowRefl (hv : FrameHyp m v) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ} (h : RepA v x Z)
+    (s : Fin m × Bool) :
+    bil (zStep v x Z s) (zStep v x Z s) = bil Z Z + 2 * x (s.1, false) * x (s.1, true) :=
+  bil_rowRefl_core hv.core h s
+
+lemma repA_unique (hv : FrameHyp m v) {x : Fin m × Bool → ℤ} {Z Z' : V4 → ℤ} (h : RepA v x Z)
+    (h' : RepA v x Z') : Z = Z' :=
+  repA_unique_core hv.core h h'
+
+lemma bil_syllable (hv : FrameHyp m v) (hD : DHyp v D) {x : Fin m × Bool → ℤ} {Z : V4 → ℤ}
+    (h : RepA v x Z) (i : Fin m) (p : Bool × Bool) (hp : p ≠ (false, false))
+    (hpos : ∀ b, 0 < x (i, b)) :
+    bil Z Z ≤ bil (zAct v D (sylLetters (i, p)) x Z) (zAct v D (sylLetters (i, p)) x Z) ∧
+      (bil (zAct v D (sylLetters (i, p)) x Z) (zAct v D (sylLetters (i, p)) x Z) = bil Z Z →
+        p = (true, true)) :=
+  bil_syllable_core hv.core hD h i p hp hpos
+
+theorem x0_isotropy (hv : FrameHyp m v) (hD : DHyp v D) :
+    ∀ st : List (Fin m × Bool × Bool), SylReduced st →
+      0 ≤ bil (zStack v D st) (zStack v D st) ∧
+        (bil (zStack v D st) (zStack v D st) = 0 → ∀ q ∈ st, q.2 = (true, true)) :=
+  x0_isotropy_core hv.core hD
+
+theorem x0_isotropy' (hv : FrameHyp m v) (hD : DHyp v D) (st : List (Fin m × Bool × Bool))
+    (hst : SylReduced st) {Z : V4 → ℤ} (hZ : RepA v (stackActG D st (x0G D)) Z) :
+    0 ≤ bil Z Z ∧ (bil Z Z = 0 → ∀ q ∈ st, q.2 = (true, true)) :=
+  x0_isotropy_rep_core hv.core hD st hst hZ
 
 end Tang

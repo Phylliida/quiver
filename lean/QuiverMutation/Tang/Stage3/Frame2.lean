@@ -59,7 +59,7 @@ lemma fRow_vecMul (hD : DHyp v D) (z : V4 → ℤ) : fRow v z ᵥ* D = fRow v (p
   rw [bil_comm (v t.1) (v i)]
   linear_combination bil z (v i) * hd
 
-lemma phiM_inj (hv : FrameHyp m v) {z : V4 → ℤ} (h : phiM v *ᵥ z = 0) : z = 0 := by
+lemma phiM_inj_core (hv : FrameCore m v) {z : V4 → ℤ} (h : phiM v *ᵥ z = 0) : z = 0 := by
   have h0 : bil z (phiM v *ᵥ z) = 0 := by rw [h]; simp [bil]
   rw [bil_phiM] at h0
   have hsq : ∀ i, bil z (v i) = 0 := by
@@ -69,10 +69,15 @@ lemma phiM_inj (hv : FrameHyp m v) {z : V4 → ℤ} (h : phiM v *ᵥ z = 0) : z 
     exact mul_self_eq_zero.1 this
   exact hv.span z hsq
 
-lemma det_phiM_ne (hv : FrameHyp m v) : (phiM v).det ≠ 0 := by
+lemma det_phiM_ne_core (hv : FrameCore m v) : (phiM v).det ≠ 0 := by
   intro h0
   obtain ⟨z, hz, hz0⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
-  exact hz (phiM_inj hv hz0)
+  exact hz (phiM_inj_core hv hz0)
+
+lemma phiM_inj (hv : FrameHyp m v) {z : V4 → ℤ} (h : phiM v *ᵥ z = 0) : z = 0 :=
+  phiM_inj_core hv.core h
+
+lemma det_phiM_ne (hv : FrameHyp m v) : (phiM v).det ≠ 0 := det_phiM_ne_core hv.core
 
 /-- Pairing the final row with an antisymmetric row. -/
 lemma bil_phi_eq_dot (hD : DHyp v D) (ks : List (Fin m × Bool)) {Z : V4 → ℤ}
@@ -92,7 +97,7 @@ lemma bil_phi_eq_dot (hD : DHyp v D) (ks : List (Fin m × Bool)) {Z : V4 → ℤ
 def Xd (c : Fin 2) : V4 → ℤ := Pi.single (c, 0) 1
 
 /-- **The frame equation with two data rows.** -/
-theorem frame2_iff (hv : FrameHyp m v) (hD : DHyp v D) (L L' : Matrix V4 V4 ℤ) (h1 : L * L' = 1)
+theorem frame2_iff_core (hv : FrameCore m v) (hD : DHyp v D) (L L' : Matrix V4 V4 ℤ) (h1 : L * L' = 1)
     (hiso : ∀ x y, bil (L *ᵥ x) (L *ᵥ y) = bil x y) :
     RowOrbit D (fun c : Fin 2 => fRow v (Xd c)) (fun c => fRow v (L *ᵥ Xd c)) ↔
       ∃ l : List (Fin m), ∀ c : Fin 2, (l.map fun i => refl (v i)).prod *ᵥ Xd c = L *ᵥ Xd c := by
@@ -112,7 +117,7 @@ theorem frame2_iff (hv : FrameHyp m v) (hD : DHyp v D) (L L' : Matrix V4 V4 ℤ)
       have e := bil_phi_eq_dot hD ks hZ (adjugate (phiM v) *ᵥ (L *ᵥ Xd c))
       rw [hphi, fRow_smul, rowAct_smul, hrev c, bil_smul_right, smul_dotProduct,
         dot_anti_neg_one (fRow_anti _), smul_zero] at e
-      exact (mul_eq_zero.1 e).resolve_left (det_phiM_ne hv)
+      exact (mul_eq_zero.1 e).resolve_left (det_phiM_ne_core hv)
     -- 3. `bil Z Z = 0`
     have hiso0 : bil Z Z = 0 := by
       set Z' := L' *ᵥ Z with hZ'
@@ -128,7 +133,7 @@ theorem frame2_iff (hv : FrameHyp m v) (hD : DHyp v D) (L L' : Matrix V4 V4 ℤ)
     -- 4. every syllable is full
     have hZs : RepA v (stackActG D (sylStack ks) (x0G D)) Z := by
       rw [← rowAct_eq_stackActG hD]; exact hZ
-    have hfull := (x0_isotropy' hv hD (sylStack ks) (sylReduced_sylStack ks) hZs).2 hiso0
+    have hfull := (x0_isotropy_rep_core hv hD (sylStack ks) (sylReduced_sylStack ks) hZs).2 hiso0
     set l := (sylStack ks).reverse.map Prod.fst with hl
     have hact : ∀ x, rowAct D ks x = rowAct D (l.flatMap pairOf) x := by
       intro x
@@ -136,10 +141,26 @@ theorem frame2_iff (hv : FrameHyp m v) (hD : DHyp v D) (L L' : Matrix V4 V4 ℤ)
         (fun q hq => hfull q (List.mem_reverse.1 hq))]
     -- 5. injectivity of `f`
     refine ⟨l.reverse, fun c => ?_⟩
-    apply fRow_injective hv
+    have hf : Function.Injective (fRow v) := by
+      intro u w huw
+      apply sub_eq_zero.mp
+      apply hv.span
+      intro i
+      have e := congrFun huw (i, false)
+      simp only [fRow, sgn_false, one_mul] at e
+      simp only [bil, Pi.sub_apply] at e ⊢
+      linarith
+    apply hf
     rw [← rowAct_flatMap_pairOf_fRowG hD, ← hact, hks' c]
   · rintro ⟨l, hl⟩
     refine ⟨l.reverse.flatMap pairOf, fun c => ?_⟩
     rw [rowAct_flatMap_pairOf_fRowG hD, List.reverse_reverse, hl]
+
+/-- **The frame equation with two data rows.** -/
+theorem frame2_iff (hv : FrameHyp m v) (hD : DHyp v D) (L L' : Matrix V4 V4 ℤ) (h1 : L * L' = 1)
+    (hiso : ∀ x y, bil (L *ᵥ x) (L *ᵥ y) = bil x y) :
+    RowOrbit D (fun c : Fin 2 => fRow v (Xd c)) (fun c => fRow v (L *ᵥ Xd c)) ↔
+      ∃ l : List (Fin m), ∀ c : Fin 2, (l.map fun i => refl (v i)).prod *ᵥ Xd c = L *ᵥ Xd c :=
+  frame2_iff_core hv.core hD L L' h1 hiso
 
 end Tang

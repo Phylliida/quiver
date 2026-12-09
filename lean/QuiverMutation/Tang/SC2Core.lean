@@ -181,19 +181,22 @@ lemma exists_two_ne (hm3 : 3 ≤ m) (i : Fin m) : ∃ j k : Fin m, j ≠ i ∧ k
 lemma bool_cover {x y : Bool} (h : x ≠ y) (c : Bool) : x = c ∨ y = c := by
   cases x <;> cases y <;> cases c <;> simp_all
 
-/-- **Automorphisms of `B0`**: the identity on pairs, or the global exchange. -/
-theorem aut_B0 (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
+/-- The two magnitudes only need to differ on the pairs incident with a common block. -/
+theorem aut_B0_of_hub (hm3 : 3 ≤ m) (hub : Fin m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
     (hne : ∀ s t : Fin m × Bool, s.1 ≠ t.1 → E s t ≠ 0) (hblk : ∀ i b b', E (i, b) (i, b') = 0)
-    (hfl : ∀ i j, i ≠ j → ∀ b', |E (i, true) (j, b')| ≠ |E (i, false) (j, b')|)
-    (hfr : ∀ i j, i ≠ j → ∀ b, |E (i, b) (j, true)| ≠ |E (i, b) (j, false)|)
+    (hfl : ∀ i j, i ≠ j → (i = hub ∨ j = hub) → ∀ b', |E (i, true) (j, b')| ≠ |E (i, false) (j, b')|)
+    (hfr : ∀ i j, i ≠ j → (i = hub ∨ j = hub) → ∀ b, |E (i, b) (j, true)| ≠ |E (i, b) (j, false)|)
     (sm : Fin m → Fin m → ℤ) (hsml : ∀ i j, i ≠ j → ∀ b b', sm i j ≤ |E (i, b) (j, b')|)
     (hsma : ∀ i j, i ≠ j → ∃ b b', |E (i, b) (j, b')| = sm i j)
     (hsmi : ∀ i j k l, sm i j = sm k l → (i = k ∧ j = l) ∨ (i = l ∧ j = k))
     {σ : Equiv.Perm (Kp (Fin m × Bool))} (hσ : ∀ a b, B0 E (σ a) (σ b) = B0 E a b) :
     (∀ a, (σ a).1 = a.1) ∨ (∀ a, (σ a).1 = (a.1.1, !a.1.2)) := by
-  have hm2 : 2 ≤ m := by omega
-  have exne : ∀ i : Fin m, ∃ j, j ≠ i := fun i => by
-    obtain ⟨j, _, hj, _, _⟩ := exists_two_ne hm3 i; exact ⟨j, hj⟩
+  have exne : ∀ i : Fin m, ∃ j, j ≠ i ∧ (i = hub ∨ j = hub) := by
+    intro i
+    by_cases hi : i = hub
+    · obtain ⟨j, _, hj, _, _⟩ := exists_two_ne hm3 i
+      exact ⟨j, hj, Or.inl hi⟩
+    · exact ⟨hub, Ne.symm hi, Or.inr rfl⟩
   have hzero : ∀ s t : Fin m × Bool, E s t = 0 → s.1 = t.1 := by
     intro s t h; by_contra hc; exact hne s t hc h
   -- step A: rows of images of mates are opposite
@@ -225,18 +228,18 @@ theorem aut_B0 (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
       rw [hz, abs_zero] at this
       exact abs_eq_zero.1 this
     have hblk1 := hzero _ _ h0
-    obtain ⟨j, hj⟩ := exne t₀.1
+    obtain ⟨j, hj, hjHub⟩ := exne t₀.1
     have h1 := habsrow s (j, false)
     rw [← ht₁, ← ht₀] at h1
     obtain ⟨i₁, c₁⟩ := t₁
     obtain ⟨i₀, c₀⟩ := t₀
-    simp only at hblk1 hj hc h1
+    simp only at hblk1 hj hjHub hc h1
     subst hblk1
     have hc' : c₁ ≠ c₀ := fun e => hc (by rw [e])
     cases c₁ <;> cases c₀
     · exact hc' rfl
-    · exact hfl i₁ j (Ne.symm hj) false h1.symm
-    · exact hfl i₁ j (Ne.symm hj) false h1
+    · exact hfl i₁ j (Ne.symm hj) hjHub false h1.symm
+    · exact hfl i₁ j (Ne.symm hj) hjHub false h1
     · exact hc' rfl
   -- step C: the induced permutation of `K`
   set τ : Fin m × Bool → Fin m × Bool := fun s => (σ (s, false)).1 with hτdef
@@ -328,25 +331,26 @@ theorem aut_B0 (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
       simpa using hτinj this
     refine Prod.ext (by rw [hβb, hβid]) ?_
     exact (by decide : ∀ x y : Bool, x ≠ y → y = !x) _ _ hne2
-  have hεc : ∀ i j, ε i = ε j := by
-    intro i j
-    by_cases hij : i = j
-    · rw [hij]
-    · have h := hτE (i, false) (j, false)
+  have hεhub : ∀ i, ε i = ε hub := by
+    intro i
+    by_cases hi : i = hub
+    · rw [hi]
+    · have h := hτE (i, false) (hub, false)
       rw [hτf, hτf] at h
       by_contra hc
-      cases hi : ε i <;> cases hj : ε j
-      · exact hc (by rw [hi, hj])
-      · rw [hi, hj] at h; exact hfr i j hij false h
-      · rw [hi, hj] at h; exact hfl i j hij false h
-      · exact hc (by rw [hi, hj])
-  obtain ⟨i₀⟩ : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
-  have hτall : ∀ i b, τ (i, b) = (i, if ε i₀ then !b else b) := by
+      cases hleft : ε i <;> cases hright : ε hub
+      · exact hc (by rw [hleft, hright])
+      · rw [hleft, hright] at h
+        exact hfr i hub hi (Or.inr rfl) false h
+      · rw [hleft, hright] at h
+        exact hfl i hub hi (Or.inr rfl) false h
+      · exact hc (by rw [hleft, hright])
+  have hτall : ∀ i b, τ (i, b) = (i, if ε hub then !b else b) := by
     intro i b
     cases b
-    · rw [hτf, hεc i i₀]; cases ε i₀ <;> rfl
-    · rw [hτt, hεc i i₀]; cases ε i₀ <;> rfl
-  cases hε : ε i₀
+    · rw [hτf, hεhub i]; cases ε hub <;> rfl
+    · rw [hτt, hεhub i]; cases ε hub <;> rfl
+  cases hε : ε hub
   · left
     intro a
     rw [hτe a.1 a.2, hτall, hε]
@@ -355,6 +359,19 @@ theorem aut_B0 (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
     intro a
     rw [hτe a.1 a.2, hτall, hε]
     rfl
+
+/-- **Automorphisms of `B0`**: the identity on pairs, or the global exchange. -/
+theorem aut_B0 (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
+    (hne : ∀ s t : Fin m × Bool, s.1 ≠ t.1 → E s t ≠ 0) (hblk : ∀ i b b', E (i, b) (i, b') = 0)
+    (hfl : ∀ i j, i ≠ j → ∀ b', |E (i, true) (j, b')| ≠ |E (i, false) (j, b')|)
+    (hfr : ∀ i j, i ≠ j → ∀ b, |E (i, b) (j, true)| ≠ |E (i, b) (j, false)|)
+    (sm : Fin m → Fin m → ℤ) (hsml : ∀ i j, i ≠ j → ∀ b b', sm i j ≤ |E (i, b) (j, b')|)
+    (hsma : ∀ i j, i ≠ j → ∃ b b', |E (i, b) (j, b')| = sm i j)
+    (hsmi : ∀ i j k l, sm i j = sm k l → (i = k ∧ j = l) ∨ (i = l ∧ j = k))
+    {σ : Equiv.Perm (Kp (Fin m × Bool))} (hσ : ∀ a b, B0 E (σ a) (σ b) = B0 E a b) :
+    (∀ a, (σ a).1 = a.1) ∨ (∀ a, (σ a).1 = (a.1.1, !a.1.2)) :=
+  aut_B0_of_hub hm3 ⟨0, by omega⟩ hne hblk
+    (fun i j hij _ => hfl i j hij) (fun i j hij _ => hfr i j hij) sm hsml hsma hsmi hσ
 
 end Aut
 
@@ -371,13 +388,9 @@ lemma noMark_mateAnti : MateAnti (noMark m) := fun e => e.elim
 
 omit [Fintype R] [DecidableEq R] in
 /-- **Base case without markers**: a Shape of the source has data `X` or `−X`. -/
-theorem base_pm (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
-    (hne : ∀ s t : Fin m × Bool, s.1 ≠ t.1 → E s t ≠ 0) (hblk : ∀ i b b', E (i, b) (i, b') = 0)
-    (hfl : ∀ i j, i ≠ j → ∀ b', |E (i, true) (j, b')| ≠ |E (i, false) (j, b')|)
-    (hfr : ∀ i j, i ≠ j → ∀ b, |E (i, b) (j, true)| ≠ |E (i, b) (j, false)|)
-    (sm : Fin m → Fin m → ℤ) (hsml : ∀ i j, i ≠ j → ∀ b b', sm i j ≤ |E (i, b) (j, b')|)
-    (hsma : ∀ i j, i ≠ j → ∃ b b', |E (i, b) (j, b')| = sm i j)
-    (hsmi : ∀ i j k l, sm i j = sm k l → (i = k ∧ j = l) ∨ (i = l ∧ j = k))
+theorem base_pm_of_aut {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
+    (haut : ∀ σ : Equiv.Perm (Kp (Fin m × Bool)), (∀ a b, B0 E (σ a) (σ b) = B0 E a b) →
+      (∀ a, (σ a).1 = a.1) ∨ (∀ a, (σ a).1 = (a.1.1, !a.1.2)))
     {F : Matrix (Empty ⊕ R) (Empty ⊕ R) ℤ} {X d : R → Fin m × Bool → ℤ}
     (hX : ∀ c i, X c (i, true) = -X c (i, false)) {σ : Equiv.Perm (Kp (Fin m × Bool))}
     (h : ShapeSC E (noMark m) (MSC E (noMark m) X F) σ d) : d = X ∨ d = fun c => -X c := by
@@ -387,7 +400,7 @@ theorem base_pm (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
     have := h.fr (Sum.inr c) a
     simp only [MSC_fm, frSC_inr] at this
     linarith
-  rcases aut_B0 hm3 hne hblk hfl hfr sm hsml hsma hsmi hσ with h1 | h1
+  rcases haut σ hσ with h1 | h1
   · left
     funext c t
     have := hdat c (t, false)
@@ -405,6 +418,34 @@ theorem base_pm (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
     · exact hX c i
     · simp only [Bool.not_true]; rw [hX, neg_neg]
 
+omit [Fintype R] [DecidableEq R] in
+/-- **Base case without markers**: a Shape of the source has data `X` or `−X`. -/
+theorem base_pm (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
+    (hne : ∀ s t : Fin m × Bool, s.1 ≠ t.1 → E s t ≠ 0) (hblk : ∀ i b b', E (i, b) (i, b') = 0)
+    (hfl : ∀ i j, i ≠ j → ∀ b', |E (i, true) (j, b')| ≠ |E (i, false) (j, b')|)
+    (hfr : ∀ i j, i ≠ j → ∀ b, |E (i, b) (j, true)| ≠ |E (i, b) (j, false)|)
+    (sm : Fin m → Fin m → ℤ) (hsml : ∀ i j, i ≠ j → ∀ b b', sm i j ≤ |E (i, b) (j, b')|)
+    (hsma : ∀ i j, i ≠ j → ∃ b b', |E (i, b) (j, b')| = sm i j)
+    (hsmi : ∀ i j k l, sm i j = sm k l → (i = k ∧ j = l) ∨ (i = l ∧ j = k))
+    {F : Matrix (Empty ⊕ R) (Empty ⊕ R) ℤ} {X d : R → Fin m × Bool → ℤ}
+    (hX : ∀ c i, X c (i, true) = -X c (i, false)) {σ : Equiv.Perm (Kp (Fin m × Bool))}
+    (h : ShapeSC E (noMark m) (MSC E (noMark m) X F) σ d) : d = X ∨ d = fun c => -X c :=
+  base_pm_of_aut (fun _ => aut_B0 hm3 hne hblk hfl hfr sm hsml hsma hsmi) hX h
+
+/-- **(⟹) without markers**: the row orbit of `X` or of `−X`. -/
+theorem rowOrbit_pm_of_mutEquivFixG_of_aut {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
+    (haut : ∀ σ : Equiv.Perm (Kp (Fin m × Bool)), (∀ a b, B0 E (σ a) (σ b) = B0 E a b) →
+      (∀ a, (σ a).1 = a.1) ∨ (∀ a, (σ a).1 = (a.1.1, !a.1.2)))
+    (hE : EHyp E) (hEinj : ∀ z, E *ᵥ z = 0 → z = 0)
+    {F : Matrix (Empty ⊕ R) (Empty ⊕ R) ℤ} (hF : ∀ f g, F g f = -F f g)
+    {X Y : R → Fin m × Bool → ℤ} (hX : ∀ c i, X c (i, true) = -X c (i, false))
+    (h : MutEquivFixG (MSC E (noMark m) X F) (MSC E (noMark m) Y F)) :
+    RowOrbit (Dof E) X Y ∨ RowOrbit (Dof E) (fun c => -X c) Y := by
+  obtain ⟨σ₀, d₀, hsh₀, hro⟩ := reach_of_mutEquivFixG_MSC hE hEinj noMark_mateAnti hF h
+  rcases base_pm_of_aut haut hX hsh₀ with rfl | rfl
+  · exact Or.inl hro
+  · exact Or.inr hro
+
 /-- **(⟹) without markers**: the row orbit of `X` or of `−X`. -/
 theorem rowOrbit_pm_of_mutEquivFixG (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) (Fin m × Bool) ℤ}
     (hE : EHyp E) (hEinj : ∀ z, E *ᵥ z = 0 → z = 0)
@@ -417,11 +458,9 @@ theorem rowOrbit_pm_of_mutEquivFixG (hm3 : 3 ≤ m) {E : Matrix (Fin m × Bool) 
     {F : Matrix (Empty ⊕ R) (Empty ⊕ R) ℤ} (hF : ∀ f g, F g f = -F f g)
     {X Y : R → Fin m × Bool → ℤ} (hX : ∀ c i, X c (i, true) = -X c (i, false))
     (h : MutEquivFixG (MSC E (noMark m) X F) (MSC E (noMark m) Y F)) :
-    RowOrbit (Dof E) X Y ∨ RowOrbit (Dof E) (fun c => -X c) Y := by
-  obtain ⟨σ₀, d₀, hsh₀, hro⟩ := reach_of_mutEquivFixG_MSC hE hEinj noMark_mateAnti hF h
-  rcases base_pm hm3 hne hblk hfl hfr sm hsml hsma hsmi hX hsh₀ with rfl | rfl
-  · exact Or.inl hro
-  · exact Or.inr hro
+    RowOrbit (Dof E) X Y ∨ RowOrbit (Dof E) (fun c => -X c) Y :=
+  rowOrbit_pm_of_mutEquivFixG_of_aut
+    (fun _ => aut_B0 hm3 hne hblk hfl hfr sm hsml hsma hsmi) hE hEinj hF hX h
 
 end Pm
 

@@ -38,3 +38,7 @@ import QuiverMutation.CollatzCycle.SmallWeights
 #print axioms CollatzCycle.SmallWeights.source_skew
 #print axioms CollatzCycle.SmallWeights.target_skew
 #print axioms CollatzCycle.SmallWeights.collatzCycle_iff_mutEquiv
+
+#print axioms Tang.aut_B0_of_hub
+#print axioms Tang.rowOrbit_pm_of_mutEquivFixG_of_aut
+#print axioms Tang.frame2_iff_core
