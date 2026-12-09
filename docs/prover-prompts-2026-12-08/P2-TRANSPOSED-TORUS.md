@@ -307,3 +307,9 @@ moves and cyclic shifts, to i·j^p; then positive moves + one top deletion give 
 unlink, excluded by positive linking; p = 1 destabilizes further). With follow-up 19: arbitrary scans with ≤ 3 strands
 (possibly different counts) are positive-isotopic. **Coordinator check:** BFS confirms i·j^p (rank 3) → 1^p (rank 2) for
 p = 1..6 and both {i, j} orders; p = 0 with i = 1 correctly fails (no top letter to delete), matching the exclusion.
+
+---
+# Follow-up 21 (astraprover): top-pair path reduction
+If a cyclic positive word projects to the top two levels (a = σ_{n−2}, b = σ_{n−1}) as aʳ·b·a·bˢ (r, s ≥ 1), slide the b's
+(everything else commutes with b) to expose b·a·bˢ ≡ aˢ·b·a, then delete the unique b. Internal pairs do not work this way.
+**Coordinator check:** b·a·bˢ ≡ aˢ·b·a verified by Artin-class search for s = 1..7; sliding argument elementary.
