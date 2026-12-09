@@ -221,3 +221,12 @@ Open: completeness of these moves for all scans of one algebraic divide.
   go 3→2→3 across one through-track of A while the A tracks sit at 1, 3, so r cannot separate p and q). Coordinator:
   argument checked. Not a global obstruction — only that interleaved cap triangles may need a change of local rank or
   moves outside the triangle neighbourhood.
+
+---
+# Follow-up 15 (astraprover): no rescan at any strand count (refutes the coordinator's stabilization repair)
+For (1,3221,∅) after the triangle flip: the arc J (endpoint 2 →B→ s →C→ q →A→ 5) and the right boundary segment [2,5] bound
+a disk containing A's segment 4 → p → r → r → q. In any ordered scan, J ⊂ {x ≥ a₁} (endpoints on the right, corners at
+bulk nodes, smooth interior minima would be left caps), so the open disk lies in {x > a₁} (x linear), hence that A
+segment has no left cap, is monotone in x from the right boundary, and cannot pass r twice. Independent of the number
+of tracks. Coordinator: argument checked. Consequence: a positive template for such triangles must change which ends lie
+on which side, or involve more of the exterior continuation.
