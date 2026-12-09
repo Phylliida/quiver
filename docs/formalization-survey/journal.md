@@ -287,3 +287,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 22:38 SMALL2 DONE: SpecBounds (perron_gap, Hadamard, R16 sign tests; 13 std lines); m-bound not done. Commit. Next: RESTO.
 - 2026-12-08 22:38 RESTO LAUNCHED = a9104abe60a341696. Running: SKEWUG, SURF4, SKEW2, SKEWP, RESTO.
 - 2026-12-08 22:46 SKEW2: speyerThomasS_onlyIf (species ST forward direction), cvec_signCoherentS. Snapshot.
+- 2026-12-08 22:46 SKEWP: thmPS_st etc. staged on STAllS (∀ symmetrizable upper-labelled B, SpeyerThomasS) — NOT done until SKEW2 lands speyerThomasS; igusaSchiffler_nondegS unconditional. Snapshot (staging only).
