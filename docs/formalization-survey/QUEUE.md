@@ -50,7 +50,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | FIN | §1.6 finite-check facts (Markov register, P₅ form, self-cancel identities, free-shear actions) | DONE by SMALL2 (FinChecks/: 21 files, 67 theorems) |
 | BRAID | §3.3 braid-orbit Theorem A + Cor 1 (combinatorial proof needed) | DONE (CKW + CKA: braidOrbit_theoremA, cor1, braidOrbit_iff_mutEquiv) |
 | SKEW | §3.5 skew-symmetrizable port of the decider | M1: only-if DONE; if-half: P4 SOLVED by astraprover (rule min ht²/d), SKEW3 (ad888de3b5b46469d) formalizing; SKEWUG M4 DONE (ddb8c592) except affine macro → SKEWAFF (a4b78bfb428b7d600); SKEWP M3 DONE except SELECT (needs ST if-half) |
-| RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | RUNNING (a9104abe60a341696), plan first |
+| RESTO | §3.6 restoring-group structure theorems (corank 2, rank 2 first) | DONE (Restoring/): kernel determination, rank 2 free, corank-2 structure (index ≤ 2 cyclic + involutions), full corank 2 when rank 2; open: no involutions (prompt-ready, PLAN §5) |
 | V35 | §3.7 35-vertex undecidable quiver | blocked on CEP-free + selector audit |
 | MISC | §3.8 C-matrix dichotomy, cone theorem (t=1), CEP-free (r+3)-norm | C-matrix dichotomy DONE (CMatDichotomy/: cmat_dichotomy, klrSource_cmat_dichotomy, r.e., path form); paused for cap. Next: C-alone version (now possible: SignCoh.rootSC_of_isSkew gives sign-coherence for all skew B), CEP-free assessment |
 | FZFT | §4 FZ finite-type classification (2-finite ⇔ ADE first) + BGZ criterion | DONE except counts (FiniteType/: Thm 1, 2a, 2b via covering argument, BGZ, finiteType_classification) |

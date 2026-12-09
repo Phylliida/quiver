@@ -190,3 +190,37 @@ Phase 2 plan, in order:
    I will report T5(a) separately if (b) does not close; T5 itself will only be claimed with (b).
 4. Later items (torsion-free in general, T7, T8, T9, T10) depend on CAT(0)/Woodhouse/representation theory and
    are not realistic in this session; they stay paper-level.
+
+## 5. Status (2026-12-08) and the open involution statement
+
+**Proved in Lean** (axioms: propext, Classical.choice, Quot.sound): T1 (`Restoring.kernel_determination`,
+`orbit_injective`, `kernelRep_injective`, `restoringGroup_embeds_GL`, `finrank_kerLat_add_rank`) and T6
+(`Restoring.restoringGroup_isFree`), T5(a) (`Restoring.corank_two_structure`: corank 2 ⇒ the det-1 part is cyclic of
+index ≤ 2 and every element outside it is an involution; proved with integers only: Cayley–Hamilton recurrences,
+a minimum argument for the invariant `tr Y² + tr(AY)² − t·trY·tr(AY) ≤ 0`, the polynomial identity `key_identity`,
+Fricke's identity), and the full wiki corank-2 statement when also `rank P = 2`
+(`restoringGroup_cyclic_of_rank_two_corank_two`; every `4 × 4` corank-2 strict source: `restoringGroup_cyclic_four`).
+
+**Open statement (b) (prompt-ready).** *Definitions.* `P` is an `n × n` skew-symmetric integer matrix with all entries
+even; `v ∈ ℤⁿ`, `v > 0`, `Pv = 0`, and `S_k(P,v) := Σ_j [P_kj]₊ v_j > 2 v_k` for all `k` (strict source). Mutation
+`μ_k` and kernel transport `(B, u) ↦ (μ_k B, u')`, `u'_k = S_k(B,u) − u_k`, `u'_j = u_j` (j ≠ k), are as in
+`PROVER-PROMPT-DECIDE.md` §1. A word `w` is *restoring* if `μ_w(P) = P` (labelled); `R_w` is its kernel transport on
+`ker P`. Two restoring words are identified when they act identically on every skew-symmetric frozen extension of `P`
+(frozen–frozen block included); `𝒢(P)` is the resulting group. Proved (Lean): `g ↦ R_g` is injective, and already
+`R_g v = v ⇒ g = 1`.
+
+*Statement.* If `corank P = 2` (or in general), then `𝒢(P)` has no element of order 2.
+
+*Equivalent form (proved reduction).* For every restoring word `a` with `a·a` acting trivially, put
+`f₀ = v + R_a v` (`R_a f₀ = f₀`, `f₀ > 0`). Then some greedy descent from `(P, f₀)` (repeatedly mutate at any `k`
+with `S_k(B,f) < 2 f_k`, transporting `f`) ends at a **strict** source (all `S_k > 2 f_k`).
+- *Why it suffices.* Let `d` be the descent word and `(B', f')` its end. `f' = u(y) + u(gy) > 0` (both summands are
+  transports of positive vectors). The word `d⁻¹ a d` restores `B'` and fixes `f'`; if `(B', f')` is strict,
+  kernel determination at `(B', f')` makes it trivial on all extensions, so `a` is trivial.
+- *Why it is equivalent.* If there is no involution, the only case is `a` trivial, where `f₀ = 2v` is already strict.
+- *The obstruction.* Descent always ends at a **weak** source (`S_k ≥ 2f_k`), since coordinate sums decrease. Weak
+  normalization (Tang's Lemma 4.1, non-strict) then shows that `g` maps the end state `z` to `z·c` with `c` flat
+  (`S_k = 2f_k` at every step). So an involution forces exact flats `φ_k(u(y)) = −φ_k(u(gy)) ≠ 0` at the end. Using
+  weighted fields `Σ_{h∈S} (u(hy) + u(hgy))` cannot remove the flats when `𝒢(P) = {1, g}`.
+- *Known proof route (paper, not formalized).* T2: a free action on a CAT(0) cube complex, then the Bruhat–Tits
+  fixed point, then an invariant cube, then a zero row.

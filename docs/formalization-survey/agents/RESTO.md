@@ -7,21 +7,24 @@ Phase 2: Lean in lean/QuiverMutation/Restoring/: (1) embedding in GL_r(Z), r = c
 (3) corank 2 => trivial or Z; then torsion-free, abelian rank <= rank/2, F2^t bounds, rank-4 hyperplane stabilizers.
 
 ## Current state
-2026-12-08: Phase 1 DONE (resto/PLAN.md, coordinator messaged). Phase 2 step (1) T1 DONE in Lean:
-Restoring/Defs.lean (Ext, Restores, actPerm, restoringGroup, tr, kerLat, charge, tr_eq_of_actPerm_eq,
-kernel_determination, actPerm_eq_of_tr_eq), Restoring/Embed.lean (kernelRep, orbit_injective, kernelRep_injective,
-restoringGroup_embeds_GL, finrank_kerLat_add_rank). Axioms clean (CheckAxioms.lean).
-Phase 2 step (2) T6 DONE: Restoring/{Moves,RankTwo,Panel,Free,FreeMain}.lean; headline
-Restoring.restoringGroup_isFree (rank P = 2 + IsStrictSource => IsFreeGroup (restoringGroup P)), axioms clean.
-NEXT: step (3) T5: (a) corank 2 => det-1 part cyclic / no parabolic etc. (integer recurrences + cone), (b) involutions.
+2026-12-09: Phase 1 DONE (resto/PLAN.md). Phase 2 DONE as far as feasible; all in lean/QuiverMutation/Restoring/
+(2367 lines, axioms clean, build: lake build QuiverMutation.Restoring.CheckAxioms):
+- T1: kernel_determination, actPerm_eq_of_tr_eq, tr_eq_of_actPerm_eq, orbit_injective, kernelRep_injective,
+  restoringGroup_embeds_GL, finrank_kerLat_add_rank (Defs.lean, Embed.lean).
+- T6: restoringGroup_isFree (Moves, RankTwo, Panel, Free, FreeMain).
+- T5(a): corank_two_structure (SL2.lean, CorankTwo.lean).
+- Corollary: restoringGroup_cyclic_of_rank_two_corank_two, restoringGroup_cyclic_four (RankCorankTwo.lean).
+NOT done: T5(b) (no involutions in corank 2; open statement in PLAN.md §5), general torsion-freeness (T2),
+abelian rank law (T8), corank law (T7), vertex law (T9), rank-4 (T10): need CAT(0)/Woodhouse/rep theory.
 
 ## Plan
 1. Read wiki page + linked notes.
 2. Write PLAN.md.
 
 ## HANDOFF
-- PLAN.md is the reference for definitions/assessments. Numerics: resto/run_checks.py -> run_checks.log (bg job).
-- Next: Restoring/Defs.lean (T1). Then T6 (rank 2 free), then T5(a)+(b).
+- PLAN.md is the reference (definitions, assessments, §5 open statement (b)). Numerics: resto/run_checks.py/log;
+  certificates: resto/fricke_identity.py, fricke2.py, gen_lean_cert.py -> cert_key.txt.
+- Final report sent 2026-12-09. Possible continuation: T5(b) (see §5 and the T5 analysis entry in the Log).
 
 ## Log
 - 2026-12-08: created dirs + journal.
@@ -111,3 +114,19 @@ NEXT: step (3) T5: (a) corank 2 => det-1 part cyclic / no parabolic etc. (intege
   nontrivial => det 1 & tr >= 3, or det -1 & tr 0 (R^2=1). (a2) slopes s(x) = l1(x)/sigma(x) of orbit O = G v:
   every det-1 R acts on [inf, sup] increasingly (Mobius), fixes inf and sup; hyperbolic has exactly these two
   fixed points => common eigenvectors => G+ abelian; discreteness (tr >= 3) => cyclic. ~1k lines.
+- 2026-12-08: coordinator: proceed with T5(a) (do not call it T5). (b) open statement written in PLAN.md §5.
+  T5(a) INTEGER PLAN (no reals!): classification via recurrences; G+ abelian via: for A != 1 in G+ (t>=3),
+  I_A(Y) := trY^2 + tr(AY)^2 - t trY tr(AY) <= 0 for Y in G+ (min argument on p -> tr(A^p Y)); identity
+  I_A(h A^m h) = kappa * tr(hA^m)^2 - (t^2-4), kappa = tr[A,h]-2 (certificate: resto/fricke_identity.py,
+  cert_key.txt); kappa>=1 => tr(hA^m) bounded => contradiction (max argument). Cyclic: A of minimal trace,
+  h A^{m0} at the min of tr(hA^m); Fricke tr(XY)tr(XY^-1) = trX^2+trY^2-2-tr[X,Y] (resto/fricke2.py) gives
+  sigma^2 (t-2) <= t^2-4 => sigma < t. Files: Restoring/SL2.lean (pure algebra), Restoring/CorankTwo.lean.
+- 2026-12-08: SL2.lean BUILT (seq_inv_nonpos, seq_not_bdd, seq_classify, seq_const, cayley_hamilton2,
+  eq_adjugate_of_mul_eq_one, add_adjugate, span_mul_self/adj, det_smul_add, fricke, key_identity (certificate)).
+  NEXT: CorankTwo.lean: kb (finBasisOfFinrankEq), kmat, kmat_mul/one/injective, det ±1, kmat_inv=adjugate,
+  positivity + recurrence => kmat_classify; Gplus subgroup (det 1), index ≤ 2 via hom to ℤˣ; abelian (K10);
+  cyclic (K11) => corank_two_structure.
+- 2026-12-08: T5(a) COMPLETE: Restoring/CorankTwo.lean corank_two_structure (∃ H cyclic, index ≤ 2, outside
+  elements involutions), kmat_classify, gplus_comm, gplus_cyclic; axioms clean. Idea next: rank 2 ∧ corank 2
+  (e.g. n = 4) => free ∧ virtually cyclic => no involutions => cyclic torsion-free (full T5 in that case).
+- 2026-12-09: RankCorankTwo.lean (rank 2 + corank 2 => cyclic, torsion-free). Final report.

@@ -1,5 +1,7 @@
 import QuiverMutation.Restoring.Embed
 import QuiverMutation.Restoring.FreeMain
+import QuiverMutation.Restoring.CorankTwo
+import QuiverMutation.Restoring.RankCorankTwo
 
 #print axioms Restoring.kernel_determination
 #print axioms Restoring.actPerm_eq_of_tr_eq
@@ -12,3 +14,9 @@ import QuiverMutation.Restoring.FreeMain
 #print axioms Restoring.restoringGroup_isFree_of_rank_le_two
 #print axioms Restoring.pathTo_moves
 #print axioms Restoring.normalize_strict_moves
+#print axioms Restoring.corank_two_structure
+#print axioms Restoring.kmat_classify
+#print axioms Restoring.gplus_comm
+#print axioms Restoring.gplus_cyclic
+#print axioms Restoring.restoringGroup_cyclic_of_rank_two_corank_two
+#print axioms Restoring.restoringGroup_cyclic_four
