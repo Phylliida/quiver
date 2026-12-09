@@ -309,3 +309,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-08 23:55 CAP VIOLATION: launched SKEW3 as 6th agent (user cap 5). Remedy: asked MISC to stop at a clean point (HANDOFF), relaunch when a slot frees. Rule for me: check running count BEFORE every launch.
 - 2026-12-08 23:56 MISC DONE (paused for cap): cmat_dichotomy + instances (244/64/62/38), r.e., path form; 17 std lines. Note: its 'C alone needs sign-coherence, not in Lean' is outdated (SignCoh has it) -> queue. Now 5 running (RESTO, SKEWAFF, MCM, SURF5, SKEW3): at cap.
 - 2026-12-09 00:02 RESTO DONE: 17 std lines; corank_two_structure, restoringGroup_cyclic_of_rank_two_corank_two. Wiki RESTORING-GROUPS updated (Lean tags, T4 ill-posed). Commit. 4 running -> launch MISC2.
+- 2026-12-09 00:02 MISC2 LAUNCHED = a4833deae52c993ab (C-alone dichotomy + CEP-free assessment). P5 (no involutions) prompt written, posted. Running (5): SKEWAFF, MCM, SURF5, SKEW3, MISC2.
