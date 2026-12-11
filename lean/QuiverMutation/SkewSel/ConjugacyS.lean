@@ -1,5 +1,6 @@
 import QuiverMutation.SkewSel.TransportS
 import QuiverMutation.SkewSel.PerronFlipS
+import QuiverMutation.SelectStage
 
 /-! # Coxeter similarity and seed-order hypotheses for SELECT -/
 
@@ -18,11 +19,10 @@ lemma isUnit_det_of_gramS (h0 : IsSymz d0 B0) {L : Mat n} {o : Equiv.Perm (Fin n
     IsUnit L.det := by
   have hd := congrArg det hG
   simp only [det_mul, det_transpose, companionAtS, det_companionS_eq_prod] at hd
-  rw [Equiv.prod_comp o d, hprod] at hd
+  rw [show (∏ i, (d ∘ ⇑o) i) = ∏ i, d (o i) from rfl, Equiv.prod_comp o d, hprod] at hd
   have hp : (∏ i, d0 i) ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => (h0.pos i).ne'
   have he : (∏ i, d0 i) * (L.det * L.det) = (∏ i, d0 i) * 1 := by
-    rw [mul_one, ← hd]
-    ring
+    linear_combination hd
   exact IsUnit.of_mul_eq_one _ (mul_left_cancel₀ hp he)
 
 lemma companionAtS_mul_coxeterAtS (h : IsSymz d B) (o : Equiv.Perm (Fin n)) :
@@ -44,7 +44,7 @@ theorem coxeter_conj_of_gramS (h0 : IsSymz d0 B0) (hup : UpperLabelled B0) (h : 
       rw [companionS_mul_coxeter h0 hup, ← hG, transpose_mul, transpose_mul, transpose_transpose]
       simp only [Matrix.mul_assoc, Matrix.mul_neg, Matrix.neg_mul]
     _ = companionAtS d B o * coxeterAtS B o := (companionAtS_mul_coxeterAtS h o).symm
-    _ = _ := by rw [← hG]; simp only [Matrix.mul_assoc]
+    _ = _ := by rw [← hG]; simp only [Matrix.mul_assoc]; rfl
 
 /-- Frame data at a SELECT candidate. The underlying companion has the permuted input weights. -/
 structure SeedHypsS (d0 d : Fin n → ℤ) (B0 B : Mat n) (o : Equiv.Perm (Fin n)) (L : Mat n) : Prop where
@@ -113,13 +113,15 @@ lemma isPerronVecS_iff_mulVec (o : Equiv.Perm (Fin n)) (μ : ℝ) (z : Fin n →
     IsPerronVecS d B o μ z ↔
       (toReal (companionAtS d B o) + μ • (toReal (companionAtS d B o))ᵀ) *ᵥ (z ∘ o) = 0 := by
   have hentry (i j : Fin n) : compVS d B o (o i) (o j) = companionAtS d B o i j := by
-    simp [compVS, companionAtS, companionS, Om_apply, opos, relabel_apply, Fin.lt_def]
+    unfold compVS companionAtS companionS
+    simp only [Om_apply, opos, Equiv.symm_apply_apply, relabel_apply, Function.comp_apply,
+      o.injective.eq_iff, Fin.lt_def]
   have hsum (i : Fin n) :
       ∑ j, ((compVS d B o (o i) j : ℝ) + μ * compVS d B o j (o i)) * z j =
         ((toReal (companionAtS d B o) + μ • (toReal (companionAtS d B o))ᵀ) *ᵥ (z ∘ o)) i := by
     rw [← Equiv.sum_comp o (fun j => ((compVS d B o (o i) j : ℝ) + μ * compVS d B o j (o i)) * z j)]
     simp only [hentry, mulVec, dotProduct, add_apply, smul_apply, smul_eq_mul, transpose_apply,
-      toReal, map_apply, Int.castRingHom_apply, Function.comp_apply]
+      toReal, map_apply, eq_intCast, Function.comp_apply]
   constructor
   · intro hz
     ext i

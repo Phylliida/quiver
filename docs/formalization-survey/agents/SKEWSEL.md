@@ -164,3 +164,45 @@ and `SkewP.{seedOrderS,thmPS,spectralDataS_nonempty}` directly.
   the frame to the exact sign algorithm. Gram congruence gives integral Coxeter similarity
   when the weights are a permutation. In the sign computation `U = D V`, so
   `U⁻ᵀ λ = D⁻¹ V⁻ᵀ λ` has the same signs as `V⁻ᵀ λ` and no division is needed to compute signs.
+
+## SKEWSEL2 continuation (2026-12-11)
+- Took over from astra-formalizer (WIP committed unbuilt in 2be3efc2). First step: build CheckAxioms and
+  all WIP leaves (AxisChamberS, PerronLimitS, ConjugacyS, DualRootsS, FrameS cover every file).
+- Build result (2026-12-11): CheckAxioms (M2) and all WIP files build EXCEPT `ConjugacyS.lean`
+  (relOrd unknown: needs `import QuiverMutation.SelectStage`; plus 2 rewrite failures). Fixing it next.
+- ConjugacyS fixed (import SelectStage, linear_combination, Fin.lt_def, eq_intCast): builds. All WIP builds.
+
+### SKEWSEL2 plan (2026-12-11)
+Target contract: `select_stageS (hB' : IsSymz d B') (hconn') (hup) (hconn) (hwild) (sd) (hks : mutateSeq ks B0 =
+relabel π B')`, B0 symmetrizer derived as `d ∘ π`; output `σ ∈ candidatesS B'`, `L`, `SeedHypsS (d∘π) d B0 B' σ L`,
+ℓ⁺S nonvanishing, StOk with ℓ⁺S signs, `PassPlusS (companionAtS d B' σ) (coxeterAtS B' σ) sd.ρ`.
+Files (new, SkewSel/):
+1. `RerootS.lean` — g-vector re-rooting. Per-vector tropical step `tauG R j y` (row of oppC after re-rooting at j;
+   from nzDualS + oppC_transportedSignS, valid for ANY IsSymz R, no source hyp). Source round: R_j = flipSign
+   pattern (port flip_B_succ for IsSymz). Composite on `Uᵀ dvec`: Nonpos v ↦ `-U v` (step j sign = d_j v_j via
+   `U r_0⋯r_{j-1} e_j = d_j e_j`, final `UΦ = -Uᵀ`); `[P_i]` ↦ `-Uᵀ[P_i]`. ⇒ TS; TS+ by path cancellation:
+   `dvec(srcRound++ks) a = Φ v ∨ (v = -[P_i] ∧ w = [P_i])`.
+2. `SignStableS.lean` — stabilization via TclassSepS (≤1 exceptional step per column), stable C via dual basis,
+   `signstable_plus_clsS`, `select_exists_lambda_clsS` (seedOrderS, thmPS).
+3. `SelectPassS.lean` — trichotomy, `pF_dvec_pos_orS`, depth, `select_pass_clsS`, `isPerronVec_of_chiS`, `perron_lineS`.
+4. `SelectExistsS.lean` — `perronNO_clsS`.  5. `SelectSignsS.lean` — oracle inputs (generalized), `perronSignS_spec`.
+6. `CapsS.lean` — `adj_rowsS`, `ell_neS`.  7. `SelectStageS.lean` — `candidatesS`, `select_stageS`.
+- RerootS.lean (WIP, builds so far): tauG/oppRow_mutate (generic re-rooting on rows of C⁻¹), transpose_mulVec_dvecS,
+  flipB pattern + mutateSeq_srcRoundS/srcRep'S, tauG_of_nonpos (= r_jᵀ at source), prefixProd,
+  prefixProd_mulVec_simple (r_0⋯r_{j-1} e_j = [I_j]), companionS_mulVec_injClass, mulVec_inj_of_det_ne.
+  Next: round composite (Nonpos case / projective case), TS `dvecS_revRound`, TS+ `dvecS_srcRound`.
+- RerootS.lean DONE (builds): `dvecS_revRound` (TS), `dvecS_srcRound` (TS+: Φv, or -[P_i] ↦ [P_i]),
+  `mutateSeq_srcRoundS`, `mutateSeq_srcRep'S`, `dvecS_eq_of_seed`.
+- SignStableS.lean DONE (builds): `stable_seqS`, `stable_dvecS_plus`, `stable_CS_plus`, `cvec_isRealRootS`,
+  `signstable_plus_clsS`, `isSymz_of_mutateSeq` (B0 symmetrizer d∘π), `companionAtS_relabel`, `isWgenS_of_list`,
+  `select_exists_lambda_clsS` (o ∈ Λ(B'), IsTransportS (d∘π) B0 (companionAtS d B' o) L, ℓ⁺S≠0, StOk).
+  Next: SelectPassS (trichotomy, pF_dvec_pos_orS, depth, select_pass_clsS, isPerronVec_of_chiS, perron_lineS).
+- SelectPassS.lean DONE: tclassS_inj, exists_tclass_depthS, pF_dvec_pos_orS (Lemma D), sgR helpers,
+  select_pass_clsS (generic frame U lower-triangular with positive diagonal; dual basis taken from the seed at
+  m=K and pinned by uniqueness, then depth M, seed at K+M).
+- SelectExistsS.lean DONE: isPerronVec_of_chiS, perron_lineS, perronNO_clsS.
+  Next: SelectSignsS (exact Perron signs; generalized oracle inputs), CapsS (adj_rowsS, ell_neS), SelectStageS.
+- CapsS.lean DONE: adj_coxeterS (rank one along y⁺ℓ⁺ᵀ), adj_rowsS (rows of adj(ρI−A) ∝ ℓ⁺∘L for ΦL=LA,
+  det L unit), exists_nonzero_rowS, ell_neS. CheckAxiomsM3.lean: all 14 checks standard axioms.
+  Status message 1 sent to main (chamber/caps layer). Next: SelectSignsS (oracle inputs, perronSignS_spec),
+  SelectStageS (PassPlusS, candidatesS, select_stageS).
