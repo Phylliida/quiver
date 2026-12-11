@@ -346,3 +346,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 13:26 SKEWCAPS LAUNCHED = a7f8ab15a16074a78 (SkewSel/). Running (2): SURF5c, SKEWCAPS. Queued: SKEWAFF4, then M5.
 - 2026-12-11 13:42 SKEWCAPS status 1 verified: CertStageS (certStageCS computable; _sound no hyps; _complete hyps = template certStageC_complete shape, discharged at assembly; cost ≤ 1e9(n+2)^36(n+size Xc+2)(fuel+1)); 9 std lines. Snapshot.
 - 2026-12-11 13:48 SKEWCAPS stopped near context limit: SizesS, GsetS, AdjBoundsS built (CheckAxiomsCaps 14). Remaining: λ₋ adjugate rows, PsiLinkS, KBoundS, NuBoundS, GstarS, species cert_stage/accel_input_good_at assembly -> SKEWCAPS2 (HANDOFF in SKEWSEL.md). Commit.
+- 2026-12-11 13:48 SKEWCAPS FINISHED; SKEWCAPS2 LAUNCHED (SkewSel/). Running (2): SURF5c, SKEWCAPS2.
