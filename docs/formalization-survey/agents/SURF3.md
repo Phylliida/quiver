@@ -275,3 +275,57 @@ NEXT: NT, NAT0 (case analysis: dead-end twin blocks ({a,b},R,L) / crossing pairs
   `MND.exact_row`, `MND.twin_nbr_le_four` (exact twins have <= 4 nbrs) = NT step 1.
 - Order-6 min-non-dec: 159 (minnd6.pkl); props: twins 39, non-adj anti-twins 16, double 16, val>=5 33,
   >=3 same-sign nbrs 81, claw 151, acyclic triangle 24, diamond 41 (analyze.py).
+
+## SURF5b HANDOFF (2026-12-11)
+Build: `lake build QuiverMutation.FeST.CheckAxioms` (all std axioms). New files (all in FeST/):
+ FinalCrit.lean (`LocCrit`, `LocCrit.decomposable` = FeST's final criterion), MND.lean (`MND`, `MND.fib`,
+ `MND.conn`, `MND.cut` = razval1 as cut lemma), TwinFib.lean (`FibSys.At`, `nonadj_in_tri`, `cross_anti`,
+ `twin_fibre_or_disjoint` (TL2), `twin_nbr_two`, `twin_closed`), Triple.lean (`RelOff`, `Exact` (both include
+ non-adjacency), `triple` (triple lemma), `MND.in_triple`, `MND.out_triple`, `MND.claw`), NT.lean
+ (`FibSys.restrict`, `MND.fib_set` (FibSys of S|P for proper P: the SND tool), `FibSys.nbr`,
+ `card_nbr_le_four_of_pair/_of_sat`, `MND.exact_row`, `MND.twin_nbr_le_four`). Glue2.lean (SURF5) builds.
+UPDATE (later in session): also DONE K4.lean (`MND.no_K4`, `MND.closed`) and ND.lean (`MND.no_double` =
+ FeST Cor 5.10, `MND.simple`, gadget `FibSys.insBefore`, `FibSys.budget`, `MND.cut_or_two`); 2419 new lines.
+NOT DONE: FeST Thm 5.2 and the Main Theorem. Remaining core lemmas (plan: surf3/THM52.md):
+ (NT) MND ⇒ no exact twins (⇒ with in/out_triple: val <= 4 = FeST Cor 5.6);
+ (NAT0) no non-adjacent exact anti-twins (⇒ with claw: LocCrit.three);
+ (ND) DONE (`MND.no_double`); (K4) DONE (`MND.no_K4`);
+ (HT) hollow triangles (diamonds K4−e in case (β), acyclic triangles): re-insertion of a hollow vertex.
+ Assembly: LocCrit S from the above ⇒ `LocCrit.decomposable` contradicts `MND.nondec` ⇒ Thm 5.2:
+ `MinNonDec S → card V ≤ 7`; then fest_classification via exists_minNonDec + MinNonDec.qconn +
+ decomposable_of_card_le_two + exceptional_of_nondec_sub (SURF4 HANDOFF).
+Recommended tooling for the leaf cases (each lemma is a ~5–15-leaf case tree; leaves are: cut lemma, closed
+ component (S disconnected), TE/re-insertion (explicit FibSys surgery), SND on <= 7 vertices): (i) a lemma
+ `MND.closed` (closed proper vertex set ⇒ False); (ii) FibSys "leaf" lemmas (a leaf's triangle has an empty
+ third fibre or a crossing partner); (iii) for SND leaves, certified non-decomposability of explicit small
+ quivers via Enum certificates (mutation-infinite path / MutEquivTo exceptional) after embedding Fin k ↪ V;
+ (iv) a refined GlueData (C1 only for separator vertices on both sides) for re-insertions.
+Experiments (surf3/scripts5b): dec quivers up to order 6 (dec_6.pkl), all min-non-dec of order 6 (159,
+ minnd6.pkl, analyze.py); min-non-dec with twins: orders 4–6 only (twins2.log); minnd7.py (order 7) was
+ still running at session end (writes minnd7.pkl/minnd7.log).
+- DONE K4.lean (std axioms): `FibSys.share_one` (simple arrow ⇒ exactly one common triangle),
+  `FibSys.not_same_of_adj`, `FibSys.no_K4`, `MND.closed` (closed proper set ⇒ False), `MND.no_K4`.
+- ND plan (detailed, next): Φ_y: u⇒w ⇒ u,w in exactly two common triangles (u→w), saturated, rows
+  opposite off {u,w}; two y's ⇒ exact adjacent anti-twins, C := N(u)∖w, C→u, w→C, |C| <= 4.
+  Φ_u: w no triangle ⇒ closed; w with fibre-mate w2 ⇒ s=(∅,{w,w2},C): |C|=2 ⇒ closed {u,w,w2,c1,c2};
+  |C|=1 ⇒ c's budget: c lies in one of the two (u,w)-triangles in Φ_y, so its other neighbours fit in ONE
+  triangle ⇒ <= 2 pairwise non-adjacent ⇒ S∖c has components {u,w},{w2} and the rest R connected ⇒ cut.
+  w singleton, all in-fibres empty ⇒ RE-INSERT u (gadget: put u into the empty in-fibres of w's triangles,
+  plus a new arc u→w if w is in one triangle) ⇒ S decomposable. Crossing partner z of w (z in both
+  triangles) ⇒ s1=({z},{w},C), s2=arc w→z ⇒ N(z)=C ⇒ same closed / cut / budget argument.
+- ND.lean (compiling): `FibSys.double_tris/double_anti/double_sign`, `MND.double_exact`, gadget
+  `FibSys.insBefore` (FibSys axioms done). Next: insBefore mat lemmas, budget lemma, component/cut
+  dichotomy, then `MND.no_double`.
+- ND.lean progress (compiles): insBefore_mat/_row/_uw (re-insertion matrix), `FibSys.budget`,
+  `FibSys.double_tri_nbr`, `MND.exists_adj_of_closed`, `MND.cut_or_two` (closed-except-c set: cut or two
+  non-adjacent nbrs of c), `MND.no_double_c1`. Writing `MND.no_double` (cases on w in Φ_u: (A) singleton +
+  empty pre-fibres ⇒ insBefore; (B) fibre-mate w2 ⇒ P=∅ closed / |P|=2 closed / |P|=1 no_double_c1;
+  (C) crossing partner z ⇒ C ⊆ out-fibre of j, same three subcases).
+- DONE ND.lean (std axioms, no sorry): **`MND.no_double`** (FeST Cor 5.10: no double arrows) and
+  **`MND.simple`** (all entries 0/±1 = LocCrit.simple), plus gadget `FibSys.insBefore` (+ matrix lemmas),
+  `FibSys.budget`, `FibSys.double_tris/anti/sign/tri_nbr`, `FibSys.mat_le_two`, `MND.double_exact`,
+  `MND.cut_or_two`, `MND.closed_small`, `MND.no_double_c1`.
+  Remaining for LocCrit: three (claw ⇒ exact twin / non-adj anti-twin: needs NT, NAT0), matching (K4 done via
+  no_K4 + simple; K4−e: (α)/(γ) ⇒ exact pairs ⇒ NT/NAT0, (β) hollow ⇒ HT), orient (acyclic ⇒ hollow ⇒ HT).
+- Session end: killed the order-7 min-non-dec enumeration (minnd7.py, >1.5 h on 62 cores, unfinished) to free
+  the machine; rerun with `python3 scripts5b/minnd7.py 7` (needs dec_6.pkl) if the data is wanted.

@@ -41,6 +41,20 @@ Formalized (std axioms): FinalCrit (`LocCrit.decomposable`), `MND.cut`, TwinFib 
 (`triple`, `MND.in_triple`, `MND.out_triple`, `MND.claw`).  Hence (once NT is proved) **val ≤ 4**
 (= FeST Cor 5.6) follows at once from `in_triple`/`out_triple`.
 
+## Status update (end of SURF5b session)
+Also DONE (std axioms): K4.lean (`MND.no_K4`, `MND.closed`, `FibSys.share_one`), ND.lean
+(**`MND.no_double`** = FeST Cor 5.10, **`MND.simple`** = LocCrit.simple; tools `FibSys.insBefore`
+(re-insertion gadget with matrix lemmas), `FibSys.budget`, `MND.cut_or_two`, `MND.closed_small`).
+LocCrit status: skew ✓, simple ✓ (`MND.simple`); three ⇐ `MND.claw` + NT + NAT0; matching ⇐ K4 (`MND.no_K4`
+with `MND.simple`) + K4−e diamonds (counting over far y: cases (α)/(γ) twice ⇒ `relOff_two` ⇒ exact pair ⇒
+NT/NAT0; otherwise (β) hollow for ≥ 3 far y ⇒ HT); orient ⇐ HT (acyclic triangles are hollow in every Φ_y).
+Assembly once NT, NAT0, HT exist: build `LocCrit S` field by field, `LocCrit.decomposable` contradicts
+`MND.nondec`; Thm 5.2 = `MinNonDec S → card V ≤ 7` by contraposition (n ≥ 8 ⇒ MND).
+Template for the remaining lemmas = the ND proof (ND.lean): delete one vertex of the configuration, analyse
+its partner's star in that fibre system (singleton/fibre-mate/crossing partner), re-insert via a gadget, or
+reach a small closed set (`closed_small`) / a cut vertex with a set closed except through it (`cut_or_two`
++ `budget` in a far fibre system).
+
 ## NT (no exact twins) — detailed plan
 a ≠ b, S a b = 0, rows equal off {a,b}; C = N(a) ≠ ∅.
 1. |C| ≤ 4 (SND): else W = {a,b} ∪ 5 nbrs has 7 < n vertices, S|W decomposable; in a FibSys of S|W,

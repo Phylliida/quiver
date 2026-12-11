@@ -7,7 +7,7 @@ import QuiverMutation.FeST.FibSys
 import QuiverMutation.FeST.Twin
 import QuiverMutation.FeST.Three
 import QuiverMutation.FeST.Glue2
-import QuiverMutation.FeST.Triple
+import QuiverMutation.FeST.ND
 
 open QuiverMutation.FeST
 #print axioms Bmat_decomposable
@@ -58,3 +58,12 @@ open QuiverMutation.FeST
 #print axioms MND.in_triple
 #print axioms MND.out_triple
 #print axioms MND.claw
+#print axioms MND.fib_set
+#print axioms MND.twin_nbr_le_four
+#print axioms FibSys.no_K4
+#print axioms MND.no_K4
+#print axioms MND.closed
+#print axioms MND.double_exact
+#print axioms MND.cut_or_two
+#print axioms MND.no_double
+#print axioms MND.simple
