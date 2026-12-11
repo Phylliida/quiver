@@ -553,3 +553,61 @@ Pair (x,y) = (Γa, Γb), c = (x,y) > 0, ℓx, ℓy lengths, p = ⟨x^∨,y⟩ = 
   ITEM 1 COMPLETE (R2* files: 1550 lines). Status message 1 sent.
 - NEXT (item 2): port AccelReduce/ReduceProof (species reduceCS with affMacroFS; PRun with RelS.Step on gramS/DA),
   AccelLoop/LoopProof (accelCS with thickR2C/r2C; follows a sysUGS run), AccelCost (cost_accelCS_le).
+
+## Plan item 2 (SKEWAFF4) — species computable ACCEL-R (namespace QuiverMutation.SkewUG.AccS)
+Template chain: AccelImpl(198)/AccelReduce(112)/AccelReduceProof(558)/AccelLoop(136)/AccelLoopProof(490)/AccelCost(609)/
+AccelCostF(35). Species differences: positions are coroot pairings `posS G Γ y σ = copG G (Γσ) (Γy)` (MPlayS; =cpS
+on valid states by `copG_symz`), firing `fireAtS`, T-test `tposCS` (val_tposCS ↔ MPlayS.TPosS = AccelS.TPosS on valid
+states), PSD macro block = `affMacroFS G O S y X Γ P` (affMacroFS_spec: ReachS inside P + EndPS; cost_affMacroFS_le),
+no simBlock needed. PSD test: `UGTest.psdTest (gramR G Γ S)` — gramR G Γ S σ τ = bil G (Γσ)(Γτ) = DA(gramS,lenS)
+on valid states (rootLen·cpS = bil). Thick: `thickR2C` + `r2C` (item 1).
+Files: (a) `RedCS.lean`: selS (least positive node of T by posS), reduceCS (budget recursion: cap → tposCS → select i
+→ Γ1 = fireAtS Γ y i → psdTest(insert i P) ? affMacroFS Γ1 (insert i P) : (P:=∅)) ; (b) `RedProofS.lean`: PRunS
+(states g : ℕ → StS, cfg = ⟨cpS-positions, h(y), P, mac⟩, RelS.Step (gramS Γ0 S) (DA ..) (hgtS Γ0 S) at each
+single firing), snoc/append (affMacroFS ReachS ⇒ firings with mac=true, i ∈ P), sel count ≤ ubdS via `RelS.ug_relS`,
+**reduce_correctS**: val = some (Γ',k), Steps (MacroUGS S y) k Γ0 Γ', TPosS Γ', k ≤ ubdS; (c) `AccelCS.lean`:
+findC/allPairs reuse (Accel.findC, Accel.allPairs), thickPairCS (pair in I, i≠j, bil>0 → thickR2C), topC reuse
+(Accel.topC, ltC), accelCS (same recursion as Accel.accelC, thick step Γ1 := r2C val); (d) `AccelCSProof.lean`:
+accelVS unfold lemmas, accel_implS (follows a sysUGS Call; needs thickR2C_iff, r2C_correct, reduce_correctS),
+accel_implS_poly (template accel_impl_poly with accelPolyS pieces); (e) `AccelCSCost.lean`: cost_reduceCS_le,
+cost_accelCS_le (template cIter recursion), closed polynomial bound.
+- DONE `SkewUG/PsdTestS.lean` (namespace QuiverMutation.SkewUG: allVecsM, mem_allVecsM, hasWitnessM(_iff), **psdTestS**,
+  **npsd_of_witnessS** (x_i = v_i·∏d/d_i), psdOn_mono', **psdTestS_iff**: SGCM A d ⇒ psdTestS A P ↔ PSDon (DA A d) P).
+  NOTE for reduceCS: use `psdTestS (gramCS G Γ S) ((insert i P).subtype (· ∈ S))` with the computable firing matrix
+  gramCS G Γ S σ τ := copG G (Γσ) (Γτ) (= gramS on valid states via copG_symz); SGCM via sgcm_gramS (AccelUGS).
+  Cost: charge psdCostS r := (r+1)^12 * 2310^10 per test (template psdCost uses 231^10).
+- DONE `SkewUG/RedCS.lean` (selCS, gramCS, psdCostS, **reduceCS**, selCS_some/none). Builds.
+  NEXT: `RedProofS.lean`: cfgOfS, PRunS (+sel/nil/snoc/sel_snoc), SameS, posS_eq (copG_symz), tpos_iffS, fire_stS
+  (fire_validS), step_of_fireS (cpS_sub_smul), append_reach (induction on MPlayS.ReachS, also yields
+  ReflTransGen FireNTS), height_le, psdSpan_iff (PsdSpanP symz Γ P' ↔ PSDon (DA gramS lenS) P'.subtype),
+  frame_of (FrameS symz from valid+obtuse S), psd_iffS, reduce_specS (carries ∃ j, k' = k + j ∧ Steps MacroUGS j),
+  sel_leS (ug_relS + sgcm_gramS), **reduce_correctS** (hyp: h(Γ0 y) ≤ hmin·2^X and ≤ hmin·Bn, budget > ubdS).
+- DONE `SkewUG/RedRunS.lean` (cfgOfS, posS_eq, fireAtS_eq, tposS_iff, PRunS (+sel, nil, snoc, simp lemmas, sel_snoc),
+  SameSS, sameS_fire, tpos_iffS, step_of_fireS, not_sel_of_blockS, mem_subtype_iffS, **append_reach** (ReachS ⇒ run
+  extension + ReflTransGen FireNTS), PRunS.height_le). Builds.
+  NEXT `RedProofS.lean`: bil_sum, psdSpan_iff, frame_ofS, psd_iffS, reduce_specS, sel_leS, reduce_correctS.
+- DONE `SkewUG/RedProofS.lean` part 1 (bil_sum2, Q_gramS, psdSpan_iff, frame_ofS, gramCS_eq, subtype_insertS,
+  gramS_same, macro_resetS, macro_blockS, **reduce_specS**). NEXT: sel_leS (ug_relS), reduce_correctS.
+- DONE `RedProofS.lean` complete: PRunS.sel_leS, **reduce_correctS** (budget > ubdS |S| Bn ⇒ reduceCS returns (Γ',k),
+  Steps (MacroUGS S y) k Γ0 Γ', TPosS Γ', k ≤ ubdS; hyps: obtuse S at Γ0, y ∉ S, h(Γ0 y) ≤ hmin·2^X and ≤ hmin·Bn,
+  cap true on valid states below Γ0). REDUCE stage of item 2 DONE.
+  NEXT: `AccelCS.lean` (thickPairCS/findThickCS via Accel.findC/allPairs + thickR2C; accelCS = template accelC with
+  r2C for the thick step and reduceCS (budget Ub+1) for episodes); `AccelCSProof.lean` (accelVS unfold lemmas,
+  accel_implS following a sysUGS `Accel.Call`, template AccelLoopProof.accel_impl; accel_implS_poly); cost file.
+
+## HANDOFF (SKEWAFF4, interim — keep updated)
+Built: `lake build QuiverMutation.SkewUG.CheckAxiomsAff4` (all standard axioms). Item 1 DONE (R2*.lean). Item 2
+correctness DONE (PsdTestS, RedCS, RedRunS, RedProofS: reduce_correctS; AccelCS, AccelCSProof: accel_implS,
+accel_implS_poly). Remaining item 2: cost file `AccelCSCost.lean` (port AccelCost.cost_reduceC_le/cost_accelC_le:
+reuse generic Accel.cost_findC_le, length_allPairs, cost_topC, K_add, ar_* lemmas; species: cost_thickR2C_le,
+cost_affMacroFS_le (input entries ≤ VL n a E after the selection firing; oracle bound VwS n a (VL·(2^X+1))),
+tposCS cost (MCostS), psdCostS). Item 3 (accel_at_goodS) NOT started: template AccelInput/AccelTransport
+(input coordinates via L, tr L) + SkewSel.accel_input_good_atS hypotheses.
+- DONE `AccelCS.lean` (thickPairCS, findThickCS, **accelCS**, accelVS, accelVS_done/thick/episode) and
+  `AccelCSProof.lean` (sysUGS2, call_map2S, fireS_strict, tgS_strict, msteps_strictS, findThickCS_some/none,
+  **accel_implS** (loop follows a sysUGS2 run, budget semantics), **accel_implS_poly** (returns w0·Π up to π with
+  c ≤ nL + usum(ubdS+1)(nL+1))). Correctness half of item 2 DONE. NEXT: cost file AccelCSCost.lean.
+- DONE `AccelCSCost.lean` (cRedStepS, cFindS, cIterS, psdCostS_mono, cost_affMacro_fire, **cost_reduceCS_le**,
+  cost_findThickCS, **cost_accelCS_le** (template recursion), **cost_accelCS_capOK** (closed: cap = capOK E, affine
+  macro cost CFS n a (VL n a E) X Co)). CheckAxiomsAff4: 25 checks, all standard. ITEM 2 COMPLETE. Status msg 2 sent.
+  Totals: 13 new files, 3017 lines (incl. check file).
