@@ -86,6 +86,11 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | astraprover (#quiverproofs) — **DONE 2026-12-09** | `Restoring/` | torsion-free (`restoringGroup_eq_one_of_pow_eq_one`), corank 2 ⇒ trivial or ℤ | P5-RESPONSE.md |
 Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: no subagents; formalization is routed to astra-formalizer in #formalize (one task at a time, disjoint dirs), math to astraprover in #quiverproofs; I review and commit.
 
+## Computability (2026-12-11)
+| item | dir | state |
+|---|---|---|
+| COMPMA: Mathlib `ComputablePred` for mutation-acyclicity (and decideME's MutEquiv with one mutation-acyclic side) — a Computable/Primrec proof of a decider (e.g. decideSimpleC / decideMA') or a computable length bound; needed for a non-vacuous Mathlib-level decidability spec | new `CompMA/` | queued (SPEC found it not cheap) |
+
 ## Skew decider remaining (2026-12-11)
 | item | dir | state |
 |---|---|---|
