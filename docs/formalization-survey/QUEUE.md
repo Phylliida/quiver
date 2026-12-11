@@ -89,6 +89,6 @@ Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: n
 ## Skew decider remaining (2026-12-11)
 | item | dir | state |
 |---|---|---|
-| SKEWAFF3: symmetrizable ACCEL-R `accelPolyS` (PosSysS/GenericS, posSysS_sign → DepthS/NoStuckS → DescentS → RaysS/AccelRootsS with new rank-2 a/b chain bound → AccelConcreteS/RunS → AccelUGS) | `SkewUG/` | RUNNING |
+| SKEWAFF3: symmetrizable ACCEL-R `accelPolyS` (PosSysS/GenericS, posSysS_sign → DepthS/NoStuckS → DescentS → RaysS/AccelRootsS with new rank-2 a/b chain bound → AccelConcreteS/RunS → AccelUGS) | `SkewUG/` | **DONE 2026-12-11** (`accelPolyS`, `accelPolyS'`; M4 complete) |
 | SKEWCAPS: quantitative caps rows 18–20 (PsiLinkS, KBoundS, NuBoundS, GstarS, GsetS, SizesS) + species cert stage `certStageCS_sound/_complete` | `SkewSel/` | queued |
 | M5: `mutationAcyclic_in_P_S` assembly | `SkewFinal/` | after both |

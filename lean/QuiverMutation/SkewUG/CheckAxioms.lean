@@ -9,6 +9,7 @@ import QuiverMutation.SkewUG.PeriodS
 import QuiverMutation.SkewUG.RootTestB
 import QuiverMutation.SkewUG.MComplete4S
 import QuiverMutation.SkewUG.MCost2S
+import QuiverMutation.SkewUG.AccelPolyS
 
 #print axioms QuiverMutation.SkewUG.pattern_lemmaS
 #print axioms QuiverMutation.SkewUG.RelS.ug_relS
@@ -67,3 +68,18 @@ import QuiverMutation.SkewUG.MCost2S
 #print axioms QuiverMutation.SkewUG.cost_fastCore_le
 #print axioms QuiverMutation.SkewUG.bisectLen_le
 #print axioms QuiverMutation.SkewUG.cost_affMacroFS_le
+#print axioms QuiverMutation.SkewUG.AccS.nostuckS
+#print axioms QuiverMutation.SkewUG.AccS.exists_r2
+#print axioms QuiverMutation.SkewUG.AccS.r2_track
+#print axioms QuiverMutation.SkewUG.AccS.r2_shape
+#print axioms QuiverMutation.SkewUG.AccS.f3S
+#print axioms QuiverMutation.SkewUG.AccS.f2S
+#print axioms QuiverMutation.SkewUG.AccS.consecutiveS
+#print axioms QuiverMutation.SkewUG.AccS.accelrS
+#print axioms QuiverMutation.SkewUG.AccS.red_ugS
+#print axioms QuiverMutation.SkewUG.AccS.accel_exists_ugS
+#print axioms QuiverMutation.SkewUG.AccS.eq_one_of_nonnegS
+#print axioms QuiverMutation.SkewUG.AccS.dyer_simple_systemS
+#print axioms QuiverMutation.SkewUG.AccS.accel_endS
+#print axioms QuiverMutation.SkewUG.AccS.accelPolyS
+#print axioms QuiverMutation.SkewUG.AccS.accelPolyS'

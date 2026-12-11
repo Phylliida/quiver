@@ -456,3 +456,36 @@ Notation: (u,v) = bil (symz d B) u v, ℓ(u) = rootLen, ⟨u^∨,v⟩ = (u,v)/�
 - DONE: Rank2S complete: C2/e2/iota, sgcm_C2, Q_C2, cop_C2, coord_step, back_step, **r2_track**, coord_nonneg,
   cpS_add_smul, **r2_shape**, **f3S** (not thick, h(x)≤h(y) ⇒ 2h(x)<h(y)), **f2S** (not thick, h(x)≤h(y) ⇒
   ⟨x^∨,y⟩h(x) < h(y)). Builds, no sorry. NEXT: DyerS (end state), then AccelS (sys/Psi/consecutive/accelr).
+- DONE: `SkewUG/AccelS.lean` (StS, ThickMove, FireS, TPosS, sysS, PsiS, frames, psiS_thick/red, no_thick_pair,
+  **consecutiveS**, **accelrS**). Builds. NEXT: AccelUGS: stepS/runS (strategy with PSD test on DA(gramS,lenS)),
+  stepS_spec (RelS.Step), run_terminatesS, gramS/lenS/sgcm, MacroUGS/sysUGS/call_mapS, **red_ugS** (ug_relS),
+  fire validity, measS, accel_exists_ugS; then DyerS + accel_run_ugS + accelPolyS.
+- DONE: `SkewUG/AccelUGS.lean` (stepS/runS/stepS_spec/runS_terminates, gramS/lenS, FireNTS, MacroUGS, sysUGS,
+  call_mapS, ubdS (2310), psdOn_singleS, cpS_sub_smul, fire_validS, sgcm_gramS, **red_ugS**). Builds.
+  NEXT: (new file AccelRunS.lean) measS + accel_exists_ugS (template AccelUG.accel_exists_ug, thick case via
+  exists_r2; Lp=0 case via no_thick_pair.2), then DyerS (eq_one_of_nonnegS by unfolding, dyer_simple_systemS),
+  accel_run_ugS + accelPolyS (template AccelUG.accel_poly + AccelPoly).
+- DONE: `SkewUG/AccelRunS.lean` (cntS, measS, measS_le/lt, play_frameS, **accel_exists_ugS**). Builds.
+  NEXT: `SkewUG/DyerS.lean`: eq_one_of_nonnegS (unfold: W̃ = Kac.prod (At d B) (liftW d l); signs via
+  Kac.realRoot_sign + rotation Pvec as in Skew.realRootS_sign `htrans`; Kac.eq_one_of_nonneg (isCartanLike_At h)
+  At_neg; phi injective), gramB' (B'_ab = -A'_ab if a<b, A'_ab if b<a; cartan B' = A' = (cpS(Γa,Γb))),
+  dyer_simple_auxS, conj lemma reflMatS (M v) = M s_v M⁻¹ (M ∈ W), dyer_simple_systemS. Then
+  `SkewUG/AccelPolyS.lean`: accel_endS, accel_run_ugS, accelPolyS (template AccelUG.accel_run_ug/accel_poly).
+- DONE: `SkewUG/DyerS.lean` (**eq_one_of_nonnegS** by unfolding, gramA/gramB, isSymz_gramB, cartan_gramB,
+  cpS_colMat, refl_colMat, reflMatS_conjW, dyer_simple_auxS, **dyer_simple_systemS**) and
+  `SkewUG/AccelPolyS.lean` (**accel_endS**, **accelPolyS**, heightS_ge_of_simple, ubdS_mono, usum_ubdS_le,
+  **accelPolyS'**). CheckAxioms: 15 new #print axioms lines, all [propext, Classical.choice, Quot.sound]. No sorry.
+
+## HANDOFF (SKEWAFF3 final, 2026-12-11)
+**Built** (`lake build QuiverMutation.SkewUG.CheckAxioms`), namespace `QuiverMutation.SkewUG.AccS`, 2273 lines:
+AccDescS 223, NoStuckS 387, Rank2S 462, AccelS 247, AccelUGS 394, AccelRunS 168, DyerS 276, AccelPolyS 116.
+Headline `accelPolyS` (symmetrizable `accel_run_poly`): IsSymz d B, Generic φ, w0 ∈ W, P_φ = w0Δ⁺, h_min ≤ heights
+of P_φ, H₀ ≤ h_min·B, valid start Γ (DInvS) with heights ≤ H₀ ⇒ ∃ complete run of `sysUGS` (PSD-macro reductions,
+≤ ubdS r B macros modulo r vectors) ending at w0·Π (up to a permutation) with
+c ≤ n·X + Σ_{r<n} ubdS(r,B)(n·X+1), X = log₂(H₀/h_min). `accelPolyS'`: c ≤ n log₂B + n·ubdS(n,B)(n log₂B + 1).
+**Design deviation from the template (documented above):** the thick macro is the rank-2 descent of the pair to its
+obtuse pair (relational, `ThickMove`), not y ↦ ±(y − αx) (false for symmetrizable pairs); F2/F3 → f2S/f3S with the
+same factor 2. **Not done / open:** (1) the running time of one thick macro (the rank-2 descent of a pair) is not
+analysed or bounded (an affine pair needs a closed-form Euclidean division to be fast) — only the macro-step count is
+proved; (2) symmetrizable AccelCost/AccelImpl (computable version)
+and the link to the decider entry (`accel_at_good` analogue) are not ported.
