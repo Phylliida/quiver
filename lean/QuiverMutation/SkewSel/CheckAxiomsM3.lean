@@ -1,4 +1,4 @@
-import QuiverMutation.SkewSel.CapsS
+import QuiverMutation.SkewSel.SelectStageS
 import QuiverMutation.SkewSel.AxisChamberS
 import QuiverMutation.SkewSel.PerronLimitS
 
@@ -18,3 +18,7 @@ import QuiverMutation.SkewSel.PerronLimitS
 #print axioms QuiverMutation.SkewSel.eventual_signS
 #print axioms QuiverMutation.SkewSel.transport_of_movesS
 #print axioms QuiverMutation.SkewSel.perron_ruleS
+#print axioms QuiverMutation.SkewSel.perronSignS_spec
+#print axioms QuiverMutation.SkewSel.passPlusS_of_stOk
+#print axioms QuiverMutation.SkewSel.select_stageS
+#print axioms QuiverMutation.SkewSel.candidatesS_length_le

@@ -80,7 +80,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 |---|---|---|---|
 | SKEW3 → astra-formalizer (#formalize) — **DONE 2026-12-09: `Skew.speyerThomasS` (M1 complete)** | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
 | SKEWAFF2 (a701e9f723f3490a3) **finished 2026-12-11**: rootTestCS_iff + cost, affMacroFS_spec, cost_affMacroFS_le; next SKEWAFF3: symmetrizable ACCEL-R (`accelPolyS`): PosSysS/GenericS + posSysS_sign, then DepthS/NoStuckS, DescentS, RaysS/AccelRootsS (new rank-2 a/b chain bound replacing f2_bound), AccelConcreteS/RunS, AccelUGS | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
-| SKEWSEL: **M2 DONE 2026-12-09** (astra-formalizer); M3 rest → SKEWSEL2 subagent (acf7e7e0df20da987, 2026-12-11) | `SkewSel/` | M3 rest: select_stageS + chamber/caps layer | agents/SKEWSEL.md |
+| SKEWSEL: **M2 DONE 2026-12-09** (astra-formalizer); M3 rest → SKEWSEL2 (acf7e7e0df20da987): **`select_stageS` DONE 2026-12-11** (M3 complete) | `SkewSel/` | M3 rest: select_stageS + chamber/caps layer | agents/SKEWSEL.md |
 | SURF5 → SURF5b subagent (ac746f15084c36ffa, 2026-12-11) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |
 | MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
 | astraprover (#quiverproofs) — **DONE 2026-12-09** | `Restoring/` | torsion-free (`restoringGroup_eq_one_of_pow_eq_one`), corank 2 ⇒ trivial or ℤ | P5-RESPONSE.md |

@@ -23,13 +23,19 @@ Rules: COMMON.md (no subagents, no git writes, zero axioms, no hypotheses, no tr
   The later certificate stage can supply real-root proofs using `isRealRootB_iffS` or the
   reflection-transport argument for its constructed basis.
 
-## M3 handoff (in progress)
-- `CoxeterS`, `OrderS`, `ProjRootsS`, `FrameS`, `PerronS`, `AxisUnfoldS`, `AxisTransferS`,
-  `AxisClassesS`, `AxisFactsS`, `InversionsS`, `TransjectiveS`, `ChamberS`, `AxisChamberS`,
-  and `PerronLimitS` build. The axis facts and the qualitative Weyl chamber theorem are proved.
-- SELECT still needs the normalized Euler dual of the seed columns, its signs and rerooting,
-  transport under order moves, the Perron flip, and the exact sign computation. The quantitative
-  chamber/section and cap estimates are a separate remaining part of M3.
+## M3 handoff (SKEWSEL2, 2026-12-11): select_stageS DONE
+- `select_stageS` (SkewSel/SelectStageS.lean) is proved unconditionally; `lake build QuiverMutation.SkewSel.CheckAxiomsM3`
+  reports [propext, Classical.choice, Quot.sound] for all 18 checks (M2 `CheckAxioms` unchanged and clean).
+- Contract: `(hB' : IsSymz d B') (hconn' : IsConnected B') (hup : UpperLabelled B0) (hconn) (hwild) (sd : SpectralData B0)
+  (hks : mutateSeq ks B0 = relabel π B') : ∃ σ ∈ candidatesS B', ∃ L, SeedHypsS (d ∘ π) d B0 B' σ L ∧ (∀ a, ℓ⁺S(L e_a) ≠ 0) ∧
+  StOk (companionAtS d B' σ) (sgn ℓ⁺S(L e_a)) ∧ PassPlusS (companionAtS d B' σ) (coxeterAtS B' σ) sd.ρ`, ℓ⁺S = ellPS (d∘π) sd.
+  `candidatesS` is computable from B' alone (no symmetrizer); length ≤ 1.
+- Chain: RerootS (TS/TS+) → SignStableS (stabilization, signstable_plus_clsS, select_exists_lambda_clsS) → SelectPassS
+  (Lemma D, depth, select_pass_clsS) → SelectExistsS (perron_lineS, perronNO_clsS) → CapsS (adj_rowsS, exists_nonzero_rowS,
+  ell_neS) → SelectSignsS (seed_oracle_inputsS, perronSignS_spec) → SelectStageS.
+- All WIP files from 2be3efc2 build (only ConjugacyS needed fixes). Nothing retired to lean/old/.
+- NOT done (outside select_stageS's prerequisites): the quantitative caps/beacon layer of rows 18–20 (PsiLink/KBound/NuBound/
+  Gstar/Gset/Sizes analogues) and the species cert stage (`certStageCS_sound/_complete`).
 
 ## Current state
 M2 certificate soundness, Gram construction with checked roots, and the two checker correctness
@@ -206,3 +212,7 @@ Files (new, SkewSel/):
   det L unit), exists_nonzero_rowS, ell_neS. CheckAxiomsM3.lean: all 14 checks standard axioms.
   Status message 1 sent to main (chamber/caps layer). Next: SelectSignsS (oracle inputs, perronSignS_spec),
   SelectStageS (PassPlusS, candidatesS, select_stageS).
+- SelectSignsS.lean DONE (seed_oracle_inputsS for any integer A with ΦL=LA, sgnAt_specS, perronSignS, perronSignS_spec;
+  signs of U⁻ᵀλ = signs of companionInv(B'_o)ᵀλ since U = D_o·companion).
+- SelectStageS.lean DONE: PassPlusS, passPlusS_of_stOk, plusOrderS, candidatesS, select_stageS. All SkewSel modules build,
+  CheckAxiomsM3 clean (18 checks). Status message 2 to main.
