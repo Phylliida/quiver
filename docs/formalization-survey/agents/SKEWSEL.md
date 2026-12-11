@@ -267,3 +267,20 @@ NOT done (remaining caps rows 18–20 for the M5 `cert_stage_alg` analogue):
 4. GstarS (heights of simple roots on the axis): needs species slices/NuTransport/GenPSet, which are not ported.
 5. The species `cert_stage` assembly (CertStage.lean 773–1100: chamber_order, the threshold exponent mStar, CertFacts)
    and the ACCEL-R entry `accel_input_good_at`.
+
+## SKEWCAPS2 (2026-12-11): λ₋ rows, PsiLinkS, KBoundS, NuBoundS, GstarS, cert_stage assembly
+Plan: (1) `SkewSel/AdjMinusS.lean`: coxInvRS := toReal (coxUnitS B).inv; charpoly Ψ = charpoly Φ over ℝ via
+U = toReal companionS (invertible), Ψ = -(U⁻ᵀ U), Φ = -(U⁻¹ Uᵀ), charpoly_mul_comm + transpose; ellMS·ym = -ρ ellPS·yp;
+adj_coxInvS, adj_coxeter_invS, adj_rows_minusS, rows_facts_minusS, exists_nonzero_rowsS.
+(2) `PsiLinkS.lean`: psiF_phiUS with phiUS (= u qFS − pFS). (3) KBoundS/NuBoundS. (4) GstarS. (5) cert_stageS.
+### Log
+- AdjMinusS.lean DONE (builds): coxInvRS, charpoly_coxInvRS, ellMS_ym_eq, adj_coxInvS, adj_coxeter_invS, adj_rows_minusS, exists_nonzero_rowsS, ellM_neS, rows_facts_minusS (item 1).
+- PsiLinkS.lean DONE (builds): psiF_rowsS, psiF_phiUS (generic A with ΦL=LA, det L unit) (item 2).
+- KBoundS.lean DONE: K_le_gen/K_ge_gen (any integer c with entry/eigen bounds, integer weights ≤ Vm), KcS = D·Kc,
+  KgS, companionS_abs_le, K_leS, K_geS. NuBoundS.lean DONE: nu_lower_ofS, nu_lowerS (KgS n β D ≤ ν_v), K_transportS
+  (SeedHypsS: |ℓ⁺(Le_a)ℓ⁻(Le_a)|/|ℓ⁺y⁺| ≤ KcS n β D). CheckAxiomsCaps: 24 checks clean. Status msg 1 sent (items 1–3).
+- Item 4 analysis: gstar AND chamber_order (cert stage) both need the slice-chamber property of the axis chamber
+  (GenSection.SecFrame.sliceChamber: chamber simple roots w e_v, some order ⇒ Euler Gram triangular, obtuse, Gram quiver
+  = relabel of secQ B k (reflection-equivalent ⇒ connected, weights bounded by trace)). Species port of GenSection
+  (sections/moves/SecFrame/mesh/ends/phi_pos/axis_chamber with section) is required. heightsS needs no posSys_phiU'
+  (case split ±tclassS / regular via ev_phiUS_regular).
