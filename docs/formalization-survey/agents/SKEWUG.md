@@ -489,3 +489,67 @@ same factor 2. **Not done / open:** (1) the running time of one thick macro (the
 analysed or bounded (an affine pair needs a closed-form Euclidean division to be fast) — only the macro-step count is
 proved; (2) symmetrizable AccelCost/AccelImpl (computable version)
 and the link to the decider entry (`accel_at_good` analogue) are not ported.
+
+---
+# SKEWAFF4 (2026-12-11): computable symmetrizable ACCEL-R
+
+## Goal (SKEWAFF4)
+(1) computable thick macro (rank-2 descent of a pair) with cost polynomial in log heights; (2) computable species
+ACCEL-R `accelCS` (ports of AccelImpl/Reduce/ReduceProof/Loop/LoopProof/Cost/CostF) with correctness (agrees with a
+`sysUGS` run, ends at w0·Π) and polynomial cost; (3) `accel_at_goodS` in input coordinates. Status msgs after (1), (2).
+
+## Design (SKEWAFF4) — rank-2 descent on paper
+Pair (x,y) = (Γa, Γb), c = (x,y) > 0, ℓx, ℓy lengths, p = ⟨x^∨,y⟩ = c/ℓx, q = ⟨y^∨,x⟩ = c/ℓy (p,q ≥ 1).
+"A-move" = OneStep b a: y ↦ normPos(y − p x); "B-move" = OneStep a b: x ↦ normPos(x − q y).
+* **Invariants.** A continuation (h(px − y) > 0, y' = px − y) keeps (x,y') = c and lengths, so p,q are CONSTANT along
+  the descent; a flip (h(y − px) > 0) gives (x, y−px) = −c < 0: obtuse, descent ends. Flips are always lowering
+  (|h_y − p h_x| = h_y − p h_x < h_y). Heights along the chain: H_{t+1} = c_t H_t − H_{t−1}, c_t ∈ {p,q} alternating.
+* **Alternation.** After a continuation on a, the move on a again returns the old root (raising): never lowering.
+  So every R2 path alternates indices; with nostuckS, at a positive state reached by a continuation on a, the
+  b-move is lowering.
+* **Uniqueness of the lowering move for pq ≥ 4:** both lowering ⇒ p h_x < 2h_y and q h_y < 2h_x ⇒ pq < 4.
+* **Wild (pq ≥ 5): potential Ψ = h_a h_b.** Continuation on a into a positive state Γ' (then b-move lowering:
+  c' h(a') < 2 h(b), c' = p_{ab}) gives h(a) = c h(b) − h(a') > (cc'/2 − 1) h(a') ≥ (3/2) h(a'), so
+  Ψ(Γ') < (2/3) Ψ(Γ). Positive states have Ψ ≥ h_min², start Ψ ≤ (h_min Bn)², so positive state at step t ⇒
+  (3/2)^t < Bn² ⇒ t < 4(log₂Bn + 1).
+* **Finite (pq ≤ 3, T = pq − 2 ≤ 1):** three continuations impossible: h(A3) = T h(A1) − h(A0) ≤ h(A1) − h(A0) < 0.
+  So at most 3 steps.
+* **Affine (pq = 4): Euclidean jump.** w := 2x − q y, v := p x − 2y lie in the radical of (·,·) on ℤx+ℤy
+  ((w,x) = 4ℓx − qc = 4ℓx − pqℓx = 0, (w,y) = 2c − 2qℓy = 0; same for v), qv = 2w, pw = 2v (so h(v), h(w) same sign).
+  Double step (A then B) maps (x,y) ↦ (x+w, y+v) and fixes w,v; after m double steps (x+mw, y+mv). Each move:
+  s_X(Y) = Y − pX = −(y+(m+1)v), s_{Y'}(X) = X − qY' = −(x+(m+1)w) (Y' = y+(m+1)v). If h(w) < 0 go "down" (A first):
+  m* = max{m : h(x+mw) ≥ 0 ∧ h(y+mv) ≥ 0} = min(⌊h(x)/−h(w)⌋, ⌊h(y)/−h(v)⌋) (binary search, monotone linear
+  predicates); all 2m* moves are lowering continuations (h(v),h(w) < 0). Finish at (X,Y) = (x+m*w, y+m*v):
+  A-move: flip if h(Y − pX) > 0 (end (X, Y−pX)); else continuation Y' = pX − Y and (maximality) h(X+w) < 0, so the
+  B-move is a flip: end (X − qY', Y'). If h(w) > 0, swap roles (w' = 2y − px = −v). h(w) = 0 contradicts nostuckS.
+  Bound: maximality gives −h(w) > h(X) ≥ h_min or −h(v) > h(Y) ≥ h_min, so m* < h/h_min ≤ Bn: search on [0, Bn].
+  Entries: |q| ≤ 4, so queried vectors have entries ≤ E(1 + 6Bn).
+* **Thick test is well defined (needed for `hasThick` = ∃ end):** all obtuse ends of R2 from Γ have the same height
+  product: forward-tracking coords of the R2 path Γ→Γ'' in the basis of another end Γ' (coord_step), nonneg
+  (coord_nonneg), det ±1 (unimod), so h(Γ''a)h(Γ''b) ≥ (ad+bc) h1h2 ≥ h1h2; symmetric ⇒ equal.
+* **Computable macro `r2C`:** if (x,y) ≤ 0: Γ. If pq = 4: sign h(w) → affine jump (+finish) on (i,j) or (j,i).
+  Else generic loop (fuel F = 4(log₂Bn+1)+3, cap check each iteration): pick a lowering move (oracle: 0 < c h(·) <
+  2h(·)), stop at obtuse. Cost O(F(Co + n²)) + O(log Bn (Co + n)).
+
+## Log (SKEWAFF4)
+- Script `skew/scripts/rank2_fast_check.py`: 11232 positive pairs in 13 rank-2 GCMs, all checks pass (unique lowering
+  move for pq ≥ 4, Ψ-decay 2/3 for pq ≥ 5, ≤ 3 steps for pq ≤ 3, affine radical/jump = R2 end, m* < H/h_min,
+  all R2 ends have equal height product, fast algorithm returns an R2 end).
+- DONE `SkewUG/R2MathS.lean` (Low, mv, Cont, low_iff, oneStep_mv, pairStep_mv, bil_lin, mv_flip, mv_cont,
+  cont_bil/_bil_self/_cp, cont_not_low, wild_decay, finite_three, r2_track_fwd, **r2_prod_le**, **thick_iff_end**).
+- DONE `SkewUG/R2CompS.lean` (lowC, mvC, loopR2C, sFuel, affSearchC, affC, **r2C**, thickR2C; val_lowC, val_mvC,
+  stepV, iterate_fix, **val_loopR2C**). NEXT: R2CorrectS (trace of stepV: R2 + obtuse after fuelR2 Bn; affine
+  correctness; r2C_correct), then R2CostS.
+- DONE `SkewUG/R2CorrectS.lean` part 1 (copG_symz, cont_low, fuelR2, kap, low_of_pos, stepV_eq, stepV_spec,
+  stepV_R2, iter_R2, iter_inv, pos_succ, pos_le, wild_trace, finite_trace, **trace_obtuse**). NEXT: affine part
+  (new file R2AffS.lean: radical lemmas, J/Mid, J_step, m*, search val, finish ⇒ aff_correct), then r2C_correct.
+- DONE `SkewUG/R2AffS.lean` (wA, vA, Jst, aff_rad, aff_bil, aff_cp, aff_id1/2, aff_hv, aff_step1/2, aff_reach,
+  aff_yroot/xroot, mstar, aff_char, **aff_correct**: affC returns an obtuse R2 end when heights ≤ h_min·Bn ≤ h_min·R).
+  NEXT: R2MainS (r2C_correct: dispatch obtuse/affine both directions/zero-sign impossible/loop; thickR2C_iff), R2CostS.
+- DONE `SkewUG/R2MainS.lean` (**r2C_correct**, **thickR2C_iff**) and `SkewUG/R2CostS.lean` (cLoop, cAff, cR2, VL, VA,
+  VR, small_add, copG_abs_le, small_cvec, cost_lowC/mvC, small_mvC, **cost_loopR2C**, small_loopR2C, small_affvecs,
+  **cost_affC**, small_affC, abs_le_four_of_mul, **cost_r2C_le**, **small_r2C**, **cost_thickR2C_le**, **cR2_le**:
+  cR2 n Co Bn (fuelR2 Bn) ≤ 100(log₂Bn+2)(n²+n+Co+1)). `CheckAxiomsAff4.lean`: 13 checks, all standard.
+  ITEM 1 COMPLETE (R2* files: 1550 lines). Status message 1 sent.
+- NEXT (item 2): port AccelReduce/ReduceProof (species reduceCS with affMacroFS; PRun with RelS.Step on gramS/DA),
+  AccelLoop/LoopProof (accelCS with thickR2C/r2C; follows a sysUGS run), AccelCost (cost_accelCS_le).
