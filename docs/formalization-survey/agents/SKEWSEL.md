@@ -238,3 +238,32 @@ Plan (cert stage first, it is self-contained; then caps):
   coordinates real roots of the Gram quiver, StOk with g-signs), valid_reorderS, theoremA_coreS_at (explicit τ),
   partPerm_cross, cost_certStageCS_le ≤ cCertS, cCertS_le ≤ 10⁹(n+2)³⁶(n+size Xc+2)(f+1).
   CheckAxiomsCaps.lean added. Next: SizesS (coxUnitS entry bounds), then caps.
+- SizesS.lean DONE: generic eigenvalue_le_of_rowsumS / rho_sub_one_ge_of_rowsumS (any integer matrix with
+  row sums ≤ L), coxUnitS_abs_le ((1+β)^n), coxUnitS_rowsum_le, coxUnitS_eigenvalue_le, coxUnitS_rho_sub_one_ge.
+- GsetS.lean DONE: ev_coxPowS, gset_coreS (species gset_core: unimodular P, IsSymz d0 B0 Gram quiver, λ± left
+  eigenvectors of coxUnitS B ⇒ coordinates of coxPowS B m e_k nonzero, sign-coherent with sgn(θρ^{2m}λ₊+λ₋),
+  |x_i|·h ≤ |θρ^mλ₊ + ρ^{-m}λ₋|), signs_gsetS (g-sign vector = g·sgn pattern; feeds hst of certStageCS_complete).
+  Next: AdjBoundsS (adj_entry_boundsS for coxUnitS, rows_factsS: ρ≤Λ, ρ−1 bound, adjugate row bounds).
+- AdjBoundsS.lean DONE: adj_entry_boundsS (cC caps of adj(μI − coxUnitS B) entries, Liouville lower bound),
+  rows_factsS (SeedHypsS setting: det(ρI−Φ_in)=0, ρ ≤ LamN, (ρ−1)(LamN+1)^{n−1} ≥ 1, λ₊ row entry caps).
+- CheckAxiomsCaps.lean: 14 checks, all [propext, Classical.choice, Quot.sound]. M2/M3 CheckAxioms still build.
+
+### SKEWCAPS HANDOFF (2026-12-11)
+Built: `lake build QuiverMutation.SkewSel.CheckAxiomsCaps` (CertStageS 679, SizesS 162, GsetS 136, AdjBoundsS 118,
+CheckAxiomsCaps 21 lines). Nothing retired, no upstream edits.
+Cert stage contract (for M5): run `certStageCS d B' σ (coxeterAtS B' σ) Xc fuel Γ`. Completeness needs an order π' of Γ
+with `IsAcyclicGramS (diag G') G'` (G' = gramAt U Γ π', U = companionAtS d B' σ), `IsUnit det (colMat (Γ∘π'))`, the cap at
+all levels i' ≤ i ≤ fuel, level-i coordinates real roots of `cartan (quiverOfGramS diag G')`, and StOk of the g-signs.
+`gset_coreS` gives the sign/cap facts from ψ = θλ₊+λ₋ > 0 on the columns of P (take B := relabel σ B', so that
+coxUnitS B = coxeterAtS B' σ), and `signs_gsetS` turns StOk(g·sgn pattern) into the hst hypothesis.
+NOT done (remaining caps rows 18–20 for the M5 `cert_stage_alg` analogue):
+1. λ₋ part of rows_facts: species adj(ρ⁻¹I − Φ) rank one along y⁻ℓ⁻ᵀ. Route: from coxPowS_preserves, U Φ U⁻¹ = Φ⁻ᵀ
+   over ℝ, so charpoly Φ⁻¹ = charpoly Φ and ρ⁻¹ is simple. Then use adjugate_simple_eig at ρ⁻¹ with ym,
+   ellMS_coxeter, ellMS·ym ≠ 0, and qFS nonvanishing (axisFactsS pq_ne .2).
+2. PsiLinkS `psiF_phiU` (σψ_j = t^j κ φ_{A/t^{2j}} ∘ L). This needs item 1 plus `adjugate_conj` and `conj_rank_one_apply`
+   (generic, in PsiLink).
+3. KBoundS/NuBoundS: K_le/K_ge and ν lower bound with weighted adjugate sums `(Uᵀ adj(ρI−Φ))`. U now has diagonal d,
+   so the weights are ≤ β·max d. These are needed only for the ACCEL-R good-input/heights caps.
+4. GstarS (heights of simple roots on the axis): needs species slices/NuTransport/GenPSet, which are not ported.
+5. The species `cert_stage` assembly (CertStage.lean 773–1100: chamber_order, the threshold exponent mStar, CertFacts)
+   and the ACCEL-R entry `accel_input_good_at`.
