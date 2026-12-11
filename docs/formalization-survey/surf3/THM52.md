@@ -129,3 +129,15 @@ be mates/crossing for every such P, then u,u' are an exact pair ⇒ `no_exact`.
   c,c' both ~ d,e ⇒ exact twins ✗).
 Recommended next step: close the n = 8 gaps of (O3)/(O4) (or refactor `no_double`, `no_exact`, `claw` to
 "MND except at one vertex b" with b not in the configuration), then assemble LocCrit.
+
+## Status after SURF5d (2026-12-11): DONE
+HT closed without an n = 8 gap, by mutation + gluing at a cut vertex (FeST/Pendant.lean, Orient.lean,
+Matching.lean, MainThm.lean; std axioms):
+* orient (`MND.no_acyc`/`MND.orient`): T = μ_b S has a ⇒ c. T∖b is decomposable by `pendant_dec` ({a,c} is a
+  pendant pair at the unique z ∈ Z_ac; glue1 at z with all leaves of z put on the side of a, c; |Z_ac| ≤ 1 by
+  claw + no_K4; Z_ac = ∅ contradicts connectivity of a would-be MinNonDec T∖b). So T is MND ⇒ `no_double` ✗.
+* matching (`MND.no_diamond`/`MND.matching`): oriented diamond ⇒ T = μ_v S has a claw; `claw_of` (claw lemma
+  needing only deletions outside the claw) ⇒ exact pair in T; twins (c,c') pull back to S ✗; anti-twins (w,c) ⇒
+  in T∖v, w and c are leaves at the second in-neighbour of w ⇒ `leaves_dec` (glue1) ⇒ T MND ⇒ `no_exact T` ✗.
+* `MND.locCrit`, `fest_thm_5_2` (MinNonDec ⇒ card ≤ 7), `fest_classification`, `fest_classification_iff`,
+  `fest_main_theorem` (surface form).

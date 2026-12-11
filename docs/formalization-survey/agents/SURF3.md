@@ -430,3 +430,11 @@ HT (LocCrit.orient: no acyclic triangle; LocCrit.matching: no diamond) ⇒ assem
 - DONE (std axioms): Pendant.lean `leaves_dec` (two leaves at a cut vertex ⇒ dec, via glue1); FeST/Matching.lean
   (`claw_of` = claw lemma needing only deletions outside the claw, `MND.diamond_anti`, `MND.no_diamond`,
   **`MND.matching`** = LocCrit.matching). NEXT: assembly ⇒ Thm 5.2, then Main Theorem + iff.
+- DONE (std axioms): FeST/MainThm.lean: `MND.locCrit`, `MND.elim`, **`fest_thm_5_2`** (MinNonDec S ⇒ card ≤ 7),
+  **`fest_classification`** (conn. skew mut-finite, n ≥ 3 ⇒ Decomposable ∨ IsExceptionalType),
+  **`fest_classification_iff`**, **`fest_main_theorem`** (surface form via decomposable_iff_gluing_conn).
+  CheckAxioms imports MainThm; all SURF5d headlines print [propext, Classical.choice, Quot.sound].
+
+## SURF5d HANDOFF (2026-12-11): FeST Thm 5.2 and the Main Theorem are DONE.
+Build: `lake build QuiverMutation.FeST.CheckAxioms`. New files: Pendant.lean (394), Orient.lean (185),
+Matching.lean (277), MainThm.lean (92). No sorry/native_decide. Nothing left in the FeST plan.

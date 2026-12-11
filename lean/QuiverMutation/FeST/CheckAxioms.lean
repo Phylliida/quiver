@@ -11,6 +11,7 @@ import QuiverMutation.FeST.ND
 import QuiverMutation.FeST.NE
 import QuiverMutation.FeST.Three52
 import QuiverMutation.FeST.Acyc
+import QuiverMutation.FeST.MainThm
 
 open QuiverMutation.FeST
 #print axioms Bmat_decomposable
@@ -77,3 +78,18 @@ open QuiverMutation.FeST
 #print axioms QuiverMutation.FeST.MND.in_le_two
 #print axioms QuiverMutation.FeST.MND.out_le_two
 #print axioms QuiverMutation.FeST.MND.acyc_types
+
+-- SURF5d
+#print axioms QuiverMutation.FeST.pendant_dec
+#print axioms QuiverMutation.FeST.leaves_dec
+#print axioms QuiverMutation.FeST.claw_of
+#print axioms QuiverMutation.FeST.MND.val_le_four
+#print axioms QuiverMutation.FeST.MND.no_acyc
+#print axioms QuiverMutation.FeST.MND.orient
+#print axioms QuiverMutation.FeST.MND.no_diamond
+#print axioms QuiverMutation.FeST.MND.matching
+#print axioms QuiverMutation.FeST.MND.locCrit
+#print axioms QuiverMutation.FeST.fest_thm_5_2
+#print axioms QuiverMutation.FeST.fest_classification
+#print axioms QuiverMutation.FeST.fest_classification_iff
+#print axioms QuiverMutation.FeST.fest_main_theorem
