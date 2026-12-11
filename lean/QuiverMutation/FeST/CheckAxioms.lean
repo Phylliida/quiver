@@ -8,6 +8,7 @@ import QuiverMutation.FeST.Twin
 import QuiverMutation.FeST.Three
 import QuiverMutation.FeST.Glue2
 import QuiverMutation.FeST.ND
+import QuiverMutation.FeST.NE
 
 open QuiverMutation.FeST
 #print axioms Bmat_decomposable
@@ -67,3 +68,6 @@ open QuiverMutation.FeST
 #print axioms MND.cut_or_two
 #print axioms MND.no_double
 #print axioms MND.simple
+
+-- SURF5c
+#print axioms QuiverMutation.FeST.MND.no_exact

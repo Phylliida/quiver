@@ -329,3 +329,51 @@ Experiments (surf3/scripts5b): dec quivers up to order 6 (dec_6.pkl), all min-no
   no_K4 + simple; K4−e: (α)/(γ) ⇒ exact pairs ⇒ NT/NAT0, (β) hollow ⇒ HT), orient (acyclic ⇒ hollow ⇒ HT).
 - Session end: killed the order-7 min-non-dec enumeration (minnd7.py, >1.5 h on 62 cores, unfinished) to free
   the machine; rerun with `python3 scripts5b/minnd7.py 7` (needs dec_6.pkl) if the data is wanted.
+
+# SURF5c (resumes SURF5b; same journal)
+
+## SURF5c Goal
+NT, NAT0, HT, assembly ⇒ FeST Thm 5.2 (`MinNonDec S → card V ≤ 7`); then `fest_classification` + iff.
+Rules: COMMON.md (no subagents, no git writes, context economy).
+
+## SURF5c Log
+- 2026-12-11 start: read COMMON, THM52.md, SURF5b sections. Surveying FeST Lean API (FibSys, MND, ND, K4).
+- Design (SURF5c, after long deliberation). Mutation route rejected: `Decomposable.gmutate` gives "μ_b(S) MND or
+  μ_b(S)∖b MND" — kills acyclic triangles (μ_b ⇒ double edge ⇒ no_double) for n ≥ 9 but NOT n = 8 (μ_b(S)∖b
+  may be MND of order 7). So direct route. KEY TOOL = SND with a witness: P = E ∪ C ∪ {w(,w2)} (|P| ≤ 7 < n),
+  FibSys Ψ of S|P (`fib_set`); in Ψ the exact pair is (A) gadget [twins: one fibre of t = ({x,x'},O,I);
+  anti: crossing g1 = ({x},{x'},I), g2 = ({x'},{x},O)] or (B) disjoint stars, C saturated, every nbr of C in P
+  is a ±twin of x within P. Choosing w adjacent to C but not a ±twin within P forces (A).
+  NE ("no exact pair", ε = ±1) plan: (1) |C| ≤ 4 (ε-version of twin_nbr_le_four); (2) small-C: |O|,|I| ≤ 1
+  (witness on a 2-fibre ⇒ dead end ✗; (B) ⇒ third ±twin ⇒ C singletons ✗; no witness ⇒ closed/cut);
+  (3) |E| ≤ 2 (3 pairwise exact in a FibSys with all pairs sharing triangles ✗; witness w (+w2) forces it);
+  (4) Φ_x: x''s triangles ⊆ {x'} ∪ C; re-insert via GlueX (A = {x,x'}, B = C, Φ = explicit gadget FibSys,
+  Ψ = Φ_x; works when C2' holds): twins with o,i in one x'-triangle (TE), anti with one-sided x'-triangles;
+  leftover: twins with o,i in different x'-arcs (S(o,i)=1: third triangle q=({o},{i},Z), Z ⊆ C-twins ⇒ SND
+  ✗; S(o,i)=0: outer nbrs U of o,i are anti-pattern o→w→i ⇒ saturated ⇒ w ∈ E ✗), anti with two-sided
+  x'-triangle ({x'},{i},{o}) (S(i,o)=1: outer nbrs saturated ⇒ w ∈ E ✗; S(i,o)=0: crossing ⇒ z C-twin ⇒ SND ✗).
+  GlueX (new, FeST/GlueX.lean): glued system = Φ's A-meeting + Ψ's non-A-meeting triangles; needs Φ-rows of A,
+  Ψ-rows of D correct, X1 (Φ A-tri ⊆ A∪B), X2 (Ψ A-tri ∩ D = ∅), C1 only for B-vertices on both sides,
+  C2' on B×B. Φ may be an explicit gadget FibSys (FibSys.ofTris).
+- DONE (build OK): FeST/Exact.lean (`FibSys.pair_cases` (ε-TL2), `pair_nbr_two`, `card_nbr_le_four_of_cross`,
+  `only_of_mate`, `mat_of_only`, `contrib_row`, `contrib_third`, `same_fibre_of_mate/_cross/_nonadj`,
+  `MND.snd` (FibSys of S|P, |P| < n), `exact_rowε`, `pair_row_snd`, `MND.pair_nbr_le_four`);
+  FeST/GlueX.lean (`GlueX`, `sys`, `glue_mat`, `glue_dec`, `FibSys.one/two`); FeST/NE.lean (`no_outer`,
+  **`side_le_one`** = small C: |{c : S x c = σ}| ≤ 1 for an exact pair). NEXT: S3 (no third exact member),
+  then Φ_x analysis (S4).
+- DONE: `MND.pair_C_le_two`, **`MND.no_third`** (no three pairwise exact vertices; FibSys lemmas `nonadj_rel`,
+  `disj_rel`, `two_partners`, `nonadj_in_tri_le_two`, `nonadj_nbrs_le_four` in Exact.lean). NEXT S4 (Φ_x):
+  4a x''s Φ_x-triangles ⊆ {x'} ∪ C (else no_third); GlueX with gadget ⇒ done unless residual:
+  R1 twins, o,i in different x'-triangles; R2 anti, o,i in one x'-triangle ({x'},{i},{o}). Sub-cases on S o i;
+  tools: `share_of_witness` (SND P ⊇ {x,x',o,i,w}(+w2) forces x,x' to share a Θ-triangle), gadget structure.
+- DONE (build OK): NE.lean `no_row_twin`, `share_of_witness`, `xtri_sub` (4a), `glue_pair` (GlueX for E={x,x'}),
+  `glue_twin`, `glue_anti` (gadget FibSys.one/two), `C2_of_oi`, FibSys `sumA_zero/sumA_eq/contrib_of_pos/
+  mat_eq_contrib_of_share`. NEXT: residual lemmas `resid_twin` (R1), `resid_anti` (R2), then `no_exact`.
+- DONE (build OK, no sorry): NE.lean `twin_gadget`, `two_tris`, **`resid_twin`** (R1, ~350 lines). NEXT: R2 =
+  `resid_anti` (anti, o,i in one x'-triangle r=(x'→i→o)): Case A S o i=-1 ⇒ U-vertices anti-pattern via
+  anti-gadget in Θ ⇒ saturated in Φ ⇒ N(w)={o,i} ⇒ no_row_twin; Case B S o i=0 ⇒ q=({o},{i},Z), z C-twin ⇒
+  w2 + Θ crossing gadget ⇒ ✗. Then `no_exact` (glue_twin/glue_anti + resid).
+- DONE (std axioms): **`MND.no_exact`** (NE.lean): no exact pair (ε = ±1), i.e. NT + NAT0 both done.
+  Pieces: `side_le_one`, `no_third`, `glue_twin/anti`, `resid_twin`, `anti_gadget`, `resid_anti`.
+  Files: Exact.lean (~560 lines), GlueX.lean (~250), NE.lean (~1700). CheckAxioms imports NE.
+  NEXT: HT (orient: no acyclic triangle; matching: no diamond), then LocCrit assembly ⇒ Thm 5.2.
