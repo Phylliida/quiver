@@ -61,3 +61,18 @@ Next (if resumed): second MISC item = short assessment of the CEP-free (r+3)-nor
 
 ## Log (MISC2)
 - 2026-12-09: read COMMON, HANDOFF, Dichotomy/PathBound/SeedRE/Instances. Plan above. Starting COnly.lean.
+
+# MISC3 (continuation, 2026-12-11)
+
+## Goal (MISC3)
+Same as MISC2: (1) C-alone dichotomy, complete; instances 244/64/62/38. (2) CEPFREE-ASSESSMENT.md (+formalize if feasible).
+
+## Log (MISC3)
+- 2026-12-11: read COMMON + journal. Step 1: build CheckAxioms + COnly*.lean (WIP from 942aefbd).
+- 2026-12-11: BUILD CHECK: CheckAxioms, COnly, COnlyInstances all build (no sorry/axiom/native_decide); all 37
+  #print axioms in CheckAxioms = [propext, Classical.choice, Quot.sound]. MISC2's WIP was in fact complete:
+  COnly.lean (306 l.): IsCMat, IsCMatUpTo, rePred_isCMat(UpTo), exchange_eq_cmat (B_t = C_tᵀB₀C_t, all skew B₀),
+  seedOf_eq_of_C_eq, isPrincipalSeed(UpTo)_iff, computablePred_isCMat(UpTo)_iff, CMatOnlyBoundedBy/UpTo,
+  cmatC_dichotomy(_upTo), inBox_exchange_of_inBox_cmat (|b| ≤ n²M²K), CPathBoundedBy, cmatC_dichotomy_path.
+  COnlyInstances.lean (72 l.): klrSource (244: labelled+upTo+RE, path), N (64), N3 (62), exists 38 (incl. path).
+  Reviewed statements: faithful to goal 1. GOAL 1 DONE. Next: status msg to main, then CEPFREE-ASSESSMENT.md.
