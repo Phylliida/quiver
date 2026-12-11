@@ -392,3 +392,62 @@ macro cost (MCostS, MCost2S: cost_affMacroFS_le; NOT yet committed at time of wr
   (thick moves, Euclidean division α=2 → symmetrizable analogue), (6) AccelUGS red_ug with PSD macros: use
   `ug_relS` + `affMacroFS_spec`; pd plays: `play_lengthS`/`posPlay_len_PD`. First concrete lemma to write:
   `PosSysS` + `GenericS` defs and `posSysS_sign` (positive real roots of cartan B are the φ-positive ones).
+
+---
+# SKEWAFF3 (continuation, 2026-12-11): `accelPolyS`
+
+## Goal
+`accelPolyS`: symmetrizable `accel_run_poly` (ACCEL-R macro-step count ≤ nX + Σ_r ubd(r,B)(nX+1), run ends at
+the simple system w0·Π). Unconditional (pattern lemma = `pattern_lemmaS` inside `ug_relS`).
+
+## Design (SKEWAFF3) — new math
+Notation: (u,v) = bil (symz d B) u v, ℓ(u) = rootLen, ⟨u^∨,v⟩ = (u,v)/ℓ(u) ∈ ℤ (real root u), s_u = reflMatS d B u.
+* **Template macro fails.** The skew macro y ↦ ±(y − αx) (and `f2_bound`) is false for symmetrizable pairs:
+  rank 2, A = [[2,−5],[−1,2]], d = (1,5), β₁ short, β₂ long, φ(β₁)=φ(β₂)=0.2; x = 4β₁+β₂ (h=1),
+  y = 5β₁+β₂ (h=1.2) are positive roots, (x,y)=5, a=⟨x^∨,y⟩=5, b=⟨y^∨,x⟩=1, h(y)<a h(x) (sign change) but
+  h(ax−y)=3.8 > h(y): the move RAISES the height. (The good move is x ↦ y−x = β₁, i.e. reflect the LOW root.)
+  The normalized chain g_k = h_k/√ℓ_k satisfies g_{k+2} = √(ab) g_{k+1} − g_k, so "h(x)<h(y)" says nothing
+  about the direction of the chain when ℓ_x ≠ ℓ_y.
+* **New thick macro (uniform for finite/affine/hyperbolic pairs):** for a positive pair (Γi,Γj) the macro is a
+  *rank-2 descent* on indices {i,j} (DSteps: replace one by ±s_other(it), height strictly drops) ending at an
+  obtuse pair (β₁,β₂) (= canonical simple system of ⟨s_x,s_y⟩); it is *thick* if h(β₁)h(β₂) ≤ h(x)h(y)/2.
+  Relational definition (no closed form needed for the count).
+* **Rank-2 lemma (replaces f2_bound/F2/F3).** x,y ∈ P, (x,y)>0, terminal obtuse (β₁,β₂) reached by DSteps:
+  x = p₁β₁+p₂β₂, y = q₁β₁+q₂β₂, p,q ∈ ℕ², p₁q₂−p₂q₁ = ±1 (Kac sign for the 2×2 GCM C₂ = (⟨β_i^∨,β_j⟩),
+  `IsRR.sign`, + lattice tracking). Then h(x)h(y) ≥ (p₁q₂+p₂q₁)h₁h₂, so NOT thick ⇒ p₁q₂+p₂q₁ = 1 ⇒
+  {x,y} = {β₁, qβ₁+β₂} (or swapped) with q ≥ 1 (positivity of (x,y), obtuse) and q h₁ < h₂. Hence
+  (F3') not thick, h(x) ≤ h(y) ⇒ h(x) < h(y)/2;
+  (F2') not thick, h(σ) ≤ h(y), p = ⟨σ^∨,y⟩ ⇒ h(y) > p h(σ) (as h(y) − p h(σ) = h₂ − q h₁ − ⟨β₁^∨,β₂⟩h₁ > 0).
+  Constants unchanged (factor 2), so the step counts of the template carry over verbatim; `heights_ne` is not
+  needed (F2'/F3' use ≤).
+* **NoStuckS** (needed for the rank-2 descent to end obtuse): positive pair u,v ∈ P with no decreasing step
+  means a h(u) ≥ 2h(v), b h(v) ≥ 2h(u) (so ab ≥ 4). Chain F_{k+2} = −s_{F_{k+1}}F_k = (c/ℓ_{k+1})F_{k+1} − F_k
+  (c = (u,v) constant, ℓ alternates). Invariant I_k: (c/ℓ_{k+1})H_{k+1} ≥ 2H_k ⇒ H_{k+2} ≥ H_k and I_{k+1}
+  (uses ab ≥ 4). So both chains (u,v,…) and (v,u,…) stay in P; s_u G_{j+1} = −F_j; even subsequence
+  E_{m+2} = (ab−2)E_{m+1} − E_m with (E,E)=2ℓ, (E_m,E_{m+1}) = (ab−2)ℓ ⇒ injective (template chain_inj
+  argument, T=ab−2 ≥ 2; T=2: arithmetic progression, E_1≠E_0 by linear independence) ⇒ infinitely many
+  roots of P inverted by s_u: contradiction with `posSys_inv_finiteS`.
+* **DyerS** (end state = w0 Π): as `dyer_simple_aux` with Gram coroot matrix A'_{ik} = ⟨Γ_i^∨,Γ_k⟩ = cartan B'
+  (B' skew-symmetrizable, d' = ℓ(Γ_i)); `eq_one_of_nonneg` for symmetrizable via unfolding (Skew/UnfoldS:
+  prod_liftW_phi, rotation sign argument as in realRootS_sign, then Kac.eq_one_of_nonneg for At).
+* UG reductions: copy of UGStrategy.step with PSD test on S = D·A (`stepS`), runs satisfy `RelS.Step`, count by
+  `ug_relS` (ubdS r B = r + (r+1)((r+1)^10(2·mexp 2310 B + 2))).
+
+## Plan (SKEWAFF3 files, all in SkewUG/)
+1. AccDescS: cpS, DStepS, DInvS (pos, unimod, gen via IsWgenS), DStepS.inv/ev_le, symmetrizable IsW facts,
+   invW_finiteS, posSys_inv_finiteS.
+2. NoStuckS: chains, nostuckS.   3. Rank2S: rank-2 descent existence, nonneg combos, F2'/F3'.
+4. DyerS.   5. AccelS: StS, sysS, Psi, consecutiveS, accelrS.   6. AccelUGS: stepS/runS, red_ugS,
+   accel_exists_ugS, accel_run_ugS, **accelPolyS**.
+
+## Log (SKEWAFF3)
+- Read COMMON, handoff, templates (AccelPoly/UG/Concrete/Roots/Count, Descent, Dyer, NoStuck heads). Design above.
+- Script `docs/formalization-survey/skew/scripts/rank2_macro_check.py`: 17840 positive pairs in rank-2 GCMs
+  (a,b) ∈ {(1,1)…(2,5)}, random heights: rank-2 descent always ends obtuse with x,y ∈ ℕβ₁+ℕβ₂ (det ±1), F2'/F3'
+  never violated; the template macro raises h(y) in 580 cases, all non-symmetric (a≠b).
+- DONE: `SkewUG/AccDescS.lean` (cpS, refl_eq, cpS_mul/pos_iff/self, DStepS, DInvS, inv_update_refl, DStepS.inv,
+  .ev_le, .frame, isW_inv, isW_symz, invW_finiteS, posSys_inv_finiteS, isW_kprod, isW_reflMatS). Builds.
+  Namespace `QuiverMutation.SkewUG.AccS`. NEXT: NoStuckS (chS chain, seq invariant, inj_of_rec, nostuckS).
+- DONE: `SkewUG/NoStuckS.lean` (useqS, inj_of_rec, seq_inv, chS + chS_root/pair/len/rec/cp/cp_swap/ev/prod/two/
+  pair2, refl_chS, **nostuckS** (u,v ∈ P, (u,v)>0, β-coefficient independence ⇒ some descent move lowers a height)).
+  Builds, no sorry. (DepthS/RaysS not needed in the new design.) NEXT: Rank2S.
