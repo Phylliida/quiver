@@ -85,3 +85,10 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
 | astraprover (#quiverproofs) — **DONE 2026-12-09** | `Restoring/` | torsion-free (`restoringGroup_eq_one_of_pow_eq_one`), corank 2 ⇒ trivial or ℤ | P5-RESPONSE.md |
 Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: no subagents; formalization is routed to astra-formalizer in #formalize (one task at a time, disjoint dirs), math to astraprover in #quiverproofs; I review and commit.
+
+## Skew decider remaining (2026-12-11)
+| item | dir | state |
+|---|---|---|
+| SKEWAFF3: symmetrizable ACCEL-R `accelPolyS` (PosSysS/GenericS, posSysS_sign → DepthS/NoStuckS → DescentS → RaysS/AccelRootsS with new rank-2 a/b chain bound → AccelConcreteS/RunS → AccelUGS) | `SkewUG/` | RUNNING |
+| SKEWCAPS: quantitative caps rows 18–20 (PsiLinkS, KBoundS, NuBoundS, GstarS, GsetS, SizesS) + species cert stage `certStageCS_sound/_complete` | `SkewSel/` | queued |
+| M5: `mutationAcyclic_in_P_S` assembly | `SkewFinal/` | after both |
