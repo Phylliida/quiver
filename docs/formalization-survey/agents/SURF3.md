@@ -394,3 +394,32 @@ contraposition), Main Theorem + iff. Plan for HT: surf3/THM52.md "HT analysis (S
   Files: Exact (561), GlueX (215), NE (1764), Three52 (51), Acyc (114) = 2705 lines.
   NEXT for successor: O2 (|Z_ac| ≤ 1, sketch in THM52.md), close the n = 8 gaps of the mutation route (or a
   direct proof) for orient/matching, then assembly + Main Theorem.
+
+# SURF5d (resumes SURF5c; same journal)
+
+## SURF5d Goal
+HT (LocCrit.orient: no acyclic triangle; LocCrit.matching: no diamond) ⇒ assembly ⇒ Thm 5.2 ⇒
+`fest_classification` + iff. Rules: COMMON.md.
+
+## SURF5d Log
+- 2026-12-11 start: read COMMON, THM52.md, SURF5c sections. Surveying API (FinalCrit, MND, Acyc, ND, NE).
+- PLAN (SURF5d, after analysis; no n = 8 gap):
+  (ORIENT) acyclic a→b→c, a→c. T := gmutate b S: T non-dec, T∖u dec (u ≠ b), T a c = 2. Show T∖b dec, then
+   T is MND ⇒ `no_double T` ✗. M := T∖b: N_M(a) = {c} ∪ Z_ac, N_M(c) = {a} ∪ Z_ac (T a w = S a w + [S b w]₊,
+   T c w = S c w − [S w b]₊, acyc_types), |Z_ac| ≤ 1 (two z,z' ⇒ claw {b,z,z'} at a unless z~z' ⇒ K4 {a,c,z,z'}).
+   By contradiction M non-dec ⇒ MinNonDec M (hmin via Decomposable.submatrix) ⇒ QConn M ⇒ Z_ac = {z}.
+   glue1 on M at cut vertex z with R = {a,c} ∪ L (L = leaves of M at z), K = rest, d = a,
+   a_K ∈ K ∖ {y0,k0} (y0 ∈ K ∩ N(z), k0 ∈ N(y0)∖z); val_M(z) = val_S(z) ≤ 4 ⇒ |L|+|K_z| ≤ 2. X1/X2 hold.
+  (MATCHING) diamond v→w, both triangles oriented (by ORIENT): w→c→v, w→c'→v, c≁c' (no_K4).
+   T := gmutate v S has claw {w,c,c'} at v. Copy of `MND.claw` needing only T∖y dec for y ∉ {v,w,c,c'}
+   (true: μ_v(S∖y)) ⇒ exact pair in T: (c,c') twins in T ⇔ twins in S ✗ no_exact; (w,c) anti in T ⇔
+   "balanced": S v z + S w z + S c z = 0 ∀ z ∉ {v,w,c} ⇒ N(c) = {v,w} ∪ D ∪ E (v→d→c, c→e→w).
+   Balanced ⇒ ✗: Φ_c (S∖c ∋ 3-cycle v→w→c'→v). t := triangle of v,w.
+   (α) c' ∈ t: t = ({v},{w},{c'}) (mates excluded by no_exact using S c ·), t_v ⊆ {v,d} arc, t_w ⊆ {e,w}:
+       GlueX A = {c,v,w}, B = {c',d,e}, gadget ({v},{w},{c'}), ({v},D,{c}), (E,{w},{c}), Ψ = Φ_c ⇒ S dec ✗.
+   (β) c' ∉ t (hollow): t = arc, t_vc' = ({c'},{v},D), t_wc' = ({w},{c'},E) ⇒ N(c') = {v,w}∪D∪E with same
+       signs as c ⇒ c,c' exact twins ✗.
+- DONE (std axioms): FeST/Pendant.lean (`QConn.closed`, `gmutate_del`, `gmutate_skew`, `MND.mut_nondec`,
+  `MND.mut_del`, `MND.of_mut`, `MND.val_le_four`, **`pendant_dec`** (glue1 at a cut vertex with pendant pair +
+  leaves)), FeST/Orient.lean (`MND.zac_unique`, `MND.no_acyc`, **`MND.orient`** = LocCrit.orient).
+  NEXT: matching (claw copy for T = μ_v S, exact pair translation, balanced triangle via Φ_c + GlueX).
