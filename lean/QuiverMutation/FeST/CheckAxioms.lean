@@ -6,6 +6,8 @@ import QuiverMutation.FeST.Less3
 import QuiverMutation.FeST.FibSys
 import QuiverMutation.FeST.Twin
 import QuiverMutation.FeST.Three
+import QuiverMutation.FeST.Glue2
+import QuiverMutation.FeST.Triple
 
 open QuiverMutation.FeST
 #print axioms Bmat_decomposable
@@ -45,3 +47,14 @@ open QuiverMutation.FeST
 #print axioms QuiverMutation.FeST.FibSys.crossing
 #print axioms QuiverMutation.FeST.GlueData.glue_mat
 #print axioms QuiverMutation.FeST.razval1
+-- SURF5b
+#print axioms glue1
+#print axioms glue2
+#print axioms LocCrit.decomposable
+#print axioms MND.cut
+#print axioms FibSys.twin_fibre_or_disjoint
+#print axioms FibSys.twin_closed
+#print axioms triple
+#print axioms MND.in_triple
+#print axioms MND.out_triple
+#print axioms MND.claw

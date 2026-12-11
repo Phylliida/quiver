@@ -212,3 +212,66 @@ decompositions S\y; paper's razval2 proof is long and even uses Val<=4 from §5)
 
 ## SURF5 Log
 - 2026-12-08 start.
+
+# SURF5b (resumes SURF5; same journal)
+
+## SURF5b Goal
+Same as SURF5: FeST Thm 5.2 + Main Theorem `fest_classification` + iff. Rules: COMMON.md.
+
+## SURF5b Log
+- 2026-12-11 start. Step 1: build CheckAxioms + WIP Glue2.lean (committed in 942aefbd, maybe not building).
+- Build check: `QuiverMutation.FeST.CheckAxioms` OK (cached, std axioms). `FeST/Glue2.lean` BUILDS (no sorry;
+  `glue1`, `glue2` = SURF5's razval2 replacement, conditions purely on S). Kept in place.
+- Design (long deliberation, summary): no shortcut found (Gu's uniqueness/algorithm papers are 45pp; mutation
+  route only gives the weaker "hereditarily min-non-dec" statement; computer enumeration of order 8 infeasible).
+  Route = paper §5 via LC ("local criterion"): (a) |S|<=1, (b) val<=4, (c) every pairwise-adjacent triple cyclically
+  oriented, (d) link of each v is a matching with #edges+#isolated <= 2  ==>  S decomposable (3-cycles = (1,1,1)
+  triangles, other edges = arcs). Order: FinalCrit (FeST/FinalCrit.lean) -> generic tools (Closed set => cut
+  vertex => razval1; twin extension; SND = small non-dec subquiver via cert) -> 5.3/5.5 (val<=4) -> 5.7-5.10.
+  Tool notes: SND certs exist for every small non-dec quiver (mut-infinite path or exceptional, small_class).
+- DONE FeST/FinalCrit.lean (compiles via lake env lean): `LocCrit` (skew, simple, orient, matching, three) and
+  `LocCrit.decomposable` (fibre system `LocCrit.sys`: 3-cycles + arcs; uniq/exists_tri/three_aux). LC <=> no
+  double edge, no acyclic triangle, no "diamond" (two 3-cycles on an edge), no induced claw.
+- KEY IDEA (SURF5b, "y-twin counting"): for v with in-nbrs I, |I| >= 3, and every y outside {v} ∪ I, the twin
+  lemma in S\y gives a pair in I whose S-rows agree off y; if S has NO exact twins (NT), the rows differ exactly
+  at y, so y |-> pair is injective and the pairs form a forest (|I|=3) / at most 2 matchings (|I|=4) => |Y| <= 2
+  => n <= 7. Hence NT => every vertex has <= 2 in- and <= 2 out-nbrs (val <= 4) for n >= 8. Same trick with
+  crossing pairs (anti-twins, rows opposite) gives claw-freeness from NT + NAT (no exact anti-twins).
+  Not covered by counting: "hollow" triangles (three pairwise-adjacent vertices from 3 distinct triangles) =>
+  acyclic triangles / diamonds; double edges (u,w in two triangles; u,w exact anti-twins in S): handle by
+  re-insertion (delete one vertex, extend its FibSys) + cut lemma.
+  TL2 (twin structure in a FibSys): twins u,u' (equal rows, N(u) nonempty) either share a fibre, or the vertices
+  of their triangles form a CLOSED set (union of components).
+- DONE (compile): FeST/MND.lean (`MND`, `MND.fib`, `MND.conn`, **`MND.cut`** = razval1 in cut form),
+  FeST/TwinFib.lean (`FibSys.At`, `nonadj_in_tri`, `cross_anti`, TL2 `twin_fibre_or_disjoint`,
+  `twin_nbr_two`, `twin_closed`).
+- KEY LEMMA "TRI" (designed, writing FeST/Triple.lean): relation x ~_{ε,y} x' := S x z = ε S x' z for all
+  z ∉ {x,x',y}. If for 3 distinct y's (outside {a,b,c}) some pair of {a,b,c} is ~_{±1,y}, a common
+  neighbour v of a,b,c exists, and no pair of {a,b,c} is an EXACT (±1)-twin, contradiction. Consequences
+  (n >= 7, unconditional): (R1) among any 3 in-nbrs of v two are exact twins; (R2) among any 3 pairwise
+  non-adjacent nbrs of v two are exact twins or exact anti-twins.  Hence LC(three)+val<=4 follow from
+  NT (no exact twins) + NAT (no exact anti-twins); ND (double edge => exact anti-twins) follows from NAT.
+  Remaining core: NT, NAT, hollow triangles (diamonds/acyclic triangles).
+- DONE + axiom-checked (CheckAxioms.lean, std axioms): FinalCrit `LocCrit.decomposable`, `MND.cut`,
+  TwinFib TL2, Triple.lean: `triple` (triple lemma), `MND.in_triple`, `MND.out_triple` (among 3 in-/out-nbrs two
+  are EXACT twins), `MND.claw` (among 3 pairwise non-adjacent nbrs two are exact twins or exact anti-twins).
+- Insight: exact ADJACENT anti-twins exist in LC quivers ("ears": 3-cycle with two val-2 vertices), so the
+  needed statements are NT (no exact twins; twins are non-adjacent automatically) and NAT0 (no NON-adjacent
+  exact anti-twins); both hold in connected LC quivers with n >= 5. Double edges => adjacent exact anti-twins
+  with |S(u,w)| = 2 (separate lemma ND).
+- SND trick: for exact twins a,b with |N(a)| >= 5, Q = S|{a,b} ∪ (5 nbrs) has 7 < n vertices, is decomposable,
+  but TL2 cases (A) (shared fibre => <= 4 nbrs) and (B) (each nbr in one a- and one b-triangle => singleton
+  fibres => <= 4 nbrs) both fail => |N(a)| <= 4 for exact twins (same for non-adj. anti-twins).
+NEXT: NT, NAT0 (case analysis: dead-end twin blocks ({a,b},R,L) / crossing pairs, via cut / glue2 / TE / SND),
+  ND, hollow triangles; then LC => Thm 5.2.
+- Refactor: `RelOff`/`Exact` now include non-adjacency (S x x' = 0 = S x' x); Exact pairs from in_triple/claw
+  are non-adjacent.
+- EXPERIMENT (surf3/scripts5b/twins2.py, log twins2.log): connected decomposable quivers up to iso:
+  orders 2..6 = 2, 7, 22, 97, 356 (dec_6.pkl). Min-non-dec quivers WITH EXACT TWINS exist at orders 4, 5, 6
+  (3/26/73 raw hits) but NONE at order 7. So NT genuinely needs n >= 7 (proof must use far vertices).
+  Running: minnd7.py (all min-non-dec of order 6, 7 -> minnd6.pkl/minnd7.pkl) to test further lemmas.
+- DONE (compile) FeST/NT.lean: `FibSys.restrict`, `MND.fib_set` (FibSys of S|P for proper P = SND tool),
+  `FibSys.nbr`, `card_nbr_le_four_of_pair` (fibre-mate => <= 4 nbrs), `card_nbr_le_four_of_sat`,
+  `MND.exact_row`, `MND.twin_nbr_le_four` (exact twins have <= 4 nbrs) = NT step 1.
+- Order-6 min-non-dec: 159 (minnd6.pkl); props: twins 39, non-adj anti-twins 16, double 16, val>=5 33,
+  >=3 same-sign nbrs 81, claw 151, acyclic triangle 24, diamond 41 (analyze.py).
