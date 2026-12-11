@@ -23,9 +23,17 @@ Rules: COMMON.md (no subagents, no git writes, zero axioms, no hypotheses, no tr
   The later certificate stage can supply real-root proofs using `isRealRootB_iffS` or the
   reflection-transport argument for its constructed basis.
 
+## M3 handoff (in progress)
+- `CoxeterS`, `OrderS`, `ProjRootsS`, `FrameS`, `PerronS`, `AxisUnfoldS`, `AxisTransferS`,
+  `AxisClassesS`, `AxisFactsS`, `InversionsS`, `TransjectiveS`, `ChamberS`, `AxisChamberS`,
+  and `PerronLimitS` build. The axis facts and the qualitative Weyl chamber theorem are proved.
+- SELECT still needs the normalized Euler dual of the seed columns, its signs and rerooting,
+  transport under order moves, the Perron flip, and the exact sign computation. The quantitative
+  chamber/section and cap estimates are a separate remaining part of M3.
+
 ## Current state
 M2 certificate soundness, Gram construction with checked roots, and the two checker correctness
-proofs are complete. SELECT and chamber work is the next separately queued milestone.
+proofs are complete. The M3 handoff tracks the current SELECT and chamber work.
 
 ## Plan
 1. Define `CertificateS (n)` as `(B0, r, σ)` with external source and input weights `d0`, `d`.
@@ -66,3 +74,93 @@ proofs are complete. SELECT and chamber work is the next separately queued miles
   The theorem with the seed witness keeps the certified `c`-vector order and recovers `B` by
   `ℓ.symm.trans c.σ`. The certificate checks use the triangular Gram condition in place of a
   separate computation of the reflection product, which `Valid.coxeter` proves.
+
+## M3 continuation
+
+The coordinator assigned SELECT and the chamber/caps layer. The critical path is `select_stage` through
+`perronNO_cls`, `select_pass_cls`, and `seed_of_frame`. The current task uses `Skew.speyerThomasS`
+and `SkewP.{seedOrderS,thmPS,spectralDataS_nonempty}` directly.
+
+- Start with the integral Coxeter matrix for an arbitrary order. With `U = companion B` and
+  `U∨ = companion (-Bᵀ)`, symmetrizability gives `D U = U∨ D`. Thus the weighted companion `D U`
+  has integral Coxeter matrix `-U⁻¹ U∨ᵀ` and inverse `-U∨⁻ᵀ U`. The same formula supplies the
+  normalized projectives `U∨⁻ᵀ e_i` with Euler pairing `d_i x_i`.
+- Transfer winding, connection, and extension computations through the integer sign matrix. It is
+  skew for any `IsSymz d B` and depends only on `B`, keeping candidates computable from `B` alone.
+- For the qualitative axis facts, investigate pulling back through the connected unfolding `Bt`.
+  An orbit lift of the Weyl word for a real root acts on the simple roots of its starting orbit.
+  A lift of a Perron eigenvector is orbit-constant, so pairings with the orbit roots agree. This
+  would reuse `axisFacts` for nonvanishing and regular-root signs. Quantitative caps will use the
+  original rank and weighted form.
+- `CoxeterS.lean` builds. `coxPowS_preserves` works for any order and `coxUnitS_val_eq` identifies
+  the matrix with the initial Coxeter element for upper-labelled `B`. `bil_projClassS` gives the
+  weighted Euler pairing. Next transfer winding and computed extensions. Use `moves_of_pot` so
+  the wiggle witness records permutations and carries the diagonal weights along each move.
+- `OrderS.lean` builds. `fn_wiggleS` returns `ReflTransGen (OMove B)` on permutations using the
+  existing potential argument, and `lambdaOrderS_inLambda` and `perronExtS_sameOr` reuse the sign
+  algorithms on the skew sign matrix. Next prove the normalized projective and Coxeter orbit
+  root facts using `cartan B = companion B + (companion (dualExchangeS B))ᵀ`.
+- `FrameS.lean` will provide the direct species `seed_of_frameS`. The same-sign test uses the
+  symmetrized Euler form. Reflections in each pair crossed by the stable sign partition commute
+  since `StOk` makes their pairing zero. Derive the reflection product of a translated frame from
+  its preserved triangular Euler Gram form.
+- `ProjRootsS.lean` and `FrameS.lean` build. `projClassS_isRealRoot` uses the usual suffix
+  reflection word, `isW_coxPowS` proves root preservation, and `seed_of_frameS` invokes the
+  full species Speyer–Thomas theorem on the sorted frame. Next prove the weighted Perron formulas.
+- `PerronS.lean` builds. It defines the weighted `ellPS`, `ellMS`, `pFS`, and `qFS`, proves their
+  Coxeter power formulas and transjective positivity, and defines `tuS`.
+- For the qualitative unfolding, use row and column sums of the unfolded Euler matrix. They
+  intertwine with `companion B` and `companion (dualExchangeS B)` respectively. For a real root
+  `v = w e_i`, lift one simple root in orbit `i` by the orbit word. Its projection by `Sv` satisfies
+  `D v = d_i • Sv z`, using `orbProd_Sv` and `rT_diag`. The projective and Coxeter identities give
+  the same projection for unfolding transjectives. Primitive real roots then recover equality
+  up to sign when an unfolded lift is transjective. This avoids any unfolding of cluster mutation.
+- `AxisUnfoldS.lean` and `AxisTransferS.lean` build. The orbit projection of each lifted root is
+  integral after multiplying by its original simple root weight. `spectralData_liftS` preserves the
+  radius and gives orbit-constant Perron vectors. `ev_euler_unfoldS` transfers their Euler evaluations.
+  Next show that an unfolded transjective projects to a scaled transjective and apply primitivity.
+- `AxisFactsS.lean` will prove nonvanishing and regular signs for arbitrary positive symmetrizer.
+  Use `extract_gcd` to pass to a primitive symmetrizer. The functionals scale by the positive gcd.
+  In a connected unfolding, apply the existing `axisFacts` to a single lifted real root. The
+  projection of a scaled transjective gives the required contradiction for a regular root.
+- `AxisFactsS.lean` builds. Projection and primitivity transfer `pq_ne` and the regular signs.
+  The same projection intertwines the Coxeter powers of an arbitrary lifted root. This will give
+  the inversion set of the species Coxeter element directly from the known unfolded inversion set.
+- The rerooting proof can use `SignCohSym.nz_len_ofS` with the proved `rootSC_of_isSymz` to get both
+  tropical dualities at every root. The row sign of the inverse transpose of `C` follows because a
+  row is a column of `oppC`. For a source, the initial-vertex change uses either its simple reflection
+  or the coordinate sign flip. The exception in the Euler-dual basis is the projective of that source.
+  For stabilization it suffices to show that a source round sends `d_old` to `Φ d_old` or sends a
+  negative projective to a positive projective. The exceptional label need not be identified.
+- `InversionsS.lean` builds both Coxeter inversion sets from the unfolding. Next use them and
+  positivity on transjectives to identify the signs of the classes at levels `m ≤ 0` and `m ≥ 1`.
+  The Tits proof from `Functional.lean` transfers using the species simple-reflection sign lemma.
+  Regular positive roots are never inverted by `u q − p`, and only finitely many transjective
+  levels can be inverted. This gives a chamber for every positive noncritical axis value.
+- `axis_chamberS` and `eventual_signS` build. Next implement `DualityS`. The dual exchange datum
+  `B∨ = -Bᵀ` has reciprocal integer weights. Its seed columns satisfy `C∨ D = D C` and its
+  `oppC` is the inverse of `C∨`, so `U∨⁻ᵀ (oppC∨)ᵀ` is the integral normalized Euler dual of `C`.
+- `DualityS.lean` builds. The weighted normalized dual is integral and satisfies `Dvecᵀ U₀ C = D`.
+  `nzDualS` also supplies the left-end mutation formula for all roots. Next derive the two
+  formulas in a seed order: `Dvec_σ = C_σ (companionInv (dualExchangeS B_σ))ᵀ` and
+  `−Φ Dvec_σ = C_σ companionInv B_σ`. The same-sign triangular blocks of both unitriangular
+  companions have nonpositive entries, which gives the sign inequalities using `unitri_block_inv_nonneg`.
+- The ordered dual formulas and their block sign estimates are in `DualFormS.lean`. For root
+  membership use successive reflections in the later columns of the seed order. The coroot
+  coefficient kills the Euler pairing with the current column because its divisor is the
+  corresponding Gram diagonal. Conclude `dvec_signS` using the inverse Coxeter inversion set.
+- `DualFormS.lean` and `DualRootsS.lean` build. All normalized Euler-dual columns are real roots
+  and are nonpositive or projective by `dvec_signS`. This is the input to the source-round proof.
+- Implement ordered transport independently. Under a rotation a column `w_j` becomes
+  `s_{w₀}(w_j) = w_j + B₀ⱼ w₀` for `j ≠ 0`. The Gram expansion uses the weighted skew equality
+  to get the entry at the old first vertex, and Weyl generation follows by conjugation.
+- For the Perron rule use a direct kernel identity. Off the diagonal the row equation coefficient
+  is `−(DB)_vw * (−μ)^(ε_o(v,w))`, where `ε_o` is `1` if `w` precedes `v` and `0` otherwise.
+  On joined vertices the difference of `ε` is the difference of `eta`, so `g_v−g_w` for the winding
+  potential. Scaling `z_v` by `(−μ)^g_v` therefore scales each equation by `(−μ)^g_v`.
+  This proves Perron vector transport without a separate matrix induction over rotations.
+- `TransportS.lean` and `PerronFlipS.lean` build. The weighted frame survives rotations and
+  swaps, and the Perron orientation rule follows from the winding potential. Next connect
+  the frame to the exact sign algorithm. Gram congruence gives integral Coxeter similarity
+  when the weights are a permutation. In the sign computation `U = D V`, so
+  `U⁻ᵀ λ = D⁻¹ V⁻ᵀ λ` has the same signs as `V⁻ᵀ λ` and no division is needed to compute signs.
