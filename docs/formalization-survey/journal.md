@@ -338,3 +338,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 12:46 select_stageS VERIFIED (32 std lines; contract = symmetrizable analogue of select_stage, hyps IsSymz d B' + template structure). M3 COMPLETE. Commit. Remaining for skew decider: M4 accelPolyS (SKEWAFF3, queued) + M5 assembly.
 - 2026-12-11 12:46 SKEWSEL2 FINISHED (select_stageS committed e841e678). SKEWAFF3 LAUNCHED = afd30718406c0a0ea (accelPolyS incl. new rank-2 a/b bound). Running (2): SURF5b, SKEWAFF3. Queued: SKEWCAPS (caps rows 18–20 + species cert stage), then M5.
 - 2026-12-11 12:47 SURF5b FINISHED: 55 std lines; new: NT (twin ≤4 nbrs), K4 (no_K4, closed), ND (no_double = FeST Cor 5.10, simple). Thm 5.2 open: no exact twins, no non-adjacent anti-twins, hollow triangles (plans THM52.md). Commit; launch SURF5c.
+- 2026-12-11 12:47 SURF5c LAUNCHED = aec730721d44b6b72. Running (2): SKEWAFF3, SURF5c. Queued: SKEWCAPS, M5.
