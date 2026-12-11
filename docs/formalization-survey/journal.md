@@ -343,3 +343,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 13:15 SKEWAFF3 status 2 verified: Rank2S (exists_r2, r2_shape, f3S, f2S) std axioms; new symmetrizable thick macro = rank-2 descent to obtuse pair, factor 2 kept (new math; replaces false f2_bound). Snapshot.
 - 2026-12-11 13:26 accelPolyS VERIFIED (statement = symmetrizable accel_poly', same bound shape; ubdS uses mexp 2310 vs 231 = M(log2(MB)+1), polynomial in log B). M4 COMPLETE. Commit. Remaining skew: SKEWCAPS + M5.
 - 2026-12-11 13:26 SKEWAFF3 FINISHED. Open: cost of a rank-2 thick move (needed for P-time) + AccelCostS/ImplS + accel_at_goodS -> SKEWAFF4 queued. Launching SKEWCAPS (SkewSel/).
+- 2026-12-11 13:26 SKEWCAPS LAUNCHED = a7f8ab15a16074a78 (SkewSel/). Running (2): SURF5c, SKEWCAPS. Queued: SKEWAFF4, then M5.
