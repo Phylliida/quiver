@@ -79,7 +79,7 @@ Lean dir = `lean/QuiverMutation/<Dir>/`; journal = `docs/formalization-survey/ag
 | agent (last ID) | dir | state at pause | journal |
 |---|---|---|---|
 | SKEW3 → astra-formalizer (#formalize) — **DONE 2026-12-09: `Skew.speyerThomasS` (M1 complete)** | `Skew/` | ChainS root estimate done (809e5f7a); next DescentP4S, NCConnectedS, MainS `speyerThomasS` | agents/SKEW.md |
-| SKEWAFF → SKEWAFF2 subagent (a701e9f723f3490a3, 2026-12-11) | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
+| SKEWAFF2 (a701e9f723f3490a3) **finished 2026-12-11**: rootTestCS_iff + cost, affMacroFS_spec; next SKEWAFF3: macro cost + symmetrizable ACCEL-R (`accelPolyS`, new rank-2 a/b chain bound) | `SkewUG/` | SortS done; template files *S.lean WIP (snapshot 942aefbd, unbuilt) toward rootTestCS, accelPolyS | agents/SKEWUG.md |
 | SKEWSEL → astra-formalizer (#formalize): **M2 DONE 2026-12-09** (`SkewSel.CertificateS.Valid.mutationAcyclic`, checkers); next SELECT/chambers | `SkewSel/` | M3 rest: select_stageS + chamber/caps layer | agents/SKEWSEL.md |
 | SURF5 → SURF5b subagent (ac746f15084c36ffa, 2026-12-11) | `FeST/` | Thm 5.2 route; Glue2.lean WIP | agents/SURF3.md |
 | MISC2 (a4833deae52c993ab) | `CMatDichotomy/` | COnly*.lean WIP (C-alone dichotomy); CEP-free assessment not written | agents/MISC.md |
