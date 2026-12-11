@@ -342,3 +342,53 @@ Remaining plan (files to write, in order):
    (f_{k+2} = a f_{k+1} − f_k only after coroot normalization); AccelRoots `f2_bound` (h(αx−y) ≤ h(y)/4) must be
    redone. Abstract count AccelCount is generic (reuse). `red_ug` needs UG strategy with PSD macros = `ug_relS` +
    `affMacroFS_spec` (now available).
+- Coordinator: macro committed; continue with macro cost, then accelPolyS; stop at building state near context limit.
+- COST PLAN (file MCostS): reuse Affine.SmallV/bil_abs_le'/WB/WB.small/WB.init; cTpS n Co = 4n³+n(Co+2n),
+  cFlS = cTpS+Co, VwS n a W = 2n²aW³+W (|copG u x| ≤ 2|bil u x|); WB.fireS; WB_stateOfS; cost lemmas simPBS,
+  flagXS, bisectS, blockBS, fastCore (hyp: bisectLenS ≤ kB), fastBS (derive kB from nullOK Σδ ≤ Dcap, |p| ≤ 2n²aW²,
+  W = E(2^X+1)), compRunBS, phase1BS, affMacroFS; then polynomial bound.
+- DONE: MCostS part 1 (cTpS, cFlS, VwS, abs_ediv_le, abs_copG_le, cost_tposCS_small, cost_flagCS_small, WB.fireS,
+  WB.stateOfS). Builds. NEXT part 2: cost_simPBS_le, cost_flagXS_le, cost_bisectS_le, cost_blockBS_le
+  (hyp WB Γc rem ∨ rem = 0), cost_fastCore_le (hyp bisectLenS ≤ k).
+- DONE: MCostS part 2 (cost_bisectS_le, cost_flagCS_WB, cost_simPBS_le, cost_flagXS_le, cost_blockBS_le, flOfS,
+  tailOfS, fastCore_eq (rfl), cCoreS, cost_fastCore_le). Builds. Lesson: local `match` in a def elaborates to
+  its own matcher; restate via named defs + `fastCore_eq := by unfold …; rfl`.
+  NEXT (MCost2S): bisectLen_le (k bound from nullOK, |p| ≤ 2n²aW², W=E(2^X+1)), cost_fastBS_le, WB threading
+  (simPBS_WB, pushW_one, left end within budget via bisectS_inv, blockBS_WB, fastBS_WB, compRunBS_WB),
+  cost_compRunBS_le, cost_phase1BS_le, **cost_affMacroFS_le**, polynomial bound.
+- DONE: MCost2S part A (UBS, HBS, kBS, Kper_mono, Dcap_mono, **bisectLen_le**; needs
+  `attribute [local irreducible] Dcap Kper` to avoid whnf timeouts). Builds.
+  NEXT part B: cost_fastBS_le, simPBS_WB, pushW_one, flagXS_budget, blockBS_WB, fastBS_WB, compRunBS_WB,
+  cost_compRunBS_le, cost_phase1BS_le, cost_affMacroFS_le.
+- DONE: MCost2S budget threading (simPBS_WB, flagXS_budget, blockBS_WB, spowTot_zero_fst, prefix_zero_fst,
+  pushW_one, fastCore_WB, fastBS_WB, compRunBS_WB). Builds. NEXT: cost_fastBS_le, cost_compRunBS_le,
+  cost_phase1BS_le, cost_affMacroFS_le (CFS n a E X Co).
+
+- DONE 2026-12-11: macro cost. `SkewUG/MCostS.lean` (343 lines) + `SkewUG/MCost2S.lean` (494 lines):
+  **cost_affMacroFS_le** (every input: Γin entries ≤ E, |G_ij| ≤ a, oracle calls on vectors with entries
+  ≤ VwS n a (E(2^X+1)) cost ≤ Co ⇒ (affMacroFS G O S y X Γin P).cost ≤ CFS n a E X Co), via cost_fastCore_le,
+  bisectLen_le (k ≤ kBS n X (PbS n a E X) = size(UBS·HBS)+1), WB threading (fastCore_WB/fastBS_WB/compRunBS_WB).
+  CheckAxioms: 57 lines, all standard. No sorry.
+
+## HANDOFF (SKEWAFF2 end of session, 2026-12-11) — for the successor
+Done & committed/ready: root test (rootTestCS_iff, cost, _cartan); macro (affMacroFS_reach/_spec, committed);
+macro cost (MCostS, MCost2S: cost_affMacroFS_le; NOT yet committed at time of writing).
+**Optional small item:** a CostPoly-style closed polynomial bound for CFS (template Affine/CostPoly.lean):
+  CFS ≤ C (n+2)^36 (Co+1) (X + size a + size E + 2) — needs size(UBS n X · HBS n Pb) ≤ X + size a + 2 size E
+  + O(n) via size_mul_le / size_le_self (see RootTestCostS.size_mul_leS).
+**accelPolyS — NOT started. Exact next lemma and map.** Template chain for `Accel.accel_run_poly` (AccelPoly):
+  accel_run_poly ← accel_run_ug (AccelUG 673: red_ug, pd_play_length, accel_exists_ug, accel_poly)
+  ← AccelRun 847 (fire_valid, macro_valid, red_one, play_two, red_two, accel_exists, accel_run)
+  ← AccelConcrete 484 (St = {Γ // Valid}, thick_of_case2, f3, consecutive, accelr) ← AccelCount 158 (GENERIC,
+  reuse as is: cost_le, pot_le, accel_count), AccelRoots 345 (chain_not_allpos, heights_ne, f2_bound) ← Rays 219
+  ← Depth (Kac, Weyl), NoStuck (Axioms/Dyer, rank-2 case now proved) ; Descent (DStep, DInv; uses TheoremA,
+  NoStuck, Deodhar–Dyer). Functional.lean: Generic, PosSys, WPos (skew, `IsRealRoot (cartan B)`).
+  BLOCKER: no symmetrizable NoStuck/Descent/Depth/Rays exist (SkewSel has TheoremAS, ChamberS, InversionsS,
+  TransportS; SkewP has SeedOrderS with IsWgenS). Port order: (1) PosSysS/GenericS over IsRealRoot (cartan B) with
+  symmetrizer d (reuse SkewUG.isRR_iff_isRealRoot, IsRR.sign); (2) DepthS/NoStuckS (coroot reflections
+  s_β x = x − ⟨β^∨,x⟩β; Dyer rank-2 for [[2,−a],[−b,2]]); (3) DescentS (DStep with ⟨γ_j^∨,γ_i⟩); (4) RaysS +
+  AccelRootsS: NEW MATH — chain f(k+2) = α f(k+1) − f(k) becomes the alternating rank-2 recursion with a=⟨x^∨,y⟩,
+  b=⟨y^∨,x⟩ (ab ≥ 4 for infinite dihedral); f2_bound h(αx−y) ≤ h(y)/4 must be re-proved; (5) AccelConcreteS/RunS
+  (thick moves, Euclidean division α=2 → symmetrizable analogue), (6) AccelUGS red_ug with PSD macros: use
+  `ug_relS` + `affMacroFS_spec`; pd plays: `play_lengthS`/`posPlay_len_PD`. First concrete lemma to write:
+  `PosSysS` + `GenericS` defs and `posSysS_sign` (positive real roots of cartan B are the φ-positive ones).
