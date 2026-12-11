@@ -371,3 +371,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 15:42 SKEWAFF4 FINISHED (items 1-2). SKEWAFF5 launching for item 3 accel_at_goodS (route: run accelCS in input coords with ψ=ηφ∘L; Dyer in B0 frame; fallback AccelTransport port). DEDUP still after (avoid upstream edits while skew agents build).
 - 2026-12-11 15:44 SPEC: Collatz38/undecidable38 specs added (library has Computable tgt). ComputablePred for MA not available (no Primrec proof of any decider) -> queued COMPMA.
 - 2026-12-11 15:48 SPEC: Spec.lean (imports Mathlib only, 431 lines) + Check.lean verified: 20 checkX : specX, std axioms. Read mutate/MutEquiv/IsAcyclic/seed/positivity/sign-coherence/InP specs: faithful (FZ sgn-form mutation, principal coeffs). Snapshot.
+- 2026-12-11 15:53 User: park Kac (c). QUEUE updated.
