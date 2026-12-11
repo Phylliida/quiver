@@ -360,3 +360,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 14:52 Free slot -> MISC3 (CMatDichotomy C-alone version + CEP-free (r+3)-norm assessment), resuming MISC2 WIP. Running (2): SKEWAFF4, MISC3.
 - 2026-12-11 14:54 MISC3 goal 1 verified: cmatC_dichotomy(+_upTo,_path) generic in hund (undecidable class), discharged by instances 244/64/62/38; 36 std lines. Commit. Goal 2 (CEP-free assessment) running.
 - 2026-12-11 15:07 MISC3 FINISHED: normThm_le5 verified (41 std lines); CEP-free (r+3)-norm already Lean (normThm, N2); OPEN-PROBLEMS row updated; 35-vertex (★) remains open (S3 window route, numerics only). Commit. Slot free.
+- 2026-12-11 15:08 SMALL3 LAUNCHED = a0547a1961c3b6928 (SpecBounds/ m-bound). Running (2): SKEWAFF4, SMALL3.
