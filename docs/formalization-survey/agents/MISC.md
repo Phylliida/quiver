@@ -76,3 +76,26 @@ Same as MISC2: (1) C-alone dichotomy, complete; instances 244/64/62/38. (2) CEPF
   cmatC_dichotomy(_upTo), inBox_exchange_of_inBox_cmat (|b| ≤ n²M²K), CPathBoundedBy, cmatC_dichotomy_path.
   COnlyInstances.lean (72 l.): klrSource (244: labelled+upTo+RE, path), N (64), N3 (62), exists 38 (incl. path).
   Reviewed statements: faithful to goal 1. GOAL 1 DONE. Next: status msg to main, then CEPFREE-ASSESSMENT.md.
+- 2026-12-11 GOAL 2 findings: the CEP-free (r+3)-norm theorem is ALREADY PROVED IN LEAN (norm route N2,
+  2026-12-01): `NormRoute.normThm` (NormFwd.lean:323) = norm_fwd + norm_rev; CEP replaced by
+  `NormRoute.symm_twist_mem_iff` (SymCEP.lean:209, σ-closed window lemma via `SmallCancel.Embed.subst_mem_iff`);
+  certificates winHyp_col (k+1=6), winHyp_klrN (4), winHyp_renN (3, Ren/QuiverN.lean); used by
+  undecidable_quiverN/N3 → Collatz 56/54, KLR 64/62, Ren 40/38. OPEN-PROBLEMS row 30 + REPORT §3.8 + QUEUE are stale.
+  Hypothesis hW (WinHyp) discharged only for k ≤ 5 generators; plan: small file CMatDichotomy/CEPFree.lean with
+  WinHyp restriction lemma + unconditional `normThm_le5` (k ≤ 5, any rels). Uniform all-k family: not done.
+- IDEA (35-vertex CEP-free, PROVER-PROMPT-CEPFREE-35 (★)): quotient F₀ = ℤ*C₂ by T³: C₃*C₂ = J₀ ⋊ C₃ with
+  G_j ↦ s_{j mod 3}; θ acts as σ (swap s1,s2), T as 3-cycle ρ ⇒ S₃ = ⟨ρ,σ⟩ acts on letters. E ↠ (J₀/⟨⟨S₃·ψ(R)⟩⟩) ⋊ ℤ.
+  Needs S₃-closed window certificate (6(k+1)=18 words for Ren) + 6-copy version of symm_twist_mem_iff. Checking
+  certificate existence numerically (script docs/formalization-survey/misc/scripts/s3_window_search.py).
+- 2026-12-11: CMatDichotomy/CEPFree.lean BUILDS (winHyp_comp, hhIdx(_injective), hh_comp_castLE, ξLe,
+  winHyp_hh_castLE, TL3 (r+3 norms), nsubJ_TLN_eq, **normThm_le5**: k ≤ 5 unconditional, r+3 norms); added to
+  CheckAxioms (std axioms). s3_window_search.py: S₃-closed W=3 certificates exist at n=90/L=14 and 102/16
+  (cost 0 in <1.4k SA iters); 78/12 stuck at cost 2. Next: write misc/CEPFREE-ASSESSMENT.md, final report.
+- 2026-12-11: wrote docs/formalization-survey/misc/CEPFREE-ASSESSMENT.md. DONE (both goals).
+
+## HANDOFF (MISC3)
+- Build: `lake build QuiverMutation.CMatDichotomy.CheckAxioms` (42 #print axioms, all std). Files: COnly.lean (306),
+  COnlyInstances.lean (72), CEPFree.lean (105, new), CheckAxioms.lean (+CEPFree lines).
+- Goal 1 done (MISC2 code verified). Goal 2: (r+3)-norm thm already CEP-free in Lean (normThm, N2); new normThm_le5.
+- Possible next task (needs coordinator OK): CEP-free (★) of PROVER-PROMPT-CEPFREE-35 via T³-quotient + S₃-closed
+  certificate (assessment §4: gaps G1–G4).

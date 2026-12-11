@@ -1,5 +1,6 @@
 import QuiverMutation.CMatDichotomy.Instances
 import QuiverMutation.CMatDichotomy.COnlyInstances
+import QuiverMutation.CMatDichotomy.CEPFree
 
 /-! Axiom check for the C-matrix dichotomy (agents MISC, MISC2). Expected: only propext, Classical.choice, Quot.sound. -/
 
@@ -42,3 +43,9 @@ open CMatDichotomy
 #print axioms klrSourceN_cmatC_dichotomy
 #print axioms klrSourceN3_cmatC_dichotomy
 #print axioms exists_cmatC_dichotomy_38
+-- MISC3: CEP-free (r+3)-norm theorem
+#print axioms NormRoute.symm_twist_mem_iff
+#print axioms NormRoute.normThm
+#print axioms winHyp_hh_castLE
+#print axioms nsubJ_TLN_eq
+#print axioms normThm_le5
