@@ -91,5 +91,5 @@ Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: n
 |---|---|---|
 | SKEWAFF3: symmetrizable ACCEL-R `accelPolyS` (PosSysS/GenericS, posSysS_sign → DepthS/NoStuckS → DescentS → RaysS/AccelRootsS with new rank-2 a/b chain bound → AccelConcreteS/RunS → AccelUGS) | `SkewUG/` | **DONE 2026-12-11** (`accelPolyS`, `accelPolyS'`; M4 complete) |
 | SKEWCAPS: quantitative caps rows 18–20 (PsiLinkS, KBoundS, NuBoundS, GstarS, GsetS, SizesS) + species cert stage `certStageCS_sound/_complete` | `SkewSel/` | SKEWCAPS done (cert stage, Sizes, Gset core, adj λ₊; b718b085); **SKEWCAPS2 DONE 2026-12-11**: λ₋ rows, PsiLinkS, KBoundS, NuBoundS, species slice theory + GstarS, cert_stageS, accel_input_good_atS (relational) |
-| SKEWAFF4: cost of one rank-2 thick move (closed-form rank-2 Euclidean descent incl. affine pairs), symmetrizable AccelCost/AccelImpl (computable), `accel_at_goodS` link | `SkewUG/` | RUNNING (SKEWAFF4) |
+| SKEWAFF4: cost of one rank-2 thick move (closed-form rank-2 Euclidean descent incl. affine pairs), symmetrizable AccelCost/AccelImpl (computable), `accel_at_goodS` link | `SkewUG/` | SKEWAFF4 done items 1–2 (r2C, accelCS + cost); SKEWAFF5 RUNNING: accel_at_goodS (input coords) |
 | M5: `mutationAcyclic_in_P_S` assembly | `SkewFinal/` | after SKEWCAPS + SKEWAFF4 |
