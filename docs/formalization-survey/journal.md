@@ -349,3 +349,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 13:48 SKEWCAPS FINISHED; SKEWCAPS2 LAUNCHED (SkewSel/). Running (2): SURF5c, SKEWCAPS2.
 - 2026-12-11 14:01 SKEWCAPS2 status 1 verified (24 std lines): AdjMinusS, PsiLinkS, KBoundS, NuBoundS. Now porting GenSection/SecFrame (slice chamber) for GstarS + chamber_order. Snapshot.
 - 2026-12-11 14:03 SURF5c status: MND.no_exact (no twins/anti-twins) verified, 56 std lines. Remaining: hollow triangles + LocCrit assembly → Thm 5.2. Snapshot.
+- 2026-12-11 14:15 SURF5c FINISHED: no_exact, MND.three, in/out_le_two (FeST Cor 5.6), acyc_types. Remaining: hollow triangles (orient, matching; n=8 gap in mutation route) + assembly -> SURF5d. Commit.

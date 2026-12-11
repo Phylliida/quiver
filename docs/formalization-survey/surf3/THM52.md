@@ -86,3 +86,46 @@ Experiment: min-non-dec quivers with twins exist at orders 4–6, none at order 
   crossing partner of w).
 * K4: not decomposable with simple edges (FibSys argument) ⇒ SND.
 * Diamond / acyclic triangle: "hollow triangles" (FeST Lemma 5.8 Case 2.1.1.2: re-insertion of a vertex).
+
+## Status after SURF5c (2026-12-11)
+DONE (std axioms, no sorry): **`MND.no_exact`** (NE.lean: no exact twins and no non-adjacent exact anti-twins),
+**`MND.three`** (= LocCrit.three), `MND.in_le_two`/`out_le_two` (FeST Cor 5.6), plus tools: Exact.lean
+(ε-TL2 `pair_cases`, `MND.snd` = FibSys of any S|P with |P| < n, crossing/mate lemmas, `two_partners`,
+`nonadj_nbrs_le_four`, `cross_where`), GlueX.lean (re-insertion gluing: Φ's A-triangles + Ψ's non-A triangles;
+explicit gadget fibre systems `FibSys.one/two`).
+REMAINING for LocCrit: `orient` (no acyclic triangle) and `matching` (no diamond; K4 done).
+
+## HT analysis (SURF5c, for the successor)
+KEY TOOL that worked for NE: SND with a witness. For any P ⊇ configuration with |P| ≤ 7 < n, `MND.snd` gives a
+FibSys Θ of S|P; choose P to contain vertices that break unwanted alternatives; if Θ forces two vertices u,u' to
+be mates/crossing for every such P, then u,u' are an exact pair ⇒ `no_exact`.
+(O1) Acyclic a→b→c, a→c: via Θ on P={a,b,c,w}: a,b,c hollow (three distinct triangles, all singleton), hence every
+  w∉{a,b,c} has (S a w, S b w, S c w) ∈ {(0,0,0), (−1,1,0) "Z_ab", (0,−1,1) "Z_bc", (−1,0,1) "Z_ac"}.
+  With in/out_le_two: |Z_ab|,|Z_bc| ≤ 1, |Z_ac| ≤ 2.
+(O2) |Z_ac| ≤ 1: if z≠z' ∈ Z_ac then Z_ab = Z_bc = ∅ (in_le_two at a / out_le_two at c), N(b) = {a,c}; for every
+  P ⊇ {a,b,c,z,z'} (|P| ≤ 7): z,z' mates in t_ac, or z crosses b (z ∈ t_ab∩t_bc ⇒ N_P(z) = {a,c}), or z' does.
+  S z z' = 0; a distinguishing u0 exists (no_exact); P = {a,b,c,z,z',u0,u1} with u1 ∈ N(z)∖{a,c} ⇒ all three
+  alternatives fail ⇒ N(z) = {a,c} ⇒ z exact anti-twin of b ⇒ no_exact ✗.
+(O3) Mutation route for orient: T := gmutate b S has T a c = 2; T non-decomposable (`Decomposable.gmutate`,
+  `gmutate_gmutate`); T∖u decomposable for u ≠ b (`Tang.gmutate_submatrix`). If T∖b decomposable, T is MND ⇒
+  `MND.no_double` ✗. Else T' := T∖b is MinNonDec of order n−1: for n ≥ 9 T' is MND and contains a ⇒ c ⇒
+  `no_double` ✗. For n = 8 (GAP): in T', N(a) = {c} ∪ Z_ac, N(c) = {a} ∪ Z_ac (T a w = S a w + [S b w]₊,
+  T c w = S c w − [S w b]₊ and O1), |Z_ac| ≤ 1 (O2): Z_ac = ∅ ⇒ T' disconnected ✗ (MinNonDec.qconn);
+  Z_ac = {z}: pendant {a,c} at cut vertex z; `glue1` on T' works (X1 via the double edge) EXCEPT when z has a
+  leaf w in T' (X2 fails: SameNb). Leaves at z need a separate argument (include all leaves into K; or show z
+  has a free slot in a FibSys of T'∖{a,c} obtained from T'∖a by deleting the leaf c).
+(O4) Mutation route for matching: diamond v→w, w→c→v, w→c'→v (c≁c'; orientation from `orient`). T := gmutate v S
+  has a claw {w,c,c'} at v; a copy of `MND.claw` assuming only "T∖y decomposable for y ∉ {v,w,c,c'}" (true:
+  μ_v(S∖y)) gives an exact pair in T; (c,c') twins ⇒ twins in S ✗ (mutation at a common neighbour preserves
+  exact twins); (w,c) anti-twins in T ⇔ in S: {v,w,c} is a 3-cycle with S v z + S w z + S c z = 0 ∀ z
+  ("balanced triangle" = inner triangle of a degree-3 puncture). If T is MND: no_exact(T) ✗. If T∖v is MND
+  (n ≥ 9): the anti-twins persist in T∖v (or are isolated ⇒ disconnected) ⇒ no_exact(T∖v) ✗. GAP n = 8.
+(O5) Direct route (all n): GlueX with A = triangle (or puncture interior), B = its outer neighbours, Φ = explicit
+  hollow/puncture gadget, Ψ ∈ {Φ_a, Φ_b, Φ_c}. All conditions hold except C2 (Ψ's A-triangles must contribute
+  nothing on B×B). Failure modes: for Ψ = Φ_b, a crossing partner of a (z ∈ Z_bc with z → Z_ab∪Z_ac) or of c;
+  for Ψ = Φ_a, a b-triangle (z_bc, b, z_ab). Each failure is a specific local configuration; not yet closed.
+  Diamond analysis in Θ: c,c' mates, or exactly one of them hollow (puncture around {v,w,h} with outer
+  vertices: the other of c,c' and the extra neighbours d of v, e of w); h is the same for all far y (else
+  c,c' both ~ d,e ⇒ exact twins ✗).
+Recommended next step: close the n = 8 gaps of (O3)/(O4) (or refactor `no_double`, `no_exact`, `claw` to
+"MND except at one vertex b" with b not in the configuration), then assemble LocCrit.

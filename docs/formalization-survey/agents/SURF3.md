@@ -377,3 +377,20 @@ Rules: COMMON.md (no subagents, no git writes, context economy).
   Pieces: `side_le_one`, `no_third`, `glue_twin/anti`, `resid_twin`, `anti_gadget`, `resid_anti`.
   Files: Exact.lean (~560 lines), GlueX.lean (~250), NE.lean (~1700). CheckAxioms imports NE.
   NEXT: HT (orient: no acyclic triangle; matching: no diamond), then LocCrit assembly ⇒ Thm 5.2.
+- DONE: Three52.lean: **`MND.three`** (LocCrit.three = claw + no_exact), `MND.in_le_two`, `MND.out_le_two`.
+  CheckAxioms prints no_exact, three, in_le_two, out_le_two: std axioms.
+- HT not done. Full analysis + routes (mutation route with an n = 8 gap; direct GlueX route) written to
+  surf3/THM52.md "HT analysis (SURF5c)".
+
+## SURF5c HANDOFF (2026-12-11)
+Build: `lake build QuiverMutation.FeST.CheckAxioms` (imports NE, Three52). New files (FeST/): Exact.lean (561),
+GlueX.lean (215), NE.lean (1764), Three52.lean (~60). No sorry, std axioms.
+Done: Thm 5.2 steps 1, 2 (`MND.no_exact`), LocCrit.three (`MND.three`), Cor 5.6 (`in_le_two/out_le_two`).
+NOT done: step 3 (orient + matching = HT), step 4 (assembly: LocCrit S from skew, `MND.simple`, orient,
+matching (`MND.no_K4` + diamonds), `MND.three`; then `LocCrit.decomposable` vs `MND.nondec`; Thm 5.2 by
+contraposition), Main Theorem + iff. Plan for HT: surf3/THM52.md "HT analysis (SURF5c)".
+- DONE: Acyc.lean **`MND.acyc_types`** (O1 of the HT analysis: neighbour types of an acyclic triangle, via SND).
+  Final state: `lake build QuiverMutation.FeST.CheckAxioms` OK; all new headlines std axioms; no sorry.
+  Files: Exact (561), GlueX (215), NE (1764), Three52 (51), Acyc (114) = 2705 lines.
+  NEXT for successor: O2 (|Z_ac| ≤ 1, sketch in THM52.md), close the n = 8 gaps of the mutation route (or a
+  direct proof) for orient/matching, then assembly + Main Theorem.
