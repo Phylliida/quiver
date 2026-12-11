@@ -9,6 +9,7 @@ Two items in order (each finished before the next):
    sign tests, m-bound m <= 1 + 241 n ceil(log2 H). Reuse SpectralData.rho_ge_gap, least_thr_le_mGap.
 
 ## Current state
+- SMALL3 2026-12-11: m-bound DONE (see SMALL3 section at end).
 - DONE 2026-12-08. FIN: lean/QuiverMutation/FinChecks/ (21 files, 3114 l), `lake build QuiverMutation.FinChecks.CheckAxioms`
   green (67 theorems, standard axioms); committed by coordinator. SPEC: lean/QuiverMutation/SpecBounds/ (5 files, 767 l),
   `lake build QuiverMutation.SpecBounds.CheckAxioms` green: perron_gap (R15.2), R16 sign tests. m-bound not done (see log).
@@ -126,3 +127,16 @@ Two items in order (each finished before the next):
   (|P(z)| <= H max(1,|z|)^{n-1}), mahlerProd_cox_le (M(f) <= H), norm_root_le_Hb, endpoint_upper (<= H^n),
   endpoint_lower (>= H^{-2(n-1)}), endpoint_ratio (H^{3n-2}). Next: CertExp.lean (cert_stage copy with the
   endpoint threshold H^{3n} < rho^{2m}; least m <= 1 + 7 n clog2 H via McMullen; 241 via the gap).
+- SMALL3: SpecBounds/ExpBound.lean BUILDS: bH = clog2 Hb, bH_le (<= n(size n+size b+1)), thr_of_pow,
+  least_ethr_le_lehmer (<= (13 n bH+1)/2 for rho > 1.1762), least_ethr_le_gap (<= 241 n bH, via 8*231^482<232^482
+  by decide), least_ethr_le_poly (<= 7 n bH <= 7n^2(size n+size b+1)). Next: SpecBounds/CertStageE.lean = copy of
+  CertStage.CertFacts + cert_stage (CertStage.lean l.740-1101) with threshold Hb^{3n} < rho^{2m}.
+- SMALL3: CertStageE.lean (cert_stage_E copy) BUILDS (20s). Appended cert_exp, least_cert_exp; building.
+- 2026-12-11 SMALL3 DONE: `lake build QuiverMutation.SpecBounds.CheckAxioms` green; 14 new #print axioms all
+  [propext, Classical.choice, Quot.sound]. Files: Mahler.lean 170, Endpoint.lean 252, ExpBound.lean 105,
+  CertStageE.lean 498 (cert_stage proof copied, l.741-1095 of CertStage.lean, two sign comparisons replaced).
+  Headlines: CertStage.cert_exp (m0 <= 7 n bH, <= 241 n bH, 7 n bH <= 7 n^2 (size n + size b + 1); certificate passes
+  at all m >= m0 under lambda+ test, at -m under lambda- test), CertStage.least_cert_exp (least passing exponent
+  <= 7 n bH), Endpoint.endpoint_lower/upper/ratio, Endpoint.mahlerProd_cox_le, SpecBounds.norm_value_lower.
+  Not done: R15.3 "Powers" (bit size of c^m entries); proposed upstream: parametrize CertStage.CertFacts by the
+  threshold predicate to remove the 330-line duplicate.

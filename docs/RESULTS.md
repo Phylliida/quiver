@@ -296,8 +296,11 @@ certifies YES.
 A(t) = tU + Uᵀ at t = 1 + 1/231.
 
 - **Polynomial certificate exponent.** The least exponent is ≤ 820(n+1)^3(size β + 1); before, it was
-  exponential (`least_thr_le_mGap`, WildGapCert.lean). On paper: m ≤ 1 + 241n⌈log₂H⌉ with H = n!(2(M+1))^n.
-- **Endpoint bounds (R15).**
+  exponential (`least_thr_le_mGap`, WildGapCert.lean). **Now in Lean (2026-12-11):** with the endpoint threshold
+  H^{3n} < ρ^{2m}, the least certificate exponent is ≤ 7n⌈log₂H⌉ ≤ 7n²(size n + size β + 1), H = n!(2(β+1))^n
+  (`CertStage.least_cert_exp`, SpecBounds/CertStageE.lean; the 7 uses McMullen's Lehmer gap; the paper's 241 is
+  also proved). The library's original threshold exponent is Θ(n³ log β / log ρ) and cannot meet this bound.
+- **Endpoint bounds (R15), in Lean** (`Endpoint.adj_eq`, `endpoint_upper/lower/ratio`, `mahlerProd_cox_le`).
   - adj(c − xI) = (−1)^{n−1}adj(Uᵀ + xU)U, so adjugate coefficients are ≤ H.
   - Nonzero values at ρ^{±1} lie in [H^{−2(n−1)}, H^n] (Mahler measure).
   - Entries of c^m have O(n²(L + log n)) bits.

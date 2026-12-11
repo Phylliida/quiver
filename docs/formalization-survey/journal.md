@@ -363,3 +363,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 15:08 SMALL3 LAUNCHED = a0547a1961c3b6928 (SpecBounds/ m-bound). Running (2): SKEWAFF4, SMALL3.
 - 2026-12-11 15:19 SMALL3 status: Endpoint (adj identity, Mahler ≤ H, endpoint upper/lower/ratio H^{3n-2}) + Mahler.lean verified std axioms. Finding: library's least-threshold m is Θ(n³ log β/log ρ) (cC ≈ H^n), can't meet paper's O(n² log H); agent adds an endpoint-based cert_stage variant with m ≤ 1 + 7n⌈log₂H⌉ via Lehmer gap. Snapshot.
 - 2026-12-11 15:20 SKEWAFF4 item 1 verified: R2*S (r2C_correct, thickR2C_iff, cost_r2C_le ≤ 100(log2 Bn+2)(n²+n+Co+1)); script re-run passes (11232 pairs); 15 axiom lines std (one only propext). Snapshot.
+- 2026-12-11 15:26 SMALL3 FINISHED: least_cert_exp (≤ 7n⌈log₂H⌉, statement read: under λ± StOk, a passing m exists with no smaller passing m'), cert_exp, cert_stage_E; 29 std lines. RESULTS updated. Commit. Slot free.
