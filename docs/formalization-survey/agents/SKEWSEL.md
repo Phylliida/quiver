@@ -216,3 +216,25 @@ Files (new, SkewSel/):
   signs of U⁻ᵀλ = signs of companionInv(B'_o)ᵀλ since U = D_o·companion).
 - SelectStageS.lean DONE: PassPlusS, passPlusS_of_stOk, plusOrderS, candidatesS, select_stageS. All SkewSel modules build,
   CheckAxiomsM3 clean (18 checks). Status message 2 to main.
+
+## SKEWCAPS (2026-12-11): caps rows 18–20 + species cert stage
+Goal: species `PsiLinkS/KBoundS/NuBoundS/GstarS/GsetS/SizesS` (as needed) and `certStageCS_sound/_complete` + cost.
+Plan (cert stage first, it is self-contained; then caps):
+1. `SkewSel/CertStageS.lean`: `certStageCS d B' σ Φ Xc fuel Γ root` mirrors `DecideW.certStageC`:
+   G = Γ U Γᵀ (U = companionAtS d B' σ); order by `UserImpl.tri_order (diagOneS G)` (tri_order only reads
+   off-diagonal entries after the diag=1 check); P = colMat (Γ∘π); G' = PᵀUP upper triangular with diag d0 = G'ᵢᵢ;
+   P⁻¹ by exact integral Jacobi back-substitution `triSolveS G' (PᵀU) n` (n rounds; correct when G' upper
+   triangular, nonzero diagonal and G'·X = PᵀU has an integral solution — true when det P is a unit);
+   doubling search over Φ^(2^i), cap test, rows g·P⁻¹Φ^m e_k, τ = partPerm by sign, certificate
+   ⟨quiverOfGramS d0 G', r∘τ, τ.trans σ⟩ checked by `checkWithRootsCS _ d0 d B' (rootTestCS (cartan B0))`.
+   Soundness: checker ⇒ Valid ⇒ MutationAcyclic B'. Completeness via an explicit-τ copy of theoremA_coreS
+   (`partPerm_first` + new `partPerm_cross`) and `coxPowS_preserves`.
+2. `SkewSel/SizesS.lean`: entries/row sums/eigenvalues of `coxUnitS B`, ρ−1 Liouville bound.
+3. Then PsiLinkS/KBoundS/NuBoundS/GsetS/GstarS as far as context allows.
+### Log
+- CertStageS.lean DONE (builds, ~690 lines): certStageCS (tri_order on diagOneS, triSolveS back substitution,
+  searchCS doubling, tryGS with checkWithRootsCS + SkewUG.rootTestCS), certStageCS_sound (no hyps),
+  certStageCS_complete (hG' IsAcyclicGramS at some order π', IsUnit det P', caps up to level i ≤ fuel, level-i
+  coordinates real roots of the Gram quiver, StOk with g-signs), valid_reorderS, theoremA_coreS_at (explicit τ),
+  partPerm_cross, cost_certStageCS_le ≤ cCertS, cCertS_le ≤ 10⁹(n+2)³⁶(n+size Xc+2)(f+1).
+  CheckAxiomsCaps.lean added. Next: SizesS (coxUnitS entry bounds), then caps.
