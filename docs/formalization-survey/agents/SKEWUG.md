@@ -451,3 +451,8 @@ Notation: (u,v) = bil (symz d B) u v, ℓ(u) = rootLen, ⟨u^∨,v⟩ = (u,v)/�
 - DONE: `SkewUG/NoStuckS.lean` (useqS, inj_of_rec, seq_inv, chS + chS_root/pair/len/rec/cp/cp_swap/ev/prod/two/
   pair2, refl_chS, **nostuckS** (u,v ∈ P, (u,v)>0, β-coefficient independence ⇒ some descent move lowers a height)).
   Builds, no sorry. (DepthS/RaysS not needed in the new design.) NEXT: Rank2S.
+- DONE: Rank2S part 1 (OneStep/PairStep/R2, R2.props, li_of_unimod, finite_belowS, **exists_r2**). Builds.
+  NEXT part 2: C2/e2/iota, sgcm_C2, Q_C2, back_step, coord_step, **r2_track**; part 3: r2_shape, f2S, f3S.
+- DONE: Rank2S complete: C2/e2/iota, sgcm_C2, Q_C2, cop_C2, coord_step, back_step, **r2_track**, coord_nonneg,
+  cpS_add_smul, **r2_shape**, **f3S** (not thick, h(x)≤h(y) ⇒ 2h(x)<h(y)), **f2S** (not thick, h(x)≤h(y) ⇒
+  ⟨x^∨,y⟩h(x) < h(y)). Builds, no sorry. NEXT: DyerS (end state), then AccelS (sys/Psi/consecutive/accelr).
