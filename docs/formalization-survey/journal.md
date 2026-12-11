@@ -351,3 +351,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 14:03 SURF5c status: MND.no_exact (no twins/anti-twins) verified, 56 std lines. Remaining: hollow triangles + LocCrit assembly → Thm 5.2. Snapshot.
 - 2026-12-11 14:15 SURF5c FINISHED: no_exact, MND.three, in/out_le_two (FeST Cor 5.6), acyc_types. Remaining: hollow triangles (orient, matching; n=8 gap in mutation route) + assembly -> SURF5d. Commit.
 - 2026-12-11 14:15 SURF5d LAUNCHED = ade0586c47e251412. Running (2): SKEWCAPS2, SURF5d.
+- 2026-12-11 14:20 SKEWCAPS2 status 2 verified (37 std lines): SectionS, ArrowIneqS (Theorem M species), SliceS (Thm 2 species), SliceChamberS, GstarS. Next: chamber_orderS, caps, cert_stageS, accel_input_good_atS (relational, to accelPolyS). Snapshot.

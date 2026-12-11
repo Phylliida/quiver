@@ -284,3 +284,15 @@ adj_coxInvS, adj_coxeter_invS, adj_rows_minusS, rows_facts_minusS, exists_nonzer
   = relabel of secQ B k (reflection-equivalent ⇒ connected, weights bounded by trace)). Species port of GenSection
   (sections/moves/SecFrame/mesh/ends/phi_pos/axis_chamber with section) is required. heightsS needs no posSys_phiU'
   (case split ±tclassS / regular via ev_phiUS_regular).
+- Item 4 PLAN (species slices). Math: normalized projectives P_i = projClassS (Uᵀ P_i = d_i e_i):
+  P_i − Σ_j pos(−B_ji) P_j = e_i; mesh ΦP_i + P_i = Σ_l pos(B_li) ΦP_l + Σ_j pos(−B_ji) P_j; at a move
+  x'_i = −x_i + Σ_b |B_bi| x_b. secES d B k a b := if a=b then d a else −(d a * pos (secQ B k a b)).
+  SecFrameS d B k w: IsW (cartan B) w ∧ χ(x_a, w e_b) = d_a δ_ab ∧ χ(w e_a, w e_b) = secES. Move: w ↦ w s_i
+  (uses d_i|B_ib| = d_b|B_bi|). Reachability: GenSection.section_induction on signMatrixS B (IsSection/IsMove agree).
+  Theorem M species (arrow_ineqS) via unfolding: lift ⟨k,0⟩,⟨l,0⟩ (Atil = −mlt, mlt>0), spectralData_liftS
+  (primitive d), arrow_ineq on Bt. W inverse: SkewUG.AccS.isW_inv. Files: SectionS.lean, SliceS.lean.
+- SectionS.lean DONE (builds): pos_iff_neg_symz, abs_mul_symz, projClassS_sub_outS, mesh_projS, tmeshS, IsMove.levelsS/meshS/eulerS, secES, SecFrameS, secFrameS_zero, SecFrameS.move, section_inductionS (via signMatrixS), secFrameS_exists. Next SliceS.lean: arrow_ineqS (unfolding), tu_arrowS, gamma_eqS/'S, ends/phi_posS, posSys_eq_wPos_of_posS, exists_section_of_uS, axis_chamber_secS; then SliceChamberS (secQ mutation, sliceChamberS).
+- ArrowIneqS.lean DONE: exists_primitive_symz, arrow_ineqS (Theorem M species via unfolding), tuS_zero, tu_arrowS.
+- SliceS.lean DONE: secQ_symz, secQ_arrowS, eq_zero_of_bilS_frame_left/right, SecFrameS.gamma_eq/gamma_eq', exists_nbrS, SecFrameS.ends/phi_pos, posSys_eq_wPos_of_posS, exists_section_of_uS, axis_chamber_secS (Theorem 2 species). Next: SliceChamberS (Gram in topological order = companionAtS d (secQ) σ, mutation equivalence, real-root transport) then GstarS.
+- SliceChamberS.lean DONE: companionS_sub_symz, isAcyclicGramS_companionS, quiverOfGramS_companionS, secKey_lt_of_secQS, sliceChamberS (Gram of frame in topological order = companionAtS d (secQ B k) σ), mutate_sinkSourceS, IsMove.secQ_mutateS, secQ_mutEquivS, sum_abs_mul_le_traceS, weights_leS. NOTE: Gram quiver relabel σ (secQ B k) has |entries| = |B| so gstarS uses β of B directly.
+- GstarS.lean DONE: heightsS, frame_eig_dataS, nu_transport_geS, gstarS (∃ k w, IsSection ∧ SecFrameS ∧ PosSys=WPos w ∧ min δ 2·√(KgS n β D·|ℓ⁺y⁺|) ≤ φ_u(w e_v)/√u). CheckAxiomsCaps 35 checks clean. Status msg 2 sent. Next: item 5 (cert stage assembly): chamber_orderS, caps_closedS (wT, K, ratio, hBn), caps_heightS, cert_stageS; ACCEL entry needs SkewUG accelPolyS (relational only).
