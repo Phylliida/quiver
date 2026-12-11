@@ -296,3 +296,38 @@ adj_coxInvS, adj_coxeter_invS, adj_rows_minusS, rows_facts_minusS, exists_nonzer
 - SliceS.lean DONE: secQ_symz, secQ_arrowS, eq_zero_of_bilS_frame_left/right, SecFrameS.gamma_eq/gamma_eq', exists_nbrS, SecFrameS.ends/phi_pos, posSys_eq_wPos_of_posS, exists_section_of_uS, axis_chamber_secS (Theorem 2 species). Next: SliceChamberS (Gram in topological order = companionAtS d (secQ) σ, mutation equivalence, real-root transport) then GstarS.
 - SliceChamberS.lean DONE: companionS_sub_symz, isAcyclicGramS_companionS, quiverOfGramS_companionS, secKey_lt_of_secQS, sliceChamberS (Gram of frame in topological order = companionAtS d (secQ B k) σ), mutate_sinkSourceS, IsMove.secQ_mutateS, secQ_mutEquivS, sum_abs_mul_le_traceS, weights_leS. NOTE: Gram quiver relabel σ (secQ B k) has |entries| = |B| so gstarS uses β of B directly.
 - GstarS.lean DONE: heightsS, frame_eig_dataS, nu_transport_geS, gstarS (∃ k w, IsSection ∧ SecFrameS ∧ PosSys=WPos w ∧ min δ 2·√(KgS n β D·|ℓ⁺y⁺|) ≤ φ_u(w e_v)/√u). CheckAxiomsCaps 35 checks clean. Status msg 2 sent. Next: item 5 (cert stage assembly): chamber_orderS, caps_closedS (wT, K, ratio, hBn), caps_heightS, cert_stageS; ACCEL entry needs SkewUG accelPolyS (relational only).
+- AccelInputS.lean DONE: coxPowS_conj, chamber_orderS (π' = sort(secKey k)·π⁻¹; hG', hdet, hroots at all m for
+  certStageCS_complete), descent_start_invS (DInvS of L·normPos ψ), accel_input_good_atS (relational sysUGS run via
+  accelPolyS'; hypotheses: IsTransportS, Generic φ, PosSys=WPos w0, heights ≥ hh, |ψ(e_a)| ≤ H ≤ η hh Bn).
+- Item 5 remaining plan: (a) exists_good_gridS (port Grid.exists_good_grid with tuS_eq); (b) CertCapsS: separation
+  σλ₊ = κ ℓ⁺∘L, σελ₋ = −κA ℓ⁻∘L (psiF_phiUS at j=0,1 + CertStage.separate), ratio window (Caps.ratio_bounds with
+  rows_factsS/rows_facts_minusS), K ≤ KcS n β D (K_transportS), hBn closed form BnCS (species: Kc→D·Kc,
+  nuLow→KgS n (wT n β) D), per-vector cap s²|λ₊'|+|λ₋'| ≤ hmin·Bn (CertStage.sum_le_cap), ACCEL cap |ψ(e_a)| ≤ H;
+  (c) cert_stageS: mStar threshold (CertStage.thr_of_ge, exists_small_thr), gset_coreS at m=2^i, entry caps,
+  signs_gsetS + select StOk ⇒ certStageCS = true. B0 weights ≤ wT n β via sum_abs_mul_le_traceS+weights_leS+
+  trace(Φ0)=trace(Φ_in) ≤ n(1+β)^n.
+- CertCapsS.lean DONE: exists_good_gridS, psiF_splitS, KgSInvN, inv_KgS_le, KcS_le, BnCS, hBn_closedS, seed_weightsS (|B0| ≤ wT n β). CapsClosedS.lean DONE: ev_phiUS_split, caps_closedS (separation + ℓ± ≠ 0 + per-vector cap |ℓ⁺|+u|ℓ⁻| ≤ √u√E·min(δ,2)√(KgS n (wT n β) D)·BnCS). Next: CertStageAsmS (cert_stageS: gstarS at u, accel_input_good_atS, chamber_orderS, gset_coreS ⇒ entry caps & signs ⇒ certStageCS = true).
+- CertStageAsmS.lean: cert_factsS DONE (builds): hG', hdet, hroots ∀m, entry caps |coord| ≤ ρ^{|m|}·BnCS, signs at threshold levels = sgn ℓ⁺(Le_k) (select's StOk vector). Next: cert_stageS (existential assembly + certStageCS = true with XcS, fuelS = size mStar).
+- cert_stageS DONE (CertStageAsmS.lean): ∃ rp rm σs ε j w0 with ACCEL-R input facts (ψ = η φ_u∘L, Generic, IsW w0,
+  PosSys = WPos w0, heights ≥ hh, |ψ(e_a)| ≤ η hh BnCS — exactly accel_input_good_atS's hypotheses) and, under the
+  select StOk(sgn ℓ⁺(L e_a)), ∀ Γ with LΓ_i = w0 e_{πi}: certStageCS d B' σ Φ_in (XcS n β D) (fuelS n β) Γ = true.
+  XcS = (LamN² cCNⁿ)²·BnCS, fuelS = size(mStar n β). CheckAxiomsCaps: 44 checks clean.
+- CertSizeS.lean DONE: bd_BnCS (BnCS ≤ 2^(84(n+1)⁴(s+1)), s = size β + size D; maxHeartbeats 2e6 for this one
+  proof), size_XcS (≤ 105(n+1)⁴(s+1)), fuelS_le (= size_mStar ≤ 11(n+1)³(size β+1)). CheckAxiomsCaps 47 checks clean;
+  M2 CheckAxioms and M3 CheckAxiomsM3 still build.
+
+### SKEWCAPS2 HANDOFF (2026-12-11)
+Build: `lake build QuiverMutation.SkewSel.CheckAxiomsCaps` (47 #print axioms, all [propext, Classical.choice,
+Quot.sound]; no sorry/native_decide/axiom). New files (3046 lines incl. check file): AdjMinusS 256, PsiLinkS 93,
+KBoundS 222, NuBoundS 116, SectionS 368, ArrowIneqS 121, SliceS 369, SliceChamberS 274, GstarS 254, AccelInputS 169,
+CertCapsS 174, CapsClosedS 119, CertStageAsmS 353, CertSizeS 99. No upstream edits, nothing retired.
+M5 contract (species decider, after select_stageS at order σ with L, d0 = d∘π, hprod from Equiv.prod_comp):
+1. `cert_stageS h0 hup hconn hwild sd hd hprod hS hβ hD hD0 ht htq` (t = ρ^{1/(2n+1)}) gives rp rm σs ε j w0 with
+   (a) the hypotheses of `accel_input_good_atS` (ψ = σs·psiF(adjC Φ_in) = η φ_u∘L, Generic, PosSys = WPos w0,
+       heights ≥ hh, |ψ(e_a)| ≤ η hh BnCS) and (b) select's StOk ⇒ ∀ Γ with L Γ_i = w0 e_{πi}:
+       certStageCS d B' σ Φ_in (XcS n β D) (fuelS n β) Γ = true.
+2. `accel_input_good_atS` runs the RELATIONAL `SkewUG.AccS.sysUGS d0 B0 φ_u` (B0 coordinates) from L·normPos ψ(e_a)
+   to w0·Π in ≤ n log₂Bn + n·ubdS(n,Bn)(n log₂Bn + 1) macro-steps (Bn = BnCS n β D, size ≤ poly by bd_BnCS).
+NOT done: (i) computable species ACCEL-R (accelC analog in input coordinates, transport `tr L`) — SKEWAFF4;
+the input-coordinate output is Γ_i = L⁻¹(w0 e_{πi}) (det L = ±1). (ii) the λ₋-test certificate at negative
+exponents (not needed: select_stageS certifies the λ₊ test). (iii) M5 assembly `mutationAcyclic_in_P_S`.

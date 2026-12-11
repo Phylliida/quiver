@@ -5,6 +5,8 @@ import QuiverMutation.SkewSel.AdjBoundsS
 import QuiverMutation.SkewSel.PsiLinkS
 import QuiverMutation.SkewSel.NuBoundS
 import QuiverMutation.SkewSel.GstarS
+import QuiverMutation.SkewSel.CertStageAsmS
+import QuiverMutation.SkewSel.CertSizeS
 
 /-! Axiom checks for the SKEWCAPS layer (caps rows 18–20 and the species certificate stage). -/
 
@@ -43,3 +45,15 @@ import QuiverMutation.SkewSel.GstarS
 #print axioms QuiverMutation.SkewSel.heightsS
 #print axioms QuiverMutation.SkewSel.nu_transport_geS
 #print axioms QuiverMutation.SkewSel.gstarS
+#print axioms QuiverMutation.SkewSel.chamber_orderS
+#print axioms QuiverMutation.SkewSel.descent_start_invS
+#print axioms QuiverMutation.SkewSel.accel_input_good_atS
+#print axioms QuiverMutation.SkewSel.exists_good_gridS
+#print axioms QuiverMutation.SkewSel.seed_weightsS
+#print axioms QuiverMutation.SkewSel.hBn_closedS
+#print axioms QuiverMutation.SkewSel.caps_closedS
+#print axioms QuiverMutation.SkewSel.cert_factsS
+#print axioms QuiverMutation.SkewSel.cert_stageS
+#print axioms QuiverMutation.SkewSel.bd_BnCS
+#print axioms QuiverMutation.SkewSel.size_XcS
+#print axioms QuiverMutation.SkewSel.fuelS_le
