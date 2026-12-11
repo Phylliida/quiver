@@ -620,3 +620,34 @@ restated or retired; no upstream edits.
   `certStageCS … Γ = true`. Cost: `cost_accelCS_capOK` with entry bounds of input-frame states (E from the cert
   stage caps, `BnCS`). If (b) is hard, the alternative is a species `AccelTransport` (tr L of every primitive incl.
   `affMacroFS` — much longer).
+
+---
+# SKEWAFF5 (2026-12-11): item 3 `accel_at_goodS` (computable ACCEL-R in input coordinates, with cost)
+
+## Goal (SKEWAFF5)
+From `cert_stageS` data (ψ = σs·psiF(...) = η φ_u∘L, w0, hh, |ψ(e_a)| ≤ η hh BnCS): `accelCS` run in INPUT
+coordinates (pairing G' = C + Cᵀ, C = companionAtS d B' σ, oracle O' for ψ) returns Γ'' with L Γ''_i = w0 e_{πi},
+cost ≤ explicit polynomial in n, size β, size D (times the oracle cost).
+
+## Design decision (SKEWAFF5)
+The handoff's "run accelCS as the algorithm for B' itself" does NOT work: G' = Lᵀ symz(d0,B0) L is a quasi-Cartan
+companion (signed off-diagonal entries), not `symz d' B''` of a symmetrizable GCM, and the root theory of `AccS` is
+hard-wired to `cartan B`. So the fallback is used: species port of `AccelTransport` + `Affine/TransportF`
+(value naturality of every primitive under `Accel.FrameChange (symz d0 B0) G' L φ ψ η`, reusing `Accel.tr`,
+`lin_tr`, `quad_tr`, `normPosC_tr`, `ltC_tr`, `topC_tr`, `findC_congr`, `Oracle.ofSpec`).
+Files: `SkewUG/TransportS.lean` (copG/posS/fireAtS/tposCS/flagCS/compRS/posVS/stateOfS + MAlgS chain →
+`affMacroFS_tr`), `SkewUG/TransportAccS.lean` (R2: lowC/mvC/loopR2C/affSearchC/affC/r2C/thickR2C; RedCS: selCS/
+gramCS/reduceCS; AccelCS: thickPairCS/findThickCS/**accelCS_tr**), then `SkewUG/AccelInputCS.lean`
+(species accel_input_run, caps in input coords, **accel_at_goodS** + cost).
+
+## Log (SKEWAFF5)
+- DONE `SkewUG/FrameTrS.lean` (stateOfS_tr, bisectS_congr, copG_tr, posS_tr, fireAtS_tr, tposCS_tr, flagCS_tr,
+  compRS_tr, posVS_tr, selCS_tr, simPBS_tr, flagXS_tr, blockBS_tr, flOfS_tr, tailOfS_tr, fastCore_tr, fastBS_tr,
+  compRunBS_tr, compOfS_tr, phase1BS_tr, **affMacroFS_tr**) and `SkewUG/FrameTrAccS.lean` (lowC/mvC/affSearchC/affC/
+  loopR2C/r2C/thickR2C_tr, selCS_trR, gramCS_tr, reduceCS_tr, thickPairCS_tr, findThickCS_tr, **accelCS_tr**). Build.
+  NEXT `SkewUG/AccelInputCS.lean`: frame_ofS (symz_eq_companionS_add), entry_bound_inS/hcap_inS (isW_inv instead of
+  exists_inv), accel_input_runS (accel_implS_poly + accelCS_tr, cap = capOK E ∘ tr Tinv), accel_at_goodS.
+- DONE `SkewUG/AccelInputCS.lean` part 1: frameChange_ofS (NB `frame_ofS` already exists in RedProofS), coord_root_leS,
+  entry_bound_inS, hcap_inS, **accel_input_runS**. Builds. Status message 1 sent.
+  NEXT: accel_at_goodS (params X = size Bn, E = eS n Bn = Bn·n!·max(1,Bn)ⁿ, R = Bn, F = fuelR2 Bn, Ub = ubdS n Bn,
+  budget budS n Bn = n·size Bn + n(ubdS n Bn + 1)(n·size Bn + 1)), then cost (cost_accelCS_capOK + closed bound).

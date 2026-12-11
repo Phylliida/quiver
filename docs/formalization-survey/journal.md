@@ -372,3 +372,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 15:44 SPEC: Collatz38/undecidable38 specs added (library has Computable tgt). ComputablePred for MA not available (no Primrec proof of any decider) -> queued COMPMA.
 - 2026-12-11 15:48 SPEC: Spec.lean (imports Mathlib only, 431 lines) + Check.lean verified: 20 checkX : specX, std axioms. Read mutate/MutEquiv/IsAcyclic/seed/positivity/sign-coherence/InP specs: faithful (FZ sgn-form mutation, principal coeffs). Snapshot.
 - 2026-12-11 15:53 User: park Kac (c). QUEUE updated.
+- 2026-12-11 15:55 SKEWAFF5 status: route changed to transport port (input pairing is a signed quasi-Cartan companion, not symz of a GCM). FrameTrS, FrameTrAccS, AccelInputCS (accel_input_runS: input-frame run ends with T Γ''_i = w0 e_{πi}, c ≤ nL+Σ(ubdS+1)(nL+1)) verified std axioms. Snapshot.
