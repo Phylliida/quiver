@@ -361,3 +361,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 14:54 MISC3 goal 1 verified: cmatC_dichotomy(+_upTo,_path) generic in hund (undecidable class), discharged by instances 244/64/62/38; 36 std lines. Commit. Goal 2 (CEP-free assessment) running.
 - 2026-12-11 15:07 MISC3 FINISHED: normThm_le5 verified (41 std lines); CEP-free (r+3)-norm already Lean (normThm, N2); OPEN-PROBLEMS row updated; 35-vertex (★) remains open (S3 window route, numerics only). Commit. Slot free.
 - 2026-12-11 15:08 SMALL3 LAUNCHED = a0547a1961c3b6928 (SpecBounds/ m-bound). Running (2): SKEWAFF4, SMALL3.
+- 2026-12-11 15:19 SMALL3 status: Endpoint (adj identity, Mahler ≤ H, endpoint upper/lower/ratio H^{3n-2}) + Mahler.lean verified std axioms. Finding: library's least-threshold m is Θ(n³ log β/log ρ) (cC ≈ H^n), can't meet paper's O(n² log H); agent adds an endpoint-based cert_stage variant with m ≤ 1 + 7n⌈log₂H⌉ via Lehmer gap. Snapshot.

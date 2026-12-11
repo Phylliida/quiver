@@ -107,3 +107,22 @@ Two items in order (each finished before the next):
   (232/231)^482 ≥ 8, not the library's Bernoulli bound (1/231). Plan for a successor: formalize R15.3 endpoints
   (define λ± via SpectralData yp/ym duals), adjugate identity, Mahler bound (Mathlib Analysis/Polynomial/MahlerMeasure,
   NumberTheory/MahlerMeasure), then the certificate-passing criterion; est. >1500 lines.
+
+## SMALL3 (successor, 2026-12-11): m-bound
+- Goal: Lean bound on the least certificate exponent, polynomial in n, log H (H = n!(2(M+1))^n), >= paper's
+  1 + 241 n ceil(log2 H); improve 820(n+1)^3(size b+1).
+- Finding: the library's least *threshold* exponent (Nat.find of cC^n rho^2 < rho^{2m}) is Theta(n^3 log beta / log rho)
+  for fixed B and beta -> oo (cC ~ H^n), so the paper bound cannot hold for that notion; it needs the endpoint
+  threshold H^{3n} < rho^{2m}. Plan: (A) SpecBounds/Mahler.lean: Mf = prod max(1,|roots f|) <= l1/sup bound
+  (Mathlib mahlerMeasure_eq_leadingCoeff_mul_prod_roots, mahlerMeasure_le_sum_norm_coeff), norm lower bound via
+  minpoly + resultant (reuse PerronGap). (B) Endpoint.lean: adj(rho I - c) = adj(rho U + U^T) U, pointwise bound
+  |P(z)| <= A max(1,|z|)^{n-1} (Matrix.det_le), values in [H^{-2(n-1)}, H^n], ratio <= H^{3n-2}.
+  (C) CertExp.lean: cert_stage variant with threshold H^{3n} < rho^{2m}; least m <= 1 + 7 n ceil(log2 H) using
+  McMullen (rho^14 > 8), and 1 + 241 n b with the 1/231 gap.
+- SMALL3: SpecBounds/Mahler.lean BUILDS (mahlerProd, max_one_norm_root_le, mahlerProd_le_of_circle (Jensen),
+  norm_value_lower). Next: Endpoint.lean (Hb n b = n!(2(b+1))^n, adjPoly = adjugate(charmatrix c) r k,
+  adj(zI-c) = adj(zU+U^T)U, value bounds [Hb^{-2(n-1)}, Hb^n]).
+- SMALL3: SpecBounds/Endpoint.lean BUILDS: adj_eq (adj(zI-c) = adj(zU+U^T)U), det_eq, norm_aeval_adjPoly_le
+  (|P(z)| <= H max(1,|z|)^{n-1}), mahlerProd_cox_le (M(f) <= H), norm_root_le_Hb, endpoint_upper (<= H^n),
+  endpoint_lower (>= H^{-2(n-1)}), endpoint_ratio (H^{3n-2}). Next: CertExp.lean (cert_stage copy with the
+  endpoint threshold H^{3n} < rho^{2m}; least m <= 1 + 7 n clog2 H via McMullen; 241 via the gap).
