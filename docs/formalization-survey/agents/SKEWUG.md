@@ -595,19 +595,28 @@ cost_accelCS_le (template cIter recursion), closed polynomial bound.
   r2C for the thick step and reduceCS (budget Ub+1) for episodes); `AccelCSProof.lean` (accelVS unfold lemmas,
   accel_implS following a sysUGS `Accel.Call`, template AccelLoopProof.accel_impl; accel_implS_poly); cost file.
 
-## HANDOFF (SKEWAFF4, interim — keep updated)
-Built: `lake build QuiverMutation.SkewUG.CheckAxiomsAff4` (all standard axioms). Item 1 DONE (R2*.lean). Item 2
-correctness DONE (PsdTestS, RedCS, RedRunS, RedProofS: reduce_correctS; AccelCS, AccelCSProof: accel_implS,
-accel_implS_poly). Remaining item 2: cost file `AccelCSCost.lean` (port AccelCost.cost_reduceC_le/cost_accelC_le:
-reuse generic Accel.cost_findC_le, length_allPairs, cost_topC, K_add, ar_* lemmas; species: cost_thickR2C_le,
-cost_affMacroFS_le (input entries ≤ VL n a E after the selection firing; oracle bound VwS n a (VL·(2^X+1))),
-tposCS cost (MCostS), psdCostS). Item 3 (accel_at_goodS) NOT started: template AccelInput/AccelTransport
-(input coordinates via L, tr L) + SkewSel.accel_input_good_atS hypotheses.
-- DONE `AccelCS.lean` (thickPairCS, findThickCS, **accelCS**, accelVS, accelVS_done/thick/episode) and
-  `AccelCSProof.lean` (sysUGS2, call_map2S, fireS_strict, tgS_strict, msteps_strictS, findThickCS_some/none,
-  **accel_implS** (loop follows a sysUGS2 run, budget semantics), **accel_implS_poly** (returns w0·Π up to π with
-  c ≤ nL + usum(ubdS+1)(nL+1))). Correctness half of item 2 DONE. NEXT: cost file AccelCSCost.lean.
-- DONE `AccelCSCost.lean` (cRedStepS, cFindS, cIterS, psdCostS_mono, cost_affMacro_fire, **cost_reduceCS_le**,
-  cost_findThickCS, **cost_accelCS_le** (template recursion), **cost_accelCS_capOK** (closed: cap = capOK E, affine
-  macro cost CFS n a (VL n a E) X Co)). CheckAxiomsAff4: 25 checks, all standard. ITEM 2 COMPLETE. Status msg 2 sent.
-  Totals: 13 new files, 3017 lines (incl. check file).
+## HANDOFF (SKEWAFF4 final, 2026-12-11)
+**Built** `lake build QuiverMutation.SkewUG.CheckAxiomsAff4` (25 #print axioms, all ⊆ [propext, Classical.choice,
+Quot.sound]; no sorry/native_decide/axiom). 13 new files in SkewUG/ (3017 lines incl. check file), nothing renamed,
+restated or retired; no upstream edits.
+* Item 1 DONE: R2MathS/R2CompS/R2CorrectS/R2AffS/R2MainS/R2CostS — `r2C` (fast rank-2 macro: affine Euclidean jump,
+  generic loop for finite/wild), `r2C_correct`, `thickR2C_iff` (via `r2_prod_le`: all obtuse ends have the minimal
+  height product), `cost_r2C_le`, `cR2_le` (≤ 100(log₂Bn+2)(n²+n+Co+1)).
+* Item 2 DONE: PsdTestS (`psdTestS_iff`, species PSD test), RedCS/RedRunS/RedProofS (`reduceCS`,
+  `reduce_correctS`), AccelCS/AccelCSProof (`accelCS`, `accel_implS`, `accel_implS_poly`), AccelCSCost
+  (`cost_reduceCS_le`, `cost_accelCS_le`, `cost_accelCS_capOK`).
+* **Item 3 (accel_at_goodS) NOT started.** Recommended route (no transport of the algorithm needed): run `accelCS`
+  in INPUT coordinates as the algorithm for the input matrix itself: pairing `G_in = symz d' B'` (check
+  `companionS d' B' + (companionS d' B')ᵀ = symz d' B'` and IsTransportS: `Lᵀ companionS d0 B0 L = U`, so
+  `G_in = Lᵀ symz d0 B0 L`), functional ψ = η φ∘L (`hψ` of accel_input_good_atS), oracle `O : Oracle ψ`.
+  Then apply `accel_implS_poly` with (d', B', ψ): needs (a) real roots of cartan B' ↦ real roots of cartan B0 under L
+  (bijection: W-equivariance from IsTransportS.2.2 `IsWgenS`, conjugation `reflMatS_conjW`/`isW_inv` in AccDescS/
+  DyerS), hence Generic B' ψ, PosSys B' ψ = L⁻¹ PosSys B0 φ; (b) PosSys B' ψ = WPos B' w0' for some w0' ∈ W(B')
+  (w0' = L⁻¹ w0 L-type conjugate, or avoid by proving the needed `posSys_inv_finiteS`/`finite_belowS` facts
+  directly through L); (c) start state `fun a => normPos ψ (simple a)` is DInvS for B' (simple roots; unimod; gen);
+  (d) hmin/H0 from accel_input_good_atS (hsimple, hH, hBn: heights in the ψ frame = η·heights in the φ frame).
+  End: apply `dyer_simple_systemS` (B0 frame) to `fun i => L *ᵥ Γ'_i` (bil invariance under L, roots in PosSys
+  B0 φ, gen/unimod transported) to get `L Γ'_i = w0 e_{π i}` — exactly the hypothesis of `cert_stageS`'s
+  `certStageCS … Γ = true`. Cost: `cost_accelCS_capOK` with entry bounds of input-frame states (E from the cert
+  stage caps, `BnCS`). If (b) is hard, the alternative is a species `AccelTransport` (tr L of every primitive incl.
+  `affMacroFS` — much longer).
