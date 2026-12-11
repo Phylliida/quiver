@@ -423,3 +423,10 @@ HT (LocCrit.orient: no acyclic triangle; LocCrit.matching: no diamond) ⇒ assem
   `MND.mut_del`, `MND.of_mut`, `MND.val_le_four`, **`pendant_dec`** (glue1 at a cut vertex with pendant pair +
   leaves)), FeST/Orient.lean (`MND.zac_unique`, `MND.no_acyc`, **`MND.orient`** = LocCrit.orient).
   NEXT: matching (claw copy for T = μ_v S, exact pair translation, balanced triangle via Φ_c + GlueX).
+- MATCHING plan refined (no Φ_c/GlueX needed): T = μ_v S, claw_of ⇒ exact pair in T. (c,c') twins in T ⇒ twins
+  in S ✗. (w,c) anti in T ⇒ in M = T∖v: N_M(w) ⊆ {e} (T w y = S w y off {c,c'}; in(w) = {v,e}), N_M(c) = N_M(w)
+  (exactness) ⇒ two leaves c, w at e (or isolated) ⇒ new `leaves_dec` (glue1 at e, leaves on one side) ⇒ T∖v dec
+  ⇒ T MND ⇒ `no_exact T` ✗.
+- DONE (std axioms): Pendant.lean `leaves_dec` (two leaves at a cut vertex ⇒ dec, via glue1); FeST/Matching.lean
+  (`claw_of` = claw lemma needing only deletions outside the claw, `MND.diamond_anti`, `MND.no_diamond`,
+  **`MND.matching`** = LocCrit.matching). NEXT: assembly ⇒ Thm 5.2, then Main Theorem + iff.

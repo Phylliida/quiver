@@ -355,3 +355,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 14:39 SKEWCAPS2 item 5 verified (79 std lines across SkewSel checks): AccelInputS, CertCapsS/CapsClosedS, CertStageAsmS (cert_stageS hyps = select_stageS outputs), CertSizeS. Remaining for skew P-time: SKEWAFF4 (computable species ACCEL-R + rank-2 macro cost) and M5 assembly. Commit.
 - 2026-12-11 14:39 SKEWCAPS2 FINISHED. Launching SKEWAFF4 (computable species ACCEL-R + rank-2 thick-move cost + accel_at_goodS in input coords). Running (2): SURF5d, SKEWAFF4. Then M5.
 - 2026-12-11 14:43 SURF5d: MND.orient (every triangle oriented; via μ_b + pendant_dec, no n=8 gap) and pendant_dec verified directly (std axioms; not yet in CheckAxioms). Next: matching. Snapshot.
+- 2026-12-11 14:50 SURF5d: MND.matching verified (edge vw lies in ≤ 1 triangle; std axioms). Both hollow-triangle conditions done. Assembling Thm 5.2. Snapshot.
