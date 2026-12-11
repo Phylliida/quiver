@@ -200,3 +200,43 @@ Symmetrizable port of `Affine/` (affine macro), computable `rootTestCS` + `rootT
 - NEXT: TailCompS (lx p β = lexF(p/L, β); playG_lx; lexPos ↔ 0 < lx; tailT_complete via NsetS count;
   Qfam P 1 δ0 (1/L) = lx P (-1)), then FastCompS (prefixTot_eq, play_prefixW residual, cv identity,
   tail bound via card_box N = 2 m K Dcap, isAct_wordS assembly => fastS_complete).
+
+---
+# SKEWAFF2 (resumes SKEWAFF, 2026-12-11)
+
+## Goal (SKEWAFF2)
+M4 headlines: `rootTestCS_iff` (+ polynomial cost), fueled affine macro (port of Affine/), `accelPolyS`.
+Step 1: build CheckAxioms + WIP chain ConnRootS→TermS→CompS→FastDefS→FoldSoundS→NullCompS→ShearCompS→TailCompS→FastCompS
+(+FamilyS); fix or retire to lean/old/SkewUG/.
+
+## Log (SKEWAFF2)
+- 2026-12-11: started; building CheckAxioms + FastCompS (log /tmp/skewaff2_build1.log).
+- 2026-12-11: build OK: CheckAxioms + whole WIP chain through FastCompS (no sorry, no errors). Nothing to retire.
+- PLAN fastS_complete (append to FastCompS): Q = lx L P (-1); on Spos, 0 < Q z ⟺ 0 < P z (ht z > 0), so
+  Sorted Q w ⇒ Sorted P w (posPlay_monoS + lex first coord). Tail: z ∈ NsetS(lx L p' β') ⇒ Σ z p' ≥ 0 ⇒
+  tail_ht_le ⇒ box [0, Nδ] (N = 2mK·Dcap) ⇒ card_box. isAct_wordS on Q (Qfam_regularS via Qfam_eq_lx).
+  Then rootTestCS: loop of phases (smallSet with gap 10000, foldT, check 0 ≤ x' ≤ x), terminal termG.
+- DONE 2026-12-11: `SkewUG/FastFinS.lean` (ht_pos_of_Spos, evG_lx, lx_pos_iff, sorted_of_lx, tail_ncard, fastS_core,
+  fastS_unfold, **fastS_complete**: AffDataS R e δ0, Bezout c0, 0<m, level<0 ⇒ ∃ w, Sorted Rᵀ P w ∧
+  fastS R P = some (regG Rᵀ P w)). Builds. NB: avoid `set`/unifying through `Option.get` (whnf timeouts).
+- NEXT: foldC_complete (simC positive play; PD ⇒ finishes via play_lengthS; else AffDataS of compR via
+  of_connected + level<0 via connectivity), foldT_complete, then RootTestCS (loop, progress port, cost).
+- WRITING `SkewUG/FoldCompS.lean`: gtOf facts (inj, range c, sum_gtOf), subM/subD (SGCM), compR = (subM)ᵀ,
+  psd_compR (Q_transpose), connS_compR, posPlay_len_PD (Spos_finite+card_leS+posPlay_ncardS), simC_spec,
+  level_neg (exit edge of conn supp), **foldC_complete**, **foldT_complete** (invariant over finRange).
+- DONE: FoldCompS.lean through **foldC_complete** (builds). NEXT: foldT_complete (invariant with processed predicate).
+- DONE: FoldCompS **foldT_complete** (builds). NEXT: `SkewUG/RootTestCS.lean`: smallT/suppP/termS/loopS/rootTestS
+  (pure), progressS (gap 10000, KdS=20000), psiS/PsiS port, loopS_sound/complete, rootTestS_iff; then Costed
+  wrapper loopCS/rootTestCS (tick cPhaseS n per phase, val = pure) + cost bounds. Cost convention: template's
+  (unit cost incl. ℚ ops/round/gcd, as in Affine/MacroF preCostF for gsolve).
+- DONE 2026-12-11: `SkewUG/RootTestCS.lean` builds: smallT/suppP/termS/loopS/rootTestS, Q_extV, psd_resM,
+  connS_resM, termS_complete, loopS_sound, **progressS** (gap 10000, drop 20000/20001, uses Q(x',x')>0),
+  psiS/PsiS (KdS=20000), loopS_complete, **rootTestS_iff** (h : SGCM A d) : rootTestS A v = true ↔ IsRR A v.
+- NEXT: `SkewUG/RootTestCostS.lean`: loopCS/rootTestCS (Costed, tick cPhaseS n per phase), val = pure,
+  cost ≤ cPre + fuelS·cPhaseS; cPhaseS n ≤ C (n+1)^34 via ring_nf + monomial bounds.
+- DONE 2026-12-11: `SkewUG/RootTestCostS.lean` builds: cTermS/cFastS/cFoldC/cPhaseS (documented counts), loopCS,
+  **rootTestCS**, val_rootTestCS, **rootTestCS_iff** (SGCM A d), **cost_rootTestCS_le** (≤ RPS n (size X), any A),
+  cPhaseS_le (≤ 2500 (n+1)^34), **cost_rootTestCS_poly** (≤ 10^8 (n+2)^35 (n+size X+2)). CheckAxioms: 43 lines,
+  all standard. NEXT: status message; then link to M0 (cartan of skew-symmetrizable B), affine macro, accelPolyS.
+- 2026-12-11: RootTestB.lean (rootTestCS_iff_cartan for IsSymz d B, isRR_iff_isRealRoot, sgcm_cartan). Status
+  message sent to main (root test). NEXT: survey AccelPoly/accel_run_poly + Affine macro usage; decide port scope.

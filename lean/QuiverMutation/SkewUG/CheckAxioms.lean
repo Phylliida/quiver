@@ -6,6 +6,7 @@ import QuiverMutation.SkewUG.AffineDescS
 import QuiverMutation.SkewUG.C4Example
 import QuiverMutation.SkewUG.RestrictS
 import QuiverMutation.SkewUG.PeriodS
+import QuiverMutation.SkewUG.RootTestB
 
 #print axioms QuiverMutation.SkewUG.pattern_lemmaS
 #print axioms QuiverMutation.SkewUG.RelS.ug_relS
@@ -42,3 +43,12 @@ import QuiverMutation.SkewUG.PeriodS
 #print axioms QuiverMutation.SkewUG.sorted_uniqueS
 #print axioms QuiverMutation.SkewUG.isAct_wordS
 #print axioms QuiverMutation.SkewUG.isAct_prefixS
+#print axioms QuiverMutation.SkewUG.fastS_complete
+#print axioms QuiverMutation.SkewUG.foldC_complete
+#print axioms QuiverMutation.SkewUG.foldT_complete
+#print axioms QuiverMutation.SkewUG.progressS
+#print axioms QuiverMutation.SkewUG.rootTestS_iff
+#print axioms QuiverMutation.SkewUG.rootTestCS_iff
+#print axioms QuiverMutation.SkewUG.cost_rootTestCS_le
+#print axioms QuiverMutation.SkewUG.cost_rootTestCS_poly
+#print axioms QuiverMutation.SkewUG.rootTestCS_iff_cartan

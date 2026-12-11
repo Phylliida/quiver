@@ -327,3 +327,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 01:28 FU30: X9 arbitrary strands (verifier re-run passes 35/76), classification μ≤9 checked => Conj 13.2 for μ≤9 and all ADE. Commit.
 - 2026-12-11 10:54 User (2026-12-11): astraprover sleepy 1–2 days; may run 2 subagents now. Launching SURF5b (FeST Thm 5.2, FeST/) and SKEWAFF2 (SkewUG/ M4: rootTestCS, affine macro, accelPolyS). astra-formalizer stays on SkewSel/ (SELECT/chambers).
 - 2026-12-11 10:55 LAUNCHED SURF5b = ac746f15084c36ffa (FeST/), SKEWAFF2 = a701e9f723f3490a3 (SkewUG/). Cap 2 (user). Memory updated.
+- 2026-12-11 11:20 SKEWAFF2: rootTestCS_iff (+ _cartan), cost_rootTestCS_poly ≤ 1e8(n+2)^35(n+size X+2) verified (44 std lines). Caveat: library cost conventions (unit-cost ℚ ops; per-phase charge cPhaseS by documented formula, not ticked inner work) — same as template. Snapshot.

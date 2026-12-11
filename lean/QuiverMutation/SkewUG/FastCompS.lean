@@ -239,6 +239,7 @@ lemma tail_ht_le (hA : AffDataS R e δ0) (hm : 0 < m) {P : Fin m → ℤ} {ℓ S
   have := le_of_mul_le_mul_left hfin hLpq
   exact_mod_cast this
 
+
 end SkewUG
 
 end QuiverMutation
