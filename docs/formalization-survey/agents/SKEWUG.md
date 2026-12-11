@@ -240,3 +240,105 @@ Step 1: build CheckAxioms + WIP chain ConnRootS→TermS→CompS→FastDefS→Fol
   all standard. NEXT: status message; then link to M0 (cartan of skew-symmetrizable B), affine macro, accelPolyS.
 - 2026-12-11: RootTestB.lean (rootTestCS_iff_cartan for IsSymz d B, isRR_iff_isRealRoot, sgcm_cartan). Status
   message sent to main (root test). NEXT: survey AccelPoly/accel_run_poly + Affine macro usage; decide port scope.
+- Coordinator (2026-12-11): rootTest committed; continue with affine macro; prefer costed inner loops or a lemma
+  that the charged formula bounds fuel × per-step work where cheap; document convention in each file.
+- DESIGN (2026-12-11) symmetrizable fueled affine macro `affMacroFS` (for computable REDUCE of ACCEL-R), reusing
+  fastS pieces; template Affine/MacroF logic (flags monotone: Flag = TPos ∨ height ≤ 0, `flag_fire`):
+  * state layer (file MPlayS): pairing form G (symmetric Gram), coroot pairing `cop G u x = 2 bil G u x / bil G u u`
+    (exact when bil u u ∣ 2 bil u z ∀z), posS Γ y σ = cop (Γσ) (Γy), fireAtS, TPosS/FlagS/EndPS/ReachS, FrameS
+    (yS, symm, divisibility, cop(Γσ)(Γσ)=2 automatic, off ≤ 0, hpos), flag_fireS, posS_fireAt (linearity).
+  * component layer: compRS a b = cop (Γ c_b) (Γ c_a) (fastS convention, game fireG Rᵀ), posVS, stateOfS from totals.
+  * family with general b ∈ {1,2}^m (b=1 fails when p ∝ 1): t = a/c, L = c·bδ, p_t = a·bδ·p − (c + aℓ)·b,
+    β = −b, Q_t = lx L p_t β (level −1). Random access result = compressed word (s exponents, tail word);
+    evaluate any functional through it in closed form (prefixTot) + tail play. Tail bound: ht z ≤ b(z) ≤ 2mK·bδ.
+  * U = 1/|ℓ| (ℓ<0) else (2+N)/|v_i0| with N = 2^X+1 (template Uf, ncard_Qfam_ge); bisection on [0,U] keeping
+    unflagged left end until (tR−tL)H² < 1; separation sepS: |N(Q_tR) \ N(Q_tL)| ≤ (m+1)^10 (card_classesS);
+    final block = lex-sort of Q_tR from E(tL), checking actual positivity/budget/flag (template blockB).
+- DONE: `SkewUG/MPlayS.lean` (copG, posS, fireAtS, TPosS, FlagS, EndPS, ReachS, FrameS, copG_sub/self/nonpos,
+  posS_fireAtS, ev_fireAtS, **flag_fireS**, tposCS/flagCS + val lemmas). Builds. (`cop` name taken in WeylG.)
+- DONE: `SkewUG/MFamS.lean` (famL/famP, lx_fam, lev_famP, tailW, tailW_complete, sExp, tail_ht_leS). Builds.
+  NEXT: raS_core (append to MFamS).
+- DONE: MFamS **raS_core** (prefix at sExp + tailW = action of a sort of Qfam t; tail fuel
+  (2mK·bδ+1)(m+1)^10). NEXT: `SkewUG/MSepS.lean`: congS_rrW/trans/symm, exists_short_repS (|w| ≤ (m+1)^10 via
+  card_classesS pigeonhole on suffixes), D bound (entries ≤ 1+4|w|), **sepS** ((tR−tL)H<1 ⇒ |N(tR)\N(tL)| ≤
+  (m+1)^10), ncard_Qfam_geS (ℓ≥0: roots ±e_i0 + k m0 δ, U = (N K + 2)/|v_i0|); b := 1 or 1+e_0 if p constant.
+- DONE: `SkewUG/MSepS.lean` (congS_refl/symm/trans/rrW, **exists_short_repS**, abs_rrW_e_le, Dv/Dfun,
+  Dfun_cong, sepBoundS, Dfun_lt_sep, mem_QfamS, mem_NsetQ, **sepS**, **ncard_QfamS_ge** with
+  U = (N·K·bδ+3)/|D_i0|). Builds.
+
+## HANDOFF (SKEWAFF2, macro in progress, 2026-12-11)
+Built & standard axioms: root test complete (RootTestCS/RootTestCostS/RootTestB, committed by coordinator).
+Macro layers built: MPlayS (state layer), MFamS (family integer form, tailW, raS_core), MSepS (separation).
+Remaining plan (files to write, in order):
+1. MCompS: compRS G Γ cs (R a b = copG (Γ c_b) (Γ c_a)), posVS, stateOfS Γ y cs T = update y (Γ y − Σ T_a Γ c_a),
+   runWS, dictionary (runWS = stateOfS ∘ regG, posVS ∘ runWS = playG), reach_runWS (positive play with unflagged
+   end ⇒ ReachS, via flag_fireS), sgcm_compRS (symmetrizer e_a = Π_{k≠a} N_k, N_k = (c_k,c_k)),
+   psd_compRS (Q_{DA R e}(x,x)·ΠN = 2 (Σ x_a e_a c_a)²_G; hypothesis PSD span of the c_a), firedSumS.
+2. MAlgS: chooseBS (1, or 1+e_0 if p constant), raTot (totals for p through prefix closed form + tailW word),
+   pushLex (Qfam tR functional through the tL word), flagXS (budget), bisectS (generic), blockBS (template blockB:
+   fire lex-positive of Q_tR after w_tL, check posS>0, budget, flag), fastBS (template fastB), compRunBS
+   (simulation with budget then fastBS), phase1BS, affMacroFS.
+3. MCorrectS: ReachS soundness; MCompleteS: EndPS completeness (template Complete3/4/7 logic; sepS gives block
+   fuel (m+1)^10+1; bisection length from U·sepBoundS); MCostS: costs.
+- DONE: `SkewUG/MCompS.lean` (compRS, posVS, runWS, stateOfS, firedSumS, dictionary posVS_runWS /
+  runWS_eq_stateOfS, flag_runWS, **reach_runWS**, normC/symC, **sgcm_compRS**, PsdSpanS, **psd_compRS**). Builds.
+- DONE: `SkewUG/MAlgS.lean` (definitions: chooseBS, CW, raWS, pushW, bisectLenS, firstD, bisectS, selCS, simPBS,
+  flagXS, blockBS, rcS, fastBS, compRunBS, compOfS, phase1BS, **affMacroFS**). Builds. NEXT: MCorrectS (ReachS).
+- DONE: MCorrectS part 1 (PsdSpanP, clStep/clSet, compOfS facts, **connS_compOfS**, psdSpan_comp, **affData_comp**).
+  NEXT: MCorrectS part 2: tailW_sound, pushW_eq, raWS_isAct, bisectS_inv, blockBS_sound, simPBS_sound,
+  fastBS_sound, compRunBS_sound, phase1BS_sound, affMacroFS_reach.
+- MAlgS restructured: fastBS calls `fastCore` (explicit data W kk b p δ cvS fuel U) + `upperS`. MCorrectS part 2
+  built (tailW_sound, pushW_eq, raWS_isAct, CW.word_one, bisectS_inv, tposCS_false, selCS_some/none,
+  simPBS_reach, flagXS_false, blockBS_sound). NEXT: part 3 (fastCore_sound … affMacroFS_reach).
+- DONE: MCorrectS complete: fastCore_sound, fastBS_sound, compRunBS_reach, phase1BS_reach, **affMacroFS_reach**
+  (P ⊆ S, FrameS, PsdSpanP ⇒ ReachS P Γ (affMacroFS ..).val). Builds. NEXT: completeness (EndPS).
+- COMPLETENESS PLAN (template Complete7 phase1B_complete/compRunB_complete/inv_step; Complete3 blockB_complete):
+  MComplete1S (pure): cv_identityG (any rhs u with Σδu=0), raWS_some (raS_core), bisectS_width/some,
+  width small after bisectLenS, posPlay_transfer, length ≤ Σ regG, Sorted append. MComplete2S (state):
+  reach_pos (heights stay >0), blockBS_complete (fuel (m+1)^10+1 via sepS + posPlay_ncardS), fastCore_complete
+  (U flagged when ℓ≥0 via ncard_QfamS_ge + budget; Dv≠0 via chooseBS), compRunBS_complete (PD ⇒ sim finishes:
+  posPlay_len_PD; else affine: exists_null/of_connected/primitive), phase1BS_complete, **affMacroFS_spec**.
+- DONE: `SkewUG/MComplete1S.lean` (cv_identityG, lev_Dv_zero, raWS_some, bisectS_width/some, width_small,
+  posPlay_transfer, sorted_append, length_le_regG, firedSumS_eq). Builds.
+  NEXT: MComplete2S: reach_pos, ev_stateOfS, blockBS_complete, fastCore_complete, Dv_ne (chooseBS),
+  simPBS_complete, compRunBS_complete, phase1BS_complete, affMacroFS_spec.
+- DONE: `SkewUG/MComplete2S.lean` (reach_pos, ev_stateOfS(_le), **blockBS_complete**). Builds.
+  NEXT: MComplete3S: cw_sort helper, Qfam_end_eq (t=1/|ℓ|), **fastCore_complete**.
+- DONE: `SkewUG/MComplete3S.lean` (regG/playG_eq_of_mats, Qfam_end_eq, runWS_append, posPlay_append',
+  flagXS_val, **fastCore_complete**). Builds. Lesson: never `set m := cs.length` (types depend on it → shadowed
+  copies + whnf timeouts); use explicit names / `obtain ⟨U, hU⟩ : ∃ U, U = …`.
+  NEXT: MComplete4S: Dv_ne (chooseBS), simPBS_complete, fastBS_complete, compRunBS_complete, inv_step,
+  phase1BS_complete, **affMacroFS_spec**.
+- DONE: MComplete4S part 1 (two_le_of_affS, Dv_exists_ne, Dv_firstD_ne, simPBS_complete, **fastBS_complete**).
+  NEXT: compRunBS_complete, clSet_closed (fixpoint by card), posS unchanged off closed component, phase1BS_complete,
+  affMacroFS_spec.
+- DONE: MComplete4S: symC_congr, compRunBS_tpos, **compRunBS_complete**, clSet_closed, bil_zero_of_not_mem,
+  posS_reach_off. Builds. NEXT: phase1BS_complete + affMacroFS_spec (append).
+- DONE 2026-12-11: **affMacroFS_spec** (MComplete4S: phase1BS_complete + spec). CheckAxioms 54 lines all standard,
+  no sorry. Macro = MPlayS MFamS MSepS MCompS MAlgS MCorrectS MComplete1S..4S. Status message to main next.
+  Remaining: macro cost bound (cost_affMacroFS_le, polynomial in n, X, entry bits), accelPolyS.
+
+## HANDOFF (SKEWAFF2 final, 2026-12-11)
+**Built, standard axioms (CheckAxioms: 54 lines), no sorry:**
+* Root test (committed by coordinator): FastFinS (`fastS_complete`), FoldCompS (`foldC_complete`, `foldT_complete`),
+  RootTestCS (`progressS`, `rootTestS_iff`), RootTestCostS (`rootTestCS`, `rootTestCS_iff`, `cost_rootTestCS_le`,
+  `cost_rootTestCS_poly` ≤ 10^8 (n+2)^35 (n+size X+2)), RootTestB (`rootTestCS_iff_cartan` for IsSymz d B).
+* Symmetrizable fueled affine macro (NOT yet committed): MPlayS, MFamS, MSepS, MCompS, MAlgS, MCorrectS,
+  MComplete1S–4S. Headlines `affMacroFS_reach`, `affMacroFS_spec` (symmetrizable `affMacroF_spec`: on FrameS
+  (coroot-pairing GCM on S, (u,u) ∣ 2(u,z), positive heights), PsdSpanP on P ⊆ S, heights ≥ h_min > 0,
+  0 < ev φ (Γ y) ≤ h_min·2^X: ReachS ∧ EndPS).
+**NOT done:**
+1. Cost bound of `affMacroFS` (template Affine/Cost.lean + CostF.lean + CostPoly.lean). Plan: (a) structural:
+   phase1BS ≤ n·(4n^5+n²+compRun), simPBS ≤ ((m+1)^8+1)(tposCS + 4n³+4), fastCore ≤ rcS + flag + k·(rcS+4+flag)
+   + ((m+1)^10+1)(block step + flag) with k = bisectLenS U H; tposCS ≤ 4n³ + n(Co+2n); flagCS ≤ tposCS + Co.
+   (b) bound k: U ≤ ((2^X+1)·4(m+1)^10·2·13(m+1)^10 + 3) (|Dv_i0| ≥ 1) or ≤ 1; H = sepBoundS ≤ poly(n)·max|p_j|·Dcap;
+   |p_j| = |copG (Γc_j)(Γy)| ≤ 2|(Γc_j, Γy)| ≤ 2 n² a E (2^X+1) E via the budget invariant (template WB: Γ y = Γ0 y −
+   Σ F_σ Γσ, Σ|F| ≤ 2^X). So k ≤ X + O(log(n a E)) + O(1). Honest charge: rcS n = 4·cFastS n (documented); consider
+   proving the fuel×step formula bounds (coordinator note).
+2. `accelPolyS` (port of AccelPoly.accel_run_poly): needs symmetrizable ACCEL-R (AccelRun/AccelSteps/AccelRoots/
+   AccelConcrete/AccelUG/AccelCount ~3.5k lines template + St/PosSys/Weyl for symmetrizable cartan). New math:
+   thick moves use the symmetric pairing α=(x,y) ≥ 2 and Euclidean division in rank 2; symmetrizable rank-2
+   subsystems have Cartan [[2,−a],[−b,2]] (a=⟨x^∨,y⟩, b=⟨y^∨,x⟩, ab ≥ 4 infinite): chains alternate a,b
+   (f_{k+2} = a f_{k+1} − f_k only after coroot normalization); AccelRoots `f2_bound` (h(αx−y) ≤ h(y)/4) must be
+   redone. Abstract count AccelCount is generic (reuse). `red_ug` needs UG strategy with PSD macros = `ug_relS` +
+   `affMacroFS_spec` (now available).

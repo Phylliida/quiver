@@ -7,6 +7,7 @@ import QuiverMutation.SkewUG.C4Example
 import QuiverMutation.SkewUG.RestrictS
 import QuiverMutation.SkewUG.PeriodS
 import QuiverMutation.SkewUG.RootTestB
+import QuiverMutation.SkewUG.MComplete4S
 
 #print axioms QuiverMutation.SkewUG.pattern_lemmaS
 #print axioms QuiverMutation.SkewUG.RelS.ug_relS
@@ -52,3 +53,13 @@ import QuiverMutation.SkewUG.RootTestB
 #print axioms QuiverMutation.SkewUG.cost_rootTestCS_le
 #print axioms QuiverMutation.SkewUG.cost_rootTestCS_poly
 #print axioms QuiverMutation.SkewUG.rootTestCS_iff_cartan
+#print axioms QuiverMutation.SkewUG.flag_fireS
+#print axioms QuiverMutation.SkewUG.raS_core
+#print axioms QuiverMutation.SkewUG.sepS
+#print axioms QuiverMutation.SkewUG.ncard_QfamS_ge
+#print axioms QuiverMutation.SkewUG.reach_runWS
+#print axioms QuiverMutation.SkewUG.affMacroFS_reach
+#print axioms QuiverMutation.SkewUG.blockBS_complete
+#print axioms QuiverMutation.SkewUG.fastCore_complete
+#print axioms QuiverMutation.SkewUG.fastBS_complete
+#print axioms QuiverMutation.SkewUG.affMacroFS_spec

@@ -329,3 +329,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 10:55 LAUNCHED SURF5b = ac746f15084c36ffa (FeST/), SKEWAFF2 = a701e9f723f3490a3 (SkewUG/). Cap 2 (user). Memory updated.
 - 2026-12-11 11:20 SKEWAFF2: rootTestCS_iff (+ _cartan), cost_rootTestCS_poly ≤ 1e8(n+2)^35(n+size X+2) verified (44 std lines). Caveat: library cost conventions (unit-cost ℚ ops; per-phase charge cPhaseS by documented formula, not ticked inner work) — same as template. Snapshot.
 - 2026-12-11 11:50 User: astra-formalizer asleep 2 days; may use an agent instead if blocker. SkewSel WIP (M3 SELECT/chambers, ~20 files) snapshotted unbuilt. Not blocking current agents (SKEWAFF2 M4 independent); queued for the next free slot (cap 2).
+- 2026-12-11 12:04 SKEWAFF2: affMacroFS sound+complete (affMacroFS_reach/_spec; hyps = template's interface: frame, PSD span, height window — same shape as affMacroF_spec); 54 std lines. Snapshot. Cost + accelPolyS next.
