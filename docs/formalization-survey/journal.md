@@ -325,3 +325,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-09 00:51 astraprover FU27: all positive braids of T(2,μ+1) reduce to σ1^{μ+1} (brick lattice = A_μ, line graph of tree); read: correct modulo cited brick rules. Recorded.
 - 2026-12-09 01:18 FU29: D_μ all scans (read: correct), E7/E8 certificates (verifier re-run passes) => Conj 13.2 for all simple singularities [paper+num]. Commit.
 - 2026-12-09 01:28 FU30: X9 arbitrary strands (verifier re-run passes 35/76), classification μ≤9 checked => Conj 13.2 for μ≤9 and all ADE. Commit.
+- 2026-12-11 10:54 User (2026-12-11): astraprover sleepy 1–2 days; may run 2 subagents now. Launching SURF5b (FeST Thm 5.2, FeST/) and SKEWAFF2 (SkewUG/ M4: rootTestCS, affine macro, accelPolyS). astra-formalizer stays on SkewSel/ (SELECT/chambers).
+- 2026-12-11 10:55 LAUNCHED SURF5b = ac746f15084c36ffa (FeST/), SKEWAFF2 = a701e9f723f3490a3 (SkewUG/). Cap 2 (user). Memory updated.
