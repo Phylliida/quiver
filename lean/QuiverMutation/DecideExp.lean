@@ -11,8 +11,8 @@ search over certificates with entries `≤ certBound' n β`, which is single exp
 they are mutated to acyclic quivers, whose certificates are trivial. Wild components keep their
 small certificates (`wild_small`, with the least window).
 
-* `decideMA'_iff`: `decideMA' B = true ↔ MutationAcyclic B` (same literature axioms as
-  `decideMA_iff`).
+* `decideMA'_iff`: `decideMA' B = true ↔ MutationAcyclic B` (standard axioms only, since
+  Speyer–Thomas was formalized on 2026-11-20).
 * `decideMA'_search_le`: at most `(n + β + 2)^{12(n+3)⁶}` pairs of a quiver and a candidate
   certificate are examined (no axioms).
 -/
