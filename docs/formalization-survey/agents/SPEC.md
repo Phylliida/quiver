@@ -7,8 +7,11 @@ Reviewer-facing specification: `lean/QuiverMutation/Spec/Spec.lean` (imports onl
 `docs/SPEC.md` (reviewer guide + table).
 
 ## Current state
-- 2026-12-11: Spec.lean (20 headlines) + Check.lean BUILD, all 20 checkX standard axioms. Next: FeST, Kac, gate, SPEC.md.
-  Pending headlines: FeST (Gluing/Bmat + 11 exceptional), Kac (reps) -- after Check builds.
+- 2026-12-11 DONE: Spec.lean (617+ lines, Mathlib only, 20 headlines, 10 sanity examples), Check.lean (20 checkX, all
+  [propext, Classical.choice, Quot.sound]), scripts/spec_gate.sh PASS, SPEC_DIGEST pinned 81260d55..., docs/SPEC.md.
+- Not done: ComputablePred companions for MA / decideME (no Primrec proof of any decider, no computable length bound);
+  Kac (c); explicit 54-vertex Collatz pair; least_cert_exp; braid orbit, Speyer-Thomas, FPST, restoring groups, PA-indep.
+- After ANY edit of Spec.lean: review, then `scripts/spec_gate.sh --pin`.
 
 ## Plan
 1. Read SURVEY-2026-12, INDEX-EARLIER, RESULTS, QUEUE; pick ~15-25 headlines.
@@ -40,3 +43,16 @@ Reviewer-facing specification: `lean/QuiverMutation/Spec/Spec.lean` (imports onl
   (3) Collatz computable target -> use NormRoute.collatz_quiver38 (Ren/Collatz38.lean) + Ren.ren_undecidable_quiver38 (Ren/QuiverN.lean).
 - Check.lean builds: 20 checkX, all [propext, Classical.choice, Quot.sound]. Gotcha: inside `namespace Spec.Check` with
   `open QuiverMutation`, bare `MutEquiv` resolves to Spec.MutEquiv -> always qualify library names.
+- spec_gate.sh written + PASS (18 specs; I mis-said 20 to main). SPEC_DIGEST pinned 4fe80d13... Token scan: 0 hits after
+  stripping comments/strings; raw grep 4 hits, all in docstrings/comments (Tang/MainS:155, Ren/...Code:396 'admit',
+  Ren/.../Reflections:81 'admit', COQ2/FourVertex:15).
+- Kac: library Rep (ST/) is a bundled type-valued structure; bridging = heavy -> deprioritized. Next: docs/SPEC.md, then FeST if budget.
+- docs/SPEC.md written. FeST added (spec: Surface.Gluing mirror of FST Rem 2.8 + Bmat, 11 exceptional as ofArrows lists,
+  MutationFinite); checkFeST builds, std axioms (bridge: gluingOfLib/ToLib, exceptional_eq := rfl). 19 headlines now.
+  TODO: re-pin digest, update SPEC.md (FeST row; remove from 'not in spec'), then Kac if budget.
+- Gate re-pinned (19 specs, PASS, digest 61ea744e...). Now adding Kac: spec Rep mirrors ST.Rep (V : Fin n → Type + instances,
+  arr), Iso, sum, IsZero (Subsingleton), Indecomposable, dim, HasIndecomposables N (pairwise non-iso); roots via spec
+  simpleReflection (IsRealRoot inductive, fundamental set, W-orbit). Bridges: repToLib/repOfLib (rfl), RepCl.mk/out, mk_eq_iff.
+- Kac added + checkKac builds, std axioms (20 headlines). Next: re-pin, gate, SPEC.md rows for FeST/Kac.
+- Renumbered Spec sections (6 Kac, 7 FeST, 8 ESC, 9 undecidability, 10 complexity, 11 sanity); fixed uncertain citations
+  (FN/Tang titles removed, McMullen Thm 1.1 with 1.5 as in library). Gate PASS with 20 specs. Final report sent.

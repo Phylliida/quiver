@@ -16,6 +16,8 @@ import QuiverMutation.Ren.Collatz38
 import QuiverMutation.E2E.A_XN6
 import QuiverMutation.TangNP.Main
 import QuiverMutation.GIUp.Final2
+import QuiverMutation.FeST.MainThm
+import QuiverMutation.Kac.Transfer
 
 /-!
 # Every headline of `Spec.lean` is proved by the library
@@ -182,7 +184,7 @@ theorem checkPositivity : Spec.specPositivity := by
   obtain ⟨f, hf, hx⟩ := Positivity.positivity_principal hB0 ks ks' l
   exact ⟨f, hf, by rw [seed_x, seed_x]; exact hx⟩
 
-/-! ## §4: finite type -/
+/-! ## §4–5: finite type -/
 
 /-- The library's name for a Dynkin family. -/
 def toLib : Spec.Dynkin → FiniteType.DynkinFamily
@@ -229,7 +231,111 @@ theorem checkFiniteType : Spec.specFiniteType := by
   · rw [dynkin_iff, ← h4]
     simp only [FiniteType.TwoFiniteFZ, mutEquiv_iff]
 
-/-! ## §6: eventual sign-coherence fails -/
+/-! ## §6: Kac's theorem -/
+
+lemma simpleReflection_fun (A : Spec.Mat n) : Spec.simpleReflection A = Kac.r A :=
+  funext fun i => simpleReflection_eq A i
+
+lemma isRealRoot_iff (A : Spec.Mat n) (v : Fin n → ℤ) : Spec.IsRealRoot A v ↔ QuiverMutation.IsRealRoot A v := by
+  constructor
+  · intro h
+    induction h with
+    | simple i => exact .simple i
+    | reflect i _ ih => rw [simpleReflection_eq]; exact .reflect i ih
+  · intro h
+    induction h with
+    | simple i => exact .simple i
+    | reflect i _ ih => rw [← simpleReflection_eq]; exact .reflect i ih
+
+lemma isPosRealRoot_iff (A : Spec.Mat n) (v : Fin n → ℤ) : Spec.IsPosRealRoot A v ↔ Gabriel.IsPosRe A v := by
+  simp only [Spec.IsPosRealRoot, Gabriel.IsPosRe, isRealRoot_iff, Nonneg]
+
+lemma isPosImagRoot_iff (A : Spec.Mat n) (v : Fin n → ℤ) : Spec.IsPosImagRoot A v ↔ Gabriel.IsPosIm A v := by
+  simp only [Spec.IsPosImagRoot, Gabriel.IsPosIm, simpleReflection_fun]
+  rfl
+
+section Reps
+
+variable {K : Type} [Field K] {B0 : Spec.Mat n}
+
+/-- A spec representation as a library representation (same data). -/
+def repToLib (X : Spec.Rep K B0) : ST.Rep K B0 := { V := X.V, arr := X.arr }
+
+/-- A library representation as a spec representation (same data). -/
+def repOfLib (X : ST.Rep K B0) : Spec.Rep K B0 := { V := X.V, arr := X.arr }
+
+def isoToLib {X Y : Spec.Rep K B0} (e : X.Iso Y) : ST.RepIso (repToLib X) (repToLib Y) := ⟨e.e, e.comm⟩
+
+def isoOfLib {X Y : Spec.Rep K B0} (e : ST.RepIso (repToLib X) (repToLib Y)) : X.Iso Y := ⟨e.e, e.comm⟩
+
+lemma isZero_iff (X : Spec.Rep K B0) : X.IsZero ↔ (repToLib X).IsZero := (ST.Rep.isZero_iff (repToLib X)).symm
+
+lemma indecomposable_iff (X : Spec.Rep K B0) : X.Indecomposable ↔ Gabriel.IsIndec (repToLib X) := by
+  constructor
+  · rintro ⟨h0, h⟩
+    refine ⟨fun hz => h0 ((isZero_iff X).2 hz), fun Y Z e => ?_⟩
+    rcases h (repOfLib Y) (repOfLib Z) ⟨isoOfLib (Y := (repOfLib Y).sum (repOfLib Z)) e⟩ with h1 | h1
+    · exact Or.inl ((isZero_iff _).1 h1)
+    · exact Or.inr ((isZero_iff _).1 h1)
+  · rintro ⟨h0, h⟩
+    refine ⟨fun hz => h0 ((isZero_iff X).1 hz), fun Y Z ⟨e⟩ => ?_⟩
+    rcases h (repToLib Y) (repToLib Z) (isoToLib e) with h1 | h1
+    · exact Or.inl ((isZero_iff Y).2 h1)
+    · exact Or.inr ((isZero_iff Z).2 h1)
+
+lemma hasIndecomposables_iff (α : Fin n → ℕ) (N : ℕ) :
+    Spec.HasIndecomposables K B0 α N ↔ KacThm.PhiN K B0 α N := by
+  constructor
+  · rintro ⟨X, hX, hinj⟩
+    refine ⟨fun a => KacThm.RepCl.mk (repToLib (X a)), fun a b hab => hinj a b ?_, fun a => ⟨?_, ?_⟩⟩
+    · obtain ⟨e⟩ := KacThm.RepCl.mk_eq_iff.1 hab
+      exact ⟨isoOfLib e⟩
+    · exact (indecomposable_iff _).1 (hX a).1
+    · exact (hX a).2
+  · rintro ⟨f, hinj, hf⟩
+    refine ⟨fun a => repOfLib (Quotient.out (f a)), fun a => ⟨?_, ?_⟩, fun a b ⟨e⟩ => hinj ?_⟩
+    · have h := (hf a).1
+      rw [← KacThm.RepCl.mk_out (f a)] at h
+      exact (indecomposable_iff _).2 h
+    · have h := (hf a).2
+      rw [← KacThm.RepCl.mk_out (f a)] at h
+      exact h
+    · rw [← KacThm.RepCl.mk_out (f a), ← KacThm.RepCl.mk_out (f b)]
+      exact KacThm.RepCl.mk_eq_iff.2 ⟨isoToLib e⟩
+
+end Reps
+
+theorem checkKac : Spec.specKac := by
+  intro K _ _ n B0 hl α
+  obtain ⟨h1, h2, h3⟩ := KacThm.kac_theorem K B0 hl α
+  simp only [hasIndecomposables_iff, isPosRealRoot_iff, isPosImagRoot_iff]
+  exact ⟨h1, h2, h3⟩
+
+/-! ## §7: Felikson–Shapiro–Tumarkin -/
+
+/-- A library gluing as a spec gluing (same data). -/
+def gluingOfLib {D : Type} (G : Surfaces.Gluing D) : Spec.Surface.Gluing D := ⟨G.σ, G.α, G.σ3, G.σne, G.α2⟩
+
+/-- A spec gluing as a library gluing (same data). -/
+def gluingToLib {D : Type} (G : Spec.Surface.Gluing D) : Surfaces.Gluing D := ⟨G.σ, G.α, G.σ3, G.σne, G.α2⟩
+
+lemma exceptional_eq : Spec.exceptionalQuivers = FeST.exceptional := rfl
+
+theorem checkFeST : Spec.specFeST := by
+  intro n S hS hc hn
+  have hfin : Spec.MutationFinite S ↔ FeST.MutFinite S := by
+    simp only [Spec.MutationFinite, mutateSeq_eq]
+    rfl
+  rw [hfin, FeST.fest_main_theorem S hS hc hn]
+  apply or_congr
+  · constructor
+    · rintro ⟨D, i1, i2, G, e, hG, hB⟩
+      exact ⟨D, i1, i2, gluingOfLib G, e, hG, hB⟩
+    · rintro ⟨D, i1, i2, G, e, hG, hB⟩
+      exact ⟨D, i1, i2, gluingToLib G, e, hG, hB⟩
+  · simp only [FeST.IsExceptionalType, FeST.MutEquivTo, mutEquiv_iff, exceptional_eq]
+
+/-! ## §8: eventual sign-coherence fails -/
 
 theorem checkEventualSignCoherenceFails : Spec.specEventualSignCoherenceFails := by
   obtain ⟨hs, hmono, -, hsign, hneg, -, -⟩ := SignCoherence.esc_counterexample
@@ -237,7 +343,7 @@ theorem checkEventualSignCoherenceFails : Spec.specEventualSignCoherenceFails :=
   simp only [mutateSeq_eq]
   exact ⟨hmono, hsign, hneg⟩
 
-/-! ## §7: undecidability -/
+/-! ## §9: undecidability -/
 
 lemma mutEquiv_fun_eq {N : ℕ} (B0 : Spec.Mat N) :
     (fun B : Spec.Mat N => Spec.MutEquiv B0 B) = fun B => QuiverMutation.MutEquiv B0 B :=
@@ -258,7 +364,7 @@ theorem checkCollatzQuiver38 : Spec.specCollatzQuiver38 := by
   obtain ⟨src, tgt, hs, hc, h⟩ := NormRoute.collatz_quiver38
   exact ⟨src, tgt, hs, hc, fun m => (h m).trans mutEquiv_iff.symm⟩
 
-/-! ## §8: complexity (instantiated with the library's algorithms) -/
+/-! ## §10: complexity (instantiated with the library's algorithms) -/
 
 /-- The polynomial-time decider `decidePolyN6` (`E2E/A_N6Final.lean`), as a `Spec.Costed` function. -/
 def decidePolySpec {n : ℕ} (B : Spec.Mat n) : Spec.Costed Bool :=
@@ -317,6 +423,8 @@ end Spec.Check
 #print axioms Spec.Check.checkPositivityInitial
 #print axioms Spec.Check.checkPositivity
 #print axioms Spec.Check.checkFiniteType
+#print axioms Spec.Check.checkFeST
+#print axioms Spec.Check.checkKac
 #print axioms Spec.Check.checkEventualSignCoherenceFails
 #print axioms Spec.Check.checkMutEquivUndecidable
 #print axioms Spec.Check.checkUndecidable62

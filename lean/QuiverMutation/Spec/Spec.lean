@@ -8,7 +8,7 @@ about, and states its headline theorems as propositions `specX : Prop`. It prove
 examples at the end. The companion file `QuiverMutation/Spec/Check.lean` proves every headline from the library
 (`theorem checkX : Spec.specX`) and prints the axioms used; `scripts/spec_gate.sh` builds it, checks the axioms and
 pins the SHA-256 of this file. A reviewer who trusts Mathlib and the Lean kernel needs to read only this file,
-with one exception: the complexity statements of §8 are predicates on a named algorithm of the library, whose
+with one exception: the complexity statements of §10 are predicates on a named algorithm of the library, whose
 step counter must be audited separately (see `docs/SPEC.md`).
 
 Conventions. A quiver without loops and 2-cycles on the vertices `0, …, n-1` is its *exchange matrix*
@@ -27,9 +27,9 @@ References.
 * [LS] K. Lee, R. Schiffler, *Positivity for cluster algebras*, Ann. Math. 182 (2015).
 * [DWZ II] H. Derksen, J. Weyman, A. Zelevinsky, *Quivers with potentials and their representations II*,
   J. AMS 23 (2010).
-* [FN] S. Fomin, S. Neville, *Long mutation cycles* / *cyclically ordered quivers* (arXiv 2406.03604).
+* [FN] S. Fomin, S. Neville, arXiv:2406.03604.
 * [McM] C. McMullen, *Coxeter groups, Salem numbers and the Hilbert metric*, Publ. IHÉS 95 (2002).
-* [Tang] Tang, *Undecidability of quiver mutation equivalence* (hexagonmath.org, hexagon:2611.00163).
+* [Tang] Tang, hexagonmath.org, hexagon:2611.00163.
 -/
 
 namespace Spec
@@ -129,7 +129,7 @@ noncomputable def coxeterPolynomial (B : Mat n) : Polynomial ℝ :=
 /-- Lehmer's polynomial `L(x) = x¹⁰ + x⁹ − x⁷ − x⁶ − x⁵ − x⁴ − x³ + x + 1`. -/
 def lehmerPolynomial (x : ℝ) : ℝ := x ^ 10 + x ^ 9 - x ^ 7 - x ^ 6 - x ^ 5 - x ^ 4 - x ^ 3 + x + 1
 
-/-- **McMullen's bound** [McM, Thm 1.1] for quivers: Lehmer's polynomial has a real root `λ > 1` (Lehmer's
+/-- **McMullen's bound** [McM, Thm 1.1 with Thm 1.5] for quivers: Lehmer's polynomial has a real root `λ > 1` (Lehmer's
 number `≈ 1.17628`), and for every quiver whose Cartan form `2I − |B|` is not positive semidefinite, the
 Coxeter polynomial has a real root `r ≥ λ` (any orientation, multiple arrows allowed, not necessarily connected). -/
 def specMcMullen : Prop :=
@@ -137,7 +137,7 @@ def specMcMullen : Prop :=
   ∀ (n : ℕ) (B : Mat n), IsSkew B → (∃ v : Fin n → ℤ, v ⬝ᵥ (cartan B *ᵥ v) < 0) →
     ∀ lam : ℝ, 1 < lam → lehmerPolynomial lam = 0 → ∃ r : ℝ, lam ≤ r ∧ (coxeterPolynomial B).IsRoot r
 
-/-! ## 4. Finite type -/
+/-! ## 4. Dynkin diagrams -/
 
 /-- The simply-laced Dynkin families. -/
 inductive Dynkin
@@ -262,7 +262,193 @@ def specFiniteType : Prop :=
     ((∀ B' : Mat n, MutEquiv B B' → ∀ i j, |B' i j * B' j i| ≤ 3) ↔
         ∃ X : Dynkin, X.Valid n ∧ ∃ Q : Mat n, X.IsOrientation Q ∧ MutEquiv B Q)
 
-/-! ## 6. A counterexample to eventual sign-coherence -/
+/-! ## 6. Quiver representations: Kac's theorem
+
+* [Kac] V. Kac, *Infinite root systems, representations of graphs and invariant theory*, Invent. Math. 56 (1980),
+  Thm 1 (a), (b); [Kac2] *Root systems, representations of quivers and invariant theory*, LNM 996 (1983). -/
+
+/-- The symmetric generalized Cartan matrix of the underlying graph of the quiver with `(B0 i j)⁺` arrows `i → j`:
+`2` on the diagonal, minus the number of edges between `i` and `j` off it. -/
+def gcm (B0 : Mat n) : Mat n := fun i j => if i = j then 2 else -(((B0 i j).toNat + (B0 j i).toNat : ℕ) : ℤ)
+
+/-- Real roots of a symmetric Cartan matrix `A`: the orbit of the simple roots `e_i` under the simple
+reflections. -/
+inductive IsRealRoot (A : Mat n) : (Fin n → ℤ) → Prop
+  | simple (i : Fin n) : IsRealRoot A (Pi.single i 1)
+  | reflect (i : Fin n) {v : Fin n → ℤ} : IsRealRoot A v → IsRealRoot A (simpleReflection A i *ᵥ v)
+
+/-- Positive real roots. -/
+def IsPosRealRoot (A : Mat n) (α : Fin n → ℤ) : Prop := IsRealRoot A α ∧ ∀ i, 0 ≤ α i
+
+/-- Kac's fundamental set: nonzero `β ≥ 0` with connected support and `(Aβ)_i ≤ 0` for all `i`. -/
+def InFundamentalSet (A : Mat n) (β : Fin n → ℤ) : Prop :=
+  (∀ i, 0 ≤ β i) ∧ β ≠ 0 ∧
+  (∀ i j, β i ≠ 0 → β j ≠ 0 → Relation.ReflTransGen (fun a b => β a ≠ 0 ∧ β b ≠ 0 ∧ A a b ≠ 0) i j) ∧
+  ∀ i, (A *ᵥ β) i ≤ 0
+
+/-- Positive imaginary roots: the Weyl group orbit of the fundamental set. -/
+def IsPosImagRoot (A : Mat n) (α : Fin n → ℤ) : Prop :=
+  ∃ (l : List (Fin n)) (β : Fin n → ℤ), InFundamentalSet A β ∧ α = (l.map (simpleReflection A)).prod *ᵥ β
+
+/-- A finite-dimensional representation over `K` of the quiver with `(B0 i j)⁺` arrows `i → j`. -/
+structure Rep (K : Type) [Field K] (B0 : Mat n) where
+  /-- the vector space at vertex `i` -/
+  V : Fin n → Type
+  [acg : ∀ i, AddCommGroup (V i)]
+  [mod : ∀ i, Module K (V i)]
+  [fd : ∀ i, FiniteDimensional K (V i)]
+  /-- the linear map of the `a`-th arrow `i → j` -/
+  arr : ∀ i j : Fin n, Fin (B0 i j).toNat → V i →ₗ[K] V j
+
+attribute [instance] Rep.acg Rep.mod Rep.fd
+
+section Representations
+
+variable {K : Type} [Field K] {B0 : Mat n}
+
+/-- An isomorphism of representations: linear isomorphisms at the vertices commuting with the arrows. -/
+structure Rep.Iso (X Y : Rep K B0) where
+  e : ∀ i, X.V i ≃ₗ[K] Y.V i
+  comm : ∀ i j (a : Fin (B0 i j).toNat) (x : X.V i), Y.arr i j a (e i x) = e j (X.arr i j a x)
+
+/-- The direct sum of two representations. -/
+def Rep.sum (X Y : Rep K B0) : Rep K B0 where
+  V i := X.V i × Y.V i
+  arr i j a := LinearMap.prodMap (X.arr i j a) (Y.arr i j a)
+
+/-- The zero representation (all spaces zero). -/
+def Rep.IsZero (X : Rep K B0) : Prop := ∀ i, Subsingleton (X.V i)
+
+/-- Indecomposable: nonzero, and not isomorphic to a direct sum of two nonzero representations. -/
+def Rep.Indecomposable (X : Rep K B0) : Prop :=
+  ¬ X.IsZero ∧ ∀ Y Z : Rep K B0, Nonempty (X.Iso (Y.sum Z)) → Y.IsZero ∨ Z.IsZero
+
+/-- The dimension vector. -/
+noncomputable def Rep.dim (X : Rep K B0) : Fin n → ℕ := fun i => Module.finrank K (X.V i)
+
+end Representations
+
+/-- There are `N` pairwise non-isomorphic indecomposable representations of dimension vector `α`. -/
+def HasIndecomposables (K : Type) [Field K] (B0 : Mat n) (α : Fin n → ℕ) (N : ℕ) : Prop :=
+  ∃ X : Fin N → Rep K B0, (∀ a, (X a).Indecomposable ∧ (X a).dim = α) ∧
+    ∀ a b, Nonempty ((X a).Iso (X b)) → a = b
+
+/-- **Kac's theorem (a), (b)** [Kac, Thm 1] over every algebraically closed field, for every loop-free quiver
+(multiple arrows and oriented cycles allowed): there is an indecomposable representation of dimension `α` iff
+`α` is a positive root of the Cartan matrix of the underlying graph; for a positive real root it is unique up to
+isomorphism; for a positive imaginary root there are infinitely many (at least `N` for every `N`). -/
+def specKac : Prop :=
+  ∀ (K : Type) [Field K] [IsAlgClosed K] (n : ℕ) (B0 : Mat n), (∀ i, (B0 i i).toNat = 0) → ∀ α : Fin n → ℕ,
+    (HasIndecomposables K B0 α 1 ↔
+      IsPosRealRoot (gcm B0) (fun i => α i) ∨ IsPosImagRoot (gcm B0) (fun i => α i)) ∧
+    (IsPosRealRoot (gcm B0) (fun i => α i) → HasIndecomposables K B0 α 1 ∧ ¬ HasIndecomposables K B0 α 2) ∧
+    (IsPosImagRoot (gcm B0) (fun i => α i) → ∀ N, HasIndecomposables K B0 α N)
+
+/-! ## 7. Mutation-finite quivers (Felikson–Shapiro–Tumarkin)
+
+Triangulated surfaces are encoded as in [FST, Remark 2.8]: "start with a finite collection of disjoint oriented
+triangles, take a partial matching of their sides, then glue the triangles along the matched sides". The glued
+sides are the arcs of an ideal (possibly self-folded) triangulation of a bordered surface with marked points.
+
+* [FST] S. Fomin, M. Shapiro, D. Thurston, *Cluster algebras and triangulated surfaces I*, Acta Math. 201 (2008).
+* [FeST] A. Felikson, M. Shapiro, P. Tumarkin, *Skew-symmetric cluster algebras of finite mutation type*,
+  J. EMS 14 (2012), Main Theorem; [DO] H. Derksen, T. Owen, arXiv:0804.0787 (`X₆`, `X₇`, `E_k^{(1,1)}`). -/
+
+/-- **Mutation-finite**: only finitely many matrices are reachable from `B` by mutations. -/
+def MutationFinite (B : Mat n) : Prop := {M | ∃ ks : List (Fin n), M = mutateSeq ks B}.Finite
+
+namespace Surface
+
+/-- A gluing of oriented triangles. The darts `D` are the sides of the triangles; `σ d` is the side following `d`
+clockwise in its triangle (so the triangles are the `σ`-orbits, all of size 3); `α d` is the side glued to `d`,
+with `α d = d` for a boundary segment. -/
+structure Gluing (D : Type) where
+  σ : D → D
+  α : D → D
+  σ3 : ∀ d, σ (σ (σ d)) = d
+  σne : ∀ d, σ d ≠ d
+  α2 : ∀ d, α (α d) = d
+
+/-- The arcs of the triangulation: the unordered pairs `{d, α d}` of glued sides. -/
+abbrev Arc {D : Type} (α : D → D) := {s : Sym2 D // ∃ d, α d ≠ d ∧ s = s(d, α d)}
+
+variable {D : Type} [DecidableEq D]
+
+/-- The arc on which the side `d` lies (`none` for a boundary segment). -/
+def arcOf (α : D → D) (d : D) : Option (Arc α) :=
+  if h : α d = d then none else some ⟨s(d, α d), d, h, rfl⟩
+
+namespace Gluing
+
+variable (G : Gluing D)
+
+/-- The triangle of `d` is self-folded: two of its sides are glued to each other. -/
+def SelfFolded (d : D) : Prop :=
+  G.α d = G.σ d ∨ G.α (G.σ d) = G.σ (G.σ d) ∨ G.α (G.σ (G.σ d)) = d
+
+instance (d : D) : Decidable (G.SelfFolded d) := by unfold SelfFolded; infer_instance
+
+/-- The map `π_T` of [FST, Def 4.1] on the arc of the side `d`: if `d` is folded onto a neighbouring side of a
+self-folded triangle, the remaining side of that triangle; otherwise the arc of `d` itself. -/
+def piD (d : D) : Option (Arc G.α) :=
+  if G.α d = G.σ d then arcOf G.α (G.σ (G.σ d))
+  else if G.α d = G.σ (G.σ d) then arcOf G.α (G.σ d)
+  else arcOf G.α d
+
+/-- `π_T(a)`, computed from either side of the arc `a`. -/
+noncomputable def pi (a : Arc G.α) : Option (Arc G.α) := G.piD a.2.choose
+
+/-- `1` if the side `d` lies on the arc `π_T(a)`, else `0`. -/
+noncomputable def chi (a : Arc G.α) (d : D) : ℤ :=
+  if (arcOf G.α d).isSome ∧ arcOf G.α d = G.pi a then 1 else 0
+
+/-- **The signed adjacency matrix `B(T)`** [FST, Def 4.1]: the sum over the triangles `Δ` that are not self-folded of
+`b^Δ_ab = 1` if `Δ` has sides labelled `π_T(a)`, `π_T(b)` with `π_T(b)` following `π_T(a)` clockwise, `-1` if
+counter-clockwise (summing over the three sides `d` of each triangle). -/
+noncomputable def Bmat [Fintype D] : Matrix (Arc G.α) (Arc G.α) ℤ := fun a b =>
+  ∑ d, if G.SelfFolded d then 0 else (G.chi a d * G.chi b (G.σ d) - G.chi b d * G.chi a (G.σ d))
+
+/-- The glued surface is connected. -/
+def Connected : Prop := ∀ d d', Relation.ReflTransGen (fun x y => y = G.σ x ∨ y = G.α x) d d'
+
+end Gluing
+
+end Surface
+
+/-- The quiver on `m` vertices with the listed arrows `(i, j, c)`: `c` arrows `i → j`. -/
+def ofArrows (m : ℕ) (L : List (ℕ × ℕ × ℤ)) : Mat m := fun i j =>
+  (L.map fun a => (if a.1 = i.1 ∧ a.2.1 = j.1 then a.2.2 else 0) - (if a.1 = j.1 ∧ a.2.1 = i.1 then a.2.2 else 0)).sum
+
+/-- The eleven exceptional mutation-finite quivers [FeST, Thm 6.1], [DO]: `E₆, E₇, E₈, Ẽ₆, Ẽ₇, Ẽ₈`, `E₆^(1,1)`,
+`E₇^(1,1)`, `E₈^(1,1)`, `X₆`, `X₇`. -/
+def exceptionalQuivers : List (Σ m : ℕ, Mat m) :=
+  [⟨6, ofArrows 6 [(0, 1, 1), (0, 2, 1), (2, 3, 1), (0, 4, 1), (4, 5, 1)]⟩,
+   ⟨7, ofArrows 7 [(0, 1, 1), (0, 2, 1), (2, 3, 1), (0, 4, 1), (4, 5, 1), (5, 6, 1)]⟩,
+   ⟨8, ofArrows 8 [(0, 1, 1), (0, 2, 1), (2, 3, 1), (0, 4, 1), (4, 5, 1), (5, 6, 1), (6, 7, 1)]⟩,
+   ⟨7, ofArrows 7 [(0, 1, 1), (1, 2, 1), (0, 3, 1), (3, 4, 1), (0, 5, 1), (5, 6, 1)]⟩,
+   ⟨8, ofArrows 8 [(0, 1, 1), (0, 2, 1), (2, 3, 1), (3, 4, 1), (0, 5, 1), (5, 6, 1), (6, 7, 1)]⟩,
+   ⟨9, ofArrows 9 [(0, 1, 1), (0, 2, 1), (2, 3, 1), (0, 4, 1), (4, 5, 1), (5, 6, 1), (6, 7, 1), (7, 8, 1)]⟩,
+   ⟨8, ofArrows 8 [(1, 0, 2), (0, 2, 1), (2, 1, 1), (3, 2, 1), (0, 4, 1), (4, 1, 1), (5, 4, 1), (0, 6, 1),
+      (6, 1, 1), (7, 6, 1)]⟩,
+   ⟨9, ofArrows 9 [(1, 0, 2), (0, 2, 1), (2, 1, 1), (3, 2, 1), (4, 3, 1), (0, 5, 1), (5, 1, 1), (0, 6, 1),
+      (6, 1, 1), (7, 6, 1), (8, 7, 1)]⟩,
+   ⟨10, ofArrows 10 [(1, 0, 2), (0, 2, 1), (2, 1, 1), (3, 2, 1), (0, 4, 1), (4, 1, 1), (0, 5, 1), (5, 1, 1),
+      (6, 5, 1), (7, 6, 1), (8, 7, 1), (9, 8, 1)]⟩,
+   ⟨6, ofArrows 6 [(0, 1, 1), (1, 2, 2), (2, 0, 1), (0, 3, 1), (3, 4, 2), (4, 0, 1), (5, 0, 1)]⟩,
+   ⟨7, ofArrows 7 [(0, 1, 1), (1, 2, 2), (2, 0, 1), (0, 3, 1), (3, 4, 2), (4, 0, 1), (0, 5, 1), (5, 6, 2),
+      (6, 0, 1)]⟩]
+
+/-- **Felikson–Shapiro–Tumarkin classification** [FeST, Main Theorem]: a connected quiver with at least three vertices
+is mutation-finite iff it is (up to relabelling) the signed adjacency matrix of an ideal triangulation of a connected
+bordered surface with marked points, or it is mutation equivalent to one of the eleven exceptional quivers. -/
+def specFeST : Prop :=
+  ∀ (n : ℕ) (S : Mat n), IsSkew S → IsConnected S → 3 ≤ n →
+    (MutationFinite S ↔
+      (∃ (D : Type) (_ : Fintype D) (_ : DecidableEq D) (G : Surface.Gluing D) (e : Fin n ≃ Surface.Arc G.α),
+          G.Connected ∧ ∀ v w, G.Bmat (e v) (e w) = S v w) ∨
+      ∃ q ∈ exceptionalQuivers, ∃ e : Fin q.1 ≃ Fin n, MutEquiv (fun i j => S (e i) (e j)) q.2)
+
+/-! ## 8. A counterexample to eventual sign-coherence -/
 
 /-- **Counterexample to (eventual) asymptotic sign-coherence** (Gekhtman–Nakanishi, Burcroff–Neville): a quiver
 with 16 mutable vertices `0, …, 15` and 2 frozen vertices `16, 17`, mutated along the periodic sequence
@@ -280,7 +466,7 @@ def specEventualSignCoherenceFails : Prop :=
     (∀ N r : ℕ, r < 4 → ∃ i : Fin 16, 0 < Bt (16 * N + 4 * r) 16 (emb i) ∧ Bt (16 * N + 4 * r) 17 (emb i) < 0) ∧
     (∀ (N r : ℕ) (x : Fin 18), r < 4 → Bt (16 * N + 4 * r) 17 x = -Bt (16 * N + 4 * r) 16 x)
 
-/-! ## 7. Undecidability -/
+/-! ## 9. Undecidability -/
 
 /-- Exchange matrices are encoded as functions `Fin N → Fin N → ℤ` (Mathlib's `Primcodable.finArrow`). -/
 instance instPrimcodableMat (N : ℕ) : Primcodable (Mat N) := Primcodable.finArrow
@@ -308,7 +494,7 @@ def specCollatzQuiver38 : Prop :=
   ∃ (src : Mat 38) (tgt : ℕ → Mat 38), IsSkew src ∧ Computable tgt ∧
     ∀ m : ℕ, (∃ k, collatz^[k] m = 1) ↔ MutEquiv src (tgt m)
 
-/-! ## 8. Complexity
+/-! ## 10. Complexity
 
 **Cost model.** A `Costed` value is a result together with a step count. The library's algorithms are ordinary
 Lean functions that count their steps by explicit `tick`s (unit-cost integer RAM: one step per arithmetic
@@ -405,7 +591,7 @@ def specMutEquivGI (alg : ((m : ℕ) → Mat m → Mat m → Bool) → ∀ {n : 
     (∀ i j, |(red A A').val.2.1 i j| ≤ 3) ∧ (∀ i j, |(red A A').val.2.2 i j| ≤ 3) ∧
     (red A A').cost ≤ (p + 5) ^ 9)
 
-/-! ## 9. Sanity examples -/
+/-! ## 11. Sanity examples -/
 
 /-- The linear quiver `A₃`: `0 → 1 → 2`. -/
 def linearA3 : Mat 3 := !![0, 1, 0; -1, 0, 1; 0, -1, 0]
@@ -424,6 +610,14 @@ example : IsSkew linearA3 := by unfold IsSkew; decide
 example : IsAcyclic linearA3 := ⟨1, by decide⟩
 
 example : MutationAcyclic (!![0, -1, 1; 1, 0, -1; -1, 1, 0] : Mat 3) := ⟨[1], 1, by decide⟩
+
+/-- The first c-vector after mutating `A₃` (principal coefficients) at vertex `0` is `-e₀`. -/
+example : cVector linearA3 [0] 0 = ![-1, 0, 0] := by decide
+
+/-- The Cartan matrix of `A₃`. -/
+example : gcm linearA3 = !![2, -1, 0; -1, 2, -1; 0, -1, 2] := by decide
+
+example : exceptionalQuivers.length = 11 := rfl
 
 /-- `A₃` is an orientation of the Dynkin diagram `A₃`. -/
 example : Dynkin.A.IsOrientation linearA3 := ⟨by unfold IsSkew; decide, 1, by decide⟩
