@@ -374,3 +374,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 15:53 User: park Kac (c). QUEUE updated.
 - 2026-12-11 15:55 SKEWAFF5 status: route changed to transport port (input pairing is a signed quasi-Cartan companion, not symz of a GCM). FrameTrS, FrameTrAccS, AccelInputCS (accel_input_runS: input-frame run ends with T Γ''_i = w0 e_{πi}, c ≤ nL+Σ(ubdS+1)(nL+1)) verified std axioms. Snapshot.
 - 2026-12-11 16:01 SPEC FINISHED; gate run by coordinator: PASS (20 specs, digest 81260d55…, scan clean). Commit. Slot free -> launch COMPMA? (needs user? user agreed DEDUP after skew; COMPMA queued with my recommendation; launching COMPMA now since it doesn't touch upstream).
+- 2026-12-11 16:02 COMPMA LAUNCHED = a66206dfa817394bb (CompMA/). Running (2): SKEWAFF5, COMPMA.
