@@ -651,3 +651,44 @@ gramCS/reduceCS; AccelCS: thickPairCS/findThickCS/**accelCS_tr**), then `SkewUG/
   entry_bound_inS, hcap_inS, **accel_input_runS**. Builds. Status message 1 sent.
   NEXT: accel_at_goodS (params X = size Bn, E = eS n Bn = Bn·n!·max(1,Bn)ⁿ, R = Bn, F = fuelR2 Bn, Ub = ubdS n Bn,
   budget budS n Bn = n·size Bn + n(ubdS n Bn + 1)(n·size Bn + 1)), then cost (cost_accelCS_capOK + closed bound).
+- DONE `AccelInputCS.lean` part 2: eS, budS, usum_ubdS_succ_le, logb_le_size, **accel_at_goodS** (data of cert_stageS ⇒
+  input-frame accelVS with explicit params returns Γ'' with L Γ''_i = w0 e_{πi}). DONE `SkewUG/AccelCertS.lean`:
+  **accel_cert_stageS** (cert_stageS + accel_at_goodS: ∃ rp rm σs ε j, ∀ oracle O' of ψ_j, run returns Γ'' and
+  StOk ⇒ certStageCS … Γ'' = true). Both build.
+  NEXT (cost): `SkewUG/AccelGoodCostS.lean`: entry bound a of C+Cᵀ (aS D β = 2D(β+1)), V := qV+VR+VwS(VL·(2^X+1)),
+  cost_accel_at_goodS via cost_accelCS_capOK; then closed polynomial bound in Z = n + size β + size D (+3).
+- DONE `SkewUG/AccelGoodCostS.lean`: aS β D = 2D(β+1), VaccS, cAccS, abs_gram_le, **cost_accel_at_goodS** (cost on every
+  input ≤ cAccS n (aS β D) Bn Co for oracles costing ≤ Co on Small (VaccS …) vectors). Builds.
+  NEXT `SkewUG/AccelGoodPolyS.lean`: Bd bit bounds (bd_kBS, size_VaccS via Caps.Bd calculus; 2^size m ≤ 2m+1),
+  then PB/PC calculus (X ≤ c Z^k (Co+1), Z = n + size β + size D + 3) for cAccS n (aS β D) (BnCS n β D) Co.
+- DONE `AccelGoodPolyS.lean` part 1: bd_of_le, bd_const, bd_powN, two_pow_size_le, size_of_bd, bd_pieces,
+  **size_kBS_good** (≤ 1706(n+1)⁵(s+1)), **size_VaccS** (≤ 4584(n+1)⁵(s+1)). Builds. (Lesson: never give an
+  expected type with numeral constants to a Bd/PB chain — `have := chain; exact this`, else maxRecDepth.)
+  NEXT part 2: PB/PC calculus, cAccS_le: cAccS n (aS β D) (BnCS n β D) Co ≤ 10^50 · Z^80 · (Co+1),
+  Z = n + size β + size D + 3 (cFastS = 240N³³+1144N³²+120N²³+216N²²+120N¹³+108N¹²+11N¹¹+11N³+141N²+35N+3 ≤ 2149 Z³³).
+- DONE `AccelGoodPolyS.lean` part 2: PB/PC calculus, cFastS_eq, pb_*/pc_* lemmas (generic Bn — a `set Bn := BnCS…`
+  inside one big proof timed out at whnf even with 4M heartbeats; generic lemmas fixed it), **cAccS_le**
+  (cAccS n (aS β D) (BnCS n β D) Co ≤ 10⁵⁰·Z⁸⁰·(Co+1), Z = n+size β+size D+3), **cost_accel_goodS_poly**. Builds.
+  NEXT: CheckAxiomsAff5.lean, final journal HANDOFF, report.
+
+## HANDOFF (SKEWAFF5 final, 2026-12-11)
+**Built** `lake build QuiverMutation.SkewUG.CheckAxiomsAff5` (15 #print axioms, all [propext, Classical.choice,
+Quot.sound]; no sorry/native_decide/axiom). 7 new files in SkewUG/ (1230 lines incl. check file): FrameTrS 224,
+FrameTrAccS 181, AccelInputCS 266, AccelCertS 43, AccelGoodCostS 71, AccelGoodPolyS 421, CheckAxiomsAff5 24.
+Nothing renamed/restated/retired; no upstream edits.
+* Route: species port of AccelTransport (+ Affine/TransportF): `affMacroFS_tr`, `r2C_tr`, `reduceCS_tr`, `accelCS_tr`
+  under `Accel.FrameChange (symz d0 B0) (C+Cᵀ) L φ ψ η` (`frameChange_ofS`, from `Lᵀ companionS d0 B0 L = C`).
+  (Running accelCS "for B' itself" is impossible: C + Cᵀ is a signed quasi-Cartan companion, not symz of a GCM.)
+* `accel_input_runS` (species accel_input_run), caps in input coords `entry_bound_inS`/`hcap_inS`.
+* **`accel_at_goodS`**: data of `cert_stageS` (SeedHypsS, Generic φ, w0, PosSys = WPos w0, heights ≥ hh, ψ = η φ∘L,
+  |ψ(e_a)| ≤ η hh Bn) + any `O' : Oracle ψ` ⇒ `accelVS (C+Cᵀ) O' (size Bn) (capOK (eS n Bn)) Bn (fuelR2 Bn) (ubdS n Bn)
+  (budS n Bn) univ (normPos ψ ∘ e) = some (Γ'', rest)` with `L Γ''_i = w0 e_{πi}`.
+* **`accel_cert_stageS`** (cert_stageS + accel_at_goodS, Bn = BnCS n β D): ∃ rp rm σs ε j (signs, j ≤ 2n), ∀ oracle of
+  ψ_j = σs·psiF(adjC(coxeterAtS B' σ)) rp rm ε (2n+1) j t: the run returns Γ'' and StOk ⇒ certStageCS … Γ'' = true.
+* Cost: `cost_accel_at_goodS` (≤ cAccS n (aS β D) Bn Co on every input, oracle cost ≤ Co on Small (VaccS …));
+  **`cAccS_le`**: ≤ 10⁵⁰·Z⁸⁰·(Co+1), Z = n + size β + size D + 3; `cost_accel_goodS_poly` (combined);
+  `size_VaccS` (query entries ≤ 2^(4584(n+1)⁵(s+1))), `size_kBS_good`.
+**Not done (for M5 `mutationAcyclic_in_P_S`):** a computable exact `Oracle ψ_j` for the species grid functional with
+a polynomial cost bound Co on vectors of bit size ≤ 4584(n+1)⁵(s+1) (skew analogue: E2E A_N6Oracle /
+DecideWildCost.cost_rawO_lin), the start vectors via `normPosC` (value = normPos ψ, `Accel.val_normPosC`), and the
+decider assembly over seed orders/grid indices.

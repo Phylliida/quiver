@@ -377,3 +377,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 16:02 COMPMA LAUNCHED = a66206dfa817394bb (CompMA/). Running (2): SKEWAFF5, COMPMA.
 - 2026-12-11 16:11 COMPMA target 1 verified: CompMA.computablePred_mutationAcyclic / primrecPred_mutationAcyclic (Mathlib ComputablePred/PrimrecPred of IsSkew B ∧ MutationAcyclic B, library defs), std axioms. Via decideMA'_iff as bounded search. Snapshot.
 - 2026-12-11 16:17 COMPMA FINISHED: verified 11 std axiom lines; SpecComp imports Mathlib only, 5 specs read (PrimrecPred/ComputablePred of MA, MutEquiv w/ MA side, mutation class of MA B0 decidable). Fixed stale docstring in DecideExp.lean (comment only). Commit.
+- 2026-12-11 16:18 Docstring fix committed. Slot free; SKEWAFF5 running. Next candidates: add CompMA/SpecComp to spec_gate (small, me), DEDUP after SKEWAFF5.
+- 2026-12-11 16:32 SKEWAFF5 FINISHED verified (17 std lines; cAccS ≤ 1e50 Z^80 (Co+1)). spec_gate extended with CompMA SpecComp (digest 52467d1e…), PASS (earlier FAIL was a transient build race with SKEWAFF5). Commit; launching M5.

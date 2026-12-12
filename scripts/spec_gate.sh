@@ -8,6 +8,7 @@
 #  3. `lake build QuiverMutation.Spec.Check` succeeds;
 #  4. every `#print axioms` line (re-elaborated with `lake env lean`) lists only propext, Classical.choice,
 #     Quot.sound (or no axioms), and there is one such line per check theorem;
+#  4b. the same for the computability companion lean/QuiverMutation/CompMA/SpecComp.lean (SPECCOMP_DIGEST);
 #  5. forbidden-token scan over lean/QuiverMutation/ (comments, docstrings and string literals removed):
 #     sorry, admit, native_decide, implemented_by, extern, and `axiom` declarations.
 #
@@ -79,6 +80,37 @@ if $G -qE '(^|: )error' /tmp/spec_gate_axioms.$$; then bad "lake env lean Check.
 [ "$naxl" -eq "$nprint" ] && [ "$naxl" -eq "$nspec" ] \
   && say "ok: $naxl axiom reports, all within {propext, Classical.choice, Quot.sound}" \
   || bad "axiom reports: $naxl lines, $nprint #print axioms commands, $nspec specs"
+
+# --- 4b. computability companion (CompMA/SpecComp.lean, Mathlib only, pinned) --------------------------------
+COMPDIR="$LEANDIR/QuiverMutation/CompMA"
+CSPEC="$COMPDIR/SpecComp.lean"; CCHECK="$COMPDIR/CheckComp.lean"; CDIGEST_FILE="$COMPDIR/SPECCOMP_DIGEST"
+cdigest="$(sha256sum "$CSPEC" | cut -d' ' -f1)"
+[ "${1:-}" = "--pin" ] && { printf '%s\n' "$cdigest" > "$CDIGEST_FILE"; say "pinned SPECCOMP_DIGEST = $cdigest"; }
+cnonml="$($G -E '^[[:space:]]*import[[:space:]]' "$CSPEC" | $G -vE '^[[:space:]]*import[[:space:]]+Mathlib(\.[A-Za-z0-9_.]+)?[[:space:]]*$' || true)"
+[ -z "$cnonml" ] && say "ok: SpecComp.lean imports only Mathlib" || bad "SpecComp.lean has non-Mathlib imports: $cnonml"
+cpinned="$(tr -d '[:space:]' < "$CDIGEST_FILE" 2>/dev/null || true)"
+[ "$cdigest" = "$cpinned" ] && say "ok: SpecComp.lean SHA-256 matches SPECCOMP_DIGEST ($cdigest)" \
+  || bad "SpecComp.lean SHA-256 $cdigest differs from pinned '$cpinned' (review the change, then run with --pin)"
+cspecs="$($G -oE '^def spec[A-Za-z0-9_]+' "$CSPEC" | sed 's/^def spec//' | sort)"; ncspec=0
+for s in $cspecs; do
+  ncspec=$((ncspec + 1))
+  $G -qE "^theorem check$s : SpecComp\.spec$s( |$)" "$CCHECK" || bad "no 'theorem check$s : SpecComp.spec$s' in CheckComp.lean"
+  $G -qE "^#print axioms check$s[[:space:]]*$" "$CCHECK" || bad "no '#print axioms check$s' in CheckComp.lean"
+done
+if lake build QuiverMutation.CompMA.CheckComp > /tmp/spec_gate_cbuild.$$ 2>&1; then
+  say "ok: lake build QuiverMutation.CompMA.CheckComp"; rm -f /tmp/spec_gate_cbuild.$$
+else
+  bad "lake build QuiverMutation.CompMA.CheckComp failed (log: /tmp/spec_gate_cbuild.$$)"
+fi
+lake env lean QuiverMutation/CompMA/CheckComp.lean > /tmp/spec_gate_caxioms.$$ 2>&1
+ncax="$($G -cE 'depends on axioms|does not depend on any axioms' /tmp/spec_gate_caxioms.$$)"
+nbadax="$($G -E 'depends on axioms' /tmp/spec_gate_caxioms.$$ | sed -E 's/.*\[(.*)\].*/\1/' | tr ',' '\n' | tr -d ' ' \
+  | $G -cvE '^(propext|Classical\.choice|Quot\.sound)$' || true)"
+if $G -qE '(^|: )error' /tmp/spec_gate_caxioms.$$; then bad "lake env lean CheckComp.lean reported errors"; fi
+[ "$ncax" -eq "$ncspec" ] && [ "$nbadax" -eq 0 ] \
+  && say "ok: $ncspec computability specs, $ncax axiom reports, all within {propext, Classical.choice, Quot.sound}" \
+  || bad "computability axiom reports: $ncax lines for $ncspec specs, $nbadax non-standard axioms"
+rm -f /tmp/spec_gate_caxioms.$$
 
 # --- 5. forbidden tokens ------------------------------------------------------------------------------------
 python3 -I - "$LEANDIR/QuiverMutation" > /tmp/spec_gate_scan.$$ <<'PY'
