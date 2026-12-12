@@ -33,3 +33,16 @@ Files (namespace `QuiverMutation.SkewFinal`):
   Small (VS n β D)), sigBq/signCostB_le_sigBq (general q), SbS_le, betaBS_le, VS_le, lamWS_le, **CoWS_le**
   (CoWS ≤ 10^15 Z^30, Z = n+size β+size D+3). Status message 1 sent.
   NEXT: SelectCS.lean (costed candidatesS), then WildS.lean.
+- DONE `SkewFinal/SelectCS.lean` (builds): cPreS, sgnCS, perronSignCS (template SelC.perronSignC with
+  Φ = coxeterAtS), val_perronSignCS, cost_perronSignCS_le(_psPS), candidatesCS (lambdaOrderC/perronExtC on
+  signMatrixS), **val_candidatesCS** (= candidatesS), **cost_candidatesCS_le** (≤ 10^16 Z^32, any
+  Z ≥ n+size(maxAbs B')+3). OracleS got `sigBq_le_of` (generic closed bound, reused).
+  NEXT: WildS.lean: maxD, cParamS, runOneS/runSeedS/decidePWS d B', sound + complete; then WildCostS.lean.
+- DONE `SkewFinal/WildS.lean` (builds): maxD/le_maxD, cParamS, accelRunS, runOneS, runSeedS, **decidePWS d B'**,
+  **decidePWS_sound** (no hyps, certStageCS_sound), runOneS_complete, **decidePWS_complete** (IsSymz d B', B'
+  connected, mutateSeq ks B0 = relabel π B', B0 upper/conn/wild + sd; select_stageS + accel_cert_stageS +
+  exists_oracleS).
+- DONE `SkewFinal/WildCostS.lean` (builds): one_le_VS, cRunS, cost_runOneS_le, cSeedS, cost_runSeedS_le,
+  cost_decidePWS_le' (SELECT + seed), cRunS_le (≤ 3·10^65 Z^110), cSeedS_le (≤ 4·10^66 Z^113),
+  **cost_decidePWS_le** (IsSymz d B' ⇒ ≤ 10^67 Z^113, any Z ≥ n+size β+size D+3). Status message 2 sent.
+  NEXT: WildPsdS.lean (isWild_of_not_psdS), CompS.lean (components), FinalS.lean.

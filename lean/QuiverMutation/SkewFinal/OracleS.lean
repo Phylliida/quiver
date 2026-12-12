@@ -290,6 +290,36 @@ lemma pb_var {X : ℕ} (h : X ≤ Z) : PB Z X 1 1 := by unfold PB; simpa using h
 
 end Poly
 
+open SkewUG.AccS in
+/-- **The closed bound of `sigBq`** for parameters of the sizes met in the decider. -/
+theorem sigBq_le_of {Z d q ℓ m a c : ℕ} (hZ : 1 ≤ Z) (hd : d + 2 ≤ Z) (hq : q ≤ 2 * Z)
+    (pa : PB Z a 2 2) (pl : PB Z ℓ 18 2) (pm : PB Z (m + 1) 2 2) (pc : PB Z c 9180 6) :
+    sigBq d q ℓ m a c ≤ 10 ^ 15 * Z ^ 30 := by
+  have pN2 : PB Z (d + 2) 1 1 := pb_var hZ hd
+  have pN1 : PB Z (d + 1) 1 1 := pb_var hZ (by omega)
+  have pq : PB Z q 2 1 := by unfold PB; rw [pow_one]; exact hq
+  have pAL : PB Z (a * ℓ) 36 4 := pa.mul pl
+  have pCAL : PB Z (c + a * ℓ) 9216 6 := pc.add (pb_w hZ pAL (by norm_num : 4 ≤ 6))
+  have pMC : PB Z ((m + 1) * (c + a * ℓ)) 18432 8 := pm.mul pCAL
+  have pe : PB Z (a + 2 + ℓ + (m + 1) * (c + a * ℓ)) 18454 8 := by
+    have := ((pb_w hZ pa (by norm_num : 2 ≤ 8)).add (pb_w hZ (PB.const 2) (by norm_num : 0 ≤ 8))).add
+      (pb_w hZ pl (by norm_num : 2 ≤ 8)) |>.add pMC
+    exact this
+  have pe3 : PB Z (a + 2 + ℓ + (m + 1) * (c + a * ℓ) + 3) 18457 8 :=
+    pe.add (pb_w hZ (PB.const 3) (by norm_num : 0 ≤ 8))
+  have pE : PB Z (a + 2 + ℓ + (m + 1) * (c + a * ℓ) + a + c + 6) 27642 8 := by
+    have := ((pe.add (pb_w hZ pa (by norm_num : 2 ≤ 8))).add (pb_w hZ pc (by norm_num : 6 ≤ 8))).add
+      (pb_w hZ (PB.const 6) (by norm_num : 0 ≤ 8))
+    exact this
+  have t1 : PB Z ((a + 2 + ℓ + (m + 1) * (c + a * ℓ) + 3) * (d + 2) ^ 2 *
+      (q * (d + 1) * (a + 2 + ℓ + (m + 1) * (c + a * ℓ) + a + c + 6)) ^ 2) _ _ :=
+    (pe3.mul (pb_sq hZ pN2)).mul (pb_sq hZ ((pq.mul pN1).mul pE))
+  have t2 : PB Z ((ℓ + 1) ^ 2 * (ℓ * (a + 2 + ℓ + (m + 1) * (c + a * ℓ) + a + c + 6)) ^ 2) _ _ :=
+    (pb_sq hZ (pl.add (pb_w hZ (PB.const 1) (by norm_num : 0 ≤ 2)))).mul (pb_sq hZ (pl.mul pE))
+  have t := (t1.mono hZ le_rfl (le_refl 30)).add (t2.mono hZ le_rfl (by norm_num : 24 ≤ 30))
+  unfold sigBq
+  exact t.mono hZ (by norm_num) le_rfl
+
 /-- **The charge of one oracle query is polynomial**: `CoWS n β D ≤ 10¹⁵ · Z³⁰`,
 `Z = n + size β + size D + 3`. -/
 theorem CoWS_le (n β D : ℕ) : CoWS n β D ≤ 10 ^ 15 * (n + Nat.size β + Nat.size D + 3) ^ 30 := by
@@ -347,32 +377,7 @@ theorem CoWS_le (n β D : ℕ) : CoWS n β D ≤ 10 ^ 15 * (n + Nat.size β + Na
     have h2 := (PB.const 2).mul hs
     have h3 := (pb_w hZ (PB.const 2) (by norm_num : 0 ≤ 6)).add h2
     exact h3.mono hZ (by norm_num) le_rfl
-  -- the composite
-  generalize n * (Nat.size β + 1) + 1 = A at pa ⊢
-  generalize DecideW.ellW n = L at pl ⊢
-  generalize cExp n β D = C at pc ⊢
-  generalize DecideW.qW n * n - 1 = M at pm ⊢
-  generalize DecideW.qW n = Q at pq ⊢
-  have pAL : PB Z (A * L) 36 4 := pa.mul pl
-  have pCAL : PB Z (C + A * L) 9216 6 := pc.add (pb_w hZ pAL (by norm_num : 4 ≤ 6))
-  have pMC : PB Z ((M + 1) * (C + A * L)) 18432 8 := pm.mul pCAL
-  have pe : PB Z (A + 2 + L + (M + 1) * (C + A * L)) 18454 8 := by
-    have := ((pb_w hZ pa (by norm_num : 2 ≤ 8)).add (pb_w hZ (PB.const 2) (by norm_num : 0 ≤ 8))).add
-      (pb_w hZ pl (by norm_num : 2 ≤ 8)) |>.add pMC
-    exact this
-  have pe3 : PB Z (A + 2 + L + (M + 1) * (C + A * L) + 3) 18457 8 :=
-    pe.add (pb_w hZ (PB.const 3) (by norm_num : 0 ≤ 8))
-  have pE : PB Z (A + 2 + L + (M + 1) * (C + A * L) + A + C + 6) 27642 8 := by
-    have := ((pe.add (pb_w hZ pa (by norm_num : 2 ≤ 8))).add (pb_w hZ pc (by norm_num : 6 ≤ 8))).add
-      (pb_w hZ (PB.const 6) (by norm_num : 0 ≤ 8))
-    exact this
-  have t1 : PB Z ((A + 2 + L + (M + 1) * (C + A * L) + 3) * (n + 2) ^ 2 *
-      (Q * (n + 1) * (A + 2 + L + (M + 1) * (C + A * L) + A + C + 6)) ^ 2) _ _ :=
-    (pe3.mul (pb_sq hZ pN2)).mul (pb_sq hZ ((pq.mul pN1).mul pE))
-  have t2 : PB Z ((L + 1) ^ 2 * (L * (A + 2 + L + (M + 1) * (C + A * L) + A + C + 6)) ^ 2) _ _ :=
-    (pb_sq hZ (pl.add (pb_w hZ (PB.const 1) (by norm_num : 0 ≤ 2)))).mul (pb_sq hZ (pl.mul pE))
-  have t := (t1.mono hZ le_rfl (le_refl 30)).add (t2.mono hZ le_rfl (by norm_num : 24 ≤ 30))
-  unfold sigBq
-  exact t.mono hZ (by norm_num) le_rfl
+  have hq : DecideW.qW n ≤ 2 * Z := by unfold DecideW.qW; omega
+  exact sigBq_le_of (q := DecideW.qW n) hZ hn2 hq pa pl pm pc
 
 end QuiverMutation.SkewFinal
