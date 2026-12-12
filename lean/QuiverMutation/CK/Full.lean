@@ -47,7 +47,7 @@ theorem calderoKeller : ∀ n, CalderoKeller n := by
   obtain ⟨k, m, hkm, hk, hm0, π, hsplit⟩ := disconnected_split hconn
   subst hkm
   set Qt := relabel π Q with hQtdef
-  have hQt : IsSkew Qt := CKFin.isSkew_relabel' hQ π
+  have hQt : IsSkew Qt := isSkew_relabel hQ π
   have hglue := eq_glue_of_split hQt hsplit
   set A1 : Mat k := fun a b => Qt (Fin.castAdd m a) (Fin.castAdd m b)
   set A2 : Mat m := fun a b => Qt (Fin.natAdd k a) (Fin.natAdd k b)

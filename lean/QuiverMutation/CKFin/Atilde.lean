@@ -28,23 +28,6 @@ cycle as `0 — 1 — ⋯ — (n-1) — 0`) `p` of its `n` arrows point in the d
 def IsCycleQ (Q : Mat n) (p : ℕ) : Prop :=
   3 ≤ n ∧ ∃ (σ : Equiv.Perm (Fin n)) (s : Fin n → Bool), Q = relabel σ (cycQ n s) ∧ pcount s = p
 
-lemma mutEquiv_of_reflTransGen {B B' : Mat n} (h : Relation.ReflTransGen ReflStep B B') :
-    ∃ ks : List (Fin n), mutateSeq ks B = B' := by
-  induction h with
-  | refl => exact ⟨[], rfl⟩
-  | tail _ hs ih =>
-    obtain ⟨ks, hks⟩ := ih
-    obtain ⟨k, -, rfl⟩ := hs
-    exact ⟨ks ++ [k], by rw [mutateSeq_append, hks]; rfl⟩
-
-lemma mutEquiv_of_reflEquiv {B B' : Mat n} (h : ReflEquiv B B') : MutEquiv B B' := by
-  obtain ⟨π, hπ⟩ := h
-  obtain ⟨ks, hks⟩ := mutEquiv_of_reflTransGen hπ
-  exact ⟨ks, π, hks⟩
-
-lemma isSkew_relabel' {B : Mat n} (hB : IsSkew B) (σ : Equiv.Perm (Fin n)) :
-    IsSkew (relabel σ B) := fun i j => hB (σ i) (σ j)
-
 /-- **`Ã` cycles: the reflection class is determined by `{p, q}`.** -/
 theorem atilde_reflEquiv_iff {Q Q' : Mat n} {p p' : ℕ} (hQ : IsCycleQ Q p) (hQ' : IsCycleQ Q' p')
     (ha : IsAcyclic Q) (ha' : IsAcyclic Q') : ReflEquiv Q Q' ↔ (p' = p ∨ p' = n - p) := by
@@ -70,7 +53,7 @@ theorem atilde_mutEquiv {Q Q' : Mat n} {p p' : ℕ} (hQ : IsCycleQ Q p) (hQ' : I
     (ha : IsAcyclic Q) (ha' : IsAcyclic Q') (hm : MutEquiv Q Q') : p' = p ∨ p' = n - p := by
   obtain ⟨hn, σ, s, rfl, rfl⟩ := hQ
   obtain ⟨-, σ', s', rfl, rfl⟩ := hQ'
-  have h := chi2_eq_of_mutEquiv (isSkew_relabel' (cycQ_isSkew hn s) σ) ha ha' hm
+  have h := chi2_eq_of_mutEquiv (isSkew_relabel (cycQ_isSkew hn s) σ) ha ha' hm
   rw [chi2_relabel, chi2_relabel] at h
   exact pq_of_chi2 hn h
 

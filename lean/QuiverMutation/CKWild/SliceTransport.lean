@@ -86,9 +86,7 @@ theorem isTransport_frame {Q X L w : Mat n} (hskew : IsSkew Q) (hup : UpperLabel
   obtain ⟨hgram, hroots, hgen⟩ := hL
   set W := colMat fun a => w *ᵥ simple (σ a) with hWdef
   have hS0 := isCartanLike_cartan hskew
-  have hiso : Lᵀ * cartan Q * L = cartan X := by
-    rw [cartan_eq_companion_add hskew hup, cartan_eq_companion_add hskX hupX, ← hgram]
-    simp [Matrix.mul_add, Matrix.add_mul, transpose_mul, Matrix.mul_assoc]
+  have hiso : Lᵀ * cartan Q * L = cartan X := CKFin.gram_cartan_of_transport hskew hup hskX hupX hgram
   have hWe : ∀ a, W *ᵥ simple a = w *ᵥ simple (σ a) := fun a => colMat_mulVec_simple _ a
   obtain ⟨g, hg, hLw⟩ := transport_isW hiso hw
   have hgW : IsW (cartan Q) g := isW_of_isWgen hS0 hroots hg

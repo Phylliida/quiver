@@ -39,7 +39,7 @@ theorem IsTransport.comp' {Q0 Q1 Q2 L1 L2 : Mat n} (h0s : IsSkew Q0) (h0u : Uppe
   obtain ⟨g2, r2, gen2⟩ := h2
   have hS0 := isCartanLike_cartan h0s
   have hiso : L1ᵀ * cartan Q0 * L1 = cartan Q1 := CKFin.gram_cartan_of_transport h0s h0u h1s h1u g1
-  have hdet : IsUnit L1.det := CKFin.isUnit_det_of_transport g1
+  have hdet : IsUnit L1.det := det_isUnit_of_gram (companion_isUnitri Q0) (companion_isUnitri Q1) g1
   set N := L1⁻¹
   have hL1N : L1 * N = 1 := mul_nonsing_inv L1 hdet
   have hNL1 : N * L1 = 1 := nonsing_inv_mul L1 hdet
@@ -219,7 +219,7 @@ theorem isConnected_of_transport_gen {Q X L : Mat n} (hskew : IsSkew Q) (hup : U
   classical
   have hgram := hL.1
   have hiso := CKFin.gram_cartan_of_transport hskew hup hskX hupX hgram
-  have hdet := CKFin.isUnit_det_of_transport hgram
+  have hdet := det_isUnit_of_gram (companion_isUnitri _) (companion_isUnitri _) hgram
   set M := L⁻¹
   have hLM : L * M = 1 := mul_nonsing_inv L hdet
   have hML : M * L = 1 := nonsing_inv_mul L hdet

@@ -61,7 +61,7 @@ theorem theoremA_connected_psd {Q X L : Mat n} (hQ : IsSkew Q) (hup : UpperLabel
   have hcX := isConnected_of_transport_gen hQ hup hconn hX hupX hL
   obtain ⟨π', hπ'⟩ := CKFin.same_graph hQ hup hconn hpsd hX hupX hcX hL
   set Q2 := relabel π'.symm X with hQ2def
-  have hQ2 : IsSkew Q2 := CKFin.isSkew_relabel' hX _
+  have hQ2 : IsSkew Q2 := isSkew_relabel hX _
   have habs : ∀ a b, |Q2 a b| = |Q a b| := CKFin.abs_eq_of_cartan hQ hX hπ'
   have hA0 : IsAcyclic Q := hup.isAcyclic
   have hA2 : IsAcyclic Q2 := by rw [hQ2def, isAcyclic_relabel_iff]; exact hupX.isAcyclic
@@ -71,7 +71,7 @@ theorem theoremA_connected_psd {Q X L : Mat n} (hQ : IsSkew Q) (hup : UpperLabel
   · obtain ⟨hn3, τ, s, hτ⟩ := CKFin.cycle_of_not_forest hQ hconn hpsd hf
     have habs' : ∀ i j, |relabel τ Q2 i j| = |CKFin.cycQ (m + 1) s i j| := by
       intro i j; rw [← hτ]; simp only [relabel_apply]; exact habs _ _
-    have hτ2 := CKFin.eq_cycQ_of_abs hn3 (CKFin.isSkew_relabel' hQ2 τ) habs'
+    have hτ2 := CKFin.eq_cycQ_of_abs hn3 (isSkew_relabel hQ2 τ) habs'
     set s' := fun k => decide (0 < relabel τ Q2 k (finRotate (m + 1) k))
     have hC0 : CKFin.IsCycleQ Q (CKFin.pcount s) :=
       ⟨hn3, τ.symm, s, by rw [← hτ, relabel_symm], rfl⟩
@@ -127,7 +127,7 @@ theorem theoremA_transport : ∀ (n : ℕ) {Q X L : Mat n}, IsSkew Q → UpperLa
     omega
   -- `Q = glue A₁ A₂` after an order-preserving relabelling
   set Qt := relabel π Q with hQtdef
-  have hQt : IsSkew Qt := CKFin.isSkew_relabel' hQ π
+  have hQt : IsSkew Qt := isSkew_relabel hQ π
   have hglue := eq_glue_of_split hQt hsplit
   set A1 : Mat k := fun a b => Qt (Fin.castAdd m a) (Fin.castAdd m b) with hA1def
   set A2 : Mat m := fun a b => Qt (Fin.natAdd k a) (Fin.natAdd k b) with hA2def
@@ -158,7 +158,7 @@ theorem theoremA_transport : ∀ (n : ℕ) {Q X L : Mat n}, IsSkew Q → UpperLa
     simpa [S'] using ha
   have h2 : ∀ a, a ∉ S' → ∀ a', Lt (Fin.castAdd m a') a = 0 := fun a ha =>
     (hdich a).resolve_left (by simpa [S'] using ha)
-  have hdet := CKFin.isUnit_det_of_transport hLt.1
+  have hdet := det_isUnit_of_gram (companion_isUnitri _) (companion_isUnitri _) hLt.1
   have hcard : S'.card = k :=
     card_eq_of_block (mul_nonsing_inv Lt hdet) (nonsing_inv_mul Lt hdet) S' h1 h2
   -- no arrows of `X` between `S'` and its complement
@@ -186,7 +186,7 @@ theorem theoremA_transport : ∀ (n : ℕ) {Q X L : Mat n}, IsSkew Q → UpperLa
   obtain rfl : k = k' := (hk'S'.trans hcard).symm
   obtain rfl : m = m' := by omega
   set Xt := relabel π' X with hXtdef
-  have hXt : IsSkew Xt := CKFin.isSkew_relabel' hX π'
+  have hXt : IsSkew Xt := isSkew_relabel hX π'
   have hglueX := eq_glue_of_split hXt hsplitX
   set X1 : Mat k := fun a b => Xt (Fin.castAdd m a) (Fin.castAdd m b) with hX1def
   set X2 : Mat m := fun a b => Xt (Fin.natAdd k a) (Fin.natAdd k b) with hX2def

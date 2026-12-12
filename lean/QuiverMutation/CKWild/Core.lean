@@ -1,4 +1,5 @@
 import QuiverMutation.CKWild.Refl
+import QuiverMutation.BraidCompanion
 import QuiverMutation.PortsT
 import QuiverMutation.WildSmall
 import QuiverMutation.ProperOrders
@@ -28,9 +29,6 @@ open Matrix
 
 variable {n : ℕ}
 
-lemma ck_bil_simple (S : Mat n) (a b : Fin n) : bil S (simple a) (simple b) = S a b := by
-  simp [bil, simple, mulVec, dotProduct, Pi.single_apply]
-
 /-- Negating a transport map keeps the transport data. -/
 lemma isTransport_neg {B U L : Mat n} (hskew : IsSkew B) (h : IsTransport B U L) :
     IsTransport B U (-L) := by
@@ -38,10 +36,7 @@ lemma isTransport_neg {B U L : Mat n} (hskew : IsSkew B) (h : IsTransport B U L)
   have hS := isCartanLike_cartan hskew
   refine ⟨by rw [gram_neg]; exact hgram, fun a => ?_, fun k => ?_⟩
   · rw [neg_mulVec]; exact (hroots a).neg hS
-  · refine IsWgen.of_gens (gs := fun a => L *ᵥ simple a) (fun b => ?_) (hgen k)
-    have : reflMat (cartan B) (L *ᵥ simple b) = reflMat (cartan B) ((-L) *ᵥ simple b) := by
-      rw [neg_mulVec, reflMat_neg]
-    rw [this]; exact IsWgen.gen b
+  · simpa only [neg_mulVec] using CKFin.isWgen_neg (hgen k)
 
 /-- **Lemma 2** of the blueprint, raw form: the Perron functionals of `R` pulled back along a
 transport map `L` from `B`, with opposite signs of the two factors. -/
@@ -118,7 +113,7 @@ theorem transport_secQ {B R L : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B
   have hcartR : U + Uᵀ = cartan R := (cartan_eq_companion_add hskR hupR).symm
   have hobt : ∀ i j, i ≠ j → bil (U + Uᵀ) (Γ i) (Γ j) ≤ 0 := by
     intro i j hij
-    rw [hΓe, hcartR, ck_bil_simple]
+    rw [hΓe, hcartR, bil_simple_simple_U]
     simp only [cartan, if_neg hij]
     exact neg_nonpos.2 (abs_nonneg _)
   have hterm : ∀ Γ', ¬ DStep (U + Uᵀ) ψ Γ Γ' := by
@@ -152,7 +147,7 @@ theorem transport_secQ {B R L : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B
     intro a b
     simp only [G]
     rw [transpose_colMat_mul_mul_apply, ← hLΓ a, ← hLΓ b, bil_mulVec_mulVec, hgram, hΓe,
-      ck_bil_simple]
+      bil_simple_simple_U]
   have hGR : quiverOfGram G = relabel π' R := by
     rw [quiverOfGram_eq hG1]
     ext a b

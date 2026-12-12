@@ -1,3 +1,4 @@
+import QuiverMutation.CKFin.Transport
 import QuiverMutation.ReflClass
 import QuiverMutation.RelCert
 import QuiverMutation.SecRefl
@@ -11,7 +12,8 @@ import QuiverMutation.WindingOrder
 * **M1** `inLambda_refl_of_upper`: for an upper labelled quiver the identity order lies in `Λ(R)`
   (no oriented cycles, and every arrow points forward, so all winding numbers vanish).
 * **M2** the algebra of `ReflEquiv`: reversal of sink/source paths (`reflPathOK_reverse`),
-  `reflWithin_symm`, `reflEquiv_iff_reflWithin`, `reflEquiv_symm`, `reflEquiv_trans`.
+  `reflWithin_symm`, `reflEquiv_iff_reflWithin` (symmetry and transitivity of `ReflEquiv`:
+  `CKFin.reflEquiv_symm`, `CKFin.reflEquiv_trans`).
 * **M3** `reflTrans_secQ`: every section quiver `secQ B k` is reached from `B` by reflections at
   sinks and sources (each section move reverses the arrows at a sink or a source).
 -/
@@ -24,70 +26,11 @@ variable {n : ℕ}
 
 /-! ### M1: the identity order is in `Λ` -/
 
-lemma lt_of_pos_upper {R : Mat n} (hskew : IsSkew R) (hup : UpperLabelled R) {v w : Fin n}
-    (h : 0 < R v w) : v < w := by
-  rcases lt_trichotomy v w with hvw | rfl | hvw
-  · exact hvw
-  · have := hskew v v; omega
-  · have h1 := hup w v hvw
-    have h2 := hskew v w
-    omega
-
-/-- **Lemma 1** of the blueprint: for upper labelled `R` the identity order lies in `Λ(R)`. -/
+/-- **Lemma 1** of the blueprint: for upper labelled `R` the identity order lies in `Λ(R)` (the case
+`o = 1` of `CKFin.inLambda_of_upper`). -/
 theorem inLambda_refl_of_upper {R : Mat n} (hskew : IsSkew R) (hup : UpperLabelled R) :
-    InLambda R (Equiv.refl (Fin n)) := by
-  intro ℓ w hw
-  have hopos : ∀ v, opos (Equiv.refl (Fin n)) v = v.val := fun v => rfl
-  have hwind : wind R (Equiv.refl (Fin n)) w = 0 := by
-    unfold wind
-    refine Finset.sum_eq_zero fun i _ => ?_
-    simp only [hopos]
-    have h1 : ¬ (0 < R (w i) (w (finRotate ℓ i)) ∧ (w (finRotate ℓ i)).val < (w i).val) := by
-      rintro ⟨h, h'⟩
-      have := lt_of_pos_upper hskew hup h
-      rw [Fin.lt_def] at this
-      omega
-    have h2 : ¬ (R (w i) (w (finRotate ℓ i)) < 0 ∧ (w i).val < (w (finRotate ℓ i)).val) := by
-      rintro ⟨h, h'⟩
-      have h0 : 0 < R (w (finRotate ℓ i)) (w i) := by
-        have := hskew (w i) (w (finRotate ℓ i)); omega
-      have := lt_of_pos_upper hskew hup h0
-      rw [Fin.lt_def] at this
-      omega
-    rw [if_neg h1, if_neg h2, sub_zero]
-  have hne : Nonempty (Fin ℓ) := ⟨⟨0, by have := hw.three; omega⟩⟩
-  have hfwd : ¬ IsFwd R w := by
-    intro hf
-    have hpos : ∀ i, 0 < ((w (finRotate ℓ i)).val : ℤ) - (w i).val := by
-      intro i
-      have := lt_of_pos_upper hskew hup (hf i)
-      rw [Fin.lt_def] at this
-      omega
-    have hsum := sum_rot_sub (fun i => ((w i).val : ℤ))
-    have : 0 < ∑ i, (((w (finRotate ℓ i)).val : ℤ) - (w i).val) :=
-      Finset.sum_pos (fun i _ => hpos i) Finset.univ_nonempty
-    simp only at hsum
-    omega
-  have hbwd : ¬ IsBwd R w := by
-    intro hb
-    have hpos : ∀ i, 0 < ((w i).val : ℤ) - (w (finRotate ℓ i)).val := by
-      intro i
-      have h0 : 0 < R (w (finRotate ℓ i)) (w i) := by
-        have h1 := hb i
-        have := hskew (w i) (w (finRotate ℓ i)); omega
-      have := lt_of_pos_upper hskew hup h0
-      rw [Fin.lt_def] at this
-      omega
-    have hsum := sum_rot_sub (fun i => ((w i).val : ℤ))
-    have : 0 < ∑ i, (((w i).val : ℤ) - (w (finRotate ℓ i)).val) :=
-      Finset.sum_pos (fun i _ => hpos i) Finset.univ_nonempty
-    have e : ∑ i, (((w i).val : ℤ) - (w (finRotate ℓ i)).val) =
-        -∑ i, (((w (finRotate ℓ i)).val : ℤ) - (w i).val) := by
-      rw [← Finset.sum_neg_distrib]; exact Finset.sum_congr rfl fun i _ => by ring
-    simp only at hsum
-    rw [e, hsum] at this
-    exact lt_irrefl _ this
-  rw [hwind, if_neg hfwd, if_neg hbwd]
+    InLambda R (Equiv.refl (Fin n)) :=
+  CKFin.inLambda_of_upper hskew (o := 1) (by rwa [relabel_one])
 
 /-! ### M2: the algebra of reflection equivalence -/
 
@@ -127,24 +70,8 @@ lemma reflEquiv_iff_reflWithin {B B' : Mat n} : ReflEquiv B B' ↔ ∃ L, ReflWi
     refine ⟨π.symm, reach_iff.2 ⟨p, hok, ?_⟩⟩
     rw [relabel_symm]
 
-lemma reflEquiv_symm {B B' : Mat n} (h : ReflEquiv B B') : ReflEquiv B' B := by
-  obtain ⟨L, h⟩ := reflEquiv_iff_reflWithin.1 h
-  exact reflEquiv_iff_reflWithin.2 ⟨L, reflWithin_symm h⟩
-
-lemma reflEquiv_trans {B B' B'' : Mat n} (h1 : ReflEquiv B B') (h2 : ReflEquiv B' B'') :
-    ReflEquiv B B'' := by
-  obtain ⟨L1, h1⟩ := reflEquiv_iff_reflWithin.1 h1
-  obtain ⟨L2, h2⟩ := reflEquiv_iff_reflWithin.1 h2
-  exact reflEquiv_iff_reflWithin.2 ⟨L1 + L2, h1.trans h2⟩
-
 lemma reflWithin_reflEquiv {L : ℕ} {B B' : Mat n} (h : ReflWithin L B B') : ReflEquiv B B' :=
   reflEquiv_iff_reflWithin.2 ⟨L, h⟩
-
-lemma reflEquiv_relabel_right (B : Mat n) (π : Equiv.Perm (Fin n)) : ReflEquiv B (relabel π B) :=
-  reflWithin_reflEquiv (ReflWithin.relabel_self B π)
-
-lemma reflEquiv_of_reflTrans {B B' : Mat n} (h : Relation.ReflTransGen ReflStep B B') :
-    ReflEquiv B B' := ⟨1, by rw [relabel_one]; exact h⟩
 
 /-! ### M3: section quivers are reached by sink/source reflections -/
 

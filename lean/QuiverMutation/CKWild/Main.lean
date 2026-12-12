@@ -28,41 +28,6 @@ open Matrix
 
 variable {n : ℕ}
 
-lemma bil_relabel_comp (τ : Equiv.Perm (Fin n)) (S : Mat n) (x y : Vec n) :
-    bil (relabel τ S) (x ∘ τ) (y ∘ τ) = bil S x y := by
-  simp only [bil, dotProduct, mulVec, relabel_apply, Function.comp_apply]
-  rw [← Equiv.sum_comp τ (fun i => x i * ∑ j, S i j * y j)]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Equiv.sum_comp τ (fun j => S (τ i) j * y j)]
-
-lemma cartan_relabel (τ : Equiv.Perm (Fin n)) (Q : Mat n) :
-    cartan (relabel τ Q) = relabel τ (cartan Q) := by
-  ext i j
-  simp only [cartan, relabel_apply, τ.injective.eq_iff]
-
-/-- Positive semidefiniteness of the Cartan form does not depend on the labelling. -/
-lemma isPSD_cartan_relabel_iff (τ : Equiv.Perm (Fin n)) (Q : Mat n) :
-    IsPSD (cartan (relabel τ Q)) ↔ IsPSD (cartan Q) := by
-  rw [cartan_relabel]
-  constructor
-  · intro h v
-    have := h (v ∘ τ)
-    rwa [bil_relabel_comp] at this
-  · intro h v
-    have := bil_relabel_comp τ (cartan Q) (v ∘ τ.symm) (v ∘ τ.symm)
-    have e : (v ∘ τ.symm) ∘ τ = v := by funext i; simp
-    rw [e] at this
-    rw [this]; exact h _
-
-lemma mutEquiv_relabel_right (Q : Mat n) (τ : Equiv.Perm (Fin n)) : MutEquiv Q (relabel τ Q) :=
-  ⟨[], τ.symm, by rw [relabel_symm]; rfl⟩
-
-lemma isSkew_of_mutEquiv {Q Q' : Mat n} (hskew : IsSkew Q) (h : MutEquiv Q Q') : IsSkew Q' := by
-  obtain ⟨ks, π, hks⟩ := h
-  have h1 : IsSkew (relabel π Q') := by rw [← hks]; exact mutateSeq_isSkew ks hskew
-  have := isSkew_relabel h1 π.symm
-  rwa [relabel_symm] at this
-
 /-- **Caldero–Keller, Theorem 4, connected wild case** (P. Caldero, B. Keller, *From triangulated
 categories to cluster algebras II*, Ann. Sci. ENS 39 (2006), Thm 4; arXiv:math/0510251). Two
 mutation-equivalent acyclic quivers, the first connected with indefinite Cartan form, are related
@@ -75,15 +40,15 @@ theorem calderoKeller_wild {Q Q' : Mat n} (hskew : IsSkew Q) (hQa : IsAcyclic Q)
   set B := relabel τ Q with hBdef
   have hskB : IsSkew B := isSkew_relabel hskew τ
   have hconnB : IsConnected B := isConnected_relabel hconn τ
-  have hnpsdB : ¬ IsPSD (cartan B) := by rw [isPSD_cartan_relabel_iff]; exact hnpsd
+  have hnpsdB : ¬ IsPSD (cartan B) := by rw [CKFin.isPSD_cartan_relabel_iff]; exact hnpsd
   have hwildB : IsWild B := isWild_of_not_psd B hskB hτ hconnB hnpsdB
-  have hQB : MutEquiv Q B := mutEquiv_relabel_right Q τ
+  have hQB : MutEquiv Q B := CKFin.mutEquiv_relabel_self Q τ
   have hBQ' : MutEquiv B Q' := hQB.symm.trans h
-  have hskQ' : IsSkew Q' := isSkew_of_mutEquiv hskew h
+  have hskQ' : IsSkew Q' := CKFin.isSkew_of_mutEquiv hskew h
   obtain ⟨τ', hτ'⟩ := hQ'a
   set Q1 := relabel τ' Q' with hQ1def
   have hskQ1 : IsSkew Q1 := isSkew_relabel hskQ' τ'
-  have hBQ1 : MutEquiv B Q1 := hBQ'.trans (mutEquiv_relabel_right Q' τ')
+  have hBQ1 : MutEquiv B Q1 := hBQ'.trans (CKFin.mutEquiv_relabel_self Q' τ')
   have hconnQ1 : IsConnected Q1 := by
     obtain ⟨ks, π, hks⟩ := hBQ1
     exact isConnected_of_mutateSeq_eq hconnB hks
@@ -108,12 +73,12 @@ theorem calderoKeller_wild {Q Q' : Mat n} (hskew : IsSkew Q) (hQa : IsAcyclic Q)
   obtain ⟨k, σ, hk, hR⟩ := slopeRef_eq_secQ hskB hτ hconnB hwildB hskR hupR hconnR hwildR sdR
     hwin hBR
   -- Steps 8–9: assemble
-  have h1 : ReflEquiv Q B := reflEquiv_relabel_right Q τ
-  have h2 : ReflEquiv B (secQ B k) := reflEquiv_of_reflTrans (reflTrans_secQ hskB hτ hk)
-  have h3 : ReflEquiv (secQ B k) R := by rw [hR]; exact reflEquiv_relabel_right _ σ
-  have h4 : ReflEquiv R Q1 := reflEquiv_symm (reflWithin_reflEquiv hrefl)
-  have h5 : ReflEquiv Q1 Q' := reflEquiv_symm (reflEquiv_relabel_right Q' τ')
-  exact reflEquiv_trans (reflEquiv_trans (reflEquiv_trans (reflEquiv_trans h1 h2) h3) h4) h5
+  have h1 : ReflEquiv Q B := CKFin.reflEquiv_relabel_self Q τ
+  have h2 : ReflEquiv B (secQ B k) := CKFin.reflEquiv_of_reflTransGen (reflTrans_secQ hskB hτ hk)
+  have h3 : ReflEquiv (secQ B k) R := by rw [hR]; exact CKFin.reflEquiv_relabel_self _ σ
+  have h4 : ReflEquiv R Q1 := CKFin.reflEquiv_symm (reflWithin_reflEquiv hrefl)
+  have h5 : ReflEquiv Q1 Q' := CKFin.reflEquiv_symm (CKFin.reflEquiv_relabel_self Q' τ')
+  exact CKFin.reflEquiv_trans (CKFin.reflEquiv_trans (CKFin.reflEquiv_trans (CKFin.reflEquiv_trans h1 h2) h3) h4) h5
 
 end CKWild
 

@@ -1,5 +1,6 @@
 import QuiverMutation.CKFin.Cyc
 import QuiverMutation.UnitBase
+import QuiverMutation.BraidCompanion
 
 /-!
 # Connected positive semidefinite quivers: forests or one cycle (CKFin)
@@ -18,9 +19,6 @@ namespace CKFin
 open Matrix
 
 variable {n : ℕ}
-
-lemma bilss (S : Mat n) (a b : Fin n) : bil S (simple a) (simple b) = S a b := by
-  simp [bil, simple, mulVec, dotProduct, Pi.single_apply]
 
 /-- Splitting a sum over `l ≠ k` at the two neighbours of `k` on a cycle of length `≥ 3`. -/
 lemma sum_erase_split {m : ℕ} (hm : 3 ≤ m) (F : Fin m → ℤ) (k : Fin m) :
@@ -96,7 +94,7 @@ theorem cycle_of_not_forest {Q : Mat n} (hQ : IsSkew Q) (hconn : IsConnected Q)
       simp only [hu, bil, mulVec_sum, dotProduct_sum, sum_dotProduct]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-      have := bilss (cartan Q) (g k) (g l)
+      have := bil_simple_simple_U (cartan Q) (g k) (g l)
       simpa [bil] using this
     rw [e0]
     have e2 : ∀ k : Fin m, ∑ l, cartan Q (g k) (g l) = 2 - ∑ l ∈ Finset.univ.erase k, |Q (g k) (g l)| := by

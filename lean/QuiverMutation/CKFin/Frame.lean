@@ -2,6 +2,7 @@ import QuiverMutation.CKFin.Transport
 import QuiverMutation.CKFin.Finite
 import QuiverMutation.Axioms.Dyer
 import QuiverMutation.UnitBase
+import QuiverMutation.BraidCompanion
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 
 /-!
@@ -87,24 +88,6 @@ lemma ev_phiOf_simple_image {M L : Mat n} (hML : M * L = 1) (a : Fin n) :
   rw [Finset.sum_eq_single a (fun b _ hb => by simp [simple, Pi.single_apply, hb]) (by simp)]
   simp [simple]
 
-/-! ### Basic facts on transport data -/
-
-lemma gram_cartan_of_transport {Q0 Q1 L : Mat n} (h0s : IsSkew Q0) (h0u : UpperLabelled Q0)
-    (h1s : IsSkew Q1) (h1u : UpperLabelled Q1) (hL : Lᵀ * companion Q0 * L = companion Q1) :
-    Lᵀ * cartan Q0 * L = cartan Q1 := by
-  rw [cartan_eq_companion_add h0s h0u, cartan_eq_companion_add h1s h1u, ← hL]
-  simp only [Matrix.mul_add, Matrix.add_mul, transpose_mul, transpose_transpose, Matrix.mul_assoc]
-
-lemma isUnit_det_of_transport {Q0 Q1 L : Mat n} (hL : Lᵀ * companion Q0 * L = companion Q1) :
-    IsUnit L.det := by
-  have h1 := congrArg det hL
-  rw [det_mul, det_mul, det_transpose, det_eq_one_of_unitri (companion_isUnitri Q0),
-    det_eq_one_of_unitri (companion_isUnitri Q1), mul_one] at h1
-  exact IsUnit.of_mul_eq_one _ h1
-
-lemma bil_simple_simple'' (S : Mat n) (a b : Fin n) : bil S (simple a) (simple b) = S a b := by
-  simp [bil, simple, mulVec, dotProduct, Pi.single_apply]
-
 /-! ### The Dyer step, given a finite inversion set -/
 
 /-- If the functional of `L` has a finite inversion set, the columns of `L` are a simple system
@@ -126,7 +109,7 @@ theorem graph_eq_of_finite {Q0 Q1 L : Mat n} (h0s : IsSkew Q0)
   set Γ : Fin n → Vec n := fun a => L *ᵥ simple a
   have hbil : ∀ a b, bil (cartan Q0) (Γ a) (Γ b) = cartan Q1 a b := by
     intro a b
-    simp only [Γ]; rw [bil_mulVec_mulVec, hgram, bil_simple_simple'']
+    simp only [Γ]; rw [bil_mulVec_mulVec, hgram, bil_simple_simple_U]
   have hpos : ∀ a, Γ a ∈ WPos Q0 w := by
     intro a
     rw [← hP]
@@ -145,7 +128,7 @@ theorem graph_eq_of_finite {Q0 Q1 L : Mat n} (h0s : IsSkew Q0)
     ext i a; simp [Γ, colMat, mulVec, dotProduct, simple, Pi.single_apply]
   obtain ⟨π, hπ⟩ := dyer_simple_system h0s hw Γ hroot hpos hobt hgen (by rw [hcol]; exact hdet)
   refine ⟨π, fun a b => ?_⟩
-  rw [← hbil, hπ a, hπ b, hw.bil_mulVec hS, bil_simple_simple'']
+  rw [← hbil, hπ a, hπ b, hw.bil_mulVec hS, bil_simple_simple_U]
 
 /-! ### Finite inversion sets -/
 
@@ -237,14 +220,6 @@ lemma bil_abs_le {Q : Mat n} (hQ : IsSkew Q) (x : Vec n) :
   · have h1 : x i * x j ≤ |x i| * |x j| := by rw [← abs_mul]; exact le_abs_self _
     nlinarith [mul_le_mul_of_nonneg_left h1 (abs_nonneg (Q i j))]
 
-lemma isWgen_neg {S : Mat n} {Γ : Fin n → Vec n} {M : Mat n} (h : IsWgen S Γ M) :
-    IsWgen S (fun a => -Γ a) M := by
-  induction h with
-  | one => exact .one
-  | @mul i M _ ih =>
-    have : reflMat S (Γ i) = reflMat S (-Γ i) := (reflMat_neg (Γ i)).symm
-    rw [this]; exact .mul i ih
-
 /-- **The underlying weighted graphs agree.** For transport data between connected upper labelled
 `Q₀` (positive semidefinite) and `Q₁`, `cartan Q₁ = π · cartan Q₀`. -/
 theorem same_graph {Q0 Q1 L : Mat n} (h0s : IsSkew Q0) (h0u : UpperLabelled Q0)
@@ -254,7 +229,7 @@ theorem same_graph {Q0 Q1 L : Mat n} (h0s : IsSkew Q0) (h0u : UpperLabelled Q0)
   classical
   obtain ⟨hgram0, hroot, hgen⟩ := hL
   have hgram := gram_cartan_of_transport h0s h0u h1s h1u hgram0
-  have hdet := isUnit_det_of_transport hgram0
+  have hdet := det_isUnit_of_gram (companion_isUnitri Q0) (companion_isUnitri Q1) hgram0
   have hS0 := isCartanLike_cartan h0s
   by_cases hPD : ∀ x : Vec n, x ≠ 0 → 0 < bil (cartan Q0) x x
   · exact graph_eq_of_finite h0s hgram hdet hroot hgen (invSet_finite_pd h0s hPD _)

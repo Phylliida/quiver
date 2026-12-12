@@ -241,12 +241,12 @@ theorem exists_slopeRef {Q : Mat n} (hskew : IsSkew Q) (ha : IsAcyclic Q) (hconn
   set Q0 := relabel τ Q
   have hsk0 : IsSkew Q0 := isSkew_relabel hskew τ
   have hconn0 : IsConnected Q0 := isConnected_relabel hconn τ
-  have hnpsd0 : ¬ IsPSD (cartan Q0) := by rw [CKWild.isPSD_cartan_relabel_iff]; exact hnpsd
+  have hnpsd0 : ¬ IsPSD (cartan Q0) := by rw [CKFin.isPSD_cartan_relabel_iff]; exact hnpsd
   have hwild0 : IsWild Q0 := isWild_of_not_psd Q0 hsk0 hτ hconn0 hnpsd0
   obtain ⟨sd0⟩ := spectralData_nonempty hsk0 hτ hconn0 hwild0
   obtain ⟨R, sdR, hskR, hupR, hconnR, hwildR, hwin, hrefl⟩ := slopeRef_within hsk0 hτ hconn0 hwild0 sd0
   exact ⟨R, ⟨hskR, hupR, hconnR, hwildR, sdR, hwin⟩,
-    (CKWild.mutEquiv_relabel_right Q τ).trans hrefl.mutEquiv⟩
+    (CKFin.mutEquiv_relabel_self Q τ).trans hrefl.mutEquiv⟩
 
 end CK
 

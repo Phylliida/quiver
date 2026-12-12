@@ -31,7 +31,7 @@ theorem mutEquiv_forest_iff {Q Q' : Mat n} (hQ : IsSkew Q) (ha : IsAcyclic Q)
   · intro h
     exact Inv.reflEquiv_abs hQ (calderoKeller n hQ ha ha' h)
   · rintro ⟨π, hπ⟩
-    have h := CKFin.bgp hQ ha hf (CKFin.isSkew_relabel' hQ' π) (fun i j => by
+    have h := CKFin.bgp hQ ha hf (isSkew_relabel hQ' π) (fun i j => by
       rw [relabel_apply]; exact hπ i j)
     exact CKFin.mutEquiv_of_reflEquiv
       ((CKFin.reflEquiv_relabel_right Q Q' π).1 (CKFin.reflEquiv_of_reflTransGen h))
@@ -44,7 +44,7 @@ theorem mutEquiv_cycle_iff {Q Q' : Mat n} {p p' : ℕ} (hQ : CKFin.IsCycleQ Q p)
     MutEquiv Q Q' ↔ (p' = p ∨ p' = n - p) := by
   have hsk : IsSkew Q := by
     obtain ⟨hn, σ, s, rfl, -⟩ := hQ
-    exact CKFin.isSkew_relabel' (CKFin.cycQ_isSkew hn s) σ
+    exact isSkew_relabel (CKFin.cycQ_isSkew hn s) σ
   rw [mutEquiv_iff_reflEquiv hsk ha ha']
   exact CKFin.atilde_reflEquiv_iff hQ hQ' ha ha'
 

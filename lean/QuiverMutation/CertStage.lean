@@ -22,7 +22,10 @@ Main results (all with only the standard axioms):
   `|P⁻¹ c^m e_k| ≤ ρ^{|m|} · BnC n βin` for all `m ∈ ℤ`; and, under the `λ₊` test `StOk U (g sgn λ₊)`, a
   passing `Certificate.check (Uᵀ - U)` for `cert U P hU g' m τ` at every `m ∈ ℕ` with `cCⁿ ρ² < ρ^{2m}`
   (mirror: the `λ₋` test at `-m`). Also: `mStar n βin` satisfies the threshold, and some `m₀ ≤ mStar`
-  satisfies it with `ρ^{m₀} BnC ≤ Rc n βin`.
+  satisfies it with `ρ^{m₀} BnC ≤ Rc n βin`. It is the instance of `cert_stage_gen` (the same statement with
+  `CertFactsT` for an arbitrary threshold predicate on `m` implying the two sign comparisons
+  `|λ₋| < ρ^{2m}|λ₊|`, `ρ²|λ₊| < ρ^{2m}|λ₋|`) at the threshold `cCⁿ ρ² < ρ^{2m}`
+  (`SpecBounds/CertStageE.lean` uses the endpoint threshold).
 * `cert_stage_plus`, `cert_stage_minus`: the headline forms at `±mStar`, and at `±m₀` with all certificate
   entries `≤ Rc n βin` (`matBox`).
 * `size_mStar : Nat.size (mStar n β) ≤ 11 (n+1)³ (size β + 1)`,
@@ -738,9 +741,32 @@ theorem check_of_signs {U : Mat n} (hU : IsUnitri U) {γ : Fin n → Vec n} {π 
   rw [hτ] at hv
   exact Certificate.check_complete hv
 
-/-- **What `cert_stage` proves about the output `Γ` of the run**, at the order `U` with `ρ`, the
-constant `C = cC n βin`, the entry factor `Rb = BnC n βin` and the adjugate rows `λ₊ = lamP`,
+/-- **What `cert_stage_gen` proves about the output `Γ` of the run**, at the order `U` with `ρ`, the entry
+factor `Rb = BnC n βin`, a threshold predicate `Thr` on exponents and the adjugate rows `λ₊ = lamP`,
 `λ₋ = lamM`: for some order `π'` of `Γ`, with `P = colMat (Γ ∘ π')`,
+* `Pᵀ U P` is upper unitriangular with nonpositive off-diagonal entries;
+* for every `m ∈ ℤ`, the `P`-coordinates of `c^m e_k` are at most `ρ^{|m|} · Rb`;
+* if `StOk U (g · sgn λ₊)` for a sign `g` (the `λ₊` test), then at every `m ∈ ℕ` with `Thr m`,
+  `cert U P hU g' m τ` passes `Certificate.check (Uᵀ - U)` for a sign `g'` and an order `τ`;
+* likewise for the `λ₋` test at the exponent `-m`. -/
+def CertFactsT (U : Mat n) (hU : IsUnitri U) (ρ Rb : ℝ) (Thr : ℕ → Prop) (lamP lamM : Fin n → ℝ)
+    (Γ : Fin n → Vec n) : Prop :=
+  ∃ π' : Equiv.Perm (Fin n),
+    IsUnitri ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π')) ∧
+    (∀ a b, a < b → ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π')) a b ≤ 0) ∧
+    (∀ (m : ℤ) (k i : Fin n),
+      |((((colMat (Γ ∘ π'))⁻¹ *ᵥ (coxPow hU m *ᵥ simple k)) i : ℤ) : ℝ)| ≤ ρ ^ m.natAbs * Rb) ∧
+    ((∃ g : ℤ, (g = 1 ∨ g = -1) ∧ StOk U (fun k => g * sgnZ (lamP k))) →
+      ∀ m : ℕ, Thr m →
+        ∃ (g' : ℤ) (τ : Equiv.Perm (Fin n)), (g' = 1 ∨ g' = -1) ∧
+          (cert U (colMat (Γ ∘ π')) hU g' m τ).check (Uᵀ - U) = true) ∧
+    ((∃ g : ℤ, (g = 1 ∨ g = -1) ∧ StOk U (fun k => g * sgnZ (lamM k))) →
+      ∀ m : ℕ, Thr m →
+        ∃ (g' : ℤ) (τ : Equiv.Perm (Fin n)), (g' = 1 ∨ g' = -1) ∧
+          (cert U (colMat (Γ ∘ π')) hU g' (-(m : ℤ)) τ).check (Uᵀ - U) = true)
+
+/-- **What `cert_stage` proves about the output `Γ` of the run**: `CertFactsT` with the constant
+`C = cC n βin` and the threshold `Cⁿ ρ² < ρ^{2m}`, i.e. for some order `π'` of `Γ`, with `P = colMat (Γ ∘ π')`,
 * `Pᵀ U P` is upper unitriangular with nonpositive off-diagonal entries;
 * for every `m ∈ ℤ`, the `P`-coordinates of `c^m e_k` are at most `ρ^{|m|} · Rb`;
 * if `StOk U (g · sgn λ₊)` for a sign `g` (the `λ₊` test), then at every `m ∈ ℕ` with `Cⁿ ρ² < ρ^{2m}`,
@@ -748,34 +774,69 @@ constant `C = cC n βin`, the entry factor `Rb = BnC n βin` and the adjugate ro
 * likewise for the `λ₋` test at the exponent `-m`. -/
 def CertFacts (U : Mat n) (hU : IsUnitri U) (ρ C Rb : ℝ) (lamP lamM : Fin n → ℝ) (Γ : Fin n → Vec n) :
     Prop :=
-  ∃ π' : Equiv.Perm (Fin n),
-    IsUnitri ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π')) ∧
-    (∀ a b, a < b → ((colMat (Γ ∘ π'))ᵀ * U * colMat (Γ ∘ π')) a b ≤ 0) ∧
-    (∀ (m : ℤ) (k i : Fin n),
-      |((((colMat (Γ ∘ π'))⁻¹ *ᵥ (coxPow hU m *ᵥ simple k)) i : ℤ) : ℝ)| ≤ ρ ^ m.natAbs * Rb) ∧
-    ((∃ g : ℤ, (g = 1 ∨ g = -1) ∧ StOk U (fun k => g * sgnZ (lamP k))) →
-      ∀ m : ℕ, C ^ n * ρ ^ 2 < ρ ^ (2 * m) →
-        ∃ (g' : ℤ) (τ : Equiv.Perm (Fin n)), (g' = 1 ∨ g' = -1) ∧
-          (cert U (colMat (Γ ∘ π')) hU g' m τ).check (Uᵀ - U) = true) ∧
-    ((∃ g : ℤ, (g = 1 ∨ g = -1) ∧ StOk U (fun k => g * sgnZ (lamM k))) →
-      ∀ m : ℕ, C ^ n * ρ ^ 2 < ρ ^ (2 * m) →
-        ∃ (g' : ℤ) (τ : Equiv.Perm (Fin n)), (g' = 1 ∨ g' = -1) ∧
-          (cert U (colMat (Γ ∘ π')) hU g' (-(m : ℤ)) τ).check (Uᵀ - U) = true)
+  CertFactsT U hU ρ Rb (fun m => C ^ n * ρ ^ 2 < ρ ^ (2 * m)) lamP lamM Γ
+
+/-- `1 ≤ cC n β`. -/
+lemma one_le_cC (n β : ℕ) : 1 ≤ cC n β := by
+  unfold cC
+  have h1 : (1 : ℝ) ≤ n.factorial := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero n)
+  have h2 : (1 : ℝ) ≤ cBound n β ^ n := one_le_pow₀ (one_le_cBound n β)
+  nlinarith
+
+/-- **The two sign comparisons from `C^{1-n} ≤ |λ±(e_k)| ≤ C`** at an exponent with `Cⁿ ρ² < ρ^{2m}`:
+`|λ₋| < ρ^{2m} |λ₊|` and `ρ² |λ₊| < ρ^{2m} |λ₋|`. -/
+lemma sep_of_bounds {ρ C a b : ℝ} {m : ℕ} (hn : 0 < n) (hρ1 : 1 < ρ) (hC1 : 1 ≤ C)
+    (ha : 1 ≤ |a| * C ^ (n - 1) ∧ |a| ≤ C) (hb : 1 ≤ |b| * C ^ (n - 1) ∧ |b| ≤ C)
+    (hthr : C ^ n * ρ ^ 2 < ρ ^ (2 * m)) :
+    |b| < ρ ^ (2 * m) * |a| ∧ ρ ^ 2 * |a| < ρ ^ (2 * m) * |b| := by
+  have hC0 : 0 < C := by linarith
+  have hCn : C ^ n = C * C ^ (n - 1) := by rw [← pow_succ']; congr 1; omega
+  have hpos : ∀ x : ℝ, 1 ≤ |x| * C ^ (n - 1) → 0 < |x| := fun x hx => by
+    by_contra h; push Not at h
+    rw [le_antisymm h (abs_nonneg _), zero_mul] at hx; linarith
+  have hρ2 : 1 ≤ ρ ^ 2 := one_le_pow₀ hρ1.le
+  constructor
+  · calc |b| ≤ C := hb.2
+      _ ≤ C * (|a| * C ^ (n - 1)) := le_mul_of_one_le_right hC0.le ha.1
+      _ = C ^ n * |a| := by rw [hCn]; ring
+      _ ≤ C ^ n * ρ ^ 2 * |a| := by
+          have h := mul_le_mul_of_nonneg_left hρ2 (by positivity : (0 : ℝ) ≤ C ^ n * |a|)
+          linarith
+      _ < ρ ^ (2 * m) * |a| := mul_lt_mul_of_pos_right hthr (hpos a ha.1)
+  · calc ρ ^ 2 * |a| ≤ ρ ^ 2 * C := mul_le_mul_of_nonneg_left ha.2 (by positivity)
+      _ ≤ ρ ^ 2 * (C ^ n * |b|) := by
+          gcongr
+          calc C ≤ C * (|b| * C ^ (n - 1)) := le_mul_of_one_le_right hC0.le hb.1
+            _ = C ^ n * |b| := by rw [hCn]; ring
+      _ = (C ^ n * ρ ^ 2) * |b| := by ring
+      _ < ρ ^ (2 * m) * |b| := mul_lt_mul_of_pos_right hthr (hpos b hb.1)
 
 /-! ### The certificate stage -/
 
-/-- **The certificate stage at a seed order.** In the setting of `seed_run`:
+/-- **The certificate stage at a seed order, for any threshold.** In the setting of `seed_run`, for a
+threshold predicate `Thr` on exponents which implies the two sign comparisons `|λ₋(e_k)| < ρ^{2m} |λ₊(e_k)|`
+and `ρ² |λ₊(e_k)| < ρ^{2m} |λ₋(e_k)|` for all adjugate rows `λ₊ = adj(ρI - Φ_in)_{r₊ ·}`,
+`λ₋ = adj(ρ⁻¹I - Φ_in)_{r₋ ·}` that are nonzero:
 * (exponent) the explicit `mStar n βin` passes the threshold `cCⁿ ρ² < ρ^{2 mStar}`, and some `m₀ ≤ mStar`
   passes it with `ρ^{m₀} · BnC n βin ≤ Rc n βin`;
 * (run) the conclusion of `seed_run`, now with `w₀` the chamber frame of the functional;
-* (certificate) `CertFacts` for the returned `Γ''`, the order `U`, `C = cC n βin`, `Rb = BnC n βin` and the
-  adjugate rows `λ₊ = adj(ρI - Φ_in)_{r₊ ·}`, `λ₋ = adj(ρ⁻¹I - Φ_in)_{r₋ ·}` of the algorithm. -/
-theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+* (certificate) `CertFactsT` for the returned `Γ''`, the order `U`, `Rb = BnC n βin`, `Thr` and the adjugate
+  rows `λ₊`, `λ₋` of the algorithm. -/
+theorem cert_stage_gen {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
     (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n} (hgram : Lᵀ * companion B * L = U)
     (hU : IsUnitri U) (hcox : coxeter B * L = L * reflProd (U + Uᵀ) simple)
     (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
     (hgenL : ∀ k, IsWgen (cartan B) (fun a => L *ᵥ simple a) (reflMat (cartan B) (simple k)))
-    {t : ℝ} (ht : 0 < t) (htq : t ^ (2 * n + 1) = sd.ρ) {βin : ℕ} (hβin : ∀ i k, |U i k| ≤ βin) :
+    {t : ℝ} (ht : 0 < t) (htq : t ^ (2 * n + 1) = sd.ρ) {βin : ℕ} (hβin : ∀ i k, |U i k| ≤ βin)
+    (Thr : ℕ → Prop)
+    (hThr : ∀ rp rm : Fin n,
+      (∃ a, adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp a ≠ 0) →
+      (∃ a, adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm a ≠ 0) →
+      ∀ m, Thr m → ∀ k,
+        |adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm k| <
+          sd.ρ ^ (2 * m) * |adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp k| ∧
+        sd.ρ ^ 2 * |adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp k| <
+          sd.ρ ^ (2 * m) * |adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm k|) :
     cC n βin ^ n * sd.ρ ^ 2 < sd.ρ ^ (2 * mStar n βin) ∧
     (∃ m0 ≤ mStar n βin, cC n βin ^ n * sd.ρ ^ 2 < sd.ρ ^ (2 * m0) ∧
       sd.ρ ^ m0 * (Caps.BnC n βin : ℝ) ≤ Rc n βin) ∧
@@ -794,7 +855,7 @@ theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
               budget Finset.univ (fun a => normPos ((σ : ℝ) •
                 Exact.psiF (LinAlg.adjC n (reflProd (U + Uᵀ) simple)).val rp rm ε (2 * n + 1) j t)
                   (simple a))).val.map Subtype.val = some (Γ'', budget - c)) ∧
-          CertFacts U hU sd.ρ (cC n βin) (Caps.BnC n βin)
+          CertFactsT U hU sd.ρ (Caps.BnC n βin) Thr
             (fun k => adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp k)
             (fun k => adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm k) Γ'' := by
   have hn : 0 < n := pos_of_spectralData sd
@@ -804,12 +865,7 @@ theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
   obtain ⟨⟨rp, hp0⟩, ⟨rm, hm0⟩⟩ := exists_nonzero_rows hskew hup hconn hwild sd hgram hU hcox
   obtain ⟨hdet1, hdet2, hΛ, hρm1, hbdP, hbdM⟩ :=
     rows_facts hskew hup hconn hwild sd hgram hU hcox hroots hβin hp0 hm0
-  have hC1 : 1 ≤ cC n βin := by
-    unfold cC
-    have h1 : (1 : ℝ) ≤ n.factorial := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero n)
-    have h2 : (1 : ℝ) ≤ cBound n βin ^ n := one_le_pow₀ (one_le_cBound n βin)
-    nlinarith
-  have hC0 : 0 < cC n βin := by linarith
+  have hC1 : 1 ≤ cC n βin := one_le_cC n βin
   -- the exponent
   have hthr : cC n βin ^ n * sd.ρ ^ 2 < sd.ρ ^ (2 * mStar n βin) := by
     have hΛ0 : (0 : ℝ) ≤ Caps.LamN n βin := Nat.cast_nonneg _
@@ -873,6 +929,9 @@ theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
     by_contra h; push Not at h
     have h0 : |lamM k| = 0 := le_antisymm h (abs_nonneg _)
     have := (hbdM' k).1; rw [h0, zero_mul] at this; linarith
+  have hsepT : ∀ m, Thr m → ∀ k, |lamM k| < sd.ρ ^ (2 * m) * |lamP k| ∧
+      sd.ρ ^ 2 * |lamP k| < sd.ρ ^ (2 * m) * |lamM k| := fun m hm k => by
+    rw [← hlamPk, ← hlamMk]; exact hThr rp rm hp0 hm0 m hm k
   have hσabs : |(σ : ℝ)| = 1 := by rcases hσ with h | h <;> simp [h]
   have hσεpm : σ * ε = 1 ∨ σ * ε = -1 := by
     rcases hσ with rfl | rfl <;> rcases hε with rfl | rfl <;> simp
@@ -1009,20 +1068,8 @@ theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
     have hbig : ∀ k, |lm k| < s ^ 2 * sd.ρ ^ (2 * (m : ℤ)) * |lp k| := by
       intro k
       rw [show (2 * (m : ℤ)) = ((2 * m : ℕ) : ℤ) by push_cast; ring, zpow_natCast, habs1, habs2]
-      obtain ⟨hl1, -⟩ := hbdP' k
-      obtain ⟨-, hu2⟩ := hbdM' k
-      have hCn : cC n βin ^ n = cC n βin * cC n βin ^ (n - 1) := by
-        rw [← pow_succ']; congr 1; omega
-      have hρ2 : 1 ≤ sd.ρ ^ 2 := one_le_pow₀ hρ1.le
       have hθ1 : 1 ≤ s ^ 2 := one_le_pow₀ hs1
-      have hp := hlamPpos k
-      calc |lamM k| ≤ cC n βin := hu2
-        _ ≤ cC n βin * (|lamP k| * cC n βin ^ (n - 1)) := le_mul_of_one_le_right hC0.le hl1
-        _ = cC n βin ^ n * |lamP k| := by rw [hCn]; ring
-        _ ≤ cC n βin ^ n * sd.ρ ^ 2 * |lamP k| := by
-            have h := mul_le_mul_of_nonneg_left hρ2 (by positivity : (0 : ℝ) ≤ cC n βin ^ n * |lamP k|)
-            linarith
-        _ < sd.ρ ^ (2 * m) * |lamP k| := mul_lt_mul_of_pos_right hthrm hp
+      calc |lamM k| < sd.ρ ^ (2 * m) * |lamP k| := (hsepT m hthrm k).1
         _ ≤ s ^ 2 * sd.ρ ^ (2 * m) * |lamP k| := by
             have : 0 ≤ sd.ρ ^ (2 * m) * |lamP k| := by positivity
             rw [mul_assoc]; exact le_mul_of_one_le_left this hθ1
@@ -1053,22 +1100,11 @@ theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
       have hz : sd.ρ ^ (2 * (-(m : ℤ))) = (sd.ρ ^ (2 * m))⁻¹ := by
         rw [show 2 * (-(m : ℤ)) = -((2 * m : ℕ) : ℤ) by push_cast; ring, _root_.zpow_neg, zpow_natCast]
       rw [hz, habs1, habs2]
-      obtain ⟨-, hu1⟩ := hbdP' k
-      obtain ⟨hl2, -⟩ := hbdM' k
       have hpow : 0 < sd.ρ ^ (2 * m) := by positivity
-      have hCn : cC n βin ^ n = cC n βin * cC n βin ^ (n - 1) := by
-        rw [← pow_succ']; congr 1; omega
       have hθρ : s ^ 2 ≤ sd.ρ ^ 2 := pow_le_pow_left₀ hs0.le hsρ 2
-      have hq := hlamMpos k
       have key : s ^ 2 * |lamP k| < sd.ρ ^ (2 * m) * |lamM k| := by
-        calc s ^ 2 * |lamP k| ≤ sd.ρ ^ 2 * cC n βin := by gcongr
-          _ ≤ sd.ρ ^ 2 * (cC n βin ^ n * |lamM k|) := by
-              gcongr
-              calc cC n βin ≤ cC n βin * (|lamM k| * cC n βin ^ (n - 1)) :=
-                    le_mul_of_one_le_right hC0.le hl2
-                _ = cC n βin ^ n * |lamM k| := by rw [hCn]; ring
-          _ = (cC n βin ^ n * sd.ρ ^ 2) * |lamM k| := by ring
-          _ < sd.ρ ^ (2 * m) * |lamM k| := mul_lt_mul_of_pos_right hthrm hq
+        calc s ^ 2 * |lamP k| ≤ sd.ρ ^ 2 * |lamP k| := by gcongr
+          _ < sd.ρ ^ (2 * m) * |lamM k| := (hsepT m hthrm k).2
       calc s ^ 2 * (sd.ρ ^ (2 * m))⁻¹ * |lamP k| = (s ^ 2 * |lamP k|) / sd.ρ ^ (2 * m) := by
             field_simp
         _ < |lamM k| := by rw [div_lt_iff₀ hpow]; linarith
@@ -1091,6 +1127,45 @@ theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn
     obtain ⟨τ, hτ⟩ := check_of_signs hU hG1 hG2 hRR (-(m : ℤ)) (g * (σ * ε)) hgσ
       (fun k => (hgs (-(m : ℤ)) k).2.2.2.1) (fun k => (hgs (-(m : ℤ)) k).2.2.1) hst'
     exact ⟨g * (σ * ε), τ, hgσ, hτ⟩
+
+/-- **The certificate stage at a seed order.** In the setting of `seed_run`:
+* (exponent) the explicit `mStar n βin` passes the threshold `cCⁿ ρ² < ρ^{2 mStar}`, and some `m₀ ≤ mStar`
+  passes it with `ρ^{m₀} · BnC n βin ≤ Rc n βin`;
+* (run) the conclusion of `seed_run`, now with `w₀` the chamber frame of the functional;
+* (certificate) `CertFacts` for the returned `Γ''`, the order `U`, `C = cC n βin`, `Rb = BnC n βin` and the
+  adjugate rows `λ₊ = adj(ρI - Φ_in)_{r₊ ·}`, `λ₋ = adj(ρ⁻¹I - Φ_in)_{r₋ ·}` of the algorithm.
+(`cert_stage_gen` at the threshold `cCⁿ ρ² < ρ^{2m}`, via `cC^{1-n} ≤ |λ±(e_k)| ≤ cC`.) -/
+theorem cert_stage {B : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B) (hconn : IsConnected B)
+    (hwild : IsWild B) (sd : SpectralData B) (i0 : Fin n) {L U : Mat n} (hgram : Lᵀ * companion B * L = U)
+    (hU : IsUnitri U) (hcox : coxeter B * L = L * reflProd (U + Uᵀ) simple)
+    (hroots : ∀ a, IsRealRoot (cartan B) (L *ᵥ simple a))
+    (hgenL : ∀ k, IsWgen (cartan B) (fun a => L *ᵥ simple a) (reflMat (cartan B) (simple k)))
+    {t : ℝ} (ht : 0 < t) (htq : t ^ (2 * n + 1) = sd.ρ) {βin : ℕ} (hβin : ∀ i k, |U i k| ≤ βin) :
+    cC n βin ^ n * sd.ρ ^ 2 < sd.ρ ^ (2 * mStar n βin) ∧
+    (∃ m0 ≤ mStar n βin, cC n βin ^ n * sd.ρ ^ 2 < sd.ρ ^ (2 * m0) ∧
+      sd.ρ ^ m0 * (Caps.BnC n βin : ℝ) ≤ Rc n βin) ∧
+    ∃ (rp rm : Fin n) (σ ε : ℤ) (j : ℕ), (σ = 1 ∨ σ = -1) ∧ (ε = 1 ∨ ε = -1) ∧ j ≤ 2 * n ∧
+      ∀ (O' : Accel.Oracle ((σ : ℝ) •
+          Exact.psiF (LinAlg.adjC n (reflProd (U + Uᵀ) simple)).val rp rm ε (2 * n + 1) j t))
+        {X E Ub : ℕ}, Caps.BnC n βin ≤ 2 ^ X →
+        Caps.BnC n βin * (n.factorial * (max 1 (Caps.BnC n βin)) ^ n) ≤ E →
+        (∀ r < n, Accel.ubd r (Caps.BnC n βin) ≤ Ub) →
+        ∃ (w0 : Mat n) (Γ'' : Fin n → Vec n) (c : ℕ),
+          (∃ π : Equiv.Perm (Fin n), ∀ i, L *ᵥ Γ'' i = w0 *ᵥ simple (π i)) ∧
+          (c : ℝ) ≤ n * Real.logb 2 (Caps.BnC n βin) +
+            n * (Accel.ubd n (Caps.BnC n βin) + 1) * (n * Real.logb 2 (Caps.BnC n βin) + 1) ∧
+          (∀ budget, c ≤ budget →
+            (Accel.accelC O' (U + Uᵀ) (fun S y => Affine.affMacroF (U + Uᵀ) O' S y X) (Accel.capOK E) E Ub
+              budget Finset.univ (fun a => normPos ((σ : ℝ) •
+                Exact.psiF (LinAlg.adjC n (reflProd (U + Uᵀ) simple)).val rp rm ε (2 * n + 1) j t)
+                  (simple a))).val.map Subtype.val = some (Γ'', budget - c)) ∧
+          CertFacts U hU sd.ρ (cC n βin) (Caps.BnC n βin)
+            (fun k => adjugate (scalar (Fin n) sd.ρ - toReal (reflProd (U + Uᵀ) simple)) rp k)
+            (fun k => adjugate (scalar (Fin n) sd.ρ⁻¹ - toReal (reflProd (U + Uᵀ) simple)) rm k) Γ'' :=
+  cert_stage_gen hskew hup hconn hwild sd i0 hgram hU hcox hroots hgenL ht htq hβin
+    (fun m => cC n βin ^ n * sd.ρ ^ 2 < sd.ρ ^ (2 * m)) fun _ _ hp0 hm0 _ hm k =>
+      have h := rows_facts hskew hup hconn hwild sd hgram hU hcox hroots hβin hp0 hm0
+      sep_of_bounds (pos_of_spectralData sd) sd.one_lt (one_le_cC n βin) (h.2.2.2.2.1 k) (h.2.2.2.2.2 k) hm
 
 /-! ### Headline forms -/
 

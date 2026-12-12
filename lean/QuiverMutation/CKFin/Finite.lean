@@ -1,4 +1,5 @@
 import QuiverMutation.UnitPSD
+import QuiverMutation.BraidCompanion
 
 /-!
 # Positive definite integer forms have finitely many vectors of bounded norm (CKFin)
@@ -24,9 +25,6 @@ def SuppIn (D : Finset (Fin n)) (x : Vec n) : Prop := ∀ i, i ∉ D → x i = 0
 
 /-- The reduced matrix `a A − (A e_k)(A e_k)ᵀ`. -/
 def redMat (A : Mat n) (k : Fin n) : Mat n := fun i j => A k k * A i j - A k i * A k j
-
-lemma bil_simple_simple' (A : Mat n) (k : Fin n) : bil A (simple k) (simple k) = A k k := by
-  simp [bil, simple, mulVec, dotProduct, Pi.single_apply]
 
 /-- `ℓ(x) = (A x)_k`. -/
 def lin (A : Mat n) (k : Fin n) (x : Vec n) : ℤ := ∑ j, A k j * x j
@@ -79,7 +77,7 @@ theorem finite_of_posDefOn (D : Finset (Fin n)) :
         simp only [simple, Pi.single_apply]
         rw [if_neg]; rintro rfl; exact hi (Finset.mem_insert_self _ _))
         (fun h => by have := congrFun h k; simp [simple] at this)
-      rwa [bil_simple_simple'] at this
+      rwa [bil_simple_simple_U] at this
     set a := A k k with ha_def
     -- the reduced form is positive definite on `D'`
     have hred_symm : ∀ i j, redMat A k i j = redMat A k j i := by

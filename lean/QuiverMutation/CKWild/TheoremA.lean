@@ -119,14 +119,14 @@ theorem slice_to_slice {B X L : Mat n} (hskew : IsSkew B) (hup : UpperLabelled B
       · rw [hlm z, toReal_neg, neg_mulVec, dotProduct_neg]; ring
     · exact slice_to_slice_core hskew hup hconn hwild sd i0 hskX hupX hconnX hwildX sdX hL hκ hpos
         hlp hlm
-  have h1 : ReflEquiv B (secQ B k) := reflEquiv_of_reflTrans (reflTrans_secQ hskew hup hk)
-  have h2 : ReflEquiv (secQ B k) (relabel τ (secQ B k)) := reflEquiv_relabel_right _ τ
+  have h1 : ReflEquiv B (secQ B k) := CKFin.reflEquiv_of_reflTransGen (reflTrans_secQ hskew hup hk)
+  have h2 : ReflEquiv (secQ B k) (relabel τ (secQ B k)) := CKFin.reflEquiv_relabel_self _ τ
   have h3 : ReflEquiv (relabel τ' (secQ X k')) (secQ X k') :=
-    reflEquiv_symm (reflEquiv_relabel_right _ τ')
+    CKFin.reflEquiv_symm (CKFin.reflEquiv_relabel_self _ τ')
   have h4 : ReflEquiv (secQ X k') X :=
-    reflEquiv_symm (reflEquiv_of_reflTrans (reflTrans_secQ hskX hupX hk'))
+    CKFin.reflEquiv_symm (CKFin.reflEquiv_of_reflTransGen (reflTrans_secQ hskX hupX hk'))
   rw [← heq] at h2
-  exact reflEquiv_trans (reflEquiv_trans (reflEquiv_trans h1 h2) h3) h4
+  exact CKFin.reflEquiv_trans (CKFin.reflEquiv_trans (CKFin.reflEquiv_trans h1 h2) h3) h4
 
 /-- **Braid-orbit Theorem A, connected wild case** (`docs/note-braid-orbit-acyclic.md`, Theorem A;
 conventions of S. Fomin, S. Neville, *Cyclically ordered quivers*, arXiv:2406.03604, section on the

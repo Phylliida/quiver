@@ -240,7 +240,7 @@ theorem canonical_companions {B Q : Mat (m + 1)} (hQ : IsSkew Q) (ha : IsAcyclic
           companion (rot^[j] R) = tauAct^[j] (companion R)) ∧
       (∀ B' R', IsSlopeRef R' → MutEquiv B' R' →
         (MutEquiv B B' ↔ ∃ j ≤ m + 1, ∃ π : Equiv.Perm (Fin (m + 1)), R' = relabel π (rot^[j] R))) from
-    key _ ((hBQ.trans hQR1).trans (CKWild.mutEquiv_relabel_right R1 σ)) hsorted
+    key _ ((hBQ.trans hQR1).trans (CKFin.mutEquiv_relabel_self R1 σ)) hsorted
   intro R hBR ⟨sd, hsk, hup, hconnR, hwild, hwin, hsort⟩
   have hclass : ∀ R', IsSlopeRef R' → MutEquiv R R' → ∃ j ≤ m + 1, ∃ π : Equiv.Perm (Fin (m + 1)),
       R' = relabel π (rot^[j] R) ∧ IsSlopeRef (rot^[j] R) ∧

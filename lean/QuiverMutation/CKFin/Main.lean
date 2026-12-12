@@ -32,42 +32,6 @@ open Matrix
 
 variable {n : ℕ}
 
-/-! ### Relabelling -/
-
-lemma cartan_relabel (σ : Equiv.Perm (Fin n)) (B : Mat n) :
-    cartan (relabel σ B) = relabel σ (cartan B) := by
-  ext a b; simp [cartan, σ.injective.eq_iff]
-
-lemma bil_relabel_self (σ : Equiv.Perm (Fin n)) (S : Mat n) (x : Vec n) :
-    bil (relabel σ S) x x = bil S (fun i => x (σ.symm i)) (fun i => x (σ.symm i)) := by
-  rw [bil_eq_sum, bil_eq_sum]
-  conv_rhs => rw [← Equiv.sum_comp σ]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  conv_rhs => rw [← Equiv.sum_comp σ]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  simp
-
-lemma psd_relabel {B : Mat n} (h : ∀ x : Vec n, 0 ≤ bil (cartan B) x x) (σ : Equiv.Perm (Fin n)) :
-    ∀ x : Vec n, 0 ≤ bil (cartan (relabel σ B)) x x := by
-  intro x; rw [cartan_relabel, bil_relabel_self]; exact h _
-
-lemma mutEquiv_relabel_left {Q Q' : Mat n} (h : MutEquiv Q Q') (σ : Equiv.Perm (Fin n)) :
-    MutEquiv (relabel σ Q) Q' := by
-  obtain ⟨ks, π, hks⟩ := h
-  refine ⟨ks.map σ.symm, σ.trans π, ?_⟩
-  have := relabel_mutateSeq σ (ks.map σ.symm) Q
-  rw [List.map_map] at this
-  have hid : (σ ∘ σ.symm) = id := by funext x; simp
-  rw [hid, List.map_id] at this
-  rw [← this, hks, relabel_relabel]
-
-lemma mutEquiv_relabel_right {Q Q' : Mat n} (h : MutEquiv Q Q') (τ : Equiv.Perm (Fin n)) :
-    MutEquiv Q (relabel τ Q') := by
-  obtain ⟨ks, π, hks⟩ := h
-  refine ⟨ks, π.trans τ.symm, ?_⟩
-  rw [hks, relabel_relabel]
-  congr 1; ext x; simp
-
 /-! ### Gluing -/
 
 section Glue
@@ -170,20 +134,18 @@ theorem ck_connected {Q Q' : Mat n} (hQ : IsSkew Q) (ha : IsAcyclic Q) (ha' : Is
   obtain ⟨σ, hσ⟩ := ha
   obtain ⟨o, ho⟩ := ha'
   set Q0 := relabel σ Q with hQ0def
-  have hQ0 : IsSkew Q0 := isSkew_relabel' hQ σ
+  have hQ0 : IsSkew Q0 := isSkew_relabel hQ σ
   obtain ⟨ks, π, hks⟩ := mutEquiv_relabel_left hm σ
   obtain ⟨L, hL⟩ := exists_transport hQ0 hσ hks ho
-  have hQ'skew : IsSkew Q' := by
-    have h := isSkew_relabel' (mutateSeq_isSkew ks hQ0) π.symm
-    rwa [hks, relabel_symm] at h
+  have hQ'skew : IsSkew Q' := isSkew_of_mutEquiv hQ0 ⟨ks, π, hks⟩
   set Q1 := relabel o Q' with hQ1def
-  have hQ1 : IsSkew Q1 := isSkew_relabel' hQ'skew o
+  have hQ1 : IsSkew Q1 := isSkew_relabel hQ'skew o
   have hc0 : IsConnected Q0 := isConnected_relabel hconn σ
   have hc1 : IsConnected Q1 := isConnected_relabel (isConnected_of_mutateSeq_eq hc0 hks) o
-  have hpsd0 := psd_relabel hpsd σ
+  have hpsd0 := (isPSD_cartan_relabel_iff σ Q).2 hpsd
   obtain ⟨π', hπ'⟩ := same_graph hQ0 hσ hc0 hpsd0 hQ1 ho hc1 hL
   set Q2 := relabel π'.symm Q1 with hQ2def
-  have hQ2 : IsSkew Q2 := isSkew_relabel' hQ1 _
+  have hQ2 : IsSkew Q2 := isSkew_relabel hQ1 _
   have habs : ∀ a b, |Q2 a b| = |Q0 a b| := abs_eq_of_cartan hQ0 hQ1 hπ'
   have hA0 : IsAcyclic Q0 := hσ.isAcyclic
   have hA2 : IsAcyclic Q2 := by
@@ -198,7 +160,7 @@ theorem ck_connected {Q Q' : Mat n} (hQ : IsSkew Q) (ha : IsAcyclic Q) (ha' : Is
   · obtain ⟨hn3, τ, s, hτ⟩ := cycle_of_not_forest hQ0 hc0 hpsd0 hf
     have habs' : ∀ i j, |relabel τ Q2 i j| = |cycQ (m + 1) s i j| := by
       intro i j; rw [← hτ]; simp only [relabel_apply]; exact habs _ _
-    have hτ2 := eq_cycQ_of_abs hn3 (isSkew_relabel' hQ2 τ) habs'
+    have hτ2 := eq_cycQ_of_abs hn3 (isSkew_relabel hQ2 τ) habs'
     set s' := fun k => decide (0 < relabel τ Q2 k (finRotate (m + 1) k))
     have hC0 : IsCycleQ Q0 (pcount s) := ⟨hn3, τ.symm, s, by rw [← hτ, relabel_symm], rfl⟩
     have hC2 : IsCycleQ Q2 (pcount s') := ⟨hn3, τ.symm, s', by rw [← hτ2, relabel_symm], rfl⟩
@@ -220,7 +182,7 @@ theorem ck_psd : ∀ (n : ℕ) {Q Q' : Mat n}, IsSkew Q → IsAcyclic Q → IsAc
   obtain ⟨k, m, hkm, hk, hm0, π, hsplit⟩ := disconnected_split hconn
   subst hkm
   set Qt := relabel π Q with hQtdef
-  have hQt : IsSkew Qt := isSkew_relabel' hQ π
+  have hQt : IsSkew Qt := isSkew_relabel hQ π
   have hglue := eq_glue_of_split hQt hsplit
   set A1 : Mat k := fun a b => Qt (Fin.castAdd m a) (Fin.castAdd m b)
   set A2 : Mat m := fun a b => Qt (Fin.natAdd k a) (Fin.natAdd k b)
@@ -228,7 +190,7 @@ theorem ck_psd : ∀ (n : ℕ) {Q Q' : Mat n}, IsSkew Q → IsAcyclic Q → IsAc
   have hA2 : IsSkew A2 := fun a b => hQt _ _
   have haQt : IsAcyclic (glue A1 A2) := by
     rw [← hglue, hQtdef, isAcyclic_relabel_iff]; exact ha
-  have hpsdQt : ∀ x, 0 ≤ bil (cartan (glue A1 A2)) x x := by rw [← hglue]; exact psd_relabel hpsd π
+  have hpsdQt : ∀ x, 0 ≤ bil (cartan (glue A1 A2)) x x := by rw [← hglue]; exact (isPSD_cartan_relabel_iff π Q).2 hpsd
   have hpsd1 : ∀ x : Vec k, 0 ≤ bil (cartan A1) x x := by
     intro x
     have := hpsdQt (Fin.append x 0)

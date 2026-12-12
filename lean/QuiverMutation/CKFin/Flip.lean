@@ -9,7 +9,8 @@ import QuiverMutation.Glue
 * A mutation at a sink or a source is the flip across `{k}` (`mutate_eq_flipAcross`).
 * **Sink sweep** (`reflTransGen_flipAcross`): if `B` is acyclic and no arrow leaves `X`, then the flip
   across `X` is reached from `B` by reflections at sinks (reflect the vertices of `X`, latest first).
-* `ReflEquiv` is an equivalence relation compatible with relabelling.
+* `ReflEquiv` is an equivalence relation compatible with relabelling; `ReflEquiv → MutEquiv`
+  (`mutEquiv_of_reflEquiv`); `MutEquiv` is compatible with relabelling. (Shared with `CKWild`.)
 -/
 
 namespace QuiverMutation
@@ -239,10 +240,49 @@ lemma reflEquiv_relabel_right (B B' : Mat n) (σ : Equiv.Perm (Fin n)) :
     convert hπ using 2
     ext x; simp
 
+lemma reflEquiv_relabel_self (B : Mat n) (σ : Equiv.Perm (Fin n)) : ReflEquiv B (relabel σ B) :=
+  (reflEquiv_relabel_right B B σ).2 (reflEquiv_refl B)
+
 lemma reflEquiv_relabel_left (B B' : Mat n) (σ : Equiv.Perm (Fin n)) :
     ReflEquiv (relabel σ B) B' ↔ ReflEquiv B B' := by
-  have h0 : ReflEquiv B (relabel σ B) := (reflEquiv_relabel_right B B σ).2 (reflEquiv_refl B)
+  have h0 := reflEquiv_relabel_self B σ
   exact ⟨fun h => reflEquiv_trans h0 h, fun h => reflEquiv_trans (reflEquiv_symm h0) h⟩
+
+/-! ### Mutation equivalence: reflections and relabelling -/
+
+lemma mutEquiv_of_reflTransGen {B B' : Mat n} (h : Relation.ReflTransGen ReflStep B B') :
+    ∃ ks : List (Fin n), mutateSeq ks B = B' := by
+  induction h with
+  | refl => exact ⟨[], rfl⟩
+  | tail _ hs ih =>
+    obtain ⟨ks, hks⟩ := ih
+    obtain ⟨k, -, rfl⟩ := hs
+    exact ⟨ks ++ [k], by rw [mutateSeq_append, hks]; rfl⟩
+
+lemma mutEquiv_of_reflEquiv {B B' : Mat n} (h : ReflEquiv B B') : MutEquiv B B' := by
+  obtain ⟨π, hπ⟩ := h
+  obtain ⟨ks, hks⟩ := mutEquiv_of_reflTransGen hπ
+  exact ⟨ks, π, hks⟩
+
+lemma mutEquiv_relabel_left {Q Q' : Mat n} (h : MutEquiv Q Q') (σ : Equiv.Perm (Fin n)) :
+    MutEquiv (relabel σ Q) Q' := by
+  obtain ⟨ks, π, hks⟩ := h
+  refine ⟨ks.map σ.symm, σ.trans π, ?_⟩
+  have := relabel_mutateSeq σ (ks.map σ.symm) Q
+  rw [List.map_map] at this
+  have hid : (σ ∘ σ.symm) = id := by funext x; simp
+  rw [hid, List.map_id] at this
+  rw [← this, hks, relabel_relabel]
+
+lemma mutEquiv_relabel_right {Q Q' : Mat n} (h : MutEquiv Q Q') (τ : Equiv.Perm (Fin n)) :
+    MutEquiv Q (relabel τ Q') := by
+  obtain ⟨ks, π, hks⟩ := h
+  refine ⟨ks, π.trans τ.symm, ?_⟩
+  rw [hks, relabel_relabel]
+  congr 1; ext x; simp
+
+lemma mutEquiv_relabel_self (Q : Mat n) (τ : Equiv.Perm (Fin n)) : MutEquiv Q (relabel τ Q) :=
+  ⟨[], τ.symm, by rw [relabel_symm]; rfl⟩
 
 end CKFin
 

@@ -7,6 +7,9 @@ import QuiverMutation.SmallSeed
 
 * `inLambda_of_upper`: a topological order of an acyclic quiver lies in `Λ` (every chordless cycle has
   winding number `0` and none is oriented).
+* Relabelling the Cartan form (`cartan_relabel`, `bil_relabel_comp`, `isPSD_cartan_relabel_iff`),
+  `isSkew_of_mutEquiv`, and basic facts on transport data (`gram_cartan_of_transport`, `isWgen_neg`);
+  shared with `CKWild`.
 * `exists_transport`: for upper labelled `Q₀` and an acyclic `Q'` with `μ_ks Q₀ = π·Q'`, and a
   topological order `o` of `Q'`, there is `L` with `Lᵀ U(Q₀) L = U(o·Q')`, whose columns are real roots
   of `cartan Q₀` generating `W` (from `isTransport_of_inLambda'`, Fomin–Neville proper orders).
@@ -66,16 +69,64 @@ theorem inLambda_of_upper {B : Mat n} (hB : IsSkew B) {o : Equiv.Perm (Fin n)}
     omega
   rw [hwind, if_neg hnf, if_neg hnb]
 
+/-! ### Relabelling the Cartan form; skewness along mutation equivalence -/
+
+lemma bil_relabel_comp (τ : Equiv.Perm (Fin n)) (S : Mat n) (x y : Vec n) :
+    bil (relabel τ S) (x ∘ τ) (y ∘ τ) = bil S x y := by
+  simp only [bil, dotProduct, mulVec, relabel_apply, Function.comp_apply]
+  rw [← Equiv.sum_comp τ (fun i => x i * ∑ j, S i j * y j)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Equiv.sum_comp τ (fun j => S (τ i) j * y j)]
+
+lemma cartan_relabel (τ : Equiv.Perm (Fin n)) (Q : Mat n) :
+    cartan (relabel τ Q) = relabel τ (cartan Q) := by
+  ext i j
+  simp only [cartan, relabel_apply, τ.injective.eq_iff]
+
+/-- Positive semidefiniteness of the Cartan form does not depend on the labelling. -/
+lemma isPSD_cartan_relabel_iff (τ : Equiv.Perm (Fin n)) (Q : Mat n) :
+    IsPSD (cartan (relabel τ Q)) ↔ IsPSD (cartan Q) := by
+  rw [cartan_relabel]
+  constructor
+  · intro h v
+    have := h (v ∘ τ)
+    rwa [bil_relabel_comp] at this
+  · intro h v
+    have := bil_relabel_comp τ (cartan Q) (v ∘ τ.symm) (v ∘ τ.symm)
+    have e : (v ∘ τ.symm) ∘ τ = v := by funext i; simp
+    rw [e] at this
+    rw [this]; exact h _
+
+lemma isSkew_of_mutEquiv {Q Q' : Mat n} (hskew : IsSkew Q) (h : MutEquiv Q Q') : IsSkew Q' := by
+  obtain ⟨ks, π, hks⟩ := h
+  have h1 : IsSkew (relabel π Q') := by rw [← hks]; exact mutateSeq_isSkew ks hskew
+  have := isSkew_relabel h1 π.symm
+  rwa [relabel_symm] at this
+
+/-! ### Basic facts on transport data -/
+
+lemma gram_cartan_of_transport {Q0 Q1 L : Mat n} (h0s : IsSkew Q0) (h0u : UpperLabelled Q0)
+    (h1s : IsSkew Q1) (h1u : UpperLabelled Q1) (hL : Lᵀ * companion Q0 * L = companion Q1) :
+    Lᵀ * cartan Q0 * L = cartan Q1 := by
+  rw [cartan_eq_companion_add h0s h0u, cartan_eq_companion_add h1s h1u, ← hL]
+  simp only [Matrix.mul_add, Matrix.add_mul, transpose_mul, transpose_transpose, Matrix.mul_assoc]
+
+lemma isWgen_neg {S : Mat n} {Γ : Fin n → Vec n} {M : Mat n} (h : IsWgen S Γ M) :
+    IsWgen S (fun a => -Γ a) M := by
+  induction h with
+  | one => exact .one
+  | @mul i M _ ih =>
+    have : reflMat S (Γ i) = reflMat S (-Γ i) := (reflMat_neg (Γ i)).symm
+    rw [this]; exact .mul i ih
+
 /-- Transport data between an upper labelled `Q₀` and a topologically ordered acyclic `Q'` of its
 mutation class. -/
 theorem exists_transport {m : ℕ} {Q0 Q' : Mat (m + 1)} (hskew : IsSkew Q0) (hup : UpperLabelled Q0)
     {ks : List (Fin (m + 1))} {π : Equiv.Perm (Fin (m + 1))} (hks : mutateSeq ks Q0 = relabel π Q')
     {o : Equiv.Perm (Fin (m + 1))} (ho : UpperLabelled (relabel o Q')) :
-    ∃ L : Mat (m + 1), IsTransport Q0 (companion (relabel o Q')) L := by
-  have hQ'skew : IsSkew Q' := by
-    have h := isSkew_relabel (mutateSeq_isSkew ks hskew) π.symm
-    rwa [hks, relabel_symm] at h
-  exact isTransport_of_inLambda' hskew hup hks (inLambda_of_upper hQ'skew ho)
+    ∃ L : Mat (m + 1), IsTransport Q0 (companion (relabel o Q')) L :=
+  isTransport_of_inLambda' hskew hup hks
+    (inLambda_of_upper (isSkew_of_mutEquiv hskew ⟨ks, π, hks⟩) ho)
 
 /-! ### The Coxeter polynomial at `2` -/
 
@@ -131,19 +182,10 @@ theorem chi2_eq_of_mutEquiv {Q Q' : Mat n} (hQ : IsSkew Q) (ha : IsAcyclic Q) (h
   obtain ⟨o, ho⟩ := ha'
   set Q0 := relabel σ Q
   have hQ0 : IsSkew Q0 := isSkew_relabel hQ σ
-  have hm0 : MutEquiv Q0 Q' := by
-    obtain ⟨ks, π, hks⟩ := hm
-    refine ⟨ks.map σ.symm, σ.trans π, ?_⟩
-    have := relabel_mutateSeq σ (ks.map σ.symm) Q
-    rw [List.map_map] at this
-    have hid : (σ ∘ σ.symm) = id := by funext x; simp
-    rw [hid, List.map_id] at this
-    rw [← this, hks, relabel_relabel]
+  have hm0 : MutEquiv Q0 Q' := mutEquiv_relabel_left hm σ
+  have hQ'skew : IsSkew Q' := isSkew_of_mutEquiv hQ0 hm0
   obtain ⟨ks, π, hks⟩ := hm0
   obtain ⟨L, hL, -, -⟩ := exists_transport hQ0 hσ hks ho
-  have hQ'skew : IsSkew Q' := by
-    have h := isSkew_relabel (mutateSeq_isSkew ks hQ0) π.symm
-    rwa [hks, relabel_symm] at h
   have h1 := det_two_add_transpose_of_gram (companion_isUnitri _) (companion_isUnitri _) hL
   rw [← chi2_relabel σ Q, ← chi2_relabel o Q', chi2, chi2, chi2Mat_eq_companion hQ0 hσ,
     chi2Mat_eq_companion (isSkew_relabel hQ'skew o) ho]
