@@ -89,7 +89,7 @@ Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: n
 ## Computability (2026-12-11)
 | item | dir | state |
 |---|---|---|
-| COMPMA: Mathlib `ComputablePred` for mutation-acyclicity (and decideME's MutEquiv with one mutation-acyclic side) — a Computable/Primrec proof of a decider (e.g. decideSimpleC / decideMA') or a computable length bound; needed for a non-vacuous Mathlib-level decidability spec | new `CompMA/` | RUNNING (COMPMA, 2026-12-11) |
+| COMPMA: Mathlib `ComputablePred` for mutation-acyclicity (and decideME's MutEquiv with one mutation-acyclic side) — a Computable/Primrec proof of a decider (e.g. decideSimpleC / decideMA') or a computable length bound; needed for a non-vacuous Mathlib-level decidability spec | `CompMA/` | **DONE 2026-12-11**: computablePred/primrecPred for mutation-acyclicity and for MutEquiv with a mutation-acyclic side; Mathlib-only SpecComp.lean + CheckComp.lean |
 
 ## Skew decider remaining (2026-12-11)
 | item | dir | state |

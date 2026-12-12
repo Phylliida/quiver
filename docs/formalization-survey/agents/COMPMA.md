@@ -6,12 +6,16 @@
 3. CompMA/SpecComp.lean (Mathlib only) + CompMA/CheckComp.lean.
 
 ## Current state
-CompMA/Prim.lean compiles (lake env lean): finite quantifiers, int comparisons, matrix ops, rootDescent as
-nat_iterate (rdStep on Vec n ⊕ Bool), isRealRootB, `primrec_check σ` (Certificate.check primrec for fixed σ).
-TARGET 1 DONE: CompMA/MA.lean builds (`lake build QuiverMutation.CompMA.MA`): `CompMA.primrecPred_mutationAcyclic`,
-`CompMA.computablePred_mutationAcyclic`; axioms [propext, Classical.choice, Quot.sound].
-Bounds: words ≤ Rb n s = (2s+5)^{n²}+1, certificate entries ≤ Xb n s = (n+s+2)^{5(n+3)^4}, s = matSize B.
-Next: target 2 (decideME), then SpecComp/CheckComp.
+ALL THREE TARGETS DONE (2026-12-11). Build: `lake build QuiverMutation.CompMA.CheckComp QuiverMutation.CompMA.CheckAxioms`
+(no warnings in CompMA; no sorry/axiom/native_decide). Axioms of every headline: [propext, Classical.choice, Quot.sound].
+Files (lean/QuiverMutation/CompMA/): Prim.lean 303 (primrec building blocks + `primrec_check`), MA.lean 164
+(`primrecPred_mutationAcyclic`, `computablePred_mutationAcyclic`, `mutationAcyclic_iff_maSearch`), ME.lean 190
+(`primrecPred_mutEquiv_mutationAcyclic`, `computablePred_mutEquiv_mutationAcyclic`,
+`mutationAcyclic_mutEquiv_iff_meSearch`), SpecComp.lean 105 (Mathlib-only: specMutationAcyclicPrimrec/Decidable,
+specMutEquivAcyclicPrimrec/Decidable, specMutationClassDecidable), CheckComp.lean 79 (bridges + checks + #print axioms),
+CheckAxioms.lean 15 (axioms of library-named theorems; instance check = Tang.instPrimcodableMat).
+Proposed upstream (not done, not mine): DecideExp.lean docstring of decideMA'_iff says "same literature axioms as
+decideMA_iff" — stale, it is axiom-free; optionally add CompMA/CheckComp to scripts/spec_gate.sh.
 
 ## Plan
 Route: decideMA' (DecideExp.lean; axiom-free, checked). Work with Mathlib PrimrecPred (stronger), then
@@ -29,3 +33,5 @@ matSize), CMatDichotomy/COnly (primrec_matMul), Tang/IntPrimrec, Tang/REMutEquiv
 - 2026-12-11: started; read COMMON.md.
 - Prim.lean done (≈300 lines), all compile.
 - MA.lean done; target 1 builds, axioms clean. Status sent to main.
+- ME.lean done; target 2 builds, axioms clean.
+- SpecComp/CheckComp/CheckAxioms done; full build OK; final report sent.
