@@ -383,3 +383,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-11 16:42 M5 status 1 verified: OracleS (exists_oracleS, cost_rawO_linS/quadS, CoWS ≤ 1e15 Z^30), std axioms. Snapshot. Next: costed species SELECT, wild-branch decider.
 - 2026-12-11 16:51 M5 status 2 verified: SelectCS (candidatesCS cost ≤1e16 Z^32), WildS decidePWS (sound no hyps; complete under connected/wild seed, same shape as decidePW'), WildCostS (≤1e67 Z^113). Std axioms. Snapshot. Next: species not-PSD⇒wild, components/glue, UNIT dispatch, final.
 - 2026-12-11 17:33 M5 FINISHED. Verified: 21 std axiom lines; IsSymz = d>0 ∧ DB skew (definitional only). mutationAcyclic_in_P_S (Z^256), _SB (B alone, Z^482). Skew-symmetrizable P-time track COMPLETE (M1–M5). Commit; novel SURVEY row. Next: DEDUP + CertStageE cleanup (no skew agents running now).
+- 2026-12-11 17:34 DEDUP LAUNCHED = a88757aa6b5f7bd8d (CK*/ dedup + CertStage threshold parametrization). Running (1): DEDUP.
