@@ -274,6 +274,8 @@ lemma lamWS_le (n β D : ℕ) : lamWS n β D ≤ 2 ^ cExp n β D := by
 
 section Poly
 
+set_option linter.unusedSectionVars false
+
 open SkewUG.AccS
 
 variable {Z : ℕ} (hZ : 1 ≤ Z)
