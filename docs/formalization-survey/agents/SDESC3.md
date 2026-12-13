@@ -181,3 +181,30 @@ Reading PhaseRule/PhaseGrow/PhaseGen.
 - T1 DONE: PhaseDom.lean compiles (exists_top, top_pos, extG, affB_extG, pd_top [Lemma 2.4], conn_dom,
   psd_dom_gen, gcmOn, gcm_gcmOn, Q_gcmOn, gv_gcmOn, psd_dom, growLoop_indef_psd [Cor 2.5], growLoop_stab,
   comp_eq_comp, comp_cutConn', comp_sep, affine_marks [Lemma 2.3: AffB (gcmOn G A) (comp) (marks comp b)]).
+### SDESC4 design for T2-T5 (2026-12-12)
+- New framework PhaseTGen.lean: `TOk P R Q A o` (= POk but rej ↦ True, oof ↦ False), bind with different P's;
+  `CtxOK c` (diag 2, obtuse on S, H > 0, h > 0); `GI c A b` (GrowOK ∧ Below ∧ Gb ≥ 0 on A); `ElemT` fields:
+  fire, sweep, aff (TOk ∧ cont ⇒ comp sorted & W unchanged off comp), stop (needs ∀ j ∈ S, p ≤ 0 = exhaustion),
+  indef (needs A.Nonempty, posList W₀ ⊆ A, ¬PSDon c.G A). Lemmas: pdSort potential = LinN `N` on ↥C (PD from GI:
+  affine null d would give dᵀGb > 0 = 0), growLoop fuel ≥ 6n+1, enlarge fuel > |S∖A|, sortAll/enlarge track
+  sortedness of A; phase_tok, callLoop trace.
+- PhaseCorr.lean: affOp ≠ oof. corrLoop potential = (Nset (GJ c C) q).ncard (Nset_fire_ncard); bound at q⁰:
+  q⁰ = Gz − L e_o (z from gsolve, |z| ≤ L/2 by roundQ), crude ‖Gv‖₁ ≤ 2Σd ≤ 4m+24 for 0 ≤ v ≤ d (|(Gv)_j| ≤ 2d_j
+  since 2v_j and Σ_{l≠j} b_jl v_l both lie in [0, 2d_j]) ⇒ layers k < 2m+12; |𝓑| ≤ 8m² via card_RS_le on a
+  PD gcmOn of C∖{o} + v ↦ d − v. (Sharper sos ‖Gv‖₁ ≤ 24 ⇒ 96m²: optional upgrade.)
+- Instance TP W₀ A W: big, mono, fired, supp, nonneg, inS, y0, Hpos, p2 (1 ≤ p W l + 2(W l − W₀ l) on A),
+  p3 (p W₀ l ≤ W l − W₀ l on A), start (W₀ ≠ 0 ∨ ∃ j ∈ S, 0 < p W₀ j). Fallback ends the call (Lemma 5.4, own
+  g bound). R = TP ∧ A ≠ ∅ ∧ posList ⊆ A ∧ ¬PSD. Q W ε = drop-or-exhausted with 0 ≤ W, W y = 0, supp ⊆ S.
+- T4 on sequences (W φ, A φ): scores via UGPattern.pattern_lemma on gcmOn c.G S; part (a) fibers (i, Nat.log 2 T_i)
+  ≤ 9241 each (telescoping lemma), part (b) 231^m P ≥ 232^m P₀, P < 231H < 2^{Z+8}.
+- T3 potential: Φ(E,h) = (n+1)·Σ_j bin22(h_j) + ψ, ψ = #{j : h_y ≤ h_j} if the step is a call (else 0);
+  every step lowers Φ (drop: bins; non-drop: Lemma 8.2 ⇒ next is close-pair (ψ = 0) or H' ≥ H). bin22 = Nat.log 2 (v^22).
+- PhaseTGen.lean COMPILES (TOk framework, CtxOK, GI, pd_of_GI, pdSort/sortComp/sortAll/enlarge/phase_tok,
+  callLoop_trace). PhaseCorr.lean part 1 COMPILES (delG, Bset_card ≤ 8r², decomp, abs_gv_le, evG_le_of_z,
+  Nset_fold_bound: ncard ≤ (Σδ)·8r²). Next: PhaseCorr part 2 (fold: affData_of_affB, exists_mark_one, node1_spec,
+  gsolve Inj via clear denominators + AffData.proper, z by push, q⁰ identity, corrLoop_ne_none, affOp_ne_oof with
+  fuel (2n+12)·8n² < F.corr).
+- T2 DONE (modulo instance): PhaseCorr.lean COMPILES, no sorry: fold_corr_bound (|N(q⁰)| ≤ (2n+12)·8n²),
+  corrLoop_ne_none, affOp_ne_oof (fuel (2n+12)·8n² < fc). Correction bound is cubic (crude ‖Gv‖₁ ≤ 2Σd); sos
+  upgrade to 96m² optional (only `abs_gv_le`/`evG_le_of_z` would change, K = 12).
+  Next: PhaseTP.lean (instance TP of ElemT, fallback ends call, Q = drop-or-exhausted), then T4 counting.
