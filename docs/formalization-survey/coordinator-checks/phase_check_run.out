@@ -1,0 +1,9 @@
+part A (folds) passed: {'blocks': 12, 'folds': 240, 'corr': 1946, 'compared': 145, 'plain_steps': 292669, 'maxcorr_ratio': '65/81'}
+part B (PHASE loop) passed:
+   affine {'runs': 60, 'iters': 284, 'phases': 275, 'resets': 0, 'maxph': 1, 'rejects': 0, 'obtuse': 60}
+   random {'runs': 60, 'iters': 85, 'phases': 87, 'resets': 0, 'maxph': 1, 'rejects': 53, 'obtuse': 7}
+   reset {'runs': 60, 'iters': 228, 'phases': 374, 'resets': 152, 'maxph': 7, 'rejects': 0, 'obtuse': 60}
+   valid {'runs': 60, 'iters': 342, 'phases': 302, 'resets': 0, 'maxph': 1, 'rejects': 0, 'obtuse': 60}
+   internal: {'g_pd': 647, 'g_aff': 61, 'fold_cmp': 26, 'folds': 61, 'corr': 41, 'pdfire': 116, 'g_incr': 988, 'g_indef': 152}
+part C (affine strings, seed 3714) passed: runs 360 {'g_pd': 2594, 'g_aff': 433, 'folds': 384, 'corr': 309, 'writes': 1753, 'fold_cmp': 149, 'pdfire': 854, 'fallback': 47, 'g_incr': 204, 'five': 1}
+all checks passed
