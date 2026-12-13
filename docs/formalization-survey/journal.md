@@ -483,3 +483,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 15:22 Resume ('.'): previous session ended; ICEC4 + BOONEDEG stopped. Checking their state.
 - 2026-12-13 15:24 After 2nd harness restart: all new IceComp (Rel, Growth, JNF, JAlg, JComp) + BooneDeg (Machine, CRule, System) modules build, no sorry. Snapshot commit; resume ICEC4 + BOONEDEG.
 - 2026-12-13 15:27 Correction: e88560c2 had an EMPTY IceComp/JComp.lean (agent's write lost in restart; my per-module build check passed trivially — lesson: also check file sizes/line counts after restarts). ICEC4 rewrote it: kmem_le_wp (WP(J) ≤_T WP(P), Lemma 8.2). 61 axiom lines std. Commit.
+- 2026-12-13 15:41 BOONEDEG part (B) verified: W_iff_connected, comp_le_W (one query), W_le_comp — std axioms (checked via /tmp file; agent has no CheckAxioms.lean yet → asked to add). 7 files 1.7k l. Snapshot.
