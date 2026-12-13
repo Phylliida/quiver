@@ -465,3 +465,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 23:25 SDESC4 launched (opus) = ab0c552b41d36e81e (PHASE termination T1–T5). Running: CMSIM, SDESC4. Queue: ICEC4, BOONEDEG.
 - 2026-12-12 23:34 SDESC4 T1 verified: PhaseDom.lean 533 l builds no sorry (pd_top Lemma 2.4, psd_dom, growLoop_indef_psd Cor 2.5, affine_marks L2.3). Snapshot.
 - 2026-12-12 23:35 CMSIM milestone 2 verified: CounterSim.upper_bound (M.HaltsIn C T → ∃ ks, |ks| = 368T ∧ gmutateSeq ks (Bmat M C) = Bmat M terminal, identity relabel). runN/step semantics checked (HALT = Fin.last s has no step, so T unique). 21 axiom lines std; 2.5k l. Snapshot. Fin N reindexing pending.
+- 2026-12-12 23:44 CMSIM session 2 end verified: 32 std headline lines, 3.2k l. Commit. Launch CMSIM2 (lower bound) — keeps the P6 thread hot; ICEC4/BOONEDEG after.

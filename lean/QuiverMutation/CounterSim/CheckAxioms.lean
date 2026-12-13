@@ -1,4 +1,9 @@
 import QuiverMutation.CounterSim.Upper
+import QuiverMutation.CounterSim.Persist
+import QuiverMutation.CounterSim.NormLen
+import QuiverMutation.CounterSim.Pairing
+import QuiverMutation.CounterSim.StateWord
+import QuiverMutation.CounterSim.Syllable
 
 /-! Axiom check for the CounterSim (P6) headlines proved so far. -/
 
@@ -23,3 +28,14 @@ import QuiverMutation.CounterSim.Upper
 #print axioms CounterSim.gate_fire
 #print axioms CounterSim.block_word
 #print axioms CounterSim.upper_bound
+#print axioms CounterSim.persist_step
+#print axioms CounterSim.persist_list
+#print axioms CounterSim.normalize_len
+#print axioms CounterSim.normalize_strict_len
+#print axioms CounterSim.pairInv_pair
+#print axioms CounterSim.pairing
+#print axioms CounterSim.foldl_smove_Msite
+#print axioms CounterSim.smS_smS
+#print axioms CounterSim.smS_comm
+#print axioms CounterSim.foldl_smS_block
+#print axioms CounterSim.reduceW_spec

@@ -98,3 +98,80 @@ NEXT: lower bound. Order: (L1) local normalize with length bound (copy of Tang.n
 |ks'| ≤ |ks|); (L2) Lemma 7 row gcds ⇒ π fixes outside+guard; guard/outside-letter elimination;
 (L3) components; (L4) Lemma 8 pairing; (L5) single-copy (x,y) site-word analysis: syllables,
 Lemma 9, Lemma 4 ⇒ walk. Consider doing (L5) first (pure combinatorics on x-rows, self-contained).
+
+### Session 2, lower bound started
+- Persist.lean (builds): fireA (=(9) on one row; equals fireX with A=|Esite|), negMass, Persist,
+  persist_step (Lemma 9 persistence), fireAs/SylOK/persist_list, fireA_neg/fireAs_neg (overall sign),
+  persist_block_pos (endpoint contradiction).
+- NormLen.lean (builds): normalize_len, normalize_strict_len (Tang.normalize + |ks'| ≤ |ks|).
+
+## HANDOFF (lower bound plan, precise; update as pieces land)
+Remaining files to write (suggested names), in order of independence:
+(a) Pairing.lean — Lemma 8 abstract (on Tang.St, act = one copy): given Good act s0, v0 > 0 on act,
+    SInc at s0 for all act, StrictPath w from s0, and a fixed involution m on act (m i ≠ i, act (m i))
+    such that at the END state σ: (∀ i k, act i → act k → σ.B (m i) k = -σ.B i k) and
+    σ.v (m i) = σ.v i: then ∃ w'' = concatenation of pairs [j, m j], σ0.run w'' = σ, |w''| = |w|.
+    Proof: strong induction on |w|; last letter i strictly decreasing at σ (reverse of SInc), mate j
+    also (equal v, equal budget: budget via kernel eq + opposite rows); B i j = 0; undo i (zero edge
+    keeps j decreasing), then Tang.pull_last on prefix gives prefix = w''' ++ [j]; invariant (opposite
+    rows within act, equal v) preserved by the double step at a mate pair (compute with
+    gmutate_pair_eq from SiteMove.lean). Plus marker-support invariance along pair words.
+(b) Single-copy state words: sm a (f,X,Y) = (update f a (!f a), Xmv E a X, Ymv E a X Y);
+    foldl smove w (Msite E f X Y W) = Msite E f_w X_w Y_w W_w (induction, W skew via drift_skew_of).
+    Syllable reduction (push-reduce into List (block × Finset site), consecutive blocks distinct)
+    preserving state action (moves in one block commute; double move = identity at state level).
+(c) Lemma9.lean — instantiate Persist with blk : Site → Option Gate (inl (i,_) ↦ some i, inr ↦ none),
+    A = |Esite M| (0 within block: Esite_gate_self / readout 0; ≥ 2 between: Lmag ≥ H-22, H h ≥ H).
+    Initial Persist: (A) first non-complete syllable U: control row x = xrow N ctrl (fireX_ctrl needs no
+    legality); proper subset of gate i: Σ_{a∈U} h_a c_a ≠ 0 (one negative entry -26 = sum of all
+    positive h on the 22 others); sign σ; bounds -1 + H - 23·22 = 517 ≥ 23; readout subset d:
+    -1 + H d ≥ d. (B) first illegal complete gate: phase row = l(N); S = χ-τ+2ρ-2ε ∈ {±2,±4,±6};
+    bound -2 + 2H - 23·22·2 = 1034 ≥ 46. Endpoint: target control row c and phase row l(∅) have
+    both signs on every gate block; ≥ 2 gates (dummy none gives (none,false),(none,true)).
+    Then Lemma 4 (blocks_of_legal) + final control row ⇒ N = ∅; iterate gate_fire-style state
+    lemmas (fireX_xrow/fireY_yrow) + block dynamics ⇒ LWalk n c lterminal, 92 n ≤ #site moves.
+(d) Extract.lean — Lemma 7: rowGcd (Tang.rowGcd_of_gmutateSeq_eq) ⇒ π fixes each outside row & guard
+    (needs gcd computation of Bmat rows: outside g_j, guard 4, active 2); normalize_len with act = all,
+    v = 1 on active ⇒ outside coords stay 0 (guard charge Σ 2g_j v_j = 0) ⇒ no outside letters;
+    guard letters commute out, parity even ⇒ cancel. Components: cross-copy block stays 0, letters of
+    different copies commute ⇒ W = W+ ++ W-; π maps copy to copy (B_* copies connected: |E| > 0
+    between blocks). Then (a) per copy + markers ⇒ π on copy = flip permutation, copy exchange
+    impossible (E ≠ 0) ⇒ exact (X,Y) of the single copy = target (unscale by gsc > 0).
+(e) Main.lean — combine: MutEquiv ↔ halts, distance = 368 T (upper_bound + lower), reindex to Fin N
+    via an explicit computable equiv (mutEquiv_reindex_iff, reindex_gmutateSeq in Tang/GMat.lean).
+
+### Session 2, later
+- Pairing.lean (builds, no sorry): PairInv (opposite rows on act + equal coords), IsMate
+  (fixed-point-free involution of act), entry_mate_zero, budget_mate, pairInv_pair (double step at a
+  mate pair keeps PairInv; uses gmutate_pair_eq), PairWord (snoc of [j, m j]), **pairing** (Lemma 8
+  backward pairing: StrictPath w from s0 + PairInv at end ⇒ PairWord w' same endpoint/length).
+  Hypotheses: Good act s0, v ≥ 0, Inc at s0 for act, IsMate. Uses Tang.pull_last.
+- CheckAxioms: 27 headlines, all standard axioms.
+HANDOFF status: (a) DONE except marker-support invariance (needed to identify m with the physical
+pairing). Next: (b) single-copy state words + syllable reduction, (c) Lemma9 instantiation,
+(d) Extract (Lemma 7, components, marker step), (e) Main.
+
+### Session 2, end of context (HANDOFF — resume here)
+Files (15, ~2970 lines, all build, 0 sorry; CheckAxioms: 30 headlines, standard axioms only):
+Machine, Lift, Branch, Gates, SiteMove, Local, Construction, GateBasics, GateAlgebra, Upper,
+Persist, NormLen, Pairing, StateWord, CheckAxioms.
+- StateWord.lean: SSt = (flips, X, Y); smS E st a (formula (6) on states); foldl_smove_Msite
+  (matrix word of site moves = Msite of state word, W' skew carried along); smS_smS (involution, needs
+  E a a = 0); smS_comm (zero mutual entries ⇒ commute).
+NEXT (in order):
+ (b2) state-level block firing: for a nodup list U in one block (pairwise E = 0),
+      U.foldl (smS E) (f,X,Y) = (fireF U f, fireX E U X, fireY E U X Y) — copy the X/Y parts of
+      fireList_Msite's proof (SiteMove.lean) at state level; then push-reduce a site word into
+      syllables List (Option Gate × Finset Site) with SylOK, same state action, Σ|U| ≤ |w|.
+ (c) Lemma9: instantiate Persist (blk, A = |Esite M|, fireA = fireX row) as in the plan above.
+ (c2) assemble single-copy walk theorem: word w on states from (flips 0, Xs ∅, Ys (enc c) 0) to
+      (·, Xs ∅, Ys (enc c*) 0) ⇒ ∃ n, 92 n ≤ |w| ∧ LWalk n c c*.
+ (d) Extract: Lemma 7 (rowGcd), outside/guard letter elimination (normalize_len, act = all),
+      components, pairing per copy + marker supports ⇒ physical pairs ⇒ site words; copy exchange
+      impossible ⇒ exact target state.
+ (e) Main: MutEquiv ↔ Halts, exact distance 368 T, reindex to Fin N (N = 5m+930s+239).
+- (b2) DONE: StateWord.foldl_smS_block (state-level block firing = fireF/fireX/fireY);
+  Syllable.lean: fireS, pushH, reduceW, actRev (reversed: head = last syllable), RevOK (nonempty,
+  in-block, consecutive distinct), sizeR, **reduceW_spec**: RevOK ∧ same action ∧ size ≤ |w|
+  (hyps: E a b = 0 within a block, E a a = 0). For Persist use the forward list (reduceW w).reverse;
+  relate RevOK to Persist.SylOK (not yet written). NEXT: (c) Lemma9 instantiation.
