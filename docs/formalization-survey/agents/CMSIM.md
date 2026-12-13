@@ -80,3 +80,21 @@ NEXT STEP: GateAlgebra.lean = Lemma 3 + Lemma 5 in the form
   and P6-PROOF §3.2–3.3 (A_r→B_t uses Umat_col; B_t→A_r uses Umat_row; readout uses sum_wv_fv;
   nonsignal receivers use alt_group_zero; same type uses sum_fv).
 Then: Upper.lean (compile run, 368 letters/step), then lower bound per Architecture section.
+
+## Session 2 (2026-12-12, after restart)
+- Created CheckAxioms.lean (all headlines: only propext/Classical.choice/Quot.sound).
+- GateBasics.lean: lsites/gateList/sum_gate; tog lemmas (eps/chi/tau/rho); lam_cases, abs_dsp_le,
+  abs_ell_le, abs_bco_le; abs_sgnC, Lmag_pos/symm, abs_Egg, abs_sgnR, Esite_gate_self.
+  NOTE: needed `instDecEqLSite` explicit instance too.
+- GateAlgebra.lean: **Lemma 3** = fireX_xrow (per-row lemmas fireX_data/ctrl/phase via generic
+  fireX_self/other/ro); **Lemma 5** = fireY_yrow (grp lemmas grp_AB/BA/same/nonsig/ro; sum_phi_data;
+  fireY_data_A/B).
+- Upper.lean: wordOf/gmutateSeq_wordOf, fireX_Xs/fireY_Ys (scaling), gate_fire (92 letters),
+  gates_fire, blockWord (368 letters), block_word, **upper_bound**: HaltsIn C T → ∃ ks,
+  |ks| = 368 T ∧ gmutateSeq ks (Bmat M C) = Bmat M terminal (identity relabelling).
+- Perf lessons: never `simp` goals containing `(gateList i).toFinset` membership (whnf timeout) — use
+  split_ifs / mem_gateList; avoid `congr 1` on big Msite terms (use funext + rw or congrArg₂).
+NEXT: lower bound. Order: (L1) local normalize with length bound (copy of Tang.normalize adding
+|ks'| ≤ |ks|); (L2) Lemma 7 row gcds ⇒ π fixes outside+guard; guard/outside-letter elimination;
+(L3) components; (L4) Lemma 8 pairing; (L5) single-copy (x,y) site-word analysis: syllables,
+Lemma 9, Lemma 4 ⇒ walk. Consider doing (L5) first (pure combinatorics on x-rows, self-contained).
