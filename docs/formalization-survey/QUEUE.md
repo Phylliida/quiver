@@ -98,3 +98,11 @@ Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: n
 | SKEWCAPS: quantitative caps rows 18–20 (PsiLinkS, KBoundS, NuBoundS, GstarS, GsetS, SizesS) + species cert stage `certStageCS_sound/_complete` | `SkewSel/` | SKEWCAPS done (cert stage, Sizes, Gset core, adj λ₊; b718b085); **SKEWCAPS2 DONE 2026-12-11**: λ₋ rows, PsiLinkS, KBoundS, NuBoundS, species slice theory + GstarS, cert_stageS, accel_input_good_atS (relational) |
 | SKEWAFF4: cost of one rank-2 thick move (closed-form rank-2 Euclidean descent incl. affine pairs), symmetrizable AccelCost/AccelImpl (computable), `accel_at_goodS` link | `SkewUG/` | SKEWAFF4 done items 1–2 (r2C, accelCS + cost); SKEWAFF5 DONE: accel_at_goodS, accel_cert_stageS, cost ≤ 10⁵⁰Z⁸⁰(Co+1) |
 | M5: `mutationAcyclic_in_P_S` assembly — computable exact species oracle for ψ_j (cost poly, analogue of E2E/A_N6Oracle + cost_rawO_lin), normPosC start, decider loop over seed orders/grid indices, UNIT branch + components, final correctness + cost | `SkewFinal/` | **DONE 2026-12-11**: `mutationAcyclic_in_P_S` (cost ≤ Z^256 / 2·10⁶⁷Z^114), B-alone `mutationAcyclic_in_P_SB` (Z^482) |
+
+## Batch 2026-12-12 (user: "formalize 1-5 with claude opus subagents (2 max)")
+| ID | item | dir | state |
+|---|---|---|---|
+| CEFAM | (1) COMPUTABLE-FAMILIES §3: every c.e. equivalence relation ≅ mutation equivalence on a decidable 38-vertex family (Higman via Ren port, `frameWord_iff`, padding injectivity), then (2) consequences: all c.e. Turing degrees, Σ⁰₃-completeness (needs arithmetical hierarchy + REC) | `CEFam/` | RUNNING |
+| SDESC | (3) simple polynomial descent (latest variant ONE-WAY/LAZY in `docs/adjacent-descent/simple-poly/`): consolidated proof check, then Lean: correctness + O(poly) update bound, ideally wired into a simpler decider | `SimpleDesc/` | RUNNING |
+| ICEC | (4) ICE compiler (`docs/mutation-equivalence/orbit/ICE.md`): proof review, then Lean (degree([B]_ice) = degree(WP(P))) | `IceComp/` | queued |
+| SMALL3B | (5) small: IRRATIONAL §7 (every real quadratic field, Pell), COMPUTABLE-FAMILIES §1 criterion (decidable ⇔ computable distance/peak bound ⇔ co-c.e.), §2 geometry of representatives (rank 22, corank 16, common kernel/support) | `Irrational/`, `CEFam/` | queued |

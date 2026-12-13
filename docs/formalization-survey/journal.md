@@ -392,3 +392,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 17:06 All 8 new Lean modules build; 12 headline axiom reports standard; no sorry etc. Now: read statements (genuine_loop_hits_zero, Moves, Kinf/rtransportSeq, IsUniversal), then simple-poly docs.
 - 2026-12-12 17:07 Review done. Spot-checks: COMPUTABLE-FAMILIES §3 construction (t-conjugates avoid shift problem; semidirect product argument OK); IRRATIONAL §7 algebra (T eigenvalues (m∓r)², v± OK). Descent notes = 6 successive working paper proofs (latest LAZY/ONE-WAY O(n^7..8 Z^2) updates), numerics only. Remaining-to-formalize list drafted in reply. New files are UNCOMMITTED (user/other session) — ask before committing.
 - 2026-12-12 17:34 User: formalize items 1-5 with Opus subagents (max 2); commit new files. Committing user's new Lean/docs + Irrational/CheckAxioms + 3 novel rows.
+- 2026-12-12 17:35 Queue batch 2026-12-12: CEFAM, SDESC running; ICEC, SMALL3B queued.
