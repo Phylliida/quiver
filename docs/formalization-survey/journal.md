@@ -424,3 +424,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 19:53 P6-PROOF.md clarifications incorporated by counter-machine-quiver; reviewed diff, committed.
 - 2026-12-12 20:02 SDESC2 target-3 milestone: Mono/Trace/Count/Graph/Aff/Path (3423 l total, no sorry); new files not yet in CheckAxioms but build standalone. Snapshot commit.
 - 2026-12-12 20:14 ICEC Phase 1 done: ICEC-PROOF.md (515 l), Theorem A: ∀ finite P, TuringEquivalent (chiP (IceReach f_P B_P)) (chiP (IsTrivial R)), n_P = 8m+1, construction primrec, reductions per-P. Gaps in ICE.md repaired (Tang's T compilers only give lower bound; involution group J; explicit constants; Cond(q) cases; constructive normal form; ping-pong bound). Σ⁰₃ corollary needs Boone's uniform degree theorem (not in library). Phase 2 ~12k l, multi-session. Running check_icec.py.
+- 2026-12-12 20:15 check_icec.py Parts A–E pass (my run). Read §1 L1.1 + §9 reductions: OK. Committed. ICEC continues Phase 2 (IceComp/Defs, Block).
+- 2026-12-12 20:16 User OK: queue CMSIM and BOONEDEG. Queue order: AFFCLASS, SMALL3B, CMSIM, BOONEDEG. Running: SDESC2, ICEC.
