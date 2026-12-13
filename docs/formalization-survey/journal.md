@@ -472,3 +472,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 00:08 SDESC4 T4 verified: resets_le (≤ 9241nZ + 231(Z+8) resets per call), callLoop_ne_oof; PhaseTP, PhaseCount build no sorry; Phase* 5.2k l. Snapshot. Next T3 + T5.
 - 2026-12-13 00:18 SDESC4 FINAL verified: 30 std lines, descendPh_terminates (hU, |h0|<2^Z, PhaseFuelOK, outer > 22n(n+1)Z+n), phase_total_le ≤ 520766 n³Z², corrections sharp 96n². Commit + SURVEY. Slot free -> ICEC4.
 - 2026-12-13 00:18 CMSIM2 (d1) verified build: Labels perm_fix_out, Outside out_free, Copies extract_copies (no sorry). Snapshot.
+- 2026-12-13 00:18 ICEC4 launched (opus) = acc207871d63a6b40 (ICE upper bound + theoremA). Running: CMSIM2, ICEC4. Queue: BOONEDEG.
