@@ -95,6 +95,7 @@ theorem tgt_complete (u : Word 2) (A : ℕ → Prop) (hA : REPred A) :
 /-- The properties of the theorem, at size `N`. -/
 def GoodFamily (E : ℕ → ℕ → Prop) {N : ℕ} (f : ℕ → Mat N) : Prop :=
   Primrec f ∧ Function.Injective f ∧ PrimrecPred (· ∈ Set.range f) ∧
+    (∃ dec : Mat N → ℕ, Primrec dec ∧ ∀ i, dec (f i) = i) ∧
     (∀ i, IsSkew (f i)) ∧
     (∀ i a b, Relation.ReflTransGen (fun x y => f i x y ≠ 0) a b) ∧
     (∀ i a b, Even (f i a b)) ∧
@@ -125,7 +126,7 @@ theorem good_frame (E : ℕ → ℕ → Prop) (hE : Equivalence E) (hre : REPred
   have hcls : ∀ i B, MutEquiv (f i) B ↔ MutEquiv (tgtN3 Rren ξRen (u i)) B := fun i B =>
     ⟨fun h => (hft i).symm.trans h, fun h => (hft i).trans h⟩
   refine ⟨f, primrec_padF hΦp hZp, padF_injective hΦ hZ, primrecPred_range_padF hΦp hΦ hZ hZp,
-    fun i => ?_, fun i a b => ?_, fun i a b => ?_, fun i j => ?_, fun i => ⟨?_, fun A hA => ?_⟩⟩
+    ⟨decF (frameW Rren ξRen) Z, primrec_decF hΦp hZp, decF_padF hΦ hZ⟩, fun i => ?_, fun i a b => ?_, fun i a b => ?_, fun i j => ?_, fun i => ⟨?_, fun A hA => ?_⟩⟩
   · obtain ⟨n, hn⟩ := padF_eq (Φ := frameW Rren ξRen) Z i
     rw [show f i = _ from hn]
     exact quiverOfSC3E_skew _ (frameHyp_vN Rren ξRen) (admE_EN Rren ξRen) _
@@ -143,10 +144,12 @@ theorem good_frame (E : ℕ → ℕ → Prop) (hE : Equivalence E) (hre : REPred
 
 /-- **Theorem (§3).** Every c.e. equivalence relation `E` on `ℕ` is the restriction of mutation
 equivalence to a primitive recursive, injectively indexed family of skew, connected, all-even
-`38 × 38` matrices with primitive recursive range; every class `[f i]` is c.e. and many-one complete. -/
+`38 × 38` matrices with primitive recursive range and primitive recursive decoding (so `i ↦ f i` is a
+computable isomorphism onto the range); every class `[f i]` is c.e. and many-one complete. -/
 theorem ce_equivalence_family (E : ℕ → ℕ → Prop) (hE : Equivalence E)
     (hre : REPred fun p : ℕ × ℕ => E p.1 p.2) :
     ∃ f : ℕ → Mat 38, Primrec f ∧ Function.Injective f ∧ PrimrecPred (· ∈ Set.range f) ∧
+      (∃ dec : Mat 38 → ℕ, Primrec dec ∧ ∀ i, dec (f i) = i) ∧
       (∀ i, IsSkew (f i)) ∧
       (∀ i a b, Relation.ReflTransGen (fun x y => f i x y ≠ 0) a b) ∧
       (∀ i a b, Even (f i a b)) ∧

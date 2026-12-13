@@ -165,6 +165,20 @@ theorem mem_range_padF_iff (hΦ : Function.Injective Φ) {Z : ℕ → Matrix (Fi
   · rintro ⟨i, -, h⟩
     exact ⟨i, h⟩
 
+variable (Φ) in
+/-- The decoding map (inverse of `padF` on its range). -/
+def decF (Z : ℕ → Matrix (Fin 2) (Fin 2) ℤ) (B : Mat N) : ℕ :=
+  (List.range (hgt B)).findIdx fun i => decide (padF Φ Z i = B)
+
+theorem decF_padF (hΦ : Function.Injective Φ) {Z : ℕ → Matrix (Fin 2) (Fin 2) ℤ} (hZ : ∀ i, (Z i).det = 1)
+    (i : ℕ) : decF Φ Z (padF Φ Z i) = i := by
+  have hex : ∃ x ∈ List.range (hgt (padF Φ Z i)), decide (padF Φ Z x = padF Φ Z i) = true :=
+    ⟨i, List.mem_range.2 (le_hgt_padF hΦ hZ i), by simp⟩
+  have hlt := List.findIdx_lt_length_of_exists hex
+  have hget := List.findIdx_getElem (w := hlt)
+  simp only [List.getElem_range, decide_eq_true_eq] at hget
+  exact padF_injective hΦ hZ hget
+
 /-! ### Primitive recursiveness -/
 
 /-- `Mr^k W` by iteration. -/
@@ -215,6 +229,12 @@ theorem primrec_prevH {Z : ℕ → Matrix (Fin 2) (Fin 2) ℤ} (hZ : Primrec fun
 theorem primrec_padF {Z : ℕ → Matrix (Fin 2) (Fin 2) ℤ} (hZ : Primrec fun i => (Z i : Fin 2 → Fin 2 → ℤ)) :
     Primrec (padF Φ Z) :=
   (primrec_candW hΦp).comp (Primrec.pair hZ ((primrec_sel hΦp).comp (Primrec.pair hZ (primrec_prevH hΦp hZ))))
+
+theorem primrec_decF {Z : ℕ → Matrix (Fin 2) (Fin 2) ℤ} (hZp : Primrec fun i => (Z i : Fin 2 → Fin 2 → ℤ)) :
+    Primrec (decF Φ Z) := by
+  have hR : PrimrecRel fun (B : Mat N) (i : ℕ) => padF Φ Z i = B :=
+    Primrec.eq.comp ((primrec_padF hΦp hZp).comp Primrec.snd) Primrec.fst
+  exact Primrec.list_findIdx (Primrec.list_range.comp (primrec_hgt (N := N))) hR.decide
 
 /-- **Primitive recursive range test.** -/
 theorem primrecPred_range_padF (hΦ : Function.Injective Φ) {Z : ℕ → Matrix (Fin 2) (Fin 2) ℤ}

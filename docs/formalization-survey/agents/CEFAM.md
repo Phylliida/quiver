@@ -8,7 +8,8 @@ Target 2(b): Σ⁰₃-completeness of index set of primrec families with recursi
 Lean dir: lean/QuiverMutation/CEFam/. Source: docs/mutation-equivalence/COMPUTABLE-FAMILIES.md §2-§3.
 
 ## Current state
-(2026-12-12) Started. Read COMMON.md, COMPUTABLE-FAMILIES.md, Ren/Pair38.lean, Higman/Theorem.lean.
+(2026-12-12) Target 1 DONE (CEFam.ce_equivalence_family, Main.lean). Target 2(a) DONE (CEFam.ce_degree_family,
+Turing.lean). All build; CheckAxioms clean. Working on 2(b) (arithmetical hierarchy, Σ⁰₃-completeness).
 
 ## Plan
 1. Group L = <a,b,t | b_i t b_i^-1 = b_j t b_j^-1, i E j> as Ren `RecursivePresentation (Fin 3)`.
@@ -45,3 +46,9 @@ Lean dir: lean/QuiverMutation/CEFam/. Source: docs/mutation-equivalence/COMPUTAB
 - 2026-12-12: **TARGET 1 DONE.** CEFam/Main.lean: `CEFam.ce_equivalence_family` (Primrec f, injective, PrimrecPred range,
   skew, connected, all-even, f i ~ f j ↔ E i j, each [f i] REPred + m-complete). Axioms: propext, choice, Quot.sound.
   CheckAxioms.lean added. Next: Target 2(a) in CEFam/Turing.lean.
+- 2026-12-12: Added primrec decoding (decF, decF_padF, primrec_decF) and the clause
+  `∃ dec, Primrec dec ∧ ∀ i, dec (f i) = i` to ce_equivalence_family (computable isomorphism). Builds.
+  2(a) plan (CEFam/Turing.lean): chi p n := (decode n).elim 0 (fun a => if p a then 1 else 0); chiP := Part.some ∘ chi.
+  EW W i j := i = j ∨ (i/2 = j/2 ∧ W (i/2)). One-query lemma: F n = h n (G (q n)), q h computable → F ≤ᵀ G.
+- 2026-12-12: **TARGET 2(a) DONE.** CEFam/Turing.lean: chi/chiP (char. fn on codes), reducible_one_query,
+  EW, ce_degree_family: TuringEquivalent (chiP R) (chiP W), R(B,C) = B,C ∈ range f ∧ B ~ C.

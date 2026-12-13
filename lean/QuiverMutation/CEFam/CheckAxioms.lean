@@ -1,4 +1,4 @@
-import QuiverMutation.CEFam.Main
+import QuiverMutation.CEFam.Turing
 
 /-! Axiom audit of the CEFam headline theorems. -/
 
@@ -8,3 +8,5 @@ import QuiverMutation.CEFam.Main
 #print axioms CEFam.frameWord_conn
 #print axioms CEFam.mutEquiv_pad
 #print axioms CEFam.ce_equivalence_family
+#print axioms CEFam.reducible_one_query
+#print axioms CEFam.ce_degree_family
