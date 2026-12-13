@@ -208,3 +208,29 @@ then trace extraction if context allows. Start from HANDOFF items (c), (d), (e).
   toFinset) — use fwdS_cons/gsyl_snd/fireS_mk rewrites. Distinct `match` lambdas in two statements
   are not syntactically equal (ring fails) — use a named def (cS).
 NEXT: (d) Extract.
+- Labels.lean DONE (builds): rowIdx/siteIdx/coordIdx/lIdx injective, gsc_ge/gsc_mod, Bst_aa/oa/ao/oo
+  (entries at u=0, N=∅), exists_unit, rg_out (= gsc), rg_guard (4 ∣, > 0), rg_act (∣ 2, Bezout with
+  ctrl entry 106 and |E a b| ∈ {1024, 2048, 26624}), **perm_fix_out**.
+- Lemma9: big_absE (1002 ≤ |E| between blocks; for SInc > 2 in per-copy normalization).
+- NEXT Outside.lean: normalize_len (act = all, v0 = 1 on active) ⇒ ks'; guard kernel at end ⇒ outside
+  coords 0 throughout; OutInv (guard-active 0, outside rows nonzero on active, v_guard = 0) along
+  prefixes ⇒ no outside letters; act_restrict (guard letters do not change active rows); copy_restrict
+  (cross zero, per-copy rows depend only on own letters); target-copy connectivity ⇒ π maps copy c
+  into copy (xor c d). Deliverable `extract_copies` (see plan in head).
+- Outside.lean DONE (builds): v0, other/blk_other, sum_vtx, Rl_even, Esite_even, Bst_skew,
+  Bst_even, Bst_ker, budget_act_ge (≥ 1002 for any v ≥ 0 that is 1 on both members of site
+  `other a` in the copy), OutInv/outInv_mut/out_contra/outInv_init, **out_free**: connecting word ⇒
+  ks' with no outside letters (only active/guard), same endpoint, |ks'| ≤ |ks|.
+- NEXT Copies.lean: act_restrict (guard letters irrelevant for active rows), copy_restrict, cross zero,
+  connectivity ⇒ π(copy c) ⊆ copy (xor c d); deliverable extract_copies.
+- Copies.lean DONE (builds): isA/cpy/srcCopy, act_restrict, CrossZero/cross_mut/cross_seq,
+  copy_restrict, length_filter_copies, crossZero_Bst, Bst_act_ne, col_const, copy_perm,
+  **extract_copies** (u c copy words, Σ|u c| ≤ |ks|, rows of copy c of gmutateSeq (u c) B0 =
+  B1 (π x) (π j), π maps copy c into copy xor c d). Pitfall: `simp_all` with matrix hyps times out;
+  use `revert h; cases ..; decide` for Bool facts. Avoid `set` in big proofs.
+- NEXT: PairMore.lean (generic: MarkQ, markQ_pair, dstep involution, pair_back along PairWord), then
+  PerCopy.lean: strict normalization on copy c (v = indicator), m := π⁻¹∘swapM∘π (IsMate, PairInv via
+  marker charge), pairing, MarkQ back to start ⇒ m physical, PairWord ⇒ smove list L (commute within
+  pair via Msite zero diagonal), copy projection of doubled state (sg c · gsc o scaling), compare with
+  target via markers ⇒ site-preserving, d = false (copy exchange ⇒ E a (other a) = 0), exact X, Y ⇒
+  walk_of_states ⇒ |u c| ≥ 184 n_c.

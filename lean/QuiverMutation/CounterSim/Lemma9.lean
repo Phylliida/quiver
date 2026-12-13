@@ -152,9 +152,10 @@ lemma absE_gate_approx {i : Gate (Br s)} {a b : Site m s} (ha : blkS a = some i)
       rw [e]; simp [hS]
   · simp [blkS] at ha
 
-lemma two_le_absE {a b : Site m s} (h : blkS a ≠ blkS b) : 2 ≤ absE M a b := by
+/-- Between different blocks the magnitudes are at least `H - 22`. -/
+lemma big_absE {a b : Site m s} (h : blkS a ≠ blkS b) : 1002 ≤ absE M a b := by
   have key : ∀ {a b : Site m s} (i : Gate (Br s)), blkS a = some i → blkS b ≠ some i →
-      2 ≤ absE M a b := by
+      1002 ≤ absE M a b := by
     intro a b i ha hb
     have h1 := abs_le.1 (absE_gate_approx M ha hb)
     have h2 := one_le_hS a
@@ -171,6 +172,9 @@ lemma two_le_absE {a b : Site m s} (h : blkS a ≠ blkS b) : 2 ≤ absE M a b :=
     · have := key j hb (by rw [ha]; simp)
       rwa [absE, Esite_skew, abs_neg] at this
   · exact key i ha (by rw [← ha]; exact Ne.symm h)
+
+lemma two_le_absE {a b : Site m s} (h : blkS a ≠ blkS b) : 2 ≤ absE M a b := by
+  have := big_absE M h; omega
 
 /-! ### Sums over a subset of a gate -/
 
