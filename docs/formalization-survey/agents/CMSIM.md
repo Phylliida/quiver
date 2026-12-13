@@ -234,3 +234,19 @@ NEXT: (d) Extract.
   pair via Msite zero diagonal), copy projection of doubled state (sg c · gsc o scaling), compare with
   target via markers ⇒ site-preserving, d = false (copy exchange ⇒ E a (other a) = 0), exact X, Y ⇒
   walk_of_states ⇒ |u c| ≥ 184 n_c.
+- PairMore.lean DONE: dstep, MarkQ, markQ_pair, dstep_invol, back_one, **pair_back**.
+- CopyPairs.lean DONE: swapM, actC, vC, mkV, Bst_mk, good_copy, charge_mk, symm_copy, mateOf,
+  isMate_mateOf, pairword_sites, **copy_pairs**: copy word u (rows end at π-pullback) ⇒ site list L of
+  copy c with 2|L| ≤ |u| and gmutateSeq u B0 = L.foldl smove B0.
+- NEXT CopyWalk.lean: Proj (doubled ↔ single state, sg c · gsc scaling), marker rows fixed, compare
+  with target ⇒ site-preserving, exclude exchange, exact X,Y ⇒ walk_of_states; then Main.lean.
+- CopyWalk.lean DONE: Phi_sg, Proj/proj_smS/proj_foldl, zero_row_foldl, **copy_final** (markers ⇒ π
+  site-preserving; copy exchange ⇒ E_{a,other a} = 0 contradiction; exact unscaled rows),
+  **copy_walk**: ∃ n, 184 n ≤ |u c| ∧ LWalk n (liftC C) (liftC C').
+- NEXT Main.lean: lower_bound, gmutEquiv_iff_halts, exact distance, Fin N reindex (FinEnum.equiv?).
+- Main.lean DONE (builds): **lower_bound**, **gmutEquiv_iff_halts**, **distance_eq** (natural type),
+  FinEnum Bool instance, card_vtx (= 5m+930s+239), vtxEquiv (computable, FinEnum.equiv + finCongr),
+  BN, **BN_skew**, **BN_even**, **P6_mutEquiv_iff**, **P6_distance**. CheckAxioms: all standard.
+  Goals (1) and (2) COMPLETE, unconditional.
+- NEXT (3) trace extraction: trace_walk (∃ n, 368 n ≤ L ∧ UWalk n C C_*), then list-valued walks
+  containing the forward run (Sublist argument: stutter / forward / backward step cases).

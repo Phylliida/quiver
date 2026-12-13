@@ -5,6 +5,7 @@ import QuiverMutation.CounterSim.Pairing
 import QuiverMutation.CounterSim.StateWord
 import QuiverMutation.CounterSim.Syllable
 import QuiverMutation.CounterSim.Walk
+import QuiverMutation.CounterSim.Main
 
 /-! Axiom check for the CounterSim (P6) headlines proved so far. -/
 
@@ -42,3 +43,17 @@ import QuiverMutation.CounterSim.Walk
 #print axioms CounterSim.reduceW_spec
 #print axioms CounterSim.lemma9
 #print axioms CounterSim.walk_of_states
+#print axioms CounterSim.perm_fix_out
+#print axioms CounterSim.out_free
+#print axioms CounterSim.extract_copies
+#print axioms CounterSim.pair_back
+#print axioms CounterSim.copy_pairs
+#print axioms CounterSim.copy_final
+#print axioms CounterSim.copy_walk
+#print axioms CounterSim.lower_bound
+#print axioms CounterSim.gmutEquiv_iff_halts
+#print axioms CounterSim.distance_eq
+#print axioms CounterSim.BN_skew
+#print axioms CounterSim.BN_even
+#print axioms CounterSim.P6_mutEquiv_iff
+#print axioms CounterSim.P6_distance
