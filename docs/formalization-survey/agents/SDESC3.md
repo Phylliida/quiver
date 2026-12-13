@@ -10,6 +10,8 @@ valid correctness (reuse MoveInv framework), termination with explicit polynomia
 `SimpleDesc/PhaseCheckAxioms.lean`.
 
 ## Current state
+**PAUSED for harness restart (2026-12-12). See HANDOFF at the end.** M1-M4 done: rule, soundness
+(`descendPh_sound`), fold endpoint (`fold_endTot`), validity (`descendPh_valid`); termination (M5/M6) not started.
 2026-12-12: PHASE 1 DONE. PHASE-PROOF.md (521 lines, §0-§13) + phase_check.py (parts A folds, B loop, C seed 3714
 reproduces note's 384 folds / 47 fallbacks); all checks pass seeds 11, 12 (output in /tmp/sdesc3_phase_check.txt).
 No gap found. Status message sent (Phase 1 + Lean plan M1-M6, ~5k lines).
@@ -69,3 +71,67 @@ phase,callLoop}, stepPh, loopPh, descendPh). Building (log /tmp/sdesc3_build.txt
   loopPh_frame, **descendPh_sound** (same conclusion as descend_sound). PhaseCheckAxioms.lean: axioms clean.
   Build: `lake build QuiverMutation.SimpleDesc.PhaseCheckAxioms`.
   NEXT (M2 rest + M4): fold endpoint theory (t = sorted total R*(p) ≥ 0) via sorted_unique on ↥C; then validity.
+- refl_mem_S / refl_e_add_d generalized to any product-closed Gp (for W(J)-restricted words). PhaseEnd.lean BUILDS:
+  EndTot (sorted total), endTot_unique, pre_letter (any sign), pre_word, regG_append, regG_nonneg, EndTot.nonneg.
+  NEXT: PhaseFold.lean: qW, p_add, qW_fire, corr_sort, gsJ, group_play, fold_formula, fold_mem, fold_endTot.
+- PhaseFold.lean BUILDS: qW, p_add, qW_fire, corr_sort, extC_add_single, gsJ, group_play, fold_mem, fold_formula,
+  **fold_endTot** (Theorem 4.1 value form: W' − W = sorted total of p_C(W), = 0 off C; for every integral f).
+
+### HANDOFF PLAN (validity M4), written before the PhaseGen refactor
+1. Refactor PhaseGen: POk/COk get a Prop `Rj` for rej outcomes (True for soundness, False for validity); P and R
+   get the phase start W₀ as first argument (P W₀ A W); ElemOK.fire gets hypothesis `0 < c.p W i`; new field
+   `sweepFire : ∀ W₀ A W i, P W₀ A W → i ∈ c.posList W₀ → i ∉ A → POk (P W₀) .. (insert i A) (chk (fire W i))`
+   (sweep_ok supplies i ∉ A from posList nodup); callLoop_ok: R W₀ A W → P W ∅ W. Update elemOK_sound.
+2. Validity invariant VP W₀ A W := Legal ∧ 31H < 32 ht W ∧ W₀ ≤ W ∧ (∀ l ∈ A, W₀ l + 1 ≤ W l) ∧
+   (∀ l, W l ≠ W₀ l → l ∈ A) ∧ 0 ≤ W₀ ∧ A ⊆ S. Sweep positivity: p W i ≥ p W₀ i (changes on A ∌ i, G ≤ 0 off-diag).
+3. g bound: Σ_{l∈C} h_l ≤ H − ht W < H/32, d ≤ 6 (AffClass.affB_bound via AffB from AffData? or direct) ⇒ 4g < ht W.
+4. Lemma 7.1 (non-strict) via Valid.pair_pos on (−Y', e_i + k d) for large k (no F2 needed): h(Y') ≥ −g/L.
+5. Flip guards: simple firing (pair_pos with γ_i, b ≤ H/2, ht > 31H/32), fold (7.1 + g bound), fallback
+   (pair_pos with β = e_i + kd, k ≥ 1 from h_i ≤ g < ht/4). Zero heights: real roots (Valid.height_ne).
+6. Outer: equal heights / close pair R ≥ 3 / pdiv zero as in SDESC ValidRun (step_ne_reject, flip_arith).
+- HANDOFF step 1 DONE: PhaseGen refactored (P/R take W₀; POk/COk take Rj; ElemOK.fire needs 0 < p; new
+  ElemOK.sweep field; posList_nodup); PhaseSound instance updated (Rj := True). All builds, axioms clean.
+- GrowOK now has `le6 : ∀ l, b l ≤ 6` (cap ⇒ marks ≤ 6 WITHOUT classification; used for the g bound). Builds.
+- Validity design (PhaseValid.lean, in progress): structure VP U Mt c W₀ A W {legal, big : 31H < 32 ht W,
+  mono : W₀ ≤ W, fired : ∀ l ∈ A, W₀ l + 1 ≤ W l, supp : W l ≠ W₀ l → l ∈ A, nonneg : 0 ≤ W₀, inS : A ⊆ S,
+  y0 : W₀ y = 0}; R W₀ A W := VP W ∅ W; Q := True; Rj := False. Needed lemmas: hcheck_cont/hcheck_rej,
+  flip_arith3 (2b ≤ H, 32H' > 31H, D(H',b,a) > 0, H < 2(ab − H') ⇒ False), root_mem_S (Mt ext u real root,
+  copy of refl_mem_S induction), lev invariance under C-supported changes (bil_col_d), lemma71_arith
+  (∀ k:ℕ, 0 < a² + (h+kg)² − (kL − p)a(h+kg), g,a,h ≥ 1 ⇒ aL ≤ g), find_mem with positivity, sweep positivity
+  p W₀ i ≤ p W i (lower_obtuse), g bound: g ≤ 6 Σ_C h ≤ 6(H − ht W) ⇒ 16g < 3H.
+- PhaseValid.lean part 1 BUILDS: hcheck_cont, hcheck_rej, flip_arith3, lemma71_arith, root_mem_S, legal_root.
+  Next: part 2 (VP structure, chk_valid, fire_valid, p_mono, VP_reset), part 3 (aff_valid: fold via fold_endTot +
+  lemma71 with j ∈ C, β_k = ev j + k d via string_root; fallback via flip_arith1), part 4 (elemOK_valid,
+  callLoop_valid, stepPh_ne_reject [copy SDESC step_ne_reject pieces], loopPh_ne_rejected, descendPh_valid).
+- PhaseValid part 2 BUILDS: VP (+Hpos), VP.reset, VP.Wy, VOk, chk_valid, posList_pos, ht_fire, hhv, tgt_ne, ne_y,
+  p_mono, fire_valid. Next: comp helpers (g bound, lev_invar, root_e_add_d, beta_root) + aff_valid.
+- PhaseValid part 3 BUILDS: find_pos, root_e_add_d, beta_root, dsum_eq, lev_invar, g_bound, **aff_valid** (fold flip
+  via lemma71_arith + pair_pos on (−Y', e_j + k d); fallback via flip_arith1). Next: elemOK_valid, callLoop_valid,
+  stepPh_ne_reject (copy SDESC pieces), loopPh_ne_rejected, descendPh_valid.
+
+## HANDOFF (after M4, 2026-12-12) — precise state for the successor / resume
+Build: `cd lean && lake build QuiverMutation.SimpleDesc.PhaseCheckAxioms` — all green, no sorry, axioms
+propext/Classical.choice/Quot.sound only. Files (2515 lines): PhaseRule, PhaseGen, PhaseTrans, PhaseLegal,
+PhaseSound, PhaseEnd, PhaseFold, PhaseValid, PhaseCheckAxioms (all in lean/QuiverMutation/SimpleDesc/).
+DONE headlines:
+- `descendPh_sound (hU) (hd : descendPh F U h₀ fuel = .ok E h)`: as SimpleDesc.descend_sound (any fuels).
+- `descendPh_valid (hU) (hV : Valid U h₀ P) F fuel`: never `.rejected`; `.ok E h` ⇒ columns = Π up to σ.
+- `fold_endTot`: rounded fold adds exactly the sorted total (≥ 0, supported on C), for every integral f.
+- generic `ElemOK`/`POk`/`COk` framework (PhaseGen): P W₀ A W, R W₀ A W, Q, Rj; fields fire (with 0 < p),
+  sweep, aff, stop, indef, indef₀; lemmas sweep_ok … phase_ok, callLoop_ok.
+NOT DONE (M5/M6, termination with explicit fuel bound; paper PHASE-PROOF.md §2, §4.3, §8, §9):
+1. growth exactness (Cor. 2.5: indef ⇒ occupied set not PSD; needs Lemma 2.4 PD least vector ≤ 6 via the
+   extension trick + AffClass.affB_bound, and Lemma 2.2 leastness) — needed so every reset has a
+   UGPattern.pattern_lemma witness.
+2. inner fuel adequacy: growLoop ≤ 5n+1 increments (b ≤ 6, trivial from GrowOK.le6 + sum increasing), pdSort ≤
+   4m² (LinN.play_length_sq on ↥C, positive play), corrLoop ≤ |N(q⁰)| ≤ 96m² (§4.3: needs |𝓑| ≤ 8m² via
+   LinN.card_S_le, ‖Gv‖₁ ≤ 24 via sos_identity + d ≤ 6, q⁰ = Gz − L e_o from Affine.gsolve_spec + rounding,
+   Affine.Nset_fire_ncard), enlarge ≤ n+1 (each round inserts a new label), phases per call (§9).
+3. counting: calls (Lemma 8.1 bin22 drops, 8.2 nondecreasing starting heights after an exhausted call; needs an
+   "exhausted ⇒ all S-pairings ≤ 0" fact: stop W 1 arises only from posList = [] or chooseJ = none with the
+   occupied set sorted — add a `sorted` conjunct to a counting invariant), phases per call (§9: score monotone
+   via Witness; reset sets indefinite; (P2) p ≥ −2T on fired labels; (P3) sweep amounts ≥ initial pairings).
+   Suggested: a counting ElemOK instance with P W₀ A W := VP-like ∧ (∀ l ∈ A, p W l ≤ 0 after sorts?) — note
+   POk's `cont` invariant is checked mid-sort too, so sortedness must be tracked by a separate lemma on
+   sortComp/enlarge outputs rather than inside P.
+Paper/script: PHASE-PROOF.md (521 lines), phase_check.py — done, all checks pass (seeds 11, 12, 3714).

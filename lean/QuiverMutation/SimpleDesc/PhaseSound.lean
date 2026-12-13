@@ -83,7 +83,7 @@ def SQ (U Mt : Mat n) (c : Ctx n) (W : Vec n) (ε : ℤ) : Prop :=
   Legal U Mt c.y W ∧ (ε = 1 ∨ ε = -1) ∧ 0 < ε * c.ht W
 
 lemma chk_sound {U Mt : Mat n} {c : Ctx n} {W : Vec n} (hL : Legal U Mt c.y W) (A : Finset (Fin n)) :
-    POk (SP U Mt c) (fun _ => SP U Mt c ∅) (SQ U Mt c) A (c.chk W) := by
+    POk (SP U Mt c) (fun _ => SP U Mt c ∅) (SQ U Mt c) True A (c.chk W) := by
   unfold Ctx.chk
   rcases hcheck_cases c.H (c.ht W) with ⟨h, hp⟩ | ⟨ε, h, hε, hp⟩ | h <;> rw [h]
   · exact ⟨hL, hp⟩
@@ -105,9 +105,10 @@ lemma mulVec_extC_refl (C : Finset (Fin n)) (i : C) (u : C → ℤ) :
 
 /-- **Descent**: every nonnegative norm-2 vector of an affine component gives a reflection in the group of the
 columns `≠ y`. -/
-lemma refl_mem_S {C : Finset (Fin n)} {δ : C → ℤ} (hAD : Affine.AffData (GJ c C) δ) (hCS : ∀ l ∈ C, c.inS l) :
+lemma refl_mem_S {Gp : Mat n → Prop} (hmul : ∀ M N, Gp M → Gp N → Gp (M * N)) {C : Finset (Fin n)}
+    {δ : C → ℤ} (hAD : Affine.AffData (GJ c C) δ) (hgen : ∀ a ∈ C, Gp (reflMat (U + Uᵀ) (col Mt a))) :
     ∀ (N : ℕ) (u : C → ℤ), u ∈ UGFinite.S (GJ c C) → (∑ a, u a).toNat = N →
-      IsWgen (U + Uᵀ) (Function.update (col Mt) c.y 0) (reflMat (U + Uᵀ) (Mt *ᵥ extC C u)) := by
+      Gp (reflMat (U + Uᵀ) (Mt *ᵥ extC C u)) := by
   have hS := isCartanLike_sym hU
   have hG := hAD.gcm
   intro N
@@ -116,7 +117,7 @@ lemma refl_mem_S {C : Finset (Fin n)} {δ : C → ℤ} (hAD : Affine.AffData (GJ
   intro z hz hN
   by_cases hsimple : ∃ a, z = UGFinite.e a
   · obtain ⟨a, rfl⟩ := hsimple
-    rw [extC_e, mulVec_ev]; exact gen_inS hU hF (hCS a a.2)
+    rw [extC_e, mulVec_ev]; exact hgen a a.2
   push Not at hsimple
   have hQs : UGFinite.Q (GJ c C) z z = ∑ i, z i * UGFinite.Q (GJ c C) (UGFinite.e i) z := by
     simp only [UGFinite.Q_e_left]
@@ -144,8 +145,8 @@ lemma refl_mem_S {C : Finset (Fin n)} {δ : C → ℤ} (hAD : Affine.AffData (GJ
   have hii : bil (U + Uᵀ) (col Mt i) (col Mt i) = 2 := (hF.mv.root i).bil_self hS
   have hz' : z = UGFinite.refl (GJ c C) i (UGFinite.refl (GJ c C) i z) := (UGFinite.refl_refl hG i z).symm
   rw [hz', mulVec_extC_refl hU hF hc, reflMat_conj hS hii]
-  have hgi := gen_inS hU hF (hCS i i.2)
-  exact (hgi.comp hIH).comp hgi
+  have hgi := hgen i i.2
+  exact hmul _ _ (hmul _ _ hgi hIH) hgi
 
 
 lemma bil_self_eq (v : Vec n) : bil (U + Uᵀ) v v = 2 * (v ⬝ᵥ (U *ᵥ v)) := by
@@ -187,9 +188,9 @@ lemma bil_d_d : bil (U + Uᵀ) (Mt *ᵥ Ctx.marks (comp c.G A j) b) (Mt *ᵥ Ctx
   · rw [pr_symm, hF.pr_eq, mulVec_ev, bil_col_d hU hF hc hG hj haff hl, mul_zero]
   · simp [Ctx.marks, hl]
 
-lemma refl_e_add_d {i : Fin n} (hi : i ∈ comp c.G A j) :
-    IsWgen (U + Uᵀ) (Function.update (col Mt) c.y 0)
-      (reflMat (U + Uᵀ) (col Mt i + Mt *ᵥ Ctx.marks (comp c.G A j) b)) := by
+lemma refl_e_add_d {Gp : Mat n → Prop} (hmul : ∀ M N, Gp M → Gp N → Gp (M * N))
+    (hgen : ∀ a ∈ comp c.G A j, Gp (reflMat (U + Uᵀ) (col Mt a))) {i : Fin n} (hi : i ∈ comp c.G A j) :
+    Gp (reflMat (U + Uᵀ) (col Mt i + Mt *ᵥ Ctx.marks (comp c.G A j) b)) := by
   have hAD := affData_comp hU hF hc hG hj haff
   have hG' := hAD.gcm
   have hmem : (UGFinite.e (⟨i, hi⟩ : comp c.G A j) + (fun a : comp c.G A j => b a)) ∈
@@ -202,7 +203,7 @@ lemma refl_e_add_d {i : Fin n} (hi : i ∈ comp c.G A j) :
         Affine.Q_delta_left hAD, Affine.Q_delta_right hAD]
       norm_num
       exact Affine.Q_delta_left hAD _
-  have := refl_mem_S hU hF hc hAD (comp_inS hG hj) _ _ hmem rfl
+  have := refl_mem_S hU hF hc hmul hAD hgen _ _ hmem rfl
   rwa [extC_add, extC_e, mulVec_add, mulVec_ev, ← marks_eq hG hj] at this
 
 /-- The fallback reflection keeps the target legal (any `k`). -/
@@ -213,7 +214,9 @@ lemma legal_fallback {W : Vec n} (hL : Legal U Mt c.y W) {i : Fin n} (hi : i ∈
   refine legal_refl hU hF hL ?_
   rw [mulVec_add, mulVec_smul, mulVec_ev]
   exact string_mem hS ((hF.mv.root i).bil_self hS) (bil_col_d hU hF hc hG hj haff hi) (bil_d_d hU hF hc hG hj haff)
-    (gen_inS hU hF (comp_inS hG hj i hi)) (refl_e_add_d hU hF hc hG hj haff hi) k
+    (gen_inS hU hF (comp_inS hG hj i hi))
+    (refl_e_add_d hU hF hc hG hj haff (fun M N hM hN => hM.comp hN)
+      (fun a ha => gen_inS hU hF (comp_inS hG hj a ha)) hi) k
 
 end Comp
 
@@ -246,7 +249,8 @@ lemma legal_fold {W : Vec n} (hL : Legal U Mt c.y W) :
         omega)
       (fun i _ => (hF.mv.root i).bil_self hS) (fun i hi => bil_col_d hU hF hc hG hj haff hi)
       (bil_d_d hU hF hc hG hj haff) (fun i hi => gen_inS hU hF (comp_inS hG hj i hi))
-      (fun i hi => refl_e_add_d hU hF hc hG hj haff hi) _ f hfs rfl
+      (fun i hi => refl_e_add_d hU hF hc hG hj haff (fun M N hM hN => hM.comp hN)
+        (fun a ha => gen_inS hU hF (comp_inS hG hj a ha)) hi) _ f hfs rfl
     rwa [← mulVec_eq_sum_col] at this
   obtain ⟨P, hP, hv⟩ := hL
   refine ⟨trM (U + Uᵀ) (Mt *ᵥ d) (Mt *ᵥ f) q * P, hT.comp hP, ?_⟩
@@ -291,9 +295,10 @@ lemma corrLoop_legal {J : Finset (Fin n)} (hJ : ∀ l ∈ J, c.inS l) :
 
 /-- **The elementary actions are sound.** -/
 lemma elemOK_sound (F : Fuel) :
-    ElemOK c F (SP U Mt c) (fun _ => SP U Mt c ∅) (SQ U Mt c) where
-  fire A W i hP hi := chk_sound (legal_fire hU hF hP.1 hi) _
-  aff A b W j hP hG hj haff := by
+    ElemOK c F (fun _ => SP U Mt c) (fun _ _ => SP U Mt c ∅) (SQ U Mt c) True where
+  fire _ A W i hP hi _ := chk_sound (legal_fire hU hF hP.1 hi) _
+  sweep _ A W i hP hi _ := chk_sound (legal_fire hU hF hP.1 (posList_inS hi)) _
+  aff _ A b W j hP hG hj haff := by
     unfold Ctx.affOp
     split_ifs with h1 h2
     · exact hP
@@ -303,12 +308,12 @@ lemma elemOK_sound (F : Fuel) :
         exact chk_sound (corrLoop_legal hU hF hc (comp_inS hG hj) _ _ _
           (legal_fold hU hF hc hG hj haff hP.1) hW') _
     · exact chk_sound (legal_fallback hU hF hc hG hj haff hP.1 (find_mem h1 c.y) _) _
-  stop A W hP := ⟨hP.1, Or.inl rfl, by simpa using hP.2⟩
-  indef A b W j hP _ _ _ := hP
+  stop _ A W hP := ⟨hP.1, Or.inl rfl, by simpa using hP.2⟩
+  indef _ A b W j hP _ _ _ := hP
   indef₀ W W₁ hP _ := hP
 
-lemma callLoop_sound (F : Fuel) (k : ℕ) : COk (SQ U Mt c) (c.callLoop F k 0) :=
-  callLoop_ok (elemOK_sound hU hF hc F) (fun _ _ h => h) k 0
+lemma callLoop_sound (F : Fuel) (k : ℕ) : COk (SQ U Mt c) True (c.callLoop F k 0) :=
+  callLoop_ok (elemOK_sound hU hF hc F) (fun _ _ _ h => h) k 0
     ⟨legal_zero _ _ _, by simpa [Ctx.ht] using hF.pos c.y⟩
 
 end Frame
