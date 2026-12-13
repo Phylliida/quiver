@@ -1,4 +1,4 @@
-import QuiverMutation.IceComp.EvalLemma
+import QuiverMutation.IceComp.Escape
 
 /-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
 
@@ -9,3 +9,14 @@ import QuiverMutation.IceComp.EvalLemma
 #print axioms IceComp.inv_base
 #print axioms IceComp.inv_step
 #print axioms IceComp.ev_sign
+#print axioms IceComp.lp_inj
+#print axioms IceComp.vw_unique
+#print axioms IceComp.omega_act
+#print axioms IceComp.inv_word
+#print axioms IceComp.pair_sign
+#print axioms IceComp.mat_run
+#print axioms IceComp.mat_ne_zero
+#print axioms IceComp.psl
+#print axioms IceComp.cfg_pair
+#print axioms IceComp.run_fire
+#print axioms IceComp.einv_move

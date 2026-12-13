@@ -74,3 +74,57 @@ Axioms: propext, Classical.choice, Quot.sound only.
    Alternative: Mathlib `Monoid.CoprodI` + `CoprodI.Word` (heavier API).
 4. Then Escape (Thm 5.1), Compress (6.1/6.2), Refl (§7, reuse Tang.Lam/refl/PingPong), Amalgam (8.1-8.3,
    iterated `Monoid.PushoutI`), Ext (8.4), Oracle (use-principle lemma), Main. Plan in ICEC-PROOF.md §10.
+
+## ICEC2 (session 2, 2026-12-12)
+### Goal (this session)
+Iterate Lemma 4.1 along words; Lemma 4.2 (pairing); free-product tree layer (§4); escape theorem (§5) as far
+as possible; prioritize the lower bound WP ≤_T IceReach.
+### Current state
+- Start: CheckAxioms builds (Defs, Block, Gram, Eval, Lin, EvalLemma; axioms clean).
+### Log
+- Idea (lower bound, group side): Lemma 8.3 (`u ≠ 1 ⇒ [x, ι(u)] ≠ 1 in J`) WITHOUT amalgam normal forms, via a
+  permutation representation J → Perm(B₀), B₀ = G × ℤ^Ω: d ↦ left mult L_d, s_d ↦ "reflection in each right
+  coset of ⟨d⟩" (s_d(d^n y) = d^{-n} y, coset reps chosen); for d_{0'} choose reps with v_{0'} = c(g),
+  c(1)=0, c(g)=1 else. Then the commutator moves (1,0) to (1,∓2e_{0'}). Saves Amalgam for the lower bound.
+- Idea (escape, lower bound only): Cor 5.2 needs only "two vertices of one half-split block stay at different
+  locations" (no counting): different old locations ⇒ different new locations is preserved by a move.
+- DESIGN (escape, formal). Files: `Tree.lean` (Γ = Mathlib `CoprodI (fun _ : Fin m => Multiplicative (Fin 8→ℤ))`,
+  `ofi i n`, `act : Γ →* Perm (Vec m)` = lift of `tv`, syllable lists `List (Fin m × (Fin 8→ℤ))` with `lp`
+  (product), `Red`, `ft`/`lt'` (first/last type), `linv`; **`lp_inj`** (normal-form uniqueness from
+  `Word.equiv.symm.injective`); views `Vw g g' i j n x h :⟺ Red x ∧ ft x ≠ some i ∧ lt x ≠ some j ∧ (x=[]→j≠i) ∧
+  g⁻¹g' = ofi i n * lp x * ofi j h` (arm n, chord x, tail h) + **view uniqueness**; `omega_act` isometry;
+  `inv_word` = Lemma 4.1 along a good reduced word). `Pair.lean`: Lemma 4.2 sign form for vectors
+  (`sign ω(ζ, tv i N ζ') = −sign Φζ · sign Φζ' · sign μ(N)`). `Config.lean`: `Cfg` = (s, g), `vec v = s_v •
+  act(g_v) e_v`, `mat = gram P0 vec`, `step` (g_w ↦ g_k ofi(1_a) g_k⁻¹ g_w if mat k w > 0), `mat_run =
+  gmutateSeq`; `SL` (same location), `View c p v := Vw (g p) (g v) p.1 v.1`, `I1 := ∀ p v, ¬SL p v → ∃ good
+  view`; (Z); packet sign law PSL: SL v v' → ¬SL v k → sign B_vk·r_v = sign B_v'k·r_v' (r = s·ε); germ c p y :=
+  sign(B_py)·r_p; firing lemma (fire S ⊆ packet q: g_w ↦ g_q ofi(1_{S_w}) g_q⁻¹ g_w). `Escape.lean`:
+  EInv c ap ρ₀ := signs ±1 ∧ I1 ∧ homogeneity off apex ∧ Cond(a) off apex [Cond a := ∀ y z outsiders,
+  DiffArm a y z → B_ay>0 → B_za>0 → B_zy>0] ∧ ApexCond [∀ outsiders y z of ap, germ y = ρ₀ → germ z = −ρ₀ →
+  B_zy > 0] (UNIFORM: first move has ρ₀ = σ = sign Σ_S ε h²; then (A1) needs no special first-move case).
+  Case split for new Cond(q'): A1 (rigid; old Cond, or old apex: ρ'=ρ₀ ApexCond, ρ'=−ρ₀ contradiction via
+  k∈S), A2 (one in S), B1 (mover/stayer, from new ApexCond), B2/B3 (seen through q: same arm = −tail of a's
+  view from q, by the chord-through-node lemma V3). Lower bound needs only: separation persists +
+  (Z) ⇒ after a nonempty escape sequence some within-block entry ≠ 0 ⇒ not a base matrix.
+- `Tree.lean` (lp_inj, vw_unique, act, omega_act, inv_word, inv_of_vw) and `Pair.lean` (**pair_sign** =
+  Lemma 4.2 sign form, residual bound via `abs_P0_le`: |P0| ≤ (L+1)H²+V) BUILD.
+- `Config.lean` BUILDS: Cfg, vec, mat, step, run, **mat_run** (mat (run c ks) = gmutateSeq ks (mat c)), mat_c0,
+  SL (equivalence), View (= Vw on g's), I1, View.not_SL/transport/shift, vec_of_view, mat_view,
+  mat_eq_zero_of_SL, mat_ne_zero (Z), **psl**, germ, germ_view, **cfg_pair** (Lemma 4.2 on configurations).
+- NEXT (planned proof of the move, all cases worked out): Fire.lean (run_fire: firing residents S of q gives
+  s flipped on S, g_w ↦ g_q ofi(nS) g_q⁻¹ g_w), Tree additions vw_through (chord through node: views (n,x,h),
+  (n',x',h') from gH_i, n≠n' ⇒ Vw gy gz j l (−h) (linv x ++ (i,n'−n)::x') h') and vw_back (resident:
+  Vw ga (g·ofi i hv) j i (−h) (linv x) (hv−n)). Escape step: new apex vertex := q itself, ρ₀' := rr c q.
+  Groups: M = outsiders of q with mat q w > 0, St = < 0, R = SL q. Facts N1–N9 (see ICEC2 notes in head):
+  new hom follows from psl alone; new Cond by cases (S,S)/(S,R): same loc; (S,G(a)): A2; (G(a)∪R∖S)²: A1
+  (old Cond or old apex: rr a = ρ₀ → ApexCond; rr a = −ρ₀ → contradiction with k ∈ S); mover/stayer pair: B1
+  via new ApexCond; G' with G'∪R: B2/B3 same arm (−tail of a's view from q).
+- Tree additions (vw_through, vw_back, good_neg, goodL_through) and `Fire.lean` (run_fire, nS_of_SL, sign_res,
+  nS_out, `Rigid` with hvec/hmat/SL_iff/view/view', oneS bounds, good_oneS, good_sub_oneS) BUILD.
+- NOW: `Escape.lean` = DiffArm, Cond, EInv, MoveHyp, facts F_tri..F_cond', theorem einv_move.
+- **MILESTONE**: `Escape.lean` BUILDS with **einv_move** (Theorem 5.1 inductive step: EInv preserved by a
+  packet move at a non-apex packet; new apex q, value rr c q; all cases A1/A2/B1/B2/B3 + old-apex). Axioms clean.
+  Also: same_arm, a1_old, a_part, cond', hom', apex', i1', germ_q, cross, new_letter, old_letter.
+- NEXT: First.lean (first move: c0, fire S ⊊ block i: EInv (run c0 S) k σ, σ = sign Σ_S ε h², needs (P)),
+  separation persistence (¬SL c v w → ¬SL c' v w under a move), escape sequences, Cor 5.2
+  (after nonempty escape sequence some within-block entry ≠ 0), then Thm 6.1 compression.
