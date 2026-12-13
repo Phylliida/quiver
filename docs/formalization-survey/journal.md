@@ -437,3 +437,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 21:00 SDESC2 FINAL verified: 28 std headline lines, descend_terminates_free_poly fuel 10^7(n+1)^15 Z^2+1. Item 4 entries/Costed not done. Commit. Slot -> ICEC2.
 - 2026-12-12 21:01 ICEC2 launched (opus) = aa8b1fdb6a020155f. Running: AFFCLASS, ICEC2. Pending user: SDESC3 (GROWTH-DESCENT) + Dynkin-marks item for AFFCLASS.
 - 2026-12-12 21:01 AFFCLASS FINAL verified: 19 std headlines, no sorry; Nbound_cls_le 4·10^7(n+1)^8 Z^2. Commit + SURVEY rows. Slot free; queue: SMALL3B, CMSIM, BOONEDEG (+SDESC3 pending user). Launch SMALL3B.
+- 2026-12-12 21:02 SMALL3B launched (opus) = a672dcdcefa3d3ba9 (Irrational/Gen*, CEFam new files). Running: ICEC2, SMALL3B. Queue: CMSIM, BOONEDEG; pending user: SDESC3 + Dynkin marks.
