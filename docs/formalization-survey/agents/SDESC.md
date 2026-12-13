@@ -9,7 +9,43 @@ Phase 2: Lean in `lean/QuiverMutation/SimpleDesc/`: computable rule on integer m
 root-system language, update bound, Costed cost bound; stretch: `decidePolySimple` like `E2E/A_XN6.lean`.
 `SimpleDesc/CheckAxioms.lean`.
 
-## Current state
+## Current state (2026-12-12, end of session; HANDOFF below)
+Phase 1 DONE (SDESC-PROOF.md, sdesc_check.py, status sent). Phase 2 started: `SimpleDesc/{Rule,Basic,Step,
+CheckAxioms}.lean` build (644 lines, no sorry; axioms = propext/Classical.choice/Quot.sound).
+Build: `lake build QuiverMutation.SimpleDesc.CheckAxioms`.
+
+## HANDOFF (precise next steps for a successor)
+Files: Rule.lean (definitions: Kc, capC, symA, ev, isCand, cands, better, argBest, choosePair, elig, stepZ,
+searchLoop, search, shiftK, colOp (= updateCol of 1), pdivMat, Out, kOf, betaOf, aOf, hNew, stepPair, step, act,
+Res, loop, signMat, descend). Basic.lean (argBest_mem/min, choosePair_spec, choosePair_none, lower_obtuse = L1.3,
+bilE, pr (+ algebra lemmas), col, congr_apply: (MᵀEM) i j = bilE E (col M i) (col M j), symA_congr).
+Step.lean (UnitDiag, stepZ_some, searchLoop_induct, ZInv (norm 2, ≥0, support ⊆ V), search_spec, betaOf_none/some,
+pr_beta_self, col_colOp, col_pdiv, pr_refl_self, choosePair_ne, diag_step = L1.1, heights_step = L1.2 positivity).
+NEXT, in order (paper refs to SDESC-PROOF.md):
+M2 Frame.lean (Theorem item 2 / Lemma 2.2 in library language): invariant `MoveInv S γ` (Moves.lean, needs
+  `IsCartanLike S`, S = U+Uᵀ) for the ghost frame γ_j = img(col M_tot j), img γ v = Σ_c v c • γ c, with
+  hG: symA E i j = bil S (γ i) (γ j). Needed lemmas: (a) MoveInv invariant under column negation (IsWgen depends
+  only on reflMat S (±γ j); reflMat_neg) and under column swap; (b) `WordOther S γ y` = products of reflMat S (γ j),
+  j ≠ y; MoveInv γ → WordOther P → MoveInv (update γ y (P *ᵥ γ y)) by MoveInv.move with ε=1; (c) conjugation
+  reflMat S (W v) = W * reflMat S v * W⁻¹ for WordOther W (isometry; cf. Weyl.reflMat_mulVec_conj which assumes
+  IsW); (d) search: img γ z = P *ᵥ γ j₀ with P WordOther (each addition is reflMat S (γ j), pr E z (ev j) = −1,
+  eligible j ≠ y since 2h_j ≤ h_y, h > 0); (e) string: s_{f_{m+1}} = s_{f_m} s_{f_{m−1}} s_{f_m}, so reflMat S β̂ is
+  WordOther; reflection step = (b) + negation; (f) pair division = j+1 alternating moves along f_m = y + m(x−y)
+  (slots hold (f_odd, f_even)), then swap if j odd, then negate y. Then induct over `loop`; start frame =
+  columns of signMat (negations of `simple`; for n = 1 there is no pair, handle directly or use the negation lemma
+  proved from MoveInv fields, not from moves).
+M3 Valid.lean (items 3): valid ⇒ never rejects (Lemma 2.5 via UserImpl.pair_pos_of_obtuse; check its hypotheses)
+  and output = simples up to order (dyer_simple_system with w = 1).
+M4 Count (items 1): Lemma 1.2 monotonicity (needs kOf ≥ 0 and 2a ≥ R from shiftK: k ≤ R/(2L) floor), §3 affine
+  lemmas (reuse Affine.AffData, card_classes_le), §4 bins/runs/stretches, §5-8 (pattern_lemma, play_length_sq),
+  §9 assembly: `loop (N n H₀ + 1)` never returns outOfFuel. §10 bits, Costed cost. This is the bulk (≈5k lines).
+Testing note: #eval of `loop` is very slow in the interpreter (closure matrices; searchLoop recomputes z ᵥ* A);
+materialize via Arrays for tests (see /tmp/sdesc_test.lean pattern: matz/vecz). Two small cases (3×3, 4×4) agreed
+with Python; job sdesc-lean-x2 (6 small n≤4 cases, /tmp/sdesc_x2.lean) produced no output in ~30 min and was
+stopped (interpreter cost, not a proof issue). A successor wanting a runtime cross-check should add an Array-based
+executable copy of `step` and prove it equal to `step`.
+
+## Older state
 2026-12-12: started. Read COMMON.md and the six notes (LOCAL, STATELESS, GRAM, PARTNER, LAZY, ONE-WAY).
 
 ## Plan
@@ -45,6 +81,20 @@ root-system language, update bound, Costed cost bound; stretch: `decidePolySimpl
   maxratio 1.27e-13). Affine max updates/Z = 0.43..5.8 for n=3..8 (1660 updates, Z=288 at n=7 vs bound 3.9e22).
   Added explicit paragraph on shifts with indefinite C after Lemma 3.4, and §12 results.
 - PHASE 1 DONE. Next: status message, then Phase 2 (Lean).
+
+- Status message sent (Phase 1). Phase 2 started.
+- SimpleDesc/Rule.lean builds: computable `step`, `loop`, `descend` (argBest instead of List.argmin: the Lex ℤ×ℤ
+  order instance is noncomputable). #eval note: matrices are closures; materialize (Array) for testing; `lake env
+  lean` can block on the lake lock when other agents build (timings unreliable). Cross-check job sdesc-lean-xcheck.
+- SimpleDesc/Basic.lean builds: choosePair_spec/none, lower_obtuse (L1.3), bilE/pr calculus, congr_apply, symA_congr.
+
+- Rule.lean restructured: step = match choosePair → stepPair (helpers kOf, betaOf, aOf, hNew); colOp = updateCol.
+- Step.lean builds: stepZ_some, searchLoop_induct, ZInv, search_spec, pr_beta_self, col_colOp, col_pdiv,
+  diag_step (unit diagonal preserved).
+- KEY LIBRARY HOOK: `Moves.lean` `Reachable S γ` (frames from the standard basis by moves γ_i ↦ ±s_{γ_j}γ_i) +
+  `Reachable.moveInv` (real roots, IsWgen ↔ IsW, e_k = ±Mγ_l) = item 2 of the theorem in library language.
+  Plan M2: prove final ghost frame (columns of M_tot, S = U+Uᵀ) is Reachable: each SDESC reflection = word of
+  moves (s_β = w s_x w⁻¹, w in ⟨s_{γ_j}: j≠y⟩); pair division = j+1 alternating moves along the string.
 
 ## Phase 2 plan (Lean, lean/QuiverMutation/SimpleDesc/)
 1. Rule.lean: computable `step`/`run` on (E : Mat n, h : Vec n) with fuel; pair choice via List.argmin on Lex key.
