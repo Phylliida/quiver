@@ -128,3 +128,24 @@ as possible; prioritize the lower bound WP ≤_T IceReach.
 - NEXT: First.lean (first move: c0, fire S ⊊ block i: EInv (run c0 S) k σ, σ = sign Σ_S ε h², needs (P)),
   separation persistence (¬SL c v w → ¬SL c' v w under a move), escape sequences, Cor 5.2
   (after nonempty escape sequence some within-block entry ≠ 0), then Thm 6.1 compression.
+- **MILESTONE**: `First.lean` (propP by decide, star configurations, first_cfg, **einv_first**, first_sep) and
+  `Chain.lean` (Mov, cfgE, Ev = valid escape sequences latest-first, MoveHyp.sep, **ev_inv** = Thm 5.1
+  invariant, ev_sep, **ev_offblock** = Cor 5.2 lower-bound part, **ev_ne_P0**) BUILD; axioms clean.
+  IceComp total 3212 lines.
+
+## HANDOFF (ICEC2, written mid-session; update at end)
+Build: `lake build QuiverMutation.IceComp.CheckAxioms` (imports Chain → First → Escape → Fire → Config →
+Pair → Tree → EvalLemma ...). DONE (Lean): §1 Lemma 1.1, §3 Lemma 3.1, §4 Lemma 4.1 (inv_word), Lemma 4.2
+(pair_sign, cfg_pair), configurations (mat_run: prin of the mutated base = mat (run c0 ks)), §5 Thm 5.1
+without (I4)/growth (ev_inv), Cor 5.2 lower-bound form (ev_ne_P0: after a nonempty escape sequence the
+principal part ≠ P0 A L o' for every o'). NOT needed for the lower bound: (I4), growth, search bound.
+NEXT for the lower bound (in order):
+1. Compress.lean (Thm 6.1): for a principal word ks, ∃ block word β and E with
+   gmutateSeq (ks.map some) B = gmutateSeq ((flatE E).map some) (gmutateSeq (blkword β) B) and
+   (E = [] ∨ Ev A L o' E) where o' = orientation after β (block_move gives μ_β B_P = baseM A L o' x').
+   Use gmutate_comm (GMat) for commuting residents (zero mutual entries via mat_eq_zero_of_SL + mat_run),
+   gmutate_gmutate (involution). Residents of the last packet are unchanged by firing it (MoveHyp.SL_q).
+   Then `base_reach`: IceReach-from-B_P target that is a base matrix ⇒ BlockReach (E = [] by ev_ne_P0 + prin).
+2. Refl (§7): ev Z, W·X = {φ(a)Xφ(b)⁻¹ : (a,b) ∈ M}; Lemma 7.1 injectivity; trivial stabilizer (7.3).
+3. Group side: J via permutation representation (journal idea) for Lemma 8.3; Lemma 8.4(f).
+4. Assemble wp_le_iceReach.

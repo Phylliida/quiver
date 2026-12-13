@@ -1,4 +1,4 @@
-import QuiverMutation.IceComp.Escape
+import QuiverMutation.IceComp.Chain
 
 /-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
 
@@ -20,3 +20,9 @@ import QuiverMutation.IceComp.Escape
 #print axioms IceComp.cfg_pair
 #print axioms IceComp.run_fire
 #print axioms IceComp.einv_move
+#print axioms IceComp.propP
+#print axioms IceComp.einv_first
+#print axioms IceComp.first_sep
+#print axioms IceComp.ev_inv
+#print axioms IceComp.ev_offblock
+#print axioms IceComp.ev_ne_P0
