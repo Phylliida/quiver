@@ -460,3 +460,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 22:59 PAUSE for harness restart (user request). Sent pause+HANDOFF to SDESC3 (ad55888631ffb20af) and CMSIM (abc9e808244169d15). After restart: resume both with "check your build first, then continue from your HANDOFF". Queue after them: ICEC4, BOONEDEG.
 - 2026-12-12 23:00 CMSIM paused cleanly (7 files 1761 l, HANDOFF written; next GateAlgebra.lean). Snapshot commit (build by agent; I build after restart).
 - 2026-12-12 23:01 SDESC3 paused cleanly: descendPh_valid + fold_endTot added (2.5k l, 9 files); next termination (HANDOFF). Snapshot commit; both agents paused -> tell user safe to restart.
+- 2026-12-12 23:21 User: harness restarted. Resuming SDESC3 + CMSIM (2 = cap).
+- 2026-12-12 23:24 SDESC3 FINAL (context): 14 std lines verified; descendPh_sound/valid, fold_endTot, PhaseGrow. Commit. Launch SDESC4 (termination T1–T5 from HANDOFF 2).

@@ -10,8 +10,9 @@ valid correctness (reuse MoveInv framework), termination with explicit polynomia
 `SimpleDesc/PhaseCheckAxioms.lean`.
 
 ## Current state
-**PAUSED for harness restart (2026-12-12). See HANDOFF at the end.** M1-M4 done: rule, soundness
-(`descendPh_sound`), fold endpoint (`fold_endTot`), validity (`descendPh_valid`); termination (M5/M6) not started.
+2026-12-12 (resumed after restart, build OK at ad882cd4 + PhaseGrow.lean). M1-M4 done: rule, soundness
+(`descendPh_sound`), fold endpoint (`fold_endTot`), validity (`descendPh_valid`). M5 started: PhaseGrow.lean
+(dominance invariant, clear-at-7 lemma, growth fuel). Context of SDESC3 nearly used up: see HANDOFF 2 at the end.
 2026-12-12: PHASE 1 DONE. PHASE-PROOF.md (521 lines, §0-§13) + phase_check.py (parts A folds, B loop, C seed 3714
 reproduces note's 384 folds / 47 fallbacks); all checks pass seeds 11, 12 (output in /tmp/sdesc3_phase_check.txt).
 No gap found. Status message sent (Phase 1 + Lean plan M1-M6, ~5k lines).
@@ -135,3 +136,33 @@ NOT DONE (M5/M6, termination with explicit fuel bound; paper PHASE-PROOF.md §2,
    POk's `cont` invariant is checked mid-sort too, so sortedness must be tracked by a separate lemma on
    sortComp/enlarge outputs rather than inside P.
 Paper/script: PHASE-PROOF.md (521 lines), phase_check.py — done, all checks pass (seeds 11, 12, 3714).
+
+## HANDOFF 2 (SDESC3, after PhaseGrow; termination plan in build order)
+Build: `lake build QuiverMutation.SimpleDesc.PhaseCheckAxioms` (green, 2678 lines, no sorry).
+PhaseGrow.lean (NEW, builds): `Dom G A D` (dominant: ≥1 on A, 0 off A, gb ≥ 0 on A), `Below G A b`
+(b ≤ every dominant D), `Obt G A`, `below_empty`, `Below.insert` (Lemma 2.2 insertion, j ∉ A),
+`below_step`, `growLoop_below` (ok ⇒ Below; indef ⇒ ¬∃ D, Dom ∧ D ≤ 6), `growLoop_ne_oof`
+(fuel > Σ_{l∈A}(6 − b_l) suffices; with b ≤ 6 so fuel 6n+1 always works).
+Remaining steps (each a file; all statements are in PHASE-PROOF.md):
+T1 `PhaseDom.lean`: PSDon G A (A obtuse, diag 2) ⇒ ∃ D, Dom G A D ∧ D ≤ 6. Per component C (use `comp`):
+   affine (¬PD): SimpleDesc.exists_affB + AffClass.affB_bound (d ≤ 6); PD: Lemma 2.4 = uncapped growth from e_j
+   stays on positive roots (Q ≤ 2, PD, even) — finitely many (LinN.card_S_le on ↥C) ⇒ θ with Gθ ≥ 0, Q(θ)=2,
+   θ ≥ 1 on C; extension node o with G' o l = −(Gθ)_l (index Option (Fin n) or Fin (n+1)) is AffB with null
+   (θ,1) (primitive: coordinate 1; PSD via UGPattern.psd_of_u; gen via Affine.ker_rat/cong_int) ⇒
+   affB_bound ⇒ θ ≤ 6. Sum over components. Then with growLoop_below: indef ⇒ ¬PSDon (Cor. 2.5) ⇒
+   UGPattern.pattern_lemma witness at every reset. Also ok+affine-report ⇒ b = primitive marks (Lemma 2.3:
+   Below + d dominant ⇒ b ≤ d, and b ∈ ℚd ⇒ b = d), needed for the mark-1 node of the fold.
+T2 Inner fuels: thread `Below` (and Obt, b = 0 off A) through insertAll/enlarge (like GrowOK); enlarge ≤ n+1
+   rounds (|A| grows, A ⊆ S, y ∉ S); pdSort ≤ 4|C|²: C PD from ok-report with some (Gb)_l > 0 (Lemma 2.1 SOS,
+   connected comp, cf. UGPattern.psd_of_u proof) then LinN.play_length_sq on ↥C (firings = UGCharge.fire);
+   corrLoop ≤ 96m²: §4.3 (q⁰ = Gz − L e_o via Affine.gsolve_spec on G_FF (PD ⇒ Inj), |w/L − f| ≤ 1/2 from
+   roundQ; ‖Gv‖₁ ≤ 24 (sos_identity, d ≤ 6) or the cruder ≤ 14Σd ≤ 14(2m+12) via column sums; |𝓑| ≤ 8m² via
+   card_S_le on ↥(C∖o) and complements; N(q⁰) ⊆ 𝓑 + {0..11}d; corrections = positive firings ⇒ ≤ |N| by
+   Affine.Nset_fire_ncard; mark-1 node: AffClass.affB_classify + AffFamily.exists_delta_eq_one).
+T3 Calls (§8): trace of loopPh (like SimpleDesc.Run); drop count via bin22 = Nat.log 2 (h^22) (2·31^22 < 32^22);
+   Lemma 8.2 needs "call ended exhausted ⇒ ∀ j ∈ S, p_j ≤ 0" (prove a `sorted` output lemma: stop W 1 comes from
+   posList = [] or chooseJ = none after sortComp left every occupied component nonpositive).
+T4 Resets (§9): per call, phase trace (p⁰_φ, T_φ); score monotone (UGCharge.Witness); (P2) p ≥ −2T on fired;
+   (P3) sweep amount ≥ initial pairing; counting ≤ 9241 per (i,r) + 231(Z+8).
+T5 Assembly: `descendPh_terminates`: F.grow ≥ 6n+1, F.enl ≥ n+1, F.pd ≥ 4n²+1, F.corr ≥ 96n²+1,
+   F.phases ≥ N_ph, fuel > N_it ⇒ ≠ outOfFuel; instantiate and bound O(n³Z²) phases.
