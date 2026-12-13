@@ -139,3 +139,47 @@ large ≤ Σ bins, small = unflipped refl with a·h(β) < H/4, runs/stretches: #
 Affine (§3, general ι: L3.1–3.3; L3.4/3.5 concrete with card_classes_le) → Stretch (§5, S1–S4) → abstract marks
 (§6–8, general ι; Lemma 6.1 via LinN.play_length_sq, 7.1 via UGPattern.pattern_lemma) → assembly §9.
 Parametric: hypothesis `AffBound κ` (every affine block on ≤ n nodes: ‖d‖₁ ≤ K, ‖d‖₁ − 2 < cap) + mark bound μ.
+- 2026-12-12 (after harness restart): build checked OK (8461 jobs). Starting target 3.
+#### Target 3 design (SDESC2)
+- Trace: `Run κ s L` (s : ℕ → Mat n × Vec n, ∀ τ < L, step = next M_τ, s (τ+1) = act). `loop κ (N+1)` = outOfFuel ⇒
+  Run of length N+1 (easy induction). Final: Run length ≤ N(n, H₀).
+- bin v = Nat.log 2 (v.toNat^4); Φ = Σ bins; large step lowers Φ (slot heights nonincreasing). Small step = no bin
+  change ⇒ unflipped reflection (pdiv j=0 included: β=e_x, a=2), new col y = e_y − aβ, others unchanged, 4·a·h(β) < H,
+  all used columns have 2h_c ≤ H.
+- Runs/stretches: #stretch starts ≤ #large + 1 + #(target changes inside runs); change times τ ↦ (#large before τ,
+  target τ) injective (Lemma 4.2(b), needs "equal heights ⇒ reject").
+- Stretch (fixed y, S = {c≠y : bin c < bin y}): p_τ c = A_τ y c, G = A restricted off y (fixed), p' = p − G t,
+  t = a e_i + a k δ; facts F1..F6 (see SDESC-PROOF §5).
+- Connectivity: own `Conn G J` (cut property) + tree certificate (dep/par; dep distinguishes grandparent ⇒ no
+  nodup lists) for Lemma 7.1 / 7.3(b) path bounds; components via ReflTransGen. Kind III J := minimal non-PD subset
+  of fired set (cut-connected by 2-partition argument) instead of a component.
+- Parametric: AffBound κ μ: every affine block (≤ n nodes) has primitive null d with Σd ≤ K, Σd ≤ cap+1, d_j ≤ μ.
+- Mono.lean (bins, step_shape, heights_le, small_step, eq_height_reject), Trace.lean (Run, Small, tgt, Phi,
+  small_facts, card_large_le, factA, no_return = L4.2(b)), Count.lean (chg/starts counting, IsStretch,
+  `Run.length_le`: L ≤ Φ + (1+Φ+(Φ+1)(n+1))·B given every stretch ≤ B; `run_of_loop`) all BUILD.
+#### Inner part plan (stretch bound), files in order
+Graph (Conn = cut-connected; tree certificate par/anc with anc v = insert v (anc (par v)), v ∉ anc (par v);
+comp via ReflTransGen; minimal non-PD set is Conn) → Aff (PSD null ⇒ kernel; L3.2 primitive generator d; L3.3;
+SOS identity zᵀGz = −½Σ G_jl d_j d_l (y_j−y_l)², y = z/d) → Path (L7.1 via pattern_lemma + tree bound
+T_v ≤ (dep+1)T_u + b·dep(dep+1)/2; L7.3 via tree Cauchy–Schwarz y_v² ≤ dep·Σ_anc Δ²) → SData (abstract stretch:
+S, G (global GCM: A on S×S, identity-like elsewhere), w, p, H, piv, ok, δ, k, a; facts; E0, L7.2) → Marks (chunks
+4n²+1, kinds, keys, per-key bounds) → Bridge (concrete → SData; L3.4, L3.5) → FreeBound (card_classes_le) → Final.
+Constants (mine): Kind I m ≤ 1+4P(K+1), P = 2310n+n²; III-indef m ≤ 2+4P; II m ≤ 1+224nD²·c; III-aff 2+O(nD²μ).
+- Graph.lean (CutConn, Tree + exists_tree + Tree.induction, comp/comp_cutConn/subset_comp, PDon,
+  exists_conn_nonPD) and Aff.lean (gv, PSDJ, AffB, rowsum_zero_of_psd, kernel_sign, exists_affB = L3.2,
+  affB_eq_of_psd = L3.3) BUILD. Next: Path.lean (L7.1 path_bound, L7.3 affine_bound over ℝ).
+- Path.lean BUILDS: gv_le_one/two, Tree.par_par_ne, `path_bound` (L7.1: T ≤ (2310|J|+|J|²)b), sos_identity (L3.1),
+  `affine_bound` (L7.3 core: c = min T/d, 0 ≤ T_j − c d_j ≤ d_j √(2|J|F)).
+#### Abstract stretch model (next: SData.lean, Kinds.lean) — precise math (N = card ι)
+SD fields: S G w K p H piv ok δ k a; R=p(piv); V=S.filter(2w≤H ∧ −K R≤p); C=comp G V piv; t=a•(e_piv+k•δ);
+g=Σδw; L=−Σ p δ. SF facts (ρ<ℓ): GCM G; w≥1 on S; piv∈S; R>0; p≤R on S; k≥0; k=0→a=R; R≤2a;
+k≥1→ a=R−kL ∧ 0<L ∧ R<2(k+1)L ∧ δ≥0 ∧ supp δ⊆C ∧ δ_piv≥1 ∧ Gδ≤0 on S; 4a(w_piv+k g)<H; pstep on S;
+Hstep; bin H const, H≥1; srch: piv∈V → AffB G (C ρ) d → [2(w_i+Σdw)≤H → (L_d≤0 ∨ 2L_d≤R) → k≥1] ∧ (k≥1 → δ=d);
+affb: AffB G J d → J⊆S → Σd ≤ K ∧ d ≤ μ.
+Derived: 16a(R−a) ≥ 3R² at shifts (x=kL ∈ [R/4,R/2]); qmono (p+G·T' nondecreasing on J ⇒ E0); L7.2 F+2P ≤ 2Σ q T.
+Kinds per full chunk (Ch=4N²+1): I ∃¬PSD C; II ¬I ∧ ∃k≥1; III else (F=pivots not PD by play_length_sq,
+J = exists_conn_nonPD, σ = max-R step with piv∈J). Key (kind, piv σ, log2 R σ), ≤ 3NZ keys.
+Per key m marks: I: m ≤ 1+4(2310N+N²)(K+1) [b=2(K+1)r]; III-indef: m ≤ 2+4(2310N+N²) [b=4r, last firing p=−R];
+II: J=C σ1 affine (Q(δ)≤0, PSD) δ=d; F/2+2P+2cL* ≤ 4N Qp², Qp ≤ 5rD, |L*|<2rD, (G) g≥H*/4 ⇒ c<1 [loss ≥ c g,
+4(w−v)<v from bins], (L) else L*>0 [J ⊆ V σm ⇒ J = C σm ⇒ srch shift δ=d ⇒ L>0]; 2P ≤ 104ND²r², P ≥ (m−1)3r²/16.
+III-aff: Qp ≤ 4rD, (L) ⇒ L*>R*/2 ⇒ c ≤ 64ND²r; T_i ≤ cμ+17μNDr; m ≤ 2+81μND².

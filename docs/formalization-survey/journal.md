@@ -421,3 +421,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 19:42 Wrote coordinator-checks/p6_lemma5.py (random valid z, all branches, ABAB/BABA, independent replay + F_r). Running in background (40 trials).
 - 2026-12-12 19:48 p6_lemma5 random run: 40/40 OK but t-counts {1:4,-1:6,0:30} (mostly trivial). Added targeted mode (trials=0): every branch × order × t=±1 (28 cases). Running in background.
 - 2026-12-12 19:52 P6 targeted check 28/28 OK (t=±1 every branch × order); random 40/40. Review verdict: no gap found; 3 small write-up notes posted to #quiverproofs. Proposed CMSIM formalization to user.
+- 2026-12-12 19:53 P6-PROOF.md clarifications incorporated by counter-machine-quiver; reviewed diff, committed.
+- 2026-12-12 20:02 SDESC2 target-3 milestone: Mono/Trace/Count/Graph/Aff/Path (3423 l total, no sorry); new files not yet in CheckAxioms but build standalone. Snapshot commit.
