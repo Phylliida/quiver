@@ -208,3 +208,15 @@ Reading PhaseRule/PhaseGrow/PhaseGen.
   corrLoop_ne_none, affOp_ne_oof (fuel (2n+12)·8n² < fc). Correction bound is cubic (crude ‖Gv‖₁ ≤ 2Σd); sos
   upgrade to 96m² optional (only `abs_gv_le`/`evG_le_of_z` would change, K = 12).
   Next: PhaseTP.lean (instance TP of ElemT, fallback ends call, Q = drop-or-exhausted), then T4 counting.
+- PhaseTP.lean plan: TP fields (big, mono, fired, supp, nonneg, inS, s0 [W₀ supp ⊆ S], p2, p3, start), TR = TP ∧
+  A ≠ ∅ ∧ posList ⊆ A ∧ ¬PSD, QC = W ≥ 0 ∧ supp ⊆ S ∧ (flip-drop ∨ chk-drop ∨ exhausted with 31H < 32ht < 32H).
+  Instance needs frame (fold_endTot: hU hF hc) → section variables; ctxOK_of_frame. phase_ne_cont for callLoop.
+- PhaseTP.lean COMPILES (TP/TR/QC, chk_tp, TP.fire, TP.add, TP.p_mono, phase_ne_cont, corrLoop_sorted,
+  ctxOK_of_frame, aff_tp [fold via fold_endTot; fallback never cont (Lemma 5.4)], elemT_tp).
+  Next PhaseCount.lean: score, score_step, AllNonpos, card_nonpos_le (fibers (i, Nat.log 2 T_i) ≤ 9241),
+  card_pos_le (232^m ≤ 231^m σ, Bernoulli 232^231 ≥ 2·231^231), resets_le, callLoop_ne_oof, callLoop_qc.
+- PhaseCount.lean COMPILES: score_step (L9.1), telescope, reset_witness (pattern_lemma on SG c = gcmOn c.G S),
+  card_nonpos_le (≤ 9241nZ), bernoulli231, card_pos_le (≤ 231(Z+8)), resets_le (T4), tp_start, callLoop_qc,
+  callLoop_ne_oof (F.phases > 9241nZ + 231(Z+8)).
+  Next PhaseOuter.lean (T3+T5): bin22, Phi = (n+1)Σbin22 + psi, Phi_step (drop / Lemma 8.2), loopPh_ne_oof,
+  descendPh_terminates, phase_total_le (≤ 520766 n³Z²).
