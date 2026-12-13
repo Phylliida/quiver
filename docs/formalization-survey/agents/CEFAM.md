@@ -8,8 +8,21 @@ Target 2(b): Σ⁰₃-completeness of index set of primrec families with recursi
 Lean dir: lean/QuiverMutation/CEFam/. Source: docs/mutation-equivalence/COMPUTABLE-FAMILIES.md §2-§3.
 
 ## Current state
-(2026-12-12) Target 1 DONE (CEFam.ce_equivalence_family, Main.lean). Target 2(a) DONE (CEFam.ce_degree_family,
-Turing.lean). All build; CheckAxioms clean. Working on 2(b) (arithmetical hierarchy, Σ⁰₃-completeness).
+(2026-12-12) ALL TARGETS DONE, all build, axioms = propext/choice/Quot.sound only.
+Build: `cd lean && lake build QuiverMutation.CEFam.CheckAxioms` (imports everything).
+Headlines:
+* T1 `CEFam.ce_equivalence_family` (Main.lean): Primrec f : ℕ → Mat 38, injective, PrimrecPred range, primrec decoding,
+  skew/connected/all-even, f i ~ f j ↔ E i j, every [f i] REPred + m-complete.
+* T2(a) `CEFam.ce_degree_family` (Turing.lean): TuringEquivalent (chiP R) (chiP W), R = restricted equivalence on range f.
+* T2(b) `CEFam.idxP_sigma3Complete` (prim codes, PrimIndex.lean), `idxPN_sigma3Complete` (ℕ indices),
+  `idxT_sigma3Complete` (total codes, IndexSet.lean); `Sigma3.of_computable` (recursive matrices give the same class).
+Deviations from the doc (all proofs complete, no gaps):
+* separation model for L: permutation group on (ℤ ⊕ ℤ×Set ℕ)×Bool instead of semidirect product (simpler, same idea).
+* padding: Mr = wmat(θ(T⁴G)T⁴G) = [[2305,-4096],[-35584,63233]] (decide); injectivity via strictly increasing (1,1)-entries
+  of Mr^k + frame readback (data rows at normals 0,2), not via faithfulness of repF2. Height = ∑|b_ij| (not max).
+  Search bound (2h+1)^(38²)+1 (counts all matrices, not just skew ones; any bound works).
+* Σ⁰₃-hardness proved DIRECTLY (Sigma3.lean, Aset): no Cof / movable markers; columns of length max-verified-prefix over a ≤ j.
+* Index set formulated on Nat.Partrec.Code: famT c = {B | 1 ∈ eval c ⌜B⌝}; IsPrim = no rfind' (exists_primCode for Nat.Primrec).
 
 ## Plan
 1. Group L = <a,b,t | b_i t b_i^-1 = b_j t b_j^-1, i E j> as Ren `RecursivePresentation (Fin 3)`.
@@ -52,3 +65,19 @@ Turing.lean). All build; CheckAxioms clean. Working on 2(b) (arithmetical hierar
   EW W i j := i = j ∨ (i/2 = j/2 ∧ W (i/2)). One-query lemma: F n = h n (G (q n)), q h computable → F ≤ᵀ G.
 - 2026-12-12: **TARGET 2(a) DONE.** CEFam/Turing.lean: chi/chiP (char. fn on codes), reducible_one_query,
   EW, ce_degree_family: TuringEquivalent (chiP R) (chiP W), R(B,C) = B,C ∈ range f ∧ B ~ C.
+- 2(b) PLAN (2026-12-12):
+  * Sigma3 p :⟺ ∃ R PrimrecPred (on α×ℕ×ℕ×ℕ), ∀x, p x ↔ ∃a ∀b ∃c R x a b c (Kleene normal form); Sigma3Complete = Sigma3 ∧ ∀ Σ3 q, q ≤₀ p.
+  * Hardness DIRECT (no Cof, no markers): for Σ3 P(e) ⟺ ∃a ∀b ∃c R, L(e,a,s) := largest L ≤ s with ∀b<L ∃c<s R;
+    ℓ(e,j,s) := ∑_{a≤j} L(e,a,s); A_e := {⟨j,x⟩ : (∃s, x < ℓ(e,j,s)) ∨ j ∈ K}. P e ⟹ A_e recursive (columns j≥a full;
+    finitely many other columns each full or finite segment). ¬P e ⟹ all ℓ finite ⟹ ¬K(j) ⟺ ∃x ⟨j,x⟩∉A_e ⟹ A_e rec → K rec. Contra.
+  * Global ceer on (e,n,b) [E: same e, n, and n∈A_e], Target 1 → f; family S_e = {B∈range f: first coord of dec B = e}.
+    Restricted rel on S_e computable ⟺ A_e computable. Family code = curry c0 e.
+  * Index set: codes c (Nat.Partrec.Code); version T: total 0/1 codes; version P: IsPrim c (no rfind'). Upper bound via evaln.
+- 2026-12-12: CEFam/Sigma3.lean BUILDS: Sigma3 (primrec matrix), Sigma3Complete, primrecPred_bex/ball, Kset (+re, not computable),
+  verP/ell/Aset, primrec_ell, Aset_re (uniform), **Aset_computable_iff: ComputablePred (Aset R e) ↔ ∃a∀b∃c R(e,a,b,c)**.
+  Next: CEFam/Arith.lean (Sig1P/Pi1P/Pi2P closure library), CEFam/IndexSet.lean (IdxT on Code: total codes c, famT c B := 1 ∈ eval c (encode B);
+  IdxT c := (∀n, (eval c n).Dom) ∧ ComputablePred (restricted rel)). Upper bound via computablePred_iff_code + closure lemmas.
+- 2026-12-12: **TARGET 2(b) DONE (total-code version).** CEFam/Arith.lean (Sig1P/Pi1P/Pi2P closure), CEFam/IndexSet.lean:
+  sigma3_idxT, Gce (global ceer), block_restricted_iff, **idxT_sigma3Complete : Sigma3Complete IdxT**.
+  Remaining optional: prim-code version (IsPrim codes), ℕ-indexed version, Sigma3 with computable matrix equivalence.
+- 2026-12-12: PrimIndex.lean (IsPrim codes, exists_primCode, idxP/idxPN completeness), Sigma3.of_computable. FINISHED.

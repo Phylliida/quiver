@@ -102,7 +102,7 @@ Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: n
 ## Batch 2026-12-12 (user: "formalize 1-5 with claude opus subagents (2 max)")
 | ID | item | dir | state |
 |---|---|---|---|
-| CEFAM | (1) COMPUTABLE-FAMILIES §3: every c.e. equivalence relation ≅ mutation equivalence on a decidable 38-vertex family (Higman via Ren port, `frameWord_iff`, padding injectivity), then (2) consequences: all c.e. Turing degrees, Σ⁰₃-completeness (needs arithmetical hierarchy + REC) | `CEFam/` | RUNNING |
+| CEFAM | (1) COMPUTABLE-FAMILIES §3: every c.e. equivalence relation ≅ mutation equivalence on a decidable 38-vertex family (Higman via Ren port, `frameWord_iff`, padding injectivity), then (2) consequences: all c.e. Turing degrees, Σ⁰₃-completeness (needs arithmetical hierarchy + REC) | `CEFam/` | **DONE 2026-12-12** (ce_equivalence_family, ce_degree_family, idxP/idxPN/idxT_sigma3Complete; 2.2k lines; §3 consequences 3–4 not requested) |
 | SDESC | (3) simple polynomial descent (latest variant ONE-WAY/LAZY in `docs/adjacent-descent/simple-poly/`): consolidated proof check, then Lean: correctness + O(poly) update bound, ideally wired into a simpler decider | `SimpleDesc/` | RUNNING |
-| ICEC | (4) ICE compiler (`docs/mutation-equivalence/orbit/ICE.md`): proof review, then Lean (degree([B]_ice) = degree(WP(P))) | `IceComp/` | queued |
+| ICEC | (4) ICE compiler (`docs/mutation-equivalence/orbit/ICE.md`): proof review, then Lean (degree([B]_ice) = degree(WP(P))) | `IceComp/` | RUNNING |
 | SMALL3B | (5) small: IRRATIONAL §7 (every real quadratic field, Pell), COMPUTABLE-FAMILIES §1 criterion (decidable ⇔ computable distance/peak bound ⇔ co-c.e.), §2 geometry of representatives (rank 22, corank 16, common kernel/support) | `Irrational/`, `CEFam/` | queued |
