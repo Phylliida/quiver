@@ -29,3 +29,6 @@ open QuiverMutation.SimpleDesc
 #print axioms Run.length_bound
 #print axioms descend_terminates
 #print axioms descend_terminates_free
+#print axioms Nbound_free_le
+#print axioms descend_terminates_free_poly
+#print axioms Run.heights_range

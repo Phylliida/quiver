@@ -52,6 +52,10 @@ lemma heights_anti {τ τ' : ℕ} (h1 : τ ≤ τ') (h2 : τ' ≤ L) (c : Fin n)
     obtain ⟨x, y, hc⟩ := R.pair τ' (by omega)
     exact ((R.heights (by omega) hc).1 c).trans (ih (by omega))
 
+/-- **Theorem 0.3, item 4 (heights).** Along a run all heights stay in `[1, max h₀]`. -/
+lemma heights_range {τ : ℕ} (hτ : τ ≤ L) (j : Fin n) : 1 ≤ h τ j ∧ h τ j ≤ h 0 j :=
+  ⟨(R.inv τ hτ).2 j, R.heights_anti (Nat.zero_le τ) hτ j⟩
+
 /-- **Theorem 0.3, item 1 (runs).** Every run has at most `Nbound n Z K μ` steps. -/
 theorem length_bound {μ : ℤ} (hAB : AffBound n κ μ) (hK : 1 ≤ κ.K) (hμ : 1 ≤ μ) {Z : ℕ}
     (hZ : ∀ j, h 0 j < 2 ^ Z) : (L : ℤ) ≤ Nbound n Z κ.K μ := by
@@ -131,5 +135,101 @@ theorem descend_terminates_free {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec 
     unfold Kc; have : (0 : ℤ) ≤ 2 * ((n : ℤ) + 1) ^ 3 := by positivity
     linarith
   exact descend_terminates (affBound_free n) hK hK hU hZ hN
+
+lemma Mk_free_le (n : ℕ) : Mk n (Kc n) (Kc n) ≤ 41667 * ((n : ℤ) + 1) ^ 10 := by
+  have hm : (1 : ℤ) ≤ (n : ℤ) + 1 := by have : (0 : ℤ) ≤ n := Nat.cast_nonneg n; linarith
+  have hn : (n : ℤ) ≤ (n : ℤ) + 1 := by linarith
+  have hp : ∀ a b : ℕ, a ≤ b → ((n : ℤ) + 1) ^ a ≤ ((n : ℤ) + 1) ^ b := fun a b h => pow_le_pow_right₀ hm h
+  have hm3 : (1 : ℤ) ≤ ((n : ℤ) + 1) ^ 3 := one_le_pow₀ hm
+  have hK3 : Kc n ≤ 3 * ((n : ℤ) + 1) ^ 3 := by unfold Kc; linarith
+  have hn0 : (0 : ℤ) ≤ n := Nat.cast_nonneg n
+  have hK0 : (0 : ℤ) ≤ Kc n := by unfold Kc; positivity
+  have hK1 : Kc n + 1 ≤ 4 * ((n : ℤ) + 1) ^ 3 := by unfold Kc; linarith
+  have hm0 : (0 : ℤ) ≤ (n : ℤ) + 1 := by linarith
+  set m : ℤ := (n : ℤ) + 1 with hmdef
+  unfold Mk
+  have e1 : 4 * (2310 * (n : ℤ) + (n : ℤ) ^ 2) * (Kc n + 1) ≤ 36976 * m ^ 10 := by
+    have hA : 2310 * (n : ℤ) + (n : ℤ) ^ 2 ≤ 2311 * m ^ 2 := by nlinarith
+    have hA0 : 0 ≤ 2310 * (n : ℤ) + (n : ℤ) ^ 2 := by positivity
+    have := mul_le_mul hA hK1 (by linarith) (by positivity)
+    have h5 := hp 5 10 (by norm_num)
+    have e : 2311 * m ^ 2 * (4 * m ^ 3) = 9244 * m ^ 5 := by ring
+    nlinarith
+  have hK2 : Kc n ^ 2 ≤ (3 * m ^ 3) ^ 2 := pow_le_pow_left₀ hK0 hK3 2
+  have e2 : 278 * (n : ℤ) * Kc n ^ 2 ≤ 2502 * m ^ 10 := by
+    have := mul_le_mul (show 278 * (n : ℤ) ≤ 278 * m by linarith) hK2 (by positivity) (by positivity)
+    have h7 := hp 7 10 (by norm_num)
+    have e : 278 * m * (3 * m ^ 3) ^ 2 = 2502 * m ^ 7 := by ring
+    nlinarith
+  have e3 : 81 * Kc n * (n : ℤ) * Kc n ^ 2 ≤ 2187 * m ^ 10 := by
+    have h1 : 81 * Kc n * (n : ℤ) ≤ 81 * (3 * m ^ 3) * m :=
+      mul_le_mul (by linarith) hn hn0 (by positivity)
+    have := mul_le_mul h1 hK2 (by positivity) (by positivity)
+    have e : 81 * (3 * m ^ 3) * m * (3 * m ^ 3) ^ 2 = 2187 * m ^ 10 := by ring
+    linarith
+  have e4 : (2 : ℤ) ≤ 2 * m ^ 10 := by have := one_le_pow₀ (n := 10) hm; linarith
+  linarith
+
+lemma Bst_free_le (n Z : ℕ) (hZ : 1 ≤ Z) :
+    Bst n Z (Kc n) (Kc n) ≤ 625010 * ((n : ℤ) + 1) ^ 13 * Z := by
+  have hm : (1 : ℤ) ≤ (n : ℤ) + 1 := by have : (0 : ℤ) ≤ n := Nat.cast_nonneg n; linarith
+  have hn0 : (0 : ℤ) ≤ n := Nat.cast_nonneg n
+  have hz : (1 : ℤ) ≤ Z := by exact_mod_cast hZ
+  have hMk := Mk_free_le n
+  have hMk0 : 0 ≤ Mk n (Kc n) (Kc n) := by
+    unfold Mk Kc; positivity
+  unfold Bst
+  have h1 : 4 * (n : ℤ) ^ 2 + 1 ≤ 5 * ((n : ℤ) + 1) ^ 2 := by nlinarith
+  have hA : 3 * (n : ℤ) * Z ≤ 3 * ((n : ℤ) + 1) * Z := by nlinarith
+  have hA0 : 0 ≤ 3 * (n : ℤ) * Z := by positivity
+  have h2' : 3 * (n : ℤ) * Z * Mk n (Kc n) (Kc n) ≤ 3 * ((n : ℤ) + 1) * Z * (41667 * ((n : ℤ) + 1) ^ 10) :=
+    mul_le_mul hA hMk hMk0 (by positivity)
+  have h11 : (1 : ℤ) ≤ ((n : ℤ) + 1) ^ 11 * Z := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hm) hz
+  have e : 3 * ((n : ℤ) + 1) * Z * (41667 * ((n : ℤ) + 1) ^ 10) = 125001 * (((n : ℤ) + 1) ^ 11 * Z) := by ring
+  have h2 : 3 * (n : ℤ) * Z * Mk n (Kc n) (Kc n) + 1 ≤ 125002 * (((n : ℤ) + 1) ^ 11 * Z) := by linarith
+  have h20 : 0 ≤ 3 * (n : ℤ) * Z * Mk n (Kc n) (Kc n) + 1 := by positivity
+  have := mul_le_mul h1 h2 h20 (by positivity)
+  have e2 : 5 * ((n : ℤ) + 1) ^ 2 * (125002 * (((n : ℤ) + 1) ^ 11 * Z)) = 625010 * ((n : ℤ) + 1) ^ 13 * Z := by
+    ring
+  linarith
+
+set_option maxHeartbeats 2000000 in
+/-- **`O(n¹⁵ Z²)`.** The classification-free bound is at most `10⁷ (n+1)¹⁵ Z²` (for `Z ≥ 1`). -/
+theorem Nbound_free_le (n Z : ℕ) (hZ : 1 ≤ Z) :
+    Nbound n Z (Kc n) (Kc n) ≤ 10000000 * ((n : ℤ) + 1) ^ 15 * (Z : ℤ) ^ 2 := by
+  have hm : (1 : ℤ) ≤ (n : ℤ) + 1 := by have : (0 : ℤ) ≤ n := Nat.cast_nonneg n; linarith
+  have hn0 : (0 : ℤ) ≤ n := Nat.cast_nonneg n
+  have hz : (1 : ℤ) ≤ Z := by exact_mod_cast hZ
+  have hB := Bst_free_le n Z hZ
+  have hMk0 : 0 ≤ Mk n (Kc n) (Kc n) := by unfold Mk Kc; positivity
+  have hB0 : 0 ≤ Bst n Z (Kc n) (Kc n) := by
+    unfold Bst
+    have h3 : (0 : ℤ) ≤ 3 * (n : ℤ) * (Z : ℤ) := by positivity
+    have := mul_nonneg h3 hMk0
+    have h4 : (0 : ℤ) ≤ 4 * (n : ℤ) ^ 2 + 1 := by positivity
+    exact mul_nonneg h4 (by linarith)
+  unfold Nbound
+  have h3 : 1 + 4 * (n : ℤ) * Z + (4 * (n : ℤ) * Z + 1) * (n + 1) ≤ 10 * (((n : ℤ) + 1) ^ 2 * Z) := by
+    nlinarith
+  have h4 := mul_le_mul h3 hB hB0 (by positivity)
+  have e : 10 * (((n : ℤ) + 1) ^ 2 * Z) * (625010 * ((n : ℤ) + 1) ^ 13 * Z) =
+      6250100 * (((n : ℤ) + 1) ^ 15 * Z ^ 2) := by ring
+  have a1 : (n : ℤ) ≤ ((n : ℤ) + 1) ^ 15 := by
+    have := pow_le_pow_right₀ hm (show 1 ≤ 15 by norm_num); simp at this; linarith
+  have a2 : (Z : ℤ) ≤ (Z : ℤ) ^ 2 := by nlinarith
+  have h5 : (n : ℤ) * Z ≤ ((n : ℤ) + 1) ^ 15 * Z ^ 2 := mul_le_mul a1 a2 (by positivity) (by positivity)
+  have h6 : (0 : ℤ) ≤ ((n : ℤ) + 1) ^ 15 * Z ^ 2 := by positivity
+  have e2 : (10000000 : ℤ) * ((n : ℤ) + 1) ^ 15 * Z ^ 2 = 10000000 * (((n : ℤ) + 1) ^ 15 * Z ^ 2) := by ring
+  rw [e2]
+  linarith
+
+/-- **SDESC terminates within `10⁷ (n+1)¹⁵ Z² + 1` updates** (classification-free, `|h₀ j| < 2^Z`, `Z ≥ 1`). -/
+theorem descend_terminates_free_poly {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n} {Z : ℕ}
+    (hZ : ∀ j, |h₀ j| < 2 ^ Z) (hZ1 : 1 ≤ Z) :
+    descend (Cfg.free n) U h₀ (10000000 * (n + 1) ^ 15 * Z ^ 2 + 1) ≠ .outOfFuel := by
+  refine descend_terminates_free hU hZ ?_
+  have := Nbound_free_le n Z hZ1
+  push_cast
+  linarith
 
 end QuiverMutation.SimpleDesc

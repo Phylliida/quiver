@@ -251,3 +251,15 @@ Item 4 (bit sizes, Costed) not started.
 ### HANDOFF update (after target 3)
 Remaining: (i) optional formal `Nbound n Z (Kc n) (Kc n) ≤ C·(n+1)^15·Z²` (currently explicit polynomial only);
 (ii) item 4 (bit sizes: |E| ≤ s(25H₀²)^N, heights in [1,H₀]) and Costed cost — not started.
+- Final.lean additions: Mk_free_le, Bst_free_le, `Nbound_free_le` (≤ 10⁷(n+1)¹⁵Z², maxHeartbeats 2M),
+  `descend_terminates_free_poly` (fuel 10⁷(n+1)¹⁵Z²+1 suffices), Run.heights_range (item 4 heights part).
+### FINAL HANDOFF (SDESC2 end of session, 2026-12-12)
+Build: `lake build QuiverMutation.SimpleDesc.CheckAxioms` (8487 jobs) — all headlines propext/choice/Quot.sound.
+Files (6434 lines total, no sorry): Rule Basic Step (pre-existing) Frame Sound Shift Valid ValidRun Mono Trace Count
+Graph Aff Path SData Kinds KindsAff Stretch Search35 FreeBound Bridge1 Bridge2 Final CheckAxioms.
+DONE: items 1 (descend_terminates, _free, _free_poly), 2 (descend_sound), 3 (descend_valid); item 4 heights only.
+NOT DONE: item 4 entry-size bound |E| ≤ s(25H₀²)^N and temporaries; Costed cost model. Plan: per step only
+row/col y change (reflection: E'_{yc} = ±(E_{yc} − aΣβ_{c'}E_{c'c}), a‖β‖₁ ≤ a·h(β) ≤ 3H/2 via flip guard
+[unflipped a·h(β) < H; flipped a·h(β) = H + |H'| ≤ 3H/2]); pair division columns ℓ₁ ≤ 2H₀+3 ⇒ factor (2H₀+3)²;
+induct with Run.length_bound. AFFCLASS instance: prove AffBound n ⟨2n+12, 2n+12⟩ 6 from their Σd ≤ 2|J|+12,
+d ≤ 6, then descend_terminates gives Nbound n Z (2n+12) 6 = O(n⁸Z²) (a poly lemma like Nbound_free_le needed).
