@@ -403,3 +403,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 18:21 CEFAM 2(a) verified: CEFam.ce_degree_family (∀ c.e. W, family with classes ≤2 inside, restricted relation TuringEquivalent to W via total characteristic functions on codes); Target 1 strengthened with Primrec decoding. 11 std lines. Snapshot. CEFAM now on 2(b).
 - 2026-12-12 18:45 CEFAM FINISHED, verified: 15 headlines std (exists_primCode only propext+Quot.sound). Sigma3 = Kleene ∃∀∃ primrec matrix (+of_computable); Sigma3Complete = Sigma3 ∧ m-hard for Sigma3 q : ℕ→Prop. Commit. Launching ICEC (slot 2).
 - 2026-12-12 18:47 ICEC launched (opus) = ac4628741a21d5bf9 (IceComp/). Running: SDESC, ICEC. Queued: SMALL3B, (AFFCLASS, MIRA3 pending user).
+- 2026-12-12 18:48 User: queue AFFCLASS (affine diagram classification). Queued for next free slot (order: SMALL3B, AFFCLASS — AFFCLASS first if SDESC needs it sooner).
