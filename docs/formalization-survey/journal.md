@@ -456,3 +456,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 22:29 ICEC3 FINAL verified: theoremA_lower k (Primrec mP, BPf per k; IsSkew BP; WP ≤_T IceReach). 50 axiom lines std. Commit; queue ICEC4 (upper bound). Slot free -> CMSIM (queued since earlier, user-approved).
 - 2026-12-12 22:29 CMSIM launched (opus) = abc9e808244169d15 (CounterSim/). Running: SDESC3, CMSIM. Queue: ICEC4, BOONEDEG.
 - 2026-12-12 22:34 SDESC3 milestone verified: PHASE rule (PhaseRule computable) + descendPh_sound (same conclusion as descend_sound, all fuels); 1.5k l, 8 std lines. Snapshot.
+- 2026-12-12 22:55 CMSIM milestone 1 verified: CounterSim 5 files 1.4k l build, no sorry (Machine, Lift N=5m+930s+239 exact, Branch, Gates L2/L4, SiteMove formula (6) + two-copy cancellation). No CheckAxioms file yet. Snapshot.

@@ -1,0 +1,59 @@
+# CMSIM journal
+
+## Goal
+P6 theorem (docs/prover-prompts-2026-12-08/P6-PROOF.md) in Lean, dir `lean/QuiverMutation/CounterSim/`.
+For every counter machine M: computable C ↦ B(C), N ≤ 5m+930s+239, all-even, skew;
+(i) MutEquiv (B C) (B C_*) ↔ halts; (ii) distance = 368·T(C); (iii) trace extraction; (iv) memory (later).
+
+## Current state
+Session 1 (2026-12-12). Built: Machine.lean (defs, UWalk.haltsIn), Lift.lean (uniform split,
+enc, BrD tests, Lemma 1 = BrD.tval_enc), Branch.lean (brD, tv/dsp/Fm, Fm_enc, exists_Fm_of_lstep),
+Gates.lean (Legal (7), Lemma 4 = blocks_of_legal, Lemma 2 = gate_word_AB/BA).
+SiteMove.lean DONE: Phi, corr_pair, Msite (physical labels + flips), smove_Msite (formula (6),
+needs W skew), fireList_Msite (pairwise non-adjacent list), fireList_dbl (mirror: W unchanged).
+Next: Construction.lean (E, rows, B) with local sites LSite = Fin 3 × Fin 4 ⊕ Fin 11
+(signals (g,pos); others k=0..10 = paper sites 13..23), then GateAlgebra.lean (Lemmas 3, 5).
+
+## Plan
+(1) machine defs + Lemma 1 + Lemma 2 + state splitting §1.1
+(2) construction §2 as Lean defs
+(3) §3 upper bound
+(4) §4 extraction
+(5) §5 Lemma 9 + Lemma 4
+
+## Log
+- 2026-12-12 session 1: start; surveying library (Basic, ReflClass, Tang/GMat, Tang/Normalize, ConnMut).
+
+## Architecture (decided session 1)
+- Uniform state split: lifted states `LState s = Option (Fin s × Bool)` (none = HALT^0); every branch
+  q^e → p^{!e} (or → HALT). Branches `Br s = Option (Fin s × Bool × Bool)` (none = global dummy;
+  INC states' second slot = dummy). J = 4s+1 always ⇒ N = 5(46J+m+2s+1)+4 = 5m+930s+239 exactly.
+  ≥ 2 gates always (needed in Lemma 9).
+- Coordinates `Coord = Fin m ⊕ LState s`. Gates `Br × Bool` (false=A). Sites `(Gate × Fin 23) ⊕ Coord`.
+- KEY ABSTRACTION (physical labels, no permutations): single-copy matrix `Msite E s x y Y` on
+  `S × Bool ⊕ O`: principal s_a s_b σ_γ σ_ν E_ab, mixed (o,(a,γ)) = x_o a + s_a σ_γ y_o a, outside Y.
+  Site move at a (mutate (a,0),(a,1)) ↦ Msite E (s flipped at a) x' y' (Y + drift), with (6):
+  x'_a=-x_a, y'_a=y_a, x'_b=x_b+|E_ab|x_a, y'_b=y_b+E_ab Φ(x_a,y_a)  (y-update independent of s!).
+- Doubled system = single-copy system over sites Bool × S with E' = diag(E,-E), rows (x,-x),(y,-y),
+  guard = extra outside row with zero mixed entries. Drift of + gate cancels drift of - gate.
+- Lower bound chain: rowGcd ⇒ π fixes outside; normalize (full vector, LOCAL copy with length bound)
+  ⇒ no outside letters; guard parity; cross-copy block stays 0 ⇒ split W=W+ ++ W-; π maps copies to
+  copies (B_* copies connected, cross block 0); per copy: normalize_strict + pairing induction
+  (invariant: fixed involution m on copy, opposite principal rows, equal v; uses crit_pair /
+  pull_last) ⇒ pair word; marker supports invariant ⇒ m = physical mates; markers ⇒ π = sign perm,
+  copy exchange impossible ⇒ exact (x,y) target. Then single-copy (x,y) site-word analysis:
+  syllable normal form (push-reduce), Lemma 9, Lemma 4, Lemma 2/3/5 ⇒ valid walk, 184 letters/word.
+- Machine graph lemma: undirected walk (with stutters) of length n from C to C_* ⇒ HaltsIn C t, t ≤ n.
+
+## Construction design (session 1)
+- LSite = Fin 3 × Fin 4 ⊕ Fin 11. h: sig 1; oth [1,1,2,1,1,2,2,1,1,2,26]. c: sig 1, oth k<10: 1, k=10: -1.
+  v: sig f_pos, oth0 1, oth1 -1, else 0. l: oth 2,3 χη; 4,5 τη; 6,7 2ρη; 8,9 2εη (η by parity).
+- D: D(sig(g,p),oth0)=D(oth0,sig)=-2f_p; D(oth0,oth0)=22; D(oth1,oth1)=-2; phase diag -2 on
+  {4,5} if same type, {6,7} if partners, {8,9} always; R bordered by row sums at oth10.
+- canon i j := (A,B) or (same type ∧ brIdx i < brIdx j). E(i,x)(j,y) = σ·L if canon, else -(σ·L)^T.
+- σ: oth-oth +1; one signal: alt(pos) (+,-,+,-); sig-sig same type +1; A_r→B_t group g→g':
+  g'=0: U(λ_rg, sgn b)[p][q]; g'=1: U(λ_rg, b - sgn b); g'=2: +1, b = ℓ_rg(d_t).
+- readout: E(i,x)(ro a) = H h_x · (if i=B_t, x=sig(0,p), d_t a ≠ 0 then -d_t(a) w_p else 1).
+- Rows: O = Option (Fin 3 ⊕ Site) (none = guard; inl 0/1/2 = data/ctrl/phase; inr a = marker a).
+  scales g = 2(1+26j), data j=1, ctrl 2, phase 3, marker 4+idx(a).
+- brIdx none=0, some(q,e,k)=1+4q+2e+k (< J=4s+1); coordIdx inl i=i, inr none=m, inr some(q,e)=m+1+2q+e.
