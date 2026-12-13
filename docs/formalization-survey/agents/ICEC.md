@@ -172,3 +172,49 @@ REUSE NOTE for steps 2–3: `Tang/Membership.lean` has, specialized to Tang's `G
 proof likely generic in the list T as long as letters ∈ T), and the §7 machinery on M₂(ℤ) ≅ ℤ⁴:
 `vec2`, `Smat`, `Lam_mul`, `Smat_Lam_Smat`, **refl_vec2** (r_g = −g adj(·) g), `Lhat` (l.408–470).
 Recommended: copy-generalize these to an arbitrary letter type and list T inside IceComp (read-only rule).
+
+## ICEC3 (session 3, 2026-12-12)
+### Goal
+Lower bound fully assembled and unconditional: for every `P = (k, R)`,
+`TuringReducible (CEFam.chiP (IsTrivial R)) (CEFam.chiP (IceReach (Fin.last _) (BP k R)))`, `BP k R : Mat (8m+1)`.
+### Plan (design decided after reading Tang/MembershipJ, Tang/RowOrbit, Tang/PingPong)
+- REUSE Tang/MembershipJ generic layer: `thetaA`, `TsetJ`, `NsubJ`, `MsubJ`, `HasGensJ`, `mem_NJ_iff_mem_MJ`,
+  `RepJ A` (mat, det, inj, gamma4), `wmat`, `vJ G i = vec2 (wmat (G.get i))`, `prod_mem_OmegaJ`
+  (product of refls = Lhat m or Lhat m * Smat, m ∈ M), `mem_NJ_iff_refl`. Normals = `[] :: TL` = our g_0 = 1, g_l.
+  `Tang.refl_mulVec`, `bil` (= β on V4), `rowRefl` = our `rx`.
+- Letters `Ltr k := DI k × Bool`, `DI k := Fin (k+2) ⊕ Fin k` (inl ω = d_ω, inr i = d'_i = (a_i, e_{i+2})),
+  false = σ_d, true = σ'_d; idx: (inl ω,b) ↦ 2ω+b+1, (inr i,b) ↦ 2k+5+2i+b (first three letters idx 1,2,3).
+- `Ping.lean`: own ping-pong decoding (per-letter invariant Y_{j,ε}: p≠0, εpv₁>0, |v₁|≥3|p|, p = v₀−4jv₁)
+  ⇒ `φ(a)d = c·d ⇒ a = 1`; gives RepJ.inj too (kernel trivial).
+- `Construct.lean`: T = letters ++ R_J ++ [q·r]; A = bil-Gram of vJ; V := Σ|A|; L := 2e18(V+1);
+  o⁰ i j = 1 (i<j), −1 (j<i), 0 diag; x⁰ = ev X; PairHyp/IsOrient/Big/1<m.
+- `GroupSide.lean`: perm rep on G × (Fin (k+2) → ℤ), s_d(y) = L_d^{2κ(y)−2y_ω}(y), κ = [g≠1] only for d_{0'};
+  N ≤ ker ρ; ρ([x,ιu]) ≠ 1 if u ≠ 1; R_J central in F/N ⇒ (u=1 ⇒ [x,ιu] ∈ N).
+- `Oracle.lean`: finite-OR-of-queries ⇒ TuringReducible (prec over query index).
+- `Lower.lean`: targets = `baseM A L (oπ π) (ev Z_u)` reindexed, π over all of Fin m → Bool; assembly.
+### Log
+- `IceComp/Ping.lean` BUILDS (own ping-pong decoding: py_word, lw_ne_smul, prep : RepJ, **stab_dv**).
+- `IceComp/Construct.lean` BUILDS: DI/Ltr/lidx, Rk, dw/commA/alw/subst/xw/allD/allL, RJ, TL, hasGens, mP, nv,
+  AP, VP, LP, oP, Xm, evP, xP, BI, eqv, **BP**; four_le_allL, one_lt_mP, **span** (Lemma 7.1), frame,
+  **pairHyp**, **big**, **isOrient_oP**, ev_refl, bst_append, ev_prod, evP_injective, oπ, togg_oπ, bst_oπ.
+- NEXT: Orbit.lean (reach_of_N, N_of_reach via prod_mem_OmegaJ + stab_X), GroupSide.lean, Lower.lean, Oracle.
+- `IceComp/Orbit.lean` BUILDS: Lam_mulVec, Smat_X, stab_X, **reach_of_N** (w ∈ N ⇒ ∃β, bst data = ev(φ(w)X)),
+  **N_of_reach** (converse; prod_mem_OmegaJ + evP_injective + stab_X + stab_dv).
+- NOW: GroupSide.lean: (1) u = 1 ⇒ mk(commA xw (subst u)) ∈ N (RJ central in F/N); (2) converse via perm rep
+  on G × (Fin (k+2) → ℤ): shf h ω κ (g,v) = (h^c g, v + c e_ω), c = 2κ(g) − 2v_ω; κ = [g≠1] only for inl 1.
+- `IceComp/GroupSide.lean` BUILDS: mk_commA, iota, mk_subst, **RJ_central** (8.4a), nc_RJ_central, iota_mem_nc,
+  **N_of_trivial** (8.4f ⟹); lperm, shf/sperm (coset reflection), sperm_lperm, GP, YP, dg, dom, kap, Ld, Sd, rq, rho,
+  rho_theta, rho_dw, gperm, rho_alw, rho_subst, rho_RJ, rho_TL_sq, **N_le_ker**, **trivial_of_N** (8.3/8.4f ⟸).
+- NOW: Lower.lean: allBits, tgtI/tgt/queries, **trivial_iff_reach** (u = 1 ⟺ some query is ice-reachable).
+- `IceComp/Lower.lean` BUILDS: allBits, wu, Zu, tgtI, tgt, queries, iceReach_reindex, data_of_baseM_eq,
+  **trivial_iff_reach** (IsTrivial R u ↔ ∃ C ∈ queries R u, IceReach (Fin.last _) (BP R) C). MATH CORE DONE.
+- NOW: Oracle.lean (generic: Computable qs, p a ↔ ∃ b ∈ qs a, r b ⇒ chiP p ≤ᵀ chiP r; via Nat.RecursiveIn.prec with
+  oracle calls in the step), then Comp.lean (Primrec (queries R) via fin_curry + list_foldl over Mat 2), Main.
+- `IceComp/Oracle.lean` BUILDS: oacc, recIn_oacc (prec with oracle call in the step), oacc_or, **turing_of_or**
+  (Primrec qs, p a ↔ ∃ b ∈ qs a, r b ⇒ chiP p ≤ᵀ chiP r).
+- NOW: Main.lean: primrec_finFun, Mat 2 primrec helpers, Mu (foldl), primrec Zu/evP/tgt/queries, **wp_le_iceReach**.
+- **MILESTONE (ICEC3)**: `IceComp/Main.lean` BUILDS: primrec_finFun, pr_mul/pr_adj2, Bl, Mu (foldl), Zu_eq,
+  primrec_Zu/ev/tgt, **primrec_queries**, **wp_le_iceReach** (∀ k R, chiP (IsTrivial R) ≤ᵀ
+  chiP (IceReach (Fin.last (8 * mP R)) (BP R))). CheckAxioms (now imports Main) 42 headlines, all ⊆
+  [propext, Classical.choice, Quot.sound]. LOWER BOUND DONE, unconditional.
+- NEXT: IsSkew (BP R); uniform primrec of P ↦ B_P (flattened, letters coded by lidx) if context allows.

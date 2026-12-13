@@ -1,4 +1,4 @@
-import QuiverMutation.IceComp.Compress
+import QuiverMutation.IceComp.Main
 
 /-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
 
@@ -28,3 +28,20 @@ import QuiverMutation.IceComp.Compress
 #print axioms IceComp.ev_ne_P0
 #print axioms IceComp.compress
 #print axioms IceComp.base_blockReach
+-- ICEC3: construction, §7, §8 (lower bound), oracle, assembly
+#print axioms IceComp.stab_dv
+#print axioms IceComp.span
+#print axioms IceComp.pairHyp
+#print axioms IceComp.big
+#print axioms IceComp.isOrient_oP
+#print axioms IceComp.one_lt_mP
+#print axioms IceComp.ev_prod
+#print axioms IceComp.reach_of_N
+#print axioms IceComp.N_of_reach
+#print axioms IceComp.RJ_central
+#print axioms IceComp.N_of_trivial
+#print axioms IceComp.trivial_of_N
+#print axioms IceComp.trivial_iff_reach
+#print axioms IceComp.turing_of_or
+#print axioms IceComp.primrec_queries
+#print axioms IceComp.wp_le_iceReach
