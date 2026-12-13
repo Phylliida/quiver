@@ -1,4 +1,6 @@
-import QuiverMutation.AffClass.Affine
+import QuiverMutation.AffClass.SDesc
+import QuiverMutation.AffClass.Converse
+import QuiverMutation.AffClass.SDescFinal
 
 /-! Axiom check for the AFFCLASS headline theorems. -/
 
@@ -12,3 +14,10 @@ import QuiverMutation.AffClass.Affine
 #print axioms QuiverMutation.AffClass.AffFamily.cartan_mulVec_delta
 #print axioms QuiverMutation.AffClass.AffFamily.delta_le_six
 #print axioms QuiverMutation.AffClass.AffFamily.sum_delta_le
+#print axioms QuiverMutation.AffClass.affB_classify
+#print axioms QuiverMutation.AffClass.affB_bound
+#print axioms QuiverMutation.AffClass.affBound_cls
+#print axioms QuiverMutation.AffClass.psd_not_posDef_iff
+#print axioms QuiverMutation.AffClass.trichotomy
+#print axioms QuiverMutation.AffClass.descend_terminates_cls
+#print axioms QuiverMutation.AffClass.Nbound_cls_le

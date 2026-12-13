@@ -4,8 +4,8 @@ import QuiverMutation.AffClass.Dynkin
 # AFFCLASS: the simply-laced affine (Euclidean) diagrams and their null roots
 
 `AffFamily` lists the connected simply-laced affine diagrams with standard orientations `Y.quiver n : Mat n`
-(`n` = number of vertices) and null roots `Y.delta n` (Kac, *Infinite-dimensional Lie algebras*, §4.8, Table Aff 1;
-marks of the diagrams):
+(`n` = number of vertices) and null roots `Y.delta n` (Kac, *Infinite-dimensional Lie algebras*, 3rd ed.,
+Theorem 4.8, Table Aff 1, simply-laced part; `δ` = the marks):
 
 | family | `Valid n` | diagram | `δ` |
 |---|---|---|---|
@@ -121,6 +121,9 @@ lemma sum_delta_le {Y : AffFamily} {n : ℕ} (hY : Y.Valid n) : ∑ i, Y.delta n
       _ ≤ 2 * n + 12 := by omega
   · rcases hY with rfl | rfl | rfl <;> decide
 
+/-- Sharpness of the bounds: `Ẽ₈` has `‖δ‖₁ = 30 = 2·9 + 12` and the mark `6`. -/
+lemma delta_E8_sharp : ∑ i, delta E 9 i = 2 * 9 + 12 ∧ delta E 9 0 = 6 := by decide
+
 /-! ### The null roots are radical vectors -/
 
 lemma cartan_mulVec_one_cycQ {n : ℕ} (hn : 3 ≤ n) (s : Fin n → Bool) :
@@ -163,7 +166,7 @@ lemma cartan_mulVec_deltaDt (m : ℕ) (hm : 4 ≤ m) : cartan (dtil m) *ᵥ delt
   set g : Fin (m + 1) → ℤ := fun j => if adjDt m i j ∨ adjDt m j i then deltaDt m j else 0 with hg
   have gpos : ∀ (a : ℕ) (ha : a < m + 1), (adjDt m i a ∨ adjDt m a i) →
       g ⟨a, ha⟩ = if a < 2 ∨ m - 1 ≤ a then 1 else 2 := fun a ha h => by
-    simp only [hg, Fin.val_mk]; rw [if_pos h]; rfl
+    simp only [hg]; rw [if_pos h]; rfl
   have gzero : ∀ (S : Finset (Fin (m + 1))),
       (∀ j : Fin (m + 1), j ∉ S → ¬ (adjDt m i j ∨ adjDt m j i)) → ∑ j, g j = ∑ j ∈ S, g j :=
     fun S hS => sum_of_support S g fun j hj => by simp only [hg]; rw [if_neg (hS j hj)]
@@ -173,14 +176,14 @@ lemma cartan_mulVec_deltaDt (m : ℕ) (hm : 4 ≤ m) : cartan (dtil m) *ᵥ delt
     by_cases h01 : (i : ℕ) < 2
     · rw [gzero {⟨2, by omega⟩} (fun j hj => by
         have := j.isLt
-        simp only [Finset.mem_singleton, Fin.ext_iff, Fin.val_mk] at hj
+        simp only [Finset.mem_singleton, Fin.ext_iff] at hj
         unfold adjDt; omega)]
       rw [Finset.sum_singleton, gpos 2 (by omega) (by unfold adjDt; omega)]
       split_ifs <;> omega
     by_cases hlast : m - 1 ≤ (i : ℕ)
     · rw [gzero {⟨m - 2, by omega⟩} (fun j hj => by
         have := j.isLt
-        simp only [Finset.mem_singleton, Fin.ext_iff, Fin.val_mk] at hj
+        simp only [Finset.mem_singleton, Fin.ext_iff] at hj
         unfold adjDt; omega)]
       rw [Finset.sum_singleton, gpos (m - 2) (by omega) (by unfold adjDt; omega)]
       split_ifs <;> omega

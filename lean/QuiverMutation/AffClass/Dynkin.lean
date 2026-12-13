@@ -141,8 +141,8 @@ lemma leaf_abs {B1 : Mat (n + 2)} (hB1 : IsSkew B1) {X : DynkinFamily} {σ : Equ
 /-! ### Part 1 -/
 
 /-- **A connected quiver whose Cartan form is positive definite is an orientation of a Dynkin diagram**
-`A_n`, `D_n`, `E_6`, `E_7`, `E_8` (the form version of Gabriel's theorem; e.g. Kac, *Infinite-dimensional Lie
-algebras*, Prop. 4.7 / Cor. 4.9 for symmetric Cartan matrices). -/
+`A_n`, `D_n`, `E_6`, `E_7`, `E_8` (the form version of Gabriel's theorem; the simply-laced part of Kac,
+*Infinite-dimensional Lie algebras*, 3rd ed., Theorem 4.8, Table Fin). -/
 theorem isDynOrient_of_posDef : ∀ (n : ℕ) (B : Mat (n + 1)), IsSkew B → IsConnected B →
     FiniteType.PosDef (cartan B) → IsDynOrient B := by
   intro n

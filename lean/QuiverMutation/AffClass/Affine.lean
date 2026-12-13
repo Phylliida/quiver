@@ -238,11 +238,12 @@ theorem isAffOrient_of_psd {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B)
   subst hm
   exact ⟨Y, hYm, Equiv.ofBijective g ⟨hginj, hgsurj⟩, fun i j => (hgabs i j).symm⟩
 
-/-- **Classification of connected positive semidefinite singular simply-laced diagrams** (Kac,
-*Infinite-dimensional Lie algebras*, Thm 4.8 / Table Aff 1, simply-laced symmetric case): if `B` is skew-symmetric
-and connected and `cartan B` is positive semidefinite but not positive definite, then the underlying weighted
-graph of `B` is `Ã₁` (double edge, `n = 2`), `Ã_{n−1}` (`n`-cycle, `n ≥ 3`), `D̃_{n−1}` (`n ≥ 5`), `Ẽ₆`, `Ẽ₇` or
-`Ẽ₈`, and the integer radical of `cartan B` is `ℤ δ` for the transported null root `δ` of that diagram. -/
+/-- **Classification of connected positive semidefinite singular simply-laced diagrams** (the simply-laced
+part of Kac, *Infinite-dimensional Lie algebras*, 3rd ed., Theorem 4.8, Table Aff 1, with the marks as null roots):
+if `B` is skew-symmetric and connected and `cartan B` is positive semidefinite but not positive definite, then
+the underlying weighted graph of `B` is `Ã₁` (double edge, `n = 2`), `Ã_{n−1}` (`n`-cycle, `n ≥ 3`),
+`D̃_{n−1}` (`n ≥ 5`), `Ẽ₆`, `Ẽ₇` or `Ẽ₈`, and the integer radical of `cartan B` is `ℤ δ` for the transported
+null root `δ` of that diagram. -/
 theorem affine_of_psd {B : Mat n} (hB : IsSkew B) (hconn : IsConnected B)
     (hpsd : ∀ x : Vec n, 0 ≤ bil (cartan B) x x) (hnpd : ¬ FiniteType.PosDef (cartan B)) :
     ∃ Y : AffFamily, Y.Valid n ∧ ∃ σ : Equiv.Perm (Fin n), (∀ i j, |B (σ i) (σ j)| = |Y.quiver n i j|) ∧

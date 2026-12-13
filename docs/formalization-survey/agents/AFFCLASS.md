@@ -14,7 +14,13 @@ Classification of connected PSD simply-laced diagrams in library language (dir `
   delta_le_six, sum_delta_le ≤ 2n+12) and Leaf.lean (LeafAff, leaf_dich_aff = copy of Gabriel.leaf_dich naming Y) compile.
 - Part 2 DONE: Affine.lean (IsAffOrient, radical_eq, not_isAcyclic_of_sum, isAffOrient_of_psd, affine_of_psd); all
   in CheckAxioms, std axioms only; `lake build QuiverMutation.AffClass.CheckAxioms` OK.
-- Next: Bound.lean (part 3, SimpleDesc language: AffB G J d ⇒ Σd ≤ 2|J|+12 ∧ d ≤ 6; SF.affb shape).
+- Part 3: Bound.lean DONE (blockQ bridge, affB_classify, affB_bound: Σd ≤ 2|J|+12 ∧ d ≤ 6); SDesc.lean DONE
+  (cfgCls n = ⟨2n+12, 2n+12⟩, affBound_cls : AffBound n (cfgCls n) 6) — coordinator asked for exactly this.
+- SDescFinal.lean DONE (descend_terminates_cls via SimpleDesc.descend_terminates; Nbound_cls_le:
+  Nbound n Z (2n+12) 6 ≤ 4·10⁷(n+1)⁸Z² for Z ≥ 1), after SDESC2's Final.lean built again.
+- ALL DONE (2026-12-12). `lake build QuiverMutation.AffClass.CheckAxioms` OK; 19 headlines, std axioms only.
+  10 files, 1466 lines. No sorry/native_decide. Final report sent.
+- Converse.lean DONE (psd_of_isAffOrient via UGPattern.psd_of_u, not_posDef_of_isAffOrient, psd_not_posDef_iff, trichotomy).
 
 ## Plan
 Library facts found:
@@ -43,3 +49,4 @@ Key arguments:
 
 ## Log
 - 2026-12-12: read COMMON.md, library survey (above).
+- 2026-12-12: parts 1–3 + converse + SDESC corollary built; final report.
