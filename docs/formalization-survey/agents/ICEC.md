@@ -11,6 +11,8 @@ Phase 2: Lean in `lean/QuiverMutation/IceComp/`, `CheckAxioms.lean`.
 `check_icec.py` Parts A-E pass (Part B now checks (c1)-(c7) exactly as in the doc, L = 2e18(V+1)).
 Status message sent to main. Phase 2 in progress: after ICEC2, 3436 Lean lines build, axioms clean; the
 dynamics half of the lower bound (Thm 5.1, Thm 6.1, base_blockReach) is done (see the ICEC2 HANDOFF at the end).
+After ICEC3 (+1682 lines, 8 files): the LOWER BOUND of Theorem A is complete and unconditional
+(`wp_le_iceReach`, bundle `theoremA_lower`); see the ICEC3 HANDOFF at the end.
 
 ## Plan
 Phase 2 module plan in ICEC-PROOF.md §10 (Defs, Block, Gram, Eval, Tree, Escape, Compress, Refl, Amalgam,
@@ -218,3 +220,30 @@ Lower bound fully assembled and unconditional: for every `P = (k, R)`,
   chiP (IceReach (Fin.last (8 * mP R)) (BP R))). CheckAxioms (now imports Main) 42 headlines, all ⊆
   [propext, Classical.choice, Quot.sound]. LOWER BOUND DONE, unconditional.
 - NEXT: IsSkew (BP R); uniform primrec of P ↦ B_P (flattened, letters coded by lidx) if context allows.
+- `isSkew_BP` (+ baseM_skew) added to Construct.lean, builds.
+- NOW: PrimBP.lean = R ↦ B_P primrec for fixed k (flattened `BPf R t1 t2`): gl R = normals' matrices
+  (1 :: Tm R, Tm via RJm R = fixed ++ R.map Mu), Aat/xn via list_getD, Vn via list sums, entries via
+  baseN (ℕ-indexed Base: t ↦ (t/8, t%8), t = 8m frozen), Mv via toNat/4 (M4 > 0). Uniform-in-k: NOT planned now.
+- `IceComp/PrimBP.lean` BUILDS: gl/RJm/Tm/gl_eq, **primrec_mP**, Aat/xn/VP_eq, primrec_VP/LP, epsn/uun/hhn,
+  Mvn (Mv = (M4)₊/4), baseN, BPf, eqv_symm_lt/eq, BP_eq, **primrec_BPf**, **theoremA_lower** (bundle: primrec
+  m_P and B_P in R for each k, IsSkew, wp_le_iceReach). CheckAxioms imports PrimBP; all headlines clean.
+
+## HANDOFF (end of ICEC3, 2026-12-12)
+Build: `lake build QuiverMutation.IceComp.CheckAxioms` (imports PrimBP → Main → {Lower, Oracle} → {Orbit, GroupSide}
+→ Construct → {Ping, Compress, …}). 46 headlines, axioms ⊆ [propext, Classical.choice, Quot.sound].
+DONE (lower bound of Theorem A, unconditional): `wp_le_iceReach k R : chiP (IsTrivial R) ≤ᵀ
+chiP (IceReach (Fin.last (8 * mP R)) (BP R))`; bundle `theoremA_lower k` (+ Primrec of `R ↦ mP R` and of the
+flattened `BPf`, `IsSkew (BP R)`). Construction = ICEC-PROOF §2 except: V := Σ_{i,j}|A_ij| (doc: max_{i≠j});
+letters `DI k × Bool` with `lidx` = 1..4k+4 in list order (so allL ↦ γ_1..γ_{4k+4}); o⁰ has zero diagonal.
+Lower-bound route (differs from doc §8, simpler): N ≤ ker ρ for the permutation rep ρ on G × ℤ^{k+2}
+(`GroupSide.lean`), no amalgam normal forms; §7 via Tang/MembershipJ (`prod_mem_OmegaJ`, `mem_NJ_iff_refl`) +
+own ping-pong decoding `stab_dv`.
+NOT done:
+1. Primrec of P ↦ B_P **uniformly in k** (now only for each fixed k). Plan: refactor PrimBP's second half to depend
+   on R only through `gl R : List (Mat 2)` (AatG/xnG/VG/LG/baseG on lists), then prove a primrec `glc` on codes
+   `ℕ × List (List (ℕ × Bool))` with `glc = gl ∘ decode`: (allL k).map lidx = [1..4k+4]; D-index c ↦
+   Dm c = γ_{2c+1}γ_{2c+2}; commutators over (ω < k+2, c < 2k+2); Bl(i,±) = (Dm(k+2+i)·Dm(i+2)⁻¹)^{±1};
+   flat part = (range (4k+4)).flatMap (γ_{j+1} · RJm). ~250 lines.
+2. Upper bound (IceReach ≤ᵀ WP): (I4)/growth (Thm 5.1 rest), Cor 6.2 search bound, Amalgam 8.1–8.2 (WP(J) ≤ WP(G)),
+   Ext 8.4(e) (lattice), decoding §7 (rank-1 factorization + search), oracle algorithm + Computable proofs.
+3. Σ⁰₃ corollary: needs Boone's uniform degree theorem (not in library) — out of scope (rule 4).

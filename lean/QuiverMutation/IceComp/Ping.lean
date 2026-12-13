@@ -209,7 +209,7 @@ theorem lift_pgen_injective [DecidableEq A] (hinj : Function.Injective idx) (hpo
 /-- The faithful `Γ(4)` letter representation `q ↦ γ_{idx q}`. -/
 def prep [DecidableEq A] (hinj : Function.Injective idx) (hpos : ∀ q, 1 ≤ idx q) : RepJ A where
   mat q := gmat (idx q)
-  det q := det_gmat _
+  det _ := det_gmat _
   inj := lift_pgen_injective hinj hpos
   gamma4 q := pgen_mem_gamma4 q
 

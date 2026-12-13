@@ -1,4 +1,4 @@
-import QuiverMutation.IceComp.Main
+import QuiverMutation.IceComp.PrimBP
 
 /-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
 
@@ -45,3 +45,7 @@ import QuiverMutation.IceComp.Main
 #print axioms IceComp.turing_of_or
 #print axioms IceComp.primrec_queries
 #print axioms IceComp.wp_le_iceReach
+#print axioms IceComp.isSkew_BP
+#print axioms IceComp.primrec_mP
+#print axioms IceComp.primrec_BPf
+#print axioms IceComp.theoremA_lower

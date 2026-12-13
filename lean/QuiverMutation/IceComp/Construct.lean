@@ -252,7 +252,7 @@ theorem baseM_skew {m : ℕ} {A : Matrix (Fin m) (Fin m) ℤ} {L : ℤ} {o : Fin
       ring
 
 /-- **`B_P` is skew-symmetric.** -/
-theorem isSkew_BP : IsSkew (BP R) := fun i j =>
+theorem isSkew_BP : IsSkew (BP R) := fun _ _ =>
   baseM_skew (pairHyp R).symm (isOrient_oP _) (xP R) _ _
 
 /-! ### Reflections on `M₂(ℤ)` and block words -/

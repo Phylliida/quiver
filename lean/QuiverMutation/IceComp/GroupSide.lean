@@ -82,7 +82,7 @@ theorem RJ_central {r : LW k} (hr : r ∈ RJ R) :
     rw [mk_cons, map_mul, show FreeGroup.mk [(q, true)] = FreeGroup.of q from rfl, thetaA_of] at h2
     simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv, hθ] at h2
     have : (QuotientGroup.mk (FreeGroup.of q) : EQ R)⁻¹ * ρ⁻¹ * (QuotientGroup.mk (FreeGroup.of q) * ρ) = 1 := by
-      rw [← h2]; group
+      rw [← h2]
     have := eq_of_inv_mul_eq_one (by rw [← this]; group :
       (ρ * QuotientGroup.mk (FreeGroup.of q))⁻¹ * (QuotientGroup.mk (FreeGroup.of q) * ρ) = 1)
     exact this.symm
