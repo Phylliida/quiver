@@ -12,7 +12,10 @@ Headlines into `Irrational/GenCheckAxioms.lean` resp. `CEFam/CheckAxiomsB.lean`.
 ITEM 1 DONE (2026-12-12). `lake build QuiverMutation.Irrational.GenCheckAxioms` OK, axioms clean.
 Headlines: Persistent.Gen.every_real_quadratic_field, quadRay_Bg, quadRay_Y, ray, unlooped, inequivalent, adjoin_ag.
 Files: Irrational/GenSquare, GenBlocks, GenLoops, GenMain, GenPositive, GenField, GenCheckAxioms (scratch retired to lean/old/Irrational/).
-Next: item 2 (COMPUTABLE-FAMILIES §1).
+ITEM 2 DONE: CEFam/Criterion.lean (distance_criterion, class_criterion, pairs_criterion), CheckAxiomsB.lean; axioms clean.
+NOT done in item 2: Turing-degree refinement of §1 (exact max distance ≡ᵀ relation) — optional; one direction is a
+one-query reduction (CEFam.reducible_one_query), the other needs oracle search (RecursiveIn.rfind/prec).
+Next: item 3 (COMPUTABLE-FAMILIES §2 geometry of 38-vertex representatives).
 
 ## Plan
 (item 1) check paper §7; generalize Blocks/Square/Loops/Main/Positive with m,p.
@@ -30,3 +33,9 @@ Next: item 2 (COMPUTABLE-FAMILIES §1).
   `adjoin_ray`, `RowDvd` invariant, `inequivalent` (MutEquiv (Bg m p) (Bg m' p') → p = p').
 - Item 1 done. Paper §7 checked: no gap (row gcd of row 1 is gcd(2m,p) ≤ 2m < p, still fine). adjoin_ag needs only
   k>0 and m²-Dk²=1. D-family: p_D = 2(Nat.pair m_D D + 1), m_D from Pell.Solution₁.exists_pos_of_not_isSquare.
+- Item 2 design: generic Primcodable α, P computable, src tgt : α → Mat n computable, R x := P x ∧ MutEquiv (src x) (tgt x).
+  TFAE [ComputablePred R; ∃ F:α→ℕ computable distance bound; ∃ f:ℕ→ℕ with encode x ≤ c; same two for peak
+  (MutEquivBounded); REPred (P ∧ ¬~)]. Tools: Computable.find (Mathlib RE.lean), Computable.nat_rec (maxCode),
+  KDesc.within_of_bounded, growth M ↦ M+M² per step starting at matSize. Corollaries: fixed source (α = Mat n), pairs.
+- Item 2 done. Notes: KDesc.BusyBeaver doesn't import Tang/GMat (no corr/gmutate) -> used Basic.mutate directly.
+  Computable.find (Mathlib) for shortest distance; maxCode via Computable.nat_rec; grow1 M = M+M², Primrec.nat_iterate.
