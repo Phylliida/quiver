@@ -183,3 +183,44 @@ Per key m marks: I: m ≤ 1+4(2310N+N²)(K+1) [b=2(K+1)r]; III-indef: m ≤ 2+4(
 II: J=C σ1 affine (Q(δ)≤0, PSD) δ=d; F/2+2P+2cL* ≤ 4N Qp², Qp ≤ 5rD, |L*|<2rD, (G) g≥H*/4 ⇒ c<1 [loss ≥ c g,
 4(w−v)<v from bins], (L) else L*>0 [J ⊆ V σm ⇒ J = C σm ⇒ srch shift δ=d ⇒ L>0]; 2P ≤ 104ND²r², P ≥ (m−1)3r²/16.
 III-aff: Qp ≤ 4rD, (L) ⇒ L*>R*/2 ⇒ c ≤ 64ND²r; T_i ≤ cμ+17μNDr; m ≤ 2+81μND².
+- SData.lean BUILDS: SD/SF (abstract stretch), gv_add/smul/single, SF.{a_pos,t_nonneg,t_supp,wt_eq,H_succ,H_lt,
+  H_anti,R_lt_H,shift_quad,Tv_*,Pv_succ,qmono (E0),lemma72,loss_ge}. pstep form: p(ρ+1) c = p ρ c − gv G (t ρ) c.
+- Next: Kinds.lean (mark_sum, chunk marks injective, Lemma 6.1 via LinN.play_length_sq on subtype, E3,
+  kind I and kind III-indef bounds), KindsAff.lean (kind II, III-aff), Stretch.lean (assembly).
+- Kinds.lean BUILDS: a_le_R, mark_sum(P), ord_self/other, last_fire (E3), lemma61 (play_length_sq on subtype),
+  chunk_lt, marks_card, `kindI_bound` (≤ 1+4(2310N+N²)(K+1)), structure KIII + kindIII_setup + `kindIII_indef_bound`
+  (≤ 2+4(2310N+N²)). Next KindsAff.lean: drop', shift_affine, forced_shift ((L)), affine_interval (reals, (a),(b)),
+  c_lt_one ((G)), kindII_bound (≤ 1+278NK²), kindIII_aff_bound (≤ 2+81μNK²).
+- KindsAff.lean part 1 BUILDS: drop_lt_of_bin_eq', piv_mem_V_of_C, C_sub_S, shift_affine, forced_shift ((L)),
+  sum_gv_d, affine_interval (L7.3 on interval, ∃ c, Qp with Qp ≤ dᵀp(s₁) + Σ_J d[−p(s₀)]_+, L*≤L₀, quad ineq),
+  c_lt_one ((G)). Writing kindII_bound / kindIII_aff_bound next.
+- KindsAff.lean BUILDS (all per-kind bounds): kII_arith, kindII_bound (≤ 1+278NK²), kIII_arith (reals),
+  kindIII_aff_bound (≤ 2+81μNK²), dp_le. Heartbeat lesson: keep big lemmas' arithmetic in separate small lemmas,
+  use linarith with explicit ring identities; positivity cannot use hypotheses.
+- Next: Stretch.lean = assembly (choose kind/σ/J per chunk; fibres by key; ℓ ≤ (4N²+1)(3NZ·Mk+1)).
+- Stretch.lean BUILDS: MarkP, chunk_mark (§6 incl. Lemma 6.1 contradiction), `SF.stretch_bound`:
+  ℓ ≤ (4N²+1)(3NZ·Mk+1), Mk = 2+4(2310N+N²)(K+1)+278NK²+81μNK², hyps H0 < 2^Z, μ ≥ 1, K ≥ 1. NO SORRY.
+- Remaining for target 3: Bridge (concrete stretch → SF, incl. L3.4 facts + L3.5 search on affine component),
+  FreeBound (affb for Cfg.free via card_classes_le), Final (loop terminates within N(n,H₀)).
+
+### SDESC2 HANDOFF (keep current)
+Build: `lake build QuiverMutation.SimpleDesc.CheckAxioms` (CheckAxioms imports ValidRun only; add Stretch etc.).
+DONE (no sorry): targets 1, 2 (descend_sound, descend_valid); target 3 outer count (Count.lean `Run.length_le`,
+`run_of_loop`) and abstract stretch bound (Stretch.lean `SF.stretch_bound`).
+TODO target 3 (in order):
+(B1) Search35.lean — Lemma 3.5 concrete: for state (E,h) with pair (x,y), V = elig, C = comp (symA E) V x affine
+  (AffB on symA-restricted GCM) with primitive d, Σd ≤ cap+1 ⇒ search κ E h x y = some (d − e_x).
+  Proof plan: refined stepZ_some (if chosen j = x then no other minimizer); invariant Inv z := ZInv ∧ 0 ≤ z ≤ d−e_x
+  ∧ supp z ⊆ C; key step: Cauchy–Schwarz (z,e_j) ≥ −2 for PSD (use Q(z ± e_j)·…, or (z+e_j) norm ≥ 0 ⇒
+  (z,e_j) ≥ −2), "= −2 ⇒ z = d − e_x" via AffB.gen, else min = −1 and chosen j keeps z+e_j ≤ d−e_x
+  (w = d−z, (w,e_j)=1 ≤ 2w_j; only-x case w_x ≥ 2); fuel induction: Inv z ∧ D−1−Σz ≤ m ⇒ searchLoop m z = d−e_x.
+  Also search connectivity invariant: supp z ⊆ comp (each added j has a neighbour in supp z).
+(B2) Bridge.lean — concrete stretch [α,β) of a Run ↦ SD (S = {c≠y : bin c < bin y}, G = symA(E α) on S×S, 2/0
+  elsewhere, w = h α, p ρ' = symA(E(α+ρ')) y, H = h y, piv = x, δ = e_x + z, k = kOf, a = aOf) and SF facts
+  (see list in SDESC2 design notes: shift facts from shiftK maximality + smallness; Gδ ≤ 0 via radical check +
+  lower_obtuse; pstep via symA_congr/colOp; srch from B1; affb from hypothesis AffBound κ μ).
+(B3) FreeBound.lean — AffBound for Cfg.free: Σd ≤ 2(|J|+1)³+1 via Affine.card_classes_le on subtype (D−1
+  pairwise incongruent norm-2 vectors 0 ≤ z ≤ d−e_x from the greedy chain of B1 without cap).
+(B4) Final.lean — combine: Run.length_le with B = (4n²+1)(3nZ·Mk+1) and Φ ≤ n·bin H₀ ⇒
+  `descend (Cfg.free n) U h₀ (N+1) ≠ outOfFuel`, N = Φ + (1+Φ+(Φ+1)(n+1))·B; parametric version with AffBound.
+Item 4 (bit sizes, Costed) not started.
