@@ -10,7 +10,11 @@ Classification of connected PSD simply-laced diagrams in library language (dir `
 - Part 1 DONE: AffClass/Basic.lean (push, bil_push, submatrix/relabel PD/PSD, bil_push_one, two_mul_le_sum_abs,
   sum_abs_split, exists_last_adj), AffClass/Dynkin.lean (isDynOrient_of_posDef, posDef_iff_isDynOrient,
   last_cases trichotomy, leaf_abs, not_posDef_of_double/sum/nullRoot, bil_push_null).
-- Next: Family.lean (AffFamily), Leaf.lean (refined leaf_dich'), Affine.lean (part 2), Bound.lean (part 3).
+- Family.lean (AffFamily A1/A/D/E, quiver, Valid, delta, cartan_mulVec_delta, delta_pos, exists_delta_eq_one,
+  delta_le_six, sum_delta_le ≤ 2n+12) and Leaf.lean (LeafAff, leaf_dich_aff = copy of Gabriel.leaf_dich naming Y) compile.
+- Part 2 DONE: Affine.lean (IsAffOrient, radical_eq, not_isAcyclic_of_sum, isAffOrient_of_psd, affine_of_psd); all
+  in CheckAxioms, std axioms only; `lake build QuiverMutation.AffClass.CheckAxioms` OK.
+- Next: Bound.lean (part 3, SimpleDesc language: AffB G J d ⇒ Σd ≤ 2|J|+12 ∧ d ≤ 6; SF.affb shape).
 
 ## Plan
 Library facts found:
