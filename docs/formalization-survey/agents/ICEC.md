@@ -9,7 +9,8 @@ Phase 2: Lean in `lean/QuiverMutation/IceComp/`, `CheckAxioms.lean`.
 ## Current state
 2026-12-12: PHASE 1 DONE. `docs/mutation-equivalence/orbit/ICEC-PROOF.md` (515 lines, §§0-10) complete;
 `check_icec.py` Parts A-E pass (Part B now checks (c1)-(c7) exactly as in the doc, L = 2e18(V+1)).
-Status message sent to main. Phase 2 in progress: 939 Lean lines build, axioms clean (see HANDOFF below).
+Status message sent to main. Phase 2 in progress: after ICEC2, 3436 Lean lines build, axioms clean; the
+dynamics half of the lower bound (Thm 5.1, Thm 6.1, base_blockReach) is done (see the ICEC2 HANDOFF at the end).
 
 ## Plan
 Phase 2 module plan in ICEC-PROOF.md §10 (Defs, Block, Gram, Eval, Tree, Escape, Compress, Refl, Amalgam,
@@ -81,6 +82,7 @@ Iterate Lemma 4.1 along words; Lemma 4.2 (pairing); free-product tree layer (§4
 as possible; prioritize the lower bound WP ≤_T IceReach.
 ### Current state
 - Start: CheckAxioms builds (Defs, Block, Gram, Eval, Lin, EvalLemma; axioms clean).
+- End: + Tree, Pair, Config, Fire, Escape, First, Chain, Compress (2478 new lines); 26 headlines clean.
 ### Log
 - Idea (lower bound, group side): Lemma 8.3 (`u ≠ 1 ⇒ [x, ι(u)] ≠ 1 in J`) WITHOUT amalgam normal forms, via a
   permutation representation J → Perm(B₀), B₀ = G × ℤ^Ω: d ↦ left mult L_d, s_d ↦ "reflection in each right
@@ -133,19 +135,40 @@ as possible; prioritize the lower bound WP ≤_T IceReach.
   invariant, ev_sep, **ev_offblock** = Cor 5.2 lower-bound part, **ev_ne_P0**) BUILD; axioms clean.
   IceComp total 3212 lines.
 
-## HANDOFF (ICEC2, written mid-session; update at end)
-Build: `lake build QuiverMutation.IceComp.CheckAxioms` (imports Chain → First → Escape → Fire → Config →
-Pair → Tree → EvalLemma ...). DONE (Lean): §1 Lemma 1.1, §3 Lemma 3.1, §4 Lemma 4.1 (inv_word), Lemma 4.2
-(pair_sign, cfg_pair), configurations (mat_run: prin of the mutated base = mat (run c0 ks)), §5 Thm 5.1
-without (I4)/growth (ev_inv), Cor 5.2 lower-bound form (ev_ne_P0: after a nonempty escape sequence the
-principal part ≠ P0 A L o' for every o'). NOT needed for the lower bound: (I4), growth, search bound.
-NEXT for the lower bound (in order):
-1. Compress.lean (Thm 6.1): for a principal word ks, ∃ block word β and E with
-   gmutateSeq (ks.map some) B = gmutateSeq ((flatE E).map some) (gmutateSeq (blkword β) B) and
-   (E = [] ∨ Ev A L o' E) where o' = orientation after β (block_move gives μ_β B_P = baseM A L o' x').
-   Use gmutate_comm (GMat) for commuting residents (zero mutual entries via mat_eq_zero_of_SL + mat_run),
-   gmutate_gmutate (involution). Residents of the last packet are unchanged by firing it (MoveHyp.SL_q).
-   Then `base_reach`: IceReach-from-B_P target that is a base matrix ⇒ BlockReach (E = [] by ev_ne_P0 + prin).
-2. Refl (§7): ev Z, W·X = {φ(a)Xφ(b)⁻¹ : (a,b) ∈ M}; Lemma 7.1 injectivity; trivial stabilizer (7.3).
-3. Group side: J via permutation representation (journal idea) for Lemma 8.3; Lemma 8.4(f).
-4. Assemble wp_le_iceReach.
+- **MILESTONE**: `Compress.lean` BUILDS: gmutateSeq_perm, flatE, bw/bst (block words, orientation/data after
+  β, bw_base), cfgE_eq_run, prin_flat, **compress** (Thm 6.1), **base_blockReach** (Cor 6.2 base case: if
+  prin(μ_ks(baseM A L o x)) = P0 A L o'' then μ_ks(baseM) = μ_{bw β}(baseM) for some β; needs 1 < m).
+  IceComp total 3436 lines (2478 new this session). Axioms clean for all 26 headlines in CheckAxioms.
+
+## HANDOFF (end of ICEC2, 2026-12-12)
+Build: `lake build QuiverMutation.IceComp.CheckAxioms` (imports Compress → Chain → First → Escape → Fire →
+Config → Pair → Tree → EvalLemma → Lin → Eval → Gram → Block → Defs). All hypotheses in headlines are the
+problem-setting ones: `PairHyp A L`, `IsOrient o`, `Big A L V`, `1 < m` (discharged once B_P is defined).
+DONE in Lean: §1 (gram_gmutate), §3 (block_move), §4 (inv_word, pair_sign, cfg_pair; free product Γ =
+Mathlib CoprodI with lp_inj/vw_unique/vw_through/vw_back), §5 Thm 5.1 without (I4)/growth (einv_first,
+einv_move, ev_inv) + Cor 5.2 lower-bound form (ev_ne_P0), §6 Thm 6.1 (compress) + base case of Cor 6.2
+(base_blockReach). So the "dynamics" half of the LOWER bound is complete.
+NOT done (lower bound), in recommended order:
+1. `Construct.lean`: the concrete data of §2: letters (4k+4 involutions σ_d, σ'_d, d ∈ D), R_J, T, the
+   SL₂ images γ_j = U^jVU^{-j} (Tang.gmat), normals g_0 = 1, g_l = φ(T_l), A_ij = tr(adj g_i · g_j), L =
+   2e18(V+1), x⁰_i = β(X, g_i), B_P := baseM A L o⁰ x⁰ (o⁰_ij = 1 for i<j), reindexed to Fin (8m+1)
+   (Tang.reindex_gmutateSeq). Prove PairHyp A L (A_ii = 2, A_ij ≡ 2 mod 16 from Γ(4), symmetric, M4 > 0
+   from (c7)), Big A L V, IsOrient o⁰, 1 < m. Check Tang/IceSlice, Tang/Membership, Tang.Lam/refl for
+   reusable pieces (Tang's T is a different list; its abstract M/N lemmas may be generic in T).
+2. `Refl.lean` (§7): ev Z := (β(Z,g_i))_i; rx A (ev Z) i = ev (r_{g_i} Z) with r_g Z = Z − β(Z,g)g =
+   −g adj(Z) g; W·X = {φ(a)Xφ(b)⁻¹ : (a,b) ∈ M} (7.1); ev injective (4×4 invertibility, g_0..g_3);
+   trivial stabilizer of X in φ(F)×φ(F) (ping-pong 7.3). Then BlockReach(Base(o', ev Z)) ⇒ Z = r_β X.
+3. Group side, LOWER bound only — NO amalgam normal forms needed: (⟸) take ρ : F → Perm(G × (Ω → ℤ)),
+   σ_d ↦ s_d (reflection in each right coset of ⟨d⟩, coset reps chosen with v_{0'} = c(g), c(1)=0, c(g≠1)=1),
+   σ'_d ↦ s_d∘L_d. Then ρ∘θ = ρ (letters ↦ involutions), ρ(R_J) = 1, hence ρ(θ(t)t) = 1 ∀ t ∈ T, so
+   M ⊆ {(a,b) : θ(a)⁻¹b ∈ N} ⊆ {(a,b) : ρa = ρb}; and ρ([x,ι(u)]) moves (1,0) to (1,±2e_{0'}) if u ≠ 1.
+   (⟹) u = 1 ⇒ ([x,ι(u)],1) ∈ M: formal (Lemma 8.4 (a),(c),(d) ⊇).
+4. Oracle: `wp_le_iceReach`: u ↦ the 2^m targets Base(o⁰⊙τ(π), ev Z_u); needs a finite-OR-of-queries
+   reduction lemma (check CEFam for `reducible_one_query` generalizations) + Computable of the target map.
+Upper bound afterwards: (I4)/growth (Theorem 5.1 rest), search bound (Cor 6.2 general), Amalgam (8.1-8.2),
+Ext (8.4 e), Oracle.
+REUSE NOTE for steps 2–3: `Tang/Membership.lean` has, specialized to Tang's `Gen k`/`TW rels`: `theta`
+(l.34), `Nsub`/`Msub` (l.56–62), `gen_mem_Msub`, `Msub_swap`, `diag_mem_Msub`, **mem_N_iff_mem_M** (l.95;
+proof likely generic in the list T as long as letters ∈ T), and the §7 machinery on M₂(ℤ) ≅ ℤ⁴:
+`vec2`, `Smat`, `Lam_mul`, `Smat_Lam_Smat`, **refl_vec2** (r_g = −g adj(·) g), `Lhat` (l.408–470).
+Recommended: copy-generalize these to an arbitrary letter type and list T inside IceComp (read-only rule).

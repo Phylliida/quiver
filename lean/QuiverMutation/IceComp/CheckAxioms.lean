@@ -1,4 +1,4 @@
-import QuiverMutation.IceComp.Chain
+import QuiverMutation.IceComp.Compress
 
 /-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
 
@@ -26,3 +26,5 @@ import QuiverMutation.IceComp.Chain
 #print axioms IceComp.ev_inv
 #print axioms IceComp.ev_offblock
 #print axioms IceComp.ev_ne_P0
+#print axioms IceComp.compress
+#print axioms IceComp.base_blockReach
