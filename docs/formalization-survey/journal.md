@@ -427,3 +427,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 20:15 check_icec.py Parts A–E pass (my run). Read §1 L1.1 + §9 reductions: OK. Committed. ICEC continues Phase 2 (IceComp/Defs, Block).
 - 2026-12-12 20:16 User OK: queue CMSIM and BOONEDEG. Queue order: AFFCLASS, SMALL3B, CMSIM, BOONEDEG. Running: SDESC2, ICEC.
 - 2026-12-12 20:29 SDESC2 milestone: abstract §§5–8 complete (SData, Kinds, KindsAff, Stretch: SF.stretch_bound ℓ ≤ (4N²+1)(3NZ·Mk+1), parametric K, μ). 4935 l, no sorry, builds. Remaining B1–B4 (concrete L3.5, bridge, free AffBound, final). Snapshot.
+- 2026-12-12 20:31 ICEC session 1 ended: IceComp 939 l (block_move, gram_gmutate, prin_gmutateSeq, four_ev, inv_base/step, ev_sign), 7 std lines, no sorry. Commit. Slot freed -> AFFCLASS (small; sharpens SDESC). Next free slot -> ICEC2.
