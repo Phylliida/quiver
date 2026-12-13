@@ -1,0 +1,12 @@
+import QuiverMutation.SimpleDesc.PhaseSound
+
+/-! # PHASE: axiom check of the headline theorems (scratch file; see `docs/formalization-survey/agents/SDESC3.md`) -/
+
+open QuiverMutation.SimpleDesc.Phase
+
+#print axioms descendPh_sound
+#print axioms stepPh_frame
+#print axioms callLoop_ok
+#print axioms legal_fold
+#print axioms refl_mem_S
+#print axioms trM_mem
