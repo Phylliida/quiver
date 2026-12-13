@@ -26,9 +26,20 @@ def word(r, order):
             yield from range(s, s + 2 * b.WIDTH)
 states = [b.q0, b.q1, b.q20, b.q21, b.q3]
 stats = {1: 0, -1: 0, 0: 0}; ok = 0
-for trial in range(trials):
-    z = rnd.choice(states) + rnd.randint(0, 3) * b.r1 + rnd.randint(0, 3) * b.r2
-    r = rnd.randrange(len(b.RULES)); order = rnd.choice(["ABAB", "BABA"])
+def cases():
+    if trials > 0:
+        for _ in range(trials):
+            z = rnd.choice(states) + rnd.randint(0, 3) * b.r1 + rnd.randint(0, 3) * b.r2
+            yield z, rnd.randrange(len(b.RULES)), rnd.choice(["ABAB", "BABA"])
+    else:  # targeted: for every branch and order, a z in the domain (t=1) and one in the image (t=-1)
+        for r in range(len(b.RULES)):
+            for order in ("ABAB", "BABA"):
+                for want in (1, -1):
+                    while True:
+                        z = rnd.choice(states) + rnd.randint(0, 3) * b.r1 + rnd.randint(0, 3) * b.r2
+                        if F(r, z)[1] == want: break
+                    yield z, r, order
+for trial, (z, r, order) in enumerate(cases()):
     z2, t = F(r, z); stats[t] += 1
     assert all(v >= 0 for v in z2) and z2[2:].sum() == 1, "F_r left valid configurations"
     M = b.matrix(z, principal)
@@ -36,4 +47,4 @@ for trial in range(trials):
     good = np.array_equal(M, b.matrix(z2, principal))
     ok += good
     print(trial, "z", z.tolist(), "r", r, order, "t", t, "OK" if good else "MISMATCH", flush=True)
-print("passed", ok, "/", trials, "t-counts", stats)
+print("passed", ok, "/", trial + 1, "t-counts", stats)
