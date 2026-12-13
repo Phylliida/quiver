@@ -454,3 +454,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 22:11 phase_check.py rerun by coordinator: all checks passed (A folds 240/145 compared vs plain sorting, max corr ratio 65/81 of 96m²; B loop 240 runs incl. 152 resets, valid/affine all obtuse; C seed 3714: 384 folds, 47 fallbacks, matches PHASE-DESCENT).
 - 2026-12-12 22:21 ICEC3 milestone VERIFIED: IceComp.wp_le_iceReach k R : TuringReducible (chiP (IsTrivial R)) (chiP (IceReach (Fin.last (8 mP R)) (BP R))), BP concrete computable def; construction hypotheses proved. 46 axiom lines std. IceComp 4.8k l. Snapshot.
 - 2026-12-12 22:29 ICEC3 FINAL verified: theoremA_lower k (Primrec mP, BPf per k; IsSkew BP; WP ≤_T IceReach). 50 axiom lines std. Commit; queue ICEC4 (upper bound). Slot free -> CMSIM (queued since earlier, user-approved).
+- 2026-12-12 22:29 CMSIM launched (opus) = abc9e808244169d15 (CounterSim/). Running: SDESC3, CMSIM. Queue: ICEC4, BOONEDEG.
