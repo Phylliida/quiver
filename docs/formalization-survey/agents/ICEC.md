@@ -247,3 +247,49 @@ NOT done:
 2. Upper bound (IceReach ≤ᵀ WP): (I4)/growth (Thm 5.1 rest), Cor 6.2 search bound, Amalgam 8.1–8.2 (WP(J) ≤ WP(G)),
    Ext 8.4(e) (lattice), decoding §7 (rank-1 factorization + search), oracle algorithm + Computable proofs.
 3. Σ⁰₃ corollary: needs Boone's uniform degree theorem (not in library) — out of scope (rule 4).
+
+## ICEC4 (session 4, 2026-12-13)
+### Goal
+Upper bound `IceReach (Fin.last (8 * mP R)) (BP R) ≤ᵀ IsTrivial R` for every P, unconditional; bundle
+`theoremA k` (TuringEquivalent). Optional: uniform-in-k Primrec.
+### Plan (initial, 2026-12-13)
+- F (Rel.lean): typed relative computability `RecIn O f` over Nat.RecursiveIn: of Partrec, comp, pair, oracle
+  query, foldl with an oracle query in the step; conditional unbounded search via Partrec.
+- A (growth): add (I4) both-signs + arrow-sum growth to the escape invariant; Cor 6.2 general
+  (IceReach C ⟺ ∃ w, |w| ≤ 8(1+ar C), BlockReach(μ_w C)).
+- C (decoding, simplified): Z ∈ W·X ⟺ ∃ (a,b) reduced, |a|,|b| ≤ ‖Z‖∞ (ping-pong length bound +
+  primitivity of φ(a)d), Z = φ(a)Xφ(b)⁻¹, (a,b) ∈ M. No rank-1 factorization / uniqueness needed.
+  Parity: if (a,b) ∈ M then search β with r_β X = Z (terminates), accept iff o' ∈ o⁰⊙τ(π(β)+Π_X) (Π_X finite).
+- D (8.4e): v ∈ N ⟺ v ∈ K := ⟨⟨R_J⟩⟩ ∧ (search expression v = ∏ w r^± w⁻¹; exponent vector ∈ Λ),
+  Λ = ker(ℤ^{R_J} → F/N) an AddSubgroup; lemma: membership in any AddSubgroup of ℤ^n is computable
+  (induction on n: first coordinate projection = dℤ, pick λ with λ_0 = d).
+- E (WP(J) ≤ WP(G)): stack algorithm, one WP(G) query per s-letter (pinch iff top d equal and top
+  syllable ∈ ⟨d⟩); correctness via a faithful action of J on normal forms (coset reps by choice).
+### Log
+- Design decided (reduction chain, all via TuringReducible.trans):
+  R1 IceReach ≤ BlockReach (turing_of_or over μ_w C, |w| ≤ 8(1+ar C); Cor 6.2 general);
+  R2b BlockReach ≤ InW (one query + conditional search of β with bst-data = x'; parity via finite table S₀ =
+  reachable orientations at x⁰: o' ∈ S(x') ⟺ F_{β₀}(o') ∈ S₀); R2a InW ≤ Nmem (OR over bounded (a,b),
+  |a|,|b| ≤ ‖Z‖∞, query aθ(b)⁻¹ ∈ N); R3 Nmem ≤ Kmem (K = ⟨⟨R_J⟩⟩; query, then search expression, lattice);
+  R4 Kmem ≤ WP(G) (stack algorithm, adaptive fold). Free-group equality decided via injective wmat (no reduce).
+- Generic lemma planned: `turing_of_fold` (Rel.lean): adaptive oracle fold over a list + final Partrec g.
+- `IceComp/Rel.lean` BUILDS: oacc2/recIn_oacc2 (adaptive queries), tq/tu/ofold, **turing_of_fold**
+  (adaptive oracle fold over `ls a` + final Partrec `g`; hyp `∀ a, ∃ b ∈ g a (ofold ..), (b = true ↔ p a)`).
+- `IceComp/Growth.lean` BUILDS (so far): four_ev_lower, **same_arm_num**, same_arm_mat (2|B_yz| < |B_py||B_pz|),
+  View.shift', I4 (def), MoveHyp.mat' (entry formula via gmutateSeq_indep), sign_k, **MoveHyp.i4**, grow_ms,
+  abs_le, asum, **MoveHyp.growth**. NEXT: i4_first, ev_i4, ev_asum, search bound (Idx level).
+- `Growth.lean` COMPLETE: + first_germ, first_res (resident with r = −σ, by explicit μ), **i4_first**, ev_i4,
+  **ev_asum** (|E| − 1 ≤ asum), len_le_8, ev_flat_len, **search_bound** (Idx level: ∃ w, |w| ≤ 8(1+asum(prin μ_ks B)),
+  ∃ β, μ_w μ_ks B = μ_{bw β} B).
+- NOW: JNF.lean (R4 semantics): Ξ = {(b, w) : YP × List (DI × YP) // NFl w}, sfun (s_d with canonical tails
+  tl d b = d^{-b_{dom d}} b), Sd2/lpX/Ld2, rho2 kills RJ, Wp-length lemma (reduced stacks act with list length |st|).
+- `IceComp/JNF.lean` BUILDS (no sorry): lpw/dpow/tl (canonical tails, no choice), tl_mul_dpow, NFl, sfun,
+  NFl_sfun, sfun_sfun, sfun_lp_sfun, Xi, Sd2, lpX, Ld2, rq2, rho2, rho2_dw/alw/subst/RJ, **K_le_ker2**, Red2, Wp,
+  **Wp_len** (reduced stack of length l acts on (cur,[]) giving list length l).
+- NOW: JAlg.lean: J := F ⧸ K, sJ/DJ/xJ, ιJ : GP →* J, DVJ, ΦY (B₀ → J), ρ̄₂ = lift rho2, algorithm on
+  Rep = Word k × (Fin (k+2) → ℤ), JSt = Rep × List (DI × Rep) × Bool, jstep/jquery/jls/jacc; correctness
+  `mk w ∈ K ↔ jacc (fold) = true`; then Kmem ≤ᵀ IsTrivial via turing_of_fold.
+- `IceComp/JAlg.lean` BUILDS: KJ/JQ (J = F/K), sJ/DJ/xJ, iJ : GP →* J, DVJ, PhiY (B₀ → J) + lperm/dpow laws,
+  sJ_DJ_sJ, rhoJ (= lift rho2), the stack algorithm (Rep, JSt, powW, dRep, mulRep, qW, vok, sstep, jstep, jquery,
+  jls, jinit, jacc), semantics (absR, absS, WJ, valA), sstep_spec/jstep_spec/fold_spec, **jalg_correct**
+  (jacc (ofold (Ot R) …) = true ↔ mk w ∈ K). NEXT: JComp.lean (Primrec of the algorithm) + **kmem_le_wp**.

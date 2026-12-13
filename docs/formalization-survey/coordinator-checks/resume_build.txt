@@ -1,0 +1,8 @@
+IceComp.Rel errors=0
+IceComp.Growth errors=0
+IceComp.JNF errors=0
+IceComp.JAlg errors=0
+IceComp.JComp errors=0
+BooneDeg.Machine errors=0
+BooneDeg.CRule errors=0
+BooneDeg.System errors=0

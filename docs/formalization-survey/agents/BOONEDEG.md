@@ -26,3 +26,5 @@ Phase 1 started 2026-12-13: reading library (WordProblem/, Ren/, CEFam/).
   (decision of Connected(x, goal_e) with ONE W_e query), (A) generic WP(AffineReach pres) <=_tt
   Connected(., goal) via multi-letter Britton + canonical-witness membership in `marked`.
   Blueprint: docs/formalization-survey/boonedeg/BLUEPRINT.md.
+- 2026-12-13: Phase 2 start. Writing BooneDeg/Machine.lean (mEnc via (bit true)^[e] (bit false ((bit true)^[n+1] 0)),
+  fV via rfind, V := choose ToPartrec exists_code, T := Exec.tableOf V, U := simMachine T, halting_iff, runU).
