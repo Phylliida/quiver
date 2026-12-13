@@ -236,7 +236,7 @@ lemma ctxOK_of_frame : CtxOK c := by
 
 /-- **The affine operation keeps the invariant** (fold: Theorem 4.1 via `fold_endTot`; fallback: it ends the
 call, Lemma 5.4). -/
-lemma aff_tp {F : Fuel} (hcorr : (2 * n + 12) * (8 * n ^ 2) < F.corr) {W₀ W : Vec n} {A : Finset (Fin n)}
+lemma aff_tp {F : Fuel} (hcorr : 96 * n ^ 2 < F.corr) {W₀ W : Vec n} {A : Finset (Fin n)}
     {b : Vec n} {j : Fin n} (hP : TP c W₀ A W) (hgi : GI c A b) (hj : j ∈ A)
     (haff : ∀ l ∈ comp c.G A j, gb c.G b l = 0) :
     TOk (SortedP c (TP c W₀) (comp c.G A j) W) (TR c W₀) (QC c) A
@@ -384,7 +384,7 @@ lemma aff_tp {F : Fuel} (hcorr : (2 * n + 12) * (8 * n ^ 2) < F.corr) {W₀ W : 
     · trivial
 
 /-- **The counting instance.** -/
-theorem elemT_tp {F : Fuel} (hcorr : (2 * n + 12) * (8 * n ^ 2) < F.corr) :
+theorem elemT_tp {F : Fuel} (hcorr : 96 * n ^ 2 < F.corr) :
     ElemT c F (TP c) (TR c) (QC c) := by
   have hcO := ctxOK_of_frame hU hF hc
   refine ⟨fun W₀ A W i hP hi hp => ?_, fun W₀ A W i hP hi hiA => ?_,

@@ -171,7 +171,9 @@ T5 Assembly: `descendPh_terminates`: F.grow ≥ 6n+1, F.enl ≥ n+1, F.pd ≥ 4n
 ## Goal
 Termination of `descendPh` with explicit polynomial fuel bound (T1-T5 of HANDOFF 2), unconditional.
 ## Current state
-Reading PhaseRule/PhaseGrow/PhaseGen.
+2026-12-13: T1-T5 DONE, corrections sharpened to 96n² (sos ‖Av‖₁ ≤ 24, `sum_abs_gv_le`).
+`lake build QuiverMutation.SimpleDesc.PhaseCheckAxioms` green (8570 jobs), axioms clean, no sorry.
+Headlines: `descendPh_terminates`, `descendPh_phaseFuel`, `phase_total_le` (PhaseOuter.lean).
 ## Log
 - T1 plan (PhaseDom.lean): general ι: exists_top (max coordinate sum over finite S, Gθ ≥ 0), top_pos (CutConn),
   extG/extθ on Option ι (AffB univ) ⇒ AffClass.affB_bound ⇒ θ ≤ 6 (pd_top); conn_dom (PD via subtype ↥C / affine via
@@ -220,3 +222,19 @@ Reading PhaseRule/PhaseGrow/PhaseGen.
   callLoop_ne_oof (F.phases > 9241nZ + 231(Z+8)).
   Next PhaseOuter.lean (T3+T5): bin22, Phi = (n+1)Σbin22 + psi, Phi_step (drop / Lemma 8.2), loopPh_ne_oof,
   descendPh_terminates, phase_total_le (≤ 520766 n³Z²).
+- T3+T5 DONE: PhaseOuter.lean COMPILES: bin22 (bin22_lt drop, bin22_lt_Z), IsCall, psi, Phi, Phi_drop, lemma82,
+  psi_lt, Phi_step (Φ drops and heights nonincreasing), phaseFuel, outerFuel, PhaseFuelOK, stepPh_ne_oof,
+  loopPh_ne_oof, **descendPh_terminates**, descendPh_phaseFuel, phase_total_le (outerFuel·phases ≤ 520766 n³Z²).
+  PhaseCheckAxioms extended; full build green; all axioms propext/Classical.choice/Quot.sound.
+- Upgrade in progress: sum_abs_gv_le (Σ_a |(Av)_a| ≤ 24 for Q(v) = 2, δ ≤ 6; sos via c_ab = δ_a v_b − v_a δ_b,
+  2S ≤ 12·Σ(−A)c²/(δδ) = 12·2Q = 48) ⇒ K = 12 layers ⇒ corrections ≤ 96n²; then replace the constant
+  (2n+12)·(8n²) by 96n² in PhaseCorr/PhaseTP/PhaseOuter.
+- Upgrade DONE: sum_abs_gv_le, evG_le_of_z12, Nset_fold_bound (≤ 96r²), fold_corr_bound (≤ 96n²),
+  affOp_ne_oof (96n² < fc); crude abs_gv_le/evG_le_of_z removed; constants updated in PhaseTP/PhaseOuter.
+### FINAL STATE (SDESC4)
+New files (2,963 lines before upgrade): PhaseDom (T1), PhaseTGen (framework, T2), PhaseCorr (T2 corrections),
+PhaseTP (instance), PhaseCount (T4), PhaseOuter (T3, T5). Fuels: phaseFuel n Z = ⟨phases 9241nZ+231(Z+8)+1,
+grow 6n+1, pd 4n²+1, corr 96n²+1, enl n+1⟩, outerFuel n Z = 22n(n+1)Z + n + 1 (= paper's N_it + 1).
+outerFuel·phases ≤ 520766 n³Z² (n, Z ≥ 1). Deviations from PHASE-PROOF: Lemma 2.4 via a positive root of maximal
+coordinate sum (no addition process; leastness not needed); §8 via the potential Φ = (n+1)Σbin22 + ψ (same bound
+as N_it); (i, r) pairs counted in Fin n × range Z (9241nZ). Nothing left open for termination.

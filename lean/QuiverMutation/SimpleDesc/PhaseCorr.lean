@@ -8,9 +8,10 @@ General affine block `A` (library `Affine.AffData A δ`) with a mark-one node `o
 * `Bset A δ` = positive roots `v ≤ δ` (𝓑 of Lemma 3.1); `Bset_card`: `|𝓑| ≤ 8 r²` (Lemma 3.1(c): roots with
   `v_o = 0` are positive roots of the positive definite block without `o`, `LinN.card_RS_le`; `v ↦ δ − v`);
 * `decomp` (Lemma 3.1(b)): every positive root is `v + kδ` with `v ∈ 𝓑`;
-* `abs_gv_le`: `|(A v)_a| ≤ 2 δ_a` on `𝓑` (so `‖A v‖₁ ≤ 2 Σδ`, a cruder form of the `24` of §4.3);
+* `sum_abs_gv_le` (§4.3, sum of squares): `‖A v‖₁ ≤ 24` for `Q(v) = 2` when the marks are `≤ 6`;
 * `Nset_fold_bound`: if `q = A z − L e_o` with `‖z‖_∞ ≤ L/2` and level `−L < 0`, then `N(q)` is finite with at
-  most `(Σδ) · 8r²` elements (§4.3 with `‖Av‖₁ ≤ 2Σδ`).
+  most `12 · 8r² = 96 r²` elements (§4.3);
+* `fold_corr_bound`, `corrLoop_ne_none`, `affOp_ne_oof`: the fold of PHASE makes at most `96 n²` corrections.
 -/
 
 namespace QuiverMutation.SimpleDesc.Phase
@@ -168,27 +169,118 @@ lemma decomp (hA : AffData A δ) {o : ι} (ho : δ o = 1) {u : ι → ℤ} (hu :
 omit [DecidableEq ι] in
 lemma evG_int (q z : ι → ℤ) : evG q z = ∑ j, z j * q j := by simp [evG]
 
-/-- `|(A v)_a| ≤ 2 δ_a` on 𝓑. -/
-lemma abs_gv_le (hA : AffData A δ) {v : ι → ℤ} (hv : v ∈ Bset A δ) (a : ι) :
-    |∑ b, A a b * v b| ≤ 2 * δ a := by
-  have hnull := hA.null a
-  rw [← add_sum_erase _ _ (mem_univ a)] at hnull ⊢
-  rw [hA.gcm.diag a] at hnull ⊢
-  have h1 : ∑ b ∈ univ.erase a, A a b * v b ≤ 0 := sum_nonpos fun b hb =>
-    mul_nonpos_of_nonpos_of_nonneg (hA.gcm.off a b (Ne.symm (ne_of_mem_erase hb))) (hv.1.1 b)
-  have h2 : ∑ b ∈ univ.erase a, A a b * δ b ≤ ∑ b ∈ univ.erase a, A a b * v b := sum_le_sum fun b hb =>
-    mul_le_mul_of_nonpos_left (hv.2 b) (hA.gcm.off a b (Ne.symm (ne_of_mem_erase hb)))
-  have h3 := hv.1.1 a
-  have h4 := hv.2 a
-  rw [abs_le]; constructor <;> linarith
+/-- **The sum-of-squares bound of §4.3**: `‖A v‖₁ ≤ 24` for `Q(v) = 2` when the marks are `≤ 6`. -/
+lemma sum_abs_gv_le (hA : AffData A δ) (hδ6 : ∀ a, δ a ≤ 6) {v : ι → ℤ} (hv : Q A v v = 2) :
+    ∑ a, |∑ b, (A a b : ℚ) * v b| ≤ 24 := by
+  set d : ι → ℚ := fun a => (δ a : ℚ) with hd
+  have hdpos : ∀ a, 0 < d a := fun a => by simp only [hd]; exact_mod_cast hA.pos a
+  have hd6 : ∀ a, d a ≤ 6 := fun a => by simp only [hd]; exact_mod_cast hδ6 a
+  set cc : ι → ι → ℚ := fun a b => d a * v b - v a * d b with hcc
+  have hnull : ∀ a, ∑ b, (A a b : ℚ) * d b = 0 := fun a => by
+    have := hA.null a; simp only [hd]; exact_mod_cast this
+  have hnull' : ∀ b, ∑ a, (A a b : ℚ) * d a = 0 := fun b => by
+    rw [← hnull b]; exact sum_congr rfl fun a _ => by rw [hA.gcm.symm]
+  -- step 1: `(Av)_a = (Σ_b A_ab c_ab)/d_a`
+  have h1 : ∀ a, ∑ b, (A a b : ℚ) * v b = (∑ b, (A a b : ℚ) * cc a b) / d a := fun a => by
+    have e : ∑ b, (A a b : ℚ) * cc a b = d a * ∑ b, (A a b : ℚ) * v b - v a * ∑ b, (A a b : ℚ) * d b := by
+      simp only [hcc, mul_sub, sum_sub_distrib, Finset.mul_sum]
+      congr 1 <;> exact sum_congr rfl fun b _ => by ring
+    rw [e, hnull a, mul_zero, sub_zero]; field_simp [(hdpos a).ne']
+  have hcc0 : ∀ a, cc a a = 0 := fun a => by simp [hcc]; ring
+  set w : ι → ι → ℚ := fun a b => -(A a b : ℚ) * |cc a b| with hw
+  -- step 2
+  have h2 : ∀ a, |∑ b, (A a b : ℚ) * v b| ≤ (∑ b, w a b) / d a := fun a => by
+    rw [h1, abs_div, abs_of_pos (hdpos a)]
+    refine div_le_div_of_nonneg_right ((abs_sum_le_sum_abs _ _).trans (le_of_eq ?_)) (hdpos a).le
+    refine sum_congr rfl fun b _ => ?_
+    by_cases hab : a = b
+    · subst hab; simp [hw, hcc0]
+    · rw [abs_mul, hw]
+      have : (A a b : ℚ) ≤ 0 := by exact_mod_cast hA.gcm.off a b hab
+      rw [abs_of_nonpos this]
+  -- step 3: symmetrize
+  set S := ∑ a, ∑ b, w a b / d a with hS
+  have hwsym : ∀ a b, w a b = w b a := fun a b => by
+    simp only [hw, hcc]
+    rw [hA.gcm.symm, show d a * v b - v a * d b = -(d b * v a - v b * d a) by ring, abs_neg]
+  have hS' : S = ∑ a, ∑ b, w a b / d b := by
+    rw [hS, Finset.sum_comm]; exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by rw [hwsym]
+  -- step 4
+  have hterm : ∀ a b, w a b / d a + w a b / d b ≤ 12 * (-(A a b : ℚ) * cc a b ^ 2 / (d a * d b)) :=
+    fun a b => by
+      by_cases hab : a = b
+      · subst hab; simp [hw, hcc0]
+      · have hA0 : 0 ≤ -(A a b : ℚ) := by
+          have : (A a b : ℚ) ≤ 0 := by exact_mod_cast hA.gcm.off a b hab
+          linarith
+        have hint : cc a b = ((δ a * v b - v a * δ b : ℤ) : ℚ) := by simp [hcc, hd]
+        have hsq : |cc a b| ≤ cc a b ^ 2 := by
+          rw [hint]
+          set m : ℤ := δ a * v b - v a * δ b
+          have : |m| ≤ m ^ 2 := by
+            rcases eq_or_ne m 0 with h | h
+            · simp [h]
+            · have : 1 ≤ |m| := Int.one_le_abs h
+              nlinarith [abs_nonneg m, sq_abs m]
+          exact_mod_cast this
+        have hda := hdpos a; have hdb := hdpos b
+        have e : w a b / d a + w a b / d b = -(A a b : ℚ) * |cc a b| * (d a + d b) / (d a * d b) := by
+          simp only [hw]; field_simp; ring
+        rw [e, show 12 * (-(A a b : ℚ) * cc a b ^ 2 / (d a * d b)) =
+          -(A a b : ℚ) * (12 * cc a b ^ 2) / (d a * d b) by ring]
+        apply div_le_div_of_nonneg_right _ (by positivity)
+        have h1 : |cc a b| * (d a + d b) ≤ 12 * cc a b ^ 2 := by
+          have : |cc a b| * (d a + d b) ≤ |cc a b| * 12 :=
+            mul_le_mul_of_nonneg_left (by linarith [hd6 a, hd6 b]) (abs_nonneg _)
+          linarith
+        calc -(A a b : ℚ) * |cc a b| * (d a + d b) = -(A a b : ℚ) * (|cc a b| * (d a + d b)) := by ring
+          _ ≤ -(A a b : ℚ) * (12 * cc a b ^ 2) := mul_le_mul_of_nonneg_left h1 hA0
+  -- step 5: the sum of squares
+  have h5 : ∑ a, ∑ b, -(A a b : ℚ) * cc a b ^ 2 / (d a * d b) = 4 := by
+    have key : ∀ a b, -(A a b : ℚ) * cc a b ^ 2 / (d a * d b) =
+        -(A a b : ℚ) * (d a / d b) * (v b : ℚ) ^ 2 + 2 * ((v a : ℚ) * A a b * v b) +
+          -(A a b : ℚ) * (d b / d a) * (v a : ℚ) ^ 2 := fun a b => by
+      have := hdpos a; have := hdpos b
+      simp only [hcc]; field_simp; ring
+    simp only [key, sum_add_distrib]
+    have t1 : ∑ a, ∑ b, -(A a b : ℚ) * (d a / d b) * (v b : ℚ) ^ 2 = 0 := by
+      rw [Finset.sum_comm]
+      refine sum_eq_zero fun b _ => ?_
+      have : ∑ a, -(A a b : ℚ) * (d a / d b) * (v b : ℚ) ^ 2 =
+          -((v b : ℚ) ^ 2 / d b) * ∑ a, (A a b : ℚ) * d a := by
+        rw [Finset.mul_sum]; exact sum_congr rfl fun a _ => by ring
+      rw [this, hnull' b, mul_zero]
+    have t3 : ∑ a, ∑ b, -(A a b : ℚ) * (d b / d a) * (v a : ℚ) ^ 2 = 0 := by
+      refine sum_eq_zero fun a _ => ?_
+      have : ∑ b, -(A a b : ℚ) * (d b / d a) * (v a : ℚ) ^ 2 =
+          -((v a : ℚ) ^ 2 / d a) * ∑ b, (A a b : ℚ) * d b := by
+        rw [Finset.mul_sum]; exact sum_congr rfl fun b _ => by ring
+      rw [this, hnull a, mul_zero]
+    have t2 : ∑ a, ∑ b, 2 * ((v a : ℚ) * A a b * v b) = 4 := by
+      have hq : ((Q A v v : ℤ) : ℚ) = 2 := by rw [hv]; norm_num
+      unfold Q at hq; push_cast at hq
+      simp only [← Finset.mul_sum]; rw [hq]; norm_num
+    rw [t1, t2, t3]; ring
+  have hsum : 2 * S ≤ 48 := by
+    have : 2 * S = ∑ a, ∑ b, (w a b / d a + w a b / d b) := by
+      rw [two_mul]; nth_rewrite 2 [hS']; rw [hS, ← sum_add_distrib]
+      exact sum_congr rfl fun a _ => by rw [← sum_add_distrib]
+    rw [this]
+    calc ∑ a, ∑ b, (w a b / d a + w a b / d b) ≤ ∑ a, ∑ b, 12 * (-(A a b : ℚ) * cc a b ^ 2 / (d a * d b)) :=
+          sum_le_sum fun a _ => sum_le_sum fun b _ => hterm a b
+      _ = 12 * ∑ a, ∑ b, -(A a b : ℚ) * cc a b ^ 2 / (d a * d b) := by simp only [Finset.mul_sum]
+      _ = 48 := by rw [h5]; norm_num
+  calc ∑ a, |∑ b, (A a b : ℚ) * v b| ≤ ∑ a, (∑ b, w a b) / d a := sum_le_sum fun a _ => h2 a
+    _ = S := by rw [hS]; exact sum_congr rfl fun a _ => by rw [Finset.sum_div]
+    _ ≤ 24 := by linarith
 
-/-- `evG q v ≤ (Σδ) L` on 𝓑 when `q = A z − L e_o`, `‖z‖_∞ ≤ L/2` (§4.3). -/
-lemma evG_le_of_z (hA : AffData A δ) {o : ι} {q : ι → ℤ} {L : ℤ} (hL : 0 < L) (z : ι → ℚ)
-    (hz : ∀ b, |z b| ≤ (L : ℚ) / 2)
+/-- **§4.3**: `evG q v ≤ 12 L` for every positive root `v` when `q = A z − L e_o`, `‖z‖_∞ ≤ L/2`, marks `≤ 6`. -/
+lemma evG_le_of_z12 (hA : AffData A δ) (hδ6 : ∀ a, δ a ≤ 6) {o : ι} {q : ι → ℤ} {L : ℤ} (hL : 0 < L)
+    (z : ι → ℚ) (hz : ∀ b, |z b| ≤ (L : ℚ) / 2)
     (hq : ∀ a, (q a : ℚ) = ∑ b, (A a b : ℚ) * z b - if a = o then (L : ℚ) else 0)
-    {v : ι → ℤ} (hv : v ∈ Bset A δ) : evG q v ≤ (∑ a, δ a) * L := by
+    {v : ι → ℤ} (hv : v ∈ S A) : evG q v ≤ 12 * L := by
   rw [evG_int]
-  have key : ((∑ j, v j * q j : ℤ) : ℚ) ≤ ((∑ a, δ a) * L : ℤ) := by
+  have key : ((∑ j, v j * q j : ℤ) : ℚ) ≤ ((12 * L : ℤ) : ℚ) := by
     push_cast
     have e1 : ∑ j, (v j : ℚ) * q j = ∑ b, z b * (∑ a, (A b a : ℚ) * v a) - L * v o := by
       simp only [hq, mul_sub, sum_sub_distrib, Finset.mul_sum]
@@ -197,41 +289,39 @@ lemma evG_le_of_z (hA : AffData A δ) {o : ι} {q : ι → ℤ} {L : ℤ} (hL : 
         exact sum_congr rfl fun b _ => sum_congr rfl fun a _ => by rw [hA.gcm.symm]; ring
       · simp [Finset.sum_ite_eq', mul_comm]
     rw [e1]
-    have hvo : (0 : ℚ) ≤ L * v o := by have := hv.1.1 o; positivity
-    have e2 : ∑ b, z b * (∑ a, (A b a : ℚ) * v a) ≤ ∑ b, (L : ℚ) / 2 * (2 * δ b) := by
-      refine sum_le_sum fun b _ => ?_
-      have hab := abs_gv_le hA hv b
-      have hab' : |(∑ a, (A b a : ℚ) * v a)| ≤ 2 * δ b := by exact_mod_cast hab
-      calc z b * (∑ a, (A b a : ℚ) * v a) ≤ |z b * (∑ a, (A b a : ℚ) * v a)| := le_abs_self _
-        _ = |z b| * |(∑ a, (A b a : ℚ) * v a)| := abs_mul _ _
-        _ ≤ (L : ℚ) / 2 * (2 * δ b) := mul_le_mul (hz b) hab' (abs_nonneg _) (by positivity)
-    have e3 : ∑ b, (L : ℚ) / 2 * (2 * δ b) = (∑ a, (δ a : ℚ)) * L := by
-      rw [Finset.sum_mul]; exact sum_congr rfl fun b _ => by ring
+    have hvo : (0 : ℚ) ≤ L * v o := by have := hv.1 o; positivity
+    have e2 : ∑ b, z b * (∑ a, (A b a : ℚ) * v a) ≤ ∑ b, (L : ℚ) / 2 * |∑ a, (A b a : ℚ) * v a| :=
+      sum_le_sum fun b _ => by
+        calc z b * (∑ a, (A b a : ℚ) * v a) ≤ |z b * (∑ a, (A b a : ℚ) * v a)| := le_abs_self _
+          _ = |z b| * |(∑ a, (A b a : ℚ) * v a)| := abs_mul _ _
+          _ ≤ (L : ℚ) / 2 * |∑ a, (A b a : ℚ) * v a| := mul_le_mul_of_nonneg_right (hz b) (abs_nonneg _)
+    have e3 := sum_abs_gv_le hA hδ6 hv.2
+    have hL2 : (0 : ℚ) ≤ (L : ℚ) / 2 := by positivity
+    have e4 : ∑ b, (L : ℚ) / 2 * |∑ a, (A b a : ℚ) * v a| ≤ (L : ℚ) / 2 * 24 := by
+      rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left e3 hL2
     linarith
   exact_mod_cast key
 
-/-- **§4.3.** The positive set of a rounded functional has at most `(Σδ)·8r²` elements. -/
-theorem Nset_fold_bound (hA : AffData A δ) {o : ι} (ho : δ o = 1) {q : ι → ℤ} {L : ℤ} (hL : 0 < L)
-    (hlev : evG q δ = -L) (z : ι → ℚ) (hz : ∀ b, |z b| ≤ (L : ℚ) / 2)
+/-- **§4.3.** The positive set of a rounded functional has at most `96 r²` elements. -/
+theorem Nset_fold_bound (hA : AffData A δ) (hδ6 : ∀ a, δ a ≤ 6) {o : ι} (ho : δ o = 1) {q : ι → ℤ} {L : ℤ}
+    (hL : 0 < L) (hlev : evG q δ = -L) (z : ι → ℚ) (hz : ∀ b, |z b| ≤ (L : ℚ) / 2)
     (hq : ∀ a, (q a : ℚ) = ∑ b, (A a b : ℚ) * z b - if a = o then (L : ℚ) else 0) :
-    (Nset A q).Finite ∧ (Nset A q).ncard ≤ (∑ a, δ a).toNat * (8 * Fintype.card ι ^ 2) := by
+    (Nset A q).Finite ∧ (Nset A q).ncard ≤ 12 * (8 * Fintype.card ι ^ 2) := by
   classical
   obtain ⟨hBfin, hBcard⟩ := Bset_card hA ho
-  set K := (∑ a, δ a).toNat
-  have hK : (K : ℤ) = ∑ a, δ a := Int.toNat_of_nonneg (sum_nonneg fun a _ => (hA.pos a).le)
+  set K := 12
   set T : Finset (ι → ℤ) := (hBfin.toFinset ×ˢ range K).image fun p => p.1 + (p.2 : ℤ) • δ
   have hsub : Nset A q ⊆ ↑T := by
     intro u hu
     obtain ⟨k, hk⟩ := decomp hA ho hu.1
     have hev : evG q u = evG q (u - (k : ℤ) • δ) + (k : ℤ) * (-L) := by
       rw [evG_sub, evG_smul, hlev, smul_eq_mul]; ring
-    have hle := evG_le_of_z hA hL z hz hq hk
+    have hle := evG_le_of_z12 hA hδ6 hL z hz hq hk.1
     have hpos := hu.2
     have hkK : k < K := by
       by_contra hge
       push Not at hge
-      have : (K : ℤ) ≤ k := by exact_mod_cast hge
-      rw [hK] at this
+      have : (12 : ℤ) ≤ k := by exact_mod_cast hge
       nlinarith
     simp only [T, coe_image, coe_product, Set.mem_image, Set.mem_prod, Finset.mem_coe,
       Set.Finite.mem_toFinset, mem_range, Prod.exists]
@@ -359,7 +449,7 @@ lemma delList_nodup {C : Finset (Fin n)} {d : Vec n} : (c.delList C d).Nodup :=
   (List.nodup_finRange n).filter _
 
 /-- **The correction count (§4.3).** At a fold, the corrections start from a functional whose positive set has
-at most `(2n + 12) · 8n²` elements. -/
+at most `96 n²` elements. -/
 theorem fold_corr_bound (hc : CtxOK c) {A : Finset (Fin n)} {b : Vec n} {j : Fin n} (hgi : GI c A b)
     (hj : j ∈ A) (haff : ∀ l ∈ comp c.G A j, gb c.G b l = 0) {W : Vec n}
     (hL : 0 < c.lev (comp c.G A j) (Ctx.marks (comp c.G A j) b) W) :
@@ -367,7 +457,7 @@ theorem fold_corr_bound (hc : CtxOK c) {A : Finset (Fin n)} {b : Vec n} {j : Fin
       (qW c (comp c.G A j) (W + c.foldT (comp c.G A j) (Ctx.marks (comp c.G A j) b) W))).Finite ∧
     (Nset (GJ c (comp c.G A j))
       (qW c (comp c.G A j) (W + c.foldT (comp c.G A j) (Ctx.marks (comp c.G A j) b) W))).ncard ≤
-      (2 * n + 12) * (8 * n ^ 2) := by
+      96 * n ^ 2 := by
   classical
   set C := comp c.G A j with hCdef
   set d := Ctx.marks C b with hddef
@@ -542,16 +632,12 @@ theorem fold_corr_bound (hc : CtxOK c) {A : Finset (Fin n)} {b : Vec n} {j : Fin
     rw [evG_int]
     rw [← hq3, ← Finset.sum_coe_sort C]
     rfl
-  obtain ⟨hfin, hcard⟩ := Nset_fold_bound hAD (o := ⟨o, ho⟩) hdo hL hlev z' (fun b => hzabs b) hq'
+  have hδ6 : ∀ a : C, d a ≤ 6 := fun a => (AffClass.affB_bound hM hAB hCne).2 a
+  obtain ⟨hfin, hcard⟩ := Nset_fold_bound hAD hδ6 (o := ⟨o, ho⟩) hdo hL hlev z' (fun b => hzabs b) hq'
   refine ⟨hfin, hcard.trans ?_⟩
-  have hsum : ∑ a : C, d a = ∑ l, d l :=
-    (sum_coe_sub C d (fun l hl => by simp [hddef, Ctx.marks, hl])).symm
-  have hb := (AffClass.affB_bound hM hAB hCne).1
   have hCn : C.card ≤ n := (card_le_univ _).trans (by simp)
-  have hK : (∑ a : C, d a).toNat ≤ 2 * n + 12 := by
-    rw [hsum]; omega
   have hc2 : Fintype.card C ^ 2 ≤ n ^ 2 := Nat.pow_le_pow_left (by rw [Fintype.card_coe]; exact hCn) 2
-  exact Nat.mul_le_mul hK (by omega)
+  omega
 
 /-- **Corrections**: no exhaustion of fuel while the positive set is smaller than the fuel. -/
 lemma corrLoop_ne_none {C : Finset (Fin n)} {δ : C → ℤ} (hA : AffData (GJ c C) δ) :
@@ -571,9 +657,9 @@ lemma corrLoop_ne_none {C : Finset (Fin n)} {δ : C → ℤ} (hA : AffData (GJ c
       rw [← qW_fire c C W hl'.1 c.gsym] at hfin' hcard
       exact corrLoop_ne_none hA k _ hfin' (by omega)
 
-/-- **The affine operation never runs out of fuel** when `(2n + 12)·8n² < fc`. -/
+/-- **The affine operation never runs out of fuel** when `96 n² < fc`. -/
 theorem affOp_ne_oof (hc : CtxOK c) {A : Finset (Fin n)} {b : Vec n} {j : Fin n} (hgi : GI c A b)
-    (hj : j ∈ A) (haff : ∀ l ∈ comp c.G A j, gb c.G b l = 0) {fc : ℕ} (hfc : (2 * n + 12) * (8 * n ^ 2) < fc)
+    (hj : j ∈ A) (haff : ∀ l ∈ comp c.G A j, gb c.G b l = 0) {fc : ℕ} (hfc : 96 * n ^ 2 < fc)
     (W : Vec n) : c.affOp (comp c.G A j) (Ctx.marks (comp c.G A j) b) fc W ≠ .oof := by
   unfold Ctx.affOp
   split_ifs with h0 hL
