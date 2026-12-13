@@ -166,3 +166,18 @@ T4 Resets (§9): per call, phase trace (p⁰_φ, T_φ); score monotone (UGCharge
    (P3) sweep amount ≥ initial pairing; counting ≤ 9241 per (i,r) + 231(Z+8).
 T5 Assembly: `descendPh_terminates`: F.grow ≥ 6n+1, F.enl ≥ n+1, F.pd ≥ 4n²+1, F.corr ≥ 96n²+1,
    F.phases ≥ N_ph, fuel > N_it ⇒ ≠ outOfFuel; instantiate and bound O(n³Z²) phases.
+
+# SDESC4 (successor of SDESC3, started 2026-12-12)
+## Goal
+Termination of `descendPh` with explicit polynomial fuel bound (T1-T5 of HANDOFF 2), unconditional.
+## Current state
+Reading PhaseRule/PhaseGrow/PhaseGen.
+## Log
+- T1 plan (PhaseDom.lean): general ι: exists_top (max coordinate sum over finite S, Gθ ≥ 0), top_pos (CutConn),
+  extG/extθ on Option ι (AffB univ) ⇒ AffClass.affB_bound ⇒ θ ≤ 6 (pd_top); conn_dom (PD via subtype ↥C / affine via
+  exists_affB); psd_dom_gen (strong induction on A, peel SimpleDesc.comp). Phase level: gcmOn G A (GCM from symm,
+  diag on A, Obt) ⇒ psd_dom, growLoop_indef_psd (Cor 2.5), Phase.comp = SimpleDesc.comp, affine_marks (Lemma 2.3:
+  AffB (gcmOn G A) C (marks C b), needs Below + Gb ≥ 0 on A from growLoop ok).
+- T1 DONE: PhaseDom.lean compiles (exists_top, top_pos, extG, affB_extG, pd_top [Lemma 2.4], conn_dom,
+  psd_dom_gen, gcmOn, gcm_gcmOn, Q_gcmOn, gv_gcmOn, psd_dom, growLoop_indef_psd [Cor 2.5], growLoop_stab,
+  comp_eq_comp, comp_cutConn', comp_sep, affine_marks [Lemma 2.3: AffB (gcmOn G A) (comp) (marks comp b)]).

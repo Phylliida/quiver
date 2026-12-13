@@ -462,3 +462,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 23:01 SDESC3 paused cleanly: descendPh_valid + fold_endTot added (2.5k l, 9 files); next termination (HANDOFF). Snapshot commit; both agents paused -> tell user safe to restart.
 - 2026-12-12 23:21 User: harness restarted. Resuming SDESC3 + CMSIM (2 = cap).
 - 2026-12-12 23:24 SDESC3 FINAL (context): 14 std lines verified; descendPh_sound/valid, fold_endTot, PhaseGrow. Commit. Launch SDESC4 (termination T1–T5 from HANDOFF 2).
+- 2026-12-12 23:25 SDESC4 launched (opus) = ab0c552b41d36e81e (PHASE termination T1–T5). Running: CMSIM, SDESC4. Queue: ICEC4, BOONEDEG.
+- 2026-12-12 23:34 SDESC4 T1 verified: PhaseDom.lean 533 l builds no sorry (pd_top Lemma 2.4, psd_dom, growLoop_indef_psd Cor 2.5, affine_marks L2.3). Snapshot.
