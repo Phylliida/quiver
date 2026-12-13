@@ -476,3 +476,6 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 00:29 CMSIM2 (e) VERIFIED: P6 main theorem: P6_mutEquiv_iff (MutEquiv (BN M C) (BN M terminal) ↔ M.Halts C), P6_distance (word of length exactly 368T; every word to any relabelling ≥ 368T), BN_skew, BN_even. 48 axiom lines std. Commit + SURVEY.
 - 2026-12-13 00:30 CMSIM2 FINAL verified: trace_extraction (existence form), 50 axiom lines std (fwdRun_sublist propext only). Commit. Slot free -> BOONEDEG (last queued).
 - 2026-12-13 00:31 BOONEDEG launched (opus) = a54c53801b5004698 (blueprint first). Running: ICEC4, BOONEDEG. Queue empty.
+- 2026-12-13 00:35 User: have we formalized LOCAL-EVICTION.md? checking.
+- 2026-12-13 00:37 LOCAL-EVICTION.md (154 l, untracked, 12-12 22:57): NOT formalized; nothing in Lean or queue. Claims O(n³Z) admissions, O(n⁴Z) ops on valid inputs via local eviction of witness members + A/D coordinate sorts (§5–6). Depends on LINEAR-PHASE-BOUND.md (135 l, also untracked): 2^25 n³Z phases for PHASE (linear in Z; Lean has 520766 n³Z²), reference-time grouping adapted from Theorem N (LinN in Lean). Not reviewed in detail yet. Proposed to user: LPB first (proof check + Lean on Phase*), then LOCAL-EVICTION.
+- 2026-12-13 00:42 User OK: queue LPB then LEVICT, AFTER ICEC4 + BOONEDEG. Committed both notes.
