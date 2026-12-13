@@ -133,3 +133,9 @@ parametric in eligibility constant K and mark bound; classification-free instanc
   elig/search/kOf/betaOf/aOf/hNew/stepPair/step/loop/descend take `κ : Cfg` first. Items 2, 3 proved for every κ.
   Lemmas whose explicit args don't mention κ need `(κ := κ)` at call sites (kOf_nonneg, R_le_two_a, one_le_a,
   hx_le_hbeta, betaOf_supp, betaOf_y, beta_refl, beta_root). Backup of pre-refactor files: /tmp/sdesc2_bak.
+### Target 3 plan (SDESC2)
+Modules: Mono.lean (L1.2: slotwise h nonincreasing, target strictly decreasing, step shapes) → Bins.lean (§4: bins,
+large ≤ Σ bins, small = unflipped refl with a·h(β) < H/4, runs/stretches: #stretches ≤ (n+1)(#large+1)) →
+Affine (§3, general ι: L3.1–3.3; L3.4/3.5 concrete with card_classes_le) → Stretch (§5, S1–S4) → abstract marks
+(§6–8, general ι; Lemma 6.1 via LinN.play_length_sq, 7.1 via UGPattern.pattern_lemma) → assembly §9.
+Parametric: hypothesis `AffBound κ` (every affine block on ≤ n nodes: ‖d‖₁ ≤ K, ‖d‖₁ − 2 < cap) + mark bound μ.
