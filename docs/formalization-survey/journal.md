@@ -393,3 +393,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 17:07 Review done. Spot-checks: COMPUTABLE-FAMILIES §3 construction (t-conjugates avoid shift problem; semidirect product argument OK); IRRATIONAL §7 algebra (T eigenvalues (m∓r)², v± OK). Descent notes = 6 successive working paper proofs (latest LAZY/ONE-WAY O(n^7..8 Z^2) updates), numerics only. Remaining-to-formalize list drafted in reply. New files are UNCOMMITTED (user/other session) — ask before committing.
 - 2026-12-12 17:34 User: formalize items 1-5 with Opus subagents (max 2); commit new files. Committing user's new Lean/docs + Irrational/CheckAxioms + 3 novel rows.
 - 2026-12-12 17:35 Queue batch 2026-12-12: CEFAM, SDESC running; ICEC, SMALL3B queued.
+- 2026-12-12 17:36 LAUNCHED (opus): CEFAM = ae861cb8c5010bcbf (CEFam/), SDESC = acf9c7d0e03892bee (SimpleDesc/). Running (2). Queued: ICEC, SMALL3B.
