@@ -394,3 +394,7 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 17:34 User: formalize items 1-5 with Opus subagents (max 2); commit new files. Committing user's new Lean/docs + Irrational/CheckAxioms + 3 novel rows.
 - 2026-12-12 17:35 Queue batch 2026-12-12: CEFAM, SDESC running; ICEC, SMALL3B queued.
 - 2026-12-12 17:36 LAUNCHED (opus): CEFAM = ae861cb8c5010bcbf (CEFam/), SDESC = acf9c7d0e03892bee (SimpleDesc/). Running (2). Queued: ICEC, SMALL3B.
+- 2026-12-12 17:44 User: pull /home/bepis/math/mira-cult-math and look for tasty stuff (untrusted repo: read only, no builds inside it).
+- 2026-12-12 17:49 Mira-Cult pull (34 commits): MIT/CC-BY licence added; Π¹₁-CA+BI generic independence (buchholz-ordinals, core-only Lean 4.33.1, ~31k lines incl. tmlib/pa-logic/l2-logic) + 59-state hydra beeper; stair unary halter (PA ⊢ total→Con(PA)); Z2 graph-clock beepers (paper); Krzyż Lean; Sidorenko 12-vertex (paper). Quiver-relevant: Π¹₁-CA+BI-independent quiver family (MIRA3) via our MIRA2 Family.lean generic framework.
+- 2026-12-12 18:02 SDESC's background job sdesc-check-60 (sdesc_check.py 60 11) failed: 'shift component not affine' (analyze l.438). Forwarded to SDESC (still running); it must decide script bug vs gap in notes.
+- 2026-12-12 18:07 CEFAM Target 1 verified: CEFam.ce_equivalence_family (Primrec injective f : ℕ → Mat 38, PrimrecPred range, skew/connected/all-even, f i ~ f j ↔ E i j, each class RE + m-complete); 9 std axiom lines. Snapshot commit.
