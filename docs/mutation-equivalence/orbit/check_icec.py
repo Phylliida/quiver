@@ -48,23 +48,28 @@ CC = 32 * (HMAX + 1)
 
 
 def L_of(V):
-    """The constant L of ICEC-PROOF.md section 2 (even)."""
-    return 10 ** 18 + 10 ** 11 * V + (V % 2) * 10 ** 11  # even since 10**11*(V + V%2) is even
+    """The constant L of ICEC-PROOF.md section 2.3 (even)."""
+    return 2 * 10 ** 18 * (V + 1)
 
 
 def part_b():
+    """Conditions (c1)-(c7) of ICEC-PROOF.md section 4, exactly as stated there."""
+    H, hmin, d, C = HMAX, HMIN, DELTA, CC
+    th = 1 - 8 * H * d
+    assert th == Fr(23, 25)
     for V in [2, 18, 50, 10 ** 3, 10 ** 6, 10 ** 12, 10 ** 30]:
         L = L_of(V)
         assert L % 2 == 0
         lam = Fr(2 * L + 1, 2)
-        pmax = lam * HMAX ** 2 + Fr(V, 4)
-        assert Fr(V, 4) / (lam * HMIN) <= DELTA                                   # (c1)
-        assert (CC * pmax / L + 2 * V * (HMAX + DELTA)) / (lam * (1 - 8 * DELTA * HMAX)) <= DELTA  # (c2)
-        assert lam * (1 - 8 * DELTA * HMAX) >= 1                                  # (c3)
-        assert Fr(CC, L) + 8 * (HMAX + DELTA) <= CC * (1 - 8 * DELTA * HMAX)      # (c4)
-        assert 8 * (2 * HMAX * DELTA + DELTA ** 2) <= Fr(1, 4)                    # (c5)
-        assert CC ** 2 * pmax / Fr(L) ** 2 <= Fr(1, 4)                            # (c6)
-        assert lam * HMIN ** 2 - Fr(V, 4) > 0                                     # (c7)
+        pmax = lam * H ** 2 + Fr(V, 4)
+        assert Fr(V, 4) <= d * lam * hmin                                          # (c1)
+        assert 2 * C / (th * lam) + 8 * (H + d) / th <= C                          # (c2)
+        assert 2 * H * C / (th * lam) <= Fr(1, 2)                                  # (c3)
+        lhs4 = Fr(V, 4) * (2 * C / (th * lam) + 8 * (H + d) / th)
+        assert lhs4 <= d * lam / 2 and lhs4 < 2213 * V and d * lam / 2 > Fr(49, 10) * 10 ** 12 * (V + 1)  # (c4)
+        assert 8 * (2 * H * d + d ** 2) <= Fr(1, 4)                                # (c5)
+        assert 16 * C ** 2 * pmax <= lam ** 2 / 100                                # (c6)
+        assert lam * hmin ** 2 > Fr(V, 4)                                          # (c7)
     print('B: constant inequalities (c1)-(c7) hold for V in a range up to 1e30')
 
 
