@@ -208,7 +208,7 @@ Build: `lake build QuiverMutation.SimpleDesc.CheckAxioms` (CheckAxioms imports V
 DONE (no sorry): targets 1, 2 (descend_sound, descend_valid); target 3 outer count (Count.lean `Run.length_le`,
 `run_of_loop`) and abstract stretch bound (Stretch.lean `SF.stretch_bound`).
 TODO target 3 (in order):
-(B1) Search35.lean — Lemma 3.5 concrete: for state (E,h) with pair (x,y), V = elig, C = comp (symA E) V x affine
+(B1) DONE (Search35.lean `search_affine`). [was: Lemma 3.5 concrete: for state (E,h) with pair (x,y), V = elig, C = comp (symA E) V x affine
   (AffB on symA-restricted GCM) with primitive d, Σd ≤ cap+1 ⇒ search κ E h x y = some (d − e_x).
   Proof plan: refined stepZ_some (if chosen j = x then no other minimizer); invariant Inv z := ZInv ∧ 0 ≤ z ≤ d−e_x
   ∧ supp z ⊆ C; key step: Cauchy–Schwarz (z,e_j) ≥ −2 for PSD (use Q(z ± e_j)·…, or (z+e_j) norm ≥ 0 ⇒
@@ -219,8 +219,35 @@ TODO target 3 (in order):
   elsewhere, w = h α, p ρ' = symA(E(α+ρ')) y, H = h y, piv = x, δ = e_x + z, k = kOf, a = aOf) and SF facts
   (see list in SDESC2 design notes: shift facts from shiftK maximality + smallness; Gδ ≤ 0 via radical check +
   lower_obtuse; pstep via symA_congr/colOp; srch from B1; affb from hypothesis AffBound κ μ).
-(B3) FreeBound.lean — AffBound for Cfg.free: Σd ≤ 2(|J|+1)³+1 via Affine.card_classes_le on subtype (D−1
+(B3) DONE: FreeBound.lean (AffBound def, chain_exists, sum_null_le, `affBound_free`). [was: AffBound for Cfg.free: Σd ≤ 2(|J|+1)³+1 via Affine.card_classes_le on subtype (D−1
   pairwise incongruent norm-2 vectors 0 ≤ z ≤ d−e_x from the greedy chain of B1 without cap).
 (B4) Final.lean — combine: Run.length_le with B = (4n²+1)(3nZ·Mk+1) and Φ ≤ n·bin H₀ ⇒
   `descend (Cfg.free n) U h₀ (N+1) ≠ outOfFuel`, N = Φ + (1+Φ+(Φ+1)(n+1))·B; parametric version with AffBound.
 Item 4 (bit sizes, Costed) not started.
+- (B1) DONE: Search35.lean builds: stepZ_spec/of/none, SInv, Q_add_ev, gv_out, gv_d_out, ge_neg_two,
+  affine_step, final_state, vecMul_eq_gv, `search_affine` (Lemma 3.5: search = some (d − e_x) if C affine,
+  Σd ≤ cap+1; G any GCM agreeing with symA E on eligible labels).
+- Next (B3) FreeBound.lean: chain_exists via affine_step (X := J, comp G J x = J), transport to subtype ↥J,
+  AffData (proper via gen), Affine.card_classes_le ⇒ Σd ≤ 2(|J|+1)³+1. Then (B2) Bridge, (B4) Final.
+- (B3) DONE FreeBound.lean. Now (B2) Bridge: files Bridge1.lean (stretch invariants I1–I3 by induction from α:
+  h ρ c = h α c, symA(E ρ) c c' = symA(E α) c c' for c,c' ≠ y, bins const; elig ↔ D.V; GCM of G := symA(E α) on S×S
+  (2/0 elsewhere); search_supp: supp z ⊆ comp G X x [if j ∉ comp all terms z_c A_cj vanish ⇒ ≠ −1]),
+  Bridge2.lean (SD instance `stretchSD`, SF proof; shift facts: k = kh impossible by smallness since
+  2(h_x+(k+1)g) ≤ 4(h_x+kg) < H, so L > 0 ∧ k = kp ⇒ R < 2(k+1)L (Int.lt_ediv_add_one_mul_self)).
+- Bridge1.lean BUILDS (search_supp, stS, stG, Run.stretch_pair, stretch_inv, stS_lt, stG_gcm, elig_iff).
+  Next Bridge2.lean: pivAt, stretchSD, shiftK_bind (arith: k=kh impossible by smallness), gv_stG, betaOf_eq,
+  `Run.stretch_SF`; then Final.lean.
+- COORDINATOR NOTE (AFFCLASS): keep SF.affb shape (`AffB G J d → J ⊆ S → J.Nonempty → Σd ≤ K ∧ ∀c, d c ≤ μ`;
+  extra J ⊆ S is only a weaker requirement) and AffBound def stable; expose final bound as function of (K, μ)
+  (Mk N K μ). AFFCLASS will supply K = 2|J|+12, μ = 6.
+- (B2) DONE: Bridge2.lean builds, NO SORRY: pivAt, stretchSD, betaOf_eq, shiftK_bind, shiftK_ge_one, gv_stG,
+  setup, V_eq, `Run.stretch_SF` (every concrete stretch gives SF (stretchSD ..) μ (β−α) under AffBound n κ μ).
+- Next (B4) Final.lean: stretch length via SF.stretch_bound (D.H 0 = h α y ≤ H₀ < 2^Z), Run.length_le,
+  Φ ≤ n·bin H₀ < 4nZ, run_of_loop ⇒ descend κ U h₀ (N+1) ≠ outOfFuel. Parametric + free instance.
+- (B4) DONE: Final.lean builds: Bst, Nbound, bin_lt_four, Run.heights_anti, `Run.length_bound`,
+  `descend_terminates` (parametric in AffBound n κ μ, K ≥ 1, μ ≥ 1, |h₀| < 2^Z, fuel > Nbound n Z K μ ⇒ not
+  outOfFuel), `descend_terminates_free` (K = μ = Kc n). TARGET 3 COMPLETE. All headlines in CheckAxioms: axioms
+  propext/Classical.choice/Quot.sound only. Total SimpleDesc ≈ 7.3k lines, no sorry.
+### HANDOFF update (after target 3)
+Remaining: (i) optional formal `Nbound n Z (Kc n) (Kc n) ≤ C·(n+1)^15·Z²` (currently explicit polynomial only);
+(ii) item 4 (bit sizes: |E| ≤ s(25H₀²)^N, heights in [1,H₀]) and Costed cost — not started.

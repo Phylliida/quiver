@@ -1,4 +1,5 @@
 import QuiverMutation.SimpleDesc.ValidRun
+import QuiverMutation.SimpleDesc.Final
 
 /-! # SDESC: axiom check of the built declarations (scratch file; see `docs/formalization-survey/agents/SDESC.md`) -/
 
@@ -18,3 +19,13 @@ open QuiverMutation.SimpleDesc
 #print axioms step_ne_reject
 #print axioms output_simple
 #print axioms descend_valid
+#print axioms Run.length_le
+#print axioms SF.stretch_bound
+#print axioms path_bound
+#print axioms affine_bound
+#print axioms search_affine
+#print axioms affBound_free
+#print axioms Run.stretch_SF
+#print axioms Run.length_bound
+#print axioms descend_terminates
+#print axioms descend_terminates_free
