@@ -457,3 +457,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 22:29 CMSIM launched (opus) = abc9e808244169d15 (CounterSim/). Running: SDESC3, CMSIM. Queue: ICEC4, BOONEDEG.
 - 2026-12-12 22:34 SDESC3 milestone verified: PHASE rule (PhaseRule computable) + descendPh_sound (same conclusion as descend_sound, all fuels); 1.5k l, 8 std lines. Snapshot.
 - 2026-12-12 22:55 CMSIM milestone 1 verified: CounterSim 5 files 1.4k l build, no sorry (Machine, Lift N=5m+930s+239 exact, Branch, Gates L2/L4, SiteMove formula (6) + two-copy cancellation). No CheckAxioms file yet. Snapshot.
+- 2026-12-12 22:59 PAUSE for harness restart (user request). Sent pause+HANDOFF to SDESC3 (ad55888631ffb20af) and CMSIM (abc9e808244169d15). After restart: resume both with "check your build first, then continue from your HANDOFF". Queue after them: ICEC4, BOONEDEG.
+- 2026-12-12 23:00 CMSIM paused cleanly (7 files 1761 l, HANDOFF written; next GateAlgebra.lean). Snapshot commit (build by agent; I build after restart).

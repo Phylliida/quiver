@@ -57,3 +57,26 @@ Next: Construction.lean (E, rows, B) with local sites LSite = Fin 3 × Fin 4 ⊕
 - Rows: O = Option (Fin 3 ⊕ Site) (none = guard; inl 0/1/2 = data/ctrl/phase; inr a = marker a).
   scales g = 2(1+26j), data j=1, ctrl 2, phase 3, marker 4+idx(a).
 - brIdx none=0, some(q,e,k)=1+4q+2e+k (< J=4s+1); coordIdx inl i=i, inr none=m, inr some(q,e)=m+1+2q+e.
+
+## HANDOFF (2026-12-12, paused by coordinator for harness restart)
+State: 7 files in lean/QuiverMutation/CounterSim/ (1761 lines), ALL BUILD, no sorry/native_decide:
+Machine, Lift, Branch, Gates, SiteMove, Local, Construction. No CheckAxioms.lean yet (create it next).
+- Construction.lean (just completed, builds): Site/Row/Vtx types, brIdx (+injective), canon
+  (+asymm/total), Lmag, bco, sgnC, Egg, sgnR, Esite (+Esite_skew), xrow, yrow, lIdx/coordIdx/siteIdx/
+  rowIdx, gsc, Xs, Ys, Wg (+skew), flipS, Bst, Bmat. NOTE: needed explicit instances
+  `instDecEqGL`, `instDecEqSite` (DecidableEq (Site m s) is NOT found by inferInstance — synth fails).
+- Local.lean: all local identities proved by `decide` (fast, ~15 s): R_c, R_v, R_l, hc_zero, hv_zero,
+  hl_eq, abs_Rl_le, Rl_symm, hl_pos, Dl_diag_ll, Umat_col/row (4), abs_Umat, sum_fv, sum_wv_fv,
+  alt_group_zero.
+NEXT STEP: GateAlgebra.lean = Lemma 3 + Lemma 5 in the form
+  fireList (dblList (gateList i)) (Bst M z u N) = Bst M z' u' (tog N i)   [Legal N i],
+  (z',u') = gstep (M.tv) (M.dsp) per (1). Via fireList_dbl reduce to
+  (a) fireF U (flipS N) = flipS (tog N i); (b) fireX (Esite M) U (Xs N) = Xs (tog N i) (Lemma 3);
+  (c) fireY (Esite M) U (Xs N) (Ys M z u) = Ys M z' u' (Lemma 5). Needed helper lemmas:
+  |Egg i j x y| = Lmag i j x y (i≠j; Lmag ≥ H-22 > 0, |sgnC|=1 needs λ, sgn b, b - sgn b ∈ {-1,0,1},
+  i.e. |ℓ_rg(d_t)| ≤ 2 and d_t entries ∈ {-1,0,1}); tog lemmas for eps/chi/tau/rho;
+  Phi_of_unit for data row; gateList i := lsites.map (inl (i,·)) with explicit lsites list
+  (Nodup + complete by decide). Detailed case analysis of the sums is in this journal's design notes
+  and P6-PROOF §3.2–3.3 (A_r→B_t uses Umat_col; B_t→A_r uses Umat_row; readout uses sum_wv_fv;
+  nonsignal receivers use alt_group_zero; same type uses sum_fv).
+Then: Upper.lean (compile run, 368 letters/step), then lower bound per Architecture section.

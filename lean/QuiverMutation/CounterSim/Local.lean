@@ -103,4 +103,82 @@ theorem R_c (same part : Bool) (y : LSite) : ∑ x, Rl same part x y * cl x = 0 
 theorem R_v (same part : Bool) (y : LSite) : ∑ x, Rl same part x y * vl x = -2 * vl y := by
   revert same part y; decide
 
+lemma ll_lin (χ τ ρ ε : ℤ) (x : LSite) :
+    ll χ τ ρ ε x = χ * ll 1 0 0 0 x + τ * ll 0 1 0 0 x + ρ * ll 0 0 1 0 x + ε * ll 0 0 0 1 x := by
+  rcases x with _ | k
+  · simp [ll]
+  · fin_cases k <;> simp [ll] <;> ring
+
+lemma sum_mul_ll (F : LSite → ℤ) (χ τ ρ ε : ℤ) :
+    ∑ x, F x * ll χ τ ρ ε x = χ * ∑ x, F x * ll 1 0 0 0 x + τ * ∑ x, F x * ll 0 1 0 0 x +
+      ρ * ∑ x, F x * ll 0 0 1 0 x + ε * ∑ x, F x * ll 0 0 0 1 x := by
+  simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun x _ => ?_)
+  rw [ll_lin]; ring
+
+theorem R_l (same part : Bool) (χ τ ρ ε : ℤ) (y : LSite) :
+    ∑ x, Rl same part x y * ll χ τ ρ ε x = Dl same part y y * ll χ τ ρ ε y := by
+  rw [sum_mul_ll, ll_lin χ τ ρ ε y]
+  have h1 : ∀ y, ∑ x, Rl same part x y * ll 1 0 0 0 x = Dl same part y y * ll 1 0 0 0 y := by
+    clear y; revert same part; decide
+  have h2 : ∀ y, ∑ x, Rl same part x y * ll 0 1 0 0 x = Dl same part y y * ll 0 1 0 0 y := by
+    clear y; revert same part; decide
+  have h3 : ∀ y, ∑ x, Rl same part x y * ll 0 0 1 0 x = Dl same part y y * ll 0 0 1 0 y := by
+    clear y; revert same part; decide
+  have h4 : ∀ y, ∑ x, Rl same part x y * ll 0 0 0 1 x = Dl same part y y * ll 0 0 0 1 y := by
+    clear y; revert same part; decide
+  rw [h1, h2, h3, h4]; ring
+
+theorem hc_zero : ∑ x, hl x * cl x = 0 := by decide
+
+theorem hv_zero : ∑ x, hl x * vl x = 0 := by decide
+
+theorem hl_eq (χ τ ρ ε : ℤ) : ∑ x, hl x * ll χ τ ρ ε x = χ - τ + 2 * ρ - 2 * ε := by
+  rw [sum_mul_ll]
+  have h1 : ∑ x, hl x * ll 1 0 0 0 x = 1 := by decide
+  have h2 : ∑ x, hl x * ll 0 1 0 0 x = -1 := by decide
+  have h3 : ∑ x, hl x * ll 0 0 1 0 x = 2 := by decide
+  have h4 : ∑ x, hl x * ll 0 0 0 1 x = -2 := by decide
+  rw [h1, h2, h3, h4]; ring
+
+theorem abs_Rl_le (same part : Bool) (x y : LSite) : |Rl same part x y| ≤ 22 := by
+  revert same part x y; decide
+
+theorem Rl_symm (same part : Bool) (x y : LSite) : Rl same part x y = Rl same part y x := by
+  revert same part x y; decide
+
+theorem hl_pos (x : LSite) : 1 ≤ hl x ∧ hl x ≤ 26 := by revert x; decide
+
+theorem Dl_diag_ll (same part : Bool) (y : LSite) (χ τ ρ ε : ℤ) :
+    Dl same part y y * ll χ τ ρ ε y =
+      match y with
+      | .inl _ => 0
+      | .inr k => phD same part k * ll χ τ ρ ε (.inr k) := by
+  rcases y with _ | k
+  · simp [ll]
+  · fin_cases k <;> simp [Dl, ll, phD]
+
+/-- (4), first identity: `U^T f = 2 α e`. -/
+theorem Umat_col (α β : ℤ) (hα : α = -1 ∨ α = 0 ∨ α = 1) (hβ : β = -1 ∨ β = 0 ∨ β = 1) (q : Fin 4) :
+    ∑ p, Umat α β p q * fv p = 2 * α := by
+  rcases hα with rfl | rfl | rfl <;> rcases hβ with rfl | rfl | rfl <;> revert q <;> decide
+
+/-- (4), second identity: `U f = 2 β e`. -/
+theorem Umat_row (α β : ℤ) (hα : α = -1 ∨ α = 0 ∨ α = 1) (hβ : β = -1 ∨ β = 0 ∨ β = 1) (p : Fin 4) :
+    ∑ q, Umat α β p q * fv q = 2 * β := by
+  rcases hα with rfl | rfl | rfl <;> rcases hβ with rfl | rfl | rfl <;> revert p <;> decide
+
+theorem abs_Umat (α β : ℤ) (hα : α = -1 ∨ α = 0 ∨ α = 1) (hβ : β = -1 ∨ β = 0 ∨ β = 1) (p q : Fin 4) :
+    |Umat α β p q| = 1 := by
+  rcases hα with rfl | rfl | rfl <;> rcases hβ with rfl | rfl | rfl <;> revert p q <;> decide
+
+theorem sum_fv : ∑ p, fv p = 0 := by decide
+
+theorem sum_wv_fv : ∑ p, wv p * fv p = 2 := by decide
+
+/-- A signal group contributes zero to each non-signal site of another gate. -/
+theorem alt_group_zero (same part : Bool) (g : Fin 3) (k : Fin 11) :
+    ∑ p, alt p * (H * hl (.inl (g, p)) * hl (.inr k) + Rl same part (.inl (g, p)) (.inr k)) * fv p = 0 := by
+  revert same part g k; decide
+
 end CounterSim
