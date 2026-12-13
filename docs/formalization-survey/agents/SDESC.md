@@ -103,3 +103,19 @@ executable copy of `step` and prove it equal to `step`.
 4. Valid.lean: Lemmas 2.4-2.6 via `pair_pos_of_obtuse`, `dyer_simple_system`.
 5. Affine.lean: Lemmas 3.1-3.5 (reuse AffData, card_classes_le).
 6. Stretch/Chunk/Bound: §4-9 (pattern_lemma, play_length_sq). 7. Cost.lean, CheckAxioms.lean.
+
+## SDESC2 (successor, started 2026-12-12)
+### Goal
+Targets: (1) soundness Thm 0.3 item 2 via MoveInv; (2) valid inputs (item 3); (3) termination + update bound,
+parametric in eligibility constant K and mark bound; classification-free instance; (4) bit sizes / Costed.
+### Plan (target 1, file SimpleDesc/Frame.lean)
+- Frame invariant `FInv U h₀ E h Mt`: E = Mtᵀ U Mt, h = h₀ ᵥ* Mt, heights > 0, MoveInv S (col Mt ·), S = U+Uᵀ.
+- MoveInv lemmas: signs (γ' i = ±γ i), swap (γ ∘ swap p q), word (update γ i (P *ᵥ γ i), P ∈ IsWgen S (update γ i 0)).
+- refl conj identity s_{s_u v} = s_u s_v s_u (bil u u = 2, S symmetric), string f m = f0 + m d (all pairings 2):
+  s_{f m} ∈ G for all m : ℤ (Int.induction_on); pair division via L(m) (move + swap) then swap + neg.
+- search chain: reflMat S (Mt z) ∈ G (each addition is a simple reflection s_{γ_j}, j eligible ⇒ j ≠ y).
+- det Mt = ±1 at the end from simple_eq (e_k in ℤ-span of the columns).
+### Log
+- TARGET 1 DONE: Frame.lean (MoveInv.signs/comp_perm/word/isWgen_iff/pdiv_string, reflMat_conj, string_mem) and
+  Sound.lean (FInv, search_refl, beta_refl, frame_step, det_of_moveInv, loop_frame, finv_init, `descend_sound`).
+  Axioms clean. Hypothesis only `∀ i, U i i = 1`.
