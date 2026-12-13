@@ -6,6 +6,7 @@ import QuiverMutation.CounterSim.StateWord
 import QuiverMutation.CounterSim.Syllable
 import QuiverMutation.CounterSim.Walk
 import QuiverMutation.CounterSim.Main
+import QuiverMutation.CounterSim.Trace
 
 /-! Axiom check for the CounterSim (P6) headlines proved so far. -/
 
@@ -57,3 +58,5 @@ import QuiverMutation.CounterSim.Main
 #print axioms CounterSim.BN_even
 #print axioms CounterSim.P6_mutEquiv_iff
 #print axioms CounterSim.P6_distance
+#print axioms CounterSim.Machine.fwdRun_sublist
+#print axioms CounterSim.trace_extraction

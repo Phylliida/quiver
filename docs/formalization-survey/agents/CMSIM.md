@@ -250,3 +250,15 @@ NEXT: (d) Extract.
   Goals (1) and (2) COMPLETE, unconditional.
 - NEXT (3) trace extraction: trace_walk (∃ n, 368 n ≤ L ∧ UWalk n C C_*), then list-valued walks
   containing the forward run (Sublist argument: stutter / forward / backward step cases).
+- Trace.lean DONE: Machine.FwdRun, fwdRun_of_haltsIn, fwdRun_unique, fwdRun_sublist (every undirected
+  walk list from C to C_* contains the forward run as a sublist), UWalk.toList, **trace_extraction**
+  (word of length L ⇒ walk C → C_* with ≤ L/368 edges containing the whole forward run, T and run list).
+### CMSIM2 final state (2026-12-13)
+Goals (1) equivalence, (2) exact distance 368 T, (3) trace extraction (existential form): DONE,
+unconditional, standard axioms only (CheckAxioms: 50+ headlines). New files (2447 lines): Lemma9, Walk,
+Labels, Outside, Copies, PairMore, CopyPairs, CopyWalk, Main, Trace. Build:
+`lake build QuiverMutation.CounterSim.CheckAxioms`.
+NOT done: (a) the §5.2 decoder as an explicit computable function (we prove existence of the walk);
+(b) §6 memory/bit-length bounds S(C) ≤ σ ≤ S(C)+c'_0; (c) primitive recursiveness of C ↦ B(C)
+(Lean has a computable `def`; no Primrec proof); (d) the remark that loop erasure yields exactly the
+forward run (we prove the forward run is a sublist of every walk).

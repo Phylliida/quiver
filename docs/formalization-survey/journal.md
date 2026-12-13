@@ -474,3 +474,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 00:18 CMSIM2 (d1) verified build: Labels perm_fix_out, Outside out_free, Copies extract_copies (no sorry). Snapshot.
 - 2026-12-13 00:18 ICEC4 launched (opus) = acc207871d63a6b40 (ICE upper bound + theoremA). Running: CMSIM2, ICEC4. Queue: BOONEDEG.
 - 2026-12-13 00:29 CMSIM2 (e) VERIFIED: P6 main theorem: P6_mutEquiv_iff (MutEquiv (BN M C) (BN M terminal) ↔ M.Halts C), P6_distance (word of length exactly 368T; every word to any relabelling ≥ 368T), BN_skew, BN_even. 48 axiom lines std. Commit + SURVEY.
+- 2026-12-13 00:30 CMSIM2 FINAL verified: trace_extraction (existence form), 50 axiom lines std (fwdRun_sublist propext only). Commit. Slot free -> BOONEDEG (last queued).
