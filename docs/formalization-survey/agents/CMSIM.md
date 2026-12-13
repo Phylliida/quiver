@@ -175,3 +175,36 @@ NEXT (in order):
   in-block, consecutive distinct), sizeR, **reduceW_spec**: RevOK ∧ same action ∧ size ≤ |w|
   (hyps: E a b = 0 within a block, E a a = 0). For Persist use the forward list (reduceW w).reverse;
   relate RevOK to Persist.SylOK (not yet written). NEXT: (c) Lemma9 instantiation.
+
+## CMSIM2 (successor, 2026-12-12)
+### Goal
+Lower bound + main theorem (MutEquiv ↔ halts, every connecting word ≥ 368 T, Fin N statement),
+then trace extraction if context allows. Start from HANDOFF items (c), (d), (e).
+### Plan (decided at start)
+(c) Lemma9.lean: blkS (inl (i,_) ↦ some i, inr ↦ none); forward syllables F = (reduceW w).reverse
+    with IsChain (fst ≠); Lemma 9 by induction on F generalizing N with ctrl/phase rows = xrow N;
+    bad syllable ⇒ Persist (cases: readout subset / proper gate subset via ctrl row; illegal full gate
+    via phase row) ⇒ persist_list ⇒ contradiction with final ctrl/phase row on a gate ≠ final block.
+    Then blocks_of_legal + gate_word_AB/BA + Fm_enc ⇒ LWalk; 92 n ≤ |w|. Work on UNSCALED rows.
+(d) Extract.lean: rowGcd (Tang/QuiverReduction) ⇒ π fixes outside+guard (active row gcd | 2 via
+    ctrl entry ±106 and a readout/data entry; outside gcd = gsc; guard gcd divisible by 4).
+    normalize_len (act = all, v = 1 on active) ⇒ no outside letters (guard row kernel eq).
+    IDEA: no guard elimination needed — guard letters do not change active rows/columns while guard
+    has zero active incidence; prove "active restriction" lemma by induction instead of commuting.
+    Copies: cross entries stay 0; per-copy restriction depends only on that copy's letters.
+    π maps copies to copies: only needs connectivity of each copy of B_* (complete multipartite
+    blocks, ≥ 2 blocks) + zero cross block at the end (no persistence of connectivity needed).
+    Per copy: normalize_strict_len (act = copy) + pairing with m := π⁻¹ ∘ swap ∘ π; marker supports
+    invariant under mate double steps ⇒ m physical; then markers (X=0,Y=e_a fixed) ⇒ copy exchange
+    impossible, exact (X,Y).
+(e) Main.lean.
+### Log
+- start: read COMMON, HANDOFF, P6-PROOF §§4–5.
+- (c) DONE: Lemma9.lean (FOK/fwdS forward syllables, blkS/hS/absE, absE_gate_approx, two_le_absE,
+  persist_gate, persist_ro, ctrl_sum_ne (8), bad_syllable, no_persist, **lemma9**) and Walk.lean
+  (fwd_gates, walk_blocks, chain_of_FOK, **walk_of_states**: unscaled single-copy word from
+  (f, xrow ∅, yrow (enc c) 0) to (·, xrow ∅, yrow (enc c') 0) ⇒ ∃ n, 92 n ≤ |w| ∧ LWalk n c c').
+  Both in CheckAxioms, standard axioms. Pitfall: `rfl` on fwdS of `gsyl i` timed out (whnf of
+  toFinset) — use fwdS_cons/gsyl_snd/fireS_mk rewrites. Distinct `match` lambdas in two statements
+  are not syntactically equal (ring fails) — use a named def (cS).
+NEXT: (d) Extract.

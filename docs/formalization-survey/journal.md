@@ -468,3 +468,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-12 23:44 CMSIM session 2 end verified: 32 std headline lines, 3.2k l. Commit. Launch CMSIM2 (lower bound) — keeps the P6 thread hot; ICEC4/BOONEDEG after.
 - 2026-12-12 23:45 CMSIM2 launched (opus) = a694e1affdcbea770 (P6 lower bound + main theorem). Running: SDESC4, CMSIM2. Queue: ICEC4, BOONEDEG.
 - 2026-12-12 23:55 SDESC4 T2 verified (PhaseTGen, PhaseCorr build, no sorry; Phase* 4.3k l). Note: correction bound proved is (2n+12)·8n² (crude ‖Gv‖₁ ≤ 4m+24), not 96m²: phase COUNT O(n³Z²) unaffected; only the (unformalized) op count would worsen — sharpening via sos is optional later. Snapshot.
+- 2026-12-13 00:01 CMSIM2 (c) verified: walk_of_states (site word carrying single-copy state c→c' has length ≥ 92n with an LWalk of n steps), Lemma9.lean, Walk.lean; 34 axiom lines std; 3.9k l. Snapshot.

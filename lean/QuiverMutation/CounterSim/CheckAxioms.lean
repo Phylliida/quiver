@@ -4,6 +4,7 @@ import QuiverMutation.CounterSim.NormLen
 import QuiverMutation.CounterSim.Pairing
 import QuiverMutation.CounterSim.StateWord
 import QuiverMutation.CounterSim.Syllable
+import QuiverMutation.CounterSim.Walk
 
 /-! Axiom check for the CounterSim (P6) headlines proved so far. -/
 
@@ -39,3 +40,5 @@ import QuiverMutation.CounterSim.Syllable
 #print axioms CounterSim.smS_comm
 #print axioms CounterSim.foldl_smS_block
 #print axioms CounterSim.reduceW_spec
+#print axioms CounterSim.lemma9
+#print axioms CounterSim.walk_of_states
