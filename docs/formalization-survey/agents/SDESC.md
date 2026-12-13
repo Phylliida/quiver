@@ -119,3 +119,17 @@ parametric in eligibility constant K and mark bound; classification-free instanc
 - TARGET 1 DONE: Frame.lean (MoveInv.signs/comp_perm/word/isWgen_iff/pdiv_string, reflMat_conj, string_mem) and
   Sound.lean (FInv, search_refl, beta_refl, frame_step, det_of_moveInv, loop_frame, finv_init, `descend_sound`).
   Axioms clean. Hypothesis only `∀ i, U i i = 1`.
+- Shift.lean builds: shiftK_facts, kOf_nonneg, two_hbeta_le, hx_le_hbeta, R_le_two_a, one_le_a, betaOf_supp, betaOf_y.
+- Target 2 plan (Valid.lean): `Valid U h₀ P` := MoveInv S (col P) ∧ obtuse ∧ h₀ > 0 on Π (Def 2.3; includes Π ⊂ Φ(e),
+  implicit in "root system"; basis follows from det_of_moveInv). Transport to C = PᵀSP, B0 skew with cartan B0 = C;
+  own pair_pos (copy of UserImpl.pair_pos_of_obtuse tail: Accel.chain_not_allpos, rec_pos), Kac.realRoot_sign for
+  heights ≠ 0; step_ne_reject (flip guard arithmetic), output via dyer_simple_system (w = 1).
+- TARGET 2 DONE: Valid.lean (gcmQuiver, pair_pos_std [Lemma 2.4 std coords], `Valid` = Def 2.3 via MoveInv,
+  transport trW/trRoot/root_sign/height_ne/Valid.pair_pos) + ValidRun.lean (string_root, search_root, beta_root,
+  flip_arith1/2, step_ne_reject [L2.5], loop_ne_rejected, output_simple [L2.6 via dyer_simple_system],
+  `descend_valid` [item 3]). Axioms clean. NOTE: `Valid` includes "π_a are real roots of S" (MoveInv.root), implicit
+  in Def 2.3's "root system"; basis property derived (det_of_moveInv).
+- REFACTOR: rule now parametric: `structure Cfg (K : ℤ) (cap : ℕ)`, `Cfg.free n = ⟨Kc n, capC n⟩`; all of
+  elig/search/kOf/betaOf/aOf/hNew/stepPair/step/loop/descend take `κ : Cfg` first. Items 2, 3 proved for every κ.
+  Lemmas whose explicit args don't mention κ need `(κ := κ)` at call sites (kOf_nonneg, R_le_two_a, one_le_a,
+  hx_le_hbeta, betaOf_supp, betaOf_y, beta_refl, beta_root). Backup of pre-refactor files: /tmp/sdesc2_bak.

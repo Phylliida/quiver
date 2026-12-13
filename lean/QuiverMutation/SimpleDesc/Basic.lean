@@ -11,7 +11,7 @@ namespace QuiverMutation.SimpleDesc
 
 open Matrix
 
-variable {n : ℕ}
+variable {n : ℕ} {κ : Cfg}
 
 /-! ### The pair choice -/
 

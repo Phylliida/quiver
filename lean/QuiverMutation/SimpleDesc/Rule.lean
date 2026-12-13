@@ -33,6 +33,14 @@ def Kc (n : ℕ) : ℤ := 2 * ((n : ℤ) + 1) ^ 3 + 1
 /-- Search cap `CAP = 2(n+1)³`. -/
 def capC (n : ℕ) : ℕ := 2 * (n + 1) ^ 3
 
+/-- The two constants of the rule: eligibility constant `K` and search cap `CAP`. -/
+structure Cfg where
+  K : ℤ
+  cap : ℕ
+
+/-- The classification-free instance `K = 2(n+1)³ + 1`, `CAP = 2(n+1)³` (`SDESC-PROOF.md` §0.1). -/
+def Cfg.free (n : ℕ) : Cfg := ⟨Kc n, capC n⟩
+
 /-- The symmetric pairing `A = E + Eᵀ`. -/
 def symA (E : Mat n) : Mat n := E + Eᵀ
 
@@ -65,8 +73,8 @@ def choosePair (E : Mat n) (h : Vec n) : Option (Fin n × Fin n) :=
   argBest E h (cands E h)
 
 /-- **Step 2**: eligible labels for the pair `(x, y)`. -/
-def elig (E : Mat n) (h : Vec n) (x y : Fin n) (j : Fin n) : Bool :=
-  decide (2 * h j ≤ h y) && decide (-(Kc n) * symA E x y ≤ symA E y j)
+def elig (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) (j : Fin n) : Bool :=
+  decide (2 * h j ≤ h y) && decide (-κ.K * symA E x y ≤ symA E y j)
 
 /-- One addition of the partner search: `some (z + e_j)` if the minimum of `(z, e_j)` over eligible `j` is `−1`,
 with `j` the least minimizer different from `i` (else `i`); `none` otherwise. -/
@@ -86,14 +94,14 @@ def searchLoop (A : Mat n) (V : Fin n → Bool) (i : Fin n) : ℕ → Vec n → 
     | none => z
 
 /-- **Step 3**: the partner search for the pair `(x, y)`; `some z` on success. -/
-def search (E : Mat n) (h : Vec n) (x y : Fin n) : Option (Vec n) :=
+def search (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) : Option (Vec n) :=
   let A := symA E
-  let V := elig E h x y
+  let V := elig κ E h x y
   if V x then
     match (List.finRange n).find? (fun j => V j && decide (j ≠ x) && decide (A x j < 0)) with
     | none => none
     | some j₀ =>
-      let z := searchLoop A V x (capC n) (ev j₀)
+      let z := searchLoop A V x κ.cap (ev j₀)
       if decide ((z ᵥ* A) x = -2) &&
           ((List.finRange n).all fun j => !V j || decide (((z + ev x) ᵥ* A) j ≤ 0)) then some z
       else none
@@ -124,40 +132,40 @@ inductive Out (n : ℕ) where
   deriving Inhabited
 
 /-- The shift size `k` of the pair `(x, y)` (`0` if the search fails). -/
-def kOf (E : Mat n) (h : Vec n) (x y : Fin n) : ℤ :=
-  match search E h x y with
+def kOf (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) : ℤ :=
+  match search κ E h x y with
   | some z => shiftK E h x y z
   | none => 0
 
 /-- The pivot root `β = (k+1)e_x + k z` (`= e_x` if the search fails). -/
-def betaOf (E : Mat n) (h : Vec n) (x y : Fin n) : Vec n :=
-  (kOf E h x y + 1) • ev x + kOf E h x y • (search E h x y).getD 0
+def betaOf (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) : Vec n :=
+  (kOf κ E h x y + 1) • ev x + kOf κ E h x y • (search κ E h x y).getD 0
 
 /-- The multiplier `a = (e_y, β)`. -/
-def aOf (E : Mat n) (h : Vec n) (x y : Fin n) : ℤ := symA E y ⬝ᵥ betaOf E h x y
+def aOf (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) : ℤ := symA E y ⬝ᵥ betaOf κ E h x y
 
 /-- The unnormalized new height `H' = H − a·h(β)`. -/
-def hNew (E : Mat n) (h : Vec n) (x y : Fin n) : ℤ := h y - aOf E h x y * (h ⬝ᵥ betaOf E h x y)
+def hNew (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) : ℤ := h y - aOf κ E h x y * (h ⬝ᵥ betaOf κ E h x y)
 
 /-- **Step 5** for the chosen pair `(x, y)`: pair division if `k = 0` and `R = 2`, else the reflection of `e_y`
 in `β` with sign normalization and flip guard. -/
-def stepPair (E : Mat n) (h : Vec n) (x y : Fin n) : Out n :=
-  if kOf E h x y = 0 ∧ symA E x y = 2 then
+def stepPair (κ : Cfg) (E : Mat n) (h : Vec n) (x y : Fin n) : Out n :=
+  if kOf κ E h x y = 0 ∧ symA E x y = 2 then
     if h y - h x = 0 then .reject
     else if h x - h x / (h y - h x) * (h y - h x) = 0 then .reject
     else .next (pdivMat x y (h x / (h y - h x)))
   else
-    if hNew E h x y = 0 then .reject
-    else if 0 < hNew E h x y then .next (colOp y (ev y - aOf E h x y • betaOf E h x y))
-    else if h y < 2 * (-hNew E h x y) then .reject
-    else .next (colOp y (-(ev y - aOf E h x y • betaOf E h x y)))
+    if hNew κ E h x y = 0 then .reject
+    else if 0 < hNew κ E h x y then .next (colOp y (ev y - aOf κ E h x y • betaOf κ E h x y))
+    else if h y < 2 * (-hNew κ E h x y) then .reject
+    else .next (colOp y (-(ev y - aOf κ E h x y • betaOf κ E h x y)))
 
 /-- **One step of SDESC**: `done`, `reject`, or `next M` with the column operation `M` (the new state is
 `(Mᵀ E M, h ᵥ* M)`). -/
-def step (E : Mat n) (h : Vec n) : Out n :=
+def step (κ : Cfg) (E : Mat n) (h : Vec n) : Out n :=
   match choosePair E h with
   | none => .done
-  | some (x, y) => stepPair E h x y
+  | some (x, y) => stepPair κ E h x y
 
 /-- Apply a column operation to the state. -/
 def act (M E : Mat n) (h : Vec n) : Mat n × Vec n := (Mᵀ * E * M, h ᵥ* M)
@@ -169,20 +177,20 @@ inductive Res (n : ℕ) where
   | outOfFuel : Res n
 
 /-- The loop with fuel. -/
-def loop : ℕ → Mat n → Vec n → Res n
+def loop (κ : Cfg) : ℕ → Mat n → Vec n → Res n
   | 0, _, _ => .outOfFuel
   | f + 1, E, h =>
-    match step E h with
+    match step κ E h with
     | .done => .ok E h
     | .reject => .rejected
-    | .next M => loop f (Mᵀ * E * M) (h ᵥ* M)
+    | .next M => loop κ f (Mᵀ * E * M) (h ᵥ* M)
 
 /-- The sign normalization `diag(sign h₀ⱼ)`. -/
 def signMat (h₀ : Vec n) : Mat n := Matrix.diagonal fun j => if h₀ j < 0 then -1 else 1
 
 /-- **SDESC** with fuel: reject a zero initial height, normalize signs, run the loop. -/
-def descend (U : Mat n) (h₀ : Vec n) (fuel : ℕ) : Res n :=
+def descend (κ : Cfg) (U : Mat n) (h₀ : Vec n) (fuel : ℕ) : Res n :=
   if (List.finRange n).any fun j => decide (h₀ j = 0) then .rejected
-  else loop fuel ((signMat h₀)ᵀ * U * signMat h₀) (h₀ ᵥ* signMat h₀)
+  else loop κ fuel ((signMat h₀)ᵀ * U * signMat h₀) (h₀ ᵥ* signMat h₀)
 
 end QuiverMutation.SimpleDesc

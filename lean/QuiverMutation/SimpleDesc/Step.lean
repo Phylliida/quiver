@@ -15,7 +15,7 @@ namespace QuiverMutation.SimpleDesc
 
 open Matrix
 
-variable {n : ℕ}
+variable {n : ℕ} {κ : Cfg}
 
 /-- Unit diagonal of the Euler matrix. -/
 def UnitDiag (E : Mat n) : Prop := ∀ j, E j j = 1
@@ -97,14 +97,14 @@ lemma zinv_step {E : Mat n} (hE : UnitDiag E) {V : Fin n → Bool} {i : Fin n} {
 
 /-- **The search** (successful case). -/
 lemma search_spec {E : Mat n} (hE : UnitDiag E) {h : Vec n} {x y : Fin n} {z : Vec n}
-    (hs : search E h x y = some z) :
-    elig E h x y x = true ∧ ZInv E (elig E h x y) z ∧ pr E z (ev x) = -2 ∧
-      ∀ j, elig E h x y j = true → pr E (ev x + z) (ev j) ≤ 0 := by
+    (hs : search κ E h x y = some z) :
+    elig κ E h x y x = true ∧ ZInv E (elig κ E h x y) z ∧ pr E z (ev x) = -2 ∧
+      ∀ j, elig κ E h x y j = true → pr E (ev x + z) (ev j) ≤ 0 := by
   unfold search at hs
   simp only at hs
   split_ifs at hs with hx
   rcases hf : (List.finRange n).find?
-      (fun j => elig E h x y j && decide (j ≠ x) && decide (symA E x j < 0)) with _ | j₀
+      (fun j => elig κ E h x y j && decide (j ≠ x) && decide (symA E x j < 0)) with _ | j₀
   · rw [hf] at hs; simp at hs
   · rw [hf] at hs
     simp only at hs
@@ -115,7 +115,7 @@ lemma search_spec {E : Mat n} (hE : UnitDiag E) {h : Vec n} {x y : Fin n} {z : V
     simp only [Bool.and_eq_true, decide_eq_true_eq] at h0
     simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_finRange,
       Bool.or_eq_true, Bool.not_eq_true', forall_const] at hc
-    refine ⟨hx, searchLoop_induct _ _ _ (ZInv E (elig E h x y))
+    refine ⟨hx, searchLoop_induct _ _ _ (ZInv E (elig κ E h x y))
       (fun z z' hz hz' => zinv_step hE hz hz') _ _ (zinv_ev hE h0.1.1), ?_, fun j hj => ?_⟩
     · rw [← vecMul_symA]; exact hc.1
     · rcases hc.2 j with h1 | h1
@@ -124,22 +124,22 @@ lemma search_spec {E : Mat n} (hE : UnitDiag E) {h : Vec n} {x y : Fin n} {z : V
 
 /-! ### The pivot root -/
 
-lemma betaOf_none {E : Mat n} {h : Vec n} {x y : Fin n} (hs : search E h x y = none) :
-    betaOf E h x y = ev x := by
+lemma betaOf_none {E : Mat n} {h : Vec n} {x y : Fin n} (hs : search κ E h x y = none) :
+    betaOf κ E h x y = ev x := by
   simp [betaOf, kOf, hs]
 
-lemma betaOf_some {E : Mat n} {h : Vec n} {x y : Fin n} {z : Vec n} (hs : search E h x y = some z) :
-    betaOf E h x y = (kOf E h x y + 1) • ev x + kOf E h x y • z := by
+lemma betaOf_some {E : Mat n} {h : Vec n} {x y : Fin n} {z : Vec n} (hs : search κ E h x y = some z) :
+    betaOf κ E h x y = (kOf κ E h x y + 1) • ev x + kOf κ E h x y • z := by
   simp [betaOf, hs]
 
 /-- `(β, β) = 2`. -/
 lemma pr_beta_self {E : Mat n} (hE : UnitDiag E) (h : Vec n) (x y : Fin n) :
-    pr E (betaOf E h x y) (betaOf E h x y) = 2 := by
-  rcases hs : search E h x y with _ | z
+    pr E (betaOf κ E h x y) (betaOf κ E h x y) = 2 := by
+  rcases hs : search κ E h x y with _ | z
   · rw [betaOf_none hs, pr_ev_self hE]
   · obtain ⟨-, ⟨hzz, -, -⟩, hzx, -⟩ := search_spec hE hs
     rw [betaOf_some hs]
-    set k := kOf E h x y
+    set k := kOf κ E h x y
     simp only [pr_add_left, pr_add_right, pr_smul_left, pr_smul_right, pr_ev_self hE, hzz, hzx,
       pr_symm E (ev x) z]
     ring
@@ -169,14 +169,14 @@ lemma unitDiag_congr {E M : Mat n} (hM : ∀ j, pr E (col M j) (col M j) = 2) : 
   rw [hM j] at this
   rw [congr_apply]; omega
 
-lemma pr_aOf (E : Mat n) (h : Vec n) (x y : Fin n) : pr E (ev y) (betaOf E h x y) = aOf E h x y := by
+lemma pr_aOf (E : Mat n) (h : Vec n) (x y : Fin n) : pr E (ev y) (betaOf κ E h x y) = aOf κ E h x y := by
   rw [pr_ev_left]; rfl
 
 /-- The reflected column `e_y − aβ` has norm `2`. -/
 lemma pr_refl_self {E : Mat n} (hE : UnitDiag E) (h : Vec n) (x y : Fin n) :
-    pr E (ev y - aOf E h x y • betaOf E h x y) (ev y - aOf E h x y • betaOf E h x y) = 2 := by
+    pr E (ev y - aOf κ E h x y • betaOf κ E h x y) (ev y - aOf κ E h x y • betaOf κ E h x y) = 2 := by
   simp only [pr_sub_left, pr_sub_right, pr_smul_left, pr_smul_right, pr_ev_self hE, pr_beta_self hE,
-    pr_aOf, pr_symm E (betaOf E h x y) (ev y)]
+    pr_aOf, pr_symm E (betaOf κ E h x y) (ev y)]
   ring
 
 lemma choosePair_ne {E : Mat n} {h : Vec n} {x y : Fin n} (hc : choosePair E h = some (x, y)) : x ≠ y := by
@@ -184,7 +184,7 @@ lemma choosePair_ne {E : Mat n} {h : Vec n} {x y : Fin n} (hc : choosePair E h =
   rcases (choosePair_spec hc).2.1 with h1 | h1 <;> [exact lt_irrefl _ h1; exact lt_irrefl _ h1.2]
 
 /-- **Lemma 1.1 (unit diagonal).** -/
-lemma diag_step {E : Mat n} {h : Vec n} {M : Mat n} (hE : UnitDiag E) (hs : step E h = .next M) :
+lemma diag_step {E : Mat n} {h : Vec n} {M : Mat n} (hE : UnitDiag E) (hs : step κ E h = .next M) :
     UnitDiag (Mᵀ * E * M) := by
   unfold step at hs
   rcases hc : choosePair E h with _ | ⟨x, y⟩ <;> rw [hc] at hs
@@ -216,7 +216,7 @@ lemma vecMul_col (h : Vec n) (M : Mat n) (j : Fin n) : (h ᵥ* M) j = h ⬝ᵥ c
 lemma dot_ev (h : Vec n) (j : Fin n) : h ⬝ᵥ ev j = h j := by simp [ev]
 
 /-- **Lemma 1.2 (positivity).** After a step all heights are positive. -/
-lemma heights_step {E : Mat n} {h : Vec n} {M : Mat n} (hpos : ∀ j, 0 < h j) (hs : step E h = .next M) :
+lemma heights_step {E : Mat n} {h : Vec n} {M : Mat n} (hpos : ∀ j, 0 < h j) (hs : step κ E h = .next M) :
     ∀ s, 0 < (h ᵥ* M) s := by
   unfold step at hs
   rcases hc : choosePair E h with _ | ⟨x, y⟩ <;> rw [hc] at hs
