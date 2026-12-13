@@ -293,3 +293,12 @@ Upper bound `IceReach (Fin.last (8 * mP R)) (BP R) ≤ᵀ IsTrivial R` for every
   sJ_DJ_sJ, rhoJ (= lift rho2), the stack algorithm (Rep, JSt, powW, dRep, mulRep, qW, vok, sstep, jstep, jquery,
   jls, jinit, jacc), semantics (absR, absS, WJ, valA), sstep_spec/jstep_spec/fold_spec, **jalg_correct**
   (jacc (ofold (Ot R) …) = true ↔ mk w ∈ K). NEXT: JComp.lean (Primrec of the algorithm) + **kmem_le_wp**.
+- (after harness restart; commit e88560c2 had JComp.lean EMPTY) `IceComp/JComp.lean` rewritten and BUILDS:
+  primrec_natAbs/nonneg/vsmul/vadd, primrec of powW/dRep/mulRep/qW/vok/sstep/jstep/jquery/jls/jacc,
+  **kmem_le_wp** (chiP (mk w ∈ K) ≤ᵀ chiP (IsTrivial R)) = Lemma 8.2 (R4 DONE).
+  CheckAxioms now imports Growth, JComp; 57 headlines all ⊆ [propext, Classical.choice, Quot.sound].
+### Current state (ICEC4)
+DONE: Rel (turing_of_fold), Growth (I4, growth, search_bound, Idx level), JNF + JAlg + JComp (R4: WP(J) ≤ WP(G)).
+REMAINING (upper bound): R3 Nmem ≤ Kmem (lattice + centrality + search), R2a InW ≤ Nmem (ping-pong length bound,
+Zof left inverse of evP, bounded candidates), R2b BlockReach ≤ InW (search β₀ + finite table S₀),
+R1 IceReach ≤ BlockReach (search_bound at Fin level + primrec of μ_w C, arF), assembly + theoremA.

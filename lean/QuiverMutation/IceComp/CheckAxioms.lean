@@ -1,4 +1,6 @@
 import QuiverMutation.IceComp.PrimBP
+import QuiverMutation.IceComp.Growth
+import QuiverMutation.IceComp.JComp
 
 /-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
 
@@ -49,3 +51,14 @@ import QuiverMutation.IceComp.PrimBP
 #print axioms IceComp.primrec_mP
 #print axioms IceComp.primrec_BPf
 #print axioms IceComp.theoremA_lower
+#print axioms IceComp.turing_of_fold
+#print axioms IceComp.same_arm_num
+#print axioms IceComp.MoveHyp.i4
+#print axioms IceComp.i4_first
+#print axioms IceComp.MoveHyp.growth
+#print axioms IceComp.ev_asum
+#print axioms IceComp.search_bound
+#print axioms IceComp.K_le_ker2
+#print axioms IceComp.Wp_len
+#print axioms IceComp.jalg_correct
+#print axioms IceComp.kmem_le_wp
