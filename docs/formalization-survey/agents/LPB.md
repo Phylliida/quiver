@@ -287,3 +287,59 @@ maximizing T. ℓ R = (ctxAt F s R.1).y, u R = amt F s R.1 R.2 (lab R) ≥ 1, Su
 (6) Scales: regular R ∈ group t: (31/32)h_ℓ(t) < u < 5^9 M_t h_ℓ(s_t); #scales ≤ log₂(5^9·64/31) + log₂M_t + D_t
   + 1 < 23 + log₂M_t + D_t. M_t = 2^(D_t+1+2λ_t) (non-last) or H₀. Sums: Σ D_t ≤ (n−1)·n·Z (overlap), Σ λ_t ≤ n·nZ
   (disjoint windows [t,u_t)), g ≤ #calls ≤ B ≤ 45n²Z. Total ≤ 20,051,515 n³Z < 2^25 n³Z (slack ×1.67: can be crude).
+- PhaseLinSeg.lean (builds): `Ctx.wend`, `CallW`, `LDrop`, `ws_facts`, `wend_facts`, **`write_l`** (drop lemma:
+  call on ℓ writing ε•Mt(e_ℓ−wend) [ε=−1 ⇒ ℓ-drop] | col ℓ unchanged | ℓ-drop). Next: cum/mom/NoDrop, col_window,
+  window_le (window_ge via z ↦ −z).
+- PhaseLinSeg.lean DONE so far (builds): `mulVec_dot`, `comb_le`, `cum`, `mom`, `NoDrop`, `xi`, `cum_sub`,
+  `col_window`, `xi_dot`, **`window_le`/`window_ge`** (weights w on S at calls on ℓ in [τ₁,τ₂]; moments lex-ordered;
+  needs CallAt+y=ℓ at both ends), `drops_le` (#ℓ-drops in range τ + bin22 h_ℓ(τ) ≤ bin22 h_ℓ(0)).
+- Next: PhaseLinGroups.lean: `WData` (K v j : ℕ×ℕ → …) + `WOK` (ResetW, j ∈ K, j max of T, K connected wrt
+  (ctxAt R.1).G ≠ 0), lslot, SurvR, Lst ℓ (image fst), ref R = sup of {t ∈ Lst : R.1 ≤ t ∧ SurvR R t},
+  Grp t; key R = R.1*(F.phases+1)+R.2 for lex-min; dyadic ≤ 18480; Fail/anchor (Nat.find); overlap ≤ n−1;
+  generic overlap-sum lemma Σ_t Σ_{τ∈[s_t,t)} f τ ≤ (n−1) Σ_{τ<B} f τ (f ≥ 0, real).
+- PhaseLinGroups.lean DONE so far (builds): `WData`, `Tot`, `lslot`, `WOK`, `SurvR`, `Lst`, `ref`, `Grp`, `amtR`,
+  `key`, `mem_Rs`, `key_lt/inj`, `lst_spec`, `ref_spec`, `le_ref`, `grp_spec`, **`dyadic_le`** (≤ 18480),
+  `FailA`, `survR_iff`, `anchor`, `anchor_mem`, `anchor_fail`, `first`, `first_spec`, **`overlap_le`** (≤ n−1),
+  **`overlap_sum`** (Σ_t Σ_{τ∈[s_t,t)} f ≤ (n−1) Σ_{τ<B} f, f ≥ 0 real).
+- Next: PhaseLinCausal.lean: A τ = Σ_k logb 2 h_k(τ); CausalHypN instance (g τ k = col Mt_τ k, ht = h₀⬝·,
+  Pos = 0 < bil, Comp τ = pdiv step); `anchor_causal`: t call on ℓ, 2h_a ≤ h_ℓ at t, col a changes at σ ≥ t ⇒
+  logb 2 (h_ℓ(t)/h_a(t)) ≤ 1 + 2(A t − A(σ+1)). Then M_t: non-last 2^(D_t+1+2λ_t) (λ_t = A t − A u_t, u_t next
+  listed), last 2^Z; case (i) unchanged col & 2h_a > h_ℓ: ≤ 1 + λ_t directly.
+- PhaseLinCausal.lean DONE (builds): `CompAt`, `Apot` (Σ_k logb 2 h_k(τ)), **`causal_hyp`** (LinN.CausalHypN for
+  ghost columns on any window), **`anchor_causal`** (CallAt t, 2h_a ≤ h_ℓ at t, col a changes at σ ≥ t ⇒
+  logb 2 (h_ℓ(t)/h_a(t)) ≤ 1 + 2(Apot t − Apot(σ+1))).
+- Next (item 4 rest): PhaseLinRatio.lean: next listed time u_t; for R ∈ Grp t (t not last on ℓ):
+  logb 2 (h_ℓ(t)/h_{anchor R}(R.1)) ≤ 1 + 2(Apot t − Apot u_t) [anchor_fail gives σ ∈ [t,u_t); case unchanged
+  col: 2h_a(σ+1) > h_ℓ(σ+1) ⇒ ≤ 1 + (Apot t − Apot(σ+1)) using per-slot log monotonicity]; Apot antitone;
+  Σ_{t non-last on ℓ} (Apot t − Apot u_t) ≤ Apot 0 − Apot B ≤ Apot 0 (windows disjoint, Apot ≥ 0).
+- Propagation design (PhaseLinProp.lean): kap t R = #ℓ-drops in [s_t, R.1); Seg t c = Grp t filter (kap = c);
+  rk R = #{R' ∈ own segment : key R < key R'}; Coef ℓ R R' i = (mom R'.1 (R'.2+1) − mom R.1 R.2) i;
+  Qual M i dd R := i ∈ K R ∧ ∃ R' ∈ seg, rk R' = dd ∧ key R ≤ key R' ∧ Coef_i ≤ 5^dd M (real);
+  Lemma A (depth0, via window_ge z = h₀, w = h_α·e_α): R ≤ R' in seg ⇒ Coef_{anchor R}(R,R') < M given
+  hM : h_{s_t}(ℓ) ≤ M·h_{R.1}(anchor R). Lemma B via window_le twice (z = (U+Uᵀ)col_i; w = 2e_i, then 2e_i − e_j),
+  C2 at end R_a (TP.p2), C3 at start R' (TP.p3 or posList ⊆ A). Lemma C: BFS sets Q_d grow via WOK.conn.
+- PhaseLinProp.lean (builds): `kap`, `Seg`, `Coef`, `seg_nodrop`, `mom_mono`, **`depth0`** (Lemma 6.5).
+  NOTE: exact decomposition Coef_i(Ra,R') = T_i + Δmom_i(end Ra, start R') + T'_i gives propagation factor 2
+  (Coef_j(Rb,R'') ≤ 2·Coef_i(Ra,R') − 1), not 5: use thresholds 2^d·M (strengthening of LPB-PROOF Lemma 6.6).
+  Next: `propagate` (Lemma 6.6), then BFS (Lemma 6.7) and exceptional count (Lemma 6.8).
+
+## HANDOFF (LPB4, paused by user, 2026-12-13)
+State: all files below BUILD, no sorry (`lake build QuiverMutation.SimpleDesc.PhaseLinProp
+QuiverMutation.SimpleDesc.PhaseLinCausal`). Import chain: PhaseLinRun → PhaseLinPay → PhaseLinSeg → PhaseLinGroups →
+{PhaseLinCausal, PhaseLinProp}. PhaseLinCheckAxioms not yet updated (add imports + #print axioms when headlines exist).
+Files: PhaseLinRun 366 l (items 1), PhaseLinPay 614 l (items 2–3, payment_label), PhaseLinSeg 389 l (write_l,
+window_le/ge, drops_le), PhaseLinGroups 311 l (ref/Grp, dyadic_le, anchor, overlap_le, overlap_sum),
+PhaseLinCausal 178 l (causal_hyp, anchor_causal), PhaseLinProp 160 l (kap, Seg, Coef, seg_nodrop, mom_mono, depth0).
+Half-done: `propagate` (Lemma 6.6) was being written — NOT in the file. Design (verified on paper): moments
+m₁ = (Ra.1, Ra.2+1), m_b = (Rb.1, Rb.2), m₂ = (R'.1, R'.2); z = (U+Uᵀ)*ᵥ col_{Ra.1} i; xi⬝z = p_i via
+bil_comm + p_eq (helper xi_dot_p); window_le on [m₁,m_b] with w = 2e_i and on [m_b,m₂] with w = 2e_i − e_j
+(G_σ(j,i) = G_{Rb.1}(j,i) ≤ −1 by equal columns); C2 = TP.p2 at end Ra (i ∈ asq ⊇ K); C3 at start R' (TP.p3 if
+i ∈ A, else p ≤ 0 via posList ⊆ A = TR.2.2.1); Coef_i(Ra,R') = T_i + Δmom_i(m₁,m₂) + T'_i (mom_mono) ⇒
+Coef_j(Rb,R'') ≤ Δmom_j(m_b,m₂) ≤ 2·Coef_i(Ra,R') − 1. WARNING: python heredoc with names like h''' breaks
+r'''…''' strings — write such Lean with the Write tool or avoid triple primes.
+Remaining after propagate: (a) BFS Lemma 6.7 (Q_d sets grow via WOK.conn; unmarked ⇒ earlier qualifier) and
+Lemma 6.8 count ((n−1)·10 marked + 9 low-rank per segment; #segments ≤ 1 + #ℓ-drops in [s_t,t)); (b) M_t
+(PhaseLinRatio: non-last 2^(D_t+1+2λ_t) via anchor_fail + anchor_causal / unchanged-column case; last 2^Z) and
+λ/D sums (overlap_sum, disjoint next-windows, Apot 0 ≤ nZ); (c) scale count per group (≤ log₂(2^9·64/31) + 1 +
+log₂M_t + D_t), totals, `descendPh_phases_le` via loopCnt_le_Rs + choice of WData (reset_witness + witness_comp,
+label = argmax), descendPhL corollary via descendPhL_eq. Estimated 1200–1800 more lines.
