@@ -1,0 +1,65 @@
+# LEVICT journal
+
+## Goal
+Phase 1 (paper only, no Lean): complete proof of LOCAL-EVICTION.md (local-eviction schedule for PHASE):
+(a) soundness/correctness on valid inputs, (b) O(n^3 Z) admission/event count with constants,
+(c) A/D coordinate sorts = positive sorting, (d) O(n^4 Z) op count (large-sort incidence, cutoffs).
+Outputs: docs/adjacent-descent/simple-poly/LEVICT-PROOF.md, levict_check.py. Then one status message to main, stop.
+
+## Current state
+- 2026-12-13: PHASE 1 DONE. docs/adjacent-descent/simple-poly/LEVICT-PROOF.md (776 lines, §§0-11: rule, Theorem
+  LEVICT items 1-5, proofs, gaps, checks, Lean plan) and levict_check.py (1142 lines; passes seeds 74841, 20261213).
+  Status message sent to main; waiting for coordinator's Phase-2 decision. Proposed upstream note: LPB-PROOF Lemma 4.3
+  tracking range should end before the operation ending call f(R) (tallness fails after a stopping op there).
+
+## Plan
+1. Read LINEAR-PHASE-BOUND.md, LPB-PROOF.md, PHASE-PROOF.md (selectively), phase_check.py API.
+2. Write LEVICT-PROOF.md section by section.
+3. Write levict_check.py.
+4. Status message.
+
+## Log
+- Read LINEAR-PHASE-BOUND.md and LPB-PROOF.md fully (LPB-PROOF complete: Thm LPB, facts F1-F5, C1-C6, R1-R4,
+  Lemmas 2.1-2.5 endpoint, 3.1 deficit, 4.2-4.4 survival/monotone/payment, 5.1-5.7 groups, 6.1-6.8 segments, 7.1).
+  Plan: LEVICT-PROOF reuses these by number, adapting C1-C3 to the eviction schedule.
+- Read PHASE-PROOF §§0-11 (rule PHASE, growth vector Cor 2.5, Lemma 2.6, §3 sorts Lemma 3.2, Thm 4.1 fold=R*, §5 call
+  lemmas P1-P3, Lemma 5.4, §6 soundness, §7 valid, §8 outer count, §11 costs).
+- Analysis done (all note claims verified on paper, details below in LEVICT-PROOF). Key adaptations:
+  E1 p_i > -2W_i (old residents), E2 p_x>=1; Lemma 3.1 analog V<=9240u; payment via disjoint residences of j;
+  groups/segments = LPB §5/§6.1-6.3 verbatim with events; propagation via service guarantee (B=4n cutoffs);
+  exceptional <= 46n-10 per segment; events < 20 053 882 n^3 Z; admissions <= (n-1)#calls + 9 events.
+  PD uniqueness: extension trick (adjoin node o, Lemma 2.4 of PHASE-PROOF) + Affine.sorted_unique.
+  Coordinate sorts: endpoint invariance (PHASE-PROOF §4.2) + words (translations, permutations); total via norm identity.
+  Large sorts: Q=|λ-λ'|^2>225mL^2, min t>64mL; incidence: V_J=h(8m-(Y,d)) monotone via positivity for d
+  (Lemma 7.1 argument) + imaginary direction for d; same support same segment => L'<L/2 (box argument);
+  incidences <= n^3Z(581+342b+45b^2) <= 968 b^2 n^3 Z.
+- Wrote LEVICT-PROOF §0 (rule, theorem, status), §1 (facts; call axioms CA1-CA5), §2 (PD uniqueness, invariance, replay).
+  Next: §3 call invariants + service guarantee + witness lemma; §4 items 1-2; §5 counting.
+- Wrote §3 (Lemmas 3.1 invariants, 3.2 witnesses, 3.3 snapshot, 3.4 service guarantee, 3.5 events/admissions,
+  3.6 calls end) and §4 (items 1,2). Next: §5 event count.
+- Wrote §5 (event count: Lemmas 5.1-5.9, totals 20 053 882 n^3Z events, < 2^28 n^3Z admissions). Next: §6 coordinate sorts.
+- Wrote §6 (models, Lemmas 6.1-6.5, Thm 6.3 item 4). PD classification derived from affB_classify via extension.
+  Next: §7 large sorts + incidence count; §8 op count + cutoffs; §9 gaps; §10 checks; §11 Lean plan.
+- GAP FOUND in LPB-PROOF Lemma 4.3 (harmless): tracking range includes the moment after the stopping operation of
+  call f(R), where xi may be short (tallness fails). Fix: restrict range to moments before the operation ending call
+  f(R); all uses (payments, propagation) only need moments before some later reset/event. Put remark in LEVICT §5.1.
+- Large-sort same-support drop is L' < L/16 (not just 1/2): ||lambda||^2 <= m L^2 vs 256 m L'^2.
+  Incidence bound recomputed: I <= (n^3Z/4)(869+477b+45b^2) < 348 b^2 n^3 Z.
+- Wrote §7 (Lemmas 7.1-7.6, Thm 7.7 incidences < 348 b^2 n^3 Z) + tracking-range remark. Next §8 op count, §9-11.
+- Wrote §8 (implementation costs, Lemma 8.1 bucket merge, valid O(n^4Z), Cor 8.2 cutoffs) and §9 (gaps list).
+  Next: levict_check.py, then §10 checks, §11 Lean plan, status message.
+- Writing levict_check.py: own outer loop (copy of pc.phase_descend logic) + LEVICT call with checks
+  (I1-I3, exterior formula, service <=2n, Lemma 3.5 windows, witness props, star R3/Lemma 5.1, PD uniqueness vs
+  random-order plays, commit/replay, coord sorts vs pc.fold, large flag min t>64mL, trackers for Lemma 7.5/7.6);
+  part B standalone coordinate sorts (seed 87413) incl. bucket merge; part C box argument synthetic (seed 90541).
+  Families: valid (Hurwitz), affine strings, reset, random arbitrary, dense stars, tall affine strings, theta.
+- levict_check.py written (1141 lines); smoke test (trials=1, seed 5) passes all parts. Not yet exercised:
+  PD replay, E-type PD, Lemma 7.6(c) in runs; part C large states (patched walk to drive level down).
+- Part C patched (every third walk drives level down): 276 large states, all L'<L/16. Full run started in
+  background: trials=60 seed 74841 -> /tmp/levict/full60.log. Writing §11 Lean plan meanwhile.
+- Full run trials=60 seed 74841 PASSED (2m35s): 1943 runs (360 valid/affine/reset/random, 300 tallaff, 180 theta,
+  23 stars); 2176 events (453 nonempty A), 13919 admissions, pd_replay 85, large folds 705 (283 continuing, 1144
+  incidences), Lemma 7.6(b) checked 78x, 7.6(a)/(c) not exercised in runs (part C synthetic: 276 large states).
+  Part B 1296 sorts (648 fin, 648 aff: 299 small/bucket, 349 large). Running a second seed.
+- Second seed 20261213 PASSED. Wrote §10 (checks) and §11 (Lean plan) into LEVICT-PROOF.md. Next: final proofread,
+  journal state, status message to main, stop.

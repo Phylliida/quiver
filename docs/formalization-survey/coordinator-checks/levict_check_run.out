@@ -1,0 +1,12 @@
+part A (LEVICT runs, seed 74841) passed:
+    affine {'runs': 360, 'writes': 1597, 'events': 49, 'adm': 3504, 'rejects': 0, 'obtuse': 360, 'max_ev_ratio': '1/432'}
+    random {'runs': 360, 'writes': 568, 'events': 0, 'adm': 478, 'rejects': 327, 'obtuse': 33, 'max_ev_ratio': '0'}
+    reset {'runs': 360, 'writes': 1531, 'events': 1840, 'adm': 3694, 'rejects': 0, 'obtuse': 360, 'max_ev_ratio': '7/1152'}
+    star {'runs': 23, 'writes': 31, 'events': 58, 'adm': 373, 'rejects': 0, 'obtuse': 23, 'max_ev_ratio': '5/52728'}
+    tallaff {'runs': 300, 'writes': 845, 'events': 40, 'adm': 2118, 'rejects': 0, 'obtuse': 300, 'max_ev_ratio': '1/2336'}
+    theta {'runs': 180, 'writes': 456, 'events': 188, 'adm': 1791, 'rejects': 0, 'obtuse': 180, 'max_ev_ratio': '5/16632'}
+    valid {'runs': 360, 'writes': 2214, 'events': 1, 'adm': 1961, 'rejects': 0, 'obtuse': 360, 'max_ev_ratio': '1/20923'}
+    internal: {'admissions': 13919, 'aff_coord': 772, 'aff_other': 332, 'ballw': 2157, 'bm': 67, 'calls': 6717, 'events': 2176, 'events_nonempty': 453, 'fallback': 137, 'incid': 1144, 'l76b': 78, 'large': 705, 'large_cont': 283, 'maxdelay': 14, 'pd_commit': 730, 'pd_coord': 815, 'pd_replay': 85, 'star': 19}
+part B (coordinate sorts, seed 87413) passed: {'fin': 648, 'aff': 648, 'small': 299, 'large': 349, 'plain': 913} bucket merges: 299
+part C (box argument, seed 90541) passed: {'walks': 168, 'steps': 4810, 'large': 276, 'box_checked': 2608}
+all checks passed

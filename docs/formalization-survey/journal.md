@@ -500,3 +500,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 17:11 LPB3 launched (opus) = aadade3837ddee533 (Phase 2 Lean). Running: LEVICT (paper), LPB3.
 - 2026-12-13 17:31 LPB3 milestone 1 verified build (PhaseLinCount: descendPhCnt, descendPhL(Run), descendPhL_eq, cnt_le; PhaseLinEnd: endpoint_bound (Lemma 2.3, no t ≥ 0 needed); PhaseLinFlip: fire_flip, aff_flip (Lemma 2.4)); 968 l, no sorry. Snapshot.
 - 2026-12-13 17:43 LPB3 FINAL verified: 21 std lines, 1.7k l, no sorry. Headline will assume FuelOK F n ∧ 96n² < F.corr (inner fuels; algorithm parameters, like descendPh_terminates' PhaseFuelOK) — acceptable, tell user. Commit; launch LPB4 from HANDOFF.
+- 2026-12-13 17:43 LPB4 launched (opus) = afcc44a03fbcde4b4. Running: LEVICT (paper), LPB4.
+- 2026-12-13 17:50 LEVICT Phase 1 reviewed: read Lemma 2.1 (PD sort uniqueness via one-node affine extension + sorted_unique; c chosen ≤ Ĝ_o·R so sorts of q are sorts of q̂, level ≤ −1) — correct; Lemmas 2.2–2.3 ok. Rerun levict_check.py seed 74841: all pass. Commit. Launch LEVICT2 = Lean step 1 (correctness), independent of LPB4.
