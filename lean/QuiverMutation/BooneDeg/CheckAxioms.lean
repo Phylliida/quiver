@@ -2,7 +2,7 @@ import QuiverMutation.BooneDeg.Prim9
 import QuiverMutation.BooneDeg.PresIso
 import QuiverMutation.BooneDeg.TowerBritton
 import QuiverMutation.BooneDeg.BaseNF
-import QuiverMutation.BooneDeg.KLevel
+import QuiverMutation.BooneDeg.TT
 
 /-! Axiom check for the BOONEDEG headlines (only `propext`, `Classical.choice`, `Quot.sound` allowed). -/
 
@@ -22,3 +22,7 @@ import QuiverMutation.BooneDeg.KLevel
 #print axioms BooneDeg.markPass_iff
 #print axioms BooneDeg.kRun_iff
 #print axioms BooneDeg.wp_iff_decideK
+#print axioms BooneDeg.kRun_congr
+#print axioms BooneDeg.turing_of_tt
+#print axioms BooneDeg.wp_iff_HW
+#print axioms BooneDeg.wp_le_comp_of_primrec

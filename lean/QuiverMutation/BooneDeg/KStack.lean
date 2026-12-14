@@ -217,4 +217,43 @@ theorem kRun_iff (hF : ∀ a b, memF a b = true ↔ blockP h a b ∈ M) (εs : L
     obtain ⟨e1, e2⟩ := hc'
     simp [valKS, hne, e1, e2, h1]
 
+/-! ### Only blocks inside the word are queried -/
+
+theorem kStep_contig {μ : KStk} {i : ℕ} (hi : 1 ≤ i) (hc : Contig μ.1 μ.2 (i - 1)) (ε : Bool) :
+    Contig (kStep memF μ i ε).1 (kStep memF μ i ε).2 i := by
+  obtain ⟨hd, l⟩ := μ
+  rcases l with _ | ⟨⟨ε', a, b⟩, rest⟩
+  · exact ⟨rfl, le_rfl, hi, hc⟩
+  · obtain ⟨hb, hab, ha1, hcr⟩ := hc
+    subst hb
+    simp only [kStep]
+    split_ifs with hp
+    · rcases rest with _ | ⟨⟨ε'', a', b'⟩, r⟩
+      · exact ⟨hcr.1, rfl⟩
+      · obtain ⟨hb', hab', ha1', hcr'⟩ := hcr
+        exact ⟨rfl, by omega, ha1', hcr'⟩
+    · exact ⟨rfl, le_rfl, hi, rfl, hab, ha1, hcr⟩
+
+theorem kRunAux_congr {memF₁ memF₂ : ℕ → ℕ → Bool} (N : ℕ)
+    (hN : ∀ a b, a ≤ b → b ≤ N → memF₁ a b = memF₂ a b) :
+    ∀ (εs : List Bool) (i : ℕ) (μ : KStk), 1 ≤ i → Contig μ.1 μ.2 (i - 1) → i - 1 + εs.length ≤ N →
+      kRunAux memF₁ i εs μ = kRunAux memF₂ i εs μ
+  | [], _, _, _, _, _ => rfl
+  | ε :: rest, i, μ, hi, hc, hlen => by
+    have hstep : kStep memF₁ μ i ε = kStep memF₂ μ i ε := by
+      obtain ⟨hd, l⟩ := μ
+      rcases l with _ | ⟨⟨ε', a, b⟩, rest'⟩
+      · rfl
+      · obtain ⟨hb, hab, -, -⟩ := hc
+        simp only [kStep]
+        rw [hN a b hab (by simp at hlen; omega)]
+    simp only [kRunAux]
+    rw [hstep]
+    exact kRunAux_congr N hN rest (i + 1) _ (by omega) (by simpa using kStep_contig hi hc ε)
+      (by simp at hlen ⊢; omega)
+
+theorem kRun_congr {memF₁ memF₂ : ℕ → ℕ → Bool} (εs : List Bool)
+    (hN : ∀ a b, a ≤ b → b ≤ εs.length → memF₁ a b = memF₂ a b) : kRun memF₁ εs = kRun memF₂ εs :=
+  kRunAux_congr εs.length hN εs 1 _ le_rfl ⟨rfl, rfl⟩ (by simp)
+
 end BooneDeg

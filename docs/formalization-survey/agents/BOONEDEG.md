@@ -7,36 +7,43 @@ Then Σ⁰₃ corollary for ICE (via IceComp.theoremA if available, else index s
 as in CEFam/IndexSet.lean).
 Lean dir: lean/QuiverMutation/BooneDeg/. Paper: docs/formalization-survey/boonedeg/.
 
-## Current state
-Phase 1 DONE. Part (B) DONE (Machine, CRule, System, Step, Run, Decide, Prim9). Part (A) in progress; DONE:
-PresIso (trivial_iff_model), BaseNF, TowerBritton (britton_multi), TowerNF (reduceT, tower_one_iff),
-MarkedSem (junction), MarkedAR (marked_eq, good_labSub), MarkedAlg (markPass_iff). All build, std axioms.
-CheckAxioms.lean lists all headlines.
+## Current state (2026-12-13, end of session 1)
+Part (B) DONE. Part (A) DONE except the computability obligations: `wp_le_comp_of_primrec cr goal (hq : Primrec
+(qsW cr)) (hH : Primrec₂ (HW cr))` gives chiP (IsTrivial (rels (cr.map toRule) goal)) ≤ᵀ chiP (compS ..).
+Files (4.1k l, no sorry, std axioms): Machine CRule System Step Run Decide Prim9 PresIso BaseNF TowerBritton
+TowerNF MarkedSem MarkedAR MarkedAlg KStack KLevel Oracle TT CheckAxioms. NEXT = HANDOFF item 3 (PrimA), then 4, 5.
 
-## HANDOFF (remaining work, in order)
-1. [DONE 2026-12-13: KStack.lean + KLevel.lean, `wp_iff_decideK`: IsTrivial (rels (cr.map toRule) goal) w ↔
-   decideK cr (fun p => @decide (p ∈ compS ..) (Classical.dec _)) w = true. decideK O w := (kRun (blockMem O ∘ blockSyl) signs).2 = []
-   && towerTriv (segs.flatten); blockMem O syls := markPass(reduceT syls).1 && labels.all O.]
-   OLD PLAN: KLevel.lean (generic cr, goal): parseL : Fin (Gens d n) × Bool → TSyl d ⊕ Bool (trans_i ↦ inl (inl ([], ±basis i)),
-   label0 ↦ inl (inl ([(0,b)],0)), rule j ↦ inl (inr (j,b)), goal ↦ inr b); lemma letter model value =
-   valK (parseL p) (use PresIso.gens_cases, modelGens/genAssign simp lemmas). splitK at k-letters → segs, signs.
-   blockSyl a b = flatten of segs a..b; k-stack: KStk = (ℕ×ℕ) × List (Bool × (ℕ×ℕ)) top-first, kStep with
-   memF a b (pinch if ε = !ε' ∧ memF a b: extend previous block/head to (a', i); else push (ε,(i,i))).
-   Invariants: contiguity, value (t commutes with marked: HNNExtension.t_mul_of with refl), chain ⇒ Mathlib
-   ReducedWord (toSubgroup = marked). Final: evalW modelGens w = 1 ↔ entries = [] ∧ reduceT(all syllables)
-   trivial (tower_one_iff) — given memF a b ↔ blockVal a b ∈ marked.
-   memF a b := let μ := reduceT cr (blockSyl a b); (markPass cr μ.1 μ.2.reverse).1 && labels.all O
-   (markPass_iff + valS_reduceT + RedS_redT give correctness with O = decide (· ∈ compS)).
-2. Oracle.lean: tt-lemma generalizing IceComp.turing_of_or: qs, H computable, p a ↔ H a ((qs a).map (decide ∘ r)),
-   ⇒ chiP p ≤ᵀ chiP r (oacc accumulating the answer list).
-3. PrimA.lean: Primrec of parse/splitK/reduceT/markPass/kRun/blockSyl and of the query list Q(w) and H.
-   Primcodable: Vec d = Fin d → ℤ (Primcodable.finArrow; beware Encodable.finPi instance clash, use dec9-style
-   explicit instances), BElt = List (Vec d × Bool) × Vec d. Rules cr are a fixed list: per-rule functions via
-   finite case analysis on the index (cr.getD i).
-4. Main.lean: wp_le_comp (cr goal): chiP (IsTrivial (rels (cr.map toRule) goal)) ≤ᵀ chiP (Connected · goal);
-   with Decide/Prim9: R e := rels rules (goal e) = R₀ ++ [queryWord _ (goal e)] (show via rels def: last elt),
-   boone_uniform_degree; W ≤ᵀ WP via AffineReach.trivial_iff_connected + W_le_comp (one query).
-5. IndexSet.lean: Σ⁰₃-completeness (pattern CEFam/IndexSet.lean; Ren word_problem_enumerable for Σ¹).
+## HANDOFF (remaining work, in order) — updated 2026-12-13 late
+DONE so far: (B) complete; (A): PresIso, BaseNF, TowerBritton, TowerNF, MarkedSem, MarkedAR, MarkedAlg, KStack,
+KLevel (`wp_iff_decideK`), Oracle (`turing_of_tt`: Primrec qs, Primrec₂ H, p a ↔ H a ((qs a).map (decide ∘ r))
+⇒ chiP p ≤ᵀ chiP r). ~4.5k lines, all build, no sorry.
+REMAINING (1 and 2 DONE 2026-12-13: kStep_contig, kRunAux_congr, kRun_congr in KStack; TT.lean with labelsOf,
+qsW, lookupO, HW, decideK_eq_HW, wp_iff_HW, **wp_le_comp_of_primrec** (needs Primrec (qsW cr), Primrec₂ (HW cr))):
+1. [DONE] KStack addendum: `kRunAux_congr`: if memF₁ a b = memF₂ a b for all a ≤ b ≤ N, Contig μ (i-1), 1 ≤ i,
+   i - 1 + εs.length ≤ N, then kRunAux memF₁ i εs μ = kRunAux memF₂ i εs μ (kStep only queries the top block
+   (a, i-1); prove a `kStep_contig` lemma without hF, copying the Contig part of kStep_spec).
+2. TT.lean: qs cr w := (range (m+1)).flatMap a (range (m+1)).flatMap b (labelsOf (blockSyl L a b)), m = |signsOf L|,
+   labelsOf syls := (markPass cr (reduceT cr syls).1 (reduceT cr syls).2.reverse).2;
+   lookup Q ans p := ans.getD (Q.idxOf p) false; H cr w ans := decideK cr (lookup (qs cr w) ans) w.
+   Lemma: decideK cr O w = H cr w ((qs cr w).map O) (blockMem depends on O only on labelsOf; kRunAux_congr;
+   towerTriv O-free). Then wp_le_comp := turing_of_tt with wp_iff_decideK.
+3. PrimA.lean (largest): Primrec of qs cr and H cr for a FIXED list cr (then for our 9-dim rules).
+   Pieces: parseL (finite domain: Primrec.dom_finite / dom_fintype), splitK (foldr), segsOf, signsOf, segAt (list_getD),
+   blockSyl (range', map, flatten = flatMap), FreeGroup.reduce (= foldr with Mathlib's step; prove equality),
+   mulB/invB/shiftL (list_map, Vec ops via Primrec.fin_curry + Tang IntPrimrec), CEmb point/pre/lin/preL for fixed
+   E (coordinate-wise; int division by a nonzero constant: primrec_int_div in Prim9 handles m>0, use Int.ediv_neg
+   for negative scale), memB/memA/pinchB with letter index i via finite case split over cr (induction on the list:
+   f i x = if i = k then f_k x else ...), pushB/pushL/stepT/reduceT (foldl), inP/sufOf/preOf (takeWhile/dropWhile/
+   reverse exist in Mathlib Primrec), markPass (list recursion with accumulator: use foldr over the list of entries
+   returning a function?? — better: rewrite markPass as foldl over entries with state (x, cond, labels) and prove
+   equality), kStep/kRunAux (foldl over (range' 1 m).zip εs), towerTriv, isOneB.
+   Beware: Encodable instance clash for Vec d (Encodable.finPi vs Primcodable.finArrow): state chiP over Vec 9 with
+   the Primcodable instance (see Prim9 dec9/enc9).
+4. Main.lean: boone_uniform_degree: k := Gens 9 rules.length, R₀ := (rels rules (goal 0)).dropLast?? — better show
+   rels rules g = relsFix ++ [queryWord _ g] (rels def ends with [queryWord n goal]); q e := queryWord _ (goal e)
+   (Primrec via primrec_goal + transWord/labelWord primrec). TuringEquivalent: WP ≤ᵀ Comp_e (wp_le_comp) ≤ᵀ W e
+   (comp_le_W, TuringReducible.trans); W e ≤ᵀ Comp_e (W_le_comp) ≤ᵀ WP (queryWord, trivial_iff_connected, one query).
+5. IndexSet.lean: Σ⁰₃-completeness (CEFam/IndexSet pattern; Ren `word_problem_enumerable` for Σ¹).
 
 ## Plan
 1. Phase 1: survey library, write boonedeg/BLUEPRINT.md, message main.
@@ -108,3 +115,5 @@ CheckAxioms.lean lists all headlines.
 - 2026-12-13: KLevel.lean builds: parseL, valK, letter_val, evalW_eq, splitK, segVal, segsOf/signsOf/segAt/blockSyl,
   blockMem(_iff), towerTriv, decideK, ValidK, **wp_iff_decideK**. Mathematical core of (A) DONE. Remaining: tt
   oracle lemma + Primrec of decideK pieces (queries Q(w) = all markPass labels of blocks a ≤ b ≤ m), Main, IndexSet.
+- 2026-12-13: Oracle.lean builds (oaccB, recIn_oaccB, oacc_ans, turing_of_tt). HANDOFF section rewritten.
+- 2026-12-13: TT.lean builds; CheckAxioms updated (17 headlines, std axioms). Session 1 ends (context); HANDOFF items 3–5 remain.
