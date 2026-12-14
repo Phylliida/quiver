@@ -191,9 +191,9 @@ theorem ginv_cross_core {U : Mat n} {w : Fin n → ℤ} {st : FState n} {T : Fin
   · -- Case A: the shorter label is on the left
     have hc : bil U (F lo) (F hi) = st.G (st.order lo) (st.order hi) := hcF
     have hlo : F' lo = r • F lo + s • F hi := by
-      rw [hF', Equiv.swap_apply_left, Ty]
+      rw [hF', Equiv.swap_apply_left, Ty]; rfl
     have hhi : F' hi = p • F lo + q • F hi := by
-      rw [hF', Equiv.swap_apply_right, Tx]
+      rw [hF', Equiv.swap_apply_right, Tx]; rfl
     have c11 : bil U (F' lo) (F' lo) = 1 := by
       rw [hlo, chi_pair (hd lo) (hd hi) hz hc]; linear_combination E2
     have c22 : bil U (F' hi) (F' hi) = 1 := by
@@ -219,9 +219,9 @@ theorem ginv_cross_core {U : Mat n} {w : Fin n → ℤ} {st : FState n} {T : Fin
     have hc : bil U (F lo) (F hi) = st.G (st.order hi) (st.order lo) := by
       rw [hcF, hI.G, hI.G, bilS_comm]
     have hlo : F' lo = q • F lo + p • F hi := by
-      rw [hF', Equiv.swap_apply_left, Tx, add_comm]
+      rw [hF', Equiv.swap_apply_left, Tx, add_comm]; rfl
     have hhi : F' hi = s • F lo + r • F hi := by
-      rw [hF', Equiv.swap_apply_right, Ty, add_comm]
+      rw [hF', Equiv.swap_apply_right, Ty, add_comm]; rfl
     have c11 : bil U (F' lo) (F' lo) = 1 := by
       rw [hlo, chi_pair (hd lo) (hd hi) hz hc]; linear_combination E3
     have c22 : bil U (F' hi) (F' hi) = 1 := by

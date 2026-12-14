@@ -519,3 +519,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-14 12:37 DYAD1 Phase 1: DESCENT-PROOF.md (429 l) + descent_check.py (450 l, 3 seeds × 3000 trials pass). Gaps fixed: two-sweep via explicit invariant (M)/(J); Chamber.rad needed for err≠0; crossing table; heights never increase via gap check; permutation at every err. Route lemma via library rep theory (verified names exist) — approved. Lean plan ~3–3.5k l. Commit docs.
 - 2026-12-14 12:49 DYAD2: DyadicDecide 1.3k l builds, no sorry; decideDyadic_sound_of (staged on SoundStmt). Interface change requested (rad only for err ≠ 0, form (a)) — agreed, forwarded to DYAD1. Snapshot DyadicDecide.
 - 2026-12-14 12:50 DYAD1: interface (a) applied (Chamber w/o rad; rad hyp only for err ≠ 0), relayed to DYAD2. Int/Ghost/GhostInv build. Snapshot.
+- 2026-12-14 12:53 DYAD1: reduceD_sound PROVED (std axioms, verified). Relay to DYAD2 (YES direction now unconditional once wired). Snapshot.

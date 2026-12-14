@@ -46,3 +46,12 @@ Lemma 5.5) · Complete (5.6–5.8) · CheckAxioms.
 - Spec.lean builds, sent path. descent_check.py all pass (3 seeds × 1500). DESCENT-PROOF.md §1–§7 done.
 - Phase-1 message sent (route lemma via library rep theory; asked main to object if module-free proof required).
 - Phase 2 started: Int.lean next.
+- Interface change (a) from main/DYAD2: Chamber has no `rad`; CompleteStmt has hyp (err ≠ 0 → φ kills ker(U+Uᵀ)). Done.
+- crossD restructured: `crossD = match shorterD with ok (x,y) => crossCore st x y` (proof-friendly, same behaviour).
+- BUILT: Int.lean (cross_table, cross_noloss), Ghost.lean (pair_update_unitri, realRoot_transport,
+  cross_identities, string_roots, pair_roots), GhostInv.lean (GInv, ginv_init, shorterD_ok, crossCore_ok, crossD_ok),
+  GhostStep.lean (crossT, crossG_ghost, ginv_swap0, ginv_cross_core). Next: Sound.lean (loop invariants + reduceD_sound).
+- Sound.lean BUILT: ginv_step, ginv_sweepLoop, ginv_sweepD, nextPairD_none, ginv_reduceLoop, prio_injective, outV_eq,
+  **reduceD_sound : SoundStmt** — axioms OK (CheckAxioms.lean). Main notified.
+- Next: Fuel.lean (termination): HInv (0≤e<h, G symm), crossG_symm, cross monotone, sweep monotone, count lemma
+  (nodup prio-increasing pairs ≤ n(n-1)/2), measure (bits-n)(K+1)+(K-len)+1 ≤ fuel.
