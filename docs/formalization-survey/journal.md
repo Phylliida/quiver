@@ -506,3 +506,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 17:52 LPB4 paused cleanly: PhaseLinRun.lean (217 l) builds, no sorry; HANDOFF written. Commit. All agents stopped -> safe to restart.
 - 2026-12-13 18:00 User: continue after restart. Resume LPB4; launch LEVICT2.
 - 2026-12-13 18:01 LPB4 resumed (afcc44a03fbcde4b4); LEVICT2 launched (a73763f2059438a49, Evict*.lean). Running: LPB4, LEVICT2.
+- 2026-12-13 18:20 LPB4 items 1–3 verified build (PhaseLinRun loopCnt_le_Rs; PhaseLinPay outer-time deficit, payment, payment_label), no sorry. Snapshot (path-limited to PhaseLinRun/PhaseLinPay + LPB journal; Evict* belong to LEVICT2).

@@ -243,3 +243,47 @@ aggregate propagation, (6) dyadic count, totals, headline.
   label j argmax of T on K), FailA ℓ a σ := col_a changes at σ ∨ h_ℓ(σ+1) < 2h_a(σ+1); payment via D_R(τ) =
   V_R(col Mt_τ ℓ) induction over τ ∈ (τ_R, f(R)] (claims B/C in journal Log above), close-pair steps 4–5.
   (c) groups by ref time (indexed by listed call t), overlap via anchors, causal chain, segments, propagation, count.
+- (LPB4 resumed after restart) Item 1 DONE: PhaseLinRun.lean builds: `Ctx.callCnt_le`, `nres_le`, `RunOK`,
+  `RunOK.finv/hmono/hanti/alive_le`, `ostep_of_not`, `ctxAt`, `CallAt`, `Rs F s B`, `stepCnt_le`, `card_Rs`,
+  **`loopCnt_le_Rs`**: loopCnt F fuel s.E s.h ≤ (Phi s + 1) + #(Rs F s (Phi s + 1)).
+- Item 3 plan detail: all tallness via `tall_ghost` at the RESET context c_{τ_R} (b_R = zK K v (col Mt_{τR})),
+  u = any real root of height ≥ max_K h_{τR}; witness transfer to later calls via equal columns.
+- PhaseLinPay.lean (builds so far): `step_cases`, `col_colOp_mul`, `col_pdiv_mul`, `bil_lin`, `dot_lin`, `Surv`,
+  `ResetW` (call, lt, sub, ne, card, wit), `callAt_data`, `ResetW.inS/transfer` (Lemma 4.2), `Vdef`, `bil_zK`,
+  `witness_congr`, `pdiv_y_arith`, `bAt`, `h_colAt`, `G_colAt`, `ResetW.tall`, `ResetW.imag` (R4 at reset ctx),
+  `ResetW.at_call` (K ⊆ S, witness, Vt = Vdef at later calls on ℓ), `Vdef_lin`, **`ResetW.other_step`** (claim C:
+  non-ℓ-call writes don't raise D). Next: call lemmas (B, positivity, end via end_deficit) + telescoping `payment`.
+- PhaseLinPay.lean: **`ResetW.payment` DONE** (builds): for 𝓡 of resets (τ,φ) of calls on ℓ, lex-after R, with
+  Surv up to τ: Σ payAt F s K τ φ < Vt c₀ K v (Ws₀(φ₀+1)), payAt = ht(Ws(φ+1))·Σ_K ΔW. Also `callAt_next`,
+  `ResetW.call_facts`, `sum_call_le`. Item 3 essentially done (Lemma 3.1 link next).
+- PhaseLinPay.lean: `amt F s τ φ j` (= ht(Ws(φ+1))·T_j), `reset_basic`, **`ResetW.payment_label`** DONE:
+  Σ_{R∈𝓡} amt R j < 9240·amt R₀ j (j ∈ K maximizing T on K; 𝓡 later resets on ℓ with Surv). Items 2–3 DONE.
+
+## LPB4 PLAN for items 4–6 (detailed; follow this)
+Global (final assembly): s, hr : RunOK, B = Phi s + 1, Rs = Rs F s B; choice functions K R, v R, lab R with
+`ResetW F s R.1 R.2 (K R) (v R)`, K R connected (BFS: closed subsets containing a member are all of K), lab R ∈ K R
+maximizing T. ℓ R = (ctxAt F s R.1).y, u R = amt F s R.1 R.2 (lab R) ≥ 1, Surv R τ = Surv F s (ℓ R) (K R) R.1 τ.
+(4) Groups: L ℓ = image fst of Rs on ℓ; ref R = max' {t ∈ L (ℓ R) : R.1 ≤ t ∧ Surv R t}; group t = filter (ref = t).
+  (G1) R₁ <lex R₂ in group t ⇒ Surv R₁ R₂.1 (payment applies). Dyadic: #{R ∈ group t : lab = j, 2^k ≤ u < 2^(k+1)}
+  ≤ 18480 (R₁ = lex-min; payment_label on the rest; holds for ALL resets of the group).
+  Failure: Fail R σ := ∃ a ∈ K R, ¬(col_{σ+1} a = col_σ a ∧ 2h_{σ+1} a ≤ h_{σ+1} ℓ); f R = Nat.find (if any);
+  anchor R = a failing member at f R (else any member). Overlap: ∀ ℓ τ, #{t ∈ L ℓ : s_t ≤ τ < t} ≤ n−1 via
+  t ↦ anchor(first reset of group t) injective into univ.erase ℓ (proof LPB-PROOF Lemma 5.4).
+  Anchor ratio (Lemma 5.6) via LinN.causal_chain_N (real logs; heightPot with hmin = 1): CausalHypN on outer
+  writes in [t, f R + 1]: pos/mono from FInv/hmono; partner per step_cases; Comp = pair division, comp_drop.
+  Use REAL logs (Real.logb 2) for D_t, λ_t, A(τ) = Σ_k logb 2 h_k(τ); integer-log conversions cost too much.
+(5) Segments: ℓ-drop at σ: col_{σ+1} ℓ ≠ col_σ ℓ ∧ 32 h_{σ+1} ℓ ≤ 31 h_σ ℓ (each lowers bin22(h ℓ); < 22nZ total).
+  Drop lemma: a write changing col ℓ that is not an ℓ-drop is a call on ℓ with ε = 1, exhausted (QC third case).
+  Segment key κ(R) = #{σ ∈ [s_t, R.1) : ℓ-drop}; segments = fibers of κ in a group; #segments ≤ 1 + #drops in
+  [s_t, t). Moments m = (σ, φ) of calls on ℓ; cum(σ) = Σ_{σ'<σ, call on ℓ, next} wend σ'; mom = cum + Ws(φ);
+  Coef_i[a,b] = mom(end R_b)_i − mom(start R_a)_i. WINDOW LEMMA: Λ u = u ⬝ᵥ z; drop-free [τ₁,τ₂], m₁ ≤ m₂:
+  Λ(ξ m₁) − Λ(ξ m₂) = Σ_σ Σ_k Δ_σ k · Λ(col_σ k) (Δ ≥ 0 on S_σ, Σ_σ Δ_σ = Δmom); hence with weights w
+  independent of σ: (∀σ, ∀k ∈ S_σ, Λ(col_σ k) ≤ w k) ⇒ diff ≤ Σ_k w k Δmom_k (and ≥ version). Uses: heights
+  (z = h₀; anchor depth 0: Coef_α h_α < H_{R_a}), pairing (z = S col_i: split at m_b; G(i,i)=2, ≤0 on S, ≤−1 for j).
+  Ranks: rk R = #{R' in segment : R' > R}; Qualify(i,d,R) := rk R ≥ d ∧ i ∈ K R ∧ Coef_i[R, mem_d] ≤ 5^d M;
+  marked R := ∃ (i,d), Qualify ∧ no earlier qualifying member; regular := ¬marked ∧ rk ≥ 9 ⇒ T^R_k ≤ 5^9 M ∀k∈K R
+  (BFS distance ≤ 9 from anchor; Lemma 6.6 propagation uses C2 = TP.p2 at end R_a, C3 at start of mem_d:
+  TP.p3 if i ∈ A else p ≤ 0 by posList ⊆ A). Exceptional per segment ≤ 10(n−1)+9.
+(6) Scales: regular R ∈ group t: (31/32)h_ℓ(t) < u < 5^9 M_t h_ℓ(s_t); #scales ≤ log₂(5^9·64/31) + log₂M_t + D_t
+  + 1 < 23 + log₂M_t + D_t. M_t = 2^(D_t+1+2λ_t) (non-last) or H₀. Sums: Σ D_t ≤ (n−1)·n·Z (overlap), Σ λ_t ≤ n·nZ
+  (disjoint windows [t,u_t)), g ≤ #calls ≤ B ≤ 45n²Z. Total ≤ 20,051,515 n³Z < 2^25 n³Z (slack ×1.67: can be crude).

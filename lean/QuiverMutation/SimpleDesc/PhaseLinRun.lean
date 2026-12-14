@@ -214,4 +214,153 @@ theorem call_spec {F : Fuel} (hcorr : 96 * n ^ 2 < F.corr) (hFu : FuelOK F n)
 
 end Call
 
+lemma Ctx.callCnt_le (c : Ctx n) (F : Fuel) : ∀ k (W : Vec n), c.callCnt F k W ≤ k
+  | 0, _ => le_rfl
+  | k + 1, W => by
+    unfold Ctx.callCnt
+    split
+    · rename_i W' A heq; have := Ctx.callCnt_le c F k W'; omega
+    · omega
+
+lemma Ctx.nres_le (c : Ctx n) (F : Fuel) : c.nres F ≤ F.phases := by
+  have := c.callCnt_le F F.phases 0
+  unfold Ctx.nres; split <;> omega
+
+/-! ### The run -/
+
+/-- The hypotheses of the run: unit diagonal, a valid input, inner fuels, and the frame invariant at the start. -/
+structure RunOK (U : Mat n) (h₀ : Vec n) (P : Mat n) (F : Fuel) (s : OSt n) : Prop where
+  hU : ∀ i, U i i = 1
+  hV : Valid U h₀ P
+  corr : 96 * n ^ 2 < F.corr
+  fu : FuelOK F n
+  fi : FInv U h₀ s.E s.h s.Mt
+
+lemma ostep_of_not {F : Fuel} {s : OSt n} (h : ¬ IsNext F s) : ostep F s = s := by
+  unfold ostep
+  split
+  · rename_i M hM; exact absurd ⟨M, hM⟩ h
+  all_goals rfl
+
+section RunSec
+
+variable {U : Mat n} {h₀ : Vec n} {P : Mat n} {F : Fuel} {s : OSt n}
+
+/-- The frame invariant at every time (the trajectory is frozen after the end). -/
+lemma RunOK.finv (hr : RunOK U h₀ P F s) : ∀ τ, FInv U h₀ (traj F s τ).E (traj F s τ).h (traj F s τ).Mt
+  | 0 => hr.fi
+  | τ + 1 => by
+    by_cases hN : IsNext F (traj F s τ)
+    · exact (ostep_frame hr.hU hr.corr hr.fu (hr.finv τ) hN).1
+    · show FInv U h₀ (ostep F (traj F s τ)).E (ostep F (traj F s τ)).h (ostep F (traj F s τ)).Mt
+      rw [ostep_of_not hN]; exact hr.finv τ
+
+/-- Heights never increase. -/
+lemma RunOK.hmono (hr : RunOK U h₀ P F s) (τ : ℕ) (l : Fin n) :
+    (traj F s (τ + 1)).h l ≤ (traj F s τ).h l := by
+  by_cases hN : IsNext F (traj F s τ)
+  · exact (ostep_frame hr.hU hr.corr hr.fu (hr.finv τ) hN).2.2 l
+  · show (ostep F (traj F s τ)).h l ≤ _
+    rw [ostep_of_not hN]
+
+lemma RunOK.hanti (hr : RunOK U h₀ P F s) {τ τ' : ℕ} (hle : τ ≤ τ') (l : Fin n) :
+    (traj F s τ').h l ≤ (traj F s τ).h l := by
+  induction τ', hle using Nat.le_induction with
+  | base => exact le_rfl
+  | succ τ' _ ih => exact le_trans (hr.hmono τ' l) ih
+
+lemma RunOK.alive_le (hr : RunOK U h₀ P F s) {τ : ℕ} (h : Alive F s τ) : τ ≤ Phi s.E s.h := by
+  have := (alive_frame hr.hU hr.corr hr.fu hr.fi τ h).2; omega
+
+variable [NeZero n]
+
+/-- The call context at time `τ` (target from `choosePair`). -/
+def ctxAt (F : Fuel) (s : OSt n) (τ : ℕ) : Ctx n :=
+  ⟨(traj F s τ).E, (traj F s τ).h, ((choosePair (traj F s τ).E (traj F s τ).h).map Prod.snd).getD 0⟩
+
+/-- Time `τ` is an alive call. -/
+def CallAt (F : Fuel) (s : OSt n) (τ : ℕ) : Prop :=
+  Alive F s τ ∧ ∃ x, choosePair (ctxAt F s τ).E (ctxAt F s τ).h = some (x, (ctxAt F s τ).y) ∧
+    (ctxAt F s τ).h x ≠ (ctxAt F s τ).h (ctxAt F s τ).y ∧ ∃ j, (ctxAt F s τ).inS j ∧ 0 < (ctxAt F s τ).p 0 j
+
+open Classical in
+/-- **The resets of the run** (alive calls before `B`, `φ <` number of resets). -/
+noncomputable def Rs (F : Fuel) (s : OSt n) (B : ℕ) : Finset (ℕ × ℕ) :=
+  ((range B) ×ˢ (range F.phases)).filter (fun R => CallAt F s R.1 ∧ R.2 < (ctxAt F s R.1).nres F)
+
+/-- The step count is at most `#resets + 1` at a call and `0` otherwise. -/
+lemma stepCnt_le (hr : RunOK U h₀ P F s) {τ : ℕ} (ha : Alive F s τ) :
+    stepCnt F (traj F s τ).E (traj F s τ).h ≤
+      (open Classical in if CallAt F s τ then (ctxAt F s τ).nres F + 1 else 0) := by
+  unfold stepCnt
+  rcases hc : choosePair (traj F s τ).E (traj F s τ).h with _ | ⟨x, y⟩
+  · simp
+  simp only
+  by_cases h1 : (traj F s τ).h x = (traj F s τ).h y
+  · rw [if_pos h1]; exact Nat.zero_le _
+  rw [if_neg h1]
+  by_cases h2 : ∀ j, (⟨(traj F s τ).E, (traj F s τ).h, y⟩ : Ctx n).inS j → symA (traj F s τ).E y j ≤ 0
+  · rw [if_pos h2]; exact Nat.zero_le _
+  rw [if_neg h2]
+  have hcx : (ctxAt F s τ) = ⟨(traj F s τ).E, (traj F s τ).h, y⟩ := by
+    simp only [ctxAt, hc]; rfl
+  have hcall : ∃ j, (ctxAt F s τ).inS j ∧ 0 < (ctxAt F s τ).p 0 j := by
+    push Not at h2
+    obtain ⟨j, hj, hp⟩ := h2
+    refine ⟨j, by rw [hcx]; exact hj, ?_⟩
+    rw [hcx]; simpa [Ctx.p, Ctx.G] using hp
+  have hc' : choosePair (ctxAt F s τ).E (ctxAt F s τ).h = some (x, (ctxAt F s τ).y) := by
+    rw [hcx]; exact hc
+  have hC : CallAt F s τ := ⟨ha, x, hc', by rw [hcx]; exact h1, hcall⟩
+  rw [if_pos hC, ← hcx]
+  exact (call_spec hr.hU hr.hV (hr.finv τ) hc' hr.corr hr.fu hcall).2.1
+
+open Classical in
+lemma card_Rs (F : Fuel) (s : OSt n) (B : ℕ) :
+    (Rs F s B).card = ∑ τ ∈ range B, if CallAt F s τ then (ctxAt F s τ).nres F else 0 := by
+  unfold Rs
+  rw [card_filter, sum_product]
+  refine sum_congr rfl fun τ _ => ?_
+  by_cases hC : CallAt F s τ
+  · simp only [hC, true_and, if_true]
+    rw [← card_filter, show (range F.phases).filter (fun φ => φ < (ctxAt F s τ).nres F) =
+      range ((ctxAt F s τ).nres F) from ?_, card_range]
+    ext φ; simp only [mem_filter, mem_range]
+    have := (ctxAt F s τ).nres_le F; omega
+  · simp [hC]
+
+/-- **Phase evaluations ≤ alive times + resets.** -/
+theorem loopCnt_le_Rs (hr : RunOK U h₀ P F s) (fuel : ℕ) :
+    loopCnt F fuel s.E s.h ≤ (Phi s.E s.h + 1) + (Rs F s (Phi s.E s.h + 1)).card := by
+  classical
+  set B := Phi s.E s.h + 1
+  rw [loopCnt_eq_sum, card_Rs]
+  set g : ℕ → ℕ := fun τ => if CallAt F s τ then (ctxAt F s τ).nres F + 1 else 0 with hg
+  have h1 : ∀ τ, (if Alive F s τ then stepCnt F (traj F s τ).E (traj F s τ).h else 0) ≤ g τ := fun τ => by
+    split_ifs with ha
+    · exact stepCnt_le hr ha
+    · exact Nat.zero_le _
+  have h2 : ∀ τ, B ≤ τ → g τ = 0 := fun τ hτ => by
+    simp only [hg]; rw [if_neg]; intro hC; have := hr.alive_le hC.1; omega
+  calc ∑ τ ∈ range fuel, (if Alive F s τ then stepCnt F (traj F s τ).E (traj F s τ).h else 0)
+      ≤ ∑ τ ∈ range fuel, g τ := sum_le_sum fun τ _ => h1 τ
+    _ ≤ ∑ τ ∈ range B, g τ := by
+        rw [← sum_filter_add_sum_filter_not (range fuel) (· < B)]
+        have e : ∑ τ ∈ (range fuel).filter (fun τ => ¬ τ < B), g τ = 0 :=
+          sum_eq_zero fun τ hτ => h2 τ (by simp at hτ; omega)
+        rw [e, add_zero]
+        exact sum_le_sum_of_subset (fun τ hτ => by simp at hτ ⊢; omega)
+    _ = ∑ τ ∈ range B, (1 * (if CallAt F s τ then 1 else 0) +
+          (if CallAt F s τ then (ctxAt F s τ).nres F else 0)) := by
+        refine sum_congr rfl fun τ _ => ?_
+        simp only [hg]; split_ifs <;> omega
+    _ ≤ B + ∑ τ ∈ range B, (if CallAt F s τ then (ctxAt F s τ).nres F else 0) := by
+        rw [sum_add_distrib]
+        have : ∑ τ ∈ range B, 1 * (if CallAt F s τ then 1 else 0) ≤ ∑ τ ∈ range B, 1 :=
+          sum_le_sum fun τ _ => by split_ifs <;> omega
+        simp only [sum_const, card_range, smul_eq_mul, mul_one] at this
+        omega
+
+end RunSec
+
 end QuiverMutation.SimpleDesc.Phase
