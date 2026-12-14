@@ -8,7 +8,7 @@ import QuiverMutation.Spectral
 
 * `FState`: slot order (`order a` = label in slot `a`), heights `h`, error bounds `e`, contacts `G`
   (labels are permanent, only slots move);
-* `shorterD` (`shorter`), `crossD` (`cross`, with the division at `c = 2, b < 2a` and the bit-loss flag),
+* `shorterD` (`shorter`), `crossCore`/`crossD` (`cross`, with the division at `c = 2, b < 2a` and the bit-loss flag),
   `sweepD` (`sweep`), `nextPairD` (`next_pair`), `reduceLoop` (`reduce`, with explicit fuel and the
   repeated-completed-pair guard cleared on bit loss), `initD` (`__init__`), `outV` (the returned matrix);
 * `reduceD U w err : Outcome n` — `ok V`, `more` (`_MorePrecision`) or `obstruct` (`_Obstruction`).
@@ -98,22 +98,28 @@ def crossG (G : Fin n → Fin n → ℤ) (x y : Fin n) (p q r s contact : ℤ) :
     else if v = y then r * G x u + s * G y u
     else G u v
 
+/-- The update of `cross` for the shorter label `x` and the taller label `y`. -/
+def crossCore (st : FState n) (x y : Fin n) : Except Exc (Bool × FState n) :=
+  match crossCoeffs (st.h x) (st.h y) (st.G x y) with
+  | (p, q, r, s, contact) =>
+    let a := st.h x
+    let b := st.h y
+    let ex := |p| * st.e x + |q| * st.e y
+    let ey := |r| * st.e x + |s| * st.e y
+    let hx := p * a + q * b
+    let hy := r * a + s * b
+    if hx ≤ ex ∨ hy ≤ ey then .error .more
+    else .ok (decide (bitLen hx < bitLen a ∨ bitLen hy < bitLen b),
+      { order := st.order,
+        h := Function.update (Function.update st.h x hx) y hy,
+        e := Function.update (Function.update st.e x ex) y ey,
+        G := crossG st.G x y p q r s contact })
+
 /-- `cross(i, j)`: returns the bit-loss flag and the new state. -/
-def crossD (st : FState n) (i j : Fin n) : Except Exc (Bool × FState n) := do
-  let (x, y) ← shorterD st i j
-  let a := st.h x
-  let b := st.h y
-  let (p, q, r, s, contact) := crossCoeffs a b (st.G x y)
-  let ex := |p| * st.e x + |q| * st.e y
-  let ey := |r| * st.e x + |s| * st.e y
-  let hx := p * a + q * b
-  let hy := r * a + s * b
-  if hx ≤ ex ∨ hy ≤ ey then throw .more
-  return (decide (bitLen hx < bitLen a ∨ bitLen hy < bitLen b),
-    { order := st.order,
-      h := Function.update (Function.update st.h x hx) y hy,
-      e := Function.update (Function.update st.e x ex) y ey,
-      G := crossG st.G x y p q r s contact })
+def crossD (st : FState n) (i j : Fin n) : Except Exc (Bool × FState n) :=
+  match shorterD st i j with
+  | .error ex => .error ex
+  | .ok (x, y) => crossCore st x y
 
 /-- The neighbouring slot in direction `right`. -/
 def nbSlot (pos : Fin n) (right : Bool) : Option (Fin n) :=
@@ -217,8 +223,7 @@ def SoundStmt : Prop :=
       ∃ L : Mat n, Lᵀ * V * L = U ∧ ∀ k, IsRealRoot (V + Vᵀ) (L *ᵥ simple k)
 
 /-- **The chamber setting** (`DESCENT-PROOF.md` §5.1): the input basis is a frame of real roots of a
-connected acyclic `Q0`, and the real covector `φ` is positive on the simple roots `L0⁻¹ e_v` and
-vanishes on the radical of `U + Uᵀ`. -/
+connected acyclic `Q0`, and the real covector `φ` is positive on the simple roots `L0⁻¹ e_v`. -/
 structure Chamber (U : Mat n) (φ : Fin n → ℝ) where
   Q0 : Mat n
   skew : IsSkew Q0
@@ -228,12 +233,13 @@ structure Chamber (U : Mat n) (φ : Fin n → ℝ) where
   gram : L0ᵀ * companion Q0 * L0 = U
   roots : ∀ k, IsRealRoot (cartan Q0) (L0 *ᵥ simple k)
   pos : ∀ v, 0 < ev φ (L0⁻¹ *ᵥ simple v)
-  rad : ∀ x : Vec n, (U + Uᵀ) *ᵥ x = 0 → ev φ x = 0
 
-/-- **Completeness** in the chamber setting, at any error `err`. -/
+/-- **Completeness** in the chamber setting, at any error `err`. For `err ≠ 0` the heights `φ` must vanish on
+the radical of `U + Uᵀ` (the equal-rows `Obstruction` of `shorter`; `DESCENT-PROOF.md` §6 (G2)). -/
 def CompleteStmt : Prop :=
   ∀ {n : ℕ} (U : Mat n) (φ : Fin n → ℝ) (w : Fin n → ℤ) (err : ℕ), Chamber U φ →
     (∀ k, |(w k : ℝ) - φ k| ≤ err) →
+    (err ≠ 0 → ∀ x : Vec n, (U + Uᵀ) *ᵥ x = 0 → ev φ x = 0) →
     reduceD U w err ≠ .obstruct ∧ (err = 0 → reduceD U w err ≠ .more) ∧
       ∀ V, reduceD U w err = .ok V → IsConnected (Vᵀ - V)
 
