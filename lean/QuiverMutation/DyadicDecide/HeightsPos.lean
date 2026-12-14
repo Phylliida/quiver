@@ -101,13 +101,14 @@ lemma firstNZ_spec (P : Fin n → List ℤ) (h : ∃ a, LP.eval sd.ρ (P a) ≠ 
 include hskew hup hgram hU in
 /-- **`pairsOf` succeeds** when the rows `λ₊`, `λ₋` are nonzero at `ρ`. -/
 lemma pairsOf_some (hrp : ∃ a, LP.eval sd.ρ (lpRow e a) ≠ 0) (hrm : ∃ a, LP.eval sd.ρ (lmRow e a) ≠ 0) :
-    ∃ pr i j, pairsOf e = some pr ∧ LP.eval sd.ρ (lpRow e i) ≠ 0 ∧ LP.eval sd.ρ (lmRow e j) ≠ 0 ∧
+    ∃ pr i j, pairsOf e = some pr ∧ firstNZ e.U (lpRow e) = some i ∧ firstNZ e.U (lmRow e) = some j ∧
+      LP.eval sd.ρ (lpRow e i) ≠ 0 ∧ LP.eval sd.ρ (lmRow e j) ≠ 0 ∧
       ∀ k, LP.eval sd.ρ (pr k).1 = LP.eval sd.ρ (lpRow e k) * |LP.eval sd.ρ (lmRow e j)| ∧
         LP.eval sd.ρ (pr k).2 = LP.eval sd.ρ (lmRow e k) * |LP.eval sd.ρ (lpRow e i)| := by
   obtain ⟨i, hi, hi0⟩ := firstNZ_spec hskew hup sd hgram hU _ hrp
   obtain ⟨j, hj, hj0⟩ := firstNZ_spec hskew hup sd hgram hU _ hrm
   refine ⟨fun k => (LP.mul (lpRow e k) (absP e.U (lmRow e j)), LP.mul (lmRow e k) (absP e.U (lpRow e i))),
-    i, j, ?_, hi0, hj0, fun k => ⟨?_, ?_⟩⟩
+    i, j, ?_, hi, hj, hi0, hj0, fun k => ⟨?_, ?_⟩⟩
   · simp only [pairsOf, hi, hj]
   · simp only; rw [lp_eval_mul, absP_eval hskew hup sd hgram hU]
   · simp only; rw [lp_eval_mul, absP_eval hskew hup sd hgram hU]
@@ -294,7 +295,7 @@ theorem heightsD_spec (hrp : ∃ a, LP.eval sd.ρ (lpRow e a) ≠ 0) (hrm : ∃ 
       heightsD e bits = some w ∧ 0 < size ∧ (∀ k, |xRow pr sd.ρ k| ≤ size) ∧
       (∃ j, size ≤ |xRow pr sd.ρ j| + size / (4 * 2 ^ bits)) ∧
       ∀ k, |(w k : ℝ) - 2 ^ bits * xRow pr sd.ρ k / size| ≤ 3 / 4 := by
-  obtain ⟨pr, i, j, hpr, hi0, hj0, hev⟩ := pairsOf_some hskew hup sd hgram hU hrp hrm
+  obtain ⟨pr, i, j, hpr, -, -, hi0, hj0, hev⟩ := pairsOf_some hskew hup sd hgram hU hrp hrm
   have hx0 := xRow_ne hskew hup sd hgram hU hi0 hj0 hev
   have hok : ∀ W, wNeed e pr bits ≤ W → (hTry e pr bits W).isSome :=
     fun W hW => hTry_isSome hskew hup sd hgram hU pr i hx0 bits W hW

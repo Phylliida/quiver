@@ -62,7 +62,17 @@ feasible Y; windingorder_sound_of (sortBy (Y mod N)) => InLambda.
   PerronLimit.ellP_yp_ne_zero, E2E/A_TwoDecide decideConnN2_iff pattern (exists_acyclic_seed, compSys_of,
   isWild_of_not_psd, mutationAcyclic_of_le_two), DecideTop Comp.closure/subM.
 
-## HANDOFF (updated 2026-12-14 late; READ THIS FIRST)
+## HANDOFF (FINAL STATE 2026-12-14)
+HeightsOK PROVED: HeightsOK.lean `heightsOK : HeightsOK` (standard axioms). MainStaged.lean
+`decideDyadic_iff_of_windingOK (hW : WindingOK) : IsSkew B → (decideDyadic B = true ↔ MutationAcyclic B)`.
+Unconditional: Sound.lean `decideDyadic_sound`. CheckAxioms.lean prints [propext, Classical.choice, Quot.sound] for all.
+ONLY REMAINING: `WindingOK` (DYAD3, files DyadicDecide/Winding*.lean). When DYAD3 provides `windingOK : WindingOK`, create
+DyadicDecide/Main.lean: `theorem decideDyadic_iff {n} {B : Mat n} (hB : IsSkew B) : decideDyadic B = true ↔
+MutationAcyclic B := decideDyadic_iff_of_windingOK windingOK hB` and add it to CheckAxioms.lean.
+Files (all mine, build OK): Basic Yes Exact LinExt Winding(defs) Select Heights Decide Sound RootCert PosOrder
+SelectComplete Complete Staged HeightsArith HeightsSpec HeightsWidth HeightsBound HeightsPos Bridge Rad Eigen Scope
+Beacon RootPerm Chamber Guarantee HeightsOK MainStaged CheckAxioms.
+## (older handoff notes)
 All DyadicDecide files build, no sorry. Build target: `lake build QuiverMutation.DyadicDecide.Staged` (+ CheckAxioms).
 Proven: decideDyadic_sound (UNCONDITIONAL, Sound.lean); decideDyadic_iff_of' (hW : WindingOK) (hH : HeightsOK)
 (Staged.lean). WindingOK = DYAD3's job. MY REMAINING JOB: prove `HeightsOK` (def in Complete.lean), then write
@@ -75,6 +85,10 @@ Bridge.lean: find?_finRange_lt, firstNZ_lt, lamP/lamM defs, det_rho, det_rho_inv
 lamM_eig (λ-' ᵥ* Φ = ρ⁻¹ λ-').
 DONE since: Rad.lean (fixed_of_rad, eigrow_rad = S6), Eigen.lean (eigen_data = S1: EigenOK U ρ ρ⁻¹ vp0 vm0, echelon,
 lamP = a•vp0, lamM = b•vm0, a b ≠ 0).
+DONE S2: Scope.lean (signTest_of_lamTest, capSetup_of_selected: EigenOK data, a b ≠ 0, lamP = a•vp0, lamM = b•vm0,
+Nonempty CapSetup B σ (beaconOfR U (sageS n) vp0 vm0)). pairsOf_some now also returns firstNZ = some i / some j.
+DONE S3: Beacon.lean (toReal_inv_of, bqR_eq_signForm, first_eq_mult, xRow_eq_beacon:
+xRow pr ρ = (sageS n * a * |b|) • beaconOfR e.U (sageS n) vp0 vm0).
 STEPS LEFT for HeightsOK:
  S1 EigenOK data: beaconOK_exists (UserImpl/No.lean:430) with B' = relabel σ B, hcp from charpoly_eq_of_conj, s=1 →
     lp lm vp0 vm0 EigenOK + echelon; eigenOK_lambda → lp=ρ, lm=ρ⁻¹. λ+ = a•vp0, λ-' = b•vm0 via
@@ -85,10 +99,40 @@ STEPS LEFT for HeightsOK:
     S := capSetup_exists hin hψ.
  S3 x = κ • ψS, κ = sgn(a)|a||b|·sageS n (sageVm sign = sgn(a)sgn(b): from 0 < eps·q(ρ) (exactOrder_complete) and
     signForm U w = bqR U⁻¹ w w; cross terms).
+ S4 TOOLS FOUND: chamber extraction exactly as UserImpl/Cap/CapMain.lean visited_entries_le (lines 35-51):
+    `obtain ⟨k, w, hk, hcut, hw, hwpos, hPos, -⟩ := axis_chamber S.hskew0 S.hup0 S.hconn0 S.hwild0 S.sd S.hu S.hugen`,
+    hgle := S.gvec_le hβ hk hcut hw, hgpos := S.gvec_pos hwpos, hG1 (via S.gvec_ne_zero), hR := S.ratio_le.
+    Gram: GenSection.SecFrame.sliceChamber (hw) gives IsSliceChamber B0 w τ (τ = Tuple.sort (secKey k)):
+    P := colMat (fun a => w *ᵥ simple (τ a)), Pᵀ A P unitri+obtuse, quiverOfGram = relabel τ (secQ B0 k) =: Q0.
+    Chamber: G := sgn·ε0·L⁻¹·P (input coords), L0 := G⁻¹; Gᵀ U G = Pᵀ A P = companion Q0. Roots: Weyl.lean IsW.isRealRoot,
+    Reflections.lean IsRealRoot.neg, SkewUG.AccS.isW_inv; need own lemma IsRealRoot S v → IsRealRoot (S.submatrix σ σ) (v∘σ);
+    AdjDescent/Slice.lean cartan_relabel_secQ; ConnMut isConnected_relabel.
+ RootPerm.lean DONE: isRealRoot_submatrix (IsRealRoot S v → IsRealRoot (S.submatrix σ σ) (v ∘ σ)).
+ S4 DONE: Chamber.lean chamber_of_capSetup (S) (hk) (hw) (hs : s=±1) (hφ : ∀ v, 0 < ev φ (s • S.gvec w v)) :
+    Nonempty (Chamber (companionAt B σ) φ).
+ S4 PLAN (was): theorem chamber_of_capSetup (S : CapSetup B σ ψ) (hk : IsSection S.B0 k)
+    (hw : SecFrame S.B0 k w) (s = ±1) (hφ : ∀ v, 0 < ev φ (s • S.gvec w v)) : Nonempty (Chamber (companionAt B σ) φ).
+    τ := Tuple.sort (secKey k); Pw := colMat (fun a => w *ᵥ simple (τ a)); Q0 := quiverOfGram (Pwᵀ * companion S.B0 * Pw)
+    (= relabel τ (secQ B0 k) by SecFrame.sliceChamber; skew/upper/companion via quiverOfGram lemmas);
+    G := colMat (fun a => s • S.gvec w (τ a)) = (s*ε0)•(S.L⁻¹ * Pw); L0 := G⁻¹; Gᵀ U G = Pwᵀ A Pw (S.hgram, S.hdetL);
+    roots: G⁻¹ e_k = s ε0 ((w⁻¹ L e_k) ∘ τ) [w⁻¹ from SkewUG.AccS.isW_inv, IsW.isRealRoot, cartan_relabel_secQ,
+    isRealRoot_submatrix, IsRealRoot.neg]; pos: L0⁻¹ e_v = G e_v.
  S4 Chamber e.U φ for φ = c·x (c>0): from S (CapSetup): axis_chamber → section k, frame w, SecFrame; g_v = S.gvec w v
     (gvec_pos: ψS(g_v)>0); use sgn(κ)·g_v; Gram = secE B0 k (SecFrame.2.2 + S.hgram); relabel by
     Tuple.sort (secKey k) (SecSlope.secQ_upper); roots via IsW (SecFrame.1) & cartan(secQ)=cartan B0
     (AdjDescent/Slice.lean cartan_relabel_secQ?); conn: secQ graph = B0 graph.
+ S5 DONE: Guarantee.lean `guarantee S hin hk hcut hw hwpos hκ hx hbits hsize hj hround v : 0 < ev (wv:ℝ) (s • S.gvec w v)`
+   (s = if 0<κ then 1 else -1; needs hbits : 2n·capE n (maxAbs B) < 2^bits). capSetup_of_selected now ALSO returns
+   InScope (maxAbs B) B σ (before the Nonempty CapSetup).
+ TODO small lemma: 2 * n * capE n (maxAbs B) < 2 ^ limitD B (Nat.lt_size_self twice; capE = (n(1+β))^capExp n).
+ FINAL ASSEMBLY PLAN (file DyadicDecide/HeightsOK.lean, theorem heightsOK : HeightsOK):
+  intro ...; e-facts from exactOrder_complete (hL.1) + hex (Option.some.inj); hgram, hU, hUi (companionInv_mul);
+  hrp/hrm in lamP/lamM form via lp_eval/lm_eval/lp_eval_scale; heightsD_spec → w pr size ...; selectD_sound hsel → lamTest;
+  capSetup_of_selected → vp0 vm0 a b ... ⟨S⟩; pairsOf_some → i j hi hj hev (pr equal via Option.some.inj);
+  xRow_eq_beacon → x = κ•ψS, κ = sageS n*a*|b| ≠ 0; axis_chamber S... → k w hk hcut hw hwpos; s := if 0<κ then 1 else -1;
+  bits<limit: φ := (2^bits/size)•xRow, chamber_of_capSetup with hφ from S.gvec_pos; |w-φ| ≤ 3/4 ≤ 1; rad via
+  eigrow_rad on lamP (μ=ρ) and lamM (μ=ρ⁻¹) since xRow = t|b'|·lamP + |a'|·lamM (hev).
+  bits=limit: φ := (w:ℝ), need guarantee S5 for ev w (s•g_v) > 0.
  S5 guarantee bits=limit: w(g) ≥ (S−1/4)x(g)/‖x‖ − (3/4)‖g‖₁, ratio_le (|ψ_j| ≤ capRbar ψ(g), G = capG via gvec_le),
     capEL_le (n≥2, β≥1), 2^limit > 2n·capE (Nat.lt_size_self on 2n and n(1+β)).
  S6 rad: λ± kill ker(U+Uᵀ) (r ∈ ker ⇒ Φ r = r; λΦ = μλ, μ≠1).
