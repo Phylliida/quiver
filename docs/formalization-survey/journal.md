@@ -489,3 +489,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 16:12 BOONEDEG part (A) core verified: wp_iff_decideK (WP ↔ decideK with goal-component oracle), britton_multi, tower_one_iff, markPass_iff, kRun_iff, trivial_iff_model; 16 std axiom lines, 3.9k l, no sorry. Remaining: tt-oracle lemma, Primrec of decideK data, Main, Σ⁰₃. Snapshot.
 - 2026-12-13 16:19 BOONEDEG FINAL (context): 20 std headline lines, 4.1k l, no sorry, files non-empty. Commit. PAUSE for harness restart (user): sent pause to LPB. After restart: resume LPB; launch BOONEDEG2 (PrimA, Main, IndexSet) in the free slot.
 - 2026-12-13 16:21 LPB paused cleanly (journal only, no Lean; hand check OK, endpoint lemma via d ≤ 6; next LPB-PROOF.md + lpb_check.py). Commit journal. All agents stopped -> safe to restart.
+- 2026-12-13 16:40 User: restarted. Resume LPB; launch BOONEDEG2.
+- 2026-12-13 16:41 LPB resumed (a054f68c165a5050f); BOONEDEG2 launched (ad9cb821dd926b683). Running: LPB, BOONEDEG2. Queue: LEVICT.
