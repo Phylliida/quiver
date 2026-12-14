@@ -16,13 +16,13 @@ variable {d : ℕ} (cr : List (CRule d))
 theorem primrec_memA : Primrec fun p : (ℕ × Bool) × BElt d => decide (memA cr p.1.1 p.1.2 p.2) := by
   refine (Primrec.and.comp
     (Primrec.nat_lt.comp (Primrec.fst.comp Primrec.fst) (Primrec.const cr.length)).decide
-    (primrec_crlB cr (G := fun c b x => decide (memB (remb c b) x)) fun c b => primrec_memB _)).of_eq
+    (primrec_crlB cr (G := fun c b x => decide (memB (remb c b) x)) fun _ _ => primrec_memB _)).of_eq
       fun p => ?_
   rw [Bool.eq_iff_iff]
   simp [memA, embA_eq]
 
 theorem primrec_pinchB : Primrec fun p : (ℕ × Bool) × BElt d => pinchB cr p.1.1 p.1.2 p.2 :=
-  (primrec_crlB cr (G := fun c b x => phiB (remb c b) (remb c (!b)) x) fun c b => primrec_phiB _ _).of_eq
+  (primrec_crlB cr (G := fun c b x => phiB (remb c b) (remb c (!b)) x) fun _ _ => primrec_phiB _ _).of_eq
     fun _ => rfl
 
 theorem primrec_pushB : Primrec₂ (pushB : Stk d → BElt d → Stk d) := by

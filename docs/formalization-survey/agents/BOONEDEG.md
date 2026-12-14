@@ -121,17 +121,14 @@ qsW, lookupO, HW, decideK_eq_HW, wp_iff_HW, **wp_le_comp_of_primrec** (needs Pri
 ## BOONEDEG2 (successor, started 2026-12-13)
 ### Goal
 HANDOFF items 3 (PrimA: Primrec (qsW cr), Primrec₂ (HW cr)), 4 (Main: boone_uniform_degree), 5 (IndexSet: Σ⁰₃ + ICE).
-### Current state
-Survey done. Plan for item 3 (generic in d and cr, so the 9-dim list is never touched):
-- PrimBase.lean: primrec_pi/vapp, Vec add/neg/sub, primrec_divc (any c, Int.ediv_neg), CEmb pre/preL/lin/point,
-  shiftL/mulB, inP/sufOf/preOf/phiB/memB (reduce via Ren RecursiveWords.reduce_primrec), list_all via foldr,
-  primrec_evConst (f i = f N for i ≥ N ⟹ Primrec₂ f, induction on N + nat_casesOn), primrec_crlB
-  (G (crl cr i) b x from ∀ c b, Primrec (G c b)), remb c b := if b then c.src else c.dst (embA = remb ∘ crl).
-- PrimTower.lean: pushB/pushL (list_casesOn+ite), stepT (sumCasesOn), reduceT (foldl), markPass as foldl
-  (mpStep/mpFin, markPass_foldl), labelsOf, towerTriv.
-- PrimA.lean: parseL (dom_finite), splitK as foldr, segsOf/signsOf/segAt/blockSyl (range'_eq_map_range), qsW,
-  lookupO, blockMem with context, kStep (ctx memF), kRunAux as foldl over (i, μ), decideK, HW,
-  `wp_le_comp` unconditional.
+### Current state (2026-12-13, BOONEDEG2 done)
+ALL GOALS DONE (HANDOFF items 3, 4, 5). New files: PrimBase (177), PrimTower (166), PrimA (173), Main (139),
+IndexSet (378). `lake build QuiverMutation.BooneDeg.CheckAxioms` OK, 29 headlines, std axioms only.
+Headlines: wp_le_comp (unconditional), boone_uniform_degree, boone_uniform (+ uniform many-one),
+boone_every_ce_degree, computablePred_congr, rec_sigma3Complete, wp_sigma3Complete, ice_sigma3Complete
+(+ IsSkew of BP), isTrivial_relsOf_iff (free factor), decWP_sigma3Complete.
+Possible polish (not required): linter warnings in new files; DecWP could also be stated for
+`{P | ComputablePred (WPN P)}` without validity.
 ### Log
 - 2026-12-13: BOONEDEG2 started.
 - 2026-12-13: PrimBase.lean (177 l) and PrimTower.lean (166 l) build: Vec/CEmb/BElt ops, primrec_crlB, pushB/pushL/
@@ -143,3 +140,14 @@ Survey done. Plan for item 3 (generic in d and cr, so the 9-dim list is never to
   qW e := queryWord _ (goal e), rels_eq, fW, W_iff_fW, wp_le_W, W_le_wp (IceComp.turing_of_or, one query),
   **boone_uniform_degree**, **boone_uniform** (+ many-one), re_eq_W, **boone_every_ce_degree**. CheckAxioms: std.
   HANDOFF item 4 DONE. Next: IndexSet.lean (item 5).
+- IndexSet design: (i) chiP_partrec_iff / computablePred_of_turing (TuringReducible = RecursiveIn {g};
+  Nat.RecursiveIn.partrec_of_oracle); (ii) sigma3_computablePred (generic Sig1P Q ⟹ Σ⁰₃ of ComputablePred (Q x),
+  pattern of CEFam.sigma3_comp_resT); (iii) REC: W e Sig1 via sig1_dom ∘ ofNat; hard: Aset R e uniformly c.e.,
+  h e := encode (curry c0 e) (Code.eval_curry); (iv) WP family + ICE by pointwise ↔ (boone + IceComp.theoremA);
+  (v) DecWP P := ValidP P ∧ ComputablePred (IsTrivial (relsOf P)), relsOf via boundW (filterMap), free-factor
+  lemma (FreeGroup.map Fin.val, retraction retr), certificates from Ren RecursiveWordProblem.normalClosure_certificate
+  with RecursivePresentation ⟨{r | r ∈ L}, _⟩; lower bound e ↦ codeP (R0 ++ [qW e]).
+- 2026-12-13: IndexSet.lean builds: computablePred_iff_chi/of_turing/congr, sigma3_computablePred, sig1_W,
+  rec_hard/rec_sigma3Complete, wp_sigma3Complete, ice_sigma3Complete, PCode/ValidP/forgetW/boundW/relsOf/DecWP/
+  codeP, retr/isTrivial_relsOf_iff, certificates (presOf, certOK, trivN_iff via Ren normalClosure_certificate),
+  sig1_WPN, sigma3_decWP, decWP_sigma3Complete. CheckAxioms: 29 headlines std. HANDOFF item 5 DONE.

@@ -131,7 +131,7 @@ theorem primrec_kStep {memF : α → ℕ → ℕ → Bool}
 theorem kRunAux_eq_foldl (memF : ℕ → ℕ → Bool) : ∀ (εs : List Bool) (i : ℕ) (μ : KStk),
     kRunAux memF i εs μ = (εs.foldl (fun s ε => (s.1 + 1, kStep memF s.2 s.1 ε)) (i, μ)).2
   | [], _, _ => rfl
-  | ε :: rest, i, μ => kRunAux_eq_foldl memF rest (i + 1) _
+  | _ :: rest, i, _ => kRunAux_eq_foldl memF rest (i + 1) _
 
 theorem primrec_kRun {memF : α → ℕ → ℕ → Bool}
     (hm : Primrec fun p : α × (ℕ × ℕ) => memF p.1 p.2.1 p.2.2) {εs : α → List Bool} (hε : Primrec εs) :

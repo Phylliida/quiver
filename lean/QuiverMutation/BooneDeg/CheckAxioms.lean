@@ -4,6 +4,7 @@ import QuiverMutation.BooneDeg.TowerBritton
 import QuiverMutation.BooneDeg.BaseNF
 import QuiverMutation.BooneDeg.TT
 import QuiverMutation.BooneDeg.Main
+import QuiverMutation.BooneDeg.IndexSet
 
 /-! Axiom check for the BOONEDEG headlines (only `propext`, `Classical.choice`, `Quot.sound` allowed). -/
 
@@ -35,3 +36,11 @@ import QuiverMutation.BooneDeg.Main
 #print axioms BooneDeg.boone_uniform_degree
 #print axioms BooneDeg.boone_uniform
 #print axioms BooneDeg.boone_every_ce_degree
+
+-- Corollary S3: Σ⁰₃-completeness
+#print axioms BooneDeg.computablePred_congr
+#print axioms BooneDeg.rec_sigma3Complete
+#print axioms BooneDeg.wp_sigma3Complete
+#print axioms BooneDeg.ice_sigma3Complete
+#print axioms BooneDeg.isTrivial_relsOf_iff
+#print axioms BooneDeg.decWP_sigma3Complete
