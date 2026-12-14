@@ -513,3 +513,13 @@ Part E the `2×2` identities (`r_g = −g adj(·) g`, `A ≡ 2 mod 16`, invertib
 query/answer protocol into `TuringReducible`, plus `Computable` proofs of the algorithms, ~2000) ·
 `Main` (~300). Total ≈ 12k lines. The lower bound (`WP ≤_T IceReach`) needs everything except
 growth/(I4), the search bound, `Amalgam`'s algorithm, the lattice and most of `Oracle` (≈ 7k).
+
+**Formalization status (ICEC4, 2026-12-13).** Theorem A is formalized, unconditional: `IceComp.theoremA`
+(`lean/QuiverMutation/IceComp/Upper.lean`; axioms propext, Classical.choice, Quot.sound). Deviations from §§7–9
+in the formal route (all proved): decoding uses a bounded search over pairs of words `(a, b)` with
+`|a|, |b| ≤ ‖Z‖₁` (ping-pong length bound + `φ(a)d`, `φ(b)d` read off the rank-one `Z`) instead of an explicit
+rank-1 factorization; `Z` is recovered from `ev Z` by an explicit integral left inverse on coordinates `0..3`;
+the parity test searches a block word `β₀` reaching the data and then consults the fixed finite table of
+orientations reachable with the base data; `WP(J) ≤ WP(G)` is a stack algorithm whose correctness uses an action
+of `J` on normal forms with canonical tails `d^{-v_{dom d}} b` (no choice of transversals); the lattice `Λ` is
+handled by a general lemma (membership in any subgroup of `ℤⁿ` is primitive recursive).
