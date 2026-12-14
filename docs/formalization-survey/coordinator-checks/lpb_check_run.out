@@ -1,0 +1,9 @@
+part A (affine blocks) passed: {'blocks': 12, 'vectors': 275453, 'max_t': 30, 'max_bound': '31.500', 'folds': 4217, 'small_Q': 810, 'max_t_smallQ': 7}
+part B (PHASE runs) passed:
+   affine {'runs': 72, 'phi_max_ratio': '0.021306', 'resets_max_ratio': '0.000000', 'phi_max': 60, 'resets': 0, 'phi': 366, 'calls': 366, 'writes': 384, 'groups': 0, 'segments': 0, 'flip_fire': 8, 'flip_min_yz': 527}
+   foldflip {'runs': 36, 'phi_max_ratio': '0.004938', 'resets_max_ratio': '0.000000', 'phi_max': 2, 'resets': 0, 'phi': 62, 'calls': 62, 'writes': 72, 'flip_fold': 36, 'flip_min_yz': 4328, 'groups': 0, 'segments': 0}
+   multi {'runs': 60, 'phi_max_ratio': '0.010742', 'resets_max_ratio': '0.003048', 'phi_max': 58, 'resets': 429, 'phi': 1284, 'calls': 855, 'writes': 907, 'vwalks': 429, 'payments': 748, 'vsteps': 2401, 'groups': 125, 'anchor_checks': 429, 'max_overlap': 1, 'exceptional': 427, 'segments': 130, 'flip_fire': 2, 'flip_min_yz': 112444814, 'vsteps_cp': 22, 'payments_cross_call': 9, 'regular': 2, 'max_per_scale': 1}
+   reset {'runs': 72, 'phi_max_ratio': '0.021786', 'resets_max_ratio': '0.002232', 'phi_max': 34, 'resets': 198, 'phi': 520, 'calls': 322, 'writes': 334, 'flip_fire': 1, 'flip_min_yz': 5085023, 'groups': 69, 'segments': 73, 'vwalks': 198, 'payments': 251, 'vsteps': 933, 'anchor_checks': 198, 'max_overlap': 1, 'exceptional': 198, 'vsteps_cp': 11}
+   sharp {'runs': 9, 'phi_max_ratio': '0.013252', 'resets_max_ratio': '0.013164', 'phi_max': 151, 'resets': 234, 'phi': 243, 'calls': 9, 'writes': 9, 'groups': 8, 'segments': 8, 'vwalks': 234, 'anchor_checks': 234, 'max_overlap': 0, 'exceptional': 44, 'vsteps': 25233, 'payments': 12612, 'regular': 190, 'max_per_scale': 1}
+   valid {'runs': 72, 'phi_max_ratio': '0.049382', 'resets_max_ratio': '0.000000', 'phi_max': 39, 'resets': 0, 'phi': 336, 'calls': 336, 'writes': 387, 'groups': 0, 'segments': 0, 'flip_fire': 22, 'flip_min_yz': 7}
+all checks passed

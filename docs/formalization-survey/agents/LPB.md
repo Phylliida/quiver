@@ -52,3 +52,51 @@ Phase 2 (Lean, after go): `SimpleDesc/PhaseLin*.lean`, headlines in `SimpleDesc/
     (bin of target may change inside a call). Reuse: causal_chain_N (CausalHypN fits outer writes),
     geometric/overlap arithmetic, pe_bound/imaginary_direction_wired (Valid wiring: PosSys = WPos B0 1 as in
     Valid.lean pair_pos_std). Propagation must be re-proved in aggregate form (Certificate.SegHyp is per-firing).
+
+# LPB2 (successor, 2026-12-13)
+
+## Current state
+- Read COMMON.md, LPB journal, LINEAR-PHASE-BOUND.md, PHASE-DESCENT.md, PHASE-PROOF.md §§0,1,5,8,9,10.
+- Next: inspect Lean rule (PhaseRule/PhaseOuter: descendPh, callLoop, phase, fuels), then write LPB-PROOF.md
+  section by section (write early), then lpb_check.py, then status message.
+
+## Log
+- Note: PHASE-PROOF §10 claims N_it <= 23n^2Z+n; actually D+n(D+1) = 22nZ+22n^2Z+n <= 44n^2Z+n (n>=1). Use 45n^2Z.
+- Lean rule read (PhaseRule.lean). Phase count definition: #evaluations of `Ctx.phase` = sum over calls of
+  (#resets + 1); nonempty phases <= that. Fallback k = (ht - 2h_i)/(2g) (ediv). TR/TP (PhaseTP.lean) give
+  per-reset facts: big, mono, fired, supp, p2, p3, not PSD. `callLoop_trace` gives reset sequences Ws/As.
+- LPB2 math re-derived (all checks pass):
+  * Endpoint lemma, clean closed form: along a simple path j..i in J, r=t/d, mu=max d on path:
+    r_i <= 3/d_j + 6/mu + (mu/4)(1/d_j+1/d_i-2/mu) [AM-GM sqrt(C1 Phi)<=C1/mu+mu Phi/4, flat edges |dr|<=c_e/mu]
+    => t_i <= 11mu/4 + mu^2/4 + 6 <= 31.5 at mu=6, for ALL d_i (no case split, only d<=6).
+  * Flip, P(Y)>0 case needs h(z)<h(Y)/2: simple firing via discriminant (8H/31 < h(Y)/2), fallback h(Y)/4, fold g<h/4.
+  * Pair division: ell=y: P(x)<=0 by minimality, P(z)=(j+1)P(y)-(j+2)P(x), h(z)<=t<=h(y)/(j+1); ell=x: x'=(j+1)x-jy,
+    P(x')>=P(x) by R4 (P(y)<=P(x)), h(x')<h(x). Pair-division comp_drop: 4h_x'h_y' <= t^2 < h_x h_y.
+  * Constants: nonexc <= 18480*(n-1)*sum(23+logM+D) <= 18480*1085 n^3Z = 20,050,800 n^3Z; exc <= (10n-1)*67n^2Z;
+    calls <= 45n^2Z; total phase evaluations <= 20,051,515 n^3Z < 2^25 n^3Z.
+  * Phase count def: Phi = sum over calls (1 + #resets) = #evaluations of Ctx.phase; nonempty phases <= Phi.
+- Next: write LPB-PROOF.md section by section.
+- LPB-PROOF.md written: §0 statement (+ LPB-L corollary), §1 facts, §2 endpoint lemma, §3 charges, §4 deficit.
+  Next: §5 groups (ref time, anchors, overlap, M), §6 segments+propagation, §7 total, §8 notes, §9 Lean plan, §10 checks.
+- LPB-PROOF.md §§0-8 written (statement, facts, endpoint lemma, charges, deficit, groups, segments, total, remarks).
+  Next: lpb_check.py: own instrumented PhaseRule-faithful run in current coordinates (P(Y)=sum_K v_i p_i, no ghosts),
+  cross-checked vs phase_check.phase_descend; Part A exhaustive Lemma 2.3 + random folds; Part B counts Phi/(n^3Z),
+  flips (Y,z)>=2, V monotone/payment (witness = non-PSD comp of A, exact Perron power iteration on 3I-G),
+  groups/overlap/anchor ratio, segments/regular charges/scale counts. Then §9 Lean plan, §10 checks in doc.
+- lpb_check.py written and passing (trials 1,2,4): Part A exhaustive Lemma 2.3 over 12 affine blocks (275,453 vectors,
+  observed max t = 30 <= 31, closed form max 31.5); Part B families valid/affine/reset/multi/foldflip/sharp, all runs
+  agree with phase_check.phase_descend; flips (fire, fold) satisfy (Y,z)>=2; V monotone; groups/anchors/segments ok.
+  No fallback flips observed (discriminant forces a in {3,4}, L=0). Next: big run in background, write §9 Lean plan, §10.
+- Big check run (12 trials, seed 20261213) passed in 27 s; numbers recorded in LPB-PROOF.md §10. §9 Lean plan written
+  (estimate 4-6k lines). Next: proofread LPB-PROOF.md, then SendMessage main, then stop.
+
+## LPB2 current state (2026-12-13, Phase 1 DONE, waiting for coordinator)
+- Files: docs/adjacent-descent/simple-poly/LPB-PROOF.md (479 lines; §§0-10), lpb_check.py (840 lines;
+  `python3 -I lpb_check.py 12 20261213` passes in 27 s). No Lean touched. Proofread done (fixed §-ref, fired-ref,
+  slot-drop wording, totals).
+- Gaps found vs the note and closed in LPB-PROOF: (1) endpoint lemma now from d<=6 only, closed form t_i<=31.5;
+  (2) flip case P(Y)>0 needs h(z)<h(Y)/2 - proved per flip kind (simple: 8H/31 via discriminant); (3) pair division
+  with ell = shorter slot x handled (P(x')>=P(x) via R4 with a=2); (4) propagation exceptional count 10n-1 not 20n;
+  (5) PHASE-PROOF §10 arithmetic slip N_it <= 23n^2Z+n (true: 22n(n+1)Z+n, Lean outerFuel agrees) - harmless;
+  (6) no defined phase count in Lean: Phi := #evaluations of Ctx.phase = #calls + #resets.
+- Status message sent to main; STOP until Phase 2 decision.
