@@ -503,3 +503,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 17:43 LPB4 launched (opus) = afcc44a03fbcde4b4. Running: LEVICT (paper), LPB4.
 - 2026-12-13 17:50 LEVICT Phase 1 reviewed: read Lemma 2.1 (PD sort uniqueness via one-node affine extension + sorted_unique; c chosen ≤ Ĝ_o·R so sorts of q are sorts of q̂, level ≤ −1) — correct; Lemmas 2.2–2.3 ok. Rerun levict_check.py seed 74841: all pass. Commit. Launch LEVICT2 = Lean step 1 (correctness), independent of LPB4.
 - 2026-12-13 17:50 User: harness restart soon. Did NOT launch LEVICT2. Sent pause to LPB4. After restart: resume LPB4, launch LEVICT2.
+- 2026-12-13 17:52 LPB4 paused cleanly: PhaseLinRun.lean (217 l) builds, no sorry; HANDOFF written. Commit. All agents stopped -> safe to restart.

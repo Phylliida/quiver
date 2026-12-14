@@ -199,3 +199,47 @@ Estimated remaining: 3000–4500 lines.
   T'_j ≤ Σ_K T' and u_{R'} = ht(Y_{R'})·T'_j ≤ ht(Ws(φ+1))·Σ_K(Ws(φ+1)−Ws φ). Remaining in item 3: outer-step
   monotonicity (other-slot writes, close pairs with ℓ = y or x), survival (Lemma 4.2), telescoping over τ.
   Distance ≤ 9 inside a connected witness (Lemma 6.7): see PhaseGen `mem_comp_path`.
+
+# LPB4 (successor of LPB3, Lean; started 2026-12-13)
+
+## Goal
+Headline `descendPh_phases_le` (Valid, unit diag, |h₀| < 2^Z, 1 ≤ Z, FuelOK F n, 96n² < F.corr ⇒
+descendPhCnt F U h₀ fuel ≤ 2^25 n³ Z) + corollary descendPhL (N := 2^25 n³ Z) = descendPh on valid inputs.
+Items (1) run model, (2) per-reset data, (3) outer-time deficit, (4) groups/anchors/overlap, (5) segments +
+aggregate propagation, (6) dyadic count, totals, headline.
+
+## Current state
+- Read COMMON.md, LPB journal (all), LPB-PROOF.md (all). Next: inspect PhaseRule (stepPh/loopPh), PhaseLinCount,
+  PhaseLinTrace/Call statements, PhaseOuter (FInv, stepPh_frame, Phi_step).
+
+## Log
+- Coordinator note (LEVICT): tracking range must end just BEFORE the stopping operation of the failing call f(R)
+  (tallness can fail after it). My design only uses phase boundaries Ws_σ(φ), φ ≤ N_σ, inside call f(R), and
+  end_deficit only for calls σ < f(R) — consistent with the note.
+- Design item 1 (PhaseLinRun.lean): `OSt` (E,h,Mt), `ostep`, `traj F s τ`, `alive τ := ∀ σ<τ, step σ = next`;
+  `loopCnt_eq_sum` (= Σ_{τ<fuel, alive} stepCnt); alive τ ⇒ τ + Phi(traj τ) ≤ Phi₀ (so τ ≤ Phi₀).
+  Per call: deterministic sequences `Ctx.wsq`/`Ctx.asq` (iterate phase), `Ctx.nres` (= callCnt − [ok]);
+  CallTrace for wsq by uniqueness from call_trace_ok/oof. Payment plan (item 3): D_R(τ) = V_R(col Mt_τ ℓ),
+  induction over τ ∈ (τ_R, f(R)] with claim B (in-call, trace_deficit), end_deficit for σ < f(R), claim C (other writes).
+- PhaseLinRun.lean part 1 DONE (builds): OSt/ostep/traj/IsNext/Alive, `loopCnt_eq_sum`, `alive_frame`
+  (FInv + τ + Phi(τ) ≤ Phi(0)), `Ctx.wsq/asq/nres`, `CallTrace.eq_wsq/to_wsq`, `call_spec`.
+- Design decisions: `RunOK U h₀ P F s` bundles hU hV corr fuel FInv(s). traj is defined for all τ and frozen after
+  the end, so FInv/heights hold for all τ; failures only at real writes. Count the FULL run (alive times ≤ Phi₀),
+  fuel-cut prefix ≤ it. `[NeZero n]` at run level (n = 0 trivial: choosePair = none). Per-reset witness data passed
+  as a function `wit` with a hypothesis (choice only in final assembly). Groups indexed by listed call times t.
+
+## HANDOFF (LPB4, paused for harness restart, 2026-12-13)
+- State: PhaseLinRun.lean (~215 lines) BUILDS (`lake build QuiverMutation.SimpleDesc.PhaseLinRun`), no sorry.
+  Contents: `OSt`, `ostep`, `traj`, `IsNext`, `Alive`, `traj_succ'`, `alive_succ/mono/zero`, `loopCnt_eq_sum`
+  (loopCnt F fuel s.E s.h = Σ_{τ<fuel} if Alive then stepCnt(traj τ) else 0), `ostep_frame`, `alive_frame`
+  (Alive τ ⇒ FInv(traj τ) ∧ τ + Phi(traj τ) ≤ Phi s), `Ctx.wsq/asq/nres`, `CallTrace.eq_wsq/to_wsq`, `call_spec`
+  (CallTrace along wsq with N = nres, callCnt ≤ nres+1, ok ⇒ phase(wsq nres) = .stop W ε ∧ LQ).
+  Not yet imported by PhaseLinCheckAxioms (add import when headlines exist).
+- Next steps (in order): (a) in PhaseLinRun: `RunOK` structure (hU hV corr fuel FInv s), FInv/height-mono for ALL τ
+  (traj frozen after end), `ctxAt` (y from choosePair, default 0 under [NeZero n]), `CallAt τ`, reset Finset
+  `Rs := (range B ×ˢ range F.phases).filter (CallAt R.1 ∧ R.2 < nres)`, B = Phi₀+1, and
+  `descendPhCnt ≤ B + #Rs` (stepCnt ≤ [CallAt](1+nres)); B ≤ 22n(n+1)Z+n+1 as in descendPh_terminates.
+  (b) PhaseLinPay.lean: witness data function `wit` + WitOK (K ⊆ As φ, connected comp, card ≤ 10, Witness SG 231,
+  label j argmax of T on K), FailA ℓ a σ := col_a changes at σ ∨ h_ℓ(σ+1) < 2h_a(σ+1); payment via D_R(τ) =
+  V_R(col Mt_τ ℓ) induction over τ ∈ (τ_R, f(R)] (claims B/C in journal Log above), close-pair steps 4–5.
+  (c) groups by ref time (indexed by listed call t), overlap via anchors, causal chain, segments, propagation, count.
