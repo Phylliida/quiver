@@ -302,3 +302,38 @@ DONE: Rel (turing_of_fold), Growth (I4, growth, search_bound, Idx level), JNF + 
 REMAINING (upper bound): R3 Nmem ≤ Kmem (lattice + centrality + search), R2a InW ≤ Nmem (ping-pong length bound,
 Zof left inverse of evP, bounded candidates), R2b BlockReach ≤ InW (search β₀ + finite table S₀),
 R1 IceReach ≤ BlockReach (search_bound at Fin level + primrec of μ_w C, arF), assembly + theoremA.
+- `IceComp/Lattice.lean` BUILDS: cands, primrec_tail, cons0, **addSubgroup_dec** (every AddSubgroup of ℤⁿ has a
+  Primrec membership test; induction on n, first-coordinate ideal dℤ, bounded multiplier search).
+- NOW: Ext.lean (R3): nR, rw', exW/prodE (expressions ∏ g r^± g⁻¹), cvec, psi : ℤ^{nR} →+ Additive(center E),
+  Lam = ker psi, mkE_prodE, expression existence for K-members, N ≤ K, search via wmat equality, nmem_le_kmem.
+- `Ext.lean` + `ExtComp.lean` BUILD: nR, rwJ, Exs (expressions), exW/prodE/cvec/einv, **exists_expr**, mkJ_theta,
+  **N_le_K**, ZE (centre, CommGroup), zr, psi, mkE_prodE, **nmem_iff**; wmatF (= wmat, fold), mk_eq_of_wmatF,
+  primrec wmatF/invA/prodE/cvec/srch, fL (table for Λ = ker psi), gE, **nmem_le_kmem** (R3 DONE).
+- NOW: Decode.lean (R2a): eDiv (exact division), Zof4/ZofP (left inverse of evP∘vec2 from coords 0..3:
+  f0 = z00+z11, f_j = s + 16 j t − 4 z01 + 64 j² z10), ping-pong length bound (|toWord a| ≤ |(φ(a)d)_1|),
+  allW (words of length ≤ N), M_iff ((a,b) ∈ M ↔ a θ(b)⁻¹ ∈ N), Lhat_mem_closure (copy of key in
+  mem_MJ_iff_refl), cand list, InWD x' := ∃ β, (bst AP (oP, xP) β).2 = x'; inw_le_nmem via turing_of_or.
+- `Decode.lean` BUILDS: eDiv/eDiv_mul, Zof4 (+ Zof4_spec), snd_step, **len_le_snd** (ping-pong length bound),
+  entry_bound, wstep/allW/mem_allW, alphA, thW/mk_thW, **M_iff**, Lhat_mem_closure, ZofP/ZofP_ev, nZ, candW,
+  InWD, **inW_iff** (InWD x' ↔ ∃ v ∈ candW x', mk v ∈ N). NEXT: DecodeComp.lean (Primrec candW, inw_le_nmem).
+- `DecodeComp.lean` BUILDS: primrec eDiv/abs/Zof4/allW/ZofP/evP2/nZ/thW/candW, **inw_le_nmem** (R2a DONE).
+- `BlockDec.lean` (R2b): bst_rev, bst_eq_foldl, bst_snd, BRF, xF, xF_base, S0L (parity table)/mem_S0L, accB,
+  BRF_iff, inWD_of_BRF, **BRF_iff_acc**, primrec togg/rx/bst/xF/reBase/bstD/accRel/srchB, gB, brf_le_inw.
+  (primrec_srchB needed maxHeartbeats 2000000; building.)
+- NEXT: Upper.lean (R1): qsF C = (allW alphV (8(1+asumF C))).map (μ_w C) with alphV = univ.toList of Vx m,
+  φ = eqv ∘ some; IceReach_F ↔ ∃ Y ∈ qsF C, BRF Y (search_bound + reindex lemmas); iceReach_le_brf
+  via turing_of_or; then trans chain → iceReach_le_wp, theoremA.
+- `BlockDec.lean` BUILDS (fix: hacc via PrimrecPred.of_eq Iff.rfl then .decide — avoids a whnf blow-up from
+  instance mismatch classical vs List.decidableBEx). **brf_le_inw** (R2b DONE).
+- `Upper.lean` BUILDS: alphV, phiV, asumF (= asum ∘ prin ∘ reindex.symm), qsF, reindex_mu, **iceReach_iff_qs**
+  (Cor 6.2 at Fin level), primrec_asumF/qsF, iceReach_le_brf, **iceReach_le_wp** (chain of 5 reductions),
+  **theoremA** (Primrec mP, Primrec BPf, IsSkew, TuringEquivalent). CheckAxioms imports Upper: 76 headlines,
+  all ⊆ [propext, Classical.choice, Quot.sound]. THEOREM A COMPLETE (2925 new lines this session, 12 files).
+### HANDOFF (end of ICEC4 main goal, 2026-12-13)
+Build: `lake build QuiverMutation.IceComp.CheckAxioms`. New files: Rel, Growth, JNF, JAlg, JComp, Lattice, Ext,
+ExtComp, Decode, DecodeComp, BlockDec, Upper. Reduction chain (all `TuringReducible`, non-uniform tables only
+`S0L` (parity, Lemma 7.2) and `fL` (lattice Λ = ker ψ, Lemma 8.4e), both fixed per P as in the paper):
+IceReach ≤ BRF (turing_of_or, search_bound) ≤ InWD (turing_of_fold: 1 query + search β₀ + S0L) ≤ N-membership
+(turing_of_or over bounded (a,b), ping-pong length bound) ≤ K-membership (1 query + expression search + fL)
+≤ WP(G) (stack algorithm, one query per letter + final; correctness via action of J on normal forms).
+Remaining optional item: uniform-in-k Primrec of P ↦ B_P (HANDOFF ICEC3 item 1); Σ⁰₃ corollary out of scope.

@@ -1,8 +1,9 @@
 import QuiverMutation.IceComp.PrimBP
 import QuiverMutation.IceComp.Growth
 import QuiverMutation.IceComp.JComp
+import QuiverMutation.IceComp.Upper
 
-/-! Axiom check for the `IceComp` lemmas proved so far (partial formalization, see the ICEC journal). -/
+/-! Axiom check for the `IceComp` headlines (Theorem A complete: `IceComp.theoremA`; see the ICEC journal). -/
 
 #print axioms IceComp.block_move
 #print axioms IceComp.gram_gmutate
@@ -62,3 +63,18 @@ import QuiverMutation.IceComp.JComp
 #print axioms IceComp.Wp_len
 #print axioms IceComp.jalg_correct
 #print axioms IceComp.kmem_le_wp
+#print axioms IceComp.addSubgroup_dec
+#print axioms IceComp.exists_expr
+#print axioms IceComp.N_le_K
+#print axioms IceComp.nmem_iff
+#print axioms IceComp.nmem_le_kmem
+#print axioms IceComp.len_le_snd
+#print axioms IceComp.M_iff
+#print axioms IceComp.inW_iff
+#print axioms IceComp.inw_le_nmem
+#print axioms IceComp.BRF_iff_acc
+#print axioms IceComp.brf_le_inw
+#print axioms IceComp.iceReach_iff_qs
+#print axioms IceComp.iceReach_le_brf
+#print axioms IceComp.iceReach_le_wp
+#print axioms IceComp.theoremA
