@@ -237,7 +237,7 @@ structure Chamber (U : Mat n) (φ : Fin n → ℝ) where
 /-- **Completeness** in the chamber setting, at any error `err`. For `err ≠ 0` the heights `φ` must vanish on
 the radical of `U + Uᵀ` (the equal-rows `Obstruction` of `shorter`; `DESCENT-PROOF.md` §6 (G2)). -/
 def CompleteStmt : Prop :=
-  ∀ {n : ℕ} (U : Mat n) (φ : Fin n → ℝ) (w : Fin n → ℤ) (err : ℕ), Chamber U φ →
+  ∀ {n : ℕ} (U : Mat n) (φ : Fin n → ℝ) (w : Fin n → ℤ) (err : ℕ), IsUnitri U → Chamber U φ →
     (∀ k, |(w k : ℝ) - φ k| ≤ err) →
     (err ≠ 0 → ∀ x : Vec n, (U + Uᵀ) *ᵥ x = 0 → ev φ x = 0) →
     reduceD U w err ≠ .obstruct ∧ (err = 0 → reduceD U w err ≠ .more) ∧

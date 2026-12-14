@@ -53,5 +53,7 @@ Lemma 5.5) · Complete (5.6–5.8) · CheckAxioms.
   GhostStep.lean (crossT, crossG_ghost, ginv_swap0, ginv_cross_core). Next: Sound.lean (loop invariants + reduceD_sound).
 - Sound.lean BUILT: ginv_step, ginv_sweepLoop, ginv_sweepD, nextPairD_none, ginv_reduceLoop, prio_injective, outV_eq,
   **reduceD_sound : SoundStmt** — axioms OK (CheckAxioms.lean). Main notified.
-- Next: Fuel.lean (termination): HInv (0≤e<h, G symm), crossG_symm, cross monotone, sweep monotone, count lemma
-  (nodup prio-increasing pairs ≤ n(n-1)/2), measure (bits-n)(K+1)+(K-len)+1 ≤ fuel.
+- Fuel.lean BUILT: HInv, crossG_symm, cross_mono, sweepLoop_mono, sweepD_mono, card_prio_lt, length_le_of_prio,
+  nextPairD_some, mem_partners, bitsum_ge, reduceLoop_ne_none, **reduceD_terminates : TerminatesStmt** (axioms OK).
+- NEXT: completeness. Files: Gap.lean (strict gap, real ψ), Route.lean (rep theory), Valid.lean (valid invariant VInv:
+  GInv + positive real roots in Q0-coords + |h-ψ(T)| ≤ e), SweepValid (Lemma 5.3), TwoSweep (M/J), Complete.
