@@ -172,6 +172,7 @@ lemma shrink_spec (x : Fin n) {K₀ : Finset (Fin n)} (hS : ∀ l ∈ K₀, c.in
         exact psd_mono (erase_subset_erase u h1) hpsd
       · exact h4 u hu hux huR
 
+omit hc hF in
 /-- A minimal indefinite set is connected: the component of any member is everything. -/
 lemma comp_eq_of_minimal {K : Finset (Fin n)} {x : Fin n} (hx : x ∈ K) (hK : ¬ UGStrategy.PSDon c.G K)
     (hmin : ∀ T, T ⊆ K → T ≠ K → UGStrategy.PSDon c.G T) : Phase.comp c.G K x = K := by
@@ -234,7 +235,7 @@ lemma witnessSet_spec {x : Fin n} {A : Finset (Fin n)} (hx : c.inS x) (hA : ∀ 
     · subst hux; exact psd_mono (hTu.trans hsub) hpsd
     · exact psd_mono hTu (h4 u (mem_toL.2 (hsub (mem_erase.2 ⟨hux, huK⟩))) hux huK)
   have hKS : ∀ l ∈ K, c.inS l := fun l hl => hS l (h1 hl)
-  refine ⟨h2, h1, h3, hmin, comp_eq_of_minimal hc hF h2 h3 hmin, ?_, ?_, hsub⟩
+  refine ⟨h2, h1, h3, hmin, comp_eq_of_minimal h2 h3 hmin, ?_, ?_, hsub⟩
   · -- the pattern lemma
     have hG : GCM (gcmOn c.G K) := gcm_gcmOn c.gsym (fun l _ => hc.diag l) (hc.obtA hKS)
     have hn : ¬ UGStrategy.PSDon (gcmOn c.G K) K := fun h => h3 fun v hv => by

@@ -175,6 +175,49 @@ lemma pdEv_e {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) (hgcm : GCM (GJ c
       exact ⟨(hcheck_cont h).2, h1, h2, corrLoop_sorted c C k W W' hcl⟩
     · exact pdSort_e hCS hgcm hpd k W hbig h0 hS
 
+lemma hcheck_cont_mono {H v v' : ℤ} (h : hcheck H v' = .cont) (hv : v' ≤ v) : hcheck H v = .cont := by
+  obtain ⟨h1, h2⟩ := hcheck_cont h
+  unfold hcheck
+  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+
+/-- The bulk play passes every intermediate check when its endpoint passes. -/
+lemma pdSort_of_corrLoop (hh : ∀ l, 0 < c.h l) (C : Finset (Fin n)) :
+    ∀ (k : ℕ) (W W' : Vec n), c.corrLoop C k W = some W' → hcheck c.H (c.ht W') = .cont →
+      c.pdSort C k W = .cont W'
+  | 0, _, _, h, _ => by simp [Ctx.corrLoop] at h
+  | k + 1, W, W', h, hc => by
+    unfold Ctx.corrLoop at h
+    unfold Ctx.pdSort
+    split at h
+    · rename_i hf
+      simp only [Option.some.injEq] at h; subst h
+      rfl
+    · rename_i l hl
+      have hmono := (corrLoop_mono C k _ W' h).1
+      have hle : c.ht W' ≤ c.ht (c.fire W l) := by
+        unfold Ctx.ht
+        have : c.h ⬝ᵥ c.fire W l ≤ c.h ⬝ᵥ W' :=
+          Finset.sum_le_sum fun m _ => mul_le_mul_of_nonneg_left (hmono m) (hh m).le
+        linarith
+      have hchk : c.chk (c.fire W l) = .cont (c.fire W l) := by
+        unfold Ctx.chk; rw [hcheck_cont_mono hc hle]
+      rw [hchk]
+      exact pdSort_of_corrLoop hh C k _ W' h hc
+
+/-- **Lemma 2.3 (bulk evaluation with one replay does not change the run).** With positive heights, whenever the
+bulk play does not run out of fuel, the PD step `pdEv` equals the positive play with a height check after every
+firing (`Ctx.pdSort`, the rule's PD step): if the bulk endpoint passes the check, every intermediate height
+passes too (heights decrease along a positive play); otherwise the rule's own play is the replay. -/
+theorem pdEv_eq_pdSort (hh : ∀ l, 0 < c.h l) {C : Finset (Fin n)} {k : ℕ} {W : Vec n}
+    (hne : c.corrLoop C k W ≠ none) : pdEv c C k W = c.pdSort C k W := by
+  unfold pdEv
+  rcases hcl : c.corrLoop C k W with _ | W'
+  · exact absurd hcl hne
+  · simp only
+    split
+    · rename_i h; exact (pdSort_of_corrLoop hh C k W W' hcl h).symm
+    · rfl
+
 end Basic
 
 section Frame

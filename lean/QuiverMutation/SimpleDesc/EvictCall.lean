@@ -5,7 +5,9 @@ import QuiverMutation.SimpleDesc.EvictOps
 
 `CI`: the call invariant at a selection time — the last check passed, the subtraction is nonnegative,
 supported on `S` and legal (a word of `W(S)` applied to `e_y`), the residents lie in `S`, have fired, form a PSD
-set (I1) and pair nonpositively with the target (I2).
+set (I1), pair nonpositively with the target (I2), have residence totals `R_i ≥ 1` with `p_i ≥ 1 − 2R_i` (I3), and
+the unserved labels of the block snapshot are positive outsiders in `S` (Lemma 3.3; `service_guard`,
+`entrant_service`: the positivity guard of the service choice is vacuous).
 
 * `adm_e`: an admission (firing of the entrant, then the sort of its new component) keeps the invariant and
   strictly lowers the signed height, or ends the call with PHASE's end predicates (`SQ`, `QC`); it rejects only on
@@ -31,6 +33,10 @@ structure CI (U Mt : Mat n) (c : Ctx n) (s : St n) : Prop where
   psd : UGStrategy.PSDon c.G s.A
   sorted : ∀ l ∈ s.A, c.p s.W l ≤ 0
   start : s.W ≠ 0 ∨ ∃ j, c.inS j ∧ 0 < c.p s.W j
+  /-- (I3): residents have residence totals `≥ 1` and `p_i ≥ 1 − 2W_i` -/
+  res : ∀ l ∈ s.A, 1 ≤ s.R l ∧ 1 ≤ c.p s.W l + 2 * s.R l
+  /-- Lemma 3.3: unserved snapshot labels are positive outsiders in `S` -/
+  snapI : ∀ j ∈ s.snap, j ∉ s.srv → j ∉ s.A ∧ c.inS j ∧ 0 < c.p s.W j
 
 /-- Fuel conditions of an admission. -/
 def AdmGood (F : EvFuel) (n : ℕ) : Prop :=
@@ -51,6 +57,54 @@ lemma ht_anti {c : Ctx n} (hc : CtxOK c) {W W' : Vec n} (h : ∀ l, W l ≤ W' l
   have : c.h ⬝ᵥ W ≤ c.h ⬝ᵥ W' :=
     sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (h l) (hc.hpos l).le
   linarith
+
+/-- A nonnegative change supported on `S` lowers a pairing on `S` by at most twice its own change. -/
+lemma p_lower {c : Ctx n} (hc : CtxOK c) {W W' : Vec n} (hΔ : ∀ m, W m ≤ W' m)
+    (hS : ∀ m, W' m ≠ W m → c.inS m) {l : Fin n} (hl : c.inS l) : c.p W l - 2 * (W' l - W l) ≤ c.p W' l := by
+  have key := p_add c W (W' - W) l
+  rw [show W + (W' - W) = W' by abel] at key
+  rw [key]
+  have hs : ∑ m, (W' - W) m * c.G m l ≤ 2 * (W' l - W l) := by
+    rw [← add_sum_erase _ _ (mem_univ l)]
+    have : ∑ m ∈ univ.erase l, (W' - W) m * c.G m l ≤ 0 := sum_nonpos fun m hm => by
+      by_cases hmW : W' m = W m
+      · simp [hmW]
+      · exact mul_nonpos_of_nonneg_of_nonpos (by have := hΔ m; simp; omega)
+          (hc.obt m l (hS m hmW) hl (ne_of_mem_erase hm))
+    simp only [Pi.sub_apply, hc.diag] at this ⊢
+    linarith
+  linarith
+
+/-- A nonnegative change supported on `A ⊆ S` does not lower a pairing outside `A`. -/
+lemma p_mono_out {c : Ctx n} (hc : CtxOK c) {W W' : Vec n} {A : Finset (Fin n)} (hΔ : ∀ m, W m ≤ W' m)
+    (hloc : ∀ m, m ∉ A → W' m = W m) (hAS : ∀ m ∈ A, c.inS m) {l : Fin n} (hl : c.inS l) (hlA : l ∉ A) :
+    c.p W l ≤ c.p W' l := by
+  have key := p_add c W (W' - W) l
+  rw [show W + (W' - W) = W' by abel] at key
+  rw [key]
+  have : ∑ m, (W' - W) m * c.G m l ≤ 0 := sum_nonpos fun m _ => by
+    by_cases hm : m ∈ A
+    · have hml : m ≠ l := fun e => hlA (e ▸ hm)
+      exact mul_nonpos_of_nonneg_of_nonpos (by have := hΔ m; simp; omega) (hc.obt m l (hAS m hm) hl hml)
+    · simp [hloc m hm]
+  linarith
+
+/-- **Lemma 3.3 (service choice).** If the unserved snapshot labels pair positively and lie in `S` (as `CI`
+guarantees, `service_guard`), the entrant is an unserved snapshot label whenever one exists: the guard of
+`entrant` is vacuous. -/
+lemma entrant_service (c : Ctx n) (A snap srv : Finset (Fin n)) (W : Vec n)
+    (hg : ∀ j ∈ snap, j ∉ srv → c.inS j ∧ 0 < c.p W j) (hex : ∃ j ∈ snap, j ∉ srv) :
+    entrant c A snap srv W ∈ snap ∧ entrant c A snap srv W ∉ srv := by
+  obtain ⟨j, hj, hjs⟩ := hex
+  unfold entrant
+  split
+  · rename_i i hi
+    have := List.find?_some hi
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at this
+    exact ⟨this.1.1.1, this.1.1.2⟩
+  · rename_i hn
+    have := List.find?_eq_none.1 hn j (List.mem_finRange j)
+    simp [hj, hjs, (hg j hj hjs).1, (hg j hj hjs).2] at this
 
 /-- **The entrant** pairs positively and lies in `S` (when the call is not exhausted). -/
 lemma entrant_spec (c : Ctx n) (A snap srv : Finset (Fin n)) (W : Vec n) (h : ¬ ∀ j, c.inS j → c.p W j ≤ 0) :
@@ -143,7 +197,8 @@ lemma adm_e (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB : BI
     (hL : Legal U Mt c.y W) (hsrt : ∀ l ∈ A, c.p W l ≤ 0) (hx : c.inS x) (hpx : 0 < c.p W x)
     (hgi : GI c (insert x A) b) :
     EOk (fun W' => BI c (insert x A) W' ∧ Legal U Mt c.y W' ∧ (∀ l ∈ insert x A, c.p W' l ≤ 0) ∧
-        (∀ l, W l ≤ W' l) ∧ c.ht W' < c.ht W)
+        (∀ l, W l ≤ W' l) ∧ (∀ l, l ∉ insert x A → W' l = W l) ∧ c.p W x ≤ W' x - W x ∧
+        c.ht W' < c.ht W)
       (fun W' ε => QC c W' ε ∧ SQ U Mt c W' ε) (4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr)
       (¬ ∃ P, Valid U h₀ P)
       ((c.chk (c.fire W x)).bind (sortJ c F (Phase.comp c.G (insert x A) x) b)) := by
@@ -178,7 +233,7 @@ lemma adm_e (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB : BI
     rw [b3 m hm, fire_off W x m (fun e => hm (e ▸ hxJ))]
   refine ⟨⟨b1, fun l => le_trans (hX0 l) (b2 l), fun l hl => ?_, hA'S,
     fun l hl => le_trans (hB₁.fired l hl) (b2 l)⟩, hSP'.1, fun l hl => ?_,
-    fun l => le_trans (fire_ge W hpx l) (b2 l), ?_⟩
+    fun l => le_trans (fire_ge W hpx l) (b2 l), fun l hl => hloc l (fun hJ => hl (hJA hJ)), ?_, ?_⟩
   · by_cases h : W' l = c.fire W x l
     · exact hXS l (h ▸ hl)
     · exact hA'S l (hJA (by by_contra hlJ; exact h (b3 l hlJ)))
@@ -186,6 +241,7 @@ lemma adm_e (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB : BI
     · exact b4 l hlJ
     · rw [p_local hloc hl hlJ]
       exact hsrt l ((mem_insert.1 hl).resolve_left (fun e => hlJ (e ▸ hxJ)))
+  · have := b2 x; rw [fire_self] at this; omega
   · have h3 := ht_anti hcO b2
     have h4 := ht_fire c W x
     have := hcO.hpos x
@@ -194,6 +250,7 @@ lemma adm_e (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB : BI
 
 /-- **One admission** keeps the call invariant. -/
 lemma admit_spec (F : EvFuel) {s : St n} (hI : CI U Mt c s) (snap srv : Finset (Fin n)) {x : Fin n}
+    (hsnap : ∀ j ∈ snap, j ∉ srv → j ∉ s.A ∧ c.inS j ∧ 0 < c.p s.W j)
     (hx : c.inS x) (hpx : 0 < c.p s.W x) : SOk U Mt c h₀ F s (admitStep c F s snap srv x) := by
   have hcO := ctxOK_of_frame hU hF hc
   unfold admitStep
@@ -206,11 +263,30 @@ lemma admit_spec (F : EvFuel) {s : St n} (hI : CI U Mt c s) (snap srv : Finset (
     revert h
     rcases (c.chk (c.fire s.W x)).bind (sortJ c F (Phase.comp c.G (insert x A) x) b) with
       W' | ⟨W', ε⟩ | ⟨W', A''⟩ | _ | _ <;> intro h
-    · obtain ⟨hB', hL', hsrt', -, hlt⟩ := h
-      refine ⟨⟨hB', hL', psd_of_GI hcO hgi, hsrt', Or.inl fun h0 => ?_⟩, hlt⟩
-      have := hB'.fired x (mem_insert_self _ _)
-      have h0' : W' = 0 := h0
-      rw [h0'] at this; simp at this
+    · obtain ⟨hB', hL', hsrt', hmono, hloc', hpxW, hlt⟩ := h
+      have hA'S : ∀ l ∈ insert x A, c.inS l := hB'.inS
+      have hsuppΔ : ∀ m, W' m ≠ s.W m → c.inS m := fun m hm =>
+        hA'S m (by by_contra h; exact hm (hloc' m h))
+      refine ⟨⟨hB', hL', psd_of_GI hcO hgi, hsrt', Or.inl fun h0 => ?_, fun l hl => ?_, fun j hj hjs => ?_⟩, hlt⟩
+      · have := hB'.fired x (mem_insert_self _ _)
+        have h0' : W' = 0 := h0
+        rw [h0'] at this; simp at this
+      · have hl' : l ∈ insert x A := hl
+        show 1 ≤ newR (insert x A) x s.R s.W W' l ∧ 1 ≤ c.p W' l + 2 * newR (insert x A) x s.R s.W W' l
+        have hpl := p_lower hcO hmono hsuppΔ (hA'S l hl')
+        simp only [newR, if_pos hl']
+        by_cases hlx : l = x
+        · rw [if_pos hlx]; rw [hlx] at hpl ⊢; constructor <;> omega
+        · rw [if_neg hlx]
+          obtain ⟨r1, r2⟩ := hI.res l (hAs ((mem_insert.1 hl').resolve_left hlx))
+          have := hmono l
+          constructor <;> omega
+      · have hj' : j ∈ snap := hj
+        have hjs' : j ∉ insert x srv := hjs
+        have hjx : j ≠ x := fun e => hjs' (e ▸ mem_insert_self _ _)
+        obtain ⟨h1, h2, h3⟩ := hsnap j hj' (fun h => hjs' (mem_insert_of_mem h))
+        have hjA' : j ∉ insert x A := fun h => (mem_insert.1 h).elim hjx (fun h' => h1 (hAs h'))
+        exact ⟨hjA', h2, lt_of_lt_of_le h3 (p_mono_out hcO hmono hloc' hA'S h2 hjA')⟩
     · exact ⟨h.2, h.1⟩
     · exact h.elim
     · exact h
@@ -218,6 +294,20 @@ lemma admit_spec (F : EvFuel) {s : St n} (hI : CI U Mt c s) (snap srv : Finset (
   · intro hg
     refine (prune_spec hcO hg.1 hx F.prune s.A hI.bi.inS hI.psd).2 ?_ hp
     exact lt_of_le_of_lt ((card_le_univ _).trans (by simp)) hg.2.2.2
+
+omit hU hF hc in
+/-- **Lemma 3.3 (snapshot service)** at a selection time: the unserved labels of the (possibly new) snapshot are
+positive outsiders in `S`. -/
+lemma service_guard {s : St n} (hI : CI U Mt c s) :
+    ∀ j ∈ (if s.k % n = 0 then posSet c s.W else s.snap), j ∉ (if s.k % n = 0 then ∅ else s.srv) →
+      j ∉ s.A ∧ c.inS j ∧ 0 < c.p s.W j := by
+  intro j hj hjs
+  by_cases hk : s.k % n = 0
+  · rw [if_pos hk] at hj
+    simp only [posSet, mem_filter, mem_univ, true_and] at hj
+    exact ⟨fun hjA => by have := hI.sorted j hjA; omega, hj.1, hj.2⟩
+  · rw [if_neg hk] at hj hjs
+    exact hI.snapI j hj hjs
 
 /-- **One selection step** keeps the call invariant (or ends the call with `SQ`, `QC`). -/
 lemma sel_spec (F : EvFuel) {s : St n} (hI : CI U Mt c s) : SOk U Mt c h₀ F s (sel c F s) := by
@@ -245,7 +335,8 @@ lemma sel_spec (F : EvFuel) {s : St n} (hI : CI U Mt c s) : SOk U Mt c h₀ F s 
     have := hcO.hpos l
     nlinarith
   · rw [if_neg hex]
-    exact admit_spec hU hF hc F hI _ _ (entrant_spec _ _ _ _ _ hex).1 (entrant_spec _ _ _ _ _ hex).2
+    refine admit_spec hU hF hc F hI _ _ (service_guard hI) (entrant_spec _ _ _ _ _ hex).1
+      (entrant_spec _ _ _ _ _ hex).2
 
 /-- **The selection loop.** -/
 lemma evLoop_spec (F : EvFuel) : ∀ (k : ℕ) (s : St n), CI U Mt c s →
@@ -272,7 +363,7 @@ lemma ci_init (hcall : ∃ j, c.inS j ∧ 0 < c.p 0 j) : CI U Mt c St.init := by
   have hcO := ctxOK_of_frame hU hF hc
   have hH := hcO.Hpos
   refine ⟨⟨?_, fun _ => le_rfl, fun l hl => absurd rfl hl, by simp [St.init], by simp [St.init]⟩,
-    legal_zero _ _ _, fun v hv => ?_, by simp [St.init], Or.inr hcall⟩
+    legal_zero _ _ _, fun v hv => ?_, by simp [St.init], Or.inr hcall, by simp [St.init], by simp [St.init]⟩
   · show 31 * c.H < 32 * c.ht 0
     have : c.ht 0 = c.H := by simp [Ctx.ht, Ctx.H]
     rw [this]; omega

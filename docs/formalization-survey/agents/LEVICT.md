@@ -100,3 +100,24 @@ Do not touch PhaseLin*.lean (LPB4), nor any existing file.
   EvictCheckAxioms.lean all build; axioms = [propext, Classical.choice, Quot.sound]. Renamed `admit` -> `admitStep`.
 - Next: EvictSort.lean — Lemma 2.1 (PD sort uniqueness via one-node extension + Affine.sorted_unique), Lemma 2.2
   (endpoint invariance), and Lemma 2.3 (pdEv = pdSort, i.e. bulk+replay equals checked play) if feasible.
+- EvictSort.lean (abstract ι): affData_of_affB_univ, pd_posPlay_length(_sq), pd_sort_exists, lift/extension lemmas,
+  pd_sort_unique (Lemma 2.1 via extG + sorted_unique; finiteness of N(q̂) comes free from Sorted.ncard),
+  pd_pre_letter/pd_pre_word (Lemma 2.2 PD), pd_word_endpoint. EvictOps: pdEv_eq_pdSort (Lemma 2.3 for the fixed
+  play order: bulk+replay = checked play). All axioms clean.
+- Remaining ideas (optional): faithfulness extras for Step 2 — (I3) residence totals p_i ≥ 1−2R_i, Lemma 3.3 guard
+  vacuity, PD step fires R*(p_J) (pd_word_endpoint applied to qW). Not required for Step 1.
+- CI extended with (I3) `res` (R_i ≥ 1, p_i ≥ 1 − 2R_i) and Lemma 3.3 `snapI`; `service_guard`, `entrant_service`
+  (guard of the service choice is vacuous), `p_lower`, `p_mono_out`; adm_e now also exports locality and
+  `p_x ≤ ΔW_x`. EvictTotal.lean: `cutConn_GJ`, `pdSort_sort`, `pdEv_sort`, `pdEv_sortedTotal` (PD step fires R*(p_J)).
+- 2026-12-13 STEP 1 DONE. 8 files, 1978 lines, all build (`lake build QuiverMutation.SimpleDesc.EvictCheckAxioms`),
+  every checked theorem depends only on [propext, Classical.choice, Quot.sound].
+
+### Current state (LEVICT2, final)
+Step 1 complete. Headline: `Evict.descendEv_sound`, `Evict.descendEv_valid`, `Evict.descendEv_terminates`
+(`descendEv_evFuel` with `evFuel n Z`, `outerFuel n Z`); Lemma 2.1 `pd_sort_exists`, `pd_posPlay_length_sq`,
+`pd_sort_unique`; Lemma 2.2 `pd_pre_word`, `pd_word_endpoint` (affine case = PHASE `pre_word`); Lemma 2.3
+`pdEv_eq_pdSort`, `pdEv_sortedTotal`; Lemma 3.2 `witnessSet_spec`; Lemma 3.3 `service_guard`/`entrant_service`;
+Lemma 3.1 (I1)-(I3) as fields of `CI`; Lemma 3.6 via `evLoop_spec` (admissions ≤ H, fuel `adm ≥ 2^Z`).
+Not done (Step 2/3 by design): polynomial event/admission bound (item 3), coordinate sorts (item 4), op count (item 5).
+For Step 2: a traced version of `sel`/`prune` will be needed (events with witness, residence totals at eviction);
+`PR.ok` already returns the evicted sets in order; `CI.res` gives (I3).

@@ -508,3 +508,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 18:01 LPB4 resumed (afcc44a03fbcde4b4); LEVICT2 launched (a73763f2059438a49, Evict*.lean). Running: LPB4, LEVICT2.
 - 2026-12-13 18:20 LPB4 items 1–3 verified build (PhaseLinRun loopCnt_le_Rs; PhaseLinPay outer-time deficit, payment, payment_label), no sorry. Snapshot (path-limited to PhaseLinRun/PhaseLinPay + LPB journal; Evict* belong to LEVICT2).
 - 2026-12-13 18:25 LEVICT2 milestone verified: descendEv (computable) + descendEv_sound/valid/terminates, 8 std lines, 1.5k l. Note: termination uses admissions-per-call fuel ≥ 2^Z (each admission lowers signed height ≥ 1) — exponential; poly count is Step 2. Snapshot (Evict* only).
+- 2026-12-13 18:36 LEVICT2 FINAL verified: 18 std lines, 2.0k l, pd_sort_unique (Lemma 2.1), pd_pre_word (2.2). Commit. Step 2 (event count) waits for LPB4's group/segment layer. Slot free; nothing else queued -> ask user.
