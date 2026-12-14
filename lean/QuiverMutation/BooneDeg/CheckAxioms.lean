@@ -1,0 +1,24 @@
+import QuiverMutation.BooneDeg.Prim9
+import QuiverMutation.BooneDeg.PresIso
+import QuiverMutation.BooneDeg.TowerBritton
+import QuiverMutation.BooneDeg.BaseNF
+import QuiverMutation.BooneDeg.KLevel
+
+/-! Axiom check for the BOONEDEG headlines (only `propext`, `Classical.choice`, `Quot.sound` allowed). -/
+
+-- Part (B): the tame affine system on ℤ⁹
+#print axioms BooneDeg.halting_iff
+#print axioms BooneDeg.connected_iff
+#print axioms BooneDeg.W_iff_connected
+#print axioms BooneDeg.comp_le_W
+#print axioms BooneDeg.W_le_comp
+
+-- Part (A)
+#print axioms BooneDeg.trivial_iff_model
+#print axioms BooneDeg.britton_multi
+#print axioms BooneDeg.tower_one_iff
+#print axioms BooneDeg.junction
+#print axioms BooneDeg.marked_eq
+#print axioms BooneDeg.markPass_iff
+#print axioms BooneDeg.kRun_iff
+#print axioms BooneDeg.wp_iff_decideK
