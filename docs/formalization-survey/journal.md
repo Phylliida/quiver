@@ -521,3 +521,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-14 12:50 DYAD1: interface (a) applied (Chamber w/o rad; rad hyp only for err ≠ 0), relayed to DYAD2. Int/Ghost/GhostInv build. Snapshot.
 - 2026-12-14 12:53 DYAD1: reduceD_sound PROVED (std axioms, verified). Relay to DYAD2 (YES direction now unconditional once wired). Snapshot.
 - 2026-12-14 12:57 DYAD1: reduceD_terminates proved; CompleteStmt + IsUnitri U (relayed). Snapshot.
+- 2026-12-14 12:58 DYAD2: decideDyadic_sound UNCONDITIONAL (verified std axioms; 9 headlines). Commit.

@@ -21,6 +21,10 @@ Winding.lean (defs), Select.lean (selectD, selectD_sound), Heights.lean (defs; h
 fixed by the completeness proof), Decide.lean (limitD, precLoop, wildD, connectedD, decideDyadic,
 decideDyadic_sound_of hS) all build, no sorry.
 Sent main: DYAD1 Chamber.rad must be conditional on err ≠ 0 (w integer row doesn't kill the radical).
+DONE 2026-12-14: Sound.lean `decideDyadic_sound` UNCONDITIONAL (DYAD1 reduceD_sound), CheckAxioms.lean (standard
+axioms only); RootCert.lean `rootCert_complete` (MVT + liouville_t; trick: clear_value + clear defining eqns
+before linarith, else whnf timeouts on charL/rowS).
+DYAD1 CompleteStmt now: IsUnitri U → Chamber U φ → |w-φ|≤err → (err≠0 → φ kills ker(U+Uᵀ)) → ... (no rad field).
 NEXT: completeness. Order: (1) rootCert_complete + exactOrder at transported orders; (2) select completeness
 (needs G1 windingOrder complete); (3) heights spec + guarantee + Chamber; (4) precLoop completeness; (5) iff.
 G1 proof plan: BFS tree; tree_path; fundamental cycles simple; chord split keeps simple+independent (h2 when
