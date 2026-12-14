@@ -63,3 +63,40 @@ Outputs: docs/adjacent-descent/simple-poly/LEVICT-PROOF.md, levict_check.py. The
   Part B 1296 sorts (648 fin, 648 aff: 299 small/bucket, 349 large). Running a second seed.
 - Second seed 20261213 PASSED. Wrote §10 (checks) and §11 (Lean plan) into LEVICT-PROOF.md. Next: final proofread,
   journal state, status message to main, stop.
+
+## LEVICT2 (Lean Step 1: correctness, items 1-2)
+
+### Goal
+Lean files `lean/QuiverMutation/SimpleDesc/Evict*.lean` (+ `EvictCheckAxioms.lean`): computable `descendEv`
+(PHASE outer loop around a local-eviction call), `descendEv_sound`, `descendEv_valid`, `descendEv_terminates`,
+Lemma 2.1 (PD sort uniqueness via one-node extension + `Affine.sorted_unique`), Lemma 2.2 (endpoint invariance).
+Do not touch PhaseLin*.lean (LPB4), nor any existing file.
+
+### Design (2026-12-13)
+- `EvictRule.lean`: `EvFuel` (grow, pd, corr, adm, prune); call state `St` (W, A residents, R residence totals,
+  k admissions, snap, srv); PSD test = `insertAll` over the sorted list of a set from `(∅,0)` (ok ⇒ GI ⇒ PSD,
+  indef ⇒ ¬PSD); eviction set = one-pass minimization (`shrink`, keep x, drop l if rest still indefinite) ⇒
+  minimal non-PSD ⇒ x ∈ K, |K| ≤ 10 (pattern lemma), connected; `prune` loop; service choice guarded by p>0
+  (Lemma 3.3 makes the guard vacuous; Step 2); fill = argmin of resident-neighbour count; admission = chk(fire x)
+  then `sortJ` (affine: PHASE `affOp`; PD: bulk `corrLoop` + endpoint check, else replay `pdSort`).
+- Outer: `stepEv` copies `stepPh` with the call replaced; `stepEv_cases`: non-call branches equal `stepPh F'`
+  (any F'), so close-pair cases reuse `stepPh_frame`, `Phi_step`, `stepPh_ne_reject`.
+- Call invariant `Inv` (all inputs): Legal, big, W ≥ 0, supp W ⊆ S, residents ⊆ S with W ≥ 1, start.
+  Validity per firing/affine op via PHASE `fire_valid`/`aff_valid` with a *virtual phase start*
+  W₀' = W − 1 on the residents (VP has no p2/p3 fields). Affine op on all inputs: own copy of `aff_tp` with Inv.
+- Call fuel: admissions ≤ H (each admission lowers ht by ≥ 1); fuel `adm > 2^Z` (heights ≤ max|h₀| < 2^Z).
+
+### Log
+- Read COMMON.md, LEVICT-PROOF §0-4, §11, PhaseRule, PhaseGen/TGen/TP/Sound/Valid/Outer interfaces.
+- EvictRule.lean (defs, builds), EvictPrune.lean (test exact, shrink/witnessSet minimal+connected+≤10 via
+  pattern lemma, prune_spec; builds), EvictOps.lean (EOk outcome predicate, BI invariant, chk_e, corrLoop/pdSort/
+  pdEv lemmas, aff_e = copy of aff_tp for BI, sortJ_e; builds). NOTE: inside namespace Evict plain `comp` resolves
+  to SimpleDesc.comp (Graph.lean) — always write `Phase.comp`, `Phase.comp_subset`.
+- Next: EvictCall.lean (vp_virt, sortJ_sound/valid, adm_e, entrant_spec, CI, sel_spec, evLoop_spec), then
+  EvictOuter.lean (stepEv_cases, frame/Phi/ne_reject/ne_oof, descendEv_* theorems).
+- 2026-12-13 MILESTONE: EvictCall.lean (CI invariant, vp_virt, sortJ_sound/valid, adm_e, admit_spec, sel_spec,
+  evLoop_spec, evCall_spec), EvictOuter.lean (stepEv_eq, stepEv_frame, loopEv_frame, descendEv_sound, Phi_stepEv,
+  stepEv_ne_reject, descendEv_valid, EvFuelOK/evFuel, descendEv_terminates, descendEv_evFuel) and
+  EvictCheckAxioms.lean all build; axioms = [propext, Classical.choice, Quot.sound]. Renamed `admit` -> `admitStep`.
+- Next: EvictSort.lean — Lemma 2.1 (PD sort uniqueness via one-node extension + Affine.sorted_unique), Lemma 2.2
+  (endpoint invariance), and Lemma 2.3 (pdEv = pdSort, i.e. bulk+replay equals checked play) if feasible.
