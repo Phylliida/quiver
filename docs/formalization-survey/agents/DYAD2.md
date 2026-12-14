@@ -25,6 +25,20 @@ DONE 2026-12-14: Sound.lean `decideDyadic_sound` UNCONDITIONAL (DYAD1 reduceD_so
 axioms only); RootCert.lean `rootCert_complete` (MVT + liouville_t; trick: clear_value + clear defining eqns
 before linarith, else whnf timeouts on charL/rowS).
 DYAD1 CompleteStmt now: IsUnitri U → Chamber U φ → |w-φ|≤err → (err≠0 → φ kills ker(U+Uᵀ)) → ... (no rad field).
+PosOrder.lean DONE: coxP, charpoly_phiU, sgnR_eq (oracle exact), deriv_ne, rootCert_pos, firstRow_lp/lm,
+bqR/eval_qPoly, L_Ui_Lt, ellP_ym_zero, ellM_yp_zero, q_ne, exactOrder_complete (∃ e, exactOrder B o = some e ∧ U,Ui,
+rows, nonzero rows, eps=±1, 0 < eps*q(ρ)).
+SelectComplete.lean DONE: selectD_complete (hyp hW : ∃ o0, Wind.windingOrder B = some o0 ∧ InLambda B o0) gives
+∃ σ e, selectD B = some (σ,e) ∧ exactOrder B σ = some e ∧ InLambda B σ ∧ ∃ L, IsTransport B0 (companionAt B σ) L.
+Complete.lean DONE: WindingOK, HeightsOK (Props), isConnectedB_sym, precLoop_complete, wildD_complete,
+connectedD_complete, decideDyadic_iff_of (hS hC hW hH) — the FULL IFF staged on 4 Props. hS proved (DYAD1).
+REMAINING = prove HeightsOK (R2-R4) and WindingOK (R1); hC from DYAD1.
+REMAINING (all for completeness): R1 = G1 windingOrder_complete (Winding.lean defs exist); R2 heights spec
+(hTry/hLoop: |w - S x/size| ≤ 3/4, size ≤ ‖x‖/(1-1/(4S)); termination needs Liouville in Z[ρ,t] and fix hFuel);
+R3 guarantee via CapSetup (InScope: InLambda σ ✓ from selectD_complete, SageSelected from lamTest; AdjBeaconOK
+needs EigenOK for vp=λ+/a, vm=λ-/b: dominance spectral_dominant, signForm≠0 = q_ne-type); R4 Chamber U φ from
+CapSetup section frame (gvec, SecFrame, secE); R5 precLoop completeness + connectedD_iff + decideDyadic_iff
+(pattern: E2E/A_TwoDecide decideConnN2_iff: exists_acyclic_seed, compSys_of, isWild_of_not_psd).
 NEXT: completeness. Order: (1) rootCert_complete + exactOrder at transported orders; (2) select completeness
 (needs G1 windingOrder complete); (3) heights spec + guarantee + Chamber; (4) precLoop completeness; (5) iff.
 G1 proof plan: BFS tree; tree_path; fundamental cycles simple; chord split keeps simple+independent (h2 when

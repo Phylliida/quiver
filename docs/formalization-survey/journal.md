@@ -522,3 +522,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-14 12:53 DYAD1: reduceD_sound PROVED (std axioms, verified). Relay to DYAD2 (YES direction now unconditional once wired). Snapshot.
 - 2026-12-14 12:57 DYAD1: reduceD_terminates proved; CompleteStmt + IsUnitri U (relayed). Snapshot.
 - 2026-12-14 12:58 DYAD2: decideDyadic_sound UNCONDITIONAL (verified std axioms; 9 headlines). Commit.
+- 2026-12-14 13:10 DYAD2: decideDyadic_iff_of (staged on SoundStmt [proved], CompleteStmt [DYAD1], WindingOK, HeightsOK [DYAD2]) builds; exactOrder_complete, selectD_complete, precLoop/wildD/connectedD_complete. Read WindingOK/HeightsOK defs: faithful (winding order returns an order in Λ(B) when Λ nonempty; heights within err of a chamber's real heights at every precision ≤ limit). 2.1k l. Snapshot.
