@@ -120,5 +120,5 @@ Source: `dyadic-descent.zip` → `docs/dyadic-descent/src-zip/` (`writeup/dyadic
 |---|---|---|---|
 | DYAD1 | the dyadic sweep descent | `DyadicDescent/` | **DONE 2026-12-14**: reduceD_sound, reduceD_terminates, reduceD_complete (3.7k l; route lemma via library rep theory; two-sweep invariant made explicit) |
 | DYAD2 | the decision wrapper | `DyadicDecide/` | **DONE 2026-12-14**: decideDyadic (computable), decideDyadic_sound (unconditional), heightsOK, selectD_complete, decideDyadic_iff_of_windingOK (3.9k l). Final one-liner `decideDyadic_iff` after DYAD3 |
-| DYAD3 | WindingOK (G1): the transcribed winding_order returns an order in Λ(B) whenever Λ(B) ≠ ∅ | `DyadicDecide/Winding*.lean` (new files) | **RUNNING** |
+| DYAD3 | WindingOK (G1) | `DyadicDecide/Winding*.lean` | **DONE 2026-12-14**: windingOK (2.9k l) + **headline `Dyadic.decideDyadic_iff`** (Main.lean) |
 LPB4 (linear phase bound) and LEVICT steps 2–3 are PAUSED behind this.

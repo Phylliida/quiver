@@ -82,3 +82,19 @@ means `Y` satisfies every constraint.
 
 **Gaps found against the code:** none so far (fuel bounds: BFS `n`, `treePath` `2n`, split `m+1`, BF `n+1` rounds
 all suffice; `None` branches unreachable; `KeyError` impossible since all steps are edges).
+
+## Lean map (all in `lean/QuiverMutation/DyadicDecide/`, axioms: propext, Classical.choice, Quot.sound)
+| § | file | main results |
+|---|------|--------------|
+| 0 | `WindingBFS.lean` | `bfs_spec`, `depth_spec` |
+| 1 | `WindingTree.lean`, `WindingFam.lean` | `treePath_spec`; `fund_spec`, `fam0_finv` |
+| 2 | `WindingGF2.lean` | `bitsOf_xor`, `independent_iff`, `LI_update` |
+| 3 | `WindingCyc.lean`, `WindingBasis.lean` | `LCyc`, `csum_split`, `split_lcyc`, `chordless_of_findChordP`; `split_spec`, `splitLoop_spec`, `basis_spec` |
+| 4 | `WindingEdges.lean`, `WindingRestrict.lean`, `WindingFam.lean`, `WindingMatrix.lean` | `card_nontree`; `degL_csum`, `tree_lemma`; `restricted_LI`; `coef_mod2`, `Amat_det_ne_zero`, `rows_inj` |
+| 5 | `WindingOK.lean`, `WindingMatrix.lean` | `kapT` (`kapT_anti`, `kapT_tree'`, `kapT_period`); `row_eqs` |
+| 6 | `WindingGJ.lean` | `gaussJordan_spec` |
+| 7 | `WindingBF.lean` | `bfLoop_some` (walk shortening `Wk.shorten`, `iterP_stable`) |
+| 8 | `WindingOK.lean` | `consL_feasible`, **`windingOK : WindingOK`**; `Main.lean`: **`decideDyadic_iff`** |
+
+Exact sanity check (evidence only): `python3 -I docs/dyadic-descent/winding_check.py` (brute-force Λ(B) for random
+connected quivers with n ≤ 6: 278 instances with Λ ≠ ∅ all return an order in Λ).
