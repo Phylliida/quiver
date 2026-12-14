@@ -135,3 +135,67 @@ groups, propagation, assembly.
   fold via endpoint_bound, fallback via a ≥ 2 + discriminant), helpers `chk_stop`, `sum_sub_pair`, `pair_symm'`,
   `self_pair`. Lemma 2.3/2.4 milestone reached.
 - Next: PhaseLinTrace.lean: combined ElemT instance (LP/LR/LQ indexed by phase start Ws) + call trace lemma.
+- PhaseLinTrace.lean DONE (builds): `LP`/`LR`/`LQ` predicates (LQ = QC ∧ ∃ W₀ A Wp, Ws ≤ W₀, TP c W₀ A Wp, Legal Wp,
+  Wp ≤ W, ε=−1 → Flip c Wp W), `elemT_lin` (ElemT instance; needs hU hV hF hc, 96n² < F.corr), `CallTrace` (resets with
+  exact phase outcomes, TR, legal), `call_trace_ok` (N < k, stop phase, LQ, callCnt = N+1), `call_trace_oof`
+  (k resets, callCnt = k). DECISION: headline will assume inner fuels `FuelOK F n ∧ 96n² < F.corr` (any F.phases,
+  any outer fuel); arbitrary inner fuels would need a POk version of TP and AffData from GrowOK only (aff_flip uses
+  GI.below/stab via affine_marks). State this in the report.
+- Next: R3/R4 wiring (PhaseLinRoot.lean): Lin28.pe_bound, imaginary_direction_wired through Valid.
+- PhaseLinRoot.lean DONE (builds): `posSys_std`, `pe_std`, `imag_std` (standard coords), transport `vback`,
+  `vroot`, `vbil`, `zK_mulVec`; `valid_pe` (R3: bil ρ b * h(ρ) < h(b), b = Lin28.zK K v σ), `valid_imag` (R4, real μ),
+  `valid_imag_int` (P(y) ≤ 0 → P(y) ≤ P(x); P(y) > 0 → P(x) > 0; (y,x) = 2 → P(y) ≤ P(x)). Names are plain
+  (dot-notation `Valid.*` impossible from the Phase namespace).
+- Next: PhaseLinDeficit.lean local lemmas: `score_add` (general score step), `tall_ghost` (P(u) < 2310 for u with
+  h(u) ≥ max_K h), elementary V step, Lemma 3.1. Then HANDOFF with run-level architecture.
+- PhaseLinDeficit.lean DONE (builds): `score_add` (C6 general), `V_step`, `G_bil` (c.G a b = bil col col),
+  `h_col`, `score_eq` (score = bil (Mt(e_y−W)) (zK K v (col Mt))), `tall_ghost` (P(u) < 2310 if h(u) ≥ max_K h),
+  `reset_deficit` (Lemma 3.1: 0 < 4620 − score W ≤ 9240·T_j), `keep_deficit` (V(Y_b) + h(Y_b)Σ_K(Wb−Wa) ≤ V(Y_a)
+  for Wa ≤ Wb on S, h_b ≥ 0, P_a ≤ 4620), `flip_deficit` (Flip + ht W < 0 + z real root ⇒ V(z) ≤ V(Y_p);
+  V(z) = (−ht W)(4620 + score W)). All in `PhaseLinCheckAxioms.lean`: only propext/choice/Quot.sound.
+
+## HANDOFF (LPB3 → successor), 2026-12-13
+Done files (all build, no sorry): PhaseLinCount (count + limited run, ~200 l), PhaseLinEnd (Lemma 2.3, ~400 l),
+PhaseLinFlip (Lemma 2.4, ~330 l), PhaseLinTrace (ElemT instance with pre-flip end predicate + call traces, ~200 l),
+PhaseLinRoot (R3/R4 wiring, ~170 l), PhaseLinDeficit (local deficit facts, ~280 l), PhaseLinCheckAxioms.
+Build: `lake build QuiverMutation.SimpleDesc.PhaseLinCheckAxioms`.
+Fuel decision: headline under `FuelOK F n ∧ 96n² < F.corr` (any F.phases, any outer fuel).
+
+Remaining (LPB-PROOF §9 pieces 3–6 + run model). Proposed Lean architecture:
+1. PhaseLinRun.lean — run model. Iterate `stepPh` from the normalized start (finv_init): define
+   `st F : ℕ → Mat n × Vec n` (stay constant after a non-`.next` step) and ghost `Mt τ` (Mt(τ+1) = Mt τ * M τ);
+   FInv at every τ (stepPh_frame), heights positive and nonincreasing per slot, `#next ≤ 22n(n+1)Z+n`
+   (Phi_step). Lemma `loopCnt_eq_sum`: loopCnt F fuel E0 h0 = Σ_{τ < T'} stepCnt (st τ) with T' ≤ min(fuel, #next+1).
+   For a call iteration τ (target y, ctx c_τ): choose (Classical.choose) N_τ, Ws_τ, As_τ from call_trace_ok/oof
+   (start TP: `tp_start`, `legal_zero`); stepCnt = N_τ + [ok] ≤ N_τ + 1. So Φ ≤ #calls + Σ_τ N_τ.
+   Column facts: new column after a call = Mt_τ(ε(e_y − W)) (colOp); other columns unchanged; close-pair moves
+   (pairing 1: y ↦ y − x; pairing 2: pdivMat). Need z real root at flips: column of the next frame (FInv.mv.root).
+2. Resets R = (τ, φ), φ < N_τ: connected witness K_R ⊆ As_τ φ (reset_witness + restrict to a connected
+   component: needs a small lemma "a G-component of a witness is a witness", since G_il = 0 across components),
+   label j_R = argmax of T on K_R, u_R = ht(Ws_τ(φ+1))·T_j (≥ 1). Ghost b_R = zK K_R v_R (col Mt_τ).
+   V_R(u) := (h₀⬝u)(4620 − bil u b_R) on ghost vectors; in-call values via score_eq/ht_eq.
+3. Deficit along outer time (Lemma 4.3/4.4): failure f(R) (Def 4.1), survival (Lemma 4.2: col Mt_τ a = col
+   Mt_{τ_R} a and 2h_a ≤ h_ℓ for a ∈ K, τ_R ≤ τ ≤ f(R) ⇒ K ⊆ S_τ, b_R = zK K v (col Mt_τ), score in ctx τ is P_R).
+   Per outer step τ ∈ (τ_R, f(R)): call on ℓ: chain keep_deficit over phases (decrement ≥ u_{R'} for resets with
+   label j: use T'_j ≤ Σ_K T'), final phase via LQ (unflipped: keep_deficit to final W; flipped: keep_deficit to
+   Wp then flip_deficit); other-slot writes: no change; close pair with ℓ = y or ℓ = x: Lemma 4.3 steps 4–5
+   (F3 gives P(x) ≤ 0; pairing 2 uses valid_imag_int third part with (y,x) = 2). Positivity: tall_ghost at
+   times ≤ f(R). Payment (Lemma 4.4): telescoping sum ⇒ Σ_{R'} u_{R'} < V_R(Y_R) ≤ 9240 u_R (reset_deficit).
+4. Groups/anchors/overlap (§5): copy LinN.GroupsN arguments (Resets.overlap_le, sum_dG, sum_lamG, sum_segs) with
+   the failure predicate of Def 4.1 and several resets per outer time; causal chain via LinN.causal_chain_N with
+   CausalHypN on outer writes (pair division = Comp step, comp_drop: 4h_x'h_y' ≤ h(t)² < h_x h_y).
+   Use integer logs (Nat.log 2 / bin22-style) instead of real log₂ where possible.
+5. Segments + aggregate propagation (§6): Coef via cumulative subtraction of slot ℓ's calls (sum of Ws), (C2)=TP.p2,
+   (C3)=p3_all-type (TP.p3 + p_mono for labels outside A).
+6. Dyadic count (§7, ≤ 18480 per (group,label,scale)) and totals; headline + descendPhL corollary with
+   N = 2^25 n³ Z.
+Estimated remaining: 3000–4500 lines.
+- PhaseLinCall.lean DONE (builds): `Vt c K v W := ht W·(4620 − score W)`; `trace_big`, `trace_supp`,
+  `trace_tall` (every phase boundary of a call is tall: score < 2310), `trace_deficit` (Vt(Ws φ₁) +
+  Σ_{φ∈Ico φ₀ φ₁} ht(Ws(φ+1))·Σ_K(Ws(φ+1)−Ws φ) ≤ Vt(Ws φ₀): in-call payments of Lemma 4.4), `end_deficit`
+  (written column ε(e_y−W): ε·ht W·(4620 − ε·score W) ≤ Vt(Ws N), needs z real root when ε = −1),
+  `witness_sub`, `witness_comp` (component of a witness is a witness, (C5)).
+- HANDOFF addendum: items 2 (witness connectivity) and the in-call half of item 3 are now done; for the payment
+  T'_j ≤ Σ_K T' and u_{R'} = ht(Y_{R'})·T'_j ≤ ht(Ws(φ+1))·Σ_K(Ws(φ+1)−Ws φ). Remaining in item 3: outer-step
+  monotonicity (other-slot writes, close pairs with ℓ = y or x), survival (Lemma 4.2), telescoping over τ.
+  Distance ≤ 9 inside a connected witness (Lemma 6.7): see PhaseGen `mem_comp_path`.
