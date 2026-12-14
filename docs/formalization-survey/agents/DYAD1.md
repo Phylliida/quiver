@@ -43,3 +43,6 @@ Lemma 5.5) · Complete (5.6–5.8) · CheckAxioms.
 
 ## Log
 - 2026-12-14 start; library survey done.
+- Spec.lean builds, sent path. descent_check.py all pass (3 seeds × 1500). DESCENT-PROOF.md §1–§7 done.
+- Phase-1 message sent (route lemma via library rep theory; asked main to object if module-free proof required).
+- Phase 2 started: Int.lean next.
