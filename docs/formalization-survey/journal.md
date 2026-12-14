@@ -526,3 +526,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-14 13:29 DYAD1: reduceD_complete PROVED (verified: 9 std headlines incl. route_lemma, strict_gap, twoinv_step, endpoint_perm; 3.7k l; CompleteStmt as agreed). Descent fully done. Commit; tell DYAD2.
 - 2026-12-14 13:29 DYAD1 FINAL. Slot free. Next: help DYAD2 — split off WindingOK (G1, largest) to a new agent DYAD3 so DYAD2 does HeightsOK. Check with DYAD2 that it hasn't started hW.
 - 2026-12-14 13:30 DYAD3 launched (a7a3ada5e95126308) for WindingOK; DYAD2 on HeightsOK + assembly. Running: DYAD2, DYAD3.
+- 2026-12-14 13:35 DYAD2 HeightsOK progress (Staged decideDyadic_iff_of' hW hH; heights arithmetic/spec/width/pos/Rad/Eigen) builds, no sorry, 3.4k l. Snapshot (DYAD2 files only; Winding* new files belong to DYAD3).

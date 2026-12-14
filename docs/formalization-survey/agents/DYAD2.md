@@ -61,3 +61,34 @@ feasible Y; windingorder_sound_of (sortBy (Y mod N)) => InLambda.
   coxeter_conj_of_gram, charpoly_eq_of_conj, CapSetup/gvec_le/ratio_le/capEL_le, CapGeneric.sageS_sq_not_mem,
   PerronLimit.ellP_yp_ne_zero, E2E/A_TwoDecide decideConnN2_iff pattern (exists_acyclic_seed, compSys_of,
   isWild_of_not_psd, mutationAcyclic_of_le_two), DecideTop Comp.closure/subM.
+
+## HANDOFF (updated 2026-12-14 late; READ THIS FIRST)
+All DyadicDecide files build, no sorry. Build target: `lake build QuiverMutation.DyadicDecide.Staged` (+ CheckAxioms).
+Proven: decideDyadic_sound (UNCONDITIONAL, Sound.lean); decideDyadic_iff_of' (hW : WindingOK) (hH : HeightsOK)
+(Staged.lean). WindingOK = DYAD3's job. MY REMAINING JOB: prove `HeightsOK` (def in Complete.lean), then write
+DyadicDecide/Main.lean: `decideDyadic_iff := decideDyadic_iff_of' <DYAD3 windingOK> heightsOK`, add to CheckAxioms.
+Available for HeightsOK (HeightsPos.lean `heightsD_spec`): given transport L (hgram : Lᵀ companion B0 L = e.U), hU,
+nonzero rows (∃a, lamP e ρ a ≠ 0), (∃a, lamM e ρ a ≠ 0) [get from exactOrder_complete facts via lp_eval/lm_eval,
+eps=±1]: ∃ w pr size, pairsOf e = some pr, heightsD e bits = some w, size>0, |xRow pr ρ k| ≤ size,
+∃j size ≤ |x_j| + size/(4·2^bits), |w_k − 2^bits·x_k/size| ≤ 3/4. Also pairsOf_some: x_k = t λ+_k |λ-'_j| + λ-'_k |λ+_i|.
+Bridge.lean: find?_finRange_lt, firstNZ_lt, lamP/lamM defs, det_rho, det_rho_inv, lamP_eig (λ+ ᵥ* Φ = ρ λ+),
+lamM_eig (λ-' ᵥ* Φ = ρ⁻¹ λ-').
+DONE since: Rad.lean (fixed_of_rad, eigrow_rad = S6), Eigen.lean (eigen_data = S1: EigenOK U ρ ρ⁻¹ vp0 vm0, echelon,
+lamP = a•vp0, lamM = b•vm0, a b ≠ 0).
+STEPS LEFT for HeightsOK:
+ S1 EigenOK data: beaconOK_exists (UserImpl/No.lean:430) with B' = relabel σ B, hcp from charpoly_eq_of_conj, s=1 →
+    lp lm vp0 vm0 EigenOK + echelon; eigenOK_lambda → lp=ρ, lm=ρ⁻¹. λ+ = a•vp0, λ-' = b•vm0 via
+    DominantLimit.eq_smul_of_eigvec (see eigenOK_unique proof, No.lean:304, incl. the c⁻¹ trick for ρ⁻¹), a,b ≠ 0;
+    a = λ+_i, b = λ-'_j at the firstNZ indices (firstNZ_lt + echelon).
+ S2 SageSelected U: SignTest U vp0 from selectD's lamTest (signs of a•vp0). InScope (maxAbs B) B σ :=
+    ⟨seed, le_rfl, InLambda σ, SageSelected⟩; AdjBeaconOK U (sageS n) ψS with ψS := beaconOfR U (sageS n) vp0 vm0;
+    S := capSetup_exists hin hψ.
+ S3 x = κ • ψS, κ = sgn(a)|a||b|·sageS n (sageVm sign = sgn(a)sgn(b): from 0 < eps·q(ρ) (exactOrder_complete) and
+    signForm U w = bqR U⁻¹ w w; cross terms).
+ S4 Chamber e.U φ for φ = c·x (c>0): from S (CapSetup): axis_chamber → section k, frame w, SecFrame; g_v = S.gvec w v
+    (gvec_pos: ψS(g_v)>0); use sgn(κ)·g_v; Gram = secE B0 k (SecFrame.2.2 + S.hgram); relabel by
+    Tuple.sort (secKey k) (SecSlope.secQ_upper); roots via IsW (SecFrame.1) & cartan(secQ)=cartan B0
+    (AdjDescent/Slice.lean cartan_relabel_secQ?); conn: secQ graph = B0 graph.
+ S5 guarantee bits=limit: w(g) ≥ (S−1/4)x(g)/‖x‖ − (3/4)‖g‖₁, ratio_le (|ψ_j| ≤ capRbar ψ(g), G = capG via gvec_le),
+    capEL_le (n≥2, β≥1), 2^limit > 2n·capE (Nat.lt_size_self on 2n and n(1+β)).
+ S6 rad: λ± kill ker(U+Uᵀ) (r ∈ ker ⇒ Φ r = r; λΦ = μλ, μ≠1).

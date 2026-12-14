@@ -141,8 +141,26 @@ def hLoop (e : EO n) (pr : Fin n → List ℤ × List ℤ) (bits : ℕ) : ℕ �
     | some w => some w
     | none => hLoop e pr bits f (2 * W)
 
-/-- The fuel of the loop (`work` doubles each round). -/
-def hFuel (e : EO n) (bits : ℕ) : ℕ := bits + 64 * (n + 1) ^ 4 + Nat.size (rowS (phiU e.U)) + 64
+/-- `‖p‖₁ · (len p + 1) · S^{len p}`: bounds `|p(r)|` and `len p · ‖p‖₁ · S^{len p}` for `0 ≤ r ≤ S`. -/
+def cPol (S : ℕ) (p : List ℤ) : ℕ := (Exact.lnorm p).toNat * (p.length + 1) * S ^ p.length
+
+/-- The width constant: every enclosure at precision `W` has width `≤ cTot · 2^{-W}`. -/
+def cTot (e : EO n) (pr : Fin n → List ℤ × List ℤ) : ℕ :=
+  ∑ k, (4 * cPol (rowS (phiU e.U)) (pr k).1 + cPol (rowS (phiU e.U)) (pr k).2 + 2)
+
+/-- The Liouville constant: `|ω F(l) + G(l)| ≤ xTot` for every eigenvalue `l` and `ω^{n+1} = 2`. -/
+def xTot (e : EO n) (pr : Fin n → List ℤ × List ℤ) : ℕ :=
+  ∑ k, (2 * cPol (rowS (phiU e.U)) (pr k).1 + cPol (rowS (phiU e.U)) (pr k).2) + 1
+
+/-- A sufficient precision: `2^{-W} cTot ≤ xTot^{1-n(n+1)} / (4·2^bits)`. -/
+def wNeed (e : EO n) (pr : Fin n → List ℤ × List ℤ) (bits : ℕ) : ℕ :=
+  bits + 2 + Nat.size (cTot e pr) + (n * (n + 1)) * Nat.size (xTot e pr)
+
+/-- The fuel of the loop (`work` doubles each round, starting at `bits + 8 ≥ 1`). -/
+def hFuel (e : EO n) (bits : ℕ) : ℕ :=
+  match pairsOf e with
+  | none => 0
+  | some pr => Nat.size (wNeed e pr bits) + 1
 
 /-- **`_heights(order, bits)`**. -/
 def heightsD (e : EO n) (bits : ℕ) : Option (Fin n → ℤ) :=
