@@ -100,3 +100,38 @@ Phase 2 (Lean, after go): `SimpleDesc/PhaseLin*.lean`, headlines in `SimpleDesc/
   (5) PHASE-PROOF §10 arithmetic slip N_it <= 23n^2Z+n (true: 22n(n+1)Z+n, Lean outerFuel agrees) - harmless;
   (6) no defined phase count in Lean: Phi := #evaluations of Ctx.phase = #calls + #resets.
 - Status message sent to main; STOP until Phase 2 decision.
+
+# LPB3 (Phase 2, Lean; started 2026-12-13)
+
+## Goal
+Lean for LPB-PROOF §9: `descendPhCnt`, headline `descendPh_phases_le`, `descendPhL` + `descendPhL_eq` + every-input
+bounds. Files `lean/QuiverMutation/SimpleDesc/PhaseLin*.lean`, headlines in `PhaseLinCheckAxioms.lean`.
+Order: count/limit defs; then risky pieces early (pre-flip end predicate, Lemma 2.3); then R3/R4 wiring, deficit,
+groups, propagation, assembly.
+
+## Current state
+- Read COMMON.md, LPB journal, LPB-PROOF.md (all). Next: inspect PhaseRule.lean (descendPh, callLoop, phase).
+
+## Log
+- PhaseLinCount.lean DONE (builds): `Ctx.callCnt`, `stepCnt`, `loopCnt`, `descendPhCnt`; limited run
+  `Ctx.callLoopL`/`stepPhL`/`loopPhL`/`descendPhLRun` (returns result and #phase evaluations), `descendPhL`;
+  `descendPhLRun_eq` (= if cnt ≤ N then (descendPh, cnt) else (.rejected, N)), `descendPhL_cnt_le`, `descendPhL_eq`.
+- Next: Lemma 2.3 (endpoint lemma) in PhaseLinEnd.lean. Inspect Affine.AffData, AffClass.affB_bound.
+- Lemma 2.3 design (PhaseLinEnd.lean, generic Fintype ι, over ℚ, no sqrt): `diff_anti`/`unimodal` (concave ℤ-seq,
+  argmax p, monotone halves, flat edges at max); `sos` (2Q = Σ_ab (−A_ab)δ_aδ_b(r_a−r_b)²); `path_le` (2Σ_path F ≤ ΣΣF,
+  two disjoint injective images); `edge_bound` (x ≤ c/μ + μψ/4 per edge: flat via integrality, nonflat via
+  x² ≤ cψ ≤ B²); `final_arith`; core `endpoint_core` on a path u:ℕ→ι (u m = j with t_j ≤ 3 ⇒ t(u 0) ≤ 31);
+  wrapper from AffData: CutConn univ (proper ⇒ connected), `exists_tree` (Graph.lean), path u k = par^[k] i.
+- PhaseLinEnd.lean DONE (builds, ~400 lines): `endpoint_bound` (Lemma 2.3: AffData A δ, δ ≤ 6, Q A t t ≤ 6,
+  t j ≤ 3 ⇒ t i ≤ 31; t ≥ 0 NOT needed), via `endpoint_path`, `unimodal`, `sos`, `path_le`, `edge_bound`,
+  `final_arith`, `cutConn_of_affData`, BFS tree from `exists_tree`.
+- Next: strengthened end predicate (PhaseLinFlip.lean). Design: instance family indexed by phase start W*:
+  P W₀ A W := TP c W₀ A W ∧ Legal U Mt c.y W ∧ W* ≤ W₀; R := TR ∧ Legal W ∧ W* ≤ W₀;
+  Q W ε := QC c W ε ∧ ∃ W₀ A Wp, W* ≤ W₀ ∧ TP c W₀ A Wp ∧ Legal Wp ∧ Wp ≤ W ∧ (ε = -1 → Flip c Wp W),
+  Flip c Wp W := pr c.E (ev y - Wp) (ev y - W) ≤ -2 ∧ 2(-ht W) < ht Wp. Flip lemmas: simple firing (discriminant),
+  fold (Lemma 2.4b via endpoint_bound), fallback (h(z) ≤ ... < h(Y)/4 + a ≥ 2). Then own call trace lemma.
+- PhaseLinFlip.lean DONE (builds): `Flip c Wp W` (Σ_l (e_y−W)_l p_l(Wp) ≤ −2 ∧ 2(−ht W) < ht Wp), `fire_flip`
+  (VP + simple firing ending negative ⇒ Flip), `aff_flip` (VP + GI + affOp = .stop W' ε ⇒ W ≤ W' ∧ (ε=−1 ⇒ Flip);
+  fold via endpoint_bound, fallback via a ≥ 2 + discriminant), helpers `chk_stop`, `sum_sub_pair`, `pair_symm'`,
+  `self_pair`. Lemma 2.3/2.4 milestone reached.
+- Next: PhaseLinTrace.lean: combined ElemT instance (LP/LR/LQ indexed by phase start Ws) + call trace lemma.
