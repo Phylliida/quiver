@@ -117,3 +117,25 @@ qsW, lookupO, HW, decideK_eq_HW, wp_iff_HW, **wp_le_comp_of_primrec** (needs Pri
   oracle lemma + Primrec of decideK pieces (queries Q(w) = all markPass labels of blocks a ≤ b ≤ m), Main, IndexSet.
 - 2026-12-13: Oracle.lean builds (oaccB, recIn_oaccB, oacc_ans, turing_of_tt). HANDOFF section rewritten.
 - 2026-12-13: TT.lean builds; CheckAxioms updated (17 headlines, std axioms). Session 1 ends (context); HANDOFF items 3–5 remain.
+
+## BOONEDEG2 (successor, started 2026-12-13)
+### Goal
+HANDOFF items 3 (PrimA: Primrec (qsW cr), Primrec₂ (HW cr)), 4 (Main: boone_uniform_degree), 5 (IndexSet: Σ⁰₃ + ICE).
+### Current state
+Survey done. Plan for item 3 (generic in d and cr, so the 9-dim list is never touched):
+- PrimBase.lean: primrec_pi/vapp, Vec add/neg/sub, primrec_divc (any c, Int.ediv_neg), CEmb pre/preL/lin/point,
+  shiftL/mulB, inP/sufOf/preOf/phiB/memB (reduce via Ren RecursiveWords.reduce_primrec), list_all via foldr,
+  primrec_evConst (f i = f N for i ≥ N ⟹ Primrec₂ f, induction on N + nat_casesOn), primrec_crlB
+  (G (crl cr i) b x from ∀ c b, Primrec (G c b)), remb c b := if b then c.src else c.dst (embA = remb ∘ crl).
+- PrimTower.lean: pushB/pushL (list_casesOn+ite), stepT (sumCasesOn), reduceT (foldl), markPass as foldl
+  (mpStep/mpFin, markPass_foldl), labelsOf, towerTriv.
+- PrimA.lean: parseL (dom_finite), splitK as foldr, segsOf/signsOf/segAt/blockSyl (range'_eq_map_range), qsW,
+  lookupO, blockMem with context, kStep (ctx memF), kRunAux as foldl over (i, μ), decideK, HW,
+  `wp_le_comp` unconditional.
+### Log
+- 2026-12-13: BOONEDEG2 started.
+- 2026-12-13: PrimBase.lean (177 l) and PrimTower.lean (166 l) build: Vec/CEmb/BElt ops, primrec_crlB, pushB/pushL/
+  stepT/reduceT, markPass_foldl (mpR/mpStep/mpFin), primrec_markPass, labelsOf, blockMem (oracle param), towerTriv.
+  Next: PrimA.lean (parseL, splitK foldr, blocks, qsW, lookupO, kStep ctx, kRunAux foldl, HW, wp_le_comp).
+- 2026-12-13: PrimA.lean builds: primrec_qsW, primrec_HW, **wp_le_comp** (unconditional, generic cr, goal).
+  HANDOFF item 3 DONE. Next: Main.lean (item 4).
