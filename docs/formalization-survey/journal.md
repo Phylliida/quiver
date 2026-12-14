@@ -527,3 +527,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-14 13:29 DYAD1 FINAL. Slot free. Next: help DYAD2 — split off WindingOK (G1, largest) to a new agent DYAD3 so DYAD2 does HeightsOK. Check with DYAD2 that it hasn't started hW.
 - 2026-12-14 13:30 DYAD3 launched (a7a3ada5e95126308) for WindingOK; DYAD2 on HeightsOK + assembly. Running: DYAD2, DYAD3.
 - 2026-12-14 13:35 DYAD2 HeightsOK progress (Staged decideDyadic_iff_of' hW hH; heights arithmetic/spec/width/pos/Rad/Eigen) builds, no sorry, 3.4k l. Snapshot (DYAD2 files only; Winding* new files belong to DYAD3).
+- 2026-12-14 13:38 DYAD3: WINDING-PROOF.md outline; no gaps vs code (fuels suffice, None branches unreachable when Λ≠∅); route GF(2) independence → odd det → unique ℚ solution = tree-normalized wrap cochain (integral) → Bellman–Ford → windingorder_sound_of. ~2k l Lean. Commit doc.
