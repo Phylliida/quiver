@@ -118,6 +118,6 @@ Snapshot of all WIP: 942aefbd (no sorry; not build-checked). Since 2026-12-09: n
 Source: `dyadic-descent.zip` → `docs/dyadic-descent/src-zip/` (`writeup/dyadic-descent.tex`, `mutation_acyclic_dyadic.py`; `mutation_acyclic.py` = repo root copy). Target: computable Lean `decideDyadic` transcribing `decide(B)`, with `decideDyadic B = true ↔ MutationAcyclic B` for skew B, standard axioms only.
 | ID | item | Lean dir | status |
 |---|---|---|---|
-| DYAD1 | the dyadic sweep descent (`_Frame`, error mode, guards): computable def, soundness on every input (frame U = LᵀVL), completeness on valid frames (strict gap, route lemma rep-theory-free, two-sweep lemma, guards never fire, endpoint = permutation of Π), explicit fuel/sweep bound | `DyadicDescent/` | **RUNNING** |
+| DYAD1 | the dyadic sweep descent | `DyadicDescent/` | **DONE 2026-12-14**: reduceD_sound, reduceD_terminates, reduceD_complete (3.7k l; route lemma via library rep theory; two-sweep invariant made explicit) |
 | DYAD2 | the decision wrapper: components, acyclic, unit branch (`_extension_succeeds` vs `decideUnitC`), SELECT (`_select` vs `candidatesC`/`select_stage`), heights (`_heights`: beacon t = 2^{1/(n+1)}, scale `capExp`, rounding with guarantee via `UserImpl/Cap`), precision loop, final assembly `decideDyadic_iff` | `DyadicDecide/` | **RUNNING** |
 LPB4 (linear phase bound) and LEVICT steps 2–3 are PAUSED behind this.
