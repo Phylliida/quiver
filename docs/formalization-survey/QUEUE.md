@@ -120,4 +120,5 @@ Source: `dyadic-descent.zip` → `docs/dyadic-descent/src-zip/` (`writeup/dyadic
 |---|---|---|---|
 | DYAD1 | the dyadic sweep descent | `DyadicDescent/` | **DONE 2026-12-14**: reduceD_sound, reduceD_terminates, reduceD_complete (3.7k l; route lemma via library rep theory; two-sweep invariant made explicit) |
 | DYAD2 | the decision wrapper: components, acyclic, unit branch (`_extension_succeeds` vs `decideUnitC`), SELECT (`_select` vs `candidatesC`/`select_stage`), heights (`_heights`: beacon t = 2^{1/(n+1)}, scale `capExp`, rounding with guarantee via `UserImpl/Cap`), precision loop, final assembly `decideDyadic_iff` | `DyadicDecide/` | **RUNNING** |
+| DYAD3 | WindingOK (G1): the transcribed winding_order returns an order in Λ(B) whenever Λ(B) ≠ ∅ | `DyadicDecide/Winding*.lean` (new files) | **RUNNING** |
 LPB4 (linear phase bound) and LEVICT steps 2–3 are PAUSED behind this.
