@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=23pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tgpagella,newpxmath}
+\usepackage[scale=0.95]{sourcesanspro}
+\usepackage[scaled=0.93]{inconsolata}
+\usepackage{microtype,xcolor,fancyhdr,enumitem,booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{sea}{HTML}{00685F}
+\definecolor{light}{HTML}{ECF6F4}
+\definecolor{slate}{HTML}{435F70}
+\hypersetup{pdftitle={Dyadic descent for mutation-acyclicity},pdfsubject={Priority sweeps on an ordered Euler basis},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink} QUIVER MUTATION\enspace\textcolor{sea}{/}\enspace RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{slate}Dyadic descent}
+\fancyfoot[L]{\sffamily\small\color{slate}Polynomial-time decision procedure\enspace\textcolor{sea}{/}\enspace Working proof}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage\enspace/\enspace4}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .7pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[enumerate]{label=\sffamily\bfseries\color{sea}\arabic*.,leftmargin=1.7em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\YES}{\textsf{YES}}\newcommand{\NO}{\textsf{NO}}
+\newcommand{\bit}{\operatorname{bitlength}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newtcolorbox{panel}{enhanced,sharp corners,frame hidden,boxrule=0pt,colback=light,borderline west={2.5pt}{0pt}{sea},left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=6pt,after skip=5pt}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\heading{Dyadic descent for mutation-acyclicity}
+
+A quiver is \emph{mutation-acyclic} if a sequence of vertex mutations makes it acyclic. The procedure on page 3 reduces its main search to sorting an ordered basis. Give each root a priority by the number of bits in its height. Every change of priority spends one of finitely many bits. Between changes, a pair of labels can finish a sweep together at most once.
+
+\subhead{The integer descent}
+
+Start with an upper unitriangular Euler matrix $U$ and a signed integral height row $w$ with no zero entries. Orient $e_i$ by the sign of $w_i$. The current roots $v_i$ carry permanent labels $i$, positive heights $h_i$ and a separate left-to-right slot order. The only matrix needed is
+\[
+ G_{ij}=v_i^T(U+U^T)v_j,\qquad h_i=w v_i,\qquad
+ \pi_i=(\lfloor\log_2 h_i\rfloor,i).
+\]
+Initially $h_i=|w_i|$ and $G=D(U+U^T)D$ with $D=\operatorname{diag}(\operatorname{sgn}w)$. A \emph{positive pair} has $G_{ij}>0$ and $i\ne j$. Compare priorities lexicographically.
+
+\begin{panel}
+\lead{One sweep.} Repeat the following steps until all distinct contacts are nonpositive.
+\begin{enumerate}
+\item Choose the least-priority label $y$ with a positive partner of lower priority. Among these partners take the one closest in slot order, $x$.
+\item Walk the shorter of $x,y$ towards and through the other endpoint. At each neighbour, apply the crossing rule below and exchange the two slots.
+\item End the sweep immediately if any height loses a binary digit. Start the next sweep with the updated priorities.
+\end{enumerate}
+\end{panel}
+
+\lead{Crossing rule.} At contact zero just exchange slots. At contact $c>0$, write $u,v$ for the shorter and taller roots, with heights $a<b$. Usually replace $v$ by the positive-height sign of $v-cu$. There is one exception. If $c=2$ and $b<2a$, use
+\[
+ \delta=v-u,\qquad q=\left\lfloor\frac{a}{b-a}\right\rfloor,\qquad
+ u'=u-q\delta,\qquad v'=\delta-u'.
+\]
+Assign $u',v'$ to the former labels of $u,v$ and exchange their slots once. Update $G$ by the same linear combinations on rows and columns. For example, the ordinary update $v'=\eta(v-cu)$ changes each contact with a third label $z$ to $G_{v'z}=\eta(G_{vz}-cG_{uz})$ and sets $G_{uv'}=-\eta c$. Here $\eta=\operatorname{sgn}(b-ca)$. The Euler matrix in slot order stays upper unitriangular, so its strict upper triangle equals that of $G$ in this order.
+
+\subhead{Six crossings in one division}
+
+For the triangle $1\xrightarrow{12}2\xrightarrow{2}3\xrightarrow{10}1$, try the small height row $w=(1,13,-11)$. The only positive contact is between $u=-e_3$ and $v=e_2$. Its gap is $2$, so $q=5$. Both new heights are $1$. In slot order the result is
+\[
+ U=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix}
+ \quad\longrightarrow\quad
+ V=\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&1\end{pmatrix}.
+\]
+The resulting quiver has two sources pointing to the same sink. The family with weights $(2k+2,2,2k)$ and signed heights $(1,2k+3,-2k-1)$ works the same way. A single division replaces $k+1$ raw steps even though $k$ can grow exponentially in the input length.
+
+\lead{Try the example.} From the repository root run the command below. The decision procedure computes its own height row (page 4) and obtains the same endpoint.
+\begin{center}\code{python3 mutation\_acyclic\_dyadic.py -{}-upper 12,-10,2}\end{center}
+
+\newpage
+\heading{Why the sweeps take polynomial time}
+
+For completeness, suppose the initial vectors are real roots in an acyclic simple system, the Euler form is the actual one, and the height is positive on its simple roots. Every real root has coordinates of one sign in this system. Write $H=\max_i|w_i|$ and $Z=\bit(H)$.
+
+\subhead{Two facts about a positive pair}
+
+\lead{Strict gap.} For independent positive roots $u,v$ of heights $a,b$ and contact $c>0$,
+\[
+                 a^2+b^2-cab>0. \tag{1}
+\]
+For $c=1$ this is immediate. For $c\ge2$ consider the real roots $f_0=v$, $f_1=u$, $f_{j+1}=cf_j-f_{j-1}$ for $j\in\mathbb Z$. The expression in (1) is invariant on successive heights. If it were nonpositive, the recurrence would keep every height positive in both directions. The coefficient of $u$ grows strictly for $j\ge1$, yet $s_v f_j=-f_{-j}$, contradicting finiteness of the inversion set of a Weyl group element. Equal heights are also impossible at $c=1$, since $v-u$ is a real root.
+
+For $a<b$, (1) gives $ca-b<a^2/b$. A sign flip at $c\ge3$ has $b>2a$ and leaves height below $b/4$. At a close double edge the successive roots are $u-j\delta$. Their heights are $a-j(b-a)$ and never zero. The first sign change occurs at $j=q+1$, giving the division on page 1. Its two outputs have heights $r$ and $b-a-r$, where $r=a\bmod(b-a)$. Both decrease and the taller label loses a bit.
+
+\lead{Route lemma.} Every intervening root has nonnegative contact with the shorter endpoint. Indeed, the ordered real roots give an exceptional sequence by Igusa--Schiffler, since their ordered reflections multiply to the Coxeter element. A positive contact gives a nonzero forward map. When the shorter root $U'$ is earlier, the map $U'\to V'$ is monic by Happel--Ringel and the heights. For an intervening module $W$, heredity gives a surjection $\operatorname{Ext}^1(V',W)\twoheadrightarrow\operatorname{Ext}^1(U',W)$ with zero source. The reverse order uses the epimorphism $V'\to U'$ and $\operatorname{Ext}^1(W,V')\twoheadrightarrow\operatorname{Ext}^1(W,U')$. [1,2]
+
+\subhead{A pair cannot finish two sweeps between bit losses}
+
+If the taller height stays in $[2^k,2^{k+1})$, the update is an ordinary subtraction and $a\le ca=b-(b-ca)<2^k$. Thus the pivot has strictly lower priority. The labels preceding $y$ in priority are pairwise obtuse by minimality of $y$.
+
+Every intervening label of lower priority than $y$ is orthogonal to the traveller. If $x$ travels, use the route lemma and obtuseness. If $y$ travels, use the route lemma and the choice of the nearest partner. All remaining intermediates have higher priority than $y$, so only they can change before an interruption. Thus the traveller stays fixed along the route. A completed sweep necessarily uses $x$ as pivot and changes $y$ at the last crossing. The earlier priorities remain settled, so successive choices of $y$ can only advance in priority or stay put.
+
+Fix $y$ and ignore higher-priority slots. When $x$ passes $y$, their contact becomes negative. Suppose $x$ is the first partner to pass $y$ twice. Any earlier-priority root nonorthogonal to $x$ stays on the same side of $x$. If it passed $y$ between these meetings it would have to pass back to leave the interval, contradicting first repetition. Thus every intervening pivot is orthogonal to $x$ and preserves the negative contact. This rules out the second meeting.
+
+\begin{panel}
+\lead{Sweep bound.} The potential $\sum_i\lfloor\log_2 h_i\rfloor$ permits at most $n(Z-1)$ interruptions. In each interval of fixed priorities, at most $\binom{n}{2}$ sweeps finish without interruption. Including interrupted sweeps, the total is at most
+\[
+             \big(1+n(Z-1)\big)\left(\binom n2+1\right).
+\]
+A sweep costs $O(n^2)$ for selection plus at most $n-1$ adjacent operations at $O(n)$ each. The descent takes $O(n^4 Z)$ adjacent operations and $O(n^5 Z)$ arithmetic operations.
+\end{panel}
+
+\newpage
+\heading{From a quiver to a decision}
+
+Use an integral skew-symmetric matrix $B$, with $B_{ij}>0$ for arrows $i\to j$. Decide each connected component separately. Accept an acyclic component immediately. For every remaining component use the following procedure. The project results cited on page 4 supply the selection, chamber and certification theorems.
+
+\subhead{1\quad Try the finite and affine cases}
+
+If all multiplicities are at most two, try each vertex as the last vertex. Grow an acyclic induced subquiver $I$ by inserting the other vertices in index order, then the last vertex. To insert $d$, put $z_i=B_{di}$ for $i\in I$. If all $z_i\le0$, append $d$ as a sink. Otherwise choose the first $i$ with $z_i>0$ whose strict ancestors in $I$ have zero $z$. Mutate those ancestors in source order, then $i$, and recompute $z$.
+
+If no eligible $i$ exists, abandon the trial except at the final insertion. There, take the first $p$ with $z_p>0$ and try once more with $p$ as the vertex to insert into its complement. Allow $n^3+1$ rounds per game and abandon the trial if any multiplicity exceeds two. Accept only after checking acyclicity. The extension theorem covers all components admitting a finite or affine acyclic representative. Continue to step 2 on failure.
+
+\subhead{2\quad Select one order and test its signs}
+
+An order $\sigma$ gives $U_{ii}=1$, $U_{ij}=-B_{\sigma(i)\sigma(j)}$ for $i<j$ and zero below the diagonal. Put $C=-U^{-1}U^T$. Use the largest real root $\rho>1$ of its characteristic polynomial, requiring simplicity, and a nonzero left eigenrow $\lambda_+$ for $\rho$.
+
+\lead{Winding order.} Work on the underlying simple graph. Split fundamental cycles along chords, replacing a split cycle by a half that keeps the family independent over $\mathbb F_2$, until all are chordless. Set $k_e=0$ on the spanning tree. Solve for the other $k_e$ over $\mathbb Q$ so that the signed sum along each basis cycle is one for a directed cycle traversed forwards, zero for a nonoriented cycle. Require integral $k_e$. With $N=n+1$, solve the difference constraints
+\[
+                  1\le Y_v-Y_u+Nk_e\le N-1\quad(e:u\to v)
+\]
+by Bellman--Ford and sort by $Y_v\bmod N$. This recovers the required winding class whenever it exists. The system on nontree edges has odd determinant by independence [4,5].
+
+\lead{Perron rule.} Orient each edge from earlier to later. Compute $z=U^{-T}\lambda_+^T$ in that order and reverse exactly the edges joining opposite signs of $z$. Require all entries of $z$ nonzero. Take a topological order of this orientation and recompute $U,C,\rho,\lambda_+$ there. Require $\lambda_+$ to have no zero coordinate and, for one global sign $\varepsilon=\pm\operatorname{sgn}\lambda_+$, require for all $i<j$
+\[
+ \varepsilon_i=\varepsilon_j\implies U_{ij}\le0,\qquad
+ (\varepsilon_i,\varepsilon_j)=(-1,+1)\implies U_{ij}=0.
+\]
+Reject the component if any required construction or test fails. The SELECT theorem guarantees a passing order on every remaining positive instance.
+
+\subhead{3\quad Descend and certify}
+
+Use page 4 to choose $w$ and run page 1. Accept an obtuse endpoint $V$ with connected underlying graph. Each move preserves Euler triangularity by direct substitution. Reversing the signed Hurwitz moves, including the rank-two strings, gives $U=L^TVL$ with every column of $L$ a real root for $V+V^T$. The Coxeter matrices are conjugate, so the eigenvalue $\rho>1$ persists and $V$ defines a connected wild acyclic quiver. The project's two-test criterion combines this frame and the sign test, using Speyer--Thomas [3], to prove mutation-acyclicity.
+
+Conversely, on a wild positive instance the chamber theorem gives the setting of page 2. Write $A$ for the Euler matrix of that simple system and $P$ for the final columns in it. Then $V=P^TAP$ and $A^{-1}=PV^{-1}P^T$. Both inverses have diagonal one and nonnegative entries. Since $P\ge0$, each row of $P$ has squared norm at most one. Thus $P$ is a permutation and the endpoint is connected.
+
+\newpage
+\heading{Integer heights and the cost bound}
+
+\subhead{How to round once with a guarantee}
+
+Choose left eigenrows $\lambda_\pm$ of $C$ for $\rho^{\pm1}$. Scale their first nonzero entries to absolute value one and choose the relative sign so $lU^{-T}l^T>0$ for $l=\lambda_++\lambda_-$. Define
+\[
+ t=2^{1/(n+1)},\quad \psi=\frac{t\lambda_++\lambda_-}{\|t\lambda_++\lambda_-\|_\infty},\quad
+ E=\big[n(1+\max |B_{ij}|)\big]^{\left\lceil(2n^6+6n^5+30n^4+15n^3)/4\right\rceil}.
+\]
+On a wild positive instance the chamber and height estimates give simple roots $g_i$ in input coordinates with $\|g_i\|_\infty\le M$, $\psi g_i\ge1/R$, and $MR\le E$. The choice of $t$ avoids rational walls with a nonzero Perron evaluation since $[\mathbb Q(\rho):\mathbb Q]\le n$ and $t$ has degree $n+1$. Choose a power of two $S\ge2nE$ of polynomial bit length and integers $w$ with $\|w-S\psi\|_\infty\le1$. Then
+\[
+               w g_i\ \ge\ S/R-nM\ \ge\ nM>0.
+\]
+The eigenrows are ratios of minors over $\mathbb Q(\rho)$. The degree after adjoining $t$ is at most $n(n+1)$ and the coefficients have polynomial bit length, so algebraic separation requires only polynomial precision. Clear positive denominators and enclose the resulting row in rational intervals. Write $D$ for the largest absolute endpoint. Refine until every width is at most $D/(4S)$. Dividing the lower endpoints by $D$ now gives $\psi$ to within $1/(2S)$, allowing another half unit of error when rounding after scaling.
+
+\lead{Early trials in Python.} Start at $S=2^{64}$ and double the bit precision up to the guaranteed scale. Propagate initial errors $e_i=1$ by $e'\le |p|e_i+|q|e_j$ for each combination $pv_i+qv_j$. Require positive lower height bounds and disjoint intervals for every shorter-endpoint choice. Retry ambiguous comparisons. A certified violation of (1) or the route lemma rules out a valid frame. Equal rows of $G$ put a difference in the radical, fixed by $C$ and annihilated by both eigenrows, so a positive pair with these rows is impossible. At the guaranteed scale use $w$ itself with zero error.
+
+\subhead{Guards and bit complexity}
+
+Record the endpoint pairs of all completed sweeps, clearing the set after every bit loss. Reject a repeated completed pair. At the guaranteed scale reject a negative crossing, a tie at a positive pair, a zero height or a failed gap test. These guards enforce the sweep bound on every input. On valid inputs, the route proof uses only the signs of current roots and the shorter-endpoint comparisons. The integer priorities may therefore use the rounded values even in early trials.
+
+By (1), $c<b/a+a/b\le H+1$. The division coefficients are at most $H+2$. Thus row and column updates add only $O(Z+1)$ bits per step, even with a crude bound. The precisions double, so their sum is linear in the final precision. Combining page 2 with the polynomial preprocessing bounds gives polynomial bit cost for the entire decision.
+
+\subhead{Sources and implementation}
+\begingroup\small\raggedright
+The source \code{mutation\_acyclic\_dyadic.py} provides \code{decide(B)} and \code{dyadic\_descent(U, heights)}. Keep \code{mutation\_acyclic.py} beside it for exact arithmetic and graph routines. Project prerequisites under \code{lean/QuiverMutation/} are in \code{UnitAlgoComplete.lean}, \code{SelectStage.lean}, \code{Frames/TwoTest.lean} and \code{UserImpl/Cap/} (\code{gvec\_le}, \code{ratio\_le}, \code{capEL\_le}). The dyadic sweep proof is given here on paper.
+
+\noindent [1] K. Igusa and R. Schiffler, \arxiv{0901.2590}{\emph{Exceptional sequences and clusters}}.\\
+{}[2] A. B. Buan, I. Reiten and H. Thomas, \arxiv{1005.0276}{\emph{Three kinds of mutation}}, Lemma 1.3.\\
+{}[3] D. Speyer and H. Thomas, \arxiv{1203.0277}{\emph{Acyclic cluster algebras revisited}}.\\
+{}[4] S. Fomin and S. Neville, \arxiv{2406.03604}{\emph{Cyclically ordered quivers}}.\\
+{}[5] S. Neville, \arxiv{2409.17832}{\emph{Mutation-acyclic quivers are totally proper}}.\par
+\endgroup
+\end{document}
