@@ -361,7 +361,8 @@ positive by Lemma 2.1 (`b − ca > 0` in case 3; division heights `a mod (b−a)
 height 0). ∎
 
 ### 5.7 The endpoint is a permutation of the simple system
-**Theorem 5.8.** If `err = 0` and `reduce()` returns `V`, then the final vectors `ι T_{order[a]}` are
+**Theorem 5.8.** If `reduce()` returns `V` (at any `err`; positivity of the final vectors is certified by
+`h > e`), then the final vectors `ι T_{order[a]}` are
 the simple roots `e_{π(a)}` for a permutation `π`, and `V = Pᵀ U P` equals `A` reindexed:
 `V_ab = A_{π(a)π(b)}`; hence `quiverOfGram V = relabel π B0` (connected iff `B0` is).
 *Proof.* Let `R = L0 P` (columns `ι T_{order[a]}`, positive real roots, `R ≥ 0` entrywise, `det R = ±1`).
@@ -427,3 +428,23 @@ Statements (Props in `Spec.lean`, theorems in the proof files, axioms checked in
 
 `EvalTest.lean` evaluates `reduceD` on the regression tests of `test_mutation_acyclic_dyadic.py` and the
 note's example (same outputs as Python).
+
+**Agreed interface changes (2026-12-14, with DYAD2/main).** `Chamber` has no radical field; instead
+`CompleteStmt` assumes `err ≠ 0 → ∀ x, (U + Uᵀ) *ᵥ x = 0 → ev φ x = 0` (needed only for the equal-rows branch,
+§6 (G2)). `CompleteStmt` also assumes `IsUnitri U` (without it the input basis need not be an exceptional
+sequence in slot order).
+
+**Status: all proved, axioms `[propext, Classical.choice, Quot.sound]`** (`CheckAxioms.lean`):
+`reduceD_sound` (Sound.lean), `reduceD_terminates` (Fuel.lean), `reduceD_complete` (Complete.lean).
+
+| paper | Lean |
+|---|---|
+| Lemma 2.1 (crossing table) | `Int.lean`: `cross_table`, `cross_noloss`; `ValidStep.lean`: `cross_nonneg` |
+| §3 Invariant I, Theorem 3.1 | `Ghost.lean` (`pair_update_unitri`, `realRoot_transport`, `pair_roots`, `string_roots`), `GhostInv.lean` (`GInv`, `ginv_init`), `GhostStep.lean` (`crossG_ghost`, `ginv_swap0`, `ginv_cross_core`), `Sound.lean` (`reduceD_sound`) |
+| Lemma 4.1, Theorem 4.2 | `Fuel.lean`: `HInv`, `cross_mono`, `sweepLoop_mono`, `card_prio_lt`, `reduceLoop_ne_none`, `reduceD_terminates` |
+| Lemma 5.1 (strict gap) | `Gap.lean`: `strict_gap` (dihedral sequences, `invW_finite`) |
+| Lemma 5.2 (route lemma) | `Route.lean`: `route_lemma`; slot form `SweepPrep.lean`: `route_contact` |
+| Invariant V | `Valid.lean` (`VInv`, `vinv_init`, `kron_string`), `ValidStep.lean` (`vinv_cross_core`, `VInv.gap`, `VInv.heights_ne`, `VInv.rows_ne`, `shorterD_valid`, `crossCore_valid0`) |
+| Lemma 5.3 | `SweepPrep.lean` (`nextPairD_low`, `nextPairD_nearest`), `SweepValid.lean` (`LoopInv`), `SweepLoop.lean` (`interv`, `loop_valid`), `SweepDone.lean` (`Completed`, `sweepD_valid`) |
+| Lemmas 5.4–5.5 (two-sweep) | `TwoSweep.lean`: `TwoInv` ((M1),(M2),(Mlow),(J1),(J2)), `guard_valid`, `twoinv_step` |
+| Theorems 5.7, 5.8 | `Complete.lean`: `reduceLoop_valid`, `endpoint_perm`, `reduceD_complete` |

@@ -87,9 +87,8 @@ realize the four exact primitives (largest real root > 1 + simplicity, exact sig
 interval enclosures) with the Lean oracle, proving (a) unconditional soundness of what the YES proof uses (a real
 root `> 1` certified by a sign change `f(lo) < 0 < f(hi)`, `lo ≥ 1`; every other sign is exact a posteriori because
 a YES produces a frame `U = Lᵀ V L` with `V` connected wild acyclic, which gives the hypotheses of `sgnAt_spec`),
-(b) exactness on positive instances (dominance: `spectral_dominant`). Then `decideDyadic B = decide(B)` on every
-input (both decide mutation-acyclicity), and every intermediate value agrees on positive inputs; on negative inputs
-intermediate values of the oracle may differ from Python's (Python is exact everywhere). Full alternative: formalize
+(b) exactness on positive instances (dominance: `spectral_dominant`). On negative inputs intermediate values of the
+oracle may differ from Python's (Python is exact everywhere). APPROVED (see "Faithfulness statement" at the end). Full alternative: formalize
 Sturm/gcd/cyclotomic code (large, ~3000 lines, no reuse).
 
 ## 4. `_heights(order, bits)` (missing)
@@ -167,8 +166,25 @@ already plans it. If DYAD1 prefers another form of the chamber, any form I can b
   integrality = periods of the wrap cochain of any `o ∈ Λ`; then `windingorder_complete/sound`. Large (~1500 lines).
 * G2 exact layer (§3), G3 `_heights` (§4, incl. Liouville in `ℤ[ρ,t]`), G4 the Sage bridge (§5), G5 YES (§6),
   G6 linear extension (Kahn/min-heap, `SameOr`), G7 `is_acyclic`, components, precision loop.
-* Writeup issues found: (i) page 4 "dividing the lower endpoints by D gives ψ to within 1/(2S)" is slightly off
-  (D ≥ ‖x‖∞ only); harmless with `φ = S·x/D` (§5). (ii) `ExactOrder` also rejects `β(lp+lm) = 0`; nonvanishing on
-  positive instances needs `ellP_yp_ne_zero` + frame invariance of `β` (not stated in the writeup).
+* See "Writeup corrections" below.
 * Order of work: G7/components/G5 skeleton -> G6 -> G2 type check + signs -> select with Python's checks ->
   G3/G4 -> precision loop -> G1 -> assembly with DYAD1's theorems.
+
+## Writeup corrections
+
+1. Page 4, "Dividing the lower endpoints by D now gives ψ to within 1/(2S)": `D` is only an upper bound for
+   `‖x‖∞` (`‖x‖∞ ≤ D ≤ ‖x‖∞ + D/(4S)`), so `lo/D` approximates `x/D`, a positive multiple of `ψ`, not `ψ` itself
+   (the error relative to `ψ` is `1/(2S)·(1 + O(1/S))`). Harmless: use `φ = S·x/D`, still positive on the hidden
+   simples with `φ(g) ≥ (S - 1/4)/R`, and `|w - φ| ≤ 3/4`; the guarantee `w·g > 0` holds since `S ≥ 2nE`.
+2. Page 3/4 (and `ExactOrder`): the order is also rejected when `β(λ₊ + λ₋) = λU⁻¹λᵀ = 0` (`type 'none'`; the
+   relative sign needs `β ≠ 0`). The writeup does not state this test. It never fires on positive instances:
+   `β` is invariant under frames, and in the acyclic seed `β(ℓ⁺, ℓ⁻) = χ(y⁻, y⁺) = ℓ⁺·y⁺ ≠ 0` (left/right Perron
+   vectors of a simple eigenvalue; `PerronLimit.ellP_yp_ne_zero`).
+
+## Faithfulness statement (coordinator decision 2026-12-14)
+
+`decideDyadic` follows `decide(B)`'s control flow; every integer/combinatorial step (components, acyclicity test,
+extension games, winding order incl. chordless basis/Gauss-Jordan/Bellman-Ford, Perron-rule flip, Kahn extension,
+sign test, rounding, descent, precision loop, connectivity) is transcribed; the real-algebraic primitives (largest
+real root `> 1`, exact signs in `ℚ(ρ)`, enclosures) are realized with the library's oracle-based procedures; and it
+is correct (`decideDyadic_iff`). We do not claim Boolean equality with the Python function.

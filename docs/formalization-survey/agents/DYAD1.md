@@ -7,53 +7,34 @@ Phase 1 paper `docs/dyadic-descent/DESCENT-PROOF.md` + `descent_check.py`; Phase
 `lean/QuiverMutation/DyadicDescent/` (Spec.lean first, headlines in CheckAxioms.lean).
 DYAD2 (decision wrapper, `DyadicDecide/`) imports my files.
 
-## Current state
-2026-12-14: DESCENT-PROOF.md §1–§5 written (draft; §6 gaps, §7 interface TODO). Spec.lean BUILDS
-(DYAD2 interface verbatim: Outcome/reduceD/Chamber/SoundStmt/CompleteStmt/TerminatesStmt); EvalTest.lean
-#evals match the Python regression tests. Path sent to main. Next: descent_check.py, Phase-1 message, then proofs.
+## Current state (2026-12-14, DONE)
+ALL THREE HEADLINES PROVED, standard axioms only (`CheckAxioms.lean`):
+- `reduceD_sound : SoundStmt` (Sound.lean), `reduceD_terminates : TerminatesStmt` (Fuel.lean),
+  `reduceD_complete : CompleteStmt` (Complete.lean); ingredients route_lemma, strict_gap, sweepD_valid,
+  guard_valid, twoinv_step, endpoint_perm.
+- Interface (Spec.lean) = DYAD2's §7 with two agreed changes: Chamber has no `rad` (it is the hypothesis
+  `err ≠ 0 → φ kills ker(U+Uᵀ)` of CompleteStmt), and CompleteStmt assumes `IsUnitri U`.
+- Build: `lake build QuiverMutation.DyadicDescent.CheckAxioms` (and `.EvalTest`). Scratch probe retired to
+  `lean/old/DyadicDescent/Scratch.lean`.
+- descent_check.py: all checks pass (3 seeds × 1500).
 
-## Lean file plan
-Spec (done) · Int (integer crossing facts, Lemma 2.1) · Ghost (Invariant I, soundness) · Fuel (termination) ·
-Gap (strict gap) · Route (route lemma, rep theory from library) · SweepValid (Lemma 5.3) · TwoSweep (J/M invariant,
-Lemma 5.5) · Complete (5.6–5.8) · CheckAxioms.
+## File map (import chain)
+Spec → Int (crossing table) → Ghost (pair update, transport, rank-2 strings) → GhostInv (GInv, init,
+destructuring) → GhostStep (swap/cross steps) → Sound (loop invariants, reduceD_sound) → Fuel (HInv, potential,
+reduceD_terminates). Gap (strict gap), Route (route lemma via AdjDescent/ClassLevel + ST/Ext1 + ST/LES).
+Valid (Chamber facts, kron_string, VInv, init) → ValidStep (VInv steps, shorterD_valid, crossCore_valid0) →
+SweepPrep (nextPairD_low/nearest, route_contact) → SweepValid (LoopInv, advance) → SweepLoop (sweep_ctx,
+interv, loop_valid) → SweepDone (Completed, sweepD_valid) → TwoSweep (TwoInv, guard_valid, twoinv_step) →
+Complete (reduceLoop_valid, endpoint_perm, reduceD_complete). CheckAxioms, EvalTest.
 
-## Key findings (library)
-- Two-test: `Frames/Defs.lean` `IsFrame U Q L := Lᵀ * companion Q * L = U ∧ ∀ k, IsRealRoot (cartan Q) (L *ᵥ simple k)`.
-  Soundness target: `IsFrame U (quiverOfGram V) L` with L = P⁻¹ D (P = final vectors in slot order, D = diag sgn w).
-- Route lemma via FORMALIZED rep theory (all in library):
-  `AdjDescent/ClassLevel.lean`: `exists_excSeq_of_gram` (positive real roots w/ unitriangular Euler Gram = dimv of exc. seq,
-  any field k), `pos_iff_homDim_ne_zero`, `euler_and_lemma41`; `ST/Ext1.lean` `mono_or_epi` (Happel–Ringel);
-  `ST/LES.lean` `extDim1_le_of_injective`, `extDim1_le_of_surjective`.
-- Strict gap: `NoStuck.lean` `invW_finite` (inversion sets finite), `nostuck`, dihedral algebra there.
-- Real roots: `Roots.lean` `IsRealRoot` inductive (simple reflections), `reflMat`.
-
-## Math plan (settled)
-- Integer facts (every input, given shorter()'s checks a<b, a²+b²>cab): no-bit-loss crossing ⇔ ordinary η=+1 with
-  bitlength(a) < bitlength(b); division and η=-1 always lose a bit of the taller; heights never increase.
-- Guard ⇒ completed ⊆ {(x,y): prio x < prio y} (prio fixed between bit losses) ⇒ ≤ C(n,2) per interval.
-- Soundness: Hurwitz/triangularity invariant algebraic; real roots transported forward (R_t ⊆ R_{t+1}).
-- Completeness: valid-frame invariant (positive real roots in B0-coords, |h - ψ| ≤ err); route lemma; two-sweep
-  lemma (proof in doc: first repeated pair, nonorthogonal low labels never pass each other); err=1 needs ψ ⊥ rad(cartan B0)
-  for the equal-rows Obstruction; endpoint permutation via diag(A⁻¹)=1 argument.
-
-## Plan
-1. DESCENT-PROOF.md (spec, soundness, termination, completeness).
-2. descent_check.py.
-3. Phase-1 message to main; Spec.lean; proofs.
+## Lessons
+- In files importing Route/TheoremA, write `ST.colMat` explicitly (root `colMat` shadows it).
+- Never `cases right` on a `set` variable: use `rcases Bool.eq_false_or_eq_true right`.
+- `crossCore {st with order := σ}` differs from `crossCore st` in the output's order: `crossCore_reorder`.
 
 ## Log
-- 2026-12-14 start; library survey done.
-- Spec.lean builds, sent path. descent_check.py all pass (3 seeds × 1500). DESCENT-PROOF.md §1–§7 done.
-- Phase-1 message sent (route lemma via library rep theory; asked main to object if module-free proof required).
-- Phase 2 started: Int.lean next.
-- Interface change (a) from main/DYAD2: Chamber has no `rad`; CompleteStmt has hyp (err ≠ 0 → φ kills ker(U+Uᵀ)). Done.
-- crossD restructured: `crossD = match shorterD with ok (x,y) => crossCore st x y` (proof-friendly, same behaviour).
-- BUILT: Int.lean (cross_table, cross_noloss), Ghost.lean (pair_update_unitri, realRoot_transport,
-  cross_identities, string_roots, pair_roots), GhostInv.lean (GInv, ginv_init, shorterD_ok, crossCore_ok, crossD_ok),
-  GhostStep.lean (crossT, crossG_ghost, ginv_swap0, ginv_cross_core). Next: Sound.lean (loop invariants + reduceD_sound).
-- Sound.lean BUILT: ginv_step, ginv_sweepLoop, ginv_sweepD, nextPairD_none, ginv_reduceLoop, prio_injective, outV_eq,
-  **reduceD_sound : SoundStmt** — axioms OK (CheckAxioms.lean). Main notified.
-- Fuel.lean BUILT: HInv, crossG_symm, cross_mono, sweepLoop_mono, sweepD_mono, card_prio_lt, length_le_of_prio,
-  nextPairD_some, mem_partners, bitsum_ge, reduceLoop_ne_none, **reduceD_terminates : TerminatesStmt** (axioms OK).
-- NEXT: completeness. Files: Gap.lean (strict gap, real ψ), Route.lean (rep theory), Valid.lean (valid invariant VInv:
-  GInv + positive real roots in Q0-coords + |h-ψ(T)| ≤ e), SweepValid (Lemma 5.3), TwoSweep (M/J), Complete.
+- 2026-12-14 start; library survey; Spec.lean (DYAD2 interface) built and sent; descent_check.py; DESCENT-PROOF.md.
+- Phase-1 message sent; main approved library rep theory for the route lemma.
+- Interface change (a) (rad → CompleteStmt hypothesis); IsUnitri U added to CompleteStmt; main notified.
+- Int, Ghost, GhostInv, GhostStep, Sound (reduceD_sound ✓), Fuel (reduceD_terminates ✓), Route, Gap, Valid,
+  ValidStep, SweepPrep, SweepValid, SweepLoop, SweepDone, TwoSweep, Complete (reduceD_complete ✓). Axioms checked.
