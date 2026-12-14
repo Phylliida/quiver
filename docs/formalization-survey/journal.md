@@ -493,3 +493,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-13 16:41 LPB resumed (a054f68c165a5050f); BOONEDEG2 launched (ad9cb821dd926b683). Running: LPB, BOONEDEG2. Queue: LEVICT.
 - 2026-12-13 16:42 LPB failed: API safeguard error ([reasoning_extraction]) right after resume; no files written beyond journal. Launched LPB2 (a25bd4646bb986b8e) with 'think in short steps, write to files early' (memory: long thinking triggers failures). Running: BOONEDEG2, LPB2.
 - 2026-12-13 16:53 BOONEDEG2 milestone 1 verified: wp_le_comp (unconditional, generic in d, cr) std axioms; PrimBase/PrimTower/PrimA 517 l. Snapshot.
+- 2026-12-13 16:56 BOONEDEG2 milestone 2 VERIFIED: boone_uniform_degree / boone_uniform / boone_every_ce_degree, std axioms (W e n := (ofNat Code e).eval n).Dom). Commit + SURVEY.

@@ -139,3 +139,7 @@ Survey done. Plan for item 3 (generic in d and cr, so the 9-dim list is never to
   Next: PrimA.lean (parseL, splitK foldr, blocks, qsW, lookupO, kStep ctx, kRunAux foldl, HW, wp_le_comp).
 - 2026-12-13: PrimA.lean builds: primrec_qsW, primrec_HW, **wp_le_comp** (unconditional, generic cr, goal).
   HANDOFF item 3 DONE. Next: Main.lean (item 4).
+- 2026-12-13: Main.lean (138 l) builds: primrec transWord/labelWord/queryWord, R0 := (rels rules 0).dropLast,
+  qW e := queryWord _ (goal e), rels_eq, fW, W_iff_fW, wp_le_W, W_le_wp (IceComp.turing_of_or, one query),
+  **boone_uniform_degree**, **boone_uniform** (+ many-one), re_eq_W, **boone_every_ce_degree**. CheckAxioms: std.
+  HANDOFF item 4 DONE. Next: IndexSet.lean (item 5).

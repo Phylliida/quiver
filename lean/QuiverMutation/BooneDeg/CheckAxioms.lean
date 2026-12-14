@@ -3,6 +3,7 @@ import QuiverMutation.BooneDeg.PresIso
 import QuiverMutation.BooneDeg.TowerBritton
 import QuiverMutation.BooneDeg.BaseNF
 import QuiverMutation.BooneDeg.TT
+import QuiverMutation.BooneDeg.Main
 
 /-! Axiom check for the BOONEDEG headlines (only `propext`, `Classical.choice`, `Quot.sound` allowed). -/
 
@@ -26,3 +27,11 @@ import QuiverMutation.BooneDeg.TT
 #print axioms BooneDeg.turing_of_tt
 #print axioms BooneDeg.wp_iff_HW
 #print axioms BooneDeg.wp_le_comp_of_primrec
+#print axioms BooneDeg.primrec_qsW
+#print axioms BooneDeg.primrec_HW
+#print axioms BooneDeg.wp_le_comp
+
+-- Main: Boone's uniform degree theorem
+#print axioms BooneDeg.boone_uniform_degree
+#print axioms BooneDeg.boone_uniform
+#print axioms BooneDeg.boone_every_ce_degree
