@@ -122,3 +122,10 @@ Source: `dyadic-descent.zip` → `docs/dyadic-descent/src-zip/` (`writeup/dyadic
 | DYAD2 | the decision wrapper | `DyadicDecide/` | **DONE 2026-12-14**: decideDyadic (computable), decideDyadic_sound (unconditional), heightsOK, selectD_complete, decideDyadic_iff_of_windingOK (3.9k l). Final one-liner `decideDyadic_iff` after DYAD3 |
 | DYAD3 | WindingOK (G1) | `DyadicDecide/Winding*.lean` | **DONE 2026-12-14**: windingOK (2.9k l) + **headline `Dyadic.decideDyadic_iff`** (Main.lean) |
 LPB4 (linear phase bound) and LEVICT steps 2–3 are PAUSED behind this.
+
+## Dyadic cost (user, 2026-12-14: priority — O(n⁵Z) cost bound for the whole procedure)
+Model: the library's unit-cost integer RAM `Costed` tick model (`DecideCost.lean` header). Z(B) := `limitD B` (the guaranteed precision in bits; the final heights have ≈ Z bits; Z ≥ capExp n ≥ n⁶/2). Target: costed `decideDyadicC` with `.val = decideDyadic B` and `.cost ≤ C·n⁵·Z(B)` (explicit C, every input), plus a bit-size theorem (every integer handled has poly(n, Z) bits) so the bound is also a polynomial bit-cost bound.
+| ID | item | Lean dir | status |
+|---|---|---|---|
+| DCOST1 | descent: `reduceDC` with `.val = reduceD`, cost ≤ c·n⁵·(Z(w)+1) on every input; entry-size invariant | `DyadicDescent/Cost*.lean` | **RUNNING** |
+| DCOST2 | wrapper: costed components/unit/select (winding incl. Gauss–Jordan rational sizes, exact layer)/heights/precision loop; assembly `decideDyadicC_cost` | `DyadicDecide/Cost*.lean` | **RUNNING** |
